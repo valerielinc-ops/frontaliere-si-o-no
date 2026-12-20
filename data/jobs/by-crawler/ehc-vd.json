@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ehc-vd",
-  "assembledAt": "2026-12-19T21:17:25.352Z",
+  "assembledAt": "2026-12-20T10:48:39.726Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -778,7 +778,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.188Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-6a8fd5489151",
@@ -949,7 +950,7 @@
         "it": "psichiatra-infantile-ensemble-hospitalier-de-la-cote-ehc-morges",
         "en": "pediatric-psychiatrist-ensemble-hospitalier-de-la-cote-ehc-morges",
         "de": "kinderpsychiater-ensemble-hospitalier-de-la-cote-ehc-morges",
-        "fr": "pedopsychiatre-ensemble-hospitalier-de-la-cote-ehc-morges"
+        "fr": "pedopsychiatre-ehc-vd-morges"
       },
       "company": "Ensemble hospitalier de la Côte (EHC)",
       "companyKey": "ehc-vd",
@@ -1016,14 +1017,15 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "pedopsychiatre-ehc-vd-morges"
+          "pedopsychiatre-ensemble-hospitalier-de-la-cote-ehc-morges"
         ],
         "it": [
           "pedopsychiatre-ehc-vd-morges"
         ]
       },
       "previousSlugs": [
-        "pedopsychiatre-ehc-vd-morges"
+        "pedopsychiatre-ehc-vd-morges",
+        "pedopsychiatre-ensemble-hospitalier-de-la-cote-ehc-morges"
       ],
       "firstSeenAt": "2026-05-19T09:58:50.956Z",
       "salaryMin": 86500,
@@ -1042,7 +1044,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.179Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-7e9aca1ea372",
@@ -1119,7 +1122,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.173Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-ce6027ddb893",
@@ -1196,7 +1200,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.169Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-f685590d802a",
@@ -1398,7 +1403,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.165Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-55da2d6419b5",
@@ -2073,7 +2079,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.146Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-c14fd017d9c0",
@@ -2169,7 +2176,8 @@
       "streetAddress": "Lavigny",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.143Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-33b862c5c60f",
@@ -2248,7 +2256,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.137Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-a82715d515f7",
@@ -2327,7 +2336,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.129Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-7cf8f8bd6a84",
@@ -2508,7 +2518,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.125Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-bbaadc35cd6a",
@@ -2667,7 +2678,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.120Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-09b6621478a9",
@@ -2827,7 +2839,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.114Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-8adf953417c6",
@@ -2904,7 +2917,8 @@
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.110Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-b268473eaea3",
@@ -3059,7 +3073,8 @@
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.097Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-df0b1cf28c41",
@@ -3143,7 +3158,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.087Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-ebc4eb1a18e4",
@@ -3224,7 +3240,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.084Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-9a045c66fdaf",
@@ -3313,7 +3330,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.081Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-6b8047b12336",
@@ -3394,7 +3412,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.078Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-2d7e2cf333b9",
@@ -3471,7 +3490,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.075Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-5c7d3c3edd7d",
@@ -3824,7 +3844,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.063Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-2d81702250d9",
@@ -4000,7 +4021,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T21:17:10.054Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-e60dd5fee5a2",
@@ -4812,7 +4834,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:17:10.010Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-a21791a20e7e",
@@ -4993,7 +5016,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:10.004Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-df2ebe6d2573",
@@ -5074,7 +5098,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:17:10.002Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-c0d6b494c5d1",
@@ -5157,7 +5182,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:17:09.998Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-47fd063c4b76",
@@ -5403,7 +5429,8 @@
       "streetAddress": "Ecublens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T21:17:09.988Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-3834e0d80abb",
@@ -5486,7 +5513,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T21:17:09.976Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-6dec0a113127",
@@ -5646,7 +5674,8 @@
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:17:09.933Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ehc-vd-f1d59d04da9f",

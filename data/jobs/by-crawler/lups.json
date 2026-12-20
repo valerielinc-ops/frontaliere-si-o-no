@@ -1,6 +1,6 @@
 {
   "crawlerKey": "lups",
-  "assembledAt": "2026-12-19T21:31:15.639Z",
+  "assembledAt": "2026-12-20T11:05:36.882Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -110,7 +110,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:30:14.273Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-04f1d8b2ec45",
@@ -208,7 +209,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:30:09.030Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-6e8410dbf351",
@@ -326,112 +328,20 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:30:03.048Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "lups-3670d71dceae",
-      "slug": "zivildiensteinsatz-come-betreuungsassistent-100-luzerner-psychiatrie-lups-luzern",
-      "slugByLocale": {
-        "it": "zivildiensteinsatz-come-betreuungsassistent-100-luzerner-psychiatrie-lups-luzern",
-        "en": "zivildiensteinsatz-als-betreuungsassistent-100-lups-luzern-2",
-        "de": "zivildiensteinsatz-als-betreuungsassistent-100-lups-luzern",
-        "fr": "zivildiensteinsatz-als-betreuungsassistent-100-lups-luzern-2"
-      },
-      "company": "Luzerner Psychiatrie (LUPS)",
-      "companyKey": "lups",
-      "companyDomain": "lups.ch",
-      "title": "Zivildiensteinsatz als Betreuungsassistent 100%",
-      "titleByLocale": {
-        "it": "Servizio civile come assistente di animazione 100%",
-        "en": "Civilian service as care assistant 100%",
-        "de": "Zivildiensteinsatz als Betreuungsassistent 100%",
-        "fr": "Service civil comme assistant d'animation 100%"
-      },
-      "description": "Die Luzerner Psychiatrie AG ist Lehrspital der Universität Luzern und mit Ihren Angeboten an verschiedenen Standorten im Kanton Luzern und in Sarnen, Kanton Obwalden vertreten. Über 1600 Mitarbeitende verschiedenster Berufsgruppen und Fachbereiche setzen sich menschlich und kompetent für das Wohl der Patientinnen und Patienten ein. Die Angebote richten sich an Kinder, Jugendliche und Erwachsene bis ins hohe Alter.\nZivildiensteinsatz als Betreuungsassistent 100%\n\nIhre Aufgaben\n\n• Unterstützung des Fachpersonals bei der ganzheitlichen integrierten Pflege\n\n• Mithilfe bei der sozialpädagogischen, integrierten Betreuung\n\n• Mitwirkung bei der Gestaltung und Begleitung von Einzel- und/oder Gruppenaktivitäten\n\n• Mithilfe im Rahmen des Schulprogramms\n\nIhr Profil\n\n• Interesse an der Betreuung und Begleitung von Jugendlichen\n\n• Belastbar und teamfähig\n\nVorteile\n\n• Angenehmes Arbeitsklima\n\n• Kollegiales Team\n\n• Sinnstiftende Tätigkeit\n\nKontakt\n\nWünschen Sie detailliertere Informationen zu dieser Stelle? Simon Ruckli, Pädagogisch-pflegerischer Leiter, freut sich auf Ihre Kontaktaufnahme unter T 058 856 47 00.\n\nÜber die Luzerner Psychiatrie AG\n\nDie Luzerner Psychiatrie AG ist Lehrspital der Universität Luzern und mit Ihren Angeboten an verschiedenen Standorten im Kanton Luzern und in Sarnen, Kanton Obwalden vertreten. Über 1600 Mitarbeitende verschiedenster Berufsgruppen und Fachbereiche setzen sich menschlich und kompetent für das Wohl der Patientinnen und Patienten ein. Die Angebote richten sich an Kinder, Jugendliche und Erwachsene bis ins hohe Alter.\n\nAufgaben:\n• Unterstützung des Fachpersonals bei der ganzheitlichen integrierten Pflege\n\nAnforderungen:\n• Interesse an der Betreuung und Begleitung von Jugendlichen",
-      "descriptionByLocale": {
-        "it": "Lucerna Psychiatry AG è un ospedale didattico dell'Università di Lucerna ed è rappresentata con le sue offerte in varie località del Cantone di Lucerna e a Sarnen, Cantone di Obwalden. Più di 1.600 dipendenti da una vasta gamma di gruppi e dipartimenti professionali sono umanamente e competentimente impegnati al benessere dei pazienti. Le offerte sono rivolte a bambini, adolescenti e adulti fino alla vecchiaia.\nServizio civile come assistente di assistenza 100%\n\nI loro compiti\n\n• Supporto per professionisti nella cura integrata olistica\n\n• Assistenza nella cura socio-pedagogica integrata\n\n• Partecipazione alla progettazione e al sostegno delle attività individuali e/o di gruppo\n\n• Assistenza ai sensi del regime scolastico\n\nIl tuo profilo\n\n• Interessi nella cura e nell'accompagnamento dei giovani\n\n• Resilienza e lavoro di squadra\n\nVantaggi\n\n• Ambiente di lavoro piacevole\n\n• Squadra Collegica\n\n• Attività significativa\n\nInformazioni di contatto\n\nVuoi informazioni più dettagliate su questa posizione? Simon Ruckli, Pedagogico Infermieristico Direttore, non vede l'ora di contattarti al T 058 856 47 00.\n\nInformazioni su Lucerna Psychiatry AG\n\nLucerna Psychiatry AG è un ospedale didattico dell'Università di Lucerna ed è rappresentata con le sue offerte in varie località del Cantone di Lucerna e a Sarnen, Cantone di Obwalden. Più di 1.600 dipendenti da una vasta gamma di gruppi e dipartimenti professionali sono umanamente e competentimente impegnati al benessere dei pazienti. Le offerte sono rivolte a bambini, adolescenti e adulti fino alla vecchiaia.\n\nCompiti:\n• Supporto per professionisti nella cura integrata olistica\n\nRequisiti\n• Interessi nella cura e nell'accompagnamento dei giovani",
-        "en": "Lucerne Psychiatry AG is a teaching hospital of the University of Lucerne and is represented with its offers at various locations in the Canton of Lucerne and in Sarnen, Canton of Obwalden. More than 1,600 employees from a wide range of professional groups and departments are humanely and competently committed to the well-being of patients. The offers are aimed at children, adolescents and adults up to old age.\nCivil service as a care assistant 100%\n\nTheir tasks\n\n• Support for professionals in holistic integrated care\n\n• Assistance in socio-pedagogical, integrated care\n\n• Participation in the design and support of individual and/or group activities\n\n• Assistance under the school scheme\n\nYour profile\n\n• Interest in caring for and accompanying young people\n\n• Resilience and teamwork\n\nBenefits\n\n• Pleasant working environment\n\n• Collegial team\n\n• Meaningful activity\n\nContact details\n\nDo you want more detailed information about this position? Simon Ruckli, Pedagogical Nursing Director, is looking forward to contacting you at T 058 856 47 00.\n\nAbout Lucerne Psychiatry AG\n\nLucerne Psychiatry AG is a teaching hospital of the University of Lucerne and is represented with its offers at various locations in the Canton of Lucerne and in Sarnen, Canton of Obwalden. More than 1,600 employees from a wide range of professional groups and departments are humanely and competently committed to the well-being of patients. The offers are aimed at children, adolescents and adults up to old age.\n\nTasks:\n• Support for professionals in holistic integrated care\n\nRequirements\n• Interest in caring for and accompanying young people",
-        "de": "Die Luzerner Psychiatrie AG ist Lehrspital der Universität Luzern und mit Ihren Angeboten an verschiedenen Standorten im Kanton Luzern und in Sarnen, Kanton Obwalden vertreten. Über 1600 Mitarbeitende verschiedenster Berufsgruppen und Fachbereiche setzen sich menschlich und kompetent für das Wohl der Patientinnen und Patienten ein. Die Angebote richten sich an Kinder, Jugendliche und Erwachsene bis ins hohe Alter.\nZivildiensteinsatz als Betreuungsassistent 100%\n\nIhre Aufgaben\n\n• Unterstützung des Fachpersonals bei der ganzheitlichen integrierten Pflege\n\n• Mithilfe bei der sozialpädagogischen, integrierten Betreuung\n\n• Mitwirkung bei der Gestaltung und Begleitung von Einzel- und/oder Gruppenaktivitäten\n\n• Mithilfe im Rahmen des Schulprogramms\n\nIhr Profil\n\n• Interesse an der Betreuung und Begleitung von Jugendlichen\n\n• Belastbar und teamfähig\n\nVorteile\n\n• Angenehmes Arbeitsklima\n\n• Kollegiales Team\n\n• Sinnstiftende Tätigkeit\n\nKontakt\n\nWünschen Sie detailliertere Informationen zu dieser Stelle? Simon Ruckli, Pädagogisch-pflegerischer Leiter, freut sich auf Ihre Kontaktaufnahme unter T 058 856 47 00.\n\nÜber die Luzerner Psychiatrie AG\n\nDie Luzerner Psychiatrie AG ist Lehrspital der Universität Luzern und mit Ihren Angeboten an verschiedenen Standorten im Kanton Luzern und in Sarnen, Kanton Obwalden vertreten. Über 1600 Mitarbeitende verschiedenster Berufsgruppen und Fachbereiche setzen sich menschlich und kompetent für das Wohl der Patientinnen und Patienten ein. Die Angebote richten sich an Kinder, Jugendliche und Erwachsene bis ins hohe Alter.\n\nAufgaben:\n• Unterstützung des Fachpersonals bei der ganzheitlichen integrierten Pflege\n\nAnforderungen:\n• Interesse an der Betreuung und Begleitung von Jugendlichen",
-        "fr": "Lucerne Psychiatry AG est un hôpital d'enseignement de l'Université de Lucerne et est représenté par ses offres à différents endroits dans le canton de Lucerne et à Sarnen, canton d'Obwalden. Plus de 1 600 employés provenant d'un large éventail de groupes et de départements professionnels s'engagent avec humanité et compétence dans le bien-être des patients. Les offres sont destinées aux enfants, aux adolescents et aux adultes jusqu'à la vieillesse.\nFonction publique en tant qu'assistant de soins 100%\n\nLeurs tâches\n\n• Soutien aux professionnels des soins intégrés holistiques\n\n• Assistance en soins sociopédagogiques intégrés\n\n• Participation à la conception et au soutien des activités individuelles et/ou collectives\n\n• Aide au titre du programme scolaire\n\nVotre profil\n\n• Intérêt pour la prise en charge et l'accompagnement des jeunes\n\n• Résilience et travail d'équipe\n\nAvantages\n\n• Environnement de travail agréable\n\n• Équipe collégiale\n\n• Activité significative\n\nCoordonnées\n\nVoulez-vous des informations plus détaillées sur ce poste? Simon Ruckli, directeur des soins infirmiers pédagogiques, est impatient de vous contacter au T 058 856 47 00.\n\nÀ propos de Lucerne Psychiatry AG\n\nLucerne Psychiatry AG est un hôpital d'enseignement de l'Université de Lucerne et est représenté par ses offres à différents endroits dans le canton de Lucerne et à Sarnen, canton d'Obwalden. Plus de 1 600 employés provenant d'un large éventail de groupes et de départements professionnels s'engagent avec humanité et compétence dans le bien-être des patients. Les offres sont destinées aux enfants, aux adolescents et aux adultes jusqu'à la vieillesse.\n\nTâches :\n• Soutien aux professionnels des soins intégrés holistiques\n\nExigences\n• Intérêt pour la prise en charge et l'accompagnement des jeunes"
-      },
-      "location": "Luzern",
-      "canton": "LU",
-      "url": "https://jobs.lups.ch/offene-stellen/zivildiensteinsatz-als-betreuungsassistent/58363b0e-9e37-49c5-81fd-1debb1a950fe",
-      "source": "Luzerner Psychiatrie (LUPS) Dedicated Parser (Prospective careercenter 1001516)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:29:57.532Z",
-      "addressLocality": "Luzern",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6003",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2025-12-15",
-      "postedDate": "2025-12-15",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.lups.ch/offene-stellen/zivildiensteinsatz-als-betreuungsassistent/58363b0e-9e37-49c5-81fd-1debb1a950fe",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Interesse per l'accompagnamento e la presa in carico di adolescenti",
-          "Resistente allo stress e con capacità di lavorare in team",
-          "Supporto del personale specializzato nell'assistenza integrata olistica",
-          "Collaborazione nell'accompagnamento sociopedagogico integrato",
-          "Contributo ad attività individuali e/o di gruppo",
-          "Collaborazione nell'ambito del programma scolastico"
-        ],
-        "en": [
-          "Interest in looking after and accompanying young people",
-          "Resilient and able to work in a team",
-          "Supporting specialist staff in holistic integrated care",
-          "Assisting with socio-educational, integrated support",
-          "Contributing to individual and/or group activities",
-          "Assisting within the school programme"
-        ],
-        "fr": [
-          "Intérêt pour l'accompagnement et la prise en charge d'adolescents",
-          "Résistant à la pression et esprit d'équipe",
-          "Support du personnel spécialisé dans les soins intégrés holistiques",
-          "Aide à l'accompagnement sociopédagogique intégré",
-          "Participation à des activités individuelles et/ou de groupe",
-          "Aide dans le cadre du programme scolaire"
-        ]
-      },
-      "previousSlugs": [
-        "zivildiensteinsatz-als-betreuungsassistent-100-lups-luzern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "zivildiensteinsatz-als-betreuungsassistent-100-lups-luzern"
-        ]
-      },
-      "firstSeenAt": "2026-05-19T13:04:16.814Z",
-      "classifierHints": {
-        "crossBorder": "unfit"
-      },
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "zivildiensteinsatz-come-betreuungsassistent-100-luzerner-psychiatrie-lups-luzern": "LU",
+          "zivildiensteinsatz-als-betreuungsassistent-100-lups-luzern": "LU"
+        },
+        "en": {
+          "zivildiensteinsatz-als-betreuungsassistent-100-lups-luzern-2": "LU"
+        },
+        "fr": {
+          "zivildiensteinsatz-als-betreuungsassistent-100-lups-luzern-2": "LU"
         }
-      },
-      "streetAddress": "Luzern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:29:57.532Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "lups-c2f541da527e",
@@ -609,7 +519,8 @@
       "streetAddress": "Wolhusen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:29:43.501Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-f2bc06743e8c",
@@ -889,7 +800,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:29:27.004Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-4ac9a7082b04",
@@ -1580,7 +1492,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:28:39.519Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-51f196bed99d",
@@ -1663,7 +1576,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:28:33.964Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-811b55313c45",
@@ -1762,7 +1676,8 @@
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:28:27.509Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-2580836dd03c",
@@ -1770,7 +1685,7 @@
       "slugByLocale": {
         "it": "medica-assistente-60-100-m-f-d-luzerner-psychiatrie-lups",
         "en": "assistant-physician-60-100-m-f-d-luzerner-psychiatrie-lups",
-        "de": "assistenzarztin-60-100-m-w-d-lups",
+        "de": "assistenzarztin-60-100-m-w-d-luzerner-psychiatrie-lups",
         "fr": "medecin-assistant-e-60-100-h-f-d-luzerner-psychiatrie-lups"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
@@ -1828,6 +1743,9 @@
         ],
         "fr": [
           "assistenzarztin-60-100-m-w-d-luzerner-psychiatrie-lups"
+        ],
+        "de": [
+          "assistenzarztin-60-100-m-w-d-lups"
         ]
       },
       "firstSeenAt": "2026-12-19T00:59:41.693Z",
@@ -1847,7 +1765,8 @@
       "streetAddress": ".",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T21:28:21.012Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-f4afd9601355",
@@ -1959,7 +1878,8 @@
       "crawlerMissAt": "2026-12-19T21:30:14.285Z",
       "classifierHints": {
         "crossBorder": "unfit"
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "lups-d39f593fe2b4",
@@ -2067,7 +1987,8 @@
       "crawlerMissAt": "2026-12-19T21:30:14.285Z",
       "classifierHints": {
         "crossBorder": "unfit"
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "lups-875d3f7069d5",
@@ -2482,7 +2403,8 @@
       "validThrough": "2027-01-18T01:00:06.708Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-396ac3487c42",
@@ -2813,7 +2735,8 @@
       "validThrough": "2027-01-18T01:00:05.408Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-9c2dba1717d1",
@@ -2997,7 +2920,8 @@
       "validThrough": "2027-01-18T01:00:04.456Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-bcf3514927e0",
@@ -3139,7 +3063,8 @@
       "validThrough": "2027-01-18T01:00:03.574Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-97c7d4d6524f",
@@ -3321,7 +3246,8 @@
       "validThrough": "2027-01-18T01:00:02.641Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-0deb2baf70bf",
@@ -3428,7 +3354,8 @@
       "validThrough": "2027-01-18T01:00:02.220Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-91fe31593a81",
@@ -3841,7 +3768,8 @@
       "validThrough": "2027-01-18T00:59:58.583Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-5eee0ab09ddf",
@@ -3980,7 +3908,8 @@
       "validThrough": "2027-01-18T00:59:57.733Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-fe57f5b504e8",
@@ -4059,7 +3988,8 @@
       "validThrough": "2027-01-18T00:59:56.878Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-33655047a82f",
@@ -4138,7 +4068,8 @@
       "validThrough": "2027-01-18T00:59:56.349Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-5489a8da4c12",
@@ -4413,7 +4344,8 @@
       "validThrough": "2027-01-18T00:59:54.246Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-33150f984294",
@@ -4498,7 +4430,8 @@
       "validThrough": "2027-01-19T00:59:53.857Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-e41df639369c",
@@ -4936,7 +4869,8 @@
       "validThrough": "2027-02-10T00:59:50.809Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-d88bc9162094",
@@ -5021,7 +4955,8 @@
       "validThrough": "2027-02-10T00:59:50.398Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-18ab8e907361",
@@ -5280,7 +5215,8 @@
       "validThrough": "2027-02-24T00:59:48.207Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-165f8799d5e5",
@@ -5365,7 +5301,8 @@
       "validThrough": "2027-02-28T00:59:47.843Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-40eb626a7b90",
@@ -6014,7 +5951,8 @@
       "validThrough": "2027-03-15T00:59:43.426Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-921fe90e6312",
@@ -6101,7 +6039,8 @@
       "validThrough": "2027-03-17T00:59:43.035Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-56a86c098585",
@@ -6188,7 +6127,8 @@
       "validThrough": "2027-03-17T00:59:42.659Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-1c6af31b535d",

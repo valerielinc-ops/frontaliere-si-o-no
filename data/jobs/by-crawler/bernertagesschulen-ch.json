@@ -1,6 +1,6 @@
 {
   "crawlerKey": "bernertagesschulen-ch",
-  "assembledAt": "2026-12-19T21:22:26.264Z",
+  "assembledAt": "2026-12-20T10:45:23.668Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "impiego-come-educatrice-dell-infanzia-afc-m-f-d-verein-berner-tagesschulen-bern",
         "en": "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-verein-berner-tagesschulen-bern",
-        "de": "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-3007-bern-bernertagesschulen-ch-ch",
+        "de": "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-verein-berner-tagesschulen-bern",
         "fr": "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-verein-berner-tagesschulen-bern"
       },
       "company": "Verein Berner Tagesschulen",
@@ -56,8 +56,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-3007-bern-bernertagesschulen-ch-ch",
-        "anstellung-come-fachfrau-betreuung-kind-cfc-m-w-d-verein-berner-tagesschulen-bern",
-        "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-verein-berner-tagesschulen-bern"
+        "anstellung-come-fachfrau-betreuung-kind-cfc-m-w-d-verein-berner-tagesschulen-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -65,7 +64,7 @@
           "anstellung-come-fachfrau-betreuung-kind-cfc-m-w-d-verein-berner-tagesschulen-bern"
         ],
         "de": [
-          "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-verein-berner-tagesschulen-bern"
+          "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-3007-bern-bernertagesschulen-ch-ch"
         ]
       },
       "firstSeenAt": "2026-12-07T21:46:54.873Z",
@@ -375,7 +374,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:22:17.565Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bernertagesschulen-ch-6c7f41808e07",
@@ -460,7 +460,7 @@
       "slugByLocale": {
         "it": "occupazione-come-specialista-nella-prima-infanzia-m-f-d-verein-berner-tagesschulen-bern",
         "en": "employment-as-a-specialist-in-early-childhood-m-f-d-verein-berner-tagesschulen-bern",
-        "de": "anstellung-als-fachperson-fruhe-kindheit-m-f-d-bern-bernertagesschulen-ch-ch",
+        "de": "anstellung-als-fachperson-fruhe-kindheit-m-f-d-verein-berner-tagesschulen-bern",
         "fr": "emploi-de-specialiste-de-la-petite-enfance-h-f-d-verein-berner-tagesschulen-bern"
       },
       "company": "Verein Berner Tagesschulen",
@@ -520,6 +520,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "anstellung-als-fachperson-fruhe-kindheit-m-f-d-bern-bernertagesschulen-ch-ch"
+        ],
+        "de": [
           "anstellung-als-fachperson-fruhe-kindheit-m-f-d-bern-bernertagesschulen-ch-ch"
         ]
       },

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "stadler-rail",
-  "assembledAt": "2026-12-19T21:53:54.763Z",
+  "assembledAt": "2026-12-20T11:19:09.732Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -598,9 +598,9 @@
     },
     {
       "id": "stadler-rail-443d5c41d46e",
-      "slug": "system-test-ingegnere-stadler-rail-olten",
+      "slug": "ingegnere-per-i-test-di-sistema-stadler-rail-olten-36205d9117",
       "slugByLocale": {
-        "it": "system-test-ingegnere-stadler-rail-olten",
+        "it": "ingegnere-per-i-test-di-sistema-stadler-rail-olten-36205d9117",
         "en": "system-test-ingegnere-stadler-rail-olten",
         "de": "system-test-engineer-stadler-rail-ch",
         "fr": "system-test-ingenieur-stadler-rail-olten"
@@ -676,17 +676,44 @@
       },
       "previousSlugs": [
         "system-test-engineer-stadler-rail-ch",
-        "system-test-engineer-stadler-rail-ch-ganef6"
+        "system-test-engineer-stadler-rail-ch-ganef6",
+        "system-test-ingegnere-stadler-rail-olten",
+        "system-test-ingegnere-stadler-rail-olten-4ea7fb1eed",
+        "system-test-engineer-stadler-rail-ch-2",
+        "system-test-ingegnere-stadler-rail-olten-4c156d117e",
+        "system-test-ingegnere-stadler-rail-olten-26eec790fb",
+        "system-test-engineer-stadler-rail-ch-2-re65kw",
+        "systems-test-engineer-stadler-rail-olten",
+        "system-test-engineer-stadler-rail-olten",
+        "system-test-ingenieur-stadler-rail-olten",
+        "system-test-engineer-stadler-rail-ch-re65kw"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "system-test-engineer-stadler-rail-ch"
+          "system-test-engineer-stadler-rail-ch",
+          "system-test-ingegnere-stadler-rail-olten",
+          "system-test-ingegnere-stadler-rail-olten-4ea7fb1eed",
+          "system-test-engineer-stadler-rail-ch-2",
+          "system-test-ingegnere-stadler-rail-olten-4c156d117e",
+          "system-test-ingegnere-stadler-rail-olten-26eec790fb"
         ],
         "en": [
-          "system-test-engineer-stadler-rail-ch-ganef6"
+          "system-test-engineer-stadler-rail-ch-ganef6",
+          "system-test-engineer-stadler-rail-ch-2-re65kw",
+          "systems-test-engineer-stadler-rail-olten",
+          "system-test-engineer-stadler-rail-ch",
+          "system-test-engineer-stadler-rail-ch-2"
         ],
         "de": [
-          "system-test-engineer-stadler-rail-ch-ganef6"
+          "system-test-engineer-stadler-rail-ch-ganef6",
+          "system-test-engineer-stadler-rail-olten",
+          "system-test-ingenieur-stadler-rail-olten",
+          "system-test-engineer-stadler-rail-ch-2",
+          "system-test-engineer-stadler-rail-ch-re65kw"
+        ],
+        "fr": [
+          "system-test-engineer-stadler-rail-ch-2",
+          "system-test-engineer-stadler-rail-ch"
         ]
       },
       "needsRetranslation": true,
@@ -707,7 +734,33 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-20T21:52:16.048Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "system-test-ingegnere-stadler-rail-olten-4ea7fb1eed": "SO",
+          "system-test-engineer-stadler-rail-ch-2": "SO",
+          "system-test-ingegnere-stadler-rail-olten": "SO",
+          "system-test-ingegnere-stadler-rail-olten-4c156d117e": "SO",
+          "system-test-engineer-stadler-rail-ch": "SO",
+          "system-test-ingegnere-stadler-rail-olten-26eec790fb": "SO"
+        },
+        "en": {
+          "system-test-engineer-stadler-rail-ch-2-re65kw": "SO",
+          "systems-test-engineer-stadler-rail-olten": "SO",
+          "system-test-engineer-stadler-rail-ch": "SO",
+          "system-test-engineer-stadler-rail-ch-2": "SO"
+        },
+        "de": {
+          "system-test-engineer-stadler-rail-olten": "SO",
+          "system-test-ingenieur-stadler-rail-olten": "SO",
+          "system-test-engineer-stadler-rail-ch-2": "SO",
+          "system-test-engineer-stadler-rail-ch-re65kw": "SO"
+        },
+        "fr": {
+          "system-test-engineer-stadler-rail-ch-2": "SO",
+          "system-test-engineer-stadler-rail-ch": "SO"
+        }
+      }
     },
     {
       "id": "stadler-rail-e96f700d465f",
@@ -949,13 +1002,14 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:51:22.133Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-f729ed3a8f66",
-      "slug": "sap-mm-consulente-stadler-rail-bussnang",
+      "slug": "consultant-sap-mm-stadler-rail-bussnang",
       "slugByLocale": {
-        "it": "sap-mm-consulente-stadler-rail-bussnang",
+        "it": "consultant-sap-mm-stadler-rail-bussnang",
         "en": "sap-mm-consultant-stadler-rail-ch",
         "de": "sap-mm-consultant-stadler-rail-ch",
         "fr": "conseiller-sap-mm-stadler-rail-bussnang"
@@ -1033,11 +1087,13 @@
         ]
       },
       "previousSlugs": [
-        "sap-mm-consultant-stadler-rail-ch"
+        "sap-mm-consultant-stadler-rail-ch",
+        "sap-mm-consulente-stadler-rail-bussnang"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "sap-mm-consultant-stadler-rail-ch"
+          "sap-mm-consultant-stadler-rail-ch",
+          "sap-mm-consulente-stadler-rail-bussnang"
         ],
         "fr": [
           "sap-mm-consultant-stadler-rail-ch"
@@ -1152,7 +1208,7 @@
       "slugByLocale": {
         "it": "reclutamento-stadler-rail-wallisellen-f04f2363a6",
         "en": "recruitment-stadler-rail-wallisellen",
-        "de": "recruiting-stadler-rail-ch",
+        "de": "recruiting-stadler-rail-wallisellen",
         "fr": "recrutement-stadler-rail-wallisellen"
       },
       "company": "Stadler Rail",
@@ -1199,23 +1255,57 @@
       "previousSlugs": [
         "recruiting-stadler-rail-ch-2",
         "reclutamento-stadler-rail-wallisellen",
+        "recruiting-stadler-rail-ch",
+        "reclutamento-stadler-rail-wallisellen-381396",
+        "recruiting-stadler-rail-ch-5",
+        "recruiting-stadler-rail-ch-4",
+        "recruiting-stadler-rail-ch-3",
         "recruiting-stadler-rail-wallisellen",
-        "recruiting-stadler-rail-ch"
+        "einstellung-stadler-rail-wallisellen-381396",
+        "recrutement-stadler-rail-wallisellen-381396",
+        "reclutamento-stadler-rail-wallisellen-bfc4a9",
+        "einstellung-stadler-rail-wallisellen",
+        "recrutement-stadler-rail-wallisellen-bfc4a9",
+        "reclutamento-stadler-rail-wallisellen-8ce47d",
+        "recruiting-stadler-rail-ch-6",
+        "einstellung-stadler-rail-wallisellen-8ce47d",
+        "recrutement-stadler-rail-wallisellen-8ce47d"
       ],
       "previousSlugsByLocale": {
         "it": [
           "recruiting-stadler-rail-ch-2",
           "reclutamento-stadler-rail-wallisellen",
-          "recruiting-stadler-rail-ch"
+          "recruiting-stadler-rail-ch",
+          "reclutamento-stadler-rail-wallisellen-381396",
+          "recruiting-stadler-rail-ch-5",
+          "recruiting-stadler-rail-ch-4",
+          "recruiting-stadler-rail-ch-3",
+          "reclutamento-stadler-rail-wallisellen-bfc4a9",
+          "reclutamento-stadler-rail-wallisellen-8ce47d",
+          "recruiting-stadler-rail-ch-6"
         ],
         "en": [
-          "recruiting-stadler-rail-ch-2"
+          "recruiting-stadler-rail-ch-2",
+          "recruiting-stadler-rail-wallisellen",
+          "recruiting-stadler-rail-ch"
         ],
         "de": [
-          "recruiting-stadler-rail-wallisellen"
+          "recruiting-stadler-rail-ch",
+          "einstellung-stadler-rail-wallisellen-381396",
+          "recruiting-stadler-rail-ch-5",
+          "einstellung-stadler-rail-wallisellen",
+          "recruiting-stadler-rail-ch-4",
+          "einstellung-stadler-rail-wallisellen-8ce47d",
+          "recruiting-stadler-rail-ch-6"
         ],
         "fr": [
-          "recruiting-stadler-rail-ch-2"
+          "recruiting-stadler-rail-ch-2",
+          "recrutement-stadler-rail-wallisellen-381396",
+          "recruiting-stadler-rail-ch-5",
+          "recrutement-stadler-rail-wallisellen-bfc4a9",
+          "recruiting-stadler-rail-ch-4",
+          "recrutement-stadler-rail-wallisellen-8ce47d",
+          "recruiting-stadler-rail-ch-6"
         ]
       },
       "firstSeenAt": "2026-10-27T09:40:41.667Z",
@@ -1235,7 +1325,38 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:50:51.578Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "reclutamento-stadler-rail-wallisellen-381396": "ZH",
+          "recruiting-stadler-rail-ch-5": "ZH",
+          "recruiting-stadler-rail-ch-4": "ZH",
+          "recruiting-stadler-rail-ch-3": "ZH",
+          "reclutamento-stadler-rail-wallisellen-bfc4a9": "ZH",
+          "reclutamento-stadler-rail-wallisellen-8ce47d": "ZH",
+          "recruiting-stadler-rail-ch-6": "ZH"
+        },
+        "en": {
+          "recruiting-stadler-rail-wallisellen": "ZH",
+          "recruiting-stadler-rail-ch": "ZH"
+        },
+        "de": {
+          "einstellung-stadler-rail-wallisellen-381396": "ZH",
+          "recruiting-stadler-rail-ch-5": "ZH",
+          "einstellung-stadler-rail-wallisellen": "ZH",
+          "recruiting-stadler-rail-ch-4": "ZH",
+          "einstellung-stadler-rail-wallisellen-8ce47d": "ZH",
+          "recruiting-stadler-rail-ch-6": "ZH"
+        },
+        "fr": {
+          "recrutement-stadler-rail-wallisellen-381396": "ZH",
+          "recruiting-stadler-rail-ch-5": "ZH",
+          "recrutement-stadler-rail-wallisellen-bfc4a9": "ZH",
+          "recruiting-stadler-rail-ch-4": "ZH",
+          "recrutement-stadler-rail-wallisellen-8ce47d": "ZH",
+          "recruiting-stadler-rail-ch-6": "ZH"
+        }
+      }
     },
     {
       "id": "stadler-rail-16cac641311c",
@@ -1482,7 +1603,8 @@
       "streetAddress": "Vufflens-la-Ville",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:50:21.401Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-bec09f5bef4f",
@@ -1725,7 +1847,8 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:49:49.755Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-0b4ee555e151",
@@ -1891,7 +2014,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:49:09.121Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-6cb70f672d71",
@@ -2797,7 +2921,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:47:09.282Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-ba510a64fcc5",
@@ -3211,7 +3336,8 @@
         "qehs-spezialist-stadler-rail-wallisellen-2413c0",
         "qehs-specialiste-stadler-rail-wallisellen-2413c0",
         "qehs-specialista-stadler-rail-wallisellen",
-        "qehs-specialista-stadler-rail-wallisellen-448ba9f90c"
+        "qehs-specialista-stadler-rail-wallisellen-448ba9f90c",
+        "qehs-specialist-stadler-rail-ch-ppi2p6"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3222,7 +3348,8 @@
           "qehs-specialista-stadler-rail-wallisellen-448ba9f90c"
         ],
         "en": [
-          "qehs-specialist-stadler-rail-wallisellen"
+          "qehs-specialist-stadler-rail-wallisellen",
+          "qehs-specialist-stadler-rail-ch-ppi2p6"
         ],
         "de": [
           "qehs-specialist-stadler-rail-ch",
@@ -3252,94 +3379,24 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:46:16.849Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadler-rail-a18f1adc3f9b",
-      "slug": "qehs-specialista-stadler-rail-wallisellen",
-      "slugByLocale": {
-        "it": "qehs-specialista-stadler-rail-wallisellen",
-        "en": "qehs-specialist-stadler-rail-ch",
-        "de": "qehs-spezialist-stadler-rail-wallisellen-2413c0",
-        "fr": "qehs-specialiste-stadler-rail-wallisellen-2413c0"
-      },
-      "company": "Stadler Rail",
-      "companyKey": "stadler-rail",
-      "companyDomain": "stadlerrail.com",
-      "title": "QEHS Specialist",
-      "titleByLocale": {
-        "it": "QEHS Specialista",
-        "en": "QEHS Specialist",
-        "de": "QEHS Spezialist",
-        "fr": "QEHS Spécialiste"
-      },
-      "description": "PROFILE\n\n• Completed technical training with further education in quality, Environmental and/or Safety management, or comparable qualification\n\n• Experience in Quality, Environment, Health & Safety, or Integrated Management Systems (ISO 9001, ISO 14001 and/or ISO 45001)\n\n• Process management expertise with the ability to optimize, analyze performance, and drive continuous improvement through risk-based thinking\n\n• Auditor qualification is an advantage\n\n• Strong communicator with a proactive, solution-oriented, and quality-focused mindset\n\n• Fluent in German and English\n\nTASKS\n\n• Maintain and continuously improve the Integrated Management System (ISO 9001, ISO 14001, ISO 45001)\n\n• Support the continuous improvement of business processes and management systems through process modelling, documentation management, and implementation of digital solutions (e.g., SIGNAVIO and SharePoint)\n\n• Conduct and support internal and external audits and assessments\n\n• Monitor compliance and support environmental and occupational safety programs, including chemical compliance activities\n\n• Assist the QEHS team with evaluations and statistics, including: monitoring and tracking of the open measures and action plans, raw data collection and key figure maintenance\n\n• Support cross-functional continuous improvement projects and compliance",
-      "descriptionByLocale": {
-        "it": "PROFILO\n\n• Formazione tecnica completata, con ulteriori studi in materia di qualità, gestione ambientale e/o della sicurezza, o qualifica equivalente\n\n• Esperienza in ambito qualità, ambiente, salute e sicurezza o sistemi di gestione integrati (ISO 9001, ISO 14001 e/o ISO 45001)\n\n• Competenza nella gestione dei processi e capacità di ottimizzare, analizzare le prestazioni e promuovere il miglioramento continuo attraverso un approccio basato sul rischio\n\n• La qualifica di auditor costituisce un vantaggio\n\n• Ottime capacità comunicative e mentalità proattiva, orientata alle soluzioni e alla qualità\n\n• Ottima conoscenza del tedesco e dell'inglese\n\nMANSIONI\n\n• Mantenere e migliorare continuamente il Sistema di gestione integrato (ISO 9001, ISO 14001, ISO 45001)\n\n• Supportare il miglioramento continuo dei processi aziendali e dei sistemi di gestione attraverso la modellazione dei processi, la gestione della documentazione e l'implementazione di soluzioni digitali (ad es. SIGNAVIO e SharePoint)\n\n• Condurre e supportare audit e valutazioni interni ed esterni\n\n• Monitorare la conformità e supportare i programmi di tutela ambientale e sicurezza sul lavoro, comprese le attività di conformità in materia di sostanze chimiche\n\n• Supportare il team QEHS con valutazioni e statistiche, tra cui: monitoraggio e tracciamento delle misure in sospeso e dei piani d'azione, raccolta dei dati grezzi e aggiornamento degli indicatori chiave\n\n• Supportare progetti interfunzionali di miglioramento continuo e di conformità",
-        "en": "PROFILE\n\n• Completed technical training with further education in quality, Environmental and/or Safety management, or comparable qualification\n\n• Experience in Quality, Environment, Health & Safety, or Integrated Management Systems (ISO 9001, ISO 14001 and/or ISO 45001)\n\n• Process management expertise with the ability to optimize, analyze performance, and drive continuous improvement through risk-based thinking\n\n• Auditor qualification is an advantage\n\n• Strong communicator with a proactive, solution-oriented, and quality-focused mindset\n\n• Fluent in German and English\n\nTASKS\n\n• Maintain and continuously improve the Integrated Management System (ISO 9001, ISO 14001, ISO 45001)\n\n• Support the continuous improvement of business processes and management systems through process modelling, documentation management, and implementation of digital solutions (e.g., SIGNAVIO and SharePoint)\n\n• Conduct and support internal and external audits and assessments\n\n• Monitor compliance and support environmental and occupational safety programs, including chemical compliance activities\n\n• Assist the QEHS team with evaluations and statistics, including: monitoring and tracking of the open measures and action plans, raw data collection and key figure maintenance\n\n• Support cross-functional continuous improvement projects and compliance",
-        "de": "PROFIL\n\n• Abgeschlossene technische Ausbildung mit Weiterbildung im Qualitäts-, Umwelt- und/oder Sicherheitsmanagement oder vergleichbarer Qualifikation\n\n• Erfahrung in den Bereichen Qualität, Umwelt, Gesundheit und Sicherheit oder integrierte Managementsysteme (ISO 9001, ISO 14001 und/oder ISO 45001)\n\n• Fachkenntnisse im Prozessmanagement mit der Fähigkeit, Leistung zu optimieren und zu analysieren sowie kontinuierliche Verbesserungen durch risikobasiertes Denken voranzutreiben\n\n• Eine Auditorenqualifikation ist von Vorteil\n\n• Ausgeprägte Kommunikationsfähigkeit sowie eine proaktive, lösungsorientierte und qualitätsbewusste Denkweise\n\n• Fließende Deutsch- und Englischkenntnisse\n\nAUFGABEN\n\n• Das integrierte Managementsystem (ISO 9001, ISO 14001, ISO 45001) pflegen und kontinuierlich verbessern\n\n• Unterstützung der kontinuierlichen Verbesserung von Geschäftsprozessen und Managementsystemen durch Prozessmodellierung, Dokumentationsmanagement und die Implementierung digitaler Lösungen (z. B. SIGNAVIO und SharePoint)\n\n• Durchführung und Unterstützung interner und externer Audits und Bewertungen\n\n• Überwachung der Einhaltung von Vorschriften und Unterstützung von Umwelt- und Arbeitsschutzprogrammen, einschließlich Aktivitäten zur Einhaltung chemikalienrechtlicher Vorschriften\n\n• Unterstützung des QEHS-Teams bei Auswertungen und Statistiken, einschließlich der Überwachung und Nachverfolgung offener Maßnahmen und Aktionspläne, der Erhebung von Rohdaten und der Pflege von Kennzahlen\n\n• Unterstützung funktionsübergreifender Projekte zur kontinuierlichen Verbesserung und zur Einhaltung von Vorschriften",
-        "fr": "PROFIL\n\n• Formation technique achevée, complétée par une formation continue en qualité, en management environnemental et/ou en sécurité, ou qualification comparable\n\n• Expérience dans les domaines de la qualité, de l’environnement, de la santé et de la sécurité, ou des systèmes de management intégrés (ISO 9001, ISO 14001 et/ou ISO 45001)\n\n• Expertise en gestion des processus, avec la capacité d’optimiser les processus, d’analyser les performances et de favoriser l’amélioration continue grâce à une approche fondée sur les risques\n\n• Une qualification d’auditeur est un atout\n\n• Excellente capacité de communication, avec un état d’esprit proactif, axé sur les solutions et la qualité\n\n• Maîtrise de l’allemand et de l’anglais\n\nTÂCHES\n\n• Maintenir et améliorer en continu le système de management intégré (ISO 9001, ISO 14001, ISO 45001)\n\n• Soutenir l’amélioration continue des processus métier et des systèmes de management grâce à la modélisation des processus, à la gestion documentaire et à la mise en œuvre de solutions numériques (p. ex. SIGNAVIO et SharePoint)\n\n• Réaliser et soutenir des audits et des évaluations internes et externes\n\n• Surveiller la conformité et soutenir les programmes environnementaux et de sécurité au travail, y compris les activités de conformité chimique\n\n• Aider l’équipe QEHS dans les évaluations et les statistiques, notamment en assurant le suivi des mesures en cours et des plans d’action, la collecte des données brutes et la mise à jour des indicateurs clés\n\n• Soutenir les projets transversaux d’amélioration continue et les activités de conformité"
-      },
-      "location": "Wallisellen",
-      "canton": "ZH",
-      "url": "https://careers.stadlerrail.com/job/Wallisellen-QEHS-Specialist-ZH-Z-8304/1375096455/",
-      "source": "Stadler Rail Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:46:06.972Z",
-      "addressLocality": "Wallisellen",
-      "postalCode": "8304",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Rail vehicle manufacturing",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-28T02:00:00Z",
-      "postedDate": "2026-11-28T02:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.stadlerrail.com/job/Wallisellen-QEHS-Specialist-ZH-Z-8304/1375096455/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "qehs-specialist-stadler-rail-ch-ppi2p6",
-        "qehs-specialist-stadler-rail-ch-2"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "qehs-specialist-stadler-rail-ch-2"
-        ],
-        "en": [
-          "qehs-specialist-stadler-rail-ch-ppi2p6"
-        ],
-        "de": [
-          "qehs-specialist-stadler-rail-ch-2"
-        ],
-        "fr": [
-          "qehs-specialist-stadler-rail-ch-2"
-        ]
-      },
-      "firstSeenAt": "2026-10-30T21:44:59.903Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "qehs-specialista-stadler-rail-wallisellen": "ZH",
+          "qehs-specialist-stadler-rail-ch-2": "ZH"
+        },
+        "en": {
+          "qehs-specialist-stadler-rail-ch-ppi2p6": "ZH"
+        },
+        "de": {
+          "qehs-spezialist-stadler-rail-wallisellen-2413c0": "ZH",
+          "qehs-specialist-stadler-rail-ch-2": "ZH"
+        },
+        "fr": {
+          "qehs-specialiste-stadler-rail-wallisellen-2413c0": "ZH",
+          "qehs-specialist-stadler-rail-ch-2": "ZH"
         }
-      },
-      "streetAddress": "Wallisellen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T21:46:06.972Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "stadler-rail-99d9330fdf8b",
@@ -3422,7 +3479,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T21:45:57.001Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-023699cd6440",
@@ -3672,7 +3730,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:45:25.897Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-cd5321e95b46",
@@ -3836,7 +3895,8 @@
       "streetAddress": "St. Margrethen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:45:05.260Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-d2a4c4e2b034",
@@ -4092,7 +4152,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:44:33.061Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-674be6778582",
@@ -4175,7 +4236,8 @@
       "streetAddress": "St. Margrethen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:44:22.722Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-aa8cbd9c121d",
@@ -4356,7 +4418,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:44:01.603Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-8e877077d971",
@@ -4439,7 +4502,8 @@
       "streetAddress": "St. Margrethen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:43:51.332Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-b79a4b358648",
@@ -4593,7 +4657,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:43:19.480Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-151137c41422",
@@ -4852,7 +4917,8 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:42:48.179Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-54503841859c",
@@ -4935,7 +5001,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:42:37.964Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-b23a24c7075f",
@@ -5101,7 +5168,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:42:17.667Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-08c6c912614a",
@@ -5255,7 +5323,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:41:56.758Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-a3b73eed8fca",
@@ -5421,7 +5490,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:41:36.191Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-9e20b671ef4c",
@@ -5587,7 +5657,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:41:15.685Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-d8c44e4aefd7",
@@ -5743,7 +5814,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:40:43.642Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-87ed84d1c807",
@@ -5851,7 +5923,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:40:32.936Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-61d84f561ebf",
@@ -5972,7 +6045,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:40:21.981Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-f7a1491a0bba",
@@ -6051,7 +6125,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:40:11.114Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-86f8747c234f",
@@ -6134,7 +6209,8 @@
       "streetAddress": "St. Margrethen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:40:01.298Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-540fb14342b2",
@@ -6215,7 +6291,8 @@
       "streetAddress": "St. Margrethen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:39:50.386Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-218506254d81",
@@ -6557,7 +6634,7 @@
       "slugByLocale": {
         "it": "assistente-alle-vendite-stadler-rail-bussnang",
         "en": "sales-assistant-stadler-rail-bussnang",
-        "de": "vertriebsassistent-in-stadler-rail-ch",
+        "de": "vertriebsassistent-in-stadler-rail-bussnang",
         "fr": "assistant-e-commercial-e-stadler-rail-bussnang"
       },
       "company": "Stadler Rail",
@@ -6614,7 +6691,7 @@
           "vertriebsassistent-in-stadler-rail-bussnang"
         ],
         "de": [
-          "vertriebsassistent-in-stadler-rail-bussnang"
+          "vertriebsassistent-in-stadler-rail-ch"
         ],
         "fr": [
           "vertriebsassistent-in-stadler-rail-bussnang"
@@ -6822,7 +6899,8 @@
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:38:37.024Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-0e7732495f09",
@@ -7755,84 +7833,19 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T21:36:41.295Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadler-rail-bfa214fd04b1",
-      "slug": "system-ingegnere-cbtc-stadler-rail-wallisellen",
-      "slugByLocale": {
-        "it": "system-ingegnere-cbtc-stadler-rail-wallisellen",
-        "en": "system-ingegnere-cbtc-stadler-rail-wallisellen",
-        "de": "system-engineer-cbtc-stadler-rail-ch",
-        "fr": "system-ingenieur-cbtc-stadler-rail-wallisellen"
-      },
-      "company": "Stadler Rail",
-      "companyKey": "stadler-rail",
-      "companyDomain": "stadlerrail.com",
-      "title": "System Engineer CBTC",
-      "titleByLocale": {
-        "it": "System Ingegnere CBTC",
-        "en": "System Engineer",
-        "de": "System Engineer CBTC",
-        "fr": "System Ingénieur CBTC"
-      },
-      "description": "PROFIL\n\n- Abgeschlossene technische Ausbildung als Elektro-, Mechanik- oder Informatikingenieur (ETH/TU/FH) oder vergleichbare Ausbildung\n\n- Mehrjährige Projekterfahrung im Eisenbahnsignalwesen. Eine vorgängige Beteiligung an CBTC-Projekten ist ein grosses Plus\n\n- Kenntnisse über Eisenbahnsignalwesen-Grundsätze und -Praktiken (CBTC und/oder Interlocking)\n\n- Erfahrung im Anforderungsmanagement mit IBM Doors Next Generation (DNG) Tool\n\n- fliessende Englisch,- und Französisch- oder Deutschkenntnisse (in Wort und Schrift), weitere Sprachen sind ein grosses Plus\n\n- Teamplayer, unabhängig, ziel- und lösungsorientiert\n\n- Reisebereitschaft (bis zu 25%)\n\nAUFGABEN\n\n・Abstimmung der Kundenanforderungen mit dem generischem Produkt und Erstellung von projektspezifischer Systembeschreibung\n\n・Erstellen von projektspezifischen Dokumentationen wie Schnittstellenspezifikationen, Kundenhandbücher, Release Notes, BOM etc\n\n・Konfiguration der CBTC-Subsysteme gemäss Systemanforderungen und Projektmerkmalen\n\n・Unterstützung bei Montage, Installation, Test und Inbetriebnahme sowie bei Homologation und anderen erforderlichen Projektmassnahmen\n\n・Abstimmung mit internen Teams, Kunden, Lieferanten, Unterlieferanten und anderen Stakeholdern\n\n・Arbeit in Angebotsteams, um den technischen Teil der Angebote abzuschliessen und sicherzustellen, dass die Kundenanforderungen erfüllt werden, während die Lösung auf das generische Produkt abgestimmt ist",
-      "descriptionByLocale": {
-        "it": "PROFILO\n\n- Formazione tecnica completata come ingegnere elettrotecnico, meccanico o informatico (ETH/TU/FH) o formazione equivalente\n\n- Diversi anni di esperienza progettuale nel settore della segnalazione ferroviaria. Una precedente partecipazione a progetti CBTC costituisce un grande vantaggio\n\n- Conoscenza dei principi e delle pratiche della segnalazione ferroviaria (CBTC e/o interlocking)\n\n- Esperienza nella gestione dei requisiti con lo strumento IBM Doors Next Generation (DNG)\n\n- Conoscenza fluente dell'inglese e del francese o del tedesco (parlata e scritta); la conoscenza di altre lingue costituisce un grande vantaggio\n\n- Capacità di lavorare in squadra, autonomia, orientamento agli obiettivi e alle soluzioni\n\n- Disponibilità a viaggiare (fino al 25%)\n\nMANSIONI\n\n・Allineamento dei requisiti del cliente con il prodotto generico e redazione della descrizione del sistema specifica per il progetto\n\n・Redazione di documentazione specifica per il progetto, come specifiche delle interfacce, manuali per i clienti, note di rilascio, BOM ecc.\n\n・Configurazione dei sottosistemi CBTC in base ai requisiti di sistema e alle caratteristiche del progetto\n\n・Supporto al montaggio, all'installazione, ai test e alla messa in servizio, nonché all'omologazione e ad altre misure progettuali necessarie\n\n・Coordinamento con team interni, clienti, fornitori, subfornitori e altri stakeholder\n\n・Lavoro all'interno dei team di offerta per completare la parte tecnica delle offerte e garantire che i requisiti dei clienti siano soddisfatti, mantenendo al contempo la soluzione in linea con il prodotto generico",
-        "en": "PROFILE\n\n- Completed technical degree in electrical, mechanical or computer engineering (ETH/technical university/university of applied sciences) or equivalent education\n\n- Several years of project experience in railway signalling. Previous involvement in CBTC projects is a major plus\n\n- Knowledge of railway signalling principles and practices (CBTC and/or interlocking)\n\n- Experience in requirements management using the IBM Doors Next Generation (DNG) tool\n\n- Fluent in English and French or German (spoken and written); additional languages are a major plus\n\n- Team player, independent, goal- and solution-oriented\n\n- Willingness to travel (up to 25%)\n\nDUTIES\n\n・Aligning customer requirements with the generic product and creating project-specific system descriptions\n\n・Preparing project-specific documentation such as interface specifications, customer manuals, release notes, BOM, etc.\n\n・Configuring CBTC subsystems according to system requirements and project characteristics\n\n・Supporting assembly, installation, testing and commissioning, as well as homologation and other required project activities\n\n・Coordinating with internal teams, customers, suppliers, subcontractors and other stakeholders\n\n・Working in bid teams to complete the technical sections of bids and ensure that customer requirements are met while aligning the solution with the generic product",
-        "de": "PROFIL\n\n- Abgeschlossene technische Ausbildung als Elektro-, Mechanik- oder Informatikingenieur (ETH/TU/FH) oder vergleichbare Ausbildung\n\n- Mehrjährige Projekterfahrung im Eisenbahnsignalwesen. Eine vorgängige Beteiligung an CBTC-Projekten ist ein grosses Plus\n\n- Kenntnisse über Eisenbahnsignalwesen-Grundsätze und -Praktiken (CBTC und/oder Interlocking)\n\n- Erfahrung im Anforderungsmanagement mit IBM Doors Next Generation (DNG) Tool\n\n- fliessende Englisch,- und Französisch- oder Deutschkenntnisse (in Wort und Schrift), weitere Sprachen sind ein grosses Plus\n\n- Teamplayer, unabhängig, ziel- und lösungsorientiert\n\n- Reisebereitschaft (bis zu 25%)\n\nAUFGABEN\n\n・Abstimmung der Kundenanforderungen mit dem generischem Produkt und Erstellung von projektspezifischer Systembeschreibung\n\n・Erstellen von projektspezifischen Dokumentationen wie Schnittstellenspezifikationen, Kundenhandbücher, Release Notes, BOM etc\n\n・Konfiguration der CBTC-Subsysteme gemäss Systemanforderungen und Projektmerkmalen\n\n・Unterstützung bei Montage, Installation, Test und Inbetriebnahme sowie bei Homologation und anderen erforderlichen Projektmassnahmen\n\n・Abstimmung mit internen Teams, Kunden, Lieferanten, Unterlieferanten und anderen Stakeholdern\n\n・Arbeit in Angebotsteams, um den technischen Teil der Angebote abzuschliessen und sicherzustellen, dass die Kundenanforderungen erfüllt werden, während die Lösung auf das generische Produkt abgestimmt ist",
-        "fr": "PROFESSIONNEL\n\n- Formation technique achevée d’ingénieur en électricité, en mécanique ou en informatique (ETH/TU/FH), ou formation équivalente\n\n- Plusieurs années d’expérience de projet dans la signalisation ferroviaire. Une participation préalable à des projets CBTC constitue un grand atout\n\n- Connaissance des principes et pratiques de la signalisation ferroviaire (CBTC et/ou systèmes d’enclenchement)\n\n- Expérience en gestion des exigences avec l’outil IBM Doors Next Generation (DNG)\n\n- Maîtrise courante de l’anglais et du français ou de l’allemand (à l’oral et à l’écrit) ; d’autres langues constituent un grand atout\n\n- Esprit d’équipe, autonomie, orientation vers les objectifs et les solutions\n\n- Disponibilité pour voyager (jusqu’à 25%)\n\nTÂCHES\n\n・Harmoniser les exigences des clients avec le produit générique et rédiger une description du système spécifique au projet\n\n・Rédiger des documents spécifiques au projet, tels que des spécifications d’interfaces, des manuels clients, des notes de version, une nomenclature, etc.\n\n・Configurer les sous-systèmes CBTC conformément aux exigences système et aux caractéristiques du projet\n\n・Apporter son soutien au montage, à l’installation, aux essais et à la mise en service, ainsi qu’à l’homologation et aux autres mesures nécessaires au projet\n\n・Coordonner les activités avec les équipes internes, les clients, les fournisseurs, les sous-traitants et les autres parties prenantes\n\n・Travailler au sein d’équipes chargées des offres afin de finaliser la partie technique des offres et de veiller à ce que les exigences des clients soient satisfaites, tout en adaptant la solution au produit générique"
-      },
-      "location": "Wallisellen",
-      "canton": "ZH",
-      "url": "https://careers.stadlerrail.com/job/Wallisellen-System-Engineer-CBTC-ZH-Z-8304/1360493455/",
-      "source": "Stadler Rail Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:36:31.297Z",
-      "addressLocality": "Wallisellen",
-      "postalCode": "8304",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Rail vehicle manufacturing",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-07T02:00:00Z",
-      "postedDate": "2026-12-07T02:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.stadlerrail.com/job/Wallisellen-System-Engineer-CBTC-ZH-Z-8304/1360493455/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "system-engineer-cbtc-stadler-rail-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "system-engineer-cbtc-stadler-rail-ch"
-        ]
-      },
-      "firstSeenAt": "2026-07-15T11:32:22.532Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "system-ingegnere-cbtc-stadler-rail-wallisellen": "ZH",
+          "system-engineer-cbtc-stadler-rail-ch": "ZH"
+        },
+        "en": {
+          "system-ingegnere-cbtc-stadler-rail-wallisellen": "ZH"
+        },
+        "de": {
+          "system-engineer-cbtc-stadler-rail-ch": "ZH"
         }
-      },
-      "streetAddress": "Wallisellen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:36:31.297Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "stadler-rail-b24a03e733b0",
@@ -7942,7 +7955,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:36:21.167Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-ada5df3c3c26",
@@ -8273,7 +8287,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:35:38.814Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-38dada227e6c",
@@ -8581,7 +8596,8 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:34:57.395Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-72d6bab15199",
@@ -8667,178 +8683,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "stadler-rail-6f1020116c24",
-      "slug": "reclutamento-stadler-rail-wallisellen-381396",
-      "slugByLocale": {
-        "it": "reclutamento-stadler-rail-wallisellen-381396",
-        "en": "recruiting-stadler-rail-ch",
-        "de": "einstellung-stadler-rail-wallisellen-381396",
-        "fr": "recrutement-stadler-rail-wallisellen-381396"
-      },
-      "company": "Stadler Rail",
-      "companyKey": "stadler-rail",
-      "companyDomain": "stadlerrail.com",
-      "title": "Recruiting",
-      "titleByLocale": {
-        "it": "Reclutamento",
-        "en": "Recruiting",
-        "de": "Einstellung",
-        "fr": "Recrutement"
-      },
-      "description": "PROFILE\n\n• Engineering degree (BSc, MSc) or similar background.\n\n• Experience in the application CENELEC standards (EN50126, EN50716, EN50129) or similar.\n\n• Experience in configuration management for complex systems/software development.\n\n• Good understanding of requirements management.\n\n• Experience in the railway signalling area is an advantage.\n\n• Good analytical thinking ability, rigor and good observation skills.\n\n• Fluent in English, German is an advantage.\n\nTASKS\n\n• Maintain the Verification Plan for Signalling products and applications in compliance with CENELEC Standards.\n\n• Plan and perform Verification activities through the system development V-cycle in accordance with the Verification Plan.\n\n• Consolidate the verification results in the Verification Report for each V-cycle phase.\n\n• Carry out audits, inspections and reviews on the overall project as appropriate in various phases of the project life-cycle and define action plan to address non-compliances.\n\n• Support the coordination of independent safety assessment (ISA) activities for SIL-certification process.",
-      "descriptionByLocale": {
-        "it": "PROFILO\n\n• Laurea in ingegneria (BSc, MSc) o formazione simile.\n\n• Esperienza nell'applicazione delle norme CENELEC (EN50126, EN50716, EN50129) o simili.\n\n• Esperienza nella gestione della configurazione per sistemi complessi/lo sviluppo software.\n\n• Buona comprensione della gestione dei requisiti.\n\n• L'esperienza nel settore del segnalamento ferroviario costituisce un vantaggio.\n\n• Buone capacità di pensiero analitico, rigore e capacità di osservazione.\n\n• Ottima conoscenza dell'inglese; la conoscenza del tedesco costituisce un vantaggio.\n\nATTIVITÀ\n\n• Mantenere il Piano di verifica per i prodotti e le applicazioni di segnalamento in conformità alle norme CENELEC.\n\n• Pianificare e svolgere le attività di verifica durante il ciclo di sviluppo a V del sistema, in conformità al Piano di verifica.\n\n• Consolidare i risultati della verifica nel Rapporto di verifica per ciascuna fase del ciclo a V.\n\n• Eseguire audit, ispezioni e revisioni sull'intero progetto, secondo necessità, nelle varie fasi del ciclo di vita del progetto e definire un piano d'azione per affrontare le non conformità.\n\n• Supportare il coordinamento delle attività di valutazione indipendente della sicurezza (ISA) per il processo di certificazione SIL.",
-        "en": "PROFILE\n\n• Engineering degree (BSc, MSc) or similar background.\n\n• Experience in the application CENELEC standards (EN50126, EN50716, EN50129) or similar.\n\n• Experience in configuration management for complex systems/software development.\n\n• Good understanding of requirements management.\n\n• Experience in the railway signalling area is an advantage.\n\n• Good analytical thinking ability, rigor and good observation skills.\n\n• Fluent in English, German is an advantage.\n\nTASKS\n\n• Maintain the Verification Plan for Signalling products and applications in compliance with CENELEC Standards.\n\n• Plan and perform Verification activities through the system development V-cycle in accordance with the Verification Plan.\n\n• Consolidate the verification results in the Verification Report for each V-cycle phase.\n\n• Carry out audits, inspections and reviews on the overall project as appropriate in various phases of the project life-cycle and define action plan to address non-compliances.\n\n• Support the coordination of independent safety assessment (ISA) activities for SIL-certification process.",
-        "de": "PROFIL\n\n• Abschluss eines Ingenieurstudiums (BSc, MSc) oder vergleichbarer Hintergrund.\n\n• Erfahrung mit der Anwendung der CENELEC-Normen (EN50126, EN50716, EN50129) oder vergleichbarer Normen.\n\n• Erfahrung im Konfigurationsmanagement bei der Entwicklung komplexer Systeme/Software.\n\n• Gutes Verständnis des Anforderungsmanagements.\n\n• Erfahrung im Bereich der Eisenbahnsignaltechnik ist von Vorteil.\n\n• Gute analytische Denkfähigkeit, Sorgfalt und gute Beobachtungsgabe.\n\n• Fließende Englischkenntnisse; Deutschkenntnisse sind von Vorteil.\n\nAUFGABEN\n\n• Den Verifizierungsplan für Signaltechnikprodukte und -anwendungen gemäß den CENELEC-Normen pflegen.\n\n• Verifizierungsaktivitäten entlang des V-Zyklus der Systementwicklung gemäß dem Verifizierungsplan planen und durchführen.\n\n• Die Verifizierungsergebnisse für jede Phase des V-Zyklus im Verifizierungsbericht zusammenfassen.\n\n• Je nach Bedarf in verschiedenen Phasen des Projektlebenszyklus Audits, Inspektionen und Reviews für das Gesamtprojekt durchführen und einen Maßnahmenplan zur Behebung von Nichtkonformitäten festlegen.\n\n• Die Koordination unabhängiger Sicherheitsbewertungen (ISA) für den SIL-Zertifizierungsprozess unterstützen.",
-        "fr": "PROFIL\n\n• Diplôme d’ingénieur (BSc, MSc) ou formation similaire.\n\n• Expérience dans l’application des normes CENELEC (EN50126, EN50716, EN50129) ou normes similaires.\n\n• Expérience en gestion de configuration pour des systèmes complexes ou le développement logiciel.\n\n• Bonne compréhension de la gestion des exigences.\n\n• Une expérience dans le domaine de la signalisation ferroviaire constitue un avantage.\n\n• Bonnes capacités d’analyse, rigueur et sens de l’observation.\n\n• Maîtrise de l’anglais ; l’allemand constitue un avantage.\n\nTÂCHES\n\n• Maintenir le plan de vérification des produits et applications de signalisation conformément aux normes CENELEC.\n\n• Planifier et réaliser les activités de vérification tout au long du cycle en V de développement du système, conformément au Plan de vérification.\n\n• Consolider les résultats de vérification dans le Rapport de vérification pour chaque phase du cycle en V.\n\n• Réaliser des audits, inspections et revues de l'ensemble du projet, selon le cas, aux différentes phases du cycle de vie du projet, et définir un plan d'action pour traiter les non-conformités.\n\n• Contribuer à la coordination des activités d'évaluation indépendante de la sécurité (ISA) dans le cadre du processus de certification SIL."
-      },
-      "location": "Wallisellen",
-      "canton": "ZH",
-      "url": "https://careers.stadlerrail.com/job/Wallisellen-Recruiting-ZH-Z-8304/1380272655/",
-      "source": "Stadler Rail Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:34:35.569Z",
-      "addressLocality": "Wallisellen",
-      "postalCode": "8304",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "engineering",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Rail vehicle manufacturing",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-09T00:00:00Z",
-      "postedDate": "2026-12-09T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.stadlerrail.com/job/Wallisellen-Recruiting-ZH-Z-8304/1380272655/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "recruiting-stadler-rail-ch-5",
-        "recruiting-stadler-rail-ch-4",
-        "recruiting-stadler-rail-ch-3"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "recruiting-stadler-rail-ch-5",
-          "recruiting-stadler-rail-ch-4",
-          "recruiting-stadler-rail-ch-3"
-        ],
-        "de": [
-          "recruiting-stadler-rail-ch-5"
-        ],
-        "fr": [
-          "recruiting-stadler-rail-ch-5"
-        ]
-      },
-      "firstSeenAt": "2026-10-27T09:40:41.667Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Wallisellen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:34:35.569Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadler-rail-356f72dd1bef",
-      "slug": "reclutamento-stadler-rail-wallisellen-bfc4a9",
-      "slugByLocale": {
-        "it": "reclutamento-stadler-rail-wallisellen-bfc4a9",
-        "en": "recruiting-stadler-rail-ch",
-        "de": "einstellung-stadler-rail-wallisellen",
-        "fr": "recrutement-stadler-rail-wallisellen-bfc4a9"
-      },
-      "company": "Stadler Rail",
-      "companyKey": "stadler-rail",
-      "companyDomain": "stadlerrail.com",
-      "title": "Recruiting",
-      "titleByLocale": {
-        "it": "Reclutamento",
-        "en": "Recruiting",
-        "de": "Einstellung",
-        "fr": "Recrutement"
-      },
-      "description": "PROFILE\n\n• Engineering degree (BSc, MSc) in systems dependability or similar background.\n\n• Professional experience in the application of CENELEC standards (EN50126, EN50716, EN50129) or similar.\n\n• Experience in RAMS methodology for signalling systems is an advantage.\n\n• Collaborative, curious with good analytical skills and independent working style.\n\n• High motivation to become familiar with new technologies, processes and tools.\n\n• Fluent in English, German is an advantage.\n\nTASKS\n\n• Management of V&V planning documents in accordance with CENELEC standards (e.g. RAMS Plan, Validation Plan).\n\n• Management of RAMS and V&V activities for generic products and applications for CBTC or other signalling systems, in accordance with CENELEC V-cycle phases.\n\n• Support creation of safety demonstration documentation for complex signalling systems (e.g. FTA, FMECA, Safety Case, Validation Report).\n\n• Support safety validation for complex signalling systems requirements.\n\n• Management and coordination of independent safety assessment (ISA) activities for SIL-certification process.",
-      "descriptionByLocale": {
-        "it": "PROFILO\n\n• Laurea in ingegneria (BSc, MSc) in affidabilità dei sistemi o formazione simile.\n\n• Esperienza professionale nell’applicazione delle norme CENELEC (EN50126, EN50716, EN50129) o simili.\n\n• L’esperienza nella metodologia RAMS per i sistemi di segnalamento costituisce un vantaggio.\n\n• Collaborativo, curioso, con buone capacità analitiche e uno stile di lavoro autonomo.\n\n• Elevata motivazione a familiarizzare con nuove tecnologie, processi e strumenti.\n\n• Ottima conoscenza dell’inglese; la conoscenza del tedesco costituisce un vantaggio.\n\nATTIVITÀ\n\n• Gestione dei documenti di pianificazione V&V in conformità alle norme CENELEC (ad es. piano RAMS, piano di convalida).\n\n• Gestione delle attività RAMS e V&V per prodotti generici e applicazioni CBTC o per altri sistemi di segnalamento, in conformità alle fasi del ciclo a V CENELEC.\n\n• Supporto alla creazione della documentazione di dimostrazione della sicurezza per sistemi di segnalamento complessi (ad es. FTA, FMECA, dossier di sicurezza, rapporto di convalida).\n\n• Supporto alla convalida dei requisiti di sicurezza per sistemi di segnalamento complessi.\n\n• Gestione e coordinamento delle attività di valutazione indipendente della sicurezza (ISA) per il processo di certificazione SIL.",
-        "en": "PROFILE\n\n• Engineering degree (BSc, MSc) in systems dependability or similar background.\n\n• Professional experience in the application of CENELEC standards (EN50126, EN50716, EN50129) or similar.\n\n• Experience in RAMS methodology for signalling systems is an advantage.\n\n• Collaborative, curious with good analytical skills and independent working style.\n\n• High motivation to become familiar with new technologies, processes and tools.\n\n• Fluent in English, German is an advantage.\n\nTASKS\n\n• Management of V&V planning documents in accordance with CENELEC standards (e.g. RAMS Plan, Validation Plan).\n\n• Management of RAMS and V&V activities for generic products and applications for CBTC or other signalling systems, in accordance with CENELEC V-cycle phases.\n\n• Support creation of safety demonstration documentation for complex signalling systems (e.g. FTA, FMECA, Safety Case, Validation Report).\n\n• Support safety validation for complex signalling systems requirements.\n\n• Management and coordination of independent safety assessment (ISA) activities for SIL-certification process.",
-        "de": "PROFIL\n\n• Ingenieurabschluss (BSc, MSc) im Bereich Zuverlässigkeit von Systemen oder vergleichbarer Hintergrund.\n\n• Berufserfahrung in der Anwendung von CENELEC-Normen (EN50126, EN50716, EN50129) oder vergleichbaren Normen.\n\n• Erfahrung mit der RAMS-Methodik für Signalsysteme ist von Vorteil.\n\n• Teamfähig, neugierig, mit guten analytischen Fähigkeiten und selbstständiger Arbeitsweise.\n\n• Hohe Motivation, sich mit neuen Technologien, Prozessen und Tools vertraut zu machen.\n\n• Fließende Englischkenntnisse; Deutschkenntnisse sind von Vorteil.\n\nAUFGABEN\n\n• Verwaltung von V&V-Planungsdokumenten gemäß den CENELEC-Normen (z. B. RAMS-Plan, Validierungsplan).\n\n• Management der RAMS- und V&V-Aktivitäten für generische Produkte und Anwendungen für CBTC oder andere Signalsysteme gemäß den Phasen des CENELEC-V-Zyklus.\n\n• Unterstützung bei der Erstellung von Sicherheitsnachweisdokumentation für komplexe Signalsysteme (z. B. FTA, FMECA, Safety Case, Validierungsbericht).\n\n• Unterstützung bei der Sicherheitsvalidierung von Anforderungen an komplexe Signalsysteme.\n\n• Management und Koordination unabhängiger Sicherheitsbewertungsaktivitäten (ISA) für den SIL-Zertifizierungsprozess.",
-        "fr": "PROFIL\n\n• Diplôme d’ingénieur (BSc, MSc) en sûreté de fonctionnement des systèmes ou formation similaire.\n\n• Expérience professionnelle dans l’application des normes CENELEC (EN50126, EN50716, EN50129) ou normes similaires.\n\n• Une expérience de la méthodologie RAMS pour les systèmes de signalisation constitue un atout.\n\n• Esprit collaboratif, curiosité, bonnes capacités d’analyse et autonomie dans le travail.\n\n• Forte motivation à se familiariser avec de nouvelles technologies, de nouveaux processus et outils.\n\n• Anglais courant ; l’allemand constitue un atout.\n\nMISSIONS\n\n• Gestion des documents de planification V&V conformément aux normes CENELEC (par exemple, plan RAMS, plan de validation).\n\n• Gestion des activités RAMS et V&V pour des produits génériques et des applications CBTC ou d’autres systèmes de signalisation, conformément aux phases du cycle en V CENELEC.\n\n• Contribution à la création de la documentation de démonstration de la sécurité pour des systèmes de signalisation complexes (par exemple, FTA, FMECA, dossier de sécurité, rapport de validation).\n\n• Contribution à la validation de la sécurité des exigences relatives aux systèmes de signalisation complexes.\n\n• Gestion et coordination des activités d’évaluation indépendante de la sécurité (ISA) dans le cadre du processus de certification SIL."
-      },
-      "location": "Wallisellen",
-      "canton": "ZH",
-      "url": "https://careers.stadlerrail.com/job/Wallisellen-Recruiting-ZH-Z-8304/1380279955/",
-      "source": "Stadler Rail Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:34:24.195Z",
-      "addressLocality": "Wallisellen",
-      "postalCode": "8304",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "engineering",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Rail vehicle manufacturing",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-09T00:00:00Z",
-      "postedDate": "2026-12-09T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.stadlerrail.com/job/Wallisellen-Recruiting-ZH-Z-8304/1380279955/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "recruiting-stadler-rail-ch-4",
-        "recruiting-stadler-rail-ch-3"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "recruiting-stadler-rail-ch-4",
-          "recruiting-stadler-rail-ch-3"
-        ],
-        "de": [
-          "recruiting-stadler-rail-ch-4"
-        ],
-        "fr": [
-          "recruiting-stadler-rail-ch-4"
-        ]
-      },
-      "firstSeenAt": "2026-10-27T09:40:41.667Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Wallisellen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:34:24.195Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "stadler-rail-8895ad3accee",
       "slug": "responsabile-rams-validatore-stadler-rail-wallisellen",
       "slugByLocale": {
@@ -8919,7 +8763,8 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:34:13.436Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-62e8a646394c",
@@ -9092,7 +8937,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:33:52.552Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-0228f0399c75",
@@ -9337,7 +9183,8 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:33:18.232Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-4f28e50b9f44",
@@ -9503,7 +9350,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:32:57.799Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-031619cb014d",
@@ -9586,7 +9434,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:32:47.600Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-52f8b6495d64",
@@ -9669,7 +9518,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:32:37.744Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-034c4a1aefc1",
@@ -9883,21 +9733,31 @@
       "previousSlugs": [
         "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-rxe6wu",
         "system-engineer-cbtc-vehicle-integration-stadler-rail-ch",
-        "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen"
+        "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen",
+        "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen-d09d81c376",
+        "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-2",
+        "system-engineer-cbtc-vehicle-integration-stadler-rail-wallisellen",
+        "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-rxdnms"
       ],
       "previousSlugsByLocale": {
         "it": [
           "system-engineer-cbtc-vehicle-integration-stadler-rail-ch",
-          "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen"
+          "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen",
+          "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen-d09d81c376",
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-2"
         ],
         "en": [
-          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-rxe6wu"
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-rxe6wu",
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-wallisellen",
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-rxdnms"
         ],
         "de": [
-          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch"
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch",
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-2"
         ],
         "fr": [
-          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch"
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch",
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-2"
         ]
       },
       "firstSeenAt": "2026-11-11T21:44:09.988Z",
@@ -9917,103 +9777,27 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:32:06.422Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadler-rail-eeb6e75b3f96",
-      "slug": "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen-d09d81c376",
-      "slugByLocale": {
-        "it": "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen-d09d81c376",
-        "en": "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-rxdnms",
-        "de": "system-ingenieur-cbtc-vehicle-integration-stadler-rail-wallisellen",
-        "fr": "system-ingenieur-cbtc-vehicle-integration-stadler-rail-wallisellen"
-      },
-      "company": "Stadler Rail",
-      "companyKey": "stadler-rail",
-      "companyDomain": "stadlerrail.com",
-      "title": "System Engineer CBTC - Vehicle Integration",
-      "titleByLocale": {
-        "it": "System Ingegnere CBTC - Vehicle Integration",
-        "en": "System Engineer CBTC - Vehicle Integration",
-        "de": "System Ingenieur CBTC - Vehicle Integration",
-        "fr": "System Ingénieur CBTC - Vehicle Integration"
-      },
-      "description": "PROFILE\n\n• Completed technical education as electrical, mechanical or computer science engineer (ETH/TU/FH) or comparable training\n\n• Several years of experience in railway vehicle engineering. Any onboard signalling integration, TCMS engineering or rolling stock system engineering is a highly advantageous asset\n\n• Strong understanding of railway vehicle subsystems, especially braking, traction, DMI and TCMS\n\n• Experience with integration of signalling systems such as CBTC, ETCS, ATP, ATO or Train Protection Systems\n\n• Experience with requirements management tools such as IBM DOORS or DOORS Next Generation (DNG) is considered an advantage\n\n• Fluent English skills (written and spoken) and German language skills at minimum B2 level\n\n• Team player with strong communication skills, able to work independently in an international environment\n\nTASKS\n\n• Define, specify and manage interfaces between the CBTC onboard equipment and vehicle subsystems in accordance with product documentation and project-specific requirements\n\n• Coordinate, support and review the integration and verification of CBTC onboard equipment with rolling stock manufacturers, suppliers and signalling project teams\n\n• Create and maintain project-specific documentation such as Interface Specifications, Functional Requirement Specifications, Onboard CBTC Concept\n\n• Participate in data preparation, system configuration, testing and commissioning activities related to CBTC onboard systems\n\n• Support troubleshooting and root cause analysis of onboard integration issues during development, testing, commissioning and operation",
-      "descriptionByLocale": {
-        "it": "PROFESSIONALE\n\n• Formazione tecnica completa come ingegnere elettrico, meccanico o informatico (ETH/TU/FH) o formazione comparabile\n\n• Diversi anni di esperienza nell'ingegneria dei veicoli ferroviari. Qualsiasi integrazione di segnalazione a bordo, ingegneria TCMS o ingegneria del sistema di rolling stock è un bene altamente vantaggioso\n\n• Forte comprensione dei sottosistemi dei veicoli ferroviari, in particolare frenata, trazione, DMI e TCMS\n\n• Esperienza con l'integrazione di sistemi di segnalazione come CBTC, ETCS, ATP, ATO o Sistemi di protezione dei treni\n\n• L'esperienza con gli strumenti di gestione dei requisiti come IBM DOORS o DOORS Next Generation (DNG) è considerata un vantaggio\n\n• Competenze linguistiche fluenti (scritte e parlate) e tedesche al livello minimo B2\n\n• Giocatore di squadra con forti capacità di comunicazione, in grado di lavorare in modo indipendente in un ambiente internazionale\n\nTASKS\n\n• Definire, specificare e gestire le interfacce tra le apparecchiature di bordo CBTC e i sottosistemi del veicolo in conformità con la documentazione del prodotto e i requisiti specifici del progetto\n\n• Coordinare, supportare e rivedere l'integrazione e la verifica delle apparecchiature di bordo CBTC con produttori, fornitori e team di progetto di segnalazione\n\n• Creare e mantenere la documentazione specifica del progetto, come le specifiche dell'interfaccia, le specifiche del requisito funzionale, il concetto di CBTC di bordo\n\n• Partecipa alle attività di preparazione dei dati, configurazione del sistema, test e messa in servizio relative ai sistemi di bordo CBTC\n\n• Supporta la risoluzione dei problemi e l'analisi della causa principale dei problemi di integrazione a bordo durante lo sviluppo, il test, la messa in servizio e l'operazione",
-        "en": "PROFILE\n\n• Completed technical education as electrical, mechanical or computer science engineer (ETH/TU/FH) or comparable training\n\n• Several years of experience in railway vehicle engineering. Any onboard signalling integration, TCMS engineering or rolling stock system engineering is a highly advantageous asset\n\n• Strong understanding of railway vehicle subsystems, especially braking, traction, DMI and TCMS\n\n• Experience with integration of signalling systems such as CBTC, ETCS, ATP, ATO or Train Protection Systems\n\n• Experience with requirements management tools such as IBM DOORS or DOORS Next Generation (DNG) is considered an advantage\n\n• Fluent English skills (written and spoken) and German language skills at minimum B2 level\n\n• Team player with strong communication skills, able to work independently in an international environment\n\nTASKS\n\n• Define, specify and manage interfaces between the CBTC onboard equipment and vehicle subsystems in accordance with product documentation and project-specific requirements\n\n• Coordinate, support and review the integration and verification of CBTC onboard equipment with rolling stock manufacturers, suppliers and signalling project teams\n\n• Create and maintain project-specific documentation such as Interface Specifications, Functional Requirement Specifications, Onboard CBTC Concept\n\n• Participate in data preparation, system configuration, testing and commissioning activities related to CBTC onboard systems\n\n• Support troubleshooting and root cause analysis of onboard integration issues during development, testing, commissioning and operation",
-        "de": "PROFIL\n\n• Abgeschlossene technische Ausbildung als Elektro-, Maschinenbau- oder Informatiker (ETH/TU/FH) oder vergleichbare Ausbildung\n\n• Mehrjährige Erfahrung im Schienenfahrzeugbau. Jede fahrzeugseitige Signalisierungsintegration, TCMS-Engineering oder Fahrzeugsystemtechnik ist ein sehr vorteilhafter Vermögenswert.\n\n• Starkes Verständnis von Teilsystemen von Schienenfahrzeugen, insbesondere Bremsen, Traktion, DMI und TCMS\n\n• Erfahrung mit der Integration von Signalsystemen wie CBTC, ETCS, ATP, ATO oder Zugsicherungssystemen\n\n• Erfahrung mit Anforderungsmanagement-Tools wie IBM DOORS oder DOORS Next Generation (DNG) gilt als Vorteil\n\n• Fließende Englischkenntnisse (schriftlich und gesprochen) und Deutschkenntnisse auf mindestens B2-Niveau\n\n• Teamplayer mit starken Kommunikationsfähigkeiten, in der Lage, unabhängig in einem internationalen Umfeld zu arbeiten\n\nAUFGABEN\n\n• Festlegung, Spezifizierung und Verwaltung der Schnittstellen zwischen der fahrzeugseitigen CBTC-Ausrüstung und den Fahrzeug-Subsystemen gemäß Produktdokumentation und projektspezifischen Anforderungen\n\n• Koordinieren, unterstützen und überprüfen Sie die Integration und Verifizierung von CBTC-Bordgeräten mit Fahrzeugherstellern, Zulieferern und Signalisierungs-Projektteams\n\n• Erstellen und pflegen Sie projektspezifische Dokumentationen wie Schnittstellenspezifikationen, funktionale Anforderungsspezifikationen, Onboard CBTC Concept\n\n• Teilnahme an Datenvorbereitungs-, Systemkonfigurations-, Test- und Inbetriebnahmeaktivitäten im Zusammenhang mit CBTC-Bordsystemen\n\n• Unterstützung der Fehlersuche und Ursachenanalyse von Onboard-Integrationsproblemen während der Entwicklung, des Testens, der Inbetriebnahme und des Betriebs",
-        "fr": "PROFIL\n\n• Formation technique terminée en tant qu'ingénieur en électricité, en mécanique ou en informatique (ETH/TU/FH) ou formation comparable\n\n• Plusieurs années d'expérience en ingénierie de véhicules ferroviaires. Toute intégration de signalisation à bord, l'ingénierie TCMS ou l'ingénierie des systèmes de matériel roulant est un atout très avantageux\n\n• Connaissance approfondie des sous-systèmes des véhicules ferroviaires, en particulier le freinage, la traction, le DMI et le TCMS\n\n• Expérience de l'intégration de systèmes de signalisation tels que CBTC, ETCS, ATP, ATO ou systèmes de protection des trains\n\n• L'expérience des outils de gestion des besoins tels qu'IBM DOORS ou DOORS Next Generation (DNG) est considérée comme un avantage\n\n• Compétences en anglais (écrit et parlé) et en allemand au niveau minimum B2\n\n• Joueur d'équipe avec de solides compétences en communication, capable de travailler de façon indépendante dans un environnement international\n\nTÂCHES\n\n• Définir, spécifier et gérer les interfaces entre l'équipement embarqué de la CBTC et les sous-systèmes de véhicules conformément à la documentation du produit et aux exigences spécifiques du projet\n\n• Coordonner, appuyer et examiner l'intégration et la vérification des équipements embarqués CBTC avec les fabricants de matériel roulant, les fournisseurs et les équipes de projet de signalisation\n\n• Créer et tenir à jour des documents spécifiques au projet tels que les spécifications d'interface, les spécifications des exigences fonctionnelles, le concept CBTC embarqué\n\n• Participer à la préparation des données, à la configuration des systèmes, aux essais et à la mise en service des systèmes embarqués CBTC\n\n• Prise en charge du dépannage et de l'analyse des causes profondes des problèmes d'intégration embarqués pendant le développement, l'essai, la mise en service et l'exploitation"
-      },
-      "location": "Wallisellen",
-      "canton": "ZH",
-      "url": "https://careers.stadlerrail.com/job/Wallisellen-System-Engineer-CBTC-Vehicle-Integration-ZH-Z-8304/1376614155/",
-      "source": "Stadler Rail Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:31:55.234Z",
-      "addressLocality": "Wallisellen",
-      "postalCode": "8304",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Rail vehicle manufacturing",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-11T00:00:00Z",
-      "postedDate": "2026-11-11T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.stadlerrail.com/job/Wallisellen-System-Engineer-CBTC-Vehicle-Integration-ZH-Z-8304/1376614155/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-2",
-        "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen-cef87ce417",
-        "system-engineer-cbtc-vehicle-integration-stadler-rail-ch",
-        "system-engineer-cbtc-vehicle-integration-stadler-rail-wallisellen",
-        "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-2",
-          "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen-cef87ce417",
-          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch",
-          "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen"
-        ],
-        "en": [
-          "system-engineer-cbtc-vehicle-integration-stadler-rail-wallisellen",
-          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch"
-        ],
-        "de": [
-          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-2",
-          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch"
-        ],
-        "fr": [
-          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-2",
-          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-11T21:44:09.988Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen-d09d81c376": "ZH",
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-2": "ZH",
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch": "ZH",
+          "system-ingegnere-cbtc-vehicle-integration-stadler-rail-wallisellen": "ZH"
+        },
+        "en": {
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-wallisellen": "ZH",
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-rxdnms": "ZH"
+        },
+        "de": {
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-2": "ZH",
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch": "ZH"
+        },
+        "fr": {
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch-2": "ZH",
+          "system-engineer-cbtc-vehicle-integration-stadler-rail-ch": "ZH"
         }
-      },
-      "streetAddress": "Wallisellen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:31:55.234Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "stadler-rail-b9259fe1e40f",
@@ -10202,164 +9986,26 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:31:33.711Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadler-rail-cd0a1fb9c2ae",
-      "slug": "reclutamento-stadler-rail-wallisellen",
-      "slugByLocale": {
-        "it": "reclutamento-stadler-rail-wallisellen",
-        "en": "recruiting-stadler-rail-wallisellen",
-        "de": "recruiting-stadler-rail-ch",
-        "fr": "recrutement-stadler-rail-wallisellen"
-      },
-      "company": "Stadler Rail",
-      "companyKey": "stadler-rail",
-      "companyDomain": "stadlerrail.com",
-      "title": "Testing & Commissioning Engineer",
-      "titleByLocale": {
-        "it": "Testing & Commissioning Ingegnere",
-        "en": "Testing and Commissioning Engineer",
-        "de": "Testing & Commissioning Engineer",
-        "fr": "Testing & Commissioning Ingénieur"
-      },
-      "description": "PROFILE\n\n•\nAbschluss in Elektrotechnik oder Maschinenbau (TU/FH) oder vergleichbare Fachausbildung\n\n•\nMehrjährige praktische Arbeit im Industriebereich, vorzugsweise im Schienenverkehr\n\n•\nErfahrung in Inbetriebsetzung, Prüfung und Störungsbehebung\n\n•\nErfahrung in der Erstellung, Prüfung und Pflege technischer Dokumentation\n\n•\nErfahrung im Anforderungsmanagement (IBM DNG, PLM oder ähnlich)\n\n•\nKenntnisse über Eisenbahnsignalwesen-Systeme (CBTC und/oder Mainline-Stellwerk) sind ein grosser Vorteil\n\n•\nTeamplayer, lösungsorientiert und flexibel für Nachtarbeit und Reisen sein\n\n•\nSehr gut Deutschsprachkenntnisse sind zwingend notwendig, zusätzlich Englisch und Französisch von grossem Vorteil\n\nTASKS\n\n•\nEntwicklung, Pflege und Aktualisierung von T&C-Verfahren, Prüfspezifikationen und Workflows zur Sicherstellung einer konsistenten Ausführung\n\n•\nKoordinieren, Ausführen und Protokollieren von Systembereitstellungen und Feldtests basierend auf freigegebener Testdokumentation vor Ort\n\n•\nVerwaltung von Hard- und Software-Konfigurationen vor Ort, Sicherstellung einer ordnungsgemässen Dokumentation und Versionskontrolle\n\n•\nErfassung und Analyse von Vorfällen und Nachverfolgung von Risikominderungsmassnahmen und Korrekturmassnahmen\n\n•\nFehlerbehebung und Behebung technischer Probleme in enger Zusammenarbeit mit dem Engineering, dem Projektleiter und dem Kunden\n\n•\nElektrische und mechanische Änderungen planen und Komponenten in Abstimmung mit Engineering und Projektleiter beschaffen\n\n•\nDurchführen oder Unterstützen anderer Feldaktivitäten (Tests, begrenzte elektrische und mechanische Änderungen und mehr), einschliesslich Arbeiten an Gleisen\n\n•\nEnge Zusammenarbeit mit dem Kunden und den Inbetriebnahmeteams",
-      "descriptionByLocale": {
-        "it": "PROFILO\n\n•\nLaurea in ingegneria elettrica o meccanica (TU/FH) oppure formazione professionale equivalente\n\n•\nDiversi anni di esperienza pratica in ambito industriale, preferibilmente nel settore ferroviario\n\n•\nEsperienza nella messa in servizio, nei collaudi e nella risoluzione dei guasti\n\n•\nEsperienza nella redazione, verifica e gestione della documentazione tecnica\n\n•\nEsperienza nella gestione dei requisiti (IBM DNG, PLM o simili)\n\n•\nLa conoscenza dei sistemi di segnalamento ferroviario (CBTC e/o apparati centrali mainline) costituisce un grande vantaggio\n\n•\nEssere una persona che sa lavorare in squadra, orientata alle soluzioni e disponibile a lavorare di notte e a viaggiare\n\n•\nUn'ottima conoscenza del tedesco è indispensabile; la conoscenza dell'inglese e del francese costituisce un grande vantaggio\n\nMANSIONI\n\n•\nSviluppare, gestire e aggiornare procedure di T&C, specifiche di collaudo e flussi di lavoro per garantire un'esecuzione coerente\n\n•\nCoordinare, eseguire e documentare in loco la messa in servizio dei sistemi e i test sul campo, sulla base della documentazione di test approvata\n\n•\nGestire in loco le configurazioni hardware e software, garantendo una documentazione adeguata e il controllo delle versioni\n\n•\nRegistrare e analizzare gli incidenti e monitorare le misure di mitigazione dei rischi e le azioni correttive\n\n•\nIndividuare e risolvere i problemi tecnici in stretta collaborazione con il reparto Engineering, il responsabile di progetto e il cliente\n\n•\nPianificare le modifiche elettriche e meccaniche e procurare i componenti in accordo con il reparto Engineering e il responsabile di progetto\n\n•\nSvolgere o supportare altre attività sul campo (test, modifiche elettriche e meccaniche limitate e altro), compresi i lavori sui binari\n\n•\nCollaborare a stretto contatto con il cliente e con i team di messa in servizio",
-        "en": "PROFILE\n\n•\nDegree in electrical engineering or mechanical engineering (TU/FH) or comparable vocational training\n\n•\nSeveral years of practical work in the industrial sector, preferably in rail transport\n\n•\nExperience in commissioning, testing and troubleshooting\n\n•\nExperience in creating, reviewing and maintaining technical documentation\n\n•\nExperience in requirements management (IBM DNG, PLM or similar)\n\n•\nKnowledge of railway signalling systems (CBTC and/or Mainline interlocking) is a major advantage\n\n•\nBe a team player, solution-oriented and flexible for night work and travel\n\n•\nVery good German language skills are essential; English and French are an additional major advantage\n\nTASKS\n\n•\nDeveloping, maintaining and updating T&C procedures, test specifications and workflows to ensure consistent execution\n\n•\nCoordinating, carrying out and recording system deployments and field tests on site based on approved test documentation\n\n•\nManaging hardware and software configurations on site, ensuring proper documentation and version control\n\n•\nRecording and analyzing incidents and tracking risk mitigation and corrective actions\n\n•\nTroubleshooting and resolving technical issues in close collaboration with Engineering, the Project Manager and the customer\n\n•\nPlanning electrical and mechanical modifications and procuring components in coordination with Engineering and the Project Manager\n\n•\nConducting or supporting other field activities (tests, limited electrical and mechanical modifications, and more), including work on tracks\n\n•\nWorking closely with the customer and commissioning teams",
-        "de": "PROFILE\n\n•\nAbschluss in Elektrotechnik oder Maschinenbau (TU/FH) oder vergleichbare Fachausbildung\n\n•\nMehrjährige praktische Arbeit im Industriebereich, vorzugsweise im Schienenverkehr\n\n•\nErfahrung in Inbetriebsetzung, Prüfung und Störungsbehebung\n\n•\nErfahrung in der Erstellung, Prüfung und Pflege technischer Dokumentation\n\n•\nErfahrung im Anforderungsmanagement (IBM DNG, PLM oder ähnlich)\n\n•\nKenntnisse über Eisenbahnsignalwesen-Systeme (CBTC und/oder Mainline-Stellwerk) sind ein grosser Vorteil\n\n•\nTeamplayer, lösungsorientiert und flexibel für Nachtarbeit und Reisen sein\n\n•\nSehr gut Deutschsprachkenntnisse sind zwingend notwendig, zusätzlich Englisch und Französisch von grossem Vorteil\n\nTASKS\n\n•\nEntwicklung, Pflege und Aktualisierung von T&C-Verfahren, Prüfspezifikationen und Workflows zur Sicherstellung einer konsistenten Ausführung\n\n•\nKoordinieren, Ausführen und Protokollieren von Systembereitstellungen und Feldtests basierend auf freigegebener Testdokumentation vor Ort\n\n•\nVerwaltung von Hard- und Software-Konfigurationen vor Ort, Sicherstellung einer ordnungsgemässen Dokumentation und Versionskontrolle\n\n•\nErfassung und Analyse von Vorfällen und Nachverfolgung von Risikominderungsmassnahmen und Korrekturmassnahmen\n\n•\nFehlerbehebung und Behebung technischer Probleme in enger Zusammenarbeit mit dem Engineering, dem Projektleiter und dem Kunden\n\n•\nElektrische und mechanische Änderungen planen und Komponenten in Abstimmung mit Engineering und Projektleiter beschaffen\n\n•\nDurchführen oder Unterstützen anderer Feldaktivitäten (Tests, begrenzte elektrische und mechanische Änderungen und mehr), einschliesslich Arbeiten an Gleisen\n\n•\nEnge Zusammenarbeit mit dem Kunden und den Inbetriebnahmeteams",
-        "fr": "PROFIL\n\n•\nDiplôme en génie électrique ou en génie mécanique (TU/FH), ou formation professionnelle spécialisée équivalente\n\n•\nPlusieurs années d’expérience pratique dans le secteur industriel, de préférence dans le domaine ferroviaire\n\n•\nExpérience en mise en service, en essais et en dépannage\n\n•\nExpérience dans l’élaboration, la vérification et la mise à jour de documentation technique\n\n•\nExpérience en gestion des exigences (IBM DNG, PLM ou équivalent)\n\n•\nDes connaissances des systèmes de signalisation ferroviaire (CBTC et/ou postes d’aiguillage de ligne principale) constituent un grand avantage\n\n•\nAvoir l’esprit d’équipe, être orienté solutions et flexible pour le travail de nuit et les déplacements\n\n•\nUne très bonne maîtrise de l’allemand est indispensable ; la maîtrise de l’anglais et du français constitue un grand avantage\n\nTÂCHES\n\n•\nÉlaborer, maintenir et mettre à jour les procédures T&C, les spécifications d’essai et les workflows afin de garantir une exécution cohérente\n\n•\nCoordonner, exécuter et consigner sur site les déploiements de systèmes et les essais sur le terrain, sur la base de la documentation d’essai approuvée\n\n•\nGérer sur site les configurations matérielles et logicielles, et veiller à ce que la documentation soit correctement tenue et que le contrôle des versions soit assuré\n\n•\nRecueillir et analyser les incidents, et assurer le suivi des mesures d’atténuation des risques et des actions correctives\n\n•\nDiagnostiquer et résoudre les problèmes techniques en étroite collaboration avec l’ingénierie, le chef de projet et le client\n\n•\nPlanifier les modifications électriques et mécaniques et se procurer les composants en coordination avec l’ingénierie et le chef de projet\n\n•\nRéaliser ou soutenir d’autres activités sur le terrain (essais, modifications électriques et mécaniques limitées, et plus encore), y compris des travaux sur les voies\n\n•\nCollaborer étroitement avec le client et les équipes de mise en service"
-      },
-      "location": "Wallisellen",
-      "canton": "ZH",
-      "url": "https://careers.stadlerrail.com/job/Wallisellen-Testing-&-Commissioning-Engineer-ZH-Z-8304/1349951055/",
-      "source": "Stadler Rail Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:31:23.389Z",
-      "addressLocality": "Wallisellen",
-      "postalCode": "8304",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Rail vehicle manufacturing",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-10T02:00:00Z",
-      "postedDate": "2026-12-10T02:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.stadlerrail.com/job/Wallisellen-Testing-&-Commissioning-Engineer-ZH-Z-8304/1349951055/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "de": [
-          "testing-commissioning-engineer-stadler-rail-ch"
-        ],
-        "it": [
-          "testing-commissioning-engineer-stadler-rail-ch"
-        ]
-      },
-      "previousSlugs": [
-        "testing-commissioning-engineer-stadler-rail-ch"
-      ],
-      "firstSeenAt": "2026-06-10T07:53:08.867Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "reclutamento-stadler-rail-wallisellen": "ZH",
+          "testing-commissioning-engineer-stadler-rail-ch": "ZH",
+          "testing-commissioning-ingegnere-stadler-rail-wallisellen": "ZH"
+        },
+        "en": {
+          "recruiting-stadler-rail-wallisellen": "ZH",
+          "testing-commissioning-ingegnere-stadler-rail-wallisellen": "ZH"
+        },
+        "de": {
+          "recruiting-stadler-rail-ch": "ZH",
+          "testing-commissioning-engineer-stadler-rail-ch": "ZH"
+        },
+        "fr": {
+          "recrutement-stadler-rail-wallisellen": "ZH",
+          "testing-commissioning-ingenieur-stadler-rail-wallisellen": "ZH"
         }
-      },
-      "streetAddress": "Wallisellen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T21:31:23.389Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadler-rail-92c482a57849",
-      "slug": "testing-commissioning-ingegnere-stadler-rail-wallisellen",
-      "slugByLocale": {
-        "it": "testing-commissioning-ingegnere-stadler-rail-wallisellen",
-        "en": "testing-commissioning-ingegnere-stadler-rail-wallisellen",
-        "de": "testing-commissioning-engineer-stadler-rail-ch",
-        "fr": "testing-commissioning-ingenieur-stadler-rail-wallisellen"
-      },
-      "company": "Stadler Rail",
-      "companyKey": "stadler-rail",
-      "companyDomain": "stadlerrail.com",
-      "title": "Testing & Commissioning Engineer",
-      "titleByLocale": {
-        "it": "Testing & Commissioning Ingegnere",
-        "en": "Testing and Commissioning Engineer",
-        "de": "Testing & Commissioning Engineer",
-        "fr": "Testing & Commissioning Ingénieur"
-      },
-      "description": "PROFIL\n\n• Abschluss Elektrotechnik oder Maschinenbau (TU/FH) oder vergleichbare Fachausbildung\n\n• Mehrjährige praktische Arbeit im Industriebereich, vorzugsweise im Schienenverkehr\n\n• Erfahrung in Inbetriebsetzung, Prüfung und Störungsbehebung\n\n• Erfahrung in der Erstellung, Prüfung und Pflege technischer Dokumentation\n\n• Erfahrung im Anforderungsmanagement (IBM DNG, PLM oder ähnlich)\n\n• Kenntnisse über Eisenbahnsicherungs-Systeme (CBTC und/oder Mainline-Stellwerk) sind ein grosser Vorteil\n\n• Teamplayer, lösungsorientiert und flexibel für Nachtarbeit und Reisen sein\n\n• Verhandlungssichere Englischkenntnisse sind zwingend nötig, Deutsch und/oder Französisch fliessend\n\nAUFGABEN\n\n• Entwicklung, Pflege und Aktualisierung von T&C-Verfahren, Prüfspezifikationen und Workflows zur Sicherstellung einer konsistenten Ausführung\n\n• Koordinieren, Ausführen und Protokollieren von Systembereitstellungen und Feldtests basierend auf freigegebener Testdokumentation vor Ort\n\n• Verwaltung von Hard- und Software-Konfigurationen vor Ort, Sicherstellung einer ordnungsgemässen Dokumentation und Versionskontrolle\n\n• Erfassung und Analyse von Vorfällen und Nachverfolgung von Risikominderungsmassnahmen und Korrekturmassnahmen\n\n• Fehlerbehebung und Behebung technischer Probleme in enger Zusammenarbeit mit dem Engineering, dem Projektleiter und dem Kunden\n\n• Elektrische und mechanische Änderungen planen und Komponenten in Abstimmung mit Engineering und Projektleiter beschaffen\n\n• Durchführen oder Unterstützen anderer Feldaktivitäten (Tests, begrenzte elektrische und mechanische Änderungen und mehr), einschliesslich Arbeiten an Gleisen\n\n• Enge Zusammenarbeit mit dem Kunden und den Inbetriebnahmeteams",
-      "descriptionByLocale": {
-        "it": "PROFILO\n\n• Laurea in ingegneria elettrica o meccanica (TU/FH) o formazione professionale equivalente\n\n• Esperienza pratica pluriennale in ambito industriale, preferibilmente nel trasporto ferroviario\n\n• Esperienza nella messa in servizio, nel collaudo e nella risoluzione dei guasti\n\n• Esperienza nella redazione, verifica e gestione della documentazione tecnica\n\n• Esperienza nella gestione dei requisiti (IBM DNG, PLM o simili)\n\n• La conoscenza dei sistemi di sicurezza ferroviaria (CBTC e/o apparato di interlocking Mainline) costituisce un grande vantaggio\n\n• Essere una persona orientata al lavoro di squadra e alle soluzioni, flessibile per il lavoro notturno e le trasferte\n\n• È indispensabile una conoscenza dell’inglese a livello negoziale; è richiesta la padronanza fluente del tedesco e/o del francese\n\nMANSIONI\n\n• Sviluppo, manutenzione e aggiornamento di procedure T&C, specifiche di test e workflow per garantire un'esecuzione coerente\n\n• Coordinare, eseguire e documentare le implementazioni di sistema e i test sul campo in loco, sulla base della documentazione di test approvata\n\n• Gestire le configurazioni hardware e software in loco, assicurando una documentazione adeguata e il controllo delle versioni\n\n• Registrare e analizzare gli incidenti e monitorare le misure di mitigazione dei rischi e le azioni correttive\n\n• Risolvere problemi e guasti tecnici in stretta collaborazione con il team di ingegneria, il responsabile di progetto e il cliente\n\n• Pianificare modifiche elettriche e meccaniche e procurare i componenti in coordinamento con il team di ingegneria e il responsabile di progetto\n\n• Svolgere o supportare altre attività sul campo (test, modifiche elettriche e meccaniche limitate e altro), compresi i lavori sui binari\n\n• Stretta collaborazione con il cliente e i team di messa in servizio",
-        "en": "PROFILE\n\n• Degree in electrical engineering or mechanical engineering (TU/FH) or equivalent technical training\n\n• Several years of practical work in the industrial sector, preferably in rail transport\n\n• Experience in commissioning, testing and troubleshooting\n\n• Experience in creating, reviewing and maintaining technical documentation\n\n• Experience in requirements management (IBM DNG, PLM or similar)\n\n• Knowledge of railway signalling systems (CBTC and/or mainline interlocking) is a major advantage\n\n• Be a team player, solution-oriented and flexible for night work and travel\n\n• Fluent English required for negotiations; fluent German and/or French\n\nTASKS\n\n• Developing, maintaining and updating T&C procedures, test specifications and workflows to ensure consistent execution\n\n• Coordinating, carrying out and documenting system deployments and field tests on site based on approved test documentation\n\n• Managing hardware and software configurations on site, ensuring proper documentation and version control\n\n• Recording and analysing incidents and tracking risk mitigation and corrective actions\n\n• Troubleshooting and resolving technical issues in close collaboration with Engineering, the Project Manager and the customer\n\n• Planning electrical and mechanical modifications and procuring components in coordination with Engineering and the Project Manager\n\n• Carrying out or supporting other field activities (tests, limited electrical and mechanical modifications and more), including work on tracks\n\n• Working closely with the customer and commissioning teams",
-        "de": "PROFIL\n\n• Abschluss Elektrotechnik oder Maschinenbau (TU/FH) oder vergleichbare Fachausbildung\n\n• Mehrjährige praktische Arbeit im Industriebereich, vorzugsweise im Schienenverkehr\n\n• Erfahrung in Inbetriebsetzung, Prüfung und Störungsbehebung\n\n• Erfahrung in der Erstellung, Prüfung und Pflege technischer Dokumentation\n\n• Erfahrung im Anforderungsmanagement (IBM DNG, PLM oder ähnlich)\n\n• Kenntnisse über Eisenbahnsicherungs-Systeme (CBTC und/oder Mainline-Stellwerk) sind ein grosser Vorteil\n\n• Teamplayer, lösungsorientiert und flexibel für Nachtarbeit und Reisen sein\n\n• Verhandlungssichere Englischkenntnisse sind zwingend nötig, Deutsch und/oder Französisch fliessend\n\nAUFGABEN\n\n• Entwicklung, Pflege und Aktualisierung von T&C-Verfahren, Prüfspezifikationen und Workflows zur Sicherstellung einer konsistenten Ausführung\n\n• Koordinieren, Ausführen und Protokollieren von Systembereitstellungen und Feldtests basierend auf freigegebener Testdokumentation vor Ort\n\n• Verwaltung von Hard- und Software-Konfigurationen vor Ort, Sicherstellung einer ordnungsgemässen Dokumentation und Versionskontrolle\n\n• Erfassung und Analyse von Vorfällen und Nachverfolgung von Risikominderungsmassnahmen und Korrekturmassnahmen\n\n• Fehlerbehebung und Behebung technischer Probleme in enger Zusammenarbeit mit dem Engineering, dem Projektleiter und dem Kunden\n\n• Elektrische und mechanische Änderungen planen und Komponenten in Abstimmung mit Engineering und Projektleiter beschaffen\n\n• Durchführen oder Unterstützen anderer Feldaktivitäten (Tests, begrenzte elektrische und mechanische Änderungen und mehr), einschliesslich Arbeiten an Gleisen\n\n• Enge Zusammenarbeit mit dem Kunden und den Inbetriebnahmeteams",
-        "fr": "PROFESSIONNEL\n\n• Diplôme en électrotechnique ou en génie mécanique (TU/FH) ou formation professionnelle équivalente\n\n• Plusieurs années d’expérience pratique dans le secteur industriel, de préférence dans le transport ferroviaire\n\n• Expérience en mise en service, essais et dépannage\n\n• Expérience dans la rédaction, la vérification et la mise à jour de la documentation technique\n\n• Expérience en gestion des exigences (IBM DNG, PLM ou équivalent)\n\n• Des connaissances des systèmes de sécurité ferroviaire (CBTC et/ou poste d’aiguillage Mainline) constituent un grand avantage\n\n• Vous aimez travailler en équipe, avez le sens des solutions et êtes flexible pour le travail de nuit et les déplacements\n\n• Une maîtrise de l’anglais au niveau professionnel est indispensable ; l’allemand et/ou le français doivent être courants\n\nMISSIONS\n\n• Développement, entretien et mise à jour des procédures T&C, des spécifications de test et des workflows afin de garantir une exécution cohérente\n\n• Coordination, exécution et consignation des déploiements de systèmes et des essais sur le terrain, sur site, sur la base de la documentation de test approuvée\n\n• Gestion des configurations matérielles et logicielles sur site, en veillant à la bonne tenue de la documentation et au contrôle des versions\n\n• Enregistrement et analyse des incidents, et suivi des mesures d'atténuation des risques et des mesures correctives\n\n• Dépannage et résolution des problèmes techniques en étroite collaboration avec l'ingénierie, le chef de projet et le client\n\n• Planification des modifications électriques et mécaniques et approvisionnement en composants en coordination avec l'ingénierie et le chef de projet\n\n• Réalisation ou soutien d'autres activités sur le terrain (tests, modifications électriques et mécaniques limitées et plus encore), y compris des travaux sur les voies ferrées\n\n• Collaboration étroite avec le client et les équipes de mise en service"
-      },
-      "location": "Wallisellen",
-      "canton": "ZH",
-      "url": "https://careers.stadlerrail.com/job/Wallisellen-Testing-&-Commissioning-Engineer-ZH-Z-8304/1349950855/",
-      "source": "Stadler Rail Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:31:12.693Z",
-      "addressLocality": "Wallisellen",
-      "postalCode": "8304",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Rail vehicle manufacturing",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-10T02:00:00Z",
-      "postedDate": "2026-12-10T02:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.stadlerrail.com/job/Wallisellen-Testing-&-Commissioning-Engineer-ZH-Z-8304/1349950855/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "testing-commissioning-engineer-stadler-rail-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "testing-commissioning-engineer-stadler-rail-ch"
-        ]
-      },
-      "firstSeenAt": "2026-06-10T07:53:08.867Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Wallisellen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T21:31:12.693Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "stadler-rail-167dce81fb74",
@@ -10529,7 +10175,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:30:51.668Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-70d92a99d311",
@@ -10695,180 +10342,6 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:30:30.278Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadler-rail-a1970ed7f795",
-      "slug": "system-test-ingegnere-stadler-rail-olten-4ea7fb1eed",
-      "slugByLocale": {
-        "it": "system-test-ingegnere-stadler-rail-olten-4ea7fb1eed",
-        "en": "system-test-engineer-stadler-rail-ch-2-re65kw",
-        "de": "system-test-engineer-stadler-rail-olten",
-        "fr": "system-test-ingenieur-stadler-rail-olten"
-      },
-      "company": "Stadler Rail",
-      "companyKey": "stadler-rail",
-      "companyDomain": "stadlerrail.com",
-      "title": "System Test Engineer",
-      "titleByLocale": {
-        "it": "System Test Ingegnere",
-        "en": "System Test Engineer",
-        "de": "System Test Engineer",
-        "fr": "System Test Ingénieur"
-      },
-      "description": "PROFIL\n\n•\nTechnische Ausbildung auf Stufe FH, ETH, Uni oder eine vergleichbare Weiterbildung mit entsprechender Berufserfahrung im technischen Umfeld\n\n•\nErfahrung im Testen, Analysieren und Validieren komplexer technischer Systeme, idealerweise in der Bahn-, Leit- und Sicherungs- oder Automatisierungstechnik\n\n•\nGute Kenntnisse von elektronischen Stellwerken (ESTW) sowie ein solides Verständnis von Systemarchitekturen, Schnittstellen und Kommunikationsprotokollen\n\n•\nErfahrung in der Planung, Durchführung und Dokumentation von System-, Integrations- und Abnahmetests\n\n•\nAnalytische Denkweise, hohe Qualitäts- und Sicherheitsorientierung sowie eine strukturierte und selbstständige Arbeitsweise\n\n•\nTeamfähige Persönlichkeit mit ausgeprägten Kommunikationsfähigkeiten und Freude an der Zusammenarbeit mit Engineering, Entwicklung, Projektteams und Kunden\n\n•\nSehr gute Deutsch- oder Französischkenntnisse sowie gute Kenntnisse der jeweils anderen Sprache; Englischkenntnisse sind von Vorteil\n\n•\nBereitschaft zu regelmässigen Einsätzen auf Kundenanlagen sowie gelegentlichen Nacht- und WochenendeinsätzenFührerausweis Kategorie B\n\nVon Vorteil\n\n• Erfahrung mit Test- und Fehlermanagement-Tools\n\n• Kenntnisse relevanter Bahnnormen (z. B. CENELEC)\n\n• Erfahrung bei Inbetriebsetzungen und mit automatisierten Testverfahren\n\nAUFGABEN\n\n• Planung, Durchführung, Auswertung und Dokumentation von Tests in Realisierungsprojekten\n\n• Durchführung manueller und automatisierter Tests im Labor sowie auf Kundenanlagen vor Ort\n\n• Analyse von Test-, Betriebs- und Diagnosedaten sowie Durchführung von Fehleranalysen an bestehenden Anlagen\n\n• Erstellung und Pflege von Testfällen, Testdokumentationen und Verifikationsnachweisen\n\n• Mitarbeit bei der Definition und Optimierung von Teststrategien, Testmethoden und Testwerkzeugen\n\n• Unterstützung bei der Konfiguration und Parametrierung von ESTW-Systemen gemäss Projekt- und Systemanforderungen\n\n• Technische Unterstützung der Projektteams während Realisierung, Inbetriebsetzung, Abnahme und Homologation\n\n• Sicherstellung normenkonformer, wirtschaftlicher und kundenorientierter Lösungen unter Einhaltung der Qualitätsanforderungen\n\n• Unterstützung bei Montage-, Installations- und Inbetriebsetzungsarbeiten sowie weiteren projektbezogenen Tätigkeiten",
-      "descriptionByLocale": {
-        "it": "PROFESSIONALE\n\n•\nFormazione tecnica a livello FH, ETH, Uni o un'ulteriore formazione comparabile con corrispondente esperienza professionale nell'ambiente tecnico\n\n•\nEsperienza nella sperimentazione, analisi e validazione di sistemi tecnici complessi, idealmente nella tecnologia ferroviaria, di controllo e di sicurezza o di automazione\n\n•\nBuona conoscenza delle caselle di segnale elettroniche (ESTW) e una solida comprensione di architetture di sistema, interfacce e protocolli di comunicazione\n\n•\nEsperienza nella pianificazione, attuazione e documentazione dei test di sistema, integrazione e accettazione\n\n•\nIl pensiero analitico, l'orientamento di alta qualità e sicurezza, nonché un metodo di lavoro strutturato e indipendente\n\n•\nTeam capace personalità con forti capacità di comunicazione e godere di lavorare con ingegneria, sviluppo, team di progetto e clienti\n\n•\nConoscenza molto buona del tedesco o del francese e buona conoscenza dell'altra lingua; Le competenze in inglese sono vantaggiose\n\n•\nProntezza per incarichi regolari sulle strutture clienti, nonché occasionale notte e fine settimana patente di guida categoria B\n\nVantaggi\n\n• Esperienza con strumenti di test e gestione degli errori\n\n• Conoscenza degli standard ferroviari rilevanti (ad es. CENELEC)\n\n• Esperienza nella messa in servizio e con procedure di test automatizzate\n\nTASKS\n\n• Pianificazione, attuazione, valutazione e documentazione dei test in progetti di attuazione\n\n• Effettuare test manuali e automatizzati in laboratorio e sulle strutture dei clienti in loco\n\n• Analisi dei dati di test, operativi e diagnostici e analisi degli errori sugli impianti esistenti\n\n• Preparazione e manutenzione di casi di prova, documentazione di prova e prove di verifica\n\n• Partecipazione alla definizione e ottimizzazione di strategie di test, metodi di test e strumenti di test\n\n• Supporto per la configurazione e la parametrizzazione dei sistemi ESTW secondo i requisiti di progetto e di sistema\n\n• Supporto tecnico dei team di progetto durante l'implementazione, la messa in servizio, l'accettazione e l'omologazione\n\n• Garantire soluzioni conformi agli standard, economiche e orientate al cliente nel rispetto dei requisiti di qualità\n\n• Supporto per l'assemblaggio, l'installazione, la messa in servizio e altre attività connesse al progetto",
-        "en": "PROFILE\n\n•\nTechnical training at FH, ETH, Uni level or comparable further education with corresponding professional experience in the technical environment\n\n•\nExperience in testing, analyzing and validating complex technical systems, ideally in railway, control and safety or automation technology\n\n•\nGood knowledge of electronic signal boxes (ESTW) and a solid understanding of system architectures, interfaces and communication protocols\n\n•\nExperience in the planning, implementation and documentation of system, integration and acceptance tests\n\n•\nAnalytical thinking, high quality and safety orientation as well as a structured and independent working method\n\n•\nTeam capable personality with strong communication skills and enjoy working with engineering, development, project teams and customers\n\n•\nVery good knowledge of German or French as well as good knowledge of the other language; English skills are beneficial\n\n•\nReadiness for regular assignments on customer facilities as well as occasional night and weekend driving licence category B\n\nBenefits\n\n• Experience with test and error management tools\n\n• Knowledge of relevant railway standards (e.g. CENELEC)\n\n• Experience in commissioning and with automated test procedures\n\nTASKS\n\n• Planning, implementation, evaluation and documentation of tests in implementation projects\n\n• Carrying out manual and automated tests in the laboratory and on customer facilities on site\n\n• Analysis of test, operational and diagnostic data as well as error analysis on existing plants\n\n• Preparation and maintenance of test cases, test documentation and verification evidence\n\n• Participation in the definition and optimization of test strategies, test methods and test tools\n\n• Support for the configuration and parameterization of ESTW systems according to project and system requirements\n\n• Technical support of the project teams during implementation, commissioning, acceptance and homologation\n\n• Ensuring standards-compliant, economical and customer-oriented solutions in compliance with quality requirements\n\n• Support for assembly, installation, commissioning and other project-related activities",
-        "de": "PROFIL\n\n•\nTechnische Ausbildung auf Stufe FH, ETH, Uni oder eine vergleichbare Weiterbildung mit entsprechender Berufserfahrung im technischen Umfeld\n\n•\nErfahrung im Testen, Analysieren und Validieren komplexer technischer Systeme, idealerweise in der Bahn-, Leit- und Sicherungs- oder Automatisierungstechnik\n\n•\nGute Kenntnisse von elektronischen Stellwerken (ESTW) sowie ein solides Verständnis von Systemarchitekturen, Schnittstellen und Kommunikationsprotokollen\n\n•\nErfahrung in der Planung, Durchführung und Dokumentation von System-, Integrations- und Abnahmetests\n\n•\nAnalytische Denkweise, hohe Qualitäts- und Sicherheitsorientierung sowie eine strukturierte und selbstständige Arbeitsweise\n\n•\nTeamfähige Persönlichkeit mit ausgeprägten Kommunikationsfähigkeiten und Freude an der Zusammenarbeit mit Engineering, Entwicklung, Projektteams und Kunden\n\n•\nSehr gute Deutsch- oder Französischkenntnisse sowie gute Kenntnisse der jeweils anderen Sprache; Englischkenntnisse sind von Vorteil\n\n•\nBereitschaft zu regelmässigen Einsätzen auf Kundenanlagen sowie gelegentlichen Nacht- und WochenendeinsätzenFührerausweis Kategorie B\n\nVon Vorteil\n\n• Erfahrung mit Test- und Fehlermanagement-Tools\n\n• Kenntnisse relevanter Bahnnormen (z. B. CENELEC)\n\n• Erfahrung bei Inbetriebsetzungen und mit automatisierten Testverfahren\n\nAUFGABEN\n\n• Planung, Durchführung, Auswertung und Dokumentation von Tests in Realisierungsprojekten\n\n• Durchführung manueller und automatisierter Tests im Labor sowie auf Kundenanlagen vor Ort\n\n• Analyse von Test-, Betriebs- und Diagnosedaten sowie Durchführung von Fehleranalysen an bestehenden Anlagen\n\n• Erstellung und Pflege von Testfällen, Testdokumentationen und Verifikationsnachweisen\n\n• Mitarbeit bei der Definition und Optimierung von Teststrategien, Testmethoden und Testwerkzeugen\n\n• Unterstützung bei der Konfiguration und Parametrierung von ESTW-Systemen gemäss Projekt- und Systemanforderungen\n\n• Technische Unterstützung der Projektteams während Realisierung, Inbetriebsetzung, Abnahme und Homologation\n\n• Sicherstellung normenkonformer, wirtschaftlicher und kundenorientierter Lösungen unter Einhaltung der Qualitätsanforderungen\n\n• Unterstützung bei Montage-, Installations- und Inbetriebsetzungsarbeiten sowie weiteren projektbezogenen Tätigkeiten",
-        "fr": "PROFIL\n\n•\nFormation technique au niveau FH, ETH, Uni ou formation complémentaire comparable avec expérience professionnelle correspondante dans l'environnement technique\n\n•\nExpérience dans les essais, l'analyse et la validation de systèmes techniques complexes, idéalement dans les technologies ferroviaires, de contrôle et de sécurité ou d'automatisation\n\n•\nBonne connaissance des boîtes de signaux électroniques et bonne compréhension des architectures, interfaces et protocoles de communication du système\n\n•\nExpérience dans la planification, la mise en œuvre et la documentation des tests d'intégration et d'acceptation des systèmes\n\n•\nPensée analytique, orientation de haute qualité et de sécurité ainsi qu'une méthode de travail structurée et indépendante\n\n•\nPersonnalité capable d'équipe avec de solides compétences en communication et profiter de travailler avec l'ingénierie, le développement, les équipes de projet et les clients\n\n•\nTrès bonne connaissance de l'allemand ou du français ainsi que bonne connaissance de l'autre langue; les compétences en anglais sont bénéfiques\n\n•\nÉtat de préparation pour les affectations régulières sur les installations des clients ainsi que de nuit et de week-end occasionnels de la catégorie de permis de conduire B\n\nAvantages\n\n• Expérience des outils de gestion des tests et des erreurs\n\n• Connaissance des normes ferroviaires pertinentes (par exemple CENELEC)\n\n• Expérience de la mise en service et des procédures d'essai automatisées\n\nTÂCHES\n\n• Planification, mise en œuvre, évaluation et documentation des essais dans les projets de mise en œuvre\n\n• Effectuer des tests manuels et automatisés dans le laboratoire et sur les installations clientes sur place\n\n• Analyse des données d'essai, d'exploitation et de diagnostic ainsi que des erreurs sur les installations existantes\n\n• Préparation et tenue à jour des dossiers d'essai, des documents d'essai et des preuves de vérification\n\n• Participation à la définition et à l'optimisation des stratégies, méthodes et outils d'essai\n\n• Prise en charge de la configuration et de la paramétrisation des systèmes ESTW selon les exigences du projet et du système\n\n• Appui technique des équipes de projet pendant la mise en œuvre, la mise en service, l'acceptation et l'homologation\n\n• Assurer des solutions conformes aux normes, économiques et axées sur le client, en conformité avec les exigences de qualité\n\n• Appui aux activités de montage, d ' installation, de mise en service et autres activités liées au projet"
-      },
-      "location": "Olten",
-      "canton": "SO",
-      "url": "https://careers.stadlerrail.com/job/Olten-System-Test-Engineer-SO-S-4600/1376752055/",
-      "source": "Stadler Rail Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:30:19.788Z",
-      "addressLocality": "Olten",
-      "postalCode": "4600",
-      "addressRegion": "SO",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Rail vehicle manufacturing",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-12T00:00:00Z",
-      "postedDate": "2026-11-12T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.stadlerrail.com/job/Olten-System-Test-Engineer-SO-S-4600/1376752055/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "system-test-engineer-stadler-rail-ch-2",
-        "system-test-ingegnere-stadler-rail-olten",
-        "system-test-ingegnere-stadler-rail-olten-4c156d117e",
-        "system-test-engineer-stadler-rail-ch",
-        "system-test-ingegnere-stadler-rail-olten-26eec790fb",
-        "systems-test-engineer-stadler-rail-olten",
-        "system-test-ingenieur-stadler-rail-olten",
-        "system-test-engineer-stadler-rail-ch-re65kw"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "system-test-engineer-stadler-rail-ch-2",
-          "system-test-ingegnere-stadler-rail-olten",
-          "system-test-ingegnere-stadler-rail-olten-4c156d117e",
-          "system-test-engineer-stadler-rail-ch",
-          "system-test-ingegnere-stadler-rail-olten-26eec790fb"
-        ],
-        "en": [
-          "systems-test-engineer-stadler-rail-olten",
-          "system-test-engineer-stadler-rail-ch",
-          "system-test-ingegnere-stadler-rail-olten",
-          "system-test-engineer-stadler-rail-ch-2"
-        ],
-        "de": [
-          "system-test-ingenieur-stadler-rail-olten",
-          "system-test-engineer-stadler-rail-ch-2",
-          "system-test-engineer-stadler-rail-ch",
-          "system-test-engineer-stadler-rail-ch-re65kw"
-        ],
-        "fr": [
-          "system-test-engineer-stadler-rail-ch-2",
-          "system-test-engineer-stadler-rail-ch"
-        ]
-      },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-06-30T23:29:48.086Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Olten",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:30:19.788Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadler-rail-9acaf1317da1",
-      "slug": "system-test-engineer-stadler-rail-ch-2",
-      "slugByLocale": {
-        "it": "system-test-engineer-stadler-rail-ch-2",
-        "en": "system-test-engineer-stadler-rail-ch-2",
-        "de": "system-test-engineer-stadler-rail-ch-2",
-        "fr": "system-test-engineer-stadler-rail-ch"
-      },
-      "company": "Stadler Rail",
-      "companyKey": "stadler-rail",
-      "companyDomain": "stadlerrail.com",
-      "title": "System Test Engineer",
-      "titleByLocale": {
-        "it": "System Test Ingegnere",
-        "en": "Systems Test Engineer",
-        "de": "System Test Ingenieur",
-        "fr": "System Test Engineer"
-      },
-      "description": "EXPÉRIENCES\n\n• Formation technique de niveau HES, EPF, université ou formation continue équivalente, complétée par une expérience professionnelle pertinente dans un environnement technique\n\n• Expérience dans les tests, l’analyse et la validation de systèmes techniques complexes, idéalement dans les domaines ferroviaire, de la signalisation, des systèmes de sécurité ou de l’automatisation\n\n• Bonnes connaissances des enclenchements électroniques (ESTW) ainsi qu’une solide compréhension des architectures système, des interfaces et des protocoles de communication\n\n• Expérience dans la planification, l’exécution et la documentation de tests système, d’intégration et de réception\n\n• Esprit analytique, forte orientation qualité et sécurité, ainsi qu’une méthode de travail structurée et autonome\n\n• Personnalité collaborative, dotée d’excellentes capacités de communication et appréciant le travail avec les équipes d’ingénierie, de développement, de projet et les clients\n\n• Excellentes connaissances du français ou de l’allemand, avec de bonnes connaissances de l’autre langue ; l’anglais constitue un atout\n\n• Disponibilité pour des interventions régulières sur les sites clients ainsi que pour des interventions occasionnelles de nuit et le week-end\n\n• Permis de conduire catégorie B\n\nAtouts supplémentaires\n\n• Expérience avec les outils de gestion des tests et des erreurs\n\n• Connaissance des normes ferroviaires pertinentes (p. ex. CENELEC)\n\n• Expérience dans les mises en service et les procédures de tests automatisés\n\nRESPONSABILITÉS\n\n• Planifier, exécuter, analyser et documenter les activités de test dans le cadre des projets de réalisation\n\n• Réaliser des tests manuels et automatisés en laboratoire ainsi que sur les installations clients\n\n• Analyser les données de test, d’exploitation et de diagnostic, et effectuer des analyses de pannes sur les installations existantes\n\n• Rédiger et maintenir les cas de test, la documentation de test et les rapports de vérification\n\n• Participer à la définition et à l’optimisation des stratégies, méthodes et outils de test\n\n• Soutenir la configuration et le paramétrage des systèmes d’enclenchement électronique (ESTW) conformément aux exigences système et projet\n\n• Apporter un support technique aux équipes de projet durant les phases de réalisation, de mise en service, de réception et d’homologation\n\n• Garantir des solutions conformes aux normes, économiquement viables et orientées clients, dans le respect des exigences qualité\n\n• Participer aux activités de montage, d’installation, de mise en service ainsi qu’à d’autres tâches liées aux projets",
-      "descriptionByLocale": {
-        "it": "ESPERIENZE\n\n• Formazione tecnica di livello HES, EPF, universitario o formazione continua equivalente, completata da un’esperienza professionale pertinente in un ambiente tecnico\n\n• Esperienza nei test, nell’analisi e nella convalida di sistemi tecnici complessi, idealmente nei settori ferroviario, della segnalazione, dei sistemi di sicurezza o dell’automazione\n\n• Buone conoscenze dei sistemi di interblocco elettronico (ESTW) e solida comprensione delle architetture di sistema, delle interfacce e dei protocolli di comunicazione\n\n• Esperienza nella pianificazione, nell’esecuzione e nella documentazione di test di sistema, integrazione e collaudo\n\n• Mentalità analitica, forte orientamento alla qualità e alla sicurezza, nonché metodo di lavoro strutturato e autonomo\n\n• Personalità collaborativa, con eccellenti capacità comunicative e interesse a lavorare con i team di ingegneria, sviluppo e progetto e con i clienti\n\n• Eccellente conoscenza del francese o del tedesco e buona conoscenza dell’altra lingua; l’inglese costituisce un vantaggio\n\n• Disponibilità a interventi regolari presso le sedi dei clienti e a interventi occasionali di notte e nel fine settimana\n\n• Patente di guida categoria B\n\nCostituiscono un vantaggio\n\n• Esperienza con gli strumenti di gestione dei test e degli errori\n\n• Conoscenza delle norme ferroviarie pertinenti (ad es. CENELEC)\n\n• Esperienza nelle messe in servizio e nelle procedure di test automatizzate\n\nRESPONSABILITÀ\n\n• Pianificare, eseguire, analizzare e documentare le attività di test nell’ambito dei progetti di realizzazione\n\n• Eseguire test manuali e automatizzati in laboratorio e presso gli impianti dei clienti\n\n• Analizzare i dati di test, di esercizio e di diagnostica ed effettuare analisi dei guasti sugli impianti esistenti\n\n• Redigere e aggiornare i casi di test, la documentazione dei test e i rapporti di verifica\n\n• Partecipare alla definizione e all’ottimizzazione delle strategie, dei metodi e degli strumenti di test\n\n• Fornire supporto nella configurazione e nell’impostazione dei sistemi di interblocco elettronico (ESTW) in conformità ai requisiti di sistema e di progetto\n\n• Fornire supporto tecnico ai team di progetto durante le fasi di realizzazione, messa in servizio, collaudo e omologazione\n\n• Garantire soluzioni conformi alle norme, economicamente sostenibili e orientate al cliente, nel rispetto dei requisiti di qualità\n\n• Partecipare alle attività di montaggio, installazione e messa in servizio, nonché ad altri compiti legati ai progetti",
-        "en": "EXPERIENCE\n\n• Technical education at a university of applied sciences, ETH, university or equivalent continuing education, supplemented by relevant professional experience in a technical environment\n\n• Experience in testing, analyzing and validating complex technical systems, ideally in the fields of railways, signaling, safety systems or automation\n\n• Good knowledge of electronic interlocking systems (ESTW) and a solid understanding of system architectures, interfaces and communication protocols\n\n• Experience in planning, carrying out and documenting system, integration and acceptance tests\n\n• Analytical mindset, strong focus on quality and safety, and a structured, independent approach to work\n\n• Collaborative personality with excellent communication skills who enjoys working with engineering, development and project teams, as well as customers\n\n• Excellent command of French or German, with a good knowledge of the other language; English is an asset\n\n• Availability for regular assignments at customer sites and occasional night and weekend work\n\n• Category B driving licence\n\nAdditional assets\n\n• Experience with test and defect management tools\n\n• Knowledge of relevant railway standards (e.g. CENELEC)\n\n• Experience with commissioning and automated testing procedures\n\nRESPONSIBILITIES\n\n• Plan, carry out, analyze and document testing activities as part of project implementation\n\n• Carry out manual and automated tests in the laboratory and at customer installations\n\n• Analyze test, operational and diagnostic data, and perform fault analysis on existing installations\n\n• Write and maintain test cases, test documentation and verification reports\n\n• Contribute to defining and optimizing test strategies, methods and tools\n\n• Support the configuration and setup of electronic interlocking systems (ESTW) in accordance with system and project requirements\n\n• Provide technical support to project teams during implementation, commissioning, acceptance and approval phases\n\n• Ensure solutions comply with standards, are economically viable and customer-oriented, while meeting quality requirements\n\n• Participate in assembly, installation and commissioning activities, as well as other project-related tasks",
-        "de": "ERFAHRUNG\n\n• Technische Ausbildung auf FH-, ETH- oder Universitätsniveau oder eine gleichwertige Weiterbildung, ergänzt durch einschlägige Berufserfahrung in einem technischen Umfeld\n\n• Erfahrung mit Tests, Analysen und der Validierung komplexer technischer Systeme, idealerweise in den Bereichen Bahn, Signaltechnik, Sicherheitssysteme oder Automatisierung\n\n• Gute Kenntnisse elektronischer Stellwerke (ESTW) sowie ein fundiertes Verständnis von Systemarchitekturen, Schnittstellen und Kommunikationsprotokollen\n\n• Erfahrung in der Planung, Durchführung und Dokumentation von System-, Integrations- und Abnahmetests\n\n• Analytisches Denken, ausgeprägtes Qualitäts- und Sicherheitsbewusstsein sowie eine strukturierte und selbstständige Arbeitsweise\n\n• Kooperative Persönlichkeit mit ausgezeichneten Kommunikationsfähigkeiten und Freude an der Zusammenarbeit mit Teams aus den Bereichen Engineering, Entwicklung und Projektmanagement sowie mit Kunden\n\n• Sehr gute Französisch- oder Deutschkenntnisse und gute Kenntnisse der jeweils anderen Sprache; Englischkenntnisse sind von Vorteil\n\n• Bereitschaft zu regelmäßigen Einsätzen an Kundenstandorten sowie zu gelegentlichen Nacht- und Wochenendeinsätzen\n\n• Führerausweis der Kategorie B\n\nZusätzliche Vorteile\n\n• Erfahrung mit Tools für das Test- und Fehlermanagement\n\n• Kenntnisse der einschlägigen Bahnnormen (z. B. CENELEC)\n\n• Erfahrung mit Inbetriebnahmen und automatisierten Testverfahren\n\nVERANTWORTLICHKEITEN\n\n• Planung, Durchführung, Analyse und Dokumentation der Testaktivitäten im Rahmen von Realisierungsprojekten\n\n• Durchführung manueller und automatisierter Tests im Labor sowie an Kundenanlagen\n\n• Analyse von Test-, Betriebs- und Diagnosedaten sowie Durchführung von Fehleranalysen an bestehenden Anlagen\n\n• Erstellung und Pflege von Testfällen, Testdokumentation und Verifizierungsberichten\n\n• Mitwirkung bei der Definition und Optimierung von Teststrategien, -methoden und -tools\n\n• Unterstützung bei der Konfiguration und Parametrierung elektronischer Stellwerke (ESTW) gemäß den System- und Projektanforderungen\n\n• Projektteams während der Realisierungs-, Inbetriebnahme-, Abnahme- und Zulassungsphasen technisch unterstützen\n\n• Normkonforme, wirtschaftlich tragfähige und kundenorientierte Lösungen unter Einhaltung der Qualitätsanforderungen gewährleisten\n\n• An Montage- und Installationsarbeiten, der Inbetriebnahme sowie an weiteren projektbezogenen Aufgaben mitwirken",
-        "fr": "EXPÉRIENCES\n\n• Formation technique de niveau HES, EPF, université ou formation continue équivalente, complétée par une expérience professionnelle pertinente dans un environnement technique\n\n• Expérience dans les tests, l’analyse et la validation de systèmes techniques complexes, idéalement dans les domaines ferroviaire, de la signalisation, des systèmes de sécurité ou de l’automatisation\n\n• Bonnes connaissances des enclenchements électroniques (ESTW) ainsi qu’une solide compréhension des architectures système, des interfaces et des protocoles de communication\n\n• Expérience dans la planification, l’exécution et la documentation de tests système, d’intégration et de réception\n\n• Esprit analytique, forte orientation qualité et sécurité, ainsi qu’une méthode de travail structurée et autonome\n\n• Personnalité collaborative, dotée d’excellentes capacités de communication et appréciant le travail avec les équipes d’ingénierie, de développement, de projet et les clients\n\n• Excellentes connaissances du français ou de l’allemand, avec de bonnes connaissances de l’autre langue ; l’anglais constitue un atout\n\n• Disponibilité pour des interventions régulières sur les sites clients ainsi que pour des interventions occasionnelles de nuit et le week-end\n\n• Permis de conduire catégorie B\n\nAtouts supplémentaires\n\n• Expérience avec les outils de gestion des tests et des erreurs\n\n• Connaissance des normes ferroviaires pertinentes (p. ex. CENELEC)\n\n• Expérience dans les mises en service et les procédures de tests automatisés\n\nRESPONSABILITÉS\n\n• Planifier, exécuter, analyser et documenter les activités de test dans le cadre des projets de réalisation\n\n• Réaliser des tests manuels et automatisés en laboratoire ainsi que sur les installations clients\n\n• Analyser les données de test, d’exploitation et de diagnostic, et effectuer des analyses de pannes sur les installations existantes\n\n• Rédiger et maintenir les cas de test, la documentation de test et les rapports de vérification\n\n• Participer à la définition et à l’optimisation des stratégies, méthodes et outils de test\n\n• Soutenir la configuration et le paramétrage des systèmes d’enclenchement électronique (ESTW) conformément aux exigences système et projet\n\n• Apporter un support technique aux équipes de projet durant les phases de réalisation, de mise en service, de réception et d’homologation\n\n• Garantir des solutions conformes aux normes, économiquement viables et orientées clients, dans le respect des exigences qualité\n\n• Participer aux activités de montage, d’installation, de mise en service ainsi qu’à d’autres tâches liées aux projets"
-      },
-      "location": "Olten",
-      "canton": "SO",
-      "url": "https://careers.stadlerrail.com/job/Olten-System-Test-Engineer-SO-S-4600/1376751955/",
-      "source": "Stadler Rail Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:30:08.965Z",
-      "addressLocality": "Olten",
-      "postalCode": "4600",
-      "addressRegion": "SO",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Rail vehicle manufacturing",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11T02:00:00Z",
-      "postedDate": "2026-12-11T02:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.stadlerrail.com/job/Olten-System-Test-Engineer-SO-S-4600/1376751955/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-06-30T23:29:48.086Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Olten",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:30:08.965Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11699,7 +11172,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:28:18.235Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-f19a5768d212",
@@ -11862,7 +11336,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:27:56.946Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-4949e74b1cd9",
@@ -11945,7 +11420,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:27:46.514Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-8aa4f06b29fb",
@@ -12118,7 +11594,8 @@
       "streetAddress": "Altenrhein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:25.224Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-6de49652998d",
@@ -12198,7 +11675,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:13.833Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-a572c9d90b59",
@@ -12530,91 +12008,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "stadler-rail-0a0625b003ad",
-      "slug": "reclutamento-stadler-rail-wallisellen-8ce47d",
-      "slugByLocale": {
-        "it": "reclutamento-stadler-rail-wallisellen-8ce47d",
-        "en": "recruiting-stadler-rail-ch",
-        "de": "einstellung-stadler-rail-wallisellen-8ce47d",
-        "fr": "recrutement-stadler-rail-wallisellen-8ce47d"
-      },
-      "company": "Stadler Rail",
-      "companyKey": "stadler-rail",
-      "companyDomain": "stadlerrail.com",
-      "title": "Recruiting",
-      "titleByLocale": {
-        "it": "Reclutamento",
-        "en": "Recruiting",
-        "de": "Einstellung",
-        "fr": "Recrutement"
-      },
-      "description": "PROFILE\n\nRequired:\n\n• Degree in electrical engineering, computer science, systems engineering, mechatronics or a comparable field.\n\n• Several years of experience developing technical products or systems based on perception or sensors (camera, radar, LiDAR), in a safety-relevant environment.\n\n• Strong knowledge of system and software architecture for embedded or real-time systems. Proven experience in designing modular, scalable platforms that support product variants and future extensions.\n\n• Leadership experience, or proven potential to take on a leadership role.\n\n• Knowledge of safety processes and standards (for example EN 50126, EN 50716, SIL, ISO 26262 or comparable).\n\n• Ability to analyse complex technical problems and find pragmatic solutions.\n\n• Open, transparent communication with the team and management.\n\n• Fluent English, spoken and written. German is an advantage.\n\nAdvantageous:\n\n• Experience in rail, collision warning or driver assistance systems.\n\n• Experience with product-line or platform architectures and variant management.\n\n• Knowledge of cybersecurity requirements (CRA, IEC 62443).\n\n• Experience in test automation, CI/CD and supplier management.\n\nTASKS\n\n• Lead, coach and develop the development team. Build individual skills and a strong team culture.\n\n• Own the technical roadmap together with Product Management and Sales. Support the growth and internationalisation strategy.\n\n• Own the software architecture. Make our platform modular, so that new sensors, functions and customer variants can be added without redesigning the system.\n\n• Plan resources and capacity. Prioritise and assign tasks. Manage the development budget within agreed limits and prepare supplier and technology decisions.\n\n• Steer progress on quality, schedule and cost. Report status and risks transparently to management and to the team.\n\n• Ensure the team has the right methods, processes and tools, including test automation and CI/CD. Improve standards and best practices across departments.\n\n• Drive safety, approval and cybersecurity compliance of our products with assessors and authorities.\n\n• Act as technical counterpart for customers, suppliers and the Stadler Group.\n\n• Contribute to the SmartSense strategy and to expert committees. Represent the development department in management meetings.",
-      "descriptionByLocale": {
-        "it": "PROFESSIONALE\n\nRichiesto:\n\n• Laurea in ingegneria elettrica, informatica, ingegneria dei sistemi, meccatronica o un campo comparabile.\n\n• Diversi anni di esperienza nello sviluppo di prodotti o sistemi tecnici basati sulla percezione o sensori (camera, radar, LiDAR), in un ambiente di sicurezza-rilevante.\n\n• Forte conoscenza dell'architettura del sistema e del software per sistemi incorporati o in tempo reale. Esperienza dimostrata nella progettazione di piattaforme modulari e scalabili che supportano le varianti di prodotto e le estensioni future.\n\n• Esperienza di leadership, o potenziale dimostrato di assumere un ruolo di leadership.\n\n• Conoscenza dei processi e degli standard di sicurezza (ad esempio EN 50126, EN 50716, SIL, ISO 26262 o comparabili).\n\n• Capacità di analizzare complessi problemi tecnici e trovare soluzioni pragmatiche.\n\n• Comunicazione aperta e trasparente con il team e la gestione.\n\n• Inglese fluente, parlato e scritto. Il tedesco è un vantaggio.\n\nVantaggioso:\n\n• Esperienza nei sistemi di assistenza ferroviaria, collisione o driver.\n\n• Esperienza con architetture di prodotto o piattaforma e gestione delle varianti.\n\n• Conoscenza dei requisiti di sicurezza informatica (CRA, IEC 62443).\n\n• Esperienza nell'automazione dei test, CI/CD e nella gestione dei fornitori.\n\nTASKS\n\n• Guidare, allenare e sviluppare il team di sviluppo. Costruire competenze individuali e una forte cultura di squadra.\n\n• Proseguire la roadmap tecnica insieme a Product Management e Sales. Sostenere la strategia di crescita e internazionalizzazione.\n\n• Proprio l'architettura del software. Rendere la nostra piattaforma modulare, in modo che nuovi sensori, funzioni e varianti del cliente possono essere aggiunti senza ridisegnare il sistema.\n\n• Pianifica risorse e capacità. Iniziare e assegnare le attività. Gestire il bilancio di sviluppo entro limiti concordati e preparare le decisioni dei fornitori e della tecnologia.\n\n• Migliorare il progresso sulla qualità, l'orario e i costi. Rapporto di stato e rischi in modo trasparente alla gestione e al team.\n\n• Assicurarsi che il team abbia i giusti metodi, processi e strumenti, tra cui l'automazione dei test e CI/CD. Migliorare gli standard e le migliori pratiche nei reparti.\n\n• Guidare la sicurezza, l'approvazione e la conformità della sicurezza informatica dei nostri prodotti con i valutatori e le autorità.\n\n• Agire come controparte tecnica per clienti, fornitori e il Gruppo Stadler.\n\n• Contribuisci alla strategia SmartSense e ai comitati esperti. Rappresentare il dipartimento di sviluppo nelle riunioni di gestione.",
-        "en": "PROFILE\n\nRequired:\n\n• Degree in electrical engineering, computer science, systems engineering, mechatronics or a comparable field.\n\n• Several years of experience developing technical products or systems based on perception or sensors (camera, radar, LiDAR), in a safety-relevant environment.\n\n• Strong knowledge of system and software architecture for embedded or real-time systems. Proven experience in designing modular, scalable platforms that support product variants and future extensions.\n\n• Leadership experience, or proven potential to take on a leadership role.\n\n• Knowledge of safety processes and standards (for example EN 50126, EN 50716, SIL, ISO 26262 or comparable).\n\n• Ability to analyse complex technical problems and find pragmatic solutions.\n\n• Open, transparent communication with the team and management.\n\n• Fluent English, spoken and written. German is an advantage.\n\nAdvantageous:\n\n• Experience in rail, collision warning or driver assistance systems.\n\n• Experience with product-line or platform architectures and variant management.\n\n• Knowledge of cybersecurity requirements (CRA, IEC 62443).\n\n• Experience in test automation, CI/CD and supplier management.\n\nTASKS\n\n• Lead, coach and develop the development team. Build individual skills and a strong team culture.\n\n• Own the technical roadmap together with Product Management and Sales. Support the growth and internationalisation strategy.\n\n• Own the software architecture. Make our platform modular, so that new sensors, functions and customer variants can be added without redesigning the system.\n\n• Plan resources and capacity. Prioritise and assign tasks. Manage the development budget within agreed limits and prepare supplier and technology decisions.\n\n• Steer progress on quality, schedule and cost. Report status and risks transparently to management and to the team.\n\n• Ensure the team has the right methods, processes and tools, including test automation and CI/CD. Improve standards and best practices across departments.\n\n• Drive safety, approval and cybersecurity compliance of our products with assessors and authorities.\n\n• Act as technical counterpart for customers, suppliers and the Stadler Group.\n\n• Contribute to the SmartSense strategy and to expert committees. Represent the development department in management meetings.",
-        "de": "PROFIL\n\nVorgeschrieben:\n\n• Abschluss in Elektrotechnik, Informatik, Systemtechnik, Mechatronik oder einem vergleichbaren Bereich.\n\n• Mehrjährige Erfahrung in der Entwicklung technischer Produkte oder Systeme auf Basis von Wahrnehmung oder Sensoren (Kamera, Radar, LiDAR) in einem sicherheitsrelevanten Umfeld.\n\n• Umfangreiche Kenntnisse der System- und Softwarearchitektur für eingebettete oder Echtzeitsysteme. Bewährte Erfahrung in der Gestaltung modularer, skalierbarer Plattformen, die Produktvarianten und zukünftige Erweiterungen unterstützen.\n\n• Führungserfahrung oder nachgewiesenes Potenzial, eine Führungsrolle zu übernehmen.\n\n• Kenntnis der Sicherheitsverfahren und -normen (z. B. EN 50126, EN 50716, SIL, ISO 26262 oder vergleichbar).\n\n• Fähigkeit, komplexe technische Probleme zu analysieren und pragmatische Lösungen zu finden.\n\n• Offene, transparente Kommunikation mit Team und Management.\n\n• fließend Englisch, gesprochen und geschrieben. Deutsch ist ein Vorteil.\n\nVorteilhaft:\n\n• Erfahrung mit Schienen-, Kollisionswarn- oder Fahrerassistenzsystemen.\n\n• Erfahrung mit Produktlinien- oder Plattformarchitekturen und Variantenmanagement.\n\n• Kenntnis der Cybersicherheitsanforderungen (CRA, IEC 62443).\n\n• Erfahrung in Testautomatisierung, CI/CD und Lieferantenmanagement.\n\nAUFGABEN\n\n• Führen, coachen und entwickeln Sie das Entwicklungsteam. Bauen Sie individuelle Fähigkeiten und eine starke Teamkultur auf.\n\n• Besitzen Sie die technische Roadmap zusammen mit Produktmanagement und Vertrieb. Unterstützung der Wachstums- und Internationalisierungsstrategie.\n\n• Eigene Software-Architektur. Machen Sie unsere Plattform modular, so dass neue Sensoren, Funktionen und Kundenvarianten hinzugefügt werden können, ohne das System neu zu gestalten.\n\n• Ressourcen und Kapazitäten planen. Priorisieren und Zuweisen von Aufgaben. Verwalten Sie das Entwicklungsbudget innerhalb der vereinbarten Grenzen und bereiten Sie Lieferanten- und Technologieentscheidungen vor.\n\n• Steuere den Fortschritt in Bezug auf Qualität, Zeitplan und Kosten. Status und Risiken transparent dem Management und dem Team melden.\n\n• Stellen Sie sicher, dass das Team über die richtigen Methoden, Prozesse und Werkzeuge verfügt, einschließlich Testautomatisierung und CI/CD. Verbesserung von Standards und Best Practices in allen Abteilungen.\n\n• Fahren Sie die Sicherheit, Zulassung und Cybersicherheit unserer Produkte mit Prüfern und Behörden.\n\n• Handeln Sie als technisches Pendant für Kunden, Lieferanten und die Stadler Group.\n\n• Beitrag zur SmartSense-Strategie und zu Expertenausschüssen. Repräsentieren Sie die Entwicklungsabteilung in Managementmeetings.",
-        "fr": "PROFIL\n\nRequis :\n\n• Diplôme en génie électrique, informatique, génie des systèmes, mécatronique ou un domaine comparable.\n\n• Plusieurs années d'expérience dans le développement de produits ou systèmes techniques basés sur la perception ou les capteurs (caméra, radar, LiDAR), dans un environnement pertinent pour la sécurité.\n\n• Connaissance approfondie de l'architecture des systèmes et des logiciels pour les systèmes embarqués ou en temps réel. Expérience éprouvée dans la conception de plateformes modulaires et évolutives qui prennent en charge les variantes de produits et les futures extensions.\n\n• Expérience de leadership ou potentiel prouvé pour assumer un rôle de leadership.\n\n• Connaissance des processus et des normes de sécurité (par exemple EN 50126, EN 50716, SIL, ISO 26262 ou comparable).\n\n• Capacité d'analyser des problèmes techniques complexes et de trouver des solutions pragmatiques.\n\n• Communication ouverte et transparente avec l'équipe et la direction.\n\n• Anglais, parlé et écrit. L'allemand est un avantage.\n\nAvantages:\n\n• Expérience dans les systèmes de rail, d'avertissement de collision ou d'assistance au conducteur.\n\n• Expérience avec les architectures de gamme de produits ou de plate-forme et la gestion des variantes.\n\n• Connaissance des exigences en matière de cybersécurité (ARC, CEI 62443).\n\n• Expérience en automatisation des essais, CI/CD et gestion des fournisseurs.\n\nTÂCHES\n\n• Diriger, entraîner et développer l'équipe de développement. Développer des compétences individuelles et une solide culture d'équipe.\n\n• Posséder la feuille de route technique avec la gestion des produits et des ventes. Soutenir la stratégie de croissance et d'internationalisation.\n\n• Posséder l'architecture logicielle. Faites de notre plateforme modulaire, afin que de nouveaux capteurs, fonctions et variantes client puissent être ajoutés sans remodeler le système.\n\n• Planifier les ressources et les capacités. Privilégier et assigner les tâches. Gérer le budget de développement dans les limites convenues et préparer les décisions relatives aux fournisseurs et aux technologies.\n\n• Faire progresser la qualité, le calendrier et les coûts. Signaler l'état et les risques de façon transparente à la direction et à l'équipe.\n\n• S'assurer que l'équipe dispose des méthodes, des processus et des outils appropriés, y compris l'automatisation des essais et l'IC/DC. Améliorer les normes et les pratiques exemplaires dans tous les ministères.\n\n• Conduire la sécurité, l'approbation et la cybersécurité conformité de nos produits avec les évaluateurs et les autorités.\n\n• Agir comme contrepartie technique pour les clients, les fournisseurs et le groupe Stadler.\n\n• Contribuer à la stratégie SmartSense et aux comités d'experts. Représenter le département du développement aux réunions de gestion."
-      },
-      "location": "Wallisellen",
-      "canton": "ZH",
-      "url": "https://careers.stadlerrail.com/job/Wallisellen-Recruiting-ZH-Z-8304/1381269255/",
-      "source": "Stadler Rail Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:26:22.260Z",
-      "addressLocality": "Wallisellen",
-      "postalCode": "8304",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "engineering",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Rail vehicle manufacturing",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-16T00:00:00Z",
-      "postedDate": "2026-12-16T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.stadlerrail.com/job/Wallisellen-Recruiting-ZH-Z-8304/1381269255/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "recruiting-stadler-rail-ch-6",
-        "recruiting-stadler-rail-ch-5"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "recruiting-stadler-rail-ch-6",
-          "recruiting-stadler-rail-ch-5"
-        ],
-        "de": [
-          "recruiting-stadler-rail-ch-6"
-        ],
-        "fr": [
-          "recruiting-stadler-rail-ch-6"
-        ]
-      },
-      "firstSeenAt": "2026-10-27T09:40:41.667Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Wallisellen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:26:22.260Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "stadler-rail-29a35e2ce1c2",
       "slug": "responsabile-dell-ingegneria-sistemi-di-percezione-ferroviaria-stadler-rail-wallisellen",
       "slugByLocale": {
@@ -12699,9 +12092,9 @@
     },
     {
       "id": "stadler-rail-1e5bea45dc78",
-      "slug": "software-ingegnere-ato-automatic-train-operation-stadler-rail-wallisellen",
+      "slug": "software-ingegnere-ato-automatic-train-operation-stadler-rail-wallisellen-175756228c",
       "slugByLocale": {
-        "it": "software-ingegnere-ato-automatic-train-operation-stadler-rail-wallisellen",
+        "it": "software-ingegnere-ato-automatic-train-operation-stadler-rail-wallisellen-175756228c",
         "en": "software-engineer-ato-automatic-train-operation-stadler-rail-ch",
         "de": "software-ingenieur-ato-automatic-train-operation-stadler-rail-wallisellen",
         "fr": "software-ingenieur-ato-automatic-train-operation-stadler-rail-wallisellen"
@@ -12748,17 +12141,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "software-engineer-ato-automatic-train-operation-stadler-rail-ch"
+        "software-engineer-ato-automatic-train-operation-stadler-rail-ch",
+        "software-ingegnere-ato-automatic-train-operation-stadler-rail-wallisellen",
+        "software-ingegnere-ato-automatic-train-operation-stadler-rail-wallisellen-50f6d30688",
+        "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2",
+        "software-engineer-ato-automatic-train-operation-stadler-rail-wallisellen",
+        "software-engineer-ato-automatic-train-operation-stadler-rail-ch-3qlscb"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "software-engineer-ato-automatic-train-operation-stadler-rail-ch"
+          "software-engineer-ato-automatic-train-operation-stadler-rail-ch",
+          "software-ingegnere-ato-automatic-train-operation-stadler-rail-wallisellen",
+          "software-ingegnere-ato-automatic-train-operation-stadler-rail-wallisellen-50f6d30688",
+          "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2"
         ],
         "de": [
-          "software-engineer-ato-automatic-train-operation-stadler-rail-ch"
+          "software-engineer-ato-automatic-train-operation-stadler-rail-ch",
+          "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2"
         ],
         "fr": [
-          "software-engineer-ato-automatic-train-operation-stadler-rail-ch"
+          "software-engineer-ato-automatic-train-operation-stadler-rail-ch",
+          "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2"
+        ],
+        "en": [
+          "software-engineer-ato-automatic-train-operation-stadler-rail-wallisellen",
+          "software-engineer-ato-automatic-train-operation-stadler-rail-ch-3qlscb"
         ]
       },
       "firstSeenAt": "2026-12-16T21:40:17.041Z",
@@ -12778,84 +12185,25 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:26:02.394Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadler-rail-0a139bfe92c5",
-      "slug": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2",
-      "slugByLocale": {
-        "it": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2",
-        "en": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-3qlscb",
-        "de": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2",
-        "fr": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2"
-      },
-      "company": "Stadler Rail",
-      "companyKey": "stadler-rail",
-      "companyDomain": "stadlerrail.com",
-      "title": "Software Engineer ATO (Automatic Train Operation)",
-      "titleByLocale": {
-        "it": "Software Ingegnere ATO (Automatic Train Operation)",
-        "en": "Software Engineer ATO (Automatic Train Operation)",
-        "de": "Software Ingenieur ATO (Automatic Train Operation)",
-        "fr": "Software Ingénieur ATO (Automatic Train Operation)"
-      },
-      "description": "PROFILE\n\n• Degree in Software Engineering, Computer Science, Electrical Engineering, or a related technical field.\n\n• More than 3 years of professional experience in Java development.\n\n• Solid experience with unit testing, Continuous Integration, Docker and Git.\n\n• Basic knowledge of Unix/Linux environments.\n\n• Ability to analyse requirements and specifications.\n\n• Strong problem-solving, troubleshooting and communication skills.\n\n• Knowledge of ATO and ETCS is an advantage.\n\n• Knowledge of DAS and C-DAS (Driver Advisory Systems) is an advantage.\n\n• Knowledge of software design patterns and UML modelling is an advantage.\n\n• Experience with Apache OSGi is an advantage.\n\n• Experience with frontend development using React is an advantage.\n\n• Basic knowledge of communication protocols (UDP, TCP, TRDP) is an advantage.\n\n• Familiarity with railway signalling and safety-critical systems is an advantage.\n\n• Knowledge of energy consumption theory for rail vehicles is an advantage.\n\n• Experience with Agile methodologies and Jira is an advantage.\n\n• Fluent in English; German or French is an advantage.\n\nTASKS\n\n• Design, implement and test software modules and algorithms for the ATO system.\n\n• Develop and integrate driving advice and speed profile functions, including their interfaces with the train and the traffic management / wayside systems.\n\n• Analyse and refine requirements and specifications together with system and test engineers.\n\n• Carry out bug fixing and troubleshooting, including during test campaigns and on site.\n\n• Write and maintain unit tests and contribute to the CI pipeline.\n\n• Take part in night tests and field activities, including travel when needed.\n\n• Document designs, implementations and test results clearly.\n\n• Track time and activities in detail.\n\n• Join daily, recurring and ad hoc team meetings.\n\n• Collaborate with internal teams, customers and external partners.\n\n• Contribute to the continuous improvement of the ATO product and of engineering practices.",
-      "descriptionByLocale": {
-        "it": "PROFESSIONALE\n\n• Laurea in ingegneria del software, informatica, ingegneria elettrica, o un campo tecnico correlato.\n\n• Più di 3 anni di esperienza professionale nello sviluppo Java.\n\n• Esperienza solida con test di unità, integrazione continua, Docker e Git.\n\n• Conoscenza di base degli ambienti Unix/Linux.\n\n• Capacità di analizzare i requisiti e le specifiche.\n\n• Forte problem solving, risoluzione dei problemi e capacità di comunicazione.\n\n• La conoscenza di ATO e ETCS è un vantaggio.\n\n• La conoscenza di DAS e C-DAS (Driver Advisory Systems) è un vantaggio.\n\n• La conoscenza dei modelli di progettazione del software e la modellazione UML è un vantaggio.\n\n• L'esperienza con Apache OSGi è un vantaggio.\n\n• L'esperienza con lo sviluppo di frontend utilizzando React è un vantaggio.\n\n• La conoscenza di base dei protocolli di comunicazione (UDP, TCP, TRDP) è un vantaggio.\n\n• La familiarità con la segnalazione ferroviaria e i sistemi critici di sicurezza è un vantaggio.\n\n• La conoscenza della teoria dei consumi energetici per i veicoli ferroviari è un vantaggio.\n\n• Esperienza con metodologie Agile e Jira è un vantaggio.\n\n• Fluente in inglese; tedesco o francese è un vantaggio.\n\nTASKS\n\n• Progettare, implementare e testare moduli software e algoritmi per il sistema ATO.\n\n• Sviluppare e integrare le funzioni di guida e profilo di velocità, comprese le loro interfacce con il treno e la gestione del traffico / sistemi wayside.\n\n• Analizzare e affinare i requisiti e le specifiche insieme a ingegneri di sistema e test.\n\n• Eseguire il fissaggio dei bug e la risoluzione dei problemi, anche durante le campagne di test e sul sito.\n\n• Scrivere e mantenere i test unitari e contribuire alla pipeline CI.\n\n• Partecipa ai test notturni e alle attività sul campo, incluso il viaggio quando necessario.\n\n• Progetti di documenti, implementazioni e risultati di test chiaramente.\n\n• Tracciare il tempo e le attività in dettaglio.\n\n• Unisciti quotidianamente, alle riunioni di squadra ricorrenti e ad hoc.\n\n• Collabora con team interni, clienti e partner esterni.\n\n• Contribuire al miglioramento continuo del prodotto ATO e delle pratiche ingegneristiche.",
-        "en": "PROFILE\n\n• Degree in Software Engineering, Computer Science, Electrical Engineering, or a related technical field.\n\n• More than 3 years of professional experience in Java development.\n\n• Solid experience with unit testing, Continuous Integration, Docker and Git.\n\n• Basic knowledge of Unix/Linux environments.\n\n• Ability to analyse requirements and specifications.\n\n• Strong problem-solving, troubleshooting and communication skills.\n\n• Knowledge of ATO and ETCS is an advantage.\n\n• Knowledge of DAS and C-DAS (Driver Advisory Systems) is an advantage.\n\n• Knowledge of software design patterns and UML modelling is an advantage.\n\n• Experience with Apache OSGi is an advantage.\n\n• Experience with frontend development using React is an advantage.\n\n• Basic knowledge of communication protocols (UDP, TCP, TRDP) is an advantage.\n\n• Familiarity with railway signalling and safety-critical systems is an advantage.\n\n• Knowledge of energy consumption theory for rail vehicles is an advantage.\n\n• Experience with Agile methodologies and Jira is an advantage.\n\n• Fluent in English; German or French is an advantage.\n\nTASKS\n\n• Design, implement and test software modules and algorithms for the ATO system.\n\n• Develop and integrate driving advice and speed profile functions, including their interfaces with the train and the traffic management / wayside systems.\n\n• Analyse and refine requirements and specifications together with system and test engineers.\n\n• Carry out bug fixing and troubleshooting, including during test campaigns and on site.\n\n• Write and maintain unit tests and contribute to the CI pipeline.\n\n• Take part in night tests and field activities, including travel when needed.\n\n• Document designs, implementations and test results clearly.\n\n• Track time and activities in detail.\n\n• Join daily, recurring and ad hoc team meetings.\n\n• Collaborate with internal teams, customers and external partners.\n\n• Contribute to the continuous improvement of the ATO product and of engineering practices.",
-        "de": "PROFIL\n\n• Abschluss in Software Engineering, Informatik, Elektrotechnik oder einem verwandten technischen Bereich.\n\n• Mehr als 3 Jahre Berufserfahrung in der Java Entwicklung.\n\n• Solide Erfahrung mit Unit Testing, Continuous Integration, Docker und Git.\n\n• Grundkenntnisse in Unix/Linux-Umgebungen.\n\n• Fähigkeit, Anforderungen und Spezifikationen zu analysieren.\n\n• Starke Problemlösungs-, Fehlersuche- und Kommunikationsfähigkeiten.\n\n• Kenntnisse von ATO und ETCS sind von Vorteil.\n\n• Kenntnisse von DAS und C-DAS (Driver Advisory Systems) sind von Vorteil.\n\n• Kenntnisse über Software-Designmuster und UML-Modellierung sind von Vorteil.\n\n• Erfahrung mit Apache OSGi ist ein Vorteil.\n\n• Erfahrung mit Frontend-Entwicklung mit React ist ein Vorteil.\n\n• Grundkenntnisse der Kommunikationsprotokolle (UDP, TCP, TRDP) sind von Vorteil.\n\n• Die Vertrautheit mit Bahnsignalisierung und sicherheitskritischen Systemen ist von Vorteil.\n\n• Die Kenntnis der Energieverbrauchstheorie für Schienenfahrzeuge ist von Vorteil.\n\n• Erfahrung mit agilen Methoden und Jira ist von Vorteil.\n\n• Fließend Englisch; Deutsch oder Französisch ist von Vorteil.\n\nAUFGABEN\n\n• Entwurf, Implementierung und Test von Softwaremodulen und Algorithmen für das ATO-System.\n\n• Entwicklung und Integration von Fahrberatungs- und Geschwindigkeitsprofilfunktionen, einschließlich ihrer Schnittstellen mit dem Zug und den Verkehrsmanagement-/streckenseitigen Systemen.\n\n• Analysieren und verfeinern Sie Anforderungen und Spezifikationen zusammen mit System- und Testingenieuren.\n\n• Fehlerbehebung und Fehlerbehebung durchführen, auch während Testkampagnen und vor Ort.\n\n• Schreiben und pflegen Sie Unit-Tests und tragen Sie zur CI-Pipeline bei.\n\n• Nehmen Sie an Nachttests und Feldaktivitäten teil, einschließlich Reisen bei Bedarf.\n\n• Dokumentieren Sie Designs, Implementierungen und Testergebnisse klar.\n\n• Verfolgen Sie Zeit und Aktivitäten im Detail.\n\n• Nehmen Sie an täglichen, wiederkehrenden und Ad-hoc-Teamtreffen teil.\n\n• Arbeiten Sie mit internen Teams, Kunden und externen Partnern zusammen.\n\n• Beitrag zur kontinuierlichen Verbesserung des ATO-Produkts und der technischen Praktiken.",
-        "fr": "PROFIL\n\n• Diplôme en génie logiciel, en informatique, en génie électrique ou dans un domaine technique connexe.\n\n• Plus de 3 ans d'expérience professionnelle dans le développement Java.\n\n• Solide expérience avec les tests unitaires, l'intégration continue, Docker et Git.\n\n• Connaissance de base des environnements Unix/Linux.\n\n• Capacité d'analyser les exigences et les spécifications.\n\n• Forte capacité de résolution de problèmes, de dépannage et de communication.\n\n• La connaissance de l'ATO et de l'ETCS est un avantage.\n\n• La connaissance du DAS et du C-DAS ( Driver Advisory Systems) est un avantage.\n\n• La connaissance des modèles de conception de logiciels et de modélisation UML est un avantage.\n\n• Expérience avec Apache OSGi est un avantage.\n\n• L'expérience du développement frontal avec React est un avantage.\n\n• La connaissance de base des protocoles de communication (UDP, TCP, TRDP) est un avantage.\n\n• La connaissance des systèmes de signalisation ferroviaire et de sécurité critiques est un avantage.\n\n• La connaissance de la théorie de la consommation d'énergie pour les véhicules ferroviaires est un avantage.\n\n• L'expérience avec les méthodologies Agile et Jira est un avantage.\n\n• Le français ou l'allemand est un avantage.\n\nTÂCHES\n\n• Concevoir, mettre en œuvre et tester des modules logiciels et des algorithmes pour le système ATO.\n\n• Développer et intégrer des conseils de conduite et des fonctions de profil de vitesse, y compris leurs interfaces avec le train et les systèmes de gestion du trafic / bord de voie.\n\n• Analyser et affiner les exigences et les spécifications avec les ingénieurs du système et des essais.\n\n• Effectuer la correction des bogues et le dépannage, y compris lors des campagnes de test et sur place.\n\n• Rédigez et maintenez les essais unitaires et contribuez au pipeline CI.\n\n• Participez à des tests de nuit et à des activités sur le terrain, y compris aux déplacements au besoin.\n\n• Conception de documents, implémentations et résultats d'essais clairement.\n\n• Suivre le temps et les activités en détail.\n\n• Joignez-vous à des réunions d'équipe quotidiennes, récurrentes et ponctuelles.\n\n• Collaborer avec des équipes internes, des clients et des partenaires externes.\n\n• Contribuer à l'amélioration continue du produit ATO et des pratiques d'ingénierie."
-      },
-      "location": "Wallisellen",
-      "canton": "ZH",
-      "url": "https://careers.stadlerrail.com/job/Wallisellen-Software-Engineer-ATO-%28Automatic-Train-Operation%29-ZH-Z-8304/1381171255/",
-      "source": "Stadler Rail Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:25:52.618Z",
-      "addressLocality": "Wallisellen",
-      "postalCode": "8304",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Rail vehicle manufacturing",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-16T00:00:00Z",
-      "postedDate": "2026-12-16T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.stadlerrail.com/job/Wallisellen-Software-Engineer-ATO-%28Automatic-Train-Operation%29-ZH-Z-8304/1381171255/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "software-engineer-ato-automatic-train-operation-stadler-rail-ch"
-      ],
-      "previousSlugsByLocale": {
-        "en": [
-          "software-engineer-ato-automatic-train-operation-stadler-rail-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-16T21:40:06.078Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "software-ingegnere-ato-automatic-train-operation-stadler-rail-wallisellen-50f6d30688": "ZH",
+          "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2": "ZH",
+          "software-ingegnere-ato-automatic-train-operation-stadler-rail-wallisellen": "ZH"
+        },
+        "en": {
+          "software-engineer-ato-automatic-train-operation-stadler-rail-wallisellen": "ZH",
+          "software-engineer-ato-automatic-train-operation-stadler-rail-ch-3qlscb": "ZH"
+        },
+        "de": {
+          "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2": "ZH"
+        },
+        "fr": {
+          "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2": "ZH"
         }
-      },
-      "streetAddress": "Wallisellen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:25:52.618Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "stadler-rail-331844ca60c1",
@@ -13439,7 +12787,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:24:37.561Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-8f2bb201abc1",
@@ -13954,7 +13303,8 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:23:32.990Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadler-rail-fb2efad5f31a",
@@ -14207,7 +13557,8 @@
       "streetAddress": "Altenrhein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:23:01.601Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

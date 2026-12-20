@@ -1,6 +1,6 @@
 {
   "crawlerKey": "posta-svizzera-centro-regionale",
-  "assembledAt": "2026-12-19T22:34:10.393Z",
+  "assembledAt": "2026-12-20T11:11:48.434Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -82,7 +82,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-26T10:12:04.446Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-logisticiennelogisticien%e2%80%afafp-vaud/73823-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-logisticiennelogisticien%e2%80%afafp-vaud/73823-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-de-logisticiennelogisticien-CFC%E2%80%AFDistribution-mixte-%E2%80%AF-Vaud/74046-fr_FR",
@@ -815,7 +816,8 @@
       "streetAddress": "Colombier NE",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-logisticiennelogisticien%e2%80%afafp-neuch%c3%a2tel/74037-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-logisticiennelogisticien%e2%80%afafp-neuch%c3%a2tel/74037-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-de-gestionnaire-de-commerce-de-d%C3%A9tail-CFC%E2%80%AF-Neuch%C3%A2tel/74008-fr_FR",
@@ -896,7 +898,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T13:47:51.005Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-gestionnaire-de-commerce-de-d%c3%a9tail-cfc%e2%80%af-neuch%c3%a2tel/74008-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-gestionnaire-de-commerce-de-d%c3%a9tail-cfc%e2%80%af-neuch%c3%a2tel/74008-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-de-gestionnaire-de-commerce-de-d%C3%A9tail-CFC%E2%80%AF-Gen%C3%A8ve/74005-fr_FR",
@@ -977,7 +980,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-12T13:06:41.825Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-gestionnaire-de-commerce-de-d%c3%a9tail-cfc%e2%80%af-gen%c3%a8ve/74005-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-gestionnaire-de-commerce-de-d%c3%a9tail-cfc%e2%80%af-gen%c3%a8ve/74005-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-d'agenteagent-relation-client-CFC%E2%80%AF-Berne-%28francophone%29/74003-fr_FR",
@@ -1058,7 +1062,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-13T22:00:30.262Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-d'agenteagent-relation-client-cfc%e2%80%af-berne-%28francophone%29/74003-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-d'agenteagent-relation-client-cfc%e2%80%af-berne-%28francophone%29/74003-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-d'employ%C3%A9eemploy%C3%A9-de-commerce-CFC-way-up-Services-et-administration%E2%80%AF-%E2%80%AFVaud/73909-fr_FR",
@@ -1708,7 +1713,8 @@
       "streetAddress": "Lausanne, Prilly, Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-gestionnaire-de-commerce-de-d%c3%a9tail-cfc%e2%80%af-vaud/74010-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-gestionnaire-de-commerce-de-d%c3%a9tail-cfc%e2%80%af-vaud/74010-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-de-logisticiennelogisticien-CFC%E2%80%AFDistribution-mixte-%E2%80%AF-Fribourg-%28francophone%29/73777-fr_FR",
@@ -1870,7 +1876,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-06T21:58:16.485Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-d'agenteagent-relation-client-cfc%e2%80%af-fribourg-%28francophone%29/73820-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-d'agenteagent-relation-client-cfc%e2%80%af-fribourg-%28francophone%29/73820-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-d'employ%C3%A9eemploy%C3%A9-de-commerce-CFC-Banque%E2%80%AF-%E2%80%AF-Fribourg-%28francophone%29/73862-fr_FR",
@@ -2193,7 +2200,8 @@
       "streetAddress": "Cadenazzo",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-addettao-in-logistica-cfp/73963-it_it"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-addettao-in-logistica-cfp/73963-it_it",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprendistato-come-impiegata-o-in-logistica-AFC-Distribuzione-Recapito-misto-%28lettere-e-pacchi%29/73955-it_IT",
@@ -2280,7 +2288,8 @@
       "streetAddress": "Arbedo",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-impiegata-o-in-logistica-afc-distribuzione-recapito-misto-%28lettere-e-pacchi%29/73955-it_it"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-impiegata-o-in-logistica-afc-distribuzione-recapito-misto-%28lettere-e-pacchi%29/73955-it_it",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprendistato-come-impiegataimpiegato-del-commercio-al-dettaglio-AFC/73968-it_IT",
@@ -2358,7 +2367,8 @@
       "streetAddress": "Chiasso, Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-impiegataimpiegato-del-commercio-al-dettaglio-afc/73968-it_it"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-impiegataimpiegato-del-commercio-al-dettaglio-afc/73968-it_it",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprendistato-come-impiegataimpiegato-del-commercio-al-dettaglio-AFC/73966-it_IT",
@@ -2440,7 +2450,8 @@
         "it": {
           "apprendistato-come-impiegata-impiegato-del-commercio-al-dettaglio-afc-post": "TI"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprendistato-come-operatriceoperatore-per-la-comunicazione-con-la-clientela-AFC/74002-it_IT",
@@ -2580,7 +2591,8 @@
       "firstSeenAt": "2026-10-29T09:59:21.517Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-informatica-o-afc-sviluppo-di-applicazioni/74000-it_it"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-informatica-o-afc-sviluppo-di-applicazioni/74000-it_it",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprendistato-come-impiegata-o-di-commercio-AFC-Banca/73995-it_IT",
@@ -2756,9 +2768,9 @@
         "de": "Lehre als Logistiker:in EFZ Distribution gemischte Zustellung (Briefe und Pakete)",
         "fr": "Apprentissage de logisticien·ne CFC en distribution, distribution mixte (lettres et colis)"
       },
-      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
+      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a",
       "slugByLocale": {
-        "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
+        "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a",
         "en": "teaching-as-a-logistician-mixed-delivery-letters-and-packages-in-efz-distribution-die-schweizerische-post-solothurn",
         "de": "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
         "fr": "enseignement-en-tant-que-logisticien-livraison-mixte-lettres-et-colis-dans-efz-distribution-die-schweizerische-4e738e"
@@ -2783,12 +2795,14 @@
       "previousSlugsByLocale": {
         "it": [
           "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a"
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a",
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische"
         ]
       },
       "previousSlugs": [
         "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a"
+        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a",
+        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische"
       ],
       "id": "posta-svizzera-centro-regionale-a580e7f121f8",
       "salaryMin": 57500,
@@ -3065,7 +3079,8 @@
         "it": {
           "lehre-als-automatikmonteur-in-efz-post": "ZH"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-gemischte-Zustellung-%28Briefe-und-Pakete%29/74014-de_DE",
@@ -3299,7 +3314,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/74017-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/74017-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-gemischte-Zustellung-%28Briefe-und-Pakete%29/74016-de_DE",
@@ -3648,9 +3664,9 @@
         "de": "Lehre als Logistiker:in EFZ Distribution gemischte Zustellung (Briefe und Pakete)",
         "fr": "Apprentissage de logisticien·ne CFC, distribution avec tournée mixte (lettres et colis)"
       },
-      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
+      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e",
       "slugByLocale": {
-        "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
+        "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e",
         "en": "teaching-as-a-logistician-mixed-delivery-letters-and-packages-in-efz-distribution-die-schweizerische-post-buchs-ag",
         "de": "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
         "fr": "enseignement-en-tant-que-logisticien-livraison-mixte-lettres-et-paquets-dans-efz-distribution-die-schweizerische-post"
@@ -3675,12 +3691,14 @@
       "previousSlugsByLocale": {
         "it": [
           "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e"
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e",
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische"
         ]
       },
       "previousSlugs": [
         "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e"
+        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e",
+        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische"
       ],
       "id": "posta-svizzera-centro-regionale-5fe62367bba2",
       "salaryMin": 52000,
@@ -4400,14 +4418,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "lehre-als-logistiker-in-efz-distribution-paketzustellung-post"
+          "lehre-als-logistiker-in-efz-distribution-paketzustellung-post",
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-1efb7b"
         ],
         "de": [
           "lehre-als-logistiker-in-efz-distribution-paketzustellung-post"
+        ],
+        "en": [
+          "teaching-as-a-logistician-efz-distribution-mixed-delivery-letters-and-packages-die-schweizerische-post-sirnach"
+        ],
+        "fr": [
+          "enseignement-en-tant-que-logisticien-efz-distribution-livraison-mixte-lettres-et-paquets-die-schweizerische-post-sirnach"
         ]
       },
       "previousSlugs": [
-        "lehre-als-logistiker-in-efz-distribution-paketzustellung-post"
+        "lehre-als-logistiker-in-efz-distribution-paketzustellung-post",
+        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-1efb7b",
+        "teaching-as-a-logistician-efz-distribution-mixed-delivery-letters-and-packages-die-schweizerische-post-sirnach",
+        "enseignement-en-tant-que-logisticien-efz-distribution-livraison-mixte-lettres-et-paquets-die-schweizerische-post-sirnach"
       ],
       "id": "posta-svizzera-centro-regionale-e5b7fc18b1f2",
       "salaryMin": 48000,
@@ -4434,95 +4462,14 @@
           "lehre-als-logistiker-in-efz-distribution-paketzustellung-post": "TG"
         },
         "it": {
-          "lehre-als-logistiker-in-efz-distribution-paketzustellung-post": "TG"
-        }
-      }
-    },
-    {
-      "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-Paketzustellung/74012-de_DE",
-      "applyUrl": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-Paketzustellung/74012-de_DE",
-      "title": "Lehre als Logistiker:in EFZ Distribution Paketzustellung",
-      "company": "Die Schweizerische Post",
-      "companyKey": "posta-svizzera-centro-regionale",
-      "location": "Sirnach, Wil SG",
-      "addressLocality": "Sirnach",
-      "addressRegion": "TG",
-      "canton": "TG",
-      "country": "CH",
-      "description": "Startest du gerne früh in den Tag, liebst du es, an der frischen Luft zu sein, und hast du Freude daran, den Menschen ein Lächeln ins Gesicht zu zaubern? Dann ist eine Ausbildung in der Zustellung (Fachrichtung Distribution) genau das Richtige für dich! Während der dreijährigen Grundbildung erwirbst du dir das Rüstzeug für einen erfolgreichen Einstieg in die vielfältige Welt der Logistik.\n\nDeine Ausbildung\n\n- Am frühen Morgen sortierst du deine Pakete und belädst dein gelbes Zustellfahrzeug für die anschliessende Tour.\n\n- Danach bist du selbstständig unterwegs, bringst und holst Sendungen jeder Art und kümmerst dich um die Anliegen unserer Kundinnen und Kunden.\n\n- Bevor du in deinen wohlverdienten Feierabend startest, erledigst du diverse Nacharbeiten an deiner Ausbildungsstelle.\n\n- Während deiner Ausbildung wirst du von Profis betreut, in die Praxis eingeführt und laufend weiterentwickelt.\n\n- Zusätzlich erwirbst du mit finanzieller Unterstützung der Post den Führerschein für Motorwagen der Kategorie B und erlernst das Führen eines Staplers.\n\n- Mit verschiedenen internen Stationen, einem Einsatz in einem Lagerbetrieb, sowie mit individuellen Fördermassnahmen nach deinen Wünschen, vervollständigen wir deine breite Logistikausbildung.\n\nDas bringst du mit\n\nWir suchen junge Menschen mit Begeisterung, Freude und Motivation, die etwas bewegen wollen. Folgende Punkte solltest du erfüllen:\n\n- Die Arbeit an der frischen Luft sowie körperliche Betätigung begeistern dich (Robustheit ist Voraussetzung).\n\n- Darüber hinaus hast du Freude am Umgang mit Menschen, bist zuverlässig, ehrlich und verschwiegen.\n\n- Bei Lehrbeginn bist du mindestens 17 Jahre alt.\n\n- Du bist bereit, bis zum Lehrstart den Lernfahrausweis für Motorwagen der Kategorie B zu erlangen.\n\n- Die obligatorische Schulpflicht hast du abgeschlossen.\n\n- Bei Lehrbeginn verfügst du über das Sprachniveau B2 in Deutsch.",
-      "descriptionByLocale": {
-        "it": "Ti piace iniziare presto la giornata, ami stare all’aria aperta e ti fa piacere regalare un sorriso alle persone? Allora un apprendistato nella distribuzione (indirizzo Distribuzione) è proprio quello che fa per te! Durante la formazione di base, della durata di tre anni, acquisirai le competenze necessarie per entrare con successo nel variegato mondo della logistica.\n\nLa tua formazione\n\n- Di prima mattina smisti i tuoi pacchi e carichi il tuo veicolo giallo per la consegna in vista del successivo giro.\n\n- Poi ti sposti in autonomia, consegni e ritiri invii di ogni tipo e ti occupi delle richieste della nostra clientela.\n\n- Prima di iniziare il meritato tempo libero, svolgi diverse attività di completamento presso la tua sede di formazione.\n\n- Durante la formazione sarai seguito da professionisti, introdotto alla pratica e continuerai a sviluppare le tue competenze.\n\n- Inoltre, con il sostegno finanziario della Post, conseguirai la patente per autoveicoli della categoria B e imparerai a condurre un carrello elevatore.\n\n- Con diverse tappe interne, un'esperienza in un'attività di magazzino e misure di sviluppo individuali secondo i tuoi desideri, completiamo la tua ampia formazione logistica.\n\nCosa ti serve\n\nCerchiamo giovani con entusiasmo, passione e motivazione, che vogliano fare la differenza. Dovresti soddisfare i seguenti requisiti:\n\n- Ti entusiasmano il lavoro all'aria aperta e l'attività fisica (è indispensabile una buona resistenza).\n\n- Inoltre, ti piace stare a contatto con le persone e sei affidabile, onesto e riservato.\n\n- All'inizio dell'apprendistato hai almeno 17 anni.\n\n- Sei disposto a conseguire il permesso per allievo conducente per veicoli a motore della categoria B entro l'inizio dell'apprendistato.\n\n- Hai assolto l'obbligo scolastico.\n\n- All'inizio dell'apprendistato hai un livello B2 di tedesco.",
-        "en": "Do you like starting the day early, love being outdoors, and enjoy putting a smile on people’s faces? Then training in delivery (specialization in distribution) is just right for you! During the three-year basic training program, you will acquire the skills you need to successfully enter the diverse world of logistics.\n\nYour training\n\n- Early in the morning, you sort your parcels and load your yellow delivery vehicle for the subsequent route.\n\n- After that, you’ll be working independently, delivering and collecting consignments of all kinds and taking care of our customers’ needs.\n\n- Before starting your well-deserved evening off, you complete various follow-up tasks at your training location.\n\n- During your training, you’ll be supported by professionals, introduced to practical work, and continuously developed.\n\n- In addition, with financial support from Post, you’ll obtain a category B motor vehicle driver’s licence and learn to operate a forklift.\n\n- With various internal placements, an assignment in a warehouse operation, and individual development measures tailored to your wishes, we round out your broad logistics training.\n\nWhat you bring\n\nWe are looking for young people with enthusiasm, joy and motivation who want to make a difference. You should meet the following criteria:\n\n- You enjoy working outdoors and physical activity (physical fitness is a requirement).\n\n- You also enjoy interacting with people and are reliable, honest and discreet.\n\n- You are at least 17 years old when you start your apprenticeship.\n\n- You are willing to obtain a learner’s permit for category B motor vehicles before starting your apprenticeship.\n\n- You have completed compulsory schooling.\n\n- You have a B2 level of German when you start your apprenticeship.",
-        "de": "Startest du gerne früh in den Tag, liebst du es, an der frischen Luft zu sein, und hast du Freude daran, den Menschen ein Lächeln ins Gesicht zu zaubern? Dann ist eine Ausbildung in der Zustellung (Fachrichtung Distribution) genau das Richtige für dich! Während der dreijährigen Grundbildung erwirbst du dir das Rüstzeug für einen erfolgreichen Einstieg in die vielfältige Welt der Logistik.\n\nDeine Ausbildung\n\n- Am frühen Morgen sortierst du deine Pakete und belädst dein gelbes Zustellfahrzeug für die anschliessende Tour.\n\n- Danach bist du selbstständig unterwegs, bringst und holst Sendungen jeder Art und kümmerst dich um die Anliegen unserer Kundinnen und Kunden.\n\n- Bevor du in deinen wohlverdienten Feierabend startest, erledigst du diverse Nacharbeiten an deiner Ausbildungsstelle.\n\n- Während deiner Ausbildung wirst du von Profis betreut, in die Praxis eingeführt und laufend weiterentwickelt.\n\n- Zusätzlich erwirbst du mit finanzieller Unterstützung der Post den Führerschein für Motorwagen der Kategorie B und erlernst das Führen eines Staplers.\n\n- Mit verschiedenen internen Stationen, einem Einsatz in einem Lagerbetrieb, sowie mit individuellen Fördermassnahmen nach deinen Wünschen, vervollständigen wir deine breite Logistikausbildung.\n\nDas bringst du mit\n\nWir suchen junge Menschen mit Begeisterung, Freude und Motivation, die etwas bewegen wollen. Folgende Punkte solltest du erfüllen:\n\n- Die Arbeit an der frischen Luft sowie körperliche Betätigung begeistern dich (Robustheit ist Voraussetzung).\n\n- Darüber hinaus hast du Freude am Umgang mit Menschen, bist zuverlässig, ehrlich und verschwiegen.\n\n- Bei Lehrbeginn bist du mindestens 17 Jahre alt.\n\n- Du bist bereit, bis zum Lehrstart den Lernfahrausweis für Motorwagen der Kategorie B zu erlangen.\n\n- Die obligatorische Schulpflicht hast du abgeschlossen.\n\n- Bei Lehrbeginn verfügst du über das Sprachniveau B2 in Deutsch.",
-        "fr": "Aimez-vous commencer tôt la journée, être au grand air et donner le sourire aux gens ? Alors une formation dans la distribution (spécialité Distribution) est exactement ce qu’il vous faut ! Au cours de cette formation initiale de trois ans, vous acquérez les compétences nécessaires pour réussir votre entrée dans le monde varié de la logistique.\n\nVotre formation\n\n- Tôt le matin, vous triez vos colis et chargez votre véhicule jaune de distribution pour la tournée qui suit.\n\n- Ensuite, vous vous déplacez de manière autonome, apportez et récupérez des envois de toute nature, et vous occupez des demandes de notre clientèle.\n\n- Avant de commencer votre soirée bien méritée, vous effectuez divers travaux de suivi sur votre lieu de formation.\n\n- Pendant votre formation, des professionnels vous accompagnent, vous initient à la pratique et vous font progresser continuellement.\n\n- De plus, avec le soutien financier de Post, vous obtenez le permis de conduire de catégorie B et apprenez à conduire un chariot élévateur.\n\n- Grâce à différentes étapes internes, à une mission dans un entrepôt ainsi qu’à des mesures de soutien individuelles adaptées à vos souhaits, nous complétons votre vaste formation en logistique.\n\nCe que vous apportez\n\nNous recherchons de jeunes personnes enthousiastes, qui prennent plaisir à ce qu’elles font et sont motivées à faire bouger les choses. Vous devriez remplir les conditions suivantes :\n\n- Le travail au grand air ainsi que l’activité physique vous enthousiasment (une bonne résistance physique est indispensable).\n\n- En outre, vous aimez le contact avec les gens, êtes fiable, honnête et discret.\n\n- Au début de l’apprentissage, vous avez au moins 17 ans.\n\n- Vous êtes prêt à obtenir, d’ici le début de l’apprentissage, le permis d’élève conducteur pour les véhicules automobiles de catégorie B.\n\n- Vous avez terminé la scolarité obligatoire.\n\n- Au début de l’apprentissage, vous avez le niveau B2 en allemand."
-      },
-      "titleByLocale": {
-        "it": "Apprendistato come specialista in logistica AFC Distribuzione Consegna pacchi",
-        "en": "Apprenticeship as a Logistics Specialist (Federal VET Diploma) – Distribution, Parcel Delivery",
-        "de": "Lehre als Logistiker:in EFZ Distribution Paketzustellung",
-        "fr": "Apprentissage en tant qu’agent/e en logistique CFC Distribution Livraison de colis"
-      },
-      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-1efb7b",
-      "slugByLocale": {
-        "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-1efb7b",
-        "en": "teaching-as-a-logistician-efz-distribution-mixed-delivery-letters-and-packages-die-schweizerische-post-sirnach",
-        "de": "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-        "fr": "enseignement-en-tant-que-logisticien-efz-distribution-livraison-mixte-lettres-et-paquets-die-schweizerische-post-sirnach"
-      },
-      "sourceLang": "de",
-      "department": "",
-      "category": "servizi-postali",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-19T22:31:21.268Z",
-      "validThrough": "2027-01-18T22:31:21.268Z",
-      "source": "postch-careers-crawler",
-      "employmentType": "INTERN",
-      "experienceLevel": "intern",
-      "sector": "Logistica",
-      "workload": "",
-      "_targetScope": {
-        "canton": "TG",
-        "location": "Sirnach"
-      },
-      "previousSlugsByLocale": {
-        "it": [
-          "lehre-als-logistiker-in-efz-distribution-paketzustellung-post"
-        ],
-        "de": [
-          "lehre-als-logistiker-in-efz-distribution-paketzustellung-post"
-        ]
-      },
-      "previousSlugs": [
-        "lehre-als-logistiker-in-efz-distribution-paketzustellung-post"
-      ],
-      "id": "posta-svizzera-centro-regionale-1ee26319a0f6",
-      "salaryMin": 48000,
-      "salaryMax": 73000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 48000,
-          "maxValue": 73000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8370",
-      "streetAddress": "Sirnach",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-18T09:53:33.507Z",
-      "previousSlugCantonByLocale": {
-        "de": {
-          "lehre-als-logistiker-in-efz-distribution-paketzustellung-post": "TG"
+          "lehre-als-logistiker-in-efz-distribution-paketzustellung-post": "TG",
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-1efb7b": "TG"
         },
-        "it": {
-          "lehre-als-logistiker-in-efz-distribution-paketzustellung-post": "TG"
+        "en": {
+          "teaching-as-a-logistician-efz-distribution-mixed-delivery-letters-and-packages-die-schweizerische-post-sirnach": "TG"
+        },
+        "fr": {
+          "enseignement-en-tant-que-logisticien-efz-distribution-livraison-mixte-lettres-et-paquets-die-schweizerische-post-sirnach": "TG"
         }
       }
     },
@@ -4835,7 +4782,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-11T23:19:01.011Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration/73989-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration/73989-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Kaufmann-frau-EFZ-Way-up-Dienstleistung-und-Administration/73986-de_DE",
@@ -4913,7 +4861,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-11T23:19:01.011Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration/73986-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration/73986-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Kaufmann-frau-EFZ-Way-up-Dienstleistung-und-Administration/73984-de_DE",
@@ -4995,7 +4944,8 @@
         "it": {
           "lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration-post": "AG"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Kaufmann-frau-EFZ-Way-up-Dienstleistung-und-Administration/73985-de_DE",
@@ -5073,7 +5023,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-11T23:19:01.011Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration/73985-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration/73985-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EBA-%28Sortierzentrum-oder-Inhouse-in-einem-Distributionsgebiet%29/73961-de_DE",
@@ -6265,7 +6216,8 @@
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/73956-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/73956-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-gemischte-Zustellung-%28Briefe-und-Pakete%29/73969-de_DE",
@@ -6343,7 +6295,8 @@
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/73969-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/73969-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Fachmann-frau-Kundendialog-EFZ/73882-de_DE",
@@ -6421,7 +6374,8 @@
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-fachmann-frau-kundendialog-efz/73882-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-fachmann-frau-kundendialog-efz/73882-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-Paketzustellung/73896-de_DE",
@@ -6513,7 +6467,8 @@
       "streetAddress": "Urdorf",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-paketzustellung/73896-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-paketzustellung/73896-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-gemischte-Zustellung-%28Briefe-und-Pakete%29/73924-de_DE",
@@ -6595,7 +6550,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/73924-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/73924-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-gemischte-Zustellung-%28Briefe-und-Pakete%29/74625-de_DE",
@@ -6683,7 +6639,8 @@
       "streetAddress": "Adligenswil",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/74625-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/74625-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Automatikerin-EFZ/73853-de_DE",
@@ -7526,7 +7483,8 @@
       "streetAddress": "Soletta",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/zustellerin-briefe-und-pakete/74665-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/zustellerin-briefe-und-pakete/74665-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75332-de_DE",
@@ -7583,15 +7541,20 @@
           "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ostermundigen",
           "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-ostermundigen",
           "zusteller-in-briefe-und-pakete-post-2",
-          "zusteller-in-briefe-und-pakete-post"
+          "zusteller-in-briefe-und-pakete-post",
+          "addetto-a-alle-consegne-di-lettere-e-pacchi-die-schweizerische-post-ostermundigen-5c7525"
         ],
         "en": [
           "zusteller-in-briefe-und-pakete-post-4",
-          "zusteller-in-briefe-und-pakete-post-2"
+          "zusteller-in-briefe-und-pakete-post-2",
+          "letter-and-parcel-delivery-person-die-schweizerische-post-ostermundigen-5c7525",
+          "zusteller-in-briefe-und-pakete-post"
         ],
         "fr": [
           "zusteller-in-briefe-und-pakete-post-4",
-          "zusteller-in-briefe-und-pakete-post-2"
+          "zusteller-in-briefe-und-pakete-post-2",
+          "livreur-livreuse-de-lettres-et-de-colis-die-schweizerische-post-ostermundigen-5c7525",
+          "zusteller-in-briefe-und-pakete-post"
         ]
       },
       "previousSlugs": [
@@ -7599,7 +7562,10 @@
         "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ostermundigen",
         "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-ostermundigen",
         "zusteller-in-briefe-und-pakete-post-2",
-        "zusteller-in-briefe-und-pakete-post"
+        "zusteller-in-briefe-und-pakete-post",
+        "addetto-a-alle-consegne-di-lettere-e-pacchi-die-schweizerische-post-ostermundigen-5c7525",
+        "letter-and-parcel-delivery-person-die-schweizerische-post-ostermundigen-5c7525",
+        "livreur-livreuse-de-lettres-et-de-colis-die-schweizerische-post-ostermundigen-5c7525"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -7626,13 +7592,18 @@
           "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-ostermundigen": "BE",
           "zusteller-in-briefe-und-pakete-post-2": "BE",
           "zusteller-in-briefe-und-pakete-post": "BE",
-          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ostermundigen": "BE"
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ostermundigen": "BE",
+          "addetto-a-alle-consegne-di-lettere-e-pacchi-die-schweizerische-post-ostermundigen-5c7525": "BE"
         },
         "en": {
-          "zusteller-in-briefe-und-pakete-post-2": "BE"
+          "zusteller-in-briefe-und-pakete-post-2": "BE",
+          "letter-and-parcel-delivery-person-die-schweizerische-post-ostermundigen-5c7525": "BE",
+          "zusteller-in-briefe-und-pakete-post": "BE"
         },
         "fr": {
-          "zusteller-in-briefe-und-pakete-post-2": "BE"
+          "zusteller-in-briefe-und-pakete-post-2": "BE",
+          "livreur-livreuse-de-lettres-et-de-colis-die-schweizerische-post-ostermundigen-5c7525": "BE",
+          "zusteller-in-briefe-und-pakete-post": "BE"
         }
       }
     },
@@ -7712,7 +7683,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-09-23T13:57:56.331Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/zustellerin-pakete/75088-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/zustellerin-pakete/75088-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75328-de_DE",
@@ -8853,7 +8825,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-26T10:00:31.794Z"
+      "firstSeenAt": "2026-11-26T10:00:31.794Z",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/DevOps-Engineer-Billing/75239-de_DE",
@@ -9008,20 +8981,24 @@
         "it": [
           "zusteller-in-pakete-post",
           "addetto-a-alle-consegne-di-pacchi-die-schweizerische-post-sirnach-c837d2",
-          "zusteller-in-pakete-post-2"
+          "zusteller-in-pakete-post-2",
+          "addetto-a-alla-consegna-di-pacchi-die-schweizerische-post-sirnach"
         ],
         "en": [
           "zusteller-in-pakete-post",
           "parcel-delivery-person-die-schweizerische-post-sirnach-c837d2",
-          "zusteller-in-pakete-post-2"
+          "zusteller-in-pakete-post-2",
+          "package-delivery-worker-die-schweizerische-post-sirnach"
         ],
         "fr": [
           "zusteller-in-pakete-post",
           "agent-de-livraison-de-colis-die-schweizerische-post-sirnach-c837d2",
-          "zusteller-in-pakete-post-2"
+          "zusteller-in-pakete-post-2",
+          "livreur-euse-de-colis-die-schweizerische-post-sirnach"
         ],
         "de": [
-          "zusteller-in-pakete-post-u0g6n8"
+          "zusteller-in-pakete-post-u0g6n8",
+          "zusteller-in-pakete-post-qc9l3v"
         ]
       },
       "previousSlugs": [
@@ -9030,111 +9007,32 @@
         "zusteller-in-pakete-post-2",
         "parcel-delivery-person-die-schweizerische-post-sirnach-c837d2",
         "agent-de-livraison-de-colis-die-schweizerische-post-sirnach-c837d2",
-        "zusteller-in-pakete-post-u0g6n8"
+        "zusteller-in-pakete-post-u0g6n8",
+        "zusteller-in-pakete-post-qc9l3v",
+        "addetto-a-alla-consegna-di-pacchi-die-schweizerische-post-sirnach",
+        "package-delivery-worker-die-schweizerische-post-sirnach",
+        "livreur-euse-de-colis-die-schweizerische-post-sirnach"
       ],
       "previousSlugCantonByLocale": {
         "it": {
           "addetto-a-alle-consegne-di-pacchi-die-schweizerische-post-sirnach-c837d2": "TG",
           "zusteller-in-pakete-post-2": "TG",
-          "zusteller-in-pakete-post": "TG"
+          "zusteller-in-pakete-post": "TG",
+          "addetto-a-alla-consegna-di-pacchi-die-schweizerische-post-sirnach": "TG"
         },
         "en": {
           "parcel-delivery-person-die-schweizerische-post-sirnach-c837d2": "TG",
-          "zusteller-in-pakete-post-2": "TG"
+          "zusteller-in-pakete-post-2": "TG",
+          "package-delivery-worker-die-schweizerische-post-sirnach": "TG",
+          "zusteller-in-pakete-post": "TG"
         },
         "de": {
           "zusteller-in-pakete-post-qc9l3v": "TG"
         },
         "fr": {
           "agent-de-livraison-de-colis-die-schweizerische-post-sirnach-c837d2": "TG",
-          "zusteller-in-pakete-post-2": "TG"
-        }
-      }
-    },
-    {
-      "url": "https://job.post.ch/default/job/Zustellerin-Pakete/75386-de_DE",
-      "applyUrl": "https://job.post.ch/default/job/Zustellerin-Pakete/75386-de_DE",
-      "title": "Zusteller:in Pakete",
-      "company": "Die Schweizerische Post",
-      "companyKey": "posta-svizzera-centro-regionale",
-      "location": "Sirnach",
-      "addressLocality": "Sirnach",
-      "addressRegion": "TG",
-      "canton": "TG",
-      "country": "CH",
-      "description": "Suchst du eine körperlich herausfordernde Tätigkeit in einem Team, welches sowohl am Morgen, am späten Nachmittag, wie auch am Abend zuverlässig unsere Kundschaft bedient? Dann passt du perfekt zu uns! Mit dir kommen Träume pünktlich an!\n\nAuch Quereinsteiger:innen sind bei uns herzlich willkommen!\n\nDas kannst du bewirken\n\n- Gemeinsam mit deinem Team belädst du die Zustellfahrzeuge und bereitest deine Zustelltour vor.\n\n- Durch deine Arbeit prägst du das Strassenbild von Sirnach und verkörperst die Werte Zuverlässigkeit und Qualität.\n\n- Du bist für die pünktliche und einwandfreie Zustellung und Abholung der Pakete bei Poststellen, Firmen- sowie Privatkund:innen in deinem Gebiet verantwortlich.\n\n- Auf deiner Tour beantwortest du Fragen unserer Kund:innen und trägst zur Kundenzufriedenheit bei.\n\n- Du arbeitest regelmässig an Samstagen, wobei die Dienste im Team aufgeteilt werden.\n\nDas bringst du mit\n\n- Mit deiner körperlichen Fitness verlädst und hebst du problemlos regelmässig Pakete bis 30 kg.\n\n- Du bist gerne unterwegs und besitzt den Führerausweis der Kategorie B.\n\n- Du schätzt die Arbeit im Team, bist aber auch gerne selbstständig unterwegs und fühlst dich mit grossen Fahrzeugen im Strassenverkehr wohl.\n\n- Du bist zuverlässig und arbeitest speditiv.\n\n- Gute mündliche Deutschkenntnisse sowie ein versierter Umgang mit digitalen Geräten runden dein Profil ab.",
-      "descriptionByLocale": {
-        "it": "Stai cercando un lavoro fisicamente impegnativo in una squadra che serve i nostri clienti in modo affidabile al mattino, tardo pomeriggio, così come la sera? Allora si adatta perfettamente a noi! I sogni arrivano in tempo con te!\n\nAnche le viscere laterali: gli internatori sono i benvenuti con noi!\n\nPuoi farlo.\n\n- Insieme al vostro team, caricate i veicoli di consegna e preparate il vostro tour di consegna.\n\n- Attraverso il suo lavoro forma il paesaggio urbano di Sirnach e incarna i valori di affidabilità e qualità.\n\n- Sei responsabile della consegna puntuale e impeccabile e della raccolta di pacchetti presso uffici postali, clienti aziendali e privati nella tua zona.\n\n- Nel tuo tour, rispondi alle domande dei nostri clienti e contribuisci alla soddisfazione del cliente.\n\n- Lavori regolarmente il sabato, con i servizi suddivisi in team.\n\nLo porti con te.\n\n- Con la vostra forma fisica, è possibile caricare e sollevare pacchetti fino a 30 kg regolarmente.\n\n- Ti piace viaggiare e avere la licenza del conducente di categoria B.\n\n- Apprezzi il lavoro nella squadra, ma ti piace anche viaggiare in modo indipendente e sentirsi a proprio agio con grandi veicoli nel traffico stradale.\n\n- Sei affidabile e veloce.\n\n- Buone competenze tedesche orali e un uso esperto di dispositivi digitali completano il vostro profilo.",
-        "en": "Are you looking for a physically challenging job in a team that serves our customers reliably in the morning, late afternoon, as well as in the evening? Then you fit perfectly with us! Dreams arrive on time with you!\n\nAlso lateral entrants: insiders are welcome with us!\n\nYou can do that.\n\n- Together with your team, you load the delivery vehicles and prepare your delivery tour.\n\n- Through your work you shape the streetscape of Sirnach and embody the values of reliability and quality.\n\n- You are responsible for the punctual and impeccable delivery and collection of packages at post offices, corporate and private customers in your area.\n\n- On your tour, you answer questions from our customers and contribute to customer satisfaction.\n\n- You work regularly on Saturdays, with the services divided into the team.\n\nYou bring that with you\n\n- With your physical fitness, you can easily load and lift packages up to 30 kg on a regular basis.\n\n- You like to travel and have the driver’s license of category B.\n\n- You appreciate the work in the team, but you also like to travel independently and feel comfortable with large vehicles in road traffic.\n\n- You are reliable and work fast.\n\n- Good oral German skills as well as an experienced use of digital devices round off your profile.",
-        "de": "Suchst du eine körperlich herausfordernde Tätigkeit in einem Team, welches sowohl am Morgen, am späten Nachmittag, wie auch am Abend zuverlässig unsere Kundschaft bedient? Dann passt du perfekt zu uns! Mit dir kommen Träume pünktlich an!\n\nAuch Quereinsteiger:innen sind bei uns herzlich willkommen!\n\nDas kannst du bewirken\n\n- Gemeinsam mit deinem Team belädst du die Zustellfahrzeuge und bereitest deine Zustelltour vor.\n\n- Durch deine Arbeit prägst du das Strassenbild von Sirnach und verkörperst die Werte Zuverlässigkeit und Qualität.\n\n- Du bist für die pünktliche und einwandfreie Zustellung und Abholung der Pakete bei Poststellen, Firmen- sowie Privatkund:innen in deinem Gebiet verantwortlich.\n\n- Auf deiner Tour beantwortest du Fragen unserer Kund:innen und trägst zur Kundenzufriedenheit bei.\n\n- Du arbeitest regelmässig an Samstagen, wobei die Dienste im Team aufgeteilt werden.\n\nDas bringst du mit\n\n- Mit deiner körperlichen Fitness verlädst und hebst du problemlos regelmässig Pakete bis 30 kg.\n\n- Du bist gerne unterwegs und besitzt den Führerausweis der Kategorie B.\n\n- Du schätzt die Arbeit im Team, bist aber auch gerne selbstständig unterwegs und fühlst dich mit grossen Fahrzeugen im Strassenverkehr wohl.\n\n- Du bist zuverlässig und arbeitest speditiv.\n\n- Gute mündliche Deutschkenntnisse sowie ein versierter Umgang mit digitalen Geräten runden dein Profil ab.",
-        "fr": "Cherchez-vous un emploi physiquement difficile dans une équipe qui sert nos clients de façon fiable le matin, en fin d'après-midi, ainsi que le soir? Alors vous vous mariez parfaitement avec nous ! Les rêves arrivent à temps avec vous!\n\nAussi les entrants latéraux: les initiés sont les bienvenus avec nous!\n\nTu peux le faire.\n\n- Avec votre équipe, vous chargez les véhicules de livraison et préparez votre visite de livraison.\n\n- Grâce à votre travail, vous façonnez le paysage de rue de Sirnach et incarnez les valeurs de fiabilité et de qualité.\n\n- Vous êtes responsable de la livraison ponctuelle et impeccable et de la collecte des paquets dans les bureaux de poste, les entreprises et les clients privés dans votre région.\n\n- Lors de votre visite, vous répondez aux questions de nos clients et contribuez à leur satisfaction.\n\n- Vous travaillez régulièrement le samedi, avec les services divisés en l'équipe.\n\nApporte ça avec toi.\n\n- Avec votre forme physique, vous pouvez facilement charger et soulever des paquets jusqu'à 30 kg sur une base régulière.\n\n- Vous aimez voyager et avoir le permis de conduire de catégorie B.\n\n- Vous appréciez le travail de l'équipe, mais vous aimez aussi voyager de façon indépendante et vous sentir à l'aise avec les grands véhicules dans la circulation routière.\n\n- Vous êtes fiable et travaillez vite.\n\n- De bonnes compétences orales allemandes ainsi qu'une utilisation expérimentée des appareils numériques complètent votre profil."
-      },
-      "titleByLocale": {
-        "it": "Addetto/a alle consegne di pacchi",
-        "en": "Parcel delivery person",
-        "de": "Zusteller:in Pakete",
-        "fr": "Livreur/Livreuse de colis"
-      },
-      "slug": "addetto-a-alle-consegne-di-pacchi-die-schweizerische-post-sirnach-c837d2",
-      "slugByLocale": {
-        "it": "addetto-a-alle-consegne-di-pacchi-die-schweizerische-post-sirnach-c837d2",
-        "en": "parcel-delivery-person-die-schweizerische-post-sirnach-c837d2",
-        "de": "zusteller-in-pakete-post-qc9l3v",
-        "fr": "agent-de-livraison-de-colis-die-schweizerische-post-sirnach-c837d2"
-      },
-      "sourceLang": "de",
-      "department": "",
-      "category": "servizi-postali",
-      "datePosted": "2026-11-30",
-      "postedDate": "2026-11-30",
-      "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T22:29:39.345Z",
-      "validThrough": "2026-12-21T23:59:59.999Z",
-      "source": "postch-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "junior",
-      "sector": "Servizi Postali",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "TG",
-        "location": "Sirnach"
-      },
-      "previousSlugsByLocale": {
-        "it": [
-          "zusteller-in-pakete-post"
-        ],
-        "de": [
-          "zusteller-in-pakete-post"
-        ]
-      },
-      "previousSlugs": [
-        "zusteller-in-pakete-post"
-      ],
-      "id": "posta-svizzera-centro-regionale-ec22d6082cfa",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8370",
-      "streetAddress": "Sirnach",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-09-23T13:57:56.331Z",
-      "previousSlugCantonByLocale": {
-        "de": {
-          "zusteller-in-pakete-post": "TG"
-        },
-        "it": {
+          "zusteller-in-pakete-post-2": "TG",
+          "livreur-euse-de-colis-die-schweizerische-post-sirnach": "TG",
           "zusteller-in-pakete-post": "TG"
         }
       }
@@ -10289,7 +10187,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-31T17:19:19.415Z"
+      "firstSeenAt": "2026-08-31T17:19:19.415Z",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75449-de_DE",
@@ -10457,7 +10356,8 @@
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-31T17:19:19.415Z"
+      "firstSeenAt": "2026-08-31T17:19:19.415Z",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Subject-Matter-Expert-IT-Branchenl%C3%B6sungen/75438-de_DE",
@@ -11639,96 +11539,6 @@
       "sourceIdentity": "url:https://job.post.ch/default/job/zustellerin-briefe-und-pakete/75236-de_de"
     },
     {
-      "url": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75478-de_DE",
-      "applyUrl": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75478-de_DE",
-      "title": "Zusteller:in Briefe und Pakete",
-      "company": "Die Schweizerische Post",
-      "companyKey": "posta-svizzera-centro-regionale",
-      "location": "Ostermundigen",
-      "addressLocality": "Ostermundigen",
-      "addressRegion": "BE",
-      "canton": "BE",
-      "country": "CH",
-      "description": "Bist du ein Morgenmensch und arbeitest gerne draussen? Dann bist du bei uns genau richtig, denn mit dir startet Ostermundigen mit einem Lachen in den Tag!\n\nDas kannst du bewirken\n\n- Frühmorgens (ca. 06.00 Uhr) belädst du gemeinsam mit deinem Team die Zustellfahrzeuge und bereitest deine Zustelltour vor.\n\n- Durch deine Arbeit prägst du das Strassenbild der Region Ostermundigen und verkörperst die Werte Zuverlässigkeit und Qualität.\n\n- Du bist für die pünktliche und einwandfreie Zustellung der Pakete und Briefe in deinem Gebiet verantwortlich.\n\n- Auf deiner Tour beantwortest du Fragen unserer Kundschaft und trägst zur Kundenzufriedenheit bei.\n\n- Du arbeitest regelmässig Dienstag Mittwoch und Donnerstag.\n\nDas bringst du mit\n\n- Mit deiner körperlichen Fitness verlädst und hebst du problemlos Pakete bis 30 kg.\n\n- Du bist gerne unterwegs, besitzt den Führerausweis der Kategorie B und idealerweise A1 (Motorrad bis 125ccm) oder bist bereit diesen vor Stellenantritt nachzuholen.\n\n- Du schätzt die Arbeit im Team bist aber auch gerne selbstständig unterwegs und fühlst dich mit Fahrzeugen im Strassenverkehr wohl.\n\n- Du bist zuverlässig und arbeitest speditiv.\n\n- Gute mündliche Deutschkenntnisse sowie ein versierter Umgang mit digitalen Geräten runden dein Profil ab.",
-      "descriptionByLocale": {
-        "it": "Sei una persona mattiniera e ti piace lavorare all'aperto? Allora sei nel posto giusto: grazie a te, Ostermundigen inizia la giornata con un sorriso!\n\nCosa puoi fare\n\n- Di prima mattina (circa alle 06.00) carichi insieme al tuo team i veicoli per le consegne e prepari il tuo giro di consegna.\n\n- Con il tuo lavoro contribuisci a definire il panorama stradale della regione di Ostermundigen e incarni i valori di affidabilità e qualità.\n\n- Sei responsabile della consegna puntuale e impeccabile di pacchi e lettere nella tua zona.\n\n- Durante il tuo giro rispondi alle domande dei nostri clienti e contribuisci alla loro soddisfazione.\n\n- Lavori regolarmente il martedì, il mercoledì e il giovedì.\n\nCosa porti con te\n\n- Grazie alla tua forma fisica, carichi e sollevi senza problemi pacchi fino a 30 kg.\n\n- Ti piace stare in giro, hai la patente di categoria B e, idealmente, anche la A1 (moto fino a 125 cc), oppure sei disposto a conseguirla prima di iniziare il lavoro.\n\n- Apprezzi il lavoro di squadra ma ti piace anche lavorare in autonomia e ti senti a tuo agio alla guida nel traffico stradale.\n\n- Sei affidabile e lavori con efficienza.\n\n- Una buona conoscenza orale del tedesco e una dimestichezza nell’uso dei dispositivi digitali completano il tuo profilo.",
-        "en": "Are you a morning person who enjoys working outdoors? Then you're in exactly the right place, because with you, Ostermundigen starts the day with a smile!\n\nWhat you can achieve\n\n- Early in the morning (approx. 06.00 a.m.), you load the delivery vehicles with your team and prepare your delivery route.\n\n- Through your work, you shape the street scene in the Ostermundigen region and embody the values of reliability and quality.\n\n- You are responsible for the punctual and flawless delivery of parcels and letters in your area.\n\n- On your route, you answer our customers’ questions and contribute to customer satisfaction.\n\n- You regularly work on Tuesday, Wednesday and Thursday.\n\nWhat you bring\n\n- Thanks to your physical fitness, you can load and lift parcels weighing up to 30 kg with ease.\n\n- You enjoy being out and about, hold a category B driving licence and ideally an A1 licence (motorcycle up to 125ccm), or are willing to obtain one before starting the job.\n\n- You value teamwork but also enjoy working independently on the road and feel comfortable driving vehicles in traffic.\n\n- You are reliable and work efficiently.\n\n- Good spoken German skills and confidence using digital devices round out your profile.",
-        "de": "Bist du ein Morgenmensch und arbeitest gerne draussen? Dann bist du bei uns genau richtig, denn mit dir startet Ostermundigen mit einem Lachen in den Tag!\n\nDas kannst du bewirken\n\n- Frühmorgens (ca. 06.00 Uhr) belädst du gemeinsam mit deinem Team die Zustellfahrzeuge und bereitest deine Zustelltour vor.\n\n- Durch deine Arbeit prägst du das Strassenbild der Region Ostermundigen und verkörperst die Werte Zuverlässigkeit und Qualität.\n\n- Du bist für die pünktliche und einwandfreie Zustellung der Pakete und Briefe in deinem Gebiet verantwortlich.\n\n- Auf deiner Tour beantwortest du Fragen unserer Kundschaft und trägst zur Kundenzufriedenheit bei.\n\n- Du arbeitest regelmässig Dienstag Mittwoch und Donnerstag.\n\nDas bringst du mit\n\n- Mit deiner körperlichen Fitness verlädst und hebst du problemlos Pakete bis 30 kg.\n\n- Du bist gerne unterwegs, besitzt den Führerausweis der Kategorie B und idealerweise A1 (Motorrad bis 125ccm) oder bist bereit diesen vor Stellenantritt nachzuholen.\n\n- Du schätzt die Arbeit im Team bist aber auch gerne selbstständig unterwegs und fühlst dich mit Fahrzeugen im Strassenverkehr wohl.\n\n- Du bist zuverlässig und arbeitest speditiv.\n\n- Gute mündliche Deutschkenntnisse sowie ein versierter Umgang mit digitalen Geräten runden dein Profil ab.",
-        "fr": "Êtes-vous du matin et aimez-vous travailler dehors ? Alors vous êtes au bon endroit : avec vous, Ostermundigen commence la journée en souriant !\n\nCe que vous pouvez accomplir\n\n- Tôt le matin (vers 06.00 h), vous chargez les véhicules de livraison avec votre équipe et préparez votre tournée.\n\n- Grâce à votre travail, vous marquez le paysage urbain de la région d’Ostermundigen et incarnez les valeurs de fiabilité et de qualité.\n\n- Vous êtes responsable de la distribution ponctuelle et irréprochable des colis et des lettres dans votre secteur.\n\n- Au cours de votre tournée, vous répondez aux questions de notre clientèle et contribuez à sa satisfaction.\n\n- Vous travaillez régulièrement les mardis, mercredis et jeudis.\n\nCe que vous apportez\n\n- Grâce à votre condition physique, vous chargez et soulevez sans problème des colis jusqu’à 30 kg.\n\n- Vous aimez être en déplacement, possédez le permis de conduire de catégorie B et idéalement A1 (moto jusqu’à 125ccm), ou êtes disposé à l’obtenir avant votre entrée en fonction.\n\n- Vous appréciez le travail en équipe, mais aimez aussi travailler de manière autonome sur la route et êtes à l’aise avec les véhicules dans la circulation.\n\n- Vous êtes fiable et travaillez avec efficacité.\n\n- De bonnes connaissances orales de l’allemand ainsi qu’une maîtrise des outils numériques complètent votre profil."
-      },
-      "titleByLocale": {
-        "it": "Addetto/a alle consegne di lettere e pacchi",
-        "en": "Letter and parcel delivery person",
-        "de": "Zusteller:in Briefe und Pakete",
-        "fr": "Livreur/Livreuse de lettres et de colis"
-      },
-      "slug": "addetto-a-alle-consegne-di-lettere-e-pacchi-die-schweizerische-post-ostermundigen-5c7525",
-      "slugByLocale": {
-        "it": "addetto-a-alle-consegne-di-lettere-e-pacchi-die-schweizerische-post-ostermundigen-5c7525",
-        "en": "letter-and-parcel-delivery-person-die-schweizerische-post-ostermundigen-5c7525",
-        "de": "zusteller-in-briefe-und-pakete-post",
-        "fr": "livreur-livreuse-de-lettres-et-de-colis-die-schweizerische-post-ostermundigen-5c7525"
-      },
-      "sourceLang": "de",
-      "department": "",
-      "category": "servizi-postali",
-      "datePosted": "2026-12-07",
-      "postedDate": "2026-12-07",
-      "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T22:28:40.308Z",
-      "validThrough": "2026-12-31T23:59:59.999Z",
-      "source": "postch-careers-crawler",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "junior",
-      "sector": "Servizi Postali",
-      "workload": "50%",
-      "_targetScope": {
-        "canton": "BE",
-        "location": "Ostermundigen"
-      },
-      "id": "posta-svizzera-centro-regionale-612b1a8d99c0",
-      "previousSlugsByLocale": {
-        "it": [
-          "zusteller-in-briefe-und-pakete-post",
-          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ostermundigen"
-        ],
-        "en": [
-          "zusteller-in-briefe-und-pakete-post"
-        ],
-        "fr": [
-          "zusteller-in-briefe-und-pakete-post"
-        ]
-      },
-      "previousSlugs": [
-        "zusteller-in-briefe-und-pakete-post",
-        "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ostermundigen"
-      ],
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3072",
-      "streetAddress": "Ostermundigen",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-08-28T05:29:51.419Z",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "zusteller-in-briefe-und-pakete-post": "BE"
-        }
-      }
-    },
-    {
       "url": "https://job.post.ch/default/job/Product-Owner-Customer-Data-Platform/75073-de_DE",
       "applyUrl": "https://job.post.ch/default/job/Product-Owner-Customer-Data-Platform/75073-de_DE",
       "title": "Product Owner Customer Data Platform",
@@ -12388,113 +12198,29 @@
         "it": [
           "kundenberater-in-post",
           "kundenberater-in-die-schweizerische-post-meilen",
-          "kundenberater-in-die-schweizerische-post-meilen-b0d720e853"
-        ],
-        "en": [
-          "kundenberater-in-die-schweizerische-post-meilen"
-        ],
-        "fr": [
-          "kundenberater-in-die-schweizerische-post-meilen"
-        ]
-      },
-      "previousSlugs": [
-        "kundenberater-in-post",
-        "kundenberater-in-die-schweizerische-post-meilen",
-        "kundenberater-in-die-schweizerische-post-meilen-b0d720e853"
-      ],
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8706",
-      "streetAddress": "Meilen",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-10-29T21:45:55.136Z",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "kundenberater-in-post": "ZH"
-        }
-      }
-    },
-    {
-      "url": "https://job.post.ch/default/job/Kundenberaterin/75497-de_DE",
-      "applyUrl": "https://job.post.ch/default/job/Kundenberaterin/75497-de_DE",
-      "title": "Kundenberater:in",
-      "company": "Die Schweizerische Post",
-      "companyKey": "posta-svizzera-centro-regionale",
-      "location": "Meilen, Stäfa",
-      "addressLocality": "Meilen",
-      "addressRegion": "ZH",
-      "canton": "ZH",
-      "country": "CH",
-      "description": "Liebst du den persönlichen Kundenkontakt? Bereitet dir der aktive Verkauf und die Beratung Freude? Gemeinsam vernetzen wir die Schweiz. Mit dir sind wir nah bei den Menschen.\n\nDas kannst du bewirken\n\n- Sei Teil des engagierten Teams Pfannenstiel und bringe dein Flair im Umgang mit Menschen am Schalter und auf der Verkaufsfläche mit ein.\n\n- Du verkaufst alle postalischen und nicht postalischen Markenartikel. Dazu gehören beispielsweise regionale Produkte oder unterschiedliche Angebote aus dem Bereich Telekommunikation.\n\n- Du berätst unsere Kundschaft ebenfalls aktiv in Bezug auf Dienstleistungen verschiedener anderer Branchen wie zum Beispiel Krankenkassen, Versicherungen und Banken.\n\n- Im Team hast du die Möglichkeit, in diversen Rollen Verantwortung zu übernehmen und dich persönlich weiterzuentwickeln.\n\n- Wenn du dein Wissen gerne weitergibst, hast du zudem die Möglichkeit, als Praxisbetreuer:in unsere Lernenden im Detailhandel zu begleiten und zu fördern.\n\n- Falls du noch nie in einer Post Filiale gearbeitet hast, machen wir dich fit! In unserem 4-monatigen on-the-Job Training wirst du optimal auf deine neue Rolle als Kundenberater:in vorbereitet. Während dieser Zeit arbeitest du mit einem Pensum von mindestens 80%, nach erfolgreichem Abschluss in dem von dir gewünschten Pensum. Weitere Informationen zum Quereinstieg findest du im Factsheet Einstieg Verkauf und Beratung bei der Post.\n\nDas bringst du mit\n\n- Dein natürliches Verkaufsflair und deine offene, kontaktfreudige Art ermöglichen es dir, den aktiven Austausch mit unserer Kundschaft zu suchen.\n\n- Du hast eine abgeschlossene Grundausbildung im Detailhandel oder Verkauf.\n\n- Als offene und selbstständige Persönlichkeit findest du dich leicht in unterschiedlichen Situationen zurecht.\n\n- Du bist digital fit und hast keine Mühe beim Anwenden der gängigen MS-Office-Programme.\n\n- Für eine kompetente Beratung benötigst du gute Deutschkenntnisse, weitere Sprachkenntnisse sind von Vorteil.",
-      "descriptionByLocale": {
-        "it": "Ti piace il contatto personale con i clienti? Ti piacciono le vendite e i consigli attivi? Insieme condividiamo la Svizzera. Siamo vicini alle persone con te.\n\nPuoi farlo.\n\n- Partecipa al team dedicato Pfannenstiel e porta il tuo fascino nel trattare con le persone al bancone e al piano di vendita.\n\n- Si vendono tutti articoli di marca postale e non postal. Ciò include, ad esempio, prodotti regionali o varie offerte nel settore delle telecomunicazioni.\n\n- Si consiglia inoltre attivamente ai nostri clienti sui servizi di varie altre industrie come assicurazione sanitaria, assicurazione e banche.\n\n- Nel team, hai la possibilità di assumerti la responsabilità in vari ruoli e svilupparti personalmente.\n\n- Se ti piace trasmettere le tue conoscenze, hai anche l'opportunità di essere un supervisore pratica per accompagnare e promuovere i nostri studenti nel commercio al dettaglio.\n\n- Se non hai mai lavorato in un ufficio postale, ti faremo in forma! Nella nostra formazione di 4 mesi sul lavoro, sarete preparati in modo ottimale per il vostro nuovo ruolo di consulente del cliente:in. Durante questo periodo, si lavora con un minimo dell'80%, dopo il completamento di successo nella quantità desiderata. È possibile trovare ulteriori informazioni sull'ingresso laterale nel foglio di fatto vendite e consulenza all'Ufficio Postale.\n\nLo porti con te.\n\n- Il tuo fascino di vendita naturale e la tua natura aperta e socievole ti permettono di scambiare attivamente idee con i nostri clienti.\n\n- Hai completato la formazione di base in vendita al dettaglio o vendite.\n\n- Come personalità aperta e indipendente, puoi facilmente trovare la tua strada in diverse situazioni.\n\n- Siete digitalmente in forma e non hanno problemi ad applicare i programmi di MS Office comuni.\n\n- Per consigli competenti è necessario una buona conoscenza del tedesco, ulteriori competenze linguistiche sono un vantaggio.",
-        "en": "Do you love personal customer contact? Do you enjoy active sales and advice? Together we network Switzerland. We are close to the people with you.\n\nYou can do that.\n\n- Be part of the dedicated team Pfannenstiel and bring your flair in dealing with people at the counter and on the sales floor.\n\n- You sell all postal and non-postal branded items. This includes, for example, regional products or various offers in the field of telecommunications.\n\n- You also actively advise our customers on services of various other industries such as health insurance, insurance and banks.\n\n- In the team, you have the opportunity to take on responsibility in various roles and develop yourself personally.\n\n- If you like to pass on your knowledge, you also have the opportunity as a practice supervisor to accompany and promote our learners in the retail trade.\n\n- If you have never worked in a post office, we will make you fit! In our 4-month on-the-job training, you will be optimally prepared for your new role as a customer consultant:in. During this time, you work with a minimum of 80%, after successful completion in the desired amount. You can find more information about the lateral entry in the factsheet entry sales and advice at the Post Office.\n\nYou bring that with you\n\n- Your natural sales flair and your open, sociable nature allow you to actively exchange ideas with our customers.\n\n- You have completed basic training in retail or sales.\n\n- As an open and independent personality, you can easily find your way around in different situations.\n\n- You are digitally fit and have no trouble applying the common MS Office programs.\n\n- For competent advice you need a good knowledge of German, further language skills are an advantage.",
-        "de": "Liebst du den persönlichen Kundenkontakt? Bereitet dir der aktive Verkauf und die Beratung Freude? Gemeinsam vernetzen wir die Schweiz. Mit dir sind wir nah bei den Menschen.\n\nDas kannst du bewirken\n\n- Sei Teil des engagierten Teams Pfannenstiel und bringe dein Flair im Umgang mit Menschen am Schalter und auf der Verkaufsfläche mit ein.\n\n- Du verkaufst alle postalischen und nicht postalischen Markenartikel. Dazu gehören beispielsweise regionale Produkte oder unterschiedliche Angebote aus dem Bereich Telekommunikation.\n\n- Du berätst unsere Kundschaft ebenfalls aktiv in Bezug auf Dienstleistungen verschiedener anderer Branchen wie zum Beispiel Krankenkassen, Versicherungen und Banken.\n\n- Im Team hast du die Möglichkeit, in diversen Rollen Verantwortung zu übernehmen und dich persönlich weiterzuentwickeln.\n\n- Wenn du dein Wissen gerne weitergibst, hast du zudem die Möglichkeit, als Praxisbetreuer:in unsere Lernenden im Detailhandel zu begleiten und zu fördern.\n\n- Falls du noch nie in einer Post Filiale gearbeitet hast, machen wir dich fit! In unserem 4-monatigen on-the-Job Training wirst du optimal auf deine neue Rolle als Kundenberater:in vorbereitet. Während dieser Zeit arbeitest du mit einem Pensum von mindestens 80%, nach erfolgreichem Abschluss in dem von dir gewünschten Pensum. Weitere Informationen zum Quereinstieg findest du im Factsheet Einstieg Verkauf und Beratung bei der Post.\n\nDas bringst du mit\n\n- Dein natürliches Verkaufsflair und deine offene, kontaktfreudige Art ermöglichen es dir, den aktiven Austausch mit unserer Kundschaft zu suchen.\n\n- Du hast eine abgeschlossene Grundausbildung im Detailhandel oder Verkauf.\n\n- Als offene und selbstständige Persönlichkeit findest du dich leicht in unterschiedlichen Situationen zurecht.\n\n- Du bist digital fit und hast keine Mühe beim Anwenden der gängigen MS-Office-Programme.\n\n- Für eine kompetente Beratung benötigst du gute Deutschkenntnisse, weitere Sprachkenntnisse sind von Vorteil.",
-        "fr": "Vous aimez les contacts personnels avec le client? Vous aimez les ventes actives et les conseils? Ensemble, nous mettons en réseau la Suisse. Nous sommes proches des gens avec vous.\n\nTu peux le faire.\n\n- Faites partie de l'équipe dédiée Pfannenstiel et apportez votre flair dans les relations avec les gens au comptoir et sur le plancher de vente.\n\n- Vous vendez tous les articles de marque postale et non postale. Cela inclut, par exemple, les produits régionaux ou diverses offres dans le domaine des télécommunications.\n\n- Vous conseillez également activement nos clients sur les services de diverses autres industries telles que l'assurance maladie, l'assurance et les banques.\n\n- Dans l'équipe, vous avez l'occasion d'assumer des responsabilités dans divers rôles et de vous développer personnellement.\n\n- Si vous aimez transmettre vos connaissances, vous avez également la possibilité d'accompagner et de promouvoir nos apprenants dans le commerce de détail.\n\n- Si vous n'avez jamais travaillé dans un bureau de poste, nous vous rendrons apte! Dans notre formation en cours d'emploi de 4 mois, vous serez parfaitement préparé pour votre nouveau rôle de conseiller client:in. Pendant ce temps, vous travaillez avec un minimum de 80%, après avoir réussi la quantité désirée. Vous trouverez plus d'informations sur l'entrée latérale dans la fiche d'information et des conseils à la Poste.\n\nApporte ça avec toi.\n\n- Votre style de vente naturel et votre nature ouverte et sociable vous permettent d'échanger activement des idées avec nos clients.\n\n- Vous avez suivi une formation de base en vente ou au détail.\n\n- En tant que personnalité ouverte et indépendante, vous pouvez facilement trouver votre chemin dans différentes situations.\n\n- Vous êtes en forme numérique et n'avez aucun problème à appliquer les programmes communs MS Office.\n\n- Pour des conseils compétents, vous avez besoin d'une bonne connaissance de l'allemand, d'autres compétences linguistiques sont un avantage."
-      },
-      "titleByLocale": {
-        "it": "Consulente clienti",
-        "en": "Customer advisor",
-        "de": "Kundenberater:in",
-        "fr": "Conseiller/Conseillère clientèle"
-      },
-      "slug": "consulente-clienti-die-schweizerische-post-meilen-stafa-16ad64",
-      "slugByLocale": {
-        "it": "consulente-clienti-die-schweizerische-post-meilen-stafa-16ad64",
-        "en": "customer-advisor-die-schweizerische-post-meilen-stafa-16ad64",
-        "de": "kundenberater-in-post",
-        "fr": "conseiller-conseillere-clientele-die-schweizerische-post-meilen-stafa-16ad64"
-      },
-      "sourceLang": "de",
-      "department": "",
-      "category": "servizi-postali",
-      "datePosted": "2026-12-09",
-      "postedDate": "2026-12-09",
-      "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T22:28:35.159Z",
-      "validThrough": "2027-01-06T23:59:59.999Z",
-      "source": "postch-careers-crawler",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "junior",
-      "sector": "Servizi Postali",
-      "workload": "20-50%",
-      "_targetScope": {
-        "canton": "ZH",
-        "location": "Meilen"
-      },
-      "id": "posta-svizzera-centro-regionale-593c771cc58c",
-      "previousSlugsByLocale": {
-        "it": [
+          "kundenberater-in-die-schweizerische-post-meilen-b0d720e853",
+          "consulente-clienti-die-schweizerische-post-meilen-stafa-16ad64",
           "kundenberater-in-post-2",
-          "kundenberater-in-post",
-          "kundenberater-in-die-schweizerische-post-meilen",
           "kundenberater-in-die-schweizerische-post-meilen-de67ba12fd"
         ],
         "en": [
-          "kundenberater-in-die-schweizerische-post-meilen"
+          "kundenberater-in-die-schweizerische-post-meilen",
+          "customer-advisor-die-schweizerische-post-meilen-stafa-16ad64"
         ],
         "fr": [
-          "kundenberater-in-die-schweizerische-post-meilen"
+          "kundenberater-in-die-schweizerische-post-meilen",
+          "conseiller-conseillere-clientele-die-schweizerische-post-meilen-stafa-16ad64"
         ]
       },
       "previousSlugs": [
-        "kundenberater-in-post-2",
         "kundenberater-in-post",
         "kundenberater-in-die-schweizerische-post-meilen",
-        "kundenberater-in-die-schweizerische-post-meilen-de67ba12fd"
+        "kundenberater-in-die-schweizerische-post-meilen-b0d720e853",
+        "consulente-clienti-die-schweizerische-post-meilen-stafa-16ad64",
+        "kundenberater-in-post-2",
+        "kundenberater-in-die-schweizerische-post-meilen-de67ba12fd",
+        "customer-advisor-die-schweizerische-post-meilen-stafa-16ad64",
+        "conseiller-conseillere-clientele-die-schweizerische-post-meilen-stafa-16ad64"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -12517,7 +12243,19 @@
       "firstSeenAt": "2026-10-29T21:45:55.136Z",
       "previousSlugCantonByLocale": {
         "it": {
-          "kundenberater-in-post": "ZH"
+          "kundenberater-in-post": "ZH",
+          "consulente-clienti-die-schweizerische-post-meilen-stafa-16ad64": "ZH",
+          "kundenberater-in-post-2": "ZH",
+          "kundenberater-in-die-schweizerische-post-meilen": "ZH",
+          "kundenberater-in-die-schweizerische-post-meilen-de67ba12fd": "ZH"
+        },
+        "en": {
+          "customer-advisor-die-schweizerische-post-meilen-stafa-16ad64": "ZH",
+          "kundenberater-in-die-schweizerische-post-meilen": "ZH"
+        },
+        "fr": {
+          "conseiller-conseillere-clientele-die-schweizerische-post-meilen-stafa-16ad64": "ZH",
+          "kundenberater-in-die-schweizerische-post-meilen": "ZH"
         }
       }
     },
@@ -12961,7 +12699,8 @@
         "it": {
           "senior-business-engineer-sendungsvorbereitung-und-sendungssteuerung-post": "TI"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Senior-Business-Engineer-Kundensupport-und-Vertragsmanagement/75501-de_DE",
@@ -13053,7 +12792,8 @@
         "it": {
           "senior-business-engineer-kundensupport-und-vertragsmanagement-post": "TI"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Senior-Digital-Employee-Experience-Spezialistin/75460-de_DE",
@@ -13253,7 +12993,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-risorse-umane-services-die-schweizerische-post-bern",
         "en": "associate-hr-services-die-schweizerische-post-bern-olten",
-        "de": "mitarbeiter-in-hr-services-die-schweizerische-post-bern",
+        "de": "mitarbeiter-in-hr-services-post",
         "fr": "collaborateur-trice-ressources-humaines-services-die-schweizerische-post-bern-olten"
       },
       "sourceLang": "de",
@@ -13285,7 +13025,7 @@
           "mitarbeiter-in-hr-services-die-schweizerische-post-bern"
         ],
         "de": [
-          "mitarbeiter-in-hr-services-post"
+          "mitarbeiter-in-hr-services-die-schweizerische-post-bern"
         ]
       },
       "previousSlugs": [
@@ -13315,87 +13055,8 @@
         "it": {
           "mitarbeiter-in-hr-services-post": "BE"
         }
-      }
-    },
-    {
-      "url": "https://job.post.ch/default/job/Zustellerin-Pakete/75527-de_DE",
-      "applyUrl": "https://job.post.ch/default/job/Zustellerin-Pakete/75527-de_DE",
-      "title": "Zusteller:in Pakete",
-      "company": "Die Schweizerische Post",
-      "companyKey": "posta-svizzera-centro-regionale",
-      "location": "Sirnach",
-      "addressLocality": "Sirnach",
-      "addressRegion": "TG",
-      "canton": "TG",
-      "country": "CH",
-      "description": "Bist du ein Morgenmensch und arbeitest gerne draussen? Dann bist du bei uns genau richtig, denn mit dir kommen Träume unversehrt und pünktlich an.\n\nAuch Quereinsteiger:innen sind bei uns herzlich willkommen!\n\nDas kannst du bewirken\n\n- Frühmorgens (ca. 06.00 Uhr) belädst du gemeinsam mit deinem Team die Zustellfahrzeuge und bereitest deine Zustelltour vor.\n\n- Durch deine Arbeit prägst du das Strassenbild der Region Sirnach und verkörperst die Werte Zuverlässigkeit und Qualität.\n\n- Du bist für die pünktliche und einwandfreie Zustellung der Pakete in deinem Gebiet verantwortlich.\n\n- Auf deiner Tour beantwortest du Fragen unserer Kund:innen und trägst zur Kundenzufriedenheit bei.\n\n- Du arbeitest regelmässig an Samstagen, wobei die Dienste im Team aufgeteilt werden.\n\nDas bringst du mit\n\n- Mit deiner körperlichen Fitness verlädst und hebst du problemlos regelmässig Pakete bis 30 kg.\n\n- Du bist gerne unterwegs und besitzt den Führerausweis der Kategorie B.\n\n- Du schätzt die Arbeit im Team bist aber auch gerne selbstständig unterwegs und fühlst dich mit grossen Fahrzeugen im Strassenverkehr wohl.\n\n- Du bist zuverlässig und arbeitest speditiv.\n\n- Gute mündliche Deutschkenntnisse sowie ein versierter Umgang mit digitalen Geräten runden dein Profil ab.",
-      "descriptionByLocale": {
-        "it": "Sei una persona del mattino e ti piace lavorare fuori? Allora avete esattamente ragione con noi, perché con voi i sogni arrivano incolti e in tempo.\n\nAnche le viscere laterali: gli internatori sono i benvenuti con noi!\n\nPuoi farlo.\n\n- Al mattino presto (circa 6:00) si caricano i veicoli di consegna insieme al vostro team e preparare il vostro tour di consegna.\n\n- Attraverso il vostro lavoro, modellate il paesaggio urbano della regione di Sirnach e incarnate i valori di affidabilità e qualità.\n\n- Sei responsabile della consegna puntuale e impeccabile dei pacchetti nella tua zona.\n\n- Nel tuo tour, rispondi alle domande dei nostri clienti e contribuisci alla soddisfazione del cliente.\n\n- Lavori regolarmente il sabato, con i servizi suddivisi in team.\n\nLo porti con te.\n\n- Con la vostra forma fisica, è possibile caricare e sollevare pacchetti fino a 30 kg regolarmente.\n\n- Ti piace viaggiare e avere la licenza del conducente di categoria B.\n\n- Apprezzi il lavoro nella squadra, ma ti piace anche viaggiare in modo indipendente e sentirsi a proprio agio con grandi veicoli nel traffico stradale.\n\n- Sei affidabile e veloce.\n\n- Buone competenze tedesche orali e un uso esperto di dispositivi digitali completano il vostro profilo.",
-        "en": "Are you a morning person and do you like working outside? Then you are exactly right with us, because with you dreams arrive unharmed and on time.\n\nAlso lateral entrants: insiders are welcome with us!\n\nYou can do that.\n\n- Early in the morning (about 6 a.m.) you load the delivery vehicles together with your team and prepare your delivery tour.\n\n- Through your work, you shape the streetscape of the Sirnach region and embody the values of reliability and quality.\n\n- You are responsible for the punctual and impeccable delivery of the packages in your area.\n\n- On your tour, you answer questions from our customers and contribute to customer satisfaction.\n\n- You work regularly on Saturdays, with the services divided into the team.\n\nYou bring that with you\n\n- With your physical fitness, you can easily load and lift packages up to 30 kg on a regular basis.\n\n- You like to travel and have the driver’s license of category B.\n\n- You appreciate the work in the team but you also like to travel independently and feel comfortable with large vehicles in road traffic.\n\n- You are reliable and work fast.\n\n- Good oral German skills as well as an experienced use of digital devices round off your profile.",
-        "de": "Bist du ein Morgenmensch und arbeitest gerne draussen? Dann bist du bei uns genau richtig, denn mit dir kommen Träume unversehrt und pünktlich an.\n\nAuch Quereinsteiger:innen sind bei uns herzlich willkommen!\n\nDas kannst du bewirken\n\n- Frühmorgens (ca. 06.00 Uhr) belädst du gemeinsam mit deinem Team die Zustellfahrzeuge und bereitest deine Zustelltour vor.\n\n- Durch deine Arbeit prägst du das Strassenbild der Region Sirnach und verkörperst die Werte Zuverlässigkeit und Qualität.\n\n- Du bist für die pünktliche und einwandfreie Zustellung der Pakete in deinem Gebiet verantwortlich.\n\n- Auf deiner Tour beantwortest du Fragen unserer Kund:innen und trägst zur Kundenzufriedenheit bei.\n\n- Du arbeitest regelmässig an Samstagen, wobei die Dienste im Team aufgeteilt werden.\n\nDas bringst du mit\n\n- Mit deiner körperlichen Fitness verlädst und hebst du problemlos regelmässig Pakete bis 30 kg.\n\n- Du bist gerne unterwegs und besitzt den Führerausweis der Kategorie B.\n\n- Du schätzt die Arbeit im Team bist aber auch gerne selbstständig unterwegs und fühlst dich mit grossen Fahrzeugen im Strassenverkehr wohl.\n\n- Du bist zuverlässig und arbeitest speditiv.\n\n- Gute mündliche Deutschkenntnisse sowie ein versierter Umgang mit digitalen Geräten runden dein Profil ab.",
-        "fr": "Vous aimez travailler dehors ? Alors tu as exactement raison avec nous, car avec toi les rêves arrivent indemnes et à l'heure.\n\nAussi les entrants latéraux: les initiés sont les bienvenus avec nous!\n\nTu peux le faire.\n\n- Tôt le matin (environ 6 heures) vous chargez les véhicules de livraison avec votre équipe et préparez votre visite de livraison.\n\n- Grâce à votre travail, vous façonnez le paysage de rue de la région de Sirnach et incarnez les valeurs de fiabilité et de qualité.\n\n- Vous êtes responsable de la livraison ponctuelle et impeccable des colis dans votre région.\n\n- Lors de votre visite, vous répondez aux questions de nos clients et contribuez à leur satisfaction.\n\n- Vous travaillez régulièrement le samedi, avec les services divisés en l'équipe.\n\nApporte ça avec toi.\n\n- Avec votre forme physique, vous pouvez facilement charger et soulever des paquets jusqu'à 30 kg sur une base régulière.\n\n- Vous aimez voyager et avoir le permis de conduire de catégorie B.\n\n- Vous appréciez le travail de l'équipe mais vous aimez aussi voyager de façon indépendante et vous sentir à l'aise avec les grands véhicules dans la circulation routière.\n\n- Vous êtes fiable et travaillez vite.\n\n- De bonnes compétences orales allemandes ainsi qu'une utilisation expérimentée des appareils numériques complètent votre profil."
       },
-      "titleByLocale": {
-        "it": "Addetto/a alla consegna di pacchi",
-        "en": "Package delivery worker",
-        "de": "Zusteller:in Pakete",
-        "fr": "Livreur·euse de colis"
-      },
-      "slug": "addetto-a-alla-consegna-di-pacchi-die-schweizerische-post-sirnach",
-      "slugByLocale": {
-        "it": "addetto-a-alla-consegna-di-pacchi-die-schweizerische-post-sirnach",
-        "en": "package-delivery-worker-die-schweizerische-post-sirnach",
-        "de": "zusteller-in-pakete-post",
-        "fr": "livreur-euse-de-colis-die-schweizerische-post-sirnach"
-      },
-      "sourceLang": "de",
-      "department": "",
-      "category": "servizi-postali",
-      "datePosted": "2026-12-14",
-      "postedDate": "2026-12-14",
-      "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T22:28:22.051Z",
-      "validThrough": "2027-01-04T23:59:59.999Z",
-      "source": "postch-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "junior",
-      "sector": "Servizi Postali",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "TG",
-        "location": "Sirnach"
-      },
-      "id": "posta-svizzera-centro-regionale-6f5583feac27",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8370",
-      "streetAddress": "Sirnach",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-09-23T13:57:56.331Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "zusteller-in-pakete-post"
-        ],
-        "en": [
-          "zusteller-in-pakete-post"
-        ],
-        "fr": [
-          "zusteller-in-pakete-post"
-        ]
-      }
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75548-de_DE",
@@ -13876,7 +13537,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-risorse-umane-services-die-schweizerische-post-bellinzona",
         "en": "associate-hr-services-die-schweizerische-post-bellinzona",
-        "de": "mitarbeiter-in-hr-services-die-schweizerische-post-bellinzona",
+        "de": "mitarbeiter-in-hr-services-post",
         "fr": "collaborateur-trice-ressources-humaines-services-die-schweizerische-post-bellinzona"
       },
       "sourceLang": "de",
@@ -13909,7 +13570,7 @@
           "mitarbeiter-in-hr-services-die-schweizerische-post-bellinzona"
         ],
         "de": [
-          "mitarbeiter-in-hr-services-post"
+          "mitarbeiter-in-hr-services-die-schweizerische-post-bellinzona"
         ]
       },
       "previousSlugs": [
@@ -13940,7 +13601,8 @@
         "it": {
           "mitarbeiter-in-hr-services-post": "TI"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75565-de_DE",
@@ -14487,7 +14149,7 @@
         "it": "collaboratore-specializzato-collaboratore-di-risorse-umane-la-poste-suisse-delemont",
         "en": "human-resources-specialist-human-resources-specialist-la-poste-suisse-delemont",
         "de": "fachspezialistin-fachspezialist-im-personalwesen-la-poste-suisse-delemont",
-        "fr": "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-la-poste-suisse-delemont"
+        "fr": "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post"
       },
       "sourceLang": "fr",
       "department": "",
@@ -14537,11 +14199,12 @@
           "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post"
         ],
         "fr": [
-          "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post"
+          "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-la-poste-suisse-delemont"
         ]
       },
       "previousSlugs": [
-        "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post"
+        "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post",
+        "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-la-poste-suisse-delemont"
       ]
     },
     {
@@ -14573,7 +14236,7 @@
         "it": "elettricista-di-esercizio-contratto-a-tempo-determinato-6-9-mesi-la-poste-suisse-geneve",
         "en": "operations-electrician-operations-electrician-fixed-term-contract-6-9-months-la-poste-suisse-geneve",
         "de": "betriebselektrikerin-betriebselektriker-befristet-fur-6-9-monate-la-poste-suisse-geneve",
-        "fr": "electricienne-electricien-d-exploitation-cdd-6-9-mois-la-poste-suisse-geneve"
+        "fr": "electricienne-electricien-d-exploitation-cdd-6-9-mois-post"
       },
       "sourceLang": "fr",
       "department": "",
@@ -14623,11 +14286,12 @@
           "electricienne-electricien-d-exploitation-cdd-6-9-mois-post"
         ],
         "fr": [
-          "electricienne-electricien-d-exploitation-cdd-6-9-mois-post"
+          "electricienne-electricien-d-exploitation-cdd-6-9-mois-la-poste-suisse-geneve"
         ]
       },
       "previousSlugs": [
-        "electricienne-electricien-d-exploitation-cdd-6-9-mois-post"
+        "electricienne-electricien-d-exploitation-cdd-6-9-mois-post",
+        "electricienne-electricien-d-exploitation-cdd-6-9-mois-la-poste-suisse-geneve"
       ]
     },
     {

@@ -355,7 +355,7 @@ describe('meaning check in the article loop', () => {
     const generate = vi.fn(async () => raw);
     const failure = await run(reviewer.verify, generate, { maxArticles: 1 }).catch((e: Error) => e);
     expect(failure).toBeInstanceOf(ExplainerScriptError);
-    expect(generate).toHaveBeenCalledTimes(3);
+    expect(generate).toHaveBeenCalledTimes(4);
     const errors = (failure as ExplainerScriptError).attempts.flatMap((a: { errors: string[] }) => a.errors).join('\n');
     expect(errors).toMatch(/la citazione data non è nella fonte/);
   });
@@ -386,7 +386,7 @@ describe('meaning check in the article loop', () => {
   });
 
   it('writing and reviewing are counted together against one ceiling', async () => {
-    expect(MAX_MODEL_CALLS).toBe(18);
+    expect(MAX_MODEL_CALLS).toBe(24);
     const reviewer = fakeReviewer(source, { claim: () => ({ verdetto: 'non sostenuta', citazione: '', correzione: 'no' }) });
     const generate = vi.fn(async () => raw);
     const failure = await run(reviewer.verify, generate, { maxModelCalls: 5 }).catch((e: Error) => e);
@@ -476,14 +476,14 @@ describe('article selection, correction rounds and fall-through', () => {
     expect(result.attempts.map((a: { ok: boolean }) => a.ok)).toEqual([false, true]);
   });
 
-  it('gives an article at most 2 corrections, then moves to the next one in the ranking', async () => {
+  it('gives an article at most 3 corrections, then moves to the next one in the ranking', async () => {
     const calls: string[] = [];
     const generate = vi.fn(async (_m: unknown, meta: { slug: string }) => {
       calls.push(meta.slug);
       return meta.slug === 'alfa' ? invented : raw;
     });
     const result = await buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, generate, verify });
-    expect(calls).toEqual(['alfa', 'alfa', 'alfa', 'beta']);
+    expect(calls).toEqual(['alfa', 'alfa', 'alfa', 'alfa', 'beta']);
     expect(result.pick.slug).toBe('beta');
   });
 
@@ -491,7 +491,7 @@ describe('article selection, correction rounds and fall-through', () => {
     const generate = vi.fn(async () => invented);
     const failure = await buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, generate, verify }).catch((e) => e);
     expect(failure).toBeInstanceOf(ExplainerScriptError);
-    expect(generate).toHaveBeenCalledTimes(9);
+    expect(generate).toHaveBeenCalledTimes(12);
     expect(failure.message).toMatch(/alfa, beta, gamma/);
     expect(failure.message).not.toMatch(/delta/);
   });

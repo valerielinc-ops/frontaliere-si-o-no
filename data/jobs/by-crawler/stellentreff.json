@@ -1,6 +1,6 @@
 {
   "crawlerKey": "stellentreff",
-  "assembledAt": "2026-12-19T22:58:50.098Z",
+  "assembledAt": "2026-12-20T11:20:38.538Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -1303,7 +1303,7 @@
       "slugByLocale": {
         "it": "carpentiere-carpentiera-caposquadra-per-costruzioni-in-legno-con-responsabilita-di-direzione-stellentreff-ag-willisau",
         "en": "carpenter-timber-construction-foreperson-with-leadership-responsibility-stellentreff-ag-willisau-luzern",
-        "de": "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-fuhrungsverantwortung-willisau-luzern",
+        "de": "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-fuhrungsverantwortung-stellentreff-ag-willisau",
         "fr": "charpentier-iere-chef-fe-d-equipe-en-construction-bois-avec-responsabilites-d-encadrement-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
@@ -1359,7 +1359,7 @@
           "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-fuhrungsverantwortung-stellentreff-ag-willisau"
         ],
         "de": [
-          "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-fuhrungsverantwortung-stellentreff-ag-willisau"
+          "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-fuhrungsverantwortung-willisau-luzern"
         ],
         "fr": [
           "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-fuhrungsverantwortung-stellentreff-ag-willisau"
@@ -1392,7 +1392,7 @@
       "slugByLocale": {
         "it": "carpentiere-carpentiera-caposquadra-caposquadra-nel-settore-delle-costruzioni-in-legno-con-funzione-di-formazione",
         "en": "carpenter-timber-construction-foreman-with-training-responsibilities-stellentreff-ag-willisau-luzern",
-        "de": "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-ausbildungsfunktion-willisau-luzern",
+        "de": "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-ausbildungsfunktion-stellentreff-ag-willisau",
         "fr": "charpentier-charpentiere-chef-d-equipe-en-construction-bois-avec-fonction-de-formation-stellentreff-ag-willisau-luzern"
       },
       "company": "Stellentreff AG",
@@ -1448,7 +1448,7 @@
           "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-ausbildungsfunktion-stellentreff-ag-willisau"
         ],
         "de": [
-          "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-ausbildungsfunktion-stellentreff-ag-willisau"
+          "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-ausbildungsfunktion-willisau-luzern"
         ],
         "fr": [
           "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-ausbildungsfunktion-stellentreff-ag-willisau"
@@ -1729,7 +1729,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:56:07.743Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-7a60a00dbd30",
@@ -2771,7 +2772,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T22:56:07.734Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-74598cb5f20f",
@@ -2871,7 +2873,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-15T22:56:07.733Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-932234af65a5",
@@ -2961,7 +2964,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:56:07.732Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z"
+      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ffa06eb051d8",
@@ -3061,7 +3065,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T22:56:07.731Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-359ec15268e0",
@@ -3145,7 +3150,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:56:07.730Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-28a79196935f",
@@ -8753,7 +8759,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-10T22:56:07.630Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-a7a68debf956",
@@ -9311,7 +9318,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:56:07.618Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4d0b1ab6a2a1",
@@ -9397,7 +9405,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:56:07.611Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z"
+      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4805d2a06b5a",
@@ -9577,7 +9586,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-16T22:56:07.610Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-c13ceec50ac6",
@@ -9925,7 +9935,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:56:07.607Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-8088949c9ec6",
@@ -10383,7 +10394,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:56:07.604Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-b6907d2e713c",
@@ -10655,7 +10667,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:56:07.602Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-bc3a56d03941",
@@ -10755,7 +10768,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-23T22:56:07.601Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-f057bf8163c0",
@@ -10841,7 +10855,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:56:07.600Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-d4b1f08c8b56",
@@ -10925,7 +10940,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T22:56:07.594Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-30T01:17:30.879Z"
+      "translationHoldReleasedAt": "2026-10-30T01:17:30.879Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-5e581dd53874",
@@ -12197,7 +12213,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-produzione-tecnico-a-dell-assistenza-per-pompe-e-valvole-stellentreff-ag-willisau-luzern",
         "en": "production-mechanic-service-technician-for-pumps-and-valves-stellentreff-ag-willisau-luzern",
-        "de": "produktionsmechaniker-in-servicetechniker-in-fur-pumpen-und-ventile-willisau-luzern",
+        "de": "produktionsmechaniker-in-servicetechniker-in-fur-pumpen-und-ventile-stellentreff-ag-willisau",
         "fr": "mecanicien-mecanicienne-de-production-technicien-technicienne-de-maintenance-pour-pompes-et-vannes-stellentreff-ag"
       },
       "company": "Stellentreff AG",
@@ -12254,7 +12270,7 @@
           "produktionsmechaniker-in-servicetechniker-in-fur-pumpen-und-ventile-stellentreff-ag-willisau"
         ],
         "de": [
-          "produktionsmechaniker-in-servicetechniker-in-fur-pumpen-und-ventile-stellentreff-ag-willisau"
+          "produktionsmechaniker-in-servicetechniker-in-fur-pumpen-und-ventile-willisau-luzern"
         ],
         "fr": [
           "produktionsmechaniker-in-servicetechniker-in-fur-pumpen-und-ventile-stellentreff-ag-willisau"
@@ -12372,7 +12388,7 @@
       "slugByLocale": {
         "it": "meccanico-di-produzione-assemblaggio-per-assemblaggio-di-macchine-internazionale-stellentreff-ag-weinfelden",
         "en": "production-mechanic-assembly-for-machine-assembly-international-stellentreff-ag-weinfelden",
-        "de": "produktionsmechaniker-in-montage-fur-maschinenmontage-international-weinfelden-thurgau",
+        "de": "produktionsmechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden",
         "fr": "mecanicien-de-production-assemblage-pour-assemblage-de-machines-international-stellentreff-ag-weinfelden"
       },
       "company": "Stellentreff AG",
@@ -12429,7 +12445,7 @@
           "produktionsmechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden"
         ],
         "de": [
-          "produktionsmechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden"
+          "produktionsmechaniker-in-montage-fur-maschinenmontage-international-weinfelden-thurgau"
         ],
         "fr": [
           "produktionsmechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden"
@@ -12641,7 +12657,7 @@
       "slugByLocale": {
         "it": "meccanico-di-produzione-manutenzione-con-responsabilita-personale-stellentreff-ag-weinfelden",
         "en": "production-mechanic-maintenance-with-personal-responsibility-stellentreff-ag-weinfelden",
-        "de": "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-weinfelden-thurgau",
+        "de": "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-stellentreff-ag-weinfelden",
         "fr": "mecanicien-de-production-maintenance-avec-responsabilite-personnelle-stellentreff-ag-weinfelden"
       },
       "company": "Stellentreff AG",
@@ -12697,7 +12713,7 @@
           "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-stellentreff-ag-weinfelden"
         ],
         "de": [
-          "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-stellentreff-ag-weinfelden"
+          "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-weinfelden-thurgau"
         ],
         "fr": [
           "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-stellentreff-ag-weinfelden"
@@ -14396,7 +14412,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:56:07.511Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z"
+      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4043b2c879f1",
@@ -17910,7 +17927,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-tecnico-a-di-assistenza-per-macchine-e-impianti-stellentreff-ag-langenthal-bern",
         "en": "polymechanic-service-technician-for-machinery-and-plant-service-stellentreff-ag-langenthal-bern",
-        "de": "polymechaniker-in-servicetechniker-in-fur-maschinen-und-anlagenservice-langenthal-bern",
+        "de": "polymechaniker-in-servicetechniker-in-fur-maschinen-und-anlagenservice-stellentreff-ag-langenthal",
         "fr": "polymecanicien-ne-technicien-ne-de-service-pour-machines-et-installations-stellentreff-ag-langenthal-bern"
       },
       "company": "Stellentreff AG",
@@ -17967,7 +17984,7 @@
           "polymechaniker-in-servicetechniker-in-fur-maschinen-und-anlagenservice-stellentreff-ag-langenthal"
         ],
         "de": [
-          "polymechaniker-in-servicetechniker-in-fur-maschinen-und-anlagenservice-stellentreff-ag-langenthal"
+          "polymechaniker-in-servicetechniker-in-fur-maschinen-und-anlagenservice-langenthal-bern"
         ],
         "fr": [
           "polymechaniker-in-servicetechniker-in-fur-maschinen-und-anlagenservice-stellentreff-ag-langenthal"
@@ -18679,7 +18696,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:56:07.455Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-24T01:20:27.887Z"
+      "translationHoldReleasedAt": "2026-11-24T01:20:27.887Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-362f17e81594",
@@ -20155,7 +20173,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-produzione-cnc-a-3-turni-stellentreff-ag-herisau",
         "en": "polymechanic-cnc-production-with-3-shift-readiness-stellentreff-ag-herisau",
-        "de": "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-herisau-appenzell-ausserrhoden",
+        "de": "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-stellentreff-ag-herisau",
         "fr": "polymecanicien-ne-fabrication-cnc-avec-3-equipes-pretes-stellentreff-ag-herisau"
       },
       "company": "Stellentreff AG",
@@ -20199,15 +20217,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-herisau-appenzell-ausserrhoden",
-        "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-stellentreff-ag-herisau"
+        "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-herisau-appenzell-ausserrhoden"
       ],
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-herisau-appenzell-ausserrhoden"
         ],
         "de": [
-          "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-stellentreff-ag-herisau"
+          "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-herisau-appenzell-ausserrhoden"
         ]
       },
       "firstSeenAt": "2026-10-30T09:45:50.119Z",
@@ -22730,7 +22747,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:56:07.396Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-36da188a4079",
@@ -23088,7 +23106,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-25T22:56:07.381Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z"
+      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-6a46421e0819",
@@ -28062,7 +28081,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:56:07.321Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-18a348e0f258",
@@ -29226,7 +29246,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:56:07.292Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-a57dc501ce19",
@@ -29312,7 +29333,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:56:07.291Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-20c8b9d78307",
@@ -29936,7 +29958,7 @@
       "slugByLocale": {
         "it": "meccanico-delle-macchine-agricole-assemblaggio-di-porte-antincendio-e-industriali-stellentreff-ag-winterthur-zurich",
         "en": "agricultural-machinery-mechanic-assembly-of-fire-protection-and-industrial-doors-stellentreff-ag-winterthur-zurich",
-        "de": "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-winterthur-zurich",
+        "de": "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-stellentreff-ag-winterthur",
         "fr": "mecanique-de-machines-agricoles-assemblage-de-portes-de-protection-incendie-et-industrielles-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -29993,7 +30015,7 @@
           "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-stellentreff-ag-winterthur"
         ],
         "de": [
-          "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-stellentreff-ag-winterthur"
+          "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-winterthur-zurich"
         ],
         "fr": [
           "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-stellentreff-ag-winterthur"
@@ -30810,7 +30832,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-macchine-agricole-per-impianti-di-segagione-e-lavorazione-del-legno-stellentreff-ag-willisau-luzern",
         "en": "agricultural-machinery-mechanic-for-sawmill-and-woodworking-plants-stellentreff-ag-willisau-luzern",
-        "de": "landmaschinenmechaniker-in-fur-sagerei-und-holzbearbeitungsanlagen-willisau-luzern",
+        "de": "landmaschinenmechaniker-in-fur-sagerei-und-holzbearbeitungsanlagen-stellentreff-ag-willisau",
         "fr": "mecanicien-mecanicienne-agricole-pour-les-installations-de-scierie-et-de-traitement-du-bois-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
@@ -30867,7 +30889,7 @@
           "landmaschinenmechaniker-in-fur-sagerei-und-holzbearbeitungsanlagen-stellentreff-ag-willisau"
         ],
         "de": [
-          "landmaschinenmechaniker-in-fur-sagerei-und-holzbearbeitungsanlagen-stellentreff-ag-willisau"
+          "landmaschinenmechaniker-in-fur-sagerei-und-holzbearbeitungsanlagen-willisau-luzern"
         ],
         "fr": [
           "landmaschinenmechaniker-in-fur-sagerei-und-holzbearbeitungsanlagen-stellentreff-ag-willisau"
@@ -31344,7 +31366,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-macchine-agricole-per-cilindri-idraulici-e-lavorazioni-cnc-stellentreff-ag-hochdorf",
         "en": "agricultural-machinery-mechanic-for-hydraulic-cylinders-and-cnc-machining-stellentreff-ag-hochdorf",
-        "de": "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-hochdorf-luzern",
+        "de": "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-stellentreff-ag-hochdorf",
         "fr": "mecanicien-ne-en-machines-agricoles-pour-verins-hydrauliques-et-usinage-cnc-stellentreff-ag-hochdorf"
       },
       "company": "Stellentreff AG",
@@ -31401,7 +31423,7 @@
           "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-stellentreff-ag-hochdorf"
         ],
         "de": [
-          "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-stellentreff-ag-hochdorf"
+          "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-hochdorf-luzern"
         ],
         "fr": [
           "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-stellentreff-ag-hochdorf"
@@ -31698,7 +31720,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-24T22:56:07.261Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z"
+      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-0f229a45542b",
@@ -32057,7 +32080,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:56:07.258Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-a5b5b206e5ef",
@@ -32499,7 +32523,8 @@
       "validThrough": "2027-03-18T22:56:07.246Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T22:56:07.246Z",
-      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-18d12e92e492",
@@ -33313,7 +33338,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:56:07.228Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-8821fdb67ca3",
@@ -33399,7 +33425,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:56:07.227Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-775a48651dbb",
@@ -33589,7 +33616,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-21T22:56:07.219Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-24T01:20:27.887Z"
+      "translationHoldReleasedAt": "2026-11-24T01:20:27.887Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-fd9d64e1ae03",
@@ -33675,7 +33703,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:56:07.218Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-d30252aa05cc",
@@ -33847,7 +33876,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:56:07.210Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-3874acaf31f7",
@@ -33933,7 +33963,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:56:07.210Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z"
+      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ce788c43d35d",
@@ -34033,7 +34064,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T22:56:07.209Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-5842e1bc9465",
@@ -34675,7 +34707,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T22:56:07.197Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z"
+      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-91633b3228ad",
@@ -34761,7 +34794,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:56:07.197Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-46360f885d5b",
@@ -35408,7 +35442,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-attrezzature-moderne-stellentreff-ag-stans",
         "en": "gardener-landscaping-and-grounds-maintenance-with-modern-equipment-stellentreff-ag-stans",
-        "de": "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stans-nidwalden",
+        "de": "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stellentreff-ag-stans",
         "fr": "jardinier-ere-paysagiste-avec-des-equipements-modernes-stellentreff-ag-stans"
       },
       "company": "Stellentreff AG",
@@ -35465,7 +35499,7 @@
           "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stellentreff-ag-stans"
         ],
         "de": [
-          "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stellentreff-ag-stans"
+          "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stans-nidwalden"
         ],
         "fr": [
           "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stellentreff-ag-stans"
@@ -37942,7 +37976,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-elettrico-a-per-installazioni-di-porte-industriali-e-tagliafuoco-stellentreff-ag-winterthur",
         "en": "electrician-for-industrial-and-fire-door-installations-stellentreff-ag-winterthur-zurich",
-        "de": "elektroinstallateur-in-installationen-industrie-und-brandschutztore-winterthur-zurich",
+        "de": "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur",
         "fr": "installateur-installatrice-electricien-ne-pour-l-installation-de-portes-industrielles-et-coupe-feu-stellentreff-ag"
       },
       "company": "Stellentreff AG",
@@ -37999,7 +38033,7 @@
           "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur"
         ],
         "de": [
-          "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur"
+          "elektroinstallateur-in-installationen-industrie-und-brandschutztore-winterthur-zurich"
         ],
         "fr": [
           "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur"
@@ -38480,7 +38514,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-per-impianti-a-corrente-forte-e-debole-stellentreff-ag-willisau-luzern",
         "en": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-willisau",
-        "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-willisau-luzern",
+        "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-willisau",
         "fr": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
@@ -38525,7 +38559,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-willisau"
+          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-willisau-luzern"
         ],
         "it": [
           "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-willisau-luzern",
@@ -38534,8 +38568,7 @@
       },
       "previousSlugs": [
         "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-willisau-luzern",
-        "installatore-trice-elettrico-a-in-per-stark-e-schwachstrominstallationen-stellentreff-ag-willisau",
-        "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-willisau"
+        "installatore-trice-elettrico-a-in-per-stark-e-schwachstrominstallationen-stellentreff-ag-willisau"
       ],
       "firstSeenAt": "2026-10-16T09:46:04.884Z",
       "salaryMin": 78500,
@@ -38563,7 +38596,7 @@
       "slugByLocale": {
         "it": "elettroinstallatore-trice-per-installazioni-ad-alta-e-bassa-tensione-stellentreff-ag-winterthur",
         "en": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur",
-        "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich",
+        "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur",
         "fr": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -38608,8 +38641,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich",
-        "installatore-trice-elettrico-a-in-per-stark-e-schwachstrominstallationen-stellentreff-ag-winterthur",
-        "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
+        "installatore-trice-elettrico-a-in-per-stark-e-schwachstrominstallationen-stellentreff-ag-winterthur"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -38617,7 +38649,7 @@
           "installatore-trice-elettrico-a-in-per-stark-e-schwachstrominstallationen-stellentreff-ag-winterthur"
         ],
         "de": [
-          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
+          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich"
         ]
       },
       "firstSeenAt": "2026-10-23T09:47:13.527Z",
@@ -41256,7 +41288,8 @@
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:56:07.100Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-853bb19060cd",
@@ -41434,7 +41467,7 @@
       "slugByLocale": {
         "it": "elettricista-installazioni-di-porte-industriali-e-antincendio-stellentreff-ag-winterthur",
         "en": "electrician-industrial-and-fire-protection-door-installations-stellentreff-ag-winterthur",
-        "de": "elektroinstallateur-in-installationen-industrie-und-brandschutztore-winterthur-zurich",
+        "de": "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur",
         "fr": "electricien-installations-de-portes-industrielles-et-de-protection-incendie-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -41493,7 +41526,7 @@
           "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur"
         ],
         "de": [
-          "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur"
+          "elektroinstallateur-in-installationen-industrie-und-brandschutztore-winterthur-zurich"
         ],
         "fr": [
           "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur"
@@ -41687,7 +41720,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:56:07.096Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-9bbb2daa5862",
@@ -41772,7 +41806,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:56:07.094Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-9d719e3963e2",
@@ -43223,7 +43258,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:56:07.075Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-21T02:21:01.127Z"
+      "translationHoldReleasedAt": "2026-11-21T02:21:01.127Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-2d5216955b64",
@@ -44009,7 +44045,7 @@
       "slugByLocale": {
         "it": "automatista-per-la-costruzione-di-quadri-elettrici-progetti-interessanti-e-assunzione-a-tempo-indeterminato-stellentreff",
         "en": "automation-technician-for-switchgear-construction-interesting-projects-and-permanent-employment-stellentreff-ag-wil-sg",
-        "de": "automatiker-in-schaltanlagenbau-interessante-projekte-und-festanstellung-wil-sg-st-gallen",
+        "de": "automatiker-in-schaltanlagenbau-interessante-projekte-und-festanstellung-stellentreff-ag-wil-sg",
         "fr": "automaticien-ne-en-construction-de-tableaux-electriques-projets-interessants-et-poste-fixe-stellentreff-ag-wil-sg"
       },
       "company": "Stellentreff AG",
@@ -44066,7 +44102,7 @@
           "automatiker-in-schaltanlagenbau-interessante-projekte-und-festanstellung-stellentreff-ag-wil-sg"
         ],
         "de": [
-          "automatiker-in-schaltanlagenbau-interessante-projekte-und-festanstellung-stellentreff-ag-wil-sg"
+          "automatiker-in-schaltanlagenbau-interessante-projekte-und-festanstellung-wil-sg-st-gallen"
         ],
         "fr": [
           "automatiker-in-schaltanlagenbau-interessante-projekte-und-festanstellung-stellentreff-ag-wil-sg"
@@ -47029,7 +47065,8 @@
       "validThrough": "2027-03-18T22:56:07.024Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T22:56:07.024Z",
-      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-9bf8be642893",
@@ -47297,7 +47334,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T22:56:07.020Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-24T11:46:34.204Z"
+      "translationHoldReleasedAt": "2026-10-24T11:46:34.204Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-fdbfad6a1039",
@@ -47383,7 +47421,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:56:07.018Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-a95f52401b04",
@@ -47469,7 +47508,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:56:07.018Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-24ac2924d37a",
@@ -47555,7 +47595,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:56:07.017Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-b20701ad2d6c",
@@ -47727,7 +47768,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T22:56:07.015Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-03T11:19:53.093Z"
+      "translationHoldReleasedAt": "2026-11-03T11:19:53.093Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-23411bf71bbe",
@@ -47781,12 +47823,16 @@
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-mig-mag-schweissen-willisau-luzern-stellentreff-ch",
-          "costruttore-trice-di-impianti-e-apparecchi-per-saldatura-mig-mag-stellentreff-ag-willisau"
+          "costruttore-trice-di-impianti-e-apparecchi-per-saldatura-mig-mag-stellentreff-ag-willisau",
+          "costruttore-trice-di-impianti-e-apparecchi-per-saldatura-mig-mag-stellentreff-ag-willisau-1bd37f8cc1",
+          "anlagen-e-apparatebauer-in-per-mig-mag-schweissen-stellentreff-ag-willisau"
         ]
       },
       "previousSlugs": [
         "anlagen-und-apparatebauer-in-fur-mig-mag-schweissen-willisau-luzern-stellentreff-ch",
-        "costruttore-trice-di-impianti-e-apparecchi-per-saldatura-mig-mag-stellentreff-ag-willisau"
+        "costruttore-trice-di-impianti-e-apparecchi-per-saldatura-mig-mag-stellentreff-ag-willisau",
+        "costruttore-trice-di-impianti-e-apparecchi-per-saldatura-mig-mag-stellentreff-ag-willisau-1bd37f8cc1",
+        "anlagen-e-apparatebauer-in-per-mig-mag-schweissen-stellentreff-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -47807,7 +47853,15 @@
       "validThrough": "2027-03-18T22:56:07.014Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:37:02.899Z",
-      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z"
+      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "costruttore-trice-di-impianti-e-apparecchi-per-saldatura-mig-mag-stellentreff-ag-willisau-1bd37f8cc1": "LU",
+          "anlagen-und-apparatebauer-in-fur-mig-mag-schweissen-willisau-luzern-stellentreff-ch": "LU",
+          "anlagen-e-apparatebauer-in-per-mig-mag-schweissen-stellentreff-ag-willisau": "LU",
+          "costruttore-trice-di-impianti-e-apparecchi-per-saldatura-mig-mag-stellentreff-ag-willisau": "LU"
+        }
+      }
     },
     {
       "id": "stellentreff-3156d77fe556",
@@ -48419,7 +48473,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:56:07.009Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-9f820dd6519f",
@@ -48509,7 +48564,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:56:07.008Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-03T11:19:53.093Z"
+      "translationHoldReleasedAt": "2026-11-03T11:19:53.093Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-6f7b8c5bf24a",
@@ -48939,7 +48995,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:56:06.987Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-8e9306ac6a39",
@@ -49664,7 +49721,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T22:56:06.982Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-6c14211ae985",
@@ -50648,7 +50706,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T22:56:06.973Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-19T16:05:36.419Z"
+      "translationHoldReleasedAt": "2026-12-19T16:05:36.419Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-95b274439c2d",
@@ -50734,7 +50793,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T22:56:06.973Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-f06a60df6007",
@@ -50820,7 +50880,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:56:06.972Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4aaa12abad12",
@@ -51262,7 +51323,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:56:06.968Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-19T16:05:36.419Z"
+      "translationHoldReleasedAt": "2026-12-19T16:05:36.419Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-5318e88e141a",
@@ -51340,7 +51402,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:56:06.968Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-25T21:46:35.583Z"
+      "translationHoldReleasedAt": "2026-11-25T21:46:35.583Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-cce20ae61163",
@@ -51426,7 +51489,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T22:56:06.967Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-a2fbc595bdf1",
@@ -52451,7 +52515,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:56:06.957Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-b96b297f61f8",
@@ -54720,7 +54785,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:56:06.924Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-9ff15ce747b6",
@@ -55943,7 +56009,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T22:56:06.905Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-22T02:28:22.660Z"
+      "translationHoldReleasedAt": "2026-11-22T02:28:22.660Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-3771350d7068",
@@ -56367,7 +56434,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-produzione-manutenzione-con-attrezzature-moderne-stellentreff-ag-willisau-luzern",
         "en": "production-mechanic-maintenance-with-modern-tools-stellentreff-ag-willisau-luzern",
-        "de": "produktionsmechaniker-in-instandhaltung-mit-modernen-arbeitsmitteln-willisau-luzern",
+        "de": "produktionsmechaniker-in-instandhaltung-mit-modernen-arbeitsmitteln-stellentreff-ag-willisau",
         "fr": "mecanicien-ne-de-production-maintenance-avec-des-equipements-de-travail-modernes-stellentreff-ag-willisau-luzern"
       },
       "company": "Stellentreff AG",
@@ -56423,7 +56490,7 @@
           "produktionsmechaniker-in-instandhaltung-mit-modernen-arbeitsmitteln-stellentreff-ag-willisau"
         ],
         "de": [
-          "produktionsmechaniker-in-instandhaltung-mit-modernen-arbeitsmitteln-stellentreff-ag-willisau"
+          "produktionsmechaniker-in-instandhaltung-mit-modernen-arbeitsmitteln-willisau-luzern"
         ],
         "fr": [
           "produktionsmechaniker-in-instandhaltung-mit-modernen-arbeitsmitteln-stellentreff-ag-willisau"
@@ -56698,7 +56765,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:56:06.873Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-10a19044ec36",
@@ -57056,7 +57124,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:56:06.868Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ab3a891d9e71",
@@ -57150,7 +57219,7 @@
       "slugByLocale": {
         "it": "costruttore-costruttrice-di-impianti-e-apparecchi-per-lavori-di-saldatura-e-montaggio-stellentreff-ag-dielsdorf-zurich",
         "en": "plant-and-equipment-fabricator-for-welding-and-assembly-work-stellentreff-ag-dielsdorf-zurich",
-        "de": "anlagen-und-apparatebauer-in-fur-schweiss-und-montagearbeiten-dielsdorf-zurich",
+        "de": "anlagen-und-apparatebauer-in-fur-schweiss-und-montagearbeiten-stellentreff-ag-dielsdorf",
         "fr": "constructeur-trice-d-appareils-industriels-pour-des-travaux-de-soudage-et-de-montage-stellentreff-ag-dielsdorf-zurich"
       },
       "company": "Stellentreff AG",
@@ -57212,7 +57281,7 @@
           "anlagen-und-apparatebauer-in-fur-schweiss-und-montagearbeiten-stellentreff-ag-dielsdorf"
         ],
         "de": [
-          "anlagen-und-apparatebauer-in-fur-schweiss-und-montagearbeiten-stellentreff-ag-dielsdorf"
+          "anlagen-und-apparatebauer-in-fur-schweiss-und-montagearbeiten-dielsdorf-zurich"
         ],
         "fr": [
           "constructeur-rice-d-installations-et-d-appareils-pour-travaux-de-soudage-et-de-montage-stellentreff-ag-dielsdorf-zurich",
@@ -57238,7 +57307,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:56:06.867Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-efbd0e513a77",
@@ -57576,7 +57646,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:56:06.862Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-f9bbab335748",
@@ -58726,7 +58797,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:56:06.834Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-94022ce6f2ba",
@@ -58998,7 +59070,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:56:06.817Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-542343d5f895",
@@ -59688,7 +59761,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:56:06.806Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-f5df0028ce8f",
@@ -59958,7 +60032,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-07T22:56:06.802Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-08T21:40:51.953Z"
+      "translationHoldReleasedAt": "2026-12-08T21:40:51.953Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-60af17adcefb",
@@ -61018,7 +61093,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:56:06.734Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-d94dd8ea907a",
@@ -61722,7 +61798,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:56:06.727Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4522facd8544",
@@ -62152,7 +62229,7 @@
       "slugByLocale": {
         "it": "elettricista-installatore-per-installazioni-ad-alta-e-bassa-tensione-stellentreff-ag-winterthur",
         "en": "installation-electrician-for-high-and-low-voltage-installations-stellentreff-ag-winterthur",
-        "de": "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich",
+        "de": "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur",
         "fr": "electricien-d-installation-pour-installations-haute-et-basse-tension-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -62209,7 +62286,7 @@
           "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
         ],
         "de": [
-          "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
+          "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich"
         ],
         "fr": [
           "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
@@ -62570,7 +62647,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:56:06.718Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-6be7450dd1c6",
@@ -63072,7 +63150,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:56:06.710Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ffab091b078e",
@@ -63334,7 +63413,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T22:56:06.707Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-08T21:40:51.953Z"
+      "translationHoldReleasedAt": "2026-12-08T21:40:51.953Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-9cc97b39d07d",
@@ -63759,7 +63839,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:56:06.703Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z"
+      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-7ff5567f0e5e",
@@ -64207,7 +64288,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T22:56:06.699Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-7383202571bb",
@@ -64997,7 +65079,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:56:06.691Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-26d2141ac594",
@@ -65601,7 +65684,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:56:06.685Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-0aa7b731d2e2",
@@ -66197,7 +66281,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:56:06.680Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-86285d0b487b",
@@ -66287,7 +66372,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:56:06.680Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-1947a7e30ad2",
@@ -67600,7 +67686,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T22:56:06.646Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-19T16:05:36.419Z"
+      "translationHoldReleasedAt": "2026-12-19T16:05:36.419Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-b3d15e1e63ba",
@@ -69089,7 +69176,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:56:07.849Z"
+      "crawlerMissAt": "2026-12-19T22:56:07.849Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-c5a94a281770",
@@ -69183,7 +69271,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-10-21T09:42:53.540Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:56:07.849Z"
+      "crawlerMissAt": "2026-12-19T22:56:07.849Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-b11fd7f06ded",
@@ -70046,91 +70135,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-10-21T09:42:53.540Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:56:07.849Z"
-    },
-    {
-      "id": "stellentreff-99acd756a402",
-      "slug": "costruttore-trice-di-impianti-e-apparecchi-per-saldatura-mig-mag-stellentreff-ag-willisau-1bd37f8cc1",
-      "slugByLocale": {
-        "it": "costruttore-trice-di-impianti-e-apparecchi-per-saldatura-mig-mag-stellentreff-ag-willisau-1bd37f8cc1",
-        "en": "anlagen-und-apparatebauer-in-fur-mig-mag-schweissen-willisau-luzern-stellentreff-ch",
-        "de": "anlagen-und-apparatebauer-in-fur-mig-mag-schweissen-willisau-luzern-stellentreff-ch",
-        "fr": "anlagen-und-apparatebauer-in-fur-mig-mag-schweissen-willisau-luzern-stellentreff-ch"
-      },
-      "company": "Stellentreff AG",
-      "companyKey": "stellentreff",
-      "companyDomain": "stellentreff.ch",
-      "title": "Anlagen- und Apparatebauer/in für MIG-/MAG-Schweissen",
-      "titleByLocale": {
-        "it": "Costruttore/trice di impianti e apparecchi per saldatura MIG-/MAG",
-        "en": "Plant and apparatus fabricator for MIG/MAG welding",
-        "de": "Anlagen- und Apparatebauer/in für MIG-/MAG-Schweissen",
-        "fr": "Constructeur d’installations et d’appareils/constructrice d’installations et d’appareils pour le soudage MIG/MAG"
-      },
-      "description": "Mit deinem Können fertigst du Metallkonstruktionen präzise nach Zeichnungen und Anweisungen. Der Betrieb bietet dir vielseitige Aufgaben, ein kollegiales Team und moderne Arbeitsplätze. Im Auftrag unseres Kunden suchen wir eine/n\nTätigkeiten\n- Schweissen von Metallkonstruktionen und Bauteilen im MIG-/MAG-Verfahren\n- Selbstständiges Arbeiten nach technischen Zeichnungen und Schweissanweisungen\n- Vorbereiten, Heften und Verschweissen von Werkstücken\n- Kontrolle der Schweissnähte und Sicherstellung der Qualitätsvorgaben\n- Allgemeine Metallbearbeitungsarbeiten\nAnforderungen\n- Berufserfahrung als MIG-/MAG-Schweisser\n- Gute Kenntnisse im Lesen technischer Zeichnungen\n- Selbstständige, präzise und zuverlässige Arbeitsweise\n- Handwerkliches Geschick und technisches Verständnis\n- Teamfähigkeit und Flexibilität\n- Gute Deutschkenntnisse\n- Gültige Schweissprüfungen von Vorteil\nAngebot\n- Eine abwechslungsreiche und verantwortungsvolle Tätigkeit\n- Ein motiviertes und kollegiales Team\n- Moderne Arbeitsplätze und Infrastruktur\n- Zeitgemässe Anstellungsbedingungen\n- Langfristige Einsatzmöglichkeiten und Entwicklungsperspektiven",
-      "descriptionByLocale": {
-        "it": "Con le vostre abilità, è possibile produrre strutture metalliche esattamente secondo disegni e istruzioni. L'azienda offre compiti versatili, un team collegiale e posti di lavoro moderni. A nome del nostro cliente stiamo cercando un\nAttività\n- Saldatura di strutture e componenti metallici nel processo MIG/MAG\n- Lavorare indipendentemente secondo disegni tecnici e istruzioni di saldatura\n- Preparazione, cucitura e saldatura di pezzi\n- Ispezione delle saldature e garanzia dei requisiti di qualità\n- Lavori generali di lavorazione del metallo\nRequisiti\n- Esperienza professionale come saldatore MIG/MAG\n- Buona conoscenza della lettura di disegni tecnici\n- Metodo di lavoro indipendente, preciso e affidabile\n- Artigianato e comprensione tecnica\n- Lavoro di squadra e flessibilità\n- Buona conoscenza del tedesco\n- I test di saldatura validi sono vantaggiosi\nOfferta\n- Un'attività varia e responsabile\n- Un team motivato e collaborativo\n- Lavori moderni e infrastrutture\n- Condizioni di lavoro attuali\n- Possibilità di applicazione a lungo termine e prospettive di sviluppo",
-        "en": "With your skills, you can manufacture metal structures precisely according to drawings and instructions. The company offers you versatile tasks, a collegial team and modern workplaces. On behalf of our client we are looking for a\nActivities\n- Welding of metal structures and components in the MIG/MAG process\n- Working independently according to technical drawings and welding instructions\n- Preparation, stitching and welding of workpieces\n- Inspection of welds and assurance of quality requirements\n- General metalworking work\nRequirements\n- Professional experience as a MIG/MAG welder\n- Good knowledge of reading technical drawings\n- Independent, precise and reliable working method\n- Craftsmanship and technical understanding\n- Teamwork and flexibility\n- Good knowledge of German\n- Valid welding tests are advantageous\nOffer\n- A varied and responsible activity\n- A motivated and collaborative team\n- Modern jobs and infrastructure\n- Current employment conditions\n- Long-term application possibilities and development prospects",
-        "de": "Mit deinem Können fertigst du Metallkonstruktionen präzise nach Zeichnungen und Anweisungen. Der Betrieb bietet dir vielseitige Aufgaben, ein kollegiales Team und moderne Arbeitsplätze. Im Auftrag unseres Kunden suchen wir eine/n\nTätigkeiten\n- Schweissen von Metallkonstruktionen und Bauteilen im MIG-/MAG-Verfahren\n- Selbstständiges Arbeiten nach technischen Zeichnungen und Schweissanweisungen\n- Vorbereiten, Heften und Verschweissen von Werkstücken\n- Kontrolle der Schweissnähte und Sicherstellung der Qualitätsvorgaben\n- Allgemeine Metallbearbeitungsarbeiten\nAnforderungen\n- Berufserfahrung als MIG-/MAG-Schweisser\n- Gute Kenntnisse im Lesen technischer Zeichnungen\n- Selbstständige, präzise und zuverlässige Arbeitsweise\n- Handwerkliches Geschick und technisches Verständnis\n- Teamfähigkeit und Flexibilität\n- Gute Deutschkenntnisse\n- Gültige Schweissprüfungen von Vorteil\nAngebot\n- Eine abwechslungsreiche und verantwortungsvolle Tätigkeit\n- Ein motiviertes und kollegiales Team\n- Moderne Arbeitsplätze und Infrastruktur\n- Zeitgemässe Anstellungsbedingungen\n- Langfristige Einsatzmöglichkeiten und Entwicklungsperspektiven",
-        "fr": "Avec vos compétences, vous pouvez fabriquer des structures métalliques précisément selon les dessins et les instructions. L'entreprise vous propose des tâches polyvalentes, une équipe collégiale et des lieux de travail modernes. Au nom de notre client, nous cherchons\nActivités\n- Soudage des structures et composants métalliques dans le procédé MIG/MAG\n- Travail indépendant selon les plans techniques et les instructions de soudage\n- Préparation, couture et soudage des pièces\n- Inspection des soudures et assurance de la qualité\n- Travail général des métaux\nExigences\n- Expérience professionnelle en tant que soudeur MIG/MAG\n- Bonne connaissance des dessins techniques de lecture\n- Méthode de travail indépendante, précise et fiable\n- Artisanat et compréhension technique\n- Travail d'équipe et flexibilité\n- Bonne connaissance de l'allemand\n- Des essais de soudage valides sont avantageux\nOffre\n- Une activité variée et responsable\n- Une équipe motivée et collaborative\n- Emplois et infrastructures modernes\n- Conditions d'emploi actuelles\n- Possibilités d'application à long terme et perspectives de développement"
-      },
-      "location": "Willisau, Luzern",
-      "canton": "LU",
-      "url": "https://www.stellentreff.ch/stellen/anlagen-und-apparatebauer-in-willisau-dauerstelle-122738/",
-      "source": "Stellentreff AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T02:13:11.361Z",
-      "addressLocality": "Willisau",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-26T00:00:00+01:00",
-      "postedDate": "2026-11-26T00:00:00+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.stellentreff.ch/stellen/anlagen-und-apparatebauer-in-willisau-dauerstelle-122738/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-mig-mag-schweissen-willisau-luzern-stellentreff-ch",
-        "anlagen-e-apparatebauer-in-per-mig-mag-schweissen-stellentreff-ag-willisau",
-        "costruttore-trice-di-impianti-e-apparecchi-per-saldatura-mig-mag-stellentreff-ag-willisau"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "anlagen-und-apparatebauer-in-fur-mig-mag-schweissen-willisau-luzern-stellentreff-ch",
-          "anlagen-e-apparatebauer-in-per-mig-mag-schweissen-stellentreff-ag-willisau",
-          "costruttore-trice-di-impianti-e-apparecchi-per-saldatura-mig-mag-stellentreff-ag-willisau"
-        ]
-      },
-      "firstSeenAt": "2026-11-26T21:37:02.899Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "6130",
-      "streetAddress": "Willisau",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T02:13:11.361Z",
-      "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:56:07.849Z"
+      "crawlerMissAt": "2026-12-19T22:56:07.849Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-800b9765556e",
@@ -70598,7 +70604,7 @@
       "slugByLocale": {
         "it": "carpentiere-carpentiera-operaio-a-ausiliario-a-per-il-montaggio-di-facciate-in-legno-stellentreff-ag-winterthur-zurich",
         "en": "carpenter-assistant-for-installation-of-wooden-facades-stellentreff-ag-winterthur-zurich",
-        "de": "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-winterthur-zurich",
+        "de": "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-stellentreff-ag-winterthur",
         "fr": "charpentier-charpentiere-ouvrier-ouvriere-auxiliaire-pour-le-montage-de-facades-en-bois-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -70646,8 +70652,7 @@
         "carpentiere-a-operaio-a-ausiliario-a-per-il-montaggio-di-facciate-in-legno-stellentreff-ag-winterthur-zurich",
         "carpenter-laborer-for-installing-wooden-facades-stellentreff-ag-winterthur-zurich",
         "charpentier-charpentiere-aide-ouvrier-ere-pour-le-montage-de-facades-en-bois-stellentreff-ag-winterthur-zurich",
-        "zimmermann-zimmerin-hilfsarbeiter-in-per-montage-von-holzfassaden-stellentreff-ag-winterthur",
-        "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-stellentreff-ag-winterthur"
+        "zimmermann-zimmerin-hilfsarbeiter-in-per-montage-von-holzfassaden-stellentreff-ag-winterthur"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -70660,7 +70665,7 @@
           "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-winterthur-zurich"
         ],
         "de": [
-          "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-stellentreff-ag-winterthur"
+          "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-winterthur-zurich"
         ],
         "fr": [
           "charpentier-charpentiere-aide-ouvrier-ere-pour-le-montage-de-facades-en-bois-stellentreff-ag-winterthur-zurich",
@@ -70688,7 +70693,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:56:07.849Z"
+      "crawlerMissAt": "2026-12-19T22:56:07.849Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-cb578478a3a3",
@@ -70780,7 +70786,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:56:07.849Z"
+      "crawlerMissAt": "2026-12-19T22:56:07.849Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-606c924ad5c3",
@@ -70956,7 +70963,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:56:07.849Z"
+      "crawlerMissAt": "2026-12-19T22:56:07.849Z",
+      "needsRetranslation": true
     }
   ]
 }

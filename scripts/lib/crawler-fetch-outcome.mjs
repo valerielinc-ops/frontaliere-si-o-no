@@ -145,7 +145,8 @@ export function fetchOutcomeAllowsStampedEmpty(value) {
  * not list?
  *
  * Only a successful, plausible observation of the source may: it listed at
- * least one job, reported no failed fetch (transport error, timeout, block,
+ * at least one job or the caller supplied source-specific proof of a complete
+ * zero-job census, reported no failed fetch (transport error, timeout, block,
  * retry budget exhausted, feed outage, selector drift, or `robots_disallowed`)
  * and counted no failed request (`fetchFailureCount` absent means none was
  * reported). Anything else says nothing about whether the missing jobs are
@@ -153,12 +154,14 @@ export function fetchOutcomeAllowsStampedEmpty(value) {
  * (neither advanced nor cleared). The reading is fail-closed: an outcome
  * outside the vocabulary is a producer bug and does not count either.
  *
- * @param {{ observedCount?: unknown, fetchOutcome?: unknown, fetchFailureCount?: unknown }} [run]
+ * @param {{ observedCount?: unknown, sourceProvenEmptySnapshot?: unknown, fetchOutcome?: unknown, fetchFailureCount?: unknown }} [run]
  * @returns {boolean}
  */
-export function runMayCountMisses({ observedCount, fetchOutcome = null, fetchFailureCount = 0 } = {}) {
-  return Number.isSafeInteger(observedCount)
-    && observedCount > 0
+export function runMayCountMisses({ observedCount, sourceProvenEmptySnapshot = false, fetchOutcome = null, fetchFailureCount = 0 } = {}) {
+  const validCount = Number.isSafeInteger(observedCount);
+  const observedJobs = validCount && observedCount > 0;
+  const observedSourceZero = sourceProvenEmptySnapshot === true && validCount && observedCount === 0;
+  return (observedJobs || observedSourceZero)
     && (fetchFailureCount ?? 0) === 0
     && fetchOutcomeAllowsStampedEmpty(fetchOutcome);
 }

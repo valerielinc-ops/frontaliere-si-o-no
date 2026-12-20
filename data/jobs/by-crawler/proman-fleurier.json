@@ -1596,17 +1596,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434"
+        "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434",
+        "meccanico-regolatore-h-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-e59dd495",
+        "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-e59dd495",
+        "machine-setter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-e59dd495",
+        "maschinenregleur-m-w-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-e59dd495"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434"
+          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434",
+          "meccanico-regolatore-h-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-e59dd495",
+          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-e59dd495"
         ],
         "en": [
-          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434"
+          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434",
+          "machine-setter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-e59dd495"
         ],
         "de": [
-          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434"
+          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434",
+          "maschinenregleur-m-w-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-e59dd495"
+        ],
+        "fr": [
+          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-e59dd495"
         ]
       },
       "firstSeenAt": "2026-12-02T15:10:29.466Z",
@@ -1630,103 +1641,22 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-19T01:45:11.984Z",
-      "category": "engineering"
-    },
-    {
-      "id": "proman-fleurier-e59dd4959f67",
-      "slug": "meccanico-regolatore-h-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-e59dd495",
-      "slugByLocale": {
-        "fr": "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-e59dd495",
-        "it": "meccanico-regolatore-h-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-e59dd495",
-        "en": "machine-setter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-e59dd495",
-        "de": "maschinenregleur-m-w-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-e59dd495"
-      },
-      "slugDisambiguator": "e59dd495",
-      "company": "PROMAN BM-EMPLOI SA — Fleurier",
-      "companyKey": "proman-fleurier",
-      "companyDomain": "proman.ch",
-      "title": "Mécanicien régleur (H/F)",
-      "titleByLocale": {
-        "fr": "Mécanicien régleur (H/F)",
-        "it": "Meccanico regolatore (H/F)",
-        "en": "Machine Setter (m/f)",
-        "de": "Maschinenregleur (m/w)"
-      },
-      "description": "Mécanicien régleur (H/F)\nMécanicien régleur (H/F)\nPublié le 03.12.2026\n\n- lieu\nLa Chaux-de-Fonds\n- Type de poste\nPoste fixe\n- Taux d'activité\n100 %\n\n## Votre profil\n\n- Formation de base de Mécanicien de production CFC ou AFP\n- Une première expérience en horlogerie et en réglages de machines d'assemblage\n- Consciencieux, rigoureux, précis, motivé, autonome et polyvalent\n\n## Vos tâches\n\n- Réglages et mises en train des machines traditionnelles et automatiques\n- Gestion du suivi de production\n- Contrôles visuels et techniques en cours de production\n- Maintenance premier niveau des machines\n\n## Date de début\n\nDe suite\n\n## Référence\n\n5120-102477-12-1\n\n## Personne de contact\n\nLaetitia Dengler\n\nPartager sur",
-      "descriptionByLocale": {
-        "fr": "Mécanicien régleur (H/F)\nMécanicien régleur (H/F)\nPublié le 03.12.2026\n\n- lieu\nLa Chaux-de-Fonds\n- Type de poste\nPoste fixe\n- Taux d'activité\n100 %\n\nVotre profil\n\n- Formation de base de Mécanicien de production CFC ou AFP\n- Une première expérience en horlogerie et en réglages de machines d'assemblage\n- Consciencieux, rigoureux, précis, motivé, autonome et polyvalent\n\nVos tâches\n\n- Réglages et mises en train des machines traditionnelles et automatiques\n- Gestion du suivi de production\n- Contrôles visuels et techniques en cours de production\n- Maintenance premier niveau des machines\n\nDate de début\n\nDe suite\n\nRéférence\n\n5120-102477-12-1\n\nPersonne de contact\n\nLaetitia Dengler\n\nPartager sur",
-        "it": "Meccanico perito (M/F)\nMeccanico perito (M/F)\nPubblicato il 03.12.2026\n\n- posto\nLa Chaux-de-Fonds\n- Tipo di posizione\nPosizione fissa\n- Tasso di attività\n100 %\n\nIl tuo profilo\n\n- Formazione base come meccanico di produzione CFC o AFP\n- Una prima esperienza nel campo dell'orologeria e delle regolazioni delle macchine di assemblaggio\n- Coscienzioso, rigoroso, preciso, motivato, autonomo e versatile\n\nI tuoi compiti\n\n- Rettifiche e avviamenti di macchine tradizionali ed automatiche\n- Gestione del monitoraggio della produzione\n- Controlli visivi e tecnici durante la produzione\n- Manutenzione di primo livello delle macchine\n\nData di inizio\n\nImmediatamente\n\nRiferimento\n\n5120-102477-12-1\n\nReferente\n\nLetitia Dengler\n\nCondividi",
-        "en": "Adjuster Mechanic (M/F)\nAdjuster Mechanic (M/F)\nPublished on 03.12.2026\n\n- place\nLa Chaux-de-Fonds\n- Position type\nFixed position\n- Activity rate\n100 %\n\nYour profile\n\n- Basic training as a CFC or AFP production mechanic\n- A first experience in watchmaking and assembly machine adjustments\n- Conscientious, rigorous, precise, motivated, autonomous, and versatile\n\nYour tasks\n\n- Adjustments and start-ups of traditional and automatic machines\n- Management of production monitoring\n- Visual and technical checks during production\n- First level maintenance of machines\n\nStart date\n\nImmediately\n\nReference\n\n5120-102477-12-1\n\nContact person\n\nLetitia Dengler\n\nShare on",
-        "de": "Adjuster-Mechaniker (M/W)\nAdjuster-Mechaniker (M/W)\nVeröffentlicht am 03.12.2026\n\n- Ort\nLa Chaux-de-Fonds\n- Positionstyp\nFeste Position\n- Aktivitätsrate\n100 %\n\nIhr Profil\n\n- Grundausbildung zum Fertigungsmechaniker CFC oder AFP\n- Eine erste Erfahrung in der Uhrmacherei und der Montage von Maschinen\n- Gewissenhaft, gewissenhaft, präzise, ​​motiviert, selbstständig und vielseitig\n\nIhre Aufgaben\n\n- Anpassungen und Inbetriebnahmen von herkömmlichen und automatischen Maschinen\n- Leitung der Produktionsüberwachung\n- Visuelle und technische Kontrollen während der Produktion\n- Wartung von Maschinen der ersten Ebene\n\nStartdatum\n\nSofort\n\nReferenz\n\n5120-102477-12-1\n\nAnsprechpartner\n\nLaetitia Dengler\n\nTeilen auf"
-      },
-      "location": "La Chaux-de-Fonds",
-      "canton": "NE",
-      "url": "https://www.proman-group.ch/job/26343/Mecanicien-regleur-HF",
-      "source": "PROMAN Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-15T13:01:12.140Z",
-      "addressLocality": "La Chaux-de-Fonds",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "employmentType": "Poste fixe",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-03",
-      "postedDate": "2026-12-03",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.proman-group.ch/job/26343/Mecanicien-regleur-HF",
-      "requirements": [],
-      "requirementsByLocale": {
-        "fr": [],
-        "it": [
-          "Formazione di base di meccanico di produzione con CFC o AFP",
-          "Una prima esperienza nell'orologeria e nella regolazione di macchine di assemblaggio",
-          "Coscienzioso, rigoroso, preciso, motivato, autonomo e polivalente"
-        ],
-        "en": [
-          "Basic training as a production mechanic with CFC or AFP qualification",
-          "First experience in watchmaking and in the adjustment of assembly machines",
-          "Conscientious, rigorous, precise, motivated, autonomous and versatile"
-        ],
-        "de": [
-          "Grundbildung als Mechaniker Produktion mit CFC- oder AFP-Abschluss",
-          "Erste Erfahrung in der Uhrmacherei und bei der Regulierung von Montagemaschinen",
-          "Gewissenhaft, sorgfältig, präzise, motiviert, selbstständig und polyvalent"
-        ]
-      },
-      "previousSlugsByLocale": {
-        "it": [
-          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-e59dd495"
-        ]
-      },
-      "previousSlugs": [
-        "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-e59dd495"
-      ],
-      "salaryMin": 60500,
-      "salaryMax": 91500,
-      "salarySource": "reported",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
-          "unitText": "YEAR"
+      "category": "engineering",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "meccanico-regolatore-h-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-e59dd495": "NE",
+          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-e59dd495": "NE"
+        },
+        "en": {
+          "machine-setter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-e59dd495": "NE"
+        },
+        "de": {
+          "maschinenregleur-m-w-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-e59dd495": "NE"
+        },
+        "fr": {
+          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-e59dd495": "NE"
         }
-      },
-      "postalCode": "2300",
-      "streetAddress": "La Chaux-de-Fonds",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T13:01:12.140Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T13:01:12.140Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T01:45:11.984Z",
-      "category": "engineering"
+      }
     }
   ]
 }

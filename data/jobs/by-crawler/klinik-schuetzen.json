@@ -1,6 +1,6 @@
 {
   "crawlerKey": "klinik-schuetzen",
-  "assembledAt": "2026-12-19T22:42:44.877Z",
+  "assembledAt": "2026-12-20T11:02:02.419Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -176,7 +176,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:42:34.935Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "klinik-schuetzen-c718e2cf023f",
@@ -349,7 +350,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T22:42:34.932Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "klinik-schuetzen-39448afef9a1",
@@ -436,7 +438,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:42:34.930Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "klinik-schuetzen-f9a0f33e5805",
@@ -528,7 +531,7 @@
       "slugByLocale": {
         "it": "psicoterapeuta-psicoterapeuta-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden",
         "en": "psychotherapist-psychotherapist-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden",
-        "de": "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schuetzen",
+        "de": "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden",
         "fr": "psychotherapie-psychotherapie-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden"
       },
       "company": "Klinik Schützen Rheinfelden",
@@ -575,7 +578,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden"
+          "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schuetzen"
         ],
         "it": [
           "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schuetzen",

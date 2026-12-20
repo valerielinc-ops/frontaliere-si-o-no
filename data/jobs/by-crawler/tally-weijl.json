@@ -1627,7 +1627,19 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "assistenza-flessibile-tally-weijl-bern": "BE",
+          "flexible-aushilfe-tally-weijl-bern": "BE"
+        },
+        "en": {
+          "flexible-assistance-tally-weijl-bern": "BE"
+        },
+        "fr": {
+          "assistance-souple-tally-weijl-bern": "BE"
+        }
+      }
     },
     {
       "id": "tally-weijl-299485962524",
@@ -1709,83 +1721,6 @@
       "postalCode": "2502",
       "addressRegion": "BE",
       "streetAddress": "Biel/Bienne",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "tally-weijl-d716d2416717",
-      "slug": "assistenza-flessibile-tally-weijl-bern",
-      "slugByLocale": {
-        "it": "assistenza-flessibile-tally-weijl-bern",
-        "en": "flexible-assistance-tally-weijl-bern",
-        "de": "flexible-aushilfe-tally-weijl-bern",
-        "fr": "assistance-souple-tally-weijl-bern"
-      },
-      "company": "TALLY WEiJL",
-      "companyKey": "tally-weijl",
-      "companyDomain": "tally-weijl.com",
-      "title": "Flexible Aushilfe",
-      "titleByLocale": {
-        "it": "Lavoro temporaneo flessibile",
-        "en": "Flexible temporary help",
-        "de": "Flexible Aushilfe",
-        "fr": "Travail temporaire flexible"
-      },
-      "description": "Wir sind hier, damit du dich sexy, selbstbewusst und UNSTOPPABLE fühlst.\n\nTally Weijl wurde im 1984 gegründet und befindet sich seit fast 40 Jahren auf einer aufregenden verrückten Reise, um Fashion, Leidenschaft Selbständigkeit, Spaß, Liebe und Gemeinschaft zu feiern. Heute sind wir in 35 Ländern mit mehr als 700 Stores, einer Online-Präsenz und mehr als 3 Millionen Fans in den sozialen Netzwerken vertreten. Zeig uns, wie # UNSTOPPABLE du bist!\n\nFLEXIBLE AUSHILFE (m/w/d)\n\nDEIN BEITRAG FÜR UNSEREN GEMEINSAMEN ERFOLG\n\n• Als Aushilfe im Verkauf berätst du unsere Kundin mit viel Motivation und hast Spaß umfassend\n\n• Du kennst unsere Kollektionen und Trends und lässt Dein Wissen in die Beratung der Kundinnen einfließen\n\n• Du bist mitverantwortlich für die Erreichung der gesetzten Ziele und unterstützt dein Team mit vollem Einsatz\n\nDAS ZEICHNET DICH AUS\n\n• Du bist 100% verkaufs – sowie kundenorientiert\n\n• Du konntest bereits Erfahrung in einer ähnlichen Stelle sammeln\n\n• Die trendige Fashionwelt ist Deine Leidenschaft\n\n• Die Kommunikation und Arbeit im Team gehören zu Deinen Stärken\n\n• Du bist stolz auf dein gepflegtes Erscheinungsbild\n\n• Du sprichst fließend Deutsch und jede weitere Sprache ist von Vorteil\n\n• Du bist mindestens 18 Jahre alt\n\nDEINE VORTEILE BEI UNS\n\n• Wir fördern berufliche Weiterentwicklung und bieten vielseitige Karrieremöglichkeiten\n\n• Abwechslungsreiche Tätigkeit in einer dynamischen, offenen und teamorientierten Unternehmenskultur\n\n• Attraktive Mitarbeiterrabatte (50%)\n\n• Ein Arbeitsumfeld, in dem Mode und Spass an der Arbeit im Vordergrund stehen\n\n• Internationale Arbeitserfahrung\n\n• Betriebliche Altersvorsorge\n\n• Minimum 30 Urlaubstage\n\n• Grundgehalt und Bonusmöglichkeiten\n\nBist du ebenfalls UNSTOPPABLE und möchtest Teil unserer beispiellosen Fashion Story in unserer TALLY Familie werden?\n\nDann teile dein individuelles Talent mit uns und bewerbe dich jetzt bei Team HR Recruitment",
-      "descriptionByLocale": {
-        "it": "Descrizione\nSiamo qui per farti sentire sexy, sicura di te e INARRESTABILE.\n\nTally Weijl è stata fondata nel 1984 e da quasi 40 anni intraprende un viaggio emozionante e folle per celebrare la moda, la passione, l'indipendenza, il divertimento, l'amore e la comunità. Oggi siamo presenti in 35 paesi con più di 700 negozi, una presenza online e più di 3 milioni di fan sui social network. Mostraci quanto sei #INARRESTABILE!\n\nAIUTO TEMPORANEO FLESSIBILE (m/f/d)\n\nCompiti\n- In qualità di assistente alle vendite, consigli i nostri clienti con molta motivazione e ti diverti molto\n- Conosci le nostre collezioni e tendenze e utilizzi le tue conoscenze nella consulenza ai clienti\n- Sei corresponsabile del raggiungimento degli obiettivi che ti sei prefissato e sostieni il tuo team con pieno impegno\n\nRequisiti\n- Sei concentrato al 100% sulle vendite e sul cliente\n- Hai già acquisito esperienza in una posizione simile\n- Il mondo della moda trendy è la tua passione\n- La comunicazione e il lavoro di squadra sono tra i tuoi punti di forza\n- Sei orgoglioso del tuo aspetto ben curato\n- Parli fluentemente il tedesco e qualsiasi altra lingua è un vantaggio\n- Hai almeno 18 anni\n\nOffriamo\n- Promuoviamo lo sviluppo professionale e offriamo diverse opportunità di carriera\n- Lavoro vario in una cultura aziendale dinamica, aperta e orientata al team\n- Interessanti sconti per i dipendenti (50%)\n- Un ambiente lavorativo in cui la moda e il divertimento sul lavoro sono la priorità\n- Esperienza lavorativa internazionale\n- Provviso pensionistico professionale\n- Minimo 30 giorni di ferie\n- Stipendio base e opzioni bonus\n\ncontatto\nAnche tu sei INARRESTABILE e vuoi far parte della nostra impareggiabile storia di moda nella nostra famiglia TALLY?\n\nAllora condividi il tuo talento individuale con noi e fai domanda subito per il reclutamento del Team HR",
-        "en": "Description\nWe are here to make you feel sexy, confident and UNSTOPPABLE.\n\nTally Weijl was founded in 1984 and has been on an exciting, crazy journey for almost 40 years to celebrate fashion, passion, independence, fun, love and community. Today we are present in 35 countries with more than 700 stores, an online presence and more than 3 million fans on social networks. Show us how # UNSTOPPABLE you are!\n\nFLEXIBLE TEMPORARY HELP (m/f/d)\n\nTasks\n- As a sales assistant, you advise our customers with a lot of motivation and have a lot of fun\n- You know our collections and trends and incorporate your knowledge into advising customers\n- You are jointly responsible for achieving the goals you have set and support your team with full commitment\n\nRequirements\n- You are 100% sales- and customer-oriented\n- You have already gained experience in a similar position\n- The trendy fashion world is your passion\n- Communication and teamwork are among your strengths\n- You are proud of your well-groomed appearance\n- You speak fluent German, and any other language is an advantage\n- You are at least 18 years old\n\nWe offer\n- We promote professional development and offer diverse career opportunities\n- Varied work in a dynamic, open and team-oriented corporate culture\n- Attractive employee discounts (50%)\n- A working environment in which fashion and fun at work are the priority\n- International work experience\n- Company pension scheme\n- Minimum 30 vacation days\n- Base salary and bonus opportunities\n\nContact\nAre you also UNSTOPPABLE and want to become part of our unique fashion story in our TALLY family?\n\nThen share your individual talent with us and apply to Team HR Recruitment now",
-        "de": "Wir sind hier, damit du dich sexy, selbstbewusst und UNSTOPPABLE fühlst.\n\nTally Weijl wurde im 1984 gegründet und befindet sich seit fast 40 Jahren auf einer aufregenden verrückten Reise, um Fashion, Leidenschaft Selbständigkeit, Spaß, Liebe und Gemeinschaft zu feiern. Heute sind wir in 35 Ländern mit mehr als 700 Stores, einer Online-Präsenz und mehr als 3 Millionen Fans in den sozialen Netzwerken vertreten. Zeig uns, wie # UNSTOPPABLE du bist!\n\nFLEXIBLE AUSHILFE (m/w/d)\n\nDEIN BEITRAG FÜR UNSEREN GEMEINSAMEN ERFOLG\n\n• Als Aushilfe im Verkauf berätst du unsere Kundin mit viel Motivation und hast Spaß umfassend\n\n• Du kennst unsere Kollektionen und Trends und lässt Dein Wissen in die Beratung der Kundinnen einfließen\n\n• Du bist mitverantwortlich für die Erreichung der gesetzten Ziele und unterstützt dein Team mit vollem Einsatz\n\nDAS ZEICHNET DICH AUS\n\n• Du bist 100% verkaufs – sowie kundenorientiert\n\n• Du konntest bereits Erfahrung in einer ähnlichen Stelle sammeln\n\n• Die trendige Fashionwelt ist Deine Leidenschaft\n\n• Die Kommunikation und Arbeit im Team gehören zu Deinen Stärken\n\n• Du bist stolz auf dein gepflegtes Erscheinungsbild\n\n• Du sprichst fließend Deutsch und jede weitere Sprache ist von Vorteil\n\n• Du bist mindestens 18 Jahre alt\n\nDEINE VORTEILE BEI UNS\n\n• Wir fördern berufliche Weiterentwicklung und bieten vielseitige Karrieremöglichkeiten\n\n• Abwechslungsreiche Tätigkeit in einer dynamischen, offenen und teamorientierten Unternehmenskultur\n\n• Attraktive Mitarbeiterrabatte (50%)\n\n• Ein Arbeitsumfeld, in dem Mode und Spass an der Arbeit im Vordergrund stehen\n\n• Internationale Arbeitserfahrung\n\n• Betriebliche Altersvorsorge\n\n• Minimum 30 Urlaubstage\n\n• Grundgehalt und Bonusmöglichkeiten\n\nBist du ebenfalls UNSTOPPABLE und möchtest Teil unserer beispiellosen Fashion Story in unserer TALLY Familie werden?\n\nDann teile dein individuelles Talent mit uns und bewerbe dich jetzt bei Team HR Recruitment",
-        "fr": "Description\nNous sommes là pour que vous vous sentiez sexy, confiant et IMPARABLE.\n\nTally Weijl a été fondée en 1984 et a entrepris un voyage passionnant et fou depuis près de 40 ans pour célébrer la mode, la passion, l'indépendance, le plaisir, l'amour et la communauté. Nous sommes aujourd'hui présents dans 35 pays avec plus de 700 magasins, une présence en ligne et plus de 3 millions de fans sur les réseaux sociaux. Montrez-nous à quel point vous êtes # IMPARABLE !\n\nAIDE TEMPORAIRE FLEXIBLE (h/f/d)\n\nTâches\n- En tant que vendeuse, vous conseillez nos clients avec beaucoup de motivation et avez beaucoup de plaisir\n- Vous connaissez nos collections et nos tendances et intégrez vos connaissances pour conseiller les clients\n- Vous êtes coresponsable de la réalisation des objectifs que vous vous êtes fixés et soutenez votre équipe avec un engagement total\n\nExigences\n- Vous êtes 100 % orienté vers la vente et le client\n- Vous avez déjà acquis de l'expérience dans un poste similaire\n- Le monde de la mode tendance est votre passion\n- La communication et le travail d'équipe comptent parmi vos points forts\n- Tu es fier de ton apparence soignée\n- Vous parlez couramment l'allemand et toute autre langue est un avantage\n- Vous avez au moins 18 ans\n\nNous offrons\n- Nous promouvons le développement professionnel et offrons diverses opportunités de carrière\n- Travail varié dans une culture d'entreprise dynamique, ouverte et axée sur l'équipe\n- Remises avantageuses pour les employés (50 %)\n- Un environnement de travail dans lequel la mode et le plaisir au travail sont la priorité\n- Expérience de travail internationale\n- Provision de retraite professionnelle\n- Minimum 30 jours de congé\n- Salaire de base et options de bonus\n\ncontact\nÊtes-vous également IMPARABLE et souhaitez-vous faire partie de notre histoire de mode sans précédent au sein de notre famille TALLY ?\n\nAlors partagez votre talent individuel avec nous et postulez dès maintenant à Team HR Recruitment."
-      },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zo4o/",
-      "source": "TALLY WEiJL Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:35:53.456Z",
-      "addressLocality": "Bern",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "sales",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Moda / Abbigliamento",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "validThrough": "2027-01-18T22:35:53.456Z",
-      "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zo4o/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "flexible-aushilfe-tally-weijl-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "flexible-aushilfe-tally-weijl-bern"
-        ]
-      },
-      "firstSeenAt": "2026-08-03T12:35:19.101Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3004",
-      "addressRegion": "BE",
-      "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window"
     },

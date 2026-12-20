@@ -1,6 +1,6 @@
 {
   "crawlerKey": "buehler",
-  "assembledAt": "2026-12-19T23:00:59.773Z",
+  "assembledAt": "2026-12-20T10:46:40.427Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -85,7 +85,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:59:32.890Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buehler-ae8cf27a10c0",
@@ -498,7 +499,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T22:59:32.424Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buehler-060cb06ff093",
@@ -940,7 +942,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T22:59:32.291Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buehler-d3016b0e7afa",
@@ -1608,9 +1611,9 @@
     },
     {
       "id": "buehler-ab650305c0d1",
-      "slug": "senior-team-coach-scrum-master-buehler-uzwil",
+      "slug": "coach-senior-del-team-scrum-master-buhler-group-uzwil",
       "slugByLocale": {
-        "it": "senior-team-coach-scrum-master-buehler-uzwil",
+        "it": "coach-senior-del-team-scrum-master-buhler-group-uzwil",
         "en": "senior-team-coach-scrum-master-buehler-uzwil",
         "de": "senior-teamcoach-scrum-master-buhler-group-uzwil",
         "fr": "coach-d-equipe-senior-scrum-master-buhler-group-uzwil"
@@ -1663,6 +1666,9 @@
           "senior-team-coach-scrum-master-buehler-uzwil"
         ],
         "fr": [
+          "senior-team-coach-scrum-master-buehler-uzwil"
+        ],
+        "it": [
           "senior-team-coach-scrum-master-buehler-uzwil"
         ]
       },
@@ -1769,7 +1775,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T22:59:31.615Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buehler-18096bf301f2",

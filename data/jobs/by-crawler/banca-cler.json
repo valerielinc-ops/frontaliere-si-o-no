@@ -1,6 +1,6 @@
 {
   "crawlerKey": "banca-cler",
-  "assembledAt": "2026-12-19T21:33:08.173Z",
+  "assembledAt": "2026-12-20T10:45:12.208Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -46,7 +46,7 @@
       "slugByLocale": {
         "it": "consulente-clienti-base-solothurn-60-m-f-bank-cler-solothurn",
         "en": "customer-advisor-basic-solothurn-m-f-60-bank-cler-solothurn",
-        "de": "kundenberaterin-basis-solothurn-w-m-banca-cler",
+        "de": "kundenberaterin-basis-solothurn-w-m-60-bank-cler-solothurn",
         "fr": "conseillere-a-la-clientele-de-base-solothurn-h-f-60-bank-cler-solothurn"
       },
       "crawledAt": "2026-12-19T21:32:06.940Z",
@@ -81,7 +81,8 @@
           "kundenberaterin-basis-solothurn-m-w-d-60-bank-cler-solothurn-rhcins"
         ],
         "de": [
-          "kundenberaterin-basis-solothurn-m-w-d-60-bank-cler-solothurn-rhcins"
+          "kundenberaterin-basis-solothurn-m-w-d-60-bank-cler-solothurn-rhcins",
+          "kundenberaterin-basis-solothurn-w-m-banca-cler"
         ]
       },
       "salaryMin": 63300,
@@ -599,7 +600,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.cler.ch/de/bank-cler/jobs-und-karriere/suchen-und-bewerben/offene-stellen/credit-officer-w-m-2772",
-      "experienceLevel": "mid"
+      "experienceLevel": "mid",
+      "needsRetranslation": true
     },
     {
       "title": "Kundenberaterin Privatkunden Individual Aarau (w/m) 60-100%",

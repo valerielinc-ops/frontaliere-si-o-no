@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hib-broye",
-  "assembledAt": "2026-12-19T01:08:59.563Z",
+  "assembledAt": "2026-12-20T10:56:46.792Z",
   "runId": "179763469029960578",
   "jobs": [
     {
@@ -84,7 +84,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T01:07:24.812Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-4be68a574f23",
@@ -168,7 +169,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.806Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-df08b1d82a20",
@@ -378,7 +380,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.795Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-8d0f317cd4f0",
@@ -661,7 +664,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.777Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-5aae6d722e40",
@@ -777,7 +781,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.768Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-0ba521d72938",
@@ -896,9 +901,9 @@
     },
     {
       "id": "hib-broye-c3cd197e1b9a",
-      "slug": "infermiera-presso-il-centro-di-trattamento-e-riabilitazione-dall-80-al-100-hopital-intercantonal-de-la-broye-hib",
+      "slug": "infermiere-a-presso-il-centro-di-trattamento-e-riabilitazione-80-100-hopital-intercantonal-de-la-broye-hib-estavayer-le",
       "slugByLocale": {
-        "it": "infermiera-presso-il-centro-di-trattamento-e-riabilitazione-dall-80-al-100-hopital-intercantonal-de-la-broye-hib",
+        "it": "infermiere-a-presso-il-centro-di-trattamento-e-riabilitazione-80-100-hopital-intercantonal-de-la-broye-hib-estavayer-le",
         "en": "nurse-at-the-80-to-100-rehabilitation-and-treatment-center-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
         "de": "pflegefachperson-im-zentrum-fur-behandlung-und-rehabilitation-80-bis-100-hopital-intercantonal-de-la-broye-hib-estavayer",
         "fr": "infirmier-ere-au-centre-de-traitement-et-readaptation-de-80-a-100-hib-broye-estavayer-le"
@@ -980,12 +985,14 @@
         "pflegefachfrau-pflegefachmann-am-80-bis-100-rehabilitation-und-behandlungszentrum-hopital-intercantonal-de-la-broye-hib",
         "infirmier-ere-au-centre-de-traitement-et-readaptation-de-80-a-100-hib-broye-estavayer-le",
         "infermiere-al-centro-di-trattamento-e-riabilitazione-del-80-al-100-hopital-intercantonal-de-la-broye-hib-estavayer-le",
-        "krankenpfleger-in-im-behandlungs-und-rehabilitationszentrum-von-80-bis-100-hopital-intercantonal-de-la-broye-hib"
+        "krankenpfleger-in-im-behandlungs-und-rehabilitationszentrum-von-80-bis-100-hopital-intercantonal-de-la-broye-hib",
+        "infermiera-presso-il-centro-di-trattamento-e-riabilitazione-dall-80-al-100-hopital-intercantonal-de-la-broye-hib"
       ],
       "previousSlugsByLocale": {
         "it": [
           "infirmier-ere-au-centre-de-traitement-et-readaptation-de-80-a-100-hib-broye-estavayer-le",
-          "infermiere-al-centro-di-trattamento-e-riabilitazione-del-80-al-100-hopital-intercantonal-de-la-broye-hib-estavayer-le"
+          "infermiere-al-centro-di-trattamento-e-riabilitazione-del-80-al-100-hopital-intercantonal-de-la-broye-hib-estavayer-le",
+          "infermiera-presso-il-centro-di-trattamento-e-riabilitazione-dall-80-al-100-hopital-intercantonal-de-la-broye-hib"
         ],
         "de": [
           "pflegefachfrau-pflegefachmann-am-80-bis-100-rehabilitation-und-behandlungszentrum-hopital-intercantonal-de-la-broye-hib",
@@ -1129,7 +1136,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.750Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-1be49932b903",
@@ -1255,13 +1263,14 @@
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.744Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-58e399556269",
-      "slug": "assistente-per-la-salute-e-la-cura-della-comunita-in-medicina-interna-dal-50-al-100-hopital-intercantonal-de-la-broye",
+      "slug": "assistente-in-cure-e-salute-communale-in-medicina-interna-50-100-hopital-intercantonal-de-la-broye-hib-payerne",
       "slugByLocale": {
-        "it": "assistente-per-la-salute-e-la-cura-della-comunita-in-medicina-interna-dal-50-al-100-hopital-intercantonal-de-la-broye",
+        "it": "assistente-in-cure-e-salute-communale-in-medicina-interna-50-100-hopital-intercantonal-de-la-broye-hib-payerne",
         "en": "assistant-in-community-care-and-health-in-internal-medicine-50-100-hopital-intercantonal-de-la-broye-hib-payerne",
         "de": "assistentin-in-community-care-und-gesundheit-in-innerer-medizin-50-100-hopital-intercantonal-de-la-broye-hib-payerne",
         "fr": "assistant-e-en-soins-et-sante-communautaire-en-medecine-interne-de-50-a-100-hib-broye"
@@ -1340,12 +1349,14 @@
       },
       "previousSlugs": [
         "assistant-e-en-soins-et-sante-communautaire-en-medecine-interne-de-50-a-100-hib-broye",
-        "assistente-in-cure-e-salute-comunitaria-in-medicina-interna-50-100-hopital-intercantonal-de-la-broye-hib-payerne"
+        "assistente-in-cure-e-salute-comunitaria-in-medicina-interna-50-100-hopital-intercantonal-de-la-broye-hib-payerne",
+        "assistente-per-la-salute-e-la-cura-della-comunita-in-medicina-interna-dal-50-al-100-hopital-intercantonal-de-la-broye"
       ],
       "previousSlugsByLocale": {
         "it": [
           "assistant-e-en-soins-et-sante-communautaire-en-medecine-interne-de-50-a-100-hib-broye",
-          "assistente-in-cure-e-salute-comunitaria-in-medicina-interna-50-100-hopital-intercantonal-de-la-broye-hib-payerne"
+          "assistente-in-cure-e-salute-comunitaria-in-medicina-interna-50-100-hopital-intercantonal-de-la-broye-hib-payerne",
+          "assistente-per-la-salute-e-la-cura-della-comunita-in-medicina-interna-dal-50-al-100-hopital-intercantonal-de-la-broye"
         ]
       },
       "firstSeenAt": "2026-05-19T09:58:42.546Z",
@@ -1365,7 +1376,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.736Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-18e1c2514f75",
@@ -1446,7 +1458,8 @@
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.731Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-ad6702fda95f",
@@ -1591,7 +1604,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.727Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-360d96a89a43",
@@ -1793,7 +1807,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.718Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-fa703cdb6fb4",
@@ -1903,7 +1918,8 @@
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.713Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-aca7e09505c8",
@@ -1994,7 +2010,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.711Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-3c82eed86fd0",
@@ -2073,7 +2090,8 @@
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.706Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-5cbd9a66c489",
@@ -2157,7 +2175,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.702Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-4968e546ae19",
@@ -2253,7 +2272,8 @@
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.698Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-7115ed20c773",
@@ -2512,7 +2532,8 @@
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.690Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-3d7d7f126957",
@@ -2601,7 +2622,8 @@
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.687Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-bbb484b078c9",
@@ -2758,7 +2780,8 @@
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.679Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-fa5ce0864616",
@@ -2835,7 +2858,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.677Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-df67da55753d",
@@ -3094,7 +3118,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.648Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-e858b249a7de",
@@ -3175,7 +3200,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.641Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-79d4a0c00864",
@@ -3252,7 +3278,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.634Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-d8a55be0dc87",
@@ -3342,7 +3369,8 @@
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:07:24.621Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-1195aee5f229",
@@ -3425,7 +3453,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T01:07:24.613Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-18f96048ba0c",
@@ -3757,7 +3786,8 @@
       "streetAddress": "Maison médicalisée de Moudon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T01:07:24.580Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-08906ba0715e",
@@ -3930,7 +3960,8 @@
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T01:07:24.563Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-bf6c11e9269f",
@@ -4199,7 +4230,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:07:24.535Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-7e8873cae4e7",
@@ -4300,7 +4332,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:07:24.528Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hib-broye-9ffa12ee49ed",

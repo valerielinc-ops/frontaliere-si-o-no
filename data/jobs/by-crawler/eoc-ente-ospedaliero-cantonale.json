@@ -1,6 +1,6 @@
 {
   "crawlerKey": "eoc-ente-ospedaliero-cantonale",
-  "assembledAt": "2026-12-19T21:56:07.779Z",
+  "assembledAt": "2026-12-20T10:49:38.759Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -98,7 +98,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:56:06.812Z",
       "validThroughSource": "last-observed-window",
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "needsRetranslation": true
     },
     {
       "id": "company-uilqcx",
@@ -367,7 +368,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:56:06.812Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2818/description/4"
+      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2818/description/4",
+      "needsRetranslation": true
     },
     {
       "id": "company-feeyzw",
@@ -636,7 +638,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:56:06.812Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2811/description/4"
+      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2811/description/4",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqeu",
@@ -739,7 +742,8 @@
       "validThrough": "2027-02-17T21:56:06.812Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2847/description/4",
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqew",
@@ -1008,7 +1012,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:56:06.812Z",
       "validThroughSource": "last-observed-window",
-      "experienceLevel": "senior"
+      "experienceLevel": "senior",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqfl",
@@ -1110,7 +1115,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:56:06.812Z",
       "validThroughSource": "last-observed-window",
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqgg",
@@ -1202,7 +1208,8 @@
         "assistente-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-centro-cantonale-di-medicina-dello-sport"
       ],
       "sourceLang": "it",
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqgh",
@@ -1293,7 +1300,8 @@
         "infermiere-a-50-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgh",
         "infermiere-a-50-100-eoc-ente-ospedaliero-cantonale-bellinzona"
       ],
-      "sourceLang": "it"
+      "sourceLang": "it",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqgi",
@@ -1387,7 +1395,8 @@
         "medico-assistente-100-eoc-ente-ospedaliero-cantonale-bellinzona"
       ],
       "sourceLang": "it",
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqgf",
@@ -1575,11 +1584,12 @@
         "ergoterapista-diplomata-o-60-90-eoc-ente-ospedaliero-cantonale-bellinzona"
       ],
       "sourceLang": "it",
-      "experienceLevel": "mid"
+      "experienceLevel": "mid",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqfp",
-      "slug": "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona",
+      "slug": "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfp",
       "company": "EOC – Ente Ospedaliero Cantonale",
       "title": "Preparatore/trice di medicamenti sterili (50%)",
       "location": "Bellinzona",
@@ -1660,9 +1670,16 @@
         ],
         "fr": [
           "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfp"
+        ],
+        "it": [
+          "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona"
         ]
       },
-      "sourceLang": "it"
+      "sourceLang": "it",
+      "previousSlugs": [
+        "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfp",
+        "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona"
+      ]
     },
     {
       "id": "company-fefqfq",
@@ -1762,11 +1779,12 @@
         "assistente-di-direzione-80-100-eoc-ente-ospedaliero-cantonale-bellinzona"
       ],
       "sourceLang": "it",
-      "experienceLevel": "mid"
+      "experienceLevel": "mid",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqfo",
-      "slug": "impiegato-a-amministrativo-a-80-100-eoc-ente-ospedaliero-cantonale-bellinzona",
+      "slug": "impiegato-a-amministrativo-a-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfo",
       "company": "EOC – Ente Ospedaliero Cantonale",
       "title": "Impiegato/a amministrativo/a (80-100%)",
       "location": "Bellinzona",
@@ -1839,7 +1857,16 @@
         }
       },
       "sourceLang": "it",
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "impiegato-a-amministrativo-a-80-100-eoc-ente-ospedaliero-cantonale-bellinzona"
+        ]
+      },
+      "previousSlugs": [
+        "impiegato-a-amministrativo-a-80-100-eoc-ente-ospedaliero-cantonale-bellinzona"
+      ]
     },
     {
       "id": "company-fefp1q",

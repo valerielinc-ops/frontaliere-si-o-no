@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hirslanden",
-  "assembledAt": "2026-12-19T21:09:08.229Z",
+  "assembledAt": "2026-12-20T10:57:00.964Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -169,7 +169,8 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:07:11.391Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-ee833b1e0672",
@@ -827,7 +828,8 @@
       "streetAddress": "Hirslanden Klinik Linde",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:07:04.856Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-ab1d73b188e5",
@@ -881,17 +883,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100"
+        "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100",
+        "infermiera-diplomata-infermiere-diplomato-con-funzione-di-formazione-professionale-chirurgia-mista-a-80-100-hirslanden",
+        "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2",
+        "dipl-nursing-professional-with-vocational-training-function-mixed-surgery-a-80-100-hirslanden-klinik-hirslanden-klinik",
+        "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-yrj4yt",
+        "dipl-professionnels-de-la-sante-ayant-une-fonction-de-formation-professionnelle-chirurgie-mixte-a-80-100-hirslanden"
       ],
       "previousSlugsByLocale": {
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100"
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100",
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-yrj4yt"
         ],
         "en": [
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100"
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100",
+          "dipl-nursing-professional-with-vocational-training-function-mixed-surgery-a-80-100-hirslanden-klinik-hirslanden-klinik",
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2"
         ],
         "fr": [
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100"
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100",
+          "dipl-professionnels-de-la-sante-ayant-une-fonction-de-formation-professionnelle-chirurgie-mixte-a-80-100-hirslanden",
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2"
+        ],
+        "it": [
+          "infermiera-diplomata-infermiere-diplomato-con-funzione-di-formazione-professionale-chirurgia-mista-a-80-100-hirslanden",
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2"
         ]
       },
       "firstSeenAt": "2026-06-10T12:19:00.418Z",
@@ -911,7 +927,27 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:07:04.029Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "infermiera-diplomata-infermiere-diplomato-con-funzione-di-formazione-professionale-chirurgia-mista-a-80-100-hirslanden": "ZH",
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2": "ZH"
+        },
+        "en": {
+          "dipl-nursing-professional-with-vocational-training-function-mixed-surgery-a-80-100-hirslanden-klinik-hirslanden-klinik": "ZH",
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100": "ZH",
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2": "ZH"
+        },
+        "de": {
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100": "ZH",
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-yrj4yt": "ZH"
+        },
+        "fr": {
+          "dipl-professionnels-de-la-sante-ayant-une-fonction-de-formation-professionnelle-chirurgie-mixte-a-80-100-hirslanden": "ZH",
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100": "ZH",
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2": "ZH"
+        }
+      }
     },
     {
       "id": "hirslanden-af552b4ea58a",
@@ -965,14 +1001,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf"
+        "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf",
+        "100-atsso-hirslanden-klinik-hirslanden-clinique-bois-cerf-28f9ebcd3c",
+        "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2"
       ],
       "previousSlugsByLocale": {
         "fr": [
           "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf"
         ],
         "it": [
-          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf"
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf",
+          "100-atsso-hirslanden-klinik-hirslanden-clinique-bois-cerf-28f9ebcd3c",
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2"
+        ],
+        "en": [
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2"
+        ],
+        "de": [
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2"
         ]
       },
       "firstSeenAt": "2026-11-17T09:28:33.282Z",
@@ -992,7 +1038,23 @@
       "streetAddress": "Hirslanden Clinique Bois-Cerf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:07:03.214Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "100-atsso-hirslanden-klinik-hirslanden-clinique-bois-cerf-28f9ebcd3c": "VD",
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2": "VD",
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf": "VD"
+        },
+        "en": {
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2": "VD"
+        },
+        "de": {
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2": "VD"
+        },
+        "fr": {
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf": "VD"
+        }
+      }
     },
     {
       "id": "hirslanden-aefe3252ccae",
@@ -1292,17 +1354,23 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site"
+        "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site",
+        "assistente-di-cura-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site",
+        "nursing-assistant-nursing-assistant-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site",
+        "aide-soignante-aide-soignant-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site"
+          "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site",
+          "assistente-di-cura-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site"
         ],
         "en": [
-          "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site"
+          "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site",
+          "nursing-assistant-nursing-assistant-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site"
         ],
         "fr": [
-          "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site"
+          "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site",
+          "aide-soignante-aide-soignant-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site"
         ]
       },
       "firstSeenAt": "2026-12-08T21:25:45.181Z",
@@ -1322,7 +1390,22 @@
       "streetAddress": "Hirslanden Klinik Beau-Site",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:59.736Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "assistente-di-cura-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site": "BE",
+          "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site": "BE"
+        },
+        "en": {
+          "nursing-assistant-nursing-assistant-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site": "BE",
+          "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site": "BE"
+        },
+        "fr": {
+          "aide-soignante-aide-soignant-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site": "BE",
+          "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site": "BE"
+        }
+      }
     },
     {
       "id": "hirslanden-e48576b32e4e",
@@ -2915,7 +2998,7 @@
       "slug": "capo-della-reception-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital",
       "slugByLocale": {
         "de": "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital",
-        "it": "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital",
+        "it": "capo-della-reception-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital",
         "en": "head-of-reception-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital",
         "fr": "chef-de-la-reception-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital"
       },
@@ -2961,11 +3044,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital"
+        "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital",
+        "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital"
+          "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital",
+          "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital"
         ],
         "en": [
           "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital"
@@ -3315,7 +3400,8 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:39.799Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-468b2ba92b23",
@@ -4225,92 +4311,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "hirslanden-7b19aaa83d3f",
-      "externalId": "1378789955",
-      "slug": "100-atsso-hirslanden-klinik-hirslanden-clinique-bois-cerf-28f9ebcd3c",
-      "slugByLocale": {
-        "fr": "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf",
-        "it": "100-atsso-hirslanden-klinik-hirslanden-clinique-bois-cerf-28f9ebcd3c",
-        "en": "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf",
-        "de": "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf"
-      },
-      "company": "Hirslanden Klinik",
-      "companyKey": "hirslanden",
-      "companyDomain": "hirslanden.ch",
-      "title": "ATSSO à 100%",
-      "titleByLocale": {
-        "it": "100% ATSSO",
-        "en": "100% ATSSO",
-        "de": "100% ATSSO",
-        "fr": "ATSSO à 100%"
-      },
-      "description": "​Lieu du travail: Hirslanden Clinique Bois-Cerf | Lausanne Occupation par: Dès le 1er décembre 2026, ou à convenirType d'emploi: À durée indéterminée\n\nNuméro de référence: 75624\n\nLe groupe Hirslanden est le plus important réseau médical de Suisse. Nous offrons à tous les individus, quelle que soit leur situation, une prise en charge médicale individuelle de haut niveau pour améliorer leur qualité de vie - de la naissance à la vieillesse et de la prévention à la guérison. Dans le cadre de notre stratégie d’entreprise « Together We Care », notre objectif ultime est d’améliorer la qualité de vie des personnes qui nous font confiance.\n\n## TÂCHES PRINCIPALES\n\n- Assister les infirmiers·ères de bloc opératoire et les TSO, les chirurgien·ne·s ainsi que les médecins anesthésistes\n- Installer les patients de manière adéquate et en toute sécurité\n- Vérifier le bon fonctionnement des appareils médicaux-techniques\n- Effectuer les commandes de matériel\n- Assurer le nettoyage des salles et des équipements\n\n## VOTRE PROFIL\n\n- Aide de bloc opératoire confirmé·e ou aide-infirmier·ère motivé·e à développer de nouvelles compétences\n- Formation suisse ATSSO un atout\n- Personnalité dynamique, sachant faire preuve de flexibilité\n- Forte motivation, sens aigu des responsabilités et capacité à travailler en collaboration avec une équipe pluridisciplinaire dans un service à la pointe de la technologie\n\n## NOUS VOUS OFFRONS\n\nEn plus d'un poste de travail attrayant au cœur de Lausanne, vous intégrerez une équipe dynamique qui se réjouit de vous accueillir au sein d’une structure à taille humaine.\n\nVous bénéficierez de conditions d’emploi attractives avec, notamment, des opportunités de formation continue et d’évolution tout au long de votre parcours professionnel chez nous, ainsi que des prestations sociales et autres avantages intéressants.\n\nPour un équilibre optimal entre vie professionnelle et vie privée, nous proposons à nos collaborateurs différents modèles contractuels, incluant le temps partiel et le contrat FLEXible. Il y a également la possibilité de bénéficier jusqu'à 7 semaines de vacances grâce à notre offre \"Congé-Plus\".\n\nEn outre, tou·te·s les collaborateur·rice·s travaillant en uniforme bénéficient de 4 jours de congé supplémentaires annuels au prorata du temps de présence.\n\nRetrouvez toutes les conditions d'embauche et avantages collaborateur·rice·s en cliquant Avantages collaborateurs à la Clinique Bois-Cerf | Hirslanden Clinique Bois-Cerf\n\n## VOTRE CANDIDATURE\n\nLe département des Ressources Humaines se réjouit de recevoir votre candidature complète (lettre de motivation, curriculum vitae, copies de vos diplômes et certificats).\n\nVeuillez noter que pour des raisons de protection des données, nous ne pouvons pas prendre en considération les dossiers papier (qui ne seront pas renvoyés) ou les candidatures par courrier électronique. Par conséquent, veuillez faire votre demande exclusivement en ligne via cet outil.",
-      "descriptionByLocale": {
-        "it": "Luogo di lavoro: Hirslanden Clinique Bois-Cerf Permanent\n\nNumero di riferimento: 75624\n\nIl Gruppo Hirslanden è la più grande rete medica della Svizzera. Offriamo a tutti gli individui, indipendentemente dalla loro situazione, assistenza medica individuale di alto livello per migliorare la loro qualità di vita - dalla nascita alla vecchiaia e dalla prevenzione alla cura. Come parte della nostra strategia aziendale Insieme Ci prendiamo cura, il nostro obiettivo ultimo è quello di migliorare la qualità della vita delle persone che si fidano di noi.\n\n## TASK PRINCIPALI\n\n- Assiste infermieri e OST, chirurghi e anestetisti\n- Installare in modo adeguato e sicuro i pazienti\n- Controllare il corretto funzionamento dei dispositivi medici-tecnici\n- Eseguire i comandi hardware\n- Camere di pulizia e attrezzature\n\n## Il tuo progetto\n\n- Aiuti operativi confermati o aiuti alla cura motivati per sviluppare nuove competenze\n- Formazione svizzera ATSSO un bene\n- Personalità dinamica, flessibile\n- Forte motivazione, forte senso di responsabilità e capacità di lavorare in collaborazione con un team multidisciplinare in un servizio all'avanguardia\n\n## Noi ti\n\nOltre ad una interessante postazione di lavoro nel cuore di Losanna, si integra un team dinamico che non vede l'ora di accogliervi in una struttura di dimensioni umane.\n\nPotrai beneficiare di condizioni di lavoro interessanti con, tra l'altro, opportunità di formazione continua e sviluppo durante tutta la tua carriera con noi, così come i benefici sociali e altri benefici interessanti.\n\nPer un equilibrio ottimale tra lavoro e vita privata, offriamo ai nostri dipendenti vari modelli contrattuali, tra cui contratti part-time e FLEXible. C'è anche la possibilità di godere fino a 7 settimane di vacanza grazie alla nostra offerta \"Congé-Plus\".\n\nInoltre, i dipendenti che lavorano in uniforme sono concessi 4 giorni di ferie annue supplementari in proporzione al tempo di partecipazione.\n\nVedi tutte le condizioni di lavoro e i benefici dei dipendenti facendo clic su Vantaggi presso il Clinique Bois-Cerf\n\n## LA TUA CANDIDA\n\nIl Dipartimento delle Risorse Umane è lieto di ricevere la vostra applicazione completa (lettera di motivazione, curriculum vitae, copie dei vostri diplomi e certificati).\n\nSi prega di notare che per motivi di protezione dei dati, non possiamo prendere in considerazione i file di carta (che non verranno restituiti) o le applicazioni via e-mail. Pertanto, si prega di fare la vostra richiesta esclusivamente online tramite questo strumento.",
-        "en": "Place of work: Hirslanden Clinique Bois-Cerf Permanent\n\nReference Number: 75624\n\nThe Hirslanden Group is Switzerland's largest medical network. We offer all individuals, regardless of their situation, high-level individual medical care to improve their quality of life - from birth to old age and from prevention to cure. As part of our corporate strategy Together We Care, our ultimate goal is to improve the quality of life of people who trust us.\n\n## MAIN TASKS\n\n- Assists surgical nurses and OSTs, surgeons and anaesthetists\n- Adequately and safely install patients\n- Check the proper functioning of medical-technical devices\n- Perform hardware commands\n- Cleaning rooms and equipment\n\n## YOUR PROFILE\n\n- Confirmed operating aid or motivated nursing aid to develop new skills\n- Swiss training ATSSO an asset\n- Dynamic personality, flexible\n- Strong motivation, strong sense of responsibility and ability to work collaboratively with a multidisciplinary team in a state-of-the-art service\n\n## WE OFFER YOU\n\nIn addition to an attractive workstation in the heart of Lausanne, you will integrate a dynamic team that looks forward to welcoming you into a human-sized structure.\n\nYou will benefit from attractive conditions of employment with, among other things, opportunities for continuing training and development throughout your career with us, as well as social benefits and other interesting benefits.\n\nFor an optimal balance between work and private life, we offer our employees various contractual models, including part-time and FLEXible contracts. There is also the possibility to enjoy up to 7 weeks of holiday thanks to our offer \"Congé-Plus\".\n\nIn addition, employees working in uniform shall be granted 4 days of additional annual leave in proportion to the attendance time.\n\nSee all the conditions of employment and employee benefits by clicking Benefits at the Clinique Bois-Cerf\n\n## YOUR CANDIDATURE\n\nThe Human Resources Department is pleased to receive your complete application (motivation letter, curriculum vitae, copies of your diplomas and certificates).\n\nPlease note that for data protection reasons, we cannot take into account paper files (which will not be returned) or applications by e-mail. Therefore, please make your request exclusively online via this tool.",
-        "de": "Arbeitsort: Hirslanden Clinique Bois-Cerf Permanent\n\nBezugsnummer: 75624\n\nDie Hirslanden Gruppe ist das grösste medizinische Netzwerk der Schweiz. Wir bieten allen Menschen, unabhängig von ihrer Situation, individuelle medizinische Versorgung auf hohem Niveau, um ihre Lebensqualität zu verbessern - von der Geburt bis zum Alter und von der Prävention bis zur Heilung. Im Rahmen unserer Unternehmensstrategie Together We Care ist es unser oberstes Ziel, die Lebensqualität von Menschen zu verbessern, die uns vertrauen.\n\n## WICHTIGSTE AUFGABEN\n\n- Assistiert chirurgische Krankenschwestern und OSTs, Chirurgen und Anästhesisten\n- Angemessene und sichere Installation von Patienten\n- Überprüfung des ordnungsgemäßen Funktionierens medizintechnischer Geräte\n- Führen Sie Hardware-Befehle aus\n- Reinigungsräume und -geräte\n\n## IHR PROFIL\n\n- Bestätigte Betriebsbeihilfen oder motivierte Pflegebeihilfen zur Entwicklung neuer Fertigkeiten\n- Schweizer Ausbildung ATSSO ein Asset\n- Dynamische Persönlichkeit, flexibel\n- Starke Motivation, starkes Verantwortungsbewusstsein und die Fähigkeit, mit einem multidisziplinären Team in einem hochmodernen Service zusammenzuarbeiten\n\n## Wir bieten euch an\n\nNeben einem attraktiven Arbeitsplatz im Herzen von Lausanne integrieren Sie ein dynamisches Team, das sich darauf freut, Sie in einer menschengroßen Struktur willkommen zu heißen.\n\nSie profitieren von attraktiven Beschäftigungsbedingungen mit unter anderem Weiterbildungs- und Entwicklungsmöglichkeiten während Ihrer gesamten Karriere bei uns sowie Sozialleistungen und anderen interessanten Leistungen.\n\nFür eine optimale Vereinbarkeit von Beruf und Privatleben bieten wir unseren Mitarbeitern verschiedene Vertragsmodelle an, darunter Teilzeit- und Flexible Verträge. Es besteht auch die Möglichkeit, bis zu 7 Wochen Urlaub dank unseres Angebots \"Congé-Plus\" zu genießen.\n\nDarüber hinaus wird den in Uniform arbeitenden Arbeitnehmern im Verhältnis zur Anwesenheitszeit ein zusätzlicher Jahresurlaub von vier Tagen gewährt.\n\nSehen Sie sich alle Beschäftigungsbedingungen und Arbeitnehmerleistungen an, indem Sie auf Leistungen in der Clinique Bois-Cerf klicken\n\n## IHR KANDIDAT\n\nDie Personalabteilung freut sich über Ihre vollständige Bewerbung (Motivationsschreiben, Lebenslauf, Kopien Ihrer Diplome und Zertifikate).\n\nBitte beachten Sie, dass wir aus datenschutzrechtlichen Gründen keine Papierakten (die nicht zurückgegeben werden) oder Anträge per E-Mail berücksichtigen können. Bitte stellen Sie Ihre Anfrage daher ausschließlich online über dieses Tool.",
-        "fr": "​Lieu du travail: Hirslanden Clinique Bois-Cerf | Lausanne Occupation par: Dès le 1er décembre 2026, ou à convenirType d'emploi: À durée indéterminée\n\nNuméro de référence: 75624\n\nLe groupe Hirslanden est le plus important réseau médical de Suisse. Nous offrons à tous les individus, quelle que soit leur situation, une prise en charge médicale individuelle de haut niveau pour améliorer leur qualité de vie - de la naissance à la vieillesse et de la prévention à la guérison. Dans le cadre de notre stratégie d’entreprise « Together We Care », notre objectif ultime est d’améliorer la qualité de vie des personnes qui nous font confiance.\n\n## TÂCHES PRINCIPALES\n\n- Assister les infirmiers·ères de bloc opératoire et les TSO, les chirurgien·ne·s ainsi que les médecins anesthésistes\n- Installer les patients de manière adéquate et en toute sécurité\n- Vérifier le bon fonctionnement des appareils médicaux-techniques\n- Effectuer les commandes de matériel\n- Assurer le nettoyage des salles et des équipements\n\n## VOTRE PROFIL\n\n- Aide de bloc opératoire confirmé·e ou aide-infirmier·ère motivé·e à développer de nouvelles compétences\n- Formation suisse ATSSO un atout\n- Personnalité dynamique, sachant faire preuve de flexibilité\n- Forte motivation, sens aigu des responsabilités et capacité à travailler en collaboration avec une équipe pluridisciplinaire dans un service à la pointe de la technologie\n\n## NOUS VOUS OFFRONS\n\nEn plus d'un poste de travail attrayant au cœur de Lausanne, vous intégrerez une équipe dynamique qui se réjouit de vous accueillir au sein d’une structure à taille humaine.\n\nVous bénéficierez de conditions d’emploi attractives avec, notamment, des opportunités de formation continue et d’évolution tout au long de votre parcours professionnel chez nous, ainsi que des prestations sociales et autres avantages intéressants.\n\nPour un équilibre optimal entre vie professionnelle et vie privée, nous proposons à nos collaborateurs différents modèles contractuels, incluant le temps partiel et le contrat FLEXible. Il y a également la possibilité de bénéficier jusqu'à 7 semaines de vacances grâce à notre offre \"Congé-Plus\".\n\nEn outre, tou·te·s les collaborateur·rice·s travaillant en uniforme bénéficient de 4 jours de congé supplémentaires annuels au prorata du temps de présence.\n\nRetrouvez toutes les conditions d'embauche et avantages collaborateur·rice·s en cliquant Avantages collaborateurs à la Clinique Bois-Cerf | Hirslanden Clinique Bois-Cerf\n\n## VOTRE CANDIDATURE\n\nLe département des Ressources Humaines se réjouit de recevoir votre candidature complète (lettre de motivation, curriculum vitae, copies de vos diplômes et certificats).\n\nVeuillez noter que pour des raisons de protection des données, nous ne pouvons pas prendre en considération les dossiers papier (qui ne seront pas renvoyés) ou les candidatures par courrier électronique. Par conséquent, veuillez faire votre demande exclusivement en ligne via cet outil."
-      },
-      "location": "Hirslanden Clinique Bois-Cerf",
-      "canton": "VD",
-      "addressLocality": "Hirslanden Clinique Bois-Cerf",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1006",
-      "category": "Sanità / Ospedali",
-      "sector": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-27T00:00:00Z",
-      "postedDate": "2026-11-27T00:00:00Z",
-      "postingDateSource": "reported",
-      "url": "https://jobs.hirslanden.ch/Hirslanden/job/Hirslanden-Clinique-Bois-Cerf-ATSSO-%C3%A0-100-Laus-1006/1378789955/",
-      "applyUrl": "https://jobs.hirslanden.ch/talentcommunity/apply/1378789955/?locale=fr_FR",
-      "source": "Hirslanden Klinik Dedicated Parser (SuccessFactors j2w)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:06:30.440Z",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2",
-        "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2",
-          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf"
-        ],
-        "en": [
-          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2"
-        ],
-        "de": [
-          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2"
-        ]
-      },
-      "firstSeenAt": "2026-11-17T09:28:33.282Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Hirslanden Clinique Bois-Cerf",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:06:30.440Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "hirslanden-a2a150d0d9b2",
       "externalId": "1378787155",
       "slug": "radiologia-medica-a-80-100-hirslanden-klinik-hirslanden-klinik-hirslanden",
@@ -4392,7 +4392,8 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:29.321Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-ece98d1657c5",
@@ -4478,7 +4479,8 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:28.375Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-c19060ad63c3",
@@ -5471,7 +5473,8 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:17.502Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-fcf0ffa9d8e5",
@@ -5563,7 +5566,7 @@
       "slug": "infermiere-a-diplomato-a-per-la-sala-risveglio-a-60-opera-bern-giorni-lavorativi-lun-ven-hirslanden-klinik-hirslanden-opera-bern-ag",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden",
-        "it": "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden-klinik-hirslanden-opera-bern-ag",
+        "it": "infermiere-a-diplomato-a-per-la-sala-risveglio-a-60-opera-bern-giorni-lavorativi-lun-ven-hirslanden-klinik-hirslanden-opera-bern-ag",
         "en": "qualified-nurse-recovery-room-a-60-opera-bern-working-days-mon-fri-hirslanden-klinik-hirslanden-opera-bern-ag",
         "fr": "infirmier-ere-diplome-e-en-salle-de-reveil-a-60-opera-bern-jours-de-travail-du-lundi-au-vendredi-hirslanden-klinik"
       },
@@ -5609,11 +5612,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden"
+        "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden",
+        "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden-klinik-hirslanden-opera-bern-ag"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden"
+          "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden",
+          "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden-klinik-hirslanden-opera-bern-ag"
         ],
         "en": [
           "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden"
@@ -5891,7 +5896,8 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:13.949Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-2fad5b06c9aa",
@@ -6312,7 +6318,8 @@
       "streetAddress": "Hirslanden Klinik Permanence",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:10.562Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-6303c752c52f",
@@ -6564,7 +6571,8 @@
       "streetAddress": "Hirslanden AndreasKlinik Cham",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:07.840Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-22c20251a667",
@@ -6978,7 +6986,8 @@
       "streetAddress": "Quality of Life Stiftung",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:04.267Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-295080c367d1",
@@ -7062,7 +7071,8 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:02.800Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-fafffdfb71d0",
@@ -7728,7 +7738,8 @@
       "streetAddress": "Hirslanden Klinik Linde",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:55.892Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-0872c467318a",
@@ -7980,7 +7991,8 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:53.596Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-ade2ed035a9c",
@@ -8562,7 +8574,8 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:45.980Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-4682ddad7732",
@@ -8814,7 +8827,8 @@
       "streetAddress": "Hirslanden Klinik Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:43.146Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-4a40a95dd1e3",
@@ -8982,7 +8996,8 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:41.492Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-262d1f608d3a",
@@ -9984,7 +9999,8 @@
       "streetAddress": "Hirslanden Klinik Stephanshorn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:30.768Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-0652a81a85e8",
@@ -10152,7 +10168,8 @@
       "streetAddress": "Hirslanden Klinik Stephanshorn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:28.545Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-7a86fe600a65",
@@ -10320,7 +10337,8 @@
       "streetAddress": "Hirslanden Klinik Stephanshorn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:26.514Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-afcb03f751c5",
@@ -11160,7 +11178,8 @@
       "streetAddress": "Hirslanden Corporate Office",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:16.162Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-f386021a46cf",
@@ -11892,7 +11911,8 @@
       "streetAddress": "Hirslanden Klinik Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:09.604Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-2555ebbf678a",
@@ -11976,7 +11996,8 @@
       "streetAddress": "Hirslanden Klinik Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:08.964Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-2a0702d43123",
@@ -12564,99 +12585,8 @@
       "streetAddress": "Hirslanden Klinik Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:04.111Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hirslanden-3f5cb8b22b64",
-      "externalId": "1378762555",
-      "slug": "infermiera-diplomata-infermiere-diplomato-con-funzione-di-formazione-professionale-chirurgia-mista-a-80-100-hirslanden",
-      "slugByLocale": {
-        "de": "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100",
-        "it": "infermiera-diplomata-infermiere-diplomato-con-funzione-di-formazione-professionale-chirurgia-mista-a-80-100-hirslanden",
-        "en": "dipl-nursing-professional-with-vocational-training-function-mixed-surgery-a-80-100-hirslanden-klinik-hirslanden-klinik",
-        "fr": "dipl-professionnels-de-la-sante-ayant-une-fonction-de-formation-professionnelle-chirurgie-mixte-a-80-100-hirslanden"
-      },
-      "company": "Hirslanden Klinik",
-      "companyKey": "hirslanden",
-      "companyDomain": "hirslanden.ch",
-      "title": "Dipl. Pflegefachfrau / Pflegefachmann mit Berufsbildungsfunktion, gemischte Chirurgie (a) 80-100%",
-      "titleByLocale": {
-        "it": "Infermiera diplomata / Infermiere diplomato con funzione di formazione professionale, chirurgia mista (a) 80-100%",
-        "en": "Dipl. Nursing professional with vocational training function, mixed surgery (a) 80-100 %",
-        "de": "Dipl. Pflegefachfrau / Pflegefachmann mit Berufsbildungsfunktion, gemischte Chirurgie (a) 80-100%",
-        "fr": "Dipl. Professionnels de la santé ayant une fonction de formation professionnelle, chirurgie mixte (a) 80-100 %"
-      },
-      "description": "Arbeitsort: Hirslanden Klinik Hirslanden | Zürich\n\nBesetzung per: Sofort oder nach Vereinbarung\n\nAnstellungsart: Unbefristet\n\nReferenznummer: 62785\n\nDu möchtest deine pflegerische Expertise einbringen und gleichzeitig Lernende auf ihrem Weg begleiten? Dann bist du bei uns genau richtig – in einem modernen Umfeld mit spannenden chirurgischen Herausforderungen.\n\n## DEIN WIRKUNGSBEREICH\n\n- Bedarfs- und kundenorientierte Pflege und Betreuung der Patientinnen und Patienten gemäss Pflegeprozess in Zusammenarbeit mit unseren Partnerärzten sowie einem interprofessionellen Team.\n\n## DEINE AUFGABEN\n\n- Kompetente und individuelle Pflege sowie Betreuung unserer Patienten unter Berücksichtigung unseres Pflegeleitbildes\n- Selbstständige Umsetzung der vom Arzt verordneten diagnostischen wie auch therapeutischen Massnahmen in Zusammenarbeit mit unseren Fachangestellten Gesundheit\n- Notfallsituationen erkennen und beherrschen sowie einleiten von adäquaten Massnahmen bis zum Eintreffen des Arztes\n- Übernahme der Verantwortung für die korrekte Patientendokumentation wie auch Informationsweitergabe im zugeteilten Aufgabenbereich\n\nIm Rahmen deiner Zusatzfunktion als Berufsbildner*in erwarten dich unter anderem folgende Aufgaben:\n\n- Du begleitest und unterstützt unsere HF-Studierenden Pflege sowie die Lernenden Fachperson Gesundheit während ihrer praktischen Ausbildung – sowohl fachlich als auch pädagogisch.\n- Du stellst sicher, dass der Bildungsauftrag auf der Abteilung gemäss Ausbildungskonzept professionell umgesetzt wird.\n\n## ERFORDERLICHE AUSBILDUNG\n\n- Abgeschlossene Ausbildung zur/zum Dipl. Pflegefachfrau/-mann oder entsprechende SRK-Anerkennung bei ausländischen Diplomen\n- Berufspädagogische Weiterbildung: Berufsbildner*in SVEB 1 oder die Bereitschaft, diese zu absolvieren\n\n## BISHERIGE ERFAHRUNG\n\n- Mindestens zwei Jahre Berufserfahrung im Akutbereich\n\n## WEITERE FÄHIGKEITEN UND KENNTNISSE\n\n- Grosse Flexibilität, Belastbarkeit und hohes Organisationstalent\n- Gute Deutschkenntnisse in Wort und Schrift (Zertifikat B2)\n- Gute IT-Anwenderkenntnisse\n- Hohe Sozialkompetenz sowie ein ausgeprägtes Einfühlungsvermögen\n- Teamfähigkeit und Fähigkeit, Mitarbeitende anzuleiten\n\nNebst einem attraktiven Arbeitsplatz auf der rechten Seite des Zürichsees erwartet dich ein inter- und multiprofessionell arbeitendes eingespieltes Team. Du arbeitest mit einem zeitgemässen Medizinischen Klinik-Informationssystem und kannst umfangreiche Weiterbildungs- sowie Entwicklungsmöglichkeiten von uns erwarten. Für die optimale Work-Life-Balance bieten wir flexible Arbeitsbedingungen, die es Müttern und Vätern gleichermaßen erlauben, Berufstätigkeit und Familienaufgaben miteinander zu verbinden. Wir entlohnen regional marktgerecht und bieten attraktive Sozial- sowie Lohnnebenleistungen. Mitarbeitende, die sich für ihre Arbeit vollständig umziehen müssen, erhalten bei einem 100% Arbeitspensum vier zusätzliche, bezahlte freie Tage. Bei einem reduzierten Arbeitspensum vermindern sich die freien Tage entsprechend. Im Stundenlohn angestellte Mitarbeitende profitieren von einer gleichwertigen finanziellen Abgeltung. Diese und zahlreiche mehr sind Gründe, weshalb die Klinik Hirslanden zu den attraktivsten Arbeitgebern im Schweizer Gesundheitswesen gehört.\n\nKlinik Hirslanden als Arbeitgeberin | Unsere Benefits\n\nFür zusätzliche Informationen stehten dir Emma Brumann, Stationsleiterin N2, unter T +41 387 33 18 oder Janine Moschetto, Teamleiterin HR Rekrutierungspartner Platz Zürich unter janine.moschetto@hirslanden.ch gerne zur Verfügung. Wir freuen uns auf deine Kontaktaufnahme.\n\nBitte beachte, dass wir weder Papierdossiers (werden nicht retourniert) noch Bewerbungen per E-Mail berücksichtigen können. Bitte bewirb dich daher ausschliesslich online über dieses Tool.\n\nGemischte Teams arbeiten besser. Wir sind stolz auf die Erfahrungen von über 10’000 Mitarbeitenden aus mehr als 80 Nationen. Ihr Wissen und ihre Erfahrungen sind unsere Stärke. Tagtäglich fördern wir Diversität, Chancengleichheit und gleiche Bezahlung für gleiche Arbeit. So wurden wir auch von der Financial Times im Jahr 2021 als einer der «Leader in Diversity» der Gesundheitsbranche in Europa ausgezeichnet.\n\n#ebkampagne #pflege",
-      "descriptionByLocale": {
-        "it": "Posizione: Hirslanden Klinik Hirslanden | Zurich\n\nOccupazione: Immediatamente o con accordo\n\nTipo di lavoro: Permanente\n\nNumero di riferimento: 62785\n\nVuoi contribuire alla tua esperienza di allattamento e allo stesso tempo accompagnare gli studenti sulla loro strada? Allora avete esattamente ragione con noi – in un ambiente moderno con emozionanti sfide chirurgiche.\n\n## Il tuo colore\n\n- La cura e la cura dei pazienti in base al processo di cura in collaborazione con i nostri medici partner e con un team interprofessionale.\n\n## Le tue domande\n\n- Assistenza individuale e competente, nonché la cura dei nostri pazienti tenendo conto della nostra dichiarazione di missione di cura\n- Applicazione indipendente delle misure diagnostiche e terapeutiche prescritte dal medico in collaborazione con il nostro personale sanitario specializzato\n- Riconoscere e controllare le situazioni di emergenza e avviare misure adeguate fino all'arrivo del medico\n- Assumendo la responsabilità per la corretta documentazione del paziente e la condivisione delle informazioni nell'area di attività assegnata\n\nCome parte della vostra funzione aggiuntiva come formatore professionale, potete aspettarvi i seguenti compiti:\n\n- Potrai accompagnare e sostenere la nostra infermiera RF e la salute degli studenti durante la loro formazione pratica – sia tecnicamente che educativa.\n- Assicurarsi che il compito educativo è professionalmente implementato nel dipartimento secondo il concetto di formazione.\n\n## FORMAZIONE\n\n- Formazione completa per/per dipl. Riconoscimento SRC professionale o equivalente per diplomi stranieri\n- Formazione professionale: formatori professionali* in SVEB 1 o la volontà di completarli\n\n## Esperienza precedente\n\n- Almeno due anni di esperienza professionale nella cura acuta\n\n## ULTERIORI SCILLE E CONOSCENZA\n\n- Grande flessibilità, resistenza e alto talento organizzativo\n- Buona conoscenza del tedesco in parola e scrittura (certificato B2)\n- Buona conoscenza degli utenti IT\n- Alta capacità sociale e forte empatia\n- Lavoro di squadra e capacità di guidare i dipendenti\n\nOltre ad un attraente posto di lavoro sul lato destro del Lago di Zurigo, un team inter e multi-professional vi aspetta. Si lavora con un moderno sistema di informazione clinica e può aspettarsi ampie opportunità di formazione e sviluppo da noi. Per l'equilibrio ottimale della vita lavorativa, offriamo condizioni di lavoro flessibili che permettono a madri e padri di combinare le responsabilità del lavoro e della famiglia. Paghiamo a livello regionale in linea con il mercato e offriamo interessanti vantaggi sociali e non salariali. I dipendenti che devono muoversi completamente per il loro lavoro ricevono quattro giorni di riposo aggiuntivi pagati con un carico di lavoro al 100%. Con un carico di lavoro ridotto, i giorni liberi ridurre di conseguenza. I lavoratori dipendenti occupati su base oraria beneficiano di una compensazione finanziaria equivalente. Questi e molti altri sono i motivi per cui Klinik Hirslanden è uno dei datori di lavoro più attraenti nel settore sanitario svizzero.\n\nKlinik Hirslanden come datore di lavoro\n\nPer ulteriori informazioni, si prega di contattare Emma Brumann, Station Manager N2, al T +41 387 33 18 o Janine Moschetto, Team Leader HR Recruitment Partner Platz Zürich a janine.moschetto@hirslanden.ch. Attendiamo con ansia il vostro contatto.\n\nSi prega di notare che non possiamo prendere in considerazione dossier di carta (non restituiti) o applicazioni via e-mail. Pertanto, si prega di applicare esclusivamente online tramite questo strumento.\n\nLe squadre miste funzionano meglio. Siamo orgogliosi dell'esperienza di oltre 10.000 dipendenti provenienti da più di 80 nazioni. La loro conoscenza ed esperienza sono la nostra forza. Ogni giorno promuoviamo la diversità, le pari opportunità e la parità di retribuzione per la parità di lavoro. Nel 2021, il Financial Times ci ha riconosciuto come uno dei “Leaders in Diversity” nel settore sanitario in Europa.\n\n#ebcampaign #care #",
-        "en": "Location: Hirslanden Klinik Hirslanden | Zurich\n\nOccupation by: Immediately or by agreement\n\nType of employment: Permanent\n\nReference number: 62785\n\nYou want to contribute your nursing expertise and at the same time accompany learners on their way? Then you are exactly right with us – in a modern environment with exciting surgical challenges.\n\n## YOUR SCOPE\n\n- Need- and customer-oriented care and care of patients according to the care process in cooperation with our partner doctors and an interprofessional team.\n\n## YOUR TASKS\n\n- Competent and individual care as well as care of our patients taking into account our care mission statement\n- Independent implementation of the diagnostic as well as therapeutic measures prescribed by the doctor in cooperation with our specialist health staff\n- Recognize and control emergency situations and initiate adequate measures until the arrival of the doctor\n- Assuming responsibility for the correct patient documentation as well as information sharing in the assigned task area\n\nAs part of your additional function as a vocational trainer, you can expect the following tasks:\n\n- You will accompany and support our RF student nursing and the learner health during their practical training – both technically and educationally.\n- You ensure that the educational assignment is professionally implemented in the department according to the training concept.\n\n## TRAINING REQUIRED\n\n- Completed training for/for dipl. Nursing professional or equivalent SRC recognition for foreign diplomas\n- Vocational training: Vocational trainers* in SVEB 1 or the willingness to complete them\n\n## Previous experience\n\n- At least two years of professional experience in acute care\n\n## FURTHER SKILLS AND KNOWLEDGE\n\n- Great flexibility, resilience and high organizational talent\n- Good knowledge of German in word and writing (certificate B2)\n- Good IT user knowledge\n- High social skills and strong empathy\n- Teamwork and ability to guide employees\n\nIn addition to an attractive workplace on the right side of Lake Zurich, an inter- and multi-professional team awaits you. You work with a modern medical clinic information system and can expect extensive training and development opportunities from us. For the optimal work-life balance, we offer flexible working conditions that allow mothers and fathers alike to combine work and family responsibilities. We pay regionally in line with the market and offer attractive social and non-wage benefits. Employees who have to move completely for their work receive four additional paid days off with a 100% workload. With a reduced workload, the days off reduce accordingly. Employees employed on an hourly basis benefit from equivalent financial compensation. These and many more are reasons why Klinik Hirslanden is one of the most attractive employers in the Swiss healthcare sector.\n\nKlinik Hirslanden as an employer | Our benefits\n\nFor additional information, please contact Emma Brumann, Station Manager N2, at T +41 387 33 18 or Janine Moschetto, Team Leader HR Recruitment Partner Platz Zürich at janine.moschetto@hirslanden.ch. We look forward to your contact.\n\nPlease note that we cannot consider paper dossiers (not returned) or applications by e-mail. Therefore, please apply exclusively online via this tool.\n\nMixed teams work better. We are proud of the experience of more than 10,000 employees from more than 80 nations. Their knowledge and experience are our strength. Every day we promote diversity, equal opportunities and equal pay for equal work. In 2021, the Financial Times recognized us as one of the “Leaders in Diversity” in the healthcare industry in Europe.\n\n#ebcampaign #care",
-        "de": "Arbeitsort: Hirslanden Klinik Hirslanden | Zürich\n\nBesetzung per: Sofort oder nach Vereinbarung\n\nAnstellungsart: Unbefristet\n\nReferenznummer: 62785\n\nDu möchtest deine pflegerische Expertise einbringen und gleichzeitig Lernende auf ihrem Weg begleiten? Dann bist du bei uns genau richtig – in einem modernen Umfeld mit spannenden chirurgischen Herausforderungen.\n\n## DEIN WIRKUNGSBEREICH\n\n- Bedarfs- und kundenorientierte Pflege und Betreuung der Patientinnen und Patienten gemäss Pflegeprozess in Zusammenarbeit mit unseren Partnerärzten sowie einem interprofessionellen Team.\n\n## DEINE AUFGABEN\n\n- Kompetente und individuelle Pflege sowie Betreuung unserer Patienten unter Berücksichtigung unseres Pflegeleitbildes\n- Selbstständige Umsetzung der vom Arzt verordneten diagnostischen wie auch therapeutischen Massnahmen in Zusammenarbeit mit unseren Fachangestellten Gesundheit\n- Notfallsituationen erkennen und beherrschen sowie einleiten von adäquaten Massnahmen bis zum Eintreffen des Arztes\n- Übernahme der Verantwortung für die korrekte Patientendokumentation wie auch Informationsweitergabe im zugeteilten Aufgabenbereich\n\nIm Rahmen deiner Zusatzfunktion als Berufsbildner*in erwarten dich unter anderem folgende Aufgaben:\n\n- Du begleitest und unterstützt unsere HF-Studierenden Pflege sowie die Lernenden Fachperson Gesundheit während ihrer praktischen Ausbildung – sowohl fachlich als auch pädagogisch.\n- Du stellst sicher, dass der Bildungsauftrag auf der Abteilung gemäss Ausbildungskonzept professionell umgesetzt wird.\n\n## ERFORDERLICHE AUSBILDUNG\n\n- Abgeschlossene Ausbildung zur/zum Dipl. Pflegefachfrau/-mann oder entsprechende SRK-Anerkennung bei ausländischen Diplomen\n- Berufspädagogische Weiterbildung: Berufsbildner*in SVEB 1 oder die Bereitschaft, diese zu absolvieren\n\n## BISHERIGE ERFAHRUNG\n\n- Mindestens zwei Jahre Berufserfahrung im Akutbereich\n\n## WEITERE FÄHIGKEITEN UND KENNTNISSE\n\n- Grosse Flexibilität, Belastbarkeit und hohes Organisationstalent\n- Gute Deutschkenntnisse in Wort und Schrift (Zertifikat B2)\n- Gute IT-Anwenderkenntnisse\n- Hohe Sozialkompetenz sowie ein ausgeprägtes Einfühlungsvermögen\n- Teamfähigkeit und Fähigkeit, Mitarbeitende anzuleiten\n\nNebst einem attraktiven Arbeitsplatz auf der rechten Seite des Zürichsees erwartet dich ein inter- und multiprofessionell arbeitendes eingespieltes Team. Du arbeitest mit einem zeitgemässen Medizinischen Klinik-Informationssystem und kannst umfangreiche Weiterbildungs- sowie Entwicklungsmöglichkeiten von uns erwarten. Für die optimale Work-Life-Balance bieten wir flexible Arbeitsbedingungen, die es Müttern und Vätern gleichermaßen erlauben, Berufstätigkeit und Familienaufgaben miteinander zu verbinden. Wir entlohnen regional marktgerecht und bieten attraktive Sozial- sowie Lohnnebenleistungen. Mitarbeitende, die sich für ihre Arbeit vollständig umziehen müssen, erhalten bei einem 100% Arbeitspensum vier zusätzliche, bezahlte freie Tage. Bei einem reduzierten Arbeitspensum vermindern sich die freien Tage entsprechend. Im Stundenlohn angestellte Mitarbeitende profitieren von einer gleichwertigen finanziellen Abgeltung. Diese und zahlreiche mehr sind Gründe, weshalb die Klinik Hirslanden zu den attraktivsten Arbeitgebern im Schweizer Gesundheitswesen gehört.\n\nKlinik Hirslanden als Arbeitgeberin | Unsere Benefits\n\nFür zusätzliche Informationen stehten dir Emma Brumann, Stationsleiterin N2, unter T +41 387 33 18 oder Janine Moschetto, Teamleiterin HR Rekrutierungspartner Platz Zürich unter janine.moschetto@hirslanden.ch gerne zur Verfügung. Wir freuen uns auf deine Kontaktaufnahme.\n\nBitte beachte, dass wir weder Papierdossiers (werden nicht retourniert) noch Bewerbungen per E-Mail berücksichtigen können. Bitte bewirb dich daher ausschliesslich online über dieses Tool.\n\nGemischte Teams arbeiten besser. Wir sind stolz auf die Erfahrungen von über 10’000 Mitarbeitenden aus mehr als 80 Nationen. Ihr Wissen und ihre Erfahrungen sind unsere Stärke. Tagtäglich fördern wir Diversität, Chancengleichheit und gleiche Bezahlung für gleiche Arbeit. So wurden wir auch von der Financial Times im Jahr 2021 als einer der «Leader in Diversity» der Gesundheitsbranche in Europa ausgezeichnet.\n\n#ebkampagne #pflege",
-        "fr": "Lieu: Hirslanden Klinik Hirslanden\n\nProfession: Immédiatement ou par accord\n\nType d'emploi: Permanent\n\nNuméro de référence: 62785\n\nVous voulez apporter votre expertise en soins infirmiers et accompagner les apprenants sur leur chemin? Alors vous avez exactement raison avec nous – dans un environnement moderne avec des défis chirurgicaux passionnants.\n\n## VOTRE PORTÉE\n\n- Soins et soins axés sur le besoin et le client des patients selon le processus de soins en collaboration avec nos médecins partenaires et une équipe interprofessionnelle.\n\n## Vos tâches\n\n- Des soins compétents et individuels ainsi que des soins à nos patients en tenant compte de notre mission de soins\n- Mise en œuvre indépendante des mesures diagnostiques et thérapeutiques prescrites par le médecin en collaboration avec notre personnel de santé spécialisé\n- Reconnaître et contrôler les situations d'urgence et prendre les mesures appropriées jusqu'à l'arrivée du médecin\n- En assumant la responsabilité de la documentation correcte du patient ainsi que le partage de l'information dans la zone de travail assignée\n\nDans le cadre de votre fonction supplémentaire de formateur professionnel, vous pouvez vous attendre aux tâches suivantes:\n\n- Vous accompagnerez et accompagnerez notre infirmière étudiante en RF et la santé de l'apprenant pendant leur formation pratique, tant sur le plan technique que sur le plan éducatif.\n- Vous veillez à ce que l'affectation scolaire soit mise en œuvre professionnellement dans le département selon le concept de formation.\n\n## FORMATION REQUISE\n\n- Formation complète pour/pour le dipl. Reconnaissance par un professionnel des soins infirmiers ou équivalent du SRC pour les diplômes étrangers\n- Formation professionnelle: formateurs professionnels* en SVEB 1 ou volonté de les compléter\n\n## Expérience antérieure\n\n- Au moins deux ans d'expérience professionnelle en soins actifs\n\n## COMPETENCES ET CONNAISSANCES\n\n- Grande flexibilité, résilience et talent organisationnel élevé\n- Bonne connaissance de l'allemand en parole et en écriture (certificat B2)\n- Bonne connaissance de l'utilisateur informatique\n- Compétences sociales élevées et empathie forte\n- Travail d'équipe et capacité de guider les employés\n\nEn plus d'un lieu de travail attrayant du côté droit du lac de Zurich, une équipe inter et multiprofessionnelle vous attend. Vous travaillez avec un système d'information moderne sur les cliniques médicales et vous pouvez vous attendre à de nombreuses possibilités de formation et de perfectionnement de notre part. Pour un équilibre optimal entre le travail et la vie personnelle, nous offrons des conditions de travail flexibles qui permettent aux mères et aux pères de combiner les responsabilités professionnelles et familiales. Nous payons régionalement en accord avec le marché et offrons des prestations sociales et non salariales attrayantes. Les employés qui doivent déménager complètement pour leur travail reçoivent quatre jours de congé payés supplémentaires avec une charge de travail de 100 %. Avec une charge de travail réduite, les jours de congé diminuent en conséquence. Les employés employés à l'heure bénéficient d'une rémunération financière équivalente. Ce sont là des raisons pour lesquelles Klinik Hirslanden est l'un des employeurs les plus attrayants du secteur suisse de la santé.\n\nKlinik Hirslanden comme employeur\n\nPour de plus amples informations, veuillez contacter Emma Brumann, responsable de la station N2, au T +41 387 33 18 ou Janine Moschetto, chef d'équipe Recrutement RH Partenaire Platz Zürich à janine.moschetto@hirslanden.ch. Nous attendons avec impatience votre contact.\n\nVeuillez noter que nous ne pouvons pas considérer les dossiers papier (non retournés) ou les demandes par courriel. Par conséquent, veuillez appliquer exclusivement en ligne via cet outil.\n\nLes équipes mixtes travaillent mieux. Nous sommes fiers de l'expérience de plus de 10 000 employés de plus de 80 pays. Leurs connaissances et leur expérience sont notre force. Chaque jour, nous favorisons la diversité, l'égalité des chances et l'égalité de rémunération pour un travail égal. En 2021, le Financial Times nous a reconnus comme l'un des leaders de la diversité en Europe.\n\n#ebcampaign #care"
-      },
-      "location": "Hirslanden Klinik Hirslanden",
-      "canton": "ZH",
-      "addressLocality": "Hirslanden Klinik Hirslanden",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8032",
-      "category": "Sanità / Ospedali",
-      "sector": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-27T00:00:00Z",
-      "postedDate": "2026-11-27T00:00:00Z",
-      "postingDateSource": "reported",
-      "url": "https://jobs.hirslanden.ch/Hirslanden/job/Hirslanden-Klinik-Hirslanden-Dipl_-Pflegefachfrau-Pflegefachmann-mit-Berufsbildungsfunktion%2C-gemischte-Chirurgie-%28a%29-80-100-Z%C3%BCri-8032/1378762555/",
-      "applyUrl": "https://jobs.hirslanden.ch/talentcommunity/apply/1378762555/?locale=de_DE",
-      "source": "Hirslanden Klinik Dedicated Parser (SuccessFactors j2w)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:05:03.288Z",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100",
-        "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2",
-        "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-yrj4yt"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100",
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2"
-        ],
-        "en": [
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100",
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2"
-        ],
-        "fr": [
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100",
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2"
-        ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-yrj4yt"
-        ]
-      },
-      "firstSeenAt": "2026-06-10T12:19:00.418Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Hirslanden Klinik Hirslanden",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:05:03.288Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-854e3b69b246",
@@ -12740,7 +12670,8 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:02.586Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-942b14d1d14a",
@@ -13487,7 +13418,8 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:56.309Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-088460c6a701",
@@ -13571,7 +13503,8 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:55.483Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-4b96cfc9f685",
@@ -13733,7 +13666,8 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:53.928Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-c225ffac20f0",
@@ -14070,7 +14004,8 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:49.568Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-ac3eaefaddc4",
@@ -15073,7 +15008,8 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:40.653Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-9a96f46459f8",
@@ -15913,7 +15849,8 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:33.438Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-af3196ce6045",
@@ -15997,7 +15934,8 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:32.833Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-7dcc46fce4e3",
@@ -16663,7 +16601,8 @@
       "streetAddress": "Hirslanden Klinik Im Park",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:27.697Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-8aa723b0f167",
@@ -17667,7 +17606,8 @@
       "streetAddress": "Hirslanden Klinik Beau-Site",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:16.644Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-ae0c737d6c4d",
@@ -18748,7 +18688,8 @@
       "streetAddress": "Hirslanden Klinik Linde",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:04.952Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-c118e27e3135",
@@ -18832,7 +18773,8 @@
       "streetAddress": "Hirslanden Klinik Linde",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:04.221Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-d2ad3273332b",
@@ -19252,7 +19194,8 @@
       "streetAddress": "Hirslanden AndreasKlinik Cham",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:00.648Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-82bed4722ac2",
@@ -19420,7 +19363,8 @@
       "streetAddress": "Hirslanden AndreasKlinik Cham",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:03:59.216Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-99648bbc26bb",
@@ -19756,7 +19700,8 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:03:55.435Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-6283b5246e66",
@@ -21178,7 +21123,8 @@
       "streetAddress": "Hirslanden Clinique Cecil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:03:39.045Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-678752275277",
@@ -21511,7 +21457,8 @@
       "streetAddress": "Hirslanden Klinik Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:03:35.325Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-d9f464bcb929",
@@ -22023,7 +21970,8 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:03:29.281Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-7e5f231fb826",
@@ -22360,7 +22308,8 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:03:23.178Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-77f0de798ca4",
@@ -22444,7 +22393,8 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:03:22.355Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-34331798caf8",
@@ -22780,7 +22730,8 @@
       "streetAddress": "Hirslanden Clinique Cecil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:03:18.144Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-53c1767df362",
@@ -23376,7 +23327,8 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:03:11.472Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-b418edd6b8f1",
@@ -23712,7 +23664,8 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:03:07.829Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-e90fba4716eb",
@@ -24048,7 +24001,8 @@
       "streetAddress": "Hirslanden Klinik Beau-Site",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:03:04.117Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-c16c35de42ed",
@@ -24376,7 +24330,8 @@
       "streetAddress": "Hirslanden Corporate Office",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:02:59.996Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-daecae147bb6",
@@ -24712,7 +24667,8 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:02:56.214Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-627cfeea7b09",
@@ -25197,7 +25153,8 @@
       "streetAddress": "Hirslanden Clinique Cecil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:02:49.805Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-806d2e2bedc8",
@@ -25278,7 +25235,8 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:02:48.486Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-03f44919ef5f",
@@ -25845,7 +25803,8 @@
       "streetAddress": "Hirslanden Clinique des Grange",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:02:42.041Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-eff9fb651202",
@@ -26007,7 +25966,8 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:02:40.414Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-979ad6793e14",
@@ -26412,7 +26372,8 @@
       "streetAddress": "Hirslanden Clinique Bois-Cerf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:02:36.128Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-3946f317c24b",
@@ -26655,87 +26616,6 @@
       "streetAddress": "Hirslanden AndreasKlinik Cham",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:02:33.340Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hirslanden-b07da80b3e3b",
-      "externalId": "1381076055",
-      "slug": "assistente-di-cura-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site",
-      "slugByLocale": {
-        "de": "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site",
-        "it": "assistente-di-cura-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site",
-        "en": "nursing-assistant-nursing-assistant-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site",
-        "fr": "aide-soignante-aide-soignant-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site"
-      },
-      "company": "Hirslanden Klinik",
-      "companyKey": "hirslanden",
-      "companyDomain": "hirslanden.ch",
-      "title": "Pflegeassistentin / Pflegeassistent (a) 80-100%",
-      "titleByLocale": {
-        "it": "Assistente di cura (a) 80-100%",
-        "en": "Nursing assistant / nursing assistant (a) 80-100%",
-        "de": "Pflegeassistentin / Pflegeassistent (a) 80-100%",
-        "fr": "Aide-soignante / aide-soignant (a) 80-100%"
-      },
-      "description": "Arbeitsort: Klinik Beau-Site | Bern\n\nBesetzung per: 01. März 2027 oder nach Vereinbarung\n\nAnstellungsart: Unbefristet\n\nReferenznummer: 76045\n\nAls grösstes medizinisches Netzwerk der Schweiz setzen wir mit unseren Kliniken, ambulanten Operationszentren und Notfallstationen Standards. Erstklassige medizinische Qualität und das Wohl des Menschen stehen für uns im Mittelpunkt.\n\nDEINE VORTEILE BEI UNS\n\n- Attraktiver Arbeitsplatz im Herzen von Bern\n- Personalrestaurant mit guten Konditionen\n- Umkleidezeit mit bis zu vier zusätzlichen freien Tagen\n- Zusätzlich hast du die Möglichkeit mit dem Freizeit-Plus Modell bis zu zwei Wochen Ferien zusätzlich zu beziehen\n- Sehr gute Sozialleistungen in der Pensionskasse sowie der Unfall- und Krankentaggeldversicherung\n\nHier kannst du dir genauer ansehen von welchen Benefits du profitieren kannst: Teamdiagnose.ch\n\n## DEINE AUFGABEN\n\n- Du unterstützt bei der Pflege und Betreuung von Patientinnen und Patienten unter Anleitung der Dipl. Pflegefachpersonen und übernimmst kompetenzentsprechend gewisse medizintechnische Verrichtungen\n- Hauswirtschaftliche Arbeiten, Unterhalt und Reinigung von Abteilungsmaterial sowie Botengänge zu vorgegebenen Zeiten gehören auch zu deinen Aufgaben\n- Du hilfst ausserdem bei der Einführung von neuen Pflegeassistentinnen und -assistenten und Pflegepraktikantinnen und -praktikanten mit\n\nDank unserem eigenen Nachtdienstteam arbeitest du in dieser Funktion vorwiegend in Tages- und Spätschichten\n\n## DEIN PROFIL\n\n- Du verfügst über eine abgeschlossene Ausbildung als Pflegeassistent/-in, Erfahrung im Akutspital von Vorteil\n- Dein Einfühlungsvermögen im Kontakt mit unseren Patientinnen und Patienten zeichnet dich aus und mit dir gewinnt unser Team eine flexible, teamfähige und offene Persönlichkeit\n- Die Betreuung und Begleitung von Pflegepraktikanten bereiten dir Freude\n- Allgemeine PC-Kenntnisse sowie sehr gute Deutschkenntnisse setzen wir voraus und das Arbeiten in verschiedenen Schichten bist du dir gewohnt\n\nFür zusätzliche Informationen steht dir Michelle Hirschi, Leiterin Bettenabteilung, unter T oder das Rekrutierungs-Team recruiting.bern@hirslanden.ch gerne zur Verfügung. Wir freuen uns auf deine Bewerbung.\n\nBitte beachte, dass wir aus Datenschutzgründen weder Papierdossiers (werden nicht retourniert) noch Bewerbungen per Email berücksichtigen können. Bitte bewirb dich daher ausschliesslich online über dieses Tool.",
-      "descriptionByLocale": {
-        "it": "Luogo di lavoro: Klinik Beau-Site | Bern\n\nComposizione: 01. Marzo 2027 o d'accordo\n\nTipo di lavoro: Permanente\n\nNumero di riferimento: 76045\n\nCome la più grande rete medica in Svizzera, abbiamo stabilito gli standard con le nostre cliniche, centri di chirurgia ambulatoriale e dipartimenti di emergenza. La qualità medica di prima classe e il benessere delle persone sono il nostro obiettivo.\n\nI tuoi vantaggi in noi\n\n- Posto di lavoro attraente nel cuore di Berna\n- Staff ristorante con buone condizioni\n- Tempo di cambio fino a quattro giorni gratuiti aggiuntivi\n- Inoltre, avete la possibilità con il modello di svago-plus fino a due settimane di vacanze aggiuntive.\n- Prestazioni sociali molto buone nel fondo pensionistico, nonché in caso di infortunio e assicurazione malattia\n\nQui puoi dare un'occhiata più da vicino ai vantaggi che puoi trarre: Teamdiagnose.ch\n\n## Le tue domande\n\n- Sostiene la cura e la cura dei pazienti sotto la guida di Dipl. infermieri e si occupa di determinati compiti medico-tecnici secondo la competenza\n- Lavoro domestico, manutenzione e pulizia dei materiali dipartimentali e messaggeri in tempi prestabiliti fanno parte anche dei vostri compiti\n- Si aiuta anche con l'introduzione di nuovi assistenti di cura e operatori di cura\n\nGrazie al nostro team di servizio notturno, si lavora in questa funzione principalmente nei turni di giorno e tardi.\n\n## Il tuo profilo\n\n- Hai completato la formazione come assistente di cura, l'esperienza nell'ospedale acuto è vantaggioso\n- La tua empatia a contatto con i nostri pazienti ti distingue e con te il nostro team acquisisce una personalità flessibile, capillare e aperta\n- La cura e il supporto degli infermieri vi danno piacere\n- Competenze PC generali e ottime competenze tedesche sono richieste e si sono utilizzati per lavorare in diversi turni\n\nPer ulteriori informazioni si prega di contattare Michelle Hirschi, Capo Dipartimento Bed, presso T o il team di reclutamento recruiting.bern@hirslanden.ch. Attendiamo con ansia la vostra applicazione.\n\nSi prega di notare che per motivi di protezione dei dati non possiamo considerare i fascicoli di carta (non verranno restituiti) né le applicazioni via e-mail. Pertanto, si prega di applicare esclusivamente online tramite questo strumento.",
-        "en": "Place of work: Klinik Beau-Site | Bern\n\nComposition by: 01. March 2027 or by agreement\n\nType of employment: Permanent\n\nReference number: 76045\n\nAs the largest medical network in Switzerland, we set standards with our clinics, outpatient surgery centers and emergency departments. First-class medical quality and the well-being of people are our focus.\n\nYour Advantages in Us\n\n- Attractive workplace in the heart of Bern\n- Staff restaurant with good conditions\n- Changing time with up to four additional free days\n- In addition, you have the possibility with the leisure-plus model up to two weeks of additional holidays.\n- Very good social benefits in the pension fund as well as accident and sickness allowance insurance\n\nHere you can take a closer look at the benefits you can benefit from: Teamdiagnose.ch\n\n## YOUR TASKS\n\n- You support the care and care of patients under the guidance of Dipl. nurses and takes on certain medical-technical tasks according to competence\n- Domestic work, maintenance and cleaning of departmental materials as well as messengers at predetermined times are also part of your tasks\n- You also help with the introduction of new nursing assistants and nursing practitioners\n\nThanks to our own night service team, you work in this function mainly in day and late shifts.\n\n## Your profile\n\n- You have completed training as a nursing assistant, experience in the acute hospital is beneficial\n- Your empathy in contact with our patients distinguishes you and with you our team gains a flexible, team-capable and open personality\n- The care and support of nursing interns give you pleasure\n- General PC skills as well as very good German skills are required and you are used to working in different shifts\n\nFor additional information please contact Michelle Hirschi, Head of Bed Department, at T or the recruiting team recruiting.bern@hirslanden.ch. We look forward to your application.\n\nPlease note that for data protection reasons we cannot consider paper dossiers (will not be returned) nor applications by email. Therefore, please apply exclusively online via this tool.",
-        "de": "Arbeitsort: Klinik Beau-Site | Bern\n\nBesetzung per: 01. März 2027 oder nach Vereinbarung\n\nAnstellungsart: Unbefristet\n\nReferenznummer: 76045\n\nAls grösstes medizinisches Netzwerk der Schweiz setzen wir mit unseren Kliniken, ambulanten Operationszentren und Notfallstationen Standards. Erstklassige medizinische Qualität und das Wohl des Menschen stehen für uns im Mittelpunkt.\n\nDEINE VORTEILE BEI UNS\n\n- Attraktiver Arbeitsplatz im Herzen von Bern\n- Personalrestaurant mit guten Konditionen\n- Umkleidezeit mit bis zu vier zusätzlichen freien Tagen\n- Zusätzlich hast du die Möglichkeit mit dem Freizeit-Plus Modell bis zu zwei Wochen Ferien zusätzlich zu beziehen\n- Sehr gute Sozialleistungen in der Pensionskasse sowie der Unfall- und Krankentaggeldversicherung\n\nHier kannst du dir genauer ansehen von welchen Benefits du profitieren kannst: Teamdiagnose.ch\n\n## DEINE AUFGABEN\n\n- Du unterstützt bei der Pflege und Betreuung von Patientinnen und Patienten unter Anleitung der Dipl. Pflegefachpersonen und übernimmst kompetenzentsprechend gewisse medizintechnische Verrichtungen\n- Hauswirtschaftliche Arbeiten, Unterhalt und Reinigung von Abteilungsmaterial sowie Botengänge zu vorgegebenen Zeiten gehören auch zu deinen Aufgaben\n- Du hilfst ausserdem bei der Einführung von neuen Pflegeassistentinnen und -assistenten und Pflegepraktikantinnen und -praktikanten mit\n\nDank unserem eigenen Nachtdienstteam arbeitest du in dieser Funktion vorwiegend in Tages- und Spätschichten\n\n## DEIN PROFIL\n\n- Du verfügst über eine abgeschlossene Ausbildung als Pflegeassistent/-in, Erfahrung im Akutspital von Vorteil\n- Dein Einfühlungsvermögen im Kontakt mit unseren Patientinnen und Patienten zeichnet dich aus und mit dir gewinnt unser Team eine flexible, teamfähige und offene Persönlichkeit\n- Die Betreuung und Begleitung von Pflegepraktikanten bereiten dir Freude\n- Allgemeine PC-Kenntnisse sowie sehr gute Deutschkenntnisse setzen wir voraus und das Arbeiten in verschiedenen Schichten bist du dir gewohnt\n\nFür zusätzliche Informationen steht dir Michelle Hirschi, Leiterin Bettenabteilung, unter T oder das Rekrutierungs-Team recruiting.bern@hirslanden.ch gerne zur Verfügung. Wir freuen uns auf deine Bewerbung.\n\nBitte beachte, dass wir aus Datenschutzgründen weder Papierdossiers (werden nicht retourniert) noch Bewerbungen per Email berücksichtigen können. Bitte bewirb dich daher ausschliesslich online über dieses Tool.",
-        "fr": "Lieu de travail: Klinik Beau-Site\n\nComposition par: 01. Mars 2027 ou par accord\n\nType d'emploi: Permanent\n\nNuméro de référence: 76045\n\nEn tant que plus grand réseau médical en Suisse, nous avons établi des normes avec nos cliniques, centres de chirurgie ambulatoire et services d'urgence. La qualité médicale de première classe et le bien-être des gens sont notre objectif.\n\nVos avantages en nous\n\n- Un lieu de travail attrayant au cœur de Berne\n- Restaurant du personnel avec de bonnes conditions\n- Changer de temps avec jusqu'à quatre jours libres supplémentaires\n- En outre, vous avez la possibilité avec le modèle de loisirs-plus jusqu'à deux semaines de vacances supplémentaires.\n- Très bonnes prestations sociales dans la caisse de retraite ainsi que l'assurance accidents et maladie\n\nIci vous pouvez jeter un coup d'oeil aux avantages que vous pouvez bénéficier de: Teamdiagnose.ch\n\n## Vos tâches\n\n- Vous soutenez les soins et les soins des patients sous la direction des infirmières Dipl. et assumez certaines tâches médico-techniques selon les compétences\n- Le travail domestique, l'entretien et le nettoyage des matériaux du ministère ainsi que les messagers à des moments prédéterminés font également partie de vos tâches.\n- Vous aidez également à l'introduction de nouveaux infirmiers adjoints et infirmiers praticiens\n\nGrâce à notre propre équipe de service de nuit, vous travaillez dans cette fonction principalement pendant les quarts de jour et tard.\n\n## Votre profil\n\n- Vous avez terminé la formation comme assistante infirmière, l'expérience dans l'hôpital aigu est bénéfique\n- Votre empathie en contact avec nos patients vous distingue et avec vous notre équipe gagne une personnalité flexible, capable d'équipe et ouverte\n- Les soins et le soutien des stagiaires vous donnent plaisir\n- Des compétences générales PC ainsi que de très bonnes compétences allemandes sont nécessaires et vous êtes habitué à travailler dans différents quarts de travail\n\nPour de plus amples renseignements, veuillez communiquer avec Michelle Hirschi, chef du département lit, à T ou à l'équipe de recrutement recrutant.bern@hirslanden.ch. Nous attendons avec impatience votre candidature.\n\nVeuillez noter que pour des raisons de protection des données, nous ne pouvons pas considérer les dossiers papier (ne seront pas retournés) ni les demandes par email. Par conséquent, veuillez appliquer exclusivement en ligne via cet outil."
-      },
-      "location": "Hirslanden Klinik Beau-Site",
-      "canton": "BE",
-      "addressLocality": "Hirslanden Klinik Beau-Site",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3013",
-      "category": "Sanità / Ospedali",
-      "sector": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-15T00:00:00Z",
-      "postedDate": "2026-12-15T00:00:00Z",
-      "postingDateSource": "reported",
-      "url": "https://jobs.hirslanden.ch/Hirslanden/job/Hirslanden-Klinik-Beau-Site-Pflegeassistentin-Pflegeassistent-%28a%29-80-100-Bern-3013/1381076055/",
-      "applyUrl": "https://jobs.hirslanden.ch/talentcommunity/apply/1381076055/?locale=de_DE",
-      "source": "Hirslanden Klinik Dedicated Parser (SuccessFactors j2w)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:02:32.585Z",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site"
-        ],
-        "en": [
-          "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site"
-        ],
-        "fr": [
-          "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site"
-        ]
-      },
-      "firstSeenAt": "2026-12-08T21:25:45.181Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Hirslanden Klinik Beau-Site",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:02:32.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -27037,10 +26917,18 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office"
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office",
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2"
         ],
         "fr": [
-          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office"
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office",
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2"
+        ],
+        "en": [
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-u0zwud"
+        ],
+        "de": [
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2"
         ]
       },
       "needsRetranslation": true,
@@ -27061,85 +26949,26 @@
       "streetAddress": "Hirslanden Corporate Office",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:02:29.041Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hirslanden-e64d078d608e",
-      "externalId": "1381394855",
-      "slug": "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2",
-      "slugByLocale": {
-        "en": "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-u0zwud",
-        "it": "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2",
-        "de": "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2",
-        "fr": "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2"
-      },
-      "company": "Hirslanden Klinik",
-      "companyKey": "hirslanden",
-      "companyDomain": "hirslanden.ch",
-      "title": "Chief Information Officer (CIO) (a) 100%",
-      "titleByLocale": {
-        "it": "Direttore dei sistemi informativi (CIO) (a) 100%",
-        "en": "Chief Information Officer (CIO) (a) 100%",
-        "de": "Leitung Informationstechnologie (CIO) (a) 100%",
-        "fr": "Responsable des systèmes d’information (CIO) (a) 100%"
-      },
-      "description": "Location: Hirslanden Corporate Office | Zurich (Glattpark), Switzerland\n\nHiring date: By mutual agreement\n\nEmployment contract type: Unlimited\n\nReference number: 76053\n\nHirslanden stands for first-class, responsible and personalised healthcare, with people at its heart. From birth to advanced age, and from prevention and diagnosis to treatment and recovery, the Hirslanden Group works hand in hand with private and public healthcare partners to deliver integrated care across the entire healthcare journey to advance the «Continuum of Care».\n\nAs a member of the Executive Committee, you will assume overall responsibility for defining and driving the Group's information and technology strategy and ensuring the long-term alignment of its technology landscape with the Group's strategic business objectives.\n\n## KEY RESPONSIBILITY AREAS\n\n- Define and drive the Group-wide information, technology and digital innovation strategy, ensuring close alignment with corporate strategy, business objectives and long-term priorities.\n- Ensure the secure, resilient and efficient operation and continuous development of the Group's technology ecosystem, including clinical and business-critical systems, across all hospitals, outpatient centers and corporate functions.\n- Drive enterprise-wide business and digital transformation, leveraging technology to fundamentally enhance processes, services and models of care.\n- Advance data-driven decision-making and the strategic use of data, advanced analytics, artificial intelligence and emerging technologies to improve healthcare quality, operational performance and innovation.\n- Lead, develop and inspire a high-performing organisation, fostering a culture of innovation, collaboration, accountability and continuous improvement.\n- Ensure the highest standards of information security, cyber resilience, data protection, business continuity and regulatory compliance across the Group.\n- Steer strategic technology investments and enterprise-wide transformation programms, while building and maintaining strong partnerships with leading technology providers and strategic solution partners.\n- Work in close partnership with hospital management teams, fellow Executive Committee members and senior medical professionals to drive Group-wide integration and ensure the successful execution of strategic priorities.\n\n## YOUR PROFILE\n\n- Master's degree in Computer Science, Information Systems, Engineering, Business Administration or a related discipline; additional executive education in leadership, digital transformation or related fields is an advantage.\n- Extensive experience in senior executive leadership roles as Chief Information Officer, Chief Digital Officer or in comparable positions within complex, large-scale organisations.\n- Proven track record in defining and executing enterprise-wide technology and digital transformation strategies, delivering large-scale change and leading multidisciplinary organisations in complex stakeholder environments.\n- Broad expertise in enterprise architecture, information management, cybersecurity, digital platforms, data management and emerging technologies, combined with the ability to translate technological developments into tangible business value.\n- Experience in regulated industries, ideally healthcare, with a strong understanding of clinical environments, healthcare operations and relevant regulatory requirements.\n- Exceptional communication, negotiation and stakeholder management skills, with the credibility to influence and engage at Executive Committee and Board level. Strong strategic thinking, business acumen and execution capabilities.\n- Fluent in German and English, both written and spoken; knowledge of French is an advantage.\n\nWHAT WE OFFER\n\nWe offer a unique opportunity to join the Executive Committee and shape the strategic direction of information, technology and digital transformation at one of Switzerland's leading healthcare providers. In this key leadership role, you will have a direct impact on the Group's future development and the way technology, data and innovation enable high-quality, integrated healthcare.\n\nWorking closely with the Executive Committee, hospital management teams and leading medical professionals, you will drive initiatives that strengthen Group-wide integration, advance clinical and operational excellence and shape the future of healthcare delivery.\n\nYou will benefit from a dynamic, innovation-driven environment, a broad scope of responsibility, attractive employment conditions and opportunities for continuous professional and personal development.\n\nTake this opportunity to shape the digital and technological future of Switzerland's largest private healthcare network and make a lasting contribution to patient-centered, innovative and sustainable healthcare.\n\nWe look forward to receiving your online application and getting to know you personally. Applications are welcome in German or English.\n\nFor further information, please contact:\n\nChristiane HeinzmannChief Human Resources OfficerMember of the Executive Committee of the Hirslanden Group christiane.heinzmann@hirslanden.ch",
-      "descriptionByLocale": {
-        "en": "Location: Hirslanden Corporate Office | Zurich (Glattpark), Switzerland\n\nHiring date: By mutual agreement\n\nEmployment contract type: Unlimited\n\nReference number: 76053\n\nHirslanden stands for first-class, responsible and personalised healthcare, with people at its heart. From birth to advanced age, and from prevention and diagnosis to treatment and recovery, the Hirslanden Group works hand in hand with private and public healthcare partners to deliver integrated care across the entire healthcare journey to advance the «Continuum of Care».\n\nAs a member of the Executive Committee, you will assume overall responsibility for defining and driving the Group's information and technology strategy and ensuring the long-term alignment of its technology landscape with the Group's strategic business objectives.\n\n## KEY RESPONSIBILITY AREAS\n\n- Define and drive the Group-wide information, technology and digital innovation strategy, ensuring close alignment with corporate strategy, business objectives and long-term priorities.\n- Ensure the secure, resilient and efficient operation and continuous development of the Group's technology ecosystem, including clinical and business-critical systems, across all hospitals, outpatient centers and corporate functions.\n- Drive enterprise-wide business and digital transformation, leveraging technology to fundamentally enhance processes, services and models of care.\n- Advance data-driven decision-making and the strategic use of data, advanced analytics, artificial intelligence and emerging technologies to improve healthcare quality, operational performance and innovation.\n- Lead, develop and inspire a high-performing organisation, fostering a culture of innovation, collaboration, accountability and continuous improvement.\n- Ensure the highest standards of information security, cyber resilience, data protection, business continuity and regulatory compliance across the Group.\n- Steer strategic technology investments and enterprise-wide transformation programms, while building and maintaining strong partnerships with leading technology providers and strategic solution partners.\n- Work in close partnership with hospital management teams, fellow Executive Committee members and senior medical professionals to drive Group-wide integration and ensure the successful execution of strategic priorities.\n\n## YOUR PROFILE\n\n- Master's degree in Computer Science, Information Systems, Engineering, Business Administration or a related discipline; additional executive education in leadership, digital transformation or related fields is an advantage.\n- Extensive experience in senior executive leadership roles as Chief Information Officer, Chief Digital Officer or in comparable positions within complex, large-scale organisations.\n- Proven track record in defining and executing enterprise-wide technology and digital transformation strategies, delivering large-scale change and leading multidisciplinary organisations in complex stakeholder environments.\n- Broad expertise in enterprise architecture, information management, cybersecurity, digital platforms, data management and emerging technologies, combined with the ability to translate technological developments into tangible business value.\n- Experience in regulated industries, ideally healthcare, with a strong understanding of clinical environments, healthcare operations and relevant regulatory requirements.\n- Exceptional communication, negotiation and stakeholder management skills, with the credibility to influence and engage at Executive Committee and Board level. Strong strategic thinking, business acumen and execution capabilities.\n- Fluent in German and English, both written and spoken; knowledge of French is an advantage.\n\nWHAT WE OFFER\n\nWe offer a unique opportunity to join the Executive Committee and shape the strategic direction of information, technology and digital transformation at one of Switzerland's leading healthcare providers. In this key leadership role, you will have a direct impact on the Group's future development and the way technology, data and innovation enable high-quality, integrated healthcare.\n\nWorking closely with the Executive Committee, hospital management teams and leading medical professionals, you will drive initiatives that strengthen Group-wide integration, advance clinical and operational excellence and shape the future of healthcare delivery.\n\nYou will benefit from a dynamic, innovation-driven environment, a broad scope of responsibility, attractive employment conditions and opportunities for continuous professional and personal development.\n\nTake this opportunity to shape the digital and technological future of Switzerland's largest private healthcare network and make a lasting contribution to patient-centered, innovative and sustainable healthcare.\n\nWe look forward to receiving your online application and getting to know you personally. Applications are welcome in German or English.\n\nFor further information, please contact:\n\nChristiane HeinzmannChief Human Resources OfficerMember of the Executive Committee of the Hirslanden Group christiane.heinzmann@hirslanden.ch",
-        "it": "Luogo: Hirslanden Corporate Office | Zurich (Glattpark), Svizzera\n\nData di assunzione: Di comune accordo\n\nTipo di contratto di lavoro: illimitato\n\nNumero di riferimento: 76053\n\nHirslanden è sinonimo di assistenza sanitaria di prima classe, responsabile e personalizzata, con persone al suo cuore. Dalla nascita all'età avanzata, dalla prevenzione e dalla diagnosi al trattamento e al recupero, il Gruppo Hirslanden lavora di pari passo con i partner sanitari privati e pubblici per fornire assistenza integrata in tutto il percorso sanitario per far progredire il «Continuum of Care».\n\nIn qualità di membro del Comitato Esecutivo, si assumerà la responsabilità generale per definire e guidare la strategia informatica e tecnologica del Gruppo e garantire l'allineamento a lungo termine del suo paesaggio tecnologico con gli obiettivi strategici del Gruppo.\n\n## SERVIZI DI RESPONSABILITÀ\n\n- Definire e guidare la strategia di informazione, tecnologia e innovazione digitale a livello di Gruppo, garantendo un allineamento stretto con la strategia aziendale, gli obiettivi aziendali e le priorità a lungo termine.\n- Assicurare il funzionamento sicuro, resiliente ed efficiente e lo sviluppo continuo dell'ecosistema tecnologico del Gruppo, compresi i sistemi clinici e business-critical, in tutti gli ospedali, centri ambulatoriali e funzioni aziendali.\n- Guida la trasformazione aziendale e digitale a livello aziendale, sfruttando la tecnologia per migliorare fondamentalmente processi, servizi e modelli di cura.\n- Avanzate decisioni basate sui dati e l'uso strategico dei dati, analisi avanzate, intelligenza artificiale e tecnologie emergenti per migliorare la qualità della salute, le prestazioni operative e l'innovazione.\n- Leader, sviluppare e ispirare un'organizzazione altamente performante, promuovendo una cultura dell'innovazione, della collaborazione, della responsabilità e del miglioramento continuo.\n- Assicurare i più elevati standard di sicurezza delle informazioni, resilienza informatica, protezione dei dati, continuità aziendale e conformità normativa in tutto il Gruppo.\n- Steer investimenti tecnologici strategici e programmi di trasformazione a livello aziendale, mentre la costruzione e il mantenimento di partnership forti con i principali fornitori di tecnologia e partner di soluzioni strategiche.\n- Lavorare in stretta collaborazione con i team di gestione ospedaliera, i membri del Comitato Esecutivo e i professionisti medici senior per guidare l'integrazione a livello di Gruppo e garantire l'esecuzione di successo delle priorità strategiche.\n\n## Il tuo progetto\n\n- Laurea magistrale in Informatica, Sistemi Informativi, Ingegneria, Business Administration o una disciplina correlata; formazione executive aggiuntiva in leadership, trasformazione digitale o settori correlati è un vantaggio.\n- Ampia esperienza nei ruoli dirigenziali senior come Chief Information Officer, Chief Digital Officer o in posizioni comparabili all'interno di organizzazioni complesse e su larga scala.\n- Provato il record di traccia nella definizione e nell'esecuzione di strategie di tecnologia e trasformazione digitale a livello aziendale, offrendo cambiamenti su larga scala e principali organizzazioni multidisciplinari in ambienti di stakeholder complessi.\n- Ampia competenza nell'architettura aziendale, nella gestione dell'informazione, nella sicurezza informatica, nelle piattaforme digitali, nella gestione dei dati e nelle tecnologie emergenti, unita alla capacità di tradurre gli sviluppi tecnologici in valore tangibile.\n- Esperienza nelle industrie regolamentate, idealmente sanitaria, con una forte comprensione degli ambienti clinici, delle operazioni sanitarie e dei relativi requisiti normativi.\n- Eccezionale capacità di comunicazione, negoziazione e gestione delle parti interessate, con la credibilità di influenzare e di impegnarsi a livello del Comitato Esecutivo e del Consiglio. Forte pensiero strategico, business acum e capacità di esecuzione.\n- Fluente in tedesco e inglese, sia scritto che parlato; la conoscenza del francese è un vantaggio.\n\nChe cosa facciamo?\n\nOffriamo un'opportunità unica per unire il Comitato Esecutivo e modellare la direzione strategica dell'informazione, della tecnologia e della trasformazione digitale in uno dei principali operatori sanitari della Svizzera. In questo ruolo chiave di leadership, avrete un impatto diretto sullo sviluppo futuro del Gruppo e sul modo in cui la tecnologia, i dati e l'innovazione consentono una assistenza sanitaria integrata di alta qualità.\n\nLavorando a stretto contatto con il Comitato Esecutivo, i team di gestione ospedaliera e i principali professionisti medici, guiderete iniziative che rafforzeranno l'integrazione a livello di Gruppo, anticipano l'eccellenza clinica e operativa e plasmano il futuro della consegna sanitaria.\n\nPotrai beneficiare di un ambiente dinamico e innovativo, un ampio ambito di responsabilità, condizioni di lavoro attraenti e opportunità per un continuo sviluppo professionale e personale.\n\nApprofitta di questa opportunità per plasmare il futuro digitale e tecnologico della più grande rete sanitaria privata della Svizzera e dare un contributo duraturo alla salute concentrata sul paziente, innovativa e sostenibile.\n\nNon vediamo l'ora di ricevere la vostra applicazione online e conoscere personalmente. Le domande sono benvenute in tedesco o in inglese.\n\nPer ulteriori informazioni, rivolgersi a:\n\nChristiane HeinzmannChief Human Resources OfficerMembro del Comitato Esecutivo del Gruppo Hirslanden christiane.heinzmann@hirslanden.ch",
-        "de": "Standort: Hirslanden Corporate Office | Zürich (Glattpark), Schweiz\n\nMietdatum: Nach gegenseitigem Einvernehmen\n\nArt des Arbeitsvertrags: Unbegrenzt\n\nBezugsnummer: 76053\n\nHirslanden steht für eine erstklassige, verantwortungsvolle und personalisierte Gesundheitsversorgung mit dem Menschen im Herzen. Von der Geburt bis ins fortgeschrittene Alter und von Prävention und Diagnose bis hin zu Behandlung und Genesung arbeitet die Hirslanden Group Hand in Hand mit privaten und öffentlichen Gesundheitspartnern, um eine integrierte Versorgung über den gesamten Gesundheitsweg hinweg zu gewährleisten und das «Continuum of Care» voranzubringen.\n\nAls Mitglied der Geschäftsleitung übernehmen Sie die Gesamtverantwortung für die Festlegung und Umsetzung der Informations- und Technologiestrategie des Konzerns sowie die langfristige Ausrichtung der Technologielandschaft auf die strategischen Geschäftsziele des Konzerns.\n\n## WICHTIGKEITSBEREICH\n\n- Definieren und vorantreiben Sie die konzernweite Informations-, Technologie- und digitale Innovationsstrategie und gewährleisten Sie eine enge Abstimmung mit der Unternehmensstrategie, den Geschäftszielen und den langfristigen Prioritäten.\n- Gewährleistung des sicheren, belastbaren und effizienten Betriebs und der kontinuierlichen Entwicklung des Technologie-Ökosystems der Gruppe, einschließlich klinischer und geschäftskritischer Systeme, in allen Krankenhäusern, ambulanten Zentren und Unternehmensfunktionen.\n- Fördern Sie unternehmensweite Geschäfts- und digitale Transformation, indem Sie Technologie nutzen, um Prozesse, Dienstleistungen und Pflegemodelle grundlegend zu verbessern.\n- Fortschritt der datengesteuerten Entscheidungsfindung und der strategischen Nutzung von Daten, fortschrittlichen Analysen, künstlicher Intelligenz und neuen Technologien zur Verbesserung der Gesundheitsqualität, der operativen Leistung und der Innovation.\n- Führen, entwickeln und inspirieren Sie eine leistungsstarke Organisation, die eine Kultur der Innovation, Zusammenarbeit, Rechenschaftspflicht und kontinuierlicher Verbesserung fördert.\n- Gewährleistung der höchsten Standards für Informationssicherheit, Cyber-Resilienz, Datenschutz, Geschäftskontinuität und Einhaltung gesetzlicher Vorschriften im gesamten Konzern.\n- Lenken Sie strategische Technologieinvestitionen und unternehmensweite Transformationsprogramme, während Sie starke Partnerschaften mit führenden Technologieanbietern und strategischen Lösungspartnern aufbauen und pflegen.\n- Arbeiten Sie in enger Partnerschaft mit Krankenhausmanagementteams, anderen Vorstandsmitgliedern und leitenden medizinischen Fachkräften, um die konzernweite Integration voranzutreiben und die erfolgreiche Umsetzung strategischer Prioritäten sicherzustellen.\n\n## IHR PROFIL\n\n- Master-Abschluss in Informatik, Informationssysteme, Ingenieurwesen, Betriebswirtschaft oder einer verwandten Disziplin; zusätzliche Executive-Ausbildung in Führung, digitale Transformation oder verwandten Bereichen ist ein Vorteil.\n- Umfangreiche Erfahrung in leitenden Führungspositionen als Chief Information Officer, Chief Digital Officer oder in vergleichbaren Positionen in komplexen, großen Organisationen.\n- Nachgewiesene Erfolgsbilanz bei der Definition und Umsetzung unternehmensweiter Technologie- und Digital-Transformationsstrategien, bei der Umsetzung groß angelegter Veränderungen und bei der Führung multidisziplinärer Organisationen in komplexen Stakeholder-Umgebungen.\n- Breites Fachwissen in den Bereichen Unternehmensarchitektur, Informationsmanagement, Cybersicherheit, digitale Plattformen, Datenmanagement und neue Technologien, kombiniert mit der Fähigkeit, technologische Entwicklungen in greifbaren Geschäftswert umzusetzen.\n- Erfahrung in regulierten Branchen, idealerweise im Gesundheitswesen, mit einem starken Verständnis von klinischen Umgebungen, Gesundheitsbetrieb und relevanten regulatorischen Anforderungen.\n- Außergewöhnliche Kommunikations-, Verhandlungs- und Stakeholder-Management-Fähigkeiten, mit der Glaubwürdigkeit, auf Vorstands- und Vorstandsebene Einfluss zu nehmen und sich zu engagieren. Starkes strategisches Denken, Geschäftssinn und Ausführungsfähigkeiten.\n- Fließend in Deutsch und Englisch, geschrieben und gesprochen; Französischkenntnisse sind von Vorteil.\n\nWas wir anbieten\n\nWir bieten die einmalige Gelegenheit, dem Executive Committee beizutreten und die strategische Ausrichtung der Informations-, Technologie- und digitalen Transformation bei einem der führenden Schweizer Gesundheitsdienstleister zu gestalten. In dieser wichtigen Führungsrolle haben Sie direkten Einfluss auf die zukünftige Entwicklung des Konzerns und die Art und Weise, wie Technologie, Daten und Innovationen eine qualitativ hochwertige, integrierte Gesundheitsversorgung ermöglichen.\n\nIn enger Zusammenarbeit mit dem Executive Committee, Krankenhausmanagementteams und führenden medizinischen Fachkräften werden Sie Initiativen vorantreiben, die die gruppenweite Integration stärken, klinische und operative Exzellenz fördern und die Zukunft der Gesundheitsversorgung gestalten.\n\nSie profitieren von einem dynamischen, innovationsgetriebenen Umfeld, einem breiten Verantwortungsbereich, attraktiven Beschäftigungsbedingungen und Möglichkeiten zur kontinuierlichen beruflichen und persönlichen Weiterentwicklung.\n\nNutzen Sie diese Gelegenheit, um die digitale und technologische Zukunft des größten privaten Schweizer Gesundheitsnetzwerks zu gestalten und nachhaltig zu einer patientenzentrierten, innovativen und nachhaltigen Gesundheitsversorgung beizutragen.\n\nWir freuen uns auf Ihre Online-Bewerbung und darauf, Sie persönlich kennenzulernen. Bewerbungen sind in Deutsch oder Englisch willkommen.\n\nFür weitere Informationen kontaktieren Sie bitte:\n\nChristiane HeinzmannChief Human Resources OfficerMitglied des Vorstands der Hirslanden Gruppe christiane.heinzmann@hirslanden.ch",
-        "fr": "Lieu: Hirslanden Corporate Office de Zurich (Glattpark), Suisse\n\nDate d'embauche : d'un commun accord\n\nType de contrat de travail: Illimité\n\nNuméro de référence: 76053\n\nHirslanden est synonyme de soins de première classe, responsables et personnalisés, avec des personnes au cœur. De la naissance à l'âge avancé, de la prévention et du diagnostic au traitement et à la récupération, le groupe Hirslanden travaille main dans la main avec des partenaires privés et publics de soins de santé pour fournir des soins intégrés tout au long du parcours de soins de santé afin de faire progresser le «Continuum of Care».\n\nEn tant que membre du Comité exécutif, vous assumerez la responsabilité globale de définir et de piloter la stratégie d'information et de technologie du Groupe et d'assurer l'alignement à long terme de son paysage technologique sur les objectifs stratégiques du Groupe.\n\n## DOMAINES CLÉS DE RESPONSABILITÉ\n\n- Définir et piloter la stratégie d'innovation en matière d'information, de technologie et de numérique à l'échelle du Groupe, en assurant un alignement étroit sur la stratégie d'entreprise, les objectifs commerciaux et les priorités à long terme.\n- Assurer la sécurité, la résilience et l'efficacité du fonctionnement et le développement continu de l'écosystème technologique du Groupe, y compris les systèmes cliniques et critiques pour les entreprises, dans tous les hôpitaux, centres ambulatoires et fonctions de l'entreprise.\n- Favoriser la transformation commerciale et numérique à l'échelle de l'entreprise, en tirant parti de la technologie pour améliorer fondamentalement les processus, les services et les modèles de soins.\n- Faire progresser la prise de décisions fondées sur les données et l'utilisation stratégique des données, de l'analyse avancée, de l'intelligence artificielle et des technologies émergentes pour améliorer la qualité des soins de santé, la performance opérationnelle et l'innovation.\n- Diriger, développer et inspirer une organisation performante, en favorisant une culture d'innovation, de collaboration, de responsabilité et d'amélioration continue.\n- Assurer les normes les plus élevées en matière de sécurité de l'information, de cyberrésilience, de protection des données, de continuité des opérations et de conformité réglementaire dans l'ensemble du Groupe.\n- Stuer investissements technologiques stratégiques et programmes de transformation à l'échelle de l'entreprise, tout en établissant et en maintenant des partenariats solides avec des fournisseurs de technologie de premier plan et des partenaires de solutions stratégiques.\n- Travailler en partenariat étroit avec les équipes de gestion hospitalière, les membres du Comité exécutif et les professionnels de la santé pour favoriser l'intégration à l'échelle du Groupe et assurer la bonne exécution des priorités stratégiques.\n\n## VOTRE PROFIL\n\n- Maîtrise en informatique, en systèmes d'information, en génie, en administration des affaires ou dans une discipline connexe; une formation supplémentaire en leadership, en transformation numérique ou dans des domaines connexes est un avantage.\n- Expérience approfondie dans les fonctions de dirigeant principal en tant que dirigeant principal de l'information, dirigeant principal du numérique ou occupant des postes comparables au sein d'organisations complexes et à grande échelle.\n- Expérience éprouvée en matière de définition et d'exécution de stratégies de transformation technologique et numérique à l'échelle de l'entreprise, de changements à grande échelle et d'organisations multidisciplinaires de premier plan dans des environnements complexes pour les parties prenantes.\n- Une vaste expertise en architecture d'entreprise, gestion de l'information, cybersécurité, plateformes numériques, gestion des données et technologies émergentes, associée à la capacité de traduire les développements technologiques en valeur opérationnelle tangible.\n- Expérience dans les industries réglementées, idéalement les soins de santé, avec une bonne compréhension des environnements cliniques, des opérations de soins de santé et des exigences réglementaires pertinentes.\n- Compétences exceptionnelles en matière de communication, de négociation et de gestion des parties prenantes, avec la crédibilité nécessaire pour influencer et engager le Comité exécutif et le Conseil. Une pensée stratégique forte, un sens des affaires et des capacités d'exécution.\n- La connaissance du français est un avantage.\n\nCE QUE NOUS OFFRES\n\nNous offrons une occasion unique de rejoindre le Comité Exécutif et de façonner la direction stratégique de l'information, de la technologie et de la transformation numérique chez l'un des principaux fournisseurs de soins de santé en Suisse. Dans ce rôle de leadership clé, vous aurez un impact direct sur le développement futur du Groupe et sur la manière dont la technologie, les données et l'innovation permettent des soins de santé intégrés de haute qualité.\n\nEn étroite collaboration avec le Comité exécutif, les équipes de gestion hospitalière et les principaux professionnels de la santé, vous dirigerez des initiatives qui renforcent l'intégration à l'échelle du Groupe, favorisent l'excellence clinique et opérationnelle et façonnent l'avenir de la prestation des soins de santé.\n\nVous bénéficierez d'un environnement dynamique et axé sur l'innovation, d'un large éventail de responsabilités, de conditions d'emploi attrayantes et de possibilités de développement professionnel et personnel continu.\n\nProfitez de cette occasion pour façonner l'avenir numérique et technologique du plus grand réseau de soins de santé privé suisse et apporter une contribution durable aux soins de santé axés sur le patient, innovants et durables.\n\nNous avons hâte de recevoir votre demande en ligne et de vous connaître personnellement. Les candidatures sont les bienvenues en allemand ou en anglais.\n\nPour de plus amples informations, veuillez contacter:\n\nChristiane HeinzmannChef des Ressources HumainesMembre du Comité Exécutif du Groupe Hirslanden christiane.heinzmann@hirslanden.ch"
-      },
-      "location": "Hirslanden Corporate Office",
-      "canton": "ZH",
-      "addressLocality": "Hirslanden Corporate Office",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8152",
-      "category": "Sanità / Ospedali",
-      "sector": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-17T00:00:00Z",
-      "postedDate": "2026-12-17T00:00:00Z",
-      "postingDateSource": "reported",
-      "url": "https://jobs.hirslanden.ch/Hirslanden/job/Hirslanden-Corporate-Office-Chief-Information-Officer-%28CIO%29-%28a%29-100-Z%C3%BCri-8152/1381394855/",
-      "applyUrl": "https://jobs.hirslanden.ch/talentcommunity/apply/1381394855/?locale=en_GB",
-      "source": "Hirslanden Klinik Dedicated Parser (SuccessFactors j2w)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:02:28.103Z",
-      "requirements": [],
-      "requirementsByLocale": {},
+      "validThroughSource": "last-observed-window",
       "previousSlugs": [
-        "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office"
+        "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office",
+        "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2",
+        "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-u0zwud"
       ],
-      "previousSlugsByLocale": {
-        "en": [
-          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T00:07:58.001Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
-          "unitText": "YEAR"
+      "previousSlugCantonByLocale": {
+        "it": {
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2": "ZH"
+        },
+        "en": {
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-u0zwud": "ZH"
+        },
+        "de": {
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2": "ZH"
+        },
+        "fr": {
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2": "ZH"
         }
-      },
-      "streetAddress": "Hirslanden Corporate Office",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:02:28.103Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "hirslanden-34e991836ef9",
@@ -27220,7 +27049,8 @@
       "streetAddress": "Hirslanden Klinik Beau-Site",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:02:27.256Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-18b649414d0f",
@@ -27546,7 +27376,8 @@
       "streetAddress": "Hirslanden Clinique des Grange",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T21:02:23.597Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hirslanden-caca68871016",

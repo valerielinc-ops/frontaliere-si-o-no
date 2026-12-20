@@ -1,6 +1,6 @@
 {
   "crawlerKey": "klinik-schoenberg",
-  "assembledAt": "2026-12-19T21:16:14.946Z",
+  "assembledAt": "2026-12-20T11:01:36.867Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -358,7 +358,8 @@
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:16:05.969Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "klinik-schoenberg-4f17eb0a7d76",
@@ -366,7 +367,7 @@
       "slugByLocale": {
         "it": "medico-r-massaggiatore-m-f-d-60-80-klinik-schonberg-ag-gunten",
         "en": "medical-masseur-m-f-d-60-80-klinik-schonberg-ag-gunten",
-        "de": "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten",
+        "de": "medizinische-r-masseur-in-w-m-d-60-80-klinik-schonberg-ag-gunten",
         "fr": "masseur-euse-medical-e-h-f-d-60-80-klinik-schonberg-ag-gunten"
       },
       "company": "Klinik Schönberg AG",
@@ -414,8 +415,7 @@
       "contractDuration": "permanent",
       "previousSlugs": [
         "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten",
-        "medizinische-r-masseur-in-w-m-d-klinik-schoenberg-gunten",
-        "medizinische-r-masseur-in-w-m-d-60-80-klinik-schonberg-ag-gunten"
+        "medizinische-r-masseur-in-w-m-d-klinik-schoenberg-gunten"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -426,7 +426,7 @@
           "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten"
         ],
         "de": [
-          "medizinische-r-masseur-in-w-m-d-60-80-klinik-schonberg-ag-gunten"
+          "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten"
         ],
         "fr": [
           "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten"
@@ -460,7 +460,8 @@
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:16:05.670Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "klinik-schoenberg-39330e8c4fd6",
@@ -582,7 +583,8 @@
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-14T21:16:05.371Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "klinik-schoenberg-a436084f76ed",
@@ -711,7 +713,8 @@
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:16:05.063Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "klinik-schoenberg-7f15c9809cc1",

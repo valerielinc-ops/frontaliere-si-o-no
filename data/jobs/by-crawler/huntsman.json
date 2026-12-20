@@ -1,6 +1,6 @@
 {
   "crawlerKey": "huntsman",
-  "assembledAt": "2026-12-19T22:21:51.652Z",
+  "assembledAt": "2026-12-20T10:58:15.951Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -692,7 +692,8 @@
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:21:34.892Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "huntsman-a70ae86b1eed",
@@ -783,7 +784,7 @@
       "id": "huntsman-fbbd17419cbc",
       "slug": "un-una-tecnico-a-di-laboratorio-huntsman-corporation-monthey",
       "slugByLocale": {
-        "fr": "un-e-laborantin-e-huntsman-ch",
+        "fr": "un-e-laborantin-e-huntsman-corporation-monthey",
         "it": "un-una-tecnico-a-di-laboratorio-huntsman-corporation-monthey",
         "en": "a-laboratory-technician-huntsman-corporation-monthey",
         "de": "ein-e-laborant-in-huntsman-corporation-monthey"
@@ -859,8 +860,14 @@
         ],
         "de": [
           "un-e-laborantin-e-huntsman-ch"
+        ],
+        "fr": [
+          "un-e-laborantin-e-huntsman-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "un-e-laborantin-e-huntsman-ch"
+      ]
     }
   ]
 }

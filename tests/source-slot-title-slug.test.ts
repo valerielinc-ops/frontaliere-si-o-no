@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { sourceLangOfBody, sourceLangOfPosting, sourceSlotTitleAndSlug } from '../scripts/lib/source-locale-slots.mjs';
 import { buildDelvitechLocalizedContent } from '../scripts/lib/delvitech-job-parser.mjs';
 import { guessPostingSourceLang } from '../scripts/lib/guess-job-parser.mjs';
-import { buildJobFromApi as buildSwissMedicalNetworkJob } from '../scripts/update-swiss-medical-network-jobs.mjs';
+import { buildJobFromPublicDetail as buildSwissMedicalNetworkJob } from '../scripts/update-swiss-medical-network-jobs.mjs';
 import { postProcessPostJobs } from '../scripts/update-postch-jobs.mjs';
 import { postProcessPostFinanceJobs } from '../scripts/update-postfinance-jobs.mjs';
 
@@ -58,7 +58,19 @@ describe('title and slug in the source slot (#5253)', () => {
   // under `en` and its slug under `en`/`it`, none under its own language.
   it.each(['swiss-medical-network-de', 'swiss-medical-network-fr'])('swiss-medical-network files the %s posting under its own language', (key) => {
     const sample: Sample = samples[key];
-    const job = buildSwissMedicalNetworkJob({ title: sample.title, city: sample.location }, sample.description);
+    const job = buildSwissMedicalNetworkJob({
+      id: `fixture-${key}`,
+      publicUrl: `https://jobs.smartrecruiters.com/SwissMedicalNetwork1/${key}`,
+      title: sample.title,
+      description: sample.description,
+      datePosted: new Date(Date.now() - 7 * 86400000).toISOString(),
+      employmentType: 'FULL_TIME',
+      hiringOrganizationName: 'Swiss Medical Network',
+      addressLocality: sample.location,
+      addressRegion: 'BE',
+      postalCode: '2500',
+      streetAddress: 'Bahnhofstrasse 1',
+    });
     expect(job.sourceLang).toBe(sample.sourceLang);
     expect(job.titleByLocale).toEqual({ [sample.sourceLang]: sample.title });
     expect(job.slugByLocale).toEqual({ [sample.sourceLang]: job.slug });

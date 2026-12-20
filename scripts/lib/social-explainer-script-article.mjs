@@ -21,7 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { stripCodeFences } from './llm-json-repair.mjs';
-import { stripThousandsSeparators } from './social-explainer-speech.mjs';
+import { countWords, stripThousandsSeparators } from './social-explainer-speech.mjs';
 import { foldText, validateScriptFacts } from './social-explainer-facts.mjs';
 import {
   buildMeaningMessages,
@@ -42,6 +42,7 @@ import {
   VIDEO_LIMITS,
   checkRepeatedSentences,
   scriptEnvelope,
+  spokenSentences,
   validateScriptStructure,
 } from './social-explainer-script.mjs';
 import { checkScriptFreshness, sourceFreshnessProblems } from './social-explainer-freshness.mjs';
@@ -50,12 +51,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const ARTICLE_PROMPT_PATH = path.join(__dirname, 'social-explainer-article-prompt.md');
 
 export const MAX_ARTICLES = 3;
-export const MAX_CORRECTION_ROUNDS = 2;
+export const MAX_CORRECTION_ROUNDS = 3;
 /** A reviewer reply that is not valid JSON is asked for once more, then the video is not produced. */
 export const MAX_REVIEW_RETRIES = 1;
 /**
  * Hard ceiling on model calls (writing AND reviewing) for one run: three
- * articles × three drafts, each followed by one review. A retry of an invalid
+ * articles × four drafts, each followed by one review. A retry of an invalid
  * review reply counts too.
  */
 export const MAX_MODEL_CALLS = MAX_ARTICLES * (MAX_CORRECTION_ROUNDS + 1) * 2;
@@ -75,6 +76,8 @@ export class ExplainerScriptError extends Error {
 
 /** The outro question is at most this many words (checkArticleEditorial) — one constant for the check and the prompt. */
 export const OUTRO_QUESTION_MAX_WORDS = 9;
+const DRAFT_WORD_TARGET = '125-138';
+const CORRECTION_WORD_TARGET = { min: 130, max: 140 };
 
 /**
  * Everything the validator applies that the writer must know from the first call, as {{PLACEHOLDER}} values: each is
@@ -84,6 +87,7 @@ export function promptValues() {
   const values = {
     MIN_WORDS: ARTICLE_WORDS.min,
     MAX_WORDS: ARTICLE_WORDS.max,
+    DRAFT_WORD_TARGET,
     STORY_SECONDS: VIDEO_LIMITS.storyMaxSeconds,
     SENTENCE_MAX_WORDS: ARTICLE_EDITORIAL.sentenceMaxWords,
     HOOK_MAX_WORDS: ARTICLE_EDITORIAL.hookMaxWords,
@@ -195,6 +199,60 @@ export function errorScenes(errors) {
 
 /** At most this many scenes are corrected one by one; more means the script is rewritten. */
 export const MAX_PATCH_SCENES = 2;
+
+function articleCorrection(script, errors, words) {
+  const totalError = errors.find((error) => error.startsWith('il parlato deve avere da '));
+  const tooLong = totalError && words > ARTICLE_WORDS.max;
+  const scenes = errorScenes(tooLong ? errors.filter((error) => error !== totalError) : errors);
+  const patch = scenes && scenes.size <= MAX_PATCH_SCENES ? scenes : null;
+  const guidance = [];
+
+  if (tooLong) {
+    const counts = script.scenes.map((scene, index) => ({ number: index + 1, words: countWords(scene?.say) }));
+    let remaining = words - CORRECTION_WORD_TARGET.max;
+    guidance.push(`Il parlato ha ${words} parole: devi toglierne almeno ${remaining}, obiettivo ${CORRECTION_WORD_TARGET.min}-${CORRECTION_WORD_TARGET.max}. Parole per scena: ${counts.map((scene) => `${scene.number}: ${scene.words}`).join(', ')}. Accorcia prima le scene più lunghe, senza togliere dati.`);
+
+    if (!scenes && errors.length !== 1) return { patchScenes: null, guidance };
+    // Keep the hook and outro intact unless a validator already asked to edit them.
+    const longest = counts.slice(1, -1).sort((a, b) => b.words - a.words);
+    const selected = new Set(scenes ?? []); // no scene errors besides the total: start from an empty set
+    for (const scene of longest) {
+      if (selected.size >= MAX_PATCH_SCENES) break;
+      selected.add(scene.number);
+    }
+    const editable = longest.filter((scene) => selected.has(scene.number)).reverse();
+    const caps = editable.map((scene, index) => {
+      const cut = Math.min(Math.ceil(remaining / (editable.length - index)), Math.max(0, scene.words - KIT_LIMITS.sayWords.min));
+      remaining -= cut;
+      return `scena ${scene.number}: massimo ${scene.words - cut} parole`;
+    });
+    if (selected.size <= MAX_PATCH_SCENES && remaining === 0) {
+      guidance.push(`Tetti per il parlato delle scene da accorciare: ${caps.join(', ')}.`);
+      return { patchScenes: [...selected].sort((a, b) => a - b), guidance };
+    }
+    return { patchScenes: null, guidance };
+  }
+  return { patchScenes: patch ? [...patch].sort((a, b) => a - b) : null, guidance };
+}
+
+function correctionErrors(errors, script) {
+  return [...new Set(errors.flatMap((error) => {
+    const sentenceError = /^scena (\d+): frase troppo lunga per essere parlata /u.exec(error);
+    if (sentenceError && script) {
+      const [, number] = sentenceError;
+      const max = ARTICLE_EDITORIAL.sentenceMaxWords;
+      return spokenSentences(script.scenes[Number(number) - 1]?.say)
+        .map((sentence) => ({ sentence, words: countWords(sentence) }))
+        .filter(({ words }) => words > max)
+        .map(({ sentence, words }) => `scena ${number}: «${sentence}» ha ${words} parole, il massimo è ${max}. Dividila in ${words <= 2 * max ? 'due' : Math.ceil(words / max)} frasi, ciascuna di al massimo ${max} parole.`);
+    }
+    const cardError = /^scena \d+.*? troppo lungo \((\d+) > (\d+)\):/u.exec(error);
+    if (!cardError) return [error];
+    const [, actual, max] = cardError;
+    const excess = Number(actual) - Number(max);
+    return [`${error}. Il campo ha ${actual} caratteri, il massimo è ${max}: togli almeno ${excess === 1 ? '1 carattere' : `${excess} caratteri`}.`];
+  }))];
+}
 
 export function buildArticleMessages({ prompt, source, previous = null, errors = [], when = null, patchScenes = null }) {
   const messages = [
@@ -582,8 +640,9 @@ export async function writeScriptForArticle({ pick, source, day, prompt, generat
     }
     previous = keep;
     previousValue = { hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, summary: script.summary, scenes: parsed.value.scenes };
-    const scenes = errorScenes(errors);
-    patchScenes = scenes && scenes.size <= MAX_PATCH_SCENES ? [...scenes].sort((a, b) => a - b) : null;
+    const correction = articleCorrection(script, errors, verdict.words);
+    patchScenes = correction.patchScenes;
+    errors = [...correctionErrors(errors, script), ...correction.guidance];
     if (patchScenes) log(`✂️  ${pick.slug}: correzione delle sole scene ${patchScenes.join(', ')}`);
   }
   return { ok: false, attempts };

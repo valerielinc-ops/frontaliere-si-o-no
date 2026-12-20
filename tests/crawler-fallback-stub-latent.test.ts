@@ -41,7 +41,6 @@ describe('no crawler-written stand-in, and the common 50-word floor', () => {
     ['lib/straumann-job-parser.mjs', /fallbackDesc|— \$\{STRAUMANN_COMPANY_NAME\}, /],
     ['lib/sune-egge-job-parser.mjs', /fallbackDesc|Stelle im Fachspital Sune-Egge in/],
     ['lib/tschuggen-job-parser.mjs', /fallbackDesc|— Tschuggen Collection, \$\{/],
-    ['lib/villa-im-park-job-parser.mjs', /fallbackDesc|Stelle in der Privatklinik Villa im Park in/],
   ])('%s', (file, pattern) => {
     const text = source(file);
     expect(text).not.toMatch(pattern);

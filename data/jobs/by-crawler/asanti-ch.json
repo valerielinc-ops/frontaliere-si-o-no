@@ -1,6 +1,6 @@
 {
   "crawlerKey": "asanti-ch",
-  "assembledAt": "2026-12-19T21:59:59.266Z",
+  "assembledAt": "2026-12-20T10:43:42.593Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -87,10 +87,10 @@
     },
     {
       "id": "asanti-ch-87f4c5e7648c",
-      "slug": "specialista-export-amministrazione-vendite-multilingue-100-tutti-i-generi-asanti-ag-8000-zurich-und-umgebung",
+      "slug": "specialista-export-amministrazione-vendite-multilingue-100-tutti-i-generi-asanti-ag-zurich",
       "slugByLocale": {
-        "de": "export-spezialist-in-sales-administration-mehrsprachig-amp-8211-100-alle-8000-zurich-und",
-        "it": "specialista-export-amministrazione-vendite-multilingue-100-tutti-i-generi-asanti-ag-8000-zurich-und-umgebung",
+        "de": "export-spezialist-in-sales-administration-mehrsprachig-100-alle-8000-zurich-und",
+        "it": "specialista-export-amministrazione-vendite-multilingue-100-tutti-i-generi-asanti-ag-zurich",
         "en": "export-specialist-sales-administration-multilingual-100-all-asanti-ag-8000-zurich-und-umgebung",
         "fr": "specialiste-export-administration-des-ventes-multilingue-100-toutes-et-tous-asanti-ag-8000-zurich-und-umgebung"
       },
@@ -142,19 +142,24 @@
       "previousSlugsByLocale": {
         "it": [
           "export-spezialist-in-sales-administration-mehrsprachig-amp-8211-100-alle-8000-zurich-und",
-          "export-spezialist-in-sales-administration-mehrsprachig-100-alle-asanti-ag-zurich"
+          "export-spezialist-in-sales-administration-mehrsprachig-100-alle-asanti-ag-zurich",
+          "specialista-export-amministrazione-vendite-multilingue-100-tutti-i-generi-asanti-ag-8000-zurich-und-umgebung"
         ],
         "en": [
           "export-spezialist-in-sales-administration-mehrsprachig-100-alle-8000-zurich-und"
         ],
         "fr": [
           "export-spezialist-in-sales-administration-mehrsprachig-100-alle-8000-zurich-und"
+        ],
+        "de": [
+          "export-spezialist-in-sales-administration-mehrsprachig-amp-8211-100-alle-8000-zurich-und"
         ]
       },
       "previousSlugs": [
         "export-spezialist-in-sales-administration-mehrsprachig-amp-8211-100-alle-8000-zurich-und",
         "export-spezialist-in-sales-administration-mehrsprachig-100-alle-asanti-ag-zurich",
-        "export-spezialist-in-sales-administration-mehrsprachig-100-alle-8000-zurich-und"
+        "export-spezialist-in-sales-administration-mehrsprachig-100-alle-8000-zurich-und",
+        "specialista-export-amministrazione-vendite-multilingue-100-tutti-i-generi-asanti-ag-8000-zurich-und-umgebung"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -267,7 +272,7 @@
       "id": "asanti-ch-f586f57cdd64",
       "slug": "addetto-a-commerciale-esterno-a-nel-settore-della-tecnologia-di-fissaggio-100-regione-di-vendita-svizzera-tedesca-asanti",
       "slugByLocale": {
-        "de": "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz",
+        "de": "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz",
         "it": "addetto-a-commerciale-esterno-a-nel-settore-della-tecnologia-di-fissaggio-100-regione-di-vendita-svizzera-tedesca-asanti",
         "en": "field-sales-representative-fastening-technology-100-sales-region-german-speaking-switzerland-asanti-ag-8000-zurich",
         "fr": "representant-e-commercial-e-en-technique-de-fixation-100-region-de-vente-suisse-alemanique-asanti-ag-8000-zurich"
@@ -324,6 +329,9 @@
         ],
         "fr": [
           "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz"
+        ],
+        "de": [
+          "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz"
         ]
       },
       "previousSlugs": [
@@ -608,7 +616,8 @@
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:57:25.524Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "asanti-ch-d0946d085598",
@@ -696,7 +705,8 @@
         "koordinator-in-logistik-chaine-d-approvisionnement-100-asanti-ag-8000-zurich"
       ],
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:57:25.581Z"
+      "crawlerMissAt": "2026-12-19T21:57:25.581Z",
+      "needsRetranslation": true
     },
     {
       "id": "asanti-ch-2028be208e3f",

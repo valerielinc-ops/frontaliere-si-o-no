@@ -1,14 +1,14 @@
 {
   "crawlerKey": "anker-swiss",
-  "assembledAt": "2026-12-19T21:12:35.313Z",
+  "assembledAt": "2026-12-20T10:42:20.906Z",
   "runId": "179771402329961900",
   "jobs": [
     {
       "id": "anker-swiss-8928f724bae5",
-      "slug": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-f9342b59e5",
+      "slug": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-8928f724",
       "slugByLocale": {
         "de": "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724",
-        "it": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-f9342b59e5",
+        "it": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-8928f724",
         "en": "electrical-installer-100-anker-swiss-ticino-ag-bern-8928f724",
         "fr": "installateur-electrique-100-anker-swiss-ticino-ag-bern-8928f724"
       },
@@ -64,19 +64,28 @@
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8efce68c",
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-b09eb685",
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724",
-          "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern"
+          "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern",
+          "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-f9342b59e5",
+          "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-67268016",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016",
+          "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-9dd8f36547"
         ],
         "de": [
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-622330ad",
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-bc124d31",
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8efce68c",
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-b09eb685"
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-b09eb685",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016"
         ],
         "en": [
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724"
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724",
+          "electrical-installer-100-anker-swiss-ticino-ag-bern-67268016",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016"
         ],
         "fr": [
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724"
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724",
+          "installateur-electrique-100-anker-swiss-ticino-ag-bern-67268016",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016"
         ]
       },
       "previousSlugs": [
@@ -85,7 +94,13 @@
         "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8efce68c",
         "elektroinstallateur-100-anker-swiss-ticino-ag-bern-b09eb685",
         "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724",
-        "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern"
+        "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern",
+        "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-f9342b59e5",
+        "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-67268016",
+        "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016",
+        "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-9dd8f36547",
+        "electrical-installer-100-anker-swiss-ticino-ag-bern-67268016",
+        "installateur-electrique-100-anker-swiss-ticino-ag-bern-67268016"
       ],
       "salaryMin": 77000,
       "salaryMax": 116500,
@@ -103,7 +118,35 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:10:45.312Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-09T21:24:34.908Z"
+      "firstSeenAt": "2026-10-09T21:24:34.908Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-67268016": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-622330ad": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-bc124d31": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-b09eb685": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8efce68c": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016": "BE",
+          "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern": "BE",
+          "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-9dd8f36547": "BE"
+        },
+        "en": {
+          "electrical-installer-100-anker-swiss-ticino-ag-bern-67268016": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016": "BE"
+        },
+        "de": {
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-622330ad": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-bc124d31": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-b09eb685": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8efce68c": "BE"
+        },
+        "fr": {
+          "installateur-electrique-100-anker-swiss-ticino-ag-bern-67268016": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016": "BE"
+        }
+      }
     },
     {
       "id": "anker-swiss-f9811219d366",
@@ -1395,7 +1438,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:10:45.273Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-e36fffe9558b",
@@ -1479,7 +1523,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:10:45.272Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-fb7961404244",
@@ -1563,7 +1608,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:10:45.268Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-238826859c04",
@@ -1843,7 +1889,8 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-18T21:10:45.263Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-bb4e3b0a07ec",
@@ -2095,7 +2142,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:10:45.259Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-fca2207425d2",
@@ -2190,7 +2238,8 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-21T21:10:45.258Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-29a0d12928d9",
@@ -3250,7 +3299,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:10:45.245Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-c6dcf89975d6",
@@ -3654,7 +3704,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:10:45.241Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-549d344eb116",
@@ -4028,7 +4079,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:10:45.236Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-53d5581de337",
@@ -4598,7 +4650,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:10:45.230Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-8874b9afcb65",
@@ -5090,7 +5143,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:10:45.221Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-d057078c88b5",
@@ -5553,7 +5607,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:10:45.215Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-e244a683128f",
@@ -5734,7 +5789,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:10:45.213Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-cd080a44d881",
@@ -5902,7 +5958,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:10:45.212Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-bd585f68d309",
@@ -5991,7 +6048,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:10:45.211Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-1ac84fca8685",
@@ -6075,7 +6133,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:10:45.207Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-7b6314e027c9",
@@ -6259,7 +6318,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:10:45.205Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-693ff9173d0d",
@@ -6510,7 +6570,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:10:45.201Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-290187679e7b",
@@ -7394,7 +7455,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:10:45.189Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-d4ee60523e1a",
@@ -7491,7 +7553,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:10:45.184Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-4a41510f5436",
@@ -7575,7 +7638,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:10:45.182Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-2687b7d1fbc1",
@@ -7664,7 +7728,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:10:45.181Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-502215d634cb",
@@ -8178,7 +8243,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:10:45.172Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-a55c036ebf65",
@@ -8262,7 +8328,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:10:45.172Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-c8df33e08d82",
@@ -8346,7 +8413,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:10:45.171Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-c33b784bf8f0",
@@ -8430,7 +8498,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:10:45.170Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-12046a8b3ea0",
@@ -8514,7 +8583,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:10:45.169Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-1cb19163d193",
@@ -8598,7 +8668,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:10:45.168Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-99250e075888",
@@ -8682,7 +8753,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:10:45.167Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-4abeaf3ad96e",
@@ -8766,7 +8838,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:10:45.166Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-dd7ea43820aa",
@@ -8850,7 +8923,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:10:45.165Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-3a6708c8c67d",
@@ -9810,7 +9884,8 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T21:10:45.147Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-298e0e4c76ab",
@@ -10515,7 +10590,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:10:45.136Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-3507ccd7075a",
@@ -10599,7 +10675,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:10:45.133Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-557f1ebb9f2b",
@@ -10683,7 +10760,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:10:45.132Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-dc2ee83835b4",
@@ -10767,7 +10845,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:10:45.131Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-de2222a81d5f",
@@ -10851,7 +10930,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:10:45.130Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-f4c2377113fb",
@@ -11108,7 +11188,8 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T21:10:45.125Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-6a3d1e5d4c87",
@@ -11365,7 +11446,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:10:45.122Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-81d8e302fb7a",
@@ -11686,7 +11768,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:10:45.116Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-396790749754",
@@ -12105,7 +12188,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:10:45.110Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-a7d09d67fb47",
@@ -12273,7 +12357,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:10:45.107Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-8a0975da4093",
@@ -12525,7 +12610,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:10:45.099Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-1a6290b5249d",
@@ -12609,7 +12695,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:10:45.099Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-6010a5e5d89a",
@@ -12693,7 +12780,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:10:45.098Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-5cef42b878d8",
@@ -13791,7 +13879,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:10:45.076Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-a061ace32aea",
@@ -13861,7 +13950,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:10:45.075Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-00f6e6b0ef92",
@@ -14429,11 +14519,28 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-6fe9c461"
+          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-6fe9c461",
+          "costruzioni-di-tetto-piatto-100-anker-swiss-ticino-ag-kloten-b14575b5",
+          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5"
+        ],
+        "en": [
+          "flat-roof-builders-100-anker-swiss-ticino-ag-kloten-b14575b5",
+          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5"
+        ],
+        "de": [
+          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5"
+        ],
+        "fr": [
+          "constructeurs-de-toits-plats-100-anker-swiss-ticino-ag-kloten-b14575b5",
+          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5"
         ]
       },
       "previousSlugs": [
-        "flachdachbauer-100-anker-swiss-ticino-ag-kloten-6fe9c461"
+        "flachdachbauer-100-anker-swiss-ticino-ag-kloten-6fe9c461",
+        "costruzioni-di-tetto-piatto-100-anker-swiss-ticino-ag-kloten-b14575b5",
+        "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5",
+        "flat-roof-builders-100-anker-swiss-ticino-ag-kloten-b14575b5",
+        "constructeurs-de-toits-plats-100-anker-swiss-ticino-ag-kloten-b14575b5"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -14451,7 +14558,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:10:45.056Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-21T21:43:48.414Z"
+      "firstSeenAt": "2026-11-21T21:43:48.414Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "costruzioni-di-tetto-piatto-100-anker-swiss-ticino-ag-kloten-b14575b5": "ZH",
+          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-6fe9c461": "ZH",
+          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5": "ZH"
+        },
+        "en": {
+          "flat-roof-builders-100-anker-swiss-ticino-ag-kloten-b14575b5": "ZH",
+          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5": "ZH"
+        },
+        "de": {
+          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5": "ZH"
+        },
+        "fr": {
+          "constructeurs-de-toits-plats-100-anker-swiss-ticino-ag-kloten-b14575b5": "ZH",
+          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5": "ZH"
+        }
+      }
     },
     {
       "id": "anker-swiss-879b99f7f2e5",
@@ -14787,7 +14912,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:10:45.043Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-c7f2a4623521",
@@ -15128,97 +15254,6 @@
       "crawlerMissAt": "2026-12-19T21:10:45.353Z"
     },
     {
-      "id": "anker-swiss-b14575b5c372",
-      "slug": "costruzioni-di-tetto-piatto-100-anker-swiss-ticino-ag-kloten-b14575b5",
-      "slugByLocale": {
-        "it": "costruzioni-di-tetto-piatto-100-anker-swiss-ticino-ag-kloten-b14575b5",
-        "en": "flat-roof-builders-100-anker-swiss-ticino-ag-kloten-b14575b5",
-        "de": "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5",
-        "fr": "constructeurs-de-toits-plats-100-anker-swiss-ticino-ag-kloten-b14575b5"
-      },
-      "slugDisambiguator": "b14575b5",
-      "company": "Anker Swiss Ticino AG",
-      "companyKey": "anker-swiss",
-      "companyDomain": "anker-swiss.ch",
-      "title": "Flachdachbauer 100%",
-      "titleByLocale": {
-        "it": "Costruzioni di tetto piatto 100%",
-        "en": "Flat roof builders 100%",
-        "de": "Flachdachbauer 100%",
-        "fr": "Constructeurs de toits plats 100%"
-      },
-      "description": "Flachdachbauer 100%\nWir bringen zusammen, was zusammen gehört!\nDie Anker Gruppe startete im April 2021 mit zwei Personen – nun sind wir bereits auf 5 Standorte gewachsen. Willst du auch Teil eines zukunftsorientierten Unternehmens sein?\nAb sofort oder nach Vereinbarung suchen wir für eine Temporär- oder Festanstellung eine/n Mehr als 3 Jahre Erfahrung als Flachdachbauer\nDeine Herausforderung:\n- Flachdach Bitumen\nDas bringst Du mit:\n- Mehr als 3 Jahre Erfahrung als Flachdachbauer\n- Hohe Leistungsbereitschaft und Flexibilität\n- Pünktlichkeit und Zuverlässigkeit\n- Selbständige, zuverlässige und exakte Arbeitsweise\nWas wir Dir bieten:\n- Tolles Arbeitsklima\n- Variable Zahlungen bei temporären Einsätzen (Monatlich oder Wöchentlich wählbar)\n- Bekannte Kunden\n- Schnell wachsendes Unternehmen\n- Langfristige Einsätze\n- Attraktive Anstellungsbedingungen mit gutem Lohn\n- Ein Team welches für Dich und deine Bedürfnisse da ist\nKontakt\nVincenzo Morreone\nTelefon: +41417286664\nE-Mail: v.morreone@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nFlachdachbauer\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nMehr als 3 Jahre\n- Sprachen\nDeutsch, Italienisch",
-      "descriptionByLocale": {
-        "it": "Costruzioni di tetto piatto 100%\nRiuniamo ciò che appartiene insieme!\nIl Gruppo Anker ha iniziato nell'aprile del 2021 con due persone, ora siamo già cresciuti in 5 sedi. Vuoi anche far parte di una società orientata al futuro?\nD'ora in poi o d'accordo stiamo cercando un lavoro temporaneo o permanente più di 3 anni di esperienza come costruttore di tetti piano\nLa tua sfida:\n- Piatto tetto bitumen\nQuesto è ciò che portate con voi:\n- Più di 3 anni di esperienza come costruttore di tetto piano\n- Elevate prestazioni e flessibilità\n- puntualità e affidabilità\n- Metodo di lavoro indipendente, affidabile e preciso\nCosa ti offriamo:\n- Grande ambiente di lavoro\n- Pagamenti variabili per le scommesse temporanee (scelta mensile o settimanale)\n- Clienti noti\n- Società in rapida crescita\n- Distribuzioni a lungo termine\n- Condizioni di lavoro attraenti con una buona retribuzione\n- Una squadra che è lì per te e le tue esigenze\nInformazioni di contatto\nVincenzo Morreone\nTelefono: +41417286664\nEmail: v.morreone@anker-swiss.ch\n- Facebook\n- Iodio\n- Xing\n- Settore\nCostruzioni di tetto piani\n- Inizio del lavoro\nAccordo\n- Esperienza professionale\nPiù di 3 anni\n- Lingue\ntedesco, italiano",
-        "en": "Flat roof builders 100%\nWe bring together what belongs together!\nThe Anker Group started in April 2021 with two people – now we have already grown to 5 locations. Do you also want to be part of a future-oriented company?\nFrom now on or by agreement we are looking for a temporary or permanent employment more than 3 years of experience as a flat roof builder\nYour challenge:\n- Flat roof bitumen\nThis is what you bring with you:\n- More than 3 years of experience as a flat roof builder\n- High performance and flexibility\n- Punctuality and reliability\n- Independent, reliable and exact working method\nWhat we offer you:\n- Great working environment\n- Variable payments for temporary bets (monthly or weekly selectable)\n- Known customers\n- Fast-growing company\n- Long-term deployments\n- Attractive employment conditions with good pay\n- A team that is there for you and your needs\nContact details\nVincenzo Morreone\nTelephone: +41417286664\nEmail: v.morreone@anker-swiss.ch\n- Facebook\n- lindine\n- Xing\n- Sector\nFlat roof builders\n- Start of work\nBy agreement\n- Professional experience\nMore than 3 years\n- Languages\nGerman, Italian",
-        "de": "Flachdachbauer 100%\nWir bringen zusammen, was zusammen gehört!\nDie Anker Gruppe startete im April 2021 mit zwei Personen – nun sind wir bereits auf 5 Standorte gewachsen. Willst du auch Teil eines zukunftsorientierten Unternehmens sein?\nAb sofort oder nach Vereinbarung suchen wir für eine Temporär- oder Festanstellung eine/n Mehr als 3 Jahre Erfahrung als Flachdachbauer\nDeine Herausforderung:\n- Flachdach Bitumen\nDas bringst Du mit:\n- Mehr als 3 Jahre Erfahrung als Flachdachbauer\n- Hohe Leistungsbereitschaft und Flexibilität\n- Pünktlichkeit und Zuverlässigkeit\n- Selbständige, zuverlässige und exakte Arbeitsweise\nWas wir Dir bieten:\n- Tolles Arbeitsklima\n- Variable Zahlungen bei temporären Einsätzen (Monatlich oder Wöchentlich wählbar)\n- Bekannte Kunden\n- Schnell wachsendes Unternehmen\n- Langfristige Einsätze\n- Attraktive Anstellungsbedingungen mit gutem Lohn\n- Ein Team welches für Dich und deine Bedürfnisse da ist\nKontakt\nVincenzo Morreone\nTelefon: +41417286664\nE-Mail: v.morreone@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nFlachdachbauer\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nMehr als 3 Jahre\n- Sprachen\nDeutsch, Italienisch",
-        "fr": "Constructeurs de toits plats 100%\nNous réunissons ce qui nous appartient !\nLe groupe Anker a commencé en avril 2021 avec deux personnes – maintenant nous avons déjà augmenté à 5 emplacements. Voulez-vous aussi faire partie d'une entreprise tournée vers l'avenir?\nÀ partir de maintenant ou par accord, nous recherchons un emploi temporaire ou permanent de plus de 3 ans d'expérience en tant que constructeur de toit plat\nVotre défi :\n- Bitume plat du toit\nVoici ce que vous apportez avec vous :\n- Plus de 3 ans d'expérience en tant que constructeur de toit plat\n- Haute performance et flexibilité\n- Ponctualité et fiabilité\n- Méthode de travail indépendante, fiable et exacte\nCe que nous vous offrons:\n- Grand environnement de travail\n- Paiements variables pour les paris temporaires (mensuels ou hebdomadaires sélectionnables)\n- Clients connus\n- Société à croissance rapide\n- Déploiements à long terme\n- Conditions d'emploi attrayantes et bien rémunérées\n- Une équipe qui est là pour vous et vos besoins\nCoordonnées\nVincenzo Morreone\nTéléphone: +41417286664\nCourriel: v.morreone@anker-swiss.ch\n- Facebook\n- lindine\n- Xing\n- Secteur\nConstructeurs de toits plats\n- Début des travaux\nPar accord\n- Expérience professionnelle\nPlus de 3 ans\n- Langues\nAllemand, italien"
-      },
-      "location": "Kloten",
-      "canton": "ZH",
-      "url": "https://anker-swiss.ch/stellen/flachdachbauer-1625211/",
-      "source": "Anker Swiss Ticino AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:20.932Z",
-      "addressLocality": "Kloten",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8302",
-      "streetAddress": "Kloten",
-      "category": "engineering",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-19T10:05:09+01:00",
-      "postedDate": "2026-11-19T10:05:09+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://anker-swiss.ch/stellen/flachdachbauer-1625211/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5",
-        "flachdachbauer-100-anker-swiss-ticino-ag-kloten-6fe9c461"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-6fe9c461",
-          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5"
-        ],
-        "en": [
-          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5"
-        ],
-        "de": [
-          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-6fe9c461"
-        ],
-        "fr": [
-          "flachdachbauer-100-anker-swiss-ticino-ag-kloten-b14575b5"
-        ]
-      },
-      "firstSeenAt": "2026-11-21T21:43:48.414Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "reported",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T00:11:20.932Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:10:45.353Z"
-    },
-    {
       "id": "anker-swiss-65ce4c4a8457",
       "slug": "pavimento-parquet-posa-100-anker-swiss-ticino-ag-appenzell-65ce4c4a",
       "slugByLocale": {
@@ -15302,7 +15337,8 @@
       "validThrough": "2027-02-18T00:11:20.931Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:10:45.353Z"
+      "crawlerMissAt": "2026-12-19T21:10:45.353Z",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-853046961887",
@@ -15474,7 +15510,8 @@
       "validThrough": "2027-02-18T00:11:20.928Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:10:45.353Z"
+      "crawlerMissAt": "2026-12-19T21:10:45.353Z",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-b306c2b1e94c",
@@ -15724,111 +15761,6 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T00:11:20.924Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:10:45.353Z"
-    },
-    {
-      "id": "anker-swiss-67268016467f",
-      "slug": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-9dd8f36547",
-      "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-9dd8f36547",
-        "en": "electrical-installer-100-anker-swiss-ticino-ag-bern-67268016",
-        "de": "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016",
-        "fr": "installateur-electrique-100-anker-swiss-ticino-ag-bern-67268016"
-      },
-      "slugDisambiguator": "67268016",
-      "company": "Anker Swiss Ticino AG",
-      "companyKey": "anker-swiss",
-      "companyDomain": "anker-swiss.ch",
-      "title": "Elektroinstallateur 100%",
-      "titleByLocale": {
-        "it": "Installatore/trice elettrico/a 100%",
-        "en": "Electrical Installer 100%",
-        "de": "Elektroinstallateur 100%",
-        "fr": "Installateur électrique 100%"
-      },
-      "description": "Elektroinstallateur 100%\nWir bringen zusammen, was zusammen gehört!\nDie Anker Gruppe startete im April 2021 mit zwei Personen – nun sind wir bereits auf 5 Standorte gewachsen. Willst du auch Teil eines zukunftsorientierten Unternehmens sein?\nAb sofort oder nach Vereinbarung suchen wir für eine Temporäranstellung eine/n Elektroinstallateur EFZ\nDeine Herausforderung:\n- Alarmanlagen Montage\n- EIB (Bus-Systeme)\n- HLK verdrahten\n- Schaltanlagenbau\n- Verkabelung\n- SPS programmieren\n- Wärmeapparate\n- Trassemontage\n- Servicearbeiten\n- Allgemeine Installationen\n- Einlegen Rohbau\n- Feuermeldeanlagen (Brandschutz)\n- Neubau\n- Spitzen,Fräsen,Schlitzen\n- Umbau\n- Unterhaltsarbeiten\n- Plan-, Schemalesen\nDas bringst Du mit:\n- Elektroinstallateur EFZ\n- Hohe Leistungsbereitschaft und Flexibilität\n- Pünktlichkeit und Zuverlässigkeit\n- Selbständige, zuverlässige und exakte Arbeitsweise\nWas wir Dir bieten:\n- Tolles Arbeitsklima\n- Variable Zahlungen bei temporären Einsätzen (Monatlich oder Wöchentlich wählbar)\n- Bekannte Kunden\n- Schnell wachsendes Unternehmen\n- Langfristige Einsätze\n- Attraktive Anstellungsbedingungen mit gutem Lohn\n- Ein Team welches für Dich und deine Bedürfnisse da ist\nKontakt\nCarola Capelli\nTelefon: +41315523604\nE-Mail: c.capelli@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nElektroinstallateur\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nMehr als 3 Jahre\n- Sprachen\nCH, Deutsch",
-      "descriptionByLocale": {
-        "it": "Installatore elettrico 100%\nRiuniamo ciò che appartiene insieme!\nIl Gruppo Anker ha iniziato nell'aprile del 2021 con due persone, ora siamo già cresciuti in 5 sedi. Vuoi anche far parte di una società orientata al futuro?\nD'ora in poi o d'accordo stiamo cercando un installatore elettrico EFZ per un impiego temporaneo\nLa tua sfida:\n- Installazione del sistema di allarme\n- BEI (sistemi di autobus)\n- HVAC cablato\n- Impianti di commutazione\n- cablaggio\n- Programmazione PLC\n- Riscaldatori\n- Montaggio del percorso\n- Lavoro di servizio\n- Impianti generali\n- Inserire la shell\n- Sistemi di rilevamento incendi (protezione antincendio)\n- Nuova costruzione\n- Suggerimenti, mulini, slot\n- Lavoro di conversione\n- Lavori di manutenzione\n- Pianificazione, lettura schematica\nQuesto è ciò che portate con voi:\n- Installatore elettrico EFZ\n- Elevate prestazioni e flessibilità\n- puntualità e affidabilità\n- Metodo di lavoro indipendente, affidabile e preciso\nCosa ti offriamo:\n- Grande ambiente di lavoro\n- Pagamenti variabili per operazioni temporanee (scelta mensile o settimanale)\n- Clienti noti\n- Società in rapida crescita\n- Distribuzioni a lungo termine\n- Condizioni di lavoro attraenti con una buona retribuzione\n- Una squadra che è lì per voi e le vostre esigenze\nInformazioni di contatto\nCarola Capelli\nTelefono: +41315523604\nEmail: c.capelli@anker-swiss.ch\n- Facebook\n- Iodio\n- Xing\n- Settore\nInstallatori elettrici\n- Inizio del lavoro\nAccordo\n- Esperienza professionale\nPiù di 3 anni\n- Lingue\nCH, tedesco",
-        "en": "Electrical Installer 100%\nWe bring together what belongs together!\nThe Anker Group started in April 2021 with two people – now we have already grown to 5 locations. Do you also want to be part of a future-oriented company?\nFrom now on or by agreement we are looking for an electrical installer EFZ for temporary employment\nYour challenge:\n- Alarm system installation\n- EIB (bus systems)\n- HVAC wired\n- Switchgear installations\n- Wiring\n- PLC programming\n- Heaters\n- Path assembly\n- Service work\n- General installations\n- Inset shell\n- Fire detection systems (fire protection)\n- New construction\n- Tips, mills, slots\n- Conversion work\n- Maintenance work\n- Planning, schematic reading\nThis is what you bring with you:\n- Electrical installer EFZ\n- High performance and flexibility\n- Punctuality and reliability\n- Independent, reliable and exact working method\nWhat we offer you:\n- Great working environment\n- Variable payments for temporary operations (monthly or weekly selectable)\n- Known customers\n- Fast-growing company\n- Long-term deployments\n- Attractive employment conditions with good pay\n- A team that is there for you and your needs\nContact details\nCarola Capelli\nTelephone: +41315523604\nEmail: c.capelli@anker-swiss.ch\n- Facebook\n- lindine\n- Xing\n- Sector\nElectrical installers\n- Start of work\nBy agreement\n- Professional experience\nMore than 3 years\n- Languages\nCH, German",
-        "de": "Elektroinstallateur 100%\nWir bringen zusammen, was zusammen gehört!\nDie Anker Gruppe startete im April 2021 mit zwei Personen – nun sind wir bereits auf 5 Standorte gewachsen. Willst du auch Teil eines zukunftsorientierten Unternehmens sein?\nAb sofort oder nach Vereinbarung suchen wir für eine Temporäranstellung eine/n Elektroinstallateur EFZ\nDeine Herausforderung:\n- Alarmanlagen Montage\n- EIB (Bus-Systeme)\n- HLK verdrahten\n- Schaltanlagenbau\n- Verkabelung\n- SPS programmieren\n- Wärmeapparate\n- Trassemontage\n- Servicearbeiten\n- Allgemeine Installationen\n- Einlegen Rohbau\n- Feuermeldeanlagen (Brandschutz)\n- Neubau\n- Spitzen,Fräsen,Schlitzen\n- Umbau\n- Unterhaltsarbeiten\n- Plan-, Schemalesen\nDas bringst Du mit:\n- Elektroinstallateur EFZ\n- Hohe Leistungsbereitschaft und Flexibilität\n- Pünktlichkeit und Zuverlässigkeit\n- Selbständige, zuverlässige und exakte Arbeitsweise\nWas wir Dir bieten:\n- Tolles Arbeitsklima\n- Variable Zahlungen bei temporären Einsätzen (Monatlich oder Wöchentlich wählbar)\n- Bekannte Kunden\n- Schnell wachsendes Unternehmen\n- Langfristige Einsätze\n- Attraktive Anstellungsbedingungen mit gutem Lohn\n- Ein Team welches für Dich und deine Bedürfnisse da ist\nKontakt\nCarola Capelli\nTelefon: +41315523604\nE-Mail: c.capelli@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nElektroinstallateur\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nMehr als 3 Jahre\n- Sprachen\nCH, Deutsch",
-        "fr": "Installateur électrique 100%\nNous réunissons ce qui nous appartient !\nLe groupe Anker a commencé en avril 2021 avec deux personnes – maintenant nous avons déjà augmenté à 5 emplacements. Voulez-vous aussi faire partie d'une entreprise tournée vers l'avenir?\nA partir de maintenant ou par accord nous recherchons un installateur électrique EFZ pour un emploi temporaire\nVotre défi :\n- Installation du système d'alarme\n- BEI (systèmes de bus)\n- HVAC câblé\n- Installations de commutation\n- Câblé\n- Programmation PLC\n- Chauffe- chaleur\n- Montage de la trajectoire\n- Travaux de services\n- Installations générales\n- Coque encastrée\n- Systèmes de détection des incendies (protection contre les incendies)\n- Nouvelle construction\n- Conseils, moulins, fentes\n- Travaux de conversion\n- Travaux d ' entretien\n- Planification, lecture schématique\nC'est ce que vous apportez avec vous :\n- Installateur électrique EFZ\n- Haute performance et flexibilité\n- Ponctualité et fiabilité\n- Méthode de travail indépendante, fiable et exacte\nCe que nous vous offrons:\n- Grand environnement de travail\n- Paiements variables pour les opérations temporaires (mensuelles ou hebdomadaires)\n- Clients connus\n- Société à croissance rapide\n- Déploiements à long terme\n- Conditions d'emploi attrayantes et bien rémunérées\n- Une équipe qui est là pour vous et vos besoins\nCoordonnées\nCarola Capelli\nTéléphone: +41315523604\nCourriel: c.capelli@anker-swiss.ch\n- Facebook\n- lindine\n- Les\n- Secteur\nInstallateurs électriques\n- Début des travaux\nPar accord\n- Expérience professionnelle\nPlus de 3 ans\n- Langues\nCH, allemand"
-      },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://anker-swiss.ch/stellen/elektroinstallateur-1628863/",
-      "source": "Anker Swiss Ticino AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:20.923Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Bern",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-19T16:05:07+01:00",
-      "postedDate": "2026-11-19T16:05:07+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://anker-swiss.ch/stellen/elektroinstallateur-1628863/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724",
-        "elektroinstallateur-100-anker-swiss-ticino-ag-bern-622330ad",
-        "elektroinstallateur-100-anker-swiss-ticino-ag-bern-bc124d31",
-        "elektroinstallateur-100-anker-swiss-ticino-ag-bern-b09eb685",
-        "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8efce68c",
-        "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016",
-        "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724",
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-622330ad",
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-bc124d31",
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-b09eb685",
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8efce68c",
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016",
-          "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern"
-        ],
-        "en": [
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016"
-        ],
-        "de": [
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724",
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-622330ad",
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-bc124d31",
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-b09eb685",
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8efce68c"
-        ],
-        "fr": [
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016"
-        ]
-      },
-      "firstSeenAt": "2026-10-09T21:24:34.908Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T00:11:20.923Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-19T21:10:45.353Z"
@@ -16261,7 +16193,8 @@
       "validThrough": "2027-02-18T00:11:20.918Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:10:45.353Z"
+      "crawlerMissAt": "2026-12-19T21:10:45.353Z",
+      "needsRetranslation": true
     },
     {
       "id": "anker-swiss-610157e1d33a",

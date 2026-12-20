@@ -20,8 +20,7 @@ describe('Privatklinik Obach crawler parser', () => {
       expect(matchesPrivatklinikObachPosting({
         id: '744000146478439',
         location: { city: 'Solothurn' },
-        department: { label: 'Privatklinik Obach' },
-        customField: [{ fieldLabel: 'Department', valueLabel: 'Privatklinik Obach' }],
+        hospital: 'Privatklinik Obach',
       })).toBe(true);
     });
 

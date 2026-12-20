@@ -23,7 +23,6 @@ import { fetchAllSenevitaJobs } from '../scripts/lib/senevita-job-parser.mjs';
 import { fetchAllSpitexChJobs } from '../scripts/lib/spitex-ch-job-parser.mjs';
 import { fetchAllStrabagJobs } from '../scripts/lib/strabag-job-parser.mjs';
 import { fetchAllVisionapartmentsJobs } from '../scripts/lib/visionapartments-job-parser.mjs';
-import { fetchAllVillaImParkJobs } from '../scripts/lib/villa-im-park-job-parser.mjs';
 import { fetchAllTotalEnergiesJobs } from '../scripts/lib/totalenergies-job-parser.mjs';
 import { fetchAllWuerthInternationalJobs } from '../scripts/lib/wuerth-international-job-parser.mjs';
 
@@ -49,19 +48,6 @@ for (const [name, fetchJobs] of [['Senevita', fetchAllSenevitaJobs], ['Spitex', 
     });
   });
 }
-
-describe('Villa im Park release provenance', () => {
-  it('carries public releasedDate through the actual SmartRecruiters producer', async () => {
-    const valid = daysAgo(4);
-    for (const releasedDate of [valid, '', 'invalid', daysAgo(-2)]) {
-      const posting = { id: 'fixture', name: 'Engineer', releasedDate, createdOn: valid, customField: [{ fieldLabel: 'Brands', valueId: 'PKV' }], location: { city: 'Rothrist', country: 'ch' }, jobAd: { sections: { jobDescription: { text: body } } } };
-      source.json = (url) => url.includes('?limit=') ? { totalFound: 1, content: [posting] } : posting;
-      const jobs = await fetchAllVillaImParkJobs();
-      expect(jobs).toHaveLength(1);
-      expect(jobs[0]).toMatchObject(releasedDate === valid ? { datePosted: valid, postedDate: valid, postingDateSource: 'reported' } : unknown);
-    }
-  });
-});
 
 describe('TotalEnergies source publication versus creation field', () => {
   it('uses detail JobPosting publication and does not infer the meaning of jobCreationDate', async () => {

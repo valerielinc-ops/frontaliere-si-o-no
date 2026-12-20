@@ -1,6 +1,6 @@
 {
   "crawlerKey": "tether",
-  "assembledAt": "2026-12-19T22:43:05.730Z",
+  "assembledAt": "2026-12-20T11:21:20.600Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -682,7 +682,7 @@
       "slug": "responsabile-ai-expansion-tether-operations-lugano",
       "slugByLocale": {
         "it": "responsabile-ai-expansion-tether-operations-lugano",
-        "en": "head-of-ai-expansion-tether-operations-lugano",
+        "en": "head-of-ai-expansion-tether-ch",
         "de": "leiter-ai-expansion-tether-operations-lugano",
         "fr": "responsable-ai-expansion-tether-operations-lugano"
       },
@@ -731,7 +731,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "head-of-ai-expansion-tether-ch"
+          "head-of-ai-expansion-tether-operations-lugano"
         ],
         "it": [
           "head-of-ai-expansion-tether-ch"
@@ -747,7 +747,8 @@
         "responsabile-ai-expansion-tether-operations-lugano-ticino",
         "leiter-ai-expansion-tether-operations-lugano-ticino",
         "responsable-ai-expansion-tether-operations-lugano-ticino",
-        "head-of-ai-expansion-tether-ch"
+        "head-of-ai-expansion-tether-ch",
+        "head-of-ai-expansion-tether-operations-lugano"
       ],
       "firstSeenAt": "2026-10-01T21:15:18.739Z",
       "salaryMin": 79500,
@@ -766,7 +767,8 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:42:50.619Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tether-0bf772e02880",
@@ -929,7 +931,8 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:42:50.597Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tether-8bba40d8bd35",
@@ -1351,7 +1354,8 @@
       "streetAddress": "Berne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:42:50.401Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tether-1eff808f91d2",

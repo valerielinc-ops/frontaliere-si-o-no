@@ -626,10 +626,24 @@ describe('INTEGRA Biosciences — jobsAllData listing and Umantis detail pages',
     expect(isAuthoritativeEmptySnapshot(proven)).toBe(true);
     expect(authoritativeEmptySnapshotValidator(INTEGRA_BIOSCIENCES_COMPANY_NAME)(proven)).toBe(true);
     expect(fetchDetail).not.toHaveBeenCalled();
+  });
 
-    // A listing that could not be read is typed incomplete, never a zero.
+  it('proves a zero from a complete empty jobsAllData array', async () => {
+    const completeEmptyListing = '<script type="application/json" data-drupal-selector="drupal-settings-json">{"jobsAllData":[]}</script>';
+    const fetchDetail = vi.fn(async () => '');
+    const proven = await fetchAllIntegraBiosciencesJobs({ fetchListing: async () => completeEmptyListing, fetchDetail });
+
+    expect(proven).toEqual([]);
+    expect(isAuthoritativeEmptySnapshot(proven)).toBe(true);
+    expect(authoritativeEmptySnapshotValidator(INTEGRA_BIOSCIENCES_COMPANY_NAME)(proven)).toBe(true);
+    expect(fetchDetail).not.toHaveBeenCalled();
+  });
+
+  it('rejects an unread empty listing body instead of treating it as a zero', async () => {
+    const fetchDetail = vi.fn(async () => '');
     await expect(fetchAllIntegraBiosciencesJobs({ fetchListing: async () => '', fetchDetail }))
       .rejects.toMatchObject({ specListingFailure: true });
+    expect(fetchDetail).not.toHaveBeenCalled();
   });
 
   it('rejects the whole listing when a detail names another workplace', async () => {

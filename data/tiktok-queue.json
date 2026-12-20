@@ -1,4 +1,59 @@
 {
   "schemaVersion": 1,
-  "pending": []
+  "pending": [
+    {
+      "id": "article-2026-12-19",
+      "channel": "tiktok",
+      "kind": "article",
+      "day": "2026-12-19",
+      "caption": "10.000 euro non sono una franchigia generale\n\nLa soglia di 10.000 euro non è una franchigia generale per i nuovi frontalieri; il quadro CE serve per chiedere il credito d’imposta.\n\n💬 Hai già compilato il quadro CE?\n👉 Link in bio: frontaliereticino.ch\nVoce sintetica.\n\n#frontalieri #ticino #svizzera #lavoroinsvizzera #notizie #informazione",
+      "imageUrls": [
+        "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-19-0.jpg"
+      ],
+      "video": {
+        "url": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-19.mp4",
+        "bytes": 11701131,
+        "sha256": "71f8da963e252a60549f83eaed4a7f26e33d9e56a0fbcb9ad98033e2ec2cb0b4",
+        "durationMs": 50666,
+        "width": 1080,
+        "height": 1920,
+        "creativeVariant": "explainer-v1",
+        "explainer": {
+          "kitVersion": "2.0.0+d7354c92",
+          "voiceId": "supertonic-3/M4/molto-espressiva",
+          "voiceDirection": "supertonic-direction-2/molto-espressiva",
+          "hookMotif": "money",
+          "hookType": "titolo",
+          "qaOutcome": "ok · 16/16 superati",
+          "aiDisclosureInVideo": true
+        }
+      },
+      "ledgerEntries": [
+        {
+          "id": "frontaliere-tassazione-crediti-detrazioni",
+          "kind": "article",
+          "url": "https://frontaliereticino.ch/articoli-frontaliere/frontaliere-tassazione-crediti-detrazioni/?utm_source=tiktok&utm_medium=social&utm_campaign=tiktok_daily_article&utm_content=explainer-v1--frontaliere-tassazione-crediti-detrazioni",
+          "day": "2026-12-19",
+          "views": 4,
+          "creativeId": "explainer-v1",
+          "creativeBaseId": "explainer",
+          "creativeVariant": "explainer-v1",
+          "creativeLabel": "Video explainer con voce",
+          "kitVersion": "2.0.0+d7354c92",
+          "voiceId": "supertonic-3/M4/molto-espressiva",
+          "voiceDirection": "supertonic-direction-2/molto-espressiva",
+          "hookMotif": "money",
+          "hookType": "titolo",
+          "qaOutcome": "ok · 16/16 superati",
+          "aiDisclosureInVideo": true,
+          "creativeObjective": "attention-retention",
+          "creativeFormat": "video"
+        }
+      ],
+      "createdAt": "2026-12-20T11:36:59.855Z",
+      "expiresAt": "2026-12-21T23:36:59.855Z",
+      "story": true,
+      "aiDisclosureInVideo": true
+    }
+  ]
 }

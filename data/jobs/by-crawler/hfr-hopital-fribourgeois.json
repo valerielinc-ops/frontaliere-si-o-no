@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hfr-hopital-fribourgeois",
-  "assembledAt": "2026-12-19T21:27:06.059Z",
+  "assembledAt": "2026-12-20T10:56:46.151Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -83,7 +83,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:26:54.749Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-4f74c8067dc5",
@@ -566,7 +567,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:26:52.732Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-959146abc73a",
@@ -651,7 +653,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:26:52.309Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-1df5e95f3232",
@@ -819,7 +822,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:26:51.477Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-86dd599daf8a",
@@ -990,7 +994,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:26:50.637Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-2251c74ebe6c",
@@ -1132,17 +1137,25 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "medecin-assistant-e-hfr-hopital-fribourgeois-riaz"
+        "medecin-assistant-e-hfr-hopital-fribourgeois-riaz",
+        "medico-assistente-hopital-fribourgeois-hfr-riaz",
+        "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2",
+        "assistant-doctor-hopital-fribourgeois-hfr-riaz",
+        "assistenzarzt-in-hopital-fribourgeois-hfr-riaz"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "medecin-assistant-e-hfr-hopital-fribourgeois-riaz"
+          "medecin-assistant-e-hfr-hopital-fribourgeois-riaz",
+          "medico-assistente-hopital-fribourgeois-hfr-riaz",
+          "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2"
         ],
         "en": [
-          "medecin-assistant-e-hfr-hopital-fribourgeois-riaz"
+          "medecin-assistant-e-hfr-hopital-fribourgeois-riaz",
+          "assistant-doctor-hopital-fribourgeois-hfr-riaz"
         ],
         "de": [
-          "medecin-assistant-e-hfr-hopital-fribourgeois-riaz"
+          "medecin-assistant-e-hfr-hopital-fribourgeois-riaz",
+          "assistenzarzt-in-hopital-fribourgeois-hfr-riaz"
         ]
       },
       "firstSeenAt": "2026-11-13T21:42:59.573Z",
@@ -1161,7 +1174,20 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:26:49.832Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "medico-assistente-hopital-fribourgeois-hfr-riaz": "FR",
+          "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2": "FR"
+        },
+        "en": {
+          "assistant-doctor-hopital-fribourgeois-hfr-riaz": "FR"
+        },
+        "de": {
+          "assistenzarzt-in-hopital-fribourgeois-hfr-riaz": "FR"
+        }
+      }
     },
     {
       "id": "hfr-hopital-fribourgeois-a9ab7bb1278a",
@@ -1223,14 +1249,16 @@
         "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
         "head-of-clinic-hopital-fribourgeois-hfr-riaz-switzerland-ac9b51",
         "leiter-der-klinik-hopital-fribourgeois-hfr-riaz-switzerland-ac9b51",
-        "capo-della-clinica-hopital-fribourgeois-hfr-riaz"
+        "capo-della-clinica-hopital-fribourgeois-hfr-riaz",
+        "medico-capo-di-clinica-hopital-fribourgeois-hfr-riaz"
       ],
       "previousSlugsByLocale": {
         "it": [
           "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz",
           "capo-della-clinica-hopital-fribourgeois-hfr-riaz-switzerland-ac9b51",
           "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
-          "capo-della-clinica-hopital-fribourgeois-hfr-riaz"
+          "capo-della-clinica-hopital-fribourgeois-hfr-riaz",
+          "medico-capo-di-clinica-hopital-fribourgeois-hfr-riaz"
         ],
         "en": [
           "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz",
@@ -1259,124 +1287,25 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:26:49.399Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hfr-hopital-fribourgeois-b15f20fbf03b",
-      "slug": "medico-capo-di-clinica-hopital-fribourgeois-hfr-riaz",
-      "slugByLocale": {
-        "it": "medico-capo-di-clinica-hopital-fribourgeois-hfr-riaz",
-        "en": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
-        "de": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
-        "fr": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz"
-      },
-      "company": "Hôpital fribourgeois (HFR)",
-      "companyKey": "hfr-hopital-fribourgeois",
-      "companyDomain": "h-fr.ch",
-      "title": "Chef-fe de clinique",
-      "titleByLocale": {
-        "it": "Medico capo clinico",
-        "en": "Attending Physician",
-        "de": "Chefärztin / Chefarzt",
-        "fr": "Chef-fe de clinique"
-      },
-      "description": "Afin de compléter son équipe, la direction médicale recherche pour l’unité de la Permanence médicale de l ’HFR Riaz , un-e\n\n• Garantir une prise en charge de qualité des patients-es.\n\n• Participer à la formation et superviser étroitement les médecins-assistant-e-s et étudiant-e-s en médecine.\n\n• Contribuer au développement et à l'amélioration continue de la permanence.\n\n• Diplôme fédéral de médecin ou équivalent.\n\n• Titulaire d'un titre de spécialiste en médecine interne générale (ou en voie de l’obtenir) ou équivalent avec un intérêt marqué pour la médecine de premier recours.\n\n• Personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• Idéalement plusieurs années d’expérience en médecine interne générale\ndans une clinique A.\n\n• Maîtrise du français.",
-      "descriptionByLocale": {
-        "it": "Al fine di completare la propria équipe, la direzione medica ricerca per l'unità della Permanenza medica dell'HFR Riaz un-a\n\n• Garantire una presa in carico di qualità dei pazienti.\n\n• Partecipare alla formazione e supervisionare da vicino i medici assistenti e gli studenti in medicina.\n\n• Contribuire allo sviluppo e al miglioramento continuo della permanenza medica.\n\n• Diploma federale di medico o equivalente.\n\n• Titolo di specialista in medicina interna generale (o in via di ottenimento) o equivalente, con un marcato interesse per la medicina di primo accesso.\n\n• Personalità dinamica, aperta e collaborativa, con spirito d'iniziativa.\n\n• Idealmente pluriennale esperienza in medicina interna generale in una clinica A.\n\n• Ottima padronanza del francese.",
-        "en": "To complement its team, the medical management is looking for a\n\nfor the Medical Emergency Unit (Permanence médicale) of HFR Riaz\n\n• Ensuring high-quality care for patients.\n\n• Participating in training and closely supervising assistant physicians and medical students.\n\n• Contributing to the development and continuous improvement of the medical emergency unit.\n\n• Federal medical diploma or equivalent.\n\n• Specialist title in general internal medicine (or in the process of obtaining it) or equivalent, with a marked interest in first-contact medicine.\n\n• Dynamic, open and collegial personality, with initiative.\n\n• Ideally several years of experience in general internal medicine in a level A clinic.\n\n• Fluent French.",
-        "de": "Zur Ergänzung seines Teams sucht die ärztliche Leitung für die Einheit der Medizinischen Permanenz des HFR Riaz eine/n\n\n• Sicherstellung einer qualifizierten Versorgung der Patientinnen und Patienten.\n\n• Mitwirkung an der Ausbildung und enge Supervision der Assistenzärztinnen und Assistenzärzte sowie der Medizinstudierenden.\n\n• Beitrag zur Entwicklung und kontinuierlichen Verbesserung der Permanenz.\n\n• Eidgenössisches Arztdiplom oder gleichwertiger Abschluss.\n\n• Facharzttitel für Allgemeine Innere Medizin (oder im Erwerb thereof) oder gleichwertig, mit ausgeprägtem Interesse an der Erstkontaktmedizin.\n\n• Dynamische, offene und kollegiale Persönlichkeit mit Initiativefreude.\n\n• Idealerweise mehrjährige Erfahrung in Allgemeiner Innerer Medizin in einer Klinik A.\n\n• Sehr gute Beherrschung des Französischen.",
-        "fr": "Afin de compléter son équipe, la direction médicale recherche pour l’unité de la Permanence médicale de l ’HFR Riaz , un-e\n\n• Garantir une prise en charge de qualité des patients-es.\n\n• Participer à la formation et superviser étroitement les médecins-assistant-e-s et étudiant-e-s en médecine.\n\n• Contribuer au développement et à l'amélioration continue de la permanence.\n\n• Diplôme fédéral de médecin ou équivalent.\n\n• Titulaire d'un titre de spécialiste en médecine interne générale (ou en voie de l’obtenir) ou équivalent avec un intérêt marqué pour la médecine de premier recours.\n\n• Personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• Idéalement plusieurs années d’expérience en médecine interne générale\ndans une clinique A.\n\n• Maîtrise du français."
-      },
-      "needsRetranslation": false,
-      "location": "Riaz, Switzerland",
-      "canton": "FR",
-      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
-      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:48.987Z",
-      "addressLocality": "Riaz",
-      "addressRegion": "FR",
-      "streetAddress": "Riaz",
-      "postalCode": "1632",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-17T14:15:54+00:00",
-      "postedDate": "2026-11-17T14:15:54+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
-      "jobReqId": "1646",
-      "externalId": "1646",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Diploma federale di medico o equivalente",
-          "Personalità dinamica, aperta e collaborativa, con spirito d'iniziativa",
-          "Idealmente pluriennale esperienza in medicina interna generale in una clinica A",
-          "Ottima conoscenza del francese",
-          "Idealmente diversi anni di esperienza in medicina interna generale in una clinica A.",
-          "Padronanza del francese.",
-          "Titolo di specialista in medicina interna generale (o in via di ottenimento) o equivalente",
-          "Marcato interesse per la medicina di primo accesso"
-        ],
-        "en": [
-          "Federal doctor's diploma or equivalent",
-          "Dynamic, open and collegial personality, with initiative",
-          "Ideally several years of experience in general internal medicine in a clinic A",
-          "Fluency in French",
-          "Ideally several years of experience in general internal medicine in a clinic A.",
-          "Federal medical diploma or equivalent",
-          "Specialist title in general internal medicine (or in the process of obtaining it) or equivalent",
-          "Marked interest in first-contact medicine"
-        ],
-        "de": [
-          "Eidgenössisches Arztdiplom oder gleichwertiger Abschluss",
-          "Dynamische, offene und kollegiale Persönlichkeit mit Initiativefreude",
-          "Idealerweise mehrjährige Erfahrung in der Allgemeinen Inneren Medizin in einer Klinik A",
-          "Gute Beherrschung des Französischen",
-          "Facharzttitel für Allgemeine Innere Medizin (oder im Erwerb) oder gleichwertig",
-          "Ausgeprägtes Interesse an der Erstkontaktmedizin",
-          "Idealerweise mehrjährige Erfahrung in Allgemeiner Innerer Medizin in einer Klinik A",
-          "Sehr gute Beherrschung des Französischen"
-        ]
-      },
-      "previousSlugs": [
-        "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2"
-        ]
-      },
-      "firstSeenAt": "2026-11-13T21:42:58.586Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "medico-capo-di-clinica-hopital-fribourgeois-hfr-riaz": "FR",
+          "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2": "FR"
+        },
+        "en": {
+          "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2": "FR"
+        },
+        "de": {
+          "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2": "FR"
         }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:26:48.987Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "hfr-hopital-fribourgeois-1e6bbcb48efb",
-      "slug": "terapeuta-del-lavoro-hopital-fribourgeois-hfr-fribourg",
+      "slug": "terapeuta-del-lavoro-hopital-fribourgeois-hfr-tafers",
       "slugByLocale": {
-        "it": "terapeuta-del-lavoro-hopital-fribourgeois-hfr-fribourg",
+        "it": "terapeuta-del-lavoro-hopital-fribourgeois-hfr-tafers",
         "en": "occupational-therapist-hopital-fribourgeois-hfr-fribourg",
         "de": "ergotherapeut-hopital-fribourgeois-hfr-fribourg",
         "fr": "ergotherapeute-hfr-hopital-fribourgeois-tafers"
@@ -1427,12 +1356,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "ergotherapeute-hfr-hopital-fribourgeois-fribourg",
-        "ergotherapeute-hfr-hopital-fribourgeois-tafers"
+        "ergotherapeute-hfr-hopital-fribourgeois-tafers",
+        "terapeuta-del-lavoro-hopital-fribourgeois-hfr-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
           "ergotherapeute-hfr-hopital-fribourgeois-fribourg",
-          "ergotherapeute-hfr-hopital-fribourgeois-tafers"
+          "ergotherapeute-hfr-hopital-fribourgeois-tafers",
+          "terapeuta-del-lavoro-hopital-fribourgeois-hfr-fribourg"
         ],
         "en": [
           "ergotherapeute-hfr-hopital-fribourgeois-fribourg"
@@ -1460,7 +1391,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:26:48.592Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-33d8351effa7",
@@ -1631,7 +1563,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:26:47.797Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-7d34f7158e89",
@@ -2050,7 +1983,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T21:26:45.748Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-e3926d8b37c7",
@@ -2137,7 +2071,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:26:45.333Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-b469153c9ca6",
@@ -2225,12 +2160,16 @@
       },
       "previousSlugs": [
         "ergotherapeute-hfr-hopital-fribourgeois-riaz",
-        "ergoterapista-hopital-fribourgeois-hfr-riaz"
+        "ergoterapista-hopital-fribourgeois-hfr-riaz",
+        "ergoterapista-hopital-fribourgeois-hfr-riaz-31b63f50e9",
+        "ergotherapeute-hfr-hopital-fribourgeois-riaz-2"
       ],
       "previousSlugsByLocale": {
         "it": [
           "ergotherapeute-hfr-hopital-fribourgeois-riaz",
-          "ergoterapista-hopital-fribourgeois-hfr-riaz"
+          "ergoterapista-hopital-fribourgeois-hfr-riaz",
+          "ergoterapista-hopital-fribourgeois-hfr-riaz-31b63f50e9",
+          "ergotherapeute-hfr-hopital-fribourgeois-riaz-2"
         ]
       },
       "firstSeenAt": "2026-12-15T13:44:34.949Z",
@@ -2249,235 +2188,21 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:26:44.943Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hfr-hopital-fribourgeois-2f05d1b37c22",
-      "slug": "ergoterapista-hopital-fribourgeois-hfr-riaz-31b63f50e9",
-      "slugByLocale": {
-        "it": "ergoterapista-hopital-fribourgeois-hfr-riaz-31b63f50e9",
-        "en": "occupational-therapist-hopital-fribourgeois-hfr-riaz",
-        "de": "ergotherapeut-in-hopital-fribourgeois-hfr-riaz",
-        "fr": "ergotherapeute-hfr-hopital-fribourgeois-riaz"
-      },
-      "company": "Hôpital fribourgeois (HFR)",
-      "companyKey": "hfr-hopital-fribourgeois",
-      "companyDomain": "h-fr.ch",
-      "title": "Ergothérapeute",
-      "titleByLocale": {
-        "it": "Ergoterapista",
-        "en": "Occupational Therapist",
-        "de": "Ergotherapeut/in",
-        "fr": "Ergothérapeute"
-      },
-      "description": "• Garantir des prestations thérapeutiques de qualité dans le cadre de l’activité hospitalière, en médecine gériatrique aigue et et en réadaptation gériatrique.\n\n• Prises en charge ambulatoire pédiatrique\n\n• Participer aux projets du service d'ergothérapie / physiothérapie HFR.\n\n• Rechercher et appliquer les guides de bonnes pratiques.\n\n• Développer et pérenniser le travail interdisciplinaire.\n\n• Favoriser la qualité des prestations à travers le duo ergothérapeute - physiothérapeute.\n\n• Contribuer aux changements en proposant des améliorations.\n\n• Contribuer à la promotion de la profession.\n\n• diplôme d'ergothérapeute reconnu au niveau suisse (reconnaissance Croix-Rouge)\n\n• expérience en milieu hospitalier et en réadaptation un atout\n\n• expérience en pédiatrie (troubles de l’apprentissage, troubles neurodévelopementaux)\n\n• maîtrise de la langue française, connaissances de la langue allemande un atout\n\n• facilité acec les outils informatiques\n\n• autonomie et capacité d'organisation\n\n• sens des responsabilités\n\n• qualités relationnelles et sens de la communication\n\n• flexibilité et dynamisme",
-      "descriptionByLocale": {
-        "it": "Compiti\n\n- Garantire prestazioni terapeutiche di qualità nell'ambito dell'attività ospedaliera, in geriatria acuta e in riabilitazione geriatrica.\n- Presa in carico ambulatoriale pediatrica\n- Partecipare ai progetti del servizio ergoterapia / fisioterapia dell'HFR.\n- Ricercare e applicare le linee guida delle buone pratiche.\n- Sviluppare e consolidare il lavoro interdisciplinare.\n- Favorire la qualità delle prestazioni attraverso il duo ergoterapista - fisioterapista.\n- Contribuire ai cambiamenti proponendo miglioramenti.\n- Contribuire alla promozione della professione.\n\nProfilo ricercato\n\n- diploma di ergoterapista riconosciuto a livello svizzero (riconoscimento Croce Rossa)\n- esperienza in ambiente ospedaliero e in riabilitazione: un vantaggio\n- esperienza in pediatria (disturbi dell'apprendimento, disturbi neuroevolutivi)\n- padronanza della lingua francese, conoscenze della lingua tedesca: un vantaggio\n- facilità con gli strumenti informatici\n- autonomia e capacità organizzativa\n- senso di responsabilità\n- qualità relazionali e senso della comunicazione\n- flessibilità e dinamismo",
-        "en": "Responsibilities\n\n- Ensure quality therapeutic services within hospital activity, in acute geriatric medicine and geriatric rehabilitation.\n- Outpatient paediatric caseload\n- Participate in projects of the HFR occupational therapy / physiotherapy department.\n- Research and apply good practice guidelines.\n- Develop and sustain interdisciplinary collaboration.\n- Promote the quality of services through the occupational therapist - physiotherapist duo.\n- Contribute to change by proposing improvements.\n- Contribute to the promotion of the profession.\n\nDesired profile\n\n- Occupational therapist diploma recognised at Swiss level (Red Cross recognition)\n- Experience in a hospital setting and in rehabilitation is an asset\n- Experience in paediatrics (learning disorders, neurodevelopmental disorders)\n- Mastery of French, knowledge of German is an asset\n- Ease with IT tools\n- Autonomy and organisational skills\n- Sense of responsibility\n- Interpersonal skills and communication skills\n- Flexibility and dynamism",
-        "de": "Aufgaben\n\n- Sicherstellung qualitativ hochwertiger therapeutischer Leistungen im Rahmen der Hospitalaktivität, in der Akutgeriatrie und in der geriatriischen Rehabilitation.\n- Ambulante Betreuungen im paediatrischen Bereich\n- Mitwirkung an den Projekten des Dienstes Ergotherapie / Physiotherapie HFR.\n- Recherche und Anwendung von Leitlinien und Good-Practice-Richtlinien.\n- Entwicklung und Verstetigung der interdisziplinären Zusammenarbeit.\n- Förderung der Qualität der Leistungen durch das Duo Ergotherapeut/in - Physiotherapeut/in.\n- Mitwirkung an Veränderungen durch Vorschläge zur Verbesserung.\n- Mitwirkung an der Förderung des Berufs.\n\nGesuchtes Profil\n\n- Diplom als Ergotherapeut/in, auf Schweizer Niveau anerkannt (Anerkennung durch das Kreuz)\n- Erfahrung im Spital und in der Rehabilitation von Vorteil\n- Erfahrung im paediatrischen Bereich (Lernstörungen, Störungen der neurologischen Entwicklung)\n- Beherrschung der französischen Sprache, Kenntnis der deutschen Sprache von Vorteil\n- sicherer Umgang mit IT-Tools\n- Selbstständigkeit und Organisationstalent\n- Verantwortungsbewusstsein\n- zwischenmenschliche Fähigkeiten und Geschick in der Kommunikation\n- Flexibilität und Dynamik",
-        "fr": "• Garantir des prestations thérapeutiques de qualité dans le cadre de l’activité hospitalière, en médecine gériatrique aigue et et en réadaptation gériatrique.\n\n• Prises en charge ambulatoire pédiatrique\n\n• Participer aux projets du service d'ergothérapie / physiothérapie HFR.\n\n• Rechercher et appliquer les guides de bonnes pratiques.\n\n• Développer et pérenniser le travail interdisciplinaire.\n\n• Favoriser la qualité des prestations à travers le duo ergothérapeute - physiothérapeute.\n\n• Contribuer aux changements en proposant des améliorations.\n\n• Contribuer à la promotion de la profession.\n\n• diplôme d'ergothérapeute reconnu au niveau suisse (reconnaissance Croix-Rouge)\n\n• expérience en milieu hospitalier et en réadaptation un atout\n\n• expérience en pédiatrie (troubles de l’apprentissage, troubles neurodévelopementaux)\n\n• maîtrise de la langue française, connaissances de la langue allemande un atout\n\n• facilité acec les outils informatiques\n\n• autonomie et capacité d'organisation\n\n• sens des responsabilités\n\n• qualités relationnelles et sens de la communication\n\n• flexibilité et dynamisme"
-      },
-      "location": "Riaz, Switzerland",
-      "canton": "FR",
-      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1657",
-      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:44.551Z",
-      "addressLocality": "Riaz",
-      "addressRegion": "FR",
-      "streetAddress": "Riaz",
-      "postalCode": "1632",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-09T15:51:55+00:00",
-      "postedDate": "2026-12-09T15:51:55+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1657",
-      "jobReqId": "1657",
-      "externalId": "1657",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Diploma di ergoterapista riconosciuto a livello svizzero (riconoscimento Croce Rossa)",
-          "Esperienza in ambiente ospedaliero e in riabilitazione: di vantaggio",
-          "Esperienza in pediatria (disturbi dell'apprendimento, disturbi neuroevolutivi)",
-          "Ottima padronanza del francese; conoscenza del tedesco di vantaggio",
-          "Facilità con gli strumenti informatici",
-          "Autonomia e capacità di organizzazione",
-          "Senso di responsabilità",
-          "Qualità relazionali, senso della comunicazione, flessibilità e dinamismo"
-        ],
-        "en": [
-          "Occupational therapist diploma recognised at Swiss level (Red Cross recognition)",
-          "Hospital and rehabilitation experience is an asset",
-          "Paediatric experience (learning disorders, neurodevelopmental disorders)",
-          "Fluent French; knowledge of German is an asset",
-          "Ease with IT tools",
-          "Autonomy and organisational skills",
-          "Sense of responsibility",
-          "Interpersonal and communication skills, flexibility and dynamism"
-        ],
-        "de": [
-          "Auf Schweizer Niveau anerkanntes Ergotherapeutendiplom (Anerkennung Rotes Kreuz)",
-          "Erfahrung im Spital und in der Rehabilitation von Vorteil",
-          "Erfahrung im paediatrischen Bereich (Lernstörungen, neurodevelopmentale Störungen)",
-          "Sehr gute Beherrschung des Französischen; Kenntnis des Deutschen von Vorteil",
-          "Sicherheit im Umgang mit IT-Tools",
-          "Selbstständigkeit und Organisationsfähigkeit",
-          "Verantwortungsbewusstsein",
-          "Zwischenmenschliche Fähigkeiten, Kommunikationsgeschick, Flexibilität und Dynamik"
-        ]
-      },
-      "previousSlugs": [
-        "ergotherapeute-hfr-hopital-fribourgeois-riaz-2",
-        "ergoterapista-hopital-fribourgeois-hfr-riaz"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ergotherapeute-hfr-hopital-fribourgeois-riaz-2",
-          "ergoterapista-hopital-fribourgeois-hfr-riaz"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T13:44:34.528Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "ergoterapista-hopital-fribourgeois-hfr-riaz-31b63f50e9": "FR",
+          "ergotherapeute-hfr-hopital-fribourgeois-riaz-2": "FR",
+          "ergoterapista-hopital-fribourgeois-hfr-riaz": "FR"
         }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:26:44.551Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hfr-hopital-fribourgeois-11c13387f7f8",
-      "slug": "medico-assistente-hopital-fribourgeois-hfr-riaz",
-      "slugByLocale": {
-        "it": "medico-assistente-hopital-fribourgeois-hfr-riaz",
-        "en": "assistant-doctor-hopital-fribourgeois-hfr-riaz",
-        "de": "assistenzarzt-in-hopital-fribourgeois-hfr-riaz",
-        "fr": "medecin-assistant-e-hfr-hopital-fribourgeois-riaz"
-      },
-      "company": "Hôpital fribourgeois (HFR)",
-      "companyKey": "hfr-hopital-fribourgeois",
-      "companyDomain": "h-fr.ch",
-      "title": "Médecin-assistant-e",
-      "titleByLocale": {
-        "it": "Medico/a assistente",
-        "en": "Assistant Doctor",
-        "de": "Assistenzarzt/Assistenzärztin",
-        "fr": "Médecin-assistant-e"
-      },
-      "description": "Afin de compléter son équipe, la Direction médicale recherche au sein de la permanence de l'HFR à Riaz un-e\n\n• assurer une prise en charge de qualité des patients de permanence selon les normes professionnelles en vigueur sous la supervision d’un chef de clinique ou d’un médecin-cadre.\n\n• collaborer au sein d'une équipe expérimentée et motivée, composée de médecins et de soignants.\n\n• diplôme fédéral de médecin ou équivalent.\n\n• volonté de se former ou en voie de spécialisation\n\n• personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• maîtrise du français.",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\nAl fine di completare la propria équipe, la Direzione medica cerca, presso il servizio di guardia (permanence) dell'HFR a Riaz, un-/una\n\nMansioni\n\n- garantire una presa in carico di qualità dei pazienti del servizio di guardia, secondo le norme professionali in vigore, sotto la supervisione di un capo di clinica o di un medico quadro.\n- collaborare all'interno di un'équipe esperta e motivata, composta da medici e da personale sanitario.\n\nProfilo ricercato\n\n- diploma federale di medico o equivalente.\n- volontà di seguirne uno o in via di specializzazione.\n- personalità dinamica, aperta e collaborativa, con spirito d'iniziativa.\n- padronanza del francese.",
-        "en": "Description\n\nTo complement its team, the Medical Directorate is looking for an\n\nAssistant Doctor within the HFR emergency department (permanence) in Riaz.\n\nResponsibilities\n\n- ensure high-quality care of emergency department patients in accordance with the current professional standards, under the supervision of a head of clinic or a senior physician.\n- collaborate within an experienced and motivated team made up of doctors and healthcare staff.\n\nDesired profile\n\n- federal diploma as a doctor or equivalent.\n- willingness to undergo training or currently in the process of specialising.\n- dynamic, open and collegial personality, with initiative.\n- fluency in French.",
-        "de": "Beschreibung\n\nZur Ergänzung seines Teams sucht die Medizinische Direktion in der Notaufnahme (Permanence) des HFR in Riaz einen/eine\n\nAssistenzarzt/Assistenzärztin.\n\nAufgaben\n\n- eine qualitativ hochwertige Betreuung der Notfallpatienten gemäss den geltenden Berufsstandards sicherstellen, unter der Aufsicht eines Klinikchefs oder eines Leitenden Arztes.\n- im Team einer erfahrenen und motivierten Zusammenarbeit mitwirken, bestehend aus Ärztinnen und Ärzten sowie Pflegefachpersonen.\n\nGesuchtes Profil\n\n- eidgenössisches Arztdiplom oder gleichwertiger Abschluss.\n- Bereitschaft zur Weiterbildung oder im Begriff, sich zu spezialisieren.\n- dynamische, offene und teamfähige Persönlichkeit mit Initiativefreude.\n- Beherrschung des Französischen.",
-        "fr": "Afin de compléter son équipe, la Direction médicale recherche au sein de la permanence de l'HFR à Riaz un-e\n\n• assurer une prise en charge de qualité des patients de permanence selon les normes professionnelles en vigueur sous la supervision d’un chef de clinique ou d’un médecin-cadre.\n\n• collaborer au sein d'une équipe expérimentée et motivée, composée de médecins et de soignants.\n\n• diplôme fédéral de médecin ou équivalent.\n\n• volonté de se former ou en voie de spécialisation\n\n• personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• maîtrise du français."
-      },
-      "location": "Riaz, Switzerland",
-      "canton": "FR",
-      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1714",
-      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:44.136Z",
-      "addressLocality": "Riaz",
-      "addressRegion": "FR",
-      "streetAddress": "Riaz",
-      "postalCode": "1632",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "junior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11T09:07:40+00:00",
-      "postedDate": "2026-12-11T09:07:40+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1714",
-      "jobReqId": "1714",
-      "externalId": "1714",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Diploma federale di medico o equivalente",
-          "Volontà di formarsi o percorso di specializzazione in corso",
-          "Personalità dinamica, aperta e collaborativa",
-          "Spirito di iniziativa",
-          "Padronanza del francese",
-          "padronanza del francese.",
-          "Volontà di formarsi o in via di specializzazione",
-          "Spirito d'iniziativa"
-        ],
-        "en": [
-          "Federal diploma as a physician or equivalent",
-          "Willingness to train or already specialising",
-          "Dynamic, open and collegial personality",
-          "Spirit of initiative",
-          "Fluency in French",
-          "collaborate within an experienced and motivated team, made up of doctors and caregivers.",
-          "Federal medical diploma or equivalent",
-          "Willingness to train or currently specialising"
-        ],
-        "de": [
-          "Bundesdiplom als Arzt/Ärztin oder gleichwertiger Abschluss",
-          "Bereitschaft zur Weiterbildung oder laufende Spezialisierung",
-          "Dynamische, aufgeschlossene und kollegiale Persönlichkeit",
-          "Initiativefreude",
-          "Beherrschung des Französischen",
-          "Eidgenössisches Arztdiplom oder gleichwertiger Abschluss",
-          "Dynamische, offene und teamfähige Persönlichkeit",
-          "Arbeiten unter der Aufsicht eines Klinikchefs oder Leitenden Arztes"
-        ]
-      },
-      "previousSlugs": [
-        "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2"
-        ]
-      },
-      "firstSeenAt": "2026-11-13T21:42:59.573Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:26:44.136Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "hfr-hopital-fribourgeois-a2b3c53c0f0c",
-      "slug": "addetto-a-alla-preparazione-in-farmacia-cdd-di-6-mesi-con-possibilita-di-proroga-hopital-fribourgeois-hfr-fribourg",
+      "slug": "addetto-a-alla-preparazione-in-farmacia-contratto-a-termine-di-6-mesi-con-possibilita-di-proroga-hopital-fribourgeois",
       "slugByLocale": {
-        "it": "addetto-a-alla-preparazione-in-farmacia-cdd-di-6-mesi-con-possibilita-di-proroga-hopital-fribourgeois-hfr-fribourg",
+        "it": "addetto-a-alla-preparazione-in-farmacia-contratto-a-termine-di-6-mesi-con-possibilita-di-proroga-hopital-fribourgeois",
         "en": "pharmacy-preparation-assistant-6-month-fixed-term-contract-with-extension-option-hopital-fribourgeois-hfr-fribourg",
         "de": "mitarbeiter-in-apothekenzubereitung-befristung-6-monate-mit-verlangerungsmoglichkeit-hopital-fribourgeois-hfr-fribourg",
         "fr": "preparateur-trice-en-pharmacie-cdd-de-6-mois-avec-possibilite-de-prolongation-hfr-hopital"
@@ -2555,11 +2280,13 @@
       },
       "previousSlugs": [
         "preparateur-trice-en-pharmacie-cdd-de-6-mois-avec-possibilite-de-prolongation-hfr-hopital",
-        "mitarbeiter-in-in-der-apothekenproduktion-befristung-6-monate-mit-verlangerungsoption-hopital-fribourgeois-hfr-fribourg"
+        "mitarbeiter-in-in-der-apothekenproduktion-befristung-6-monate-mit-verlangerungsoption-hopital-fribourgeois-hfr-fribourg",
+        "addetto-a-alla-preparazione-in-farmacia-cdd-di-6-mesi-con-possibilita-di-proroga-hopital-fribourgeois-hfr-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "preparateur-trice-en-pharmacie-cdd-de-6-mois-avec-possibilite-de-prolongation-hfr-hopital"
+          "preparateur-trice-en-pharmacie-cdd-de-6-mois-avec-possibilite-de-prolongation-hfr-hopital",
+          "addetto-a-alla-preparazione-in-farmacia-cdd-di-6-mesi-con-possibilita-di-proroga-hopital-fribourgeois-hfr-fribourg"
         ],
         "de": [
           "mitarbeiter-in-in-der-apothekenproduktion-befristung-6-monate-mit-verlangerungsoption-hopital-fribourgeois-hfr-fribourg"
@@ -2581,7 +2308,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:26:43.678Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-381b39ca9b31",
@@ -2695,7 +2423,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:26:43.256Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-bffaf07084ab",
@@ -2809,7 +2538,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:26:42.841Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-7fa300ec2af9",
@@ -2896,11 +2626,21 @@
         ]
       },
       "previousSlugs": [
-        "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg"
+        "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg",
+        "segretario-a-medico-a-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg"
+          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg",
+          "segretario-a-medico-a-hopital-fribourgeois-hfr-fribourg-switzerland",
+          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
+        ],
+        "en": [
+          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
+        ],
+        "de": [
+          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
         ]
       },
       "firstSeenAt": "2026-11-12T09:58:00.862Z",
@@ -2919,7 +2659,20 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:26:42.425Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "segretario-a-medico-a-hopital-fribourgeois-hfr-fribourg-switzerland": "FR",
+          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2": "FR"
+        },
+        "en": {
+          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2": "FR"
+        },
+        "de": {
+          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2": "FR"
+        }
+      }
     },
     {
       "id": "hfr-hopital-fribourgeois-b3b6f0820c15",
@@ -3004,7 +2757,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:26:41.990Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-ad109f78ef91",
@@ -3086,7 +2840,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:26:41.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-b32f61711c7a",
@@ -3171,85 +2926,6 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:26:41.137Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hfr-hopital-fribourgeois-6c3646dd485c",
-      "slug": "segretario-a-medico-a-hopital-fribourgeois-hfr-fribourg-switzerland",
-      "slugByLocale": {
-        "it": "segretario-a-medico-a-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "en": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
-        "de": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
-        "fr": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg"
-      },
-      "company": "Hôpital fribourgeois (HFR)",
-      "companyKey": "hfr-hopital-fribourgeois",
-      "companyDomain": "h-fr.ch",
-      "title": "Secrétaire médical-e",
-      "titleByLocale": {
-        "it": "Segretario/a medico/a",
-        "en": "Medical secretary",
-        "de": "Medizinische/r Sekretär/in",
-        "fr": "Secrétaire médical-e"
-      },
-      "description": "• Gestion administrative de la consultation d’endométriose\n\n• Prise des appels téléphoniques et des rendez-vous\n\n• Correction des rapports médicaux\n\n• Rédaction de courriers et travaux administratifs inhérent à la bonne marche du secrétariat\n\n• Etroite collaboration avec les médecins et l’infirmière spécialisée en endométriose\n\n• Titulaire d’un CFC ou diplôme de secrétaire médicale ou d’assistante médicale\n\n• Expérience dans un poste similaire serait un atout\n\n• Esprit d’équipe, entregent, résistance au stress et flexibilité\n\n• Sens des responsabilités et précision\n\n• Excellente connaissance des outils informatiques Word, Excel et Outlook\n\n• Excellente maitrise du français avec de bonnes connaissances de la langue allemande",
-      "descriptionByLocale": {
-        "it": "• Gestione amministrativa della consultazione di endometriosi\n\n• Prendere telefonate e appuntamenti\n\n• Correzione dei rapporti medici\n\n• Scrivere lettere e lavori amministrativi inerenti al corretto funzionamento del segretariato\n\n• stretta collaborazione con medici e infermieri specializzati in endometriosi\n\n• Titolare del CFC o segretario medico o diploma di assistente medico\n\n• L'esperienza in una posizione simile sarebbe un bene\n\n• Spirito di squadra, abilità interpersonali, resistenza allo stress e flessibilità\n\n• Responsabilità e precisione\n\n• Conoscenza eccellente di strumenti informatici di Word, Excel e Outlook\n\n• Eccellente padronanza del francese con buona conoscenza del tedesco",
-        "en": "• Administrative management of endometriosis consultation\n\n• Taking phone calls and appointments\n\n• Correction of medical reports\n\n• Writing letters and administrative work inherent in the proper functioning of the secretariat\n\n• Close collaboration with doctors and nurses specializing in endometriosis\n\n• Holder of CFC or medical secretary or medical assistant diploma\n\n• Experience in a similar position would be an asset\n\n• Team spirit, interpersonal skills, stress resistance and flexibility\n\n• Responsibility and accuracy\n\n• Excellent knowledge of Word, Excel and Outlook computer tools\n\n• Excellent mastery of French with good knowledge of German",
-        "de": "• Verwaltung der Endometriose-Konsultation\n\n• Telefonanrufe und Termine annehmen\n\n• Berichtigung von ärztlichen Gutachten\n\n• Schreiben von Briefen und Verwaltungsarbeiten im Zusammenhang mit dem ordnungsgemäßen Funktionieren des Sekretariats\n\n• Enge Zusammenarbeit mit Ärzten und Krankenschwestern, die auf Endometriose spezialisiert sind\n\n• Inhaber eines CFC-Diploms oder eines medizinischen Sekretärs oder eines medizinischen Assistenten\n\n• Erfahrung in einer ähnlichen Position wäre ein Vermögenswert\n\n• Teamgeist, zwischenmenschliche Fähigkeiten, Stressresistenz und Flexibilität\n\n• Verantwortung und Genauigkeit\n\n• Ausgezeichnete Kenntnisse in Word, Excel und Outlook Computer-Tools\n\n• Hervorragende Beherrschung des Französischen mit guten Deutschkenntnissen",
-        "fr": "• Gestion administrative de la consultation d’endométriose\n\n• Prise des appels téléphoniques et des rendez-vous\n\n• Correction des rapports médicaux\n\n• Rédaction de courriers et travaux administratifs inhérent à la bonne marche du secrétariat\n\n• Etroite collaboration avec les médecins et l’infirmière spécialisée en endométriose\n\n• Titulaire d’un CFC ou diplôme de secrétaire médicale ou d’assistante médicale\n\n• Expérience dans un poste similaire serait un atout\n\n• Esprit d’équipe, entregent, résistance au stress et flexibilité\n\n• Sens des responsabilités et précision\n\n• Excellente connaissance des outils informatiques Word, Excel et Outlook\n\n• Excellente maitrise du français avec de bonnes connaissances de la langue allemande"
-      },
-      "location": "Fribourg, Switzerland",
-      "canton": "FR",
-      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1470",
-      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:40.724Z",
-      "addressLocality": "Fribourg",
-      "addressRegion": "FR",
-      "streetAddress": "Fribourg",
-      "postalCode": "1700",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18T10:38:55+00:00",
-      "postedDate": "2026-12-18T10:38:55+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1470",
-      "jobReqId": "1470",
-      "externalId": "1470",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
-        ]
-      },
-      "previousSlugs": [
-        "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
-      ],
-      "firstSeenAt": "2026-11-12T09:58:00.862Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:26:40.724Z",
       "validThroughSource": "last-observed-window"
     }
   ]
