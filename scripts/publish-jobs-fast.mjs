@@ -35,7 +35,7 @@ import {
   SHARD_WRITER_LOCK_DEFAULTS,
 } from "./lib/shard-writer-lease.mjs";
 import { stableJobId } from "../build-plugins/shared/stableJobId.mjs";
-import { ADSENSE_LOADER_FILENAME } from "../build-plugins/constants.ts";
+import { CDN_ASSET_ORIGIN } from "../build-plugins/shared/cdnAssetOffloadRx.mjs";
 import {
   ACTIVE_JOB_PAGE_LOCALES,
   activeJobPathOwnerKey,
@@ -248,7 +248,7 @@ export function hasGoogleAnalyticsRuntime(html) {
         return true;
       }
       return (
-        asset.origin === BASE_URL &&
+        [BASE_URL, CDN_ASSET_ORIGIN].includes(asset.origin) &&
         asset.pathname === `/assets/${SPA_ENTRY_JS_FILENAME}`
       );
     } catch {
@@ -353,9 +353,7 @@ export function extractFirstPartyAssetUrls(html) {
         const url = new URL(asset, BASE_URL);
         return (
           url.protocol === "https:" &&
-          ["frontaliereticino.ch", "cdn.frontaliereticino.ch"].includes(
-            url.hostname,
-          )
+          [BASE_URL, CDN_ASSET_ORIGIN].includes(url.origin)
         );
       } catch {
         return false;
@@ -404,7 +402,8 @@ export function validateFullBuildActiveJobAlternates(
   }
 }
 
-export function checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs) {
+export async function checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs) {
+  const { ADSENSE_LOADER_FILENAME } = await import("../build-plugins/constants.ts");
   if (
     receipt?.schema !== RENDER_RECEIPT_SCHEMA ||
     !Array.isArray(receipt.pages) ||
@@ -526,7 +525,7 @@ export function checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitema
       const src = extractAttr(match[0], "src");
       try {
         const asset = new URL(src, BASE_URL);
-        return asset.origin === BASE_URL && asset.pathname === `/assets/${ADSENSE_LOADER_FILENAME}`;
+        return [BASE_URL, CDN_ASSET_ORIGIN].includes(asset.origin) && asset.pathname === `/assets/${ADSENSE_LOADER_FILENAME}`;
       } catch {
         return false;
       }
@@ -678,10 +677,10 @@ function buildScopePlan(receipt, slugToSection, sourceDist, rootTemp) {
   return { sections, register };
 }
 
-async function validateFirstPartyAssets(receipt) {
+async function validateFirstPartyAssets(receipt, distDir) {
   const assets = new Set();
   for (const page of receipt.pages) {
-    const file = routeToDistFile(process.env.JOBS_FAST_DIST_DIR, page.path);
+    const file = routeToDistFile(distDir, page.path);
     const html = fs.readFileSync(file, "utf8");
     for (const asset of extractFirstPartyAssetUrls(html)) assets.add(asset);
   }
@@ -711,9 +710,9 @@ async function validateFirstPartyAssets(receipt) {
             });
           }
           if (!response.ok)
-            failures.push(`${url.pathname} HTTP ${response.status}`);
+            failures.push(`${url.origin}${url.pathname} HTTP ${response.status}`);
         } catch (error) {
-          failures.push(`${url.pathname} ${error?.name || "request failed"}`);
+          failures.push(`${url.origin}${url.pathname} ${error?.name || "request failed"}`);
         }
       }
     },
@@ -726,38 +725,40 @@ async function validateFirstPartyAssets(receipt) {
   console.log(`[jobs-fast] first-party assets verified=${unique.length}`);
 }
 
-function prepareOffloadedSample(rootDir, samplePage, stagingRoot) {
-  const input = routeToDistFile(
-    process.env.JOBS_FAST_DIST_DIR,
-    samplePage.path,
+// The shard push rewrites its own staged copy. Use the same offloader on a
+// separate copy here to check the URLs and bytes that will actually be served.
+function prepareOffloadedPages(rootDir, pages, sourceDist, stagingRoot) {
+  const stage = path.join(stagingRoot, "offload");
+  const distDir = path.join(stage, "dist");
+  if (pages.length === 0) return distDir;
+
+  const files = pages.map((page) => {
+    const input = routeToDistFile(sourceDist, page.path);
+    const output = routeToDistFile(distDir, page.path);
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    fs.copyFileSync(input, output);
+    return path.relative(distDir, output).split(path.sep).join("/");
+  });
+  const fileList = path.join(stage, "files.txt");
+  fs.writeFileSync(fileList, files.join("\0"));
+  const result = spawnSync(
+    process.execPath,
+    [path.join(rootDir, "scripts/offload-generated-images-cdn.mjs"), "--files-from", fileList],
+    {
+      cwd: stage,
+      env: { ...process.env, CDN_BASE: CDN_ASSET_ORIGIN },
+      encoding: "utf8",
+      maxBuffer: 4 * 1024 * 1024,
+    },
   );
-  const relative = path
-    .relative(process.env.JOBS_FAST_DIST_DIR, input)
-    .split(path.sep)
-    .join("/");
-  const sampleRoot = path.join(stagingRoot, "parity");
-  const distDir = path.join(sampleRoot, "dist");
-  const output = routeToDistFile(distDir, samplePage.path);
-  fs.mkdirSync(path.dirname(output), { recursive: true });
-  fs.copyFileSync(input, output);
-  const fileList = path.join(sampleRoot, "files.txt");
-  fs.writeFileSync(fileList, `${relative}\n`);
-  return {
-    sampleRoot,
-    distDir,
-    fileList,
-    output,
-    script: path.join(rootDir, "scripts/offload-generated-images-cdn.mjs"),
-  };
+  if (result.status !== 0)
+    throw new Error(
+      `[jobs-fast] CDN rewrite failed: ${(result.stderr || result.stdout || result.error?.message || "").trim()}`,
+    );
+  return distDir;
 }
 
-async function verifyDryRunParity(
-  rootDir,
-  receipt,
-  batchIds,
-  liveEligibleSample,
-  stagingRoot,
-) {
+async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offloadedDist) {
   let compared = 0;
   for (const locale of LOCALES) {
     const sample = receipt.pages.find(
@@ -767,23 +768,8 @@ async function verifyDryRunParity(
       throw new Error(
         `[jobs-fast] parity sample was not rendered in ${locale}`,
       );
-    const staged = prepareOffloadedSample(rootDir, sample, stagingRoot);
-    const result = spawnSync(
-      process.execPath,
-      [staged.script, "--files-from", staged.fileList],
-      {
-        cwd: staged.sampleRoot,
-        env: { ...process.env, CDN_BASE: "https://cdn.frontaliereticino.ch" },
-        encoding: "utf8",
-        maxBuffer: 4 * 1024 * 1024,
-      },
-    );
-    if (result.status !== 0)
-      throw new Error(
-        `[jobs-fast] parity CDN rewrite failed: ${(result.stderr || result.stdout || "").trim()}`,
-      );
     const live = await fetchLiveText(`${BASE_URL}${sample.path}`);
-    const expected = fs.readFileSync(staged.output, "utf8");
+    const expected = fs.readFileSync(routeToDistFile(offloadedDist, sample.path), "utf8");
     if (live !== expected) {
       throw new Error(
         `[jobs-fast] dry-run byte parity failed for ${locale} sample (${sample.path}); no pages were published`,
@@ -1637,6 +1623,7 @@ export async function runJobsFastPublish({
     );
 
   const buildId = await getLiveBuildId();
+  process.env.ASSET_CDN = CDN_ASSET_ORIGIN;
   process.env.DEPLOY_BUILD_ID = buildId;
   delete process.env.BUILD_LOCALE;
   delete process.env.JOBS_SEO_SAMPLE;
@@ -1899,7 +1886,7 @@ export async function runJobsFastPublish({
     }
 
     const receipt = JSON.parse(fs.readFileSync(receiptFile, "utf8"));
-    checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs);
+    await checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs);
     const outputPageCount =
       receipt.pages.length + (receipt.hubUpdates || []).length;
     if (outputPageCount > MAX_PAGES_PER_RUN)
@@ -1909,7 +1896,8 @@ export async function runJobsFastPublish({
     console.log(
       `[jobs-fast] rendered offers=${new Set(receipt.pages.map((page) => page.id)).size} detail_pages=${receipt.pages.length} hub_pages=${(receipt.hubUpdates || []).length} total_pages=${outputPageCount} latency_ms=${Date.now() - renderStartedAt}`,
     );
-    await validateFirstPartyAssets(receipt);
+    const offloadedDist = prepareOffloadedPages(rootDir, receipt.pages, distDir, tempDir);
+    await validateFirstPartyAssets(receipt, offloadedDist);
 
     const slugToSection = new Map();
     const sectionSlugs = JSON.parse(
@@ -1958,13 +1946,7 @@ export async function runJobsFastPublish({
 
     if (dryRun) {
       await prepareHubUpdates();
-      await verifyDryRunParity(
-        rootDir,
-        receipt,
-        actualBatchIds,
-        paritySample,
-        tempDir,
-      );
+      await verifyDryRunParity(receipt, actualBatchIds, paritySample, offloadedDist);
       console.log(
         `[jobs-fast] dry_run=true delta_candidates=${discoveredCount} selected_offers=${actualBatchIds.length} parity_sample=${paritySample ? 1 : 0} pages=${outputPageCount} published=0 state_written=0 flag=${flagEnabled ? "on" : "off"}`,
       );
@@ -1997,7 +1979,7 @@ export async function runJobsFastPublish({
             )) {
               const live = await fetchLiveText(`${BASE_URL}${page.path}`);
               const rendered = fs.readFileSync(
-                routeToDistFile(distDir, page.path),
+                routeToDistFile(offloadedDist, page.path),
                 "utf8",
               );
               if (live !== rendered) {
@@ -2085,7 +2067,7 @@ export async function runJobsFastPublish({
       const { liveIndexablePaths } = await verifyPublishedPagesAndSitemaps(
         receipt,
         sitemapPayload.updates,
-        distDir,
+        offloadedDist,
         sitemapPayload.removalsByPath,
       );
       const verifiedAtMs = Date.now();
