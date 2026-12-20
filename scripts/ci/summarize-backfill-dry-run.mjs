@@ -135,6 +135,12 @@ export async function summarizeBackfillDryRun(report, {
   for (const key of routeEvidenceByKey.keys()) {
     if (!expected.includes(key)) errors.push(`unexpected route evidence: ${key}`);
   }
+  for (const [key, count] of Object.entries(expectedCommitsByKey)) {
+    if (!expected.includes(key)) errors.push(`expected commit count names a crawler outside the workset: ${key}`);
+    if (!Number.isSafeInteger(count) || count < 1) {
+      errors.push(`${key}: expected history commit count must be a positive integer`);
+    }
+  }
   if (routeEvidence) {
     for (const key of expected) {
       if (!routeEvidenceByKey.has(key)) errors.push(`${key}: route evidence is missing`);

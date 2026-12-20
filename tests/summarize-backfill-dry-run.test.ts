@@ -101,6 +101,14 @@ describe('backfill dry-run summary gate', () => {
     expect(summary.errors.join('\n')).toMatch(/does not match/);
   });
 
+  it('rejects expected commit counts for crawler keys outside the dry-run workset', async () => {
+    const summary = await summarizeBackfillDryRun(report(), {
+      expectedCommitsByKey: { 'coop-ticnio': 672 },
+    });
+    expect(summary.complete).toBe(false);
+    expect(summary.errors.join('\n')).toMatch(/outside the workset: coop-ticnio/);
+  });
+
   it('rejects a capped or partially scanned history', async () => {
     const partial = report({ reports: [{
       ...report().reports[0],

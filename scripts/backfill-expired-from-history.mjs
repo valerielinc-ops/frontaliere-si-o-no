@@ -92,28 +92,32 @@ function git(args, { quiet = false, cwd = ROOT, input } = {}) {
   });
 }
 
-function readJobsFromSlice(blob) {
+function readJobsFromSlice(blob, context) {
+  return jobsFromParsedSlice(parseSlice(blob, context), context);
+}
+
+function sliceContext(context) {
+  const revision = context.revision ? ` at commit ${context.revision}` : '';
+  return `backfill-expired-from-history/${context.crawlerKey}: ${context.relativePath}${revision}`;
+}
+
+function jobsFromParsedSlice(parsed, context) {
+  if (Array.isArray(parsed)) return parsed;
+  if (parsed && typeof parsed === 'object' && Array.isArray(parsed.jobs)) return parsed.jobs;
+  throw new Error(
+    `${sliceContext(context)} has an unsupported JSON shape; expected an array or an object with a jobs array.`,
+  );
+}
+
+function parseSlice(blob, context) {
   let parsed;
   try {
     parsed = JSON.parse(blob);
-  } catch {
-    return [];
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new Error(`${sliceContext(context)} contains malformed JSON: ${detail}`);
   }
-  return jobsFromParsedSlice(parsed);
-}
-
-function jobsFromParsedSlice(parsed) {
-  if (Array.isArray(parsed)) return parsed;
-  if (parsed && typeof parsed === 'object' && Array.isArray(parsed.jobs)) return parsed.jobs;
-  return [];
-}
-
-function parseSlice(blob) {
-  try {
-    return JSON.parse(blob);
-  } catch {
-    return null;
-  }
+  return parsed;
 }
 
 function buildExpiredEntry(job) {
@@ -567,8 +571,9 @@ export function processSlice(sliceFile, {
   if (!fs.existsSync(currentPath)) return null;
 
   const currentBlob = fs.readFileSync(currentPath, 'utf-8');
-  const currentPayload = parseSlice(currentBlob);
-  const currentJobs = jobsFromParsedSlice(currentPayload);
+  const currentContext = { crawlerKey, relativePath: currentRel };
+  const currentPayload = parseSlice(currentBlob, currentContext);
+  const currentJobs = jobsFromParsedSlice(currentPayload, currentContext);
   const phaseStartedAt = Date.now();
   const currentIds = new Set(currentJobs.map((j) => j.id).filter(Boolean));
   const currentSlugs = new Set(currentJobs.map((j) => j.slug).filter(Boolean));
@@ -666,7 +671,11 @@ export function processSlice(sliceFile, {
     for (const event of eventsByCommit.get(sha) || []) {
       if (deduplicateHistoryBlobs && parsedOids.has(event.oid)) continue;
       const blob = git(['cat-file', 'blob', event.oid], { quiet: true, cwd: rootDir });
-      const jobs = readJobsFromSlice(blob);
+      const jobs = readJobsFromSlice(blob, {
+        crawlerKey,
+        relativePath: event.path,
+        revision: event.sha,
+      });
       historyBlobParseCount += 1;
       if (deduplicateHistoryBlobs) {
         parsedOids.add(event.oid);
