@@ -12,6 +12,21 @@ vi.mock('../scripts/assisted-application/lib/portal/fields.mjs', async importOri
         documentInstance: button.documentInstance || 'fixture-document-instance',
         controlInstance: button.controlInstance || `fixture-control-${button.id}`,
         formInstance: button.formInstance || `fixture-form-${button.formId}`,
+        formAction: button.formAction || state.snapshot.url,
+        formActionAttribute: button.formActionAttribute ?? null,
+        formMethod: button.formMethod || 'get',
+        formMethodAttribute: button.formMethodAttribute ?? null,
+        formTarget: button.formTarget || '',
+        formTargetAttribute: button.formTargetAttribute ?? null,
+        hasSubmitterFormAction: button.hasSubmitterFormAction ?? false,
+        submitterFormActionAttribute: button.submitterFormActionAttribute ?? null,
+        submitterFormAction: button.submitterFormAction || button.formAction || state.snapshot.url,
+        hasSubmitterFormMethod: button.hasSubmitterFormMethod ?? false,
+        submitterFormMethodAttribute: button.submitterFormMethodAttribute ?? null,
+        submitterFormMethod: button.submitterFormMethod || button.formMethod || 'get',
+        hasSubmitterFormTarget: button.hasSubmitterFormTarget ?? false,
+        submitterFormTargetAttribute: button.submitterFormTargetAttribute ?? null,
+        submitterFormTarget: button.submitterFormTarget || button.formTarget || '',
       } : button),
     } : state.snapshot;
   }), registerPortalChannelType: vi.fn(),
@@ -63,8 +78,25 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
   const buttonTransitions = options.buttonTransitions || {};
   let workdayGuardArgument: any = null;
   let workdayGuardStatus: any = { status: 'missing', dispatchCount: 0 };
+  let finalGuardToken = '';
+  let finalGuardReceipt: any = { status: 'missing', bindingMatches: false, clickDispatched: false };
   let selectedFrame: any = null;
   const exposedBindings = new Map<string, (source: any, receipt: any) => unknown>();
+  const pageEvents = new Map<string, Set<(...args: any[]) => void>>();
+  const contextEvents = new Map<string, Set<(...args: any[]) => void>>();
+  const addEvent = (events: Map<string, Set<(...args: any[]) => void>>, name: string, listener: (...args: any[]) => void) => {
+    const listeners = events.get(name) || new Set();
+    listeners.add(listener);
+    events.set(name, listeners);
+  };
+  const removeEvent = (events: Map<string, Set<(...args: any[]) => void>>, name: string, listener: (...args: any[]) => void) => {
+    events.get(name)?.delete(listener);
+  };
+  const emitEvent = (events: Map<string, Set<(...args: any[]) => void>>, name: string) => {
+    for (const listener of [...(events.get(name) || [])]) listener();
+  };
+  let routeHandler: ((route: any) => Promise<void>) | null = null;
+  let pageClosed = false;
   const dispatchWorkdayCapture = () => {
     const argument = workdayGuardArgument;
     if (!argument) return { allowed: true, acknowledge: null };
@@ -112,6 +144,47 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
   });
   const click = vi.fn(async () => { expect(guard).toHaveBeenCalledTimes(1); state.snapshot = options.receiptSnapshot || receipt; });
   const openClick = vi.fn(async () => { expect(guard).not.toHaveBeenCalled(); state.snapshot = initial; options.onOpenClick?.(); });
+  const finalGuardContract = (controlId: string) => {
+    const control = [...(state.snapshot.buttons || [])].find((candidate: any) => candidate.id === controlId) || {};
+    const formAction = String(control.formAction || state.snapshot.url || '');
+    const submitterFormAction = String(control.submitterFormAction || formAction);
+    const formMethod = String(control.formMethod || 'get').toLowerCase();
+    const submitterFormMethod = String(control.submitterFormMethod || formMethod).toLowerCase();
+    const formTarget = String(control.formTarget || '').toLowerCase();
+    const submitterFormTarget = String(control.submitterFormTarget || formTarget).toLowerCase();
+    return {
+      ok: true,
+      formId: String(control.formId || ''),
+      nativeFormId: String(control.nativeFormId || ''),
+      contractJson: JSON.stringify({
+        owner: { resolvedAction: formAction, method: formMethod, target: formTarget },
+        submitter: {
+          resolvedFormAction: submitterFormAction,
+          attributes: {
+            ...(control.hasSubmitterFormMethod ? { formmethod: submitterFormMethod } : {}),
+            ...(control.hasSubmitterFormTarget ? { formtarget: submitterFormTarget } : {}),
+          },
+        },
+      }),
+    };
+  };
+  const armFinalGuard = (controlId: string, argument: any) => {
+    const control = [...(state.snapshot.buttons || [])].find((candidate: any) => candidate.id === controlId) || {};
+    const contract = finalGuardContract(controlId);
+    finalGuardToken = String(argument?.token || '');
+    finalGuardReceipt = {
+      status: 'armed', bindingMatches: true, clickDispatched: false, clickCount: 0, submitCount: 0,
+      clickBindingMatches: false, submitBindingMatches: false,
+      buttonId: controlId,
+      formId: String(control.formId || ''),
+      formAction: String(control.formAction || state.snapshot.url || ''),
+      formMethod: String(control.formMethod || 'get').toLowerCase(),
+      submitterFormAction: String(control.submitterFormAction || control.formAction || state.snapshot.url || ''),
+      submitterFormMethod: String(control.submitterFormMethod || control.formMethod || 'get').toLowerCase(),
+      submitterFormTarget: String(control.submitterFormTarget || control.formTarget || '').toLowerCase(),
+    };
+    return contract;
+  };
   const page: any = {
     url: () => options.pageUrl?.() || state.snapshot.url, title: async () => state.snapshot.title || title, frames: () => [selectedFrame || page], mainFrame: () => page,
     exposeBinding: async (name: string, callback: (source: any, receipt: any) => unknown) => { exposedBindings.set(name, callback); },
@@ -124,10 +197,18 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
       return { status: () => 200 };
     }),
     content: async () => options.postingHtml || '',
-    evaluate: async (fn: Function) => {
+    evaluate: async (fn: Function, argument?: any) => {
       if (fn.name === 'readWorkdayStepDispatchGuardInPage') return options.workdayGuardDocumentMissing === true
         ? { status: 'missing' } : workdayGuardStatus;
       if (fn.name === 'clearWorkdayStepDispatchGuardInPage') { options.onWorkdayGuardClear?.(); workdayGuardStatus = { status: 'missing', dispatchCount: 0 }; return true; }
+      if (fn.name === 'readFinalFormGuardReceiptInPage') return finalGuardReceipt;
+      if (fn.name === 'readFinalFormGuardStatusInPage') return finalGuardReceipt.status;
+      if (fn.name === 'armWorkdayFinalSubmitNavigationHandoffInPage') return { ok: true, leaseCount: 0 };
+      if (fn.name === 'clearFinalFormGuardInPage') {
+        if (String(argument || '') === finalGuardToken) finalGuardToken = '';
+        finalGuardReceipt = { status: 'missing', bindingMatches: false, clickDispatched: false };
+        return true;
+      }
       const source = String(fn);
       if (source.includes('navigator.userAgent')) return 'Chrome';
       if (source.includes("querySelectorAll('h1,")) {
@@ -171,13 +252,22 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
           result = await Promise.reject(finalClickError);
         else if (state.snapshot === source) result = await openClick();
         else result = await click();
+        if (finalGuardToken) {
+          finalGuardReceipt = {
+            ...finalGuardReceipt,
+            status: 'click_checked', bindingMatches: true, clickDispatched: true, clickCount: 1,
+            submitCount: 1, clickBindingMatches: true, submitBindingMatches: true,
+          };
+        }
         await capture.acknowledge?.();
         return result;
       };
       return {
         evaluate: async (fn: Function, argument: any) => fn.name === 'armWorkdayStepDispatchGuardInPage'
           ? (workdayGuardArgument = argument, workdayGuardStatus = { status: 'armed', dispatchCount: 0 }, options.onWorkdayDispatchGuardArmed?.(argument), { ok: true })
-          : { ok: true, contractJson: JSON.stringify(argument) },
+          : fn.name === 'armFinalFormClickGuardInPage'
+            ? armFinalGuard(controlId, argument)
+            : { ok: true, contractJson: JSON.stringify(argument) },
         click: clickControl,
         count: async () => {
           options.onWorkdayLocatorCount?.(controlId);
@@ -205,21 +295,49 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
           click: (_options?: unknown) => clickControl(),
           evaluate: async (fn: Function, argument: any) => fn.name === 'armWorkdayStepDispatchGuardInPage'
             ? (workdayGuardArgument = argument, workdayGuardStatus = { status: 'armed', dispatchCount: 0 }, { ok: true })
+            : fn.name === 'armFinalFormClickGuardInPage'
+              ? armFinalGuard(controlId, argument)
             : field ? fn({ value: field.value || '' }, argument) : { ok: true, contractJson: JSON.stringify(argument) },
         }),
       };
+    },
+  };
+  let routeContext: any;
+  page.context = () => routeContext;
+  page.on = (name: string, listener: (...args: any[]) => void) => addEvent(pageEvents, name, listener);
+  page.once = (name: string, listener: (...args: any[]) => void) => addEvent(pageEvents, name, listener);
+  page.off = (name: string, listener: (...args: any[]) => void) => removeEvent(pageEvents, name, listener);
+  page.isClosed = () => pageClosed;
+  routeContext = {
+    pages: () => [page],
+    newPage: async () => page,
+    waitForEvent: async () => null,
+    route: async (_pattern: string, handler: (route: any) => Promise<void>) => {
+      routeHandler = handler;
+      options.onNavigationRouteInstalled?.(routeHandler);
+    },
+    unroute: async () => { routeHandler = null; },
+    once: (name: string, listener: (...args: any[]) => void) => addEvent(contextEvents, name, listener),
+    off: (name: string, listener: (...args: any[]) => void) => removeEvent(contextEvents, name, listener),
+    isClosed: () => pageClosed,
+    close: async () => {
+      if (pageClosed) return;
+      pageClosed = true;
+      emitEvent(pageEvents, 'close');
+      emitEvent(contextEvents, 'close');
     },
   };
   selectedFrame = Object.create(page);
   selectedFrame.url = () => typeof options.frameUrl === 'function'
     ? options.frameUrl()
     : options.frameUrl || state.snapshot.url;
-  const browser = { newContext: async () => ({ route: async () => {}, waitForEvent: async () => null, newPage: async () => page, close: async () => {} }), close: async () => {}, version: () => '151' };
+  const browser = { newContext: async () => routeContext, newPage: async () => page, close: async () => routeContext.close(), version: () => '151' };
   const codex = vi.fn();
   const context = { applyUrl: options.applyUrl || source?.url || applyUrl, postingUrl: options.postingUrl, channelType: options.channelType,
     postingRouteProof: options.postingRouteProof,
     job: options.job || { title }, language: 'en', candidate: { identity: {}, profile: {} }, files: {},
     codex, launch: async () => browser, onBeforeSubmit: guard,
+    ...(options.onConfirmedNotSent ? { onConfirmedNotSent: options.onConfirmedNotSent } : {}),
     ...(options.accounts ? { accounts: options.accounts } : {}),
     onPortalNavigationDiagnostic: options.onPortalNavigationDiagnostic,
     ...(Object.prototype.hasOwnProperty.call(options, 'maxRuntimeMs') ? { maxRuntimeMs: options.maxRuntimeMs } : {}),
@@ -913,7 +1031,9 @@ describe('runner final guard across three application stages', () => {
     };
     const finalStep = {
       ...snapshot(manualUrl, 'Additional application questions', [
-        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false },
+        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0,
+          frameUrl: 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/application?step=1', disabled: false,
+          formMethod: 'post', formMethodAttribute: 'post' },
       ]),
       fields: [{ id: 'question', label: 'Additional application question', kind: 'text', inputType: 'text', formId: 'application', frame: 0 }],
     };
@@ -960,7 +1080,7 @@ describe('runner final guard across three application stages', () => {
     };
     const finalStep = {
       ...snapshot(manualUrl, 'Additional application questions', [
-        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false },
+        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false, formMethod: 'post', formMethodAttribute: 'post' },
       ]),
       fields: [{ id: 'question', label: 'Additional application question', kind: 'text', inputType: 'text', formId: 'application', frame: 0 }],
     };
@@ -1147,7 +1267,7 @@ describe('runner final guard across three application stages', () => {
     };
     const finalStep = {
       ...snapshot(manualUrl, 'Additional application questions', [
-        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false },
+        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false, formMethod: 'post', formMethodAttribute: 'post' },
       ]),
       fields: [{ id: 'question', label: 'Additional application question', kind: 'text', inputType: 'text', formId: 'application', frame: 0 }],
     };
@@ -1183,7 +1303,7 @@ describe('runner final guard across three application stages', () => {
     };
     const finalSummary = {
       ...snapshot(manualUrl, 'Please review the information below. Once you have reviewed, please select Submit to finalise your application.', [
-        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false },
+        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false, formMethod: 'post', formMethodAttribute: 'post' },
       ]),
       fields: [{ id: 'summary-name', label: 'Name', kind: 'text', inputType: 'text', formId: 'application', frame: 0, readOnly: true }],
     };
@@ -1217,7 +1337,7 @@ describe('runner final guard across three application stages', () => {
     };
     const finalSummary = {
       ...snapshot(manualUrl, 'Please review the information below. Once you have reviewed, please select Submit to finalise your application.', [
-        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false },
+        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false, formMethod: 'post', formMethodAttribute: 'post' },
       ]),
       fields: [{ id: 'summary-name', label: 'Name', kind: 'text', inputType: 'text', formId: 'application', frame: 0, readOnly: true }],
     };
@@ -1258,7 +1378,7 @@ describe('runner final guard across three application stages', () => {
     };
     const finalSummary = {
       ...snapshot(manualUrl, 'Please review the information below. Once you have reviewed, please select Submit to finalise your application.', [
-        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false },
+        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false, formMethod: 'post', formMethodAttribute: 'post' },
       ]),
       fields: [{ id: 'summary-name', label: 'Name', kind: 'text', inputType: 'text', formId: 'application', frame: 0, readOnly: true }],
     };
@@ -1295,7 +1415,7 @@ describe('runner final guard across three application stages', () => {
     };
     const finalSummary = {
       ...snapshot(manualUrl, 'Please review the information below. Once you have reviewed, please select Submit to finalise your application.', [
-        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false },
+        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false, formMethod: 'post', formMethodAttribute: 'post' },
       ]),
       fields: [{ id: 'summary-name', label: 'Name', kind: 'text', inputType: 'text', formId: 'application', frame: 0, readOnly: true }],
     };

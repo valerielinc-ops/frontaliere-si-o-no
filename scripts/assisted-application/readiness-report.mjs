@@ -16,23 +16,32 @@ const HORIZON = 72 * 60 * 60 * 1000;
 const FLAGS = ['DECISION_USE_PORTAL_PAGE', 'ASSISTED_APPLICATION_PRESUBMIT_COMPARE', 'ASSISTED_APPLICATION_FIELD_MEMORY'];
 const millis = (time) => time?.toMillis?.() ?? Number(time);
 
-export function analyze({ records = [], attempts = [], receipts = new Map(), labels = {}, now = Date.now(), sourceStatus = {}, uploadStats = {} }) {
+export function analyze({ records = [], attempts = [], receipts = new Map(), labels = {}, now = Date.now(), sourceStatus = {}, uploadStats = {} } = {}) {
   const portal = { known: 0, agree: 0, pending: 0, doubtful: 0, wrongSent: 0, noQuote: 0 };
   const compare = { checked: 0, differences: 0, unreviewed: 0, falseAlarms: 0, requiredFalse: 0 };
   const memory = { decisions: 0, succeeded: 0, failed: 0, unknown: 0, unsafe: 0 };
   const review = [];
+  const recent = { portal: 0, compare: 0, memory: 0, sameMethod: 0 };
+  const withinWeek = (at) => at >= now - 7 * 24 * 60 * 60 * 1000 && at <= now;
   const pages = new Map();
   const portalRecords = records.filter((record) => record?.use === 'portal_page');
   let incomplete = 0;
   let lowConfidence = 0;
   let providerFailures = 0;
+  let malformedRecords = 0;
   for (const record of records) {
+    if (!record || typeof record !== 'object' || Array.isArray(record)) {
+      malformedRecords++;
+      continue;
+    }
     const at = millis(record.created_at);
     if (record.use !== 'portal_page' || !(at >= CUTOFF)) continue;
-    const id = JSON.stringify([record.ref, at, record.text_hash, record.mode ?? 'shadow']);
+    if ((record.mode ?? 'shadow') === 'shadow' && withinWeek(at)) recent.portal++;
+    const id = record.page_key || JSON.stringify([record.ref, at, record.text_hash, record.mode ?? 'shadow']);
     if (!pages.has(id)) pages.set(id, {});
     pages.get(id)[record.question] = record;
   }
+  const proofOrders = new Set();
   for (const { state, sent, evidence } of pages.values()) {
     if ([state, sent, evidence].some((row) => row?.failure)) providerFailures++;
     if (!state || !sent) {
@@ -56,14 +65,17 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
         continue;
       }
       if (!(evidence.confidence >= decisionThreshold('portal_page', evidence.locale))) lowConfidence++;
-      if (!/^quote_\d+$/.test(evidence.model_outcome || '')
-        || !(evidence.confidence >= decisionThreshold('portal_page', evidence.locale))) {
+      if (!/^quote_\d+$/.test(evidence.model_outcome || '') || !(evidence.confidence >= decisionThreshold('portal_page', evidence.locale))) {
         portal.noQuote++;
         continue;
       }
       const at = millis(state.created_at);
       const proved = (receipts.get(state.ref) || []).some((time) => time >= at && time <= at + HORIZON);
       if (!proved && now < at + HORIZON) { portal.pending++; continue; }
+      // Several pages can point to the same proven submission. A failed
+      // prediction still counts as a violation even after an earlier proof.
+      if (proved && state.page_key && state.ref && proofOrders.has(state.ref)) continue;
+      if (proved && state.ref) proofOrders.add(state.ref);
       portal.known++;
       if (proved) portal.agree++;
       else portal.wrongSent++;
@@ -82,7 +94,7 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
       malformedPayloads++;
       continue;
     }
-    const { id, evidence, presubmitReviewValues } = attempt;
+    const { id, at, evidence, presubmitReviewValues } = attempt;
     if (!evidence || typeof evidence !== 'object' || Array.isArray(evidence)) {
       malformedPayloads++;
       continue;
@@ -90,6 +102,13 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     if (presubmitReviewValues != null && !Array.isArray(presubmitReviewValues)) malformedPayloads++;
     const reviewValues = Array.isArray(presubmitReviewValues) ? presubmitReviewValues : [];
     const pre = evidence.presubmitCompare;
+    const shadowObservations = evidence.presubmitShadowObservations;
+    const validShadowObservations = shadowObservations === undefined || (Array.isArray(shadowObservations)
+      && shadowObservations.every((item) => item && typeof item === 'object' && !Array.isArray(item)
+        && Number.isSafeInteger(item.rows) && item.rows >= 0
+        && item.differences && typeof item.differences === 'object' && !Array.isArray(item.differences)
+        && Object.values(item.differences).every((count) => Number.isSafeInteger(count) && count >= 0)));
+    if (!validShadowObservations) malformedComparePayloads++;
     if (pre !== undefined) {
       if (!pre || typeof pre !== 'object' || Array.isArray(pre)) {
         malformedComparePayloads++;
@@ -100,6 +119,10 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
             || !['same', 'different', 'unknown'].includes(field.status))) {
           malformedComparePayloads++;
         } else {
+          if (withinWeek(at)) {
+            recent.compare += (validShadowObservations ? shadowObservations : undefined)?.reduce((sum, item) => sum + item.rows, 0)
+              ?? (pre.mode === 'shadow' ? pre.fields.length : 0);
+          }
           compare.checked += pre.checked;
           const values = new Map(reviewValues.map((value) => [value?.index, value]));
           for (const [index, field] of pre.fields.entries()) {
@@ -128,6 +151,10 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     }
     for (const check of Array.isArray(checks) ? checks : []) {
       const choice = check.choice;
+      if (choice?.mode === 'shadow' && withinWeek(at)) {
+        recent.memory++;
+        if (choice.proposed === choice.defaultMethod) recent.sameMethod++;
+      }
       if (!choice || choice.proposed === choice.defaultMethod) continue;
       const active = choice.mode === 'on';
       if (check.method !== (active ? choice.proposed : choice.defaultMethod)) continue;
@@ -143,7 +170,6 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
       }
     }
   }
-
   let sinkSuccess = 0;
   let sinkFailure = 0;
   let telemetryPayloads = 0;
@@ -161,25 +187,32 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     sinkSuccess += telemetry.shadowSinkSuccess;
     sinkFailure += telemetry.shadowSinkFailure;
   }
+  const matching = Number.isSafeInteger(uploadStats.matching) && uploadStats.matching >= 0 ? uploadStats.matching : attempts.length;
+  const failed = Number.isSafeInteger(uploadStats.failed) && uploadStats.failed >= 0 ? uploadStats.failed : 0;
+  const unaccounted = Math.max(0, matching - attempts.length - failed);
   const malformedUploadTelemetry = malformedPayloads + malformedComparePayloads + malformedMemoryPayloads + telemetryMalformedPayloads;
-  const uploadsStatus = malformedUploadTelemetry ? 'incomplete'
+  const uploadsStatus = malformedUploadTelemetry || failed || unaccounted ? 'incomplete'
     : ['available', 'incomplete', 'unavailable'].includes(sourceStatus.uploads) ? sourceStatus.uploads : 'unknown';
+  const firestoreStatus = malformedRecords ? 'incomplete'
+    : ['available', 'incomplete', 'unavailable'].includes(sourceStatus.firestore) ? sourceStatus.firestore : 'unknown';
   const sourceCounts = {
-    firestore: ['available', 'incomplete', 'unavailable'].includes(sourceStatus.firestore) ? sourceStatus.firestore : 'unknown',
+    firestore: firestoreStatus,
     uploads: uploadsStatus,
     remoteConfig: ['available', 'incomplete', 'unavailable'].includes(sourceStatus.remoteConfig) ? sourceStatus.remoteConfig : 'unknown',
     labels: ['available', 'incomplete', 'unavailable'].includes(sourceStatus.labels) ? sourceStatus.labels : 'unknown',
     decisionApiEnabled: sourceStatus.decisionApiEnabled === true ? true : sourceStatus.decisionApiEnabled === false ? false : null,
     recordsRead: records.length,
     portalRecordsRead: portalRecords.length,
+    malformedRecords,
     pageGroups: pages.size,
     incomplete,
     lowConfidence,
     providerFailures,
     uploadsEnumerated: Number.isSafeInteger(uploadStats.enumerated) && uploadStats.enumerated >= 0 ? uploadStats.enumerated : attempts.length,
-    uploadFilesMatching: Number.isSafeInteger(uploadStats.matching) && uploadStats.matching >= 0 ? uploadStats.matching : attempts.length,
+    uploadFilesMatching: matching,
     uploadPayloadsRead: attempts.length,
-    uploadPayloadsFailed: Number.isSafeInteger(uploadStats.failed) && uploadStats.failed >= 0 ? uploadStats.failed : 0,
+    uploadPayloadsFailed: failed,
+    uploadPayloadsUnaccounted: unaccounted,
     malformedPayloads,
     malformedComparePayloads,
     malformedMemoryPayloads,
@@ -194,10 +227,10 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     sinkFailure,
     sinkUnmatched: Math.max(0, pages.size - sinkSuccess - sinkFailure),
   };
-  return { portal, compare, memory, review, sources: sourceCounts };
+  return { portal, compare, memory, review, recent, sources: sourceCounts };
 }
 
-function switchRows({ portal: p, compare: c, memory: m, sources: s = {} }) {
+function switchRows({ portal: p, compare: c, memory: m, recent = {}, sources: s = {} }) {
   const portalSourceReady = s.firestore === 'available' && s.uploads === 'available' && s.remoteConfig === 'available'
     && s.labels === 'available' && s.decisionApiEnabled === true && s.incomplete === 0
     && s.telemetryUnobservedPayloads === 0 && s.sinkFailure === 0 && s.sinkUnmatched === 0;
@@ -205,6 +238,7 @@ function switchRows({ portal: p, compare: c, memory: m, sources: s = {} }) {
   const memorySourceReady = s.uploads === 'available' && s.remoteConfig === 'available';
   return [
     {
+      recent: recent.portal || 0,
       flag: FLAGS[0], label: 'Pagina del portale',
       ready: portalSourceReady && p.known >= 20 && !p.noQuote && !p.wrongSent && p.agree / p.known >= 0.9,
       sourceReady: portalSourceReady,
@@ -212,18 +246,20 @@ function switchRows({ portal: p, compare: c, memory: m, sources: s = {} }) {
       counts: `sorgenti Firestore ${s.firestore}, Storage ${s.uploads}, Remote Config ${s.remoteConfig}; records letti ${s.recordsRead ?? 0} (${s.portalRecordsRead ?? 0} portal), gruppi ${s.pageGroups ?? 0}, incompleti ${s.incomplete ?? 0}, confidenza bassa ${s.lowConfidence ?? 0}, errori provider ${s.providerFailures ?? 0}; API abilitata ${s.decisionApiEnabled === true ? 'sì' : s.decisionApiEnabled === false ? 'no' : 'sconosciuto'}; sink ok ${s.sinkSuccess ?? 0}, falliti ${s.sinkFailure ?? 0}, senza riscontro ${s.sinkUnmatched ?? 0}, payload senza telemetria ${s.telemetryUnobservedPayloads ?? 0}, telemetria malformata ${s.telemetryMalformedPayloads ?? 0}; esiti noti ${p.known}, accordi ${p.agree}, in attesa ${p.pending}, dubbi ${p.doubtful}, inviate senza citazione ${p.noQuote}, senza prova entro 72 ore ${p.wrongSent}`,
     },
     {
+      recent: recent.compare || 0,
       flag: FLAGS[1], label: 'Confronto pre-invio',
       ready: compareSourceReady && c.checked >= 10 && !c.unreviewed && !c.requiredFalse,
       sourceReady: compareSourceReady,
       violations: { requiredFalse: c.requiredFalse },
-      counts: `sorgenti Storage ${s.uploads}, Remote Config ${s.remoteConfig}, label ${s.labels}; upload enumerati ${s.uploadsEnumerated ?? 0}, file corrispondenti ${s.uploadFilesMatching ?? 0}, payload letti ${s.uploadPayloadsRead ?? 0}, non letti ${s.uploadPayloadsFailed ?? 0}, payload malformati ${s.malformedPayloads ?? 0}, confronti malformati ${s.malformedComparePayloads ?? 0}, payload con confronto ${s.comparePayloads ?? 0}; campi ${c.checked}, differenze ${c.differences}, da rivedere ${c.unreviewed}, falsi allarmi ${c.falseAlarms}, su obbligatori ${c.requiredFalse}`,
+      counts: `sorgenti Storage ${s.uploads}, Remote Config ${s.remoteConfig}, label ${s.labels}; upload enumerati ${s.uploadsEnumerated ?? 0}, file corrispondenti ${s.uploadFilesMatching ?? 0}, payload letti ${s.uploadPayloadsRead ?? 0}, non letti ${s.uploadPayloadsFailed ?? 0}, non contabilizzati ${s.uploadPayloadsUnaccounted ?? 0}, payload malformati ${s.malformedPayloads ?? 0}, confronti malformati ${s.malformedComparePayloads ?? 0}, payload con confronto ${s.comparePayloads ?? 0}; campi ${c.checked}, differenze ${c.differences}, da rivedere ${c.unreviewed}, falsi allarmi ${c.falseAlarms}, su obbligatori ${c.requiredFalse}`,
     },
     {
+      recent: recent.memory || 0,
       flag: FLAGS[2], label: 'Memoria dei campi',
       ready: memorySourceReady && m.decisions >= 10 && !m.unsafe,
       sourceReady: memorySourceReady,
       violations: { unsafe: m.unsafe },
-      counts: `sorgenti Storage ${s.uploads}, Remote Config ${s.remoteConfig}; upload enumerati ${s.uploadsEnumerated ?? 0}, file corrispondenti ${s.uploadFilesMatching ?? 0}, payload letti ${s.uploadPayloadsRead ?? 0}, non letti ${s.uploadPayloadsFailed ?? 0}, payload malformati ${s.malformedPayloads ?? 0}, memoria malformata ${s.malformedMemoryPayloads ?? 0}, payload con memoria ${s.memoryPayloads ?? 0}, check memoria ${s.memoryChecks ?? 0}; decisioni ${m.decisions}, predefinito riuscito ${m.succeeded}, fallito ${m.failed}, incerto ${m.unknown}, sostituzioni a rischio ${m.unsafe}`,
+      counts: `sorgenti Storage ${s.uploads}, Remote Config ${s.remoteConfig}; upload enumerati ${s.uploadsEnumerated ?? 0}, file corrispondenti ${s.uploadFilesMatching ?? 0}, payload letti ${s.uploadPayloadsRead ?? 0}, non letti ${s.uploadPayloadsFailed ?? 0}, non contabilizzati ${s.uploadPayloadsUnaccounted ?? 0}, payload malformati ${s.malformedPayloads ?? 0}, memoria malformata ${s.malformedMemoryPayloads ?? 0}, payload con memoria ${s.memoryPayloads ?? 0}, check memoria ${s.memoryChecks ?? 0}; decisioni ${m.decisions}, predefinito riuscito ${m.succeeded}, fallito ${m.failed}, incerto ${m.unknown}, sostituzioni a rischio ${m.unsafe}${recent.memory && recent.sameMethod === recent.memory ? ' · nessuna decisione divergente negli ultimi 7 giorni' : ''}`,
     },
   ].map((row) => ({
     ...row,
@@ -256,10 +292,8 @@ export async function reconcileSwitches(report, config, remoteConfig, { apply = 
   let applied = [];
   let error = false;
   const configAvailable = Boolean(config && typeof config === 'object');
-  const cohortOff = configAvailable
-    ? FLAGS.filter((flag) => Object.values(switchParameter(config, flag)?.conditionalValues ?? {})
-      .some(({ value }) => value === 'off'))
-    : [];
+  const cohortOff = configAvailable ? FLAGS.filter((flag) => Object.values(switchParameter(config, flag)?.conditionalValues ?? {})
+    .some(({ value }) => value === 'off')) : [];
   const planned = configAvailable ? switchRows(report).flatMap(({ flag, ready, violations }) => {
     const state = switchParameter(config, flag)?.defaultValue?.value;
     if (state === 'shadow' && ready && !violations.length && !cohortOff.includes(flag)) return [{ flag, to: 'on', violations }];
@@ -304,15 +338,15 @@ export function render(report, { states = {}, applied = [], preview = [], cohort
     ...warnings.flatMap((warning) => [warning, '']),
     '<!-- candidatura-readiness -->',
     '',
-    '| Interruttore | Prontezza | Remote Config | Conteggi |',
-    '| --- | --- | --- | --- |',
-    ...rows.map(({ flag, label, ready, sourceReady, counts }) => {
+    '| Interruttore | Prontezza | Remote Config | Conteggi | Dati prodotti negli ultimi 7 giorni |',
+    '| --- | --- | --- | --- | --- |',
+    ...rows.map(({ flag, label, ready, sourceReady, counts, recent }) => {
       const state = states[flag];
       const changed = applied.find((change) => change.flag === flag);
       const action = changed ? ` · ${changed.to === 'on' ? 'acceso da solo' : 'rimesso in ombra'} il ${date}` : '';
       const cohort = cohortOff.includes(flag) ? ' · coorte impostata su off, accensione automatica bloccata' : '';
       const readiness = ready ? 'PRONTO' : sourceReady ? 'non ancora' : 'non verificabile';
-      return `| ${label} | ${readiness} | ${['on', 'shadow', 'off'].includes(state) ? state : 'sconosciuto'}${action}${cohort} | ${counts} |`;
+      return `| ${label} | ${readiness} | ${['on', 'shadow', 'off'].includes(state) ? state : 'sconosciuto'}${action}${cohort} | ${counts} | ${recent} |`;
     }),
     ...preview.flatMap((change) => [
       '', `${change.to === 'on' ? 'accenderei' : 'rimetterei in ombra'}: ${describeChange(change)}`,
@@ -348,7 +382,7 @@ async function main() {
     db = await getFirestoreDb();
     sourceStatus.firestore = 'incomplete';
   } catch {
-    // The report records source health without exposing provider or credential errors.
+    // Source health is reported without exposing provider or credential errors.
   }
   try {
     const { getRemoteConfig } = await import('firebase-admin/remote-config');
@@ -357,7 +391,7 @@ async function main() {
     sourceStatus.remoteConfig = 'available';
     sourceStatus.decisionApiEnabled = decisionApiEnabled(config);
   } catch {
-    // The switch states stay unknown and reconciliation cannot publish without a template.
+    // Unknown switch state and a missing template cannot authorize a publication.
   }
   if (values['validate-copy']) {
     if (!config || !remoteConfig) throw new Error('Remote Config template unavailable');
@@ -372,7 +406,7 @@ async function main() {
   if (db) {
     try {
       const snapshot = await db.collection(DECISION_SHADOW_COLLECTION).where('created_at', '>=', new Date(CUTOFF))
-        .select('use', 'mode', 'locale', 'question', 'created_at', 'text_hash', 'ref', 'confidence', 'model_outcome', 'rules_outcome', 'failure').get();
+        .select('use', 'mode', 'locale', 'question', 'created_at', 'text_hash', 'ref', 'confidence', 'model_outcome', 'rules_outcome', 'page_key', 'failure').get();
       records = snapshot.docs.map((doc) => doc.data());
       sourceStatus.firestore = 'available';
     } catch {
@@ -411,24 +445,25 @@ async function main() {
       return match && Number(match[1]) >= FIELD_CUTOFF;
     });
     uploadStats.matching = matching.length;
-    let key = null;
-    if (matching.length) {
+    if (!matching.length) {
+      sourceStatus.uploads = 'available';
+    } else {
+      let key = null;
       try {
         key = await runKey();
       } catch {
         uploadStats.failed = matching.length;
-        sourceStatus.uploads = 'incomplete';
       }
-    } else {
-      sourceStatus.uploads = 'available';
-    }
-    if (key) {
-      for (const file of matching) {
-        try {
-          const { evidence, presubmitReviewValues } = await decryptedFile(bucket, file.name, key, decryptJson);
-          attempts.push({ id: file.name, evidence, presubmitReviewValues });
-        } catch {
-          uploadStats.failed++;
+      if (!key) uploadStats.failed = matching.length;
+      else {
+        for (const file of matching) {
+          const match = /\/run-(\d+)-submit-portal-[\w-]+\.json\.enc$/.exec(file.name);
+          try {
+            const { evidence, presubmitReviewValues } = await decryptedFile(bucket, file.name, key, decryptJson);
+            attempts.push({ id: file.name, at: Number(match[1]), evidence, presubmitReviewValues });
+          } catch {
+            uploadStats.failed++;
+          }
         }
       }
       sourceStatus.uploads = uploadStats.failed ? 'incomplete' : 'available';

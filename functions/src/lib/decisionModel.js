@@ -333,7 +333,14 @@ async function askProvider(provider, args, now) {
 /** The sink that writes to Firestore with an already built `db` (the Admin SDK instance the caller owns). */
 export function firestoreShadowSink(db) {
   return async (records) => {
-    await Promise.all(records.map((record) => db.collection(DECISION_SHADOW_COLLECTION).add(record)));
+    const collection = db.collection(DECISION_SHADOW_COLLECTION);
+    if (records.every((record) => record.page_key && record.mode === 'shadow')) {
+      const batch = db.batch();
+      for (const record of records) batch.create(collection.doc(`${record.page_key}-${record.question}`), record);
+      await batch.commit();
+    } else {
+      await Promise.all(records.map((record) => collection.add(record)));
+    }
     return true;
   };
 }
@@ -345,17 +352,17 @@ async function defaultShadowSink(records) {
       warnedTestShadowSink = true;
       console.warn('decision_model: shadow records not written in tests');
     }
-    return false;
+    return;
   }
   const { getApps } = await import('firebase-admin/app');
-  if (!getApps().length) return false;
+  if (!getApps().length) return;
   const { getFirestore } = await import('firebase-admin/firestore');
-  return firestoreShadowSink(getFirestore())(records);
+  await firestoreShadowSink(getFirestore())(records);
 }
 
 const outcomeText = (value) => (value === null || value === undefined ? null : String(value).slice(0, 60));
 
-function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome, textHash, ms, now, ref }) {
+function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome, textHash, ms, now, ref, pageKey, routeOutcome }) {
   const created = new Date(now());
   const expires = new Date(now() + DECISION_SHADOW_TTL_MS);
   return questions.map((question) => {
@@ -373,6 +380,7 @@ function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome
       ms,
       text_hash: textHash,
       ref: typeof ref === 'string' && ref ? ref.slice(0, 128) : null,
+      ...(pageKey && { page_key: pageKey, route_outcome: routeOutcome || null }),
       created_at: created,
       expires_at: expires,
     };
@@ -397,8 +405,7 @@ function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome
  * @param {Record<string, unknown>} [input.rules] what the caller's current rules answered, per question (shadow record)
  * @param {object} [deps] overrides for tests and tools: `mode`, `threshold` (answers below it are null), `config`,
  *   `env`, `readRemote`, `fetchImpl`, `timeoutMs`, `shadowSink`, `now`,
- *   `shadowQuestions` (optional set of question names in shadow when the use is enabled),
- *   `onShadowSinkResult` (count-only observer called with `true` after a write or `false` when it did not persist)
+ *   `shadowQuestions` (optional set of question names in shadow when the use is enabled)
  */
 export async function decide(input = {}, deps = {}) {
   try {
@@ -417,6 +424,7 @@ async function decideChecked(input, deps) {
 
   const read = settingReader(deps);
   const mode = deps.mode !== undefined ? parseDecisionMode(deps.mode) : parseDecisionMode(await read(definition.setting));
+  if ((input.shadowOnly && mode !== 'shadow') || (input.activeOnly && mode === 'shadow')) return nullAnswers(input.questions, 'off');
   if (mode === 'off') return nullAnswers(questions, 'off');
   if (await read('DECISION_API_ENABLED') !== '1') return nullAnswers(questions, 'disabled');
 
@@ -464,7 +472,7 @@ async function decideChecked(input, deps) {
     let saved = false;
     try {
       const result = await (deps.shadowSink || defaultShadowSink)(
-        shadowRecords({ use, locale: normalizedLocale, questions: recorded, shadowQuestions, rules: shadowQuestions.size && input.observeRules ? await input.observeRules() : rules, outcome, textHash, ms, now, ref: input.ref }),
+        shadowRecords({ use, locale: normalizedLocale, questions: recorded, shadowQuestions, rules: shadowQuestions.size && input.observeRules ? await input.observeRules() : rules, outcome, textHash, ms, now, ref: input.ref, pageKey: input.pageKey, routeOutcome: input.routeOutcome }),
       );
       saved = result !== false;
     } catch {

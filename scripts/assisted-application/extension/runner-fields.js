@@ -2039,20 +2039,42 @@ function nativeQuestionText(value, counter = null) {
         const ownerForm = element.form || element.closest('form') || null;
         const hasSubmitterFormAction = element.hasAttribute('formaction');
         const submitterFormActionAttribute = hasSubmitterFormAction ? element.getAttribute('formaction') : null;
+        const hasSubmitterFormMethod = element.hasAttribute('formmethod');
+        const submitterFormMethodAttribute = hasSubmitterFormMethod ? element.getAttribute('formmethod') : null;
+        const hasSubmitterFormTarget = element.hasAttribute('formtarget');
+        const submitterFormTargetAttribute = hasSubmitterFormTarget ? element.getAttribute('formtarget') : null;
         const formAction = ownerForm ? String(ownerForm.action || '') : '';
         const submitterFormAction = hasSubmitterFormAction
           ? (typeof element.formAction === 'string'
             ? String(element.formAction || new URL(submitterFormActionAttribute || '', document.baseURI).href)
             : new URL(submitterFormActionAttribute || '', document.baseURI).href)
           : formAction;
+        const formMethod = ownerForm ? String(ownerForm.method || 'get').toLowerCase() : '';
+        const submitterFormMethod = hasSubmitterFormMethod
+          ? String(element.formMethod || formMethod || 'get').toLowerCase()
+          : formMethod;
+        const formTarget = ownerForm ? String(ownerForm.target || '').toLowerCase() : '';
+        const submitterFormTarget = hasSubmitterFormTarget
+          ? String(element.formTarget || '').toLowerCase()
+          : formTarget;
         return {
           formId: ownerForm ? idFor(ownerForm) : '',
           formInstance: ownerForm ? controlInstanceFor(ownerForm) : '',
           formAction,
           formActionAttribute: ownerForm ? ownerForm.getAttribute('action') : null,
+          formMethod,
+          formMethodAttribute: ownerForm ? ownerForm.getAttribute('method') : null,
+          formTarget,
+          formTargetAttribute: ownerForm ? ownerForm.getAttribute('target') : null,
           hasSubmitterFormAction,
           submitterFormActionAttribute,
           submitterFormAction,
+          hasSubmitterFormMethod,
+          submitterFormMethodAttribute,
+          submitterFormMethod,
+          hasSubmitterFormTarget,
+          submitterFormTargetAttribute,
+          submitterFormTarget,
         };
       })(),
       ...(isSiteChromeControl(element) || pinpointFormChrome(element) ? { chrome: true } : {}),

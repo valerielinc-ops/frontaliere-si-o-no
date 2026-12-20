@@ -10,6 +10,7 @@
  *   - isTrustedDomain()           — Validate URLs belong to this company
  *   - slugify()                   — Re-exported from crawler-template.mjs
  */
+import { settleVacancyLocations, VacancyLocationError } from './vacancy-location-exclusion.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify } from './crawler-template.mjs';
@@ -208,7 +209,7 @@ export async function fetchJobListings(runtime = {}) {
         ...(umantis.locationCandidates || []),
       ]);
       if (rawCandidates.length === 0) {
-        throw new Error(`Recruitingapp-1123 detail location is missing for vacancy ${listing.vacancyId}`);
+        throw new VacancyLocationError(listing.vacancyId, 'missing');
       }
       const pageCountry = explicitSourceCountry(description);
       const decisions = rawCandidates.map((candidate) => {
@@ -243,7 +244,7 @@ export async function fetchJobListings(runtime = {}) {
       const decision = swissDecisions[0];
       if (!decision) {
         if (hasForeignEvidence) return null; // authoritative non-Swiss vacancy
-        throw new Error(`Recruitingapp-1123 detail location is unverifiable for vacancy ${listing.vacancyId}`);
+        throw new VacancyLocationError(listing.vacancyId, 'unverifiable');
       }
       return {
         ...listing,
@@ -259,13 +260,12 @@ export async function fetchJobListings(runtime = {}) {
         employmentType: generic.employmentType || '',
       };
     }));
-    const failed = settled.find((result) => result.status === 'rejected');
-    if (failed) throw failed.reason;
-    const detailed = settled.map((result) => result.value);
+    const { values: detailed, locationExclusions } = settleVacancyLocations(RECRUITINGAPP_1123_KEY, settled);
     const swiss = detailed.filter(Boolean);
     const foreign = detailed.length - swiss.length;
     swiss.discoveredCount = listings.length;
-    swiss.detailCount = detailed.length;
+    swiss.detailCount = settled.length;
+    swiss.locationExclusions = locationExclusions;
     swiss.foreignCount = foreign;
     if (foreign > 0) {
       console.warn(`  🌍 Recruitingapp-1123: ${foreign}/${detailed.length} authoritative non-Swiss details excluded`);
@@ -361,6 +361,7 @@ export async function fetchAllRecruitingapp1123Jobs(runtime = {}) {
   jobs.discoveredCount = listings.discoveredCount;
   jobs.detailCount = listings.detailCount;
   jobs.foreignCount = listings.foreignCount;
+  jobs.locationExclusions = listings.locationExclusions;
   return jobs;
 }
 
@@ -373,8 +374,9 @@ export function assertCompleteRecruitingapp1123Snapshot(jobs) {
   if (![discovered, detailed, foreign].every(Number.isInteger) || discovered < 0 || detailed !== discovered) {
     throw new Error(`Recruitingapp-1123 snapshot parity failed: discovered=${discovered}, detailed=${detailed}, foreign=${foreign}`);
   }
-  if (jobs.length + foreign !== discovered) {
-    throw new Error(`Recruitingapp-1123 publication parity failed: swiss=${jobs.length}, foreign=${foreign}, discovered=${discovered}`);
+  const excluded = jobs.locationExclusions?.count ?? 0;
+  if (!Number.isInteger(excluded) || excluded < 0 || jobs.length + foreign + excluded !== discovered) {
+    throw new Error(`Recruitingapp-1123 publication parity failed: swiss=${jobs.length}, foreign=${foreign}, excluded=${excluded}, discovered=${discovered}`);
   }
   const identities = new Set();
   for (const job of jobs) {
