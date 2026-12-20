@@ -113,6 +113,7 @@ function labelNames(labels) {
  * merge non deve chiudere. Le famiglie attive includono i titoli esatti dei
  * monitor tracking, revenue, AdSense, article-hub, border-live-data,
  * job-email-affinity, deploy-skew, glossario, hydrated-article, pharmacy,
+ * SEO CTR-by-template,
  * plate-auction, social-readiness e fuel-price; i relativi resolver usano
  * l'identità completa (le label instradano l'apertura ma non sono necessarie),
  * `[crawler-health] <slug>: …`,
@@ -149,6 +150,7 @@ export const DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE = exactIssueTitle('Deploy skew I
 export const GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE = exactIssueTitle('[glossario-definitions] term pages shipping placeholder DefinedTerm.description');
 export const HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE = exactIssueTitle('Hydrated article parity: the hub renders articles the client does not have');
 export const PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE = exactIssueTitle('[pharmacy-data-health] dato farmacie degradato (copertura/freschezza/fetch/conflitti)');
+export const SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE = /^SEO CTR sotto soglia: template \S[^\r\n]*$/u;
 export const PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE = exactIssueTitle('Plate-auction readiness probe crashed: blocked sources unwatched');
 export const SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE = exactIssueTitle('instagram publishing setup requires owner action — Meta identity or credentials');
 export const SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE = exactIssueTitle('Social readiness monitor crashed: social-publish-readiness-watch failing');
@@ -158,7 +160,7 @@ export const CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE = /^Crawler Failure: Run [^\
 export const PORTAL_STOP_MONITOR_CLOSE_TITLE_RE = /^\[portal-stop\] \[recovery-key:[a-f0-9]{64}\] (?![\s\S]*\[recovery-key:)/iu;
 export const LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE = /^Live-data test rosso: tests\/(?!\.\.\/)(?![^\r\n]*\/\.\.\/)[^\r\n]+\.test\.(?:ts|tsx|js|jsx|mjs|cjs)$/;
 export const MONITOR_OWNED_CLOSE_TITLE_RE = new RegExp(
-  `^(?:${TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ARTICLE_HUB_LANDING_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BORDER_LIVE_DATA_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BUILD_JOB_EMAIL_AFFINITY_CLOSE_TITLE_RE.source.slice(1)}|${DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
+  `^(?:${TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ARTICLE_HUB_LANDING_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BORDER_LIVE_DATA_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BUILD_JOB_EMAIL_AFFINITY_CLOSE_TITLE_RE.source.slice(1)}|${DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
 );
 
 const PORTAL_STOP_LEGACY_MANUAL_TITLE_RE = /^\[portal-stop\] [^\s:]+: /u;
