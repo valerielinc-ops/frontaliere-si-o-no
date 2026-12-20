@@ -354,7 +354,9 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
  * @param {Object} [options] — { method, headers, body, timeoutMs, returnResponse }
  *   When `returnResponse` is true, resolve with `{ data, response }` so a
  *   caller can inspect response headers without changing the default JSON-only
- *   contract.
+ *   contract. If JSON parsing fails, the thrown error carries the same
+ *   `response` and the consumed `responseBody` for a caller that must classify
+ *   an HTTP 200 challenge separately from an invalid source payload.
  */
 export async function fetchJson(url, options = {}) {
   const timeoutMs = options.timeoutMs || Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
@@ -391,6 +393,11 @@ export async function fetchJson(url, options = {}) {
         const err = new Error(`Invalid JSON from ${url}: ${parseErr?.message || parseErr}`);
         err.retryable = true;
         err.cause = parseErr;
+        if (options.returnResponse) {
+          err.status = res.status;
+          err.response = res;
+          err.responseBody = text;
+        }
         throw err;
       }
     } finally {

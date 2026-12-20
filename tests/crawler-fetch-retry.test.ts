@@ -125,6 +125,28 @@ describe('crawler fetch retry/backoff', () => {
     // 1 initial attempt + 2 retries — still fails loudly, no silent data wipe.
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
+
+  it('carries the HTTP response and invalid JSON body when returnResponse is requested', async () => {
+    const body = '<html><title>Just a moment...</title></html>';
+    const response = {
+      ok: true,
+      status: 200,
+      url: 'https://example.test/api',
+      headers: { get: (name: string) => (name.toLowerCase() === 'content-type' ? 'text/html; charset=utf-8' : null) },
+      text: async () => body,
+    } as unknown as Response;
+    vi.stubGlobal('fetch', vi.fn(async () => response));
+
+    await expect(fetchJson('https://example.test/api', {
+      returnResponse: true,
+      retries: 0,
+      retryBaseMs: 0,
+    })).rejects.toMatchObject({
+      status: 200,
+      response,
+      responseBody: body,
+    });
+  });
 });
 
 function redirectResponse(status: number, location: string, setCookies: string[] = []) {
