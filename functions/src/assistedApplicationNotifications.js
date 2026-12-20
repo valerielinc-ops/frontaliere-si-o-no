@@ -20,6 +20,7 @@ import { hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
  */
 
 import { FieldValue } from 'firebase-admin/firestore';
+import { getAuth } from 'firebase-admin/auth';
 import { createHash } from 'node:crypto';
 import {
   bridgeEmailCascadeCredentialsToEnv,
@@ -113,17 +114,24 @@ export const NOTIFICATION_KEYS = Object.freeze({
   customerNotCharged: 'customer_not_charged',
 });
 
-const CUSTOMER_KEYS = new Set([
-  NOTIFICATION_KEYS.customerIntro,
-  NOTIFICATION_KEYS.customerPaymentRecovery,
-  NOTIFICATION_KEYS.customerReminder,
-  NOTIFICATION_KEYS.customerMaterialsReceived,
-  NOTIFICATION_KEYS.customerSubmitted,
-  NOTIFICATION_KEYS.customerWithdrawn,
-  NOTIFICATION_KEYS.customerCharged,
-  NOTIFICATION_KEYS.customerChargeFailed,
-  NOTIFICATION_KEYS.customerNotCharged,
-]);
+const CUSTOMER_KEYS = new Set(Object.values(NOTIFICATION_KEYS).filter((key) => key.startsWith('customer_')));
+
+function wasSentToOwner(order, key, audience) {
+  const entry = order.notifications?.[key];
+  const customer = customerEmailFor(order);
+  return isCustomerAudience(key, audience) && entry?.status === 'sent' && !entry.misdelivered
+    && entry.to === ASSISTED_APPLICATION_OWNER_EMAIL && customer && customer !== entry.to
+    && order.paymentStatus !== 'paid' && order.submissionStatus !== 'withdrawn';
+}
+
+const MAX_CORRECTION_ATTEMPTS = 3;
+const CORRECTION_RETRY_DELAY_MS = 60 * 60 * 1000;
+
+function correctionNeedsRetry(entry, nowMs) {
+  return entry.status === 'failed' && entry.providerStatus === 'failed'
+    && !entry.misdelivered.resentAt && (entry.misdelivered.attempts ?? 1) < MAX_CORRECTION_ATTEMPTS
+    && nowMs - timestampMillis(entry.failedAt) >= CORRECTION_RETRY_DELAY_MS;
+}
 
 function isCustomerAudience(key, audience) {
   if (audience === 'customer') return true;
@@ -322,6 +330,16 @@ export function customerEmailFor(order) {
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 320) return value;
   }
   return '';
+}
+
+async function orderAccountEmail(order) {
+  if (!order.userId) return '';
+  try {
+    const account = await getAuth().getUser(order.userId);
+    return account.disabled ? '' : customerEmailFor({ customerEmail: account.email });
+  } catch {
+    return '';
+  }
 }
 
 /** The price is in EUR: format it the euro-area way ("2,99 €"), not the Swiss one. */
@@ -1070,18 +1088,19 @@ export function buildCustomerEmail(kind, order, orderId, {
     textParts.push(copy.withdrawnNext);
   } else if (kind === 'charged') {
     section = pl.charged;
-    const rows = [[section.amountLabel, vars.price], [section.dateLabel, vars.chargedDate], ...(vars.code ? [[section.codeLabel, vars.code]] : [])];
+    const rows = [[section.amountLabel, vars.price], [section.dateLabel, vars.chargedDate], ...(vars.code ? [[section.codeLabel, vars.code]] : [])]
+      .map(([label, value]) => [fill(label, vars), value]);
     htmlParts.push(paragraph(fillHtml(section.lead, vars)), job.html);
-    htmlParts.push(brandInfoCard(section.amountLabel, rows.map(([label, value]) => `${esc(label)}: <strong>${esc(value)}</strong>`).join('<br>')));
-    htmlParts.push(paragraph(esc(section.closing)));
-    textParts.push(fill(section.lead, vars), job.text, rows.map(([label, value]) => `${label}: ${value}`).join('\n'), section.closing);
+    htmlParts.push(brandInfoCard(fill(section.amountLabel, vars), rows.map(([label, value]) => `${esc(label)}: <strong>${esc(value)}</strong>`).join('<br>')));
+    htmlParts.push(paragraph(fillHtml(section.closing, vars)));
+    textParts.push(fill(section.lead, vars), job.text, rows.map(([label, value]) => `${label}: ${value}`).join('\n'), fill(section.closing, vars));
   } else if (DUNNING_COPY_KEYS[kind]) {
     section = pl[kind === 'charge_declined_1' && order.submissionCharge?.nextAttempt === 3
       ? 'chargeDeclined2' : DUNNING_COPY_KEYS[kind]];
     htmlParts.push(paragraph(fillHtml(section.lead, vars)), job.html, paragraph(fillHtml(section.detail, vars)),
-      paragraph(fillHtml(section.pay, vars)), brandButton(pageUrl, section.cta), paragraph(fillHtml(section.closing, vars)));
+      paragraph(fillHtml(section.pay, vars)), brandButton(pageUrl, fill(section.cta, vars)), paragraph(fillHtml(section.closing, vars)));
     textParts.push(fill(section.lead, vars), job.text, fill(section.detail, vars), fill(section.pay, vars),
-      `${section.cta}: ${pageUrl}`, fill(section.closing, vars));
+      `${fill(section.cta, vars)}: ${pageUrl}`, fill(section.closing, vars));
   } else if (kind === 'not_charged') {
     // Why the order closed without going out: the order says (the owner's refund of a closed ad, the 30-day wait).
     section = order?.notChargedReason === 'posting_closed' ? pl.notCharged.postingClosed
@@ -1160,7 +1179,7 @@ export function buildCustomerEmail(kind, order, orderId, {
       locale,
       preheader: fill(preheader, vars),
       badge: copy.badge,
-      heroTitle,
+      heroTitle: fill(heroTitle, vars),
       heroSubtitle: `${vars.job} — ${vars.company}`,
       bodyHtml: htmlParts.join(''),
       footerLines: foot.footerLines,
@@ -1340,14 +1359,25 @@ function orderRefFor(db, orderId) {
   return db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(String(orderId));
 }
 
-async function claimNotification(db, orderRef, key, nowMs, { force = false, eligible = null, ambiguousStaleSend = false } = {}) {
+async function claimNotification(db, orderRef, key, nowMs, { force = false, eligible = null, ambiguousStaleSend = false, audience = null } = {}) {
   return db.runTransaction(async (transaction) => {
     const snapshot = await transaction.get(orderRef);
     if (!snapshot.exists) return { ok: false, reason: 'order_not_found' };
     const order = snapshot.data() || {};
     if (eligible && !(await eligible(order, transaction))) return { ok: false, reason: 'ineligible' };
     const current = order.notifications?.[key] || null;
-    if (hasTerminalDeliveryEvidence(current?.deliveryStatus)) {
+    // A correction can only be reclaimed after a definitive failure.
+    const previousCorrection = current?.misdelivered;
+    if (previousCorrection && (!eligible || !correctionNeedsRetry(current, nowMs)
+      || order.paymentStatus === 'paid' || order.submissionStatus === 'withdrawn')) {
+      return { ok: false, reason: 'correction_already_claimed', order };
+    }
+    const misdelivered = previousCorrection
+      ? { ...previousCorrection, attempts: (previousCorrection.attempts ?? 1) + 1 }
+      : eligible && wasSentToOwner(order, key, audience)
+        ? { to: 'owner', at: current.sentAt ?? current.providerAcceptedAt ?? null, resentAt: null, attempts: 1 }
+        : null;
+    if (!misdelivered && hasTerminalDeliveryEvidence(current?.deliveryStatus)) {
       if (current.status !== 'sent' || current.providerStatus !== 'accepted') {
         transaction.set(orderRef, {
           notifications: {
@@ -1357,7 +1387,7 @@ async function claimNotification(db, orderRef, key, nowMs, { force = false, elig
       }
       return { ok: false, reason: `already_${current.deliveryStatus}`, order };
     }
-    if (current?.status === 'sent' || current?.status === 'ambiguous') {
+    if (!misdelivered && (current?.status === 'sent' || current?.status === 'ambiguous')) {
       return { ok: false, reason: `already_${current.status}`, order };
     }
     const claimedAt = timestampMillis(current?.claimedAt);
@@ -1385,10 +1415,19 @@ async function claimNotification(db, orderRef, key, nowMs, { force = false, elig
           status: 'sending',
           claimedAt: new Date(nowMs),
           attempts: Number(current?.attempts || 0) + 1,
+          ...(misdelivered ? {
+            misdelivered,
+            deliveryStatus: 'unknown',
+            providerStatus: 'unknown',
+            providerAcceptedAt: null,
+            provider: null,
+            messageId: null,
+            sentAt: null,
+          } : {}),
         },
       },
     }, { merge: true });
-    return { ok: true, order };
+    return { ok: true, order, misdelivered };
   });
 }
 
@@ -1442,6 +1481,7 @@ export async function sendOrderNotification({ db, orderId, key, build, recipient
   const testMode = Boolean(recipientOverride);
 
   let order;
+  let misdelivered;
   if (testMode) {
     const snapshot = await orderRef.get();
     if (!snapshot.exists) return { ok: false, key, reason: 'order_not_found' };
@@ -1449,15 +1489,21 @@ export async function sendOrderNotification({ db, orderId, key, build, recipient
   } else {
     const claim = await claimNotification(db, orderRef, key, nowMs, {
       eligible,
+      audience,
       ambiguousStaleSend: Boolean(recordRef),
     });
     if (!claim.ok) return { ok: false, key, skipped: true, reason: claim.reason };
-    order = claim.order;
+    ({ order, misdelivered } = claim);
   }
 
+  const isCustomer = isCustomerAudience(key, audience);
+  const payLaterCustomer = isCustomer && !testMode && !recordRef && isPayLater(order);
+  // D3: send the payment link to the account whose UID owns the order.
+  const accountEmail = payLaterCustomer ? await orderAccountEmail(order) : '';
+  const customerEmail = customerEmailFor(order);
   const to = testMode
     ? recipientOverride
-    : (isCustomerAudience(key, audience) ? customerEmailFor(order) : ASSISTED_APPLICATION_OWNER_EMAIL);
+    : (isCustomer ? accountEmail || customerEmail : ASSISTED_APPLICATION_OWNER_EMAIL);
   if (!to) {
     if (!testMode) {
       await markNotification(db, orderRef, key, {
@@ -1478,9 +1524,11 @@ export async function sendOrderNotification({ db, orderId, key, build, recipient
     return { ok: false, key, reason: 'no_email_provider_configured' };
   }
 
-  const isCustomer = isCustomerAudience(key, audience);
-  const customerEmail = customerEmailFor(order);
-  const autologin = isCustomer && !testMode ? await resolveCustomerAutologin(to) : null;
+  const autologin = isCustomer && !testMode && (!payLaterCustomer || accountEmail)
+    ? await resolveCustomerAutologin(to) : null;
+  const autologinAudit = payLaterCustomer
+    ? { autologinEvent: autologin ? null : 'autologin_unavailable' }
+    : {};
   const message = await build(order, { autologin });
   const payload = {
     from: isCustomer ? ASSISTED_APPLICATION_SENDER : INTERNAL_SENDER,
@@ -1520,6 +1568,7 @@ export async function sendOrderNotification({ db, orderId, key, build, recipient
       deliveryStatus: 'unknown',
       lastError: String(failed[0].error || 'unknown').slice(0, 300),
       failedAt: new Date(nowMs),
+      ...autologinAudit,
     });
     return { ok: false, key, reason: `send_${status}:${failed[0].error || 'unknown'}` };
   }
@@ -1536,6 +1585,8 @@ export async function sendOrderNotification({ db, orderId, key, build, recipient
     provider: outcome.provider || null,
     messageId: outcome.messageId || null,
     to,
+    ...autologinAudit,
+    ...(misdelivered && ambiguous.length === 0 ? { misdelivered: { ...misdelivered, resentAt: new Date(nowMs) } } : {}),
     ...(typeof meta === 'function' ? meta(order, message) : meta),
   });
   return { ok: true, key, to, provider: outcome.provider || null, providerStatus: 'accepted', deliveryStatus: 'unknown' };
@@ -1621,6 +1672,7 @@ export async function sendPendingPaymentDigest({
 /** Never delivered, failed, or claimed by a process that died mid-send. */
 export function notificationNeedsRetry(entry, nowMs = Date.now()) {
   if (hasTerminalDeliveryEvidence(entry?.deliveryStatus)) return false;
+  if (entry?.misdelivered) return correctionNeedsRetry(entry, nowMs);
   if (!entry || entry.status === 'failed') return true;
   return entry.status === 'sending' && nowMs - (timestampMillis(entry.claimedAt) || 0) >= CLAIM_TTL_MS;
 }
@@ -1649,7 +1701,7 @@ const DUNNING_FINAL_NOTICE_MS = 2 * 24 * 60 * 60 * 1000;
 function dunningDue(order, key, nowMs) {
   const deadline = timestampMillis(order.submissionCharge?.dunning?.deadlineAt);
   return hasUnpaidSubmissionDecline(order) && order.submissionStatus === 'submitted'
-    && deadline > nowMs && order.notifications?.[key]?.status !== 'sent';
+    && deadline > nowMs && (order.notifications?.[key]?.status !== 'sent' || wasSentToOwner(order, key));
 }
 
 function declinedEmail(attempt, key) {
@@ -1903,7 +1955,7 @@ export async function runAssistedApplicationNotificationSweep({ db, nowMs = Date
       // An order without the time of the event is not guessed at (nor an old one): the owner looks at it.
       const settledAt = spec.at(order);
       if (!settledAt || nowMs - settledAt > PAY_LATER_EMAIL_WINDOW_MS) continue;
-      if (!notificationNeedsRetry(notifications[spec.key], nowMs)) continue;
+      if (!notificationNeedsRetry(notifications[spec.key], nowMs) && !wasSentToOwner(order, spec.key)) continue;
       const result = await sendPayLaterEmail({ db, orderId: doc.id, kind, nowMs });
       if (result.ok) summary.payLater = (summary.payLater || 0) + 1;
       else if (!result.skipped) summary.failed += 1;
