@@ -233,17 +233,16 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
         this.pathScopedOwners.set(routePath, { ...prior, ambiguous: true });
         continue;
       }
-      if (!prior || prior.ambiguous) {
-        this.pathScopedOwners.set(routePath, {
-          job,
-          identity,
-          locale: claim.locale,
-          slug,
-          path: routePath,
-          rank,
-          ambiguous: false,
-        });
-      }
+      if (prior) continue;
+      this.pathScopedOwners.set(routePath, {
+        job,
+        identity,
+        locale: claim.locale,
+        slug,
+        path: routePath,
+        rank,
+        ambiguous: false,
+      });
     }
   }
 

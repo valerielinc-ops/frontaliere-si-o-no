@@ -25,6 +25,9 @@ describe('expired slice overflow', () => {
     expect(source).not.toContain('new Set(Object.keys(tracking))');
     expect(source).toContain('expiredBySlug.get(slug) ?? archiveOverflow.get(slug)');
     expect(source).toContain('new Set(expiredArchiveOwners.keys())');
+    expect(source).toContain('expiredArchiveOwners.pathScopedRoutes(slug)');
+    expect(source).toContain('const expiredRouteOwner = sweepTask.owner;');
+    expect(source).toContain('const routeAwarePaths = sweepTask.routePaths ? { ...sweepTask.routePaths } : { ...trackedPaths };');
     const recency = source.slice(source.indexOf('const _expiredSlugRecency ='), source.indexOf('expiredSlugs.sort('));
     expect(recency).toContain('expiredSliceOverflow?.recency(s)');
     expect(recency).not.toContain('expiredSliceOverflow.get(');

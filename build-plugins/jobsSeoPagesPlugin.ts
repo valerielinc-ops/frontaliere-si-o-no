@@ -15803,7 +15803,7 @@ ${staticAnalyticsHtml}
   if ((expiredSlugIndex + 1) % (EXPIRED_HTML_CACHE_CHUNK_SIZE * EXPIRED_MEM_MILESTONE_EVERY_CHUNKS) === 0) {
    logJobsSeoMem('expired-sweep-progress', {
     expiredSlugIndex: expiredSlugIndex + 1,
-    expiredSlugs: expiredSlugs.length,
+    expiredSlugs: expiredSweepTasks.length,
     expiredCount,
     expiredHtmlCacheChunks,
     jobsSeoHtmlGcRuns,
@@ -15927,6 +15927,42 @@ ${staticAnalyticsHtml}
  return a.localeCompare(b);
  });
 
+ // Most registry slugs have one archive owner and keep the compact slug-keyed
+ // path. When the same leaf names distinct canton routes, carry each selected
+ // payload forward with its canonical route instead of looking it up by leaf.
+ type ExpiredSweepTask = {
+  slug: string;
+  owner: any;
+  routePaths?: Partial<Record<JobSeoLocale, string>>;
+  pathScoped: boolean;
+ };
+ const expiredSweepTasks: ExpiredSweepTask[] = [];
+ for (const slug of expiredSlugs) {
+  const scopedRoutes = expiredArchiveOwners.pathScopedRoutes(slug);
+  if (scopedRoutes.length === 0) {
+   expiredSweepTasks.push({
+    slug,
+    owner: expiredBySlug.get(slug) ?? archiveOverflow.get(slug),
+    pathScoped: false,
+   });
+   continue;
+  }
+  const pathsByOwner = new Map<any, Partial<Record<JobSeoLocale, string>>>();
+  for (const route of scopedRoutes) {
+   const ownerPaths = pathsByOwner.get(route.job) ?? {};
+   const locale = route.locale as JobSeoLocale;
+   const priorPath = ownerPaths[locale];
+   if (priorPath && priorPath.replace(/^\/+|\/+$/g, '') !== route.path) {
+    throw new Error(`An expired archive owner has two different routes for ${locale}/${slug}`);
+   }
+   ownerPaths[locale] = `/${route.path}`;
+   pathsByOwner.set(route.job, ownerPaths);
+  }
+  for (const [owner, routePaths] of pathsByOwner) {
+   expiredSweepTasks.push({ slug, owner, routePaths, pathScoped: true });
+  }
+ }
+
  // Retain payloads only for verified registry routes that the expired pass
  // leaves for a later emitter. The path key shares an overflow offset when
  // the row is already on disk, and holds no payload in memory otherwise.
@@ -15934,13 +15970,15 @@ ${staticAnalyticsHtml}
  const recordWasVerifiedForRoute = (job: any, path: string, locale: string, slug: string, exactOnly = false): boolean => {
   const leaf = demandRouteSlug(path);
   return verifiedExpiredArchiveRoute(job, leaf, locale, exactOnly)
-   && (leaf === slug || !expiredArchiveOwners.hasClaim(leaf) || expiredArchiveOwners.matches(job, leaf));
+   && (leaf === slug || !expiredArchiveOwners.hasClaim(leaf)
+    || expiredArchiveOwners.matches(job, leaf)
+    || expiredArchiveOwners.matchesRoute(job, path));
  };
- const retainUnclaimedArchiveRoutes = (slug: string, job: any): void => {
+ const retainUnclaimedArchiveRoutes = (slug: string, job: any, routePaths?: Partial<Record<JobSeoLocale, string>>): void => {
   if (!job) return;
   const pendingPaths: string[] = [];
   for (const locale of selfHealLocales) {
-   const path = tracking[slug]?.[locale];
+   const path = routePaths?.[locale] ?? tracking[slug]?.[locale];
    if (!path || isSelfHealTrackingPathClaimed(path) || !recordWasVerifiedForRoute(job, path, locale, slug, true)) continue;
    pendingPaths.push(localePathClaimKey(path));
   }
@@ -15993,8 +16031,8 @@ ${staticAnalyticsHtml}
    }
    aliases.push(alias);
   }
-  for (const slug of expiredSlugs) {
-   const row = expiredBySlug.get(slug);
+  for (const task of expiredSweepTasks) {
+   const row = task.owner;
    if (row) progressiveExpiredReadersByRow.set(
     row,
     (progressiveExpiredReadersByRow.get(row) ?? 0) + 1,
@@ -16007,11 +16045,11 @@ ${staticAnalyticsHtml}
    if (!progressiveExpiredReadersByRow.has(row)) releaseExpiredSweepArchiveRow(row);
   }
  }
- const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number, owner: any): void => {
-  retainUnclaimedArchiveRoutes(slug, owner);
-  archiveOverflow.delete(slug);
+ const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number, owner: any, task: ExpiredSweepTask): void => {
+  retainUnclaimedArchiveRoutes(slug, owner, task.routePaths);
+  if (!task.pathScoped) archiveOverflow.delete(slug);
   if (!progressiveExpiredReleaseEnabled) return;
-  const archiveRow = expiredBySlug.get(slug);
+  const archiveRow = task.pathScoped ? owner : expiredBySlug.get(slug);
   if (archiveRow && progressiveExpiredAliasesByRow && progressiveExpiredReadersByRow) {
    const remainingReaders = (progressiveExpiredReadersByRow.get(archiveRow) ?? 1) - 1;
    if (remainingReaders <= 0) releaseExpiredSweepArchiveRow(archiveRow);
@@ -16023,14 +16061,14 @@ ${staticAnalyticsHtml}
    progressiveExpiredBySlugEntriesReleased++;
   }
   if (orphanGscData.delete(slug)) progressiveExpiredOrphanEntriesReleased++;
-  if (
+  if (!task.pathScoped && (
    !currentSlugs.has(slug)
    && !progressiveExpiredCrossLocaleSlugs?.has(slug)
    && pruneSelfHealTrackingRow(tracking, slug, selfHealLocales, isSelfHealTrackingPathClaimed)
-  ) {
+  )) {
    progressiveExpiredTrackingRowsReleased++;
   }
-  expiredSlugs[expiredSlugIndex] = '';
+  expiredSweepTasks[expiredSlugIndex].slug = '';
  };
 
  // Same safety predicate the sitemap candidate set applies: a route the
@@ -16060,9 +16098,15 @@ ${staticAnalyticsHtml}
  const demandRouteCandidates = new Set<string>();
  let demandRouteOwners = new Map<string, Set<string>>();
  if (gscDemand.active && gscDemand.impressedRoutePaths) {
-  for (const candidateSlug of expiredSlugs) {
+  for (const task of expiredSweepTasks) {
+   const candidateSlug = task.slug;
+   if (!candidateSlug) continue;
    for (const candidateLocale of localeList) {
-    const registryLeaf = demandRouteSlug(tracking[candidateSlug]?.[candidateLocale] ?? '');
+    const candidatePath = task.routePaths?.[candidateLocale] ?? tracking[candidateSlug]?.[candidateLocale] ?? '';
+    if (task.routePaths?.[candidateLocale]) {
+     demandRouteCandidates.add(demandRouteKey(candidateLocale, candidatePath));
+    }
+    const registryLeaf = demandRouteSlug(candidatePath);
     for (const variant of registryLeaf && registryLeaf !== candidateSlug ? [candidateSlug, registryLeaf] : [candidateSlug]) {
      for (const found of gscDemand.impressedRoutePaths(candidateLocale, variant)) {
       demandRouteCandidates.add(demandRouteKey(candidateLocale, found));
@@ -16079,11 +16123,13 @@ ${staticAnalyticsHtml}
   const canton = resolveCantonFromSection(locale as CantonLocale, section);
   return canton !== null && canton !== AGGREGATE_KEY;
  };
- for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSlugs.length; expiredSlugIndex++) {
- const slug = expiredSlugs[expiredSlugIndex];
- const expiredRouteOwner = expiredBySlug.get(slug) ?? archiveOverflow.get(slug);
+ for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSweepTasks.length; expiredSlugIndex++) {
+ const sweepTask = expiredSweepTasks[expiredSlugIndex];
+ const slug = sweepTask.slug;
+ if (!slug) continue;
+ const expiredRouteOwner = sweepTask.owner;
  const trackedPaths = tracking[slug];
- const routeAwarePaths = { ...trackedPaths };
+ const routeAwarePaths = sweepTask.routePaths ? { ...sweepTask.routePaths } : { ...trackedPaths };
  for (const locale of localeList) {
   const trackedPath = trackedPaths?.[locale];
   if (!expiredRouteOwner) continue;
@@ -16138,11 +16184,13 @@ ${staticAnalyticsHtml}
   delete paths[locale];
  }
  if (!localeList.some((locale) => paths[locale])) {
-  releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner);
+  releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
   await drainExpiredSweepSlot(expiredSlugIndex);
   continue;
  }
- const expiredArchiveOverflowOwned = !expiredBySlug.has(slug) && expiredSliceOverflow.has(slug);
+ const expiredArchiveOverflowOwned = sweepTask.pathScoped
+  ? !progressiveExpiredArchiveIndexByRow?.has(expiredRouteOwner)
+  : !expiredBySlug.has(slug) && expiredSliceOverflow.has(slug);
  const ejData = expiredRouteOwner;
  // Section owned by the archive record (non-IT, recorded identity, known
  // non-Ticino canton); see expiredArchiveRouteReplacesRegistry.
@@ -16371,7 +16419,8 @@ ${staticAnalyticsHtml}
  // another one: hand the section to the job-canon map (`expired-route`), so the
  // registry path (404 at the origin, no stub) is 301ed here by the Worker.
  // Decided here, before the shard filter, like the claim itself.
- if (expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, __slArchiveRoute(locale))
+ if (!sweepTask.pathScoped
+     && expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, __slArchiveRoute(locale))
      && expiredRouteWritable(relPath)) {
   expiredRouteLedger.set(expiredRouteLedgerKey(locale, slug), expiredRoutePrefix(relPath));
  }
@@ -17236,7 +17285,7 @@ ${staticAnalyticsHtml}
   );
  }
  }
- releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner);
+ releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
  // Bound the WriteCollector background-flush backlog INSIDE this
  // ~150k-page expired-soft-landing loop. Previously the only
  // awaitDrainSlot ran AFTER the whole loop, so _pendingFlushes
