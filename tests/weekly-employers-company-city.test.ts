@@ -43,6 +43,7 @@ import {
   type JobsSnapshot,
   type WeeklyCountableJob,
 } from '../build-plugins/weeklyEmployersPlugin';
+import { uniqueActiveJobs as uniqueRefreshActiveJobs } from '../scripts/refresh-weekly-employers-top-pairs.mjs';
 import {
   generateRelatedLinks,
   generateRelatedLinksBlock,
@@ -537,6 +538,31 @@ describe('enumerateCompanyCityPairs', () => {
     });
 
     expect(stats).toBeNull();
+  });
+
+  it('does not let an older locale-eligible row survive a newer stable-ID winner held for translation', () => {
+    const olderRows = makeEocJobs(3, 'Lugano').map((job, index) => ({
+      ...job,
+      id: `locale-winner-${index}`,
+      firstSeenAt: daysAgo(8),
+    }));
+    const newerHeldRows = olderRows.map((job, index) => ({
+      ...job,
+      slug: `current-held-${index}`,
+      company: 'Current Employer SA',
+      companyKey: 'current-employer',
+      firstSeenAt: daysAgo(1),
+      sourceLang: 'en',
+      needsRetranslation: true,
+      descriptionByLocale: { en: job.description },
+    }));
+    const jobs = [...olderRows, ...newerHeldRows];
+
+    expect(enumerateCompanyCityPairs(jobs)).toEqual([]);
+    expect(uniqueRefreshActiveJobs(jobs, 'it')).toEqual([]);
+    expect(uniqueRefreshActiveJobs(jobs, 'en').map((job) => job.company)).toEqual(
+      Array.from({ length: 3 }, () => 'Current Employer SA'),
+    );
   });
 
   it('keeps the cron mirror on the shared liveness and stable-ID gates', () => {

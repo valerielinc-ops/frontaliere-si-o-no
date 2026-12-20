@@ -231,6 +231,17 @@ import {
  NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ,
 } from './shared/activeJobSitemapEligibility';
 import {
+ canonicalLocaleHasSignal,
+ cleanItems,
+ firstItems,
+ loadActiveJobCanonicalOverrides,
+ normalizeText,
+ parseCanonicalSections,
+ readCanonicalByLocale,
+ resolveSourceBackedLocaleIndexabilitySignals,
+ splitIntoParagraphs,
+} from './shared/activeJobLocaleIndexabilityEvidence';
+import {
   ALTERNATE_LOCALES,
   buildExpiredSitemapClusterEntries,
   buildLocaleAlternateBlock,
@@ -3465,26 +3476,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   * specified winner URL instead of the page's own URL. The page itself still
   * exists (no 410, no delete) so backlinks survive.
   */
- const canonicalOverrides: Record<string, string> = (() => {
- try {
- const overridePath = np.resolve(rootDir, 'data/job-canonical-overrides.json');
- const raw = fs.readFileSync(overridePath, 'utf-8');
- const parsed = JSON.parse(raw);
- const map = parsed?.overrides && typeof parsed.overrides === 'object' ? parsed.overrides : {};
- const cleaned: Record<string, string> = {};
- for (const [k, v] of Object.entries(map)) {
- if (typeof k === 'string' && typeof v === 'string' && v.startsWith('http')) {
- cleaned[k] = v;
+ const canonicalOverrides = loadActiveJobCanonicalOverrides(rootDir);
+ if (Object.keys(canonicalOverrides).length > 0) {
+  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Loaded ${Object.keys(canonicalOverrides).length} canonical overrides`);
  }
- }
- if (Object.keys(cleaned).length > 0) {
- console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Loaded ${Object.keys(cleaned).length} canonical overrides`);
- }
- return cleaned;
- } catch {
- return {};
- }
- })();
  const exactVacancyDestinationOwners = new Map(
   loadExactVacancyClaims(rootDir).map(claim => [claim.destination, claim.ownerId]),
  );
@@ -3541,11 +3536,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  * paragraphs (S4), promotes section labels to `<h2>` (S5), and prevents
  * prose-to-heading mis-promotion (S2). */
  const plainTextToHtml = jobDescriptionTextToHtml;
- const normalizeText = (s: string) => String(s || '')
- .replace(/\r/g, '\n')
- .replace(/\t/g, ' ')
- .replace(/\s+/g, ' ')
- .trim();
  /** Strip markdown syntax, emojis & structured noise for clean meta descriptions. */
  const cleanMetaDescription = (raw: string): string => {
  let s = decodeHtmlEntities(raw);
@@ -3568,100 +3558,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  s = s.replace(/\s+/g, ' ').trim();
  return s;
  };
- const splitIntoParagraphs = (s: string): string[] => {
- // AI-translation flattening collapses paragraph breaks around visual
- // dividers (e.g. HFR `Ref.: HFR-M-251801 ____________ Le Département`).
- // Treat any run of 3+ `_`/`=`/`~` as an explicit paragraph break before
- // splitting so the divider doesn't leak into a paragraph body and trip
- // audit:no-literal-markdown (CLAUDE.md rule #1, 0-tolerance). Was `{6,}` —
- // stale vs. the `{3,}` threshold `scripts/audit-no-literal-markdown.mjs`
- // (SEPARATOR_RUN_RE) and every sibling stripper
- // (jobDescription/parser.ts, jobDescription/toHtml.ts) actually use, so a
- // 3-5 char run leaked through unconverted (audit regression #4593,
- // sibling-pattern fix per CLAUDE.md non-negotiable #6).
- const normalized = String(s || '').replace(/[_=~]{3,}/g, '\n\n');
- const viaBreaks = normalized
- .replace(/\r/g, '\n')
- .split(/\n{2,}/)
- .map((p) => p.trim())
- .filter((p) => p.length > 40);
- if (viaBreaks.length >= 2) return viaBreaks;
- return normalizeText(normalized)
- .split(/(?<=[.!?])\s+/)
- .map((p) => p.trim())
- .filter((p) => p.length > 40);
- };
- const firstItems = (value: unknown, max = 8): string[] => {
- if (!Array.isArray(value)) return [];
- return value
- .map((x) => normalizeText(String(x || '')))
- .filter((x) => x.length > 2)
- .slice(0, max);
- };
- // Do not memoize normalized items by source-array identity: most corpus
- // arrays are consumed once, while each cached result duplicates normalized
- // strings for as long as the source array remains reachable from validJobs.
- // The full-corpus deploy profile measured only a 1.2% hit rate, so the
- // retained copies cost substantially more than the work the cache avoids.
- const cleanItems = (value: unknown, max = 10): string[] => {
- if (!Array.isArray(value)) return [];
- const expanded: string[] = [];
- for (const entry of value) {
- const clean = normalizeText(String(entry || ''));
- if (!clean || clean.length < 3) continue;
- // Skip truncated artifacts (e.g. "Requisiti di ordine ge ...")
- if (/\.{2,}\s*$/.test(clean)) continue;
- // Split joined list items separated by "; - " or "; •"
- const parts = clean.split(/;\s*[-•]\s+/).map((p) => p.replace(/^[-•]\s*/, '').trim()).filter((p) => p.length >= 3);
- expanded.push(...(parts.length > 1 ? parts : [clean]));
- }
- const out: string[] = [];
- const seen = new Set<string>();
- for (const item of expanded) {
- const key = item.toLowerCase();
- if (seen.has(key)) continue;
- seen.add(key);
- out.push(item);
- if (out.length >= max) break;
- }
- return out;
- };
- const parseCanonicalSections = (value: unknown, max = 8): Array<{ id: string; heading: string; paragraphs: string[]; bullets: string[] }> => {
- if (!Array.isArray(value)) return [];
- const out: Array<{ id: string; heading: string; paragraphs: string[]; bullets: string[] }> = [];
- for (const item of value) {
- const raw = item as {
- id?: unknown;
- heading?: unknown;
- paragraphs?: unknown;
- bullets?: unknown;
- };
- const heading = normalizeText(String(raw?.heading || ''));
- const paragraphs = cleanItems(raw?.paragraphs, 8);
- const bullets = cleanItems(raw?.bullets, 10);
- if (!heading && paragraphs.length === 0 && bullets.length === 0) continue;
- out.push({
- id: normalizeText(String(raw?.id || 'details')).toLowerCase() || 'details',
- heading: heading || 'Details',
- paragraphs,
- bullets,
- });
- if (out.length >= max) break;
- }
- return out;
- };
- const readCanonicalByLocale = (job: any, locale: 'it' | 'en' | 'de' | 'fr') => {
- const byLocale = job?.canonicalContent?.byLocale || {};
- return byLocale?.[locale] || null;
- };
- const canonicalLocaleHasSignal = (canonicalLocaleRaw: any): boolean => !!canonicalLocaleRaw && (
-  cleanItems(canonicalLocaleRaw?.summary, 4).length > 0
-  || cleanItems(canonicalLocaleRaw?.responsibilities, 10).length > 0
-  || cleanItems(canonicalLocaleRaw?.requirements, 12).length > 0
-  || cleanItems(canonicalLocaleRaw?.benefits, 10).length > 0
-  || cleanItems(canonicalLocaleRaw?.process, 8).length > 0
-  || parseCanonicalSections(canonicalLocaleRaw?.sections, 8).length > 0
- );
  const fallbackCanonicalInput = (
   job: any,
   locale: 'it' | 'en' | 'de' | 'fr',
@@ -3673,59 +3569,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    ? (job.requirements as unknown[]).map((x) => String(x || '')).filter((x) => x.length > 0)
    : [],
  });
- type ActiveJobLocaleIndexabilitySignals = {
-  hasIndexableRenderedBody: boolean;
-  sourceDetailWordCount: number;
- };
- const resolveSourceBackedLocaleIndexabilitySignals = (
-  job: any,
-  locale: 'it' | 'en' | 'de' | 'fr',
- ): ActiveJobLocaleIndexabilitySignals => {
-  const localizedDescriptionRaw = stripLeadingSectionLabel(String(
-   job?.descriptionByLocale?.[locale] || job.description || '',
-  ));
-  const localizedDescription = normalizeText(localizedDescriptionRaw);
-  // Four deterministic job-specific FAQ entries make the rendered body clear
-  // the floor whenever localized source prose exists. The renderer asserts
-  // this shortcut against the actual HTML so a future template change fails
-  // closed instead of letting sitemap and robots drift.
-  if (localizedDescription.length > 0) {
-   return {
-    hasIndexableRenderedBody: true,
-    sourceDetailWordCount: 0,
-   };
-  }
-  const descriptionParagraphs = splitIntoParagraphs(localizedDescriptionRaw).slice(0, 10);
-  const rawRequirements = job?.requirementsByLocale?.[locale] || job?.requirements;
-  const requirements = firstItems(rawRequirements, 8);
-  // The sitemap prepass runs before the bounded canonical-fallback workers.
-  // Read only persisted source evidence here: materializing generated fallback
-  // content would duplicate the expensive worker path for every job × locale.
-  // A fallback-only page may remain indexable in HTML, but it is advertised
-  // only after source-backed locale evidence reaches the same 50-word floor.
-  const canonicalLocaleRaw = readCanonicalByLocale(job, locale);
-  const canonicalLocale = canonicalLocaleHasSignal(canonicalLocaleRaw)
-   ? canonicalLocaleRaw
-   : null;
-  const canonicalSections = parseCanonicalSections(canonicalLocale?.sections, 8)
-   .filter((section) => !['requirements', 'benefits', 'process'].includes(section.id));
-  const sourceDetailText = [
-   localizedDescriptionRaw,
-   ...descriptionParagraphs,
-   ...requirements,
-   ...cleanItems(canonicalLocale?.summary, 4),
-   ...cleanItems(canonicalLocale?.responsibilities, 10),
-   ...cleanItems(canonicalLocale?.requirements, 12),
-   ...cleanItems(canonicalLocale?.benefits, 10),
-   ...cleanItems(canonicalLocale?.process, 8),
-   ...cleanItems(canonicalLocale?.keywords, 8),
-   ...canonicalSections.flatMap((section) => [...section.paragraphs, ...section.bullets]),
-  ].join(' ');
-  return {
-   hasIndexableRenderedBody: false,
-   sourceDetailWordCount: countHtmlBodyWords(sourceDetailText),
-  };
- };
  const canonicalFallbackKeyForJobLocale = (
   job: any,
   locale: 'it' | 'en' | 'de' | 'fr',

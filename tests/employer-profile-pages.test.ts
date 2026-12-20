@@ -129,6 +129,21 @@ function freshBridgeJob(i: number) {
   };
 }
 
+function englishOnlyJob(i: number) {
+  return {
+    ...job(i),
+    id: `english-only-${i}`,
+    slug: `role-${i}-english-only-co`,
+    company: 'English Only Co',
+    companyKey: 'english-only-co',
+    title: `English role ${i}`,
+    titleByLocale: { en: `English role ${i}` },
+    descriptionByLocale: { en: 'A detailed English description '.repeat(12).trim() },
+    needsRetranslation: true,
+    sourceLang: 'en',
+  };
+}
+
 beforeAll(async () => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), 'emp-profiles-'));
   fs.mkdirSync(path.join(root, 'data'), { recursive: true });
@@ -170,6 +185,18 @@ beforeAll(async () => {
           trend: { added: 3, removed: 1, net: 2, windowDays: 28 },
         },
         {
+          slug: 'english-only-co',
+          name: 'English Only Co',
+          companyKey: 'english-only-co',
+          sector: 'Informatica',
+          activeJobs: 3,
+          cantons: [{ name: 'TI', count: 3 }],
+          cities: [{ name: 'Lugano', count: 3 }],
+          salaryMedianChf: null,
+          salarySamples: 0,
+          trend: null,
+        },
+        {
           slug: 'small-co',
           name: 'Small Co',
           companyKey: 'small-co',
@@ -208,6 +235,7 @@ beforeAll(async () => {
       ...Array.from({ length: 3 }, (_, i) => minusioJob(i + 1)),
       ...Array.from({ length: 3 }, (_, i) => risingCompanyJob(i + 1)),
       ...Array.from({ length: 2 }, (_, i) => freshBridgeJob(i + 1)),
+      ...Array.from({ length: 3 }, (_, i) => englishOnlyJob(i + 1)),
       {
         ...job(109),
         id: 'multi-ti',
@@ -311,6 +339,28 @@ function read(rel: string): string {
 }
 
 describe('employerProfilePagesPlugin', () => {
+  it('derives each locale profile entirely from postings admitted in that locale', () => {
+    const italian = read('aziende/english-only-co/index.html');
+    const english = read('en/aziende/english-only-co/index.html');
+
+    expect(italian).toContain('noindex, follow');
+    expect(italian).toContain('English Only Co ha attualmente 0 posizioni aperte');
+    expect(italian).not.toContain('English role 1');
+    const italianItemList = [...italian.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((script) => script['@type'] === 'ItemList');
+    expect(italianItemList).toBeUndefined();
+
+    expect(english).toContain('index, follow');
+    expect(english).toContain('3 open positions');
+    expect(english).toContain('English role 1');
+    const englishItemList = [...english.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((script) => script['@type'] === 'ItemList');
+    expect(englishItemList.numberOfItems).toBe(3);
+    expect(englishItemList.itemListElement).toHaveLength(3);
+  });
+
   it('emits the above-floor profile page in all 4 locales', () => {
     for (const rel of [
       'aziende/acme-corp/index.html',

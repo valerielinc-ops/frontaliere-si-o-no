@@ -19,7 +19,10 @@ import {
   type ListingInventoryJob,
 } from '../../services/jobBoardInventory';
 import { isFixtureJob } from '../../scripts/lib/fixture-data-filter.mjs';
-import { activeJobLivenessExclusionReason } from '../../scripts/lib/active-job-liveness.mjs';
+import {
+  activeJobLivenessExclusionReason,
+  selectLiveListingInventory,
+} from '../../scripts/lib/active-job-liveness.mjs';
 import { resolveJobCanton } from './cantonSection';
 
 export type AutoSectorJob = SectorHubJobLike & Record<string, unknown>;
@@ -86,8 +89,8 @@ function isActiveTicinoJob(job: AutoSectorJob): boolean {
   return description.trim().split(/\s+/).filter(Boolean).length >= 50;
 }
 
-function jobIdentity(job: AutoSectorJob, index: number): string {
-  return String(job.id || job.slug || `${job.companyKey || job.company || ''}:${job.title || ''}:${index}`);
+function jobIdentity(job: AutoSectorJob): string {
+  return String(job.id || job.slug || `${job.companyKey || job.company || ''}:${job.title || ''}`);
 }
 
 export interface AutoSectorHubInventory {
@@ -137,14 +140,17 @@ export function readAutoSectorHubInventory(rootDir: string): AutoSectorHubInvent
   }
 
   if (fs.existsSync(jobsFile)) {
-    let jobIndex = 0;
+    const publishableJobs: Array<AutoSectorJob & ListingInventoryJob> = [];
     for (const value of iterateJsonArrayFile(jobsFile)) {
       if (!value || typeof value !== 'object') continue;
       const rawJob = value as AutoSectorJob;
-      if (!isPublishableListingJob(rawJob)) continue;
-      const job = normalizeListingIdentity(rawJob);
-      const sourceIndex = jobIndex;
-      jobIndex += 1;
+      if (rawJob.expired || !isPublishableListingJob(rawJob)) continue;
+      publishableJobs.push(normalizeListingIdentity(rawJob));
+    }
+
+    // Stable-ID winners are selected from the national live corpus before
+    // canton, locale and sector eligibility can preserve an older duplicate.
+    for (const job of selectLiveListingInventory(publishableJobs)) {
       if (!isActiveTicinoJob(job)) continue;
 
       for (const publication of registry.hubs) {
@@ -152,7 +158,7 @@ export function readAutoSectorHubInventory(rootDir: string): AutoSectorHubInvent
         const seen = seenBySlug.get(publication.slug);
         const matching = jobsBySlug.get(publication.slug);
         if (!seen || !matching) continue;
-        const id = jobIdentity(job, sourceIndex);
+        const id = jobIdentity(job);
         if (seen.has(id)) continue;
         seen.add(id);
         matching.push(job);

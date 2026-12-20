@@ -48,14 +48,16 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { jobsArrayFromParsed } from './lib/read-large-json.mjs';
 import { baseCompanySlug } from '../build-plugins/shared/companyProfileSlug.mjs';
-import { activeJobLivenessExclusionReason } from './lib/active-job-liveness.mjs';
-import { dedupeListingInventoryById } from './lib/listing-inventory-identity.mjs';
+import {
+  activeJobLivenessExclusionReason,
+  selectLiveListingInventory,
+} from './lib/active-job-liveness.mjs';
 import {
   companyLogoKeyForJob,
   EMPLOYER_SCOPED_LOGO_SOURCE_KEYS,
 } from './lib/company-logo-key.mjs';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -113,8 +115,9 @@ function jobIsActive(job, locale) {
   return wordCount(desc) >= 50;
 }
 
-function uniqueActiveJobs(jobs, locale) {
-  return dedupeListingInventoryById(jobs.filter((job) => jobIsActive(job, locale)));
+export function uniqueActiveJobs(jobs, locale) {
+  const liveWinners = selectLiveListingInventory(jobs.filter((job) => !job?.expired));
+  return liveWinners.filter((job) => jobIsActive(job, locale));
 }
 
 /** Mirror of `jobMatchesCity` in weeklyEmployersPlugin.ts:227. */
@@ -248,4 +251,6 @@ function main() {
   }
 }
 
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main();
+}

@@ -18,7 +18,10 @@ import {
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
 import { buildLocaleJob, type JobEntry } from './shared/slimJobIndex';
 import { isFixtureJob } from '../scripts/lib/fixture-data-filter.mjs';
-import { activeJobLivenessExclusionReason } from '../scripts/lib/active-job-liveness.mjs';
+import {
+  activeJobLivenessExclusionReason,
+  selectLiveListingInventory,
+} from '../scripts/lib/active-job-liveness.mjs';
 import type { JobBoardLocale } from './jobBoardSeoPure';
 
 /**
@@ -45,13 +48,19 @@ export function getActiveJobCountsByLocale(
       de: new Set<string>(),
       fr: new Set<string>(),
     };
-
+    const eligibleJobs: JobEntry[] = [];
     for (const value of iterateJsonArrayFile(file)) {
       if (!value || typeof value !== 'object') continue;
       const rawJob = value as JobEntry;
       if (activeJobLivenessExclusionReason(rawJob) !== null
         || isFixtureJob(rawJob)
         || !isListingInventoryJob(rawJob)) continue;
+      eligibleJobs.push(rawJob);
+    }
+
+    // Pick the durable active row for each stable ID before a canton or
+    // localized-list eligibility check can hide a newer winner.
+    for (const rawJob of selectLiveListingInventory(eligibleJobs)) {
       const job = normalizeListingIdentity(rawJob);
       for (const locale of ['it', 'en', 'de', 'fr'] as const) {
         const localized = buildLocaleJob(job, locale);

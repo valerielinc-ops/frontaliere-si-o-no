@@ -287,6 +287,33 @@ describe('getActiveJobCountsByLocale', () => {
     }
   })
 
+  it('chooses the national stable-ID winner before canton filtering', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'jbsEo-'))
+    try {
+      fs.mkdirSync(path.join(tmp, 'data'), { recursive: true })
+      const longDesc = 'word '.repeat(60).trim()
+      const jobs = [
+        {
+          id: 'cross-canton-stable-id', title: 'Ruolo storico', company: 'Esempio SA', canton: 'TI',
+          firstSeenAt: new Date(Date.now() - 2 * 86_400_000).toISOString(),
+          descriptionByLocale: { it: longDesc, en: longDesc, de: longDesc, fr: longDesc },
+        },
+        {
+          id: 'cross-canton-stable-id', title: 'Ruolo corrente', company: 'Esempio SA', canton: 'ZH',
+          firstSeenAt: new Date().toISOString(),
+          descriptionByLocale: { it: longDesc, en: longDesc, de: longDesc, fr: longDesc },
+        },
+      ]
+      fs.writeFileSync(path.join(tmp, 'data/jobs.json'), JSON.stringify(jobs))
+
+      expect(getActiveJobCountsByLocale(tmp)).toEqual({ it: 1, en: 1, de: 1, fr: 1 })
+      expect(getActiveJobCountsByLocale(tmp, 'TI')).toEqual({ it: 0, en: 0, de: 0, fr: 0 })
+      expect(getActiveJobCountsByLocale(tmp, 'ZH')).toEqual({ it: 1, en: 1, de: 1, fr: 1 })
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
   it('keeps static Ticino landing metadata canton-scoped', () => {
     const source = fs.readFileSync(
       path.resolve(__dirname, '../build-plugins/staticPagesPlugin.ts'),

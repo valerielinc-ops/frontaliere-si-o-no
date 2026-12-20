@@ -93,9 +93,10 @@ import { generateRelatedLinksBlock } from './shared/relatedLinks';
 import { companyFollowMountPlaceholder } from './shared/companyFollowMountPlaceholder';
 import { adSlotHtml, infeedAdListItemHtml } from './lib/adSlotHtml';
 import { shouldPlaceInfeedAd } from '../services/adsenseSlots';
-import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
-import { activeJobLivenessExclusionReason } from '../scripts/lib/active-job-liveness.mjs';
-import { compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
+import {
+  activeJobLivenessExclusionReason,
+  selectLiveListingInventory,
+} from '../scripts/lib/active-job-liveness.mjs';
 import {
   H1_STYLE,
   H2_STYLE,
@@ -338,9 +339,8 @@ function uniqueActiveJobsForLocale(
   jobs: readonly WeeklyCountableJob[],
   locale: WeeklyEmployersLocale,
 ): WeeklyCountableJob[] {
-  return dedupeListingInventoryById(
-    jobs.filter((job) => jobIsActive(job, locale)).sort(compareActiveJobsByStableOrder),
-  );
+  const liveWinners = selectLiveListingInventory(jobs.filter((job) => !job.expired));
+  return liveWinners.filter((job) => jobIsActive(job, locale));
 }
 
 /** Case-insensitive city match against location / addressLocality. */

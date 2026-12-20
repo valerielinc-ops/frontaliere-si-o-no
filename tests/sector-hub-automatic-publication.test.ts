@@ -194,6 +194,52 @@ describe('automatic sector hub publication', () => {
     }
   });
 
+  it('chooses the national stable-ID winner before canton and sector filters', () => {
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'auto-sector-cross-canton-'));
+    const dataDir = path.join(rootDir, 'data');
+    fs.mkdirSync(dataDir, { recursive: true });
+    const oldFirstSeenAt = new Date(Date.now() - 2 * 86_400_000).toISOString();
+    const currentFirstSeenAt = new Date().toISOString();
+    const publications = [
+      {
+        slug: 'tecnica', routeKind: 'dynamic', label: 'Tecnica', labelByLocale: { it: 'Tecnica' },
+        sourceFields: ['category'], matchLabels: ['tecnica'], firstPublishedAt: oldFirstSeenAt, status: 'active',
+      },
+      {
+        slug: 'innovazione', routeKind: 'dynamic', label: 'Innovazione', labelByLocale: { it: 'Innovazione' },
+        sourceFields: ['category'], matchLabels: ['innovazione'], firstPublishedAt: oldFirstSeenAt, status: 'active',
+      },
+    ];
+    const olderTiJob = {
+      ...jobsForCategory('tecnica', 'old-ti', 1, 1, new Date())[0],
+      id: 'cross-canton-sector-id',
+      canton: 'TI',
+      firstSeenAt: oldFirstSeenAt,
+    };
+    const newerZhJob = {
+      ...jobsForCategory('innovazione', 'new-zh', 1, 1, new Date())[0],
+      id: 'cross-canton-sector-id',
+      canton: 'ZH',
+      firstSeenAt: currentFirstSeenAt,
+    };
+
+    try {
+      fs.writeFileSync(path.join(dataDir, 'sector-hub-publications.json'), JSON.stringify({
+        schemaVersion: 1,
+        generatedAt: currentFirstSeenAt,
+        sourceWeek: '2026-W51',
+        hubs: publications,
+      }));
+      fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify([olderTiJob, newerZhJob]));
+
+      const inventory = readAutoSectorHubInventory(rootDir);
+      expect(inventory.jobsBySlug.get('tecnica')).toEqual([]);
+      expect(inventory.jobsBySlug.get('innovazione')).toEqual([]);
+    } finally {
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
+  });
+
   it('keeps retired hubs nonindexable above recovery thresholds until the writer updates the registry', () => {
     const publication = {
       slug: 'tecnica',
