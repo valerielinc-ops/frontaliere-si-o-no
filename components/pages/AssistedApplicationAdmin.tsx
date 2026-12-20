@@ -590,7 +590,8 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
 
   const withdrawalQueue = orders.filter(({ unpaidWithdrawal: entry }) =>
     entry && (['due', 'sending', 'unknown'].includes(entry.status) || entry.paymentAfterWithdrawalAt));
-  const actOnWithdrawal = async (orderId: string, action: 'automationSendUnpaidWithdrawal' | 'automationMarkUnpaidWithdrawal' | 'automationKeepUnpaidWithdrawal') => {
+  const actOnWithdrawal = async (orderId: string, action: 'automationSendUnpaidWithdrawal' | 'automationMarkUnpaidWithdrawal' | 'automationKeepUnpaidWithdrawal'
+    | 'automationConfirmUnpaidWithdrawalSent' | 'automationConfirmUnpaidWithdrawalNotSent') => {
     if (!user || pendingAction) return;
     setPendingAction(orderId);
     try {
@@ -649,7 +650,10 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
             const entry = order.unpaidWithdrawal!;
             const deadline = order.submissionCharge?.deadlineAt;
             const actions = [
-              ...(entry.channel === 'email' ? [['automationSendUnpaidWithdrawal', 'Invia il ritiro'] as const] : []),
+              ...(entry.status === 'unknown' ? [
+                ['automationConfirmUnpaidWithdrawalSent', 'È partito'] as const,
+                ['automationConfirmUnpaidWithdrawalNotSent', 'Non è partito'] as const,
+              ] : entry.channel === 'email' ? [['automationSendUnpaidWithdrawal', 'Invia il ritiro'] as const] : []),
               ['automationMarkUnpaidWithdrawal', 'Segna come ritirata'] as const,
               ['automationKeepUnpaidWithdrawal', 'Non ritirare'] as const,
             ];
@@ -659,9 +663,9 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
                 <p>Invio {order.submittedAt ? new Date(order.submittedAt).toLocaleDateString('it-IT') : '—'} · Scadenza {deadline ? new Date(deadline).toLocaleDateString('it-IT') : '—'} · Tentativi {order.submissionCharge?.attempt ?? 0}</p>
                 {entry.paymentAfterWithdrawalAt && <p role="status">Pagamento ricevuto dopo il ritiro.</p>}
                 {entry.status === 'sending' && <p role="status">Invio in corso.</p>}
-                {entry.status === 'unknown' && <p role="status">Esito dell’invio sconosciuto. Verifica se il ritiro è arrivato al datore.</p>}
-                {entry.status === 'due' && <>
-                  <p className="whitespace-pre-wrap break-words">{entry.preview}</p>
+                {entry.status === 'unknown' && <p role="status">Controlla nella posta inviata o nel fornitore se il messaggio è partito, poi registra l’esito.</p>}
+                {['due', 'unknown'].includes(entry.status) && <>
+                  {entry.status === 'due' && <p className="whitespace-pre-wrap break-words">{entry.preview}</p>}
                   <div className="flex flex-wrap gap-2">
                     {actions.map(([action, label]) => (
                       <button key={action} type="button" disabled={Boolean(pendingAction)}
