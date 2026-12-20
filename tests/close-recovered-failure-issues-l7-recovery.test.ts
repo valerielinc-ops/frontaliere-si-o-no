@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   L7_RECOVERY_ARTIFACT_PREFIX,
   L7_RECOVERY_WORKFLOW_NAME,
+  buildRunListArgs,
   decideFailureIssueClose,
   validateL7RecoveryProof,
 } from '../scripts/ci/close-recovered-failure-issues.mjs';
@@ -64,6 +65,12 @@ function proof({ status = 'observed', operationalState, overrides = {} }: {
 }
 
 describe('L7 failure recovery requires run-bound measured outcome evidence', () => {
+  it('requests the head SHA with workflow history so artifact identity can be checked', () => {
+    expect(buildRunListArgs(L7_RECOVERY_WORKFLOW_NAME)).toContain(
+      'databaseId,conclusion,status,createdAt,headBranch,headSha,event',
+    );
+  });
+
   it('keeps the issue open when an operationally healthy idle run has no measured outcome', () => {
     const idleProof = proof({
       operationalState: 'idle',
