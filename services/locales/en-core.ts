@@ -926,7 +926,7 @@ const enCore: Record<string, string> = {
  'jobBoard.assisted.payNow.title': 'Now',
  'jobBoard.assisted.payNow.hint': 'One-time payment, no subscription',
  'jobBoard.assisted.payLater.title': 'Only once the application is sent',
- 'jobBoard.assisted.payLater.hint': 'If it doesn’t go out, you pay nothing',
+ 'jobBoard.assisted.payLater.hint': 'If it doesn’t go out, you pay nothing. If the charge fails and you do not pay within 14 days of submission, we may withdraw the application with the employer.',
  'jobBoard.assisted.payLater.today': 'today {amount}',
  'jobBoard.assisted.payLater.limit': 'You already have two applications waiting to be sent with this way of paying. As soon as one goes out or closes, you can choose it again.',
  'jobBoard.assisted.bar.today': 'Today you pay',

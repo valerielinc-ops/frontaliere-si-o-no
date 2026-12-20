@@ -1,3 +1,4 @@
+import { hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
 /**
  * Email concierge for the one-off assisted-application service (2,99 €).
  *
@@ -103,8 +104,11 @@ export const NOTIFICATION_KEYS = Object.freeze({
   ownerMaterialsUploaded: 'owner_materials_uploaded',
   customerSubmitted: 'customer_submitted',
   customerWithdrawn: 'customer_withdrawn',
-  // «Paga dopo»: the three messages about the single charge, each sent once (their own keys, their own state).
+  // «Paga dopo»: messages about the single charge, each sent once (their own keys, their own state).
   customerCharged: 'customer_charged',
+  customerChargeDeclined1: 'customer_charge_declined_1',
+  customerChargeDeclined2: 'customer_charge_declined_2',
+  customerChargeFinalNotice: 'customer_charge_final_notice',
   customerChargeFailed: 'customer_charge_failed',
   customerNotCharged: 'customer_not_charged',
 });
@@ -902,6 +906,8 @@ function orderVars(order, orderId, locale, nowMs) {
     // «Paga dopo»: when the candidate accepted, which text, and the charge itself (date and code of the transaction).
     accepted: formatDate(timestampMillis(order?.paymentAuthorization?.acceptedAt) || timestampMillis(order?.authorizedAt) || nowMs, locale),
     version: clean(order?.paymentAuthorization?.textVersion, 80),
+    nextDate: formatDate(timestampMillis(order?.submissionCharge?.dueAt) || nowMs, locale),
+    deadline: formatDate(timestampMillis(order?.submissionCharge?.dunning?.deadlineAt) || nowMs, locale),
     chargedDate: formatDate(timestampMillis(order?.submissionCharge?.chargedAt) || timestampMillis(order?.paidAt) || nowMs, locale),
     code: clean(order?.sumupTransactionCode || order?.sumupTransactionId, 80),
   };
@@ -963,7 +969,7 @@ export function submittedEmailShowsCharge(order) {
 
 /**
  * Build a customer-facing message.
- * @param {'intro'|'recovery'|'reminder'|'received'|'submitted'|'withdrawn'|'charged'|'charge_failed'|'not_charged'} kind
+ * @param {'intro'|'recovery'|'reminder'|'received'|'submitted'|'withdrawn'|'charged'|'charge_declined_1'|'charge_declined_2'|'charge_failed'|'charge_final_notice'|'not_charged'} kind
  *   `charged`, `charge_failed` and `not_charged` exist only for a «paga dopo» order (isPayLater)
  * @param {{nowMs?:number, automation?:boolean, reviewUrl?:string, autologin?:object, chargeHeld?:boolean}} [options] reviewUrl: the review page of an
  *   automated order («inviata» only, submittedReviewUrl), where the candidate keeps the documents; chargeHeld: the
@@ -982,7 +988,7 @@ export function buildCustomerEmail(kind, order, orderId, {
   const payLater = isPayLater(order);
   const copy = payLater && locale === 'fr' ? { ...COPY.fr, ...PAY_LATER_CUSTOMER_FR } : COPY[locale] || COPY.it;
   const pl = payLater ? (PAY_LATER_COPY[locale] || PAY_LATER_COPY.it) : null;
-  if (['charged', 'charge_failed', 'not_charged'].includes(kind) && !payLater) throw new Error(`pay_later_email_for_other_order:${kind}`);
+  if ((['charged', 'not_charged'].includes(kind) || DUNNING_COPY_KEYS[kind]) && !payLater) throw new Error(`pay_later_email_for_other_order:${kind}`);
   const vars = orderVars(order, orderId, locale, nowMs);
   const greeting = copy.greeting(clean(order?.applicantName, 80).split(' ')[0] || '');
   const pageUrl = buildAuthenticatedOrderPageUrl(order, orderId, locale, autologin);
@@ -1069,10 +1075,13 @@ export function buildCustomerEmail(kind, order, orderId, {
     htmlParts.push(brandInfoCard(section.amountLabel, rows.map(([label, value]) => `${esc(label)}: <strong>${esc(value)}</strong>`).join('<br>')));
     htmlParts.push(paragraph(esc(section.closing)));
     textParts.push(fill(section.lead, vars), job.text, rows.map(([label, value]) => `${label}: ${value}`).join('\n'), section.closing);
-  } else if (kind === 'charge_failed') {
-    section = pl.chargeFailed;
-    htmlParts.push(paragraph(fillHtml(section.lead, vars)), job.html, paragraph(esc(section.pay)), brandButton(pageUrl, section.cta), paragraph(esc(section.closing)));
-    textParts.push(fill(section.lead, vars), job.text, section.pay, `${section.cta}: ${pageUrl}`, section.closing);
+  } else if (DUNNING_COPY_KEYS[kind]) {
+    section = pl[kind === 'charge_declined_1' && order.submissionCharge?.nextAttempt === 3
+      ? 'chargeDeclined2' : DUNNING_COPY_KEYS[kind]];
+    htmlParts.push(paragraph(fillHtml(section.lead, vars)), job.html, paragraph(fillHtml(section.detail, vars)),
+      paragraph(fillHtml(section.pay, vars)), brandButton(pageUrl, section.cta), paragraph(fillHtml(section.closing, vars)));
+    textParts.push(fill(section.lead, vars), job.text, fill(section.detail, vars), fill(section.pay, vars),
+      `${section.cta}: ${pageUrl}`, fill(section.closing, vars));
   } else if (kind === 'not_charged') {
     // Why the order closed without going out: the order says (the owner's refund of a closed ad, the 30-day wait).
     section = order?.notChargedReason === 'posting_closed' ? pl.notCharged.postingClosed
@@ -1122,7 +1131,7 @@ export function buildCustomerEmail(kind, order, orderId, {
     throw new Error(`unknown_assisted_application_email:${kind}`);
   }
 
-  if (payLater && !['intro', 'recovery', 'reminder', 'charge_failed'].includes(kind)) {
+  if (payLater && !['intro', 'recovery', 'reminder'].includes(kind) && !DUNNING_COPY_KEYS[kind]) {
     htmlParts.push(brandButton(pageUrl, copy.uploadCta));
     textParts.push(`${copy.uploadCta}: ${pageUrl}`);
   }
@@ -1621,13 +1630,39 @@ export function isPaid(order) {
   return isAssistedApplicationOrderActive(order);
 }
 
-// ── «Paga dopo»: the three messages about the single charge ────────────────────────────────────────────
+// ── «Paga dopo»: messages about the single charge ────────────────────────────────────────────
 //
 // Each one is due for a STATE of the order (below), sent once under its own key by the order trigger (a transition
 // into that state) and by the hourly sweep (the same state, for a send that failed or never ran). The state is
 // checked again inside the claim, so a message never goes to someone for whom it is not true any more: «hai
 // pagato» only after the charge went through, a refused charge only while it is refused, «nessun addebito» only
 // for an order that closed without going out.
+
+const DUNNING_COPY_KEYS = Object.freeze({
+  charge_declined_1: 'chargeDeclined1',
+  charge_declined_2: 'chargeDeclined2',
+  charge_failed: 'chargeFailed',
+  charge_final_notice: 'chargeFinalNotice',
+});
+const DUNNING_FINAL_NOTICE_MS = 2 * 24 * 60 * 60 * 1000;
+
+function dunningDue(order, key, nowMs) {
+  const deadline = timestampMillis(order.submissionCharge?.dunning?.deadlineAt);
+  return hasUnpaidSubmissionDecline(order) && order.submissionStatus === 'submitted'
+    && deadline > nowMs && order.notifications?.[key]?.status !== 'sent';
+}
+
+function declinedEmail(attempt, key) {
+  return {
+    key,
+    due: (order, nowMs) => dunningDue(order, key, nowMs) && order.paymentStatus === 'authorized'
+      && order.submissionCharge?.status === 'retry_wait'
+      && order.submissionCharge?.nextAttempt === order.submissionCharge?.attempt + 1
+      && (order.submissionCharge?.dunning?.legacyAttempt === order.submissionCharge?.attempt
+        ? attempt === 1 : order.submissionCharge?.attempt === attempt),
+    at: (order) => timestampMillis(order.submissionCharge?.dunning?.startedAt),
+  };
+}
 
 const PAY_LATER_EMAILS = Object.freeze({
   charged: {
@@ -1636,10 +1671,20 @@ const PAY_LATER_EMAILS = Object.freeze({
       && order.submissionCharge?.status === 'succeeded' && !order.submissionCharge?.duplicate,
     at: (order) => timestampMillis(order.submissionCharge?.chargedAt),
   },
+  charge_declined_1: declinedEmail(1, NOTIFICATION_KEYS.customerChargeDeclined1),
+  charge_declined_2: declinedEmail(2, NOTIFICATION_KEYS.customerChargeDeclined2),
   charge_failed: {
     key: NOTIFICATION_KEYS.customerChargeFailed,
-    due: (order) => isPayLater(order) && order.paymentStatus === 'charge_failed' && order.submissionCharge?.status === 'failed',
+    due: (order, nowMs) => dunningDue(order, NOTIFICATION_KEYS.customerChargeFailed, nowMs)
+      && order.paymentStatus === 'charge_failed' && order.submissionCharge?.status === 'failed',
     at: (order) => timestampMillis(order.submissionCharge?.failedAt),
+  },
+  charge_final_notice: {
+    key: NOTIFICATION_KEYS.customerChargeFinalNotice,
+    due: (order, nowMs) => dunningDue(order, NOTIFICATION_KEYS.customerChargeFinalNotice, nowMs)
+      && order.paymentStatus === 'charge_failed' && order.submissionCharge?.status === 'failed'
+      && timestampMillis(order.submissionCharge?.dunning?.deadlineAt) - nowMs <= DUNNING_FINAL_NOTICE_MS,
+    at: (order) => timestampMillis(order.submissionCharge?.dunning?.startedAt),
   },
   not_charged: {
     key: NOTIFICATION_KEYS.customerNotCharged,
@@ -1651,8 +1696,8 @@ const PAY_LATER_EMAILS = Object.freeze({
 export const PAY_LATER_EMAIL_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
 
 /** The «paga dopo» kinds an order entered between `before` and `after`. */
-export function payLaterEmailTransitions(before, after) {
-  return Object.keys(PAY_LATER_EMAILS).filter((kind) => PAY_LATER_EMAILS[kind].due(after || {}) && !PAY_LATER_EMAILS[kind].due(before || {}));
+export function payLaterEmailTransitions(before, after, nowMs = Date.now()) {
+  return Object.keys(PAY_LATER_EMAILS).filter((kind) => PAY_LATER_EMAILS[kind].due(after || {}, nowMs) && !PAY_LATER_EMAILS[kind].due(before || {}, nowMs));
 }
 
 /**
@@ -1671,7 +1716,7 @@ async function sendPayLaterEmail({ db, orderId, kind, nowMs }) {
     db,
     orderId,
     key: spec.key,
-    eligible: (order) => spec.due(order) && (kind !== 'charged' || !receiptAlreadyInSubmittedEmail(order, nowMs)),
+    eligible: (order) => spec.due(order, nowMs) && (kind !== 'charged' || !receiptAlreadyInSubmittedEmail(order, nowMs)),
     build: (order, { autologin } = {}) => buildCustomerEmail(kind, order, orderId, { nowMs, autologin }),
     nowMs,
   });
@@ -1818,7 +1863,7 @@ export async function handleAssistedApplicationOrderWritten(
 
   // «Paga dopo»: the charge went through, was refused, or the order closed without going out.
   if (!conciergeChild) {
-    for (const kind of payLaterEmailTransitions(before, after)) {
+    for (const kind of payLaterEmailTransitions(before, after, nowMs)) {
       results.push(await sendPayLaterEmail({ db, orderId, kind, nowMs }));
     }
   }
@@ -1854,7 +1899,7 @@ export async function runAssistedApplicationNotificationSweep({ db, nowMs = Date
     // «Paga dopo»: the charge e-mails the trigger missed (a failed send, a crash), for a charge settled recently.
     for (const kind of Object.keys(PAY_LATER_EMAILS)) {
       const spec = PAY_LATER_EMAILS[kind];
-      if (!spec.due(order)) continue;
+      if (!spec.due(order, nowMs)) continue;
       // An order without the time of the event is not guessed at (nor an old one): the owner looks at it.
       const settledAt = spec.at(order);
       if (!settledAt || nowMs - settledAt > PAY_LATER_EMAIL_WINDOW_MS) continue;

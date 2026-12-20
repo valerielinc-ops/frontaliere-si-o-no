@@ -205,3 +205,16 @@ export function hasNoRefundAfterStartConsent(order) {
   const noRefundVersion = ASSISTED_APPLICATION_CONSENT_VERSIONS.indexOf(NO_REFUND_AFTER_START_CONSENT_VERSION);
   return noRefundVersion >= 0 && assistedVersion >= noRefundVersion && order?.consentedAt != null;
 }
+
+export const PAY_LATER_DUNNING_DEADLINE_MS = 14 * 24 * 60 * 60 * 1000;
+
+export function hasUnpaidSubmissionDecline(order) {
+  if (order?.paymentOption !== 'on_submission'
+    || ['withdrawn', 'refunded', 'closed'].includes(order.submissionStatus)
+    || order.candidateStaleArchivedAt || order.submissionCharge?.dunning?.closedAt
+    || order.submissionCharge?.status === 'not_due') return false;
+  const charge = order.submissionCharge;
+  return order.paymentStatus === 'charge_failed' || (order.paymentStatus === 'authorized'
+    && (Boolean(charge?.dunning) || (charge?.status === 'retry_wait'
+      && /^provider_(failed|expired|cancelled)$/.test(charge.lastError))));
+}

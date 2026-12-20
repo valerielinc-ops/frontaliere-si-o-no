@@ -1,3 +1,4 @@
+import { hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
 /**
  * Automated recovery of assisted-application checkouts left in `pending`.
  *
@@ -76,10 +77,10 @@ function paymentProviderFor(order) {
 
 /**
  * «Paga dopo»: the fee of a `charge_failed` order is paid with a normal 5.99 € checkout from the order page.
- * It is not an abandoned cart (no reminders: the one e-mail is sent by the charge) but it is resumable.
+ * It uses the submission charge notification schedule and remains resumable.
  */
 function isFailedChargeOrder(order) {
-  return order?.paymentOption === 'on_submission' && order.paymentStatus === 'charge_failed';
+  return hasUnpaidSubmissionDecline(order) && (order.paymentStatus === 'charge_failed' || Boolean(order.submissionCharge?.fallbackCheckoutAt));
 }
 
 function isPendingPaymentOrder(order) {
