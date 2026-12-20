@@ -740,6 +740,46 @@ const SECTOR_DESCRIPTION_SCOPE: Record<SectorHubKey, boolean> = {
   tecnici: false,
 };
 
+// Complete source labels prevent incidental references in conglomerate labels
+// from qualifying an employer for an unrelated industry hub.
+const EMPLOYER_SECTOR_HUBS = new Map<string, SectorHubKey>([
+  ['lusso / orologeria', 'orologeria'],
+  ['luxury / watchmaking (manufacturing)', 'orologeria'],
+  ['luxury / fine watchmaking', 'orologeria'],
+  ['orologeria', 'orologeria'],
+  ['horlogerie', 'orologeria'],
+  ['watchmaking', 'orologeria'],
+  ['farmaceutica / biotecnologia', 'farmaceutica'],
+  ['biotecnologia / farmaceutica', 'farmaceutica'],
+  ['farmaceutico', 'farmaceutica'],
+  ['farmaceutica / life sciences', 'farmaceutica'],
+  ['pharmaceuticals', 'farmaceutica'],
+  ['specialty chemicals (construction & industrial)', 'chimica'],
+  ['flavors & fragrances (chemicals / fmcg ingredients)', 'chimica'],
+  ['chimica', 'chimica'],
+  ['finanza / banca', 'banca'],
+  ['banca / finanza', 'banca'],
+  ['banking', 'banca'],
+  ['banking / wealth management', 'banca'],
+  ['banca / gestione patrimoniale', 'banca'],
+  ['banca / asset management', 'banca'],
+  ['fintech / banca online', 'banca'],
+  ['assicurazioni', 'assicurazioni'],
+  ['assicurazioni / previdenza', 'assicurazioni'],
+  ['insurance', 'assicurazioni'],
+  ['trasporti / ferrovia', 'trasporti'],
+  ['logistica / trasporti', 'trasporti'],
+  ['rail vehicle manufacturing', 'trasporti'],
+  ['industria / manifattura', 'industria'],
+  ['industrial', 'industria'],
+  ['food / beverage', 'food'],
+  ['food & beverage (dairy)', 'food'],
+  ['media / broadcasting', 'media'],
+  ['case per anziani', 'case-anziani'],
+  ['energia & utilities', 'energia'],
+  ['energia / utility', 'energia'],
+]);
+
 /**
  * Some dedicated crawlers preserve an explicit, source-backed industry label
  * even when a generic role title has no sector vocabulary. Keep this narrower
@@ -751,7 +791,7 @@ const ENERGY_SECTOR_METADATA_RE = /^\s*(?:energia|energy|energie|énergie)\b/i;
 
 /**
  * Locale-independent sector signal: canonical title/category/tags, plus the
- * bounded source sector signal described above for energy (+, for
+ * source-backed employer sector (+, for
  * description-scoped sectors, description/company/location/addressLocality).
  * Never touches titleByLocale/descriptionByLocale, so a hit here is true for
  * EVERY locale. Split out of jobMatchesSector so countSectorJobsByLocale can
@@ -774,8 +814,9 @@ function jobMatchesSectorCanonical(job: SectorCountableJob, sector: SectorHubKey
   }
   if (pattern.test(canonicalSignalParts.join(' \n '))) return true;
 
-  if (sector === 'energia' && job.sector && ENERGY_SECTOR_METADATA_RE.test(String(job.sector))) {
-    return true;
+  if (typeof job.sector === 'string') {
+    if (EMPLOYER_SECTOR_HUBS.get(job.sector.trim().toLowerCase()) === sector) return true;
+    if (sector === 'energia' && ENERGY_SECTOR_METADATA_RE.test(job.sector)) return true;
   }
 
   if (!SECTOR_DESCRIPTION_SCOPE[sector]) return false;
@@ -798,7 +839,7 @@ function jobMatchesSectorCanonical(job: SectorCountableJob, sector: SectorHubKey
  * True when a job's text metadata matches the sector keyword pattern.
  *
  * For every sector the title (+ titleByLocale) / category / tags are scanned.
- * Energy also accepts an anchored, explicit `sector` metadata label. The body
+ * Industry hubs also accept explicit `sector` metadata label. The body
  * description is scanned only for sectors flagged in `SECTOR_DESCRIPTION_SCOPE`
  * — those need named-entity matching.
  *
@@ -860,6 +901,65 @@ function jobMatchesSectorLocaleSignal(
     }
   }
   return false;
+}
+
+// Qualifications and specialised industry terms only. Keep these out of the
+// normal matcher: many descriptions mention unrelated roles or departments.
+const STRONG_DESCRIPTION_TERMS: Partial<Record<SectorHubKey, RegExp>> = {
+  infermieri: /\b(?:diplomierte\w* pflegefach\w*|diplôme d['’]état d['’]infirmi\w*|registered nurse qualification)\b/iu,
+  oss: /\b(?:fachfrau gesundheit efz|fachmann gesundheit efz|diplôme d['’]aide.soignant\w*|qualifica di operatore socio.sanitario)\b/iu,
+  fisioterapisti: /\b(?:physiotherapie.diplom|diplôme de physioth[ée]rapeute|laurea in fisioterapia)\b/iu,
+  elettricisti: /\b(?:elektroinstallateur\w* efz|installateur\w*.[ée]lectricien\w* cfc|installatrice elettricista afc)\b/iu,
+  falegnami: /\b(?:schreiner\w* efz|menuisier\w* cfc|[ée]b[ée]niste cfc|falegname afc)\b/iu,
+  meccanici: /\b(?:polymechaniker\w* efz|polym[ée]canicien\w* cfc|polimeccanico afc)\b/iu,
+  orologeria: /\b(?:uhrmacher\w* efz|horloger\w* cfc|assemblage de mouvements horlogers|montaggio di movimenti orologieri)\b/iu,
+  farmaceutica: /\b(?:pharmaceutical manufacturing|pharmazeutische produktion|production pharmaceutique|produzione farmaceutica)\b/iu,
+};
+
+// A translated title can turn a generic word into a profession ("watch",
+ // "legal", "security", "design"). For those hubs require a specific term.
+const STRONG_TRANSLATED_TITLES: Partial<Record<SectorHubKey, RegExp>> = {
+  architetti: /\b(?:bauzeichner\w*|hochbauzeichner\w*|disegnator[ei] edil\w*|dessinateur\w* en (?:architecture|g[ée]nie civil)|architecte h[ée]s)\b/iu,
+  avvocati: /\b(?:avvocat[oa]|avocat[e]?|lawyer|attorney|rechtsanw[äa]lt\w*|paralegal|giurista|juriste)\b/iu,
+  consulenza: /\b(?:management consultant|strategy consultant|consultant[e]? en strat[ée]gie|unternehmensberater\w*|consulent[ei] aziendal\w*)\b/iu,
+  'data-scientist': /\b(?:data scientist|data science engineer|machine learning engineer|wissenschaftler\w* data science|scientifique des donn[ée]es)\b/iu,  designer: /\b(?:graphic designer|ux designer|ui designer|product designer|grafiker\w*|graphiste|design grafico|uhrendesigner|polydesigner)\b/iu,
+  falegnami: /\b(?:falegnam[ei]|schreiner\w*|tischler\w*|carpenter|menuisier\w*|[ée]b[ée]niste)\b/iu,
+  farmaceutica: /\b(?:biotech\w*|gmp|pharmaceutical\w*|pharmazeutische produktion|produzione farmaceutica|production pharmaceutique)\b/iu,
+  idraulici: /\b(?:idraulic[oa]|plumber|plombier\w*|sanit[aä]rinstallateur\w*|chauffagiste|heizungsmonteur\w*)\b/iu,
+  media: /\b(?:giornalist\w*|journalist\w*|rédacteur de presse|redattore editoriale|content creator|broadcast journalist)\b/iu,
+  orologeria: /\b(?:orologiaio|orologiaia|uhrmacher\w*|watchmak\w*|horloger\w*|horlogerie|watch industry)\b/iu,
+  scuola: /\b(?:primarlehrperson|lehrperson (?:basisstufe|primar|sekundar)|primary school teacher|secondary school teacher|enseignant\w* (?:du primaire|du secondaire)|docente di scuola)\b/iu,
+  sicurezza: /\b(?:addett[oa] alla sicurezza|agent de sécurité|security guard|security officer|sicherheitsmitarbeiter\w*|sicherheitsdienst)\b/iu,
+  trasporti: /\b(?:ferrovi\w*|railway|rail transport|trasporto pubblico|transports publics|transport routier|strassentransport|spedizionier\w*)\b/iu,
+};
+
+const CONTRADICTING_SOURCE_TITLES: Partial<Record<SectorHubKey, RegExp>> = {
+  farmaceutica: /\b(?:pharmacie|apotheke|farmacia|pharmacy)\b/iu,
+  idraulici: /\b(?:g[ée]nie civil|civil engineer|bauingenieur|ingegner\w* civile)\b/iu,
+};
+
+type SectorFallbackField = 'title' | 'titleByLocale' | 'description' | 'descriptionByLocale';
+export type SectorFallbackJob = {
+  [Field in SectorFallbackField]?: SectorCountableJob[Field] | null;
+};
+
+export function jobMatchesSectorFallback(
+  job: SectorFallbackJob,
+  sector: SectorHubKey,
+  signal: 'title' | 'description',
+): boolean {
+  if (signal === 'title') {
+    if (CONTRADICTING_SOURCE_TITLES[sector]?.test(job.title ?? '')) return false;
+    return SECTOR_MATCH_MEMO_LOCALES.some((locale) => {
+      const title = job.titleByLocale?.[locale];
+      if (!title) return false;
+      const strong = STRONG_TRANSLATED_TITLES[sector];
+      return strong ? strong.test(title) : SECTOR_MATCHERS[sector].test(title) || !!SECTOR_TITLE_ADDITIONS[sector]?.test(title);
+    });
+  }
+  const pattern = STRONG_DESCRIPTION_TERMS[sector];
+  return !!pattern && [job.description, ...SECTOR_MATCH_MEMO_LOCALES.map((locale) => job.descriptionByLocale?.[locale])]
+    .some((description) => !!description && pattern.test(description));
 }
 
 const SECTOR_MATCH_MEMO_LOCALES: readonly JobBoardLocale[] = ['it', 'en', 'de', 'fr'];

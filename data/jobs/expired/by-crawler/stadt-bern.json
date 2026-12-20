@@ -2454,16 +2454,14 @@
     "slugByLocale": {
       "it": "apprendistato-koch-kochin-cfc-stadt-bern",
       "en": "apprenticeship-koch-koch-efz-stadt-bern-bern",
-      "de": "lehrstelle-koch-kochin-efz-stadt-bern-bern",
+      "de": "lehrstelle-koch-kochin-efz-stadt-bern-bern-d15ebd38",
       "fr": "apprentissage-koch-koch-efz-stadt-bern-bern"
     },
     "sector": "Amministrazione Pubblica",
     "expiredAt": "2026-12-03T21:19:19.229Z",
-    "previousSlugs": [
-      "lehrstelle-koch-kochin-efz-stadt-bern-bern"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "lehrstelle-koch-kochin-efz-stadt-bern-bern-d15ebd38",
         "lehrstelle-koch-kochin-efz-stadt-bern-bern"
       ],
       "en": [
@@ -2471,17 +2469,23 @@
       ],
       "fr": [
         "lehrstelle-koch-kochin-efz-stadt-bern-bern"
+      ],
+      "de": [
+        "lehrstelle-koch-kochin-efz-stadt-bern-bern-d15ebd38"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "lehrstelle-koch-kochin-efz-stadt-bern-bern": "BE"
+        "lehrstelle-koch-kochin-efz-stadt-bern-bern-d15ebd38": "BE"
       },
       "en": {
         "lehrstelle-koch-kochin-efz-stadt-bern-bern": "BE"
       },
       "fr": {
         "lehrstelle-koch-kochin-efz-stadt-bern-bern": "BE"
+      },
+      "de": {
+        "lehrstelle-koch-kochin-efz-stadt-bern-bern-d15ebd38": "BE"
       }
     },
     "postalCode": "3004",
@@ -2491,7 +2495,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.bern.ch/offene-stellen/lehrstelle-koch-koechin-efz/aef5eba5-2f26-4fa7-aacf-b442f3b2bd80",
-    "firstSeenAt": "2026-10-30T21:17:48.163Z"
+    "firstSeenAt": "2026-10-30T21:17:48.163Z",
+    "previousSlugs": [
+      "lehrstelle-koch-kochin-efz-stadt-bern-bern"
+    ]
   },
   {
     "id": "stadt-bern-18fd73739c5e",
@@ -2516,9 +2523,9 @@
     },
     "slugByLocale": {
       "it": "projektleiter-in-erhaltungsmanagement-strasse-stadt-bern-40296a9b",
-      "en": "project-manager-road-maintenance-management-stadt-bern-bern",
+      "en": "project-manager-road-maintenance-management-stadt-bern-bern-4096de36",
       "de": "projektleiter-in-erhaltungsmanagement-strasse-stadt-bern-bern-4efa028b",
-      "fr": "chef-fe-de-projet-en-gestion-de-l-entretien-des-routes-stadt-bern-bern"
+      "fr": "chef-fe-de-projet-en-gestion-de-l-entretien-des-routes-stadt-bern-bern-bf86d1ff"
     },
     "sector": "Amministrazione Pubblica",
     "expiredAt": "2026-11-28T09:16:23.358Z",
@@ -2527,10 +2534,12 @@
         "projektleiter-in-erhaltungsmanagement-strasse-stadt-bern-bern-4efa028b"
       ],
       "en": [
-        "projektleiter-in-erhaltungsmanagement-strasse-stadt-bern-bern-4efa028b"
+        "projektleiter-in-erhaltungsmanagement-strasse-stadt-bern-bern-4efa028b",
+        "project-manager-road-maintenance-management-stadt-bern-bern"
       ],
       "fr": [
-        "projektleiter-in-erhaltungsmanagement-strasse-stadt-bern-bern-4efa028b"
+        "projektleiter-in-erhaltungsmanagement-strasse-stadt-bern-bern-4efa028b",
+        "chef-fe-de-projet-en-gestion-de-l-entretien-des-routes-stadt-bern-bern"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2539,10 +2548,12 @@
         "projektleiter-in-erhaltungsmanagement-strasse-stadt-bern-40296a9b": "BE"
       },
       "en": {
-        "projektleiter-in-erhaltungsmanagement-strasse-stadt-bern-bern-4efa028b": "BE"
+        "projektleiter-in-erhaltungsmanagement-strasse-stadt-bern-bern-4efa028b": "BE",
+        "project-manager-road-maintenance-management-stadt-bern-bern-4096de36": "BE"
       },
       "fr": {
-        "projektleiter-in-erhaltungsmanagement-strasse-stadt-bern-bern-4efa028b": "BE"
+        "projektleiter-in-erhaltungsmanagement-strasse-stadt-bern-bern-4efa028b": "BE",
+        "chef-fe-de-projet-en-gestion-de-l-entretien-des-routes-stadt-bern-bern-bf86d1ff": "BE"
       },
       "de": {
         "projektleiter-in-erhaltungsmanagement-strasse-stadt-bern-bern-4efa028b": "BE"
@@ -2555,7 +2566,11 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.bern.ch/offene-stellen/projektleiter-in-erhaltungsmanagement-strasse/839404c1-ab5a-44f1-9080-03ae8dc777eb",
-    "firstSeenAt": "2026-10-28T09:14:33.922Z"
+    "firstSeenAt": "2026-10-28T09:14:33.922Z",
+    "previousSlugs": [
+      "project-manager-road-maintenance-management-stadt-bern-bern",
+      "chef-fe-de-projet-en-gestion-de-l-entretien-des-routes-stadt-bern-bern"
+    ]
   },
   {
     "id": "stadt-bern-46f5690baf44",

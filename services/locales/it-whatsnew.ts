@@ -7,6 +7,8 @@
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
   'whatsNew.v31030.title': "Candidature spontanee",
+  'whatsNew.v31030.similarJobs.title': "Trova offerte simili",
+  'whatsNew.v31030.similarJobs.desc': "Quando una ricerca per settore e cantone non ha offerte, puoi vedere annunci dello stesso settore nei cantoni confinanti o di settori affini nel cantone scelto.",
   'whatsNew.v31030.spontaneous.title': "Candidati anche senza un annuncio",
   'whatsNew.v31030.spontaneous.desc': "Nella ricerca lavoro puoi attivare il filtro «Candidature spontanee». Nella scheda «Candidatura spontanea» dell’azienda indica il ruolo che cerchi e, se vuoi, l’area. L’azienda accetta candidature spontanee senza cercare una figura precisa. Prepariamo e inviamo la tua candidatura per 2,99 € subito, oppure registri la carta a 0 € e paghi 5,99 € solo quando la candidatura risulta inviata. La risposta dell’azienda non è garantita.",
   'whatsNew.v31030.answerMemory.title': "Ritrova le tue risposte",

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "data-unit-ag",
-  "assembledAt": "2026-12-19T22:04:12.289Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T23:23:08.012Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "data-unit-ag-ef1949b9ab6f",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "stage-di-orientamento-come-sviluppatore-sviluppatrice-di-business-digitale-informatico-a-per-lo-sviluppo-di-applicazioni",
         "en": "trial-apprenticeship-as-a-developer-digital-business-computer-scientist-application-development-data-unit-ag-sursee",
-        "de": "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklung-data-unit-ag-sursee",
+        "de": "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklun",
         "fr": "apprentissage-d-initiation-en-tant-que-developpeur-en-affaires-numeriques-informaticien-en-developpement-d-applications"
       },
       "company": "DATA UNIT AG",
@@ -34,7 +34,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2422130?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:02:33.120Z",
+      "crawledAt": "2026-12-20T23:23:01.556Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -56,7 +56,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklun"
+          "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklung-data-unit-ag-sursee"
         ],
         "it": [
           "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklun",
@@ -103,7 +103,7 @@
         "checkedAt": "2026-11-16T15:22:34.121Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T22:02:33.120Z",
+      "validThrough": "2027-02-08T23:23:01.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -137,7 +137,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2550441?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:02:33.118Z",
+      "crawledAt": "2026-12-20T23:23:01.554Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -186,7 +186,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T22:02:33.118Z",
+      "validThrough": "2027-02-08T23:23:01.554Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -220,7 +220,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2940991?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:02:33.113Z",
+      "crawledAt": "2026-12-20T23:23:01.552Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -240,15 +240,15 @@
       "applyUrl": "https://dataunit.jobs.personio.de/job/2940991?language=de",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-19T01:16:03.016Z",
+      "previousSlugs": [
+        "sap-sales-cloud-v2-consultant-m-w-d-sursee-baden-data-unit-ag-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sap-sales-cloud-v2-consultant-m-w-d-sursee-baden-data-unit-ag-ch"
         ]
       },
-      "previousSlugs": [
-        "sap-sales-cloud-v2-consultant-m-w-d-sursee-baden-data-unit-ag-ch"
-      ],
+      "firstSeenAt": "2026-12-19T01:16:03.016Z",
       "salaryMin": 79000,
       "salaryMax": 121500,
       "salarySource": "estimated",
@@ -277,7 +277,7 @@
         "checkedAt": "2026-11-16T15:22:34.121Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T22:02:33.113Z",
+      "validThrough": "2027-03-19T23:23:01.552Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -311,7 +311,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2940989?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:02:33.107Z",
+      "crawledAt": "2026-12-20T23:23:01.550Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -331,14 +331,14 @@
       "applyUrl": "https://dataunit.jobs.personio.de/job/2940989?language=de",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sap-cloud-erp-project-manager-m-w-d-sursee-data-unit-ag-ch"
+      ],
       "previousSlugsByLocale": {
         "fr": [
           "sap-cloud-erp-project-manager-m-w-d-sursee-data-unit-ag-ch"
         ]
       },
-      "previousSlugs": [
-        "sap-cloud-erp-project-manager-m-w-d-sursee-data-unit-ag-ch"
-      ],
       "firstSeenAt": "2026-12-19T01:16:03.014Z",
       "salaryMin": 114500,
       "salaryMax": 195000,
@@ -368,7 +368,7 @@
         "checkedAt": "2026-11-16T15:22:34.121Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T22:02:33.107Z",
+      "validThrough": "2027-03-19T23:23:01.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -402,7 +402,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2319938?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:02:33.102Z",
+      "crawledAt": "2026-12-20T23:23:01.547Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -461,7 +461,7 @@
         "checkedAt": "2026-11-16T15:22:34.121Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T22:02:33.102Z",
+      "validThrough": "2027-02-08T23:23:01.547Z",
       "validThroughSource": "last-observed-window"
     }
   ]

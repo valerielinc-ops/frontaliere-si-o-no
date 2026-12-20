@@ -415,6 +415,7 @@ import {
  assertSectorHubTablesComplete,
  type SectorHubKey,
 } from './jobSectorLanding';
+import { findSimilarSectorJobs, recoverLocalSectorJobs, renderSimilarSectorJobs } from './shared/cantonSectorFallback';
 import { HUB_SLUG_BY_LOCALE, SEO_HUB_RESERVED_SLUGS, hubSlugFor } from './seoHubsData';
 import { buildCantonHubArchiveNavigation, buildCantonHubEditorial, buildCantonRealDataBlock } from './shared/cantonHubEditorial';
 import { renderCantonJobListingGrid } from './shared/cantonJobListingGrid';
@@ -10158,9 +10159,15 @@ ${staticAnalyticsHtml}
  // can't leak the job into/out of the other 3 locale variants of the page (#4715).
  const cantonSectorBuckets: Map<string, Map<SectorHubKey, Map<string, typeof validJobs>>> = new Map();
  const aggregateSectorBuckets: Map<SectorHubKey, Map<string, typeof validJobs>> = new Map();
+ const knownCantonJobs = new Map<string, typeof validJobs>();
  for (const job of validJobs) {
   await collector.awaitDrainSlot(6); // bound flush backlog (#1290)
  const c = sharedResolveJobCanton(job as { canton?: string; location?: string });
+ const knownCanton = resolveKnownJobCanton({ canton: job.canton ?? undefined, location: job.location ?? undefined });
+ if (knownCanton) {
+   if (!knownCantonJobs.has(knownCanton)) knownCantonJobs.set(knownCanton, []);
+   knownCantonJobs.get(knownCanton)!.push(job);
+ }
  for (const sector of SECTOR_HUB_KEYS) {
  for (const locale of localeList) {
  if (!jobMatchesSector(job as never, sector, locale as never)) continue;
@@ -10168,7 +10175,9 @@ ${staticAnalyticsHtml}
  const aggregateByLocale = aggregateSectorBuckets.get(sector)!;
  if (!aggregateByLocale.has(locale)) aggregateByLocale.set(locale, []);
  aggregateByLocale.get(locale)!.push(job);
- if (c === 'TI') continue;
+ // TI's separate emitter stays in place. Only geographically verified
+ // Ticino jobs are eligible as recommendations for its neighbors.
+ if (c === 'TI' && knownCanton !== 'TI') continue;
  if (!cantonSectorBuckets.has(c)) cantonSectorBuckets.set(c, new Map());
  const bySector = cantonSectorBuckets.get(c)!;
  if (!bySector.has(sector)) bySector.set(sector, new Map());
@@ -10178,6 +10187,25 @@ ${staticAnalyticsHtml}
  }
  }
  }
+ const recoveredJobs = new Map<string, typeof validJobs>();
+ const linkableCantonJobs = new Map<string, typeof validJobs>();
+ const ownCantonSectorJobs = (canton: string, sector: SectorHubKey, locale: typeof localeList[number]) => {
+   const normal = cantonSectorBuckets.get(canton)?.get(sector)?.get(locale);
+   if (normal?.length) return normal;
+   const key = canton + '|' + sector + '|' + locale;
+   let recovered = recoveredJobs.get(key);
+   if (!recovered) {
+     const cantonLocale = canton + '|' + locale;
+     let linkableJobs = linkableCantonJobs.get(cantonLocale);
+     if (!linkableJobs) {
+       linkableJobs = (knownCantonJobs.get(canton) ?? []).filter((job) => activeCanonicalJobHref(job, locale) !== null);
+       linkableCantonJobs.set(cantonLocale, linkableJobs);
+     }
+     recovered = recoverLocalSectorJobs(linkableJobs, sector).jobs;
+     recoveredJobs.set(key, recovered);
+   }
+   return recovered;
+ };
  const cantonDisplayLocalSec = (canton: string, locale: typeof localeList[number]): string => {
  return getCantonDisplayLabel(canton, locale);
  };
@@ -10186,27 +10214,30 @@ ${staticAnalyticsHtml}
  for (const canton of [...SHARED_ALL_CANTON_CODES, AGGREGATE_KEY]) {
  if (canton === 'TI') continue;
  const isAggregate = canton === AGGREGATE_KEY;
- const bySector = cantonSectorBuckets.get(canton);
  for (const sector of SECTOR_HUB_KEYS) {
  for (const locale of localeList) {
   const section = sharedResolveCantonSection(locale, canton);
   pagePathClaims.claim(locale, `${localePrefix[locale]}/${section}/${SECTOR_HUB_SLUG[locale][sector]}`);
  }
- const sJobsByLocale = isAggregate ? aggregateSectorBuckets.get(sector) : bySector?.get(sector);
+ const sJobsByLocale = aggregateSectorBuckets.get(sector);
  // Source of truth for seoHubsPlugin's canton `settori` hub: record that a
  // crawlable `/{section}/{sectorSlug}/` page exists for this (canton, sector)
  // so the hub deep-links it instead of a robots-disallowed `?q=` URL.
  markCantonSectorPage(canton, sector);
  for (const locale of localeList) {
  if (!shouldEmitLocale(locale) || !isIndexableLocalePage(locale, allIndexablePageLocales)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
- const sJobs = sJobsByLocale?.get(locale) ?? [];
- const sSorted = [...sJobs].sort((a: any, b: any) => {
+ const sJobs = isAggregate ? sJobsByLocale?.get(locale) ?? [] : ownCantonSectorJobs(canton, sector, locale);
+ const similar = !isAggregate && !sJobs.length
+   ? findSimilarSectorJobs(canton, sector, (candidate, key) => ownCantonSectorJobs(candidate, key, locale)
+       .filter((job) => activeCanonicalJobHref(job, locale) !== null))
+   : undefined;
+ const sortSectorJobs = (jobs: typeof validJobs) => [...jobs].sort((a, b) => {
  const da = firstParsableMs(b.crawledAt, b.datePosted);
  const db = firstParsableMs(a.crawledAt, a.datePosted);
  if (da !== db) return da - db;
- return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
+ return Number(b.qualityScore ?? 0) - Number(a.qualityScore ?? 0);
  });
- const cappedJobs = sSorted.slice(0, SECTOR_JOB_LIST_CAP);
+ const cappedJobs = sortSectorJobs(sJobs).slice(0, SECTOR_JOB_LIST_CAP);
  const __tSectorCanton = startTimer();
  const sectionSlug = sharedResolveCantonSection(locale, canton);
  const sectorSlug = SECTOR_HUB_SLUG[locale][sector];
@@ -10341,6 +10372,13 @@ ${staticAnalyticsHtml}
  ? locale === 'it' ? 'Apri tutte le offerte in Svizzera' : locale === 'en' ? 'View all jobs in Switzerland' : locale === 'de' ? 'Alle Stellen in der Schweiz' : 'Voir toutes les offres en Suisse'
  : locale === 'it' ? `Apri tutte le offerte in ${cDisplay}` : locale === 'en' ? `View all jobs in ${cDisplay}` : locale === 'de' ? `Alle Stellen ${cDisplay}` : `Voir toutes les offres à ${cDisplay}`;
  const listHtml = jobCardListBody(cappedJobs, locale);
+ const similarHtml = similar?.jobs.length
+   ? renderSimilarSectorJobs(locale, similar.source, jobCardListBody(
+       sortSectorJobs(similar.jobs).slice(0, SECTOR_JOB_LIST_CAP),
+       locale,
+     ))
+   : '';
+ const sectorListingsHtml = listHtml ? '<ul class="s-0WjlyL">' + listHtml + '</ul>' : similarHtml;
  // Content-first hero: emoji eyebrow + lively colored stat grid + primary CTA,
  // propagated from the TI sector hubs (PR #1118). The H1/headline keyword stays
  // clean (emoji is aria-hidden, only in the eyebrow). Secondary tiles drop out
@@ -10360,7 +10398,7 @@ ${staticAnalyticsHtml}
  if (sUniqueLocations.length > 0) statTiles.push({ label: citiesLabel, value: String(sUniqueLocations.length), tone: 'neutral' });
  const statGridHtml = renderStatGrid(statTiles);
  const ctaHtml = `<a href="${sectionRootUrl}" class="${CTA_PRIMARY_CLASS}" style="margin:0 0 24px">${esc(openAllLabel)} →</a>`;
- const bodyHtml = `${eyebrowHtml}\n<h1>${esc(pageHeading)}</h1>\n<p>${esc(pageDesc)}</p>\n${statGridHtml}\n${ctaHtml}\n${intro}\n<ul class="s-0WjlyL">${listHtml}</ul>\n${marketSection}\n${renderJobBoardListingDensityProse(locale, { subject: sectorDisplay, location: cDisplay, resultCount: sJobs.length, companyCount: sUniqueCompanies.length, locationCount: sUniqueLocations.length })}\n${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: cDisplay, omitCommute: true, sectorOrType: sectorDisplay, cantonDisplay: isAggregate ? null : cDisplay, cantonSlot: 'sectors-hub' }))}`;
+ const bodyHtml = `${eyebrowHtml}\n<h1>${esc(pageHeading)}</h1>\n<p>${esc(pageDesc)}</p>\n${statGridHtml}\n${ctaHtml}\n${intro}\n${sectorListingsHtml}\n${marketSection}\n${renderJobBoardListingDensityProse(locale, { subject: sectorDisplay, location: cDisplay, resultCount: sJobs.length, companyCount: sUniqueCompanies.length, locationCount: sUniqueLocations.length })}\n${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: cDisplay, omitCommute: true, sectorOrType: sectorDisplay, cantonDisplay: isAggregate ? null : cDisplay, cantonSlot: 'sectors-hub' }))}`;
  // buildSeoPageHtml (hydration-safe shell). See city-hub fix at line ~5420.
  const html = buildSeoPageHtml({
  locale,

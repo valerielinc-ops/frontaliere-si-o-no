@@ -74,34 +74,39 @@
     "slugByLocale": {
       "it": "psicologo-80-m-f-d-luzerner-psychiatrie-lups-luzern",
       "en": "psychologist-80-m-f-d-luzerner-psychiatrie-lups-luzern",
-      "de": "psychologin-80-m-w-d-lups-luzern",
+      "de": "psychologin-80-m-w-d-lups-luzern-8f94863e",
       "fr": "psychologue-80-h-f-d-luzerner-psychiatrie-lups-luzern"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-19T21:31:15.548Z",
     "previousSlugs": [
+      "psychologin-80-m-w-d-lups-luzern-46fe66",
+      "psychologin-80-m-w-d-lups-luzern-8f94863e",
       "psychologin-80-m-w-d-lups-luzern",
       "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern",
-      "psychologin-80-m-w-d-lups-luzern-46fe66",
-      "psychologin-80-m-w-d-lups-luzern-8f94863e"
+      "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern-7890ee9f"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "psychologin-80-m-w-d-lups-luzern",
-        "psychologin-80-m-w-d-lups-luzern-8f94863e"
+        "psychologin-80-m-w-d-lups-luzern-8f94863e",
+        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern",
+        "psychologin-80-m-w-d-lups-luzern"
       ],
       "en": [
-        "psychologin-80-m-w-d-lups-luzern",
-        "psychologin-80-m-w-d-lups-luzern-8f94863e"
+        "psychologin-80-m-w-d-lups-luzern-8f94863e",
+        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern",
+        "psychologin-80-m-w-d-lups-luzern"
       ],
       "de": [
-        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern",
+        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern-7890ee9f",
         "psychologin-80-m-w-d-lups-luzern-46fe66",
-        "psychologin-80-m-w-d-lups-luzern-8f94863e"
+        "psychologin-80-m-w-d-lups-luzern-8f94863e",
+        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern"
       ],
       "fr": [
-        "psychologin-80-m-w-d-lups-luzern",
-        "psychologin-80-m-w-d-lups-luzern-8f94863e"
+        "psychologin-80-m-w-d-lups-luzern-8f94863e",
+        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern",
+        "psychologin-80-m-w-d-lups-luzern"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -113,8 +118,8 @@
       },
       "de": {
         "psychologin-80-m-w-d-lups-luzern-8f94863e": "LU",
-        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern": "LU",
-        "psychologin-80-m-w-d-lups-luzern-46fe66": "LU"
+        "psychologin-80-m-w-d-lups-luzern-46fe66": "LU",
+        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern-7890ee9f": "LU"
       },
       "fr": {
         "psychologin-80-m-w-d-lups-luzern-8f94863e": "LU"
@@ -1354,7 +1359,8 @@
       "fr": [
         "assistenzarzt-m-w-d-80-100-lups-luzern-76a3cbdd",
         "assistenzarzt-m-w-d-80-100-lups-luzern"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -1746,6 +1752,7 @@
         "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8",
         "oberarzt-o-spitalfacharzt-60-100-m-w-d-luzerner-psychiatrie-lups-luzern",
         "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern",
+        "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern-9248ab66",
         "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern",
         "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern"
       ],
@@ -1759,7 +1766,8 @@
       "de": [
         "oberarzt-o-spitalfacharzt-60-100-m-w-d-luzerner-psychiatrie-lups-luzern",
         "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern-b36668d4",
-        "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern"
+        "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern",
+        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8"
       ]
     },
     "postalCode": "6003",
@@ -3310,6 +3318,7 @@
         "employee-60-100-m-f-d-luzerner-psychiatrie-lups-st-urban-cfd1ff90",
         "pflegefachperson-m-w-d-80-100-lups-st-urban-2e478aa4",
         "professionnel-de-soins-h-f-d-80-100-luzerner-psychiatrie-lups-st-urban",
+        "care-professional-m-f-d-80-100-luzerner-psychiatrie-lups-st-urban-caa8914d",
         "care-professional-m-f-d-80-100-luzerner-psychiatrie-lups-st-urban"
       ],
       "de": [
@@ -3410,6 +3419,7 @@
         "employe-60-100-h-f-d-luzerner-psychiatrie-lups-st-urban-87425fc3",
         "pflegefachperson-m-w-d-80-100-lups-st-urban-2e478aa4",
         "care-professional-m-f-d-80-100-luzerner-psychiatrie-lups-st-urban",
+        "professionnel-de-soins-h-f-d-80-100-luzerner-psychiatrie-lups-st-urban-91fcf1ec",
         "professionnel-de-soins-h-f-d-80-100-luzerner-psychiatrie-lups-st-urban"
       ]
     },
@@ -3494,16 +3504,27 @@
     "previousSlugsByLocale": {
       "it": [
         "psychologin-60-80-m-w-d-lups-hochdorf-554d0b65",
+        "psychologist-60-80-m-f-d-luzerner-psychiatrie-lups-hochdorf",
+        "psychologue-60-80-h-f-d-luzerner-psychiatrie-lups-hochdorf",
         "psychologin-60-80-m-w-d-lups-hochdorf"
       ],
       "en": [
         "psychologin-60-80-m-w-d-lups-hochdorf-554d0b65",
+        "psychologist-60-80-m-f-d-luzerner-psychiatrie-lups-hochdorf-6e82470d",
+        "psychologue-60-80-h-f-d-luzerner-psychiatrie-lups-hochdorf",
         "psychologin-60-80-m-w-d-lups-hochdorf",
         "psychologist-60-80-m-f-d-luzerner-psychiatrie-lups-hochdorf"
       ],
       "fr": [
         "psychologin-60-80-m-w-d-lups-hochdorf-554d0b65",
+        "psychologue-60-80-h-f-d-luzerner-psychiatrie-lups-hochdorf-5c11c276",
+        "psychologist-60-80-m-f-d-luzerner-psychiatrie-lups-hochdorf",
         "psychologin-60-80-m-w-d-lups-hochdorf",
+        "psychologue-60-80-h-f-d-luzerner-psychiatrie-lups-hochdorf"
+      ],
+      "de": [
+        "psychologin-60-80-m-w-d-lups-hochdorf-554d0b65",
+        "psychologist-60-80-m-f-d-luzerner-psychiatrie-lups-hochdorf",
         "psychologue-60-80-h-f-d-luzerner-psychiatrie-lups-hochdorf"
       ]
     },
@@ -5953,7 +5974,6 @@
       "psychologin-80-m-w-d-lups-luzern-b71a88bb",
       "psychologist-80-m-f-d-luzerner-psychiatrie-lups-luzern",
       "psychologist-80-m-f-d-luzerner-psychiatrie-lups-luzern-3ec9e83f",
-      "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern",
       "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern-2a84b9eb",
       "psicologa-80-m-f-d-luzerner-psychiatrie-lups-luzern",
       "psicologa-80-m-f-d-luzerner-psychiatrie-lups-luzern-125ba4ad"
@@ -6210,14 +6230,12 @@
         "assistenzarztin-o-psychologin-80-100-m-w-d-luzerner-psychiatrie-lups-luzern-1c4aeedd",
         "psychologin-80-m-w-d-lups-luzern-b71a88bb",
         "psychologist-80-m-f-d-luzerner-psychiatrie-lups-luzern",
-        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern",
         "psicologa-80-m-f-d-luzerner-psychiatrie-lups-luzern-125ba4ad"
       ],
       "en": [
         "assistenzarztin-oder-psychologin-80-100-m-w-d-lups-luzern",
         "assistenzarztin-o-psychologin-80-100-m-w-d-luzerner-psychiatrie-lups-luzern",
         "psychologist-80-m-f-d-luzerner-psychiatrie-lups-luzern-3ec9e83f",
-        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern",
         "psicologa-80-m-f-d-luzerner-psychiatrie-lups-luzern"
       ],
       "de": [
@@ -6240,7 +6258,6 @@
         "assistenzarztin-oder-psychologin-80-100-m-w-d-lups-luzern",
         "assistenzarztin-o-psychologin-80-100-m-w-d-luzerner-psychiatrie-lups-luzern",
         "psychologist-80-m-f-d-luzerner-psychiatrie-lups-luzern",
-        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern",
         "psicologa-80-m-f-d-luzerner-psychiatrie-lups-luzern"
       ]
     },
@@ -6271,12 +6288,12 @@
         "psychologin-80-100-m-w-d-lups-luzern": "LU",
         "psychologue-80-100-m-f-d-luzerner-psychiatrie-lups-luzern": "LU",
         "psychologist-80-m-f-d-luzerner-psychiatrie-lups-luzern": "LU",
-        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern": "LU",
         "psychologue-80-h-f-luzerner-psychiatrie-lups-luzern": "LU",
         "assistenzarztin-oder-psychologin-80-100-m-w-d-lups-luzern-8cdb7405": "LU",
         "assistenzarztin-o-psychologin-80-100-m-w-d-luzerner-psychiatrie-lups-luzern-1c4aeedd": "LU",
         "psychologin-80-m-w-d-lups-luzern-b71a88bb": "LU",
-        "psicologa-80-m-f-d-luzerner-psychiatrie-lups-luzern-125ba4ad": "LU"
+        "psicologa-80-m-f-d-luzerner-psychiatrie-lups-luzern-125ba4ad": "LU",
+        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern-2a84b9eb": "LU"
       },
       "de": {
         "psicologa-80-100-m-f-d-luzerner-psychiatrie-lups-luzern": "LU",
@@ -6296,10 +6313,10 @@
         "psychologin-80-100-m-w-d-lups-luzern": "LU",
         "psychologue-80-100-m-f-d-luzerner-psychiatrie-lups-luzern": "LU",
         "psicologa-80-m-f-d-luzerner-psychiatrie-lups-luzern": "LU",
-        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern": "LU",
         "psychologue-80-h-f-luzerner-psychiatrie-lups-luzern": "LU",
         "psychologin-80-m-w-d-lups-luzern-b71a88bb": "LU",
-        "psychologist-80-m-f-d-luzerner-psychiatrie-lups-luzern-3ec9e83f": "LU"
+        "psychologist-80-m-f-d-luzerner-psychiatrie-lups-luzern-3ec9e83f": "LU",
+        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern-2a84b9eb": "LU"
       },
       "fr": {
         "psicologa-80-100-m-f-d-luzerner-psychiatrie-lups-luzern": "LU",
@@ -6308,9 +6325,9 @@
         "psychologue-80-100-m-f-d-luzerner-psychiatrie-lups-luzern": "LU",
         "psicologa-80-m-f-d-luzerner-psychiatrie-lups-luzern": "LU",
         "psychologist-80-m-f-d-luzerner-psychiatrie-lups-luzern": "LU",
-        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern": "LU",
         "psychologue-80-h-f-luzerner-psychiatrie-lups-luzern": "LU",
-        "psychologin-80-m-w-d-lups-luzern-b71a88bb": "LU"
+        "psychologin-80-m-w-d-lups-luzern-b71a88bb": "LU",
+        "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern-2a84b9eb": "LU"
       }
     }
   },
