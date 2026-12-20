@@ -455,6 +455,7 @@ export function repairExpiredRoutesAgainstActive(expiredJobs, activeJobs, {
     for (let round = 0; round < MAX_REPAIR_ROUNDS; round += 1) {
       const ownKeys = localeRouteKeys(expiredJob, { expired: true });
       const conflictingRouteKeys = [...ownKeys].filter((routeKey) => {
+        if (routeKey.startsWith('unresolved:')) return false;
         const owners = routeOwners.get(routeKey);
         if (!owners || owners.length === 0) return false;
         // If any active owner is provably the same posting, ghost reconciliation
@@ -670,6 +671,7 @@ function repairExpiredRoutesWithinArchiveObserved(
       const ownKeys = currentKeys;
       const conflictingRouteKeys = [];
       for (const routeKey of ownKeys) {
+        if (routeKey.startsWith('unresolved:')) continue;
         const ownerKey = `${entry.companyKey}::${routeKey}`;
         const routeOwners = owners.get(ownerKey) || [];
         if (routeOwners.length === 0) continue;
@@ -734,6 +736,7 @@ function repairExpiredRoutesWithinArchiveObserved(
     if (finalKeys !== initialKeys) syncRouteHolders(routeHolders, initialKeys, finalKeys);
 
     for (const routeKey of finalKeys) {
+      if (routeKey.startsWith('unresolved:')) continue;
       const ownerKey = `${entry.companyKey}::${routeKey}`;
       const routeOwners = owners.get(ownerKey) || [];
       if (!routeOwners.includes(entry)) routeOwners.push(entry);
@@ -1594,11 +1597,9 @@ export function writeSliceWithArchiveProjection(file, payload, {
   }
 }
 
-/** Exact emitted URL keys; unresolved ownership is kept in route-claim callers. */
+/** Exact route keys, with unresolved ownership represented by its explicit marker. */
 export function localeRouteKeys(job = {}, options = {}) {
-  return new Set(jobDetailOwnershipRouteClaimsFor(job, options)
-    .filter((claim) => claim.resolved && claim.path)
-    .map((claim) => claim.path));
+  return new Set(jobDetailOwnershipRouteClaimsFor(job, options).map((claim) => claim.routeKey));
 }
 
 /**
@@ -1779,12 +1780,6 @@ export function transferSlugHistory(
   const removedClaims = claimsByLocaleSlug(removed);
   const routeOwnerCandidate = structuredClone(survivor);
   mergeRouteOwnerEvidence(routeOwnerCandidate, removed);
-  const pathScopedLocaleSlugs = new Set();
-  for (const claim of jobDetailOwnershipRouteClaimsFor(removed, { expired: true })) {
-    if (claim.routeOwner === true && claim.resolved) {
-      pathScopedLocaleSlugs.add(`${claim.locale}\u0000${claim.slug}`);
-    }
-  }
   const survivorIdentities = archiveRecordSourceIdentities(survivor);
   const removedIdentities = archiveRecordSourceIdentities(removed);
   const hasSharedPostingIdentity = [...survivorIdentities].some((identity) => removedIdentities.has(identity));
@@ -1798,7 +1793,11 @@ export function transferSlugHistory(
       error.code = DISTINCT_ROUTE_OWNERSHIP_CODE;
       throw error;
     }
-    pathScopedLocaleSlugs.add(key);
+    if (!preserveAllExpiredRoutes) {
+      const error = new Error(`${source}: ${key.replace('\u0000', ':')} has distinct emitted paths; this consumer cannot merge route owners`);
+      error.code = DISTINCT_ROUTE_OWNERSHIP_CODE;
+      throw error;
+    }
     for (const claim of jobDetailOwnershipRouteClaimsFor(removed, { expired: true })) {
       if (claim.routeOwner === true || !claim.resolved || !claim.path
         || `${claim.locale}\u0000${claim.slug}` !== key || survivorPaths.has(claim.path)) continue;
@@ -1843,7 +1842,7 @@ export function transferSlugHistory(
       ...getPreviousSlugsForLocale(removed, locale),
       ...(removed.slugByLocale?.[locale] ? [removed.slugByLocale[locale]] : []),
       ...(locale === 'it' && removed.slug ? [removed.slug] : []),
-    ].filter((slug) => !pathScopedLocaleSlugs.has(`${locale}\u0000${slug}`)));
+    ]);
     requiredRoutes.set(locale, required);
     const cantons = new Map();
     for (const slug of required) {
@@ -1853,7 +1852,6 @@ export function transferSlugHistory(
     requiredRouteCantons.set(locale, cantons);
   }
   const add = (locale, slug, routeCanton = routeCantonForTransfer(locale, slug)) => {
-    if (pathScopedLocaleSlugs.has(`${locale}\u0000${slug}`)) return;
     const activeSlug = skipSelfCanonical
       ? survivor.slugByLocale?.[locale]
         || (locale === 'it' ? survivor.slug : '')
@@ -2222,7 +2220,7 @@ function collapseDuplicateRouteEntriesOnce(entries, { source = 'expired-archive-
       for (const removed of component) {
         if (removed === component[0]) continue;
         mergeSourceIdentityHistory(survivor, removed);
-        transferred += transferSlugHistory(survivor, removed, source);
+        transferred += transferSlugHistory(survivor, removed, source, { preserveAllExpiredRoutes: true });
       }
     } catch (error) {
       // Only the legacy-bucket cap refusal is an expected outcome. Anything
