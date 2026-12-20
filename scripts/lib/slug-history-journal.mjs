@@ -252,8 +252,23 @@ export function replaceSlugRouteEverywhere(job, fromRoute, toRoute, {
       error.code = 'UNRESOLVED_ROUTE_OWNERSHIP';
       throw error;
     }
-    owner.slug = to;
-    owner.path = `${owner.path.slice(0, -from.length)}${to}`;
+    const renamedPath = `${owner.path.slice(0, -from.length)}${to}`;
+    const duplicateOwner = (Array.isArray(job.routeOwners) ? job.routeOwners : [])
+      .find((candidate) => candidate !== owner
+        && normalizePath(candidate?.path) === normalizePath(renamedPath));
+    if (duplicateOwner) {
+      if (duplicateOwner.locale !== owner.locale || duplicateOwner.slug !== to
+        || duplicateOwner.canton !== owner.canton) {
+        const error = new Error(`replaceSlugRouteEverywhere: rename would collide with route owner ${renamedPath}`);
+        error.code = 'UNRESOLVED_ROUTE_OWNERSHIP';
+        throw error;
+      }
+      const ownerIndex = job.routeOwners.indexOf(owner);
+      if (ownerIndex >= 0) job.routeOwners.splice(ownerIndex, 1);
+    } else {
+      owner.slug = to;
+      owner.path = renamedPath;
+    }
     recordSlugMutation({
       jobId: job.id || '<unkeyed>', locale: scopedLocale, slug: from,
       action: 'drop', source, reason,

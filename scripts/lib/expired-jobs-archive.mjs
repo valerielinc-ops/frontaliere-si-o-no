@@ -913,8 +913,16 @@ function mergeRouteOwnerEvidence(target, source) {
     error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
     throw error;
   }
-  if (!Array.isArray(target.routeOwners)) target.routeOwners = [];
-  let changed = false;
+  const existingEvidence = explicitExpiredRouteOwnersFor(target);
+  if (existingEvidence.invalid.length > 0) {
+    const error = new Error('expired-route-evidence: existing route-owner evidence is malformed');
+    error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+    throw error;
+  }
+  const before = JSON.stringify(Array.isArray(target.routeOwners) ? target.routeOwners : []);
+  if (existingEvidence.owners.length > 0) target.routeOwners = existingEvidence.owners;
+  else target.routeOwners = [];
+  let changed = before !== JSON.stringify(target.routeOwners);
   for (const owner of incoming) {
     const samePath = target.routeOwners.find((existing) => existing.path === owner.path);
     if (samePath) {
