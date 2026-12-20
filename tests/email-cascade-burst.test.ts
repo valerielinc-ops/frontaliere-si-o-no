@@ -538,10 +538,10 @@ describe('sendEmailCascade — ambiguous delivery does not double-send', () => {
     expect(messageCalls).toHaveLength(3);
   });
 
-  it('still cascades to the next provider on an explicit HTTP rejection (not ambiguous, no regression)', async () => {
+  it('still cascades to the next provider on an explicit HTTP rejection', async () => {
     globalThis.fetch = (async (url: string) => {
       if (String(url).includes('api.eu.mailgun.net') && String(url).includes('/messages')) {
-        return { ok: false, status: 500, text: async () => 'internal error', json: async () => ({}) } as any;
+        return { ok: false, status: 400, text: async () => 'invalid request', json: async () => ({}) } as any;
       }
       if (String(url).includes('api.mailjet.com')) {
         return {
