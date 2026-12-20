@@ -34,18 +34,30 @@ export function extractYoustyOpenApprenticeships(html, effectiveUrl, spec) {
     const { document } = window;
     const canonical = documentCanonical(document, YOUSTY_COMPANY_PATH);
     const heading = 'Offene Lehrstellen bei ' + spec.companyName;
+    const employerHeadings = [...document.querySelectorAll('noscript h1')]
+      .filter((node) => normalizeSpace(node.textContent) === normalizeSpace(spec.companyName));
     const headings = [...document.querySelectorAll('noscript h2')]
       .filter((node) => normalizeSpace(node.textContent) === heading);
-    const list = headings[0]?.nextElementSibling;
-    const boundary = list?.nextElementSibling;
-    if (canonical?.href !== expectedProfile.href || headings.length !== 1 || list?.tagName !== 'UL'
-      || boundary?.tagName !== 'H2' || normalizeSpace(boundary.textContent) !== 'Alle Lehrstellen bei ' + spec.companyName) {
+    const employerHeading = employerHeadings[0];
+    const openHeading = headings[0];
+    const block = employerHeading?.closest('noscript');
+    const list = openHeading?.nextElementSibling;
+    const sourceBlockHeadings = block ? [...block.querySelectorAll('h1')] : [];
+    const sourceOwnedRows = list?.tagName === 'UL' ? [...list.children] : [];
+    // Count the rows in the source-owned open block before validating or
+    // deduplicating IDs. Repeated IDs make the listing ambiguous and fail the
+    // snapshot rather than silently shrinking its population.
+    const sourceRowCount = sourceOwnedRows.length;
+    if (canonical?.href !== expectedProfile.href || employerHeadings.length !== 1
+      || sourceBlockHeadings.length !== 1
+      || normalizeSpace(sourceBlockHeadings[0]?.textContent) !== normalizeSpace(spec.companyName)
+      || headings.length !== 1 || !block || openHeading.closest('noscript') !== block
+      || list?.tagName !== 'UL' || sourceRowCount === 0
+      || sourceOwnedRows.some((item) => item.tagName !== 'LI')) {
       throw new Error('Yousty: company profile or open apprenticeships block is unverified');
     }
-    const items = [...list.children];
-    if (!items.length) throw new Error('Yousty: open apprenticeships block has no verified rows');
     const ids = new Set();
-    return items.map((item) => {
+    return sourceOwnedRows.map((item) => {
       const links = item.querySelectorAll('a');
       const link = links[0];
       const detail = youstyUrl(link?.getAttribute('href'), YOUSTY_DETAIL_PATH, expectedProfile.href);

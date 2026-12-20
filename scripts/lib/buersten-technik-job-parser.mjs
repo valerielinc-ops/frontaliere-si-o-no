@@ -2,7 +2,7 @@
 /**
  * buersten-technik job parser — Fetcher and job builder.
  *
- * Source: https://www.yousty.ch/de-CH/lehrstellen/profile/12473242-produktionsmechaniker-in-efz-wattwil-sg-a-b-buersten-technik-ag
+ * Source: https://www.yousty.ch/de-CH/lehrstellen/firmen/2234171-a-b-buersten-technik-ag
  *
  * Exports the 4 required functions for the crawler template:
  *   - fetchAllBuerstenTechnikJobs()  — Fetch and parse all jobs
@@ -11,14 +11,14 @@
  *   - slugify() / stripHtml()     — Re-exported from crawler-template.mjs
  */
 import { createHash } from 'node:crypto';
+import { JSDOM } from 'jsdom';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
-import { slugify, stripHtml } from './crawler-template.mjs';
+import { createCrawlerDetailSnapshotFailure, slugify, stripHtml } from './crawler-template.mjs';
 import { hardenJobsWithStructuredSalary } from './structured-salary.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
-import { parseYoustyApprenticeshipHtml } from './yousty-job-parser.mjs';
 import { isSufficientVacancyDescription } from './prospector/extract.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -27,7 +27,8 @@ export const BUERSTEN_TECHNIK_KEY = 'buersten-technik';
 export const BUERSTEN_TECHNIK_COMPANY_NAME = 'buersten-technik';
 export const BUERSTEN_TECHNIK_COMPANY_DOMAIN = 'yousty.ch';
 
-const CAREER_URL = 'https://www.yousty.ch/de-CH/lehrstellen/profile/12473242-produktionsmechaniker-in-efz-wattwil-sg-a-b-buersten-technik-ag';
+const COMPANY_PROFILE_URL = 'https://www.yousty.ch/de-CH/lehrstellen/firmen/2234171-a-b-buersten-technik-ag';
+const BUERSTEN_TECHNIK_DETAIL_URL_RE = /^https:\/\/www\.yousty\.ch\/de-CH\/lehrstellen\/profile\/\d+-[a-z0-9-]+-a-b-buersten-technik-ag$/i;
 const BUERSTEN_TECHNIK_PROFILE_PATH = /\/lehrstellen\/profile\/[^/]*buersten-technik(?:[-/]|$)/i;
 
 /* ── Helpers ───────────────────────────────────────────────── */
@@ -117,31 +118,130 @@ function detectEmploymentType(text = '') {
   return 'OTHER';
 }
 
-/* ── Fetcher guidato dalla spec ───────────────────────────────
- * Spec: data/prospector/crawlers/{key}.json — seed, modalita' di estrazione e
- * template degli URL di dettaglio, appresi dalla pagina reale.
- */
-export function extractBuerstenTechnikProfile(html, url) {
-  if (url !== CAREER_URL) return [];
-  const { description, locationCandidates } = parseYoustyApprenticeshipHtml(html, url);
-  if (!isSufficientVacancyDescription(description) || !locationCandidates.length) return [];
+/* ── Company-profile detail attestation ─────────────────────── */
 
-  for (const [, body] of html.matchAll(/<noscript\b[^>]*>([\s\S]*?)<\/noscript>/gi)) {
-    const title = normalizeSpace(stripHtml(body.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || ''));
-    if (!/^Lehrstelle bei A\+B Bürsten-Technik AG\b/i.test(title)) continue;
-    return [{ title, url, sourceUrl: url, urlExplicit: true, locationCandidates }];
-  }
-  return [];
+function failIncompleteSnapshot(message, candidates, rejected = 1) {
+  throw createCrawlerDetailSnapshotFailure(
+    `[buersten-technik] ${message}`,
+    candidates,
+    rejected,
+  );
 }
 
-async function fetchJobListings() {
+function canonicalBuerstenTechnikDetailUrl(rawUrl) {
+  if (typeof rawUrl !== 'string' || !rawUrl) return '';
+  try {
+    const url = new URL(rawUrl);
+    if (url.username || url.password || url.search || url.hash) return '';
+    return BUERSTEN_TECHNIK_DETAIL_URL_RE.test(url.href) ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function sourceDetailH1(html) {
+  const { window } = new JSDOM(String(html || ''));
+  try {
+    const titles = Array.from(window.document.querySelectorAll('noscript h1'))
+      .map((node) => normalizeSpace(node.textContent || ''))
+      .filter(Boolean);
+    if (titles.length !== 1) return '';
+    const title = titles[0];
+    return /^Lehrstelle bei A\+B Bürsten-Technik AG in .+ als .+$/u.test(title) ? title : '';
+  } finally {
+    window.close();
+  }
+}
+
+function identityText(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function listingDetailsFor(listings, url) {
+  const detail = listings.observedDetailsByUrl instanceof Map
+    ? listings.observedDetailsByUrl.get(url)
+    : null;
+  const titleEvidence = listings.titleEvidenceByUrl instanceof Map
+    ? listings.titleEvidenceByUrl.get(url)
+    : null;
+  return { detail, titleEvidence };
+}
+
+function reconcileListingDetails(listings) {
+  const rows = Array.isArray(listings) ? listings : [];
+  const discoveredCount = Number.isInteger(listings?.discoveredCount)
+    ? listings.discoveredCount
+    : rows.length;
+  if (!rows.length || discoveredCount !== rows.length) {
+    failIncompleteSnapshot('listing discovery and parsed detail counts do not match', discoveredCount, Math.max(1, discoveredCount - rows.length));
+  }
+
+  const details = listings.observedDetailsByUrl;
+  const titles = listings.titleEvidenceByUrl;
+  if (!(details instanceof Map) || !(titles instanceof Map)
+    || details.size !== rows.length || titles.size !== rows.length) {
+    failIncompleteSnapshot('detail or title evidence is missing from the complete listing', discoveredCount);
+  }
+
+  const detailDrop = listings.detailDrop;
+  if (!detailDrop || detailDrop.candidates !== rows.length || detailDrop.dropped !== 0) {
+    failIncompleteSnapshot('Prospector rejected or lost a source listing row', discoveredCount,
+      Math.max(1, Number(detailDrop?.dropped) || 0));
+  }
+
+  const urls = new Set();
+  const identities = new Set();
+  for (const row of rows) {
+    const sourceUrl = canonicalBuerstenTechnikDetailUrl(row?.sourceUrl || '');
+    const detailUrl = canonicalBuerstenTechnikDetailUrl(row?.url || '');
+    if (!sourceUrl || sourceUrl !== detailUrl || urls.has(sourceUrl)) {
+      failIncompleteSnapshot('listing detail URL is missing, duplicated, or mismatched', discoveredCount);
+    }
+    urls.add(sourceUrl);
+
+    const { detail, titleEvidence } = listingDetailsFor(listings, sourceUrl);
+    if (!detail || detail.status !== 200 || detail.url !== sourceUrl
+      || !detail.detail?.youstyApprenticeshipId
+      || identities.has(detail.detail.youstyApprenticeshipId)) {
+      failIncompleteSnapshot('native Yousty detail identity is missing, duplicated, or mismatched', discoveredCount);
+    }
+    identities.add(detail.detail.youstyApprenticeshipId);
+
+    const title = sourceDetailH1(detail.body);
+    const titleMatch = title
+      ? /^Lehrstelle bei A\+B Bürsten-Technik AG in (.+) als (.+)$/u.exec(title)
+      : null;
+    const detailTitle = normalizeSpace(detail.detail.title || '');
+    const finalTitle = normalizeSpace(titleEvidence?.finalTitle || row.title || '');
+    const listingTitle = normalizeSpace(titleEvidence?.listingTitle || '');
+    const locality = normalizeSpace(detail.detail.addressLocality || detail.detail.location || '');
+    const expectedListingTitle = locality && listingTitle.endsWith(`, ${locality}`)
+      ? listingTitle.slice(0, -(`, ${locality}`).length).trim()
+      : listingTitle;
+    if (!titleMatch || detailTitle !== title || finalTitle !== title || !listingTitle
+      || !locality || identityText(titleMatch[1]) !== identityText(locality)
+      || identityText(titleMatch[2]) !== identityText(expectedListingTitle)) {
+      failIncompleteSnapshot('listing title, detail H1, or employer identity does not reconcile', discoveredCount);
+    }
+  }
+
+  if (details.size !== urls.size || titles.size !== urls.size
+    || [...details.keys()].some((url) => !urls.has(url))
+    || [...titles.keys()].some((url) => !urls.has(url))) {
+    failIncompleteSnapshot('source URL, detail, and title-evidence sets do not match', discoveredCount);
+  }
+
+  return urls;
+}
+
+async function fetchJobListings(runtime = {}) {
   const spec = loadSpec(BUERSTEN_TECHNIK_KEY);
-  return runSpecInProduction(spec, {
-    listingExtractor: (html, url) => {
-      const candidates = extractBuerstenTechnikProfile(html, url);
-      return candidates.length ? candidates : null;
-    },
-  });
+  return runSpecInProduction(spec, { ...runtime, retainDetailPages: true });
 }
 
 /**
@@ -151,36 +251,49 @@ async function fetchJobListings() {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
  */
-export async function fetchAllBuerstenTechnikJobs() {
+export async function fetchAllBuerstenTechnikJobs(runtime = {}) {
   console.log(`🔍 Fetching buersten-technik jobs`);
-  console.log(`   Source: ${CAREER_URL}\n`);
+  console.log(`   Source: ${COMPANY_PROFILE_URL}\n`);
 
-  const listings = await fetchJobListings();
+  const listings = await fetchJobListings(runtime);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
-    return copySpecFetchMetadata([], listings || []);
+    failIncompleteSnapshot('company listing did not produce verified vacancy rows',
+      Number.isInteger(listings?.discoveredCount) ? listings.discoveredCount : 0, 0);
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
+  const expectedUrls = reconcileListingDetails(listings);
 
   const jobs = [];
+  let rejected = 0;
   for (const listing of listings) {
-    // TODO: Extract fields from each listing.
-    // Adapt these field names to match the actual API response.
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) {
+      rejected++;
+      failIncompleteSnapshot('verified detail has no publishable title', listings.length, rejected);
+    }
 
     const geography = resolveSourceBackedSwissGeography(listing.location);
     // Required structured-data geography must come from the vacancy source.
     // Missing, foreign or non-specific values are not replaced with an HQ.
-    if (!geography) continue;
+    if (!geography) {
+      rejected++;
+      failIncompleteSnapshot('verified detail has no source-backed Swiss location', listings.length, rejected);
+    }
     const { location, canton } = geography;
     const descriptionHtml = listing.description || '';
     const descriptionText = stripHtml(descriptionHtml);
-    if (!descriptionText) continue;
+    if (!isSufficientVacancyDescription(descriptionText)) {
+      rejected++;
+      failIncompleteSnapshot('verified detail has no sufficient source description', listings.length, rejected);
+    }
     // The detail URL is the vacancy identity: falling back to the listing page
     // would give every posting the same `url`, `applyUrl` and `id` hash.
-    if (!listing.url) continue;
+    if (!canonicalBuerstenTechnikDetailUrl(listing.url)) {
+      rejected++;
+      failIncompleteSnapshot('verified detail has no canonical company-owned URL', listings.length, rejected);
+    }
     const publicUrl = listing.url;
     const employmentType = detectEmploymentType(listing.timeType || title);
 
@@ -235,6 +348,15 @@ export async function fetchAllBuerstenTechnikJobs() {
     jobs.push(job);
   }
 
+  const hardenedJobs = hardenJobsWithStructuredSalary(jobs).jobs;
+  const outputUrls = hardenedJobs.map((job) => canonicalBuerstenTechnikDetailUrl(job.url));
+  const outputUrlSet = new Set(outputUrls.filter(Boolean));
+  if (hardenedJobs.length !== expectedUrls.size || outputUrlSet.size !== expectedUrls.size
+    || outputUrls.some((url) => !url || !expectedUrls.has(url))) {
+    failIncompleteSnapshot('company listing, verified details, and crawler output do not reconcile',
+      listings.length, Math.max(1, listings.length - outputUrlSet.size));
+  }
+
   console.log(`\n📋 Total buersten-technik jobs discovered: ${jobs.length}`);
-  return copySpecFetchMetadata(hardenJobsWithStructuredSalary(jobs).jobs, listings || []);
+  return copySpecFetchMetadata(hardenedJobs, listings);
 }
