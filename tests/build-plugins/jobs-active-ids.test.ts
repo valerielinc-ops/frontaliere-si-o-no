@@ -28,9 +28,17 @@ describe('published active job ID index', () => {
       canton: 'TI', location: 'Lugano', url: 'https://jobs.example.test/active-job-1',
       datePosted: daysAgo(24).slice(0, 10), firstSeenAt: daysAgo(23),
     };
+    const grace = {
+      ...active, id: 'grace-job-1', slug: 'grace-job-1', crawlerMissStreak: 2,
+      url: 'https://jobs.example.test/grace-job-1',
+    };
+    const retiredUrl = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
     fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([
       active,
       { ...active, slug: 'duplicate-active-route' },
+      grace,
+      { ...active, id: 'expired-job-1', slug: 'expired-job-1', expiredAt: daysAgo(1) },
+      { ...active, id: 'retired-job-1', slug: 'retired-job-1', url: retiredUrl, sourceUrl: retiredUrl },
       { slug: 'slug-only-job', title: 'Analyst', company: 'Acme SA', canton: 'ZH', location: 'Zürich' },
       { id: 'foreign-job', title: 'Engineer abroad', company: 'Acme SA', location: 'London' },
       { id: 'missing-title', title: '  ', company: 'Acme SA', canton: 'TI', location: 'Lugano' },
@@ -44,9 +52,11 @@ describe('published active job ID index', () => {
 
     expect(index.schemaVersion).toBe(1);
     expect(Number.isFinite(Date.parse(index.generatedAt))).toBe(true);
-    expect(index.total).toBe(2);
-    expect(index.ids).toEqual(['active-job-1', 'slug-only-job']);
+    expect(index.total).toBe(3);
+    expect(index.ids).toEqual(['active-job-1', 'grace-job-1', 'slug-only-job']);
     expect(new Set(index.ids).size).toBe(index.ids.length);
+    expect(fs.existsSync(path.join(root, 'dist/data/job-detail/expired-job-1.json'))).toBe(false);
+    expect(fs.existsSync(path.join(root, 'dist/data/job-detail/retired-job-1.json'))).toBe(false);
     const [slugMapEntry] = JSON.parse(fs.readFileSync(path.join(root, 'dist/data/jobs-slug-map.json'), 'utf8'));
     expect(slugMapEntry.datePosted).toBeUndefined();
     expect(slugMapEntry.firstSeenAt).toBeUndefined();

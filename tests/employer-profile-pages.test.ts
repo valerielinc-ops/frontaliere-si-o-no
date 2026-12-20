@@ -216,6 +216,7 @@ beforeAll(async () => {
       {
         ...job(100),
         id: 'retired-acme-row',
+        url: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
         sourceUrl: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
       },
       { ...job(101), id: 'foreign-acme-row', location: 'London' },

@@ -3329,10 +3329,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const allIndexablePageLocales = indexableLocalePageSet(localeList, () => true);
  const localizedSlug = localizedActiveJobSlug;
 
- // Fixture-data guard — drop test/dev seed records (e.g. "Fixture Corp SA")
- // before they enter the validJobs pipeline. Without this, a local jobs.json
- // fixture would persist its slug into all-known-job-slugs.json and feed the
- // expired-job soft-landing pipeline forever.
+ // Shared active-detail input gate — retired sources, expired rows, fixture
+ // seeds, and records outside the visible listing inventory must not enter the
+ // validJobs pipeline or leak routes into the active-detail ownership graph.
  let fixtureCount = 0;
  let validJobs: any[] = [];
  for (const rawJob of iterateJsonArrayFile(jobsPath)) {

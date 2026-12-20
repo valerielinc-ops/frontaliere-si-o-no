@@ -36,7 +36,11 @@ describe('employer profile inventory', () => {
     expect(activeJobDetailInventoryExclusionReason({ ...base, expiredAt: '2026-12-18T00:00:00Z' })).toBe('expired');
     expect(activeJobDetailInventoryExclusionReason({ ...base, id: 'fixture-record' })).toBe('fixture');
     expect(activeJobDetailInventoryExclusionReason({ ...base, title: ' ' })).toBe('not-listing');
-    expect(activeJobDetailInventoryExclusionReason({ ...base, location: 'London' })).toBe('not-listing');
+    expect(activeJobDetailInventoryExclusionReason({
+      ...base,
+      location: 'London',
+      addressLocality: 'London',
+    })).toBe('not-listing');
     expect(activeJobDetailInventoryExclusionReason({
       ...base,
       sourceUrl: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
