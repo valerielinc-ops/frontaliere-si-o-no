@@ -347,12 +347,13 @@ describe('the decision is actually WIRED into the close path', () => {
 
   it('comments are fetched lazily for site evidence, branch evidence, or the recovered decision', () => {
     // Fetching for all 300 open issues on every pass would be the same reconciler with a
-    // 300x API bill. The three legitimate branches are site evidence (which needs the last
-    // recurrence cutoff), branch/PR fallback (which needs the failure scope), and the
-    // recovered decision (which needs the structural/chronic gates). The site-evidence read
-    // prevents an older healthy ledger row from closing an issue after a newer 🔁 recurrence;
-    // tests/close-recovered-site-evidence.test.ts pins that cutoff. The normal workflow paths
-    // remain covered by a fake `gh` in tests/close-recovered-decision.test.ts.
+    // 300x API bill. The three legitimate reads cover crawler-site recovery (which needs the
+    // last recurrence cutoff), the branch/PR fallback (which needs the failure scope), and
+    // the recovered decision (which needs the structural/chronic gates). The site-evidence
+    // read prevents an older healthy ledger row from closing an issue after a newer 🔁
+    // recurrence; tests/close-recovered-site-evidence.test.ts pins that cutoff. None runs on
+    // a normal red or pre-issue-green path; the normal workflow paths remain covered by a
+    // fake `gh` in tests/close-recovered-decision.test.ts.
     const classify = mainBody.indexOf('classifyDecidingRun(');
     const fetch = mainBody.indexOf('fetchIssueComments(');
     expect(classify).toBeGreaterThan(-1);

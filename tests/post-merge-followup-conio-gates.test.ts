@@ -24,7 +24,7 @@ describe('post-merge follow-up mint gates', () => {
     expect(mintGates).toHaveLength(2);
     expect(mintGates.map((step) => step.if)).toEqual([
       'always()',
-      "always() && steps.corpus_pause.outputs.paused != 'true'",
+      "always() && steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false'",
     ]);
     expect(mintGates.every((step) => !String(step.if).includes('quota_blocked'))).toBe(true);
 

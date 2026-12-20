@@ -1,3 +1,4 @@
+import { buildJobDemand } from '../scripts/lib/indexing-jobs-demand.mjs';
 // @vitest-environment node
 /**
  * Google Indexing API job planner: what gets notified, in which order, and
@@ -27,7 +28,6 @@ import {
   decodeHtmlText,
   spentOn,
   backlogRank,
-  newRank,
   countDedupSkipped,
   GONE_FORGET_DAYS,
   PRIORITY_RESUBMIT_DAYS,
@@ -299,7 +299,7 @@ describe('planSubmissions', () => {
     expect(planSubmissions(l, { today: '2026-10-26', max: 20 }).some((p) => p.type === 'URL_DELETED')).toBe(false);
   });
 
-  it('new = never notified and posted in the last 24h; the Italian URL of every new job goes first', () => {
+  it('new = never notified and posted in the last 24h; preferred new jobs are ordered by lastmod', () => {
     const l = createLedger(day0);
     observeSitemap(l, [
       { loc: job('/cerca-lavoro-ticino/old/'), lastmod: '2026-10-20' },
@@ -315,13 +315,12 @@ describe('planSubmissions', () => {
     ], day1);
     const plan = planSubmissions(l, { today: day1, max: 10 });
     expect(plan.filter((p) => p.tier === 'new').map((p) => p.url)).toEqual([
+      job('/en/find-jobs-ticino/fresh-ti/'),
       job('/cerca-lavoro-ticino/fresh-ti/'),
       job('/cerca-lavoro-zurigo/fresh-zh/'),
       job('/cerca-lavoro-berna/late/'),
-      job('/en/find-jobs-ticino/fresh-ti/'),
     ]);
     expect(plan.find((p) => p.url === job('/cerca-lavoro-ticino/old/'))?.tier).toBe('backlog');
-    expect(newRank(job('/cerca-lavoro-zurigo/x/'))).toBeLessThan(newRank(job('/en/find-jobs-ticino/x/')));
   });
 
   it('re-notifies a monitored URL after the priority cooldown, but not before', () => {
@@ -425,6 +424,40 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
     expect(urlLocale(`${S}/cerca-lavoro-ticino/a/`)).toBe('it');
   });
 
+  it('ranks new jobs by canton, listed Italian alternate, and impressed title phrases before date', () => {
+    const gr = job('/de/jobs-in-graubunden/fachkraft/');
+    const de = job('/de/jobs-in-zurich/ingenieur/');
+    const it = job('/cerca-lavoro-zurigo/ingegnere/');
+    const demanded = job('/en/find-jobs-zurich/senior-data-analyst/');
+    const rest = job('/de/jobs-in-zurich/hauswart/');
+    const datasetIt = job('/cerca-lavoro-zurigo/custode/');
+    const entries = [
+      { loc: rest, lastmod: today, group: datasetIt, sourceLang: 'de' },
+      { loc: datasetIt, lastmod: today, group: datasetIt, sourceLang: 'de' },
+      { loc: demanded, lastmod: '2026-12-03' },
+      { loc: gr, lastmod: '2026-12-02' },
+      { loc: de, lastmod: '2026-12-03', group: it, sourceLang: 'de' },
+      { loc: it, lastmod: '2026-12-03', group: it, sourceLang: 'de' },
+    ];
+    const datasetOnly = new Set([datasetIt]);
+    const l = createLedger(day0);
+    observeSitemap(l, entries, today, { datasetOnly });
+    const groups = buildJobGroups(entries, datasetOnly);
+    const newValueCounts = [0, 0, 0];
+    const hasDemand = buildJobDemand({ gsc: { queries: {
+      'vacancy dáta analyst': { imp: 5 },
+      'jobs zurich hauswart': { imp: 0 },
+    } } });
+    const newItems = planSubmissions(l, { today, max: 10, groups, hasDemand, newValueCounts })
+      .filter((item) => item.tier === 'new');
+    expect(newItems.map(({ url, valueGroup }) => [url, valueGroup])).toEqual([
+      [de, 1], [gr, 1], [demanded, 2], [rest, 3],
+    ]);
+    expect(newValueCounts).toEqual([2, 1, 1]);
+    expect(planSubmissions(l, { today, max: 10, groups }).filter((item) => item.tier === 'new').map((item) => item.url))
+      .toEqual([de, gr, rest, demanded]);
+  });
+
   it('a new job costs one request: the Italian URL, never its three alternates', () => {
     const { l, groups } = seed([...fourLocales('one', '2026-12-04'), ...fourLocales('two', '2026-12-03', 'cerca-lavoro-zurigo')]);
     const plan = planSubmissions(l, { today, max: 50, groups });
@@ -522,15 +555,15 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
     expect(plan.filter((p) => p.tier === 'priority').map((p) => p.url)).toEqual([job('/en/find-jobs-ticino/old-en/')]);
   });
 
-  it('URLs without group metadata keep the Italian-first order, even when the groups map is empty', () => {
+  it('a listed Italian URL is preferred even without group metadata', () => {
     const l = createLedger(day0);
     const entries = [
-      { loc: job('/en/find-jobs-ticino/x/'), lastmod: '2026-12-04' },
-      { loc: job('/cerca-lavoro-ticino/x/'), lastmod: '2026-12-04' },
+      { loc: job('/en/find-jobs-zurich/x/'), lastmod: '2026-12-04' },
+      { loc: job('/cerca-lavoro-zurigo/x/'), lastmod: '2026-12-04' },
     ];
     observeSitemap(l, entries, today);
     const plan = planSubmissions(l, { today, max: 1, groups: new Map() });
-    expect(plan[0]).toMatchObject({ tier: 'new', url: job('/cerca-lavoro-ticino/x/') });
+    expect(plan[0]).toMatchObject({ tier: 'new', url: job('/cerca-lavoro-zurigo/x/') });
   });
 
   it('an expired job still served as 200 is never notified as deleted', () => {

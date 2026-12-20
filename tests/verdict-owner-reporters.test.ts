@@ -135,9 +135,12 @@ function simulate(steps: StepDoc[], scenario: Scenario) {
  */
 const SCENARIOS: Record<string, { soloVerdict: Scenario; failures: Array<[string, Scenario]> }> = {
   [L0]: {
-    soloVerdict: { fail: ['Audit corpus manifest'] },
+    soloVerdict: { fail: ['Audit corpus manifest'], outputs: { corpus_pause: { paused: 'false' } } },
     failures: [
-      ['la registrazione dell’evidenza L0 fallisce', { fail: ['Record canonical L0 evidence'] }],
+      ['la registrazione dell’evidenza L0 fallisce', {
+        fail: ['Record canonical L0 evidence'],
+        outputs: { corpus_pause: { paused: 'false' } },
+      }],
     ],
   },
   '.github/workflows/crawler-health-monitor.yml': {

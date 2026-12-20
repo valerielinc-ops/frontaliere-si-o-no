@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { DECISION_SINK_CORRELATION_VERSION, DECISION_SINK_TELEMETRY_VERSION } from '../../../../functions/src/lib/decisionModel.js';
 import { APPLICATION_EXISTS_REASON, applicationExistsRoute, vacancyBoundToOrder } from '../../../../functions/src/lib/applicationExistsReconciliation.js';
 import { isRateLimitStatus, parseRetryAfterMs } from '../../../../functions/src/lib/retryAfter.js';
 import { hasAddressContextOwnership } from '../../../../functions/src/lib/addressContextContract.js';
@@ -15703,18 +15704,33 @@ export async function readPortalQuestions(ctx) {
   return (await readPortalRequirements(ctx)).questions;
 }
 
-export function portalShadowPageKey(ref, round, url, snapshot) {
+function shadowPageAddress(url) {
   const query = new URLSearchParams(url.search);
-  for (const name of new Set(query.keys())) {
-    if (/^(?:utm_.*|gclid|dclid|fbclid|msclkid|(?:access[_-]?|auth[_-]?|session[_-]?)?token|session(?:[_-]?id)?|sid|jsessionid|phpsessid|aspsessionid.*)$/i.test(name)) {
-      query.delete(name);
+  for (const [name, value] of [...query]) {
+    if (/^_|^utm_|^(?:gclid|dclid|fbclid|msclkid)$|token|session|sid|auth|key|nonce|sig|ts|timestamp/i.test(name)
+      || /^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(value)
+      || (/^[a-z\d]{16,}$/i.test(value) && new Set(value).size >= 8)) {
+      // Remove only this value if a stable parameter occurs more than once.
+      query.delete(name, value);
     }
   }
   query.sort();
+  return [url.origin, url.pathname, query.toString()];
+}
+
+export function portalShadowPageKey(ref, round, url, snapshot) {
   const fingerprint = (value) => createHash('sha256').update(value).digest('hex');
-  const shape = [url.origin, url.pathname, snapshot.pageMarker,
-    snapshot.fields?.map(({ kind, name, label }) => [kind, name, label]),
-    fingerprint(query.toString()), fingerprint(snapshot.text.replace(/\s+/g, ' ').trim()).slice(0, 24)];
+  let marker = snapshot.shadowPageMarkers ?? snapshot.pageMarker;
+  if (Array.isArray(marker)) {
+    marker = marker.map(({ frame, url: frameUrl, marker: frameMarker }) => {
+      const address = URL.parse(frameUrl);
+      return [frame, address ? shadowPageAddress(address) : '', frameMarker];
+    });
+  }
+  const text = (snapshot.shadowText ?? '').replace(/\s+/g, ' ').trim();
+  const shape = [shadowPageAddress(url), marker, snapshot.shadowLabels,
+    snapshot.fields?.map(({ kind, name, label }) => [kind, name, snapshot.shadowLabels === undefined ? label : undefined]),
+    text.length >= 4 ? fingerprint(text).slice(0, 24) : ''];
   return fingerprint(JSON.stringify([ref, round, shape]));
 }
 
@@ -15825,7 +15841,17 @@ export async function submitViaPortal(ctx) {
     : PORTAL_RUN_MAX_RUNTIME_MS;
   const portalRunStartedAt = Date.now();
   const portalRunDeadline = portalRunStartedAt + maxRuntimeMs;
-  const evidence = { steps: [], applyUrl: ctx.applyUrl };
+  const evidence = {
+    steps: [],
+    applyUrl: ctx.applyUrl,
+    decisionSinkCorrelationVersion: DECISION_SINK_CORRELATION_VERSION,
+    readinessTelemetry: {
+      version: DECISION_SINK_TELEMETRY_VERSION,
+      shadowSinkSuccess: 0,
+      shadowSinkFailure: 0,
+      sinkResults: [],
+    },
+  };
   const registrationRestarts = new Set();
   let candidateRequestRound = Number.isInteger(Number(ctx.candidateRequestRound))
     ? Math.min(1000, Math.max(0, Number(ctx.candidateRequestRound))) : 0;
@@ -15914,6 +15940,17 @@ export async function submitViaPortal(ctx) {
   // The decision model's reading of a page the rules could not name (use `portal_page`, page-decision.mjs):
   // once per page (address and content). Off and shadow answer null, so nothing below changes.
   const readPage = pageReader();
+  const decisionDeps = {
+    ...ctx.decisionDeps,
+    onShadowSinkResult: (saved, sinkId, duplicateOf) => {
+      evidence.readinessTelemetry[saved ? 'shadowSinkSuccess' : 'shadowSinkFailure'] += 1;
+      evidence.readinessTelemetry.sinkResults.push({ sinkId, saved, ...(saved && duplicateOf ? { duplicateOf } : {}) });
+      try {
+        if (duplicateOf === undefined) ctx.decisionDeps?.onShadowSinkResult?.(saved, sinkId);
+        else ctx.decisionDeps?.onShadowSinkResult?.(saved, sinkId, duplicateOf);
+      } catch { /* optional test observer */ }
+    },
+  };
   const modelPageRoute = async () => {
     if (!page) return null;
     const url = page.url();
@@ -15930,15 +15967,14 @@ export async function submitViaPortal(ctx) {
         }
         return {};
       },
-    }, ctx.decisionDeps || {});
+    }, decisionDeps);
   };
   const shadowPages = new Map();
   const observeShadowPage = async (snapshot, stage) => {
     if (!ctx.decisionRef || !ctx.decisionRound || shadowPages.size >= PORTAL_PAGE_MAX_READS || !snapshot.text) return;
     const url = URL.parse(page.url());
     if (!url) return;
-    const mainText = await pageText(page, true);
-    const pageKey = portalShadowPageKey(ctx.decisionRef, ctx.decisionRound, url, { ...snapshot, text: mainText || snapshot.text });
+    const pageKey = portalShadowPageKey(ctx.decisionRef, ctx.decisionRound, url, snapshot);
     const state = REFUSED_RE.test(snapshot.text) ? 'error' : stage.kind === 'form' ? 'form' : 'unknown';
     const existing = shadowPages.get(pageKey);
     if (existing) {
@@ -19523,7 +19559,7 @@ export async function submitViaPortal(ctx) {
     await browser?.close().catch(() => {});
     for (const observation of shadowPages.values()) {
       observation.routeOutcome ||= shadowHandoff ? 'handoff' : evidence.finalButton ? 'final_button' : 'stopped';
-      await readPage(observation.url, observation, ctx.decisionDeps || {}).catch(() => {});
+      await readPage(observation.url, observation, decisionDeps).catch(() => {});
     }
   }
 }

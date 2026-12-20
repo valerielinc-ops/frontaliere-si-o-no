@@ -131,7 +131,42 @@ describe('avaloq-job-parser', () => {
     }));
 
     await expect(fetchAvaloqJobsFromApi(100, () => false))
-      .rejects.toThrow(/unrecognised Avaloq location/);
+      .rejects.toThrow(/location exclusion limit.*excluded=1\/1/);
+  });
+
+  it.each([5, 4])('applies the location exclusion limit to %i postings', async (count) => {
+    const postings = Array.from({ length: count }, (_, index) => ({
+      id: String(744000000000100 + index),
+      name: `Synthetic role ${index}`,
+      location: { city: index === 0 ? 'Unmapped City' : 'Bioggio', country: 'CH' },
+    }));
+    vi.stubGlobal('fetch', vi.fn(async (input) => {
+      const id = new URL(String(input)).pathname.split('/').pop();
+      return Response.json(postings.find((posting) => posting.id === id)
+        ?? { content: postings, totalFound: count });
+    }));
+
+    const result = fetchAvaloqJobsFromApi(100);
+    if (count === 4) {
+      await expect(result).rejects.toThrow(/location exclusion limit.*excluded=1\/4/);
+    } else {
+      const rows = await result;
+      expect(rows).toHaveLength(4);
+      expect(Reflect.get(rows, 'locationExclusions')).toEqual({
+        count: 1, reasons: { 'location-unverifiable': 1 },
+      });
+      expect(assertCompleteAvaloqSnapshot(rows)).toBe(true);
+    }
+  });
+
+  it('fails when listing and detail report different cantons', async () => {
+    const posting = { id: '744000000000200', name: 'Synthetic role', location: { city: 'Bioggio', country: 'CH' } };
+    vi.stubGlobal('fetch', vi.fn(async (input) => Response.json(
+      new URL(String(input)).pathname.endsWith(posting.id)
+        ? { ...posting, location: { city: 'Zürich', country: 'CH' } }
+        : { content: [posting], totalFound: 1 },
+    )));
+    await expect(fetchAvaloqJobsFromApi(100)).rejects.toThrow(/location evidence conflicts/);
   });
 
   it('links the SmartRecruiters posting page and publishes the company section (#5253)', async () => {
