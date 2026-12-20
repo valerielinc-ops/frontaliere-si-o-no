@@ -312,6 +312,7 @@ it('defers a deadline abort without consuming the final profile attempt', async 
 
   await expect(runCandidateApplicationProposal({
     db, userId, scheduledAt: nowMs, select, fetchIndex: async () => [], signal: deadline.signal,
+    now: () => nowMs,
   })).resolves.toMatchObject({ status: 'deferred' });
   expect(records.get(userId)).toMatchObject({ proposalRefresh: {
     attempts: 2, status: 'deferred', retryAfter: nowMs + CANDIDATE_PROPOSAL_REFRESH_DEFERRED_RETRY_MS,
