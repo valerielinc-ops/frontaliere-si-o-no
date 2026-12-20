@@ -158,6 +158,32 @@ function locationCandidate(value = '') {
 }
 
 /**
+ * Read the workplace from the current Umantis `Stelle` Open Graph summary.
+ * The vacancy id must match before interpreting the structured fields. The
+ * observed layout has category and location fields before an empty field and
+ * start-date text (`... - category - Klagenfurt -  - Ab sofort`); taking the
+ * final non-empty field preserves hyphens within the category.
+ * @param {string} metaDescription
+ * @param {{vacancyId?: string|number}} identity
+ * @returns {string}
+ */
+function umantisMetaDescriptionLocation(metaDescription = '', identity = {}) {
+  const vacancyId = String(identity.vacancyId ?? '').trim();
+  if (!/^\d+$/u.test(vacancyId)) return '';
+
+  const meta = cleanLocation(metaDescription);
+  const prefix = `Stelle: ${vacancyId} - `;
+  if (meta.slice(0, prefix.length).toLowerCase() !== prefix.toLowerCase()) return '';
+
+  const fieldsBeforeEmptyField = /^(.*?)\s+-\s+-\s+.+$/u.exec(meta.slice(prefix.length))?.[1]?.trim() || '';
+  const locationSeparator = fieldsBeforeEmptyField.lastIndexOf(' - ');
+  if (locationSeparator < 0) return '';
+  const category = fieldsBeforeEmptyField.slice(0, locationSeparator).trim();
+  const location = fieldsBeforeEmptyField.slice(locationSeparator + 3).trim();
+  return category && location ? location : '';
+}
+
+/**
  * A small number of Umantis listings put alternative workplaces in the title
  * itself (for example, "in Zürich oder Lausanne") instead of a location
  * column. Keep that source wording as separate candidates; the ordinary
@@ -322,9 +348,11 @@ export function extractUmantisListingEvidence(html = '', baseUrl = '', { cantonO
  * Umantis layouts. Navigation, consent chrome and footer content are outside
  * the selected containers and therefore never enter the result.
  * @param {string} html
+ * @param {{vacancyId?: string|number}} [identity] Listing identity used
+ *   to recognise Umantis' structured `Stelle` Open Graph summary.
  * @returns {{description: string, locationCandidates: Array<NonNullable<ReturnType<typeof locationCandidate>>>}}
  */
-export function extractUmantisDetailFields(html = '') {
+export function extractUmantisDetailFields(html = '', identity = {}) {
   const source = String(html || '');
   if (!source) return { description: '', locationCandidates: [] };
   const index = indexContainers(source);
@@ -357,7 +385,8 @@ export function extractUmantisDetailFields(html = '') {
   if (!rawLocation) {
     const meta = cleanLocation(readMetaContent(source, 'og:description'));
     const searchable = [meta, description].filter(Boolean).join('\n');
-    rawLocation = /(?:Standort|Arbeitsort|Arbeitsplatz|Lieu de travail|Location)\s*:\s*([^\n|]{2,80}?)(?=\n|\s+(?:Kategorie|Category|Beginn|Anstellungsart|Pensum|Befristung)\s*:|$)/i.exec(searchable)?.[1] || '';
+    rawLocation = /(?:Standort|Arbeitsort|Arbeitsplatz|Lieu de travail|Location)\s*:\s*([^\n|]{2,80}?)(?=\n|\s+(?:Kategorie|Category|Beginn|Anstellungsart|Pensum|Befristung)\s*:|$)/i.exec(searchable)?.[1]
+      || umantisMetaDescriptionLocation(meta, identity);
   }
   const candidate = locationCandidate(rawLocation);
   return { description, locationCandidates: candidate ? [candidate] : [] };

@@ -188,7 +188,9 @@ export async function fetchJobListings(runtime = {}) {
     const settled = await Promise.allSettled(listings.map(async (listing) => {
       const page = await fetchRequiredPage(listing.url, urlPolicy, runtime);
       const generic = extractDetailFields(page.body, page.url || listing.url);
-      const umantis = extractUmantisDetailFields(page.body);
+      const umantis = extractUmantisDetailFields(page.body, {
+        vacancyId: listing.vacancyId,
+      });
       const description = [umantis.description, generic.description]
         .map((value) => String(value || '').trim())
         .sort((a, b) => wordCount(b) - wordCount(a))[0] || '';
