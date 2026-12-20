@@ -1344,7 +1344,7 @@ export async function withWorkdayWidgetNavigationBlock(page, callback) {
     }
     if (!request.isNavigationRequest()) {
       if (typeof route.fallback === 'function') await route.fallback();
-      else await route.continue();
+      else await route.abort('blockedbyclient');
       return;
     }
     const authorization = navigationAuthorization;
@@ -1371,15 +1371,16 @@ export async function withWorkdayWidgetNavigationBlock(page, callback) {
       && redirectedFrom === authorization.lastRequest;
     let verified = false;
     if (isInitialHandoffRequest) {
-      verified = await Promise.resolve(authorization.verify()).catch(() => false) === true;
+      verified = await Promise.resolve().then(() => authorization.verify()).catch(() => false) === true;
     }
     // Verification crosses into the page. A concurrent request may have
     // consumed the authorization while this handler was waiting.
     const canConsume = isInitialHandoffRequest && verified && !authorization.consumed;
-    if (authorization === navigationAuthorization && (canConsume || isAuthorizedRedirect)) {
+    if (authorization === navigationAuthorization && (canConsume || isAuthorizedRedirect)
+      && typeof route.fallback === 'function') {
       authorization.consumed = true;
       authorization.lastRequest = request;
-      await route.continue();
+      await route.fallback();
       return;
     }
     blockedNavigations += 1;

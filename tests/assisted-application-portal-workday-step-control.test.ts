@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { JSDOM } from 'jsdom';
+import type { Frame, Page } from 'playwright';
 import { NEXT_RE, SUBMIT_RE } from '../scripts/assisted-application/lib/portal/fill.mjs';
 import {
   armFinalFormClickGuardInPage,
@@ -22,13 +23,14 @@ import { workdayJobRoute } from '../scripts/assisted-application/lib/portal/work
 
 const url = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/job/Zurich/Role_R-42/apply/applyManually';
 let dom: JSDOM | null = null;
+type BrowserWindow = Window & typeof globalThis;
 
 function setup({ pageUrl = url, frameUrl = pageUrl }: { pageUrl?: string; frameUrl?: string } = {}) {
   dom = new JSDOM('<iframe></iframe>', { url: pageUrl });
   const parentWindow = dom.window;
   const iframe = parentWindow.document.querySelector('iframe')!;
   iframe.src = frameUrl;
-  const window = iframe.contentWindow!;
+  const window = iframe.contentWindow as BrowserWindow;
   window.document.open();
   window.document.write('<form data-aa-id="form-1"><button type="button" data-aa-id="button-1">Continue</button></form>');
   window.document.close();
@@ -71,7 +73,7 @@ function setup({ pageUrl = url, frameUrl = pageUrl }: { pageUrl?: string; frameU
   return { window, parentWindow, form, button, controlIdentity, args, acknowledgements, acknowledgement };
 }
 
-function dispatch(window: Window, target: Element, type: string) {
+function dispatch(window: BrowserWindow, target: Element, type: string) {
   const event = window.document.createEvent('Event');
   event.initEvent(type, true, true);
   target.dispatchEvent(event);
@@ -120,7 +122,7 @@ function navigationPageFixture() {
     isClosed: () => false,
   };
   return {
-    page,
+    page: page as unknown as Page,
     emitPage: (event: string, ...args: any[]) => emit(pageListeners, event, ...args),
     emitClose: () => emit(pageListeners, 'close'),
     get routeHandler() { return routeHandler; },
@@ -138,13 +140,18 @@ function navigationRequest(frame: object, requestUrl: string, method: string, re
   };
 }
 
+// Only evaluation and identity are exercised by these in-process fixtures.
+function evaluationFrame(window: BrowserWindow): Frame {
+  return { evaluate: async (fn: (token: string, window: BrowserWindow) => unknown, token: string) => fn(token, window) } as unknown as Frame;
+}
+
 async function completeWidgetLease(
-  window: Window,
+  window: BrowserWindow,
   button: HTMLButtonElement,
-  args: Record<string, unknown>,
+  args: NonNullable<Parameters<typeof armWorkdayWidgetDispatchGuardInPage>[1]>,
   navigation: ReturnType<typeof navigationPageFixture>,
 ) {
-  const frame = { evaluate: async (fn: any, token: string) => fn(token, window) };
+  const frame = evaluationFrame(window);
   let lease: any = null;
   let status: any = null;
   button.addEventListener('click', () => button.setAttribute('aria-expanded', 'true'));
@@ -161,7 +168,7 @@ async function completeWidgetLease(
 }
 
 function finalHandoffBinding(
-  window: Window,
+  window: BrowserWindow,
   form: HTMLFormElement,
   final: HTMLButtonElement,
   args: Record<string, unknown>,
@@ -470,7 +477,7 @@ describe('Workday same-form widget dispatch guard', () => {
       setTimeout(() => form.requestSubmit(), 10);
       setTimeout(() => navigation.emitPage('requestfinished', request), 30);
     });
-    const frame = { evaluate: async (fn: any, token: string) => fn(token, window) };
+    const frame = evaluationFrame(window);
 
     const status = await withWorkdayWidgetNavigationBlock(navigation.page, async requestGuard => {
       expect(armWorkdayWidgetDispatchGuardInPage(button, args)).toMatchObject({ ok: true });
@@ -498,7 +505,7 @@ describe('Workday same-form widget dispatch guard', () => {
   it('retains a page-session lease after a same-form widget state signal', async () => {
     const { window, form, button, args, controlIdentity } = setupWidget();
     const navigation = navigationPageFixture();
-    const frame = { evaluate: async (fn: any, token: string) => fn(token, window) };
+    const frame = evaluationFrame(window);
     button.addEventListener('click', () => {
       button.setAttribute('aria-expanded', 'true');
     });
@@ -524,7 +531,7 @@ describe('Workday same-form widget dispatch guard', () => {
   it('blocks a widget timer that submits after the old 500ms network-idle window', async () => {
     const { window, form, button, args } = setupWidget();
     const navigation = navigationPageFixture();
-    const frame = { evaluate: async (fn: any, token: string) => fn(token, window) };
+    const frame = evaluationFrame(window);
     let submitEvents = 0;
     form.addEventListener('submit', () => { submitEvents += 1; });
     button.addEventListener('click', () => {
@@ -637,17 +644,17 @@ describe('Workday same-form widget dispatch guard', () => {
     const firstRequest = navigationRequest(frame, form.action, 'POST');
     await routeHandler({
       request: () => navigationRequest(frame, `${form.action}/other`, 'POST'),
-      continue: async () => { continued += 1; },
+      fallback: async () => { continued += 1; },
       abort: async () => { aborted += 1; },
     });
     const otherFrame = { evaluate: frame.evaluate };
     await routeHandler({
       request: () => navigationRequest(otherFrame, form.action, 'POST'),
-      continue: async () => { continued += 1; },
+      fallback: async () => { continued += 1; },
       abort: async () => { aborted += 1; },
     });
-    await routeHandler({ request: () => firstRequest, continue: async () => { continued += 1; }, abort: async () => { aborted += 1; } });
-    await routeHandler({ request: () => navigationRequest(frame, form.action, 'POST'), continue: async () => { continued += 1; }, abort: async () => { aborted += 1; } });
+    await routeHandler({ request: () => firstRequest, fallback: async () => { continued += 1; }, abort: async () => { aborted += 1; } });
+    await routeHandler({ request: () => navigationRequest(frame, form.action, 'POST'), fallback: async () => { continued += 1; }, abort: async () => { aborted += 1; } });
     expect({ continued, aborted }).toEqual({ continued: 1, aborted: 3 });
     expect(lease.navigationAuthorizationConsumed(stepArgs.token)).toBe(true);
     expect(lease.clearNavigationAuthorization(stepArgs.token)).toBe(true);
@@ -709,7 +716,7 @@ describe('Workday same-form widget dispatch guard', () => {
     const routeHandler = navigation.routeHandler!;
     await routeHandler({
       request: () => navigationRequest(frame, form.action, 'POST'),
-      continue: async () => { continued += 1; },
+      fallback: async () => { continued += 1; },
       abort: async () => { aborted += 1; },
     });
     expect({ continued, aborted }).toEqual({ continued: 0, aborted: 1 });
@@ -729,12 +736,12 @@ describe('Workday same-form widget dispatch guard', () => {
     });
     await routeHandler({
       request: () => navigationRequest(frame, form.action, 'POST'),
-      continue: async () => { continued += 1; },
+      fallback: async () => { continued += 1; },
       abort: async () => { aborted += 1; },
     });
     await routeHandler({
       request: () => navigationRequest(frame, form.action, 'POST'),
-      continue: async () => { continued += 1; },
+      fallback: async () => { continued += 1; },
       abort: async () => { aborted += 1; },
     });
     expect({ continued, aborted }).toEqual({ continued: 1, aborted: 2 });
@@ -792,7 +799,7 @@ describe('Workday same-form widget dispatch guard', () => {
       event.preventDefault();
       routeResult = navigation.routeHandler!({
         request: () => navigationRequest(frame, form.action, 'POST'),
-        continue: async () => { continued += 1; },
+        fallback: async () => { continued += 1; },
         abort: async () => { aborted += 1; },
       });
     });
@@ -929,7 +936,7 @@ describe('Workday same-form widget dispatch guard', () => {
     let aborted = 0;
     await navigation.routeHandler!({
       request: () => navigationRequest(frame, form.action, 'POST'),
-      continue: async () => { continued += 1; },
+      fallback: async () => { continued += 1; },
       abort: async () => { aborted += 1; },
     });
     const secondBeforeUnload = new window.Event('beforeunload', { cancelable: true });
@@ -937,7 +944,7 @@ describe('Workday same-form widget dispatch guard', () => {
     expect(secondBeforeUnload.defaultPrevented).toBe(true);
     await navigation.routeHandler!({
       request: () => navigationRequest(frame, form.action, 'POST'),
-      continue: async () => { continued += 1; },
+      fallback: async () => { continued += 1; },
       abort: async () => { aborted += 1; },
     });
     expect({ continued, aborted }).toEqual({ continued: 1, aborted: 1 });
@@ -1127,7 +1134,7 @@ describe('Workday same-form widget dispatch guard', () => {
     let aborted = 0;
     await navigation.routeHandler!({
       request: () => navigationRequest(frame, form.action, 'POST'),
-      continue: async () => { continued += 1; },
+      fallback: async () => { continued += 1; },
       abort: async () => { aborted += 1; },
     });
     const replayUnload = new window.Event('beforeunload', { cancelable: true });
@@ -1135,7 +1142,7 @@ describe('Workday same-form widget dispatch guard', () => {
     expect(replayUnload.defaultPrevented).toBe(true);
     await navigation.routeHandler!({
       request: () => navigationRequest(frame, form.action, 'POST'),
-      continue: async () => { continued += 1; },
+      fallback: async () => { continued += 1; },
       abort: async () => { aborted += 1; },
     });
     expect({ continued, aborted }).toEqual({ continued: 1, aborted: 1 });
@@ -1149,8 +1156,8 @@ describe('Workday same-form widget dispatch guard', () => {
   it.each([
     ['form.submit()', (form: HTMLFormElement) => form.submit(), 'widget_form_submit_blocked'],
     ['form.requestSubmit()', (form: HTMLFormElement) => form.requestSubmit(), 'widget_form_submit_blocked'],
-    ['history.pushState()', (_form: HTMLFormElement, window: Window) => window.history.pushState({}, '', '?changed=1'), 'widget_navigation_blocked'],
-    ['window.open()', (_form: HTMLFormElement, window: Window) => window.open('https://external.example/'), 'widget_navigation_blocked'],
+    ['history.pushState()', (_form: HTMLFormElement, window: BrowserWindow) => window.history.pushState({}, '', '?changed=1'), 'widget_navigation_blocked'],
+    ['window.open()', (_form: HTMLFormElement, window: BrowserWindow) => window.open('https://external.example/'), 'widget_navigation_blocked'],
   ])('blocks a widget handler that calls %s before form or URL changes', (_name, invoke, reason) => {
     const { window, form, button, args, acknowledgements } = setupWidget();
     let handlerRan = false;
@@ -1271,7 +1278,7 @@ describe('Workday same-form widget dispatch guard', () => {
     const navigation = navigationPageFixture();
     let guardCleanupCalls = 0;
     let blocked = 0;
-    const frame = { evaluate: async (fn: any, token: string) => fn(token, window) };
+    const frame = evaluationFrame(window);
     let result: { status: string; blockedNavigations: number } | undefined;
 
     button.addEventListener('click', () => {
