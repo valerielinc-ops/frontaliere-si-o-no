@@ -52,7 +52,10 @@ import {
   resolveExpiredRouteCanton,
   setExpiredRouteCanton,
 } from './expired-route-canton.mjs';
-import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+} from './published-slug-stability.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1498,6 +1501,26 @@ export function transferSlugHistory(
 ) {
   validateSlugHistoryShape(survivor, 'survivor');
   validateSlugHistoryShape(removed, 'removed');
+  for (const [label, record] of [['survivor', survivor], ['removed', removed]]) {
+    const unresolved = jobDetailOwnershipRouteClaimsFor(record, { expired: true })
+      .filter((claim) => !claim.resolved);
+    if (unresolved.length > 0) {
+      throw new Error(`${source}: ${label} has unresolved route canton ownership: ${unresolved
+        .map((claim) => `${claim.locale}:${claim.slug}`).join(', ')}`);
+    }
+  }
+  const storedCantonFor = (record, locale, slug) => {
+    const mappings = record?.previousSlugCantonByLocale;
+    const bySlug = mappings?.[locale];
+    return bySlug && Object.hasOwn(bySlug, slug) ? bySlug[slug] : undefined;
+  };
+  const routeCantonForTransfer = (locale, slug) => {
+    const sourceOwnership = jobDetailOwnershipPathsFor(locale, slug, removed, { expired: true });
+    if (!sourceOwnership) return undefined;
+    if (storedCantonFor(removed, locale, slug)) return sourceOwnership.canton;
+    const survivorOwnership = jobDetailOwnershipPathsFor(locale, slug, survivor, { expired: true });
+    return survivorOwnership?.canton === sourceOwnership.canton ? undefined : sourceOwnership.canton;
+  };
   let transferred = 0;
   const requiredRoutes = new Map();
   const requiredRouteCantons = new Map();
@@ -1511,13 +1534,12 @@ export function transferSlugHistory(
     requiredRoutes.set(locale, required);
     const cantons = new Map();
     for (const slug of required) {
-      const canton = resolveExpiredRouteCanton(removed, locale, slug)
-        || resolveExpiredRouteCanton(survivor, locale, slug);
+      const canton = routeCantonForTransfer(locale, slug);
       if (canton) cantons.set(slug, canton);
     }
     requiredRouteCantons.set(locale, cantons);
   }
-  const add = (locale, slug, routeCanton = resolveExpiredRouteCanton(removed, locale, slug)) => {
+  const add = (locale, slug, routeCanton = routeCantonForTransfer(locale, slug)) => {
     const activeSlug = skipSelfCanonical
       ? survivor.slugByLocale?.[locale]
         || (locale === 'it' ? survivor.slug : '')
@@ -1545,8 +1567,7 @@ export function transferSlugHistory(
         const knownCanton = survivor.previousSlugCantonByLocale?.[targetLocale]?.[slug];
         const targetCanton = targetLocale === locale
           ? routeCanton
-          : resolveExpiredRouteCanton(removed, targetLocale, slug)
-            || resolveExpiredRouteCanton(survivor, targetLocale, slug);
+          : routeCantonForTransfer(targetLocale, slug);
         if (targetCanton && !knownCanton) {
           setExpiredRouteCanton(survivor, targetLocale, slug, targetCanton);
         }
@@ -1570,10 +1591,10 @@ export function transferSlugHistory(
   for (const locale of LOCALES) {
     add(locale, removed.slugByLocale?.[locale]);
     for (const slug of removed.previousSlugsByLocale?.[locale] || []) {
-      add(locale, slug, resolveExpiredRouteCanton(removed, locale, slug));
+      add(locale, slug, routeCantonForTransfer(locale, slug));
     }
   }
-  add('it', removed.slug, resolveExpiredRouteCanton(removed, 'it', removed.slug));
+  add('it', removed.slug, routeCantonForTransfer('it', removed.slug));
 
   // A flat-only legacy slug has no locale provenance. The SEO bridge contract
   // deliberately serves it under every locale prefix. Attributing it to `it`
@@ -1597,7 +1618,7 @@ export function transferSlugHistory(
         .some((locale) => survivor.previousSlugsByLocale?.[locale]?.includes(slug));
       if (alreadyAttributed) {
         for (const locale of LOCALES) {
-          add(locale, slug, resolveExpiredRouteCanton(removed, locale, slug));
+          add(locale, slug, routeCantonForTransfer(locale, slug));
         }
       }
       if (addPreviousSlugToLegacyKeepAll(survivor, slug, {
@@ -1608,8 +1629,7 @@ export function transferSlugHistory(
         // otherwise carry the historical locale mapping or its top-level
         // fallback for this locale-specific rendering of a flat legacy route.
         const knownCanton = survivor.previousSlugCantonByLocale?.[locale]?.[slug];
-        const routeCanton = resolveExpiredRouteCanton(removed, locale, slug)
-          || resolveExpiredRouteCanton(survivor, locale, slug);
+        const routeCanton = routeCantonForTransfer(locale, slug);
         if (!knownCanton && routeCanton) setExpiredRouteCanton(survivor, locale, slug, routeCanton);
       }
     } else {
@@ -1619,7 +1639,7 @@ export function transferSlugHistory(
         undefined,
         `${source}/flat-history`,
       )) transferred += 1;
-      const routeCanton = resolveExpiredRouteCanton(removed, 'it', slug);
+      const routeCanton = routeCantonForTransfer('it', slug);
       if (routeCanton) {
         for (const locale of LOCALES) setExpiredRouteCanton(survivor, locale, slug, routeCanton);
       }

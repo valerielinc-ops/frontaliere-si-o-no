@@ -801,6 +801,7 @@ describe('issue #6759 reconciliation', () => {
     // finiva degradato a `unmergeable` silenzioso.
     const job = {
       id: 'acme-deep-history',
+      canton: 'TI',
       slugByLocale: { it: 'active-route' },
       previousSlugs: Array.from({ length: LEGACY_PREV_SLUGS_CAP }, (_, i) => `legacy-${i}`),
       previousSlugsByLocale: {},
