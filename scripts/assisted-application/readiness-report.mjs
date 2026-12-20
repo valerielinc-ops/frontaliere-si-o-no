@@ -27,10 +27,12 @@ export function analyze({ records, attempts, receipts, labels = {}, now = Date.n
   for (const record of records) {
     const at = millis(record.created_at);
     if (record.use !== 'portal_page' || !(at >= CUTOFF)) continue;
-    if ((record.mode ?? 'shadow') === 'shadow' && withinWeek(at)) recent.portal++;
     const id = record.page_key || JSON.stringify([record.ref, at, record.text_hash, record.mode ?? 'shadow']);
     if (!pages.has(id)) pages.set(id, {});
-    pages.get(id)[record.question] = record;
+    const page = pages.get(id);
+    if (record.page_key && Object.hasOwn(page, record.question)) continue;
+    if ((record.mode ?? 'shadow') === 'shadow' && withinWeek(at)) recent.portal++;
+    page[record.question] = record;
   }
   const proofOrders = new Set();
   for (const { state, sent, evidence } of pages.values()) {

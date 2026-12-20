@@ -92,6 +92,7 @@ jobs:
             scripts/lib/fuel-station-aliases.mjs
             scripts/lib/borderWaitSections.mjs
             scripts/lib/new-jobs-sitemap.mjs
+            scripts/lib/offensive-term-guard.mjs
             scripts/lib/job-posting-date.mjs
             scripts/lib/sitemap-limits.mjs
             build-plugins/shared/redirectStubMarker.mjs

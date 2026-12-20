@@ -12,6 +12,7 @@
  * The report holds counts only: how many employers have at least one verified person, how many have none, and why
  * proposals were discarded. Never a name, a role or a link: this repository is public and so are CI logs.
  */
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
@@ -20,13 +21,14 @@ import { readPublicPage, officialPageReader, resolveEmployerDomain, searchPeople
 
 /**
  * @param {Array<{company:string, jobUrl?:string, jobTitle?:string, location?:string, language?:string}>} employers
- * @returns {Promise<{employers:number, withContact:number, withoutContact:number, failed:number, people:number, rejected:Record<string, number>}>}
  */
 export async function measureCoverage(employers, { search, readPage, makeOfficialReader = readPage === readPublicPage ? officialPageReader : () => null }) {
-  const report = { employers: 0, withContact: 0, withoutContact: 0, failed: 0, people: 0, peopleBySource: { posting: 0, official_page: 0, other: 0 }, employersBySource: { posting: 0, official_page: 0, other: 0 }, rejected: {} };
+  const report = { employers: 0, withContact: 0, withoutContact: 0, failed: 0, people: 0, peopleBySource: { posting: 0, official_page: 0, broker: 0 }, employersBySource: { posting: 0, official_page: 0, broker: 0 }, rejected: {}, finalReasons: {}, byEmployer: {} };
   for (const employer of employers) {
     const company = String(employer?.company || '').trim();
     if (!company) continue;
+    const key = createHash('sha256').update(company.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ')).digest('hex');
+    if (Object.hasOwn(report.byEmployer, key)) continue;
     report.employers += 1;
     const employerDomain = await resolveEmployerDomain({ ...employer, companyName: company });
     const result = await researchContacts({
@@ -35,18 +37,20 @@ export async function measureCoverage(employers, { search, readPage, makeOfficia
       search, readPage, dryRun: true,
       employerDomain, readOfficialPage: makeOfficialReader(employerDomain),
     });
-    if (result.status === 'failed') report.failed += 1;
-    else if (result.found > 0) report.withContact += 1;
-    else report.withoutContact += 1;
+    const outcome = result.finalOutcome || { status: 'unknown' };
+    report.byEmployer[key] = outcome;
+    if (result.found > 0) {
+      report.withContact += 1;
+      report.employersBySource[outcome.source] += 1;
+    } else {
+      if (result.status === 'failed') report.failed += 1;
+      else report.withoutContact += 1;
+      report.finalReasons[outcome.status] = (report.finalReasons[outcome.status] || 0) + 1;
+    }
     report.people += result.found;
-    const posting = result.posting || 0;
-    report.peopleBySource.posting += posting;
-    const official = result.officialPage || 0;
-    report.peopleBySource.official_page += official;
-    report.peopleBySource.other += result.found - posting - official;
-    if (posting) report.employersBySource.posting += 1;
-    if (official) report.employersBySource.official_page += 1;
-    if (result.found > posting + official) report.employersBySource.other += 1;
+    for (const { source, status } of result.outcomes || []) {
+      if (status === 'found') report.peopleBySource[source] += 1;
+    }
     for (const [reason, count] of Object.entries(result.rejected)) report.rejected[reason] = (report.rejected[reason] || 0) + count;
   }
   return report;
@@ -62,7 +66,7 @@ async function main() {
   console.log(JSON.stringify({ ...report, coveragePercent: share }, null, 2));
 }
 
-if (isInvokedDirectly(import.meta.url)) main().catch((error) => {
-  console.error('[contacts-coverage]', error instanceof Error ? error.message : 'failed');
+if (isInvokedDirectly(import.meta.url)) main().catch(() => {
+  console.error('[contacts-coverage] failed (expected --file with a JSON array of employers)');
   process.exitCode = 1;
 });

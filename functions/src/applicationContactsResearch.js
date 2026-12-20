@@ -76,13 +76,17 @@ export async function verifyProposals(proposals, { company, readPage, employerDo
   const verified = [];
   const rejected = {};
   const pages = new Map();
+  const failures = new Set();
   const reject = (reason) => { rejected[reason] = (rejected[reason] || 0) + 1; };
   for (const proposal of (Array.isArray(proposals) ? proposals : []).slice(0, MAX_PROPOSALS)) {
     const sourceUrl = usableSourceUrl(proposal?.sourceUrl);
     if (!sourceUrl) { reject('source_unusable'); continue; }
     if (!pages.has(sourceUrl)) {
       if (pages.size >= MAX_PAGES) { reject('page_budget'); continue; }
-      pages.set(sourceUrl, await readPage(sourceUrl).catch(() => null));
+      pages.set(sourceUrl, await readPage(sourceUrl).catch((error) => {
+        if (contactFailure(error) === 'timeout') failures.add('timeout');
+        return null;
+      }));
     }
     const page = pages.get(sourceUrl);
     const text = typeof page === 'string' ? page : page?.text;
@@ -105,7 +109,18 @@ export async function verifyProposals(proposals, { company, readPage, employerDo
     }
     verified.push({ ...proposal, sourceUrl: finalUrl, sourceTitle: titleBackedBy(text, proposal?.sourceTitle) });
   }
-  return { verified, rejected };
+  return { verified, rejected, failures };
+}
+
+// Prefer operational failures, then the strongest evidence about a usable source.
+const FINAL_PRECEDENCE = ['timeout', 'broker_unavailable', 'technical_error', 'name_rejected',
+  'no_names_in_candidate_block', 'source_unreadable', 'unknown', 'no_source_proposed'];
+
+export function contactFailure(error) {
+  const code = error?.code || error?.message;
+  if (['codex_agent_timeout', 'ETIMEDOUT', 'link_page_timeout'].includes(code) || error?.name === 'TimeoutError') return 'timeout';
+  if (['codex_broker_unavailable', 'ENOENT', 'ECONNREFUSED'].includes(code)) return 'broker_unavailable';
+  return 'technical_error';
 }
 
 /**
@@ -123,9 +138,17 @@ export async function researchContacts({
     const claim = await claimContactsSearch({ db, orderId, mode, nowMs });
     if (!claim.claimed) return { status: 'skipped', reason: claim.reason, found: 0, hr: 0, rejected: {} };
   }
+  const outcomes = [];
+  const observe = (source, status, reason) => outcomes.push({ source, status, ...(reason ? { reason } : {}) });
+  const summarize = () => ({
+    outcomes,
+    finalOutcome: outcomes.find(({ status }) => status === 'found')
+      || FINAL_PRECEDENCE.map((code) => outcomes.find(({ status }) => status === code)).find(Boolean)
+      || { status: 'unknown' },
+  });
+  const rejected = {};
   try {
     let chosen = [];
-    let rejected = {};
     const officialPages = new Map();
     const links = new Set();
     let employerStopped = false;
@@ -135,15 +158,20 @@ export async function researchContacts({
       if (employerStopped && officialUrl(requestedUrl, employerDomain)) continue;
       const page = await readPage(requestedUrl).catch((error) => {
         if ([429, 503].includes(error?.status) && officialUrl(requestedUrl, employerDomain)) employerStopped = true;
+        if (contactFailure(error) === 'timeout') observe('posting', 'timeout');
         return null;
       });
       if (officialUrl(page?.finalUrl, employerDomain)) {
         for (const link of officialLinks(page, employerDomain, order.jobTitle)) links.add(link);
       }
-      const people = contactsFromPosting(page, { order, requestedUrl, nowMs, isRecent: recentPublication });
-      const excluded = db ? await excludedKeysOf(db, people.map((person) => person.name), company) : new Set();
+      const before = outcomes.length;
+      if (!page?.text) observe('posting', 'source_unreadable');
+      const people = contactsFromPosting(page, { order, requestedUrl, nowMs, isRecent: recentPublication,
+        observe: (status, reason) => observe('posting', status, reason) });
+      const excluded = db && !dryRun ? await excludedKeysOf(db, people.map((person) => person.name), company) : new Set();
       chosen = selectContacts(people, { company, excluded });
       if (chosen.length) break;
+      if (outcomes.length === before) observe('posting', 'unknown');
     }
     const readEmployer = async (url) => {
       if (employerStopped || !readOfficialPage) return null;
@@ -151,6 +179,7 @@ export async function researchContacts({
         try {
           officialPages.set(url, await readOfficialPage(url));
         } catch (error) {
+          if (contactFailure(error) === 'timeout') observe('official_page', 'timeout');
           officialPages.set(url, null);
           employerStopped = [429, 503].includes(error?.status);
         }
@@ -163,10 +192,14 @@ export async function researchContacts({
       for (const url of links) {
         if (officialPages.size >= 3 || employerStopped) break;
         const page = await readEmployer(url);
-        if (!officialUrl(page?.finalUrl, employerDomain)) continue;
+        if (!officialUrl(page?.finalUrl, employerDomain) || !page?.text) {
+          observe('official_page', 'source_unreadable');
+          continue;
+        }
         const people = contactsFromOfficialPage(page, { order, employerDomain, nowMs,
-          isRecent: recentPublication, ownsSite: declaresEmployerSite });
-        const excluded = db ? await excludedKeysOf(db, people.map((person) => person.name), company) : new Set();
+          isRecent: recentPublication, ownsSite: declaresEmployerSite,
+          observe: (status, reason) => observe('official_page', status, reason) });
+        const excluded = db && !dryRun ? await excludedKeysOf(db, people.map((person) => person.name), company) : new Set();
         chosen = selectContacts(people, { company, excluded });
         if (chosen.length) break;
         for (const link of officialLinks(page, employerDomain, order.jobTitle)) {
@@ -183,6 +216,8 @@ export async function researchContacts({
         location: String(order?.location || '').slice(0, 120),
         language: String(draft?.language || order?.locale || 'it'),
       });
+      if (!Array.isArray(proposals)) throw new Error('invalid_search_result');
+      if (!proposals.some((proposal) => usableSourceUrl(proposal?.sourceUrl))) observe('broker', 'no_source_proposed');
       const externalReader = async (url) => {
         if (officialUrl(url, employerDomain)) return null;
         const page = await readPage(url);
@@ -198,14 +233,28 @@ export async function researchContacts({
         }
         const page = await readEmployer(url);
         const people = contactsFromOfficialPage(page, { order, employerDomain, nowMs,
-          isRecent: recentPublication, ownsSite: declaresEmployerSite });
-        officialMatches.push(...people.filter((person) => foldText(person.name) === foldText(proposal.name)
-          && foldText(person.role) === foldText(proposal.role)));
+          isRecent: recentPublication, ownsSite: declaresEmployerSite,
+          observe: (status, reason) => observe('official_page', status, reason) });
+        const matches = people.filter((person) => foldText(person.name) === foldText(proposal.name)
+          && foldText(person.role) === foldText(proposal.role));
+        if (!matches.length) {
+          const reason = page?.text ? 'official_proposal_unverified' : 'page_unreadable';
+          rejected[reason] = (rejected[reason] || 0) + 1;
+          observe('broker', page?.text ? 'unknown' : 'source_unreadable', reason);
+        }
+        officialMatches.push(...matches);
       }
       const result = await verifyProposals(externalProposals, { company, readPage: readOfficialPage ? externalReader : readPage, employerDomain, nowMs });
+      for (const status of result.failures) observe('broker', status);
       const verified = [...officialMatches, ...result.verified];
-      rejected = result.rejected;
-      const excluded = db ? await excludedKeysOf(db, verified.map((person) => person.name), company) : new Set();
+      for (const [reason, count] of Object.entries(result.rejected)) {
+        rejected[reason] = (rejected[reason] || 0) + count;
+        if (reason === 'source_unusable') continue;
+        const status = reason === 'page_unreadable' ? 'source_unreadable'
+          : reason === 'page_budget' ? 'unknown' : 'name_rejected';
+        observe('broker', status, reason);
+      }
+      const excluded = db && !dryRun ? await excludedKeysOf(db, verified.map((person) => person.name), company) : new Set();
       chosen = selectContacts(verified, { company, excluded });
     }
     const records = [];
@@ -216,9 +265,11 @@ export async function researchContacts({
       if (record) records.push(record);
     }
     if (!dryRun) await finishContactsSearch({ db, orderId, contacts: records, nowMs });
-    return { status: records.length ? 'done' : 'none', found: records.length, hr: chosen.filter((person) => isHrRole(person.role)).length, rejected, ...(records.some((record) => record.sourceType === 'official_page') ? { officialPage: records.filter((record) => record.sourceType === 'official_page').length } : {}), posting: records.filter((record) => record.sourceType === 'posting').length };
+    for (const record of records) observe(record.sourceType || 'broker', 'found');
+    return { ...summarize(), status: records.length ? 'done' : 'none', found: records.length, hr: chosen.filter((person) => isHrRole(person.role)).length, rejected, ...(records.some((record) => record.sourceType === 'official_page') ? { officialPage: records.filter((record) => record.sourceType === 'official_page').length } : {}), posting: records.filter((record) => record.sourceType === 'posting').length };
   } catch (error) {
     if (!dryRun) await failContactsSearch({ db, orderId, code: error?.code || error?.name || 'search_failed', nowMs }).catch(() => {});
-    return { status: 'failed', found: 0, hr: 0, rejected: {} };
+    observe('broker', contactFailure(error));
+    return { ...summarize(), status: 'failed', found: 0, hr: 0, rejected };
   }
 }

@@ -5,6 +5,7 @@ import {
   DECISION_USES,
   decide,
   decisionThreshold,
+  firestoreShadowSink,
   parseDecisionMode,
   resetDecisionModelState,
 } from '../functions/src/lib/decisionModel.js';
@@ -325,5 +326,39 @@ describe('decide: what leaves and what is logged', () => {
     const noKey = await run({ DECISION_USE_PORTAL_PAGE: 'on', DECISION_API_ENABLED: '1' }, { fetchImpl: none.fetchImpl });
     expect(noKey.state.reason).toBe('provider_unavailable');
     expect(none.fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe('Firestore shadow rows', () => {
+  it('preserves the first row and saves new questions during a retry', async () => {
+    const stored = new Map();
+    const sink = firestoreShadowSink({
+      collection: () => ({
+        doc: (id: string) => ({
+          create: async (record: object) => {
+            if (stored.has(id)) throw Object.assign(new Error('duplicate'), { code: 6 });
+            stored.set(id, record);
+          },
+        }),
+      }),
+    });
+    const state = { page_key: 'fixture-page', mode: 'shadow', question: 'state', model_outcome: 'form' };
+    const sent = { ...state, question: 'sent', model_outcome: 'false' };
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    try {
+      await sink([state]);
+      await sink([{ ...state, model_outcome: 'error' }, sent]);
+      expect([...stored.values()]).toEqual([state, sent]);
+      expect(info).toHaveBeenCalledExactlyOnceWith('decision_model: shadow_duplicates=1');
+    } finally {
+      info.mockRestore();
+    }
+  });
+
+  it('propagates Firestore failures other than a duplicate', async () => {
+    const failure = Object.assign(new Error('unavailable'), { code: 14 });
+    const create = vi.fn().mockRejectedValue(failure);
+    const sink = firestoreShadowSink({ collection: () => ({ doc: () => ({ create }) }) });
+    await expect(sink([{ page_key: 'fixture-page', mode: 'shadow', question: 'sent' }])).rejects.toBe(failure);
   });
 });

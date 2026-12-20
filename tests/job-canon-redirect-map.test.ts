@@ -1214,10 +1214,11 @@ describe('staged job-canon ordering handoff', () => {
     const locales = ['en', 'de', 'fr'] as const;
     // Registry written once under Basel; the archive (and the page) say Lucerne.
     const archiveSlug = 'synthetic-archive-seller';
-    const archiveFixedSlug = 'synthetic-archive-untouched';
+    const archiveFixedSlug = 'pedophile-exemple-12345';
+    const legitimateSlug = 'murder-investigator-example-lucerne';
     const sharedSlug = 'synthetic-shared-slug';
     const registry: Record<string, Record<string, string>> = {};
-    for (const slug of [archiveSlug, archiveFixedSlug, sharedSlug]) {
+    for (const slug of [archiveSlug, archiveFixedSlug, legitimateSlug, sharedSlug]) {
       registry[slug] = Object.fromEntries(
         locales.map((locale) => [locale, buildCanonicalJobDetailPath(locale, 'BS', slug)]),
       );
@@ -1245,7 +1246,7 @@ describe('staged job-canon ordering handoff', () => {
     setExpiredOffensiveAliases(new Map([
       [expiredRouteLedgerKey('en', archiveFixedSlug), aliasTarget],
       [expiredRouteLedgerKey('en', sharedSlug), aliasTarget],
-    ]));
+    ]), new Set([buildCanonicalJobDetailPath('en', 'BS', legitimateSlug)]));
 
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     try {
@@ -1263,14 +1264,13 @@ describe('staged job-canon ordering handoff', () => {
         expect(lucerne).not.toBe(basel);
         // The archive section replaces the registry one: what the page and the Worker agree on.
         expect(readPrefix(archiveSlug, locale)).toBe(lucerne);
-        // A proven alias replaces only that locale's historical self-prefix.
-        expect(readPrefix(archiveFixedSlug, locale)).toBe(locale === 'en'
-          ? undefined
-          : expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'BS', archiveFixedSlug)));
+        // No locale can re-emit the unsafe historical leaf as a prefix target.
+        expect(readPrefix(archiveFixedSlug, locale)).toBeUndefined();
       }
       const aliasPath = path.join(root, 'dist', 'job-canon', 'v2', `${jobCanonV2ShardKey(archiveFixedSlug)}.json`);
       const aliasMap = JSON.parse(fs.readFileSync(aliasPath, 'utf8'));
       expect(jobCanonTarget(aliasMap[archiveFixedSlug], archiveFixedSlug, 'en')).toBe(aliasTarget);
+      expect(readPrefix(legitimateSlug, 'en')).toBe('/en/find-jobs-basel');
       // The active page's section prevails over the archive's in the locale it owns.
       const activeEn = expiredRoutePrefix(buildCanonicalJobDetailPath('en', activeJob, sharedSlug, 'ZH'));
       expect(readPrefix(sharedSlug, 'en')).toBe(activeEn);

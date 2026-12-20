@@ -219,6 +219,7 @@ jobs:
       - name: Record canonical L6 evidence
         if: always()
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_ENABLED: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.issue == true }}
           REPORT_DIR: ${{ runner.temp }}/loop-fleet-l6
         run: node scripts/ci/record-loop-fleet-evidence.mjs --loop L6 --report-dir "$REPORT_DIR" --registry data/loop-fleet/loop-registry.json
