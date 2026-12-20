@@ -1,7 +1,8 @@
 import { isActiveJobSitemapGroupCandidate } from './activeJobSitemapEligibility.ts';
+import { compareActiveJobsByStableOrder } from './activeJobOrder.mjs';
 import { isFixtureJob } from '../../scripts/lib/fixture-data-filter.mjs';
 import { activeJobLivenessExclusionReason } from '../../scripts/lib/active-job-liveness.mjs';
-import { listingInventoryId } from '../../scripts/lib/listing-inventory-identity.mjs';
+import { dedupeListingInventoryById } from '../../scripts/lib/listing-inventory-identity.mjs';
 import { isListingInventoryRecord } from './listingInventoryRules.mjs';
 
 /**
@@ -31,15 +32,13 @@ export function isActiveJobDetailInventoryCandidate(job) {
  * thin/otherwise unadvertised detail candidates do not inflate profile facts.
  */
 export function selectEmployerProfileInventory(jobs) {
-  const selected = [];
-  const seenIds = new Set();
+  const candidates = [];
   for (const job of jobs || []) {
     if (!isActiveJobDetailInventoryCandidate(job)) continue;
     if (!isActiveJobSitemapGroupCandidate(job)) continue;
-    const id = listingInventoryId(job);
-    if (!id || seenIds.has(id)) continue;
-    seenIds.add(id);
-    selected.push(job);
+    candidates.push(job);
   }
-  return selected;
+  return dedupeListingInventoryById(
+    candidates.sort(compareActiveJobsByStableOrder),
+  );
 }

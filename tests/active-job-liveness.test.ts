@@ -7,6 +7,7 @@ import {
 
 const RETIRED_SOURCE_URL =
   'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
+const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
 
 describe('shared active listing inventory', () => {
   it('filters retired and expired rows before stable-ID deduplication while retaining crawler grace', () => {
@@ -21,6 +22,7 @@ describe('shared active listing inventory', () => {
       title: 'Infermiere',
       company: 'EOC',
       crawlerMissStreak: 2,
+      datePosted: daysAgo(1),
     };
     const retired = {
       id: 'retired-id',
@@ -28,7 +30,7 @@ describe('shared active listing inventory', () => {
       company: 'Air Zermatt',
       sourceUrl: RETIRED_SOURCE_URL,
     };
-    const duplicateSurvivor = { ...activeSurvivor, slug: 'older-route' };
+    const duplicateSurvivor = { ...activeSurvivor, slug: 'older-route', datePosted: daysAgo(10) };
     const otherLive = { id: 'other-live-id', title: 'Tecnico', company: 'Altra SA' };
 
     expect(activeJobLivenessExclusionReason(expiredDuplicate)).toBe('expired');
@@ -37,8 +39,8 @@ describe('shared active listing inventory', () => {
     expect(selectLiveListingInventory([
       expiredDuplicate,
       retired,
-      activeSurvivor,
       duplicateSurvivor,
+      activeSurvivor,
       otherLive,
     ])).toEqual([activeSurvivor, otherLive]);
   });
@@ -74,6 +76,6 @@ describe('shared active listing inventory', () => {
     expect(sectorCoverageMonitor).toMatch(/selectLiveListingInventory\(\s*jobs\.filter\(\(job\) => resolveJobCanton\(job\) === 'TI'\)/);
     expect(sectorPagePlugin).toMatch(/jobs = selectLiveListingInventory\(\s*jobs\.filter\(\(job\) => sharedResolveJobCanton\(job\) === 'TI'\)/);
     expect(relatedSearchPlugin).toMatch(/return selectLiveListingInventory\(Array\.isArray\(raw\) \? raw as RawJob\[\] : \[\]\)/);
-    expect(jobsSeoPlugin).toMatch(/const exclusionReason = activeJobDetailInventoryExclusionReason\(rawJob\);[\s\S]*?const stableId = listingInventoryId\(rawJob\);[\s\S]*?seenActiveJobIds\.add\(stableId\)/);
+    expect(jobsSeoPlugin).toMatch(/const exclusionReason = activeJobDetailInventoryExclusionReason\(rawJob\);[\s\S]*?activeCandidates\.push\(normalized\);[\s\S]*?dedupeListingInventoryById\(\s*activeCandidates\.sort\(compareActiveJobsByStableOrder\)/);
   });
 });

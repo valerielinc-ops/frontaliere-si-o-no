@@ -5,10 +5,12 @@ import {
 } from '../build-plugins/shared/activeJobDetailInventory.mjs';
 import {
   buildEmployerProfileRecord,
+  deriveEmployerProfileFacts,
   groupJobsByEmployerSlug,
 } from '../build-plugins/shared/employerProfileRecords.mjs';
 
 const description = Array.from({ length: 60 }, (_, index) => `dettaglio${index}`).join(' ');
+const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
 
 function job(id: string, canton: string, location: string) {
   return {
@@ -57,7 +59,7 @@ describe('employer profile inventory', () => {
     const duplicateTi = { ...ti, slug: 'stale-route-for-same-posting', location: 'Bellinzona', addressLocality: 'Bellinzona' };
     const selected = selectEmployerProfileInventory([expiredTi, retiredTi, ti, zh, gr, duplicateTi]);
 
-    expect(selected).toEqual([ti, zh, gr]);
+    expect(selected).toEqual([gr, ti, zh]);
     const group = groupJobsByEmployerSlug(selected).get('multi-canton-co');
     expect(group).toHaveLength(3);
     const built = buildEmployerProfileRecord('multi-canton-co', group, {
@@ -68,6 +70,41 @@ describe('employer profile inventory', () => {
       activeJobs: 3,
       cantons: [{ name: 'GR', count: 1 }, { name: 'TI', count: 1 }, { name: 'ZH', count: 1 }],
       cities: [{ name: 'Chur', count: 1 }, { name: 'Lugano', count: 1 }, { name: 'Zürich', count: 1 }],
+    });
+  });
+
+  it('chooses the newest eligible stable-ID survivor before deriving employer facts', () => {
+    const older = {
+      ...job('shared-employer-id', 'TI', 'Bellinzona'),
+      company: 'Old Employer Name',
+      companyKey: 'old-employer-key',
+      title: 'Older title',
+      datePosted: daysAgo(12),
+    };
+    const newer = {
+      ...job('shared-employer-id', 'ZH', 'Zürich'),
+      company: 'Current Employer Name',
+      companyKey: 'current-employer-key',
+      title: 'Current title',
+      datePosted: daysAgo(1),
+    };
+
+    const selected = selectEmployerProfileInventory([older, newer]);
+
+    expect(selected).toEqual([newer]);
+    const grouped = groupJobsByEmployerSlug(selected);
+    const [slug] = grouped.keys();
+    const group = grouped.get(slug);
+    expect(group).toEqual([newer]);
+    const facts = deriveEmployerProfileFacts(slug, group, {
+      salarySummary: () => ({ medianChf: 90_000, sampleCount: 1 }),
+      trend: null,
+    });
+    expect(facts).toMatchObject({
+      name: 'Current Employer Name',
+      companyKey: 'current-employer-key',
+      cantons: [{ name: 'ZH', count: 1 }],
+      cities: [{ name: 'Zürich', count: 1 }],
     });
   });
 

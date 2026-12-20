@@ -69,6 +69,7 @@ import { BRIDGE_FLOOR, MAX_PROFILES, MIN_ACTIVE_JOBS } from './shared/employerPr
 import {
   buildEmployerProfileRecord,
   compareEmployerRecords,
+  deriveEmployerProfileFacts,
   groupJobsByEmployerSlug,
 } from './shared/employerProfileRecords.mjs';
 import { loadEmployerDemandSlugs } from './shared/employerDemandSignal.mjs';
@@ -907,14 +908,13 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       // postings, absent from the snapshot the build read).
       //
       // Rules:
-      //  1. Snapshot `profiles` keep their committed record (preserving the
-      //     28-day `trend` from hiring history, which only the generator reads).
+      //  1. Snapshot `profiles` keep their route and committed trend; all
+      //     current facts are re-derived from the filtered live group below.
       //  2. Snapshot `belowFloor` entries whose live count has crossed
       //     `MIN_ACTIVE_JOBS` are promoted to full `EmployerProfile` records
       //     via the shared `buildEmployerProfileRecord` aggregator; the rest
-      //     stay in `belowFloor` with their live count when still >= 1, or keep
-      //     their snapshot count so a previously-emitted bridge URL never
-      //     disappears into a 404 between snapshot refreshes.
+      //     stay in `belowFloor` with facts from the live group (including a
+      //     zero count when empty), keeping the route without stale claims.
       //  3. Live-corpus employers absent from both snapshot arrays are derived
       //     on the fly with the same shared aggregator: `>= MIN_ACTIVE_JOBS`
       //     enter `profiles` (bounded by `MAX_PROFILES`), `BRIDGE_FLOOR ..
@@ -952,9 +952,16 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             continue;
           }
         }
-        belowFloor.push(
-          group.length > 0 ? { ...rec, activeJobs: group.length } : rec,
-        );
+        const facts = deriveEmployerProfileFacts(slug, group, {
+          salarySummary: reportedSalarySummary,
+        });
+        belowFloor.push({
+          slug,
+          name: facts.name,
+          activeJobs: facts.activeJobs,
+          sector: facts.sector,
+          canton: facts.cantons[0]?.name ?? null,
+        });
       }
 
       for (const [slug, group] of bySlug) {
@@ -1056,7 +1063,12 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         // has drifted below the floor since it was generated auto-downgrades to
         // noindex instead of shipping a thin/empty indexable page.
         const liveActive = group.length;
-        const liveProfile: EmployerProfile = { ...profile, activeJobs: liveActive };
+        const liveProfile = deriveEmployerProfileFacts(slug, group, {
+          salarySummary: reportedSalarySummary,
+          // Hiring trend is intentionally historical; all current facts come
+          // from the same filtered live group that supplies cards and counts.
+          trend: profile.trend ?? null,
+        }) as EmployerProfile;
         const salary = reportedSalarySummary(group);
         const hasReportedPay = salary.sampleCount > 0
           && (salary.medianChf !== null || reportedSalaryRange(group) !== null);
@@ -1143,8 +1155,8 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             .map((posting, idx) => ({ '@type': 'ListItem', position: idx + 1, item: posting }));
           const representativeJob = listed.find((job) => String(job.companyDomain || '').trim()) || listed[0];
           const organization = buildCompanyOrganization({
-            company: profile.name,
-            companyKey: profile.companyKey,
+            company: liveProfile.name,
+            companyKey: liveProfile.companyKey,
             companyDomain: representativeJob?.companyDomain,
           }, {
             locale,
@@ -1152,7 +1164,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             fallbackUrl: `${BASE_URL}${profilePath('it', slug)}`,
             knownSlugs: knownEmployerProfileSlugs,
           });
-          const jsonLdScripts = [breadcrumbLd(locale, slug, profile.name), inlineScriptJson({
+          const jsonLdScripts = [breadcrumbLd(locale, slug, liveProfile.name), inlineScriptJson({
             '@context': 'https://schema.org',
             ...organization,
           })];
@@ -1160,7 +1172,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             jsonLdScripts.push(inlineScriptJson({
               '@context': 'https://schema.org',
               '@type': 'ItemList',
-              name: employerHeadline(locale, profile.name),
+              name: employerHeadline(locale, liveProfile.name),
               numberOfItems: itemListElements.length,
               itemListElement: itemListElements,
             }));
@@ -1178,7 +1190,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           // search-intent block comment at the top of this file for the GSC
           // numbers behind the wording and for why <title> is brand-first
           // while <h1> is phrase-first.
-          const titleCandidates = employerTitleCandidates(locale, profile.name, hasReportedPay);
+          const titleCandidates = employerTitleCandidates(locale, liveProfile.name, hasReportedPay);
           const title = composePlaceTitle(titleCandidates, TITLE_MAX_CHARS, (s) => esc(s).length);
           const html = buildSeoPageHtml({
             locale,
@@ -1208,10 +1220,10 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           emittedProfiles.push({
             locale,
             path: urlPath,
-            label: profile.name,
+            label: liveProfile.name,
             title,
             indexable,
-            companyKey: profile.companyKey ?? null,
+            companyKey: liveProfile.companyKey ?? null,
           });
 
           if (locale === 'it' && indexable) {

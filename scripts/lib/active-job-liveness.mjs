@@ -1,6 +1,7 @@
 import { crawlerJobActivity } from './crawler-job-activity.mjs';
 import { isRetiredJobPosting } from './retired-job-postings.mjs';
 import { dedupeListingInventoryById } from './listing-inventory-identity.mjs';
+import { compareActiveJobsByStableOrder } from '../../build-plugins/shared/activeJobOrder.mjs';
 
 /**
  * Return the shared exclusion reason for records that are no longer live.
@@ -16,7 +17,8 @@ export function activeJobLivenessExclusionReason(job) {
 
 /** Liveness-only inventory for aggregators whose local eligibility follows. */
 export function selectLiveListingInventory(jobs) {
-  return dedupeListingInventoryById(
-    (Array.isArray(jobs) ? jobs : []).filter((job) => activeJobLivenessExclusionReason(job) === null),
-  );
+  const live = (Array.isArray(jobs) ? jobs : [])
+    .filter((job) => activeJobLivenessExclusionReason(job) === null)
+    .sort(compareActiveJobsByStableOrder);
+  return dedupeListingInventoryById(live);
 }

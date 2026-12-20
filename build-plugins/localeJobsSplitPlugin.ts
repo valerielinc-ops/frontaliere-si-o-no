@@ -18,6 +18,8 @@ import { normalizeListingIdentity } from '../services/jobBoardInventory';
 import { localizedActiveJobSlug } from './shared/activeJobPageSelection';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { activeJobDetailInventoryExclusionReason } from './shared/activeJobDetailInventory.mjs';
+import { compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
+import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
 import { serializeJobCanonOrderingFields, setJobCanonOrderingFields } from './shared/jobCanonInputs';
 import {
  registerLocaleJobsSplitProducer,
@@ -172,9 +174,8 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
  // leak into dist/data/jobs-*.json or dist/data/job-detail/*.json.
  // Keep only the normalized records needed by the downstream projections:
  // the source array itself is never retained alongside this build state.
- const jobs: JobEntry[] = [];
+ const activeCandidates: JobEntry[] = [];
  let dropped = 0;
- const seenActiveJobIds = new Set<string>();
  for (const value of iterateJsonArrayFile(dataJobsPath)) {
    if (!value || typeof value !== 'object') {
      dropped += 1;
@@ -186,13 +187,18 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
      continue;
    }
    const normalized = normalizeListingIdentity(job);
-   if (!normalized.id || seenActiveJobIds.has(normalized.id)) {
+   if (!normalized.id) {
      dropped += 1;
      continue;
    }
-   seenActiveJobIds.add(normalized.id);
-   applyATSFormSnapshot(job as Record<string, unknown>, atsFormSnapshots);
-   jobs.push(normalized);
+   activeCandidates.push(normalized);
+ }
+ const jobs = dedupeListingInventoryById(
+  activeCandidates.sort(compareActiveJobsByStableOrder),
+ ) as JobEntry[];
+ dropped += activeCandidates.length - jobs.length;
+ for (const job of jobs) {
+  applyATSFormSnapshot(job as Record<string, unknown>, atsFormSnapshots);
  }
  // Keep only the stable sort fields job-canon needs; they stay out of the
  // public slug map and cross the staged-build process boundary in a private file.

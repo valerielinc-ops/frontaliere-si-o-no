@@ -47,6 +47,7 @@ function job(i: number) {
     slug: `sviluppatore-${i}-acme-corp-lugano`,
     company: 'Acme Corp',
     companyKey: 'acme',
+    sector: 'Informatica',
     title: `Sviluppatore ${i}`,
     description:
       'Cerchiamo uno sviluppatore software con esperienza in TypeScript e React per unirsi al team di Lugano e lavorare su prodotti digitali per clienti internazionali. La persona collaborerà con colleghi di diverse competenze, analizzerà esigenze concrete, contribuirà alla qualità delle soluzioni e seguirà le attività dalla pianificazione alla consegna. L’annuncio descrive responsabilità, requisiti, sede e condizioni utili a valutare la candidatura.',
@@ -70,6 +71,7 @@ function eocJob(i: number) {
     slug: `infermiere-${i}-eoc-ente-ospedaliero-cantonale-lugano`,
     company: 'EOC – Ente Ospedaliero Cantonale',
     companyKey: 'eoc-ente-ospedaliero-cantonale',
+    sector: 'Sanità',
     title: `Infermiere EOC ${i}`,
   };
 }
@@ -81,6 +83,7 @@ function smallCompanyJob(i: number) {
     slug: `tecnico-${i}-small-co-lugano`,
     company: 'Small Co',
     companyKey: 'small-co',
+    sector: 'Altro',
     title: `Tecnico Small Co ${i}`,
   };
 }
@@ -92,6 +95,7 @@ function minusioJob(i: number) {
     slug: `concorso-pubblico-${i}-comune-di-minusio`,
     company: 'Comune di Minusio',
     companyKey: 'comune-di-minusio',
+    sector: 'Pubblico',
     location: 'Minusio',
     canton: 'TI',
     title: `Collaboratore comunale ${i}`,
@@ -105,6 +109,7 @@ function risingCompanyJob(i: number) {
     slug: `analista-${i}-rising-co-bellinzona`,
     company: 'Rising Co',
     companyKey: 'rising-co',
+    sector: 'Finanza',
     location: 'Bellinzona',
     canton: 'TI',
     title: `Analista Rising Co ${i}`,
@@ -142,14 +147,14 @@ beforeAll(async () => {
       profiles: [
         {
           slug: 'acme-corp',
-          name: 'Acme Corp',
-          companyKey: 'acme',
-          sector: 'Informatica',
-          activeJobs: 6,
-          cantons: [{ name: 'TI', count: 6 }],
-          cities: [{ name: 'Lugano', count: 6 }],
-          salaryMedianChf: 100000,
-          salarySamples: 6,
+          name: 'Stale Acme Snapshot',
+          companyKey: 'stale-acme-key',
+          sector: 'Sanità',
+          activeJobs: 99,
+          cantons: [{ name: 'ZH', count: 99 }],
+          cities: [{ name: 'Zürich', count: 99 }],
+          salaryMedianChf: 1,
+          salarySamples: 99,
           trend: { added: 4, removed: 1, net: 3, windowDays: 28 },
         },
         {
@@ -324,6 +329,18 @@ describe('employerProfilePagesPlugin', () => {
     expect(html).toContain('Offerte di lavoro Acme Corp');
     expect(html).toContain('14'); // unique active details, excluding the stale duplicate
     expect(html).toContain("CHF 107"); // median of the fourteen unique reported ranges
+  });
+
+  it('rebuilds every current profile fact from the filtered live group', () => {
+    const html = read('aziende/acme-corp/index.html');
+    expect(html).toContain('Acme Corp');
+    expect(html).toContain('Lugano');
+    expect(html).toContain('Informatica');
+    expect(html).toMatch(/data-company-key=["']?acme["']?/);
+    expect(html).not.toContain('Stale Acme Snapshot');
+    expect(html).not.toContain('stale-acme-key');
+    expect(html).not.toContain('Zürich');
+    expect(html).not.toContain('settore-sanita');
   });
 
   it('indexes a complete profile with exactly three live offers', () => {

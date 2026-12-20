@@ -1655,8 +1655,9 @@ export async function runJobsFastPublish({
     .filter((job) => isListingInventoryJob(job))
     .map((job) => normalizeListingIdentity(job))
     .filter((job) => Boolean(job.slug));
-  let validJobs = dedupeListingInventoryById(eligibleJobs)
-    .sort(compareActiveJobsByStableOrder);
+  let validJobs = dedupeListingInventoryById(
+    eligibleJobs.sort(compareActiveJobsByStableOrder),
+  );
   rawJobs.length = 0;
 
   const pagePlanHelpers = {

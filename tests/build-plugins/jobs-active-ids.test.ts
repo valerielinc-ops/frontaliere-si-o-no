@@ -28,6 +28,14 @@ describe('published active job ID index', () => {
       canton: 'TI', location: 'Lugano', url: 'https://jobs.example.test/active-job-1',
       datePosted: daysAgo(24).slice(0, 10), firstSeenAt: daysAgo(23),
     };
+    const newerDuplicate = {
+      ...active,
+      slug: 'newest-active-route',
+      title: 'Newest Engineer',
+      datePosted: daysAgo(1).slice(0, 10),
+      firstSeenAt: daysAgo(1),
+      url: 'https://jobs.example.test/newest-active-route',
+    };
     const grace = {
       ...active, id: 'grace-job-1', slug: 'grace-job-1', crawlerMissStreak: 2,
       url: 'https://jobs.example.test/grace-job-1',
@@ -35,7 +43,7 @@ describe('published active job ID index', () => {
     const retiredUrl = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
     fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([
       active,
-      { ...active, slug: 'duplicate-active-route' },
+      newerDuplicate,
       grace,
       { ...active, id: 'expired-job-1', slug: 'expired-job-1', expiredAt: daysAgo(1) },
       { ...active, id: 'retired-job-1', slug: 'retired-job-1', url: retiredUrl, sourceUrl: retiredUrl },
@@ -65,20 +73,24 @@ describe('published active job ID index', () => {
     expect(new Set(index.ids).size).toBe(index.ids.length);
     expect(fs.existsSync(path.join(root, 'dist/data/job-detail/expired-job-1.json'))).toBe(false);
     expect(fs.existsSync(path.join(root, 'dist/data/job-detail/retired-job-1.json'))).toBe(false);
-    const [slugMapEntry] = JSON.parse(fs.readFileSync(path.join(root, 'dist/data/jobs-slug-map.json'), 'utf8'));
+    const slugMapEntry = JSON.parse(fs.readFileSync(path.join(root, 'dist/data/jobs-slug-map.json'), 'utf8'))
+      .find((job: { id: string }) => job.id === 'active-job-1');
     expect(slugMapEntry.datePosted).toBeUndefined();
     expect(slugMapEntry.firstSeenAt).toBeUndefined();
     expect(getJobCanonOrderingFields()?.get('active-job-1')).toEqual({
-      datePosted: active.datePosted,
-      firstSeenAt: active.firstSeenAt,
+      datePosted: newerDuplicate.datePosted,
+      firstSeenAt: newerDuplicate.firstSeenAt,
     });
     const handoff = JSON.parse(fs.readFileSync(handoffPath, 'utf8')) as Array<[string, Record<string, unknown>]>;
     expect(handoff).toContainEqual(['active-job-1', {
-      datePosted: active.datePosted,
-      firstSeenAt: active.firstSeenAt,
+      datePosted: newerDuplicate.datePosted,
+      firstSeenAt: newerDuplicate.firstSeenAt,
     }]);
     expect(handoff).toContainEqual(['slug-only-job', {}]);
     const detail = JSON.parse(fs.readFileSync(path.join(root, 'dist/data/job-detail/active-job-1.json'), 'utf8'));
-    expect(detail.url).toBe(active.url);
+    expect(detail.url).toBe(newerDuplicate.url);
+    expect(italianIndex.find((job: { id: string }) => job.id === 'active-job-1').title)
+      .toBe(newerDuplicate.title);
+    expect(slugMapEntry.slug).toBe(newerDuplicate.slug);
   });
 });
