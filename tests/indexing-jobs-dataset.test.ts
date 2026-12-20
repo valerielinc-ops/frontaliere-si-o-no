@@ -73,6 +73,9 @@ describe('dataset record → job-detail URL', () => {
       job('/fr/trouver-emploi-tessin/fr-slug-a1/'),
     ]);
     expect(entries.every((e) => e.lastmod === day(0) && e.id === 'a1')).toBe(true);
+    expect(entries.every((e) => !('sourceLang' in e))).toBe(true);
+    const withSource = datasetJobEntries(index, [{ ...slugMap[0], sourceLang: 'de' }], { resolvers, now: NOW });
+    expect(withSource).toEqual(entries.map((entry) => ({ ...entry, sourceLang: 'de' })));
     // Without the slug map only the Italian URL can be derived.
     expect(datasetJobEntries(index, null, { resolvers, now: NOW }).map((e) => e.loc)).toEqual([job('/cerca-lavoro-ticino/it-slug-a1/')]);
   });
@@ -200,7 +203,7 @@ describe('planner on mixed sources', () => {
     ]);
   });
 
-  it('class precedence is unchanged across sources: new, priority, delete, updated, backlog', () => {
+  it('across both sources: new, priority, updated and backlog precede delete', () => {
     const l = createLedger(created);
     const earlier = day(5);
     const sm0 = [
@@ -225,10 +228,10 @@ describe('planner on mixed sources', () => {
     expect(plan.map((p) => [p.tier, p.url])).toEqual([
       ['new', job('/cerca-lavoro-zurigo/dataset-new/')],
       ['priority', job('/cerca-lavoro-ticino/priority/')],
-      ['delete', job('/cerca-lavoro-ticino/will-expire/')],
       ['updated', job('/cerca-lavoro-ticino/updated/')],
       ['backlog', job('/cerca-lavoro-zurigo/dataset-backlog/')],
       ['backlog', job('/cerca-lavoro-ticino/backlog/')],
+      ['delete', job('/cerca-lavoro-ticino/will-expire/')],
     ]);
   });
 
