@@ -1756,7 +1756,12 @@ export function transferSlugHistory(
   survivor,
   removed,
   source = 'reconcile-crawler-company-ownership',
-  { syncLegacy = true, skipSelfCanonical = false, preserveAllExpiredRoutes = false } = {},
+  {
+    syncLegacy = true,
+    skipSelfCanonical = false,
+    preserveAllExpiredRoutes = false,
+    allowDistinctRouteOwnership = false,
+  } = {},
 ) {
   validateSlugHistoryShape(survivor, 'survivor');
   validateSlugHistoryShape(removed, 'removed');
@@ -1801,7 +1806,7 @@ export function transferSlugHistory(
       error.code = DISTINCT_ROUTE_OWNERSHIP_CODE;
       throw error;
     }
-    if (!preserveAllExpiredRoutes) {
+    if (!preserveAllExpiredRoutes && !allowDistinctRouteOwnership) {
       const error = new Error(`${source}: ${key.replace('\u0000', ':')} has distinct emitted paths; this consumer cannot merge route owners`);
       error.code = DISTINCT_ROUTE_OWNERSHIP_CODE;
       throw error;
@@ -2228,7 +2233,7 @@ function collapseDuplicateRouteEntriesOnce(entries, { source = 'expired-archive-
       for (const removed of component) {
         if (removed === component[0]) continue;
         mergeSourceIdentityHistory(survivor, removed);
-        transferred += transferSlugHistory(survivor, removed, source, { preserveAllExpiredRoutes: true });
+        transferred += transferSlugHistory(survivor, removed, source, { allowDistinctRouteOwnership: true });
       }
     } catch (error) {
       // Only the legacy-bucket cap refusal is an expected outcome. Anything
