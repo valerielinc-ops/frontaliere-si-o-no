@@ -167,7 +167,6 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "needsRetranslation": true,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
