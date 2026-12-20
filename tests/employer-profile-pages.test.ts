@@ -351,8 +351,8 @@ describe('employerProfilePagesPlugin', () => {
       .find((script) => script['@type'] === 'ItemList');
     expect(italianItemList).toBeUndefined();
 
-    expect(english).toContain('index,follow');
-    expect(english).toContain('3 open positions');
+    expect(english).toContain('index, follow');
+    expect(english).toContain('3 open jobs');
     expect(english).toContain('English role 1');
     const englishItemList = [...english.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .map((match) => JSON.parse(match[1]))
