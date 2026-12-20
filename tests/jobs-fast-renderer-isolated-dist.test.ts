@@ -213,10 +213,11 @@ describe('fast publisher isolated renderer dist', () => {
     checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs);
 
     if (pendingGerman) {
+      const indexRobotsMeta = /(<meta name=(?:"robots"|robots) content=")index\b/;
       const italianPage = receipt.pages.find((page: { locale: string }) => page.locale === 'it');
       const germanPage = receipt.pages.find((page: { locale: string }) => page.locale === 'de');
       const italianHtml = fs.readFileSync(path.join(distDir, italianPage.path.slice(1), 'index.html'), 'utf8');
-      expect(italianHtml).toMatch(/<meta name="robots" content="index\b/);
+      expect(italianHtml).toMatch(indexRobotsMeta);
       expect(fullBuildSitemapLocs?.has(`https://frontaliereticino.ch${italianPage.path}`)).toBe(false);
       expect(receipt.sitemapEntries).toMatchObject([{
         variants: [{ locale: 'de', loc: `https://frontaliereticino.ch${germanPage.path}`, alternates: [], changefreq: 'daily' }],
@@ -231,8 +232,8 @@ describe('fast publisher isolated renderer dist', () => {
 
       const germanFile = path.join(distDir, germanPage.path.slice(1), 'index.html');
       const germanHtml = fs.readFileSync(germanFile, 'utf8');
-      expect(germanHtml).toMatch(/<meta name="robots" content="index\b/);
-      fs.writeFileSync(germanFile, germanHtml.replace('<meta name="robots" content="index', '<meta name="robots" content="noindex'));
+      expect(germanHtml).toMatch(indexRobotsMeta);
+      fs.writeFileSync(germanFile, germanHtml.replace(indexRobotsMeta, '$1noindex'));
       expect(() => checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs))
         .toThrow('noindex offer page is present in the jobs sitemap receipt');
     }
