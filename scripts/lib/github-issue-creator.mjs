@@ -359,21 +359,27 @@ export function ensureLabelsExist(labels) {
   }
 }
 
-// Cut a string at the first opening bracket that is never closed within it, so
-// no UNBALANCED `(`/`[`/`{` survives into the search phrase. A balanced group
+// Cut a string at the first malformed bracket group, so no unbalanced or
+// mismatched `(`/`[`/`{` survives into the search phrase. A balanced group
 // (`…(Dedicated)`) is preserved; an open group (`…(KSSG / HOCH` cut by the
 // slice, or `…HIB (Hôpital Intercantonal de la`) is dropped from its opener on.
 function stripUnbalancedBracketTail(s) {
   const OPEN = { '(': ')', '[': ']', '{': '}' };
-  const CLOSE = new Set([')', ']', '}']);
+  const CLOSE = { ')': '(', ']': '[', '}': '{' };
   const stack = []; // each entry: { char, index }
+  let malformedAt = Number.POSITIVE_INFINITY;
   for (let i = 0; i < s.length; i++) {
     const c = s[i];
     if (OPEN[c]) stack.push({ char: c, index: i });
-    else if (CLOSE.has(c) && stack.length) stack.pop();
+    else if (CLOSE[c]) {
+      if (stack.at(-1)?.char === CLOSE[c]) stack.pop();
+      else malformedAt = Math.min(malformedAt, stack[0]?.index ?? i);
+    }
   }
-  // Anything left on the stack is an unmatched opener → cut at the FIRST one.
-  return stack.length ? s.slice(0, stack[0].index) : s;
+  // Anything left on the stack is an unmatched opener; a closing delimiter
+  // without its matching opener or a wrong-type close marks the group invalid.
+  malformedAt = Math.min(malformedAt, stack[0]?.index ?? Number.POSITIVE_INFINITY);
+  return Number.isFinite(malformedAt) ? s.slice(0, malformedAt) : s;
 }
 
 // Make a title prefix SAFE for `gh issue list --search 'in:title "<phrase>"'`.
@@ -432,6 +438,20 @@ export function searchSafePrefix(fullTitle) {
   return p.length >= 8 ? p : full.slice(0, LEN).replace(/"/g, '').trim();
 }
 
+// Use a complete phrase for exact identity only when it stays intact at the
+// same 200-character comparison boundary: no mid-token cut and no unmatched
+// bracket. Otherwise the caller falls back to searchSafePrefix().
+function searchSafeExactTitle(fullTitle) {
+  const full = String(fullTitle);
+  const title = full.slice(0, 200);
+  const cutSplitWord = full.length > 200
+    && /\S/u.test(full[199] || '')
+    && /\S/u.test(full[200] || '');
+  if (cutSplitWord || stripUnbalancedBracketTail(title) !== title) return null;
+  const phrase = title.replace(/[\s"'([{/:;,.-]+$/u, '').trim();
+  return phrase.length >= 8 ? phrase : null;
+}
+
 // How many issues the immediate-consistency listing pulls. `gh issue list`
 // WITHOUT `--search` is a plain repository listing, so it sees an issue the
 // instant it exists; the search index does not.
@@ -484,6 +504,12 @@ function ghIssueList(state, extraArgs) {
 // recall persa in silenzio. 50 la ricompra al costo della stessa singola
 // chiamata (è la dimensione di pagina, non il numero di richieste).
 const CLOSED_SEARCH_LIMIT = 50;
+// Exact-title lookups need a wider window because the CLI filters equality
+// locally, after search returns its candidate slice.
+// Query a much narrower title phrase for exact identity, while allowing more
+// candidates than the ordinary prefix path before applying local equality.
+// Reaching the cap without a match is treated as an inconclusive lookup below.
+const EXACT_TITLE_SEARCH_LIMIT = 100;
 
 function searchIssuesByTitlePrefix(
   fullTitle,
@@ -514,9 +540,22 @@ function searchIssuesByTitlePrefix(
         : i.title.startsWith(safePrefix)
     ));
 
+  // Search truncates before the local equality filter. Exact identity uses the
+  // full title phrase when search-safe, otherwise the existing safe prefix;
+  // family/prefix lookups keep their smaller caller limit.
+  const candidateSearchLimit = matchExactTitle ? EXACT_TITLE_SEARCH_LIMIT : searchLimit;
+  const exactTitlePhrase = matchExactTitle ? searchSafeExactTitle(requestedTitle) : null;
+  // searchSafePrefix() preserves its historical short-prefix fallback for
+  // callers with unusual titles. Exact lookup must still refuse that fallback
+  // if it contains a malformed delimiter; otherwise the supposedly safe query
+  // can reintroduce the very bracket failure that disqualified the full title.
+  if (matchExactTitle
+      && !exactTitlePhrase
+      && stripUnbalancedBracketTail(safePrefix) !== safePrefix) return null;
+  const searchTitle = matchExactTitle ? (exactTitlePhrase ?? safePrefix) : safePrefix;
   const searchedIssues = ghIssueList(state, [
-    '--search', `in:title "${safePrefix.replace(/"/g, '\\"')}"`,
-    '--limit', String(searchLimit),
+    '--search', `in:title "${searchTitle.replace(/"/g, '\\"')}"`,
+    '--limit', String(candidateSearchLimit),
   ]);
   if (searchedIssues === null) return null;
   const viaSearch = matching(searchedIssues);
@@ -532,6 +571,14 @@ function searchIssuesByTitlePrefix(
   const listedIssues = ghIssueList(state, ['--limit', String(LISTING_FALLBACK_LIMIT)]);
   if (listedIssues === null) return null;
   const viaListing = matching(listedIssues);
+  // GitHub search may truncate an exact-title phrase even at the wider limit.
+  // If neither the search nor the immediate-consistency listing found an exact
+  // title and search filled its window, the result is unknown, not "no issue";
+  // callers must not create a duplicate from an inconclusive lookup.
+  if (matchExactTitle
+      && searchedIssues.length >= candidateSearchLimit
+      && viaSearch.length === 0
+      && viaListing.length === 0) return null;
   // Stable family keys can match several legacy OPEN trackers. Even if search
   // returns an older hit, its eventually-consistent page may still omit the
   // issue created by the latest run. Merge both views and order by issue number
