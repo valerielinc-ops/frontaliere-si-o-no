@@ -860,6 +860,13 @@ function matchPreviousTicino(row, previous) {
   return sameStreet[0]?.score >= 12 ? sameStreet[0].candidate : undefined;
 }
 
+/**
+ * Build canonical Ticino records. A caller-supplied `usedSlugs` Set is mutated
+ * with every emitted slug so one registry can allocate several supplemental
+ * records without collisions. When both `previous` and `usedSlugs` are passed,
+ * the set must contain only slugs owned outside `previous`; matching previous
+ * records retain their historical slug through the identity reconciliation.
+ */
 export function buildTicinoCompleteRecords(pdfRows, {
   previous = [],
   fetchedAt,
