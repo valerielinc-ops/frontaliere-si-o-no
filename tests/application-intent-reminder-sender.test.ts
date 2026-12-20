@@ -225,16 +225,19 @@ describe('application-intent reminder sender — main()', () => {
     const olderDuplicate = {
       ...job(1),
       slug: 'intent-older-route',
+      slugByLocale: { it: 'intent-older-route' },
       firstSeenAt: new Date(now - 2 * DAY).toISOString(),
     };
     const newestDuplicate = {
       ...job(1),
       slug: 'intent-current-route',
+      slugByLocale: { it: 'intent-current-route' },
       firstSeenAt: new Date(now - DAY).toISOString(),
     };
     const expiredDuplicate = {
       ...job(1),
       slug: 'intent-expired-route',
+      slugByLocale: { it: 'intent-expired-route' },
       firstSeenAt: new Date(now).toISOString(),
       expiredAt: new Date(now - DAY).toISOString(),
     };

@@ -214,16 +214,19 @@ describe('saved-jobs digest — activated by a save, stopped by its own link', (
     const olderDuplicate = {
       ...listing,
       slug: 'saved-job-older-route',
+      slugByLocale: { it: 'saved-job-older-route' },
       firstSeenAt: new Date(now - 2 * 86400000).toISOString(),
     };
     const newestDuplicate = {
       ...listing,
       slug: 'saved-job-current-route',
+      slugByLocale: { it: 'saved-job-current-route' },
       firstSeenAt: new Date(now - 86400000).toISOString(),
     };
     const expiredDuplicate = {
       ...listing,
       slug: 'saved-job-expired-route',
+      slugByLocale: { it: 'saved-job-expired-route' },
       firstSeenAt: new Date(now).toISOString(),
       expiredAt: new Date(now - 86400000).toISOString(),
     };
