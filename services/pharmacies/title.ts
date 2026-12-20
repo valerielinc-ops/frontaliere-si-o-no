@@ -1,10 +1,8 @@
 import type { Pharmacy } from './types';
 
 const ITALIAN_COMPANY_FORM = String.raw`(?:S\.?\s*A\.?\s*S\.?|S\.?\s*R\.?\s*L\.?|S\.?\s*N\.?\s*C\.?)`;
-const TERMINAL_COMPANY_CLAUSE_RE = new RegExp(
-  String.raw`(?:\s+${ITALIAN_COMPANY_FORM}\s+della\s+.+\s+${ITALIAN_COMPANY_FORM}|\s+&\s*C\.?\s*${ITALIAN_COMPANY_FORM}|\s+${ITALIAN_COMPANY_FORM})\s*$`,
-  'i',
-);
+const TERMINAL_COMPANY_FORM_RE = new RegExp(String.raw`\s+${ITALIAN_COMPANY_FORM}\s*$`, 'i');
+const TERMINAL_COMPANY_PARTNERSHIP_RE = new RegExp(String.raw`\s+&\s*C\.?\s*${ITALIAN_COMPANY_FORM}\s*$`, 'i');
 
 function trimDanglingTitleSeparator(value: string): string {
   return value.replace(/[\s,&;:–—-]+$/u, '').trimEnd();
@@ -17,14 +15,34 @@ function trimDanglingTitleSeparator(value: string): string {
  */
 export function pharmacyNameForSeo(name: string): string {
   const clean = String(name || '').replace(/\s+/g, ' ').trim();
-  const shortened = clean
+  let shortened = clean
     .replace(/\s+DEL\s+DOTT\.?\s+.*$/i, '')
-    .replace(/\s+DOTT\.?\s+.*$/i, '')
-    // Match only a terminal legal-company clause. This single anchored pass
-    // handles direct forms, "& C." forms, and the two-form ownership chain;
-    // ordinary near-matches stay intact without extra per-name scans.
-    .replace(TERMINAL_COMPANY_CLAUSE_RE, '')
-    .trim();
+    .replace(/\s+DOTT\.?\s+.*$/i, '');
+
+  // Use only exact terminal legal-form matches; ordinary near-matches remain
+  // intact and the common no-suffix path avoids ownership-clause processing.
+  const partnership = TERMINAL_COMPANY_PARTNERSHIP_RE.exec(shortened);
+  if (partnership) shortened = shortened.slice(0, partnership.index).trimEnd();
+
+  const terminalForm = TERMINAL_COMPANY_FORM_RE.exec(shortened);
+  if (terminalForm) {
+    const ownerDelimiter = ' della ';
+    const ownerDelimiterIndex = shortened.toLowerCase().lastIndexOf(ownerDelimiter, terminalForm.index);
+    if (ownerDelimiterIndex >= 0) {
+      const beforeOwnerName = shortened.slice(0, ownerDelimiterIndex);
+      const ownerForm = TERMINAL_COMPANY_FORM_RE.exec(beforeOwnerName);
+      const ownerName = shortened.slice(ownerDelimiterIndex + ownerDelimiter.length, terminalForm.index).trim();
+      if (ownerForm && ownerName) {
+        shortened = beforeOwnerName.slice(0, ownerForm.index).trimEnd();
+      } else {
+        shortened = shortened.slice(0, terminalForm.index).trimEnd();
+      }
+    } else {
+      shortened = shortened.slice(0, terminalForm.index).trimEnd();
+    }
+  }
+
+  shortened = shortened.trim();
   return shortened || clean;
 }
 
