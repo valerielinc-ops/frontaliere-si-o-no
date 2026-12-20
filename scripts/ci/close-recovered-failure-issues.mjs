@@ -178,6 +178,9 @@ const DRY_RUN = process.argv.includes('--dry-run');
 // background-step identifier — see the module docstring above.
 export const TITLE_RE = /^(?:Workflow|Crawler|CI) Failure: (.+)$/;
 export const CRAWLER_STEP_RE = /^Run (.+)$/;
+// Kept local because this reconciler is an identical corpus-loop twin with a
+// deliberately bounded import graph.
+const CORPUS_RUNNER_ISSUE_LABEL = 'corpus-runner';
 const REPO = process.env.GH_REPO || process.env.GITHUB_REPOSITORY || '';
 // I crawler vengono ancora definiti nel sito, ma dopo la migrazione cross-repo le
 // loro run possono vivere nel corpus. Il workflow del sito imposta questo override;
@@ -189,6 +192,21 @@ export const CORPUS_ACCOUNT_PAUSED = process.env.CORPUS_ACCOUNT_PAUSED === 'true
 const CRAWLER_RUN_GH_TOKEN = process.env.CRAWLER_RUN_GH_TOKEN
   || process.env.CORPUS_GITHUB_PAT
   || '';
+
+/**
+ * The generic reconciler owns GitHub Actions histories. Cloud Run corpus-runner
+ * alarms share a failure-title prefix but have a separate owner and recovery
+ * signal; they must not be looked up as Actions workflows by title.
+ */
+export function isGitHubActionsFailureIssue(issue) {
+  if (!TITLE_RE.test(String(issue?.title ?? ''))) return false;
+  const labels = Array.isArray(issue?.labels)
+    ? issue.labels.map((label) => (typeof label === 'string' ? label : label?.name))
+      .filter((label) => typeof label === 'string')
+      .map((label) => label.trim().toLowerCase())
+    : [];
+  return !labels.includes(CORPUS_RUNNER_ISSUE_LABEL);
+}
 
 function isCrossRepositoryRun(repo, issueRepo = REPO, runRepo = CRAWLER_RUN_REPO) {
   return Boolean(repo && runRepo && repo === runRepo && repo !== issueRepo);
@@ -864,8 +882,8 @@ function listFailureIssues() {
     '--json', 'number,title,body,createdAt,labels', ...repoFlag(),
   ]);
   return JSON.parse(out)
-    .map((i) => ({ issue: i, m: TITLE_RE.exec(i.title) }))
-    .filter(({ m }) => m)
+    .filter(isGitHubActionsFailureIssue)
+    .map((issue) => ({ issue, m: TITLE_RE.exec(issue.title) }))
     .map(({ issue, m }) => ({
       number: issue.number,
       title: issue.title,
