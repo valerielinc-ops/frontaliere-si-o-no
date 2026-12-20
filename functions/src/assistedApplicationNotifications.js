@@ -123,6 +123,15 @@ function wasSentToOwner(order, key, audience) {
     && order.paymentStatus !== 'paid' && order.submissionStatus !== 'withdrawn';
 }
 
+const MAX_CORRECTION_ATTEMPTS = 3;
+const CORRECTION_RETRY_DELAY_MS = 60 * 60 * 1000;
+
+function correctionNeedsRetry(entry, nowMs) {
+  return entry.status === 'failed' && entry.providerStatus === 'failed'
+    && !entry.misdelivered.resentAt && (entry.misdelivered.attempts ?? 1) < MAX_CORRECTION_ATTEMPTS
+    && nowMs - timestampMillis(entry.failedAt) >= CORRECTION_RETRY_DELAY_MS;
+}
+
 function isCustomerAudience(key, audience) {
   if (audience === 'customer') return true;
   if (audience === 'owner') return false;
@@ -1346,11 +1355,17 @@ async function claimNotification(db, orderRef, key, nowMs, { force = false, elig
     const order = snapshot.data() || {};
     if (eligible && !(await eligible(order, transaction))) return { ok: false, reason: 'ineligible' };
     const current = order.notifications?.[key] || null;
-    // Claim the correction atomically. An interrupted correction has an unknown outcome.
-    if (current?.misdelivered) return { ok: false, reason: 'correction_already_claimed', order };
-    const misdelivered = eligible && wasSentToOwner(order, key, audience)
-      ? { to: 'owner', at: current.sentAt ?? current.providerAcceptedAt ?? null, resentAt: null }
-      : null;
+    // A correction can only be reclaimed after a definitive failure.
+    const previousCorrection = current?.misdelivered;
+    if (previousCorrection && (!eligible || !correctionNeedsRetry(current, nowMs)
+      || order.paymentStatus === 'paid' || order.submissionStatus === 'withdrawn')) {
+      return { ok: false, reason: 'correction_already_claimed', order };
+    }
+    const misdelivered = previousCorrection
+      ? { ...previousCorrection, attempts: (previousCorrection.attempts ?? 1) + 1 }
+      : eligible && wasSentToOwner(order, key, audience)
+        ? { to: 'owner', at: current.sentAt ?? current.providerAcceptedAt ?? null, resentAt: null, attempts: 1 }
+        : null;
     if (!misdelivered && hasTerminalDeliveryEvidence(current?.deliveryStatus)) {
       if (current.status !== 'sent' || current.providerStatus !== 'accepted') {
         transaction.set(orderRef, {
@@ -1636,7 +1651,8 @@ export async function sendPendingPaymentDigest({
 
 /** Never delivered, failed, or claimed by a process that died mid-send. */
 export function notificationNeedsRetry(entry, nowMs = Date.now()) {
-  if (entry?.misdelivered || hasTerminalDeliveryEvidence(entry?.deliveryStatus)) return false;
+  if (hasTerminalDeliveryEvidence(entry?.deliveryStatus)) return false;
+  if (entry?.misdelivered) return correctionNeedsRetry(entry, nowMs);
   if (!entry || entry.status === 'failed') return true;
   return entry.status === 'sending' && nowMs - (timestampMillis(entry.claimedAt) || 0) >= CLAIM_TTL_MS;
 }

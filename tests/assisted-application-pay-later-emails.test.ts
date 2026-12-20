@@ -517,7 +517,7 @@ it.each(LOCALES)('renders all automated candidate templates with pay later in %s
   }
 });
 
-it.each(['owner', 'customer', 'paid', 'withdrawn'] as const)('sweep corrects a due misdelivery once (%s)', async (scenario) => {
+function seedMisdelivery(scenario = 'owner') {
   const key = NOTIFICATION_KEYS.customerChargeDeclined1;
   const order = payLaterOrder({
     paymentStatus: scenario === 'paid' ? 'paid' : 'authorized',
@@ -535,6 +535,11 @@ it.each(['owner', 'customer', 'paid', 'withdrawn'] as const)('sweep corrects a d
     ...order,
     notifications: { [key]: entry, customer_intro: { status: 'sent' }, owner_new_order: { status: 'sent' } },
   };
+  return { key, order, entry };
+}
+
+it.each(['owner', 'customer', 'paid', 'withdrawn'] as const)('sweep corrects a due misdelivery once (%s)', async (scenario) => {
+  const { key, order, entry } = seedMisdelivery(scenario);
   await runAssistedApplicationNotificationSweep({ db, nowMs: NOW });
   await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + HOUR });
   if (scenario === 'owner') {
@@ -548,4 +553,30 @@ it.each(['owner', 'customer', 'paid', 'withdrawn'] as const)('sweep corrects a d
     expect(sentKeys()).toEqual([]);
     expect(store['order-1'].notifications[key]).toEqual(entry);
   }
+});
+
+it.each([
+  { scenario: 'provider recovery', ambiguous: false, recovers: true, attempts: 2 },
+  { scenario: 'ambiguous delivery', ambiguous: true, recovers: true, attempts: 1 },
+  { scenario: 'persistent rejection', ambiguous: false, recovers: false, attempts: 3 },
+])('bounds correction retries after $scenario', async ({ ambiguous, recovers, attempts }) => {
+  const { key, order, entry } = seedMisdelivery();
+  const rejection = { sent: [], ambiguous: [], failed: [{ error: 'provider_error', ambiguousDelivery: ambiguous }] };
+  if (recovers) sendEmailCascade.mockResolvedValueOnce(rejection);
+  else sendEmailCascade.mockResolvedValue(rejection);
+
+  await runAssistedApplicationNotificationSweep({ db, nowMs: NOW });
+  await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + 1 });
+  expect(sentKeys()).toEqual([key]);
+  for (let hour = 1; hour <= 4; hour += 1) {
+    await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + hour * HOUR });
+  }
+
+  expect(sentKeys()).toEqual(Array(attempts).fill(key));
+  for (const call of sendEmailCascade.mock.calls) expect(call[0][0].payload.to).toEqual([order.customerEmail]);
+  expect(store['order-1'].notifications[key]).toMatchObject({
+    attempts,
+    status: ambiguous ? 'ambiguous' : recovers ? 'sent' : 'failed',
+    misdelivered: { at: entry.sentAt, resentAt: recovers && !ambiguous ? new Date(NOW + HOUR) : null },
+  });
 });
