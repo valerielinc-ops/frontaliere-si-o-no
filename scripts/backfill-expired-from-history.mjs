@@ -998,15 +998,19 @@ export function processSlice(sliceFile, {
     const source = `backfill-expired-from-history/${sliceFile}`;
     if (compareExpiredAt(previous.expiredAt, entry.expiredAt) < 0) {
       let routeCapRefused = false;
+      let routeOwnershipRefused = false;
       mergeExpiredRouteEvidence(
         entry,
         previous,
         source,
-        { onLegacyRouteCapRefusal: () => { routeCapRefused = true; } },
+        {
+          onLegacyRouteCapRefusal: () => { routeCapRefused = true; },
+          onUnresolvedRouteOwnershipRefusal: () => { routeOwnershipRefused = true; },
+        },
       );
       // The existing record remains the proven owner of its older routes;
       // replacing it would turn a cap refusal into an archive 404.
-      if (routeCapRefused) return false;
+      if (routeCapRefused || routeOwnershipRefused) return false;
       identityIndex.remove(previous);
       mergeSourceIdentityHistory(entry, previous);
       bySlug.set(slotKey, entry);
@@ -1015,7 +1019,13 @@ export function processSlice(sliceFile, {
       return false;
     }
     identityIndex.update(previous, () => {
-      const routeEvidenceChanged = mergeExpiredRouteEvidence(previous, entry, source);
+      let routeOwnershipRefused = false;
+      const routeEvidenceChanged = mergeExpiredRouteEvidence(previous, entry, source, {
+        onUnresolvedRouteOwnershipRefusal: () => { routeOwnershipRefused = true; },
+      });
+      // Do not merge source identities when route ownership could not be
+      // proven: that would make the unknown canton look like an owned route.
+      if (routeOwnershipRefused) return false;
       const sourceIdentityChanged = mergeSourceIdentityHistory(previous, entry);
       if (routeEvidenceChanged || sourceIdentityChanged) recoveredFromHistory++;
     });

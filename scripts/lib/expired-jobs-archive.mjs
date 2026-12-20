@@ -61,6 +61,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..', '..');
 const DEFAULT_EXPIRED_SLICES_DIR = path.join(ROOT, 'data', 'jobs', 'expired', 'by-crawler');
+const UNRESOLVED_ROUTE_OWNERSHIP_CODE = 'UNRESOLVED_ROUTE_OWNERSHIP';
+
+function isUnresolvedRouteOwnershipRefusal(error) {
+  return error?.code === UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+}
 
 /**
  * Build an expired-job archive entry from a job object. Preserves the fields
@@ -432,7 +437,11 @@ export function repairExpiredRoutesAgainstActive(expiredJobs, activeJobs, {
         progressed = true;
         changed += 1;
         repairedRoutes += 1;
-        if (details.length < 20) details.push(`${routeKey} → ${locale}:${replacement}`);
+        if (details.length < 20) {
+          const replacementPath = jobDetailOwnershipPathsFor(locale, replacement, expiredJob, { expired: true })
+            ?.paths[0] || `unresolved:${JSON.stringify([locale, replacement])}`;
+          details.push(`${routeKey} → ${replacementPath}`);
+        }
       }
       if (!progressed) break;
     }
@@ -654,7 +663,11 @@ function repairExpiredRoutesWithinArchiveObserved(
         progressed = true;
         changed += 1;
         repairedRoutes += 1;
-        if (details.length < 20) details.push(`${routeKey} → ${locale}:${replacement}`);
+        if (details.length < 20) {
+          const replacementPath = jobDetailOwnershipPathsFor(locale, replacement, entry, { expired: true })
+            ?.paths[0] || `unresolved:${JSON.stringify([locale, replacement])}`;
+          details.push(`${routeKey} → ${replacementPath}`);
+        }
       }
       if (!progressed) break;
     }
@@ -747,13 +760,14 @@ export function mergeSourceIdentityHistory(survivor, removed) {
  *
  * @param {object} [options]
  * @param {(error: Error) => void} [options.onLegacyRouteCapRefusal]
+ * @param {(error: Error) => void} [options.onUnresolvedRouteOwnershipRefusal]
  * @returns {boolean} whether route evidence or context changed
  */
 export function mergeExpiredRouteEvidence(
   survivor,
   historical,
   source = 'expired-route-evidence',
-  { onLegacyRouteCapRefusal } = {},
+  { onLegacyRouteCapRefusal, onUnresolvedRouteOwnershipRefusal } = {},
 ) {
   if (!survivor || typeof survivor !== 'object' || !historical || typeof historical !== 'object') {
     return false;
@@ -784,6 +798,10 @@ export function mergeExpiredRouteEvidence(
   } catch (error) {
     if (isLegacyRouteCapRefusal(error)) {
       onLegacyRouteCapRefusal?.(error);
+      return false;
+    }
+    if (isUnresolvedRouteOwnershipRefusal(error)) {
+      onUnresolvedRouteOwnershipRefusal?.(error);
       return false;
     }
     throw error;
@@ -832,13 +850,17 @@ export function mergeExpiredRouteEvidence(
  */
 export function carryReplacedExpiredEntry(entry, previous, source) {
   let routeCapRefused = false;
+  let routeOwnershipRefused = false;
   mergeExpiredRouteEvidence(
     entry,
     previous,
     source,
-    { onLegacyRouteCapRefusal: () => { routeCapRefused = true; } },
+    {
+      onLegacyRouteCapRefusal: () => { routeCapRefused = true; },
+      onUnresolvedRouteOwnershipRefusal: () => { routeOwnershipRefused = true; },
+    },
   );
-  if (routeCapRefused) return false;
+  if (routeCapRefused || routeOwnershipRefused) return false;
   mergeSourceIdentityHistory(entry, previous);
   return true;
 }
@@ -1505,8 +1527,10 @@ export function transferSlugHistory(
     const unresolved = jobDetailOwnershipRouteClaimsFor(record, { expired: true })
       .filter((claim) => !claim.resolved);
     if (unresolved.length > 0) {
-      throw new Error(`${source}: ${label} has unresolved route canton ownership: ${unresolved
+      const error = new Error(`${source}: ${label} has unresolved route canton ownership: ${unresolved
         .map((claim) => `${claim.locale}:${claim.slug}`).join(', ')}`);
+      error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+      throw error;
     }
   }
   const storedCantonFor = (record, locale, slug) => {
