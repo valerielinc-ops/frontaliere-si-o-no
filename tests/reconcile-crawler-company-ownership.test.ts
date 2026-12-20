@@ -40,6 +40,7 @@ import {
   archiveRemovedJobsToSlice,
   collapseDuplicateRouteEntries,
 } from '../scripts/lib/expired-jobs-archive.mjs';
+import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { COMPANY_HQ } from '../scripts/lib/crawler-location-config.mjs';
 import { resolveBrandCanonical } from '../build-plugins/shared/brandCanonicalMap.mjs';
 import { SKIP_LIVE_DATA } from './helpers/live-data';
@@ -63,6 +64,7 @@ interface FixtureJob {
   companyDomain: string;
   url: string;
   slug: string;
+  canton: string;
   slugByLocale: Record<string, string>;
   previousSlugs: string[];
   previousSlugsByLocale: Record<string, string[]>;
@@ -76,11 +78,20 @@ function job(key: string, id: string, slug: string): FixtureJob {
     companyDomain: `${key}.ch`,
     url: `https://jobs.example/${id}/00000000-0000-4000-8000-${id.padStart(12, '0')}`,
     slug,
+    canton: 'TI',
     slugByLocale: { it: slug, de: `${slug}-de` },
     previousSlugs: [`${slug}-legacy`],
     previousSlugsByLocale: { de: [`${slug}-alt-de`] },
   };
 }
+
+const routeKey = (locale: string, slug: string, canton = 'TI') =>
+  jobDetailOwnershipPathsFor(locale, slug, {
+    slug,
+    slugByLocale: { [locale]: slug },
+    canton,
+    expiredAt: '2026-09-01T00:00:00.000Z',
+  }, { expired: true })?.paths[0];
 
 describe('issue #6759 reconciliation', () => {
   it('covers all 18 live duplicate pairs exactly once', () => {
@@ -169,6 +180,7 @@ describe('issue #6759 reconciliation', () => {
     const entry = (slug: string, expiredAt: string, previousSlugs: string[] = []) => ({
       slug,
       companyKey: 'acme',
+      canton: 'TI',
       expiredAt,
       slugByLocale: { it: slug, de: `${slug}-de` },
       previousSlugs,
@@ -187,9 +199,9 @@ describe('issue #6759 reconciliation', () => {
     expect(collapsed.entries[0].slug).toBe('fachfrau-gesundheit-80-100');
     // …and still serves the route of the record it absorbed.
     const served = new Set(collapsed.entries[0] ? [...localeRouteKeys(collapsed.entries[0])] : []);
-    expect(served.has('it:fachfrau-gesundheit-hoch')).toBe(true);
-    expect(served.has('de:fachfrau-gesundheit-hoch-de')).toBe(true);
-    expect(served.has('it:fachfrau-gesundheit-kssg-ch')).toBe(true);
+    expect(served.has(routeKey('it', 'fachfrau-gesundheit-hoch')!)).toBe(true);
+    expect(served.has(routeKey('de', 'fachfrau-gesundheit-hoch-de')!)).toBe(true);
+    expect(served.has(routeKey('it', 'fachfrau-gesundheit-kssg-ch')!)).toBe(true);
 
     // Distinct routes are never merged, and a different company is never
     // collapsed into this one even when the slug collides (issue #3734 class).
@@ -316,12 +328,13 @@ describe('issue #6759 reconciliation', () => {
     }
   });
 
-  it('audits previous-route overlap across distinct slices, without cross-company false positives', () => {
-    const make = (companyKey: string, slug: string, file: string) => ({
+  it('audits exact emitted paths across slices and keeps different canton routes distinct', () => {
+    const make = (companyKey: string, slug: string, canton: string, file: string) => ({
       file,
       jobs: [{
         slug,
         companyKey,
+        canton,
         expiredAt: '2026-09-01T00:00:00.000Z',
         slugByLocale: { it: slug },
         previousSlugsByLocale: { de: ['shared-previous-route'] },
@@ -329,15 +342,40 @@ describe('issue #6759 reconciliation', () => {
     });
 
     const report = auditExpiredArchiveRouteOverlaps([
-      make('grouped-company', 'first', 'group-a.json'),
-      make('grouped-company', 'second', 'group-b.json'),
-      make('other-company', 'second', 'group-c.json'),
+      make('grouped-company', 'first', 'TI', 'group-a.json'),
+      make('grouped-company', 'second', 'ZH', 'group-b.json'),
+      make('other-company', 'third', 'TI', 'group-c.json'),
     ]);
 
     expect(report.crossSliceDuplicateRoutes).toHaveLength(1);
     expect(report.crossSliceDuplicateRoutes[0]).toMatchObject({
-      route: 'de:shared-previous-route',
-      files: ['group-a.json', 'group-b.json'],
+      route: '/de/jobs-im-tessin/shared-previous-route',
+      files: ['group-a.json', 'group-c.json'],
+    });
+  });
+
+  it('fails closed when an unknown canton can overlap a known emitted route', () => {
+    const make = (file: string, canton?: string) => ({
+      file,
+      jobs: [{
+        slug: 'posting',
+        companyKey: 'same-company',
+        ...(canton ? { canton } : {}),
+        expiredAt: '2026-09-01T00:00:00.000Z',
+        slugByLocale: { it: 'posting' },
+        previousSlugsByLocale: { de: ['shared-route'] },
+      }],
+    });
+
+    const report = auditExpiredArchiveRouteOverlaps([
+      make('unknown.json'),
+      make('known.json', 'TI'),
+    ]);
+
+    expect(report.crossSliceDuplicateRoutes).toHaveLength(1);
+    expect(report.crossSliceDuplicateRoutes[0]).toMatchObject({
+      route: 'unresolved:["de","shared-route"]',
+      files: ['known.json', 'unknown.json'],
     });
   });
 
@@ -382,9 +420,9 @@ describe('issue #6759 reconciliation', () => {
       expect(written).toHaveLength(1);
       expect(written[0].slug).toBe('newer');
       expect([...localeRouteKeys(written[0])]).toEqual(expect.arrayContaining([
-        'it:older',
-        'it:newer',
-        'de:shared-route',
+        routeKey('it', 'older'),
+        routeKey('it', 'newer'),
+        routeKey('de', 'shared-route'),
       ]));
     } finally {
       rmSync(dir, { recursive: true, force: true });
@@ -434,9 +472,9 @@ describe('issue #6759 reconciliation', () => {
       expect(writtenFirst).toHaveLength(1);
       expect(writtenSecond).toEqual([]);
       expect([...localeRouteKeys(writtenFirst[0])]).toEqual(expect.arrayContaining([
-        'it:first',
-        'it:second',
-        'de:shared-route',
+        routeKey('it', 'first'),
+        routeKey('it', 'second'),
+        routeKey('de', 'shared-route'),
       ]));
     } finally {
       rmSync(dir, { recursive: true, force: true });
@@ -449,6 +487,7 @@ describe('issue #6759 reconciliation', () => {
     const entry = (companyKey: string, slug: string, expiredDaysAgo: number) => ({
       slug,
       companyKey,
+      canton: 'TI',
       expiredAt: daysAgo(expiredDaysAgo),
       slugByLocale: { it: slug },
       previousSlugsByLocale: { de: [`${companyKey}-shared-route`] },
@@ -493,6 +532,7 @@ describe('issue #6759 reconciliation', () => {
     const entry = (slug: string, expiredAt: string, previousSlugs: string[] = []) => ({
       slug,
       companyKey: 'acme',
+      canton: 'TI',
       expiredAt,
       slugByLocale: { it: slug },
       previousSlugs,
@@ -525,6 +565,7 @@ describe('issue #6759 reconciliation', () => {
     const deep = (slug: string, expiredAt: string, from: number) => ({
       slug,
       companyKey: 'acme',
+      canton: 'TI',
       expiredAt,
       slugByLocale: { it: slug },
       previousSlugs: ['shared-history-slug', ...Array.from({ length: 90 }, (_, i) => `legacy-${from + i}`)],
@@ -620,7 +661,10 @@ describe('issue #6759 reconciliation', () => {
     for (const entry of [heldNewest, heldOlder]) {
       expect([...localeRouteKeys(entry)].sort()).toEqual(heldRoutesBefore.get(entry.slug));
     }
-    expect([...localeRouteKeys(thirdParty)].sort()).toEqual(['de:held-evicted-0', 'it:third-party']);
+    expect([...localeRouteKeys(thirdParty)].sort()).toEqual([
+      routeKey('de', 'held-evicted-0'),
+      routeKey('it', 'third-party'),
+    ].sort());
   });
 
   it('leaves a cap-refused sweep slice unchanged, including its order', () => {
@@ -752,7 +796,7 @@ describe('issue #6759 reconciliation', () => {
     expect(isLegacyRouteCapRefusal(thrown)).toBe(true);
     // Il cap ha rifiutato: la voce non e' stata scritta oltre il limite.
     expect(job.previousSlugs).toHaveLength(LEGACY_PREV_SLUGS_CAP);
-    expect(localeRouteKeys(job).has('it:active-route')).toBe(true);
+    expect(localeRouteKeys(job, { expired: false }).has(routeKey('it', 'active-route')!)).toBe(true);
 
     // Un guasto qualunque con lo STESSO messaggio non e' un rifiuto del cap.
     const impostor = new Error((thrown as Error).message);
@@ -1223,7 +1267,7 @@ describe('issue #6759 reconciliation', () => {
     const b = { slug: 'other-slug', slugByLocale: { it: 'other-slug', de: 'shared-slug' } };
 
     expect(() => assertNoDuplicateRoutesWithin([a, b], 'canonical merge'))
-      .toThrow('canonical merge: route de:shared-slug is owned by more than one job');
+      .toThrow('canonical merge: route /de/jobs-im-tessin/shared-slug is owned by more than one job');
     expect(() => assertNoDuplicateRoutesWithin([a], 'canonical merge')).not.toThrow();
   });
 

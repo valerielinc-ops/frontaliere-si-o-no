@@ -43,7 +43,6 @@ import { mergeUrlKey } from './lib/job-url-key.mjs';
 import {
   collapseDuplicateRouteEntries,
   createSameIdentityArchiveIndex,
-  localeRouteKeys,
   mergeExpiredRouteEvidence,
   mergeSourceIdentityHistory,
   normalizeExpiredEntryTitles,
@@ -66,7 +65,10 @@ import {
 } from './lib/job-identity.mjs';
 import { ambiguousJobIdentities, createFirstSeenMetadataIndex } from './lib/first-seen-history.mjs';
 import { isHeldFromPublication } from './lib/translation-publication-hold.mjs';
-import { jobDetailOwnershipPathsFor } from './lib/published-slug-stability.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+} from './lib/published-slug-stability.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -285,8 +287,10 @@ export function discoverHistoryBlobRefs(initialPaths, {
 
   const commitBySha = new Map();
   const eventByRef = new Map();
-  for (const commit of parsedCommits) {
-    commitBySha.set(commit.sha, { sha: commit.sha, timestamp: commit.timestamp });
+  for (const [logOrder, commit] of parsedCommits.entries()) {
+    if (!commitBySha.has(commit.sha)) {
+      commitBySha.set(commit.sha, { sha: commit.sha, timestamp: commit.timestamp, logOrder });
+    }
     for (const change of commit.changes) {
       if (change.status === 'D') continue;
       const changedPath = change.status === 'R' ? change.paths[1] : change.paths.at(-1);
@@ -299,9 +303,10 @@ export function discoverHistoryBlobRefs(initialPaths, {
     }
   }
 
-  const commits = [...commitBySha.values()].sort((a, b) =>
-    b.timestamp - a.timestamp || (a.sha < b.sha ? -1 : a.sha > b.sha ? 1 : 0));
-  const commitOrder = new Map(commits.map((commit, index) => [commit.sha, index]));
+  const orderedCommits = [...commitBySha.values()].sort((a, b) =>
+    b.timestamp - a.timestamp || a.logOrder - b.logOrder);
+  const commitOrder = new Map(orderedCommits.map((commit, index) => [commit.sha, index]));
+  const commits = orderedCommits.map(({ logOrder: _logOrder, ...commit }) => commit);
   const events = [...eventByRef.values()].sort((a, b) =>
     (commitOrder.get(a.sha) ?? 0) - (commitOrder.get(b.sha) ?? 0)
       || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
@@ -448,23 +453,27 @@ function archiveEntryKey(record) {
 function hasSamePostingAcrossDistinctPaths(entry, records, isAmbiguousIdentity) {
   const entryIdentities = routeOwnerIdentities(entry);
   if (entryIdentities.size === 0) return false;
-  const entryRoutes = new Map();
-  for (const localeSlugKey of localeRouteKeys(entry)) {
-    const separator = localeSlugKey.indexOf(':');
-    const locale = localeSlugKey.slice(0, separator);
-    const slug = localeSlugKey.slice(separator + 1);
-    const ownership = jobDetailOwnershipPathsFor(locale, slug, entry, { expired: true });
-    entryRoutes.set(localeSlugKey, ownership ? JSON.stringify(ownership.paths) : null);
-  }
+  const byLocaleSlug = (claims) => {
+    const grouped = new Map();
+    for (const claim of claims) {
+      const key = `${claim.locale}:${claim.slug}`;
+      const group = grouped.get(key) || { unresolved: false, paths: new Set() };
+      if (!claim.resolved) group.unresolved = true;
+      else if (claim.path) group.paths.add(claim.path);
+      grouped.set(key, group);
+    }
+    return grouped;
+  };
+  const entryRoutes = byLocaleSlug(jobDetailOwnershipRouteClaimsFor(entry, { expired: true }));
+  const signature = (group) => group.unresolved
+    ? null
+    : JSON.stringify([...group.paths].sort());
   for (const record of records) {
     if (!sameProvenRouteOwner(entry, record, isAmbiguousIdentity)) continue;
-    for (const localeSlugKey of localeRouteKeys(record)) {
-      if (!entryRoutes.has(localeSlugKey)) continue;
-      const separator = localeSlugKey.indexOf(':');
-      const locale = localeSlugKey.slice(0, separator);
-      const slug = localeSlugKey.slice(separator + 1);
-      const ownership = jobDetailOwnershipPathsFor(locale, slug, record, { expired: true });
-      if (!ownership || entryRoutes.get(localeSlugKey) !== JSON.stringify(ownership.paths)) return true;
+    const otherRoutes = byLocaleSlug(jobDetailOwnershipRouteClaimsFor(record, { expired: true }));
+    for (const [localeSlugKey, routeClaims] of entryRoutes) {
+      if (!otherRoutes.has(localeSlugKey)) continue;
+      if (signature(routeClaims) !== signature(otherRoutes.get(localeSlugKey))) return true;
     }
   }
   return false;
@@ -490,18 +499,18 @@ export function collapseBackfillArchiveCandidates(records) {
   const facts = records.map((record) => {
     const paths = new Set();
     const byLocaleSlug = new Map();
-    for (const localeSlugKey of localeRouteKeys(record)) {
-      const separator = localeSlugKey.indexOf(':');
-      const locale = localeSlugKey.slice(0, separator);
-      const slug = localeSlugKey.slice(separator + 1);
-      const ownership = jobDetailOwnershipPathsFor(locale, slug, record, { expired: true });
-      if (!ownership) {
-        byLocaleSlug.set(localeSlugKey, null);
-        continue;
+    for (const claim of jobDetailOwnershipRouteClaimsFor(record, { expired: true })) {
+      const localeSlugKey = `${claim.locale}:${claim.slug}`;
+      const group = byLocaleSlug.get(localeSlugKey) || { unresolved: false, paths: new Set() };
+      if (!claim.resolved) group.unresolved = true;
+      else if (claim.path) {
+        group.paths.add(claim.path);
+        paths.add(claim.path);
       }
-      const signature = JSON.stringify(ownership.paths);
-      byLocaleSlug.set(localeSlugKey, signature);
-      for (const route of ownership.paths) paths.add(route);
+      byLocaleSlug.set(localeSlugKey, group);
+    }
+    for (const [key, group] of byLocaleSlug) {
+      byLocaleSlug.set(key, group.unresolved ? null : JSON.stringify([...group.paths].sort()));
     }
     return { paths, byLocaleSlug };
   });
@@ -562,15 +571,9 @@ export function collapseBackfillArchiveCandidates(records) {
 function duplicateExpiredRouteKeys(records) {
   const holdersByPath = new Map();
   for (const record of records) {
-    for (const localeSlugKey of localeRouteKeys(record)) {
-      const separator = localeSlugKey.indexOf(':');
-      const locale = localeSlugKey.slice(0, separator);
-      const slug = localeSlugKey.slice(separator + 1);
-      const ownership = jobDetailOwnershipPathsFor(locale, slug, record, { expired: true });
-      if (!ownership) continue;
-      for (const route of ownership.paths) {
-        holdersByPath.set(route, (holdersByPath.get(route) || 0) + 1);
-      }
+    for (const claim of jobDetailOwnershipRouteClaimsFor(record, { expired: true })) {
+      if (!claim.resolved || !claim.path) continue;
+      holdersByPath.set(claim.path, (holdersByPath.get(claim.path) || 0) + 1);
     }
   }
   return [...holdersByPath.entries()].filter(([, count]) => count > 1).map(([route]) => route);
@@ -594,32 +597,19 @@ function routeOwnersByKey(records) {
       identities = routeOwnerIdentities(record);
       identitiesByRecord.set(record, identities);
     }
-    const localeSlugKeys = new Set(localeRouteKeys(record || {}));
-    if (source === 'active' && record?.slug && record?.slugByLocale?.it
-      && record.slugByLocale.it !== record.slug) {
-      // The active renderer emits the old master slug only as its Italian
-      // legacy-TI mirror after the localized Italian canonical changed.
-      localeSlugKeys.add(`it:${record.slug}`);
-    }
-    for (const localeSlugKey of localeSlugKeys) {
-      const separator = localeSlugKey.indexOf(':');
-      const locale = localeSlugKey.slice(0, separator);
-      const slug = localeSlugKey.slice(separator + 1);
-      const ownership = jobDetailOwnershipPathsFor(locale, slug, record, { expired: source === 'expired' });
-      const routeKeys = ownership?.paths ?? [`unresolved:${JSON.stringify([locale, slug])}`];
-      for (const routeKey of routeKeys) {
-        const routeOwners = owners.get(routeKey) || [];
-        routeOwners.push({
-          record,
-          source,
-          identities,
-          locale,
-          slug,
-          canton: ownership?.canton ?? null,
-          routeResolved: Boolean(ownership),
-        });
-        owners.set(routeKey, routeOwners);
-      }
+    const claims = jobDetailOwnershipRouteClaimsFor(record || {}, { expired: source === 'expired' });
+    for (const claim of claims) {
+      const routeOwners = owners.get(claim.routeKey) || [];
+      routeOwners.push({
+        record,
+        source,
+        identities,
+        locale: claim.locale,
+        slug: claim.slug,
+        canton: claim.canton,
+        routeResolved: claim.resolved,
+      });
+      owners.set(claim.routeKey, routeOwners);
     }
   }
   return owners;
@@ -1088,17 +1078,36 @@ export function processSlice(sliceFile, {
     ...currentJobs.map((record) => ({ record, source: 'active' })),
     ...archiveCandidates.map((record) => ({ record, source: 'expired' })),
   ]);
-  const routesAfter = includeRouteSnapshots
-    ? routeSnapshot(routeOwnersAfter, listingIdentities.isAmbiguous)
-    : null;
-  const routeChanges = routeOwnerChanges(routeOwnersBefore, routeOwnersAfter, listingIdentities.isAmbiguous);
-  const ownershipConflicts = routeOwnershipConflicts(routeOwnersAfter, listingIdentities.isAmbiguous);
   const servedAfter = new Set(routeOwnersAfter.keys());
   const archived = collapseBackfillArchiveCandidates(archiveCandidates);
   const persistedRouteOwners = routeOwnersByKey([
     ...currentJobs.map((record) => ({ record, source: 'active' })),
     ...archived.map((record) => ({ record, source: 'expired' })),
   ]);
+  const routesAfter = includeRouteSnapshots
+    ? routeSnapshot(persistedRouteOwners, listingIdentities.isAmbiguous)
+    : null;
+  const candidateRouteChanges = routeOwnerChanges(routeOwnersBefore, routeOwnersAfter, listingIdentities.isAmbiguous);
+  const persistedRouteChanges = routeOwnerChanges(routeOwnersBefore, persistedRouteOwners, listingIdentities.isAmbiguous);
+  const routeChanges = Object.fromEntries(
+    ['lost', 'added', 'ownerChanged', 'cantonLost', 'unresolved'].map((field) => [
+      field,
+      [...new Set([
+        ...candidateRouteChanges[field],
+        ...persistedRouteChanges[field],
+      ])].sort(),
+    ]),
+  );
+  const ownershipConflictsByRoute = new Map();
+  for (const conflict of [
+    ...routeOwnershipConflicts(routeOwnersAfter, listingIdentities.isAmbiguous),
+    ...routeOwnershipConflicts(persistedRouteOwners, listingIdentities.isAmbiguous),
+  ]) {
+    if (!ownershipConflictsByRoute.has(conflict.routeKey)) {
+      ownershipConflictsByRoute.set(conflict.routeKey, conflict);
+    }
+  }
+  const ownershipConflicts = [...ownershipConflictsByRoute.values()];
   const lostDuringCollapse = [...servedAfter].filter((routeKey) => !persistedRouteOwners.has(routeKey));
   const duplicateArchiveRoutes = duplicateExpiredRouteKeys(archived);
   const droppedRoutes = [...routesServedBefore].filter((routeKey) => !servedAfter.has(routeKey));

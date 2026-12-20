@@ -11,13 +11,21 @@ import {
   runRecovery,
 } from '../scripts/recover-backfill-lost-routes.mjs';
 import { localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
+import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 const OWNER = 'url:https://jobs.example.test/postings/1111';
 const OTHER = 'url:https://jobs.example.test/postings/2222';
+const routeKey = (locale: string, slug: string, canton = 'TI') => jobDetailOwnershipPathsFor(
+  locale,
+  slug,
+  { slug, slugByLocale: { [locale]: slug }, canton, expiredAt: '2025-01-01T00:00:00.000Z' },
+  { expired: true },
+)?.paths[0];
 
 const record = (slug: string, sourceIdentity: string, extra: Record<string, unknown> = {}) => ({
   slug,
   companyKey: 'acme',
+  canton: 'TI',
   sourceIdentity,
   title: slug,
   slugByLocale: { it: slug },
@@ -49,8 +57,8 @@ describe('recoverCrawlerRows', () => {
     const rows = [record('cuoco-acme', OWNER), record('sarto-acme', OTHER)];
     const result = recoverCrawlerRows(rows, [target({ it: ['cuoco-acme-perso'] })], new Set(keys(rows)));
 
-    expect(result.added).toEqual(['it:cuoco-acme-perso']);
-    expect([...localeRouteKeys(result.rows[0])]).toContain('it:cuoco-acme-perso');
+    expect(result.added).toEqual([routeKey('it', 'cuoco-acme-perso')]);
+    expect([...localeRouteKeys(result.rows[0])]).toContain(routeKey('it', 'cuoco-acme-perso'));
     expect(result.rows[0].previousSlugCantonByLocale.it['cuoco-acme-perso']).toBe('TI');
     expect(result.rows[1]).toEqual(rows[1]);
     expect(rows[0].previousSlugsByLocale).toEqual({ de: ['cuoco-acme-alt'] });
@@ -67,12 +75,12 @@ describe('recoverCrawlerRows', () => {
 
   it('leaves a route that any record already serves where it is', () => {
     const rows = [record('cuoco-acme', OWNER)];
-    const held = new Set([...keys(rows), 'it:cuoco-acme-perso']);
+    const held = new Set([...keys(rows), routeKey('it', 'cuoco-acme-perso')]);
     const result = recoverCrawlerRows(rows, [target({ it: ['cuoco-acme-perso'] })], held);
 
     expect(result.added).toEqual([]);
     expect(result.rows).toEqual(rows);
-    expect(result.skipped).toEqual([{ key: 'it:cuoco-acme-perso', reason: 'already-served' }]);
+    expect(result.skipped).toEqual([{ key: routeKey('it', 'cuoco-acme-perso'), reason: 'already-served' }]);
   });
 
   it.each([
@@ -90,7 +98,7 @@ describe('recoverCrawlerRows', () => {
 
 describe('assertAdditiveRecovery', () => {
   const rows = [record('cuoco-acme', OWNER)];
-  const options = { allowed: new Set(['it:nuovo']), heldKeys: new Set<string>() };
+  const options = { allowed: new Set([routeKey('it', 'nuovo')]), heldKeys: new Set<string>() };
   const mutate = (change: (copy: any[]) => void) => {
     const copy = structuredClone(rows) as any[];
     change(copy);
@@ -108,7 +116,7 @@ describe('assertAdditiveRecovery', () => {
   it('refuses a route that is held elsewhere', () => {
     const copy = structuredClone(rows) as any[];
     copy[0].previousSlugsByLocale.it = ['nuovo'];
-    expect(() => assertAdditiveRecovery(rows, copy, { ...options, heldKeys: new Set(['it:nuovo']) }))
+    expect(() => assertAdditiveRecovery(rows, copy, { ...options, heldKeys: new Set([routeKey('it', 'nuovo')]) }))
       .toThrow('already held');
   });
 });
@@ -134,7 +142,7 @@ describe('runRecovery on a sharded archive', () => {
     expect(fs.readFileSync(path.join(dir, 'acme.json'), 'utf8')).toBe(monolithBytes);
     const written = JSON.parse(fs.readFileSync(path.join(dir, 'acme.shard-001.json'), 'utf8'));
     expect(written.map((row: { slug: string }) => row.slug)).toEqual(['sarto-acme', 'cuoco-acme']);
-    expect(keys(written)).toContain('it:cuoco-acme-perso');
+    expect(keys(written)).toContain(routeKey('it', 'cuoco-acme-perso'));
 
     const second = runRecovery({
       manifest, expiredDir: dir, heldKeys: new Set(keys([...monolith, ...written])), write: true,
@@ -202,7 +210,7 @@ describe('--write takes ownership evidence from committable files only', () => {
     run();
     const written = read(EXPIRED);
     expect(written).not.toBe(original);
-    expect(keys(JSON.parse(written))).toContain('it:cuoco-acme-perso');
+    expect(keys(JSON.parse(written))).toContain(routeKey('it', 'cuoco-acme-perso'));
 
     run();
     expect(read(EXPIRED)).toBe(written);
@@ -249,8 +257,9 @@ describe('the Italian master of an archived record with another Italian slug', (
     const rows = [archived(['uno'])];
     const result = recoverCrawlerRows(rows, [master], new Set(keys(rows)));
 
-    expect(result.added).toEqual(['it:cuoco-acme']);
-    expect(result.rows[0].previousSlugsByLocale.it).toEqual(['uno', 'cuoco-acme']);
+    expect(result.added).toEqual([]);
+    expect(result.skipped).toEqual([{ key: routeKey('it', 'cuoco-acme', 'GR'), reason: 'already-served' }]);
+    expect(result.rows[0].previousSlugsByLocale.it).toEqual(['uno']);
     expect(result.rows[0].previousSlugCantonByLocale.it['cuoco-acme']).toBe('GR');
   });
 
@@ -322,7 +331,7 @@ describe('a target that only has an active record', () => {
     const result = recoverCrawlerRows(rows, [active], new Set(keys(rows)));
 
     expect(result.rows).toEqual(rows);
-    expect(result.skipped).toEqual([{ key: 'it:cuoco-acme-perso', reason: 'cap-full' }]);
+    expect(result.skipped).toEqual([{ key: routeKey('it', 'cuoco-acme-perso'), reason: 'cap-full' }]);
   });
 
   it('writes the active slice, keeps its envelope and is idempotent', () => {
@@ -339,7 +348,7 @@ describe('a target that only has an active record', () => {
     expect(runRecovery({ manifest, expiredDir, heldKeys: new Set(keys(rows)), write: true }).added).toHaveLength(1);
     const written = JSON.parse(fs.readFileSync(file, 'utf8'));
     expect({ ...written, jobs: [] }).toEqual({ crawlerKey: 'acme', updatedAt: 'x', jobs: [] });
-    expect(keys(written.jobs)).toContain('it:cuoco-acme-perso');
+    expect(keys(written.jobs)).toContain(routeKey('it', 'cuoco-acme-perso'));
     expect(runRecovery({ manifest, expiredDir, heldKeys: new Set(keys(written.jobs)), write: true }).added).toEqual([]);
   });
 });

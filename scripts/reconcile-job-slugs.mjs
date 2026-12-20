@@ -48,7 +48,10 @@ import { readOrphanEnriched } from './lib/orphan-enriched-store.mjs';
 import { localeMapKey } from './lib/locale-map-diff.mjs';
 import { listSliceFileNames } from './lib/crawler-slice-files.mjs';
 import { localeRouteKeys } from './lib/expired-jobs-archive.mjs';
-import { jobDetailOwnershipPathsFor } from './lib/published-slug-stability.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+} from './lib/published-slug-stability.mjs';
 import { addGhostSlugWithoutEviction, createPostingProof } from './lib/ghost-route-transfer.mjs';
 import {
   buildGhostExpiredProofIndex,
@@ -1295,12 +1298,15 @@ export function findMatchingSliceJob(sliceJobs, updatedJob) {
 function mergeHistoryWithoutEviction(target, source) {
   const tag = 'reconcile-job-slugs.updateCrawlerSlices';
   const bucketed = new Set();
+  const targetRoutes = localeRouteKeys(target, { expired: false });
   for (const locale of LOCALES) {
     for (const slug of source.previousSlugsByLocale?.[locale] || []) {
       bucketed.add(slug);
       // Already served there (a flat-only slug is, in all four): bucketing it
       // would end the other three routes.
-      if (!localeRouteKeys(target).has(`${locale}:${slug}`)) addGhostSlugWithoutEviction(target, locale, slug, tag);
+      const ownership = jobDetailOwnershipPathsFor(locale, slug, target, { expired: false });
+      if (ownership?.paths.some((route) => targetRoutes.has(route))) continue;
+      if (ownership) addGhostSlugWithoutEviction(target, locale, slug, tag);
     }
   }
   for (const slug of source.previousSlugs || []) {
@@ -1368,22 +1374,9 @@ export function updateCrawlerSlices(updatedJobs, { slicesDir = DATA_SLICES_DIR }
  */
 function retainedRouteKeys(entry, { expired = false, candidate = false } = {}) {
   const routes = new Set();
-  const localeSlugKeys = new Set(localeRouteKeys(entry));
-  if (!expired && entry?.slug && entry?.slugByLocale?.it && entry.slugByLocale.it !== entry.slug) {
-    // The active renderer emits this master slug only at the legacy-TI mirror.
-    localeSlugKeys.add(`it:${entry.slug}`);
-  }
-  for (const localeSlugKey of localeSlugKeys) {
-    const separator = localeSlugKey.indexOf(':');
-    if (separator <= 0) continue;
-    const locale = localeSlugKey.slice(0, separator);
-    const slug = localeSlugKey.slice(separator + 1);
-    const ownership = jobDetailOwnershipPathsFor(locale, slug, entry, { expired });
-    if (!ownership) {
-      if (candidate) routes.add(`unresolved:${JSON.stringify([locale, slug])}`);
-      continue;
-    }
-    for (const route of ownership.paths) routes.add(route);
+  for (const claim of jobDetailOwnershipRouteClaimsFor(entry, { expired })) {
+    if (claim.resolved && claim.path) routes.add(claim.path);
+    else if (candidate) routes.add(claim.routeKey);
   }
   return routes;
 }

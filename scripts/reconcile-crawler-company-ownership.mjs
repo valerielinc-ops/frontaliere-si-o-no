@@ -49,6 +49,7 @@ import {
   repairExpiredRoutesWithinArchive,
   transferSlugHistory,
 } from './lib/expired-jobs-archive.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from './lib/published-slug-stability.mjs';
 
 export { localeRouteKeys, transferSlugHistory };
 
@@ -508,25 +509,42 @@ export function assertNoDuplicateRoutesWithin(jobs, label) {
  * is one of the explicit RETIREMENTS inputs.
  */
 export function auditExpiredArchiveRouteOverlaps(slices) {
-  const owners = new Map();
+  const ownersByPath = new Map();
+  const ownersByLocaleSlug = new Map();
   const crossSliceDuplicateRoutes = [];
+  const overlapKeys = new Set();
+  const addOverlap = (route, previous, current) => {
+    if (!previous || previous.file === current.file) return;
+    const files = [previous.file, current.file].sort();
+    const key = `${route}\u0000${files.join('\u0000')}`;
+    if (overlapKeys.has(key)) return;
+    overlapKeys.add(key);
+    crossSliceDuplicateRoutes.push({
+      companyKey: previous.companyKey === current.companyKey ? previous.companyKey : undefined,
+      route,
+      files,
+      slugs: [previous.slug, current.slug],
+    });
+  };
   for (const slice of slices || []) {
     const file = path.basename(String(slice?.file || slice?.key || '(unknown)'));
     for (const job of slice?.jobs || []) {
-      if (!job?.companyKey) continue;
-      for (const route of localeRouteKeys(job)) {
-        const key = `${job.companyKey}::${route}`;
-        const previous = owners.get(key);
-        if (!previous) {
-          owners.set(key, { file, slug: job.slug });
-        } else if (previous.file !== file) {
-          crossSliceDuplicateRoutes.push({
-            companyKey: job.companyKey,
-            route,
-            files: [previous.file, file],
-            slugs: [previous.slug, job.slug],
-          });
+      for (const claim of jobDetailOwnershipRouteClaimsFor(job, { expired: true })) {
+        const owner = { file, slug: job.slug, companyKey: job.companyKey, claim };
+        const localeSlugKey = `${claim.locale}:${claim.slug}`;
+        const coarseOwners = ownersByLocaleSlug.get(localeSlugKey) || [];
+        if (!claim.resolved) {
+          const other = coarseOwners.find((previous) => previous.file !== file);
+          if (other) addOverlap(claim.routeKey, other, owner);
+        } else {
+          const unknown = coarseOwners.find((previous) => !previous.claim.resolved && previous.file !== file);
+          if (unknown) addOverlap(unknown.claim.routeKey, unknown, owner);
+          const previous = ownersByPath.get(claim.path);
+          if (previous) addOverlap(claim.path, previous, owner);
+          else ownersByPath.set(claim.path, owner);
         }
+        coarseOwners.push(owner);
+        ownersByLocaleSlug.set(localeSlugKey, coarseOwners);
       }
     }
   }

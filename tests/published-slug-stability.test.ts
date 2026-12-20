@@ -19,6 +19,7 @@ import {
   jobSlugsUnpublished,
   jobDetailPathsFor,
   jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
   mayReplacePublishedSlug,
   publishedSlugKeepsIdentity,
   slugWasServed,
@@ -232,6 +233,10 @@ describe('served-path ledger matching', () => {
       canton: 'ZZ',
       location: 'Lugano',
     })).toBeNull();
+    expect(jobDetailOwnershipPathsFor('it', PREFERRED_SLUG, {
+      slug: PREFERRED_SLUG,
+      location: 'Lugano',
+    })).toBeNull();
   });
 
   it('uses the historical canton for an expired alias and emits no active mirror', () => {
@@ -273,7 +278,7 @@ describe('served-path ledger matching', () => {
     }, { expired: true })?.canton).toBe('TI');
   });
 
-  it('models a localized job master slug only at the emitted legacy-TI mirror', () => {
+  it('models the implicit localized master alias and only the emitted legacy-TI mirror', () => {
     const masterSlug = 'synthetic-master-role-employer-lugano';
     const localized = {
       ...agJob,
@@ -282,12 +287,15 @@ describe('served-path ledger matching', () => {
     };
     const ownership = jobDetailOwnershipPathsFor('it', masterSlug, localized);
     expect(ownership?.paths).toEqual([
+      buildCanonicalJobDetailPath('it', localized, masterSlug).replace(/\/$/, ''),
       buildCanonicalJobDetailPath('it', 'TI', masterSlug).replace(/\/$/, ''),
     ]);
     expect(jobDetailOwnershipPathsFor('it', masterSlug, {
       ...localized,
       canton: 'TI',
-    })?.paths).toEqual([]);
+    })?.paths).toEqual([
+      buildCanonicalJobDetailPath('it', 'TI', masterSlug).replace(/\/$/, ''),
+    ]);
     const localizedAlias = {
       ...localized,
       previousSlugsByLocale: { it: [masterSlug] },
@@ -296,6 +304,30 @@ describe('served-path ledger matching', () => {
       buildCanonicalJobDetailPath('it', localizedAlias, masterSlug).replace(/\/$/, ''),
       buildCanonicalJobDetailPath('it', 'TI', masterSlug).replace(/\/$/, ''),
     ]);
+  });
+
+  it('returns exact route claims and leaves missing ownership unresolved', () => {
+    const ti = {
+      slug: 'shared-slug',
+      slugByLocale: { it: 'shared-slug' },
+      canton: 'TI',
+      expiredAt: '2026-12-01T00:00:00.000Z',
+    };
+    const zh = { ...ti, canton: 'ZH' };
+    const unknown = { ...ti, canton: undefined };
+
+    const tiClaims = jobDetailOwnershipRouteClaimsFor(ti, { expired: true });
+    const zhClaims = jobDetailOwnershipRouteClaimsFor(zh, { expired: true });
+    const unknownClaims = jobDetailOwnershipRouteClaimsFor(unknown, { expired: true });
+
+    expect(tiClaims.map((claim) => claim.routeKey)).toContain('/cerca-lavoro-ticino/shared-slug');
+    expect(zhClaims.map((claim) => claim.routeKey)).toContain('/cerca-lavoro-zurigo/shared-slug');
+    expect(unknownClaims).toContainEqual(expect.objectContaining({
+      locale: 'it',
+      slug: 'shared-slug',
+      routeKey: 'unresolved:["it","shared-slug"]',
+      resolved: false,
+    }));
   });
 
   it('keeps identical final slug text separate across locales', () => {

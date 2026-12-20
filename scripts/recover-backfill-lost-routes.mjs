@@ -46,6 +46,7 @@ import {
 } from './lib/expired-jobs-archive.mjs';
 import { addPreviousSlugForLocale, DEFAULT_PREV_SLUG_CAP } from './lib/dedicated-crawler-common.mjs';
 import { setExpiredRouteCanton } from './lib/expired-route-canton.mjs';
+import { jobDetailOwnershipPathsFor } from './lib/published-slug-stability.mjs';
 import { readExpiredSliceShards } from './lib/expired-slice-store.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 
@@ -53,8 +54,78 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DEFAULT_MANIFEST_PATH = path.join(ROOT, 'scripts', 'data', 'backfill-lost-routes-20261126.json');
 const ROUTE_FIELDS = new Set(['previousSlugsByLocale', 'previousSlugCantonByLocale']);
 
-function targetRouteKeys(target) {
-  return Object.entries(target.routes).flatMap(([locale, slugs]) => slugs.map((slug) => `${locale}:${slug}`));
+function routeParts(routeKey) {
+  const value = String(routeKey);
+  if (value.startsWith('unresolved:')) {
+    try {
+      const parsed = JSON.parse(value.slice('unresolved:'.length));
+      if (Array.isArray(parsed) && typeof parsed[0] === 'string' && typeof parsed[1] === 'string') {
+        return { locale: parsed[0], slug: parsed[1] };
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
+  if (value.startsWith('/')) {
+    const parts = value.split('/').filter(Boolean);
+    const locale = ['en', 'de', 'fr'].includes(parts[0]) ? parts.shift() : 'it';
+    return parts.length >= 2 ? { locale, slug: parts.at(-1) } : null;
+  }
+  const separator = value.indexOf(':');
+  return separator > 0 ? { locale: value.slice(0, separator), slug: value.slice(separator + 1) } : null;
+}
+
+function targetRouteKeys(target, record = null) {
+  const keys = new Set();
+  const expired = target.state !== 'active';
+  for (const [locale, slugs] of Object.entries(target.routes || {})) {
+    for (const slug of Array.isArray(slugs) ? slugs : []) {
+      let routeOwner = record;
+      const existingLocaleMappings = record?.previousSlugCantonByLocale?.[locale];
+      const hasStoredCanton = existingLocaleMappings
+        && typeof existingLocaleMappings === 'object'
+        && !Array.isArray(existingLocaleMappings)
+        && Object.hasOwn(existingLocaleMappings, slug);
+      if (record && expired && target.cantons?.[locale]?.[slug] && !hasStoredCanton) {
+        const previousSlugCantonByLocale = record.previousSlugCantonByLocale
+          && typeof record.previousSlugCantonByLocale === 'object'
+          && !Array.isArray(record.previousSlugCantonByLocale)
+          ? record.previousSlugCantonByLocale
+          : {};
+        const localeMappings = previousSlugCantonByLocale[locale]
+          && typeof previousSlugCantonByLocale[locale] === 'object'
+          && !Array.isArray(previousSlugCantonByLocale[locale])
+          ? previousSlugCantonByLocale[locale]
+          : {};
+        routeOwner = {
+          ...record,
+          previousSlugCantonByLocale: {
+            ...previousSlugCantonByLocale,
+            [locale]: { ...localeMappings, [slug]: target.cantons[locale][slug] },
+          },
+        };
+      }
+      if (!routeOwner && target.cantons?.[locale]?.[slug]) {
+        routeOwner = {
+          slug,
+          slugByLocale: { [locale]: slug },
+          canton: target.cantons[locale][slug],
+          expiredAt: expired ? 'known-target' : undefined,
+          crawledAt: expired ? undefined : 'known-target',
+        };
+      }
+      const ownership = routeOwner
+        ? jobDetailOwnershipPathsFor(locale, slug, routeOwner, { expired })
+        : null;
+      if (ownership?.paths.length) {
+        for (const route of ownership.paths) keys.add(route);
+      } else {
+        keys.add(`unresolved:${JSON.stringify([locale, slug])}`);
+      }
+    }
+  }
+  return [...keys];
 }
 
 function isTargetRecord(row, target) {
@@ -120,9 +191,13 @@ export function assertAdditiveRecovery(before, after, { allowed, heldKeys }) {
 function addActiveRoutes(record, routeKeys, cantons = {}) {
   const full = new Set();
   for (const key of routeKeys) {
-    const separator = key.indexOf(':');
-    const locale = key.slice(0, separator);
-    const slug = key.slice(separator + 1);
+    const parts = routeParts(key);
+    if (!parts) continue;
+    const { locale, slug } = parts;
+    if (key.startsWith('unresolved:')) {
+      full.add(key);
+      continue;
+    }
     if ((record.previousSlugsByLocale?.[locale]?.length || 0) >= DEFAULT_PREV_SLUG_CAP) {
       full.add(key);
       continue;
@@ -142,9 +217,10 @@ function addActiveRoutes(record, routeKeys, cantons = {}) {
 function addArchivedMasterRoute(record, routeKeys, cantons = {}) {
   const slug = record.slug;
   const italian = record.slugByLocale?.it;
-  const key = `it:${slug}`;
   if (!record.expiredAt || !italian || italian === slug) return;
-  if (!routeKeys.includes(key) || localeRouteKeys(record).has(key)) return;
+  const masterRoutes = jobDetailOwnershipPathsFor('it', slug, record, { expired: true })?.paths || [];
+  if (!masterRoutes.some((route) => routeKeys.includes(route)
+    && !localeRouteKeys(record, { expired: true }).has(route))) return;
   const cap = Math.max(DEFAULT_PREV_SLUG_CAP, (record.previousSlugsByLocale?.it?.length || 0) + 1);
   addPreviousSlugForLocale(record, 'it', slug, cap, 'recover-backfill-lost-routes', { syncLegacy: false });
   if (cantons.it?.[slug] && !record.previousSlugCantonByLocale?.it?.[slug]) {
@@ -162,9 +238,14 @@ export function recoverCrawlerRows(rows, targets, heldKeys) {
   const skipped = [];
   const allowed = new Set();
   for (const target of targets) {
-    const keys = targetRouteKeys(target);
     const matches = next.filter((row) => isTargetRecord(row, target));
-    const wanted = keys.filter((key) => !taken.has(key));
+    const keys = targetRouteKeys(target, matches.length === 1 ? matches[0] : null);
+    for (const key of keys) {
+      if (key.startsWith('unresolved:') && !taken.has(key)) {
+        skipped.push({ key, reason: 'unknown-route-owner' });
+      }
+    }
+    const wanted = keys.filter((key) => !key.startsWith('unresolved:') && !taken.has(key));
     for (const key of keys) if (taken.has(key)) skipped.push({ key, reason: 'already-served' });
     if (wanted.length === 0) continue;
     if (matches.length !== 1) {

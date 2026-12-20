@@ -52,6 +52,7 @@ import {
   resolveExpiredRouteCanton,
   setExpiredRouteCanton,
 } from './expired-route-canton.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -338,7 +339,7 @@ export function createActiveRouteOwnersIndex(activeJobs) {
   if (!Array.isArray(activeJobs)) return activeRouteOwners;
 
   for (const activeJob of activeJobs) {
-    for (const routeKey of localeRouteKeys(activeJob)) {
+    for (const routeKey of localeRouteKeys(activeJob, { expired: false })) {
       const owners = activeRouteOwners.get(routeKey) || [];
       if (!owners.includes(activeJob)) owners.push(activeJob);
       activeRouteOwners.set(routeKey, owners);
@@ -386,16 +387,18 @@ export function repairExpiredRoutesAgainstActive(expiredJobs, activeJobs, {
   // index and are read on demand, avoiding a full active-route map clone for
   // every archived crawler slice.
   const routeHolders = new Map();
-  for (const expiredJob of expiredJobs) addRouteHolders(routeHolders, localeRouteKeys(expiredJob));
+  for (const expiredJob of expiredJobs) {
+    addRouteHolders(routeHolders, localeRouteKeys(expiredJob, { expired: true }));
+  }
 
   let changed = 0;
   let repairedRoutes = 0;
   const details = [];
   for (const expiredJob of expiredJobs) {
     if (!expiredJob || typeof expiredJob !== 'object') continue;
-    const initialKeys = localeRouteKeys(expiredJob);
+    const initialKeys = localeRouteKeys(expiredJob, { expired: true });
     for (let round = 0; round < MAX_REPAIR_ROUNDS; round += 1) {
-      const ownKeys = localeRouteKeys(expiredJob);
+      const ownKeys = localeRouteKeys(expiredJob, { expired: true });
       const conflictingRouteKeys = [...ownKeys].filter((routeKey) => {
         const owners = routeOwners.get(routeKey);
         if (!owners || owners.length === 0) return false;
@@ -430,7 +433,7 @@ export function repairExpiredRoutesAgainstActive(expiredJobs, activeJobs, {
       }
       if (!progressed) break;
     }
-    syncRouteHolders(routeHolders, initialKeys, localeRouteKeys(expiredJob));
+      syncRouteHolders(routeHolders, initialKeys, localeRouteKeys(expiredJob, { expired: true }));
   }
 
   return { entries: expiredJobs, changed, repairedRoutes, details };
@@ -475,13 +478,34 @@ function hasExplicitlySharedArchiveIdentity(left, right) {
 }
 
 function localeFromRouteKey(routeKey) {
-  const separator = String(routeKey).indexOf(':');
-  return separator > 0 ? String(routeKey).slice(0, separator) : 'it';
+  const value = String(routeKey);
+  if (value.startsWith('unresolved:')) {
+    try {
+      const parsed = JSON.parse(value.slice('unresolved:'.length));
+      return Array.isArray(parsed) && LOCALES.includes(parsed[0]) ? parsed[0] : 'it';
+    } catch {
+      return 'it';
+    }
+  }
+  const pathLocale = value.match(/^\/(en|de|fr)\//)?.[1];
+  if (pathLocale) return pathLocale;
+  const separator = value.indexOf(':');
+  return separator > 0 ? value.slice(0, separator) : 'it';
 }
 
 function rawRouteFromLocaleKey(routeKey) {
-  const separator = String(routeKey).indexOf(':');
-  return separator >= 0 ? String(routeKey).slice(separator + 1) : String(routeKey);
+  const value = String(routeKey);
+  if (value.startsWith('unresolved:')) {
+    try {
+      const parsed = JSON.parse(value.slice('unresolved:'.length));
+      return Array.isArray(parsed) && typeof parsed[1] === 'string' ? parsed[1] : '';
+    } catch {
+      return '';
+    }
+  }
+  if (value.startsWith('/')) return value.split('/').filter(Boolean).at(-1) || '';
+  const separator = value.indexOf(':');
+  return separator >= 0 ? value.slice(separator + 1) : value;
 }
 
 /**
@@ -553,7 +577,9 @@ function repairExpiredRoutesWithinArchiveObserved(
   const owners = new Map();
   const routeHolders = new Map();
   for (const entry of ordered) {
-    if (entry && typeof entry === 'object') addRouteHolders(routeHolders, localeRouteKeys(entry));
+    if (entry && typeof entry === 'object') {
+      addRouteHolders(routeHolders, localeRouteKeys(entry, { expired: true }));
+    }
   }
   let changed = 0;
   let repairedRoutes = 0;
@@ -570,11 +596,11 @@ function repairExpiredRoutesWithinArchiveObserved(
 
     // The keys only change when the record is mutated below, so they are
     // recomputed after a mutation attempt and reused otherwise.
-    const initialKeys = localeRouteKeys(entry);
+    const initialKeys = localeRouteKeys(entry, { expired: true });
     let currentKeys = initialKeys;
     let mutationAttempted = false;
     for (let round = 0; round < MAX_REPAIR_ROUNDS; round += 1) {
-      if (mutationAttempted) currentKeys = localeRouteKeys(entry);
+      if (mutationAttempted) currentKeys = localeRouteKeys(entry, { expired: true });
       mutationAttempted = false;
       const ownKeys = currentKeys;
       const conflictingRouteKeys = [];
@@ -629,7 +655,7 @@ function repairExpiredRoutesWithinArchiveObserved(
       }
       if (!progressed) break;
     }
-    const finalKeys = mutationAttempted ? localeRouteKeys(entry) : currentKeys;
+    const finalKeys = mutationAttempted ? localeRouteKeys(entry, { expired: true }) : currentKeys;
     if (finalKeys !== initialKeys) syncRouteHolders(routeHolders, initialKeys, finalKeys);
 
     for (const routeKey of finalKeys) {
@@ -836,7 +862,7 @@ export function createSameIdentityArchiveIndex(records, { activeJobs, isAmbiguou
   const routeHolders = new Map();
   const activeRouteKeys = new Set();
   for (const activeJob of Array.isArray(activeJobs) ? activeJobs : []) {
-    for (const routeKey of localeRouteKeys(activeJob)) activeRouteKeys.add(routeKey);
+    for (const routeKey of localeRouteKeys(activeJob, { expired: false })) activeRouteKeys.add(routeKey);
   }
   const indexIdentities = (record) => {
     for (const identity of archiveRecordSourceIdentities(record)) {
@@ -847,7 +873,7 @@ export function createSameIdentityArchiveIndex(records, { activeJobs, isAmbiguou
   };
   const add = (record) => {
     indexIdentities(record);
-    addRouteHolders(routeHolders, localeRouteKeys(record));
+    addRouteHolders(routeHolders, localeRouteKeys(record, { expired: true }));
   };
   const remove = (record) => {
     for (const identity of archiveRecordSourceIdentities(record)) {
@@ -856,12 +882,12 @@ export function createSameIdentityArchiveIndex(records, { activeJobs, isAmbiguou
       owners.delete(record);
       if (owners.size === 0) recordsBySourceIdentity.delete(identity);
     }
-    syncRouteHolders(routeHolders, localeRouteKeys(record), new Set());
+    syncRouteHolders(routeHolders, localeRouteKeys(record, { expired: true }), new Set());
   };
   const update = (record, mutate) => {
-    const before = localeRouteKeys(record);
+    const before = localeRouteKeys(record, { expired: true });
     const result = mutate();
-    syncRouteHolders(routeHolders, before, localeRouteKeys(record));
+    syncRouteHolders(routeHolders, before, localeRouteKeys(record, { expired: true }));
     indexIdentities(record); // it may have gained identities from a merged history
     return result;
   };
@@ -892,9 +918,8 @@ export function createSameIdentityArchiveIndex(records, { activeJobs, isAmbiguou
       ? owners.find((owner) => entry.id && owner.id === entry.id)
       : owners[0];
     if (!record) return null;
-    const held = localeRouteKeys(record);
-    const incoming = localeRouteKeys(entry);
-    if (entry.slug) incoming.add(`it:${entry.slug}`); // even when it is also the record's master
+    const held = localeRouteKeys(record, { expired: true });
+    const incoming = localeRouteKeys(entry, { expired: true });
     const unserved = [...incoming].filter((routeKey) => {
       if (held.has(routeKey) || activeRouteKeys.has(routeKey)) return false;
       return (routeHolders.get(routeKey) || 0) === 0; // else another record holds it (not this one: `held` is checked above)
@@ -910,7 +935,7 @@ export function createSameIdentityArchiveIndex(records, { activeJobs, isAmbiguou
       if (record[field]) candidate[field] = structuredClone(record[field]);
     }
     mergeUnservedRoutesIntoRecord(candidate, unserved, entry);
-    const merged = localeRouteKeys(candidate);
+    const merged = localeRouteKeys(candidate, { expired: true });
     if (!unserved.every((routeKey) => merged.has(routeKey))) return null;
     // Adopt the checked copy: merging twice would journal twice.
     update(record, () => {
@@ -1156,9 +1181,9 @@ export function findLiveIdentityTwins(removedJobs, activeJobs) {
     }
     const sharedIdentities = [...identities].filter((identity) => activesByIdentity.get(identity)?.has(active));
     if (sharedIdentities.some((identity) => (idsByIdentity.get(identity)?.size || 0) > 1)) continue;
-    const activeRoutes = localeRouteKeys(active);
+    const activeRoutes = localeRouteKeys(active, { expired: false });
     const sameSlug = lowerSlug(removed) !== '' && lowerSlug(removed) === lowerSlug(active);
-    const servesRoute = [...localeRouteKeys({ slug: removed.slug, slugByLocale: removed.slugByLocale })]
+    const servesRoute = [...localeRouteKeys({ ...removed, expiredAt: undefined }, { expired: false })]
       .some((routeKey) => activeRoutes.has(routeKey));
     if (sameSlug || servesRoute) twins.set(removed, active);
   }
@@ -1180,10 +1205,10 @@ function carryRemovedRoutesOntoLiveTwin(active, removed, source) {
     for (const field of ROUTE_HISTORY_FIELDS) {
       if (active[field]) candidate[field] = structuredClone(active[field]);
     }
-    const before = localeRouteKeys(active);
+    const before = localeRouteKeys(active, { expired: false });
     transferSlugHistory(candidate, removed, source, { skipSelfCanonical: true });
-    const after = localeRouteKeys(candidate);
-    const required = [...localeRouteKeys(removed), ...before];
+    const after = localeRouteKeys(candidate, { expired: false });
+    const required = [...localeRouteKeys({ ...removed, expiredAt: undefined }, { expired: false }), ...before];
     if (!required.every((routeKey) => after.has(routeKey))) {
       console.warn(`  ⚠️ ${source}: ${removed.slug} not retained, the active twin would not serve all its routes → archived as expired.`);
       return false;
@@ -1381,42 +1406,28 @@ export function writeSliceWithArchiveProjection(file, payload, {
   }
 }
 
-/** Every locale-qualified URL token served by an active or expired record. */
-export function localeRouteKeys(job = {}) {
-  const routes = new Set();
-  const byLocale = job.previousSlugsByLocale;
-  // The flat entries no supported locale bucket claims are served under every
-  // locale (the `getPreviousSlugsForLocale` rule). They are the same for all
-  // four locales, so resolve them once per record instead of once per locale;
-  // the insertion order of `routes` is unchanged.
-  let unattributed = null;
-  if (Array.isArray(job.previousSlugs) && job.previousSlugs.length > 0) {
-    const attributed = new Set();
-    for (const supported of LOCALES) {
-      const arr = byLocale?.[supported];
-      if (Array.isArray(arr)) for (const s of arr) attributed.add(s);
-    }
-    unattributed = job.previousSlugs.filter((s) => !attributed.has(s));
-  }
-  for (const locale of LOCALES) {
-    const localeSlug = job.slugByLocale?.[locale];
-    const current = localeSlug || (locale === 'it' ? job.slug : '');
-    if (current) routes.add(`${locale}:${current}`);
-    if (locale === 'it' && job.slug && (!localeSlug || localeSlug === job.slug)) {
-      routes.add(`${locale}:${job.slug}`);
-    }
-    if (byLocale && Array.isArray(byLocale[locale])) {
-      for (const slug of byLocale[locale]) {
-        if (slug) routes.add(`${locale}:${slug}`);
-      }
-    }
-    if (unattributed) {
-      for (const slug of unattributed) {
-        if (slug) routes.add(`${locale}:${slug}`);
-      }
+/** Exact emitted URL keys; unresolved canton ownership remains explicit. */
+export function localeRouteKeys(job = {}, options = {}) {
+  return new Set(jobDetailOwnershipRouteClaimsFor(job, options).map((claim) => claim.routeKey));
+}
+
+function assertNoAmbiguousRouteOwnership(entries, source) {
+  const ownersByLocaleSlug = new Map();
+  for (const entry of entries) {
+    const claims = jobDetailOwnershipRouteClaimsFor(entry, { expired: true });
+    for (const claim of claims) {
+      const key = `${claim.locale}:${claim.slug}`;
+      const group = ownersByLocaleSlug.get(key) || { unresolved: new Set(), resolved: new Set() };
+      (claim.resolved ? group.resolved : group.unresolved).add(entry);
+      ownersByLocaleSlug.set(key, group);
     }
   }
-  return routes;
+  for (const [key, group] of ownersByLocaleSlug) {
+    if (group.unresolved.size === 0) continue;
+    if (group.unresolved.size > 1 || group.resolved.size > 0) {
+      throw new Error(`${source}: unresolved canton ownership collides at ${key}; archive left unchanged`);
+    }
+  }
 }
 
 /**
@@ -1458,10 +1469,10 @@ export function archiveFilteredJobsToSlices(droppedRows, opts = {}) {
   for (const [crawlerKey, jobs] of grouped) {
     const existing = readExpiredSlice(crawlerKey, opts);
     const existingSlugs = new Set(existing.map((entry) => entry?.slug).filter(Boolean));
-    const existingRoutes = new Set(existing.flatMap((entry) => [...localeRouteKeys(entry)]));
+    const existingRoutes = new Set(existing.flatMap((entry) => [...localeRouteKeys(entry, { expired: true })]));
     const candidates = jobs.filter((job) => {
       if (existingSlugs.has(job.slug)) return false;
-      const routes = localeRouteKeys(job);
+      const routes = localeRouteKeys(job, { expired: false });
       return ![...routes].some((route) => existingRoutes.has(route));
     });
     const count = archiveRemovedJobsToSlice(candidates, crawlerKey, opts);
@@ -1766,7 +1777,7 @@ function collapseDuplicateRouteEntriesOnce(entries, { source = 'expired-archive-
   // Every route an entry holds, namespaced by company. Used to decide whether
   // a route a survivor would GAIN is already somebody else's.
   const namespaced = (entry) => (entry?.companyKey
-    ? [...localeRouteKeys(entry)].map((route) => `${entry.companyKey}::${route}`)
+    ? [...localeRouteKeys(entry, { expired: true })].map((route) => `${entry.companyKey}::${route}`)
     : []);
   // The routes an entry may MERGE through. The companyKey namespace is what
   // keeps two companies apart (a component never spans two companyKeys); the
@@ -1784,7 +1795,7 @@ function collapseDuplicateRouteEntriesOnce(entries, { source = 'expired-archive-
   // `keys` lets the main loop compute an entry's locale routes once for all of
   // its lookups; the entry is not mutated between them.
   const mergeRoutesOfClass = (entry, cls, keys = null) => (entry?.companyKey
-    ? [...(keys ?? localeRouteKeys(entry))].map((route) => `${entry.companyKey}::${cls}::${route}`)
+    ? [...(keys ?? localeRouteKeys(entry, { expired: true }))].map((route) => `${entry.companyKey}::${cls}::${route}`)
     : []);
   const mergeRoutes = (entry, keys = null) => mergeRoutesOfClass(entry, identityClass(entry), keys);
   const otherClass = (entry) => (identityClass(entry) === 'named' ? 'unnamed' : 'named');
@@ -1849,7 +1860,7 @@ function collapseDuplicateRouteEntriesOnce(entries, { source = 'expired-archive-
   for (const entry of input) {
     // A shared route with an entry of the other identity class is left as it
     // is: counted here so the refusal is visible in the archive reports.
-    const entryKeys = entry?.companyKey ? localeRouteKeys(entry) : null;
+    const entryKeys = entry?.companyKey ? localeRouteKeys(entry, { expired: true }) : null;
     if (mergeRoutesOfClass(entry, otherClass(entry), entryKeys).some((route) => owners.has(route))) {
       identityRefused += 1;
     }
@@ -1890,7 +1901,7 @@ function collapseDuplicateRouteEntriesOnce(entries, { source = 'expired-archive-
       capRefused += 1;
       capRefusedScopes.push({
         entries: new Set(component),
-        routes: new Set(component.flatMap((member) => [...localeRouteKeys(member)])),
+        routes: new Set(component.flatMap((member) => [...localeRouteKeys(member, { expired: true })])),
       });
     }
     if (merged) {
@@ -1984,6 +1995,7 @@ function archiveEntriesSignature(entries) {
 }
 
 export function collapseDuplicateRouteEntries(entries, options = {}) {
+  assertNoAmbiguousRouteOwnership(entries, options.source || 'expired-archive-dedup');
   const routeRepair = repairExpiredRoutesWithinArchive(entries, options);
   let current = entries;
   // The initial state is hashed only when a pass needs it. Nothing mutates a

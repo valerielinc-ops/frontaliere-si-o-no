@@ -195,6 +195,13 @@ export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired =
   if (!job || typeof job !== 'object' || !['it', 'en', 'de', 'fr'].includes(locale)) return null;
 
   const resolvers = cantonResolvers();
+  const resolveOwnedCanton = (record) => {
+    const explicit = record?.canton;
+    if (typeof explicit !== 'string' || !explicit.trim()) return null;
+    // Ownership evidence must be explicit. The active renderer can fall back
+    // to location/TI, but an ownership check cannot claim that guessed route.
+    return resolvers.resolveKnownJobCanton({ canton: explicit });
+  };
   let canton;
   if (expired) {
     if (Object.hasOwn(job, 'previousSlugCantonByLocale')
@@ -210,16 +217,16 @@ export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired =
           // A mapped alias canton is explicit route ownership: validate it alone.
           canton = resolvers.resolveKnownJobCanton({ canton: mapped });
         } else {
-          canton = resolvers.resolveKnownJobCanton(job);
+          canton = resolveOwnedCanton(job);
         }
       } else {
-        canton = resolvers.resolveKnownJobCanton(job);
+        canton = resolveOwnedCanton(job);
       }
     } else {
-      canton = resolvers.resolveKnownJobCanton(job);
+      canton = resolveOwnedCanton(job);
     }
   } else {
-    canton = resolvers.resolveKnownJobCanton(job);
+    canton = resolveOwnedCanton(job);
   }
   if (!canton) return null;
 
@@ -236,7 +243,11 @@ export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired =
     );
     const isActiveAlias = (Array.isArray(localeAliases) && localeAliases.includes(slug))
       || (Array.isArray(job.previousSlugs) && job.previousSlugs.includes(slug)
-        && !attributedAliases.has(slug));
+        && !attributedAliases.has(slug))
+      // The renderer materializes the previous Italian master slug as an
+      // alias when the localized Italian canonical differs, even if the raw
+      // crawler row has not persisted it in previousSlugs yet.
+      || masterItalianMirror;
     if (isActiveAlias) {
       const routeOwner = { ...job, canton };
       const paths = jobDetailPathsFor(locale, slug, routeOwner);
@@ -253,6 +264,104 @@ export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired =
   const routeOwner = expired ? { ...job, canton, slug: undefined } : { ...job, canton };
   const paths = jobDetailPathsFor(locale, slug, routeOwner);
   return paths.length > 0 ? { canton, paths } : null;
+}
+
+/**
+ * The route claims emitted for a complete active or expired job record.
+ * Unknown route ownership is represented explicitly so callers can refuse a
+ * write instead of silently dropping the route or using renderer fallbacks.
+ *
+ * @param {object | null} job
+ * @param {{ expired?: boolean | null }} [options]
+ * @returns {Array<{locale: string, slug: string, routeKey: string, path: string | null, canton: string | null, resolved: boolean}>}
+ */
+export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } = {}) {
+  if (!job || typeof job !== 'object' || Array.isArray(job)) return [];
+  let isExpired = expired;
+  if (isExpired === null) {
+    if (Object.hasOwn(job, 'expiredAt')) isExpired = true;
+    else if (Object.hasOwn(job, 'crawledAt') || Object.hasOwn(job, 'url')) isExpired = false;
+  }
+
+  const locales = ['it', 'en', 'de', 'fr'];
+  const byLocale = job.previousSlugsByLocale;
+  const attributed = new Set();
+  for (const locale of locales) {
+    const aliases = byLocale?.[locale];
+    if (Array.isArray(aliases)) for (const slug of aliases) attributed.add(slug);
+  }
+  const flatAliases = Array.isArray(job.previousSlugs)
+    ? job.previousSlugs.filter((slug) => !attributed.has(slug))
+    : [];
+
+  const claims = new Map();
+  for (const locale of locales) {
+    const current = job.slugByLocale?.[locale] || (locale === 'it' ? job.slug : '');
+    const slugs = new Set();
+    if (typeof current === 'string' && current.trim()) slugs.add(current);
+    // The Italian master slug is part of the route inventory even when a
+    // localized canonical differs: active jobs emit only the renderer's
+    // allowed compatibility mirror, while expired rows retain the master URL
+    // under their expired canton route.
+    if (locale === 'it' && typeof job.slug === 'string' && job.slug.trim()) {
+      slugs.add(job.slug);
+    }
+    const localizedAliases = byLocale?.[locale];
+    if (Array.isArray(localizedAliases)) {
+      for (const slug of localizedAliases) if (typeof slug === 'string' && slug.trim()) slugs.add(slug);
+    }
+    for (const slug of flatAliases) if (typeof slug === 'string' && slug.trim()) slugs.add(slug);
+
+    for (const slug of slugs) {
+      const ownership = typeof isExpired === 'boolean'
+        ? jobDetailOwnershipPathsFor(locale, slug, job, { expired: isExpired })
+        : null;
+      if (!ownership) {
+        const routeKey = `unresolved:${JSON.stringify([locale, slug])}`;
+        claims.set(`${locale}\u0000${slug}\u0000${routeKey}`, {
+          locale,
+          slug,
+          routeKey,
+          path: null,
+          canton: null,
+          resolved: false,
+        });
+        continue;
+      }
+      // A known active Italian master slug for a TI posting does not have the
+      // compatibility mirror. An empty path list means it is not emitted.
+      for (const routePath of ownership.paths) {
+        claims.set(`${locale}\u0000${slug}\u0000${routePath}`, {
+          locale,
+          slug,
+          routeKey: routePath,
+          path: routePath,
+          canton: ownership.canton,
+          resolved: true,
+        });
+      }
+    }
+  }
+  return [...claims.values()];
+}
+
+/**
+ * Whether two ownership claim sets conflict. A known claim conflicts only
+ * when both records name the same emitted URL. If either canton is unknown,
+ * equal locale+slug claims are ambiguous and must be held fail-closed.
+ *
+ * @param {Array<{locale: string, slug: string, path: string | null, resolved: boolean}>} leftClaims
+ * @param {Array<{locale: string, slug: string, path: string | null, resolved: boolean}>} rightClaims
+ */
+export function jobDetailRouteClaimsOverlap(leftClaims = [], rightClaims = []) {
+  for (const left of leftClaims) {
+    for (const right of rightClaims) {
+      if (left.resolved && right.resolved && left.path === right.path) return true;
+      if ((!left.resolved || !right.resolved)
+        && left.locale === right.locale && left.slug === right.slug) return true;
+    }
+  }
+  return false;
 }
 
 let ledgerCache = { path: null, index: undefined };
