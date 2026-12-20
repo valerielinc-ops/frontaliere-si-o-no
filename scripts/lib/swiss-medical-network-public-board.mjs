@@ -157,15 +157,28 @@ function pageFromHref(rawHref, description) {
   return page;
 }
 
+function positiveSafePageNumber(rawPage, description) {
+  const page = Number(rawPage);
+  if (!Number.isSafeInteger(page) || page < 1) {
+    throw new Error(`Swiss Medical Network board ${description} has an invalid positive integer page number`);
+  }
+  return page;
+}
+
 function pageNumberFromItem(item, description) {
-  const label = attribute(item, 'aria-label');
-  const labelled = label.match(/\bPage\s+(\d+)\b/i);
-  if (labelled) return Number(labelled[1]);
+  const label = normalizeSpaceSafe(attribute(item, 'aria-label'));
+  if (/^Page\b/i.test(label)) {
+    const labelled = label.match(/^Page\s+([^\s,]+)(?:,.*)?$/i);
+    if (!labelled) {
+      throw new Error(`Swiss Medical Network board ${description} has a malformed page label`);
+    }
+    return positiveSafePageNumber(labelled[1], description);
+  }
   const anchor = exactlyOne(elementsByTag(item, 'a'), `${description} link`);
   return pageFromHref(attribute(anchor, 'href'), description);
 }
 
-function readPager(document, requestedPage, expectedLastPage = null) {
+function readPager(document, requestedPage, declaredJobTotal, expectedLastPage = null) {
   const navs = elementsByClass(document, 'MarkupPagerNav');
   if (navs.length > 1) throw new Error('Swiss Medical Network board has ambiguous pagination navigation');
 
@@ -228,6 +241,10 @@ function readPager(document, requestedPage, expectedLastPage = null) {
   if (expectedLastPage !== null && lastPage !== expectedLastPage) {
     throw new Error('Swiss Medical Network board pagination total changed between pages');
   }
+  const maxAllowedPages = Math.max(1, declaredJobTotal);
+  if (!Number.isSafeInteger(lastPage) || lastPage < 1 || lastPage > maxAllowedPages) {
+    throw new Error('Swiss Medical Network board page count exceeds its declared job total');
+  }
   if (navCurrentPage !== null && navCurrentPage !== requestedPage) {
     throw new Error(`Swiss Medical Network board returned page ${navCurrentPage} for requested page ${requestedPage}`);
   }
@@ -289,7 +306,7 @@ function parseBoardPage(html, requestedPage, expectedLastPage = null) {
     throw new Error('Swiss Medical Network board has job cards outside its results container');
   }
 
-  const pagination = readPager(document, requestedPage, expectedLastPage);
+  const pagination = readPager(document, requestedPage, total, expectedLastPage);
   if (total === 0 && (cards.length !== 0 || pagination.lastPage !== 1 || pagination.nextPage !== null)) {
     throw new Error('Swiss Medical Network board zero total conflicts with cards or pagination');
   }

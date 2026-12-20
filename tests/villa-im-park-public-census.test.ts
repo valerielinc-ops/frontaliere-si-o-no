@@ -66,6 +66,8 @@ function page({
   cards,
   nextHref,
   noPager = last === 1,
+  currentLabel = `Page ${current}, current page`,
+  lastLabel = `Page ${last}, last page`,
 }: {
   current: number;
   last: number;
@@ -73,11 +75,13 @@ function page({
   cards: string[];
   nextHref?: string | null;
   noPager?: boolean;
+  currentLabel?: string;
+  lastLabel?: string;
 }) {
   const actualNext = nextHref === undefined && current < last ? boardPageUrl(current + 1) : nextHref;
   const pager = noPager ? '' : `<div class="el-pager"><div class="pager-html"><ul class="MarkupPagerNav" role="navigation">
-    <li aria-label="Page ${current}, current page" class="MarkupPagerNavOn" aria-current="true"><a href="${boardPageUrl(current)}"><span>${current}</span></a></li>
-    <li aria-label="Page ${last}, last page" class="MarkupPagerNavLastNum"><a href="${boardPageUrl(last)}"><span>${last}</span></a></li>
+    <li aria-label="${currentLabel}" class="MarkupPagerNavOn" aria-current="true"><a href="${boardPageUrl(current)}"><span>${current}</span></a></li>
+    <li aria-label="${lastLabel}" class="MarkupPagerNavLastNum"><a href="${boardPageUrl(last)}"><span>${last}</span></a></li>
     ${actualNext ? `<li aria-label="Next page" class="MarkupPagerNavNext"><a href="${actualNext}"><span>Next</span></a></li>` : ''}
   </ul></div>${actualNext ? `<div class="el-button"><a href="${actualNext}">Mehr anzeigen</a></div>` : ''}</div>`;
   return `<html><body><h2>Alle Stellen (${total})</h2><div class="results">${cards.join('')}</div>${pager}</body></html>`;
@@ -265,6 +269,50 @@ describe('Villa im Park official board census', () => {
     installCensuses(pages);
 
     await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/declared total changed during pagination/);
+  });
+
+  it('rejects a safe page count larger than the declared number of jobs before looping', async () => {
+    const pages = census([card({ id: '1001' })]);
+    pages.set(new URL(boardPageUrl(1)).pathname, page({
+      current: 1,
+      last: 2,
+      total: 1,
+      cards: [card({ id: '1001' })],
+    }));
+    installCensuses(pages);
+
+    await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/page count exceeds its declared job total/);
+    expect(source.calls).toHaveLength(1);
+    expect(source.calls.every(({ url }) => new URL(url).origin === BOARD_ORIGIN)).toBe(true);
+  });
+
+  it.each([
+    ['unsafe integer', 'Page 9007199254740992, last page'],
+    ['zero', 'Page 0, last page'],
+    ['negative', 'Page -1, last page'],
+    ['decimal', 'Page 1.5, last page'],
+  ])('rejects a %s pager number without requesting another page', async (_label, lastLabel) => {
+    installCensuses(census([card({ id: '1001' }), card({ id: '1002' }), card({ id: '1003' })]));
+    const original = source.htmlFor;
+    source.htmlFor = (url, options) => {
+      const html = original?.(url, options) || '';
+      if (new URL(url).pathname !== new URL(boardPageUrl(1)).pathname) return html;
+      return html.replace('Page 2, last page', lastLabel);
+    };
+
+    await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/invalid positive integer page number/);
+    expect(source.calls).toHaveLength(1);
+    expect(source.calls.every(({ url }) => new URL(url).origin === BOARD_ORIGIN)).toBe(true);
+  });
+
+  it('rejects ambiguous declared totals before any page loop', async () => {
+    const pages = census([card({ id: '1001' })]);
+    const firstPath = new URL(boardPageUrl(1)).pathname;
+    pages.set(firstPath, `${pages.get(firstPath)}<h2>Alle Stellen (1)</h2>`);
+    installCensuses(pages);
+
+    await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/expected one declared total heading, found 2/);
+    expect(source.calls).toHaveLength(1);
   });
 
   it('rejects a terminal page that advertises another page', async () => {

@@ -87,6 +87,19 @@ describe('Swiss Medical Network umbrella ownership', () => {
     expect(adapter.seedUrls).toEqual(['https://www.swissmedical.net/de/karriere/stellenangebote']);
     expect(JSON.stringify(adapter)).not.toMatch(/api\.smartrecruiters\.com|\?clinic=/i);
   });
+
+  it('verifies the complete census and every linked detail before adapter or slice writes', () => {
+    const source = readFileSync(new URL('../scripts/update-swiss-medical-network-jobs.mjs', import.meta.url), 'utf8');
+    const main = source.slice(source.indexOf('async function main()'));
+    const censusRead = main.indexOf('await fetchCompleteSwissMedicalNetworkBoardCensus()');
+    const detailRead = main.indexOf('await fetchSwissMedicalNetworkPublicPostingDetail(card)');
+    const adapterWrite = main.indexOf('updateAdapterConfig();');
+    const sliceWrite = main.indexOf('await mergeJobs(discoveredJobs);');
+    expect(censusRead).toBeGreaterThanOrEqual(0);
+    expect(detailRead).toBeGreaterThan(censusRead);
+    expect(adapterWrite).toBeGreaterThan(detailRead);
+    expect(sliceWrite).toBeGreaterThan(adapterWrite);
+  });
 });
 
 // ─── Fixture: Ticino job listings with SmartRecruiters links ──────────────────
