@@ -102,6 +102,13 @@ describe('buersten-technik source detail URL contract', () => {
       .rejects.toThrow('listing detail URL is missing, duplicated, or mismatched');
   });
 
+  it('fails closed when a present sourceUrl is not a canonical vacancy URL', async () => {
+    mockOneListing({ sourceUrl: null, includeSourceUrl: true });
+
+    await expect(fetchAllBuerstenTechnikJobs())
+      .rejects.toThrow('listing detail URL is missing, duplicated, or mismatched');
+  });
+
   it.each([
     ['a sibling Yousty employer detail', 'https://www.yousty.ch/de-CH/lehrstellen/profile/12473241-logistiker-in-efz-wattwil-sg-other-company-ag'],
     ['a near-match Yousty host', 'https://www.yousty.ch.example.test/de-CH/lehrstellen/profile/12473241-logistiker-in-efz-wattwil-sg-a-b-buersten-technik-ag'],
