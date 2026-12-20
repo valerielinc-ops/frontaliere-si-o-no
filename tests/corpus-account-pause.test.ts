@@ -86,7 +86,9 @@ function stripOuterParentheses(value: string): string {
 function normalizeIfWhenPauseIsFalse(value: unknown): string {
   let expression = String(value ?? 'success()').trim();
   expression = expression
+    .replace(/steps\.corpus_pause\.outcome\s*==\s*'success'/gu, 'true')
     .replace(/steps\.corpus_pause\.outputs\.paused\s*!=\s*'true'/gu, 'true')
+    .replace(/steps\.corpus_pause\.outputs\.paused\s*==\s*'false'/gu, 'true')
     .replace(/steps\.corpus_pause\.outputs\.paused\s*==\s*'true'/gu, 'false')
     .replace(/\(\s*true\s*\)/gu, 'true')
     .replace(/\s*&&\s*true\b/gu, '')
