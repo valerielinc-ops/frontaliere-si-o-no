@@ -249,6 +249,7 @@ const PAID_COMPARISONS: Record<string, { count: number; why: string }> = {
   'functions/src/assistedApplicationNotifications.js': { count: 3, why: `${PAYMENT_ONLY} (e-mail «paga dopo»: la ricevuta parte solo se l'addebito è riuscito, mai per un ordine ancora autorizzato)` },
   'functions/src/assistedApplicationPaymentRecovery.js': { count: 6, why: PAYMENT_ONLY },
   'functions/src/assistedApplicationSubmissionCharge.js': { count: 2, why: `${PAYMENT_ONLY} (addebito «paga dopo»: un ordine già pagato in altro modo non si addebita, la carta si spegne)` },
+  'functions/src/assistedApplicationUnpaidWithdrawal.js': { count: 1, why: 'ritiro: registra e segnala al proprietario un pagamento ricevuto dopo il ritiro; non decide se l’ordine è lavorabile' },
   'functions/src/assistedApplicationSumupWebhook.js': { count: 2, why: `${PAYMENT_ONLY} (webhook SumUp)` },
   'functions/src/metaConversionsApi.js': { count: 1, why: `${REVENUE} (conversione Meta del concierge)` },
   'functions/src/sumupPaymentTest.js': { count: 1, why: `${PAYMENT_ONLY} (prova pagamento SumUp)` },
