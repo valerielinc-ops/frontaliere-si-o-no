@@ -13,7 +13,7 @@
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, shouldPropagateWorkdayFetchError, workdayPrimaryLocationState, workdayPostingDateFields, workdayPageEnd } from './ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, shouldPropagateWorkdayFetchError, workdayPrimaryLocationState, workdayPostingDateFields, workdayPageEnd, normalizeWorkdayTotal } from './ats-clients/workday-client.mjs';
 import { requireJsonListShape } from './assert-json-list-shape.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
@@ -173,7 +173,7 @@ async function listSwissJobs(requestContext) {
     });
 
     const postings = requireJsonListShape(data, { key: 'jobPostings', source: `Huntsman offset ${offset}` });
-    if (!(total > 0)) total = Number(data.total);
+    if (!(total > 0)) total = normalizeWorkdayTotal(data.total);
     allPostings.push(...postings);
     pages += 1;
 

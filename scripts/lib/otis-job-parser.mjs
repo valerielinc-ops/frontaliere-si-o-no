@@ -6,6 +6,7 @@ import {
   firstLocationSegment,
   WorkdayRateLimitError,
   workdayPageEnd,
+  normalizeWorkdayTotal,
 } from './ats-clients/workday-client.mjs';
 import { requireJsonListShape } from './assert-json-list-shape.mjs';
 /**
@@ -313,7 +314,7 @@ export async function fetchOtisJobUrls(timeoutMs = 15000, requestContext) {
         }),
       });
       const postings = requireJsonListShape(data, { key: 'jobPostings', source: `Otis offset ${offset}` });
-      if (!(total > 0)) total = Number(data.total);
+      if (!(total > 0)) total = normalizeWorkdayTotal(data.total);
       allJobs.push(...parseOtisWorkdayListings(data));
 
       // Count raw rows because the parser filters out non-Swiss jobs.

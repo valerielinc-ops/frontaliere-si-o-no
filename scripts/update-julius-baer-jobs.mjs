@@ -28,7 +28,7 @@ import { exitCrawlerOnError } from './lib/crawler-template.mjs';
 import { sourceLocaleDescription } from './lib/source-locale-description.mjs';
 import { sourceSlotTitleAndSlug, dropStaleLocaleDescriptions } from './lib/source-locale-slots.mjs';
 import { slugify, normalizeSpace, stripHtml, WORKDAY_API_BASE, WORKDAY_PUBLIC_BASE, COMPANY_HOST, isJuliusBaerSwissListing, resolveJuliusBaerPlace, detectCategory, detectExperienceLevel, detectEmploymentType, buildPublicUrl, dropJuliusBaerFabricatedText } from './lib/julius-baer-job-parser.mjs';
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError, workdayPageEnd } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError, workdayPageEnd, normalizeWorkdayTotal } from './lib/ats-clients/workday-client.mjs';
 import { requireJsonListShape } from './lib/assert-json-list-shape.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
@@ -124,7 +124,7 @@ async function listAllJobs(requestContext) {
       throwOnError: true,
     });
     const postings = requireJsonListShape(data, { key: 'jobPostings', source: `Julius Baer offset ${offset}` });
-    if (offset === 0 && Number.isFinite(data.total) && data.total > 0) knownTotal = data.total;
+    if (offset === 0) knownTotal = normalizeWorkdayTotal(data.total);
     for (const p of postings) {
       if (!seenPaths.has(p.externalPath)) { seenPaths.add(p.externalPath); allPostings.push(p); }
     }

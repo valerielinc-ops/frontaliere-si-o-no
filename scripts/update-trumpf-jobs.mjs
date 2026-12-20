@@ -49,7 +49,7 @@ import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, WorkdayRateLimitError, workdayPageEnd } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, WorkdayRateLimitError, workdayPageEnd, normalizeWorkdayTotal } from './lib/ats-clients/workday-client.mjs';
 import { requireJsonListShape } from './lib/assert-json-list-shape.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -196,7 +196,7 @@ async function fetchPortalJobs(portal, requestContext) {
     });
 
     const postings = requireJsonListShape(data, { key: 'jobPostings', source: `TRUMPF portal ${portal} offset ${offset}` });
-    if (!(total > 0)) total = Number(data.total);
+    if (!(total > 0)) total = normalizeWorkdayTotal(data.total);
     allJobs.push(...postings.map((p) => ({ ...p, portal })));
     pages += 1;
 

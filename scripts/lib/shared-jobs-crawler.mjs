@@ -164,6 +164,7 @@ import {
   TEXT_RESCUE_AMBIGUOUS_TOKENS,
 } from './target-swiss-locations.mjs';
 import { recoverWorkdayPrimarySwissPlace } from './workday-swiss-job-parser-common.mjs';
+import { normalizeWorkdayTotal } from './ats-clients/workday-client.mjs';
 import {
   isFederalJobsPortalUrl,
   normalizeFederalDepartmentCompany,
@@ -4089,8 +4090,8 @@ async function crawlWorkdayJobs(
     // `offset < total` guard used to stop after page 1, silently dropping every
     // posting on pages 2+. The short-page break is the genuine terminator, but
     // it is only accepted early when the source has not declared more records.
-    const pageTotal = Number(payload?.total);
-    if (Number.isFinite(pageTotal) && pageTotal > 0 && (declaredTotal === null || declaredTotal === 0)) {
+    const pageTotal = normalizeWorkdayTotal(payload.total);
+    if (pageTotal > 0 && declaredTotal === null) {
       declaredTotal = pageTotal;
     }
     scanned += postings.length;

@@ -20,6 +20,7 @@ import {
   shouldPropagateWorkdayFetchError,
   workdayPostingDateFields,
   workdayPageEnd,
+  normalizeWorkdayTotal,
 } from './ats-clients/workday-client.mjs';
 import { requireJsonListShape } from './assert-json-list-shape.mjs';
 import { recoverWorkdayPrimarySwissPlace } from './workday-swiss-job-parser-common.mjs';
@@ -162,7 +163,7 @@ async function listSwissJobs(requestContext) {
     });
 
     const postings = requireJsonListShape(data, { key: 'jobPostings', source: `Lonza offset ${offset}` });
-    if (!(total > 0)) total = Number(data.total);
+    if (!(total > 0)) total = normalizeWorkdayTotal(data.total);
     allPostings.push(...postings);
     pages += 1;
 

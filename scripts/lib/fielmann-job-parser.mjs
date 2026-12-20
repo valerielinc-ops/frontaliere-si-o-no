@@ -11,7 +11,7 @@
  *
  * Source: https://jobs.fielmann.com/
  */
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError, workdayPostingDateFields, workdayPageEnd } from './ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError, workdayPostingDateFields, workdayPageEnd, normalizeWorkdayTotal } from './ats-clients/workday-client.mjs';
 import { requireJsonListShape } from './assert-json-list-shape.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
@@ -170,7 +170,7 @@ async function fetchSwissJobListings(requestContext) {
     });
 
     const postings = requireJsonListShape(data, { key: 'jobPostings', source: `Fielmann offset ${offset}` });
-    if (!(total > 0)) total = Number(data.total);
+    if (!(total > 0)) total = normalizeWorkdayTotal(data.total);
     allPostings.push(...postings);
     pages += 1;
     console.log(`  📋 Fetched ${postings.length} jobs (total so far: ${allPostings.length} / ${data.total})`);

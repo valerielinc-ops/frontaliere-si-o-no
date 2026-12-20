@@ -1350,18 +1350,24 @@ export async function fetchWorkdayJsonWithRetry(apiBase, url, options = {}) {
 /**
  * @typedef {Object} WorkdayFetchStats
  * @property {number|null} firstPageTotal `total` reported by page 0, or null
- *   when page 0 did not carry a finite number.
+ *   when page 0 did not carry a nonnegative safe integer.
  * @property {number} yielded Postings yielded so far.
  * @property {'empty-page'|'total-reached'|'short-page'|'max-pages'|'page-error'|null} endReason
  *   Why pagination stopped. Errors reject the iteration even after rows were yielded.
  */
 
+/** Read a declared total without coercion. Zero does not bound pagination. */
+export function normalizeWorkdayTotal(value) {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : null;
+}
+
 /** Determine whether the page proves the listing has ended. */
 export function workdayPageEnd({ source, count, pageSize, fetched, total }) {
-  if (total > 0 && fetched >= total) return 'total-reached';
+  const declaredTotal = normalizeWorkdayTotal(total);
+  if (declaredTotal > 0 && fetched >= declaredTotal) return 'total-reached';
   if (count >= pageSize) return null;
-  if (total > 0) {
-    throw new Error(`${source} Workday listing ended after ${fetched} of ${total} declared postings.`);
+  if (declaredTotal > 0) {
+    throw new Error(`${source} Workday listing ended after ${fetched} of ${declaredTotal} declared postings.`);
   }
   return count === 0 ? 'empty-page' : 'short-page';
 }
@@ -1466,9 +1472,9 @@ export async function* fetchWorkdayJobs(apiBase, options = {}) {
       const postings = requireJsonListShape(data, { key: 'jobPostings', source: `workday:${apiBase} offset ${offset}` });
       // A continuation page can echo total:0 even when it contains rows.
       // Preserve the first page's total and treat zero as unknown.
-      if (page === 0 && typeof data?.total === 'number' && Number.isFinite(data.total)) {
-        total = data.total;
-        if (stats) stats.firstPageTotal = data.total;
+      if (page === 0) {
+        total = normalizeWorkdayTotal(data.total);
+        if (stats) stats.firstPageTotal = total;
       }
 
       const reason = workdayPageEnd({

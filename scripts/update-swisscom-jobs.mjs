@@ -47,7 +47,7 @@ import { extractStableJobId } from './lib/job-match-key.mjs';
 import { parseSwisscomJobDescription, dropSwisscomFabricatedText } from './lib/swisscom-job-parser.mjs';
 import { inferAnyCanton, isSwissLocationText } from './lib/target-swiss-locations.mjs';
 import { isWorkdaySwissPlaceCandidate, recoverWorkdayPrimarySwissPlace } from './lib/workday-swiss-job-parser-common.mjs';
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError, workdayPageEnd } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError, workdayPageEnd, normalizeWorkdayTotal } from './lib/ats-clients/workday-client.mjs';
 import { requireJsonListShape } from './lib/assert-json-list-shape.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
@@ -202,7 +202,7 @@ async function listSwissJobs(requestContext) {
     const postings = requireJsonListShape(data, { key: 'jobPostings', source: `Swisscom offset ${offset}` });
 
     if (offset === 0) {
-      total = data.total || 0;
+      total = normalizeWorkdayTotal(data.total);
       console.log(`  📊 Total Swiss jobs in portal: ${total}`);
     }
 
