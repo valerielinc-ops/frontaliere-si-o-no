@@ -463,7 +463,7 @@ describe('coverage outcomes', () => {
       no_source_proposed: 1, source_unreadable: 1, name_rejected: 1,
     });
     expect(report.withContact + Object.values(report.finalReasons).reduce((sum, n) => sum + n, 0)).toBe(report.employers);
-    expect(report.rejected).toEqual({ page_unreadable: 1, name_not_on_page: 2 });
+    expect(report.rejected).toEqual({ page_unreadable: 1, company_not_on_page: 2 });
     expect(JSON.stringify(report)).not.toMatch(/Lunafinta|Nebbia|private@|123 45 67/);
   });
 
