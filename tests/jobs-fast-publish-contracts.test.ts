@@ -14,6 +14,7 @@ import {
   prepareFastJobAssets,
   prepareOffloadedPages,
   previousJobSitemapEntriesToRemove,
+  pruneAssetDeferredRelatedLinks,
   selectBatch,
   validateFirstPartyAssets,
   validateFullBuildActiveJobAlternates,
@@ -174,6 +175,18 @@ describe("jobs fast-publish missing assets", () => {
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
+  });
+
+  it("removes a deferred destination from related cards while retaining healthy links", () => {
+    const deferred = "https://frontaliereticino.ch/offerta/";
+    const healthy = "https://frontaliereticino.ch/altra-offerta/";
+    const card = (href: string) => `<li class=rj><a href="${href}" class=rja>Offerta</a></li>`;
+    const unrelated = `<a href="${deferred}">Other section</a>`;
+    const section = `<section class=related><h2>Annunci correlati</h2><ul class=rul>${card(deferred)}${card(healthy)}</ul></section>`;
+    expect(pruneAssetDeferredRelatedLinks(unrelated + section, new Set([deferred])))
+      .toBe(unrelated + section.replace(card(deferred), ""));
+    expect(pruneAssetDeferredRelatedLinks(unrelated + section, new Set([deferred, healthy])))
+      .toBe(unrelated);
   });
 
   it.each(["index.css", "index-entry.js"])("blocks the batch when the shared %s is unavailable", async (asset) => {

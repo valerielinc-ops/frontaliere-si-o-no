@@ -902,9 +902,25 @@ export function writeDryRunParityDiff(live, rendered, directory) {
   };
 }
 
+const RELATED_JOB_SECTION = /<section class=(?:"related"|related)><h2>[^<]*<\/h2><ul class=(?:"rul"|rul)>[\s\S]*?<\/ul><\/section>/u;
+
+export function pruneAssetDeferredRelatedLinks(html, deferredLocs) {
+  return html.replace(RELATED_JOB_SECTION, (section) => {
+    const card = /<li class=(?:"rj"|rj)><a(?=[\s>])[^>]*>[\s\S]*?<\/li>/gu;
+    let retained = 0;
+    const updated = section.replace(card, (item) => {
+      const anchor = scanMarkupStartTags(item, "a")[0];
+      if (anchor && readAttr(anchor.raw, "class") === "rja" &&
+        deferredLocs.has(readAttr(anchor.raw, "href"))) return "";
+      retained += 1;
+      return item;
+    });
+    return retained === 0 && updated !== section ? "" : updated;
+  });
+}
+
 export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) {
   // Retain every byte outside the renderer-owned list of related vacancies.
-  const related = /<section class=(?:"related"|related)><h2>[^<]*<\/h2><ul class=(?:"rul"|rul)>[\s\S]*?<\/ul><\/section>/u;
   const liveWithoutChallenge = live.replace(/<script>([\s\S]*?)<\/script>/giu, (script, body, offset) => {
     const rest = live.slice(offset + script.length);
     return /^\s*<\/body>/iu.test(rest) &&
@@ -918,7 +934,7 @@ export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) 
   const edgeRendered = head && isArticlesApiBaseInjectionActive()
     ? rendered.slice(0, head.end) + articlesApiBaseScriptTag() + rendered.slice(head.end)
     : rendered;
-  const renderedRelated = edgeRendered.match(related)?.[0] || "";
+  const renderedRelated = edgeRendered.match(RELATED_JOB_SECTION)?.[0] || "";
   const renderedRelatedHrefs = scanMarkupStartTags(renderedRelated, "a")
     .filter(({ raw }) => readAttr(raw, "class") === "rja")
     .map(({ raw }) => readAttr(raw, "href"));
@@ -927,8 +943,8 @@ export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) 
   const relatedMatchesPlan = Array.isArray(expectedRelatedHrefs) &&
     JSON.stringify(renderedRelatedHrefs) === JSON.stringify(expectedRelatedHrefs);
   return {
-    live: liveWithoutChallenge.replace(related, ""),
-    rendered: relatedMatchesPlan ? edgeRendered.replace(related, "") : edgeRendered,
+    live: liveWithoutChallenge.replace(RELATED_JOB_SECTION, ""),
+    rendered: relatedMatchesPlan ? edgeRendered.replace(RELATED_JOB_SECTION, "") : edgeRendered,
     relatedMatchesPlan,
   };
 }
@@ -2097,17 +2113,26 @@ export async function runJobsFastPublish({
       await prepareFastJobAssets(rootDir, receipt, candidates, distDir, tempDir, dryRun);
     let sitemapLocsForPublish = fullBuildSitemapLocs;
     if (deferredIds.size > 0) {
-      const protectedLocs = new Set(fullBuildSitemapLocs);
-      for (const { id, path: route } of receipt.pages) {
-        if (deferredIds.has(id)) protectedLocs.add(`${BASE_URL}${route}`);
-      }
+      const deferredLocs = new Set(receipt.pages
+        .filter(({ id }) => deferredIds.has(id))
+        .map(({ path: route }) => `${BASE_URL}${route}`));
+      const protectedLocs = new Set([...fullBuildSitemapLocs, ...deferredLocs]);
       for (const candidate of candidates) {
         if (!deferredIds.has(candidate.id)) continue;
         for (const route of candidate.previousPaths || []) protectedLocs.add(`${BASE_URL}${route}`);
       }
       sitemapLocsForPublish = protectedLocs;
+      receipt = filterAssetDeferredOffers(receipt, deferredIds);
+      for (const page of receipt.pages) {
+        if (!page.relatedHrefs?.some((href) => deferredLocs.has(href))) continue;
+        page.relatedHrefs = page.relatedHrefs.filter((href) => !deferredLocs.has(href));
+        for (const dir of [distDir, offloadedDist]) {
+          const file = routeToDistFile(dir, page.path);
+          const html = fs.readFileSync(file, "utf8");
+          fs.writeFileSync(file, pruneAssetDeferredRelatedLinks(html, deferredLocs));
+        }
+      }
     }
-    receipt = filterAssetDeferredOffers(receipt, deferredIds);
     candidates = candidates.filter(({ id }) => !deferredIds.has(id));
     const outputPageCount = receipt.pages.length + (receipt.hubUpdates || []).length;
     if (!dryRun && !sitemapOnly && candidates.length === 0)
