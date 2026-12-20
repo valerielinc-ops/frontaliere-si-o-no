@@ -146,7 +146,7 @@ describe('migrate-all-known-job-slugs-canton-aware', () => {
     const stdout = execFileSync('node', [SCRIPT], { cwd: tmp, encoding: 'utf8', stdio: 'pipe' });
 
     expect(readAllKnownJobSlugs(tmp)[SLUG]).toEqual(original);
-    expect(stdout).toContain('kept (unresolved canton): 1');
+    expect(stdout).toMatch(/kept \(unresolved canton\):\s+1/);
   });
 
   it('reconciles a stale NON-TI section to the job current canton (ZH→BE drift)', () => {
