@@ -93,7 +93,7 @@ jobs:
             echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. L0 manifest fetch and issue mutations are skipped; a paused observation is recorded.'
           fi
       - name: Audit corpus manifest
-        if: steps.corpus_pause.outputs.paused != 'true'
+        if: steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false'
         id: audit-manifest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -131,7 +131,7 @@ jobs:
           echo "needed=$needed" >> "$GITHUB_OUTPUT"
           echo "quality=$quality" >> "$GITHUB_OUTPUT"
       - name: Prepare Firebase credentials for stale-manifest recovery
-        if: always() && steps.corpus_pause.outputs.paused != 'true' && steps.corpus_pause.outputs.paused == 'false' && steps.stale-recovery.outputs.needed == 'true'
+        if: always() && steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false' && steps.stale-recovery.outputs.needed == 'true'
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -143,7 +143,7 @@ jobs:
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-sa.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
       - name: Request bounded publisher recovery for stale manifest
-        if: always() && steps.corpus_pause.outputs.paused != 'true' && steps.corpus_pause.outputs.paused == 'false' && steps.stale-recovery.outputs.needed == 'true'
+        if: always() && steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false' && steps.stale-recovery.outputs.needed == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -158,7 +158,7 @@ jobs:
           GATE_REASON="$reason" \
             node scripts/ci/request-article-publisher-replay.mjs
       - name: Record canonical L0 evidence
-        if: always() && steps.corpus_pause.outputs.paused != 'true'
+        if: always() && steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_ENABLED: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.issue == true }}

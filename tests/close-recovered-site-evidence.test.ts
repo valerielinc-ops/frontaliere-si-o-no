@@ -104,6 +104,21 @@ describe('verdetto dai dati del sito', () => {
     expect(at).toBe(T('2026-12-05T00:00:00Z'));
   });
 
+  it('keeps site evidence open when the recurrence thread could not be read', () => {
+    const issue = { number: 7, createdAt: '2026-12-01T00:00:00Z' };
+    const target = { kind: 'group', group: '03' };
+    const sinceMs = closer.lastFailureAtMs(issue, null);
+
+    expect(sinceMs).toBeNaN();
+    expect(closer.siteRecoveryVerdict({
+      issue,
+      target,
+      ledgerEntries: [entry('03', '2026-12-19T00:00:00Z', true)],
+      health: null,
+      sinceMs,
+    })).toMatchObject({ action: 'keep', reason: 'failure-time-unknown' });
+  });
+
   it('non chiude sul ledger sano precedente all’ultima ricorrenza 🔁', () => {
     const now = Date.now();
     const day = 24 * 60 * 60 * 1000;

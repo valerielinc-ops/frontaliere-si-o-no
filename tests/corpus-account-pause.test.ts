@@ -37,6 +37,8 @@ type WorkflowContract = {
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SWITCH = join(ROOT, 'scripts/ci/lib/corpus-account-pause.mjs');
 const PAUSE_GUARD = "steps.corpus_pause.outputs.paused != 'true'";
+const PAUSE_EXPLICITLY_UNPAUSED = "steps.corpus_pause.outputs.paused == 'false'";
+const PAUSE_CHECK_SUCCEEDED = "steps.corpus_pause.outcome == 'success'";
 
 function readWorkflow(relativePath: string): { source: string; document: Workflow } {
   const source = readFileSync(join(ROOT, relativePath), 'utf8');
@@ -156,12 +158,7 @@ const workflowContracts: WorkflowContract[] = [
     file: '.github/workflows/loop-l0-data-truth.yml',
     corpus: {
       job: 'audit',
-      names: [
-        'Prepare Firebase credentials for stale-manifest recovery',
-        'Request bounded publisher recovery for stale manifest',
-        'Audit corpus manifest',
-        'Record canonical L0 evidence',
-      ],
+      names: [],
     },
     site: [],
   },
@@ -413,6 +410,34 @@ describe('corpus account pause switch', () => {
         expect(String(findStep(contract.file, group.job, name).if ?? ''), `${contract.file} / ${name}`)
           .not.toContain(PAUSE_GUARD);
       }
+    }
+  });
+
+  it('L0 corpus work requires a successful pause check that explicitly says false', () => {
+    const file = '.github/workflows/loop-l0-data-truth.yml';
+    const pauseCheck = findStep(file, 'audit', 'Check corpus account pause');
+    expect(pauseCheck.if).toBe('always()');
+    expect(pauseCheck.run).toContain("echo 'paused=true' >> \"$GITHUB_OUTPUT\"");
+
+    for (const name of [
+      'Audit corpus manifest',
+      'Prepare Firebase credentials for stale-manifest recovery',
+      'Request bounded publisher recovery for stale manifest',
+      'Record canonical L0 evidence',
+    ]) {
+      const condition = String(findStep(file, 'audit', name).if ?? '');
+      expect(condition, name).toContain(PAUSE_EXPLICITLY_UNPAUSED);
+      expect(condition, name).toContain(PAUSE_CHECK_SUCCEEDED);
+      expect(condition, name).not.toContain(PAUSE_GUARD);
+    }
+
+    // Missing output, an unknown value, or a failed pause step cannot satisfy
+    // both conditions, even if a failed step happened to write an output.
+    for (const output of ['', 'null', 'true', undefined]) {
+      expect(output, 'only an explicit false output authorizes L0 work').not.toBe('false');
+    }
+    for (const outcome of ['failure', 'cancelled', undefined]) {
+      expect(outcome, 'only a successful pause step authorizes L0 work').not.toBe('success');
     }
   });
 

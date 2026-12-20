@@ -14,6 +14,7 @@ import { ASSISTED_APPLICATION_READINESS_ISSUE_TITLE_RE } from '../scripts/lib/as
 import {
   CRAWLER_STEP_RE,
   TITLE_RE as recoveredFailureCloserTitlePattern,
+  isGitHubActionsFailureIssue,
 } from '../scripts/ci/close-recovered-failure-issues.mjs';
 
 const CLOSER_WORKFLOW_PATH = path.resolve('.github/workflows/close-recovered-failure-issues.yml');
@@ -35,10 +36,35 @@ describe('PR closing references for auto-recovered workflow failure issues', () 
     });
   });
 
-  it('non inferisce ownership dal prefisso generico senza la label del reporter CI', () => {
-    const title = 'CI Failure: Loop L4 alert to return';
-    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(false);
-    expect(closingRefFor({ number: 22452, title, body: '', labels: [] })?.keyword).toBe('Closes');
+  it('rispetta il title prefix del closer per i reporter Workflow e CI con label Bug', () => {
+    const reporters = [
+      {
+        file: '.github/workflows/update-pension-parameters.yml',
+        title: 'Workflow Failure: Update pension parameters',
+        expectedReporter: '--title "Workflow Failure: ${{ github.workflow }}"',
+      },
+      {
+        file: '.github/workflows/send-daily-brief.yml',
+        title: 'CI Failure: Send daily brief',
+        expectedReporter: '--title "CI Failure: ${{ github.workflow }}"',
+      },
+    ];
+    for (const reporter of reporters) {
+      const workflow = fs.readFileSync(path.resolve(reporter.file), 'utf8');
+      expect(workflow, reporter.file).toContain(reporter.expectedReporter);
+      expect(workflow, reporter.file).toContain('--label Bug');
+      const issue = { number: 22452, title: reporter.title, body: '', labels: [{ name: 'Bug' }] };
+      expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(issue.title), reporter.title).toBe(true);
+      expect(closingRefFor(issue), reporter.title).toMatchObject({
+        line: 'Addresses #22452', keyword: 'Addresses', aggregate: false,
+      });
+      expect(isGitHubActionsFailureIssue(issue), reporter.title).toBe(true);
+    }
+
+    const unlabelled = { number: 22453, title: 'CI Failure: Loop L4 alert to return', body: '', labels: [] };
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(unlabelled.title)).toBe(true);
+    expect(closingRefFor(unlabelled)?.keyword).toBe('Addresses');
+    expect(isGitHubActionsFailureIssue(unlabelled)).toBe(true);
   });
 
   it('condivide il matcher esatto e lo collega al reconciler schedulato', () => {

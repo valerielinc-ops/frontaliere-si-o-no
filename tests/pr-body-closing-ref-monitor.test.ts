@@ -598,11 +598,12 @@ describe('closingRefFor sulle issue di un monitor', () => {
       ...issue,
       labels: [{ name: 'Corpus-Runner' }],
     })?.keyword).toBe('Addresses');
-    expect(closingRefFor({ ...issue, labels: [] })?.keyword).toBe('Closes');
+    expect(closingRefFor({ ...issue, labels: [] })?.keyword).toBe('Addresses');
+    expect(crawlerFailureCloser.isGitHubActionsFailureIssue({ ...issue, labels: [] })).toBe(true);
     expect(closingRefFor({
       ...issue,
       labels: [{ name: `${CORPUS_RUNNER_LABEL}-shadow` }],
-    })?.keyword).toBe('Closes');
+    })?.keyword).toBe('Addresses');
   });
 
   it('emette Addresses per portal-stop e lega il closer alla recovery key esatta', async () => {
