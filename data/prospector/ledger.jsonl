@@ -100855,3 +100855,5 @@
 {"eventType":"candidate_attempt","key":"vending-service@fulenbach","status":"validated","outcome":"weak","at":"2026-12-20T13:56:36.380Z","runId":"50607655362","runAttempt":1,"phase":"validate","eventId":"c5eda38fafada38402385975"}
 {"eventType":"candidate_attempt","key":"buetzer24@cham","status":"validated","outcome":"weak","at":"2026-12-20T13:58:28.063Z","runId":"50607655362","runAttempt":1,"phase":"validate","eventId":"7fed309efec88cd015686481"}
 {"eventType":"phase_finished","at":"2026-12-20T13:58:28.912Z","outcome":"complete","durationMs":2362474,"inputCount":65,"successCount":23,"retryCount":42,"runId":"50607655362","runAttempt":1,"phase":"validate","eventId":"3e2116690e3c1e960cc68ee3"}
+{"eventType":"phase_started","at":"2026-12-20T14:00:21.580Z","runId":"50607655362","runAttempt":1,"phase":"promote","eventId":"4f2f4b74861bd2084f7be1ec"}
+{"eventType":"candidate_attempt","key":"sintio.ch","status":"awaiting_first_crawl","outcome":"updated","at":"2026-12-20T14:00:24.747Z","runId":"50607655362","runAttempt":1,"phase":"promote","eventId":"88b7f01acd01e3b3d406051a"}
