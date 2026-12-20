@@ -134,10 +134,12 @@ export function parseLivingCircleFeed(feed) {
     .filter(Boolean)
     .map((item) => {
       const address = item?.jobLocation?.address || {};
+      const rawEmployer = item.hiringOrganization?.name;
+      const employer = typeof rawEmployer === 'string' ? rawEmployer.trim() : '';
       return {
         title: item.title || '',
         url: item.url || '',
-        company: item?.hiringOrganization?.name || 'The Living Circle',
+        company: employer && !/[<>\p{Cc}]/u.test(employer) ? employer : 'The Living Circle',
         location: address.addressLocality || '',
         region: address.addressRegion || '',
         country: address.addressCountry || '',

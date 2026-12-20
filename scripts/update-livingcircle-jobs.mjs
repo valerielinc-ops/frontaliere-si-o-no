@@ -124,7 +124,7 @@ function buildJob(role) {
     slug: localized.it.slug,
     url: role.url,
     applyUrl: role.url,
-    company: COMPANY_NAME,
+    company: role.company,
     companyKey: COMPANY_KEY,
     companyDomain: COMPANY_DOMAIN,
     location: role.location || HQ.city,
@@ -187,7 +187,7 @@ function updateAdapterConfig(jobs) {
     seedMetaByUrl[job.url] = {
       location: job.location,
       canton: job.canton,
-      company: COMPANY_NAME,
+      company: job.company,
       ...mergeSourcePostingDates({}, job),
     };
   }
