@@ -5,7 +5,9 @@ import {
 } from '../functions/src/assistedApplicationUnpaidWithdrawal.js';
 import { followupRefFor } from '../functions/src/assistedApplicationFollowup.js';
 
-import { handleAssistedApplicationWebhookEvent } from '../functions/src/assistedApplicationCheckout.js';
+import { applyAssistedApplicationSumUpCheckout } from '../functions/src/assistedApplicationSumupWebhook.js';
+import { inspectPendingAssistedApplicationPayment } from '../functions/src/assistedApplicationPaymentRecovery.js';
+import { runSubmissionChargeCycle } from '../functions/src/assistedApplicationSubmissionCharge.js';
 import { payOnSubmissionStanding } from '../functions/src/assistedApplicationCardSetup.js';
 import { buildCustomerEmail, payLaterEmailTransitions } from '../functions/src/assistedApplicationNotifications.js';
 
@@ -47,13 +49,10 @@ function actOnUnpaidWithdrawal(args: Omit<Parameters<typeof act>[0], 'sumup'> & 
   });
 }
 
-function payCheckout(db: ReturnType<typeof createMemoryFirestore>['db']) {
-  return handleAssistedApplicationWebhookEvent({
-    type: 'checkout.session.completed', data: { object: {
-      id: 'checkout-test', payment_status: 'paid', amount_total: 599, currency: 'eur',
-      metadata: { product: 'assisted_application', paymentProvider: 'sumup', orderId },
-    } },
-  }, { db: () => db, ts: nowMs });
+function payCheckout(db: ReturnType<typeof createMemoryFirestore>['db'], fromPaymentRecovery = false) {
+  return applyAssistedApplicationSumUpCheckout({
+    id: 'checkout-test', status: 'PAID', amount: 5.99, currency: 'EUR', checkout_reference: orderId,
+  }, { db: () => db, ts: nowMs, fromPaymentRecovery });
 }
 
 describe('unpaid application withdrawal', () => {
@@ -121,8 +120,12 @@ describe('unpaid application withdrawal', () => {
     expect(sendCascade).toHaveBeenCalledTimes(paid ? 0 : 1);
   });
 
-  it.each(['claimed', 'intent', 'final_read'])('coordinates payment at %s with the withdrawal', async phase => {
-    const { db, ref, setup } = fixture();
+  async function verifyPaymentRace(phase: 'claimed' | 'intent' | 'final_read') {
+    const { db, ref, setup } = fixture(phase === 'final_read' ? { paymentStatus: 'authorized' } : {});
+    const originalOrder = (await ref.get()).data();
+    const chargeWithSavedCard = vi.fn();
+    const createChargeCheckout = vi.fn();
+    const retrieveSumUp = vi.fn();
     await setup();
     await markUnpaidWithdrawalDue({ db, orderId, nowMs });
     let checkoutStatus = 'PENDING';
@@ -137,7 +140,17 @@ describe('unpaid application withdrawal', () => {
       if (!paid && (phase === 'claimed' ? result?.status === 'claimed'
         : phase === 'intent' ? Boolean(result?.sendIntentId) : result === null)) {
         paid = true;
+        if (phase === 'intent') {
+          expect(await payCheckout(db, true)).toMatchObject({ handled: false, reason: 'withdrawal_in_progress' });
+          expect((await ref.get()).data()?.paymentStatus).toBe('charge_failed');
+        }
         if (phase !== 'final_read' || checkoutStatus !== 'EXPIRED') await payCheckout(db);
+        else {
+          expect(await inspectPendingAssistedApplicationPayment({
+            db, orderId, order: originalOrder, retrieveSumUp,
+          })).toEqual({ status: 'withdrawal_in_progress' });
+          await runSubmissionChargeCycle({ db, nowMs, sumup: { chargeWithSavedCard, createChargeCheckout } });
+        }
       }
       return result;
     };
@@ -149,11 +162,14 @@ describe('unpaid application withdrawal', () => {
     expect(sendCascade).toHaveBeenCalledTimes(sends ? 1 : 0);
     const order = (await ref.get()).data();
     expect(order).toMatchObject({
-      paymentStatus: sends ? 'charge_failed' : 'paid', submissionStatus: sends ? 'withdrawn' : 'submitted',
+      paymentStatus: sends ? 'authorized' : 'paid', submissionStatus: sends ? 'withdrawn' : 'submitted',
       unpaidWithdrawal: { status: sends ? 'sent' : 'paid_before_withdrawal' },
     });
     const event = (await ref.collection('events').doc('payment-after-withdrawal-intent').get()).data();
     if (phase === 'final_read') {
+      expect(retrieveSumUp).not.toHaveBeenCalled();
+      expect(createChargeCheckout).not.toHaveBeenCalled();
+      expect(chargeWithSavedCard).not.toHaveBeenCalled();
       expect(event).toBeUndefined();
     } else if (phase === 'claimed') {
       expect(order.unpaidWithdrawal.sendIntentId).toBeUndefined();
@@ -164,7 +180,11 @@ describe('unpaid application withdrawal', () => {
       expect(event?.eventType).toBe('payment_after_withdrawal_intent');
     }
     expect(order.refundStatus).toBeUndefined();
-  });
+  }
+
+  it('closes a claimed withdrawal when payment is recorded before the intent', () => verifyPaymentRace('claimed'));
+  it('if paymentStatus becomes paid after the intent transaction commits and before sendCascade, sendCascade is not called and withdrawal status becomes paid_before_withdrawal', () => verifyPaymentRace('intent'));
+  it('blocks checkout recovery and saved-card attempts after the final read', () => verifyPaymentRace('final_read'));
 
   it.each(['expired', 'paid', 'failed', 'charge_in_flight'])('checks the native payment source before sending (%s)', async outcome => {
     const { db, ref, setup } = fixture();

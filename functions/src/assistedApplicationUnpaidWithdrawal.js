@@ -239,6 +239,11 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
   if (cancelled) return cancelled;
   let status = 'unknown';
   try {
+    // No supported payment path can newly set paymentStatus to paid from here:
+    // This function verifies the SumUp checkout is EXPIRED and reconciles a capture preceding deactivation.
+    // claimAttempt (assistedApplicationSubmissionCharge.js) rejects saved-card attempts during withdrawal.
+    // handleCreateAssistedApplicationCheckout (assistedApplicationCheckout.js) rejects new checkouts for this order.
+    // inspectPendingAssistedApplicationPayment (assistedApplicationPaymentRecovery.js) rejects manual recovery.
     const result = await sendCascade([{
       payload: { from, to: [withdrawal.to], ...thread, text, html: textToHtml(text), replyTo, tracking: false, openTracking: false },
       recipient: { email: withdrawal.to },

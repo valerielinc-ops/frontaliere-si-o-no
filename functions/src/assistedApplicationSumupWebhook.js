@@ -107,7 +107,7 @@ function paymentEventForCheckout(checkout, orderId, customerEmail, product) {
  */
 export async function applyAssistedApplicationSumUpCheckout(
   checkout,
-  { db: dbFn = db, ts = FieldValue.serverTimestamp() } = {},
+  { db: dbFn = db, ts = FieldValue.serverTimestamp(), fromPaymentRecovery = false } = {},
 ) {
   const checkoutId = boundedString(checkout?.id, 200);
   const reference = parseSumUpCheckoutReference(checkout?.checkout_reference);
@@ -176,7 +176,8 @@ export async function applyAssistedApplicationSumUpCheckout(
     boundedString(order.customerEmail, 320),
     ASSISTED_APPLICATION_PRODUCT,
   );
-  const result = await handleAssistedApplicationWebhookEvent(event, { db: dbFactory, ts });
+  const result = await handleAssistedApplicationWebhookEvent(event, { db: dbFactory, ts, fromPaymentRecovery });
+  if (fromPaymentRecovery && !result) return { handled: false, reason: 'withdrawal_in_progress' };
   const paymentObject = event.data.object;
   // Read the charge after applying the payment so either ordering of the two captures is detected.
   if (order.paymentOption === 'on_submission' && paymentObject.payment_status === 'paid'
