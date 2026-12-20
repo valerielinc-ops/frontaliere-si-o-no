@@ -31,6 +31,8 @@ describe('expired slice overflow', () => {
     expect(source).toContain('expiredArchiveRouteSweepTasks(slug,');
     expect(source).toContain('const expiredRouteOwner = sweepTask.owner;');
     expect(source).toContain('const routeAwarePaths = sweepTask.routePaths ? { ...sweepTask.routePaths } : { ...trackedPaths };');
+    expect(source).toContain('const ejData = expiredRouteOwner;');
+    expect(source).toContain('const relPath = paths[locale];');
     expect(source).toContain('blocked: !owner && expiredArchiveOwners.hasClaim(slug)');
     expect(source).toContain('if (expiredArchiveOwners.hasRouteClaim(path)) return expiredArchiveOwners.matchesRoute(job, path);');
     expect(source).toContain('&& !expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, archiveRoute)');
@@ -217,6 +219,13 @@ describe('expired slice overflow', () => {
         expect(routes.every(({ job, path }) => owners.matchesRoute(job, path))).toBe(true);
         expect(owners.matches(ag, slug)).toBe(false);
         expect(owners.matches(sg, slug)).toBe(false);
+        const sweepTasks = expiredArchiveRouteSweepTasks(slug, routes);
+        expect(sweepTasks).toHaveLength(2);
+        const ownerByPath = new Map(sweepTasks.map((task) => [task.routePaths.it, task.owner]));
+        const agPath = buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, '');
+        const sgPath = buildCanonicalJobDetailPath('it', 'SG', slug).replace(/^\/+|\/+$/g, '');
+        expect(ownerByPath.get(`/${agPath}`)).toBe(ag);
+        expect(ownerByPath.get(`/${sgPath}`)).toBe(sg);
       } finally { overflow.close(); }
     }
   });
