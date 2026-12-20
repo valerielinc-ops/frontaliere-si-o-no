@@ -46,6 +46,7 @@ import {
   PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE,
   PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE,
   REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE,
+  SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE,
   TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE,
   SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE,
   SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE,
@@ -85,6 +86,7 @@ const REVENUE_SIGNAL_WORKFLOW = '.github/workflows/revenue-signal-monitor.yml';
 const TRACKING_HEALTH_WORKFLOW = '.github/workflows/tracking-health-monitor.yml';
 const ADSENSE_HOURLY_WORKFLOW = '.github/workflows/adsense-hourly-monitor.yml';
 const PHARMACY_DATA_HEALTH_WORKFLOW = '.github/workflows/pharmacy-data-health-monitor.yml';
+const SEO_CTR_MONITOR_SOURCE = 'scripts/monitor-seo-ctr-by-template.mjs';
 type LongTitleMonitorOwner = { issueNumber: number; title: string; matcher: RegExp; path: string; openTitle?: string };
 const LONG_TITLE_MONITOR_OWNERS: LongTitleMonitorOwner[] = [
   { issueNumber: 22401, title: TRACKING_HEALTH_ISSUE_TITLE, matcher: TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE, path: TRACKING_HEALTH_WORKFLOW },
@@ -300,6 +302,36 @@ describe('closingRefFor sulle issue di un monitor', () => {
       expect(opener?.run).toContain('--exact-title');
       expect(closer?.run).toContain('--exact-title');
     }
+  });
+
+  it('usa Addresses per i titoli SEO CTR del monitor e conserva il closer sulla recovery misurata', async () => {
+    const title = 'SEO CTR sotto soglia: template Farmacie (directory)';
+    expect(SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(closingRefFor({ number: 21249, title, body: '', labels: [] })).toMatchObject({
+      line: 'Addresses #21249',
+      keyword: 'Addresses',
+      aggregate: false,
+    });
+
+    for (const unrelatedTitle of [
+      'SEO CTR sotto soglia',
+      'SEO CTR sotto soglia: famiglia Farmacie (directory)',
+      'SEO CTR: famiglia ad alto volume non censita nel registro (farmacie)',
+      'SEO CTR sotto soglia: template ',
+      'SEO template Farmacie (directory)',
+    ]) {
+      expect(SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE.test(unrelatedTitle)).toBe(false);
+      expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(unrelatedTitle)).toBe(false);
+      expect(closingRefFor({ number: 21249, title: unrelatedTitle, body: '', labels: [] })?.keyword).toBe('Closes');
+    }
+
+    const source = await fs.readFile(path.join(REPO, SEO_CTR_MONITOR_SOURCE), 'utf8');
+    expect(source).toContain('return `SEO CTR sotto soglia: template ${family.label}`');
+    expect(source).toContain('title: ctrBelowTargetTitle(family),');
+    expect(source).toContain('await resolveGithubIssue(ctrBelowTargetTitle(family), { exactTitle: true, workflow: \'SEO CTR by template\' });');
+    expect(source).toContain('if (ctrFamilyRecovered({ counted, ctr, target }))');
+    expect(source).toContain('else await closeRecoveredFamilyIssue(family);');
   });
 
   it.each(LONG_TITLE_MONITOR_OWNERS)('tratta solo il titolo monitor esatto come Addresses: $title', async (monitorOwner) => {

@@ -413,6 +413,27 @@ function parseSourceModifiedAt(document) {
   return Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : undefined;
 }
 
+function phoneContactKind(context) {
+  const label = normalize(context);
+  if (/\b(?:mobile|cell(?:ular|ulare)?|handy|whatsapp|fax)\b/i.test(label)) return 'secondary';
+  if (/\b(?:phone|telephone|telefono|telefon(?:nummer)?|tel)\b/i.test(label)) return 'primary';
+  return 'unknown';
+}
+
+function selectPublicPhone(telLinks, currentPhone) {
+  const primary = telLinks.filter((entry) => entry.contactKind === 'primary');
+  const candidates = primary.length > 0
+    ? primary
+    : telLinks.length === 1 && telLinks[0].contactKind === 'unknown'
+      ? telLinks
+      : [];
+  const existingMatch = currentPhone
+    ? candidates.filter((entry) => digits(entry.value) === currentPhone)
+    : [];
+  if (existingMatch.length === 1) return existingMatch[0];
+  return candidates.length === 1 ? candidates[0] : undefined;
+}
+
 function extractHtmlFacts(html, pharmacy, source) {
   const dom = new JSDOM(String(html || ''));
   const document = dom.window.document;
@@ -422,13 +443,19 @@ function extractHtmlFacts(html, pharmacy, source) {
   const wanted = new Set(source.fields || []);
   const facts = {};
   const telLinks = [...document.querySelectorAll('a[href^="tel:"]')]
-    .map((link) => ({
-      value: link.getAttribute('href')?.replace(/^tel:/i, '').trim(),
-      label: text(link.textContent),
-    }))
+    .map((link) => {
+      const label = text(link.textContent);
+      const contactText = text((link.closest('li') || link.parentElement)?.textContent)
+        .replace(label, ' ');
+      return {
+        value: link.getAttribute('href')?.replace(/^tel:/i, '').trim(),
+        label,
+        contactKind: phoneContactKind(contactText),
+      };
+    })
     .filter((entry) => digits(entry.value).length >= 8);
   const currentPhone = digits(pharmacy.phone);
-  const phone = telLinks.find((entry) => digits(entry.value) === currentPhone) || telLinks[0];
+  const phone = selectPublicPhone(telLinks, currentPhone);
   if (wanted.has('phone') && phone) {
     const label = phone.label && digits(phone.label) === digits(phone.value)
       && /^[+()\d\s./-]+$/.test(phone.label)

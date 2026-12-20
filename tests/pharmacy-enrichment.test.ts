@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import enrichmentConfig from '../data/pharmacy-enrichment-sources.json';
 import enrichmentSnapshot from '../data/pharmacy-enrichment.json';
 import { applyPublicFacebookDiscovery, buildPharmacyEnrichmentSnapshot, enrichPharmacyRecords, extractPdfFacts, parseItalianHours, validatePharmacyEnrichmentConfig, validatePharmacyEnrichmentSnapshot } from '../scripts/lib/pharmacy-enrichment.mjs';
@@ -9,6 +10,12 @@ import { buildPharmacyTitle, pharmacyNameForSeo } from '../services/pharmacies/t
 import type { Pharmacy } from '../services/pharmacies/types';
 
 const pharmacy = pharmacyById('it-msal-3907')!;
+const sanGiorgio = pharmacyById('ti-ofct-6946-farmacia-san-giorgio-ponte-capriasca')!;
+const bregnano = pharmacyById('it-msal-21338')!;
+const sanGiorgioSource = enrichmentConfig.sources.find((source) => source.id === 'san-giorgio-pharmasuisse-vostra-farmacia')!;
+const bregnanoSource = enrichmentConfig.sources.find((source) => source.id === 'bregnano-ats-insubria-2026')!;
+const sanGiorgioHtml = readFileSync(new URL('./fixtures/pharmacy-enrichment/vostra-farmacia-san-giorgio.html', import.meta.url), 'utf8');
+const bregnanoPdfText = readFileSync(new URL('./fixtures/pharmacy-enrichment/ats-insubria-bregnano-2026.txt', import.meta.url), 'utf8');
 const checkedAt = '2026-10-05T12:00:00.000Z';
 const municipalityHtml = `
   <html>
@@ -148,6 +155,107 @@ describe('pharmacy enrichment', () => {
       fields: ['phone'],
       sourceUpdatedAt: '2025-07-01T00:00:00.000Z',
     })]);
+  });
+
+  it('publishes San Giorgio phone from the pharmaSuisse source with field provenance and ignores mobile/hours', async () => {
+    expect(sanGiorgioSource).toMatchObject({
+      pharmacyId: sanGiorgio.id,
+      kind: 'html',
+      url: 'https://vostra-farmacia.ch/it/179/pharmacy',
+      sourceType: 'association',
+      fields: ['phone'],
+      status: 'active',
+    });
+
+    const result = await enrichPharmacyRecords([sanGiorgio], localConfig({
+      sources: [sanGiorgioSource],
+    }), {
+      checkedAt,
+      fetchDocument: async () => sanGiorgioHtml,
+    });
+    const record = result.records[sanGiorgio.id];
+
+    expect(result.warnings).toEqual([]);
+    expect(record).toMatchObject({ phone: '+41 91 945 41 01' });
+    expect(record).not.toHaveProperty('openingHours');
+    expect(record.fieldSources?.phone).toMatchObject({
+      url: sanGiorgioSource.url,
+      sourceType: 'association',
+      checkedAt,
+    });
+    expect(record.externalSources).toEqual([expect.objectContaining({
+      url: sanGiorgioSource.url,
+      label: 'pharmaSuisse — Vostra Farmacia',
+      sourceType: 'association',
+      fields: ['phone'],
+      status: 'verified',
+    })]);
+    expect(mergePharmacyEnrichment(sanGiorgio, record).phone).toBe('+41 91 945 41 01');
+  });
+
+  it('selects a labelled primary phone when HTML has multiple tel links and fails closed when labels are ambiguous', async () => {
+    const mobileFirstHtml = sanGiorgioHtml.replace(
+      /(<li><h4>Telefono<\/h4>[\s\S]*?<\/li>\s*)(<li><h4>Mobile<\/h4>[\s\S]*?<\/li>)/,
+      '$2$1',
+    );
+    const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
+    const reordered = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => mobileFirstHtml,
+    });
+    expect(reordered.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
+
+    const ambiguous = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <a href="tel:+41919454101">+41 91 945 41 01</a>
+          <a href="tel:+41793257262">+41 79 325 72 62</a>
+        </body></html>`,
+    });
+    expect(ambiguous.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(ambiguous.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it('publishes only the identity-matched Bregnano phone from the ATS Insubria PDF', async () => {
+    expect(bregnanoSource).toMatchObject({
+      pharmacyId: bregnano.id,
+      kind: 'pdf',
+      url: 'https://www.ats-insubria.it/amministrazione-trasparente-cat?catid=1048&id=3760%3Aelenco-farmacie&task=download.send',
+      sourceType: 'official',
+      fields: ['phone'],
+      status: 'active',
+    });
+
+    const result = await enrichPharmacyRecords([bregnano], localConfig({
+      sources: [bregnanoSource],
+    }), {
+      checkedAt,
+      fetchPdfText: async () => bregnanoPdfText,
+    });
+    const record = result.records[bregnano.id];
+
+    expect(result.warnings).toEqual([]);
+    expect(record).toMatchObject({ phone: '0314978928' });
+    expect(record).not.toHaveProperty('openingHours');
+    expect(record.fieldSources?.phone).toMatchObject({
+      url: bregnanoSource.url,
+      sourceType: 'official',
+      checkedAt,
+    });
+    expect(record.externalSources).toEqual([expect.objectContaining({
+      url: bregnanoSource.url,
+      label: 'ATS Insubria — Elenco farmacie (04.09.2026)',
+      sourceType: 'official',
+      fields: ['phone'],
+      status: 'verified',
+    })]);
+    expect(mergePharmacyEnrichment(bregnano, record).phone).toBe('0314978928');
+    expect(extractPdfFacts(bregnanoPdfText, {
+      ...bregnano,
+      address: 'Viale Kennedy, 99/M',
+    }, bregnanoSource)).toMatchObject({ matched: false, facts: {} });
   });
 
   it('rejects an official PDF row that lacks the pharmacy identity anchors', async () => {

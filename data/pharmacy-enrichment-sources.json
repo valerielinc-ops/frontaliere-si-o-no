@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-07T15:50:04.000Z",
+  "generatedAt": "2026-12-20T08:12:33.000Z",
   "sources": [
     {
       "id": "casciago-municipality",
@@ -40,6 +40,26 @@
       "label": "Atoka — scheda impresa pubblica",
       "sourceType": "directory",
       "fields": ["vatNumber"],
+      "status": "active"
+    },
+    {
+      "id": "san-giorgio-pharmasuisse-vostra-farmacia",
+      "pharmacyId": "ti-ofct-6946-farmacia-san-giorgio-ponte-capriasca",
+      "kind": "html",
+      "url": "https://vostra-farmacia.ch/it/179/pharmacy",
+      "label": "pharmaSuisse — Vostra Farmacia",
+      "sourceType": "association",
+      "fields": ["phone"],
+      "status": "active"
+    },
+    {
+      "id": "bregnano-ats-insubria-2026",
+      "pharmacyId": "it-msal-21338",
+      "kind": "pdf",
+      "url": "https://www.ats-insubria.it/amministrazione-trasparente-cat?catid=1048&id=3760%3Aelenco-farmacie&task=download.send",
+      "label": "ATS Insubria — Elenco farmacie (04.09.2026)",
+      "sourceType": "official",
+      "fields": ["phone"],
       "status": "active"
     }
   ],
