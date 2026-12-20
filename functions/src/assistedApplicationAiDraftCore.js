@@ -424,11 +424,12 @@ export function hasUnverifiedCurrentStudentEligibility(postingText, profile = {}
   });
 }
 
-/** A quote the posting does not contain verbatim is dropped, not trusted. */
+// A paper-only claim needs a paper cue, no rejection of it and no electronic channel offered next to it (verifyQuotes).
 const PAPER_SUBMISSION_RE = /\b(?:bust[ae]|plic[oh][i]?|per posta|posta raccomandata|a mano|di persona|consegn\w* personalmente|umschlag|per post|postalisch|briefpost|sous pli|par courrier|par la poste|voie postale|en mains propres|en personne|personlich (?:abgeben|einreichen)|by (?:registered )?(?:post|mail)|sealed envelope|in person|hand.deliver)\b/;
 const SUBMISSION_REJECTION_RE = /\b(?:non\b[^.!?]*\b(?:considerat|accettat|ritenut|ammess)\w*|entsorgt|nicht (?:berucksichtigt|angenommen|akzeptiert)|ne\b[^.!?]*\bpas\b|(?:not|never)\s+(?:be\s+)?(?:accepted|considered)|(?:will|are)\s+not\s+(?:be\s+)?(?:accepted|considered)|refus\w*|rejected)\b/;
 const ELECTRONIC_SUBMISSION_RE = /\b(?:e[ -]?mail|online|(?:modulo|formulaire|formular)\s+(?:web|en ligne|online)|portale|portail|bewerbungsportal)\b/;
 
+/** A quote the posting does not contain verbatim is dropped, not trusted. */
 export function verifyQuotes(requirements, postingText) {
   const haystack = normalizedHaystack(postingText);
   const holds = (quote) => !quote || haystack.includes(clean(quote, 400).toLowerCase());
