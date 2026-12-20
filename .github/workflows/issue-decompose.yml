@@ -311,7 +311,7 @@ jobs:
       # proprietario. Non chiude e non crea issue altrove; esce sempre 0.
       - name: Check decompose child routing (zero-Claude)
         id: route_check
-        if: always() && steps.corpus_pause.outputs.paused != 'true'
+        if: always() && steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

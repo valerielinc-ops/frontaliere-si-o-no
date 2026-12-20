@@ -30,7 +30,7 @@ type Workflow = {
 
 type WorkflowContract = {
   file: string;
-  corpus: { job: string; names: string[]; unguarded?: string[] };
+  corpus: { job: string; names: string[]; explicitFalseNames?: string[]; unguarded?: string[] };
   site?: Array<{ job: string; names: string[] }>;
 };
 
@@ -139,8 +139,8 @@ const workflowContracts: WorkflowContract[] = [
       job: 'decompose',
       names: [
         'Snapshot corpus for child routing (zero-Claude)',
-        'Check decompose child routing (zero-Claude)',
       ],
+      explicitFalseNames: ['Check decompose child routing (zero-Claude)'],
       unguarded: [
         'Prepare Firebase credentials for corpus routing',
         'Load corpus routing credentials from Remote Config',
@@ -152,7 +152,8 @@ const workflowContracts: WorkflowContract[] = [
     file: '.github/workflows/license-audit.yml',
     corpus: {
       job: 'audit',
-      names: ['Sync audited blog covers into the corpus publisher'],
+      names: [],
+      explicitFalseNames: ['Sync audited blog covers into the corpus publisher'],
     },
     site: [{ job: 'audit', names: ['Run read-only licence audit', 'Keep the read-only report as the final report'] }],
   },
@@ -161,6 +162,12 @@ const workflowContracts: WorkflowContract[] = [
     corpus: {
       job: 'audit',
       names: [],
+      explicitFalseNames: [
+        'Audit corpus manifest',
+        'Prepare Firebase credentials for stale-manifest recovery',
+        'Request bounded publisher recovery for stale manifest',
+        'Record canonical L0 evidence',
+      ],
     },
     site: [],
   },
@@ -186,8 +193,8 @@ const workflowContracts: WorkflowContract[] = [
     corpus: {
       job: 'followup',
       names: [
-        'Gate sul conio — corpus (zero-agent)',
       ],
+      explicitFalseNames: ['Gate sul conio — corpus (zero-agent)'],
       unguarded: [
         'Prepare Firebase credentials for follow-up routing',
         'Load cross-repo follow-up credentials',
@@ -227,7 +234,7 @@ const workflowContracts: WorkflowContract[] = [
   },
   {
     file: '.github/workflows/secret-scanning-sweep.yml',
-    corpus: { job: 'sweep', names: ['Sweep corpus owner repositories'] },
+    corpus: { job: 'sweep', names: [], explicitFalseNames: ['Sweep corpus owner repositories'] },
     site: [{ job: 'sweep', names: ['Sweep valerielinc-ops repositories'] }],
   },
   {
@@ -403,6 +410,12 @@ describe('corpus account pause switch', () => {
       expect(findStep(contract.file, contract.corpus.job, name).if, `${contract.file} / ${name}`)
         .toContain(PAUSE_GUARD);
     }
+    for (const name of contract.corpus.explicitFalseNames ?? []) {
+      const condition = String(findStep(contract.file, contract.corpus.job, name).if ?? '');
+      expect(condition, `${contract.file} / ${name}`).toContain(PAUSE_CHECK_SUCCEEDED);
+      expect(condition, `${contract.file} / ${name}`).toContain(PAUSE_EXPLICITLY_UNPAUSED);
+      expect(condition, `${contract.file} / ${name}`).not.toContain(PAUSE_GUARD);
+    }
     for (const name of contract.corpus.unguarded ?? []) {
       expect(String(findStep(contract.file, contract.corpus.job, name).if ?? ''), `${contract.file} / ${name}`)
         .not.toContain(PAUSE_GUARD);
@@ -421,12 +434,7 @@ describe('corpus account pause switch', () => {
     expect(pauseCheck.if).toBe('always()');
     expect(pauseCheck.run).toContain("echo 'paused=true' >> \"$GITHUB_OUTPUT\"");
 
-    for (const name of [
-      'Audit corpus manifest',
-      'Prepare Firebase credentials for stale-manifest recovery',
-      'Request bounded publisher recovery for stale manifest',
-      'Record canonical L0 evidence',
-    ]) {
+    for (const name of workflowContracts.find((contract) => contract.file === file)?.corpus.explicitFalseNames ?? []) {
       const condition = String(findStep(file, 'audit', name).if ?? '');
       expect(condition, name).toContain(PAUSE_EXPLICITLY_UNPAUSED);
       expect(condition, name).toContain(PAUSE_CHECK_SUCCEEDED);
