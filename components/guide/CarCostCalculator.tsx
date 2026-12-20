@@ -121,10 +121,14 @@ export default function CarCostCalculator() {
  const [annualKm, setAnnualKm] = useState(15000);
  const [fuelType, setFuelType] = useState<FuelType>('petrol');
  const [showSdoganamento, setShowSdoganamento] = useState(false);
- const [costsToSwissDestinationChf, setCostsToSwissDestinationChf] = useState(0);
+ const [costsToSwissDestinationInput, setCostsToSwissDestinationInput] = useState('0');
  const [qualifiesAsMovingEffects, setQualifiesAsMovingEffects] = useState(false);
 
  const fuelForVehicle: FuelType = vehicleType === 'electric' ? 'electric' : fuelType;
+ const enteredDestinationCosts = Number(costsToSwissDestinationInput);
+ const costsToSwissDestinationChf = Number.isFinite(enteredDestinationCosts) && enteredDestinationCosts > 0
+  ? enteredDestinationCosts
+  : 0;
 
  const result = useMemo(
  () => calculateCosts(
@@ -280,11 +284,8 @@ export default function CarCostCalculator() {
  min="0"
  step="0.01"
  inputMode="decimal"
- value={costsToSwissDestinationChf}
- onChange={(event) => {
-  const amount = event.currentTarget.valueAsNumber;
-  setCostsToSwissDestinationChf(Number.isFinite(amount) ? Math.max(0, amount) : 0);
- }}
+ value={costsToSwissDestinationInput}
+ onChange={(event) => setCostsToSwissDestinationInput(event.currentTarget.value)}
  className="mt-1 w-full rounded-lg border border-warning-border bg-surface px-3 py-2 text-body"
  />
  </label>
