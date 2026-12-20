@@ -10160,9 +10160,9 @@ export async function portalRequirementsForCandidate(requirements, localization 
   if (captchaBlocked && !questions.length && !documents.length) return { handoff: 'captcha' };
   if (!questions.length && !documents.length) return requirements?.reduction?.kind === 'empty' ? portalQuestionReductionHandoff() : null;
   const localized = await localizePortalQuestions(questions, localization);
-  if (localized.some((question) => question.localizationStatus === 'fallback')) {
-    throw new PortalQuestionLocalizationError();
-  }
+  // A readable localization fallback is an explicit candidate question, not a
+  // runner failure. Candidate review displays the original portal wording and
+  // warning; the required unanswered field keeps the submit gate closed.
   return { questions: localized, documents };
 }
 
