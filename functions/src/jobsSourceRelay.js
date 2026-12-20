@@ -160,6 +160,8 @@ const AUTH_REJECTION_CODES = new Map([
   ['unknown_jwt_key', 'kid_unknown'],
   ['invalid_jwt_signature', 'bad_signature'],
   ['invalid_google_service_account', 'bad_service_account'],
+  ['google_service_account_email_unverified', 'service_account_email_unverified'],
+  ['google_service_account_email_mismatch', 'service_account_email_mismatch'],
 ]);
 
 function classifyAuthRejection(error) {
@@ -367,9 +369,10 @@ export async function verifyGoogleSourceRelayToken(token, { fetchImpl = globalTh
   if (!Number.isFinite(nowSeconds)) throw new Error('invalid_verifier_clock');
   if (typeof claims.exp !== 'number' || claims.exp <= nowSeconds) throw authError('expired_jwt');
   if (typeof claims.nbf === 'number' && claims.nbf > nowSeconds) throw authError('not_yet_valid_jwt');
-  if (claims.email_verified !== true || claims.email !== GOOGLE_OIDC_SERVICE_ACCOUNT_EMAIL) {
-    throw authError('invalid_google_service_account');
-  }
+  // Keep the service-account boundary strict while distinguishing the two
+  // identity-claim failures without writing either claim value to logs.
+  if (claims.email_verified !== true) throw authError('google_service_account_email_unverified');
+  if (claims.email !== GOOGLE_OIDC_SERVICE_ACCOUNT_EMAIL) throw authError('google_service_account_email_mismatch');
 
   return {
     authMethod: 'gcp',
