@@ -103,6 +103,30 @@ describe('verdetto dai dati del sito', () => {
     const at = closer.lastFailureAtMs({ createdAt: '2026-12-01T00:00:00Z' }, [{ body: '🔁 again', createdAt: '2026-12-05T00:00:00Z' }, { body: 'ciao', createdAt: '2026-12-09T00:00:00Z' }]);
     expect(at).toBe(T('2026-12-05T00:00:00Z'));
   });
+
+  it('non chiude sul ledger sano precedente all’ultima ricorrenza 🔁', () => {
+    const now = Date.now();
+    const day = 24 * 60 * 60 * 1000;
+    const issue = { number: 6, createdAt: new Date(now - 3 * day).toISOString() };
+    const comments = [{ body: '🔁 nuova ricorrenza', createdAt: new Date(now - day).toISOString() }];
+    const ledgerEntries = [entry('03', new Date(now - 2 * day).toISOString(), true)];
+    const target = { kind: 'group', group: '03' };
+
+    expect(closer.siteRecoveryVerdict({
+      issue,
+      target,
+      ledgerEntries,
+      health: null,
+      sinceMs: closer.lastFailureAtMs(issue, []),
+    }).action).toBe('close');
+    expect(closer.siteRecoveryVerdict({
+      issue,
+      target,
+      ledgerEntries,
+      health: null,
+      sinceMs: closer.lastFailureAtMs(issue, comments),
+    })).toMatchObject({ action: 'keep', reason: 'no-ledger-entry-after-failure' });
+  });
 });
 
 describe('quale prova serve a una issue', () => {
