@@ -59,6 +59,13 @@ describe('shared active listing inventory', () => {
     ])).toEqual([activeSurvivor, otherLive]);
   });
 
+  it('excludes legacy boolean-expired rows from the shared selector', () => {
+    const legacyExpired = { id: 'job-1', expired: true };
+
+    expect(activeJobLivenessExclusionReason(legacyExpired)).toBe('expired');
+    expect(selectLiveListingInventory([legacyExpired])).toEqual([]);
+  });
+
   it('excludes legacy boolean-expired rows before stable-ID and route ownership selection', () => {
     const expiredNewer = {
       id: 'legacy-expired-shared-id',

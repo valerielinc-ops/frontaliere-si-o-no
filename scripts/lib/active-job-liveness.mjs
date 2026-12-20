@@ -17,6 +17,7 @@ import { compareActiveJobsByStableOrder } from '../../build-plugins/shared/activ
 export function activeJobLivenessExclusionReason(job) {
   if (!job || typeof job !== 'object' || Array.isArray(job)) return null;
   if (isRetiredJobPosting(job)) return 'retired';
+  if (job.expired === true) return 'expired';
   if (crawlerJobActivity(job) === 'expired') return 'expired';
   return null;
 }
