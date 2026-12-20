@@ -45,6 +45,7 @@ import {
   renderTopHubPage,
   jobMatchesCity,
   renderWeeklyEmployersPage,
+  buildCantonJobsIndex,
   weeklyEmployersPlugin,
   type JobsSnapshot,
   type WeeklyCountableJob,
@@ -53,6 +54,9 @@ import {
   buildCantonEmployersPath,
   clearChCantonPagesCache,
 } from '../build-plugins/weeklyEmployersChCantonPages';
+import { activeJobPathOwnerKey } from '../build-plugins/shared/activeJobPageSelection';
+import { selectActiveJobDetailInventoryWithRouteOwners } from '../build-plugins/shared/activeJobDetailInventory.mjs';
+import type { SwissCantonCode } from '../build-plugins/weeklyEmployersData';
 import { htmlAttr, htmlTagWithAttrs } from './utils/htmlAttr';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -887,25 +891,108 @@ describe('URL structure matches spec', () => {
 });
 
 describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
-  it('passes the full active corpus to the per-canton emitter instead of swallowing a ReferenceError', async () => {
+  it('counts exact active-detail route owners before the CH canton page floor', async () => {
+    const description = Array.from({ length: 60 }, () => 'Esperienza professionale documentata').join(' ');
+    const jobs: WeeklyCountableJob[] = [
+      {
+        id: 'weekly-zh-route-owner',
+        slug: 'weekly-zh-shared-route',
+        title: 'Responsabile di reparto',
+        company: 'Datore canonico Zurigo',
+        companyKey: 'datore-canonico-zurigo',
+        canton: 'ZH',
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      },
+      {
+        id: 'weekly-zh-route-collision',
+        slug: 'weekly-zh-shared-route',
+        title: 'Ruolo sovrapposto',
+        company: 'Datore shadow Zurigo',
+        companyKey: 'datore-shadow-zurigo',
+        canton: 'ZH',
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      },
+      ...Array.from({ length: 3 }, (_, index) => ({
+        id: `weekly-zh-unique-${index}`,
+        slug: `weekly-zh-unique-route-${index}`,
+        title: `Ruolo unico ${index}`,
+        company: `Datore unico ${index}`,
+        companyKey: `datore-unico-${index}`,
+        canton: 'ZH',
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      })),
+    ];
+    const inventory = selectActiveJobDetailInventoryWithRouteOwners(
+      jobs,
+      (job) => String(job.canton || ''),
+    );
+    const cantonMunicipalities: ReadonlyMap<SwissCantonCode, ReadonlySet<string>> = new Map();
+    const index = buildCantonJobsIndex(
+      inventory.jobs,
+      cantonMunicipalities,
+      inventory.routeOwners,
+    );
+    const zurich = index.byCanton.get('ZH');
+    const routeOwner = inventory.routeOwners.get(
+      activeJobPathOwnerKey('ZH', 'it', 'weekly-zh-shared-route'),
+    );
+
+    expect(zurich?.activeJobsCount).toBe(4);
+    expect(zurich?.byEmployer.size).toBe(4);
+    expect(zurich?.jobs.filter((job) => job.slug === 'weekly-zh-shared-route')).toEqual([
+      routeOwner,
+    ]);
+  });
+
+  it('emits a below-floor bridge when a canonical route collision leaves four active listings', async () => {
     const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'weekly-employers-close-bundle-'));
     const dataDir = path.join(rootDir, 'data');
     fs.mkdirSync(dataDir, { recursive: true });
     fs.copyFileSync(path.join(ROOT, 'data/canton-url-slugs.json'), path.join(dataDir, 'canton-url-slugs.json'));
     fs.copyFileSync(path.join(ROOT, 'data/canton-municipalities.json'), path.join(dataDir, 'canton-municipalities.json'));
     const description = Array.from({ length: 60 }, () => 'Esperienza professionale documentata').join(' ');
-    fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify([{
-      id: 'weekly-zh-active-1',
-      slug: 'weekly-zh-active-1',
-      title: 'Impiegato amministrativo',
-      company: 'Datore di lavoro Zurigo',
-      companyKey: 'datore-lavoro-zurigo',
-      canton: 'ZH',
-      location: 'Zürich',
-      addressLocality: 'Zürich',
-      description,
-      descriptionByLocale: { it: description, en: description, de: description, fr: description },
-    }]), 'utf-8');
+    const jobs: WeeklyCountableJob[] = [
+      {
+        id: 'weekly-zh-route-owner',
+        slug: 'weekly-zh-shared-route',
+        title: 'Responsabile di reparto',
+        company: 'Datore canonico Zurigo',
+        companyKey: 'datore-canonico-zurigo',
+        canton: 'ZH',
+        location: 'Zürich',
+        addressLocality: 'Zürich',
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      },
+      {
+        id: 'weekly-zh-route-collision',
+        slug: 'weekly-zh-shared-route',
+        title: 'Ruolo sovrapposto',
+        company: 'Datore shadow Zurigo',
+        companyKey: 'datore-shadow-zurigo',
+        canton: 'ZH',
+        location: 'Zürich',
+        addressLocality: 'Zürich',
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      },
+      ...Array.from({ length: 3 }, (_, index) => ({
+        id: `weekly-zh-unique-${index}`,
+        slug: `weekly-zh-unique-route-${index}`,
+        title: `Ruolo unico ${index}`,
+        company: `Datore unico ${index}`,
+        companyKey: `datore-unico-${index}`,
+        canton: 'ZH',
+        location: 'Zürich',
+        addressLocality: 'Zürich',
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      })),
+    ];
+    fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify(jobs), 'utf-8');
 
     clearChCantonPagesCache();
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
@@ -918,6 +1005,10 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
       const cantonPath = buildCantonEmployersPath('de', 'zurich');
       const emittedBridge = path.join(rootDir, 'dist', cantonPath.replace(/^\/+/, ''), 'index.html');
       expect(fs.existsSync(emittedBridge)).toBe(true);
+      expect(fs.readFileSync(emittedBridge, 'utf-8')).toContain(
+        '<meta name="robots" content="noindex,follow">',
+      );
+      expect(log.mock.calls.some(([message]) => String(message).includes('ZH:4'))).toBe(true);
       expect(warn.mock.calls.some(([message]) => String(message).includes('P2.S1 per-canton emit failed'))).toBe(false);
     } finally {
       warn.mockRestore();

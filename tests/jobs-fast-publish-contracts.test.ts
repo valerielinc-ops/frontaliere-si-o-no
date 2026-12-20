@@ -25,6 +25,12 @@ import { buildActiveJobBridgePathPlan } from "../build-plugins/shared/jobCanonBr
 
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
 
+function resolveFixtureJobCanton<
+  Job extends Parameters<typeof localizedActiveJobSlug>[0] & { canton: string },
+>(job: Job): string {
+  return job.canton;
+}
+
 describe("jobs fast-publish HTML asset contract", () => {
   it("deduplicates an eligible repeated stable ID before the fast-publish state guard", async () => {
     const rows = [
@@ -59,12 +65,12 @@ describe("jobs fast-publish HTML asset contract", () => {
     const owners = buildActiveJobPathOwners(
       selected,
       ACTIVE_JOB_PAGE_LOCALES,
-      (job: { canton: string }) => job.canton,
+      resolveFixtureJobCanton,
       localizedActiveJobSlug,
     );
     const paths = canonicalPathsForFastLaneJob(selected[0], {
       buildCanonicalJobDetailPath,
-      resolveJobCanton: (job: { canton: string }) => job.canton,
+      resolveJobCanton: resolveFixtureJobCanton,
       pathOwners: owners,
     });
     expect(paths).toContain(
@@ -99,7 +105,7 @@ describe("jobs fast-publish HTML asset contract", () => {
     }];
     const helpers = {
       buildCanonicalJobDetailPath,
-      resolveJobCanton: (job: { canton: string }) => job.canton,
+      resolveJobCanton: resolveFixtureJobCanton,
     };
     const owners = buildActiveJobPathOwners(
       jobs,
@@ -219,7 +225,7 @@ describe("jobs fast-publish HTML asset contract", () => {
     ];
     const helpers = {
       buildCanonicalJobDetailPath,
-      resolveJobCanton: (job: { canton: string }) => job.canton,
+      resolveJobCanton: resolveFixtureJobCanton,
     };
     const plan = buildFastLaneExpectedPagePlan(
       jobs,
@@ -318,7 +324,7 @@ describe("jobs fast-publish HTML asset contract", () => {
       [partialTranslation.id],
       {
         buildCanonicalJobDetailPath,
-        resolveJobCanton: (job: { canton: string }) => job.canton,
+        resolveJobCanton: resolveFixtureJobCanton,
       },
     ).pagesById.get(partialTranslation.id);
     const currentReceiptLocs = new Set(
@@ -359,7 +365,7 @@ describe("jobs fast-publish HTML asset contract", () => {
           previousPaths: [],
         },
       ],
-      (job: { canton: string }) => job.canton,
+      resolveFixtureJobCanton,
       () => 0,
     );
 
@@ -460,7 +466,7 @@ describe("jobs fast-publish HTML asset contract", () => {
       sitemap,
       {
         buildCanonicalJobDetailPath,
-        resolveJobCanton: (job: { canton: string }) => job.canton,
+        resolveJobCanton: resolveFixtureJobCanton,
       },
     );
 
@@ -513,16 +519,15 @@ describe("jobs fast-publish HTML asset contract", () => {
 
   it('matches the full build active path and exits before full-build-only bridge work', () => {
     const job = { id: 'active-zurich-fast-parity', slug: 'active-zurich-fast-parity', canton: 'ZH' };
-    const resolveJobCanton = (candidate: { canton: string }) => candidate.canton;
     const pathOwners = buildActiveJobPathOwners(
       [job],
       ACTIVE_JOB_PAGE_LOCALES,
-      resolveJobCanton,
+      resolveFixtureJobCanton,
       localizedActiveJobSlug,
     );
     const fastPaths = canonicalPathsForFastLaneJob(job, {
       buildCanonicalJobDetailPath,
-      resolveJobCanton,
+      resolveJobCanton: resolveFixtureJobCanton,
       pathOwners,
     });
     const fullBuildDePath = buildCanonicalJobDetailPath('de', job, job.slug, 'ZH');

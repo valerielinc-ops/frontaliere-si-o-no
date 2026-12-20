@@ -37,6 +37,7 @@ import {
 import {
   buildCantonJobsIndex,
   loadChCantonMunicipalities,
+  type ActiveWeeklyCountableJob,
   type ChCantonJobsIndex,
   type WeeklyCountableJob,
 } from './weeklyEmployersPlugin';
@@ -419,6 +420,7 @@ export interface ChCantonEmployersEmitOptions {
   rootDir: string;
   distDir: string;
   jobs: readonly WeeklyCountableJob[];
+  routeOwners: ReadonlyMap<string, ActiveWeeklyCountableJob | null>;
 }
 
 export interface ChCantonEmployersEmitResult {
@@ -498,7 +500,11 @@ export async function emitChCantonEmployersPages(
   if (!slugFile) return result;
 
   const cantonMunicipalities = loadChCantonMunicipalities(opts.rootDir);
-  const index: ChCantonJobsIndex = buildCantonJobsIndex(opts.jobs, cantonMunicipalities);
+  const index: ChCantonJobsIndex = buildCantonJobsIndex(
+    opts.jobs,
+    cantonMunicipalities,
+    opts.routeOwners,
+  );
 
   // Half-canton merge: collapse buckets keyed by AI/AR into APPENZELLO and
   // BL/BS into BASILEA before the threshold gate, so the merged jobs count

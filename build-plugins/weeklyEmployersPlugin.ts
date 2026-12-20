@@ -707,6 +707,7 @@ export interface ChCantonJobsIndex {
 export function buildCantonJobsIndex(
   jobs: readonly WeeklyCountableJob[],
   cantonMunicipalities: ReadonlyMap<SwissCantonCode, ReadonlySet<string>>,
+  routeOwners: ReadonlyMap<string, ActiveWeeklyCountableJob | null>,
 ): ChCantonJobsIndex {
   const buckets = new Map<
     SwissCantonCode,
@@ -718,7 +719,7 @@ export function buildCantonJobsIndex(
   for (const code of SWISS_CANTON_CODES) {
     buckets.set(code, { jobs: [], byEmployer: new Map() });
   }
-  for (const job of uniqueActiveJobsForLocale(jobs, 'it')) {
+  for (const job of uniqueActiveJobsForLocale(jobs, 'it', routeOwners)) {
     const canton = resolveJobCanton(job, cantonMunicipalities);
     if (!canton) continue;
     const bucket = buckets.get(canton);
@@ -4235,10 +4236,17 @@ export interface GenerationOptions {
   rootDir: string;
   jobs: readonly WeeklyCountableJob[];
   snapshots: readonly JobsSnapshot[];
+  /** Shared route-owned inventory supplied by the closeBundle pipeline. */
+  jobInventory?: WeeklyEmployerJobInventory;
   today?: Date;
   enableAutoStubs?: boolean;
   /** dist directory for entry-asset resolution (omit in tests). */
   distDir?: string;
+}
+
+export interface WeeklyEmployerJobInventory {
+  readonly jobs: readonly ActiveWeeklyCountableJob[];
+  readonly routeOwners: ReadonlyMap<string, ActiveWeeklyCountableJob | null>;
 }
 
 /**
@@ -4290,7 +4298,7 @@ export function generateWeeklyEmployerPages(opts: GenerationOptions): GeneratedP
   // `buildCompanyCityStats` (~160 calls) each re-scan the full ~2.5k job
   // array running `jobIsActive` + `jobMatchesCity` on every entry.
   const __tPartition = __weProfStart();
-  const activeInventory = selectActiveJobDetailInventoryWithRouteOwners(
+  const activeInventory = opts.jobInventory ?? selectActiveJobDetailInventoryWithRouteOwners(
     opts.jobs,
     resolveWeeklyJobCanton,
   );
@@ -4671,6 +4679,10 @@ export function weeklyEmployersPlugin(rootDir: string): WeeklyEmployersPlugin {
       // Pass the full Swiss corpus into the page generator. It resolves
       // global stable-ID and detail-route ownership first, then limits the
       // weekly employer family to its published TI pages.
+      const activeInventory = selectActiveJobDetailInventoryWithRouteOwners(
+        allJobs,
+        resolveWeeklyJobCanton,
+      );
       const __tLoadSnap = __weProfStart();
       const snapshots = readSnapshotHistory(rootDir);
       __weProfRecord('load-snapshots', __tLoadSnap);
@@ -4688,6 +4700,7 @@ export function weeklyEmployersPlugin(rootDir: string): WeeklyEmployersPlugin {
         rootDir,
         jobs: allJobs,
         snapshots,
+        jobInventory: activeInventory,
         today,
         enableAutoStubs,
         distDir,
@@ -4809,7 +4822,8 @@ ${urlEntries}
         const r = await emitChCantonEmployersPages({
           rootDir,
           distDir,
-          jobs: allJobs,
+          jobs: activeInventory.jobs,
+          routeOwners: activeInventory.routeOwners,
         });
         const localesCount = WEEKLY_EMPLOYERS_LOCALES.length;
         console.log(

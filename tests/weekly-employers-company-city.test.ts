@@ -546,13 +546,14 @@ describe('enumerateCompanyCityPairs', () => {
       id: `locale-winner-${index}`,
       firstSeenAt: daysAgo(8),
     }));
+    const sourceLang: 'en' = 'en';
     const newerHeldRows = olderRows.map((job, index) => ({
       ...job,
       slug: `current-held-${index}`,
       company: 'Current Employer SA',
       companyKey: 'current-employer',
       firstSeenAt: daysAgo(1),
-      sourceLang: 'en',
+      sourceLang,
       needsRetranslation: true,
       descriptionByLocale: { en: job.description },
     }));
