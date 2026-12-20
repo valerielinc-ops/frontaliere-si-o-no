@@ -10,6 +10,7 @@ const posting = (extra: Record<string, unknown>) => ({
   company: 'Example SA',
   companyKey: 'example-sa',
   location: 'Lugano',
+  canton: 'TI',
   ...extra,
 });
 const active = (previous: string[] = []) => posting({
@@ -250,7 +251,7 @@ describe('updateExpiredCrawlerSlices — a removal never drops a route from trac
     expect(readExpired('synthetic-fableworks.json')).toEqual([]);
   });
 
-  it('counts the master-slug legacy-TI mirror without inventing a current-canton master route', () => {
+  it('counts both active master routes emitted for a localized non-TI job', () => {
     const syntheticUrl = 'https://jobs.example.invalid/offer/route-retention-localized-mirror';
     const masterSlug = 'synthetic-master-planner-fableworks-pseudoville';
     const currentItalianSlug = 'synthetic-localized-planner-fableworks-pseudoville';
@@ -278,6 +279,6 @@ describe('updateExpiredCrawlerSlices — a removal never drops a route from trac
 
     run([current], new Set([masterSlug]));
 
-    expect(readExpired('synthetic-fableworks.json')).toEqual([expiredZurich]);
+    expect(readExpired('synthetic-fableworks.json')).toEqual([]);
   });
 });

@@ -11,6 +11,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { collapseBackfillArchiveCandidates, processSlice } from '../scripts/backfill-expired-from-history.mjs';
 import { carryReplacedExpiredEntry, localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
+import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 type Row = Record<string, any>;
 
@@ -61,6 +62,12 @@ const unrelatedDrop = () => activeJob('acme-unrelated', 'custode-airolo', 999);
 const run = () => processSlice(FILE, { rootDir: root, includeRouteSnapshots: true });
 
 const routesOf = (rows: Row[]) => new Set(rows.flatMap((row) => [...localeRouteKeys(row)]));
+const routePath = (locale: string, slug: string, canton = 'TI') => jobDetailOwnershipPathsFor(
+  locale,
+  slug,
+  { slug, slugByLocale: { [locale]: slug }, canton, expiredAt: '2026-01-01T00:00:00.000Z' },
+  { expired: true },
+)?.paths[0];
 const missing = (before: Set<string>, rows: Row[]) => {
   const after = routesOf(rows);
   return [...before].filter((key) => !after.has(key)).sort();
@@ -77,6 +84,7 @@ function record(slug: string, source: number, extra: Row = {}): Row {
     company: 'Acme',
     companyKey: 'acme',
     location: 'Chiasso',
+    canton: 'TI',
     slugByLocale: { it: slug },
     descriptionByLocale: {},
     expiredAt: daysAgo(30),
@@ -93,6 +101,7 @@ function activeJob(id: string, slug: string, source: number, extra: Row = {}): R
     company: 'Acme',
     companyKey: 'acme',
     location: 'Chiasso',
+    canton: 'TI',
     slugByLocale: { it: slug },
     url: sourceUrl(source),
     crawledAt: daysAgo(5),
@@ -209,7 +218,7 @@ describe('history backfill: served expired routes', () => {
 
     run();
 
-    expect(routesOf(readArchive()).has('it:portiere-davos')).toBe(true);
+    expect(routesOf(readArchive()).has(routePath('it', 'portiere-davos'))).toBe(true);
   });
 
   it('merges an unserved historical slug into the record of the same posting', () => {
@@ -220,8 +229,8 @@ describe('history backfill: served expired routes', () => {
 
     const rows = readArchive();
     expect(rows.map((row) => row.slug)).toEqual(['chef-locarno']);
-    expect(routesOf(rows).has('it:cuoco-locarno')).toBe(true);
-    expect(routesOf(rows).has('de:koch-locarno')).toBe(true);
+    expect(routesOf(rows).has(routePath('it', 'cuoco-locarno'))).toBe(true);
+    expect(routesOf(rows).has(routePath('de', 'koch-locarno'))).toBe(true);
   });
 
   it('keeps separate records for postings that only share a listing-page identity', () => {
@@ -317,7 +326,7 @@ describe('history backfill: served expired routes', () => {
     run();
 
     expect(missing(before, first)).toEqual([]);
-    expect(routesOf(first).has('de:mitarbeiter-umschlag-dintikon')).toBe(true);
+    expect(routesOf(first).has(routePath('de', 'mitarbeiter-umschlag-dintikon'))).toBe(true);
     expect(missing(before, readArchive())).toEqual([]);
   });
 });
@@ -351,8 +360,8 @@ describe('history backfill: one listing URL for successive postings', () => {
     const { first, second } = runTwice();
 
     expect(routesBySlug(first)).toEqual({
-      old: ['de:alt', 'it:old'],
-      new: ['de:neu', 'it:new'],
+      old: [routePath('de', 'alt'), routePath('it', 'old')].sort(),
+      new: [routePath('de', 'neu'), routePath('it', 'new')].sort(),
     });
     expect(second).toEqual(first);
   });
@@ -363,7 +372,7 @@ describe('history backfill: one listing URL for successive postings', () => {
 
     const { first, second } = runTwice();
 
-    expect(routesBySlug(first)).toEqual({ old: ['it:old'] });
+    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')] });
     expect(second).toEqual(first);
   });
 
@@ -373,7 +382,7 @@ describe('history backfill: one listing URL for successive postings', () => {
 
     const { first, second } = runTwice();
 
-    expect(routesBySlug(first)).toEqual({ old: ['it:old'], new: ['it:new'] });
+    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')], new: [routePath('it', 'new')] });
     expect(second).toEqual(first);
   });
 
@@ -397,12 +406,12 @@ describe('history backfill: one listing URL for successive postings', () => {
     expect(first).toHaveLength(2);
     const routes = routesBySlug(first);
     expect(routes['archive-current']).toEqual(expect.arrayContaining([
-      'it:archive-current', 'it:archive-historical',
-      'de:archive-historical', 'en:archive-historical', 'fr:archive-historical',
+      routePath('it', 'archive-current'), routePath('it', 'archive-historical'),
+      routePath('de', 'archive-historical'), routePath('en', 'archive-historical'), routePath('fr', 'archive-historical'),
     ]));
     expect(routes['recovered-current']).toEqual(expect.arrayContaining([
-      'it:recovered-current', 'it:recovered-historical',
-      'de:recovered-historical', 'en:recovered-historical', 'fr:recovered-historical',
+      routePath('it', 'recovered-current'), routePath('it', 'recovered-historical'),
+      routePath('de', 'recovered-historical'), routePath('en', 'recovered-historical'), routePath('fr', 'recovered-historical'),
     ]));
     expect(second).toEqual(first);
   });
@@ -425,7 +434,7 @@ describe('history backfill: one listing URL for successive postings', () => {
     commit({});
     run();
 
-    expect(routesBySlug(first)).toEqual({ old: ['it:old'], new: ['it:new'] });
+    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')], new: [routePath('it', 'new')] });
     expect(routesBySlug(second)).toEqual(routesBySlug(first));
     // The second run only completes `a`'s identity history with its own primary
     // identity (the existing same-slug merge); from there nothing moves.
@@ -439,7 +448,7 @@ describe('history backfill: one listing URL for successive postings', () => {
     const { first, second } = runTwice();
 
     expect(first.map((row) => row.slug)).toEqual(['lattoniere-esperto-faido']);
-    expect(routesOf(first).has('it:lattoniere-faido')).toBe(true);
+    expect(routesOf(first).has(routePath('it', 'lattoniere-faido'))).toBe(true);
     expect(hex8Routes(first)).toEqual([]);
     expect(second).toEqual(first);
   });
@@ -467,7 +476,7 @@ describe('history backfill: one listing URL for successive postings', () => {
     expect(Object.keys(routesBySlug(first)).sort())
       .toEqual(['gessatore-faido', 'lattoniere-esperto-faido']);
     expect(routesBySlug(first)['lattoniere-esperto-faido'])
-      .toEqual(['it:lattoniere-esperto-faido', 'it:lattoniere-faido']);
+      .toEqual([routePath('it', 'lattoniere-esperto-faido'), routePath('it', 'lattoniere-faido')]);
     expect(second).toEqual(first);
   });
 
@@ -479,7 +488,7 @@ describe('history backfill: one listing URL for successive postings', () => {
     const { first, second } = runTwice();
 
     expect(first.map((row) => row.slug)).toEqual(['selciatore-esperto-olivone']);
-    expect(routesOf(first).has('it:selciatore-olivone')).toBe(true);
+    expect(routesOf(first).has(routePath('it', 'selciatore-olivone'))).toBe(true);
     expect(hex8Routes(first)).toEqual([]);
     expect(second).toEqual(first);
   });

@@ -218,6 +218,7 @@ describe('issue #6759 reconciliation', () => {
     const sharedHistory = 'praktikum-zusatzmodul-a-hebamme-80-100-kssg-ch';
     const older = {
       companyKey: 'hoch-health',
+      canton: 'TI',
       slug: 'case-manager-in-gestione-del-paziente-centrale-80-100-hoch-health',
       expiredAt: '2026-09-04T00:00:00.000Z',
       slugByLocale: {
@@ -229,6 +230,7 @@ describe('issue #6759 reconciliation', () => {
     };
     const newer = {
       companyKey: 'hoch-health',
+      canton: 'TI',
       slug: 'case-manager-gestione-centrale-dei-pazienti-80-100-kssg-hoch-festanstellung',
       expiredAt: '2026-09-15T00:00:00.000Z',
       slugByLocale: {
@@ -244,14 +246,15 @@ describe('issue #6759 reconciliation', () => {
     expect(result.collapsed).toBe(1);
     expect(result.entries).toHaveLength(1);
     const routes = localeRouteKeys(result.entries[0]);
-    expect(routes.has(`it:${sharedHistory}`)).toBe(true);
-    expect(routes.has(`de:${sharedHistory}`)).toBe(true);
+    expect(routes.has(routeKey('it', sharedHistory)!)).toBe(true);
+    expect(routes.has(routeKey('de', sharedHistory)!)).toBe(true);
   });
 
   it('keeps distinct source postings separate when their history exceeds the merge cap', () => {
     const sharedHistory = 'fachfrau-fachmann-betriebsunterhalt-in-ausbildung-w-m-d-soh-solothurner-spitaeler';
     const newer = {
       companyKey: 'soh-solothurner-spitaeler',
+      canton: 'TI',
       sourceIdentity: 'url:https://jobs.example.test/soh/newer',
       url: 'https://jobs.example.test/soh/newer',
       slug: 'newer-posting',
@@ -262,6 +265,7 @@ describe('issue #6759 reconciliation', () => {
     };
     const older = {
       companyKey: 'soh-solothurner-spitaeler',
+      canton: 'TI',
       sourceIdentity: 'url:https://jobs.example.test/soh/older',
       url: 'https://jobs.example.test/soh/older',
       slug: 'older-posting',
@@ -280,7 +284,7 @@ describe('issue #6759 reconciliation', () => {
     expect(result.repairedRoutes).toBe(1);
     expect(result.repairDetails).toHaveLength(1);
     expect(result.repairDetails[0]).toMatch(
-      new RegExp(`^it:${sharedHistory} → it:${sharedHistory}-[0-9a-f]{8}$`),
+      new RegExp(`^/cerca-lavoro-ticino/${sharedHistory} → /cerca-lavoro-ticino/${sharedHistory}-[0-9a-f]{8}$`),
     );
     expect(result.capRefused).toBe(0);
     expect(result.finalCapRefused).toBe(0);
@@ -300,6 +304,7 @@ describe('issue #6759 reconciliation', () => {
       writeFileSync(file, JSON.stringify([
         {
           companyKey: 'soh',
+          canton: 'TI',
           sourceIdentity: 'url:https://jobs.example.test/soh/newer',
           url: 'https://jobs.example.test/soh/newer',
           slug: 'newer-posting',
@@ -309,6 +314,7 @@ describe('issue #6759 reconciliation', () => {
         },
         {
           companyKey: 'soh',
+          canton: 'TI',
           sourceIdentity: 'url:https://jobs.example.test/soh/older',
           url: 'https://jobs.example.test/soh/older',
           slug: 'older-posting',
@@ -358,11 +364,11 @@ describe('issue #6759 reconciliation', () => {
     const make = (file: string, canton?: string) => ({
       file,
       jobs: [{
-        slug: 'posting',
+        slug: `posting-${file}`,
         companyKey: 'same-company',
         ...(canton ? { canton } : {}),
         expiredAt: '2026-09-01T00:00:00.000Z',
-        slugByLocale: { it: 'posting' },
+        slugByLocale: { it: `posting-${file}` },
         previousSlugsByLocale: { de: ['shared-route'] },
       }],
     });
@@ -400,6 +406,7 @@ describe('issue #6759 reconciliation', () => {
     const first = {
       slug: 'older',
       companyKey: 'sweep-company',
+      canton: 'TI',
       expiredAt: '2026-08-01T00:00:00.000Z',
       slugByLocale: { it: 'older' },
       previousSlugsByLocale: { de: ['shared-route'] },
@@ -407,6 +414,7 @@ describe('issue #6759 reconciliation', () => {
     const second = {
       slug: 'newer',
       companyKey: 'sweep-company',
+      canton: 'TI',
       expiredAt: '2026-09-01T00:00:00.000Z',
       slugByLocale: { it: 'newer' },
       previousSlugsByLocale: { de: ['shared-route'] },
@@ -434,6 +442,7 @@ describe('issue #6759 reconciliation', () => {
     const first = [{
       slug: 'first',
       companyKey: 'same-company',
+      canton: 'TI',
       expiredAt: '2026-09-01T00:00:00.000Z',
       slugByLocale: { it: 'first' },
       previousSlugsByLocale: { de: ['shared-route'] },
@@ -441,6 +450,7 @@ describe('issue #6759 reconciliation', () => {
     const second = [{
       slug: 'second',
       companyKey: 'same-company',
+      canton: 'TI',
       expiredAt: '2026-08-01T00:00:00.000Z',
       slugByLocale: { it: 'second' },
       previousSlugsByLocale: { de: ['shared-route'] },
@@ -589,6 +599,7 @@ describe('issue #6759 reconciliation', () => {
     const capEntry = (slug: string, expiredDaysAgo: number) => ({
       slug,
       companyKey: 'acme',
+      canton: 'TI',
       sourceIdentity: capSourceIdentity,
       expiredAt: daysAgo(expiredDaysAgo),
       slugByLocale: { it: slug },
@@ -610,6 +621,7 @@ describe('issue #6759 reconciliation', () => {
     const heldNewest = {
       slug: 'held-newest',
       companyKey: 'acme',
+      canton: 'TI',
       sourceIdentity: sharedSourceIdentity,
       expiredAt: daysAgo(3),
       slugByLocale: { it: 'held-newest' },
@@ -622,6 +634,7 @@ describe('issue #6759 reconciliation', () => {
     const heldOlder = {
       slug: 'held-older',
       companyKey: 'acme',
+      canton: 'TI',
       sourceIdentity: sharedSourceIdentity,
       expiredAt: daysAgo(4),
       slugByLocale: { it: 'held-older' },
@@ -634,6 +647,7 @@ describe('issue #6759 reconciliation', () => {
     const thirdParty = {
       slug: 'third-party',
       companyKey: 'acme',
+      canton: 'TI',
       expiredAt: daysAgo(5),
       slugByLocale: { it: 'third-party', de: 'held-evicted-0' },
       previousSlugs: [],
@@ -673,6 +687,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'deep-a',
         companyKey: 'acme',
+        canton: 'TI',
         expiredAt: '2026-08-01T00:00:00.000Z',
         slugByLocale: { it: 'deep-a' },
         previousSlugs: ['shared-history-slug', ...Array.from({ length: 90 }, (_, i) => `legacy-a-${i}`)],
@@ -681,6 +696,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'deep-b',
         companyKey: 'acme',
+        canton: 'TI',
         expiredAt: '2026-09-01T00:00:00.000Z',
         slugByLocale: { it: 'deep-b' },
         previousSlugs: ['shared-history-slug', ...Array.from({ length: 90 }, (_, i) => `legacy-b-${i}`)],
@@ -710,6 +726,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'deep-a',
         companyKey: 'same-company',
+        canton: 'TI',
         expiredAt: '2026-09-01T00:00:00.000Z',
         slugByLocale: { it: 'deep-a' },
         previousSlugs: ['cap-route', ...Array.from({ length: 90 }, (_, i) => `legacy-a-${i}`)],
@@ -718,6 +735,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'deep-b',
         companyKey: 'same-company',
+        canton: 'TI',
         expiredAt: '2026-09-04T00:00:00.000Z',
         slugByLocale: { it: 'deep-b' },
         previousSlugs: ['cap-route', ...Array.from({ length: 90 }, (_, i) => `legacy-b-${i}`)],
@@ -728,6 +746,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'safe-a',
         companyKey: 'same-company',
+        canton: 'TI',
         expiredAt: '2026-09-03T00:00:00.000Z',
         slugByLocale: { it: 'safe-a' },
         previousSlugsByLocale: { de: ['safe-route'] },
@@ -735,6 +754,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'safe-b',
         companyKey: 'same-company',
+        canton: 'TI',
         expiredAt: '2026-09-02T00:00:00.000Z',
         slugByLocale: { it: 'safe-b' },
         previousSlugsByLocale: { de: ['safe-route'] },
@@ -812,6 +832,7 @@ describe('issue #6759 reconciliation', () => {
     const entry = (slug: string, expiredAt: string) => ({
       slug,
       companyKey: 'acme',
+      canton: 'TI',
       expiredAt,
       slugByLocale: { it: slug },
       previousSlugs: ['shared-history-slug'],
@@ -851,6 +872,7 @@ describe('issue #6759 reconciliation', () => {
     const withFrHistory = (slug: string, expiredAt: string, fr: string[]) => ({
       slug,
       companyKey: 'acme',
+      canton: 'TI',
       expiredAt,
       slugByLocale: { it: slug } as Record<string, string>,
       previousSlugsByLocale: { fr, it: ['bridge'] } as Record<string, string[]>,
@@ -861,6 +883,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'c-oldest',
         companyKey: 'acme',
+        canton: 'TI',
         expiredAt: '2026-09-01T00:00:00.000Z',
         slugByLocale: { it: 'c-oldest', de: 'fr-b-0' } as Record<string, string>,
         previousSlugsByLocale: {} as Record<string, string[]>,
@@ -1007,6 +1030,7 @@ describe('issue #6759 reconciliation', () => {
     const deep = (companyKey: string, slug: string, expiredAt: string, prefix: string) => ({
       companyKey,
       slug,
+      canton: 'TI',
       expiredAt,
       slugByLocale: { it: slug },
       previousSlugs: [
@@ -1038,6 +1062,7 @@ describe('issue #6759 reconciliation', () => {
     const deep = (slug: string, expiredDaysAgo: number) => ({
       companyKey: 'canonical',
       slug,
+      canton: 'TI',
       expiredAt: daysAgo(expiredDaysAgo),
       slugByLocale: { it: slug },
       previousSlugs: [
@@ -1080,6 +1105,7 @@ describe('issue #6759 reconciliation', () => {
     const row = (slug: string, expiredDaysAgo: number, extra: Record<string, unknown> = {}) => ({
       companyKey: 'canonical',
       slug,
+      canton: 'TI',
       expiredAt: daysAgo(expiredDaysAgo),
       slugByLocale: { it: slug },
       previousSlugs: [] as string[],
@@ -1138,18 +1164,19 @@ describe('issue #6759 reconciliation', () => {
     }
   });
 
-  it('does not collapse two jobs sharing a legacy slug when slugByLocale.it diverges', () => {
-    const jobA = { slug: 'legacy-slug', slugByLocale: { it: 'nuovo-slug-a' } };
-    const jobB = { slug: 'legacy-slug', slugByLocale: { it: 'nuovo-slug-b' } };
+  it('models the active renderer master mirror even when slugByLocale.it diverges', () => {
+    const jobA = { slug: 'legacy-slug', slugByLocale: { it: 'nuovo-slug-a' }, canton: 'ZH', url: 'https://jobs.example.test/a' };
+    const jobB = { slug: 'legacy-slug', slugByLocale: { it: 'nuovo-slug-b' }, canton: 'GE', url: 'https://jobs.example.test/b' };
 
-    const sharedRoutes = [...localeRouteKeys(jobA)].filter((route) => localeRouteKeys(jobB).has(route));
-    expect(sharedRoutes).toEqual([]);
+    const sharedRoutes = [...localeRouteKeys(jobA, { expired: false })]
+      .filter((route) => localeRouteKeys(jobB, { expired: false }).has(route));
+    expect(sharedRoutes).toEqual(['/cerca-lavoro-ticino/legacy-slug']);
   });
 
   it('still keeps the legacy slug as an it route when slugByLocale.it is absent', () => {
-    const legacyOnly = { slug: 'legacy-only-slug', slugByLocale: {} };
+    const legacyOnly = { slug: 'legacy-only-slug', slugByLocale: {}, canton: 'TI', url: 'https://jobs.example.test/legacy' };
 
-    expect(localeRouteKeys(legacyOnly).has('it:legacy-only-slug')).toBe(true);
+    expect(localeRouteKeys(legacyOnly, { expired: false }).has(routeKey('it', 'legacy-only-slug')!)).toBe(true);
   });
 
   it('keeps locale-route parity when a merged history exceeds a locale cap', () => {
@@ -1263,8 +1290,8 @@ describe('issue #6759 reconciliation', () => {
   });
 
   it('flags two distinct jobs left owning the same locale route after a RETIREMENTS merge', () => {
-    const a = { slug: 'shared-slug', slugByLocale: { it: 'shared-slug', de: 'shared-slug' } };
-    const b = { slug: 'other-slug', slugByLocale: { it: 'other-slug', de: 'shared-slug' } };
+    const a = { slug: 'shared-slug', slugByLocale: { it: 'shared-slug', de: 'shared-slug' }, canton: 'TI', url: 'https://jobs.example.test/a' };
+    const b = { slug: 'other-slug', slugByLocale: { it: 'other-slug', de: 'shared-slug' }, canton: 'TI', url: 'https://jobs.example.test/b' };
 
     expect(() => assertNoDuplicateRoutesWithin([a, b], 'canonical merge'))
       .toThrow('canonical merge: route /de/jobs-im-tessin/shared-slug is owned by more than one job');
