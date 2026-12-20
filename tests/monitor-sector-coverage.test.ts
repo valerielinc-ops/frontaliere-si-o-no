@@ -8,9 +8,11 @@ import {
 } from '../scripts/monitor-sector-coverage.mjs';
 import {
   SECTOR_HUB_KEYS,
+  countSectorJobsByLocale,
   loadSectorProseData,
 } from '../build-plugins/jobSectorLanding';
 import { buildSectorLandingHtml } from '../build-plugins/jobSectorPagesPlugin';
+import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 
 const ROOT_DIR = resolve(__dirname, '..');
 
@@ -54,6 +56,20 @@ describe('TI legacy zero-cause evidence', () => {
 });
 
 describe('TI sector zero classification', () => {
+  it('lets a stale expired listing suppress a zero-sector gap until the active inventory filter is applied', () => {
+    const archivedSecurityJob = {
+      id: 'security-archived',
+      title: 'Guardia giurata',
+      description: 'Ricerca di una guardia giurata per attività di sorveglianza e controllo. '.repeat(8),
+      canton: 'TI',
+      sector: 'Sicurezza',
+      expiredAt: 'archived',
+    };
+
+    expect(countSectorJobsByLocale([archivedSecurityJob]).it.sicurezza).toBe(1);
+    expect(countSectorJobsByLocale(selectLiveListingInventory([archivedSecurityJob])).it.sicurezza).toBe(0);
+  });
+
   it('keeps the verified orologeria zero observable without routing it to crawler onboarding', () => {
     expect(classifyTiSectorZeros(['orologeria'])).toEqual({
       structuralZeroSectors: ['orologeria'],

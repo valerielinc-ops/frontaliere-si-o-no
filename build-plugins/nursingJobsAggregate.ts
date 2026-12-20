@@ -27,6 +27,7 @@ import { resolveJobCanton } from './shared/cantonSection';
 import { reportedSalarySummary } from './shared/realSalaryMedian';
 import { firstParsableMs } from './shared/firstParsableDate';
 import { SECTION_LEGACY_TI_ROOT } from './shared/cantonSection';
+import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 
 // Re-export the snapshot/featured types so the plugin imports a single
 // canonical shape — different alias keeps grep-ability without forking the
@@ -63,6 +64,9 @@ interface JobRecord {
   employmentType?: string;
   url?: string;
   applyUrl?: string;
+  expiredAt?: string;
+  sourceUrl?: string;
+  sourceIdentity?: string;
 }
 
 // ── Matchers ─────────────────────────────────────────────────────────────────
@@ -243,7 +247,8 @@ export function aggregateNursingJobs(
   if (_snapshotCache && _cacheRootDir === rootDir) return _snapshotCache;
 
   const allJobs = loadJobs(rootDir);
-  const jobs = allJobs.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI');
+  const liveInventory = selectLiveListingInventory(allJobs);
+  const jobs = liveInventory.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI');
   const out = {} as Record<NursingLandingId, NursingJobsSnapshot>;
   for (const id of NURSING_LANDING_IDS) {
     out[id] = buildSnapshotForId(jobs, NURSING_MATCHERS[id], now);

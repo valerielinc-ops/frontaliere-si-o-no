@@ -13,6 +13,10 @@ import { resolveSearchConsoleCompatTarget } from '../build-plugins/searchConsole
 import { canonicalCompanyProfileSlug } from '../build-plugins/shared/companyProfileSlug.mjs';
 import { TITLE_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
 import { releaseJobsJson } from '../build-plugins/shared/loadJobsJson';
+import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import { setJobSitemapAllowlist } from '../build-plugins/shared/buildSignals';
+import { isListingInventoryJob, normalizeListingIdentity } from '../services/jobBoardInventory';
+import { BASE_URL } from '../build-plugins/constants';
 import { countStaticAdSlots, countVisibleHtmlChars } from '../scripts/adsense-prereview-thresholds.mjs';
 import {
   EMPLOYER_PROFILE_MID_AD_CONTROL_VARIANT,
@@ -39,12 +43,14 @@ let eocTreatmentHtml = '';
 
 function job(i: number) {
   return {
+    id: `acme-${i}`,
     slug: `sviluppatore-${i}-acme-corp-lugano`,
     company: 'Acme Corp',
     companyKey: 'acme',
+    sector: 'Informatica',
     title: `Sviluppatore ${i}`,
     description:
-      'Cerchiamo uno sviluppatore software con esperienza in TypeScript e React per unirsi al team di Lugano e lavorare su prodotti digitali per clienti internazionali.',
+      'Cerchiamo uno sviluppatore software con esperienza in TypeScript e React per unirsi al team di Lugano e lavorare su prodotti digitali per clienti internazionali. La persona collaborerà con colleghi di diverse competenze, analizzerà esigenze concrete, contribuirà alla qualità delle soluzioni e seguirà le attività dalla pianificazione alla consegna. L’annuncio descrive responsabilità, requisiti, sede e condizioni utili a valutare la candidatura.',
     location: 'Lugano',
     canton: 'TI',
     datePosted: '2026-07-10',
@@ -58,12 +64,25 @@ function job(i: number) {
   };
 }
 
+function listingDetailPath(locale: 'it' | 'en' | 'de' | 'fr', listing: {
+  slug: string;
+  canton?: string | null;
+  location?: unknown;
+}): string {
+  return buildCanonicalJobDetailPath(locale, {
+    canton: typeof listing.canton === 'string' ? listing.canton : undefined,
+    location: typeof listing.location === 'string' ? listing.location : undefined,
+  }, listing.slug);
+}
+
 function eocJob(i: number) {
   return {
     ...job(i),
+    id: `eoc-${i}`,
     slug: `infermiere-${i}-eoc-ente-ospedaliero-cantonale-lugano`,
     company: 'EOC – Ente Ospedaliero Cantonale',
     companyKey: 'eoc-ente-ospedaliero-cantonale',
+    sector: 'Sanità',
     title: `Infermiere EOC ${i}`,
   };
 }
@@ -71,9 +90,11 @@ function eocJob(i: number) {
 function smallCompanyJob(i: number) {
   return {
     ...job(i),
+    id: `small-${i}`,
     slug: `tecnico-${i}-small-co-lugano`,
     company: 'Small Co',
     companyKey: 'small-co',
+    sector: 'Altro',
     title: `Tecnico Small Co ${i}`,
   };
 }
@@ -81,9 +102,11 @@ function smallCompanyJob(i: number) {
 function minusioJob(i: number) {
   return {
     ...job(i),
+    id: `minusio-${i}`,
     slug: `concorso-pubblico-${i}-comune-di-minusio`,
     company: 'Comune di Minusio',
     companyKey: 'comune-di-minusio',
+    sector: 'Pubblico',
     location: 'Minusio',
     canton: 'TI',
     title: `Collaboratore comunale ${i}`,
@@ -93,9 +116,11 @@ function minusioJob(i: number) {
 function risingCompanyJob(i: number) {
   return {
     ...job(i),
+    id: `rising-${i}`,
     slug: `analista-${i}-rising-co-bellinzona`,
     company: 'Rising Co',
     companyKey: 'rising-co',
+    sector: 'Finanza',
     location: 'Bellinzona',
     canton: 'TI',
     title: `Analista Rising Co ${i}`,
@@ -105,12 +130,28 @@ function risingCompanyJob(i: number) {
 function freshBridgeJob(i: number) {
   return {
     ...job(i),
+    id: `fresh-bridge-${i}`,
     slug: `operatore-${i}-fresh-bridge-co-locarno`,
     company: 'Fresh Bridge Co',
     companyKey: 'fresh-bridge-co',
     location: 'Locarno',
     canton: 'TI',
     title: `Operatore Fresh Bridge ${i}`,
+  };
+}
+
+function englishOnlyJob(i: number) {
+  return {
+    ...job(i),
+    id: `english-only-${i}`,
+    slug: `role-${i}-english-only-co`,
+    company: 'English Only Co',
+    companyKey: 'english-only-co',
+    title: `English role ${i}`,
+    titleByLocale: { en: `English role ${i}` },
+    descriptionByLocale: { en: 'A detailed English description '.repeat(16).trim() },
+    needsRetranslation: true,
+    sourceLang: 'en',
   };
 }
 
@@ -132,14 +173,14 @@ beforeAll(async () => {
       profiles: [
         {
           slug: 'acme-corp',
-          name: 'Acme Corp',
-          companyKey: 'acme',
-          sector: 'Informatica',
-          activeJobs: 6,
-          cantons: [{ name: 'TI', count: 6 }],
-          cities: [{ name: 'Lugano', count: 6 }],
-          salaryMedianChf: 100000,
-          salarySamples: 6,
+          name: 'Stale Acme Snapshot',
+          companyKey: 'stale-acme-key',
+          sector: 'Sanità',
+          activeJobs: 99,
+          cantons: [{ name: 'ZH', count: 99 }],
+          cities: [{ name: 'Zürich', count: 99 }],
+          salaryMedianChf: 1,
+          salarySamples: 99,
           trend: { added: 4, removed: 1, net: 3, windowDays: 28 },
         },
         {
@@ -153,6 +194,18 @@ beforeAll(async () => {
           salaryMedianChf: 92000,
           salarySamples: 6,
           trend: { added: 3, removed: 1, net: 2, windowDays: 28 },
+        },
+        {
+          slug: 'english-only-co',
+          name: 'English Only Co',
+          companyKey: 'english-only-co',
+          sector: 'Informatica',
+          activeJobs: 3,
+          cantons: [{ name: 'TI', count: 3 }],
+          cities: [{ name: 'Lugano', count: 3 }],
+          salaryMedianChf: null,
+          salarySamples: 0,
+          trend: null,
         },
         {
           slug: 'small-co',
@@ -193,9 +246,75 @@ beforeAll(async () => {
       ...Array.from({ length: 3 }, (_, i) => minusioJob(i + 1)),
       ...Array.from({ length: 3 }, (_, i) => risingCompanyJob(i + 1)),
       ...Array.from({ length: 2 }, (_, i) => freshBridgeJob(i + 1)),
-      // Slugless job: must be skipped by BOTH the card renderer and the
-      // ItemList JSON-LD (no JobPosting pointing at the bare homepage).
+      ...Array.from({ length: 3 }, (_, i) => englishOnlyJob(i + 1)),
+      {
+        ...job(109),
+        id: 'multi-ti',
+        slug: 'expired-multi-ti-copy',
+        company: 'Multi Canton Co',
+        companyKey: 'multi-canton-co',
+        canton: 'ZH',
+        location: 'Zürich',
+        addressLocality: 'Zürich',
+        expiredAt: 'expired-by-archive',
+        salaryMin: 900000,
+        salaryMax: 990000,
+      },
+      {
+        ...job(109),
+        id: 'multi-ti',
+        slug: 'retired-multi-ti-copy',
+        company: 'Multi Canton Co',
+        companyKey: 'multi-canton-co',
+        canton: 'ZH',
+        location: 'Zürich',
+        addressLocality: 'Zürich',
+        url: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
+        sourceUrl: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
+      },
+      // Duplicate stable identity must contribute once even when its stale
+      // route field is missing.
       { ...job(7), slug: '' },
+      {
+        ...job(99),
+        expiredAt: '2026-12-18T00:00:00.000Z',
+        location: 'Zürich',
+        salaryMin: 900000,
+        salaryMax: 990000,
+      },
+      {
+        ...job(100),
+        id: 'retired-acme-row',
+        url: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
+        sourceUrl: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
+      },
+      { ...job(101), id: 'foreign-acme-row', location: 'London' },
+      { ...job(102), id: 'fixture-acme-row', companyKey: 'fixture-acme' },
+      ...[
+        { id: 'multi-ti', canton: 'TI', location: 'Lugano' },
+        { id: 'multi-zh', canton: 'ZH', location: 'Zürich' },
+        { id: 'multi-gr', canton: 'GR', location: 'Chur' },
+      ].map(({ id, canton, location }, index) => ({
+        ...job(110 + index),
+        id,
+        slug: `multi-${id}`,
+        company: 'Multi Canton Co',
+        companyKey: 'multi-canton-co',
+        canton,
+        location,
+        addressLocality: location,
+        title: `Multi Canton Role ${index + 1}`,
+      })),
+      {
+        ...job(110),
+        id: 'multi-ti',
+        slug: 'older-multi-ti-duplicate',
+        company: 'Multi Canton Co',
+        companyKey: 'multi-canton-co',
+        canton: 'TI',
+        location: 'Bellinzona',
+        addressLocality: 'Bellinzona',
+      },
     ]),
   );
 
@@ -231,6 +350,28 @@ function read(rel: string): string {
 }
 
 describe('employerProfilePagesPlugin', () => {
+  it('derives each locale profile entirely from postings admitted in that locale', () => {
+    const italian = read('aziende/english-only-co/index.html');
+    const english = read('en/aziende/english-only-co/index.html');
+
+    expect(italian).toContain('noindex,follow');
+    expect(italian).toContain('English Only Co ha attualmente 0 posizioni aperte');
+    expect(italian).not.toContain('English role 1');
+    const italianItemList = [...italian.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((script) => script['@type'] === 'ItemList');
+    expect(italianItemList).toBeUndefined();
+
+    expect(english).toContain('index, follow');
+    expect(english).toContain('3 open jobs');
+    expect(english).toContain('English role 1');
+    const englishItemList = [...english.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((script) => script['@type'] === 'ItemList');
+    expect(englishItemList.numberOfItems).toBe(3);
+    expect(englishItemList.itemListElement).toHaveLength(3);
+  });
+
   it('emits the above-floor profile page in all 4 locales', () => {
     for (const rel of [
       'aziende/acme-corp/index.html',
@@ -247,8 +388,20 @@ describe('employerProfilePagesPlugin', () => {
     expect(html).toContain('name=robots content="index, follow');
     expect(html).toContain('max-image-preview:large');
     expect(html).toContain('Offerte di lavoro Acme Corp');
-    expect(html).toContain('15'); // live active jobs, including the slugless fixture
-    expect(html).toContain("CHF 107"); // median of the fifteen reported range midpoints
+    expect(html).toContain('14'); // unique active details, excluding the stale duplicate
+    expect(html).toContain("CHF 107"); // median of the fourteen unique reported ranges
+  });
+
+  it('rebuilds every current profile fact from the filtered live group', () => {
+    const html = read('aziende/acme-corp/index.html');
+    expect(html).toContain('Acme Corp');
+    expect(html).toContain('Lugano');
+    expect(html).toContain('Informatica');
+    expect(html).toMatch(/data-company-key=["']?acme["']?/);
+    expect(html).not.toContain('Stale Acme Snapshot');
+    expect(html).not.toContain('stale-acme-key');
+    expect(html).not.toContain('Zürich');
+    expect(html).not.toContain('settore-sanita');
   });
 
   it('indexes a complete profile with exactly three live offers', () => {
@@ -260,10 +413,10 @@ describe('employerProfilePagesPlugin', () => {
 
   it('front-loads live openings and locations in every localized SERP description', () => {
     for (const [rel, expected] of [
-      ['aziende/acme-corp/index.html', 'Acme Corp: 15 offerte di lavoro aperte. Sedi: Lugano.'],
-      ['en/aziende/acme-corp/index.html', 'Acme Corp: 15 open jobs. Locations: Lugano.'],
-      ['de/aziende/acme-corp/index.html', 'Acme Corp: 15 offene Stellen. Standorte: Lugano.'],
-      ['fr/aziende/acme-corp/index.html', 'Acme Corp : 15 offres d’emploi. Sites : Lugano.'],
+      ['aziende/acme-corp/index.html', 'Acme Corp: 14 offerte di lavoro aperte. Sedi: Lugano.'],
+      ['en/aziende/acme-corp/index.html', 'Acme Corp: 14 open jobs. Locations: Lugano.'],
+      ['de/aziende/acme-corp/index.html', 'Acme Corp: 14 offene Stellen. Standorte: Lugano.'],
+      ['fr/aziende/acme-corp/index.html', 'Acme Corp : 14 offres d’emploi. Sites : Lugano.'],
     ] as const) {
       // buildSeoPageHtml finishes with minifyHtml, which removes quotes from
       // HTML5-safe single-token attributes such as name=description. Keep the
@@ -328,6 +481,8 @@ describe('employerProfilePagesPlugin', () => {
     const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? '';
     expect(main).toMatch(/<img[^>]*alt=["']Logo Acme Corp["'][^>]*width=["']?80/);
     expect(main.match(/\bjc-logoimg\b/g) ?? []).toHaveLength(14);
+    expect(main).not.toContain('Sviluppatore 99');
+    expect(main).not.toContain('Zürich');
   });
 
   it('has a renderable logo source for every committed employer profile', () => {
@@ -426,7 +581,9 @@ describe('employerProfilePagesPlugin', () => {
   it('keeps the repeated profile payload bounded while exposing the live total', () => {
     const source = fs.readFileSync(path.resolve(__dirname, '../build-plugins/employerProfilePagesPlugin.ts'), 'utf8');
     expect(source).toContain('const MAX_JOBS_LISTED = JOBLIST_AD_EVERY_N * JOBLIST_AD_MAX_PER_LIST + 1;');
-    expect(source).toContain('const listed = filterJobsToActiveDetails(group, jobSitemapAllowlist).slice(0, MAX_JOBS_LISTED);');
+    expect(source).toContain('selectProfileLocaleInventory(group, locale),\n            locale,\n            jobSitemapAllowlist,');
+    expect(source).toContain('const listed = localeGroup.slice(0, MAX_JOBS_LISTED);');
+    expect(source).toContain('const liveActive = localeGroup.length;');
     expect(source).toContain('${esc(JOBS_HEADING[locale](name, profile.activeJobs))}');
   });
 
@@ -504,6 +661,8 @@ describe('employerProfilePagesPlugin', () => {
       .map((m) => JSON.parse(m[1]));
     const itemList = scripts.find((s) => s['@type'] === 'ItemList');
     expect(itemList.itemListElement.length).toBeGreaterThan(0);
+    expect(itemList.numberOfItems).toBe(14);
+    expect(itemList.itemListElement).toHaveLength(14);
     const posting = itemList.itemListElement[0].item;
     expect(posting['@type']).toBe('WebPage');
     expect(posting.name).toBeTruthy();
@@ -515,6 +674,21 @@ describe('employerProfilePagesPlugin', () => {
     expect(urls).not.toContain('https://frontaliereticino.ch/');
     const positions = itemList.itemListElement.map((el: { position: number }) => el.position);
     expect(positions).toEqual(Array.from({ length: positions.length }, (_, i) => i + 1));
+  });
+
+  it('uses the all-canton union of unique postings for the profile and ItemList', () => {
+    const html = read('aziende/multi-canton-co/index.html');
+    expect(html).toContain('Offerte di lavoro Multi Canton Co');
+    expect(html).toContain('3 posizioni aperte');
+    expect(html).toContain('Lugano');
+    expect(html).toContain('Zürich');
+    expect(html).toContain('Chur');
+    expect(html).not.toContain('Bellinzona'); // duplicate stable id is counted once
+    const itemList = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((script) => script['@type'] === 'ItemList');
+    expect(itemList.numberOfItems).toBe(3);
+    expect(itemList.itemListElement).toHaveLength(3);
   });
 
   // CompanyAlert (#5012 phase 2). The issue names this surface FIRST — "ogni
@@ -679,5 +853,133 @@ describe('employerProfilePagesPlugin', () => {
     // in a vitest worker is dominated by the test runner itself and would be a
     // flaky proxy for a property the cache can state exactly.
     expect(releaseJobsJson(root)).toBe(false);
+  });
+
+  it('applies a known active-detail allowlist before all profile aggregates', async () => {
+    const jobs = JSON.parse(fs.readFileSync(path.join(root, 'data', 'jobs.json'), 'utf-8')) as Array<Record<string, unknown>>;
+    expect(jobs.some((candidate) => candidate.id === 'acme-14')).toBe(true);
+    const allowlist = new Set<string>();
+    for (const rawJob of jobs) {
+      if (rawJob.id === 'acme-14' || !isListingInventoryJob(rawJob)) continue;
+      const normalized = normalizeListingIdentity(rawJob);
+      for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+        allowlist.add(`${BASE_URL}${listingDetailPath(locale, normalized)}`);
+      }
+    }
+
+    setJobSitemapAllowlist(allowlist);
+    try {
+      const plugin = employerProfilePagesPlugin(root) as unknown as { closeBundle: () => Promise<void> };
+      await plugin.closeBundle();
+      const html = read('aziende/acme-corp/index.html');
+      expect(html).toContain('13 offerte di lavoro aperte');
+      expect(html).not.toContain('Sviluppatore 14');
+      expect(html).not.toContain('Zürich');
+      expect(html).toContain('CHF 107');
+      const description = html.match(/<meta name=description content="([^"]*)">/)?.[1] ?? '';
+      expect(description).toContain('13 offerte di lavoro aperte');
+      const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? '';
+      expect(main).not.toContain('Sviluppatore 14');
+      const itemList = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]))
+        .find((script) => script['@type'] === 'ItemList');
+      expect(itemList.numberOfItems).toBe(13);
+      expect(itemList.itemListElement).toHaveLength(13);
+    } finally {
+      setJobSitemapAllowlist(null);
+    }
+  });
+
+  it('keeps an English profile aligned when the active-detail allowlist has English routes only', async () => {
+    const jobs = JSON.parse(fs.readFileSync(path.join(root, 'data', 'jobs.json'), 'utf-8')) as Array<Record<string, unknown>>;
+    const englishOnlyRows = jobs
+      .filter(isListingInventoryJob)
+      .filter((candidate) => String(candidate.id ?? '').startsWith('english-only-'));
+    expect(englishOnlyRows).toHaveLength(3);
+    const allowlist = new Set(englishOnlyRows.map((rawJob) => {
+      const normalized = normalizeListingIdentity(rawJob);
+      return `${BASE_URL}${listingDetailPath('en', normalized)}`;
+    }));
+
+    setJobSitemapAllowlist(allowlist);
+    try {
+      const plugin = employerProfilePagesPlugin(root) as unknown as { closeBundle: () => Promise<void> };
+      await plugin.closeBundle();
+
+      const english = read('en/aziende/english-only-co/index.html');
+      expect(english).toContain('3 open jobs');
+      expect(english).toContain('English role 1');
+      const englishItemList = [...english.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]))
+        .find((script) => script['@type'] === 'ItemList');
+      expect(englishItemList.numberOfItems).toBe(3);
+      expect(englishItemList.itemListElement).toHaveLength(3);
+
+      // The post-consumer gets the same locale-specific URL population. It
+      // must retain the cards/ItemList whose locale is admitted even though
+      // the other three locale routes are absent from this allowlist.
+      const filtered = filterEmployerProfileJobLinks(english, allowlist);
+      expect((filtered.match(/<article\b[^>]*\bjc-card\b/g) ?? []).length).toBe(3);
+      const filteredItemList = [...filtered.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]))
+        .find((script) => script['@type'] === 'ItemList');
+      expect(filteredItemList.numberOfItems).toBe(3);
+      expect(filteredItemList.itemListElement).toHaveLength(3);
+
+      const italian = read('aziende/english-only-co/index.html');
+      expect(italian).toContain('English Only Co ha attualmente 0 posizioni aperte');
+      expect(italian).not.toContain('English role 1');
+    } finally {
+      setJobSitemapAllowlist(null);
+    }
+  });
+
+  it('retains profile facts and cards in locales unaffected by a localized route collision', async () => {
+    const jobs = JSON.parse(fs.readFileSync(path.join(root, 'data', 'jobs.json'), 'utf-8')) as Array<Record<string, unknown>>;
+    const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
+    const ownerJobs = Array.from({ length: 3 }, (_, index) => ({
+      ...job(201 + index),
+      id: `locale-profile-owner-${index + 1}`,
+      slug: `locale-profile-route-${index + 1}`,
+      company: 'Locale Profile Co',
+      companyKey: 'locale-profile-co',
+      title: `Locale owner role ${index + 1}`,
+      titleByLocale: { en: `Locale owner role ${index + 1}` },
+      datePosted: daysAgo(12 + index),
+    }));
+    const englishRouteRival = {
+      ...job(204),
+      id: 'locale-profile-en-route-rival',
+      slug: 'locale-profile-rival-route',
+      slugByLocale: { en: 'locale-profile-route-1' },
+      company: 'Locale Route Rival Co',
+      companyKey: 'locale-route-rival-co',
+      title: 'Locale route rival role',
+      titleByLocale: { en: 'Locale route rival role' },
+      datePosted: daysAgo(1),
+    };
+    fs.writeFileSync(path.join(root, 'data', 'jobs.json'), JSON.stringify([...jobs, ...ownerJobs, englishRouteRival]));
+    setJobSitemapAllowlist(null);
+
+    const plugin = employerProfilePagesPlugin(root) as unknown as { closeBundle: () => Promise<void> };
+    await plugin.closeBundle();
+
+    const italian = read('aziende/locale-profile-co/index.html');
+    const english = read('en/aziende/locale-profile-co/index.html');
+    expect(italian).toContain('3 offerte di lavoro aperte');
+    expect(italian).toContain('Locale owner role 1');
+    expect(english).toContain('2 open jobs');
+    expect(english).not.toContain('Locale owner role 1');
+    expect((italian.match(/<article\b[^>]*\bjc-card\b/g) ?? []).length).toBe(3);
+    expect((english.match(/<article\b[^>]*\bjc-card\b/g) ?? []).length).toBe(2);
+
+    const readItemListCount = (html: string): number => {
+      const itemList = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]))
+        .find((script) => script['@type'] === 'ItemList');
+      return Number(itemList?.numberOfItems ?? 0);
+    };
+    expect(readItemListCount(italian)).toBe(3);
+    expect(readItemListCount(english)).toBe(2);
   });
 });

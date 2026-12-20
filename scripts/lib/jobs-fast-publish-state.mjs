@@ -136,6 +136,15 @@ async function bootstrapCutoff(db, now, bootstrapDays, write) {
 /**
  * Compare current active jobs with a Firestore manifest and queue changed IDs.
  * Dry-run mode reads the same durable snapshot but makes no writes.
+ *
+ * @param {Array<Record<string, unknown>>} jobs
+ * @param {{
+ *   write?: boolean,
+ *   bootstrapDays?: number,
+ *   now?: number,
+ *   db?: import('firebase-admin/firestore').Firestore,
+ *   pathsForJob?: (job: Record<string, unknown>) => string[],
+ * }} [options]
  */
 export async function discoverFastPublishJobs(
   jobs,
@@ -158,8 +167,9 @@ export async function discoverFastPublishJobs(
       "[jobs-fast-state] bootstrapDays must be an integer from 1 to 30",
     );
   }
-  const firestore = db || (await getFirestoreDb());
-  const cutoff = await bootstrapCutoff(firestore, now, bootstrapDays, write);
+  // Validate and index the complete active corpus before touching Firestore.
+  // Duplicate IDs and malformed route ownership are input-contract failures;
+  // their diagnosis must not depend on credentials or database availability.
   const activeByBucket = Array.from({ length: BUCKET_COUNT }, () => new Map());
   const currentById = new Map();
   const canonicalPathsById = new Map();
@@ -198,6 +208,8 @@ export async function discoverFastPublishJobs(
     activeByBucket[bucketIndex(id)].set(stateKey(id), row);
   }
 
+  const firestore = db || (await getFirestoreDb());
+  const cutoff = await bootstrapCutoff(firestore, now, bootstrapDays, write);
   const pending = [];
   for (let index = 0; index < BUCKET_COUNT; index++) {
     const ref = bucketDoc(firestore, index);

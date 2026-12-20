@@ -173,6 +173,16 @@ describe('hreflang helper — HTML rendering', () => {
     }
   });
 
+  it('limits alternatives to eligible full-page locales and omits x-default without IT', () => {
+    const itAndEn = renderHreflangTags(FIXTURES.comparator, { eligibleLocales: ['it', 'en'] });
+    expect([...itAndEn.matchAll(/hreflang="([^"]+)"/g)].map((match) => match[1]))
+      .toEqual(['it', 'en', 'x-default']);
+
+    const deAndFr = renderHreflangTags(FIXTURES.comparator, { eligibleLocales: ['de', 'fr'] });
+    expect([...deAndFr.matchAll(/hreflang="([^"]+)"/g)].map((match) => match[1]))
+      .toEqual(['de', 'fr']);
+  });
+
   it('renders the sitemap XML variant with <xhtml:link> self-closing tags', () => {
     const xml = renderSitemapHreflangTags(FIXTURES.comparator);
     const lines = xml.split('\n');

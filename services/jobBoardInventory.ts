@@ -1,13 +1,18 @@
 /** Identity and scope of the listing inventory, shared by SEO and the SPA. */
-import { sha256 } from '@noble/hashes/sha2.js';
-import { bytesToHex } from '@noble/hashes/utils.js';
 import { expandCantonGroup } from './cantonList';
-import { DEFAULT_CANTON_DISPLAY, slugifyJobPart } from './relatedSearchClusters';
 import { isForeignLocation, isListingInventoryRecord } from '../build-plugins/shared/listingInventoryRules.mjs';
+import {
+  copyListingIdentityProof,
+  DEFAULT_LISTING_LOCATION,
+  hasReliableListingIdentity,
+  listingInventoryId,
+  normalizeListingIdentityRecord,
+} from '../scripts/lib/listing-inventory-identity.mjs';
 
 export interface ListingInventoryJob {
   id?: unknown;
   slug?: unknown;
+  listingIdentityReliable?: boolean;
   title?: unknown;
   company?: unknown;
   canton?: string | null;
@@ -25,29 +30,13 @@ export function isListingInventoryJob(value: unknown): value is ListingInventory
   return isListingInventoryRecord(value);
 }
 
-export function listingInventoryId(job: ListingInventoryJob): string {
-  const company = String(job.company || '').trim() || 'Azienda';
-  const title = String(job.title || '').trim();
-  if (job.id || job.slug) return String(job.id || job.slug);
-  // This ID also names a JSON asset: source text may contain slashes, query
-  // delimiters or exceed the filesystem's segment limit. Hash only the legacy
-  // fallback identity so explicit IDs/slugs and dedup equivalence are retained.
-  return `listing-${bytesToHex(sha256(new TextEncoder().encode(`${company}-${title}`)))}`;
-}
+export { listingInventoryId };
+export { copyListingIdentityProof };
+export { hasReliableListingIdentity };
 
 /** Persist the same route fallback before locale flattening or SPA defaults. */
 export function normalizeListingIdentity<T extends ListingInventoryJob>(job: T): T & { id: string; slug: string } {
-  const title = String(job.title || '').trim();
-  const company = String(job.company || '').trim();
-  const location = String(job.location || '').trim() || DEFAULT_CANTON_DISPLAY;
-  return {
-    ...job,
-    // Compute identity before adding a derived slug, preserving dedup semantics.
-    id: listingInventoryId(job),
-    slug: String(job.slug || '').trim()
-      || slugifyJobPart(`${title}-${company}-${location}`)
-      || slugifyJobPart(title),
-  };
+  return normalizeListingIdentityRecord(job, DEFAULT_LISTING_LOCATION);
 }
 
 export function selectJobBoardInventory<T extends ListingInventoryJob>(jobs: readonly T[], canton: string): T[] {
@@ -56,6 +45,7 @@ export function selectJobBoardInventory<T extends ListingInventoryJob>(jobs: rea
   return jobs.filter((job) => {
     if (!isListingInventoryJob(job)) return false;
     if (canton !== '_AGGREGATE_' && !members.has(String(job.canton || ''))) return false;
+    if (!hasReliableListingIdentity(job)) return true;
     const id = listingInventoryId(job);
     if (seen.has(id)) return false;
     seen.add(id);

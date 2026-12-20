@@ -15,16 +15,45 @@ import {
 import { buildAutoSectorHubPath } from './autoSectorHubPaths';
 import {
   isListingInventoryJob,
-  normalizeListingIdentity,
   type ListingInventoryJob,
 } from '../../services/jobBoardInventory';
-import { isFixtureJob } from '../../scripts/lib/fixture-data-filter.mjs';
+import {
+  isActiveJobDetailLocaleRouteOwner,
+  selectActiveJobDetailInventoryWithRouteOwners,
+} from './activeJobDetailInventory.mjs';
 import { resolveJobCanton } from './cantonSection';
 
-export type AutoSectorJob = SectorHubJobLike & Record<string, unknown>;
+const AUTO_SECTOR_HUB_LOCALES: readonly SectorPublicationLocale[] = ['it', 'en', 'de', 'fr'];
 
-function isPublishableListingJob(job: AutoSectorJob): job is AutoSectorJob & ListingInventoryJob {
-  return !isFixtureJob(job) && isListingInventoryJob(job);
+export type AutoSectorJob = SectorHubJobLike & ListingInventoryJob & {
+  needsRetranslation?: boolean | Partial<Record<SectorPublicationLocale, boolean>>;
+};
+
+function isLocaleRecord(value: unknown, isValidEntry: (entry: unknown) => boolean): boolean {
+  if (value === undefined) return true;
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  return Object.entries(value).every(([locale, entry]) => (
+    AUTO_SECTOR_HUB_LOCALES.some((supported) => supported === locale) && isValidEntry(entry)
+  ));
+}
+
+function isAutoSectorJob(value: unknown): value is AutoSectorJob & ListingInventoryJob {
+  if (!isListingInventoryJob(value) || !value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const sourceLang = Reflect.get(value, 'sourceLang');
+  const needsRetranslation = Reflect.get(value, 'needsRetranslation');
+  return (sourceLang === undefined
+      || (typeof sourceLang === 'string'
+        && AUTO_SECTOR_HUB_LOCALES.some((locale) => locale === sourceLang)))
+    && (needsRetranslation === undefined || typeof needsRetranslation === 'boolean'
+      || isLocaleRecord(needsRetranslation, (entry) => typeof entry === 'boolean'))
+    && isLocaleRecord(Reflect.get(value, 'descriptionByLocale'), (entry) => typeof entry === 'string');
+}
+
+function resolveAutoSectorJobCanton(job: AutoSectorJob): string {
+  return resolveJobCanton({
+    canton: typeof job.canton === 'string' ? job.canton : undefined,
+    location: typeof job.location === 'string' ? job.location : undefined,
+  });
 }
 
 const EMPTY_REGISTRY: SectorHubPublicationRegistry = {
@@ -67,29 +96,22 @@ export function readSectorHubPublicationRegistry(rootDir: string): SectorHubPubl
   return registry as SectorHubPublicationRegistry;
 }
 
-function isActiveTicinoJob(job: AutoSectorJob): boolean {
-  if (job.expired || resolveJobCanton({
-    canton: typeof job.canton === 'string' ? job.canton : undefined,
-    location: typeof job.location === 'string' ? job.location : undefined,
-  }) !== 'TI') return false;
-  const locale = 'it';
+function isActiveTicinoJob(job: AutoSectorJob, locale: SectorPublicationLocale): boolean {
+  if (resolveAutoSectorJobCanton(job) !== 'TI') return false;
   const needsRetranslation = job.needsRetranslation;
   if (needsRetranslation === true && locale !== (job.sourceLang || 'it')) return false;
-  if (needsRetranslation && typeof needsRetranslation === 'object' && needsRetranslation[locale]) return false;
+  if (needsRetranslation && typeof needsRetranslation === 'object' && !Array.isArray(needsRetranslation)
+    && needsRetranslation[locale] === true) return false;
   const localizedDescription = job.descriptionByLocale?.[locale];
-  const description = localizedDescription && localizedDescription.trim().length > 0
+  const description = typeof localizedDescription === 'string' && localizedDescription.trim().length > 0
     ? localizedDescription
     : (typeof job.description === 'string' ? job.description : '');
   return description.trim().split(/\s+/).filter(Boolean).length >= 50;
 }
 
-function jobIdentity(job: AutoSectorJob, index: number): string {
-  return String(job.id || job.slug || `${job.companyKey || job.company || ''}:${job.title || ''}:${index}`);
-}
-
 export interface AutoSectorHubInventory {
   registry: SectorHubPublicationRegistry;
-  jobsBySlug: Map<string, AutoSectorJob[]>;
+  jobsBySlug: Map<string, Map<SectorPublicationLocale, AutoSectorJob[]>>;
 }
 
 export interface AutoSectorHubIndexLink {
@@ -105,7 +127,7 @@ export function listIndexableAutoSectorHubLinks(
 ): AutoSectorHubIndexLink[] {
   const links: AutoSectorHubIndexLink[] = [];
   for (const publication of inventory.registry.hubs) {
-    const jobs = inventory.jobsBySlug.get(publication.slug) || [];
+    const jobs = inventory.jobsBySlug.get(publication.slug)?.get(locale) || [];
     const label = publication.labelByLocale[locale]?.trim();
     if (!label || !isIndexableSectorHubPublication(
       publication,
@@ -126,33 +148,41 @@ export function listIndexableAutoSectorHubLinks(
 export function readAutoSectorHubInventory(rootDir: string): AutoSectorHubInventory {
   const registry = readSectorHubPublicationRegistry(rootDir);
   const jobsFile = np.join(rootDir, 'data', 'jobs.json');
-  const jobsBySlug = new Map<string, AutoSectorJob[]>();
-  const seenBySlug = new Map<string, Set<string>>();
+  const jobsBySlug = new Map<string, Map<SectorPublicationLocale, AutoSectorJob[]>>();
   for (const publication of registry.hubs) {
-    jobsBySlug.set(publication.slug, []);
-    seenBySlug.set(publication.slug, new Set<string>());
+    jobsBySlug.set(publication.slug, new Map(
+      AUTO_SECTOR_HUB_LOCALES.map((locale) => [locale, []]),
+    ));
   }
 
   if (fs.existsSync(jobsFile)) {
-    let jobIndex = 0;
+    const publishableJobs: Array<AutoSectorJob & ListingInventoryJob> = [];
     for (const value of iterateJsonArrayFile(jobsFile)) {
-      if (!value || typeof value !== 'object') continue;
-      const rawJob = value as AutoSectorJob;
-      if (!isPublishableListingJob(rawJob)) continue;
-      const job = normalizeListingIdentity(rawJob);
-      const sourceIndex = jobIndex;
-      jobIndex += 1;
-      if (!isActiveTicinoJob(job)) continue;
+      if (!isAutoSectorJob(value)) continue;
+      publishableJobs.push(value);
+    }
 
-      for (const publication of registry.hubs) {
-        if (!sectorHubMatchesJob(publication, job)) continue;
-        const seen = seenBySlug.get(publication.slug);
-        const matching = jobsBySlug.get(publication.slug);
-        if (!seen || !matching) continue;
-        const id = jobIdentity(job, sourceIndex);
-        if (seen.has(id)) continue;
-        seen.add(id);
-        matching.push(job);
+    // The detail renderer picks one stable-ID winner, then one owner per
+    // (canton, locale, slug). Apply both decisions before sector matching so a
+    // localized route collision cannot inflate cards, counts, ItemList or the
+    // sitemap for the losing locale row.
+    const activeInventory = selectActiveJobDetailInventoryWithRouteOwners(
+      publishableJobs,
+      resolveAutoSectorJobCanton,
+    );
+    for (const locale of AUTO_SECTOR_HUB_LOCALES) {
+      for (const job of activeInventory.jobs) {
+        if (!isActiveJobDetailLocaleRouteOwner(
+          job,
+          locale,
+          resolveAutoSectorJobCanton,
+          activeInventory.routeOwners,
+        ) || !isActiveTicinoJob(job, locale)) continue;
+
+        for (const publication of registry.hubs) {
+          if (!sectorHubMatchesJob(publication, job)) continue;
+          jobsBySlug.get(publication.slug)?.get(locale)?.push(job);
+        }
       }
     }
   }

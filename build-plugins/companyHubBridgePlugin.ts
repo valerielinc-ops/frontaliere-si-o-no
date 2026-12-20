@@ -40,6 +40,10 @@ import { buildBridgeBreadcrumbLd, JOBS_SECTION_LABEL } from './shared/bridgeBrea
 import { renderCantonSeoProse, buildCantonSeoProseFaqItems, type CantonSeoLocale } from './shared/cantonSeoProse';
 import { isSliceFile } from '../scripts/lib/crawler-slice-files.mjs';
 import { isHeldFromPublication } from '../scripts/lib/translation-publication-hold.mjs';
+import {
+  activeJobLivenessExclusionReason,
+  selectLiveListingInventory,
+} from '../scripts/lib/active-job-liveness.mjs';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import type { Locale } from '../services/i18n';
 import { inlineScriptJson } from './shared/inlineJsonScript';
@@ -223,7 +227,7 @@ function loadCompanyCantonAvailability(rootDir: string): CompanyCantonAvailabili
     if (fs.existsSync(assembledPath)) sources.push(assembledPath);
   }
 
-  const seenJobs = new Set<string>();
+  const liveCandidates: Array<Record<string, unknown>> = [];
   for (const source of sources) {
     try {
       const parsed = readJsonFile(source) as unknown;
@@ -233,33 +237,39 @@ function loadCompanyCantonAvailability(rootDir: string): CompanyCantonAvailabili
           ? (parsed as { jobs: Array<Record<string, unknown>> }).jobs
           : [];
       for (const job of jobs) {
-        const company = String(job.company || '').trim();
-        if (!company) continue;
-        // A job held out of publication for translation (agency admission
-        // threshold) is not on the site: suggesting its canton would link to
-        // an empty section.
-        if (isHeldFromPublication(job)) continue;
-        const canton = resolveJobCanton({
-          canton: typeof job.canton === 'string' ? job.canton : undefined,
-          location: typeof job.location === 'string' ? job.location : undefined,
-        });
-        const identity = activeJobIdentity(job, company, canton);
-        const companySlugs = new Set([
-          slugifyCompanyName(company),
-          slugifyCompanyName(String(job.companyKey || '')),
-        ].filter(Boolean));
-        for (const companySlug of companySlugs) {
-          const seenKey = `${companySlug}::${identity}`;
-          if (seenJobs.has(seenKey)) continue;
-          seenJobs.add(seenKey);
-          const byCanton = availability.get(companySlug) ?? new Map<string, number>();
-          byCanton.set(canton, (byCanton.get(canton) ?? 0) + 1);
-          availability.set(companySlug, byCanton);
-        }
+        if (!job || typeof job !== 'object' || Array.isArray(job)) continue;
+        liveCandidates.push(job);
       }
     } catch {
       // A malformed optional slice must not prevent the other bridges from
       // being emitted; autoDiscoverCompanyHubs follows the same policy.
+    }
+  }
+
+  const seenJobs = new Set<string>();
+  for (const job of selectLiveListingInventory(liveCandidates)) {
+    const company = String(job.company || '').trim();
+    if (!company) continue;
+    // A job held out of publication for translation (agency admission
+    // threshold) is not on the site: suggesting its canton would link to
+    // an empty section.
+    if (isHeldFromPublication(job)) continue;
+    const canton = resolveJobCanton({
+      canton: typeof job.canton === 'string' ? job.canton : undefined,
+      location: typeof job.location === 'string' ? job.location : undefined,
+    });
+    const identity = activeJobIdentity(job, company, canton);
+    const companySlugs = new Set([
+      slugifyCompanyName(company),
+      slugifyCompanyName(String(job.companyKey || '')),
+    ].filter(Boolean));
+    for (const companySlug of companySlugs) {
+      const seenKey = `${companySlug}::${identity}`;
+      if (seenJobs.has(seenKey)) continue;
+      seenJobs.add(seenKey);
+      const byCanton = availability.get(companySlug) ?? new Map<string, number>();
+      byCanton.set(canton, (byCanton.get(canton) ?? 0) + 1);
+      availability.set(companySlug, byCanton);
     }
   }
 

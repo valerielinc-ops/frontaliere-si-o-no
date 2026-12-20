@@ -307,6 +307,10 @@ export const SECTOR_HUB_FIRE_THRESHOLD = 30;
 // ── Filter logic ─────────────────────────────────────────────────────
 
 export interface SectorCountableJob {
+  id?: unknown;
+  slug?: unknown;
+  listingIdentityReliable?: boolean;
+  canton?: string | null;
   title?: string;
   description?: string;
   category?: string;
@@ -323,7 +327,6 @@ export interface SectorCountableJob {
   postingDateSource?: string;
   datePosted?: string;
   postedDate?: string;
-  slug?: string;
   slugByLocale?: Partial<Record<JobBoardLocale, string>>;
 }
 
@@ -884,6 +887,7 @@ export function createJobSectorMatchMemo(): (
 /** Count active jobs by (locale, sector). Returns a 4 × {SECTOR_HUB_KEYS.length} matrix. */
 export function countSectorJobsByLocale(
   jobs: readonly SectorCountableJob[],
+  isLocaleRouteOwner?: (job: SectorCountableJob, locale: JobBoardLocale) => boolean,
 ): Record<JobBoardLocale, Record<SectorHubKey, number>> {
   const empty = (): Record<SectorHubKey, number> => ({
     infermieri: 0,
@@ -957,6 +961,7 @@ export function countSectorJobsByLocale(
         // the per-locale scoping fix (#4715) doesn't turn into an O(jobs × sectors
         // × locales) wordCount() sweep on the full CH dataset.
         if (!canonicalMatch && !jobMatchesSector(job, sector, locale)) continue;
+        if (isLocaleRouteOwner && !isLocaleRouteOwner(job, locale)) continue;
         if (isSectorHubJobActive(job, locale)) counts[locale][sector]++;
       }
     }
@@ -970,10 +975,12 @@ export function filterSectorJobs(
   sector: SectorHubKey,
   locale: JobBoardLocale,
   maxJobs = 50,
+  isLocaleRouteOwner?: (job: SectorCountableJob, locale: JobBoardLocale) => boolean,
 ): SectorCountableJob[] {
   if (!Array.isArray(jobs)) return [];
   const matches: SectorCountableJob[] = [];
   for (const job of jobs) {
+    if (isLocaleRouteOwner && !isLocaleRouteOwner(job, locale)) continue;
     if (!isSectorHubJobActive(job, locale)) continue;
     if (jobMatchesSector(job, sector, locale)) matches.push(job);
   }

@@ -118,6 +118,8 @@ import { createSenderMetrics, emitSenderMetrics } from './lib/sender-metrics.mjs
 import { installFirestoreOpCounterOnAdminSdk } from './lib/firestore-op-counter.mjs';
 import { bulkCascadeOptions } from './lib/bulk-send-throttle.mjs';
 import { createSavedJobsDigestClaimer } from './lib/saved-jobs-digest-claim.mjs';
+import { isOpenJobAlertJob } from './lib/job-alert-newness.mjs';
+import { selectLiveListingInventoryInSourceOrder } from './lib/active-job-liveness.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -242,10 +244,13 @@ export function __setJobsForTest(jobs) {
   _jobsForTest = jobs;
 }
 
-function loadJobsById() {
+function loadJobsById(nowMs = Date.now()) {
   const jobs = _jobsForTest || readJsonFile(JOBS_PATH);
   const byId = new Map();
-  for (const job of jobs) byId.set(job.id, job);
+  const liveJobs = selectLiveListingInventoryInSourceOrder(
+    (Array.isArray(jobs) ? jobs : []).filter((job) => isOpenJobAlertJob(job, nowMs)),
+  );
+  for (const job of liveJobs) byId.set(job.id, job);
   return byId;
 }
 

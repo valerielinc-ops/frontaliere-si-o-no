@@ -75,6 +75,38 @@ describe('health-facility visible inventory', () => {
     expect(new Set(snapshot?.jobs.map((job) => job.id)).size).toBe(8);
   });
 
+  it('excludes expired and retired facility inventory before counting, while retaining an eligible same-id survivor', () => {
+    const root = fixtureRoot(0);
+    const live = {
+      id: 'usz-survivor',
+      slug: 'usz-survivor',
+      title: 'Pflegefachperson USZ',
+      company: 'Universitätsspital Zürich (USZ)',
+      companyKey: 'usz',
+      canton: 'ZH',
+      addressLocality: 'Zürich',
+      contract: 'full-time',
+      postedDate: '2026-09-01T00:00:00.000Z',
+      firstSeenAt: '2026-09-01T00:00:00.000Z',
+      url: 'https://example.test/usz-survivor',
+    };
+    fs.writeFileSync(path.join(root, 'data', 'jobs.json'), JSON.stringify([
+      { ...live, expiredAt: 'archived' },
+      {
+        ...live,
+        id: 'usz-retired',
+        sourceIdentity: 'url:https://www.air-zermatt.ch/en/service/vacancies/paramedic-with-some-airport-duty-100-571',
+      },
+      live,
+      { ...live, title: 'Duplicate live record' },
+    ]));
+
+    const snapshot = aggregateHealthFacilityJobs(root, Date.parse('2026-09-14T00:00:00.000Z')).get('usz');
+    expect(snapshot?.liveCount).toBe(1);
+    expect(snapshot?.jobs).toHaveLength(1);
+    expect(snapshot?.jobs[0].title).toBe('Pflegefachperson USZ');
+  });
+
   it('renders the complete list and keeps in-feed ads on the shared cadence', () => {
     const root = fixtureRoot(8);
     const facility = getHealthFacility('usz');

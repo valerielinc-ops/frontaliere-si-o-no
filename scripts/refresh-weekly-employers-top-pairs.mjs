@@ -49,11 +49,15 @@ import { readJsonFile } from './lib/read-large-json.mjs';
 import { jobsArrayFromParsed } from './lib/read-large-json.mjs';
 import { baseCompanySlug } from '../build-plugins/shared/companyProfileSlug.mjs';
 import {
+  activeJobLivenessExclusionReason,
+  selectLiveListingInventory,
+} from './lib/active-job-liveness.mjs';
+import {
   companyLogoKeyForJob,
   EMPLOYER_SCOPED_LOGO_SOURCE_KEYS,
 } from './lib/company-logo-key.mjs';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -99,6 +103,7 @@ function wordCount(s) {
 function jobIsActive(job, locale) {
   if (!job || typeof job !== 'object') return false;
   if (job.expired) return false;
+  if (activeJobLivenessExclusionReason(job) !== null) return false;
   const nr = job.needsRetranslation;
   // needsRetranslation=true only means translations FROM the source locale
   // are stale — never that the source locale's own content is bad (#4715).
@@ -108,6 +113,11 @@ function jobIsActive(job, locale) {
   const fallback = locale === 'it' ? job.description : undefined;
   const desc = localeDesc && localeDesc.trim().length > 0 ? localeDesc : fallback;
   return wordCount(desc) >= 50;
+}
+
+export function uniqueActiveJobs(jobs, locale) {
+  const liveWinners = selectLiveListingInventory(jobs.filter((job) => !job?.expired));
+  return liveWinners.filter((job) => jobIsActive(job, locale));
 }
 
 /** Mirror of `jobMatchesCity` in weeklyEmployersPlugin.ts:227. */
@@ -146,10 +156,10 @@ const canonicalCompanySlug = baseCompanySlug;
  */
 function enumerateQualifyingPairs(jobs) {
   const pairs = [];
+  const activeJobs = uniqueActiveJobs(jobs, 'it');
   for (const city of COMPANY_CITY_LIST) {
     const counts = new Map();
-    for (const job of jobs) {
-      if (!jobIsActive(job, 'it')) continue;
+    for (const job of activeJobs) {
       if (!jobMatchesCity(job, city)) continue;
       const company = String(job.company || '').trim();
       if (!company) continue;
@@ -241,4 +251,6 @@ function main() {
   }
 }
 
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main();
+}

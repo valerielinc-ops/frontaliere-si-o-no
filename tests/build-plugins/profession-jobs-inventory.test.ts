@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import {
   aggregateProfessionJobs,
+  aggregateProfessionJobsByCanton,
+  aggregateProfessionJobsByCity,
   _resetProfessionJobsAggregateCache,
 } from '../../build-plugins/professionJobsAggregate';
 import { renderProfessionFeaturedJobsForTest } from '../../build-plugins/professionLandingsPlugin';
@@ -27,9 +29,16 @@ describe('profession landing live inventory', () => {
       datePosted: new Date(now - index * 86_400_000).toISOString(),
       featured: index === 0,
     }));
+    const retiredUrl = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
+    const expiredDuplicate = { ...jobs[0], expiredAt: 'expired-by-archive' };
+    const retiredDuplicate = { ...jobs[0], sourceUrl: retiredUrl };
+    const duplicateLiveRoute = { ...jobs[0], slug: 'older-route-for-same-job' };
 
     mkdirSync(join(root, 'data'), { recursive: true });
-    writeFileSync(join(root, 'data', 'jobs.json'), JSON.stringify(jobs));
+    writeFileSync(
+      join(root, 'data', 'jobs.json'),
+      JSON.stringify([expiredDuplicate, retiredDuplicate, ...jobs, duplicateLiveRoute]),
+    );
 
     try {
       const snapshot = aggregateProfessionJobs(root, now).ingegnere;
@@ -37,6 +46,8 @@ describe('profession landing live inventory', () => {
       expect(snapshot.liveCount).toBe(7);
       expect(snapshot.jobs).toHaveLength(7);
       expect(snapshot.featured).toHaveLength(3);
+      expect(aggregateProfessionJobsByCanton(root, now).TI.ingegnere.liveCount).toBe(7);
+      expect(aggregateProfessionJobsByCity(root, now).lugano.ingegnere.liveCount).toBe(7);
       const html = renderProfessionFeaturedJobsForTest('ingegnere', 'en', snapshot);
       expect(html.match(/<article class="jc-card/g)).toHaveLength(7);
       expect(html.match(/class="adsbygoogle"/g)).toHaveLength(2);

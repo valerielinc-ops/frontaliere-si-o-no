@@ -28,8 +28,10 @@ import {
   DEFAULT_MAX_LANDINGS,
   resolveMaxOrphanLandings,
   __renderOrphanLandingPage,
+  loadAllJobs,
 } from '../build-plugins/orphanQueryLandingPlugin';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import { searchSalaryMedian, buildSalaryAnswer } from '../build-plugins/shared/searchSalaryAnswer';
 
 import {
   ORPHAN_LANDING_LOCALES,
@@ -738,3 +740,102 @@ function activeJob(partial: Partial<OrphanCountableJob>): OrphanCountableJob {
     ...partial,
   };
 }
+
+describe('orphan landing active-detail inventory', () => {
+  it('derives count, salary and ItemList from live stable winners that own the locale route', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'orphan-live-inventory-'));
+    const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
+    const salaryJob = (
+      id: string,
+      min: number,
+      datePosted: string,
+      slug: string,
+      title: string,
+      extra: Partial<OrphanCountableJob> = {},
+    ): OrphanCountableJob => activeJob({
+      id,
+      title,
+      company: `Clinic ${id}`,
+      canton: 'TI',
+      location: 'Lugano',
+      addressLocality: 'Lugano',
+      datePosted,
+      slug,
+      slugByLocale: { it: slug },
+      salarySource: 'reported',
+      salaryMin: min,
+      salaryMax: min + 20_000,
+      currency: 'CHF',
+      ...extra,
+    });
+    const expiredStale = salaryJob('expired-pair', 980_000, daysAgo(1), 'nurse-expired-stale', 'Nurse expired stale', {
+      expiredAt: daysAgo(1),
+    });
+    const expiredSurvivor = salaryJob('expired-pair', 50_000, daysAgo(30), 'nurse-expired-current', 'Nurse expired survivor');
+    const retiredStale = salaryJob('retired-pair', 970_000, daysAgo(1), 'nurse-retired-stale', 'Nurse retired stale', {
+      sourceIdentity: 'url:https://www.air-zermatt.ch/en/service/vacancies/paramedic-with-some-airport-duty-100-571',
+    });
+    const retiredSurvivor = salaryJob('retired-pair', 60_000, daysAgo(20), 'nurse-retired-current', 'Nurse retired survivor');
+    const duplicateOlder = salaryJob('duplicate-pair', 960_000, daysAgo(30), 'nurse-duplicate-old', 'Nurse duplicate old');
+    const duplicateWinner = salaryJob('duplicate-pair', 70_000, daysAgo(2), 'nurse-duplicate-current', 'Nurse duplicate current');
+    const routeCollisionOlder = salaryJob('route-old', 950_000, daysAgo(30), 'nurse-shared-route', 'Nurse collision old');
+    const routeCollisionWinner = salaryJob('route-new', 80_000, daysAgo(3), 'nurse-shared-route', 'Nurse collision current');
+    const extra = salaryJob('extra', 90_000, daysAgo(4), 'nurse-extra', 'Nurse extra');
+    const expiredOnly = salaryJob('expired-only', 940_000, daysAgo(1), 'nurse-expired-only', 'Nurse expired only', {
+      expiredAt: daysAgo(1),
+    });
+    const writeRows = (relativePath: string, jobs: OrphanCountableJob[]): void => {
+      const target = path.join(root, relativePath);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, JSON.stringify(jobs));
+    };
+
+    try {
+      // Put duplicate candidates in different producer files: stable winner
+      // ordering, rather than file order, must choose the published record.
+      writeRows('data/jobs.json', [expiredStale, retiredStale, duplicateOlder, routeCollisionOlder, expiredOnly]);
+      writeRows('data/jobs/by-crawler/clinic.json', [expiredSurvivor, retiredSurvivor, duplicateWinner, routeCollisionWinner, extra]);
+
+      const jobsByLocale = loadAllJobs(root);
+      const cluster = {
+        ...makeCluster('it', 'nurse-lugano-salary', 20, ['nurs'], ['lugano']),
+        canonicalQuery: 'nurse Lugano salary',
+      };
+      const jobs = selectOrphanLandingJobs(jobsByLocale.get('it') ?? [], cluster, 15, 3).jobs;
+      const rendered = __renderOrphanLandingPage({
+        cluster,
+        matchingJobs: jobs,
+        strings: {},
+        knownSlugsByLocale: new Map(),
+      });
+      const median = searchSalaryMedian(jobs);
+
+      expect(rendered.matchingJobsCount).toBe(5);
+      expect(median).toBe(80_000);
+      expect(rendered.html).toContain(buildSalaryAnswer('it', `CHF ${median.toLocaleString('de-CH')}`));
+      expect(rendered.html).toContain('Nurse expired survivor');
+      expect(rendered.html).toContain('Nurse retired survivor');
+      expect(rendered.html).toContain('Nurse duplicate current');
+      expect(rendered.html).toContain('Nurse collision current');
+      expect(rendered.html).not.toContain('Nurse expired stale');
+      expect(rendered.html).not.toContain('Nurse retired stale');
+      expect(rendered.html).not.toContain('Nurse duplicate old');
+      expect(rendered.html).not.toContain('Nurse collision old');
+      expect(rendered.html).not.toContain('Nurse expired only');
+      expect(rendered.html).not.toContain('/nurse-duplicate-old/');
+      expect(rendered.html).toContain('/nurse-duplicate-current/');
+
+      const schemas = Array.from(rendered.html.matchAll(
+        /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
+      )).map(([, payload]) => JSON.parse(payload!));
+      const itemList = schemas.find((schema) => schema['@type'] === 'ItemList');
+      expect(itemList?.numberOfItems).toBe(5);
+      const itemNames = itemList?.itemListElement.map((item: { name: string }) => item.name) ?? [];
+      expect(itemNames).toContain('Nurse duplicate current');
+      expect(itemNames).toContain('Nurse collision current');
+      expect(itemNames).not.toContain('Nurse collision old');
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+});

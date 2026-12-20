@@ -4,6 +4,8 @@
 
 import type { Locale } from './i18n';
 import type { JobListing } from '../components/community/JobBoard';
+import { DEFAULT_LISTING_LOCATION } from '../scripts/lib/listing-inventory-identity.mjs';
+import { slugifyJobPart } from '../scripts/lib/job-slug.mjs';
 import { RELATED_SEARCH_JUNK_TERMS, isJunkSearchKeyword } from './relatedSearchJunkTerms.mjs';
 import {
  SEARCH_QUERY_BOILERPLATE_PHRASES,
@@ -21,7 +23,8 @@ export {
  stripSearchQueryBoilerplate,
 };
 
-export const DEFAULT_CANTON_DISPLAY = 'Ticino';
+export const DEFAULT_CANTON_DISPLAY = DEFAULT_LISTING_LOCATION;
+export { slugifyJobPart };
 
 export function sanitizeJobTitle(raw: string): string {
  const decoded = String(raw || '')
@@ -64,16 +67,6 @@ export function cleanCanonicalItems(value: unknown, max = 12): string[] {
  if (out.length >= max) break;
  }
  return out;
-}
-
-export function slugifyJobPart(value: string): string {
- return String(value || '')
- .toLowerCase()
- .normalize('NFD')
- .replace(/[̀-ͯ]/g, '')
- .replace(/[^a-z0-9]+/g, '-')
- .replace(/^-+|-+$/g, '')
- .slice(0, 200);
 }
 
 export function getSearchSlugPrefix(locale: Locale): string {
