@@ -111,8 +111,12 @@ describe('Temenos crawler parser', () => {
     mockTemenosWorkday({
       faceted: { total: 0, jobPostings: [], facets: [] },
       unfiltered: {
-        total: 16,
-        jobPostings: [],
+        total: 1,
+        jobPostings: [{
+          title: 'Platform Engineer',
+          locationsText: 'Geneva, Switzerland',
+          externalPath: '/job/Geneva/platform-engineer/123',
+        }],
         facets: [{
           facetParameter: 'locationMainGroup',
           values: [{

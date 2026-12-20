@@ -1,5 +1,13 @@
 import type { Pharmacy } from './types';
 
+const ITALIAN_COMPANY_FORM = String.raw`(?:S\.?\s*A\.?\s*S\.?|S\.?\s*R\.?\s*L\.?|S\.?\s*N\.?\s*C\.?)`;
+const TERMINAL_COMPANY_FORM_RE = new RegExp(String.raw`\s+${ITALIAN_COMPANY_FORM}\s*$`, 'i');
+const TERMINAL_COMPANY_PARTNERSHIP_RE = new RegExp(String.raw`\s+&\s*C\.?\s*${ITALIAN_COMPANY_FORM}\s*$`, 'i');
+
+function trimDanglingTitleSeparator(value: string): string {
+  return value.replace(/[\s,&;:–—-]+$/u, '').trimEnd();
+}
+
 /**
  * Keep the public/legal name in the body and schema, but remove only a legal
  * suffix from the SERP title. An ellipsis in the middle of a pharmacy name
@@ -7,12 +15,44 @@ import type { Pharmacy } from './types';
  */
 export function pharmacyNameForSeo(name: string): string {
   const clean = String(name || '').replace(/\s+/g, ' ').trim();
-  const shortened = clean
+  let shortened = clean
     .replace(/\s+DEL\s+DOTT\.?\s+.*$/i, '')
-    .replace(/\s+DOTT\.?\s+.*$/i, '')
-    .replace(/\s+&\s+C\.?\s+.*$/i, '')
-    .replace(/\s+(?:S\.?A\.?S\.?|S\.?R\.?L\.?|S\.?N\.?C\.?)\s*$/i, '')
-    .trim();
+    .replace(/\s+DOTT\.?\s+.*$/i, '');
+
+  // Use only exact terminal legal-form matches; ordinary near-matches remain
+  // intact and the common no-suffix path avoids ownership-clause processing.
+  let removedCompanySuffix = false;
+  const partnership = TERMINAL_COMPANY_PARTNERSHIP_RE.exec(shortened);
+  if (partnership) {
+    shortened = shortened.slice(0, partnership.index).trimEnd();
+    removedCompanySuffix = true;
+  }
+
+  const terminalForm = TERMINAL_COMPANY_FORM_RE.exec(shortened);
+  if (terminalForm) {
+    removedCompanySuffix = true;
+    const ownerDelimiterPattern = /\s+della\s+/gi;
+    let ownerCompanyForm: RegExpExecArray | null = null;
+    let nextOwnerDelimiter = ownerDelimiterPattern.exec(shortened);
+    while (nextOwnerDelimiter && nextOwnerDelimiter.index < terminalForm.index) {
+      const beforeOwnerName = shortened.slice(0, nextOwnerDelimiter.index);
+      const ownerForm = TERMINAL_COMPANY_FORM_RE.exec(beforeOwnerName);
+      const ownerName = shortened.slice(nextOwnerDelimiter.index + nextOwnerDelimiter[0].length, terminalForm.index).trim();
+      if (ownerForm && ownerName) {
+        ownerCompanyForm = ownerForm;
+        break;
+      }
+      nextOwnerDelimiter = ownerDelimiterPattern.exec(shortened);
+    }
+    if (ownerCompanyForm) {
+      shortened = shortened.slice(0, ownerCompanyForm.index).trimEnd();
+    } else {
+      shortened = shortened.slice(0, terminalForm.index).trimEnd();
+    }
+  }
+
+  if (removedCompanySuffix) shortened = trimDanglingTitleSeparator(shortened);
+  shortened = shortened.trim();
   return shortened || clean;
 }
 
@@ -25,7 +65,11 @@ function fitNameWithoutEllipsis(value: string, budget: number): string {
     if (next.length > budget) break;
     candidate = next;
   }
-  return candidate || value.slice(0, budget).trim();
+  // Never split a semantic token to hit the character budget. If no whole
+  // token fits, keep the source name intact; otherwise peel a separator that
+  // became the final token at the boundary (for example "Farmacia Alfa,").
+  const fitted = candidate ? trimDanglingTitleSeparator(candidate) : value;
+  return fitted || value;
 }
 
 function pharmacyTitleBase(pharmacy: Pharmacy, discriminator: string): string {
