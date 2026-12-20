@@ -10,6 +10,7 @@ import {
   slugifyLocality,
   validateExpiredEntry,
 } from '../scripts/backfill-dedup-lost-jobs.mjs';
+import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 const SAMPLE_AUDIT = `
 # Housekeeping Slug-Dedup Audit
@@ -347,6 +348,40 @@ describe('dedupAgainstExisting', () => {
 });
 
 describe('classifyDedupLoser', () => {
+  it('archives the lost ZH canonical route when TI retains the same master slug', () => {
+    const lost = {
+      id: 'lost-zurich-opening',
+      slug: 'same-master-slug',
+      slugByLocale: { it: 'same-master-slug' },
+      canton: 'ZH',
+      title: 'Zurich role',
+      location: 'Zürich',
+    };
+    const winner = {
+      id: 'retained-ticino-opening',
+      slug: 'same-master-slug',
+      slugByLocale: { it: 'same-master-slug' },
+      canton: 'TI',
+      title: 'Ticino role',
+      location: 'Lugano',
+    };
+    const lostActive = jobDetailOwnershipPathsFor('it', lost.slug, lost, { expired: false });
+    const winnerActive = jobDetailOwnershipPathsFor('it', winner.slug, winner, { expired: false });
+    expect(lostActive?.canton).toBe('ZH');
+    expect(winnerActive?.canton).toBe('TI');
+    const uniqueLostPath = lostActive?.paths.find((route) => !winnerActive?.paths.includes(route));
+    expect(uniqueLostPath).toBeTruthy();
+    expect(lostActive?.paths.some((route) => winnerActive?.paths.includes(route))).toBe(true);
+    expect(classifyDedupLoser(lost, [winner])).toBe('B');
+
+    const expiredAt = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const archive = buildBackfillExpiredEntry(lost, expiredAt);
+    const archivedRoute = jobDetailOwnershipPathsFor('it', lost.slug, archive, { expired: true });
+    expect(archivedRoute?.canton).toBe('ZH');
+    expect(archivedRoute?.paths).toContain(uniqueLostPath);
+    expect(archivedRoute?.paths).not.toContain(winnerActive?.paths[0]);
+  });
+
   it('returns A when removed and kept share title and raw location', () => {
     const removed = { title: 'Fisioterapista', location: 'Novaggio', addressLocality: 'Bellinzona' };
     const winners = [{ title: 'Fisioterapista', location: 'Novaggio', addressLocality: 'Bellinzona' }];
