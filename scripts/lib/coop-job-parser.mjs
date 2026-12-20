@@ -26,7 +26,7 @@ import {
   fetchFollowingValidatedRedirects,
 } from './prospector/public-fetch-policy.mjs';
 import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
-import { transferSlugHistory } from './expired-jobs-archive.mjs';
+import { isDistinctRouteOwnershipRefusal, transferSlugHistory } from './expired-jobs-archive.mjs';
 import { isLegacyRouteCapRefusal } from './dedicated-crawler-common.mjs';
 
 function normalizeSpace(value = '') {
@@ -598,6 +598,7 @@ function absorbRepublishedRoutes(keeper, removed) {
     transferred = transferSlugHistory(candidate, routes, 'coop-job-parser.collapseRepublishedCoopVacancies');
   } catch (error) {
     if (isLegacyRouteCapRefusal(error)) return { transferred: 0, capRefusal: error };
+    if (isDistinctRouteOwnershipRefusal(error)) return { transferred: 0, capRefusal: null, routeOwnershipRefusal: error };
     throw error;
   }
 
@@ -605,7 +606,7 @@ function absorbRepublishedRoutes(keeper, removed) {
     if (Object.hasOwn(candidate, field)) keeper[field] = candidate[field];
     else delete keeper[field];
   }
-  return { transferred, capRefusal: null };
+  return { transferred, capRefusal: null, routeOwnershipRefusal: null };
 }
 
 /**
@@ -721,13 +722,13 @@ export function collapseRepublishedCoopVacancies(jobs = [], {
   const kept = [];
   const collapsed = [];
   const routeHistoryOverflow = [];
-  let firstRouteCapRefusal = null;
+  let firstRoutePreservationRefusal = null;
   for (const job of input) {
     const key = keyOf(job);
     const keeper = key ? keeperByKey.get(key) : null;
     if (keeper && keeper !== job) {
       const routeTransfer = absorbRepublishedRoutes(keeper, job);
-      if (routeTransfer.capRefusal) {
+      if (routeTransfer.capRefusal || routeTransfer.routeOwnershipRefusal) {
         // Callers that can archive the overflow keep the duplicate's routes
         // in a separate expired record. Without that sink, leave both live
         // records in place instead of dropping a page or throwing after the
@@ -736,7 +737,7 @@ export function collapseRepublishedCoopVacancies(jobs = [], {
           kept.push(job);
           continue;
         }
-        firstRouteCapRefusal ||= routeTransfer.capRefusal;
+        firstRoutePreservationRefusal ||= routeTransfer.capRefusal || routeTransfer.routeOwnershipRefusal;
         routeHistoryOverflow.push(job);
       }
       collapsed.push({ url: job.url, keptUrl: keeper.url });
@@ -745,7 +746,7 @@ export function collapseRepublishedCoopVacancies(jobs = [], {
     }
   }
   if (routeHistoryOverflow.length > 0) {
-    if (typeof onRouteHistoryOverflow !== 'function') throw firstRouteCapRefusal;
+    if (typeof onRouteHistoryOverflow !== 'function') throw firstRoutePreservationRefusal;
     onRouteHistoryOverflow(routeHistoryOverflow, kept);
   }
   return { kept, collapsed };

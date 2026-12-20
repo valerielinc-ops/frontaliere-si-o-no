@@ -18,6 +18,7 @@ import {
   fetchAllSecoJobroomJobs,
   formatRunCounters,
   isTrustedDomain,
+  restoreSecoRecoveryRoutes,
   scrubContactData,
   selectPublishableJobs,
   validateReconciledSecoSnapshot,
@@ -27,6 +28,35 @@ import { isTranslationHoldCrawlerKey } from '../scripts/lib/translation-publicat
 const NOW = new Date();
 const day = (offset: number) => new Date(NOW.getTime() + offset * 86_400_000).toISOString().slice(0, 10);
 const BODY = Array.from({ length: 70 }, (_, i) => `aufgabe${i}`).join(' ');
+
+describe('SECO verified recovery route ownership', () => {
+  it('leaves an advertisement unrecovered when its archive alias belongs to another canton path', () => {
+    const url = 'https://www.job-room.ch/job-search/job/12345';
+    const job = {
+      id: '12345',
+      url,
+      companyKey: SECO_JOBROOM_KEY,
+      canton: 'AG',
+      postingDateSource: 'reported',
+      sourceLang: 'de',
+      title: 'Transportdisponent',
+      slug: 'current-buchs-route',
+      slugByLocale: { it: 'current-buchs-route' },
+    };
+    const previous = {
+      ...job,
+      slug: 'buchs-shared-opening',
+      slugByLocale: { it: 'buchs-shared-opening' },
+    };
+    const archived = {
+      ...previous,
+      canton: 'SG',
+      expiredAt: new Date(NOW.getTime() - 10 * 86_400_000).toISOString(),
+    };
+
+    expect(restoreSecoRecoveryRoutes(job, previous, archived)).toBeNull();
+  });
+});
 
 function ad(id: string, overrides: Record<string, any> = {}) {
   const { jobContent = {}, publication = {}, ...rest } = overrides;

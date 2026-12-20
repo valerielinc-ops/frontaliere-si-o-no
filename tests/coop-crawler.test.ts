@@ -2422,4 +2422,35 @@ describe('Coop reposts without a street address (parser-quality audit #5253)', (
     expect(keeper.previousSlugs).toHaveLength(LEGACY_PREV_SLUGS_CAP);
     expect(keeper.previousSlugs).not.toContain('newly-indexed-route');
   });
+
+  it('keeps repost owners in different cantons when a same-slug history transfer is ambiguous', () => {
+    const base = {
+      title: 'Transportdisponent:in', location: 'Buchs', postalCode: '9470', streetAddress: 'Bahnhofstrasse 1',
+      description: '- Arbeitsort: Coop, Bahnhofstrasse 1, 9470 Buchs\n- Pensum: 100 %\n\n## Aufgaben\n- Touren planen',
+    };
+    const keeper = {
+      ...base,
+      url: 'https://jobs.coopjobs.ch/offene-stellen/transportdisponent-in/keeper',
+      canton: 'AG',
+      firstSeenAt: new Date(Date.now() - 2 * 86_400_000).toISOString(),
+      slug: 'keeper-route',
+      slugByLocale: { it: 'keeper-route' },
+      previousSlugsByLocale: { it: ['buchs-shared-opening'] },
+      previousSlugCantonByLocale: { it: { 'buchs-shared-opening': 'AG' } },
+    };
+    const repost = {
+      ...base,
+      url: 'https://jobs.coopjobs.ch/offene-stellen/transportdisponent-in/repost',
+      canton: 'SG',
+      firstSeenAt: new Date(Date.now() - 86_400_000).toISOString(),
+      slug: 'buchs-shared-opening',
+      slugByLocale: { it: 'buchs-shared-opening' },
+    };
+
+    const { kept, collapsed } = collapseRepublishedCoopVacancies([keeper, repost]);
+    expect(collapsed).toEqual([]);
+    expect(kept).toEqual([keeper, repost]);
+    expect(keeper.previousSlugsByLocale.it).toEqual(['buchs-shared-opening']);
+    expect(repost.canton).toBe('SG');
+  });
 });

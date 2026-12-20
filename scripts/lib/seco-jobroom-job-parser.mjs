@@ -48,7 +48,7 @@ import { normalizeJobUrl } from './crawler-source-hosts.mjs';
 import { detectLanguageWithConfidence } from './detect-language.mjs';
 import { PART_TIME_MAX_WORKLOAD } from './employment-workload.mjs';
 import { assertExtractionComplete } from './extraction-completeness.mjs';
-import { transferSlugHistory } from './expired-jobs-archive.mjs';
+import { isDistinctRouteOwnershipRefusal, transferSlugHistory } from './expired-jobs-archive.mjs';
 import { identicalAdvertisementKey } from './identical-posting-dedupe.mjs';
 import { absoluteJobUrl } from './job-url-host.mjs';
 import { isKnownAggregatorDomain } from './known-aggregator-domains.mjs';
@@ -652,7 +652,7 @@ async function reconcileSecoOmissions(jobs, existingJobs, options) {
   return { reconciliation, retiredSourceProof };
 }
 
-function restoreSecoRecoveryRoutes(job, previous, archived) {
+export function restoreSecoRecoveryRoutes(job, previous, archived) {
   // The archive or historical route seed must name this exact advertisement.
   // Keep the new source payload, including geography and publication dates.
   if (previous.companyKey !== SECO_JOBROOM_KEY || previous.url !== job.url || previous.id !== job.id) return null;
@@ -667,12 +667,17 @@ function restoreSecoRecoveryRoutes(job, previous, archived) {
     { ...previous, slugDisambiguator: job.slugDisambiguator },
   ], [job], { source: 'seco-jobroom-verified-recovery' }).jobs;
   const historyOptions = { preserveAllExpiredRoutes: true, skipSelfCanonical: true };
-  transferSlugHistory(restored, previous, 'seco-jobroom-verified-recovery', historyOptions);
-  if (archived?.slug && !archived.canton) {
-    // Canton evidence for the original route comes from both the historical
-    // slice and the archive map, not the current publication date or address.
-    const archiveRoutes = archivedRouteCanton ? { ...archived, canton: archivedRouteCanton } : archived;
-    transferSlugHistory(restored, archiveRoutes, 'seco-jobroom-verified-recovery', historyOptions);
+  try {
+    transferSlugHistory(restored, previous, 'seco-jobroom-verified-recovery', historyOptions);
+    if (archived?.slug && !archived.canton) {
+      // Canton evidence for the original route comes from both the historical
+      // slice and the archive map, not the current publication date or address.
+      const archiveRoutes = archivedRouteCanton ? { ...archived, canton: archivedRouteCanton } : archived;
+      transferSlugHistory(restored, archiveRoutes, 'seco-jobroom-verified-recovery', historyOptions);
+    }
+  } catch (error) {
+    if (isDistinctRouteOwnershipRefusal(error)) return null;
+    throw error;
   }
   const sourceLang = job.sourceLang;
   if (archived?.titleByLocale?.[sourceLang] === job.title && job.title) {

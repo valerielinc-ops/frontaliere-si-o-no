@@ -1165,6 +1165,64 @@ describe('issue #6759 reconciliation', () => {
     }
   });
 
+  it('keeps same-locale slug owners in distinct cantons separate across reconciliation consumers', () => {
+    const ag = { ...job('canonical', 'same', 'shared-route'), canton: 'AG' };
+    const sg = { ...job('retired', 'same', 'shared-route'), canton: 'SG' };
+    ag.url = 'https://jobs.example/shared/one';
+    sg.url = ag.url;
+    ag.id = 'same-owner';
+    sg.id = 'same-owner';
+
+    const expectedPaths = [
+      jobDetailOwnershipPathsFor('it', 'shared-route', ag, { expired: true })?.paths[0],
+      jobDetailOwnershipPathsFor('it', 'shared-route', sg, { expired: true })?.paths[0],
+    ];
+    expect(expectedPaths[0]).not.toBe(expectedPaths[1]);
+
+    const retired = mergeRetiredCrawlerJobs([ag], [sg], 'canonical');
+    expect(retired.jobs).toHaveLength(2);
+    expect(retired.collapsed).toBe(0);
+    expect(retired.rehomed).toBe(1);
+    expect(retired.jobs.map((entry) => entry.canton)).toEqual(['AG', 'SG']);
+
+    const overlapping = transferOverlappingJobs([sg], [ag]);
+    expect(overlapping.sourceJobs).toEqual([sg]);
+    expect(overlapping.targetJobs).toHaveLength(1);
+    expect(overlapping.targetJobs[0].canton).toBe('AG');
+    expect(overlapping.moved).toBe(0);
+
+    const owned = transferOwnedJobs([sg], [ag], 'canonical', () => true);
+    expect(owned.sourceJobs).toEqual([sg]);
+    expect(owned.targetJobs).toHaveLength(1);
+    expect(owned.targetJobs[0].canton).toBe('AG');
+    expect(owned.moved).toBe(0);
+  });
+
+  it('keeps a retired archive component split when one locale slug has distinct canton paths', () => {
+    const ag = {
+      ...job('canonical', 'same', 'shared-route'),
+      canton: 'AG',
+      slugByLocale: { it: 'shared-route', de: 'shared-anchor' },
+    };
+    const sg = {
+      ...job('retired', 'same', 'shared-route'),
+      canton: 'SG',
+      slugByLocale: { it: 'shared-route', de: 'shared-anchor' },
+    };
+
+    const result = mergeRetiredCrawlerArchive([ag], [sg], 'canonical');
+    expect(result.jobs).toHaveLength(2);
+    expect(result.routeOwnershipRefused).toBe(1);
+    expect(result.capRefused).toBe(0);
+    expect(new Set(result.jobs.map((entry) => entry.canton))).toEqual(new Set(['AG', 'SG']));
+    expect(result.jobs.flatMap((entry) => [...localeRouteKeys(entry)])).toEqual(
+      expect.arrayContaining([
+        routeKey('it', 'shared-route', 'AG'),
+        routeKey('it', 'shared-route', 'SG'),
+      ]),
+    );
+  });
+
   it('models the active renderer master mirror even when slugByLocale.it diverges', () => {
     const jobA = { slug: 'legacy-slug', slugByLocale: { it: 'nuovo-slug-a' }, canton: 'ZH', url: 'https://jobs.example.test/a' };
     const jobB = { slug: 'legacy-slug', slugByLocale: { it: 'nuovo-slug-b' }, canton: 'GE', url: 'https://jobs.example.test/b' };

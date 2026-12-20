@@ -44,6 +44,7 @@ import { readJsonFile } from './lib/read-large-json.mjs';
 // callers (tests included) import them from it.
 import {
   collapseDuplicateRouteEntries,
+  isDistinctRouteOwnershipRefusal,
   localeRouteKeys,
   normalizeExpiredAtEntries,
   repairExpiredRoutesWithinArchive,
@@ -231,6 +232,7 @@ export function mergeRetiredCrawlerArchive(canonicalJobs, retiredJobs, canonical
   });
   let repairedRoutes = routeRepair.repairedRoutes;
   let capRefused = 0;
+  let routeOwnershipRefused = 0;
 
   const rebuildRouteOwners = () => {
     routeOwners = new Map();
@@ -272,9 +274,14 @@ export function mergeRetiredCrawlerArchive(canonicalJobs, retiredJobs, canonical
         transferred += transferSlugHistory(survivor, removed);
       }
     } catch (error) {
-      if (!isLegacyRouteCapRefusal(error)) throw error;
+      if (isDistinctRouteOwnershipRefusal(error)) {
+        routeOwnershipRefused += 1;
+      } else if (isLegacyRouteCapRefusal(error)) {
+        capRefused += 1;
+      } else {
+        throw error;
+      }
       merged = false;
-      capRefused += 1;
     }
     if (!merged) {
       // Keep the ambiguous component separate. A final route-repair pass below
@@ -328,6 +335,7 @@ export function mergeRetiredCrawlerArchive(canonicalJobs, retiredJobs, canonical
     slugsTransferred,
     repairedRoutes,
     capRefused,
+    routeOwnershipRefused,
     routesBefore,
   };
 }
@@ -377,8 +385,20 @@ export function mergeRetiredCrawlerJobs(canonicalJobs, retiredJobs, canonicalKey
     const identity = ownershipIdentity(retired);
     const survivor = identity ? byIdentity.get(identity) : null;
     if (survivor) {
-      slugsTransferred += transferSlugHistory(survivor, retired);
-      collapsed += 1;
+      try {
+        slugsTransferred += transferSlugHistory(survivor, retired);
+        collapsed += 1;
+      } catch (error) {
+        if (!isDistinctRouteOwnershipRefusal(error)) throw error;
+        out.push({
+          ...retired,
+          company: canonicalTemplate.company || retired.company,
+          companyKey: canonicalKey,
+          companyDomain: canonicalTemplate.companyDomain || retired.companyDomain,
+          source: canonicalTemplate.source || retired.source,
+        });
+        rehomed += 1;
+      }
       continue;
     }
 
@@ -412,8 +432,13 @@ export function transferOverlappingJobs(sourceJobs, targetJobs, predicate = () =
       kept.push(source);
       continue;
     }
-    slugsTransferred += transferSlugHistory(target, source);
-    moved += 1;
+    try {
+      slugsTransferred += transferSlugHistory(target, source);
+      moved += 1;
+    } catch (error) {
+      if (!isDistinctRouteOwnershipRefusal(error)) throw error;
+      kept.push(source);
+    }
   }
   return { sourceJobs: kept, targetJobs: targets, moved, slugsTransferred };
 }
@@ -436,7 +461,13 @@ export function transferOwnedJobs(sourceJobs, targetJobs, targetKey, predicate) 
     const identity = ownershipIdentity(source);
     const target = identity ? byIdentity.get(identity) : null;
     if (target) {
-      slugsTransferred += transferSlugHistory(target, source);
+      try {
+        slugsTransferred += transferSlugHistory(target, source);
+      } catch (error) {
+        if (!isDistinctRouteOwnershipRefusal(error)) throw error;
+        kept.push(source);
+        continue;
+      }
     } else {
       const rehomedJob = {
         ...source,
