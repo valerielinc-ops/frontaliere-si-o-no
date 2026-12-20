@@ -99,7 +99,9 @@ function careerLinksFromPage(body, baseUrl) {
  * @property {string | string[]} [detailTemplate]    URL template(s) shared by the vacancy links
  * @property {'pdf'} [detailFormat] Detail responses whose source format is PDF
  * @property {string} [detailLocationLabel] Exact detail-page heading or labelled metadata key naming the vacancy workplace
- * @property {string} [detailLocationMetadataClass] Exact wrapper class token that opts this source into labelled metadata extraction
+ * @property {string} [detailLocationMetadataClass] Exact wrapper class token that opts this source into labelled location and country metadata extraction
+ * @property {string} [detailCountryLabel] Exact detail-page label containing source-owned country evidence for the vacancy
+ * @property {Record<string, string>} [detailCountryMap] Exact country-label values mapped to ISO alpha-2 country codes; unknown labels remain unverified
  * @property {Record<string, string>} [detailLocationCantonOverrides] Reviewed exact workplace labels mapped to a Swiss canton when the label is ambiguous in the shared locality registry
  * @property {boolean} [detailPostalCodeLocation] Source contract: the detail JSON-LD stores the vacancy locality/CAP in `postalCode`, so resolve that field through the official Swiss locality directory
  * @property {string} [detailTitleLeadIn] Exact source text before a PDF vacancy title

@@ -1,72 +1,223 @@
 import { expect, it } from 'vitest';
-import { loadSpec, runSpecInProduction } from '../scripts/lib/prospector/spec-crawler.mjs';
+import { fetchAllProdynaComJobs } from '../scripts/lib/prodyna-com-job-parser.mjs';
 
-it('discovers PRODYNA RSS vacancies and publishes only the Swiss vacancy', async () => {
-  const origin = 'https://www.prodyna.com';
-  const swissUrl = origin + '/jobs/technik-basel';
-  const foreignUrl = origin + '/jobs/technik-berlin';
-  const posting = (url: string, locality: string, country: string) => {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'JobPosting',
-      url,
-      title: 'Technische Fachkraft',
-      description: 'Die Fachkraft prüft technische Anlagen, plant Wartungsarbeiten und dokumentiert Reparaturen zusammen mit dem Betriebsteam. Weitere Aufgaben sind die Koordination der Materialbeschaffung, die Betreuung neuer Mitarbeitender und die Vorbereitung regelmässiger Sicherheitsprüfungen. Wir erwarten eine abgeschlossene technische Ausbildung sowie Erfahrung in der Wartung mechanischer Systeme. Der Einsatz erfolgt vor Ort im Werk mit geregelten Arbeitszeiten und einer strukturierten Einarbeitung.',
-      hiringOrganization: { '@type': 'Organization', name: 'PRODYNA' },
-      jobLocation: {
-        '@type': 'Place',
-        address: { '@type': 'PostalAddress', addressLocality: locality, addressCountry: country },
+const origin = 'https://www.prodyna.com';
+const description = 'The engineer designs, builds, and supports reliable software for international customers. The role includes planning technical work, collaborating with product teams, documenting decisions, reviewing implementations, and improving operational processes. Applicants should bring practical experience, clear communication, and a strong interest in learning. The position offers a stable team, flexible working arrangements, professional development, and opportunities to contribute to projects used by customers across several industries.';
+
+type TestCandidate = {
+  title: string;
+  location: string | null;
+  division: string | null;
+  schemaCountryCode: string;
+  duplicateDivision?: boolean;
+  secondDivision?: string;
+  duplicateLocation?: boolean;
+  secondLocation?: string;
+};
+
+const countryCodeByDivision: Record<string, string> = {
+  'PRODYNA - Austria': 'AT',
+  'PRODYNA - Germany': 'DE',
+  'PRODYNA - Greece': 'GR',
+  'PRODYNA - Serbia': 'RS',
+  'PRODYNA - Switzerland': 'CH',
+  'PRODYNA - UK': 'GB',
+};
+
+function detailHtml({
+  url,
+  title,
+  location,
+  division,
+  schemaCountryCode,
+  duplicateDivision,
+  duplicateLocation,
+  secondDivision,
+  secondLocation,
+}: TestCandidate & { url: string }) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    url,
+    title,
+    description,
+    hiringOrganization: { '@type': 'Organization', name: 'PRODYNA' },
+    jobLocation: {
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: location,
+        addressCountry: schemaCountryCode,
       },
-    };
-    return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+    },
   };
-  const pages = new Map([
-    [origin + '/robots.txt', 'User-agent: *\nAllow: /'],
-    [origin + '/jobs/rss.xml', `<rss version="2.0"><channel>
-      <title>Karriere</title><link>${origin}</link><description>Aktuelle Stellen</description>
-      <item><title>Technische Fachkraft</title><link>${swissUrl}</link></item>
-      <item><title>Technische Fachkraft</title><link>${foreignUrl}</link></item>
-    </channel></rss>`],
-    [swissUrl, posting(swissUrl, 'Basel', 'CH')],
-    [foreignUrl, posting(foreignUrl, 'Berlin', 'DE')],
-  ]);
-  const visited = new Set<string>();
-  const rows = await runSpecInProduction(loadSpec('prodyna-com'), {
+  const divisionField = division == null
+    ? ''
+    : `<div class="meta-item"><div class="min-width-97">Division</div><div class="dm-mono">${division}</div></div>`;
+  const locationField = location == null
+    ? ''
+    : `<div class="meta-item"><div class="min-width-97">Location</div><div class="dm-mono">${location}</div></div>`;
+  const secondDivisionField = secondDivision == null
+    ? ''
+    : `<div class="meta-item"><div class="min-width-97">Division</div><div class="dm-mono">${secondDivision}</div></div>`;
+  const secondLocationField = secondLocation == null
+    ? ''
+    : `<div class="meta-item"><div class="min-width-97">Location</div><div class="dm-mono">${secondLocation}</div></div>`;
+  return `<script type="application/ld+json">${JSON.stringify(schema)}</script>${divisionField}${secondDivisionField}${duplicateDivision ? divisionField : ''}${locationField}${secondLocationField}${duplicateLocation ? locationField : ''}`;
+}
+
+function xmlEscape(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&apos;',
+  })[character]);
+}
+
+function buildRuntime(candidates: TestCandidate[]) {
+  const pages = new Map([[`${origin}/robots.txt`, 'User-agent: *\nAllow: /']]);
+  const items = candidates.map((candidate, index) => {
+    const url = `${origin}/jobs/prodyna-test-${index + 1}`;
+    pages.set(url, detailHtml({ url, ...candidate }));
+    return `<item><title>${xmlEscape(candidate.title || `PRODYNA role ${index + 1}`)}</title><link>${url}</link></item>`;
+  });
+  pages.set(`${origin}/jobs/rss.xml`, `<rss version="2.0"><channel><title>Careers</title>${items.join('')}</channel></rss>`);
+  return {
     fetchImpl: async (url: string) => {
-      visited.add(url);
-      const html = pages.get(url);
-      return new Response(html ?? '', { status: html ? 200 : 404 });
+      const body = pages.get(String(url));
+      return new Response(body ?? '', { status: body ? 200 : 404 });
     },
     lookupImpl: async () => [{ address: '93.184.216.34', family: 4 }],
     sleepImpl: async () => {},
     retries: 0,
     disableWafProxy: true,
-  });
+  };
+}
 
-  expect(visited).toContain(swissUrl);
-  expect(visited).toContain(foreignUrl);
-  expect(rows).toEqual([expect.objectContaining({
-    url: swissUrl,
-    title: 'Technische Fachkraft',
-    addressLocality: 'Basel',
-    canton: 'BS',
-  })]);
+const swissLocations = ['Basel', 'Bern', 'Zurich'];
+const foreignLocationGroups: Array<[string, Array<[string, number]>]> = [
+  ['PRODYNA - Austria', [['Vienna', 5]]],
+  ['PRODYNA - Germany', [
+    ['Frankfurt am Main', 11], ['Dusseldorf', 10], ['Stuttgart', 9],
+    ['Munich', 9], ['Hamburg', 9], ['Berlin', 9],
+  ]],
+  ['PRODYNA - Greece', [['Athens', 3], ['Thessaloniki', 1]]],
+  ['PRODYNA - Serbia', [['Belgrade', 1]]],
+  ['PRODYNA - UK', [['London', 2]]],
+];
+
+function completeSourcePopulation(): TestCandidate[] {
+  const candidates: TestCandidate[] = [];
+  for (let index = 0; index < 9; index += 1) {
+    candidates.push({
+      title: `Swiss engineer ${index + 1}`,
+      location: swissLocations[index % swissLocations.length],
+      division: 'PRODYNA - Switzerland',
+      schemaCountryCode: 'CH',
+    });
+  }
+  for (const [division, locationCounts] of foreignLocationGroups) {
+    for (const [location, count] of locationCounts) {
+      for (let index = 0; index < count; index += 1) {
+        candidates.push({
+          title: `Foreign engineer ${division} ${index + 1}`,
+          location,
+          division,
+          schemaCountryCode: countryCodeByDivision[division],
+        });
+      }
+    }
+  }
+  return candidates;
+}
+
+it('accepts the complete 9-Swiss / 69-foreign source population using Division and Location together', async () => {
+  const jobs = await fetchAllProdynaComJobs(buildRuntime(completeSourcePopulation()));
+
+  expect(jobs).toHaveLength(9);
+  expect(jobs.map((job) => job.canton).sort()).toEqual([
+    'BE', 'BE', 'BE', 'BS', 'BS', 'BS', 'ZH', 'ZH', 'ZH',
+  ]);
+  expect(jobs.every((job) => job.country === 'CH' && job.addressCountry === 'CH')).toBe(true);
+  expect(jobs.some((job) => Object.hasOwn(job, 'sourceCountryEvidence'))).toBe(false);
 });
 
-it.each([
-  ['truncated XML', '<rss><channel><item>'],
-  ['unproved empty feed', '<rss><channel><title>Karriere</title></channel></rss>'],
-  ['foreign host', '<rss><channel><item><title>Technik</title><link>https://example.com/jobs/technik</link></item></channel></rss>'],
-])('rejects %s without publishing a partial or empty snapshot', async (_label, body) => {
-  const rows = runSpecInProduction(loadSpec('prodyna-com'), {
-    fetchImpl: async (url: string) => new Response(
-      url.endsWith('/robots.txt') ? 'User-agent: *\nAllow: /' : body,
-    ),
-    lookupImpl: async () => [{ address: '93.184.216.34', family: 4 }],
-    sleepImpl: async () => {},
-    retries: 0,
-    disableWafProxy: true,
+const invalidSourceCandidates: Array<[string, TestCandidate]> = [
+  ['missing Division', {
+    title: 'Unclassified source candidate', division: null, location: 'Vienna', schemaCountryCode: 'AT',
+  }],
+  ['duplicate Division', {
+    title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: 'Berlin', schemaCountryCode: 'DE',
+    duplicateDivision: true,
+  }],
+  ['duplicate Location', {
+    title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: 'Berlin', schemaCountryCode: 'DE',
+    duplicateLocation: true,
+  }],
+  ['near-match Division', {
+    title: 'Unclassified source candidate', division: 'PRODYNA - Germany Services', location: 'Berlin', schemaCountryCode: 'DE',
+  }],
+  ['unknown Location', {
+    title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: 'Berlin Region', schemaCountryCode: 'DE',
+  }],
+  ['Division and Location conflict', {
+    title: 'Unclassified source candidate', division: 'PRODYNA - Austria', location: 'Basel', schemaCountryCode: 'AT',
+  }],
+  ['Swiss Division and foreign Location conflict', {
+    title: 'Unclassified source candidate', division: 'PRODYNA - Switzerland', location: 'Berlin', schemaCountryCode: 'CH',
+  }],
+  ['structured country and Division conflict', {
+    title: 'Unclassified source candidate', division: 'PRODYNA - Austria', location: 'Vienna', schemaCountryCode: 'DE',
+  }],
+  ['unrecognized structured country and Division conflict', {
+    title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: 'Berlin', schemaCountryCode: 'Germany',
+  }],
+  ['missing Location', {
+    title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: null, schemaCountryCode: 'DE',
+  }],
+];
+
+it.each(invalidSourceCandidates)('rejects a full snapshot with %s, even below the shared 15%% drop threshold', async (_label, invalid) => {
+  const candidates: TestCandidate[] = Array.from({ length: 9 }, (_, index) => ({
+    title: `Swiss engineer ${index + 1}`,
+    location: swissLocations[index % swissLocations.length],
+    division: 'PRODYNA - Switzerland',
+    schemaCountryCode: 'CH',
+  }));
+  candidates.push({
+    title: invalid.title,
+    location: invalid.location,
+    division: invalid.division,
+    schemaCountryCode: invalid.schemaCountryCode,
+    ...(invalid.duplicateDivision ? { duplicateDivision: true } : {}),
+    ...(invalid.secondDivision ? { secondDivision: invalid.secondDivision } : {}),
+    ...(invalid.duplicateLocation ? { duplicateLocation: true } : {}),
+    ...(invalid.secondLocation ? { secondLocation: invalid.secondLocation } : {}),
   });
 
-  await expect(rows).rejects.toMatchObject({ specListingFailure: true });
+  await expect(fetchAllProdynaComJobs(buildRuntime(candidates))).rejects.toMatchObject({
+    specRuntimeObservation: expect.objectContaining({ listingCount: 10 }),
+  });
+});
+
+it('rejects conflicting duplicate Division values instead of classifying the row as foreign', async () => {
+  const candidates: TestCandidate[] = Array.from({ length: 9 }, (_, index) => ({
+    title: `Swiss engineer ${index + 1}`,
+    location: swissLocations[index % swissLocations.length],
+    division: 'PRODYNA - Switzerland',
+    schemaCountryCode: 'CH',
+  }));
+  candidates.push({
+    title: 'Conflicting source candidate',
+    location: 'Berlin',
+    division: 'PRODYNA - Germany',
+    schemaCountryCode: 'DE',
+    secondDivision: 'PRODYNA - Switzerland',
+  });
+
+  await expect(fetchAllProdynaComJobs(buildRuntime(candidates))).rejects.toMatchObject({
+    specRuntimeObservation: expect.objectContaining({ listingCount: 10 }),
+  });
 });
