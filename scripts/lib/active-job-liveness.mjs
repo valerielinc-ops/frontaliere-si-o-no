@@ -1,6 +1,10 @@
 import { crawlerJobActivity } from './crawler-job-activity-core.mjs';
 import { isRetiredJobPosting } from './retired-job-postings.mjs';
-import { dedupeListingInventoryById, listingInventoryId } from './listing-inventory-identity.mjs';
+import {
+  dedupeListingInventoryById,
+  hasReliableListingIdentity,
+  listingInventoryId,
+} from './listing-inventory-identity.mjs';
 import { compareActiveJobsByStableOrder } from '../../build-plugins/shared/activeJobOrder.mjs';
 
 /**
@@ -45,12 +49,16 @@ export function selectLiveListingInventory(jobs) {
 export function selectLiveListingInventoryInSourceOrder(jobs) {
   const live = (Array.isArray(jobs) ? jobs : [])
     .filter((job) => activeJobLivenessExclusionReason(job) === null);
+  const winners = dedupeListingInventoryById([...live].sort(compareActiveJobsByStableOrder));
   const winnerById = new Map(
-    dedupeListingInventoryById([...live].sort(compareActiveJobsByStableOrder))
+    winners
+      .filter(hasReliableListingIdentity)
       .map((job) => [listingInventoryId(job), job]),
   );
+  const ambiguousWinners = new Set(winners.filter((job) => !hasReliableListingIdentity(job)));
   const emittedIds = new Set();
   return live.filter((job) => {
+    if (!hasReliableListingIdentity(job)) return ambiguousWinners.has(job);
     const id = listingInventoryId(job);
     if (winnerById.get(id) !== job || emittedIds.has(id)) return false;
     emittedIds.add(id);

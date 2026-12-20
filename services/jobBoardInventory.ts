@@ -3,6 +3,7 @@ import { expandCantonGroup } from './cantonList';
 import { isForeignLocation, isListingInventoryRecord } from '../build-plugins/shared/listingInventoryRules.mjs';
 import {
   DEFAULT_LISTING_LOCATION,
+  hasReliableListingIdentity,
   listingInventoryId,
   normalizeListingIdentityRecord,
 } from '../scripts/lib/listing-inventory-identity.mjs';
@@ -40,6 +41,7 @@ export function selectJobBoardInventory<T extends ListingInventoryJob>(jobs: rea
   return jobs.filter((job) => {
     if (!isListingInventoryJob(job)) return false;
     if (canton !== '_AGGREGATE_' && !members.has(String(job.canton || ''))) return false;
+    if (!hasReliableListingIdentity(job)) return true;
     const id = listingInventoryId(job);
     if (seen.has(id)) return false;
     seen.add(id);

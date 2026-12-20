@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import {
   activeJobLivenessExclusionReason,
   selectLiveListingInventory,
+  selectLiveListingInventoryInSourceOrder,
 } from '../scripts/lib/active-job-liveness.mjs';
 import { crawlerJobActivity } from '../scripts/lib/crawler-job-activity.mjs';
 
@@ -51,6 +52,14 @@ describe('shared active listing inventory', () => {
       activeSurvivor,
       otherLive,
     ])).toEqual([activeSurvivor, otherLive]);
+  });
+
+  it('retains identity-ambiguous records until a downstream route owner can resolve them', () => {
+    const first = { title: 'Same role', company: 'Same company' };
+    const second = { ...first, description: 'Different source copy with no stable URL or locality.' };
+
+    expect(selectLiveListingInventory([first, second])).toEqual([first, second]);
+    expect(selectLiveListingInventoryInSourceOrder([first, second])).toEqual([first, second]);
   });
 
   it('routes both downstream opportunity aggregators through the shared inventory selector', () => {

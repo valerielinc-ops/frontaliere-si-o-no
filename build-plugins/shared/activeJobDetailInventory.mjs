@@ -63,7 +63,7 @@ export function selectEmployerProfileInventory(jobs, resolveCanton) {
  * @template {import('../../services/jobBoardInventory.ts').ListingInventoryJob} T
  * @param {readonly T[] | null | undefined} jobs
  * @param {(job: T & { id: string, slug: string }) => string} resolveCanton
- * @returns {{ jobs: (T & { id: string, slug: string })[], routeOwners: Map<string, T & { id: string, slug: string }> }}
+ * @returns {{ jobs: (T & { id: string, slug: string })[], routeOwners: Map<string, (T & { id: string, slug: string }) | null> }}
  */
 export function selectActiveJobDetailInventoryWithRouteOwners(jobs, resolveCanton) {
   const candidates = [];
@@ -93,7 +93,7 @@ export function selectActiveJobDetailInventoryWithRouteOwners(jobs, resolveCanto
  * @template {import('../../services/jobBoardInventory.ts').ListingInventoryJob} T
  * @param {readonly T[] | null | undefined} jobs
  * @param {(job: T & { id: string, slug: string }) => string} resolveCanton
- * @returns {{ jobs: (T & { id: string, slug: string })[], routeOwners: Map<string, T & { id: string, slug: string }> }}
+ * @returns {{ jobs: (T & { id: string, slug: string })[], routeOwners: Map<string, (T & { id: string, slug: string }) | null> }}
  */
 export function selectEmployerProfileInventoryWithRouteOwners(jobs, resolveCanton) {
   const { jobs: stableIdWinners, routeOwners } =
@@ -116,7 +116,7 @@ export function selectEmployerProfileInventoryWithRouteOwners(jobs, resolveCanto
  * @param {T & { id: string, slug: string }} job
  * @param {'it' | 'en' | 'de' | 'fr'} locale
  * @param {(job: T & { id: string, slug: string }) => string} resolveCanton
- * @param {ReadonlyMap<string, T & { id: string, slug: string }>} routeOwners
+ * @param {ReadonlyMap<string, (T & { id: string, slug: string }) | null>} routeOwners
  * @returns {boolean}
  */
 export function isEmployerProfileLocaleRouteOwner(job, locale, resolveCanton, routeOwners) {
@@ -131,7 +131,7 @@ export function isEmployerProfileLocaleRouteOwner(job, locale, resolveCanton, ro
  * @param {T & { id: string, slug: string }} job
  * @param {'it' | 'en' | 'de' | 'fr'} locale
  * @param {(job: T & { id: string, slug: string }) => string} resolveCanton
- * @param {ReadonlyMap<string, T & { id: string, slug: string }>} routeOwners
+ * @param {ReadonlyMap<string, (T & { id: string, slug: string }) | null>} routeOwners
  * @returns {boolean}
  */
 export function isActiveJobDetailLocaleRouteOwner(job, locale, resolveCanton, routeOwners) {

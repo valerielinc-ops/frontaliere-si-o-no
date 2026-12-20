@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { isListingInventoryJob, normalizeListingIdentity, selectJobBoardInventory } from '../services/jobBoardInventory';
-import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
+import {
+  dedupeListingInventoryById,
+  hasReliableListingIdentity,
+} from '../scripts/lib/listing-inventory-identity.mjs';
 
 const valid = { id: 'one', title: 'Ingegnere', company: 'Esempio SA', canton: 'ZH', location: 'Zürich' };
 
@@ -26,10 +29,26 @@ describe('shared job listing eligibility', () => {
   it('keeps a stable fallback identity and route before locale flattening', () => {
     const raw = { title: 'Cuoco', company: 'Acme' };
     expect(normalizeListingIdentity(raw)).toMatchObject({ ...raw, id: expect.stringMatching(/^listing-[a-f0-9]{64}$/), slug: 'cuoco-acme-ticino' });
-    expect(normalizeListingIdentity(raw).id).toBe(normalizeListingIdentity({ ...raw, location: 'Zürich' }).id);
+    expect(normalizeListingIdentity(raw).id).not.toBe(normalizeListingIdentity({ ...raw, location: 'Zürich' }).id);
     const unsafe = normalizeListingIdentity({ title: 'Developer (m/f/d) #1?'.repeat(30), company: 'Acme' });
     expect(unsafe.id).toMatch(/^listing-[a-f0-9]{64}$/);
     expect(normalizeListingIdentity({ ...raw, slug: 'existing' })).toMatchObject({ id: 'existing', slug: 'existing' });
+  });
+
+  it('uses source identity when location is absent and retains unidentified rows for route ownership', () => {
+    const raw = { title: 'Cuoco', company: 'Acme' };
+    const fromFirstSource = normalizeListingIdentity({ ...raw, sourceIdentity: 'url:https://jobs.example/a' });
+    const fromSecondSource = normalizeListingIdentity({ ...raw, sourceIdentity: 'url:https://jobs.example/b' });
+    const ambiguousFirst = normalizeListingIdentity(raw);
+    const ambiguousSecond = normalizeListingIdentity({ ...raw, salaryMin: 70_000 });
+
+    expect(fromFirstSource.id).not.toBe(fromSecondSource.id);
+    expect(hasReliableListingIdentity(ambiguousFirst)).toBe(false);
+    expect(dedupeListingInventoryById([ambiguousFirst, ambiguousSecond])).toEqual([
+      ambiguousFirst,
+      ambiguousSecond,
+    ]);
+    expect(selectJobBoardInventory([ambiguousFirst, ambiguousSecond], '_AGGREGATE_')).toHaveLength(2);
   });
 
   it('deduplicates eligible members without mutating the input and keeps listing-only jobs', () => {

@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   activeJobDetailInventoryExclusionReason,
   isEmployerProfileLocaleRouteOwner,
+  selectActiveJobDetailInventoryWithRouteOwners,
   selectEmployerProfileInventory,
   selectEmployerProfileInventoryWithRouteOwners,
 } from '../build-plugins/shared/activeJobDetailInventory.mjs';
+import { activeJobPathOwnerKey } from '../build-plugins/shared/activeJobPageSelection';
 import {
   buildEmployerProfileRecord,
   deriveEmployerProfileFacts,
@@ -77,6 +79,67 @@ describe('employer profile inventory', () => {
       cantons: [{ name: 'GR', count: 1 }, { name: 'TI', count: 1 }, { name: 'ZH', count: 1 }],
       cities: [{ name: 'Chur', count: 1 }, { name: 'Lugano', count: 1 }, { name: 'Zürich', count: 1 }],
     });
+  });
+
+  it('keeps same-title postings in distinct cities when they have no crawler id or slug', () => {
+    const withoutStableId = (location: string) => ({
+      title: 'Infermiere reparto medicina',
+      company: 'Multi Canton Co',
+      companyKey: 'multi-canton-co',
+      canton: 'TI',
+      location,
+      addressLocality: location,
+      description,
+      salarySource: 'reported',
+      currency: 'CHF',
+      salaryMin: 80_000,
+      salaryMax: 100_000,
+    });
+    const lugano = withoutStableId('Lugano');
+    const locarno = withoutStableId('Locarno');
+    const selected = selectEmployerProfileInventory([lugano, locarno], resolveFixtureCanton);
+
+    expect(selected).toHaveLength(2);
+    expect(new Set(selected.map((candidate) => candidate.id)).size).toBe(2);
+    const grouped = groupJobsByEmployerSlug(selected);
+    const [slug] = grouped.keys();
+    if (!slug) throw new Error('profile group should exist for the two located postings');
+    const group = grouped.get(slug);
+    if (!group) throw new Error('profile group should retain both located postings');
+    const facts = deriveEmployerProfileFacts(slug, group, {
+      salarySummary: () => ({ medianChf: 90_000, sampleCount: 2 }),
+      trend: null,
+    });
+    expect(facts).toMatchObject({
+      activeJobs: 2,
+      cities: [{ name: 'Locarno', count: 1 }, { name: 'Lugano', count: 1 }],
+    });
+  });
+
+  it('preserves candidates without identity evidence until a route collision makes ownership unknown', () => {
+    const withoutDiscriminators = (salaryMin: number) => ({
+      title: 'Ruolo indistinguibile',
+      company: 'Acme SA',
+      companyKey: 'acme-sa',
+      canton: 'TI',
+      description,
+      salarySource: 'reported',
+      currency: 'CHF',
+      salaryMin,
+      salaryMax: salaryMin + 20_000,
+    });
+    const first = withoutDiscriminators(70_000);
+    const second = withoutDiscriminators(80_000);
+    const alone = selectActiveJobDetailInventoryWithRouteOwners([first], resolveFixtureCanton);
+    const ambiguous = selectActiveJobDetailInventoryWithRouteOwners([first, second], resolveFixtureCanton);
+    const route = activeJobPathOwnerKey('TI', 'it', ambiguous.jobs[0].slug);
+
+    expect(alone.jobs).toHaveLength(1);
+    expect(alone.routeOwners.get(activeJobPathOwnerKey('TI', 'it', alone.jobs[0].slug))).toBe(alone.jobs[0]);
+    expect(ambiguous.jobs).toHaveLength(2);
+    expect(ambiguous.jobs[0].id).toBe(ambiguous.jobs[1].id);
+    expect(ambiguous.routeOwners.get(route)).toBeNull();
+    expect(selectEmployerProfileInventory([first, second], resolveFixtureCanton)).toEqual([]);
   });
 
   it('chooses the newest eligible stable-ID survivor before deriving employer facts', () => {
