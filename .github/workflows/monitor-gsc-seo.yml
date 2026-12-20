@@ -1,5 +1,7 @@
 name: Monitor GSC Job Indexation
 
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.loop_clock != '' && format('Monitor GSC Job Indexation [loop-clock {0}]', inputs.loop_clock) || 'Monitor GSC Job Indexation' }}
+
 # Daily since 2026-10-24: monitor (indexation + job rich results guard), then
 # Google Indexing API notifications for job pages, starting from the pages the
 # monitor just found WITHOUT a "Job Postings" rich result.
@@ -29,8 +31,13 @@ on:
     - cron: '20 8 * * *'
   workflow_dispatch:
     inputs:
+      loop_clock:
+        description: 'Loop clock entry id and slot used to identify the run'
+        required: false
+        default: ''
+        type: string
       mode:
-        description: 'full = monitor + indexing; post-publish = indexing top-up only (dispatched by post-deploy-publish.yml)'
+        description: 'full = monitor + indexing; post-publish = indexing top-up only'
         required: false
         default: full
         type: choice

@@ -85,6 +85,8 @@ ricavato dalla durata).
   se il titolo è una domanda, altrimenti `document`). Con `options` (quiz) non c'è l'oggetto.
   L'oggetto si muove fino alla fine del gancio: la slot `jobs` fa il secondo giro solo se ci
   sta, altrimenti dopo la vincita i rulli respirano (`waitPulse`) fino allo stacco.
+  Nel quiz (senza oggetto) le parole già entrate del titolo e poi le opzioni pulsano mentre
+  aspettano la voce (`waitPulse`), ferme nell'istante della copertina (`hookCoverTime`).
 - **Classifica**: ogni posto compare quando la voce lo nomina («quinto»…«primo», poi il
   numero, poi le parole del titolo), dal 5 all'1; la riga attiva è evidenziata e le altre
   attenuate; il primo posto arriva per ultimo con la corona. Può stare in una scena sola

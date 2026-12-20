@@ -16,6 +16,16 @@ const entries = [
     everyMinutes: 20,
     introducedAt: '2026-11-26T18:00:00Z',
   },
+  // The stable id puts the last top-up before the Pacific quota reset
+  // at 06:45 UTC in both seasons.
+  {
+    id: 'site-jobs-indexing-api-topup',
+    repo: 'site',
+    workflow: 'monitor-gsc-seo.yml',
+    everyMinutes: 240,
+    introducedAt: '2026-12-20T12:39:00Z',
+    inputs: { mode: 'post-publish' },
+  },
   { id: 'site-production-canary', repo: 'site', workflow: 'production-canary.yml', everyMinutes: 15 },
   // This entry joined an already-running clock. The observer uses the
   // introduction time for its first warm-up window; the dispatcher ignores
