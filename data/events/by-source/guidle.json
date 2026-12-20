@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "guidle",
   "sourceName": "Guidle",
-  "assembledAt": "2026-12-19T11:06:41.392Z",
+  "assembledAt": "2026-12-20T11:13:18.350Z",
   "events": [
     {
       "id": "guidle:AJdd68h",
@@ -141619,12 +141619,12 @@
     },
     {
       "id": "guidle:AVddshh",
-      "title": "ASSASSIN (FR)",
+      "title": "ASSASSIN (FR) + DEADI (FR)",
       "titleByLocale": {
-        "it": "ASSASSIN (FR)",
-        "en": "ASSASSIN (FR)",
-        "de": "ASSASSIN (FR)",
-        "fr": "ASSASSIN (FR)"
+        "it": "ASSASSIN (FR) + DEADI (FR)",
+        "en": "ASSASSIN (FR) + DEAD (FR)",
+        "de": "ASSASSIN (FR) + DEADI (FR)",
+        "fr": "ASSASSIN (FR) + MORT (FR)"
       },
       "startDate": "2027-03-04",
       "endDate": "2027-03-04",
@@ -141652,16 +141652,14 @@
         "lng": 6.9220002
       },
       "recurring": false,
-      "organizer": {
-        "@type": "Organization",
-        "name": "Guidle",
-        "url": "https://www.guidle.com/de"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Case à Chocs"
-      },
-      "sourceDescriptionHash": "7487003f95c6ec4c62fb7aa747c982f86eaae8188284d33481478f1501969d93"
+      "sourceDescriptionHash": "06610ec555f0ae67041dade62d55ab06f370b0f299e1fcc495837841557a50ee",
+      "previousRoutes": [
+        {
+          "canton": "NE",
+          "comune": "Neuchâtel",
+          "slug": "assassin-fr-2027-03-04"
+        }
+      ]
     },
     {
       "id": "guidle:AigpDDG",
@@ -142484,12 +142482,12 @@
     },
     {
       "id": "guidle:ADf6J3U",
-      "title": "LISA PARIENTE (FR)",
+      "title": "LISA PARIENTE (FR) + LEANE (CH)",
       "titleByLocale": {
-        "it": "LISA PARIENTE (FR)",
-        "en": "LISA PARIENTE (FR)",
-        "de": "LISA PARIENTE (FR)",
-        "fr": "LISA PARIENTE (FR)"
+        "it": "LISA PARIENTE (FR) + LEANE (CH)",
+        "en": "LISA PARIENTE (FR) + LEANE (CH)",
+        "de": "LISA PARIENTE (FR) + LEANE (CH)",
+        "fr": "LISA PARIENTE (FR) + LEANE (CH)"
       },
       "startDate": "2027-01-29",
       "endDate": "2027-01-29",
@@ -142517,16 +142515,14 @@
         "lng": 6.9220002
       },
       "recurring": false,
-      "organizer": {
-        "@type": "Organization",
-        "name": "Guidle",
-        "url": "https://www.guidle.com/de"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Case à Chocs"
-      },
-      "sourceDescriptionHash": "903ccea96f4608beaaffdc82d3c80958bf1eddca5b8b5c142a6a2088ef868794"
+      "sourceDescriptionHash": "903ccea96f4608beaaffdc82d3c80958bf1eddca5b8b5c142a6a2088ef868794",
+      "previousRoutes": [
+        {
+          "canton": "NE",
+          "comune": "Neuchâtel",
+          "slug": "lisa-pariente-fr-2027-01-29"
+        }
+      ]
     },
     {
       "id": "guidle:AfNNJJf",
@@ -166750,15 +166746,6 @@
         "lng": 6.9220002
       },
       "recurring": false,
-      "organizer": {
-        "@type": "Organization",
-        "name": "Guidle",
-        "url": "https://www.guidle.com/de"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Case à Chocs"
-      },
       "sourceDescriptionHash": "a4a1483ca9f8b2251afd75819a84b72cacc8fc5bb050696b9a06219ea5819c15"
     },
     {
@@ -274089,6 +274076,4011 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "4f750aff0a114818e2d714689e8552619ef3fc46418df98d6155faf75a8fbae7"
+    },
+    {
+      "id": "guidle:ABa1Qtj",
+      "title": "Greg Duth - \"Coquilles\"",
+      "titleByLocale": {
+        "it": "Greg Duth - \"Coquilles\"",
+        "en": "Greg Duth – \"Coquilles\"",
+        "de": "Greg Duth – „Coquilles“",
+        "fr": "Greg Duth - « Coquilles »"
+      },
+      "startDate": "2027-03-25",
+      "endDate": "2027-03-25",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Pont Rouge",
+      "comune": "Monthey",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/events/alternative/monthey/greg-duth-coquilles_ABa1Qtj",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 35,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Avenue de la Plantaud 122",
+        "postalCode": "1870"
+      },
+      "geo": {
+        "lat": 46.250467,
+        "lng": 6.9643662
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d2e4452085ad21331c36e1e604b0212839cd1f07596be3202d525ae4b3cc932e"
+    },
+    {
+      "id": "guidle:AryvjQx",
+      "title": "ABGESAGT: Victory - Temple Of The Fallen Curluture Tour 2027",
+      "titleByLocale": {
+        "it": "ABGESAGT: Victory - Temple Of The Fallen Curluture Tour 2027",
+        "en": "CANCELLED: Victory – Temple Of The Fallen Culture Tour 2027",
+        "de": "ABGESAGT: Victory – Temple Of The Fallen Culture Tour 2027",
+        "fr": "ANNULÉ : Victory - Temple Of The Fallen Curluture Tour 2027"
+      },
+      "startDate": "2027-04-09",
+      "endDate": "2027-04-09",
+      "startTime": "19:30",
+      "category": "Pop generalmente",
+      "venue": "Jugendkulturhaus Dynamo",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/abgesagt-victory-temple-of-the-fallen-curluture-tour-2027_AryvjQx",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 45.9,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Wasserwerkstrasse 21",
+        "postalCode": "8006"
+      },
+      "geo": {
+        "lat": 47.3830325,
+        "lng": 8.5396693
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Victory"
+        },
+        {
+          "name": "Herman Frank"
+        }
+      ],
+      "sourceDescriptionHash": "900b3bebefa3631d26fe6f258f8d996a2fe4c1bfe5b01fa1e8a190e1b1082502"
+    },
+    {
+      "id": "guidle:AAZ2Enc",
+      "title": "THE TARANTINOS",
+      "titleByLocale": {
+        "it": "THE TARANTINOS",
+        "en": "THE TARANTINOS",
+        "de": "DIE TARANTINOS",
+        "fr": "LES TARANTINOS"
+      },
+      "startDate": "2026-12-29",
+      "endDate": "2026-12-29",
+      "startTime": "21:00",
+      "category": "Rockabilly",
+      "venue": "Cafe Bar Mokka",
+      "comune": "Thun",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/thun/the-tarantinos_AAZ2Enc",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 38,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Allmendstrasse 14",
+        "postalCode": "3600"
+      },
+      "geo": {
+        "lat": 46.7598376,
+        "lng": 7.6238785
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Popcorn"
+        },
+        {
+          "name": "Tequila"
+        }
+      ],
+      "sourceDescriptionHash": "164fd1cb7e55f55b99546b90eb405e941f8d21f2dc3701b5e2608446e42cc397"
+    },
+    {
+      "id": "guidle:AAkFWfk",
+      "title": "TEQUILA BOYS",
+      "titleByLocale": {
+        "it": "TEQUILA BOYS",
+        "en": "TEQUILA BO BO",
+        "de": "TEQUILA JUNGS",
+        "fr": "GARÇONS DE TEQUILA"
+      },
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-26",
+      "startTime": "21:00",
+      "category": "Rock generalmente",
+      "venue": "Cafe Bar Mokka",
+      "comune": "Thun",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/thun/tequila-boys_AAkFWfk",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 38,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Allmendstrasse 14",
+        "postalCode": "3600"
+      },
+      "geo": {
+        "lat": 46.7598376,
+        "lng": 7.6238785
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3cd383878019afd2a22f98eedc2f02091e682789b8659bb901b6eaa99032871d"
+    },
+    {
+      "id": "guidle:AxarEj8",
+      "title": "URISTIER",
+      "titleByLocale": {
+        "it": "URISTIER",
+        "en": "URISTER",
+        "de": "URISTER",
+        "fr": "URISTER"
+      },
+      "startDate": "2026-12-28",
+      "endDate": "2026-12-28",
+      "startTime": "21:00",
+      "category": "Altri eventi",
+      "venue": "Cafe Bar Mokka",
+      "comune": "Thun",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/thun/uristier_AxarEj8",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 38,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Allmendstrasse 14",
+        "postalCode": "3600"
+      },
+      "geo": {
+        "lat": 46.7598376,
+        "lng": 7.6238785
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Frust"
+        },
+        {
+          "name": "Trauer"
+        }
+      ],
+      "sourceDescriptionHash": "85cd47557a5ff491dc0cfca1f91fcfc887a32a18f0b01ade280fb4884f69665f"
+    },
+    {
+      "id": "guidle:AptT8S7",
+      "title": "VELVET TWO STRIPES",
+      "titleByLocale": {
+        "it": "VELVET TWO STRIPES",
+        "en": "VELVET T STR",
+        "de": "SAMT ZWEI STREIFEN",
+        "fr": "VELOURS À DEUX BANDES"
+      },
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-27",
+      "startTime": "21:00",
+      "category": "Rock generalmente",
+      "venue": "Cafe Bar Mokka",
+      "comune": "Thun",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/thun/velvet-two-stripes_AptT8S7",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 38,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Allmendstrasse 14",
+        "postalCode": "3600"
+      },
+      "geo": {
+        "lat": 46.7598376,
+        "lng": 7.6238785
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6870b6c75d0a7d7819cddffbbcfac818b19643b2bafca15e5f76f8b34507aeec"
+    },
+    {
+      "id": "guidle:APHqDwW",
+      "title": "The Black Dahlia Murder (US) // Fuming Mouth (US) // Celestial Sanctuary (UK)",
+      "titleByLocale": {
+        "it": "The Black Dahlia Murder (US) // Fuming Mouth (US) // Celestial Sanctuary (UK)",
+        "en": "The Black Dahlia Murder (US) // Fuming Mouth (US) // Celestial Sanctuary",
+        "de": "The Black Dahlia Murder (USA) // Fuming Mouth (USA) // Celestial Sanctuary (GB)",
+        "fr": "The Black Dahlia Murder (États-Unis) // Fuming Mouth (États-Unis) // Celestial Sanctuary (Royaume-Uni)"
+      },
+      "startDate": "2027-02-11",
+      "endDate": "2027-02-11",
+      "startTime": "19:30",
+      "category": "Metal / Hardcore",
+      "venue": "Gaswerk Kulturzentrum",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/winterthur/the-black-dahlia-murder-us-fuming-mouth-us_APHqDwW",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 23,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Untere Schöntalstrasse 19",
+        "postalCode": "8406"
+      },
+      "geo": {
+        "lat": 47.4945654,
+        "lng": 8.7077457
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6a73741138f036c887427d97807ceb02ca370b79cac862e8ced2ba0f1c1feba0"
+    },
+    {
+      "id": "guidle:AhmRZkj",
+      "title": "DYSE (DE) // ANGER MGMT. (CH)",
+      "titleByLocale": {
+        "it": "DYSE (DE) // ANGER MGMT. (CH)",
+        "en": "DSE E (DE) / / ANGER MGMT. (CH)",
+        "de": "DYSE (DE) // WUTMANAGEMENT. (CH)",
+        "fr": "DYSE (DE) // COLÈRE MGMT. (CH)"
+      },
+      "startDate": "2027-04-06",
+      "endDate": "2027-04-06",
+      "startTime": "20:30",
+      "category": "Pop generalmente",
+      "venue": "Gaswerk Kulturzentrum",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/winterthur/dyse-de-anger-mgmt-ch_AhmRZkj",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Untere Schöntalstrasse 19",
+        "postalCode": "8406"
+      },
+      "geo": {
+        "lat": 47.4945654,
+        "lng": 8.7077457
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8a11a5cc446e346c77980059fe5e57871c1ef21c57ed4c301c86bb4e1c646cb2"
+    },
+    {
+      "id": "guidle:AdvSaZN",
+      "title": "12nach12 Werkstatteinblick - Camerata Bern",
+      "titleByLocale": {
+        "it": "12nach12 Werkstatteinblick - Camerata Bern",
+        "en": "12nach12 Workshop Insight – Camerata Bern",
+        "de": "12nach12 Werkstatteinblick – Camerata Bern",
+        "fr": "12nach12 Werkstatteinblick – Camerata Bern"
+      },
+      "startDate": "2027-04-08",
+      "endDate": "2027-04-08",
+      "startTime": "12:12",
+      "category": "Musica da Camera",
+      "venue": "PROGR - Zentrum für Kulturproduktion",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/klassisch/bern/12nach12-werkstatteinblick-camerata-bern_AdvSaZN",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Waisenhausplatz 30",
+        "postalCode": "3011"
+      },
+      "geo": {
+        "lat": 46.9500693,
+        "lng": 7.4439467
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "b1194a5ebc1dc3ece682ad6fa066cb370ed6b217310ac1824da761314d0ba341"
+    },
+    {
+      "id": "guidle:AhfjLPL",
+      "title": "12nach12 Werkstatteinblick - Camerata Bern",
+      "titleByLocale": {
+        "it": "12nach12 Werkstatteinblick - Camerata Bern",
+        "en": "12nach12 Workshop Insight – Camerata Bern",
+        "de": "12nach12 Werkstatteinblick – Camerata Bern",
+        "fr": "12nach12 Werkstatteinblick – Camerata Bern"
+      },
+      "startDate": "2027-03-02",
+      "endDate": "2027-03-02",
+      "startTime": "12:12",
+      "category": "Musica da Camera",
+      "venue": "PROGR - Zentrum für Kulturproduktion",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/klassisch/bern/12nach12-werkstatteinblick-camerata-bern_AhfjLPL",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Waisenhausplatz 30",
+        "postalCode": "3011"
+      },
+      "geo": {
+        "lat": 46.9500693,
+        "lng": 7.4439467
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "0f3ae6d867e4904c3ca5c56d1db9833eeb994014b1db07945fedf41d3a1b3e29"
+    },
+    {
+      "id": "guidle:AiwgYYA",
+      "title": "The Busters",
+      "titleByLocale": {
+        "it": "The Busters",
+        "en": "The Busters",
+        "de": "Die Busters",
+        "fr": "Les Busters"
+      },
+      "startDate": "2027-02-26",
+      "endDate": "2027-02-26",
+      "startTime": "20:00",
+      "category": "Ska",
+      "venue": "Kulturladen",
+      "canton": "",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/konstanz/the-busters_AiwgYYA",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 33.35,
+        "currency": "EUR",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Joseph-Belli-Weg 5",
+        "postalCode": "78467"
+      },
+      "geo": {
+        "lat": 47.6789501,
+        "lng": 9.1632133
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Haltung"
+      },
+      "sourceDescriptionHash": "50d5f76056229323048698412d7bcce492c6f6aee3abaa034838cb696c9a2247"
+    },
+    {
+      "id": "guidle:AX54E6R",
+      "title": "Bellaire",
+      "titleByLocale": {
+        "it": "Bellaire",
+        "en": "Bellaire",
+        "de": "Bellaire",
+        "fr": "Bellaire"
+      },
+      "startDate": "2027-03-26",
+      "endDate": "2027-03-26",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "EXIL",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/bellaire_AX54E6R",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 36,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Hardstrasse 245",
+        "postalCode": "8005"
+      },
+      "geo": {
+        "lat": 47.3882889,
+        "lng": 8.5193377
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Schnauz"
+      },
+      "sourceDescriptionHash": "0bef7f5d1e1eb8078f4813bd920c10d847c69b8c2abeac329219ae84fecbf739"
+    },
+    {
+      "id": "guidle:AcN2Xg5",
+      "title": "denk_mal: Die hyperventilierende Gesellschaft - Wie eine unnatürlich gewordene Atmung uns krank macht",
+      "titleByLocale": {
+        "it": "denk_mal: Die hyperventilierende Gesellschaft - Wie eine unnatürlich gewordene Atmung uns krank macht",
+        "en": "denk_mal: The hyperventilating society – How unnatural breathing makes us ill",
+        "de": "denk_mal: Die hyperventilierende Gesellschaft – Wie eine unnatürlich gewordene Atmung uns krank macht",
+        "fr": "denk_mal : Die hyperventilierende Gesellschaft - Wie eine unnatürlich gewordene Atmung uns krank macht"
+      },
+      "startDate": "2027-03-24",
+      "endDate": "2027-03-24",
+      "startTime": "20:00",
+      "category": "Domande di società",
+      "venue": "Neubad",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/luzern/denk-mal-die-hyperventilierende-gesellschaft-wie-eine-unnatuerlich-gewordene-atmung-uns-krank-macht_AcN2Xg5",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Bireggstrasse 36",
+        "postalCode": "6003"
+      },
+      "geo": {
+        "lat": 47.0413416,
+        "lng": 8.3068189
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Atempraxis"
+      },
+      "sourceDescriptionHash": "a23ca9a69598b10becdfbfb2afb58f323c826b3d4858c03c84b6c0a390047e1d"
+    },
+    {
+      "id": "guidle:AsZ8QSy",
+      "title": "JOHNNY JANE (FR) À GENÈVE",
+      "titleByLocale": {
+        "it": "JOHNNY JANE (FR) À GENÈVE",
+        "en": "JOHNNY JANE (FR) IN GENEVA",
+        "de": "JOHNNY JANE (FR) IN GENF",
+        "fr": "(FR) GENÈVE"
+      },
+      "startDate": "2027-03-05",
+      "endDate": "2027-03-05",
+      "startTime": "20:00",
+      "category": "Pop generalmente",
+      "venue": "Le Rez-Usine",
+      "comune": "Genève",
+      "canton": "GE",
+      "url": "https://www.guidle.com/it/evenements/alternative/geneve/johnny-jane-fr-a-geneve_AsZ8QSy",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 30,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Place des Volontaires 4",
+        "postalCode": "1204"
+      },
+      "geo": {
+        "lat": 46.2039678,
+        "lng": 6.1358904
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Soldout Productions"
+      },
+      "sourceDescriptionHash": "e23206f5c0551c4110bd405933270df441710c688101603b14883d9a10299964"
+    },
+    {
+      "id": "guidle:AFPCsf3",
+      "title": "ZED (FR)",
+      "titleByLocale": {
+        "it": "ZED (FR)",
+        "en": "ZED (FR)",
+        "de": "ZED (FR)",
+        "fr": "ZED (FRANÇAIS)"
+      },
+      "startDate": "2027-02-05",
+      "endDate": "2027-02-05",
+      "startTime": "20:00",
+      "category": "Rap",
+      "venue": "Le Rez-Usine",
+      "canton": "GE",
+      "url": "https://www.guidle.com/it/evenements/alternative/geneve/zed-fr_AFPCsf3",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 35,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Place des Volontaires 4",
+        "postalCode": "1204"
+      },
+      "geo": {
+        "lat": 46.2039678,
+        "lng": 6.1358904
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Soldout Productions"
+      },
+      "sourceDescriptionHash": "ecca0c90dd169e5fc9ae67b458f72fb1299edd8f19c798b99aad873df4244526"
+    },
+    {
+      "id": "guidle:ArgBtGE",
+      "title": "JAZZY BAZZ",
+      "titleByLocale": {
+        "it": "JAZZY BAZZ",
+        "en": "JAZZY BAZZ",
+        "de": "JAZZY BAZZ",
+        "fr": "JAZZY BAZZ"
+      },
+      "startDate": "2027-04-08",
+      "endDate": "2027-04-08",
+      "startTime": "20:00",
+      "category": "Rap",
+      "venue": "Le Rez-Usine",
+      "canton": "GE",
+      "url": "https://www.guidle.com/it/evenements/alternative/geneve/jazzy-bazz_ArgBtGE",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 35,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Place des Volontaires 4",
+        "postalCode": "1204"
+      },
+      "geo": {
+        "lat": 46.2039678,
+        "lng": 6.1358904
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "7273f95f765f15d0e08cac8b87fdff286c78a777ab3ad55512c34a537765511c"
+    },
+    {
+      "id": "guidle:ANyP9EP",
+      "title": "La grande soirée du DOUBLAGE IMPROVISÉ",
+      "titleByLocale": {
+        "it": "La grande soirée du DOUBLAGE IMPROVISÉ",
+        "en": "La grande soirée du DOUBLAGE IMPROVISÉ",
+        "de": "La grande soirée du DOUBLAGE IMPROVISÉ",
+        "fr": "La grande soirée du DOUBLAGE IMPROVISÉ"
+      },
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-06",
+      "startTime": "21:00",
+      "category": "Altri eventi",
+      "venue": "Nouveau Monde",
+      "canton": "FR",
+      "url": "https://www.guidle.com/it/evenements/alternative/fribourg/la-grande-soiree-du-doublage-improvise_ANyP9EP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 14,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Esplanade de l'Ancienne-Gare 3",
+        "postalCode": "1700"
+      },
+      "geo": {
+        "lat": 46.802021,
+        "lng": 7.150301
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Adrien Laplana"
+        },
+        {
+          "name": "Nina Cachelin"
+        },
+        {
+          "name": "Eric Lecoultre"
+        }
+      ],
+      "sourceDescriptionHash": "985433d3b27e81130a2fd182bcde5f76cf671054eddec25505149b2dd926fb5e"
+    },
+    {
+      "id": "guidle:ApH73CL",
+      "title": "La grande soirée du DOUBLAGE IMPROVISÉ",
+      "titleByLocale": {
+        "it": "La grande soirée du DOUBLAGE IMPROVISÉ",
+        "en": "La grande soirée du DOUBLAGE IMPROVISÉ",
+        "de": "La grande soirée du DOUBLAGE IMPROVISÉ",
+        "fr": "La grande soirée du DOUBLAGE IMPROVISÉ"
+      },
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-06",
+      "startTime": "19:00",
+      "category": "Altri eventi",
+      "venue": "Nouveau Monde",
+      "canton": "FR",
+      "url": "https://www.guidle.com/it/evenements/alternative/fribourg/la-grande-soiree-du-doublage-improvise_ApH73CL",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 14,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Esplanade de l'Ancienne-Gare 3",
+        "postalCode": "1700"
+      },
+      "geo": {
+        "lat": 46.802021,
+        "lng": 7.150301
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Adrien Laplana"
+        },
+        {
+          "name": "Nina Cachelin"
+        },
+        {
+          "name": "Eric Lecoultre"
+        }
+      ],
+      "sourceDescriptionHash": "985433d3b27e81130a2fd182bcde5f76cf671054eddec25505149b2dd926fb5e"
+    },
+    {
+      "id": "guidle:ApeHf2f",
+      "title": "Acht Eimer Hühnerherzen",
+      "titleByLocale": {
+        "it": "Acht Eimer Hühnerherzen",
+        "en": "Acht Eimer Hühnerherzen",
+        "de": "Acht Eimer Hühnerherzen",
+        "fr": "Acht Eimer Hühnerherzen"
+      },
+      "startDate": "2027-03-21",
+      "endDate": "2027-03-21",
+      "startTime": "19:30",
+      "category": "Punk",
+      "venue": "Schüür",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/luzern/acht-eimer-huehnerherzen_ApeHf2f",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Tribschenstrasse 1",
+        "postalCode": "6005"
+      },
+      "geo": {
+        "lat": 47.0445413,
+        "lng": 8.3113502
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3151a1cba5130f2ec7a8ff4c44d047d47dc48a4079c197fc865a8c71100c1ffb"
+    },
+    {
+      "id": "guidle:AexRibv",
+      "title": "Egopusher",
+      "titleByLocale": {
+        "it": "Egopusher",
+        "en": "Egopusher",
+        "de": "Egopusher",
+        "fr": "Egopusher"
+      },
+      "startDate": "2027-02-05",
+      "endDate": "2027-02-05",
+      "startTime": "20:30",
+      "category": "Sperimentale",
+      "venue": "Moods im Schiffbau",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/egopusher_AexRibv",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 38,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Schiffbaustrasse 6",
+        "postalCode": "8005"
+      },
+      "geo": {
+        "lat": 47.3888209,
+        "lng": 8.518645
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Violine"
+      },
+      "sourceDescriptionHash": "76b588b41dc24c5b4bd66152affce9a21546c78ea7c0cdccc9623912e0d0ade8"
+    },
+    {
+      "id": "guidle:A1wU3Y4",
+      "title": "Callout Factory",
+      "titleByLocale": {
+        "it": "Callout Factory",
+        "en": "Callout Factory",
+        "de": "Callout Factory",
+        "fr": "Callout Factory"
+      },
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-09",
+      "startTime": "14:00",
+      "category": "Altri eventi",
+      "venue": "Kaserne Basel",
+      "comune": "Basel",
+      "canton": "BS",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/basel/callout-factory_A1wU3Y4",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Klybeckstrasse 1b",
+        "postalCode": "4057"
+      },
+      "geo": {
+        "lat": 47.5638411,
+        "lng": 7.5911571
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d60c3025dc3ec42a2e2b46c5d97a0fa8d0022e19ba1256adea9d37411fa995c2"
+    },
+    {
+      "id": "guidle:AXWaGpe",
+      "title": "CHEF & THE GANG + BLISS!",
+      "titleByLocale": {
+        "it": "CHEF & THE GANG + BLISS!",
+        "en": "CHEF & THE GANG + BLISS!",
+        "de": "CHEF & THE GANG + BLISS!",
+        "fr": "CHEF & THE GANG + BLISS!"
+      },
+      "startDate": "2027-04-03",
+      "endDate": "2027-04-03",
+      "startTime": "19:00",
+      "category": "Rock generalmente",
+      "venue": "Pont Rouge",
+      "comune": "Monthey",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/events/alternative/monthey/chef-und-the-gang-bliss_AXWaGpe",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 52,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Avenue de la Plantaud 122",
+        "postalCode": "1870"
+      },
+      "geo": {
+        "lat": 46.250467,
+        "lng": 6.9643662
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "18566d0ffa660f9c9c2d76550800a21e7cb7ebcd1e2e49c87ac156b34a5b6d28"
+    },
+    {
+      "id": "guidle:ANUJrrh",
+      "title": "Ensemble contemporain de l'HEMU",
+      "titleByLocale": {
+        "it": "Ensemble contemporain de l'HEMU",
+        "en": "Ensemble contemporain de l'HEMU",
+        "de": "Ensemble contemporain de l'HEMU",
+        "fr": "Ensemble contemporain de l'HEMU"
+      },
+      "startDate": "2027-01-18",
+      "endDate": "2027-01-18",
+      "startTime": "19:00",
+      "category": "Musica moderna / seria",
+      "venue": "HEMU et Conservatoire de Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/evenements/alternative/lausanne/ensemble-contemporain-de-lhemu_ANUJrrh",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Rue de la Grotte 2",
+        "postalCode": "1003"
+      },
+      "geo": {
+        "lat": 46.5187116,
+        "lng": 6.6331526
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a0e4eb711d447d89f5cf0fc433f610f3437f90614baa58040742d6c2b8ef92af"
+    },
+    {
+      "id": "guidle:AZkhfvU",
+      "title": "Tomeka Reid Quartet",
+      "titleByLocale": {
+        "it": "Tomeka Reid Quartet",
+        "en": "Tomeka Reid Quartet",
+        "de": "Tomeka Reid Quartet",
+        "fr": "Tomeka Reid Quartet"
+      },
+      "startDate": "2027-01-24",
+      "endDate": "2027-01-24",
+      "startTime": "20:30",
+      "category": "Altri eventi",
+      "venue": "PROGR - Zentrum für Kulturproduktion",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/bern/tomeka-reid-quartet_AZkhfvU",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Waisenhausplatz 30",
+        "postalCode": "3011"
+      },
+      "geo": {
+        "lat": 46.9500693,
+        "lng": 7.4439467
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "213bf1cf751fdab6a308eda334893b9554057eb33c3cb143b98b80f03cfe3b2e"
+    },
+    {
+      "id": "guidle:AdUF5k6",
+      "title": "The Doors Alive",
+      "titleByLocale": {
+        "it": "The Doors Alive",
+        "en": "The Doors Alive",
+        "de": "The Doors Alive",
+        "fr": "The Doors Alive"
+      },
+      "startDate": "2027-04-23",
+      "endDate": "2027-04-23",
+      "startTime": "20:00",
+      "category": "Rock generalmente",
+      "venue": "KiFF - Kultur in der Futterfabrik",
+      "comune": "Aarau",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/aarau/the-doors-alive_AdUF5k6",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Tellistrasse 118",
+        "postalCode": "5000"
+      },
+      "geo": {
+        "lat": 47.3987436,
+        "lng": 8.0638402
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6ccf71a11dfcd906f6e5731ed19a8fe15acaec109bb8e7329efe3c69753935a9"
+    },
+    {
+      "id": "guidle:AMKePcX",
+      "title": "MAEL&JONAS",
+      "titleByLocale": {
+        "it": "MAEL&JONAS",
+        "en": "MAEL&JONAS",
+        "de": "MAEL&JONAS",
+        "fr": "MAEL&JONAS"
+      },
+      "startDate": "2027-04-24",
+      "endDate": "2027-04-24",
+      "startTime": "20:00",
+      "category": "Rock generalmente",
+      "venue": "EXIL",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/mael-und-jonas_AMKePcX",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hardstrasse 245",
+        "postalCode": "8005"
+      },
+      "geo": {
+        "lat": 47.3882889,
+        "lng": 8.5193377
+      },
+      "recurring": false,
+      "organizer": {
+        "@type": "Organization",
+        "name": "Live NationMAEL&JONASHALSSCHMERZEN – Tour 2027Türöffnung: 19:00 UhrBeginn: 20:00 UhrEnde: ca"
+      },
+      "performer": [
+        {
+          "name": "MAEL"
+        },
+        {
+          "name": "JONAS"
+        }
+      ],
+      "sourceDescriptionHash": "4118ec76a913058b187701d3a6aa9d307eb8d83337f1b09776e4d7ed4ec384ac"
+    },
+    {
+      "id": "guidle:AC8uSv8",
+      "title": "Rahel Kraft und Sylvi Kretzschmar",
+      "titleByLocale": {
+        "it": "Rahel Kraft und Sylvi Kretzschmar",
+        "en": "Rahel Kraft und Sylvi Kretzschmar",
+        "de": "Rahel Kraft und Sylvi Kretzschmar",
+        "fr": "Rahel Kraft und Sylvi Kretzschmar"
+      },
+      "startDate": "2027-01-10",
+      "endDate": "2027-02-14",
+      "startTime": "11:00",
+      "category": "Sperimentale",
+      "venue": "Treffpunkt Abendkasse",
+      "comune": "Basel",
+      "canton": "BS",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/schweiz-ortsangabe-folgt/rahel-kraft-und-sylvi-kretzschmar_AC8uSv8",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Klybeckstrasse 1b"
+      },
+      "geo": {
+        "lat": 47.5638411,
+        "lng": 7.5911571
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Beats"
+        },
+        {
+          "name": "Megafonen"
+        }
+      ],
+      "sourceDescriptionHash": "5138cf94566d0651f66b4a520c6c47890654302254eb75a07361b61ee4f0d38a"
+    },
+    {
+      "id": "guidle:AhErsZ4",
+      "title": "Last Exit & Burden City",
+      "titleByLocale": {
+        "it": "Last Exit & Burden City",
+        "en": "Last Exit & Burden City",
+        "de": "Last Exit & Burden City",
+        "fr": "Last Exit & Burden City"
+      },
+      "startDate": "2027-02-12",
+      "endDate": "2027-02-12",
+      "startTime": "20:30",
+      "category": "Indipendente / Alternative Rock",
+      "venue": "Jazz Chälli",
+      "comune": "Visp",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/visp/last-exit-und-burden-city_AhErsZ4",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Fülagasse 2",
+        "postalCode": "3930"
+      },
+      "geo": {
+        "lat": 46.2901638,
+        "lng": 7.8820886
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "@type": "PerformingGroup",
+          "name": "Berner Band"
+        },
+        {
+          "name": "Stoner Rock"
+        }
+      ],
+      "sourceDescriptionHash": "bba5b747205e9f16079883ee830a9e5b2b3de2e072ddcb2be71ca9a733f0d4f2"
+    },
+    {
+      "id": "guidle:AwbXBhH",
+      "title": "RAMZEY",
+      "titleByLocale": {
+        "it": "RAMZEY",
+        "en": "RAMZEY",
+        "de": "RAMZEY",
+        "fr": "RAMZEY"
+      },
+      "startDate": "2027-04-15",
+      "endDate": "2027-04-15",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "EXIL",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/ramzey_AwbXBhH",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hardstrasse 245",
+        "postalCode": "8005"
+      },
+      "geo": {
+        "lat": 47.3882889,
+        "lng": 8.5193377
+      },
+      "recurring": false,
+      "organizer": {
+        "@type": "Organization",
+        "name": "Live NationRAMZEYJAGDSAISON - LIVE 2027Türöffnung: 19:00 UhrBeginn: 20:00 UhrEnde: ca"
+      },
+      "sourceDescriptionHash": "94acb40f857f1b6e976edc99a9d2bf7c8e7f0fb73161711193cbcc2db373c3b0"
+    },
+    {
+      "id": "guidle:APSLRYw",
+      "title": "Back to the Roots w/ DJ Cisco",
+      "titleByLocale": {
+        "it": "Back to the Roots w/ DJ Cisco",
+        "en": "Back to the Roots w/ DJ Cisco",
+        "de": "Back to the Roots w/ DJ Cisco",
+        "fr": "Back to the Roots w/ DJ Cisco"
+      },
+      "startDate": "2027-05-07",
+      "endDate": "2027-05-07",
+      "startTime": "21:00",
+      "category": "Altri eventi",
+      "venue": "Gaskessel",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/bern/back-to-the-roots-w-dj-cisco_APSLRYw",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Sandrainstrasse 25",
+        "postalCode": "3007"
+      },
+      "geo": {
+        "lat": 46.9383456,
+        "lng": 7.4424018
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "87a7f95293bb2e18724ef838c012cb143c30c42c51e11b95a0da949875aa2f66"
+    },
+    {
+      "id": "guidle:AQfiVvi",
+      "title": "Back to the Roots w/ La Petrita und Bijin",
+      "titleByLocale": {
+        "it": "Back to the Roots w/ La Petrita und Bijin",
+        "en": "Back to the Roots w/ La Petrita und Bijin",
+        "de": "Back to the Roots w/ La Petrita und Bijin",
+        "fr": "Back to the Roots w/ La Petrita und Bijin"
+      },
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-08",
+      "startTime": "21:00",
+      "category": "Altri eventi",
+      "venue": "Gaskessel",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/bern/back-to-the-roots-w-la-petrita-und-bijin_AQfiVvi",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Sandrainstrasse 25",
+        "postalCode": "3007"
+      },
+      "geo": {
+        "lat": 46.9383456,
+        "lng": 7.4424018
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8620a8ca71a61da49a5552141874d481c463f45e5205594ea1615c299d0c46be"
+    },
+    {
+      "id": "guidle:AhqYnXn",
+      "title": "«Absofuckinglutely»: Sexpubquiz",
+      "titleByLocale": {
+        "it": "«Absofuckinglutely»: Sexpubquiz",
+        "en": "«Absofuckinglutely»: Sexpubquiz",
+        "de": "«Absofuckinglutely»: Sexpubquiz",
+        "fr": "«Absofuckinglutely»: Sexpubquiz"
+      },
+      "startDate": "2027-05-13",
+      "endDate": "2027-05-13",
+      "startTime": "19:00",
+      "category": "Altri eventi",
+      "venue": "Neubad",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/luzern/absofuckinglutely-sexpubquiz_AhqYnXn",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Bireggstrasse 36",
+        "postalCode": "6003"
+      },
+      "geo": {
+        "lat": 47.0413416,
+        "lng": 8.3068189
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3e366a02ebb391ab42c87203eca3def8a25b5b1fb20ab285ddcfc2319827851a"
+    },
+    {
+      "id": "guidle:ATpuS97",
+      "title": "«Absofuckinglutely»: Sexpubquiz",
+      "titleByLocale": {
+        "it": "«Absofuckinglutely»: Sexpubquiz",
+        "en": "«Absofuckinglutely»: Sexpubquiz",
+        "de": "«Absofuckinglutely»: Sexpubquiz",
+        "fr": "«Absofuckinglutely»: Sexpubquiz"
+      },
+      "startDate": "2027-02-18",
+      "endDate": "2027-02-18",
+      "startTime": "19:00",
+      "category": "Altri eventi",
+      "venue": "Neubad",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/luzern/absofuckinglutely-sexpubquiz_ATpuS97",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Bireggstrasse 36",
+        "postalCode": "6003"
+      },
+      "geo": {
+        "lat": 47.0413416,
+        "lng": 8.3068189
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3e366a02ebb391ab42c87203eca3def8a25b5b1fb20ab285ddcfc2319827851a"
+    },
+    {
+      "id": "guidle:ArkXpcG",
+      "title": "Boondawg",
+      "titleByLocale": {
+        "it": "Boondawg",
+        "en": "Boondawg",
+        "de": "Boondawg",
+        "fr": "Boondawg"
+      },
+      "startDate": "2027-05-21",
+      "endDate": "2027-05-21",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "EXIL",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/boondawg_ArkXpcG",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hardstrasse 245",
+        "postalCode": "8005"
+      },
+      "geo": {
+        "lat": 47.3882889,
+        "lng": 8.5193377
+      },
+      "recurring": false,
+      "organizer": {
+        "@type": "Organization",
+        "name": "Live NationBoondawg10 LAP TOURTüröffnung: 19:00 UhrBeginn: 20:00 UhrEnde: ca"
+      },
+      "sourceDescriptionHash": "137b3d2b231d6bb11b40e8e1701b402729c1c5dc6439cd9dd6cd364ed9f0cf35"
+    },
+    {
+      "id": "guidle:ALbFcuK",
+      "title": "Sivilian: EP Taufe I Gaskessel Bern",
+      "titleByLocale": {
+        "it": "Sivilian: EP Taufe I Gaskessel Bern",
+        "en": "Sivilian: EP Taufe I Gaskessel Bern",
+        "de": "Sivilian: EP Taufe I Gaskessel Bern",
+        "fr": "Sivilian: EP Taufe I Gaskessel Bern"
+      },
+      "startDate": "2027-03-04",
+      "endDate": "2027-03-04",
+      "startTime": "20:30",
+      "category": "Pop generalmente",
+      "venue": "Gaskessel",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/bern/sivilian-ep-taufe-i-gaskessel-bern_ALbFcuK",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Sandrainstrasse 25",
+        "postalCode": "3007"
+      },
+      "geo": {
+        "lat": 46.9383456,
+        "lng": 7.4424018
+      },
+      "recurring": false,
+      "performer": {
+        "name": "EP"
+      },
+      "sourceDescriptionHash": "8a3e925536cf6df36c5478af687e338d278a2d3b202b42bdd03bcc72507e82ce"
+    },
+    {
+      "id": "guidle:ABukmGt",
+      "title": "denk_mal: Wie geht Kunstmarkt? Akteure, Mechanismen und die Regeln eines intransparenten Systems",
+      "titleByLocale": {
+        "it": "denk_mal: Wie geht Kunstmarkt? Akteure, Mechanismen und die Regeln eines intransparenten Systems",
+        "en": "denk_mal: Wie geht Kunstmarkt? Akteure, Mechanismen und die Regeln eines intransparenten Systems",
+        "de": "denk_mal: Wie geht Kunstmarkt? Akteure, Mechanismen und die Regeln eines intransparenten Systems",
+        "fr": "denk_mal: Wie geht Kunstmarkt? Akteure, Mechanismen und die Regeln eines intransparenten Systems"
+      },
+      "startDate": "2027-01-13",
+      "endDate": "2027-01-13",
+      "startTime": "20:00",
+      "category": "L'arte in generale",
+      "venue": "Neubad",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/luzern/denk-mal-wie-geht-kunstmarkt-akteure-mechanismen-und-die-regeln-eines-intransparenten-systems_ABukmGt",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Bireggstrasse 36",
+        "postalCode": "6003"
+      },
+      "geo": {
+        "lat": 47.0413416,
+        "lng": 8.3068189
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "84e6849199138714a1e5d54e8a681be0f0f03761aa16ea3988082fdd95ad0792"
+    },
+    {
+      "id": "guidle:ANk4cmJ",
+      "title": "THE JAMMIN‘ BAND",
+      "titleByLocale": {
+        "it": "THE JAMMIN‘ BAND",
+        "en": "THE JAMMIN‘ BAND",
+        "de": "THE JAMMIN‘ BAND",
+        "fr": "THE JAMMIN‘ BAND"
+      },
+      "startDate": "2027-02-12",
+      "endDate": "2027-02-12",
+      "startTime": "21:00",
+      "category": "Funk",
+      "venue": "Cafe Bar Mokka",
+      "comune": "Thun",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/thun/the-jammin-band_ANk4cmJ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 35,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Allmendstrasse 14",
+        "postalCode": "3600"
+      },
+      "geo": {
+        "lat": 46.7598376,
+        "lng": 7.6238785
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Diese Geschichte"
+        },
+        {
+          "name": "Charakter"
+        },
+        {
+          "name": "VIEL SPIELFREUDE"
+        }
+      ],
+      "sourceDescriptionHash": "1cf4ee620408087afd0be29b980734e547d0f561583a6e2bd611885b574818c2"
+    },
+    {
+      "id": "guidle:AaYbw7U",
+      "title": "Blind Channel (FI) - PAINSTREAM TOUR",
+      "titleByLocale": {
+        "it": "Blind Channel (FI) - PAINSTREAM TOUR",
+        "en": "Blind Channel (FI) - PAINSTREAM TOUR",
+        "de": "Blind Channel (FI) - PAINSTREAM TOUR",
+        "fr": "Blind Channel (FI) - PAINSTREAM TOUR"
+      },
+      "startDate": "2027-02-19",
+      "endDate": "2027-02-19",
+      "startTime": "19:30",
+      "category": "Rock generalmente",
+      "venue": "Jugendkulturhaus Dynamo",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/blind-channel-fi-painstream-tour_AaYbw7U",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 45.9,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Wasserwerkstrasse 21",
+        "postalCode": "8006"
+      },
+      "geo": {
+        "lat": 47.3830642,
+        "lng": 8.539633
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Dark Side"
+        },
+        {
+          "name": "Exit Emotions"
+        },
+        {
+          "name": "Blind Channel"
+        },
+        {
+          "name": "Jahren"
+        }
+      ],
+      "sourceDescriptionHash": "074d2ed95f1bb8a04318f1e8688054d66374a26aa21c74ce639b1975f3637824"
+    },
+    {
+      "id": "guidle:AkxDiDC",
+      "title": "Zauber (FR) + Kristallkugel (CH)",
+      "titleByLocale": {
+        "it": "Zauber (FR) + Kristallkugel (CH)",
+        "en": "Spell (FR) + Crystal Ball (CH)",
+        "de": "Zauber (FR) + Kristallkugel (CH)",
+        "fr": "Sortilège (FR) + Crystal Ball (CH)"
+      },
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-13",
+      "startTime": "19:00",
+      "category": "Altri eventi",
+      "venue": "Le Port Franc",
+      "comune": "Sion",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/evenements/alternative/sion/sortilege-fr-crystal-ball-ch_AkxDiDC",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "availability": "https://schema.org/InStock",
+        "validFrom": "2026-08-19T11:29:17+02:00",
+        "url": "https://infomaniak.events/fr-ch/concerts/sortilege-fr-crystal-ball-ch/133d4693-6436-41a7-9531-c23070bf2e52/events/397672",
+        "amount": 19,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "booking-page"
+      },
+      "address": {
+        "street": "Route de Riddes 85",
+        "postalCode": "1950"
+      },
+      "geo": {
+        "lat": 46.2218666,
+        "lng": 7.3681163
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ca9970f023eb43bf8235ed12a964dee3140c29759187afb51334339fada239bf"
+    },
+    {
+      "id": "guidle:A8BX4aY",
+      "title": "Evil Invaders, Exhorder and Heathen",
+      "titleByLocale": {
+        "it": "Evil Invaders, Exhorder and Heathen",
+        "en": "Evil Invaders, Exhorder and Heathen",
+        "de": "Evil Invaders, Exhorder and Heathen",
+        "fr": "Evil Invaders, Exhorder and Heathen"
+      },
+      "startDate": "2027-03-17",
+      "endDate": "2027-03-17",
+      "startTime": "18:30",
+      "category": "Metal / Hardcore",
+      "venue": "Jugendkulturhaus Dynamo",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/evil-invaders-exhorder-and-heathen_A8BX4aY",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 48.1,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Wasserwerkstrasse 21",
+        "postalCode": "8006"
+      },
+      "geo": {
+        "lat": 47.3830325,
+        "lng": 8.5396693
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "81b5abd6198c6e65129b4201088556fcc519778d8d67d0e669d59be57150b0c1"
+    },
+    {
+      "id": "guidle:AhaCVtu",
+      "title": "Heather Nova (BMU)",
+      "titleByLocale": {
+        "it": "Heather Nova (BMU)",
+        "en": "Heather Nova (BMU)",
+        "de": "Heather Nova (BMU)",
+        "fr": "Heather Nova (BMU)"
+      },
+      "startDate": "2027-03-04",
+      "endDate": "2027-03-04",
+      "startTime": "20:30",
+      "category": "Pop generalmente",
+      "venue": "Bogen F",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/heather-nova-bmu_AhaCVtu",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 50,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Viaduktstrasse 97",
+        "postalCode": "8005"
+      },
+      "geo": {
+        "lat": 47.3847733,
+        "lng": 8.5208588
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Sanftmut"
+        },
+        {
+          "name": "Cello"
+        }
+      ],
+      "sourceDescriptionHash": "e1efbfd577917758ea32dbbaac16a4601527fe1610ff18a44e8d56a2eb536ee7"
+    },
+    {
+      "id": "guidle:AGShpB4",
+      "title": "Palinstar",
+      "titleByLocale": {
+        "it": "Palinstar",
+        "en": "Palinstar",
+        "de": "Palinstar",
+        "fr": "Palinstar"
+      },
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-20",
+      "startTime": "20:45",
+      "category": "Altri eventi",
+      "venue": "Helsinki Klub",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/palinstar_AGShpB4",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Geroldstrasse 35",
+        "postalCode": "8005"
+      },
+      "geo": {
+        "lat": 47.3859392,
+        "lng": 8.5183004
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "b0199564039e501228d6467519c05e8fff72a74c8925f9584dfc53ff7b9a7d1f"
+    },
+    {
+      "id": "guidle:Ajtuj9Z",
+      "title": "DITTER (FR) + CC FANTASY (CH)",
+      "titleByLocale": {
+        "it": "DITTER (FR) + CC FANTASY (CH)",
+        "en": "DITTER (FR) + CC FANTASY (CH)",
+        "de": "DITTER (FR) + CC FANTASY (CH)",
+        "fr": "DITTER (FR) + CC FANTASY (CH)"
+      },
+      "startDate": "2027-02-12",
+      "endDate": "2027-02-12",
+      "startTime": "20:00",
+      "category": "Punk",
+      "venue": "Queen Kong Club",
+      "comune": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.guidle.com/it/evenements/alternative/neuchatel/ditter-fr-cc-fantasy-ch_Ajtuj9Z",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Quai Philippe-Godet 20",
+        "postalCode": "2000"
+      },
+      "geo": {
+        "lat": 46.9892306,
+        "lng": 6.9218011
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c40ded41f46ff2c45c6c5289e32e8c7017e3c667d0be6c2e7512316c468643bf"
+    },
+    {
+      "id": "guidle:ABVHdr5",
+      "title": "The Pineapple Thief - Far and Wide - European Tour 2027",
+      "titleByLocale": {
+        "it": "The Pineapple Thief - Far and Wide - European Tour 2027",
+        "en": "The Pineapple Thief - Far and Wide - European Tour 2027",
+        "de": "The Pineapple Thief - Far and Wide - European Tour 2027",
+        "fr": "The Pineapple Thief - Far and Wide - European Tour 2027"
+      },
+      "startDate": "2027-04-20",
+      "endDate": "2027-04-20",
+      "startTime": "20:30",
+      "category": "Rock generalmente",
+      "venue": "Jugendkulturhaus Dynamo",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/the-pineapple-thief-far-and-wide-european-tour-2027_ABVHdr5",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 50.1,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Wasserwerkstrasse 21",
+        "postalCode": "8006"
+      },
+      "geo": {
+        "lat": 47.3830325,
+        "lng": 8.5396693
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "312dfce5a42e5da433fe3af008de9bca67b3d51c92203cefca2700b91aeebb12"
+    },
+    {
+      "id": "guidle:AGRQxk5",
+      "title": "Signs Of The Swarm",
+      "titleByLocale": {
+        "it": "Signs Of The Swarm",
+        "en": "Signs Of The Swarm",
+        "de": "Signs Of The Swarm",
+        "fr": "Signs Of The Swarm"
+      },
+      "startDate": "2027-02-22",
+      "endDate": "2027-02-22",
+      "startTime": "18:30",
+      "category": "Metal / Hardcore",
+      "venue": "Jugendkulturhaus Dynamo",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/signs-of-the-swarm_AGRQxk5",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Wasserwerkstrasse 21",
+        "postalCode": "8006"
+      },
+      "geo": {
+        "lat": 47.3830325,
+        "lng": 8.5396693
+      },
+      "recurring": false,
+      "organizer": {
+        "@type": "Organization",
+        "name": "Live NationSigns Of The SwarmEuropean Tour 2027Support: Ten56Oceans Ate AlaskaFace YourselfTüröffnung: 18:00 UhrBeginn: 18:30 UhrEnde: ca"
+      },
+      "sourceDescriptionHash": "9eb5d155008f14a359564dfb4ab9498a5907d37fdfa3d522621ce2c3e32f2d7a"
+    },
+    {
+      "id": "guidle:AKjLUDh",
+      "title": "Fortuna Ehrenfeld",
+      "titleByLocale": {
+        "it": "Fortuna Ehrenfeld",
+        "en": "Fortuna Ehrenfeld",
+        "de": "Fortuna Ehrenfeld",
+        "fr": "Fortuna Ehrenfeld"
+      },
+      "startDate": "2027-04-23",
+      "endDate": "2027-04-23",
+      "startTime": "20:00",
+      "category": "Pop generalmente",
+      "venue": "Jugendkulturhaus Dynamo",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/fortuna-ehrenfeld_AKjLUDh",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 53.2,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Wasserwerkstrasse 21",
+        "postalCode": "8006"
+      },
+      "geo": {
+        "lat": 47.3830642,
+        "lng": 8.539633
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Fortuna Ehrenfeld"
+      },
+      "sourceDescriptionHash": "407d6d578701cdb237b906bd323bfb97156ca939522a6926e8fb800f9f5219d3"
+    },
+    {
+      "id": "guidle:AJf98gF",
+      "title": "LAIBACH (SI)",
+      "titleByLocale": {
+        "it": "LAIBACH (SI)",
+        "en": "LAIBACH (SI)",
+        "de": "LAIBACH (SI)",
+        "fr": "LAIBACH (SI)"
+      },
+      "startDate": "2027-02-17",
+      "endDate": "2027-02-17",
+      "startTime": "21:00",
+      "category": "Pop generalmente",
+      "venue": "Gaswerk Kulturzentrum",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/winterthur/laibach-si_AJf98gF",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 23,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Untere Schöntalstrasse 19",
+        "postalCode": "8406"
+      },
+      "geo": {
+        "lat": 47.4945654,
+        "lng": 8.7077457
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Opus Dei Revisited"
+        },
+        {
+          "name": "MUSICK"
+        },
+        {
+          "name": "Wiyaala"
+        }
+      ],
+      "sourceDescriptionHash": "0e848a419a595030b33647a9f94f50a33bcb89ccec1df17a79b364bb9f89d2c4"
+    },
+    {
+      "id": "guidle:AvndQUG",
+      "title": "Formation Ableton Live sur scène",
+      "titleByLocale": {
+        "it": "Formation Ableton Live sur scène",
+        "en": "Formation Ableton Live sur scène",
+        "de": "Formation Ableton Live sur scène",
+        "fr": "Formation Ableton Live sur scène"
+      },
+      "startDate": "2027-01-13",
+      "endDate": "2027-01-13",
+      "startTime": "18:30",
+      "category": "Altri eventi",
+      "venue": "Case à Chocs",
+      "comune": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/neuchatel/formation-ableton-live-sur-scene_AvndQUG",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 50,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Quai Philippe-Godet 20",
+        "postalCode": "2000"
+      },
+      "geo": {
+        "lat": 46.9892165,
+        "lng": 6.9220002
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Tigran Hamasyan"
+        },
+        {
+          "@type": "PerformingGroup",
+          "name": "Erik Truffaz Quartet"
+        },
+        {
+          "name": "Taut"
+        },
+        {
+          "name": "Ripperton"
+        },
+        {
+          "name": "Tillman Ostendarp"
+        }
+      ],
+      "sourceDescriptionHash": "75f64c67114527f03900127f1eec458f5a64d464e6c09c434db8dc09c41888c9"
+    },
+    {
+      "id": "guidle:A7t1gLW",
+      "title": "Mad Foxes",
+      "titleByLocale": {
+        "it": "Mad Foxes",
+        "en": "Mad Foxes",
+        "de": "Mad Foxes",
+        "fr": "Mad Foxes"
+      },
+      "startDate": "2027-02-20",
+      "endDate": "2027-02-20",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Albani Music Club",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/winterthur/mad-foxes_A7t1gLW",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 12.5,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Steinberggasse 16",
+        "postalCode": "8400"
+      },
+      "geo": {
+        "lat": 47.4984843,
+        "lng": 8.7291693
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "af609e51de97098aca3bb0c6b6ff63c0ccaeebb504d610523cf8df9f49b604fb"
+    },
+    {
+      "id": "guidle:Ap5FWmK",
+      "title": "JusteNiels + Ilajan",
+      "titleByLocale": {
+        "it": "JusteNiels + Ilajan",
+        "en": "JusteNiels + Ilajan",
+        "de": "JusteNiels + Ilajan",
+        "fr": "JusteNiels + Ilajan"
+      },
+      "startDate": "2027-02-26",
+      "endDate": "2027-02-26",
+      "startTime": "21:00",
+      "category": "Altri eventi",
+      "venue": "Nouveau Monde",
+      "canton": "FR",
+      "url": "https://www.guidle.com/it/evenements/alternative/fribourg/justeniels_Ap5FWmK",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Esplanade de l'Ancienne-Gare 3",
+        "postalCode": "1700"
+      },
+      "geo": {
+        "lat": 46.802021,
+        "lng": 7.150301
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Songwriter"
+        },
+        {
+          "name": "Bühne"
+        }
+      ],
+      "sourceDescriptionHash": "e2e57f74d1aed30d6c185676322831c64f227293d33bd8751b80554f9cd13f1f"
+    },
+    {
+      "id": "guidle:ABQK2sw",
+      "title": "Sonic Matter: Hannu Lintu & Carolin Widmann",
+      "titleByLocale": {
+        "it": "Sonic Matter: Hannu Lintu & Carolin Widmann",
+        "en": "Sonic Matter: Hannu Lintu & Carolin Widmann",
+        "de": "Sonic Matter: Hannu Lintu & Carolin Widmann",
+        "fr": "Sonic Matter: Hannu Lintu & Carolin Widmann"
+      },
+      "startDate": "2027-02-25",
+      "endDate": "2027-02-25",
+      "startTime": "19:30",
+      "category": "Sperimentale",
+      "venue": "Tonhalle Zürich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/sonic-matter-hannu-lintu-und-carolin-widmann_ABQK2sw",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Claridenstrasse 7",
+        "postalCode": "8002"
+      },
+      "geo": {
+        "lat": 47.3659895,
+        "lng": 8.5379695
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a161a5ed69d64a4fe673d01871c84cb6ec809b55309bc80352cb6b9834e74243"
+    },
+    {
+      "id": "guidle:Abtu9yC",
+      "title": "MC Windhund (DE)",
+      "titleByLocale": {
+        "it": "MC Windhund (DE)",
+        "en": "MC Windhund (DE)",
+        "de": "MC Windhund (DE)",
+        "fr": "MC Windhund (DE)"
+      },
+      "startDate": "2027-02-13",
+      "endDate": "2027-02-13",
+      "startTime": "20:30",
+      "category": "Altri musica",
+      "venue": "Bogen F",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/mc-windhund-de_Abtu9yC",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 36.6,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Viaduktstrasse 97",
+        "postalCode": "8005"
+      },
+      "geo": {
+        "lat": 47.3847733,
+        "lng": 8.5208588
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "b54dcdbf64ccf8014657beea4354a53ba43777cbbd214584bf5eacf7478ed77f"
+    },
+    {
+      "id": "guidle:A8uprF6",
+      "title": "Milan Slick x Finja Kejo",
+      "titleByLocale": {
+        "it": "Milan Slick x Finja Kejo",
+        "en": "Milan Slick x Finja Kejo",
+        "de": "Milan Slick x Finja Kejo",
+        "fr": "Milan Slick x Finja Kejo"
+      },
+      "startDate": "2027-01-20",
+      "endDate": "2027-01-20",
+      "startTime": "20:30",
+      "category": "Altri eventi",
+      "venue": "PROGR - Zentrum für Kulturproduktion",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/bern/milan-slick-x-finja-kejo_A8uprF6",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Waisenhausplatz 30",
+        "postalCode": "3011"
+      },
+      "geo": {
+        "lat": 46.9500693,
+        "lng": 7.4439467
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Debüt-EP"
+      },
+      "sourceDescriptionHash": "4e7abae57c7193ac0553e4907b9e805bb18d9354193503820fc1300db01cd032"
+    },
+    {
+      "id": "guidle:AmeHabb",
+      "title": "Nachtstrom 116",
+      "titleByLocale": {
+        "it": "Nachtstrom 116",
+        "en": "Nachtstrom 116",
+        "de": "Nachtstrom 116",
+        "fr": "Nachtstrom 116"
+      },
+      "startDate": "2027-03-11",
+      "endDate": "2027-03-11",
+      "startTime": "21:00",
+      "category": "Sperimentale",
+      "venue": "Gare du Nord",
+      "canton": "BS",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/basel/nachtstrom-116_AmeHabb",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 5,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Schwarzwaldallee 200",
+        "postalCode": "4058"
+      },
+      "geo": {
+        "lat": 47.5673897,
+        "lng": 7.6070845
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c9ba7ff940b7d8fa7dc24e8d68c12a0f9009163f30dd3e6cbe74fa6074397474"
+    },
+    {
+      "id": "guidle:AYHa9RW",
+      "title": "Frozen Soul - No Place of Warmth Europe & UK 2027",
+      "titleByLocale": {
+        "it": "Frozen Soul - No Place of Warmth Europe & UK 2027",
+        "en": "Frozen Soul - No Place of Warmth Europe & UK 2027",
+        "de": "Frozen Soul - No Place of Warmth Europe & UK 2027",
+        "fr": "Frozen Soul - No Place of Warmth Europe & UK 2027"
+      },
+      "startDate": "2027-02-14",
+      "endDate": "2027-02-14",
+      "startTime": "18:00",
+      "category": "Metal / Hardcore",
+      "venue": "Jugendkulturhaus Dynamo",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/frozen-soul-no-place-of-warmth-europe-und-uk-2027_AYHa9RW",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 50.1,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Wasserwerkstrasse 21",
+        "postalCode": "8006"
+      },
+      "geo": {
+        "lat": 47.3830325,
+        "lng": 8.5396693
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Frozen Soul"
+      },
+      "sourceDescriptionHash": "bcabb3a10381528ee742ef3362eed201be6a1a167b2c079a17b8c00cb66510c7"
+    },
+    {
+      "id": "guidle:AeSYUgW",
+      "title": "The Legendary Pink Dots (UK)",
+      "titleByLocale": {
+        "it": "The Legendary Pink Dots (UK)",
+        "en": "The Legendary Pink Dots (UK)",
+        "de": "The Legendary Pink Dots (UK)",
+        "fr": "The Legendary Pink Dots (UK)"
+      },
+      "startDate": "2027-02-03",
+      "endDate": "2027-02-03",
+      "startTime": "20:30",
+      "category": "New Wave / Dark Wave",
+      "venue": "PTR - Post Tenebras Rock",
+      "canton": "GE",
+      "url": "https://www.guidle.com/it/evenements/alternative/geneve/the-legendary-pink-dots-uk_AeSYUgW",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Place des Volontaires 4",
+        "postalCode": "1204"
+      },
+      "geo": {
+        "lat": 46.203991,
+        "lng": 6.1363811
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a8d9ecaf6b2982a93276e7e50c05452013ff14358369394485f210a5c2bbd175"
+    },
+    {
+      "id": "guidle:AYUSt9K",
+      "title": "Girls in Hawaii",
+      "titleByLocale": {
+        "it": "Girls in Hawaii",
+        "en": "Girls in Hawaii",
+        "de": "Girls in Hawaii",
+        "fr": "Girls in Hawaii"
+      },
+      "startDate": "2027-03-27",
+      "endDate": "2027-03-27",
+      "startTime": "21:00",
+      "category": "Altri eventi",
+      "venue": "PROGR - Zentrum für Kulturproduktion",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/girls-in-hawaii_AYUSt9K",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 28,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Waisenhausplatz 30",
+        "postalCode": "3011"
+      },
+      "geo": {
+        "lat": 46.9500693,
+        "lng": 7.4439467
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4b39a5503e2550c9cb00d54ac9b98cdeaccd58d64bbb8899c83307a96188f568"
+    },
+    {
+      "id": "guidle:ApJbwQC",
+      "title": "La Face",
+      "titleByLocale": {
+        "it": "La Face",
+        "en": "La Face",
+        "de": "La Face",
+        "fr": "La Face"
+      },
+      "startDate": "2027-01-15",
+      "endDate": "2027-01-15",
+      "startTime": "20:30",
+      "category": "Sperimentale",
+      "venue": "Zollyphon",
+      "comune": "Zollikofen",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/suche/zollikofen/la-face_ApJbwQC",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Waldeckstrasse 12",
+        "postalCode": "3052"
+      },
+      "geo": {
+        "lat": 46.996137,
+        "lng": 7.4367488
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d82614043d9c95ce7b75fa404a86484f1db8de30e1edd8b06519d7ee366e42da"
+    },
+    {
+      "id": "guidle:AXc4vtq",
+      "title": "Lia Sells Fish",
+      "titleByLocale": {
+        "it": "Lia Sells Fish",
+        "en": "Lia Sells Fish",
+        "de": "Lia Sells Fish",
+        "fr": "Lia Sells Fish"
+      },
+      "startDate": "2027-01-29",
+      "endDate": "2027-01-29",
+      "startTime": "20:30",
+      "category": "Sperimentale",
+      "venue": "Zollyphon",
+      "comune": "Zollikofen",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/suche/zollikofen/lia-sells-fish_AXc4vtq",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Waldeckstrasse 12",
+        "postalCode": "3052"
+      },
+      "geo": {
+        "lat": 46.996137,
+        "lng": 7.4367488
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Performerin"
+      },
+      "sourceDescriptionHash": "0b9a5807c825e227938882826456daacb81e804f6ce62feaabd53e98595bd8db"
+    },
+    {
+      "id": "guidle:AJfWxwV",
+      "title": "LL Läuse",
+      "titleByLocale": {
+        "it": "LL Läuse",
+        "en": "LL Läuse",
+        "de": "LL Läuse",
+        "fr": "LL Läuse"
+      },
+      "startDate": "2027-02-19",
+      "endDate": "2027-02-19",
+      "startTime": "20:30",
+      "category": "Sperimentale",
+      "venue": "Zollyphon",
+      "comune": "Zollikofen",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/suche/zollikofen/ll-laeuse_AJfWxwV",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Waldeckstrasse 12",
+        "postalCode": "3052"
+      },
+      "geo": {
+        "lat": 46.996137,
+        "lng": 7.4367488
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6af512769a980d706b5840a5f6acee4f5d74f63e3a67fe03aa8a9d0b2a85e1fa"
+    },
+    {
+      "id": "guidle:AdW5BMi",
+      "title": "Ester Poly",
+      "titleByLocale": {
+        "it": "Ester Poly",
+        "en": "Ester Poly",
+        "de": "Ester Poly",
+        "fr": "Ester Poly"
+      },
+      "startDate": "2027-04-30",
+      "endDate": "2027-04-30",
+      "startTime": "20:30",
+      "category": "Sperimentale",
+      "venue": "Zollyphon",
+      "comune": "Zollikofen",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/suche/zollikofen/ester-poly_AdW5BMi",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Waldeckstrasse 12",
+        "postalCode": "3052"
+      },
+      "geo": {
+        "lat": 46.996137,
+        "lng": 7.4367488
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e9e26d5b85aed024d7547562e2bdc47ade5a411283d7c01207af542c70be57f8"
+    },
+    {
+      "id": "guidle:AWGjF4C",
+      "title": "Ghostkid - Follow The White Rabbit",
+      "titleByLocale": {
+        "it": "Ghostkid - Follow The White Rabbit",
+        "en": "Ghostkid - Follow The White Rabbit",
+        "de": "Ghostkid - Follow The White Rabbit",
+        "fr": "Ghostkid - Follow The White Rabbit"
+      },
+      "startDate": "2027-04-04",
+      "endDate": "2027-04-04",
+      "startTime": "18:00",
+      "category": "Altri musica",
+      "venue": "Jugendkulturhaus Dynamo",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/ghostkid-follow-the-white-rabbit_AWGjF4C",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 49.1,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Wasserwerkstrasse 21",
+        "postalCode": "8006"
+      },
+      "geo": {
+        "lat": 47.3830325,
+        "lng": 8.5396693
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Ghostkid"
+      },
+      "sourceDescriptionHash": "950c5133e693d2d0282c798d5814b6fdff5199253470198d8fc7f6dfc6beb6a9"
+    },
+    {
+      "id": "guidle:ARakCg8",
+      "title": "Get Well Soon (DE)",
+      "titleByLocale": {
+        "it": "Get Well Soon (DE)",
+        "en": "Get Well Soon (DE)",
+        "de": "Get Well Soon (DE)",
+        "fr": "Get Well Soon (DE)"
+      },
+      "startDate": "2027-02-20",
+      "endDate": "2027-02-20",
+      "startTime": "20:30",
+      "category": "Pop generalmente",
+      "venue": "Bogen F",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/get-well-soon-de_ARakCg8",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 43.9,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Viaduktstrasse 97",
+        "postalCode": "8005"
+      },
+      "geo": {
+        "lat": 47.3847733,
+        "lng": 8.5208588
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Get Well Soon"
+      },
+      "sourceDescriptionHash": "0ba0afecb8ea26f8d4e623fde3c98bcc8633410ee83c417fb3534235a5d0bd8b"
+    },
+    {
+      "id": "guidle:ABZZbKd",
+      "title": "VON WELT (D) / ANNA (SG)",
+      "titleByLocale": {
+        "it": "VON WELT (D) / ANNA (SG)",
+        "en": "VON WELT (D) / ANNA (SG)",
+        "de": "VON WELT (D) / ANNA (SG)",
+        "fr": "VON WELT (D) / ANNA (SG)"
+      },
+      "startDate": "2027-01-22",
+      "endDate": "2027-01-22",
+      "startTime": "21:00",
+      "category": "Rock generalmente",
+      "venue": "Grabenhalle",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/st-gallen/von-welt-d-anna-sg_ABZZbKd",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 13,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Unterer Graben 17",
+        "postalCode": "9000"
+      },
+      "geo": {
+        "lat": 47.4273375,
+        "lng": 9.3742055
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Matthias Engst"
+      },
+      "sourceDescriptionHash": "b92185be4c3bc909af18e1931e9cbb07deef8ef1f13c5a793b14e7dd0aacbe13"
+    },
+    {
+      "id": "guidle:AqRSWuW",
+      "title": "Jozo - Alli kenned de Jozo & de Jozo kennt nüt",
+      "titleByLocale": {
+        "it": "Jozo - Alli kenned de Jozo & de Jozo kennt nüt",
+        "en": "Jozo - Alli kenned de Jozo & de Jozo kennt nüt",
+        "de": "Jozo - Alli kenned de Jozo & de Jozo kennt nüt",
+        "fr": "Jozo - Alli kenned de Jozo & de Jozo kennt nüt"
+      },
+      "startDate": "2027-04-28",
+      "endDate": "2027-04-28",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Grabenhalle",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-gallen/jozo-alli-kenned-de-jozo-und-de-jozo-kennt-nuet_AqRSWuW",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Unterer Graben 17",
+        "postalCode": "9000"
+      },
+      "geo": {
+        "lat": 47.4273375,
+        "lng": 9.3742055
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "9869d50593bc1ebbe593012003a672d562bbeb611b3271b0574aed18e2d35d72"
+    },
+    {
+      "id": "guidle:AH9XTE2",
+      "title": "ARN&ARN - BROTHERS",
+      "titleByLocale": {
+        "it": "ARN&ARN - BROTHERS",
+        "en": "ARN&ARN - BROTHERS",
+        "de": "ARN&ARN - BROTHERS",
+        "fr": "ARN&ARN - BROTHERS"
+      },
+      "startDate": "2027-03-31",
+      "endDate": "2027-03-31",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Grabenhalle",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-gallen/arn-und-arn-brothers_AH9XTE2",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Unterer Graben 17",
+        "postalCode": "9000"
+      },
+      "geo": {
+        "lat": 47.4273375,
+        "lng": 9.3742055
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3168686ae757953e56487e29011b654515944a392136ccd38514a92962d4b911"
+    },
+    {
+      "id": "guidle:A5iFdxe",
+      "title": "Mongolischer Kehlgesang",
+      "titleByLocale": {
+        "it": "Mongolischer Kehlgesang",
+        "en": "Mongolischer Kehlgesang",
+        "de": "Mongolischer Kehlgesang",
+        "fr": "Mongolischer Kehlgesang"
+      },
+      "startDate": "2027-02-04",
+      "endDate": "2027-04-15",
+      "startTime": "18:00",
+      "category": "Sperimentale",
+      "venue": "Galotti",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/mongolischer-kehlgesang_A5iFdxe",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 320,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Hohlstrasse 290",
+        "postalCode": "8004"
+      },
+      "geo": {
+        "lat": 47.3832672,
+        "lng": 8.5147044
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Bayanzul Damdinsuren"
+      },
+      "sourceDescriptionHash": "4f17da2f9d1bb5c6e0aad453390e5be93fc93dede5095b6b4d7b605a1bd6ea4b"
+    },
+    {
+      "id": "guidle:AtbNWpG",
+      "title": "Albin Brun Quartett",
+      "titleByLocale": {
+        "it": "Albin Brun Quartett",
+        "en": "Albin Brun Quartett",
+        "de": "Albin Brun Quartett",
+        "fr": "Albin Brun Quartett"
+      },
+      "startDate": "2027-04-17",
+      "endDate": "2027-04-17",
+      "startTime": "20:15",
+      "category": "Organo a mano / Schwyzerörgeli",
+      "venue": "Kellertheater Bremgarten",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/bremgarten-ag/albin-brun-quartett_AtbNWpG",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 35,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Schellenhausplatz",
+        "postalCode": "5620"
+      },
+      "geo": {
+        "lat": 47.3512699,
+        "lng": 8.3434389
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Jazz"
+        },
+        {
+          "@type": "PerformingGroup",
+          "name": "Zum Quartett"
+        }
+      ],
+      "sourceDescriptionHash": "83217c80215e66d2a671fdc7e961e84a37b708b3635a57f1da123396e7344bf9"
+    },
+    {
+      "id": "guidle:AFqJXvx",
+      "title": "Spanish Love Songs",
+      "titleByLocale": {
+        "it": "Spanish Love Songs",
+        "en": "Spanish Love Songs",
+        "de": "Spanish Love Songs",
+        "fr": "Spanish Love Songs"
+      },
+      "startDate": "2027-02-03",
+      "endDate": "2027-02-03",
+      "startTime": "19:30",
+      "category": "Punk",
+      "venue": "Plaza Klub",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/spanish-love-songs_AFqJXvx",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Badenerstrasse 109",
+        "postalCode": "8004"
+      },
+      "geo": {
+        "lat": 47.3740855,
+        "lng": 8.5246346
+      },
+      "recurring": false,
+      "organizer": {
+        "@type": "Organization",
+        "name": "Live NationSpanish Love SongsThe Future Nausea TourSupport: Carly CosgroveSupport: Michael Cera PalinTüröffnung: 19:00 UhrBeginn: 19:30 UhrEnde: ca"
+      },
+      "sourceDescriptionHash": "647ad1ca5cc5af07052afc10c648319aace3bdcfe238140743a352cb71a9478b"
+    },
+    {
+      "id": "guidle:AHsb5jc",
+      "title": "Toushar • no mute • Das Dampfwalzenwalfisch",
+      "titleByLocale": {
+        "it": "Toushar • no mute • Das Dampfwalzenwalfisch",
+        "en": "Toushar • no mute • Das Dampfwalzenwalfisch",
+        "de": "Toushar • no mute • Das Dampfwalzenwalfisch",
+        "fr": "Toushar • no mute • Das Dampfwalzenwalfisch"
+      },
+      "startDate": "2027-01-30",
+      "endDate": "2027-01-30",
+      "startTime": "21:00",
+      "category": "Rock generalmente",
+      "venue": "Royal",
+      "comune": "Baden",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/baden/toushar-das-dampfwalzenwalfisch_AHsb5jc",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Bahnhofstrasse 39",
+        "postalCode": "5400"
+      },
+      "geo": {
+        "lat": 47.4781559,
+        "lng": 8.3086597
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "277a6f90d22a97e903ae47786520ac62d6c3f5ab7249b82de7174a09de31d12c"
+    },
+    {
+      "id": "guidle:AWntwu3",
+      "title": "Rigo und Rosa - Freunde fürs Leben",
+      "titleByLocale": {
+        "it": "Rigo und Rosa - Freunde fürs Leben",
+        "en": "Rigo und Rosa - Freunde fürs Leben",
+        "de": "Rigo und Rosa - Freunde fürs Leben",
+        "fr": "Rigo und Rosa - Freunde fürs Leben"
+      },
+      "startDate": "2027-01-16",
+      "endDate": "2027-01-16",
+      "startTime": "11:00",
+      "category": "Altri eventi",
+      "venue": "PROGR - Zentrum für Kulturproduktion",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/rigo-und-rosa-freunde-fuers-leben_AWntwu3",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 45.65,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Waisenhausplatz 30",
+        "postalCode": "3011"
+      },
+      "geo": {
+        "lat": 46.9500693,
+        "lng": 7.4439467
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Rigo"
+      },
+      "sourceDescriptionHash": "6bb25ab200e796d63cfffb781034032f86a4321f6ee925794c0a0b2ff53d4ca2"
+    },
+    {
+      "id": "guidle:A6xrbym",
+      "title": "Dirty Honey",
+      "titleByLocale": {
+        "it": "Dirty Honey",
+        "en": "Dirty Honey",
+        "de": "Dirty Honey",
+        "fr": "Dirty Honey"
+      },
+      "startDate": "2027-02-24",
+      "endDate": "2027-02-24",
+      "startTime": "20:00",
+      "category": "Rock generalmente",
+      "venue": "Jugendkulturhaus Dynamo",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/dirty-honey_A6xrbym",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 50.1,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Wasserwerkstrasse 21",
+        "postalCode": "8006"
+      },
+      "geo": {
+        "lat": 47.3830325,
+        "lng": 8.5396693
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Dirty Honey"
+        },
+        {
+          "name": "When I’m Gone"
+        },
+        {
+          "name": "KoRn"
+        }
+      ],
+      "sourceDescriptionHash": "5d1c810c57cfa1325d1352afbb9409b9dc61ddda111384046f0b48bbd7f6c292"
+    },
+    {
+      "id": "guidle:AxbuNT7",
+      "title": "Ditter",
+      "titleByLocale": {
+        "it": "Ditter",
+        "en": "Ditter",
+        "de": "Ditter",
+        "fr": "Ditter"
+      },
+      "startDate": "2027-02-11",
+      "endDate": "2027-02-11",
+      "startTime": "20:30",
+      "category": "Altri eventi",
+      "venue": "Le Romandie",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/lausanne/ditter_AxbuNT7",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Place de l'Europe 1A",
+        "postalCode": "1003"
+      },
+      "geo": {
+        "lat": 46.5201041,
+        "lng": 6.6313666
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c98f7f35a6434b77ee294d49c592cff51f8b6be5e7cbe4d3bd0eb7f8d764eafa"
+    },
+    {
+      "id": "guidle:AHLuDyk",
+      "title": "DITTER (FR) + SUPPORT",
+      "titleByLocale": {
+        "it": "DITTER (FR) + SUPPORT",
+        "en": "DITTER (FR) + SUPPORT",
+        "de": "DITTER (FR) + SUPPORT",
+        "fr": "DITTER (FR) + SUPPORT"
+      },
+      "startDate": "2027-02-11",
+      "endDate": "2027-02-11",
+      "startTime": "00:00",
+      "category": "Altri eventi",
+      "venue": "Le Romandie",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/events/this-that/lausanne/ditter-fr-support_AHLuDyk",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Place de l'Europe 1A",
+        "postalCode": "1003"
+      },
+      "geo": {
+        "lat": 46.5201041,
+        "lng": 6.6313666
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Pop"
+        },
+        {
+          "name": "Humor"
+        },
+        {
+          "name": "Zynismus"
+        }
+      ],
+      "sourceDescriptionHash": "8d6ff0c634583b0acfd0b821575270bf13c57c5e454de51f78e1c81fccc5a714"
+    },
+    {
+      "id": "guidle:AwUCYQE",
+      "title": "Offene Druckwerkstatt",
+      "titleByLocale": {
+        "it": "Offene Druckwerkstatt",
+        "en": "Offene Druckwerkstatt",
+        "de": "Offene Druckwerkstatt",
+        "fr": "Offene Druckwerkstatt"
+      },
+      "startDate": "2026-12-23",
+      "endDate": "2027-02-10",
+      "startTime": "18:00",
+      "category": "Stampa",
+      "venue": "Rote Fabrik",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/offene-druckwerkstatt_AwUCYQE",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Seestrasse 395",
+        "postalCode": "8038"
+      },
+      "geo": {
+        "lat": 47.3434576,
+        "lng": 8.5364789
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Roten Fabrik"
+      },
+      "sourceDescriptionHash": "a9f043528773bbd8fe60bd48441b5e03559d8ece64674e9cdb61e528d4c09ae0"
+    },
+    {
+      "id": "guidle:AKMNiFT",
+      "title": "Blutengel",
+      "titleByLocale": {
+        "it": "Blutengel",
+        "en": "Blutengel",
+        "de": "Blutengel",
+        "fr": "Blutengel"
+      },
+      "startDate": "2027-04-17",
+      "endDate": "2027-04-17",
+      "startTime": "20:00",
+      "category": "New Wave / Dark Wave",
+      "venue": "Z7 Konzertfabrik Pratteln",
+      "comune": "Pratteln",
+      "canton": "BL",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/pratteln/blutengel_AKMNiFT",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 51.55,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Kraftwerkstrasse 7",
+        "postalCode": "4133"
+      },
+      "geo": {
+        "lat": 47.5272918,
+        "lng": 7.6940638
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Blutengel"
+        },
+        {
+          "name": "Tänzerinnen"
+        },
+        {
+          "name": "Feuershow"
+        },
+        {
+          "name": "Licht"
+        },
+        {
+          "name": "Videokunst"
+        }
+      ],
+      "sourceDescriptionHash": "2be1c6915a11ad1a5b7210b19a7d0daea2ff325611a9b5fda874a15b025b25d8"
+    },
+    {
+      "id": "guidle:ASSP4Hu",
+      "title": "GOULAMAS'K (FR) + 8°6 CREW (FR) + SKARFACE (FR) + SIXYKA (FR/CH)",
+      "titleByLocale": {
+        "it": "GOULAMAS'K (FR) + 8°6 CREW (FR) + SKARFACE (FR) + SIXYKA (FR/CH)",
+        "en": "GOULAMAS'K (FR) + 8°6 CREW (FR) + SKARFACE (FR) + SIXYKA (FR/CH)",
+        "de": "GOULAMAS'K (FR) + 8°6 CREW (FR) + SKARFACE (FR) + SIXYKA (FR/CH)",
+        "fr": "GOULAMAS'K (FR) + 8°6 CREW (FR) + SKARFACE (FR) + SIXYKA (FR/CH)"
+      },
+      "startDate": "2027-01-29",
+      "endDate": "2027-01-29",
+      "startTime": "19:30",
+      "category": "Rock generalmente",
+      "venue": "Le Rez-Usine",
+      "canton": "GE",
+      "url": "https://www.guidle.com/it/evenements/alternative/geneve/goulamask-fr-86-crew-fr-skarface-fr-sixyka-frch_ASSP4Hu",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 28,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Place des Volontaires 4",
+        "postalCode": "1204"
+      },
+      "geo": {
+        "lat": 46.2039678,
+        "lng": 6.1358904
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "14735b24e6f1c7211e0c7257b627507feb8f85ed70fe3de4975e208002931d98"
+    },
+    {
+      "id": "guidle:AADZUPa",
+      "title": "The Good The Bad and The Zugly",
+      "titleByLocale": {
+        "it": "The Good The Bad and The Zugly",
+        "en": "The Good The Bad and The Zugly",
+        "de": "The Good The Bad and The Zugly",
+        "fr": "The Good The Bad and The Zugly"
+      },
+      "startDate": "2027-04-22",
+      "endDate": "2027-04-22",
+      "startTime": "20:00",
+      "category": "Punk",
+      "venue": "EXIL",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/the-good-the-bad-and-the-zugly_AADZUPa",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hardstrasse 245",
+        "postalCode": "8005"
+      },
+      "geo": {
+        "lat": 47.3882889,
+        "lng": 8.5193377
+      },
+      "recurring": false,
+      "organizer": {
+        "@type": "Organization",
+        "name": "Live NationThe Good The Bad and The ZuglyNovember Røws European TourSupport: HåndgemengTüröffnung: 19:00 UhrBeginn: 20:00 UhrEnde: ca"
+      },
+      "sourceDescriptionHash": "0dc9cbde2899d120055687233151e67e64be67478c99a85ac42b8804eb88ae29"
+    },
+    {
+      "id": "guidle:AEyx8xm",
+      "title": "Thundermother",
+      "titleByLocale": {
+        "it": "Thundermother",
+        "en": "Thundermother",
+        "de": "Thundermother",
+        "fr": "Thundermother"
+      },
+      "startDate": "2027-03-02",
+      "endDate": "2027-03-02",
+      "startTime": "20:00",
+      "category": "Hardrock",
+      "venue": "Jugendkulturhaus Dynamo",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/musik/zuerich/thundermother_AEyx8xm",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Wasserwerkstrasse 21",
+        "postalCode": "8006"
+      },
+      "geo": {
+        "lat": 47.3830325,
+        "lng": 8.5396693
+      },
+      "recurring": false,
+      "organizer": {
+        "@type": "Organization",
+        "name": "Live NationThundermotherMothers Of Thunder Tour 2027Support: BonafideTüröffnung: 19:00 UhrBeginn: 20:00 UhrEnde: ca"
+      },
+      "sourceDescriptionHash": "9beb77296acd79d2caaac4d6a28bc0505151f1ea86323d01419e821434b0268b"
+    },
+    {
+      "id": "guidle:Arb9irP",
+      "title": "Coroner - Special Guests: Samael | Support: Messiah",
+      "titleByLocale": {
+        "it": "Coroner - Special Guests: Samael | Support: Messiah",
+        "en": "Coroner - Special Guests: Samael | Support: Messiah",
+        "de": "Coroner - Special Guests: Samael | Support: Messiah",
+        "fr": "Coroner - Special Guests: Samael | Support: Messiah"
+      },
+      "startDate": "2027-04-17",
+      "endDate": "2027-04-17",
+      "startTime": "19:00",
+      "category": "Metal / Hardcore",
+      "venue": "KiFF - Kultur in der Futterfabrik",
+      "comune": "Aarau",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/musik/aarau/coroner-special-guests-samael-support-messiah_Arb9irP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 57.2,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Tellistrasse 118",
+        "postalCode": "5000"
+      },
+      "geo": {
+        "lat": 47.3987436,
+        "lng": 8.0638402
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Coroner"
+        },
+        {
+          "name": "Welt"
+        }
+      ],
+      "sourceDescriptionHash": "c9e0c6ec312b6f3eeacc326d1acbb0802c67cc024f3a4976dd3968885f40d673"
+    },
+    {
+      "id": "guidle:Aj7NpWQ",
+      "title": "90’S BABIES • LA GROSSE BRINGUE",
+      "titleByLocale": {
+        "it": "90’S BABIES • LA GROSSE BRINGUE",
+        "en": "90’S BABIES • LA GROSSE BRINGUE",
+        "de": "90’S BABIES • LA GROSSE BRINGUE",
+        "fr": "90’S BABIES • LA GROSSE BRINGUE"
+      },
+      "startDate": "2027-02-20",
+      "endDate": "2027-02-20",
+      "startTime": "20:30",
+      "category": "Altri eventi",
+      "venue": "Ned Music Club",
+      "comune": "Montreux",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/montreux/90s-babies-la-grosse-bringue_Aj7NpWQ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Rue du Marché 19",
+        "postalCode": "1820"
+      },
+      "geo": {
+        "lat": 46.4339072,
+        "lng": 6.9123413
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "04a9dba1140db6281d530b4433121d61e8acb697895e4e0c2267f008411ede7a"
+    },
+    {
+      "id": "guidle:AwDX44r",
+      "title": "René Binamé",
+      "titleByLocale": {
+        "it": "René Binamé",
+        "en": "René Binamé",
+        "de": "René Binamé",
+        "fr": "René Binamé"
+      },
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-26",
+      "startTime": "21:00",
+      "category": "Altri eventi",
+      "venue": "Musikzentrum Sedel",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/emmenbruecke/rene-biname_AwDX44r",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Sedelhof 2",
+        "postalCode": "6020"
+      },
+      "geo": {
+        "lat": 47.065225,
+        "lng": 8.2989581
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Chanson"
+        },
+        {
+          "name": "Folk"
+        }
+      ],
+      "sourceDescriptionHash": "1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634"
+    },
+    {
+      "id": "guidle:AMrHSXc",
+      "title": "Clap Your Hands Say Yeah (US) & Support",
+      "titleByLocale": {
+        "it": "Clap Your Hands Say Yeah (US) & Support",
+        "en": "Clap Your Hands Say Yeah (US) & Support",
+        "de": "Clap Your Hands Say Yeah (US) & Support",
+        "fr": "Clap Your Hands Say Yeah (US) & Support"
+      },
+      "startDate": "2027-02-09",
+      "endDate": "2027-02-09",
+      "startTime": "20:30",
+      "category": "Indipendente / Alternative Rock",
+      "venue": "Bogen F",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/clap-your-hands-say-yeah-us-und-support_AMrHSXc",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 40,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Viaduktstrasse 97",
+        "postalCode": "8005"
+      },
+      "geo": {
+        "lat": 47.3847733,
+        "lng": 8.5208588
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "775251027ff35fae92a342c8060754666f54fa6f025e4946ac24f7d7078251cc"
+    },
+    {
+      "id": "guidle:A147uXs",
+      "title": "Matilde Keizer: Lasagne im Bett",
+      "titleByLocale": {
+        "it": "Matilde Keizer: Lasagne im Bett",
+        "en": "Matilde Keizer: Lasagne im Bett",
+        "de": "Matilde Keizer: Lasagne im Bett",
+        "fr": "Matilde Keizer: Lasagne im Bett"
+      },
+      "startDate": "2027-02-20",
+      "endDate": "2027-02-20",
+      "startTime": "19:30",
+      "category": "Altri eventi",
+      "venue": "Neubad",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/luzern/matilde-keizer-lasagne-im-bett_A147uXs",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Bireggstrasse 36",
+        "postalCode": "6003"
+      },
+      "geo": {
+        "lat": 47.0413416,
+        "lng": 8.3068189
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6e4a7f6a36c5d6048d9fb5bec25ae7b6ee671451482a43d9b79a2b9a6b9f7232"
+    },
+    {
+      "id": "guidle:Ab3eYix",
+      "title": "Madison McFerrin",
+      "titleByLocale": {
+        "it": "Madison McFerrin",
+        "en": "Madison McFerrin",
+        "de": "Madison McFerrin",
+        "fr": "Madison McFerrin"
+      },
+      "startDate": "2027-02-24",
+      "endDate": "2027-02-24",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Albani Music Club",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/winterthur/madison-mcferrin_Ab3eYix",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 16,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Steinberggasse 16",
+        "postalCode": "8400"
+      },
+      "geo": {
+        "lat": 47.4984843,
+        "lng": 8.7291693
+      },
+      "recurring": false,
+      "performer": {
+        "name": "SCORPIO"
+      },
+      "sourceDescriptionHash": "bc6852628757d3dfc18400ca96624ec8aeae855349b3523c48857bfe3ea93e1a"
+    },
+    {
+      "id": "guidle:AZesZVr",
+      "title": "Jack Kays And His Band",
+      "titleByLocale": {
+        "it": "Jack Kays And His Band",
+        "en": "Jack Kays And His Band",
+        "de": "Jack Kays And His Band",
+        "fr": "Jack Kays And His Band"
+      },
+      "startDate": "2027-04-27",
+      "endDate": "2027-04-27",
+      "startTime": "19:30",
+      "category": "Indipendente / Alternative Rock",
+      "venue": "Plaza Klub",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/jack-kays-and-his-band_AZesZVr",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 39.8,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Badenerstrasse 109",
+        "postalCode": "8004"
+      },
+      "geo": {
+        "lat": 47.3740855,
+        "lng": 8.5246346
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Jack Kays"
+      },
+      "sourceDescriptionHash": "2b07ab22f247780771202c85b57e733c1ff4ba60a8df90e80ead73df6f1dbbd4"
+    },
+    {
+      "id": "guidle:ApN33fy",
+      "title": "LUSHE (FR) + SUPPORT",
+      "titleByLocale": {
+        "it": "LUSHE (FR) + SUPPORT",
+        "en": "LUSHE (FR) + SUPPORT",
+        "de": "LUSHE (FR) + SUPPORT",
+        "fr": "LUSHE (FR) + SUPPORT"
+      },
+      "startDate": "2027-03-25",
+      "endDate": "2027-03-25",
+      "startTime": "20:30",
+      "category": "Rap",
+      "venue": "Le Romandie",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/evenements/musique/lausanne/lushe-fr-support_ApN33fy",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Place de l'Europe 1A",
+        "postalCode": "1003"
+      },
+      "geo": {
+        "lat": 46.5201041,
+        "lng": 6.6313666
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4825b679d31db8f8569c6ea33d20468d1a3a1430de69d7ba9852a71352fbc154"
+    },
+    {
+      "id": "guidle:A6JnqR6",
+      "title": "THEODOR [DE] «Blue Heights Tour 2027»",
+      "titleByLocale": {
+        "it": "THEODOR [DE] «Blue Heights Tour 2027»",
+        "en": "THEODOR [DE] «Blue Heights Tour 2027»",
+        "de": "THEODOR [DE] «Blue Heights Tour 2027»",
+        "fr": "THEODOR [DE] «Blue Heights Tour 2027»"
+      },
+      "startDate": "2027-04-02",
+      "endDate": "2027-04-02",
+      "startTime": "20:00",
+      "category": "Pop generalmente",
+      "venue": "TapTab",
+      "canton": "SH",
+      "url": "https://www.guidle.com/it/veranstaltungen/musik/schaffhausen/theodor-de-blue-heights-tour-2027_A6JnqR6",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 14,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Baumgartenstrasse 19",
+        "postalCode": "8200"
+      },
+      "geo": {
+        "lat": 47.6944769,
+        "lng": 8.6362838
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "fb2d690e81f61046e5678e37098af09e5f4c07bab2c6e08532df8a2f3182636c"
+    },
+    {
+      "id": "guidle:A9ERkQt",
+      "title": "elin (CH)",
+      "titleByLocale": {
+        "it": "elin (CH)",
+        "en": "elin (CH)",
+        "de": "elin (CH)",
+        "fr": "elin (CH)"
+      },
+      "startDate": "2027-04-03",
+      "endDate": "2027-04-03",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Albani Music Club",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/winterthur/elin-ch_A9ERkQt",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 14,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Steinberggasse 16",
+        "postalCode": "8400"
+      },
+      "geo": {
+        "lat": 47.4984843,
+        "lng": 8.7291693
+      },
+      "recurring": false,
+      "performer": {
+        "name": "CH"
+      },
+      "sourceDescriptionHash": "2d78e1116af6fcf1dd0eddfc357917d7dba0f113fd23237fc88712c5355c438f"
+    },
+    {
+      "id": "guidle:AiabeZA",
+      "title": "Frau Lehmann (DE)",
+      "titleByLocale": {
+        "it": "Frau Lehmann (DE)",
+        "en": "Frau Lehmann (DE)",
+        "de": "Frau Lehmann (DE)",
+        "fr": "Frau Lehmann (DE)"
+      },
+      "startDate": "2027-02-27",
+      "endDate": "2027-02-27",
+      "startTime": "21:00",
+      "category": "Indipendente / Alternative Rock",
+      "venue": "Palace",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/st-gallen/frau-lehmann-de_AiabeZA",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Zwinglistrasse 3",
+        "postalCode": "9000"
+      },
+      "geo": {
+        "lat": 47.4266153,
+        "lng": 9.3731698
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ae17ab9cef52834a02c679db08ffb5c61906a34f6faa444d7ae89c95adfe885f"
+    },
+    {
+      "id": "guidle:AUXUrJB",
+      "title": "Forschungsfeld Vokal-Improvisation",
+      "titleByLocale": {
+        "it": "Forschungsfeld Vokal-Improvisation",
+        "en": "Forschungsfeld Vokal-Improvisation",
+        "de": "Forschungsfeld Vokal-Improvisation",
+        "fr": "Forschungsfeld Vokal-Improvisation"
+      },
+      "startDate": "2027-02-07",
+      "endDate": "2027-02-07",
+      "startTime": "10:00",
+      "category": "Sperimentale",
+      "venue": "Galotti",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/forschungsfeld-vokal-improvisation_AUXUrJB",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 170,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Hohlstrasse 290",
+        "postalCode": "8004"
+      },
+      "geo": {
+        "lat": 47.3832672,
+        "lng": 8.5147044
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Gabriela Krull"
+        },
+        {
+          "name": "Katrin Sauter"
+        },
+        {
+          "name": "Forschen"
+        }
+      ],
+      "sourceDescriptionHash": "7f8eb33b5b747d97e48bd81c304f2076af238d8c93b2563c94adfbe30ef8b7f2"
+    },
+    {
+      "id": "guidle:AwXUqdC",
+      "title": "beslik",
+      "titleByLocale": {
+        "it": "beslik",
+        "en": "beslik",
+        "de": "beslik",
+        "fr": "beslik"
+      },
+      "startDate": "2027-05-01",
+      "endDate": "2027-05-01",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "EXIL",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/beslik_AwXUqdC",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hardstrasse 245",
+        "postalCode": "8005"
+      },
+      "geo": {
+        "lat": 47.3882889,
+        "lng": 8.5193377
+      },
+      "recurring": false,
+      "organizer": {
+        "@type": "Organization",
+        "name": "Live NationbeslikALLES IST UNMÖGLICH TOUR 2027Türöffnung: 19:00 UhrBeginn: 20:00 UhrEnde: ca"
+      },
+      "sourceDescriptionHash": "9996878a361db95f9fa071ff2698bd7d464bd44a15bf24a2b1bcb76e96f7a1e8"
+    },
+    {
+      "id": "guidle:A14YJi2",
+      "title": "Flüchtige Gesänge",
+      "titleByLocale": {
+        "it": "Flüchtige Gesänge",
+        "en": "Flüchtige Gesänge",
+        "de": "Flüchtige Gesänge",
+        "fr": "Flüchtige Gesänge"
+      },
+      "startDate": "2027-01-14",
+      "endDate": "2027-01-14",
+      "startTime": "19:30",
+      "category": "Musica classica",
+      "venue": "Musikzentrum Brunnenhof",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/fluechtige-gesaenge_A14YJi2",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Brunnenhofstrasse 22",
+        "postalCode": "8057"
+      },
+      "geo": {
+        "lat": 47.4012314,
+        "lng": 8.5356684
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Sarah Maria Sun"
+        },
+        {
+          "name": "SopranSascha Armbruster"
+        },
+        {
+          "name": "SaxofonZoi Tsokanou"
+        },
+        {
+          "name": "LeitungCollegium Novum Zürich"
+        }
+      ],
+      "sourceDescriptionHash": "de55803e0a314883425d0cfff2cc7d3f7d86e5d2aa46ee9bb41f1ab09a3dead0"
+    },
+    {
+      "id": "guidle:AiiC2ny",
+      "title": "ARRABBIATA : CHEAPJEWELS (BE) + YANKA (FR) + BUTCH2BITCH (FR/CH)",
+      "titleByLocale": {
+        "it": "ARRABBIATA : CHEAPJEWELS (BE) + YANKA (FR) + BUTCH2BITCH (FR/CH)",
+        "en": "ARRABBIATA : CHEAPJEWELS (BE) + YANKA (FR) + BUTCH2BITCH (FR/CH)",
+        "de": "ARRABBIATA : CHEAPJEWELS (BE) + YANKA (FR) + BUTCH2BITCH (FR/CH)",
+        "fr": "ARRABBIATA : CHEAPJEWELS (BE) + YANKA (FR) + BUTCH2BITCH (FR/CH)"
+      },
+      "startDate": "2027-02-05",
+      "endDate": "2027-02-05",
+      "startTime": "22:00",
+      "category": "Rap",
+      "venue": "Case à Chocs",
+      "comune": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/neuchatel/arrabbiata-cheapjewels-be-tba_AiiC2ny",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Quai Philippe-Godet 20",
+        "postalCode": "2000"
+      },
+      "geo": {
+        "lat": 46.9892165,
+        "lng": 6.9220002
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "1363c45cd43b0508ea305c658ff38dc0d5e09ca7064164bce0affb302621f7e4"
+    },
+    {
+      "id": "guidle:Am2A82r",
+      "title": "Los Billtones",
+      "titleByLocale": {
+        "it": "Los Billtones",
+        "en": "Los Billtones",
+        "de": "Los Billtones",
+        "fr": "Los Billtones"
+      },
+      "startDate": "2027-02-11",
+      "endDate": "2027-02-11",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Albani Music Club",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/winterthur/los-billtones_Am2A82r",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 14,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Steinberggasse 16",
+        "postalCode": "8400"
+      },
+      "geo": {
+        "lat": 47.4984843,
+        "lng": 8.7291693
+      },
+      "recurring": false,
+      "performer": {
+        "@type": "PerformingGroup",
+        "name": "Zürcher Band"
+      },
+      "sourceDescriptionHash": "28996f479f2479cb4d0f835340e8e899194d6ffc929f04a8843d04649a5c648a"
+    },
+    {
+      "id": "guidle:AYT7Vdu",
+      "title": "LUSHE (FR) + SUPPORT",
+      "titleByLocale": {
+        "it": "LUSHE (FR) + SUPPORT",
+        "en": "LUSHE (FR) + SUPPORT",
+        "de": "LUSHE (FR) + SUPPORT",
+        "fr": "LUSHE (FR) + SUPPORT"
+      },
+      "startDate": "2027-03-25",
+      "endDate": "2027-03-25",
+      "startTime": "00:00",
+      "category": "Altri eventi",
+      "venue": "Le Romandie",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/events/this-that/lausanne/lushe-fr-support_AYT7Vdu",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Place de l'Europe 1A",
+        "postalCode": "1003"
+      },
+      "geo": {
+        "lat": 46.5201041,
+        "lng": 6.6313666
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "20662a6f59358aa2f815e4f27e24740385ab00533e5aa7f90f06121018cba91b"
+    },
+    {
+      "id": "guidle:AD8J8sn",
+      "title": "Los Fastidios + Herbärds",
+      "titleByLocale": {
+        "it": "Los Fastidios + Herbärds",
+        "en": "Los Fastidios + Herbärds",
+        "de": "Los Fastidios + Herbärds",
+        "fr": "Los Fastidios + Herbärds"
+      },
+      "startDate": "2027-02-13",
+      "endDate": "2027-02-13",
+      "startTime": "20:00",
+      "category": "Punk",
+      "venue": "Club Vaudeville",
+      "comune": "Lindau",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/lindau-bodensee/los-fastidios-herbaerds_AD8J8sn",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 28.5,
+        "currency": "EUR",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Von-Behring-Straße 6-8",
+        "postalCode": "88131"
+      },
+      "geo": {
+        "lat": 47.5513819,
+        "lng": 9.7228511
+      },
+      "recurring": false,
+      "performer": {
+        "@type": "PerformingGroup",
+        "name": "Band"
+      },
+      "sourceDescriptionHash": "305c699743d0d38866ca57c5ea94fce35a093e772713dfa5eb8d6c9be31d0040"
+    },
+    {
+      "id": "guidle:A3vwEGG",
+      "title": "KEO (UK) & Support",
+      "titleByLocale": {
+        "it": "KEO (UK) & Support",
+        "en": "KEO (UK) & Support",
+        "de": "KEO (UK) & Support",
+        "fr": "KEO (UK) & Support"
+      },
+      "startDate": "2027-04-14",
+      "endDate": "2027-04-14",
+      "startTime": "20:30",
+      "category": "Altri eventi",
+      "venue": "Bogen F",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/keo-uk-und-support_A3vwEGG",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 35,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Viaduktstrasse 97",
+        "postalCode": "8005"
+      },
+      "geo": {
+        "lat": 47.3847733,
+        "lng": 8.5208588
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "1f1d401af40dfb43dc4671125224701b0797978dc7ea30783aa4825f9f728036"
+    },
+    {
+      "id": "guidle:AVCy6ks",
+      "title": "Motorpsycho (NO)",
+      "titleByLocale": {
+        "it": "Motorpsycho (NO)",
+        "en": "Motorpsycho (NO)",
+        "de": "Motorpsycho (NO)",
+        "fr": "Motorpsycho (NO)"
+      },
+      "startDate": "2027-04-17",
+      "endDate": "2027-04-17",
+      "startTime": "20:00",
+      "category": "Indipendente / Alternative Rock",
+      "venue": "Le Port Franc",
+      "comune": "Sion",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/evenements/alternative/sion/motorpsycho_AVCy6ks",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "availability": "https://schema.org/InStock",
+        "validFrom": "2026-10-09T15:01:15+02:00",
+        "url": "https://infomaniak.events/fr-ch/concerts/motorpsycho-no/70465f8f-a2a1-4251-990d-397fdd660054/events/400973",
+        "amount": 17.5,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "booking-page"
+      },
+      "address": {
+        "street": "Route de Riddes 85",
+        "postalCode": "1950"
+      },
+      "geo": {
+        "lat": 46.2218666,
+        "lng": 7.3681163
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "76b05c1afcf34e086a0cd7e944bdaf0e6699cebafe6567121ef6970e843c559a"
+    },
+    {
+      "id": "guidle:At3HHeh",
+      "title": "cleopatrick",
+      "titleByLocale": {
+        "it": "cleopatrick",
+        "en": "cleopatrick",
+        "de": "cleopatrick",
+        "fr": "cleopatrick"
+      },
+      "startDate": "2027-03-03",
+      "endDate": "2027-03-03",
+      "startTime": "20:00",
+      "category": "Rock generalmente",
+      "venue": "Jugendkulturhaus Dynamo",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/musik/zuerich/cleopatrick_At3HHeh",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Wasserwerkstrasse 21",
+        "postalCode": "8006"
+      },
+      "geo": {
+        "lat": 47.3830325,
+        "lng": 8.5396693
+      },
+      "recurring": false,
+      "organizer": {
+        "@type": "Organization",
+        "name": "Live NationcleopatrickTüröffnung: 19:00 UhrBeginn: 20:00 UhrEnde: ca"
+      },
+      "sourceDescriptionHash": "a23dd5cea14e20bd6e621883b870427f80f52cf70244d55eff68bdb794aae782"
+    },
+    {
+      "id": "guidle:AqnGe9L",
+      "title": "Tricot-thé",
+      "titleByLocale": {
+        "it": "Tricot-thé",
+        "en": "Tricot-thé",
+        "de": "Tricot-thé",
+        "fr": "Tricot-thé"
+      },
+      "startDate": "2026-12-20",
+      "endDate": "2027-02-21",
+      "startTime": "00:00",
+      "category": "Altri eventi",
+      "venue": "Espace Noir",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/evenements/alternative/st-imier/tricot-the_AqnGe9L",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": null,
+        "currency": "CHF",
+        "isFree": false
+      },
+      "address": {
+        "street": "Rue Francillon 29",
+        "postalCode": "2610"
+      },
+      "geo": {
+        "lat": 47.1530948,
+        "lng": 6.9993701
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "638fd7e1200eb52937174c7871d036af5af7f8bcad2d001fa6a0b4e6df557678"
+    },
+    {
+      "id": "guidle:AwjiBJu",
+      "title": "HAUBI SONGS MIT „E HAUBI EWIGKEIT“",
+      "titleByLocale": {
+        "it": "HAUBI SONGS MIT „E HAUBI EWIGKEIT“",
+        "en": "HAUBI SONGS MIT „E HAUBI EWIGKEIT“",
+        "de": "HAUBI SONGS MIT „E HAUBI EWIGKEIT“",
+        "fr": "HAUBI SONGS MIT „E HAUBI EWIGKEIT“"
+      },
+      "startDate": "2027-01-22",
+      "endDate": "2027-01-22",
+      "startTime": "21:00",
+      "category": "Pop generalmente",
+      "venue": "Café Kairo",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/bern/haubi-songs-mit-e-haubi-ewigkeit_AwjiBJu",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Dammweg 43",
+        "postalCode": "3013"
+      },
+      "geo": {
+        "lat": 46.9588375,
+        "lng": 7.4464203
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Zeit"
+        },
+        {
+          "name": "Fragen"
+        }
+      ],
+      "sourceDescriptionHash": "44ef42fcd3c37bca4c5809e255940699f3210e44e15198cb8cb3206fc73260df"
+    },
+    {
+      "id": "guidle:ABmSyEe",
+      "title": "SNAYX",
+      "titleByLocale": {
+        "it": "SNAYX",
+        "en": "SNAYX",
+        "de": "SNAYX",
+        "fr": "SNAYX"
+      },
+      "startDate": "2027-05-11",
+      "endDate": "2027-05-11",
+      "startTime": "20:00",
+      "category": "Pop generalmente",
+      "venue": "Jugendkulturhaus Dynamo",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/musik/zuerich/snayx_ABmSyEe",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 31.5,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Wasserwerkstrasse 21",
+        "postalCode": "8006"
+      },
+      "geo": {
+        "lat": 47.3830325,
+        "lng": 8.5396693
+      },
+      "recurring": false,
+      "performer": {
+        "name": "SNAYX"
+      },
+      "sourceDescriptionHash": "7a1a30165638240dafc9776259fa369644d3b49e10d9486af92318ce20d44a51"
+    },
+    {
+      "id": "guidle:AkXcdHd",
+      "title": "«Soft Error Tour» – Say Yes Dog, TBA",
+      "titleByLocale": {
+        "it": "«Soft Error Tour» – Say Yes Dog, TBA",
+        "en": "«Soft Error Tour» – Say Yes Dog, TBA",
+        "de": "«Soft Error Tour» – Say Yes Dog, TBA",
+        "fr": "«Soft Error Tour» – Say Yes Dog, TBA"
+      },
+      "startDate": "2027-04-11",
+      "endDate": "2027-04-11",
+      "startTime": "20:30",
+      "category": "Altri eventi",
+      "venue": "Reitschule",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/soft-error-tour-say-yes-dog-tba_AkXcdHd",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Neubrückstrasse 8",
+        "postalCode": "3012"
+      },
+      "geo": {
+        "lat": 46.9529633,
+        "lng": 7.4403188
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "7442e2550f5cbb17baa7f7b4e14e7262f5ee1bf5502ea124f9a011e9d9b7382e"
+    },
+    {
+      "id": "guidle:Ay13MZ8",
+      "title": "Bruchlinien",
+      "titleByLocale": {
+        "it": "Bruchlinien",
+        "en": "Bruchlinien",
+        "de": "Bruchlinien",
+        "fr": "Bruchlinien"
+      },
+      "startDate": "2027-03-11",
+      "endDate": "2027-03-11",
+      "startTime": "19:30",
+      "category": "Musica classica",
+      "venue": "Musikzentrum Brunnenhof",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/alternativ/zuerich/bruchlinien_Ay13MZ8",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Brunnenhofstrasse 22",
+        "postalCode": "8057"
+      },
+      "geo": {
+        "lat": 47.4012314,
+        "lng": 8.5356684
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Mateusz Szczepkowski"
+        },
+        {
+          "name": "ViolineJens Bracher"
+        },
+        {
+          "name": "TrompeteEnno Poppe"
+        },
+        {
+          "name": "LeitungCollegium Novum Zürich"
+        }
+      ],
+      "sourceDescriptionHash": "5c575bfb74f8a12c94863ca38b833e1e2a819e7e3392335b5be416afc2f961ae"
     }
   ]
 }
