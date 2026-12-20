@@ -2018,6 +2018,14 @@ function hasDefiniteProviderRejectionBeforeConsentStop(item) {
     && ['consent-denied', 'consent-unknown'].includes(item?.skipReason);
 }
 
+function retryableConsentStopItems(items) {
+  return (Array.isArray(items) ? items : []).filter((item) =>
+    item?.skipReason === 'consent-unknown'
+    && hasDefiniteProviderRejectionBeforeConsentStop(item)
+    && !item.meta?.discoveryClaim
+    && !item.meta?.isOperatorVerification);
+}
+
 async function finalizeProviderRejectionsBeforeConsentStops(items) {
   let unresolved = 0;
   for (const item of Array.isArray(items) ? items : []) {
@@ -2157,9 +2165,16 @@ async function sendBatch(emails) {
       console.warn('⚠️ Could not release a rejected provider before a consent stop:', redactEmailAddresses(cleanupError?.message || cleanupError));
     }
     await finalizeUnattemptedDiscoveryClaims(cascadeEmails, error?.partialResult, 'cascade-aborted-before-provider');
-    const definitePartialFailures = Array.isArray(error?.partialResult?.failed)
-      ? error.partialResult.failed.filter((item) => item?.ambiguousDelivery !== true)
-      : [];
+    const partialResult = error?.partialResult;
+    const definitePartialFailures = [
+      ...(Array.isArray(partialResult?.failed)
+        ? partialResult.failed.filter((item) => item?.ambiguousDelivery !== true)
+        : []),
+      ...retryableConsentStopItems(partialResult?.skipped).map((item) => ({
+        ...item,
+        error: item.skipReason,
+      })),
+    ];
     if (definitePartialFailures.length > 0) {
       try {
         await enqueueFailedEmails(await getFirestoreAdmin(), definitePartialFailures);
@@ -2193,11 +2208,7 @@ async function sendBatch(emails) {
   // message in the durable retry queue; processRetryQueue rechecks consent
   // before any later provider request. Denied consent and ambiguous provider
   // outcomes are deliberately excluded.
-  const retryableConsentStops = (result.skipped || []).filter((item) =>
-    item?.skipReason === 'consent-unknown'
-    && hasDefiniteProviderRejectionBeforeConsentStop(item)
-    && !item.meta?.discoveryClaim
-    && !item.meta?.isOperatorVerification);
+  const retryableConsentStops = retryableConsentStopItems(result.skipped);
   const failedItems = [...discoveryOutcomes.failedItems, ...retryableConsentStops.map((item) => ({
     ...item,
     error: item.skipReason,

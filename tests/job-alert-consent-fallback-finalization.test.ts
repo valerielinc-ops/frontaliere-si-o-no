@@ -408,6 +408,65 @@ describe('provider rejection followed by a stopped consent gate', () => {
     }, 'mailgun')).toBe(true);
   });
 
+  it('queues a proven rejection from a partial cascade when a later send aborts the batch', async () => {
+    const fake = createConsentStopDb({ failGetAllAt: 2 });
+    __setFirestoreAdminForTest(fake.db);
+    const snapshot = fake.alert();
+    const item = {
+      to: fake.email,
+      alertId: fake.alertId,
+      subject: 'Jobs',
+      html: '<p>Jobs</p>',
+      ref: fake.alertRef(),
+      sentJobs: [fake.job],
+      deliveryAttemptId: 'partial-first-attempt',
+      alertSnapshot: { data: { ...snapshot.data }, updateTime: snapshot.updateTime },
+    };
+    const providerAttempts: string[] = [];
+
+    send.mockImplementationOnce(async (items, opts) => {
+      const cascadeItem = items[0];
+      expect(await opts.beforeProviderAttempt(cascadeItem, 'mailgun')).toBe(true);
+      providerAttempts.push('mailgun');
+      expect(await opts.beforeProviderAttempt(cascadeItem, 'mailjet')).toEqual({
+        allowed: false,
+        reason: 'consent-unknown',
+      });
+      const error = new Error('later cascade item failed');
+      Object.assign(error, {
+        partialResult: {
+          sent: [],
+          accepted: [],
+          ambiguous: [],
+          failed: [],
+          skipped: [{
+            ...cascadeItem,
+            skipped: true,
+            provider: 'mailjet',
+            skipReason: 'consent-unknown',
+            definiteProviderRejection: { outcome: 'definite-rejection', provider: 'mailgun' },
+          }],
+          providerBreakdown: {},
+        },
+      });
+      throw error;
+    });
+
+    await expect(sendBatch([item])).rejects.toThrow('later cascade item failed');
+
+    expect(providerAttempts).toEqual(['mailgun']);
+    expect(fake.alert().data.deliveryLedger).toEqual({});
+    expect(fake.retryRows()).toHaveLength(1);
+    expect(fake.retryRows()[0]).toMatchObject({
+      alertId: fake.alertId,
+      email: fake.email,
+      deliveryState: 'definite-failure',
+      sourceAttemptId: 'partial-first-attempt',
+      retryCount: 0,
+      error: 'consent-unknown',
+    });
+  });
+
   it('keeps a real ambiguous ledger entry blocked when a provider rejection was not observed', async () => {
     const fake = createConsentStopDb();
     __setFirestoreAdminForTest(fake.db);
