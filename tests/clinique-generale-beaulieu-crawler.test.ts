@@ -95,7 +95,7 @@ describe('Clinique Générale-Beaulieu crawler parser', () => {
       location: 'Genève',
       canton: 'GE',
       url: 'https://jobs.smartrecruiters.com/SwissMedicalNetwork1/123-test',
-      source: 'Clinique Générale-Beaulieu Dedicated Parser (SMN clinic=CGB)',
+      source: 'Clinique Générale-Beaulieu Dedicated Parser (SMN public board CGB)',
       sourceLang: 'fr',
       crawledAt: new Date().toISOString(),
     };

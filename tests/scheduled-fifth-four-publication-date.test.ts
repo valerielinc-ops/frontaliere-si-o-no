@@ -11,7 +11,7 @@ beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new 
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks(); vi.useRealTimers(); });
 const integraUrl = 'https://jobs.integra-biosciences.com/Vacancies/326/Description/2?lang=eng';
 const listing = (onlineSince?: unknown) => `<script type="application/json" data-drupal-selector="drupal-settings-json">${JSON.stringify({ jobsAllData: [{ title: 'Fachperson Engineering', country: 'Switzerland', publicationUrl: integraUrl, onlineSince }] })}</script>`;
-const ld = (datePosted: unknown) => `<script type="application/ld+json">${JSON.stringify({ '@type': 'JobPosting', title: 'Fachperson Engineering', description: prose, datePosted, validThrough: '2026-09-28', dateCreated: '2026-09-27', jobLocation: { address: { addressLocality: 'Solothurn', addressCountry: 'CH' } } })}</script>`;
+const ld = (datePosted: unknown, locality = 'Solothurn') => `<h5>Location</h5><h6>${locality}</h6><script type="application/ld+json">${JSON.stringify({ '@type': 'JobPosting', title: 'Fachperson Engineering', description: prose, datePosted, validThrough: '2026-09-28', dateCreated: '2026-09-27', jobLocation: { address: { addressLocality: locality, addressCountry: 'CH' } } })}</script>`;
 for (const key of ['huber', 'huntsman', 'integra', 'solothurn'] as const) describe(`${key} publication through actual producer`, () => {
   it.each(cases)('validates source %s', async (raw, expected) => {
     const swiss = raw === undefined ? '' : raw === cases[0][0] ? '29.09.2026' : raw.split('-').reverse().join('.');
@@ -21,7 +21,7 @@ for (const key of ['huber', 'huntsman', 'integra', 'solothurn'] as const) descri
       : { jobPostingInfo: { title: 'Fachperson Engineering', location: 'Monthey', country: { descriptor: 'Switzerland', alpha2Code: 'CH' }, jobDescription: prose, startDate: raw } })));
     if (key === 'solothurn') io.html.mockImplementation(async (url: string) => url.includes('/offene-stellen/') ? ld(raw) : url.includes('offset=') ? '' : '<a class="job" href="https://jobs.so.ch/offene-stellen/fachperson/123">Fachperson Engineering</a>');
     const jobs = key === 'integra'
-      ? await fetchAllIntegraBiosciencesJobs({ fetchListing: async () => listing(), fetchDetail: async () => ld(raw) })
+      ? await fetchAllIntegraBiosciencesJobs({ fetchListing: async () => listing(), fetchDetail: async () => ld(raw, 'Zizers') })
       : await ({ huber: fetchAllHuberSuhnerJobs, huntsman: fetchAllHuntsmanJobs, solothurn: fetchAllKantonSolothurnJobs })[key]();
     expect(jobs).toHaveLength(1);
     const date = key === 'huber' && expected ? '2026-09-29' : expected;
@@ -34,11 +34,11 @@ for (const raw of ['29.09.20260', '29.09.2026junk']) it(`Huber rejects malformed
   expect(jobs).toHaveLength(1); expect(jobs[0]).toMatchObject({ datePosted: '', postedDate: '', postingDateSource: 'unknown' });
 });
 it.each([undefined, true, {}, [], 'junk', 1e100].map(raw => ({ raw })))('Integra rejects invalid epoch $raw without throwing', async ({ raw }) => {
-  const jobs = await fetchAllIntegraBiosciencesJobs({ fetchListing: async () => listing(raw), fetchDetail: async () => ld(undefined) });
+  const jobs = await fetchAllIntegraBiosciencesJobs({ fetchListing: async () => listing(raw), fetchDetail: async () => ld(undefined, 'Zizers') });
   expect(jobs).toHaveLength(1); expect(jobs[0]).toMatchObject({ datePosted: '', postedDate: '', postingDateSource: 'unknown' });
 });
 it('Integra preserves full listing epoch when detail publication is invalid', async () => {
-  const jobs = await fetchAllIntegraBiosciencesJobs({ fetchListing: async () => listing(1790687700), fetchDetail: async () => ld('invalid') });
+  const jobs = await fetchAllIntegraBiosciencesJobs({ fetchListing: async () => listing(1790687700), fetchDetail: async () => ld('invalid', 'Zizers') });
   const date = new Date(1790687700 * 1000).toISOString();
   expect(jobs).toHaveLength(1); expect(jobs[0]).toMatchObject({ datePosted: date, postedDate: date, postingDateSource: 'reported' });
 });

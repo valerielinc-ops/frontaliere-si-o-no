@@ -3,11 +3,7 @@
  * Clinique Générale-Beaulieu (Genève, GE) — SMN clinic CGB.
  *
  * Acute private hospital of Swiss Medical Network in Geneva.
- * Listing endpoint:
- *
- *   https://www.swissmedical.net/fr/carriere/offres-emploi?clinic=CGB
- *
- * Jobs route through SmartRecruiters (SwissMedicalNetwork1 tenant).
+ * The shared parser uses the unfiltered public board and linked JobPosting details.
  */
 import { createSmnClinicParser } from './smn-clinic-job-parser.mjs';
 
@@ -22,11 +18,7 @@ const parser = createSmnClinicParser({
   companyDomain: CLINIQUE_GENERALE_BEAULIEU_COMPANY_DOMAIN,
   defaultCanton: 'GE',
   defaultCity: 'Genève',
-  defaultPostalCode: '1206',
-  streetAddress: 'Chemin de Beau-Soleil 20, 1206 Genève',
-  publicCareerUrl: 'https://www.swissmedical.net/fr/carriere/offres-emploi?clinic=CGB',
   defaultSourceLang: 'fr',
-  lang: 'fr',
 });
 
 export const fetchAllCliniqueGeneraleBeaulieuJobs = parser.fetchAllJobs;

@@ -5049,18 +5049,29 @@
       "sfJobId": "1458355774",
       "previousSlugs": [
         "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch",
-        "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig"
+        "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig",
+        "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d",
+        "head-of-sales-m-f-d-general-agency-upper-valais-die-mobiliar-brig-7986104d",
+        "responsable-des-ventes-h-f-d-agence-generale-du-haut-valais-die-mobiliar-brig-7986104d"
       ],
       "previousSlugsByLocale": {
         "it": [
           "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch",
-          "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig"
+          "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig",
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d"
         ],
         "en": [
-          "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch"
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch",
+          "head-of-sales-m-f-d-general-agency-upper-valais-die-mobiliar-brig-7986104d",
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d"
         ],
         "fr": [
-          "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch"
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch",
+          "responsable-des-ventes-h-f-d-agence-generale-du-haut-valais-die-mobiliar-brig-7986104d",
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d"
+        ],
+        "de": [
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d"
         ]
       },
       "firstSeenAt": "2026-12-03T21:18:31.476Z",
@@ -5082,7 +5093,24 @@
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:59:59.494Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig": "VS",
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d": "VS"
+        },
+        "en": {
+          "head-of-sales-m-f-d-general-agency-upper-valais-die-mobiliar-brig-7986104d": "VS",
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d": "VS"
+        },
+        "de": {
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d": "VS"
+        },
+        "fr": {
+          "responsable-des-ventes-h-f-d-agence-generale-du-haut-valais-die-mobiliar-brig-7986104d": "VS",
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d": "VS"
+        }
+      }
     },
     {
       "id": "mobiliar-477016372adf",

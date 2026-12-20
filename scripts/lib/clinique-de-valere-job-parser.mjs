@@ -3,11 +3,7 @@
  * Clinique de Valère (Sion, VS) — SMN clinic CDV.
  *
  * Private hospital of Swiss Medical Network in Sion (Valais).
- * Listing endpoint:
- *
- *   https://www.swissmedical.net/fr/carriere/offres-emploi?clinic=CDV
- *
- * Jobs route through SmartRecruiters (SwissMedicalNetwork1 tenant).
+ * The shared parser uses the unfiltered public board and linked JobPosting details.
  */
 import { createSmnClinicParser } from './smn-clinic-job-parser.mjs';
 
@@ -22,11 +18,7 @@ const parser = createSmnClinicParser({
   companyDomain: CLINIQUE_DE_VALERE_COMPANY_DOMAIN,
   defaultCanton: 'VS',
   defaultCity: 'Sion',
-  defaultPostalCode: '1950',
-  streetAddress: 'Rue Pré-Fleuri 16, 1950 Sion',
-  publicCareerUrl: 'https://www.swissmedical.net/fr/carriere/offres-emploi?clinic=CDV',
   defaultSourceLang: 'fr',
-  lang: 'fr',
 });
 
 export const fetchAllCliniqueDeValereJobs = parser.fetchAllJobs;

@@ -80,6 +80,16 @@ describe('crawler fetch retry/backoff', () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
+  it('exhausts retries and throws after persistent 429 rate limiting', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(htmlResponse(429, ''));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(
+      fetchHtml('https://example.test/page', { retries: 2, retryBaseMs: 0 }),
+    ).rejects.toThrow(/HTTP 429/);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
   it('honours retries: 0 (no retry)', async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(503, {}));
     vi.stubGlobal('fetch', fetchMock);

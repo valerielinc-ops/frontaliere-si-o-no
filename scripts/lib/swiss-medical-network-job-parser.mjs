@@ -1,43 +1,21 @@
 /**
- * Swiss Medical Network — SmartRecruiters job parser
+ * Swiss Medical Network legacy job text helpers
  *
  * Swiss Medical Network operates multiple clinics across Switzerland including:
  *   - Clinica Sant'Anna (Sorengo, TI)
  *   - Clinica Ars Medica (Gravesano, TI)
  *   - Centro Medico Blenio (Acquarossa, TI)
  *
- * Career page: https://www.swissmedical.net/en/career/job-offers
- * The live crawler uses the unfiltered SmartRecruiters API below; the HTML
- * parser retained later is only a compatibility path for older fixtures.
- *
- * Job application links go to jobs.smartrecruiters.com/SwissMedicalNetwork1/...
+ * Active crawlers use `swiss-medical-network-public-board.mjs` for source
+ * discovery and linked JobPosting details. This file retains old text
+ * utilities and parsers that have no network access.
  */
 
 import { isTargetSwissLocation, inferAnyCanton } from './target-swiss-locations.mjs';
 import { stripScriptsAndStyles } from './crawler-template.mjs';
-import { normalizeAnyCantonCode } from './crawler-location-config.mjs';
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 import { dropFabricatedDescription } from './drop-fabricated-description.mjs';
 import { readMetaContent } from './html-attr.mjs';
-
-// ─── SmartRecruiters public API (CH-wide source of truth) ──────────────────
-// The swissmedical.net careers page is React-rendered; the
-// SmartRecruiters posting API exposes ALL Swiss Medical Network jobs across the
-// 26 cantons with per-job location (city/region/postalCode) — no clinic registry
-// or fixed-canton default needed. Company id is taken from the apply-URL path
-// (jobs.smartrecruiters.com/SwissMedicalNetwork1/...).
-export const SMN_SR_COMPANY_ID = 'SwissMedicalNetwork1';
-export const SMN_POSTINGS_API = `https://api.smartrecruiters.com/v1/companies/${SMN_SR_COMPANY_ID}/postings`;
-
-/** Build the postings list API URL for a given pagination window. */
-export function smnPostingsApiUrl(offset = 0, limit = 100) {
-  return `${SMN_POSTINGS_API}?limit=${limit}&offset=${offset}`;
-}
-
-/** Build the posting-detail API URL for a posting id. */
-export function smnPostingDetailApiUrl(id = '') {
-  return `${SMN_POSTINGS_API}/${encodeURIComponent(id)}`;
-}
 
 /** Extract the numeric SmartRecruiters posting id from a SwissMedicalNetwork1 URL. */
 export function extractSmnPostingId(url = '') {
@@ -45,47 +23,7 @@ export function extractSmnPostingId(url = '') {
   return m ? m[1] : '';
 }
 
-/**
- * Normalize a SmartRecruiters postings-list entry to {id, title, city, region,
- * canton, postalCode, country, datePosted}. The canton is inferred from the API region
- * (often a 2-letter code) or the city — no fixed-canton fallback.
- */
-export function normalizeSmnApiPosting(posting = {}) {
-  const loc = posting.location || {};
-  const city = normalizeSpace(loc.city || '');
-  const region = normalizeSpace(loc.region || '');
-  // region is often a 2-letter canton code ("BE"); normalizeAnyCantonCode
-  // resolves both codes and names, then fall back to city-name inference.
-  const canton = normalizeAnyCantonCode(region) || inferAnyCanton(region) || inferAnyCanton(city) || '';
-  const empLabel = `${posting.typeOfEmployment?.id || ''} ${posting.typeOfEmployment?.label || ''}`.toLowerCase();
-  const employmentType = /part[\s-]?time|teilzeit|temps\s*partiel|tempo\s*parziale/.test(empLabel) ? 'PART_TIME' : 'FULL_TIME';
-  return {
-    id: String(posting.id || ''),
-    title: normalizeSpace(posting.name || ''),
-    // Public Posting API release, not a record creation/modification timestamp.
-    datePosted: normalizeSpace(posting.releasedDate || ''),
-    city,
-    region,
-    canton,
-    postalCode: normalizeSpace(loc.postalCode || ''),
-    country: String(loc.country || '').toLowerCase(),
-    employmentType,
-  };
-}
-
-/** Extract a rich description from a SmartRecruiters posting-detail jobAd. */
-export function extractSmnApiDescription(detail = {}) {
-  const secs = detail?.jobAd?.sections || {};
-  const order = ['jobDescription', 'qualifications', 'additionalInformation', 'companyDescription'];
-  const parts = [];
-  for (const key of order) {
-    const text = htmlToText(secs[key]?.text || '');
-    if (text) parts.push(text);
-  }
-  return parts.join('\n\n').trim();
-}
-
-// Legacy HTML-parser fixtures. The active API path above is CH-wide and does
+// Historical fixture helpers only; the live public board is CH-wide and does
 // not use this clinic list or any regional allowlist.
 export const TICINO_CLINICS = [
   { code: 'CSA', name: 'Clinica Sant\'Anna', city: 'Sorengo' },
@@ -151,8 +89,8 @@ export function slugify(value = '', suffix = '') {
 /**
  * Check whether a legacy fixture location is Swiss.
  *
- * The historical export name is kept for fixture compatibility; production
- * discovery uses normalizeSmnApiPosting() and never calls this HTML path.
+ * The historical export name is kept for fixture compatibility; live
+ * discovery uses the source-owned board and linked public detail reader.
  */
 export function isSwissMedicalLocation(text = '') {
   if (isTargetSwissLocation(text)) return true;
@@ -161,7 +99,7 @@ export function isSwissMedicalLocation(text = '') {
   return TICINO_LOCATION_KEYWORDS.some((kw) => lower.includes(kw.toLowerCase()));
 }
 
-// Backward-compatible fixture export; do not use for the live API crawler.
+// Backward-compatible fixture export; live crawlers use public board data.
 export const isTicinoLocation = isSwissMedicalLocation;
 
 /**
@@ -184,7 +122,7 @@ export function inferSwissMedicalCity(text = '') {
   return 'Lugano'; // Legacy fixture default; the live API supplies city per job.
 }
 
-// Backward-compatible fixture export; the live API supplies city per job.
+// Backward-compatible fixture export; live detail pages supply city per job.
 export const inferCity = inferSwissMedicalCity;
 
 /**

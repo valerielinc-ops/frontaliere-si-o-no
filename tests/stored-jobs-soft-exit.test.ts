@@ -301,7 +301,10 @@ describe('lot H/K runners clean their stored jobs at every zero-job exit', () =>
     ['update-prada-jobs.mjs', 1],
     ['update-relewant-jobs.mjs', 1],
     ['update-sintetica-jobs.mjs', 1],
-    ['update-swiss-medical-network-jobs.mjs', 2],
+    // SMN has no soft exit now: only a two-pass complete public-board census
+    // can reach mergeJobs, including an authoritative zero. Incomplete census
+    // or linked-detail reads throw before any adapter/slice write; those
+    // contracts are covered by the SMN public-board census tests.
     ['update-swisscom-jobs.mjs', 2],
     ['update-tarchini-group-jobs.mjs', 1],
     ['update-usi-jobs.mjs', 2],

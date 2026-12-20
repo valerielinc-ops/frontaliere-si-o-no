@@ -95,7 +95,7 @@ describe('Clinique de Valère crawler parser', () => {
       location: 'Sion',
       canton: 'VS',
       url: 'https://jobs.smartrecruiters.com/SwissMedicalNetwork1/123-test',
-      source: 'Clinique de Valère Dedicated Parser (SMN clinic=CDV)',
+      source: 'Clinique de Valère Dedicated Parser (SMN public board CDV)',
       sourceLang: 'fr',
       crawledAt: new Date().toISOString(),
     };

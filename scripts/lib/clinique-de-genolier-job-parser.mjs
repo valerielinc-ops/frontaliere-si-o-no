@@ -3,11 +3,7 @@
  * Clinique de Genolier (Genolier, VD) — SMN clinic CDG.
  *
  * Flagship private hospital of Swiss Medical Network in Genolier (Vaud).
- * Listing endpoint:
- *
- *   https://www.swissmedical.net/fr/carriere/offres-emploi?clinic=CDG
- *
- * Jobs route through SmartRecruiters (SwissMedicalNetwork1 tenant).
+ * The shared parser uses the unfiltered public board and linked JobPosting details.
  */
 import { createSmnClinicParser } from './smn-clinic-job-parser.mjs';
 
@@ -22,11 +18,7 @@ const parser = createSmnClinicParser({
   companyDomain: CLINIQUE_DE_GENOLIER_COMPANY_DOMAIN,
   defaultCanton: 'VD',
   defaultCity: 'Genolier',
-  defaultPostalCode: '1272',
-  streetAddress: 'Route du Muids 3, 1272 Genolier',
-  publicCareerUrl: 'https://www.swissmedical.net/fr/carriere/offres-emploi?clinic=CDG',
   defaultSourceLang: 'fr',
-  lang: 'fr',
 });
 
 export const fetchAllCliniqueDeGenolierJobs = parser.fetchAllJobs;

@@ -95,7 +95,7 @@ describe('Hôpital de Moutier crawler parser', () => {
       location: 'Moutier',
       canton: 'BE',
       url: 'https://jobs.smartrecruiters.com/SwissMedicalNetwork1/123-test',
-      source: 'Hôpital de Moutier Dedicated Parser (SMN clinic=MZB)',
+      source: 'Hôpital de Moutier Dedicated Parser (SMN public board MZB)',
       sourceLang: 'fr',
       crawledAt: new Date().toISOString(),
     };

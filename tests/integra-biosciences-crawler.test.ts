@@ -507,13 +507,14 @@ describe('INTEGRA Biosciences crawler parser', () => {
 // without a body used to be replaced by a stub of card metadata and a company
 // sentence ("{title} — INTEGRA Biosciences. Business Area: … Location: …").
 // Shapes of integra-biosciences.com (Drupal views table, JSON-LD detail).
-describe('fetchAllIntegraBiosciencesJobs — card without a vacancy body', () => {
+describe('fetchAllIntegraBiosciencesJobs — incomplete detail snapshot', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
     delete process.env.JOBS_CRAWLER_DELAY_MS;
   });
 
-  it('publishes the card with a body and skips the one without, never inventing text', async () => {
+  it('rejects the whole listing when one detail has no vacancy body', async () => {
     process.env.JOBS_CRAWLER_DELAY_MS = '1';
     const row = (slug: string, title: string) => `<tr><td headers="view-title-table-column" class="views-field views-field-title"><a href="/global/en/careers/${slug}" hreflang="en">${title}</a> </td>`
       + '<td headers="view-field-business-area-table-column" class="views-field views-field-field-business-area">Engineering </td>'
@@ -527,13 +528,14 @@ describe('fetchAllIntegraBiosciencesJobs — card without a vacancy body', () =>
       return new Response(detail(''), { status: 200 });
     }));
 
-    const jobs = await fetchAllIntegraBiosciencesJobs();
-    expect(jobs.map((job) => job.title)).toEqual(['Elektronikentwickler (m/w | 100%)']);
-    for (const job of jobs) expect(job.description).not.toMatch(/— INTEGRA Biosciences/);
+    await expect(fetchAllIntegraBiosciencesJobs()).rejects.toMatchObject({
+      specDetailDrop: { candidates: 2, rejected: 1 },
+      specDiscoveredCount: 2,
+    });
   }, 20_000);
 });
 
-// The live layout (verified through the Jina proxy on 2026-10-01): the
+// The recorded live layout from 2026-10-01: the
 // open-positions page renders its table client-side from
 // `drupalSettings.jobsAllData`; the server table is empty and always followed
 // by the "no job offers available" panel, while 13 offers (8 in Switzerland)
@@ -550,6 +552,8 @@ describe('INTEGRA Biosciences — jobsAllData listing and Umantis detail pages',
   const detailFor = (url: string) => (url.includes('/Vacancies/326/') ? DETAIL_EN : DETAIL_DE);
 
   afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
     delete process.env.JOBS_CRAWLER_DELAY_MS;
   });
 
@@ -622,23 +626,149 @@ describe('INTEGRA Biosciences — jobsAllData listing and Umantis detail pages',
     expect(isAuthoritativeEmptySnapshot(proven)).toBe(true);
     expect(authoritativeEmptySnapshotValidator(INTEGRA_BIOSCIENCES_COMPANY_NAME)(proven)).toBe(true);
     expect(fetchDetail).not.toHaveBeenCalled();
-
-    // A listing that could not be read (Cloudflare + Jina both failed) is not a zero.
-    const unread = await fetchAllIntegraBiosciencesJobs({ fetchListing: async () => '', fetchDetail });
-    expect(unread).toEqual([]);
-    expect(isAuthoritativeEmptySnapshot(unread)).toBe(false);
   });
 
-  it('does not stamp the Zizers HQ address on an ad that names another workplace', async () => {
+  it('proves a zero from a complete empty jobsAllData array', async () => {
+    const completeEmptyListing = '<script type="application/json" data-drupal-selector="drupal-settings-json">{"jobsAllData":[]}</script>';
+    const fetchDetail = vi.fn(async () => '');
+    const proven = await fetchAllIntegraBiosciencesJobs({ fetchListing: async () => completeEmptyListing, fetchDetail });
+
+    expect(proven).toEqual([]);
+    expect(isAuthoritativeEmptySnapshot(proven)).toBe(true);
+    expect(authoritativeEmptySnapshotValidator(INTEGRA_BIOSCIENCES_COMPANY_NAME)(proven)).toBe(true);
+    expect(fetchDetail).not.toHaveBeenCalled();
+  });
+
+  it('rejects an unread empty listing body instead of treating it as a zero', async () => {
+    const fetchDetail = vi.fn(async () => '');
+    await expect(fetchAllIntegraBiosciencesJobs({ fetchListing: async () => '', fetchDetail }))
+      .rejects.toMatchObject({ specListingFailure: true });
+    expect(fetchDetail).not.toHaveBeenCalled();
+  });
+
+  it('rejects the whole listing when a detail names another workplace', async () => {
     process.env.JOBS_CRAWLER_DELAY_MS = '1';
     const elsewhere = DETAIL_DE.replace('<h6>Zizers</h6>', '<h6>Basel</h6>');
     expect(elsewhere).not.toBe(DETAIL_DE);
-    const jobs = await fetchAllIntegraBiosciencesJobs({
+    await expect(fetchAllIntegraBiosciencesJobs({
       fetchListing: async () => LISTING,
       fetchDetail: async (url: string) => (url.includes('/Vacancies/330/') ? elsewhere : detailFor(url)),
+    })).rejects.toMatchObject({ specDetailDrop: { candidates: 8, rejected: 1 } });
+  });
+
+  it('rejects the whole listing when a detail has no source-owned workplace', async () => {
+    process.env.JOBS_CRAWLER_DELAY_MS = '1';
+    const unknownLocation = DETAIL_DE.replace(/<h5>Standort<\/h5>\s*<h6>Zizers<\/h6>/, '');
+    expect(unknownLocation).not.toBe(DETAIL_DE);
+    await expect(fetchAllIntegraBiosciencesJobs({
+      fetchListing: async () => LISTING,
+      fetchDetail: async (url: string) => (url.includes('/Vacancies/330/') ? unknownLocation : detailFor(url)),
+    })).rejects.toMatchObject({ specDetailDrop: { candidates: 8, rejected: 1 } });
+  });
+
+  it('types blocked, challenge, and transport listing reads as incomplete', async () => {
+    const blocked = Object.assign(new Error('robots disallowed'), { robotsDisallowed: true });
+    const cases: Array<() => Promise<string>> = [
+      async () => { throw blocked; },
+      async () => { throw new TypeError('fetch failed'); },
+      async () => '<html><title>Just a moment...</title></html>',
+    ];
+
+    for (const fetchListing of cases) {
+      await expect(fetchAllIntegraBiosciencesJobs({ fetchListing }))
+        .rejects.toMatchObject({ specListingFailure: true });
+    }
+  });
+
+  it('does not read or proxy a robots-disallowed official listing path', async () => {
+    vi.stubEnv('CRAWLER_RESPECT_ROBOTS', '1');
+    const requests = vi.fn(async (input: string | URL | Request) => {
+      expect(String(input)).toMatch(/\/robots\.txt$/);
+      return new Response('User-agent: FrontaliereTicinoBot\nDisallow: /global/en/careers/open-positions\n', {
+        status: 200,
+        headers: { 'content-type': 'text/plain' },
+      });
     });
-    expect(jobs).toHaveLength(7);
-    expect(jobs.some((job) => job.url.includes('/Vacancies/330/'))).toBe(false);
+    vi.stubGlobal('fetch', requests);
+
+    await expect(fetchAllIntegraBiosciencesJobs())
+      .rejects.toMatchObject({ specListingFailure: true });
+    expect(requests).toHaveBeenCalledTimes(1);
+    expect(requests.mock.calls.map(([url]) => String(url)).some((url) => url.includes('r.jina.ai'))).toBe(false);
+  });
+
+  it('does not return an earlier detail when a later detail read fails', async () => {
+    process.env.JOBS_CRAWLER_DELAY_MS = '1';
+    const listing = LISTING;
+    const fetchDetail = vi.fn(async (url: string) => {
+      if (url.includes('/Vacancies/330/')) throw new TypeError('fetch failed');
+      return detailFor(url);
+    });
+
+    await expect(fetchAllIntegraBiosciencesJobs({ fetchListing: async () => listing, fetchDetail }))
+      .rejects.toMatchObject({ specDetailDrop: { candidates: 8, rejected: 1 } });
+    expect(fetchDetail).toHaveBeenCalled();
+  });
+
+  it('rejects unclassified vacancy-table rows instead of publishing the recognized prefix', async () => {
+    const valid = '<tr><td headers="view-title-table-column" class="views-field views-field-title"><a href="/global/en/careers/engineer">Engineer</a></td>'
+      + '<td class="views-field-field-job-country">Switzerland</td></tr>';
+    const unknown = '<tr><td>Unclassified vacancy</td></tr>';
+    const listing = `<html><body><table><tbody>${valid}${unknown}</tbody></table></body></html>`;
+
+    await expect(fetchAllIntegraBiosciencesJobs({
+      fetchListing: async () => listing,
+      fetchDetail: async () => DETAIL_EN,
+    })).rejects.toMatchObject({ specListingFailure: true });
+  });
+
+  it('ignores unrelated Views tables when reading a valid fallback listing', async () => {
+    const valid = '<tr><td headers="view-title-table-column" class="views-field views-field-title"><a href="/global/en/careers/engineer">Engineer</a></td>'
+      + '<td class="views-field-field-job-country">Switzerland</td></tr>';
+    const listing = `<html><body><table><tbody>${valid}</tbody></table><table class="views-table"><tbody><tr><td class="views-field-field-footer">footer</td></tr></tbody></table></body></html>`;
+
+    const jobs = await fetchAllIntegraBiosciencesJobs({
+      fetchListing: async () => listing,
+      fetchDetail: async () => DETAIL_EN,
+    });
+
+    expect(jobs.map((job) => job.title)).toEqual(['Engineer']);
+  });
+
+  it('rejects a vacancy-array row with unknown country instead of proving an empty Swiss listing', async () => {
+    const unknownCountry = LISTING.replace('"country":"Switzerland"', '"country":""');
+    await expect(fetchAllIntegraBiosciencesJobs({
+      fetchListing: async () => unknownCountry,
+      fetchDetail: async () => DETAIL_EN,
+    })).rejects.toMatchObject({ specListingFailure: true });
+  });
+
+  it('keeps an unrecognized country value incomplete instead of filtering it as foreign', async () => {
+    const unknownCountry = LISTING.replace('"country":"Switzerland"', '"country":"Europe"');
+    await expect(fetchAllIntegraBiosciencesJobs({
+      fetchListing: async () => unknownCountry,
+      fetchDetail: async () => DETAIL_EN,
+    })).rejects.toMatchObject({ specListingFailure: true });
+  });
+
+  it('filters a source-labeled Canada row while fully reading the Swiss row', async () => {
+    const row = (country: string, slug: string, title: string) => `<tr><td class="views-field-title"><a href="/global/en/careers/${slug}">${title}</a></td><td class="views-field-field-job-country">${country}</td></tr>`;
+    const listing = `<html><body><table><tbody>${row('Switzerland', 'swiss-engineer', 'Swiss Engineer')}${row('Canada', 'canadian-engineer', 'Canadian Engineer')}</tbody></table></body></html>`;
+    const fetchDetail = vi.fn(async () => DETAIL_EN);
+
+    const jobs = await fetchAllIntegraBiosciencesJobs({ fetchListing: async () => listing, fetchDetail });
+
+    expect(jobs.map((job) => job.title)).toEqual(['Swiss Engineer']);
+    expect(fetchDetail).toHaveBeenCalledTimes(1);
+    expect(fetchDetail).toHaveBeenCalledWith('https://www.integra-biosciences.com/global/en/careers/swiss-engineer');
+  });
+
+  it('keeps malformed country data incomplete rather than treating it as foreign', async () => {
+    const malformedCountry = LISTING.replace('"country":"Switzerland"', '"country":"??"');
+    await expect(fetchAllIntegraBiosciencesJobs({
+      fetchListing: async () => malformedCountry,
+      fetchDetail: async () => DETAIL_EN,
+    })).rejects.toMatchObject({ specListingFailure: true });
   });
 
   it('asks the pipeline for a source-proven zero instead of an EMPTY_OK_CRAWLERS entry', () => {

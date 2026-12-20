@@ -14,11 +14,9 @@ import { inferSkyguideCanton } from '@/scripts/lib/skyguide-job-parser.mjs';
 import { isPemsaTicinoRelevant } from '@/scripts/lib/pemsa-job-parser.mjs';
 import { parseMikronJobs } from '@/scripts/lib/mikron-job-parser.mjs';
 import {
-  normalizeSmnApiPosting,
-  extractSmnApiDescription,
   extractSmnPostingId,
-  smnPostingsApiUrl,
 } from '@/scripts/lib/swiss-medical-network-job-parser.mjs';
+import { normalizeSwissMedicalNetworkEmploymentType } from '@/scripts/lib/swiss-medical-network-public-board.mjs';
 import { fetchAllTransgourmetJobs } from '@/scripts/lib/transgourmet-job-parser.mjs';
 import { fetchAllInterdiscountJobs } from '@/scripts/lib/interdiscount-job-parser.mjs';
 import { fetchAllJumboJobs } from '@/scripts/lib/jumbo-job-parser.mjs';
@@ -78,48 +76,19 @@ describe('Mikron teaser parsing — keeps Swiss sites, no fabricated location', 
   });
 });
 
-describe('Swiss Medical Network — SmartRecruiters API normalization', () => {
-  it('builds the postings API URL with pagination', () => {
-    expect(smnPostingsApiUrl(0, 100)).toContain('/companies/SwissMedicalNetwork1/postings');
-    expect(smnPostingsApiUrl(100, 100)).toContain('offset=100');
-  });
-
-  it('resolves canton from a 2-letter region code', () => {
-    const p = normalizeSmnApiPosting({ id: '1', name: 'Médecin', location: { city: 'Biel', region: 'BE', country: 'ch' } });
-    expect(p).toMatchObject({ city: 'Biel', canton: 'BE', country: 'ch' });
-  });
-
-  it('resolves canton from the city when region is absent', () => {
-    const p = normalizeSmnApiPosting({ id: '2', name: 'Infirmier', location: { city: 'Genève', country: 'ch' } });
-    expect(p.canton).toBe('GE');
-  });
-
-  it('leaves canton blank (never Ticino) when unresolved', () => {
-    const p = normalizeSmnApiPosting({ id: '3', name: 'X', location: { city: 'Bellelay', country: 'ch' } });
-    expect(p.canton).toBe('');
-  });
-
-  it('derives PART_TIME / FULL_TIME from the API employment type', () => {
-    const pt = normalizeSmnApiPosting({ id: '4', name: 'X', location: { city: 'Bern', region: 'BE', country: 'ch' }, typeOfEmployment: { id: 'part-time', label: 'Part-time' } });
-    const ft = normalizeSmnApiPosting({ id: '5', name: 'Y', location: { city: 'Bern', region: 'BE', country: 'ch' }, typeOfEmployment: { id: 'permanent', label: 'Full-time' } });
-    expect(pt.employmentType).toBe('PART_TIME');
-    expect(ft.employmentType).toBe('FULL_TIME');
-  });
-
+describe('Swiss Medical Network — public board and linked details', () => {
   it('extracts the posting id used to de-dup against dedicated clinic crawlers', () => {
     expect(extractSmnPostingId('https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000134713627-some-slug')).toBe('744000134713627');
     expect(extractSmnPostingId('https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000134713627')).toBe('744000134713627');
     expect(extractSmnPostingId('https://example.com/x')).toBe('');
   });
 
-  it('joins jobAd sections into a description', () => {
-    const detail = { jobAd: { sections: {
-      jobDescription: { text: '<p>Main mission here.</p>' },
-      qualifications: { text: '<ul><li>Skill A</li></ul>' },
-    } } };
-    const desc = extractSmnApiDescription(detail);
-    expect(desc).toContain('Main mission here.');
-    expect(desc).toContain('Skill A');
+  it('normalizes only recognized source employment types', () => {
+    expect(normalizeSwissMedicalNetworkEmploymentType('Part-time')).toBe('PART_TIME');
+    expect(normalizeSwissMedicalNetworkEmploymentType('PART_TIME')).toBe('PART_TIME');
+    expect(normalizeSwissMedicalNetworkEmploymentType('FULL_TIME')).toBe('FULL_TIME');
+    expect(normalizeSwissMedicalNetworkEmploymentType('Temps plein')).toBe('FULL_TIME');
+    expect(normalizeSwissMedicalNetworkEmploymentType('contract')).toBe('');
   });
 });
 
