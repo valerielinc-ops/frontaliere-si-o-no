@@ -111,6 +111,17 @@ function normalizedLabel(value) {
     .trim();
 }
 
+function configuredCountryCode(value, aliases) {
+  const raw = String(value || '').replace(/\s+/g, ' ').trim();
+  if (/^[A-Za-z]{2}$/u.test(raw)) return raw.toUpperCase();
+  if (!raw || !aliases || typeof aliases !== 'object' || Array.isArray(aliases)) return '';
+  const wanted = normalizedLabel(raw);
+  const codes = [...new Set(Object.entries(aliases)
+    .filter(([alias]) => normalizedLabel(alias) === wanted)
+    .map(([, code]) => String(code || '').trim()))];
+  return codes.length === 1 && /^[A-Z]{2}$/u.test(codes[0]) ? codes[0] : '';
+}
+
 function normalizedEqeVacancyTitle(value = '') {
   return normalizedLabel(value).replace(/\s+mehr\s+erfahren\s*$/u, '').trim();
 }
@@ -208,14 +219,15 @@ export function extractLabelledDetailValue(html = '', label = '', metadataClass 
  * @param {string} html
  * @param {string} label
  * @param {string} metadataClass
- * @returns {{ status: 'missing' | 'resolved' | 'ambiguous', value: string, values: string[] }}
+ * @returns {{ status: 'missing' | 'resolved' | 'ambiguous', value: string, values: string[], matchCount: number }}
  */
 function extractLabelledDetailValueOutcome(html = '', label = '', metadataClass = '') {
   const wanted = normalizedLabel(label);
-  if (!wanted) return { status: 'missing', value: '', values: [] };
+  if (!wanted) return { status: 'missing', value: '', values: [], matchCount: 0 };
   const source = String(html || '');
   const headings = /<h([1-6])\b[^>]*>([\s\S]{0,500}?)<\/h\1>/gi;
   const distinctValues = new Map();
+  let matchCount = 0;
   const addValue = (value) => {
     const normalized = normalizedLabel(value);
     if (normalized && !distinctValues.has(normalized)) distinctValues.set(normalized, value);
@@ -223,6 +235,7 @@ function extractLabelledDetailValueOutcome(html = '', label = '', metadataClass 
   let heading;
   while ((heading = headings.exec(source))) {
     if (normalizedLabel(heading[2]) !== wanted) continue;
+    matchCount++;
     const afterHeading = source.slice(headings.lastIndex);
     const nextHeading = /<h[1-6]\b/i.exec(afterHeading);
     const section = afterHeading.slice(0, nextHeading ? nextHeading.index : 1500);
@@ -248,6 +261,7 @@ function extractLabelledDetailValueOutcome(html = '', label = '', metadataClass 
       const children = directDivChildren(container.html);
       for (let index = 0; index + 1 < children.length; index += 1) {
         if (normalizedLabel(children[index]) !== wanted) continue;
+        matchCount++;
         const value = textOf(children[index + 1].replace(/&nbsp;/gi, ' '))
           .replace(/\s+/g, ' ')
           .trim();
@@ -257,9 +271,9 @@ function extractLabelledDetailValueOutcome(html = '', label = '', metadataClass 
   }
 
   const values = [...distinctValues.values()];
-  if (values.length > 1) return { status: 'ambiguous', value: '', values };
-  if (values.length === 1) return { status: 'resolved', value: values[0], values };
-  return { status: 'missing', value: '', values: [] };
+  if (values.length > 1) return { status: 'ambiguous', value: '', values, matchCount };
+  if (values.length === 1) return { status: 'resolved', value: values[0], values, matchCount };
+  return { status: 'missing', value: '', values: [], matchCount };
 }
 
 function directDivChildren(html = '') {
@@ -405,7 +419,7 @@ function normalizeSourcePostalLocation(detail, spec) {
 }
 
 /**
- * @param {{ platform?: string, companyKey?: string, detailPostalCodeLocation?: boolean, detailLocationLabel?: string, detailLocationMetadataClass?: string }} spec
+ * @param {{ platform?: string, companyKey?: string, detailPostalCodeLocation?: boolean, detailLocationLabel?: string, detailLocationMetadataClass?: string, detailCountryLabel?: string, detailCountryMap?: Record<string, string>, detailCountryAliases?: Record<string, string> }} spec
  * @param {string} html
  * @param {string} url
  * @param {{ detailExtractor?: (html: string, url: string, opts?: { recordUrl?: string, recordTitle?: string }) => any, recordUrl?: string, recordTitle?: string }} [opts]
@@ -424,6 +438,9 @@ export function extractRuntimeDetailFields(spec, html, url, opts = {}) {
     allowPostalCodeOnly: spec?.detailPostalCodeLocation === true,
   });
   detail = normalizeSourcePostalLocation(detail, spec);
+  const preLabelCountryEvidence = [detail.addressCountry, detail.country]
+    .map((value) => String(value || '').trim())
+    .filter(Boolean);
   if (spec?.companyKey === 'csem') {
     const location = extractCsemVacancyLocation(html, url, opts.recordUrl);
     // The vacancy header supplies the complete location verdict. A missing
@@ -496,6 +513,38 @@ export function extractRuntimeDetailFields(spec, html, url, opts = {}) {
       spec?.detailLocationLabel,
       spec?.detailLocationMetadataClass,
     );
+  const sourceCountryConfigured = typeof spec?.detailCountryLabel === 'string'
+    && spec.detailCountryLabel.trim() !== '';
+  let sourceCountryCode = '';
+  if (sourceCountryConfigured) {
+    const sourceCountryMetadataClass = typeof spec.detailLocationMetadataClass === 'string'
+      && spec.detailLocationMetadataClass.trim() !== ''
+      ? spec.detailLocationMetadataClass
+      : '';
+    const countryResult = sourceCountryMetadataClass
+      ? extractLabelledDetailValueOutcome(
+        html,
+        spec.detailCountryLabel,
+        sourceCountryMetadataClass,
+      )
+      : { status: 'missing', value: '', values: [], matchCount: 0 };
+    const countryLabel = countryResult.value.replace(/\s+/g, ' ').trim();
+    const countryMap = spec.detailCountryMap;
+    const mappedCountryCode = countryResult.status === 'resolved'
+      && countryResult.matchCount === 1
+      && countryMap
+      && Object.prototype.hasOwnProperty.call(countryMap, countryLabel)
+      ? String(countryMap[countryLabel] || '').trim()
+      : '';
+    const exactLocation = labelledLocationResult.status === 'resolved'
+      && labelledLocationResult.matchCount === 1;
+    if (!/^[A-Z]{2}$/.test(mappedCountryCode) || !exactLocation) {
+      detail.authoritativeLocationConflict = true;
+      detail.sourceCountryEvidence = { status: 'unknown' };
+      return detail;
+    }
+    sourceCountryCode = mappedCountryCode;
+  }
   if (labelledLocationResult.status === 'ambiguous') {
     // Conflicting values in a configured workplace block declare a location
     // without identifying one. Keep that conflict authoritative so the shared
@@ -517,14 +566,36 @@ export function extractRuntimeDetailFields(spec, html, url, opts = {}) {
       detail.authoritativeLocationConflict = true;
       return detail;
     }
+    const labelledCountry = String(evidence.addressCountry || evidence.country || '').trim();
+    if (sourceCountryConfigured && sourceCountryCode && labelledCountry
+      && (!/^[A-Z]{2}$/.test(labelledCountry) || labelledCountry !== sourceCountryCode)) {
+      detail.authoritativeLocationConflict = true;
+      detail.sourceCountryEvidence = { status: 'conflict' };
+      return detail;
+    }
     detail.location = evidence.location;
-    detail.locationCandidates = [evidence];
+    detail.locationCandidates = [sourceCountryConfigured && sourceCountryCode
+      ? { ...evidence, addressCountry: sourceCountryCode, country: sourceCountryCode }
+      : evidence];
     detail.addressLocality = evidence.addressLocality || '';
     detail.addressRegion = evidence.addressRegion || '';
     detail.addressCountry = evidence.addressCountry || '';
     detail.country = evidence.addressCountry || '';
     detail.postalCode = '';
     detail.streetAddress = '';
+  }
+  if (sourceCountryConfigured && sourceCountryCode) {
+    const existingCountryConflicts = preLabelCountryEvidence.some((value) => (
+      configuredCountryCode(value, spec.detailCountryAliases) !== sourceCountryCode
+    ));
+    if (existingCountryConflicts) {
+      detail.authoritativeLocationConflict = true;
+      detail.sourceCountryEvidence = { status: 'conflict' };
+      return detail;
+    }
+    detail.addressCountry = sourceCountryCode;
+    detail.country = sourceCountryCode;
+    detail.sourceCountryEvidence = { status: 'resolved', countryCode: sourceCountryCode };
   }
   if (spec?.platform !== 'umantis.com') return detail;
   // A tenant extractor read the very same page: its output is the whole
