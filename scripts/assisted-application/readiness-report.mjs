@@ -54,7 +54,7 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     const at = millis(record.created_at);
     if (record.use !== 'portal_page' || !(at >= CUTOFF)) continue;
     const id = record.page_key || JSON.stringify([record.ref, at, record.text_hash, record.mode ?? 'shadow']);
-    if (!pages.has(id)) pages.set(id, {});
+    if (!pages.has(id)) pages.set(id, Object.create(null));
     pages.get(id)[record.question] = record;
   }
   const activePages = [];

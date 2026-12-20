@@ -173,12 +173,12 @@ describe('application readiness', () => {
     expect(rc.publishTemplate).not.toHaveBeenCalled();
   });
 
-  it('keeps an active group with only an unknown question fail-closed instead of classifying it as legacy', async () => {
-    const sinkId = sinkIdFor('unknown-question');
+  it.each(['unrecognized', '__proto__'])('keeps an active group with unknown question %s fail-closed instead of classifying it as legacy', async (question) => {
+    const sinkId = sinkIdFor(question);
     const report = analyze({
       records: [{
-        use: 'portal_page', ref: 'unknown-question', created_at: at, text_hash: 'unknown-question',
-        mode: 'shadow', question: 'unrecognized', sink_correlation_version: 1, sink_id: sinkId,
+        use: 'portal_page', ref: question, created_at: at, text_hash: question,
+        mode: 'shadow', question, sink_correlation_version: 1, sink_id: sinkId,
       }],
       attempts: [{ at, evidence: {
         decisionSinkCorrelationVersion: 1,
