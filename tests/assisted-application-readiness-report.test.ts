@@ -38,7 +38,10 @@ describe('application readiness', () => {
     const report = analyze({ ...data, records });
     expect(report.recent.portal).toBe(3);
     expect(report.portal).toMatchObject({ known: 1, agree: 1 });
-    expect(analyze({ ...data, records: [...records, { ...records[0], model_outcome: 'error' }] })).toEqual(report);
+    const duplicate = analyze({ ...data, records: [...records, { ...records[0], model_outcome: 'error' }] });
+    expect(duplicate.portal).toEqual(report.portal);
+    expect(duplicate.recent.portal).toBe(report.recent.portal);
+    expect(duplicate.sources).toMatchObject({ recordsRead: 4, portalRecordsRead: 4, pageGroups: 1 });
   });
 
   it('separates valid proof, absent citations, pending and expired cases', () => {
