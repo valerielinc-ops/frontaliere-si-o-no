@@ -276,6 +276,15 @@ describe('decide: switches', () => {
     expect(out.state.reason).toBe('shadow');
   });
 
+  it('observes only whether a shadow sink persisted, without exposing its error', async () => {
+    const net = network({ openai: () => reply(openAiOk()) });
+    const results: boolean[] = [];
+    const shadow = { ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' };
+    await run(shadow, { fetchImpl: net.fetchImpl, shadowSink: async () => {}, onShadowSinkResult: (saved: boolean) => results.push(saved) });
+    await run(shadow, { fetchImpl: net.fetchImpl, shadowSink: async () => { throw new Error('private sink detail'); }, onShadowSinkResult: (saved: boolean) => results.push(saved) });
+    expect(results).toEqual([true, false]);
+  });
+
   it('declares the uses and reads modes defensively', () => {
     expect(Object.keys(DECISION_USES)).toEqual(['portal_page', 'inbox', 'crawler']);
     expect(['on', ' SHADOW ', 'off', '', undefined, 'yes'].map(parseDecisionMode)).toEqual(['on', 'shadow', 'off', 'off', 'off', 'off']);

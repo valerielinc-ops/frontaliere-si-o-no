@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { analyze, reconcileSwitches, render } from '../scripts/assisted-application/readiness-report.mjs';
+import { analyze, decisionApiEnabled, reconcileSwitches, render } from '../scripts/assisted-application/readiness-report.mjs';
 
 const at = Date.now();
 const horizon = 72 * 3600 * 1000;
@@ -8,6 +8,20 @@ const rows = (id: string, quote = 'quote_0') => [
   { question: 'sent', model_outcome: 'true' },
   { question: 'evidence', model_outcome: quote },
 ].map((row) => ({ ...row, use: 'portal_page', ref: id, created_at: at, confidence: 1 }));
+const healthySources = { firestore: 'available', uploads: 'available', remoteConfig: 'available', labels: 'available', decisionApiEnabled: true };
+
+describe('non-secret decision prerequisite', () => {
+  it('reports only a boolean for a uniform 0/1 template value and unknown for missing or mixed values', () => {
+    const parameter = (value: string, conditionalValues = {}) => ({ defaultValue: { value }, conditionalValues });
+    expect(decisionApiEnabled({ parameters: { DECISION_API_ENABLED: parameter('1') } })).toBe(true);
+    expect(decisionApiEnabled({ parameters: { DECISION_API_ENABLED: parameter('0') } })).toBe(false);
+    expect(decisionApiEnabled({ parameters: { DECISION_API_ENABLED: parameter('1', { cohort: { value: '0' } }) } })).toBeNull();
+    expect(decisionApiEnabled({ parameters: { DECISION_API_ENABLED: parameter('1', { cohort: { useInAppDefault: true } }) } })).toBe(true);
+    expect(decisionApiEnabled({ parameters: { DECISION_API_ENABLED: parameter('secret-or-unknown') } })).toBeNull();
+    expect(decisionApiEnabled({ parameterGroups: { Runner: { parameters: { DECISION_API_ENABLED: parameter('1') } } } })).toBeNull();
+    expect(decisionApiEnabled({})).toBeNull();
+  });
+});
 
 describe('application readiness', () => {
   it('separates valid proof, absent citations, pending and expired cases', () => {
@@ -28,6 +42,7 @@ describe('application readiness', () => {
       attempts: [{ id: 'fixture-run', presubmitReviewValues: [{ index: 0, approved: 'invented-approved', reread: 'invented-reread' }], evidence: {
         presubmitCompare: { mode: 'shadow', checked: 10, fields: [
           { status: 'different', required: true, fieldId: 'field-demo' },
+          ...Array.from({ length: 9 }, () => ({ status: 'same', required: false })),
         ] },
         fieldMemoryChecks: [{ status: 'same', method: 'fill', rereadAfterTransition: true, noteSaved: true,
           choice: { defaultMethod: 'fill', proposed: 'keyboard', priorFailures: 1 } }],
@@ -40,6 +55,132 @@ describe('application readiness', () => {
     expect(reviewed.compare).toMatchObject({ unreviewed: 0, requiredFalse: 1 });
     expect(reviewed.memory).toMatchObject({ decisions: 1, succeeded: 1, unsafe: 1 });
     expect(render(initial)).not.toMatch(/invented|field-demo|fixture-run/);
+  });
+
+  it('distinguishes a healthy empty source from an unavailable source and fails closed', async () => {
+    const empty = analyze({
+      records: [], attempts: [], receipts: new Map(), sourceStatus: healthySources,
+      uploadStats: { enumerated: 5, matching: 0, failed: 0 },
+    });
+    expect(empty.sources).toMatchObject({
+      firestore: 'available', recordsRead: 0, portalRecordsRead: 0,
+      uploads: 'available', uploadsEnumerated: 5, uploadFilesMatching: 0, uploadPayloadsRead: 0,
+    });
+    expect(render(empty)).toContain('records letti 0 (0 portal)');
+
+    const failed = analyze({
+      records: [], attempts: [], receipts: new Map(),
+      sourceStatus: { ...healthySources, firestore: 'unavailable', uploads: 'incomplete' },
+    });
+    Object.assign(failed.portal, { known: 20, agree: 20 });
+    failed.compare.checked = 10;
+    failed.memory.decisions = 10;
+    const { config, rc } = fixture();
+    const reconciled = await reconcileSwitches(failed, config, rc, { apply: true });
+    expect(reconciled.states).toEqual({ [portal]: 'shadow', [compare]: 'shadow', [memory]: 'shadow' });
+    expect(reconciled.allOn).toBe(false);
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+    expect(render(failed, reconciled)).toContain('| Pagina del portale | non verificabile |');
+  });
+
+  it('counts incomplete, low-confidence and provider-failed portal groups separately', () => {
+    const record = (id: string, question: string, model_outcome: string, confidence = 1, failure?: string) => ({
+      use: 'portal_page', ref: id, created_at: at, text_hash: id, question, model_outcome, confidence, locale: 'it',
+      ...(failure ? { failure } : {}),
+    });
+    const records = [
+      record('incomplete', 'state', 'form'),
+      record('low-confidence', 'state', 'form', 0.4), record('low-confidence', 'sent', 'false', 0.99),
+      record('provider-failure', 'state', 'form', 0.99, 'network'), record('provider-failure', 'sent', 'false', 0.99, 'network'),
+      record('doubtful', 'state', 'unknown'), record('doubtful', 'sent', 'false'),
+    ];
+    const report = analyze({ records, attempts: [], receipts: new Map(), sourceStatus: healthySources });
+    expect(report.sources).toMatchObject({ portalRecordsRead: 7, pageGroups: 4, incomplete: 1, lowConfidence: 1, providerFailures: 1 });
+    expect(report.portal.doubtful).toBe(1);
+    expect(report.portal.known).toBe(0);
+  });
+
+  it('does not promote the portal switch at the sample threshold when a portal group is incomplete', async () => {
+    const records = Array.from({ length: 20 }, (_, index) => rows(`valid-${index}`)).flat();
+    records.push({
+      use: 'portal_page', ref: 'incomplete', created_at: at, text_hash: 'incomplete',
+      question: 'state', model_outcome: 'form', rules_outcome: 'form', confidence: 1, locale: 'it',
+    });
+    const receipts = new Map(Array.from({ length: 20 }, (_, index) => [`valid-${index}`, [at + 1]]));
+    const attempts = Array.from({ length: 21 }, () => ({ evidence: {
+      readinessTelemetry: { version: 1, shadowSinkSuccess: 1, shadowSinkFailure: 0 },
+    } }));
+    const report = analyze({
+      records, attempts, receipts, sourceStatus: healthySources,
+      uploadStats: { enumerated: 21, matching: 21, failed: 0 },
+    });
+    expect(report.portal).toMatchObject({ known: 20, agree: 20 });
+    expect(report.sources).toMatchObject({ incomplete: 1, sinkUnmatched: 0, telemetryUnobservedPayloads: 0 });
+
+    const { config, rc } = fixture();
+    config.parameters[compare].defaultValue.value = 'on';
+    config.parameterGroups.Runner.parameters[memory].defaultValue.value = 'on';
+    report.compare.checked = 10;
+    report.memory.decisions = 10;
+    const reconciled = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(reconciled.states[portal]).toBe('shadow');
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { mode: 'shadow', checked: 10 },
+    { mode: 'shadow', checked: 10, fields: [{ status: 'mystery' }] },
+  ])('does not promote the compare switch at the threshold for a malformed envelope %#', async (malformed) => {
+    const valid = {
+      mode: 'shadow', checked: 10,
+      fields: Array.from({ length: 10 }, () => ({ status: 'same', required: false })),
+    };
+    const attempts = [valid, malformed].map((presubmitCompare) => ({ evidence: {
+      readinessTelemetry: { version: 1, shadowSinkSuccess: 0, shadowSinkFailure: 0 },
+      presubmitCompare,
+    } }));
+    const report = analyze({
+      records: [], attempts, receipts: new Map(), sourceStatus: healthySources,
+      uploadStats: { enumerated: 2, matching: 2, failed: 0 },
+    });
+    expect(report.compare.checked).toBe(10);
+    expect(report.sources).toMatchObject({ uploads: 'incomplete', malformedComparePayloads: 1 });
+
+    const { config, rc } = fixture();
+    config.parameters[portal].defaultValue.value = 'on';
+    config.parameterGroups.Runner.parameters[memory].defaultValue.value = 'on';
+    report.memory.decisions = 10;
+    const reconciled = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(reconciled.states[compare]).toBe('shadow');
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+  });
+
+  it('counts upload denominators and sink outcomes, and keeps the portal switch shadow after a sink failure', async () => {
+    const attempts = [
+      { id: 'fixture-a', evidence: {
+        readinessTelemetry: { version: 1, shadowSinkSuccess: 1, shadowSinkFailure: 1 },
+        presubmitCompare: { mode: 'shadow', checked: 4, fields: Array.from({ length: 4 }, () => ({ status: 'same' })) }, fieldMemoryChecks: [],
+      } },
+      { id: 'fixture-b', evidence: {
+        presubmitCompare: { mode: 'shadow', checked: 5, fields: Array.from({ length: 5 }, () => ({ status: 'same' })) }, fieldMemoryChecks: [],
+      } },
+    ];
+    const report = analyze({
+      records: rows('sink-failure'), attempts, receipts: new Map([['sink-failure', [at + 1]]]),
+      sourceStatus: healthySources, uploadStats: { enumerated: 8, matching: 2, failed: 0 },
+    });
+    expect(report.sources).toMatchObject({
+      uploadsEnumerated: 8, uploadFilesMatching: 2, uploadPayloadsRead: 2, uploadPayloadsFailed: 0,
+      comparePayloads: 2, compareFields: 9, memoryPayloads: 2, memoryChecks: 0,
+      telemetryPayloads: 1, telemetryUnobservedPayloads: 1, sinkSuccess: 1, sinkFailure: 1,
+    });
+    Object.assign(report.portal, { known: 20, agree: 20 });
+    report.memory.decisions = 9;
+    const { config, rc } = fixture();
+    const reconciled = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(reconciled.states[portal]).toBe('shadow');
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+    expect(render(report, reconciled)).toContain('sink ok 1, falliti 1');
   });
 });
 
@@ -58,7 +199,10 @@ function fixture(state = 'shadow') {
     parameters: { [portal]: parameter(), [compare]: parameter() },
     parameterGroups: { Runner: { parameters: { [memory]: parameter() } } },
   };
-  const report = analyze({ records: [], attempts: [], receipts: new Map() });
+  const report = analyze({
+    records: [], attempts: [], receipts: new Map(), sourceStatus: healthySources,
+    uploadStats: { enumerated: 0, matching: 0, failed: 0 },
+  });
   const rc = {
     createTemplateFromJSON: (json: string) => JSON.parse(json),
     validateTemplate: vi.fn(async (next) => ({ ...next, etag: '"validation-etag"' })),
@@ -168,6 +312,7 @@ describe('violations collected while on', () => {
       attempts: [{ id: 'example-on', evidence: {
         presubmitCompare: { mode: 'on', checked: 10, fields: [
           { status: 'different', required: true, fieldId: 'example-required' },
+          ...Array.from({ length: 9 }, () => ({ status: 'same', required: false })),
         ] },
         fieldMemoryChecks: [
           { method: 'keyboard', choice, applyFailed: true },

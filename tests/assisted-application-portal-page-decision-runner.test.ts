@@ -25,7 +25,7 @@ const unknownPage = () => ({
   fields: [], buttons: [{ id: 'unknown', text: 'Apply' }], errors: [], captcha: false, passwordVisible: false,
 });
 
-function fixture(decide: any) {
+function fixture(decide: any, onShadowSinkResult?: (saved: boolean) => void) {
   state.snapshot = unknownPage();
   const guard = vi.fn(async () => {});
   const click = vi.fn(async () => {});
@@ -46,7 +46,7 @@ function fixture(decide: any) {
   const run = () => submitViaPortal({
     applyUrl: profileUrl, channelType: undefined, job: { title }, language: 'en',
     candidate: { identity: { fullName: 'Anna Beispiel' }, profile: {} }, files: {}, codex: vi.fn(), launch: async () => browser,
-    onBeforeSubmit: guard, decisionRef: 'order_1', ...(decide ? { decisionDeps: { decide } } : {}),
+    onBeforeSubmit: guard, decisionRef: 'order_1', ...(decide ? { decisionDeps: { decide, onShadowSinkResult } } : {}),
   });
   return { run, guard, click };
 }
@@ -124,5 +124,20 @@ describe('the runner stops on a page it cannot name', () => {
     expect(input.use).toBe('portal_page');
     expect(input.ref).toBe('order_1');
     expect(JSON.stringify(await input.known())).toContain('Anna Beispiel');
+  });
+
+  it.each([true, false])('stores a count-only shadow sink result (%s) in encrypted-run evidence', async (saved) => {
+    const decide = vi.fn(async (_input: any, deps: any) => {
+      deps.onShadowSinkResult(saved);
+      return answers('closed', false);
+    });
+    const observer = vi.fn();
+    const result = await fixture(decide, observer).run();
+    expect(result.evidence.readinessTelemetry).toEqual({
+      version: 1,
+      shadowSinkSuccess: saved ? 1 : 0,
+      shadowSinkFailure: saved ? 0 : 1,
+    });
+    expect(observer).toHaveBeenCalledExactlyOnceWith(saved);
   });
 });

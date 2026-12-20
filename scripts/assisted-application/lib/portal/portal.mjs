@@ -15555,7 +15555,11 @@ export async function submitViaPortal(ctx) {
     : PORTAL_RUN_MAX_RUNTIME_MS;
   const portalRunStartedAt = Date.now();
   const portalRunDeadline = portalRunStartedAt + maxRuntimeMs;
-  const evidence = { steps: [], applyUrl: ctx.applyUrl };
+  const evidence = {
+    steps: [],
+    applyUrl: ctx.applyUrl,
+    readinessTelemetry: { version: 1, shadowSinkSuccess: 0, shadowSinkFailure: 0 },
+  };
   const registrationRestarts = new Set();
   let candidateRequestRound = Number.isInteger(Number(ctx.candidateRequestRound))
     ? Math.min(1000, Math.max(0, Number(ctx.candidateRequestRound))) : 0;
@@ -15644,6 +15648,13 @@ export async function submitViaPortal(ctx) {
   // The decision model's reading of a page the rules could not name (use `portal_page`, page-decision.mjs):
   // once per page (address and content). Off and shadow answer null, so nothing below changes.
   const readPage = pageReader();
+  const decisionDeps = {
+    ...ctx.decisionDeps,
+    onShadowSinkResult: (saved) => {
+      evidence.readinessTelemetry[saved ? 'shadowSinkSuccess' : 'shadowSinkFailure'] += 1;
+      try { ctx.decisionDeps?.onShadowSinkResult?.(saved); } catch { /* optional test observer */ }
+    },
+  };
   const modelPageRoute = async () => {
     if (!page) return null;
     const url = page.url();
@@ -15660,7 +15671,7 @@ export async function submitViaPortal(ctx) {
         }
         return {};
       },
-    }, ctx.decisionDeps || {});
+    }, decisionDeps);
   };
   // Pages (address and content) the model read as a form or a review step: the run plans and fills each once instead of stopping.
   const modelFormPages = new Set();

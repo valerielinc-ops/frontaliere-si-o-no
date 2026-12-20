@@ -334,6 +334,7 @@ async function askProvider(provider, args, now) {
 export function firestoreShadowSink(db) {
   return async (records) => {
     await Promise.all(records.map((record) => db.collection(DECISION_SHADOW_COLLECTION).add(record)));
+    return true;
   };
 }
 
@@ -344,12 +345,12 @@ async function defaultShadowSink(records) {
       warnedTestShadowSink = true;
       console.warn('decision_model: shadow records not written in tests');
     }
-    return;
+    return false;
   }
   const { getApps } = await import('firebase-admin/app');
-  if (!getApps().length) return;
+  if (!getApps().length) return false;
   const { getFirestore } = await import('firebase-admin/firestore');
-  await firestoreShadowSink(getFirestore())(records);
+  return firestoreShadowSink(getFirestore())(records);
 }
 
 const outcomeText = (value) => (value === null || value === undefined ? null : String(value).slice(0, 60));
@@ -396,7 +397,8 @@ function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome
  * @param {Record<string, unknown>} [input.rules] what the caller's current rules answered, per question (shadow record)
  * @param {object} [deps] overrides for tests and tools: `mode`, `threshold` (answers below it are null), `config`,
  *   `env`, `readRemote`, `fetchImpl`, `timeoutMs`, `shadowSink`, `now`,
- *   `shadowQuestions` (optional set of question names in shadow when the use is enabled)
+ *   `shadowQuestions` (optional set of question names in shadow when the use is enabled),
+ *   `onShadowSinkResult` (count-only observer called with `true` after a write or `false` when it did not persist)
  */
 export async function decide(input = {}, deps = {}) {
   try {
@@ -459,12 +461,19 @@ async function decideChecked(input, deps) {
   const recorded = questions.filter(({ name }) => shadowQuestions.has(name) || (definition.recordOn && Object.hasOwn(outcome.answers ?? {}, name)));
   if (recorded.length) {
     const textHash = createHash('sha256').update(cleaned).digest('hex').slice(0, 24);
+    let saved = false;
     try {
-      await (deps.shadowSink || defaultShadowSink)(
+      const result = await (deps.shadowSink || defaultShadowSink)(
         shadowRecords({ use, locale: normalizedLocale, questions: recorded, shadowQuestions, rules: shadowQuestions.size && input.observeRules ? await input.observeRules() : rules, outcome, textHash, ms, now, ref: input.ref }),
       );
+      saved = result !== false;
     } catch {
       // The record is a measurement: losing one changes nothing for the caller.
+    }
+    try {
+      deps.onShadowSinkResult?.(saved);
+    } catch {
+      // Telemetry must never change the decision result.
     }
   }
   const threshold = deps.threshold ?? decisionThreshold(use, normalizedLocale);
