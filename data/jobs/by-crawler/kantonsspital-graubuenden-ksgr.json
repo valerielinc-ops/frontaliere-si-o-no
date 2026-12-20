@@ -26,9 +26,12 @@
       "employmentType": "70 - 80%",
       "category": "Gesundheitswesen",
       "crawledAt": "2026-12-19T21:53:04.047Z",
-      "slug": "mitarbeiter-in-pflege-gastroenterologie-kantonsspital-graubunden-chur",
+      "slug": "la-cura-dei-dipendenti-gastroenterologia-kantonsspital-graubunden-chur",
       "slugByLocale": {
-        "de": "mitarbeiter-in-pflege-gastroenterologie-kantonsspital-graubunden-chur"
+        "de": "mitarbeiter-in-pflege-gastroenterologie-kantonsspital-graubunden-chur",
+        "it": "la-cura-dei-dipendenti-gastroenterologia-kantonsspital-graubunden-chur",
+        "en": "employee-care-gastroenterology-kantonsspital-graubunden-chur",
+        "fr": "gastroenterologie-des-soins-aux-employes-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
         "de": "Mitarbeiter:in Pflege Gastroenterologie",
@@ -62,7 +65,18 @@
       "salaryMax": 114000,
       "currency": "CHF",
       "salarySource": "reported",
-      "firstSeenAt": "2026-12-19T01:39:32.465Z"
+      "firstSeenAt": "2026-12-19T01:39:32.465Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiter-in-pflege-gastroenterologie-kantonsspital-graubunden-chur"
+        ],
+        "en": [
+          "mitarbeiter-in-pflege-gastroenterologie-kantonsspital-graubunden-chur"
+        ],
+        "fr": [
+          "mitarbeiter-in-pflege-gastroenterologie-kantonsspital-graubunden-chur"
+        ]
+      }
     },
     {
       "id": "10300455",

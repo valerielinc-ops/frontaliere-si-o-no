@@ -505,7 +505,7 @@
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-35dfdbdb-667f-4152-8b70-83666eee2397",
@@ -3886,7 +3886,7 @@
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-2b10ae53-1128-4163-a941-863979405bd3",
@@ -3966,7 +3966,7 @@
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-30040a32-e0a1-4ded-af0c-2f45473c5067",
@@ -4949,7 +4949,7 @@
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-5620f73c-aadf-45ee-91ae-792c213432bf",
@@ -5030,7 +5030,7 @@
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-597d1a18-3ba8-4915-9e35-7a732de70347",
@@ -7102,7 +7102,7 @@
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-a3c26bac-8a1c-4d9a-ae90-82c562fd7135",
@@ -23390,7 +23390,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-04244e26-06d1-4c07-bf96-a08a05cccaa7",
@@ -28415,7 +28415,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-9c6374f9-b98c-4323-b285-7726ec09ac48",
@@ -28667,7 +28667,7 @@
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-a2b8fcb1-5456-47c7-a1cf-9d7c5a7008a8",
@@ -28836,7 +28836,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-a6f11ac8-45ea-44b3-92ec-2481f6ea18f6",
@@ -30418,7 +30418,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-cd944fac-9379-422f-90ce-2aca362a0a08",
@@ -30498,7 +30498,7 @@
         "it": "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-cdc2e878",
         "en": "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-cdc2e878",
         "de": "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-cdc2e878",
-        "fr": "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-cdc2e878"
+        "fr": "membre-de-l-equipage-h-f-a-st-moritz-panoramic-gourmet-ag-chur-cdc2e878"
       },
       "slugDisambiguator": "cdc2e878",
       "company": "Panoramic Gourmet AG",
@@ -30562,7 +30562,12 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-cdc2e878"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-ce7afc2a-412f-4858-a453-ba4b19273d75",
@@ -31396,7 +31401,7 @@
         "it": "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-e4813513",
         "en": "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-e4813513",
         "de": "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-e4813513",
-        "fr": "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-e4813513"
+        "fr": "membre-de-l-equipage-h-f-a-st-moritz-panoramic-gourmet-ag-chur-e4813513"
       },
       "slugDisambiguator": "e4813513",
       "company": "Panoramic Gourmet AG",
@@ -31460,7 +31465,12 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-e4813513"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-e66c59e3-8001-485b-a2e1-fd6b45a36876",
@@ -106862,7 +106872,7 @@
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-18T02:14:41.686Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-9ee4ed2a-9eaf-49ad-804e-942a48b46d87",
@@ -149367,7 +149377,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-11-28T22:06:41.320Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-b37cd97b-c659-443a-8df3-3e7c3f01a34e",
@@ -189850,7 +189860,7 @@
       "streetAddress": "Arosa",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-19T01:16:32.863Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-fefefc73-41e0-4a3d-bcb3-e16a009a835e",
@@ -191538,7 +191548,7 @@
         "it": "impiegato-a-polivalente-beeo-buffet-cafe-marche-crans-vs-e5245817",
         "en": "multiskilled-employee-beeo-buffet-cafe-marche-crans-vs-e5245817",
         "de": "employe-e-polyvalent-e-beeo-buffet-cafe-marche-crans-vs-e5245817",
-        "fr": "employe-e-polyvalent-e-beeo-buffet-cafe-marche-crans-vs-e5245817"
+        "fr": "emploi-e-polyvalent-e-beeo-buffet-cafe-marche-crans-vs-e5245817"
       },
       "slugDisambiguator": "e5245817",
       "company": "BeeO Buffet Café & Marché",
@@ -191591,6 +191601,9 @@
         ],
         "en": [
           "employe-e-polyvalent-e-beeo-buffet-cafe-marche-crans-vs-e5245817"
+        ],
+        "fr": [
+          "employe-e-polyvalent-e-beeo-buffet-cafe-marche-crans-vs-e5245817"
         ]
       },
       "previousSlugs": [
@@ -191612,7 +191625,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-19T01:16:32.863Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-ec5c97ef-19b9-4591-96d3-d876c3210d8d",
@@ -195376,7 +195389,7 @@
         "de": "assistant-administratif-100-cdi-h-f-d-adecco-sion-f35e7f8e",
         "it": "assistant-administratif-100-cdi-h-f-d-adecco-sion-f35e7f8e",
         "en": "administrative-assistant-100-permanent-employment-m-f-d-adecco-sion-f35e7f8e",
-        "fr": "assistant-administratif-100-cdi-h-f-d-adecco-sion-f35e7f8e"
+        "fr": "administrateur-adjoint-100-cdi-h-f-d-adecco-sion-f35e7f8e"
       },
       "slugDisambiguator": "f35e7f8e",
       "company": "Adecco",
@@ -195441,12 +195454,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z",
       "previousSlugsByLocale": {
         "en": [
           "assistant-administratif-100-cdi-h-f-d-adecco-sion-f35e7f8e"
+        ],
+        "fr": [
+          "assistant-administratif-100-cdi-h-f-d-adecco-sion-f35e7f8e"
         ]
-      }
+      },
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-f726616d-7e62-4322-b343-8e392ccfb75a",
@@ -196760,7 +196776,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "assistent-in-filialleitung-denner-ag-schiers-40ffe51d"
@@ -196786,7 +196801,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "seco-jobroom-d245d1a8-0ac1-445e-b6a4-18491b606736",

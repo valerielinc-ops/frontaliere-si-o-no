@@ -928,6 +928,10 @@ function ofctIdentityKey({ name, postalCode, city }) {
   return [normalizedName, postalCode, normalizedCity].join('|');
 }
 
+/**
+ * Pure reconciliation entry point used by the importer and its supplemental
+ * slug-collision regression tests; it does not read or write snapshot files.
+ */
 export function reconcileTicinoDutyReferences(catalogue, stagedDuties) {
   const { _regionalCatalogueRows: regionalRows = [], ...snapshot } = stagedDuties;
   const pharmacies = [...catalogue.pharmacies];

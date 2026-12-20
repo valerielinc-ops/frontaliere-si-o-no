@@ -53,6 +53,7 @@ import {
   UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE,
   closingRefFor,
 } from '../scripts/lib/pr-body-generator-contract.mjs';
+import { CORPUS_RUNNER_LABEL } from '../scripts/lib/classify-issue.mjs';
 import { ISSUE_FAMILY_LABEL as REVENUE_SIGNAL_ISSUE_FAMILY_LABEL, ISSUE_TITLE as REVENUE_SIGNAL_ISSUE_TITLE } from '../scripts/lib/revenue-signals.mjs';
 import { ISSUE_FAMILY_LABEL as TRACKING_HEALTH_ISSUE_FAMILY_LABEL, ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE } from '../scripts/lib/tracking-health.mjs';
 import { ISSUE_TITLE_PREFIX as LIVE_DATA_TEST_ISSUE_TITLE_PREFIX, issueTitleFor as liveDataTestIssueTitleFor } from '../scripts/ci/report-live-data-test-files.mjs';
@@ -489,6 +490,32 @@ describe('closingRefFor sulle issue di un monitor', () => {
       health: { crawlers: { [target.key]: { lastSuccessfulRunAt: '2026-12-18T00:00:00.000Z', status: 'broken' } } },
       sinceMs,
     })).toMatchObject({ action: 'keep' });
+  });
+
+  it('emette Addresses per gli alert del corpus runner e lo lega al filtro del closer', async () => {
+    const title = 'Workflow Failure: Corpus backup (R2 offsite)';
+    const issue = {
+      number: 22403,
+      title,
+      body: '',
+      labels: [{ name: CORPUS_RUNNER_LABEL }],
+    };
+    expect(closingRefFor(issue)).toMatchObject({
+      line: 'Addresses #22403',
+      keyword: 'Addresses',
+      aggregate: false,
+      reason: expect.stringContaining('runner Cloud Run esterno'),
+    });
+    expect(crawlerFailureCloser.isGitHubActionsFailureIssue(issue)).toBe(false);
+    expect(closingRefFor({
+      ...issue,
+      labels: [{ name: 'Corpus-Runner' }],
+    })?.keyword).toBe('Addresses');
+    expect(closingRefFor({ ...issue, labels: [] })?.keyword).toBe('Closes');
+    expect(closingRefFor({
+      ...issue,
+      labels: [{ name: `${CORPUS_RUNNER_LABEL}-shadow` }],
+    })?.keyword).toBe('Closes');
   });
 
   it('emette Addresses per portal-stop e lega il closer alla recovery key esatta', async () => {

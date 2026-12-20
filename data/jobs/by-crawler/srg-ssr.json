@@ -2322,12 +2322,12 @@
     },
     {
       "id": "srg-ssr-68bb6423bc58",
-      "slug": "praktikum-rundschau-recherche-amp-hintergrund-srg-ssr-zurich",
+      "slug": "stage-rundschau-ricerca-sfondo-srg-ssr-zurich",
       "slugByLocale": {
-        "it": "praktikum-rundschau-recherche-amp-hintergrund-srg-ssr-zurich",
-        "en": "praktikum-rundschau-recherche-amp-hintergrund-srg-ssr-zurich",
+        "it": "stage-rundschau-ricerca-sfondo-srg-ssr-zurich",
+        "en": "internship-rundschau-research-background-srg-ssr-zurich",
         "de": "praktikum-rundschau-recherche-amp-hintergrund-srg-ssr-zurich",
-        "fr": "praktikum-rundschau-recherche-amp-hintergrund-srg-ssr-zurich"
+        "fr": "stage-rundschau-recherche-et-contexte-srg-ssr-zurich"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -2407,7 +2407,18 @@
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T21:47:42.541Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikum-rundschau-recherche-amp-hintergrund-srg-ssr-zurich"
+        ],
+        "en": [
+          "praktikum-rundschau-recherche-amp-hintergrund-srg-ssr-zurich"
+        ],
+        "fr": [
+          "praktikum-rundschau-recherche-amp-hintergrund-srg-ssr-zurich"
+        ]
+      }
     },
     {
       "id": "srg-ssr-155f676f0d21",

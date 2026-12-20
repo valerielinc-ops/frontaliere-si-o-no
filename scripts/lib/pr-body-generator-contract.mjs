@@ -56,6 +56,7 @@ import {
 import {
   ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE,
 } from './tracking-health.mjs';
+import { CORPUS_RUNNER_LABEL } from './classify-issue.mjs';
 
 // ---------------------------------------------------------------------------
 // 1. Il vocabolario degli stati, dal lato di chi SCRIVE
@@ -123,7 +124,9 @@ function labelNames(labels) {
  * verificato crawler-health e ledger di generazione; e `[portal-stop] [recovery-key:<digest>] …`,
  * risolta da `report-portal-stop.mjs` dopo un pass marker del runner; e gli
  * esatti titoli del watchdog orchestrator/job-alert, risolti da
- * `orchestrator-heartbeat.mjs` dopo una run osservata. Il test
+ * `orchestrator-heartbeat.mjs` dopo una run osservata. La label
+ * `CORPUS_RUNNER_LABEL` identifica anche gli alert Cloud Run chiusi dal runner
+ * esterno dopo la sua misura. Il test
  * `tests/pr-body-closing-ref-monitor.test.ts` lega ogni famiglia al relativo
  * closer così `Addresses` non può diventare orfano.
  *
@@ -207,6 +210,7 @@ export function closingRefFor(issue) {
   // cannot make GitHub close a monitor-owned issue at merge.
   const isTrackingHealthMonitorIssue = TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.test(title);
   const isRevenueSignalMonitorIssue = REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.test(title);
+  const isCorpusRunnerOwnedIssue = labels.some((label) => label.toLowerCase() === CORPUS_RUNNER_LABEL);
   const hasExactTrackingMonitorTitle = TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.test(title);
   const hasExactRevenueMonitorTitle = REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.test(title);
   const isFollowUp = labels.includes('follow-up');
@@ -225,7 +229,7 @@ export function closingRefFor(issue) {
     };
   }
 
-  if (isTrackingHealthMonitorIssue || isRevenueSignalMonitorIssue
+  if (isCorpusRunnerOwnedIssue || isTrackingHealthMonitorIssue || isRevenueSignalMonitorIssue
     || LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.test(title)
     || (!hasExactTrackingMonitorTitle && !hasExactRevenueMonitorTitle && MONITOR_OWNED_CLOSE_TITLE_RE.test(title))) {
     return {
@@ -233,10 +237,11 @@ export function closingRefFor(issue) {
       keyword: 'Addresses',
       number: num,
       aggregate: false,
-      reason:
-        'issue di un monitor che la chiude da sé dopo una misura pulita '
-        + '(tracking/revenue/AdSense/pharmacy, article-hub, deploy-skew, glossario, hydrated-article, plate-auction, social-readiness, fuel-price, job-email-affinity, border-live-data, crawler-health, Cloud Function Errors Monitor, crawler site-health/ledger reconciler, live-data test per-file oppure portal-stop recovery): '
-        + '`Closes` la chiuderebbe al merge, prima che il monitor abbia misurato il codice corretto.',
+      reason: isCorpusRunnerOwnedIssue
+        ? `alert di runner Cloud Run esterno (label ${CORPUS_RUNNER_LABEL}): la PR non prova il recupero R2; il proprietario lo chiude dopo una run sana.`
+        : 'issue di un monitor che la chiude da sé dopo una misura pulita '
+          + '(tracking/revenue/AdSense/pharmacy, article-hub, deploy-skew, glossario, hydrated-article, plate-auction, social-readiness, fuel-price, job-email-affinity, border-live-data, crawler-health, Cloud Function Errors Monitor, crawler site-health/ledger reconciler, live-data test per-file oppure portal-stop recovery): '
+          + '`Closes` la chiuderebbe al merge, prima che il monitor abbia misurato il codice corretto.',
     };
   }
 

@@ -28673,7 +28673,7 @@
       "slug": "falegname-m-f-yellowshark-ag-bern",
       "slugByLocale": {
         "it": "falegname-m-f-yellowshark-ag-bern",
-        "en": "carpenter-m-f-yellowshark-ag-bern-bfne3r",
+        "en": "carpenter-m-f-yellowshark-ag-bern",
         "de": "schreiner-m-w-bern-be-yellowshark-ch",
         "fr": "menuisier-h-f-yellowshark-ag-bern"
       },
@@ -28726,7 +28726,7 @@
         "charpentier-m-w-d-yellowshark-ag-bern",
         "charpentier-h-f-yellowshark-ag-bern-be",
         "menuisier-h-f-yellowshark-ag-bern-be",
-        "carpenter-m-f-yellowshark-ag-bern"
+        "carpenter-m-f-yellowshark-ag-bern-bfne3r"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -28738,7 +28738,7 @@
           "schreiner-m-w-bern-be-yellowshark-ch",
           "carpenter-m-f-yellowshark-ag-bern-be",
           "schreiner-m-w-d-yellowshark-ag-bern",
-          "carpenter-m-f-yellowshark-ag-bern"
+          "carpenter-m-f-yellowshark-ag-bern-bfne3r"
         ],
         "fr": [
           "schreiner-m-w-bern-be-yellowshark-ch",
@@ -54127,7 +54127,7 @@
       "slugByLocale": {
         "de": "zimmermann-m-w-bern-be-yellowshark-ch",
         "it": "zimmermann-m-w-yellowshark-ag-bern",
-        "en": "zimmermann-m-f-yellowshark-ag-bern-bgtlgr",
+        "en": "zimmermann-m-f-yellowshark-ag-bern",
         "fr": "zimmermann-h-f-yellowshark-ag-bern"
       },
       "company": "yellowshark AG",
@@ -54176,12 +54176,13 @@
           "zimmermann-m-w-bern-be-yellowshark-ch"
         ],
         "en": [
-          "zimmermann-m-f-yellowshark-ag-bern"
+          "zimmermann-m-f-yellowshark-ag-bern",
+          "zimmermann-m-f-yellowshark-ag-bern-bgtlgr"
         ]
       },
       "previousSlugs": [
         "zimmermann-m-w-bern-be-yellowshark-ch",
-        "zimmermann-m-f-yellowshark-ag-bern"
+        "zimmermann-m-f-yellowshark-ag-bern-bgtlgr"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -65506,7 +65507,7 @@
       "slugByLocale": {
         "de": "gipser-m-w-sarnen-ow-yellowshark-ch",
         "it": "plaster-m-f-yellowshark-ag-sarnen-511e7f2076",
-        "en": "plaster-m-f-yellowshark-ag-sarnen",
+        "en": "plaster-m-f-yellowshark-ag-sarnen-bgtm96",
         "fr": "plaquette-h-f-yellowshark-ag-sarnen"
       },
       "company": "yellowshark AG",
@@ -65553,6 +65554,9 @@
       "previousSlugsByLocale": {
         "it": [
           "gipser-m-w-sarnen-ow-yellowshark-ch",
+          "plaster-m-f-yellowshark-ag-sarnen"
+        ],
+        "en": [
           "plaster-m-f-yellowshark-ag-sarnen"
         ]
       },
@@ -69212,12 +69216,12 @@
     },
     {
       "id": "yellowshark-e3f1de8dc8b2",
-      "slug": "systemingenieur-technische-entwicklung-80-100-m-w-egerkingen-so-yellowshark-ch",
+      "slug": "sviluppo-tecnico-dell-ingegnere-di-sistema-80-100-m-f-yellowshark-ag-egerkingen-so",
       "slugByLocale": {
         "de": "systemingenieur-technische-entwicklung-80-100-m-w-egerkingen-so-yellowshark-ch",
-        "it": "systemingenieur-technische-entwicklung-80-100-m-w-egerkingen-so-yellowshark-ch",
-        "en": "systemingenieur-technische-entwicklung-80-100-m-w-egerkingen-so-yellowshark-ch",
-        "fr": "systemingenieur-technische-entwicklung-80-100-m-w-egerkingen-so-yellowshark-ch"
+        "it": "sviluppo-tecnico-dell-ingegnere-di-sistema-80-100-m-f-yellowshark-ag-egerkingen-so",
+        "en": "system-engineer-technical-development-80-100-m-f-yellowshark-ag-egerkingen-so",
+        "fr": "ingenieur-systeme-developpement-technique-80-100-h-f-yellowshark-ag-egerkingen-so"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69279,16 +69283,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T22:40:38.271Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:40:38.271Z"
+      "firstSeenAt": "2026-12-19T22:40:38.271Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "systemingenieur-technische-entwicklung-80-100-m-w-egerkingen-so-yellowshark-ch"
+        ],
+        "en": [
+          "systemingenieur-technische-entwicklung-80-100-m-w-egerkingen-so-yellowshark-ch"
+        ],
+        "fr": [
+          "systemingenieur-technische-entwicklung-80-100-m-w-egerkingen-so-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-b8963a2414aa",
-      "slug": "spezialist-elektronik-038-automatisierungstechnik-80-100-m-w-frenkendorf-bl-yellowshark-ch",
+      "slug": "elettronica-specializzata-automazione-80-100-m-f-yellowshark-ag-frenkendorf-bl",
       "slugByLocale": {
         "de": "spezialist-elektronik-038-automatisierungstechnik-80-100-m-w-frenkendorf-bl-yellowshark-ch",
-        "it": "spezialist-elektronik-038-automatisierungstechnik-80-100-m-w-frenkendorf-bl-yellowshark-ch",
-        "en": "spezialist-elektronik-038-automatisierungstechnik-80-100-m-w-frenkendorf-bl-yellowshark-ch",
-        "fr": "spezialist-elektronik-038-automatisierungstechnik-80-100-m-w-frenkendorf-bl-yellowshark-ch"
+        "it": "elettronica-specializzata-automazione-80-100-m-f-yellowshark-ag-frenkendorf-bl",
+        "en": "specialist-electronics-automation-80-100-m-f-yellowshark-ag-frenkendorf-bl",
+        "fr": "specialiste-electronique-et-automatisation-80-100-h-f-yellowshark-ag-frenkendorf-bl"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69350,16 +69365,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T22:40:38.270Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:40:38.270Z"
+      "firstSeenAt": "2026-12-19T22:40:38.270Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-elektronik-038-automatisierungstechnik-80-100-m-w-frenkendorf-bl-yellowshark-ch"
+        ],
+        "en": [
+          "spezialist-elektronik-038-automatisierungstechnik-80-100-m-w-frenkendorf-bl-yellowshark-ch"
+        ],
+        "fr": [
+          "spezialist-elektronik-038-automatisierungstechnik-80-100-m-w-frenkendorf-bl-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-defe380a1974",
-      "slug": "sachbearbeiter-in-servizio-interno-80-100-yellowshark-ag-bellach",
+      "slug": "impiegato-a-di-back-office-80-100-yellowshark-ag-bellach-so",
       "slugByLocale": {
         "de": "sachbearbeiter-in-innendienst-80-100-bellach-so-yellowshark-ch",
-        "it": "sachbearbeiter-in-servizio-interno-80-100-yellowshark-ag-bellach",
-        "en": "sachbearbeiter-in-innendienst-80-100-bellach-so-yellowshark-ch",
-        "fr": "sachbearbeiter-in-innendienst-80-100-bellach-so-yellowshark-ch"
+        "it": "impiegato-a-di-back-office-80-100-yellowshark-ag-bellach-so",
+        "en": "back-office-administrator-80-100-yellowshark-ag-bellach-so",
+        "fr": "employe-e-au-service-interne-80-100-yellowshark-ag-bellach-so"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69404,14 +69430,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sachbearbeiter-in-innendienst-80-100-bellach-so-yellowshark-ch",
+          "sachbearbeiter-in-servizio-interno-80-100-yellowshark-ag-bellach"
+        ],
+        "en": [
+          "sachbearbeiter-in-innendienst-80-100-bellach-so-yellowshark-ch"
+        ],
+        "fr": [
           "sachbearbeiter-in-innendienst-80-100-bellach-so-yellowshark-ch"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-innendienst-80-100-bellach-so-yellowshark-ch"
+        "sachbearbeiter-in-innendienst-80-100-bellach-so-yellowshark-ch",
+        "sachbearbeiter-in-servizio-interno-80-100-yellowshark-ag-bellach"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -69434,12 +69467,12 @@
     },
     {
       "id": "yellowshark-23061682c9df",
-      "slug": "projektleiter-elektrotechnik-80-100-m-w-d-yellowshark-ag-dachsen",
+      "slug": "project-manager-ingegneria-elettrica-80-100-m-f-yellowshark-ag-dachsen-zh",
       "slugByLocale": {
         "de": "projektleiter-elektrotechnik-80-100-m-w-dachsen-zh-yellowshark-ch",
-        "it": "projektleiter-elektrotechnik-80-100-m-w-d-yellowshark-ag-dachsen",
-        "en": "projektleiter-elektrotechnik-80-100-m-w-dachsen-zh-yellowshark-ch",
-        "fr": "projektleiter-elektrotechnik-80-100-m-w-dachsen-zh-yellowshark-ch"
+        "it": "project-manager-ingegneria-elettrica-80-100-m-f-yellowshark-ag-dachsen-zh",
+        "en": "project-manager-electrical-engineering-80-100-m-f-yellowshark-ag-dachsen-zh",
+        "fr": "gestionnaire-de-projet-genie-electrique-80-100-h-f-yellowshark-ag-dachsen-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69486,11 +69519,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-elektrotechnik-80-100-m-w-dachsen-zh-yellowshark-ch",
+          "projektleiter-elektrotechnik-80-100-m-w-d-yellowshark-ag-dachsen"
+        ],
+        "en": [
+          "projektleiter-elektrotechnik-80-100-m-w-dachsen-zh-yellowshark-ch"
+        ],
+        "fr": [
           "projektleiter-elektrotechnik-80-100-m-w-dachsen-zh-yellowshark-ch"
         ]
       },
       "previousSlugs": [
-        "projektleiter-elektrotechnik-80-100-m-w-dachsen-zh-yellowshark-ch"
+        "projektleiter-elektrotechnik-80-100-m-w-dachsen-zh-yellowshark-ch",
+        "projektleiter-elektrotechnik-80-100-m-w-d-yellowshark-ag-dachsen"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -69721,7 +69762,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-im-verkaufsinnendienst-aarau-ag-yellowshark-ch"
@@ -69756,7 +69796,7 @@
         "de": "microsoft-application-manager-dynamics-365-m365-038-intune-m-w-d-bern-be-yellowshark-ch",
         "it": "microsoft-application-manager-dynamics-365-m365-038-intune-m-w-d-bern-be-yellowshark-ch",
         "en": "microsoft-application-manager-dynamics-365-m365-038-intune-m-w-d-bern-be-yellowshark-ch",
-        "fr": "microsoft-application-manager-dynamics-365-m365-038-intune-m-w-d-bern-be-yellowshark-ch"
+        "fr": "gestionnaire-d-applications-microsoft-dynamique-365-m365-et-intune-h-f-d-yellowshark-ag-bern-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69818,16 +69858,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T22:40:38.249Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:40:38.249Z"
+      "firstSeenAt": "2026-12-19T22:40:38.249Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "microsoft-application-manager-dynamics-365-m365-038-intune-m-w-d-bern-be-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-84a396316809",
-      "slug": "it-systemtechniker-m-w-d-80-100-emmen-lu-yellowshark-ch",
+      "slug": "tecnico-del-sistema-it-m-f-d-80-100-yellowshark-ag-emmen-lu",
       "slugByLocale": {
         "de": "it-systemtechniker-m-w-d-80-100-emmen-lu-yellowshark-ch",
-        "it": "it-systemtechniker-m-w-d-80-100-emmen-lu-yellowshark-ch",
-        "en": "it-systemtechniker-m-w-d-80-100-emmen-lu-yellowshark-ch",
-        "fr": "it-systemtechniker-m-w-d-80-100-emmen-lu-yellowshark-ch"
+        "it": "tecnico-del-sistema-it-m-f-d-80-100-yellowshark-ag-emmen-lu",
+        "en": "it-system-technician-m-f-d-80-100-yellowshark-ag-emmen-lu",
+        "fr": "technicien-du-systeme-informatique-h-f-d-80-100-yellowshark-ag-emmen-lu"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69889,7 +69934,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T22:40:38.230Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:40:38.230Z"
+      "firstSeenAt": "2026-12-19T22:40:38.230Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-systemtechniker-m-w-d-80-100-emmen-lu-yellowshark-ch"
+        ],
+        "en": [
+          "it-systemtechniker-m-w-d-80-100-emmen-lu-yellowshark-ch"
+        ],
+        "fr": [
+          "it-systemtechniker-m-w-d-80-100-emmen-lu-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-0b1d7efed972",
@@ -69964,12 +70020,12 @@
     },
     {
       "id": "yellowshark-dfc52beb6d25",
-      "slug": "elektrotechniker-elektroingenieur-sps-programmierung-80-100-m-w-bad-zurzach-ag-yellowshark",
+      "slug": "ingegneria-elettrica-programmazione-sps-80-100-m-f-yellowshark-ag-bad-zurzach-ag",
       "slugByLocale": {
         "de": "elektrotechniker-elektroingenieur-sps-programmierung-80-100-m-w-bad-zurzach-ag-yellowshark",
-        "it": "elektrotechniker-elektroingenieur-sps-programmierung-80-100-m-w-bad-zurzach-ag-yellowshark",
-        "en": "elektrotechniker-elektroingenieur-sps-programmierung-80-100-m-w-bad-zurzach-ag-yellowshark",
-        "fr": "elektrotechniker-elektroingenieur-sps-programmierung-80-100-m-w-bad-zurzach-ag-yellowshark"
+        "it": "ingegneria-elettrica-programmazione-sps-80-100-m-f-yellowshark-ag-bad-zurzach-ag",
+        "en": "electrical-engineer-sps-programming-80-100-m-f-yellowshark-ag-bad-zurzach-ag",
+        "fr": "ingenieur-electrique-sps-programmation-80-100-h-f-yellowshark-ag-bad-zurzach-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70031,16 +70087,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T22:40:38.220Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:40:38.220Z"
+      "firstSeenAt": "2026-12-19T22:40:38.220Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "elektrotechniker-elektroingenieur-sps-programmierung-80-100-m-w-bad-zurzach-ag-yellowshark"
+        ],
+        "en": [
+          "elektrotechniker-elektroingenieur-sps-programmierung-80-100-m-w-bad-zurzach-ag-yellowshark"
+        ],
+        "fr": [
+          "elektrotechniker-elektroingenieur-sps-programmierung-80-100-m-w-bad-zurzach-ag-yellowshark"
+        ]
+      }
     },
     {
       "id": "yellowshark-7311623db03a",
-      "slug": "elektroniker-m-w-80-100-zurich-zh-yellowshark-ch",
+      "slug": "elettronica-ingegnere-m-f-80-100-yellowshark-ag-zurich-zh",
       "slugByLocale": {
         "de": "elektroniker-m-w-80-100-zurich-zh-yellowshark-ch",
-        "it": "elektroniker-m-w-80-100-zurich-zh-yellowshark-ch",
-        "en": "elektroniker-m-w-80-100-zurich-zh-yellowshark-ch",
-        "fr": "elektroniker-m-w-80-100-zurich-zh-yellowshark-ch"
+        "it": "elettronica-ingegnere-m-f-80-100-yellowshark-ag-zurich-zh",
+        "en": "electronics-engineer-m-f-80-100-yellowshark-ag-zurich-zh",
+        "fr": "ingenieur-electronique-h-f-80-100-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70102,7 +70169,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T22:40:38.216Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:40:38.216Z"
+      "firstSeenAt": "2026-12-19T22:40:38.216Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "elektroniker-m-w-80-100-zurich-zh-yellowshark-ch"
+        ],
+        "en": [
+          "elektroniker-m-w-80-100-zurich-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "elektroniker-m-w-80-100-zurich-zh-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-eaf998e8e034",

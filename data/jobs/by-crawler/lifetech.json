@@ -233,9 +233,9 @@
       "slug": "responsabile-metal-glass-lifetech-bioggio",
       "slugByLocale": {
         "it": "responsabile-metal-glass-lifetech-bioggio",
-        "en": "responsabile-metal-glass-lifetech-bioggio",
-        "de": "responsabile-metal-glass-lifetech-bioggio",
-        "fr": "responsabile-metal-glass-lifetech-bioggio"
+        "en": "manager-metal-glass-lifetech-bioggio",
+        "de": "verantwortlicher-metal-glass-lifetech-bioggio",
+        "fr": "responsable-metal-glass-lifetech-bioggio"
       },
       "company": "Lifetech",
       "companyKey": "lifetech",
@@ -290,7 +290,18 @@
       "streetAddress": "Bioggio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:29:28.339Z"
+      "firstSeenAt": "2026-12-19T21:29:28.339Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "responsabile-metal-glass-lifetech-bioggio"
+        ],
+        "de": [
+          "responsabile-metal-glass-lifetech-bioggio"
+        ],
+        "fr": [
+          "responsabile-metal-glass-lifetech-bioggio"
+        ]
+      }
     }
   ]
 }

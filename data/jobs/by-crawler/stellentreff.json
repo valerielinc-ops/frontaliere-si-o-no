@@ -2879,7 +2879,7 @@
       "slugByLocale": {
         "it": "assistente-falegname-montaggio-e-allestimento-di-interni-stellentreff-ag-herisau",
         "en": "cabinetmaking-assistant-for-installation-and-interior-fit-out-stellentreff-ag-herisau",
-        "de": "schreinerpraktiker-in-fur-montage-und-innenausbau-herisau-appenzell-ausserrhoden",
+        "de": "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau",
         "fr": "praticien-ne-en-menuiserie-pour-le-montage-et-l-amenagement-interieur-stellentreff-ag-herisau"
       },
       "company": "Stellentreff AG",
@@ -2936,7 +2936,7 @@
           "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau"
         ],
         "de": [
-          "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau"
+          "schreinerpraktiker-in-fur-montage-und-innenausbau-herisau-appenzell-ausserrhoden"
         ],
         "fr": [
           "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau"
@@ -3317,12 +3317,12 @@
     },
     {
       "id": "stellentreff-24c46c20d26c",
-      "slug": "schreiner-in-mit-chance-auf-fuhrungsposition-appenzell-appenzell-innerrhoden-stellentreff",
+      "slug": "falegname-con-possibilita-di-accedere-a-una-posizione-dirigenziale-stellentreff-ag-appenzell-appenzell-innerrhoden",
       "slugByLocale": {
         "de": "schreiner-in-mit-chance-auf-fuhrungsposition-appenzell-appenzell-innerrhoden-stellentreff",
-        "it": "schreiner-in-mit-chance-auf-fuhrungsposition-appenzell-appenzell-innerrhoden-stellentreff",
-        "en": "schreiner-in-mit-chance-auf-fuhrungsposition-appenzell-appenzell-innerrhoden-stellentreff",
-        "fr": "schreiner-in-mit-chance-auf-fuhrungsposition-appenzell-appenzell-innerrhoden-stellentreff"
+        "it": "falegname-con-possibilita-di-accedere-a-una-posizione-dirigenziale-stellentreff-ag-appenzell-appenzell-innerrhoden",
+        "en": "carpenter-joiner-with-the-opportunity-for-a-leadership-position-stellentreff-ag-appenzell-appenzell-innerrhoden",
+        "fr": "menuisier-iere-avec-possibilite-d-acceder-a-un-poste-de-cadre-stellentreff-ag-appenzell-appenzell-innerrhoden"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -3366,7 +3366,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 65000,
       "salaryMax": 98500,
       "salarySource": "estimated",
@@ -3386,7 +3385,18 @@
       "validThrough": "2027-03-18T22:56:07.717Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T22:56:07.717Z",
-      "translationHoldSince": "2026-12-19T22:58:40.013Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-in-mit-chance-auf-fuhrungsposition-appenzell-appenzell-innerrhoden-stellentreff"
+        ],
+        "en": [
+          "schreiner-in-mit-chance-auf-fuhrungsposition-appenzell-appenzell-innerrhoden-stellentreff"
+        ],
+        "fr": [
+          "schreiner-in-mit-chance-auf-fuhrungsposition-appenzell-appenzell-innerrhoden-stellentreff"
+        ]
+      }
     },
     {
       "id": "stellentreff-7f03f0995b73",
@@ -13084,12 +13094,12 @@
     },
     {
       "id": "stellentreff-e5ac2e403bf7",
-      "slug": "polymechaniker-in-techniker-im-bereich-sicherheitstechnik-dietikon-zurich-stellentreff-ch",
+      "slug": "polimeccanico-a-tecnico-a-nel-settore-della-tecnologia-della-sicurezza-stellentreff-ag-dietikon",
       "slugByLocale": {
         "de": "polymechaniker-in-techniker-im-bereich-sicherheitstechnik-dietikon-zurich-stellentreff-ch",
-        "it": "polymechaniker-in-techniker-im-bereich-sicherheitstechnik-dietikon-zurich-stellentreff-ch",
-        "en": "polymechaniker-in-techniker-im-bereich-sicherheitstechnik-dietikon-zurich-stellentreff-ch",
-        "fr": "polymechaniker-in-techniker-im-bereich-sicherheitstechnik-dietikon-zurich-stellentreff-ch"
+        "it": "polimeccanico-a-tecnico-a-nel-settore-della-tecnologia-della-sicurezza-stellentreff-ag-dietikon",
+        "en": "precision-mechanic-technician-in-security-technology-stellentreff-ag-dietikon-zurich",
+        "fr": "polymecanicien-ne-technicien-ne-dans-le-domaine-des-techniques-de-securite-stellentreff-ag-dietikon-zurich"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -13133,7 +13143,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "polimeccanico-a-tecnico-a-nel-settore-della-tecnologia-della-sicurezza-stellentreff-ag-dietikon-zurich",
         "polymechanic-technician-in-the-field-of-security-technology-stellentreff-ag-dietikon-zurich",
@@ -13142,26 +13151,25 @@
         "polimeccanico-a-tecnico-a-nel-settore-delle-tecnologie-di-sicurezza-stellentreff-ag-dietikon-zurich",
         "polymechanic-technician-in-safety-technology-stellentreff-ag-dietikon-zurich",
         "polymecanicien-ne-technicien-ne-dans-le-domaine-de-la-technique-de-securite-stellentreff-ag-dietikon",
-        "polimeccanico-a-tecnico-a-nel-settore-della-tecnologia-della-sicurezza-stellentreff-ag-dietikon",
-        "polymechanic-technician-in-the-field-of-security-technology-stellentreff-ag-dietikon",
-        "polymecanicien-ne-technicien-ne-dans-le-domaine-des-techniques-de-securite-stellentreff-ag-dietikon-zurich"
+        "polymechanic-technician-in-the-field-of-security-technology-stellentreff-ag-dietikon"
       ],
       "previousSlugsByLocale": {
         "it": [
           "polimeccanico-a-tecnico-a-nel-settore-della-tecnologia-della-sicurezza-stellentreff-ag-dietikon-zurich",
           "polimeccanico-a-tecnico-a-nel-settore-della-tecnica-della-sicurezza-stellentreff-ag-dietikon-zurich",
           "polimeccanico-a-tecnico-a-nel-settore-delle-tecnologie-di-sicurezza-stellentreff-ag-dietikon-zurich",
-          "polimeccanico-a-tecnico-a-nel-settore-della-tecnologia-della-sicurezza-stellentreff-ag-dietikon"
+          "polymechaniker-in-techniker-im-bereich-sicherheitstechnik-dietikon-zurich-stellentreff-ch"
         ],
         "en": [
           "polymechanic-technician-in-the-field-of-security-technology-stellentreff-ag-dietikon-zurich",
           "polymechanic-technician-in-safety-technology-stellentreff-ag-dietikon-zurich",
-          "polymechanic-technician-in-the-field-of-security-technology-stellentreff-ag-dietikon"
+          "polymechanic-technician-in-the-field-of-security-technology-stellentreff-ag-dietikon",
+          "polymechaniker-in-techniker-im-bereich-sicherheitstechnik-dietikon-zurich-stellentreff-ch"
         ],
         "fr": [
           "polymecanicien-ne-technicien-ne-dans-le-domaine-de-la-technique-de-securite-stellentreff-ag-dietikon-zurich",
           "polymecanicien-ne-technicien-ne-dans-le-domaine-de-la-technique-de-securite-stellentreff-ag-dietikon",
-          "polymecanicien-ne-technicien-ne-dans-le-domaine-des-techniques-de-securite-stellentreff-ag-dietikon-zurich"
+          "polymechaniker-in-techniker-im-bereich-sicherheitstechnik-dietikon-zurich-stellentreff-ch"
         ]
       },
       "salaryMin": 83000,
@@ -23676,12 +23684,12 @@
     },
     {
       "id": "stellentreff-620a88d81cce",
-      "slug": "metallbauer-in-mit-mag-schweissen-zofingen-aargau-stellentreff-ch",
+      "slug": "carpentiere-metallico-a-con-saldatura-mag-stellentreff-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "metallbauer-in-mit-mag-schweissen-zofingen-aargau-stellentreff-ch",
-        "it": "metallbauer-in-mit-mag-schweissen-zofingen-aargau-stellentreff-ch",
-        "en": "metallbauer-in-mit-mag-schweissen-zofingen-aargau-stellentreff-ch",
-        "fr": "metallbauer-in-mit-mag-schweissen-zofingen-aargau-stellentreff-ch"
+        "it": "carpentiere-metallico-a-con-saldatura-mag-stellentreff-ag-zofingen-aargau",
+        "en": "metal-fabricator-with-mag-welding-stellentreff-ag-zofingen-aargau",
+        "fr": "constructeur-trice-metallique-avec-soudage-mag-stellentreff-ag-zofingen-aargau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -23725,7 +23733,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -23745,7 +23752,18 @@
       "validThrough": "2027-03-18T22:56:07.374Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T22:56:07.374Z",
-      "translationHoldSince": "2026-12-19T22:58:40.013Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "metallbauer-in-mit-mag-schweissen-zofingen-aargau-stellentreff-ch"
+        ],
+        "en": [
+          "metallbauer-in-mit-mag-schweissen-zofingen-aargau-stellentreff-ch"
+        ],
+        "fr": [
+          "metallbauer-in-mit-mag-schweissen-zofingen-aargau-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-405f2355d9bc",
@@ -25289,10 +25307,10 @@
     },
     {
       "id": "stellentreff-a7c83b050585",
-      "slug": "metallbauer-in-per-montage-e-teamfuhrung-stellentreff-ag-willisau",
+      "slug": "addetto-a-alla-carpenteria-metallica-per-il-montaggio-e-il-coordinamento-del-team-stellentreff-ag-willisau-luzern",
       "slugByLocale": {
         "de": "metallbauer-in-fur-montage-und-teamfuhrung-willisau-luzern-stellentreff-ch",
-        "it": "metallbauer-in-per-montage-e-teamfuhrung-stellentreff-ag-willisau",
+        "it": "addetto-a-alla-carpenteria-metallica-per-il-montaggio-e-il-coordinamento-del-team-stellentreff-ag-willisau-luzern",
         "en": "metallbauer-in-fur-montage-und-teamfuhrung-willisau-luzern-stellentreff-ch",
         "fr": "metallbauer-in-fur-montage-und-teamfuhrung-willisau-luzern-stellentreff-ch"
       },
@@ -25338,19 +25356,20 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "metalmeccanista-per-assemblaggio-e-leadership-di-squadra-stellentreff-ag-willisau",
         "costruttore-costruttrice-metallico-a-per-il-montaggio-e-la-guida-del-team-stellentreff-ag-willisau-luzern",
         "costruttore-costruttrice-metallico-a-per-il-montaggio-e-la-gestione-del-team-stellentreff-ag-willisau-luzern",
-        "metallbauer-in-fur-montage-und-teamfuhrung-willisau-luzern-stellentreff-ch"
+        "metallbauer-in-fur-montage-und-teamfuhrung-willisau-luzern-stellentreff-ch",
+        "metallbauer-in-per-montage-e-teamfuhrung-stellentreff-ag-willisau"
       ],
       "previousSlugsByLocale": {
         "it": [
           "metalmeccanista-per-assemblaggio-e-leadership-di-squadra-stellentreff-ag-willisau",
           "costruttore-costruttrice-metallico-a-per-il-montaggio-e-la-guida-del-team-stellentreff-ag-willisau-luzern",
           "costruttore-costruttrice-metallico-a-per-il-montaggio-e-la-gestione-del-team-stellentreff-ag-willisau-luzern",
-          "metallbauer-in-fur-montage-und-teamfuhrung-willisau-luzern-stellentreff-ch"
+          "metallbauer-in-fur-montage-und-teamfuhrung-willisau-luzern-stellentreff-ch",
+          "metallbauer-in-per-montage-e-teamfuhrung-stellentreff-ag-willisau"
         ]
       },
       "salaryMin": 69500,
@@ -26754,12 +26773,12 @@
     },
     {
       "id": "stellentreff-200e8f134e42",
-      "slug": "metallbauer-in-teamleiter-in-per-fassaden-e-stahlbau-stellentreff-ag-luzern",
+      "slug": "carpentiere-metallico-a-caposquadra-per-costruzioni-di-facciate-e-strutture-in-acciaio-stellentreff-ag-luzern-luzern",
       "slugByLocale": {
         "de": "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch",
-        "it": "metallbauer-in-teamleiter-in-per-fassaden-e-stahlbau-stellentreff-ag-luzern",
-        "en": "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch",
-        "fr": "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch"
+        "it": "carpentiere-metallico-a-caposquadra-per-costruzioni-di-facciate-e-strutture-in-acciaio-stellentreff-ag-luzern-luzern",
+        "en": "metal-fabricator-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern",
+        "fr": "constructeur-trice-metallique-chef-fe-d-equipe-en-facades-et-construction-metallique-stellentreff-ag-luzern-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -26803,7 +26822,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "carpentiere-metallico-a-responsabile-di-team-per-la-costruzione-di-facciate-e-strutture-in-acciaio-stellentreff-ag",
         "metalworker-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern-202018",
@@ -26811,21 +26829,25 @@
         "carpentiere-a-metallico-a-caposquadra-per-facciate-e-costruzioni-in-acciaio-stellentreff-ag-luzern-luzern",
         "metalworker-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern",
         "constructeur-rice-metallique-chef-fe-d-equipe-pour-la-construction-de-facades-et-de-structures-en-acier-stellentreff-ag",
-        "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch"
+        "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch",
+        "metallbauer-in-teamleiter-in-per-fassaden-e-stahlbau-stellentreff-ag-luzern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "carpentiere-metallico-a-responsabile-di-team-per-la-costruzione-di-facciate-e-strutture-in-acciaio-stellentreff-ag",
           "carpentiere-a-metallico-a-caposquadra-per-facciate-e-costruzioni-in-acciaio-stellentreff-ag-luzern-luzern",
-          "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch"
+          "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch",
+          "metallbauer-in-teamleiter-in-per-fassaden-e-stahlbau-stellentreff-ag-luzern"
         ],
         "en": [
           "metalworker-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern-202018",
-          "metalworker-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern"
+          "metalworker-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern",
+          "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch"
         ],
         "fr": [
           "metallier-ere-chef-fe-d-equipe-pour-la-construction-de-facades-et-de-structures-metalliques-stellentreff-ag-luzern",
-          "constructeur-rice-metallique-chef-fe-d-equipe-pour-la-construction-de-facades-et-de-structures-en-acier-stellentreff-ag"
+          "constructeur-rice-metallique-chef-fe-d-equipe-pour-la-construction-de-facades-et-de-structures-en-acier-stellentreff-ag",
+          "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch"
         ]
       },
       "salaryMin": 69500,
@@ -31954,7 +31976,7 @@
       "slugByLocale": {
         "it": "progettista-60-80-stellentreff-ag-meilen",
         "en": "design-engineer-60-80-stellentreff-ag-meilen-zurich",
-        "de": "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch",
+        "de": "konstrukteur-in-60-80-stellentreff-ag-meilen",
         "fr": "constructeur-trice-60-80-stellentreff-ag-meilen-zurich"
       },
       "company": "Stellentreff AG",
@@ -31999,8 +32021,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch",
-        "progettista-60-80-stellentreff-ag-meilen-zurich",
-        "konstrukteur-in-60-80-stellentreff-ag-meilen"
+        "progettista-60-80-stellentreff-ag-meilen-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -32011,7 +32032,7 @@
           "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch"
         ],
         "de": [
-          "konstrukteur-in-60-80-stellentreff-ag-meilen"
+          "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch"
         ],
         "fr": [
           "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch"
@@ -32394,12 +32415,12 @@
     },
     {
       "id": "stellentreff-844d5f8e3c8e",
-      "slug": "industrielackierer-in-per-nasslackieren-stellentreff-ag-appenzell",
+      "slug": "verniciatore-trice-industriale-per-verniciatura-a-liquido-stellentreff-ag-appenzell-appenzell-innerrhoden",
       "slugByLocale": {
         "de": "industrielackierer-in-fur-nasslackieren-appenzell-appenzell-innerrhoden-stellentreff-ch",
-        "it": "industrielackierer-in-per-nasslackieren-stellentreff-ag-appenzell",
-        "en": "industrielackierer-in-fur-nasslackieren-appenzell-appenzell-innerrhoden-stellentreff-ch",
-        "fr": "industrielackierer-in-fur-nasslackieren-appenzell-appenzell-innerrhoden-stellentreff-ch"
+        "it": "verniciatore-trice-industriale-per-verniciatura-a-liquido-stellentreff-ag-appenzell-appenzell-innerrhoden",
+        "en": "industrial-painter-for-wet-painting-stellentreff-ag-appenzell-appenzell-innerrhoden",
+        "fr": "peintre-industriel-le-en-peinture-liquide-stellentreff-ag-appenzell-appenzell-innerrhoden-dd2864"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -32443,14 +32464,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "industrielackierer-in-fur-nasslackieren-appenzell-appenzell-innerrhoden-stellentreff-ch",
+          "industrielackierer-in-per-nasslackieren-stellentreff-ag-appenzell"
+        ],
+        "en": [
+          "industrielackierer-in-fur-nasslackieren-appenzell-appenzell-innerrhoden-stellentreff-ch"
+        ],
+        "fr": [
           "industrielackierer-in-fur-nasslackieren-appenzell-appenzell-innerrhoden-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "industrielackierer-in-fur-nasslackieren-appenzell-appenzell-innerrhoden-stellentreff-ch"
+        "industrielackierer-in-fur-nasslackieren-appenzell-appenzell-innerrhoden-stellentreff-ch",
+        "industrielackierer-in-per-nasslackieren-stellentreff-ag-appenzell"
       ],
       "salaryMin": 65000,
       "salaryMax": 98500,
@@ -32471,7 +32499,7 @@
       "validThrough": "2027-03-18T22:56:07.246Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T22:56:07.246Z",
-      "translationHoldSince": "2026-12-19T22:58:40.013Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "stellentreff-18d12e92e492",
@@ -35105,7 +35133,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-manutenzione-e-modifiche-stellentreff-ag-sursee-luzern",
         "en": "gardener-gardening-and-landscaping-with-maintenance-and-alterations-stellentreff-ag-sursee-luzern",
-        "de": "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-sursee-luzern",
+        "de": "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-stellentreff-ag-sursee",
         "fr": "jardinier-ere-amenagement-paysager-avec-entretien-et-reamenagements-stellentreff-ag-sursee-luzern"
       },
       "company": "Stellentreff AG",
@@ -35150,7 +35178,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-stellentreff-ag-sursee"
+          "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-sursee-luzern"
         ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-sursee-luzern",
@@ -35165,8 +35193,7 @@
       },
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-sursee-luzern",
-        "gartner-in-garten-e-landschaftsbau-con-unterhalt-e-umanderungen-stellentreff-ag-sursee",
-        "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-stellentreff-ag-sursee"
+        "gartner-in-garten-e-landschaftsbau-con-unterhalt-e-umanderungen-stellentreff-ag-sursee"
       ],
       "firstSeenAt": "2026-12-19T02:13:11.469Z",
       "salaryMin": 69500,
@@ -46918,12 +46945,12 @@
     },
     {
       "id": "stellentreff-783a75f7238c",
-      "slug": "anlagen-e-apparatebauer-in-per-schweissarbeiten-stellentreff-ag-zofingen",
+      "slug": "costruttore-trice-di-impianti-e-apparecchiature-per-lavori-di-saldatura-stellentreff-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-fur-schweissarbeiten-zofingen-aargau-stellentreff-ch",
-        "it": "anlagen-e-apparatebauer-in-per-schweissarbeiten-stellentreff-ag-zofingen",
-        "en": "anlagen-und-apparatebauer-in-fur-schweissarbeiten-zofingen-aargau-stellentreff-ch",
-        "fr": "anlagen-und-apparatebauer-in-fur-schweissarbeiten-zofingen-aargau-stellentreff-ch"
+        "it": "costruttore-trice-di-impianti-e-apparecchiature-per-lavori-di-saldatura-stellentreff-ag-zofingen-aargau",
+        "en": "plant-and-equipment-fabricator-for-welding-work-stellentreff-ag-zofingen-aargau",
+        "fr": "constructeur-trice-d-installations-et-d-appareils-pour-travaux-de-soudage-stellentreff-ag-zofingen-aargau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -46967,14 +46994,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "anlagen-und-apparatebauer-in-fur-schweissarbeiten-zofingen-aargau-stellentreff-ch",
+          "anlagen-e-apparatebauer-in-per-schweissarbeiten-stellentreff-ag-zofingen"
+        ],
+        "en": [
+          "anlagen-und-apparatebauer-in-fur-schweissarbeiten-zofingen-aargau-stellentreff-ch"
+        ],
+        "fr": [
           "anlagen-und-apparatebauer-in-fur-schweissarbeiten-zofingen-aargau-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-schweissarbeiten-zofingen-aargau-stellentreff-ch"
+        "anlagen-und-apparatebauer-in-fur-schweissarbeiten-zofingen-aargau-stellentreff-ch",
+        "anlagen-e-apparatebauer-in-per-schweissarbeiten-stellentreff-ag-zofingen"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -46995,7 +47029,7 @@
       "validThrough": "2027-03-18T22:56:07.024Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T22:56:07.024Z",
-      "translationHoldSince": "2026-12-19T22:58:40.013Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "stellentreff-9bf8be642893",
@@ -48649,12 +48683,12 @@
     },
     {
       "id": "stellentreff-e51b22e492be",
-      "slug": "maler-in-per-renovationen-e-fassadenarbeiten-stellentreff-ag-willisau",
+      "slug": "pittore-trice-per-ristrutturazioni-e-lavori-di-facciata-stellentreff-ag-willisau-luzern",
       "slugByLocale": {
         "de": "maler-in-fur-renovationen-und-fassadenarbeiten-willisau-luzern-stellentreff-ch",
-        "it": "maler-in-per-renovationen-e-fassadenarbeiten-stellentreff-ag-willisau",
-        "en": "maler-in-fur-renovationen-und-fassadenarbeiten-willisau-luzern-stellentreff-ch",
-        "fr": "maler-in-fur-renovationen-und-fassadenarbeiten-willisau-luzern-stellentreff-ch"
+        "it": "pittore-trice-per-ristrutturazioni-e-lavori-di-facciata-stellentreff-ag-willisau-luzern",
+        "en": "painter-for-renovation-and-exterior-work-stellentreff-ag-willisau-luzern",
+        "fr": "peintre-pour-travaux-de-renovation-et-de-facade-stellentreff-ag-willisau-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -48698,14 +48732,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-renovationen-und-fassadenarbeiten-willisau-luzern-stellentreff-ch",
+          "maler-in-per-renovationen-e-fassadenarbeiten-stellentreff-ag-willisau"
+        ],
+        "en": [
+          "maler-in-fur-renovationen-und-fassadenarbeiten-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "maler-in-fur-renovationen-und-fassadenarbeiten-willisau-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "maler-in-fur-renovationen-und-fassadenarbeiten-willisau-luzern-stellentreff-ch"
+        "maler-in-fur-renovationen-und-fassadenarbeiten-willisau-luzern-stellentreff-ch",
+        "maler-in-per-renovationen-e-fassadenarbeiten-stellentreff-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -48726,7 +48767,7 @@
       "validThrough": "2027-03-19T22:56:06.989Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T22:56:06.989Z",
-      "translationHoldSince": "2026-12-19T22:58:40.013Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "stellentreff-b6ae28944a1b",
@@ -49092,12 +49133,12 @@
     },
     {
       "id": "stellentreff-ff1d2c6106f4",
-      "slug": "maler-in-per-fassaden-stellentreff-ag-luzern",
+      "slug": "pittore-trice-per-facciate-stellentreff-ag-luzern-luzern",
       "slugByLocale": {
         "de": "maler-in-fur-fassaden-luzern-luzern-stellentreff-ch",
-        "it": "maler-in-per-fassaden-stellentreff-ag-luzern",
-        "en": "maler-in-fur-fassaden-luzern-luzern-stellentreff-ch",
-        "fr": "maler-in-fur-fassaden-luzern-luzern-stellentreff-ch"
+        "it": "pittore-trice-per-facciate-stellentreff-ag-luzern-luzern",
+        "en": "painter-for-exterior-work-stellentreff-ag-luzern-luzern",
+        "fr": "peintre-en-facades-stellentreff-ag-luzern-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -49141,14 +49182,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-fassaden-luzern-luzern-stellentreff-ch",
+          "maler-in-per-fassaden-stellentreff-ag-luzern"
+        ],
+        "en": [
+          "maler-in-fur-fassaden-luzern-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "maler-in-fur-fassaden-luzern-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "maler-in-fur-fassaden-luzern-luzern-stellentreff-ch"
+        "maler-in-fur-fassaden-luzern-luzern-stellentreff-ch",
+        "maler-in-per-fassaden-stellentreff-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -49169,7 +49217,7 @@
       "validThrough": "2027-03-19T22:56:06.985Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T22:56:06.985Z",
-      "translationHoldSince": "2026-12-19T22:58:40.013Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "stellentreff-a020a4d3f7a7",
@@ -49263,7 +49311,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-tuttofare-giardinaggio-e-paesaggistica-stellentreff-ag-herisau-appenzell-ausserrhoden",
         "en": "gardener-all-rounder-in-gardening-and-landscaping-stellentreff-ag-herisau-appenzell-ausserrhoden",
-        "de": "gartner-in-garten-und-landschaftsbau-allrounder-herisau-appenzell-ausserrhoden",
+        "de": "gartner-in-garten-und-landschaftsbau-allrounder-stellentreff-ag-herisau",
         "fr": "jardinier-ere-polyvalent-en-amenagement-paysager-stellentreff-ag-herisau-appenzell-ausserrhoden"
       },
       "company": "Stellentreff AG",
@@ -49308,7 +49356,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-garten-und-landschaftsbau-allrounder-stellentreff-ag-herisau"
+          "gartner-in-garten-und-landschaftsbau-allrounder-herisau-appenzell-ausserrhoden"
         ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-allrounder-herisau-appenzell-ausserrhoden",
@@ -49323,8 +49371,7 @@
       },
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-allrounder-herisau-appenzell-ausserrhoden",
-        "gartner-in-garten-e-landschaftsbau-allrounder-stellentreff-ag-herisau",
-        "gartner-in-garten-und-landschaftsbau-allrounder-stellentreff-ag-herisau"
+        "gartner-in-garten-e-landschaftsbau-allrounder-stellentreff-ag-herisau"
       ],
       "firstSeenAt": "2026-12-19T02:13:11.344Z",
       "salaryMin": 65000,
@@ -51383,12 +51430,12 @@
     },
     {
       "id": "stellentreff-a2fbc595bdf1",
-      "slug": "maler-in-per-renovations-e-fassadenarbeiten-stellentreff-ag-luzern",
+      "slug": "pittore-trice-per-lavori-di-ristrutturazione-e-di-facciata-stellentreff-ag-luzern-luzern",
       "slugByLocale": {
         "de": "maler-in-fur-renovations-und-fassadenarbeiten-luzern-luzern-stellentreff-ch",
-        "it": "maler-in-per-renovations-e-fassadenarbeiten-stellentreff-ag-luzern",
-        "en": "maler-in-fur-renovations-und-fassadenarbeiten-luzern-luzern-stellentreff-ch",
-        "fr": "maler-in-fur-renovations-und-fassadenarbeiten-luzern-luzern-stellentreff-ch"
+        "it": "pittore-trice-per-lavori-di-ristrutturazione-e-di-facciata-stellentreff-ag-luzern-luzern",
+        "en": "painter-for-renovation-and-exterior-work-stellentreff-ag-luzern-luzern",
+        "fr": "peintre-pour-travaux-de-renovation-et-de-facade-stellentreff-ag-luzern-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -51432,14 +51479,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-renovations-und-fassadenarbeiten-luzern-luzern-stellentreff-ch",
+          "maler-in-per-renovations-e-fassadenarbeiten-stellentreff-ag-luzern"
+        ],
+        "en": [
+          "maler-in-fur-renovations-und-fassadenarbeiten-luzern-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "maler-in-fur-renovations-und-fassadenarbeiten-luzern-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "maler-in-fur-renovations-und-fassadenarbeiten-luzern-luzern-stellentreff-ch"
+        "maler-in-fur-renovations-und-fassadenarbeiten-luzern-luzern-stellentreff-ch",
+        "maler-in-per-renovations-e-fassadenarbeiten-stellentreff-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -51460,7 +51514,7 @@
       "validThrough": "2027-03-19T22:56:06.966Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T22:56:06.966Z",
-      "translationHoldSince": "2026-12-19T22:58:40.013Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "stellentreff-1573dbcc4868",
@@ -51800,12 +51854,12 @@
     },
     {
       "id": "stellentreff-39f2e159e1b9",
-      "slug": "maler-in-per-fassaden-e-innenanstriche-stellentreff-ag-willisau",
+      "slug": "pittore-trice-per-tinteggiature-di-facciate-e-interni-stellentreff-ag-willisau-luzern",
       "slugByLocale": {
         "de": "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-stellentreff-ch",
-        "it": "maler-in-per-fassaden-e-innenanstriche-stellentreff-ag-willisau",
-        "en": "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-stellentreff-ch",
-        "fr": "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-stellentreff-ch"
+        "it": "pittore-trice-per-tinteggiature-di-facciate-e-interni-stellentreff-ag-willisau-luzern",
+        "en": "painter-for-exterior-and-interior-painting-stellentreff-ag-willisau-luzern",
+        "fr": "peintre-pour-travaux-de-peinture-de-facades-et-d-interieurs-stellentreff-ag-willisau-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -51849,14 +51903,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-stellentreff-ch",
+          "maler-in-per-fassaden-e-innenanstriche-stellentreff-ag-willisau"
+        ],
+        "en": [
+          "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-stellentreff-ch"
+        "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-stellentreff-ch",
+        "maler-in-per-fassaden-e-innenanstriche-stellentreff-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -51877,7 +51938,7 @@
       "validThrough": "2027-03-19T22:56:06.963Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T22:56:06.963Z",
-      "translationHoldSince": "2026-12-19T22:58:40.013Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "stellentreff-a4467b2c6eb1",
@@ -67543,12 +67604,12 @@
     },
     {
       "id": "stellentreff-b3d15e1e63ba",
-      "slug": "maler-in-hilfsarbeiter-in-per-neu-e-umbau-stellentreff-ag-willisau",
+      "slug": "pittore-trice-operaio-a-ausiliario-a-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-willisau-luzern",
       "slugByLocale": {
         "de": "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-stellentreff-ch",
-        "it": "maler-in-hilfsarbeiter-in-per-neu-e-umbau-stellentreff-ag-willisau",
-        "en": "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-stellentreff-ch",
-        "fr": "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-stellentreff-ch"
+        "it": "pittore-trice-operaio-a-ausiliario-a-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-willisau-luzern",
+        "en": "painter-helper-for-new-construction-and-remodeling-stellentreff-ag-willisau-luzern",
+        "fr": "peintre-man-uvre-pour-travaux-de-construction-neuve-et-de-transformation-stellentreff-ag-willisau-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -67592,14 +67653,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-stellentreff-ch",
+          "maler-in-hilfsarbeiter-in-per-neu-e-umbau-stellentreff-ag-willisau"
+        ],
+        "en": [
+          "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-stellentreff-ch"
+        "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-stellentreff-ch",
+        "maler-in-hilfsarbeiter-in-per-neu-e-umbau-stellentreff-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -67620,16 +67688,16 @@
       "validThrough": "2027-03-19T22:56:06.645Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T22:56:06.645Z",
-      "translationHoldSince": "2026-12-19T22:58:40.013Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "stellentreff-d04e8f058ad3",
-      "slug": "metallbauer-in-hilfsarbeiter-in-per-montagearbeiten-stellentreff-ag-luzern",
+      "slug": "carpentiere-a-metallico-a-operaio-a-ausiliario-a-per-lavori-di-montaggio-stellentreff-ag-luzern-luzern",
       "slugByLocale": {
         "de": "metallbauer-in-hilfsarbeiter-in-fur-montagearbeiten-luzern-luzern-stellentreff-ch",
-        "it": "metallbauer-in-hilfsarbeiter-in-per-montagearbeiten-stellentreff-ag-luzern",
-        "en": "metallbauer-in-hilfsarbeiter-in-fur-montagearbeiten-luzern-luzern-stellentreff-ch",
-        "fr": "metallbauer-in-hilfsarbeiter-in-fur-montagearbeiten-luzern-luzern-stellentreff-ch"
+        "it": "carpentiere-a-metallico-a-operaio-a-ausiliario-a-per-lavori-di-montaggio-stellentreff-ag-luzern-luzern",
+        "en": "metalworker-helper-for-installation-work-stellentreff-ag-luzern-luzern",
+        "fr": "constructeur-trice-metallique-man-uvre-pour-travaux-de-montage-stellentreff-ag-luzern-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -67673,14 +67741,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "metallbauer-in-hilfsarbeiter-in-fur-montagearbeiten-luzern-luzern-stellentreff-ch",
+          "metallbauer-in-hilfsarbeiter-in-per-montagearbeiten-stellentreff-ag-luzern"
+        ],
+        "en": [
+          "metallbauer-in-hilfsarbeiter-in-fur-montagearbeiten-luzern-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "metallbauer-in-hilfsarbeiter-in-fur-montagearbeiten-luzern-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-hilfsarbeiter-in-fur-montagearbeiten-luzern-luzern-stellentreff-ch"
+        "metallbauer-in-hilfsarbeiter-in-fur-montagearbeiten-luzern-luzern-stellentreff-ch",
+        "metallbauer-in-hilfsarbeiter-in-per-montagearbeiten-stellentreff-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -67701,7 +67776,7 @@
       "validThrough": "2027-03-19T22:56:06.640Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T22:56:06.640Z",
-      "translationHoldSince": "2026-12-19T22:58:40.013Z"
+      "translationHoldReleasedAt": "2026-12-20T08:52:46.168Z"
     },
     {
       "id": "stellentreff-60fcba9373df",
