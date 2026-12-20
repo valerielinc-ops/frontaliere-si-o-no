@@ -79,7 +79,9 @@ function assertFetchSucceeded(result, url, failureStage) {
       `source inventory fetch failed (${result?.status ?? 'no response'}): ${url}`,
       failureStage,
       result?.blockedByRobots || result?.policyBlocked ? 'policy_blocked'
-        : Number.isSafeInteger(result?.status) ? 'http_error' : 'no_response',
+        : Number.isSafeInteger(result?.status) && result.status >= 100 && result.status <= 599
+          ? 'http_error'
+          : 'no_response',
       undefined,
       result?.status,
     );

@@ -213,6 +213,9 @@ describe('Fixit source-owned sitemap census', () => {
     mocks.politeFetch.mockResolvedValueOnce({ ok: false, body: '' });
     await expectListingFailure(discoverFixitChSitemapSnapshot(), 'robots_fetch', 'no_response');
 
+    mocks.politeFetch.mockResolvedValueOnce({ ok: false, status: 0, body: '' });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'robots_fetch', 'no_response');
+
     mocks.politeFetch.mockResolvedValueOnce({
       ok: false,
       status: 403,
