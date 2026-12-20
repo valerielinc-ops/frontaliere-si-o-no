@@ -10,7 +10,7 @@ import { aggregateCareerLandings, _resetCareerJobsAggregateCache } from '../buil
 import { aggregateHealthFacilityJobs, _resetHealthFacilityJobsAggregateCache } from '../build-plugins/healthFacilitiesJobsAggregate';
 import { HEALTH_FACILITIES } from '../build-plugins/healthFacilitiesData';
 import { describe, expect, it } from 'vitest';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, cpSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
@@ -19,8 +19,9 @@ import {
   buildCompanyCityStats,
   generateWeeklyEmployerPages,
   renderCompanyCityPage,
+  weeklyEmployersPlugin,
 } from '../build-plugins/weeklyEmployersPlugin';
-import { buildCompanyCityCurrentPath } from '../build-plugins/weeklyEmployersData';
+import { buildCompanyCityCurrentPath, canonicalCompanySlug } from '../build-plugins/weeklyEmployersData';
 import { jobSectorPagesPlugin } from '../build-plugins/jobSectorPagesPlugin';
 import { filterMatchingJobs } from '../build-plugins/orphanQueryData';
 import {
@@ -102,6 +103,57 @@ function temporaryRoot() {
 }
 
 describe('publication provenance through remaining listing consumers', () => {
+  it('selects a newer stable-ID winner across the assembled dataset and crawler slices', async () => {
+    const root = temporaryRoot();
+    const descriptions = Object.fromEntries(locales.map((locale) => [locale, description]));
+    const olderTi = Array.from({ length: 3 }, (_, index) => ({
+      id: `cross-slice-${index}`,
+      slug: `stale-ti-${index}`,
+      title: `Stale TI listing ${index}`,
+      titleByLocale: Object.fromEntries(locales.map((locale) => [locale, `Stale TI listing ${index}`])),
+      company: 'Example SA',
+      companyKey: 'example-sa',
+      canton: 'TI',
+      location: 'Lugano',
+      addressLocality: 'Lugano',
+      sourceLang: 'it',
+      description,
+      descriptionByLocale: descriptions,
+      datePosted: daysAgo(8),
+      firstSeenAt: daysAgo(8),
+    }));
+    const newerZh = olderTi.map((job, index) => ({
+      ...job,
+      slug: `current-zh-${index}`,
+      title: `Current ZH listing ${index}`,
+      titleByLocale: Object.fromEntries(locales.map((locale) => [locale, `Current ZH listing ${index}`])),
+      canton: 'ZH',
+      location: 'Zürich',
+      addressLocality: 'Zürich',
+      datePosted: daysAgo(1),
+      firstSeenAt: daysAgo(1),
+    }));
+    try {
+      mkdirSync(join(root, 'data/jobs/by-crawler'), { recursive: true });
+      writeFileSync(join(root, 'data/jobs.json'), JSON.stringify(olderTi));
+      writeFileSync(join(root, 'data/jobs/by-crawler/example.json'), JSON.stringify(newerZh));
+      const hook = weeklyEmployersPlugin(root).closeBundle;
+      expect(typeof hook).toBe('function');
+      await (hook as () => Promise<void>)();
+
+      const companySlug = canonicalCompanySlug('Example SA', 'example-sa');
+      const staleTiPath = join(
+        root,
+        'dist',
+        buildCompanyCityCurrentPath('it', 'lugano', companySlug).slice(1),
+        'index.html',
+      );
+      expect(existsSync(staleTiPath)).toBe(false);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it('uses the active detail route winner for sector counts, cards, and ItemList', async () => {
     const root = temporaryRoot();
     const candidates = routeCollisionJobs();

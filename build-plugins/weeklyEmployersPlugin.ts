@@ -98,9 +98,15 @@ import {
   selectLiveListingInventory,
 } from '../scripts/lib/active-job-liveness.mjs';
 import {
+  activeJobDetailInventoryExclusionReason,
   isActiveJobDetailLocaleRouteOwner,
   selectActiveJobDetailInventoryWithRouteOwners,
 } from './shared/activeJobDetailInventory.mjs';
+import { compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
+import {
+  hasReliableListingIdentity,
+  listingInventoryId,
+} from '../scripts/lib/listing-inventory-identity.mjs';
 import {
   H1_STYLE,
   H2_STYLE,
@@ -4152,14 +4158,27 @@ export function readSnapshotHistory(rootDir: string): JobsSnapshot[] {
 /** Load all jobs from data/jobs.json + per-crawler slices. */
 function loadAllJobs(rootDir: string): WeeklyCountableJob[] {
   const dataDir = np.join(rootDir, 'data');
-  const out: WeeklyCountableJob[] = [];
+  const stableWinners = new Map<string, WeeklyCountableJob>();
+  const identityAmbiguous: WeeklyCountableJob[] = [];
+  const considerJob = (value: unknown): void => {
+    if (activeJobDetailInventoryExclusionReason(value) !== null) return;
+    const job = value as WeeklyCountableJob;
+    if (!hasReliableListingIdentity(job)) {
+      identityAmbiguous.push(job);
+      return;
+    }
+    const id = listingInventoryId(job);
+    const existing = stableWinners.get(id);
+    if (!existing || compareActiveJobsByStableOrder(job, existing) < 0) {
+      stableWinners.set(id, job);
+    }
+  };
 
   const mainPath = np.join(dataDir, 'jobs.json');
   if (fs.existsSync(mainPath)) {
     try {
       for (const value of iterateJsonArrayFile(mainPath)) {
-        const j = value as WeeklyCountableJob;
-        out.push(j);
+        considerJob(value);
       }
     } catch (err) {
       // Fail closed: continuing with 0 jobs would publish empty per-canton pages
@@ -4180,7 +4199,7 @@ function loadAllJobs(rootDir: string): WeeklyCountableJob[] {
           // Held out of publication for translation (agency admission
           // threshold): not on the site, so not in its counts either.
           if (isHeldFromPublication(j)) continue;
-          out.push(j);
+          considerJob(value);
         }
       } catch (err) {
         throw new DatasetReadError('weekly-employers', np.join(sliceDir, file), err);
@@ -4188,7 +4207,7 @@ function loadAllJobs(rootDir: string): WeeklyCountableJob[] {
     }
   }
 
-  return out;
+  return [...stableWinners.values(), ...identityAmbiguous];
 }
 
 // ── Generator ───────────────────────────────────────────────────
