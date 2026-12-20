@@ -79,10 +79,10 @@ describe('shared active listing inventory', () => {
       'utf8',
     );
 
-    expect(locationGapMiner).toMatch(/selectLiveListingInventory\(\s*loadJobs\(\)\.filter\(\(job\) => resolveJobCanton\(job\) === 'TI'\)/);
+    expect(locationGapMiner).toMatch(/selectLiveListingInventory\(loadJobs\(\)\)\s*\.filter\(\(job\) => resolveJobCanton\(job\) === 'TI'\)/);
     expect(keywordOpportunityMiner).toContain('selectLiveListingInventory(loadJobs())');
-    expect(sectorCoverageMonitor).toMatch(/selectLiveListingInventory\(\s*jobs\.filter\(\(job\) => resolveJobCanton\(job\) === 'TI'\)/);
-    expect(sectorPagePlugin).toMatch(/jobs = selectLiveListingInventory\(\s*jobs\.filter\(\(job\) => sharedResolveJobCanton\(job\) === 'TI'\)/);
+    expect(sectorCoverageMonitor).toMatch(/selectLiveListingInventory\(jobs\)\s*\.filter\(\(job\) => resolveJobCanton\(job\) === 'TI'\)/);
+    expect(sectorPagePlugin).toMatch(/jobs = selectLiveListingInventory\(jobs\)\s*\.filter\(\(job\) => sharedResolveJobCanton\(job\) === 'TI'\)/);
     expect(relatedSearchPlugin).toMatch(/return selectLiveListingInventory\(Array\.isArray\(raw\) \? raw as RawJob\[\] : \[\]\)/);
     expect(jobsSeoPlugin).toMatch(/const exclusionReason = activeJobDetailInventoryExclusionReason\(rawJob\);[\s\S]*?activeCandidates\.push\(normalized\);[\s\S]*?dedupeListingInventoryById\(\s*activeCandidates\.sort\(compareActiveJobsByStableOrder\)/);
   });

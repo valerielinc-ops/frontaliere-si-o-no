@@ -1,5 +1,9 @@
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
-import { aggregateProfessionJobs, _resetProfessionJobsAggregateCache } from '../build-plugins/professionJobsAggregate';
+import {
+  aggregateProfessionJobs,
+  aggregateProfessionJobsByCity,
+  _resetProfessionJobsAggregateCache,
+} from '../build-plugins/professionJobsAggregate';
 import { aggregateNursingJobs, _resetNursingJobsAggregateCache } from '../build-plugins/nursingJobsAggregate';
 import { aggregateCityJobs, _resetCityJobsAggregateCache } from '../build-plugins/cityJobsAggregate';
 import { aggregateCareerLandings, _resetCareerJobsAggregateCache } from '../build-plugins/careerJobsAggregate';
