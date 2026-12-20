@@ -48,6 +48,20 @@ describe("active jobs fast-publish workflow", () => {
     });
   });
 
+  it("retains both failing dry-run versions for three days", () => {
+    const steps = workflow.jobs.publish.steps;
+    const render = steps.find((step: { id?: string }) => step.id === "fast-publish");
+    const artifact = steps.find((step: { name?: string }) => step.name === "Upload dry-run parity mismatch");
+    expect(render.env.JOBS_FAST_PARITY_ARTIFACT_DIR).toBe("${{ runner.temp }}/jobs-fast-parity");
+    expect(artifact.if).toContain("inputs.dry_run == true");
+    expect(artifact.if).toContain("steps.fast-publish.outcome == 'failure'");
+    expect(artifact.with).toMatchObject({
+      path: `${render.env.JOBS_FAST_PARITY_ARTIFACT_DIR}/*.html`,
+      "retention-days": 3,
+      "if-no-files-found": "ignore",
+    });
+  });
+
   it("shares per-shard and sitemap writer leases with the full publisher", () => {
     const deployPublish = read(".github/workflows/deploy-publish.yml");
     const itPushHelper = read("scripts/ci/push-it-shard-group.sh");
