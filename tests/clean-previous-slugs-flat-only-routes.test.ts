@@ -268,6 +268,7 @@ describe('flat-only previous slug that is one locale active slug', () => {
   });
 
   const reviewInput = (flat: string): any => ({
+    url: 'https://jobs.example.com/posting/slug-cleanup-fixture',
     slug: 'master',
     slugByLocale: { it: 'it-new', en: 'old', de: 'de-new', fr: 'fr-new' },
     canton: 'TI',
@@ -288,7 +289,7 @@ describe('flat-only previous slug that is one locale active slug', () => {
       cleanPreviousSlugsPerLocale(record);
 
       expect({ pass, lost: lost(before, localeRouteKeys(record)) }).toEqual({ pass, lost: [] });
-      expect([...localeRouteKeys(record)].filter((route) => route.endsWith('/old/'))).toEqual([enRoute]);
+      expect([...localeRouteKeys(record)].filter((route) => route.endsWith('/old'))).toEqual([enRoute]);
     }
   });
 
