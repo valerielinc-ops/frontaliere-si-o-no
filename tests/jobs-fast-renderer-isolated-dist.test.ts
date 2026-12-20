@@ -14,6 +14,7 @@ import {
   localizedActiveJobSlug,
 } from '../build-plugins/shared/activeJobPageSelection';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import { writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 
 const roots: string[] = [];
 const controlledEnvNames = [
@@ -292,6 +293,12 @@ describe('fast publisher isolated renderer dist', () => {
       }],
     };
     const { root, distDir } = makeRoot({}, [archive]);
+    const canonicalPath = buildCanonicalJobDetailPath('it', 'ZH', italianSlug);
+    const mirrorPath = buildCanonicalJobDetailPath('it', 'TI', italianSlug);
+    const bridgePath = buildCanonicalJobDetailPath('it', 'ZH', englishSlug);
+    writeAllKnownJobSlugs({
+      [italianSlug]: { it: canonicalPath.replace(/\/+$/, '') },
+    }, root);
     const receiptFile = path.join(root, 'tmp', 'render-receipt.json');
     process.env.JOBS_FAST_DIST_DIR = distDir;
     process.env.JOBS_FAST_RESULT_FILE = receiptFile;
@@ -310,9 +317,6 @@ describe('fast publisher isolated renderer dist', () => {
     await (renderer.closeBundle as () => Promise<void>).call(renderer);
     await expect(signals.jobsSeoPagesFlushed).resolves.toBeUndefined();
 
-    const canonicalPath = buildCanonicalJobDetailPath('it', 'ZH', italianSlug);
-    const mirrorPath = buildCanonicalJobDetailPath('it', 'TI', italianSlug);
-    const bridgePath = buildCanonicalJobDetailPath('it', 'ZH', englishSlug);
     const readPage = (routePath: string) => fs.readFileSync(
       path.join(distDir, routePath.replace(/^\/+|\/+$/g, ''), 'index.html'),
       'utf8',
