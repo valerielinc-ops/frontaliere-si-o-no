@@ -5729,11 +5729,11 @@
     },
     {
       "id": "ehc-vd-1e2bc2008558",
-      "slug": "receptionniste-ehc-vd-morges",
+      "slug": "receptionist-ensemble-hospitalier-de-la-cote-ehc-morges",
       "slugByLocale": {
-        "it": "receptionniste-ehc-vd-morges",
+        "it": "receptionist-ensemble-hospitalier-de-la-cote-ehc-morges",
         "en": "receptionniste-ehc-vd-morges",
-        "de": "receptionniste-ehc-vd-morges",
+        "de": "rezeptionist-in-ensemble-hospitalier-de-la-cote-ehc-morges",
         "fr": "receptionniste-ensemble-hospitalier-de-la-cote-ehc-morges"
       },
       "company": "Ensemble hospitalier de la Côte (EHC)",
@@ -5779,6 +5779,12 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
+          "receptionniste-ehc-vd-morges"
+        ],
+        "it": [
+          "receptionniste-ehc-vd-morges"
+        ],
+        "de": [
           "receptionniste-ehc-vd-morges"
         ]
       },

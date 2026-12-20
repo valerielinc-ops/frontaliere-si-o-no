@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "regazzi-9274d7a7a1382927",
-      "slug": "collaboratore-trice-in-verkaufsinnendienst-100-regazzi-gordola",
+      "slug": "addetto-a-alle-vendite-interne-100-regazzi-gordola",
       "slugByLocale": {
         "de": "mitarbeiter-in-verkaufsinnendienst-100-regazzi-gordola",
-        "it": "collaboratore-trice-in-verkaufsinnendienst-100-regazzi-gordola",
-        "en": "mitarbeiter-in-verkaufsinnendienst-100-regazzi-gordola",
-        "fr": "mitarbeiter-in-verkaufsinnendienst-100-regazzi-gordola"
+        "it": "addetto-a-alle-vendite-interne-100-regazzi-gordola",
+        "en": "inside-sales-representative-100-regazzi-gordola",
+        "fr": "collaborateur-rice-au-service-commercial-interne-100-regazzi-gordola"
       },
       "company": "Regazzi",
       "companyKey": "regazzi",
@@ -46,11 +46,19 @@
       "category": "sales",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-verkaufsinnendienst-100-regazzi-gordola",
+          "collaboratore-trice-in-verkaufsinnendienst-100-regazzi-gordola"
+        ],
+        "en": [
+          "mitarbeiter-in-verkaufsinnendienst-100-regazzi-gordola"
+        ],
+        "fr": [
           "mitarbeiter-in-verkaufsinnendienst-100-regazzi-gordola"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-verkaufsinnendienst-100-regazzi-gordola"
+        "mitarbeiter-in-verkaufsinnendienst-100-regazzi-gordola",
+        "collaboratore-trice-in-verkaufsinnendienst-100-regazzi-gordola"
       ],
       "salaryMin": 59000,
       "salaryMax": 90500,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-20T15:23:06.245Z",
+  "generatedAt": "2026-12-20T16:24:49.127Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -27417,6 +27417,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-20T13:18:10.880Z"
+    },
+    "ge-agenda:visite-commissaires-exposition::851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff": {
+      "id": "ge-agenda:visite-commissaires-exposition",
+      "sourceDescriptionHash": "851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff",
+      "description": "La visita commentata è dedicata a un’esposizione temporanea. I commissari dell’esposizione accompagnano il percorso.",
+      "descriptionByLocale": {
+        "it": "La visita commentata è dedicata a un’esposizione temporanea. I commissari dell’esposizione accompagnano il percorso.",
+        "en": "The guided visit focuses on a temporary exhibition. The exhibition’s curators take part in the visit.",
+        "de": "Die Führung gilt einer temporären Ausstellung. Die Kuratoren der Ausstellung begleiten den Rundgang.",
+        "fr": "La visite commentée porte sur une exposition temporaire. Les commissaires de l’exposition participent à la visite."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T16:18:13.485Z"
     },
     "ge-agenda:visite-createurs-creatrices-exposition-1::3826ac91c779890d56fe322594a137c8253196249dcaf91cf846af894927d199": {
       "id": "ge-agenda:visite-createurs-creatrices-exposition-1",
@@ -90753,6 +90767,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-15T16:20:45.460Z"
+    },
+    "guidle:AwDX44r::1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634": {
+      "id": "guidle:AwDX44r",
+      "sourceDescriptionHash": "1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634",
+      "description": "La band belga René Binamé proviene dalla Vallonia ed è legata all’anarcho-punk e al free punk. Per l’appuntamento al Musikzentrum Sedel sono indicati anche chanson e folk.",
+      "descriptionByLocale": {
+        "it": "La band belga René Binamé proviene dalla Vallonia ed è legata all’anarcho-punk e al free punk. Per l’appuntamento al Musikzentrum Sedel sono indicati anche chanson e folk.",
+        "en": "René Binamé is a Belgian band from Wallonia, associated with anarcho-punk and free punk. The Musikzentrum Sedel event is also listed under chanson and folk.",
+        "de": "René Binamé stammt aus der belgischen Wallonie und wird dem Anarcho-Punk sowie dem Free-Punk zugerechnet. Für den Auftritt im Musikzentrum Sedel sind außerdem Chanson und Folk vermerkt.",
+        "fr": "Le groupe belge René Binamé est originaire de Wallonie et associé à l’anarcho-punk ainsi qu’au free-punk. L’événement au Musikzentrum Sedel mentionne aussi la chanson et le folk."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T16:18:52.049Z"
     },
     "guidle:AwdZNQi::1decc857478ad357b500d0950ba18d8eedca50f804084caa772dceaf4e9e47ac": {
       "id": "guidle:AwdZNQi",
@@ -239335,15 +239363,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:visite-commissaires-exposition::851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff": {
-      "id": "ge-agenda:visite-commissaires-exposition",
-      "sourceDescriptionHash": "851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:24:10.546Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:visite-exposition-debat-mouvant-1::80a1e0817ae487c2320ddf35056132a83a9aee7469a58ababca6390e0dcbad84": {
       "id": "ge-agenda:visite-exposition-debat-mouvant-1",
       "sourceDescriptionHash": "80a1e0817ae487c2320ddf35056132a83a9aee7469a58ababca6390e0dcbad84",
@@ -239878,9 +239897,9 @@
     "guidle:A8uprF6::4e7abae57c7193ac0553e4907b9e805bb18d9354193503820fc1300db01cd032": {
       "id": "guidle:A8uprF6",
       "sourceDescriptionHash": "4e7abae57c7193ac0553e4907b9e805bb18d9354193503820fc1300db01cd032",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:23:54.533Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T16:18:34.663Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240563,8 +240582,8 @@
       "id": "guidle:AFqJXvx",
       "sourceDescriptionHash": "647ad1ca5cc5af07052afc10c648319aace3bdcfe238140743a352cb71a9478b",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:20:24.211Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T16:18:27.846Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242498,8 +242517,8 @@
       "id": "guidle:AvndQUG",
       "sourceDescriptionHash": "75f64c67114527f03900127f1eec458f5a64d464e6c09c434db8dc09c41888c9",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:19:36.852Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T16:19:27.543Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242599,15 +242618,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-12-15T17:06:26.980Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AwDX44r::1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634": {
-      "id": "guidle:AwDX44r",
-      "sourceDescriptionHash": "1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:19:10.531Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },

@@ -10,7 +10,7 @@
         "it": "social-media-manager-digitam-medeglia",
         "en": "social-media-manager-digitam-medeglia",
         "de": "social-media-manager-digitam-medeglia",
-        "fr": "social-media-manager-digitam-medeglia"
+        "fr": "gestionnaire-des-medias-sociaux-digitam-medeglia"
       },
       "company": "Digitam",
       "companyKey": "digitam",
@@ -66,16 +66,21 @@
       "streetAddress": "Medeglia",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:35:55.014Z"
+      "firstSeenAt": "2026-12-20T09:35:55.014Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "social-media-manager-digitam-medeglia"
+        ]
+      }
     },
     {
       "id": "digitam-5d21267080ae9266",
       "slug": "sales-sviluppo-commerciale-digitam-medeglia",
       "slugByLocale": {
         "it": "sales-sviluppo-commerciale-digitam-medeglia",
-        "en": "sales-sviluppo-commerciale-digitam-medeglia",
-        "de": "sales-sviluppo-commerciale-digitam-medeglia",
-        "fr": "sales-sviluppo-commerciale-digitam-medeglia"
+        "en": "sales-commercial-development-digitam-medeglia",
+        "de": "vertrieb-kommerzielle-entwicklung-digitam-medeglia",
+        "fr": "vente-developpement-commercial-digitam-medeglia"
       },
       "company": "Digitam",
       "companyKey": "digitam",
@@ -130,7 +135,18 @@
       "streetAddress": "Medeglia",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:35:53.991Z"
+      "firstSeenAt": "2026-12-20T09:35:53.991Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "sales-sviluppo-commerciale-digitam-medeglia"
+        ],
+        "de": [
+          "sales-sviluppo-commerciale-digitam-medeglia"
+        ],
+        "fr": [
+          "sales-sviluppo-commerciale-digitam-medeglia"
+        ]
+      }
     }
   ]
 }

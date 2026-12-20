@@ -3643,9 +3643,9 @@
     },
     {
       "id": "stadt-zuerich-a9deb657b18a",
-      "slug": "sozialpadagog-in-o-fachperson-betreuung-schule-doltschi-stadt-zurich-zurich-0237502bce",
+      "slug": "sozialpadagog-in-o-fachperson-betreuung-schule-doltschi-stadt-zurich",
       "slugByLocale": {
-        "it": "sozialpadagog-in-o-fachperson-betreuung-schule-doltschi-stadt-zurich-zurich-0237502bce",
+        "it": "sozialpadagog-in-o-fachperson-betreuung-schule-doltschi-stadt-zurich",
         "en": "sozialpadagog-in-o-fachperson-betreuung-schule-doltschi-stadt-zurich-zurich-0237502bce",
         "de": "sozialpadagog-in-oder-fachperson-betreuung-schule-doltschi-stadt-zuerich-zurigo-52026",
         "fr": "sozialpadagog-in-o-fachperson-betreuung-schule-doltschi-stadt-zurich-zurich-0237502bce"
@@ -3697,7 +3697,6 @@
       "referenceNumber": "52026",
       "previousSlugs": [
         "sozialpadagog-in-oder-fachperson-betreuung-schule-doltschi-stadt-zuerich-zurigo-52026",
-        "sozialpadagog-in-o-fachperson-betreuung-schule-doltschi-stadt-zurich",
         "sozialpadagog-in-oder-fachperson-betreuung-schule-doltschi-stadt-zuerich-zurigo-51323",
         "educatore-trice-sociale-o-operatore-trice-socioassistenziale-scuola-doltschi-stadt-zurich-zurich-afdcb199c0",
         "social-pedagogist-or-specialist-care-school-doltschi-stadt-zurich-zurich",
@@ -3706,9 +3705,9 @@
       "previousSlugsByLocale": {
         "it": [
           "sozialpadagog-in-oder-fachperson-betreuung-schule-doltschi-stadt-zuerich-zurigo-52026",
-          "sozialpadagog-in-o-fachperson-betreuung-schule-doltschi-stadt-zurich",
           "sozialpadagog-in-oder-fachperson-betreuung-schule-doltschi-stadt-zuerich-zurigo-51323",
-          "educatore-trice-sociale-o-operatore-trice-socioassistenziale-scuola-doltschi-stadt-zurich-zurich-afdcb199c0"
+          "educatore-trice-sociale-o-operatore-trice-socioassistenziale-scuola-doltschi-stadt-zurich-zurich-afdcb199c0",
+          "sozialpadagog-in-o-fachperson-betreuung-schule-doltschi-stadt-zurich-zurich-0237502bce"
         ],
         "en": [
           "social-pedagogist-or-specialist-care-school-doltschi-stadt-zurich-zurich"
@@ -27063,7 +27062,7 @@
       "slug": "sachbearbeitung-sekretariat-stadt-zurich-zurich",
       "slugByLocale": {
         "it": "sachbearbeitung-sekretariat-stadt-zurich-zurich",
-        "en": "sachbearbeitung-sekretariat-stadt-zurich-zurich",
+        "en": "administrative-assistant-secretariat-stadt-zurich-zurich",
         "de": "sachbearbeitung-sekretariat-stadt-zuerich-zurigo-52659",
         "fr": "sachbearbeitung-sekretariat-stadt-zurich-zurich"
       },
@@ -27118,6 +27117,9 @@
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeitung-sekretariat-stadt-zuerich-zurigo-52659"
+        ],
+        "en": [
+          "sachbearbeitung-sekretariat-stadt-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-12-18T23:18:06.908Z",
