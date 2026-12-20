@@ -1127,3 +1127,66 @@ describe('assertSectorHubTablesComplete / findMissingSectorHubEntries — follow
     );
   });
 });
+
+describe('Swiss job titles from the sector audit', () => {
+  const cases = [
+    ['de', 'edilizia', 'Maler/in für Tapezierarbeiten', true],
+    ['de', 'edilizia', 'Anlagen- und Apparatebauer/in', false],
+    ['de', 'meccanici', 'Polymechaniker/in für CNC-Fräsen', true],
+    ['de', 'meccanici', 'Montage-Elektriker', false],
+    ['de', 'commercio', 'Detailhandelsfachfrau:mann', true],
+    ['fr', 'commercio', 'Spécialiste de la vente au détail', true],
+    ['fr', 'commercio', 'Policier·ère de la police des transports', false],
+    ['de', 'idraulici', 'Mitarbeiter*in Unterhalt Lüftungsanlagen', true],
+    ['fr', 'idraulici', 'Installateur sanitaire', true],
+    ['fr', 'idraulici', 'Technicien en radiologie', false],
+    ['fr', 'oss', 'CTR ASSC', true],
+    ['de', 'oss', 'Fachfrau Gesundheit EFZ', true],
+    ['de', 'oss', 'Fachfrau Betriebsunterhalt EFZ', false],
+    ['de', 'educatori', 'Fachfrau Betreuung', true],
+    ['de', 'educatori', 'Fachfrau Gesundheit EFZ', false],
+    ['de', 'case-anziani', 'Pflegeassistent im Alterszentrum', true],
+    ['fr', 'case-anziani', 'Infirmier en EMS', true],
+    ['fr', 'case-anziani', 'Laborantin chez EMS-Chemie', false],
+    ['fr', 'case-anziani', 'Responsable des systèmes', false],
+    ['de', 'camerieri', 'Servicefachperson', true],
+    ['de', 'camerieri', 'Service-Mitarbeiter:in', true],
+    ['de', 'camerieri', 'Systemgastronomiefachfrau:mann EFZ', true],
+    ['de', 'camerieri', 'Koch / Köchin in der Systemgastronomie', false],
+    ['de', 'camerieri', 'Mitarbeiter im Service Desk', false],
+    ['de', 'camerieri', 'Servicemitarbeiter Kundenservice', false],
+    ['fr', 'camerieri', 'Employée de restaurant', true],
+    ['fr', 'camerieri', 'Employé de service civil', false],
+    ['fr', 'camerieri', 'Serveurs et stockage', false],
+    ['fr', 'ristorazione', 'Serveurs et stockage', false],
+    ['it', 'camerieri', 'Addetta alla sala', true],
+    ['it', 'camerieri', 'Addetta alla reception', false],
+    ['de', 'contabili', 'Sachbearbeiter Finanzbuchhaltung', true],
+    ['fr', 'contabili', 'Spécialiste en comptabilité', true],
+    ['de', 'contabili', 'Sachbearbeiter Kundendienst', false],
+    ['de', 'autisti', 'Lastwagenführer', true],
+    ['fr', 'autisti', 'Chauffeuse', true],
+    ['de', 'autisti', 'Polizist:in Transportpolizei', false],
+    ['de', 'informatica', 'Applikationsbetreuer', true],
+    ['en', 'informatica', 'Data Centre Technician', true],
+    ['en', 'informatica', 'Department Manager', false],
+    ['en', 'orologeria', 'Watch Services Specialist', true],
+    ['en', 'orologeria', 'Night Watch', false],
+    ['fr', 'farmacisti', 'Assistante en pharmacie', true],
+    ['de', 'farmacisti', 'Fachfrau Gesundheit EFZ', false],
+    ['de', 'media', 'Unternehmenskommunikation', true],
+    ['de', 'media', 'Türkommunikationssysteme', false],
+  ] as const;
+
+  it.each(cases)('%s / %s / %s → %s', (locale, sector, title, expected) => {
+    expect(jobMatchesSector({ title }, sector, locale)).toBe(expected);
+    expect(jobMatchesSector({ titleByLocale: { [locale]: title } }, sector, locale)).toBe(expected);
+  });
+
+  it('scopes the new signals to titles and elderly-care organisations', () => {
+    expect(jobMatchesSector({ category: 'Servicefachperson' }, 'camerieri', 'de')).toBe(false);
+    expect(jobMatchesSector({ titleByLocale: { de: 'Servicefachperson' } }, 'camerieri', 'fr')).toBe(false);
+    expect(jobMatchesSector({ company: 'EMS du Parc' }, 'case-anziani', 'fr')).toBe(true);
+    expect(jobMatchesSector({ company: 'EMS-Chemie' }, 'case-anziani', 'fr')).toBe(false);
+  });
+});

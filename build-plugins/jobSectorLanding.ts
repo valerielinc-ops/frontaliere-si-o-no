@@ -23,6 +23,14 @@ import { firstParsableMs } from './shared/firstParsableDate';
 import { assertLocaleTablesComplete, findMissingLocaleTableEntries } from './shared/localeTableCompleteness';
 import { SECTION_LEGACY_TI } from './shared/cantonSection';
 import { ARCHITECT_TECH_QUALIFIER_SRC } from './shared/architectTechQualifier';
+import {
+  FRENCH_WAIT_STAFF,
+  SERVICE_STAFF_TITLE,
+  DRIVER_TITLE_ADDITIONS,
+  ACCOUNTING_TITLE_ADDITIONS,
+  EDUCATOR_TITLE_ADDITIONS,
+  HEALTHCARE_ASSISTANT_TITLE_ADDITIONS,
+} from './shared/jobRoleTitleSignals';
 import { CULINARY_ROLE_TITLE, hospitalityRoleOr } from '../scripts/lib/culinary-role.mjs';
 
 export * from './shared/jobSectorPaths';
@@ -455,7 +463,7 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   informatica:
     /\binformatic|\binformatik|\binformatique|\b(?:IT|ICT|TIC)[ /-]+(?:support|business|card|category|project|service|system|administrator|admin|analyst|engineer|architect|manager|specialist|operations|operation|infrastructure|network|security|software|data|application|database|cloud)\b|software|developer|programmat|devops|full[ -]?stack|front[ -]?end|back[ -]?end|database|cloud|network[ -](?:engineer|ingegnere|administrator|admin|architect|architetto|specialist)|cybersecurity|cyber[ -]security|information[ -]security|data[ -](?:engineer|scientist|analyst|platform)|system[ -](?:engineer|ingegnere|administrator|admin)|business[ -](?:system|analyst)|enterprise[ -]application|\bsap\b|\berp\b/i,
   ristorazione:
-    hospitalityRoleOr(/ristora|cameri[eè]r|gastronom|hospitality|food[ -]service|restaurant|kellner|service[ -]de[ -]table|serveur|waiter|waitress|bistro|pizzeri/i),
+    hospitalityRoleOr(new RegExp(/ristora|cameri[eè]r|gastronom|hospitality|food[ -]service|restaurant|kellner|service[ -]de[ -]table|waiter|waitress|bistro|pizzeri/i.source + '|' + FRENCH_WAIT_STAFF.source, 'i')),
   // The `operatore[ -]socio[ -]sanitar` literals required a single space (or
   // hyphen) at both joins, so the two spellings Ticinese employers actually
   // publish were both invisible and the hub read 0 with real inventory live
@@ -535,7 +543,7 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   // "Collaboratore/trice di ristorazione") that carry no camerier/kellner/waiter
   // stem at all — same gap fixed in PROFESSION_MATCHERS.cameriere (#5413).
   camerieri:
-    /\bcameri[eè]r|\bkellner|\bwaiter\b|\bwaitress\b|\bserveur|\bserveuse|\bservice[ -]de[ -]table|\bbarista\b|\bbarman\b|\bbartender\b|\b(?:impiegat|collaborat)\S*\s+(?:di|della)\s+ristorazione/i,
+    new RegExp(/\bcameri[eè]r|\bkellner|\bwaiter\b|\bwaitress\b|\bservice[ -]de[ -]table|\bbarista\b|\bbarman\b|\bbartender\b|\b(?:impiegat|collaborat)\S*\s+(?:di|della)\s+ristorazione/i.source + '|' + FRENCH_WAIT_STAFF.source, 'i'),
   hotel: /\bhotel\b|\balbergh|\bhotelfach|\bhospitality\b|\breceptionist|\brezeption|\bconcierge\b|\bgouvernante\b|\bh[oô]tellerie|\bgovernante\b/i,
   pulizie: /\bpulizi|\breinigung|\bcleaning\b|\bnettoyage\b|\bputzfrau|\braumpfleg|\baddetto[ -]alle[ -]pulizie|\bagent[ -]d.entretien|\bfacility[ -]cleaning/i,
   // Sicurezza FISICA e sistemi di sicurezza. Il lookbehind tiene fuori `Information/IT/Cloud/Network/
@@ -625,6 +633,25 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   // technician role noun "Techniker" is already covered by `\btechniker\b`, so
   // drop the bare adjective to stop cross-classifying non-technician jobs.
   tecnici: /\btecnico\b|\btecnici\b|\btechniker\b|\btechnician\b|\btechnicien\b|\bservice[ -]technician|\bfachtechnik/i,
+};
+
+// Apply the additional occupation vocabulary to titles. Category and tags
+// still use the existing sector matchers.
+const SECTOR_TITLE_ADDITIONS: Partial<Record<SectorHubKey, RegExp>> = {
+  'camerieri': SERVICE_STAFF_TITLE,
+  'contabili': ACCOUNTING_TITLE_ADDITIONS,
+  'case-anziani': /(?<![-\p{L}\p{N}_])ems(?![-\p{L}\p{N}_])|\btertianum\b|\bsenevita\b|alterszentr|alters-?\s*und\s+pflegeheim|altersresidenz|seniorenzentr|seniorenresidenz|pflegezentr|langzeitpflege|\bhome\s+pour\s+personnes|m[ée]dico-social|residenza\s+per\s+anziani/iu,
+  'orologeria': /(?<!night[ -])\bwatch(?:es)?\b|\bhorlog/i,
+  'autisti': DRIVER_TITLE_ADDITIONS,
+  'informatica': /\bdata\s*cent(?:er|re)\s+techni|\bbusiness\s+applications?\b|\bapplikations(?:entwickl|betreu|manag|verantw|spezial)|\bict\b|\binformatiker/i,
+  'oss': HEALTHCARE_ASSISTANT_TITLE_ADDITIONS,
+  'educatori': EDUCATOR_TITLE_ADDITIONS,
+  'commercio': /\bdetailhandel|\bverk[aä]ufer|\bfilialleit|\bvente\s+au\s+d[ée]tail|\bcommerce\s+de\s+d[ée]tail|\bsupermarkt/i,
+  'edilizia': /\bmaurer|\bmaler(?:in)?\b|\bgipser|\bdachdecker|\bger[uü]stbau|\bstrassenbau|\btiefbau|\bhochbau|\bpolier\b|\bbaumeister|\bschaler\b|plattenleger|bodenleger|\bma[çc]on\b|\bpeintre\s+en\s+b[âa]timent|\bpl[âa]tri|\bcouvreur|\bmurator|\bimbianchin/i,
+  'meccanici': /mechaniker|m[ée]canicien|\bautomatiker|\binstandhalt/i,
+  'idraulici': /\bsanit(?:ä|ae)r|\bheizungs?(?:install|monteur|techn)|\bl[uü]ftungs(?:monteur|install|anlagen)|installateur\S*\s+sanitaire|\bchauffagiste/i,
+  'farmacisti': /\bapotheke|\bpharmacie\b|\bpharma-?assistent|\bdrogist/i,
+  'media': /\bunternehmenskommunikation\b/i,
 };
 
 function wordCount(s: string | undefined | null): number {
@@ -734,6 +761,8 @@ function jobMatchesSectorCanonical(job: SectorCountableJob, sector: SectorHubKey
   const pattern = SECTOR_MATCHERS[sector];
   // A category or tag can describe the whole establishment, including its service staff.
   if (sector === 'cuochi') return pattern.test(job.title ?? '');
+  const titleAddition = SECTOR_TITLE_ADDITIONS[sector];
+  if (titleAddition?.test(job.title ?? '')) return true;
   const canonicalSignalParts: string[] = [];
   if (job.title) canonicalSignalParts.push(String(job.title));
   if (job.category) canonicalSignalParts.push(String(job.category));
@@ -747,6 +776,8 @@ function jobMatchesSectorCanonical(job: SectorCountableJob, sector: SectorHubKey
   }
 
   if (!SECTOR_DESCRIPTION_SCOPE[sector]) return false;
+  if (sector === 'case-anziani' && titleAddition
+    && (titleAddition.test(job.description ?? '') || titleAddition.test(job.company ?? ''))) return true;
 
   // Description-scope sectors: also scan description + addressLocality +
   // company + location (the named-entity context). Keeps "casa anziani
@@ -797,14 +828,15 @@ function jobMatchesSectorLocaleSignal(
   // As on the profession landing, a machine translation cannot establish the occupation.
   if (sector === 'cuochi') return false;
   const pattern = SECTOR_MATCHERS[sector];
+  const titleAddition = SECTOR_TITLE_ADDITIONS[sector];
 
   if (job.titleByLocale) {
     if (locale) {
       const localeTitle = job.titleByLocale[locale];
-      if (typeof localeTitle === 'string' && pattern.test(localeTitle)) return true;
+      if (typeof localeTitle === 'string' && (pattern.test(localeTitle) || titleAddition?.test(localeTitle))) return true;
     } else {
       for (const v of Object.values(job.titleByLocale)) {
-        if (typeof v === 'string' && pattern.test(v)) return true;
+        if (typeof v === 'string' && (pattern.test(v) || titleAddition?.test(v))) return true;
       }
     }
   }
