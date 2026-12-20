@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kiabi",
-  "assembledAt": "2026-12-19T02:04:52.895Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-20T21:32:23.116Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "kiabi-a8709a01c782",
@@ -34,7 +34,7 @@
       "url": "https://jobs.smartrecruiters.com/KIABI/744000162350620-directeur-magasin-h-f-nb-kiabi-aigle?oga=true",
       "source": "Kiabi Suisse Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T02:04:47.834Z",
+      "crawledAt": "2026-12-20T21:32:13.380Z",
       "addressLocality": "AIGLE",
       "addressRegion": "VD",
       "streetAddress": "AIGLE",
@@ -80,7 +80,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T02:04:47.834Z",
+      "validThrough": "2027-02-16T21:32:13.380Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://jobs.smartrecruiters.com/KIABI/744000167652259-conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f-nb-kiabi-fribourg?oga=true",
       "source": "Kiabi Suisse Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T02:04:47.793Z",
+      "crawledAt": "2026-12-20T21:32:13.302Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -135,6 +135,9 @@
       "jobReqId": "744000167652259",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f"
@@ -146,9 +149,6 @@
           "conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f"
         ]
       },
-      "previousSlugs": [
-        "conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f"
-      ],
       "firstSeenAt": "2026-07-04T11:15:41.488Z",
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -164,7 +164,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T02:04:47.793Z",
+      "validThrough": "2027-01-31T21:32:13.302Z",
       "validThroughSource": "last-observed-window"
     }
   ]
