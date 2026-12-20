@@ -78,6 +78,36 @@ export function resolveArchiveRouteCanton(
 
 export { resolveExpiredCanonicalRouteClaim };
 
+export function resolveExpiredCanonicalRouteForEmission(
+  entry: ExpiredArchiveRouteSource | null | undefined,
+  locale: ExpiredArchiveRouteLocale,
+  slug: string,
+): ReturnType<typeof resolveExpiredCanonicalRouteClaim> {
+  const claim = resolveExpiredCanonicalRouteClaim(entry, locale, slug);
+  if (claim.kind !== 'resolved') return claim;
+  const path = `/${claim.path.split('/').filter(Boolean).join('/')}/`;
+  if (resolveArchiveRouteCanton(entry, locale, slug, path) !== claim.canton) {
+    return { kind: 'unknown' };
+  }
+  return { ...claim, path };
+}
+
+export function resolveExpiredRouteForEmission(
+  entry: ExpiredArchiveRouteSource | null | undefined,
+  locale: ExpiredArchiveRouteLocale,
+  slug: string,
+): ReturnType<typeof resolveExpiredCanonicalRouteClaim> {
+  const exact = resolveExpiredCanonicalRouteForEmission(entry, locale, slug);
+  if (exact.kind !== 'missing') return exact;
+  const canton = resolveArchiveRouteCanton(entry, locale, slug);
+  if (!canton) return { kind: 'unknown' };
+  const path = buildCanonicalJobDetailPath(locale, canton, slug);
+  if (resolveArchiveRouteCanton(entry, locale, slug, path) !== canton) {
+    return { kind: 'unknown' };
+  }
+  return { kind: 'resolved', locale, slug, path, canton };
+}
+
 /**
  * Section-aware path owned by an archive with a recorded identity and a known
  * non-Ticino canton, or `null` when the archive does not own a route of its own.

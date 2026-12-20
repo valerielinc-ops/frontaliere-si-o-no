@@ -1,5 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { readFileSync } from 'node:fs';
 import {
   buildExpiredEntry,
@@ -15,12 +18,16 @@ import {
 } from '../scripts/lib/expired-route-canton.mjs';
 import {
   archiveOwnedRoutePath,
+  expiredArchiveRouteSweepTasks,
   resolveArchiveRouteCanton,
+  resolveExpiredCanonicalRouteForEmission,
+  resolveExpiredRouteForEmission,
   expiredRouteLedgerKey,
   expiredRoutePrefix,
   parseExpiredRouteLedgerKey,
 } from '../build-plugins/shared/expiredArchiveRoute';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 const emittedRoutePath = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string) => (
   buildCanonicalJobDetailPath(locale, canton, slug).replace(/\/+$/, '')
@@ -291,6 +298,91 @@ describe('expired route evidence', () => {
     expect(resolveExpiredRouteCanton(archive, 'it', slug)).toBeUndefined();
     expect(resolveExpiredRouteCanton(archive, 'it', slug, canonicalPath)).toBe('ZH');
     expect(resolveExpiredRouteCanton(archive, 'it', slug, mirrorPath)).toBe('TI');
+  });
+
+  it('emits the exact ZH canonical and TI mirror while writing the EN-slug bridge as noindex', async () => {
+    const italianSlug = 'ingegnere-example-zurich';
+    const englishSlug = 'senior-engineer-example-zurich';
+    const archive = {
+      id: 'expired-cross-locale-route-owner',
+      url: 'https://example.test/careers/expired-cross-locale-route-owner/',
+      sourceIdentity: 'url:https://example.test/careers/expired-cross-locale-route-owner/',
+      slug: italianSlug,
+      slugByLocale: { it: italianSlug, en: englishSlug },
+      title: 'Ingegnere senior',
+      canton: 'ZH',
+      routeOwners: [{
+        locale: 'it',
+        slug: italianSlug,
+        path: buildCanonicalJobDetailPath('it', 'TI', italianSlug).replace(/\/+$/, ''),
+        canton: 'TI',
+      }],
+    };
+    const canonicalPath = buildCanonicalJobDetailPath('it', 'ZH', italianSlug);
+    const mirrorPath = buildCanonicalJobDetailPath('it', 'TI', italianSlug);
+    const bridgePath = buildCanonicalJobDetailPath('it', 'ZH', englishSlug);
+    const canonicalClaim = resolveExpiredCanonicalRouteForEmission(archive, 'it', italianSlug);
+
+    expect(canonicalClaim).toEqual({
+      kind: 'resolved', locale: 'it', slug: italianSlug, path: canonicalPath, canton: 'ZH',
+    });
+    expect(resolveArchiveRouteCanton(archive, 'it', italianSlug, canonicalPath)).toBe('ZH');
+    expect(resolveArchiveRouteCanton(archive, 'it', italianSlug, mirrorPath)).toBe('TI');
+
+    const routeClaims = jobDetailOwnershipRouteClaimsFor(archive, { expired: true })
+      .filter((claim: { locale: string; slug: string; resolved: boolean; path: string | null }) => (
+        claim.locale === 'it' && claim.slug === italianSlug && claim.resolved && claim.path
+      ));
+    const routeTasks = expiredArchiveRouteSweepTasks(italianSlug, routeClaims.map((claim: {
+      locale: string;
+      path: string;
+    }) => ({ locale: claim.locale, path: claim.path, job: archive })));
+    expect(routeTasks.map((task) => task.routePaths.it)).toEqual(
+      expect.arrayContaining([canonicalPath, mirrorPath]),
+    );
+
+    const bridgeRoute = resolveExpiredRouteForEmission(archive, 'it', englishSlug);
+    expect(bridgeRoute).toEqual({
+      kind: 'resolved', locale: 'it', slug: englishSlug, path: bridgePath, canton: 'ZH',
+    });
+    if (bridgeRoute.kind !== 'resolved') throw new Error('expected a resolved cross-locale bridge route');
+    expect(resolveArchiveRouteCanton(archive, 'it', englishSlug, bridgeRoute.path)).toBe('ZH');
+
+    const { writeExpiredCrossLocaleBridgeHtml } = await import('../build-plugins/jobsSeoPagesPlugin');
+    const outputRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-cross-locale-bridge-'));
+    try {
+      const writtenPaths: string[] = [];
+      const baseHtml = '<!doctype html><html><head><meta name="robots" content="index,follow"></head><body>Ingegnere senior</body></html>';
+      const bridgeHtml = writeExpiredCrossLocaleBridgeHtml({
+        path: bridgeRoute.path,
+        baseHtml,
+        targetSlug: italianSlug,
+        write: (emittedPath, html) => {
+          writtenPaths.push(emittedPath);
+          const outputFile = path.join(
+            outputRoot,
+            emittedPath.replace(/^\/+|\/+$/g, ''),
+            'index.html',
+          );
+          fs.mkdirSync(path.dirname(outputFile), { recursive: true });
+          fs.writeFileSync(outputFile, html);
+        },
+      });
+      const outputFile = path.join(outputRoot, bridgePath.replace(/^\/+|\/+$/g, ''), 'index.html');
+      expect(writtenPaths).toEqual([bridgePath]);
+      expect(fs.readFileSync(outputFile, 'utf8')).toBe(bridgeHtml);
+      expect(bridgeHtml).toContain(`window.__BRIDGE_TARGET_SLUG__=${JSON.stringify(italianSlug)}`);
+      expect(bridgeHtml).toMatch(/<meta name="robots" content="noindex,follow"/i);
+    } finally {
+      fs.rmSync(outputRoot, { recursive: true, force: true });
+    }
+
+    const unresolvedArchive = {
+      ...archive,
+      routeOwners: [{ locale: 'it', slug: italianSlug, path: mirrorPath, canton: 'ZZ' }],
+    };
+    expect(resolveExpiredCanonicalRouteForEmission(unresolvedArchive, 'it', italianSlug))
+      .toEqual({ kind: 'unknown' });
   });
 
   it('does not select a canonical locale path when its ownership claim is unresolved', () => {

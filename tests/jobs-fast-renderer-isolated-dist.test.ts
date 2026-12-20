@@ -14,7 +14,6 @@ import {
   localizedActiveJobSlug,
 } from '../build-plugins/shared/activeJobPageSelection';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
-import { writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 
 const roots: string[] = [];
 const controlledEnvNames = [
@@ -253,73 +252,6 @@ describe('fast publisher isolated renderer dist', () => {
     expect(fs.existsSync(path.join(distDir, previousSlugRoute.slice(1), 'index.html'))).toBe(false);
     const previousLocaleSlugRoute = buildCanonicalJobDetailPath('en', job, job.previousSlugsByLocale.en[0], 'ZH');
     expect(fs.existsSync(path.join(distDir, previousLocaleSlugRoute.slice(1), 'index.html'))).toBe(false);
-  });
-
-  it('renders the canonical path, explicit legacy-TI mirror, and cross-locale noindex bridge', async () => {
-    previousEnv = Object.fromEntries(controlledEnvNames.map((name) => [name, process.env[name]])) as typeof previousEnv;
-    for (const name of controlledEnvNames) delete process.env[name];
-    process.env.JOBS_SEO_FALLBACK_WORKERS = '0';
-
-    const italianSlug = 'ingegnere-example-zurich';
-    const englishSlug = 'senior-engineer-example-zurich';
-    const archive = {
-      id: 'expired-cross-locale-route-owner',
-      url: 'https://example.test/careers/expired-cross-locale-route-owner/',
-      sourceIdentity: 'url:https://example.test/careers/expired-cross-locale-route-owner/',
-      slug: italianSlug,
-      slugByLocale: { it: italianSlug, en: englishSlug },
-      title: 'Ingegnere senior',
-      titleByLocale: { it: 'Ingegnere senior', en: 'Senior engineer' },
-      company: 'Example AG',
-      companyKey: 'example-ag',
-      location: 'Zürich',
-      addressLocality: 'Zürich',
-      canton: 'ZH',
-      postalCode: '8001',
-      streetAddress: 'Bahnhofstrasse 1',
-      employmentType: 'FULL_TIME',
-      description: 'La persona selezionata coordina progetti tecnici, collabora con il gruppo e gestisce attività operative. Il ruolo offre formazione, condizioni chiare, supporto dai responsabili e opportunità di crescita. Sono richieste esperienza, precisione, autonomia e capacità di comunicare con colleghi e clienti. Il team lavora con procedure affidabili e strumenti moderni, pianifica le attività e verifica i risultati con attenzione.',
-      descriptionByLocale: {
-        it: 'La persona selezionata coordina progetti tecnici, collabora con il gruppo e gestisce attività operative. Il ruolo offre formazione, condizioni chiare, supporto dai responsabili e opportunità di crescita. Sono richieste esperienza, precisione, autonomia e capacità di comunicare con colleghi e clienti. Il team lavora con procedure affidabili e strumenti moderni, pianifica le attività e verifica i risultati con attenzione.',
-        en: 'The selected engineer coordinates technical projects, works with the team, and manages daily operations. The role offers training, clear conditions, management support, and opportunities to grow. Candidates should bring experience, precision, independence, and clear communication. The team uses reliable processes and modern tools, plans its work, and reviews results carefully.',
-      },
-      datePosted: daysAgo(30),
-      expiredAt: daysAgo(2),
-      routeOwners: [{
-        locale: 'it',
-        slug: italianSlug,
-        path: buildCanonicalJobDetailPath('it', 'TI', italianSlug).replace(/\/+$/, ''),
-        canton: 'TI',
-      }],
-    };
-    const { root } = makeRoot({}, [archive]);
-    const distDir = path.join(root, 'dist');
-    const canonicalPath = buildCanonicalJobDetailPath('it', 'ZH', italianSlug);
-    const mirrorPath = buildCanonicalJobDetailPath('it', 'TI', italianSlug);
-    const bridgePath = buildCanonicalJobDetailPath('it', 'ZH', englishSlug);
-    writeAllKnownJobSlugs({
-      [italianSlug]: { it: canonicalPath.replace(/\/+$/, '') },
-    }, root);
-    const { jobRenderer, employerRenderer, signals } = await loadBuildModules();
-    await employerRenderer.employerProfilePagesPlugin(root, {
-      metadataOnlySlugs: ['example-ag'],
-    }).closeBundle();
-    const renderer = jobRenderer.jobsSeoPagesPlugin(root);
-    await (renderer.closeBundle as () => Promise<void>).call(renderer);
-    await expect(signals.jobsSeoPagesFlushed).resolves.toBeUndefined();
-
-    const readPage = (routePath: string) => fs.readFileSync(
-      path.join(distDir, routePath.replace(/^\/+|\/+$/g, ''), 'index.html'),
-      'utf8',
-    );
-    const canonicalHtml = readPage(canonicalPath);
-    const mirrorHtml = readPage(mirrorPath);
-    const bridgeHtml = readPage(bridgePath);
-
-    expect(canonicalHtml).toContain('Ingegnere senior');
-    expect(mirrorHtml).toContain('Ingegnere senior');
-    expect(bridgeHtml).toContain(`window.__BRIDGE_TARGET_SLUG__=${JSON.stringify(italianSlug)}`);
-    expect(bridgeHtml).toMatch(/<meta name="robots" content="noindex,follow"/i);
   });
 
   it('keeps the non-fast full-build Worker-map loader valid and fail-closed', async () => {

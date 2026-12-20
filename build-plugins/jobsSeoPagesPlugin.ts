@@ -141,7 +141,8 @@ import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './share
 import {
  archiveOwnedRoutePath,
  expiredArchiveRouteSweepTasks,
-  resolveExpiredCanonicalRouteClaim,
+  resolveExpiredCanonicalRouteForEmission,
+  resolveExpiredRouteForEmission,
  resolveArchiveRouteCanton,
  expiredRouteLedgerKey,
  expiredRoutePrefix,
@@ -972,15 +973,11 @@ export function expiredOffensiveAliasTarget(
  if (typeof targetSlug !== 'string' || !targetSlug || targetSlug === oldSlug
   || isClaimedByActiveJob(targetSlug) || introducesOffensiveTerm(targetSlug, locale, sourceText)
   || !verifiedExpiredArchiveRoute(archive, targetSlug, locale, true)) return null;
- const targetClaim = resolveExpiredCanonicalRouteClaim(archive, locale, targetSlug);
- if (targetClaim.kind === 'unknown') return null;
- if (targetClaim.kind === 'resolved') {
-  return targetClaim.path.endsWith('/') ? targetClaim.path : `${targetClaim.path}/`;
- }
- const canton = resolveKnownJobCanton({ canton: resolveArchiveRouteCanton(archive, locale, targetSlug) });
+ const targetClaim = resolveExpiredRouteForEmission(archive, locale, targetSlug);
+ if (targetClaim.kind !== 'resolved') return null;
+ const canton = resolveKnownJobCanton({ canton: targetClaim.canton });
  if (!canton || canton === CANTON_AGGREGATE_KEY) return null;
- const targetPath = buildCanonicalJobDetailPath(locale, canton, targetSlug);
- return resolveArchiveRouteCanton(archive, locale, targetSlug, targetPath) === canton ? targetPath : null;
+ return targetClaim.path;
 }
 
 type ExpiredJobEdgeSectionSlugs = Readonly<Record<string, Partial<Record<JobSeoLocale, string>>>>;
@@ -1123,6 +1120,24 @@ function noindexJobAliasHtml(html: string): string {
     ? html.replace(robotsMeta, noindexTag)
     : html.replace('</head>', ` ${noindexTag}\n </head>`);
   return markJobBoardNoindexTargetHtml(noindexHtml);
+}
+
+export function writeExpiredCrossLocaleBridgeHtml(input: {
+ path: string;
+ baseHtml: string;
+ targetSlug: string;
+ alreadyBridge?: boolean;
+ write: (path: string, html: string) => void;
+}): string {
+ const bridgeHtml = input.alreadyBridge
+  ? input.baseHtml
+  : input.baseHtml.replace(
+   '</head>',
+   ` <script>window.__BRIDGE_TARGET_SLUG__=${inlineScriptJson(input.targetSlug)};</script>\n </head>`,
+  );
+ const noindexHtml = noindexJobAliasHtml(bridgeHtml);
+ input.write(input.path, noindexHtml);
+ return noindexHtml;
 }
 
 const ACTIVE_BRIDGE_TARGET_SCRIPT_RE = /<script\b[^>]*>\s*window\.__BRIDGE_TARGET_SLUG__\s*=\s*[\s\S]*?;\s*<\/script\s*>/gi;
@@ -17541,7 +17556,7 @@ ${staticAnalyticsHtml}
  for (const baseLocale of localeList) {
  const baseSlug = slugByLocale[baseLocale];
  if (!baseSlug) continue;
- const baseRouteClaim = resolveExpiredCanonicalRouteClaim(ej, baseLocale, baseSlug);
+ const baseRouteClaim = resolveExpiredCanonicalRouteForEmission(ej, baseLocale, baseSlug);
  if (baseRouteClaim.kind !== 'resolved') continue;
  const baseRouteCanton = baseRouteClaim.canton;
  const baseRoutePath = withSlash(baseRouteClaim.path);
@@ -17583,19 +17598,10 @@ ${staticAnalyticsHtml}
  // not let a job bridge occupy `/azienda-*` and produce a page without the
  // company-hub canonical contract (issue #2976).
  if (isCompanyHubNamespaceSlug(foreignSlug, baseLocale)) continue;
- const foreignRouteClaim = resolveExpiredCanonicalRouteClaim(ej, baseLocale, foreignSlug);
- if (foreignRouteClaim.kind === 'unknown') continue;
- let routeCanton: string | undefined;
- let trackedPath: string;
- if (foreignRouteClaim.kind === 'resolved') {
-  routeCanton = foreignRouteClaim.canton;
-  trackedPath = withSlash(foreignRouteClaim.path);
- } else {
-  routeCanton = resolveArchiveRouteCanton(ej, baseLocale, foreignSlug);
-  if (!routeCanton) continue;
-  trackedPath = buildCanonicalJobDetailPath(baseLocale, routeCanton, foreignSlug);
-  if (resolveArchiveRouteCanton(ej, baseLocale, foreignSlug, trackedPath) !== routeCanton) continue;
- }
+ const foreignRouteClaim = resolveExpiredRouteForEmission(ej, baseLocale, foreignSlug);
+ if (foreignRouteClaim.kind !== 'resolved') continue;
+ const routeCanton = foreignRouteClaim.canton;
+ const trackedPath = foreignRouteClaim.path;
  if (expiredArchiveOwners.hasRouteClaim(trackedPath)
      ? !expiredArchiveOwners.matchesRoute(ej, trackedPath)
      : expiredArchiveOwners.hasClaim(foreignSlug) && !expiredArchiveOwners.matches(ej, foreignSlug)) continue;
@@ -17653,19 +17659,23 @@ ${staticAnalyticsHtml}
   crossLocaleExpiredReuseInput,
   'cross-locale-reconciliation',
  );
- const bridgeHtml = crossLocaleExpiredReuse?.hit && !jobsSeoReuse?.shouldRender(crossLocaleExpiredReuse)
+ const reusedBridgeHtml = crossLocaleExpiredReuse?.hit && !jobsSeoReuse?.shouldRender(crossLocaleExpiredReuse)
   ? jobsSeoReuse.reusedHtml(crossLocaleExpiredReuse, STATIC_PAGE_BUILD_ID) || crossLocaleExpiredReuse.html
-  : baseHtml.replace(
-   '</head>',
-   ` <script>window.__BRIDGE_TARGET_SLUG__=${inlineScriptJson(baseSlug)};</script>\n </head>`,
-  );
- // This is a foreign-locale alias, not the canonical expired page. Apply the
- // alias policy after both fresh rendering and cache reuse so incremental HTML
- // cannot resurrect an indexable bridge.
- const noindexCrossLocaleExpiredHtml = noindexJobAliasHtml(bridgeHtml);
- jobsSeoReuse?.finish(crossLocaleExpiredReuse, noindexCrossLocaleExpiredHtml);
- _md(outDir);
- _qw(indexFile, noindexCrossLocaleExpiredHtml);
+  : null;
+ const noindexCrossLocaleExpiredHtml = writeExpiredCrossLocaleBridgeHtml({
+  path: relPath,
+  baseHtml: reusedBridgeHtml ?? baseHtml,
+  targetSlug: baseSlug,
+  alreadyBridge: reusedBridgeHtml !== null,
+  write: (outputPath, html) => {
+   if (outputPath !== relPath) {
+    throw new Error(`[jobs-seo-pages] expired cross-locale writer path changed: ${relPath} -> ${outputPath}`);
+   }
+   jobsSeoReuse?.finish(crossLocaleExpiredReuse, html);
+   _md(outDir);
+   _qw(indexFile, html);
+  },
+ });
  if (incrementalManifests) {
   registerIncrementalPage(baseLocale, relPath, 'cross-locale-reconciliation', crossLocaleExpiredReuseInput);
  }
