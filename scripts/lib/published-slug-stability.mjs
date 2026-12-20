@@ -197,7 +197,8 @@ export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired =
   const resolvers = cantonResolvers();
   let canton;
   if (expired) {
-    if (Object.hasOwn(job, 'previousSlugCantonByLocale')) {
+    if (Object.hasOwn(job, 'previousSlugCantonByLocale')
+      && job.previousSlugCantonByLocale !== undefined) {
       const mappings = job.previousSlugCantonByLocale;
       if (!mappings || typeof mappings !== 'object' || Array.isArray(mappings)) return null;
       if (Object.hasOwn(mappings, locale)) {

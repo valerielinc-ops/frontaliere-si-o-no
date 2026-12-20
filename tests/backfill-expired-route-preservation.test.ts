@@ -578,6 +578,20 @@ describe('history backfill complete ownership and evidence gates', () => {
     expect(new Set(routeOwners.map((route) => route.routeKey)).size).toBe(2);
   });
 
+  it('refuses two historical owners of the same emitted path without writing either', () => {
+    const firstOwner = record('shared-historical-owner-route', 47, { canton: 'TI' });
+    const secondOwner = record('shared-historical-owner-route', 48, { canton: 'TI' });
+    commit({ active: [], expired: [firstOwner, secondOwner] });
+    commit({ active: [], expired: [] });
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
   it('collapses exact emitted-path duplicates beside a distinct canton path', () => {
     const current = record('shared-component-route', 43, { canton: 'TI' });
     const aliasOwner = record('renamed-component-route', 43, {

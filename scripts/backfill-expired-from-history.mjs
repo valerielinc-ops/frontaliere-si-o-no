@@ -431,8 +431,18 @@ function archiveSlotKey(record) {
   return `unresolved:${JSON.stringify([
     slug,
     String(record?.canton || ''),
-    String(record?.sourceIdentity || record?.id || ''),
   ])}`;
+}
+
+function archiveEntryKey(record) {
+  const id = String(record?.id ?? record?.externalId ?? record?.jobId ?? '').trim();
+  const sourceIdentity = String(record?.sourceIdentity || '').trim();
+  const owner = id
+    ? `id:${id}\u0000source:${sourceIdentity}`
+    : sourceIdentity
+      ? `source:${sourceIdentity}\u0000firstSeen:${String(record?.firstSeenAt || record?.title || '')}`
+      : `unknown:${String(record?.firstSeenAt || record?.title || '')}\u0000company:${String(record?.companyKey || '')}`;
+  return `${archiveSlotKey(record)}\u0000${owner}`;
 }
 
 function hasSamePostingAcrossDistinctPaths(entry, records, isAmbiguousIdentity) {
@@ -867,7 +877,7 @@ export function processSlice(sliceFile, {
   const processExpiredBlob = (jobs) => {
     for (const entry of jobs) {
       if (!entry?.slug) continue;
-      const routeSlotKey = archiveSlotKey(entry);
+      const routeSlotKey = archiveEntryKey(entry);
       const previous = historicalExpiredByRoute.get(routeSlotKey);
       if (!previous || compareExpiredAt(previous.expiredAt, entry.expiredAt) < 0) {
         historicalExpiredByRoute.set(routeSlotKey, {
@@ -931,7 +941,7 @@ export function processSlice(sliceFile, {
 
   const bySlug = new Map();
   for (const ej of existing) {
-    if (ej?.slug) bySlug.set(archiveSlotKey(ej), ej);
+    if (ej?.slug) bySlug.set(archiveEntryKey(ej), ej);
   }
 
   // Every sighting is in before the first identity lookup. Archive rows count
@@ -972,7 +982,7 @@ export function processSlice(sliceFile, {
    * @returns {boolean} whether `entry` became a new record
    */
   const recover = (entry, identityIndex) => {
-    const slotKey = archiveSlotKey(entry);
+    const slotKey = archiveEntryKey(entry);
     const previous = bySlug.get(slotKey);
     // The slug alone is not the posting. Unless its holder declares this source
     // posting, look for the record that does (a rename or a collision alias).
