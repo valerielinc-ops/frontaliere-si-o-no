@@ -5,7 +5,7 @@
  * Every case runs the real `processSlice` over a throwaway git history.
  */
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -705,9 +705,12 @@ describe('history backfill complete ownership and evidence gates', () => {
     commit({ active: [lost] }); // same blob OID as the first commit
     commit({ active: [] });
 
-    const controlRoot = mkdtempSync(path.join(tmpdir(), 'backfill-expired-no-dedup-'));
-    rmSync(controlRoot, { recursive: true, force: true });
-    cpSync(root, controlRoot, { recursive: true });
+    const controlParent = mkdtempSync(path.join(tmpdir(), 'backfill-expired-no-dedup-'));
+    const controlRoot = path.join(controlParent, 'repo');
+    // A Git clone copies the committed object graph as Git objects and avoids
+    // racing Vitest workers while recursively copying a live `.git/objects`
+    // directory in parallel tests.
+    git(['clone', '--quiet', '--no-hardlinks', root, controlRoot]);
     const optimized = run();
     const reference = processSlice(FILE, {
       rootDir: controlRoot,
@@ -741,7 +744,7 @@ describe('history backfill complete ownership and evidence gates', () => {
     }
     expect(optimized?.routesAfter.find((route) => route.locale === 'it' && route.slug === 'capo-lugano')?.cantons)
       .toContain('TI');
-    rmSync(controlRoot, { recursive: true, force: true });
+    rmSync(controlParent, { recursive: true, force: true });
   });
 
   it('discovers a renamed slice predecessor and recovers its historical posting', () => {
