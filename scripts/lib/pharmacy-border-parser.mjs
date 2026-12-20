@@ -860,9 +860,15 @@ function matchPreviousTicino(row, previous) {
   return sameStreet[0]?.score >= 12 ? sameStreet[0].candidate : undefined;
 }
 
-export function buildTicinoCompleteRecords(pdfRows, { previous = [], fetchedAt, osmElements = [], requiredIds = [], sourceUrl = TICINO_PHARMACY_PDF_URL }) {
+export function buildTicinoCompleteRecords(pdfRows, {
+  previous = [],
+  fetchedAt,
+  osmElements = [],
+  requiredIds = [],
+  sourceUrl = TICINO_PHARMACY_PDF_URL,
+  usedSlugs = new Set(),
+}) {
   const usedIds = new Set();
-  const usedSlugs = new Set();
   const usedOsmElementKeys = new Set();
   const records = [];
   for (const row of pdfRows || []) {

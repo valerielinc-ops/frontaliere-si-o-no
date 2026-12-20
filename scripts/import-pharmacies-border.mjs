@@ -928,7 +928,7 @@ function ofctIdentityKey({ name, postalCode, city }) {
   return [normalizedName, postalCode, normalizedCity].join('|');
 }
 
-function reconcileTicinoDutyReferences(catalogue, stagedDuties) {
+export function reconcileTicinoDutyReferences(catalogue, stagedDuties) {
   const { _regionalCatalogueRows: regionalRows = [], ...snapshot } = stagedDuties;
   const pharmacies = [...catalogue.pharmacies];
   const usedSlugs = new Set(pharmacies.map(({ slug }) => slug));
@@ -954,11 +954,10 @@ function reconcileTicinoDutyReferences(catalogue, stagedDuties) {
         const occupiedLocation = pharmacies.some((pharmacy) => pharmacy.postalCode === row.postalCode
           && slugifyPharmacy(pharmacy.address) === address);
         if (address && !occupiedLocation) {
-          [record] = buildTicinoCompleteRecords([row], { fetchedAt: duty.fetchedAt });
+          [record] = buildTicinoCompleteRecords([row], { fetchedAt: duty.fetchedAt, usedSlugs });
           if (pharmacies.some(({ id }) => id === record.id)) {
             throw new Error(`Ticino duty ${duty.id}: supplemental catalogue ID already belongs to another pharmacy`);
           }
-          record.slug = uniqueSlug(record.slug, usedSlugs);
           pharmacies.push(record);
           supplementalSources.add(row.sourceUrl);
         }
