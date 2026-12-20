@@ -148,6 +148,7 @@ describe('crawler recovery run population', () => {
     expect(crawlerArgs).toContain('databaseId,conclusion,status,createdAt,headBranch');
 
     const ordinaryArgs = buildRunListArgs('tests', { nowMs: Date.UTC(2030, 3, 11, 12) });
+    expect(ordinaryArgs).toContain('databaseId,conclusion,status,createdAt,headBranch,headSha,event');
     expect(ordinaryArgs).toContain('-b');
     expect(ordinaryArgs).toContain('main');
     // Un elenco per branch senza finestra `created` torna a tratti fermo a

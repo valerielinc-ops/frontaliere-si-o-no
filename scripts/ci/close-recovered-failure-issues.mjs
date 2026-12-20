@@ -33,9 +33,9 @@ import { RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE } from '../lib/github-actions
  *      close THAT issue by number via resolveGithubIssueByNumber() (re-reads it first:
  *      already closed or retitled since the decision → no write; posts the same
  *      "✅ Auto-resolved — green again" comment as the inline `--resolve`; reopens
- *      automatically if the same failure recurs). One qualifying green is sufficient:
- *      chronic, recurrence and structural signals are recorded as diagnostics, never
- *      as a second close threshold.
+ *      automatically if the same failure recurs). One qualifying green is sufficient
+ *      except for the L7 experiment allocator: its run artifact must prove a complete,
+ *      independently measured observed/zero outcome bound to the exact run ID and SHA.
  *   4. If `main` has no qualifying run but the workflow evidence says it is a branch/PR
  *      workflow, read the exact branch/PR population and require one qualifying
  *      post-issue green and no red in the recurrence window. A PR that is still red in
@@ -160,6 +160,7 @@ import { RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE } from '../lib/github-actions
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveGithubIssueByNumber, commentOnGithubIssue, isFailureReportingDisabled } from '../lib/github-issue-creator.mjs';
@@ -179,6 +180,8 @@ const DRY_RUN = process.argv.includes('--dry-run');
 // background-step identifier — see the module docstring above.
 export const TITLE_RE = RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE;
 export const CRAWLER_STEP_RE = /^Run (.+)$/;
+export const L7_RECOVERY_WORKFLOW_NAME = 'Loop L7 experiment allocator';
+export const L7_RECOVERY_ARTIFACT_PREFIX = 'loop-l7-experiment-allocator-';
 // Kept local because this reconciler is an identical corpus-loop twin with a
 // deliberately bounded import graph.
 const CORPUS_RUNNER_ISSUE_LABEL = 'corpus-runner';
@@ -207,6 +210,78 @@ export function isGitHubActionsFailureIssue(issue) {
       .map((label) => label.trim().toLowerCase())
     : [];
   return !labels.includes(CORPUS_RUNNER_ISSUE_LABEL);
+}
+
+export function isL7RecoveryIssue(issue) {
+  return issue?.title === `CI Failure: ${L7_RECOVERY_WORKFLOW_NAME}`
+    && issue?.workflow === L7_RECOVERY_WORKFLOW_NAME;
+}
+
+function isSha(value) {
+  return typeof value === 'string' && /^[0-9a-f]{40}$/iu.test(value);
+}
+
+/**
+ * Validate the artifact from the exact green L7 run before the generic failure
+ * closer is allowed to resolve its issue. A healthy operationally-idle run is
+ * not a measured experiment outcome and cannot prove recovery.
+ */
+export function validateL7RecoveryProof({ issue, run, proof } = {}) {
+  if (!isL7RecoveryIssue(issue)) return { ok: true, reason: 'not-l7-recovery-issue' };
+  if (!proof || typeof proof !== 'object') return { ok: false, reason: 'l7-recovery-proof-missing' };
+  const runId = Number(run?.databaseId);
+  if (!Number.isSafeInteger(runId) || runId < 1
+      || proof.runId !== runId
+      || proof.artifactName !== `${L7_RECOVERY_ARTIFACT_PREFIX}${runId}`) {
+    return { ok: false, reason: 'l7-recovery-proof-run-mismatch' };
+  }
+  if (!isSha(run?.headSha) || proof.sha !== run.headSha) {
+    return { ok: false, reason: 'l7-recovery-proof-sha-mismatch' };
+  }
+  const evidence = proof.evidence;
+  const runIdentity = evidence?.run;
+  if (evidence?.schemaVersion !== 1
+      || evidence?.loopId !== 'L7'
+      || runIdentity?.runId !== String(runId)
+      || runIdentity?.sha !== run.headSha
+      || runIdentity?.workflow !== L7_RECOVERY_WORKFLOW_NAME
+      || (run?.repository && runIdentity?.repository !== run.repository)) {
+    return { ok: false, reason: 'l7-recovery-proof-run-mismatch' };
+  }
+  if (evidence.operationalState === 'idle') {
+    return { ok: false, reason: 'l7-recovery-idle-unmeasured' };
+  }
+  if (evidence.healthOk !== true
+      || evidence.operationallyHealthy !== true
+      || evidence.evidenceComplete !== true
+      || evidence.policyCompliant !== true
+      || evidence.outcomePolicyCompliant !== true
+      || evidence.lifecycleCompliant !== true) {
+    return { ok: false, reason: 'l7-recovery-outcome-unmeasured' };
+  }
+  const outcome = evidence.outcome;
+  const requiredFields = ['generatedAt', 'numerator', 'denominator'];
+  if (!outcome
+      || !['observed', 'zero'].includes(outcome.status)
+      || outcome.independent !== true
+      || !Array.isArray(outcome.missingFields)
+      || outcome.missingFields.length !== 0
+      || !Array.isArray(outcome.requiredFieldsPresent)
+      || requiredFields.some((field) => !outcome.requiredFieldsPresent.includes(field))
+      || !Number.isFinite(outcome.numerator)
+      || outcome.numerator < 0
+      || !Number.isFinite(outcome.denominator)
+      || outcome.denominator <= 0
+      || !isSha(evidence.run.sha)
+      || !Number.isFinite(Date.parse(outcome.observedAt))) {
+    return { ok: false, reason: 'l7-recovery-outcome-unmeasured' };
+  }
+  if ((outcome.status === 'zero' && outcome.numerator !== 0)
+      || evidence.outcomeProvenance?.ok !== true
+      || evidence.outcomeProvenance?.measuredClaim !== true) {
+    return { ok: false, reason: 'l7-recovery-provenance-invalid' };
+  }
+  return { ok: true, reason: 'l7-recovery-measured-outcome', evidence };
 }
 
 function isCrossRepositoryRun(repo, issueRepo = REPO, runRepo = CRAWLER_RUN_REPO) {
@@ -880,6 +955,30 @@ function gh(args, { allowFailure = false, token } = {}) {
   }
 }
 
+function readL7RecoveryProof(run, repo) {
+  const runId = Number(run?.databaseId);
+  if (!Number.isSafeInteger(runId) || runId < 1 || !repo || !isSha(run?.headSha)) return null;
+  const artifactName = `${L7_RECOVERY_ARTIFACT_PREFIX}${runId}`;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'close-recovered-l7-'));
+  try {
+    const downloaded = gh([
+      'run', 'download', String(runId),
+      '--repo', repo,
+      '--name', artifactName,
+      '--dir', dir,
+    ], { allowFailure: true });
+    if (downloaded === null) return null;
+    const evidencePath = path.join(dir, 'loop-fleet-evidence.json');
+    if (!fs.existsSync(evidencePath)) return null;
+    const evidence = JSON.parse(fs.readFileSync(evidencePath, 'utf8'));
+    return { runId, sha: run.headSha, artifactName, evidence };
+  } catch {
+    return null;
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 export function crawlerRunToken(
   repo,
   issueRepo = REPO,
@@ -1049,9 +1148,10 @@ export function buildRunListArgs(workflowName, {
     args.push('--created', created || runHistoryCreatedFilter(nowMs));
   }
   if (status && !includeCrawlerShadowBranches) args.push('--status', status);
+  // L7 recovery proof is bound to the exact run SHA; crawler shadow filtering only uses headBranch.
   const jsonFields = includeCrawlerShadowBranches
     ? 'databaseId,conclusion,status,createdAt,headBranch'
-    : 'databaseId,conclusion,status,createdAt,headBranch,event';
+    : 'databaseId,conclusion,status,createdAt,headBranch,headSha,event';
   args.push(
     '-L', String(RUN_HISTORY_LIMIT),
     '--json', jsonFields,
@@ -2703,7 +2803,8 @@ export function classifyDecidingRun({ issue, run } = {}) {
 /**
  * LA decisione del closer per una issue di fallimento. Pura: nessuna chiamata `gh`,
  * nessuna scrittura. Una sola run verde, successiva all'apertura della issue, è la
- * condizione sufficiente per chiudere. I controlli cronico, ricorrenza e structural
+ * condizione sufficiente per le issue generiche; L7 aggiunge il gate canonico misurato.
+ * I controlli cronico, ricorrenza e structural
  * restano calcolati come osservazioni nel verdetto: servono a rendere visibile il
  * motivo del guasto e a togliere i label cronici rientrati, ma non possono trasformare
  * un recupero verificato in una issue immortale.
@@ -2719,6 +2820,7 @@ export function classifyDecidingRun({ issue, run } = {}) {
  *   issue?: { createdAt?: string, labels?: string[] },
  *   run?: object|null,
  *   history?: Array|null,
+ *   l7RecoveryProof?: object|null,
  *   comments?: Array|null,
  *   labels?: string[]|null,
  *   now?: number,
@@ -2728,7 +2830,7 @@ export function classifyDecidingRun({ issue, run } = {}) {
  *             chronic?: object, deescalation?: object, recurrence?: object,
  *             structural?: object }}
  */
-export function decideFailureIssueClose({ issue, run, history, comments, labels, now, options } = {}) {
+export function decideFailureIssueClose({ issue, run, history, l7RecoveryProof, comments, labels, now, options } = {}) {
   const usableHistory = Array.isArray(history) ? dropVerdictOnlyRuns(dropSkippedRuns(history)) : null;
   const deciding = decidingRun({ run, history: usableHistory });
   const branch = classifyDecidingRun({ issue, run: deciding });
@@ -2755,6 +2857,17 @@ export function decideFailureIssueClose({ issue, run, history, comments, labels,
       };
     }
     return { action: 'keep', reason: branch, runId, run: deciding };
+  }
+
+  const l7Recovery = validateL7RecoveryProof({ issue, run: deciding, proof: l7RecoveryProof });
+  if (!l7Recovery.ok) {
+    return {
+      action: 'keep',
+      reason: l7Recovery.reason,
+      runId,
+      run: deciding,
+      l7Recovery,
+    };
   }
 
   // Il verde è sufficiente. Calcoliamo comunque tutte le osservazioni nello stesso
@@ -3188,10 +3301,15 @@ function main() {
     // I commenti si leggono solo per una issue che sta per chiudersi: servono a
     // conservare il contesto cronico/strutturale nella decisione, non a imporre un
     // secondo verde.
+    const l7RecoveryProof = isL7RecoveryIssue(it)
+      && classifyDecidingRun({ issue: it, run }) === 'recovered'
+      ? readL7RecoveryProof(run, run.repository || historySource?.repo || REPO)
+      : null;
     const verdict = decideFailureIssueClose({
       issue: it,
       run,
       history,
+      l7RecoveryProof,
       comments,
       labels: it.labels,
       options: { recurrence: rec, holdMaxDays: maxDays },
@@ -3246,6 +3364,11 @@ function main() {
       continue;
     }
     if (verdict.action === 'keep') {
+      if (String(verdict.reason).startsWith('l7-recovery-')) {
+        console.log(`  #${it.number} L7 canonical recovery proof ${verdict.reason} — keep open`);
+        kept++;
+        continue;
+      }
       console.log(`  #${it.number} still red (latest completed run ${run.databaseId}=${run.conclusion}) — keep open`);
       kept++;
       continue;

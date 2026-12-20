@@ -598,9 +598,10 @@ describe('closingRefFor sulle issue di un monitor', () => {
       ...issue,
       labels: [{ name: 'Corpus-Runner' }],
     })?.keyword).toBe('Addresses');
-    expect(closingRefFor({ ...issue, labels: [] })?.keyword).toBe('Closes');
+    expect(closingRefFor({ ...issue, title: 'Generic fixture title', labels: [] })?.keyword).toBe('Closes');
     expect(closingRefFor({
       ...issue,
+      title: 'Generic fixture title',
       labels: [{ name: `${CORPUS_RUNNER_LABEL}-shadow` }],
     })?.keyword).toBe('Closes');
   });
