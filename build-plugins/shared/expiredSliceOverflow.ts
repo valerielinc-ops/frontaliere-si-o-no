@@ -145,7 +145,6 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
         observe?.(job, slug);
         const rank = expiredSlugRank(job, slug);
         const prior = this.claims.get(slug);
-        if (prior && prior.rank > rank) continue;
         identity ??= this.identityOf(job);
         const verified = hasRecordedJobIdentity(job) && archiveLocationMatchesSlug(job, slug);
 
@@ -155,19 +154,27 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
           continue;
         }
 
-        let ambiguous = false;
-        if (prior?.rank === rank) {
-          if (prior.ambiguous || !verified) continue;
+        // Rank chooses between claims for the same emitted URL. Resolve
+        // distinct canonical paths first so an exact slug cannot suppress a
+        // previous alias owned by another canton.
+        if (prior?.verified && verified) {
           const priorJob = this.primary.get(slug) ?? this.overflow.get(slug);
           if (priorJob && this.haveDistinctVerifiedRoutes(priorJob, job, slug)) {
             this.pathScopedSlugs.add(slug);
-            this.addPathScopedRecord(priorJob, slug, prior.identity, rank);
+            this.addPathScopedRecord(priorJob, slug, prior.identity, prior.rank);
             this.addPathScopedOwner(job, slug, identity, rank, verified);
             this.primary.delete(slug);
             this.overflow.delete(slug);
-            this.claims.set(slug, { rank, identity, ambiguous: true, verified: false });
+            this.claims.set(slug, { rank: Math.max(prior.rank, rank), identity, ambiguous: true, verified: false });
             continue;
           }
+        }
+
+        if (prior && prior.rank > rank) continue;
+
+        let ambiguous = false;
+        if (prior?.rank === rank) {
+          if (prior.ambiguous || !verified) continue;
           if (prior.verified && prior.identity === identity) continue;
           ambiguous = prior.verified;
         }

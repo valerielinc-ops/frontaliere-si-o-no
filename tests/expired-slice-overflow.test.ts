@@ -176,6 +176,48 @@ describe('expired slice overflow', () => {
     } finally { overflow.close(); }
   });
 
+  it('preserves an exact Buchs AG owner and a previous-slug Buchs SG owner at different ranks', () => {
+    const slug = 'role-example-buchs';
+    const ag = {
+      id: 'buchs-ag-posting',
+      url: 'https://example.test/jobs/buchs-ag',
+      slug,
+      slugByLocale: { it: slug },
+      title: 'Role in Buchs AG',
+      location: 'Buchs',
+      canton: 'AG',
+    };
+    const sg = {
+      id: 'buchs-sg-posting',
+      url: 'https://example.test/jobs/buchs-sg',
+      slug: 'other-role-buchs',
+      slugByLocale: { it: 'other-role-buchs' },
+      previousSlugs: [slug],
+      title: 'Role in Buchs SG',
+      location: 'Buchs',
+      canton: 'SG',
+    };
+    const expected = [
+      buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, ''),
+      buildCanonicalJobDetailPath('it', 'SG', slug).replace(/^\/+|\/+$/g, ''),
+    ].sort();
+
+    for (const jobs of [[ag, sg], [sg, ag]]) {
+      const primary = new Map<string, typeof ag>();
+      const overflow = new ExpiredSliceOverflow<typeof ag>();
+      const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
+      try {
+        owners.add(jobs, 1, () => 1);
+        const routes = owners.pathScopedRoutes(slug);
+        expect(routes.map(({ path }) => path).sort()).toEqual(expected);
+        expect(routes.map(({ job }) => job.id).sort()).toEqual(['buchs-ag-posting', 'buchs-sg-posting']);
+        expect(routes.every(({ job, path }) => owners.matchesRoute(job, path))).toBe(true);
+        expect(owners.matches(ag, slug)).toBe(false);
+        expect(owners.matches(sg, slug)).toBe(false);
+      } finally { overflow.close(); }
+    }
+  });
+
   it('keeps path owners distinct even when a repeated posting identity claims two cantons', () => {
     const slug = 'role-example-buchs';
     const common = {
