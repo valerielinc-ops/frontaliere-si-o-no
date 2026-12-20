@@ -93,7 +93,7 @@ function loadShards(view, key) {
 const flatten = (shards) => shards.flatMap((shard) => shard.rows);
 
 /** Emitted-route placement keeps equal slug text in distinct cantons separate. */
-function placement(shards) {
+export function placement(shards) {
   const byRoute = new Map();
   for (const shard of shards) {
     for (const row of shard.rows) {
