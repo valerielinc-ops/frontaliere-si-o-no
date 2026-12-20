@@ -185,7 +185,7 @@ describe('fast publisher isolated renderer dist', () => {
     );
 
     await employerRenderer.employerProfilePagesPlugin(root, {
-      metadataOnlySlugs: ['fast-publisher-runtime-example'],
+      metadataOnlySlugs: ['fast-publisher-runtime-example-ag'],
     }).closeBundle();
 
     const mapPath = path.resolve(distDir, 'data', 'jobs-slug-map.json');
@@ -228,7 +228,7 @@ describe('fast publisher isolated renderer dist', () => {
     if (!pendingGerman) {
       const italianPage = receipt.pages.find((page: { locale: string }) => page.locale === 'it');
       const html = fs.readFileSync(path.join(distDir, italianPage.path.slice(1), 'index.html'), 'utf8');
-      expect(html).toContain('href="/aziende/fast-publisher-runtime-example/"');
+      expect(html).toContain('href="/aziende/fast-publisher-runtime-example-ag/"');
       expect(fs.existsSync(path.join(root, 'dist'))).toBe(false);
     }
 
