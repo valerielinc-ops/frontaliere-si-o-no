@@ -1,6 +1,16 @@
 // @vitest-environment node
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,13 +38,25 @@ function git(root: string, args: string[]) {
 }
 
 function commit(root: string, message: string) {
-  git(root, ['add', 'data']);
+  git(root, ['add', 'data/jobs']);
   git(root, ['commit', '-qm', message]);
 }
 
 function createWorkspace() {
   const root = mkdtempSync(path.join(tmpdir(), 'backfill-expired-invalid-slice-'));
+  for (const entry of readdirSync(projectRoot)) {
+    if (entry.startsWith('.') || ['data', 'scripts', 'tests'].includes(entry)) continue;
+    const source = path.join(projectRoot, entry);
+    const target = path.join(root, entry);
+    symlinkSync(source, target, lstatSync(source).isDirectory() ? 'dir' : 'file');
+  }
   cpSync(sourceScripts, path.join(root, 'scripts'), { recursive: true });
+  const workspaceData = path.join(root, 'data');
+  mkdirSync(workspaceData, { recursive: true });
+  for (const entry of readdirSync(path.join(projectRoot, 'data'))) {
+    if (entry === 'jobs') continue;
+    symlinkSync(path.join(projectRoot, 'data', entry), path.join(workspaceData, entry));
+  }
   const activePath = path.join(root, 'data/jobs/by-crawler/acme.json');
   const expiredPath = path.join(root, 'data/jobs/expired/by-crawler/acme.json');
   mkdirSync(path.dirname(activePath), { recursive: true });
