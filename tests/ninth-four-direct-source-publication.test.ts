@@ -45,7 +45,8 @@ it('Riri does not claim source publication from an RSS fixture while the path is
   expect(networkFetch).not.toHaveBeenCalled();
 });
 it('SFS rejects same-title foreign URL publication', async () => {
-  const provider = providers[2];
+  const provider = providers.find(({ name }) => name === 'SFS');
+  if (!provider) throw new Error('SFS direct-source fixture is missing');
   vi.stubGlobal('fetch', vi.fn(async (url: unknown) => new Response(provider.response(String(url), past, true), { status: 200 })));
   const pending = provider.run(); await vi.runAllTimersAsync(); const jobs = await pending;
   expect(jobs).toHaveLength(1); expect(jobs[0]).toMatchObject({ postedDate: '', datePosted: '', postingDateSource: 'unknown' });

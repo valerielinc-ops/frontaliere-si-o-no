@@ -85,7 +85,7 @@ interface Observation {
   freshnessSource: 'summary' | 'by-crawler' | 'mtime' | 'none';
   generatedAt: string | null;
   assembledAt: string | null;
-  abortKind?: 'no-jobs-parsed' | 'connection-level-fetch' | 'retryable-http-response' | 'crash' | null;
+  abortKind?: 'no-jobs-parsed' | 'connection-level-fetch' | 'retryable-http-response' | 'robots-disallowed' | 'crash' | null;
 }
 
 /** Convenience builder mirroring `inspectCrawler` output. */
@@ -1665,11 +1665,12 @@ describe('nextCrawlerState — self-reported fetch outcome (#7897)', () => {
     const recentSuccess = new Date(NOW_MS - DAY_MS).toISOString();
     const { status, reason, state } = nextCrawlerState(
       {
-        ...brokenEligiblePrev,
         status: 'healthy',
         lastSuccessfulRunAt: recentSuccess,
         lastNonZeroJobs: 1,
         consecutiveEmptyRuns: 0,
+        _lastObservedJobs: 1,
+        _lastObservedFreshnessAt: recentSuccess,
       },
       {
         ...obsWithOutcome(0, 'robots_disallowed'),
