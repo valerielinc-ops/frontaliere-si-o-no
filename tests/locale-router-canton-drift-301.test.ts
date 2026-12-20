@@ -168,7 +168,7 @@ describe('locale-router canton-drift 301', () => {
     expect(canonRequests[0]).toContain(`/job-canon/releases/1001/v2/${jobCanonV2ShardKey(slug)}.json`);
   });
 
-  it('checks a suspicious origin Location against the released map before returning it', async () => {
+  it.each([200, 301])('checks an origin %i on an unsafe leaf against the released map', async (originStatus) => {
     const bad = 'pedophile-exemple-12345';
     const target = '/fr/trouver-emploi-berne/logopadin-exemple-bern-12345/';
     const stale = `/fr/trouver-emploi-valais/${bad}/`;
@@ -183,7 +183,9 @@ describe('locale-router canton-drift 301', () => {
           headers: { 'Content-Type': 'text/html' },
         });
       }
-      return new Response(null, { status: 301, headers: { Location: new URL(stale, url).href } });
+      return originStatus === 301
+        ? new Response(null, { status: 301, headers: { Location: new URL(stale, url).href } })
+        : new Response('<html><title>Pédophile</title></html>', { headers: { 'Content-Type': 'text/html' } });
     });
     try {
       const res = await worker.fetch(new Request(`${APEX}/fr/trouver-emploi-berne/${bad}/`), {}, ctx);
@@ -192,6 +194,16 @@ describe('locale-router canton-drift 301', () => {
     } finally {
       fetcher.mockRestore();
     }
+  });
+
+  it('keeps a canonical 200 when job-canon publishes the employer’s own wording', async () => {
+    const slug = 'murder-investigator-example-zurich';
+    mockVersionedFetch({
+      originStatus: 200,
+      v2Map: { [slug]: { en: '/en/find-jobs-zurich' } },
+    });
+    const res = await worker.fetch(new Request(`${APEX}/en/find-jobs-zurich/${slug}/`), {}, ctx);
+    expect(res.status).toBe(200);
   });
 
   it('does not fall back to v1 when a successful v2 shard lacks the slug', async () => {

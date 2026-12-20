@@ -5944,10 +5944,12 @@ function endRequestProfile(profile, url, response) {
   }
 }
 
-// A section alias or origin slash redirect can bypass the 404 recovery.
-async function verifyJobRedirectLocation(url, response, ctx) {
-  const location = response.headers.get('Location');
-  if (response.status < 300 || response.status >= 400 || !location) return response;
+// A retained stub, section alias or origin slash redirect can bypass 404 recovery.
+async function verifyJobResponse(request, url, response, ctx) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return response;
+  const redirect = response.status >= 300 && response.status < 400;
+  const location = redirect ? response.headers.get('Location') : url.href;
+  if ((response.status !== 200 && !redirect) || !location) return response;
   let destination;
   let slug;
   try {
@@ -5963,16 +5965,19 @@ async function verifyJobRedirectLocation(url, response, ctx) {
     || !hasOffensiveTerm(slug, route.locale)) return response;
   const marker = await fetchJobCanonBuildId();
   if (marker.kind !== 'available') {
-    return aliasVerificationUnavailable(url, 'job-redirect-location', { cause: 'marker-unavailable' });
+    discardBody(response);
+    return aliasVerificationUnavailable(url, 'job-response-location', { cause: 'marker-unavailable' });
   }
   const requestMap = {};
   const result = await fetchJobCanonMapForRequest(slug, marker.buildId, requestMap);
   if (result.kind === 'unavailable') {
-    return aliasVerificationUnavailable(url, 'job-redirect-location', result.failure);
+    discardBody(response);
+    return aliasVerificationUnavailable(url, 'job-response-location', result.failure);
   }
   const entry = result.kind === 'map' ? result.map[slug] : null;
   const target = jobCanonTarget(entry, slug, route.locale);
   if (target === destination.pathname.replace(/\/+$/, '') + '/') return response;
+  discardBody(response);
   if (target && !hasOffensiveTerm(target.split('/').filter(Boolean).pop(), route.locale)) {
     const repaired = await recoverCantonDriftOrphan(destination, route.locale, null, ctx, marker.buildId, requestMap);
     if (repaired instanceof Response) return repaired;
@@ -5986,7 +5991,7 @@ export default {
     const profile = beginRequestProfile();
     let response;
     try {
-      response = await verifyJobRedirectLocation(url, await handleRouterRequest(inbound, env, ctx), ctx);
+      response = await verifyJobResponse(inbound, url, await handleRouterRequest(inbound, env, ctx), ctx);
       return response;
     } finally {
       endRequestProfile(profile, url, response);
