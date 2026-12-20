@@ -1112,6 +1112,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           const salary = reportedSalarySummary(localeGroup);
           const hasReportedPay = salary.sampleCount > 0
             && (salary.medianChf !== null || reportedSalaryRange(localeGroup) !== null);
+          const demandHold = liveActive >= BRIDGE_FLOOR && demandBackedSlugs.has(slug);
           // Probe without manual ad markup; noindex/thin pages must not carry
           // manual slots. Employer profiles keep the page-level multiplex as
           // their control unit; the opt-in EOC test is added only to the
@@ -1136,9 +1137,12 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             listed,
             liveActive,
             hasReportedPay,
+            demandHold,
           };
         });
-        if (demandHold && liveActive < MIN_ACTIVE_JOBS && rendered.some((r) => r.indexable)) heldByDemand++;
+        if (rendered.some((entry) => entry.demandHold
+          && entry.liveActive < MIN_ACTIVE_JOBS
+          && entry.indexable)) heldByDemand++;
         const indexableLocales = rendered.filter((r) => r.indexable).map((r) => r.locale);
         const hreflangHtml = hreflangFor(slug, indexableLocales);
         const alternates = [
