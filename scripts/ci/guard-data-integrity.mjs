@@ -17,9 +17,10 @@ import { realpathSync } from 'node:fs';
  * restringe oltre SHRINK_PCT → è un troncamento catastrofico. Emette la lista
  * delle violazioni come JSON su stdout (il workflow le auto-reverta + apre issue).
  *
- * Uso: node scripts/ci/guard-data-integrity.mjs <beforeSha> <afterSha>
+ * Uso: node scripts/ci/guard-data-integrity.mjs [--fail-closed] <beforeSha> <afterSha>
  * Output stdout: JSON array di { file, prevBytes, newBytes, shrinkPct }
- * Exit: 0 sempre (il giudizio è del workflow; qui solo detection pura).
+ * Exit: 0 nel post-push detector; con --fail-closed rifiuta anche diff o prove
+ * semantiche non verificabili per gli shard storici job-stats.
  *
  * Soglie volutamente conservative per non sbagliare su prune legittimi:
  * solo file già grandi (>1MB) e crolli forti (>70%) — un prune reale taglia
@@ -161,9 +162,11 @@ function expiredArchiveRawAt(ref, expiredFile) {
 }
 
 export function main() {
-  const [beforeSha, afterSha] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const failClosed = args.includes('--fail-closed');
+  const [beforeSha, afterSha] = args.filter((arg) => arg !== '--fail-closed');
   if (!beforeSha || !afterSha) {
-    console.error('usage: guard-data-integrity.mjs <beforeSha> <afterSha>');
+    console.error('usage: guard-data-integrity.mjs [--fail-closed] <beforeSha> <afterSha>');
     process.exit(2);
   }
   // Push su branch nuovo / primo commit: before = 000…0 → niente baseline, skip.
@@ -179,6 +182,13 @@ export function main() {
   try {
     git(['merge-base', '--is-ancestor', beforeSha, afterSha]);
   } catch {
+    if (failClosed) {
+      process.stderr.write(
+        `guard-data-integrity: cannot prove ${beforeSha.slice(0, 8)} is an ancestor of ${afterSha.slice(0, 8)}; refusing candidate.\n`,
+      );
+      process.exitCode = 1;
+      return;
+    }
     process.stderr.write(
       `::warning::guard-data-integrity: BEFORE ${beforeSha.slice(0, 8)} non è antenato di AFTER — force-push / orphan rilevato, diff saltato, guard cieco su questo push.\n`
     );
@@ -195,6 +205,11 @@ export function main() {
       .filter(Boolean)
       .filter((f) => DATA_PREFIXES.some((p) => f.startsWith(p)));
   } catch (e) {
+    if (failClosed) {
+      process.stderr.write(`guard-data-integrity: cannot inspect candidate diff: ${String(e).slice(0, 160)}\n`);
+      process.exitCode = 1;
+      return;
+    }
     console.error(`diff fallito: ${String(e).slice(0, 160)}`);
     console.log('[]');
     return;
@@ -209,6 +224,29 @@ export function main() {
   for (const file of changed) {
     const prevBytes = sizeAt(beforeSha, file);
     const newBytes = sizeAt(afterSha, file);
+    const shardName = String(file).replace(/\\/g, '/').split('/').at(-1) || '';
+    const shardDate = shardName.slice(0, -'.json'.length);
+    const isHistoricalJobStatsShard = isJobStatsHistoryDailyShardPath(file)
+      && shardDate < currentDate
+      && prevBytes != null
+      && newBytes != null;
+    const safeJobStatsHistoryRewrite = isHistoricalJobStatsShard
+      && isSafeJobStatsHistoryRewriteAtRefs(
+        beforeSha,
+        afterSha,
+        file,
+        currentDate,
+        compactionCurrentDate,
+      );
+    if (failClosed && isHistoricalJobStatsShard && !safeJobStatsHistoryRewrite) {
+      violations.push({
+        file,
+        prevBytes,
+        newBytes,
+        reason: 'historical job stats shard rewrite did not preserve its semantic proof',
+      });
+      continue;
+    }
     if (prevBytes == null || newBytes == null) continue; // creato/cancellato: non è un troncamento
     if (isCatastrophicAccumulatorShrink(prevBytes, newBytes, {
       floorBytes: ACCUMULATOR_SANITY_FLOOR_BYTES,
@@ -217,13 +255,7 @@ export function main() {
       // The writer intentionally re-keys historical titles or age-compacts
       // expired verbose fields only after proving the relevant invariants.
       // Keep the generic byte guard fail-closed for every other data path.
-      if (isSafeJobStatsHistoryRewriteAtRefs(
-        beforeSha,
-        afterSha,
-        file,
-        currentDate,
-        compactionCurrentDate,
-      )) continue;
+      if (safeJobStatsHistoryRewrite) continue;
       // A source-geography migration can legitimately remove legacy foreign
       // jobs after the filter is applied, and housekeeping can archive dead
       // listings into the paired expired slice. Both proofs are exact and
