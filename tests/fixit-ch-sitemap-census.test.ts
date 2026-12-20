@@ -200,6 +200,18 @@ describe('Fixit source-owned sitemap census', () => {
     ));
     await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
 
+    const truncatedRobots = makeCensus();
+    truncatedRobots.responses.set(`${ORIGIN}/robots.txt`, {
+      ok: true,
+      status: 200,
+      body: ROBOTS,
+      headers: { 'content-length': '200', 'content-encoding': null },
+    });
+    mocks.politeFetch.mockImplementation(async (url: string) => (
+      truncatedRobots.responses.get(url) || { ok: false, status: 404, body: '' }
+    ));
+    await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
+
     const failed = makeCensus();
     failed.responses.set(ROOTS.fr, { ok: false, status: 503, body: '' });
     mocks.politeFetch.mockImplementation(async (url: string) => (
@@ -248,7 +260,9 @@ describe('Fixit source-owned sitemap census', () => {
 
     installCensus();
     mocks.runSpecInProduction.mockImplementationOnce(async (spec: { seedUrls: string[] }) => (
-      spec.seedUrls.slice(0, 3).map(runtimeRow)
+      spec.seedUrls.map((url, index) => index === 3
+        ? { ...runtimeRow(url), location: '', addressLocality: '', addressRegion: '', addressCountry: '', country: '' }
+        : runtimeRow(url))
     ));
     await runStandardCrawlerPipeline({
       companyKey: 'fixit-ch',

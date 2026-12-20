@@ -259,6 +259,7 @@ export async function discoverFixitChSitemapSnapshot({
   const robotsUrl = new URL('/robots.txt', sourceOrigin).href;
   const robots = await fetchImpl(robotsUrl, {
     accept: 'text/plain,application/octet-stream;q=0.9',
+    captureHeaders: ['content-length', 'content-encoding'],
     retries: 2,
   });
   const sitemapRoots = parseDeclaredSitemapUrls(assertFetchSucceeded(robots, robotsUrl), sourceOrigin);
