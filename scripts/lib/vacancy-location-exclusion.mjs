@@ -1,0 +1,41 @@
+const MAX_LOCATION_EXCLUSION_PERCENT = 20;
+
+export class VacancyLocationError extends Error {
+  constructor(vacancyId, code) {
+    super(`Detail location is ${code} for vacancy ${vacancyId}`);
+    this.vacancyId = vacancyId;
+    this.code = code;
+  }
+}
+
+/** A fulfilled null represents a vacancy already ruled out by the source. */
+export function settleVacancyLocations(crawler, settled) {
+  const values = [];
+  const reasons = {};
+  let count = 0;
+  let valid = 0;
+  for (const result of settled) {
+    if (result.status === 'fulfilled') {
+      values.push(result.value);
+      if (result.value != null) valid++;
+      continue;
+    }
+    const error = result.reason;
+    if (!(error instanceof VacancyLocationError)
+        || (error.code !== 'missing' && error.code !== 'unverifiable')) throw error;
+    const reason = `location-${error.code}`;
+    console.warn(`CRAWLER_VACANCY_EXCLUDED crawler=${crawler} vacancy=${error.vacancyId} reason=${reason}`);
+    reasons[reason] = (reasons[reason] || 0) + 1;
+    count++;
+  }
+
+  // Existing authoritative empty snapshots (all fulfilled as null) remain valid.
+  if (!settled.length || (count > 0
+      && (valid === 0 || count * 100 > settled.length * MAX_LOCATION_EXCLUSION_PERCENT))) {
+    throw new Error(
+      `${crawler}: location exclusion limit (threshold ${MAX_LOCATION_EXCLUSION_PERCENT}%, at least one valid vacancy required): `
+      + `excluded=${count}/${settled.length}, valid=${valid}`,
+    );
+  }
+  return { values, locationExclusions: { count, reasons } };
+}

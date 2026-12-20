@@ -1738,6 +1738,7 @@ export async function runStandardCrawlerPipeline(config) {
     sourceBodyFailureCount: counts.sourceBodyFailures.length,
     sourceBodyFailures: counts.sourceBodyFailures,
     written: sliceJobs.length,
+    ...(fetchMetadata.locationExclusions?.count > 0 ? { locationExclusions: fetchMetadata.locationExclusions } : {}),
     ...detailDropSummaryFields(counts.detailDrop),
     ...flapSummaryFields(flap),
     ...(partialSnapshotValidated ? { snapshotCoverage: 'partial' } : {}),
