@@ -67,8 +67,8 @@ beforeAll(async () => {
     { recursive: true },
   );
 
-  // Transitive imports from the assembler also read shared build-plugins and
-  // services modules at module load. Mirror just those files and their small
+  // Transitive imports from the assembler also load shared modules outside
+  // scripts/. Mirror just those files and their small
   // data dependencies in the sandbox, or importing the assembler fails.
   mkdirSync(path.join(tmpRoot, 'build-plugins', 'shared'), { recursive: true });
   cpSync(
@@ -83,6 +83,16 @@ beforeAll(async () => {
   cpSync(
     path.join(REPO_ROOT, 'services', 'employerChannelOrigin.mjs'),
     path.join(tmpRoot, 'services', 'employerChannelOrigin.mjs'),
+  );
+  const functionsLibDir = path.join(tmpRoot, 'functions', 'src', 'lib');
+  mkdirSync(functionsLibDir, { recursive: true });
+  cpSync(
+    path.join(REPO_ROOT, 'functions', 'package.json'),
+    path.join(tmpRoot, 'functions', 'package.json'),
+  );
+  cpSync(
+    path.join(REPO_ROOT, 'functions', 'src', 'lib', 'employerCap.js'),
+    path.join(functionsLibDir, 'employerCap.js'),
   );
   const articleSharedDir = path.join(tmpRoot, 'packages', 'articles', 'engine', 'shared');
   mkdirSync(articleSharedDir, { recursive: true });
