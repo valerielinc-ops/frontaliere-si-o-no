@@ -621,7 +621,16 @@ export const JOB_SEO_LOCALES = ACTIVE_JOB_PAGE_LOCALES;
 
 type JobSeoLocale = (typeof JOB_SEO_LOCALES)[number];
 type JobRouteTracking = Record<string, Partial<Record<JobSeoLocale, string>>>;
-type NormalizedListingRecord = JobInput & Record<string, unknown> & { id: string; slug: string };
+type NormalizedListingRecord = JobInput & Record<string, unknown> & {
+ id: string;
+ slug: string;
+ currency?: string | null;
+ baseSalary?: {
+  currency?: unknown;
+  value?: { minValue?: unknown; maxValue?: unknown; currency?: unknown } | null;
+ } | null;
+ previousSlugs?: string[] | null;
+};
 const CURRENT_JOB_SLUG = 1 << JOB_SEO_LOCALES.length;
 const localeOwnerBit = (locale: JobSeoLocale): number => 1 << JOB_SEO_LOCALES.indexOf(locale);
 const normalizedRoutePath = (value: string): string => {
@@ -14566,8 +14575,9 @@ ${staticAnalyticsHtml}
  (job as any).previousSlugsByLocale.it.push(slug);
  }
  // Also keep legacy flat array in sync
- if (!Array.isArray(job.previousSlugs)) job.previousSlugs = [];
- if (!job.previousSlugs.includes(slug)) job.previousSlugs.push(slug);
+ const previousSlugs = Array.isArray(job.previousSlugs) ? job.previousSlugs : [];
+ job.previousSlugs = previousSlugs;
+ if (!previousSlugs.includes(slug)) previousSlugs.push(slug);
  // Ensure tracking has this slug with correct locale paths
  if (!tracking[slug]) {
  tracking[slug] = {
