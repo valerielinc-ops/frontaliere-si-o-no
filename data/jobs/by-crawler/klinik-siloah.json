@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "linea-operativa-80-100-privatklinik-siloah-muri-bei-bern",
         "en": "operational-line-80-100-privatklinik-siloah-muri-bei-bern",
-        "de": "op-leitung-80-100-klinik-siloah",
+        "de": "op-leitung-80-100-privatklinik-siloah-muri-bei-bern",
         "fr": "ligne-operationnelle-80-100-privatklinik-siloah-muri-bei-bern"
       },
       "company": "Privatklinik Siloah",
@@ -54,24 +54,23 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "op-leitung-80-100-klinik-siloah",
-        "op-leitung-80-100-privatklinik-siloah-muri-bei-bern"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "op-leitung-80-100-klinik-siloah"
+        ],
         "it": [
           "op-leitung-80-100-klinik-siloah"
         ],
         "en": [
           "op-leitung-80-100-klinik-siloah"
         ],
-        "de": [
-          "op-leitung-80-100-privatklinik-siloah-muri-bei-bern"
-        ],
         "fr": [
           "op-leitung-80-100-klinik-siloah"
         ]
       },
+      "previousSlugs": [
+        "op-leitung-80-100-klinik-siloah"
+      ],
       "firstSeenAt": "2026-12-07T21:30:56.380Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
