@@ -333,7 +333,25 @@ describe('pharmacy enrichment', () => {
     expect(secondaryOnly.records[sanGiorgio.id]).not.toHaveProperty('phone');
   });
 
-  it('lets a per-link table label override a general phone column and rejects conflicting labels', async () => {
+  it.each([
+    ['Mobile', 'Telefono'],
+    ['Telefono', 'Mobile'],
+  ])('fails closed when definition terms conflict: %s / %s', async (...terms) => {
+    const result = await enrichPharmacyRecords([sanGiorgio], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <dl>${terms.map((term) => `<dt>${term}</dt>`).join('')}
+            <dd><a href="tel:+41793257262">+41 79 325 72 62</a></dd>
+          </dl>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it('lets a per-link table label refine a general phone column and rejects conflicting labels', async () => {
     const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
     const mobileUnderPhoneHeader = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
       checkedAt,
@@ -364,6 +382,22 @@ describe('pharmacy enrichment', () => {
     });
     expect(conflictingLabel.records[sanGiorgio.id]).not.toHaveProperty('phone');
     expect(conflictingLabel.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+
+    const conflictingRowHeader = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <table><tbody><tr>
+            <th scope="row">Mobile</th>
+            <td><strong>Telefono</strong>
+              <a href="tel:+41919454101">+41 91 945 41 01</a>
+            </td>
+          </tr></tbody></table>
+        </body></html>`,
+    });
+    expect(conflictingRowHeader.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(conflictingRowHeader.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
   });
 
   it('fails closed when one contact label combines phone and mobile markers for multiple numbers', async () => {

@@ -429,11 +429,21 @@ function phoneContactKind(context) {
   return 'unknown';
 }
 
-function tablePhoneContactKind(link) {
+function combinePhoneContactKinds(...kinds) {
+  const knownKinds = kinds.filter((kind) => kind && kind !== 'unknown');
+  if (knownKinds.includes('ambiguous')) return 'ambiguous';
+  const uniqueKinds = [...new Set(knownKinds)];
+  if (uniqueKinds.length > 1) return 'ambiguous';
+  return uniqueKinds[0] || 'unknown';
+}
+
+function tablePhoneContactKind(link, localKind = 'unknown') {
   const cell = link.closest('td,th');
   const row = cell?.closest('tr');
   if (!cell || !row) return undefined;
-  if (cell.tagName.toLowerCase() === 'th') return phoneContactKind(cell.textContent);
+  if (cell.tagName.toLowerCase() === 'th') {
+    return combinePhoneContactKinds(localKind, phoneContactKind(cell.textContent));
+  }
 
   const rowHeaders = [...row.cells].filter((candidate) => candidate.tagName.toLowerCase() === 'th'
     && candidate !== cell
@@ -442,7 +452,11 @@ function tablePhoneContactKind(link) {
   const rowHeaderKind = rowHeaders.length === 1 ? phoneContactKind(rowHeaders[0].textContent) : undefined;
 
   const headerRows = row.closest('table')?.tHead?.rows;
-  if (!headerRows?.length) return rowHeaderKind;
+  if (!headerRows?.length) {
+    if (rowHeaderKind && rowHeaderKind !== 'unknown'
+      && localKind !== 'unknown' && rowHeaderKind !== localKind) return 'ambiguous';
+    return combinePhoneContactKinds(localKind, rowHeaderKind);
+  }
   if (headerRows.length !== 1) return 'ambiguous';
   const headerRow = headerRows[0];
   const dataCells = [...row.cells];
@@ -454,9 +468,19 @@ function tablePhoneContactKind(link) {
   const header = headerCells[columnIndex];
   if (!header) return 'ambiguous';
   const columnHeaderKind = phoneContactKind(header.textContent);
+  if (rowHeaderKind && rowHeaderKind !== 'unknown'
+    && localKind !== 'unknown' && rowHeaderKind !== localKind) return 'ambiguous';
   if (rowHeaderKind && rowHeaderKind !== 'unknown' && columnHeaderKind !== 'unknown'
     && rowHeaderKind !== columnHeaderKind) return 'ambiguous';
-  return rowHeaderKind && rowHeaderKind !== 'unknown' ? rowHeaderKind : columnHeaderKind;
+  if (localKind !== 'unknown' && columnHeaderKind !== 'unknown' && localKind !== columnHeaderKind) {
+    // A generic "Telefono" column can contain a specifically labelled mobile
+    // number. A mobile column contradicting a local phone label is ambiguous.
+    if (columnHeaderKind !== 'primary' || localKind !== 'secondary') return 'ambiguous';
+  }
+  const effectiveColumnKind = localKind === 'secondary' && columnHeaderKind === 'primary'
+    ? 'unknown'
+    : columnHeaderKind;
+  return combinePhoneContactKinds(localKind, rowHeaderKind, effectiveColumnKind);
 }
 
 function localPhoneContactKind(link) {
@@ -487,27 +511,32 @@ function definitionListPhoneContactKind(link) {
   const children = [...list.children];
   const definitionIndex = children.indexOf(definition);
   if (definitionIndex < 0) return 'ambiguous';
-  const term = children.slice(0, definitionIndex)
-    .reverse()
-    .find((child) => child.tagName.toLowerCase() === 'dt');
-  return term ? phoneContactKind(term.textContent) : undefined;
+  const lastTermIndex = children.slice(0, definitionIndex)
+    .map((child, index) => (child.tagName.toLowerCase() === 'dt' ? index : -1))
+    .filter((index) => index >= 0)
+    .at(-1);
+  if (lastTermIndex === undefined) return undefined;
+  const previousDefinitionIndex = children.slice(0, lastTermIndex)
+    .map((child, index) => (child.tagName.toLowerCase() === 'dd' ? index : -1))
+    .filter((index) => index >= 0)
+    .at(-1) ?? -1;
+  const termKinds = children.slice(previousDefinitionIndex + 1, definitionIndex)
+    .filter((child) => child.tagName.toLowerCase() === 'dt')
+    .map((term) => phoneContactKind(term.textContent));
+  return combinePhoneContactKinds(...termKinds);
 }
 
 function phoneContactKindForLink(link) {
   const accessibleLabel = phoneContactKind(link.getAttribute('aria-label'));
-  if (accessibleLabel !== 'unknown') return accessibleLabel;
-
-  // A label inside the link's own item/cell is more specific than a table
-  // column heading such as "Telefono" and must own this particular number.
   const localKind = localPhoneContactKind(link);
-  if (localKind && localKind !== 'unknown') return localKind;
-
   const definitionKind = definitionListPhoneContactKind(link);
-  if (definitionKind && definitionKind !== 'unknown') return definitionKind;
+  const labelKind = combinePhoneContactKinds(accessibleLabel, localKind, definitionKind);
 
-  const tableKind = tablePhoneContactKind(link);
-  if (tableKind !== undefined && tableKind !== 'unknown') return tableKind;
-  return localKind || 'unknown';
+  // Keep row ownership in agreement with a specific label inside its cell;
+  // local Mobile can refine a generic Telefono column, but contradictory row
+  // labels or a non-generic column marker fail closed.
+  const tableKind = tablePhoneContactKind(link, labelKind);
+  return tableKind === undefined ? labelKind : tableKind;
 }
 
 function selectPublicPhone(telLinks, currentPhone) {
