@@ -1369,13 +1369,14 @@ export function workdayPageEnd({ source, count, pageSize, fetched, total }) {
 /**
  * Iterate over Workday job postings for a given tenant, paginating politely.
  *
- * Yields one `jobPosting` at a time. Stops when:
- *   - A page returns no `jobPostings`
- *   - We've collected `total` postings
- *   - We hit `maxPages`
+ * Yields one `jobPosting` at a time. The listing ends when the declared
+ * positive total is reached or a short or empty page arrives without a
+ * declared positive total.
  *
- * Throws `WorkdayAuthError` on 401/403 (anti-bot block — caller should back off)
- * or `WorkdayApiError` on other persistent 4xx/5xx after one retry.
+ * A malformed response, a short page below the declared total, or exhausting
+ * `maxPages` without a proven end throws. Transport errors also propagate.
+ * Callers that publish a complete listing must consume the iterator to the end
+ * before using its rows.
  *
  * @param {string} apiBase Output of `buildWorkdayApiBase`.
  * @param {WorkdayFetchOptions} [options]

@@ -109,11 +109,12 @@ async function listAllJobs(requestContext) {
 
   console.log(`  🔍 Strategy: Location_Country facet filter (Switzerland: ${SWISS_COUNTRY_FACET_ID})`);
   let offset = 0;
+  let pages = 0;
   const limit = 20;
+  const MAX_PAGES = 100;
   // Julius Baer's Workday tenant only returns `total` on the first page —
   // subsequent pages report total=0 even when they have rows. So we capture
-  // the total once and only stop when (a) we've reached it, or (b) a page
-  // comes back shorter than the page size (last page).
+  // the total once. A short page without a positive total also proves the end.
   let knownTotal = 0;
   while (true) {
     const body = JSON.stringify({ appliedFacets: { Location_Country: [SWISS_COUNTRY_FACET_ID] }, limit, offset, searchText: '' });
@@ -127,9 +128,13 @@ async function listAllJobs(requestContext) {
     for (const p of postings) {
       if (!seenPaths.has(p.externalPath)) { seenPaths.add(p.externalPath); allPostings.push(p); }
     }
+    pages += 1;
     if (workdayPageEnd({
       source: 'Julius Baer', count: postings.length, pageSize: limit, fetched: allPostings.length, total: knownTotal,
     })) break;
+    if (pages >= MAX_PAGES) {
+      throw new Error(`Julius Baer Workday pagination safety cap reached after ${MAX_PAGES} pages without a verified end.`);
+    }
     offset += limit;
   }
   console.log(`     Found: ${allPostings.length} via facet`);
