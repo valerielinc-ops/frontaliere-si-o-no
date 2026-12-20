@@ -174,7 +174,7 @@ describe('effectiveIssueVerdict — il verdetto gia\' scritto sull\'item non fer
 
 describe('wiring nel drainer — ogni stadio che parcheggia, differisce, flagga o salta legge il verdetto effettivo', () => {
   const source = readFileSync('scripts/ci/followup-drainer.mjs', 'utf8');
-  const runDrainAt = source.indexOf('export function runDrain() {');
+  const runDrainAt = source.indexOf('export async function runDrain() {');
   const runDrainBody = source.slice(runDrainAt);
 
   it('nessuno stadio confronta piu\' il FIX_OUTCOME grezzo della issue con NON_RETRYABLE senza passare dalla copertura', () => {

@@ -788,6 +788,39 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/ci/mint-app-token.mjs
 
+      # DECISIONE DEL PROPRIETARIO, 2026-08-24 (registro in DECISIONS.md): l'uso dei
+      # secret dal ciclo autonomo è autorizzato in modo permanente e non va più
+      # chiesto caso per caso.
+      #
+      # Prima di questa decisione il fixer del sito girava SENZA credenziali —
+      # a differenza di quello del corpus, che le carica da sempre — e il prompt
+      # gli diceva di dichiarare `blocked-secrets` e terminare. Misurato il
+      # 2026-08-24: 4 verdetti in 7 giorni, e 5 issue parcheggiate su un blocco
+      # che era una scelta di configurazione, non una capacità mancante (#5999
+      # PostHog, #5964 alias di locale, #5953 campaign goal, #5824 token legacy,
+      # #5429 copertura professioni). `blocked-secrets` cessa quindi di essere un
+      # verdetto strutturale: se un fix richiede una credenziale, ora c'è.
+      #
+      # `continue-on-error` e il ramo `else` sono la parte che NON va toccata: il
+      # loader esce 0 anche quando non carica niente (per non rompere i workflow),
+      # quindi l'unico modo di distinguere «caricati» da «silenzio» è dirlo nel
+      # log. Un fixer che crede di avere le credenziali e non le ha spende un run
+      # intero per scoprirlo al primo uso.
+      - name: Firebase SA per Remote Config (decisione 2026-08-24)
+        if: always() && steps.issue_snapshot.outputs.verified == 'true' && steps.stale_dispatch.outputs.proceed == 'true'
+        continue-on-error: true
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            umask 077
+            credential_file="$RUNNER_TEMP/issue-fix-firebase-sa.json"
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$credential_file"
+            echo "GOOGLE_APPLICATION_CREDENTIALS=$credential_file" >> "$GITHUB_ENV"
+          else
+            echo "⚠️ Nessuna Firebase SA in questo run → Remote Config non leggibile: un fix che richiede una credenziale resta bloccato, e il verdetto giusto in quel caso è ancora \`blocked-secrets\`."
+          fi
+
       # Prima di `npm ci`, rileva il beacon della quota legacy per telemetria.
       # Non blocca il run: Codex Luna Max è l'unico provider del lane.
       - name: Pre-flight — Codex lane quota telemetry (pre-npm)
@@ -800,9 +833,7 @@ jobs:
         # sopprimere il run, e la quota Claude non salta Codex.
         continue-on-error: true
         env:
-          # The ledger read is after the App mint above. Prefer that distinct
-          # installation identity so shared Actions-token rate limits cannot
-          # turn an otherwise valid lease into a fail-closed admission error.
+          # GitHub authentication is used only for the legacy beacon.
           GH_TOKEN: ${{ env.APP_TOKEN || secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
@@ -842,37 +873,6 @@ jobs:
       - name: Install dependencies
         if: steps.quota.outputs.quota_floor_admit == 'true' && steps.stale_dispatch.outputs.proceed == 'true'
         run: npm ci
-
-      # DECISIONE DEL PROPRIETARIO, 2026-08-24 (registro in DECISIONS.md): l'uso dei
-      # secret dal ciclo autonomo è autorizzato in modo permanente e non va più
-      # chiesto caso per caso.
-      #
-      # Prima di questa decisione il fixer del sito girava SENZA credenziali —
-      # a differenza di quello del corpus, che le carica da sempre — e il prompt
-      # gli diceva di dichiarare `blocked-secrets` e terminare. Misurato il
-      # 2026-08-24: 4 verdetti in 7 giorni, e 5 issue parcheggiate su un blocco
-      # che era una scelta di configurazione, non una capacità mancante (#5999
-      # PostHog, #5964 alias di locale, #5953 campaign goal, #5824 token legacy,
-      # #5429 copertura professioni). `blocked-secrets` cessa quindi di essere un
-      # verdetto strutturale: se un fix richiede una credenziale, ora c'è.
-      #
-      # `continue-on-error` e il ramo `else` sono la parte che NON va toccata: il
-      # loader esce 0 anche quando non carica niente (per non rompere i workflow),
-      # quindi l'unico modo di distinguere «caricati» da «silenzio» è dirlo nel
-      # log. Un fixer che crede di avere le credenziali e non le ha spende un run
-      # intero per scoprirlo al primo uso.
-      - name: Firebase SA per Remote Config (decisione 2026-08-24)
-        if: always() && steps.issue_snapshot.outputs.verified == 'true' && steps.stale_dispatch.outputs.proceed == 'true'
-        continue-on-error: true
-        env:
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-        run: |
-          if [ -n "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
-            printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > /tmp/firebase-sa.json
-            echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
-          else
-            echo "⚠️ Nessuna Firebase SA in questo run → Remote Config non leggibile: un fix che richiede una credenziale resta bloccato, e il verdetto giusto in quel caso è ancora \`blocked-secrets\`."
-          fi
 
       - name: Load secrets from Remote Config (decisione 2026-08-24)
         id: rc_env
@@ -2241,13 +2241,10 @@ jobs:
         run: node scripts/ci/claim-issue-in-flight.mjs
 
       - name: Release issue-fix quota-floor lease (zero-Claude)
-        # A contending run may reuse a reservation owned by another run. Only
-        # release a lease that this run actually acquired or already owns.
+        # The preflight adopts a drainer reservation before admitting Codex.
+        # Release requires the same owner recorded by that preflight.
         if: always() && steps.issue_snapshot.outputs.verified == 'true' && steps.quota.outputs.quota_floor_lease_owned == 'true'
         env:
-          # Use the same App identity for the release as for acquisition; the
-          # fallback only covers a mint that did not produce APP_TOKEN.
-          GH_TOKEN: ${{ env.APP_TOKEN || secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           QUOTA_FLOOR_REQUIRED: '1'

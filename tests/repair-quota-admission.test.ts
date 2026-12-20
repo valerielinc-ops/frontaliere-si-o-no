@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
@@ -14,6 +14,19 @@ import {
   REPAIR_WORKFLOWS,
   runGhJsonBounded,
 } from '../scripts/ci/repair-quota-admission.mjs';
+
+const transactQuotaFloor = vi.hoisted(() => vi.fn());
+vi.mock('../scripts/ci/quota-floor-lease.mjs', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../scripts/ci/quota-floor-lease.mjs')>(),
+  transactQuotaFloor,
+}));
+beforeEach(() => {
+  transactQuotaFloor.mockReset();
+  transactQuotaFloor.mockImplementation(async ({ evaluate, owner }) => {
+    const decision = evaluate([]);
+    return { ok: decision.admit, owner, decision, reason: decision.reason };
+  });
+});
 
 const ACTION = readFileSync(
   resolve(__dirname, '..', '.github', 'actions', 'claude-codex-fallback', 'action.yml'),
@@ -103,11 +116,8 @@ describe('telemetry helpers', () => {
       repairRuns: 2,
       issueFixRuns: 1,
       queuedIssues: 2,
-      activeRepairLeases: 0,
-      activeIssueFixLeases: 0,
     });
-    expect(stats.floor).toMatchObject({ ok: true, activeLeases: [], activeCounts: { repair: 0, 'issue-fix': 0 } });
-    expect(seen).toHaveLength(REPAIR_WORKFLOWS.length + 3);
+    expect(seen).toHaveLength(REPAIR_WORKFLOWS.length + 2);
   });
 
   it('retries a transient paginated Actions 504 within a per-read deadline', () => {
@@ -135,7 +145,7 @@ describe('telemetry helpers', () => {
     const stats = collectRepairQuotaStats({ repo: 'owner/repo', since: '2026-10-08', runJson });
 
     expect(stats).toMatchObject({ ok: true, repairRuns: 0, issueFixRuns: 0, queuedIssues: 0 });
-    expect(calls).toHaveLength(REPAIR_WORKFLOWS.length + 4);
+    expect(calls).toHaveLength(REPAIR_WORKFLOWS.length + 3);
     expect(calls[0]).toEqual(calls[1]);
     expect(timeouts).toEqual(Array(calls.length).fill(GH_READ_TIMEOUT_MS));
     expect(delays).toEqual([GH_READ_RETRY_DELAYS_MS[0]]);
@@ -164,7 +174,7 @@ describe('telemetry helpers', () => {
     expect(delays).toEqual([GH_READ_RETRY_DELAYS_MS[0]]);
   });
 
-  it('fails quota admission closed after the bounded retries are exhausted', () => {
+  it('fails quota admission closed after the bounded retries are exhausted', async () => {
     let attempts = 0;
     const delays: number[] = [];
     const runJson = (args: string[]) => runGhJsonBounded(args, {
@@ -179,7 +189,7 @@ describe('telemetry helpers', () => {
       warn: () => {},
     });
 
-    const result = main({
+    const result = await main({
       env: {
         GITHUB_WORKFLOW_REF: 'owner/repo/.github/workflows/pr-redcheck-fixer.yml@refs/heads/main',
         GITHUB_REPOSITORY: 'owner/repo',
@@ -240,7 +250,7 @@ describe('telemetry helpers', () => {
       marker: 'REDFLAG_FIX_ROUND',
       label: '🔴-fixer',
     },
-  ])('refunds a held $workflow round with its canonical HEAD+BODY marker', ({ workflow, marker, label }) => {
+  ])('refunds a held $workflow round with its canonical HEAD+BODY marker', async ({ workflow, marker, label }) => {
     const commands: string[][] = [];
     const head = 'abcdef1234567890abcdef1234567890abcdef12';
     const bodyRevision = `body:${'1'.repeat(64)}`;
@@ -269,7 +279,7 @@ describe('telemetry helpers', () => {
       throw new Error(`unexpected gh read: ${args.join(' ')}`);
     };
 
-    const result = main({
+    const result = await main({
       env: {
         GITHUB_WORKFLOW_REF: `owner/repo/.github/workflows/${workflow}@refs/heads/main`,
         GITHUB_REPOSITORY: 'owner/repo',
@@ -294,7 +304,7 @@ describe('telemetry helpers', () => {
     expect(commands[3].join('\n')).toContain('REPAIR_QUOTA_REFUND');
   });
 
-  it('acquires a shared lease before admitting the first repair provider attempt', () => {
+  it('acquires a shared lease before admitting the first repair provider attempt', async () => {
     const commands: string[][] = [];
     const runJson = (args: string[]) => {
       if (args[0] === 'run') return [];
@@ -302,7 +312,7 @@ describe('telemetry helpers', () => {
       if (args[0] === 'api') return [];
       throw new Error(`unexpected gh read: ${args.join(' ')}`);
     };
-    const result = main({
+    const result = await main({
       env: {
         GITHUB_WORKFLOW_REF: 'owner/repo/.github/workflows/pr-redflag-fixer.yml@refs/heads/main',
         GITHUB_REPOSITORY: 'owner/repo',
@@ -318,9 +328,10 @@ describe('telemetry helpers', () => {
 
     expect(result).toMatchObject({ admit: true, held: false });
     expect(result.leaseAcquired).toBe(true);
-    expect(commands).toHaveLength(1);
-    expect(commands[0].join(' ')).toContain('QUOTA_FLOOR_LEASE');
-    expect(commands[0].join(' ')).toContain('subject=pr-123');
+    expect(commands).toHaveLength(0);
+    expect(transactQuotaFloor).toHaveBeenCalledWith(expect.objectContaining({
+      kind: 'repair', subject: 'pr-123', owner: 'repair:pr-123:run-123:1',
+    }));
   });
 
   it.each([
@@ -336,7 +347,7 @@ describe('telemetry helpers', () => {
     ['redflag', 'malformed head', 'HEAD_BODY', 'malformed', 'current', 'trusted', false],
     ['redflag', 'malformed body', 'HEAD_BODY', 'current', 'malformed', 'trusted', false],
     ['redflag', 'legacy marker cannot override a different scoped head', 'LEGACY_AND_OTHER', 'other', 'current', 'trusted', false],
-  ] as const)('holds %s safely: %s', (kind, _case, format, head, revision, author, held) => {
+  ] as const)('holds %s safely: %s', async (kind, _case, format, head, revision, author, held) => {
     const sha = 'a'.repeat(40);
     const expectedRevision = `body:${'b'.repeat(64)}`;
     const markerHead = head === 'current' ? sha : head === 'other' ? 'c'.repeat(40) : 'not-a-sha';
@@ -347,7 +358,7 @@ describe('telemetry helpers', () => {
     const comments = [{ id: 77, body, user: { login: author === 'trusted' ? 'github-actions[bot]' : 'someone', type: author === 'trusted' ? 'Bot' : 'User' } }];
     if (format === 'LEGACY_AND_OTHER') comments.push({ ...comments[0], id: 88, body: `<!-- ${marker}: 1 -->\n_old unscoped round_` });
     const commands: string[][] = [];
-    const result = main({
+    const result = await main({
       env: { GITHUB_WORKFLOW_REF: `owner/repo/.github/workflows/pr-${kind}-fixer.yml@refs/heads/main`, GITHUB_REPOSITORY: 'owner/repo', PR_NUMBER: '123', FIX_ROUND: '1', PR_BODY_EXPECTED_REVISION: format === 'MISSING_EXPECTED_REVISION' ? undefined : expectedRevision },
       runJson: (args: string[]) => {
         if (args[0] === 'run') return args.includes('pr-redflag-fixer.yml') ? Array.from({ length: 14 }, () => ({ conclusion: 'success' })) : [];
@@ -370,14 +381,15 @@ describe('telemetry helpers', () => {
     }
   });
 
-  it('blocks a repair when the shared ledger cannot be read', () => {
-    const result = main({
+  it('blocks a repair when the shared ledger cannot be read', async () => {
+    transactQuotaFloor.mockResolvedValueOnce({ ok: false, reason: 'quota floor Firestore transaction unavailable' });
+    const result = await main({
       env: {
         GITHUB_WORKFLOW_REF: 'owner/repo/.github/workflows/pr-redflag-fixer.yml@refs/heads/main',
         GITHUB_REPOSITORY: 'owner/repo',
         PR_NUMBER: '123',
       },
-      runJson: () => { throw new Error('ledger offline'); },
+      runJson: () => [],
       runCommand: () => { throw new Error('must not mutate'); },
       now: Date.parse('2026-09-12T12:00:00Z'),
     });
@@ -418,7 +430,7 @@ describe('provider-neutral action wiring', () => {
     expect(ISSUE_FIX).toContain('Mai disabilitare AdSense Auto Ads');
   });
 
-  it('uses the minted App identity for both quota-floor ledger mutations', () => {
+  it('prepares Firebase credentials before lease acquisition and releases by owner', () => {
     const tokenBinding = 'GH_TOKEN: ${{ env.APP_TOKEN || secrets.GITHUB_TOKEN }}';
     const acquireStart = ISSUE_FIX.indexOf('- name: Pre-flight — Codex lane quota telemetry (pre-npm)');
     const acquireEnd = ISSUE_FIX.indexOf('- name: Install dependencies', acquireStart);
@@ -428,6 +440,8 @@ describe('provider-neutral action wiring', () => {
     expect(acquireStart).toBeGreaterThanOrEqual(0);
     expect(releaseStart).toBeGreaterThan(acquireStart);
     expect(ISSUE_FIX.slice(acquireStart, acquireEnd)).toContain(tokenBinding);
-    expect(ISSUE_FIX.slice(releaseStart, releaseEnd)).toContain(tokenBinding);
+    expect(ISSUE_FIX.indexOf('- name: Firebase SA per Remote Config')).toBeLessThan(acquireStart);
+    expect(ISSUE_FIX.slice(releaseStart, releaseEnd)).toContain('QUOTA_FLOOR_OWNER:');
+    expect(ISSUE_FIX.slice(releaseStart, releaseEnd)).not.toContain(tokenBinding);
   });
 });

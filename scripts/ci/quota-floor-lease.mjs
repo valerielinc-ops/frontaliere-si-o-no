@@ -1,282 +1,164 @@
-#!/usr/bin/env node
-/**
- * Shared, zero-provider coordination for the repair/issue-fix quota floor.
- *
- * GitHub Actions has no cross-workflow step mutex.  A dedicated PR thread is
- * therefore used as a small ledger: a comment reserves one slot, deleting
- * that exact comment releases it, and an expiry makes a crashed run recoverable.
- * The parser is deliberately strict.  A ledger that cannot be read or parsed
- * is not an empty ledger; callers must stop before starting a provider.
- */
-import { execFileSync } from 'node:child_process';
+/** Firestore coordination shared by issue-fix, the drainer and PR repair. */
+import { readFileSync } from 'node:fs';
+import { createJwtAssertion, DEFAULT_CLOUD_PROJECT_ID, GOOGLE_TOKEN_URL } from '../lib/global-data-pipeline-lease.mjs';
 
-/** @typedef {(args: string[]) => any} QuotaFloorCommand */
-/** @typedef {(args: string[]) => any} QuotaFloorJsonReader */
-
-export const QUOTA_FLOOR_LEDGER_ISSUE = '12604';
 export const QUOTA_FLOOR_LEASE_TTL_SEC = 6 * 60 * 60;
-export const QUOTA_FLOOR_LEASE_KINDS = Object.freeze(['repair', 'issue-fix']);
+const KINDS = ['repair', 'issue-fix'];
+const TOKEN = /^[A-Za-z0-9][A-Za-z0-9._:/#-]{0,254}$/u;
+const REQUEST_TIMEOUT_MS = 5000;
+const TRANSACTION_RETRY_BASE_MS = 40;
+const TRANSACTION_RETRY_JITTER_MS = 40;
 
-const LEASE_PREFIX = '<!-- QUOTA_FLOOR_LEASE';
-const RELEASE_PREFIX = '<!-- QUOTA_FLOOR_RELEASE';
-const LEASE_RE = /^<!--\s*QUOTA_FLOOR_LEASE\s+v1\s+kind=(repair|issue-fix)\s+subject=([A-Za-z0-9._:/#-]+)\s+owner=([A-Za-z0-9._:/#-]+)\s+expires=(\d+)\s*-->$/;
-const RELEASE_RE = /^<!--\s*QUOTA_FLOOR_RELEASE\s+v1\s+owner=([A-Za-z0-9._:/#-]+)\s*-->$/;
-
-function token(value, name) {
-  const text = String(value ?? '').trim();
-  if (!/^[A-Za-z0-9][A-Za-z0-9._:/#-]*$/.test(text)) {
-    throw new Error(`${name} must be a non-empty safe token`);
-  }
-  return text;
+function validToken(value) {
+  return typeof value === 'string' && TOKEN.test(value);
 }
 
-function positiveInteger(value, name) {
-  const number = Number(value);
-  if (!Number.isSafeInteger(number) || number <= 0) {
-    throw new Error(`${name} must be a positive integer`);
-  }
-  return number;
-}
-
-function flattenComments(raw) {
-  if (!Array.isArray(raw)) return null;
-  const comments = raw.flat(Infinity);
-  return comments.every((comment) => comment && typeof comment === 'object' && !Array.isArray(comment))
-    ? comments
-    : null;
-}
-
-/** @param {string[]} args */
-function defaultRunJson(args) {
-  const output = execFileSync('gh', args, {
-    encoding: 'utf8',
-    maxBuffer: 64 * 1024 * 1024,
-  });
-  return JSON.parse(output);
-}
-
-/** @param {string[]} args */
-function defaultRunCommand(args) {
-  return execFileSync('gh', args, {
-    encoding: 'utf8',
-    maxBuffer: 64 * 1024 * 1024,
-  });
-}
-
-/** @param {{repo?: string, ledgerIssue?: string, body?: string}} options */
-function quotaFloorCommentArgs({ repo, ledgerIssue = QUOTA_FLOOR_LEDGER_ISSUE, body } = {}) {
-  return [
-    'api',
-    '--method',
-    'POST',
-    `repos/${token(repo, 'repo')}/issues/${token(ledgerIssue, 'ledgerIssue')}/comments`,
-    '--raw-field',
-    `body=${String(body ?? '')}`,
-  ];
-}
-
-/**
- * @param {{repo?: string, ledgerIssue?: string}} [options]
- * @returns {string[]}
- */
-export function quotaFloorLedgerArgs({ repo, ledgerIssue = QUOTA_FLOOR_LEDGER_ISSUE } = {}) {
-  return ['api', `repos/${token(repo, 'repo')}/issues/${token(ledgerIssue, 'ledgerIssue')}/comments`, '--paginate', '--slurp'];
-}
-
-/**
- * @param {{kind?: string, subject?: string, owner?: string, expiresAt?: number}} [options]
- * @returns {string}
- */
-export function quotaFloorLeaseMarker({ kind, subject, owner, expiresAt } = {}) {
-  const normalizedKind = token(kind, 'kind');
-  if (!QUOTA_FLOOR_LEASE_KINDS.includes(normalizedKind)) {
-    throw new Error(`unsupported quota floor lease kind: ${normalizedKind}`);
-  }
-  return `<!-- QUOTA_FLOOR_LEASE v1 kind=${normalizedKind} subject=${token(subject, 'subject')} owner=${token(owner, 'owner')} expires=${positiveInteger(expiresAt, 'expiresAt')} -->`;
-}
-
-/** @param {string} owner */
-export function quotaFloorReleaseMarker(owner) {
-  return `<!-- QUOTA_FLOOR_RELEASE v1 owner=${token(owner, 'owner')} -->`;
-}
-
-/**
- * @param {{kind?: string, subject?: string, runId?: string, attempt?: string}} [options]
- * @returns {string}
- */
 export function quotaFloorLeaseOwner({ kind, subject, runId = 'manual', attempt = '0' } = {}) {
-  return `${token(kind, 'kind')}:${token(subject, 'subject')}:${token(runId, 'runId')}:${token(attempt, 'attempt')}`;
+  if (![kind, subject, runId, attempt].every(validToken)) throw new Error('invalid quota floor owner context');
+  return `${kind}:${subject}:${runId}:${attempt}`;
 }
 
-/**
- * @param {number} [nowSec]
- * @param {number} [ttlSec]
- * @returns {number}
- */
-export function quotaFloorLeaseExpiry(nowSec = Math.floor(Date.now() / 1000), ttlSec = QUOTA_FLOOR_LEASE_TTL_SEC) {
-  return positiveInteger(nowSec, 'nowSec') + positiveInteger(ttlSec, 'ttlSec');
-}
-
-/**
- * Parse the comment ledger. Expired leases are intentionally returned in
- * `leases` for audit, but only unexpired/unreleased entries are `activeLeases`.
- * @param {any} raw
- * @param {{nowSec?: number}} [options]
- */
-export function parseQuotaFloorLedger(raw, { nowSec = Math.floor(Date.now() / 1000) } = {}) {
-  const comments = flattenComments(raw);
-  if (!comments) return { ok: false, reason: 'quota floor ledger malformed', leases: [], activeLeases: [] };
-  const now = Number(nowSec);
-  if (!Number.isSafeInteger(now) || now <= 0) {
-    return { ok: false, reason: 'quota floor clock malformed', leases: [], activeLeases: [] };
+async function request(url, options) {
+  const response = await fetch(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+  if (!response.ok) {
+    const commitError = response.status === 400 && url.endsWith(':commit')
+      ? await response.json().catch(() => null)
+      : null;
+    throw Object.assign(new Error(`HTTP ${response.status}`), {
+      status: response.status,
+      commitConflict: ['FAILED_PRECONDITION', 'ABORTED'].includes(commitError?.error?.status),
+    });
   }
+  return response.json();
+}
 
-  const released = new Set();
-  const byOwner = new Map();
-  let malformed = false;
-  for (const comment of comments) {
-    const body = String(comment.body || '').trim();
-    if (body.startsWith(LEASE_PREFIX)) {
-      const match = LEASE_RE.exec(body);
-      if (!match) {
-        malformed = true;
-        continue;
-      }
-      const [, kind, subject, owner, expires] = match;
-      const expiresAt = Number(expires);
-      if (!Number.isSafeInteger(expiresAt) || expiresAt <= 0 || byOwner.has(owner)) {
-        malformed = true;
-        continue;
-      }
-      byOwner.set(owner, {
-        kind,
-        subject,
-        owner,
-        expiresAt,
-        released: released.has(owner),
-        commentId: comment.id ?? null,
-      });
-      continue;
+async function accessToken(env) {
+  const path = env.GOOGLE_APPLICATION_CREDENTIALS;
+  if (!path) throw new Error('quota floor credentials missing');
+  const credentials = JSON.parse(readFileSync(path, 'utf8'));
+  if (credentials.type !== 'service_account' || credentials.project_id !== DEFAULT_CLOUD_PROJECT_ID) {
+    throw new Error('quota floor credentials invalid');
+  }
+  const { access_token: token } = await request(GOOGLE_TOKEN_URL, {
+    method: 'POST',
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion: createJwtAssertion(credentials),
+    }),
+  });
+  if (typeof token !== 'string' || !token) throw new Error('quota floor credential exchange failed');
+  return token;
+}
+
+function activeLeases(document, nowSec) {
+  if (document === null) return [];
+  if (document.fields?.version?.integerValue !== '1' || !document.updateTime) {
+    throw new Error('invalid quota floor document');
+  }
+  const entries = JSON.parse(document.fields?.leases?.stringValue ?? '');
+  if (!Array.isArray(entries)) throw new Error('invalid quota floor leases');
+  const subjects = new Set();
+  for (const lease of entries) {
+    if (!lease || !KINDS.includes(lease.kind) || !validToken(lease.subject) || !validToken(lease.owner)
+      || !lease.owner.startsWith(`${lease.kind}:${lease.subject}:`)
+      || !Number.isSafeInteger(lease.expiresAt) || lease.expiresAt <= 0) {
+      throw new Error('invalid quota floor lease');
     }
-    if (body.startsWith(RELEASE_PREFIX)) {
-      const match = RELEASE_RE.exec(body);
-      if (!match) {
-        malformed = true;
-        continue;
-      }
-      const owner = match[1];
-      released.add(owner);
-      const current = byOwner.get(owner);
-      if (current) current.released = true;
+    const key = `${lease.kind}:${lease.subject}`;
+    if (subjects.has(key)) throw new Error('duplicate quota floor subject');
+    subjects.add(key);
+  }
+  return entries.filter((entry) => entry.expiresAt > nowSec);
+}
+
+export async function transactQuotaFloor({
+  repo, kind, subject, owner, ttlSec = QUOTA_FLOOR_LEASE_TTL_SEC,
+  action = 'acquire', env = process.env, nowSec = Math.floor(Date.now() / 1000),
+  evaluate, dryRun = false,
+} = {}) {
+  try {
+    if (!/^[\w.-]+\/[\w.-]+$/u.test(repo ?? '') || !KINDS.includes(kind)
+      || !validToken(subject) || !validToken(owner) || !owner.startsWith(`${kind}:${subject}:`)
+      || !['acquire', 'reserve', 'release'].includes(action)
+      || !Number.isSafeInteger(nowSec) || nowSec <= 0
+      || !Number.isSafeInteger(ttlSec) || ttlSec <= 0 || !Number.isSafeInteger(nowSec + ttlSec)) {
+      throw new Error('invalid quota floor transaction context');
     }
-  }
-
-  const leases = [...byOwner.values()];
-  const activeLeases = leases.filter((lease) => !lease.released && lease.expiresAt > now);
-  if (malformed) {
-    return { ok: false, reason: 'quota floor ledger contains an invalid marker', leases, activeLeases: [] };
-  }
-  return {
-    ok: true,
-    leases,
-    activeLeases,
-    activeCounts: {
-      repair: activeLeases.filter((lease) => lease.kind === 'repair').length,
-      'issue-fix': activeLeases.filter((lease) => lease.kind === 'issue-fix').length,
-    },
-  };
-}
-
-/**
- * @param {{repo?: string, ledgerIssue?: string, nowSec?: number, runJson?: QuotaFloorJsonReader}} [options]
- */
-export function readQuotaFloorLedger({ repo, ledgerIssue = QUOTA_FLOOR_LEDGER_ISSUE, nowSec, runJson = defaultRunJson } = {}) {
-  if (!repo) return { ok: false, reason: 'quota floor repository missing', leases: [], activeLeases: [] };
-  try {
-    return {
-      ...parseQuotaFloorLedger(runJson(quotaFloorLedgerArgs({ repo, ledgerIssue })), { nowSec }),
-      ledgerIssue: String(ledgerIssue),
-    };
+    const token = await accessToken(env);
+    const root = `projects/${DEFAULT_CLOUD_PROJECT_ID}/databases/(default)/documents`;
+    const base = `https://firestore.googleapis.com/v1/${root}`;
+    const path = `ci_leases/quota-floor-${Buffer.from(repo.toLowerCase()).toString('hex')}`;
+    const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+    const post = (verb, body) => request(`${base}:${verb}`, {
+      method: 'POST', headers, body: JSON.stringify(body),
+    });
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      let transaction;
+      let committed = false;
+      let retry = false;
+      try {
+        ({ transaction } = await post('beginTransaction', { options: { readWrite: {} } }));
+        if (typeof transaction !== 'string' || !transaction) throw new Error('transaction missing');
+        let document = null;
+        try {
+          document = await request(`${base}/${path}?transaction=${encodeURIComponent(transaction)}`, { headers });
+        } catch (error) {
+          if (error.status !== 404) throw error;
+        }
+        const leases = activeLeases(document, nowSec);
+        const existing = leases.find((entry) => entry.kind === kind && entry.subject === subject);
+        const otherOwner = existing && existing.owner !== owner;
+        let result;
+        if (action === 'release') {
+          if (!existing) return { ok: true, owner, reason: 'no active subject lease' };
+          if (otherOwner) return { ok: false, reason: 'quota floor release owner mismatch' };
+          if (dryRun) return { ok: true, owner, reason: 'dry-run release preview' };
+          result = { ok: true, owner, reason: 'lease released' };
+        } else {
+          const drainerReservation = kind === 'issue-fix'
+            && existing?.owner.startsWith(`${kind}:${subject}:drainer-`);
+          // Drainer runs share one concurrency group. A later reserve can
+          // recover a reservation left between commit and label promotion.
+          const mayAdopt = drainerReservation && ['acquire', 'reserve'].includes(action);
+          if (otherOwner && !mayAdopt) return { ok: false, reason: 'quota floor subject owned by another run' };
+          const decision = evaluate?.(leases);
+          if (decision && decision.admit !== true) return { ok: false, decision, reason: decision.reason };
+          if (existing && !otherOwner) return { ok: true, owner, existing: true, decision, reason: 'existing lease reused' };
+          if (dryRun) return { ok: true, owner, decision, reason: 'dry-run lease preview' };
+          result = { ok: true, owner, acquired: true, reused: Boolean(existing), decision,
+            reason: existing ? 'drainer reservation adopted' : 'new lease acquired' };
+        }
+        const next = leases.filter((entry) => entry !== existing);
+        if (action !== 'release') next.push({ kind, subject, owner, expiresAt: nowSec + ttlSec });
+        const response = await post('commit', { transaction, writes: [{
+          update: { name: `${root}/${path}`, fields: {
+            version: { integerValue: '1' }, leases: { stringValue: JSON.stringify(next) },
+          } },
+          currentDocument: document ? { updateTime: document.updateTime } : { exists: false },
+        }] });
+        if (!response.writeResults?.[0]?.updateTime) throw new Error('Firestore commit receipt missing');
+        committed = true;
+        return result;
+      } catch (error) {
+        const contended = [409, 412].includes(error.status) || error.commitConflict === true;
+        if (attempt === 2 || !contended) throw error;
+        retry = true;
+      } finally {
+        if (transaction && !committed) {
+          try { await post('rollback', { transaction }); } catch { /* Firestore expires the transaction. */ }
+        }
+      }
+      if (retry) {
+        const backoffMs = TRANSACTION_RETRY_BASE_MS * (2 ** attempt)
+          + Math.floor(Math.random() * TRANSACTION_RETRY_JITTER_MS);
+        await new Promise((resolve) => setTimeout(resolve, backoffMs));
+      }
+    }
   } catch (error) {
-    return {
-      ok: false,
-      reason: `quota floor ledger unavailable: ${error?.message || String(error)}`,
-      leases: [],
-      activeLeases: [],
-    };
+    // Do not emit URL, document contents or authentication responses on public CI.
+    return { ok: false, reason: `quota floor Firestore transaction unavailable${error.status ? ` (HTTP ${error.status})` : ''}` };
   }
-}
-
-/**
- * @param {any} ledger
- * @param {{kind?: string, subject?: string}} [options]
- */
-export function quotaFloorLeaseForSubject(ledger, { kind, subject } = {}) {
-  const wantedKind = String(kind || '');
-  const wantedSubject = String(subject || '');
-  return (ledger?.activeLeases || []).filter((lease) =>
-    lease.kind === wantedKind && lease.subject === wantedSubject);
-}
-
-/**
- * Decide whether a caller may use the shared floor ledger.  An existing lease
- * for the same subject is reusable: this is what connects drainer promotion to
- * the issue-fix preflight without minting a second reservation.
- * @param {any} ledger
- * @param {{kind?: string, subject?: string, fairnessHold?: boolean}} [options]
- */
-export function quotaFloorLeaseDecision(ledger, { kind, subject, fairnessHold = false } = {}) {
-  if (!ledger || ledger.ok !== true || !Array.isArray(ledger.activeLeases)) {
-    return { admit: false, reason: 'quota floor telemetry unavailable', existing: null };
-  }
-  if (fairnessHold && kind === 'repair') {
-    return { admit: false, reason: 'quota floor held for peer fairness', existing: null };
-  }
-  const matches = quotaFloorLeaseForSubject(ledger, { kind, subject });
-  if (matches.length > 1) {
-    return { admit: false, reason: 'multiple active quota floor leases for subject', existing: null };
-  }
-  return matches.length === 1
-    ? { admit: true, reason: 'existing subject lease reused', existing: matches[0] }
-    : { admit: true, reason: 'new quota floor lease required', existing: null };
-}
-
-/**
- * @param {{repo?: string, ledgerIssue?: string, kind?: string, subject?: string, owner?: string, expiresAt?: number, runCommand?: QuotaFloorCommand}} [options]
- */
-export function acquireQuotaFloorLease({ repo, ledgerIssue = QUOTA_FLOOR_LEDGER_ISSUE, kind, subject, owner, expiresAt, runCommand = defaultRunCommand } = {}) {
-  const marker = quotaFloorLeaseMarker({ kind, subject, owner, expiresAt });
-  try {
-    const raw = runCommand(quotaFloorCommentArgs({ repo, ledgerIssue, body: marker }));
-    const response = typeof raw === 'string' ? JSON.parse(raw) : raw;
-    const commentId = positiveInteger(response?.id, 'commentId');
-    return {
-      ok: true,
-      marker,
-      commentId,
-      owner: token(owner, 'owner'),
-      subject: token(subject, 'subject'),
-    };
-  } catch (error) {
-    return { ok: false, reason: `quota floor lease acquisition failed: ${error?.message || String(error)}` };
-  }
-}
-
-/**
- * @param {{repo?: string, owner?: string, commentId?: number, runCommand?: QuotaFloorCommand}} [options]
- */
-export function releaseQuotaFloorLease({ repo, owner, commentId, runCommand = defaultRunCommand } = {}) {
-  try {
-    const normalizedOwner = token(owner, 'owner');
-    const normalizedCommentId = positiveInteger(commentId, 'commentId');
-    runCommand([
-      'api', '--method', 'DELETE',
-      `repos/${token(repo, 'repo')}/issues/comments/${normalizedCommentId}`,
-    ]);
-    return { ok: true, commentId: normalizedCommentId, owner: normalizedOwner };
-  } catch (error) {
-    return { ok: false, reason: `quota floor lease release failed: ${error?.message || String(error)}` };
-  }
+  return { ok: false, reason: 'quota floor transaction contention' };
 }
 
 /**

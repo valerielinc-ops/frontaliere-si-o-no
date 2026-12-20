@@ -54,7 +54,7 @@ describe('snapshot incompleta: nessuna mutazione dello stage dipendente', () => 
     });
     try {
       const drainer = await import('../scripts/ci/followup-drainer.mjs');
-      drainer.runDrain();
+      await drainer.runDrain();
     } finally {
       log.mockRestore();
     }
@@ -74,7 +74,7 @@ describe('snapshot incompleta: nessuna mutazione dello stage dipendente', () => 
     });
     try {
       const drainer = await import('../scripts/ci/followup-drainer.mjs');
-      drainer.runDrain();
+      await drainer.runDrain();
     } finally {
       log.mockRestore();
     }

@@ -206,8 +206,7 @@ const ALLOWED: Record<string, { reason: AllowReason; why: string }> = {
   // /issues/comments); it never pushes refs, opens PRs, or writes repository
   // content, so both APP_TOKEN consumers remain in the documented no-publish
   // category.
-  'issue-fix.yml :: fix :: Pre-flight — Codex lane quota telemetry (pre-npm)': { reason: 'no-publish', why: 'legge e riserva solo commenti del ledger quota' },
-  'issue-fix.yml :: fix :: Release issue-fix quota-floor lease (zero-Claude)': { reason: 'no-publish', why: 'rilascia solo il commento del ledger quota' },
+  'issue-fix.yml :: fix :: Pre-flight — Codex lane quota telemetry (pre-npm)': { reason: 'no-publish', why: 'legge i beacon GitHub della quota legacy' },
   'issue-fix.yml :: fix :: Mark autonomous PR provenance (zero-Claude)': { reason: 'no-publish', why: 'aggiunge una label alla PR' },
   'issue-fix.yml :: fix :: Close the PR a conflict hand-off supersedes (zero-Claude)': { reason: 'no-publish', why: 'chiude la PR superata con un commento' },
   'issue-triage.yml :: triage :: Classify and route (deterministic, no Claude)': { reason: 'no-publish', why: 'etichetta la issue' },

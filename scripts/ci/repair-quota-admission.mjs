@@ -22,15 +22,7 @@ import { realpathSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
-import {
-  acquireQuotaFloorLease,
-  quotaFloorLeaseDecision,
-  quotaFloorLeaseExpiry,
-  quotaFloorLeaseOwner,
-  QUOTA_FLOOR_LEDGER_ISSUE,
-  QUOTA_FLOOR_LEASE_TTL_SEC,
-  readQuotaFloorLedger,
-} from './quota-floor-lease.mjs';
+import { quotaFloorLeaseOwner, QUOTA_FLOOR_LEASE_TTL_SEC, transactQuotaFloor } from './quota-floor-lease.mjs';
 
 export const REPAIR_TO_ISSUE_RATIO_MAX = 7;
 export const INITIAL_REPAIR_ALLOWANCE = REPAIR_TO_ISSUE_RATIO_MAX;
@@ -219,23 +211,14 @@ function sinceDate(now = Date.now()) {
   return new Date(now - 7 * 86_400_000).toISOString().slice(0, 10);
 }
 
-function activeQuotaCounts(floor) {
-  if (!floor.ok || !('activeCounts' in floor) || !floor.activeCounts) {
-    throw new Error(floor.reason || 'quota floor active counts missing');
-  }
-  return floor.activeCounts;
-}
-
 /**
  * Fetch the bounded inputs used by the pure decision. Kept injectable so the
  * accounting contract can be tested without GitHub.
- * @param {{repo?: string, since?: string, nowSec?: number, ledgerIssue?: string, runJson?: (args: string[]) => any}} [options]
+ * @param {{repo?: string, since?: string, runJson?: (args: string[]) => any}} [options]
  */
 export function collectRepairQuotaStats({
   repo,
   since = sinceDate(),
-  nowSec = Math.floor(Date.now() / 1000),
-  ledgerIssue = QUOTA_FLOOR_LEDGER_ISSUE,
   runJson = defaultRunJson,
 } = {}) {
   if (!repo) return { ok: false, reason: 'repository missing' };
@@ -258,23 +241,12 @@ export function collectRepairQuotaStats({
     ]);
     if (!Array.isArray(queued)) throw new Error('queue listing malformed');
     if (queued.length >= 300) throw new Error('queue listing reached the 300-item cap');
-    const floor = readQuotaFloorLedger({
-      repo,
-      ledgerIssue,
-      nowSec,
-      runJson,
-    });
-    if (!floor.ok) throw new Error(floor.reason);
-    const activeCounts = activeQuotaCounts(floor);
     return {
       ok: true,
       since,
       repairRuns,
       issueFixRuns,
       queuedIssues: queued.length,
-      activeRepairLeases: activeCounts.repair,
-      activeIssueFixLeases: activeCounts['issue-fix'],
-      floor,
     };
   } catch (error) {
     return {
@@ -407,7 +379,7 @@ function emit(result, env = process.env) {
 /**
  * @param {{env?: Record<string, string | undefined>, runJson?: (args: string[]) => any, runCommand?: (args: string[]) => any, now?: number | string | Date}} [options]
  */
-export function main({
+export async function main({
   env = process.env,
   runJson = defaultRunJson,
   runCommand = defaultRunCommand,
@@ -424,12 +396,9 @@ export function main({
 
   const nowMs = new Date(now).getTime();
   const nowSec = Math.floor(nowMs / 1000);
-  const ledgerIssue = env.QUOTA_FLOOR_LEDGER_ISSUE || QUOTA_FLOOR_LEDGER_ISSUE;
   const stats = collectRepairQuotaStats({
     repo,
     since: sinceDate(nowMs),
-    nowSec,
-    ledgerIssue,
     runJson,
   });
   if (!stats.ok) {
@@ -437,55 +406,31 @@ export function main({
     return emit({ admit: false, held: false, reason: stats.reason }, env);
   }
 
-  const decision = repairQuotaDecision(stats);
-  console.log(`repair quota admission: ${decision.admit ? 'ADMIT' : 'HOLD'} — ${decision.reason}`);
-  if (decision.admit) {
-    const leaseSubject = `pr-${pr}`;
-    const leaseDecision = quotaFloorLeaseDecision(stats.floor, {
-      kind: 'repair',
-      subject: leaseSubject,
-    });
-    if (!leaseDecision.admit) {
-      console.warn(`::error::repair quota lease admission fail-closed: ${leaseDecision.reason}`);
-      return emit({ admit: false, held: false, reason: leaseDecision.reason }, env);
-    }
-
-    const candidateLeaseOwner = quotaFloorLeaseOwner({
-      kind: 'repair',
-      subject: leaseSubject,
-      runId: env.GITHUB_RUN_ID || `pr-${pr}`,
-      attempt: env.GITHUB_RUN_ATTEMPT || '1',
-    });
-    if (leaseDecision.existing && leaseDecision.existing.owner !== candidateLeaseOwner) {
-      const reason = `repair lease already owned by ${leaseDecision.existing.owner}`;
-      console.warn(`::error::repair quota lease admission fail-closed: ${reason}`);
-      return emit({ admit: false, held: false, reason }, env);
-    }
-    const leaseOwner = leaseDecision.existing?.owner || candidateLeaseOwner;
-    if (!leaseDecision.existing) {
-      const lease = acquireQuotaFloorLease({
-        repo,
-        ledgerIssue,
-        kind: 'repair',
-        subject: leaseSubject,
-        owner: leaseOwner,
-        expiresAt: quotaFloorLeaseExpiry(nowSec, Number(env.QUOTA_FLOOR_LEASE_TTL_SEC || QUOTA_FLOOR_LEASE_TTL_SEC)),
-        runCommand,
+  const subject = `pr-${pr}`;
+  const owner = quotaFloorLeaseOwner({
+    kind: 'repair', subject, runId: env.GITHUB_RUN_ID || subject, attempt: env.GITHUB_RUN_ATTEMPT || '1',
+  });
+  const lease = await transactQuotaFloor({
+    repo, kind: 'repair', subject, owner, env, nowSec,
+    ttlSec: Number(env.QUOTA_FLOOR_LEASE_TTL_SEC || QUOTA_FLOOR_LEASE_TTL_SEC),
+    evaluate(leases) {
+      return repairQuotaDecision({
+        ...stats,
+        activeRepairLeases: leases.filter((entry) => entry.kind === 'repair').length,
+        activeIssueFixLeases: leases.filter((entry) => entry.kind === 'issue-fix').length,
       });
-      if (!lease.ok) {
-        console.warn(`::error::${lease.reason}`);
-        return emit({ admit: false, held: false, reason: lease.reason }, env);
-      }
-    }
-    return emit({
-      admit: true,
-      held: false,
-      reason: leaseDecision.existing ? `${decision.reason}; existing lease reused` : decision.reason,
-      leaseAcquired: true,
-      leaseOwner,
-      leaseSubject,
-    }, env);
+    },
+  });
+  if (lease.ok) {
+    return emit({ admit: true, held: false, reason: lease.reason, leaseAcquired: true,
+      leaseOwner: owner, leaseSubject: subject }, env);
   }
+  if (!lease.decision || lease.decision.admit !== false) {
+    console.warn(`::error::repair quota lease admission fail-closed: ${lease.reason}`);
+    return emit({ admit: false, held: false, reason: lease.reason }, env);
+  }
+  const decision = lease.decision;
+  console.log(`repair quota admission: HOLD — ${decision.reason}`);
 
   const held = holdCurrentRound({
     repo,
@@ -507,7 +452,7 @@ export function main({
 
 if (process.argv[1] && (() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })()) {
   try {
-    main();
+    await main();
   } catch (error) {
     // TOTAL / FAIL-CLOSED: an unreadable gate must never spend a provider
     // attempt. The lease expires if the runner dies before its release step.

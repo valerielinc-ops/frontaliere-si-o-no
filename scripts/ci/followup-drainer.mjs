@@ -76,15 +76,7 @@ import {
 } from './claude-rate-limit.mjs';
 import { quotaFallbackDecision } from './check-quota-backoff.mjs';
 import {
-  acquireQuotaFloorLease,
-  quotaFloorFairnessDecision,
-  quotaFloorLeaseExpiry,
-  quotaFloorLeaseOwner,
-  QUOTA_FLOOR_LEDGER_ISSUE,
-  QUOTA_FLOOR_LEASE_TTL_SEC,
-  quotaFloorLeaseDecision,
-  readQuotaFloorLedger,
-  releaseQuotaFloorLease,
+  quotaFloorFairnessDecision, quotaFloorLeaseOwner, QUOTA_FLOOR_LEASE_TTL_SEC, transactQuotaFloor,
 } from './quota-floor-lease.mjs';
 import { FIX_OUTCOME_RE, TITLE_RE as RECONCILER_TITLE_RE } from './close-recovered-failure-issues.mjs';
 import { runBudgetFromEnv } from './lib/run-budget.mjs';
@@ -277,7 +269,6 @@ const REPO = process.env.GITHUB_REPOSITORY || '';
 // drainer must apply the same provider contract: a Claude-only beacon is not a
 // reason to starve the queue when the primary provider can still make one try.
 const CODEX_FALLBACK_MODE = process.env.FOLLOWUP_CODEX_FALLBACK_MODE === '1';
-const QUOTA_FLOOR_LEDGER = process.env.QUOTA_FLOOR_LEDGER_ISSUE || QUOTA_FLOOR_LEDGER_ISSUE;
 const QUOTA_FLOOR_TTL_SEC = positiveIntFromEnv('QUOTA_FLOOR_LEASE_TTL_SEC', QUOTA_FLOOR_LEASE_TTL_SEC);
 // Exported (#5524 item 3) so a test can tie this number to the `fu-attempt:N`
 // labels that actually exist in the repo (`ROUTING_LABELS` in
@@ -4592,9 +4583,9 @@ function loadOpenPrFilesMap() {
 /** Wrapper: qualunque sia il `return` con cui `runDrain` esce, il riepilogo di
  * ciò che è stato rimandato per budget viene sempre stampato (AGENTS.md
  * "no silent cap"). */
-function main() {
+async function main() {
   try {
-    runDrain();
+    await runDrain();
   } finally {
     budget.report();
     reportVerdictCovered();
@@ -4605,7 +4596,7 @@ function main() {
 // mockato, invece di spawnare un processo reale: è l'unico modo di osservare
 // "cosa stampa --dry-run a slot occupato" senza duplicare la logica in un
 // secondo file. `main()` resta la sola CLI entry (guardia più sotto).
-export function runDrain() {
+export async function runDrain() {
   if (!REPO) { console.error('GITHUB_REPOSITORY mancante'); process.exit(1); }
   console.log(`followup-drainer${DRY ? ' [DRY-RUN]' : ''} repo=${REPO}`);
   if (budget.enabled) {
@@ -6249,72 +6240,26 @@ export function runDrain() {
     }
   }
 
-  // The issue-fix preflight reuses the reservation written here. The ledger is
-  // read only after the queue is known to be non-empty, so a temporary GitHub
-  // outage cannot affect rescue/age-out work or an idle drain. A bad ledger is
-  // fail-closed for promotions: no label is changed until the shared floor can
-  // be observed.
-  const floorLedger = readQuotaFloorLedger({
-    repo: REPO,
-    ledgerIssue: QUOTA_FLOOR_LEDGER,
-    nowSec: Math.floor(Date.now() / 1000),
-    runJson: (args) => gh(args),
-  });
-  if (!floorLedger.ok) {
-    console.log(`::warning::quota floor telemetry unavailable (${floorLedger.reason}) → nessuna promozione in questo tick.`);
-    return;
-  }
-  if (!Number.isSafeInteger(QUOTA_FLOOR_TTL_SEC) || QUOTA_FLOOR_TTL_SEC <= 0) {
-    console.log('::warning::quota floor lease TTL non valido → nessuna promozione in questo tick.');
-    return;
-  }
-  console.log(`quota floor telemetry: active repair=${floorLedger.activeCounts.repair}, active issue-fix=${floorLedger.activeCounts['issue-fix']}`);
-
+  // Reserve before changing the label. The issue-fix preflight claims the
+  // reservation using its run owner before starting the provider.
   const floorReservations = new Map();
-  const reserveIssueFixFloor = (subject) => {
-    const existingReservation = floorReservations.get(subject);
-    if (existingReservation) return existingReservation;
-    const decision = quotaFloorLeaseDecision(floorLedger, { kind: 'issue-fix', subject });
-    if (!decision.admit) return { ok: false, reason: decision.reason };
-    const owner = decision.existing?.owner || quotaFloorLeaseOwner({
-      kind: 'issue-fix',
-      subject,
-      runId: `drainer-${process.env.GITHUB_RUN_ID || 'local'}`,
+  const reserveIssueFixFloor = async (subject) => {
+    const owner = quotaFloorLeaseOwner({
+      kind: 'issue-fix', subject, runId: `drainer-${process.env.GITHUB_RUN_ID || 'local'}`,
       attempt: process.env.GITHUB_RUN_ATTEMPT || '1',
     });
-    if (!decision.existing && !DRY) {
-      const lease = acquireQuotaFloorLease({
-        repo: REPO,
-        ledgerIssue: QUOTA_FLOOR_LEDGER,
-        kind: 'issue-fix',
-        subject,
-        owner,
-        expiresAt: quotaFloorLeaseExpiry(Math.floor(Date.now() / 1000), QUOTA_FLOOR_TTL_SEC),
-        runCommand: (args) => gh(args, { json: false }),
-      });
-      if (!lease.ok) return { ok: false, reason: lease.reason };
-      floorLedger.activeLeases.push({
-        kind: 'issue-fix', subject, owner, expiresAt: Infinity, released: false, commentId: lease.commentId,
-      });
-      floorReservations.set(subject, { ok: true, owner, existing: false, commentId: lease.commentId });
-    }
-    const reservation = floorReservations.get(subject)
-      || { ok: true, owner, existing: !!decision.existing, commentId: decision.existing?.commentId ?? null };
-    floorReservations.set(subject, reservation);
-    if (DRY) console.log(`[dry] quota floor lease issue-fix ${subject} → ${owner}`);
-    return reservation;
-  };
-  const releaseIssueFixFloor = (subject) => {
-    const reservation = floorReservations.get(subject);
-    if (!reservation || DRY || reservation.existing) return true;
-    const released = releaseQuotaFloorLease({
-      repo: REPO,
-      owner: reservation.owner,
-      commentId: reservation.commentId,
-      runCommand: (args) => gh(args, { json: false }),
+    const lease = await transactQuotaFloor({
+      repo: REPO, kind: 'issue-fix', subject, owner, action: 'reserve', ttlSec: QUOTA_FLOOR_TTL_SEC, dryRun: DRY,
     });
-    if (!released.ok) {
-      console.log(`::error::${released.reason}`);
+    if (lease.acquired) floorReservations.set(subject, owner);
+    return lease;
+  };
+  const releaseIssueFixFloor = async (subject) => {
+    const owner = floorReservations.get(subject);
+    if (!owner) return true;
+    const lease = await transactQuotaFloor({ repo: REPO, kind: 'issue-fix', subject, owner, action: 'release' });
+    if (!lease.ok) {
+      console.log(`::error::${lease.reason}`);
       return false;
     }
     floorReservations.delete(subject);
@@ -6763,7 +6708,7 @@ export function runDrain() {
     }
 
     const floorSubject = `issue-${cand.number}`;
-    const floorReservation = reserveIssueFixFloor(floorSubject);
+    const floorReservation = await reserveIssueFixFloor(floorSubject);
     if (!floorReservation.ok) {
       console.log(`::warning::quota floor lease non acquisibile per #${cand.number} (${floorReservation.reason}) → coda intatta, nessuna promozione ulteriore.`);
       return;
@@ -6775,13 +6720,13 @@ export function runDrain() {
       const groupLabel = prepareIssueGroup(plannedGroup);
       if (!groupLabel) {
         console.log(`::warning::GROUP-SKIP #${cand.number}: applicazione della label di gruppo fallita, membri lasciati in coda per il retry; nessuna promozione parziale.`);
-        releaseIssueFixFloor(floorSubject);
+        await releaseIssueFixFloor(floorSubject);
         continue;
       }
       if (!editChecked(cand.number, { add: [LBL_FIX], remove: [LBL_QUEUED] })) {
         console.log(`::warning::GROUP-SKIP #${cand.number}: promozione del leader fallita, membri lasciati in coda.`);
         groupStates.set(groupLabel, 'failed');
-        releaseIssueFixFloor(floorSubject);
+        await releaseIssueFixFloor(floorSubject);
         continue;
       }
       groupStates.set(groupLabel, 'promoted');
@@ -6789,7 +6734,7 @@ export function runDrain() {
     } else {
       console.log(`PROMUOVO #${cand.number} (${has(cand, 'fu-prio:high') ? 'high' : 'low'}) → ${LBL_FIX} [${promoted + 1}/${promoteBudget}]`);
       if (!editChecked(cand.number, { add: [LBL_FIX], remove: [LBL_QUEUED] })) {
-        releaseIssueFixFloor(floorSubject);
+        await releaseIssueFixFloor(floorSubject);
         console.log(`::warning::promozione #${cand.number} non verificata → coda intatta, nessuna promozione ulteriore.`);
         return;
       }
@@ -6826,5 +6771,5 @@ const isDirectRun = (() => {
   catch { return false; }
 })();
 if (isDirectRun) {
-  main();
+  await main();
 }

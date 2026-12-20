@@ -33,6 +33,16 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+const transactQuotaFloor = vi.hoisted(() => vi.fn());
+vi.mock('../scripts/ci/quota-floor-lease.mjs', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../scripts/ci/quota-floor-lease.mjs')>(),
+  transactQuotaFloor,
+}));
+beforeEach(() => {
+  transactQuotaFloor.mockReset();
+  transactQuotaFloor.mockImplementation(async ({ dryRun, owner }) => ({ ok: true, acquired: !dryRun, owner }));
+});
+
 const execFileSync = vi.fn();
 vi.mock('node:child_process', () => {
   const mock = { execFileSync: (...args: unknown[]) => execFileSync(...args) };
@@ -58,7 +68,6 @@ function queuedIssue(n: number) {
 /** `queuedRuns` run in volo simulate, `candidates` issue pronte in coda. */
 function makeDispatch(queuedRuns: number, candidates: number) {
   const issues = Array.from({ length: candidates }, (_, i) => queuedIssue(9001 + i));
-  let nextLeaseCommentId = 12_604_000;
   return function ghDispatch(_cmd: string, args: string[]): string {
     const a = args || [];
     if (a[0] === 'run' && a[1] === 'list') {
@@ -80,15 +89,6 @@ function makeDispatch(queuedRuns: number, candidates: number) {
       if (label === 'agent:fix-queued') return JSON.stringify(issues);
       return '[]';
     }
-    if (a[0] === 'api' && a[1] === '--method' && a[2] === 'POST'
-      && typeof a[3] === 'string' && a[3].includes('/issues/12604/comments')) {
-      nextLeaseCommentId += 1;
-      return JSON.stringify({ id: nextLeaseCommentId });
-    }
-    if (a[0] === 'api' && a[1] === '--method' && a[2] === 'DELETE'
-      && typeof a[3] === 'string' && a[3].includes('/issues/comments/')) {
-      return '';
-    }
     if (a[0] === 'issue' && a[1] === 'view') {
       if (a.includes('comments')) return JSON.stringify({ comments: [] });
       if (a.includes('body')) return JSON.stringify({ body: BODY_OK });
@@ -107,7 +107,7 @@ async function runDrainCapturingLogs(): Promise<string[]> {
   });
   try {
     const mod = await import('../scripts/ci/followup-drainer.mjs');
-    (mod as { runDrain: () => void }).runDrain();
+    await mod.runDrain();
   } finally {
     spy.mockRestore();
   }

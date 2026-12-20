@@ -72,16 +72,7 @@ import fs from 'node:fs';
 
 import { isBackoffActive, maxQuotaResetsAt } from './claude-rate-limit.mjs';
 import { intFromEnv, positiveIntFromEnv } from '../lib/int-from-env.mjs';
-import {
-  acquireQuotaFloorLease,
-  quotaFloorLeaseDecision,
-  quotaFloorLeaseExpiry,
-  quotaFloorLeaseOwner,
-  QUOTA_FLOOR_LEDGER_ISSUE,
-  QUOTA_FLOOR_LEASE_TTL_SEC,
-  readQuotaFloorLedger,
-  releaseQuotaFloorLease,
-} from './quota-floor-lease.mjs';
+import { quotaFloorLeaseOwner, QUOTA_FLOOR_LEASE_TTL_SEC, transactQuotaFloor } from './quota-floor-lease.mjs';
 
 const DRY_RUN = process.env.DRY_RUN === '1';
 const CODEX_FALLBACK_MODE = process.env.CODEX_FALLBACK_MODE === '1';
@@ -104,7 +95,6 @@ const LBL_DECOMP_QUEUED = 'agent:decompose-queued';
 const FLOOR_REQUIRED = process.env.QUOTA_FLOOR_REQUIRED === '1';
 const FLOOR_ACTION = process.env.QUOTA_FLOOR_ACTION === 'release' ? 'release' : 'acquire';
 const FLOOR_KIND = process.env.QUOTA_FLOOR_KIND || 'issue-fix';
-const FLOOR_LEDGER_ISSUE = process.env.QUOTA_FLOOR_LEDGER_ISSUE || QUOTA_FLOOR_LEDGER_ISSUE;
 
 const repoArgs = process.env.GH_REPO ? ['--repo', process.env.GH_REPO] : [];
 
@@ -135,115 +125,34 @@ function setOutput(blocked, resetsAt, codexFallback = false, floor = {}) {
   }
 }
 
-function floorRunJson(args) {
-  return JSON.parse(gh(args, { allowFail: false }));
-}
-
-function floorRunCommand(args) {
-  return gh(args, { allowFail: false });
-}
-
-/**
- * Acquire/reuse/release the shared lease used by the issue-fix producer.
- * @param {{nowSec?: number, required?: boolean, action?: string, kind?: string, ledgerIssue?: string, repo?: string, subject?: string, owner?: string, runId?: string, attempt?: string, ttlSec?: number, dryRun?: boolean, runJson?: (args: string[]) => any, runCommand?: (args: string[]) => any}} [options]
- */
-export function quotaFloorLeaseAdmission({
+export async function quotaFloorLeaseAdmission({
   nowSec,
   required = FLOOR_REQUIRED,
   action = FLOOR_ACTION,
   kind = FLOOR_KIND,
-  ledgerIssue = FLOOR_LEDGER_ISSUE,
   repo = process.env.GH_REPO || '',
-  subject = process.env.QUOTA_FLOOR_SUBJECT
-    || (ISSUE && /^\d+$/.test(String(ISSUE)) ? `issue-${ISSUE}` : ''),
+  subject = process.env.QUOTA_FLOOR_SUBJECT || (ISSUE && /^\d+$/.test(ISSUE) ? `issue-${ISSUE}` : ''),
   owner: requestedOwner = process.env.QUOTA_FLOOR_OWNER || '',
   runId = process.env.GITHUB_RUN_ID || 'manual',
   attempt = process.env.GITHUB_RUN_ATTEMPT || '1',
   ttlSec = positiveIntFromEnv('QUOTA_FLOOR_LEASE_TTL_SEC', QUOTA_FLOOR_LEASE_TTL_SEC),
   dryRun = DRY_RUN,
-  runJson = floorRunJson,
-  runCommand = floorRunCommand,
 } = {}) {
-  if (!required) return { admit: true, acquired: false, owned: false, reused: false, reason: 'not-required' };
+  if (!required) return { admit: true, reason: 'not-required' };
   if (!repo || !subject) return { admit: false, reason: 'quota floor context missing' };
-
-  const ledger = readQuotaFloorLedger({
-    repo,
-    ledgerIssue,
-    nowSec,
-    runJson,
-  });
-  if (!ledger.ok) return { admit: false, reason: ledger.reason };
-
-  const decision = quotaFloorLeaseDecision(ledger, { kind, subject });
-  if (!decision.admit) return { admit: false, reason: decision.reason };
-
-  const currentOwner = quotaFloorLeaseOwner({
-    kind,
-    subject,
-    runId,
-    attempt,
-  });
-
-  if (action === 'release') {
-    const releaseOwner = String(requestedOwner || '').trim();
-    if (decision.existing && !releaseOwner) {
-      return { admit: false, reason: 'quota floor release owner missing' };
-    }
-    if (decision.existing && releaseOwner !== currentOwner) {
-      return { admit: false, reason: 'quota floor release owner mismatch' };
-    }
-    if (decision.existing && releaseOwner !== decision.existing.owner) {
-      return { admit: false, reason: 'quota floor release owner mismatch' };
-    }
-    const owners = decision.existing ? [decision.existing.owner] : [];
-    // No active lease is a valid idempotent release. A matching lease is
-    // released only after the ledger was read and parsed successfully.
-    for (const owner of owners) {
-      const released = releaseQuotaFloorLease({
-        repo,
-        owner,
-        commentId: decision.existing.commentId,
-        runCommand,
-      });
-      if (!released.ok) return { admit: false, reason: released.reason };
-    }
-    return { admit: true, acquired: false, owner: owners[0] || '', reason: owners.length ? 'lease released' : 'no active subject lease' };
+  const owner = quotaFloorLeaseOwner({ kind, subject, runId, attempt });
+  if (action === 'release' && requestedOwner !== owner) {
+    return { admit: false, reason: 'quota floor release owner mismatch' };
   }
-
-  if (decision.existing) {
-    const owned = decision.existing.owner === currentOwner;
-    return {
-      admit: true,
-      acquired: false,
-      owned,
-      reused: !owned,
-      owner: decision.existing.owner,
-      reason: owned ? 'existing lease owned by current run' : 'existing lease reused; owner unchanged',
-    };
-  }
-  if (dryRun) {
-    return {
-      admit: true,
-      acquired: false,
-      owned: false,
-      reused: false,
-      owner: currentOwner,
-      reason: 'dry-run lease preview',
-    };
-  }
-  const acquired = acquireQuotaFloorLease({
-    repo,
-    ledgerIssue,
-    kind,
-    subject,
-    owner: currentOwner,
-    expiresAt: quotaFloorLeaseExpiry(nowSec, ttlSec),
-    runCommand,
-  });
-  return acquired.ok
-    ? { admit: true, acquired: true, owned: true, reused: false, owner: currentOwner, reason: 'new lease acquired' }
-    : { admit: false, reason: acquired.reason };
+  const lease = await transactQuotaFloor({ repo, kind, subject, owner, action, nowSec, ttlSec, dryRun });
+  return {
+    admit: lease.ok,
+    acquired: action !== 'release' && lease.acquired === true,
+    owned: action !== 'release' && !dryRun && lease.ok,
+    reused: lease.reused === true,
+    owner: lease.owner,
+    reason: lease.reason,
+  };
 }
 
 /**
@@ -324,11 +233,11 @@ function commentsOf(num) {
   }
 }
 
-function main() {
+async function main() {
   const nowMs = Date.now();
   const nowSec = Math.floor(nowMs / 1000);
 
-  const floor = quotaFloorLeaseAdmission({ nowSec });
+  const floor = await quotaFloorLeaseAdmission({ nowSec });
   if (!floor.admit) {
     console.error(`::error::Quota floor fail-closed: ${floor.reason}`);
     setOutput(false, '', false, floor);
@@ -414,7 +323,7 @@ function main() {
 // let a provider start without a reservation.
 if (process.argv[1] && (() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })()) {
   try {
-    main();
+    await main();
   } catch (e) {
     console.error(FLOOR_REQUIRED
       ? 'Quota backoff/floor gate error — fail-closed:'

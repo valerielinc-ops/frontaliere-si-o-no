@@ -309,7 +309,7 @@ describe('il checkpoint WIP parcheggiato viene salvato prima dell age-out', () =
   const src = readFileSync(new URL('../scripts/ci/followup-drainer.mjs', import.meta.url), 'utf8');
 
   it('ri-accoda i parked con branch live e difende anche la chiusura', () => {
-    const run = src.slice(src.indexOf('export function runDrain()'));
+    const run = src.slice(src.indexOf('export async function runDrain()'));
     const ageOutAt = run.indexOf('// --- AGE-OUT CLOSE:');
     expect(ageOutAt).toBeGreaterThanOrEqual(0);
     const preAgeOut = run.slice(0, ageOutAt);

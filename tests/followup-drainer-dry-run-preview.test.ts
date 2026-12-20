@@ -24,6 +24,16 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
+const transactQuotaFloor = vi.hoisted(() => vi.fn());
+vi.mock('../scripts/ci/quota-floor-lease.mjs', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../scripts/ci/quota-floor-lease.mjs')>(),
+  transactQuotaFloor,
+}));
+beforeEach(() => {
+  transactQuotaFloor.mockReset();
+  transactQuotaFloor.mockImplementation(async ({ dryRun, owner }) => ({ ok: true, acquired: !dryRun, owner }));
+});
+
 const execFileSync = vi.fn();
 vi.mock('node:child_process', () => {
   const mock = { execFileSync: (...args: unknown[]) => execFileSync(...args) };
@@ -103,7 +113,7 @@ async function runDrainCapturingLogs(extraArgv: string[]): Promise<string[]> {
   });
   try {
     const mod = await import('../scripts/ci/followup-drainer.mjs');
-    (mod as { runDrain: () => void }).runDrain();
+    await mod.runDrain();
   } finally {
     spy.mockRestore();
     process.argv = prevArgv;
@@ -136,17 +146,10 @@ describe('followup-drainer --dry-run a slot occupato (#5524 item 2)', () => {
 
   it('non promuove in modalità reale quando il ledger del floor non è leggibile', async () => {
     process.env.FOLLOWUP_MAX_INFLIGHT_FIX = '2';
-    execFileSync.mockImplementation((_cmd: string, args: string[]) => {
-      if (args[0] === 'api'
-        && String(args[1] || '').startsWith('repos/')
-        && !String(args[1] || '').includes('/issues?state=open')) {
-        throw new Error('ledger offline');
-      }
-      return ghDispatch(_cmd, args);
-    });
+    transactQuotaFloor.mockResolvedValueOnce({ ok: false, reason: 'quota floor Firestore transaction unavailable' });
 
     const lines = await runDrainCapturingLogs([]);
-    expect(lines.some((l) => l.includes('quota floor telemetry unavailable'))).toBe(true);
+    expect(lines.some((l) => l.includes('quota floor Firestore transaction unavailable'))).toBe(true);
     expect(lines.some((l) => l.includes('PROMUOVO #9001'))).toBe(false);
   });
 });

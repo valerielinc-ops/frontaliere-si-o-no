@@ -1,81 +1,99 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  acquireQuotaFloorLease,
-  parseQuotaFloorLedger,
-  quotaFloorFairnessDecision,
-  quotaFloorLeaseDecision,
-  quotaFloorLeaseExpiry,
-  quotaFloorLeaseMarker,
-  quotaFloorLeaseOwner,
-  quotaFloorReleaseMarker,
-  QUOTA_FLOOR_LEDGER_ISSUE,
-  releaseQuotaFloorLease,
+  quotaFloorFairnessDecision, transactQuotaFloor,
 } from '../scripts/ci/quota-floor-lease.mjs';
 import { quotaFloorLeaseAdmission } from '../scripts/ci/check-quota-backoff.mjs';
 
+vi.mock('node:fs', async (importOriginal) => {
+  const fs = await importOriginal<typeof import('node:fs')>();
+  return {
+    ...fs,
+    readFileSync: (path: string, encoding: 'utf8') => path === 'mock-credential-file'
+      ? '{"type":"service_account","project_id":"frontaliere-ticino"}'
+      : fs.readFileSync(path, encoding),
+  };
+});
+vi.mock('../scripts/lib/global-data-pipeline-lease.mjs', () => ({
+  DEFAULT_CLOUD_PROJECT_ID: 'frontaliere-ticino',
+  GOOGLE_TOKEN_URL: 'https://oauth2.googleapis.com/token',
+  createJwtAssertion: () => 'mock-signed-assertion',
+}));
+
 describe('shared quota-floor lease ledger', () => {
-  const lease = quotaFloorLeaseMarker({
-    kind: 'issue-fix',
-    subject: 'issue-123',
-    owner: 'issue-fix:issue-123:run-1:1',
-    expiresAt: 2_000,
+  const owner = 'issue-fix:issue-123:run-1:1';
+  const candidate = { repo: 'owner/repo', kind: 'issue-fix', subject: 'issue-123', owner, nowSec: 1_000 };
+  const admission = { ...candidate, required: true, runId: 'run-1', attempt: '1' };
+  let update = 0;
+  let entries: unknown[];
+  let commits: unknown[][];
+  let malformed = false;
+  let missingReceipt = false;
+
+  beforeEach(() => {
+    entries = [];
+    commits = [];
+    update = 0;
+    malformed = false;
+    missingReceipt = false;
+    vi.stubEnv('GOOGLE_APPLICATION_CREDENTIALS', 'mock-credential-file');
+    vi.stubGlobal('fetch', vi.fn(async (input: string, init: RequestInit) => {
+      if (input.startsWith('https://oauth2.googleapis.com/')) return Response.json({ access_token: 'mock' });
+      if (input.endsWith(':beginTransaction')) return Response.json({ transaction: 'mock-tx' });
+      if (input.endsWith(':rollback')) return Response.json({});
+      if (input.endsWith(':commit')) {
+        const payload = JSON.parse(String(init.body));
+        expect(payload.transaction).toBe('mock-tx');
+        const [write] = payload.writes;
+        expect(write.currentDocument).toEqual(update > 0 ? { updateTime: String(update) } : { exists: false });
+        entries = JSON.parse(write.update.fields.leases.stringValue);
+        commits.push(entries);
+        update += 1;
+        return Response.json(missingReceipt ? {} : { writeResults: [{ updateTime: String(update) }] });
+      }
+      expect(input).toContain('?transaction=mock-tx');
+      if (update === 0) return Response.json({}, { status: 404 });
+      return Response.json({
+        updateTime: String(update),
+        fields: { version: { integerValue: '1' }, leases: { stringValue: malformed ? 'bad JSON' : JSON.stringify(entries) } },
+      });
+    }));
   });
 
-  it('counts only unexpired, unreleased leases', () => {
-    const ledger = parseQuotaFloorLedger([
-      [{ id: 1, body: lease }],
-      [{ id: 2, body: quotaFloorReleaseMarker('issue-fix:issue-123:run-1:1') }],
-      [{ id: 3, body: quotaFloorLeaseMarker({
-        kind: 'repair', subject: 'pr-456', owner: 'repair:pr-456:run-2:1', expiresAt: 999,
-      }) }],
-    ], { nowSec: 1_000 });
-
-    expect(ledger).toMatchObject({
-      ok: true,
-      activeCounts: { repair: 0, 'issue-fix': 0 },
-    });
-    expect(ledger.activeLeases).toEqual([]);
-    expect(ledger.leases).toHaveLength(2);
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
   });
 
-  it('fails closed on an invalid marker instead of treating it as an empty ledger', () => {
-    const ledger = parseQuotaFloorLedger([
-      { body: '<!-- QUOTA_FLOOR_LEASE v1 kind=repair subject=pr-1 owner=bad value -->' },
-    ], { nowSec: 1_000 });
-    expect(ledger.ok).toBe(false);
-    expect(ledger.activeLeases).toEqual([]);
+  it('counts only unexpired leases', async () => {
+    update = 1;
+    entries = [{ kind: 'repair', subject: 'pr-456', owner: 'repair:pr-456:run-2:1', expiresAt: 999 }];
+    expect(await transactQuotaFloor({ ...candidate, ttlSec: 60, evaluate: (leases: unknown[]) => {
+      expect(leases).toEqual([]);
+      return { admit: true, reason: 'quota available' };
+    } })).toMatchObject({ ok: true, acquired: true });
+    expect(entries).toEqual([{ kind: candidate.kind, subject: candidate.subject, owner, expiresAt: 1_060 }]);
   });
 
-  it('fails closed when an owner is reused for a second active lease', () => {
-    const duplicate = quotaFloorLeaseMarker({
-      kind: 'repair',
-      subject: 'pr-456',
-      owner: 'repair:pr-456:run-1:1',
-      expiresAt: 3_000,
-    });
-    const ledger = parseQuotaFloorLedger([
-      { body: quotaFloorLeaseMarker({
-        kind: 'repair', subject: 'pr-123', owner: 'repair:pr-456:run-1:1', expiresAt: 2_000,
-      }) },
-      { body: duplicate },
-    ], { nowSec: 1_000 });
-    expect(ledger.ok).toBe(false);
-    expect(ledger.activeLeases).toEqual([]);
+  it('fails closed on a malformed Firestore document', async () => {
+    update = 1;
+    malformed = true;
+    expect(await transactQuotaFloor(candidate)).toMatchObject({ ok: false });
+    expect(commits).toHaveLength(0);
   });
 
-  it('reuses one subject lease and rejects ambiguous concurrent reservations', () => {
-    const first = parseQuotaFloorLedger([{ body: lease }], { nowSec: 1_000 });
-    expect(quotaFloorLeaseDecision(first, { kind: 'issue-fix', subject: 'issue-123' }))
-      .toMatchObject({ admit: true, existing: { owner: 'issue-fix:issue-123:run-1:1' } });
+  it('fails closed when an owner is reused for a different subject', async () => {
+    update = 1;
+    entries = [{ kind: 'repair', subject: 'pr-456', owner: 'repair:pr-123:run-1:1', expiresAt: 2_000 }];
+    expect(await transactQuotaFloor(candidate)).toMatchObject({ ok: false });
+    expect(commits).toHaveLength(0);
+  });
 
-    const second = parseQuotaFloorLedger([
-      { body: lease },
-      { body: quotaFloorLeaseMarker({
-        kind: 'issue-fix', subject: 'issue-123', owner: 'issue-fix:issue-123:run-2:1', expiresAt: 3_000,
-      }) },
-    ], { nowSec: 1_000 });
-    expect(quotaFloorLeaseDecision(second, { kind: 'issue-fix', subject: 'issue-123' }))
-      .toMatchObject({ admit: false, reason: 'multiple active quota floor leases for subject' });
+  it('reuses one subject lease and rejects ambiguous reservations', async () => {
+    await transactQuotaFloor(candidate);
+    expect(await transactQuotaFloor(candidate)).toMatchObject({ ok: true, existing: true, owner });
+    entries = [...entries, { kind: candidate.kind, subject: candidate.subject, owner, expiresAt: 3_000 }];
+    expect(await transactQuotaFloor(candidate)).toMatchObject({ ok: false });
+    expect(commits).toHaveLength(1);
   });
 
   it('keeps the peer fairness rule deterministic and fail-closed', () => {
@@ -89,118 +107,33 @@ describe('shared quota-floor lease ledger', () => {
       .toMatchObject({ ok: false, hold: true });
   });
 
-  it('posts one lease comment and deletes that exact comment on release', () => {
-    const commands: string[][] = [];
-    const owner = quotaFloorLeaseOwner({ kind: 'repair', subject: 'pr-9', runId: 'run-9', attempt: '1' });
-    const acquired = acquireQuotaFloorLease({
-      repo: 'owner/repo', kind: 'repair', subject: 'pr-9', owner, expiresAt: quotaFloorLeaseExpiry(1_000, 60),
-      runCommand: (args) => { commands.push(args); return JSON.stringify({ id: 91 }); },
-    });
-    const released = releaseQuotaFloorLease({
-      repo: 'owner/repo', owner, commentId: acquired.commentId,
-      runCommand: (args) => { commands.push(args); },
-    });
-    expect(acquired.ok).toBe(true);
-    expect(released.ok).toBe(true);
-    expect(commands).toEqual([
-      [
-        'api', '--method', 'POST', `repos/owner/repo/issues/${QUOTA_FLOOR_LEDGER_ISSUE}/comments`, '--raw-field',
-        `body=${acquired.marker}`,
-      ],
-      [
-        'api', '--method', 'DELETE', 'repos/owner/repo/issues/comments/91',
-      ],
-    ]);
+  it('writes one lease and removes it by matching owner', async () => {
+    expect(await transactQuotaFloor(candidate)).toMatchObject({ ok: true, acquired: true });
+    expect(await transactQuotaFloor({ ...candidate, action: 'release' })).toMatchObject({ ok: true });
+    expect(commits).toHaveLength(2);
+    expect(entries).toEqual([]);
   });
 
-  it('fails closed when GitHub does not return the created comment id', () => {
-    expect(acquireQuotaFloorLease({
-      repo: 'owner/repo', kind: 'repair', subject: 'pr-9',
-      owner: 'repair:pr-9:run-9:1', expiresAt: 2_000,
-      runCommand: () => '{}',
-    })).toMatchObject({ ok: false, reason: expect.stringContaining('commentId') });
+  it('fails closed when Firestore does not return a commit receipt', async () => {
+    missingReceipt = true;
+    expect(await transactQuotaFloor(candidate)).toMatchObject({ ok: false });
   });
 
-  it('does not release a reservation reused from another run', () => {
-    const winnerOwner = quotaFloorLeaseOwner({ kind: 'issue-fix', subject: 'issue-123', runId: 'winner', attempt: '1' });
-    const marker = quotaFloorLeaseMarker({ kind: 'issue-fix', subject: 'issue-123', owner: winnerOwner, expiresAt: 2_000 });
-    const commands: string[][] = [];
-    const runJson = () => [{ id: 1, body: marker }];
-
-    expect(quotaFloorLeaseAdmission({
-      required: true,
-      action: 'acquire',
-      kind: 'issue-fix',
-      repo: 'owner/repo',
-      subject: 'issue-123',
-      nowSec: 1_000,
-      runId: 'loser',
-      attempt: '1',
-      runJson,
-      runCommand: (args) => { commands.push(args); },
-    })).toMatchObject({ admit: true, acquired: false, owned: false, reused: true, owner: winnerOwner });
-    expect(commands).toHaveLength(0);
-
-    expect(quotaFloorLeaseAdmission({
-      required: true,
-      action: 'release',
-      kind: 'issue-fix',
-      repo: 'owner/repo',
-      subject: 'issue-123',
-      owner: winnerOwner,
-      nowSec: 1_000,
-      runId: 'loser',
-      attempt: '1',
-      runJson,
-      runCommand: (args) => { commands.push(args); },
-    })).toMatchObject({ admit: false, reason: 'quota floor release owner mismatch' });
-    expect(commands).toHaveLength(0);
+  it('does not release a lease owned by another run', async () => {
+    await transactQuotaFloor(candidate);
+    const loser = { ...admission, runId: 'loser' };
+    expect(await quotaFloorLeaseAdmission(loser)).toMatchObject({ admit: false });
+    expect(await quotaFloorLeaseAdmission({ ...loser, action: 'release' })).toMatchObject({ admit: false });
+    expect(commits).toHaveLength(1);
   });
 
-  it('gates provider work and releases only a lease acquired by the current run', () => {
-    const owner = quotaFloorLeaseOwner({ kind: 'issue-fix', subject: 'issue-123', runId: 'run-1', attempt: '1' });
-    const marker = quotaFloorLeaseMarker({ kind: 'issue-fix', subject: 'issue-123', owner, expiresAt: 2_000 });
-    const commands: string[][] = [];
-
-    expect(quotaFloorLeaseAdmission({
-      required: true,
-      action: 'acquire',
-      kind: 'issue-fix',
-      repo: 'owner/repo',
-      subject: 'issue-123',
-      nowSec: 1_000,
-      runId: 'run-1',
-      attempt: '1',
-      runJson: () => [],
-      runCommand: (args) => { commands.push(args); return JSON.stringify({ id: 77 }); },
-    })).toMatchObject({ admit: true, acquired: true, owned: true, reused: false, owner });
-    expect(commands).toHaveLength(1);
-
-    expect(quotaFloorLeaseAdmission({
-      required: true,
-      action: 'release',
-      kind: 'issue-fix',
-      repo: 'owner/repo',
-      subject: 'issue-123',
-      owner,
-      nowSec: 1_000,
-      runId: 'run-1',
-      attempt: '1',
-      runJson: () => [{ id: 1, body: marker }],
-      runCommand: (args) => { commands.push(args); },
-    })).toMatchObject({ admit: true, reason: 'lease released' });
-    expect(commands).toHaveLength(2);
-    expect(commands[1]).toEqual(['api', '--method', 'DELETE', 'repos/owner/repo/issues/comments/1']);
-
-    expect(quotaFloorLeaseAdmission({
-      required: true,
-      action: 'release',
-      kind: 'issue-fix',
-      repo: 'owner/repo',
-      subject: 'issue-123',
-      owner: 'issue-fix:issue-123:other:1',
-      nowSec: 1_000,
-      runJson: () => [{ id: 1, body: marker }],
-    })).toMatchObject({ admit: false, reason: 'quota floor release owner mismatch' });
+  it('adopts a drainer reservation and releases it from the admitted run', async () => {
+    const drainerOwner = 'issue-fix:issue-123:drainer-123:1';
+    await transactQuotaFloor({ ...candidate, owner: drainerOwner, action: 'reserve' });
+    expect(await quotaFloorLeaseAdmission(admission)).toMatchObject({ admit: true, acquired: true, owned: true, reused: true, owner });
+    expect(await transactQuotaFloor({ ...candidate, owner: drainerOwner, action: 'release' })).toMatchObject({ ok: false });
+    expect(await quotaFloorLeaseAdmission({ ...admission, action: 'release' })).toMatchObject({ admit: true, reason: 'lease released' });
+    expect(commits).toHaveLength(3);
+    expect(entries).toEqual([]);
   });
 });
