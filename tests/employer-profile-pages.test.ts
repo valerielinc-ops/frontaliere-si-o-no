@@ -570,8 +570,8 @@ describe('employerProfilePagesPlugin', () => {
   it('keeps the repeated profile payload bounded while exposing the live total', () => {
     const source = fs.readFileSync(path.resolve(__dirname, '../build-plugins/employerProfilePagesPlugin.ts'), 'utf8');
     expect(source).toContain('const MAX_JOBS_LISTED = JOBLIST_AD_EVERY_N * JOBLIST_AD_MAX_PER_LIST + 1;');
-    expect(source).toContain('const localeGroup = selectProfileLocaleInventory(group, locale);');
-    expect(source).toContain('const listed = filterJobsToActiveDetails(localeGroup, jobSitemapAllowlist)');
+    expect(source).toContain('selectProfileLocaleInventory(group, locale),\n            locale,\n            jobSitemapAllowlist,');
+    expect(source).toContain('const listed = localeGroup.slice(0, MAX_JOBS_LISTED);');
     expect(source).toContain('const liveActive = localeGroup.length;');
     expect(source).toContain('${esc(JOBS_HEADING[locale](name, profile.activeJobs))}');
   });
@@ -874,6 +874,48 @@ describe('employerProfilePagesPlugin', () => {
         .find((script) => script['@type'] === 'ItemList');
       expect(itemList.numberOfItems).toBe(13);
       expect(itemList.itemListElement).toHaveLength(13);
+    } finally {
+      setJobSitemapAllowlist(null);
+    }
+  });
+
+  it('keeps an English profile aligned when the active-detail allowlist has English routes only', async () => {
+    const jobs = JSON.parse(fs.readFileSync(path.join(root, 'data', 'jobs.json'), 'utf-8')) as Array<Record<string, unknown>>;
+    const englishOnlyRows = jobs.filter((candidate) => String(candidate.id ?? '').startsWith('english-only-'));
+    expect(englishOnlyRows).toHaveLength(3);
+    const allowlist = new Set(englishOnlyRows.map((rawJob) => {
+      const normalized = normalizeListingIdentity(rawJob as any);
+      return `${BASE_URL}${buildCanonicalJobDetailPath('en', normalized, normalized.slug)}`;
+    }));
+
+    setJobSitemapAllowlist(allowlist);
+    try {
+      const plugin = employerProfilePagesPlugin(root) as unknown as { closeBundle: () => Promise<void> };
+      await plugin.closeBundle();
+
+      const english = read('en/aziende/english-only-co/index.html');
+      expect(english).toContain('3 open jobs');
+      expect(english).toContain('English role 1');
+      const englishItemList = [...english.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]))
+        .find((script) => script['@type'] === 'ItemList');
+      expect(englishItemList.numberOfItems).toBe(3);
+      expect(englishItemList.itemListElement).toHaveLength(3);
+
+      // The post-consumer gets the same locale-specific URL population. It
+      // must retain the cards/ItemList whose locale is admitted even though
+      // the other three locale routes are absent from this allowlist.
+      const filtered = filterEmployerProfileJobLinks(english, allowlist);
+      expect((filtered.match(/class="jc-card"/g) ?? []).length).toBe(3);
+      const filteredItemList = [...filtered.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]))
+        .find((script) => script['@type'] === 'ItemList');
+      expect(filteredItemList.numberOfItems).toBe(3);
+      expect(filteredItemList.itemListElement).toHaveLength(3);
+
+      const italian = read('aziende/english-only-co/index.html');
+      expect(italian).toContain('English Only Co ha attualmente 0 posizioni aperte');
+      expect(italian).not.toContain('English role 1');
     } finally {
       setJobSitemapAllowlist(null);
     }

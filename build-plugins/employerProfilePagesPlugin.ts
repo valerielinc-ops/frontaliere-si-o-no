@@ -433,26 +433,26 @@ function jobDetailPath(job: CorpusJob, locale: Locale): string {
   return buildCanonicalJobDetailPath(locale, job, slug);
 }
 
-/** The producer's all-locale allowlist is the source of truth for every
- * localized card. A null registry means the employer emitter is ahead of the
- * jobs producer in the closeBundle lifecycle; the post-emission consumer
- * applies the same predicate once the producer has published it. */
+/** The producer's localized allowlist is the source of truth for a profile
+ * locale. A null registry means the employer emitter is ahead of the jobs
+ * producer in the closeBundle lifecycle; the post-emission consumer applies
+ * the same exact-URL predicate once the producer has published it. */
 function isJobInActiveDetailRegistry(
   job: CorpusJob,
+  locale: Locale,
   allowlist: ReadonlySet<string> | null,
 ): boolean {
   if (allowlist === null) return true;
-  return LOCALES.every((locale) => {
-    const detail = jobDetailPath(job, locale);
-    return detail !== '' && isAllowlistedJobHref(`${BASE_URL}${detail}`, allowlist);
-  });
+  const detail = jobDetailPath(job, locale);
+  return detail !== '' && isAllowlistedJobHref(`${BASE_URL}${detail}`, allowlist);
 }
 
 function filterJobsToActiveDetails(
   jobs: readonly CorpusJob[],
+  locale: Locale,
   allowlist: ReadonlySet<string> | null,
 ): CorpusJob[] {
-  return jobs.filter((job) => isJobInActiveDetailRegistry(job, allowlist));
+  return jobs.filter((job) => isJobInActiveDetailRegistry(job, locale, allowlist));
 }
 
 /** Per-locale sentence builders for the intro prose — one map, shared assembly
@@ -881,8 +881,9 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       // Both profile counts and prose must start from one all-canton inventory:
       // retired/expired/fixture/non-listing/thin detail records and duplicate
       // stable IDs are removed before any aggregates are derived. The active
-      // detail producer runs later in the serialized build, so the post-pass
-      // allowlist can only further narrow this source set when it is available.
+      // detail producer runs later in the serialized build; its optional
+      // allowlist is applied only after locale-specific eligibility, never as
+      // a global pre-group filter that could make another locale disappear.
       // `jobs` is a `let` and dropped right after the grouping loop: `bySlug`
       // holds every job object we still need, so keeping a second reference to
       // the 12.6k-entry array alive for the rest of closeBundle only makes the
@@ -890,9 +891,6 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       let jobs: CorpusJob[] | null = loadJobsJson<CorpusJob>(rootDir);
       let profileInventory = selectEmployerProfileInventory(jobs, resolveJobCanton);
       const jobSitemapAllowlist = getJobSitemapAllowlist();
-      if (jobSitemapAllowlist !== null) {
-        profileInventory = filterJobsToActiveDetails(profileInventory, jobSitemapAllowlist);
-      }
       const bySlug = groupJobsByEmployerSlug(profileInventory);
       profileInventory = [];
       jobs = null;
@@ -1095,13 +1093,16 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         // page never points an alternate at a noindex sibling (reviewer
         // adversarial check). Rendering is reused in the emit loop below.
         const rendered = LOCALES.map((locale) => {
-          const localeGroup = selectProfileLocaleInventory(group, locale);
+          const localeGroup = filterJobsToActiveDetails(
+            selectProfileLocaleInventory(group, locale),
+            locale,
+            jobSitemapAllowlist,
+          );
           // Every current fact on a locale profile comes from the same active
           // detail population as its cards and ItemList. Translation-pending
           // rows that jobs SEO withholds in this locale cannot inflate its
           // count, salary, location summary or generated prose.
-          const listed = filterJobsToActiveDetails(localeGroup, jobSitemapAllowlist)
-            .slice(0, MAX_JOBS_LISTED);
+          const listed = localeGroup.slice(0, MAX_JOBS_LISTED);
           const liveActive = localeGroup.length;
           const liveProfile = deriveEmployerProfileFacts(slug, localeGroup, {
             salarySummary: reportedSalarySummary,
