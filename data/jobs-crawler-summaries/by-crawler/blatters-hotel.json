@@ -1,30 +1,102 @@
 {
   "key": "blatters-hotel",
   "label": "Blatter",
-  "generatedAt": "2026-12-19T21:18:38.045Z",
-  "total": 0,
-  "discovered": 0,
-  "parsed": 0,
+  "generatedAt": "2026-12-20T22:19:35.765Z",
+  "total": 1,
+  "discovered": 1,
+  "parsed": 1,
   "lastFetchOutcome": null,
-  "fetchReceipt": null,
+  "fetchReceipt": {
+    "specKey": "blatters-hotel",
+    "seedUrls": [
+      "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340?intcid=autosuggest-company-4340"
+    ],
+    "phase": "detail",
+    "pages": 2,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340?intcid=autosuggest-company-4340"
+      },
+      {
+        "status": 200,
+        "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/commis-de-rang-f%C3%BCr-die-wintersaison-4037731?rltr=comp"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": null
+  },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 0,
-  "resurrectedJobs": 0,
+  "written": 1,
+  "detailCandidates": 1,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "resurrectedJobs": 1,
   "resurrectedWindowDays": 7,
-  "authoritativeEmptySnapshot": true,
-  "newCount": 0,
+  "authoritativeEmptySnapshot": false,
+  "newCount": 1,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 1713,
-  "avgDurationMs": 1713,
+  "durationMs": 6274,
+  "avgDurationMs": 6274,
   "durationHistory": [
-    1713
+    6274
   ],
-  "newJobs": [],
+  "newJobs": [
+    {
+      "id": "blatters-hotel-d039008de76a",
+      "slug": "commis-de-rang-m-w-d-per-la-wintersaison-blatter-arosa",
+      "company": "Blatter",
+      "companyKey": "blatters-hotel",
+      "companyDomain": "hotelcareer.ch",
+      "title": "Commis de Rang (m/w) für die Wintersaison",
+      "location": "Arosa",
+      "canton": "GR",
+      "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/commis-de-rang-f%C3%BCr-die-wintersaison-4037731?rltr=comp",
+      "source": "Blatter's Arosa Hotel Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-20T22:19:28.974Z",
+      "addressLocality": "Arosa",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "hospitality",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-19",
+      "postedDate": "2026-12-19",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/commis-de-rang-f%C3%BCr-die-wintersaison-4037731?rltr=comp",
+      "needsRetranslation": true,
+      "salaryMin": 62000,
+      "salaryMax": 78000,
+      "salarySource": "estimated",
+      "postalCode": "7050",
+      "streetAddress": "Arosa",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-19T22:19:28.974Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T07:12:17.273Z",
+      "_qualityScore": 91,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 19,
+        "completeness": 25
+      }
+    }
+  ],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }

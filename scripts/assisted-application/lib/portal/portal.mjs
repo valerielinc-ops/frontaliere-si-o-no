@@ -1,5 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { DECISION_SINK_CORRELATION_VERSION, DECISION_SINK_TELEMETRY_VERSION } from '../../../../functions/src/lib/decisionModel.js';
+import { isPostingDocumentUrl } from '../../../../functions/src/lib/postingDocumentUrl.js';
+
+export { isPostingDocumentUrl } from '../../../../functions/src/lib/postingDocumentUrl.js';
 import { APPLICATION_EXISTS_REASON, applicationExistsRoute, vacancyBoundToOrder } from '../../../../functions/src/lib/applicationExistsReconciliation.js';
 import { isRateLimitStatus, parseRetryAfterMs } from '../../../../functions/src/lib/retryAfter.js';
 import { hasAddressContextOwnership } from '../../../../functions/src/lib/addressContextContract.js';
@@ -7932,22 +7935,6 @@ export function hasReadOnlyVacancyEvidence(pageText, job = {}, { pageTitle = '' 
     && postingMatch(pageTitle, { ...job, company }) === 'match');
 }
 
-/**
- * A posting published as a document, not as a page: an official PDF notice
- * (ECAM's «Concorso generale permanente», CVRDEqJ3, 2026-11-11). A browser
- * shows it in its PDF viewer, with no text the runner can read and no Apply
- * control: the notice itself says to apply «tramite l'apposito modulo online»
- * on the employer's site.
- */
-export function isPostingDocumentUrl(value) {
-  try {
-    const url = new URL(String(value || ''));
-    return url.protocol === 'https:' && !url.username && !url.password && /\.pdf$/i.test(url.pathname);
-  } catch {
-    return false;
-  }
-}
-
 function sameDocumentAddress(first, second, baseUrl = '') {
   try {
     const one = new URL(String(first || ''), baseUrl || undefined);
@@ -8037,7 +8024,7 @@ export function postingDocumentHostBound(snapshot = {}, { pageUrl = '', postingU
 
 /** The posting document's text, read as the crawler reads it (pdf-job-content.mjs); null when it has none. */
 export async function readPostingDocument(url, { fetchImpl = fetch } = {}) {
-  if (!isPostingDocumentUrl(url)) return null;
+  if (!isPostingDocumentUrl(url) || !linksPdfDocument(url)) return null;
   const { extractPdfJobContentFromUrl } = await import('../../../lib/pdf-job-content.mjs');
   const result = await extractPdfJobContentFromUrl(url, { fetchImpl, proxyRescue: false, timeoutMs: 30_000 });
   const text = String(result?.rawText || result?.text || '');

@@ -1,16 +1,16 @@
 {
   "key": "agroscope",
   "label": "Agroscope",
-  "generatedAt": "2026-12-19T22:48:59.124Z",
+  "generatedAt": "2026-12-20T22:29:44.673Z",
   "total": 8,
   "newCount": 0,
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 7,
-  "durationMs": 101476,
-  "avgDurationMs": 101476,
+  "durationMs": 68258,
+  "avgDurationMs": 68258,
   "durationHistory": [
-    101476
+    68258
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -46,7 +46,7 @@
       "currency": "CHF",
       "salarySource": "reported",
       "streetAddress": "Wädenswil",
-      "crawledAt": "2026-12-19T22:48:58.241Z",
+      "crawledAt": "2026-12-20T22:29:44.215Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
@@ -93,7 +93,7 @@
       "salaryMax": 159000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-19T22:48:58.241Z",
+      "crawledAt": "2026-12-20T22:29:44.215Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
@@ -138,7 +138,7 @@
       "salaryMax": 126000,
       "currency": "CHF",
       "salarySource": "reported",
-      "crawledAt": "2026-12-19T22:48:58.241Z",
+      "crawledAt": "2026-12-20T22:29:44.215Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
@@ -183,7 +183,7 @@
       "salaryMax": 159000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-19T22:48:58.241Z",
+      "crawledAt": "2026-12-20T22:29:44.215Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
@@ -228,7 +228,7 @@
       "salaryMax": 159000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-19T22:48:58.241Z",
+      "crawledAt": "2026-12-20T22:29:44.215Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Wädenswil",
       "streetAddressSource": "to-enrich",
@@ -273,7 +273,7 @@
       "salaryMax": 159000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-19T22:48:58.241Z",
+      "crawledAt": "2026-12-20T22:29:44.215Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
@@ -318,7 +318,7 @@
       "salaryMax": 159000,
       "currency": "CHF",
       "salarySource": "reported",
-      "crawledAt": "2026-12-19T22:48:58.241Z",
+      "crawledAt": "2026-12-20T22:29:44.215Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Reckenholz",
       "streetAddressSource": "to-enrich",
@@ -356,7 +356,7 @@
       "datePosted": "2026-10-15T12:46:19Z",
       "postedDate": "2026-10-15T12:46:19Z",
       "postingDateSource": "reported",
-      "validThrough": "2027-01-18T22:48:58.241Z",
+      "validThrough": "2027-01-19T22:29:44.215Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "agroscope-ec30730dbde1",
@@ -368,7 +368,7 @@
       "streetAddress": "Posieux",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-19T22:48:58.241Z",
+      "crawledAt": "2026-12-20T22:29:44.215Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/lernende-als-chemielaborant-in-efz/6c9743ee-85c1-4336-b01c-b65604db4ddf",
       "city": "Wädenswil",
@@ -381,5 +381,5 @@
       }
     }
   ],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }

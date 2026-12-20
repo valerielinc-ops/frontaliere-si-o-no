@@ -1582,7 +1582,7 @@ describe('CTA on the static company hubs /cerca-lavoro-.../ (#8105)', () => {
     expect(readRepoFile('build-plugins/shared/buildSignals.ts'))
       .toContain('readonly companyKey: string | null;');
     expect(readRepoFile('build-plugins/employerProfilePagesPlugin.ts'))
-      .toContain('companyKey: profile.companyKey ?? null');
+      .toContain('companyKey: liveProfile.companyKey ?? null');
   });
 
   it('keeps hub/profile slugs aligned and falls back to the canonical hub slug', () => {
@@ -1685,7 +1685,7 @@ describe('the three deferred items (#5012 — closing the «Non implementato» l
     expect(plugin).toContain("'employer-job-counts.json'");
     // Only slugs that got a page: a count linking to a 404 is worse than none.
     expect(plugin).toContain('employerJobCounts.set(slug, liveActive)');
-    expect(plugin).toContain('employerJobCounts.set(slug, rec.activeJobs)');
+    expect(plugin).toContain('employerJobCounts.set(slug, localeRecord.activeJobs)');
     // dist/data/ is the prefix deploy-it-pages-prep.sh syncs to R2 (max-age=600).
     expect(plugin).toContain("np.join(distDir, 'data')");
 

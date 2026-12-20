@@ -1,7 +1,7 @@
 {
   "crawlerKey": "csc-costruzioni",
-  "assembledAt": "2026-12-19T21:08:05.689Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T22:00:04.119Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "company-sja65e",
@@ -24,7 +24,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "csc-costruzioni-sa",
       "companyDomain": "csc-sa.ch",
-      "crawledAt": "2026-12-19T21:06:22.826Z",
+      "crawledAt": "2026-12-20T21:57:28.564Z",
       "firstSeenAt": "2026-12-02T15:00:05.871Z",
       "titleByLocale": {
         "it": "Junior Accountant di cantiere",
@@ -88,7 +88,7 @@
       },
       "streetAddress": "Via Pioda 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T21:06:22.826Z",
+      "validThrough": "2027-01-19T21:57:28.564Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior"
     },
@@ -120,7 +120,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "csc-costruzioni-sa",
       "companyDomain": "csc-sa.ch",
-      "crawledAt": "2026-12-19T21:06:22.826Z",
+      "crawledAt": "2026-12-20T21:57:28.564Z",
       "firstSeenAt": "2026-10-29T16:15:31.347Z",
       "titleByLocale": {
         "it": "Assistente di Qualità - MEP",
@@ -198,7 +198,7 @@
       },
       "streetAddress": "Via Pioda 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T21:06:22.826Z",
+      "validThrough": "2027-01-27T21:57:28.564Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://app.ncoreplat.com/jobposition/814898/quality-assistant-mep-ch/csc-costruzioni-sa",
       "experienceLevel": "junior"
@@ -231,7 +231,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "csc-costruzioni-sa",
       "companyDomain": "csc-sa.ch",
-      "crawledAt": "2026-12-19T21:06:22.826Z",
+      "crawledAt": "2026-12-20T21:57:28.564Z",
       "firstSeenAt": "2026-10-29T16:15:31.347Z",
       "titleByLocale": {
         "it": "Electrical Ingegnere",
@@ -323,7 +323,7 @@
       },
       "streetAddress": "Via Pioda 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T21:06:22.826Z",
+      "validThrough": "2027-01-27T21:57:28.564Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://app.ncoreplat.com/jobposition/813792/electrical-engineer-ch/csc-costruzioni-sa",
       "experienceLevel": "mid"
@@ -356,7 +356,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "csc-costruzioni-sa",
       "companyDomain": "csc-sa.ch",
-      "crawledAt": "2026-12-19T21:06:22.826Z",
+      "crawledAt": "2026-12-20T21:57:28.564Z",
       "firstSeenAt": "2026-10-29T16:15:31.347Z",
       "titleByLocale": {
         "it": "Tecnico Opere in Sotterraneo",
@@ -427,7 +427,7 @@
       },
       "streetAddress": "Via Pioda 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T21:06:22.826Z",
+      "validThrough": "2027-01-19T21:57:28.564Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://app.ncoreplat.com/jobposition/813007/tecnico-opere-in-sotterraneo-ch/csc-costruzioni-sa",
       "experienceLevel": "senior"
@@ -460,7 +460,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "csc-costruzioni-sa",
       "companyDomain": "csc-sa.ch",
-      "crawledAt": "2026-12-19T21:06:22.826Z",
+      "crawledAt": "2026-12-20T21:57:28.564Z",
       "firstSeenAt": "2026-12-03T21:17:37.336Z",
       "titleByLocale": {
         "en": "Technical Office Engineer",
@@ -521,9 +521,94 @@
       "addressRegion": "GE",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:06:22.826Z",
+      "validThrough": "2027-03-03T21:57:28.564Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid"
+    },
+    {
+      "id": "company-ega1k",
+      "slug": "business-sviluppatore-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k",
+      "company": "CSC Costruzioni SA",
+      "title": "Business Developer – Suisse Romande & Suisse Alémanique",
+      "location": "Lugano",
+      "canton": "TI",
+      "category": "tech",
+      "contract": "temporary",
+      "currency": "CHF",
+      "description": "CSC Costruzioni SA, membre du groupe international WeBuild, est une entreprise basée à Lugano et active en Suisse depuis plus de 60 ans dans la construction de projets complexes et durables. Grâce au soutien et à l'expertise de WeBuild, acteur mondial de premier plan dans le secteur de la construction, CSC allie solidité, innovation et savoir-faire international. Avec plus de 300 collaborateurs et plus de 20 projets en cours, nous contribuons au développement d'infrastructures modernes et de haute qualité à travers toute la Suisse.\n\nPosition : Business Developer\n\nRattachement : Relevant du directeur général de CSC et fonctionnellement rattaché à la direction commerciale de Webuild\n\nLocalisation : Lausanne\n\nMission\n\nLe Business Developer a pour mission de développer et consolider la présence de CSC sur les marchés de la Suisse romande et alémanique, en identifiant et sécurisant de nouvelles opportunités d’affaires.\n\nIl contribue activement à la croissance du portefeuille projets en assurant un positionnement stratégique en amont des appels d’offres.\n\nResponsabilités principales\n\nDéveloppement du marché et relations\n\n- Développer et maintenir des relations stratégiques avec les clients institutionnels et privés, les concepteurs, les partenaires et les principaux acteurs locaux\n\n- Agir comme point de référence local pour CSC afin d’assurer l’accès aux informations de marché\n\n- Promouvoir l’image et le positionnement de CSC sur le territoire suisse\n\n- Contribuer à la définition de stratégies de partenariat et de potentielles joint-ventures\n\n- Soutenir le directeur général dans la négociation préliminaire d’accords avec les partenaires\n\n- Assurer la liaison avec les activités de business development menées dans le Tessin, en garantissant une interface efficace avec le Business Developer régional, le directeur général et la Direction Commerciale Webuild\n\nIdentification des opportunités de marché\n\n- Assurer la veille du marché et identifier de nouvelles opportunités de développement\n\n- Contribuer à la sélection et à la qualification des initiatives commerciales (Long List) en coordination avec le directeur général\n\n- Garantir un accès en temps utile aux informations pertinentes sur les projets\n\n- Suivre les dynamiques concurrentielles et réglementaires du marché\n\n- Analyser les principaux acteurs locaux et l’évolution du marché\n\n- Fournir un retour structuré à la Direction sur les tendances et les opportunités\n\nSupport aux Appels d’offres\n\n- Fournir des contributions locales stratégiques aux activités de préqualification et de soumission d’offre\n\n- Se coordonner avec les équipes internes (engineering, bidding, procurement et contract) lors de la préparation des offres\n\n- Participer, le cas échéant, aux réunions avec les clients et les partenaires\n\nProfil requis\n\nExigences indispensables\n\n- Profil bien établi en Suisse romande, avec un réseau local bien structuré dans le secteur de la construction (infrastructures, génie civil, ingénierie)\n\n- Expérience dans le secteur de la construction d’infrastructures en Suisse\n\n- Excellente connaissance du territoire, des acteurs et des dynamiques du marché local\n\n- Français courant, connaissance d’au moins une autre langue nationale et de l’anglais\n\n- Excellentes compétences relationnelles et empathiques, avec capacité à développer des relations commerciales même sans expérience spécifique dans le rôle\n\n- Connaissance des lois suisses sur les marchés publics\n\nAtouts complémentaires\n\n- Formation en ingénierie civile ou disciplines similaires\n\n- Expérience dans des environnements internationaux ou au sein de groupes structurés\n\n- Connaissance de la réglementation relative aux travaux publics et au génie civil\n\nComplètent le profil\n\n- Esprit d’équipe et excellentes compétences en communication et relationnelles\n\n- Capacités organisationnelles et décisionnelles\n\n- Orientation résultats\n\n- Capacité à travailler avec intensité et flexibilité\n\n- Disponibilité pour des déplacements fréquents dans le pays\n\n#CSC #LI-LB2",
+      "requirements": [],
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://app.ncoreplat.com/jobposition/813701/business-developer-suisse-romande-amp-suisse-alemanique-ch/csc-costruzioni-sa",
+      "applyUrl": "https://app.ncoreplat.com/jobposition/813701/business-developer-suisse-romande-amp-suisse-alemanique-ch/csc-costruzioni-sa",
+      "source": "Company Careers Crawler",
+      "companyKey": "csc-costruzioni-sa",
+      "companyDomain": "csc-sa.ch",
+      "crawledAt": "2026-12-20T21:57:28.564Z",
+      "firstSeenAt": "2026-10-29T16:15:31.347Z",
+      "titleByLocale": {
+        "it": "Business Sviluppatore – Suisse Romande & Suisse Alémanique",
+        "en": "Business Developer – Suisse Romande & Suisse Alemanique",
+        "de": "Business Entwickler – Suisse Romande & Suisse Alémanique",
+        "fr": "Business Developer – Suisse Romande & Suisse Alémanique"
+      },
+      "descriptionByLocale": {
+        "it": "CSC Costruzioni SA, membro del gruppo internazionale WeBuild, è una società con sede a Lugano attiva in Svizzera da oltre 60 anni nella costruzione di progetti complessi e sostenibili. Con il supporto e l'esperienza di WeBuild, leader mondiale nel settore delle costruzioni, CSC combina forza, innovazione e competenze internazionali. Con oltre 300 dipendenti e oltre 20 progetti in corso, contribuiamo allo sviluppo di infrastrutture moderne e di alta qualità in tutta la Svizzera.\n\nPosizione: Business Developer\n\nLinkage: Resoconto al Direttore Generale del CSC e collegato in modo funzionale alla Direzione aziendale di Webuild\n\nPosizione: Losanna\n\nMissione\n\nLa missione di Business Developer è quella di sviluppare e consolidare la presenza del CSC nei mercati della Svizzera francofona e tedesca identificando e garantendo nuove opportunità di business.\n\nContribuisce attivamente alla crescita del portafoglio di progetti garantendo un posizionamento strategico a monte delle offerte.\n\nResponsabilità chiave\n\nSviluppo del mercato e relazioni\n\n- Sviluppare e mantenere relazioni strategiche con clienti istituzionali e privati, designer, partner e principali stakeholder locali\n\n- Atto come punto di riferimento locale per CCS per garantire l'accesso alle informazioni di mercato\n\n- Promuovere l'immagine e il posizionamento del CSC sul territorio svizzero\n\n- Contribuire allo sviluppo di strategie di partenariato e potenziali joint venture\n\n- Sostenere il Direttore Generale nella negoziazione preliminare di accordi con i partner\n\n- Liaise con le attività di sviluppo commerciale in Ticino, assicurando un'interfaccia efficace con il Regional Business Developer, il Managing Director e la Webuild Sales Direzione\n\nIdentificazione delle opportunità di mercato\n\n- Assicurare la vigilanza sul mercato e identificare nuove opportunità di sviluppo\n\n- Contribuire alla selezione e alla qualificazione delle iniziative di business (Long List) in coordinamento con il Direttore Esecutivo\n\n- Garantire un accesso tempestivo alle informazioni relative ai progetti\n\n- Monitorare le dinamiche di mercato competitive e regolamentari\n\n- Analizzare i principali attori locali e gli sviluppi del mercato\n\n- Fornire un feedback strutturato alla Direzione su tendenze e opportunità\n\nSupporto per tender\n\n- Fornire contributi locali strategici alle attività di prequalifica e di gara\n\n- Coordinamento con le squadre interne (ingegneria, offerta, appalti e contratto) quando si preparano le offerte\n\n- Partecipare, se del caso, alle riunioni con clienti e partner\n\nProfilo richiesto\n\nRequisiti essenziali\n\n- Ben consolidato profilo in Svizzera francofona, con una ben strutturata rete locale nel settore delle costruzioni (infrastruttura, ingegneria civile, ingegneria)\n\n- Esperienza nella costruzione di infrastrutture in Svizzera\n\n- Ottima conoscenza del territorio, degli attori e delle dinamiche di mercato locali\n\n- Francese attuale, conoscenza di almeno un'altra lingua nazionale e inglese\n\n- Eccellente capacità relazionali ed empatiche, con capacità di sviluppare relazioni commerciali anche senza esperienza specifica nel ruolo\n\n- Conoscenza delle leggi sugli appalti pubblici svizzere\n\nAttività complementari\n\n- Formazione di ingegneria civile o discipline simili\n\n- Esperienza in ambienti internazionali o in gruppi strutturati\n\n- Conoscenza delle opere pubbliche e dei regolamenti di ingegneria civile\n\nProfilo completo\n\n- Spirito di squadra e eccellenti capacità di comunicazione e di relazione\n\n- Capacità organizzative e decisionali\n\n- Risultati dell'orientamento\n\n- Capacità di lavorare con intensità e flessibilità\n\n- Disponibilità per frequenti viaggi domestici\n\n#CSC #LI-LB2",
+        "en": "CSC Costruzioni SA, a member of the international group WeBuild, is a Lugano-based company active in Switzerland for over 60 years in the construction of complex and sustainable projects. With the support and expertise of WeBuild, a leading global player in the construction sector, CSC combines strength, innovation and international expertise. With more than 300 employees and over 20 ongoing projects, we contribute to the development of modern and high-quality infrastructure throughout Switzerland.\n\nPosition : Business Developer\n\nLinkage: Reporting to the Director General of CSC and functionally attached to Webuild's Business Directorate\n\nLocation: Lausanne\n\nMission\n\nBusiness Developer's mission is to develop and consolidate CSC's presence in the markets of French-speaking and German-speaking Switzerland by identifying and securing new business opportunities.\n\nIt actively contributes to the growth of the project portfolio by ensuring a strategic positioning upstream of tenders.\n\nKey responsibilities\n\nMarket development and relations\n\n- Develop and maintain strategic relationships with institutional and private clients, designers, partners and key local stakeholders\n\n- Act as a local reference point for CCS to ensure access to market information\n\n- Promote the image and positioning of CSC on Swiss territory\n\n- Contribute to the development of partnership strategies and potential joint ventures\n\n- Support the Director General in the preliminary negotiation of agreements with partners\n\n- Liaise with business development activities in Ticino, ensuring an effective interface with the Regional Business Developer, the Managing Director and the Webuild Sales Directorate\n\nIdentification of market opportunities\n\n- Ensure market watch and identify new development opportunities\n\n- Contribute to the selection and qualification of business initiatives (Long List) in coordination with the Executive Director\n\n- Ensuring timely access to relevant project information\n\n- Monitor competitive and regulatory market dynamics\n\n- Analyse the main local players and market developments\n\n- Provide structured feedback to the Directorate on trends and opportunities\n\nTender support\n\n- Providing strategic local contributions to pre-qualification and tender activities\n\n- Coordinate with internal teams (engineering, biding, procurement and contract) when preparing offers\n\n- Participate, as appropriate, in meetings with clients and partners\n\nProfile required\n\nEssential requirements\n\n- Well-established profile in French-speaking Switzerland, with a well-structured local network in the construction sector (infrastructure, civil engineering, engineering)\n\n- Experience in infrastructure construction in Switzerland\n\n- Excellent knowledge of territory, actors and local market dynamics\n\n- Current French, knowledge of at least one other national language and English\n\n- Excellent relational and empathic skills, with ability to develop business relationships even without specific experience in the role\n\n- Knowledge of Swiss public procurement laws\n\nComplementary assets\n\n- Civil engineering training or similar disciplines\n\n- Experience in international environments or in structured groups\n\n- Knowledge of public works and civil engineering regulations\n\nComplete profile\n\n- Team spirit and excellent communication and relationship skills\n\n- Organizational and decision-making capacities\n\n- Results orientation\n\n- Ability to work with intensity and flexibility\n\n- Availability for frequent domestic travel\n\n#CSC #LI-LB2",
+        "de": "CSC Costruzioni SA, ein Mitglied der internationalen Gruppe WeBuild, ist ein in Lugano ansässiges Unternehmen, das seit über 60 Jahren in der Schweiz im Bau komplexer und nachhaltiger Projekte tätig ist. Mit der Unterstützung und Expertise von WeBuild, einem führenden Global Player im Bausektor, vereint CSC Stärke, Innovation und internationale Expertise. Mit mehr als 300 Mitarbeitern und über 20 laufenden Projekten tragen wir zur Entwicklung moderner und hochwertiger Infrastruktur in der ganzen Schweiz bei.\n\nPosition: Business Developer\n\nVerknüpfung: Berichterstattung an den Generaldirektor von CSC und funktional an die Geschäftsdirektion von Webuild angeschlossen\n\nStandort: Lausanne\n\nMission\n\nDie Mission von Business Developer ist es, die Präsenz von CSC in den Märkten der französischsprachigen und deutschsprachigen Schweiz zu entwickeln und zu festigen, indem neue Geschäftsmöglichkeiten identifiziert und gesichert werden.\n\nSie trägt aktiv zum Wachstum des Projektportfolios bei, indem sie eine strategische Positionierung vor Ausschreibungen sicherstellt.\n\nHauptzuständigkeiten\n\nMarktentwicklung und -beziehungen\n\n- Entwicklung und Pflege strategischer Beziehungen zu institutionellen und privaten Kunden, Designern, Partnern und wichtigen lokalen Stakeholdern\n\n- Als lokaler Bezugspunkt für CCS fungieren, um den Zugang zu Marktinformationen zu gewährleisten\n\n- Förderung des Images und der Positionierung von CSC auf Schweizer Territorium\n\n- Beitrag zur Entwicklung von Partnerschaftsstrategien und potenziellen Joint Ventures\n\n- Unterstützung des Generaldirektors bei der Vorverhandlung von Vereinbarungen mit Partnern\n\n- Verbindung mit Geschäftsentwicklungsaktivitäten in Tessin und Gewährleistung einer effektiven Schnittstelle zum regionalen Geschäftsentwickler, dem Geschäftsführer und der Vertriebsdirektion Webuild\n\nErmittlung von Marktchancen\n\n- Marktbeobachtung sicherstellen und neue Entwicklungsmöglichkeiten identifizieren\n\n- Beitrag zur Auswahl und Qualifizierung von Unternehmensinitiativen (Long List) in Abstimmung mit dem Exekutivdirektor\n\n- Gewährleistung eines zeitnahen Zugangs zu relevanten Projektinformationen\n\n- Überwachung der Wettbewerbs- und Regulierungsmarktdynamik\n\n- Analyse der wichtigsten lokalen Akteure und Marktentwicklungen\n\n- Strukturiertes Feedback an die Direktion zu Trends und Chancen\n\nUnterstützung bei Ausschreibungen\n\n- Bereitstellung strategischer lokaler Beiträge zu Vorqualifizierungs- und Ausschreibungsaktivitäten\n\n- Koordination mit internen Teams (Engineering, Bieter, Beschaffung und Vertrag) bei der Erstellung von Angeboten\n\n- Nehmen Sie gegebenenfalls an Treffen mit Kunden und Partnern teil\n\nProfil erforderlich\n\nGrundlegende Anforderungen\n\n- Etabliertes Profil in der französischsprachigen Schweiz, mit einem gut strukturierten lokalen Netzwerk im Bausektor (Infrastruktur, Tiefbau, Ingenieurwesen)\n\n- Erfahrung im Infrastrukturbau in der Schweiz\n\n- Ausgezeichnete Kenntnisse über Territorium, Akteure und lokale Marktdynamik\n\n- Aktuelles Französisch, Kenntnisse von mindestens einer anderen Landessprache und Englisch\n\n- Ausgezeichnete relationale und empathische Fähigkeiten, mit der Fähigkeit, Geschäftsbeziehungen auch ohne spezifische Erfahrung in der Rolle zu entwickeln\n\n- Kenntnisse des Schweizer Vergaberechts\n\nZusätzliche Vermögenswerte\n\n- Ingenieurausbildung oder ähnliche Disziplinen\n\n- Erfahrung im internationalen Umfeld oder in strukturierten Gruppen\n\n- Kenntnisse über öffentliche Bauarbeiten und Bauvorschriften\n\nVollständiges Profil\n\n- Teamgeist und ausgezeichnete Kommunikation und Beziehungsfähigkeiten\n\n- Organisations- und Entscheidungsfähigkeit\n\n- Ergebnisorientierung\n\n- Fähigkeit, mit Intensität und Flexibilität zu arbeiten\n\n- Verfügbarkeit für häufige Inlandsreisen\n\n#CSC #LI-LB2",
+        "fr": "CSC Costruzioni SA, membre du groupe international WeBuild, est une entreprise basée à Lugano et active en Suisse depuis plus de 60 ans dans la construction de projets complexes et durables. Grâce au soutien et à l'expertise de WeBuild, acteur mondial de premier plan dans le secteur de la construction, CSC allie solidité, innovation et savoir-faire international. Avec plus de 300 collaborateurs et plus de 20 projets en cours, nous contribuons au développement d'infrastructures modernes et de haute qualité à travers toute la Suisse.\n\nPosition : Business Developer\n\nRattachement : Relevant du directeur général de CSC et fonctionnellement rattaché à la direction commerciale de Webuild\n\nLocalisation : Lausanne\n\nMission\n\nLe Business Developer a pour mission de développer et consolider la présence de CSC sur les marchés de la Suisse romande et alémanique, en identifiant et sécurisant de nouvelles opportunités d’affaires.\n\nIl contribue activement à la croissance du portefeuille projets en assurant un positionnement stratégique en amont des appels d’offres.\n\nResponsabilités principales\n\nDéveloppement du marché et relations\n\n- Développer et maintenir des relations stratégiques avec les clients institutionnels et privés, les concepteurs, les partenaires et les principaux acteurs locaux\n\n- Agir comme point de référence local pour CSC afin d’assurer l’accès aux informations de marché\n\n- Promouvoir l’image et le positionnement de CSC sur le territoire suisse\n\n- Contribuer à la définition de stratégies de partenariat et de potentielles joint-ventures\n\n- Soutenir le directeur général dans la négociation préliminaire d’accords avec les partenaires\n\n- Assurer la liaison avec les activités de business development menées dans le Tessin, en garantissant une interface efficace avec le Business Developer régional, le directeur général et la Direction Commerciale Webuild\n\nIdentification des opportunités de marché\n\n- Assurer la veille du marché et identifier de nouvelles opportunités de développement\n\n- Contribuer à la sélection et à la qualification des initiatives commerciales (Long List) en coordination avec le directeur général\n\n- Garantir un accès en temps utile aux informations pertinentes sur les projets\n\n- Suivre les dynamiques concurrentielles et réglementaires du marché\n\n- Analyser les principaux acteurs locaux et l’évolution du marché\n\n- Fournir un retour structuré à la Direction sur les tendances et les opportunités\n\nSupport aux Appels d’offres\n\n- Fournir des contributions locales stratégiques aux activités de préqualification et de soumission d’offre\n\n- Se coordonner avec les équipes internes (engineering, bidding, procurement et contract) lors de la préparation des offres\n\n- Participer, le cas échéant, aux réunions avec les clients et les partenaires\n\nProfil requis\n\nExigences indispensables\n\n- Profil bien établi en Suisse romande, avec un réseau local bien structuré dans le secteur de la construction (infrastructures, génie civil, ingénierie)\n\n- Expérience dans le secteur de la construction d’infrastructures en Suisse\n\n- Excellente connaissance du territoire, des acteurs et des dynamiques du marché local\n\n- Français courant, connaissance d’au moins une autre langue nationale et de l’anglais\n\n- Excellentes compétences relationnelles et empathiques, avec capacité à développer des relations commerciales même sans expérience spécifique dans le rôle\n\n- Connaissance des lois suisses sur les marchés publics\n\nAtouts complémentaires\n\n- Formation en ingénierie civile ou disciplines similaires\n\n- Expérience dans des environnements internationaux ou au sein de groupes structurés\n\n- Connaissance de la réglementation relative aux travaux publics et au génie civil\n\nComplètent le profil\n\n- Esprit d’équipe et excellentes compétences en communication et relationnelles\n\n- Capacités organisationnelles et décisionnelles\n\n- Orientation résultats\n\n- Capacité à travailler avec intensité et flexibilité\n\n- Disponibilité pour des déplacements fréquents dans le pays\n\n#CSC #LI-LB2"
+      },
+      "requirementsByLocale": {},
+      "slugByLocale": {
+        "it": "business-sviluppatore-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k",
+        "en": "business-developer-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k",
+        "de": "business-entwickler-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k",
+        "fr": "business-developer-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k"
+      },
+      "sourceLang": "fr",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-developer-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "business-developer-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano"
+      ],
+      "salaryMin": 51500,
+      "salaryMax": 88000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 51500,
+          "maxValue": 88000,
+          "unitText": "YEAR"
+        }
+      },
+      "employmentType": "FULL_TIME",
+      "postalCode": "6900",
+      "addressLocality": "Lugano",
+      "addressRegion": "TI",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "CSC Costruzioni SA",
+        "streetAddress": "Via Pioda 5",
+        "postalCode": "6900",
+        "addressLocality": "Lugano",
+        "addressRegion": "TI",
+        "checkedAt": "2026-10-31T20:48:38.732Z"
+      },
+      "streetAddress": "Via Pioda 5",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-01-19T21:57:28.564Z",
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://app.ncoreplat.com/jobposition/813701/business-developer-suisse-romande-amp-suisse-alemanique-ch/csc-costruzioni-sa",
+      "experienceLevel": "senior"
     },
     {
       "id": "company-19cm1t",
@@ -638,91 +723,6 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://app.ncoreplat.com/jobposition/813014/design-manager-mechanical-ch/csc-costruzioni-sa",
       "experienceLevel": "mid"
-    },
-    {
-      "id": "company-ega1k",
-      "slug": "business-sviluppatore-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k",
-      "company": "CSC Costruzioni SA",
-      "title": "Business Developer – Suisse Romande & Suisse Alémanique",
-      "location": "Lugano",
-      "canton": "TI",
-      "category": "tech",
-      "contract": "temporary",
-      "currency": "CHF",
-      "description": "CSC Costruzioni SA, membre du groupe international WeBuild, est une entreprise basée à Lugano et active en Suisse depuis plus de 60 ans dans la construction de projets complexes et durables. Grâce au soutien et à l'expertise de WeBuild, acteur mondial de premier plan dans le secteur de la construction, CSC allie solidité, innovation et savoir-faire international. Avec plus de 300 collaborateurs et plus de 20 projets en cours, nous contribuons au développement d'infrastructures modernes et de haute qualité à travers toute la Suisse.\n\nPosition : Business Developer\n\nRattachement : Relevant du directeur général de CSC et fonctionnellement rattaché à la direction commerciale de Webuild\n\nLocalisation : Lausanne\n\nMission\n\nLe Business Developer a pour mission de développer et consolider la présence de CSC sur les marchés de la Suisse romande et alémanique, en identifiant et sécurisant de nouvelles opportunités d’affaires.\n\nIl contribue activement à la croissance du portefeuille projets en assurant un positionnement stratégique en amont des appels d’offres.\n\nResponsabilités principales\n\nDéveloppement du marché et relations\n\n- Développer et maintenir des relations stratégiques avec les clients institutionnels et privés, les concepteurs, les partenaires et les principaux acteurs locaux\n\n- Agir comme point de référence local pour CSC afin d’assurer l’accès aux informations de marché\n\n- Promouvoir l’image et le positionnement de CSC sur le territoire suisse\n\n- Contribuer à la définition de stratégies de partenariat et de potentielles joint-ventures\n\n- Soutenir le directeur général dans la négociation préliminaire d’accords avec les partenaires\n\n- Assurer la liaison avec les activités de business development menées dans le Tessin, en garantissant une interface efficace avec le Business Developer régional, le directeur général et la Direction Commerciale Webuild\n\nIdentification des opportunités de marché\n\n- Assurer la veille du marché et identifier de nouvelles opportunités de développement\n\n- Contribuer à la sélection et à la qualification des initiatives commerciales (Long List) en coordination avec le directeur général\n\n- Garantir un accès en temps utile aux informations pertinentes sur les projets\n\n- Suivre les dynamiques concurrentielles et réglementaires du marché\n\n- Analyser les principaux acteurs locaux et l’évolution du marché\n\n- Fournir un retour structuré à la Direction sur les tendances et les opportunités\n\nSupport aux Appels d’offres\n\n- Fournir des contributions locales stratégiques aux activités de préqualification et de soumission d’offre\n\n- Se coordonner avec les équipes internes (engineering, bidding, procurement et contract) lors de la préparation des offres\n\n- Participer, le cas échéant, aux réunions avec les clients et les partenaires\n\nProfil requis\n\nExigences indispensables\n\n- Profil bien établi en Suisse romande, avec un réseau local bien structuré dans le secteur de la construction (infrastructures, génie civil, ingénierie)\n\n- Expérience dans le secteur de la construction d’infrastructures en Suisse\n\n- Excellente connaissance du territoire, des acteurs et des dynamiques du marché local\n\n- Français courant, connaissance d’au moins une autre langue nationale et de l’anglais\n\n- Excellentes compétences relationnelles et empathiques, avec capacité à développer des relations commerciales même sans expérience spécifique dans le rôle\n\n- Connaissance des lois suisses sur les marchés publics\n\nAtouts complémentaires\n\n- Formation en ingénierie civile ou disciplines similaires\n\n- Expérience dans des environnements internationaux ou au sein de groupes structurés\n\n- Connaissance de la réglementation relative aux travaux publics et au génie civil\n\nComplètent le profil\n\n- Esprit d’équipe et excellentes compétences en communication et relationnelles\n\n- Capacités organisationnelles et décisionnelles\n\n- Orientation résultats\n\n- Capacité à travailler avec intensité et flexibilité\n\n- Disponibilité pour des déplacements fréquents dans le pays\n\n#CSC #LI-LB2",
-      "requirements": [],
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://app.ncoreplat.com/jobposition/813701/business-developer-suisse-romande-amp-suisse-alemanique-ch/csc-costruzioni-sa",
-      "applyUrl": "https://app.ncoreplat.com/jobposition/813701/business-developer-suisse-romande-amp-suisse-alemanique-ch/csc-costruzioni-sa",
-      "source": "Company Careers Crawler",
-      "companyKey": "csc-costruzioni-sa",
-      "companyDomain": "csc-sa.ch",
-      "crawledAt": "2026-12-19T21:06:22.826Z",
-      "firstSeenAt": "2026-10-29T16:15:31.347Z",
-      "titleByLocale": {
-        "it": "Business Sviluppatore – Suisse Romande & Suisse Alémanique",
-        "en": "Business Developer – Suisse Romande & Suisse Alemanique",
-        "de": "Business Entwickler – Suisse Romande & Suisse Alémanique",
-        "fr": "Business Developer – Suisse Romande & Suisse Alémanique"
-      },
-      "descriptionByLocale": {
-        "it": "CSC Costruzioni SA, membro del gruppo internazionale WeBuild, è una società con sede a Lugano attiva in Svizzera da oltre 60 anni nella costruzione di progetti complessi e sostenibili. Con il supporto e l'esperienza di WeBuild, leader mondiale nel settore delle costruzioni, CSC combina forza, innovazione e competenze internazionali. Con oltre 300 dipendenti e oltre 20 progetti in corso, contribuiamo allo sviluppo di infrastrutture moderne e di alta qualità in tutta la Svizzera.\n\nPosizione: Business Developer\n\nLinkage: Resoconto al Direttore Generale del CSC e collegato in modo funzionale alla Direzione aziendale di Webuild\n\nPosizione: Losanna\n\nMissione\n\nLa missione di Business Developer è quella di sviluppare e consolidare la presenza del CSC nei mercati della Svizzera francofona e tedesca identificando e garantendo nuove opportunità di business.\n\nContribuisce attivamente alla crescita del portafoglio di progetti garantendo un posizionamento strategico a monte delle offerte.\n\nResponsabilità chiave\n\nSviluppo del mercato e relazioni\n\n- Sviluppare e mantenere relazioni strategiche con clienti istituzionali e privati, designer, partner e principali stakeholder locali\n\n- Atto come punto di riferimento locale per CCS per garantire l'accesso alle informazioni di mercato\n\n- Promuovere l'immagine e il posizionamento del CSC sul territorio svizzero\n\n- Contribuire allo sviluppo di strategie di partenariato e potenziali joint venture\n\n- Sostenere il Direttore Generale nella negoziazione preliminare di accordi con i partner\n\n- Liaise con le attività di sviluppo commerciale in Ticino, assicurando un'interfaccia efficace con il Regional Business Developer, il Managing Director e la Webuild Sales Direzione\n\nIdentificazione delle opportunità di mercato\n\n- Assicurare la vigilanza sul mercato e identificare nuove opportunità di sviluppo\n\n- Contribuire alla selezione e alla qualificazione delle iniziative di business (Long List) in coordinamento con il Direttore Esecutivo\n\n- Garantire un accesso tempestivo alle informazioni relative ai progetti\n\n- Monitorare le dinamiche di mercato competitive e regolamentari\n\n- Analizzare i principali attori locali e gli sviluppi del mercato\n\n- Fornire un feedback strutturato alla Direzione su tendenze e opportunità\n\nSupporto per tender\n\n- Fornire contributi locali strategici alle attività di prequalifica e di gara\n\n- Coordinamento con le squadre interne (ingegneria, offerta, appalti e contratto) quando si preparano le offerte\n\n- Partecipare, se del caso, alle riunioni con clienti e partner\n\nProfilo richiesto\n\nRequisiti essenziali\n\n- Ben consolidato profilo in Svizzera francofona, con una ben strutturata rete locale nel settore delle costruzioni (infrastruttura, ingegneria civile, ingegneria)\n\n- Esperienza nella costruzione di infrastrutture in Svizzera\n\n- Ottima conoscenza del territorio, degli attori e delle dinamiche di mercato locali\n\n- Francese attuale, conoscenza di almeno un'altra lingua nazionale e inglese\n\n- Eccellente capacità relazionali ed empatiche, con capacità di sviluppare relazioni commerciali anche senza esperienza specifica nel ruolo\n\n- Conoscenza delle leggi sugli appalti pubblici svizzere\n\nAttività complementari\n\n- Formazione di ingegneria civile o discipline simili\n\n- Esperienza in ambienti internazionali o in gruppi strutturati\n\n- Conoscenza delle opere pubbliche e dei regolamenti di ingegneria civile\n\nProfilo completo\n\n- Spirito di squadra e eccellenti capacità di comunicazione e di relazione\n\n- Capacità organizzative e decisionali\n\n- Risultati dell'orientamento\n\n- Capacità di lavorare con intensità e flessibilità\n\n- Disponibilità per frequenti viaggi domestici\n\n#CSC #LI-LB2",
-        "en": "CSC Costruzioni SA, a member of the international group WeBuild, is a Lugano-based company active in Switzerland for over 60 years in the construction of complex and sustainable projects. With the support and expertise of WeBuild, a leading global player in the construction sector, CSC combines strength, innovation and international expertise. With more than 300 employees and over 20 ongoing projects, we contribute to the development of modern and high-quality infrastructure throughout Switzerland.\n\nPosition : Business Developer\n\nLinkage: Reporting to the Director General of CSC and functionally attached to Webuild's Business Directorate\n\nLocation: Lausanne\n\nMission\n\nBusiness Developer's mission is to develop and consolidate CSC's presence in the markets of French-speaking and German-speaking Switzerland by identifying and securing new business opportunities.\n\nIt actively contributes to the growth of the project portfolio by ensuring a strategic positioning upstream of tenders.\n\nKey responsibilities\n\nMarket development and relations\n\n- Develop and maintain strategic relationships with institutional and private clients, designers, partners and key local stakeholders\n\n- Act as a local reference point for CCS to ensure access to market information\n\n- Promote the image and positioning of CSC on Swiss territory\n\n- Contribute to the development of partnership strategies and potential joint ventures\n\n- Support the Director General in the preliminary negotiation of agreements with partners\n\n- Liaise with business development activities in Ticino, ensuring an effective interface with the Regional Business Developer, the Managing Director and the Webuild Sales Directorate\n\nIdentification of market opportunities\n\n- Ensure market watch and identify new development opportunities\n\n- Contribute to the selection and qualification of business initiatives (Long List) in coordination with the Executive Director\n\n- Ensuring timely access to relevant project information\n\n- Monitor competitive and regulatory market dynamics\n\n- Analyse the main local players and market developments\n\n- Provide structured feedback to the Directorate on trends and opportunities\n\nTender support\n\n- Providing strategic local contributions to pre-qualification and tender activities\n\n- Coordinate with internal teams (engineering, biding, procurement and contract) when preparing offers\n\n- Participate, as appropriate, in meetings with clients and partners\n\nProfile required\n\nEssential requirements\n\n- Well-established profile in French-speaking Switzerland, with a well-structured local network in the construction sector (infrastructure, civil engineering, engineering)\n\n- Experience in infrastructure construction in Switzerland\n\n- Excellent knowledge of territory, actors and local market dynamics\n\n- Current French, knowledge of at least one other national language and English\n\n- Excellent relational and empathic skills, with ability to develop business relationships even without specific experience in the role\n\n- Knowledge of Swiss public procurement laws\n\nComplementary assets\n\n- Civil engineering training or similar disciplines\n\n- Experience in international environments or in structured groups\n\n- Knowledge of public works and civil engineering regulations\n\nComplete profile\n\n- Team spirit and excellent communication and relationship skills\n\n- Organizational and decision-making capacities\n\n- Results orientation\n\n- Ability to work with intensity and flexibility\n\n- Availability for frequent domestic travel\n\n#CSC #LI-LB2",
-        "de": "CSC Costruzioni SA, ein Mitglied der internationalen Gruppe WeBuild, ist ein in Lugano ansässiges Unternehmen, das seit über 60 Jahren in der Schweiz im Bau komplexer und nachhaltiger Projekte tätig ist. Mit der Unterstützung und Expertise von WeBuild, einem führenden Global Player im Bausektor, vereint CSC Stärke, Innovation und internationale Expertise. Mit mehr als 300 Mitarbeitern und über 20 laufenden Projekten tragen wir zur Entwicklung moderner und hochwertiger Infrastruktur in der ganzen Schweiz bei.\n\nPosition: Business Developer\n\nVerknüpfung: Berichterstattung an den Generaldirektor von CSC und funktional an die Geschäftsdirektion von Webuild angeschlossen\n\nStandort: Lausanne\n\nMission\n\nDie Mission von Business Developer ist es, die Präsenz von CSC in den Märkten der französischsprachigen und deutschsprachigen Schweiz zu entwickeln und zu festigen, indem neue Geschäftsmöglichkeiten identifiziert und gesichert werden.\n\nSie trägt aktiv zum Wachstum des Projektportfolios bei, indem sie eine strategische Positionierung vor Ausschreibungen sicherstellt.\n\nHauptzuständigkeiten\n\nMarktentwicklung und -beziehungen\n\n- Entwicklung und Pflege strategischer Beziehungen zu institutionellen und privaten Kunden, Designern, Partnern und wichtigen lokalen Stakeholdern\n\n- Als lokaler Bezugspunkt für CCS fungieren, um den Zugang zu Marktinformationen zu gewährleisten\n\n- Förderung des Images und der Positionierung von CSC auf Schweizer Territorium\n\n- Beitrag zur Entwicklung von Partnerschaftsstrategien und potenziellen Joint Ventures\n\n- Unterstützung des Generaldirektors bei der Vorverhandlung von Vereinbarungen mit Partnern\n\n- Verbindung mit Geschäftsentwicklungsaktivitäten in Tessin und Gewährleistung einer effektiven Schnittstelle zum regionalen Geschäftsentwickler, dem Geschäftsführer und der Vertriebsdirektion Webuild\n\nErmittlung von Marktchancen\n\n- Marktbeobachtung sicherstellen und neue Entwicklungsmöglichkeiten identifizieren\n\n- Beitrag zur Auswahl und Qualifizierung von Unternehmensinitiativen (Long List) in Abstimmung mit dem Exekutivdirektor\n\n- Gewährleistung eines zeitnahen Zugangs zu relevanten Projektinformationen\n\n- Überwachung der Wettbewerbs- und Regulierungsmarktdynamik\n\n- Analyse der wichtigsten lokalen Akteure und Marktentwicklungen\n\n- Strukturiertes Feedback an die Direktion zu Trends und Chancen\n\nUnterstützung bei Ausschreibungen\n\n- Bereitstellung strategischer lokaler Beiträge zu Vorqualifizierungs- und Ausschreibungsaktivitäten\n\n- Koordination mit internen Teams (Engineering, Bieter, Beschaffung und Vertrag) bei der Erstellung von Angeboten\n\n- Nehmen Sie gegebenenfalls an Treffen mit Kunden und Partnern teil\n\nProfil erforderlich\n\nGrundlegende Anforderungen\n\n- Etabliertes Profil in der französischsprachigen Schweiz, mit einem gut strukturierten lokalen Netzwerk im Bausektor (Infrastruktur, Tiefbau, Ingenieurwesen)\n\n- Erfahrung im Infrastrukturbau in der Schweiz\n\n- Ausgezeichnete Kenntnisse über Territorium, Akteure und lokale Marktdynamik\n\n- Aktuelles Französisch, Kenntnisse von mindestens einer anderen Landessprache und Englisch\n\n- Ausgezeichnete relationale und empathische Fähigkeiten, mit der Fähigkeit, Geschäftsbeziehungen auch ohne spezifische Erfahrung in der Rolle zu entwickeln\n\n- Kenntnisse des Schweizer Vergaberechts\n\nZusätzliche Vermögenswerte\n\n- Ingenieurausbildung oder ähnliche Disziplinen\n\n- Erfahrung im internationalen Umfeld oder in strukturierten Gruppen\n\n- Kenntnisse über öffentliche Bauarbeiten und Bauvorschriften\n\nVollständiges Profil\n\n- Teamgeist und ausgezeichnete Kommunikation und Beziehungsfähigkeiten\n\n- Organisations- und Entscheidungsfähigkeit\n\n- Ergebnisorientierung\n\n- Fähigkeit, mit Intensität und Flexibilität zu arbeiten\n\n- Verfügbarkeit für häufige Inlandsreisen\n\n#CSC #LI-LB2",
-        "fr": "CSC Costruzioni SA, membre du groupe international WeBuild, est une entreprise basée à Lugano et active en Suisse depuis plus de 60 ans dans la construction de projets complexes et durables. Grâce au soutien et à l'expertise de WeBuild, acteur mondial de premier plan dans le secteur de la construction, CSC allie solidité, innovation et savoir-faire international. Avec plus de 300 collaborateurs et plus de 20 projets en cours, nous contribuons au développement d'infrastructures modernes et de haute qualité à travers toute la Suisse.\n\nPosition : Business Developer\n\nRattachement : Relevant du directeur général de CSC et fonctionnellement rattaché à la direction commerciale de Webuild\n\nLocalisation : Lausanne\n\nMission\n\nLe Business Developer a pour mission de développer et consolider la présence de CSC sur les marchés de la Suisse romande et alémanique, en identifiant et sécurisant de nouvelles opportunités d’affaires.\n\nIl contribue activement à la croissance du portefeuille projets en assurant un positionnement stratégique en amont des appels d’offres.\n\nResponsabilités principales\n\nDéveloppement du marché et relations\n\n- Développer et maintenir des relations stratégiques avec les clients institutionnels et privés, les concepteurs, les partenaires et les principaux acteurs locaux\n\n- Agir comme point de référence local pour CSC afin d’assurer l’accès aux informations de marché\n\n- Promouvoir l’image et le positionnement de CSC sur le territoire suisse\n\n- Contribuer à la définition de stratégies de partenariat et de potentielles joint-ventures\n\n- Soutenir le directeur général dans la négociation préliminaire d’accords avec les partenaires\n\n- Assurer la liaison avec les activités de business development menées dans le Tessin, en garantissant une interface efficace avec le Business Developer régional, le directeur général et la Direction Commerciale Webuild\n\nIdentification des opportunités de marché\n\n- Assurer la veille du marché et identifier de nouvelles opportunités de développement\n\n- Contribuer à la sélection et à la qualification des initiatives commerciales (Long List) en coordination avec le directeur général\n\n- Garantir un accès en temps utile aux informations pertinentes sur les projets\n\n- Suivre les dynamiques concurrentielles et réglementaires du marché\n\n- Analyser les principaux acteurs locaux et l’évolution du marché\n\n- Fournir un retour structuré à la Direction sur les tendances et les opportunités\n\nSupport aux Appels d’offres\n\n- Fournir des contributions locales stratégiques aux activités de préqualification et de soumission d’offre\n\n- Se coordonner avec les équipes internes (engineering, bidding, procurement et contract) lors de la préparation des offres\n\n- Participer, le cas échéant, aux réunions avec les clients et les partenaires\n\nProfil requis\n\nExigences indispensables\n\n- Profil bien établi en Suisse romande, avec un réseau local bien structuré dans le secteur de la construction (infrastructures, génie civil, ingénierie)\n\n- Expérience dans le secteur de la construction d’infrastructures en Suisse\n\n- Excellente connaissance du territoire, des acteurs et des dynamiques du marché local\n\n- Français courant, connaissance d’au moins une autre langue nationale et de l’anglais\n\n- Excellentes compétences relationnelles et empathiques, avec capacité à développer des relations commerciales même sans expérience spécifique dans le rôle\n\n- Connaissance des lois suisses sur les marchés publics\n\nAtouts complémentaires\n\n- Formation en ingénierie civile ou disciplines similaires\n\n- Expérience dans des environnements internationaux ou au sein de groupes structurés\n\n- Connaissance de la réglementation relative aux travaux publics et au génie civil\n\nComplètent le profil\n\n- Esprit d’équipe et excellentes compétences en communication et relationnelles\n\n- Capacités organisationnelles et décisionnelles\n\n- Orientation résultats\n\n- Capacité à travailler avec intensité et flexibilité\n\n- Disponibilité pour des déplacements fréquents dans le pays\n\n#CSC #LI-LB2"
-      },
-      "requirementsByLocale": {},
-      "slugByLocale": {
-        "it": "business-sviluppatore-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k",
-        "en": "business-developer-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k",
-        "de": "business-entwickler-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k",
-        "fr": "business-developer-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k"
-      },
-      "sourceLang": "fr",
-      "previousSlugsByLocale": {
-        "it": [
-          "business-developer-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano"
-        ]
-      },
-      "previousSlugs": [
-        "business-developer-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano"
-      ],
-      "salaryMin": 51500,
-      "salaryMax": 88000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 51500,
-          "maxValue": 88000,
-          "unitText": "YEAR"
-        }
-      },
-      "employmentType": "FULL_TIME",
-      "postalCode": "6900",
-      "addressLocality": "Lugano",
-      "addressRegion": "TI",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "CSC Costruzioni SA",
-        "streetAddress": "Via Pioda 5",
-        "postalCode": "6900",
-        "addressLocality": "Lugano",
-        "addressRegion": "TI",
-        "checkedAt": "2026-10-31T20:48:38.732Z"
-      },
-      "streetAddress": "Via Pioda 5",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T21:06:22.826Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://app.ncoreplat.com/jobposition/813701/business-developer-suisse-romande-amp-suisse-alemanique-ch/csc-costruzioni-sa",
-      "experienceLevel": "senior"
     },
     {
       "id": "company-wp8fnl",

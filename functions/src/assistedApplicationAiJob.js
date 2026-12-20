@@ -16,6 +16,7 @@ import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
 import { ACTIVE_JOB_IDS_FILE_NAME, JOB_ID_RE } from './assistedApplicationActiveJobIndex.js';
 import { guardPosting } from './lib/postingGuard.js';
+import { isPostingDocumentUrl } from './lib/postingDocumentUrl.js';
 import { isExternalPostingId } from './lib/externalPostingId.js';
 import { successFactorsModuleIdentity } from './lib/successFactorsRouteIdentity.js';
 
@@ -895,6 +896,9 @@ export function classifyApplicationChannel({ applyUrl = '', postingText = '', ap
     };
   }
   if (portal) return { type: portal.id, label: portal.label, email: '', applyUrl: url, host, requiresAccount: portal.account };
+  if (isPostingDocumentUrl(url)) {
+    return { type: 'unknown', label: 'Sconosciuto', email: '', applyUrl: '', host: '', requiresAccount: false, document: true };
+  }
   if (host) return { type: 'employer_site', label: 'Sito del datore', email: '', applyUrl: url, host, requiresAccount: false };
   return { type: 'unknown', label: 'Sconosciuto', email: '', applyUrl: '', host: '', requiresAccount: false };
 }

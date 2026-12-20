@@ -1,7 +1,7 @@
 {
   "crawlerKey": "veeam",
-  "assembledAt": "2026-12-19T22:57:29.747Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T21:48:12.508Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "veeam-6af2e294fe2f",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "responsabile-senior-clienti-clienti-commerciali-veeam-software-baar",
         "en": "senior-account-executive-commercial-accounts-veeam-ch",
-        "de": "senior-account-executive-commercial-accounts-veeam-ch",
+        "de": "senior-account-executive-geschaftskunden-veeam-software-baar",
         "fr": "chargee-de-clientele-senior-comptes-commerciaux-veeam-software-baar"
       },
       "company": "Veeam Software",
@@ -34,7 +34,7 @@
       "url": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5079149101",
       "source": "Veeam Software Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T22:57:22.736Z",
+      "crawledAt": "2026-12-20T21:46:50.299Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "streetAddress": "Lindenstrasse 16",
@@ -60,17 +60,20 @@
         "canton": "ZG",
         "location": "Baar"
       },
+      "previousSlugs": [
+        "senior-account-executive-commercial-accounts-veeam-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "senior-account-executive-commercial-accounts-veeam-ch"
         ],
         "fr": [
           "senior-account-executive-commercial-accounts-veeam-ch"
+        ],
+        "de": [
+          "senior-account-executive-commercial-accounts-veeam-ch"
         ]
       },
-      "previousSlugs": [
-        "senior-account-executive-commercial-accounts-veeam-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-19T01:33:41.349Z",
       "salaryMin": 110500,
@@ -87,7 +90,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:57:22.736Z",
+      "validThrough": "2027-03-16T21:46:50.299Z",
       "validThroughSource": "last-observed-window"
     }
   ]

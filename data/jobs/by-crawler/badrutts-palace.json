@@ -1,7 +1,7 @@
 {
   "crawlerKey": "badrutts-palace",
-  "assembledAt": "2026-12-19T01:41:27.933Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-20T21:50:05.272Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "badrutts-palace-234443b572b2",
@@ -34,7 +34,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8101488-nurse-m-f-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:41:09.982Z",
+      "crawledAt": "2026-12-20T21:49:59.455Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -85,8 +85,8 @@
       "previousSlugs": [
         "nurse-m-f-d-badrutts-palace-ch"
       ],
-      "firstSeenAt": "2026-12-15T10:51:51.030Z",
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-15T10:51:51.030Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
       "salarySource": "estimated",
@@ -114,7 +114,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T01:41:09.982Z",
+      "validThrough": "2027-01-19T21:49:59.455Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -148,7 +148,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8107575-director-of-brand-marketing-m-f-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:41:09.948Z",
+      "crawledAt": "2026-12-20T21:49:59.443Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -222,7 +222,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T01:41:09.948Z",
+      "validThrough": "2027-01-19T21:49:59.443Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -256,7 +256,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8158231-assistant-head-of-technical-services-m-w-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:41:09.852Z",
+      "crawledAt": "2026-12-20T21:49:59.408Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -327,7 +327,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T01:41:09.852Z",
+      "validThrough": "2027-01-19T21:49:59.408Z",
       "validThroughSource": "last-observed-window"
     }
   ]

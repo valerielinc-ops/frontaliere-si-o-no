@@ -36,7 +36,7 @@ import {
   portalStopRecoveryKey,
   redactStopReport,
 } from './lib/portal/stop-report.mjs';
-import { dedupePortalQuestions, portalQuestionKey, readPortalRequirements } from './lib/portal/portal.mjs';
+import { dedupePortalQuestions, portalQuestionKey, portalReaderErrorClass, readPortalRequirements } from './lib/portal/portal.mjs';
 import { persistLivePortalRequirementsDetailed } from './lib/portal/merge-live-requirements.mjs';
 import { scheduleFollowups } from '../../functions/src/assistedApplicationFollowup.js';
 import { portalNeedsPlanner, submitApplication } from './lib/submit.mjs';
@@ -91,6 +91,10 @@ export function safeErrorCode(error) {
     .replace(/\+?\d[\d\s/.-]{6,}\d/g, '<number>')
     .replace(/[^A-Za-z0-9_:.<> -]/g, '_')
     .slice(0, 120);
+}
+
+export function applicationRunErrorCode(error) {
+  return portalReaderErrorClass(error) === 'download' ? 'apply_url_is_document' : safeErrorCode(error);
 }
 
 /** Add the same stable key to answers kept on the draft for later retries. */
@@ -276,7 +280,7 @@ async function main() {
           await orderRef.collection('ai_drafts').doc('current').set({ portalContract: error.portalContract }, { merge: true }).catch(() => {});
         }
         await report({ type: error.eventType, error: safeErrorCode(error) });
-      } else await report({ type: 'draft_failed', error: safeErrorCode(error) });
+      } else await report({ type: 'draft_failed', error: applicationRunErrorCode(error) });
     } finally {
       // The candidate's lease on a portal account goes back with the run (accountDeposit.mjs).
       await draftAccounts?.release?.().catch(() => {});
@@ -454,7 +458,7 @@ async function main() {
       }
     }
   } catch (error) {
-    await report({ type: 'submit_failed', error: safeErrorCode(error) });
+    await report({ type: 'submit_failed', error: applicationRunErrorCode(error) });
   } finally {
     await submitAccounts.release?.().catch(() => {});
   }
