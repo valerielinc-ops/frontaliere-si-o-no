@@ -212,8 +212,9 @@ function sourcePageLocs(urlset, locale, sourceOrigin, context) {
   const seen = new Set();
   for (const entry of entries) {
     const url = requiredXmlLoc(entry, context);
+    const localePrefix = /^\/([a-z]{2})(?:\/|$)/iu.exec(url.pathname)?.[1];
     const inLocale = locale === 'de'
-      ? !/^\/(?:fr|en|it)(?:\/|$)/u.test(url.pathname)
+      ? !localePrefix
       : url.pathname === `/${locale}` || url.pathname.startsWith(`/${locale}/`);
     if (url.protocol !== 'https:' || url.origin !== sourceOrigin || url.search || url.hash
       || url.username || url.password || !inLocale) {

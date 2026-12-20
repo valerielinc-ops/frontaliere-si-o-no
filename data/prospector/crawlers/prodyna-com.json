@@ -11,6 +11,18 @@
   "detailTemplate": "/jobs/*",
   "detailLocationLabel": "Location",
   "detailLocationMetadataClass": "meta-item",
+  "detailCountryLabel": "Division",
+  "detailCountryMap": {
+    "PRODYNA - Austria": "AT",
+    "PRODYNA - Germany": "DE",
+    "PRODYNA - Greece": "GR",
+    "PRODYNA - Serbia": "RS",
+    "PRODYNA - Switzerland": "CH",
+    "PRODYNA - UK": "GB"
+  },
+  "detailCountryAliases": {
+    "Greece": "GR"
+  },
   "detailEnrichment": true,
   "employerSiteLocationFallback": false,
   "detailFetchWorkers": 4,

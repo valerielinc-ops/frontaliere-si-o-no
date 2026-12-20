@@ -289,3 +289,49 @@ describe('notice owners and trade compounds: the edges', () => {
     }
   });
 });
+
+describe('quoted text next to the employer', () => {
+  const job = { title: 'Workshop Coordinator', company: 'Alpine Circle' };
+  const body = (line: string) => `Workshop Coordinator\n${line}`;
+
+  it.each([
+    'Meet Alpine Circle «Simply better» every day',
+    'Meet Alpine Circle «Luxury fed by nature» every day',
+    'Meet Alpine Circle «Simply better» through Juniperwerk today',
+    'Meet Alpine Circle "Simply better" every day',
+    'Meet Alpine Circle „Simply better“ every day',
+    'Meet Alpine Circle ‹Simply better› every day',
+    'Meet Alpine Circle “Simply better” every day',
+    'Meet Alpine Circle ‘Simply better’ every day',
+    'Meet Alpine Circle ‚Simply better‘ every day',
+    '«Simply Better» Alpine Circle welcomes you',
+  ])('ignores the slogan in %s', (line) => {
+    expect(namesAnotherEmployer(body(line), job)).toBe(false);
+  });
+
+  it.each([
+    ['Meet Alpine Circle «Hotel Bellevue» today', job],
+    ['Alpine Circle «Hotel Bellevue AG»', job],
+    ['Alpine Circle „Muster Partners GmbH“', job],
+    ['Alpine Circle «Juniperwerk S.p.A.»', job],
+    ['Alpine Circle «Simply better, Juniperwerk GmbH»', job],
+    ['Alpine Circle «Simply better group Juniperwerk»', job],
+    ['Alpine Circle «Simply better Juniperwerk»', { ...job, otherEmployerNames: ['Juniperwerk'] }],
+    ['Alpine Circle «Juniperwerk GmbH', job],
+    ['«Juniperwerk GmbH» Alpine Circle welcomes you', job],
+    ['Meet Alpine Circle «Other Employer» today', job],
+    ['Meet Alpine Circle «Summit Works» today', { ...job, otherEmployerNames: ['Summit Works'] }],
+    ['Meet Alpine Circle Partners today', job],
+  ])('keeps the conflict in %s', (line, order) => {
+    expect(namesAnotherEmployer(body(line), order)).toBe(true);
+  });
+
+  it('finds a legal employer at the end of the quotation', () => {
+    const company = 'Rituals Cosmetics';
+    expect(namesAnotherEmployer(`${company}\n${company} «Acme GmbH»`, { company })).toBe(true);
+  });
+
+  it('keeps a lowercase possessive as prose', () => {
+    expect(namesAnotherEmployer(body("Meet Alpine Circle's team today"), job)).toBe(false);
+  });
+});
