@@ -1,7 +1,7 @@
 {
   "key": "omega",
   "label": "OMEGA SA",
-  "generatedAt": "2026-12-19T21:31:44.055Z",
+  "generatedAt": "2026-12-20T22:42:53.089Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 1801746,
-  "avgDurationMs": 1801746,
+  "durationMs": 1808825,
+  "avgDurationMs": 1808825,
   "durationHistory": [
-    1801746
+    1808825
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.swatchgroup.com/fr/job/34846",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:31:37.736Z",
+      "crawledAt": "2026-12-20T22:42:46.036Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "salaryMax": 104000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:31:37.736Z",
+      "validThrough": "2027-02-24T22:42:46.036Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -83,7 +83,7 @@
       "url": "https://www.swatchgroup.com/de/job/34856",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:30:08.140Z",
+      "crawledAt": "2026-12-20T22:41:15.938Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
       "salaryMax": 118500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:30:08.140Z",
+      "validThrough": "2027-02-24T22:41:15.938Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -128,7 +128,7 @@
       "url": "https://www.swatchgroup.com/fr/job/35481",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:28:37.222Z",
+      "crawledAt": "2026-12-20T22:39:46.167Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -151,7 +151,7 @@
       "salaryMax": 80500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:28:37.222Z",
+      "validThrough": "2027-03-09T22:39:46.167Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -173,7 +173,7 @@
       "url": "https://www.swatchgroup.com/de/job/35936",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:27:06.717Z",
+      "crawledAt": "2026-12-20T22:38:15.398Z",
       "addressLocality": "Berne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -197,7 +197,7 @@
       "salaryMax": 94800,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:27:06.717Z",
+      "validThrough": "2027-03-18T22:38:15.398Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -208,5 +208,5 @@
       }
     }
   ],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }
