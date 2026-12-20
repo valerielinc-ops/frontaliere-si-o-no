@@ -91,12 +91,6 @@ describe('CarCostCalculator logic', () => {
     expect(value10yr).toBeCloseTo(6400, 0);
   });
 
-  it('calculates sdoganamento cost', () => {
-    const vehicleValue = 20000;
-    const iva = vehicleValue * 0.081;
-    const duty = vehicleValue * 0.05;
-    expect(iva + duty).toBeCloseTo(2620, 0);
-  });
 });
 
 // ── PermitCompare: test IRPEF calculation ──

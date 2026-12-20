@@ -5,40 +5,19 @@ import { TICKER_ARTICLES, type TickerArticle } from '@/data/news-ticker-data';
 import { ChevronRight, ChevronLeft, Newspaper } from 'lucide-react';
 import { Analytics } from '@/services/analytics';
 import { cdnFreshUrl } from '@/services/cdnDataBase';
+import { articlesApiBase } from '@/services/articlesApiBase';
+import { NEWS_TICKER_PATH, normalizeNewsTicker } from '@/services/newsTicker';
 import { articleSourceDate } from '@/services/articleSourceDates';
 
 interface NewsFeedProps {
  /**
   * `blogSlug` is the locale-specific URL slug of the article (from the
   * build-time ticker payload) so the caller can push the canonical
-  * `/guida-frontalieri/<slug>/` URL without waiting for the lazy
+  * article URL without waiting for the lazy
   * routerBlogData chunk (issues #3528/#3532: the ticker must not force
   * ~1.9 MB of blog metadata JS onto the homepage).
   */
  onNavigate: (activeTab: string, blogArticle?: string, blogSlug?: string) => void;
-}
-
-// Issue #4881 Fase 3-bis: `scripts/publish-article-chunks.mjs` keeps this tiny
-// JSON CDN-fresh on every fast-publish (same {id,date,title,slug} shape as
-// TickerArticle, computed by the SAME computeTickerArticles() the build-time
-// plugin uses, just fed the freshly-published registry — no fallback-chain
-// drift). A few KB, not the ~385 KB blog-meta+registry cost #3528/#3532
-// removed: keep this fetch small and behind this one best-effort refresh.
-const NEWS_TICKER_LIVE_URL = 'https://cdn.frontaliereticino.ch/data/news-ticker-live.json';
-
-function isTickerArticleArray(value: unknown): value is TickerArticle[] {
- return (
- Array.isArray(value) &&
- value.length > 0 &&
- value.every(
- (a) =>
- a && typeof a === 'object' &&
- typeof (a as TickerArticle).id === 'string' &&
- typeof (a as TickerArticle).date === 'string' &&
- typeof (a as TickerArticle).title === 'object' &&
- typeof (a as TickerArticle).slug === 'object',
- )
- );
 }
 
 /**
@@ -76,11 +55,13 @@ const NewsFeed: React.FC<NewsFeedProps> = ({ onNavigate }) => {
  // cdnFreshUrl: this file is rewritten between deploys and its edge copy is
  // NOT reachable by the publisher's purge — same class as the article overlay
  // (issue #4974). See services/cdnDataBase.ts for the measurement.
- fetch(cdnFreshUrl(NEWS_TICKER_LIVE_URL), { cache: 'default' })
+ fetch(cdnFreshUrl(articlesApiBase() + NEWS_TICKER_PATH), { cache: 'default' })
  .then((res) => (res.ok ? res.json() : null))
  .then((data) => {
- if (cancelled || !isTickerArticleArray(data)) return;
- setLiveArticles(data);
+ const articles = normalizeNewsTicker(data);
+ if (cancelled || !articles) return;
+ setIdx(0);
+ setLiveArticles(articles);
  })
  .catch(() => {
  // Best-effort refresh — keep the build-time payload on any failure.

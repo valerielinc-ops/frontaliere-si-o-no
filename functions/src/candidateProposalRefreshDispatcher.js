@@ -12,6 +12,7 @@ import { fetchConciergeJobIndex } from './applicationConciergeMatching.js';
 export const CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK = 'candidate_proposal_refresh_dispatch';
 export const CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK_ID = 'global';
 export const CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE = 4;
+export const CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY = 2;
 export const CANDIDATE_PROPOSAL_REFRESH_GLOBAL_LEASE_MS = (CANDIDATE_PROPOSAL_WORKER_SECONDS * 1000) + 60_000;
 
 const PROFILE_COLLECTION = 'user_cv_profiles';
@@ -26,6 +27,7 @@ const PROFILE_COLLECTION = 'user_cv_profiles';
  *   now?: CandidateProposalClock,
  *   batchSize?: number,
  *   leaseMs?: number,
+ *   signal?: AbortSignal,
  * }} CandidateProposalRefreshDispatcherOptions
  */
 
@@ -71,6 +73,16 @@ async function pendingProfiles(db, batchSize) {
     .get();
 }
 
+async function deferredProfiles(db, now, batchSize) {
+  return db.collection(PROFILE_COLLECTION)
+    .where('applicationImportAuthorization.version', '==', PROFILE_APPLICATION_IMPORT_VERSION)
+    .where('proposalRefresh.status', '==', 'deferred')
+    .where('proposalRefresh.retryAfter', '<=', readClock(now))
+    .orderBy('proposalRefresh.retryAfter', 'asc')
+    .limit(batchSize)
+    .get();
+}
+
 async function expiredWorkerProfiles(db, now, batchSize) {
   return db.collection(PROFILE_COLLECTION)
     .where('applicationImportAuthorization.version', '==', PROFILE_APPLICATION_IMPORT_VERSION)
@@ -81,23 +93,34 @@ async function expiredWorkerProfiles(db, now, batchSize) {
     .get();
 }
 
-function nextBatch(expired, pending, batchSize) {
+function nextBatch(expired, deferred, pending, batchSize) {
   const selected = [];
   const seen = new Set();
-  for (const snapshot of [...expired.docs, ...pending.docs]) {
-    if (seen.has(snapshot.id)) continue;
-    seen.add(snapshot.id);
-    selected.push(snapshot);
-    if (selected.length === batchSize) break;
+  const groups = [expired.docs, deferred.docs, pending.docs];
+  const offsets = groups.map(() => 0);
+  while (selected.length < batchSize) {
+    let advanced = false;
+    for (const [groupIndex, group] of groups.entries()) {
+      while (offsets[groupIndex] < group.length) {
+        const snapshot = group[offsets[groupIndex]];
+        offsets[groupIndex] += 1;
+        advanced = true;
+        if (seen.has(snapshot.id)) continue;
+        seen.add(snapshot.id);
+        selected.push(snapshot);
+        break;
+      }
+      if (selected.length === batchSize) break;
+    }
+    if (!advanced) break;
   }
   return selected;
 }
 
-function createBatchJobIndexLoader(fetchIndex) {
+function createBatchJobIndexLoader(fetchIndex, signal) {
   let snapshotPromise;
   return () => {
     if (!snapshotPromise) {
-      const signal = AbortSignal.timeout((CANDIDATE_PROPOSAL_WORKER_SECONDS - 60) * 1000);
       snapshotPromise = Promise.resolve()
         .then(() => fetchIndex(undefined, signal))
         .then(createCandidateProposalJobIndexSnapshot);
@@ -121,6 +144,7 @@ export async function dispatchCandidateProposalRefreshBatch({
   now = Date.now,
   batchSize = CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE,
   leaseMs = CANDIDATE_PROPOSAL_REFRESH_GLOBAL_LEASE_MS,
+  signal = AbortSignal.timeout((CANDIDATE_PROPOSAL_WORKER_SECONDS - 60) * 1000),
 }) {
   if (!Number.isSafeInteger(batchSize) || batchSize < 1 || batchSize > CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE
     || !Number.isSafeInteger(leaseMs) || leaseMs < CANDIDATE_PROPOSAL_WORKER_SECONDS * 1000) {
@@ -128,18 +152,31 @@ export async function dispatchCandidateProposalRefreshBatch({
   }
   const clock = normalizedClock(now);
   const lease = await acquireGlobalLease({ db, now: clock, leaseMs });
-  if (!lease) return { acquired: false, scanned: 0, processed: 0, failed: 0, stale: 0 };
+  if (!lease) return { acquired: false, scanned: 0, processed: 0, failed: 0, stale: 0, deferred: 0 };
 
   try {
-    const [expired, pending] = await Promise.all([
+    const [expired, deferred, pending] = await Promise.all([
       expiredWorkerProfiles(db, clock, batchSize),
+      deferredProfiles(db, clock, batchSize),
       pendingProfiles(db, batchSize),
     ]);
-    const batch = nextBatch(expired, pending, batchSize);
-    const stats = { acquired: true, scanned: batch.length, processed: 0, failed: 0, stale: 0 };
-    const loadJobIndex = createBatchJobIndexLoader(fetchIndex);
+    const batch = nextBatch(expired, deferred, pending, batchSize);
+    const stats = {
+      acquired: true,
+      scanned: batch.length,
+      processed: 0,
+      failed: 0,
+      stale: 0,
+      deferred: 0,
+      workersStarted: 0,
+      workerLimit: CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
+      peakWorkers: 0,
+    };
+    const loadJobIndex = createBatchJobIndexLoader(fetchIndex, signal);
+    let nextIndex = 0;
+    let activeWorkers = 0;
 
-    await Promise.all(batch.map(async snapshot => {
+    const processProfile = async snapshot => {
       const profile = snapshot.data();
       const scheduledAt = profile?.proposalRefresh?.scheduledAt;
       if (!Number.isSafeInteger(scheduledAt)) {
@@ -166,9 +203,10 @@ export async function dispatchCandidateProposalRefreshBatch({
       }
       try {
         const result = await run({
-          db, userId: snapshot.id, scheduledAt, deliver, select, now: clock, loadJobIndex,
+          db, userId: snapshot.id, scheduledAt, deliver, select, now: clock, loadJobIndex, signal,
         });
-        stats.processed += 1;
+        if (result.status === 'deferred') stats.deferred += 1;
+        else stats.processed += 1;
         if (result.status === 'stale' || result.status === 'busy') stats.stale += 1;
         if (result.status === 'failed') stats.failed += 1;
         if (result.status === 'stale') {
@@ -183,7 +221,26 @@ export async function dispatchCandidateProposalRefreshBatch({
         // request pending for the next five-minute tick. Keep draining peers.
         stats.failed += 1;
       }
-    }));
+    };
+
+    const workers = Array.from(
+      { length: Math.min(CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY, batch.length) },
+      async () => {
+        while (nextIndex < batch.length && !signal.aborted) {
+          const snapshot = batch[nextIndex];
+          nextIndex += 1;
+          activeWorkers += 1;
+          stats.workersStarted += 1;
+          stats.peakWorkers = Math.max(stats.peakWorkers, activeWorkers);
+          try {
+            await processProfile(snapshot);
+          } finally {
+            activeWorkers -= 1;
+          }
+        }
+      },
+    );
+    await Promise.all(workers);
     return stats;
   } finally {
     await releaseGlobalLease({ db, lease });

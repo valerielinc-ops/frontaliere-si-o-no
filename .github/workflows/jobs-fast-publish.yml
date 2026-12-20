@@ -191,7 +191,8 @@ jobs:
           MANUAL_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true }}
           JOBS_FAST_DIST_DIR: ${{ runner.temp }}/jobs-fast-dist
           JOBS_FAST_PRIORITY_FILE: ${{ runner.temp }}/jobs-fast-priority.json
-          STATIC_BUILD_ID_META: ${{ vars.STATIC_BUILD_ID_META }}
+          ASSET_CDN: 'https://cdn.frontaliereticino.ch'
+          STATIC_BUILD_ID_META: ${{ vars.STATIC_BUILD_ID_META == 'off' && 'off' || '' }}
         run: |
           set -euo pipefail
           if [ "$MANUAL_DRY_RUN" = true ]; then
