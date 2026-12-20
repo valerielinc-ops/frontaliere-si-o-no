@@ -32,6 +32,15 @@ const queuePage = `<!doctype html><html><body><h1>Coda</h1><script>
   window.addEventListener('message', (event) => {
     if (!event.data || event.data.source !== 'compila-candidatura') return;
     window.__statuses.push(event.data);
+    if (event.data.type === 'queue-request' && event.data.action === 'automationAccountVerification') {
+      // JOIN has no account managed by the owner queue. Mirror the real queue's
+      // no-account reply so the extension uses the alias verification flow.
+      window.postMessage({
+        source: 'frontaliere-queue', type: 'queue-response',
+        orderId: event.data.orderId, requestId: event.data.requestId, ok: true,
+        data: { known: false, verified: false, url: '', code: '', messageId: '', receivedAt: null, createdAt: null },
+      }, window.location.origin);
+    }
     if (event.data.type === 'fill-status' && event.data.status === 'submitted') {
       window.postMessage({ source: 'frontaliere-queue', type: 'fill-status-ack', orderId: event.data.orderId, requestId: event.data.requestId, ok: true }, window.location.origin);
     }

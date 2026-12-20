@@ -51,6 +51,10 @@ import {
 } from '../build-plugins/eventsSeoPagesPlugin';
 import { MIN_INDEXABLE_WORDS } from '../build-plugins/constants';
 
+type EventFixture = Parameters<typeof renderComunePage>[0]['events'][number];
+type EventLocale = Parameters<typeof renderComunePage>[0]['locale'];
+type EventDetailHref = NonNullable<Parameters<typeof renderComunePage>[0]['detailHref']>;
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = mkdtempSync(path.join(os.tmpdir(), 'bfs-hub-links-'));
 
@@ -155,6 +159,16 @@ const MANY = Array.from({ length: 95 }, (_, i) => ({
 
 const eventDetailHref = (e: { id: string }) => pathForEventDetail('it', 'Lugano', `slug-${e.id.replace(':', '-')}`);
 
+const ISSUE_20954_EVENT_SAMPLE = [
+  { canton: 'AG', comune: 'Baden', slug: 'creazione-di-candele-nella-yurta-in-piazza-della-2026-11-20', startDate: '2026-11-20' },
+  { canton: 'BE', comune: 'Bern', slug: 'hedwig-hayoz-hafeli-seelenfutter-teil-ii-2026-10-01', startDate: '2026-10-01' },
+  { canton: 'BE', comune: 'Bern', slug: 'ausbildung-atemtherapie-2026-10-16', startDate: '2026-10-16' },
+  { canton: 'BE', comune: 'Bern', slug: 'philipp-moll-sunday-12pm-jazz-2026-10-18', startDate: '2026-10-18' },
+  { canton: 'BE', comune: 'Bern', slug: 'loredana-kilian-warum-ist-sie-er-so-2026-11-06', startDate: '2026-11-06' },
+] as const;
+
+const EVENT_LOCALES = ['it', 'en', 'de', 'fr'] as const;
+
 describe('events hubs link their whole event list past the card cap (#5434)', () => {
   it('a comune hub with 95 events links all 95 detail pages', () => {
     const { html } = renderComunePage({
@@ -171,6 +185,71 @@ describe('events hubs link their whole event list past the card cap (#5434)', ()
     const missing = MANY.filter((e) => !linked.has(eventDetailHref(e))).map((e) => e.id);
     expect(missing).toEqual([]);
     expect(html).toMatch(MARKER_RE);
+  });
+
+  it('keeps the original 20 stale event detail URLs reachable after future cards move ahead (#20954)', () => {
+    const dateStamp = '2026-12-03';
+    const expectedPaths = ISSUE_20954_EVENT_SAMPLE.flatMap((event) => EVENT_LOCALES.map((locale) =>
+      pathForEventDetail(locale, event.comune, event.slug, event.canton)));
+    expect(expectedPaths).toHaveLength(20);
+
+    for (const bucket of [
+      { canton: 'AG', comune: 'Baden' },
+      { canton: 'BE', comune: 'Bern' },
+    ]) {
+      const samples = ISSUE_20954_EVENT_SAMPLE.filter((event) => event.canton === bucket.canton);
+      const events: EventFixture[] = [
+        ...samples.map((event): EventFixture => ({
+          ...BASE_EVENT,
+          id: `issue-20954:${event.slug}`,
+          title: event.slug,
+          startDate: event.startDate,
+          endDate: event.startDate,
+          comune: bucket.comune,
+          canton: bucket.canton,
+        })),
+        ...Array.from({ length: 80 }, (_, i): EventFixture => ({
+          ...BASE_EVENT,
+          id: `issue-20954-future:${bucket.canton}:${i}`,
+          title: `Upcoming event ${bucket.canton} ${i}`,
+          startDate: '2026-12-04',
+          endDate: '2026-12-04',
+          comune: bucket.comune,
+          canton: bucket.canton,
+        })),
+      ];
+      const slugById = new Map<string, string>();
+      for (const event of events) {
+        slugById.set(
+          event.id,
+          event.id.startsWith('issue-20954:')
+            ? event.id.slice('issue-20954:'.length)
+            : event.id.replace(/:/g, '-'),
+        );
+      }
+
+      for (const locale of EVENT_LOCALES) {
+        const detailHref: EventDetailHref = (event) => {
+          const slug = slugById.get(event.id);
+          if (slug === undefined) throw new Error(`Missing fixture slug for event ${event.id}`);
+          return pathForEventDetail(locale, bucket.comune, slug, bucket.canton);
+        };
+        const { html } = renderComunePage({
+          locale,
+          canton: bucket.canton,
+          comune: bucket.comune,
+          events,
+          dateStamp,
+          weekendDays: new Set<string>(),
+          distDir,
+          detailHref,
+        });
+        const linked = hrefs(html);
+        const missing = samples.map((event) => pathForEventDetail(locale, event.comune, event.slug, event.canton))
+          .filter((href) => !linked.has(href));
+        expect({ locale, canton: bucket.canton, missing }).toEqual({ locale, canton: bucket.canton, missing: [] });
+      }
+    }
   });
 
   it('the other-events sentinel — the largest bucket in the corpus — does the same', () => {
@@ -291,10 +370,11 @@ describe('the overflow ladder keeps the rows it carries reachable (#7329)', () =
    * `OVERFLOW_ROWS_PER_PAGE` (300) or there is no page 2 to assert about, and a
    * fixture that never builds one would pass against the bug.
    */
-  const LADDER_EVENTS = Array.from({ length: 700 }, (_, i) => ({
+  const LADDER_EVENTS: EventFixture[] = Array.from({ length: 700 }, (_, i) => ({
     id: `ev:${i}`,
     title: `Concerto della banda cittadina numero ${i}`,
     startDate: `2026-07-${String((i % 27) + 1).padStart(2, '0')}`,
+    url: `https://events.example.test/ladder-${i}`,
     category: 'musica',
     venue: 'Centro polivalente comunale',
     canton: 'altri-cantoni',
@@ -305,22 +385,22 @@ describe('the overflow ladder keeps the rows it carries reachable (#7329)', () =
   /** Mirrors the sentinel bucket's own lower cap; passed explicitly so this
    *  test states its scenario instead of pinning the plugin's constant. */
   const CAP = 24;
-  const ladderHref = (e: { id: string }) =>
+  const ladderHref: EventDetailHref = (e) =>
     pathForEventDetail('it', 'altri-eventi', `slug-${e.id.replace(':', '-')}`, 'altri-cantoni');
 
-  const pageCount = overflowLadderPageCount(LADDER_EVENTS as never, CAP, ladderHref as never);
+  const pageCount = overflowLadderPageCount(LADDER_EVENTS, CAP, '2026-09-04', ladderHref);
 
   const ladderPage = (page: number) =>
     renderOverflowLadderPage({
       locale: 'it',
       canton: 'altri-cantoni',
       comune: undefined,
-      events: LADDER_EVENTS as never,
+      events: LADDER_EVENTS,
       cap: CAP,
       page,
       dateStamp: '2026-09-04',
       distDir,
-      detailHref: ladderHref as never,
+      detailHref: ladderHref,
     });
 
   /**
@@ -344,11 +424,11 @@ describe('the overflow ladder keeps the rows it carries reachable (#7329)', () =
     const { html: base } = renderOtherEventsPage({
       locale: 'it',
       canton: 'altri-cantoni',
-      events: LADDER_EVENTS as never,
+      events: LADDER_EVENTS,
       dateStamp: '2026-09-04',
       weekendDays: new Set(['2026-07-04', '2026-07-05']),
       distDir,
-      detailHref: ladderHref as never,
+      detailHref: ladderHref,
     });
     const baseRobots = robotsOf(base);
     expect(baseRobots).toMatch(/^index\b/);
@@ -364,11 +444,11 @@ describe('the overflow ladder keeps the rows it carries reachable (#7329)', () =
     const { html: base } = renderOtherEventsPage({
       locale: 'it',
       canton: 'altri-cantoni',
-      events: LADDER_EVENTS as never,
+      events: LADDER_EVENTS,
       dateStamp: '2026-09-04',
       weekendDays: new Set(['2026-07-04', '2026-07-05']),
       distDir,
-      detailHref: ladderHref as never,
+      detailHref: ladderHref,
     });
 
     const linked = hrefs(base);
@@ -378,6 +458,117 @@ describe('the overflow ladder keeps the rows it carries reachable (#7329)', () =
 
     const missing = LADDER_EVENTS.filter((e) => !linked.has(ladderHref(e))).map((e) => e.id);
     expect(missing).toEqual([]);
+  });
+
+  it('uses one future-first order for mixed-date ladder counts, rows, and OG metadata', () => {
+    const mixedDateEvents: EventFixture[] = Array.from({ length: 315 }, (_, i) => {
+      const staleEvent: EventFixture = {
+        id: `stale:${i}`,
+        title: `Evento passato ${i}`,
+        startDate: `2026-07-${String((i % 27) + 1).padStart(2, '0')}`,
+        url: `https://events.example.test/stale-${i}`,
+        category: 'musica',
+        venue: 'Centro polivalente comunale',
+        canton: 'altri-cantoni',
+        sourceKey: 'guidle',
+        sourceName: 'Guidle',
+        ...(i === 9 ? {
+          imageUrl: '/images/events/library/event-musica-ticino-confine-primavera-estate.webp',
+          imageAssetId: 'event-musica-ticino-confine-primavera-estate',
+          imageAssetSha256: 'a'.repeat(64),
+          imageLicense: 'generated-provider',
+          imageLicenseUrl: 'https://openai.com/policies/terms-of-use/',
+          imageCredit: 'frontaliereticino.ch',
+          imageProvider: 'openai-codex',
+        } : {}),
+      };
+      const futureEvent: EventFixture = {
+        id: `future:${i}`,
+        title: `Evento futuro ${i}`,
+        startDate: '2026-09-10',
+        url: `https://events.example.test/future-${i}`,
+        category: 'musica',
+        venue: 'Centro polivalente comunale',
+        canton: 'altri-cantoni',
+        sourceKey: 'guidle',
+        sourceName: 'Guidle',
+      };
+
+      return [staleEvent, futureEvent];
+    }).flat();
+    const mixedHref: EventDetailHref = (event) => {
+      // These future rows are visible-card candidates and intentionally lack
+      // detail pages. When ordering differs, whether they consume the card cap
+      // changes the linkable overflow population from 606 to 594, crossing the
+      // 600-row boundary between two and three ladder pages.
+      if (/^future:(?:[0-9]|1[0-9]|2[0-3])$/.test(event.id)) return null;
+      return ladderHref(event);
+    };
+    const mixedLadderPageCount = overflowLadderPageCount(
+      mixedDateEvents,
+      CAP,
+      '2026-09-04',
+      mixedHref,
+    );
+    const mixedDetailHrefs = new Set(
+      mixedDateEvents.map((event) => mixedHref(event)).filter((href): href is string => href !== null),
+    );
+    const eventHrefsInOverflow = (html: string) => {
+      return [...html.matchAll(/href=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)]
+        .map((match) => match[1] ?? match[2] ?? match[3] ?? '')
+        .filter((href) => mixedDetailHrefs.has(href));
+    };
+    const metaContent = (html: string, name: string) => {
+      const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const tag = html.match(new RegExp(`<meta\\b(?=[^>]*\\b(?:property|name)=(?:"${escapedName}"|'${escapedName}'|${escapedName}(?=\\s|>)))[^>]*>`))?.[0];
+      const content = tag?.match(/\bcontent=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/);
+      return content?.[1] ?? content?.[2] ?? content?.[3];
+    };
+    const hrefForId = (id: string): string | null => {
+      const event = mixedDateEvents.find((candidate) => candidate.id === id);
+      if (event === undefined) throw new Error(`Missing fixture event ${id}`);
+      return mixedHref(event);
+    };
+
+    const base = renderOtherEventsPage({
+      locale: 'it',
+      canton: 'altri-cantoni',
+      events: mixedDateEvents,
+      dateStamp: '2026-09-04',
+      weekendDays: new Set(['2026-09-12', '2026-09-13']),
+      distDir,
+      detailHref: mixedHref,
+    });
+    const second = renderOverflowLadderPage({
+      locale: 'it',
+      canton: 'altri-cantoni',
+      comune: undefined,
+      events: mixedDateEvents,
+      cap: CAP,
+      page: 2,
+      dateStamp: '2026-09-04',
+      distDir,
+      detailHref: mixedHref,
+    });
+    const third = renderOverflowLadderPage({
+      locale: 'it',
+      canton: 'altri-cantoni',
+      comune: undefined,
+      events: mixedDateEvents,
+      cap: CAP,
+      page: 3,
+      dateStamp: '2026-09-04',
+      distDir,
+      detailHref: mixedHref,
+    });
+
+    expect(mixedLadderPageCount).toBe(3);
+    expect(hrefs(second.html)).toContain(overflowLadderPath('it', 'altri-cantoni', undefined, 3));
+    expect(eventHrefsInOverflow(base.html)[0]).toBe(hrefForId('future:24'));
+    expect(eventHrefsInOverflow(second.html)).toHaveLength(300);
+    expect(eventHrefsInOverflow(second.html)[0]).toBe(hrefForId('stale:9'));
+    expect(eventHrefsInOverflow(third.html)).toHaveLength(6);
+    expect(metaContent(second.html, 'og:image:alt')).toBe('Evento passato 9 — Immagine illustrativa generata con IA');
   });
 
   it('links the whole ladder from every ladder page, so no page sits deeper than the base', () => {
@@ -456,14 +647,15 @@ describe('the overflow ladder keeps the rows it carries reachable (#7329)', () =
  * and a sitemapped `<loc>` carries an `xhtml:link` alternate that 404s.
  */
 describe('the ladder has one source of truth across locales (#7742)', () => {
-  const LOCALES = ['it', 'en', 'de', 'fr'] as const;
+  const LOCALES = ['it', 'en', 'de', 'fr'] as const satisfies readonly EventLocale[];
   /** Mirrors the sentinel bucket's own lower cap, stated rather than imported —
    *  same reason as the `CAP` above. */
   const CAP = 24;
-  const EVENTS = Array.from({ length: 700 }, (_, i) => ({
+  const EVENTS: EventFixture[] = Array.from({ length: 700 }, (_, i) => ({
     id: `ev:${i}`,
     title: `Sagra del borgo numero ${i}`,
     startDate: `2026-07-${String((i % 27) + 1).padStart(2, '0')}`,
+    url: `https://events.example.test/locale-ladder-${i}`,
     category: 'tradizioni',
     venue: 'Piazza del municipio',
     canton: 'altri-cantoni',
@@ -473,24 +665,24 @@ describe('the ladder has one source of truth across locales (#7742)', () => {
 
   /** The point of the fixture: in `fr` the tail of the bucket has no detail
    *  page, so `fr` has a SHORTER ladder than the other three. */
-  const hrefFor = (locale: string) => (e: { id: string }) =>
-    locale === 'fr' && Number(e.id.slice(3)) >= 400
+  const hrefFor = (locale: EventLocale): EventDetailHref => (event) =>
+    locale === 'fr' && Number(event.id.slice(3)) >= 400
       ? null
-      : pathForEventDetail(locale as never, 'altri-eventi', `slug-${e.id.replace(':', '-')}`, 'altri-cantoni');
+      : pathForEventDetail(locale, 'altri-eventi', `slug-${event.id.replace(':', '-')}`, 'altri-cantoni');
 
   /** Page numbers of the ladder pills the hub actually draws. Minifier-tolerant
    *  (see `hrefs()`): only ladder URLs end in `page-N/`. */
-  const pillPages = (locale: string): number[] => {
+  const pillPages = (locale: EventLocale): number[] => {
     const { html } = renderHubPage({
-      locale: locale as never,
+      locale,
       canton: 'altri-cantoni',
-      events: EVENTS as never,
-      byComune: new Map(),
+      events: EVENTS,
+      byComune: new Map<string, EventFixture[]>(),
       dateStamp: '2026-09-04',
       weekendDays: new Set(['2026-07-04', '2026-07-05']),
       distDir,
-      detailHref: hrefFor(locale) as never,
-      otherEvents: EVENTS as never,
+      detailHref: hrefFor(locale),
+      otherEvents: EVENTS,
     });
     return [...hrefs(html)]
       .map((h) => h.match(/\/page-(\d+)\/$/)?.[1])
@@ -505,19 +697,19 @@ describe('the ladder has one source of truth across locales (#7742)', () => {
    * overflow index at all (`renderOverflowIndex` returns '' on an empty slice),
    * so it has no `ev-lnk` row — that is the page a stale pill would link to.
    */
-  const pagesWithRows = (locale: string): number[] => {
+  const pagesWithRows = (locale: EventLocale): number[] => {
     const out: number[] = [];
     for (let page = 2; page <= 8; page += 1) {
       const { html } = renderOverflowLadderPage({
-        locale: locale as never,
+        locale,
         canton: 'altri-cantoni',
         comune: undefined,
-        events: EVENTS as never,
+        events: EVENTS,
         cap: CAP,
         page,
         dateStamp: '2026-09-04',
         distDir,
-        detailHref: hrefFor(locale) as never,
+        detailHref: hrefFor(locale),
       });
       if (html.includes('ev-lnk')) out.push(page);
     }
@@ -525,8 +717,8 @@ describe('the ladder has one source of truth across locales (#7742)', () => {
   };
 
   it('exercises a real per-locale divergence — otherwise the rest asserts nothing', () => {
-    const it_ = overflowLadderPageCount(EVENTS as never, CAP, hrefFor('it') as never);
-    const fr = overflowLadderPageCount(EVENTS as never, CAP, hrefFor('fr') as never);
+    const it_ = overflowLadderPageCount(EVENTS, CAP, '2026-09-04', hrefFor('it'));
+    const fr = overflowLadderPageCount(EVENTS, CAP, '2026-09-04', hrefFor('fr'));
     expect(it_).toBeGreaterThan(1);
     expect(fr).toBeLessThan(it_);
   });
@@ -538,13 +730,21 @@ describe('the ladder has one source of truth across locales (#7742)', () => {
   });
 
   it('sitemaps only the ladder pages every locale emits — a <loc> promises all four alternates', () => {
-    const byLocale = new Map(LOCALES.map((locale) => [locale, cantonLadders(new Map(), EVENTS as never, hrefFor(locale) as never)]));
+    const byLocale = new Map<EventLocale, ReturnType<typeof cantonLadders>>();
+    for (const locale of LOCALES) {
+      byLocale.set(locale, cantonLadders(new Map<string, EventFixture[]>(), EVENTS, '2026-09-04', hrefFor(locale)));
+    }
     // Concrete, not a restatement of the implementation: `it`/`en`/`de` reach
     // page 3 here and `fr` stops at page 2, so the sitemap must stop at 2 too.
     // The `it`-pinned count this replaced would have published `page-3/` with
     // an `hreflang="fr"` alternate that 404s.
-    expect(byLocale.get('it')!.map((l) => l.pageCount)).toEqual([3]);
-    expect(byLocale.get('fr')!.map((l) => l.pageCount)).toEqual([2]);
-    expect(sitemapLadders(byLocale as never).map((l) => l.pageCount)).toEqual([2]);
+    const italianLadders = byLocale.get('it');
+    const frenchLadders = byLocale.get('fr');
+    if (italianLadders === undefined || frenchLadders === undefined) {
+      throw new Error('Expected ladder assignments for both Italian and French locales');
+    }
+    expect(italianLadders.map((ladder) => ladder.pageCount)).toEqual([3]);
+    expect(frenchLadders.map((ladder) => ladder.pageCount)).toEqual([2]);
+    expect(sitemapLadders(byLocale).map((l) => l.pageCount)).toEqual([2]);
   });
 });
