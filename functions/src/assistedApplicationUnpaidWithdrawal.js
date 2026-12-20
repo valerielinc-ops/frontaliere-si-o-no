@@ -1,5 +1,7 @@
+import { deactivateSumUpCheckout, retrieveSumUpCheckout } from './sumupAssistedApplicationCore.js';
+import { randomUUID } from 'node:crypto';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
-import { ASSISTED_APPLICATIONS_COLLECTION, hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
+import { ASSISTED_APPLICATIONS_COLLECTION, ASSISTED_APPLICATION_PAYMENT_SECRETS_COLLECTION, hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
 import { FieldValue } from 'firebase-admin/firestore';
 import { candidateWithEdits } from './assistedApplicationCandidateEdits.js';
 import { recordOutboundMail } from './assistedApplicationOutboundMail.js';
@@ -69,10 +71,21 @@ function withdrawalMessageId(orderId, sentAt) {
   return `<wd-${orderId.replace(/[^A-Za-z0-9_-]/g, '')}-${sentAt}@candidature.frontaliereticino.ch>`;
 }
 
-export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCascade, nowMs }) {
+function withdrawalPaymentConfirmed(order) {
+  return order.paymentStatus === 'paid' || Boolean(order.paidAt && order.checkoutSessionStatus === 'completed');
+}
+
+export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCascade, nowMs, sumup = { deactivate: deactivateSumUpCheckout, retrieve: retrieveSumUpCheckout } }) {
   const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
   const flowRef = ref.collection('automation').doc('flow');
   const draftRef = ref.collection('ai_drafts').doc('current');
+  function closeAsPaid(transaction, patch = {}, closeReason = 'payment_confirmed') {
+    transaction.set(ref, {
+      unpaidWithdrawal: { ...patch, status: 'paid_before_withdrawal', closedAt: nowMs, by: actor },
+      submissionCharge: { dunning: { closedAt: nowMs, closeReason } },
+    }, { merge: true });
+    return { status: 'paid_before_withdrawal' };
+  }
   async function finish(transaction, order, patch) {
     const slot = await readConciergeSlot(transaction, db, order);
     const release = !order.conciergeSlotReleasedAt && slot?.service && slot.proposal?.status === 'accepted'
@@ -80,7 +93,7 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     if (release) releaseConciergeSlot(transaction, slot, {
       orderId, nowMs, declineReason: 'unpaid_fee', requestedBy: actor, requestPrefix: 'unpaid-withdrawal',
     });
-    if (order.paymentStatus === 'paid' && !order.unpaidWithdrawal.paymentAfterWithdrawalAt) {
+    if (withdrawalPaymentConfirmed(order) && !order.unpaidWithdrawal.paymentAfterWithdrawalAt) {
       recordPaymentAfterUnpaidWithdrawal(transaction, ref, nowMs);
     }
     transaction.set(ref, {
@@ -92,6 +105,7 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     }, { merge: true });
     transaction.set(flowRef, { state: 'withdrawn', withdrawnReason: 'unpaid_fee', withdrawnAt: nowMs }, { merge: true });
   }
+  const intentId = randomUUID();
   const claim = await db.runTransaction(async transaction => {
     const order = (await transaction.get(ref)).data();
     const withdrawal = order?.unpaidWithdrawal;
@@ -103,23 +117,29 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     const unknownAt = withdrawal.unknownAt ?? withdrawal.sendingAt ?? nowMs;
     if (action === 'confirm_sent') {
       const sentMessageId = withdrawal.sendingAt == null ? null : withdrawalMessageId(orderId, withdrawal.sendingAt);
-      await finish(transaction, order, { channel: 'email', unknownAt, verifiedBy: actor, verifiedAt: nowMs,
-        ...(sentMessageId ? { sentMessageId } : {}) });
-      return { status: 'sent', outbound: {
+      const verified = { channel: 'email', unknownAt, verifiedBy: actor, verifiedAt: nowMs,
+        ...(sentMessageId ? { sentMessageId } : {}) };
+      const paid = withdrawalPaymentConfirmed(order);
+      if (paid) {
+        closeAsPaid(transaction, { ...verified, paymentBeforeWithdrawalConfirmedAt: nowMs });
+        transaction.set(ref.collection('events').doc('payment-before-withdrawal-confirmed'),
+          buildAssistedApplicationEvent('payment_before_withdrawal_confirmed', { at: nowMs, by: actor }));
+      } else {
+        await finish(transaction, order, verified);
+      }
+      return { status: paid ? 'paid_before_withdrawal' : 'sent', outbound: {
         messageIds: sentMessageId ? [sentMessageId] : [], to: withdrawal.to,
         subject: replySubject(withdrawal.subject), at: withdrawal.sendingAt ?? nowMs,
       } };
     }
     if (action === 'confirm_not_sent') {
       transaction.set(ref, { unpaidWithdrawal: {
-        status: 'due', unknownAt, verifiedNotSentAt: nowMs, verifiedNotSentBy: actor, sendingAt: FieldValue.delete(),
+        status: 'due', unknownAt, verifiedNotSentAt: nowMs, verifiedNotSentBy: actor,
+        sendingAt: FieldValue.delete(), sendIntentId: FieldValue.delete(), sendIntentAt: FieldValue.delete(),
       } }, { merge: true });
       return { status: 'due' };
     }
-    if (withdrawal.status === 'due' && order.paymentStatus === 'paid') {
-      transaction.set(ref, { unpaidWithdrawal: { status: 'paid_before_withdrawal', closedAt: nowMs, by: actor } }, { merge: true });
-      return { status: 'paid_before_withdrawal' };
-    }
+    if (withdrawal.status === 'due' && withdrawalPaymentConfirmed(order)) return closeAsPaid(transaction);
     if (action === 'keep') {
       transaction.set(ref, {
         unpaidWithdrawal: { status: 'kept', closedAt: nowMs, by: actor },
@@ -135,12 +155,12 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     if (withdrawal.channel !== 'email' || !sendCascade) return { status: 'email_unavailable' };
     const draft = (await transaction.get(draftRef)).data() || {};
     const flow = (await transaction.get(flowRef)).data() || {};
-    transaction.set(ref, { unpaidWithdrawal: { status: 'sending', sendingAt: nowMs, by: actor } }, { merge: true });
-    return { status: 'sending', order, withdrawal, draft, flow };
+    transaction.set(ref, { unpaidWithdrawal: { status: 'claimed', claimId: intentId, claimedAt: nowMs, by: actor } }, { merge: true });
+    return { status: 'claimed', order, withdrawal, draft, flow };
   });
   if (claim.outbound) {
     await recordOutboundMail(db, orderId, claim.outbound);
-    return { status: 'sent' };
+    return { status: claim.status, verifiedSent: true };
   }
   if (!claim.order) return claim;
   const { order, withdrawal, draft, flow } = claim;
@@ -149,6 +169,74 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
   const ownMessageId = withdrawalMessageId(orderId, nowMs);
   const thread = withdrawalThread(withdrawal, ownMessageId);
   const text = withdrawal.preview;
+  // This write establishes the ordering with the payment transaction.
+  const intent = await db.runTransaction(async transaction => {
+    const current = (await transaction.get(ref)).data();
+    if (current?.unpaidWithdrawal?.status !== 'claimed' || current.unpaidWithdrawal.claimId !== intentId) {
+      return { status: current?.unpaidWithdrawal?.status || 'not_due' };
+    }
+    if (withdrawalPaymentConfirmed(current)) return closeAsPaid(transaction);
+    const secrets = (await transaction.get(db.collection(ASSISTED_APPLICATION_PAYMENT_SECRETS_COLLECTION).doc(orderId))).data();
+    const charge = secrets?.charge;
+    if (Number(charge?.leaseUntil) > nowMs || charge?.phase === 'putting'
+      || ['charging', 'unknown'].includes(current.submissionCharge?.status)
+      || current.checkoutSessionStatus === 'creating') {
+      transaction.set(ref, { unpaidWithdrawal: { status: 'due' } }, { merge: true });
+      return { status: 'payment_in_progress' };
+    }
+    transaction.set(ref, { unpaidWithdrawal: {
+      status: 'sending', sendingAt: nowMs, sendIntentAt: nowMs, sendIntentId: intentId,
+    } }, { merge: true });
+    return { status: 'sending', sendIntentId: intentId, checkoutId: current.sumupCheckoutId || null,
+      unsupportedCheckout: Boolean(current.stripeCheckoutSessionId || current.stripeSessionId) && current.paymentProvider !== 'sumup' };
+  });
+  if (intent.sendIntentId !== intentId) return intent;
+  let checkoutResult = intent.unsupportedCheckout ? 'failed' : 'closed';
+  if (intent.checkoutId) {
+    try {
+      let checkout = await sumup.retrieve(intent.checkoutId);
+      if (checkout?.id === intent.checkoutId && checkout.status !== 'EXPIRED' && checkout.status !== 'PAID') {
+        try {
+          await sumup.deactivate(intent.checkoutId);
+        } catch {
+          checkoutResult = 'failed';
+        }
+        checkout = await sumup.retrieve(intent.checkoutId);
+      }
+      const transactions = Array.isArray(checkout?.transactions) ? checkout.transactions : [];
+      if (checkout?.id !== intent.checkoutId) checkoutResult = 'failed';
+      else if (checkout.status === 'PAID') {
+        const { applyAssistedApplicationSumUpCheckout } = await import('./assistedApplicationSumupWebhook.js');
+        await applyAssistedApplicationSumUpCheckout(checkout, { db: () => db });
+        checkoutResult = 'payment';
+      } else if (transactions.some(entry => ['PENDING', 'SUCCESSFUL'].includes(entry.status))) checkoutResult = 'payment';
+      else if (checkout.status !== 'EXPIRED') checkoutResult = 'failed';
+    } catch {
+      checkoutResult = 'failed';
+    }
+  }
+  // SumUp confirms EXPIRED before sending. No replacement checkout or saved-card attempt can start under this intent.
+  const cancelled = await db.runTransaction(async transaction => {
+    const current = (await transaction.get(ref)).data();
+    if (current?.unpaidWithdrawal?.status !== 'sending' || current.unpaidWithdrawal.sendIntentId !== intentId) {
+      return { status: current?.unpaidWithdrawal?.status || 'not_due' };
+    }
+    if (withdrawalPaymentConfirmed(current)) return closeAsPaid(transaction);
+    if (checkoutResult === 'payment') {
+      closeAsPaid(transaction, {}, 'payment_in_progress');
+      return { status: 'payment_in_progress' };
+    }
+    if (checkoutResult === 'failed' || (current.sumupCheckoutId || null) !== intent.checkoutId) {
+      transaction.set(ref, { unpaidWithdrawal: {
+        status: 'due', deactivationFailedAt: nowMs, sendIntentId: FieldValue.delete(), sendIntentAt: FieldValue.delete(),
+      } }, { merge: true });
+      transaction.set(ref.collection('events').doc(`withdrawal-deactivation-failed-${intentId}`),
+        buildAssistedApplicationEvent('unpaid_withdrawal_deactivation_failed', { at: nowMs, by: actor }));
+      return { status: 'deactivation_failed' };
+    }
+    return null;
+  });
+  if (cancelled) return cancelled;
   let status = 'unknown';
   try {
     const result = await sendCascade([{
@@ -163,7 +251,7 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
   await db.runTransaction(async transaction => {
     const current = (await transaction.get(ref)).data();
     if (!['sending', 'unknown'].includes(current?.unpaidWithdrawal?.status)
-      || current.unpaidWithdrawal.sendingAt !== nowMs) return;
+      || current.unpaidWithdrawal.sendIntentId !== intentId) return;
     if (status === 'sent') await finish(transaction, current, { sentMessageId: ownMessageId });
     else transaction.set(ref, { unpaidWithdrawal: {
       status, unknownAt: current.unpaidWithdrawal.status === 'unknown' ? current.unpaidWithdrawal.unknownAt ?? nowMs : nowMs,
@@ -175,7 +263,25 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
   return { status };
 }
 
-export function recordPaymentAfterUnpaidWithdrawal(transaction, ref, nowMs) {
+export function coordinateUnpaidWithdrawalPayment(transaction, ref, order, nowMs) {
+  const withdrawal = order?.unpaidWithdrawal;
+  if (['due', 'claimed'].includes(withdrawal?.status)) {
+    transaction.set(ref, { unpaidWithdrawal: {
+      status: 'paid_before_withdrawal', closedAt: nowMs, sendIntentId: FieldValue.delete(),
+    } }, { merge: true });
+  } else if (['sending', 'sent', 'unknown'].includes(withdrawal?.status)) {
+    if (!withdrawal.paidAfterIntentAt) {
+      transaction.set(ref, { unpaidWithdrawal: { paidAfterIntentAt: nowMs } }, { merge: true });
+      transaction.set(ref.collection('events').doc('payment-after-withdrawal-intent'),
+        buildAssistedApplicationEvent('payment_after_withdrawal_intent', { at: nowMs }));
+    }
+    if (withdrawal.status === 'sent' && !withdrawal.paymentAfterWithdrawalAt) {
+      recordPaymentAfterUnpaidWithdrawal(transaction, ref, nowMs);
+    }
+  }
+}
+
+function recordPaymentAfterUnpaidWithdrawal(transaction, ref, nowMs) {
   transaction.set(ref, { unpaidWithdrawal: { paymentAfterWithdrawalAt: nowMs } }, { merge: true });
   transaction.set(ref.collection('events').doc('payment-after-unpaid-withdrawal'),
     buildAssistedApplicationEvent('payment_after_unpaid_withdrawal', { at: nowMs }));
@@ -192,6 +298,9 @@ export async function expireUnpaidWithdrawalSend({ db, orderId, nowMs }) {
   const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
   await db.runTransaction(async transaction => {
     const withdrawal = (await transaction.get(ref)).data()?.unpaidWithdrawal;
+    if (withdrawal?.status === 'claimed' && nowMs - withdrawal.claimedAt > FOLLOWUP_SENDING_STALE_MS) {
+      transaction.set(ref, { unpaidWithdrawal: { status: 'due', claimId: FieldValue.delete() } }, { merge: true });
+    }
     if (withdrawal?.status === 'sending' && nowMs - withdrawal.sendingAt > FOLLOWUP_SENDING_STALE_MS) {
       transaction.set(ref, { unpaidWithdrawal: { status: 'unknown', unknownAt: nowMs } }, { merge: true });
     }

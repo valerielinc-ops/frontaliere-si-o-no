@@ -72,10 +72,13 @@ jobs:
           # Regenerate stats after every rebase, including clean rebases: a
           # concurrent crawler can update a source slice without touching the
           # derived history files, so no conflict does not mean the snapshot is
-          # current. Churn detection runs below only after this commit is pushed.
+          # current. The retry helper validates the final parent-to-candidate
+          # data diff before every push; this also covers restored assembly-cache
+          # artifacts that do not call the history writer again.
           bash scripts/lib/git-push-with-retry.sh \
             --regenerate-cmd "node scripts/assemble-jobs-dataset.mjs --stats && git add data/jobs-stats-history.json data/jobs-stats-history/ data/jobs-keys-snapshot.json && (git add -f data/job-canton-pins.json 2>/dev/null || true)" \
-            --regenerate-after-rebase
+            --regenerate-after-rebase \
+            --data-integrity-guard
 
       - name: Check job dataset churn
         id: churn

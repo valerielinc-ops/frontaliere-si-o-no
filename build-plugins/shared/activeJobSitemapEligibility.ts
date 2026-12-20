@@ -58,21 +58,45 @@ function sourceLocaleDescriptionWordCount(
   ]);
 }
 
+export type PendingJobSitemapContentDiagnostic =
+  'titleWouldExclude' | 'sourceDescription' | 'otherDescription' | 'shortDescription';
+
 export function isPendingJobLocaleContentEligible(
   job: ActiveJobSitemapCandidate,
   locale: ActiveJobSitemapLocale,
   source: ActiveJobSitemapLocale,
+  recordDiagnostic?: (reason: PendingJobSitemapContentDiagnostic) => void,
 ): boolean {
   // A translation cannot qualify a posting whose source text is too thin.
-  if (sourceLocaleDescriptionWordCount(job, source) < MIN_SITEMAP_DESCRIPTION_WORDS) return false;
+  if (sourceLocaleDescriptionWordCount(job, source) < MIN_SITEMAP_DESCRIPTION_WORDS) {
+    recordDiagnostic?.('shortDescription');
+    return false;
+  }
   if (locale === source) return true;
-  const title = job.titleByLocale?.[locale];
-  const description = String(job.descriptionByLocale?.[locale] || '').trim();
-  if (!String(title || '').trim() || contentWordCount([description]) < MIN_SITEMAP_DESCRIPTION_WORDS) return false;
 
-  // A shared short title can be legitimate. Require the detector's evidence
-  // of the wrong language without treating equality with the source as proof.
-  if (shouldDropLocalizedValue({
+  const description = String(job.descriptionByLocale?.[locale] || '').replace(/<[^>]+>/g, ' ').trim();
+  if (contentWordCount([description]) < MIN_SITEMAP_DESCRIPTION_WORDS) {
+    recordDiagnostic?.('shortDescription');
+    return false;
+  }
+
+  const sourceValue = String(job.descriptionByLocale?.[source] || job.description || '').replace(/<[^>]+>/g, ' ');
+  const detected = detectTextLocale(description, '');
+  if (normalizeLocalizedValue(description) === normalizeLocalizedValue(sourceValue) || detected.lang === source) {
+    recordDiagnostic?.('sourceDescription');
+    return false;
+  }
+  // Require positive language evidence. The 0.15 margin retained all 321
+  // sampled matching bodies with at least 50 words across the four locales.
+  if (detected.lang !== locale || detected.confidence < 0.15) {
+    recordDiagnostic?.('otherDescription');
+    return false;
+  }
+
+  // Count pages whose titles would have failed the former rule, without
+  // making title detection part of sitemap eligibility.
+  const title = job.titleByLocale?.[locale];
+  if (recordDiagnostic && (!String(title || '').trim() || shouldDropLocalizedValue({
     value: title,
     locale,
     sourceLocale: source,
@@ -80,20 +104,9 @@ export function isPendingJobLocaleContentEligible(
     minCharsForDetection: 8,
     minConfidence: 0.55,
     detect: detectJobTitleLocaleDetails,
-  })) return false;
+  }))) recordDiagnostic('titleWouldExclude');
 
-  const sourceValue = String(job.descriptionByLocale?.[source] || job.description || '');
-  const substantial = description.length >= 120 && normalizeLocalizedValue(description) !== normalizeLocalizedValue(sourceValue);
-  return !shouldDropLocalizedValue({
-    value: description,
-    locale,
-    sourceLocale: source,
-    sourceValue,
-    minCharsForDetection: substantial ? 200 : 80,
-    minConfidence: substantial ? 0.70 : 0.25,
-    checkScoreRatio: substantial,
-    detect: detectTextLocale,
-  });
+  return true;
 }
 
 export function isActiveJobSitemapGroupCandidate(job: ActiveJobSitemapCandidate): boolean {
@@ -144,6 +157,7 @@ export interface ActiveJobLocaleIndexabilityDecision {
   effectiveCanonicalUrl: string;
   hasIndexableRenderedBody: boolean;
   sourceDetailWordCount: number;
+  recordPendingContentDiagnostic?: (reason: PendingJobSitemapContentDiagnostic) => void;
 }
 
 /**
@@ -173,5 +187,5 @@ export function isActiveJobLocaleSitemapEligible(
   const source = pendingTranslationSourceLocale(job);
   return source === null
     ? isActiveJobSitemapEligible(job)
-    : isPendingJobLocaleContentEligible(job, locale, source);
+    : isPendingJobLocaleContentEligible(job, locale, source, decision.recordPendingContentDiagnostic);
 }

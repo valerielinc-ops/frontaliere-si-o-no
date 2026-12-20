@@ -287,4 +287,25 @@ describe('pre-prep canonical owners', () => {
     else expect(entry?.de).toBeUndefined();
   });
 
+  it('records an active locale route even when only another locale was emitted', async () => {
+    const { root, env } = setup([original], [active]);
+    Object.assign(process.env, env, { BUILD_LOCALE: 'it' });
+    writeAllKnownJobSlugs({}, root);
+    setJobCanonOrderingFields([active]);
+    const rendered = buildCanonicalJobDetailPath('it', active, active.slug);
+    fs.writeFileSync(path.join(root, 'dist', JOB_PAGES_MANIFEST_FILE),
+      JSON.stringify(buildJobPagesManifest({ paths: [rendered], buildCommit: sourceSha })));
+    registerJobsSeoPagesProducer({ activePageManifest: true });
+    resolveJobsSeoPagesFlushed();
+
+    const plugin = jobCanonRedirectMapPlugin(root);
+    await (plugin.closeBundle as () => Promise<void>).call(plugin);
+    const slug = active.slugByLocale.de;
+    const canonical = buildCanonicalJobDetailPath('de', active, slug);
+    const shard = path.join(root, 'dist/job-canon/v2', jobCanonV2ShardKey(slug) + '.json');
+    const entry = JSON.parse(fs.readFileSync(shard, 'utf8'))[slug];
+    expect(entry.activeCantonRoots.de).toBe(canonical.slice(0, -slug.length - 1));
+    expect(entry.de).toBeUndefined();
+  });
+
 });

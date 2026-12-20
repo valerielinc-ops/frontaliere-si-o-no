@@ -1,3 +1,5 @@
+import { contactsFromOfficialPage, officialLinks, officialUrl } from './applicationContactsOfficial.js';
+import { contactsFromPosting, postingOpposesContact } from './applicationContactsPosting.js';
 /**
  * The search for «Chi contattare in azienda», end to end, with its three outside effects injected: the model's
  * web search (`search`), the protected page reader (`readPage`) and the message writer (`writeMessage`).
@@ -85,6 +87,7 @@ export async function verifyProposals(proposals, { company, readPage, employerDo
     const page = pages.get(sourceUrl);
     const text = typeof page === 'string' ? page : page?.text;
     if (!text) { reject('page_unreadable'); continue; }
+    if (postingOpposesContact(text)) { reject('contact_opposed'); continue; }
     const finalUrl = usableSourceUrl(page?.finalUrl || sourceUrl);
     if (!finalUrl) { reject('source_unusable'); continue; }
     const host = new URL(finalUrl).hostname.replace(/\.$/, '');
@@ -112,7 +115,7 @@ export async function verifyProposals(proposals, { company, readPage, employerDo
  */
 export async function researchContacts({
   db = null, orderId = '', order, draft = null, mode = 'on', search, readPage, writeMessage = null,
-  dryRun = false, employerDomain = '', nowMs = Date.now(),
+  dryRun = false, readOfficialPage = null, employerDomain = '', nowMs = Date.now(),
 }) {
   const company = String(order?.companyName || '').trim();
   if (!company) return { status: 'skipped', found: 0, hr: 0, rejected: {} };
@@ -121,16 +124,90 @@ export async function researchContacts({
     if (!claim.claimed) return { status: 'skipped', reason: claim.reason, found: 0, hr: 0, rejected: {} };
   }
   try {
-    const proposals = await search({
-      company,
-      employerDomain,
-      jobTitle: String(order?.jobTitle || '').slice(0, 200),
-      location: String(order?.location || '').slice(0, 120),
-      language: String(draft?.language || order?.locale || 'it'),
-    });
-    const { verified, rejected } = await verifyProposals(proposals, { company, readPage, employerDomain, nowMs });
-    const excluded = db ? await excludedKeysOf(db, verified.map((person) => person.name), company) : new Set();
-    const chosen = selectContacts(verified, { company, excluded });
+    let chosen = [];
+    let rejected = {};
+    const officialPages = new Map();
+    const links = new Set();
+    let employerStopped = false;
+    const urls = new Set([order.jobUrl, draft?.job?.publishedPostingUrl, draft?.job?.postingUrl,
+      order.applyUrl, draft?.job?.applyUrl, draft?.channel?.applyUrl].map(usableSourceUrl).filter(Boolean));
+    for (const requestedUrl of urls) {
+      if (employerStopped && officialUrl(requestedUrl, employerDomain)) continue;
+      const page = await readPage(requestedUrl).catch((error) => {
+        if ([429, 503].includes(error?.status) && officialUrl(requestedUrl, employerDomain)) employerStopped = true;
+        return null;
+      });
+      if (officialUrl(page?.finalUrl, employerDomain)) {
+        for (const link of officialLinks(page, employerDomain, order.jobTitle)) links.add(link);
+      }
+      const people = contactsFromPosting(page, { order, requestedUrl, nowMs, isRecent: recentPublication });
+      const excluded = db ? await excludedKeysOf(db, people.map((person) => person.name), company) : new Set();
+      chosen = selectContacts(people, { company, excluded });
+      if (chosen.length) break;
+    }
+    const readEmployer = async (url) => {
+      if (employerStopped || !readOfficialPage) return null;
+      if (!officialPages.has(url) && officialPages.size < 3) {
+        try {
+          officialPages.set(url, await readOfficialPage(url));
+        } catch (error) {
+          officialPages.set(url, null);
+          employerStopped = [429, 503].includes(error?.status);
+        }
+      }
+      return officialPages.get(url) || null;
+    };
+    if (!chosen.length && employerDomain && readOfficialPage) {
+      const home = officialUrl(`https://${employerDomain}/`, employerDomain);
+      if (home && !links.size) links.add(home);
+      for (const url of links) {
+        if (officialPages.size >= 3 || employerStopped) break;
+        const page = await readEmployer(url);
+        if (!officialUrl(page?.finalUrl, employerDomain)) continue;
+        const people = contactsFromOfficialPage(page, { order, employerDomain, nowMs,
+          isRecent: recentPublication, ownsSite: declaresEmployerSite });
+        const excluded = db ? await excludedKeysOf(db, people.map((person) => person.name), company) : new Set();
+        chosen = selectContacts(people, { company, excluded });
+        if (chosen.length) break;
+        for (const link of officialLinks(page, employerDomain, order.jobTitle)) {
+          if (!urls.has(link)) links.add(link);
+        }
+      }
+    }
+    if (!chosen.length) {
+      const proposals = await search({
+        company,
+        targeted: Boolean(readOfficialPage),
+        employerDomain,
+        jobTitle: String(order?.jobTitle || '').slice(0, 200),
+        location: String(order?.location || '').slice(0, 120),
+        language: String(draft?.language || order?.locale || 'it'),
+      });
+      const externalReader = async (url) => {
+        if (officialUrl(url, employerDomain)) return null;
+        const page = await readPage(url);
+        return officialUrl(page?.finalUrl, employerDomain) ? null : page;
+      };
+      const officialMatches = [];
+      const externalProposals = [];
+      for (const proposal of (Array.isArray(proposals) ? proposals : []).slice(0, MAX_PROPOSALS)) {
+        const url = readOfficialPage && officialUrl(proposal?.sourceUrl, employerDomain);
+        if (!url) {
+          externalProposals.push(proposal);
+          continue;
+        }
+        const page = await readEmployer(url);
+        const people = contactsFromOfficialPage(page, { order, employerDomain, nowMs,
+          isRecent: recentPublication, ownsSite: declaresEmployerSite });
+        officialMatches.push(...people.filter((person) => foldText(person.name) === foldText(proposal.name)
+          && foldText(person.role) === foldText(proposal.role)));
+      }
+      const result = await verifyProposals(externalProposals, { company, readPage: readOfficialPage ? externalReader : readPage, employerDomain, nowMs });
+      const verified = [...officialMatches, ...result.verified];
+      rejected = result.rejected;
+      const excluded = db ? await excludedKeysOf(db, verified.map((person) => person.name), company) : new Set();
+      chosen = selectContacts(verified, { company, excluded });
+    }
     const records = [];
     for (const person of chosen) {
       let message = '';
@@ -139,7 +216,7 @@ export async function researchContacts({
       if (record) records.push(record);
     }
     if (!dryRun) await finishContactsSearch({ db, orderId, contacts: records, nowMs });
-    return { status: records.length ? 'done' : 'none', found: records.length, hr: chosen.filter((person) => isHrRole(person.role)).length, rejected };
+    return { status: records.length ? 'done' : 'none', found: records.length, hr: chosen.filter((person) => isHrRole(person.role)).length, rejected, ...(records.some((record) => record.sourceType === 'official_page') ? { officialPage: records.filter((record) => record.sourceType === 'official_page').length } : {}), posting: records.filter((record) => record.sourceType === 'posting').length };
   } catch (error) {
     if (!dryRun) await failContactsSearch({ db, orderId, code: error?.code || error?.name || 'search_failed', nowMs }).catch(() => {});
     return { status: 'failed', found: 0, hr: 0, rejected: {} };

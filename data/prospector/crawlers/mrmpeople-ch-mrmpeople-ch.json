@@ -1,0 +1,27 @@
+{
+  "companyKey": "mrmpeople-ch-mrmpeople-ch",
+  "companyName": "mrm People AG",
+  "companyHost": "thejob.website",
+  "verifiedEmployerDomain": "mrmpeople.ch",
+  "platform": "thejob.website",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.thejob.website/"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 8,
+  "sampleTitles": [
+    "U UBS Stellt gerade ein Client Onboarding Specialist Singapore",
+    "N Nike Stellt gerade ein Software Engineer I Beaverton",
+    "A Anthropic Stellt gerade ein Applied AI Architect, Cyber Partnerships San Francisco",
+    "M MongoDB Stellt gerade ein Executive Assistant New York",
+    "S Stripe Stellt gerade ein Account Executive, SMB Hunter (Central Eastern Europe) Dublin"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-20T13:17:20.155Z",
+  "candidateKey": "mrm-people@winterthur"
+}

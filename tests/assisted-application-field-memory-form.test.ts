@@ -115,6 +115,40 @@ describe('a portal that drops a value filled the usual way', () => {
     expect(store.records.flatMap((delta) => delta.failures).length).toBeGreaterThan(0);
   }, 120_000);
 
+  it('learns a verified fill before leaving the form without changing default actions', async () => {
+    const store = fakeStore();
+    const baseline = await round(createFieldMemory(), true);
+    const baselineCity = await page.inputValue('#city');
+    store.notes.push({ fp: 'text|text', method: 'keyboard', ok: 3, fail: 0 });
+    const evidence: any = {};
+    const memory = createFieldMemory({ store, memoryMode: 'shadow', evidence });
+    const observed = await round(memory, false);
+    await memory.afterTransition({ snapshot: await extractFields(page), moved: false, verifiedTransition: false });
+    await page.click('#save');
+    expect(observed.results.map((item: any) => item.ok)).toEqual(baseline.results.map((item: any) => item.ok));
+    expect(await page.inputValue('#city')).toBe(baselineCity);
+    expect(evidence.fieldMemoryChecks).toContainEqual(expect.objectContaining({
+      method: 'fill', noteSaved: true, rereadAfterTransition: false,
+      choice: expect.objectContaining({ proposed: 'keyboard', defaultMethod: 'fill', mode: 'shadow' }),
+    }));
+  }, 120_000);
+
+  it('compares a navigation agent fill at a handoff without correcting it', async () => {
+    await page.goto(URL_FORM);
+    const snapshot = await extractFields(page);
+    const field = snapshot.fields.find((item: any) => item.name === 'city');
+    const evidence: any = {};
+    const memory = createFieldMemory({ compareMode: 'shadow' });
+    memory.observeAgentFill({ field, action: 'fill', value: CITY, epoch: 1 });
+    await page.fill('#city', 'Lugano');
+    const result = await comparePlannedValues({
+      mode: 'shadow', epoch: 1, url: page.url(), memory, evidence, extract: () => extractFields(page),
+    });
+    expect(result).toMatchObject({ blocked: false, checked: 1 });
+    expect(evidence.presubmitShadowObservations).toEqual([{ rows: 1, differences: { value_differs: 1 } }]);
+    expect(await page.inputValue('#city')).toBe('Lugano');
+  }, 120_000);
+
   it('without the memory the results carry no method, as before', async () => {
     const memory = createFieldMemory({ store: fakeStore(), memoryMode: 'off', compareMode: 'off' });
     const { results } = await round(memory, false);

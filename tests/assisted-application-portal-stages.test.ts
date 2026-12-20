@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, isApplicationRegionUnsupported, isDesignatedGenericApplicationForm, isApplicationRouteBound, portalJobKey, workdayApplicationStepProof } from '../scripts/assisted-application/lib/portal/stages.mjs';
+import { applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, isApplicationRegionUnsupported, isDesignatedGenericApplicationForm, isApplicationRouteBound, portalJobKey, workdayApplicationStepProof, workdayStepControlIntent } from '../scripts/assisted-application/lib/portal/stages.mjs';
 import { applicationEntryControls, hasApplicationSurface, isVerifiedPostingEntry, openVerifiedPasswordResetNavigation, pageControls, urlConfirms, workdayRestoreNeedsManualNavigation } from '../scripts/assisted-application/lib/portal/portal.mjs';
 
 const origin = 'https://careers.example';
@@ -519,6 +519,7 @@ describe('application stage ownership', () => {
   it.each([
     ['compound mixed-case action', { text: 'cOnTiNuE and SUBMIT application' }],
     ['conflicting accessible name', { text: 'Continue', ariaLabel: 'Submit application' }],
+    ['Next only through aria-labelledby', { text: 'Choose department', labelName: 'Continue' }],
   ])('does not treat a Workday Next/Submit ambiguity as a step: %s', (_name, actionLabel) => {
     const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
     const applyUrl = `${postingUrl}/apply`;
@@ -538,6 +539,12 @@ describe('application stage ownership', () => {
       .toMatchObject({ kind: 'unknown_apply', workdayAmbiguousStepControl: true });
     expect(pageControls(snapshot.buttons, known, manualUrl, { snapshot, applyUrl, postingUrl }))
       .toMatchObject({ submit: null, next: null, stage: { kind: 'unknown_apply', workdayAmbiguousStepControl: true } });
+  });
+
+  it('classifies every observed accessible label for Workday action intent', () => {
+    expect(workdayStepControlIntent({ text: 'Choose department', labelName: 'Continue' })).toBe('ambiguous');
+    expect(workdayStepControlIntent({ text: 'Continue', labelName: 'Continue', title: 'Continue' })).toBe('next');
+    expect(workdayStepControlIntent({ text: 'Choose department', title: 'Submit application' })).toBe('ambiguous');
   });
 
   it('fails closed when the selected posting proof changes while the current Workday route stays the same', () => {

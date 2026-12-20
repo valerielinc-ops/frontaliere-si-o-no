@@ -73,11 +73,17 @@ function assertTemporaryPath(target, label) {
   return resolved;
 }
 
-function readSlices(dataDir) {
+export function readSlices(dataDir) {
   return listSliceFileNames(dataDir).map((file) => {
     const filePath = path.join(dataDir, file);
     const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-    return { file, filePath, jobs: Array.isArray(parsed?.jobs) ? parsed.jobs : [] };
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !Array.isArray(parsed.jobs)) {
+      throw new Error(`Invalid crawler slice ${file}: expected an object with a jobs array`);
+    }
+    if (parsed.jobs.some((job) => !job || typeof job !== 'object' || Array.isArray(job))) {
+      throw new Error(`Invalid crawler slice ${file}: jobs must contain only job objects`);
+    }
+    return { file, filePath, jobs: parsed.jobs };
   });
 }
 
@@ -288,6 +294,7 @@ export function buildCrawlerDataQualityReport({
   generatedAt,
   windowDays,
   runUrl,
+  sourceRef,
   fileCount,
   jobCount,
   commitCount,
@@ -404,6 +411,7 @@ export function buildCrawlerDataQualityReport({
     schemaVersion: 1,
     generatedAt,
     runUrl,
+    sourceRef: typeof sourceRef === 'string' ? sourceRef : '',
     windowDays,
     cap: MAX_FINDINGS,
     metrics: {
@@ -456,22 +464,63 @@ function auditCycleMarker(generatedAt) {
   return `<!-- crawler-data-quality-cycle:${auditCycle(generatedAt).key} -->`;
 }
 
-function boundedFindingWindow(report) {
+function boundedFindingWindow(report, limit = MAX_FINDINGS) {
   const findings = Array.isArray(report?.findings) ? report.findings : [];
-  if (findings.length <= MAX_FINDINGS) return { cursor: 0, findings };
+  if (!Number.isSafeInteger(limit) || limit < 0 || limit > MAX_FINDINGS) {
+    throw new Error(`finding action limit must be between 0 and ${MAX_FINDINGS}: ${limit}`);
+  }
+  if (findings.length <= limit) return { cursor: 0, findings };
 
   // Rotate once per audit week. A stable run is reproducible, while every
   // candidate enters the five-action window over successive weekly runs.
   const cycle = auditCycle(report.generatedAt);
   const cursor = ((cycle.ordinal % findings.length) + findings.length) % findings.length;
   const rotated = [...findings.slice(cursor), ...findings.slice(0, cursor)];
-  return { cursor, findings: rotated.slice(0, MAX_FINDINGS) };
+  return { cursor, findings: rotated.slice(0, limit) };
 }
 
-/** Plan at most five deterministic create/comment actions for this audit week. */
+/**
+ * A stale-active issue is complete only when the current full audit measured
+ * zero matching records. Resolve its exact marker before planning this week's
+ * finding window, while keeping all GitHub mutations under the existing cap.
+ */
+function planResolvedStaleActiveIssue(report, openIssues) {
+  if (report?.sourceRef !== 'refs/heads/main') return [];
+  if (report?.metrics?.staleActiveRecords !== 0) return [];
+  if (!Number.isSafeInteger(report?.metrics?.fileCount) || report.metrics.fileCount < 1) return [];
+  if (!Array.isArray(report?.findings)
+    || report.findings.some((entry) => entry?.key === 'active-records-stale-over-60-days')) {
+    return [];
+  }
+
+  const runUrl = String(report.runUrl || '');
+  if (!/^https:\/\/github\.com\/[^/]+\/[^/]+\/actions\/runs\/\d+$/.test(runUrl)) return [];
+
+  const marker = dedupMarker('active-records-stale-over-60-days');
+  const matchingIssues = openIssues.filter((issue) => String(issue?.body || '').includes(marker));
+  // Multiple open issues with the same marker are ambiguous. Leave them for a
+  // deterministic dedup pass instead of closing an arbitrary issue.
+  if (matchingIssues.length !== 1) return [];
+
+  const issueNumber = Number(matchingIssues[0]?.number);
+  if (!Number.isSafeInteger(issueNumber) || issueNumber < 1) {
+    throw new Error('Open stale-active issue has an invalid issue number');
+  }
+
+  return [{
+    index: 1,
+    key: 'active-records-stale-over-60-days',
+    kind: 'close',
+    issueNumber,
+    reason: 'completed',
+    comment: `Misurazione completata: 0 record attivi oltre 60 giorni in ${report.metrics.fileCount} slice su ${report.sourceRef}. Audit: ${runUrl}`,
+  }];
+}
+
+/** Plan at most five deterministic create/comment/close actions for this audit week. */
 export function planIssueActions(report, openIssues = [], bodyDir = '/tmp') {
-  const window = boundedFindingWindow(report);
-  const actions = [];
+  const actions = planResolvedStaleActiveIssue(report, openIssues);
+  const window = boundedFindingWindow(report, MAX_FINDINGS - actions.length);
   for (const entry of window.findings) {
     const marker = dedupMarker(entry.key);
     const cycleMarker = auditCycleMarker(report.generatedAt);
@@ -539,6 +588,7 @@ export function materializeIssuePacket(report, openIssues, { outputPath, bodyDir
   const actions = planIssueActions(report, openIssues, safeBodyDir);
   const findingsByKey = new Map(report.findings.map((entry) => [entry.key, entry]));
   for (const action of actions) {
+    if (action.kind === 'close') continue;
     const expected = path.join(safeBodyDir, `crawler-data-quality-issue-${action.index}.md`);
     if (path.resolve(action.bodyFile) !== path.resolve(expected)) {
       throw new Error(`Unexpected body slot for action ${action.index}: ${action.bodyFile}`);
@@ -548,7 +598,8 @@ export function materializeIssuePacket(report, openIssues, { outputPath, bodyDir
     fs.writeFileSync(expected, markdownBody(entry, report, action), 'utf8');
   }
 
-  const window = boundedFindingWindow(report);
+  const findingActions = actions.filter((action) => action.kind !== 'close');
+  const window = boundedFindingWindow(report, MAX_FINDINGS - (actions.length - findingActions.length));
 
   const packet = {
     schemaVersion: report.schemaVersion,
@@ -557,7 +608,7 @@ export function materializeIssuePacket(report, openIssues, { outputPath, bodyDir
     scheduling: {
       totalFindings: report.findings.length,
       actionCursor: window.cursor,
-      alreadyHandledThisCycle: window.findings.length - actions.length,
+      alreadyHandledThisCycle: window.findings.length - findingActions.length,
       deferredFindings: Math.max(0, report.findings.length - window.findings.length),
     },
     actions,
@@ -637,20 +688,23 @@ export function executeIssuePacket(packet, runner = defaultIssueRunner) {
 
   let created = 0;
   let commented = 0;
+  let closed = 0;
   let skipped = 0;
   for (const [offset, action] of packet.actions.entries()) {
     if (!action || action.index !== offset + 1) throw new Error(`Invalid action index at offset ${offset}`);
-    const bodyFile = assertTemporaryPath(action.bodyFile, `action ${action.index} bodyFile`);
-    if (!fs.statSync(bodyFile).isFile()) throw new Error(`Missing body file for action ${action.index}`);
 
     let args;
     if (action.kind === 'create') {
+      const bodyFile = assertTemporaryPath(action.bodyFile, `action ${action.index} bodyFile`);
+      if (!fs.statSync(bodyFile).isFile()) throw new Error(`Missing body file for action ${action.index}`);
       const title = String(action.title || '');
       if (!/^\[data-quality\] [^\r\n]{1,180}$/.test(title)) {
         throw new Error(`Invalid create title for action ${action.index}`);
       }
       args = ['issue', 'create', '--title', title, '--label', 'crawler-data-quality', '--body-file', bodyFile];
     } else if (action.kind === 'comment') {
+      const bodyFile = assertTemporaryPath(action.bodyFile, `action ${action.index} bodyFile`);
+      if (!fs.statSync(bodyFile).isFile()) throw new Error(`Missing body file for action ${action.index}`);
       if (!Number.isSafeInteger(action.issueNumber) || action.issueNumber < 1) {
         throw new Error(`Invalid issue number for action ${action.index}`);
       }
@@ -663,6 +717,30 @@ export function executeIssuePacket(packet, runner = defaultIssueRunner) {
         continue;
       }
       args = ['issue', 'comment', String(action.issueNumber), '--body-file', bodyFile];
+    } else if (action.kind === 'close') {
+      if (action.key !== 'active-records-stale-over-60-days') {
+        throw new Error(`Unsupported close finding key at action ${action.index}`);
+      }
+      if (!Number.isSafeInteger(action.issueNumber) || action.issueNumber < 1) {
+        throw new Error(`Invalid issue number for action ${action.index}`);
+      }
+      if (action.reason !== 'completed' || typeof action.comment !== 'string'
+        || !action.comment.trim() || /[\r\n]/.test(action.comment)) {
+        throw new Error(`Invalid close evidence for action ${action.index}`);
+      }
+      if (!issueIsOpen(action.issueNumber, runner)) {
+        process.stderr.write(
+          `[crawler-data-quality] skipping close for issue #${action.issueNumber} (action ${action.index}):`
+            + ' no longer open — dedup snapshot went stale between packet build and execution\n',
+        );
+        skipped += 1;
+        continue;
+      }
+      args = [
+        'issue', 'close', String(action.issueNumber),
+        '--reason', action.reason,
+        '--comment', action.comment,
+      ];
     } else {
       throw new Error(`Unsupported action kind at ${action.index}: ${action.kind}`);
     }
@@ -675,9 +753,10 @@ export function executeIssuePacket(packet, runner = defaultIssueRunner) {
       );
     }
     if (action.kind === 'create') created += 1;
-    else commented += 1;
+    else if (action.kind === 'comment') commented += 1;
+    else closed += 1;
   }
-  return { attempted: packet.actions.length, created, commented, skipped };
+  return { attempted: packet.actions.length, created, commented, closed, skipped };
 }
 
 function main() {
@@ -731,6 +810,7 @@ function main() {
     generatedAt,
     windowDays,
     runUrl,
+    sourceRef: args['source-ref'] || '',
     fileCount: slices.length,
     jobCount: slices.reduce((sum, slice) => sum + slice.jobs.length, 0),
     commitCount,

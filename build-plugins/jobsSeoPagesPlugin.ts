@@ -225,6 +225,7 @@ import {
  activeJobSitemapAlternates,
  isNewJobLocaleSitemapEligible,
  pendingTranslationSourceLocale,
+ type PendingJobSitemapContentDiagnostic,
  NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ,
 } from './shared/activeJobSitemapEligibility';
 import {
@@ -4436,6 +4437,16 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const jobSitemapLocOwner = new Map<string, unknown>();
  const pendingNewJobLocOwner = new Map<string, unknown>();
  const activeJobSitemapLocOwnerIds = new Map<string, string>();
+ const newPendingContentCounts = (): Record<PendingJobSitemapContentDiagnostic, number> => ({
+  titleWouldExclude: 0,
+  sourceDescription: 0,
+  otherDescription: 0,
+  shortDescription: 0,
+ });
+ const pendingContentDiagnostics = {
+  it: newPendingContentCounts(), en: newPendingContentCounts(),
+  de: newPendingContentCounts(), fr: newPendingContentCounts(),
+ };
  const claimedActiveJobPaths = new Set<string>();
  for (const job of validJobs) {
   const jobCanton = sharedResolveJobCanton(job as { canton?: string; location?: string });
@@ -4462,6 +4473,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
     canonicalUrl: localeUrl,
     effectiveCanonicalUrl: effectiveLocaleUrl,
     ...indexabilitySignals,
+    recordPendingContentDiagnostic(reason) {
+     const counts = pendingContentDiagnostics[locale];
+     counts[reason]++;
+    },
    })) continue;
    // The sitemap lists every locale (the IT build writes it for all four;
    // the EN/DE/FR pages live on their own locale shard). Internal links stay
@@ -6232,47 +6247,46 @@ ${staticAnalyticsHtml}
  if (options.fastLaneResultFile) {
   fs.mkdirSync(np.dirname(options.fastLaneResultFile), { recursive: true });
   const fastLaneSitemapEntries = activeJobsToRender.flatMap((job) => {
-   if (!isActiveJobSitemapEligible(job)) return [];
    const canton = sharedResolveJobCanton(job as { canton?: string; location?: string });
    const paths = new Map<typeof localeList[number], string>();
-   const urls = new Map<typeof localeList[number], string>();
    for (const locale of localeList) {
     const slug = localizedSlug(job, locale);
     const path = buildCanonicalJobDetailPath(locale, job, slug, canton);
-    const url = `${BASE_URL}${path}`;
-    if (resolveCanonicalUrl(slug, url) !== url || jobSitemapLocOwner.get(url) !== job) continue;
-    paths.set(locale, path);
-    urls.set(locale, url);
+    if (jobSitemapLocOwner.get(`${BASE_URL}${path}`) === job) paths.set(locale, path);
    }
-   const itUrl = urls.get('it');
-   if (!itUrl) return [];
-   const alternates = [...urls.entries()].map(([locale, href]) => ({ hreflang: locale, href }));
-   const itPath = paths.get('it')!;
-   const xDefault = { hreflang: 'x-default', href: itUrl };
+   if (paths.size === 0) return [];
+   const source = pendingTranslationSourceLocale(job);
+   const itPath = paths.get('it');
+   const itUrl = itPath && `${BASE_URL}${itPath}`;
+   const alternates = activeJobSitemapAlternates(paths, source, BASE_URL);
+   const alternateLinks = alternates.map(({ hreflang, href }) =>
+    ` <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`).join('\n');
    const lastmod = jobSitemapLastmodDay(job);
    const emittedLastmod = renderJobSitemapLastmod(job);
-   const urlEntry = ` <url>\n <loc>${itUrl}</loc>\n${alternates.map(({ hreflang, href }) => ` <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`).join('\n')}\n <xhtml:link rel="alternate" hreflang="x-default" href="${itUrl}" />\n${emittedLastmod ? ` ${emittedLastmod}\n` : ''} <changefreq>weekly</changefreq>\n <priority>0.6</priority>\n </url>`;
+   const urlEntry = itUrl && ` <url>\n <loc>${itUrl}</loc>\n${alternateLinks}\n${emittedLastmod ? ` ${emittedLastmod}\n` : ''} <changefreq>weekly</changefreq>\n <priority>0.6</priority>\n </url>`;
    const cantonSlug = getCantonUrlSlugLocal(canton, 'it');
-   const variants = [...urls.entries()].filter(([locale]) => locale !== 'it').map(([locale, loc]) => ({
+   const variants = [...paths.entries()].filter(([locale]) => locale !== 'it').map(([locale, path]) => ({
     locale,
-    loc,
+    loc: `${BASE_URL}${path}`,
     cantonSlug,
     lastmod,
-    alternates: [...alternates, xDefault],
-    changefreq: 'weekly',
+    alternates,
+    changefreq: itUrl ? 'weekly' : NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ,
     priority: 0.6,
    }));
-   // sitemap-new-jobs.xml rows for this job: every language it lists in the
-   // regular sitemap, same hreflang group, `lastmod` = first seen. Empty when the
-   // job was not first seen in the last 72 hours.
-   const newJobFirstSeen = newJobFirstSeenIso(job, Date.now());
+   // Keep the existing fast-lane admission for the separate 72-hour sitemap.
+   // Its rows use first seen as lastmod.
+   const newJobFirstSeen = itUrl && isActiveJobSitemapEligible(job)
+    ? newJobFirstSeenIso(job, Date.now())
+    : undefined;
+   const newJobAlternates = newJobFirstSeen ? activeJobSitemapAlternates(paths, null, BASE_URL) : [];
    const newJobBlocks = newJobFirstSeen
-    ? [...urls.values()].map((loc) => ({
-     loc,
-     block: renderNewJobsSitemapEntry({ loc, alternates: [...alternates, xDefault], lastmod: newJobFirstSeen }),
-    }))
+    ? [...paths.values()].map((path) => {
+     const loc = `${BASE_URL}${path}`;
+     return { loc, block: renderNewJobsSitemapEntry({ loc, alternates: newJobAlternates, lastmod: newJobFirstSeen }) };
+    })
     : [];
-   return [{ id: stableJobId(job), loc: itUrl, urlEntry, cantonSlug, variants, newJobBlocks }];
+   return [{ id: stableJobId(job), ...(itUrl ? { loc: itUrl, urlEntry } : {}), cantonSlug, variants, newJobBlocks }];
   });
   const affectedCantons = new Set<string>([
    ...activeJobsToRender.map((job) => sharedResolveJobCanton(job as { canton?: string; location?: string })),
@@ -12896,7 +12910,7 @@ ${staticAnalyticsHtml}
    newJobsCoverage.record({ listed: false, reason: 'thinDescription' });
   }
  }
- console.log(`[jobs-sitemap-pending] ${Object.entries(pendingCoverage).map(([key, count]) => `${key}=${count}`).join(' ')}`);
+ console.log(`[jobs-sitemap-pending] ${Object.entries(pendingCoverage).map(([key, count]) => `${key}=${count}`).join(' ')} contentByLocale=${JSON.stringify(pendingContentDiagnostics)}`);
  console.log(formatNewJobsCoverageLog(newJobsCoverage.summary(), NEW_JOBS_WINDOW_HOURS));
  const newJobsSitemapPath = np.join(distDir, NEW_JOBS_SITEMAP_FILE);
  if (newJobsSitemapXml) fs.writeFileSync(newJobsSitemapPath, newJobsSitemapXml, 'utf-8');
