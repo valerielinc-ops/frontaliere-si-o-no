@@ -172,6 +172,27 @@ export function isWorkdayApplicationRouteBound(pageUrl, applyUrl) {
     && sameWorkdayJobRoute(route, workdayJobRoute(applyUrl)));
 }
 
+/** Bind a Workday form frame to the selected tenant route, including its SPA `/application` task frame. */
+export function isWorkdayApplicationFrameBound(frameUrl, pageUrl, applyUrl) {
+  if (!isWorkdayApplicationRouteBound(pageUrl, applyUrl)) return false;
+  if (isWorkdayApplicationRouteBound(frameUrl, applyUrl)) return true;
+  const selected = workdayJobRoute(applyUrl);
+  try {
+    const frame = new URL(String(frameUrl || ''));
+    if (!selected || frame.protocol !== 'https:' || frame.username || frame.password || frame.hash
+      || !WORKDAY_HOST_RE.test(frame.hostname) || frame.origin !== new URL(String(pageUrl || '')).origin) return false;
+    const rawSegments = frame.pathname.split('/');
+    if (rawSegments[0] !== '') return false;
+    let segments = rawSegments.slice(1);
+    if (segments.at(-1) === '') segments.pop();
+    if (segments.some(segment => segment === '') || segments.at(-1)?.toLowerCase() !== 'application') return false;
+    const site = workdaySiteSegments(segments.slice(0, -1));
+    return sameWorkdaySite({ origin: frame.origin, site }, selected);
+  } catch {
+    return false;
+  }
+}
+
 /** Canonical, single-hop return target after Workday account authentication. */
 export function workdayManualApplicationUrl(value) {
   const route = workdayJobRoute(value);
