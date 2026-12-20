@@ -58,7 +58,7 @@ function commit({ active, expired }: { active?: Row[]; expired?: Row[] }) {
  */
 const unrelatedDrop = () => activeJob('acme-unrelated', 'custode-airolo', 999);
 
-const run = () => processSlice(FILE, { rootDir: root });
+const run = () => processSlice(FILE, { rootDir: root, includeRouteSnapshots: true });
 
 const routesOf = (rows: Row[]) => new Set(rows.flatMap((row) => [...localeRouteKeys(row)]));
 const missing = (before: Set<string>, rows: Row[]) => {
@@ -525,6 +525,24 @@ describe('history backfill complete ownership and evidence gates', () => {
     expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
 
+  it('refuses an active route that collides with an expired record alias before writing', () => {
+    const active = activeJob('acme-active', 'shared-route', 31);
+    const expiredAlias = record('retired-route', 32, {
+      previousSlugsByLocale: { it: ['shared-route'] },
+      previousSlugCantonByLocale: { it: { 'shared-route': 'TI' } },
+    });
+    commit({ active: [active], expired: [expiredAlias] });
+    const activeBytes = readFileSync(activePath());
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(activePath())).toEqual(activeBytes);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
   it('deduplicates repeated blob OIDs without changing recovered records or canton route evidence', () => {
     const lost = activeJob('acme-lost', 'caporeparto-lugano', 41, {
       firstSeenAt: daysAgo(50),
@@ -558,6 +576,7 @@ describe('history backfill complete ownership and evidence gates', () => {
       byCrawlerDir: path.join(controlRoot, 'data', 'jobs', 'by-crawler'),
       expiredDir: path.join(controlRoot, 'data', 'jobs', 'expired', 'by-crawler'),
       deduplicateHistoryBlobs: false,
+      includeRouteSnapshots: true,
     });
     const optimizedArchive = readArchive();
     const referenceArchive = JSON.parse(readFileSync(

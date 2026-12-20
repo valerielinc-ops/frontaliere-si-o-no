@@ -2,6 +2,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 
@@ -13,25 +14,41 @@ export function routeSnapshotDelta(before, after) {
   const valid = (route) => route && typeof route.routeKey === 'string'
     && typeof route.locale === 'string' && typeof route.slug === 'string'
     && route.routeKey === `${route.locale}:${route.slug}`
-    && Array.isArray(route.owners) && Array.isArray(route.cantons);
+    && Array.isArray(route.owners) && route.owners.every((owner) => typeof owner === 'string')
+    && Array.isArray(route.ownerGroups) && route.ownerGroups.length > 0
+    && Array.isArray(route.cantons) && route.cantons.every((canton) => typeof canton === 'string')
+    && route.ownerGroups.every((group) => group && Array.isArray(group.identities)
+      && group.identities.every((identity) => typeof identity === 'string')
+      && Array.isArray(group.proven) && group.proven.every((identity) => typeof identity === 'string')
+      && group.proven.every((identity) => group.identities.includes(identity))
+      && Array.isArray(group.declared) && group.declared.every((identity) => typeof identity === 'string'));
   if (before.some((route) => !valid(route)) || after.some((route) => !valid(route))) {
     errors.push('route snapshot contains an invalid locale/slug/owner record');
   }
   const beforeByKey = new Map(before.filter(valid).map((route) => [route.routeKey, route]));
   const afterByKey = new Map(after.filter(valid).map((route) => [route.routeKey, route]));
+  if (beforeByKey.size !== before.filter(valid).length || afterByKey.size !== after.filter(valid).length) {
+    errors.push('route snapshot contains duplicate route keys');
+  }
   const lostRoutes = [...beforeByKey.keys()].filter((key) => !afterByKey.has(key));
   const ownerChangedRoutes = [];
   const cantonLostRoutes = [];
+  const sameOwner = (prior, current) => {
+    if (prior.proven.length === 0 || current.proven.length === 0) return false;
+    if (prior.declared.length > 0 && current.declared.length > 0
+      && !prior.declared.some((identity) => current.declared.includes(identity))) return false;
+    return prior.proven.some((identity) => current.proven.includes(identity));
+  };
   for (const [key, prior] of beforeByKey) {
     const current = afterByKey.get(key);
     if (!current) {
       if (prior.cantons.length > 0) cantonLostRoutes.push(key);
       continue;
     }
-    const priorOwners = prior.owners.filter((owner) => owner !== 'unknown');
-    const currentOwners = current.owners.filter((owner) => owner !== 'unknown');
-    if (priorOwners.length > 0 && currentOwners.length > 0
-      && !priorOwners.some((owner) => currentOwners.includes(owner))) ownerChangedRoutes.push(key);
+    if (prior.ownerGroups.some((priorGroup) => priorGroup.identities.length > 0
+      && !current.ownerGroups.some((currentGroup) => sameOwner(priorGroup, currentGroup)))) {
+      ownerChangedRoutes.push(key);
+    }
     if (prior.cantons.some((canton) => !current.cantons.includes(canton))) cantonLostRoutes.push(key);
   }
   return {
@@ -45,10 +62,27 @@ export function routeSnapshotDelta(before, after) {
   };
 }
 
-export function summarizeBackfillDryRun(report, {
+export function parseRouteEvidenceJsonl(content) {
+  const records = [];
+  for (const [index, line] of String(content).split('\n').entries()) {
+    if (!line.trim()) continue;
+    try {
+      records.push(JSON.parse(line));
+    } catch {
+      throw new Error(`Invalid route evidence JSON on line ${index + 1}.`);
+    }
+  }
+  return records;
+}
+
+export async function summarizeBackfillDryRun(report, {
   expectedKeys,
   maxElapsedSeconds = 4_800,
   expectedCommitsByKey = {},
+  expectedHistorySince,
+  routeEvidence = null,
+  measuredElapsedSeconds,
+  workflowStartedAtEpochSeconds,
 } = {}) {
   const errors = [];
   const requestedExpectedKeys = Array.isArray(expectedKeys) && expectedKeys.length > 0
@@ -66,22 +100,46 @@ export function summarizeBackfillDryRun(report, {
     if (byKey.has(item.crawlerKey)) errors.push(`duplicate crawler report: ${item.crawlerKey}`);
     byKey.set(item.crawlerKey, item);
   }
+  const routeEvidenceByKey = new Map();
+  if (routeEvidence) {
+    for await (const evidence of routeEvidence) {
+      if (!evidence || typeof evidence.crawlerKey !== 'string' || !evidence.crawlerKey) {
+        errors.push('a route evidence record has no crawler key');
+        continue;
+      }
+      if (routeEvidenceByKey.has(evidence.crawlerKey)) {
+        errors.push(`duplicate route evidence record: ${evidence.crawlerKey}`);
+      }
+      routeEvidenceByKey.set(evidence.crawlerKey, {
+        delta: routeSnapshotDelta(evidence.routesBefore, evidence.routesAfter),
+      });
+    }
+  }
 
   const missing = [...new Set([
     ...(Array.isArray(report?.missing) ? report.missing : []),
     ...expected.filter((key) => !byKey.has(key)),
   ].map(String))].sort();
   if (report?.schemaVersion !== 1) errors.push('unsupported or missing report schemaVersion');
+  if (typeof report?.historySince !== 'string' || !report.historySince) {
+    errors.push('the resolved history cutoff is missing');
+  } else if (expectedHistorySince !== undefined && report.historySince !== expectedHistorySince) {
+    errors.push(`history cutoff ${report.historySince} does not match ${expectedHistorySince}`);
+  }
   if (report?.complete !== true) errors.push('backfill runner did not mark the workset complete');
   if (missing.length > 0) errors.push(`missing crawler report(s): ${missing.join(', ')}`);
   if (expected.length === 0) errors.push('the expected crawler workset is empty');
   for (const key of byKey.keys()) {
     if (!expected.includes(key)) errors.push(`unexpected crawler report: ${key}`);
   }
-
-  const elapsedSeconds = Number(report?.elapsedSeconds);
-  if (!Number.isFinite(elapsedSeconds) || elapsedSeconds < 0) errors.push('elapsedSeconds is missing or invalid');
-  else if (elapsedSeconds > maxElapsedSeconds) errors.push(`elapsedSeconds ${elapsedSeconds} exceeds ${maxElapsedSeconds}`);
+  for (const key of routeEvidenceByKey.keys()) {
+    if (!expected.includes(key)) errors.push(`unexpected route evidence: ${key}`);
+  }
+  if (routeEvidence) {
+    for (const key of expected) {
+      if (!routeEvidenceByKey.has(key)) errors.push(`${key}: route evidence is missing`);
+    }
+  }
 
   let lost = 0;
   let ownerChanged = 0;
@@ -105,11 +163,15 @@ export function summarizeBackfillDryRun(report, {
     if (expectedCommitCount !== undefined && item.historyCommitCount !== expectedCommitCount) {
       errors.push(`${key}: history commit count ${item.historyCommitCount} does not match ${expectedCommitCount}`);
     }
-    const delta = routeSnapshotDelta(item.routesBefore, item.routesAfter);
+    const evidence = routeEvidenceByKey.get(key);
+    const delta = evidence?.delta || routeSnapshotDelta(item.routesBefore, item.routesAfter);
     errors.push(...delta.errors.map((message) => `${key}: ${message}`));
     if (delta.lost !== null && delta.lost !== item.lost) errors.push(`${key}: reported lost count does not match route snapshots`);
     if (delta.ownerChanged !== null && delta.ownerChanged !== item.ownerChanged) {
       errors.push(`${key}: reported ownerChanged count does not match route snapshots`);
+    }
+    if (delta.cantonLost !== null && delta.cantonLost !== item.cantonLost) {
+      errors.push(`${key}: reported cantonLost count does not match route snapshots`);
     }
     if (delta.lost > 0) errors.push(`${key}: ${delta.lost} previously served route(s) are missing`);
     if (delta.ownerChanged > 0) errors.push(`${key}: ${delta.ownerChanged} route owner(s) changed`);
@@ -131,12 +193,27 @@ export function summarizeBackfillDryRun(report, {
     scannedCommits += Number(item.scannedCommits) || 0;
     historyBlobCount += Number(item.historyBlobCount) || 0;
     historyBlobParseCount += Number(item.historyBlobParseCount) || 0;
-    perCrawler.push({ crawlerKey: key, ...delta, historyCommitCount: item.historyCommitCount, scannedCommits: item.scannedCommits });
+    perCrawler.push({
+      crawlerKey: key,
+      ...delta,
+      historyCommitCount: item.historyCommitCount,
+      scannedCommits: item.scannedCommits,
+      historyBlobCount: item.historyBlobCount,
+      historyBlobParseCount: item.historyBlobParseCount,
+    });
   }
+
+  const elapsedSeconds = Number.isSafeInteger(workflowStartedAtEpochSeconds)
+    ? Math.ceil(Date.now() / 1000 - workflowStartedAtEpochSeconds)
+    : Number(measuredElapsedSeconds ?? report?.elapsedSeconds);
+  if (!Number.isFinite(elapsedSeconds) || elapsedSeconds < 0) errors.push('elapsedSeconds is missing or invalid');
+  else if (elapsedSeconds > maxElapsedSeconds) errors.push(`elapsedSeconds ${elapsedSeconds} exceeds ${maxElapsedSeconds}`);
 
   return {
     schemaVersion: 1,
     complete: errors.length === 0,
+    historySince: report?.historySince ?? null,
+    maxCommits: report?.maxCommits ?? null,
     expectedKeys: expected,
     processedKeys: [...byKey.keys()].sort(),
     missing,
@@ -161,11 +238,15 @@ function parseCli(argv) {
     const value = argv[index + 1];
     if (key === '--input' && value) options.input = value;
     else if (key === '--output' && value) options.output = value;
+    else if (key === '--route-evidence' && value) options.routeEvidencePath = value;
     else if (key === '--expected-keys') {
       const keys = String(value || '').split(/[\s,]+/u).filter(Boolean);
       if (keys.length > 0) options.expectedKeys = keys;
     }
+    else if (key === '--expected-history-since' && value) options.expectedHistorySince = value;
     else if (key === '--max-elapsed-seconds' && value) options.maxElapsedSeconds = Number(value);
+    else if (key === '--measured-elapsed-seconds' && value) options.measuredElapsedSeconds = Number(value);
+    else if (key === '--workflow-started-at' && value) options.workflowStartedAtEpochSeconds = Number(value);
     else if (key === '--expected-commits' && value) {
       const [crawlerKey, countText] = String(value).split('=');
       const count = Number(countText);
@@ -175,17 +256,43 @@ function parseCli(argv) {
     if (key !== '--expected-keys' || value) index += 1;
   }
   if (!options.input || !options.output) throw new Error('--input and --output are required');
+  if (!options.routeEvidencePath) throw new Error('--route-evidence is required for a complete route-equivalence gate');
   if (!Number.isSafeInteger(options.maxElapsedSeconds) || options.maxElapsedSeconds < 1) {
     throw new Error('--max-elapsed-seconds must be a positive integer');
+  }
+  if (options.measuredElapsedSeconds !== undefined
+    && (!Number.isSafeInteger(options.measuredElapsedSeconds) || options.measuredElapsedSeconds < 0)) {
+    throw new Error('--measured-elapsed-seconds must be a non-negative integer');
+  }
+  if (options.workflowStartedAtEpochSeconds !== undefined
+    && (!Number.isSafeInteger(options.workflowStartedAtEpochSeconds) || options.workflowStartedAtEpochSeconds < 0)) {
+    throw new Error('--workflow-started-at must be a non-negative integer');
   }
   return options;
 }
 
-function main() {
+async function* readRouteEvidenceJsonl(filePath) {
+  const input = createInterface({ input: fs.createReadStream(filePath), crlfDelay: Infinity });
+  let lineNumber = 0;
+  for await (const line of input) {
+    lineNumber += 1;
+    if (!line.trim()) continue;
+    try {
+      yield JSON.parse(line);
+    } catch {
+      throw new Error(`Invalid route evidence JSON on line ${lineNumber}.`);
+    }
+  }
+}
+
+async function main() {
   try {
     const options = parseCli(process.argv.slice(2));
     const report = JSON.parse(fs.readFileSync(options.input, 'utf8'));
-    const summary = summarizeBackfillDryRun(report, options);
+    const summary = await summarizeBackfillDryRun(report, {
+      ...options,
+      routeEvidence: readRouteEvidenceJsonl(options.routeEvidencePath),
+    });
     fs.mkdirSync(path.dirname(path.resolve(options.output)), { recursive: true });
     fs.writeFileSync(options.output, `${JSON.stringify(summary, null, 2)}\n`);
     console.log(`Backfill dry-run: complete=${summary.complete} keys=${summary.processedKeys.length}/${summary.expectedKeys.length} lost=${summary.lost} ownerChanged=${summary.ownerChanged} cantonLost=${summary.cantonLost} elapsed=${summary.elapsedSeconds}s`);

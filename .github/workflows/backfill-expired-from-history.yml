@@ -103,6 +103,7 @@ jobs:
           report="$RUNNER_TEMP/backfill-dry-run.json"
           summary="$RUNNER_TEMP/backfill-dry-run-summary.json"
           phases="$RUNNER_TEMP/backfill-dry-run-phases.jsonl"
+          routes="$RUNNER_TEMP/backfill-dry-run-routes.jsonl"
           : > "$phases"
 
           case "$HISTORY_SINCE" in
@@ -115,18 +116,30 @@ jobs:
               ;;
           esac
 
+          dry_run_started_at="$(date +%s)"
+          echo '📦 Prefetching historical blobs for the requested dry-run workset.'
+          CRAWLER_KEYS="$CRAWLER_KEYS" HISTORY_SINCE="$HISTORY_SINCE" node scripts/ci/prefetch-history-blobs.mjs
+
           set +e
           DRY_RUN=1 \
             MAX_COMMITS="$MAX_COMMITS" \
             CRAWLER_KEYS="$CRAWLER_KEYS" \
             HISTORY_SINCE="$HISTORY_SINCE" \
             BACKFILL_REPORT_PATH="$report" \
+            BACKFILL_ROUTE_EVIDENCE_PATH="$routes" \
             BACKFILL_PHASE_LOG="$phases" \
             node scripts/backfill-expired-from-history.mjs
           backfill_status=$?
           set -e
 
-          summary_args=(--input "$report" --output "$summary" --max-elapsed-seconds 4800)
+          summary_args=(
+            --input "$report"
+            --output "$summary"
+            --route-evidence "$routes"
+            --max-elapsed-seconds 4800
+            --workflow-started-at "$dry_run_started_at"
+            --expected-history-since "$HISTORY_SINCE"
+          )
           if [ -n "$CRAWLER_KEYS" ]; then summary_args+=(--expected-keys "$CRAWLER_KEYS"); fi
           if [ -n "$EXPECTED_COMMITS" ]; then
             IFS=',' read -r -a commit_specs <<< "$EXPECTED_COMMITS"
@@ -149,6 +162,7 @@ jobs:
           path: |
             ${{ runner.temp }}/backfill-dry-run.json
             ${{ runner.temp }}/backfill-dry-run-summary.json
+            ${{ runner.temp }}/backfill-dry-run-routes.jsonl
             ${{ runner.temp }}/backfill-dry-run-phases.jsonl
           if-no-files-found: error
           retention-days: 90
