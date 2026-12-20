@@ -359,7 +359,9 @@ export async function runCandidateApplicationProposal({
     });
     return { status: 'done', proposed: Boolean(selected), emailed };
   } catch (error) {
-    const budgetAborted = signal?.aborted === true;
+    const isAbortError = error === signal?.reason || error?.name === 'AbortError' || error?.name === 'TimeoutError';
+    const budgetAborted = signal?.aborted === true && isAbortError;
+    // A scheduler deadline is a deferral, not a failed profile attempt.
     const status = budgetAborted || attempt < MAX_REFRESH_ATTEMPTS ? 'pending' : 'failed';
     const attempts = budgetAborted ? attempt - 1 : attempt;
     const released = await db.runTransaction(async tx => {

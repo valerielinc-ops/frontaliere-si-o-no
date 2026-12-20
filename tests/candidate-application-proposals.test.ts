@@ -297,6 +297,30 @@ it('bounds retries when a profile fails while another profile completes independ
   expect(records.get(userId)).toMatchObject({ proposalRefresh: { attempts: 3, status: 'failed' } });
 });
 
+it('defers a deadline abort without consuming the final profile attempt', async () => {
+  const records = new Map([[userId, {
+    ...profileRecord,
+    proposalRefresh: { scheduledAt: nowMs, attempts: 2, status: 'pending' },
+  }]]);
+  const db = proposalRefreshStore(records);
+  const deadline = new AbortController();
+  const select = vi.fn(async () => {
+    deadline.abort();
+    deadline.signal.throwIfAborted();
+  });
+
+  await expect(runCandidateApplicationProposal({
+    db, userId, scheduledAt: nowMs, select, fetchIndex: async () => [], signal: deadline.signal,
+  })).resolves.toMatchObject({ status: 'deferred' });
+  expect(records.get(userId)).toMatchObject({ proposalRefresh: { attempts: 2, status: 'pending' } });
+
+  await expect(runCandidateApplicationProposal({
+    db, userId, scheduledAt: nowMs, select: async () => { throw new Error('provider_unavailable'); },
+    fetchIndex: async () => [], signal: new AbortController().signal,
+  })).rejects.toThrow('provider_unavailable');
+  expect(records.get(userId)).toMatchObject({ proposalRefresh: { attempts: 3, status: 'failed' } });
+});
+
 it('does not replace an active worker when a new schedule arrives during matching', async () => {
   const records = new Map([[userId, profileRecord]]);
   const db = proposalRefreshStore(records);

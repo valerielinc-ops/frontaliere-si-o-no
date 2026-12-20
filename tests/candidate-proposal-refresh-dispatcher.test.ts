@@ -280,7 +280,14 @@ it('stops dequeuing after the shared batch deadline aborts and releases the glob
 
 it('preserves completed first-wave profiles and gives only timed-out profiles a fresh scheduler window', async () => {
   const userIds = ['owner-0', 'owner-1', 'owner-2', 'owner-3'];
-  const db = makeDb(Object.fromEntries(userIds.map(userId => [userId, proposalProfile(userId)])));
+  const db = makeDb(Object.fromEntries(userIds.map(userId => [
+    userId,
+    proposalProfile(userId, 'pending', {
+      ...(userId === 'owner-2' || userId === 'owner-3'
+        ? { proposalRefresh: { scheduledAt: now - 100, attempts: 2, status: 'pending' } }
+        : {}),
+    }),
+  ])));
   const firstDeadline = new AbortController();
   const nextDeadline = new AbortController();
   let releaseSecondWave!: () => void;
@@ -319,7 +326,7 @@ it('preserves completed first-wave profiles and gives only timed-out profiles a 
   expect(db.read('user_cv_profiles', 'owner-0')?.proposalRefresh).toMatchObject({ status: 'done', attempts: 1 });
   expect(db.read('user_cv_profiles', 'owner-1')?.proposalRefresh).toMatchObject({ status: 'done', attempts: 1 });
   for (const userId of ['owner-2', 'owner-3']) {
-    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).toMatchObject({ status: 'pending', attempts: 0 });
+    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).toMatchObject({ status: 'pending', attempts: 2 });
   }
 
   nextTick = true;
@@ -332,7 +339,7 @@ it('preserves completed first-wave profiles and gives only timed-out profiles a 
   ]);
   for (const userId of ['owner-2', 'owner-3']) {
     expect(observedSignals.get(userId)).toEqual([firstDeadline.signal, nextDeadline.signal]);
-    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).toMatchObject({ status: 'done', attempts: 1 });
+    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).toMatchObject({ status: 'done', attempts: 3 });
   }
 });
 
