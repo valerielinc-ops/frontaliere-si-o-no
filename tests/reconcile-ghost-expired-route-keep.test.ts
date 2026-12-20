@@ -32,6 +32,7 @@ type Job = Record<string, any>;
 function activeJob(overrides: Job = {}): Job {
   return {
     ...META,
+    canton: 'TI',
     url: POSTING,
     slug: SHARED_IT,
     slugByLocale: { it: SHARED_IT, en: 'greenhouse-keeper-example-garden-exampletown' },
@@ -42,6 +43,7 @@ function activeJob(overrides: Job = {}): Job {
 function ghost(overrides: Job = {}): Job {
   return {
     ...META,
+    canton: 'TI',
     slug: SHARED_IT,
     slugByLocale: { it: SHARED_IT, de: 'gewaechshausgaertner-example-garden' },
     previousSlugsByLocale: {

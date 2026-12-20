@@ -1431,6 +1431,7 @@ describe('crawler slice integrity guard', () => {
     const duplicateA = {
       companyKey: 'rituals-cosmetics',
       slug: 'current-stockist-route',
+      canton: 'TI',
       slugByLocale: { it: 'current-stockist-route' },
       previousSlugsByLocale: { it: ['shared-stockist-route'] },
       expiredAt: '2026-09-28T10:00:00.000Z',
@@ -1439,6 +1440,7 @@ describe('crawler slice integrity guard', () => {
     const duplicateB = {
       companyKey: 'rituals-cosmetics',
       slug: 'legacy-stockist-route-2',
+      canton: 'TI',
       slugByLocale: { it: 'legacy-stockist-route-2' },
       previousSlugsByLocale: { it: ['shared-stockist-route'] },
       expiredAt: '2026-09-27T10:00:00.000Z',

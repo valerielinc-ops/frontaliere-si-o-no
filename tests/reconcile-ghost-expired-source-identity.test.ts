@@ -204,6 +204,7 @@ describe('reconcileGhostExpired — source identity guard (#11596)', () => {
     const foreignOwner = {
       id: 'example-hospital-foreign-owner',
       url: 'https://careers.example-hospital.test/jobs/foreign-owner',
+      canton: 'TI',
       slug: 'foreign-owner-live',
       previousSlugs: [],
     };

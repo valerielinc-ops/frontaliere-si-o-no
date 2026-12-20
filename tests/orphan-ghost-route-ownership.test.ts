@@ -42,6 +42,7 @@ const activeJob = (overrides: Job = {}): Job => ({
 const ghost = (overrides: Job = {}): Job => ({
   ...META, companyKey: 'example-garden',
   canton: 'TI',
+  expiredAt: '2026-01-10T00:00:00.000Z',
   slug: LIVE,
   slugByLocale: { it: LIVE, en: 'sibling-keeper-en-example-garden', de: 'sibling-keeper-de-example-garden' },
   previousSlugs: ['sibling-keeper-legacy-example-garden'],
@@ -199,7 +200,37 @@ describe('ghost pass — current and flat slugs need the posting each record dec
 
     expect(result.ghostCount).toBe(0);
     expect(result.cleanedExpired).toEqual([archived]);
-    expect(active.previousSlugsByLocale?.it).not.toContain(archivedAlias);
+    expect(active.previousSlugsByLocale?.it || []).not.toContain(archivedAlias);
+  });
+
+  it('does not widen a flat ZH alias onto the active TI routes', () => {
+    const activeSlug = 'current-gardener-example-garden-exampletown';
+    const archivedAlias = 'legacy-gardener-example-garden-exampletown';
+    const active = activeJob({ slug: activeSlug, slugByLocale: { it: activeSlug }, canton: 'TI' });
+    const archived = ghost({
+      slug: activeSlug,
+      slugByLocale: { it: activeSlug },
+      previousSlugs: [archivedAlias],
+      previousSlugsByLocale: {},
+      previousSlugCantonByLocale: Object.fromEntries(
+        ['it', 'en', 'de', 'fr'].map((locale) => [locale, { [archivedAlias]: 'ZH' }]),
+      ),
+      canton: 'TI',
+    });
+
+    const archivedAliasPath = jobDetailOwnershipRouteClaimsFor(archived, { expired: true })
+      .find((claim) => claim.locale === 'it' && claim.slug === archivedAlias)?.path;
+    const activeAliasPath = jobDetailOwnershipRouteClaimsFor({ ...active, previousSlugs: [archivedAlias] }, { expired: false })
+      .find((claim) => claim.locale === 'it' && claim.slug === archivedAlias)?.path;
+    expect(archivedAliasPath).toBeTruthy();
+    expect(activeAliasPath).toBeTruthy();
+    expect(archivedAliasPath).not.toBe(activeAliasPath);
+
+    const result = reconcileGhostExpired([active], [archived], { sliceDir: tmp });
+
+    expect(result.ghostCount).toBe(0);
+    expect(result.cleanedExpired).toEqual([archived]);
+    expect(active.previousSlugs || []).not.toContain(archivedAlias);
   });
 
   it('assigns nothing when two titles declare the same URL', () => {

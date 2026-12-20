@@ -117,6 +117,13 @@ function transferUnattributedSlugs(match, ghost, added) {
   for (const slug of unattributed) {
     // Already attributed to a locale on the match: do not widen or narrow it.
     if (isInSomeBucket(match, slug)) continue;
+    const routeTransferable = LOCALES.every((locale) => {
+      const archivedOwnership = jobDetailOwnershipPathsFor(locale, slug, ghost, { expired: true });
+      const activeOwnership = jobDetailOwnershipPathsFor(locale, slug, match, { expired: false });
+      return Boolean(archivedOwnership && activeOwnership)
+        && archivedOwnership.paths.every((route) => activeOwnership.paths.includes(route));
+    });
+    if (!routeTransferable) continue;
     const served = localeRouteKeys(match, { expired: false });
     const emittedEverywhere = LOCALES.every((locale) => {
       const ownership = jobDetailOwnershipPathsFor(locale, slug, match, { expired: false });
