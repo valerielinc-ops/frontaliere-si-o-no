@@ -75,7 +75,7 @@ vi.mock('../scripts/lib/prospector/spec-crawler.mjs', async (importOriginal) => 
     ) => {
       const buersten = spec.companyKey === 'buersten-technik';
       const rows = await actual.runSpecInProduction(spec, {
-        ...runtime,
+        ...(buersten ? runtime : {}),
         fetchImpl: async (input: string | URL | Request) => {
           const url = String(input);
           fixture.requests.push(url);
