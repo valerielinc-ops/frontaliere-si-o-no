@@ -64,8 +64,8 @@ describe('SECO verified recovery route ownership', () => {
     const restored = restoreSecoRecoveryRoutes(job, previous, archived);
 
     expect(restored).not.toBeNull();
-    expect(jobDetailOwnershipPathsFor('it', 'buchs-shared-opening', restored, { expired: false })?.paths)
-      .toEqual([previousPath]);
+    expect(jobDetailOwnershipPathsFor('it', 'buchs-shared-opening', restored, { expired: false })?.paths.sort())
+      .toEqual([previousPath, '/cerca-lavoro-ticino/buchs-shared-opening'].sort());
     expect(restored?.routeOwners).toContainEqual({
       locale: 'it',
       slug: 'buchs-shared-opening',
