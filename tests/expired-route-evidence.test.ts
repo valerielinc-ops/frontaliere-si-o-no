@@ -242,6 +242,28 @@ describe('expired route evidence', () => {
     })).toBe(settled);
   });
 
+  it('resolves each exact archived route to its own canton when one posting has multiple route owners', () => {
+    const slug = 'role-buchs-shared';
+    const archive = {
+      id: 'same-buchs-posting',
+      url: 'https://example.test/jobs/same-buchs-posting',
+      sourceIdentity: 'url:https://example.test/jobs/same-buchs-posting',
+      title: 'Role in Buchs',
+      location: 'Buchs',
+      slug,
+      slugByLocale: { it: slug },
+      canton: 'AG',
+      routeOwners: [{ locale: 'it', slug, path: emittedRoutePath('it', 'SG', slug), canton: 'SG' }],
+    };
+    const agPath = emittedRoutePath('it', 'AG', slug);
+    const sgPath = emittedRoutePath('it', 'SG', slug);
+
+    expect(archiveOwnedRoutePath({ locale: 'it', slug, path: agPath, archive, identityRecorded: true }))
+      .toBe(agPath);
+    expect(archiveOwnedRoutePath({ locale: 'it', slug, path: sgPath, archive, identityRecorded: true }))
+      .toBe(sgPath);
+  });
+
   it('converts a complete legacy scalar owner to the canonical path-keyed list at archive normalization', () => {
     const legacy = {
       slug: 'role-lugano',

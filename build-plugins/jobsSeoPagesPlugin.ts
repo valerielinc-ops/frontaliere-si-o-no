@@ -14760,10 +14760,8 @@ ${staticAnalyticsHtml}
   slug: string,
   relPath: string,
   archiveRoute: string | null,
-  pathScopedArchiveRoute = false,
  ): boolean => legacyTiPathRecoveredByWorker(locale, slug, relPath)
-  && (pathScopedArchiveRoute
-   || !expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, archiveRoute));
+  && !expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, archiveRoute);
  // NB: the hub-pagination compound keys were already `delete`d from `tracking`
  // up at the reserved-hub strip block (before the tracking write AND before this
  // expiredSlugs computation), so they are absent from BOTH `expiredSlugs` here
@@ -16292,8 +16290,8 @@ ${staticAnalyticsHtml}
  // non-Ticino canton); see expiredArchiveRouteReplacesRegistry.
  const gscInfo = expiredArchiveOwners.hasClaim(slug) ? undefined : orphanGscData.get(slug);
  const __slArchiveIdentity = hasRecordedJobIdentity(ejData) || gscInfo?.recordedIdentity === true;
- const __slArchiveRoute = (routeLocale: JobSeoLocale): string | null =>
-  archiveOwnedRoutePath({ locale: routeLocale, slug, archive: ejData, identityRecorded: __slArchiveIdentity });
+ const __slArchiveRoute = (routeLocale: JobSeoLocale, routePath?: string): string | null =>
+  archiveOwnedRoutePath({ locale: routeLocale, slug, path: routePath, archive: ejData, identityRecorded: __slArchiveIdentity });
 
  // For orphan slugs with no ejData, extract info from the slug itself
  const slugInfo = !ejData?.title && !hasOffensiveTerm(slug) ? extractInfoFromSlug(slug) : null;
@@ -16389,7 +16387,7 @@ ${staticAnalyticsHtml}
    const candidatePath = paths[candidateLocale];
    if (!candidatePath || !expiredClusterClaim.unclaimedLocales.has(candidateLocale)) return false;
    if (bridgeClaimedPaths.has(candidatePath)
-       || expiredPathRecoveredByWorker(candidateLocale, slug, candidatePath, __slArchiveRoute(candidateLocale), sweepTask.pathScoped)) return false;
+       || expiredPathRecoveredByWorker(candidateLocale, slug, candidatePath, __slArchiveRoute(candidateLocale, candidatePath))) return false;
    const candidatePathKey = candidatePath.replace(/^\/+|\/+$/g, '');
    if (pagePathClaims.has(candidateLocale, candidatePath)
        || (shouldEmitLocale(candidateLocale) && activeJobDirs.has(candidatePathKey))) return false;
@@ -16503,7 +16501,7 @@ ${staticAnalyticsHtml}
  // the old path: it would shadow the Worker redirect and create a duplicate
  // canonical surface. The same guard is applied in the self-healing pass
  // below, which otherwise could recreate this page after the expired phase.
- if (expiredPathRecoveredByWorker(locale, slug, relPath, __slArchiveRoute(locale), sweepTask.pathScoped)) continue;
+ if (expiredPathRecoveredByWorker(locale, slug, relPath, __slArchiveRoute(locale, relPath))) continue;
  // Hoisted dedup pre-check: when a previous (most-recent) slug already
  // claimed this exact locale-prefixed path, skip BEFORE assembling
  // title / body / wc-robots / jsonld / shell. Run 26469566046 profiling
@@ -16523,7 +16521,7 @@ ${staticAnalyticsHtml}
  // registry path (404 at the origin, no stub) is 301ed here by the Worker.
  // Decided here, before the shard filter, like the claim itself.
  if (!sweepTask.pathScoped
-     && expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, __slArchiveRoute(locale))
+     && expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, __slArchiveRoute(locale, relPath))
      && expiredRouteWritable(relPath)) {
   expiredRouteLedger.set(expiredRouteLedgerKey(locale, slug), expiredRoutePrefix(relPath));
  }
