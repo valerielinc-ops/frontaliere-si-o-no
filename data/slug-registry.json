@@ -965324,7 +965324,9 @@
     "canonicalSlug": "servicetechniker-in-region-meggen-m-w-d-80-100-schindler-kussnacht-a-r",
     "slugByLocale": {
       "de": "servicetechniker-in-region-meggen-m-w-d-80-100-schindler-kussnacht-a-r",
-      "it": "tecnico-a-di-assistenza-nella-regione-di-meggen-m-f-d-80-100-schindler-kussnacht-a"
+      "it": "tecnico-a-di-assistenza-nella-regione-di-meggen-m-f-d-80-100-schindler-kussnacht-a",
+      "en": "service-technician-meggen-region-m-f-d-80-100-schindler-kussnacht-a-r",
+      "fr": "technicien-ne-de-service-region-de-meggen-h-f-d-80-100-schindler-kussnacht-a-r"
     },
     "createdAt": "2026-10-29",
     "canton": "LU"
@@ -1234233,7 +1234235,8 @@
     "canonicalSlug": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon",
     "slugByLocale": {
       "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon",
-      "it": "community-health-and-care-assistant-100-cfc-tertianum-saxon"
+      "it": "community-health-and-care-assistant-100-cfc-tertianum-saxon",
+      "en": "community-health-and-care-assistant-100-cfc-tertianum-saxon"
     },
     "createdAt": "2026-12-17",
     "canton": "VS"
@@ -1276785,7 +1276788,9 @@
   "id|concordia.ch|02a88ead-4af0-4d15-bffd-6a609eba9f3a": {
     "canonicalSlug": "cloud-platform-engineer-azure-amp-kubernetes-w-m-d-80-100-concordia-luzern",
     "slugByLocale": {
-      "de": "cloud-platform-engineer-azure-amp-kubernetes-w-m-d-80-100-concordia-luzern"
+      "de": "cloud-platform-engineer-azure-amp-kubernetes-w-m-d-80-100-concordia-luzern",
+      "it": "ingegnere-della-piattaforma-cloud-azure-e-kubernetes-m-f-d-80-100-concordia-luzern",
+      "fr": "ingenieur-e-de-plateforme-cloud-azure-et-kubernetes-h-f-x-80-100-concordia-luzern"
     },
     "createdAt": "2026-12-19",
     "canton": "LU"
@@ -1297959,5 +1297964,874 @@
     },
     "createdAt": "2026-12-20",
     "canton": "SZ"
+  },
+  "id|jobalino.ch|gemeinde-reiden": {
+    "canonicalSlug": "impiegata-impiegato-amministrativo-dipartimenti-servizi-e-societa-60-80-teo-jakob-ag-reiden",
+    "slugByLocale": {
+      "it": "impiegata-impiegato-amministrativo-dipartimenti-servizi-e-societa-60-80-teo-jakob-ag-reiden",
+      "en": "personnel-personnel-services-and-company-departments-60-80-teo-jakob-ag-reiden",
+      "de": "sachbearbeiterin-sachbearbeiter-abteilungen-dienste-und-gesellschaft-60-80-reiden-my-ch",
+      "fr": "personnel-services-du-personnel-et-des-entreprises-60-80-teo-jakob-ag-reiden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1463048833": {
+    "canonicalSlug": "tecnico-di-assistenza-regione-vallese-riviera-m-f-d-80-100-schindler-le-mont-sur-lausanne",
+    "slugByLocale": {
+      "it": "tecnico-di-assistenza-regione-vallese-riviera-m-f-d-80-100-schindler-le-mont-sur-lausanne",
+      "de": "servicetechniker-wallis-riviera-region-m-w-d-80-100-schindler-le-mont-sur-lausanne",
+      "fr": "technicien-de-service-region-valais-riviera-h-f-d-80-100-schindler-le-mont-sur-lausanne"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "VD"
+  },
+  "id|schindler.com|1452237633": {
+    "canonicalSlug": "apprendistato-di-prova-come-impiegato-commerciale-efz-apprendistato-iniziata-2028-schindler-st-gallen",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-impiegato-commerciale-efz-apprendistato-iniziata-2028-schindler-st-gallen",
+      "en": "trial-apprenticeship-as-a-commercial-clerk-efz-apprenticeship-start-2028-schindler-st-gallen",
+      "de": "schnupperlehre-als-kaufmann-frau-efz-lehrstart-2028-schindler-st-gallen",
+      "fr": "apprentissage-experimental-en-tant-que-commis-commercial-efz-debut-de-l-apprentissage-en-2028-schindler-st-gallen"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "id|schindler.com|1458566733": {
+    "canonicalSlug": "tecnico-a-per-riparazioni-di-ascensori-regione-san-gallo-m-f-d-80-100-schindler-st-gallen",
+    "slugByLocale": {
+      "it": "tecnico-a-per-riparazioni-di-ascensori-regione-san-gallo-m-f-d-80-100-schindler-st-gallen",
+      "de": "techniker-in-reparaturen-fur-aufzuge-region-st-gallen-m-w-d-80-100-schindler-st-gallen"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "id|schindler.com|1452231633": {
+    "canonicalSlug": "stage-di-orientamento-come-costruttore-costruttrice-di-impianti-e-apparecchi-afc-con-specializzazione-nel-montaggio-di-ascensori-e316ab21ec",
+    "slugByLocale": {
+      "it": "stage-di-orientamento-come-costruttore-costruttrice-di-impianti-e-apparecchi-afc-con-specializzazione-nel-montaggio-di-ascensori-e316ab21ec",
+      "en": "trial-apprenticeship-as-a-plant-and-apparatus-engineer-efz-specializing-in-lift-installation-schindler-st-gallen",
+      "de": "schnupperlehre-als-anlagen-und-apparatebauer-in-efz-mit-schwerpunkt-liftmontage-lehrstart",
+      "fr": "stage-d-initiation-en-tant-que-constructeur-trice-d-installations-et-d-appareils-cfc-avec-specialisation-dans-le-montage"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "id|schindler.com|1452232433": {
+    "canonicalSlug": "stage-di-orientamento-come-polimeccanico-a-afc-con-specializzazione-nel-montaggio-di-ascensori-schindler-st-gallen",
+    "slugByLocale": {
+      "it": "stage-di-orientamento-come-polimeccanico-a-afc-con-specializzazione-nel-montaggio-di-ascensori-schindler-st-gallen",
+      "en": "trial-apprenticeship-as-a-polymechanic-efz-specializing-in-lift-installation-schindler-st-gallen",
+      "de": "schnupperlehre-als-polymechaniker-in-efz-mit-schwerpunkt-liftmontage-lehrstart-2028",
+      "fr": "stage-decouverte-de-polymecanicien-ne-cfc-specialise-e-dans-le-montage-d-ascenseurs-schindler-st-gallen"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "id|schindler.com|1452383333": {
+    "canonicalSlug": "apprendistato-di-prova-come-ingegnere-di-impianti-e-apparecchiature-efz-con-un-focus-sull-assemblaggio-di-sollevamento-a-79f24457c7",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-ingegnere-di-impianti-e-apparecchiature-efz-con-un-focus-sull-assemblaggio-di-sollevamento-a-79f24457c7",
+      "en": "trial-apprenticeship-as-a-plant-and-apparatus-engineer-efz-with-a-focus-on-lift-assembly-in-kussnacht-a-r-schindler",
+      "de": "schnupperlehre-als-anlagen-und-apparatebauer-in-efz-mit-schwerpunkt-liftmontage-lehrstart",
+      "fr": "apprentissage-d-essai-en-tant-qu-ingenieur-d-usine-et-d-appareils-efz-avec-un-accent-sur-l-assemblage-de-portance-a"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SZ"
+  },
+  "id|schindler.com|1452387233": {
+    "canonicalSlug": "apprendistato-di-prova-come-efz-polimeccanico-con-focus-sull-assemblaggio-di-sollevamento-a-kussnacht-a-r-schindler",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-efz-polimeccanico-con-focus-sull-assemblaggio-di-sollevamento-a-kussnacht-a-r-schindler",
+      "en": "trial-apprenticeship-as-a-polymechanic-efz-with-a-focus-on-lift-assembly-in-kussnacht-a-r-schindler-kussnacht-a",
+      "de": "schnupperlehre-als-polymechaniker-in-efz-mit-schwerpunkt-liftmontage-lehrstart-2028-in",
+      "fr": "apprentissage-d-essai-en-tant-que-ze-polymecanique-avec-un-accent-sur-l-assemblage-de-levage-a-kussnacht-a-r-schindler"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SZ"
+  },
+  "id|schindler.com|1456395933": {
+    "canonicalSlug": "installatore-installatrice-di-ascensori-m-f-d-80-100-schindler-steinach",
+    "slugByLocale": {
+      "it": "installatore-installatrice-di-ascensori-m-f-d-80-100-schindler-steinach",
+      "en": "lift-installer-m-f-d-80-100-schindler-steinach",
+      "de": "monteur-in-fur-aufzuge-m-w-d-80-100-schindler-steinach",
+      "fr": "monteur-monteuse-d-ascenseurs-h-f-d-80-100-schindler-steinach"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "id|schindler.com|1464774033": {
+    "canonicalSlug": "tecnico-riparatore-m-f-d-80-100-schindler-steinach",
+    "slugByLocale": {
+      "it": "tecnico-riparatore-m-f-d-80-100-schindler-steinach",
+      "en": "repair-technician-m-f-d-80-100-schindler-steinach",
+      "de": "reparateur-in-m-w-d-80-100-schindler-steinach",
+      "fr": "technicien-de-reparation-h-f-d-80-100-schindler-steinach"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "id|schindler.com|1452222433": {
+    "canonicalSlug": "stage-di-orientamento-come-polimeccanico-ca-afc-con-specializzazione-nel-montaggio-di-ascensori-a-steinach-schindler",
+    "slugByLocale": {
+      "it": "stage-di-orientamento-come-polimeccanico-ca-afc-con-specializzazione-nel-montaggio-di-ascensori-a-steinach-schindler",
+      "en": "trial-apprenticeship-as-a-polymechanic-efz-specializing-in-lift-installation-in-steinach-schindler-steinach",
+      "de": "schnupperlehre-als-polymechaniker-in-efz-mit-schwerpunkt-liftmontage-lehrstart-2028-in",
+      "fr": "stage-decouverte-de-polymecanicien-ne-cfc-specialise-e-dans-le-montage-d-ascenseurs-a-steinach-schindler-steinach"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "id|schindler.com|1462330033": {
+    "canonicalSlug": "tecnico-a-di-assistenza-regione-engadina-m-f-d-80-100-schindler-st-moritz",
+    "slugByLocale": {
+      "it": "tecnico-a-di-assistenza-regione-engadina-m-f-d-80-100-schindler-st-moritz",
+      "de": "service-techniker-in-region-engadin-m-w-d-80-100-schindler-st-moritz",
+      "fr": "technicien-ne-de-service-region-de-l-engadine-h-f-d-80-100-schindler-st-moritz"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|schindler.com|1459274733": {
+    "canonicalSlug": "apprendistato-di-prova-come-efz-mercante-per-il-2028-a-steinach-schindler-steinach",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-efz-mercante-per-il-2028-a-steinach-schindler-steinach",
+      "en": "experience-apprenticeship-as-merchant-efz-for-2028-in-steinach-schindler-steinach",
+      "de": "schnupperlehre-als-kaufmann-frau-efz-fur-2028-in-steinach-schindler-steinach",
+      "fr": "experience-de-l-apprentissage-comme-marchand-efz-pour-2028-a-steinach-schindler-steinach"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "id|schindler.com|1452221633": {
+    "canonicalSlug": "stage-di-orientamento-come-costruttore-trice-di-impianti-e-apparecchi-afc-con-specializzazione-nel-montaggio-di",
+    "slugByLocale": {
+      "it": "stage-di-orientamento-come-costruttore-trice-di-impianti-e-apparecchi-afc-con-specializzazione-nel-montaggio-di",
+      "en": "trial-apprenticeship-as-a-plant-and-apparatus-engineer-efz-specializing-in-lift-installation-in-steinach-schindler",
+      "de": "schnupperlehre-als-anlagen-und-apparatebauer-in-efz-mit-schwerpunkt-liftmontage-in",
+      "fr": "stage-decouverte-de-constructeur-trice-d-appareils-industriels-cfc-specialise-e-dans-le-montage-d-ascenseurs-a-steinach"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "id|schindler.com|1464536933": {
+    "canonicalSlug": "specialista-senior-in-buste-paga-m-f-d-80-100-specializzato-in-buste-paga-internazionali-schindler-ebikon",
+    "slugByLocale": {
+      "it": "specialista-senior-in-buste-paga-m-f-d-80-100-specializzato-in-buste-paga-internazionali-schindler-ebikon",
+      "en": "senior-payroll-specialist-m-f-d-80-100-focus-on-international-payroll-schindler-ebikon",
+      "de": "senior-payroll-specialist-m-w-d-80-100-schwerpunkt-internationale-payroll-schindler-ebikon",
+      "fr": "specialiste-principal-e-de-la-paie-h-f-d-80-100-specialisation-en-paie-internationale-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1452409533": {
+    "canonicalSlug": "tirocinio-d-orientamento-come-meccanico-a-di-produzione-efz-con-specializzazione-nel-montaggio-di-ascensori-inizio-dell",
+    "slugByLocale": {
+      "it": "tirocinio-d-orientamento-come-meccanico-a-di-produzione-efz-con-specializzazione-nel-montaggio-di-ascensori-inizio-dell",
+      "en": "trial-apprenticeship-as-a-production-mechanic-efz-specializing-in-elevator-installation-apprenticeship-start-2028",
+      "de": "schnupperlehre-als-produktionsmechaniker-in-efz-mit-schwerpunkt-liftmontage-lehrstart-2028",
+      "fr": "stage-de-decouverte-en-tant-que-mecanicien-ne-de-production-cfc-avec-specialisation-en-montage-d-ascenseurs-debut-3d155a"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|schindler.com|1462982233": {
+    "canonicalSlug": "esperto-a-di-vendita-per-la-modernizzazione-degli-ascensori-m-f-d-80-100-schindler-bern",
+    "slugByLocale": {
+      "it": "esperto-a-di-vendita-per-la-modernizzazione-degli-ascensori-m-f-d-80-100-schindler-bern",
+      "en": "sales-professional-for-elevator-modernization-m-f-d-80-100-schindler-bern",
+      "de": "salesprofi-fur-aufzugsmodernisierung-m-w-d-80-100-schindler-bern",
+      "fr": "professionnel-de-vente-pour-la-modernisation-des-ascenseurs-h-f-d-80-100-schindler-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|schindler.com|1457647033": {
+    "canonicalSlug": "tecnico-a-di-assistenza-regione-olten-egerkingen-m-f-d-80-100-schindler-schonbuhl",
+    "slugByLocale": {
+      "it": "tecnico-a-di-assistenza-regione-olten-egerkingen-m-f-d-80-100-schindler-schonbuhl",
+      "en": "service-technician-olten-egerkingen-region-m-f-d-80-100-schindler-schonbuhl",
+      "de": "servicetechniker-in-region-olten-egerkingen-m-w-d-80-100-schindler-schonbuhl",
+      "fr": "technicien-ne-de-service-region-olten-egerkingen-h-f-d-80-100-schindler-schonbuhl"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|schindler.com|1452205433": {
+    "canonicalSlug": "stage-di-orientamento-come-costruttore-costruttrice-di-impianti-e-apparecchi-afc-con-specializzazione-nel-montaggio-di-ascensori-8c41ff5e1e",
+    "slugByLocale": {
+      "it": "stage-di-orientamento-come-costruttore-costruttrice-di-impianti-e-apparecchi-afc-con-specializzazione-nel-montaggio-di-ascensori-8c41ff5e1e",
+      "en": "trial-apprenticeship-as-a-plant-and-apparatus-engineer-efz-specializing-in-lift-installation-schindler-basel",
+      "de": "schnupperlehre-als-anlagen-und-apparatebauer-in-efz-mit-schwerpunkt-liftmontage-schindler",
+      "fr": "stage-d-initiation-en-tant-que-constructeur-trice-d-installations-et-d-appareils-cfc-avec-specialisation-dans-le-191373"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "id|schindler.com|1452401533": {
+    "canonicalSlug": "stage-d-orientamento-come-meccanico-a-di-produzione-afc-con-specializzazione-nel-montaggio-di-ascensori-inizio-dell",
+    "slugByLocale": {
+      "it": "stage-d-orientamento-come-meccanico-a-di-produzione-afc-con-specializzazione-nel-montaggio-di-ascensori-inizio-dell",
+      "en": "trial-apprenticeship-as-a-production-mechanic-efz-specializing-in-elevator-installation-apprenticeship-start-2028-in",
+      "de": "schnupperlehre-als-produktionsmechaniker-in-efz-mit-schwerpunkt-liftmontage-lehrstart-2028",
+      "fr": "stage-de-decouverte-en-tant-que-mecanicien-ne-de-production-cfc-avec-specialisation-en-montage-d-ascenseurs-debut-de-l"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|schindler.com|1452042433": {
+    "canonicalSlug": "tirocinio-di-prova-come-polimeccanico-a-afc-con-specializzazione-nel-montaggio-di-ascensori-a-wettswil-schindler",
+    "slugByLocale": {
+      "it": "tirocinio-di-prova-come-polimeccanico-a-afc-con-specializzazione-nel-montaggio-di-ascensori-a-wettswil-schindler",
+      "en": "trial-apprenticeship-as-a-polymechanic-efz-specializing-in-elevator-installation-in-wettswil-schindler-wettswil",
+      "de": "schnupperlehre-als-polymechaniker-in-efz-mit-schwerpunkt-liftmontage-lehrstart-2028-in",
+      "fr": "stage-de-decouverte-en-tant-que-polymecanicien-ne-cfc-avec-specialisation-en-montage-d-ascenseurs-a-wettswil-schindler"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|schindler.com|1464947833": {
+    "canonicalSlug": "tecnico-riparatore-nella-regione-di-aarau-m-f-d-80-100-schindler-oberentfelden",
+    "slugByLocale": {
+      "it": "tecnico-riparatore-nella-regione-di-aarau-m-f-d-80-100-schindler-oberentfelden",
+      "en": "repair-technician-in-the-aarau-region-m-f-d-80-100-schindler-oberentfelden",
+      "de": "reparaturtechniker-in-in-der-region-aarau-m-w-d-80-100-schindler-oberentfelden",
+      "fr": "technicien-de-reparation-dans-la-region-d-aarau-h-f-d-80-100-schindler-oberentfelden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "id|schindler.com|1447709833": {
+    "canonicalSlug": "apprendistato-di-prova-come-ingegnere-di-impianti-e-apparecchiature-efz-apprendistato-iniziato-2028-schindler-ebikon",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-ingegnere-di-impianti-e-apparecchiature-efz-apprendistato-iniziato-2028-schindler-ebikon",
+      "en": "trial-apprenticeship-as-a-plant-and-apparatus-engineer-efz-apprenticeship-start-2028-schindler-ebikon",
+      "de": "schnupperlehre-als-anlagen-und-apparatebauer-in-efz-lehrstart-2028-schindler-ebikon",
+      "fr": "apprentissage-experimental-en-tant-qu-ingenieur-d-usine-et-d-appareils-efz-debut-de-l-apprentissage-en-2028-schindler"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1452144033": {
+    "canonicalSlug": "stage-di-orientamento-come-polimeccanico-a-afc-con-specializzazione-nel-montaggio-di-ascensori-schindler-ebikon",
+    "slugByLocale": {
+      "it": "stage-di-orientamento-come-polimeccanico-a-afc-con-specializzazione-nel-montaggio-di-ascensori-schindler-ebikon",
+      "en": "trial-apprenticeship-as-a-polymechanic-efz-specializing-in-lift-installation-schindler-ebikon",
+      "de": "schnupperlehre-als-polymechaniker-in-efz-mit-schwerpunkt-liftmontage-schindler-ebikon",
+      "fr": "stage-decouverte-de-polymecanicien-ne-cfc-specialise-e-dans-le-montage-d-ascenseurs-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1466634833": {
+    "canonicalSlug": "study-career-inizia-con-noi-nel-backoffice-60-80-schindler-oberentfelden",
+    "slugByLocale": {
+      "it": "study-career-inizia-con-noi-nel-backoffice-60-80-schindler-oberentfelden",
+      "en": "study-career-start-with-us-in-the-backoffice-60-80-schindler-oberentfelden",
+      "de": "studium-karriere-starte-bei-uns-im-backoffice-60-80-schindler-oberentfelden",
+      "fr": "study-career-commencez-avec-nous-dans-le-backoffice-60-80-schindler-oberentfelden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "id|schindler.com|1455853333": {
+    "canonicalSlug": "responsabile-di-progetto-m-f-d-80-100-schindler-zurich",
+    "slugByLocale": {
+      "it": "responsabile-di-progetto-m-f-d-80-100-schindler-zurich",
+      "en": "projectmanager-m-f-d-80-100-schindler-zurich",
+      "de": "projektleiter-in-m-w-d-80-100-schindler-zurich",
+      "fr": "chef-fe-de-projet-h-f-d-80-100-schindler-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|schindler.com|1467307633": {
+    "canonicalSlug": "tecnico-a-di-assistenza-nel-settore-delle-scale-mobili-m-f-d-80-100-schindler-zurich",
+    "slugByLocale": {
+      "it": "tecnico-a-di-assistenza-nel-settore-delle-scale-mobili-m-f-d-80-100-schindler-zurich",
+      "en": "service-technician-in-the-field-of-escalators-m-f-d-80-100-schindler-zurich",
+      "de": "servicetechniker-in-im-bereich-fahrtreppen-m-w-d-80-100-schindler-zurich",
+      "fr": "technicien-ne-de-service-dans-le-domaine-des-escaliers-mecaniques-h-f-d-80-100-schindler-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|schindler.com|1458433633": {
+    "canonicalSlug": "amministratore-delegato-schindler-repro-m-f-d-80-100-schindler-ebikon",
+    "slugByLocale": {
+      "it": "amministratore-delegato-schindler-repro-m-f-d-80-100-schindler-ebikon",
+      "en": "managing-director-schindler-repro-m-f-d-80-100-schindler-ebikon",
+      "de": "geschaftsfuhrer-schindler-repro-m-w-d-80-100-schindler-ebikon",
+      "fr": "directeur-general-schindler-repro-h-f-d-80-100-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1447639333": {
+    "canonicalSlug": "stage-di-orientamento-come-progettista-efz-inizio-dell-apprendistato-2028-schindler-ebikon",
+    "slugByLocale": {
+      "it": "stage-di-orientamento-come-progettista-efz-inizio-dell-apprendistato-2028-schindler-ebikon",
+      "en": "trial-apprenticeship-as-a-design-engineer-efz-apprenticeship-start-2028-schindler-ebikon",
+      "de": "schnupperlehre-als-konstrukteur-in-efz-lehrstart-2028-schindler-ebikon",
+      "fr": "stage-de-decouverte-comme-constructeur-trice-cfc-debut-de-l-apprentissage-en-2028-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1447489033": {
+    "canonicalSlug": "apprendistato-di-prova-come-specialista-del-dialogo-con-i-clienti-efz-apprendistato-iniziata-2028-schindler-ebikon",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-specialista-del-dialogo-con-i-clienti-efz-apprendistato-iniziata-2028-schindler-ebikon",
+      "en": "trial-apprenticeship-as-a-customer-dialogue-specialist-efz-apprenticeship-start-2028-schindler-ebikon",
+      "de": "schnupperlehre-als-fachmann-frau-kundendialog-efz-lehrstart-2028-schindler-ebikon",
+      "fr": "apprentissage-experimental-en-tant-que-specialiste-du-dialogue-client-efz-debut-de-l-apprentissage-2028-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1448131533": {
+    "canonicalSlug": "apprendistato-sperimentale-come-impiegato-commerciale-efz-apprendistato-iniziato-2028-a-schonbuhl-schindler-schonbuhl",
+    "slugByLocale": {
+      "it": "apprendistato-sperimentale-come-impiegato-commerciale-efz-apprendistato-iniziato-2028-a-schonbuhl-schindler-schonbuhl",
+      "en": "trial-apprenticeship-as-a-commercial-clerk-efz-apprenticeship-start-2028-in-schonbuhl-schindler-schonbuhl",
+      "de": "schnupperlehre-als-kaufmann-frau-efz-lehrstart-2028-in-schonbuhl-schindler-schonbuhl",
+      "fr": "apprentissage-experimental-en-tant-que-commis-commercial-efz-debut-de-l-apprentissage-en-2028-a-schonbuhl-schindler"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|schindler.com|1463804833": {
+    "canonicalSlug": "responsabile-di-progetto-m-f-d-80-100-schindler-wettswil",
+    "slugByLocale": {
+      "it": "responsabile-di-progetto-m-f-d-80-100-schindler-wettswil",
+      "de": "projektleiter-in-m-w-d-80-100-schindler-wettswil"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|schindler.com|1459780733": {
+    "canonicalSlug": "tecnico-a-di-assistenza-regione-basilea-m-f-d-80-100-schindler-arlesheim",
+    "slugByLocale": {
+      "it": "tecnico-a-di-assistenza-regione-basilea-m-f-d-80-100-schindler-arlesheim",
+      "en": "service-technician-in-the-basel-region-m-f-d-80-100-schindler-arlesheim",
+      "de": "servicetechniker-in-region-basel-m-w-d-80-100-schindler-arlesheim",
+      "fr": "technicien-ne-de-maintenance-region-de-bale-h-f-d-80-100-schindler-arlesheim"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BL"
+  },
+  "id|schindler.com|1459566133": {
+    "canonicalSlug": "formatore-professionale-polimeccanico-efz-fresatura-cnc-schindler-ebikon",
+    "slugByLocale": {
+      "it": "formatore-professionale-polimeccanico-efz-fresatura-cnc-schindler-ebikon",
+      "en": "vocational-trainer-polymechanic-efz-cnc-milling-schindler-ebikon",
+      "de": "berufsbildner-in-polymechaniker-in-efz-cnc-frasen-schindler-ebikon",
+      "fr": "formateur-professionnel-en-polymecanique-efz-fraisage-cnc-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1447604333": {
+    "canonicalSlug": "apprendistato-sperimentale-come-tecnico-di-mediamatica-efz-apprendistato-iniziata-2028-schindler-ebikon",
+    "slugByLocale": {
+      "it": "apprendistato-sperimentale-come-tecnico-di-mediamatica-efz-apprendistato-iniziata-2028-schindler-ebikon",
+      "en": "trial-apprenticeship-as-a-mediamatics-technician-efz-apprenticeship-start-2028-schindler-ebikon",
+      "de": "schnupperlehre-als-mediamatiker-in-efz-lehrstart-2028-schindler-ebikon",
+      "fr": "apprentissage-experimental-en-tant-que-technicien-en-mediatique-efz-debut-de-l-apprentissage-en-2028-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1447520833": {
+    "canonicalSlug": "apprendistato-di-prova-come-informatico-efz-specializzato-in-sviluppo-applicativo-apprendistato-inizio-2028-schindler",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-informatico-efz-specializzato-in-sviluppo-applicativo-apprendistato-inizio-2028-schindler",
+      "en": "trial-apprenticeship-as-a-computer-scientist-efz-specialising-in-application-development-apprenticeship-start-2028",
+      "de": "schnupperlehre-als-informatiker-in-efz-fachrichtung-applikationsentwicklung-lehrstart-2028",
+      "fr": "apprentissage-experimental-en-informatique-efz-specialise-dans-le-developpement-d-applications-debut-de-l-apprentissage"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1460956533": {
+    "canonicalSlug": "collaboratore-tecnico-pezzi-di-ricambio-m-f-d-80-100-schindler-ebikon",
+    "slugByLocale": {
+      "it": "collaboratore-tecnico-pezzi-di-ricambio-m-f-d-80-100-schindler-ebikon",
+      "en": "technical-collaborator-spare-parts-m-f-d-80-100-schindler-ebikon",
+      "de": "technischer-mitarbeiter-ersatzteile-m-w-d-80-100-schindler-ebikon",
+      "fr": "collaborateur-technique-pieces-de-rechange-h-f-d-80-100-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1457028833": {
+    "canonicalSlug": "nuovi-ascensori-per-attrezzature-m-f-d-80-100-schindler-zurich",
+    "slugByLocale": {
+      "it": "nuovi-ascensori-per-attrezzature-m-f-d-80-100-schindler-zurich",
+      "en": "sales-support-new-equipment-elevators-m-f-d-80-100-schindler-zurich",
+      "de": "sales-support-neuanlagen-aufzuge-m-w-d-80-100-schindler-zurich",
+      "fr": "soutien-aux-ventes-ascenseurs-pour-nouveaux-equipements-h-f-d-80-100-schindler-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|schindler.com|1447669633": {
+    "canonicalSlug": "apprendistato-di-prova-come-polimeccanico-efz-way-up-apprendistato-iniziato-2028-schindler-ebikon",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-polimeccanico-efz-way-up-apprendistato-iniziato-2028-schindler-ebikon",
+      "en": "trial-apprenticeship-as-a-polymechanic-efz-way-up-apprenticeship-start-2028-schindler-ebikon",
+      "de": "schnupperlehre-als-polymechaniker-in-efz-way-up-lehrstart-2028-schindler-ebikon",
+      "fr": "apprentissage-d-essai-en-tant-que-polymecanicien-efz-way-up-debut-de-l-apprentissage-en-2028-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1447602633": {
+    "canonicalSlug": "apprendistato-di-prova-come-impiegato-commerciale-efz-apprendistato-iniziata-2028-schindler-ebikon",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-impiegato-commerciale-efz-apprendistato-iniziata-2028-schindler-ebikon",
+      "en": "trial-apprenticeship-as-a-commercial-clerk-efz-apprenticeship-start-2028-schindler-ebikon",
+      "de": "schnupperlehre-als-kaufmann-frau-efz-lehrstart-2028-schindler-ebikon",
+      "fr": "apprentissage-experimental-en-tant-que-commis-commercial-efz-debut-de-l-apprentissage-en-2028-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1448333133": {
+    "canonicalSlug": "apprendistato-sperimentale-come-impiegato-commerciale-efz-apprendistato-iniziato-2028-a-wettswil-schindler-wettswil",
+    "slugByLocale": {
+      "it": "apprendistato-sperimentale-come-impiegato-commerciale-efz-apprendistato-iniziato-2028-a-wettswil-schindler-wettswil",
+      "en": "trial-apprenticeship-as-a-commercial-clerk-efz-apprenticeship-start-2028-in-wettswil-schindler-wettswil",
+      "de": "schnupperlehre-als-kaufmann-frau-efz-lehrstart-2028-in-wettswil-schindler-wettswil",
+      "fr": "apprentissage-experimental-en-tant-que-commis-commercial-efz-debut-de-l-apprentissage-en-2028-a-wettswil-schindler"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|schindler.com|1463925033": {
+    "canonicalSlug": "coordinatore-del-progetto-m-f-d-60-80-schindler-geneve",
+    "slugByLocale": {
+      "it": "coordinatore-del-progetto-m-f-d-60-80-schindler-geneve",
+      "en": "project-coordinator-m-f-d-60-80-schindler-geneve",
+      "de": "projektkoordinator-m-w-d-60-80-schindler-geneve",
+      "fr": "coordinateur-de-projet-m-f-d-60-80-schindler-geneve"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GE"
+  },
+  "id|schindler.com|1452048233": {
+    "canonicalSlug": "tirocinio-d-orientamento-come-costruttore-trice-di-impianti-e-apparecchi-efz-con-specializzazione-nel-montaggio-398a88",
+    "slugByLocale": {
+      "it": "tirocinio-d-orientamento-come-costruttore-trice-di-impianti-e-apparecchi-efz-con-specializzazione-nel-montaggio-398a88",
+      "en": "trial-apprenticeship-as-a-plant-and-apparatus-constructor-efz-specializing-in-elevator-installation-schindler-zurich",
+      "de": "schnupperlehre-als-anlagen-und-apparatebauer-in-efz-mit-schwerpunkt-liftmontage-lehrstart",
+      "fr": "stage-de-decouverte-en-tant-que-constructeur-trice-d-appareils-industriels-cfc-avec-specialisation-en-montage-d-398a88"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|schindler.com|1452152733": {
+    "canonicalSlug": "apprendistato-di-prova-come-ingegnere-di-impianti-e-apparecchi-efz-con-specializzazione-sull-assemblaggio-di",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-ingegnere-di-impianti-e-apparecchi-efz-con-specializzazione-sull-assemblaggio-di",
+      "en": "trial-apprenticeship-as-a-plant-and-apparatus-engineer-efz-with-a-focus-on-lift-assembly-in-schonbuhl-schindler",
+      "de": "schnupperlehre-als-anlagen-und-apparatebauer-in-efz-mit-schwerpunkt-liftmontage-in",
+      "fr": "apprentissage-experimental-en-tant-qu-ingenieur-d-usine-et-d-appareils-a-efz-avec-un-accent-sur-l-assemblage-de-portage"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|schindler.com|1452032533": {
+    "canonicalSlug": "apprendistato-di-prova-come-ingegnere-di-impianti-e-apparecchiature-efz-con-un-focus-sull-assemblaggio-di-sollevamento-a-wettswil-d7472f0cf3",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-ingegnere-di-impianti-e-apparecchiature-efz-con-un-focus-sull-assemblaggio-di-sollevamento-a-wettswil-d7472f0cf3",
+      "en": "trial-apprenticeship-as-a-plant-and-apparatus-engineer-efz-with-a-focus-on-lift-assembly-in-wettswil-schindler-wettswil",
+      "de": "schnupperlehre-als-anlagen-und-apparatebauer-in-efz-mit-schwerpunkt-liftmontage-lehrstart",
+      "fr": "apprentissage-experimental-en-tant-qu-ingenieur-d-usine-et-d-appareils-efz-avec-une-specialisation-sur-l-assemblage-de"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|schindler.com|1464766033": {
+    "canonicalSlug": "specialista-vendite-per-contratti-di-assistenza-m-f-d-80-100-schindler-oberentfelden",
+    "slugByLocale": {
+      "it": "specialista-vendite-per-contratti-di-assistenza-m-f-d-80-100-schindler-oberentfelden",
+      "en": "sales-specialist-for-service-contracts-m-f-d-80-100-schindler-oberentfelden",
+      "de": "verkaufsspezialist-in-servicevertrage-m-w-d-80-100-schindler-oberentfelden",
+      "fr": "specialiste-des-ventes-de-contrats-de-service-h-f-d-80-100-schindler-oberentfelden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "id|schindler.com|1452186333": {
+    "canonicalSlug": "stage-di-orientamento-come-costruttore-costruttrice-di-impianti-e-apparecchi-afc-con-specializzazione-nel-montaggio-di-ascensori-2efdada84d",
+    "slugByLocale": {
+      "it": "stage-di-orientamento-come-costruttore-costruttrice-di-impianti-e-apparecchi-afc-con-specializzazione-nel-montaggio-di-ascensori-2efdada84d",
+      "en": "trial-apprenticeship-as-a-plant-and-apparatus-engineer-efz-specializing-in-lift-installation-schindler-bern",
+      "de": "schnupperlehre-als-anlagen-und-apparatebauer-in-efz-mit-schwerpunkt-liftmontage-schindler",
+      "fr": "stage-d-initiation-en-tant-que-constructeur-trice-d-installations-et-d-appareils-cfc-avec-specialisation-dans-le-a4d63f"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|schindler.com|1452060733": {
+    "canonicalSlug": "tirocinio-di-prova-come-polimeccanico-a-afc-con-specializzazione-nel-montaggio-di-ascensori-schindler-zurich",
+    "slugByLocale": {
+      "it": "tirocinio-di-prova-come-polimeccanico-a-afc-con-specializzazione-nel-montaggio-di-ascensori-schindler-zurich",
+      "en": "trial-apprenticeship-as-a-polymechanic-efz-specializing-in-elevator-installation-schindler-zurich",
+      "de": "schnupperlehre-als-polymechaniker-in-efz-mit-schwerpunkt-liftmontage-lehrstart-2028",
+      "fr": "stage-de-decouverte-en-tant-que-polymecanicien-ne-cfc-avec-specialisation-en-montage-d-ascenseurs-schindler-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|schindler.com|1452917033": {
+    "canonicalSlug": "tirocinio-d-orientamento-come-impiegato-a-di-commercio-efz-inizio-dell-apprendistato-2028-schindler-basel",
+    "slugByLocale": {
+      "it": "tirocinio-d-orientamento-come-impiegato-a-di-commercio-efz-inizio-dell-apprendistato-2028-schindler-basel",
+      "en": "trial-apprenticeship-as-merchant-woman-efz-training-start-2028-schindler-basel",
+      "de": "schnupperlehre-als-kaufmann-frau-efz-lehrstart-2028-schindler-basel",
+      "fr": "apprentissage-d-essai-en-tant-que-commercante-femme-efz-debut-de-la-formation-2028-schindler-basel"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "id|schindler.com|1454759333": {
+    "canonicalSlug": "marketing-di-testa-e-comunicazioni-m-f-d-80-100-schindler-ebikon",
+    "slugByLocale": {
+      "it": "marketing-di-testa-e-comunicazioni-m-f-d-80-100-schindler-ebikon",
+      "de": "head-marketing-communications-m-w-d-80-100-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1463042233": {
+    "canonicalSlug": "consulente-di-vendita-per-la-modernizzazione-m-f-d-80-100-schindler-ebikon",
+    "slugByLocale": {
+      "it": "consulente-di-vendita-per-la-modernizzazione-m-f-d-80-100-schindler-ebikon",
+      "en": "modernization-sales-representative-m-f-d-80-100-schindler-ebikon",
+      "de": "verkaufer-in-modernisierung-m-w-d-80-100-schindler-ebikon",
+      "fr": "vendeur-euse-en-modernisation-h-f-d-80-100-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1460618033": {
+    "canonicalSlug": "tecnico-a-per-riparazioni-di-ascensori-regione-dei-grigioni-m-f-d-80-100-schindler-chur",
+    "slugByLocale": {
+      "it": "tecnico-a-per-riparazioni-di-ascensori-regione-dei-grigioni-m-f-d-80-100-schindler-chur",
+      "de": "techniker-in-reparaturen-fur-aufzuge-region-graubunden-m-w-d-80-100-schindler-chur"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|schindler.com|1447698333": {
+    "canonicalSlug": "apprendistato-di-prova-come-tecnico-elettronico-efz-apprendistato-iniziata-nel-2028-schindler-ebikon",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-tecnico-elettronico-efz-apprendistato-iniziata-nel-2028-schindler-ebikon",
+      "en": "trial-apprenticeship-as-an-electronics-technician-efz-apprenticeship-start-2028-schindler-ebikon",
+      "de": "schnupperlehre-als-elektroniker-in-efz-lehrstart-2028-schindler-ebikon",
+      "fr": "apprentissage-experimental-en-tant-que-technicien-en-electronique-efz-debut-de-l-apprentissage-en-2028-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1448432833": {
+    "canonicalSlug": "apprendistato-di-prova-come-impiegato-commerciale-efz-apprendistato-iniziata-2028-schindler-zurich",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-impiegato-commerciale-efz-apprendistato-iniziata-2028-schindler-zurich",
+      "en": "trial-apprenticeship-as-a-commercial-clerk-efz-apprenticeship-start-2028-schindler-zurich",
+      "de": "schnupperlehre-als-kaufmann-frau-efz-lehrstart-2028-schindler-zurich",
+      "fr": "apprentissage-experimental-en-tant-que-commis-commercial-efz-debut-de-l-apprentissage-en-2028-schindler-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|schindler.com|1447718833": {
+    "canonicalSlug": "apprendistato-di-prova-come-efz-polimeccanico-apprendistato-iniziata-2028-schindler-ebikon",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-efz-polimeccanico-apprendistato-iniziata-2028-schindler-ebikon",
+      "en": "trial-apprenticeship-as-a-polymechanic-efz-apprenticeship-start-2028-schindler-ebikon",
+      "de": "schnupperlehre-als-polymechaniker-in-efz-lehrstart-2028-schindler-ebikon",
+      "fr": "apprentissage-experimental-en-tant-que-polymecanicien-efz-debut-de-l-apprentissage-en-2028-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1467614033": {
+    "canonicalSlug": "consulente-commerciale-per-la-modernizzazione-schindler-geneve",
+    "slugByLocale": {
+      "it": "consulente-commerciale-per-la-modernizzazione-schindler-geneve",
+      "en": "commercial-adviser-for-modernisation-schindler-geneve",
+      "de": "kaufmannische-r-berater-in-fur-modernisierung-schindler-geneve",
+      "fr": "conseiller-ere-commercial-e-en-modernisation-schindler-geneve"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GE"
+  },
+  "id|schindler.com|1452018433": {
+    "canonicalSlug": "tirocinio-d-orientamento-come-costruttore-trice-di-impianti-e-apparecchi-efz-con-specializzazione-nel-montaggio-462be4",
+    "slugByLocale": {
+      "it": "tirocinio-d-orientamento-come-costruttore-trice-di-impianti-e-apparecchi-efz-con-specializzazione-nel-montaggio-462be4",
+      "en": "trial-apprenticeship-as-a-plant-and-apparatus-constructor-efz-specializing-in-elevator-installation-schindler",
+      "de": "schnupperlehre-als-anlagen-und-apparatebauer-in-efz-mit-schwerpunkt-liftmontage-lehrstart",
+      "fr": "stage-de-decouverte-en-tant-que-constructeur-trice-d-appareils-industriels-cfc-avec-specialisation-en-montage-d-462be4"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "id|schindler.com|1448318833": {
+    "canonicalSlug": "apprendistato-di-prova-come-impiegato-commerciale-efz-apprendistato-iniziata-2028-schindler-bern",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-impiegato-commerciale-efz-apprendistato-iniziata-2028-schindler-bern",
+      "en": "trial-apprenticeship-as-a-commercial-clerk-efz-apprenticeship-start-2028-schindler-bern",
+      "de": "schnupperlehre-als-kaufmann-frau-efz-lehrstart-2028-schindler-bern",
+      "fr": "apprentissage-experimental-en-tant-que-commis-commercial-efz-debut-de-l-apprentissage-en-2028-schindler-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|schindler.com|1447714933": {
+    "canonicalSlug": "apprendistato-di-prova-come-specialista-in-logistica-efz-apprendistato-iniziata-2028-schindler-ebikon",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-specialista-in-logistica-efz-apprendistato-iniziata-2028-schindler-ebikon",
+      "en": "trial-apprenticeship-as-a-logistics-specialist-efz-apprenticeship-start-2028-schindler-ebikon",
+      "de": "schnupperlehre-als-logistiker-in-efz-lehrstart-2028-schindler-ebikon",
+      "fr": "apprentissage-experimental-en-tant-que-specialiste-logistique-efz-debut-de-l-apprentissage-en-2028-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1452195633": {
+    "canonicalSlug": "apparecchio-di-montaggio-pm-schindler-bern",
+    "slugByLocale": {
+      "it": "apparecchio-di-montaggio-pm-schindler-bern",
+      "en": "trainee-elevator-fitter-pm-schindler-bern",
+      "de": "schnupperlehre-als-polymechaniker-in-efz-mit-schwerpunkt-liftmontage-schindler-bern",
+      "fr": "apprentice-ascenseur-atter-pm-schindler-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|schindler.com|1447692133": {
+    "canonicalSlug": "apprendistato-di-prova-come-elettricista-efz-apprendistato-iniziata-2028-schindler-ebikon",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-elettricista-efz-apprendistato-iniziata-2028-schindler-ebikon",
+      "en": "trial-apprenticeship-as-an-electrician-efz-apprenticeship-start-2028-schindler-ebikon",
+      "de": "schnupperlehre-als-elektroinstallateur-in-efz-lehrstart-2028-schindler-ebikon",
+      "fr": "apprentissage-experimental-en-tant-qu-electricien-efz-debut-de-l-apprentissage-en-2028-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1457135633": {
+    "canonicalSlug": "posto-di-apprendistato-come-sviluppatore-sviluppatrice-di-business-digitale-efz-way-up-per-il-2027-schindler-ebikon",
+    "slugByLocale": {
+      "it": "posto-di-apprendistato-come-sviluppatore-sviluppatrice-di-business-digitale-efz-way-up-per-il-2027-schindler-ebikon",
+      "en": "apprenticeship-as-a-digital-business-developer-efz-way-up-for-2027-schindler-ebikon",
+      "de": "lehrstelle-als-entwickler-in-digitales-business-efz-way-up-fur-2027-schindler-ebikon",
+      "fr": "place-d-apprentissage-de-developpeur-euse-en-business-numerique-efz-way-up-pour-2027-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1452158033": {
+    "canonicalSlug": "apprendistato-di-prova-come-efz-polimeccanico-con-un-focus-sull-assemblaggio-di-sollevamento-a-schonbuhl-schindler",
+    "slugByLocale": {
+      "it": "apprendistato-di-prova-come-efz-polimeccanico-con-un-focus-sull-assemblaggio-di-sollevamento-a-schonbuhl-schindler",
+      "en": "trial-apprenticeship-as-a-polymechanic-efz-with-a-focus-on-lift-assembly-in-schonbuhl-schindler-schonbuhl",
+      "de": "schnupperlehre-als-polymechaniker-in-efz-mit-schwerpunkt-liftmontage-in-schonbuhl",
+      "fr": "apprentissage-experimental-en-tant-que-ze-polymecanique-avec-un-accent-sur-l-assemblage-de-portage-a-schonbuhl-schindler"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|schindler.com|1452210233": {
+    "canonicalSlug": "stage-di-orientamento-come-polimeccanico-a-afc-con-specializzazione-nel-montaggio-di-ascensori-schindler-basel",
+    "slugByLocale": {
+      "it": "stage-di-orientamento-come-polimeccanico-a-afc-con-specializzazione-nel-montaggio-di-ascensori-schindler-basel",
+      "en": "trial-apprenticeship-as-a-polymechanic-efz-specializing-in-lift-installation-schindler-basel",
+      "de": "schnupperlehre-als-polymechaniker-in-efz-mit-schwerpunkt-liftmontage-schindler-basel",
+      "fr": "stage-decouverte-de-polymecanicien-ne-cfc-specialise-e-dans-le-montage-d-ascenseurs-schindler-basel"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "id|schindler.com|1452067633": {
+    "canonicalSlug": "stage-di-orientamento-come-costruttore-costruttrice-di-impianti-e-apparecchi-afc-con-specializzazione-nel-montaggio-di-ascensori-7ef3c6ed1b",
+    "slugByLocale": {
+      "it": "stage-di-orientamento-come-costruttore-costruttrice-di-impianti-e-apparecchi-afc-con-specializzazione-nel-montaggio-di-ascensori-7ef3c6ed1b",
+      "en": "trial-apprenticeship-as-a-plant-and-apparatus-engineer-efz-specializing-in-lift-installation-schindler-winterthur",
+      "de": "schnupperlehre-als-anlagen-und-apparatebauer-in-efz-mit-schwerpunkt-liftmontage-lehrstart",
+      "fr": "stage-d-initiation-en-tant-que-constructeur-trice-d-installations-et-d-appareils-cfc-avec-specialisation-dans-le-4eb330"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|schindler.com|1462960933": {
+    "canonicalSlug": "consigliere-sociale-professionale-m-f-d-40-60-schindler-ebikon",
+    "slugByLocale": {
+      "it": "consigliere-sociale-professionale-m-f-d-40-60-schindler-ebikon",
+      "en": "professional-social-counselor-m-f-d-40-60-schindler-ebikon",
+      "de": "fachperson-betriebliche-sozialberatung-social-counselor-m-w-d-40-60-schindler-ebikon",
+      "fr": "conseiller-social-professionnel-h-f-d-40-60-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1452127133": {
+    "canonicalSlug": "tirocinio-d-orientamento-come-costruttore-trice-di-impianti-e-apparecchi-efz-con-specializzazione-nel-montaggio-di",
+    "slugByLocale": {
+      "it": "tirocinio-d-orientamento-come-costruttore-trice-di-impianti-e-apparecchi-efz-con-specializzazione-nel-montaggio-di",
+      "en": "trial-apprenticeship-as-a-plant-and-apparatus-constructor-efz-specializing-in-elevator-installation-schindler-ebikon",
+      "de": "schnupperlehre-als-anlagen-und-apparatebauer-in-efz-mit-schwerpunkt-liftmontage-schindler",
+      "fr": "stage-de-decouverte-en-tant-que-constructeur-trice-d-appareils-industriels-cfc-avec-specialisation-en-montage-d"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1452078533": {
+    "canonicalSlug": "stage-di-orientamento-come-polimeccanico-a-afc-con-specializzazione-nel-montaggio-di-ascensori-schindler-winterthur",
+    "slugByLocale": {
+      "it": "stage-di-orientamento-come-polimeccanico-a-afc-con-specializzazione-nel-montaggio-di-ascensori-schindler-winterthur",
+      "en": "trial-apprenticeship-as-a-polymechanic-efz-specializing-in-lift-installation-schindler-winterthur",
+      "de": "schnupperlehre-als-polymechaniker-in-efz-mit-schwerpunkt-liftmontage-lehrstart-2028",
+      "fr": "stage-decouverte-de-polymecanicien-ne-cfc-specialise-e-dans-le-montage-d-ascenseurs-schindler-winterthur"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|schindler.com|1465571533": {
+    "canonicalSlug": "le-comunicazioni-interne-globali-portano-m-f-d-100-schindler-ebikon",
+    "slugByLocale": {
+      "it": "le-comunicazioni-interne-globali-portano-m-f-d-100-schindler-ebikon",
+      "en": "global-internal-communications-lead-m-f-d-100-schindler-ebikon",
+      "de": "globale-interne-kommunikation-fuhren-m-w-d-100-schindler-ebikon",
+      "fr": "global-communications-internes-responsable-h-f-d-100-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1467812833": {
+    "canonicalSlug": "responsabile-dei-servizi-it-globali-m-f-d-80-100-schindler-ebikon",
+    "slugByLocale": {
+      "it": "responsabile-dei-servizi-it-globali-m-f-d-80-100-schindler-ebikon",
+      "en": "global-it-services-manager-m-f-d-80-100-schindler-ebikon",
+      "fr": "responsable-des-services-informatiques-mondiaux-h-f-d-80-100-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1465573033": {
+    "canonicalSlug": "brand-lead-m-f-d-100-schindler-ebikon",
+    "slugByLocale": {
+      "en": "brand-lead-m-f-d-100-schindler-ebikon",
+      "de": "markenfuhrer-m-w-d-100-schindler-ebikon",
+      "fr": "marque-plomb-h-f-d-100-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1465571033": {
+    "canonicalSlug": "internal-communications-specialist-m-f-d-100-schindler-ebikon",
+    "slugByLocale": {
+      "en": "internal-communications-specialist-m-f-d-100-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1461436033": {
+    "canonicalSlug": "treasury-specialista-m-f-d-100-schindler-ebikon",
+    "slugByLocale": {
+      "it": "treasury-specialista-m-f-d-100-schindler-ebikon",
+      "en": "treasury-specialist-m-f-d-100-schindler-ebikon",
+      "de": "treasury-spezialist-m-f-d-100-schindler-ebikon",
+      "fr": "treasury-specialiste-m-f-d-100-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1465573333": {
+    "canonicalSlug": "contenuto-globale-piombo-m-f-d-100-schindler-ebikon",
+    "slugByLocale": {
+      "it": "contenuto-globale-piombo-m-f-d-100-schindler-ebikon",
+      "en": "global-content-lead-m-f-d-100-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|schindler.com|1458488633": {
+    "canonicalSlug": "piattaforma-di-assistenza-clienti-m-f-d-80-100-schindler-ebikon",
+    "slugByLocale": {
+      "it": "piattaforma-di-assistenza-clienti-m-f-d-80-100-schindler-ebikon",
+      "en": "product-owner-customer-care-platform-m-f-d-80-100-schindler-ebikon",
+      "fr": "proprietaire-du-produit-customer-care-platform-h-f-d-80-100-schindler-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "url|https://jobs.smartrecruiters.com/sobi/744000158000330-senior-toxicologist-non-clinical-pharmacology-scientist": {
+    "canonicalSlug": "tossicologo-senior-scienziato-di-farmacologia-non-clinica-sobi-basel",
+    "slugByLocale": {
+      "it": "tossicologo-senior-scienziato-di-farmacologia-non-clinica-sobi-basel",
+      "en": "senior-toxicologist-non-clinical-pharmacology-scientist-sobi-basel",
+      "de": "senior-toxikologe-nicht-klinischer-pharmakologie-wissenschaftler-sobi-basel",
+      "fr": "toxicologue-principal-pharmacologie-non-clinique-scientifique-sobi-basel"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "url|https://jobs.smartrecruiters.com/sobi/744000163665434-medical-excellence-manager-iss-and-map": {
+    "canonicalSlug": "responsabile-di-eccellenza-medica-iss-e-map-sobi-basel",
+    "slugByLocale": {
+      "it": "responsabile-di-eccellenza-medica-iss-e-map-sobi-basel",
+      "en": "medical-excellence-manager-iss-and-map-sobi-basel",
+      "fr": "gestionnaire-de-l-excellence-medicale-ssi-et-pam-sobi-basel"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "url|https://jobs.smartrecruiters.com/sobi/744000165035479-ai-project-manager": {
+    "canonicalSlug": "responsabile-del-progetto-ai-sobi-basel",
+    "slugByLocale": {
+      "it": "responsabile-del-progetto-ai-sobi-basel",
+      "en": "ai-project-manager-sobi-basel",
+      "de": "ai-projektmanager-sobi-basel",
+      "fr": "gestionnaire-de-projet-ai-sobi-basel"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "url|https://jobs.smartrecruiters.com/sobi/744000164235429-head-of-global-product-development-and-innovation-": {
+    "canonicalSlug": "head-of-global-product-development-and-innovation-sobi-basel",
+    "slugByLocale": {
+      "en": "head-of-global-product-development-and-innovation-sobi-basel"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "url|https://jobs.smartrecruiters.com/sobi/744000163665769-medical-excellence-team-leader": {
+    "canonicalSlug": "medical-excellence-capo-squadra-sobi-basel",
+    "slugByLocale": {
+      "it": "medical-excellence-capo-squadra-sobi-basel",
+      "en": "medical-excellence-team-leader-sobi-basel",
+      "de": "leiter-des-medical-excellence-teams-sobi-basel",
+      "fr": "chef-d-equipe-excellence-medicale-sobi-basel"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "url|https://jobs.smartrecruiters.com/sobi/744000162088120-technical-operations-business-development-lead-": {
+    "canonicalSlug": "operazioni-tecniche-sviluppo-aziendale-lead-sobi-basel",
+    "slugByLocale": {
+      "it": "operazioni-tecniche-sviluppo-aziendale-lead-sobi-basel",
+      "en": "technical-operations-business-development-lead-sobi-basel",
+      "de": "leiter-geschaftsentwicklung-fur-technische-operationen-sobi-basel",
+      "fr": "operations-techniques-chef-de-file-du-developpement-des-entreprises-sobi-basel"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
   }
 }
