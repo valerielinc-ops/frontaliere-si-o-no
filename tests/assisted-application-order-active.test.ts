@@ -246,7 +246,7 @@ const PAID_COMPARISONS: Record<string, { count: number; why: string }> = {
   'functions/src/assistedApplicationAdminCore.js': { count: 2, why: 'rimborso del proprietario: si rimborsa solo ciò che è stato addebitato (payment_not_refundable)' },
   'functions/src/assistedApplicationCheckout.js': { count: 17, why: `${PAYMENT_ONLY} (creazione e ripresa del checkout)` },
   'functions/src/assistedApplicationConstants.js': { count: 1, why: 'il helper stesso' },
-  'functions/src/assistedApplicationNotifications.js': { count: 3, why: `${PAYMENT_ONLY} (e-mail «paga dopo»: la ricevuta parte solo se l'addebito è riuscito, mai per un ordine ancora autorizzato)` },
+  'functions/src/assistedApplicationNotifications.js': { count: 4, why: `${PAYMENT_ONLY} (e-mail «paga dopo»: la ricevuta parte solo se l'addebito è riuscito, mai per un ordine ancora autorizzato. Il recupero di un recapito errato esclude gli ordini già pagati)` },
   'functions/src/assistedApplicationPaymentRecovery.js': { count: 6, why: PAYMENT_ONLY },
   'functions/src/assistedApplicationSubmissionCharge.js': { count: 2, why: `${PAYMENT_ONLY} (addebito «paga dopo»: un ordine già pagato in altro modo non si addebita, la carta si spegne)` },
   'functions/src/assistedApplicationSumupWebhook.js': { count: 2, why: `${PAYMENT_ONLY} (webhook SumUp)` },
