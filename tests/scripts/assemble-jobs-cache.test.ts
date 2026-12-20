@@ -79,6 +79,12 @@ beforeAll(async () => {
     path.join(REPO_ROOT, 'build-plugins', 'shared', 'companyHqAddresses.mjs'),
     path.join(tmpRoot, 'build-plugins', 'shared', 'companyHqAddresses.mjs'),
   );
+  for (const file of ['companyProfileSlug.mjs', 'brandCanonicalMap.mjs']) {
+    cpSync(
+      path.join(REPO_ROOT, 'build-plugins', 'shared', file),
+      path.join(tmpRoot, 'build-plugins', 'shared', file),
+    );
+  }
   mkdirSync(path.join(tmpRoot, 'services'), { recursive: true });
   cpSync(
     path.join(REPO_ROOT, 'services', 'employerChannelOrigin.mjs'),
