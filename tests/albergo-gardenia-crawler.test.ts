@@ -1048,6 +1048,31 @@ describe('Albergo Gardenia authoritative crawler', () => {
     expect(sleepImpl).toHaveBeenCalledOnce();
   });
 
+  it('does not switch rendering backends when the GitHub identity lookup returns HTTP 422', async () => {
+    const fetchImpl = vi.fn()
+      .mockResolvedValueOnce(new Response('', { status: 401 }))
+      .mockResolvedValueOnce(new Response('identity lookup failed', { status: 422 }));
+    const transport = createAlbergoGardeniaCleanEgressTransport({
+      fetchImpl,
+      sleepImpl: vi.fn(async () => {}),
+      gardeniaCfAccount: 'account-123',
+      gardeniaCfToken: 'rejected-api-token',
+      gardeniaCfKey: 'global-key',
+      gardeniaGithubToken: 'github-token',
+    });
+
+    await expect(transport.fetchPage(ALBERGO_GARDENIA_SITEMAP_URL)).resolves.toMatchObject({
+      ok: false,
+      status: 422,
+      error: 'GitHub auth identity lookup failed (422)',
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(fetchImpl.mock.calls[0][0]).toBe(
+      'https://api.cloudflare.com/client/v4/accounts/account-123/browser-rendering/content',
+    );
+    expect(fetchImpl.mock.calls[1][0]).toBe('https://api.github.com/user/emails');
+  });
+
   it('propagates a second HTTP 422 instead of certifying an incomplete Gardenia snapshot', async () => {
     const fetchImpl = vi.fn()
       .mockResolvedValueOnce(new Response('', { status: 422 }))
