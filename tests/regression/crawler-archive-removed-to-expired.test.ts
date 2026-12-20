@@ -30,6 +30,8 @@ function makeTmpDir(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'expired-archive-'));
 }
 
+const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
+
 function readSlice(dir: string, crawlerKey: string): unknown[] {
   const p = path.join(dir, `${crawlerKey}.json`);
   if (!fs.existsSync(p)) return [];
@@ -177,13 +179,22 @@ describe('archiveRemovedJobsToSlice', () => {
     const dir = makeTmpDir();
     const older = {
       ...removedUpdJob,
-      slug: 'older-removed-job',
-      slugByLocale: { it: 'older-removed-job' },
+      id: 'upd-older-crawler-posting',
+      url: 'https://jobs.example.invalid/job/older-upd-posting',
+      sourceIdentity: 'url:https://jobs.example.invalid/job/older-upd-posting',
+      slug: 'older-complete-job',
+      slugByLocale: { it: 'older-complete-job' },
+      previousSlugs: [],
+      previousSlugsByLocale: {},
+      expiredAt: daysAgo(2),
     };
     fs.writeFileSync(
       path.join(dir, 'upd.json'),
       JSON.stringify(
-        [{ slug: 'older-removed-job', expiredAt: '2026-04-01T00:00:00.000Z' }],
+        [
+          { slug: 'older-removed-job', expiredAt: '2026-04-01T00:00:00.000Z' },
+          older,
+        ],
         null,
         2,
       ) + '\n',
