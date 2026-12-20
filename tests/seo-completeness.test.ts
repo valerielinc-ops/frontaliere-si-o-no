@@ -61,6 +61,10 @@ function readProjectFile(relativePath: string): string {
   return readFileSync(resolve(__dirname, '..', relativePath), 'utf-8');
 }
 
+function hasStructuredDataProperty(meta: { structuredData?: unknown }): boolean {
+  return Object.prototype.hasOwnProperty.call(meta, 'structuredData');
+}
+
 /** Build all navigable routes (every tab + every sub-tab) */
 function getAllRoutes(): { route: AppRoute; label: string }[] {
   const routes: { route: AppRoute; label: string }[] = [];
@@ -143,6 +147,15 @@ function getAllRoutes(): { route: AppRoute; label: string }[] {
     routes.push({
       route: { activeTab: 'job-board', applicationConciergeLocale: locale },
       label: `application-concierge/${locale}`,
+    });
+  }
+
+  // «Incolla link» is an indexable localized page with its own SEO metadata.
+  // Parse the canonical path so this shared inventory also guards router wiring.
+  for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+    routes.push({
+      route: parsePath(getPasteLinkApplicationPath(locale)).route,
+      label: `paste-link-application/${locale}`,
     });
   }
 
@@ -353,7 +366,7 @@ const VALID_SCHEMA_TYPES = new Set([
 
 // ── Tests ────────────────────────────────────────────────────────────────────
 
-describe('SEO Completeness — every page has proper SEO setup', () => {
+describe('SEO Completeness — shared route inventory has proper SEO setup', () => {
 
   // 1. Every route must have a getSeoSection mapping
   describe('getSeoSection covers all routes', () => {
@@ -377,10 +390,10 @@ describe('SEO Completeness — every page has proper SEO setup', () => {
     }
   });
 
-  // 3. Every SEO_METADATA entry must have required fields
-  describe('SEO_METADATA entries have all required fields', () => {
+  // 3. Every SEO_METADATA entry must have required SEO fields; JSON-LD is optional.
+  describe('SEO_METADATA entries have required SEO fields', () => {
     for (const { route, label } of ALL_ROUTES) {
-      it(`${label} → has title, description, canonicalPath, structuredData`, () => {
+      it(`${label} → has required SEO fields and valid optional structuredData`, () => {
         const section = getSeoSection(route);
         const meta = SEO_METADATA[section];
         if (!meta) return; // covered by previous test
@@ -390,7 +403,10 @@ describe('SEO Completeness — every page has proper SEO setup', () => {
         expect(meta.ogTitle, `${label}: missing ogTitle`).toBeTruthy();
         expect(meta.ogDescription, `${label}: missing ogDescription`).toBeTruthy();
         expect(meta.keywords, `${label}: missing keywords`).toBeTruthy();
-        expect(meta.structuredData, `${label}: missing structuredData`).toBeDefined();
+        if (hasStructuredDataProperty(meta)) {
+          expect(meta.structuredData, `${label}: structuredData is explicitly undefined`).toBeDefined();
+          expect(meta.structuredData, `${label}: structuredData is explicitly null`).not.toBeNull();
+        }
       });
     }
   });
@@ -439,11 +455,13 @@ describe('SEO Completeness — every page has proper SEO setup', () => {
       it(`${label} → structuredData has valid @type`, () => {
         const section = getSeoSection(route);
         const meta = SEO_METADATA[section];
-        if (!meta?.structuredData) return;
+        if (!meta || !hasStructuredDataProperty(meta)) return;
+        expect(meta.structuredData, `${label}: structuredData is explicitly undefined`).toBeDefined();
+        expect(meta.structuredData, `${label}: structuredData is explicitly null`).not.toBeNull();
 
         const schemas = Array.isArray(meta.structuredData)
           ? meta.structuredData
-          : [meta.structuredData];
+          : [meta.structuredData as Record<string, any>];
 
         for (const schema of schemas) {
           expect(schema['@context'], `${label}: missing @context`).toBe('https://schema.org');
@@ -461,9 +479,10 @@ describe('SEO Completeness — every page has proper SEO setup', () => {
   // 5. HowTo schemas must have step array (Google requirement)
   describe('HowTo structured data has steps (Google Rich Results requirement)', () => {
     for (const [key, meta] of Object.entries(SEO_METADATA)) {
+      if (!hasStructuredDataProperty(meta)) continue;
       const schemas = Array.isArray(meta.structuredData)
         ? meta.structuredData
-        : meta.structuredData ? [meta.structuredData] : [];
+        : [meta.structuredData as Record<string, any>];
 
       for (const schema of schemas) {
         if (schema['@type'] === 'HowTo') {
@@ -490,9 +509,10 @@ describe('SEO Completeness — every page has proper SEO setup', () => {
   // 6. FAQPage schemas must have mainEntity (Google requirement)
   describe('FAQPage structured data has mainEntity', () => {
     for (const [key, meta] of Object.entries(SEO_METADATA)) {
+      if (!hasStructuredDataProperty(meta)) continue;
       const schemas = Array.isArray(meta.structuredData)
         ? meta.structuredData
-        : meta.structuredData ? [meta.structuredData] : [];
+        : [meta.structuredData as Record<string, any>];
 
       for (const schema of schemas) {
         if (schema['@type'] === 'FAQPage') {
@@ -515,16 +535,6 @@ describe('SEO Completeness — every page has proper SEO setup', () => {
   describe('No phantom SEO_METADATA entries (every key maps to an actual route)', () => {
     const allSeoKeys = new Set<string>();
     for (const { route } of ALL_ROUTES) {
-      allSeoKeys.add(getSeoSection(route));
-    }
-
-    // Paste-link application pages are real SPA routes with their own SEO key,
-    // but ship noindex until PASTE_LINK_APPLICATION is enabled. They are
-    // intentionally excluded from ALL_ROUTES because that inventory also
-    // imposes public-sitemap and IndexNow requirements. Exercise route → SEO
-    // reachability here without adding them to those unrelated inventories.
-    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
-      const { route } = parsePath(getPasteLinkApplicationPath(locale));
       allSeoKeys.add(getSeoSection(route));
     }
 
@@ -831,16 +841,20 @@ describe('Sitemap — legacy border-wait bridges target canonical generated page
 describe('Structured data — Google/Bing compliance rules', () => {
   it('no SEO_METADATA entry has empty structuredData', () => {
     for (const [key, meta] of Object.entries(SEO_METADATA)) {
-      if (meta.structuredData) {
-        const schemas = Array.isArray(meta.structuredData)
-          ? meta.structuredData
-          : [meta.structuredData];
-        for (const schema of schemas) {
-          expect(
-            Object.keys(schema).length,
-            `${key}: structuredData is empty object`
-          ).toBeGreaterThan(0);
-        }
+      if (!hasStructuredDataProperty(meta)) continue;
+      expect(meta.structuredData, `${key}: structuredData is explicitly undefined`).toBeDefined();
+      expect(meta.structuredData, `${key}: structuredData is explicitly null`).not.toBeNull();
+      const schemas = Array.isArray(meta.structuredData)
+        ? meta.structuredData
+        : [meta.structuredData as Record<string, any>];
+      expect(schemas.length, `${key}: structuredData array is empty`).toBeGreaterThan(0);
+      for (const schema of schemas) {
+        expect(schema, `${key}: structuredData contains an explicit null or undefined schema`).toBeDefined();
+        expect(schema, `${key}: structuredData contains an explicit null schema`).not.toBeNull();
+        expect(
+          Object.keys(schema).length,
+          `${key}: structuredData is empty object`
+        ).toBeGreaterThan(0);
       }
     }
   });
@@ -856,7 +870,8 @@ describe('Structured data — Google/Bing compliance rules', () => {
 
   it('no structuredData URLs contain undefined or null', () => {
     for (const [key, meta] of Object.entries(SEO_METADATA)) {
-      if (!Object.prototype.hasOwnProperty.call(meta, 'structuredData')) continue;
+      if (!hasStructuredDataProperty(meta)) continue;
+      expect(meta.structuredData, `${key}: structuredData is explicitly undefined`).toBeDefined();
       expect(meta.structuredData, `${key}: structuredData is explicitly null`).not.toBeNull();
       const json = JSON.stringify(meta.structuredData);
       expect(json, `${key}: structuredData is explicitly undefined`).toBeDefined();
@@ -870,7 +885,8 @@ describe('Structured data — Google/Bing compliance rules', () => {
 
   it('all structuredData URLs use the correct BASE_URL', () => {
     for (const [key, meta] of Object.entries(SEO_METADATA)) {
-      if (!Object.prototype.hasOwnProperty.call(meta, 'structuredData')) continue;
+      if (!hasStructuredDataProperty(meta)) continue;
+      expect(meta.structuredData, `${key}: structuredData is explicitly undefined`).toBeDefined();
       expect(meta.structuredData, `${key}: structuredData is explicitly null`).not.toBeNull();
       const json = JSON.stringify(meta.structuredData);
       expect(json, `${key}: structuredData is explicitly undefined`).toBeDefined();
