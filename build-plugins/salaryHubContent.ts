@@ -13,7 +13,8 @@ import { FISCAL_PARAMS_UPDATED_AT } from '../services/contentDates';
 import { renderRevenueNoteHtml } from '../services/revenueDisclosure';
 import { renderFiscalParamsDate } from './shared/fiscalParamsDate';
 import { SimulationResult } from '../types';
-import { SalaryHubScenario, buildFullPath, getRelatedScenarios, LOCALE_CALC_PREFIX } from './salaryHubScenarios';
+import { calculateSimulation } from '../services/calculationService';
+import { SalaryHubScenario, buildFullPath, getRelatedScenarios, LOCALE_CALC_PREFIX, scenarioToInputs } from './salaryHubScenarios';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { BASE_URL } from './constants';
 import { DEFAULT_EXCHANGE_RATE_DATE } from '../constants';
@@ -95,13 +96,11 @@ interface Labels {
   howToCalcTitle: string;
   regimeTitle: string;
   familyTitle: string;
-  distanceTitle: string;
   budgetTitle: string;
   tipsTitle: string;
   howToCalc: (salary: number, scenario: SalaryHubScenario, result: SimulationResult) => string;
   regimeExplain: (scenario: SalaryHubScenario, result: SimulationResult) => string;
   familyExplain: (scenario: SalaryHubScenario, result: SimulationResult) => string;
-  distanceExplain: (scenario: SalaryHubScenario, result: SimulationResult) => string;
   budgetExplain: (scenario: SalaryHubScenario, result: SimulationResult) => string;
   tipsExplain: (scenario: SalaryHubScenario, result: SimulationResult) => string;
   metaTitle: (scenario: SalaryHubScenario) => string;
@@ -223,7 +222,6 @@ const IT: Labels = {
   howToCalcTitle: 'Come si calcola lo stipendio netto',
   regimeTitle: 'Il regime fiscale applicato',
   familyTitle: 'Impatto della situazione familiare',
-  distanceTitle: 'La zona di distanza dal confine',
   budgetTitle: 'Budget mensile indicativo',
   tipsTitle: 'Consigli pratici e servizi utili',
   howToCalc: (salary, s, r) =>
@@ -248,11 +246,6 @@ const IT: Labels = {
     if (s.maritalStatus === 'MARRIED')
       return `Come persona sposata senza figli, si applica la tariffa ufficiale ${frontierTariffLetter(s, 'B')} (coniuge non lavoratore), con un'aliquota più bassa della tariffa ${frontierTariffLetter(s, 'A')} dei single. In Italia, la detrazione per coniuge a carico è fino a EUR 690, in base al reddito.`;
     return `Come persona single senza figli, si applica la tariffa ${frontierTariffLetter(s, 'A')} dell'imposta alla fonte, la più standard. Non sono previsti assegni familiari né detrazioni per carichi di famiglia.`;
-  },
-  distanceExplain: (s, _r) => {
-    if (s.distanceZone !== 'WITHIN_20KM') return `Chi risiede oltre la fascia dei 20 km non è frontaliere ai sensi dell'Accordo: ritenuta alla fonte ordinaria in Svizzera e tassazione in Italia con credito per l'imposta svizzera. La franchigia di €10.000 non è esclusa dalla sola distanza, se ne ricorrono i requisiti.`;
-    if (s.frontierType === 'OLD') return `La qualifica richiede la residenza in un Comune dell'elenco ufficiale, con territorio anche solo in parte nella fascia dei 20 km, e il rientro in linea di principio quotidiano. I Cantoni Ticino, Grigioni e Vallese versano all'Italia una compensazione del 40% fino all'anno fiscale 2033: non modifica il tuo netto.`;
-    return `Se sono soddisfatti tutti i requisiti dell'Accordo (Comune dell'elenco ufficiale, lavoro in Ticino, Grigioni o Vallese, rientro in linea di principio quotidiano), la ritenuta svizzera è pari all'80% di quella ordinaria. Il restante 20% non viene prelevato. Il credito italiano riguarda l'imposta svizzera effettivamente dovuta.`;
   },
   budgetExplain: (s, r) => {
     const monthCH = r.chResident.netIncomeMonthly;
@@ -354,7 +347,6 @@ const EN: Labels = {
   howToCalcTitle: 'How net salary is calculated',
   regimeTitle: 'Tax regime applied',
   familyTitle: 'Family situation impact',
-  distanceTitle: 'Border distance zone',
   budgetTitle: 'Indicative monthly budget',
   tipsTitle: 'Practical tips and useful services',
   howToCalc: (salary, s, r) =>
@@ -370,11 +362,6 @@ const EN: Labels = {
     s.maritalStatus === 'MARRIED'
       ? `As a married person${s.children > 0 ? ` with ${s.children} ${s.children === 1 ? 'child' : 'children'}` : ''}, tariff ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C')} applies with reduced rates, and the number of children is already part of the tariff code. Swiss family allowances amount to CHF ${fmtCHF(r.chResident.familyAllowance)}/year: they are subject to Swiss withholding tax and are not Italian IRPEF income.`
       : `As a single person${s.children > 0 ? ` with ${s.children} ${s.children === 1 ? 'child' : 'children'}` : ''}, tariff ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A')} applies. ${s.children > 0 ? `Swiss family allowances: CHF ${fmtCHF(r.chResident.familyAllowance)}/year, subject to Swiss withholding tax and not Italian IRPEF income.` : 'No family allowances apply.'}`,
-  distanceExplain: (s, _r) => {
-    if (s.distanceZone !== 'WITHIN_20KM') return `Living beyond the 20 km zone, you are not a cross-border worker under the agreement: ordinary Swiss withholding tax, and taxation in Italy with a credit for Swiss tax. The €10,000 exemption is not ruled out by distance alone, where its requirements are met.`;
-    if (s.frontierType === 'OLD') return `The status requires residence in a municipality on the official list, with territory at least partly inside the 20 km zone, and a return home that is in principle daily. The cantons of Ticino, Graubünden and Valais pay Italy a 40% compensation through tax year 2033: it does not change your net pay.`;
-    return `If all the agreement's requirements are met (municipality on the official list, work in Ticino, Graubünden or Valais, return home in principle daily), Swiss withholding is 80% of the ordinary amount. The remaining 20% is not levied. The Italian credit covers the Swiss tax actually due.`;
-  },
   budgetExplain: (s, r) =>
     `Monthly, a Swiss resident nets approximately CHF ${fmtCHF(r.chResident.netIncomeMonthly)}, while an Italian cross-border worker receives about EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)}/month (at CHF/EUR ${r.exchangeRate.toFixed(4)}; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'en')}). ${verdictText(r, {
       frontier: () => `The monthly gap is about CHF ${fmtCHF(compareNet(r).gapCHF / 12)} in favour of the cross-border worker.`,
@@ -444,11 +431,6 @@ const DE: Labels = {
       ? `Für verheiratete Personen${kids} gilt Tarif ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C')} mit reduzierten Sätzen; die Kinderzahl steckt bereits im Tarifcode.${allowance}`
       : `Für ledige Personen${kids} gilt Tarif ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A')}.${allowance}`;
   },
-  distanceExplain: (s, _r) => {
-    if (s.distanceZone !== 'WITHIN_20KM') return `Wer ausserhalb der 20-km-Zone wohnt, ist kein Grenzgänger im Sinne des Abkommens: ordentliche Quellensteuer in der Schweiz und Besteuerung in Italien mit Anrechnung der Schweizer Steuer. Der Freibetrag von €10.000 ist nicht allein wegen der Distanz ausgeschlossen, sofern seine Voraussetzungen erfüllt sind.`;
-    if (s.frontierType === 'OLD') return `Der Status setzt den Wohnsitz in einer Gemeinde der offiziellen Liste voraus, deren Gebiet mindestens teilweise in der 20-km-Zone liegt, sowie die grundsätzlich tägliche Rückkehr. Die Kantone Tessin, Graubünden und Wallis zahlen Italien bis zum Steuerjahr 2033 eine Ausgleichszahlung von 40%: Sie verändert Ihren Nettolohn nicht.`;
-    return `Sind alle Voraussetzungen des Abkommens erfüllt (Gemeinde der offiziellen Liste, Arbeit im Tessin, in Graubünden oder im Wallis, grundsätzlich tägliche Rückkehr), beträgt die Schweizer Quellensteuer 80% der ordentlichen. Die restlichen 20% werden nicht erhoben. Die italienische Anrechnung betrifft die tatsächlich geschuldete Schweizer Steuer.`;
-  },
   budgetExplain: (s, r) =>
     `Monatlich erzielt ein Einwohner der Schweiz rund CHF ${fmtCHF(r.chResident.netIncomeMonthly)} netto, ein italienischer Grenzgänger rund EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} (Kurs CHF/EUR ${r.exchangeRate.toFixed(4)}; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'de')}). ${verdictText(r, {
       frontier: () => `Die monatliche Differenz beträgt rund CHF ${fmtCHF(compareNet(r).gapCHF / 12)} zugunsten des Grenzgängers.`,
@@ -485,7 +467,6 @@ const DE: Labels = {
   howToCalcTitle: 'Wie das Nettogehalt berechnet wird',
   regimeTitle: 'Angewandtes Steuerregime',
   familyTitle: 'Auswirkung der Familiensituation',
-  distanceTitle: 'Grenz-Distanzzone',
   budgetTitle: 'Indikatives Monatsbudget',
   tipsTitle: 'Praktische Tipps',
   metaTitle: (s) => {
@@ -549,11 +530,6 @@ const FR: Labels = {
       ? `Pour une personne mariée${kids}, le barème ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C')} s'applique avec des taux réduits ; le nombre d'enfants est déjà dans le code du barème.${allowance}`
       : `Pour une personne célibataire${kids}, le barème ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A')} s'applique.${allowance}`;
   },
-  distanceExplain: (s, _r) => {
-    if (s.distanceZone !== 'WITHIN_20KM') return `Qui réside au-delà de la zone des 20 km n'est pas frontalier au sens de l'accord : impôt à la source ordinaire en Suisse et imposition en Italie avec crédit pour l'impôt suisse. La franchise de 10 000 € n'est pas exclue par la seule distance, si ses conditions sont remplies.`;
-    if (s.frontierType === 'OLD') return `Le statut exige la résidence dans une commune de la liste officielle, dont le territoire se situe au moins en partie dans la zone des 20 km, et un retour en principe quotidien. Les cantons du Tessin, des Grisons et du Valais versent à l'Italie une compensation de 40 % jusqu'à l'année fiscale 2033 : elle ne change pas votre net.`;
-    return `Si toutes les conditions de l'accord sont remplies (commune de la liste officielle, travail au Tessin, aux Grisons ou en Valais, retour en principe quotidien), la retenue suisse correspond à 80 % de la retenue ordinaire. Les 20 % restants ne sont pas prélevés. Le crédit italien porte sur l'impôt suisse effectivement dû.`;
-  },
   budgetExplain: (s, r) =>
     `Par mois, un résident suisse perçoit environ CHF ${fmtCHF(r.chResident.netIncomeMonthly)} nets, un frontalier italien environ EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} (taux CHF/EUR ${r.exchangeRate.toFixed(4)} ; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'fr')}). ${verdictText(r, {
       frontier: () => `L'écart mensuel est d'environ CHF ${fmtCHF(compareNet(r).gapCHF / 12)} en faveur du frontalier.`,
@@ -590,7 +566,6 @@ const FR: Labels = {
   howToCalcTitle: 'Comment le salaire net est calculé',
   regimeTitle: 'Régime fiscal appliqué',
   familyTitle: 'Impact de la situation familiale',
-  distanceTitle: 'Zone de distance frontalière',
   budgetTitle: 'Budget mensuel indicatif',
   tipsTitle: 'Conseils pratiques',
   metaTitle: (s) => {
@@ -819,12 +794,105 @@ const EXCHANGE_SCENARIO_LINK_LABEL: Record<Locale, (chf: string) => string> = {
   fr: (chf) => `Combien valent ${chf} CHF en euros ? Taux du jour et historique`,
 };
 
+const OFFICIAL_BORDER_MUNICIPALITIES_URL = 'https://www.estv.admin.ch/dam/it/sd-web/nNcONtU7G1ke/int-laender-it-dba-aa-20231222-it.pdf';
+
+const SALARY_STEP_COPY = {
+  it: {
+    heading: 'Quanto cambia il netto con un altro lordo?',
+    intro: 'Il confronto mantiene lo stesso regime fiscale, distanza dal confine e profilo familiare.',
+    eligibility: `Il regime fiscale qui simulato presuppone la residenza in un comune dell’<a href="${OFFICIAL_BORDER_MUNICIPALITIES_URL}">elenco ufficiale</a>, il lavoro in Ticino, nei Grigioni o in Vallese e il rientro al domicilio principale in linea di principio ogni giorno.`,
+    component: 'Voce del calcolo',
+    change: 'Variazione annua',
+    most: 'La voce di trattenuta che aumenta di più è',
+  },
+  en: {
+    heading: 'How does net pay change at the next salary level?',
+    intro: 'The comparison keeps the same tax regime, distance from the border and family profile.',
+    eligibility: `The tax regime shown assumes you live in a municipality on the <a href="${OFFICIAL_BORDER_MUNICIPALITIES_URL}">official list</a>, work in Ticino, Graubünden or Valais, and generally return to your main home each day.`,
+    component: 'Pay component',
+    change: 'Annual change',
+    most: 'The deduction that increases most is',
+  },
+  de: {
+    heading: 'Wie ändert sich der Nettolohn bei einem anderen Bruttolohn?',
+    intro: 'Steuerregime, Entfernung zur Grenze und Familiensituation bleiben im Vergleich gleich.',
+    eligibility: `Das hier berechnete Steuerregime setzt den Wohnsitz in einer Gemeinde auf der <a href="${OFFICIAL_BORDER_MUNICIPALITIES_URL}">offiziellen Liste</a>, eine Tätigkeit im Tessin, in Graubünden oder im Wallis und die grundsätzlich tägliche Rückkehr an den Hauptwohnsitz voraus.`,
+    component: 'Lohnbestandteil',
+    change: 'Jährliche Veränderung',
+    most: 'Am stärksten steigt folgender Abzug',
+  },
+  fr: {
+    heading: 'Comment change le salaire net avec un autre salaire brut ?',
+    intro: 'La comparaison garde le même régime fiscal, la même distance à la frontière et la même situation familiale.',
+    eligibility: `Le régime fiscal simulé suppose de résider dans une commune figurant sur la <a href="${OFFICIAL_BORDER_MUNICIPALITIES_URL}">liste officielle</a>, de travailler au Tessin, dans les Grisons ou en Valais et de regagner en principe chaque jour son domicile principal.`,
+    component: 'Élément du calcul',
+    change: 'Variation annuelle',
+    most: 'La retenue qui augmente le plus est',
+  },
+} as const;
+
+function salaryStepHtml(
+  scenario: SalaryHubScenario,
+  result: SimulationResult,
+  related: SalaryHubScenario[],
+  locale: Locale,
+  l: Labels,
+  results?: ReadonlyMap<SalaryHubScenario, SimulationResult>,
+): string {
+  // getRelatedScenarios starts with adjacent salary tiers and holds the full
+  // profile fixed. The other related scenarios all have the current salary.
+  const neighbor = related.find((candidate) => candidate.salary > scenario.salary)
+    ?? related.find((candidate) => candidate.salary < scenario.salary);
+  if (!neighbor) return '';
+
+  const neighborResult = results?.get(neighbor) ?? calculateSimulation(scenarioToInputs(neighbor));
+  const [lower, higher] = scenario.salary < neighbor.salary ? [result, neighborResult] : [neighborResult, result];
+  const lowerIT = lower.itResident;
+  const higherIT = higher.itResident;
+  const copy = SALARY_STEP_COPY[locale];
+  const chf = (amount: number) => `CHF ${fmtCHF(amount)}`;
+  const heading = (amount: number) => amount === neighbor.salary
+    ? `<a href="${buildFullPath(neighbor, locale)}">${chf(amount)}</a>`
+    : chf(amount);
+
+  // Convert IRPEF after foreign tax credit to CHF, as in the main breakdown.
+  const annualIrpef = (r: SimulationResult) => (r.itResident.details.irpefDetails?.finalNetTaxEUR ?? 0) / r.exchangeRate;
+  const deductions = [
+    { label: l.socialDeductions, from: lowerIT.socialContributions, to: higherIT.socialContributions },
+    { label: l.withholdingTax, from: getSwissWithholdingAmountCHF(lower), to: getSwissWithholdingAmountCHF(higher) },
+    { label: l.irpefItaly, from: annualIrpef(lower), to: annualIrpef(higher) },
+  ];
+  const largestIncrease = deductions.find((deduction) => {
+    const delta = Math.round(deduction.to - deduction.from);
+    return delta > 0 && deductions.every((other) => other === deduction || delta > Math.round(other.to - other.from));
+  });
+  const rows = [
+    ...deductions.filter(({ from, to }) => from !== 0 || to !== 0),
+    { label: l.netAnnual, from: lowerIT.netIncomeAnnual, to: higherIT.netIncomeAnnual },
+  ];
+  return `
+    <h2>${copy.heading}</h2>
+    <p>${copy.intro}</p>
+    ${scenario.distanceZone === 'WITHIN_20KM' ? `<p>${copy.eligibility}</p>` : ''}
+    <div class="results-table-wrap">
+      <table class="results-table">
+        <thead><tr><th scope="col">${copy.component}</th><th scope="col">${heading(lowerIT.grossIncome)}</th><th scope="col">${heading(higherIT.grossIncome)}</th><th scope="col">${copy.change}</th></tr></thead>
+        <tbody>${rows.map(({ label, from, to }) => {
+          const difference = Math.round(to - from);
+          return `<tr><th scope="row">${label}</th><td class="num">${chf(from)}</td><td class="num">${chf(to)}</td><td class="num">${difference > 0 ? '+' : ''}${chf(difference)}</td></tr>`;
+        }).join('')}</tbody>
+      </table>
+    </div>
+    ${largestIncrease ? `<p>${copy.most}: ${largestIncrease.label}.</p>` : ''}`;
+}
+
 export function generatePageHtml(
   scenario: SalaryHubScenario,
   result: SimulationResult,
   locale: Locale,
   allScenarios: SalaryHubScenario[],
   distDir: string,
+  results?: ReadonlyMap<SalaryHubScenario, SimulationResult>,
 ): string {
   const l = LABELS[locale];
   const related = getRelatedScenarios(scenario, allScenarios);
@@ -871,14 +939,8 @@ export function generatePageHtml(
   //    of the new SEO-landing shell — instead of below the H1 as before.
   const dataAreaHtmlOverride = `<section class="salary-hub-page">${resultsTableHtml(result, l)}<div class="ad-unit">${adSlotHtml('ARTICLE_INLINE_MOBILE')}</div></section>`;
 
-  // 2. The 5 long-form explanations + related grid + tail AdSense slot
-  //    become the "long prose" block rendered at the bottom of the shell
-  //    (CLAUDE.md rule 16 — filler below the data area, never above the fold).
-  // The one block on the page that its 400+ siblings cannot carry: the weight
-  // ORDER of the levers around this exact combination (issue #7385). Everything
-  // else here differs from the siblings only in figures, and figures are masked
-  // by the information-gain engine by construction — see
-  // shared/scenarioLeverComparison.ts.
+  // Keep the comparison of different profiles (#7385) and the breakdown of
+  // the adjacent salary tier below the primary simulation.
   const leverHtml = renderScenarioLeverComparison({
     scenario,
     allScenarios,
@@ -892,7 +954,7 @@ export function generatePageHtml(
     ${leverHtml}
     <h2>${l.regimeTitle}</h2><p>${l.regimeExplain(scenario, result)}</p>
     <h2>${l.familyTitle}</h2><p>${l.familyExplain(scenario, result)}</p>
-    <h2>${l.distanceTitle}</h2><p>${l.distanceExplain(scenario, result)}</p>
+    ${salaryStepHtml(scenario, result, related, locale, l, results)}
     <h2>${l.budgetTitle}</h2><p>${l.budgetExplain(scenario, result)}</p>
     <h2>${l.tipsTitle}</h2><p>${l.tipsExplain(scenario, result)}</p>
     ${renderRevenueNoteHtml(locale)}
