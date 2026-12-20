@@ -417,6 +417,49 @@ describe('pharmacy enrichment', () => {
     expect(result.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
   });
 
+  it('lets a valid current-link IDREF resolve ownership after an earlier tel link without reusing its label', async () => {
+    const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
+    const contactSets = [
+      [
+        { labelId: 'primary-phone-label', phone: '+41 91 945 41 01' },
+        { labelId: 'secondary-phone-label', phone: '+41 79 325 72 62' },
+      ],
+      [
+        { labelId: 'secondary-phone-label', phone: '+41 79 325 72 62' },
+        { labelId: 'primary-phone-label', phone: '+41 91 945 41 01' },
+      ],
+    ];
+
+    for (const contacts of contactSets) {
+      const result = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+        checkedAt,
+        fetchDocument: async () => `
+          <html><body><h1>Farmacia San Giorgio</h1>
+            <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+            <span id="primary-phone-label">Telefono</span>
+            <span id="secondary-phone-label">Mobile</span>
+            <ul><li>${contacts.map(({ labelId, phone }) => (
+              `<a aria-labelledby="${labelId}" href="tel:${phone.replace(/\s/g, '')}">${phone}</a>`
+            )).join('')}</li></ul>
+          </body></html>`,
+      });
+      expect(result.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
+    }
+
+    const conflictingLabels = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <ul><li><h4>Telefono</h4>
+            <a aria-label="Mobile" href="tel:+41793257262">+41 79 325 72 62</a>
+          </li></ul>
+        </body></html>`,
+    });
+    expect(conflictingLabels.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(conflictingLabels.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
   it('fails closed for unresolved, duplicate, or conflicting external aria-labelledby ids', async () => {
     const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
     const labeledHtml = [

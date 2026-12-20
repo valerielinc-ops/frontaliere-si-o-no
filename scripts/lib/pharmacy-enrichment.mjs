@@ -416,6 +416,7 @@ function parseSourceModifiedAt(document) {
 const PHONE_PRIMARY_MARKER_RE = /\b(?:phone|telephone|telefono|telefon(?:nummer)?|tel)\b/i;
 const PHONE_SECONDARY_MARKER_RE = /\b(?:mobile|mobil(?:e|telefon(?:nummer)?)?|cell(?:ular|ulare)?|handy|portable|whatsapp|fax)\b/i;
 const SECONDARY_PHONE_PHRASE_RE = /\b(?:phone|telephone|telefono|telefon(?:nummer)?|tel)\s+(?:mobile|mobil(?:e|telefon(?:nummer)?)?|cell(?:ular|ulare)?|handy|portable)\b|\b(?:mobile|mobil(?:e|telefon(?:nummer)?)?|cell(?:ular|ulare)?|handy|portable)\s+(?:phone|telephone|telefono|telefon(?:nummer)?|tel)\b/i;
+const LOCAL_PHONE_CONTACT_OWNERSHIP_RESET = Symbol('local phone contact ownership reset');
 
 function phoneContactKind(context) {
   const label = normalize(context);
@@ -515,8 +516,9 @@ function localPhoneContactKind(link) {
     : precedingLabelNodes;
   if (ownedLabelNodes.length) return combinePhoneContactKinds(...ownedLabelNodes.map((entry) => entry.kind));
   // Do not let extractHtmlFacts' container-text fallback reuse a label that
-  // belonged to an earlier tel link in this same item.
-  if (previousTelLink) return 'ambiguous';
+  // belonged to an earlier tel link in this same item. Keep this separate from
+  // conflicting label content: an explicit current-link label can still own it.
+  if (previousTelLink) return LOCAL_PHONE_CONTACT_OWNERSHIP_RESET;
   if (labelNodes.length === 1) return labelNodes[0].kind;
   if (labelNodes.length > 1) return 'ambiguous';
 
@@ -590,7 +592,9 @@ function ariaLabelledByPhoneContactKind(link) {
 function phoneContactKindForLink(link) {
   const accessibleLabel = phoneContactKind(link.getAttribute('aria-label'));
   const accessibleLabelledBy = ariaLabelledByPhoneContactKind(link);
-  const localKind = localPhoneContactKind(link);
+  const localEvidence = localPhoneContactKind(link);
+  const ownershipReset = localEvidence === LOCAL_PHONE_CONTACT_OWNERSHIP_RESET;
+  const localKind = ownershipReset ? 'unknown' : localEvidence;
   const definitionKind = definitionListPhoneContactKind(link);
   const labelKind = combinePhoneContactKinds(accessibleLabel, accessibleLabelledBy, localKind, definitionKind);
 
@@ -598,7 +602,8 @@ function phoneContactKindForLink(link) {
   // local Mobile can refine a generic Telefono column, but contradictory row
   // labels or a non-generic column marker fail closed.
   const tableKind = tablePhoneContactKind(link, labelKind);
-  return tableKind === undefined ? labelKind : tableKind;
+  if (tableKind !== undefined) return tableKind;
+  return ownershipReset && labelKind === 'unknown' ? 'ambiguous' : labelKind;
 }
 
 function selectPublicPhone(telLinks, currentPhone) {
