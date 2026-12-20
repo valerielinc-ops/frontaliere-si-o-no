@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { DECISION_SINK_CORRELATION_VERSION, DECISION_SINK_TELEMETRY_VERSION } from '../../../../functions/src/lib/decisionModel.js';
 import { APPLICATION_EXISTS_REASON, applicationExistsRoute, vacancyBoundToOrder } from '../../../../functions/src/lib/applicationExistsReconciliation.js';
 import { isRateLimitStatus, parseRetryAfterMs } from '../../../../functions/src/lib/retryAfter.js';
 import { hasAddressContextOwnership } from '../../../../functions/src/lib/addressContextContract.js';
@@ -15840,7 +15841,17 @@ export async function submitViaPortal(ctx) {
     : PORTAL_RUN_MAX_RUNTIME_MS;
   const portalRunStartedAt = Date.now();
   const portalRunDeadline = portalRunStartedAt + maxRuntimeMs;
-  const evidence = { steps: [], applyUrl: ctx.applyUrl };
+  const evidence = {
+    steps: [],
+    applyUrl: ctx.applyUrl,
+    decisionSinkCorrelationVersion: DECISION_SINK_CORRELATION_VERSION,
+    readinessTelemetry: {
+      version: DECISION_SINK_TELEMETRY_VERSION,
+      shadowSinkSuccess: 0,
+      shadowSinkFailure: 0,
+      sinkResults: [],
+    },
+  };
   const registrationRestarts = new Set();
   let candidateRequestRound = Number.isInteger(Number(ctx.candidateRequestRound))
     ? Math.min(1000, Math.max(0, Number(ctx.candidateRequestRound))) : 0;
@@ -15929,6 +15940,17 @@ export async function submitViaPortal(ctx) {
   // The decision model's reading of a page the rules could not name (use `portal_page`, page-decision.mjs):
   // once per page (address and content). Off and shadow answer null, so nothing below changes.
   const readPage = pageReader();
+  const decisionDeps = {
+    ...ctx.decisionDeps,
+    onShadowSinkResult: (saved, sinkId, duplicateOf) => {
+      evidence.readinessTelemetry[saved ? 'shadowSinkSuccess' : 'shadowSinkFailure'] += 1;
+      evidence.readinessTelemetry.sinkResults.push({ sinkId, saved, ...(saved && duplicateOf ? { duplicateOf } : {}) });
+      try {
+        if (duplicateOf === undefined) ctx.decisionDeps?.onShadowSinkResult?.(saved, sinkId);
+        else ctx.decisionDeps?.onShadowSinkResult?.(saved, sinkId, duplicateOf);
+      } catch { /* optional test observer */ }
+    },
+  };
   const modelPageRoute = async () => {
     if (!page) return null;
     const url = page.url();
@@ -15945,7 +15967,7 @@ export async function submitViaPortal(ctx) {
         }
         return {};
       },
-    }, ctx.decisionDeps || {});
+    }, decisionDeps);
   };
   const shadowPages = new Map();
   const observeShadowPage = async (snapshot, stage) => {
@@ -19537,7 +19559,7 @@ export async function submitViaPortal(ctx) {
     await browser?.close().catch(() => {});
     for (const observation of shadowPages.values()) {
       observation.routeOutcome ||= shadowHandoff ? 'handoff' : evidence.finalButton ? 'final_button' : 'stopped';
-      await readPage(observation.url, observation, ctx.decisionDeps || {}).catch(() => {});
+      await readPage(observation.url, observation, decisionDeps).catch(() => {});
     }
   }
 }

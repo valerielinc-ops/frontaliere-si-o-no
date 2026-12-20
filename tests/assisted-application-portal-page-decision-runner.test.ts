@@ -25,7 +25,7 @@ const unknownPage = () => ({
   fields: [], buttons: [{ id: 'unknown', text: 'Apply' }], errors: [], captcha: false, passwordVisible: false,
 });
 
-function fixture(decide: any) {
+function fixture(decide: any, onShadowSinkResult?: (saved: boolean) => void, decisionRound?: number) {
   state.snapshot = unknownPage();
   const guard = vi.fn(async () => {});
   const click = vi.fn(async () => {});
@@ -46,7 +46,8 @@ function fixture(decide: any) {
   const run = () => submitViaPortal({
     applyUrl: profileUrl, channelType: undefined, job: { title }, language: 'en',
     candidate: { identity: { fullName: 'Anna Beispiel' }, profile: {} }, files: {}, codex: vi.fn(), launch: async () => browser,
-    onBeforeSubmit: guard, decisionRef: 'order_1', ...(decide ? { decisionDeps: { decide } } : {}),
+    onBeforeSubmit: guard, decisionRef: 'order_1', ...(decisionRound === undefined ? {} : { decisionRound }),
+    ...(decide ? { decisionDeps: { decide, onShadowSinkResult } } : {}),
   });
   return { run, guard, click };
 }
@@ -124,6 +125,53 @@ describe('the runner stops on a page it cannot name', () => {
     expect(input.use).toBe('portal_page');
     expect(input.ref).toBe('order_1');
     expect(JSON.stringify(await input.known())).toContain('Anna Beispiel');
+  });
+
+  it.each([true, false])('stores a privacy-safe shadow sink result (%s) in encrypted-run evidence', async (saved) => {
+    const sinkId = '00000000-0000-4000-8000-000000000001';
+    const decide = vi.fn(async (_input: any, deps: any) => {
+      deps.onShadowSinkResult(saved, sinkId);
+      return answers('closed', false);
+    });
+    const observer = vi.fn();
+    const result = await fixture(decide, observer).run();
+    expect(result.evidence.readinessTelemetry).toEqual({
+      version: 2,
+      shadowSinkSuccess: saved ? 1 : 0,
+      shadowSinkFailure: saved ? 0 : 1,
+      sinkResults: [{ sinkId, saved }],
+    });
+    expect(result.evidence.decisionSinkCorrelationVersion).toBe(1);
+    expect(observer).toHaveBeenCalledExactlyOnceWith(saved, sinkId);
+  });
+
+  it('keeps the persisted identity for a successful duplicate retry in encrypted-run evidence', async () => {
+    const sinkId = '00000000-0000-4000-8000-000000000011';
+    const persistedSinkId = '00000000-0000-4000-8000-000000000010';
+    const decide = vi.fn(async (_input: any, deps: any) => {
+      deps.onShadowSinkResult(true, sinkId, persistedSinkId);
+      return answers('closed', false);
+    });
+    const observer = vi.fn();
+    const result = await fixture(decide, observer).run();
+    expect(result.evidence.readinessTelemetry.sinkResults).toEqual([
+      { sinkId, saved: true, duplicateOf: persistedSinkId },
+    ]);
+    expect(observer).toHaveBeenCalledExactlyOnceWith(true, sinkId, persistedSinkId);
+  });
+
+  it('counts sink results from deferred shadow-page reads in encrypted-run evidence', async () => {
+    let sinkCount = 0;
+    const decide = vi.fn(async (_input: any, deps: any) => {
+      sinkCount++;
+      const sinkId = `00000000-0000-4000-8000-${String(sinkCount).padStart(12, '0')}`;
+      deps.onShadowSinkResult(true, sinkId);
+      return answers('closed', false);
+    });
+    const result = await fixture(decide, vi.fn(), 1).run();
+    expect(decide.mock.calls.length).toBeGreaterThan(1);
+    expect(result.evidence.readinessTelemetry.shadowSinkSuccess).toBe(decide.mock.calls.length);
+    expect(result.evidence.readinessTelemetry.sinkResults).toHaveLength(decide.mock.calls.length);
   });
 });
 

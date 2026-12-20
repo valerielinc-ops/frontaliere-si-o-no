@@ -72,6 +72,13 @@
     "maxRequests": 10
   },
   {
+    "member": "axa-svizzera",
+    "fetcher": "scripts/residential/page-store.mjs",
+    "family": "http",
+    "hosts": ["careers.axa.com"],
+    "crawl": { "module": "scripts/update-axa-jobs.mjs", "export": "crawlAxaForResidentialStore" }
+  },
+  {
     "member": "abbott",
     "fetcher": "scripts/residential/workday-store.mjs",
     "family": "workday",

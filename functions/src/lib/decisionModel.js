@@ -31,7 +31,7 @@
  * caller does. Nothing here logs a key, a text or a provider message.
  */
 
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { redactPersonalData } from './decisionRedaction.js';
 
 export const DECISION_PRIMARY_MODEL = 'gpt-6-luna';
@@ -39,6 +39,10 @@ export const DECISION_FALLBACK_MODEL = '@cf/cloudflare/clef';
 export const DECISION_PROVIDER_TIMEOUT_MS = 8_000;
 export const DECISION_SHADOW_COLLECTION = 'decision_shadow';
 export const DECISION_SHADOW_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+// Versioned cohort boundary for readiness reports. Legacy rows without this
+// marker remain visible as historical counts but never enter active readiness.
+export const DECISION_SINK_CORRELATION_VERSION = 1;
+export const DECISION_SINK_TELEMETRY_VERSION = 2;
 export const DECISION_BREAKER_THRESHOLD = 3;
 export const DECISION_BREAKER_OPEN_MS = 60_000;
 export const DECISION_MODES = Object.freeze(['off', 'shadow', 'on']);
@@ -49,6 +53,8 @@ const REMOTE_CONFIG_TIMEOUT_MS = 5_000;
 const NAME_PATTERN = /^[A-Za-z][A-Za-z0-9_]{0,39}$/;
 const MAX_QUESTIONS = 8;
 const MAX_OPTIONS = 16;
+const isSinkId = (value) => typeof value === 'string'
+  && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 
 const SAME_THRESHOLD = Object.freeze({ default: 0.85, it: 0.85, en: 0.85, de: 0.85, fr: 0.85 });
 
@@ -336,9 +342,10 @@ export function firestoreShadowSink(db) {
     const collection = db.collection(DECISION_SHADOW_COLLECTION);
     if (records.every((record) => record.page_key && record.mode === 'shadow')) {
       let duplicates = 0;
-      const writes = await Promise.allSettled(records.map(async (record) => {
+      const documents = records.map((record) => collection.doc(`${record.page_key}-${record.question}`));
+      const writes = await Promise.allSettled(records.map(async (record, index) => {
         try {
-          await collection.doc(`${record.page_key}-${record.question}`).create(record);
+          await documents[index].create(record);
         } catch (error) {
           if (error?.code !== 6) throw error;
           duplicates++;
@@ -350,9 +357,25 @@ export function firestoreShadowSink(db) {
         console.warn(`decision_model: shadow_create_failures=${failures.length}`);
         throw new AggregateError(failures.map(({ reason }) => reason), 'Shadow row creation failed');
       }
+      if (duplicates) {
+        // Deterministic documents may already belong to a previous run. Read
+        // every row before reporting success so the caller can correlate the
+        // receipt to the identity that actually remains persisted.
+        const snapshots = await Promise.all(documents.map((document) => document.get()));
+        const persistedIds = snapshots.map((snapshot) => {
+          if (snapshot?.exists !== true || typeof snapshot.data !== 'function') return null;
+          const persisted = snapshot.data();
+          return persisted?.sink_correlation_version === DECISION_SINK_CORRELATION_VERSION
+            && isSinkId(persisted.sink_id) ? persisted.sink_id : null;
+        });
+        if (persistedIds.some((sinkId) => sinkId === null) || new Set(persistedIds).size !== 1) return false;
+        const [persistedSinkId] = persistedIds;
+        return { saved: true, duplicateOf: persistedSinkId };
+      }
     } else {
       await Promise.all(records.map((record) => collection.add(record)));
     }
+    return true;
   };
 }
 
@@ -363,17 +386,17 @@ async function defaultShadowSink(records) {
       warnedTestShadowSink = true;
       console.warn('decision_model: shadow records not written in tests');
     }
-    return;
+    return false;
   }
   const { getApps } = await import('firebase-admin/app');
-  if (!getApps().length) return;
+  if (!getApps().length) return false;
   const { getFirestore } = await import('firebase-admin/firestore');
-  await firestoreShadowSink(getFirestore())(records);
+  return firestoreShadowSink(getFirestore())(records);
 }
 
 const outcomeText = (value) => (value === null || value === undefined ? null : String(value).slice(0, 60));
 
-function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome, textHash, ms, now, ref, pageKey, routeOutcome }) {
+function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome, textHash, ms, now, ref, pageKey, routeOutcome, sinkId }) {
   const created = new Date(now());
   const expires = new Date(now() + DECISION_SHADOW_TTL_MS);
   return questions.map((question) => {
@@ -391,6 +414,10 @@ function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome
       ms,
       text_hash: textHash,
       ref: typeof ref === 'string' && ref ? ref.slice(0, 128) : null,
+      ...(use === 'portal_page' && {
+        sink_correlation_version: DECISION_SINK_CORRELATION_VERSION,
+        sink_id: sinkId,
+      }),
       ...(pageKey && { page_key: pageKey, route_outcome: routeOutcome || null }),
       created_at: created,
       expires_at: expires,
@@ -480,12 +507,28 @@ async function decideChecked(input, deps) {
   const recorded = questions.filter(({ name }) => shadowQuestions.has(name) || (definition.recordOn && Object.hasOwn(outcome.answers ?? {}, name)));
   if (recorded.length) {
     const textHash = createHash('sha256').update(cleaned).digest('hex').slice(0, 24);
+    const sinkId = randomUUID();
+    let saved = false;
+    let duplicateOf;
     try {
-      await (deps.shadowSink || defaultShadowSink)(
-        shadowRecords({ use, locale: normalizedLocale, questions: recorded, shadowQuestions, rules: shadowQuestions.size && input.observeRules ? await input.observeRules() : rules, outcome, textHash, ms, now, ref: input.ref, pageKey: input.pageKey, routeOutcome: input.routeOutcome }),
+      const result = await (deps.shadowSink || defaultShadowSink)(
+        shadowRecords({ use, locale: normalizedLocale, questions: recorded, shadowQuestions, rules: shadowQuestions.size && input.observeRules ? await input.observeRules() : rules, outcome, textHash, ms, now, ref: input.ref, pageKey: input.pageKey, routeOutcome: input.routeOutcome, sinkId }),
       );
+      if (result && typeof result === 'object') {
+        const hasDuplicateOf = Object.hasOwn(result, 'duplicateOf');
+        saved = result.saved === true && (!hasDuplicateOf || isSinkId(result.duplicateOf));
+        if (saved && hasDuplicateOf) duplicateOf = result.duplicateOf;
+      } else {
+        saved = result !== false;
+      }
     } catch {
       // The record is a measurement: losing one changes nothing for the caller.
+    }
+    try {
+      if (duplicateOf === undefined) deps.onShadowSinkResult?.(saved, sinkId);
+      else deps.onShadowSinkResult?.(saved, sinkId, duplicateOf);
+    } catch {
+      // Telemetry must never change the decision result.
     }
   }
   const threshold = deps.threshold ?? decisionThreshold(use, normalizedLocale);

@@ -351,7 +351,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
  * Jina always returns HTML, which would corrupt every retry of a JSON
  * response too, so a plain same-URL retry is the only safe rescue here.
  * @param {string} url
- * @param {Object} [options] — { method, headers, body, timeoutMs, returnResponse }
+ * @param {Object} [options] — { method, headers, body, timeoutMs, returnResponse, fetchImpl }
  *   When `returnResponse` is true, resolve with `{ data, response }` so a
  *   caller can inspect response headers without changing the default JSON-only
  *   contract. If JSON parsing fails, the thrown error carries the same
@@ -361,6 +361,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export async function fetchJson(url, options = {}) {
   const timeoutMs = options.timeoutMs || Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   const headers = { 'User-Agent': DEFAULT_UA, Accept: 'application/json', ...options.headers };
+  const fetchImpl = options.fetchImpl || fetch;
   let { body } = options;
   if (body != null && typeof body === 'object' && !(body instanceof ArrayBuffer) && !(body instanceof ReadableStream)) {
     body = JSON.stringify(body);
@@ -371,7 +372,7 @@ export async function fetchJson(url, options = {}) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const res = await fetch(url, {
+      const res = await fetchImpl(url, {
         method: options.method || (body ? 'POST' : 'GET'),
         headers,
         body,

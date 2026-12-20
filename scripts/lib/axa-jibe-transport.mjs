@@ -1,5 +1,6 @@
 import { fetchJson } from './crawler-template.mjs';
 import { fetchSourceViaRelay } from './source-relay-fetch.mjs';
+import { withResidentialStore } from './residential-store-gate.mjs';
 import { isConnectionLevelFetchError, WAF_IP_BLOCK_STATUS } from './transient-fetch.mjs';
 import { looksLikeAntiBotChallenge } from './jina-proxy.mjs';
 
@@ -76,6 +77,7 @@ export async function fetchAxaJibeListingJson(url, {
       method: 'GET',
       headers: { Accept: 'application/json' },
       returnResponse: true,
+      fetchImpl: withResidentialStore(globalThis.fetch),
     });
     if (!direct || typeof direct !== 'object' || !Object.hasOwn(direct, 'data') || !Object.hasOwn(direct, 'response')) {
       throw new TypeError('AXA Jibe JSON transport did not return its response envelope');
