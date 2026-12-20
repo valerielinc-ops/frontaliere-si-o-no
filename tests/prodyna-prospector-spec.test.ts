@@ -144,6 +144,17 @@ it('accepts the complete 9-Swiss / 69-foreign source population using Division a
   expect(jobs.some((job) => Object.hasOwn(job, 'sourceCountryEvidence'))).toBe(false);
 });
 
+it('reconciles a recognized structured country name with the Division ISO country', async () => {
+  const candidates = completeSourcePopulation();
+  const greekCandidate = candidates.find((candidate) => candidate.division === 'PRODYNA - Greece');
+  if (!greekCandidate) throw new Error('expected a source-observed Greek candidate');
+  greekCandidate.schemaCountryCode = 'Greece';
+
+  const jobs = await fetchAllProdynaComJobs(buildRuntime(candidates));
+
+  expect(jobs).toHaveLength(9);
+});
+
 const invalidSourceCandidates: Array<[string, TestCandidate]> = [
   ['missing Division', {
     title: 'Unclassified source candidate', division: null, location: 'Vienna', schemaCountryCode: 'AT',
@@ -174,8 +185,11 @@ const invalidSourceCandidates: Array<[string, TestCandidate]> = [
   ['structured country and Division conflict', {
     title: 'Unclassified source candidate', division: 'PRODYNA - Austria', location: 'Vienna', schemaCountryCode: 'DE',
   }],
+  ['normalized structured country and Division conflict', {
+    title: 'Unclassified source candidate', division: 'PRODYNA - Austria', location: 'Vienna', schemaCountryCode: 'Greece',
+  }],
   ['unrecognized structured country and Division conflict', {
-    title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: 'Berlin', schemaCountryCode: 'Germany',
+    title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: 'Berlin', schemaCountryCode: 'Deutschland',
   }],
   ['missing Location', {
     title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: null, schemaCountryCode: 'DE',

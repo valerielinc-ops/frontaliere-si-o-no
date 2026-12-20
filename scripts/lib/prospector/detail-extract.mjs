@@ -111,6 +111,17 @@ function normalizedLabel(value) {
     .trim();
 }
 
+function configuredCountryCode(value, aliases) {
+  const raw = String(value || '').replace(/\s+/g, ' ').trim();
+  if (/^[A-Za-z]{2}$/u.test(raw)) return raw.toUpperCase();
+  if (!raw || !aliases || typeof aliases !== 'object' || Array.isArray(aliases)) return '';
+  const wanted = normalizedLabel(raw);
+  const codes = [...new Set(Object.entries(aliases)
+    .filter(([alias]) => normalizedLabel(alias) === wanted)
+    .map(([, code]) => String(code || '').trim()))];
+  return codes.length === 1 && /^[A-Z]{2}$/u.test(codes[0]) ? codes[0] : '';
+}
+
 function normalizedEqeVacancyTitle(value = '') {
   return normalizedLabel(value).replace(/\s+mehr\s+erfahren\s*$/u, '').trim();
 }
@@ -408,7 +419,7 @@ function normalizeSourcePostalLocation(detail, spec) {
 }
 
 /**
- * @param {{ platform?: string, companyKey?: string, detailPostalCodeLocation?: boolean, detailLocationLabel?: string, detailLocationMetadataClass?: string, detailCountryLabel?: string, detailCountryMap?: Record<string, string> }} spec
+ * @param {{ platform?: string, companyKey?: string, detailPostalCodeLocation?: boolean, detailLocationLabel?: string, detailLocationMetadataClass?: string, detailCountryLabel?: string, detailCountryMap?: Record<string, string>, detailCountryAliases?: Record<string, string> }} spec
  * @param {string} html
  * @param {string} url
  * @param {{ detailExtractor?: (html: string, url: string, opts?: { recordUrl?: string, recordTitle?: string }) => any, recordUrl?: string, recordTitle?: string }} [opts]
@@ -575,7 +586,7 @@ export function extractRuntimeDetailFields(spec, html, url, opts = {}) {
   }
   if (sourceCountryConfigured && sourceCountryCode) {
     const existingCountryConflicts = preLabelCountryEvidence.some((value) => (
-      !/^[A-Za-z]{2}$/.test(value) || value.toUpperCase() !== sourceCountryCode
+      configuredCountryCode(value, spec.detailCountryAliases) !== sourceCountryCode
     ));
     if (existingCountryConflicts) {
       detail.authoritativeLocationConflict = true;

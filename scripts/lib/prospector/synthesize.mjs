@@ -102,6 +102,7 @@ function careerLinksFromPage(body, baseUrl) {
  * @property {string} [detailLocationMetadataClass] Exact wrapper class token that opts this source into labelled location and country metadata extraction
  * @property {string} [detailCountryLabel] Exact detail-page label containing source-owned country evidence for the vacancy
  * @property {Record<string, string>} [detailCountryMap] Exact country-label values mapped to ISO alpha-2 country codes; unknown labels remain unverified
+ * @property {Record<string, string>} [detailCountryAliases] Exact structured country values mapped to the same ISO codes for conflict reconciliation; unknown values remain unverified
  * @property {Record<string, string>} [detailLocationCantonOverrides] Reviewed exact workplace labels mapped to a Swiss canton when the label is ambiguous in the shared locality registry
  * @property {boolean} [detailPostalCodeLocation] Source contract: the detail JSON-LD stores the vacancy locality/CAP in `postalCode`, so resolve that field through the official Swiss locality directory
  * @property {string} [detailTitleLeadIn] Exact source text before a PDF vacancy title
