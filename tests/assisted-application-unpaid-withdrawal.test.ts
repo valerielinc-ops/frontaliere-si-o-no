@@ -63,7 +63,12 @@ describe('unpaid application withdrawal', () => {
     expect((await ref.collection('events').get()).docs).toHaveLength(1);
     expect((await followup.get()).data()).toMatchObject({ state: 'stopped', stopReason: 'unpaid_withdrawal_due' });
     expect((await ref.get()).data()?.unpaidWithdrawal.channel).toBe('email');
-    const sendCascade = vi.fn(async () => ({ sent: [{}], failed: [] }));
+    const sendCascade = vi.fn(async () => {
+      expect((await ref.get()).data()?.unpaidWithdrawal).toMatchObject({
+        status: 'sending', sendIntentAt: nowMs,
+      });
+      return { sent: [{}], failed: [] };
+    });
     const action = { db, orderId, action: 'email', actor, sendCascade, nowMs };
     await Promise.all([actOnUnpaidWithdrawal(action), actOnUnpaidWithdrawal(action)]);
     expect(sendCascade).toHaveBeenCalledTimes(1);
@@ -127,6 +132,7 @@ describe('unpaid application withdrawal', () => {
     expect((await ref.get()).data()?.unpaidWithdrawal).toMatchObject({
       status: 'paid_before_withdrawal', closedAt: nowMs, by: actor,
     });
+    expect((await ref.get()).data()?.unpaidWithdrawal.sendIntentAt).toBeUndefined();
   });
 
   async function ambiguousWithdrawal() {

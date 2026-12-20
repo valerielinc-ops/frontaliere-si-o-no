@@ -112,7 +112,8 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     }
     if (action === 'confirm_not_sent') {
       transaction.set(ref, { unpaidWithdrawal: {
-        status: 'due', unknownAt, verifiedNotSentAt: nowMs, verifiedNotSentBy: actor, sendingAt: FieldValue.delete(),
+        status: 'due', unknownAt, verifiedNotSentAt: nowMs, verifiedNotSentBy: actor,
+        sendingAt: FieldValue.delete(), sendIntentAt: FieldValue.delete(),
       } }, { merge: true });
       return { status: 'due' };
     }
@@ -135,7 +136,9 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     if (withdrawal.channel !== 'email' || !sendCascade) return { status: 'email_unavailable' };
     const draft = (await transaction.get(draftRef)).data() || {};
     const flow = (await transaction.get(flowRef)).data() || {};
-    transaction.set(ref, { unpaidWithdrawal: { status: 'sending', sendingAt: nowMs, by: actor } }, { merge: true });
+    transaction.set(ref, { unpaidWithdrawal: {
+      status: 'sending', sendingAt: nowMs, sendIntentAt: FieldValue.delete(), by: actor,
+    } }, { merge: true });
     return { status: 'sending', order, withdrawal, draft, flow };
   });
   if (claim.outbound) {
@@ -157,10 +160,15 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     }
     if (current.paymentStatus === 'paid') {
       transaction.set(ref, { unpaidWithdrawal: {
-        status: 'paid_before_withdrawal', closedAt: nowMs, by: actor, sendingAt: FieldValue.delete(),
+        status: 'paid_before_withdrawal', closedAt: nowMs, by: actor,
+        sendingAt: FieldValue.delete(), sendIntentAt: FieldValue.delete(),
       } }, { merge: true });
       return { status: 'paid_before_withdrawal' };
     }
+    // The payment writer and this final check both transact on the order doc.
+    // Persisting the send intent here gives them one ordering point: a payment
+    // committed first wins; a later payment sees the withdrawal intent first.
+    transaction.set(ref, { unpaidWithdrawal: { sendIntentAt: nowMs } }, { merge: true });
     return { status: 'sending' };
   });
   if (sendCheck.status !== 'sending') return sendCheck;
