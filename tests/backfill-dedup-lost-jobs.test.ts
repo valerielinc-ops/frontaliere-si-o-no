@@ -356,6 +356,8 @@ describe('classifyDedupLoser', () => {
       canton: 'ZH',
       title: 'Zurich role',
       location: 'Zürich',
+      previousSlugs: ['previous-historical-route'],
+      previousSlugCantonByLocale: { it: { 'previous-historical-route': 'BE' } },
     };
     const winner = {
       id: 'retained-ticino-opening',
@@ -375,11 +377,19 @@ describe('classifyDedupLoser', () => {
     expect(classifyDedupLoser(lost, [winner])).toBe('B');
 
     const expiredAt = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-    const archive = buildBackfillExpiredEntry(lost, expiredAt);
+    const archive = buildBackfillExpiredEntry(lost, expiredAt, 'same-master-slug-zurich');
     const archivedRoute = jobDetailOwnershipPathsFor('it', lost.slug, archive, { expired: true });
     expect(archivedRoute?.canton).toBe('ZH');
     expect(archivedRoute?.paths).toContain(uniqueLostPath);
     expect(archivedRoute?.paths).not.toContain(winnerActive?.paths[0]);
+    const historicalAlias = jobDetailOwnershipPathsFor(
+      'it',
+      'previous-historical-route',
+      archive,
+      { expired: true },
+    );
+    expect(historicalAlias?.canton).toBe('BE');
+    expect(archive?.canton).toBe('ZH');
   });
 
   it('returns A when removed and kept share title and raw location', () => {
