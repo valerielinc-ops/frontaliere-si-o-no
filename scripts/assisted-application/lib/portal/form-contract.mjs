@@ -58,6 +58,7 @@ export function installFinalFormGuardCaptureInPage(targetDocument = globalThis.d
     if (!(finalControl || (applicationVerb && !nonApplicationContextRe.test(formContext(control))))) return;
     const registry = view.__frontaliereFinalFormGuards || {};
     const explicitlyArmed = Object.values(registry).some(state => state.status === 'click_checked'
+      && state.clickDispatched === true
       && (path.includes(state.button) || state.button?.contains?.(target)));
     if (explicitlyArmed) return;
     event.preventDefault();
@@ -65,13 +66,33 @@ export function installFinalFormGuardCaptureInPage(targetDocument = globalThis.d
     event.stopImmediatePropagation();
   }, true);
   document.addEventListener('submit', event => {
-    const locks = view.__frontaliereAgentFinalClickLocks;
-    if (!locks || !Object.keys(locks).length) return;
     const form = event.target;
     const submitter = event.submitter;
     const registry = view.__frontaliereFinalFormGuards || {};
-    const explicitlyArmed = Object.values(registry).some(state => state.status === 'click_checked'
-      && state.button?.form === form);
+    const activeGuard = Object.values(registry).find(state => state.requireExactSubmitter
+      && (state.owner === form || state.button?.form === form));
+    if (activeGuard) {
+      const exactSubmitter = activeGuard.status === 'click_checked'
+        && activeGuard.clickDispatched === true
+        && activeGuard.clickCount === 1
+        && activeGuard.clickBindingMatches === true
+        && activeGuard.submitCount === 0
+        && activeGuard.bindingMatches?.() === true
+        && submitter === activeGuard.button;
+      if (exactSubmitter) {
+        activeGuard.submitCount = 1;
+        activeGuard.submitBindingMatches = true;
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+      return;
+    }
+    const locks = view.__frontaliereAgentFinalClickLocks;
+    if (!locks || !Object.keys(locks).length) return;
+    const explicitlyArmed = Object.values(registry).some(state => !state.requireExactSubmitter
+      && state.status === 'click_checked' && state.button?.form === form);
     if (explicitlyArmed) return;
     const name = controlName(submitter);
     const nonApplicationForm = nonApplicationContextRe.test(formContext(form));
@@ -114,12 +135,24 @@ export function releaseAgentFinalClickLockInPage(token, targetWindow = globalThi
   return true;
 }
 
+/**
+ * @param {HTMLButtonElement | HTMLInputElement} button
+ * @param {{
+ *   token: string, expectedButtonId?: string, expectedFormId?: string,
+ *   expectedRoleFormId?: string, expectedButtonName?: string,
+ *   expectedDocumentInstance?: string, expectedControlInstance?: string,
+ *   expectedFormInstance?: string
+ * }} [options]
+ */
 export function armFinalFormClickGuardInPage(button, {
   token,
   expectedButtonId = '',
   expectedFormId = '',
   expectedRoleFormId = '',
   expectedButtonName = '',
+  expectedDocumentInstance = '',
+  expectedControlInstance = '',
+  expectedFormInstance = '',
 } = {}) {
   const document = button?.ownerDocument;
   const view = document?.defaultView;
@@ -142,6 +175,16 @@ export function armFinalFormClickGuardInPage(button, {
   if (!buttonId || buttonId !== expectedButtonId || !ownerBindingMatches) {
     return { ...fail('form_binding_changed'), buttonId, formId, roleFormId };
   }
+  const expectedIdentityProvided = Boolean(expectedDocumentInstance || expectedControlInstance || expectedFormInstance);
+  const identityState = view.__frontalierePortalControlIdentity;
+  const identityBindingMatches = () => !expectedIdentityProvided || Boolean(
+    expectedDocumentInstance && expectedControlInstance && expectedFormInstance
+      && String(document.__frontalierePortalDocumentInstance || '') === expectedDocumentInstance
+      && String(identityState?.nodes?.get(button) || '') === expectedControlInstance
+      && nativeOwner
+      && String(identityState?.nodes?.get(nativeOwner) || '') === expectedFormInstance,
+  );
+  if (expectedIdentityProvided && !identityBindingMatches()) return fail('control_identity_changed');
   if (button.disabled || button.getAttribute('aria-disabled') === 'true') return fail('submitter_disabled');
 
   const compact = value => String(value ?? '').normalize('NFC').replace(/\s+/gu, ' ').trim().slice(0, 500);
@@ -284,15 +327,77 @@ export function armFinalFormClickGuardInPage(button, {
   const contractJson = collect();
   const expectedName = compact(expectedButtonName);
   const registry = view.__frontaliereFinalFormGuards || (view.__frontaliereFinalFormGuards = Object.create(null));
-  const state = { status: 'armed', contractJson, owner, button, onClick: null };
+  const state = {
+    status: 'armed', contractJson, owner, button, onClick: null,
+    requireExactSubmitter: expectedIdentityProvided,
+    clickDispatched: false,
+    clickCount: 0,
+    submitCount: 0,
+    clickBindingMatches: false,
+    submitBindingMatches: false,
+    rawSubmitRestorers: [],
+    bindingMatches: () => button.isConnected && ownerFor(button) === owner
+      && String(button.getAttribute('data-aa-id') || '') === expectedButtonId
+      && (nativeOwner ? String(owner.getAttribute('data-aa-id') || '') === expectedFormId
+        : String(owner.getAttribute('data-aa-id') || '') === expectedRoleFormId)
+      && identityBindingMatches()
+      && collect() === contractJson,
+  };
   const block = (event, status) => {
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+    }
     state.status = status;
   };
+  if (expectedIdentityProvided && nativeOwner) {
+    const prototype = view.HTMLFormElement?.prototype;
+    const prototypeDescriptor = prototype && Object.getOwnPropertyDescriptor(prototype, 'submit');
+    if (!prototype || !prototypeDescriptor || typeof prototypeDescriptor.value !== 'function'
+      || prototypeDescriptor.configurable === false) return fail('raw_submit_guard_unavailable');
+    const guardedSubmit = function guardedFinalFormSubmit(...args) {
+      if (this === nativeOwner) {
+        block(null, 'blocked_before_click');
+        return undefined;
+      }
+      return prototypeDescriptor.value.apply(this, args);
+    };
+    try {
+      Object.defineProperty(prototype, 'submit', { ...prototypeDescriptor, value: guardedSubmit });
+    } catch {
+      return fail('raw_submit_guard_unavailable');
+    }
+    state.rawSubmitRestorers.push(() => {
+      if (prototype.submit === guardedSubmit) Object.defineProperty(prototype, 'submit', prototypeDescriptor);
+    });
+    const ownDescriptor = Object.getOwnPropertyDescriptor(nativeOwner, 'submit');
+    if (ownDescriptor && typeof ownDescriptor.value === 'function') {
+      if (ownDescriptor.configurable === false) {
+        for (const restore of [...state.rawSubmitRestorers].reverse()) restore();
+        return fail('raw_submit_guard_unavailable');
+      }
+      const guardedOwnerSubmit = function guardedFinalFormOwnerSubmit(...args) {
+        block(null, 'blocked_before_click');
+        return undefined;
+      };
+      try {
+        Object.defineProperty(nativeOwner, 'submit', { ...ownDescriptor, value: guardedOwnerSubmit });
+      } catch {
+        for (const restore of [...state.rawSubmitRestorers].reverse()) restore();
+        return fail('raw_submit_guard_unavailable');
+      }
+      state.rawSubmitRestorers.push(() => {
+        if (nativeOwner.submit === guardedOwnerSubmit) Object.defineProperty(nativeOwner, 'submit', ownDescriptor);
+      });
+    }
+  }
   state.onClick = event => {
     if (state.status === 'blocked_before_click') {
+      block(event, 'blocked_before_click');
+      return;
+    }
+    if (state.requireExactSubmitter && event.type === 'click' && state.clickDispatched) {
       block(event, 'blocked_before_click');
       return;
     }
@@ -325,6 +430,11 @@ export function armFinalFormClickGuardInPage(button, {
       return;
     }
     state.status = 'click_checked';
+    if (event.type === 'click') {
+      state.clickDispatched = true;
+      state.clickCount += 1;
+      state.clickBindingMatches = true;
+    }
   };
   registry[token] = state;
   return {
@@ -344,12 +454,47 @@ export function readFinalFormGuardStatusInPage(_button, token) {
   return view?.__frontaliereFinalFormGuards?.[key]?.status || 'missing';
 }
 
+/** Receipt used by a retained widget lease to verify the exact final click. */
+export function readFinalFormGuardReceiptInPage(_button, token, targetWindow = globalThis.window) {
+  const key = typeof token === 'string' ? token : typeof _button === 'string' ? _button : '';
+  const view = targetWindow || (token && typeof token === 'object' && token.document ? token : null)
+    || _button?.ownerDocument?.defaultView || globalThis.window;
+  const state = view?.__frontaliereFinalFormGuards?.[key];
+  if (!state) return { status: 'missing', bindingMatches: false, clickDispatched: false };
+  return {
+    status: state.status,
+    bindingMatches: state.bindingMatches?.() === true,
+    clickDispatched: state.clickDispatched === true,
+    clickCount: Number(state.clickCount) || 0,
+    submitCount: Number(state.submitCount) || 0,
+    clickBindingMatches: state.clickBindingMatches === true,
+    submitBindingMatches: state.submitBindingMatches === true,
+    buttonId: String(state.button?.getAttribute?.('data-aa-id') || ''),
+    formId: String(state.owner?.getAttribute?.('data-aa-id') || ''),
+    formAction: String(state.owner?.action || ''),
+    formMethod: String(state.owner?.method || 'get').toLowerCase(),
+    submitterFormAction: state.button?.hasAttribute?.('formaction') === true
+      ? String(state.button.formAction || new URL(String(state.button.getAttribute('formaction') || ''), view.location.href).href)
+      : String(state.owner?.action || ''),
+    submitterFormMethod: state.button?.hasAttribute?.('formmethod') === true
+      ? String(state.button.formMethod || 'get').toLowerCase()
+      : String(state.owner?.method || 'get').toLowerCase(),
+    submitterFormTarget: state.button?.hasAttribute?.('formtarget') === true
+      ? String(state.button.formTarget || '').toLowerCase()
+      : String(state.owner?.target || '').toLowerCase(),
+  };
+}
+
 /** Remove event listeners after the click attempt without changing its result. */
 export function clearFinalFormGuardInPage(_button, token) {
   const key = typeof token === 'string' ? token : typeof _button === 'string' ? _button : '';
   const view = _button?.ownerDocument?.defaultView || globalThis.window;
   const state = view?.__frontaliereFinalFormGuards?.[key];
   if (!state) return false;
+  for (const restore of [...(state.rawSubmitRestorers || [])].reverse()) {
+    try { restore(); } catch { /* the page may have replaced the form prototype */ }
+  }
+  state.rawSubmitRestorers = [];
   delete view.__frontaliereFinalFormGuards[key];
   return true;
 }

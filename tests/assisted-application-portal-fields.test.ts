@@ -663,14 +663,19 @@ describe('portal field extraction', () => {
   });
 
   it('keeps a concrete action identity across snapshots', () => {
-    const first = extract('<button type="button">Manage consent</button>');
+    const first = extract('<form><button type="button">Choose region</button><button type="button">Choose language</button></form>');
     const second = extractFieldsInPage();
     expect(first.buttons[0]).toMatchObject({
       documentInstance: expect.any(String),
       controlInstance: expect.any(String),
+      formInstance: expect.any(String),
     });
     expect(second.buttons[0].documentInstance).toBe(first.buttons[0].documentInstance);
     expect(second.buttons[0].controlInstance).toBe(first.buttons[0].controlInstance);
+    expect(first.buttons[0].formInstance).toBe(first.buttons[1].formInstance);
+    expect(second.buttons[0].formInstance).toBe(first.buttons[0].formInstance);
+    expect(second.buttons[1].formInstance).toBe(first.buttons[1].formInstance);
+    expect(second.buttons[0].formId).toBe(first.buttons[0].formId);
   });
 
   it('binds each action snapshot to its selected frame URL, separate from the top-level page URL', async () => {
