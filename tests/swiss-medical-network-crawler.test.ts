@@ -135,11 +135,13 @@ describe('Swiss Medical Network umbrella ownership', () => {
     const censusRead = main.indexOf('await fetchCompleteSwissMedicalNetworkBoardCensus()');
     const detailRead = main.indexOf('await fetchSwissMedicalNetworkPublicPostingDetail(card)');
     const adapterWrite = main.indexOf('updateAdapterConfig();');
-    const sliceWrite = main.indexOf('await mergeJobs(discoveredJobs, census);');
+    const snapshotWrite = main.indexOf('await mergeJobs(discoveredJobs, census);');
+    const crawlerSliceWrite = main.indexOf('writeJobsCrawlerSlice(COMPANY_KEY, companyJobs);');
     expect(censusRead).toBeGreaterThanOrEqual(0);
     expect(detailRead).toBeGreaterThan(censusRead);
     expect(adapterWrite).toBeGreaterThan(detailRead);
-    expect(sliceWrite).toBeGreaterThan(adapterWrite);
+    expect(snapshotWrite).toBeGreaterThan(adapterWrite);
+    expect(crawlerSliceWrite).toBeGreaterThan(snapshotWrite);
     expect(source).not.toContain('cleanStoredJobsOnSoftExit');
   });
 });
