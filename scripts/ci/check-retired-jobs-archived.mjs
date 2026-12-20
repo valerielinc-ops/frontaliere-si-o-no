@@ -103,18 +103,70 @@ function routeClaimsFor(job, expired) {
   return jobDetailOwnershipRouteClaimsFor(job, { expired });
 }
 
+function slugify(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 200);
+}
+
+/** Mirrors the active renderer's persisted-slug and safe title fallback. */
+function activeJobSlug(job, locale) {
+  const explicit = String(job?.slugByLocale?.[locale] || '').trim();
+  if (explicit) return explicit;
+  const canonical = String(job?.slug || '').trim();
+  if (canonical) return canonical;
+  const localizedTitle = String(job?.titleByLocale?.[locale] || job?.title || '');
+  return slugify(`${localizedTitle}-${job?.company || ''}-${job?.location || ''}`)
+    || slugify(localizedTitle);
+}
+
+function routeOwnershipFor(job, expired) {
+  const paths = new Set();
+  const unresolved = new Set();
+  const add = (locale, slug) => {
+    if (!nonblank(slug)) return;
+    const normalizedSlug = String(slug).trim();
+    const ownership = jobDetailOwnershipPathsFor(locale, normalizedSlug, job, { expired });
+    if (ownership?.paths.length) {
+      for (const routePath of ownership.paths) paths.add(routePath);
+    } else {
+      unresolved.add(`unresolved:${JSON.stringify([locale, normalizedSlug])}`);
+    }
+  };
+
+  for (const locale of JOB_LOCALES) {
+    const slug = expired
+      ? job?.slugByLocale?.[locale] || job?.slug
+      : activeJobSlug(job, locale);
+    add(locale, slug);
+  }
+  for (const claim of routeClaimsFor(job, expired)) {
+    if (claim.resolved && claim.path) paths.add(claim.path);
+    else unresolved.add(claim.routeKey);
+  }
+  return { paths, unresolved };
+}
+
 /** Only resolved renderer paths may prove that a row still serves a route. */
 function addResolvedRoutePaths(target, job, expired) {
-  for (const claim of routeClaimsFor(job, expired)) {
-    if (claim.resolved && claim.path) target.add(claim.path);
-  }
+  for (const routePath of routeOwnershipFor(job, expired).paths) target.add(routePath);
 }
 
 /** Keep unresolved ownership visible as a missing key so it cannot pass coverage. */
 function routeClaimKeysFor(job, expired) {
-  return routeClaimsFor(job, expired).map((claim) => (
-    claim.resolved && claim.path ? claim.path : claim.routeKey
-  ));
+  const ownership = routeOwnershipFor(job, expired);
+  return [...ownership.paths, ...ownership.unresolved];
+}
+
+function activePrimaryRouteKey(job) {
+  const locale = 'it';
+  const slug = activeJobSlug(job, locale);
+  const ownership = jobDetailOwnershipPathsFor(locale, slug, job, { expired: false });
+  return ownership?.paths[0] || `unresolved:${JSON.stringify([locale, slug])}`;
 }
 
 function isHeld(job) {
@@ -158,7 +210,7 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
       if (!nonblank(job?.slug)) continue;
       if (typeof job.heldFromPublication === 'boolean' ? job.heldFromPublication : isHeldFromPublication(job)) continue;
       const baseRoutes = [...new Set(routeClaimKeysFor(job, false))];
-      if (baseRoutes.some((routePath) => headActivePaths.has(routePath))) continue;
+      if (headActivePaths.has(activePrimaryRouteKey(job))) continue;
       retired++;
       const missingRoutes = baseRoutes.filter((routePath) => !served.has(routePath));
       if (missingRoutes.length === 0) continue;

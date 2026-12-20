@@ -419,6 +419,8 @@ beforeAll(() => {
   git('config', 'user.name', 'Test Runner');
   git('config', 'user.email', 'test@example.invalid');
   copyClosure(SCRIPT);
+  // The shared route helper uses createRequire for its runtime-agnostic canton resolver.
+  copyClosure('build-plugins/shared/cantonResolvers.mjs');
   copyRouteResolverData();
   fs.writeFileSync(path.join(repo, 'package.json'), JSON.stringify({ type: 'module' }));
 });
