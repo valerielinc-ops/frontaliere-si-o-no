@@ -5,6 +5,7 @@ import { expiredJobSlugVariants } from './expiredSlugVariants';
 import { archiveLocationMatchesSlug, expiredSlugRank, type ExpiredArchiveRecord } from './expiredArchiveOwner';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
 import { identityUrlKey } from '../../scripts/lib/job-url-key.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 
 type Entry = { offset: number; length: number; recency: number };
 
@@ -95,6 +96,15 @@ export class ExpiredSliceOverflow<T> {
 
 type ArchiveRecord = ExpiredArchiveRecord & { id?: string; url?: string };
 type ArchiveClaim = { rank: number; identity: string; ambiguous: boolean; verified: boolean };
+type PathScopedArchiveOwner<T> = {
+  job: T;
+  identity: string;
+  locale: string;
+  slug: string;
+  path: string;
+  rank: number;
+  ambiguous: boolean;
+};
 
 function archiveIdentity(job: ArchiveRecord): string {
   // A reused board URL or slug alone is not a stable posting identity.
@@ -109,6 +119,11 @@ function archiveIdentity(job: ArchiveRecord): string {
 /** The current and historical spellings compete under one policy across RAM and disk. */
 export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   private claims = new Map<string, ArchiveClaim>();
+  // A raw slug can name several different canonical URLs when its canton
+  // differs. Keep the exceptional collision set keyed by the emitted route;
+  // ordinary aliases retain the compact slug index above.
+  private pathScopedSlugs = new Set<string>();
+  private pathScopedOwners = new Map<string, PathScopedArchiveOwner<T>>();
   private identities = new WeakMap<T, string>();
 
   constructor(
@@ -132,10 +147,27 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
         if (prior && prior.rank > rank) continue;
         identity ??= this.identityOf(job);
         const verified = hasRecordedJobIdentity(job) && archiveLocationMatchesSlug(job, slug);
+
+        if (this.pathScopedSlugs.has(slug)) {
+          this.addPathScopedOwner(job, slug, identity, rank, verified);
+          this.claims.set(slug, { rank, identity, ambiguous: true, verified: false });
+          continue;
+        }
+
         let ambiguous = false;
         if (prior?.rank === rank) {
           if (prior.ambiguous || !verified) continue;
           if (prior.verified && prior.identity === identity) continue;
+          const priorJob = this.primary.get(slug) ?? this.overflow.get(slug);
+          if (priorJob && this.haveDistinctVerifiedRoutes(priorJob, job, slug)) {
+            this.pathScopedSlugs.add(slug);
+            this.addPathScopedRecord(priorJob, slug, prior.identity, rank);
+            this.addPathScopedOwner(job, slug, identity, rank, verified);
+            this.primary.delete(slug);
+            this.overflow.delete(slug);
+            this.claims.set(slug, { rank, identity, ambiguous: true, verified: false });
+            continue;
+          }
           ambiguous = prior.verified;
         }
         this.claims.set(slug, { rank, identity, ambiguous, verified: verified && !ambiguous });
@@ -167,8 +199,99 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   }
 
   matches(job: T, slug: string): boolean {
+    if (this.pathScopedSlugs.has(slug)) return false;
     const claim = this.claims.get(slug);
     return Boolean(claim?.verified && claim.identity === this.identityOf(job));
+  }
+
+  private verifiedRouteClaims(job: T, slug: string) {
+    return jobDetailOwnershipRouteClaimsFor(job, { expired: true })
+      .filter((claim) => claim.slug === slug);
+  }
+
+  private haveDistinctVerifiedRoutes(left: T, right: T, slug: string): boolean {
+    if (!hasRecordedJobIdentity(left) || !hasRecordedJobIdentity(right)
+        || !archiveLocationMatchesSlug(left, slug) || !archiveLocationMatchesSlug(right, slug)) return false;
+    const routesFor = (job: T): Map<string, string> => {
+      const claims = this.verifiedRouteClaims(job, slug);
+      if (claims.length === 0 || claims.some((claim) => !claim.resolved || !claim.path)) return new Map();
+      return new Map(claims.map((claim) => [claim.routeKey, claim.locale]));
+    };
+    const leftRoutes = routesFor(left);
+    const rightRoutes = routesFor(right);
+    if (leftRoutes.size === 0 || rightRoutes.size === 0) return false;
+    for (const route of leftRoutes.keys()) if (rightRoutes.has(route)) return false;
+    return true;
+  }
+
+  private addPathScopedRecord(job: T, slug: string, identity: string, rank: number): void {
+    for (const claim of this.verifiedRouteClaims(job, slug)) {
+      if (!claim.resolved || !claim.path || !archiveLocationMatchesSlug(job, slug)) continue;
+      const routePath = String(claim.path).replace(/^\/+|\/+$/g, '');
+      const prior = this.pathScopedOwners.get(routePath);
+      if (prior && prior.identity !== identity) {
+        this.pathScopedOwners.set(routePath, { ...prior, ambiguous: true });
+        continue;
+      }
+      if (!prior || prior.ambiguous) {
+        this.pathScopedOwners.set(routePath, {
+          job,
+          identity,
+          locale: claim.locale,
+          slug,
+          path: routePath,
+          rank,
+          ambiguous: false,
+        });
+      }
+    }
+  }
+
+  private addPathScopedOwner(job: T, slug: string, identity: string, rank: number, verified: boolean): void {
+    if (!verified) {
+      const unresolved = this.verifiedRouteClaims(job, slug).filter((claim) => !claim.resolved);
+      for (const claim of unresolved) {
+        for (const [path, prior] of this.pathScopedOwners) {
+          if (prior.slug === slug && prior.locale === claim.locale) {
+            this.pathScopedOwners.set(path, { ...prior, ambiguous: true });
+          }
+        }
+      }
+      return;
+    }
+    this.addPathScopedRecord(job, slug, identity, rank);
+  }
+
+  /** Exact canonical URL owners for a slug that collided across distinct routes. */
+  pathScopedRoutes(slug: string): Array<{ locale: string; slug: string; path: string; job: T }> {
+    if (!this.pathScopedSlugs.has(slug)) return [];
+    const routes: Array<{ locale: string; slug: string; path: string; job: T }> = [];
+    for (const route of this.pathScopedOwners.values()) {
+      if (route.slug === slug && !route.ambiguous) {
+        routes.push({ locale: route.locale, slug: route.slug, path: route.path, job: route.job });
+      }
+    }
+    return routes;
+  }
+
+  matchesRoute(job: T, path: string): boolean {
+    const route = path.replace(/^\/+|\/+$/g, '');
+    const claim = this.pathScopedOwners.get(route);
+    return Boolean(claim && !claim.ambiguous && claim.identity === this.identityOf(job));
+  }
+
+  hasRouteClaim(path: string): boolean {
+    const route = path.replace(/^\/+|\/+$/g, '');
+    const claim = this.pathScopedOwners.get(route);
+    return Boolean(claim);
+  }
+
+  isPathScoped(job: T): boolean {
+    const identity = this.identityOf(job);
+    for (const route of this.pathScopedOwners.values()) {
+      if (!route.ambiguous && route.identity === identity) return true;
+    }
+    return false;
   }
 
   keys(): IterableIterator<string> { return this.claims.keys(); }
@@ -177,6 +300,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   exactClaimStats() {
     const stats = { claims: 0, resolved: 0, payloadMissing: 0, ambiguous: 0, unverified: 0 };
     for (const [slug, claim] of this.claims) {
+      if (this.pathScopedSlugs.has(slug)) continue;
       if (claim.rank !== 2 || !this.includes(slug)) continue;
       stats.claims++;
       if (claim.ambiguous) stats.ambiguous++;
@@ -184,10 +308,18 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       else if (this.primary.has(slug) || this.overflow.has(slug)) stats.resolved++;
       else stats.payloadMissing++;
     }
+    for (const route of this.pathScopedOwners.values()) {
+      if (route.rank !== 2 || !this.includes(route.slug)) continue;
+      stats.claims++;
+      if (route.ambiguous) stats.ambiguous++;
+      else stats.resolved++;
+    }
     return stats;
   }
   clear(): void {
     this.claims.clear();
+    this.pathScopedSlugs.clear();
+    this.pathScopedOwners.clear();
     this.identities = new WeakMap();
   }
 }
