@@ -204,19 +204,23 @@ describe('uscite dei container', () => {
 });
 
 describe('contratto con crawler-entry.sh', () => {
-  it('emula le variabili di Cloud Run: indice del task, esecuzione, job (ramo ADC) e modo', () => {
-    const lines = taskEnv({ group: '25', waveId: 'crawler-wave-aaaaa', config: buildConfig({ image: IMAGE }, { siteCodeCommit: 'b'.repeat(40) }) });
+  it('emula un task per container VM e fissa il gruppo selezionato anche con env in conflitto', () => {
+    const lines = taskEnv({
+      group: '25',
+      waveId: 'crawler-wave-aaaaa',
+      config: buildConfig({ image: IMAGE, env: { CLOUD_RUN_TASK_INDEX: '24', CLOUD_RUN_TASK_COUNT: '25', GROUP_OVERRIDE: '01' } }, { siteCodeCommit: 'b'.repeat(40) }),
+    });
     const env = Object.fromEntries(lines.map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1)]));
     expect(env).toMatchObject({
       CLOUD_RUN_JOB: 'crawler-wave',
       CLOUD_RUN_EXECUTION: 'crawler-wave-aaaaa',
-      CLOUD_RUN_TASK_INDEX: '24',
-      CLOUD_RUN_TASK_COUNT: '25',
+      CLOUD_RUN_TASK_INDEX: '0',
+      CLOUD_RUN_TASK_COUNT: '1',
+      GROUP_OVERRIDE: '25',
       WAVE_MODE: 'shadow',
       SITE_CODE_COMMIT: 'b'.repeat(40),
       CRAWLER_RUNNER_MAX_PARALLEL_CAP: '4',
     });
-    expect(Object.keys(env)).not.toContain('GROUP_OVERRIDE');
     // le issue aperte dal launcher linkano la VM e i log dell'ondata (github-issue-creator.mjs / crawler-wave-report.mjs)
     expect(env).toMatchObject({ CRAWLER_WAVE_RUNTIME: 'vm', CRAWLER_VM_INSTANCE: 'crawler-vm', CRAWLER_VM_ZONE: 'europe-west6-a' });
   });
