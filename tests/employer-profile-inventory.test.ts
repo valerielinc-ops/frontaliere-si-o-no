@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   activeJobDetailInventoryExclusionReason,
+  isEmployerProfileLocaleRouteOwner,
   selectEmployerProfileInventory,
+  selectEmployerProfileInventoryWithRouteOwners,
 } from '../build-plugins/shared/activeJobDetailInventory.mjs';
 import {
   buildEmployerProfileRecord,
@@ -132,7 +134,7 @@ describe('employer profile inventory', () => {
     expect(selectEmployerProfileInventory([older, newer], resolveFixtureCanton)).toEqual([]);
   });
 
-  it('excludes jobs that lose the active detail route owner tuple in any locale', () => {
+  it('selects the durable winner when listings collide in every locale route tuple', () => {
     const older = {
       ...job('route-owner-older', 'TI', 'Lugano'),
       slug: 'shared-route-owner',
@@ -145,5 +147,52 @@ describe('employer profile inventory', () => {
     };
 
     expect(selectEmployerProfileInventory([older, newer], resolveFixtureCanton)).toEqual([newer]);
+  });
+
+  it('keeps a posting in the locales where it owns the detail route after a one-locale collision', () => {
+    const localeOwner = {
+      ...job('locale-owner', 'TI', 'Lugano'),
+      slug: 'shared-profile-route',
+      datePosted: daysAgo(12),
+    };
+    const englishRouteOwner = {
+      ...job('english-route-owner', 'TI', 'Zürich'),
+      slug: 'english-route-rival',
+      slugByLocale: { en: 'shared-profile-route' },
+      datePosted: daysAgo(1),
+    };
+    const selected = selectEmployerProfileInventory([localeOwner, englishRouteOwner], resolveFixtureCanton);
+    const selection = selectEmployerProfileInventoryWithRouteOwners(
+      [localeOwner, englishRouteOwner],
+      resolveFixtureCanton,
+    );
+    const normalizedLocaleOwner = selection.jobs.find((candidate) => candidate.id === localeOwner.id);
+    const normalizedEnglishRouteOwner = selection.jobs.find((candidate) => candidate.id === englishRouteOwner.id);
+    if (!normalizedLocaleOwner || !normalizedEnglishRouteOwner) {
+      throw new Error('both route candidates must remain in the profile union');
+    }
+
+    expect(selected.map((candidate) => candidate.id)).toEqual([
+      'english-route-owner',
+      'locale-owner',
+    ]);
+    expect(isEmployerProfileLocaleRouteOwner(
+      normalizedLocaleOwner,
+      'it',
+      resolveFixtureCanton,
+      selection.routeOwners,
+    )).toBe(true);
+    expect(isEmployerProfileLocaleRouteOwner(
+      normalizedLocaleOwner,
+      'en',
+      resolveFixtureCanton,
+      selection.routeOwners,
+    )).toBe(false);
+    expect(isEmployerProfileLocaleRouteOwner(
+      normalizedEnglishRouteOwner,
+      'en',
+      resolveFixtureCanton,
+      selection.routeOwners,
+    )).toBe(true);
   });
 });

@@ -64,6 +64,17 @@ function job(i: number) {
   };
 }
 
+function listingDetailPath(locale: 'it' | 'en' | 'de' | 'fr', listing: {
+  slug: string;
+  canton?: string | null;
+  location?: unknown;
+}): string {
+  return buildCanonicalJobDetailPath(locale, {
+    canton: typeof listing.canton === 'string' ? listing.canton : undefined,
+    location: typeof listing.location === 'string' ? listing.location : undefined,
+  }, listing.slug);
+}
+
 function eocJob(i: number) {
   return {
     ...job(i),
@@ -852,7 +863,7 @@ describe('employerProfilePagesPlugin', () => {
       if (rawJob.id === 'acme-14' || !isListingInventoryJob(rawJob)) continue;
       const normalized = normalizeListingIdentity(rawJob);
       for (const locale of ['it', 'en', 'de', 'fr'] as const) {
-        allowlist.add(`${BASE_URL}${buildCanonicalJobDetailPath(locale, normalized, normalized.slug)}`);
+        allowlist.add(`${BASE_URL}${listingDetailPath(locale, normalized)}`);
       }
     }
 
@@ -887,7 +898,7 @@ describe('employerProfilePagesPlugin', () => {
     expect(englishOnlyRows).toHaveLength(3);
     const allowlist = new Set(englishOnlyRows.map((rawJob) => {
       const normalized = normalizeListingIdentity(rawJob);
-      return `${BASE_URL}${buildCanonicalJobDetailPath('en', normalized, normalized.slug)}`;
+      return `${BASE_URL}${listingDetailPath('en', normalized)}`;
     }));
 
     setJobSitemapAllowlist(allowlist);
@@ -921,5 +932,54 @@ describe('employerProfilePagesPlugin', () => {
     } finally {
       setJobSitemapAllowlist(null);
     }
+  });
+
+  it('retains profile facts and cards in locales unaffected by a localized route collision', async () => {
+    const jobs = JSON.parse(fs.readFileSync(path.join(root, 'data', 'jobs.json'), 'utf-8')) as Array<Record<string, unknown>>;
+    const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
+    const ownerJobs = Array.from({ length: 3 }, (_, index) => ({
+      ...job(201 + index),
+      id: `locale-profile-owner-${index + 1}`,
+      slug: `locale-profile-route-${index + 1}`,
+      company: 'Locale Profile Co',
+      companyKey: 'locale-profile-co',
+      title: `Locale owner role ${index + 1}`,
+      titleByLocale: { en: `Locale owner role ${index + 1}` },
+      datePosted: daysAgo(12 + index),
+    }));
+    const englishRouteRival = {
+      ...job(204),
+      id: 'locale-profile-en-route-rival',
+      slug: 'locale-profile-rival-route',
+      slugByLocale: { en: 'locale-profile-route-1' },
+      company: 'Locale Route Rival Co',
+      companyKey: 'locale-route-rival-co',
+      title: 'Locale route rival role',
+      titleByLocale: { en: 'Locale route rival role' },
+      datePosted: daysAgo(1),
+    };
+    fs.writeFileSync(path.join(root, 'data', 'jobs.json'), JSON.stringify([...jobs, ...ownerJobs, englishRouteRival]));
+    setJobSitemapAllowlist(null);
+
+    const plugin = employerProfilePagesPlugin(root) as unknown as { closeBundle: () => Promise<void> };
+    await plugin.closeBundle();
+
+    const italian = read('aziende/locale-profile-co/index.html');
+    const english = read('en/aziende/locale-profile-co/index.html');
+    expect(italian).toContain('3 offerte di lavoro aperte');
+    expect(italian).toContain('Locale owner role 1');
+    expect(english).toContain('2 open jobs');
+    expect(english).not.toContain('Locale owner role 1');
+    expect((italian.match(/<article\b[^>]*\bjc-card\b/g) ?? []).length).toBe(3);
+    expect((english.match(/<article\b[^>]*\bjc-card\b/g) ?? []).length).toBe(2);
+
+    const readItemListCount = (html: string): number => {
+      const itemList = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]))
+        .find((script) => script['@type'] === 'ItemList');
+      return Number(itemList?.numberOfItems ?? 0);
+    };
+    expect(readItemListCount(italian)).toBe(3);
+    expect(readItemListCount(english)).toBe(2);
   });
 });

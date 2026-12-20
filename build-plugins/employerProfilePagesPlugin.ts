@@ -64,7 +64,10 @@ import { localizedActiveJobSlug } from './shared/activeJobPageSelection';
 import { buildCurrentWeekPath } from './weeklyEmployersData';
 import { buildSectorHubPath, SECTOR_HUB_KEYS, type SectorHubKey } from './jobSectorLanding';
 import { buildEmployerProfilePath, canonicalCompanyProfileSlug } from './shared/companyProfileSlug.mjs';
-import { selectEmployerProfileInventory } from './shared/activeJobDetailInventory.mjs';
+import {
+  isEmployerProfileLocaleRouteOwner,
+  selectEmployerProfileInventoryWithRouteOwners,
+} from './shared/activeJobDetailInventory.mjs';
 import {
   isActiveJobLocaleAdmitted,
   loadActiveJobCanonicalOverrides,
@@ -889,7 +892,9 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       // the 12.6k-entry array alive for the rest of closeBundle only makes the
       // release below harder to reason about (see it for the memory story).
       let jobs: CorpusJob[] | null = loadJobsJson<CorpusJob>(rootDir);
-      let profileInventory = selectEmployerProfileInventory(jobs, resolveJobCanton);
+      const profileSelection = selectEmployerProfileInventoryWithRouteOwners(jobs, resolveJobCanton);
+      let profileInventory = profileSelection.jobs;
+      const routeOwners = profileSelection.routeOwners;
       const jobSitemapAllowlist = getJobSitemapAllowlist();
       const bySlug = groupJobsByEmployerSlug(profileInventory);
       profileInventory = [];
@@ -1032,6 +1037,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         jobsForEmployer: readonly CorpusJob[],
         locale: Locale,
       ): CorpusJob[] => jobsForEmployer.filter((job) => {
+        if (!isEmployerProfileLocaleRouteOwner(job, locale, resolveJobCanton, routeOwners)) return false;
         const detailPath = jobDetailPath(job, locale);
         if (!detailPath) return false;
         const canonicalUrl = `${BASE_URL}${detailPath}`;

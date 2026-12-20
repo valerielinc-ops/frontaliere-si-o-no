@@ -41,7 +41,9 @@ export function isActiveJobDetailInventoryCandidate(job) {
  * `(canton, locale, slug)` owner map as jobsSeoPagesPlugin. Thin winners remain
  * in the owner map even though they do not enter profile facts; this prevents
  * an older duplicate from taking over a route that the active renderer has
- * already reserved.
+ * already reserved. A profile record is retained in the national union when
+ * it owns at least one locale route; the page renderer applies ownership for
+ * the locale currently being rendered.
  *
  * @template {import('../../services/jobBoardInventory.ts').ListingInventoryJob} T
  * @param {readonly T[] | null | undefined} jobs
@@ -49,6 +51,20 @@ export function isActiveJobDetailInventoryCandidate(job) {
  * @returns {(T & { id: string, slug: string })[]}
  */
 export function selectEmployerProfileInventory(jobs, resolveCanton) {
+  return selectEmployerProfileInventoryWithRouteOwners(jobs, resolveCanton).jobs;
+}
+
+/**
+ * Select the all-canton, live stable-ID winners and their route-owner map.
+ * The route map includes thin winners, while `jobs` contains only source-text
+ * eligible candidates that own at least one locale route.
+ *
+ * @template {import('../../services/jobBoardInventory.ts').ListingInventoryJob} T
+ * @param {readonly T[] | null | undefined} jobs
+ * @param {(job: T & { id: string, slug: string }) => string} resolveCanton
+ * @returns {{ jobs: (T & { id: string, slug: string })[], routeOwners: Map<string, T & { id: string, slug: string }> }}
+ */
+export function selectEmployerProfileInventoryWithRouteOwners(jobs, resolveCanton) {
   const candidates = [];
   for (const job of Array.isArray(jobs) ? jobs : []) {
     if (!isActiveJobDetailInventoryCandidate(job)) continue;
@@ -69,14 +85,28 @@ export function selectEmployerProfileInventory(jobs, resolveCanton) {
   // detail/listing candidates before the winner's sitemap-content eligibility
   // is applied. Otherwise an older duplicate with a longer description could
   // keep a profile/card count alive when the actual winning route is thin.
-  return stableIdWinners.filter((job) => (
-    isActiveJobSitemapGroupCandidate(job)
-    && ACTIVE_JOB_PAGE_LOCALES.every((locale) => (
-      routeOwners.get(activeJobPathOwnerKey(
-        resolveCanton(job),
-        locale,
-        localizedActiveJobSlug(job, locale),
-      )) === job
-    ))
-  ));
+  const groupCandidates = stableIdWinners.filter(isActiveJobSitemapGroupCandidate);
+  const jobsWithOwnedLocale = groupCandidates.filter((job) => ACTIVE_JOB_PAGE_LOCALES.some((locale) => (
+    isEmployerProfileLocaleRouteOwner(job, locale, resolveCanton, routeOwners)
+  )));
+  return { jobs: jobsWithOwnedLocale, routeOwners };
+}
+
+/**
+ * Match active detail ownership for one locale and the same route tuple used
+ * by jobsSeoPagesPlugin.
+ *
+ * @template {import('../../services/jobBoardInventory.ts').ListingInventoryJob} T
+ * @param {T & { id: string, slug: string }} job
+ * @param {'it' | 'en' | 'de' | 'fr'} locale
+ * @param {(job: T & { id: string, slug: string }) => string} resolveCanton
+ * @param {ReadonlyMap<string, T & { id: string, slug: string }>} routeOwners
+ * @returns {boolean}
+ */
+export function isEmployerProfileLocaleRouteOwner(job, locale, resolveCanton, routeOwners) {
+  return routeOwners.get(activeJobPathOwnerKey(
+    resolveCanton(job),
+    locale,
+    localizedActiveJobSlug(job, locale),
+  )) === job;
 }
