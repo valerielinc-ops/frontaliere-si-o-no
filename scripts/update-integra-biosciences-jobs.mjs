@@ -27,10 +27,8 @@ runStandardCrawlerPipeline({
   fetchJobs: fetchAllIntegraBiosciencesJobs,
   isCompanyJob: isIntegraBiosciencesJob,
   // Publish a zero only when the complete jobsAllData array of the listing
-  // has no Swiss offer (see fetchAllIntegraBiosciencesJobs). A failed or
-  // unrecognised fetch stays a bare `[]` that keeps the previous slice and
-  // stays visible to crawler-health (no EMPTY_OK_CRAWLERS entry any more:
-  // it hid this parser reading an always-empty table for months).
+  // has no Swiss offer (see fetchAllIntegraBiosciencesJobs). Read failures
+  // abort, and an unmarked empty result keeps the previous slice.
   validateAuthoritativeSnapshot: authoritativeEmptySnapshotValidator(INTEGRA_BIOSCIENCES_COMPANY_NAME),
   allowAuthoritativeEmptySnapshot: true,
   authoritativeSnapshotScope: 'empty-only',

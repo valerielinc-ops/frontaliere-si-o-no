@@ -19,8 +19,8 @@
  * publicationUrl on jobs.integra-biosciences.com) and the browser renders the
  * table from that array. The server-side table body is ALWAYS empty and is
  * always followed by the "There are currently no job offers available."
- * panel, also while 13 offers (8 in Switzerland) are live (verified through
- * the Jina proxy on 2026-10-01). Reading only the table made the crawler
+ * panel, also while 13 offers (8 in Switzerland) are live (observed on
+ * 2026-10-01). Reading only the table made the crawler
  * report 0 jobs forever (`lastSuccessfulRunAt=null`, crawler-health advisory
  * in run 36717595714). `parseJobsAllData` reads the array; the table parser
  * remains the fallback for a server-rendered table.
@@ -29,11 +29,8 @@
  * (jobs.integra-biosciences.com/Vacancies/{id}/Description/{n}); legacy
  * Drupal detail pages (/global/en/careers/{slug}) are still parsed.
  *
- * Cloudflare serves a hard HTTP 403 "Just a moment…" challenge to datacenter
- * egress IPs (GitHub Actions), so a direct fetch always returns 0 — this is
- * why the crawler never produced a job (lastSuccessfulRunAt=null). We route
- * the request through the shared Jina Reader clean-IP proxy on a 403 /
- * challenge body, exactly like the jobup/cambiavalute IP-reputation class.
+ * Read the official listing and vacancy pages directly, subject to each
+ * host's robots policy. A blocked or incomplete read aborts the snapshot.
  *
  * Exports the 4 required functions for the crawler template:
  *   - fetchAllIntegraBiosciencesJobs()  — Fetch and parse all jobs
@@ -53,7 +50,8 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, normalizeSpace } from './crawler-template.mjs';
 import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
-import { fetchHtmlViaJinaWithRetry, looksLikeAntiBotChallenge } from './jina-proxy.mjs';
+import { looksLikeAntiBotChallenge } from './jina-proxy.mjs';
+import { createPoliteClient } from './ticino-comuni-polite-client.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { readMetaContent } from './html-attr.mjs';
 import { decodeEntities } from './prospector/entities.mjs';
@@ -74,9 +72,6 @@ export const INTEGRA_BIOSCIENCES_COMPANY_DOMAIN = 'integra-biosciences.com';
 const CAREER_URL = 'https://www.integra-biosciences.com/global/en/careers/open-positions';
 
 const BASE_URL = 'https://www.integra-biosciences.com';
-
-const USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
-  || 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 /* ── Helpers ───────────────────────────────────────────────── */
 
@@ -206,75 +201,51 @@ export function inferEmploymentType(title = '') {
 
 /* ── HTML Parsing — Listing Page ──────────────────────────── */
 
-/**
- * Fetch a page's HTML, trying a direct browser-shaped request first and
- * transparently falling back to the Jina Reader clean-IP proxy when Cloudflare
- * serves its "Just a moment…" 403 challenge to the datacenter egress IP.
- *
- * Returns the real page HTML on success, or '' when neither path yields a
- * usable page (the caller then gracefully returns 0 jobs — the source is
- * preserved, never a hard failure).
- */
-async function fetchHtmlWithJinaFallback(url, { label = 'page' } = {}) {
+function createDirectHtmlFetcher() {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20_000;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const client = createPoliteClient({
+    respectRobots: true,
+    timeoutMs,
+    fetchImpl: async (url, options) => {
+      const response = await fetch(url, {
+        ...options,
+        redirect: 'error',
+        // Keep the timeout active while the caller reads the response body.
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (new URL(url).pathname !== '/robots.txt') return response;
 
-  let blocked = false;
-  try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'User-Agent': USER_AGENT,
-        'Accept-Language': 'en-US,en;q=0.9,de-CH;q=0.8',
-        'Accept-Encoding': 'gzip, deflate, br',
-        'Sec-Fetch-Dest': 'document',
-        'Sec-Fetch-Mode': 'navigate',
-        'Sec-Fetch-Site': 'none',
-        'Sec-Fetch-User': '?1',
-        'Upgrade-Insecure-Requests': '1',
-      },
-    });
-    clearTimeout(timer);
+      if ([401, 403, 429].includes(response.status)
+          || looksLikeAntiBotChallenge(await response.clone().text())) {
+        throw new Error('INTEGRA robots.txt request was blocked');
+      }
+      return response;
+    },
+  });
 
-    if (res.status === 403 || res.status === 429 || res.status === 503) {
-      blocked = true;
-    } else if (!res.ok) {
-      throw new Error(`HTTP ${res.status} from ${label}`);
-    } else {
-      const html = await res.text();
-      // A CF challenge can also arrive on a 200 body — treat it as blocked.
-      if (looksLikeAntiBotChallenge(html)) blocked = true;
-      else return html;
+  return async (url) => {
+    const target = new URL(url);
+    if (target.protocol !== 'https:' || target.username || target.password || !isTrustedDomain(target.href)) {
+      throw new Error('INTEGRA source URL must be on an official HTTPS host');
     }
-  } catch (err) {
-    clearTimeout(timer);
-    if (err.name === 'AbortError') {
-      console.warn(`⚠️ Direct request to ${label} timed out — trying Jina proxy.`);
-      blocked = true;
-    } else {
-      // Network-level failure: still worth a clean-IP proxy attempt.
-      console.warn(`⚠️ Direct request to ${label} failed (${err.message}) — trying Jina proxy.`);
-      blocked = true;
+    const response = await client.fetch(target.href);
+    if (!response.ok) {
+      await response.body?.cancel();
+      throw new Error(`HTTP ${response.status}`);
     }
-  }
-
-  if (!blocked) return '';
-
-  console.warn(`⚠️ Cloudflare blocked ${label} from this IP — routing through Jina clean-IP proxy.`);
-  const viaJina = await fetchHtmlViaJinaWithRetry(url, { timeoutMs });
-  if (viaJina != null && !looksLikeAntiBotChallenge(viaJina)) return viaJina;
-
-  console.warn(`⚠️ Jina proxy could not retrieve ${label} either — returning empty (0 jobs, source preserved).`);
-  return '';
+    return response.text();
+  };
 }
 
-/**
- * Fetch the global open-positions listing page HTML.
- */
-async function fetchListingPage() {
-  return fetchHtmlWithJinaFallback(CAREER_URL, { label: 'listing page' });
+async function readSourceHtml(fetchPage, label) {
+  try {
+    const html = await fetchPage();
+    if (typeof html !== 'string' || !html.trim()) throw new Error('empty response body');
+    if (looksLikeAntiBotChallenge(html)) throw new Error('anti-bot challenge');
+    return html;
+  } catch (error) {
+    throw new Error(`INTEGRA ${label} read failed: ${error.message}`, { cause: error });
+  }
 }
 
 /**
@@ -412,14 +383,6 @@ function isSwissCountry(country = '') {
 }
 
 /* ── HTML Parsing — Detail Page ───────────────────────────── */
-
-/**
- * Fetch a job detail page and extract the full description.
- * Uses the same Cloudflare-aware Jina fallback as the listing page.
- */
-async function fetchDetailPageHtml(url) {
-  return fetchHtmlWithJinaFallback(url, { label: `detail page ${url}` });
-}
 
 /**
  * Extract description and metadata from a job detail page.
@@ -561,14 +524,16 @@ export function parseDetailLocation(html = '') {
  * by the AI localization step and translate-pending pipeline.
  */
 export async function fetchAllIntegraBiosciencesJobs({
-  fetchListing = fetchListingPage,
-  fetchDetail = fetchDetailPageHtml,
+  fetchListing,
+  fetchDetail,
 } = {}) {
   console.log(`🔍 Fetching INTEGRA Biosciences jobs`);
   console.log(`   Source: ${CAREER_URL}`);
-  console.log(`   Note: Site is behind Cloudflare — direct fetch falls back to the Jina clean-IP proxy.\n`);
 
-  const listingHtml = await fetchListing();
+  const fetchDirect = createDirectHtmlFetcher();
+  const readListing = fetchListing ?? (() => fetchDirect(CAREER_URL));
+  const readDetail = fetchDetail ?? fetchDirect;
+  const listingHtml = await readSourceHtml(readListing, 'listing');
   const settingsCards = parseJobsAllData(listingHtml);
   const cards = settingsCards ?? parseListingTable(listingHtml);
 
@@ -581,15 +546,13 @@ export async function fetchAllIntegraBiosciencesJobs({
   }
 
   if (!cards || cards.length === 0) {
-    console.warn('⚠️ No job cards found (no open positions, or the source could not be retrieved).');
-    return [];
+    throw new Error('INTEGRA listing has neither a vacancy array nor recognized vacancy rows');
   }
 
   console.log(`  📋 Job cards found: ${cards.length}${settingsCards ? ' (jobsAllData)' : ''}`);
 
   const jobs = [];
   let withoutBody = 0;
-  const delayMs = Number(process.env.JOBS_CRAWLER_DELAY_MS) || 500;
 
   for (const card of cards) {
     const title = card.title;
@@ -600,24 +563,13 @@ export async function fetchAllIntegraBiosciencesJobs({
     // The vacancy URL is the job identity; a Swiss offer without one cannot
     // be published (falling back to the listing URL would merge every such
     // offer into one id).
-    if (settingsCards && !card.detailUrl) {
-      console.warn(`  ⚠️ No trusted vacancy URL for "${title}" — not published.`);
-      continue;
+    if (!card.detailUrl) {
+      throw new Error(`INTEGRA listing is missing an official detail URL for "${title}"`);
     }
 
-    // Attempt to fetch detail page for richer description
-    let detail = { description: '', datePosted: '' };
-    let detailLocation = '';
-    if (card.detailUrl) {
-      try {
-        const detailHtml = await fetchDetail(card.detailUrl);
-        detail = parseDetailPage(detailHtml);
-        detailLocation = parseDetailLocation(detailHtml);
-        await new Promise((r) => setTimeout(r, delayMs));
-      } catch (err) {
-        console.warn(`  ⚠️ Failed to fetch detail for "${title}": ${err.message}`);
-      }
-    }
+    const detailHtml = await readSourceHtml(() => readDetail(card.detailUrl), `detail ${card.detailUrl}`);
+    const detail = parseDetailPage(detailHtml);
+    const detailLocation = parseDetailLocation(detailHtml);
 
     // INTEGRA HQ is in Zizers, GR — every Swiss ad states Zizers (verified
     // 2026-10-01). An ad naming another workplace must not be published with
@@ -629,7 +581,7 @@ export async function fetchAllIntegraBiosciencesJobs({
     const location = 'Zizers';
     const canton = 'GR';
 
-    const publicUrl = card.detailUrl || CAREER_URL;
+    const publicUrl = card.detailUrl;
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
     const jobSlug = slugify(`${title} integra-biosciences ch`);
 
