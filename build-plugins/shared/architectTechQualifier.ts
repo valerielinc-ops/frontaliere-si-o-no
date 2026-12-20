@@ -18,8 +18,8 @@
  * `\b`: senza, `it` matcherebbe dentro "unit" e "Sicherheit".
  */
 export const ARCHITECT_TECH_QUALIFIER_SRC =
-  '(?:software|solutions?|cloud|systems?|enterprise|entreprise|data|\\bit\\b|\\bict\\b|\\bot\\b|\\bai\\b'
-  + '|security|sicherheits?|infrastructure|network|netzwerk|platform|plattform|application|technical|test'
+  '(?:software|solutions?|cloud|systems?|syst[èe]mes?|enterprise|entreprise|\\bdata|donn[ée]es|\\bit\\b|\\bict\\b|\\bot\\b|\\bai\\b'
+  + '|security|sicherheits?|infrastructure|network|netzwerk|r[ée]seaux?|platform|plattform|application|technical|\\btest\\b'
   + '|\\bsap\\b|\\biam\\b|\\berp\\b|\\bcrm\\b|domain|business|integrations?|pega|tagetik|salesforce'
   + '|informatique|logiciel)';
 

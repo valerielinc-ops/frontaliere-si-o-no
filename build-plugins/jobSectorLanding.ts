@@ -537,7 +537,7 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   // still catch the rest.
   industria: /\bindustri|\bproduzion|\bfertigung|\bmanufactur|\bproduction[ -](?:worker|operator)|\bproduktionsmitarbeiter|\boperai[oae]?[ -](?:di[ -])?(?:produzion|fabbrica|industri|metalmeccanic|montaggio|assemblaggio)|\bproduktion\b/i,
   orologeria: /\borolog|\buhren\b|\buhrmacher|\bwatchmak|\bhorloger|\bhorlogerie|\bwatch[ -]industry/i,
-  farmaceutica: /\bfarmaceutic|\bpharma\b(?![\s-]*assist)|\bpharmaceutical|\bpharmazeutisch|\bpharmaceutique|\bbiotech|\bgmp\b|\bqualit[aà][ -]farmac/i,
+  farmaceutica: /\bfarmaceutic|\bpharma\b(?![\p{Pd} \t]*assist)|\bpharmaceutical|\bpharmazeutisch|\bpharmaceutique|\bbiotech|\bgmp\b|\bqualit[aà][ -]farmac/iu,
   chimica: /\bchimic|\bchemie\b|\bchemical\b|\bchimie\b|\bchemiker|\bchemist\b|\blaborant|\bchemielaborant/i,
   food: /\bfood\b|\balimentar|\blebensmittel|\bagroaliment|\bagro[ -]food|\bproduzione[ -]alimentar|\bindustria[ -]alimentar/i,
   cuochi: CULINARY_ROLE_TITLE,
@@ -633,7 +633,7 @@ const SECTOR_TITLE_ADDITIONS: Partial<Record<SectorHubKey, RegExp>> = {
   'edilizia': /\bmaurer|\bmaler(?:in)?\b|\bgipser|\bdachdecker|\bger[uü]stbau|\bstrassenbau|\btiefbau|\bhochbau|\bpolier\b|\bbaumeister|\bschaler\b|plattenleger|bodenleger|\bma[çc]on\b|\bpeintre\s+en\s+b[âa]timent|\bpl[âa]tri|\bcouvreur|\bmurator|\bimbianchin/i,
   'meccanici': /mechaniker|m[ée]canicien|\bautomatiker|\binstandhalt/i,
   'idraulici': /\bsanit(?:ä|ae)r|\bheizungs?(?:install|monteur|techn)|\bl[uü]ftungs(?:monteur|install|anlagen)|installateur\S*\s+sanitaire|\bchauffagiste/i,
-  'farmacisti': /\bapotheke|\bpharmacie\b|\bpharma-?assistent|\bdrogist/i,
+  'farmacisti': /\bapotheke|\bpharmacie\b|\bpharma[\p{Pd} \t]*assistent|\bdrogist/iu,
   'media': /\bunternehmenskommunikation\b/i,
 };
 
@@ -927,7 +927,7 @@ const STRONG_TRANSLATED_TITLES: Partial<Record<SectorHubKey, RegExp>> = {
 
 const CONTRADICTING_SOURCE_TITLES: Partial<Record<SectorHubKey, RegExp>> = {
   architetti: ARCHITECT_TECH_QUALIFIER_RE,
-  farmaceutica: /\b(?:pharmacie|apotheke|farmacia|pharmacy|pharma[\s-]*assistent\w*)\b/iu,
+  farmaceutica: /\b(?:pharmacie|apotheke|farmacia|pharmacy|pharma[\p{Pd} \t]*assistent\w*)\b/iu,
   idraulici: /\b(?:g[ée]nie civil|civil engineer|bauingenieur|ingegner\w* civile)\b/iu,
 };
 
