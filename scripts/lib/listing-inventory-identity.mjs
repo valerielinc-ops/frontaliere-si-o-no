@@ -12,7 +12,13 @@ export function listingInventoryId(job) {
   return `listing-${bytesToHex(sha256(new TextEncoder().encode(`${company}-${title}`)))}`;
 }
 
-/** Keep the first eligible source row for each stable listing identity. */
+/**
+ * Keep the first eligible source row for each stable listing identity.
+ *
+ * @template {Record<string, unknown>} T
+ * @param {readonly T[]} jobs
+ * @returns {T[]}
+ */
 export function dedupeListingInventoryById(jobs) {
   const selected = [];
   const seen = new Set();

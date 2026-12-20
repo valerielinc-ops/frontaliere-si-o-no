@@ -30,10 +30,14 @@ export function isActiveJobDetailInventoryCandidate(job) {
  * Select the single all-canton profile input before any derived field is
  * calculated. A stable posting id contributes once across the national union;
  * thin/otherwise unadvertised detail candidates do not inflate profile facts.
+ *
+ * @template {Record<string, unknown>} T
+ * @param {readonly T[] | null | undefined} jobs
+ * @returns {T[]}
  */
 export function selectEmployerProfileInventory(jobs) {
   const candidates = [];
-  for (const job of jobs || []) {
+  for (const job of Array.isArray(jobs) ? jobs : []) {
     if (!isActiveJobDetailInventoryCandidate(job)) continue;
     if (!isActiveJobSitemapGroupCandidate(job)) continue;
     candidates.push(job);

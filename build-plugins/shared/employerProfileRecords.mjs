@@ -78,6 +78,11 @@ function fallbackEmployerName(slug) {
 
 const cantonOf = (j) => String(j.canton || '').trim().toUpperCase() || null;
 
+/** @typedef {{ salaryMin?: number | null, salaryMax?: number | null, salarySource?: string, currency?: string }} ProfileSalaryJob */
+/** @typedef {{ medianChf: number | null, sampleCount: number }} SalarySummary */
+/** @typedef {{ added: number, removed: number, net: number, windowDays: number }} EmployerProfileTrend */
+/** @typedef {{ slug: string, name: string, companyKey: string | null, sector: string | null, activeJobs: number, cantons: Array<{ name: string, count: number }>, cities: Array<{ name: string, count: number }>, salaryMedianChf: number | null, salarySamples: number, trend: EmployerProfileTrend | null }} EmployerProfileFacts */
+
 /**
  * Canonical employer slug for one job, or '' when the job must not join any
  * group (no company, unsluggable, or a reserved locale code: `/aziende/en/`
@@ -92,7 +97,13 @@ export function employerProfileSlugForJob(job) {
   return slug;
 }
 
-/** Group active jobs by canonical employer slug (insertion order preserved). */
+/**
+ * Group active jobs by canonical employer slug (insertion order preserved).
+ *
+ * @template {Record<string, unknown> & { company?: string, companyKey?: string }} T
+ * @param {readonly T[]} jobs
+ * @returns {Map<string, T[]>}
+ */
 export function groupJobsByEmployerSlug(jobs) {
   const groups = new Map();
   for (const j of jobs) {
@@ -111,10 +122,12 @@ export function groupJobsByEmployerSlug(jobs) {
  * stale snapshot names, locations, sectors, and salary values must not leak
  * into a freshly rendered page while the route is retained as a bridge.
  *
+ * @template {Record<string, unknown> & ProfileSalaryJob} T
  * @param {string} slug
- * @param {Array<Record<string, unknown>>} group live jobs for this employer
- * @param {{ salarySummary: (jobs: any[]) => { medianChf: number | null, sampleCount: number },
- *           trend?: { added: number, removed: number, net: number, windowDays: number } | null }} opts
+ * @param {readonly T[]} group live jobs for this employer
+ * @param {{ salarySummary: (jobs: readonly T[]) => SalarySummary,
+ *           trend?: EmployerProfileTrend | null }} opts
+ * @returns {EmployerProfileFacts}
  */
 export function deriveEmployerProfileFacts(slug, group, { salarySummary, trend = null }) {
   const jobs = Array.isArray(group) ? group : [];
@@ -139,9 +152,11 @@ export function deriveEmployerProfileFacts(slug, group, { salarySummary, trend =
  * Build the dataset record for one employer group.
  *
  * @param {string} slug
- * @param {Array<Record<string, unknown>>} group active jobs of this employer
- * @param {{ salarySummary: (jobs: any[]) => { medianChf: number | null, sampleCount: number },
- *           trend?: { added: number, removed: number, net: number, windowDays: number } | null }} opts
+ * @template {Record<string, unknown> & ProfileSalaryJob} T
+ * @param {string} slug
+ * @param {readonly T[]} group active jobs of this employer
+ * @param {{ salarySummary: (jobs: readonly T[]) => SalarySummary,
+ *           trend?: EmployerProfileTrend | null }} opts
  * @returns {{ band: 'profile', record: object } | { band: 'belowFloor', record: object } | null}
  *   null for singletons (no page, no bridge).
  */

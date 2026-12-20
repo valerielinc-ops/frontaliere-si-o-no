@@ -195,7 +195,7 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
  }
  const jobs = dedupeListingInventoryById(
   activeCandidates.sort(compareActiveJobsByStableOrder),
- ) as JobEntry[];
+ );
  dropped += activeCandidates.length - jobs.length;
  for (const job of jobs) {
   applyATSFormSnapshot(job as Record<string, unknown>, atsFormSnapshots);

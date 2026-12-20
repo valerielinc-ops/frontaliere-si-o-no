@@ -887,12 +887,12 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       // release below harder to reason about (see it for the memory story).
       let jobs: CorpusJob[] | null = loadJobsJson<CorpusJob>(rootDir);
       let profileInventory = selectEmployerProfileInventory(jobs)
-        .map((job) => normalizeListingIdentity(job) as CorpusJob);
+        .map((job) => normalizeListingIdentity(job));
       const jobSitemapAllowlist = getJobSitemapAllowlist();
       if (jobSitemapAllowlist !== null) {
         profileInventory = filterJobsToActiveDetails(profileInventory, jobSitemapAllowlist);
       }
-      const bySlug = groupJobsByEmployerSlug(profileInventory) as Map<string, CorpusJob[]>;
+      const bySlug = groupJobsByEmployerSlug(profileInventory);
       profileInventory = [];
       jobs = null;
 
@@ -1068,7 +1068,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           // Hiring trend is intentionally historical; all current facts come
           // from the same filtered live group that supplies cards and counts.
           trend: profile.trend ?? null,
-        }) as EmployerProfile;
+        });
         const salary = reportedSalarySummary(group);
         const hasReportedPay = salary.sampleCount > 0
           && (salary.medianChf !== null || reportedSalaryRange(group) !== null);
