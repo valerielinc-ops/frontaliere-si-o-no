@@ -526,6 +526,24 @@ function routeOwnerChanges(beforeByKey, afterByKey, isAmbiguousIdentity) {
   const ownerChanged = [];
   const cantonLost = [];
   const cantonsOf = (holders) => new Set(holders.map((holder) => holder.canton).filter(Boolean));
+  const unknownRecordSnapshots = new WeakMap();
+  const unknownRecordSnapshot = (record) => {
+    let snapshot = unknownRecordSnapshots.get(record);
+    if (snapshot === undefined) {
+      snapshot = JSON.stringify(record);
+      unknownRecordSnapshots.set(record, snapshot);
+    }
+    return snapshot;
+  };
+  const unknownHolderCounts = (holders) => {
+    const counts = new Map();
+    for (const holder of holders) {
+      if (holder.identities.size > 0) continue;
+      const snapshot = unknownRecordSnapshot(holder.record);
+      counts.set(snapshot, (counts.get(snapshot) || 0) + 1);
+    }
+    return counts;
+  };
   for (const [routeKey, priorHolders] of beforeByKey) {
     const currentHolders = afterByKey.get(routeKey);
     if (!currentHolders) {
@@ -537,7 +555,16 @@ function routeOwnerChanges(beforeByKey, afterByKey, isAmbiguousIdentity) {
       .filter((holder) => holder.identities.size > 0)
       .some((holder) => !currentHolders.some((current) =>
         sameProvenRouteOwner(holder.record, current.record, isAmbiguousIdentity)));
-    if (hadKnownOwner && everyPriorOwnerLost) {
+    // An identity-less holder cannot be matched to a different record through
+    // posting identity. Count exact record snapshots so a route collapsing
+    // from an unknown owner onto a known owner (or onto another unknown row)
+    // fails closed instead of silently deleting the only evidence of that
+    // holder.
+    const priorUnknownCounts = unknownHolderCounts(priorHolders);
+    const currentUnknownCounts = unknownHolderCounts(currentHolders);
+    const unknownHolderLost = [...priorUnknownCounts].some(([snapshot, count]) =>
+      (currentUnknownCounts.get(snapshot) || 0) < count);
+    if (unknownHolderLost || (hadKnownOwner && everyPriorOwnerLost)) {
       ownerChanged.push(routeKey);
     }
     const currentCantons = cantonsOf(currentHolders);

@@ -543,6 +543,20 @@ describe('history backfill complete ownership and evidence gates', () => {
     expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
 
+  it('refuses to discard an identity-less archive route holder when a known duplicate wins', () => {
+    const unknownExpired = record('shared-route', 71);
+    delete unknownExpired.sourceIdentity;
+    const knownExpired = record('shared-route', 72);
+    commit({ active: [], expired: [unknownExpired, knownExpired] });
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.ownerChanged).toBe(1);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
   it('deduplicates repeated blob OIDs without changing recovered records or canton route evidence', () => {
     const lost = activeJob('acme-lost', 'caporeparto-lugano', 41, {
       firstSeenAt: daysAgo(50),
