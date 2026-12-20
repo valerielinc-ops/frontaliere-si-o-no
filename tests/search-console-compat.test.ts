@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { resolveSearchConsoleCompatTarget } from '@/build-plugins/searchConsoleCompat';
+import { buildCantonEmployersPath } from '@/build-plugins/weeklyEmployersChCantonPathsData';
 import {
   FRENCH_ABOVE_FLOOR,
   FRENCH_BELOW_FLOOR,
@@ -15,6 +16,14 @@ const legacyFuelAliases = (
 ).aliases.filter((alias) => alias.cohort === 'fuelStation');
 
 describe('Search Console 404 compatibility resolver', () => {
+  it('self-maps below-floor employer canton bridges at their exact locale route', () => {
+    const path = buildCantonEmployersPath('de', 'zurich');
+    expect(resolveSearchConsoleCompatTarget(path)).toEqual({
+      canonicalPath: path,
+      kind: 'legacy',
+      locale: 'de',
+    });
+  });
   it('maps malformed search URLs back to the localized job-board root', () => {
     expect(resolveSearchConsoleCompatTarget('/en/find-jobs-ticino/search-their')).toEqual({
       canonicalPath: '/en/find-jobs-ticino/',

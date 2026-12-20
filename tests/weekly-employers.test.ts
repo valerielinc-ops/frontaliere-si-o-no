@@ -46,6 +46,7 @@ import {
   jobMatchesCity,
   renderWeeklyEmployersPage,
   buildCantonJobsIndex,
+  resolveWeeklyJobCanton,
   weeklyEmployersPlugin,
   type JobsSnapshot,
   type WeeklyCountableJob,
@@ -56,7 +57,6 @@ import {
 } from '../build-plugins/weeklyEmployersChCantonPages';
 import { activeJobPathOwnerKey } from '../build-plugins/shared/activeJobPageSelection';
 import { selectActiveJobDetailInventoryWithRouteOwners } from '../build-plugins/shared/activeJobDetailInventory.mjs';
-import type { SwissCantonCode } from '../build-plugins/weeklyEmployersData';
 import { htmlAttr, htmlTagWithAttrs } from './utils/htmlAttr';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -896,7 +896,8 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
     const jobs: WeeklyCountableJob[] = [
       {
         id: 'weekly-zh-route-owner',
-        slug: 'weekly-zh-shared-route',
+        slug: 'weekly-zh-owner-route',
+        slugByLocale: { it: 'weekly-zh-owner-it', de: 'weekly-zh-shared-de', en: 'weekly-zh-owner-en', fr: 'weekly-zh-owner-fr' },
         title: 'Responsabile di reparto',
         company: 'Datore canonico Zurigo',
         companyKey: 'datore-canonico-zurigo',
@@ -906,7 +907,8 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
       },
       {
         id: 'weekly-zh-route-collision',
-        slug: 'weekly-zh-shared-route',
+        slug: 'weekly-zh-shadow-route',
+        slugByLocale: { it: 'weekly-zh-shadow-it', de: 'weekly-zh-shared-de', en: 'weekly-zh-shadow-en', fr: 'weekly-zh-shadow-fr' },
         title: 'Ruolo sovrapposto',
         company: 'Datore shadow Zurigo',
         companyKey: 'datore-shadow-zurigo',
@@ -914,7 +916,19 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
         description,
         descriptionByLocale: { it: description, en: description, de: description, fr: description },
       },
-      ...Array.from({ length: 3 }, (_, index) => ({
+      {
+        id: 'weekly-zh-geography-route',
+        slug: 'weekly-zh-geography-route',
+        title: 'Ruolo con coordinate conflittuali',
+        company: 'Datore con coordinate conflittuali',
+        companyKey: 'datore-geography-conflict',
+        location: 'Zürich',
+        addressRegion: 'BE',
+        addressLocality: 'Bern',
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      },
+      ...Array.from({ length: 2 }, (_, index) => ({
         id: `weekly-zh-unique-${index}`,
         slug: `weekly-zh-unique-route-${index}`,
         title: `Ruolo unico ${index}`,
@@ -927,28 +941,27 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
     ];
     const inventory = selectActiveJobDetailInventoryWithRouteOwners(
       jobs,
-      (job) => String(job.canton || ''),
+      resolveWeeklyJobCanton,
     );
-    const cantonMunicipalities = new Map<SwissCantonCode, ReadonlySet<string>>();
-    cantonMunicipalities.set('ZH', new Set<string>());
-    const index = buildCantonJobsIndex(
-      inventory.jobs,
-      cantonMunicipalities,
-      inventory.routeOwners,
-    );
-    const zurich = index.byCanton.get('ZH');
-    const routeOwner = inventory.routeOwners.get(
-      activeJobPathOwnerKey('ZH', 'it', 'weekly-zh-shared-route'),
+    const index = buildCantonJobsIndex(inventory.jobs, inventory.routeOwners);
+    const zurichIt = index.byLocale.get('it')?.get('ZH');
+    const zurichDe = index.byLocale.get('de')?.get('ZH');
+    const bernDe = index.byLocale.get('de')?.get('BE');
+    const deRouteOwner = inventory.routeOwners.get(
+      activeJobPathOwnerKey('ZH', 'de', 'weekly-zh-shared-de'),
     );
 
-    expect(zurich?.activeJobsCount).toBe(4);
-    expect(zurich?.byEmployer.size).toBe(4);
-    expect(zurich?.jobs.filter((job) => job.slug === 'weekly-zh-shared-route')).toEqual([
-      routeOwner,
-    ]);
+    expect(zurichIt?.activeJobsCount).toBe(5);
+    expect(zurichDe?.activeJobsCount).toBe(4);
+    expect(zurichIt?.byEmployer.size).toBe(5);
+    expect(zurichDe?.byEmployer.size).toBe(4);
+    expect(bernDe?.activeJobsCount).toBe(0);
+    expect(zurichDe?.jobs.some((job) => job.id === deRouteOwner?.id)).toBe(true);
+    expect(zurichDe?.jobs.some((job) => job.id === 'weekly-zh-shadow-route')).toBe(false);
+    expect(zurichIt?.jobs.some((job) => job.id === 'weekly-zh-geography-route')).toBe(true);
   });
 
-  it('emits a below-floor bridge when a canonical route collision leaves four active listings', async () => {
+  it('uses locale route ownership for canton counts, indexability, and bridges', async () => {
     const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'weekly-employers-close-bundle-'));
     const dataDir = path.join(rootDir, 'data');
     fs.mkdirSync(dataDir, { recursive: true });
@@ -958,7 +971,8 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
     const jobs: WeeklyCountableJob[] = [
       {
         id: 'weekly-zh-route-owner',
-        slug: 'weekly-zh-shared-route',
+        slug: 'weekly-zh-owner-route',
+        slugByLocale: { it: 'weekly-zh-owner-it', de: 'weekly-zh-shared-de', en: 'weekly-zh-owner-en', fr: 'weekly-zh-owner-fr' },
         title: 'Responsabile di reparto',
         company: 'Datore canonico Zurigo',
         companyKey: 'datore-canonico-zurigo',
@@ -970,7 +984,8 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
       },
       {
         id: 'weekly-zh-route-collision',
-        slug: 'weekly-zh-shared-route',
+        slug: 'weekly-zh-shadow-route',
+        slugByLocale: { it: 'weekly-zh-shadow-it', de: 'weekly-zh-shared-de', en: 'weekly-zh-shadow-en', fr: 'weekly-zh-shadow-fr' },
         title: 'Ruolo sovrapposto',
         company: 'Datore shadow Zurigo',
         companyKey: 'datore-shadow-zurigo',
@@ -993,7 +1008,17 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
         descriptionByLocale: { it: description, en: description, de: description, fr: description },
       })),
     ];
-    fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify(jobs), 'utf-8');
+    const malformedRecord = {
+      id: 'weekly-zh-malformed-description',
+      slug: 'weekly-zh-malformed-description',
+      title: 'Record con descrizione non valida',
+      company: 'Datore record non valido',
+      canton: 'ZH',
+      location: 'Zürich',
+      description,
+      descriptionByLocale: { it: 123, en: description, de: description, fr: description },
+    };
+    fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify([...jobs, malformedRecord]), 'utf-8');
 
     clearChCantonPagesCache();
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
@@ -1003,13 +1028,19 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
       if (typeof plugin.closeBundle !== 'function') throw new Error('weekly-employers closeBundle hook is missing');
       await plugin.closeBundle();
 
-      const cantonPath = buildCantonEmployersPath('de', 'zurich');
-      const emittedBridge = path.join(rootDir, 'dist', cantonPath.replace(/^\/+/, ''), 'index.html');
-      expect(fs.existsSync(emittedBridge)).toBe(true);
-      expect(fs.readFileSync(emittedBridge, 'utf-8')).toContain(
+      const deCantonPath = buildCantonEmployersPath('de', 'zurich');
+      const deBridge = path.join(rootDir, 'dist', deCantonPath.replace(/^\/+/, ''), 'index.html');
+      expect(fs.existsSync(deBridge)).toBe(true);
+      expect(fs.readFileSync(deBridge, 'utf-8')).toContain(
         '<meta name="robots" content="noindex,follow">',
       );
-      expect(log.mock.calls.some(([message]) => String(message).includes('ZH:4'))).toBe(true);
+      const itCantonPath = buildCantonEmployersPath('it', 'zurigo');
+      const itPage = path.join(rootDir, 'dist', itCantonPath.replace(/^\/+/, ''), 'index.html');
+      expect(fs.existsSync(itPage)).toBe(true);
+      expect(fs.readFileSync(itPage, 'utf-8')).toContain(
+        '<meta name="robots" content="index,follow">',
+      );
+      expect(log.mock.calls.some(([message]) => String(message).includes('ZH/de:4'))).toBe(true);
       expect(warn.mock.calls.some(([message]) => String(message).includes('P2.S1 per-canton emit failed'))).toBe(false);
     } finally {
       warn.mockRestore();

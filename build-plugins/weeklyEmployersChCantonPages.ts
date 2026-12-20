@@ -7,15 +7,15 @@
  *
  * What it does
  * ────────────
- *   - Iterates the cantons returned by `listEligibleChCantons` (already
- *     gated by {@link MIN_JOBS_FOR_CANTON_PAGE} + TI excluded).
+ *   - Iterates each locale's active-detail route-owned canton bucket; each
+ *     emitted locale is gated by {@link MIN_JOBS_FOR_CANTON_PAGE} (TI excluded).
  *   - For each (canton, locale) pair emits ONE page at:
  *       /${localePrefix}/${jobBoardSlug}-${cantonSlug}/aziende-che-assumono/
  *     where `jobBoardSlug` is the locale-aware "find-jobs" prefix and
  *     `cantonSlug` is sourced from data/canton-url-slugs.json.
- *   - Lists the top employers (by active job count) in that canton.
- *   - Marked `noindex,follow` initially. Editorial pass + content gate
- *     pass before flipping to index,follow.
+ *   - Lists locale-specific top employers (by active job count) in that canton.
+ *   - Below-floor locale routes receive same-path `noindex,follow` bridges;
+ *     eligible locale pages use their own active count for `index,follow`.
  *
  * Backward-compat: legacy TI emission path is untouched. This helper runs
  * AFTER the existing flow in closeBundle.
@@ -36,7 +36,6 @@ import {
 } from './shared/seoContentTokens';
 import {
   buildCantonJobsIndex,
-  loadChCantonMunicipalities,
   type ActiveWeeklyCountableJob,
   type ChCantonJobsIndex,
   type WeeklyCountableJob,
@@ -427,8 +426,8 @@ export interface ChCantonEmployersEmitResult {
   pagesWritten: number;
   // `code` may be either a real BFS canton code (TI/ZH/...) or a virtual
   // URL group key ('APPENZELLO' | 'BASILEA') after the half-canton merge.
-  cantonsEmitted: Array<{ code: SwissCantonCode | string; jobsCount: number; employersCount: number }>;
-  cantonsSkipped: Array<{ code: SwissCantonCode | string; jobsCount: number }>;
+  cantonsEmitted: Array<{ code: SwissCantonCode | string; locale: Locale; jobsCount: number; employersCount: number }>;
+  cantonsSkipped: Array<{ code: SwissCantonCode | string; locale: Locale; jobsCount: number }>;
   pagesSkippedForWordCount: number;
   /** Below-floor cantons bridged to the salary-stats hub instead of left to 404. */
   bridgesWritten: number;
@@ -499,60 +498,38 @@ export async function emitChCantonEmployersPages(
   const slugFile = loadCantonSlugFile(opts.rootDir);
   if (!slugFile) return result;
 
-  const cantonMunicipalities = loadChCantonMunicipalities(opts.rootDir);
-  const index: ChCantonJobsIndex = buildCantonJobsIndex(
-    opts.jobs,
-    cantonMunicipalities,
-    opts.routeOwners,
-  );
+  const index: ChCantonJobsIndex = buildCantonJobsIndex(opts.jobs, opts.routeOwners);
 
-  // Half-canton merge: collapse buckets keyed by AI/AR into APPENZELLO and
-  // BL/BS into BASILEA before the threshold gate, so the merged jobs count
-  // (and merged byEmployer map) drives eligibility + emission. We don't call
-  // listEligibleChCantons here because it operates on individual BFS buckets
-  // — combining AI+AR and BL+BS may push the merged group above threshold
-  // even when each member alone is below it.
   type MergedBucket = {
-    code: string; // URL group key (e.g. 'APPENZELLO') or single canton code
+    code: string;
     activeJobsCount: number;
     byEmployer: Map<string, readonly WeeklyCountableJob[]>;
   };
-  const MERGE_THRESHOLD = MIN_JOBS_FOR_CANTON_PAGE; // imported from weeklyEmployersData (Phase 6: single source of truth)
-  const mergedByCanton = new Map<string, MergedBucket>();
-  for (const [bfsCode, bucket] of index.byCanton.entries()) {
-    if (bfsCode === 'TI') continue; // legacy TI pipeline owns its hubs
-    const urlKey = resolveCantonGroup(bfsCode);
-    let merged = mergedByCanton.get(urlKey);
-    if (!merged) {
-      merged = { code: urlKey, activeJobsCount: 0, byEmployer: new Map() };
-      mergedByCanton.set(urlKey, merged);
-    }
-    merged.activeJobsCount += bucket.activeJobsCount;
-    for (const [empKey, jobs] of bucket.byEmployer.entries()) {
-      const existing = merged.byEmployer.get(empKey);
-      if (existing) {
-        merged.byEmployer.set(empKey, [...existing, ...jobs]);
-      } else {
-        merged.byEmployer.set(empKey, jobs);
+  const mergedByLocale = new Map<Locale, Map<string, MergedBucket>>();
+  for (const locale of LOCALES) {
+    const mergedByCanton = new Map<string, MergedBucket>();
+    const localeBuckets = index.byLocale.get(locale);
+    for (const [bfsCode, bucket] of localeBuckets?.entries() ?? []) {
+      if (bfsCode === 'TI') continue;
+      const urlKey = resolveCantonGroup(bfsCode);
+      let merged = mergedByCanton.get(urlKey);
+      if (!merged) {
+        merged = { code: urlKey, activeJobsCount: 0, byEmployer: new Map() };
+        mergedByCanton.set(urlKey, merged);
+      }
+      merged.activeJobsCount += bucket.activeJobsCount;
+      for (const [empKey, jobs] of bucket.byEmployer.entries()) {
+        const existing = merged.byEmployer.get(empKey);
+        if (existing) merged.byEmployer.set(empKey, [...existing, ...jobs]);
+        else merged.byEmployer.set(empKey, jobs);
       }
     }
-  }
-
-  const eligibleCantons: string[] = [];
-  for (const [code, bucket] of mergedByCanton.entries()) {
-    if (bucket.activeJobsCount >= MERGE_THRESHOLD) {
-      eligibleCantons.push(code);
-    } else {
-      result.cantonsSkipped.push({ code, jobsCount: bucket.activeJobsCount });
+    for (const code of PROFESSION_CANTON_KEYS) {
+      if (!mergedByCanton.has(code)) {
+        mergedByCanton.set(code, { code, activeJobsCount: 0, byEmployer: new Map() });
+      }
     }
-  }
-  // A canton with zero matched jobs this build never enters mergedByCanton at
-  // all; without this it would silently vanish from cantonsSkipped too, and a
-  // canton whose active count later hit zero would get no bridge either.
-  for (const code of PROFESSION_CANTON_KEYS) {
-    if (!mergedByCanton.has(code)) {
-      result.cantonsSkipped.push({ code, jobsCount: 0 });
-    }
+    mergedByLocale.set(locale, mergedByCanton);
   }
 
   const collector = new WriteCollector({
@@ -560,23 +537,8 @@ export async function emitChCantonEmployersPages(
     pluginName: 'weeklyEmployersChCantonPages',
   });
 
-  for (const cantonCode of eligibleCantons) {
-    const bucket = mergedByCanton.get(cantonCode);
-    if (!bucket) continue;
-    const employerCount = bucket.byEmployer.size;
-    result.cantonsEmitted.push({
-      code: cantonCode,
-      jobsCount: bucket.activeJobsCount,
-      employersCount: employerCount,
-    });
-
-    const topEmployers = rankEmployers(bucket.byEmployer, 15);
-
-    // Build the 4-locale path map ONCE per canton so every emitted locale
-    // page ships a complete, self-referential hreflang block (self-ref + 4
-    // locales + x-default via the shared renderHreflangTags helper). Each
-    // locale uses its own canton slug; fall back to the IT path for any
-    // locale whose slug is missing so HreflangPaths is always complete.
+  const cantonCodes = [...(mergedByLocale.get('it')?.keys() ?? [])];
+  for (const cantonCode of cantonCodes) {
     const itSlug = getCantonUrlSlugLocal(slugFile, cantonCode, 'it');
     const hreflangPaths: HreflangPaths | null = itSlug
       ? (() => {
@@ -589,16 +551,31 @@ export async function emitChCantonEmployersPages(
           return paths;
         })()
       : null;
+    if (!hreflangPaths) continue;
 
     for (const locale of LOCALES) {
+      const bucket = mergedByLocale.get(locale)?.get(cantonCode);
       const cantonSlug = getCantonUrlSlugLocal(slugFile, cantonCode, locale);
-      if (!cantonSlug || !hreflangPaths) continue;
-      const cantonName = getCantonDisplayName(cantonCode, locale);
+      if (!bucket || !cantonSlug) continue;
       const canonicalPath = buildCantonEmployersPath(locale, cantonSlug);
-      // This page family also keeps its historical static root, while its
-      // outbound job-board CTA must resolve the canonical T5 route.
-      const searchHref = buildCanonicalJobBoardHref(locale, cantonCode);
+      const outDir = np.join(opts.distDir, canonicalPath.replace(/^\/+/, ''));
+      if (bucket.activeJobsCount < MIN_JOBS_FOR_CANTON_PAGE) {
+        result.cantonsSkipped.push({ code: cantonCode, locale, jobsCount: bucket.activeJobsCount });
+        collector.add(np.join(outDir, 'index.html'), renderBelowFloorBridge(locale, cantonCode));
+        result.bridgesWritten++;
+        continue;
+      }
 
+      const employerCount = bucket.byEmployer.size;
+      result.cantonsEmitted.push({
+        code: cantonCode,
+        locale,
+        jobsCount: bucket.activeJobsCount,
+        employersCount: employerCount,
+      });
+      const cantonName = getCantonDisplayName(cantonCode, locale);
+      const topEmployers = rankEmployers(bucket.byEmployer, 15);
+      const searchHref = buildCanonicalJobBoardHref(locale, cantonCode);
       const html = renderEmployersPage({
         locale,
         cantonCode,
@@ -613,34 +590,14 @@ export async function emitChCantonEmployersPages(
         distDir: opts.distDir,
       });
 
-      const words = countHtmlBodyWords(html);
-      const outDir = np.join(opts.distDir, canonicalPath.replace(/^\/+/, ''));
-      if (words < MIN_INDEXABLE_WORDS) {
+      if (countHtmlBodyWords(html) < MIN_INDEXABLE_WORDS) {
         result.pagesSkippedForWordCount++;
-        // Same below-floor-bridge treatment as the cantonsSkipped loop below —
-        // a bare `continue` here (sibling bug class, see jobsSeoPagesPlugin.ts
-        // "Structural 404 fix" comment) leaves this locale's slot empty for a
-        // locale-partitioned CI build to fill with a different verdict.
         collector.add(np.join(outDir, 'index.html'), renderBelowFloorBridge(locale, cantonCode));
         result.bridgesWritten++;
         continue;
       }
       collector.add(np.join(outDir, 'index.html'), html);
       result.pagesWritten++;
-    }
-  }
-
-  // Below-floor cantons (recorded above) still get a noindex bridge to their
-  // salary-stats hub — never a silent drop of a page a prior build may have
-  // emitted and Google indexed.
-  for (const skipped of result.cantonsSkipped) {
-    for (const locale of LOCALES) {
-      const cantonSlug = getCantonUrlSlugLocal(slugFile, skipped.code, locale);
-      if (!cantonSlug) continue;
-      const canonicalPath = buildCantonEmployersPath(locale, cantonSlug);
-      const outDir = np.join(opts.distDir, canonicalPath.replace(/^\/+/, ''));
-      collector.add(np.join(outDir, 'index.html'), renderBelowFloorBridge(locale, skipped.code));
-      result.bridgesWritten++;
     }
   }
 
