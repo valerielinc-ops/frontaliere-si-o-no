@@ -34,6 +34,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
@@ -526,24 +527,6 @@ function routeOwnerChanges(beforeByKey, afterByKey, isAmbiguousIdentity) {
   const ownerChanged = [];
   const cantonLost = [];
   const cantonsOf = (holders) => new Set(holders.map((holder) => holder.canton).filter(Boolean));
-  const unknownRecordSnapshots = new WeakMap();
-  const unknownRecordSnapshot = (record) => {
-    let snapshot = unknownRecordSnapshots.get(record);
-    if (snapshot === undefined) {
-      snapshot = JSON.stringify(record);
-      unknownRecordSnapshots.set(record, snapshot);
-    }
-    return snapshot;
-  };
-  const unknownHolderCounts = (holders) => {
-    const counts = new Map();
-    for (const holder of holders) {
-      if (holder.identities.size > 0) continue;
-      const snapshot = unknownRecordSnapshot(holder.record);
-      counts.set(snapshot, (counts.get(snapshot) || 0) + 1);
-    }
-    return counts;
-  };
   for (const [routeKey, priorHolders] of beforeByKey) {
     const currentHolders = afterByKey.get(routeKey);
     if (!currentHolders) {
@@ -556,14 +539,20 @@ function routeOwnerChanges(beforeByKey, afterByKey, isAmbiguousIdentity) {
       .some((holder) => !currentHolders.some((current) =>
         sameProvenRouteOwner(holder.record, current.record, isAmbiguousIdentity)));
     // An identity-less holder cannot be matched to a different record through
-    // posting identity. Count exact record snapshots so a route collapsing
-    // from an unknown owner onto a known owner (or onto another unknown row)
-    // fails closed instead of silently deleting the only evidence of that
-    // holder.
-    const priorUnknownCounts = unknownHolderCounts(priorHolders);
-    const currentUnknownCounts = unknownHolderCounts(currentHolders);
-    const unknownHolderLost = [...priorUnknownCounts].some(([snapshot, count]) =>
-      (currentUnknownCounts.get(snapshot) || 0) < count);
+    // posting identity. Pair exact record values one-to-one so a route
+    // collapsing from an unknown owner onto a known owner (or another unknown
+    // row) fails closed instead of silently deleting its evidence. Deep
+    // comparison uses existing records directly and retains no full-record copies.
+    const unmatchedCurrentUnknown = currentHolders.filter((holder) => holder.identities.size === 0);
+    const unknownHolderLost = priorHolders
+      .filter((holder) => holder.identities.size === 0)
+      .some((prior) => {
+        const matchIndex = unmatchedCurrentUnknown.findIndex((current) =>
+          isDeepStrictEqual(prior.record, current.record));
+        if (matchIndex < 0) return true;
+        unmatchedCurrentUnknown.splice(matchIndex, 1);
+        return false;
+      });
     if (unknownHolderLost || (hadKnownOwner && everyPriorOwnerLost)) {
       ownerChanged.push(routeKey);
     }
