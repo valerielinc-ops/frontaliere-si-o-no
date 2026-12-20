@@ -2337,7 +2337,7 @@ const APPLICATION_CONCIERGE_SEO_KEYS: Readonly<Record<Locale, string>> = {
 };
 
 // «Incolla link»: the candidate pastes the address of a posting that is not in the catalogue. Its own page, apart
-// from the job board, with its own SEO keys; shipped noindex until the owner switches PASTE_LINK_APPLICATION on.
+// from the job board, has locale-specific SEO keys and remains indexable while the product entry is feature-gated.
 export const PASTE_LINK_APPLICATION_PATHS: Readonly<Record<Locale, string>> = {
   it: '/candidati-con-un-link',
   en: '/en/apply-with-a-link',
