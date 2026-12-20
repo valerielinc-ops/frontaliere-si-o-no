@@ -29,7 +29,7 @@ import {
   resolveSwissPostalCodePlace,
 } from '../swiss-locality-directory.mjs';
 import { normalizeSwissCantonCode, swissMunicipalityCantons } from '../target-swiss-locations.mjs';
-import { parseYoustyApprenticeshipHtml } from '../yousty-job-parser.mjs';
+import { attestYoustyApprenticeship, parseYoustyApprenticeshipHtml } from '../yousty-job-parser.mjs';
 
 const PHYSIOSWISS_ACCESSIBLE_TITLE_RX = /^Stellenanzeige\s+(.+?)\s+öffnen\.?$/iu;
 const EQE_COMPANY_KEY = 'eqe-ch';
@@ -461,6 +461,11 @@ export function extractRuntimeDetailFields(spec, html, url, opts = {}) {
       || eqeLocation.locationCandidates.length === 0;
   }
   if (spec?.platform === 'yousty.ch') {
+    if (spec.youstyCompanyProfile) {
+      const identity = attestYoustyApprenticeship(html, url, opts.recordUrl, spec);
+      if (!identity) throw new Error('Yousty: apprenticeship detail identity or year is unverified');
+      detail.youstyApprenticeshipId = identity;
+    }
     const yousty = parseYoustyApprenticeshipHtml(html, url);
     if (isSufficientVacancyDescription(yousty.description)) {
       detail.description = yousty.description;
