@@ -347,15 +347,15 @@ describe('the decision is actually WIRED into the close path', () => {
 
   it('comments are fetched lazily, for branch evidence or the recovered decision', () => {
     // Fetching for all 300 open issues on every pass would be the same reconciler with a
-    // 300x API bill. The two legitimate reads are the branch/PR fallback (which needs the
-    // failure scope) and the recovered decision (which needs the structural/chronic gates).
-    // Neither read runs on a normal red or pre-issue-green path; behaviour is pinned with
-    // a fake `gh` in tests/close-recovered-decision.test.ts.
+    // 300x API bill. The three legitimate reads cover crawler-site recovery, the branch/PR
+    // fallback (which needs the failure scope), and the recovered decision (which needs the
+    // structural/chronic gates). None runs on a normal red or pre-issue-green path; behaviour
+    // is pinned with a fake `gh` in tests/close-recovered-decision.test.ts.
     const classify = mainBody.indexOf('classifyDecidingRun(');
     const fetch = mainBody.indexOf('fetchIssueComments(');
     expect(classify).toBeGreaterThan(-1);
     expect(fetch).toBeGreaterThan(-1);
-    expect(mainBody.split('fetchIssueComments(').length - 1).toBe(2);
+    expect(mainBody.split('fetchIssueComments(').length - 1).toBe(3);
   });
 });
 
