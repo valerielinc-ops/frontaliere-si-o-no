@@ -35,19 +35,21 @@ const liveJobParityFixture = `<!doctype html>
 </html>`;
 const renderedJobParityFixture = `<!doctype html>
 <html lang=it><head><meta charset=utf-8></head><body>
-<section class=related><h2>Annunci correlati</h2><ul class=rul><li class=rj><a href="/cerca-lavoro-basilea/esempio/" class=rja>Titolo aggiornato</a></li><li class=rj><a href="/cerca-lavoro-basilea/altra-offerta/" class=rja>Altra offerta</a></li></ul></section>
+<section class=related><h2>Annunci correlati</h2><ul class=rul><li class=rj><a href="/cerca-lavoro-basilea/esempio/" class=rja>Titolo aggiornato</a></li></ul></section>
 </body>
 </html>`;
 const employerLink = '<p class=cbl><a href="/aziende/endress-hauser/">Endress+Hauser: offerte di lavoro &rarr;</a></p>';
 
 describe("jobs fast-publish parity diagnostics", () => {
-  it("compares the real page shape after the edge bootstrap and ignores only related jobs and the edge challenge", () => {
+  it("compares related job destinations after the edge bootstrap while ignoring snapshot labels and the edge challenge", () => {
     const fixedRender = renderedJobParityFixture.replace("<section", `${employerLink}\n<section`);
     const match = normalizeJobHtmlForParity(liveJobParityFixture, fixedRender);
     expect(match.live).toBe(match.rendered);
     expect(match.rendered).toContain("window.__ARTICLES_API_BASE__");
     expect(match.live).toContain(employerLink);
+    expect(match.live).toContain('<related-job-hrefs>["/cerca-lavoro-basilea/esempio/"]</related-job-hrefs>');
     expect(match.live).not.toContain("class=rj");
+    expect(match.live).not.toContain("Titolo precedente");
     expect(match.live).not.toContain("window.__CF$cv$params");
 
     const missingEmployer = normalizeJobHtmlForParity(liveJobParityFixture, renderedJobParityFixture);
@@ -59,6 +61,20 @@ describe("jobs fast-publish parity diagnostics", () => {
     );
     const changed = normalizeJobHtmlForParity(unrelatedScript, fixedRender);
     expect(changed.live).not.toBe(changed.rendered);
+  });
+
+  it("fails parity when a related job href is missing or points to a different destination", () => {
+    const fixedRender = renderedJobParityFixture.replace("<section", `${employerLink}\n<section`);
+    const missingHref = liveJobParityFixture.replace(' href="/cerca-lavoro-basilea/esempio/"', "");
+    const changedHref = liveJobParityFixture.replace(
+      "/cerca-lavoro-basilea/esempio/",
+      "/cerca-lavoro-basilea/diverso/",
+    );
+    const missingHrefParity = normalizeJobHtmlForParity(missingHref, fixedRender);
+    const changedHrefParity = normalizeJobHtmlForParity(changedHref, fixedRender);
+
+    expect(missingHrefParity.live).not.toBe(missingHrefParity.rendered);
+    expect(changedHrefParity.live).not.toBe(changedHrefParity.rendered);
   });
 
   it("reports the first UTF-8 byte, contextual snippets and changed blocks, and saves both versions", () => {

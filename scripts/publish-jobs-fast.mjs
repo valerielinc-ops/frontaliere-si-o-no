@@ -806,8 +806,16 @@ export function writeDryRunParityDiff(live, rendered, directory) {
 }
 
 export function normalizeJobHtmlForParity(live, rendered) {
-  // Retain every byte outside the renderer-owned list of related vacancies.
-  const related = /<section class=(?:"related"|related)><h2>[^<]*<\/h2><ul class=(?:"rul"|rul)>[\s\S]*?<\/ul><\/section>/u;
+  // Related-job titles are snapshot data, but their destinations are internal links
+  // owned by the renderer contract and must remain part of the parity comparison.
+  const related = /<section class=(?:"related"|related)><h2>[^<]*<\/h2><ul class=(?:"rul"|rul)>[\s\S]*?<\/ul><\/section>/gu;
+  const normalizeRelatedLinks = (html) => html.replace(related, (section) => {
+    const hrefs = Array.from(
+      section.matchAll(/<a\b[^>]*?\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/giu),
+      ([, doubleQuoted, singleQuoted, unquoted]) => doubleQuoted ?? singleQuoted ?? unquoted,
+    );
+    return `<related-job-hrefs>${JSON.stringify(hrefs)}</related-job-hrefs>`;
+  });
   const liveWithoutChallenge = live.replace(/<script>([\s\S]*?)<\/script>/giu, (script, body, offset) => {
     const rest = live.slice(offset + script.length);
     return /^\s*<\/body>/iu.test(rest) &&
@@ -821,7 +829,7 @@ export function normalizeJobHtmlForParity(live, rendered) {
   const edgeRendered = head && isArticlesApiBaseInjectionActive()
     ? rendered.slice(0, head.end) + articlesApiBaseScriptTag() + rendered.slice(head.end)
     : rendered;
-  return { live: liveWithoutChallenge.replace(related, ""), rendered: edgeRendered.replace(related, "") };
+  return { live: normalizeRelatedLinks(liveWithoutChallenge), rendered: normalizeRelatedLinks(edgeRendered) };
 }
 
 async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offloadedDist, tempDir) {
