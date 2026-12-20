@@ -146,11 +146,12 @@ export function fetchOutcomeAllowsStampedEmpty(value) {
  *
  * Only a successful, plausible observation of the source may: it listed at
  * least one job, reported no failed fetch (transport error, timeout, block,
- * retry budget exhausted, feed outage, selector drift) and counted no failed
- * request (`fetchFailureCount` absent means none was reported). Anything else says nothing about whether the missing jobs are still
- * on the source, so the merge keeps them with their streak UNCHANGED (neither
- * advanced nor cleared). The reading is fail-closed: an outcome outside the
- * vocabulary is a producer bug and does not count either.
+ * retry budget exhausted, feed outage, selector drift, or `robots_disallowed`)
+ * and counted no failed request (`fetchFailureCount` absent means none was
+ * reported). Anything else says nothing about whether the missing jobs are
+ * still on the source, so the merge keeps them with their streak UNCHANGED
+ * (neither advanced nor cleared). The reading is fail-closed: an outcome
+ * outside the vocabulary is a producer bug and does not count either.
  *
  * @param {{ observedCount?: unknown, fetchOutcome?: unknown, fetchFailureCount?: unknown }} [run]
  * @returns {boolean}
@@ -233,7 +234,8 @@ export function abortKindForFetchOutcome(value) {
 }
 
 /**
- * Both kinds are early exits at the fetch boundary, despite different evidence.
+ * These typed kinds are early exits at the fetch boundary despite different
+ * evidence. `robots-disallowed` means policy blocked the request before HTTP.
  *
  * @param {unknown} value
  * @returns {boolean}
