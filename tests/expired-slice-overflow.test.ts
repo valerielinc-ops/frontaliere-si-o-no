@@ -192,7 +192,7 @@ describe('expired slice overflow', () => {
       url: 'https://example.test/jobs/buchs-sg',
       slug: 'other-role-buchs',
       slugByLocale: { it: 'other-role-buchs' },
-      previousSlugs: [slug],
+      previousSlugsByLocale: { it: [slug] },
       title: 'Role in Buchs SG',
       location: 'Buchs',
       canton: 'SG',

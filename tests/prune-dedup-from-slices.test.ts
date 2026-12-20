@@ -169,4 +169,18 @@ describe('prune-dedup-from-slices route inheritance', () => {
     expect(inheritPrunedRoutes(survivor, pruned)).toBe(false);
     expect(survivor).toEqual(before);
   });
+
+  it('refuses an unknown canton transfer without changing the survivor', () => {
+    const slug = 'buchs-shared-opening';
+    const pruned = denner('https://jobs.denner.ch/12345', { it: slug }, {
+      location: 'Buchs', postalCode: '5033', canton: '??',
+    });
+    const survivor = denner('https://www.jobs.ch/en/vacancies/detail/abc/', { it: slug }, {
+      location: 'Buchs', postalCode: '9470', canton: 'SG',
+    });
+    const before = structuredClone(survivor);
+
+    expect(inheritPrunedRoutes(survivor, pruned)).toBe(false);
+    expect(survivor).toEqual(before);
+  });
 });

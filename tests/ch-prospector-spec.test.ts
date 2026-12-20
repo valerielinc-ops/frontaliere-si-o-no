@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { buildArchivedJobPosting, resolveArchivedEmployer } from '../build-plugins/shared/archivedJobPosting';
 import { assembleExpiredJobs, normalizeParsedJobsForSlice } from '../scripts/assemble-jobs-dataset.mjs';
 import { carryReplacedExpiredEntry, localeRouteKeys, writeSliceWithArchiveProjection } from '../scripts/lib/expired-jobs-archive.mjs';
+import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { isHeldFromPublication, publishedOnNextDeploy } from '../scripts/lib/translation-publication-hold.mjs';
 import { fetchAllChJobs, reconcileTalentEmployerEvidence } from '../scripts/lib/ch-job-parser.mjs';
 import { clearPoliteFetchStateForTests } from '../scripts/lib/prospector/polite-fetch.mjs';
@@ -123,6 +124,7 @@ const stored = (id: string) => ({
   id: `ch-${id}`, title: 'Archived vacancy', slug: `vault-${id}`,
   previousSlugsByLocale: { it: [`historic-${id}`] },
   company: 'Global Sana', companyKey: 'ch', url: relatedUrl(id), location: 'Zürich',
+  canton: 'ZH',
 });
 const archive = (job: ReturnType<typeof stored>) => ({
   ...job, sourceIdentity: `url:${job.url}`, expiredAt: date(20),
@@ -304,7 +306,9 @@ describe('Talent.com employer reconciliation', () => {
     writeFileSync(aggregatePath, JSON.stringify([{ ...historical, previousSlugsByLocale: { it: ['extra-cached-route'] } }]));
     const rows = assembleExpiredJobs({ sliceDir: expiredDir, aggregatePath });
     expect(rows).toHaveLength(1);
-    expect(localeRouteKeys(rows?.[0])).toContain('it:extra-cached-route');
+    expect(localeRouteKeys(rows?.[0])).toContain(
+      jobDetailOwnershipPathsFor('it', 'extra-cached-route', rows?.[0], { expired: true })?.paths[0],
+    );
     const employer = resolveArchivedEmployer(rows?.[0], historical);
     expect(employer).toEqual({ company: '', companyKey: '' });
     expect(buildArchivedJobPosting(rows?.[0], 'Closed vacancy', {

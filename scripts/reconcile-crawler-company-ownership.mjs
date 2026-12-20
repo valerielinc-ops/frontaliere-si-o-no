@@ -45,6 +45,7 @@ import { readJsonFile } from './lib/read-large-json.mjs';
 import {
   collapseDuplicateRouteEntries,
   isDistinctRouteOwnershipRefusal,
+  isUnresolvedRouteOwnershipRefusal,
   localeRouteKeys,
   normalizeExpiredAtEntries,
   repairExpiredRoutesWithinArchive,
@@ -276,6 +277,8 @@ export function mergeRetiredCrawlerArchive(canonicalJobs, retiredJobs, canonical
     } catch (error) {
       if (isDistinctRouteOwnershipRefusal(error)) {
         routeOwnershipRefused += 1;
+      } else if (isUnresolvedRouteOwnershipRefusal(error)) {
+        routeOwnershipRefused += 1;
       } else if (isLegacyRouteCapRefusal(error)) {
         capRefused += 1;
       } else {
@@ -389,7 +392,7 @@ export function mergeRetiredCrawlerJobs(canonicalJobs, retiredJobs, canonicalKey
         slugsTransferred += transferSlugHistory(survivor, retired);
         collapsed += 1;
       } catch (error) {
-        if (!isDistinctRouteOwnershipRefusal(error)) throw error;
+        if (!isDistinctRouteOwnershipRefusal(error) && !isUnresolvedRouteOwnershipRefusal(error)) throw error;
         out.push({
           ...retired,
           company: canonicalTemplate.company || retired.company,
@@ -436,7 +439,7 @@ export function transferOverlappingJobs(sourceJobs, targetJobs, predicate = () =
       slugsTransferred += transferSlugHistory(target, source);
       moved += 1;
     } catch (error) {
-      if (!isDistinctRouteOwnershipRefusal(error)) throw error;
+      if (!isDistinctRouteOwnershipRefusal(error) && !isUnresolvedRouteOwnershipRefusal(error)) throw error;
       kept.push(source);
     }
   }
@@ -464,7 +467,7 @@ export function transferOwnedJobs(sourceJobs, targetJobs, targetKey, predicate) 
       try {
         slugsTransferred += transferSlugHistory(target, source);
       } catch (error) {
-        if (!isDistinctRouteOwnershipRefusal(error)) throw error;
+        if (!isDistinctRouteOwnershipRefusal(error) && !isUnresolvedRouteOwnershipRefusal(error)) throw error;
         kept.push(source);
         continue;
       }

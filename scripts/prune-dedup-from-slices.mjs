@@ -47,6 +47,7 @@ import {
 import {
   archiveRemovedJobsToSlice,
   isDistinctRouteOwnershipRefusal,
+  isUnresolvedRouteOwnershipRefusal,
   transferSlugHistory,
 } from './lib/expired-jobs-archive.mjs';
 import { isLegacyRouteCapRefusal } from './lib/dedicated-crawler-common.mjs';
@@ -135,7 +136,9 @@ export function inheritPrunedRoutes(survivor, pruned) {
   try {
     transferSlugHistory(candidate, pruned, 'prune-dedup-from-slices');
   } catch (error) {
-    if (isLegacyRouteCapRefusal(error) || isDistinctRouteOwnershipRefusal(error)) return false;
+    if (isLegacyRouteCapRefusal(error)) return false;
+    if (isDistinctRouteOwnershipRefusal(error)) return false;
+    if (isUnresolvedRouteOwnershipRefusal(error)) return false;
     throw error;
   }
   for (const key of Object.keys(survivor)) delete survivor[key];

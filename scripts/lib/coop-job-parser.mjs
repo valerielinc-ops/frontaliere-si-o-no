@@ -26,7 +26,11 @@ import {
   fetchFollowingValidatedRedirects,
 } from './prospector/public-fetch-policy.mjs';
 import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
-import { isDistinctRouteOwnershipRefusal, transferSlugHistory } from './expired-jobs-archive.mjs';
+import {
+  isDistinctRouteOwnershipRefusal,
+  isUnresolvedRouteOwnershipRefusal,
+  transferSlugHistory,
+} from './expired-jobs-archive.mjs';
 import { isLegacyRouteCapRefusal } from './dedicated-crawler-common.mjs';
 
 function normalizeSpace(value = '') {
@@ -603,6 +607,7 @@ function absorbRepublishedRoutes(keeper, removed) {
   } catch (error) {
     if (isLegacyRouteCapRefusal(error)) return { transferred: 0, capRefusal: error };
     if (isDistinctRouteOwnershipRefusal(error)) return { transferred: 0, capRefusal: null, routeOwnershipRefusal: error };
+    if (isUnresolvedRouteOwnershipRefusal(error)) return { transferred: 0, capRefusal: null, routeOwnershipRefusal: error };
     throw error;
   }
 

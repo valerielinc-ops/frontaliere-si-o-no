@@ -10,6 +10,7 @@ import {
 } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { decontaminateEntries, decontaminateJobs } from '../scripts/decontaminate-prev-slugs.mjs';
 import { localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
+import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { snapshotSlugCorpus } from '../scripts/lib/slug-regeneration-proof.mjs';
 
 // A flat `previousSlugs` entry with no locale bucket is served under all four
@@ -29,8 +30,12 @@ const job = (extra: Record<string, unknown> = {}): any => ({
   url: 'https://jobs.example.com/posting/acme-1',
   slug: ACTIVE.it,
   slugByLocale: { ...ACTIVE },
+  canton: 'TI',
   ...extra,
 });
+
+const routeFor = (record: any, locale: string, slug: string): string | undefined =>
+  jobDetailOwnershipPathsFor(locale, slug, record, { expired: record.expiredAt !== undefined })?.paths[0];
 
 const lost = (before: Set<string>, after: Set<string>): string[] =>
   [...before].filter((route) => !after.has(route));
@@ -116,7 +121,7 @@ describe('flat-only previous slug that is one locale active slug', () => {
     expect(isSelfCanonicalPreviousSlug(record, 'en', ACTIVE.it)).toBe(false);
     decontaminateJobs([record]);
 
-    expect(localeRouteKeys(record)).toContain(`en:${ACTIVE.it}`);
+    expect(localeRouteKeys(record)).toContain(routeFor(record, 'en', ACTIVE.it));
   });
 
   for (const [shape, history] of [
@@ -126,7 +131,7 @@ describe('flat-only previous slug that is one locale active slug', () => {
     it(`keeps the Italian route of an expired record whose master is not its Italian slug (${shape})`, () => {
       const record = job({ slug: ACTIVE.de, expiredAt: new Date().toISOString(), ...structuredClone(history) });
       const before = localeRouteKeys(record);
-      expect(before).toContain(`it:${ACTIVE.de}`);
+      expect(before).toContain(routeFor(record, 'it', ACTIVE.de));
 
       cleanPreviousSlugsPerLocale(record);
 
@@ -193,15 +198,18 @@ describe('flat-only previous slug that is one locale active slug', () => {
     const foreign = `route-of-the-other-posting-${stableSlugHash(owner)}`;
     const claimant = job({ previousSlugs: [foreign, ACTIVE.de] });
     const own = localeRouteKeys(claimant);
-    for (const locale of LOCALES) own.delete(`${locale}:${foreign}`);
+    for (const locale of LOCALES) {
+      const route = routeFor(claimant, locale, foreign);
+      if (route) own.delete(route);
+    }
 
     const result = decontaminateEntries([{ filePath: null, slice: { jobs: [claimant, owner] } }], { apply: false });
 
     expect(result.moved).toBe(1);
     expect(lost(own, localeRouteKeys(claimant))).toEqual([]);
     for (const locale of LOCALES) {
-      expect(localeRouteKeys(claimant)).not.toContain(`${locale}:${foreign}`);
-      expect(localeRouteKeys(owner)).toContain(`${locale}:${foreign}`);
+      expect(localeRouteKeys(claimant)).not.toContain(routeFor(claimant, locale, foreign));
+      expect(localeRouteKeys(owner)).toContain(routeFor(owner, locale, foreign));
     }
   });
 
@@ -219,8 +227,8 @@ describe('flat-only previous slug that is one locale active slug', () => {
 
     decontaminateEntries([{ filePath: null, slice: { jobs: [claimant, owner] } }], { apply: false });
 
-    expect(localeRouteKeys(claimant)).not.toContain(`it:${master}`);
-    expect(localeRouteKeys(owner)).toContain(`it:${master}`);
+    expect(localeRouteKeys(claimant)).not.toContain(routeFor(claimant, 'it', master));
+    expect(localeRouteKeys(owner)).toContain(routeFor(owner, 'it', master));
   });
 
   // The reader matches a flat value against the buckets byte for byte, so the
@@ -235,6 +243,7 @@ describe('flat-only previous slug that is one locale active slug', () => {
       const record: any = {
         slug: 'master',
         slugByLocale: { it: 'it-new', en: route, de: 'de-new', fr: 'fr-new' },
+        canton: 'TI',
         previousSlugs: [flat],
         previousSlugsByLocale: { en: [bucketed] },
       };
@@ -271,13 +280,14 @@ describe('flat-only previous slug that is one locale active slug', () => {
       expect(getPreviousSlugsForLocale(record, locale)).toEqual([]);
     }
     const before = localeRouteKeys(record);
-    expect([...before].filter((route) => route.endsWith(':old'))).toEqual(['en:old']);
+    const enRoute = routeFor(record, 'en', 'old');
+    expect([...before].filter((route) => route.endsWith('/old/'))).toEqual([enRoute]);
 
     for (const pass of [1, 2]) {
       cleanPreviousSlugsPerLocale(record);
 
       expect({ pass, lost: lost(before, localeRouteKeys(record)) }).toEqual({ pass, lost: [] });
-      expect([...localeRouteKeys(record)].filter((route) => route.endsWith(':old'))).toEqual(['en:old']);
+      expect([...localeRouteKeys(record)].filter((route) => route.endsWith('/old/'))).toEqual([enRoute]);
     }
   });
 

@@ -1198,6 +1198,45 @@ describe('issue #6759 reconciliation', () => {
     expect(owned.moved).toBe(0);
   });
 
+  it('keeps unresolved canton owners separate without aborting reconciliation consumers', () => {
+    const known = { ...job('canonical', 'same', 'shared-route'), canton: 'AG', location: 'Buchs' };
+    const unknown = { ...job('retired', 'same', 'shared-route'), canton: '??', location: 'Buchs' };
+    known.id = 'shared-posting';
+    unknown.id = 'shared-posting';
+    known.url = 'https://jobs.example/shared/one';
+    unknown.url = known.url;
+
+    const retired = mergeRetiredCrawlerJobs([known], [unknown], 'canonical');
+    expect(retired.jobs).toHaveLength(2);
+    expect(retired.collapsed).toBe(0);
+    expect(retired.rehomed).toBe(1);
+    expect(retired.jobs.map((entry) => entry.canton)).toEqual(['AG', '??']);
+    expect(localeRouteKeys(retired.jobs[0])).toContain(routeKey('it', 'shared-route', 'AG'));
+    expect(localeRouteKeys(retired.jobs[1])).toContain('unresolved:["it","shared-route"]');
+
+    const overlapping = transferOverlappingJobs([unknown], [known]);
+    expect(overlapping.sourceJobs).toEqual([unknown]);
+    expect(overlapping.targetJobs).toEqual([known]);
+    expect(overlapping.moved).toBe(0);
+
+    const owned = transferOwnedJobs([unknown], [known], 'canonical', () => true);
+    expect(owned.sourceJobs).toEqual([unknown]);
+    expect(owned.targetJobs).toEqual([known]);
+    expect(owned.moved).toBe(0);
+  });
+
+  it('keeps unresolved expired-route components separate and reports them apart from cap refusals', () => {
+    const first = { ...job('canonical', 'same', 'shared-route'), canton: '??', location: 'Buchs' };
+    const second = { ...job('retired', 'same', 'shared-route'), canton: 'XX', location: 'Buchs' };
+
+    const result = mergeRetiredCrawlerArchive([first], [second], 'canonical');
+    expect(result.jobs).toHaveLength(2);
+    expect(result.routeOwnershipRefused).toBe(1);
+    expect(result.capRefused).toBe(0);
+    expect(result.jobs.map((entry) => entry.canton)).toEqual(['??', 'XX']);
+    expect(result.jobs.every((entry) => localeRouteKeys(entry).has('unresolved:["it","shared-route"]'))).toBe(true);
+  });
+
   it('keeps a retired archive component split when one locale slug has distinct canton paths', () => {
     const ag = {
       ...job('canonical', 'same', 'shared-route'),
