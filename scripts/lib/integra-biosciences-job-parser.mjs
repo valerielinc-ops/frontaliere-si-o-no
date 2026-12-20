@@ -280,58 +280,71 @@ function parseListingTableSnapshot(html = '') {
   let unclassifiedRows = 0;
   if (!html || html.length < 100) return { jobs, unclassifiedRows };
 
-  // Match each table row in the tbody
-  const rowRegex = /<tr>\s*([\s\S]*?)<\/tr>/g;
-  let match;
+  // Legacy fallback pages can contain unrelated tables (for example a
+  // one-cell footer). Only inspect Drupal Views tables that carry the listing
+  // field markers; once a table is identified as the vacancy table, keep
+  // counting every data row so a malformed vacancy cannot look like a
+  // complete snapshot. A row-only fragment is kept for the parser's callers
+  // and tests that pass a table body without its outer <table> element.
+  const tableRegex = /<table\b[^>]*>[\s\S]*?<\/table\s*>/gi;
+  const tables = [...html.matchAll(tableRegex)].map(([table]) => table);
+  const containers = tables.length
+    ? tables.filter((table) => /\bviews-field(?:-[\w-]+)?\b/i.test(table))
+    : [html];
 
-  while ((match = rowRegex.exec(html)) !== null) {
-    const row = match[1];
+  for (const container of containers) {
+    const rowRegex = /<tr\b[^>]*>\s*([\s\S]*?)<\/tr\s*>/gi;
+    let match;
 
-    // Skip header rows (contain <th>)
-    if (row.includes('<th')) continue;
-    if (!/<td\b/i.test(row)) continue;
+    while ((match = rowRegex.exec(container)) !== null) {
+      const row = match[1];
 
-    // Extract title and link from the title cell
-    const titleCellMatch = row.match(
-      /<td[^>]*views-field-title[^>]*>\s*<a\s+href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/
-    );
-    if (!titleCellMatch) {
-      unclassifiedRows += 1;
-      continue;
+      // Skip header rows (contain <th>)
+      if (/<th\b/i.test(row)) continue;
+      if (!/<td\b/i.test(row)) continue;
+
+      // Extract title and link from the title cell
+      const titleCellMatch = row.match(
+        /<td[^>]*views-field-title[^>]*>\s*<a\s+href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i
+      );
+      if (!titleCellMatch) {
+        unclassifiedRows += 1;
+        continue;
+      }
+
+      let detailPath = titleCellMatch[1];
+      const title = normalizeSpace(stripHtml(titleCellMatch[2]));
+
+      if (!title || title.length < 3) {
+        unclassifiedRows += 1;
+        continue;
+      }
+
+      // Normalize the detail URL (remove Wayback Machine prefix if present)
+      detailPath = detailPath.replace(/^\/web\/\d+\//, '');
+      if (detailPath.startsWith('/')) {
+        detailPath = `${BASE_URL}${detailPath}`;
+      }
+
+      // Extract business area
+      const areaMatch = row.match(
+        /<td[^>]*views-field-field-business-area[^>]*>([\s\S]*?)<\/td>/i
+      );
+      const businessArea = areaMatch ? normalizeSpace(stripHtml(areaMatch[1])) : '';
+
+      // Extract country
+      const countryMatch = row.match(
+        /<td[^>]*views-field-field-job-country[^>]*>([\s\S]*?)<\/td>/i
+      );
+      const country = countryMatch ? normalizeSpace(stripHtml(countryMatch[1])) : '';
+
+      jobs.push({
+        title,
+        detailUrl: detailPath,
+        businessArea,
+        country,
+      });
     }
-
-    let detailPath = titleCellMatch[1];
-    const title = normalizeSpace(stripHtml(titleCellMatch[2]));
-
-    if (!title || title.length < 3) {
-      unclassifiedRows += 1;
-      continue;
-    }
-
-    // Normalize the detail URL (remove Wayback Machine prefix if present)
-    detailPath = detailPath.replace(/^\/web\/\d+\//, '');
-    if (detailPath.startsWith('/')) {
-      detailPath = `${BASE_URL}${detailPath}`;
-    }
-
-    // Extract business area
-    const areaMatch = row.match(
-      /<td[^>]*views-field-field-business-area[^>]*>([\s\S]*?)<\/td>/
-    );
-    const businessArea = areaMatch ? normalizeSpace(stripHtml(areaMatch[1])) : '';
-
-    // Extract country
-    const countryMatch = row.match(
-      /<td[^>]*views-field-field-job-country[^>]*>([\s\S]*?)<\/td>/
-    );
-    const country = countryMatch ? normalizeSpace(stripHtml(countryMatch[1])) : '';
-
-    jobs.push({
-      title,
-      detailUrl: detailPath,
-      businessArea,
-      country,
-    });
   }
 
   return { jobs, unclassifiedRows };

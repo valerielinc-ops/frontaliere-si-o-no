@@ -696,16 +696,29 @@ describe('INTEGRA Biosciences — jobsAllData listing and Umantis detail pages',
     expect(fetchDetail).toHaveBeenCalled();
   });
 
-  it('rejects unclassified fallback-table rows instead of publishing the recognized prefix', async () => {
+  it('rejects unclassified vacancy-table rows instead of publishing the recognized prefix', async () => {
     const valid = '<tr><td headers="view-title-table-column" class="views-field views-field-title"><a href="/global/en/careers/engineer">Engineer</a></td>'
       + '<td class="views-field-field-job-country">Switzerland</td></tr>';
-    const unknown = '<tr><td class="views-field-field-job-country">Switzerland</td></tr>';
+    const unknown = '<tr><td>Unclassified vacancy</td></tr>';
     const listing = `<html><body><table><tbody>${valid}${unknown}</tbody></table></body></html>`;
 
     await expect(fetchAllIntegraBiosciencesJobs({
       fetchListing: async () => listing,
       fetchDetail: async () => DETAIL_EN,
     })).rejects.toMatchObject({ specListingFailure: true });
+  });
+
+  it('ignores unrelated footer tables when reading a valid fallback listing', async () => {
+    const valid = '<tr><td headers="view-title-table-column" class="views-field views-field-title"><a href="/global/en/careers/engineer">Engineer</a></td>'
+      + '<td class="views-field-field-job-country">Switzerland</td></tr>';
+    const listing = `<html><body><table><tbody>${valid}</tbody></table><table><tbody><tr><td>footer</td></tr></tbody></table></body></html>`;
+
+    const jobs = await fetchAllIntegraBiosciencesJobs({
+      fetchListing: async () => listing,
+      fetchDetail: async () => DETAIL_EN,
+    });
+
+    expect(jobs.map((job) => job.title)).toEqual(['Engineer']);
   });
 
   it('rejects a vacancy-array row with unknown country instead of proving an empty Swiss listing', async () => {
