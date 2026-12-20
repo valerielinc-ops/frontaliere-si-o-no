@@ -53,7 +53,7 @@ interface AssistedApplicationOrder {
   paymentOption?: 'now' | 'on_submission' | string;
   /** «Paga dopo»: the card registration; `pending` until the server has seen SumUp confirm it. */
   paymentAuthorization?: { amountCents?: number };
-  submissionCharge?: { fallbackCheckoutAt?: number; dunning?: { closedAt?: number } };
+  submissionCharge?: { fallbackCheckoutAt?: number; dunning?: { closedAt?: number; closeReason?: string } };
   cardSetup?: { status?: string } | null;
   submissionStatus?: string;
   automationState?: string;
@@ -199,7 +199,7 @@ export default function AssistedApplicationUpload({
   const [order, setOrder] = useState<AssistedApplicationOrder | null>(null);
   // «Paga dopo»: the 5.99 € charge after sending was refused; the fee is paid here with a normal checkout.
   const chargeFailed = order?.paymentOption === 'on_submission' && !['withdrawn', 'refunded', 'closed'].includes(order.submissionStatus || '')
-    && !order.submissionCharge?.dunning?.closedAt
+    && (!order.submissionCharge?.dunning?.closedAt || order.submissionCharge.dunning.closeReason === 'owner_kept')
     && (order.paymentStatus === 'charge_failed' || (order.paymentStatus === 'authorized'
       && Boolean(order.submissionCharge?.fallbackCheckoutAt)));
   const onSubmissionAmountCents = order?.paymentAuthorization?.amountCents || ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS;
@@ -1118,7 +1118,7 @@ export default function AssistedApplicationUpload({
           </div>
         )}
       </section>
-      {sumUpPayment && (
+      {sumUpPayment && order?.submissionStatus !== 'withdrawn' && (
         <SumUpPaymentWidget
           checkoutId={sumUpPayment.checkoutId}
           locale={locale}

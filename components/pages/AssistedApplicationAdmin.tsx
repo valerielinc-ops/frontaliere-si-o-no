@@ -25,6 +25,7 @@ import {
   refundAssistedApplicationDuplicate,
   releaseAssistedApplicationCharge,
   updateAssistedApplicationStatus,
+  runAutomationAdminAction,
   type AssistedApplicationCandidateView,
   type AssistedApplicationAdminOrder,
   type AssistedApplicationAdminStatus,
@@ -587,6 +588,26 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
     }
   };
 
+  const withdrawalQueue = orders.filter(({ unpaidWithdrawal: entry }) =>
+    entry && (['due', 'sending', 'unknown'].includes(entry.status) || entry.paymentAfterWithdrawalAt));
+  const actOnWithdrawal = async (orderId: string, action: 'automationSendUnpaidWithdrawal' | 'automationMarkUnpaidWithdrawal' | 'automationKeepUnpaidWithdrawal') => {
+    if (!user || pendingAction) return;
+    setPendingAction(orderId);
+    try {
+      const result = await runAutomationAdminAction(user, orderId, action);
+      await loadOrders(true);
+      if (result.status === 'paid_before_withdrawal') {
+        setMessage({ ok: true, text: 'Quota saldata. La candidatura resta inviata.' });
+      } else if (['email_unavailable', 'order_purged', 'not_due'].includes(String(result.status))) {
+        setMessage({ ok: false, text: 'L’azione non è più disponibile per questa candidatura.' });
+      }
+    } catch {
+      setMessage({ ok: false, text: 'Impossibile aggiornare il ritiro. Aggiorna la coda per controllare lo stato.' });
+    } finally {
+      setPendingAction(null);
+    }
+  };
+
   // Every candidate's data, the automation panel included: never in a session replay.
   return (
     <section className={`${REPLAY_PRIVATE_CLASS} space-y-5`} {...REPLAY_PRIVATE_ATTRS} aria-labelledby="assisted-application-admin-title">
@@ -619,6 +640,40 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
         <div role="status" className={`rounded-stripe border px-4 py-3 text-sm ${message.ok ? 'border-success-border bg-success-subtle text-success' : 'border-danger-border bg-danger-subtle text-danger'}`}>
           {message.text}
         </div>
+      )}
+
+      {withdrawalQueue.length > 0 && (
+        <section aria-labelledby="unpaid-withdrawal-title" className="space-y-3">
+          <h3 id="unpaid-withdrawal-title" className="font-semibold text-heading">Ritiro per quota non pagata</h3>
+          {withdrawalQueue.map(order => {
+            const entry = order.unpaidWithdrawal!;
+            const deadline = order.submissionCharge?.deadlineAt;
+            const actions = [
+              ...(entry.channel === 'email' ? [['automationSendUnpaidWithdrawal', 'Invia il ritiro'] as const] : []),
+              ['automationMarkUnpaidWithdrawal', 'Segna come ritirata'] as const,
+              ['automationKeepUnpaidWithdrawal', 'Non ritirare'] as const,
+            ];
+            return (
+              <article key={order.orderId} className="min-w-0 space-y-2 rounded-stripe border border-edge bg-surface p-3 text-sm">
+                <h4 className="break-words font-semibold text-heading">{order.companyName} · {order.jobTitle}</h4>
+                <p>Invio {order.submittedAt ? new Date(order.submittedAt).toLocaleDateString('it-IT') : '—'} · Scadenza {deadline ? new Date(deadline).toLocaleDateString('it-IT') : '—'} · Tentativi {order.submissionCharge?.attempt ?? 0}</p>
+                {entry.paymentAfterWithdrawalAt && <p role="status">Pagamento ricevuto dopo il ritiro.</p>}
+                {entry.status === 'sending' && <p role="status">Invio in corso.</p>}
+                {entry.status === 'unknown' && <p role="status">Esito dell’invio sconosciuto. Verifica se il ritiro è arrivato al datore.</p>}
+                {entry.status === 'due' && <>
+                  <p className="whitespace-pre-wrap break-words">{entry.preview}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {actions.map(([action, label]) => (
+                      <button key={action} type="button" disabled={Boolean(pendingAction)}
+                        className="min-h-11 rounded-stripe border border-edge px-3 font-medium text-heading focus-visible:outline-accent"
+                        onClick={() => { void actOnWithdrawal(order.orderId, action); }}>{label}</button>
+                    ))}
+                  </div>
+                </>}
+              </article>
+            );
+          })}
+        </section>
       )}
 
       {!loading && (

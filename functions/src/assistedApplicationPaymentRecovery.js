@@ -80,7 +80,8 @@ function paymentProviderFor(order) {
  * It uses the submission charge notification schedule and remains resumable.
  */
 function isFailedChargeOrder(order) {
-  return hasUnpaidSubmissionDecline(order) && (order.paymentStatus === 'charge_failed' || Boolean(order.submissionCharge?.fallbackCheckoutAt));
+  return (hasUnpaidSubmissionDecline(order) || (order?.unpaidWithdrawal?.status === 'kept'
+    && ['authorized', 'charge_failed'].includes(order.paymentStatus))) && (order.paymentStatus === 'charge_failed' || Boolean(order.submissionCharge?.fallbackCheckoutAt));
 }
 
 function isPendingPaymentOrder(order) {
@@ -732,6 +733,9 @@ export async function handleResumeAssistedApplicationPayment(
   }
   if (order.paymentStatus === 'paid') {
     return { status: 200, body: { ok: true, status: 'paid', orderId, url: buildOrderPageUrl(order, orderId) } };
+  }
+  if (order.unpaidWithdrawal?.status === 'sent') {
+    return { status: 409, body: { ok: false, error: 'payment_not_resumable' } };
   }
   const failedCharge = isFailedChargeOrder(order) && Boolean(order.sumupCheckoutId);
   if (!failedCharge && !isPendingPaymentOrder(order) && !VALID_PAYMENT_FAILURES.has(String(order.paymentFailureReason || ''))) {

@@ -1,0 +1,136 @@
+import { describe, expect, it, vi } from 'vitest';
+import { createMemoryFirestore } from './helpers/memoryFirestore';
+import {
+  actOnUnpaidWithdrawal, employerWithdrawalText, markUnpaidWithdrawalDue,
+} from '../functions/src/assistedApplicationUnpaidWithdrawal.js';
+import { followupRefFor } from '../functions/src/assistedApplicationFollowup.js';
+
+import { handleAssistedApplicationWebhookEvent } from '../functions/src/assistedApplicationCheckout.js';
+import { payOnSubmissionStanding } from '../functions/src/assistedApplicationCardSetup.js';
+import { buildCustomerEmail, payLaterEmailTransitions } from '../functions/src/assistedApplicationNotifications.js';
+
+const nowMs = Date.now();
+const orderId = 'alpenblick';
+const actor = 'owner:owner@example.test';
+const originalId = '<application@example.test>';
+
+function fixture({ messageId = originalId, email = true, deadlineAt = nowMs, paymentStatus = 'charge_failed' } = {}) {
+  const orderPath = `assisted_applications/${orderId}`;
+  const { db } = createMemoryFirestore({
+    [orderPath]: {
+      userId: 'test-candidate', paymentOption: 'on_submission', paymentStatus,
+      paymentProvider: 'sumup', sumupCheckoutId: 'checkout-test', expectedAmountCents: 599,
+      paymentAuthorization: { amountCents: 599 }, submissionStatus: 'submitted', chargePending: true,
+      submittedAt: nowMs - 15 * 86400000, companyName: 'Alpenblick Hotels', jobTitle: 'Commis de cuisine',
+      applicantName: 'Ada Example', applicantEmail: 'ada@example.test',
+      submissionCharge: { dunning: { deadlineAt } },
+    },
+  });
+  const runTransaction = db.runTransaction.bind(db);
+  let tail: Promise<unknown> = Promise.resolve();
+  db.runTransaction = callback => {
+    const result = tail.then(() => runTransaction(callback));
+    tail = result.catch(() => undefined);
+    return result;
+  };
+  const ref = db.collection('assisted_applications').doc(orderId);
+  const followup = followupRefFor(db, orderId);
+  return { db, ref, followup, setup: () => email
+    ? followup.set({ to: 'hiring@example.test', messageId, subject: 'Application', state: 'scheduled' })
+    : Promise.resolve() };
+}
+
+describe('unpaid application withdrawal', () => {
+  it.each(['it', 'de', 'fr', 'en'])('uses fixed employer copy in %s', language => {
+    const text = employerWithdrawalText({ language, role: 'Commis de cuisine', sentDate: '15/12', name: 'Ada Example' });
+    expect(text).toContain('Commis de cuisine');
+    expect(text).toContain('15/12');
+    expect(text).toContain('Ada Example');
+    expect(text).not.toMatch(/pagamento|payment|Zahlung|paiement/i);
+  });
+
+  it.each([{ deadlineAt: nowMs + 1 }, { paymentStatus: 'paid' }])('skips $paymentStatus before qualification', async options => {
+    const { db, ref } = fixture(options);
+    expect(await markUnpaidWithdrawalDue({ db, orderId, nowMs })).toBe(false);
+    expect((await ref.get()).data()?.unpaidWithdrawal).toBeUndefined();
+  });
+
+  it.each([originalId, ''])('sends in the recorded thread when available (%s)', async messageId => {
+    const { db, ref, followup, setup } = fixture({ messageId });
+    await setup();
+    expect(await markUnpaidWithdrawalDue({ db, orderId, nowMs })).toBe(true);
+    expect(await markUnpaidWithdrawalDue({ db, orderId, nowMs })).toBe(false);
+    expect((await ref.collection('events').get()).docs).toHaveLength(1);
+    expect((await followup.get()).data()).toMatchObject({ state: 'stopped', stopReason: 'unpaid_withdrawal_due' });
+    expect((await ref.get()).data()?.unpaidWithdrawal.channel).toBe('email');
+    const sendCascade = vi.fn(async () => ({ sent: [{}], failed: [] }));
+    const action = { db, orderId, action: 'email', actor, sendCascade, nowMs };
+    await Promise.all([actOnUnpaidWithdrawal(action), actOnUnpaidWithdrawal(action)]);
+    expect(sendCascade).toHaveBeenCalledTimes(1);
+    const payload = (sendCascade.mock.calls as any)[0][0][0].payload;
+    expect(payload.subject).toBe('Re: Application');
+    expect(payload.headers['Message-ID']).toMatch(/^<wd-/);
+    if (messageId) expect(payload.headers).toMatchObject({ 'In-Reply-To': messageId, References: messageId });
+    else {
+      expect(payload.headers).not.toHaveProperty('In-Reply-To');
+      expect(payload.headers).not.toHaveProperty('References');
+    }
+    expect((await ref.get()).data()).toMatchObject({
+      submissionStatus: 'withdrawn', withdrawalReason: 'unpaid_fee', chargePending: false, cardToDeactivate: true,
+    });
+  });
+
+  it.each(['keep', 'manual'])('records the owner decision %s once', async action => {
+    const { db, ref } = fixture({ email: false });
+    await markUnpaidWithdrawalDue({ db, orderId, nowMs });
+    expect((await ref.get()).data()?.unpaidWithdrawal.channel).toBe('manual');
+    for (let click = 0; click < 2; click++) {
+      expect(await actOnUnpaidWithdrawal({ db, orderId, action, actor, nowMs })).toEqual({
+        status: action === 'keep' ? 'kept' : 'sent',
+      });
+    }
+    expect((await ref.get()).data()?.submissionCharge.dunning.closeReason).toBe(action === 'keep' ? 'owner_kept' : 'withdrawn');
+  });
+
+  it.each([true, false])('never sends twice after a late payment or ambiguous result (paid=%s)', async paid => {
+    const { db, ref, setup } = fixture();
+    await setup();
+    await markUnpaidWithdrawalDue({ db, orderId, nowMs });
+    if (paid) await ref.set({ paymentStatus: 'paid' }, { merge: true });
+    const sendCascade = vi.fn(async () => ({ sent: [], failed: [{ ambiguousDelivery: true }] }));
+    const args = { db, orderId, action: 'email', actor, sendCascade, nowMs };
+    for (let click = 0; click < 2; click++) {
+      expect(await actOnUnpaidWithdrawal(args)).toEqual({ status: paid ? 'paid_before_withdrawal' : 'unknown' });
+    }
+    expect(sendCascade).toHaveBeenCalledTimes(paid ? 0 : 1);
+  });
+
+  it('flags a payment after withdrawal without reopening or refunding', async () => {
+    const { db, ref } = fixture({ email: false });
+    await markUnpaidWithdrawalDue({ db, orderId, nowMs });
+    await actOnUnpaidWithdrawal({ db, orderId, action: 'manual', actor, nowMs });
+    const before = (await ref.get()).data();
+    expect(await payOnSubmissionStanding(db, 'test-candidate')).toMatchObject({ unpaidFailure: true });
+    expect(payLaterEmailTransitions({}, before, nowMs)).toEqual(['application_withdrawn_unpaid']);
+    expect(payLaterEmailTransitions(before, before, nowMs)).toEqual([]);
+    for (const locale of ['it', 'de', 'fr', 'en']) {
+      const mail = buildCustomerEmail('application_withdrawn_unpaid', { ...before, locale }, orderId, { nowMs });
+      expect(mail.text).toContain('Alpenblick Hotels');
+      expect(mail.text).toContain('Commis de cuisine');
+    }
+    const event = { type: 'checkout.session.completed', data: { object: {
+      id: 'checkout-test', payment_status: 'paid', amount_total: 599, currency: 'eur',
+      metadata: { product: 'assisted_application', paymentProvider: 'sumup', orderId },
+    } } };
+    await handleAssistedApplicationWebhookEvent(event, { db: () => db });
+    await handleAssistedApplicationWebhookEvent(event, { db: () => db });
+    expect((await ref.get()).data()).toMatchObject({
+      paymentStatus: 'paid', submissionStatus: 'withdrawn',
+      unpaidWithdrawal: { status: 'sent', paymentAfterWithdrawalAt: expect.any(Number) },
+      submissionCharge: { dunning: { closeReason: 'withdrawn' } },
+    });
+    expect((await ref.get()).data()?.refundStatus).toBeUndefined();
+    expect((await ref.collection('events').doc('payment-after-unpaid-withdrawal').get()).data()?.eventType)
+      .toBe('payment_after_unpaid_withdrawal');
+  });
+});
