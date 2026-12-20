@@ -197,6 +197,7 @@ function makeSandbox(jobs: Job[], slices: Record<string, Job[]>) {
   }
   fs.symlinkSync(path.resolve(process.cwd(), 'node_modules'), path.join(sandbox, 'node_modules'));
   fs.symlinkSync(path.resolve(process.cwd(), 'packages'), path.join(sandbox, 'packages'));
+  fs.symlinkSync(path.resolve(process.cwd(), 'functions'), path.join(sandbox, 'functions'));
   // cleanup-jobs.mjs reaches these through JSON import attributes
   // (target-swiss-locations.mjs): a missing file is a link-time error.
   for (const file of [

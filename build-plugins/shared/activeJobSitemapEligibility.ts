@@ -63,9 +63,9 @@ export function isPendingJobLocaleContentEligible(
   locale: ActiveJobSitemapLocale,
   source: ActiveJobSitemapLocale,
 ): boolean {
-  if (locale === source) {
-    return sourceLocaleDescriptionWordCount(job, source) >= MIN_SITEMAP_DESCRIPTION_WORDS;
-  }
+  // A translation cannot qualify a posting whose source text is too thin.
+  if (sourceLocaleDescriptionWordCount(job, source) < MIN_SITEMAP_DESCRIPTION_WORDS) return false;
+  if (locale === source) return true;
   const title = job.titleByLocale?.[locale];
   const description = String(job.descriptionByLocale?.[locale] || '').trim();
   if (!String(title || '').trim() || contentWordCount([description]) < MIN_SITEMAP_DESCRIPTION_WORDS) return false;
@@ -100,7 +100,7 @@ export function isActiveJobSitemapGroupCandidate(job: ActiveJobSitemapCandidate)
   const source = pendingTranslationSourceLocale(job);
   return source === null
     ? isActiveJobSitemapEligible(job)
-    : LOCALES.some((locale) => isPendingJobLocaleContentEligible(job, locale, source));
+    : sourceLocaleDescriptionWordCount(job, source) >= MIN_SITEMAP_DESCRIPTION_WORDS;
 }
 
 export function activeJobSitemapAlternates(
@@ -124,10 +124,10 @@ export function isNewJobLocaleSitemapEligible(
   job: ActiveJobSitemapCandidate,
   locale: ActiveJobSitemapLocale,
 ): boolean {
-  if (isActiveJobSitemapEligible(job)) return true;
   const source = pendingTranslationSourceLocale(job);
-  return source !== null && locale === source
-    && sourceLocaleDescriptionWordCount(job, source) >= MIN_SITEMAP_DESCRIPTION_WORDS;
+  if (source === null) return isActiveJobSitemapEligible(job);
+  if (sourceLocaleDescriptionWordCount(job, source) < MIN_SITEMAP_DESCRIPTION_WORDS) return false;
+  return source === 'it' || locale === source;
 }
 
 export type ActiveJobSitemapExclusionReason = 'thinDescription';

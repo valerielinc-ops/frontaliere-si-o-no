@@ -396,6 +396,21 @@ describe('pending translation: sitemap eligibility per locale', () => {
     expect(listedLocales(job)).toEqual(['it']);
   });
 
+  it('excludes a well-translated English page from both sitemaps when the Italian source is thin', () => {
+    const job = {
+      needsRetranslation: true,
+      sourceLang: 'it',
+      titleByLocale: { en: 'Sales Manager' },
+      descriptionByLocale: { it: descriptionWithWords(49), en },
+      firstSeenAt: hoursAgo(1),
+    };
+    expect(isActiveJobSitemapGroupCandidate(job)).toBe(false);
+    expect(isActiveJobLocaleSitemapEligible(job, 'en', decisionFor('en'))).toBe(false);
+    expect(listedLocales(job)).toEqual([]);
+    expect(isNewJobLocaleSitemapEligible(job, 'en')).toBe(false);
+    expect(newJobsDocument([{ job }]).xml).toBe('');
+  });
+
   it('accepts a shared short title when its description is translated', () => {
     const job = { ...frenchJob, titleByLocale: { it: 'Crew', en: 'Crew', fr: 'Crew' } };
     expect(listedLocales(job)).toEqual(['it', 'en', 'fr']);
