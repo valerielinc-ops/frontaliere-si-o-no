@@ -44,7 +44,7 @@
  * exits non-zero.
  */
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { jobsArrayFromParsed } from './lib/read-large-json.mjs';
 import { baseCompanySlug } from '../build-plugins/shared/companyProfileSlug.mjs';
@@ -251,6 +251,12 @@ function main() {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  main();
-}
+const invokedDirectly = Boolean(process.argv[1]) && (() => {
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href;
+  } catch {
+    return false;
+  }
+})();
+
+if (invokedDirectly) main();

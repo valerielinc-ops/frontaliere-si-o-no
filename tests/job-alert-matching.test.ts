@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildAlertProfile,
   createJobFeatureCache,
+  createJobFeatureStore,
   scoreJobForAlert,
   partitionByGeoPreference,
   defaultPartitionCanton,
@@ -625,6 +626,9 @@ describe('jobAlertMatching — profile geo preference (issue #2993)', () => {
     expect(defaultPartitionCanton(malformedCantonJob)).toBe('');
     expect(defaultPartitionCanton(job({ canton: ' TI ' }))).toBe('ti');
     expect(defaultPartitionPaddedLoc(malformedCantonJob)).not.toContain('xx');
+    const storedGeo = createJobFeatureStore().geo(malformedCantonJob);
+    expect(storedGeo.jobCanton).toBe('');
+    expect(storedGeo.jobLoc).not.toContain('xx');
     expect(partitionByGeoPreference([ticinoJob, malformedCantonJob], invalidMapProfile, { minLocal: 1 }))
       .toEqual([ticinoJob, malformedCantonJob]);
   });

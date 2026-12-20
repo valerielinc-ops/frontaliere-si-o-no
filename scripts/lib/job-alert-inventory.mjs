@@ -103,13 +103,23 @@ export function buildAlertInventory(jobs, {
 } = {}) {
   const inventory = [];
   const locationIndex = new Map();
-  // Static mappings are authoritative. Dynamic mappings are added only when
-  // the admitted live inventory makes a normalized locality unambiguous.
-  const cityToCanton = new Map();
+  // Reduce both static and dynamic ownership into one canonical claim or the
+  // empty-string ambiguity sentinel. This retains one state per locality
+  // rather than a Set allocation for every observed city.
+  const staticCityCantonClaims = new Map();
   for (const [city, canton] of Object.entries(cityCantonFloor)) {
     const locality = normalizeLocality(city);
+    if (!locality) continue;
     const cantonCode = normalizeCantonCode(canton);
-    if (locality && cantonCode) cityToCanton.set(locality, cantonCode);
+    if (!staticCityCantonClaims.has(locality)) {
+      staticCityCantonClaims.set(locality, cantonCode);
+    } else if (staticCityCantonClaims.get(locality) !== cantonCode) {
+      staticCityCantonClaims.set(locality, '');
+    }
+  }
+  const cityToCanton = new Map();
+  for (const [locality, canton] of staticCityCantonClaims) {
+    if (canton) cityToCanton.set(locality, canton);
   }
   const cityCantonClaims = new Map();
   const cutoff = nowMs - windowMs;
@@ -154,16 +164,12 @@ export function buildAlertInventory(jobs, {
       const canton = normalizeCantonCode(j.canton);
       for (const city of [j.location, j.addressLocality]) {
         const locality = normalizeLocality(city);
-        if (!locality || cityToCanton.has(locality)) continue;
-        let claims = cityCantonClaims.get(locality);
-        if (!claims) {
-          claims = new Set();
-          cityCantonClaims.set(locality, claims);
+        if (!locality || staticCityCantonClaims.has(locality)) continue;
+        if (!cityCantonClaims.has(locality)) {
+          cityCantonClaims.set(locality, canton);
+        } else if (cityCantonClaims.get(locality) !== canton) {
+          cityCantonClaims.set(locality, '');
         }
-        // Keep an empty claim as an ambiguity marker: a live row with missing
-        // or invalid canton ownership must prevent another row from claiming
-        // this locality dynamically.
-        claims.add(canton);
       }
       if (inventoryAt >= cutoff) {
         recentCount += 1;
@@ -171,11 +177,8 @@ export function buildAlertInventory(jobs, {
       }
     }
   }
-  for (const [locality, claims] of cityCantonClaims) {
-    const [canton] = claims;
-    if (claims.size === 1 && canton && !cityToCanton.has(locality)) {
-      cityToCanton.set(locality, canton);
-    }
+  for (const [locality, canton] of cityCantonClaims) {
+    if (canton) cityToCanton.set(locality, canton);
   }
   return { inventory, recentCount, freshCount, locationIndex, cityToCanton };
 }

@@ -344,6 +344,48 @@ describe('inventario snello contro la vecchia loadJobs()', () => {
     expect(loaded.cityToCanton.get('buchs')).toBe('sg');
   });
 
+  it('leaves conflicting normalized static floor claims ambiguous in either key order', () => {
+    const liveBuchs = row(1016, {
+      id: 'buchs-live-single-canton',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'SG',
+    });
+    const floors = [
+      { Buchs: 'SG', ' buchs ': 'AG' },
+      { ' buchs ': 'AG', Buchs: 'SG' },
+    ];
+
+    for (const cityCantonFloor of floors) {
+      const loaded = buildAlertInventory([liveBuchs], {
+        nowMs: NOW,
+        windowMs: MATCH_WINDOW_MS,
+        cityCantonFloor,
+        lean: false,
+      });
+
+      expect(loaded.cityToCanton.has('buchs')).toBe(false);
+    }
+  });
+
+  it('does not fill a declared but invalid static floor from a live row', () => {
+    const liveBuchs = row(1017, {
+      id: 'buchs-live-static-unknown',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'SG',
+    });
+
+    const loaded = buildAlertInventory([liveBuchs], {
+      nowMs: NOW,
+      windowMs: MATCH_WINDOW_MS,
+      cityCantonFloor: { Buchs: 'xx' },
+      lean: false,
+    });
+
+    expect(loaded.cityToCanton.has('buchs')).toBe(false);
+  });
+
   it('con lean=false restituisce le righe originali', () => {
     const full = buildAlertInventory(ROWS, { nowMs: NOW, windowMs: MATCH_WINDOW_MS, cityCantonFloor: STATIC_CITY_CANTON_FLOOR, lean: false });
     expect(full.inventory[0]).toBe(ROWS[0]);
