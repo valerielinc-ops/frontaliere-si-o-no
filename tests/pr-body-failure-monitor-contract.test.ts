@@ -8,15 +8,18 @@ import {
 } from '../scripts/lib/pr-body-generator-contract.mjs';
 import { RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE } from '../scripts/lib/github-actions-failure-title-contract.mjs';
 import { ASSISTED_APPLICATION_READINESS_ISSUE_TITLE_RE } from '../scripts/lib/assisted-application-readiness-title-contract.mjs';
-import { TITLE_RE as recoveredFailureCloserTitlePattern } from '../scripts/ci/close-recovered-failure-issues.mjs';
+import {
+  CRAWLER_STEP_RE,
+  TITLE_RE as recoveredFailureCloserTitlePattern,
+} from '../scripts/ci/close-recovered-failure-issues.mjs';
 
 const CLOSER_WORKFLOW_PATH = path.resolve('.github/workflows/close-recovered-failure-issues.yml');
+const CRAWLER_WORKFLOW_PATH = path.resolve('.github/workflows/crawler-group-01.yml');
 const APPLICATION_READINESS_WORKFLOW_PATH = path.resolve('.github/workflows/assisted-application-question-recovery.yml');
 const AUTO_RECOVERED_FAILURE_TITLES = [
   'CI Failure: Loop L4 alert to return',
   'Workflow Failure: Loop L4 alert to return',
-  'Crawler Failure: legacy crawler runner',
-  'Crawler Failure: Run coop-ticino',
+  'Crawler Failure: Run coop',
 ];
 
 describe('PR closing references for auto-recovered workflow failure issues', () => {
@@ -36,6 +39,12 @@ describe('PR closing references for auto-recovered workflow failure issues', () 
     const steps = Object.values(workflow.jobs ?? {}).flatMap((job: any) => job.steps ?? []);
     expect(workflow.on.schedule).toBeTruthy();
     expect(steps.some((step: any) => String(step.run ?? '').includes('scripts/ci/close-recovered-failure-issues.mjs'))).toBe(true);
+
+    const crawlerWorkflow = YAML.parse(fs.readFileSync(CRAWLER_WORKFLOW_PATH, 'utf8')) as any;
+    const crawlerSteps = Object.values(crawlerWorkflow.jobs ?? {}).flatMap((job: any) => job.steps ?? []);
+    const crawlerStep = crawlerSteps.find((step: any) => step.id === 'crawler-coop') as any;
+    expect(crawlerStep?.name).toBe('Run coop');
+    expect(CRAWLER_STEP_RE.test(String(crawlerStep?.name ?? ''))).toBe(true);
   });
 });
 
@@ -65,9 +74,17 @@ describe('PR closing reference for assisted-application readiness monitor issues
     const readinessStep = steps.find((step: any) => step.name === 'Publish daily application readiness') as any;
     expect(workflow.on.schedule).toBeTruthy();
     expect(readinessStep).toBeTruthy();
-    expect(readinessStep.run).toContain(`title='${title}'`);
-    expect(readinessStep.run).toContain("== 'all_on=true'");
-    expect(readinessStep.run).toContain('gh issue close');
-    expect(readinessStep.run).toContain('gh issue reopen');
+    const readinessScript = String(readinessStep.run ?? '');
+    expect(readinessScript).toContain(`title='${title}'`);
+    const allOnBranch = readinessScript.indexOf("== 'all_on=true'");
+    const openStateGuard = readinessScript.indexOf('if [[ "$state" == OPEN ]]', allOnBranch);
+    const closeCommand = readinessScript.indexOf('gh issue close', openStateGuard);
+    const closedStateBranch = readinessScript.indexOf('elif [[ "$state" == CLOSED ]]', closeCommand);
+    const reopenCommand = readinessScript.indexOf('gh issue reopen', closedStateBranch);
+    expect(allOnBranch).toBeGreaterThanOrEqual(0);
+    expect(openStateGuard).toBeGreaterThan(allOnBranch);
+    expect(closeCommand).toBeGreaterThan(openStateGuard);
+    expect(closedStateBranch).toBeGreaterThan(closeCommand);
+    expect(reopenCommand).toBeGreaterThan(closedStateBranch);
   });
 });

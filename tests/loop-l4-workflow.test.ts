@@ -380,7 +380,13 @@ describe('L4: perimetro del workflow', () => {
 
   it('passes the scoped GitHub token to each canonical recorder with issue bindings', () => {
     const l4 = workflowSteps();
-    const recorderWorkflows = [
+    type RecorderWorkflowCase = {
+      path: string;
+      stepName: string;
+      workflow?: Record<string, any>;
+      step?: Record<string, any>;
+    };
+    const recorderWorkflowCases: RecorderWorkflowCase[] = [
       {
         path: '.github/workflows/loop-l0-data-truth.yml',
         stepName: 'Record canonical L0 evidence',
@@ -407,7 +413,8 @@ describe('L4: perimetro del workflow', () => {
         path: '.github/workflows/loop-l7-experiment-allocator.yml',
         stepName: 'Record canonical L7 evidence',
       },
-    ].map((entry) => {
+    ];
+    const recorderWorkflows = recorderWorkflowCases.map((entry) => {
       const workflow = entry.workflow ?? YAML.parse(fs.readFileSync(path.resolve(entry.path), 'utf8')) as any;
       const steps = Object.values(workflow.jobs ?? {}).flatMap((job: any) => job.steps ?? []) as Array<Record<string, any>>;
       return {
