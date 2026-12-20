@@ -30,7 +30,7 @@ import { sheetTimes, hookTimes } from '../scripts/social-video/tools/contact-she
 // @ts-expect-error moduli .mjs senza tipi
 import { sceneryVariant, scenerySvg } from '../scripts/social-video/lib/scenery.mjs';
 // @ts-expect-error moduli .mjs senza tipi
-import { motifSchedule, motifMarkup } from '../scripts/social-video/lib/motifs.mjs';
+import { JOBS_WIN_SETTLE, motifSchedule, motifMarkup } from '../scripts/social-video/lib/motifs.mjs';
 
 // @ts-expect-error moduli .mjs senza tipi
 import { fmtNum, decimalsOf, waitPulse, WAIT_PULSE } from '../scripts/social-video/lib/scenes.mjs';
@@ -407,6 +407,29 @@ describe('v2: gancio cinetico', () => {
     expect(ts.length).toBeGreaterThan(2);
     let prev = 0.25;
     for (const t of ts) { expect(t - prev).toBeLessThanOrEqual(1.6); prev = t; }
+  });
+
+  // 20-12 (job-2026-12-19, run 50619115042): gancio da 0,25 a 5,387 s, niente spazio per il secondo giro della slot.
+  // Dopo la vincita (2,8 s) e le scintille restava solo il lampeggio sottile della cornice: card ferma 1,67 s.
+  it('slot dei lavori: dopo l’ultima vincita i rulli respirano fino alla fine del gancio, qualunque sia la sua durata', () => {
+    const real = motifSchedule('jobs', 0.25, 5.387);
+    expect(real.spins).toHaveLength(1);
+    expect(real.idle.start).toBeCloseTo(real.win + JOBS_WIN_SETTLE, 3);
+    expect(real.idle.start + real.idle.half * real.idle.halves).toBeCloseTo(5.387 - WAIT_PULSE.guard, 3);
+    expect(real.idle.half).toBeLessThanOrEqual(WAIT_PULSE.half + 1e-9);
+    for (let end = 3.2; end <= 9.01; end += 0.05) {
+      const sch = motifSchedule('jobs', 0.25, end);
+      const settled = sch.win + JOBS_WIN_SETTLE;
+      if (end - WAIT_PULSE.guard - settled >= WAIT_PULSE.minSpan) {
+        // dalla fine delle scintille allo stacco: tutto coperto, nessun tween oltre la fine
+        expect(sch.idle.start).toBeCloseTo(settled, 3);
+        expect(sch.idle.start + sch.idle.half * sch.idle.halves).toBeCloseTo(end - WAIT_PULSE.guard, 3);
+      } else {
+        // troppo poco tempo per respirare: le scintille e la cornice arrivano quasi allo stacco
+        expect(sch.idle).toBeNull();
+        expect(end - sch.win).toBeLessThan(JOBS_WIN_SETTLE + WAIT_PULSE.minSpan + WAIT_PULSE.guard + 1e-9);
+      }
+    }
   });
 
   it('il titolo entra parola per parola, nell’ordine e senza buchi lunghi; nessuno shine', () => {

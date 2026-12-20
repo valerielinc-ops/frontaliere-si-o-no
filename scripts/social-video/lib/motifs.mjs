@@ -13,6 +13,25 @@ export const STAGE = Object.freeze({ top: 384, height: 252, width: 732 });
 /** Il palco è più basso per la coda di auto (solo strada): il titolo guadagna spazio e va più grande. */
 export function stageFor(motif) { return motif === 'queue' ? { top: 462, height: 174, width: 732, crop: 78 } : { ...STAGE, crop: 0 }; }
 const r3 = (n) => Math.round(n * 1000) / 1000;
+
+/**
+ * Pulsazione d'attesa di un elemento che aspetta la voce: parte a `from` e finisce poco PRIMA di `until`
+ * (un tween ancora attivo dopo `until` batterebbe il `set` dell'istante `until`). Le mezze corse sono tutte
+ * uguali, non più lunghe di `half`, e riempiono l'intervallo per intero (prima solo cicli interi da 0,9 s:
+ * nel resto restava fermo, e il solo cambio d'opacità del posto, pallido, non superava la soglia del controllo).
+ * → { start, half, halves } oppure null se l'attesa è troppo breve per muoversi.
+ */
+export const WAIT_PULSE = Object.freeze({ half: 0.45, minSpan: 0.2, guard: 0.04 });
+export function waitPulse(from, until) {
+  const span = until - WAIT_PULSE.guard - from;
+  if (span < WAIT_PULSE.minSpan) return null;
+  const halves = Math.max(1, Math.ceil(span / WAIT_PULSE.half));
+  return { start: r3(from), half: Math.round((span / halves) * 1e6) / 1e6, halves };
+}
+
+/** Dopo la vincita della slot: scintille e cornice per circa 0,9 s, poi i rulli respirano fino alla fine del gancio. */
+export const JOBS_WIN_SETTLE = 0.9;
+
 const upTo = (start, step, end, max = 40) => {
   const out = [];
   for (let t = start; t < end && out.length < max; t += step) out.push(r3(t));
@@ -122,7 +141,13 @@ export function motifSchedule(motif, t0, end) {
       const spin1 = { start: r3(t0 + 0.12), stops: [r3(t0 + 1.45), r3(t0 + 2.0), r3(t0 + 2.55)] };
       const spin2 = { start: r3(t0 + 3.5), stops: [r3(t0 + 4.75), r3(t0 + 5.3), r3(t0 + 5.85)] };
       const spins = [spin1, ...(spin2.stops[2] < end ? [spin2] : [])];
-      return { spins, win: spins.length > 1 ? r3(spin2.stops[2]) : r3(spin1.stops[2]), events: [{ t: spin1.start, sfx: 'whoosh' }, ...spin1.stops.map((t) => ({ t, sfx: 'thud' })), ...(spins.length > 1 ? [{ t: spin2.start, sfx: 'whoosh' }, ...spin2.stops.map((t) => ({ t, sfx: 'thud' })), { t: spin2.stops[2] + 0.1, sfx: 'ding' }] : [])] };
+      const win = spins.length > 1 ? r3(spin2.stops[2]) : r3(spin1.stops[2]);
+      // Il 20-12 (job-2026-12-19) un gancio di 5,5 s non aveva spazio per il secondo giro: dopo la prima vincita
+      // restava solo il lampeggio sottile della cornice, sotto la soglia del controllo, e la card risultava ferma
+      // 1,67 s (da 3,8 a 5,47 s). I rulli respirano dalla fine delle scintille alla fine del gancio.
+      const idle = waitPulse(win + JOBS_WIN_SETTLE, end);
+      const idleEvents = idle ? Array.from({ length: idle.halves }, (_, k) => ({ t: r3(idle.start + k * idle.half), sfx: null })) : [];
+      return { spins, win, idle, events: [{ t: spin1.start, sfx: 'whoosh' }, ...spin1.stops.map((t) => ({ t, sfx: 'thud' })), ...(spins.length > 1 ? [{ t: spin2.start, sfx: 'whoosh' }, ...spin2.stops.map((t) => ({ t, sfx: 'thud' })), { t: spin2.stops[2] + 0.1, sfx: 'ding' }] : []), ...idleEvents] };
     }
     case 'document': {
       const papers = keep([t0 + 0.08, t0 + 2.5, t0 + 4.9, t0 + 7.3]);

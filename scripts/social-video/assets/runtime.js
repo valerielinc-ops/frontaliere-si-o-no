@@ -406,6 +406,12 @@
     yoyo(w, { opacity: 1 }, { opacity: 0.35 }, tw + 0.4, end, 0.18);
     var cx = [124, 320, 516];
     cx.forEach(function (x, i) { burst(root, x + 8, 110, tw + 0.05 + i * 0.05, 6, ['#fbbf24', '#8f7dff', '#34d399']); });
+    // dopo le scintille i rulli respirano fino alla fine del gancio (calcolo in motifs.mjs, waitPulse):
+    // il solo lampeggio della cornice non basta a far vedere movimento. Numero PARI di mezze corse: tornano a scala 1.
+    if (S.idle) {
+      var ih = S.idle.halves + (S.idle.halves % 2), idur = S.idle.half * S.idle.halves / ih;
+      for (var q = 0; q < 3; q++) ft('#' + id + '-r' + q, { scale: 1 }, { scale: 1.05, duration: idur, yoyo: true, repeat: ih - 1, ease: 'sine.inOut' }, S.idle.start);
+    }
   };
   M.document = function (id, S, root, t0, end) {
     S.papers.forEach(function (tp, k) {
