@@ -5,6 +5,7 @@
  * and applied to one output shard at a time in closeBundle.
  */
 
+import { hasOffensiveTerm } from '../scripts/lib/offensive-term-guard.mjs';
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -59,6 +60,7 @@ import {
 import { parseExpiredRouteLedgerKey } from './shared/expiredArchiveRoute';
 import {
   getExpiredOffensiveAliases,
+  getVerifiedExpiredTermPaths,
   getExpiredRoutePrefixes,
   getPreviousJobAliasAdmission,
   jobsSeoPagesFlushed,
@@ -707,6 +709,15 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
         path.join(distDir, 'data', 'jobs-slug-map.json'),
         (route) => activeJobPageLookup?.has(route) === true,
       );
+      const verifiedTermPaths = getVerifiedExpiredTermPaths();
+      const mayPublishDestination = (locale: JobCanonLocale, target: string): boolean => {
+        const path = target.replace(/\/+$/, '') + '/';
+        const leaf = path.slice(0, -1).split('/').pop();
+        return !hasOffensiveTerm(leaf, locale)
+          || verifiedTermPaths?.has(path) === true
+          || activeJobPageLookup?.has(path) === true;
+      };
+      let rejectedDestinations = 0;
       const admitsHistoricalAlias = (locale: JobCanonLocale, slug: string, target: string): boolean =>
         activeOwnerAdmission?.(locale, slug, target) ?? true;
 
@@ -1633,6 +1644,29 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             }
             if (Object.keys(roots).length > 0) entryFor(bucket, slug).activeCantonRoots = roots;
           }
+          for (const [slug, entry] of Object.entries(bucket)) {
+            for (const locale of JOB_CANON_LOCALES) {
+              if (entry[locale] && !mayPublishDestination(locale, `${entry[locale]}/${slug}/`)) {
+                delete entry[locale];
+                rejectedDestinations += 1;
+              }
+              const alias = entry.alias?.[locale];
+              if (alias && !mayPublishDestination(locale, alias)) {
+                delete entry.alias?.[locale];
+                rejectedDestinations += 1;
+              }
+            }
+            if (entry.alias && Object.keys(entry.alias).length === 0) delete entry.alias;
+            if (entry.exactVacancyRedirects) {
+              for (const [source, { destination }] of Object.entries(entry.exactVacancyRedirects)) {
+                const { locale } = exactVacancyPath(source) as { locale: JobCanonLocale };
+                if (!mayPublishDestination(locale, destination)) {
+                  throw new Error('Configured exact vacancy redirect requires a verified destination');
+                }
+              }
+            }
+            if (Object.keys(entry).length === 0 && !cantonRootRedirects.has(slug)) delete bucket[slug];
+          }
           const slugs = Object.keys(bucket).sort();
           if (slugs.length === 0) {
             prefixOrderBySlugLocale.clear();
@@ -1740,6 +1774,9 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
           + `aliasesByLocale=${JSON.stringify(logicalStats.aliasesByLocale)}`,
         );
         console.log(`[job-canon-redirect-map] active prefixes=${JSON.stringify(activePrefixStats)}`);
+        if (rejectedDestinations > 0) {
+          console.warn(`[job-canon-redirect-map] discarded job destinations without source-title evidence: ${rejectedDestinations}`);
+        }
         console.log(`[job-canon-redirect-map] expired-route prefixes=${JSON.stringify(expiredRouteStats)}`);
         console.log(
           `[job-canon-redirect-map] first upload: v2Files=${v2Summary.count}, v2Bytes=${v2Summary.total}.`,

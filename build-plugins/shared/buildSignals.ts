@@ -93,6 +93,7 @@ type PreviousJobAliasAdmission = {
 let previousJobAliasAdmission: PreviousJobAliasAdmission | undefined;
 let expiredRoutePrefixes: ReadonlyMap<string, string> | null = null;
 let expiredOffensiveAliases: ReadonlyMap<string, string> | null = null;
+let verifiedExpiredTermPaths: ReadonlySet<string> | null = null;
 let jobSitemapAllowlist: ReadonlySet<string> | null = null;
 let emittedJobCategoryHubLocs: ReadonlySet<string> | null = null;
 let tiHubLatestJobsBlocks: Readonly<Record<string, string>> | null = null;
@@ -331,8 +332,16 @@ export function getPreviousJobAliasAdmission(): PreviousJobAliasAdmission | unde
 
 // Proven same-job replacements for offensive historical slugs, keyed by
 // locale and old leaf. The job-canon map publishes them as full-path aliases.
-export function setExpiredOffensiveAliases(aliases: ReadonlyMap<string, string> | null): void {
+export function setExpiredOffensiveAliases(
+  aliases: ReadonlyMap<string, string> | null,
+  verifiedTermPaths: ReadonlySet<string> | null = null,
+): void {
   expiredOffensiveAliases = aliases;
+  verifiedExpiredTermPaths = verifiedTermPaths;
+}
+
+export function getVerifiedExpiredTermPaths(): ReadonlySet<string> | null {
+  return verifiedExpiredTermPaths;
 }
 
 export function getExpiredOffensiveAliases(): ReadonlyMap<string, string> | null {
