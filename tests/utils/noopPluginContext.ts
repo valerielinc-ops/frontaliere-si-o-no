@@ -1,4 +1,4 @@
-import type { PluginContext } from 'rollup';
+import type { PluginContext, RollupError } from 'rollup';
 
 const unusedOperation = async (): Promise<never> => {
   throw new Error('The test plugin hook must not access the Rollup context.');
@@ -20,8 +20,8 @@ export function createNoopPluginContext(): PluginContext {
     },
     debug() {},
     emitFile: () => 'unused-test-file-reference',
-    error(message: Error | string): never {
-      throw message instanceof Error ? message : new Error(message);
+    error(value: RollupError | string): never {
+      throw new Error(typeof value === 'string' ? value : String(value.message ?? value));
     },
     fs: {
       appendFile: unusedOperation,
