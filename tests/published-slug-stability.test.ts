@@ -249,6 +249,30 @@ describe('served-path ledger matching', () => {
     ]);
   });
 
+  it('keeps malformed historical canton maps unresolved instead of using the row canton', () => {
+    const alias = 'synthetic-previous-role-zurich';
+    const malformedMaps = [
+      null,
+      [],
+      { it: 'ZH' },
+      { it: [] },
+      { it: { [alias]: null } },
+    ];
+    for (const previousSlugCantonByLocale of malformedMaps) {
+      expect(jobDetailOwnershipPathsFor('it', alias, {
+        ...syntheticJob(),
+        canton: 'TI',
+        previousSlugsByLocale: { it: [alias] },
+        previousSlugCantonByLocale,
+      }, { expired: true })).toBeNull();
+    }
+    expect(jobDetailOwnershipPathsFor('it', alias, {
+      ...syntheticJob(),
+      canton: 'TI',
+      previousSlugsByLocale: { it: [alias] },
+    }, { expired: true })?.canton).toBe('TI');
+  });
+
   it('models a localized job master slug only at the emitted legacy-TI mirror', () => {
     const masterSlug = 'synthetic-master-role-employer-lugano';
     const localized = {

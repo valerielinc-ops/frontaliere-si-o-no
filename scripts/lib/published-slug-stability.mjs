@@ -197,13 +197,23 @@ export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired =
   const resolvers = cantonResolvers();
   let canton;
   if (expired) {
-    const mappedCantons = job.previousSlugCantonByLocale?.[locale];
-    if (mappedCantons && typeof mappedCantons === 'object' && !Array.isArray(mappedCantons)
-      && Object.hasOwn(mappedCantons, slug)) {
-      const mapped = mappedCantons[slug];
-      if (typeof mapped !== 'string' || !mapped.trim()) return null;
-      // A mapped alias canton is explicit route ownership: validate it alone.
-      canton = resolvers.resolveKnownJobCanton({ canton: mapped });
+    if (Object.hasOwn(job, 'previousSlugCantonByLocale')) {
+      const mappings = job.previousSlugCantonByLocale;
+      if (!mappings || typeof mappings !== 'object' || Array.isArray(mappings)) return null;
+      if (Object.hasOwn(mappings, locale)) {
+        const mappedCantons = mappings[locale];
+        if (!mappedCantons || typeof mappedCantons !== 'object' || Array.isArray(mappedCantons)) return null;
+        if (Object.hasOwn(mappedCantons, slug)) {
+          const mapped = mappedCantons[slug];
+          if (typeof mapped !== 'string' || !mapped.trim()) return null;
+          // A mapped alias canton is explicit route ownership: validate it alone.
+          canton = resolvers.resolveKnownJobCanton({ canton: mapped });
+        } else {
+          canton = resolvers.resolveKnownJobCanton(job);
+        }
+      } else {
+        canton = resolvers.resolveKnownJobCanton(job);
+      }
     } else {
       canton = resolvers.resolveKnownJobCanton(job);
     }

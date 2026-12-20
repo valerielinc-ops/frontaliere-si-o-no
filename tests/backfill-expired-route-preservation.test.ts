@@ -9,7 +9,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { processSlice } from '../scripts/backfill-expired-from-history.mjs';
+import { collapseBackfillArchiveCandidates, processSlice } from '../scripts/backfill-expired-from-history.mjs';
 import { carryReplacedExpiredEntry, localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
 
 type Row = Record<string, any>;
@@ -561,6 +561,38 @@ describe('history backfill complete ownership and evidence gates', () => {
     expect(readArchive()[0].canton).toBe('ZH');
   });
 
+  it('recovers historical expired entries with one slug from distinct canton paths', () => {
+    const expiredTi = record('shared-history-route', 41, { canton: 'TI' });
+    const expiredZurich = record('shared-history-route', 42, { canton: 'ZH' });
+    commit({ active: [], expired: [expiredTi, expiredZurich] });
+    commit({ active: [], expired: [] });
+
+    const result = run();
+
+    expect(result?.refusedRoutes).toBe(0);
+    expect(readArchive().map((entry) => entry.canton).sort()).toEqual(['TI', 'ZH']);
+    const routeOwners = (result?.routesAfter || []).filter(
+      (route) => route.locale === 'it' && route.slug === 'shared-history-route',
+    );
+    expect(routeOwners.map((route) => route.cantons).flat().sort()).toEqual(['TI', 'ZH']);
+    expect(new Set(routeOwners.map((route) => route.routeKey)).size).toBe(2);
+  });
+
+  it('collapses exact emitted-path duplicates beside a distinct canton path', () => {
+    const current = record('shared-component-route', 43, { canton: 'TI' });
+    const aliasOwner = record('renamed-component-route', 43, {
+      canton: 'TI',
+      previousSlugsByLocale: { it: ['shared-component-route'] },
+      previousSlugCantonByLocale: { it: { 'shared-component-route': 'TI' } },
+    });
+    const otherCanton = record('shared-component-route', 44, { canton: 'ZH' });
+
+    const collapsed = collapseBackfillArchiveCandidates([current, aliasOwner, otherCanton]);
+
+    expect(collapsed).toHaveLength(2);
+    expect(collapsed.map((entry) => entry.canton).sort()).toEqual(['TI', 'ZH']);
+  });
+
   it('refuses a newly recovered route with an invalid explicit canton before writing', () => {
     const lost = activeJob('acme-invalid-canton', 'invalid-route', 33, {
       firstSeenAt: daysAgo(70),
@@ -591,6 +623,23 @@ describe('history backfill complete ownership and evidence gates', () => {
     const result = run();
 
     expect(result?.unresolvedRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
+  it('refuses a known route when an unresolved owner already claims the same locale and slug', () => {
+    const unresolved = record('shared-unknown-route', 45, {
+      canton: 'ZZ',
+      location: 'Lugano',
+    });
+    const known = record('shared-unknown-route', 46, { canton: 'TI' });
+    commit({ active: [], expired: [unresolved] });
+    commit({ active: [], expired: [unresolved, known] });
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
     expect(result?.refusedRoutes).toBeGreaterThan(0);
     expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
