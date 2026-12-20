@@ -16469,7 +16469,7 @@ ${staticAnalyticsHtml}
  // loop (per-slug invariants); displayCanton/escDisplayCanton
  // are NOT (they vary by locale — see note above the loop).
  const candidateTitle = hasRealTitle ? recordedTitleForLocale(locale) : slugInfo?.title;
- const jobTitle = stripLiteralMarkdownFromTitle(safeJobDisplayTitle(candidateTitle, locale, ejData, copy.title));
+ const jobTitle = stripLiteralMarkdownFromTitle(safeJobDisplayTitle(candidateTitle, locale, hasRealTitle ? ejData ?? gscInfo : undefined, copy.title));
  const jobDescription = hasRealTitle ? stripLeadingSectionLabel(String(ejData?.descriptionByLocale?.[locale] || ejData?.descriptionByLocale?.it || ejData?.description || gscInfo?.descriptionByLocale?.[locale] || gscInfo?.descriptionByLocale?.it || '')) : '';
  // SERP title via the shared role>city>company>brand cascade — same
  // composer as ACTIVE job pages, so an expired listing reads like a job
@@ -18473,7 +18473,7 @@ ${staticAnalyticsHtml}
   const notice = recordedIdentity ? copy.notice : unknownCopy.banner;
   const slugInfo = hasOffensiveTerm(slugKey) ? null : extractInfoFromSlug(slugKey);
   const titleRaw = recordedIdentity
-   ? stripLiteralMarkdownFromTitle(safeJobDisplayTitle(archive?.displayTitle, locale, archive, copy.original))
+   ? stripLiteralMarkdownFromTitle(safeJobDisplayTitle(archive?.displayTitle || archive?.title, locale, archive, copy.original))
    : unknownCopy.title;
   const employerAttribution = archive?.employerAttribution;
   const { company } = resolveArchivedEmployer(archive, {
