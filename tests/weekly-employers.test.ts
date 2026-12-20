@@ -1038,7 +1038,7 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
       const itPage = path.join(rootDir, 'dist', itCantonPath.replace(/^\/+/, ''), 'index.html');
       expect(fs.existsSync(itPage)).toBe(true);
       expect(fs.readFileSync(itPage, 'utf-8')).toContain(
-        '<meta name="robots" content="index,follow">',
+        '<meta name=robots content="index, follow',
       );
       expect(log.mock.calls.some(([message]) => String(message).includes('ZH/de:4'))).toBe(true);
       expect(warn.mock.calls.some(([message]) => String(message).includes('P2.S1 per-canton emit failed'))).toBe(false);

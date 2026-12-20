@@ -23,6 +23,7 @@ import { isSalaryProfessionCantonPath } from './salaryProfessionCantonData';
 import { isProfessionCityPath } from './professionCityData';
 import { isHealthFacilityPath, isHealthFacilitySectionPath } from './healthFacilitiesData';
 import { WEEKLY_EMPLOYERS_SECTION } from './weeklyEmployersData';
+import { parseChCantonEmployersPath } from './weeklyEmployersChCantonPathsData';
 import { WEEKLY_EMPLOYERS_LEGACY_SECTION } from './shared/weeklyEmployersRoutes.mjs';
 import { CH_CANTON_SNAPSHOT_SEGMENT as SNAPSHOT_SEGMENT } from './jobMarketSnapshotChCantonPathsData';
 import { HUB_SLUG_BY_LOCALE } from './seoHubsData';
@@ -583,6 +584,17 @@ export function resolveSearchConsoleCompatTarget(
  options?: SearchConsoleCompatResolutionOptions,
 ): SearchConsoleCompatResolution | null {
  const path = normalizePath(inputPath);
+ // These static canton employer pages are intentionally emitted on the
+ // historical `jobs-im-*` DE prefix. Preserve their exact live path before
+ // the generic `jobs-im-*` → `jobs-in-*` compatibility rule.
+ const cantonEmployersPath = parseChCantonEmployersPath(path);
+ if (cantonEmployersPath) {
+ return {
+  canonicalPath: cantonEmployersPath.path,
+  kind: 'legacy',
+  locale: cantonEmployersPath.locale,
+ };
+ }
  const legacyGermanPath = resolveLegacyGermanSectionPath(path);
  if (legacyGermanPath) {
  return {
