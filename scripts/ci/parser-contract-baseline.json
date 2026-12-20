@@ -2,7 +2,7 @@
   "description": "Ratchet di scripts/ci/check-parser-contract.mjs: violazioni ammesse per file e regola. Puo' solo scendere (--update-baseline).",
   "totals": {
     "R3": 23,
-    "R4": 18,
+    "R4": 17,
     "R5": 135
   },
   "files": {
@@ -175,9 +175,6 @@
     },
     "scripts/lib/tpl-lugano-job-parser.mjs": {
       "R5": 1
-    },
-    "scripts/lib/villa-im-park-job-parser.mjs": {
-      "R4": 1
     },
     "scripts/lib/vz-vermoegenszentrum-job-parser.mjs": {
       "R4": 1

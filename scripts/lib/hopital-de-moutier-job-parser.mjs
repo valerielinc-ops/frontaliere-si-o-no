@@ -6,18 +6,14 @@
  * part of the "Réseau de l'Arc" network (with Hôpital de Saint-Imier and
  * Medizinisches Zentrum Biel).
  *
- * Jobs come from the public SmartRecruiters postings API
- * (SwissMedicalNetwork1 tenant), filtered by ATS department:
+ * Ownership comes from the unfiltered public board's `.hospital` field:
  *   - department "Hôpital de Moutier" (the clinic's own postings), plus
  *   - network-wide "Réseau de l'Arc" postings located in Moutier city
  *     (they sit at the hospital's Rue Beausite site but are tagged with
  *     the umbrella department).
  *
- * NOTE (July 2026, issue #3857): the legacy listing filter `?clinic=MZB`
- * drifted — SMN re-mapped `MZB` to "Medizinisches Zentrum Biel" and the
- * clinic-code filter now matches ATS Brands, so it renders zero tiles
- * for this hospital. `clinicCode` below is kept for the public career
- * URL and the `source` label only.
+ * The network-wide "Réseau de l'Arc" label is attributed here only when the
+ * same official card lists Moutier as its location.
  */
 import { createSmnClinicParser } from './smn-clinic-job-parser.mjs';
 
@@ -32,11 +28,7 @@ const parser = createSmnClinicParser({
   companyDomain: HOPITAL_DE_MOUTIER_COMPANY_DOMAIN,
   defaultCanton: 'BE',
   defaultCity: 'Moutier',
-  defaultPostalCode: '2740',
-  streetAddress: 'Beausite 49, 2740 Moutier',
-  publicCareerUrl: 'https://www.swissmedical.net/fr/carriere/offres-emploi?clinic=MZB',
   defaultSourceLang: 'fr',
-  lang: 'fr',
   // Umbrella department of the Jura Arc network: attribute its postings to
   // this hospital only when they are physically in Moutier.
   cityScopedDepartmentLabels: ["Réseau de l'Arc"],

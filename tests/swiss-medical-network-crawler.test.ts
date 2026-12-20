@@ -5,6 +5,7 @@
  * isTicinoLocation(), and inferCity() using HTML fixtures.
  */
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import {
   parseSwissMedicalJobs,
   parseSmartRecruiterLinks,
@@ -17,14 +18,13 @@ import {
   TICINO_CLINICS,
   CLINIC_ADDRESSES,
 } from '@/scripts/lib/swiss-medical-network-job-parser.mjs';
-import { buildJobFromApi, isDedicatedClinicOwnedPosting } from '@/scripts/update-swiss-medical-network-jobs.mjs';
+import { buildJobFromPublicDetail, isDedicatedClinicOwnedPosting } from '@/scripts/update-swiss-medical-network-jobs.mjs';
 
 describe('Swiss Medical Network umbrella ownership', () => {
   const obachPosting = {
     id: '744000146478439',
-    location: { city: 'Solothurn' },
-    department: { label: 'Privatklinik Obach' },
-    customField: [{ fieldLabel: 'Department', valueLabel: 'Privatklinik Obach' }],
+    location: 'Solothurn',
+    hospital: 'Privatklinik Obach',
   };
 
   it('excludes Obach postings even before the dedicated slice contains the id', () => {
@@ -34,23 +34,23 @@ describe('Swiss Medical Network umbrella ownership', () => {
   it('excludes Villa im Park PKV postings before the dedicated slice contains the id', () => {
     expect(isDedicatedClinicOwnedPosting({
       id: '744000124593045',
-      location: { city: 'Rothrist' },
-      customField: [{ fieldLabel: 'Brands', valueId: 'PKV' }],
+      location: 'Rothrist',
+      hospital: 'Privatklinik Villa im Park',
     }, new Set())).toBe(true);
   });
 
   it('keeps unrelated SMN postings unless a dedicated slice owns the id', () => {
     const networkPosting = {
       id: '744000100000000',
-      department: { label: 'Swiss Medical Network' },
-      location: { city: 'Genolier' },
+      hospital: 'Swiss Medical Network',
+      location: 'Genolier',
     };
     expect(isDedicatedClinicOwnedPosting(networkPosting, new Set())).toBe(false);
     expect(isDedicatedClinicOwnedPosting(networkPosting, new Set(['744000100000000']))).toBe(true);
   });
 
   it('applies every dedicated clinic matcher before any slice snapshot exists', () => {
-    const clinicDepartments = [
+    const clinicHospitalLabels = [
       ['Clinique de Genolier', 'Genolier'],
       ['Clinique de Montchoisi', 'Lausanne'],
       ['Clinique de Valère', 'Sion'],
@@ -61,23 +61,32 @@ describe('Swiss Medical Network umbrella ownership', () => {
       ['Privatklinik Bethanien', 'Zürich'],
       ['Privatklinik Obach', 'Solothurn'],
     ];
-    for (const [department, city] of clinicDepartments) {
+    for (const [hospital, city] of clinicHospitalLabels) {
       expect(isDedicatedClinicOwnedPosting({
-        id: `posting-${department}`,
-        department: { label: department },
-        location: { city },
-      }, new Set()), department).toBe(true);
+        id: `posting-${hospital}`,
+        hospital,
+        location: city,
+      }, new Set()), hospital).toBe(true);
     }
   });
 
   it('respects city-scoped shared departments from dedicated clinic matchers', () => {
     const reseauPosting = (city: string) => ({
       id: `reseau-${city}`,
-      department: { label: "Réseau de l'Arc" },
-      location: { city },
+      hospital: "Réseau de l'Arc",
+      location: city,
     });
     expect(isDedicatedClinicOwnedPosting(reseauPosting('Moutier'), new Set())).toBe(true);
     expect(isDedicatedClinicOwnedPosting(reseauPosting('Saint-Imier'), new Set())).toBe(false);
+  });
+
+  it('keeps the configured umbrella seed on the permitted unfiltered public board', () => {
+    const adapter = JSON.parse(readFileSync(
+      new URL('../data/jobs-crawler-adapters/adapters/swiss-medical-network.json', import.meta.url),
+      'utf8',
+    ));
+    expect(adapter.seedUrls).toEqual(['https://www.swissmedical.net/de/karriere/stellenangebote']);
+    expect(JSON.stringify(adapter)).not.toMatch(/api\.smartrecruiters\.com|\?clinic=/i);
   });
 });
 
@@ -309,22 +318,33 @@ describe('parseSmartRecruiterDetail', () => {
   });
 });
 
-describe('buildJobFromApi — the posting text, never a substitute paragraph', () => {
-  const posting = { title: 'TSO ou instrumentiste au bloc opératoire', city: 'Genolier', canton: 'VD' };
+describe('buildJobFromPublicDetail — the source text and details, never substitute data', () => {
+  const posting = {
+    id: '744000152145969',
+    publicUrl: 'https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000152145969-instrumentiste',
+    title: 'TSO ou instrumentiste au bloc opératoire',
+    datePosted: new Date(Date.now() - 7 * 86400000).toISOString(),
+    employmentType: 'FULL_TIME',
+    hiringOrganizationName: 'Swiss Medical Network',
+    addressLocality: 'Genolier',
+    addressRegion: 'VD',
+    postalCode: '1272',
+    streetAddress: 'Route du Muids 3',
+  };
   // A real 18-word posting (minimized from the SmartRecruiters detail of the
   // stored job 744000152145969): the runner used to replace every text under
   // 50 words with "Open position: … at Swiss Medical Network …".
   const SHORT_POSTING = '• Préparation et instrumentation de toutes les opérations pratiquées dans les différentes spécialités\n\n• Réception et retour du matériel en prêt';
 
   it('keeps a short real posting, keyed by its language', () => {
-    const job = buildJobFromApi(posting, SHORT_POSTING, 'https://jobs.smartrecruiters.com/x', 'https://jobs.smartrecruiters.com/x');
+    const job = buildJobFromPublicDetail({ ...posting, description: SHORT_POSTING });
     expect(job.description).toBe(SHORT_POSTING);
     expect(job.sourceLang).toBe('fr');
     expect(job.descriptionByLocale).toEqual({ fr: SHORT_POSTING });
   });
 
   it('gives a posting without text no description', () => {
-    const job = buildJobFromApi(posting, '', '', '');
+    const job = buildJobFromPublicDetail({ ...posting, description: '' });
     expect(job.description).toBe('');
     expect(JSON.stringify(job)).not.toMatch(/Open position:|Posizione aperta:|leading private healthcare group/);
   });

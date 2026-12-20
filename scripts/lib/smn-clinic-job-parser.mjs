@@ -1,84 +1,40 @@
 #!/usr/bin/env node
 /**
- * Swiss Medical Network (SMN) — per-clinic job parser factory.
+ * Swiss Medical Network per-clinic parser factory.
  *
- * SMN runs ~30 clinics across Switzerland on a single SmartRecruiters
- * tenant (`SwissMedicalNetwork1`). This factory builds one dedicated
- * parser per non-Ticino clinic (the master `swiss-medical-network`
- * crawler owns the Ticino postings).
- *
- * SOURCE (July 2026): the public SmartRecruiters postings API —
- *
- *   https://api.smartrecruiters.com/v1/companies/SwissMedicalNetwork1/postings
- *
- * Each posting carries a `department` whose label is the clinic name
- * (e.g. "Privatklinik Siloah", "Hôpital de Moutier"), which is what we
- * filter on. The same label is mirrored in the "Department" custom field.
- *
- * HISTORY: this factory used to scrape the swissmedical.net listing page
- * with a per-clinic `?clinic=XXX` query (e.g. `?clinic=PKS`) and extract
- * `jobs.smartrecruiters.com/SwissMedicalNetwork1/...` detail links from
- * the server-rendered HTML. In July 2026 SMN re-mapped those clinic codes
- * to ATS "Brands" (e.g. `MZB` no longer means Hôpital de Moutier — it now
- * selects "Medizinisches Zentrum Biel", whose postings are branded
- * "Réseau de l'Arc" and therefore render zero tiles). Several clinics
- * silently returned 0 jobs (issues #3857, #3859). The postings API is the
- * source of truth feeding that page, so we consume it directly — same
- * approach as the master SMN crawler and via the shared
- * `ats-clients/smartrecruiters-client.mjs`.
- *
- * The legacy `clinicCode` is kept in the config for the public listing
- * URL (`?clinic=XXX`) and the `source` string only — it is NOT used for
- * filtering anymore.
- *
- * Clinic attribution:
- *   - a posting matches when its department label equals one of
- *     `departmentLabels` (default: `[companyName]`), compared
- *     case/diacritic/punctuation-insensitively;
- *   - additionally, network-wide departments listed in
- *     `cityScopedDepartmentLabels` (e.g. "Réseau de l'Arc" for Hôpital
- *     de Moutier) match only when the posting's city is the clinic's
- *     own `defaultCity`, so shared-brand postings at the clinic's site
- *     are attributed to it without swallowing the whole network.
- *
- * Drift vs empty board: when a run matches zero postings the factory asks the
- * tenant DEPARTMENT DIRECTORY (`/v1/companies/{tenant}/departments`) whether
- * the configured label still exists and is non-archived. The postings payload
- * alone cannot answer that — a renamed department and a clinic with no current
- * openings both show up as "the label is nowhere in the payload" — and reading
- * absence as a rename made the factory tell three consecutive autonomous fix
- * runs to "update departmentLabels" on a board that was simply empty (#7320).
- * See `classifyZeroMatchRun`.
+ * Every clinic consumes the same twice-verified, unfiltered public board.
+ * Clinic ownership comes from the exact source-owned `.hospital` card label;
+ * shared network labels may use city only after that label matches. Every
+ * selected card must link to a complete public JobPosting detail before the
+ * factory returns any rows. The robots-disallowed ATS API and `clinic=`
+ * filters are never requested.
  */
 import { createHash } from 'node:crypto';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
-import {
-  SMN_SR_COMPANY_ID,
-  extractSmnApiDescription,
-  normalizeSpace,
-  slugify,
-} from './swiss-medical-network-job-parser.mjs';
-import {
-  fetchSmartRecruitersJobs,
-  fetchSmartRecruitersDepartments,
-} from './ats-clients/smartrecruiters-client.mjs';
+import { normalizeAnyCantonCode } from './crawler-location-config.mjs';
+import { inferAnyCanton } from './target-swiss-locations.mjs';
+import { slugify } from './swiss-medical-network-job-parser.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
-
-const SMN_HOST = 'https://www.swissmedical.net';
-const SR_PUBLIC_JOBS_BASE = 'https://jobs.smartrecruiters.com';
+import {
+  fetchCompleteSwissMedicalNetworkBoardCensus,
+  fetchSwissMedicalNetworkPublicPostingDetail,
+  normalizeSwissMedicalNetworkIdentity,
+  SWISS_MEDICAL_NETWORK_BOARD_URL,
+  SwissMedicalNetworkPublicDetailError,
+} from './swiss-medical-network-public-board.mjs';
 
 function normalize(value = '') {
-  return String(value || '').trim().toLowerCase();
+  return normalizeSwissMedicalNetworkIdentity(value);
 }
 
 /**
- * Normalise a clinic/department label for comparison: lowercase, strip
+ * Normalise a clinic/hospital label for comparison: lowercase, strip
  * diacritics, collapse punctuation/whitespace runs to single spaces.
  * "Clinique Générale-Beaulieu" → "clinique generale beaulieu".
  */
 export function normalizeClinicLabel(value = '') {
-  return String(value || '')
+  return normalizeSwissMedicalNetworkIdentity(value)
     .toLowerCase()
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
@@ -87,25 +43,15 @@ export function normalizeClinicLabel(value = '') {
 }
 
 /**
- * Collect the department labels a posting is tagged with: the structured
- * `department.label` plus the "Department" custom-field value (SMN
- * mirrors the same label there). Returned normalised via
- * `normalizeClinicLabel`.
+ * Read the exact hospital ownership label from an official public board card.
+ * No title, city, shared tenant URL, or similarly named clinic is an owner.
  *
- * @param {Object} posting  Raw SmartRecruiters posting (list or detail).
+ * @param {Object} posting  Parsed official board card.
  * @returns {string[]}
  */
 export function extractPostingDepartmentLabels(posting = {}) {
-  const labels = [];
-  const structured = posting?.department?.label;
-  if (structured) labels.push(structured);
-  const customFields = Array.isArray(posting?.customField) ? posting.customField : [];
-  for (const field of customFields) {
-    if (normalizeClinicLabel(field?.fieldLabel) === 'department' && field?.valueLabel) {
-      labels.push(field.valueLabel);
-    }
-  }
-  return [...new Set(labels.map(normalizeClinicLabel).filter(Boolean))];
+  const label = normalizeClinicLabel(posting?.hospital);
+  return label ? [label] : [];
 }
 
 /**
@@ -222,12 +168,10 @@ export function buildSmnClinicFetchResult(jobs, fetchOutcome = null) {
 }
 
 /**
- * Directory labels that share a significant word with a configured label —
- * the rename candidates to put in front of whoever reads the drift warning
- * ("Clinique de Montchoisi" → "Centre Médical Montchoisi").
+ * Legacy directory label suggestion helper retained for historical diagnostics.
  *
  * @param {Iterable<string>} targets                 Configured labels, normalised.
- * @param {Array<{ label: string }>} departments     Tenant department directory.
+ * @param {Array<{ label: string }>} departments     Label candidates.
  * @returns {string[]} Raw directory labels.
  */
 export function suggestDirectoryLabels(targets, departments = []) {
@@ -244,7 +188,7 @@ export function suggestDirectoryLabels(targets, departments = []) {
 }
 
 /**
- * Description fields of one SmartRecruiters posting: its own text, whatever
+ * Description fields of one public JobPosting detail: its own text, whatever
  * its length, in the slot of its own language (clinic default when the text
  * does not tell).
  *
@@ -256,11 +200,11 @@ export function suggestDirectoryLabels(targets, departments = []) {
  * its own text; one without text gets no description and takes the pipeline's
  * thin-source path.
  *
- * @param {object} posting  SmartRecruiters posting (with detail payload)
+ * @param {object} posting  Public JobPosting detail
  * @param {{ title?: string, defaultSourceLang?: string }} [options]
  */
 export function buildSmnClinicDescriptionFields(posting, { title = '', defaultSourceLang = 'de' } = {}) {
-  const description = String(extractSmnApiDescription(posting) || '').trim();
+  const description = String(posting?.description || '').trim();
   const sourceLang = detectLang(description || title, defaultSourceLang);
   return { description, descriptionByLocale: { [sourceLang]: description }, sourceLang };
 }
@@ -290,47 +234,19 @@ function detectExperienceLevel(title = '') {
   return 'mid';
 }
 
-function detectEmploymentType(title = '') {
-  const t = normalize(title);
-  const pct = t.match(/(\d{2,3})\s*[-–]\s*(\d{2,3})\s*%/) || t.match(/(\d{2,3})\s*%/);
-  if (pct) {
-    const maxPct = pct[2] ? parseInt(pct[2], 10) : parseInt(pct[1], 10);
-    return maxPct < 80 ? 'PART_TIME' : 'FULL_TIME';
-  }
-  if (/teilzeit|part.?time/.test(t)) return 'PART_TIME';
-  return 'FULL_TIME';
-}
-
-/**
- * Employment type from the structured API field, falling back to the
- * title heuristic when the field is absent or unrecognised.
- */
-function detectEmploymentTypeFromPosting(posting, title = '') {
-  const label = `${posting?.typeOfEmployment?.id || ''} ${posting?.typeOfEmployment?.label || ''}`.toLowerCase();
-  if (/part[\s-]?time|teilzeit|temps\s*partiel|tempo\s*parziale/.test(label)) return 'PART_TIME';
-  if (/full[\s-]?time|vollzeit|plein\s*temps|tempo\s*pieno/.test(label)) return 'FULL_TIME';
-  return detectEmploymentType(title);
-}
-
 /**
  * Build a parser bundle for one SMN clinic.
  *
  * @param {Object} config
  * @param {string} config.companyKey
  * @param {string} config.companyName              Public-facing clinic name
- * @param {string} config.clinicCode               Legacy SMN listing filter (e.g. 'PKV');
- *                                                 used for the public `?clinic=` URL and
- *                                                 the `source` label only
+ * @param {string} config.clinicCode               Stable clinic code used in diagnostics.
  * @param {string} config.companyDomain            usually 'swissmedical.net'
  * @param {string} config.defaultCanton            ISO canton code
  * @param {string} config.defaultCity
- * @param {string} config.defaultPostalCode
- * @param {string} [config.streetAddress]          Public street address (formatted)
- * @param {string} [config.publicCareerUrl]
  * @param {string} [config.defaultSourceLang='de']
- * @param {string} [config.lang='de']              SMN listing locale segment
- * @param {string[]} [config.departmentLabels]     ATS department labels owned by this
- *                                                 clinic (default: `[companyName]`)
+ * @param {string[]} [config.departmentLabels]     Exact public hospital labels owned by
+ *                                                 this clinic (default: `[companyName]`)
  * @param {string[]} [config.cityScopedDepartmentLabels]
  *                                                 Network-wide department labels (e.g.
  *                                                 "Réseau de l'Arc") attributed to this
@@ -345,11 +261,7 @@ export function createSmnClinicParser(config) {
     companyDomain = 'swissmedical.net',
     defaultCanton,
     defaultCity,
-    defaultPostalCode,
-    streetAddress = '',
-    publicCareerUrl = '',
     defaultSourceLang = 'de',
-    lang = 'de',
     departmentLabels = [],
     cityScopedDepartmentLabels = [],
   } = config;
@@ -358,11 +270,7 @@ export function createSmnClinicParser(config) {
     throw new Error('createSmnClinicParser: missing required config (companyKey/companyName/clinicCode/defaultCanton)');
   }
 
-  const localePath = lang === 'fr' ? 'fr/carriere/offres-emploi'
-    : lang === 'it' ? 'it/carriera/offerte-impiego'
-    : lang === 'en' ? 'en/career/job-offers'
-    : 'de/karriere/stellenangebote';
-  const LISTING_URL = `${SMN_HOST}/${localePath}?clinic=${encodeURIComponent(clinicCode)}`;
+  const LISTING_URL = SWISS_MEDICAL_NETWORK_BOARD_URL;
   const corporateHost = String(companyDomain || '').replace(/^www\./, '').toLowerCase();
 
   const departmentTargets = new Set(
@@ -376,25 +284,15 @@ export function createSmnClinicParser(config) {
   const homeCity = normalizeClinicLabel(defaultCity);
 
   /**
-   * True when an API posting belongs to this clinic (see module header
-   * for the attribution rules).
+   * True only when the official card's hospital label names this clinic.
    */
-  // Drift-vs-empty telemetry: every scanned posting and every department
-  // label seen flow into these accumulators so fetchAllJobs can tell a
-  // legitimately empty board apart from an ATS label rename (the silent
-  // failure mode that killed the old ?clinic= HTML filter, issues 3857/3859).
   let scannedPostings = 0;
-  const seenDepartmentLabels = new Set();
-  const seenHomeCityLabels = new Set();
 
   function matchesClinicPosting(posting) {
     scannedPostings += 1;
     const labels = extractPostingDepartmentLabels(posting);
-    for (const label of labels) seenDepartmentLabels.add(label);
-    const postingCity = normalizeClinicLabel(posting?.location?.city);
-    if (postingCity === homeCity) {
-      for (const label of labels) seenHomeCityLabels.add(label);
-    }
+    const location = typeof posting?.location === 'string' ? posting.location : posting?.location?.city;
+    const postingCity = normalizeClinicLabel(location);
     if (labels.some((label) => departmentTargets.has(label))) return true;
     if (cityScopedTargets.size > 0 && homeCity) {
       if (postingCity === homeCity && labels.some((label) => cityScopedTargets.has(label))) {
@@ -406,65 +304,67 @@ export function createSmnClinicParser(config) {
 
   function isCompanyJob(job) {
     const key = normalize(job?.companyKey || '');
-    if (key === companyKey) return true;
-    const company = normalize(job?.company || '');
-    if (company.includes(normalize(companyName))) return true;
-    return false;
+    const expectedKey = normalize(companyKey);
+    const company = normalizeClinicLabel(job?.company || '');
+    const expectedCompany = normalizeClinicLabel(companyName);
+    if (key && key !== expectedKey) return false;
+    if (company && company !== expectedCompany) return false;
+    return key === expectedKey || company === expectedCompany;
   }
 
   function isTrustedDomain(rawUrl = '') {
     try {
-      const host = new URL(rawUrl).hostname.toLowerCase();
-      if (corporateHost && (host === corporateHost || host.endsWith(`.${corporateHost}`))) return true;
-      if (host === 'jobs.smartrecruiters.com' || host.endsWith('.smartrecruiters.com')) return true;
-      return false;
+      const url = new URL(rawUrl);
+      if (url.protocol !== 'https:' || url.port || url.username || url.password) return false;
+      const host = url.hostname.toLowerCase();
+      return host === corporateHost
+        || host === (corporateHost ? `www.${corporateHost}` : '')
+        || host === 'jobs.smartrecruiters.com';
     } catch {
       return false;
     }
   }
 
   async function fetchAllJobs() {
-    console.log(`🏥 Fetching ${companyName} jobs (SmartRecruiters department filter)`);
-    console.log(`   Source: SR postings API tenant=${SMN_SR_COMPANY_ID} departments=[${[...departmentTargets].join(', ')}]`);
+    console.log(`🏥 Fetching ${companyName} jobs from the complete public Swiss Medical Network board census`);
+    console.log(`   Source: ${LISTING_URL}; ownership from exact card .hospital labels`);
     if (cityScopedTargets.size > 0) {
       console.log(`   City-scoped departments (${defaultCity} only): [${[...cityScopedTargets].join(', ')}]`);
     }
-    if (publicCareerUrl) console.log(`   Public: ${publicCareerUrl}`);
     console.log();
 
     const jobs = [];
-    // Per-run fetch verdict surfaced to the pipeline (#7897); only the
-    // zero-match branch below has anything to say about it.
+    // Per-run fetch verdict surfaced to the pipeline (#7897).
     let fetchOutcome = null;
     let detailHits = 0;
     scannedPostings = 0;
-    seenDepartmentLabels.clear();
-    seenHomeCityLabels.clear();
 
-    const postings = fetchSmartRecruitersJobs(SMN_SR_COMPANY_ID, {
-      company: companyName,
-      locationCountryCodes: ['ch'],
-      filter: matchesClinicPosting,
-      fetchDetail: true,
-    });
+    const census = await fetchCompleteSwissMedicalNetworkBoardCensus();
+    const matchedCards = census.cards.filter(matchesClinicPosting);
+    scannedPostings = census.cards.length;
+    console.log(`  📋 Complete board: ${census.total} cards / ${census.pageCount} pages; ${matchedCards.length} exact ${companyName} hospital-label match(es)`);
 
-    for await (const normalized of postings) {
-      const posting = normalized.rawPosting || {};
-      const title = normalizeSpace(posting.name || normalized.title || '');
-      if (!title || title.length < 3) continue;
-
-      const loc = posting.location || {};
-      const city = normalizeSpace(loc.city || '') || defaultCity;
-      const postalCode = normalizeSpace(loc.postalCode || '') || defaultPostalCode;
-
-      const { description, descriptionByLocale, sourceLang } = buildSmnClinicDescriptionFields(posting, { title, defaultSourceLang });
-      if (description.split(/\s+/).length >= 30) detailHits += 1;
-
-      // Same URL format the old listing tiles exposed ({id}-{title-slug}),
-      // so job ids (sha1 of URL) stay stable across the source migration.
-      const url = normalizeSpace(posting.postingUrl || '')
-        || `${SR_PUBLIC_JOBS_BASE}/${SMN_SR_COMPANY_ID}/${posting.id}-${slugify(title)}`;
-
+    for (const card of matchedCards) {
+      // If any linked page is malformed or incomplete, this function rejects
+      // before the caller receives a partial array or reaches a slice write.
+      // eslint-disable-next-line no-await-in-loop
+      const detail = await fetchSwissMedicalNetworkPublicPostingDetail(card);
+      const publication = sourcePostingDateFields(detail.datePosted);
+      if (publication.postingDateSource !== 'reported') {
+        throw new SwissMedicalNetworkPublicDetailError(
+          'invalid-date-posted',
+          `Official public detail ${detail.id} has no valid employer-reported datePosted`,
+        );
+      }
+      const title = detail.title;
+      const city = detail.addressLocality;
+      const canton = normalizeAnyCantonCode(detail.addressRegion)
+        || (normalizeClinicLabel(city) === homeCity ? normalizeAnyCantonCode(defaultCanton) : '')
+        || inferAnyCanton(city)
+        || '';
+      const { description, descriptionByLocale, sourceLang } = buildSmnClinicDescriptionFields(detail, { title, defaultSourceLang });
+      detailHits += 1;
+      const url = detail.publicUrl;
       const jobSlug = slugify(`${title}-${companyKey}`);
       const urlHash = createHash('sha1').update(url).digest('hex').slice(0, 12);
 
@@ -475,99 +375,45 @@ export function createSmnClinicParser(config) {
         company: companyName,
         companyKey,
         companyDomain,
+        hiringOrganizationName: detail.hiringOrganizationName,
         title,
         titleByLocale: { [sourceLang]: title },
         description,
         descriptionByLocale,
-        // Source-only fields → shared AI step fills the other 3 locales.
         needsRetranslation: true,
         location: city,
-        canton: defaultCanton,
+        canton,
         url,
         applyUrl: url,
-        source: `${companyName} Dedicated Parser (SMN clinic=${clinicCode})`,
+        source: `${companyName} Dedicated Parser (SMN public board ${clinicCode})`,
         sourceLang,
         crawledAt: new Date().toISOString(),
-
         addressLocality: city,
-        addressRegion: defaultCanton,
+        addressRegion: canton || detail.addressRegion,
         addressCountry: 'CH',
         country: 'CH',
-        postalCode,
-        streetAddress,
+        postalCode: detail.postalCode,
+        streetAddress: detail.streetAddress,
         category: detectCategory(title),
-        employmentType: detectEmploymentTypeFromPosting(posting, title),
+        employmentType: detail.employmentType,
         experienceLevel: detectExperienceLevel(title),
         sector: 'Sanità / Ospedali',
         currency: 'CHF',
         featured: false,
-        ...sourcePostingDateFields(posting.releasedDate),
+        ...publication,
         requirements: [],
         requirementsByLocale: { [sourceLang]: [] },
       });
     }
 
-    if (jobs.length === 0 && scannedPostings > 0) {
-      const targets = [...departmentTargets, ...cityScopedTargets];
-      // The directory is only ever asked about the clinic's OWN labels — a
-      // city-scoped network brand is listed regardless of this clinic's fate.
-      const ownTargets = [...departmentTargets];
-      // Only the ambiguous case (no configured label anywhere in the payload)
-      // needs the extra directory call — one request, once per empty run.
-      let departments = null;
-      const payloadHasConfiguredEvidence = ownTargets.some((target) => seenDepartmentLabels.has(target))
-        || [...cityScopedTargets].some((target) => seenHomeCityLabels.has(target));
-      if (!payloadHasConfiguredEvidence) {
-        try {
-          const directoryResult = await fetchSmartRecruitersDepartments(SMN_SR_COMPANY_ID);
-          if (directoryResult?.complete === true && Array.isArray(directoryResult.departments)) {
-            departments = directoryResult.departments;
-          } else {
-            console.warn('   ⚠️ Tenant department directory incomplete; drift-vs-empty is unverified.');
-          }
-        } catch (err) {
-          console.warn(`   ⚠️ Tenant department directory unreachable: ${err?.message || err}`);
-        }
-      }
-      // An empty array is a non-observation (degraded fetch and empty tenant
-      // look identical), so it must stay `null` — see classifyZeroMatchRun.
-      const directoryLabels = departments && departments.length > 0
-        ? new Set(departments.map(({ label }) => normalizeClinicLabel(label)).filter(Boolean))
-        : null;
-
-      const verdict = classifyZeroMatchRun({
-        targets,
-        directoryTargets: ownTargets,
-        cityScopedTargets,
-        seenLabels: seenDepartmentLabels,
-        seenHomeCityLabels,
-        directoryLabels,
-      });
-      // Hand the verdict to the pipeline, not just to the log (#7897).
-      fetchOutcome = fetchOutcomeForZeroMatch(verdict);
-
-      switch (verdict) {
-        case 'matched':
-          console.log(`ℹ️ ${companyName}: 0 matches but a configured department label is present in the payload — treating as legitimately empty board.`);
-          break;
-        case 'empty-board':
-          console.log(`ℹ️ ${companyName}: 0/${scannedPostings} postings matched, but the configured department is still listed and non-archived in the tenant department directory — legitimately empty board (no current openings), NOT label drift. No config change needed.`);
-          markAuthoritativeEmptySnapshot(
-            jobs,
-            `SmartRecruiters tenant ${SMN_SR_COMPANY_ID} scanned ${scannedPostings} active postings; `
-              + `the complete department directory still lists the configured ${companyName} department as non-archived, `
-              + 'with no matching postings.',
-          );
-          break;
-        case 'label-drift': {
-          const candidates = suggestDirectoryLabels(ownTargets, departments || []);
-          console.warn(`⚠️ ${companyName}: 0/${scannedPostings} postings matched AND none of the configured department labels exist in the tenant department directory — ATS label drift (department rename), NOT a legitimately empty board. Update departmentLabels.${candidates.length > 0 ? ` Rename candidates: ${candidates.join(' | ')}` : ''} Labels seen: ${[...seenDepartmentLabels].slice(0, 25).join(' | ')}`);
-          break;
-        }
-        default:
-          console.warn(`⚠️ ${companyName}: 0/${scannedPostings} postings matched and none of the configured department labels appear in the tenant payload — drift-vs-empty UNVERIFIED (department directory unreachable, see above). Labels seen: ${[...seenDepartmentLabels].slice(0, 25).join(' | ')}`);
-      }
+    if (jobs.length === 0) {
+      markAuthoritativeEmptySnapshot(
+        jobs,
+        `Two complete identical unfiltered Swiss Medical Network board censuses (${census.total} unique cards, ${census.pageCount} sequential pages) contained no exact source-owned .hospital label for ${companyName}.`,
+      );
+      fetchOutcome = 'ok';
     }
+    if (jobs.length > 0) fetchOutcome = 'ok';
 
     console.log(`\n📋 Total ${companyName} jobs discovered: ${jobs.length} (${detailHits}/${jobs.length} with rich detail content)`);
     // Keep the verdict outside the array: a consumer can filter/map/spread

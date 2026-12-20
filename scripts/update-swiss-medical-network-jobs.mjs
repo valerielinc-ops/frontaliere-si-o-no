@@ -9,15 +9,14 @@ import { realpathSync } from 'node:fs';
  * (Genolier VD, Montchoisi/Lausanne VD, Valère VS, Fribourg, Bern, Zürich,
  * Neuchâtel, Sant'Anna/Moncucco TI, …). Uses SmartRecruiters as its ATS.
  *
- * Source: SmartRecruiters public postings API (CH-wide, all cantons) —
- *   https://api.smartrecruiters.com/v1/companies/SwissMedicalNetwork1/postings
- * The swissmedical.net careers page is React-rendered and region-filtered, so
- * we read the API directly and infer the canton per-job from the API location.
+ * Source: the complete, unfiltered official Swiss Medical Network board census
+ * and the public JobPosting detail pages linked from its cards. Clinic
+ * ownership is excluded from this umbrella only by exact source card labels.
  */
 import { sourcePostingDateFields } from './lib/source-posting-date.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { exitCrawlerOnError, fetchJson } from './lib/crawler-template.mjs';
+import { exitCrawlerOnError } from './lib/crawler-template.mjs';
 import { fileURLToPath } from 'node:url';
 import { printPublishedJobUrls, writeJobsSummary, snapshotJobSlugs, computeCrawlDiff, printCrawlChangeSummary, writeCrawlChangeSummaryToGH, setCrawlerStartTime, getCrawlerElapsedMs } from './jobs-url-helper.mjs';
 import { writeJobsCrawlerSlice, writeJobsCrawlerSliceVerified, writeSummaryCrawlerSlice,
@@ -28,7 +27,7 @@ import { runDedicatedBaseCrawler, validateDedicatedLocaleCoverage, mergePreserve
 import { dropStaleLocaleDescriptions, sourceSlotTitleAndSlug } from './lib/source-locale-slots.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
 import { sourceLocaleDescription } from './lib/source-locale-description.mjs';
-import { smnPostingsApiUrl, smnPostingDetailApiUrl, normalizeSmnApiPosting, extractSmnApiDescription, extractSmnPostingId, SMN_POSTINGS_API, slugify, normalizeSpace, dropSwissMedicalNetworkFabricatedText } from './lib/swiss-medical-network-job-parser.mjs';
+import { extractSmnPostingId, slugify, dropSwissMedicalNetworkFabricatedText } from './lib/swiss-medical-network-job-parser.mjs';
 import { matchesCliniqueDeGenolierPosting } from './lib/clinique-de-genolier-job-parser.mjs';
 import { matchesCliniqueDeMontchoisiPosting } from './lib/clinique-de-montchoisi-job-parser.mjs';
 import { matchesCliniqueDeValerePosting } from './lib/clinique-de-valere-job-parser.mjs';
@@ -44,6 +43,13 @@ import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { listSliceFileNames } from './lib/crawler-slice-files.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
+import {
+  fetchCompleteSwissMedicalNetworkBoardCensus,
+  fetchSwissMedicalNetworkPublicPostingDetail,
+  SwissMedicalNetworkPublicDetailError,
+  SWISS_MEDICAL_NETWORK_BOARD_URL,
+} from './lib/swiss-medical-network-public-board.mjs';
+import { normalizeAnyCantonCode } from './lib/crawler-location-config.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -59,7 +65,6 @@ const DATA_JOBS = crawlerScratchPathFor(COMPANY_KEY);
 const PUBLIC_JOBS = `${DATA_JOBS}.public.json`;
 const COMPANY_NAME = 'Swiss Medical Network';
 const COMPANY_HOST = 'www.swissmedical.net';
-const CAREERS_URL = 'https://www.swissmedical.net/en/career/job-offers';
 const LOCALES = ['it', 'en', 'de', 'fr'];
 const DEDICATED_CLINIC_MATCHERS = [
   matchesCliniqueDeGenolierPosting,
@@ -84,7 +89,14 @@ function isSwissMedicalJob(job) {
 }
 
 function isTrustedDomain(rawUrl = '') {
-  try { const host = new URL(rawUrl).hostname.toLowerCase(); return host.includes('swissmedical.net') || host.includes('smartrecruiters.com'); }
+  try {
+    const url = new URL(rawUrl);
+    if (url.protocol !== 'https:' || url.port || url.username || url.password) return false;
+    const host = url.hostname.toLowerCase();
+    return host === 'swissmedical.net'
+      || host === 'www.swissmedical.net'
+      || host === 'jobs.smartrecruiters.com';
+  }
   catch { return false; }
 }
 
@@ -139,83 +151,60 @@ function loadDedicatedClinicPostingIds() {
 }
 
 /**
- * The umbrella and dedicated clinic crawlers read the same SmartRecruiters
- * tenant. Snapshot ids remain a useful catch-all for legacy clinics, but
+ * The umbrella and dedicated clinic crawlers read the same public listing.
+ * Snapshot ids remain a useful catch-all for legacy clinics, but
  * cannot prevent a new clinic posting from leaking when the umbrella and a
  * dedicated crawler run in parallel. Apply every dedicated clinic's source
  * predicate directly so ownership does not depend on which slice finishes
  * first.
  */
-export function isDedicatedClinicOwnedPosting(rawPosting, dedicatedIds = new Set()) {
-  const id = String(rawPosting?.id || '');
+export function isDedicatedClinicOwnedPosting(card, dedicatedIds = new Set()) {
+  const id = String(card?.id || '');
   return (id !== '' && dedicatedIds.has(id))
-    || DEDICATED_CLINIC_MATCHERS.some((matches) => matches(rawPosting));
-}
-
-/** Fetch every SmartRecruiters posting (paginated), CH-wide. */
-async function fetchAllApiPostings() {
-  const LIMIT = 100;
-  const all = [];
-  let offset = 0;
-  for (let page = 0; page < 50; page += 1) {
-    // eslint-disable-next-line no-await-in-loop
-    const data = await fetchJson(smnPostingsApiUrl(offset, LIMIT));
-    const content = Array.isArray(data?.content) ? data.content : [];
-    if (content.length === 0) break;
-    all.push(...content);
-    const total = Number(data?.totalFound || 0);
-    console.log(`  📄 postings ${offset}-${offset + content.length} of ${total || '?'}`);
-    offset += content.length;
-    if (total && all.length >= total) break;
-    if (content.length < LIMIT) break;
-  }
-  return all;
+    || DEDICATED_CLINIC_MATCHERS.some((matches) => matches(card));
 }
 
 /**
- * Normalized job for one SmartRecruiters posting. The description is the
- * posting's own text (`detailDescription`), whatever its length, in the slot
- * of its own language (the group publishes in French and German).
- *
- * The runner used to REPLACE any description under 50 words with a paragraph
- * of its own ("Open position: <title> at Swiss Medical Network … Switzerland's
- * leading private healthcare group…", and an Italian twin in the `it` slot),
- * and to key French and German text as `en`. A posting without text now gets
- * no description and takes the pipeline's thin-source path.
+ * Build one umbrella job from a complete source-owned public JobPosting page.
  */
-export function buildJobFromApi(posting, detailDescription = '', applyUrl = '', postingUrl = '') {
-  const slug = slugify(posting.title, 'swiss-medical-network');
-  const city = posting.city || '';
-  // Real canton from the API location. No fixed-canton default: leave blank when
-  // unresolved (the downstream PLZ/locality hardening fills it) rather than
-  // mislabeling a clinic.
-  const canton = posting.canton || inferAnyCanton(city) || '';
-
-  const { description, descriptionByLocale, sourceLang } = sourceLocaleDescription(detailDescription);
+export function buildJobFromPublicDetail(detail) {
+  const slug = slugify(detail.title, 'swiss-medical-network');
+  const city = detail.addressLocality;
+  const canton = normalizeAnyCantonCode(detail.addressRegion) || inferAnyCanton(city) || '';
+  const publication = sourcePostingDateFields(detail.datePosted);
+  if (publication.postingDateSource !== 'reported') {
+    throw new SwissMedicalNetworkPublicDetailError(
+      'invalid-date-posted',
+      `Official public detail ${detail.id} has no valid employer-reported datePosted`,
+    );
+  }
+  const { description, descriptionByLocale, sourceLang } = sourceLocaleDescription(detail.description);
 
   return {
-    url: postingUrl || applyUrl || `https://www.swissmedical.net/en/career/job-offers`,
-    applyUrl: applyUrl || postingUrl || '',
-    title: posting.title,
+    url: detail.publicUrl,
+    applyUrl: detail.publicUrl,
+    title: detail.title,
+    hiringOrganizationName: detail.hiringOrganizationName,
     company: COMPANY_NAME,
     companyKey: COMPANY_KEY,
     location: city,
     addressLocality: city,
-    addressRegion: canton,
+    addressRegion: canton || detail.addressRegion,
     canton,
     country: 'CH',
-    ...(posting.postalCode && { postalCode: posting.postalCode }),
+    postalCode: detail.postalCode,
+    streetAddress: detail.streetAddress,
     description,
     descriptionByLocale,
     // Title and slug in the body's source slot, not a fixed `en`/`it`.
-    ...sourceSlotTitleAndSlug(posting.title, slug, sourceLang),
+    ...sourceSlotTitleAndSlug(detail.title, slug, sourceLang),
     slug,
-    category: detectCategory(posting.title),
-    ...sourcePostingDateFields(posting.datePosted),
+    category: detectCategory(detail.title),
+    ...publication,
     crawledAt: new Date().toISOString(),
-    source: 'swiss-medical-smartrecruiters-crawler',
-    employmentType: posting.employmentType || 'FULL_TIME',
-    experienceLevel: detectExperienceLevel(posting.title),
+    source: 'swiss-medical-public-board-crawler',
+    employmentType: detail.employmentType,
+    experienceLevel: detectExperienceLevel(detail.title),
     sector: 'Sanità / Healthcare',
     _targetScope: { canton, location: city },
     sourceLang,
@@ -245,7 +234,7 @@ async function mergeJobs(discoveredJobs) {
     ...job,
     company: COMPANY_NAME,
     companyKey: COMPANY_KEY,
-    source: 'swiss-medical-smartrecruiters-crawler',
+    source: 'swiss-medical-public-board-crawler',
   }));
   // Non-source slots the merge kept that are not in their own language go
   // back to the translation pipeline.
@@ -262,7 +251,17 @@ async function mergeJobs(discoveredJobs) {
 function updateAdapterConfig() {
   const adapterPath = path.join(ADAPTERS_DIR, `${COMPANY_KEY}.json`);
   const adapter = fs.existsSync(adapterPath) ? JSON.parse(fs.readFileSync(adapterPath, 'utf-8')) : {};
-  Object.assign(adapter, { companyKey: COMPANY_KEY, companyName: COMPANY_NAME, companyHost: COMPANY_HOST, enabled: true, priority: Math.max(adapter.priority || 0, 10), crawlerModes: ['html'], seedUrls: [SMN_POSTINGS_API, CAREERS_URL], notes: 'Swiss Medical Network — SmartRecruiters public postings API (CH-wide, all cantons); canton inferred per-job from the API location.', updatedAt: new Date().toISOString() });
+  Object.assign(adapter, {
+    companyKey: COMPANY_KEY,
+    companyName: COMPANY_NAME,
+    companyHost: COMPANY_HOST,
+    enabled: true,
+    priority: Math.max(adapter.priority || 0, 10),
+    crawlerModes: ['html'],
+    seedUrls: [SWISS_MEDICAL_NETWORK_BOARD_URL],
+    notes: 'Swiss Medical Network — complete unfiltered public board census; linked JobPosting detail pages.',
+    updatedAt: new Date().toISOString(),
+  });
   fs.mkdirSync(path.dirname(adapterPath), { recursive: true });
   fs.writeFileSync(adapterPath, JSON.stringify(adapter, null, 2) + '\n');
 }
@@ -292,52 +291,27 @@ async function main() {
 
     const beforeSnapshot = snapshotJobSlugs(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isSwissMedicalJob))
 
-  const rawPostings = await fetchAllApiPostings();
-  if (!rawPostings.length) { console.log('\n⚠️ Could not fetch Swiss Medical Network postings from the SmartRecruiters API.'); await cleanStoredJobsOnSoftExit(); return; }
-
-  // Keep only Swiss postings (the tenant is CH-only, but guard anyway —
-  // accept both the ISO code 'ch' and a spelled-out country name).
-  const isSwissCountry = (c = '') => !c || /^(ch|switzerland|suisse|schweiz|svizzera)/.test(c);
-  const swissPostings = rawPostings
-    .map((raw) => ({ raw, normalized: normalizeSmnApiPosting(raw) }))
-    .filter(({ normalized }) => normalized.id && normalized.title && isSwissCountry(normalized.country));
-
-  // Drop postings already owned by a dedicated SMN clinic crawler (same
-  // SmartRecruiters tenant) to prevent duplicate / canonical-churn job pages.
+  // One two-pass complete census drives the umbrella and every dedicated
+  // clinic parser. Only source-owned card labels decide clinic ownership.
+  const census = await fetchCompleteSwissMedicalNetworkBoardCensus();
   const dedicatedIds = loadDedicatedClinicPostingIds();
-  const postings = swissPostings
-    .filter(({ raw }) => !isDedicatedClinicOwnedPosting(raw, dedicatedIds))
-    .map(({ normalized }) => normalized);
-  const skippedDedicated = swissPostings.length - postings.length;
-  console.log(`  📋 Swiss postings: ${postings.length} / ${rawPostings.length} (skipped ${skippedDedicated} owned by dedicated clinic crawlers)`);
+  const postings = census.cards.filter((card) => !isDedicatedClinicOwnedPosting(card, dedicatedIds));
+  const skippedDedicated = census.cards.length - postings.length;
+  console.log(`  📋 Public board: ${postings.length} / ${census.total} cards for the umbrella (skipped ${skippedDedicated} exact clinic-owned labels)`);
 
-  // Fetch each posting's detail (description + canonical public URL).
+  // Build the complete detail set before any write. A single linked detail
+  // failure leaves the previous snapshot intact instead of publishing a
+  // partial board.
   const discoveredJobs = [];
-  for (const p of postings) {
-    let detailDescription = '';
-    let applyUrl = '';
-    let postingUrl = '';
-    let detail = null;
-    try {
-      detail = await fetchJson(smnPostingDetailApiUrl(p.id));
-    } catch (error) {
-      console.warn(`⚠️ Fetch failed for ${p.id}: ${error?.message || error}`);
-    }
-    if (detail) {
-      applyUrl = String(detail.applyUrl || '');
-      postingUrl = String(detail.postingUrl || '');
-      const desc = extractSmnApiDescription(detail);
-      if (desc && desc.split(/\s+/).length >= 30) {
-        detailDescription = desc;
-      }
-    }
-    console.log(`    ✅ ${p.title} → ${p.city || '?'} (${p.canton || '?'})`);
-    discoveredJobs.push(buildJobFromApi(p, detailDescription, applyUrl, postingUrl));
-    // Small delay to be respectful to the SmartRecruiters API.
+  for (const card of postings) {
+    // eslint-disable-next-line no-await-in-loop
+    const detail = await fetchSwissMedicalNetworkPublicPostingDetail(card);
+    const job = buildJobFromPublicDetail(detail);
+    console.log(`    ✅ ${job.title} → ${job.location || '?'} (${job.canton || '?'})`);
+    discoveredJobs.push(job);
+    // Small delay to be respectful to the public posting host.
     await new Promise((r) => setTimeout(r, 150));
   }
-
-  if (discoveredJobs.length === 0) { console.log('\n⚠️ No Swiss Medical Network jobs found.'); await cleanStoredJobsOnSoftExit(); return; }
 
   updateAdapterConfig();
   await mergeJobs(discoveredJobs);

@@ -22,7 +22,10 @@ import {
   fetchAllVillaImParkJobs,
   isTrustedDomain,
   isVillaImParkJob,
+  matchesVillaImParkPosting,
 } from '../scripts/lib/villa-im-park-job-parser.mjs';
+import { createSmnClinicParser } from '../scripts/lib/smn-clinic-job-parser.mjs';
+import { isDedicatedClinicOwnedPosting } from '../scripts/update-swiss-medical-network-jobs.mjs';
 import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 
 const BOARD_ORIGIN = 'https://www.swissmedical.net';
@@ -98,10 +101,43 @@ function census(cards: string[], pageSize = 2) {
   return pages;
 }
 
-function installCensuses(first: Map<string, string>, second = first) {
+const villaDetailUrl = 'https://jobs.smartrecruiters.com/SwissMedicalNetwork1/1001-nurse';
+const VILLA_DESCRIPTION = [
+  'The successful candidate supports patients and clinical teams at this private hospital.',
+  'Responsibilities include safe preparation, careful documentation, communication with physicians, and coordination with nursing colleagues.',
+  'The role contributes to high quality care, follows applicable clinical standards, and participates in ongoing professional development.',
+  'Applicants should bring relevant training, sound judgement, reliability, and a collaborative approach to daily work.',
+  'The employer offers a supportive workplace, modern facilities, and opportunities to expand professional skills.',
+].join(' ');
+
+function detailHtml({
+  title = 'Dipl. Pflegefachperson',
+  description = VILLA_DESCRIPTION,
+  datePosted = '2026-12-01',
+  includeStreet = true,
+}: { title?: string; description?: string; datePosted?: string; includeStreet?: boolean } = {}) {
+  return `<html><body><main itemscope itemtype="https://schema.org/JobPosting">
+    <h1 itemprop="title">${title}</h1>
+    <meta itemprop="datePosted" content="${datePosted}">
+    <meta itemprop="employmentType" content="FULL_TIME">
+    <div itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Privatklinik Villa im Park"></div>
+    <div itemprop="jobLocation" itemscope itemtype="https://schema.org/Place"><div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+      ${includeStreet ? '<span itemprop="streetAddress">Spitalstrasse 1</span>' : ''}
+      <span itemprop="postalCode">4852</span><span itemprop="addressLocality">Rothrist</span><meta itemprop="addressRegion" content="AG"><meta itemprop="addressCountry" content="CH">
+    </div></div><div itemprop="description"><p>${description}</p></div>
+  </main></body></html>`;
+}
+
+function installCensuses(first: Map<string, string>, second = first, details = new Map<string, string>()) {
   const callsByPath = new Map<string, number>();
   source.htmlFor = (url) => {
-    const pathname = new URL(url).pathname;
+    const parsed = new URL(url);
+    if (parsed.origin !== BOARD_ORIGIN) {
+      const detail = details.get(parsed.pathname);
+      if (detail === undefined) throw new Error(`Unexpected public posting detail: ${url}`);
+      return detail;
+    }
+    const pathname = parsed.pathname;
     const calls = callsByPath.get(pathname) || 0;
     callsByPath.set(pathname, calls + 1);
     const html = (calls === 0 ? first : second).get(pathname);
@@ -142,15 +178,34 @@ describe('Villa im Park official board census', () => {
     expect(() => validateRedirectUrl('https://api.smartrecruiters.com/v1/companies/SwissMedicalNetwork1/postings')).toThrow(/permitted page/);
   });
 
-  it('does not publish a card for the exact Villa im Park source label without a complete authorized detail source', async () => {
+  it('publishes an exact Villa card only from its complete linked public JobPosting detail', async () => {
     installCensuses(census([
-      card({ id: '1001', hospital: 'Privatklinik Villa im Park' }),
+      card({ id: '1001', hospital: 'Privatklinik Villa im Park', href: villaDetailUrl }),
       card({ id: '1002', hospital: 'Privatklinik Bethanien' }),
       card({ id: '1003', hospital: 'Réseau de l’Arc' }),
-    ]));
+    ]), undefined, new Map([[new URL(villaDetailUrl).pathname, detailHtml()]]));
 
-    await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/no authorized complete detail source/);
-    expect(source.calls.every(({ url }) => new URL(url).origin === BOARD_ORIGIN)).toBe(true);
+    const jobs = await fetchAllVillaImParkJobs();
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0]).toMatchObject({
+      title: 'Dipl. Pflegefachperson',
+      company: 'Privatklinik Villa im Park',
+      postalCode: '4852',
+      streetAddress: 'Spitalstrasse 1',
+      employmentType: 'FULL_TIME',
+      postingDateSource: 'reported',
+    });
+    expect(source.calls.at(-1)?.url).toBe(villaDetailUrl);
+    expect(source.calls.every(({ url }) => new URL(url).hostname !== 'api.smartrecruiters.com')).toBe(true);
+  });
+
+  it('preserves failure when an exact clinic card links to malformed detail data', async () => {
+    installCensuses(census([
+      card({ id: '1001', hospital: 'Privatklinik Villa im Park', href: villaDetailUrl }),
+    ]), undefined, new Map([[new URL(villaDetailUrl).pathname, detailHtml({ includeStreet: false })]]));
+
+    await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/omits a required JobPosting field/);
+    expect(source.calls).toHaveLength(3);
   });
 
   it('rejects a pagination gap before requesting an out-of-order page', async () => {
@@ -199,6 +254,40 @@ describe('Villa im Park official board census', () => {
     expect(source.calls).toHaveLength(2);
   });
 
+  it('rejects a changed declared total before accepting the second page', async () => {
+    const pages = new Map<string, string>([[
+      new URL(boardPageUrl(1)).pathname,
+      page({ current: 1, last: 2, total: 2, cards: [card({ id: '1001' })] }),
+    ], [
+      new URL(boardPageUrl(2)).pathname,
+      page({ current: 2, last: 2, total: 3, cards: [card({ id: '1002' })] }),
+    ]]);
+    installCensuses(pages);
+
+    await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/declared total changed during pagination/);
+  });
+
+  it('rejects a terminal page that advertises another page', async () => {
+    const pages = new Map<string, string>([[
+      new URL(boardPageUrl(1)).pathname,
+      page({ current: 1, last: 1, total: 1, cards: [card({ id: '1001' })], nextHref: boardPageUrl(2), noPager: false }),
+    ]]);
+    installCensuses(pages);
+
+    await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/terminal page still exposes a next-page link/);
+  });
+
+  it('rejects a missing page instead of stamping a zero from the first page', async () => {
+    const pages = new Map<string, string>([[
+      new URL(boardPageUrl(1)).pathname,
+      page({ current: 1, last: 2, total: 1, cards: [], nextHref: boardPageUrl(2) }),
+    ]]);
+    installCensuses(pages);
+
+    await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/Unexpected official board page/);
+    expect(source.calls).toHaveLength(2);
+  });
+
   it('rejects missing card identity and duplicate source ids', async () => {
     const missingId = card({ id: '1001', href: 'https://jobs.smartrecruiters.com/SwissMedicalNetwork1/no-id' });
     installCensuses(census([missingId]));
@@ -210,6 +299,13 @@ describe('Villa im Park official board census', () => {
       card({ id: '1001', hospital: 'Privatklinik Bethanien' }),
     ]));
     await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/duplicate posting ids/);
+  });
+
+  it('rejects a malformed card missing its source hospital label', async () => {
+    const malformedCard = `<div class="el-job-teaser-item"><h3>Dipl. Pflegefachperson</h3><div class="location">Zürich</div><div class="profile"><a href="https://jobs.smartrecruiters.com/SwissMedicalNetwork1/1002-nurse">Apply</a></div></div>`;
+    installCensuses(census([malformedCard]));
+
+    await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/card hospital label/);
   });
 
   it('rejects a changed second census even when the ordered posting ids remain the same', async () => {
@@ -236,11 +332,48 @@ describe('Villa im Park crawler ownership and source allowlist', () => {
     expect(isVillaImParkJob({ companyKey: 'villa-im-park', company: 'Privatklinik Bethanien' })).toBe(false);
   });
 
+  it('uses only the exact source-owned hospital label for clinic ownership', () => {
+    expect(matchesVillaImParkPosting({ hospital: 'Privatklinik Villa im Park' })).toBe(true);
+    for (const hospital of [
+      'Privatklinik Villa im Park Service',
+      'Villa im Park',
+      'Privatklinik Villa-im-Park',
+      'Privatklinik Bethanien',
+    ]) expect(matchesVillaImParkPosting({ hospital })).toBe(false);
+    expect(matchesVillaImParkPosting({ title: 'Pflegefachperson Villa im Park', location: 'Rothrist' })).toBe(false);
+  });
+
   it('allows only public employer/posting hosts and rejects the disallowed API host', () => {
     expect(isTrustedDomain('https://www.swissmedical.net/de/karriere/stellenangebote')).toBe(true);
     expect(isTrustedDomain('https://jobs.smartrecruiters.com/SwissMedicalNetwork1/1001-nurse')).toBe(true);
     expect(isTrustedDomain('https://api.smartrecruiters.com/v1/companies/SwissMedicalNetwork1/postings')).toBe(false);
     expect(isTrustedDomain('https://www.swissmedical.net:8443/de/karriere/stellenangebote')).toBe(false);
     expect(isTrustedDomain('https://swissmedical.net.attacker.example/jobs')).toBe(false);
+  });
+});
+
+describe('shared SMN public-board ownership census', () => {
+  it('reuses the same verified unfiltered board for clinic and umbrella ownership decisions', async () => {
+    const pages = census([
+      card({ id: '1001', hospital: 'Privatklinik Villa im Park' }),
+      card({ id: '1002', hospital: 'Privatklinik Bethanien' }),
+      card({ id: '1003', hospital: 'Swiss Medical Network', title: 'Rothrist clinic director' }),
+    ]);
+    installCensuses(pages);
+
+    const clinic = createSmnClinicParser({
+      companyKey: 'privatklinik-obach',
+      companyName: 'Privatklinik Obach',
+      clinicCode: 'PKO',
+      defaultCanton: 'SO',
+      defaultCity: 'Solothurn',
+    });
+    const result = await clinic.fetchAllJobs();
+    expect(result.jobs).toEqual([]);
+    expect(isAuthoritativeEmptySnapshot(result.jobs)).toBe(true);
+    expect(isDedicatedClinicOwnedPosting({ hospital: 'Privatklinik Villa im Park' })).toBe(true);
+    expect(isDedicatedClinicOwnedPosting({ title: 'Villa im Park', location: 'Rothrist' })).toBe(false);
+    expect(source.calls).toHaveLength(4);
+    expect(source.calls.every(({ url }) => new URL(url).origin === BOARD_ORIGIN && !new URL(url).search)).toBe(true);
   });
 });

@@ -3,16 +3,7 @@
  * Clinique Générale Ste-Anne (Fribourg, FR) — SMN clinic CDF.
  *
  * Acute private hospital of Swiss Medical Network in Fribourg.
- * Listing endpoint:
- *
- *   https://www.swissmedical.net/fr/carriere/offres-emploi?clinic=CDF
- *
- * Jobs route through SmartRecruiters (SwissMedicalNetwork1 tenant).
- *
- * NOTE: SMN renumbered its per-clinic listing codes — the old `GSM` filter
- * now returns 0 Ste-Anne tiles (reassigned), while `CDF` returns the live
- * Ste-Anne postings (verified: detail pages resolve to Fribourg / 1700 /
- * Rue Hans-Geiler). #1851.
+ * The shared parser uses the unfiltered public board and linked JobPosting details.
  */
 import { createSmnClinicParser } from './smn-clinic-job-parser.mjs';
 
@@ -27,11 +18,7 @@ const parser = createSmnClinicParser({
   companyDomain: CLINIQUE_GENERALE_STE_ANNE_COMPANY_DOMAIN,
   defaultCanton: 'FR',
   defaultCity: 'Fribourg',
-  defaultPostalCode: '1700',
-  streetAddress: 'Rue Hans-Geiler 6, 1700 Fribourg',
-  publicCareerUrl: 'https://www.swissmedical.net/fr/carriere/offres-emploi?clinic=CDF',
   defaultSourceLang: 'fr',
-  lang: 'fr',
 });
 
 export const fetchAllCliniqueGeneraleSteAnneJobs = parser.fetchAllJobs;

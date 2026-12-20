@@ -212,26 +212,15 @@ export const EMPTY_OK_CRAWLERS = new Set([
   // by the parser's SWISS_LOCATION_RE. Verified live 2026-07-11: HTTP 200,
   // parser healthy, zero CH openings is the genuine state (audit #3797).
   'franklin-university',
-  // Privatklinik Siloah (Swiss Medical Network): the SmartRecruiters tenant
-  // API (companies/SwissMedicalNetwork1/postings) currently lists 80 CH
-  // postings with ZERO attributed to the Siloah department — verified
-  // 2026-07-10 while migrating the SMN clinic factory to the API (issues
-  // 3857/3859). Parser healthy; re-arms when Siloah publishes openings.
-  // The factory's drift-vs-empty telemetry distinguishes a department-label
-  // rename from this legitimate-zero state in the run logs.
+  // Privatklinik Siloah (Swiss Medical Network): the shared clinic parser now
+  // proves zero from two identical complete crawls of the unfiltered public
+  // board and its exact `.hospital` ownership field. The 2026-07-10 tenant API
+  // count below was historical evidence only; it is no longer a source.
   'klinik-siloah',
-  // Clinique de Montchoisi (Swiss Medical Network, Lausanne VD): same SMN
-  // clinic factory, same legitimate zero. Verified live 2026-09-06 against the
-  // tenant API — 99 active CH postings, none under the "Clinique de Montchoisi"
-  // department, and no `CDM` value in the Brands custom field; the public
-  // swissmedical.net/fr/carriere/offres-emploi?clinic=CDM page renders "Aucun
-  // résultat trouvé". The department itself is NOT gone: the tenant department
-  // directory (/v1/companies/SwissMedicalNetwork1/departments) still lists
-  // "Clinique de Montchoisi" (id 5485890, archived:false), so this is an empty
-  // board, not a rename — the clinic's last own-department posting
-  // (744000134770892, Technicien(ne) en radiologie médicale) simply closed
-  // after 2026-08-28. Parser healthy; re-arms when Montchoisi publishes again
-  // (issue #7320).
+  // Clinique de Montchoisi (Swiss Medical Network, Lausanne VD): this entry
+  // remains for empty-slice monitoring. The old 2026-09-06 API and filtered
+  // page observations are historical only; current proof uses the shared
+  // complete public-board census and exact `.hospital` ownership label.
   'clinique-de-montchoisi',
   // `kone` left this list on 2026-10-02: the SmartRecruiters tenant `KONE1`
   // it read (1 posting, Belgium) was never KONE's board; its Workday site
