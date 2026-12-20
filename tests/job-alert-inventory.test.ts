@@ -249,6 +249,44 @@ describe('inventario snello contro la vecchia loadJobs()', () => {
     }
   });
 
+  it('treats a live missing or invalid canton as an ownership ambiguity in either order', () => {
+    const buchsSg = row(1023, {
+      id: 'buchs-sg-owned',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'SG',
+    });
+    const buchsUnknown = row(1024, {
+      id: 'buchs-unknown-canton',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'xx',
+    });
+    const buchsMissing = row(1025, {
+      id: 'buchs-missing-canton',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: undefined,
+    });
+
+    for (const jobs of [
+      [buchsSg, buchsUnknown],
+      [buchsUnknown, buchsSg],
+      [buchsSg, buchsMissing],
+      [buchsMissing, buchsSg],
+    ]) {
+      const loaded = buildAlertInventory(jobs, {
+        nowMs: NOW,
+        windowMs: MATCH_WINDOW_MS,
+        cityCantonFloor: {},
+        lean: false,
+      });
+
+      expect(loaded.inventory).toHaveLength(2);
+      expect(loaded.cityToCanton.has('buchs')).toBe(false);
+    }
+  });
+
   it('indexes only canonical canton codes and normalizes valid codes', () => {
     const malformedCanton = row(1021, {
       id: 'malformed-canton-live',
@@ -276,7 +314,7 @@ describe('inventario snello contro la vecchia loadJobs()', () => {
     expect(loaded.cityToCanton.get('static known city')).toBe('ti');
   });
 
-  it('keeps an authoritative static locality mapping when live offers disagree', () => {
+  it('keeps an authoritative static locality mapping despite malformed or conflicting live claims', () => {
     const buchsSg = row(1013, {
       id: 'buchs-static-sg-live',
       location: 'Buchs',
@@ -289,8 +327,14 @@ describe('inventario snello contro la vecchia loadJobs()', () => {
       addressLocality: 'Buchs',
       canton: 'AG',
     });
+    const buchsUnknown = row(1015, {
+      id: 'buchs-static-unknown-live',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'xx',
+    });
 
-    const loaded = buildAlertInventory([buchsAg, buchsSg], {
+    const loaded = buildAlertInventory([buchsAg, buchsUnknown, buchsSg], {
       nowMs: NOW,
       windowMs: MATCH_WINDOW_MS,
       cityCantonFloor: { Buchs: 'SG' },

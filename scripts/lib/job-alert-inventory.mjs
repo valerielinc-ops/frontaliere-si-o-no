@@ -152,17 +152,18 @@ export function buildAlertInventory(jobs, {
     if (inventoryAt > 0 && inventoryAt <= nowMs) {
       inventory.push(lean ? projectJobForAlerts(j) : j);
       const canton = normalizeCantonCode(j.canton);
-      if (canton) {
-        for (const city of [j.location, j.addressLocality]) {
-          const locality = normalizeLocality(city);
-          if (!locality || cityToCanton.has(locality)) continue;
-          let claims = cityCantonClaims.get(locality);
-          if (!claims) {
-            claims = new Set();
-            cityCantonClaims.set(locality, claims);
-          }
-          claims.add(canton);
+      for (const city of [j.location, j.addressLocality]) {
+        const locality = normalizeLocality(city);
+        if (!locality || cityToCanton.has(locality)) continue;
+        let claims = cityCantonClaims.get(locality);
+        if (!claims) {
+          claims = new Set();
+          cityCantonClaims.set(locality, claims);
         }
+        // Keep an empty claim as an ambiguity marker: a live row with missing
+        // or invalid canton ownership must prevent another row from claiming
+        // this locality dynamically.
+        claims.add(canton);
       }
       if (inventoryAt >= cutoff) {
         recentCount += 1;
@@ -171,8 +172,9 @@ export function buildAlertInventory(jobs, {
     }
   }
   for (const [locality, claims] of cityCantonClaims) {
-    if (claims.size === 1 && !cityToCanton.has(locality)) {
-      cityToCanton.set(locality, claims.values().next().value);
+    const [canton] = claims;
+    if (claims.size === 1 && canton && !cityToCanton.has(locality)) {
+      cityToCanton.set(locality, canton);
     }
   }
   return { inventory, recentCount, freshCount, locationIndex, cityToCanton };
