@@ -1090,8 +1090,6 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         // Direction is the whole safety argument: `A || B` is a superset of
         // `A`, so no page that is indexable today can become noindex because of
         // this, whatever the demand table says or fails to say.
-        const demandHold = liveActive >= BRIDGE_FLOOR && demandBackedSlugs.has(slug);
-
         // Pre-pass: render each locale's body once and decide indexability, so
         // the hreflang/alternate set lists ONLY indexable locales — an index
         // page never points an alternate at a noindex sibling (reviewer
