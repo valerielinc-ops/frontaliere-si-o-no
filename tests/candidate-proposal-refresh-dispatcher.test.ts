@@ -7,6 +7,7 @@ import {
   CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
   dispatchCandidateProposalRefreshBatch,
 } from '../functions/src/candidateProposalRefreshDispatcher.js';
+import { runCandidateApplicationProposal } from '../functions/src/candidateApplicationProposals.js';
 
 const now = 1_800_000_000_000;
 
@@ -225,7 +226,7 @@ it('makes overlapping ticks a fast no-op while the global lease is held', async 
   try {
     await vi.waitFor(() => expect(enteredCount).toBe(CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY), { timeout: 1_000 });
     await expect(dispatchCandidateProposalRefreshBatch({ db, run, now })).resolves.toEqual({
-      acquired: false, scanned: 0, processed: 0, failed: 0, stale: 0,
+      acquired: false, scanned: 0, processed: 0, failed: 0, stale: 0, deferred: 0,
     });
     expect(run).toHaveBeenCalledTimes(CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY);
     expect(peak).toBe(CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY);
@@ -275,6 +276,64 @@ it('stops dequeuing after the shared batch deadline aborts and releases the glob
   expect(run).toHaveBeenCalledTimes(CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY);
   expect(db.read(CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK, 'global')).toBeUndefined();
   expect(db.list('user_cv_profiles').every(([, value]) => value.proposalRefresh.status === 'pending')).toBe(true);
+});
+
+it('preserves completed first-wave profiles and gives only timed-out profiles a fresh scheduler window', async () => {
+  const userIds = ['owner-0', 'owner-1', 'owner-2', 'owner-3'];
+  const db = makeDb(Object.fromEntries(userIds.map(userId => [userId, proposalProfile(userId)])));
+  const firstDeadline = new AbortController();
+  const nextDeadline = new AbortController();
+  let releaseSecondWave!: () => void;
+  const secondWaveBlocked = new Promise<void>(resolve => { releaseSecondWave = resolve; });
+  let secondWaveEntered = 0;
+  let nextTick = false;
+  const observedSignals = new Map<string, AbortSignal[]>();
+  const select = vi.fn(async ({ userId, signal }: { userId: string; signal: AbortSignal }) => {
+    const signals = observedSignals.get(userId) || [];
+    signals.push(signal);
+    observedSignals.set(userId, signals);
+    if (!nextTick && (userId === 'owner-2' || userId === 'owner-3')) {
+      secondWaveEntered += 1;
+      await secondWaveBlocked;
+      signal.throwIfAborted();
+    }
+    expect(signal.aborted).toBe(false);
+    return { proposal: null, scan: null };
+  });
+  const fetchIndex = vi.fn(async () => []);
+  const dispatch = (signal: AbortSignal) => dispatchCandidateProposalRefreshBatch({
+    db, now, signal, select, fetchIndex, run: runCandidateApplicationProposal,
+  });
+
+  const firstTick = dispatch(firstDeadline.signal);
+  try {
+    await vi.waitFor(() => expect(secondWaveEntered).toBe(2), { timeout: 1_000 });
+    firstDeadline.abort();
+  } finally {
+    releaseSecondWave();
+  }
+  await expect(firstTick).resolves.toMatchObject({
+    acquired: true, scanned: 4, processed: 2, deferred: 2, failed: 0,
+    workersStarted: 4, peakWorkers: CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
+  });
+  expect(db.read('user_cv_profiles', 'owner-0')?.proposalRefresh).toMatchObject({ status: 'done', attempts: 1 });
+  expect(db.read('user_cv_profiles', 'owner-1')?.proposalRefresh).toMatchObject({ status: 'done', attempts: 1 });
+  for (const userId of ['owner-2', 'owner-3']) {
+    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).toMatchObject({ status: 'pending', attempts: 0 });
+  }
+
+  nextTick = true;
+  await expect(dispatch(nextDeadline.signal)).resolves.toMatchObject({
+    acquired: true, scanned: 2, processed: 2, deferred: 0, failed: 0,
+    workersStarted: 2, peakWorkers: CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
+  });
+  expect(select.mock.calls.map(([{ userId }]) => userId)).toEqual([
+    'owner-0', 'owner-1', 'owner-2', 'owner-3', 'owner-2', 'owner-3',
+  ]);
+  for (const userId of ['owner-2', 'owner-3']) {
+    expect(observedSignals.get(userId)).toEqual([firstDeadline.signal, nextDeadline.signal]);
+    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).toMatchObject({ status: 'done', attempts: 1 });
+  }
 });
 
 it('recovers only working profiles whose per-profile lease has expired', async () => {

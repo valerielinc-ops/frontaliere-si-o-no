@@ -359,12 +359,15 @@ export async function runCandidateApplicationProposal({
     });
     return { status: 'done', proposed: Boolean(selected), emailed };
   } catch (error) {
-    const status = attempt < MAX_REFRESH_ATTEMPTS ? 'pending' : 'failed';
+    const budgetAborted = signal?.aborted === true;
+    const status = budgetAborted || attempt < MAX_REFRESH_ATTEMPTS ? 'pending' : 'failed';
+    const attempts = budgetAborted ? attempt - 1 : attempt;
     const released = await db.runTransaction(async tx => {
       if (!ownsLease((await tx.get(ref)).data())) return false;
-      tx.update(ref, { proposalRefresh: { scheduledAt, attempts: attempt, status } });
+      tx.update(ref, { proposalRefresh: { scheduledAt, attempts, status } });
       return true;
     });
+    if (released && budgetAborted) return { status: 'deferred', proposed: false, emailed: false };
     if (released && status === 'pending') throw error;
     return { status: released ? 'failed' : 'stale', proposed: false, emailed: false };
   }

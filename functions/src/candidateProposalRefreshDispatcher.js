@@ -130,7 +130,7 @@ export async function dispatchCandidateProposalRefreshBatch({
   }
   const clock = normalizedClock(now);
   const lease = await acquireGlobalLease({ db, now: clock, leaseMs });
-  if (!lease) return { acquired: false, scanned: 0, processed: 0, failed: 0, stale: 0 };
+  if (!lease) return { acquired: false, scanned: 0, processed: 0, failed: 0, stale: 0, deferred: 0 };
 
   try {
     const [expired, pending] = await Promise.all([
@@ -144,6 +144,7 @@ export async function dispatchCandidateProposalRefreshBatch({
       processed: 0,
       failed: 0,
       stale: 0,
+      deferred: 0,
       workersStarted: 0,
       workerLimit: CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
       peakWorkers: 0,
@@ -181,7 +182,8 @@ export async function dispatchCandidateProposalRefreshBatch({
         const result = await run({
           db, userId: snapshot.id, scheduledAt, deliver, select, now: clock, loadJobIndex, signal,
         });
-        stats.processed += 1;
+        if (result.status === 'deferred') stats.deferred += 1;
+        else stats.processed += 1;
         if (result.status === 'stale' || result.status === 'busy') stats.stale += 1;
         if (result.status === 'failed') stats.failed += 1;
         if (result.status === 'stale') {
