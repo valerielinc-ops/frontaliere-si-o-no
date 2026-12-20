@@ -61,6 +61,22 @@ async function reportSubmittedToQueue(entry, requestId, detail) {
 // the account of this order on the portal, the e-mail it sent, and «verified».
 const QUEUE_ACTIONS = new Set(['automationPortalAccount', 'automationAccountVerification', 'automationPortalAccountVerified']);
 
+// One automatic sign-in per order and host in the browser session. The
+// storage key is independent of tab writes and survives page/worker reloads.
+const pendingSignInClaims = new Set();
+async function claimSignIn(orderId, host) {
+  const key = `account-sign-in:${JSON.stringify([orderId, host])}`;
+  if (pendingSignInClaims.has(key)) return { ok: true, granted: false };
+  pendingSignInClaims.add(key);
+  try {
+    if ((await chrome.storage.session.get(key))[key]) return { ok: true, granted: false };
+    await chrome.storage.session.set({ [key]: true });
+    return { ok: true, granted: true };
+  } finally {
+    pendingSignInClaims.delete(key);
+  }
+}
+
 async function askQueue(entry, action, params) {
   const tabIds = await queueTabIds(entry.queueTabId);
   if (!tabIds.length) return { ok: false, error: 'queue_tab_unavailable' };
@@ -135,6 +151,13 @@ async function handle(message, sender) {
           : {}),
       } });
       return { ok: true };
+    }
+    case 'claim-account-sign-in': {
+      const entry = sender.tab ? await entryFor(sender.tab.id) : null;
+      if (!entry?.kit?.orderId || entry.state !== 'filling') return { ok: false, error: 'no_order_tab' };
+      const host = sender.url ? new URL(sender.url).hostname.toLowerCase() : '';
+      if (!host) return { ok: false, error: 'host_mismatch' };
+      return claimSignIn(entry.kit.orderId, host);
     }
     case 'queue-request': {
       const entry = sender.tab ? await entryFor(sender.tab.id) : null;

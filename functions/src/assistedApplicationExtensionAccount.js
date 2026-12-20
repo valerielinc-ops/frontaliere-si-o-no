@@ -57,11 +57,12 @@ export function newExtensionPortalPassword(bytes = randomBytes(24)) {
   return `${core}Aa7!`;
 }
 
-async function loadAccounts(db, orderId) {
+async function loadAccounts(db, orderId, transaction = null) {
+  const read = (ref) => transaction ? transaction.get(ref) : ref.get();
   const orderRef = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(String(orderId));
-  const order = (await orderRef.get()).data() || {};
+  const order = (await read(orderRef)).data() || {};
   const ref = await portalAccountsRefFor({ db, orderId, order });
-  const accounts = (await ref.get()).data() || {};
+  const accounts = (await read(ref)).data() || {};
   return { order, ref, accounts, orderRef };
 }
 
@@ -83,36 +84,40 @@ async function readKey(runKey) {
 export async function prepareExtensionAccount({ db, orderId, host: rawHost, runKey, nowMs = Date.now() }) {
   const host = portalHostOf(rawHost);
   const key = await readKey(runKey);
-  const { order, ref, accounts } = await loadAccounts(db, orderId);
-  const matches = entriesOfHost(accounts, host);
-  // Two records for one host: the inbound handler binds nothing to it (currentPendingPortalAccount).
-  if (matches.length > 1) throw new ExtensionAccountError('ambiguous_account', 409);
-  const [entryKey, entry] = matches[0] || [];
-  if (entry && entry.status !== 'discarded') {
-    if (!entry.passwordEnc) throw new ExtensionAccountError('account_exists_unknown_password', 409);
-    const { password } = decryptJson(entry.passwordEnc, key);
-    return {
-      host, email: String(entry.email || ''), password, status: String(entry.status || ''), created: false,
-      createdAt: Number(entry.createdAt) || null, verifiedAt: Number(entry.verifiedAt) || null,
-    };
-  }
-  const email = String(order.candidateAlias?.address || '').trim().toLowerCase();
-  if (!aliasLocalPart(email)) throw new ExtensionAccountError('no_alias', 409);
-  const password = newExtensionPortalPassword();
-  await ref.set({
-    [entryKey || portalAccountHostKey(host)]: {
-      host,
-      email,
-      passwordEnc: encryptJson({ password }, key),
-      status: 'pending',
-      createdAt: nowMs,
-      verifiedAt: null,
-      lastSignInAt: null,
-      createdVia: 'owner_extension',
-      ...(orderUsesCandidateDeposit(order) ? { operationOrderId: String(orderId), operationAt: nowMs } : {}),
-    },
-  }, { merge: true });
-  return { host, email, password, status: 'pending', created: true, createdAt: nowMs, verifiedAt: null };
+  // Concurrent queues can load the same order. Firestore retries the losing
+  // transaction against the committed account before returning its credentials.
+  return db.runTransaction(async (transaction) => {
+    const { order, ref, accounts } = await loadAccounts(db, orderId, transaction);
+    const matches = entriesOfHost(accounts, host);
+    // Two records for one host: the inbound handler binds nothing to it (currentPendingPortalAccount).
+    if (matches.length > 1) throw new ExtensionAccountError('ambiguous_account', 409);
+    const [entryKey, entry] = matches[0] || [];
+    if (entry && entry.status !== 'discarded') {
+      if (!entry.passwordEnc) throw new ExtensionAccountError('account_exists_unknown_password', 409);
+      const { password } = decryptJson(entry.passwordEnc, key);
+      return {
+        host, email: String(entry.email || ''), password, status: String(entry.status || ''), created: false,
+        createdAt: Number(entry.createdAt) || null, verifiedAt: Number(entry.verifiedAt) || null,
+      };
+    }
+    const email = String(order.candidateAlias?.address || '').trim().toLowerCase();
+    if (!aliasLocalPart(email)) throw new ExtensionAccountError('no_alias', 409);
+    const password = newExtensionPortalPassword();
+    transaction.set(ref, {
+      [entryKey || portalAccountHostKey(host)]: {
+        host,
+        email,
+        passwordEnc: encryptJson({ password }, key),
+        status: 'pending',
+        createdAt: nowMs,
+        verifiedAt: null,
+        lastSignInAt: null,
+        createdVia: 'owner_extension',
+        ...(orderUsesCandidateDeposit(order) ? { operationOrderId: String(orderId), operationAt: nowMs } : {}),
+      },
+    }, { merge: true });
+    return { host, email, password, status: 'pending', created: true, createdAt: nowMs, verifiedAt: null };
+  });
 }
 
 /**
@@ -154,20 +159,21 @@ export async function accountVerificationFor({ db, orderId, host: rawHost }) {
  */
 export async function markExtensionAccountVerified({ db, orderId, host: rawHost, nowMs = Date.now() }) {
   const host = portalHostOf(rawHost);
-  const { ref, accounts } = await loadAccounts(db, orderId);
-  const matches = entriesOfHost(accounts, host);
-  if (matches.length !== 1) throw new ExtensionAccountError('no_account', 404);
-  const [entryKey, entry] = matches[0];
-  if (!entry.passwordEnc || entry.status === 'discarded') throw new ExtensionAccountError('no_account', 404);
-  if (entry.verifiedAt != null) return { ok: true, verifiedAt: Number(entry.verifiedAt) };
-  await ref.set({
-    [entryKey]: {
-      ...entry,
-      status: 'created',
-      verifiedAt: nowMs,
-      lastGoodPasswordEnc: entry.passwordEnc,
-      lastGoodAt: nowMs,
-    },
-  }, { merge: true });
-  return { ok: true, verifiedAt: nowMs };
+  return db.runTransaction(async (transaction) => {
+    const { ref, accounts } = await loadAccounts(db, orderId, transaction);
+    const matches = entriesOfHost(accounts, host);
+    if (matches.length !== 1) throw new ExtensionAccountError('no_account', 404);
+    const [entryKey, entry] = matches[0];
+    if (!entry.passwordEnc || entry.status === 'discarded') throw new ExtensionAccountError('no_account', 404);
+    if (entry.verifiedAt != null) return { ok: true, verifiedAt: Number(entry.verifiedAt) };
+    transaction.set(ref, {
+      [entryKey]: {
+        status: 'created',
+        verifiedAt: nowMs,
+        lastGoodPasswordEnc: entry.passwordEnc,
+        lastGoodAt: nowMs,
+      },
+    }, { merge: true });
+    return { ok: true, verifiedAt: nowMs };
+  });
 }

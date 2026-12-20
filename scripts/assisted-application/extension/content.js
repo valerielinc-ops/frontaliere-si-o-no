@@ -19,7 +19,7 @@
   const state = { kit: null, busy: false, stopped: false, done: false, sawForm: false, sawFinal: false, submittedRetryAt: 0, reportAttempt: 0, advances: 0, lastAdvance: '', lastAdvanceAt: 0, started: '',
     // Portal account (registration, sign-in, link or code): see accountTick().
     account: null, accountAt: 0, accountRetryAt: 0, accountError: '', accountStep: '', accountHost: '',
-    verifyCheckAt: 0, verifyStartedAt: 0, usedMessage: '', codeSentAt: 0, signInTried: 0, told: new Set() };
+    verifyCheckAt: 0, verifyStartedAt: 0, usedMessage: '', codeSentAt: 0, signInClaimed: false, told: new Set() };
   const attempts = new WeakMap();
   const uploaded = new Set();
   const files = {};
@@ -203,13 +203,19 @@
     F.fillAccountPage(ap, credentials);
     // The rest of the page (names, consents) as for any form.
     const result = await F.fillPage(document, state.kit, { getFile, getFiles, attempts, uploaded });
-    if (ap.kind === 'sign_in' && !ap.captcha && credentials.verifiedAt && ap.submit && state.signInTried < 1
-      && ap.email.value === credentials.email && ap.passwords.every((field) => field.value)) {
-      // The account exists and is verified: one sign-in, never repeated with a wrong password.
-      state.signInTried += 1;
-      show('Account già verificato: accedo con l’alias dell’ordine…');
-      F.press(ap.submit);
-      return;
+    const canSignIn = (page) => page?.kind === 'sign_in' && !page.captcha && page.submit === ap.submit
+      && page.submit?.isConnected && page.email?.value === credentials.email
+      && page.passwords.length > 0 && page.passwords.every((field) => field.value === credentials.password);
+    if (credentials.verifiedAt && !state.signInClaimed && canSignIn(F.accountPage(document))) {
+      const claim = await send({ type: 'claim-account-sign-in' });
+      // The claim is committed before pressing. A reload, another frame, or
+      // a lost reply cannot cause another automatic attempt.
+      state.signInClaimed = claim?.ok === true;
+      if (claim?.granted === true && canSignIn(F.accountPage(document))) {
+        show('Account già verificato: accedo con l’alias dell’ordine…');
+        F.press(ap.submit);
+        return;
+      }
     }
     if (ap.submit) {
       highlight(ap.submit);
