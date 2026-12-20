@@ -55,6 +55,7 @@ import {
 } from './umantis-detail.mjs';
 import { extractRuntimeDetailFields, listingEvidenceFields, runtimeDetailFallbackUrl } from './detail-extract.mjs';
 import { markAuthoritativeEmptySnapshot } from '../authoritative-empty-snapshot.mjs';
+import { extractYoustyOpenApprenticeships } from '../yousty-job-parser.mjs';
 import { platformListingExtractorFor } from './platform-extractors.mjs';
 import {
   rawDetailTitleEvidence,
@@ -1271,6 +1272,13 @@ function attachListingTenantMarkers(spec, html, effectiveUrl, candidates) {
  * @returns {Promise<{ links: Array<{ url: string, text: string }>, candidates: any[], sourceFetchMetadata?: any }>}
  */
 async function extractListingCandidates(html, effectiveUrl, templateRx, spec, runtime = {}) {
+  if (spec.youstyCompanyProfile) {
+    try {
+      return { links: [], candidates: extractYoustyOpenApprenticeships(html, effectiveUrl, spec) };
+    } catch (error) {
+      throw markSpecListingFailure(error);
+    }
+  }
   if (spec.listingFormat === 'rss') {
     if (!templateRx || XMLValidator.validate(html) !== true) {
       throw markSpecListingFailure(new Error('Invalid Prospector RSS listing'));
@@ -2233,8 +2241,14 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
         : candidate;
       const vacancy = /** @type {any} */ (v);
       const sourceUrl = vacancy.sourceUrl || v.url;
-      try { await validateUrl(sourceUrl); } catch { continue; }
-      if (templateRx && !matchesDetailTemplate(sourceUrl, templateRx)) continue;
+      try { await validateUrl(sourceUrl); } catch (error) {
+        if (spec.youstyCompanyProfile) throw markSpecListingFailure(error);
+        continue;
+      }
+      if (templateRx && !matchesDetailTemplate(sourceUrl, templateRx)) {
+        if (spec.youstyCompanyProfile) throw markSpecListingFailure(new Error('Yousty: detail URL outside configured template'));
+        continue;
+      }
       listingRowsForCoverage += 1;
       const identityUrl = listingIdentityUrl(v.url);
       if (bySlug.has(identityUrl)) continue;
@@ -3149,6 +3163,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
     let detailTenantMatches = 0;
     let detailTenantMismatches = 0;
     let detailTenantMissing = 0;
+    const youstyIdentities = new Set();
     let expectedGeographyFilters = 0;
     let titleDrops = 0;
     let sourceBackedLocationCount = 0;
@@ -3193,6 +3208,12 @@ export async function runSpecInProduction(spec, runtime = {}) {
             recordUrl: row.url,
             recordTitle: row.title,
           });
+          if (spec.youstyCompanyProfile) {
+            if (!detail.youstyApprenticeshipId || youstyIdentities.has(detail.youstyApprenticeshipId)) {
+              throw new Error('Yousty: missing or duplicate native apprenticeship identity');
+            }
+            youstyIdentities.add(detail.youstyApprenticeshipId);
+          }
           const rawTitles = rawDetailTitleEvidence(page.body);
           const decision = resolveDetailOrListingSwissGeography(detail, row, {
             officialEmployerSiteLocation,
@@ -3377,8 +3398,11 @@ export async function runSpecInProduction(spec, runtime = {}) {
     // The production crawler may carry a typed anti-bot outcome so the shared
     // merge preserves the previous slice. VALIDATE still records that read as
     // incomplete, which revokes any earlier promotion readiness.
+    const incompleteYoustySnapshot = Boolean(spec.youstyCompanyProfile)
+      && (youstyIdentities.size !== rows.length || sourceBodyFloorRows.length !== rows.length);
     const snapshotAccepted = !listingOutcome.failed
       && !listingOutcome.unverifiedEmpty
+      && !incompleteYoustySnapshot
       && (!exceedsDropGrace || authoritativeEmptyFromStaleListing)
       && !expectedAllDetailAntiBotFailure;
     // A fully observed source can legitimately have no indexable rows when
@@ -3396,7 +3420,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
       && rows.length > 0
       && publishedRows.length + expectedFilterCount === rows.length
       && sourceBodyFloorRows.length === 0;
-    const outputRows = sourceBodyFloorRows;
+    const outputRows = incompleteYoustySnapshot ? [] : sourceBodyFloorRows;
     const allUnexpectedDropsNoOutput = rows.length > 0
       && publishedRows.length === 0
       && detailDrop.dropped > 0;
@@ -3462,6 +3486,8 @@ export async function runSpecInProduction(spec, runtime = {}) {
           ? `[prospector:${spec.companyKey}] runtime output snapshot incomplete: fetch outcome ${listingOutcome.outcome || 'unknown'} is not successful`
           : listingOutcome.unverifiedEmpty
             ? `[prospector:${spec.companyKey}] runtime output snapshot incomplete: empty listing has no authoritative success outcome`
+          : incompleteYoustySnapshot
+            ? `[prospector:${spec.companyKey}] Yousty verified ${youstyIdentities.size}/${rows.length} identities and ${sourceBodyFloorRows.length}/${rows.length} publishable details; refusing partial publication`
           : expectedAllDetailAntiBotFailure
             ? `[prospector:${spec.companyKey}] runtime output snapshot incomplete: all detail pages exhausted anti-bot rescue`
             : `[prospector:${spec.companyKey}] detail snapshot incompleto: `

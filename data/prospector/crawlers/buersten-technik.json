@@ -1,17 +1,20 @@
 {
   "companyKey": "buersten-technik",
-  "companyName": "buersten-technik",
+  "companyName": "A+B Bürsten-Technik AG",
   "companyHost": "yousty.ch",
   "platform": "yousty.ch",
-  "mode": "jsonld",
+  "mode": "template",
   "seedUrls": [
-    "https://www.yousty.ch/de-CH/lehrstellen/profile/12473242-produktionsmechaniker-in-efz-wattwil-sg-a-b-buersten-technik-ag"
+    "https://www.yousty.ch/de-CH/lehrstellen/firmen/2234171-a-b-buersten-technik-ag"
   ],
-  "detailTemplate": "/de-CH/lehrstellen/profile/12473242-produktionsmechaniker-in-efz-wattwil-sg-a-b-buersten-technik-ag",
+  "detailTemplate": "/de-CH/lehrstellen/profile/*",
   "sampleVacancyCount": 1,
   "sampleTitles": [
     "Lehrstelle als Produktionsmechaniker/in EFZ"
   ],
   "sourceLang": "de",
-  "learnedAt": "2026-08-21T10:02:15.709Z"
+  "learnedAt": "2026-08-21T10:02:15.709Z",
+  "youstyCompanyProfile": {
+    "employerUrl": "https://www.buersten-technik.ch/"
+  }
 }

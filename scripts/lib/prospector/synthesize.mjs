@@ -109,6 +109,7 @@ function careerLinksFromPage(body, baseUrl) {
  * @property {boolean} [browserRescue] Use the shared browser fallback for this source's anti-bot page responses
  * @property {string} [listingCandidateText]         Normalised text required in a listing candidate
  * @property {string} [detailCandidateText]          Normalised text required in an enriched detail record
+ * @property {{ employerUrl: string }} [youstyCompanyProfile] Opt-in company profile discovery with complete detail attestation.
  * @property {{ nativeMarker: string, expectedText?: string, listingExpectedText?: string, foreignLocationOutOfScope?: boolean, listingMarker?: { tag?: string, class: string, containerTag?: string, containerClass: string } }} [tenantScope]
  *   Explicit source-native tenant identity. `nativeMarker` names a field the
  *   detail extractor returns; `listingMarker`, when present, names the source

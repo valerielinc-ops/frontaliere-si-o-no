@@ -8,6 +8,101 @@ function normalizeSpace(value = '') {
 const YOUSTY_PROFILE_PATH_RE = /^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:lehrstellen\/profile|places-d-apprentissage\/profils|posti-di-apprendistato\/profili)\/[^/?#]+\/?$/i;
 const YOUSTY_WIDGET_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+const YOUSTY_COMPANY_PATH = /^\/de-CH\/lehrstellen\/firmen\/\d+-[a-z0-9-]+$/;
+const YOUSTY_DETAIL_PATH = /^\/de-CH\/lehrstellen\/profile\/(\d+)-[a-z0-9-]+$/;
+
+function youstyUrl(value, pathnamePattern, base) {
+  if (!value) return null;
+  const url = URL.parse(value, base);
+  return url?.origin === 'https://www.yousty.ch'
+    && !url.username && !url.password && !url.search && !url.hash
+    && pathnamePattern.test(url.pathname) ? url : null;
+}
+
+function documentCanonical(document, pathnamePattern) {
+  const links = document.querySelectorAll('link[rel~="canonical"]');
+  return links.length === 1 ? youstyUrl(links[0].getAttribute('href'), pathnamePattern) : null;
+}
+
+export function extractYoustyOpenApprenticeships(html, effectiveUrl, spec) {
+  const expectedProfile = youstyUrl(spec.seedUrls?.[0], YOUSTY_COMPANY_PATH);
+  if (!expectedProfile || effectiveUrl !== expectedProfile.href) {
+    throw new Error('Yousty: unexpected company listing URL');
+  }
+  const { window } = new JSDOM(html);
+  try {
+    const { document } = window;
+    const canonical = documentCanonical(document, YOUSTY_COMPANY_PATH);
+    const heading = 'Offene Lehrstellen bei ' + spec.companyName;
+    const headings = [...document.querySelectorAll('noscript h2')]
+      .filter((node) => normalizeSpace(node.textContent) === heading);
+    const list = headings[0]?.nextElementSibling;
+    const boundary = list?.nextElementSibling;
+    if (canonical?.href !== expectedProfile.href || headings.length !== 1 || list?.tagName !== 'UL'
+      || boundary?.tagName !== 'H2' || normalizeSpace(boundary.textContent) !== 'Alle Lehrstellen bei ' + spec.companyName) {
+      throw new Error('Yousty: company profile or open apprenticeships block is unverified');
+    }
+    const items = [...list.children];
+    if (!items.length) throw new Error('Yousty: open apprenticeships block has no verified rows');
+    const ids = new Set();
+    return items.map((item) => {
+      const links = item.querySelectorAll('a');
+      const link = links[0];
+      const detail = youstyUrl(link?.getAttribute('href'), YOUSTY_DETAIL_PATH, expectedProfile.href);
+      const id = detail && YOUSTY_DETAIL_PATH.exec(detail.pathname)?.[1];
+      const title = normalizeSpace(link?.textContent);
+      if (item.tagName !== 'LI' || links.length !== 1 || !id || !title || ids.has(id)) {
+        throw new Error('Yousty: malformed or duplicate row in open apprenticeships');
+      }
+      ids.add(id);
+      return { title, url: detail.href, sourceUrl: detail.href, urlExplicit: true, via: 'known-template' };
+    });
+  } finally {
+    window.close();
+  }
+}
+
+/** Return the native apprenticeship identity once the company and year agree. */
+export function attestYoustyApprenticeship(html, effectiveUrl, requestedUrl, spec) {
+  const requested = youstyUrl(requestedUrl, YOUSTY_DETAIL_PATH);
+  const expectedProfile = youstyUrl(spec.seedUrls?.[0], YOUSTY_COMPANY_PATH);
+  if (!requested || effectiveUrl !== requested.href || !expectedProfile) return '';
+  const { window } = new JSDOM(html);
+  try {
+    const { document } = window;
+    if (documentCanonical(document, YOUSTY_DETAIL_PATH)?.href !== requested.href) return '';
+    const employers = [];
+    for (const script of jsonLdScriptBodies(html)) {
+      let data;
+      try { data = JSON.parse(script); } catch { continue; }
+      employers.push(...flattenJsonLd(data).filter((entry) =>
+        [entry['@type']].flat().includes('Organization') && entry.name === spec.companyName));
+    }
+    if (employers.length !== 1 || employers[0].url !== spec.youstyCompanyProfile.employerUrl) return '';
+
+    const widgets = [...document.scripts].flatMap((script) => [
+      ...script.textContent.matchAll(/\bYousty\.ApprenticeshipProfile\(\{([\s\S]*?)\}\);/g),
+    ]);
+    if (widgets.length !== 1) return '';
+    const payload = widgets[0][1];
+    const key = (name) => {
+      const values = [...payload.matchAll(new RegExp('(?:^|,)[\\s]*' + name + ':[\\s]*(["\'])([^"\']+)\\1(?=\\s*(?:,|$))', 'g'))];
+      return values.length === 1 ? values[0][2] : '';
+    };
+    const apprenticeshipId = key('apprenticeshipId');
+    const widgetId = key('widgetId');
+    const year = document.querySelector('meta[name="description"]')?.content.match(/\bLehrbeginn (\d{4})\b/)?.[1];
+    let years;
+    try { years = JSON.parse(key('displayYears')); } catch { return ''; }
+    return key('companyProfileUrl') === expectedProfile.href
+      && YOUSTY_WIDGET_ID_RE.test(widgetId) && YOUSTY_WIDGET_ID_RE.test(apprenticeshipId)
+      && year && Array.isArray(years) && years.includes(Number(year))
+      ? apprenticeshipId : '';
+  } finally {
+    window.close();
+  }
+}
+
 // Inline markup must stay inside its sentence: the previous walker pushed
 // every child node as its own paragraph, so `<p><strong>5 Wochen Ferien</strong>,
 // mit der Möglichkeit …</p>` came out as "5 Wochen Ferien\n\n, mit der …".
