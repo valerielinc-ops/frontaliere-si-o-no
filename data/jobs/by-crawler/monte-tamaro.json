@@ -43,7 +43,6 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "validThrough": "2027-03-20T08:29:46.500Z",
-      "firstSeenAt": "2026-12-19T09:22:44.433Z",
       "category": "engineering",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -64,7 +63,8 @@
       "addressLocality": "Rivera",
       "streetAddress": "Rivera",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T09:22:44.433Z"
     },
     {
       "id": "monte-tamaro-813778e190063072",
@@ -106,7 +106,6 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "validThrough": "2027-03-20T08:29:46.500Z",
-      "firstSeenAt": "2026-12-19T09:22:44.434Z",
       "category": "engineering",
       "experienceLevel": "junior",
       "salaryMin": 58000,
@@ -128,7 +127,8 @@
       "addressLocality": "Rivera",
       "streetAddress": "Rivera",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T09:22:44.434Z"
     },
     {
       "id": "monte-tamaro-994a13ee3c2ca783",
@@ -170,12 +170,6 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "validThrough": "2027-03-20T08:29:46.500Z",
-      "previousSlugsByLocale": {
-        "de": [
-          "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T09:22:44.434Z",
       "category": "hospitality",
       "experienceLevel": "junior",
       "salaryMin": 53500,
@@ -197,7 +191,13 @@
       "addressLocality": "Rivera",
       "streetAddress": "Rivera",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T09:22:44.434Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera"
+        ]
+      }
     }
   ]
 }

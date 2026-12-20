@@ -65506,7 +65506,7 @@
       "slugByLocale": {
         "de": "gipser-m-w-sarnen-ow-yellowshark-ch",
         "it": "plaster-m-f-yellowshark-ag-sarnen-511e7f2076",
-        "en": "plaster-m-f-yellowshark-ag-sarnen",
+        "en": "plaster-m-f-yellowshark-ag-sarnen-bgtm96",
         "fr": "plaquette-h-f-yellowshark-ag-sarnen"
       },
       "company": "yellowshark AG",
@@ -65553,6 +65553,9 @@
       "previousSlugsByLocale": {
         "it": [
           "gipser-m-w-sarnen-ow-yellowshark-ch",
+          "plaster-m-f-yellowshark-ag-sarnen"
+        ],
+        "en": [
           "plaster-m-f-yellowshark-ag-sarnen"
         ]
       },
@@ -69404,7 +69407,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-innendienst-80-100-bellach-so-yellowshark-ch"
@@ -69721,7 +69723,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-im-verkaufsinnendienst-aarau-ag-yellowshark-ch"
