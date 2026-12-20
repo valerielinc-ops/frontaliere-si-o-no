@@ -929,7 +929,8 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
       jobs,
       (job) => String(job.canton || ''),
     );
-    const cantonMunicipalities: ReadonlyMap<SwissCantonCode, ReadonlySet<string>> = new Map();
+    const cantonMunicipalities = new Map<SwissCantonCode, ReadonlySet<string>>();
+    cantonMunicipalities.set('ZH', new Set<string>());
     const index = buildCantonJobsIndex(
       inventory.jobs,
       cantonMunicipalities,
