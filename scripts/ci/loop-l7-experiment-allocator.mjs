@@ -277,7 +277,10 @@ function validateIdleOutcomes(outcomes, { now, maxAgeHours, sourcePath, declared
   } else {
     for (const name of idleMetricFields) {
       if (outcomes[name] !== null || outcomes.metrics[name] !== null) {
-        issues.push(`idle outcomes.${name} must be null in the declared idle state`);
+        const value = outcomes[name] ?? outcomes.metrics[name];
+        issues.push(integer(value) && value > 0
+          ? `outcomes.activeExperiments is 0 but outcomes.${name} reports ${value}`
+          : `idle outcomes.${name} must be null in the declared idle state`);
       }
     }
   }
