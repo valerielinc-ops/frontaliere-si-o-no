@@ -148,6 +148,27 @@ describe('liveCheckWaves', () => {
   });
 });
 
+describe('quota after the new tier is exhausted', () => {
+  it('uses the last request for an active, never-notified job before a deletion', () => {
+    const day0 = '2026-12-01';
+    const today = '2026-12-19';
+    const active = { loc: job('/cerca-lavoro-ticino/active/'), lastmod: day0 };
+    const expired = { loc: job('/cerca-lavoro-ticino/expired/'), lastmod: day0 };
+    const changed = { loc: job('/cerca-lavoro-ticino/changed/'), lastmod: day0 };
+    const ledger = createLedger(day0);
+    observeSitemap(ledger, [active, expired, changed], day0);
+    recordOutcome(ledger, { url: changed.loc, type: 'URL_UPDATED' }, 'sent', day0);
+    observeSitemap(ledger, [active, { ...changed, lastmod: today }], today);
+
+    const plan = planSubmissions(ledger, { today, max: 2 });
+    expect(plan).toEqual([
+      { url: changed.loc, type: 'URL_UPDATED', tier: 'updated' },
+      { url: active.loc, type: 'URL_UPDATED', tier: 'backlog' },
+      { url: expired.loc, type: 'URL_DELETED', tier: 'delete' },
+    ]);
+  });
+});
+
 describe('the representative of a job is a page the build lists', () => {
   const day0 = '2026-12-01';
   const today = '2026-12-19';
@@ -157,7 +178,7 @@ describe('the representative of a job is a page the build lists', () => {
   const fr = job('/fr/trouver-emploi-zurich/chefarzt-zurich-abc123/');
   const all = [itUrl, en, de, fr].map((loc) => ({ loc, lastmod: '2026-12-19', group: itUrl }));
 
-  const plan = (entries: Array<{ loc: string; lastmod: string | null; group?: string }>, datasetOnly: string[], hide = (_: string) => false) => {
+  const plan = (entries: Array<{ loc: string; lastmod: string | null; group?: string; sourceLang?: string }>, datasetOnly: string[], hide = (_: string) => false) => {
     const l = createLedger(day0);
     observeSitemap(l, entries, today, { datasetOnly: new Set(datasetOnly) });
     const groups = buildJobGroups(entries, new Set(datasetOnly));
@@ -180,7 +201,17 @@ describe('the representative of a job is a page the build lists', () => {
     expect(p.map((x) => x.url)).toEqual([de]);
   });
 
-  it('a fully listed job keeps the usual order: Italian first', () => {
+  const germanSource = all.map((entry) => ({ ...entry, sourceLang: 'de' }));
+
+  it('uses the source-language representative when that URL is listed', () => {
+    expect(plan(germanSource, []).find((x) => x.tier === 'new')?.url).toBe(de);
+  });
+
+  it('keeps the existing locale order when the source-language URL is unlisted', () => {
+    expect(plan(germanSource, [de]).find((x) => x.tier === 'new')?.url).toBe(itUrl);
+  });
+
+  it('a fully listed job from a legacy index keeps the usual order: Italian first', () => {
     const p = plan(all, []);
     expect(p.find((x) => x.tier === 'new')?.url).toBe(itUrl);
     expect(p).toHaveLength(4);
@@ -193,7 +224,7 @@ describe('the representative of a job is a page the build lists', () => {
   });
 
   it('a job no sitemap lists yet (only the dataset knows it) keeps the plain locale order', () => {
-    const p = plan(all, [itUrl, en, de, fr]);
+    const p = plan(germanSource, [itUrl, en, de, fr]);
     expect(p.find((x) => x.tier === 'new')?.url).toBe(itUrl);
   });
 

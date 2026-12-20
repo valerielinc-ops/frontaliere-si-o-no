@@ -73,6 +73,9 @@ describe('dataset record → job-detail URL', () => {
       job('/fr/trouver-emploi-tessin/fr-slug-a1/'),
     ]);
     expect(entries.every((e) => e.lastmod === day(0) && e.id === 'a1')).toBe(true);
+    expect(entries.every((e) => !('sourceLang' in e))).toBe(true);
+    const withSource = datasetJobEntries(index, [{ ...slugMap[0], sourceLang: 'de' }], { resolvers, now: NOW });
+    expect(withSource).toEqual(entries.map((entry) => ({ ...entry, sourceLang: 'de' })));
     // Without the slug map only the Italian URL can be derived.
     expect(datasetJobEntries(index, null, { resolvers, now: NOW }).map((e) => e.loc)).toEqual([job('/cerca-lavoro-ticino/it-slug-a1/')]);
   });
