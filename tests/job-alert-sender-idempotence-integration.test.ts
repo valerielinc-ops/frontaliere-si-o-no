@@ -232,7 +232,7 @@ beforeAll(async () => {
       for (const item of emails) {
         const allowed = await opts.beforeProviderAttempt?.(item, 'maileroo');
         // Come il cascade vero: un intent rifiutato salta l'item (ne' inviato ne' fallito).
-        if (allowed === false) continue;
+        if (allowed === false || allowed?.allowed === false) continue;
         const result = { provider: 'maileroo', messageId: `idem-msg-${sentMessages.length + 1}`, ack: 'identified', scheduledFor: null };
         sentMessages.push({ to: item.recipient.email });
         await opts.onSent(item, result);
