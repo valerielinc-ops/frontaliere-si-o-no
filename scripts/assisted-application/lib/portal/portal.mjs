@@ -2864,17 +2864,49 @@ export function avatureApplyEntryBelongsToPosting(href, { applyUrl = '', posting
   }
 }
 
+function softgardenClickThroughUrl(href, base) {
+  try {
+    const url = new URL(href, base || undefined);
+    return /\.softgarden\.(?:io|de)$/i.test(url.hostname)
+      && /^\/jobdb\/public\/jobposting\/applyonline\/click\/?$/i.test(url.pathname) ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function softgardenEntryMatchesPosting(target, context, currentUrl) {
+  const selectedUrls = [context.postingUrl, context.applyUrl];
+  const detailUrls = selectedUrls.map((value) => ({
+    value,
+    id: /^\/jobs\/(\d+)(?:\/|$)/i.exec(comparablePortalRoute(value)?.pathname || '')?.[1],
+  })).filter(({ id }) => id);
+  const expectedIdentity = uniquePostingIdentity([
+    ...detailUrls.map(({ id }) => id),
+    expectedPostingIdentity(context),
+  ]);
+  const ids = target.searchParams.getAll('jp');
+  return target.protocol === 'https:' && !target.username && !target.password
+    && ids.length === 1 && /^\d+$/.test(ids[0]) && ids[0] === expectedIdentity
+    && (detailUrls.length ? detailUrls.some(({ value }) => samePostingAddress(currentUrl, value))
+      : selectedUrls.some((value) => portalJobKey(value, context.sourceProtocol) === expectedIdentity
+        && samePostingAddress(currentUrl, value)));
+}
+
 function applicationEntryBelongsToPosting(control, {
   applyUrl = '',
   postingUrl = '',
   postingRouteProof = null,
   sourceProtocol = null,
   job = {},
+  currentUrl = '',
 } = {}) {
   if (!applicationEntryIdentityMatchesPosting(control, { applyUrl, postingUrl, sourceProtocol, job })) return false;
   const identity = controlPostingIdentity(control);
   const expectedIdentity = expectedPostingIdentity({ applyUrl, postingUrl, sourceProtocol, job });
   const href = String(control?.href || '').trim();
+  const softgardenEntry = softgardenClickThroughUrl(href, currentUrl || postingUrl || applyUrl);
+  if (softgardenEntry) return softgardenEntryMatchesPosting(softgardenEntry,
+    { applyUrl, postingUrl, sourceProtocol, job }, currentUrl);
   if (href && samePortalRoute(href, applyUrl, applyUrl)) {
     try {
       const selectedApply = new URL(String(applyUrl || ''));
@@ -3048,16 +3080,28 @@ const GENERIC_APPLICATION_ENTRY_RE = /^(?:clicca(?:ndo)?\s+qui|click\s+here|cliq
 // LinkedIn», «Bewerbung mit LinkedIn starten», «Sign in with Google»), or the
 // control's own id must name the provider as its sign-in option (Career Site
 // Builder: `applyOption-top-linkedin`).
+const SOCIAL_APPLICATION_LABEL_PREFIX = String.raw`\b(?:with|using|via|through|mit|über|ueber|con|tramite|avec|par)\s+(?:(?:your|my|ihrem|deinem|il\s+tuo|votre)\s+)?`;
+const WHATSAPP_APPLICATION_LABEL_RE = new RegExp(String.raw`${SOCIAL_APPLICATION_LABEL_PREFIX}whats\s?app\b`, 'iu');
 const SOCIAL_PROVIDER = String.raw`(?:linked\s?in|xing|indeed|facebook|google|apple|seek)`;
-const SOCIAL_APPLICATION_LABEL_RE = new RegExp(String.raw`\b(?:with|using|via|through|mit|über|ueber|con|tramite|avec|par)\s+(?:(?:your|my|ihrem|deinem|il\s+tuo|votre)\s+)?${SOCIAL_PROVIDER}\b`, 'iu');
+const SOCIAL_APPLICATION_LABEL_RE = new RegExp(String.raw`${SOCIAL_APPLICATION_LABEL_PREFIX}${SOCIAL_PROVIDER}\b`, 'iu');
 const SOCIAL_APPLICATION_ID_RE = new RegExp(String.raw`(?:^|[-_])(?:apply|sign[-_]?in|login|social)?[-_]?option[-_](?:[a-z]+[-_])?${SOCIAL_PROVIDER}$|(?:^|[-_])(?:apply|sign[-_]?in|login)[-_](?:with[-_])?${SOCIAL_PROVIDER}$`, 'iu');
 
 function applicationEntryLabel(control) {
   return String(control?.text || control?.label || '').normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
 }
 
+function applicationEntryLabels(control) {
+  return [control?.text, control?.label, control?.ariaLabel, control?.title];
+}
+
+function messagingApplicationEntry(control) {
+  const href = comparablePortalRoute(control?.href);
+  return Boolean(href && /^https?:\/\/(?:wa\.me|(?:[^./]+\.)*(?:pitchyou\.de|whatsapp\.com))\.?(?::\d+)?$/i.test(href.origin))
+    || applicationEntryLabels(control).some((value) => WHATSAPP_APPLICATION_LABEL_RE.test(String(value || '')));
+}
+
 function socialApplicationEntry(control) {
-  return [control?.text, control?.label, control?.ariaLabel, control?.title]
+  return messagingApplicationEntry(control) || applicationEntryLabels(control)
     .some((value) => SOCIAL_APPLICATION_LABEL_RE.test(String(value || '').replace(/\s+/g, ' ')))
     || SOCIAL_APPLICATION_ID_RE.test(String(control?.domId || ''));
 }
@@ -3222,6 +3266,16 @@ function brassRingControlMatchesSelectedVacancy(control, context = {}) {
 }
 
 export function applicationEntryControls(snapshot = {}, context = {}) {
+  const rejectEntry = (control) => {
+    if (messagingApplicationEntry(control)) return true;
+    const target = softgardenClickThroughUrl(control?.href, snapshot.url);
+    return Boolean(target && !softgardenEntryMatchesPosting(target, context, snapshot.url));
+  };
+  snapshot = {
+    ...snapshot,
+    buttons: Array.isArray(snapshot.buttons) ? snapshot.buttons.filter((control) => !rejectEntry(control)) : [],
+    links: Array.isArray(snapshot.links) ? snapshot.links.filter((control) => !rejectEntry(control)) : [],
+  };
   const successFactorsCustomEntries = successFactorsCustomPostingEntries(snapshot, context);
   if (successFactorsCustomEntries !== null) return successFactorsCustomEntries;
   const controls = [
@@ -3242,7 +3296,7 @@ export function applicationEntryControls(snapshot = {}, context = {}) {
     // An opened menu item usually links to `#`, which matches the posting
     // route by construction: it must also carry this posting's context.
     && !(control?.menuItem === true && !disclosureEntryContextMatchesPosting(control, context, snapshot))
-    && applicationEntryBelongsToPosting(control, context));
+    && applicationEntryBelongsToPosting(control, { ...context, currentUrl: snapshot.url }));
   const workdayManualEntries = controls.filter((control) => workdayManualApplyEntry(control, snapshot, context));
   if (workdayManualEntries.length === 1) return workdayManualEntries;
   if (workdayManualEntries.length > 1) return [];
@@ -6406,7 +6460,7 @@ function employerHostPrefixMatches(pageText, job = {}, pageUrl = '') {
 const SHARED_JOB_BOARD_OR_ATS_DOMAINS = new Set([
   'myworkdayjobs.com', 'pinpointhq.com', 'successfactors.com', 'successfactors.eu', 'sapsf.com', 'sapsf.eu',
   'umantis.com', 'smartrecruiters.com', 'lever.co', 'greenhouse.io', 'personio.de', 'personio.com',
-  'refline.ch', 'softgarden.io', 'manatal.com', 'join.com', 'talent-soft.com', 'job-room.ch', 'jobs.ch',
+  'refline.ch', 'softgarden.io', 'softgarden.de', 'manatal.com', 'join.com', 'talent-soft.com', 'job-room.ch', 'jobs.ch',
   'jobup.ch', 'indeed.com', 'indeed.ch', 'stepstone.ch', 'stepstone.de', 'linkedin.com', 'monster.ch',
   'work.swiss', 'recruitee.com', 'breezy.hr', 'workable.com', 'bamboohr.com', 'icims.com', 'brassring.com',
   'taleo.net', 'dayforcehcm.com', 'adp.com', 'team.jobs',
