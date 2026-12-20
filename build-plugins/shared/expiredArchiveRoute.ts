@@ -78,25 +78,37 @@ export function resolveArchiveRouteCanton(
 
 export { resolveExpiredCanonicalRouteClaim };
 
+type ExpiredRouteEmissionClaim =
+  | { kind: 'missing' }
+  | { kind: 'unknown' }
+  | {
+      kind: 'resolved';
+      locale: ExpiredArchiveRouteLocale;
+      slug: string;
+      path: string;
+      canton: string;
+    };
+
 export function resolveExpiredCanonicalRouteForEmission(
   entry: ExpiredArchiveRouteSource | null | undefined,
   locale: ExpiredArchiveRouteLocale,
   slug: string,
-): ReturnType<typeof resolveExpiredCanonicalRouteClaim> {
+): ExpiredRouteEmissionClaim {
   const claim = resolveExpiredCanonicalRouteClaim(entry, locale, slug);
-  if (claim.kind !== 'resolved') return claim;
+  if (claim.kind === 'missing') return { kind: 'missing' };
+  if (claim.kind !== 'resolved') return { kind: 'unknown' };
   const path = `/${claim.path.split('/').filter(Boolean).join('/')}/`;
   if (resolveArchiveRouteCanton(entry, locale, slug, path) !== claim.canton) {
     return { kind: 'unknown' };
   }
-  return { ...claim, path };
+  return { kind: 'resolved', locale, slug, path, canton: claim.canton };
 }
 
 export function resolveExpiredRouteForEmission(
   entry: ExpiredArchiveRouteSource | null | undefined,
   locale: ExpiredArchiveRouteLocale,
   slug: string,
-): ReturnType<typeof resolveExpiredCanonicalRouteClaim> {
+): ExpiredRouteEmissionClaim {
   const exact = resolveExpiredCanonicalRouteForEmission(entry, locale, slug);
   if (exact.kind !== 'missing') return exact;
   const canton = resolveArchiveRouteCanton(entry, locale, slug);
