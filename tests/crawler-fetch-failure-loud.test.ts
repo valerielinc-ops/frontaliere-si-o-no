@@ -161,6 +161,32 @@ describe('Benteler source-backed empty evidence', () => {
     expect(jobs.authoritativeEmptyEvidence).toContain('25 unique postings');
   });
 
+  it.each([5, 4])('applies the location exclusion limit to %i Jobs2Web candidates', async (count) => {
+    let page = bentelerListingPage({ total: count, count, multiFirst: true });
+    for (let index = 1; index < count; index++) {
+      page = page.replace(`City ${index}, BW, DE`, 'Zug, ZG, CH');
+    }
+    fetchHtml.mockResolvedValueOnce(page)
+      .mockResolvedValueOnce(bentelerDetailWithCountries(['']))
+      .mockResolvedValue(bentelerDetailWithCountries(['CH']));
+
+    const result = fetchAllBentelerJobs();
+    if (count === 4) {
+      await expect(result).rejects.toThrow(/location exclusion limit.*excluded=1\/4/);
+    } else {
+      const jobs = await result;
+      expect(jobs).toHaveLength(4);
+      expect(jobs.locationExclusions).toEqual({ count: 1, reasons: { 'location-unverifiable': 1 } });
+    }
+  });
+
+  it('fails when the Swiss listing conflicts with explicit foreign detail addresses', async () => {
+    fetchHtml
+      .mockResolvedValueOnce(bentelerListingPage({ total: 1, count: 1 }).replace('City 0, BW, DE', 'Zug, ZG, CH'))
+      .mockResolvedValueOnce(bentelerDetailWithCountries(['DE']));
+    await expect(fetchAllBentelerJobs()).rejects.toThrow(/location evidence conflicts/);
+  });
+
   it('does not stamp an incomplete listing as an authoritative zero', async () => {
     fetchHtml.mockResolvedValueOnce(bentelerListingPage({ total: 25, count: 24 }));
 

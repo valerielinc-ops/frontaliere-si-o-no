@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { settleVacancyLocations, VacancyLocationError } from './vacancy-location-exclusion.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { successFactorsPostingDateFields } from './ats-clients/successfactors-client.mjs';
 /**
@@ -215,7 +216,7 @@ function resolveTertianumAddress(city, routeRegion, postalCode) {
   return { city: normalizedCity.city, canton: candidates[0], postalCode };
 }
 
-export function parseTertianumUrlMetadata(url = '', sourceTitle = '') {
+function matchTertianumRouteAddress(url, sourceTitle) {
   const route = parseTertianumRoute(url);
   const titleSlug = normalizeTitleSlug(sourceTitle);
   if (!route || !titleSlug) return null;
@@ -235,9 +236,15 @@ export function parseTertianumUrlMetadata(url = '', sourceTitle = '') {
     if (normalizeTitleSlug(routeTitle) === titleSlug) matches.push(city);
   }
   if (matches.length !== 1) return null;
-  const address = resolveTertianumAddress(matches[0], routeRegion, postalCode);
+  return { city: matches[0], routeRegion, postalCode, jobId: route.jobId };
+}
+
+export function parseTertianumUrlMetadata(url = '', sourceTitle = '') {
+  const match = matchTertianumRouteAddress(url, sourceTitle);
+  if (!match) return null;
+  const address = resolveTertianumAddress(match.city, match.routeRegion, match.postalCode);
   if (!address) return null;
-  return { ...address, cantonGuess: address.canton, jobId: route.jobId };
+  return { ...address, cantonGuess: address.canton, jobId: match.jobId };
 }
 
 /* ── Detail page parser ───────────────────────────────────── */
@@ -314,7 +321,7 @@ export async function fetchAllTertianumJobs() {
   }
   console.log(`  📋 Job URLs discovered: ${listings.length}\n`);
 
-  const jobs = [];
+  const settled = [];
   for (const listing of listings) {
     let detail;
     try {
@@ -325,9 +332,21 @@ export async function fetchAllTertianumJobs() {
     }
 
     const title = (detail?.title || '').trim();
-    const urlMeta = parseTertianumUrlMetadata(listing.url, title);
-    if (!urlMeta) {
+    const match = matchTertianumRouteAddress(listing.url, title);
+    if (!match) {
       throw new Error(`Tertianum detail title/locality could not be reconciled for job ${listing.jobId}`);
+    }
+    if (!canonicalRouteCity(match.city)) {
+      settled.push({
+        status: 'rejected',
+        reason: new VacancyLocationError(listing.jobId, 'unverifiable'),
+      });
+      await new Promise((resolve) => setTimeout(resolve, DETAIL_DELAY_MS));
+      continue;
+    }
+    const urlMeta = resolveTertianumAddress(match.city, match.routeRegion, match.postalCode);
+    if (!urlMeta) {
+      throw new Error(`Tertianum detail locality/postal evidence could not be reconciled for job ${listing.jobId}`);
     }
     const city = urlMeta.city;
     const postalCode = urlMeta.postalCode;
@@ -386,21 +405,22 @@ export async function fetchAllTertianumJobs() {
       requirements: [],
       requirementsByLocale: { [sourceLang]: [] },
     };
-    jobs.push(job);
+    settled.push({ status: 'fulfilled', value: job });
 
     await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS));
   }
 
   const seen = new Set();
   const deduped = [];
-  for (const job of jobs) {
+  const { values, locationExclusions } = settleVacancyLocations(TERTIANUM_KEY, settled);
+  for (const job of values) {
     const k = job.url.toLowerCase();
     if (seen.has(k)) continue;
     seen.add(k);
     deduped.push(job);
   }
   console.log(`\n📋 Total unique ${TERTIANUM_COMPANY_NAME} jobs: ${deduped.length}`);
-  return deduped;
+  return locationExclusions.count ? Object.assign(deduped, { locationExclusions }) : deduped;
 }
 
 export function isTertianumJob(job) {

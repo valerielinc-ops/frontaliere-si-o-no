@@ -15704,18 +15704,33 @@ export async function readPortalQuestions(ctx) {
   return (await readPortalRequirements(ctx)).questions;
 }
 
-export function portalShadowPageKey(ref, round, url, snapshot) {
+function shadowPageAddress(url) {
   const query = new URLSearchParams(url.search);
-  for (const name of new Set(query.keys())) {
-    if (/^(?:utm_.*|gclid|dclid|fbclid|msclkid|(?:access[_-]?|auth[_-]?|session[_-]?)?token|session(?:[_-]?id)?|sid|jsessionid|phpsessid|aspsessionid.*)$/i.test(name)) {
-      query.delete(name);
+  for (const [name, value] of [...query]) {
+    if (/^_|^utm_|^(?:gclid|dclid|fbclid|msclkid)$|token|session|sid|auth|key|nonce|sig|ts|timestamp/i.test(name)
+      || /^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(value)
+      || (/^[a-z\d]{16,}$/i.test(value) && new Set(value).size >= 8)) {
+      // Remove only this value if a stable parameter occurs more than once.
+      query.delete(name, value);
     }
   }
   query.sort();
+  return [url.origin, url.pathname, query.toString()];
+}
+
+export function portalShadowPageKey(ref, round, url, snapshot) {
   const fingerprint = (value) => createHash('sha256').update(value).digest('hex');
-  const shape = [url.origin, url.pathname, snapshot.pageMarker,
-    snapshot.fields?.map(({ kind, name, label }) => [kind, name, label]),
-    fingerprint(query.toString()), fingerprint(snapshot.text.replace(/\s+/g, ' ').trim()).slice(0, 24)];
+  let marker = snapshot.shadowPageMarkers ?? snapshot.pageMarker;
+  if (Array.isArray(marker)) {
+    marker = marker.map(({ frame, url: frameUrl, marker: frameMarker }) => {
+      const address = URL.parse(frameUrl);
+      return [frame, address ? shadowPageAddress(address) : '', frameMarker];
+    });
+  }
+  const text = (snapshot.shadowText ?? '').replace(/\s+/g, ' ').trim();
+  const shape = [shadowPageAddress(url), marker, snapshot.shadowLabels,
+    snapshot.fields?.map(({ kind, name, label }) => [kind, name, snapshot.shadowLabels === undefined ? label : undefined]),
+    text.length >= 4 ? fingerprint(text).slice(0, 24) : ''];
   return fingerprint(JSON.stringify([ref, round, shape]));
 }
 
@@ -15959,8 +15974,7 @@ export async function submitViaPortal(ctx) {
     if (!ctx.decisionRef || !ctx.decisionRound || shadowPages.size >= PORTAL_PAGE_MAX_READS || !snapshot.text) return;
     const url = URL.parse(page.url());
     if (!url) return;
-    const mainText = await pageText(page, true);
-    const pageKey = portalShadowPageKey(ctx.decisionRef, ctx.decisionRound, url, { ...snapshot, text: mainText || snapshot.text });
+    const pageKey = portalShadowPageKey(ctx.decisionRef, ctx.decisionRound, url, snapshot);
     const state = REFUSED_RE.test(snapshot.text) ? 'error' : stage.kind === 'form' ? 'form' : 'unknown';
     const existing = shadowPages.get(pageKey);
     if (existing) {

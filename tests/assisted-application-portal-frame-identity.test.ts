@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { portalShadowPageKey } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { JSDOM } from 'jsdom';
 import { extractFields, extractFieldsInPage } from '../scripts/assisted-application/lib/portal/fields.mjs';
 
@@ -64,5 +65,35 @@ describe('assisted portal iframe identity', () => {
       frame: 1, url: formUrl, marker: expect.stringContaining('data-step=2'),
     }));
     expect(second.pageMarker).not.toBe(first.pageMarker);
+  });
+});
+
+describe('shadow page identity from the DOM', () => {
+  const url = 'https://forms.example.test/application/';
+  const key = (html: string) => portalShadowPageKey('fixture-order', 'fixture-round', new URL(url), extract(html, url));
+
+  it('ignores validation text inside a label and changes to wizard progress', () => {
+    const step = (page: number, validation = '') => `<main><h1>Profilo</h1>
+      <h2>Pagina ${page} di 5</h2><h3 data-state="progress">Avanzamento ${page}</h3>
+      <form><label for="detail">Recapito${validation}</label><input id="detail" name="detail"></form></main>`;
+    expect(key(step(2, '<span role="alert">campo obbligatorio</span>'))).toBe(key(step(2)));
+    expect(key(step(3))).toBe(key(step(2)));
+  });
+
+  it('distinguishes steps with different field labels at the same URL', () => {
+    const step = (label: string) => `<form><label for="detail">${label}</label><input id="detail" name="detail"></form>`;
+    expect(key(step('CV'))).not.toBe(key(step('Bio')));
+  });
+
+  it('strips rotating query values from frame markers too', async () => {
+    const pageKey = async (token: string, step: number) => {
+      const frameUrl = `${url}?api_token=${token}&step=${step}`;
+      const snapshot = extract('<form><label>Recapito<input name="detail"></label></form>', frameUrl);
+      const frame = { url: () => frameUrl, evaluate: async () => snapshot };
+      const page = { url: () => frameUrl, frames: () => [frame] };
+      return portalShadowPageKey('fixture-order', 'fixture-round', new URL(url), await extractFields(page));
+    };
+    expect(await pageKey('first', 2)).toBe(await pageKey('second', 2));
+    expect(await pageKey('first', 2)).not.toBe(await pageKey('first', 3));
   });
 });
