@@ -1,7 +1,7 @@
 name: crawler-health-monitor
 
 # Daily check that every crawler in `data/jobs/by-crawler/` produced fresh,
-# non-empty output. Opens one GitHub issue per stale/broken crawler.
+# non-empty output. Groups alerts with shared ATS or generation evidence.
 # Runs after most crawlers complete (cron varies by source, ~05:00-06:00 UTC).
 #
 # State persistence: `data/crawler-health.json` is published back to main
@@ -190,6 +190,20 @@ jobs:
                 broken) agg_priority=2 ;;
                 *)      agg_priority=3 ;;
               esac
+              if [ "$(jq -r ".[$i].summaryMissingWave // false" data/crawler-health-issues.json)" = "true" ]; then
+                node scripts/lib/github-issue-creator.mjs \
+                  --title "$agg_title" \
+                  --exact-title \
+                  --require-persisted \
+                  --description-file "$agg_body_file" \
+                  --priority "$agg_priority" \
+                  --label crawler-health \
+                  --workflow "${{ github.workflow }}"
+                rm -f "$agg_body_file"
+                # An older per-crawler issue can describe a different wave
+                # or failure. Only its own recovery evidence can resolve it.
+                continue
+              fi
               node scripts/lib/github-issue-creator.mjs \
                 --title "$agg_title" \
                 --description-file "$agg_body_file" \
@@ -203,7 +217,7 @@ jobs:
               # la create non trovo' #20279 e 13 singole non reclamate restarono
               # aperte fino al giro dopo. Si rilegge con attese brevi (max ~25 s).
               agg_number=""
-              for attempt in 1 2 3 4 5 6; do
+              for ((attempt = 1; attempt <= 6; attempt++)); do
                 gh issue list --state open --label crawler-health --limit 500 \
                   --json number,title,labels > /tmp/health-open.json || echo '[]' > /tmp/health-open.json
                 agg_number=$(jq -r --arg t "$agg_title" '[.[] | select(.title == $t)] | sort_by(.number) | .[0].number // empty' /tmp/health-open.json)
@@ -352,6 +366,54 @@ jobs:
             # file esiste e non contiene quel titolo. Se il monitor e' crashato
             # senza scrivere il file non si deduce niente.
             case "$open_title" in
+              "[crawler-health] wave:"*" abortKind:summary-missing")
+                # On a failed check, reconcile only after the check emitted
+                # its findings. A crash may leave the seeded state in place.
+                if [ -f data/crawler-health-issues.json ]; then
+                  if ! jq -e --arg t "$open_title" 'all(.[]; .title != $t)' data/crawler-health-issues.json >/dev/null; then
+                    continue
+                  fi
+                elif [ "${HEALTH_OUTCOME:-}" != "success" ]; then
+                  continue
+                fi
+                # The creator appends fresh observations to the existing
+                # issue. Read every page to keep members seen in any report.
+                issue_file=$(mktemp)
+                reports_file=$(mktemp)
+                if ! gh api "repos/$GH_REPO/issues/$num" > "$issue_file" ||
+                   ! gh api --paginate --slurp "repos/$GH_REPO/issues/$num/comments?per_page=100" > "$reports_file"; then
+                  rm -f "$issue_file" "$reports_file"
+                  echo "::warning::Cannot read membership evidence for #$num."
+                  continue
+                fi
+                if jq -en --slurpfile issue "$issue_file" --slurpfile reports "$reports_file" \
+                  --slurpfile health data/crawler-health.json '
+                  def members:
+                    "<!-- crawler-health-wave-members:" as $prefix
+                    | " -->" as $suffix
+                    | (. // "") | split("\n") | .[]
+                    | select(startswith($prefix) and endswith($suffix))
+                    | ltrimstr($prefix) | rtrimstr($suffix) | fromjson
+                    | select(type == "array" and length > 0 and all(.[]; type == "string"));
+                  $issue[0] as $original
+                  | [$original.body | members] as $initial
+                  | ($initial | length) > 0 and (
+                      [$reports[0][][] | select(.user.login == $original.user.login) | .body | members] + $initial
+                      | add | unique
+                      | all(.[]; $health[0].crawlers[.] | .status == "healthy" and .advisory != true)
+                    )
+                ' >/dev/null; then
+                  node scripts/lib/github-issue-creator.mjs --resolve \
+                    --title "$open_title" \
+                    --exact-title \
+                    --workflow "${{ github.workflow }}" \
+                    --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+                else
+                  echo "Keeping #$num — recovery is unconfirmed for one or more wave members."
+                fi
+                rm -f "$issue_file" "$reports_file"
+                continue
+                ;;
               "[crawler-health] family:"*)
                 still_open=""
                 if [ -f data/crawler-health-issues.json ]; then

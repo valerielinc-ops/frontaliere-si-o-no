@@ -115,7 +115,7 @@ import { CORPUS_ACCOUNT_PAUSED } from './ci/lib/corpus-account-pause.mjs';
 import { isGitHubRemote } from './lib/corpus-identity.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { isSliceFile } from './lib/crawler-slice-files.mjs';
-import { validateCrawlerGenerationLedgerEntry } from './lib/crawler-generation-ledger.mjs';
+import { isCrawlerCallerRepository, validateCrawlerGenerationLedgerEntry } from './lib/crawler-generation-ledger.mjs';
 import { buildScheda } from './lib/monitor-scheda.mjs';
 import {
   CRAWLER_FETCH_FAILURE_OUTCOMES,
@@ -1529,6 +1529,7 @@ async function main() {
         consecutiveEmptyRuns: state.consecutiveEmptyRuns,
         codeCommit: state._lastObservedCodeCommit ?? null,
         abortKind: state._lastObservedAbortKind ?? null,
+        summaryMissing: state._lastObservedSummaryMissing ?? null,
         ...(status === 'rate-limited-cooldown' ? { rateLimit: state._lastObservedRateLimit } : {}),
       };
       // La scheda viaggia nel file, non nel workflow: la condizione di chiusura
@@ -1574,8 +1575,7 @@ async function main() {
   await fs.writeFile(HEALTH_STATE_PATH, JSON.stringify(nextState, null, 2) + '\n');
 
   if (issues.length > 0) {
-    // Una causa condivisa e' una issue sola: i crawler della stessa famiglia
-    // ATS con lo stesso abortKind confluiscono in un'aggregata.
+    // Aggregate ATS failures and ledger-attested summary absences separately.
     const resolveFamily = await createCrawlerFamilyResolver();
     const { singles, aggregates } = await groupSharedFamilyIssues(issues, resolveFamily);
     const published = [...aggregates, ...singles];
@@ -1715,23 +1715,34 @@ export function aggregateMarker(family, abortKind) {
  *
  * Una issue entra in un gruppo se e' `stale`/`broken` (non `advisory`), la sua
  * Reason dichiara `abortKind=<kind>` (uguale a quello dello stato) e il
- * crawler ha una famiglia ATS univoca. Il gruppo vale da 2 membri; sotto resta
- * singola. `summary-missing` e' un guasto del gruppo di workflow, non della
- * libreria, e non aggrega.
+ * crawler ha una famiglia ATS univoca. Il gruppo ATS vale da 2 membri.
+ * Per `summary-missing` conta l'identità attestata dal ledger. Il titolo
+ * dell'ondata resta identico anche quando rimane un solo membro non sano.
  *
  * @param {Array<object>} issues
  * @param {(slug: string) => Promise<{family: string, repairPoint: string}|null>} resolveFamily
  */
 export async function groupSharedFamilyIssues(issues, resolveFamily) {
   const groups = new Map();
+  const waves = new Map();
   for (const issue of issues) {
     const kind = issue.abortKind;
     if (
       !kind ||
-      kind === SUMMARY_MISSING_ABORT_KIND ||
       issue.status === 'advisory' ||
       !String(issue.reason ?? '').includes(`abortKind=${kind}`)
     ) continue;
+    if (kind === SUMMARY_MISSING_ABORT_KIND) {
+      const evidence = issue.summaryMissing;
+      if (evidence?.membershipAttested !== true ||
+          !isCrawlerCallerRepository(evidence.callerRepository) ||
+          !/^[1-9][0-9]*$/.test(evidence.callerRunId ?? '') ||
+          !Number.isSafeInteger(evidence.callerRunAttempt) || evidence.callerRunAttempt < 1) continue;
+      const title = `[crawler-health] wave:${evidence.callerRepository} ondata:${evidence.callerRunId} attempt:${evidence.callerRunAttempt} abortKind:${kind}`;
+      if (!waves.has(title)) waves.set(title, []);
+      waves.get(title).push(issue);
+      continue;
+    }
     const fam = await resolveFamily(issue.slug);
     if (!fam) continue;
     const key = `${fam.family}\t${kind}`;
@@ -1745,9 +1756,44 @@ export async function groupSharedFamilyIssues(issues, resolveFamily) {
     for (const member of group.members) grouped.add(member.slug);
     aggregates.push(buildAggregateIssue(group));
   }
+  for (const [title, members] of waves) {
+    for (const member of members) grouped.add(member.slug);
+    aggregates.push(buildSummaryMissingWaveIssue(title, members));
+  }
   return {
     singles: issues.filter((i) => !grouped.has(i.slug)),
     aggregates,
+  };
+}
+
+function buildSummaryMissingWaveIssue(title, members) {
+  const sorted = [...members].sort((a, b) => a.slug.localeCompare(b.slug));
+  const slugs = sorted.map(({ slug }) => slug);
+  const reason = `${slugs.length} crawler con abortKind=${SUMMARY_MISSING_ABORT_KIND} nella stessa ondata attestata dal ledger`;
+  const body = [
+    `<!-- crawler-health-wave-members:${JSON.stringify(slugs)} -->`,
+    reason,
+    '',
+    'Il ledger attesta i membri attesi e la finestra di pubblicazione. Le summary elencate mancano. La causa della mancata pubblicazione va accertata dai log di ciascun gruppo.',
+    '',
+    '## Crawler colpiti',
+    '',
+    ...sorted.map(({ slug, status, summaryMissing: evidence, consecutiveEmptyRuns }) =>
+      `- \`${slug}\` (${status}) — gruppo \`${evidence.group}\`, generazione conclusa a ${evidence.checkedAt}, ${evidence.publishedMembers} summary sibling pubblicate, ultima summary del membro ${evidence.lastSummaryAt ?? 'mai'}, ${consecutiveEmptyRuns} esiti consecutivi senza pubblicazione.`),
+    '',
+    'Evidenza: `data/crawler-generation-ledger.jsonl` e `data/crawler-health.json`.',
+    'Il monitor chiude questa issue quando tutti i membri segnalati, incluse le ricorrenze, risultano sani senza advisory.',
+  ].join('\n');
+  return {
+    aggregate: true,
+    summaryMissingWave: true,
+    slug: title,
+    title,
+    abortKind: SUMMARY_MISSING_ABORT_KIND,
+    members: slugs,
+    status: sorted.some(({ status }) => status === 'broken') ? 'broken' : 'stale',
+    reason,
+    body,
   };
 }
 
