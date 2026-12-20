@@ -82,6 +82,8 @@ const cantonOf = (j) => String(j.canton || '').trim().toUpperCase() || null;
 /** @typedef {{ medianChf: number | null, sampleCount: number }} SalarySummary */
 /** @typedef {{ added: number, removed: number, net: number, windowDays: number }} EmployerProfileTrend */
 /** @typedef {{ slug: string, name: string, companyKey: string | null, sector: string | null, activeJobs: number, cantons: Array<{ name: string, count: number }>, cities: Array<{ name: string, count: number }>, salaryMedianChf: number | null, salarySamples: number, trend: EmployerProfileTrend | null }} EmployerProfileFacts */
+/** @typedef {{ slug: string, name: string, activeJobs: number, sector: string | null, canton: string | null }} EmployerProfileBelowFloorFacts */
+/** @typedef {{ band: 'profile', record: EmployerProfileFacts } | { band: 'belowFloor', record: EmployerProfileBelowFloorFacts } | null} EmployerProfileRecordResult */
 
 /**
  * Canonical employer slug for one job, or '' when the job must not join any
@@ -151,13 +153,12 @@ export function deriveEmployerProfileFacts(slug, group, { salarySummary, trend =
 /**
  * Build the dataset record for one employer group.
  *
- * @param {string} slug
  * @template {Record<string, unknown> & ProfileSalaryJob} T
  * @param {string} slug
  * @param {readonly T[]} group active jobs of this employer
  * @param {{ salarySummary: (jobs: readonly T[]) => SalarySummary,
  *           trend?: EmployerProfileTrend | null }} opts
- * @returns {{ band: 'profile', record: object } | { band: 'belowFloor', record: object } | null}
+ * @returns {EmployerProfileRecordResult}
  *   null for singletons (no page, no bridge).
  */
 export function buildEmployerProfileRecord(slug, group, { salarySummary, trend = null }) {

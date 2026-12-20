@@ -44,6 +44,10 @@ import {
 import { JOB_MARKET_SNAPSHOT_NOINDEX_MARKER } from '../build-plugins/shared/jobMarketSnapshotNoindexMarker.mjs';
 import { htmlAttr, htmlTagWithAttrs, htmlTagWithClass } from './utils/htmlAttr';
 
+function daysAgo(days: number): string {
+  return new Date(Date.now() - days * 86_400_000).toISOString();
+}
+
 // ── Fixtures ─────────────────────────────────────────────
 
 function makeEntry(
@@ -182,7 +186,26 @@ describe('active job market snapshot inventory', () => {
       survivor,
       flaggedSurvivor,
       duplicateSurvivor,
-    ])).toEqual([survivor, flaggedSurvivor]);
+    ])).toEqual([flaggedSurvivor, survivor]);
+  });
+
+  it('uses the newest live duplicate before building market statistics', () => {
+    const older = {
+      id: 'stable-market-winner',
+      slug: 'old-market-route',
+      title: 'Old title',
+      company: 'Old employer',
+      datePosted: daysAgo(8),
+    };
+    const newer = {
+      ...older,
+      slug: 'current-market-route',
+      title: 'Current title',
+      company: 'Current employer',
+      datePosted: daysAgo(1),
+    };
+
+    expect(buildActiveJobsPool([older, newer])).toEqual([newer]);
   });
 });
 

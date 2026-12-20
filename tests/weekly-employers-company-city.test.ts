@@ -75,6 +75,10 @@ function makeJob(
   };
 }
 
+function daysAgo(days: number): string {
+  return new Date(Date.now() - days * 86_400_000).toISOString();
+}
+
 function makeEocJobs(count: number, city = 'Lugano'): WeeklyCountableJob[] {
   return Array.from({ length: count }, (_, i) => {
     const base = makeJob({
@@ -507,6 +511,32 @@ describe('enumerateCompanyCityPairs', () => {
 
     expect(pair?.active).toBe(3);
     expect(stats?.activeJobs).toHaveLength(3);
+  });
+
+  it('uses the newest live stable-ID row before company and city grouping', () => {
+    const olderEoc = makeEocJobs(3, 'Lugano').map((job, index) => ({
+      ...job,
+      id: `cross-employer-${index}`,
+      datePosted: daysAgo(8),
+    }));
+    const newerRows = olderEoc.map((job, index) => ({
+      ...job,
+      slug: `new-current-company-${index}`,
+      company: 'Current Employer SA',
+      companyKey: 'current-employer',
+      datePosted: daysAgo(1),
+    }));
+
+    const stats = buildCompanyCityStats({
+      city: 'lugano',
+      companySlug: 'eoc-ente-ospedaliero-cantonale',
+      employerKey: 'eoc-ente-ospedaliero-cantonale',
+      locale: 'it',
+      jobs: [...olderEoc, ...newerRows],
+      previousSnapshot: null,
+    });
+
+    expect(stats).toBeNull();
   });
 
   it('keeps the cron mirror on the shared liveness and stable-ID gates', () => {

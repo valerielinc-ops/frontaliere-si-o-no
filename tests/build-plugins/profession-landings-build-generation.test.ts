@@ -120,4 +120,33 @@ describe('profession landing build signal generations', () => {
     expect(html).not.toContain('expired-nurse-copy');
     expect(html).not.toContain('retired-nurse');
   });
+
+  it('does not keep an older TI sector card when the global stable-ID winner belongs to ZH', async () => {
+    vi.stubEnv('FAST_BUILD', '1');
+    vi.stubEnv('BUILD_LOCALE', '');
+
+    const olderTi = {
+      ...nurseJob(1),
+      id: 'cross-canton-shared-nurse',
+      slug: 'older-ti-nurse-route',
+      datePosted: daysAgo(8),
+      postedDate: daysAgo(8),
+    };
+    const newerZh = {
+      ...olderTi,
+      slug: 'newer-zh-nurse-route',
+      canton: 'ZH',
+      location: 'Zürich',
+      addressLocality: 'Zürich',
+      datePosted: daysAgo(1),
+      postedDate: daysAgo(1),
+    };
+    const root = makeRoot([olderTi, newerZh]);
+
+    await (jobSectorPagesPlugin(root).closeBundle as () => Promise<void>)();
+
+    const html = sectorPage(root);
+    expect(html).toContain('data-sector-inventory-count="0"');
+    expect(html).not.toContain('older-ti-nurse-route');
+  });
 });

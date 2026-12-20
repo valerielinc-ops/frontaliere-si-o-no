@@ -506,9 +506,8 @@ export function aggregateProfessionJobs(
   if (_snapshotCache && _cacheRootDir === rootDir) return _snapshotCache;
 
   const allJobs = loadJobs(rootDir);
-  const jobs = selectLiveListingInventory(
-    allJobs.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI'),
-  );
+  const liveInventory = selectLiveListingInventory(allJobs);
+  const jobs = liveInventory.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI');
   const out = {} as Record<ProfessionId, ProfessionJobsSnapshot>;
   for (const id of PROFESSION_IDS) {
     out[id] = buildSnapshotForProfession(jobs, PROFESSION_MATCHERS[id], now, true);
@@ -683,15 +682,15 @@ export function aggregateProfessionJobsByCity(
   if (_citySnapshotCache && _cityCacheRootDir === rootDir) return _citySnapshotCache;
 
   const allJobs = loadJobs(rootDir);
+  const liveInventory = selectLiveListingInventory(allJobs);
 
   const out = {} as Record<CityHubKey, Record<ProfessionId, ProfessionJobsSnapshot>>;
   for (const def of PROFESSION_CITY_DEFS) {
-    const cityJobs = selectLiveListingInventory(allJobs.filter((job) => (
+    const cityJobs = liveInventory.filter((job) =>
       resolveJobCanton(job as { canton?: string; location?: string }) === def.cantonUrlKey
       && (def.isTi
         ? jobMatchesCity(job, def.key)
-        : jobMatchesChCity(job, def.display))
-    )));
+        : jobMatchesChCity(job, def.display));
     const perProfession = {} as Record<ProfessionId, ProfessionJobsSnapshot>;
     for (const id of PROFESSION_IDS) {
       // `includeAllJobs`: the city landing names its real offers

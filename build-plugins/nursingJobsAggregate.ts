@@ -247,9 +247,8 @@ export function aggregateNursingJobs(
   if (_snapshotCache && _cacheRootDir === rootDir) return _snapshotCache;
 
   const allJobs = loadJobs(rootDir);
-  const jobs = selectLiveListingInventory(
-    allJobs.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI'),
-  );
+  const liveInventory = selectLiveListingInventory(allJobs);
+  const jobs = liveInventory.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI');
   const out = {} as Record<NursingLandingId, NursingJobsSnapshot>;
   for (const id of NURSING_LANDING_IDS) {
     out[id] = buildSnapshotForId(jobs, NURSING_MATCHERS[id], now);

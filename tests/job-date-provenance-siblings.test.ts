@@ -19,6 +19,7 @@ import { buildSectorHubPath, filterSectorJobs } from '../build-plugins/jobSector
 const locales = ['it', 'en', 'de', 'fr'] as const;
 const yesterday = new Date(Date.now() - 86400000).toISOString();
 const future = new Date(Date.now() + 7 * 86400000).toISOString();
+const daysAgo = (days: number): string => new Date(Date.now() - days * 86400000).toISOString();
 const description = 'Assistenza infermieristica ai pazienti nel reparto clinico. '.repeat(14);
 const jobs = Array.from({ length: 36 }, (_, i) => ({
   id: `date-sibling-${i}`, slug: `date-sibling-${i}`, title: 'Infermiere diplomato',
@@ -74,6 +75,47 @@ describe('publication provenance through remaining listing consumers', () => {
       _resetCityJobsAggregateCache();
       _resetCareerJobsAggregateCache();
       _resetHealthFacilityJobsAggregateCache();
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('chooses a stable-ID winner nationally before applying TI and city scopes', () => {
+    const root = temporaryRoot();
+    const olderTi = {
+      ...jobs[0],
+      id: 'cross-canton-shared-posting',
+      slug: 'older-ti-intern-route',
+      title: 'Stage infermiere',
+      employmentType: 'INTERN',
+      canton: 'TI',
+      location: 'Lugano',
+      addressLocality: 'Lugano',
+      datePosted: daysAgo(8),
+      postedDate: daysAgo(8),
+    };
+    const newerZh = {
+      ...olderTi,
+      slug: 'newer-zh-intern-route',
+      canton: 'ZH',
+      location: 'Zürich',
+      addressLocality: 'Zürich',
+      datePosted: daysAgo(1),
+      postedDate: daysAgo(1),
+    };
+    writeFileSync(join(root, 'data/jobs.json'), JSON.stringify([olderTi, newerZh]));
+
+    try {
+      const now = Date.now();
+      expect(aggregateProfessionJobs(root, now).infermiere.liveCount).toBe(0);
+      expect(aggregateProfessionJobsByCity(root, now).lugano.infermiere.liveCount).toBe(0);
+      expect(aggregateNursingJobs(root, now).nurses.liveCount).toBe(0);
+      expect(aggregateCityJobs(root, 'lugano', now).liveCount).toBe(0);
+      expect(aggregateCareerLandings(root, now)['stage-lugano'].liveCount).toBe(0);
+    } finally {
+      _resetProfessionJobsAggregateCache();
+      _resetNursingJobsAggregateCache();
+      _resetCityJobsAggregateCache();
+      _resetCareerJobsAggregateCache();
       rmSync(root, { recursive: true, force: true });
     }
   });

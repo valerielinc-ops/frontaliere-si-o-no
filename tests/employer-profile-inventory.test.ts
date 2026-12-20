@@ -11,6 +11,7 @@ import {
 
 const description = Array.from({ length: 60 }, (_, index) => `dettaglio${index}`).join(' ');
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
+const resolveFixtureCanton = (record: { canton?: string | null }): string => String(record.canton || '');
 
 function job(id: string, canton: string, location: string) {
   return {
@@ -57,7 +58,10 @@ describe('employer profile inventory', () => {
     const retiredUrl = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
     const retiredTi = { ...ti, sourceUrl: retiredUrl, url: retiredUrl };
     const duplicateTi = { ...ti, slug: 'stale-route-for-same-posting', location: 'Bellinzona', addressLocality: 'Bellinzona' };
-    const selected = selectEmployerProfileInventory([expiredTi, retiredTi, ti, zh, gr, duplicateTi]);
+    const selected = selectEmployerProfileInventory(
+      [expiredTi, retiredTi, ti, zh, gr, duplicateTi],
+      resolveFixtureCanton,
+    );
 
     expect(selected).toEqual([gr, ti, zh]);
     const group = groupJobsByEmployerSlug(selected).get('multi-canton-co');
@@ -89,7 +93,7 @@ describe('employer profile inventory', () => {
       datePosted: daysAgo(1),
     };
 
-    const selected = selectEmployerProfileInventory([older, newer]);
+    const selected = selectEmployerProfileInventory([older, newer], resolveFixtureCanton);
 
     expect(selected).toEqual([newer]);
     const grouped = groupJobsByEmployerSlug(selected);
@@ -111,6 +115,35 @@ describe('employer profile inventory', () => {
   it('does not count jobs that the shared active-detail source-text gate cannot advertise', () => {
     const active = job('active', 'TI', 'Lugano');
     const thin = { ...job('thin', 'TI', 'Locarno'), description: 'Poche parole.' };
-    expect(selectEmployerProfileInventory([active, thin])).toEqual([active]);
+    expect(selectEmployerProfileInventory([active, thin], resolveFixtureCanton)).toEqual([active]);
+  });
+
+  it('does not revive an older indexable duplicate when the stable-ID winner is too thin', () => {
+    const older = {
+      ...job('same-posting', 'TI', 'Lugano'),
+      datePosted: daysAgo(8),
+    };
+    const newer = {
+      ...job('same-posting', 'ZH', 'Zürich'),
+      description: 'Poche parole.',
+      datePosted: daysAgo(1),
+    };
+
+    expect(selectEmployerProfileInventory([older, newer], resolveFixtureCanton)).toEqual([]);
+  });
+
+  it('excludes jobs that lose the active detail route owner tuple in any locale', () => {
+    const older = {
+      ...job('route-owner-older', 'TI', 'Lugano'),
+      slug: 'shared-route-owner',
+      datePosted: daysAgo(8),
+    };
+    const newer = {
+      ...job('route-owner-newer', 'TI', 'Lugano'),
+      slug: 'shared-route-owner',
+      datePosted: daysAgo(1),
+    };
+
+    expect(selectEmployerProfileInventory([older, newer], resolveFixtureCanton)).toEqual([newer]);
   });
 });

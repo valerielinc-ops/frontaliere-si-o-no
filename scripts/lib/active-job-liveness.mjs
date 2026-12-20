@@ -7,6 +7,8 @@ import { compareActiveJobsByStableOrder } from '../../build-plugins/shared/activ
  * Return the shared exclusion reason for records that are no longer live.
  * Callers retain their own fixture, listing, locale, and sector eligibility.
  * Crawler grace remains active until the canonical expiredAt marker is set.
+ * @param {unknown} job
+ * @returns {'retired' | 'expired' | null}
  */
 export function activeJobLivenessExclusionReason(job) {
   if (!job || typeof job !== 'object' || Array.isArray(job)) return null;
@@ -15,7 +17,15 @@ export function activeJobLivenessExclusionReason(job) {
   return null;
 }
 
-/** Liveness-only inventory for aggregators whose local eligibility follows. */
+/**
+ * Liveness-only inventory for aggregators whose local eligibility follows.
+ * Stable IDs choose the same durable winner across the complete input before
+ * callers apply locale, canton, title, or city filters.
+ *
+ * @template T
+ * @param {readonly T[]} jobs
+ * @returns {T[]}
+ */
 export function selectLiveListingInventory(jobs) {
   const live = (Array.isArray(jobs) ? jobs : [])
     .filter((job) => activeJobLivenessExclusionReason(job) === null)
@@ -27,6 +37,10 @@ export function selectLiveListingInventory(jobs) {
  * Select the same live, stable-ID winners while retaining source order among
  * distinct listings. Newsletter ranking uses source order to break ties after
  * its own subscriber, popularity, and freshness scores.
+ *
+ * @template T
+ * @param {readonly T[]} jobs
+ * @returns {T[]}
  */
 export function selectLiveListingInventoryInSourceOrder(jobs) {
   const live = (Array.isArray(jobs) ? jobs : [])

@@ -137,9 +137,8 @@ async function main() {
   // ─── Cross-check live job inventory (same resolveJobCanton +
   // jobMatchesCity + matchProfession the professionCityLandings.ts floor
   // gate will use) ──────────────────────────────────────────────────────
-  const tiJobs = selectLiveListingInventory(
-    loadJobs().filter((job) => resolveJobCanton(job) === 'TI'),
-  );
+  const tiJobs = selectLiveListingInventory(loadJobs())
+    .filter((job) => resolveJobCanton(job) === 'TI');
   const jobCountByCombo = new Map(); // "profession|city" -> count
   for (const job of tiJobs) {
     const id = matchProfession(String(job.title || ''));

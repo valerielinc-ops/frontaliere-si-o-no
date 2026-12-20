@@ -42,6 +42,7 @@ import type { Plugin } from 'vite';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { activeJobLivenessExclusionReason } from '../scripts/lib/active-job-liveness.mjs';
 import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
+import { compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
 import fs from 'node:fs';
 import np from 'node:path';
 import { peelDanglingClauseTail } from './shared/clauseTail.mjs';
@@ -460,7 +461,7 @@ export function buildActiveJobsPool(
     && !job.expired
     && activeJobLivenessExclusionReason(job) === null
   ));
-  return dedupeListingInventoryById(eligible);
+  return dedupeListingInventoryById(eligible.sort(compareActiveJobsByStableOrder));
 }
 
 /**

@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
+import cantonSlugFile from '../data/canton-url-slugs.json' with { type: 'json' };
+import municipalitiesFile from '../data/canton-municipalities.json' with { type: 'json' };
 /**
  * build-employer-profiles.mjs — generate data/employer-profiles.json, the
  * FACTUAL evergreen dataset behind the /aziende/<slug>/ employer-profile pages
@@ -46,6 +48,7 @@ import {
   groupJobsByEmployerSlug,
 } from '../build-plugins/shared/employerProfileRecords.mjs';
 import { readJobsStatsHistory } from './lib/job-stats-history-store.mjs';
+import { createCantonResolvers } from '../build-plugins/shared/cantonResolvers.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_PATH = path.join(ROOT, 'data', 'employer-profiles.json');
@@ -58,6 +61,7 @@ export { MIN_ACTIVE_JOBS, BRIDGE_FLOOR, MAX_PROFILES };
 export const TREND_WINDOW_DAYS = 28;
 
 const SCHEMA_VERSION = 1;
+const resolveJobCanton = createCantonResolvers({ cantonSlugFile, municipalitiesFile }).resolveJobCanton;
 
 // Grouping, the reserved-slug guard and the per-employer aggregates (dominant
 // sector/name, cantons, cities, salary median) live in
@@ -124,7 +128,7 @@ function buildTrendMap(hist) {
 function build() {
   let rawJobs = loadJobs();
   const sourceJobCount = rawJobs.length;
-  const jobs = selectEmployerProfileInventory(rawJobs);
+  const jobs = selectEmployerProfileInventory(rawJobs, resolveJobCanton);
   rawJobs = null;
   const trendMap = buildTrendMap(readJobsStatsHistory(ROOT));
   const groups = groupJobsByEmployerSlug(jobs);

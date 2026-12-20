@@ -55,7 +55,7 @@ export function loadReportJobPanel(rootDir: string, year: number): ReportJob[] |
     throw new DatasetReadError('report-job-panel', file, err);
   }
   if (!Array.isArray(raw) || !raw.every(isReportJob)) return null;
-  return selectLiveListingInventory(raw.filter((job) => isReportYearJob(job, year)));
+  return selectLiveListingInventory(raw).filter((job) => isReportYearJob(job, year));
 }
 
 /** Runtime JSON is untrusted even when the build's TypeScript callers are typed. */

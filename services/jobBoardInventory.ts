@@ -1,8 +1,11 @@
 /** Identity and scope of the listing inventory, shared by SEO and the SPA. */
 import { expandCantonGroup } from './cantonList';
-import { DEFAULT_CANTON_DISPLAY, slugifyJobPart } from './relatedSearchClusters';
 import { isForeignLocation, isListingInventoryRecord } from '../build-plugins/shared/listingInventoryRules.mjs';
-import { listingInventoryId } from '../scripts/lib/listing-inventory-identity.mjs';
+import {
+  DEFAULT_LISTING_LOCATION,
+  listingInventoryId,
+  normalizeListingIdentityRecord,
+} from '../scripts/lib/listing-inventory-identity.mjs';
 
 export interface ListingInventoryJob {
   id?: unknown;
@@ -28,17 +31,7 @@ export { listingInventoryId };
 
 /** Persist the same route fallback before locale flattening or SPA defaults. */
 export function normalizeListingIdentity<T extends ListingInventoryJob>(job: T): T & { id: string; slug: string } {
-  const title = String(job.title || '').trim();
-  const company = String(job.company || '').trim();
-  const location = String(job.location || '').trim() || DEFAULT_CANTON_DISPLAY;
-  return {
-    ...job,
-    // Compute identity before adding a derived slug, preserving dedup semantics.
-    id: listingInventoryId(job),
-    slug: String(job.slug || '').trim()
-      || slugifyJobPart(`${title}-${company}-${location}`)
-      || slugifyJobPart(title),
-  };
+  return normalizeListingIdentityRecord(job, DEFAULT_LISTING_LOCATION);
 }
 
 export function selectJobBoardInventory<T extends ListingInventoryJob>(jobs: readonly T[], canton: string): T[] {

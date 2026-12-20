@@ -25,6 +25,10 @@ const job = {
   salaryMin: 80_000, salaryMax: 100_000, currency: 'CHF', salarySource: 'reported', salaryPeriod: 'YEAR',
 };
 
+function daysAgo(days: number): string {
+  return new Date(Date.now() - days * 86_400_000).toISOString();
+}
+
 async function emit(jobs?: object[]) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'market-report-provenance-'));
   roots.push(root);
@@ -53,6 +57,32 @@ async function emit(jobs?: object[]) {
 }
 
 describe('report panel provenance', () => {
+  it('does not let an older same-ID record reappear in a prior-year panel after the winner moves years', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'market-report-stable-id-'));
+    roots.push(root);
+    fs.mkdirSync(path.join(root, 'data'));
+    const now = new Date();
+    const dayOfYear = Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+      - Date.UTC(now.getUTCFullYear(), 0, 0)) / 86_400_000);
+    const older = {
+      ...job,
+      id: 'same-report-posting',
+      datePosted: daysAgo(dayOfYear + 5),
+      postedDate: daysAgo(dayOfYear + 5),
+    };
+    const newer = {
+      ...older,
+      datePosted: daysAgo(1),
+      postedDate: daysAgo(1),
+    };
+    const previousYear = now.getUTCFullYear() - 1;
+    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([older, newer]));
+
+    expect(loadReportJobPanel(root, previousYear)).toEqual([]);
+    expect(loadReportJobPanel(root, now.getUTCFullYear())).toMatchObject([
+      { id: 'same-report-posting', datePosted: newer.datePosted },
+    ]);
+  });
   it.each(['2026-06-15T00:00:00+02:00', '2026-06-15T23:00:00-02:00', '2026-01-01T00:00:00+02:00'])(
     'accepts the source calendar year with valid timezone offsets: %s', (datePosted) => {
       expect(isReportYearJob({ ...job, datePosted }, 2026)).toBe(true);

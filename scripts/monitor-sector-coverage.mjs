@@ -579,9 +579,8 @@ async function checkTiSectorHubs({ resolveJobCanton, jobs }) {
     path.join(REPO_ROOT, 'build-plugins/jobSectorLanding.ts')
   );
 
-  const tiJobs = selectLiveListingInventory(
-    jobs.filter((job) => resolveJobCanton(job) === 'TI'),
-  );
+  const tiJobs = selectLiveListingInventory(jobs)
+    .filter((job) => resolveJobCanton(job) === 'TI');
   const counts = countSectorJobsByLocale(tiJobs);
   const zeroSectors = SECTOR_HUB_KEYS.filter((sector) => (counts.it?.[sector] ?? 0) === 0);
   const { structuralZeroSectors, actionableZeroSectors } = classifyTiSectorZeros(zeroSectors);

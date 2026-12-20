@@ -63,7 +63,6 @@ import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { buildCurrentWeekPath } from './weeklyEmployersData';
 import { buildSectorHubPath, SECTOR_HUB_KEYS, type SectorHubKey } from './jobSectorLanding';
 import { buildEmployerProfilePath, canonicalCompanyProfileSlug } from './shared/companyProfileSlug.mjs';
-import { normalizeListingIdentity } from '../services/jobBoardInventory';
 import { selectEmployerProfileInventory } from './shared/activeJobDetailInventory.mjs';
 import { BRIDGE_FLOOR, MAX_PROFILES, MIN_ACTIVE_JOBS } from './shared/employerProfileConfig.mjs';
 import {
@@ -886,8 +885,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       // the 12.6k-entry array alive for the rest of closeBundle only makes the
       // release below harder to reason about (see it for the memory story).
       let jobs: CorpusJob[] | null = loadJobsJson<CorpusJob>(rootDir);
-      let profileInventory = selectEmployerProfileInventory(jobs)
-        .map((job) => normalizeListingIdentity(job));
+      let profileInventory = selectEmployerProfileInventory(jobs, resolveJobCanton);
       const jobSitemapAllowlist = getJobSitemapAllowlist();
       if (jobSitemapAllowlist !== null) {
         profileInventory = filterJobsToActiveDetails(profileInventory, jobSitemapAllowlist);
@@ -947,7 +945,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             trend: null,
           });
           if (built && built.band === 'profile') {
-            liveCandidateProfiles.push(built.record as EmployerProfile);
+            liveCandidateProfiles.push(built.record);
             livePromotedFromBelowFloor++;
             continue;
           }
@@ -973,10 +971,10 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         if (!built) continue;
         seenSlugs.add(slug);
         if (built.band === 'profile') {
-          liveCandidateProfiles.push(built.record as EmployerProfile);
+          liveCandidateProfiles.push(built.record);
           liveDiscoveredProfiles++;
         } else {
-          belowFloor.push(built.record as BelowFloorRecord);
+          belowFloor.push(built.record);
           liveDiscoveredBridges++;
         }
       }

@@ -95,6 +95,7 @@ import { adSlotHtml, infeedAdListItemHtml } from './lib/adSlotHtml';
 import { shouldPlaceInfeedAd } from '../services/adsenseSlots';
 import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
 import { activeJobLivenessExclusionReason } from '../scripts/lib/active-job-liveness.mjs';
+import { compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
 import {
   H1_STYLE,
   H2_STYLE,
@@ -337,7 +338,9 @@ function uniqueActiveJobsForLocale(
   jobs: readonly WeeklyCountableJob[],
   locale: WeeklyEmployersLocale,
 ): WeeklyCountableJob[] {
-  return dedupeListingInventoryById(jobs.filter((job) => jobIsActive(job, locale)));
+  return dedupeListingInventoryById(
+    jobs.filter((job) => jobIsActive(job, locale)).sort(compareActiveJobsByStableOrder),
+  );
 }
 
 /** Case-insensitive city match against location / addressLocality. */
