@@ -13,7 +13,8 @@
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, shouldPropagateWorkdayFetchError, workdayPrimaryLocationState, workdayPostingDateFields } from './ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, shouldPropagateWorkdayFetchError, workdayPrimaryLocationState, workdayPostingDateFields, workdayPageEnd, normalizeWorkdayTotal } from './ats-clients/workday-client.mjs';
+import { requireJsonListShape } from './assert-json-list-shape.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
 import { recoverWorkdayPrimarySwissPlace } from './workday-swiss-job-parser-common.mjs';
@@ -150,6 +151,7 @@ async function listSwissJobs(requestContext) {
   const allPostings = [];
   let offset = 0;
   let pages = 0;
+  let total = 0;
   const limit = 20;
   const MAX_PAGES = 100;
 
@@ -170,20 +172,14 @@ async function listSwissJobs(requestContext) {
       throwOnError: true,
     });
 
-    if (!data || !Array.isArray(data.jobPostings)) {
-      if (offset === 0) console.warn('⚠️ Failed to fetch Workday listings.');
-      break;
-    }
-
-    allPostings.push(...data.jobPostings);
+    const postings = requireJsonListShape(data, { key: 'jobPostings', source: `Huntsman offset ${offset}` });
+    if (!(total > 0)) total = normalizeWorkdayTotal(data.total);
+    allPostings.push(...postings);
     pages += 1;
 
-    // Stop on a short/empty page (genuine end of results). Trust `total` as a
-    // positive upper bound ONLY: a degenerate Workday response can echo total:0
-    // alongside a full page, so `length >= 0` must not break here or every
-    // posting on pages 2+ is silently dropped.
-    if (data.jobPostings.length < limit) break;
-    if ((data.total || 0) > 0 && allPostings.length >= data.total) break;
+    if (workdayPageEnd({
+      source: 'Huntsman', count: postings.length, pageSize: limit, fetched: allPostings.length, total,
+    })) break;
     if (pages >= MAX_PAGES) {
       throw new Error(`Huntsman Workday pagination safety cap reached after ${MAX_PAGES} pages without a verified end.`);
     }

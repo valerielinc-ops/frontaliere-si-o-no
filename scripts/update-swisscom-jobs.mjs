@@ -47,7 +47,8 @@ import { extractStableJobId } from './lib/job-match-key.mjs';
 import { parseSwisscomJobDescription, dropSwisscomFabricatedText } from './lib/swisscom-job-parser.mjs';
 import { inferAnyCanton, isSwissLocationText } from './lib/target-swiss-locations.mjs';
 import { isWorkdaySwissPlaceCandidate, recoverWorkdayPrimarySwissPlace } from './lib/workday-swiss-job-parser-common.mjs';
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError, workdayPageEnd, normalizeWorkdayTotal } from './lib/ats-clients/workday-client.mjs';
+import { requireJsonListShape } from './lib/assert-json-list-shape.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
@@ -171,12 +172,9 @@ async function fetchJson(url, options = {}) {
 
 /**
  * List all Swiss Swisscom jobs via Workday API, then keep CH-wide (all 26 cantons).
- * Workday caps limit at 20, so we paginate with offset. We stop on a short/empty
- * page (the genuine end of results) and use the first page's `total` only as a
- * positive upper bound: an unfiltered Workday query (appliedFacets:{}) can echo
- * total:0 alongside a full page of postings, so we never break on
- * `length >= total` when total is 0 (that would drop every posting on pages 2+).
- * A page cap bounds the loop if a tenant never shortens.
+ * Workday caps the page size at 20. The first page's positive total remains
+ * authoritative across continuation pages. Without a positive total, a short
+ * or empty page ends the listing. The safety cap rejects an incomplete read.
  */
 async function listSwissJobs(requestContext) {
   const allPostings = [];
@@ -201,27 +199,21 @@ async function listSwissJobs(requestContext) {
       requestContext,
     });
 
-    if (!data || !Array.isArray(data.jobPostings)) {
-      if (offset === 0) console.warn('⚠️ Failed to fetch Workday listings.');
-      break;
-    }
+    const postings = requireJsonListShape(data, { key: 'jobPostings', source: `Swisscom offset ${offset}` });
 
     if (offset === 0) {
-      total = data.total || 0;
+      total = normalizeWorkdayTotal(data.total);
       console.log(`  📊 Total Swiss jobs in portal: ${total}`);
     }
 
-    allPostings.push(...data.jobPostings);
+    allPostings.push(...postings);
     pages += 1;
 
-    // Stop on a short/empty page. Trust `total` as an upper bound ONLY when
-    // positive: an unfiltered query echoing total:0 with a full page must not
-    // break here, or every posting on pages 2+ is silently dropped.
-    if (data.jobPostings.length < limit) break;
-    if (total > 0 && allPostings.length >= total) break;
+    if (workdayPageEnd({
+      source: 'Swisscom', count: postings.length, pageSize: limit, fetched: allPostings.length, total,
+    })) break;
     if (pages >= MAX_PAGES) {
-      console.warn(`⚠️ Reached pagination safety cap (${MAX_PAGES} pages); stopping.`);
-      break;
+      throw new Error(`Swisscom pagination exceeded safety cap (${MAX_PAGES} pages) before completion`);
     }
     offset += limit;
     // Small delay between pages to be polite
