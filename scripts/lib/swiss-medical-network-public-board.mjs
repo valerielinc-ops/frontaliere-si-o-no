@@ -65,8 +65,8 @@ function listingUrl(page) {
     : `${SWISS_MEDICAL_NETWORK_BOARD_URL}/page${page}`;
 }
 
-async function fetchBoardPage(page) {
-  const requestedUrl = listingUrl(page);
+async function fetchBoardPage(page, rawUrl = listingUrl(page)) {
+  const requestedUrl = assertAllowedBoardUrl(rawUrl, page);
   let validatedPage = null;
   const validateRedirectUrl = (candidate) => {
     const validated = assertAllowedBoardUrl(candidate, page);
@@ -178,6 +178,12 @@ function pageNumberFromItem(item, description) {
   return pageFromHref(attribute(anchor, 'href'), description);
 }
 
+function pageHrefFromItem(item, description) {
+  const anchor = exactlyOne(elementsByTag(item, 'a'), `${description} link`);
+  const page = pageFromHref(attribute(anchor, 'href'), `${description} link`);
+  return { page, url: assertAllowedBoardUrl(attribute(anchor, 'href'), page) };
+}
+
 function readPager(document, requestedPage, declaredJobTotal, expectedLastPage = null) {
   const navs = elementsByClass(document, 'MarkupPagerNav');
   if (navs.length > 1) throw new Error('Swiss Medical Network board has ambiguous pagination navigation');
@@ -188,6 +194,16 @@ function readPager(document, requestedPage, declaredJobTotal, expectedLastPage =
   let navLastPage = null;
   let navCurrentPage = null;
   let navNextPage = null;
+  const pageRefs = new Map();
+  const addPageRef = (rawHref, description) => {
+    const page = pageFromHref(rawHref, description);
+    const url = assertAllowedBoardUrl(rawHref, page);
+    const existing = pageRefs.get(page);
+    if (existing && new URL(existing.url).pathname.replace(/\/$/, '') !== new URL(url).pathname.replace(/\/$/, '')) {
+      throw new Error(`Swiss Medical Network board has conflicting URLs for page ${page}`);
+    }
+    pageRefs.set(page, { page, url });
+  };
   if (navs.length === 1) {
     const items = elementsByTag(navs[0], 'li');
     const currentItems = items.filter((item) => (
@@ -195,16 +211,29 @@ function readPager(document, requestedPage, declaredJobTotal, expectedLastPage =
     ));
     const currentItem = exactlyOne(currentItems, 'current pagination item');
     navCurrentPage = pageNumberFromItem(currentItem, 'current pagination item');
+    const currentRef = pageHrefFromItem(currentItem, 'current pagination item');
+    if (currentRef.page !== navCurrentPage) {
+      throw new Error('Swiss Medical Network board current page label and href disagree');
+    }
 
     const lastItems = items.filter((item) => hasClass(item, 'MarkupPagerNavLastNum'));
     const lastItem = exactlyOne(lastItems, 'last-page pagination item');
     navLastPage = pageNumberFromItem(lastItem, 'last-page pagination item');
+    const lastRef = pageHrefFromItem(lastItem, 'last-page pagination item');
+    if (lastRef.page !== navLastPage) {
+      throw new Error('Swiss Medical Network board last-page label and href disagree');
+    }
+
+    for (const link of elementsByTag(navs[0], 'a')) {
+      addPageRef(attribute(link, 'href'), 'pagination page link');
+    }
 
     const nextItems = items.filter((item) => hasClass(item, 'MarkupPagerNavNext'));
     if (nextItems.length > 1) throw new Error('Swiss Medical Network board has duplicate next-page links');
     if (nextItems.length === 1) {
       const link = exactlyOne(elementsByTag(nextItems[0], 'a'), 'next-page link');
       navNextPage = pageFromHref(attribute(link, 'href'), 'next-page link');
+      addPageRef(attribute(link, 'href'), 'next-page link');
     }
   }
 
@@ -216,6 +245,7 @@ function readPager(document, requestedPage, declaredJobTotal, expectedLastPage =
       const links = elementsByTag(buttons[0], 'a');
       if (links.length !== 1) throw new Error('Swiss Medical Network board load-more control has no unique link');
       buttonNextPage = pageFromHref(attribute(links[0], 'href'), 'load-more link');
+      addPageRef(attribute(links[0], 'href'), 'load-more link');
     }
   }
 
@@ -256,7 +286,7 @@ function readPager(document, requestedPage, declaredJobTotal, expectedLastPage =
     throw new Error('Swiss Medical Network board terminal page still exposes a next-page link');
   }
 
-  return { lastPage, nextPage };
+  return { lastPage, nextPage, pageRefs: [...pageRefs.values()].sort((a, b) => a.page - b.page) };
 }
 
 function postingUrlFromHref(rawHref) {
@@ -310,19 +340,85 @@ function parseBoardPage(html, requestedPage, expectedLastPage = null) {
   if (total === 0 && (cards.length !== 0 || pagination.lastPage !== 1 || pagination.nextPage !== null)) {
     throw new Error('Swiss Medical Network board zero total conflicts with cards or pagination');
   }
-  return { total, pageCount: pagination.lastPage, cards };
+  return { total, pageCount: pagination.lastPage, pageRefs: pagination.pageRefs, cards };
+}
+
+function mergePageRefs(...pageRefLists) {
+  const merged = new Map();
+  for (const refs of pageRefLists) {
+    for (const ref of refs) {
+      const existing = merged.get(ref.page);
+      if (existing && new URL(existing.url).pathname.replace(/\/$/, '') !== new URL(ref.url).pathname.replace(/\/$/, '')) {
+        throw new Error(`Swiss Medical Network board has conflicting URLs for page ${ref.page}`);
+      }
+      merged.set(ref.page, existing || ref);
+    }
+  }
+  return [...merged.values()].sort((a, b) => a.page - b.page);
+}
+
+function hasCompletePageRefSet(pageRefs, pageCount) {
+  if (pageRefs.length !== pageCount) return false;
+  return pageRefs.every((ref, index) => ref.page === index + 1);
+}
+
+function assertPageRefsWithinCensus(pageRefs, censusPageRefs) {
+  const censusPages = new Set(censusPageRefs.map((ref) => ref.page));
+  if (pageRefs.some((ref) => !censusPages.has(ref.page))) {
+    throw new Error('Swiss Medical Network board exposed a page link outside its preflight URL census');
+  }
 }
 
 async function collectCompleteBoardCensus() {
   const firstPage = parseBoardPage(await fetchBoardPage(1), 1);
   const { total, pageCount } = firstPage;
-  const cards = [...firstPage.cards];
+  const cachedPages = new Map([[1, firstPage]]);
+  let pageRefs = firstPage.pageRefs;
 
-  for (let page = 2; page <= pageCount; page += 1) {
-    const parsed = parseBoardPage(await fetchBoardPage(page), page, pageCount);
+  if (pageCount === 1 && pageRefs.length === 0) {
+    pageRefs = [{ page: 1, url: SWISS_MEDICAL_NETWORK_BOARD_URL }];
+  }
+  if (!hasCompletePageRefSet(pageRefs, pageCount)) {
+    const terminalPage = pageCount;
+    const interiorRefs = pageRefs.filter((ref) => ref.page > 1 && ref.page < terminalPage);
+    const highestInteriorRef = interiorRefs.at(-1);
+    const lowerRefs = pageRefs.filter((ref) => ref.page < terminalPage);
+    const missingAfterVisibleWindow = terminalPage - (highestInteriorRef?.page ?? 1) - 1;
+    // The CMS uses a finite pager window plus an explicit terminal link. One
+    // discovery fetch through the highest interior href may complete that
+    // window; a larger gap has no bounded proof in the observed links.
+    if (!highestInteriorRef || missingAfterVisibleWindow > lowerRefs.length) {
+      throw new Error('Swiss Medical Network board pager links do not provide a finite complete page URL census');
+    }
+
+    const probePage = parseBoardPage(
+      await fetchBoardPage(highestInteriorRef.page, highestInteriorRef.url),
+      highestInteriorRef.page,
+      pageCount,
+    );
+    if (probePage.total !== total) {
+      throw new Error('Swiss Medical Network board declared total changed during pager URL preflight');
+    }
+    cachedPages.set(highestInteriorRef.page, probePage);
+    pageRefs = mergePageRefs(pageRefs, probePage.pageRefs);
+  }
+
+  if (!hasCompletePageRefSet(pageRefs, pageCount)) {
+    throw new Error('Swiss Medical Network board pager links do not cover every page contiguously');
+  }
+
+  const cards = [];
+  for (const pageRef of pageRefs) {
+    const page = pageRef.page;
+    const parsed = cachedPages.get(page) || parseBoardPage(
+      await fetchBoardPage(page, pageRef.url),
+      page,
+      pageCount,
+    );
     if (parsed.total !== total) {
       throw new Error('Swiss Medical Network board declared total changed during pagination');
     }
+    assertPageRefsWithinCensus(parsed.pageRefs, pageRefs);
     cards.push(...parsed.cards);
   }
 
@@ -451,7 +547,6 @@ export function parseSwissMedicalNetworkPublicPostingDetail(html, card) {
   const title = propertyValue(one('title', 'title'));
   const datePosted = propertyValue(one('datePosted', 'datePosted'));
   const hiringOrganization = one('hiringOrganization', 'hiringOrganization');
-  const organizationNames = itempropNodes(hiringOrganization, 'name').map(propertyValue).filter(Boolean);
   const hiringOrganizationName = propertyValue(exactlyOneDetailNode(
     itempropNodes(hiringOrganization, 'name'),
     'hiringOrganization.name',
@@ -542,4 +637,3 @@ export async function fetchSwissMedicalNetworkPublicPostingDetail(card) {
   }
   return parseSwissMedicalNetworkPublicPostingDetail(html, card);
 }
-

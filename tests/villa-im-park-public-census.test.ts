@@ -68,6 +68,7 @@ function page({
   noPager = last === 1,
   currentLabel = `Page ${current}, current page`,
   lastLabel = `Page ${last}, last page`,
+  visiblePages = [...new Set([current, last])],
 }: {
   current: number;
   last: number;
@@ -77,11 +78,18 @@ function page({
   noPager?: boolean;
   currentLabel?: string;
   lastLabel?: string;
+  visiblePages?: number[];
 }) {
   const actualNext = nextHref === undefined && current < last ? boardPageUrl(current + 1) : nextHref;
+  const numericLinks = visiblePages.map((pageNumber) => {
+    const isCurrent = pageNumber === current;
+    const isLast = pageNumber === last;
+    const label = isCurrent ? currentLabel : isLast ? lastLabel : `Page ${pageNumber}`;
+    const classes = [isCurrent ? 'MarkupPagerNavOn' : '', isLast ? 'MarkupPagerNavLastNum' : ''].filter(Boolean).join(' ');
+    return `<li aria-label="${label}" class="${classes}" ${isCurrent ? 'aria-current="true"' : ''}><a href="${boardPageUrl(pageNumber)}"><span>${pageNumber}</span></a></li>`;
+  }).join('');
   const pager = noPager ? '' : `<div class="el-pager"><div class="pager-html"><ul class="MarkupPagerNav" role="navigation">
-    <li aria-label="${currentLabel}" class="MarkupPagerNavOn" aria-current="true"><a href="${boardPageUrl(current)}"><span>${current}</span></a></li>
-    <li aria-label="${lastLabel}" class="MarkupPagerNavLastNum"><a href="${boardPageUrl(last)}"><span>${last}</span></a></li>
+    ${numericLinks}
     ${actualNext ? `<li aria-label="Next page" class="MarkupPagerNavNext"><a href="${actualNext}"><span>Next</span></a></li>` : ''}
   </ul></div>${actualNext ? `<div class="el-button"><a href="${actualNext}">Mehr anzeigen</a></div>` : ''}</div>`;
   return `<html><body><h2>Alle Stellen (${total})</h2><div class="results">${cards.join('')}</div>${pager}</body></html>`;
@@ -151,6 +159,35 @@ function installCensuses(first: Map<string, string>, second = first, details = n
 }
 
 describe('Villa im Park official board census', () => {
+  it('preflights a finite union of official pager URLs before accepting the full board', async () => {
+    const makePages = () => {
+      const pages = new Map<string, string>();
+      for (let current = 1; current <= 16; current += 1) {
+        const visiblePages = current === 1
+          ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 16]
+          : current === 10
+            ? [7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+            : [current, 16];
+        pages.set(new URL(boardPageUrl(current)).pathname, page({
+          current,
+          last: 16,
+          total: 16,
+          cards: [card({ id: `10${current}`, hospital: 'Privatklinik Bethanien' })],
+          visiblePages,
+        }));
+      }
+      return pages;
+    };
+    installCensuses(makePages());
+
+    const jobs = await fetchAllVillaImParkJobs();
+
+    expect(jobs).toEqual([]);
+    expect(source.calls.slice(0, 2).map(({ url }) => url)).toEqual([boardPageUrl(1), boardPageUrl(10)]);
+    expect(new Set(source.calls.map(({ url }) => new URL(url).pathname)).size).toBe(16);
+    expect(source.calls).toHaveLength(32);
+  });
+
   it('stamps a zero only after two complete identical path-only censuses', async () => {
     const pages = census([
       card({ id: '1001', hospital: 'Privatklinik Villa im Park Service' }),
@@ -328,12 +365,28 @@ describe('Villa im Park official board census', () => {
   it('rejects a missing page instead of stamping a zero from the first page', async () => {
     const pages = new Map<string, string>([[
       new URL(boardPageUrl(1)).pathname,
-      page({ current: 1, last: 2, total: 1, cards: [], nextHref: boardPageUrl(2) }),
+      page({ current: 1, last: 2, total: 3, cards: [card({ id: '1001' }), card({ id: '1002' })], nextHref: boardPageUrl(2) }),
     ]]);
     installCensuses(pages);
 
     await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/Unexpected official board page/);
     expect(source.calls).toHaveLength(2);
+  });
+
+  it('rejects huge safe total and terminal page values before any pagination request', async () => {
+    const huge = Number.MAX_SAFE_INTEGER;
+    const firstPage = page({
+      current: 1,
+      last: huge,
+      total: huge,
+      cards: [card({ id: '1001' })],
+      visiblePages: [1, 2, huge],
+    });
+    installCensuses(new Map([[new URL(boardPageUrl(1)).pathname, firstPage]]));
+
+    await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/finite complete page URL census/);
+    expect(source.calls.map(({ url }) => url)).toEqual([boardPageUrl(1)]);
+    expect(source.calls.every(({ url }) => new URL(url).hostname === 'www.swissmedical.net')).toBe(true);
   });
 
   it('rejects missing card identity and duplicate source ids', async () => {
