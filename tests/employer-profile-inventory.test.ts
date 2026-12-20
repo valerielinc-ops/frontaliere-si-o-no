@@ -81,6 +81,32 @@ describe('employer profile inventory', () => {
     });
   });
 
+  it('does not create an employer group when a posting has no company identity', () => {
+    const unidentifiedCompany = {
+      ...job('no-company', 'TI', 'Lugano'),
+      company: '',
+      companyKey: 'ubs',
+    };
+
+    expect(groupJobsByEmployerSlug([unidentifiedCompany])).toEqual(new Map());
+  });
+
+  it('preserves source casing for a brand whose slug is lowercased', () => {
+    const ubs = { ...job('ubs-brand', 'ZH', 'Zürich'), company: 'UBS', companyKey: 'ubs' };
+    const groups = groupJobsByEmployerSlug([ubs]);
+    const [slug] = groups.keys();
+    if (!slug) throw new Error('source company should form an employer group');
+    const group = groups.get(slug);
+    if (!group) throw new Error('source company group should remain available');
+
+    const facts = deriveEmployerProfileFacts(slug, group, {
+      salarySummary: () => ({ medianChf: 90_000, sampleCount: 1 }),
+      trend: null,
+    });
+
+    expect(facts.name).toBe('UBS');
+  });
+
   it('keeps same-title postings in distinct cities when they have no crawler id or slug', () => {
     const withoutStableId = (location: string) => ({
       title: 'Infermiere reparto medicina',

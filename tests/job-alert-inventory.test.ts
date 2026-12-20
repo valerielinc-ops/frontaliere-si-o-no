@@ -176,12 +176,214 @@ describe('inventario snello contro la vecchia loadJobs()', () => {
     expect(lean.freshCount).toBeGreaterThan(0);
   });
 
-  it('stesso indice geografico e stesso cityToCanton', () => {
+  it('mantiene l indice slug storico e risolve cityToCanton dagli annunci live', () => {
     expect([...lean.locationIndex.entries()]).toEqual([...legacy.locationIndex.entries()]);
-    expect([...lean.cityToCanton.entries()]).toEqual([...legacy.cityToCanton.entries()]);
     expect(lean.cityToCanton.get('lugano')).toBe('ti');
+    expect(lean.cityToCanton.get('zürich')).toBe('zh');
     // L'indice tiene {geo, company}, mai la riga intera.
     for (const meta of lean.locationIndex.values()) expect(Object.keys(meta).sort()).toEqual(['company', 'geo']);
+  });
+
+  it('does not let an expired-only city seed a canton ahead of live alert offers', () => {
+    const expiredCityRow = row(1003, {
+      id: 'expired-city-seed',
+      location: 'Shared City',
+      addressLocality: 'Shared City',
+      canton: 'ZH',
+      expired: true,
+    });
+    const expiredOnlyCityRow = row(1004, {
+      id: 'expired-only-city',
+      location: 'Historical City',
+      addressLocality: 'Historical City',
+      canton: 'FR',
+      expiredAt: iso(-DAY),
+    });
+    const liveCityRow = row(1005, {
+      id: 'live-city-offer',
+      location: 'Shared City',
+      addressLocality: 'Shared City',
+      canton: 'TI',
+    });
+
+    const loaded = buildAlertInventory([expiredCityRow, expiredOnlyCityRow, liveCityRow], {
+      nowMs: NOW,
+      windowMs: MATCH_WINDOW_MS,
+      cityCantonFloor: {},
+      lean: false,
+    });
+
+    expect(loaded.inventory).toEqual([
+      expect.objectContaining({ id: 'live-city-offer' }),
+    ]);
+    expect(loaded.cityToCanton.get('shared city')).toBe('ti');
+    expect(loaded.cityToCanton.has('historical city')).toBe(false);
+    // Historic slug lookups remain available to the liveness prefetcher.
+    expect(loaded.locationIndex.has(expiredCityRow.slug.toLowerCase())).toBe(true);
+  });
+
+  it('leaves a live locality unresolved when it claims two cantons, regardless of input order', () => {
+    const buchsSg = row(1011, {
+      id: 'buchs-sg-live',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'SG',
+    });
+    const buchsAg = row(1012, {
+      id: 'buchs-ag-live',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'AG',
+    });
+
+    for (const jobs of [[buchsSg, buchsAg], [buchsAg, buchsSg]]) {
+      const loaded = buildAlertInventory(jobs, {
+        nowMs: NOW,
+        windowMs: MATCH_WINDOW_MS,
+        cityCantonFloor: {},
+        lean: false,
+      });
+
+      expect(loaded.inventory).toHaveLength(2);
+      expect(loaded.cityToCanton.has('buchs')).toBe(false);
+    }
+  });
+
+  it('treats a live missing or invalid canton as an ownership ambiguity in either order', () => {
+    const buchsSg = row(1023, {
+      id: 'buchs-sg-owned',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'SG',
+    });
+    const buchsUnknown = row(1024, {
+      id: 'buchs-unknown-canton',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'xx',
+    });
+    const buchsMissing = row(1025, {
+      id: 'buchs-missing-canton',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: undefined,
+    });
+
+    for (const jobs of [
+      [buchsSg, buchsUnknown],
+      [buchsUnknown, buchsSg],
+      [buchsSg, buchsMissing],
+      [buchsMissing, buchsSg],
+    ]) {
+      const loaded = buildAlertInventory(jobs, {
+        nowMs: NOW,
+        windowMs: MATCH_WINDOW_MS,
+        cityCantonFloor: {},
+        lean: false,
+      });
+
+      expect(loaded.inventory).toHaveLength(2);
+      expect(loaded.cityToCanton.has('buchs')).toBe(false);
+    }
+  });
+
+  it('indexes only canonical canton codes and normalizes valid codes', () => {
+    const malformedCanton = row(1021, {
+      id: 'malformed-canton-live',
+      location: 'Unknown Canton City',
+      addressLocality: 'Unknown Canton City',
+      canton: 'xx',
+    });
+    const normalizedCanton = row(1022, {
+      id: 'normalized-canton-live',
+      location: 'Normalized Canton City',
+      addressLocality: 'Normalized Canton City',
+      canton: ' TI ',
+    });
+
+    const loaded = buildAlertInventory([malformedCanton, normalizedCanton], {
+      nowMs: NOW,
+      windowMs: MATCH_WINDOW_MS,
+      cityCantonFloor: { 'Static Unknown City': 'xx', 'Static Known City': ' TI ' },
+      lean: false,
+    });
+
+    expect(loaded.cityToCanton.has('unknown canton city')).toBe(false);
+    expect(loaded.cityToCanton.has('static unknown city')).toBe(false);
+    expect(loaded.cityToCanton.get('normalized canton city')).toBe('ti');
+    expect(loaded.cityToCanton.get('static known city')).toBe('ti');
+  });
+
+  it('keeps an authoritative static locality mapping despite malformed or conflicting live claims', () => {
+    const buchsSg = row(1013, {
+      id: 'buchs-static-sg-live',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'SG',
+    });
+    const buchsAg = row(1014, {
+      id: 'buchs-static-ag-live',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'AG',
+    });
+    const buchsUnknown = row(1015, {
+      id: 'buchs-static-unknown-live',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'xx',
+    });
+
+    const loaded = buildAlertInventory([buchsAg, buchsUnknown, buchsSg], {
+      nowMs: NOW,
+      windowMs: MATCH_WINDOW_MS,
+      cityCantonFloor: { Buchs: 'SG' },
+      lean: false,
+    });
+
+    expect(loaded.cityToCanton.get('buchs')).toBe('sg');
+  });
+
+  it('leaves conflicting normalized static floor claims ambiguous in either key order', () => {
+    const liveBuchs = row(1016, {
+      id: 'buchs-live-single-canton',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'SG',
+    });
+    const floors = [
+      { Buchs: 'SG', ' buchs ': 'AG' },
+      { ' buchs ': 'AG', Buchs: 'SG' },
+    ];
+
+    for (const cityCantonFloor of floors) {
+      const loaded = buildAlertInventory([liveBuchs], {
+        nowMs: NOW,
+        windowMs: MATCH_WINDOW_MS,
+        cityCantonFloor,
+        lean: false,
+      });
+
+      expect(loaded.cityToCanton.has('buchs')).toBe(false);
+    }
+  });
+
+  it('does not fill a declared but invalid static floor from a live row', () => {
+    const liveBuchs = row(1017, {
+      id: 'buchs-live-static-unknown',
+      location: 'Buchs',
+      addressLocality: 'Buchs',
+      canton: 'SG',
+    });
+
+    const loaded = buildAlertInventory([liveBuchs], {
+      nowMs: NOW,
+      windowMs: MATCH_WINDOW_MS,
+      cityCantonFloor: { Buchs: 'xx' },
+      lean: false,
+    });
+
+    expect(loaded.cityToCanton.has('buchs')).toBe(false);
   });
 
   it('con lean=false restituisce le righe originali', () => {
