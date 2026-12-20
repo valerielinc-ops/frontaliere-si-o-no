@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { fetchAllProdynaComJobs } from '../scripts/lib/prodyna-com-job-parser.mjs';
+import { extractRuntimeDetailFields } from '../scripts/lib/prospector/detail-extract.mjs';
 
 const origin = 'https://www.prodyna.com';
 const description = 'The engineer designs, builds, and supports reliable software for international customers. The role includes planning technical work, collaborating with product teams, documenting decisions, reviewing implementations, and improving operational processes. Applicants should bring practical experience, clear communication, and a strong interest in learning. The position offers a stable team, flexible working arrangements, professional development, and opportunities to contribute to projects used by customers across several industries.';
@@ -155,6 +156,74 @@ it('reconciles a recognized structured country name with the Division ISO countr
   expect(jobs).toHaveLength(9);
 });
 
+it('accepts a lowercase assigned ISO-2 code for the same source country', async () => {
+  const candidates = completeSourcePopulation();
+  const greekCandidate = candidates.find((candidate) => candidate.division === 'PRODYNA - Greece');
+  if (!greekCandidate) throw new Error('expected a source-observed Greek candidate');
+  greekCandidate.schemaCountryCode = 'gr';
+
+  const jobs = await fetchAllProdynaComJobs(buildRuntime(candidates));
+
+  expect(jobs).toHaveLength(9);
+});
+
+it('normalizes Division case and whitespace without broadening its source label', async () => {
+  const candidates = completeSourcePopulation();
+  const greekCandidate = candidates.find((candidate) => candidate.division === 'PRODYNA - Greece');
+  if (!greekCandidate) throw new Error('expected a source-observed Greek candidate');
+  greekCandidate.division = '  pRoDyNa   -   gReEcE  ';
+  greekCandidate.schemaCountryCode = 'Greece';
+
+  const jobs = await fetchAllProdynaComJobs(buildRuntime(candidates));
+
+  expect(jobs).toHaveLength(9);
+});
+
+it('keeps a normalized Division map collision unknown and fail-closed', () => {
+  const url = `${origin}/jobs/prodyna-map-collision`;
+  const candidate: TestCandidate = {
+    title: 'Senior Engineer Athens',
+    location: 'Athens',
+    division: 'PRODYNA - Greece',
+    schemaCountryCode: 'Greece',
+  };
+  const detail = extractRuntimeDetailFields({
+    companyKey: 'prodyna-com',
+    detailLocationLabel: 'Location',
+    detailLocationMetadataClass: 'meta-item',
+    detailCountryLabel: 'Division',
+    detailCountryMap: {
+      'PRODYNA - Greece': 'GR',
+      '  prodyna   -   greece  ': 'AT',
+    },
+  }, detailHtml({ url, ...candidate }), url);
+
+  expect(detail.authoritativeLocationConflict).toBe(true);
+  expect(detail.sourceCountryEvidence).toEqual({ status: 'unknown' });
+});
+
+it('accent-folds configured aliases when reconciling source country evidence', () => {
+  const url = `${origin}/jobs/cote-divoire-alias`;
+  const candidate: TestCandidate = {
+    title: 'Senior Engineer Abidjan',
+    location: 'Abidjan',
+    division: "PRODYNA - Côte d'Ivoire",
+    schemaCountryCode: "Côte d'Ivoire",
+  };
+  const detail = extractRuntimeDetailFields({
+    companyKey: 'prodyna-com',
+    detailLocationLabel: 'Location',
+    detailLocationMetadataClass: 'meta-item',
+    detailCountryLabel: 'Division',
+    detailCountryMap: { "PRODYNA - Côte d'Ivoire": 'CI' },
+    detailCountryAliases: { "Cote d'Ivoire": 'CI' },
+  }, detailHtml({ url, ...candidate }), url);
+
+  expect(detail.authoritativeLocationConflict).not.toBe(true);
+  expect(detail.sourceCountryEvidence).toEqual({ status: 'resolved', countryCode: 'CI' });
+  expect(detail.addressCountry).toBe('CI');
+});
+
 const invalidSourceCandidates: Array<[string, TestCandidate]> = [
   ['missing Division', {
     title: 'Unclassified source candidate', division: null, location: 'Vienna', schemaCountryCode: 'AT',
@@ -169,6 +238,9 @@ const invalidSourceCandidates: Array<[string, TestCandidate]> = [
   }],
   ['near-match Division', {
     title: 'Unclassified source candidate', division: 'PRODYNA - Germany Services', location: 'Berlin', schemaCountryCode: 'DE',
+  }],
+  ['near-match Division punctuation', {
+    title: 'Unclassified source candidate', division: 'PRODYNA—Greece', location: 'Athens', schemaCountryCode: 'GR',
   }],
   ['unknown Location', {
     title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: 'Berlin Region', schemaCountryCode: 'DE',
@@ -190,6 +262,9 @@ const invalidSourceCandidates: Array<[string, TestCandidate]> = [
   }],
   ['unrecognized structured country and Division conflict', {
     title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: 'Berlin', schemaCountryCode: 'Atlantis',
+  }],
+  ['unassigned two-letter structured country and Division conflict', {
+    title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: 'Berlin', schemaCountryCode: 'ZZ',
   }],
   ['missing Location', {
     title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: null, schemaCountryCode: 'DE',

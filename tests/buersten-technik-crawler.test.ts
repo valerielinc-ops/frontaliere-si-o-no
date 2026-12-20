@@ -1,4 +1,4 @@
-import { beforeEach, describe, it, expect } from 'vitest';
+import { beforeEach, describe, it, expect, vi } from 'vitest';
 import {
   BUERSTEN_TECHNIK_KEY,
   BUERSTEN_TECHNIK_COMPANY_NAME,
@@ -7,6 +7,7 @@ import {
   isTrustedDomain,
 } from '../scripts/lib/buersten-technik-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
+import { loadSpec } from '../scripts/lib/prospector/spec-crawler.mjs';
 import { clearPoliteFetchStateForTests } from '../scripts/lib/prospector/polite-fetch.mjs';
 
 const COMPANY_URL = 'https://www.yousty.ch/de-CH/lehrstellen/firmen/2234171-a-b-buersten-technik-ag';
@@ -36,6 +37,12 @@ const SOURCE_VACANCIES = [
 ];
 
 const DESCRIPTION = 'Die Ausbildung bei der A+B Bürsten-Technik AG verbindet praxisnahe Erfahrungen mit fundierter Theorie. Während der dreijährigen Lehre lernst du wichtige Abläufe kennen und arbeitest mit modernen Systemen und Technologien. Gemeinsam mit erfahrenen Kolleginnen und Kollegen entwickelst du deine fachlichen Fähigkeiten und übernimmst schrittweise Verantwortung. Unser dynamisches Arbeitsumfeld fördert Teamarbeit und Eigeninitiative. Nach Abschluss deiner Ausbildung bieten sich dir langfristige Möglichkeiten. Bewirb dich jetzt und starte deine berufliche Zukunft bei uns.';
+const CATEGORY_BY_ROLE: Record<string, string> = {
+  'Logistiker/in EFZ': 'Logistica',
+  'Produktionsmechaniker/in EFZ': 'Tecnica',
+  'Anlagenführer/in EFZ': 'Produzione',
+  'Kaufmann/-frau (KV) EFZ Dienstleistung und Administration DA': 'Amministrazione',
+};
 
 function detailUrl(vacancy: (typeof SOURCE_VACANCIES)[number]) {
   return `https://www.yousty.ch/de-CH/lehrstellen/profile/${vacancy.slug}`;
@@ -109,7 +116,15 @@ describe('buersten-technik crawler parser', () => {
   beforeEach(() => clearPoliteFetchStateForTests());
 
   it('reconciles all company-listing URLs to source-attested detail pages and crawler output', async () => {
-    const jobs = await fetchAllBuerstenTechnikJobs(runtimeFor());
+    const sourceLog = vi.spyOn(console, 'log').mockImplementation(() => {});
+    let jobs: Awaited<ReturnType<typeof fetchAllBuerstenTechnikJobs>>;
+    try {
+      jobs = await fetchAllBuerstenTechnikJobs(runtimeFor());
+      const expectedSource = loadSpec(BUERSTEN_TECHNIK_KEY).seedUrls[0];
+      expect(sourceLog).toHaveBeenCalledWith(`   Source: ${expectedSource}\n`);
+    } finally {
+      sourceLog.mockRestore();
+    }
 
     expect(jobs).toHaveLength(4);
     expect(jobs.map((job) => job.url).sort()).toEqual(SOURCE_VACANCIES.map(detailUrl).sort());
@@ -125,6 +140,8 @@ describe('buersten-technik crawler parser', () => {
         streetAddress: 'Bleikenstrasse 92',
       });
       expect(job?.description.split(/\s+/).length).toBeGreaterThan(50);
+      expect(job?.category).toBe(CATEGORY_BY_ROLE[vacancy.role]);
+      expect(job?.sector).toBe('Industria / Manifattura');
     }
   });
 

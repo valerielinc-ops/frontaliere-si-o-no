@@ -27,7 +27,6 @@ export const BUERSTEN_TECHNIK_KEY = 'buersten-technik';
 export const BUERSTEN_TECHNIK_COMPANY_NAME = 'buersten-technik';
 export const BUERSTEN_TECHNIK_COMPANY_DOMAIN = 'yousty.ch';
 
-const COMPANY_PROFILE_URL = 'https://www.yousty.ch/de-CH/lehrstellen/firmen/2234171-a-b-buersten-technik-ag';
 const BUERSTEN_TECHNIK_DETAIL_URL_RE = /^https:\/\/www\.yousty\.ch\/de-CH\/lehrstellen\/profile\/\d+-[a-z0-9-]+-a-b-buersten-technik-ag$/i;
 const BUERSTEN_TECHNIK_PROFILE_PATH = /\/lehrstellen\/profile\/[^/]*buersten-technik(?:[-/]|$)/i;
 
@@ -86,14 +85,19 @@ export function isTrustedDomain(rawUrl = '') {
 
 /* ── Category Detection ────────────────────────────────────── */
 
+function buerstenTechnikRoleTitle(title = '') {
+  const match = /^Lehrstelle bei A\+B Bürsten-Technik AG in .+? als (.+)$/u.exec(normalizeSpace(title));
+  return match?.[1] || title;
+}
+
 function detectCategory(title = '') {
   const t = normalize(title);
   if (/\b(ingegner|engineer|entwickl)/.test(t)) return 'Ingegneria';
-  if (/\b(techni|tecnic|mecanic|elektr|install)/.test(t)) return 'Tecnica';
-  if (/\b(admin|segret|contab|buchhalt|account)/.test(t)) return 'Amministrazione';
+  if (/\b(techni|tecnic|mecanic|elektr|install)|mechanik/.test(t)) return 'Tecnica';
+  if (/\b(admin|segret|contab|buchhalt|account|kaufmann|kauffrau)/.test(t)) return 'Amministrazione';
   if (/\b(vendita|sales|verkauf|commerce)/.test(t)) return 'Commerciale';
   if (/\b(logist|magazz|lager|warehouse)/.test(t)) return 'Logistica';
-  if (/\b(produz|operat|operator|manufactur)/.test(t)) return 'Produzione';
+  if (/\b(anlagenf[uü]hrer|maschinenf[uü]hrer|produz|operat|operator|manufactur)/.test(t)) return 'Produzione';
   if (/\b(qualit|qa|qc|quality)/.test(t)) return 'Qualità';
   if (/\b(it|software|develop|programm)/.test(t)) return 'IT';
   if (/\b(hr|human|risorse|personal)/.test(t)) return 'Risorse Umane';
@@ -245,8 +249,7 @@ function reconcileListingDetails(listings) {
   return urls;
 }
 
-async function fetchJobListings(runtime = {}) {
-  const spec = loadSpec(BUERSTEN_TECHNIK_KEY);
+async function fetchJobListings(spec, runtime = {}) {
   return runSpecInProduction(spec, { ...runtime, retainDetailPages: true });
 }
 
@@ -258,10 +261,15 @@ async function fetchJobListings(runtime = {}) {
  * by the AI localization step and translate-pending pipeline.
  */
 export async function fetchAllBuerstenTechnikJobs(runtime = {}) {
+  const spec = loadSpec(BUERSTEN_TECHNIK_KEY);
+  const companyProfileUrl = spec.seedUrls?.[0];
+  if (typeof companyProfileUrl !== 'string' || !companyProfileUrl) {
+    throw new Error('[buersten-technik] crawler spec has no company listing seed');
+  }
   console.log(`🔍 Fetching buersten-technik jobs`);
-  console.log(`   Source: ${COMPANY_PROFILE_URL}\n`);
+  console.log(`   Source: ${companyProfileUrl}\n`);
 
-  const listings = await fetchJobListings(runtime);
+  const listings = await fetchJobListings(spec, runtime);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
     failIncompleteSnapshot('company listing did not produce verified vacancy rows',
@@ -338,11 +346,11 @@ export async function fetchAllBuerstenTechnikJobs(runtime = {}) {
       postalCode: normalizeSpace(listing.postalCode || ''),
       streetAddress: normalizeSpace(listing.streetAddress || ''),
       baseSalary: null,
-      category: detectCategory(title),
+      category: detectCategory(buerstenTechnikRoleTitle(title)),
       contract: employmentType === 'PART_TIME' ? 'part-time' : 'full-time',
       employmentType,
       experienceLevel: detectExperienceLevel(title),
-      sector: 'Altro', // TODO: Set appropriate sector
+      sector: 'Industria / Manifattura',
       currency: 'CHF',
       featured: false,
       ...mergeSourcePostingDates({}, listing),
