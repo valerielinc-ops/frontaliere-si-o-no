@@ -396,7 +396,8 @@ describe('fast publisher isolated renderer dist', () => {
       expiredFor('AG'), expiredFor('SG'),
     ]));
 
-    const { jobRenderer, signals } = await loadBuildModules();
+    const { jobRenderer, employerRenderer, signals } = await loadBuildModules();
+    await employerRenderer.employerProfilePagesPlugin(root, { metadataOnlySlugs: [] }).closeBundle();
     const renderer = jobRenderer.jobsSeoPagesPlugin(root);
     await (renderer.closeBundle as () => Promise<void>).call(renderer);
     await expect(signals.jobsSeoPagesFlushed).resolves.toBeUndefined();
