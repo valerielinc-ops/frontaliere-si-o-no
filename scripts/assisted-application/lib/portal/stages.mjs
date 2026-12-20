@@ -243,7 +243,7 @@ function activeWorkdayStepControl(button) {
 }
 
 export function workdayStepControlIntent(button) {
-  const labels = [button?.text, button?.label, button?.ariaLabel]
+  const labels = [button?.text, button?.label, button?.ariaLabel, button?.labelName, button?.title, button?.name]
     .filter(value => typeof value === 'string' && value.trim())
     .map(value => value.normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/\s+/gu, ' ').trim());
   if (!labels.length) return 'none';
@@ -279,7 +279,7 @@ function workdayApplicationFormSurface(snapshot, {
   sourceProtocol = null,
   workdayStepContinuity = null,
 } = {}) {
-  if (!isWorkdayApplicationRouteBound(url, applyUrl)) {
+  if (!isWorkdayTenantUrl(url) || !isWorkdayApplicationRouteBound(url, applyUrl)) {
     return workdayStepContinuity ? { continuityFailed: true } : null;
   }
   if (authPageKind(snapshot) !== 'none' || snapshot?.passwordVisible === true || codeField(snapshot)
@@ -791,6 +791,13 @@ export function applicationReceipt(snapshot, { url = snapshot?.url, applyUrl, su
  * the send guard. Ambiguous Apply controls on an empty account/summary page
  * stay unknown. A review instruction explicitly announcing the final commit
  * makes its Apply control the real guarded action.
+ * @param {any} snapshot
+ * @param {{
+ *   url?: string, applyUrl?: string, submissionUrl?: string, postingUrl?: string,
+ *   sourceProtocol?: any, postingEntry?: boolean, applicationEntryUrl?: string,
+ *   applicationEntryProven?: boolean, workdayApplicationEntryProven?: boolean,
+ *   workdayStepContinuity?: any, brassRingApplicationEntryProven?: boolean, job?: any
+ * }} [options]
  */
 export function applicationStage(snapshot, {
   url = snapshot?.url,
