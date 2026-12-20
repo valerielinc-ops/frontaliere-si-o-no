@@ -21,14 +21,18 @@ export function analyze({ records, attempts, receipts, labels = {}, now = Date.n
   const compare = { checked: 0, differences: 0, unreviewed: 0, falseAlarms: 0, requiredFalse: 0 };
   const memory = { decisions: 0, succeeded: 0, failed: 0, unknown: 0, unsafe: 0 };
   const review = [];
+  const recent = { portal: 0, compare: 0, memory: 0, sameMethod: 0 };
+  const withinWeek = (at) => at >= now - 7 * 24 * 60 * 60 * 1000 && at <= now;
   const pages = new Map();
   for (const record of records) {
     const at = millis(record.created_at);
     if (record.use !== 'portal_page' || !(at >= CUTOFF)) continue;
-    const id = JSON.stringify([record.ref, at, record.text_hash, record.mode ?? 'shadow']);
+    if ((record.mode ?? 'shadow') === 'shadow' && withinWeek(at)) recent.portal++;
+    const id = record.page_key || JSON.stringify([record.ref, at, record.text_hash, record.mode ?? 'shadow']);
     if (!pages.has(id)) pages.set(id, {});
     pages.get(id)[record.question] = record;
   }
+  const proofOrders = new Set();
   for (const { state, sent, evidence } of pages.values()) {
     if (!state || !sent || ![state, sent].every((row) => row.confidence >= decisionThreshold('portal_page', row.locale))) continue;
     const prediction = state.model_outcome;
@@ -41,6 +45,10 @@ export function analyze({ records, attempts, receipts, labels = {}, now = Date.n
       const at = millis(state.created_at);
       const proved = (receipts.get(state.ref) || []).some((time) => time >= at && time <= at + HORIZON);
       if (!proved && now < at + HORIZON) { portal.pending++; continue; }
+      // Several pages can point to the same proven submission. A failed
+      // prediction still counts as a violation even after an earlier proof.
+      if (proved && state.page_key && state.ref && proofOrders.has(state.ref)) continue;
+      if (proved && state.ref) proofOrders.add(state.ref);
       portal.known++;
       if (proved) portal.agree++;
       else portal.wrongSent++;
@@ -51,8 +59,12 @@ export function analyze({ records, attempts, receipts, labels = {}, now = Date.n
       portal.doubtful++;
     }
   }
-  for (const { id, evidence, presubmitReviewValues = [] } of attempts) {
+  for (const { id, at, evidence, presubmitReviewValues = [] } of attempts) {
     const pre = evidence?.presubmitCompare;
+    if (withinWeek(at)) {
+      recent.compare += evidence?.presubmitShadowObservations?.reduce((sum, item) => sum + item.rows, 0)
+        ?? (pre?.mode === 'shadow' ? (pre.fields?.length || 0) : 0);
+    }
     if (pre?.mode === 'shadow' || pre?.mode === 'on') {
       compare.checked += pre.checked || 0;
       const values = new Map(presubmitReviewValues.map((value) => [value.index, value]));
@@ -72,6 +84,10 @@ export function analyze({ records, attempts, receipts, labels = {}, now = Date.n
     }
     for (const check of evidence?.fieldMemoryChecks || []) {
       const choice = check.choice;
+      if (choice?.mode === 'shadow' && withinWeek(at)) {
+        recent.memory++;
+        if (choice.proposed === choice.defaultMethod) recent.sameMethod++;
+      }
       if (!choice || choice.proposed === choice.defaultMethod) continue;
       const active = choice.mode === 'on';
       if (check.method !== (active ? choice.proposed : choice.defaultMethod)) continue;
@@ -87,28 +103,31 @@ export function analyze({ records, attempts, receipts, labels = {}, now = Date.n
       }
     }
   }
-  return { portal, compare, memory, review };
+  return { portal, compare, memory, review, recent };
 }
 
-function switchRows({ portal: p, compare: c, memory: m }) {
+function switchRows({ portal: p, compare: c, memory: m, recent = {} }) {
   return [
     {
+      recent: recent.portal || 0,
       flag: FLAGS[0], label: 'Pagina del portale',
       ready: p.known >= 20 && !p.noQuote && !p.wrongSent && p.agree / p.known >= 0.9,
       violations: { noQuote: p.noQuote, wrongSent: p.wrongSent },
       counts: `esiti noti ${p.known}, accordi ${p.agree}, in attesa ${p.pending}, dubbi ${p.doubtful}, inviate senza citazione ${p.noQuote}, senza prova entro 72 ore ${p.wrongSent}`,
     },
     {
+      recent: recent.compare || 0,
       flag: FLAGS[1], label: 'Confronto pre-invio',
       ready: c.checked >= 10 && !c.unreviewed && !c.requiredFalse,
       violations: { requiredFalse: c.requiredFalse },
       counts: `campi ${c.checked}, differenze ${c.differences}, da rivedere ${c.unreviewed}, falsi allarmi ${c.falseAlarms}, su obbligatori ${c.requiredFalse}`,
     },
     {
+      recent: recent.memory || 0,
       flag: FLAGS[2], label: 'Memoria dei campi',
       ready: m.decisions >= 10 && !m.unsafe,
       violations: { unsafe: m.unsafe },
-      counts: `decisioni ${m.decisions}, predefinito riuscito ${m.succeeded}, fallito ${m.failed}, incerto ${m.unknown}, sostituzioni a rischio ${m.unsafe}`,
+      counts: `decisioni ${m.decisions}, predefinito riuscito ${m.succeeded}, fallito ${m.failed}, incerto ${m.unknown}, sostituzioni a rischio ${m.unsafe}${recent.memory && recent.sameMethod === recent.memory ? ' · nessuna decisione divergente negli ultimi 7 giorni' : ''}`,
     },
   ].map((row) => ({
     ...row,
@@ -172,14 +191,14 @@ export function render(report, { states = {}, applied = [], preview = [], cohort
     ...warnings.flatMap((warning) => [warning, '']),
     '<!-- candidatura-readiness -->',
     '',
-    '| Interruttore | Prontezza | Remote Config | Conteggi |',
-    '| --- | --- | --- | --- |',
-    ...rows.map(({ flag, label, ready, counts }) => {
+    '| Interruttore | Prontezza | Remote Config | Conteggi | Dati prodotti negli ultimi 7 giorni |',
+    '| --- | --- | --- | --- | --- |',
+    ...rows.map(({ flag, label, ready, counts, recent }) => {
       const state = states[flag];
       const changed = applied.find((change) => change.flag === flag);
       const action = changed ? ` · ${changed.to === 'on' ? 'acceso da solo' : 'rimesso in ombra'} il ${date}` : '';
       const cohort = cohortOff.includes(flag) ? ' · coorte impostata su off, accensione automatica bloccata' : '';
-      return `| ${label} | ${ready ? 'PRONTO' : 'non ancora'} | ${['on', 'shadow', 'off'].includes(state) ? state : 'sconosciuto'}${action}${cohort} | ${counts} |`;
+      return `| ${label} | ${ready ? 'PRONTO' : 'non ancora'} | ${['on', 'shadow', 'off'].includes(state) ? state : 'sconosciuto'}${action}${cohort} | ${counts} | ${recent} |`;
     }),
     ...preview.flatMap((change) => [
       '', `${change.to === 'on' ? 'accenderei' : 'rimetterei in ombra'}: ${describeChange(change)}`,
@@ -208,7 +227,7 @@ async function main() {
     console.log(`Copia Remote Config validata con ETag originale (${flag}: shadow → on).`);
   }
   const snapshot = await db.collection(DECISION_SHADOW_COLLECTION).where('created_at', '>=', new Date(CUTOFF))
-    .select('use', 'mode', 'locale', 'question', 'created_at', 'text_hash', 'ref', 'confidence', 'model_outcome', 'rules_outcome').get();
+    .select('use', 'mode', 'locale', 'question', 'created_at', 'text_hash', 'ref', 'confidence', 'model_outcome', 'rules_outcome', 'page_key').get();
   const records = snapshot.docs.map((doc) => doc.data()).filter((row) => row.use === 'portal_page');
   const receipts = new Map();
   const refs = new Set(records.filter((row) => row.ref && row.model_outcome === 'submitted').map((row) => row.ref));
@@ -233,7 +252,7 @@ async function main() {
     const match = /\/run-(\d+)-submit-portal-[\w-]+\.json\.enc$/.exec(file.name);
     if (!match || Number(match[1]) < FIELD_CUTOFF) continue;
     const { evidence, presubmitReviewValues } = await decryptedFile(bucket, file.name, key, decryptJson);
-    attempts.push({ id: file.name, evidence, presubmitReviewValues });
+    attempts.push({ id: file.name, at: Number(match[1]), evidence, presubmitReviewValues });
   }
   const report = analyze({ records, attempts, receipts, labels });
   if (values.review) await writeFile(values.review, JSON.stringify(report.review, null, 2) + '\n', { mode: 0o600, flag: 'wx' });

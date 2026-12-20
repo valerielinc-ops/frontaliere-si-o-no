@@ -123,6 +123,20 @@ describe('the three switches with the real model module', () => {
     expect(result?.state ?? null).toBe(expected);
   });
 
+  it('records the model, certain rules and observed route for a shadow page', async () => {
+    const shadowSink = vi.fn(async (_records: any[]) => {});
+    const result = await readPortalPage({
+      text: 'Modulo di candidatura inventato', locale: 'it', ref: 'order_9',
+      shadowOnly: true, pageKey: 'invented-page', routeOutcome: 'advanced',
+      observeRules: async () => ({ state: 'form', sent: false }),
+    }, { config: settings('shadow'), fetchImpl: provider(), shadowSink });
+    expect(result).toBeNull();
+    expect(shadowSink.mock.calls[0][0]).toContainEqual(expect.objectContaining({
+      use: 'portal_page', mode: 'shadow', question: 'state', model_outcome: 'form',
+      rules_outcome: 'form', page_key: 'invented-page', route_outcome: 'advanced',
+    }));
+  });
+
   it('requires the evidence choice in Clef and resolves it to the visible quote', async () => {
     const fetchImpl = vi.fn(async (url: string, request: RequestInit) => {
       if (url.includes('openai')) return { ok: false, status: 503 };
