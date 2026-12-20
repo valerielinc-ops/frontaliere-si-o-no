@@ -44,6 +44,7 @@ import {
 import { ensureOrderAlias } from './assistedApplicationAlias.js';
 import { factCheckTokens, roundWasSent, transition } from './assistedApplicationFlow.js';
 import { buildFillKit } from './assistedApplicationFillKit.js';
+import { ExtensionAccountError, accountVerificationFor, markExtensionAccountVerified, prepareExtensionAccount } from './assistedApplicationExtensionAccount.js';
 import { MAX_FILES_PER_DOCUMENT, MAX_REQUIRED_DOCUMENTS, documentFilesOf, extraDocumentsToSend, requiredDocumentsFor, requiredDocumentsOf } from './assistedApplicationExtraDocuments.js';
 import { submissionGuard, submissionRefFor } from './assistedApplicationSubmissionGuard.js';
 import { decryptJson, runKeyFrom } from './lib/evidenceCrypto.js';
@@ -73,6 +74,9 @@ export const AUTOMATION_ADMIN_ACTIONS = new Set([
   'automationMarkClicked',
   'automationMarkSubmitted',
   'automationVerificationLink',
+  'automationPortalAccount',
+  'automationAccountVerification',
+  'automationPortalAccountVerified',
   'automationForwardInbound',
   'automationAssignInbound',
 ]);
@@ -756,6 +760,27 @@ export async function handleAutomationAdminAction(db, raw, adminEmail, deps) {
     }
     case 'automationVerificationLink':
       return { ok: true, ...(await verificationLinkFor(db, orderId, { sinceMs: Number(raw.since) || 0 })) };
+    case 'automationPortalAccount':
+    case 'automationAccountVerification':
+    case 'automationPortalAccountVerified': {
+      // The fill extension meets an account page (SuccessFactors: Hirslanden, Coop): the order's alias and a
+      // stored random password for it, then the link or code the portal mails to the alias, then «verified».
+      // Only while the order is Valerie's (the robot may still be working the same host otherwise).
+      const flow = (await flowRefFor(db, orderId).get()).data() || {};
+      if (!['owner_takeover', 'submitted'].includes(flow.state) || (raw.action === 'automationPortalAccount' && flow.state !== 'owner_takeover')) {
+        throw new AutomationAdminError('not_taken_over', 409);
+      }
+      try {
+        if (raw.action === 'automationPortalAccount') {
+          return { ok: true, ...(await prepareExtensionAccount({ db, orderId, host: raw.host, runKey: deps.runKey, nowMs })) };
+        }
+        if (raw.action === 'automationAccountVerification') return { ok: true, ...(await accountVerificationFor({ db, orderId, host: raw.host })) };
+        return { ok: true, ...(await markExtensionAccountVerified({ db, orderId, host: raw.host, nowMs })) };
+      } catch (error) {
+        if (error instanceof ExtensionAccountError) throw new AutomationAdminError(error.code, error.status);
+        throw error;
+      }
+    }
     case 'automationForwardInbound': {
       const messageId = clean(raw.messageId, 200);
       if (!messageId) throw new AutomationAdminError('invalid_input');

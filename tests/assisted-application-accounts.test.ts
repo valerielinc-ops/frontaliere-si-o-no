@@ -658,3 +658,59 @@ describe('owner queue: portal accounts', () => {
       .rejects.toMatchObject({ code: 'run_key_missing' });
   });
 });
+
+describe('owner queue: account of an order completed with the fill extension', () => {
+  const SF = 'career5.successfactors.eu';
+  const seed = () => createMemoryFirestore({
+    [`assisted_applications/${ORDER}`]: { status: 'in_progress', candidateAlias: { address: ALIAS } },
+    [`assisted_applications/${ORDER}/automation/flow`]: { state: 'owner_takeover', round: 1 },
+  });
+  const deps = { runEffect: vi.fn(), nowMs: 5000, runKey: async () => RAW_KEY };
+  const call = (store: ReturnType<typeof seed>, action: string, extra: Record<string, unknown> = {}, nowMs = 5000) =>
+    handleAutomationAdminAction(store.db, { action, orderId: ORDER, host: SF, ...extra }, 'owner@example.com', { ...deps, nowMs });
+
+  it('stores a pending account on the alias before the form is typed, and returns the same one again', async () => {
+    const store = seed();
+    const first = await call(store, 'automationPortalAccount');
+    expect(first).toMatchObject({ ok: true, host: SF, email: ALIAS, status: 'pending', created: true, createdAt: 5000, verifiedAt: null });
+    expect(first.password).toHaveLength(16);
+    const stored = store.read(ACCOUNTS)?.[hostKey(SF)];
+    expect(stored).toMatchObject({ host: SF, email: ALIAS, status: 'pending', createdAt: 5000, verifiedAt: null });
+    expect(JSON.stringify(stored)).not.toContain(first.password);
+    const again = await call(store, 'automationPortalAccount', {}, 9000);
+    expect(again).toMatchObject({ created: false, password: first.password, createdAt: 5000 });
+  });
+
+  it('refuses a bad host, a missing alias, an unknown-password account, and an order the robot still owns', async () => {
+    const store = seed();
+    await expect(call(store, 'automationPortalAccount', { host: 'https://x/y' })).rejects.toMatchObject({ code: 'invalid_host' });
+    await store.db.collection('assisted_applications').doc(ORDER).set({ status: 'in_progress' });
+    await expect(call(store, 'automationPortalAccount')).rejects.toMatchObject({ code: 'no_alias' });
+    await store.db.collection('assisted_applications').doc(ORDER).set({ candidateAlias: { address: ALIAS } });
+    await store.db.collection('assisted_applications').doc(ORDER).collection('automation').doc('accounts')
+      .set({ [hostKey(SF)]: { host: SF, email: null, passwordEnc: null, status: 'exists_unknown_password' } });
+    await expect(call(store, 'automationPortalAccount')).rejects.toMatchObject({ code: 'account_exists_unknown_password', status: 409 });
+    await store.db.collection('assisted_applications').doc(ORDER).collection('automation').doc('flow').set({ state: 'submitting', round: 1 });
+    await expect(call(store, 'automationPortalAccount')).rejects.toMatchObject({ code: 'not_taken_over', status: 409 });
+  });
+
+  it('hands over the newest link or code bound to this account, then marks it verified', async () => {
+    const store = seed();
+    await call(store, 'automationPortalAccount');
+    const inbox = store.db.collection('assisted_applications').doc(ORDER).collection('inbox');
+    expect(await call(store, 'automationAccountVerification')).toMatchObject({ known: true, verified: false, url: '', code: '' });
+    await inbox.doc('old').set({ category: 'verification', portalVerificationHost: SF, verificationCode: '111111', receivedAt: 4000 });
+    await inbox.doc('other').set({ category: 'verification', portalVerificationHost: 'else.example.com', verificationCode: '222222', receivedAt: 6000 });
+    await inbox.doc('plain').set({ category: 'verification', portalVerificationHost: SF, verificationUrl: `http://${SF}/v?t=1`, receivedAt: 6500 });
+    expect(await call(store, 'automationAccountVerification')).toMatchObject({ url: '', code: '' });
+    await inbox.doc('code').set({ category: 'verification', portalVerificationHost: SF, verificationCode: '482913', receivedAt: 7000 });
+    expect(await call(store, 'automationAccountVerification')).toMatchObject({ code: '482913', messageId: 'code', receivedAt: 7000 });
+    await inbox.doc('link').set({ category: 'verification', portalVerificationHost: SF, verificationUrl: `https://${SF}/verify?t=9`, receivedAt: 8000 });
+    expect(await call(store, 'automationAccountVerification')).toMatchObject({ url: `https://${SF}/verify?t=9`, messageId: 'link' });
+    expect(await call(store, 'automationPortalAccountVerified', {}, 9000)).toEqual({ ok: true, verifiedAt: 9000 });
+    expect(store.read(ACCOUNTS)?.[hostKey(SF)]).toMatchObject({ status: 'created', verifiedAt: 9000 });
+    expect(await call(store, 'automationAccountVerification')).toMatchObject({ known: true, verified: true });
+    expect(await call(store, 'automationPortalAccountVerified', {}, 9500)).toEqual({ ok: true, verifiedAt: 9000 });
+    await expect(call(store, 'automationPortalAccountVerified', { host: 'none.example.com' })).rejects.toMatchObject({ code: 'no_account', status: 404 });
+  });
+});
