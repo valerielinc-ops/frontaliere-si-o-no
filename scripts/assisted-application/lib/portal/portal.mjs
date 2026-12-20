@@ -6905,6 +6905,21 @@ export function namesAnotherEmployer(formText, job = {}, {
         .trim()
         .split(' ')
         .filter(Boolean);
+      const phraseWithSeparators = phrase.toLowerCase().normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/([a-z]{3,})(?=\d)/g, '$1 ')
+        .replace(/(\d)(?=[a-z]{3,})/g, '$1 ');
+      const wordSpans = [...phraseWithSeparators.matchAll(/[a-z0-9]+/g)];
+      const separatedByQuote = (from, to) => {
+        for (let left = Math.min(from, to); left < Math.max(from, to); left += 1) {
+          const end = wordSpans[left].index + wordSpans[left][0].length;
+          const gap = phraseWithSeparators.slice(end, wordSpans[left + 1].index);
+          // A single apostrophe joining two word parts is part of the word.
+          if (/^[‘’]$/u.test(gap)) continue;
+          if (/[«»‹›“”„"‘’‚]/u.test(gap)) return true;
+        }
+        return false;
+      };
       const rawWithDiacritics = String(phrase)
         .normalize('NFC')
         .replace(/(\p{Ll}{3,})(?=\d)/giu, '$1 ')
@@ -7001,6 +7016,15 @@ export function namesAnotherEmployer(formText, job = {}, {
           // Partners», «Coop One»), and any word next to a part of the name («Other Hotel», «other hotel»),
           // still declare someone else.
           const whole = step === -1 ? wholeStarts.has(index) : wholeEnds.has(index);
+          if (whole && separatedByQuote(index, at)) {
+            const neighbour = words[at];
+            if (knownOtherWordSet.has(neighbour)
+              || OTHER_EMPLOYER_MARKER_WORDS.has(neighbour)
+              || EMPLOYER_KIND_WORDS.has(neighbour)) {
+              return hit('name_next_to_ours', `${neighbour} next to ${word}`, phrase);
+            }
+            continue;
+          }
           const dotAdjacent = joinedByDomainDot(words[at], word);
           if (whole && ((step === -1 && separated) || (!dotAdjacent && proseWord(at)))) continue;
           // A lower-case word of a sentence in normal case next to the employer's name is prose, not a name
