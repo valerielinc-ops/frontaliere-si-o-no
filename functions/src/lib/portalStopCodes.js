@@ -211,6 +211,7 @@ const PORTAL_STOP_RECOVERY_CONTRACT = Object.freeze({
   'portal:portal_validation': TERMINAL_STOP,
   'portal:portal_replay_final_click_blocked': TERMINAL_STOP,
   'portal:posting_closed': TERMINAL_STOP,
+  apply_url_is_document: TERMINAL_STOP,
 });
 
 export function normalizePortalStopReason(reason) {
@@ -225,7 +226,7 @@ export function portalStopCode(reason) {
   return normalizePortalStopReason(reason).replace(/^(?:portal|transport):/u, '');
 }
 
-/** Resolve only a known, namespaced hold; unknown reasons fail closed. */
+/** Resolve a known hold; unknown reasons fail closed. */
 export function portalStopContract(reason) {
   const normalized = normalizePortalStopReason(reason);
   const code = portalStopCode(normalized);
