@@ -251,20 +251,50 @@ describe('active job market snapshot inventory', () => {
         datePosted: daysAgo(index + 2),
       })),
     ];
+    const halfCantonJobs = [
+      ...(['AI', 'AI', 'AI', 'AR', 'AR'] as const).map((canton, index) => ({
+        id: `snapshot-half-appenzello-${index}`,
+        slug: `snapshot-half-appenzello-${index}`,
+        title: `Ruolo Appenzello ${index}`,
+        company: `Datore Appenzello ${index}`,
+        canton,
+        category: 'Sanità',
+        datePosted: daysAgo(index + 1),
+      })),
+      ...(['BL', 'BL', 'BL', 'BS', 'BS'] as const).map((canton, index) => ({
+        id: `snapshot-half-basel-${index}`,
+        slug: `snapshot-half-basel-${index}`,
+        title: `Ruolo Basilea ${index}`,
+        company: `Datore Basilea ${index}`,
+        canton,
+        category: 'Sanità',
+        datePosted: daysAgo(index + 1),
+      })),
+    ];
 
     clearChCantonPagesCache();
     try {
-      const result = await emitChCantonSnapshotPages({ rootDir, distDir, jobs });
+      const result = await emitChCantonSnapshotPages({ rootDir, distDir, jobs: [...jobs, ...halfCantonJobs] });
       expect(result.cantonsEmitted).toContainEqual({ code: 'ZH', locale: 'it', jobsCount: 5 });
       expect(result.cantonsSkipped).toContainEqual({ code: 'ZH', locale: 'de', jobsCount: 4 });
+      expect(result.cantonsEmitted).toContainEqual({ code: 'APPENZELLO', locale: 'it', jobsCount: 5 });
+      expect(result.cantonsEmitted).toContainEqual({ code: 'BASILEA', locale: 'de', jobsCount: 5 });
 
       const itPath = buildCantonSnapshotPath('it', 'zurigo');
       const dePath = buildCantonSnapshotPath('de', 'zurich');
+      const appenzelloPath = buildCantonSnapshotPath('it', 'appenzello');
+      const basileaPath = buildCantonSnapshotPath('de', 'basel');
       const itHtml = fs.readFileSync(path.join(distDir, itPath.slice(1), 'index.html'), 'utf-8');
       const deHtml = fs.readFileSync(path.join(distDir, dePath.slice(1), 'index.html'), 'utf-8');
+      const appenzelloHtml = fs.readFileSync(path.join(distDir, appenzelloPath.slice(1), 'index.html'), 'utf-8');
+      const basileaHtml = fs.readFileSync(path.join(distDir, basileaPath.slice(1), 'index.html'), 'utf-8');
       expect(itHtml).toContain('5 offerte attive');
       expect(itHtml).toMatch(/<meta[^>]*name=robots[^>]*content=(?:"|')?index,\s*follow/i);
       expect(deHtml).toContain('noindex,follow');
+      expect(appenzelloHtml).toContain('5 offerte attive');
+      expect(appenzelloHtml).toMatch(/<meta[^>]*name=robots[^>]*content=(?:"|')?index,\s*follow/i);
+      expect(basileaHtml).toContain('5 aktive Stellen');
+      expect(basileaHtml).toMatch(/<meta[^>]*name=robots[^>]*content=(?:"|')?index,\s*follow/i);
       expect(result.bridgesWritten).toBeGreaterThan(0);
     } finally {
       clearChCantonPagesCache();
