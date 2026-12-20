@@ -282,7 +282,7 @@ describe('flat-only previous slug that is one locale active slug', () => {
     }
     const before = localeRouteKeys(record);
     const enRoute = routeFor(record, 'en', 'old');
-    expect([...before].filter((route) => route.endsWith('/old/'))).toEqual([enRoute]);
+    expect([...before].filter((route) => route.endsWith('/old'))).toEqual([enRoute]);
 
     for (const pass of [1, 2]) {
       cleanPreviousSlugsPerLocale(record);

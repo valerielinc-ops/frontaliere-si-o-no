@@ -83,12 +83,18 @@ describe('archiveRemovedJobsToSlice', () => {
     expect(added).toBe(1);
 
     const slice = readSlice(dir, 'upd') as Array<Record<string, unknown>>;
-    expect(slice).toHaveLength(1);
-    expect(slice[0].slug).toBe(removedUpdJob.slug);
-    expect(slice[0].slugByLocale).toEqual(removedUpdJob.slugByLocale);
-    expect(slice[0].previousSlugs).toEqual(removedUpdJob.previousSlugs);
-    expect(slice[0].previousSlugsByLocale).toEqual(removedUpdJob.previousSlugsByLocale);
-    expect(typeof slice[0].expiredAt).toBe('string');
+    expect(slice).toHaveLength(2);
+    const primary = slice.find((entry) => !entry.routeOwnerPath)!;
+    const mirror = slice.find((entry) => entry.routeOwnerPath)!;
+    expect(primary.slug).toBe(removedUpdJob.slug);
+    expect(primary.slugByLocale).toEqual(removedUpdJob.slugByLocale);
+    expect(primary.previousSlugs).toEqual(removedUpdJob.previousSlugs);
+    expect(primary.previousSlugsByLocale).toEqual(removedUpdJob.previousSlugsByLocale);
+    expect(typeof primary.expiredAt).toBe('string');
+    expect(mirror).toMatchObject({
+      canton: 'BE', routeOwnerLocale: 'it', routeOwnerSlug: removedUpdJob.slug,
+      routeOwnerCanton: 'TI',
+    });
   });
 
   it('merges with existing entries instead of overwriting', () => {
@@ -105,10 +111,10 @@ describe('archiveRemovedJobsToSlice', () => {
 
     archiveRemovedJobsToSlice([removedUpdJob], 'upd', { dir });
     const slice = readSlice(dir, 'upd') as Array<Record<string, unknown>>;
-    expect(slice).toHaveLength(2);
+    expect(slice).toHaveLength(3);
     const slugs = slice.map((e) => e.slug).sort();
     expect(slugs).toContain('old-removed-job');
-    expect(slugs).toContain(removedUpdJob.slug);
+    expect(slugs.filter((slug) => slug === removedUpdJob.slug)).toHaveLength(2);
   });
 
   it('keeps the most-recently-expired entry when a slug is re-archived', () => {
@@ -125,8 +131,8 @@ describe('archiveRemovedJobsToSlice', () => {
       { dir },
     );
     const second = readSlice(dir, 'upd') as Array<Record<string, unknown>>;
-    expect(second).toHaveLength(1);
-    expect((second[0].expiredAt as string) >= firstExpiredAt).toBe(true);
+    expect(second).toHaveLength(2);
+    expect(second.every((entry) => (entry.expiredAt as string) >= firstExpiredAt)).toBe(true);
   });
 
   it('skips jobs without a slug (no static page to land on)', () => {
@@ -185,7 +191,8 @@ describe('archiveRemovedJobsToSlice', () => {
     archiveRemovedJobsToSlice([removedUpdJob], 'upd', { dir });
     const slice = readSlice(dir, 'upd') as Array<Record<string, string>>;
     expect(slice[0].slug).toBe(removedUpdJob.slug); // newer first
-    expect(slice[1].slug).toBe('older-removed-job');
+    expect(slice.find((entry) => entry.slug === 'older-removed-job')).toBeTruthy();
+    expect(slice).toHaveLength(3);
   });
 });
 

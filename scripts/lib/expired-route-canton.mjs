@@ -46,6 +46,19 @@ export function setExpiredRouteCanton(entry, locale, slug, canton) {
 
 export function moveExpiredRouteCanton(entry, locale, fromSlug, toSlug) {
   if (!entry || typeof entry !== 'object' || !locale || !fromSlug || !toSlug) return false;
+  // `replaceSlugRouteEverywhere` moves a route-specific archive owner in the
+  // same operation. Its canton belongs to that exact path proof and must not
+  // be copied from the record's factual top-level canton into alias history.
+  if (entry.routeOwnerLocale === locale && entry.routeOwnerSlug === toSlug
+    && typeof entry.routeOwnerCanton === 'string' && entry.routeOwnerCanton.trim()) {
+    const bySlug = entry.previousSlugCantonByLocale?.[locale];
+    if (bySlug && typeof bySlug === 'object' && Object.hasOwn(bySlug, fromSlug)) {
+      delete bySlug[fromSlug];
+      if (Object.keys(bySlug).length === 0) delete entry.previousSlugCantonByLocale[locale];
+      if (Object.keys(entry.previousSlugCantonByLocale).length === 0) delete entry.previousSlugCantonByLocale;
+    }
+    return true;
+  }
   const canton = resolveExpiredRouteCanton(entry, locale, fromSlug);
   const changed = setExpiredRouteCanton(entry, locale, toSlug, canton);
   const bySlug = entry.previousSlugCantonByLocale?.[locale];

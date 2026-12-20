@@ -248,7 +248,9 @@ export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired =
       || !routeOwnerCanton) return null;
     if (locale === routeOwnerLocale && slug === routeOwnerSlug) {
       const exactPath = normalizeServedPath(routeOwnerPath);
-      const paths = jobDetailPathsFor(locale, slug, { ...job, canton: routeOwnerCanton });
+      // Suppress the active-only legacy mirror while validating the archive
+      // row: its explicit route canton must itself emit this canonical path.
+      const paths = jobDetailPathsFor(locale, slug, { ...job, canton: routeOwnerCanton, slug: undefined });
       return paths.includes(exactPath) ? { canton: routeOwnerCanton, paths: [exactPath] } : null;
     }
   }

@@ -245,7 +245,7 @@ describe('Talent.com employer reconciliation', () => {
       routeOwnerLocale?: string; routeOwnerSlug?: string; routeOwnerPath?: string; routeOwnerCanton?: string;
     };
     const correctedRows = rows.filter((row: ArchiveFixtureRow) => row.id === foreign.id);
-    const corrected = correctedRows.find((row: typeof existing) => row.canton === foreign.canton);
+    const corrected = correctedRows.find((row: ArchiveFixtureRow) => !row.routeOwnerPath && row.canton === foreign.canton);
     expect(corrected).toMatchObject({
       id: existing.id, expiredAt: existing.expiredAt, sourceIdentity: existing.sourceIdentity,
       company: 'Adecco', companyKey: '', employerAttribution: 'verified',

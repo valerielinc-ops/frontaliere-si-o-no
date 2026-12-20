@@ -298,7 +298,12 @@ describe('nessuna pagina scaduta, soft landing o alert per un job trattenuto', (
     const published = agencyJob(2);
     archiveRemovedJobsToSlice([held, published], 'sta', { dir });
     const archived = JSON.parse(fs.readFileSync(path.join(dir, 'sta.json'), 'utf8'));
-    expect(archived.map((entry: Job) => entry.slug)).toEqual([published.slug]);
+    expect(archived).toHaveLength(2);
+    expect(archived.filter((entry: Job) => entry.id === published.id)).toHaveLength(2);
+    expect(archived.some((entry: Job) => entry.routeOwnerPath
+      && entry.routeOwnerCanton === 'TI'
+      && entry.canton === published.canton)).toBe(true);
+    expect(archived.some((entry: Job) => entry.id === held.id)).toBe(false);
   });
 
   it('slug mining does not register a held job, nor its slugs from registry/git sources', () => {

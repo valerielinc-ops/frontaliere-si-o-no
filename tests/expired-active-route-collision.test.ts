@@ -16,10 +16,14 @@ import {
   localeRouteKeys,
   repairExpiredRoutesAgainstActive,
 } from '../scripts/lib/expired-jobs-archive.mjs';
+import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 const COLLIDING_ROUTE = 'same-title-company-lugano';
 const ACTIVE_URL = 'https://jobs.example.test/active-1';
 const EXPIRED_URL = 'https://jobs.example.test/expired-2';
+const routeFor = (locale: string, slug: string, canton = 'TI') => jobDetailOwnershipPathsFor(
+  locale, slug, { slug, canton }, { expired: true },
+)?.paths[0];
 
 function activeJob() {
   return {
@@ -28,6 +32,8 @@ function activeJob() {
     slug: COLLIDING_ROUTE,
     slugByLocale: { it: COLLIDING_ROUTE, de: COLLIDING_ROUTE, en: 'active-en' },
     previousSlugs: ['active-old'],
+    location: 'Lugano',
+    canton: 'TI',
   };
 }
 
@@ -39,6 +45,8 @@ function expiredJob(sourceIdentity = `url:${EXPIRED_URL}`) {
     previousSlugs: [COLLIDING_ROUTE, 'expired-old'],
     previousSlugsByLocale: { it: [COLLIDING_ROUTE], de: [COLLIDING_ROUTE] },
     sourceIdentity,
+    location: 'Lugano',
+    canton: 'TI',
   };
 }
 
@@ -79,7 +87,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
     expect(firstExpired.slug).toMatch(/^same-title-company-lugano-[0-9a-f]{8}$/);
     expect(secondExpired.slug).toMatch(/^same-title-company-lugano-[0-9a-f]{8}$/);
     expect(secondExpired.slug).not.toBe(firstExpired.slug);
-    expect(activeRouteOwners.get(`it:${COLLIDING_ROUTE}`)).toEqual([active]);
+    expect(activeRouteOwners.get(routeFor('it', COLLIDING_ROUTE))).toEqual([active]);
   });
 
   it('repairs only the locale whose route collides with the active posting', () => {
@@ -100,6 +108,40 @@ describe('repairExpiredRoutesAgainstActive', () => {
       it: [expired.slug],
       de: [COLLIDING_ROUTE],
     });
+  });
+
+  it('moves an exact legacy-TI route owner while preserving the source canton', () => {
+    const mirror = {
+      ...expiredJob('url:expired-legacy-ti-mirror'),
+      slug: COLLIDING_ROUTE,
+      slugByLocale: { it: COLLIDING_ROUTE },
+      previousSlugs: [],
+      previousSlugsByLocale: {},
+      canton: 'ZH',
+      location: 'Zürich',
+      routeOwnerLocale: 'it',
+      routeOwnerSlug: COLLIDING_ROUTE,
+      routeOwnerPath: '/cerca-lavoro-ticino/same-title-company-lugano',
+      routeOwnerCanton: 'TI',
+    };
+    const active = {
+      id: 'active-ti-owner',
+      url: 'https://jobs.example.test/active-ti-owner',
+      slug: COLLIDING_ROUTE,
+      slugByLocale: { it: COLLIDING_ROUTE },
+      location: 'Lugano',
+      canton: 'TI',
+    };
+
+    const result = repairExpiredRoutesAgainstActive([mirror], [active]);
+
+    expect(result.repairedRoutes).toBe(1);
+    expect(mirror.canton).toBe('ZH');
+    expect(mirror.routeOwnerCanton).toBe('TI');
+    expect(mirror.routeOwnerSlug).toBe(mirror.slug);
+    expect(mirror.routeOwnerPath).toBe(`/cerca-lavoro-ticino/${mirror.slug}`);
+    expect(localeRouteKeys(mirror, { expired: true }).has('/cerca-lavoro-ticino/same-title-company-lugano')).toBe(false);
+    expect(localeRouteKeys(mirror, { expired: true }).has(mirror.routeOwnerPath)).toBe(true);
   });
 
   it('is deterministic and idempotent for the same source identity', () => {
@@ -197,6 +239,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
           sourceIdentity: 'url:https://jobs.example.test/newer',
           url: 'https://jobs.example.test/newer',
           slug: 'newer-posting',
+          canton: 'TI',
           expiredAt: '2026-11-07T00:00:00.000Z',
           slugByLocale: { it: 'newer-posting', de: 'newer-posting-de' },
           previousSlugs: [sharedRoute],
@@ -207,6 +250,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
           sourceIdentity: 'url:https://jobs.example.test/older',
           url: 'https://jobs.example.test/older',
           slug: 'older-posting',
+          canton: 'TI',
           expiredAt: '2026-10-07T00:00:00.000Z',
           slugByLocale: { it: 'older-posting', de: 'older-posting-de' },
           previousSlugs: [sharedRoute],
@@ -242,6 +286,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
           companyKey: 'hoch-health',
           sourceIdentity: 'url:https://jobs.h-och.ch/job/grabs/1406303133',
           slug: 'dipl-infermieristica-professionale-50-100-hoch-health',
+          canton: 'TI',
           expiredAt: new Date(Date.now() - 86_400_000).toISOString(),
           slugByLocale: { it: 'dipl-infermieristica-professionale-50-100-hoch-health' },
           previousSlugs: [sharedRoute],
@@ -250,6 +295,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
         {
           companyKey: 'hoch-health',
           slug: 'infermiere-a-diplomato-a-50-100-kantonsspital-st-gallen-kssg',
+          canton: 'TI',
           expiredAt: new Date(Date.now() - 86_400_000 * 180).toISOString(),
           slugByLocale: { it: 'infermiere-a-diplomato-a-50-100-kantonsspital-st-gallen-kssg' },
           previousSlugs: [sharedRoute],
@@ -266,7 +312,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
       expect(persisted).toHaveLength(2);
       const routeOwners = persisted.flatMap((entry: Record<string, unknown>) => [
         ...localeRouteKeys(entry as never),
-      ]).filter((route: string) => route === `it:${sharedRoute}`);
+      ]).filter((route: string) => route === routeFor('it', sharedRoute));
       expect(routeOwners).toHaveLength(1);
       expect(persisted.some((entry: Record<string, unknown>) => entry.sourceIdentity === undefined)).toBe(true);
 
@@ -286,6 +332,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
         title: 'Same title',
         company: 'Example Company',
         location: 'Lugano',
+        canton: 'TI',
       };
       const expired = {
         ...expiredJob(`url:${ACTIVE_URL}`),
@@ -334,6 +381,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
         {
           companyKey: 'ipersonal',
           slug: duplicateSlug,
+          canton: 'TI',
           slugByLocale: { it: duplicateSlug },
           previousSlugs: [],
           expiredAt: '2026-10-02T00:00:00.000Z',
@@ -342,6 +390,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
         {
           companyKey: 'ipersonal',
           slug: duplicateSlug,
+          canton: 'TI',
           slugByLocale: { it: duplicateSlug },
           previousSlugs: [],
           expiredAt: '2026-10-03T00:00:00.000Z',
@@ -379,6 +428,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
         {
           companyKey: 'ipersonal',
           slug: duplicateSlug,
+          canton: 'TI',
           slugByLocale: { it: duplicateSlug },
           previousSlugs: [],
           expiredAt: '2026-10-02T00:00:00.000Z',
@@ -387,6 +437,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
         {
           companyKey: 'ipersonal',
           slug: duplicateSlug,
+          canton: 'TI',
           slugByLocale: { it: duplicateSlug },
           previousSlugs: [],
           expiredAt: '2026-10-03T00:00:00.000Z',
@@ -417,6 +468,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
         companyKey: 'example-company',
         sourceIdentity: 'url:https://jobs.example.test/same-posting',
         slug: 'same-posting-newer',
+        canton: 'TI',
         expiredAt: '2026-11-07T00:00:00.000Z',
         slugByLocale: { it: duplicateRoute },
         previousSlugs: [duplicateRoute],
@@ -426,6 +478,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
         companyKey: 'example-company',
         sourceIdentity: 'url:https://jobs.example.test/same-posting',
         slug: 'same-posting-older',
+        canton: 'TI',
         expiredAt: '2026-10-07T00:00:00.000Z',
         slugByLocale: { it: duplicateRoute },
         previousSlugs: [duplicateRoute],
@@ -442,7 +495,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
     expect(result.collapsed).toBe(1);
     expect(result.repairedRoutes).toBe(0);
     expect(result.entries.flatMap((entry) => [...localeRouteKeys(entry)])
-      .filter((route) => route === `it:${duplicateRoute}`)).toHaveLength(1);
+      .filter((route) => route === routeFor('it', duplicateRoute))).toHaveLength(1);
   });
 
   it('repairs duplicate routes in the no-slice legacy aggregate before return', () => {
@@ -458,6 +511,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
           companyKey: 'example-company',
           sourceIdentity: 'url:https://jobs.example.test/legacy-newer',
           slug: 'legacy-newer',
+          canton: 'TI',
           expiredAt: '2026-11-07T00:00:00.000Z',
           slugByLocale: { it: 'legacy-newer' },
           previousSlugs: [sharedRoute],
@@ -467,6 +521,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
           companyKey: 'example-company',
           sourceIdentity: 'url:https://jobs.example.test/legacy-older',
           slug: 'legacy-older',
+          canton: 'TI',
           expiredAt: '2026-10-07T00:00:00.000Z',
           slugByLocale: { it: 'legacy-older' },
           previousSlugs: [sharedRoute],
@@ -477,12 +532,12 @@ describe('repairExpiredRoutesAgainstActive', () => {
       const assembled = assembleExpiredJobs({ sliceDir, aggregatePath });
       expect(assembled).toHaveLength(2);
       expect(assembled.flatMap((entry) => [...localeRouteKeys(entry)])
-        .filter((route) => route === `it:${sharedRoute}`)).toHaveLength(1);
+        .filter((route) => route === routeFor('it', sharedRoute))).toHaveLength(1);
 
       persistExpiredArchive(assembled, { aggregatePath, publicPath });
       const persisted = JSON.parse(readFileSync(aggregatePath, 'utf8'));
       expect(persisted.flatMap((entry: Record<string, unknown>) => [...localeRouteKeys(entry as never)])
-        .filter((route: string) => route === `it:${sharedRoute}`)).toHaveLength(1);
+        .filter((route: string) => route === routeFor('it', sharedRoute))).toHaveLength(1);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

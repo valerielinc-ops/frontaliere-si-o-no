@@ -231,6 +231,20 @@ export function replaceSlugRouteEverywhere(job, fromRoute, toRoute, {
   const scopedLocale = targetLocale == null ? null : String(targetLocale).trim();
   if (scopedLocale === '') return 0;
 
+  const hasRouteOwnerRoute = job.routeOwnerLocale === scopedLocale
+    || (scopedLocale == null && typeof job.routeOwnerLocale === 'string');
+  const ownsRouteOwnerRoute = hasRouteOwnerRoute && job.routeOwnerSlug === from;
+  if (ownsRouteOwnerRoute) {
+    const expectedSuffix = `/${from}`;
+    if (typeof job.routeOwnerPath !== 'string' || !job.routeOwnerPath.endsWith(expectedSuffix)) {
+      const error = new Error(`replaceSlugRouteEverywhere: route-owner path does not end in ${from}`);
+      error.code = 'UNRESOLVED_ROUTE_OWNERSHIP';
+      throw error;
+    }
+    job.routeOwnerSlug = to;
+    job.routeOwnerPath = `${job.routeOwnerPath.slice(0, -from.length)}${to}`;
+  }
+
   let replaced = 0;
   // `toRoute` already held in the flat view is served under EVERY locale. A flat slug
   // that also sits in a per-locale bucket is read as attributed to that bucket only
@@ -268,6 +282,18 @@ export function replaceSlugRouteEverywhere(job, fromRoute, toRoute, {
 
   if (scopedLocale == null || scopedLocale === 'it') {
     replace(job.slug, (value) => { job.slug = value; }, 'it');
+  }
+
+  if (ownsRouteOwnerRoute && job.routeOwnerLocale !== 'it') {
+    replaced += 1;
+    recordSlugMutation({
+      jobId: job.id || '<unkeyed>',
+      locale: job.routeOwnerLocale,
+      slug: from,
+      action: 'replace',
+      source,
+      reason,
+    });
   }
 
   if (job.slugByLocale && typeof job.slugByLocale === 'object' && !Array.isArray(job.slugByLocale)) {

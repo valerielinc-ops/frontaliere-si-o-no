@@ -1365,8 +1365,16 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
     for (const [routeEntryIndex, entry] of expiredEntriesForRemovedJob(job).entries()) {
       const ownerKey = archiveRouteOwnerKey(entry);
       const sameRouteRows = byRouteOwner.get(ownerKey) || [];
-      const prev = sameRouteRows.find((candidate) => archiveRecordNamesPosting(candidate, entry)
-        && archiveRecordNamesPosting(entry, candidate));
+      const prev = sameRouteRows.find((candidate) => {
+        const priorIdentities = archiveRecordSourceIdentities(candidate);
+        const incomingIdentities = archiveRecordSourceIdentities(entry);
+        // A route with one identity-less legacy row keeps the historical
+        // replacement behavior: the exact URL is still its only owner proof.
+        // Two different named postings remain separate for collision repair.
+        if (priorIdentities.size === 0 || incomingIdentities.size === 0) return true;
+        return archiveRecordNamesPosting(candidate, entry)
+          && archiveRecordNamesPosting(entry, candidate);
+      });
       const update = (record, mutate) => {
         const previousKey = archiveRouteOwnerKey(record);
         const changed = identityIndex.update(record, mutate);
@@ -1635,15 +1643,10 @@ function expiredEntriesForRemovedJob(job) {
 function archiveRouteOwnerKey(entry) {
   const ownership = jobDetailOwnershipPathsFor('it', entry?.slug, entry, { expired: true });
   const paths = (ownership?.paths || []).slice().sort();
-  // Keep unresolved rows separate by their explicit raw ownership evidence.
-  // The final archive gate reports an unresolved collision without overwriting
-  // either payload while this index is being assembled.
-  const unresolvedEvidence = paths.length > 0 ? null : [
-    entry?.canton ?? null,
-    entry?.previousSlugCantonByLocale?.it?.[entry?.slug] ?? null,
-    [...archiveRecordSourceIdentities(entry)].sort(),
-  ];
-  return JSON.stringify([entry?.slug || '', paths, unresolvedEvidence]);
+  // Preserve the historic same-slug reconciliation path for unresolved rows;
+  // their owner is not guessed from raw fields or source identity. Ambiguous
+  // identities are reported by the final route-ownership gate before writing.
+  return JSON.stringify([entry?.slug || '', paths.length > 0 ? paths : ['unresolved']]);
 }
 
 function appendArchiveOwner(index, entry) {
