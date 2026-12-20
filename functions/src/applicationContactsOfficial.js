@@ -31,17 +31,26 @@ export function officialLinks(page, domain, title) {
   });
 }
 
-export function contactsFromOfficialPage(page, { order, employerDomain, nowMs, isRecent, ownsSite }) {
+export function contactsFromOfficialPage(page, { order, employerDomain, nowMs, isRecent, ownsSite, observe = () => {} }) {
   const sourceUrl = officialUrl(page?.finalUrl, employerDomain);
   const location = foldText(order.location);
   if (!sourceUrl || !location || !ownsSite(page, order.companyName) || postingOpposesContact(page.text)
-    || page.publicationDates?.some((date) => !isRecent(date, nowMs))) return [];
-  const people = (page.contactUnits || []).flatMap(([name, role, site, organization]) => {
+    || page.publicationDates?.some((date) => !isRecent(date, nowMs))) {
+    if (page?.text) observe('unknown');
+    return [];
+  }
+  const units = page.contactUnits;
+  if (!Array.isArray(units)) observe('unknown');
+  else if (!units.some(([name]) => NAME.test(name) && !MANAGER.test(foldText(name)) && !isHrRole(name))) {
+    observe('no_names_in_candidate_block');
+  }
+  const people = (units || []).flatMap(([name, role, site, organization]) => {
     const eligible = isHrRole(role) || (MANAGER.test(foldText(role)) && words(order.jobTitle).some((word) => contains(role, word)));
     if (!NAME.test(name) || MANAGER.test(foldText(name)) || isHrRole(name) || !eligible
       || carriesContactDetails(role) || COMMERCIAL.test(foldText(role)) || foldText(site) !== location
       || (organization && foldText(organization) !== foldText(order.companyName))) return [];
     return [{ name, role, sourceUrl, sourceTitle: page.title, sourceType: 'official_page' }];
   });
-  return people.filter((person) => !people.some((other) => foldText(other.name) === foldText(person.name) && other.role !== person.role));
+  if (units?.length && !people.length && units.some(([name]) => NAME.test(name))) observe('unknown');
+  return people.filter((person) => !people.some((other) => foldText(other.name) === foldText(person.name) && foldText(other.role) !== foldText(person.role)));
 }

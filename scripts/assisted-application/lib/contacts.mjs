@@ -25,7 +25,7 @@ import { checkDraftTexts } from '../../../functions/src/assistedApplicationAiDra
 import { htmlToText, portalOf } from '../../../functions/src/assistedApplicationAiJob.js';
 import { readPublicPage as fetchPublicPage } from '../../../functions/src/assistedApplicationCandidateLinks.js';
 import { cleanMessage, companyCore, contactsMode, MESSAGE_MAX_CHARS } from '../../../functions/src/applicationContactsCore.js';
-import { researchContacts } from '../../../functions/src/applicationContactsResearch.js';
+import { contactFailure, researchContacts } from '../../../functions/src/applicationContactsResearch.js';
 
 const SEARCH_TIMEOUT_MS = 4 * 60 * 1000;
 const MESSAGE_TIMEOUT_MS = 90 * 1000;
@@ -119,7 +119,7 @@ export function requestCodexAgentJson({ prompt, schema, timeoutMs = SEARCH_TIMEO
     const timer = setTimeout(() => finish(new Error('codex_agent_timeout')), timeoutMs + 60_000);
     timer.unref?.();
     client.setEncoding('utf8');
-    client.on('error', (error) => finish(new Error(`codex_agent_socket:${error?.code || 'error'}`)));
+    client.on('error', (error) => finish(Object.assign(new Error('codex_agent_socket'), { code: error?.code })));
     client.on('data', (chunk) => {
       let data = String(chunk);
       while (buffer.length === 0 && (data[0] === '\0' || data[0] === START_SIGNAL)) data = data.slice(1);
@@ -129,7 +129,9 @@ export function requestCodexAgentJson({ prompt, schema, timeoutMs = SEARCH_TIMEO
       if (newline < 0) return;
       try {
         const parsed = JSON.parse(buffer.slice(0, newline));
-        if (!parsed?.ok || typeof parsed.result !== 'string') { finish(new Error('codex_agent_rejected')); return; }
+        if (!parsed?.ok || typeof parsed.result !== 'string') { const timeout = /^Codex CLI timed out after \d+ms/.test(parsed?.error || '');
+          finish(new Error(timeout ? 'codex_agent_timeout' : 'codex_agent_rejected'));
+          return; }
         const value = JSON.parse(parsed.result);
         if (!value || typeof value !== 'object' || Array.isArray(value)) { finish(new Error('codex_agent_not_object')); return; }
         finish(null, value);
@@ -146,7 +148,11 @@ export function requestCodexAgentJson({ prompt, schema, timeoutMs = SEARCH_TIMEO
 
 /** The search as researchContacts takes it. */
 export function searchPeopleWithCodex({ request = requestCodexAgentJson } = {}) {
-  return async (query) => parseProposals(await request({ prompt: searchPrompt(query), schema: PEOPLE_SCHEMA }));
+  return async (query) => {
+    const result = await request({ prompt: searchPrompt(query), schema: PEOPLE_SCHEMA });
+    if (!Array.isArray(result?.people)) throw new Error('codex_agent_invalid_people');
+    return parseProposals(result);
+  };
 }
 
 /** The protected page reader, with room for a long team page. */
@@ -283,7 +289,7 @@ export function officialPageReader(domain, { fetchPage = fetchPublicPage, wait =
         beforeRequest: async (target) => {
           if (!remaining || !inDomain(target)) return false;
           if (!robots.has(target.origin)) {
-            const policy = await fetchPage(new URL('/robots.txt', target).href, { maxRedirects: 0 })
+            const policy = await fetchPage(new URL('/robots.txt', target).href, { beforeRequest: (hop) => registrableDomain(hop.href) === domain })
               .then(({ html }) => robotsFromResponse(200, html))
               .catch((error) => {
                 if (![404, 410].includes(error?.status)) throw error;
@@ -306,6 +312,7 @@ export function officialPageReader(domain, { fetchPage = fetchPublicPage, wait =
         stopped = true;
         throw error;
       }
+      if (contactFailure(error) === 'timeout') throw error;
       return null;
     }
   };
