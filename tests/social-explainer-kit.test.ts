@@ -33,7 +33,7 @@ import { sceneryVariant, scenerySvg } from '../scripts/social-video/lib/scenery.
 import { JOBS_WIN_SETTLE, motifSchedule, motifMarkup } from '../scripts/social-video/lib/motifs.mjs';
 
 // @ts-expect-error moduli .mjs senza tipi
-import { fmtNum, decimalsOf, waitPulse, WAIT_PULSE } from '../scripts/social-video/lib/scenes.mjs';
+import { fmtNum, decimalsOf, hookCoverTime, HOOK_OPTION_IN, HOOK_WORD_IN, waitPulse, WAIT_PULSE } from '../scripts/social-video/lib/scenes.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { compareFinals, checkCoverTitle, checkStorySafe, checkAiDisclosure, GRID_CROP } from '../scripts/social-video/lib/dom-qa.mjs';
 // @ts-expect-error moduli .mjs senza tipi
@@ -500,6 +500,47 @@ describe('v2: aperture di scena senza buchi fermi (finestra del gancio)', () => 
       expect(i.halves + (i.halves % 2)).toBeGreaterThanOrEqual(2);
       expect(i.start + i.half * i.halves).toBeLessThanOrEqual(doc.beats.lines[0]);
     }
+  });
+
+  // 20-12: il gancio a quiz (senza motivo) del copione d'esempio arrivava a 1,00 s fermi: le parole del titolo
+  // possono distare 1,3 s e l'ingresso dura 0,34 s. Ora titolo e opzioni pulsano mentre aspettano la voce.
+  it.each([0.2, 0.3, 0.4, 0.5])('quiz con parole del gancio ogni %s s: titolo e opzioni pulsano nelle attese, ferme nella copertina', (step) => {
+    const s = normalizeScript(example('article-vecchio-o-nuovo'));
+    const sw = scriptWords(s.scenes);
+    let t = 0.3; let scene = 0;
+    const words = sw.map((w: any) => { if (w.scene !== scene) { t += 0.35; scene = w.scene; } const r = { text: w.text, scene: w.scene, start: t, end: t + 0.28, how: 'match' }; t += scene === 0 ? step : 0.6; return r; });
+    const c = composeExplainer(s, { words, duration: Math.ceil((t + 1.3) * 30) / 30 });
+    const hook = c.plan.scenes[0];
+    const b = hook.beats;
+    expect(hook.data.n).toBeGreaterThan(0);
+    const cover = hookCoverTime({ end: hook.end, words: b.words, optIn: b.optIn, motif: b.motif });
+    const covered = (from: number, until: number, segs: any[]) => {
+      // i tratti riempiono l'attesa, a meno dello stacco intorno alla copertina e della guardia finale
+      const spans = segs.map((p) => [p.start, p.start + p.half * p.halves]);
+      for (const [a, z] of spans) {
+        expect(a).toBeGreaterThanOrEqual(from - 1e-6);
+        expect(z).toBeLessThanOrEqual(until + 1e-6);
+        // nessun tratto attraversa la copertina: nello scatto tutto è a scala 1
+        expect(cover > a + 1e-6 && cover < z - 1e-6).toBe(false);
+      }
+      // ogni tratto scoperto è più corto di una pulsazione minima (più lo stacco della copertina)
+      const edges = [from, ...spans.flat(), until];
+      for (let k = 0; k < edges.length; k += 2) expect(edges[k + 1] - edges[k]).toBeLessThan(WAIT_PULSE.minSpan + WAIT_PULSE.guard + 0.05 + 1e-6);
+      if (until - from >= 0.6) expect(spans.length).toBeGreaterThan(0);
+    };
+    b.words.forEach((wt: number, k: number) => covered(wt + HOOK_WORD_IN, k + 1 < b.words.length ? b.words[k + 1] : b.optIn[0], b.pulse.words[k]));
+    b.optIn.forEach((ot: number, i: number) => covered(ot + HOOK_OPTION_IN, b.reveal ?? hook.end, b.pulse.options[i]));
+  });
+
+  it('copertina: una sola formula per il piano del gancio e per build-explainer; i ganci col motivo non pulsano', () => {
+    // il caso reale del 20-12 (job-2026-12-19): vincita a 2,8 s, copertina a 3,1 s
+    expect(hookCoverTime({ end: 5.387, words: [0.39, 0.55, 0.84, 1, 1.16, 1.32], optIn: [], motif: { win: 2.8 } })).toBeCloseTo(3.1, 6);
+    expect(hookCoverTime({ end: 3.0, words: [0.4, 2.9], optIn: [] })).toBeCloseTo(2.8, 6);
+    expect(hookCoverTime({ end: 9, words: [], optIn: [] })).toBe(1.2);
+    const s = normalizeScript(example('border-attese-settimana'));
+    const c = composeExplainer(s, fakeAligned(s));
+    expect(c.plan.scenes[0].beats.pulse).toBeUndefined();
+    expect(fs.readFileSync(new URL('../scripts/social-video/build-explainer.mjs', import.meta.url), 'utf8')).toContain('hookCoverTime({ end: comp.plan.scenes[0].end');
   });
 });
 

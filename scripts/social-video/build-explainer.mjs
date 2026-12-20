@@ -26,6 +26,7 @@ import { runTranscriptionChecks } from './lib/asr-checks.mjs';
 import { CONFIG, kitVersion } from './lib/config.mjs';
 import { coverShotProblem, runDomChecks } from './lib/dom-qa.mjs';
 import { checkChartProportions, planCadence, qaMargins, runHyperframesCheck, runVideoChecks, summarize } from './lib/qa.mjs';
+import { hookCoverTime } from './lib/scenes.mjs';
 
 const KIT = fileURLToPath(new URL('./', import.meta.url));
 const noop = () => {};
@@ -133,14 +134,9 @@ export async function buildExplainer(script, opts = {}) {
   mkdirSync(out, { recursive: true });
   const videoPath = path.join(out, `${s.id}.mp4`);
   const hookBeats = comp.plan.scenes[0].beats;
-  const lastOpt = Array.isArray(hookBeats.optIn) ? Math.max(...hookBeats.optIn) : 0;
-  const lastWord = Array.isArray(hookBeats.words) && hookBeats.words.length ? Math.max(...hookBeats.words) : 0;
-  // la copertina è uno scatto dedicato della composizione: a entrata del titolo finita, senza sottotitoli
-  const hookEnd = comp.plan.scenes[0].end;
-  // il motivo animato nel suo stato migliore: dopo la vincita/il timbro/l'ultima moneta, se il gancio ne ha
-  const mo = hookBeats.motif ?? {};
-  const motifBest = Math.max(0, ...['win', 'light', 'stamps', 'drops', 'arrive'].flatMap((k) => [mo[k]].flat()).filter((x) => Number.isFinite(x) && x < hookEnd - 0.4));
-  const coverT = Math.min(hookEnd - 0.2, Math.max(1.2, lastWord + 0.5, lastOpt + 1.0, motifBest + 0.3));
+  // la copertina è uno scatto dedicato della composizione: a entrata del titolo finita, senza sottotitoli,
+  // col motivo animato nel suo stato migliore (dopo la vincita/il timbro/l'ultima moneta, se il gancio ne ha)
+  const coverT = hookCoverTime({ end: comp.plan.scenes[0].end, words: hookBeats.words, optIn: hookBeats.optIn, motif: hookBeats.motif });
   const coverPath = path.join(out, `${s.id}-cover.jpg`);
   const timedStep = async (key, fn) => { const t1 = Date.now(); try { return await fn(); } finally { times[key] = r2((Date.now() - t1) / 1000); } };
   const [mux, dom] = await Promise.all([
