@@ -605,8 +605,8 @@ function phoneContactKindForLink(link) {
   // local Mobile can refine a generic Telefono column, but contradictory row
   // labels or a non-generic column marker fail closed.
   const tableKind = tablePhoneContactKind(link, labelKind);
-  if (tableKind !== undefined) return tableKind;
-  return ownershipReset && labelKind === 'unknown' ? 'ambiguous' : labelKind;
+  const resolvedKind = tableKind === undefined ? labelKind : tableKind;
+  return ownershipReset && resolvedKind === 'unknown' ? 'ambiguous' : resolvedKind;
 }
 
 function selectPublicPhone(telLinks, currentPhone) {

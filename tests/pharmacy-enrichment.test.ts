@@ -609,6 +609,23 @@ describe('pharmacy enrichment', () => {
     expect(result.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
   });
 
+  it('keeps an unknown table context from erasing a prior-link ownership reset', async () => {
+    const pharmacyWithExistingPhone = { ...sanGiorgio, phone: '+41 91 945 41 01' };
+    const result = await enrichPharmacyRecords([pharmacyWithExistingPhone], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <table><tbody><tr><td><strong>Telefono</strong>
+            <a href="tel:123">int. 123</a>
+            <a href="tel:+41919454101">+41 91 945 41 01</a>
+          </td></tr></tbody></table>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
   it('recognizes terms inside a grouped definition-list wrapper', async () => {
     const result = await enrichPharmacyRecords([sanGiorgio], localConfig({ sources: [sanGiorgioSource] }), {
       checkedAt,
