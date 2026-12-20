@@ -31,13 +31,7 @@ describe("jobs fast-publish HTML asset contract", () => {
       { id: "fast-duplicate", slug: "first-route", title: "Role", company: "Company" },
       { id: "fast-duplicate", slug: "second-route", title: "Role", company: "Company" },
     ];
-    const db = {
-      collection: () => ({
-        doc: () => ({ get: async () => ({ exists: false }) }),
-      }),
-    } as any;
-
-    await expect(discoverFastPublishJobs(rows, { db, now: Date.now() }))
+    await expect(discoverFastPublishJobs(rows, { now: Date.now() }))
       .rejects.toThrow(/duplicate stable job ID in active corpus/);
     expect(dedupeListingInventoryById(rows)).toEqual([rows[0]]);
   });
