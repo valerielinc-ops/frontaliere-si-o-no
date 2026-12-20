@@ -1244,6 +1244,13 @@ describe('pharmacy enrichment', () => {
     expect(pharmacyNameForSeo(name)).toBe(name);
   });
 
+  it('removes punctuation only when a terminal company suffix is removed', () => {
+    expect(pharmacyNameForSeo('Farmacia Alfa, S.a.s.')).toBe('Farmacia Alfa');
+    expect(pharmacyNameForSeo('Farmacia Beta, & C.SAS')).toBe('Farmacia Beta');
+    expect(pharmacyNameForSeo('Farmacia Gamma, S.a.s. della HSA Farma S.r.l.')).toBe('Farmacia Gamma');
+    expect(pharmacyNameForSeo('Farmacia Delta, & C. Centro')).toBe('Farmacia Delta, & C. Centro');
+  });
+
   it('builds clean, complete local titles from the reported directory records', () => {
     const zocchi = requirePharmacyForTitle('it-msal-3824');
     const zocchiLegalTail = ' & C.SAS';

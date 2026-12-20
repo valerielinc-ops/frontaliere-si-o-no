@@ -21,11 +21,16 @@ export function pharmacyNameForSeo(name: string): string {
 
   // Use only exact terminal legal-form matches; ordinary near-matches remain
   // intact and the common no-suffix path avoids ownership-clause processing.
+  let removedCompanySuffix = false;
   const partnership = TERMINAL_COMPANY_PARTNERSHIP_RE.exec(shortened);
-  if (partnership) shortened = shortened.slice(0, partnership.index).trimEnd();
+  if (partnership) {
+    shortened = shortened.slice(0, partnership.index).trimEnd();
+    removedCompanySuffix = true;
+  }
 
   const terminalForm = TERMINAL_COMPANY_FORM_RE.exec(shortened);
   if (terminalForm) {
+    removedCompanySuffix = true;
     const ownerDelimiter = ' della ';
     const ownerDelimiterIndex = shortened.toLowerCase().lastIndexOf(ownerDelimiter, terminalForm.index);
     if (ownerDelimiterIndex >= 0) {
@@ -42,6 +47,7 @@ export function pharmacyNameForSeo(name: string): string {
     }
   }
 
+  if (removedCompanySuffix) shortened = trimDanglingTitleSeparator(shortened);
   shortened = shortened.trim();
   return shortened || clean;
 }
