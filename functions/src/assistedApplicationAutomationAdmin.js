@@ -75,6 +75,8 @@ export const AUTOMATION_ADMIN_ACTIONS = new Set([
   'automationMarkClicked',
   'automationMarkSubmitted',
   'automationSendUnpaidWithdrawal',
+  'automationConfirmUnpaidWithdrawalSent',
+  'automationConfirmUnpaidWithdrawalNotSent',
   'automationMarkUnpaidWithdrawal',
   'automationKeepUnpaidWithdrawal',
   'automationVerificationLink',
@@ -813,9 +815,12 @@ export async function handleAutomationAdminAction(db, raw, adminEmail, deps) {
       return result;
     }
     case 'automationSendUnpaidWithdrawal':
+    case 'automationConfirmUnpaidWithdrawalSent':
+    case 'automationConfirmUnpaidWithdrawalNotSent':
     case 'automationMarkUnpaidWithdrawal':
     case 'automationKeepUnpaidWithdrawal': {
       const action = { automationSendUnpaidWithdrawal: 'email', automationMarkUnpaidWithdrawal: 'manual',
+        automationConfirmUnpaidWithdrawalSent: 'confirm_sent', automationConfirmUnpaidWithdrawalNotSent: 'confirm_not_sent',
         automationKeepUnpaidWithdrawal: 'keep' }[raw.action];
       return { ok: true, ...await actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCascade: deps.sendCascade, nowMs }) };
     }

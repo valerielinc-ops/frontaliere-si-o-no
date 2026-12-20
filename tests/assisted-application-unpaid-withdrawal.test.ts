@@ -105,6 +105,66 @@ describe('unpaid application withdrawal', () => {
     expect(sendCascade).toHaveBeenCalledTimes(paid ? 0 : 1);
   });
 
+  async function ambiguousWithdrawal() {
+    const { db, ref, setup } = fixture();
+    await setup();
+    await markUnpaidWithdrawalDue({ db, orderId, nowMs });
+    const sendCascade = vi.fn()
+      .mockResolvedValueOnce({ sent: [], failed: [{ ambiguousDelivery: true }] })
+      .mockResolvedValue({ sent: [{}], failed: [] });
+    const args = { db, orderId, actor, sendCascade, nowMs };
+    expect(await actOnUnpaidWithdrawal({ ...args, action: 'email' })).toEqual({ status: 'unknown' });
+    return { ref, args, sendCascade };
+  }
+
+  it.each([
+    ['confirm_sent', 'sent', 'email', 'withdrawn'],
+    ['manual', 'sent', 'manual', 'withdrawn'],
+    ['keep', 'kept', 'email', 'owner_kept'],
+  ])('resolves an ambiguous send through %s without sending again', async (action, status, channel, closeReason) => {
+    const { ref, args, sendCascade } = await ambiguousWithdrawal();
+    const verifiedAt = nowMs + 1;
+    const verify = { ...args, action, nowMs: verifiedAt };
+    await Promise.all([actOnUnpaidWithdrawal(verify), actOnUnpaidWithdrawal(verify)]);
+    const order = (await ref.get()).data();
+    expect(order).toMatchObject({
+      unpaidWithdrawal: { status, channel },
+      submissionStatus: status === 'sent' ? 'withdrawn' : 'submitted',
+      chargePending: false, cardToDeactivate: true,
+      submissionCharge: { dunning: { closeReason } },
+    });
+    if (action === 'confirm_sent') {
+      expect(order.unpaidWithdrawal).toMatchObject({ verifiedBy: actor, verifiedAt, unknownAt: nowMs });
+      expect(order.outboundMail).toHaveLength(1);
+      expect(payLaterEmailTransitions({}, order, verifiedAt)).toEqual(['application_withdrawn_unpaid']);
+    }
+    expect(sendCascade).toHaveBeenCalledTimes(1);
+  });
+
+  it('allows one new email after the owner verifies non-delivery', async () => {
+    const { ref, args, sendCascade } = await ambiguousWithdrawal();
+    const verify = { ...args, action: 'confirm_not_sent', nowMs: nowMs + 1 };
+    await actOnUnpaidWithdrawal(verify);
+    await actOnUnpaidWithdrawal({ ...verify, nowMs: nowMs + 2 });
+    expect((await ref.get()).data()?.unpaidWithdrawal).toMatchObject({
+      status: 'due', unknownAt: nowMs, verifiedNotSentAt: nowMs + 1, verifiedNotSentBy: actor,
+    });
+    const retry = { ...args, action: 'email', nowMs: nowMs + 3 };
+    await Promise.all([actOnUnpaidWithdrawal(retry), actOnUnpaidWithdrawal(retry)]);
+    expect(sendCascade).toHaveBeenCalledTimes(2);
+    expect((await ref.get()).data()?.unpaidWithdrawal.status).toBe('sent');
+  });
+
+  it.each(['due', 'sent', 'kept'])('rejects verification from %s without changing the order', async status => {
+    const { db, ref } = fixture();
+    await ref.set({ unpaidWithdrawal: { status, channel: 'email' } }, { merge: true });
+    const before = (await ref.get()).data();
+    for (const action of ['confirm_sent', 'confirm_not_sent']) {
+      expect(await actOnUnpaidWithdrawal({ db, orderId, action, actor, nowMs })).toEqual({ status });
+      expect((await ref.get()).data()).toEqual(before);
+    }
+  });
+
   it('flags a payment after withdrawal without reopening or refunding', async () => {
     const { db, ref } = fixture({ email: false });
     await markUnpaidWithdrawalDue({ db, orderId, nowMs });

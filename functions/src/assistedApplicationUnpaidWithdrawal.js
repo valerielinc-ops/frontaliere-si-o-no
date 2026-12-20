@@ -65,6 +65,10 @@ export async function markUnpaidWithdrawalDue({ db, orderId, nowMs }) {
   });
 }
 
+function withdrawalMessageId(orderId, sentAt) {
+  return `<wd-${orderId.replace(/[^A-Za-z0-9_-]/g, '')}-${sentAt}@candidature.frontaliereticino.ch>`;
+}
+
 export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCascade, nowMs }) {
   const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
   const flowRef = ref.collection('automation').doc('flow');
@@ -92,8 +96,27 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     const order = (await transaction.get(ref)).data();
     const withdrawal = order?.unpaidWithdrawal;
     if (order?.retentionPurgedAt || order?.retentionPurgingAt) return { status: 'order_purged' };
-    if (!withdrawal || withdrawal.status !== 'due') return { status: withdrawal?.status || 'not_due' };
-    if (order.paymentStatus === 'paid') {
+    const verifiesOutcome = action === 'confirm_sent' || action === 'confirm_not_sent';
+    const accepted = verifiesOutcome ? withdrawal?.status === 'unknown'
+      : withdrawal?.status === 'due' || (withdrawal?.status === 'unknown' && ['manual', 'keep'].includes(action));
+    if (!accepted) return { status: withdrawal?.status || 'not_due' };
+    const unknownAt = withdrawal.unknownAt ?? withdrawal.sendingAt ?? nowMs;
+    if (action === 'confirm_sent') {
+      const sentMessageId = withdrawal.sendingAt == null ? null : withdrawalMessageId(orderId, withdrawal.sendingAt);
+      await finish(transaction, order, { channel: 'email', unknownAt, verifiedBy: actor, verifiedAt: nowMs,
+        ...(sentMessageId ? { sentMessageId } : {}) });
+      return { status: 'sent', outbound: {
+        messageIds: sentMessageId ? [sentMessageId] : [], to: withdrawal.to,
+        subject: replySubject(withdrawal.subject), at: withdrawal.sendingAt ?? nowMs,
+      } };
+    }
+    if (action === 'confirm_not_sent') {
+      transaction.set(ref, { unpaidWithdrawal: {
+        status: 'due', unknownAt, verifiedNotSentAt: nowMs, verifiedNotSentBy: actor, sendingAt: FieldValue.delete(),
+      } }, { merge: true });
+      return { status: 'due' };
+    }
+    if (withdrawal.status === 'due' && order.paymentStatus === 'paid') {
       transaction.set(ref, { unpaidWithdrawal: { status: 'paid_before_withdrawal', closedAt: nowMs, by: actor } }, { merge: true });
       return { status: 'paid_before_withdrawal' };
     }
@@ -115,11 +138,15 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     transaction.set(ref, { unpaidWithdrawal: { status: 'sending', sendingAt: nowMs, by: actor } }, { merge: true });
     return { status: 'sending', order, withdrawal, draft, flow };
   });
+  if (claim.outbound) {
+    await recordOutboundMail(db, orderId, claim.outbound);
+    return { status: 'sent' };
+  }
   if (!claim.order) return claim;
   const { order, withdrawal, draft, flow } = claim;
   const { identity } = candidateWithEdits({ order, draft, flow });
   const { from, replyTo, providers, ...providerOptions } = employerMailIdentity(order, identity);
-  const ownMessageId = `<wd-${orderId.replace(/[^A-Za-z0-9_-]/g, '')}-${nowMs}@candidature.frontaliereticino.ch>`;
+  const ownMessageId = withdrawalMessageId(orderId, nowMs);
   const thread = withdrawalThread(withdrawal, ownMessageId);
   const text = withdrawal.preview;
   let status = 'unknown';
@@ -138,7 +165,9 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     if (!['sending', 'unknown'].includes(current?.unpaidWithdrawal?.status)
       || current.unpaidWithdrawal.sendingAt !== nowMs) return;
     if (status === 'sent') await finish(transaction, current, { sentMessageId: ownMessageId });
-    else transaction.set(ref, { unpaidWithdrawal: { status } }, { merge: true });
+    else transaction.set(ref, { unpaidWithdrawal: {
+      status, unknownAt: current.unpaidWithdrawal.status === 'unknown' ? current.unpaidWithdrawal.unknownAt ?? nowMs : nowMs,
+    } }, { merge: true });
   });
   if (status === 'sent') await recordOutboundMail(db, orderId, {
     messageIds: [ownMessageId], to: withdrawal.to, subject: thread.subject, at: nowMs,
@@ -164,7 +193,7 @@ export async function expireUnpaidWithdrawalSend({ db, orderId, nowMs }) {
   await db.runTransaction(async transaction => {
     const withdrawal = (await transaction.get(ref)).data()?.unpaidWithdrawal;
     if (withdrawal?.status === 'sending' && nowMs - withdrawal.sendingAt > FOLLOWUP_SENDING_STALE_MS) {
-      transaction.set(ref, { unpaidWithdrawal: { status: 'unknown' } }, { merge: true });
+      transaction.set(ref, { unpaidWithdrawal: { status: 'unknown', unknownAt: nowMs } }, { merge: true });
     }
   });
 }

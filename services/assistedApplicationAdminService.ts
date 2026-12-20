@@ -617,6 +617,8 @@ export type AutomationAdminAction =
   | 'automationFillKit'
   | 'automationMarkClicked'
   | 'automationSendUnpaidWithdrawal'
+  | 'automationConfirmUnpaidWithdrawalSent'
+  | 'automationConfirmUnpaidWithdrawalNotSent'
   | 'automationMarkUnpaidWithdrawal'
   | 'automationKeepUnpaidWithdrawal'
   | 'automationMarkSubmitted'
