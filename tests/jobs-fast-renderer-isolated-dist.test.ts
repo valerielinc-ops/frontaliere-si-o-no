@@ -164,6 +164,7 @@ describe('fast publisher isolated renderer dist', () => {
 
     const { jobRenderer, employerRenderer, signals, inventory, canton } = await loadBuildModules();
     const batchIds = [job.id];
+    // large-dataset-read-ok: this test writes one job or three jobs into its temporary root
     const inputJobs = JSON.parse(fs.readFileSync(path.join(root, 'data', 'jobs.json'), 'utf8'));
     const validJobs = inputJobs.map(inventory.normalizeListingIdentity);
     const helpers = {
