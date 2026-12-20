@@ -1,7 +1,8 @@
+import { handleAssistedApplicationWebhookEvent } from '../functions/src/assistedApplicationCheckout.js';
 import { describe, expect, it, vi } from 'vitest';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
 import {
-  actOnUnpaidWithdrawal as act, employerWithdrawalText, markUnpaidWithdrawalDue,
+  actOnUnpaidWithdrawal as act, expireUnpaidWithdrawalSend, employerWithdrawalText, markUnpaidWithdrawalDue,
 } from '../functions/src/assistedApplicationUnpaidWithdrawal.js';
 import { followupRefFor } from '../functions/src/assistedApplicationFollowup.js';
 
@@ -144,7 +145,16 @@ describe('unpaid application withdrawal', () => {
           expect(await payCheckout(db, true)).toMatchObject({ handled: false, reason: 'withdrawal_in_progress' });
           expect((await ref.get()).data()?.paymentStatus).toBe('charge_failed');
         }
-        if (phase !== 'final_read' || checkoutStatus !== 'EXPIRED') await payCheckout(db);
+        if (phase !== 'final_read' || checkoutStatus !== 'EXPIRED') {
+          const payment = await payCheckout(db);
+          if (phase === 'intent') {
+            expect(payment.paymentStatus).toBe('held');
+            const order = (await ref.get()).data();
+            expect(order.paymentStatus).toBe('charge_failed');
+            expect(order.paidAt).toBeUndefined();
+            expect(order.unpaidWithdrawal.heldPayment).toMatchObject({ paymentStatus: 'paid', amountTotal: 599 });
+          }
+        }
         else {
           expect(await inspectPendingAssistedApplicationPayment({
             db, orderId, order: originalOrder, retrieveSumUp,
@@ -185,6 +195,58 @@ describe('unpaid application withdrawal', () => {
   it('closes a claimed withdrawal when payment is recorded before the intent', () => verifyPaymentRace('claimed'));
   it('if paymentStatus becomes paid after the intent transaction commits and before sendCascade, sendCascade is not called and withdrawal status becomes paid_before_withdrawal', () => verifyPaymentRace('intent'));
   it('blocks checkout recovery and saved-card attempts after the final read', () => verifyPaymentRace('final_read'));
+
+  it('holds a Stripe checkout confirmation in the shared payment transaction', async () => {
+    const { db, ref } = fixture();
+    await ref.set({
+      paymentProvider: 'stripe', stripeCheckoutSessionId: 'stripe-test',
+      unpaidWithdrawal: { status: 'sending' },
+    }, { merge: true });
+    await handleAssistedApplicationWebhookEvent({
+      type: 'checkout.session.completed',
+      data: { object: { id: 'stripe-test', amount_total: 599, currency: 'eur', payment_status: 'paid',
+        payment_intent: 'intent-test', metadata: { product: 'assisted_application', orderId } } },
+    }, { db: () => db, ts: nowMs });
+    expect((await ref.get()).data()).toMatchObject({
+      paymentStatus: 'charge_failed',
+      unpaidWithdrawal: { heldPayment: { paymentStatus: 'paid', paymentProvider: 'stripe', stripePaymentIntentId: 'intent-test' } },
+    });
+  });
+
+  it.each(['sent', 'unknown', 'definite_failure', 'expired'])('releases a payment received during delivery (%s)', async outcome => {
+    const { db, ref, setup } = fixture();
+    await setup();
+    await markUnpaidWithdrawalDue({ db, orderId, nowMs });
+    let captured = false;
+    const sendCascade = vi.fn(async () => {
+      const payment = await payCheckout(db);
+      const pendingOrder = (await ref.get()).data();
+      captured = payment.paymentStatus === 'held' && pendingOrder.paymentStatus === 'charge_failed'
+        && !pendingOrder.paidAt && Boolean(pendingOrder.unpaidWithdrawal.heldPayment);
+      if (outcome === 'expired') {
+        await expireUnpaidWithdrawalSend({ db, orderId, nowMs: nowMs + 31 * 60 * 1000 });
+        expect((await ref.get()).data()).toMatchObject({ paymentStatus: 'paid', unpaidWithdrawal: { status: 'unknown' } });
+      }
+      return outcome === 'sent' ? { sent: [{}], failed: [] }
+        : { sent: [], failed: [{ ambiguousDelivery: outcome !== 'definite_failure' }] };
+    });
+    const expected = outcome === 'sent' ? 'sent' : outcome === 'definite_failure' ? 'paid_before_withdrawal' : 'unknown';
+    expect(await actOnUnpaidWithdrawal({ db, orderId, actor, nowMs, sendCascade, action: 'email' })).toEqual({ status: expected });
+    expect(captured).toBe(true);
+    const order = (await ref.get()).data();
+    expect(order).toMatchObject({ paymentStatus: 'paid', amountTotal: 599,
+      unpaidWithdrawal: { status: expected, heldPaymentAppliedAt: outcome === 'expired' ? nowMs + 31 * 60 * 1000 : nowMs },
+    });
+    expect(order.unpaidWithdrawal.heldPayment).toBeUndefined();
+    expect(order.refundStatus).toBeUndefined();
+    expect((await ref.collection('events').doc('held-withdrawal-payment-applied').get()).data()?.outcome).toBe(expected);
+    if (outcome === 'sent') {
+      expect(order.submissionStatus).toBe('withdrawn');
+      expect(order.unpaidWithdrawal.paymentAfterWithdrawalAt).toBe(nowMs);
+    } else {
+      expect(order.submissionStatus).toBe('submitted');
+    }
+  });
 
   it.each(['expired', 'paid', 'failed', 'charge_in_flight'])('checks the native payment source before sending (%s)', async outcome => {
     const { db, ref, setup } = fixture();

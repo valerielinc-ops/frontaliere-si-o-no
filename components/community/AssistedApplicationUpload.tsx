@@ -53,7 +53,7 @@ interface AssistedApplicationOrder {
   paymentOption?: 'now' | 'on_submission' | string;
   /** «Paga dopo»: the card registration; `pending` until the server has seen SumUp confirm it. */
   paymentAuthorization?: { amountCents?: number };
-  unpaidWithdrawal?: { status?: string };
+  unpaidWithdrawal?: { status?: string; heldPayment?: object };
   submissionCharge?: { fallbackCheckoutAt?: number; dunning?: { closedAt?: number; closeReason?: string } };
   cardSetup?: { status?: string } | null;
   submissionStatus?: string;
@@ -889,6 +889,7 @@ export default function AssistedApplicationUpload({
           </div>
         )}
 
+        {order?.unpaidWithdrawal?.heldPayment && <p role="status">{t('jobBoard.assisted.paymentProcessing')}</p>}
         {chargeFailed && (status === 'paid' || status === 'tracking') && (
           <div className="space-y-3 rounded-xl border border-warning-border bg-warning-subtle/60 p-4" role="status" data-testid="assisted-application-charge-failed">
             <p className="text-sm leading-relaxed text-body">{t('jobBoard.assisted.chargeFailed.body', { amount: onSubmissionPrice })}</p>

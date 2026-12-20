@@ -1249,7 +1249,7 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
     };
     if (!notPaid) {
       if (currentOrder?.unpaidWithdrawal?.status === 'sent') delete update.submissionCharge;
-      coordinateUnpaidWithdrawalPayment(transaction, orderRef, currentOrder, Date.now());
+      if (coordinateUnpaidWithdrawalPayment(transaction, orderRef, currentOrder, Date.now(), update).held) return;
     }
     transaction.set(orderRef, update, { merge: true });
   });

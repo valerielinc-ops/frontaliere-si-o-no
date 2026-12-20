@@ -664,7 +664,8 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
                 <h4 className="break-words font-semibold text-heading">{order.companyName} · {order.jobTitle}</h4>
                 <p>Invio {order.submittedAt ? new Date(order.submittedAt).toLocaleDateString('it-IT') : '—'} · Scadenza {deadline ? new Date(deadline).toLocaleDateString('it-IT') : '—'} · Tentativi {order.submissionCharge?.attempt ?? 0}</p>
                 {entry.paymentBeforeWithdrawalConfirmedAt && <p role="status">Ritiro via e-mail confermato per una candidatura pagata. Controlla l’esito con il datore.</p>}
-                {entry.paidAfterIntentAt && !entry.paymentAfterWithdrawalAt && <p role="status">Pagamento ricevuto dopo la presa in carico dell’invio del ritiro.</p>}
+                {entry.paymentInVerification && <p role="status">Pagamento in verifica.</p>}
+                {entry.paidAfterIntentAt && !entry.paymentInVerification && !entry.paymentAfterWithdrawalAt && <p role="status">Pagamento ricevuto dopo la presa in carico dell’invio del ritiro.</p>}
                 {entry.paymentAfterWithdrawalAt && <p role="status">Pagamento ricevuto dopo il ritiro.</p>}
                 {['claimed', 'sending'].includes(entry.status) && <p role="status">Invio in corso.</p>}
                 {entry.status === 'unknown' && <p role="status">Controlla nella posta inviata o nel fornitore se il messaggio è partito, poi registra l’esito.</p>}
