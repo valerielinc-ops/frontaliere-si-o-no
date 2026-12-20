@@ -37,6 +37,7 @@ import {
   CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE,
   CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE,
   CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE,
+  CRAWLER_DATA_QUALITY_STALE_ACTIVE_MONITOR_CLOSE_TITLE_RE,
   DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE,
   GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE,
   HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE,
@@ -104,11 +105,12 @@ const LONG_TITLE_MONITOR_OWNERS: LongTitleMonitorOwner[] = [
   { issueNumber: 22414, title: 'Dataset carburanti per cantone rifiutato (update-fuel-prices)', matcher: UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE, path: '.github/workflows/update-fuel-prices.yml' },
 ];
 const CRAWLER_FAILURE_CLOSER_WORKFLOW = '.github/workflows/close-recovered-failure-issues.yml';
+const CRAWLER_DATA_QUALITY_WORKFLOW = '.github/workflows/crawler-data-quality-audit.yml';
 const PORTAL_STOP_WORKFLOW = '.github/workflows/assisted-application-agent.yml';
 const ORCHESTRATOR_HEARTBEAT_SOURCE = 'scripts/ci/orchestrator-heartbeat.mjs';
 const ORCHESTRATOR_HEARTBEAT_WORKFLOW = '.github/workflows/orchestrator-heartbeat.yml';
 
-type Step = { name?: string; run?: string; if?: string; with?: Record<string, unknown> };
+type Step = { name?: string; run?: string; if?: string; env?: Record<string, unknown>; with?: Record<string, unknown> };
 type Workflow = { on?: Record<string, unknown>; jobs?: Record<string, { steps?: Step[] }> };
 
 async function monitorWorkflow(): Promise<Workflow> {
@@ -197,6 +199,44 @@ describe('closingRefFor sulle issue di un monitor', () => {
     const perFileReporter = steps.find((step) => step.run?.includes('scripts/ci/report-live-data-test-files.mjs'));
     expect(perFileReporter?.if).toContain("steps.vitest.outcome == 'success'");
     expect(perFileReporter?.if).toContain("steps.vitest.outcome == 'failure'");
+  });
+
+  it('usa Addresses solo per l’allarme stale data-quality risolto dall’audit misurato', async () => {
+    const title = '[data-quality] housekeeping: record attivi non ricrawlati da 60 giorni';
+    expect(CRAWLER_DATA_QUALITY_STALE_ACTIVE_MONITOR_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(closingRefFor({
+      number: 21738,
+      title,
+      body: '<!-- crawler-data-quality:active-records-stale-over-60-days -->',
+      labels: [{ name: 'crawler-data-quality' }],
+    })).toMatchObject({ line: 'Addresses #21738', keyword: 'Addresses', aggregate: false });
+
+    const duplicateTitle = `${title} (duplicate)`;
+    expect(CRAWLER_DATA_QUALITY_STALE_ACTIVE_MONITOR_CLOSE_TITLE_RE.test(duplicateTitle)).toBe(false);
+    expect(closingRefFor({ number: 21738, title: duplicateTitle, body: '', labels: [] })?.keyword).toBe('Closes');
+
+    const workflow = YAML.parse(
+      await fs.readFile(path.join(REPO, CRAWLER_DATA_QUALITY_WORKFLOW), 'utf8'),
+    ) as Workflow;
+    const steps = Object.values(workflow.jobs ?? {}).flatMap((job) => job.steps ?? []);
+    expect(workflow.on?.schedule).toBeTruthy();
+    expect(steps.some((step) => (
+      step.run?.includes('scripts/ci/crawler-data-quality-candidates.mjs')
+      && step.run.includes('--execute true')
+    ))).toBe(true);
+    const packetBuilder = steps.find((step) => step.name === 'Build bounded data-quality action packet');
+    expect(packetBuilder?.env?.SOURCE_REF).toBe('${{ github.ref }}');
+    expect(packetBuilder?.run).toContain('--source-ref "$SOURCE_REF"');
+
+    const candidateSource = await fs.readFile(
+      path.join(REPO, 'scripts/ci/crawler-data-quality-candidates.mjs'),
+      'utf8',
+    );
+    expect(candidateSource).toContain(`title: '${title}'`);
+    expect(candidateSource).toContain("key: 'active-records-stale-over-60-days'");
+    expect(candidateSource).toContain("report?.sourceRef !== 'refs/heads/main'");
+    expect(candidateSource).toContain("action.kind === 'close'");
   });
 
   it('usa Addresses solo per il titolo tracking esatto risolto dopo recovered', async () => {
