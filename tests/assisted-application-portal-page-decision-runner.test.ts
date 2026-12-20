@@ -129,16 +129,16 @@ describe('the runner stops on a page it cannot name', () => {
 
 describe('portal shadow page keys', () => {
   const key = (query: string, text = 'Answer the questions') =>
-    portalShadowPageKey('fixture-order', 'fixture-round', new URL(`https://wizard.example/apply/?${query}`), { text });
+    portalShadowPageKey('fixture-order', 'fixture-round', new URL(`https://wizard.example/apply/?${query}`), { shadowText: text });
 
-  it('distinguishes wizard steps by query or by visible text', () => {
-    expect(key('step=1')).not.toBe(key('step=2'));
-    expect(key('step=1')).not.toBe(key('step=1', 'Confirm the answers'));
+  it('distinguishes wizard steps by query or by structural text', () => {
+    expect(key('step=2')).not.toBe(key('step=3'));
+    expect(key('step=2')).not.toBe(key('step=2', 'Confirm the answers'));
   });
 
   it('ignores tracking, session tokens and query ordering', () => {
-    const original = key('step=1&job=2&token=first&session_id=one&utm_source=mail');
+    const original = key('step=2&job=2&api_token=first&session_id=one&utm_source=mail');
     expect(original).toMatch(/^[a-f0-9]{64}$/);
-    expect(key('job=2&step=1&token=second&SESSION_ID=two', 'Answer  the questions')).toBe(original);
+    expect(key('job=2&step=2&API_TOKEN=second&SESSION_ID=two&_cache=2&request=AbCDefGH12345678&trace=12345678-1234-1234-1234-123456789abc', 'Answer  the questions')).toBe(original);
   });
 });

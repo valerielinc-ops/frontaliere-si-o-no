@@ -355,10 +355,24 @@ describe('Firestore shadow rows', () => {
     }
   });
 
-  it('propagates Firestore failures other than a duplicate', async () => {
-    const failure = Object.assign(new Error('unavailable'), { code: 14 });
-    const create = vi.fn().mockRejectedValue(failure);
+  it('counts every create failure and logs only aggregate counts', async () => {
+    const failures = [new Error('private diagnostic A'), new Error('private diagnostic B')];
+    const create = vi.fn()
+      .mockRejectedValueOnce(failures[0])
+      .mockRejectedValueOnce(Object.assign(new Error('duplicate'), { code: 6 }))
+      .mockRejectedValueOnce(failures[1]);
     const sink = firestoreShadowSink({ collection: () => ({ doc: () => ({ create }) }) });
-    await expect(sink([{ page_key: 'fixture-page', mode: 'shadow', question: 'sent' }])).rejects.toBe(failure);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    try {
+      await expect(sink(['state', 'method', 'sent'].map(question => ({
+        page_key: 'fixture-page', mode: 'shadow', question,
+      })))).rejects.toMatchObject({ errors: failures });
+      expect(warn).toHaveBeenCalledExactlyOnceWith('decision_model: shadow_create_failures=2');
+      expect(info).toHaveBeenCalledExactlyOnceWith('decision_model: shadow_duplicates=1');
+    } finally {
+      warn.mockRestore();
+      info.mockRestore();
+    }
   });
 });
