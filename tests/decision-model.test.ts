@@ -9,13 +9,14 @@ import {
   resetDecisionModelState,
 } from '../functions/src/lib/decisionModel.js';
 
-const { loadAdminApp, writeShadowRecord } = vi.hoisted(() => ({
+const { loadAdminApp, writeShadowRecord, adminApps } = vi.hoisted(() => ({
   loadAdminApp: vi.fn(),
   writeShadowRecord: vi.fn(),
+  adminApps: [{}],
 }));
 vi.mock('firebase-admin/app', () => {
   loadAdminApp();
-  return { getApps: () => [{}] };
+  return { getApps: () => adminApps };
 });
 vi.mock('firebase-admin/firestore', () => ({
   getFirestore: () => ({ collection: () => ({ add: writeShadowRecord }) }),
@@ -61,14 +62,21 @@ const run = (config: Record<string, string>, deps: Record<string, unknown>, extr
   { config, readRemote: async () => '', ...deps },
 );
 
-beforeEach(() => { resetDecisionModelState(); vi.spyOn(console, 'warn').mockImplementation(() => {}); });
+beforeEach(() => {
+  resetDecisionModelState();
+  adminApps.splice(0, adminApps.length, {});
+  loadAdminApp.mockClear();
+  writeShadowRecord.mockClear();
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+});
 afterEach(() => vi.restoreAllMocks());
 
 describe('decide: answers', () => {
   it('skips the default shadow sink under Vitest or NODE_ENV=test and warns once', async () => {
     const net = network({ openai: () => reply(openAiOk()) });
     const config = { ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' };
-    const deps = { fetchImpl: net.fetchImpl };
+    const sinkResults: boolean[] = [];
+    const deps = { fetchImpl: net.fetchImpl, onShadowSinkResult: (saved: boolean) => sinkResults.push(saved) };
     try {
       vi.stubEnv('VITEST', 'true');
       vi.stubEnv('NODE_ENV', 'production');
@@ -81,8 +89,27 @@ describe('decide: answers', () => {
       expect(loadAdminApp).not.toHaveBeenCalled();
       expect(writeShadowRecord).not.toHaveBeenCalled();
       expect(console.warn).toHaveBeenCalledExactlyOnceWith('decision_model: shadow records not written in tests');
+      expect(sinkResults).toEqual([false, false]);
     } finally {
       vi.unstubAllEnvs();
+    }
+  });
+
+  it('reports a missing Firebase Admin app as a failed default shadow sink', async () => {
+    const net = network({ openai: () => reply(openAiOk()) });
+    const results: boolean[] = [];
+    try {
+      vi.stubEnv('VITEST', undefined);
+      vi.stubEnv('NODE_ENV', 'production');
+      adminApps.length = 0;
+      const config = { ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' };
+      expect((await run(config, { fetchImpl: net.fetchImpl, onShadowSinkResult: (saved: boolean) => results.push(saved) })).state.reason)
+        .toBe('shadow');
+      expect(results).toEqual([false]);
+      expect(writeShadowRecord).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+      adminApps.splice(0, adminApps.length, {});
     }
   });
 

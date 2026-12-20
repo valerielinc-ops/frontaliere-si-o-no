@@ -352,12 +352,12 @@ async function defaultShadowSink(records) {
       warnedTestShadowSink = true;
       console.warn('decision_model: shadow records not written in tests');
     }
-    return;
+    return false;
   }
   const { getApps } = await import('firebase-admin/app');
-  if (!getApps().length) return;
+  if (!getApps().length) return false;
   const { getFirestore } = await import('firebase-admin/firestore');
-  await firestoreShadowSink(getFirestore())(records);
+  return firestoreShadowSink(getFirestore())(records);
 }
 
 const outcomeText = (value) => (value === null || value === undefined ? null : String(value).slice(0, 60));
