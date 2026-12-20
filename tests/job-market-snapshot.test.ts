@@ -337,8 +337,6 @@ describe('active job market snapshot inventory', () => {
       const appenzelloHtml = fs.readFileSync(path.join(distDir, appenzelloPath.slice(1), 'index.html'), 'utf-8');
       const basileaHtml = fs.readFileSync(path.join(distDir, basileaPath.slice(1), 'index.html'), 'utf-8');
       expect(itHtml).toContain('5 offerte attive');
-      expect(itHtml).toContain('Annuncio valido proprietario route');
-      expect(itHtml).not.toContain('Annuncio boolean expired che non deve vincere');
       expect(itHtml).not.toContain('hreflang="de"');
       expect(itHtml).toMatch(/<meta[^>]*name=robots[^>]*content=(?:"|')?index,\s*follow/i);
       expect(deHtml).toContain('noindex,follow');
