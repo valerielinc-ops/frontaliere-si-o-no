@@ -79,6 +79,8 @@ describe('car import content and translations', () => {
       expect(locale['carCost.sdoganamentoDesc']).toMatch(/8[.,]1\s?%/u);
       expect(locale['carCost.estimatedImportTotal']).toBeTruthy();
       expect(locale['carCost.importVatBase']).toBeTruthy();
+      expect(locale['carCost.destinationCosts']).toBeTruthy();
+      expect(locale['carCost.importVatBaseNote']).toMatch(/BAZG|UDSC|OFDF/u);
       expect(locale['carCost.movingEffectsConditions']).toMatch(/6/u);
       expect(locale['carCost.sdoganamentoDesc']).not.toMatch(/0\s*[-–]\s*15\s*%/u);
     }

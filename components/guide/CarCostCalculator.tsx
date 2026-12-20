@@ -73,6 +73,7 @@ function calculateCosts(
  vehicleAge: number,
  annualKm: number,
  fuelType: FuelType,
+ costsToSwissDestinationChf: number,
  qualifiesAsMovingEffects: boolean,
 ): {
  italy: CostBreakdown;
@@ -105,6 +106,7 @@ function calculateCosts(
  const vehicleValue = estimateVehicleValue(vehicleType, vehicleAge);
  const vehicleImportCosts = estimateCarImportCosts({
   vehicleValueChf: vehicleValue,
+  costsToSwissDestinationChf,
   qualifiesAsMovingEffects,
  });
 
@@ -119,13 +121,21 @@ export default function CarCostCalculator() {
  const [annualKm, setAnnualKm] = useState(15000);
  const [fuelType, setFuelType] = useState<FuelType>('petrol');
  const [showSdoganamento, setShowSdoganamento] = useState(false);
+ const [costsToSwissDestinationChf, setCostsToSwissDestinationChf] = useState(0);
  const [qualifiesAsMovingEffects, setQualifiesAsMovingEffects] = useState(false);
 
  const fuelForVehicle: FuelType = vehicleType === 'electric' ? 'electric' : fuelType;
 
  const result = useMemo(
- () => calculateCosts(vehicleType, vehicleAge, annualKm, fuelForVehicle, qualifiesAsMovingEffects),
- [vehicleType, vehicleAge, annualKm, fuelForVehicle, qualifiesAsMovingEffects],
+ () => calculateCosts(
+  vehicleType,
+  vehicleAge,
+  annualKm,
+  fuelForVehicle,
+  costsToSwissDestinationChf,
+  qualifiesAsMovingEffects,
+ ),
+ [vehicleType, vehicleAge, annualKm, fuelForVehicle, costsToSwissDestinationChf, qualifiesAsMovingEffects],
  );
 
  const diff = result.italy.total - result.switzerland.total;
@@ -262,6 +272,22 @@ export default function CarCostCalculator() {
  <div className="bg-warning-subtle rounded-lg p-4 text-sm">
  <p className="font-semibold text-warning mb-2">{t('carCost.sdoganamento')}</p>
  <p className="text-body mb-2">{t('carCost.sdoganamentoDesc')}</p>
+ <label htmlFor="cc-destination-costs" className="mb-3 block text-xs font-medium text-body">
+ {t('carCost.destinationCosts')}
+ <input
+ id="cc-destination-costs"
+ type="number"
+ min="0"
+ step="0.01"
+ inputMode="decimal"
+ value={costsToSwissDestinationChf}
+ onChange={(event) => {
+  const amount = event.currentTarget.valueAsNumber;
+  setCostsToSwissDestinationChf(Number.isFinite(amount) ? Math.max(0, amount) : 0);
+ }}
+ className="mt-1 w-full rounded-lg border border-warning-border bg-surface px-3 py-2 text-body"
+ />
+ </label>
  <label htmlFor="cc-moving-effects" className="mb-3 flex items-start gap-2 text-body">
  <input
  id="cc-moving-effects"
