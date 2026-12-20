@@ -1,104 +1,19 @@
 {
   "key": "sintetica",
   "label": "Sintetica SA",
-  "generatedAt": "2026-12-19T21:26:23.723Z",
+  "generatedAt": "2026-12-20T23:13:37.668Z",
   "total": 8,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 7,
-  "durationMs": 16053,
-  "avgDurationMs": 16053,
+  "unchangedCount": 8,
+  "durationMs": 17479,
+  "avgDurationMs": 17479,
   "durationHistory": [
-    16053
+    17479
   ],
   "newJobs": [],
-  "updatedJobs": [
-    {
-      "url": "https://app.ncoreplat.com/jobposition/808005/cmc-senior-specialist-mendrisio-site-ticino-ch/sintetica",
-      "applyUrl": "https://app.ncoreplat.com/jobposition/808005/cmc-senior-specialist-mendrisio-site-ticino-ch/sintetica",
-      "title": "CMC Senior Specialist - Mendrisio site (Ticino)",
-      "company": "Sintetica SA",
-      "companyKey": "sintetica",
-      "location": "Mendrisio",
-      "canton": "TI",
-      "country": "CH",
-      "addressLocality": "Mendrisio",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "postalCode": "6850",
-      "streetAddress": "Via Penate 5",
-      "atsApplicationForm": {
-        "provider": "ncoreplat",
-        "sourceUrl": "https://app.ncoreplat.com/jobposition/808005/cmc-senior-specialist-mendrisio-site-ticino-ch/sintetica",
-        "checkedAt": "2026-12-19T21:26:12.033Z",
-        "stage": "Inoltra ora la candidatura",
-        "fields": [
-          {
-            "label": "Nome",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Cognome",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Ho letto ed accetto la Privacy Policy",
-            "type": "checkbox",
-            "required": true,
-            "kind": "consent"
-          },
-          {
-            "label": "Ho letto e accetto i Termini e condizioni",
-            "type": "checkbox",
-            "required": true,
-            "kind": "consent"
-          }
-        ]
-      },
-      "slug": "cmc-senior-specialista-mendrisio-site-ticino-sintetica-sa-mendrisio",
-      "category": "health",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-19T21:26:12.112Z",
-      "source": "sintetica-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "SENIOR",
-      "sector": "Farmaceutica",
-      "_targetScope": {
-        "canton": "TI",
-        "location": "Mendrisio"
-      },
-      "sourceLang": "en",
-      "id": "sintetica-d948cce11290",
-      "firstSeenAt": "2026-08-07T10:08:20.981Z",
-      "salaryMin": 95000,
-      "salaryMax": 132500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:26:12.112Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 90,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 20,
-        "translation": 25,
-        "completeness": 20
-      }
-    }
-  ],
+  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -118,7 +33,7 @@
       "atsApplicationForm": {
         "provider": "ncoreplat",
         "sourceUrl": "https://app.ncoreplat.com/jobposition/792460/regulatory-affairs-specialist-mendrisio-site-ticino-ch/sintetica",
-        "checkedAt": "2026-12-19T21:26:12.666Z",
+        "checkedAt": "2026-12-20T23:13:26.356Z",
         "stage": "Inoltra ora la candidatura",
         "fields": [
           {
@@ -158,7 +73,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-19T21:26:12.738Z",
+      "crawledAt": "2026-12-20T23:13:26.440Z",
       "source": "sintetica-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -175,7 +90,91 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:26:12.738Z",
+      "validThrough": "2027-01-19T23:13:26.440Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 90,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 20,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://app.ncoreplat.com/jobposition/808005/cmc-senior-specialist-mendrisio-site-ticino-ch/sintetica",
+      "applyUrl": "https://app.ncoreplat.com/jobposition/808005/cmc-senior-specialist-mendrisio-site-ticino-ch/sintetica",
+      "title": "CMC Senior Specialist - Mendrisio site (Ticino)",
+      "company": "Sintetica SA",
+      "companyKey": "sintetica",
+      "location": "Mendrisio",
+      "canton": "TI",
+      "country": "CH",
+      "addressLocality": "Mendrisio",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+      "postalCode": "6850",
+      "streetAddress": "Via Penate 5",
+      "atsApplicationForm": {
+        "provider": "ncoreplat",
+        "sourceUrl": "https://app.ncoreplat.com/jobposition/808005/cmc-senior-specialist-mendrisio-site-ticino-ch/sintetica",
+        "checkedAt": "2026-12-20T23:13:24.999Z",
+        "stage": "Inoltra ora la candidatura",
+        "fields": [
+          {
+            "label": "Nome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cognome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ho letto ed accetto la Privacy Policy",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Ho letto e accetto i Termini e condizioni",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ]
+      },
+      "slug": "cmc-senior-specialista-mendrisio-site-ticino-sintetica-sa-mendrisio",
+      "category": "health",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-20T23:13:25.101Z",
+      "source": "sintetica-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "SENIOR",
+      "sector": "Farmaceutica",
+      "_targetScope": {
+        "canton": "TI",
+        "location": "Mendrisio"
+      },
+      "sourceLang": "en",
+      "id": "sintetica-d948cce11290",
+      "firstSeenAt": "2026-08-07T10:08:20.981Z",
+      "salaryMin": 95000,
+      "salaryMax": 132500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-19T23:13:25.101Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -202,7 +201,7 @@
       "atsApplicationForm": {
         "provider": "ncoreplat",
         "sourceUrl": "https://app.ncoreplat.com/jobposition/821072/apprendista-informatico-afc-gestione-infrastrutture-ch/sintetica",
-        "checkedAt": "2026-12-19T21:26:11.382Z",
+        "checkedAt": "2026-12-20T23:13:24.341Z",
         "stage": "Inoltra ora la candidatura",
         "fields": [
           {
@@ -242,7 +241,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-19T21:26:11.509Z",
+      "crawledAt": "2026-12-20T23:13:24.414Z",
       "source": "sintetica-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "ENTRY",
@@ -259,7 +258,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:26:11.509Z",
+      "validThrough": "2027-03-03T23:13:24.414Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -286,7 +285,7 @@
       "atsApplicationForm": {
         "provider": "ncoreplat",
         "sourceUrl": "https://app.ncoreplat.com/jobposition/821070/apprendista-operatore-di-edifici-e-infrastrutture-afc-ch/sintetica",
-        "checkedAt": "2026-12-19T21:26:10.708Z",
+        "checkedAt": "2026-12-20T23:13:23.715Z",
         "stage": "Inoltra ora la candidatura",
         "fields": [
           {
@@ -326,7 +325,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-19T21:26:10.816Z",
+      "crawledAt": "2026-12-20T23:13:23.784Z",
       "source": "sintetica-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "ENTRY",
@@ -343,7 +342,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:26:10.816Z",
+      "validThrough": "2027-03-03T23:13:23.784Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -370,7 +369,7 @@
       "atsApplicationForm": {
         "provider": "ncoreplat",
         "sourceUrl": "https://app.ncoreplat.com/jobposition/821069/apprendista-impiegato-di-commercio-afc-ch/sintetica",
-        "checkedAt": "2026-12-19T21:26:10.083Z",
+        "checkedAt": "2026-12-20T23:13:23.085Z",
         "stage": "Inoltra ora la candidatura",
         "fields": [
           {
@@ -410,7 +409,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-19T21:26:10.212Z",
+      "crawledAt": "2026-12-20T23:13:23.198Z",
       "source": "sintetica-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "ENTRY",
@@ -427,7 +426,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:26:10.212Z",
+      "validThrough": "2027-03-03T23:13:23.198Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -454,7 +453,7 @@
       "atsApplicationForm": {
         "provider": "ncoreplat",
         "sourceUrl": "https://app.ncoreplat.com/jobposition/821068/apprendista-laboratorista-in-biologia-afc-ch/sintetica",
-        "checkedAt": "2026-12-19T21:26:09.483Z",
+        "checkedAt": "2026-12-20T23:13:22.397Z",
         "stage": "Inoltra ora la candidatura",
         "fields": [
           {
@@ -494,7 +493,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-19T21:26:09.576Z",
+      "crawledAt": "2026-12-20T23:13:22.509Z",
       "source": "sintetica-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "ENTRY",
@@ -511,7 +510,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:26:09.576Z",
+      "validThrough": "2027-03-03T23:13:22.509Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -538,7 +537,7 @@
       "atsApplicationForm": {
         "provider": "ncoreplat",
         "sourceUrl": "https://app.ncoreplat.com/jobposition/821067/apprendista-laboratorista-in-chimica-afc-ch/sintetica",
-        "checkedAt": "2026-12-19T21:26:08.866Z",
+        "checkedAt": "2026-12-20T23:13:21.485Z",
         "stage": "Inoltra ora la candidatura",
         "fields": [
           {
@@ -578,7 +577,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-19T21:26:08.976Z",
+      "crawledAt": "2026-12-20T23:13:21.604Z",
       "source": "sintetica-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "ENTRY",
@@ -595,7 +594,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:26:08.976Z",
+      "validThrough": "2027-03-03T23:13:21.604Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -622,7 +621,7 @@
       "atsApplicationForm": {
         "provider": "ncoreplat",
         "sourceUrl": "https://app.ncoreplat.com/jobposition/821066/apprendista-tecnologo-di-chimica-e-chimica-farmaceutica-con-maturita-professionale-mendrisio-site-ticino-ch/sintetica",
-        "checkedAt": "2026-12-19T21:26:08.251Z",
+        "checkedAt": "2026-12-20T23:13:20.712Z",
         "stage": "Inoltra ora la candidatura",
         "fields": [
           {
@@ -662,7 +661,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-19T21:26:08.359Z",
+      "crawledAt": "2026-12-20T23:13:20.851Z",
       "source": "sintetica-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "ENTRY",
@@ -678,7 +677,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T21:26:08.359Z",
+      "validThrough": "2027-03-20T23:13:20.851Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -689,5 +688,5 @@
       }
     }
   ],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }

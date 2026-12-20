@@ -1,7 +1,7 @@
 {
   "crawlerKey": "filippini-partner",
-  "assembledAt": "2026-12-19T21:34:33.531Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T23:20:56.364Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "filippini-partner-cdca30da5162c69f",
@@ -38,11 +38,23 @@
       "applyUrl": "https://filippini-ing.ch/jobs/specialista-in-trasformazione-digitale/",
       "source": "filippini-partner-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-19T21:34:28.046Z",
+      "crawledAt": "2026-12-20T23:20:45.728Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T21:34:28.046Z",
+      "validThrough": "2027-03-19T23:20:45.728Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "specialista-in-trasformazione-digitale-filippini-partner-biasca"
+        ],
+        "de": [
+          "specialista-in-trasformazione-digitale-filippini-partner-biasca"
+        ],
+        "fr": [
+          "specialista-in-trasformazione-digitale-filippini-partner-biasca"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T21:34:28.046Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -63,19 +75,7 @@
       "addressLocality": "Biasca",
       "streetAddress": "Biasca",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:34:28.046Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "specialista-in-trasformazione-digitale-filippini-partner-biasca"
-        ],
-        "de": [
-          "specialista-in-trasformazione-digitale-filippini-partner-biasca"
-        ],
-        "fr": [
-          "specialista-in-trasformazione-digitale-filippini-partner-biasca"
-        ]
-      }
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "filippini-partner-10857a8d50d0a64d",
@@ -112,11 +112,23 @@
       "applyUrl": "https://filippini-ing.ch/jobs/ingegnere-civile/",
       "source": "filippini-partner-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-19T21:34:27.056Z",
+      "crawledAt": "2026-12-20T23:20:44.756Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T21:34:27.056Z",
+      "validThrough": "2027-03-19T23:20:44.756Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "ingegnere-civile-filippini-partner-lugano"
+        ],
+        "de": [
+          "ingegnere-civile-filippini-partner-lugano"
+        ],
+        "fr": [
+          "ingegnere-civile-filippini-partner-lugano"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T21:34:27.056Z",
       "category": "engineering",
       "experienceLevel": "junior",
       "salaryMin": 58000,
@@ -138,19 +150,7 @@
       "addressLocality": "Lugano",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:34:27.056Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "ingegnere-civile-filippini-partner-lugano"
-        ],
-        "de": [
-          "ingegnere-civile-filippini-partner-lugano"
-        ],
-        "fr": [
-          "ingegnere-civile-filippini-partner-lugano"
-        ]
-      }
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
