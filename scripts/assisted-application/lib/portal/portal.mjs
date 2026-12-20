@@ -4493,7 +4493,9 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
 }
 
 /** Dispatch a same-form widget only while submit and navigation exits are blocked. */
-async function clickWorkdayWidget(page, button, actionInfo, { applyUrl, postingUrl, continuity } = {}, { dispatch = null, widgetLease = null } = {}) {
+async function clickWorkdayWidget(page, button, actionInfo, { applyUrl, postingUrl, continuity } = {}, {
+  dispatch = null, widgetLease = null, onUnresolvedDispatch = null,
+} = {}) {
   const frameNumber = button?.frame;
   const expectedUrl = String(button?.pageUrl || '');
   const currentUrl = typeof page?.url === 'function' ? String(page.url() || '') : '';
@@ -4634,7 +4636,7 @@ async function clickWorkdayWidget(page, button, actionInfo, { applyUrl, postingU
             await frame.evaluate(clearWorkdayStepDispatchGuardInPage, token).catch(() => false);
           });
         }
-        if (!retainedGuard) throw unresolvedPreDispatchControlClick();
+        onUnresolvedDispatch?.(activeLease);
         throw unresolvedPreDispatchControlClick();
       }
       return 'workday-widget-guarded';
@@ -16186,6 +16188,7 @@ export async function submitViaPortal(ctx) {
   const knowledge = new Map();
   let workdayStepContinuity = null;
   const workdayWidgetLeases = new WeakMap();
+  const workdayUnresolvedWidgets = new WeakSet();
   const knownFor = async (url) => {
     let host = '';
     try {
@@ -17138,6 +17141,7 @@ export async function submitViaPortal(ctx) {
             && (targetEntryBound || !['receipt', 'review_navigation', 'final_review', 'posting_mismatch'].includes(targetStage.kind));
         };
         const workdayActionGuard = async (targetPage, action, actionInfo = {}, { locator = null } = {}) => {
+          if (workdayUnresolvedWidgets.has(targetPage)) return { allow: false };
           if (!isWorkdayTenantUrl(ctx.applyUrl)) return { allow: true };
           const targetUrl = targetPage.url();
           const currentSnapshot = await extractFields(targetPage, NAVIGATION).catch(() => null);
@@ -17264,7 +17268,14 @@ export async function submitViaPortal(ctx) {
                   applyUrl: ctx.applyUrl,
                   postingUrl,
                   continuity: workdayStepContinuity,
-                }, { dispatch: () => locator?.click({ timeout: 6_000 }), widgetLease });
+                }, {
+                  dispatch: () => locator?.click({ timeout: 6_000 }),
+                  widgetLease,
+                  onUnresolvedDispatch: lease => {
+                    workdayUnresolvedWidgets.add(targetPage);
+                    if (lease) workdayWidgetLeases.set(targetPage, lease);
+                  },
+                });
                 if (!widgetResult?.lease) return { allow: false };
                 workdayWidgetLeases.set(targetPage, widgetResult.lease);
                 return { allow: true, handled: true };
@@ -17284,6 +17295,7 @@ export async function submitViaPortal(ctx) {
                 }, {
                   dispatch: () => locator.press('Enter', { timeout: 6_000 }),
                   allowNoDispatch: true,
+                  widgetLease: workdayWidgetLeases.get(targetPage) || null,
                 });
                 return { allow: true, handled: true };
               } catch {
@@ -18795,11 +18807,12 @@ export async function submitViaPortal(ctx) {
           // turn this navigation into a hidden application commit.
           await page.goto(stage.destination, { waitUntil: 'domcontentloaded' });
         } else if (next && stage?.workdayStepContinuation === true) {
+          if (workdayUnresolvedWidgets.has(page)) return await handoff('portal_workday_widget_unresolved');
           await clickWorkdayStepNext(page, next, {
             applyUrl: ctx.applyUrl,
             postingUrl: ctx.postingUrl || ctx.job?.jobRoomExternalUrl || ctx.job?.postingUrl || ctx.applyUrl,
             continuity: workdayStepContinuity,
-          });
+          }, { widgetLease: workdayWidgetLeases.get(page) || null });
         } else if (next) await clickButton(page, next);
         else {
           const from = anonymizePath(page.url());
@@ -19106,6 +19119,7 @@ export async function submitViaPortal(ctx) {
       // The text visible right before the click: a thank-you that is already visible proves nothing afterwards.
       const beforeClickText = `${await page.title().catch(() => '')}\n${await pageText(page).catch(() => '')}\n${page.url()}`;
       evidence.preSubmitConfirmationVisible = Boolean(inPageConfirmationText(beforeClickText));
+      if (workdayUnresolvedWidgets.has(page)) return await handoff('portal_workday_widget_unresolved');
       const guardToken = randomUUID();
       const widgetLease = workdayWidgetLeases.get(page) || null;
       const workdayFinalGuardRequired = widgetLease !== null && isWorkdayTenantUrl(ctx.applyUrl);
@@ -19280,15 +19294,15 @@ export async function submitViaPortal(ctx) {
         ? await final.frame.evaluate(readFinalFormGuardStatusInPage, guardToken).catch(() => 'missing')
         : await final.locator.evaluate(readFinalFormGuardStatusInPage, guardToken).catch(() => 'missing');
       if (clickGuardStatus === 'blocked_before_click') {
-        finalClickAttempt = null;
-        evidence.finalOutcomes = ['form_changed_before_click'];
-        if (workdayFinalGuardRequired && typeof ctx.onConfirmedNotSent === 'function') {
+        if (workdayFinalGuardRequired) {
           const receipt = await (final.frame || page.mainFrame()).evaluate(readFinalFormGuardReceiptInPage, guardToken)
             .catch(() => null);
-          if (receipt?.clickDispatched === false && receipt.submitCount === 0) {
-            await ctx.onConfirmedNotSent({ reason: 'portal_final_form_changed_before_click' });
+          if (receipt?.clickDispatched !== false || receipt.submitCount !== 0) {
+            return { event: { type: 'submit_failed', error: 'portal_workday_final_submit_ambiguous' }, evidence };
           }
         }
+        finalClickAttempt = null;
+        evidence.finalOutcomes = ['form_changed_before_click'];
         return { event: { type: 'submit_failed', error: 'form_changed_before_click' }, evidence };
       }
       if (workdayFinalGuardRequired && widgetLease) {
@@ -19299,15 +19313,14 @@ export async function submitViaPortal(ctx) {
           workdayFinalReceiptExpectation,
         );
         if (!verifiedFinalSubmit) {
-          finalClickAttempt = null;
           const finalReceipt = await (final.frame || page.mainFrame()).evaluate(readFinalFormGuardReceiptInPage, guardToken)
             .catch(() => null);
-          if (finalReceipt?.clickDispatched === false && finalReceipt.submitCount === 0
-            && typeof ctx.onConfirmedNotSent === 'function') {
-            await ctx.onConfirmedNotSent({ reason: 'portal_workday_final_submit_not_dispatched' });
-          }
           evidence.finalFormGuardFailure = { reason: 'workday_final_submit_unverified' };
-          return await handoff('portal_workday_final_submit_unverified');
+          if (finalReceipt?.clickDispatched === false && finalReceipt.submitCount === 0) {
+            finalClickAttempt = null;
+            return { event: { type: 'submit_failed', error: 'form_changed_before_click' }, evidence };
+          }
+          return { event: { type: 'submit_failed', error: 'portal_workday_final_submit_ambiguous' }, evidence };
         }
       }
       if (!widgetLease) await clearActiveFinalFormGuard();

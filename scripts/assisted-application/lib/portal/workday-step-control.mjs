@@ -620,8 +620,12 @@ export function armWorkdayWidgetDispatchGuardInPage(button, {
   const handoffForSubmit = (form, submitter) => {
     for (const [handoffToken, candidate] of Object.entries(registry)) {
       if (candidate === state || candidate.mode !== 'step' || candidate.ownerForm !== form
-        || candidate.status !== 'dispatched' || candidate.dispatchCount !== 1
         || candidate.bindingMatches?.() !== true || submitter !== candidate.button) continue;
+      const nextClick = candidate.status === 'dispatched' && candidate.dispatchCount === 1;
+      // Implicit Enter can dispatch submit before the browser emits a button
+      // click. The independently armed Next listener verifies this submitter.
+      const implicitNext = candidate.status === 'armed' && candidate.dispatchCount === 0;
+      if (!nextClick && !implicitNext) continue;
       return { kind: 'next', token: handoffToken, state: candidate };
     }
     const finalRegistry = view.__frontaliereFinalFormGuards || {};
@@ -660,6 +664,7 @@ export function armWorkdayWidgetDispatchGuardInPage(button, {
     }
   };
   const nativeReplaceState = view.history?.replaceState;
+  const consumedNextUnloads = new Set();
   state.listener = event => {
     if (event.type === 'beforeunload') {
       const authorization = state.finalNavigationAuthorization;
@@ -671,6 +676,19 @@ export function armWorkdayWidgetDispatchGuardInPage(button, {
         authorization.pending = false;
         authorization.consumed = true;
         return;
+      }
+      if (state.leaseActive && state.status === 'dispatched' && leaseBindingMatches()) {
+        const verifiedNext = Object.entries(registry).find(([nextToken, step]) =>
+          step?.mode === 'step' && step.ownerForm === ownerForm
+          && step.status === 'dispatched' && step.dispatchCount === 1
+          && step.submitCount === 1 && step.rawSubmitCount === 0
+          && step.clickBindingMatches === true && step.submitBindingMatches === true
+          && step.bindingMatches?.() === true && state.allowedHandoffSubmits.has(`next:${nextToken}`)
+          && !consumedNextUnloads.has(nextToken));
+        if (verifiedNext) {
+          consumedNextUnloads.add(verifiedNext[0]);
+          return;
+        }
       }
       block(event, 'widget_navigation_blocked');
       try { event.returnValue = ''; } catch { /* The network route remains the hard stop. */ }
