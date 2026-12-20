@@ -2,11 +2,17 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
-import { DECISION_SHADOW_COLLECTION, decisionThreshold } from '../../functions/src/lib/decisionModel.js';
+import {
+  DECISION_SHADOW_COLLECTION,
+  DECISION_SINK_CORRELATION_VERSION,
+  DECISION_SINK_TELEMETRY_VERSION,
+  decisionThreshold,
+} from '../../functions/src/lib/decisionModel.js';
 import { submissionRefFor } from '../../functions/src/assistedApplicationSubmissionGuard.js';
 import { verifySubmissionReceipt } from '../../functions/src/lib/submissionReceiptContract.js';
 import { getFirestoreDb } from '../lib/firestore-admin.mjs';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
+import { FIELD_METHODS } from './lib/portal/field-methods.mjs';
 import { decryptedFile, runKey } from './decision-bench-collect.mjs';
 import { decryptJson } from './lib/secure-run.mjs';
 
@@ -17,6 +23,15 @@ const FLAGS = ['DECISION_USE_PORTAL_PAGE', 'ASSISTED_APPLICATION_PRESUBMIT_COMPA
 const millis = (time) => time?.toMillis?.() ?? Number(time);
 const isSinkId = (value) => typeof value === 'string'
   && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+const memoryMethodFamilies = Object.values(FIELD_METHODS).map((methods) => new Set(methods));
+const hasMemoryMethodPair = (proposed, defaultMethod) => memoryMethodFamilies.some((methods) =>
+  methods.has(proposed) && methods.has(defaultMethod));
+const isMemoryChoice = (choice) => Boolean(choice && typeof choice === 'object' && !Array.isArray(choice)
+  && ['shadow', 'on'].includes(choice.mode)
+  && hasMemoryMethodPair(choice.proposed, choice.defaultMethod)
+  && Number.isSafeInteger(choice.priorFailures) && choice.priorFailures >= 0);
+const hasSinkCorrelationMarker = (record) => Boolean(record && typeof record === 'object' && !Array.isArray(record)
+  && (Object.hasOwn(record, 'sink_correlation_version') || Object.hasOwn(record, 'sink_id')));
 
 export function analyze({ records = [], attempts = [], receipts = new Map(), labels = {}, now = Date.now(), sourceStatus = {}, uploadStats = {} } = {}) {
   const portal = { known: 0, agree: 0, pending: 0, doubtful: 0, wrongSent: 0, noQuote: 0 };
@@ -38,18 +53,27 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     }
     const at = millis(record.created_at);
     if (record.use !== 'portal_page' || !(at >= CUTOFF)) continue;
-    if ((record.mode ?? 'shadow') === 'shadow' && withinWeek(at)) recent.portal++;
     const id = record.page_key || JSON.stringify([record.ref, at, record.text_hash, record.mode ?? 'shadow']);
     if (!pages.has(id)) pages.set(id, {});
     pages.get(id)[record.question] = record;
   }
+  const activePages = [];
   const pageSinkIds = new Set();
+  let legacyPageGroups = 0;
   let pageSinkGroupsUnkeyed = 0;
   let pageSinkGroupsDuplicate = 0;
-  for (const group of pages.values()) {
+  for (const [id, group] of pages) {
     const rows = [group.state, group.sent, group.evidence].filter(Boolean);
+    if (!rows.some(hasSinkCorrelationMarker)) {
+      // Versionless rows are the documented pre-#22333 cohort. Keep the count,
+      // but never let historical identities enter active readiness matching.
+      legacyPageGroups++;
+      continue;
+    }
+    activePages.push([id, group]);
     const ids = rows.map((row) => row.sink_id);
-    if (!rows.length || ids.some((id) => !isSinkId(id)) || new Set(ids).size !== 1) {
+    if (!rows.length || rows.some((row) => row.sink_correlation_version !== DECISION_SINK_CORRELATION_VERSION)
+      || ids.some((sinkId) => !isSinkId(sinkId)) || new Set(ids).size !== 1) {
       pageSinkGroupsUnkeyed++;
       continue;
     }
@@ -58,7 +82,11 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     pageSinkIds.add(id);
   }
   const proofOrders = new Set();
-  for (const { state, sent, evidence } of pages.values()) {
+  for (const [, group] of activePages) {
+    const { state, sent, evidence } = group;
+    for (const row of [state, sent, evidence]) {
+      if (row && (row.mode ?? 'shadow') === 'shadow' && withinWeek(millis(row.created_at))) recent.portal++;
+    }
     if ([state, sent, evidence].some((row) => row?.failure)) providerFailures++;
     if (!state || !sent) {
       incomplete++;
@@ -162,7 +190,8 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     }
     const checks = evidence.fieldMemoryChecks;
     if (checks !== undefined && (!Array.isArray(checks)
-      || checks.some((check) => !check || typeof check !== 'object' || Array.isArray(check)))) {
+      || checks.some((check) => !check || typeof check !== 'object' || Array.isArray(check)
+        || (Object.hasOwn(check, 'choice') && !isMemoryChoice(check.choice))))) {
       malformedMemoryPayloads++;
       continue;
     }
@@ -194,6 +223,7 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
   let portalTelemetryPayloads = 0;
   let portalTelemetryMalformedPayloads = 0;
   let portalTelemetryUnobservedPayloads = 0;
+  let legacyPortalTelemetryPayloads = 0;
   const successSinkIds = new Set();
   const failureSinkIds = new Set();
   const seenPortalSinkIds = new Set();
@@ -201,8 +231,18 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     const telemetry = attempt?.evidence?.readinessTelemetry;
     const runAt = typeof attempt?.at === 'number' && Number.isFinite(attempt.at) ? attempt.at : null;
     const inPortalWindow = runAt === null || runAt >= CUTOFF;
-    if (inPortalWindow && telemetry === undefined) portalTelemetryUnobservedPayloads++;
-    if (telemetry === undefined) continue;
+    if (telemetry === undefined) {
+      if (inPortalWindow && attempt?.evidence && typeof attempt.evidence === 'object' && !Array.isArray(attempt.evidence)) {
+        if (Object.hasOwn(attempt.evidence, 'decisionSinkCorrelationVersion')) {
+          telemetryMalformedPayloads++;
+          portalTelemetryMalformedPayloads++;
+          portalTelemetryUnobservedPayloads++;
+        } else {
+          legacyPortalTelemetryPayloads++;
+        }
+      }
+      continue;
+    }
     const results = telemetry?.sinkResults;
     const validResults = Array.isArray(results) && results.every((result) => result && typeof result === 'object'
       && !Array.isArray(result) && isSinkId(result.sinkId) && typeof result.saved === 'boolean');
@@ -211,7 +251,8 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     const resultIds = validResults ? results.map((result) => result.sinkId) : [];
     const duplicateIds = new Set(resultIds).size !== resultIds.length
       || (inPortalWindow && resultIds.some((id) => seenPortalSinkIds.has(id)));
-    if (!telemetry || telemetry.version !== 2
+    if (!telemetry || attempt?.evidence?.decisionSinkCorrelationVersion !== DECISION_SINK_CORRELATION_VERSION
+      || telemetry.version !== DECISION_SINK_TELEMETRY_VERSION
       || !Number.isSafeInteger(telemetry.shadowSinkSuccess) || telemetry.shadowSinkSuccess < 0
       || !Number.isSafeInteger(telemetry.shadowSinkFailure) || telemetry.shadowSinkFailure < 0
       || !validResults || telemetry.shadowSinkSuccess !== successCount || telemetry.shadowSinkFailure !== failureCount
@@ -257,6 +298,8 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     portalRecordsRead: portalRecords.length,
     malformedRecords,
     pageGroups: pages.size,
+    activePageGroups: activePages.length,
+    legacyPageGroups,
     incomplete,
     lowConfidence,
     providerFailures,
@@ -278,6 +321,7 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     portalTelemetryPayloads,
     portalTelemetryMalformedPayloads,
     portalTelemetryUnobservedPayloads,
+    legacyPortalTelemetryPayloads,
     pageSinkGroupsUnkeyed,
     pageSinkGroupsDuplicate,
     sinkSuccess,
@@ -300,7 +344,7 @@ function switchRows({ portal: p, compare: c, memory: m, recent = {}, sources: s 
       ready: portalSourceReady && p.known >= 20 && !p.noQuote && !p.wrongSent && p.agree / p.known >= 0.9,
       sourceReady: portalSourceReady,
       violations: { noQuote: p.noQuote, wrongSent: p.wrongSent },
-      counts: `sorgenti Firestore ${s.firestore}, Storage ${s.uploads}, Remote Config ${s.remoteConfig}; records letti ${s.recordsRead ?? 0} (${s.portalRecordsRead ?? 0} portal), gruppi ${s.pageGroups ?? 0}, incompleti ${s.incomplete ?? 0}, confidenza bassa ${s.lowConfidence ?? 0}, errori provider ${s.providerFailures ?? 0}; API abilitata ${s.decisionApiEnabled === true ? 'sì' : s.decisionApiEnabled === false ? 'no' : 'sconosciuto'}; sink ok ${s.sinkSuccess ?? 0}, falliti ${s.sinkFailure ?? 0}, disallineati ${s.sinkUnmatched ?? 0}, gruppi senza chiave ${s.pageSinkGroupsUnkeyed ?? 0}, gruppi con chiave duplicata ${s.pageSinkGroupsDuplicate ?? 0}, payload portal con telemetria ${s.portalTelemetryPayloads ?? 0}, senza telemetria ${s.portalTelemetryUnobservedPayloads ?? 0}, malformati ${s.portalTelemetryMalformedPayloads ?? 0}; esiti noti ${p.known}, accordi ${p.agree}, in attesa ${p.pending}, dubbi ${p.doubtful}, inviate senza citazione ${p.noQuote}, senza prova entro 72 ore ${p.wrongSent}`,
+      counts: `sorgenti Firestore ${s.firestore}, Storage ${s.uploads}, Remote Config ${s.remoteConfig}; records letti ${s.recordsRead ?? 0} (${s.portalRecordsRead ?? 0} portal), gruppi ${s.pageGroups ?? 0} (coorte attiva ${s.activePageGroups ?? 0}, legacy ${s.legacyPageGroups ?? 0}), incompleti ${s.incomplete ?? 0}, confidenza bassa ${s.lowConfidence ?? 0}, errori provider ${s.providerFailures ?? 0}; API abilitata ${s.decisionApiEnabled === true ? 'sì' : s.decisionApiEnabled === false ? 'no' : 'sconosciuto'}; sink ok ${s.sinkSuccess ?? 0}, falliti ${s.sinkFailure ?? 0}, disallineati ${s.sinkUnmatched ?? 0}, gruppi senza chiave ${s.pageSinkGroupsUnkeyed ?? 0}, gruppi con chiave duplicata ${s.pageSinkGroupsDuplicate ?? 0}, payload portal con telemetria ${s.portalTelemetryPayloads ?? 0}, senza telemetria attiva ${s.portalTelemetryUnobservedPayloads ?? 0}, legacy ${s.legacyPortalTelemetryPayloads ?? 0}, malformati ${s.portalTelemetryMalformedPayloads ?? 0}; esiti noti ${p.known}, accordi ${p.agree}, in attesa ${p.pending}, dubbi ${p.doubtful}, inviate senza citazione ${p.noQuote}, senza prova entro 72 ore ${p.wrongSent}`,
     },
     {
       recent: recent.compare || 0,
@@ -463,7 +507,7 @@ async function main() {
   if (db) {
     try {
       const snapshot = await db.collection(DECISION_SHADOW_COLLECTION).where('created_at', '>=', new Date(CUTOFF))
-        .select('use', 'mode', 'locale', 'question', 'created_at', 'text_hash', 'ref', 'confidence', 'model_outcome', 'rules_outcome', 'page_key', 'sink_id', 'failure').get();
+        .select('use', 'mode', 'locale', 'question', 'created_at', 'text_hash', 'ref', 'confidence', 'model_outcome', 'rules_outcome', 'page_key', 'sink_correlation_version', 'sink_id', 'failure').get();
       records = snapshot.docs.map((doc) => doc.data());
       sourceStatus.firestore = 'available';
     } catch {
@@ -471,7 +515,8 @@ async function main() {
     }
   }
   const receipts = new Map();
-  const refs = new Set(records.filter((row) => row.use === 'portal_page' && row.ref && row.model_outcome === 'submitted').map((row) => row.ref));
+  const refs = new Set(records.filter((row) => row.use === 'portal_page' && hasSinkCorrelationMarker(row)
+    && row.ref && row.model_outcome === 'submitted').map((row) => row.ref));
   let receiptFailures = 0;
   for (const id of refs) {
     try {

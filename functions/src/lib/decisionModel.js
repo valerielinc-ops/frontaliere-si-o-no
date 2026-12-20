@@ -39,6 +39,10 @@ export const DECISION_FALLBACK_MODEL = '@cf/cloudflare/clef';
 export const DECISION_PROVIDER_TIMEOUT_MS = 8_000;
 export const DECISION_SHADOW_COLLECTION = 'decision_shadow';
 export const DECISION_SHADOW_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+// Versioned cohort boundary for readiness reports. Legacy rows without this
+// marker remain visible as historical counts but never enter active readiness.
+export const DECISION_SINK_CORRELATION_VERSION = 1;
+export const DECISION_SINK_TELEMETRY_VERSION = 2;
 export const DECISION_BREAKER_THRESHOLD = 3;
 export const DECISION_BREAKER_OPEN_MS = 60_000;
 export const DECISION_MODES = Object.freeze(['off', 'shadow', 'on']);
@@ -380,7 +384,10 @@ function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome
       ms,
       text_hash: textHash,
       ref: typeof ref === 'string' && ref ? ref.slice(0, 128) : null,
-      ...(use === 'portal_page' && { sink_id: sinkId }),
+      ...(use === 'portal_page' && {
+        sink_correlation_version: DECISION_SINK_CORRELATION_VERSION,
+        sink_id: sinkId,
+      }),
       ...(pageKey && { page_key: pageKey, route_outcome: routeOutcome || null }),
       created_at: created,
       expires_at: expires,

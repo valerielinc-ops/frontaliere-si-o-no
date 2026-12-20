@@ -141,6 +141,7 @@ describe('the runner stops on a page it cannot name', () => {
       shadowSinkFailure: saved ? 0 : 1,
       sinkResults: [{ sinkId, saved }],
     });
+    expect(result.evidence.decisionSinkCorrelationVersion).toBe(1);
     expect(observer).toHaveBeenCalledExactlyOnceWith(saved, sinkId);
   });
 

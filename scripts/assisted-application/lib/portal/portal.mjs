@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { DECISION_SINK_CORRELATION_VERSION, DECISION_SINK_TELEMETRY_VERSION } from '../../../../functions/src/lib/decisionModel.js';
 import { APPLICATION_EXISTS_REASON, applicationExistsRoute, vacancyBoundToOrder } from '../../../../functions/src/lib/applicationExistsReconciliation.js';
 import { isRateLimitStatus, parseRetryAfterMs } from '../../../../functions/src/lib/retryAfter.js';
 import { hasAddressContextOwnership } from '../../../../functions/src/lib/addressContextContract.js';
@@ -15810,7 +15811,13 @@ export async function submitViaPortal(ctx) {
   const evidence = {
     steps: [],
     applyUrl: ctx.applyUrl,
-    readinessTelemetry: { version: 2, shadowSinkSuccess: 0, shadowSinkFailure: 0, sinkResults: [] },
+    decisionSinkCorrelationVersion: DECISION_SINK_CORRELATION_VERSION,
+    readinessTelemetry: {
+      version: DECISION_SINK_TELEMETRY_VERSION,
+      shadowSinkSuccess: 0,
+      shadowSinkFailure: 0,
+      sinkResults: [],
+    },
   };
   const registrationRestarts = new Set();
   let candidateRequestRound = Number.isInteger(Number(ctx.candidateRequestRound))

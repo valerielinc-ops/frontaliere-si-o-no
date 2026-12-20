@@ -14,7 +14,7 @@ const rows = (id: string, quote = 'quote_0') => {
     { question: 'state', model_outcome: 'submitted' },
     { question: 'sent', model_outcome: 'true' },
     { question: 'evidence', model_outcome: quote },
-  ].map((row) => ({ ...row, sink_id, use: 'portal_page', ref: id, created_at: at, confidence: 1 }));
+  ].map((row) => ({ ...row, sink_correlation_version: 1, sink_id, use: 'portal_page', ref: id, created_at: at, confidence: 1 }));
 };
 const healthySources = { firestore: 'available', uploads: 'available', remoteConfig: 'available', labels: 'available', decisionApiEnabled: true };
 
@@ -53,7 +53,7 @@ describe('application readiness', () => {
           ...Array.from({ length: 9 }, () => ({ status: 'same', required: false })),
         ] },
         fieldMemoryChecks: [{ status: 'same', method: 'fill', rereadAfterTransition: true, noteSaved: true,
-          choice: { defaultMethod: 'fill', proposed: 'keyboard', priorFailures: 1 } }],
+          choice: { mode: 'shadow', defaultMethod: 'fill', proposed: 'keyboard', priorFailures: 1 } }],
       } }],
     };
     const initial = analyze(data);
@@ -94,6 +94,7 @@ describe('application readiness', () => {
   it('counts incomplete, low-confidence and provider-failed portal groups separately', () => {
     const record = (id: string, question: string, model_outcome: string, confidence = 1, failure?: string) => ({
       use: 'portal_page', ref: id, created_at: at, text_hash: id, question, model_outcome, confidence, locale: 'it',
+      sink_correlation_version: 1, sink_id: sinkIdFor(id),
       ...(failure ? { failure } : {}),
     });
     const records = [
@@ -108,15 +109,79 @@ describe('application readiness', () => {
     expect(report.portal.known).toBe(0);
   });
 
+  it('keeps the documented legacy cohort visible and excludes it from active portal readiness', async () => {
+    const activeIds = Array.from({ length: 20 }, (_, index) => `active-${index}`);
+    const legacyIds = Array.from({ length: 20 }, (_, index) => `legacy-${index}`);
+    const legacyRows = (id: string) => rows(id).map(({ sink_correlation_version, sink_id, ...record }) => record);
+    const records = [
+      ...activeIds.flatMap((id) => rows(id)),
+      ...legacyIds.flatMap((id) => legacyRows(id)),
+    ];
+    const attempts = [
+      ...activeIds.map((id) => ({ at, evidence: {
+        decisionSinkCorrelationVersion: 1,
+        readinessTelemetry: { version: 2, shadowSinkSuccess: 1, shadowSinkFailure: 0,
+          sinkResults: [{ sinkId: sinkIdFor(id), saved: true }] },
+      } })),
+      ...legacyIds.map(() => ({ at, evidence: {} })),
+    ];
+    const receipts = new Map([...activeIds, ...legacyIds].map((id) => [id, [at + 1]]));
+    const report = analyze({
+      records, attempts, receipts, sourceStatus: healthySources,
+      uploadStats: { enumerated: 40, matching: 40, failed: 0 },
+    });
+    expect(report.sources).toMatchObject({
+      pageGroups: 40, activePageGroups: 20, legacyPageGroups: 20,
+      portalTelemetryPayloads: 20, legacyPortalTelemetryPayloads: 20,
+      portalTelemetryUnobservedPayloads: 0, sinkSuccess: 20, sinkUnmatched: 0,
+    });
+    expect(report.portal).toMatchObject({ known: 20, agree: 20 });
+    expect(render(report)).toContain('coorte attiva 20, legacy 20');
+
+    const { config, rc } = fixture();
+    const reconciled = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(reconciled.states[portal]).toBe('on');
+    expect(rc.publishTemplate).toHaveBeenCalledOnce();
+  });
+
+  it('blocks readiness when an active upload has no sink telemetry', async () => {
+    const pageIds = Array.from({ length: 20 }, (_, index) => `missing-telemetry-${index}`);
+    const records = pageIds.flatMap((id) => rows(id));
+    const attempts = pageIds.map((id, index) => ({ at, evidence: index === 0 ? {
+      decisionSinkCorrelationVersion: 1,
+    } : {
+      decisionSinkCorrelationVersion: 1,
+      readinessTelemetry: { version: 2, shadowSinkSuccess: 1, shadowSinkFailure: 0,
+        sinkResults: [{ sinkId: sinkIdFor(id), saved: true }] },
+    } }));
+    const receipts = new Map(pageIds.map((id) => [id, [at + 1]]));
+    const report = analyze({
+      records, attempts, receipts, sourceStatus: healthySources,
+      uploadStats: { enumerated: 20, matching: 20, failed: 0 },
+    });
+    expect(report.portal).toMatchObject({ known: 20, agree: 20 });
+    expect(report.sources).toMatchObject({
+      portalTelemetryUnobservedPayloads: 1, legacyPortalTelemetryPayloads: 0,
+      sinkSuccess: 19, sinkUnmatched: 1,
+    });
+
+    const { config, rc } = fixture();
+    const reconciled = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(reconciled.states[portal]).toBe('shadow');
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+  });
+
   it('does not promote the portal switch at the sample threshold when a portal group is incomplete', async () => {
     const records = Array.from({ length: 20 }, (_, index) => rows(`valid-${index}`)).flat();
     records.push({
       use: 'portal_page', ref: 'incomplete', created_at: at, text_hash: 'incomplete',
-      question: 'state', model_outcome: 'form', rules_outcome: 'form', confidence: 1, locale: 'it', sink_id: sinkIdFor('incomplete'),
+      question: 'state', model_outcome: 'form', rules_outcome: 'form', confidence: 1, locale: 'it',
+      sink_correlation_version: 1, sink_id: sinkIdFor('incomplete'),
     });
     const receipts = new Map(Array.from({ length: 20 }, (_, index) => [`valid-${index}`, [at + 1]]));
     const attemptIds = [...Array.from({ length: 20 }, (_, index) => `valid-${index}`), 'incomplete'];
     const attempts = attemptIds.map((id) => ({ at, evidence: {
+      decisionSinkCorrelationVersion: 1,
       readinessTelemetry: { version: 2, shadowSinkSuccess: 1, shadowSinkFailure: 0,
         sinkResults: [{ sinkId: sinkIdFor(id), saved: true }] },
     } }));
@@ -142,6 +207,7 @@ describe('application readiness', () => {
     const records = pageIds.flatMap((id) => rows(id));
     const receipts = new Map(pageIds.map((id) => [id, [at + 1]]));
     const attempts = [...pageIds, 'extra-page'].map((id) => ({ at, evidence: {
+      decisionSinkCorrelationVersion: 1,
       readinessTelemetry: { version: 2, shadowSinkSuccess: 1, shadowSinkFailure: 0,
         sinkResults: [{ sinkId: sinkIdFor(id), saved: true }] },
     } }));
@@ -164,6 +230,7 @@ describe('application readiness', () => {
     const receipts = new Map(pageIds.map((id) => [id, [at + 1]]));
     const attemptedIds = [...pageIds.slice(0, 19), 'different-page'];
     const attempts = attemptedIds.map((id) => ({ at, evidence: {
+      decisionSinkCorrelationVersion: 1,
       readinessTelemetry: { version: 2, shadowSinkSuccess: 1, shadowSinkFailure: 0,
         sinkResults: [{ sinkId: sinkIdFor(id), saved: true }] },
     } }));
@@ -192,6 +259,7 @@ describe('application readiness', () => {
       fields: Array.from({ length: 10 }, () => ({ status: 'same', required: false })),
     };
     const attempts = [valid, malformed].map((presubmitCompare) => ({ evidence: {
+      decisionSinkCorrelationVersion: 1,
       readinessTelemetry: { version: 2, shadowSinkSuccess: 0, shadowSinkFailure: 0, sinkResults: [] },
       presubmitCompare,
     } }));
@@ -216,6 +284,7 @@ describe('application readiness', () => {
     const failedSinkId = sinkIdFor('sink-failure-extra');
     const attempts = [
       { id: 'fixture-a', at, evidence: {
+        decisionSinkCorrelationVersion: 1,
         readinessTelemetry: { version: 2, shadowSinkSuccess: 1, shadowSinkFailure: 1, sinkResults: [
           { sinkId: savedSinkId, saved: true }, { sinkId: failedSinkId, saved: false },
         ] },
@@ -241,6 +310,45 @@ describe('application readiness', () => {
     expect(reconciled.states[portal]).toBe('shadow');
     expect(rc.publishTemplate).not.toHaveBeenCalled();
     expect(render(report, reconciled)).toContain('sink ok 1, falliti 1');
+  });
+
+  it('marks a malformed present memory choice incomplete at the sample threshold', async () => {
+    const validChoice = { mode: 'shadow', proposed: 'keyboard', defaultMethod: 'fill', priorFailures: 1 };
+    const checks = [
+      ...Array.from({ length: 10 }, () => ({
+        method: 'fill', status: 'same', noteSaved: true, rereadAfterTransition: true, choice: validChoice,
+      })),
+      { method: 'fill', status: 'same', noteSaved: true, rereadAfterTransition: true, choice: 'malformed' },
+    ];
+    const report = analyze({
+      records: [], receipts: new Map(), attempts: [{ at, evidence: {
+        decisionSinkCorrelationVersion: 1,
+        readinessTelemetry: { version: 2, shadowSinkSuccess: 0, shadowSinkFailure: 0, sinkResults: [] },
+        fieldMemoryChecks: checks,
+      } }], sourceStatus: healthySources,
+      uploadStats: { enumerated: 1, matching: 1, failed: 0 },
+    });
+    expect(report.memory.decisions).toBe(0);
+    expect(report.sources).toMatchObject({ uploads: 'incomplete', malformedMemoryPayloads: 1 });
+
+    const { config, rc } = fixture();
+    Object.assign(report.portal, { known: 20, agree: 20 });
+    report.compare.checked = 10;
+    report.memory.decisions = 10;
+    const reconciled = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(reconciled.states[memory]).toBe('shadow');
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+  });
+
+  it('accepts a memory check with no choice as a valid non-decision', () => {
+    const report = analyze({
+      records: [], receipts: new Map(), attempts: [{ at, evidence: {
+        fieldMemoryChecks: [{ method: 'fill', status: 'same' }],
+      } }], sourceStatus: healthySources,
+      uploadStats: { enumerated: 1, matching: 1, failed: 0 },
+    });
+    expect(report.sources).toMatchObject({ uploads: 'available', malformedMemoryPayloads: 0 });
+    expect(report.memory.decisions).toBe(0);
   });
 });
 

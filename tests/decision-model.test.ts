@@ -265,6 +265,7 @@ describe('decide: switches', () => {
     expect(records).toHaveLength(2);
     expect(records[0]).toMatchObject({ use: 'portal_page', locale: 'it', mode: 'shadow', question: 'state', rules_outcome: 'submitted', model_outcome: 'form', confidence: 0.99, provider: 'openai' });
     expect(records[1]).toMatchObject({ question: 'sent', rules_outcome: 'true', model_outcome: 'false' });
+    expect(records[0]).toMatchObject({ sink_correlation_version: 1 });
     expect(records[0].sink_id).toMatch(/^[0-9a-f-]{36}$/i);
     expect(records[1].sink_id).toBe(records[0].sink_id);
     expect(records[0].expires_at.getTime() - records[0].created_at.getTime()).toBe(DECISION_SHADOW_TTL_MS);
