@@ -215,10 +215,10 @@ describe('L0: la pausa normale è osservazione, un errore reale resta segnalabil
   const canonicalEvidenceStep = 'Record canonical L0 evidence';
   const pausedObservationStep = 'Record paused L0 observation';
 
-  it('pausa normale: salta audit e mutazioni canoniche, registra solo l’osservazione paused', () => {
+  it('pausa normale: audit e prova canonica restano attivi e la pausa viene registrata', () => {
     const sim = simulate(steps, { outputs: { corpus_pause: { paused: 'true' } } });
-    expect(sim.ran).not.toContain(auditStep);
-    expect(sim.ran).not.toContain(canonicalEvidenceStep);
+    expect(sim.ran).toContain(auditStep);
+    expect(sim.ran).toContain(canonicalEvidenceStep);
     expect(sim.ran).toContain(pausedObservationStep);
     expect(sim.failedSteps).toEqual([]);
     expect(isVerdictOnlyFailure(L0, sim.jobs)).toBe(false);
@@ -229,8 +229,8 @@ describe('L0: la pausa normale è osservazione, un errore reale resta segnalabil
       fail: ['Check corpus account pause'],
       outputs: { corpus_pause: { paused: 'true' } },
     });
-    expect(sim.ran).not.toContain(auditStep);
-    expect(sim.ran).not.toContain(canonicalEvidenceStep);
+    expect(sim.ran).toContain(auditStep);
+    expect(sim.ran).toContain(canonicalEvidenceStep);
     expect(sim.ran).toContain(pausedObservationStep);
     expect(sim.failedSteps).toEqual(['Check corpus account pause']);
     expect(isVerdictOnlyFailure(L0, sim.jobs)).toBe(false);

@@ -163,13 +163,11 @@ const workflowContracts: WorkflowContract[] = [
       job: 'audit',
       names: [],
       explicitFalseNames: [
-        'Audit corpus manifest',
         'Prepare Firebase credentials for stale-manifest recovery',
         'Request bounded publisher recovery for stale manifest',
-        'Record canonical L0 evidence',
       ],
     },
-    site: [],
+    site: [{ job: 'audit', names: ['Audit corpus manifest', 'Record canonical L0 evidence'] }],
   },
   {
     file: '.github/workflows/needs-human-sweep.yml',
@@ -433,6 +431,8 @@ describe('corpus account pause switch', () => {
     const pauseCheck = findStep(file, 'audit', 'Check corpus account pause');
     expect(pauseCheck.if).toBe('always()');
     expect(pauseCheck.run).toContain("echo 'paused=true' >> \"$GITHUB_OUTPUT\"");
+    expect(findStep(file, 'audit', 'Audit corpus manifest').if).toBe('always()');
+    expect(findStep(file, 'audit', 'Record canonical L0 evidence').if).toBe('always()');
 
     for (const name of workflowContracts.find((contract) => contract.file === file)?.corpus.explicitFalseNames ?? []) {
       const condition = String(findStep(file, 'audit', name).if ?? '');
