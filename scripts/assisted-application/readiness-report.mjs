@@ -58,13 +58,15 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     pages.get(id)[record.question] = record;
   }
   const activePages = [];
+  const incompletePageGroups = new Set();
   const pageSinkIds = new Set();
   let legacyPageGroups = 0;
   let pageSinkGroupsUnkeyed = 0;
   let pageSinkGroupsDuplicate = 0;
   for (const [id, group] of pages) {
+    const allRows = Object.values(group);
     const rows = [group.state, group.sent, group.evidence].filter(Boolean);
-    if (!rows.some(hasSinkCorrelationMarker)) {
+    if (!allRows.some(hasSinkCorrelationMarker)) {
       // Versionless rows are the documented pre-#22333 cohort. Keep the count,
       // but never let historical identities enter active readiness matching.
       legacyPageGroups++;
@@ -72,7 +74,12 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     }
     activePages.push([id, group]);
     const ids = rows.map((row) => row.sink_id);
-    if (!rows.length || rows.some((row) => row.sink_correlation_version !== DECISION_SINK_CORRELATION_VERSION)
+    if (rows.length !== 3 || allRows.length !== 3) {
+      incompletePageGroups.add(id);
+      pageSinkGroupsUnkeyed++;
+      continue;
+    }
+    if (rows.some((row) => row.sink_correlation_version !== DECISION_SINK_CORRELATION_VERSION)
       || ids.some((sinkId) => !isSinkId(sinkId)) || new Set(ids).size !== 1) {
       pageSinkGroupsUnkeyed++;
       continue;
@@ -82,12 +89,16 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     pageSinkIds.add(sinkId);
   }
   const proofOrders = new Set();
-  for (const [, group] of activePages) {
+  for (const [id, group] of activePages) {
     const { state, sent, evidence } = group;
     for (const row of [state, sent, evidence]) {
       if (row && (row.mode ?? 'shadow') === 'shadow' && withinWeek(millis(row.created_at))) recent.portal++;
     }
     if ([state, sent, evidence].some((row) => row?.failure)) providerFailures++;
+    if (incompletePageGroups.has(id)) {
+      incomplete++;
+      continue;
+    }
     if (!state || !sent) {
       incomplete++;
       continue;

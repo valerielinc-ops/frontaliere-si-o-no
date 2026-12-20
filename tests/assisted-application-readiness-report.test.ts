@@ -171,13 +171,40 @@ describe('application readiness', () => {
     expect(rc.publishTemplate).not.toHaveBeenCalled();
   });
 
+  it('keeps an active group with only an unknown question fail-closed instead of classifying it as legacy', async () => {
+    const sinkId = sinkIdFor('unknown-question');
+    const report = analyze({
+      records: [{
+        use: 'portal_page', ref: 'unknown-question', created_at: at, text_hash: 'unknown-question',
+        mode: 'shadow', question: 'unrecognized', sink_correlation_version: 1, sink_id: sinkId,
+      }],
+      attempts: [{ at, evidence: {
+        decisionSinkCorrelationVersion: 1,
+        readinessTelemetry: { version: 2, shadowSinkSuccess: 1, shadowSinkFailure: 0,
+          sinkResults: [{ sinkId, saved: true }] },
+      } }],
+      receipts: new Map(), sourceStatus: healthySources,
+      uploadStats: { enumerated: 1, matching: 1, failed: 0 },
+    });
+    expect(report.sources).toMatchObject({
+      activePageGroups: 1, legacyPageGroups: 0, incomplete: 1,
+      pageSinkGroupsUnkeyed: 1, sinkUnmatched: 2,
+    });
+
+    Object.assign(report.portal, { known: 20, agree: 20 });
+    const { config, rc } = fixture();
+    const reconciled = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(reconciled.states[portal]).toBe('shadow');
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+  });
+
   it('does not promote the portal switch at the sample threshold when a portal group is incomplete', async () => {
     const records = Array.from({ length: 20 }, (_, index) => rows(`valid-${index}`)).flat();
-    records.push({
+    records.push(...['state', 'sent'].map((question) => ({
       use: 'portal_page', ref: 'incomplete', created_at: at, text_hash: 'incomplete',
-      question: 'state', model_outcome: 'form', rules_outcome: 'form', confidence: 1, locale: 'it',
-      sink_correlation_version: 1, sink_id: sinkIdFor('incomplete'),
-    });
+      question, model_outcome: question === 'state' ? 'form' : 'false', rules_outcome: question === 'state' ? 'form' : 'false',
+      confidence: 1, locale: 'it', sink_correlation_version: 1, sink_id: sinkIdFor('incomplete'),
+    })));
     const receipts = new Map(Array.from({ length: 20 }, (_, index) => [`valid-${index}`, [at + 1]]));
     const attemptIds = [...Array.from({ length: 20 }, (_, index) => `valid-${index}`), 'incomplete'];
     const attempts = attemptIds.map((id) => ({ at, evidence: {
@@ -190,7 +217,7 @@ describe('application readiness', () => {
       uploadStats: { enumerated: 21, matching: 21, failed: 0 },
     });
     expect(report.portal).toMatchObject({ known: 20, agree: 20 });
-    expect(report.sources).toMatchObject({ incomplete: 1, sinkUnmatched: 0, telemetryUnobservedPayloads: 0 });
+    expect(report.sources).toMatchObject({ incomplete: 1, sinkUnmatched: 2, telemetryUnobservedPayloads: 0 });
 
     const { config, rc } = fixture();
     config.parameters[compare].defaultValue.value = 'on';
