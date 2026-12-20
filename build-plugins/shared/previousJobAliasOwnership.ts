@@ -67,11 +67,28 @@ export function createPreviousJobAliasOwnership(
       const owner = primaryPosting(record);
       const claims = jobDetailOwnershipRouteClaimsFor(record, { expired: true })
         .filter((claim) => claim.locale === locale && claim.slug === slug);
-      for (const claim of claims) {
+      const observedClaims = [...claims];
+      if (!hasLocalizedClaim && record.slug === slug && observedClaims.length === 0) {
+        const path = archiveOwnedRoutePath({ locale, slug, archive: record, identityRecorded: true });
+        const registeredPath = registryPath(locale, slug);
+        if (path && registeredPath && normalizedTarget(path) === normalizedTarget(registeredPath)) {
+          // The registry is the only path evidence for a legacy unlocalized
+          // master slug. Admit exactly that canonical path; never infer a
+          // second canton from a slug-only record.
+          observedClaims.push({ locale, slug, path, routeKey: path, canton: record.canton || null, resolved: true });
+        }
+      }
+      for (const claim of observedClaims) {
         if (!claim.resolved || !claim.path) continue;
-        const path = archiveOwnedRoutePath({
-          locale, slug, path: claim.path, archive: record, identityRecorded: true,
-        });
+        // Explicit routeOwners are already validated against their canonical
+        // canton path. Keep their exact emitted path, including the legacy TI
+        // mirror that the generic archive-owned Worker redirect intentionally
+        // excludes.
+        const path = claim.routeOwner === true
+          ? claim.path
+          : archiveOwnedRoutePath({
+            locale, slug, path: claim.path, archive: record, identityRecorded: true,
+          });
         // A compatibility route owner is itself exact emitted-path evidence.
         // The unlocalized master route still needs the registry to name its
         // path, so a slug-only lookup cannot claim a second canton by chance.

@@ -300,8 +300,13 @@ describe('nessuna pagina scaduta, soft landing o alert per un job trattenuto', (
     const archived = JSON.parse(fs.readFileSync(path.join(dir, 'sta.json'), 'utf8'));
     expect(archived).toHaveLength(1);
     expect(archived.filter((entry: Job) => entry.id === published.id)).toHaveLength(1);
-    expect(archived[0]).not.toHaveProperty('routeOwners');
     expect(archived[0].canton).toBe(published.canton);
+    expect(archived[0].routeOwners).toEqual([{
+      locale: 'it',
+      slug: published.slug,
+      path: `/cerca-lavoro-ticino/${published.slug}`,
+      canton: 'TI',
+    }]);
     expect(archived.some((entry: Job) => entry.id === held.id)).toBe(false);
   });
 

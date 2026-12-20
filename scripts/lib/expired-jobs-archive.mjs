@@ -1594,26 +1594,11 @@ export function writeSliceWithArchiveProjection(file, payload, {
   }
 }
 
-/** Exact emitted URL keys; unresolved canton ownership remains explicit. */
+/** Exact emitted URL keys; unresolved ownership is kept in route-claim callers. */
 export function localeRouteKeys(job = {}, options = {}) {
-  return new Set(jobDetailOwnershipRouteClaimsFor(job, options).map((claim) => claim.routeKey));
-}
-
-function assertNoAmbiguousRouteOwnership(entries, source) {
-  const ownersByLocaleSlug = new Map();
-  for (const entry of entries) {
-    const claims = jobDetailOwnershipRouteClaimsFor(entry, { expired: true });
-    for (const claim of claims) {
-      const key = `${claim.locale}:${claim.slug}`;
-      const group = ownersByLocaleSlug.get(key) || { unresolved: new Set(), resolved: new Set() };
-      (claim.resolved ? group.resolved : group.unresolved).add(entry);
-      ownersByLocaleSlug.set(key, group);
-    }
-  }
-  for (const [key, group] of ownersByLocaleSlug) {
-    if (group.unresolved.size === 0) continue;
-    throw new Error(`${source}: unresolved canton ownership at ${key}; archive left unchanged`);
-  }
+  return new Set(jobDetailOwnershipRouteClaimsFor(job, options)
+    .filter((claim) => claim.resolved && claim.path)
+    .map((claim) => claim.path));
 }
 
 /**
@@ -2351,7 +2336,6 @@ function archiveEntriesSignature(entries) {
 }
 
 export function collapseDuplicateRouteEntries(entries, options = {}) {
-  assertNoAmbiguousRouteOwnership(entries, options.source || 'expired-archive-dedup');
   const routeRepair = repairExpiredRoutesWithinArchive(entries, options);
   let current = entries;
   // The initial state is hashed only when a pass needs it. Nothing mutates a

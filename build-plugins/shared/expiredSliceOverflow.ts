@@ -153,10 +153,16 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
         identity ??= this.identityOf(job);
         const verified = hasRecordedJobIdentity(job) && this.locationVerified(job, slug);
 
-        const ownVerifiedPaths = new Set(this.verifiedRouteClaims(job, slug)
-          .filter((claim) => claim.resolved && claim.path)
-          .map((claim) => claim.path));
-        if (!this.pathScopedSlugs.has(slug) && ownVerifiedPaths.size > 1) {
+        const ownVerifiedPathsByLocale = new Map<string, Set<string>>();
+        for (const claim of this.verifiedRouteClaims(job, slug)) {
+          if (!claim.resolved || !claim.path) continue;
+          const paths = ownVerifiedPathsByLocale.get(claim.locale) || new Set<string>();
+          paths.add(claim.path);
+          ownVerifiedPathsByLocale.set(claim.locale, paths);
+        }
+        const hasDistinctPathsInLocale = [...ownVerifiedPathsByLocale.values()]
+          .some((paths) => paths.size > 1);
+        if (!this.pathScopedSlugs.has(slug) && hasDistinctPathsInLocale) {
           // A single archive record can explicitly preserve multiple emitted
           // canton routes for one locale/slug. Give every exact path its own
           // owner entry before rank-based slug selection can collapse them.

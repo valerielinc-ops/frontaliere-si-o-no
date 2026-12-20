@@ -131,8 +131,8 @@ describe('archiveRemovedJobsToSlice', () => {
       { dir },
     );
     const second = readSlice(dir, 'upd') as Array<Record<string, unknown>>;
-    expect(second).toHaveLength(2);
-    expect(second.every((entry) => (entry.expiredAt as string) >= firstExpiredAt)).toBe(true);
+    expect(second).toHaveLength(1);
+    expect(Date.parse(second[0].expiredAt as string)).toBeGreaterThanOrEqual(Date.parse(firstExpiredAt));
   });
 
   it('skips jobs without a slug (no static page to land on)', () => {
