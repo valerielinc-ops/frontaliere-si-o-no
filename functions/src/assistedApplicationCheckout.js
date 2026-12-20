@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { db, getStripe, verifyCaller } from './stripePublisherCore.js';
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
+  unpaidWithdrawalBlocksPayment,
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
   assistedApplicationExpectedAmountCents,
 } from './assistedApplicationConstants.js';
@@ -513,6 +514,9 @@ export async function handleCreateAssistedApplicationCheckout(req) {
         if (checkoutIdForRecord(existingRecord) && !checkoutIdForRecord(existingOrder)) {
           return { status: 409, body: { ok: false, error: 'assisted_application_request_conflict' } };
         }
+        if (unpaidWithdrawalBlocksPayment(existingOrder)) {
+          return { status: 409, body: { ok: false, error: 'assisted_application_request_conflict' } };
+        }
         if (existingOrder.paymentStatus === 'refunded') {
           return { status: 409, body: { ok: false, error: 'assisted_application_payment_refunded' } };
         }
@@ -696,7 +700,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
         ) {
           throw new AssistedApplicationRequestConflictError();
         }
-        if (existingOrder.paymentStatus === 'refunded') throw new AssistedApplicationRequestConflictError();
+        if (existingOrder.paymentStatus === 'refunded' || unpaidWithdrawalBlocksPayment(existingOrder)) throw new AssistedApplicationRequestConflictError();
         if (existingOrder.paymentStatus !== 'paid' && existingOrder.checkoutSessionStatus === 'creating'
           && checkoutIdForRecord(existingOrder)) throw new AssistedApplicationRequestConflictError();
         const verifiedCheckout = verifiedSumUpCheckout || verifiedStripeCheckout;
@@ -905,6 +909,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
       || currentRequest.requestKeyHash !== requestKeyHash || currentRequest.orderId !== orderId) return 'conflict';
     if (current.paymentStatus === 'paid') return 'paid';
     if (current.paymentStatus === 'refunded') return 'refunded';
+    if (unpaidWithdrawalBlocksPayment(current)) return 'conflict';
     const resultId = checkoutIdForRecord(orderUpdate);
     if (!resultId) return 'conflict';
     const orderIdNow = checkoutIdForRecord(current);

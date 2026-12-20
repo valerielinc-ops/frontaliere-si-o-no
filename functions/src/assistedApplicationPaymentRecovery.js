@@ -1,4 +1,4 @@
-import { hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
+import { hasUnpaidSubmissionDecline, unpaidWithdrawalBlocksPayment } from './assistedApplicationConstants.js';
 /**
  * Automated recovery of assisted-application checkouts left in `pending`.
  *
@@ -246,6 +246,7 @@ async function reserveCheckoutRenewal({ db, orderId, order, nowMs }) {
     if (!snapshot.exists) return { status: 'missing' };
     const current = snapshot.data() || {};
     if (current.paymentStatus === 'paid') return { status: 'paid' };
+    if (unpaidWithdrawalBlocksPayment(current)) return { status: 'waiting_provider', reason: 'unpaid_withdrawal' };
     if (current.paymentStatus === 'refunded') return { status: 'waiting_provider', reason: 'payment_refunded' };
     // The provider response described the captured checkout, not a newer one
     // another request may already have published while we were awaiting it.
@@ -362,6 +363,7 @@ async function renewSumUpCheckout({ db, orderId, order, nowMs, createSumUp = cre
       const snapshot = await transaction.get(ref);
       const current = snapshot.exists ? snapshot.data() || {} : {};
       if (current.paymentStatus === 'paid') return { status: 'paid' };
+      if (unpaidWithdrawalBlocksPayment(current)) return { status: 'waiting_provider', reason: 'unpaid_withdrawal' };
       if (current.paymentStatus === 'refunded') return { status: 'waiting_provider', reason: 'payment_refunded' };
       if (current.checkoutSessionStatus !== 'creating' || current.checkoutAttempt !== reservation.checkoutAttempt
         || checkoutIdFor(current) !== checkoutIdFor(order)) return { status: 'in_progress' };
@@ -734,7 +736,7 @@ export async function handleResumeAssistedApplicationPayment(
   if (order.paymentStatus === 'paid') {
     return { status: 200, body: { ok: true, status: 'paid', orderId, url: buildOrderPageUrl(order, orderId) } };
   }
-  if (order.unpaidWithdrawal?.status === 'sent') {
+  if (unpaidWithdrawalBlocksPayment(order)) {
     return { status: 409, body: { ok: false, error: 'payment_not_resumable' } };
   }
   const failedCharge = isFailedChargeOrder(order) && Boolean(order.sumupCheckoutId);

@@ -599,6 +599,8 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
       await loadOrders(true);
       if (result.status === 'paid_before_withdrawal') {
         setMessage({ ok: true, text: result.verifiedSent ? 'Invio verificato su una candidatura pagata. Controlla il ritiro con il datore.' : 'Quota saldata. La candidatura resta inviata.' });
+      } else if (result.status === 'deactivation_failed' || result.status === 'payment_in_progress') {
+        setMessage({ ok: false, text: 'Invio sospeso. Verifica lo stato del pagamento prima di riprovare.' });
       } else if (['email_unavailable', 'order_purged', 'not_due'].includes(String(result.status))) {
         setMessage({ ok: false, text: 'L’azione non è più disponibile per questa candidatura.' });
       }

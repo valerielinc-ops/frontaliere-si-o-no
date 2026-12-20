@@ -152,6 +152,15 @@ describe('«paga dopo»: the charge after the application was sent', () => {
     expect(sumup.calls.puts).toHaveLength(1);
   });
 
+  it('starts no saved-card attempt while a withdrawal is sending', async () => {
+    const { memory, db } = seed('order-1', authorizedOrder({ unpaidWithdrawal: { status: 'sending' } }));
+    const sumup = fakeSumUp('paid');
+    await cycle(db, sumup.client);
+    expect(sumup.calls.created).toEqual([]);
+    expect(sumup.calls.puts).toEqual([]);
+    expect(orderOf(memory).paymentStatus).toBe('authorized');
+  });
+
   it('charges once even with two concurrent cycles', async () => {
     const { memory, db } = seed();
     const sumup = fakeSumUp('paid');

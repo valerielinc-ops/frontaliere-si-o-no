@@ -28,6 +28,7 @@ import {
   ASSISTED_APPLICATION_PAYMENT_OPTIONS,
   ASSISTED_APPLICATION_PAYMENT_SECRETS_COLLECTION,
   hasUnpaidSubmissionDecline,
+  unpaidWithdrawalBlocksPayment,
   PAY_LATER_DUNNING_DEADLINE_MS,
 } from './assistedApplicationConstants.js';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
@@ -144,6 +145,7 @@ export function chargeHoldReason(order, flow, submission) {
 export function decideSubmissionCharge({ order, flow = null, submission = null, secrets = null, nowMs }) {
   if (!order || order.paymentOption !== ON_SUBMISSION) return { action: 'skip', reason: 'not_on_submission' };
   if (order.paymentStatus !== 'authorized' || order.chargePending !== true) return { action: 'skip', reason: 'not_pending' };
+  if (unpaidWithdrawalBlocksPayment(order)) return { action: 'skip', reason: 'unpaid_withdrawal' };
   const closure = unsentClosureReason(order);
   if (closure && order.submissionStatus !== 'submitted') return { action: 'close', reason: closure };
   if (order.submissionStatus !== 'submitted') return { action: 'skip', reason: 'not_submitted' };
@@ -440,7 +442,7 @@ async function claimAttempt({ db, orderId, nowMs }) {
     const reference = sumUpChargeCheckoutReference(orderId, attempt);
     transaction.set(orderRef, {
       submissionCharge: {
-        status: 'charging', attempt, nextAttempt: null, dueAt: null, startedAt: nowMs,
+        status: 'charging', attempt, nextAttempt: null, dueAt: null, startedAt: nowMs, chargeInFlightAt: nowMs,
         firstAttemptAt: Number(charge.firstAttemptAt) || nowMs,
       },
       updatedAt: FieldValue.serverTimestamp(),
@@ -817,7 +819,7 @@ export async function ensureFallbackPaymentCheckout({ db, orderId, sumup = defau
   const published = await db.runTransaction(async (transaction) => {
     const current = await transaction.get(orderRef);
     const data = current.exists ? current.data() || {} : null;
-    if (!hasUnpaidSubmissionDecline(data) || data.chargePending !== true
+    if (!hasUnpaidSubmissionDecline(data) || unpaidWithdrawalBlocksPayment(data) || data.chargePending !== true
       || (Number(data.checkoutAttempt) || 1) + 1 !== attempt) return false;
     transaction.set(orderRef, {
       paymentProvider: 'sumup',

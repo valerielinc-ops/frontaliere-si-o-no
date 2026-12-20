@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
 import {
-  actOnUnpaidWithdrawal, employerWithdrawalText, markUnpaidWithdrawalDue,
+  actOnUnpaidWithdrawal as act, employerWithdrawalText, markUnpaidWithdrawalDue,
 } from '../functions/src/assistedApplicationUnpaidWithdrawal.js';
 import { followupRefFor } from '../functions/src/assistedApplicationFollowup.js';
 
@@ -38,6 +38,13 @@ function fixture({ messageId = originalId, email = true, deadlineAt = nowMs, pay
   return { db, ref, followup, setup: () => email
     ? followup.set({ to: 'hiring@example.test', messageId, subject: 'Application', state: 'scheduled' })
     : Promise.resolve() };
+}
+
+function actOnUnpaidWithdrawal(args: Omit<Parameters<typeof act>[0], 'sumup'> & { sumup?: Parameters<typeof act>[0]['sumup'] }) {
+  return act({
+    sumup: { retrieve: async () => ({ id: 'checkout-test', status: 'EXPIRED' }), deactivate: vi.fn() },
+    ...args,
+  });
 }
 
 function payCheckout(db: ReturnType<typeof createMemoryFirestore>['db']) {
@@ -118,6 +125,11 @@ describe('unpaid application withdrawal', () => {
     const { db, ref, setup } = fixture();
     await setup();
     await markUnpaidWithdrawalDue({ db, orderId, nowMs });
+    let checkoutStatus = 'PENDING';
+    const sumup = {
+      retrieve: async () => ({ id: 'checkout-test', status: checkoutStatus }),
+      deactivate: async () => { checkoutStatus = 'EXPIRED'; },
+    };
     const runTransaction = db.runTransaction.bind(db);
     let paid = false;
     db.runTransaction = async (callback: Parameters<typeof runTransaction>[0]) => {
@@ -125,23 +137,25 @@ describe('unpaid application withdrawal', () => {
       if (!paid && (phase === 'claimed' ? result?.status === 'claimed'
         : phase === 'intent' ? Boolean(result?.sendIntentId) : result === null)) {
         paid = true;
-        await payCheckout(db);
+        if (phase !== 'final_read' || checkoutStatus !== 'EXPIRED') await payCheckout(db);
       }
       return result;
     };
     const sendCascade = vi.fn(async () => ({ sent: [{}], failed: [] }));
     const sends = phase === 'final_read';
-    expect(await actOnUnpaidWithdrawal({ db, orderId, actor, nowMs, sendCascade, action: 'email' }))
+    expect(await actOnUnpaidWithdrawal({ db, orderId, actor, nowMs, sendCascade, sumup, action: 'email' }))
       .toEqual({ status: sends ? 'sent' : 'paid_before_withdrawal' });
     expect(paid).toBe(true);
     expect(sendCascade).toHaveBeenCalledTimes(sends ? 1 : 0);
     const order = (await ref.get()).data();
     expect(order).toMatchObject({
-      paymentStatus: 'paid', submissionStatus: sends ? 'withdrawn' : 'submitted',
+      paymentStatus: sends ? 'charge_failed' : 'paid', submissionStatus: sends ? 'withdrawn' : 'submitted',
       unpaidWithdrawal: { status: sends ? 'sent' : 'paid_before_withdrawal' },
     });
     const event = (await ref.collection('events').doc('payment-after-withdrawal-intent').get()).data();
-    if (phase === 'claimed') {
+    if (phase === 'final_read') {
+      expect(event).toBeUndefined();
+    } else if (phase === 'claimed') {
       expect(order.unpaidWithdrawal.sendIntentId).toBeUndefined();
       expect(order.submissionCharge.dunning.closeReason).toBe('checkout_payment');
       expect(event).toBeUndefined();
@@ -150,6 +164,35 @@ describe('unpaid application withdrawal', () => {
       expect(event?.eventType).toBe('payment_after_withdrawal_intent');
     }
     expect(order.refundStatus).toBeUndefined();
+  });
+
+  it.each(['expired', 'paid', 'failed', 'charge_in_flight'])('checks the native payment source before sending (%s)', async outcome => {
+    const { db, ref, setup } = fixture();
+    await setup();
+    await markUnpaidWithdrawalDue({ db, orderId, nowMs });
+    if (outcome === 'charge_in_flight') {
+      await db.collection('assisted_application_payment_secrets').doc(orderId).set({ charge: { leaseUntil: nowMs + 1000 } });
+    }
+    let checkoutStatus = 'PENDING';
+    const sumup = {
+      retrieve: vi.fn(async () => ({ id: 'checkout-test', status: checkoutStatus,
+        checkout_reference: orderId, amount: 5.99, currency: 'EUR' })),
+      deactivate: vi.fn(async () => {
+        if (outcome === 'failed') throw new Error('timeout');
+        checkoutStatus = outcome === 'paid' ? 'PAID' : 'EXPIRED';
+      }),
+    };
+    const sendCascade = vi.fn(async () => {
+      expect(checkoutStatus).toBe('EXPIRED');
+      return { sent: [{}], failed: [] };
+    });
+    await actOnUnpaidWithdrawal({ db, orderId, actor, nowMs, sendCascade, sumup, action: 'email' });
+    expect(sendCascade).toHaveBeenCalledTimes(outcome === 'expired' ? 1 : 0);
+    const order = (await ref.get()).data();
+    expect(order.unpaidWithdrawal.status).toBe(outcome === 'expired' ? 'sent' : outcome === 'paid' ? 'paid_before_withdrawal' : 'due');
+    if (outcome === 'paid') expect(order.paymentStatus).toBe('paid');
+    if (outcome === 'failed') expect(order.unpaidWithdrawal.deactivationFailedAt).toBe(nowMs);
+    if (outcome === 'charge_in_flight') expect(sumup.retrieve).not.toHaveBeenCalled();
   });
 
   async function ambiguousWithdrawal() {

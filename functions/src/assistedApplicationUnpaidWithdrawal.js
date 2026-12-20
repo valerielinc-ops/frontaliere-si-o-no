@@ -1,6 +1,7 @@
+import { deactivateSumUpCheckout, retrieveSumUpCheckout } from './sumupAssistedApplicationCore.js';
 import { randomUUID } from 'node:crypto';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
-import { ASSISTED_APPLICATIONS_COLLECTION, hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
+import { ASSISTED_APPLICATIONS_COLLECTION, ASSISTED_APPLICATION_PAYMENT_SECRETS_COLLECTION, hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
 import { FieldValue } from 'firebase-admin/firestore';
 import { candidateWithEdits } from './assistedApplicationCandidateEdits.js';
 import { recordOutboundMail } from './assistedApplicationOutboundMail.js';
@@ -74,14 +75,14 @@ function withdrawalPaymentConfirmed(order) {
   return order.paymentStatus === 'paid' || Boolean(order.paidAt && order.checkoutSessionStatus === 'completed');
 }
 
-export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCascade, nowMs }) {
+export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCascade, nowMs, sumup = { deactivate: deactivateSumUpCheckout, retrieve: retrieveSumUpCheckout } }) {
   const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
   const flowRef = ref.collection('automation').doc('flow');
   const draftRef = ref.collection('ai_drafts').doc('current');
-  function closeAsPaid(transaction, patch = {}) {
+  function closeAsPaid(transaction, patch = {}, closeReason = 'payment_confirmed') {
     transaction.set(ref, {
       unpaidWithdrawal: { ...patch, status: 'paid_before_withdrawal', closedAt: nowMs, by: actor },
-      submissionCharge: { dunning: { closedAt: nowMs, closeReason: 'payment_confirmed' } },
+      submissionCharge: { dunning: { closedAt: nowMs, closeReason } },
     }, { merge: true });
     return { status: 'paid_before_withdrawal' };
   }
@@ -175,18 +176,65 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
       return { status: current?.unpaidWithdrawal?.status || 'not_due' };
     }
     if (withdrawalPaymentConfirmed(current)) return closeAsPaid(transaction);
+    const secrets = (await transaction.get(db.collection(ASSISTED_APPLICATION_PAYMENT_SECRETS_COLLECTION).doc(orderId))).data();
+    const charge = secrets?.charge;
+    if (Number(charge?.leaseUntil) > nowMs || charge?.phase === 'putting'
+      || ['charging', 'unknown'].includes(current.submissionCharge?.status)
+      || current.checkoutSessionStatus === 'creating') {
+      transaction.set(ref, { unpaidWithdrawal: { status: 'due' } }, { merge: true });
+      return { status: 'payment_in_progress' };
+    }
     transaction.set(ref, { unpaidWithdrawal: {
       status: 'sending', sendingAt: nowMs, sendIntentAt: nowMs, sendIntentId: intentId,
     } }, { merge: true });
-    return { status: 'sending', sendIntentId: intentId };
+    return { status: 'sending', sendIntentId: intentId, checkoutId: current.sumupCheckoutId || null,
+      unsupportedCheckout: Boolean(current.stripeCheckoutSessionId || current.stripeSessionId) && current.paymentProvider !== 'sumup' };
   });
   if (intent.sendIntentId !== intentId) return intent;
+  let checkoutResult = intent.unsupportedCheckout ? 'failed' : 'closed';
+  if (intent.checkoutId) {
+    try {
+      let checkout = await sumup.retrieve(intent.checkoutId);
+      if (checkout?.id === intent.checkoutId && checkout.status !== 'EXPIRED' && checkout.status !== 'PAID') {
+        try {
+          await sumup.deactivate(intent.checkoutId);
+        } catch {
+          checkoutResult = 'failed';
+        }
+        checkout = await sumup.retrieve(intent.checkoutId);
+      }
+      const transactions = Array.isArray(checkout?.transactions) ? checkout.transactions : [];
+      if (checkout?.id !== intent.checkoutId) checkoutResult = 'failed';
+      else if (checkout.status === 'PAID') {
+        const { applyAssistedApplicationSumUpCheckout } = await import('./assistedApplicationSumupWebhook.js');
+        await applyAssistedApplicationSumUpCheckout(checkout, { db: () => db });
+        checkoutResult = 'payment';
+      } else if (transactions.some(entry => ['PENDING', 'SUCCESSFUL'].includes(entry.status))) checkoutResult = 'payment';
+      else if (checkout.status !== 'EXPIRED') checkoutResult = 'failed';
+    } catch {
+      checkoutResult = 'failed';
+    }
+  }
+  // SumUp confirms EXPIRED before sending. No replacement checkout or saved-card attempt can start under this intent.
   const cancelled = await db.runTransaction(async transaction => {
     const current = (await transaction.get(ref)).data();
     if (current?.unpaidWithdrawal?.status !== 'sending' || current.unpaidWithdrawal.sendIntentId !== intentId) {
       return { status: current?.unpaidWithdrawal?.status || 'not_due' };
     }
-    return withdrawalPaymentConfirmed(current) ? closeAsPaid(transaction) : null;
+    if (withdrawalPaymentConfirmed(current)) return closeAsPaid(transaction);
+    if (checkoutResult === 'payment') {
+      closeAsPaid(transaction, {}, 'payment_in_progress');
+      return { status: 'payment_in_progress' };
+    }
+    if (checkoutResult === 'failed' || (current.sumupCheckoutId || null) !== intent.checkoutId) {
+      transaction.set(ref, { unpaidWithdrawal: {
+        status: 'due', deactivationFailedAt: nowMs, sendIntentId: FieldValue.delete(), sendIntentAt: FieldValue.delete(),
+      } }, { merge: true });
+      transaction.set(ref.collection('events').doc(`withdrawal-deactivation-failed-${intentId}`),
+        buildAssistedApplicationEvent('unpaid_withdrawal_deactivation_failed', { at: nowMs, by: actor }));
+      return { status: 'deactivation_failed' };
+    }
+    return null;
   });
   if (cancelled) return cancelled;
   let status = 'unknown';
