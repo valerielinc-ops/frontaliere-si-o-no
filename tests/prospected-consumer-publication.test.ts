@@ -113,10 +113,10 @@ vi.mock('../scripts/lib/prospector/spec-crawler.mjs', async (importOriginal) => 
       });
       // Separate compatibility boundary: an old unmarked row must not become
       // reported just because a plausible legacy alias survived in storage.
-      return fixture.legacyAliasOnly ? rows.map(row => {
+      return fixture.legacyAliasOnly ? actual.copySpecFetchMetadata(rows.map(row => {
         const { postingDateSource: _marker, postedDate: _posted, datePosted: _date, ...rest } = row;
         return { ...rest, postedAt: '2026-09-01', postedDate: '2026-09-01' };
-      }) : rows;
+      }), rows) : rows;
     },
   };
 });
