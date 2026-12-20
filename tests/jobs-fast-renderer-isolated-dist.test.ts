@@ -292,28 +292,19 @@ describe('fast publisher isolated renderer dist', () => {
         canton: 'TI',
       }],
     };
-    const { root, distDir } = makeRoot({}, [archive]);
+    const { root } = makeRoot({}, [archive]);
+    const distDir = path.join(root, 'dist');
     const canonicalPath = buildCanonicalJobDetailPath('it', 'ZH', italianSlug);
     const mirrorPath = buildCanonicalJobDetailPath('it', 'TI', italianSlug);
     const bridgePath = buildCanonicalJobDetailPath('it', 'ZH', englishSlug);
     writeAllKnownJobSlugs({
       [italianSlug]: { it: canonicalPath.replace(/\/+$/, '') },
     }, root);
-    const receiptFile = path.join(root, 'tmp', 'render-receipt.json');
-    process.env.JOBS_FAST_DIST_DIR = distDir;
-    process.env.JOBS_FAST_RESULT_FILE = receiptFile;
-
     const { jobRenderer, employerRenderer, signals } = await loadBuildModules();
     await employerRenderer.employerProfilePagesPlugin(root, {
       metadataOnlySlugs: ['example-ag'],
     }).closeBundle();
-    const renderer = jobRenderer.jobsSeoPagesPlugin(root, {
-      activeJobIds: [],
-      fastLaneVisibleJobIdsByLocale: { it: [], en: [], de: [], fr: [] },
-      fastLaneDistDir: distDir,
-      fastLane: true,
-      fastLaneResultFile: receiptFile,
-    });
+    const renderer = jobRenderer.jobsSeoPagesPlugin(root);
     await (renderer.closeBundle as () => Promise<void>).call(renderer);
     await expect(signals.jobsSeoPagesFlushed).resolves.toBeUndefined();
 
