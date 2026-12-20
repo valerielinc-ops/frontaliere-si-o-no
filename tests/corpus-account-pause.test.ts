@@ -37,8 +37,7 @@ type WorkflowContract = {
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SWITCH = join(ROOT, 'scripts/ci/lib/corpus-account-pause.mjs');
 const PAUSE_GUARD = "steps.corpus_pause.outputs.paused != 'true'";
-const PAUSE_EXPLICITLY_UNPAUSED = "steps.corpus_pause.outputs.paused == 'false'";
-const PAUSE_CHECK_SUCCEEDED = "steps.corpus_pause.outcome == 'success'";
+const EXPLICIT_PAUSE_AND = /steps\.corpus_pause\.outcome\s*==\s*'success'\s*&&\s*steps\.corpus_pause\.outputs\.paused\s*==\s*'false'/u;
 
 function readWorkflow(relativePath: string): { source: string; document: Workflow } {
   const source = readFileSync(join(ROOT, relativePath), 'utf8');
@@ -412,8 +411,8 @@ describe('corpus account pause switch', () => {
     }
     for (const name of contract.corpus.explicitFalseNames ?? []) {
       const condition = String(findStep(contract.file, contract.corpus.job, name).if ?? '');
-      expect(condition, `${contract.file} / ${name}`).toContain(PAUSE_CHECK_SUCCEEDED);
-      expect(condition, `${contract.file} / ${name}`).toContain(PAUSE_EXPLICITLY_UNPAUSED);
+      expect(condition, `${contract.file} / ${name}`).toMatch(EXPLICIT_PAUSE_AND);
+      expect(condition, `${contract.file} / ${name}`).not.toMatch(/\|\|/u);
       expect(condition, `${contract.file} / ${name}`).not.toContain(PAUSE_GUARD);
     }
     for (const name of contract.corpus.unguarded ?? []) {
@@ -428,7 +427,7 @@ describe('corpus account pause switch', () => {
     }
   });
 
-  it('L0 corpus work requires a successful pause check that explicitly says false', () => {
+  it('L0 pause check fails closed when the helper errors or returns an invalid state', () => {
     const file = '.github/workflows/loop-l0-data-truth.yml';
     const pauseCheck = findStep(file, 'audit', 'Check corpus account pause');
     expect(pauseCheck.if).toBe('always()');
@@ -436,18 +435,9 @@ describe('corpus account pause switch', () => {
 
     for (const name of workflowContracts.find((contract) => contract.file === file)?.corpus.explicitFalseNames ?? []) {
       const condition = String(findStep(file, 'audit', name).if ?? '');
-      expect(condition, name).toContain(PAUSE_EXPLICITLY_UNPAUSED);
-      expect(condition, name).toContain(PAUSE_CHECK_SUCCEEDED);
+      expect(condition, name).toMatch(EXPLICIT_PAUSE_AND);
+      expect(condition, name).not.toMatch(/\|\|/u);
       expect(condition, name).not.toContain(PAUSE_GUARD);
-    }
-
-    // Missing output, an unknown value, or a failed pause step cannot satisfy
-    // both conditions, even if a failed step happened to write an output.
-    for (const output of ['', 'null', 'true', undefined]) {
-      expect(output, 'only an explicit false output authorizes L0 work').not.toBe('false');
-    }
-    for (const outcome of ['failure', 'cancelled', undefined]) {
-      expect(outcome, 'only a successful pause step authorizes L0 work').not.toBe('success');
     }
   });
 
