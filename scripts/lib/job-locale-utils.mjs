@@ -156,6 +156,42 @@ export function detectTextLocale(value = '', fallback = 'it') {
   return detectLanguageWithConfidence(clean, fallback);
 }
 
+export function normalizeLocalizedValue(value = '') {
+  return String(value || '').trim().toLowerCase();
+}
+
+export function shouldDropLocalizedValue({
+  value,
+  locale,
+  sourceLocale,
+  sourceValue,
+  minCharsForDetection = 0,
+  minConfidence = 0.35,
+  checkScoreRatio = false,
+  // Allows callers to swap in a value-tuned detector (e.g. detectJobTitleLocaleDetails
+  // for short titles, which detectTextLocale — a prose/trigram detector — under-scores).
+  detect = detectTextLocale,
+}) {
+  const clean = String(value || '').trim();
+  if (!clean || locale === sourceLocale) return false;
+  if (sourceValue && normalizeLocalizedValue(clean) === normalizeLocalizedValue(sourceValue)) return true;
+  if (clean.length < minCharsForDetection) return false;
+  const detected = detect(clean, sourceLocale);
+  if (detected.confidence >= minConfidence && detected.lang !== locale) return true;
+  // For substantial content with mixed-language text (e.g. partial translations where only
+  // the heading was translated but the body stayed in source language), standard confidence
+  // may be too low. Use score ratio: if source-language score dominates target-language score
+  // by 2x, the content is overwhelmingly in the wrong language.
+  if (checkScoreRatio && detected.scores) {
+    const sourceScore = detected.scores[sourceLocale] ?? 0;
+    const targetScore = detected.scores[locale] ?? 0;
+    if (sourceScore > 0 && targetScore > 0 && detected.lang !== locale && sourceScore > targetScore * 1.5) {
+      return true;
+    }
+  }
+  return false;
+}
+
 // Confidence bar under which a fresh detection may NOT overrule the sourceLang
 // already stored on a job. The cross-locale contamination check imports this
 // value from here too, so the two guards cannot drift.

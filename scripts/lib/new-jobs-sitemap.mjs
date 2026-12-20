@@ -163,10 +163,11 @@ export function mergeNewJobsSitemap(liveXml, newBlocks, { removeLocs = [], nowMs
  * share the fix is measured on.
  */
 export function createNewJobsCoverage() {
-  const summary = { inWindow: 0, listed: 0, sourceLocaleOnly: 0, excluded: {} };
+  const summary = { inWindow: 0, listed: 0, sourceLocaleOnly: 0, pendingLocales: { it: 0, en: 0, de: 0, fr: 0 }, excluded: {} };
   return {
-    record({ listed, sourceLocaleOnly = false, reason = 'unknown' }) {
+    record({ listed, sourceLocaleOnly = false, pendingLocales = [], reason = 'unknown' }) {
       summary.inWindow++;
+      for (const locale of pendingLocales) summary.pendingLocales[locale]++;
       if (listed) {
         summary.listed++;
         if (sourceLocaleOnly) summary.sourceLocaleOnly++;
@@ -175,7 +176,7 @@ export function createNewJobsCoverage() {
       }
     },
     summary() {
-      return { ...summary, excluded: { ...summary.excluded } };
+      return { ...summary, pendingLocales: { ...summary.pendingLocales }, excluded: { ...summary.excluded } };
     },
   };
 }
@@ -187,5 +188,6 @@ export function formatNewJobsCoverageLog(summary, windowHours = NEW_JOBS_WINDOW_
     .map(([reason, count]) => `${reason}:${count}`)
     .join(',');
   const eligible = summary.inWindow - (summary.excluded.thinDescription ?? 0);
-  return `[new-jobs-sitemap] window=${windowHours}h inWindow=${summary.inWindow} eligible=${eligible} listed=${summary.listed} sourceLocaleOnly=${summary.sourceLocaleOnly} excluded={${excluded}}`;
+  const pending = Object.entries(summary.pendingLocales).map(([locale, count]) => `${locale}:${count}`).join(',');
+  return `[new-jobs-sitemap] window=${windowHours}h inWindow=${summary.inWindow} eligible=${eligible} listed=${summary.listed} sourceLocaleOnly=${summary.sourceLocaleOnly} excluded={${excluded}} pendingLocales={${pending}}`;
 }
