@@ -186,12 +186,12 @@
     },
     {
       "id": "implenia-13c7ac911508",
-      "slug": "vertragsmanager-w-m-d-80-100-implenia-opfikon",
+      "slug": "responsabile-contratti-m-f-d-80-100-implenia-opfikon",
       "slugByLocale": {
-        "it": "vertragsmanager-w-m-d-80-100-implenia-opfikon",
-        "en": "vertragsmanager-w-m-d-80-100-implenia-opfikon",
+        "it": "responsabile-contratti-m-f-d-80-100-implenia-opfikon",
+        "en": "contract-manager-m-f-d-80-100-implenia-opfikon",
         "de": "vertragsmanager-w-m-d-80-100-implenia-ch",
-        "fr": "vertragsmanager-w-m-d-80-100-implenia-opfikon"
+        "fr": "responsable-des-contrats-h-f-d-80-100-implenia-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -236,11 +236,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "vertragsmanager-w-m-d-80-100-implenia-ch"
+        "vertragsmanager-w-m-d-80-100-implenia-ch",
+        "vertragsmanager-w-m-d-80-100-implenia-opfikon"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "vertragsmanager-w-m-d-80-100-implenia-ch"
+          "vertragsmanager-w-m-d-80-100-implenia-ch",
+          "vertragsmanager-w-m-d-80-100-implenia-opfikon"
+        ],
+        "en": [
+          "vertragsmanager-w-m-d-80-100-implenia-opfikon"
+        ],
+        "fr": [
+          "vertragsmanager-w-m-d-80-100-implenia-opfikon"
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:28.049Z",

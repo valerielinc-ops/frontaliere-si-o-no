@@ -2992,12 +2992,12 @@
     },
     {
       "id": "concordia-cf1b9f31cff7",
-      "slug": "cloud-platform-engineer-azure-amp-kubernetes-w-m-d-80-100-concordia-luzern",
+      "slug": "ingegnere-della-piattaforma-cloud-azure-e-kubernetes-m-f-d-80-100-concordia-luzern",
       "slugByLocale": {
-        "it": "cloud-platform-engineer-azure-amp-kubernetes-w-m-d-80-100-concordia-luzern",
+        "it": "ingegnere-della-piattaforma-cloud-azure-e-kubernetes-m-f-d-80-100-concordia-luzern",
         "en": "cloud-platform-engineer-azure-amp-kubernetes-w-m-d-80-100-concordia-luzern",
         "de": "cloud-platform-engineer-azure-amp-kubernetes-w-m-d-80-100-concordia-luzern",
-        "fr": "cloud-platform-engineer-azure-amp-kubernetes-w-m-d-80-100-concordia-luzern"
+        "fr": "ingenieur-e-de-plateforme-cloud-azure-et-kubernetes-h-f-x-80-100-concordia-luzern"
       },
       "company": "Concordia",
       "companyKey": "concordia",
@@ -3059,7 +3059,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T09:24:24.585Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "cloud-platform-engineer-azure-amp-kubernetes-w-m-d-80-100-concordia-luzern"
+        ],
+        "fr": [
+          "cloud-platform-engineer-azure-amp-kubernetes-w-m-d-80-100-concordia-luzern"
+        ]
+      }
     },
     {
       "id": "concordia-074ef32190fc",

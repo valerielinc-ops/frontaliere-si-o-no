@@ -8,7 +8,7 @@
       "slug": "sistemista-microsoft-ofible-locarno",
       "slugByLocale": {
         "it": "sistemista-microsoft-ofible-locarno",
-        "en": "sistemista-microsoft-ofible-locarno",
+        "en": "microsoft-systemist-officine-idroelettriche-di-blenio-ofible-locarno",
         "de": "sistemista-microsoft-ofible-locarno",
         "fr": "sistemista-microsoft-ofible-locarno"
       },
@@ -65,16 +65,21 @@
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:09:24.051Z"
+      "firstSeenAt": "2026-12-20T09:09:24.051Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "sistemista-microsoft-ofible-locarno"
+        ]
+      }
     },
     {
       "id": "ofible-e02015c02bf17e02",
       "slug": "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno",
       "slugByLocale": {
         "it": "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno",
-        "en": "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno",
-        "de": "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno",
-        "fr": "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno"
+        "en": "mechatronics-a-or-maintenance-machine-officine-idroelettriche-di-blenio-ofible-locarno",
+        "de": "mechatronik-a-oder-wartungsmaschine-officine-idroelettriche-di-blenio-ofible-locarno",
+        "fr": "mecatronique-ou-machine-d-entretien-officine-idroelettriche-di-blenio-ofible-locarno"
       },
       "company": "Officine idroelettriche di Blenio (Ofible)",
       "companyKey": "ofible",
@@ -128,7 +133,18 @@
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:09:14.031Z"
+      "firstSeenAt": "2026-12-20T09:09:14.031Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno"
+        ],
+        "de": [
+          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno"
+        ],
+        "fr": [
+          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno"
+        ]
+      }
     },
     {
       "id": "ofible-2b0c7e6ebcb4ff8f",

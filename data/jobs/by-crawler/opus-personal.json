@@ -12671,12 +12671,12 @@
     },
     {
       "id": "opus-personal-b6c00550f11a",
-      "slug": "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-opus-personal-ag-zweigniederlassung-altdorf",
+      "slug": "meccanico-a-di-produzione-meccanico-a-operatore-trice-di-macchine-convenzionali-a-afc-100-opus-personal-ag",
       "slugByLocale": {
-        "it": "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-opus-personal-ag-zweigniederlassung-altdorf",
-        "en": "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-opus-personal-ag-zweigniederlassung-altdorf",
+        "it": "meccanico-a-di-produzione-meccanico-a-operatore-trice-di-macchine-convenzionali-a-afc-100-opus-personal-ag",
+        "en": "production-mechanic-mechanic-machine-operator-conventional-a-efz-100-opus-personal-ag-zweigniederlassung-altdorf-be-bern",
         "de": "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-be-bern-opus",
-        "fr": "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-opus-personal-ag-zweigniederlassung-altdorf"
+        "fr": "mecanicien-de-production-mecanicien-operateur-de-machine-conventionnel-a-efz-100-opus-personal-ag-zweigniederlassung"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -12721,11 +12721,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-be-bern-opus"
+        "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-be-bern-opus",
+        "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-opus-personal-ag-zweigniederlassung-altdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-be-bern-opus"
+          "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-be-bern-opus",
+          "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-opus-personal-ag-zweigniederlassung-altdorf"
+        ],
+        "en": [
+          "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-opus-personal-ag-zweigniederlassung-altdorf"
+        ],
+        "fr": [
+          "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-opus-personal-ag-zweigniederlassung-altdorf"
         ]
       },
       "firstSeenAt": "2026-12-16T23:18:06.308Z",

@@ -1524,7 +1524,7 @@
       "slug": "lindt-chocolate-consulente-40-60-lindt-sprungli-olten",
       "slugByLocale": {
         "it": "lindt-chocolate-consulente-40-60-lindt-sprungli-olten",
-        "en": "lindt-chocolate-advisor-40-60-lindt-spruengli-olten",
+        "en": "lindt-chocolate-consultant-40-60-lindt-sprungli-olten",
         "de": "lindt-chocolate-advisor-40-60-lindt-spruengli-olten",
         "fr": "lindt-chocolate-conseiller-40-60-lindt-sprungli-olten"
       },
@@ -1580,12 +1580,16 @@
         ],
         "de": [
           "lindt-chocolate-advisor-40-60-lindt-sprungli-olten"
+        ],
+        "en": [
+          "lindt-chocolate-advisor-40-60-lindt-spruengli-olten"
         ]
       },
       "previousSlugs": [
         "lindt-chocolate-advisor-40-60-lindt-spruengli-olten",
         "lindt-chocolate-advisor-40-60-lindt-sprungli-olten"
       ],
+      "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:44:43.518Z",
       "salaryMin": 46500,
       "salaryMax": 71100,
@@ -1602,8 +1606,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:43:44.379Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lindt-spruengli-34198a5eb3bd",
