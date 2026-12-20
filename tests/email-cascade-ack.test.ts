@@ -247,9 +247,9 @@ describe('email cascade provider ack contract', () => {
   it.each([
     {
       provider: 'mailjet',
-      fallback: 'mailgun',
+      fallback: 'cloudflare',
       endpoint: 'api.mailjet.com/v3.1/send',
-      env: { MAILJET_API_KEY: 'key', MAILJET_SECRET_KEY: 'secret', MAILGUN_API_KEY: 'key', MAILGUN_DOMAIN: 'example.com' },
+      env: { MAILJET_API_KEY: 'key', MAILJET_SECRET_KEY: 'secret', CF_API_TOKEN: 'token', CF_ACCOUNT_ID: 'account' },
       body: { Messages: [{ Status: 'error', Errors: [{ ErrorMessage: 'rejected' }] }] },
     },
     {
@@ -261,9 +261,9 @@ describe('email cascade provider ack contract', () => {
     },
     {
       provider: 'cloudflare',
-      fallback: 'mailjet',
+      fallback: 'resend',
       endpoint: 'api.cloudflare.com/client/v4/accounts/account/email/sending/send',
-      env: { CF_API_TOKEN: 'token', CF_ACCOUNT_ID: 'account', MAILJET_API_KEY: 'key', MAILJET_SECRET_KEY: 'secret' },
+      env: { CF_API_TOKEN: 'token', CF_ACCOUNT_ID: 'account', RESEND_API_KEY: 'key' },
       body: { success: false, errors: [{ code: 400, message: 'rejected' }] },
     },
   ])('$provider payload rejection is definite when consent stops the fallback', async ({ provider, fallback, endpoint, env, body }) => {
