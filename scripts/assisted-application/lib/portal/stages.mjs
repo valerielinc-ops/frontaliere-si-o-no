@@ -272,6 +272,16 @@ function workdayApplicationFormOwnerKey(control) {
   return frame === null || !formId ? '' : `${frame}\u0000${formId}`;
 }
 
+export function workdayRouteContinuityKey(value) {
+  const route = workdayJobRoute(value);
+  return route ? JSON.stringify([route.origin, route.basePath, route.search]) : '';
+}
+
+function selectedWorkdayPostingMatches(postingUrl, currentRoute) {
+  const selected = workdayJobRoute(postingUrl);
+  return Boolean(selected && currentRoute && sameWorkdayJobRoute(selected, currentRoute));
+}
+
 function workdayApplicationFormSurface(snapshot, {
   url = snapshot?.url,
   applyUrl = '',
