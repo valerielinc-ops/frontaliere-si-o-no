@@ -911,9 +911,9 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     try {
-      const closeBundle = weeklyEmployersPlugin(rootDir).closeBundle;
-      if (typeof closeBundle !== 'function') throw new Error('weekly-employers closeBundle hook is missing');
-      await closeBundle();
+      const plugin = weeklyEmployersPlugin(rootDir);
+      if (typeof plugin.closeBundle !== 'function') throw new Error('weekly-employers closeBundle hook is missing');
+      await plugin.closeBundle();
 
       const cantonPath = buildCantonEmployersPath('de', 'zurich');
       const emittedBridge = path.join(rootDir, 'dist', cantonPath.replace(/^\/+/, ''), 'index.html');
