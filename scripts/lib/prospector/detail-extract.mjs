@@ -123,9 +123,9 @@ function configuredCountryCode(value, aliases) {
     return ISO_ALPHA2_COUNTRY_CODES.has(code) ? code : '';
   }
   if (!raw || !aliases || typeof aliases !== 'object' || Array.isArray(aliases)) return '';
-  const wanted = normalizedSourceCountryLabel(raw);
+  const wanted = normalizedLabel(raw);
   const codes = [...new Set(Object.entries(aliases)
-    .filter(([alias]) => normalizedSourceCountryLabel(alias) === wanted)
+    .filter(([alias]) => normalizedLabel(alias) === wanted)
     .map(([, code]) => String(code || '').trim().toUpperCase()))];
   return codes.length === 1 && ISO_ALPHA2_COUNTRY_CODES.has(codes[0]) ? codes[0] : '';
 }

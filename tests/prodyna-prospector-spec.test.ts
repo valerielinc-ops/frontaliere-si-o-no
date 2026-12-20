@@ -202,6 +202,28 @@ it('keeps a normalized Division map collision unknown and fail-closed', () => {
   expect(detail.sourceCountryEvidence).toEqual({ status: 'unknown' });
 });
 
+it('accent-folds configured aliases when reconciling source country evidence', () => {
+  const url = `${origin}/jobs/cote-divoire-alias`;
+  const candidate: TestCandidate = {
+    title: 'Senior Engineer Abidjan',
+    location: 'Abidjan',
+    division: "PRODYNA - Côte d'Ivoire",
+    schemaCountryCode: "Côte d'Ivoire",
+  };
+  const detail = extractRuntimeDetailFields({
+    companyKey: 'prodyna-com',
+    detailLocationLabel: 'Location',
+    detailLocationMetadataClass: 'meta-item',
+    detailCountryLabel: 'Division',
+    detailCountryMap: { "PRODYNA - Côte d'Ivoire": 'CI' },
+    detailCountryAliases: { "Cote d'Ivoire": 'CI' },
+  }, detailHtml({ url, ...candidate }), url);
+
+  expect(detail.authoritativeLocationConflict).not.toBe(true);
+  expect(detail.sourceCountryEvidence).toEqual({ status: 'resolved', countryCode: 'CI' });
+  expect(detail.addressCountry).toBe('CI');
+});
+
 const invalidSourceCandidates: Array<[string, TestCandidate]> = [
   ['missing Division', {
     title: 'Unclassified source candidate', division: null, location: 'Vienna', schemaCountryCode: 'AT',
