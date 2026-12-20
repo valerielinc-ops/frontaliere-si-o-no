@@ -4627,11 +4627,15 @@ interface PluginResult {
   degradedMode: boolean;
 }
 
-export function weeklyEmployersPlugin(rootDir: string): Plugin {
-  return {
+export type WeeklyEmployersPlugin = Omit<Plugin, 'closeBundle'> & {
+  closeBundle: () => Promise<void>;
+};
+
+export function weeklyEmployersPlugin(rootDir: string): WeeklyEmployersPlugin {
+  const plugin = {
     name: 'weekly-employers-pages',
     apply: 'build',
-    async closeBundle() {
+    closeBundle: async () => {
       if (process.env.SKIP_WEEKLY_EMPLOYERS === '1') {
         console.log(
           '\x1b[33m[weekly-employers]\x1b[0m Skipped (SKIP_WEEKLY_EMPLOYERS=1)',
@@ -4828,7 +4832,8 @@ ${urlEntries}
       // WEEKLY_EMPLOYERS_PROFILE=0.
       __weProfPrint();
     },
-  };
+  } satisfies Plugin;
+  return plugin;
 }
 
 /**
