@@ -55,16 +55,17 @@ export function selectEmployerProfileInventory(jobs, resolveCanton) {
 }
 
 /**
- * Select the all-canton, live stable-ID winners and their route-owner map.
- * The route map includes thin winners, while `jobs` contains only source-text
- * eligible candidates that own at least one locale route.
+ * Select the one active-detail listing winner per stable identity and retain
+ * the renderer's `(canton, locale, slug)` route owners. Consumers that derive
+ * a locale-specific list can filter this inventory by its route owner without
+ * importing the employer profile's separate description floor.
  *
  * @template {import('../../services/jobBoardInventory.ts').ListingInventoryJob} T
  * @param {readonly T[] | null | undefined} jobs
  * @param {(job: T & { id: string, slug: string }) => string} resolveCanton
  * @returns {{ jobs: (T & { id: string, slug: string })[], routeOwners: Map<string, T & { id: string, slug: string }> }}
  */
-export function selectEmployerProfileInventoryWithRouteOwners(jobs, resolveCanton) {
+export function selectActiveJobDetailInventoryWithRouteOwners(jobs, resolveCanton) {
   const candidates = [];
   for (const job of Array.isArray(jobs) ? jobs : []) {
     if (!isActiveJobDetailInventoryCandidate(job)) continue;
@@ -81,6 +82,22 @@ export function selectEmployerProfileInventoryWithRouteOwners(jobs, resolveCanto
     resolveCanton,
     localizedActiveJobSlug,
   );
+  return { jobs: stableIdWinners, routeOwners };
+}
+
+/**
+ * Select the all-canton, live stable-ID winners and their route-owner map.
+ * The route map includes thin winners, while `jobs` contains only source-text
+ * eligible candidates that own at least one locale route.
+ *
+ * @template {import('../../services/jobBoardInventory.ts').ListingInventoryJob} T
+ * @param {readonly T[] | null | undefined} jobs
+ * @param {(job: T & { id: string, slug: string }) => string} resolveCanton
+ * @returns {{ jobs: (T & { id: string, slug: string })[], routeOwners: Map<string, T & { id: string, slug: string }> }}
+ */
+export function selectEmployerProfileInventoryWithRouteOwners(jobs, resolveCanton) {
+  const { jobs: stableIdWinners, routeOwners } =
+    selectActiveJobDetailInventoryWithRouteOwners(jobs, resolveCanton);
   // Match jobsSeoPagesPlugin: stable-ID ownership is decided among active
   // detail/listing candidates before the winner's sitemap-content eligibility
   // is applied. Otherwise an older duplicate with a longer description could
@@ -90,6 +107,20 @@ export function selectEmployerProfileInventoryWithRouteOwners(jobs, resolveCanto
     isEmployerProfileLocaleRouteOwner(job, locale, resolveCanton, routeOwners)
   )));
   return { jobs: jobsWithOwnedLocale, routeOwners };
+}
+
+/**
+ * Employer profile caller for the shared active-detail route ownership rule.
+ *
+ * @template {import('../../services/jobBoardInventory.ts').ListingInventoryJob} T
+ * @param {T & { id: string, slug: string }} job
+ * @param {'it' | 'en' | 'de' | 'fr'} locale
+ * @param {(job: T & { id: string, slug: string }) => string} resolveCanton
+ * @param {ReadonlyMap<string, T & { id: string, slug: string }>} routeOwners
+ * @returns {boolean}
+ */
+export function isEmployerProfileLocaleRouteOwner(job, locale, resolveCanton, routeOwners) {
+  return isActiveJobDetailLocaleRouteOwner(job, locale, resolveCanton, routeOwners);
 }
 
 /**
@@ -103,7 +134,7 @@ export function selectEmployerProfileInventoryWithRouteOwners(jobs, resolveCanto
  * @param {ReadonlyMap<string, T & { id: string, slug: string }>} routeOwners
  * @returns {boolean}
  */
-export function isEmployerProfileLocaleRouteOwner(job, locale, resolveCanton, routeOwners) {
+export function isActiveJobDetailLocaleRouteOwner(job, locale, resolveCanton, routeOwners) {
   return routeOwners.get(activeJobPathOwnerKey(
     resolveCanton(job),
     locale,
