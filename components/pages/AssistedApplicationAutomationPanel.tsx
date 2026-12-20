@@ -38,6 +38,7 @@ const STATE_LABELS: Record<string, string> = {
 
 // Owner flags with no dedicated acknowledgement field: acknowledged by name.
 const OTHER_OWNER_FLAGS: Record<string, string> = {
+  paper_only: 'Non è un bando solo cartaceo',
   no_posting: 'Testo dell’annuncio non recuperato: ho verificato l’annuncio, procedi',
   channel_unknown: 'Canale di candidatura sconosciuto: il candidato completerà sul portale, procedi',
 };
@@ -147,27 +148,7 @@ const PORTAL_STOP_LABELS: Record<string, string> = {
   whatsapp: 'candidatura solo via WhatsApp: con un link PastaHR (https) «Riprova l’invio automatico» la chiude mandando il link al candidato per email, altrimenti «Affida al candidato»',
 };
 
-const LOSONE_DOCUMENT_CHECKLIST: AutomationRequestedDocumentView[] = [
-  { id: 'handwritten_letter', label: 'Lettera manoscritta con termine di disponibilità', kind: 'other', keywords: [], required: true, quote: '', instructions: 'Ricopia a mano la bozza mostrata nella pagina, completa il termine di disponibilità e aggiungi una scansione leggibile. La scansione resta su questo dispositivo e viene unita al PDF nel browser.', delivery: 'offline', localOnly: true, exemptions: ['municipal_employee'] },
-  { id: 'curriculum_vitae', label: 'Curriculum vitae', kind: 'other', keywords: [], required: true, quote: '', instructions: '', delivery: 'service', exemptions: ['municipal_employee'] },
-  { id: 'certificati_di_studio_con_note', label: 'Certificati di studio (con note)', kind: 'other', keywords: [], required: true, quote: '', instructions: 'Carica scansioni leggibili; saranno incluse nel dossier PDF da stampare.', delivery: 'upload', exemptions: ['municipal_employee'] },
-  { id: 'certificati_di_lavoro', label: 'Certificati di lavoro', kind: 'other', keywords: [], required: true, quote: '', instructions: 'Carica scansioni leggibili; saranno incluse nel dossier PDF da stampare.', delivery: 'upload', exemptions: ['municipal_employee'] },
-  { id: 'certificato_individuale_di_stato_civile', label: 'Certificato individuale di stato civile o atto di famiglia', kind: 'other', keywords: [], required: true, quote: '', instructions: 'Il certificato deve essere stato rilasciato da meno di 6 mesi. Aggiungi la scansione nella pagina protetta; i nuovi file selezionati come locali restano sul tuo dispositivo. Non è richiesto se sei domiciliato/a nel Comune di Losone.', delivery: 'offline', localOnly: true, exemptions: ['municipal_resident', 'municipal_employee'] },
-  { id: 'certificato_di_buona_condotta', label: 'Certificato di buona condotta', kind: 'other', keywords: [], required: true, quote: '', instructions: 'Richiedi al Comune di domicilio il certificato di buona condotta, distinto dall’estratto del casellario giudiziale. Deve essere stato rilasciato da meno di 6 mesi. Aggiungi la scansione nella pagina protetta; i nuovi file selezionati come locali restano sul tuo dispositivo. Non è richiesto se sei domiciliato/a nel Comune di Losone.', delivery: 'offline', localOnly: true, exemptions: ['municipal_resident', 'municipal_employee'] },
-  { id: 'estratto_del_casellario_giudiziale', label: 'Estratto del casellario giudiziale', kind: 'other', keywords: [], required: true, quote: '', instructions: 'Aggiungi l’estratto, rilasciato da meno di 6 mesi. I nuovi file selezionati come locali restano sul tuo dispositivo. È richiesto anche a chi è domiciliato/a a Losone.', delivery: 'offline', localOnly: true, exemptions: ['municipal_employee'] },
-  { id: 'questionario_sullo_stato_di_salute', label: 'Questionario sullo stato di salute', kind: 'other', keywords: [], required: true, quote: '', instructions: 'Compila il questionario ufficiale del Comune e aggiungi la scansione nella pagina protetta. I nuovi file selezionati come locali restano sul tuo dispositivo.', delivery: 'offline', localOnly: true, exemptions: ['municipal_employee'] },
-  { id: 'passport_photo', label: 'Fotografia formato passaporto', kind: 'other', keywords: [], required: true, quote: '', instructions: 'Aggiungi una fotografia recente in formato JPG o PNG. Sarà impaginata nel PDF localmente nel browser, senza caricarla sui nostri server.', delivery: 'offline', localOnly: true, exemptions: ['municipal_employee'] },
-];
-
-const LOSONE_POSTAL_SUBMISSION: PostalSubmissionView = {
-  enabled: true,
-  recipient: 'Municipio di Losone',
-  address: 'Via Municipio 7\nCasella postale 863\n6616 Losone\nSvizzera',
-  deadline: 'Entro le ore 16:00 di giovedì 12 novembre 2026',
-  envelopeMarking: 'Concorso impiegato/a amministrativo/a',
-  instructions: 'La candidatura deve pervenire al Municipio di Losone in busta chiusa entro le ore 16:00 di giovedì 12 novembre 2026. Spedisci con anticipo sufficiente perché arrivi entro la scadenza. Ricopia a mano la lettera indicata nel dossier e aggiungi gli eventuali originali cartacei richiesti dal bando. Non inserire nella busta le pagine del PDF contrassegnate come istruzioni o indice.',
-  officialFormUrl: 'https://www.losone.ch/Questionario-sullo-stato-di-salute-per-concorsi-95f1a700?i=1',
-};
+const POSTAL_SENSITIVE_DOCUMENT_RE = /\b(?:salute|gesundheit\w*|sante|health|casellario|strafregister\w*|casier|criminal|buona condotta|leumund\w*|bonne vie|good conduct|stato civile|zivilstand\w*|etat civil|civil status|marital status)\b/;
 
 const EMPTY_POSTAL_SUBMISSION: PostalSubmissionView = {
   enabled: false, recipient: '', address: '', deadline: '', envelopeMarking: '', instructions: '', officialFormUrl: '',
@@ -306,11 +287,38 @@ export default function AssistedApplicationAutomationPanel({
     setPostalSubmissionDirty(true);
     setPostalSubmission((current) => ({ ...current, [field]: value }));
   };
-  const useLosoneChecklist = () => {
+  const prefillPostalPackage = () => {
+    const proposal = draft?.postalSubmissionProposal;
+    if (!proposal) return;
+    const uploaded = new Set(draft.uploadedDocumentIds);
+    const documents: AutomationRequestedDocumentView[] = [
+      { id: 'curriculum_vitae', label: 'Curriculum vitae', kind: 'other', keywords: [], required: true, quote: '', instructions: '', delivery: 'service', exemptions: [] },
+    ];
+    for (const document of requestedDocumentsSource) {
+      if (document.id === 'curriculum_vitae') continue;
+      const label = document.label.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '');
+      const localOnly = !uploaded.has(document.id) && POSTAL_SENSITIVE_DOCUMENT_RE.test(label);
+      documents.push({ ...document, delivery: localOnly ? 'offline' : 'upload', localOnly });
+    }
+    if (proposal.photoRequested && !documents.some((document) => document.id === 'passport_photo')) {
+      documents.push({
+        id: 'passport_photo', label: 'Fotografia formato passaporto', kind: 'other', keywords: [], required: true, quote: '',
+        instructions: 'Aggiungi una fotografia recente in formato JPG o PNG. Sarà impaginata nel PDF localmente nel browser, senza caricarla sui nostri server.',
+        delivery: 'offline', localOnly: true, exemptions: [],
+      });
+    }
     setRequestedDocumentsDirty(true);
     setPostalSubmissionDirty(true);
-    setRequestedDocuments(LOSONE_DOCUMENT_CHECKLIST.map((item) => ({ ...item, exemptions: [...item.exemptions] })));
-    setPostalSubmission(LOSONE_POSTAL_SUBMISSION);
+    setRequestedDocuments(documents);
+    setPostalSubmission({
+      enabled: true,
+      recipient: proposal.recipient,
+      address: proposal.address,
+      deadline: proposal.deadline,
+      envelopeMarking: proposal.envelopeMarking,
+      instructions: proposal.instructions || 'Consegna la candidatura in busta chiusa. Deve arrivare entro la scadenza. Non inserire nella busta le pagine di servizio del dossier, come le istruzioni e l’indice.',
+      officialFormUrl: '',
+    });
   };
 
   const [notSentConfirmed, setNotSentConfirmed] = useState(false);
@@ -560,6 +568,9 @@ export default function AssistedApplicationAutomationPanel({
   const primary = `${button} bg-accent text-on-accent hover:bg-accent-hover`;
   const secondary = `${button} border border-edge text-subtle hover:border-accent hover:text-link`;
   const spinner = (name: string) => (busy === name ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : null);
+  const ownerFlags = (flow?.heldBy || []).flatMap((flag) =>
+    flag === 'postal_submission_missing' && ['postal', 'in_person'].includes(draft?.submissionMethod?.method || '') && !postalSubmission.enabled
+      ? ['paper_only'] : [flag]);
   const unsupported = draft?.factCheck?.unsupported || [];
   // The runner checks the facts again before sending, with the gate of the day: a send it stopped
   // leaves again only with the tick an approval needs (the runner stored the facts it found).
@@ -823,8 +834,8 @@ export default function AssistedApplicationAutomationPanel({
             </p>
           )}
           {/* The other owner flags: approving needs an explicit acknowledgement of each (409 owner_flags_open otherwise). */}
-          {(flow?.heldBy || []).filter((flag) => OTHER_OWNER_FLAGS[flag]).map((flag) => (
-            <label key={flag} className="flex items-center gap-2 text-xs text-body">
+          {ownerFlags.filter((flag) => OTHER_OWNER_FLAGS[flag]).map((flag) => (
+            <label key={flag} className="flex min-h-11 items-center gap-2 text-xs text-body">
               <input type="checkbox" checked={Boolean(ackFlags[flag])} onChange={(event) => setAckFlags((current) => ({ ...current, [flag]: event.target.checked }))} /> {OTHER_OWNER_FLAGS[flag]}
             </label>
           ))}
@@ -870,9 +881,11 @@ export default function AssistedApplicationAutomationPanel({
               : 'Configura tutto prima di approvare: le richieste e le risposte saranno gestite nella pagina protetta della candidata. Le email inviano soltanto il collegamento. Il CV già caricato sarà disponibile tra i materiali.'}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className={secondary} disabled={Boolean(busy)} onClick={useLosoneChecklist}>
-              <FileText size={14} aria-hidden="true" /> Precompila checklist e invio bando Losone (12 novembre 2026)
-            </button>
+            {draft.postalSubmissionProposal && (
+              <button type="button" className={`${secondary} min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2`} disabled={Boolean(busy)} onClick={prefillPostalPackage}>
+                <FileText size={14} aria-hidden="true" /> Precompila checklist e invio dal bando
+              </button>
+            )}
             <button type="button" className={secondary} disabled={Boolean(busy) || requestedDocuments.length >= MAX_REQUESTED_DOCUMENTS} onClick={addRequestedDocument}>
               <Plus size={14} aria-hidden="true" /> Aggiungi documento
             </button>
