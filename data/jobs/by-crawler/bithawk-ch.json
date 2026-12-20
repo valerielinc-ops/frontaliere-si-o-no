@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bithawk-ch",
-  "assembledAt": "2026-12-20T10:45:32.137Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T21:40:38.033Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "bithawk-ch-be7c2540acf7",
@@ -34,7 +34,7 @@
       "url": "https://www.bithawk.ch/unternehmen/jobs/job/accountant60",
       "source": "BitHawk AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:01:22.096Z",
+      "crawledAt": "2026-12-20T21:38:59.487Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T23:01:22.096Z",
+      "validThrough": "2027-01-19T21:38:59.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.bithawk.ch/unternehmen/jobs/job/senior-workplace-engineer-80-100",
       "source": "BitHawk AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:01:22.095Z",
+      "crawledAt": "2026-12-20T21:38:59.485Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -164,7 +164,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T23:01:22.095Z",
+      "validThrough": "2027-02-28T21:38:59.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -198,7 +198,7 @@
       "url": "https://www.bithawk.ch/unternehmen/jobs/job/seniorsystemengineeroperation",
       "source": "BitHawk AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:01:22.093Z",
+      "crawledAt": "2026-12-20T21:38:59.481Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -244,7 +244,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T23:01:22.093Z",
+      "validThrough": "2027-01-19T21:38:59.481Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,7 +278,7 @@
       "url": "https://www.bithawk.ch/unternehmen/jobs/job/teamleader-workplace-und-enduser-support-80-100",
       "source": "BitHawk AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:01:22.092Z",
+      "crawledAt": "2026-12-20T21:38:59.475Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -327,7 +327,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T23:01:22.092Z",
+      "validThrough": "2027-03-11T21:38:59.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -336,7 +336,7 @@
       "slugByLocale": {
         "it": "ingegnere-di-sistema-senior-compute-storage-virtualizzazione-e-backup-80-100-bithawk-ag-sursee",
         "en": "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-bithawk-ag-sursee",
-        "de": "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-bithawk-ag-sursee",
+        "de": "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-sursee-luzern",
         "fr": "ingenieur-systeme-senior-en-calcul-et-stockage-virtualisation-et-sauvegarde-80-100-bithawk-ag-sursee-luzern"
       },
       "company": "BitHawk AG",
@@ -361,7 +361,7 @@
       "url": "https://www.bithawk.ch/unternehmen/jobs/job/senior-system-engineer-compute-und-storage-virtualisierung-und-backup",
       "source": "BitHawk AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:01:22.090Z",
+      "crawledAt": "2026-12-20T21:38:59.472Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -381,23 +381,23 @@
       "applyUrl": "https://www.bithawk.ch/unternehmen/jobs/job/senior-system-engineer-compute-und-storage-virtualisierung-und-backup",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-sursee-luzern",
-        "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-bithawk-ag-sursee",
-        "senior-system-ingegnere-compute-storage-virtualisierung-e-backup-80-100-bithawk-ag-sursee"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-bithawk-ag-sursee"
+        ],
         "it": [
           "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-sursee-luzern",
           "senior-system-ingegnere-compute-storage-virtualisierung-e-backup-80-100-bithawk-ag-sursee"
         ],
         "fr": [
           "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-bithawk-ag-sursee"
-        ],
-        "de": [
-          "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-sursee-luzern"
         ]
       },
+      "previousSlugs": [
+        "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-sursee-luzern",
+        "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-bithawk-ag-sursee",
+        "senior-system-ingegnere-compute-storage-virtualisierung-e-backup-80-100-bithawk-ag-sursee"
+      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-16T23:32:51.853Z",
       "salaryMin": 107000,
@@ -414,7 +414,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T23:01:22.090Z",
+      "validThrough": "2027-01-28T21:38:59.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -448,7 +448,7 @@
       "url": "https://www.bithawk.ch/unternehmen/jobs/job/122",
       "source": "BitHawk AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:01:22.088Z",
+      "crawledAt": "2026-12-20T21:38:59.468Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -495,7 +495,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T23:01:22.088Z",
+      "validThrough": "2027-03-08T21:38:59.468Z",
       "validThroughSource": "last-observed-window"
     }
   ]

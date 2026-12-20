@@ -1,15 +1,28 @@
 {
   "key": "riri",
   "label": "Riri Group",
-  "generatedAt": "2026-12-19T22:57:07.115Z",
+  "generatedAt": "2026-12-20T21:34:24.479Z",
   "total": 0,
-  "discovered": null,
+  "discovered": 0,
   "parsed": 0,
-  "lastFetchOutcome": null,
-  "fetchReceipt": null,
+  "lastFetchOutcome": "robots_disallowed",
+  "fetchReceipt": {
+    "specKey": "riri",
+    "seedUrls": [
+      "https://careers.oerlikon.com/services/rss/job/?locale=en_US&keywords=(riri)"
+    ],
+    "phase": "listing",
+    "pages": 0,
+    "httpStatuses": [],
+    "listingTerminalStatus": null,
+    "listingCompletion": null,
+    "proxiedBy": [],
+    "fetchOutcome": "robots_disallowed",
+    "fetchDetail": "The configured Riri RSS path is disallowed by robots; no request was made. An authorized source contract is required before parsing or declaring an empty snapshot."
+  },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "no-jobs-parsed",
+  "abortKind": "robots-disallowed",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
@@ -21,5 +34,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }

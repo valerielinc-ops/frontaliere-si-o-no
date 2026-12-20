@@ -1,30 +1,12 @@
 {
   "key": "fixit-ch",
   "label": "Fixit AG",
-  "generatedAt": "2026-12-19T23:01:06.083Z",
+  "generatedAt": "2026-12-20T21:38:41.235Z",
   "total": 0,
   "discovered": null,
   "parsed": 0,
   "lastFetchOutcome": "selector_miss",
-  "fetchReceipt": {
-    "specKey": "fixit-ch",
-    "seedUrls": [
-      "https://www.fixit.ch/karriere/jobs/position/verkaufsberatung-im-aussendienst-mw"
-    ],
-    "phase": "listing",
-    "pages": 1,
-    "httpStatuses": [
-      {
-        "status": 404,
-        "url": "https://www.fixit.ch/karriere/jobs/position/verkaufsberatung-im-aussendienst-mw"
-      }
-    ],
-    "listingTerminalStatus": 404,
-    "listingCompletion": null,
-    "proxiedBy": [],
-    "fetchOutcome": null,
-    "fetchDetail": "Prospector fetch failed for https://www.fixit.ch/karriere/jobs/position/verkaufsberatung-im-aussendienst-mw: HTTP 404"
-  },
+  "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "abortKind": "source-extraction-failed",
@@ -39,5 +21,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }
