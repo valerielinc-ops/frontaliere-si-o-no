@@ -6513,7 +6513,19 @@
       "addressRegion": "UR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:08:28.800Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "ottico-f-m-d-fielmann-group-altdorf": "UR",
+          "augenoptiker-w-m-d-fielmann-ch": "UR"
+        },
+        "en": {
+          "optician-f-m-d-fielmann-group-altdorf-8986bc": "UR"
+        },
+        "fr": {
+          "opticien-f-m-d-fielmann-group-altdorf-8986bc": "UR"
+        }
+      }
     },
     {
       "id": "fielmann-f4085ab31276",
@@ -7920,85 +7932,6 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:08:24.471Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "fielmann-9290a014f280",
-      "slug": "ottico-f-m-d-fielmann-group-altdorf",
-      "slugByLocale": {
-        "it": "ottico-f-m-d-fielmann-group-altdorf",
-        "en": "optician-f-m-d-fielmann-group-altdorf-8986bc",
-        "de": "augenoptiker-w-m-d-fielmann-ch",
-        "fr": "opticien-f-m-d-fielmann-group-altdorf-8986bc"
-      },
-      "company": "Fielmann Group",
-      "companyKey": "fielmann",
-      "companyDomain": "jobs.fielmann.com",
-      "title": "Augenoptiker (w/m/d)",
-      "titleByLocale": {
-        "it": "Ottico (m/f/d)",
-        "en": "Optician (m/f/d)",
-        "de": "Augenoptiker (w/m/d)",
-        "fr": "Opticien (h/f/d)"
-      },
-      "description": "Wir bei Fielmann sind mehr als Kolleginnen und Kollegen – wir sind ein Team. Unser Zusammenhalt macht uns stark. Durch neue Impulse entwickeln wir uns weiter. Mit Ihrem Einsatz wachsen wir – mal schneller, mal mit Bedacht. Gemeinsam finden wir das richtige Tempo und setzen die Ma ss stäbe von morgen.\n\nWir geben alles – Ihre Vorteile\n\n• Attraktive , leistungsgerechte Vergütung, 13. Gehalt\n\n• Mitarbeiterrabatte für Sie und Ihre Familie, Mitarbeiteraktien sowie zahlreiche weitere Benefits (z.B. Halbtax Schweizerische Bundesbahn SBB, AMAG, Sunrise, UBS etc.​)\n\n• Fachliche und persönliche E ntwicklungsmöglichkeiten in unserem Weiterbildungszentrum Olten sowie über E-Learning\n\n• Familiäre r Teams pirit und ein digitales Arbeitsumfeld\n\n• Sicherer Arbeitsplatz mit umfangreichen Sozialleistungen\n\nWir setzen gemeinsam die Ma ss stäbe von morgen – Ihre Aufgaben\n\n• Setze n Sie s ich für die Zufriedenheit unserer Kundinnen und Kunden ein\n\n• Berate n Sie individuell mit augenoptischer Kompetenz\n\n• Finden Sie für jeden Kunden die passende Brille\n\n• Mit internen Trainings erweitern Sie Ihren Aufgabenbereich\n\nSie begeister n uns – Ihr Profil\n\n• Sie haben eine abgeschlossene Ausbildung in der O ptik\n\n• Der empathische Umgang mit Menschen bereitet Ihnen Freude\n\n• Sie arbeite n selbstständig und verantwortungsbewusst\n\n• Als Teamplayer schätz en Sie eine kooperative Zusammenarbeit\n\n• Neuen Technologien gegenüber sind Sie aufgeschlossen\n\nKlingt nach einem Job in der Augenoptik , in dem Sie Ihre Stärken zeigen können ? Dann freuen wir uns auf Ihre vollständige Bewerbung inklusive Diplomen , Zeugnissen und möglichem Eintrittstermi n – online oder unter personal_ch@fielmann.com .\n\nDie Fielmann-Gruppe ist weltweit das drittgrösste Unternehmen der augenoptischen Branche. Das börsennotierte Familienunternehmen mit Sitz in Hamburg versorgt über ein Omnichannel-Geschäftsmodell seine Kunden mit Brillen, Kontaktlinsen und Hörsystemen. Mehr als 45 Fachgeschäfte befinden sich in der Schweiz und mit rund 180 Lernenden sind wir einer der grössten Ausbildner der Branche.",
-      "descriptionByLocale": {
-        "it": "In Fielmann siamo più che colleghe e colleghi: siamo una squadra. La coesione ci rende forti. Grazie a nuovi stimoli continuiamo a crescere. Con il vostro impegno cresciamo, a volte più rapidamente, a volte con ponderazione. Insieme troviamo il ritmo giusto e definiamo gli standard di domani.\n\nDiamo il massimo: i vostri vantaggi\n\n• Retribuzione interessante e commisurata alle prestazioni, 13ª mensilità\n\n• Sconti per il personale, per voi e la vostra famiglia, azioni per il personale e numerosi altri benefit (ad es. abbonamento metà-prezzo Ferrovie Federali Svizzere SBB, AMAG, Sunrise, UBS ecc.​)\n\n• Opportunità di sviluppo professionale e personale presso il nostro centro di formazione continua di Olten e tramite l’e-learning\n\n• Spirito di squadra familiare e ambiente di lavoro digitale\n\n• Un posto di lavoro sicuro con ampie prestazioni sociali\n\nDefiniamo insieme gli standard di domani – le sue mansioni\n\n• Si impegni per la soddisfazione della nostra clientela\n\n• Offra consulenze personalizzate con competenza ottica\n\n• Trovi gli occhiali giusti per ogni cliente\n\n• Con corsi di formazione interni, amplierà il suo ambito di attività\n\nCi entusiasma – il suo profilo\n\n• Ha completato una formazione professionale in ottica\n\n• Le fa piacere relazionarsi con le persone con empatia\n\n• Lavora in autonomia e con senso di responsabilità\n\n• Come persona che lavora bene in team, apprezza la collaborazione\n\n• È una persona aperta alle nuove tecnologie\n\nLe sembra un lavoro nel settore dell’ottica in cui può mettere in luce i suoi punti di forza? Allora saremo lieti di ricevere la sua candidatura completa, inclusi diplomi, certificati e una possibile data di inizio, online oppure all’indirizzo personal_ch@fielmann.com.\n\nIl gruppo Fielmann è la terza azienda più grande al mondo nel settore dell’ottica. L’azienda familiare quotata in borsa, con sede ad Amburgo, rifornisce i propri clienti di occhiali, lenti a contatto e apparecchi acustici attraverso un modello di business omnicanale. In Svizzera si trovano oltre 45 negozi specializzati e, con circa 180 apprendisti, siamo tra i maggiori formatori del settore.",
-        "en": "At Fielmann, we are more than colleagues—we are a team. Our solidarity makes us strong. Fresh ideas help us develop. With your commitment, we grow—sometimes faster, sometimes more deliberately. Together, we find the right pace and set tomorrow’s standards.\n\nWe give it our all – your benefits\n\n• Attractive, performance-based compensation, 13th salary\n\n• Employee discounts for you and your family, employee shares and numerous other benefits (e.g. Halbtax Swiss Federal Railways SBB, AMAG, Sunrise, UBS etc.​)\n\n• Professional and personal development opportunities at our continuing education center in Olten and through e-learning\n\n• A family-like team spirit and a digital working environment\n\n• A secure job with extensive social benefits\n\nTogether, we set tomorrow’s standards – your responsibilities\n\n• Work to ensure our customers are satisfied\n\n• Advise customers individually with optical expertise\n\n• Find the right glasses for every customer\n\n• You can expand your area of responsibility through internal training\n\nYou inspire us – your profile\n\n• You have completed training in optics\n\n• You enjoy interacting empathetically with people\n\n• You work independently and responsibly\n\n• As a team player, you value working collaboratively\n\n• You are open to new technologies\n\nDoes this sound like an optical retail job where you can showcase your strengths? Then we look forward to receiving your complete application, including diplomas, certificates and your possible start date – online or at personal_ch@fielmann.com.\n\nThe Fielmann Group is the world's third-largest company in the optical industry. The publicly traded family-owned company, headquartered in Hamburg, supplies its customers with glasses, contact lenses and hearing systems through an omnichannel business model. More than 45 stores are located in Switzerland, and with around 180 apprentices, we are one of the industry's largest training providers.",
-        "de": "Wir bei Fielmann sind mehr als Kolleginnen und Kollegen – wir sind ein Team. Unser Zusammenhalt macht uns stark. Durch neue Impulse entwickeln wir uns weiter. Mit Ihrem Einsatz wachsen wir – mal schneller, mal mit Bedacht. Gemeinsam finden wir das richtige Tempo und setzen die Ma ss stäbe von morgen.\n\nWir geben alles – Ihre Vorteile\n\n• Attraktive , leistungsgerechte Vergütung, 13. Gehalt\n\n• Mitarbeiterrabatte für Sie und Ihre Familie, Mitarbeiteraktien sowie zahlreiche weitere Benefits (z.B. Halbtax Schweizerische Bundesbahn SBB, AMAG, Sunrise, UBS etc.​)\n\n• Fachliche und persönliche E ntwicklungsmöglichkeiten in unserem Weiterbildungszentrum Olten sowie über E-Learning\n\n• Familiäre r Teams pirit und ein digitales Arbeitsumfeld\n\n• Sicherer Arbeitsplatz mit umfangreichen Sozialleistungen\n\nWir setzen gemeinsam die Ma ss stäbe von morgen – Ihre Aufgaben\n\n• Setze n Sie s ich für die Zufriedenheit unserer Kundinnen und Kunden ein\n\n• Berate n Sie individuell mit augenoptischer Kompetenz\n\n• Finden Sie für jeden Kunden die passende Brille\n\n• Mit internen Trainings erweitern Sie Ihren Aufgabenbereich\n\nSie begeister n uns – Ihr Profil\n\n• Sie haben eine abgeschlossene Ausbildung in der O ptik\n\n• Der empathische Umgang mit Menschen bereitet Ihnen Freude\n\n• Sie arbeite n selbstständig und verantwortungsbewusst\n\n• Als Teamplayer schätz en Sie eine kooperative Zusammenarbeit\n\n• Neuen Technologien gegenüber sind Sie aufgeschlossen\n\nKlingt nach einem Job in der Augenoptik , in dem Sie Ihre Stärken zeigen können ? Dann freuen wir uns auf Ihre vollständige Bewerbung inklusive Diplomen , Zeugnissen und möglichem Eintrittstermi n – online oder unter personal_ch@fielmann.com .\n\nDie Fielmann-Gruppe ist weltweit das drittgrösste Unternehmen der augenoptischen Branche. Das börsennotierte Familienunternehmen mit Sitz in Hamburg versorgt über ein Omnichannel-Geschäftsmodell seine Kunden mit Brillen, Kontaktlinsen und Hörsystemen. Mehr als 45 Fachgeschäfte befinden sich in der Schweiz und mit rund 180 Lernenden sind wir einer der grössten Ausbildner der Branche.",
-        "fr": "Chez Fielmann, nous sommes plus que des collègues – nous sommes une équipe. Notre cohésion nous rend forts. Nous évoluons grâce à de nouvelles impulsions. Grâce à votre engagement, nous grandissons – parfois plus vite, parfois avec prudence. Ensemble, nous fixons les standards de demain.\n\nNous donnons tout – vos avantages\n\n• Rémunération attractive et conforme aux performances, 13e salaire\n\n• Réductions pour vous et votre famille, actions pour les collaborateurs ainsi que de nombreux autres avantages (p. ex. abonnement demi-tarif Schweizerische Bundesbahn SBB, AMAG, Sunrise, UBS, etc.​)\n\n• Possibilités de développement professionnel et personnel dans notre centre de formation continue d’Olten ainsi que par le biais de l’e-learning\n\n• Un esprit d’équipe familial et un environnement de travail numérique\n\n• Un emploi sûr assorti de prestations sociales étendues\n\nEnsemble, nous fixons les standards de demain – vos tâches\n\n• Engagez-vous pour la satisfaction de nos clientes et clients\n\n• Conseillez chaque personne de manière personnalisée grâce à votre expertise en optique\n\n• Trouvez les lunettes qui conviennent à chaque client\n\n• Grâce aux formations internes, vous élargissez votre domaine d’activité\n\nVous nous enthousiasmez – votre profil\n\n• Vous avez achevé une formation en optique\n\n• Le contact empathique avec les personnes vous plaît\n\n• Vous travaillez de manière autonome et responsable\n\n• En tant que membre de l’équipe, vous appréciez la collaboration\n\n• Les nouvelles technologies ne vous sont pas étrangères\n\nCela ressemble à un poste dans l’optique où vous pouvez mettre vos atouts en valeur ? Nous nous réjouissons alors de recevoir votre candidature complète, comprenant diplômes, certificats et éventuelle date d’entrée en fonction – en ligne ou à l’adresse personal_ch@fielmann.com.\n\nLe groupe Fielmann est la troisième plus grande entreprise du secteur de l’optique au monde. Cette entreprise familiale cotée en bourse, dont le siège se trouve à Hambourg, fournit à ses clients des lunettes, des lentilles de contact et des appareils auditifs grâce à un modèle commercial omnicanal. Plus de 45 magasins spécialisés se trouvent en Suisse et, avec environ 180 apprentis, nous comptons parmi les plus grands acteurs de la formation professionnelle du secteur."
-      },
-      "needsRetranslation": false,
-      "location": "Altdorf",
-      "canton": "UR",
-      "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Altdorf/Augenoptiker--w-m-_R-28050",
-      "source": "Fielmann Group Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:08:24.147Z",
-      "addressLocality": "Altdorf",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6460",
-      "streetAddress": "5608 Altdorf (CHE)",
-      "category": "Ottica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Ottica / Acustica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-02-26",
-      "postedDate": "2026-02-26",
-      "postingDateSource": "reported",
-      "applyUrl": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Altdorf/Augenoptiker--w-m-_R-28050",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "jobReqId": "R-28050",
-      "previousSlugs": [
-        "augenoptiker-w-m-d-fielmann-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "augenoptiker-w-m-d-fielmann-ch"
-        ]
-      },
-      "firstSeenAt": "2026-06-15T22:59:10.375Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "UR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:08:24.147Z",
       "validThroughSource": "last-observed-window"
     },
     {

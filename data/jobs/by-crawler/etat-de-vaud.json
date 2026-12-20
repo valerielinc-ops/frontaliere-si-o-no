@@ -140,18 +140,24 @@
       "previousSlugs": [
         "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "juriste-etat-de-vaud-lausanne-2",
-        "juriste-etat-de-vaud-lausanne"
+        "juriste-etat-de-vaud-lausanne",
+        "giurista-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "jurist-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
           "juriste-etat-de-vaud-lausanne-2",
-          "juriste-etat-de-vaud-lausanne"
+          "juriste-etat-de-vaud-lausanne",
+          "giurista-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
         ],
         "en": [
-          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+          "juriste-etat-de-vaud-lausanne"
         ],
         "de": [
-          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+          "juriste-etat-de-vaud-lausanne",
+          "jurist-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
         ]
       },
       "firstSeenAt": "2026-07-05T11:22:25.780Z",
@@ -170,7 +176,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T08:28:27.435Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "giurista-etat-de-vaud-administration-cantonale-vaudoise-lausanne": "VD",
+          "juriste-etat-de-vaud-lausanne": "VD"
+        },
+        "en": {
+          "juriste-etat-de-vaud-lausanne": "VD",
+          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne": "VD"
+        },
+        "de": {
+          "juriste-etat-de-vaud-lausanne": "VD",
+          "jurist-etat-de-vaud-administration-cantonale-vaudoise-lausanne": "VD"
+        }
+      }
     },
     {
       "id": "etat-de-vaud-6230",
@@ -1613,120 +1633,6 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T08:28:19.533Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "etat-de-vaud-6210",
-      "slug": "giurista-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-      "slugByLocale": {
-        "it": "giurista-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "en": "juriste-etat-de-vaud-lausanne",
-        "de": "juriste-etat-de-vaud-lausanne",
-        "fr": "juriste-etat-de-vaud-lausanne"
-      },
-      "company": "État de Vaud (Administration cantonale vaudoise)",
-      "companyKey": "etat-de-vaud",
-      "companyDomain": "vd.ch",
-      "title": "Juriste",
-      "titleByLocale": {
-        "it": "Giurista",
-        "en": "Legal Officer",
-        "de": "Jurist",
-        "fr": "Juriste"
-      },
-      "description": "En tant que juriste polyvalent, vous évoluerez au sein de l’Unité des affaires juridiques et de la surveillance, qui est une entité transversale chargée d’apporter un soutien juridique dans différents domaines du droit aux directions des établissements scolaires ainsi qu’aux directions administratives de la DGEO.\n\n• Apporter conseil et expertise dans la résolution des problématiques juridiques posées par l'application des normes régissant l'activité de chaque entité de la DGEO (DP, DOFSI, DPPLS) et des directions des établissements scolaires de la scolarité obligatoire et de la pédagogie spécialisée. Collaborer au sein des bons offices.\n• Traiter le contentieux RH et apporter conseil et appui juridique à l'office des ressources humaines (ORH). Représenter, le cas échéant, la DGEO devant le TRIPAC.\n• Instruire et traiter en qualité de suppléant-e de manière autonome les recours interjetés auprès du Département de l’enseignement et de la formation professionnelle dans le domaine de l'enseignement obligatoire sous l'autorité du Secrétaire général.\n• Participer au processus de conventionnement et aux tâches de surveillance et haute surveillance dans les domaines de compétences de la DGEO.\n• Contribuer activement aux travaux de réformes complètes ou partielles des dispositifs légaux cadrant l'activité des entités de la DGEO ainsi qu'aux travaux d'élaboration de conventions intercantonales ou de collaboration.\n• Participer à des groupes de travail (GT) du service et intervenir en qualité de conférencier lors d'évènements ponctuels et dans le cadre de séminaires de formation au bénéfice des conseils de direction. Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ici ou prendre contact avec Mesdames Cornu Mroczek et Gois Marta au 021 316 54 01. Astreintes particulières : Les vacances entre les mois de juin et d’août ne peuvent être prises que de façon restreinte, en raison de la période des recours.\n\n• Master en droit.\n• Brevet d’avocat, un atout.\n• Expérience professionnelle de 8 ans dans le domaine juridique et 5 ans de pratique générale du droit administratif et public.\n• Connaissance des instances judiciaires et du fonctionnement de l’administration vaudoise.\n• Connaissance du domaine de la formation ou du domaine social.\n• Connaissance de l’organisation scolaire vaudoise et du monde de l’enseignement, un plus.\n• Sens de l’analyse, capacité d’adaptation, flexibilité, gestion du stress ainsi que très bonnes compétences rédactionnelles.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\nCome avvocato versatile, evolverai all'interno dell'Unità Affari Legali e Sorveglianza, che è un'entità trasversale responsabile di fornire supporto legale in diverse aree del diritto alla direzione scolastica e ai dipartimenti amministrativi della DGEO.\n\nMissioni\n\n- Fornire consulenza ed esperienza nella risoluzione delle questioni legali derivanti dall'applicazione degli standard che disciplinano le attività di ciascun ente DGE (DP, DOFSI, DPPLS) e dalla gestione delle scuole di istruzione obbligatoria e di pedagogia specializzata. Collaborare all'interno dei buoni uffici.\n- Gestire le controversie sulle risorse umane e fornire consulenza e supporto legale all'ufficio delle risorse umane (ORH). Rappresentare, se necessario, il DGEO davanti al TRIPAC.\n- Istruire e trattare in modo indipendente i ricorsi presentati al Dipartimento dell'Istruzione e della Formazione Professionale nel campo dell'istruzione obbligatoria sotto l'autorità sostitutiva del Segretario Generale.\n- Partecipare al processo di accordo e ai compiti di sorveglianza e alta sorveglianza nelle aree di competenza della DGEO.\n- Contribuire attivamente al lavoro di riforma totale o parziale dei meccanismi giuridici che regolano l’attività degli enti DGEO nonché al lavoro di sviluppo di accordi intercantonali o di collaborazione.\n- Partecipare a gruppi di lavoro dipartimentali (GT) e svolgere il ruolo di relatore in occasione di eventi una tantum e nell'ambito di seminari di formazione a beneficio dei consigli di amministrazione.\n- Restrizioni speciali: Le vacanze tra i mesi di giugno e agosto possono essere prese solo in modo limitato, a causa del periodo di ricorso.\n\nProfilo ricercato\n\n- Maestro di diritto.\n- Licenza di avvocato, una risorsa.\n- 8 anni di esperienza professionale nel campo legale e 5 anni di pratica generale nel diritto amministrativo e pubblico.\n- Conoscenza degli organi giudiziari e del funzionamento dell'amministrazione vodese.\n- Conoscenza dell'ambito della formazione o dell'ambito sociale.\n- La conoscenza dell'organizzazione scolastica vodese e del mondo dell'insegnamento è un plus.\n- Capacità analitiche, capacità di adattamento, flessibilità, gestione dello stress oltre ad ottime capacità di scrittura.\n\nContatto\n\n- Per maggiori informazioni, consulta le specifiche cliccando qui oppure contatta la signora Cornu Mroczek e la signora Gois Marta al numero 021 316 54 01.\n- Posizione all'interno dell'Amministrazione Cantonale di Vaud (Stato di Vaud), Svizzera.\n- Domanda online sul portale ufficiale offres-emploi.vd.ch carriera.",
-        "en": "Description\n\nAs a versatile lawyer, you will evolve within the Legal Affairs and Surveillance Unit, which is a transversal entity responsible for providing legal support in different areas of law to school management as well as to the administrative departments of the DGEO.\n\nMissions\n\n- Provide advice and expertise in resolving legal issues raised by the application of the standards governing the activity of each entity of the DGEO (DP, DOFSI, DPPLS) and the management of compulsory education and specialized education establishments. Collaborate within good offices.\n- Handle HR disputes and provide advice and legal support to the human resources office (ORH). Represent, if necessary, the DGEO before TRIPAC.\n- Independently instruct and process appeals lodged with the Department of Education and Vocational Training in the field of compulsory education under the authority of the Secretary General as a substitute.\n- Participate in the agreement process and in surveillance and high surveillance tasks in the areas of expertise of the DGEO.\n- Actively contribute to the work of complete or partial reforms of the legal mechanisms governing the activity of the DGEO entities as well as to the work of developing intercantonal or collaboration agreements.\n- Participate in departmental working groups (GT) and act as a speaker during one-off events and as part of training seminars for the benefit of management boards.\n- Special restrictions: Vacations between the months of June and August can only be taken on a limited basis, due to the appeals period.\n\nProfile sought\n\n- Master in Law.\n- A lawyer's license, an asset.\n- 8 years of professional experience in the legal field and 5 years of general practice in administrative and public law.\n- Knowledge of judicial bodies and the functioning of the Vaud administration.\n- Knowledge of the field of training or the social field.\n- Knowledge of the Vaud school organization and the world of teaching, a plus.\n- Analytical skills, ability to adapt, flexibility, stress management as well as very good writing skills.\n\nContact\n\n- For more information, please consult the specifications by clicking here or contact Ms. Cornu Mroczek and Ms. Gois Marta at 021 316 54 01.\n- Position within the Vaud Cantonal Administration (State of Vaud), Switzerland.\n- Online application on the official offres-emploi.vd.ch career portal.",
-        "de": "Beschreibung\n\nAls vielseitiger Anwalt werden Sie sich innerhalb der Abteilung für Rechtsangelegenheiten und Überwachung weiterentwickeln, einer übergreifenden Einheit, die für die rechtliche Unterstützung der Schulleitung sowie der Verwaltungsabteilungen der DGEO in verschiedenen Rechtsbereichen verantwortlich ist.\n\nMissionen\n\n- Beratung und Fachwissen bei der Lösung rechtlicher Fragestellungen bereitstellen, die sich aus der Anwendung der Standards ergeben, die die Tätigkeit jeder DGE-Einheit (DP, DOFSI, DPPLS) regeln, sowie der Leitung von Schulen für Pflichtbildung und spezialisierte Pedagogik. In guten Büros zusammenarbeiten.\n- Behandeln Sie HR-Streitigkeiten und bieten Sie der Personalabteilung (ORH) Beratung und rechtliche Unterstützung an. Vertretung der DGEO bei Bedarf vor TRIPAC.\n- Unabhängige Weisung und Bearbeitung von beim Ministerium für Bildung und Berufsbildung im Bereich der Schulpflicht eingelegten Beschwerden unter der Aufsicht des Generalsekretärs als Stellvertreter.\n- Beteiligen Sie sich am Vereinbarungsprozess und an Überwachungs- und Hochüberwachungsaufgaben in den Fachgebieten der DGEO.\n- Beteiligen Sie sich aktiv an der Arbeit an vollständigen oder teilweisen Reformen der rechtlichen Mechanismen, die die Tätigkeit der DGEO-Einheiten regeln, sowie an der Arbeit an der Entwicklung interkantonaler Vereinbarungen oder Kooperationsvereinbarungen.\n- Nehmen Sie an Abteilungsarbeitskreisen (GT) teil und fungieren Sie als Referent bei einmaligen Veranstaltungen und im Rahmen von Schulungsseminaren zugunsten von Vorständen.\n- Besondere Bereitschaftsaufgaben: Feiertage zwischen Juni und August können aufgrund der Berufungsfrist nur in begrenzter Zeit genommen werden.\n\nProfil gesucht\n\n- Master of Law.\n- Anwaltslizenz, ein Vorteil.\n- 8 Jahre Berufserfahrung im juristischen Bereich und 5 Jahre allgemeine Praxis im Verwaltungs- und öffentlichen Recht.\n- Kenntnis der Justizbehörden und der Funktionsweise der Waadtländer Verwaltung.\n- Kenntnisse im Ausbildungs- oder Sozialbereich.\n- Kenntnisse der Waadtländer Schulorganisation und der Welt des Unterrichtens von Vorteil.\n- Analytische Fähigkeiten, Anpassungsfähigkeit, Flexibilität, Stressbewältigung sowie sehr gute Schreibfähigkeiten.\n\nKontakt\n\n- Für weitere Informationen konsultieren Sie bitte die Spezifikationen, indem Sie hier klicken, oder kontaktieren Sie Frau Cornu Mroczek und Frau Gois Marta unter 021 316 54 01.\n- Position innerhalb der Kantonsverwaltung Vaud (Bundesstaat Waadt), Schweiz.\n- Online-Bewerbung auf dem offiziellen offres-emploi.vd.ch Karriereportal.",
-        "fr": "En tant que juriste polyvalent, vous évoluerez au sein de l’Unité des affaires juridiques et de la surveillance, qui est une entité transversale chargée d’apporter un soutien juridique dans différents domaines du droit aux directions des établissements scolaires ainsi qu’aux directions administratives de la DGEO.\n\n• Apporter conseil et expertise dans la résolution des problématiques juridiques posées par l'application des normes régissant l'activité de chaque entité de la DGEO (DP, DOFSI, DPPLS) et des directions des établissements scolaires de la scolarité obligatoire et de la pédagogie spécialisée. Collaborer au sein des bons offices.\n• Traiter le contentieux RH et apporter conseil et appui juridique à l'office des ressources humaines (ORH). Représenter, le cas échéant, la DGEO devant le TRIPAC.\n• Instruire et traiter en qualité de suppléant-e de manière autonome les recours interjetés auprès du Département de l’enseignement et de la formation professionnelle dans le domaine de l'enseignement obligatoire sous l'autorité du Secrétaire général.\n• Participer au processus de conventionnement et aux tâches de surveillance et haute surveillance dans les domaines de compétences de la DGEO.\n• Contribuer activement aux travaux de réformes complètes ou partielles des dispositifs légaux cadrant l'activité des entités de la DGEO ainsi qu'aux travaux d'élaboration de conventions intercantonales ou de collaboration.\n• Participer à des groupes de travail (GT) du service et intervenir en qualité de conférencier lors d'évènements ponctuels et dans le cadre de séminaires de formation au bénéfice des conseils de direction. Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ici ou prendre contact avec Mesdames Cornu Mroczek et Gois Marta au 021 316 54 01. Astreintes particulières : Les vacances entre les mois de juin et d’août ne peuvent être prises que de façon restreinte, en raison de la période des recours.\n\n• Master en droit.\n• Brevet d’avocat, un atout.\n• Expérience professionnelle de 8 ans dans le domaine juridique et 5 ans de pratique générale du droit administratif et public.\n• Connaissance des instances judiciaires et du fonctionnement de l’administration vaudoise.\n• Connaissance du domaine de la formation ou du domaine social.\n• Connaissance de l’organisation scolaire vaudoise et du monde de l’enseignement, un plus.\n• Sens de l’analyse, capacité d’adaptation, flexibilité, gestion du stress ainsi que très bonnes compétences rédactionnelles.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
-      },
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6210",
-      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-20T08:28:19.046Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "streetAddress": "Place du Château 1",
-      "category": "Legale",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Administration publique / Service public",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-10",
-      "postedDate": "2026-12-10",
-      "postingDateSource": "reported",
-      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6210",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Master in diritto",
-          "Brevetto di avvocato: un vantaggio",
-          "Conoscenza delle istanze giudiziarie e del funzionamento dell'amministrazione vaudese",
-          "Conoscenza del settore della formazione o del settore sociale",
-          "Conoscenza dell'organizzazione scolastica vaudese e del mondo dell'insegnamento: un plus",
-          "Senso di analisi, capacità di adattamento, flessibilità, gestione dello stress e ottime capacità redazionali",
-          "8 anni di esperienza professionale nel campo legale e 5 anni di pratica generale nel diritto amministrativo e pubblico."
-        ],
-        "en": [
-          "Master's degree in law",
-          "Bar admission (attorney's licence), an asset",
-          "8 years of professional experience in the legal field and 5 years of general practice in administrative and public law",
-          "Knowledge of the judicial authorities and of the Vaud administration",
-          "Knowledge of the education or social field",
-          "Knowledge of the Vaud school system and of the world of education, a plus",
-          "Analytical mind, adaptability, flexibility, stress management and very good drafting skills",
-          "8 years of professional experience in the legal field and 5 years of general practice in administrative and public law."
-        ],
-        "de": [
-          "Master in Rechtswissenschaften",
-          "Anwaltspatent, ein Vorteil",
-          "8 Jahre Berufserfahrung im juristischen Bereich und 5 Jahre allgemeine Praxis im Verwaltungs- und öffentlichen Recht",
-          "Kenntnis der Gerichtsinstanzen und des Funktionierens der waadtländischen Verwaltung",
-          "Kenntnis des Bildungs- oder Sozialbereichs",
-          "Kenntnis der waadtländischen Schulorganisation und der Schulwelt, ein Plus",
-          "Analytisches Geschick, Anpassungsfähigkeit, Flexibilität, Stressbewältigung und sehr gute Schreibkompetenzen"
-        ]
-      },
-      "previousSlugs": [
-        "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "jurist-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "juriste-etat-de-vaud-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "juriste-etat-de-vaud-lausanne"
-        ],
-        "en": [
-          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
-        ],
-        "de": [
-          "jurist-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-07-05T11:22:25.780Z",
-      "salaryMin": 69000,
-      "salaryMax": 118000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 118000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T08:28:19.046Z",
       "validThroughSource": "last-observed-window"
     },
     {

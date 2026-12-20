@@ -3789,7 +3789,24 @@
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:48:32.677Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "apprendistato-di-cuoco-o-cuoca-afc-crans-montana-100-hug-crans-montana-df3a655a": "VS",
+          "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana-df3a655a": "VS",
+          "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana": "VS"
+        },
+        "en": {
+          "cook-apprentice-cfc-crans-montana-100-hug-crans-montana-df3a655a": "VS",
+          "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana-df3a655a": "VS"
+        },
+        "de": {
+          "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana-df3a655a": "VS"
+        },
+        "fr": {
+          "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana-df3a655a": "VS"
+        }
+      }
     },
     {
       "id": "hug-427c90a8c646",

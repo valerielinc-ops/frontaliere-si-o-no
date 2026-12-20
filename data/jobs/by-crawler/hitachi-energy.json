@@ -710,19 +710,85 @@
       "firstSeenAt": "2026-11-20T09:29:17.789Z",
       "previousSlugs": [
         "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland",
-        "cnc-dreher-in-w-m-d-hitachi-energy-zurich-bb9eb1b3e4"
+        "cnc-dreher-in-w-m-d-hitachi-energy-zurich-bb9eb1b3e4",
+        "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-320cfa9443",
+        "tornio-cnc-m-f-d-hitachi-energy-zurich-switzerland",
+        "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich",
+        "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-d35576ca41",
+        "cnc-turner-m-f-d-hitachi-energy-zurich",
+        "cnc-machinist-m-f-d-hitachi-energy-zurich-switzerland",
+        "cnc-lathe-m-f-d-hitachi-energy-zurich-switzerland",
+        "cnc-lathe-operator-m-f-d-hitachi-energy-zurich",
+        "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland-fnflao",
+        "tourneur-tourneuse-cnc-h-f-d-hitachi-energy-zurich",
+        "tourneur-tourneuse-cnc-h-f-d-hitachi-energy-zurich-switzerland",
+        "tour-cnc-h-f-d-hitachi-energy-zurich-switzerland",
+        "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-switzerland-df8856",
+        "cnc-dreher-in-w-m-d-hitachi-energy-zurich-dc4b2c0995",
+        "cnc-lathe-operator-m-f-d-hitachi-energy-zurich-switzerland",
+        "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland-fng6x6",
+        "tourneur-euse-cnc-h-f-d-hitachi-energy-zurich-switzerland-df8856"
       ],
       "previousSlugsByLocale": {
         "it": [
           "cnc-dreher-in-w-m-d-hitachi-energy-zurich-bb9eb1b3e4",
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland"
+          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland",
+          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-320cfa9443",
+          "tornio-cnc-m-f-d-hitachi-energy-zurich-switzerland",
+          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich",
+          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-d35576ca41",
+          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-switzerland-df8856",
+          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-dc4b2c0995"
         ],
         "en": [
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland"
+          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland",
+          "cnc-turner-m-f-d-hitachi-energy-zurich",
+          "cnc-machinist-m-f-d-hitachi-energy-zurich-switzerland",
+          "cnc-lathe-m-f-d-hitachi-energy-zurich-switzerland",
+          "cnc-lathe-operator-m-f-d-hitachi-energy-zurich",
+          "cnc-lathe-operator-m-f-d-hitachi-energy-zurich-switzerland"
         ],
         "fr": [
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland"
+          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland",
+          "tourneur-tourneuse-cnc-h-f-d-hitachi-energy-zurich",
+          "tourneur-tourneuse-cnc-h-f-d-hitachi-energy-zurich-switzerland",
+          "tour-cnc-h-f-d-hitachi-energy-zurich-switzerland",
+          "tourneur-euse-cnc-h-f-d-hitachi-energy-zurich-switzerland-df8856"
+        ],
+        "de": [
+          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland-fnflao",
+          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland-fng6x6"
         ]
+      },
+      "previousSlugCantonByLocale": {
+        "it": {
+          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-320cfa9443": "ZH",
+          "tornio-cnc-m-f-d-hitachi-energy-zurich-switzerland": "ZH",
+          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich": "ZH",
+          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-d35576ca41": "ZH",
+          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland": "ZH",
+          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-switzerland-df8856": "ZH",
+          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-dc4b2c0995": "ZH"
+        },
+        "en": {
+          "cnc-turner-m-f-d-hitachi-energy-zurich": "ZH",
+          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland": "ZH",
+          "cnc-machinist-m-f-d-hitachi-energy-zurich-switzerland": "ZH",
+          "cnc-lathe-m-f-d-hitachi-energy-zurich-switzerland": "ZH",
+          "cnc-lathe-operator-m-f-d-hitachi-energy-zurich": "ZH",
+          "cnc-lathe-operator-m-f-d-hitachi-energy-zurich-switzerland": "ZH"
+        },
+        "de": {
+          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland-fnflao": "ZH",
+          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland-fng6x6": "ZH"
+        },
+        "fr": {
+          "tourneur-tourneuse-cnc-h-f-d-hitachi-energy-zurich": "ZH",
+          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland": "ZH",
+          "tourneur-tourneuse-cnc-h-f-d-hitachi-energy-zurich-switzerland": "ZH",
+          "tour-cnc-h-f-d-hitachi-energy-zurich-switzerland": "ZH",
+          "tourneur-euse-cnc-h-f-d-hitachi-energy-zurich-switzerland-df8856": "ZH"
+        }
       }
     },
     {
@@ -1435,12 +1501,26 @@
           "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland"
         ],
         "it": [
-          "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland"
+          "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland",
+          "field-service-ingegnere-w-m-d-hitachi-energy-zurich-01eba60e29"
         ]
       },
       "previousSlugs": [
-        "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland"
-      ]
+        "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland",
+        "field-service-ingegnere-w-m-d-hitachi-energy-zurich-01eba60e29"
+      ],
+      "previousSlugCantonByLocale": {
+        "it": {
+          "field-service-ingegnere-w-m-d-hitachi-energy-zurich-01eba60e29": "ZH",
+          "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland": "ZH"
+        },
+        "de": {
+          "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland": "ZH"
+        },
+        "fr": {
+          "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland": "ZH"
+        }
+      }
     },
     {
       "title": "Team leader Logistics (f/m/d)",
@@ -1520,86 +1600,6 @@
       },
       "previousSlugs": [
         "team-leader-logistics-f-m-d-hitachi-energy-baden-switzerland"
-      ]
-    },
-    {
-      "title": "Field Service Engineer (w/m/d)",
-      "slug": "field-service-ingegnere-w-m-d-hitachi-energy-zurich-01eba60e29",
-      "url": "https://www.hitachienergy.com/careers/open-jobs/details/JID3-232165",
-      "applyUrl": "https://hitachi.wd1.myworkdayjobs.com/hitachi/job/Zurich-Zurich-Switzerland/Field-Service-Engineer--w-m-d-_R0150343/apply",
-      "company": "Hitachi Energy",
-      "companyKey": "hitachi-energy",
-      "companyDomain": "hitachienergy.com",
-      "location": "Zurich, Switzerland",
-      "addressLocality": "Zurich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "canton": "ZH",
-      "country": "CH",
-      "category": "engineering",
-      "sector": "Ingegneria Energetica",
-      "source": "hitachi-energy-dedicated-crawler",
-      "sourceLang": "en",
-      "datePosted": "2026-12-15T00:00:00Z",
-      "postedDate": "2026-12-15T00:00:00Z",
-      "postingDateSource": "reported",
-      "employmentType": "full-time",
-      "contractType": "regular",
-      "validThrough": "2027-03-15T22:30:26.545Z",
-      "description": "The opportunity\n\nHitachi Energy, High Voltage Products, is renowned worldwide as a specialist for power transmission and distribution. The Service unit is responsible for the worldwide after sales support of generator circuit-breaker (GCB) systems and gas insulated switchgears (GIS), including training, installation and commissioning, scheduled maintenance, added value services, troubleshooting, extensions, retrofits and replacements.\n\nService is the key to success. As a colleague in our globally active service team, you will appreciate the independent, varied and solution-oriented work. After a versatile, practice-oriented training in Switzerland and abroad, you will lead new GIS installations around the globe. A technically challenging position in a multicultural environment awaits you.\nYou can expect an environment where all employees can develop their skills and grow in it.\nSenior as well as junior applications are welcome!\n\nHow you will make an impact\n\n• Managing multicultural construction sites worldwide for gas insulated switchgear for the voltage level of 110KV - 550KV.\n• Responsible for the successful execution of on-site installation / maintenance / repairs in compliance with contractual deadlines and in compliance with local legal requirements.\n• Responsible for the quality of work performed on site through quality control and assessment of skills of local support staff.\n• Conduct on-site product training on the product and during installation (optional).\n• Coordination of local labor.\n• Cost control of resources used and regular reporting to project management.\n• Actively contribute to process improvements and proactively take measures to increase the efficiency of on-site activities.\n• Ability to use platforms and analytics tools such as Power BI, Celonis, or Copilot to analyze information, improve work outcomes, and support problem solving. ​\n• Practical application of digital tools and data to support customer interactions, service execution, and issue resolution. ​\n• Ability to apply digital tools and data in routine business and support activities with growing independence. ​\nYour background\n\n• Completed apprenticeship in the metal construction, electrical or automotive industry, or similar\n• Basic knowledge in electrical engineering is a desirable must, further training in electrical engineering is an advantage\n• Work experience in assembly & commissioning is an advantage\n• Very good German and good English skills, at least B2\n• Willingness for national and especially international worldwide assignments with up to 90 % travel time\n• Flexible, resilient and communicative team player\n• Flair for pragmatic and unconventional solutions with high quality and safety standards\nWe offer\n\n• Exciting and varied tasks with great creative freedom\n• Attractive training and development opportunities\n• Interesting and very varied activities/projects, including off-shore assignments\n• Well-established and dynamic team\n• Open corporate culture\n• An attractive benefits package including fixed, travel and meal expenses, as well as a say in the choice of accommodation\nMore about us\n\nOur flexible work practices help you optimize personal and business performance while creating an environment where all employees can develop their skills and grow.",
-      "titleByLocale": {
-        "it": "Field Service Ingegnere (w/m/d)",
-        "en": "Field Service Engineer (w/m/d)",
-        "de": "Field Service Ingenieur (w/m/d)",
-        "fr": "Field Service Ingénieur (w/m/d)"
-      },
-      "descriptionByLocale": {
-        "it": "L'opportunità\n\nHitachi Energy, prodotti ad alta tensione, è rinomata in tutto il mondo come specialista per la trasmissione e la distribuzione di energia. L'unità di servizio è responsabile per il mondo dopo il supporto di vendita di sistemi generatore-rompatore (GCB) e commutatori isolati a gas (GIS), tra cui formazione, installazione e messa in servizio, manutenzione programmata, servizi di valore aggiunto, risoluzione dei problemi, estensioni, retrofit e sostituzioni.\n\nIl servizio è la chiave del successo. Come collega del nostro team di assistenza globale, apprezzerete il lavoro indipendente, vario e orientato alla soluzione. Dopo una formazione versatile e orientata alla pratica in Svizzera e all'estero, guiderai nuove installazioni GIS in tutto il mondo. Una posizione tecnicamente impegnativa in un ambiente multiculturale vi aspetta.\nSi può aspettare un ambiente in cui tutti i dipendenti possono sviluppare le loro abilità e crescere in esso.\nSenior così come le applicazioni junior sono benvenuti!\n\nCome si farà un impatto\n\n• Gestione di siti di costruzione multiculturali in tutto il mondo per interruttori isolati a gas per il livello di tensione di 110KV - 550KV.\n• Responsabile per la riuscita dell'esecuzione dell'installazione/manutenzione/riparazioni in loco nel rispetto delle scadenze contrattuali e nel rispetto dei requisiti legali locali.\n• Responsabile della qualità del lavoro svolto in loco attraverso il controllo della qualità e la valutazione delle competenze del personale di supporto locale.\n• Condurre la formazione del prodotto in loco sul prodotto e durante l'installazione (opzionale).\n• Coordinamento del lavoro locale.\n• Controllo dei costi delle risorse utilizzate e reporting regolare alla gestione del progetto.\n• Contribuire attivamente ai miglioramenti del processo e adottare proattivamente misure per aumentare l'efficienza delle attività in loco.\n• Capacità di utilizzare piattaforme e strumenti di analisi come Power BI, Celonis o Copilot per analizzare le informazioni, migliorare i risultati del lavoro e risolvere i problemi.\n• Applicazione pratica di strumenti e dati digitali per supportare le interazioni dei clienti, l'esecuzione dei servizi e la risoluzione dei problemi.\n• Capacità di applicare strumenti digitali e dati in attività di routine di business e supporto con crescente indipendenza.\nIl tuo sfondo\n\n• Apprendistato completo nella costruzione di metalli, nell'industria elettrica o automobilistica, o simile\n• La conoscenza di base in ingegneria elettrica è un must desiderabile, ulteriore formazione in ingegneria elettrica è un vantaggio\n• Esperienza di lavoro nel montaggio e messa in servizio è un vantaggio\n• Molto buone competenze in tedesco e inglese, almeno B2\n• Volontà per incarichi nazionali e soprattutto internazionali in tutto il mondo con un tempo di viaggio fino al 90%\n• Giocatore di squadra flessibile, resiliente e comunicativo\n• Flair per soluzioni pragmatiche e non convenzionali con elevati standard di qualità e sicurezza\nOffriamo\n\n• Attività emozionanti e varie con grande libertà creativa\n• Opportunità di formazione e sviluppo interessanti\n• Attività/progetti interessanti e molto varie, inclusi incarichi off-shore\n• Team consolidato e dinamico\n• Cultura aziendale aperta\n• Un pacchetto di benefici interessanti che include spese fisse, di viaggio e di pasto, così come una voce nella scelta di alloggio\nUlteriori informazioni su di noi\n\nLe nostre pratiche di lavoro flessibili ti aiutano a ottimizzare le prestazioni personali e aziendali creando un ambiente in cui tutti i dipendenti possono sviluppare le loro competenze e crescere.",
-        "en": "The opportunity\n\nHitachi Energy, High Voltage Products, is renowned worldwide as a specialist for power transmission and distribution. The Service unit is responsible for the worldwide after sales support of generator circuit-breaker (GCB) systems and gas insulated switchgears (GIS), including training, installation and commissioning, scheduled maintenance, added value services, troubleshooting, extensions, retrofits and replacements.\n\nService is the key to success. As a colleague in our globally active service team, you will appreciate the independent, varied and solution-oriented work. After a versatile, practice-oriented training in Switzerland and abroad, you will lead new GIS installations around the globe. A technically challenging position in a multicultural environment awaits you.\nYou can expect an environment where all employees can develop their skills and grow in it.\nSenior as well as junior applications are welcome!\n\nHow you will make an impact\n\n• Managing multicultural construction sites worldwide for gas insulated switchgear for the voltage level of 110KV - 550KV.\n• Responsible for the successful execution of on-site installation / maintenance / repairs in compliance with contractual deadlines and in compliance with local legal requirements.\n• Responsible for the quality of work performed on site through quality control and assessment of skills of local support staff.\n• Conduct on-site product training on the product and during installation (optional).\n• Coordination of local labor.\n• Cost control of resources used and regular reporting to project management.\n• Actively contribute to process improvements and proactively take measures to increase the efficiency of on-site activities.\n• Ability to use platforms and analytics tools such as Power BI, Celonis, or Copilot to analyze information, improve work outcomes, and support problem solving. ​\n• Practical application of digital tools and data to support customer interactions, service execution, and issue resolution. ​\n• Ability to apply digital tools and data in routine business and support activities with growing independence. ​\nYour background\n\n• Completed apprenticeship in the metal construction, electrical or automotive industry, or similar\n• Basic knowledge in electrical engineering is a desirable must, further training in electrical engineering is an advantage\n• Work experience in assembly & commissioning is an advantage\n• Very good German and good English skills, at least B2\n• Willingness for national and especially international worldwide assignments with up to 90 % travel time\n• Flexible, resilient and communicative team player\n• Flair for pragmatic and unconventional solutions with high quality and safety standards\nWe offer\n\n• Exciting and varied tasks with great creative freedom\n• Attractive training and development opportunities\n• Interesting and very varied activities/projects, including off-shore assignments\n• Well-established and dynamic team\n• Open corporate culture\n• An attractive benefits package including fixed, travel and meal expenses, as well as a say in the choice of accommodation\nMore about us\n\nOur flexible work practices help you optimize personal and business performance while creating an environment where all employees can develop their skills and grow.",
-        "de": "Die Chance\n\nHitachi Energy, High Voltage Products, ist weltweit als Spezialist für Energieübertragung und -verteilung bekannt. Die Service-Einheit ist verantwortlich für die weltweite After-Sales-Unterstützung von Generator-Leistungsschalter-Systemen (GCB) und gasisolierten Schaltanlagen (GIS), einschließlich Schulungen, Installation und Inbetriebnahme, planmäßige Wartung, Mehrwertdienste, Fehlersuche, Erweiterungen, Nachrüstungen und Austausch.\n\nService ist der Schlüssel zum Erfolg. Als Kollege in unserem global agierenden Serviceteam werden Sie die unabhängige, abwechslungsreiche und lösungsorientierte Arbeit zu schätzen wissen. Nach einer vielseitigen, praxisorientierten Ausbildung im In- und Ausland leiten Sie neue GIS-Installationen rund um den Globus. Eine technisch anspruchsvolle Position in einem multikulturellen Umfeld erwartet Sie.\nSie können ein Umfeld erwarten, in dem alle Mitarbeiter ihre Fähigkeiten entwickeln und darin wachsen können.\nSenior- und Junior-Bewerbungen sind willkommen!\n\nWie Sie eine Wirkung erzielen werden\n\n• Verwaltung von multikulturellen Baustellen weltweit für gasisolierte Schaltanlagen für das Spannungsniveau von 110KV - 550KV.\n• Verantwortlich für die erfolgreiche Durchführung der Installation / Wartung / Reparatur vor Ort unter Einhaltung der vertraglichen Fristen und unter Einhaltung der lokalen gesetzlichen Anforderungen.\n• Verantwortlich für die Qualität der vor Ort geleisteten Arbeit durch Qualitätskontrolle und Bewertung der Fähigkeiten des lokalen Unterstützungspersonals.\n• Durchführung von Produktschulungen vor Ort am Produkt und während der Installation (optional).\n• Koordination der lokalen Arbeit.\n• Kostenkontrolle der verwendeten Ressourcen und regelmäßige Berichterstattung an das Projektmanagement.\n• Aktiv zu Prozessverbesserungen beitragen und proaktiv Maßnahmen ergreifen, um die Effizienz der Aktivitäten vor Ort zu erhöhen.\n• Möglichkeit, Plattformen und Analysetools wie Power BI, Celonis oder Copilot zu verwenden, um Informationen zu analysieren, Arbeitsergebnisse zu verbessern und Problemlösungen zu unterstützen.\n• Praktische Anwendung digitaler Tools und Daten zur Unterstützung von Kundeninteraktionen, Serviceausführung und Problemlösung.\n• Fähigkeit, digitale Tools und Daten in Routinegeschäften einzusetzen und Aktivitäten mit wachsender Unabhängigkeit zu unterstützen.\nDein Hintergrund\n\n• Abgeschlossene Ausbildung in Metallbau, Elektro- oder Automobilindustrie oder ähnlichem\n• Grundkenntnisse in der Elektrotechnik sind wünschenswert, Weiterbildung in der Elektrotechnik ist von Vorteil\n• Arbeitserfahrung in Montage & Inbetriebnahme ist von Vorteil\n• Sehr gute Deutsch- und Englischkenntnisse, mindestens B2\n• Bereitschaft für nationale und insbesondere internationale weltweite Einsätze mit bis zu 90 % Reisezeit\n• Flexibler, widerstandsfähiger und kommunikativer Teamplayer\n• Gespür für pragmatische und unkonventionelle Lösungen mit hohen Qualitäts- und Sicherheitsstandards\nWir bieten\n\n• Spannende und abwechslungsreiche Aufgaben mit großer kreativer Freiheit\n• Attraktive Ausbildungs- und Entwicklungsmöglichkeiten\n• Interessante und sehr vielfältige Aktivitäten/Projekte, einschließlich Offshore-Einsätze\n• Etabliertes und dynamisches Team\n• Offene Unternehmenskultur\n• Ein attraktives Leistungspaket inklusive Fixkosten, Reise- und Verpflegungskosten sowie ein Mitspracherecht bei der Wahl der Unterkunft\nMehr über uns\n\nUnsere flexiblen Arbeitsmethoden helfen Ihnen, die persönliche und geschäftliche Leistung zu optimieren und gleichzeitig ein Umfeld zu schaffen, in dem alle Mitarbeiter ihre Fähigkeiten entwickeln und wachsen können.",
-        "fr": "L'opportunité\n\nHitachi Energy, produits haute tension, est reconnu dans le monde entier comme un spécialiste de la transmission et de la distribution d'électricité. L'unité de service est responsable de l'appui après vente dans le monde entier des systèmes de disjoncteurs de générateurs (GCB) et des commutateurs isolés au gaz (GIS), y compris la formation, l'installation et la mise en service, l'entretien programmé, les services à valeur ajoutée, le dépannage, les extensions, les mises à niveau et les remplacements.\n\nLe service est la clé du succès. En tant que collègue de notre équipe de service mondialement active, vous apprécierez le travail indépendant, varié et axé sur la solution. Après une formation polyvalente et pratique en Suisse et à l'étranger, vous dirigerez de nouvelles installations SIG à travers le monde. Une position techniquement difficile dans un environnement multiculturel vous attend.\nVous pouvez vous attendre à un environnement où tous les employés peuvent développer leurs compétences et s'y développer.\nLes candidatures senior et junior sont les bienvenues!\n\nComment vous ferez un impact\n\n• Gestion de sites de construction multiculturels dans le monde entier pour l'interrupteur à gaz isolé pour le niveau de tension de 110KV - 550KV.\n• Responsable de l'exécution réussie de l'installation/entretien/réparation sur place dans le respect des délais contractuels et des exigences légales locales.\n• Responsable de la qualité du travail effectué sur place grâce au contrôle de la qualité et à l'évaluation des compétences du personnel local de soutien.\n• Effectuer une formation sur place sur le produit et pendant l'installation (facultatif).\n• Coordination du travail local.\n• Contrôle des coûts des ressources utilisées et établissement de rapports réguliers à la gestion de projet.\n• Contribuer activement à l'amélioration des processus et prendre des mesures proactives pour accroître l'efficacité des activités sur place.\n• Capacité d'utiliser des plateformes et des outils d'analyse comme Power BI, Celonis ou Copilot pour analyser l'information, améliorer les résultats de travail et soutenir la résolution de problèmes.\n• Application pratique d'outils et de données numériques pour soutenir les interactions client, l'exécution de services et la résolution de problèmes.\n• Capacité d'appliquer des outils et des données numériques dans les activités courantes et de soutenir les activités avec une indépendance croissante.\nVos antécédents\n\n• Apprentissage terminé dans la construction métallique, l'industrie électrique ou automobile, ou similaire\n• Les connaissances de base en génie électrique sont un impératif souhaitable, la formation continue en génie électrique est un avantage\n• L'expérience de travail en montage et mise en service est un avantage\n• Très bonne compétence en allemand et en anglais, au moins B2\n• Volonté pour les affectations nationales et surtout internationales dans le monde entier avec jusqu'à 90 % de temps de voyage\n• Joueur d'équipe flexible, résistant et communicatif\n• Flair pour des solutions pragmatiques et non conventionnelles avec des normes de qualité et de sécurité élevées\nNous offrons\n\n• Des tâches passionnantes et variées avec une grande liberté créative\n• Possibilités de formation et de perfectionnement intéressantes\n• Activités/projets intéressants et très variés, y compris les affectations terrestres\n• Équipe bien établie et dynamique\n• Une culture d'entreprise ouverte\n• Un forfait avantageux comprenant des frais fixes, de voyage et de repas, ainsi qu'un mot pour dire dans le choix de l'hébergement\nPlus sur nous\n\nNos pratiques de travail flexibles vous aident à optimiser la performance personnelle et commerciale tout en créant un environnement où tous les employés peuvent développer leurs compétences et grandir."
-      },
-      "slugByLocale": {
-        "it": "field-service-ingegnere-w-m-d-hitachi-energy-zurich-01eba60e29",
-        "en": "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland",
-        "de": "field-service-ingenieur-w-m-d-hitachi-energy-zurich",
-        "fr": "field-service-ingenieur-w-m-d-hitachi-energy-zurich"
-      },
-      "id": "hitachi-energy-1556ae70ca2c",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "crawledAt": "2026-12-19T22:30:26.545Z",
-      "crawledAtSource": "slice-writer",
-      "streetAddress": "Zurich",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-27T19:59:10.655Z",
-      "previousSlugsByLocale": {
-        "de": [
-          "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland"
-        ],
-        "fr": [
-          "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland"
-        ],
-        "it": [
-          "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland"
-        ]
-      },
-      "previousSlugs": [
-        "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland"
       ]
     },
     {
@@ -2713,7 +2713,8 @@
           "gestionnaire-de-projet-genie-primaire-h-f-d-hitachi-energy-zurich-switzerland"
         ],
         "en": [
-          "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland-fn0uhu"
+          "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland-fn0uhu",
+          "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland-fnewr7"
         ]
       },
       "previousSlugs": [
@@ -2724,7 +2725,8 @@
         "projektleiter-primartechnik-m-w-d-hitachi-energy-zurich-switzerland",
         "gestionnaire-de-projet-genie-primaire-h-f-d-hitachi-energy-zurich-switzerland-59c503",
         "gestionnaire-de-projet-genie-primaire-h-f-d-hitachi-energy-zurich-switzerland",
-        "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland-fn0uhu"
+        "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland-fn0uhu",
+        "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland-fnewr7"
       ],
       "previousSlugCantonByLocale": {
         "it": {
@@ -3071,90 +3073,6 @@
       },
       "previousSlugs": [
         "system-engineering-team-lead-f-m-d-hitachi-energy-turgi-switzerland"
-      ]
-    },
-    {
-      "title": "Project Manager Primary Engineering (f/m/d)",
-      "slug": "project-manager-ingegneria-primaria-m-f-d-hitachi-energy-zurich-switzerland",
-      "url": "https://www.hitachienergy.com/careers/open-jobs/details/JID3-229685",
-      "applyUrl": "https://hitachi.wd1.myworkdayjobs.com/hitachi/job/Zurich-Zurich-Switzerland/Project-Manager-Primary-Engineering--f-m-d-_R0148155/apply",
-      "company": "Hitachi Energy",
-      "companyKey": "hitachi-energy",
-      "companyDomain": "hitachienergy.com",
-      "location": "Zurich, Switzerland",
-      "addressLocality": "Zurich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "canton": "ZH",
-      "country": "CH",
-      "category": "engineering",
-      "sector": "Ingegneria Energetica",
-      "source": "hitachi-energy-dedicated-crawler",
-      "sourceLang": "en",
-      "datePosted": "2026-12-01T00:00:00Z",
-      "postedDate": "2026-12-01T00:00:00Z",
-      "postingDateSource": "reported",
-      "employmentType": "full-time",
-      "contractType": "regular",
-      "validThrough": "2027-03-01T22:30:26.545Z",
-      "description": "The opportunity\n\nWe are looking for a motivated and skilled Project Manager Primary Engineering to join our dynamic team. In this role, you will lead the technical planning and execution of gas-insulated switchgear projects and ensure that engineering deliverables are completed on time, within scope and according to the required quality standards.\n\nHow you will make an impact\n\n• Plan and manage the Primary Engineering scope in GIS customer projects, including cost, schedule and scope of delivery\n• Coordinate technical solutions with customers and internal stakeholders\n• Prepare the technical detailing of the high-voltage part of gas-insulated switchgear\n• Create the required documentation for ordering, fabrication, assembly and customer approval\n• Order and configure project-specific material\n• Manage technical communication channels internally and externally\n• Work on quality cases and support improvement processes\n• Provide technical support during manufacturing, installation and commissioning until completion of on-site assembly\n• Travel occasionally for customer meetings or site visits\nYour background\n\n• Bachelor's or Master's degree in Electrical or Mechanical Engineering or a related technical field\n• Several years of relevant experience in project engineering, ideally with gas-insulated switchgear or high-voltage systems\n• Good understanding of engineering project execution, including scope, schedule, cost, quality, documentation and material ordering\n• Experience with CAD tools such as Creo or AutoCAD, as well as SAP and Microsoft Office\n• Strong analytical and problem-solving skills, with the ability to identify risks, clarify technical issues and drive solutions\n• Experience in coordinating internal and external stakeholders in an international environment\n• Ability to work effectively within an international team environment and collaborate with other departments\n• Clear and structured communication skills, with confidence in technical discussions with customers and internal stakeholders\n• Fluent in English; German or another language is an advantage\nMore about us\n\nOur flexible working practices help you optimize personal and business performance while creating an environment where all employees can develop their skills and grow.",
-      "titleByLocale": {
-        "it": "Project Manager Ingegneria primaria (m/f/d)",
-        "en": "Project Manager Primary Engineering (f/m/d)",
-        "de": "Projektleiter Primary Engineering (m/w/d)",
-        "fr": "Gestionnaire de projet Génie primaire (h/f/d)"
-      },
-      "descriptionByLocale": {
-        "it": "L'opportunità\n\nStiamo cercando un Project Manager Primary Engineering motivato e qualificato per unirsi al nostro team dinamico. In questo ruolo, guiderai la pianificazione tecnica e l'esecuzione dei progetti di interruttori isolati a gas e ti garantirai che i materiali di consegna sono completati nel tempo, nel campo di applicazione e secondo gli standard di qualità richiesti.\n\nCome si farà un impatto\n\n• Pianificare e gestire l'ambito di ingegneria primaria nei progetti dei clienti GIS, compresi i costi, la pianificazione e la portata di consegna\n• Coordinare le soluzioni tecniche con i clienti e gli stakeholder interni\n• Preparare il dettaglio tecnico della parte ad alta tensione dell'interruttore isolato a gas\n• Creare la documentazione necessaria per l'ordinazione, la fabbricazione, l'assemblaggio e l'approvazione del cliente\n• Ordine e configurazione del materiale specifico del progetto\n• Gestione dei canali di comunicazione tecnica interna ed esterna\n• Lavorare sui casi di qualità e sostenere i processi di miglioramento\n• Fornire supporto tecnico durante la produzione, l'installazione e la messa in servizio fino al completamento del montaggio in loco\n• Viaggiare occasionalmente per riunioni dei clienti o visite al sito\nIl tuo sfondo\n\n• Corso di laurea o master in ingegneria elettrica o meccanica o in un campo tecnico correlato\n• Diversi anni di esperienza rilevante nell'ingegneria dei progetti, idealmente con sistemi di commutazione isolati a gas o ad alta tensione\n• Buona comprensione dell'esecuzione del progetto di ingegneria, tra cui portata, programma, costo, qualità, documentazione e ordinazione dei materiali\n• Esperienza con strumenti CAD come Creo o AutoCAD, nonché SAP e Microsoft Office\n• Forte capacità analitiche e problem solving, con la capacità di identificare i rischi, chiarire le questioni tecniche e soluzioni di azionamento\n• Esperienza nel coordinamento degli stakeholder interni ed esterni in un ambiente internazionale\n• Capacità di lavorare efficacemente in un ambiente di team internazionale e collaborare con altri dipartimenti\n• Competenze di comunicazione chiare e strutturate, con fiducia nelle discussioni tecniche con i clienti e gli stakeholder interni\n• Fluente in inglese; tedesco o un'altra lingua è un vantaggio\nUlteriori informazioni su di noi\n\nLe nostre pratiche di lavoro flessibili ti aiutano a ottimizzare le prestazioni personali e aziendali creando un ambiente in cui tutti i dipendenti possono sviluppare le loro competenze e crescere.",
-        "en": "The opportunity\n\nWe are looking for a motivated and skilled Project Manager Primary Engineering to join our dynamic team. In this role, you will lead the technical planning and execution of gas-insulated switchgear projects and ensure that engineering deliverables are completed on time, within scope and according to the required quality standards.\n\nHow you will make an impact\n\n• Plan and manage the Primary Engineering scope in GIS customer projects, including cost, schedule and scope of delivery\n• Coordinate technical solutions with customers and internal stakeholders\n• Prepare the technical detailing of the high-voltage part of gas-insulated switchgear\n• Create the required documentation for ordering, fabrication, assembly and customer approval\n• Order and configure project-specific material\n• Manage technical communication channels internally and externally\n• Work on quality cases and support improvement processes\n• Provide technical support during manufacturing, installation and commissioning until completion of on-site assembly\n• Travel occasionally for customer meetings or site visits\nYour background\n\n• Bachelor's or Master's degree in Electrical or Mechanical Engineering or a related technical field\n• Several years of relevant experience in project engineering, ideally with gas-insulated switchgear or high-voltage systems\n• Good understanding of engineering project execution, including scope, schedule, cost, quality, documentation and material ordering\n• Experience with CAD tools such as Creo or AutoCAD, as well as SAP and Microsoft Office\n• Strong analytical and problem-solving skills, with the ability to identify risks, clarify technical issues and drive solutions\n• Experience in coordinating internal and external stakeholders in an international environment\n• Ability to work effectively within an international team environment and collaborate with other departments\n• Clear and structured communication skills, with confidence in technical discussions with customers and internal stakeholders\n• Fluent in English; German or another language is an advantage\nMore about us\n\nOur flexible working practices help you optimize personal and business performance while creating an environment where all employees can develop their skills and grow.",
-        "de": "Die Chance\n\nWir suchen einen motivierten und qualifizierten Projektmanager Primary Engineering, der sich unserem dynamischen Team anschließt. In dieser Funktion leiten Sie die technische Planung und Durchführung von gasisolierten Schaltanlagenprojekten und stellen sicher, dass die Engineering-Ergebnisse rechtzeitig, in Umfang und nach den geforderten Qualitätsstandards fertiggestellt werden.\n\nWie Sie eine Wirkung erzielen werden\n\n• Planen und Verwalten des Primary Engineering-Bereichs in GIS-Kundenprojekten, einschließlich Kosten, Zeitplan und Lieferumfang\n• Koordinieren Sie technische Lösungen mit Kunden und internen Stakeholdern\n• Bereiten Sie die technischen Einzelheiten des Hochspannungsteils gasisolierter Schaltanlagen vor\n• Erstellen Sie die erforderliche Dokumentation für Bestellung, Herstellung, Montage und Kundengenehmigung\n• Projektspezifisches Material bestellen und konfigurieren\n• Verwalten Sie technische Kommunikationskanäle intern und extern\n• Arbeiten an Qualitätsfällen und unterstützen Verbesserungsprozesse\n• Bereitstellung technischer Unterstützung während der Herstellung, Installation und Inbetriebnahme bis zur Fertigstellung der Montage vor Ort\n• Reisen Sie gelegentlich für Kundentreffen oder Besuche vor Ort\nDein Hintergrund\n\n• Bachelor- oder Master-Abschluss in Elektrotechnik oder Maschinenbau oder einem verwandten technischen Bereich\n• Mehrjährige einschlägige Erfahrung in der Projekttechnik, idealerweise mit gasisolierten Schaltanlagen oder Hochspannungsanlagen\n• Gutes Verständnis der Ausführung von Engineering-Projekten, einschließlich Umfang, Zeitplan, Kosten, Qualität, Dokumentation und Materialbestellung\n• Erfahrung mit CAD-Tools wie Creo oder AutoCAD sowie SAP und Microsoft Office\n• Starke analytische und problemlösende Fähigkeiten, mit der Fähigkeit, Risiken zu erkennen, technische Probleme zu klären und Lösungen voranzutreiben\n• Erfahrung in der Koordination interner und externer Stakeholder in einem internationalen Umfeld\n• Fähigkeit, effektiv in einer internationalen Teamumgebung zu arbeiten und mit anderen Abteilungen zusammenzuarbeiten\n• Klare und strukturierte Kommunikationsfähigkeiten mit Vertrauen in technische Gespräche mit Kunden und internen Stakeholdern\n• fließend Englisch; Deutsch oder eine andere Sprache ist von Vorteil\nMehr über uns\n\nUnsere flexiblen Arbeitsweisen helfen Ihnen, die persönliche und geschäftliche Leistung zu optimieren und gleichzeitig ein Umfeld zu schaffen, in dem alle Mitarbeiter ihre Fähigkeiten entwickeln und wachsen können.",
-        "fr": "L'opportunité\n\nNous sommes à la recherche d'un chef de projet motivé et compétent en génie primaire pour rejoindre notre équipe dynamique. Dans ce rôle, vous dirigerez la planification technique et l'exécution des projets de commutateurs à isolation gazeuse et vous assurerez que les produits d'ingénierie sont terminés dans les délais, dans les limites de la portée et selon les normes de qualité requises.\n\nComment vous ferez un impact\n\n• Planifier et gérer la portée du génie primaire dans les projets clients du SIG, y compris les coûts, le calendrier et la portée de la prestation\n• Coordonner les solutions techniques avec les clients et les intervenants internes\n• Préparer les détails techniques de la partie haute tension de l'interrupteur à gaz\n• Créer la documentation requise pour commander, fabriquer, assembler et approuver le client\n• Commande et configuration de matériel spécifique au projet\n• Gérer les canaux de communication technique en interne et en externe\n• Travaux sur les dossiers de qualité et les processus d'amélioration du soutien\n• Fournir un soutien technique pendant la fabrication, l'installation et la mise en service jusqu'à la fin de l'assemblage sur place\n• Voyages occasionnels pour des réunions de clients ou des visites sur place\nVos antécédents\n\n• Baccalauréat ou maîtrise en génie électrique ou mécanique ou dans un domaine technique connexe\n• Plusieurs années d'expérience pertinente en ingénierie de projets, idéalement avec des systèmes d'interrupteurs à gaz ou à haute tension\n• Bonne compréhension de l'exécution des projets d'ingénierie, y compris la portée, le calendrier, les coûts, la qualité, la documentation et la commande du matériel\n• Expérience avec des outils CAO tels que Creo ou AutoCAD, ainsi que SAP et Microsoft Office\n• Fortes compétences en analyse et en résolution de problèmes, avec la capacité d'identifier les risques, de clarifier les questions techniques et de trouver des solutions\n• Expérience en matière de coordination des acteurs internes et externes dans un environnement international\n• Capacité de travailler efficacement au sein d'une équipe internationale et de collaborer avec d'autres ministères\n• Compétences de communication claires et structurées, avec confiance dans les discussions techniques avec les clients et les intervenants internes\n• L'anglais, l'allemand ou une autre langue est un avantage\nPlus sur nous\n\nNos pratiques de travail flexibles vous aident à optimiser la performance personnelle et commerciale tout en créant un environnement où tous les employés peuvent développer leurs compétences et croître."
-      },
-      "slugByLocale": {
-        "it": "project-manager-ingegneria-primaria-m-f-d-hitachi-energy-zurich-switzerland",
-        "en": "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland",
-        "de": "projektleiter-primary-engineering-m-w-d-hitachi-energy-zurich-switzerland",
-        "fr": "gestionnaire-de-projet-genie-primaire-h-f-d-hitachi-energy-zurich-switzerland"
-      },
-      "id": "hitachi-energy-558a762ef458",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "crawledAt": "2026-12-19T22:30:26.545Z",
-      "crawledAtSource": "slice-writer",
-      "streetAddress": "Zurich",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-08T23:20:20.419Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland-fnewr7"
-        ],
-        "de": [
-          "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland"
-        ],
-        "fr": [
-          "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland"
-        ],
-        "it": [
-          "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland"
-        ]
-      },
-      "previousSlugs": [
-        "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland-fnewr7",
-        "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland"
       ]
     },
     {
@@ -4079,138 +3997,6 @@
       "sourceIdentity": "url:https://www.hitachienergy.com/careers/open-jobs/details/jid3-228142"
     },
     {
-      "title": "CNC Dreher/in (w/m/d)",
-      "slug": "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-320cfa9443",
-      "url": "https://www.hitachienergy.com/careers/open-jobs/details/JID3-228456",
-      "applyUrl": "https://hitachi.wd1.myworkdayjobs.com/hitachi/job/Zurich-Zurich-Switzerland/CNC-Dreher-in--w-m-d-_R0148527/apply",
-      "company": "Hitachi Energy",
-      "companyKey": "hitachi-energy",
-      "companyDomain": "hitachienergy.com",
-      "location": "Zurich, Switzerland",
-      "addressLocality": "Zurich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "canton": "ZH",
-      "country": "CH",
-      "category": "production",
-      "sector": "Produzione",
-      "source": "hitachi-energy-dedicated-crawler",
-      "sourceLang": "de",
-      "datePosted": "2026-11-24T00:00:00Z",
-      "postedDate": "2026-11-24T00:00:00Z",
-      "postingDateSource": "reported",
-      "employmentType": "full-time",
-      "contractType": "regular",
-      "validThrough": "2027-02-22T22:30:26.545Z",
-      "description": "Über die Position\nUnsere lokale Produktgruppe Insulation & Components ist technischer Marktführer in der Auslegung und Herstellung von Transformatoren-Durchführungen. Zu den Kunden zählen namhafte, internationale Unternehmen der Elektroindustrie, die sich mit Stromerzeugung, Stromübertragung und Stromverteilung befassen. Unsere Hochspannungs-Durchführungen nehmen weltweit eine Spitzenposition ein.\n\nDas kannst Du bewirken\n\n• Einrichtung und Bedienung von CNC- und konventionellen Drehmaschinen\n• Erstellen der CNC Programme zu den Dreharbeiten\n• Fertigen von Einzelteilen und Kleinserien\n• Pflege und Wartung (VBI) der Maschinen und Anlagen\n• Diverse Aufgaben wie Qualitätsvorgaben einhalten, kontinuierlicher Verbesserungsprozess, konsequente Einhaltung der ArbeitssicherheitDein Hintergrund\n\n• Abgeschlossene technische Lehre als Polymechaniker/in EFZ (oder auch Mechaniker/in, Maschinenmechaniker/in)\n• Fundierte Berufserfahrung im Bereich CNC-Drehen, konventionell von Vorteil\n• Fliessende Deutschkenntnisse in Wort und Schrift\n• Exakte, ordentliche Arbeitsweise, Qualitätsbewusstsein\n• Flexibilität und Bereitschaft zum Einsatz im 3 Schicht-Betrieb\nMehr über uns\nHitachi Energy steht für innovative Technologien und nachhaltige Energielösungen weltweit. Bei uns erwartet dich ein sicherer Arbeitsplatz in einem zukunftsorientierten Unternehmen, spannende Entwicklungsmöglichkeiten, ein kollegiales und wertschätzendes Arbeitsumfeld sowie attraktive Sozialleistungen.",
-      "titleByLocale": {
-        "it": "Tornitore/trice CNC (m/f/d)",
-        "en": "CNC Turner (m/f/d)",
-        "de": "CNC Dreher/in (w/m/d)",
-        "fr": "Tourneur/tourneuse CNC (h/f/d)"
-      },
-      "descriptionByLocale": {
-        "it": "Sulla posizione\nIl nostro gruppo di prodotti locale Insulation & Components è il leader del mercato tecnico nella progettazione e produzione di boccole trasformatori. I clienti includono aziende internazionali ben note nel settore elettrico che si occupano di produzione di energia, trasmissione di energia e distribuzione di energia. Le nostre boccole ad alta tensione occupano una posizione leader in tutto il mondo.\n\nPuoi farlo.\n\n• Installazione e funzionamento di torni CNC e convenzionali\n• Creazione dei programmi CNC per la ripresa\n• Fabbricazione di parti individuali e piccole serie\n• Manutenzione e manutenzione (VBI) di macchinari e attrezzature\n• Vari compiti quali soddisfare gli standard di qualità, il processo di miglioramento continuo, il rispetto coerente della sicurezza sul lavoro Il tuo sfondo\n\n• Apprendistato tecnico completo come polimeccanico (o meccanico, meccanico)\n• Esperienza professionale sonora nel campo della tornitura CNC, convenzionalmente benefica\n• Conoscenza fluente del tedesco nelle parole e nella scrittura\n• Lavoro preciso, lavoro ordinato, consapevolezza di qualità\n• Flessibilità e disponibilità per l'uso in 3 turni\nUlteriori informazioni su di noi\nHitachi Energy è sinonimo di tecnologie innovative e soluzioni energetiche sostenibili in tutto il mondo. Con noi, ci si può aspettare un posto di lavoro sicuro in una società orientata al futuro, emozionanti opportunità di sviluppo, un ambiente di lavoro collegiale e apprezzativo e benefici sociali attraenti.",
-        "en": "About the position\nOur local product group Insulation & Components is the technical market leader in the design and manufacture of transformer bushings. Customers include well-known, international companies in the electrical industry that deal with power generation, power transmission and power distribution. Our high-voltage bushings occupy a leading position worldwide.\n\nYou can do that.\n\n• Installation and operation of CNC and conventional lathes\n• Creating the CNC programs for the shooting\n• Manufacture of individual parts and small series\n• Maintenance and maintenance (VBI) of machinery and equipment\n• Various tasks such as meeting quality standards, continuous improvement process, consistent compliance with occupational safetyYour background\n\n• Completed technical apprenticeship as a polymechanic (or mechanic, machine mechanic)\n• Sound professional experience in the field of CNC turning, conventionally beneficial\n• Flowing knowledge of German in words and writing\n• Precise, orderly work, quality awareness\n• Flexibility and readiness for use in 3 shift operation\nMore about us\nHitachi Energy stands for innovative technologies and sustainable energy solutions worldwide. With us, you can expect a secure workplace in a future-oriented company, exciting development opportunities, a collegial and appreciative working environment and attractive social benefits.",
-        "de": "Über die Position\nUnsere lokale Produktgruppe Insulation & Components ist technischer Marktführer in der Auslegung und Herstellung von Transformatoren-Durchführungen. Zu den Kunden zählen namhafte, internationale Unternehmen der Elektroindustrie, die sich mit Stromerzeugung, Stromübertragung und Stromverteilung befassen. Unsere Hochspannungs-Durchführungen nehmen weltweit eine Spitzenposition ein.\n\nDas kannst Du bewirken\n\n• Einrichtung und Bedienung von CNC- und konventionellen Drehmaschinen\n• Erstellen der CNC Programme zu den Dreharbeiten\n• Fertigen von Einzelteilen und Kleinserien\n• Pflege und Wartung (VBI) der Maschinen und Anlagen\n• Diverse Aufgaben wie Qualitätsvorgaben einhalten, kontinuierlicher Verbesserungsprozess, konsequente Einhaltung der ArbeitssicherheitDein Hintergrund\n\n• Abgeschlossene technische Lehre als Polymechaniker/in EFZ (oder auch Mechaniker/in, Maschinenmechaniker/in)\n• Fundierte Berufserfahrung im Bereich CNC-Drehen, konventionell von Vorteil\n• Fliessende Deutschkenntnisse in Wort und Schrift\n• Exakte, ordentliche Arbeitsweise, Qualitätsbewusstsein\n• Flexibilität und Bereitschaft zum Einsatz im 3 Schicht-Betrieb\nMehr über uns\nHitachi Energy steht für innovative Technologien und nachhaltige Energielösungen weltweit. Bei uns erwartet dich ein sicherer Arbeitsplatz in einem zukunftsorientierten Unternehmen, spannende Entwicklungsmöglichkeiten, ein kollegiales und wertschätzendes Arbeitsumfeld sowie attraktive Sozialleistungen.",
-        "fr": "Sur la position\nNotre groupe de produits local Isolation & Components est le leader du marché technique dans la conception et la fabrication de douilles de transformateurs. Les clients comprennent des entreprises internationales bien connues de l'industrie électrique qui s'occupent de la production d'électricité, de la transmission d'électricité et de la distribution d'électricité. Nos douilles haute tension occupent une position de leader dans le monde entier.\n\nTu peux le faire.\n\n• Installation et exploitation de CNC et de tours conventionnels\n• Création des programmes CNC pour le tournage\n• Fabrication de pièces détachées et de petites séries\n• Entretien et entretien des machines et du matériel\n• Diverses tâches telles que le respect des normes de qualité, le processus d'amélioration continue, la conformité à la sécurité au travail Vos antécédents\n\n• Achevé l'apprentissage technique comme polymécanique (ou mécanicien, mécanicien de machine)\n• Une solide expérience professionnelle dans le domaine du virage CNC, traditionnellement bénéfique\n• La connaissance de l'allemand en mots et en écriture\n• Travail précis, ordonné, sensibilisation à la qualité\n• Flexibilité et disponibilité pour une utilisation en 3 équipes\nPlus sur nous\nHitachi Energy est synonyme de technologies innovantes et de solutions énergétiques durables dans le monde entier. Avec nous, vous pouvez vous attendre à un lieu de travail sûr dans une entreprise orientée vers l'avenir, des possibilités de développement passionnantes, un environnement de travail collégial et appréciateur et des avantages sociaux attrayants."
-      },
-      "slugByLocale": {
-        "it": "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-320cfa9443",
-        "en": "cnc-turner-m-f-d-hitachi-energy-zurich",
-        "de": "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland-fnflao",
-        "fr": "tourneur-tourneuse-cnc-h-f-d-hitachi-energy-zurich"
-      },
-      "id": "hitachi-energy-e246ac582662",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "crawledAt": "2026-12-19T22:30:26.545Z",
-      "crawledAtSource": "slice-writer",
-      "streetAddress": "Zurich",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-20T09:29:17.789Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland",
-          "cnc-turner-m-f-d-hitachi-energy-zurich-switzerland",
-          "cnc-machinist-m-f-d-hitachi-energy-zurich-switzerland",
-          "cnc-lathe-m-f-d-hitachi-energy-zurich-switzerland",
-          "cnc-lathe-operator-m-f-d-hitachi-energy-zurich"
-        ],
-        "fr": [
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland",
-          "tourneur-tourneuse-cnc-h-f-d-hitachi-energy-zurich-switzerland",
-          "tourneur-euse-cnc-h-f-d-hitachi-energy-zurich-switzerland",
-          "tour-cnc-h-f-d-hitachi-energy-zurich-switzerland"
-        ],
-        "it": [
-          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-switzerland",
-          "tornio-cnc-m-f-d-hitachi-energy-zurich-switzerland",
-          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich",
-          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-d35576ca41",
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland"
-        ],
-        "de": [
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland"
-        ]
-      },
-      "previousSlugs": [
-        "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland",
-        "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-switzerland",
-        "cnc-turner-m-f-d-hitachi-energy-zurich-switzerland",
-        "cnc-machinist-m-f-d-hitachi-energy-zurich-switzerland",
-        "tourneur-tourneuse-cnc-h-f-d-hitachi-energy-zurich-switzerland",
-        "tourneur-euse-cnc-h-f-d-hitachi-energy-zurich-switzerland",
-        "tornio-cnc-m-f-d-hitachi-energy-zurich-switzerland",
-        "cnc-lathe-m-f-d-hitachi-energy-zurich-switzerland",
-        "tour-cnc-h-f-d-hitachi-energy-zurich-switzerland",
-        "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich",
-        "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-d35576ca41",
-        "cnc-lathe-operator-m-f-d-hitachi-energy-zurich"
-      ],
-      "sourceIdentity": "url:https://www.hitachienergy.com/careers/open-jobs/details/jid3-228456",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-switzerland": "ZH",
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland": "ZH",
-          "tornio-cnc-m-f-d-hitachi-energy-zurich-switzerland": "ZH",
-          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-d35576ca41": "ZH",
-          "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich": "ZH"
-        },
-        "en": {
-          "cnc-turner-m-f-d-hitachi-energy-zurich-switzerland": "ZH",
-          "cnc-machinist-m-f-d-hitachi-energy-zurich-switzerland": "ZH",
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland": "ZH",
-          "cnc-lathe-m-f-d-hitachi-energy-zurich-switzerland": "ZH",
-          "cnc-lathe-operator-m-f-d-hitachi-energy-zurich": "ZH"
-        },
-        "de": {
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland-fng6x6": "ZH",
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland": "ZH"
-        },
-        "fr": {
-          "tourneur-tourneuse-cnc-h-f-d-hitachi-energy-zurich-switzerland": "ZH",
-          "tourneur-euse-cnc-h-f-d-hitachi-energy-zurich-switzerland": "ZH",
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland": "ZH",
-          "tour-cnc-h-f-d-hitachi-energy-zurich-switzerland": "ZH"
-        }
-      }
-    },
-    {
       "title": "Tender Specialist (f/m/d)",
       "slug": "tender-specialista-f-m-d-hitachi-energy-turgi-1047f49cef",
       "url": "https://www.hitachienergy.com/careers/open-jobs/details/JID3-228297",
@@ -4299,7 +4085,8 @@
         ],
         "en": [
           "tender-specialist-80-100-f-m-d-hitachi-energy-turgi-switzerland",
-          "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland"
+          "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland",
+          "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland-fngt50"
         ]
       },
       "previousSlugs": [
@@ -4313,7 +4100,8 @@
         "tender-specialiste-f-m-d-hitachi-energy-turgi-switzerland",
         "tender-specialiste-80-100-f-m-d-hitachi-energy-turgi",
         "tender-specialista-f-m-d-hitachi-energy-turgi",
-        "tender-specialista-f-m-d-hitachi-energy-turgi-c76e956b86"
+        "tender-specialista-f-m-d-hitachi-energy-turgi-c76e956b86",
+        "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland-fngt50"
       ],
       "sourceIdentity": "url:https://www.hitachienergy.com/careers/open-jobs/details/jid3-228297",
       "previousSlugCantonByLocale": {
@@ -5232,92 +5020,6 @@
         "shift-leader-m-w-d-hitachi-energy-klingnau-switzerland"
       ],
       "sourceIdentity": "url:https://www.hitachienergy.com/careers/open-jobs/details/jid3-227616"
-    },
-    {
-      "title": "CNC Dreher/in (w/m/d)",
-      "slug": "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-switzerland-df8856",
-      "url": "https://www.hitachienergy.com/careers/open-jobs/details/JID3-227604",
-      "applyUrl": "https://hitachi.wd1.myworkdayjobs.com/hitachi/job/Zurich-Zurich-Switzerland/CNC-Dreher-in-80---100---w-m-d-_R0125561/apply",
-      "company": "Hitachi Energy",
-      "companyKey": "hitachi-energy",
-      "companyDomain": "hitachienergy.com",
-      "location": "Zurich, Switzerland",
-      "addressLocality": "Zurich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "canton": "ZH",
-      "country": "CH",
-      "category": "production",
-      "sector": "Produzione",
-      "source": "hitachi-energy-dedicated-crawler",
-      "sourceLang": "de",
-      "datePosted": "2026-11-19T00:00:00Z",
-      "postedDate": "2026-11-19T00:00:00Z",
-      "postingDateSource": "reported",
-      "employmentType": "full-time",
-      "contractType": "regular",
-      "validThrough": "2027-02-17T22:30:26.545Z",
-      "description": "Über die Position\nUnsere lokale Produktgruppe Insulation & Components ist technischer Marktführer in der Auslegung und Herstellung von Transformatoren-Durchführungen. Zu den Kunden zählen namhafte, internationale Unternehmen der Elektroindustrie, die sich mit Stromerzeugung, Stromübertragung und Stromverteilung befassen. Unsere Hochspannungs-Durchführungen nehmen weltweit eine Spitzenposition ein.\n\nDas kannst Du bewirken\n\n• Einrichtung und Bedienung von CNC- und konventionellen Drehmaschinen\n\n• Erstellen der CNC Programme zu den Dreharbeiten\n\n• Fertigen von Einzelteilen und Kleinserien\n\n• Pflege und Wartung (VBI) der Maschinen und Anlagen\n\n• Diverse Aufgaben wie Qualitätsvorgaben einhalten, kontinuierlicher Verbesserungsprozess, konsequente Einhaltung der Arbeitssicherheit\n\nDein Hintergrund\n\n• Abgeschlossene technische Lehre als Polymechaniker/in EFZ (oder auch Mechaniker/in, Maschinenmechaniker/in)\n\n• Fundierte Berufserfahrung im Bereich CNC-Drehen, konv. von Vorteil\n\n• Fliessende Deutschkenntnisse in Wort und Schrift\n\n• Exakte, ordentliche Arbeitsweise\n\n• Bereitschaft zum Einsatz im 3 Schicht-Betrieb und flexibler Arbeitszeit\n\nMehr über uns\nHitachi Energy steht für innovative Technologien und nachhaltige Energielösungen weltweit. Bei uns erwartet dich ein sicherer Arbeitsplatz in einem zukunftsorientierten Unternehmen, spannende Entwicklungsmöglichkeiten, ein kollegiales und wertschätzendes Arbeitsumfeld sowie attraktive Sozialleistungen.",
-      "titleByLocale": {
-        "it": "Tornitore/trice CNC (m/f/d)",
-        "en": "CNC lathe operator (m/f/d)",
-        "de": "CNC Dreher/in (w/m/d)",
-        "fr": "Tourneur·euse CNC (h/f/d)"
-      },
-      "descriptionByLocale": {
-        "it": "Sulla posizione\nIl nostro gruppo di prodotti locale Insulation & Components è il leader del mercato tecnico nella progettazione e produzione di boccole trasformatori. I clienti includono aziende internazionali ben note nel settore elettrico che si occupano di produzione di energia, trasmissione di energia e distribuzione di energia. I nostri cespugli ad alta tensione occupano una posizione di primo piano in tutto il mondo.\n\nPuoi farlo.\n\n• Installazione e funzionamento di torni CNC e convenzionali\n\n• Creazione dei programmi CNC per la ripresa\n\n• Fabbricazione di parti individuali e piccole serie\n\n• Manutenzione e manutenzione (VBI) di macchinari e attrezzature\n\n• Diversi compiti quali soddisfare gli standard di qualità, il processo di miglioramento continuo, il rispetto coerente della sicurezza sul lavoro\n\nIl tuo sfondo\n\n• Apprendistato tecnico completo come polimeccanico (o meccanico, meccanico)\n\n• Ben fondata esperienza professionale nel campo della tornitura CNC, conv. di vantaggio\n\n• Conoscenza fluente del tedesco nelle parole e nella scrittura\n\n• Funzionamento preciso, ordinato\n\n• Prontezza per l'uso in 3 turni e ore di lavoro flessibili\n\nUlteriori informazioni su di noi\nHitachi Energy è sinonimo di tecnologie innovative e soluzioni energetiche sostenibili in tutto il mondo. Con noi, ci si può aspettare un posto di lavoro sicuro in una società orientata al futuro, emozionanti opportunità di sviluppo, un ambiente di lavoro collegiale e apprezzativo e benefici sociali attraenti.",
-        "en": "About the position\nOur local product group Insulation & Components is the technical market leader in the design and manufacture of transformer bushings. Customers include well-known, international companies in the electrical industry that deal with power generation, power transmission and power distribution. Our high-voltage bushings occupy a leading position worldwide.\n\nYou can do that.\n\n• Installation and operation of CNC and conventional lathes\n\n• Creating the CNC programs for the shooting\n\n• Manufacture of individual parts and small series\n\n• Maintenance and maintenance (VBI) of machinery and equipment\n\n• Various tasks such as meeting quality standards, continuous improvement process, consistent compliance with occupational safety\n\nYour background\n\n• Completed technical apprenticeship as a polymechanic (or mechanic, machine mechanic)\n\n• Well-founded professional experience in the field of CNC turning, conv. of advantage\n\n• Flowing knowledge of German in words and writing\n\n• Precise, orderly functioning\n\n• Readiness for use in 3 shift operation and flexible working hours\n\nMore about us\nHitachi Energy stands for innovative technologies and sustainable energy solutions worldwide. With us, you can expect a secure workplace in a future-oriented company, exciting development opportunities, a collegial and appreciative working environment and attractive social benefits.",
-        "de": "Über die Position\nUnsere lokale Produktgruppe Insulation & Components ist technischer Marktführer in der Auslegung und Herstellung von Transformatoren-Durchführungen. Zu den Kunden zählen namhafte, internationale Unternehmen der Elektroindustrie, die sich mit Stromerzeugung, Stromübertragung und Stromverteilung befassen. Unsere Hochspannungs-Durchführungen nehmen weltweit eine Spitzenposition ein.\n\nDas kannst Du bewirken\n\n• Einrichtung und Bedienung von CNC- und konventionellen Drehmaschinen\n\n• Erstellen der CNC Programme zu den Dreharbeiten\n\n• Fertigen von Einzelteilen und Kleinserien\n\n• Pflege und Wartung (VBI) der Maschinen und Anlagen\n\n• Diverse Aufgaben wie Qualitätsvorgaben einhalten, kontinuierlicher Verbesserungsprozess, konsequente Einhaltung der Arbeitssicherheit\n\nDein Hintergrund\n\n• Abgeschlossene technische Lehre als Polymechaniker/in EFZ (oder auch Mechaniker/in, Maschinenmechaniker/in)\n\n• Fundierte Berufserfahrung im Bereich CNC-Drehen, konv. von Vorteil\n\n• Fliessende Deutschkenntnisse in Wort und Schrift\n\n• Exakte, ordentliche Arbeitsweise\n\n• Bereitschaft zum Einsatz im 3 Schicht-Betrieb und flexibler Arbeitszeit\n\nMehr über uns\nHitachi Energy steht für innovative Technologien und nachhaltige Energielösungen weltweit. Bei uns erwartet dich ein sicherer Arbeitsplatz in einem zukunftsorientierten Unternehmen, spannende Entwicklungsmöglichkeiten, ein kollegiales und wertschätzendes Arbeitsumfeld sowie attraktive Sozialleistungen.",
-        "fr": "Sur la position\nNotre groupe de produits local Isolation & Components est le leader du marché technique dans la conception et la fabrication de douilles de transformateurs. Les clients comprennent des entreprises internationales bien connues de l'industrie électrique qui s'occupent de la production d'électricité, de la transmission d'électricité et de la distribution d'électricité. Nos douilles haute tension occupent une position de leader dans le monde entier.\n\nTu peux le faire.\n\n• Installation et exploitation de CNC et de tours conventionnels\n\n• Création des programmes CNC pour le tournage\n\n• Fabrication de pièces détachées et de petites séries\n\n• Entretien et entretien (VBI) des machines et du matériel\n\n• Diverses tâches telles que le respect des normes de qualité, le processus d'amélioration continue, le respect cohérent de la sécurité au travail\n\nVos antécédents\n\n• Apprentissage technique complété en polymécanique (ou mécanicien, mécanicien de machine)\n\n• Expérience professionnelle bien fondée dans le domaine du virage CNC, conv. d'avantage\n\n• Connaissance de l'allemand en paroles et en écriture\n\n• Précis, fonctionnement ordonné\n\n• Préparation à l'emploi en 3 équipes et horaires de travail flexibles\n\nPlus sur nous\nHitachi Energy est synonyme de technologies innovantes et de solutions énergétiques durables dans le monde entier. Avec nous, vous pouvez vous attendre à un lieu de travail sûr dans une entreprise tournée vers l'avenir, des possibilités de développement passionnantes, un environnement de travail collégial et appréciateur et des avantages sociaux attrayants."
-      },
-      "slugByLocale": {
-        "it": "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-switzerland-df8856",
-        "en": "cnc-lathe-operator-m-f-d-hitachi-energy-zurich-switzerland",
-        "de": "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland",
-        "fr": "tourneur-euse-cnc-h-f-d-hitachi-energy-zurich-switzerland-df8856"
-      },
-      "id": "hitachi-energy-4be552b2ebc4",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "crawledAt": "2026-12-19T22:30:26.545Z",
-      "crawledAtSource": "slice-writer",
-      "streetAddress": "Zurich",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-20T09:29:17.789Z",
-      "previousSlugsByLocale": {
-        "de": [
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland-fng6x6"
-        ],
-        "it": [
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-dc4b2c0995",
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland"
-        ],
-        "en": [
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland"
-        ],
-        "fr": [
-          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland"
-        ]
-      },
-      "previousSlugs": [
-        "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland-fng6x6",
-        "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland",
-        "cnc-dreher-in-w-m-d-hitachi-energy-zurich-dc4b2c0995"
-      ]
     },
     {
       "title": "Customer Service Engineer - High Voltage Products (f/m/d)",
@@ -6378,90 +6080,6 @@
       "sourceIdentity": "url:https://www.hitachienergy.com/careers/open-jobs/details/jid3-226572"
     },
     {
-      "title": "Tender Specialist (f/m/d)",
-      "slug": "tender-specialista-f-m-d-hitachi-energy-turgi-switzerland",
-      "url": "https://www.hitachienergy.com/careers/open-jobs/details/JID3-226719",
-      "applyUrl": "https://hitachi.wd1.myworkdayjobs.com/hitachi/job/Turgi-Aargau-Switzerland/Tender-Specialist--f-m-d-_R0145278/apply",
-      "company": "Hitachi Energy",
-      "companyKey": "hitachi-energy",
-      "companyDomain": "hitachienergy.com",
-      "location": "Turgi, Switzerland",
-      "addressLocality": "Turgi",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "canton": "TI",
-      "country": "CH",
-      "category": "sales",
-      "sector": "Vendita & Marketing",
-      "source": "hitachi-energy-dedicated-crawler",
-      "sourceLang": "en",
-      "datePosted": "2026-11-16T00:00:00Z",
-      "postedDate": "2026-11-16T00:00:00Z",
-      "postingDateSource": "reported",
-      "employmentType": "full-time",
-      "contractType": "regular",
-      "validThrough": "2027-02-14T22:30:26.545Z",
-      "description": "The opportunity\nAre you ready to take your career to the next level? We are looking for an experienced, enthusiastic, and highly motivated self-driven tender specialist to strengthen the Global Competence Center Power Conversion team part of Power Grids Grid Integration Business Unit.\n\nIn this position you are responsible for tendering the Grid Integration portfolio with focus on Power Conversion (Static Frequency System Applications) Solutions. Your role is to create competitive bids, estimates, and quotations for our innovative solutions. You'll work closely with an interdisciplinary team and external partners to ensure that we offer the best solutions to meet our customers' needs around the globe.\n\nWith a pioneering technology-leading offering, Hitachi Energy's Power Conversion Solutions support the green energy transition with solutions that bring resilience, stability and increased capacity to the power grid and consumers. As a result, more renewable energy sources can be integrated, environmental impacts minimized and lower the risk of disruption in the grid.\nAt Hitachi Energy, we value our people as our greatest asset, as we leverage diverse thoughts, backgrounds, and experiences to foster a culture of innovation and collaboration. With our skilled and global project teams, we are there to support our customers worldwide to meet their sustainable goals, paving the way for a more sustainable, flexible, and secure energy system. Join our team!\n\nWe offer an exciting opportunity for a passionate person in a dynamic environment who also likes to work hands on.\n\nHow you´ll make an impact\n\n• Understand and empathize with Customer requirements and needs during the acquisition phase\n• Shape innovative sales strategies, selecting winning solutions both commercially and technically\n• Collaborate and coordinate internal and external stakeholders internationally to ensure timely and accurate tender documents. Your attention to detail will be crucial in presenting compelling proposals.\n• Prepare comprehensive, timely, and technically sound commercial offers\n• Ensure seamless integration of Supplier offers risk assessment, mitigation strategies, and tender completeness\n• Bid presentation and technical support during customer meetings.\n• Successfully transition negotiated projects to the project execution and engineering departments\nYour background\n\n• You have previous experience in bid management, sales support, project management or similar.\n• Bachelor's or master's degree in a relevant subject\n• Fluency in English and German. Proficiency in other languages would be an advantage\n• You have great communication skills and the wish to collaborate in a dynamic and multicultural environment\n• Experience in Power Electronics, MC Frequency Converters, Power Quality applications, or Grid Integration is desirable\n• Skilled in collaborating within cross-functional, cross-border teams, while embracing flexible working arrangements\n• Openness to travel approximately 15% of your working time\n More about us\nJoin us on this exciting journey as a Tender specialist and contribute to shaping the future of power electronics solutions. We look forward to receiving applications from a diverse range of candidates who share our commitment to innovation and excellence. Apply today to make your mark!",
-      "titleByLocale": {
-        "it": "Tender Specialista (f/m/d)",
-        "en": "Tender Specialist (f/m/d)",
-        "de": "Tender Spezialist (f/m/d)",
-        "fr": "Tender Spécialiste (f/m/d)"
-      },
-      "descriptionByLocale": {
-        "it": "L'opportunità\nSei pronto a portare la tua carriera al livello successivo? Cerchiamo una persona esperta, entusiasta, altamente motivata e intraprendente, specializzata nelle gare d'appalto, per rafforzare il team Global Competence Center Power Conversion, parte della Power Grids Grid Integration Business Unit.\n\nIn questo ruolo sarai responsabile della preparazione delle offerte per il portfolio Grid Integration, con particolare attenzione alle soluzioni Power Conversion (applicazioni di sistemi statici di conversione di frequenza). Ti occuperai di creare offerte competitive, stime e preventivi per le nostre soluzioni innovative. Lavorerai a stretto contatto con un team interdisciplinare e con partner esterni per garantire che le soluzioni proposte soddisfino al meglio le esigenze dei nostri clienti in tutto il mondo.\n\nCon un'offerta pionieristica e tecnologicamente all'avanguardia, le soluzioni Power Conversion di Hitachi Energy supportano la transizione energetica verde offrendo soluzioni che garantiscono resilienza, stabilità e maggiore capacità alla rete elettrica e ai consumatori. Di conseguenza, è possibile integrare più fonti di energia rinnovabile, ridurre al minimo l'impatto ambientale e diminuire il rischio di interruzioni della rete.\nIn Hitachi Energy consideriamo le nostre persone la risorsa più preziosa e valorizziamo la diversità di idee, background ed esperienze per promuovere una cultura di innovazione e collaborazione. Grazie ai nostri team di progetto competenti e internazionali, supportiamo i clienti di tutto il mondo nel raggiungimento dei loro obiettivi di sostenibilità, aprendo la strada a un sistema energetico più sostenibile, flessibile e sicuro. Unisciti al nostro team!\n\nOffriamo un'opportunità entusiasmante a una persona appassionata, in un ambiente dinamico, a cui piace anche mettersi concretamente all'opera.\n\nCome farai la differenza\n\n• Comprendere e tenere in considerazione le esigenze e i requisiti dei clienti durante la fase di acquisizione\n• Definire strategie di vendita innovative, selezionando le soluzioni vincenti sia dal punto di vista commerciale che tecnico\n• Collaborare e coordinare stakeholder interni ed esterni a livello internazionale per garantire la preparazione puntuale e accurata dei documenti di gara. La tua attenzione ai dettagli sarà fondamentale per presentare proposte convincenti.\n• Preparare offerte commerciali complete, puntuali e tecnicamente solide\n• Garantire la perfetta integrazione delle offerte dei fornitori, la valutazione dei rischi, le strategie di mitigazione e la completezza della documentazione di gara\n• Presentare le offerte e fornire supporto tecnico durante gli incontri con i clienti.\n• Trasferire con successo i progetti negoziati ai reparti di esecuzione dei progetti e di ingegneria\nIl tuo profilo\n\n• Hai esperienza pregressa nella gestione delle offerte, nel supporto alle vendite, nella gestione dei progetti o in ambiti simili.\n• Laurea triennale o magistrale in una materia pertinente\n• Ottima conoscenza dell'inglese e del tedesco. La conoscenza di altre lingue costituisce un vantaggio\n• Hai ottime capacità comunicative e desideri collaborare in un ambiente dinamico e multiculturale\n• È preferibile avere esperienza nel campo dell'elettronica di potenza, dei convertitori di frequenza MC, delle applicazioni di power quality o dell'integrazione nella rete\n• Capacità di collaborare in team interfunzionali e transnazionali, con flessibilità nell'adottare modalità di lavoro diverse\n• Disponibilità a viaggiare per circa il 15% del tempo lavorativo\nPiù informazioni su di noi\nUnisciti a noi in questo entusiasmante percorso come specialista gare e contribuisci a plasmare il futuro delle soluzioni di elettronica di potenza. Saremo lieti di ricevere candidature da persone con background diversi, accomunate dal nostro impegno per l'innovazione e l'eccellenza. Candidati oggi e lascia il segno!",
-        "en": "The opportunity\nAre you ready to take your career to the next level? We are looking for an experienced, enthusiastic, and highly motivated self-driven tender specialist to strengthen the Global Competence Center Power Conversion team part of Power Grids Grid Integration Business Unit.\n\nIn this position you are responsible for tendering the Grid Integration portfolio with focus on Power Conversion (Static Frequency System Applications) Solutions. Your role is to create competitive bids, estimates, and quotations for our innovative solutions. You'll work closely with an interdisciplinary team and external partners to ensure that we offer the best solutions to meet our customers' needs around the globe.\n\nWith a pioneering technology-leading offering, Hitachi Energy's Power Conversion Solutions support the green energy transition with solutions that bring resilience, stability and increased capacity to the power grid and consumers. As a result, more renewable energy sources can be integrated, environmental impacts minimized and lower the risk of disruption in the grid.\nAt Hitachi Energy, we value our people as our greatest asset, as we leverage diverse thoughts, backgrounds, and experiences to foster a culture of innovation and collaboration. With our skilled and global project teams, we are there to support our customers worldwide to meet their sustainable goals, paving the way for a more sustainable, flexible, and secure energy system. Join our team!\n\nWe offer an exciting opportunity for a passionate person in a dynamic environment who also likes to work hands on.\n\nHow you´ll make an impact\n\n• Understand and empathize with Customer requirements and needs during the acquisition phase\n• Shape innovative sales strategies, selecting winning solutions both commercially and technically\n• Collaborate and coordinate internal and external stakeholders internationally to ensure timely and accurate tender documents. Your attention to detail will be crucial in presenting compelling proposals.\n• Prepare comprehensive, timely, and technically sound commercial offers\n• Ensure seamless integration of Supplier offers risk assessment, mitigation strategies, and tender completeness\n• Bid presentation and technical support during customer meetings.\n• Successfully transition negotiated projects to the project execution and engineering departments\nYour background\n\n• You have previous experience in bid management, sales support, project management or similar.\n• Bachelor's or master's degree in a relevant subject\n• Fluency in English and German. Proficiency in other languages would be an advantage\n• You have great communication skills and the wish to collaborate in a dynamic and multicultural environment\n• Experience in Power Electronics, MC Frequency Converters, Power Quality applications, or Grid Integration is desirable\n• Skilled in collaborating within cross-functional, cross-border teams, while embracing flexible working arrangements\n• Openness to travel approximately 15% of your working time\nMore about us\nJoin us on this exciting journey as a Tender specialist and contribute to shaping the future of power electronics solutions. We look forward to receiving applications from a diverse range of candidates who share our commitment to innovation and excellence. Apply today to make your mark!",
-        "de": "Die Chance\nSind Sie bereit, den nächsten Karriereschritt zu machen? Wir suchen eine erfahrene, engagierte und hoch motivierte, selbstständig arbeitende Ausschreibungsspezialistin bzw. einen Ausschreibungsspezialisten zur Verstärkung des Teams Global Competence Center Power Conversion, das zur Power Grids Grid Integration Business Unit gehört.\n\nIn dieser Position sind Sie für die Ausschreibung des Portfolios Netzintegration mit Schwerpunkt auf Lösungen für die Energieumwandlung (Anwendungen für statische Frequenzsysteme) verantwortlich. Ihre Aufgabe besteht darin, wettbewerbsfähige Angebote, Kostenvoranschläge und Offerten für unsere innovativen Lösungen zu erstellen. Sie werden eng mit einem interdisziplinären Team und externen Partnern zusammenarbeiten, um sicherzustellen, dass wir die besten Lösungen anbieten, um die Anforderungen unserer Kunden auf der ganzen Welt zu erfüllen.\n\nMit einem bahnbrechenden, technologisch führenden Angebot unterstützen die Power Conversion Solutions von Hitachi Energy die Energiewende hin zu grüner Energie mit Lösungen, die dem Stromnetz und den Verbrauchern Resilienz, Stabilität und eine höhere Kapazität bieten. Dadurch können mehr erneuerbare Energiequellen integriert, die Umweltauswirkungen minimiert und das Risiko von Störungen im Netz verringert werden.\nBei Hitachi Energy schätzen wir unsere Mitarbeiter als unser größtes Kapital, da wir vielfältige Denkweisen, Hintergründe und Erfahrungen nutzen, um eine Kultur der Innovation und Zusammenarbeit zu fördern. Mit unseren kompetenten und globalen Projektteams stehen wir unseren Kunden weltweit zur Seite, um ihre Nachhaltigkeitsziele zu erreichen und den Weg für ein nachhaltigeres, flexibleres und sichereres Energiesystem zu ebnen. Werden Sie Teil unseres Teams!\n\nWir bieten einer leidenschaftlichen Person eine spannende Gelegenheit in einem dynamischen Umfeld, in dem auch praktische Mitarbeit gefragt ist.\n\nWie Sie etwas bewirken\n\n• Verstehen und Einfühlen in die Anforderungen und Bedürfnisse des Kunden während der Akquisitionsphase\n• Gestaltung innovativer Vertriebsstrategien und Auswahl erfolgreicher Lösungen, sowohl im kommerziellen als auch im technischen Bereich\n• Zusammenarbeit und Koordination mit internen und externen Stakeholdern auf internationaler Ebene, um die rechtzeitige Erstellung korrekter Ausschreibungsunterlagen sicherzustellen. Ihre Liebe zum Detail wird entscheidend sein, um überzeugende Angebote zu unterbreiten.\n• Erstellung umfassender, zeitnaher und technisch fundierter kommerzieller Angebote\n• Sicherstellung einer nahtlosen Integration der Risikobewertung der Lieferantenangebote, der Risikominderungsstrategien und der Vollständigkeit der Ausschreibungen\n• Präsentation von Angeboten und technische Unterstützung bei Kundengesprächen.\n• Erfolgreiche Übergabe ausgehandelter Projekte an die Abteilungen für Projektdurchführung und Engineering\nIhr Hintergrund\n\n• Sie haben bereits Erfahrung im Angebotsmanagement, in der Vertriebsunterstützung, im Projektmanagement oder in ähnlichen Bereichen.\n• Bachelor- oder Masterabschluss in einem einschlägigen Fach\n• Fließende Englisch- und Deutschkenntnisse. Kenntnisse in weiteren Sprachen wären von Vorteil\n• Du hast hervorragende Kommunikationsfähigkeiten und den Wunsch, in einem dynamischen und multikulturellen Umfeld zusammenzuarbeiten.\n• Erfahrung in den Bereichen Leistungselektronik, Mittelspannungs-Frequenzumrichter, Anwendungen zur Stromqualität oder Netzintegration ist wünschenswert\n• Erfahren in der Zusammenarbeit in funktionsübergreifenden, grenzüberschreitenden Teams unter Berücksichtigung flexibler Arbeitsregelungen\n• Bereitschaft, etwa 15 % Ihrer Arbeitszeit zu reisen\nMehr über uns\nBegleiten Sie uns auf dieser spannenden Reise als Ausschreibungsspezialist und tragen Sie dazu bei, die Zukunft der Leistungselektroniklösungen mitzugestalten. Wir freuen uns auf Bewerbungen von einer vielfältigen Gruppe von Kandidaten, die unser Engagement für Innovation und Exzellenz teilen. Bewerben Sie sich noch heute, um Ihren Beitrag zu leisten!",
-        "fr": "L'opportunité\nÊtes-vous prêt à passer au niveau supérieur ? Nous sommes à la recherche d'un spécialiste de l'appel d'offres expérimenté, enthousiaste et hautement motivé pour renforcer l'équipe de conversion de puissance Global Competence Center de Power Grid Intégration Business Unit.\n\nDans cette position, vous êtes responsable de l'appel d'offres du portefeuille d'intégration du réseau avec l'accent sur les solutions de conversion de puissance (applications système de fréquences statiques). Votre rôle est de créer des offres concurrentielles, des estimations et des devis pour nos solutions innovantes. Vous travaillerez en étroite collaboration avec une équipe interdisciplinaire et des partenaires externes pour vous assurer que nous offrons les meilleures solutions pour répondre aux besoins de nos clients dans le monde entier.\n\nAvec une offre de pointe en technologie, les Solutions de conversion de puissance d'Hitachi Energy soutiennent la transition énergétique verte avec des solutions qui apportent résilience, stabilité et capacité accrue au réseau électrique et aux consommateurs. Par conséquent, il est possible d'intégrer davantage de sources d'énergie renouvelables, de minimiser les impacts environnementaux et de réduire le risque de perturbation du réseau.\nChez Hitachi Energy, nous valorisons notre personnel comme notre plus grand atout, car nous mettons à profit diverses pensées, milieux et expériences pour favoriser une culture d'innovation et de collaboration. Avec nos équipes de projet compétentes et mondiales, nous sommes là pour soutenir nos clients dans le monde entier afin d'atteindre leurs objectifs durables, ouvrant la voie à un système énergétique plus durable, flexible et sûr. Rejoignez notre équipe !\n\nNous offrons une opportunité passionnante pour une personne passionnée dans un environnement dynamique qui aime aussi travailler main dans la main.\n\nComment vous ferez un impact\n\n• Comprendre et comprendre les besoins et les exigences du client pendant la phase d'acquisition\n• Former des stratégies de vente innovantes, sélectionner des solutions gagnantes à la fois commercialement et techniquement\n• Collaborer et coordonner les intervenants internes et externes à l'échelle internationale afin d'assurer l'exactitude et l'exactitude des documents d'appel d'offres. Votre attention aux détails sera cruciale pour présenter des propositions convaincantes.\n• Préparer des offres commerciales complètes, opportunes et techniquement valables\n• Assurer une intégration transparente du fournisseur offre une évaluation des risques, des stratégies d'atténuation et l'intégralité des soumissions\n• Présentation des soumissions et assistance technique lors des réunions avec les clients.\n• Transition réussie des projets négociés vers les services d'exécution et d'ingénierie du projet\nVos antécédents\n\n• Vous avez déjà une expérience dans la gestion des soumissions, le soutien aux ventes, la gestion de projet ou similaire.\n• Baccalauréat ou maîtrise dans un domaine pertinent\n• Connaissance de l'anglais et de l'allemand. La maîtrise d'autres langues serait un avantage\n• Vous avez de grandes compétences en communication et le désir de collaborer dans un environnement dynamique et multiculturel\n• Expérience dans l'électronique de puissance, les convertisseurs de fréquence MC, les applications de qualité de puissance, ou l'intégration du réseau est souhaitable\n• Compétences en collaboration au sein d'équipes transfrontalières, tout en adoptant des modalités de travail flexibles\n• Ouverture à voyager environ 15% de votre temps de travail\nPlus sur nous\nRejoignez-nous sur ce parcours passionnant en tant que spécialiste des appels d'offres et contribuez à façonner l'avenir des solutions électroniques de puissance. Nous sommes impatients de recevoir des candidatures de divers candidats qui partagent notre engagement envers l'innovation et l'excellence. Appliquer aujourd'hui pour faire votre marque!"
-      },
-      "slugByLocale": {
-        "it": "tender-specialista-f-m-d-hitachi-energy-turgi-switzerland",
-        "en": "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland",
-        "de": "tender-spezialist-f-m-d-hitachi-energy-turgi-switzerland",
-        "fr": "tender-specialiste-f-m-d-hitachi-energy-turgi-switzerland"
-      },
-      "id": "hitachi-energy-0ebdf2f45805",
-      "salaryMin": 59000,
-      "salaryMax": 90500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 59000,
-          "maxValue": 90500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "5300",
-      "crawledAt": "2026-12-19T22:30:26.545Z",
-      "crawledAtSource": "slice-writer",
-      "streetAddress": "Turgi",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-16T21:24:13.842Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland-fngt50"
-        ],
-        "de": [
-          "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland"
-        ],
-        "fr": [
-          "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland"
-        ],
-        "it": [
-          "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland"
-        ]
-      },
-      "previousSlugs": [
-        "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland-fngt50",
-        "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland"
-      ]
-    },
-    {
       "title": "Project Manager GIS High Voltage (f/m/d)",
       "slug": "project-manager-gis-ad-alta-tensione-m-f-d-hitachi-energy-zurich-switzerland",
       "url": "https://www.hitachienergy.com/careers/open-jobs/details/JID3-226707",
@@ -6779,89 +6397,6 @@
         "scientist-in-ai-driven-power-electronics-f-m-d-hitachi-energy-baden-daettwil-switzerland"
       ],
       "sourceIdentity": "url:https://www.hitachienergy.com/careers/open-jobs/details/jid3-225860"
-    },
-    {
-      "title": "Tender Specialist (f/m/d)",
-      "slug": "tender-specialista-80-100-f-m-d-hitachi-energy-turgi-eebe631018",
-      "url": "https://www.hitachienergy.com/careers/open-jobs/details/JID3-224737",
-      "applyUrl": "https://hitachi.wd1.myworkdayjobs.com/hitachi/job/Turgi-Aargau-Switzerland/Tender-Specialist-80-100---f-m-d-_R0130196/apply",
-      "company": "Hitachi Energy",
-      "companyKey": "hitachi-energy",
-      "companyDomain": "hitachienergy.com",
-      "location": "Turgi, Switzerland",
-      "addressLocality": "Turgi",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "canton": "TI",
-      "country": "CH",
-      "category": "sales",
-      "sector": "Vendita & Marketing",
-      "source": "hitachi-energy-dedicated-crawler",
-      "sourceLang": "en",
-      "datePosted": "2026-11-05T00:00:00Z",
-      "postedDate": "2026-11-05T00:00:00Z",
-      "postingDateSource": "reported",
-      "employmentType": "full-time",
-      "contractType": "regular",
-      "validThrough": "2027-02-03T22:30:26.545Z",
-      "description": "The opportunity\nAre you ready to take your career to the next level? We are looking for an experienced, enthusiastic, and highly motivated self-driven tender specialist to strengthen the Global Competence Center Power Conversion team part of Power Grids Grid Integration Business Unit.\n\nIn this position you are responsible for tendering the Grid Integration portfolio with focus on Power Conversion (Static Frequency System Applications) Solutions. Your role is to create competitive bids, estimates, and quotations for our innovative solutions. You'll work closely with an interdisciplinary team and external partners to ensure that we offer the best solutions to meet our customers' needs around the globe.\n\nWith a pioneering technology-leading offering, Hitachi Energy's Power Conversion Solutions support the green energy transition with solutions that bring resilience, stability and increased capacity to the power grid and consumers. As a result, more renewable energy sources can be integrated, environmental impacts minimized and lower the risk of disruption in the grid.\nAt Hitachi Energy, we value our people as our greatest asset, as we leverage diverse thoughts, backgrounds, and experiences to foster a culture of innovation and collaboration. With our skilled and global project teams, we are there to support our customers worldwide to meet their sustainable goals, paving the way for a more sustainable, flexible, and secure energy system. Join our team!\n\nWe offer an exciting opportunity for a passionate person in a dynamic environment who also likes to work hands on.\n\nHow you´ll make an impact\n\n• Understand and empathize with Customer requirements and needs during the acquisition phase\n• Shape innovative sales strategies, selecting winning solutions both commercially and technically\n• Collaborate and coordinate internal and external stakeholders internationally to ensure timely and accurate tender documents. Your attention to detail will be crucial in presenting compelling proposals.\n• Prepare comprehensive, timely, and technically sound commercial offers\n• Ensure seamless integration of Supplier offers risk assessment, mitigation strategies, and tender completeness\n• Bid presentation and technical support during customer meetings.\n• Successfully transition negotiated projects to the project execution and engineering departments\nYour background\n\n• You have previous experience in bid management, sales support, project management or similar.\n• Bachelor's or master's degree in a relevant subject\n• Fluency in English and German. Proficiency in other languages would be an advantage\n• You have great communication skills and the wish to collaborate in a dynamic and multicultural environment\n• Experience in Power Electronics, MC Frequency Converters, Power Quality applications, or Grid Integration is desirable\n• Skilled in collaborating within cross-functional, cross-border teams, while embracing flexible working arrangements\n• Openness to travel approximately 15% of your working time\n More about us\nJoin us on this exciting journey as a Tender specialist and contribute to shaping the future of power electronics solutions. We look forward to receiving applications from a diverse range of candidates who share our commitment to innovation and excellence. Apply today to make your mark!",
-      "titleByLocale": {
-        "it": "Tender Specialista (f/m/d)",
-        "en": "Tender Specialist (f/m/d)",
-        "de": "Tender Spezialist (f/m/d)",
-        "fr": "Tender Spécialiste (f/m/d)"
-      },
-      "descriptionByLocale": {
-        "it": "L'opportunità\nSei pronto a portare la tua carriera al livello successivo? Cerchiamo uno specialista gare esperto, entusiasta, altamente motivato e autonomo, che rafforzi il team Global Competence Center Power Conversion, parte della business unit Power Grids Grid Integration.\n\nIn questo ruolo ti occuperai delle gare per il portafoglio Grid Integration, con particolare attenzione alle soluzioni Power Conversion (applicazioni di sistemi statici di conversione della frequenza). Il tuo compito sarà creare offerte, stime e preventivi competitivi per le nostre soluzioni innovative. Lavorerai a stretto contatto con un team interdisciplinare e partner esterni per garantire che proponiamo le soluzioni migliori per soddisfare le esigenze dei nostri clienti in tutto il mondo.\n\nCon un'offerta all'avanguardia e tecnologicamente pionieristica, le soluzioni Power Conversion di Hitachi Energy sostengono la transizione energetica verde con soluzioni che garantiscono resilienza, stabilità e maggiore capacità alla rete elettrica e ai consumatori. Di conseguenza, è possibile integrare più fonti di energia rinnovabile, ridurre al minimo l'impatto ambientale e diminuire il rischio di interruzioni della rete.\nIn Hitachi Energy consideriamo le persone la nostra risorsa più preziosa e valorizziamo la diversità di idee, background ed esperienze per promuovere una cultura dell'innovazione e della collaborazione. Grazie ai nostri team di progetto qualificati e presenti in tutto il mondo, supportiamo i clienti a livello globale nel raggiungimento dei loro obiettivi di sostenibilità, aprendo la strada a un sistema energetico più sostenibile, flessibile e sicuro. Unisciti al nostro team!\n\nOffriamo un'entusiasmante opportunità a una persona appassionata, in un ambiente dinamico, a cui piaccia anche lavorare in prima persona.\n\nCome contribuirai\n\n• Comprendere e tenere conto delle esigenze e dei requisiti dei clienti durante la fase di acquisizione\n• Definire strategie di vendita innovative, selezionando le soluzioni vincenti sia dal punto di vista commerciale sia da quello tecnico\n• Collaborare e coordinare a livello internazionale gli stakeholder interni ed esterni per garantire la preparazione puntuale e accurata dei documenti di gara. L'attenzione ai dettagli sarà fondamentale per presentare proposte convincenti.\n• Preparare offerte commerciali complete, puntuali e tecnicamente solide\n• Garantire la perfetta integrazione delle offerte dei fornitori, la valutazione dei rischi, le strategie di mitigazione e la completezza della documentazione di gara\n• Presentare le offerte e fornire supporto tecnico durante gli incontri con i clienti.\n• Trasferire con successo i progetti negoziati ai reparti di esecuzione e ingegneria del progetto\nIl tuo profilo\n\n• Hai maturato esperienza nella gestione delle offerte, nel supporto alle vendite, nella gestione dei progetti o in ambiti analoghi.\n• Laurea triennale o magistrale in una disciplina pertinente\n• Ottima conoscenza dell'inglese e del tedesco. La conoscenza di altre lingue costituisce un vantaggio\n• Hai ottime capacità comunicative e desideri collaborare in un ambiente dinamico e multiculturale\n• È preferibile avere esperienza nel campo dell'elettronica di potenza, dei convertitori di frequenza MC, delle applicazioni per la qualità dell'energia o della Grid Integration\n• Capacità di collaborare in team interfunzionali e internazionali, con disponibilità ad adottare modalità di lavoro flessibili\n• Disponibilità a viaggiare per circa il 15% del tempo di lavoro\nMaggiori informazioni su di noi\nUnisciti a noi in questo entusiasmante percorso come specialista gare d'appalto e contribuisci a plasmare il futuro delle soluzioni per l'elettronica di potenza. Attendiamo con interesse le candidature di persone con profili diversi che condividono il nostro impegno per l'innovazione e l'eccellenza. Candidati oggi stesso e lascia il segno!",
-        "en": "The opportunity\nAre you ready to take your career to the next level? We are looking for an experienced, enthusiastic, and highly motivated self-driven tender specialist to strengthen the Global Competence Center Power Conversion team part of Power Grids Grid Integration Business Unit.\n\nIn this position you are responsible for tendering the Grid Integration portfolio with focus on Power Conversion (Static Frequency System Applications) Solutions. Your role is to create competitive bids, estimates, and quotations for our innovative solutions. You'll work closely with an interdisciplinary team and external partners to ensure that we offer the best solutions to meet our customers' needs around the globe.\n\nWith a pioneering technology-leading offering, Hitachi Energy's Power Conversion Solutions support the green energy transition with solutions that bring resilience, stability and increased capacity to the power grid and consumers. As a result, more renewable energy sources can be integrated, environmental impacts minimized and lower the risk of disruption in the grid.\nAt Hitachi Energy, we value our people as our greatest asset, as we leverage diverse thoughts, backgrounds, and experiences to foster a culture of innovation and collaboration. With our skilled and global project teams, we are there to support our customers worldwide to meet their sustainable goals, paving the way for a more sustainable, flexible, and secure energy system. Join our team!\n\nWe offer an exciting opportunity for a passionate person in a dynamic environment who also likes to work hands on.\n\nHow you´ll make an impact\n\n• Understand and empathize with Customer requirements and needs during the acquisition phase\n• Shape innovative sales strategies, selecting winning solutions both commercially and technically\n• Collaborate and coordinate internal and external stakeholders internationally to ensure timely and accurate tender documents. Your attention to detail will be crucial in presenting compelling proposals.\n• Prepare comprehensive, timely, and technically sound commercial offers\n• Ensure seamless integration of Supplier offers risk assessment, mitigation strategies, and tender completeness\n• Bid presentation and technical support during customer meetings.\n• Successfully transition negotiated projects to the project execution and engineering departments\nYour background\n\n• You have previous experience in bid management, sales support, project management or similar.\n• Bachelor's or master's degree in a relevant subject\n• Fluency in English and German. Proficiency in other languages would be an advantage\n• You have great communication skills and the wish to collaborate in a dynamic and multicultural environment\n• Experience in Power Electronics, MC Frequency Converters, Power Quality applications, or Grid Integration is desirable\n• Skilled in collaborating within cross-functional, cross-border teams, while embracing flexible working arrangements\n• Openness to travel approximately 15% of your working time\nMore about us\nJoin us on this exciting journey as a Tender specialist and contribute to shaping the future of power electronics solutions. We look forward to receiving applications from a diverse range of candidates who share our commitment to innovation and excellence. Apply today to make your mark!",
-        "de": "Die Chance\nSind Sie bereit, Ihre Karriere auf die nächste Stufe zu heben? Wir suchen einen erfahrenen, begeisterten und hochmotivierten, eigenverantwortlich arbeitenden Ausschreibungsspezialisten, um das Team des Global Competence Center Power Conversion, das zur Geschäftseinheit Power Grids Grid Integration gehört, zu verstärken.\n\nIn dieser Position sind Sie für die Ausschreibung des Portfolios Netzintegration mit Schwerpunkt auf Lösungen für die Energieumwandlung (Anwendungen für statische Frequenzsysteme) verantwortlich. Ihre Aufgabe ist es, wettbewerbsfähige Angebote, Kostenvoranschläge und Offerten für unsere innovativen Lösungen zu erstellen. Sie werden eng mit einem interdisziplinären Team und externen Partnern zusammenarbeiten, um sicherzustellen, dass wir die besten Lösungen anbieten, um die Anforderungen unserer Kunden auf der ganzen Welt zu erfüllen.\n\nMit einem wegweisenden, technologisch führenden Angebot unterstützen die Power Conversion Solutions von Hitachi Energy die Energiewende hin zu grüner Energie mit Lösungen, die dem Stromnetz und den Verbrauchern Resilienz, Stabilität und eine höhere Kapazität bieten. Dadurch können mehr erneuerbare Energiequellen integriert, die Umweltauswirkungen minimiert und das Risiko von Störungen im Netz verringert werden.\nBei Hitachi Energy schätzen wir unsere Mitarbeiter als unser größtes Kapital, da wir vielfältige Denkweisen, Hintergründe und Erfahrungen nutzen, um eine Kultur der Innovation und Zusammenarbeit zu fördern. Mit unseren kompetenten und globalen Projektteams stehen wir unseren Kunden weltweit zur Seite, um ihre Nachhaltigkeitsziele zu erreichen und den Weg für ein nachhaltigeres, flexibleres und sichereres Energiesystem zu ebnen. Werden Sie Teil unseres Teams!\n\nWir bieten einer leidenschaftlichen Person eine spannende Gelegenheit, in einem dynamischen Umfeld zu arbeiten, in dem sie auch gerne praktisch tätig ist.\n\nWie Sie etwas bewirken werden\n\n• Verstehen und Einfühlen in die Anforderungen und Bedürfnisse des Kunden während der Akquisitionsphase\n• Gestaltung innovativer Vertriebsstrategien und Auswahl erfolgreicher Lösungen sowohl im kommerziellen als auch im technischen Bereich\n• Zusammenarbeit und Koordination mit internen und externen Stakeholdern auf internationaler Ebene, um die rechtzeitige Erstellung korrekter Ausschreibungsunterlagen sicherzustellen. Ihre Liebe zum Detail wird entscheidend sein, um überzeugende Angebote zu unterbreiten.\n• Erstellung umfassender, zeitnaher und technisch fundierter kommerzieller Angebote\n• Sicherstellung einer nahtlosen Integration der Risikobewertung der Lieferantenangebote, der Risikominderungsstrategien und der Vollständigkeit der Ausschreibungen\n• Präsentation von Angeboten und technische Unterstützung bei Kundengesprächen.\n• Erfolgreiche Übergabe ausgehandelter Projekte an die Abteilungen für Projektdurchführung und Engineering\nIht Hintergrund\n\n• Sie haben bereits Erfahrung im Angebotsmanagement, in der Vertriebsunterstützung, im Projektmanagement oder in einem ähnlichen Bereich.\n• Bachelor- oder Masterabschluss in einem relevanten Fach\n• Fließende Englisch- und Deutschkenntnisse. Kenntnisse in weiteren Sprachen wären von Vorteil\n• Du hast hervorragende Kommunikationsfähigkeiten und den Wunsch, in einem dynamischen und multikulturellen Umfeld zusammenzuarbeiten.\n• Erfahrung in den Bereichen Leistungselektronik, Mittelspannungs-Frequenzumrichter, Anwendungen zur Stromqualität oder Netzintegration ist wünschenswert\n• Erfahren in der Zusammenarbeit innerhalb funktionsübergreifender, grenzüberschreitender Teams unter Berücksichtigung flexibler Arbeitsregelungen\n• Bereitschaft, etwa 15 % Ihrer Arbeitszeit zu reisen\nMehr über uns\nBegleiten Sie uns auf dieser spannenden Reise als Ausschreibungsspezialist und tragen Sie dazu bei, die Zukunft der Leistungselektroniklösungen mitzugestalten. Wir freuen uns auf Bewerbungen von einer vielfältigen Gruppe von Kandidaten, die unser Engagement für Innovation und Exzellenz teilen. Bewerben Sie sich noch heute, um Ihren Beitrag zu leisten!",
-        "fr": "L'opportunité\nÊtes-vous prêt à passer au niveau supérieur ? Nous sommes à la recherche d'un spécialiste de l'appel d'offres expérimenté, enthousiaste et hautement motivé pour renforcer l'équipe de conversion de puissance Global Competence Center de Power Grid Intégration Business Unit.\n\nDans cette position, vous êtes responsable de l'appel d'offres du portefeuille d'intégration du réseau avec l'accent sur les solutions de conversion de puissance (applications système de fréquences statiques). Votre rôle est de créer des offres concurrentielles, des estimations et des devis pour nos solutions innovantes. Vous travaillerez en étroite collaboration avec une équipe interdisciplinaire et des partenaires externes pour vous assurer que nous offrons les meilleures solutions pour répondre aux besoins de nos clients dans le monde entier.\n\nAvec une offre de pointe en technologie, les Solutions de conversion de puissance d'Hitachi Energy soutiennent la transition énergétique verte avec des solutions qui apportent résilience, stabilité et capacité accrue au réseau électrique et aux consommateurs. Par conséquent, il est possible d'intégrer davantage de sources d'énergie renouvelables, de minimiser les impacts environnementaux et de réduire le risque de perturbation du réseau.\nChez Hitachi Energy, nous valorisons notre personnel comme notre plus grand atout, car nous mettons à profit diverses pensées, milieux et expériences pour favoriser une culture d'innovation et de collaboration. Avec nos équipes de projet compétentes et mondiales, nous sommes là pour soutenir nos clients dans le monde entier afin d'atteindre leurs objectifs durables, ouvrant la voie à un système énergétique plus durable, flexible et sûr. Rejoignez notre équipe !\n\nNous offrons une opportunité passionnante pour une personne passionnée dans un environnement dynamique qui aime aussi travailler main dans la main.\n\nComment vous ferez un impact\n\n• Comprendre et comprendre les besoins et les exigences du client pendant la phase d'acquisition\n• Former des stratégies de vente innovantes, sélectionner des solutions gagnantes à la fois commercialement et techniquement\n• Collaborer et coordonner les intervenants internes et externes à l'échelle internationale afin d'assurer l'exactitude et l'exactitude des documents d'appel d'offres. Votre attention aux détails sera cruciale pour présenter des propositions convaincantes.\n• Préparer des offres commerciales complètes, opportunes et techniquement valables\n• Assurer une intégration transparente du fournisseur offre une évaluation des risques, des stratégies d'atténuation et l'intégralité des soumissions\n• Présentation des soumissions et assistance technique lors des réunions avec les clients.\n• Transition réussie des projets négociés vers les services d'exécution et d'ingénierie du projet\nVos antécédents\n\n• Vous avez déjà une expérience dans la gestion des soumissions, le soutien aux ventes, la gestion de projet ou similaire.\n• Baccalauréat ou maîtrise dans un domaine pertinent\n• Connaissance de l'anglais et de l'allemand. La maîtrise d'autres langues serait un avantage\n• Vous avez de grandes compétences en communication et le désir de collaborer dans un environnement dynamique et multiculturel\n• Expérience dans l'électronique de puissance, les convertisseurs de fréquence MC, les applications de qualité de puissance, ou l'intégration du réseau est souhaitable\n• Compétences en collaboration au sein d'équipes transfrontalières, tout en adoptant des modalités de travail flexibles\n• Ouverture à voyager environ 15% de votre temps de travail\nPlus sur nous\nRejoignez-nous sur ce parcours passionnant en tant que spécialiste des appels d'offres et contribuez à façonner l'avenir des solutions électroniques de puissance. Nous sommes impatients de recevoir des candidatures de divers candidats qui partagent notre engagement envers l'innovation et l'excellence. Appliquer aujourd'hui pour faire votre marque!"
-      },
-      "slugByLocale": {
-        "it": "tender-specialista-80-100-f-m-d-hitachi-energy-turgi-eebe631018",
-        "en": "tender-specialist-80-100-f-m-d-hitachi-energy-turgi-switzerland",
-        "de": "tender-spezialist-80-100-f-m-d-hitachi-energy-turgi",
-        "fr": "tender-specialiste-80-100-f-m-d-hitachi-energy-turgi"
-      },
-      "id": "hitachi-energy-d60c87308cf5",
-      "previousSlugsByLocale": {
-        "en": [
-          "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland"
-        ],
-        "de": [
-          "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland"
-        ],
-        "fr": [
-          "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland"
-        ],
-        "it": [
-          "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland"
-        ]
-      },
-      "previousSlugs": [
-        "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland"
-      ],
-      "salaryMin": 59000,
-      "salaryMax": 90500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 59000,
-          "maxValue": 90500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "5300",
-      "crawledAt": "2026-12-19T22:30:26.545Z",
-      "crawledAtSource": "slice-writer",
-      "streetAddress": "Turgi",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-16T21:24:13.842Z"
     },
     {
       "title": "Service Sales Manager (w/m/d)",

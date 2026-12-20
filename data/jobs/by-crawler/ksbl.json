@@ -862,7 +862,8 @@
       },
       "previousSlugsByLocale": {
         "de": [
-          "fage-a-ksbl-liestal"
+          "fage-a-ksbl-liestal",
+          "fage-a-ksbl-liestal-f908ii"
         ],
         "it": [
           "fage-a-ksbl-liestal",
@@ -873,7 +874,9 @@
           "fage-a-kantonsspital-baselland-ksbl-liestal-8d5d445dc5",
           "oss-a-kantonsspital-baselland-ksbl-liestal",
           "oss-a-kantonsspital-baselland-ksbl-liestal-de8e928316",
-          "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c"
+          "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c",
+          "assco-a-kantonsspital-baselland-ksbl-liestal",
+          "assco-a-kantonsspital-baselland-ksbl-liestal-1c25cb"
         ],
         "en": [
           "fage-a-ksbl-liestal",
@@ -897,7 +900,10 @@
         "healthcare-assistant-a-kantonsspital-baselland-ksbl-liestal",
         "assc-a-kantonsspital-baselland-ksbl-liestal",
         "oss-a-kantonsspital-baselland-ksbl-liestal-de8e928316",
-        "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c"
+        "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c",
+        "assco-a-kantonsspital-baselland-ksbl-liestal",
+        "assco-a-kantonsspital-baselland-ksbl-liestal-1c25cb",
+        "fage-a-ksbl-liestal-f908ii"
       ],
       "firstSeenAt": "2026-05-19T10:23:52.062Z",
       "salaryMin": 88000,
@@ -917,7 +923,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:04:31.601Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "assco-a-kantonsspital-baselland-ksbl-liestal": "BL",
+          "fage-a-ksbl-liestal": "BL",
+          "fage-a-kantonsspital-baselland-ksbl-liestal-8d5d445dc5": "BL",
+          "assco-a-kantonsspital-baselland-ksbl-liestal-1c25cb": "BL",
+          "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c": "BL"
+        },
+        "en": {
+          "healthcare-assistant-a-kantonsspital-baselland-ksbl-liestal": "BL",
+          "fage-a-ksbl-liestal": "BL"
+        },
+        "de": {
+          "fage-a-ksbl-liestal": "BL",
+          "fage-a-ksbl-liestal-f908ii": "BL"
+        },
+        "fr": {
+          "assc-a-kantonsspital-baselland-ksbl-liestal": "BL",
+          "fage-a-ksbl-liestal": "BL"
+        }
+      }
     },
     {
       "id": "ksbl-2783d9c24e6f",
@@ -1009,7 +1036,12 @@
         "infermiera-diplomata-infermiere-diplomato-a-kantonsspital-baselland-ksbl-liestal-1dc29276bf",
         "qualified-nurse-a-kantonsspital-baselland-ksbl-liestal",
         "infirmiere-diplomee-infirmier-diplome-a-kantonsspital-baselland-ksbl-liestal",
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-h992hy"
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-h992hy",
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-ic6caj",
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-80pbrv",
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-sw546p",
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-9p2nll",
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1030,7 +1062,8 @@
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-c49e1ca61f",
           "infermiera-a-kantonsspital-baselland-ksbl-liestal",
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-          "infermiera-diplomata-infermiere-diplomato-a-kantonsspital-baselland-ksbl-liestal-1dc29276bf"
+          "infermiera-diplomata-infermiere-diplomato-a-kantonsspital-baselland-ksbl-liestal-1dc29276bf",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
         ],
         "en": [
           "dipl-nurse-a-kantonsspital-baselland-ksbl-liestal",
@@ -1039,12 +1072,18 @@
           "dipl-nurse-a-kantonsspital-baselland-ksbl-liestal-de0c89",
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal",
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-          "qualified-nurse-a-kantonsspital-baselland-ksbl-liestal"
+          "qualified-nurse-a-kantonsspital-baselland-ksbl-liestal",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
         ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksbl-liestal",
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-66btc5",
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-h992hy"
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-h992hy",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-ic6caj",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-80pbrv",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-sw546p",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-9p2nll",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
         ],
         "fr": [
           "infirmiere-diplomee-a-kantonsspital-baselland-ksbl-liestal",
@@ -1054,7 +1093,8 @@
           "infirmiere-diplomee-a-kantonsspital-baselland-ksbl-liestal-de0c89",
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal",
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-          "infirmiere-diplomee-infirmier-diplome-a-kantonsspital-baselland-ksbl-liestal"
+          "infirmiere-diplomee-infirmier-diplome-a-kantonsspital-baselland-ksbl-liestal",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:51.599Z",
@@ -1075,7 +1115,38 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:04:31.342Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-2": "BL",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal": "BL",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-5": "BL",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-6": "BL",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-7": "BL",
+          "infermiera-a-kantonsspital-baselland-ksbl-liestal": "BL",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd": "BL"
+        },
+        "en": {
+          "diploma-in-nursing-a-kantonsspital-baselland-ksbl-liestal": "BL",
+          "dipl-nurse-a-kantonsspital-baselland-ksbl-liestal": "BL",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd": "BL",
+          "qualified-nurse-a-kantonsspital-baselland-ksbl-liestal": "BL"
+        },
+        "de": {
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-ic6caj": "BL",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-80pbrv": "BL",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-sw546p": "BL",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-9p2nll": "BL",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd": "BL"
+        },
+        "fr": {
+          "diplome-e-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal": "BL",
+          "diplome-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal": "BL",
+          "infirmiere-diplomee-a-kantonsspital-baselland-ksbl-liestal": "BL",
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd": "BL",
+          "infirmiere-diplomee-infirmier-diplome-a-kantonsspital-baselland-ksbl-liestal": "BL"
+        }
+      }
     },
     {
       "id": "ksbl-9866a57a26d8",
@@ -1351,88 +1422,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:04:30.515Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ksbl-5c79a64a318f",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-2",
-      "slugByLocale": {
-        "it": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-2",
-        "en": "diploma-in-nursing-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "fr": "diplome-e-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
-      "titleByLocale": {
-        "it": "Infermiera (a)",
-        "en": "Dipl. Nurse (a)",
-        "de": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
-        "fr": "Infirmière diplômée a)"
-      },
-      "description": "Eintritt nach Vereinbarung · Bruderholz, Altersmedizin & Rehabilitation · Stellenreferenz 12593 · Festanstellung\n\nAufgaben:\n• Pflegen von Patientinnen und Patienten im Zonenmodell auf der Station mit rund 30 Betten\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen in der patientenzentrierten Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team von 33 Mitarbeitenden\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/Pflegefachmann (HF, FH oder äquivalent)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nLust auf Schnäppchen? Attraktive Rabatte für Reisen, Mode, Sport, Technik, Fahrzeuge ...\n\nBereich: Altersmedizin & Rehabilitation\n\nBeschäftigungsgrad: 60-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Inizio da concordare · Bruderholz, medicina geriatrica e riabilitazione · riferimento posizione 12593 · impiego a tempo indeterminato\n\nCompiti:\n• Assistenza a pazienti secondo il modello a zone nel reparto con circa 30 posti letto\n• Responsabilità di una zona con il gruppo di pazienti assegnato\n• Delega adeguata delle attività assistenziali nell’ambito di un’assistenza incentrata sul paziente\n• Lavorare secondo i principi del Lean Hospital in un team dinamico di 33 collaboratori\n\nRequisiti:\n• Di base: diploma di infermiera/infermiere (HF, FH o equivalente)\n• Preferibile: esperienza in una struttura per cure acute\n• Molto graditi: spiccato orientamento al paziente e ottime capacità organizzative\n• E inoltre: ottime capacità di lavoro in team\n• Indispensabile: piacere per un’attività ospedaliera varia e vivace\n\nVantaggi:\nTi piacciono le occasioni? Sconti interessanti su viaggi, moda, sport, tecnologia, veicoli ...\n\nAmbito: medicina geriatrica e riabilitazione\n\nPercentuale di impiego: 60-100%\n\nKSBL Kantonsspital Baselland — sedi Bruderholz, Liestal, Laufen. ~4'500 collaboratori in 3 sedi nella regione di Basilea.",
-        "en": "Start date by arrangement · Bruderholz, Geriatric Medicine & Rehabilitation · Job reference 12593 · Permanent position\n\nResponsibilities:\n• Caring for patients in a zone-based model on a ward with around 30 beds\n• Managing a zone with the assigned patient group\n• Appropriate delegation of nursing activities in patient-centered care\n• Working according to Lean Hospital principles in a dynamic team of 33 employees\n\nRequirements:\n• Essential: Diploma as a registered nurse (HF, FH or equivalent)\n• Preferred: Experience in an acute-care setting\n• Highly desirable: Strong patient focus and excellent organizational skills\n• Also: Great teamwork skills\n• Essential: Enjoyment of a varied and lively hospital environment\n\nBenefits:\nLooking for a bargain? Attractive discounts on travel, fashion, sports, technology, vehicles ...\n\nDepartment: Geriatric Medicine & Rehabilitation\n\nEmployment level: 60-100%\n\nKSBL Kantonsspital Baselland — locations in Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt nach Vereinbarung · Bruderholz, Altersmedizin & Rehabilitation · Stellenreferenz 12593 · Festanstellung\n\nAufgaben:\n• Pflegen von Patientinnen und Patienten im Zonenmodell auf der Station mit rund 30 Betten\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen in der patientenzentrierten Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team von 33 Mitarbeitenden\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/Pflegefachmann (HF, FH oder äquivalent)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nLust auf Schnäppchen? Attraktive Rabatte für Reisen, Mode, Sport, Technik, Fahrzeuge ...\n\nBereich: Altersmedizin & Rehabilitation\n\nBeschäftigungsgrad: 60-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Entrée en fonction à convenir · Bruderholz, médecine gériatrique et réadaptation · Référence du poste 12593 · Poste fixe\n\nTâches :\n• Assurer les soins des patientes et des patients selon le modèle en zones, dans une unité d’environ 30 lits\n• Gérer une zone avec le groupe de patientes et de patients attribué\n• Déléguer de manière adéquate les actes de soins dans le cadre de soins centrés sur les patientes et les patients\n• Travailler selon les principes du Lean Hospital au sein d’une équipe dynamique de 33 collaborateurs\n\nExigences :\n• Base : diplôme d’infirmier/ère diplômé(e) (ES, HES ou équivalent)\n• De préférence : expérience en milieu de soins aigus\n• Très appréciés : sens aigu de l’orientation patient et excellentes capacités d’organisation\n• Et aussi : un excellent esprit d’équipe\n• Indispensable : aimer le quotidien varié et animé d’un hôpital\n\nAvantages :\nEnvie de faire de bonnes affaires ? Rabais attrayants sur les voyages, la mode, le sport, la technologie, les véhicules ...\n\nDomaine : médecine gériatrique et réadaptation\n\nTaux d’activité : 60-100%\n\nKSBL Kantonsspital Baselland — sites de Bruderholz, Liestal, Laufen. ~4'500 collaborateurs sur 3 sites dans la région de Bâle."
-      },
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/a2d46c8a-d8a3-435a-90e8-ffdb914f6b69",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:30.257Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/a2d46c8a-d8a3-435a-90e8-ffdb914f6b69",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-ic6caj"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
-        ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-ic6caj"
-        ]
-      },
-      "firstSeenAt": "2026-05-19T10:23:51.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:04:30.257Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
     },
     {
       "id": "ksbl-1289cd8c48cb",
@@ -1838,170 +1827,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "ksbl-630e6ac8be40",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-5",
-      "slugByLocale": {
-        "it": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-5",
-        "en": "diploma-in-nursing-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "fr": "diplome-e-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
-      "titleByLocale": {
-        "it": "Infermiera (a)",
-        "en": "Dipl. Nurse (a)",
-        "de": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
-        "fr": "Infirmière diplômée a)"
-      },
-      "description": "Eintritt nach Vereinbarung · Bruderholz, Altersmedizin & Rehabilitation · Stellenreferenz 12832 · Festanstellung\n\nAufgaben:\n• Pflegen von Patientinnen und Patienten im Zonenmodell auf zwei Stationen mit rund 38 Betten\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen in der patientenzentrierten Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team von 47 Mitarbeitenden\n• Arbeiten im Jobsharing möglich\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/Pflegefachmann (HF, FH oder äquivalent)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Altersmedizin & Rehabilitation\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Inizio da concordare · Bruderholz, medicina geriatrica e riabilitazione · riferimento posizione 12832 · impiego a tempo indeterminato\n\nCompiti:\n• Assistenza a pazienti secondo il modello a zone in due reparti con circa 38 posti letto\n• Responsabilità di una zona con il gruppo di pazienti assegnato\n• Delega adeguata delle attività assistenziali nell’ambito di un’assistenza incentrata sul paziente\n• Lavorare secondo i principi del Lean Hospital in un team dinamico di 47 collaboratori\n• Possibilità di lavorare in job sharing\n\nRequisiti:\n• Requisito di base: diploma in infermieristica (HF, FH o equivalente)\n• Gradita: esperienza in una struttura per acuti\n• Molto gradite: spiccata attenzione al paziente e ottime capacità organizzative\n• E inoltre: ottime capacità di lavorare in squadra\n• Indispensabile: piacere di lavorare in un ambiente ospedaliero vivace e variegato\n\nBenefit:\nEssere e restare in forma: offerte interessanti per sport, relax e alimentazione\n\nArea: medicina geriatrica e riabilitazione\n\nGrado di occupazione: 100%\n\nKSBL Kantonsspital Baselland — sedi Bruderholz, Liestal, Laufen. ~4'500 dipendenti in 3 sedi nella regione di Basilea.",
-        "en": "Start date by arrangement · Bruderholz, Geriatric Medicine & Rehabilitation · Job reference 12832 · Permanent position\n\nResponsibilities:\n• Caring for patients in a zone-based model on two wards with around 38 beds\n• Managing a zone with the assigned patient group\n• Appropriate delegation of nursing activities in patient-centered care\n• Working according to Lean Hospital principles in a dynamic team of 47 employees\n• Job sharing possible\n\nRequirements:\n• Essential: Diploma as a registered nurse (HF, FH or equivalent)\n• Preferably: Experience in an acute-care setting\n• Highly desirable: Strong patient focus and excellent organizational skills\n• Also: Great team player qualities\n• A must: Enjoyment of a varied and lively hospital environment\n\nBenefits:\nGet fit & stay fit: Attractive offers for sports, relaxation & nutrition\n\nDepartment: Geriatric Medicine & Rehabilitation\n\nEmployment level: 100%\n\nKSBL Kantonsspital Baselland — Bruderholz, Liestal and Laufen locations. ~4'500 employees across 3 locations in the Basel region.",
-        "de": "Eintritt nach Vereinbarung · Bruderholz, Altersmedizin & Rehabilitation · Stellenreferenz 12832 · Festanstellung\n\nAufgaben:\n• Pflegen von Patientinnen und Patienten im Zonenmodell auf zwei Stationen mit rund 38 Betten\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen in der patientenzentrierten Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team von 47 Mitarbeitenden\n• Arbeiten im Jobsharing möglich\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/Pflegefachmann (HF, FH oder äquivalent)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Altersmedizin & Rehabilitation\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Entrée en fonction à convenir · Bruderholz, médecine gériatrique et réadaptation · Référence du poste 12832 · Contrat à durée indéterminée\n\nMissions :\n• Prodiguer des soins aux patientes et patients selon le modèle par zones, dans deux unités comptant environ 38 lits\n• Gérer une zone avec le groupe de patientes et patients qui vous est attribué\n• Déléguer de manière appropriée les actes de soins dans le cadre de soins centrés sur les patientes et patients\n• Travailler selon les principes du Lean Hospital au sein d’une équipe dynamique de 47 collaborateurs\n• Possibilité de travailler en job sharing\n\nExigences :\n• Indispensable : diplôme d’infirmière/infirmier en soins infirmiers (HF, FH ou équivalent)\n• Apprécié : expérience dans un établissement de soins aigus\n• Très apprécié : sens aigu de l’orientation patient et excellentes capacités d’organisation\n• Et aussi : excellentes aptitudes au travail en équipe\n• Indispensable : aimer un quotidien hospitalier varié et animé\n\nAvantages :\nRester en forme : offres attrayantes en matière de sport, de détente et d’alimentation\n\nDomaine : médecine gériatrique et réadaptation\n\nTaux d’activité : 100%\n\nKSBL Kantonsspital Baselland — sites de Bruderholz, Liestal, Laufen. ~4'500 collaborateurs sur 3 sites dans la région de Bâle."
-      },
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/b9907a4c-02f3-4d83-a9cb-7d15fe6489bf",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:28.932Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/b9907a4c-02f3-4d83-a9cb-7d15fe6489bf",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-80pbrv"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
-        ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-80pbrv"
-        ]
-      },
-      "firstSeenAt": "2026-05-19T10:23:51.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:04:28.932Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
-    },
-    {
-      "id": "ksbl-995ef65c57e8",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-6",
-      "slugByLocale": {
-        "it": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-6",
-        "en": "diploma-in-nursing-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "fr": "diplome-e-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
-      "titleByLocale": {
-        "it": "Infermiera (a)",
-        "en": "Dipl. Nurse (a)",
-        "de": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
-        "fr": "Infirmière diplômée a)"
-      },
-      "description": "Eintritt nach Vereinbarung · Bruderholz, Innere Medizin · Stellenreferenz 12818 · Festanstellung\n\nAufgaben:\n• Pflegen von Patient/innen im Zonenmodell auf der Station mit rund 40 Betten\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen in der patientenzentrierten Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team von 30 Mitarbeitenden\n• Verantwortlich für den Pflegeprozess im Bezugspflegmodellnach WZW Kriterien\n• Einsätze vorzugsweise im Spät- und Nachtdienst\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/-mann (HF, FH oder äquivalent)\n• Idealerweise: Erfahrung in einem Akutbetrieb mit Schwerpunkt Innere Medizin\n• Sehr gerne: hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: aufgestellte, kreative Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag mit Interesse mit zu gestalten\nHaben Wir Ihr Interesse geweckt dann zögern Sie nicht. Melden Sie sich bei uns wir würden uns freuen Sie kenne zulernen\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Innere Medizin\n\nBeschäftigungsgrad: 90%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Data d'inizio da concordare · Bruderholz, Medicina interna · Riferimento posizione 12818 · Assunzione a tempo indeterminato\n\nMansioni:\n• Assistere i/le pazienti nel modello a zone del reparto, che dispone di circa 40 posti letto\n• Gestire una zona con il gruppo di pazienti assegnato\n• Delegare in modo adeguato gli interventi assistenziali nell'ambito di un'assistenza incentrata sul paziente\n• Lavorare secondo i principi del Lean Hospital in un team dinamico di 30 collaboratori\n• Essere responsabile del processo assistenziale secondo il modello di assistenza di riferimento, in base ai criteri WZW\n• Turni preferibilmente serali e notturni\n\nRequisiti:\n• Requisito di base: diploma in infermieristica (HF, FH o equivalente)\n• Idealmente: esperienza in una struttura per acuti, con specializzazione in medicina interna\n• Molto gradite: spiccata attenzione al paziente e ottime capacità organizzative\n• E inoltre: spiccate capacità di lavorare in squadra, con un atteggiamento positivo e creativo\n• Indispensabile: piacere di lavorare in un ambiente ospedaliero vivace e variegato, con interesse a contribuire attivamente\nAbbiamo suscitato il Suo interesse? Non esiti a contattarci: saremo lieti di conoscerLa\n\nVantaggi:\nEssere e restare in forma: offerte interessanti per sport, relax e alimentazione\n\nSettore: Medicina interna\n\nGrado di occupazione: 90%\n\nKSBL Kantonsspital Baselland — sedi di Bruderholz, Liestal, Laufen. ~4'500 dipendenti in 3 sedi nella regione di Basilea.",
-        "en": "Start date by arrangement · Bruderholz, Internal Medicine · Job reference 12818 · Permanent position\n\nResponsibilities:\n• Care for patients in the zone model on a ward with around 40 beds\n• Lead a zone with the assigned patient group\n• Appropriately delegate nursing tasks in patient-centered care\n• Work according to Lean Hospital principles in a dynamic team of 30 employees\n• Responsible for the nursing process in the primary nursing model according to WZW criteria\n• Shifts preferably in the late and night services\n\nRequirements:\n• Essential: Diploma as a registered nurse (HF, FH or equivalent)\n• Ideally: Experience in an acute-care setting, with a focus on Internal Medicine\n• Highly desirable: a strong patient focus and excellent organizational skills\n• Also: an upbeat, creative team-player attitude\n• Essential: enjoy a varied and lively hospital routine and be interested in helping shape it\nHave we sparked your interest? Then don't hesitate. Get in touch with us; we would be delighted to meet you\n\nBenefits:\nStay fit: attractive offers for sport, relaxation & nutrition\n\nDepartment: Internal Medicine\n\nEmployment level: 90%\n\nKSBL Kantonsspital Baselland — Bruderholz, Liestal, and Laufen locations. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt nach Vereinbarung · Bruderholz, Innere Medizin · Stellenreferenz 12818 · Festanstellung\n\nAufgaben:\n• Pflegen von Patient/innen im Zonenmodell auf der Station mit rund 40 Betten\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen in der patientenzentrierten Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team von 30 Mitarbeitenden\n• Verantwortlich für den Pflegeprozess im Bezugspflegmodellnach WZW Kriterien\n• Einsätze vorzugsweise im Spät- und Nachtdienst\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/-mann (HF, FH oder äquivalent)\n• Idealerweise: Erfahrung in einem Akutbetrieb mit Schwerpunkt Innere Medizin\n• Sehr gerne: hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: aufgestellte, kreative Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag mit Interesse mit zu gestalten\nHaben Wir Ihr Interesse geweckt dann zögern Sie nicht. Melden Sie sich bei uns wir würden uns freuen Sie kenne zulernen\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Innere Medizin\n\nBeschäftigungsgrad: 90%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Entrée en fonction à convenir · Bruderholz, médecine interne · Référence du poste 12818 · Poste fixe\n\nMissions :\n• Soins aux patientes et patients selon le modèle en zones dans le service comptant environ 40 lits\n• Assurer la responsabilité d’une zone avec le groupe de patientes et patients qui vous est attribué\n• Délégation adéquate des actes de soins dans le cadre de soins centrés sur le patient\n• Travailler selon les principes du Lean Hospital au sein d’une équipe dynamique de 30 collaborateurs\n• Responsable du processus de soins dans le modèle de soins de référence selon les critères WZW\n• Affectations de préférence en service du soir et de nuit\n\nExigences :\n• Base : diplôme d’infirmière ou d’infirmier (ES, HES ou équivalent)\n• Idéalement : expérience dans un établissement de soins aigus, avec une spécialisation en médecine interne\n• Très apprécié : sens aigu de l’orientation patient et excellentes capacités organisationnelles\n• Et aussi : qualités de coéquipier dynamique et créatif\n• Indispensable : plaisir à vivre un quotidien hospitalier varié et animé, et intérêt à contribuer à son évolution\nAvons-nous éveillé votre intérêt ? Alors, n’hésitez pas. Contactez-nous ; nous serions ravis de faire votre connaissance.\n\nAvantages :\nÊtre et rester en forme : offres attrayantes autour du sport, de la détente et de l’alimentation\n\nDomaine : médecine interne\n\nTaux d’activité : 90%\n\nKSBL Kantonsspital Baselland — sites de Bruderholz, Liestal, Laufen. ~4'500 collaborateurs sur 3 sites dans la région de Bâle."
-      },
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/eced2dc8-dc97-48ca-9b4b-1b8a182013aa",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:28.672Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/eced2dc8-dc97-48ca-9b4b-1b8a182013aa",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-sw546p"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
-        ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-sw546p"
-        ]
-      },
-      "firstSeenAt": "2026-05-19T10:23:51.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:04:28.672Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
-    },
-    {
       "id": "ksbl-e109b21d8b46",
       "slug": "prepratico-prepratico-fisioterapia-bruderholz-autunno-2027-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
@@ -2169,88 +1994,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:04:27.919Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ksbl-61a9a0e4945a",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-7",
-      "slugByLocale": {
-        "it": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-7",
-        "en": "diploma-in-nursing-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "fr": "diplome-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
-      "titleByLocale": {
-        "it": "Infermiera (a)",
-        "en": "Dipl. Nurse (a)",
-        "de": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
-        "fr": "Infirmière diplômée a)"
-      },
-      "description": "Eintritt nach Vereinbarung · Bruderholz, Orthopädie & Traumatologie · Stellenreferenz 12810 · Festanstellung\n\nAufgaben:\n• Pflegen von Patientinnen und Patienten im Zonenmodell auf der Station mit rund 24 Betten im drei Schicht System\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen an Mitarbeitende der Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/Pflegefachmann (HF, FH oder äquivalent)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: tolle Teamplayer-Qualitäten, Präferenz im drei Schicht System auch für Spät und Nacht\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Orthopädie & Traumatologie\n\nBeschäftigungsgrad: 60%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Inizio da concordare · Bruderholz, Ortopedia & Traumatologia · Riferimento posizione 12810 · Assunzione a tempo indeterminato\n\nMansioni:\n• Assistere le pazienti e i pazienti secondo il modello per zone nel reparto con circa 24 posti letto, in un sistema a tre turni\n• Gestire una zona con il gruppo di pazienti assegnato\n• Delegare in modo adeguato le attività assistenziali ai collaboratori del personale infermieristico\n• Lavorare secondo i principi del Lean Hospital in un team dinamico\n\nRequisiti:\n• Base: diploma di infermiera/infermiere (HF, FH o equivalente)\n• Gradito: esperienza in una struttura per acuti\n• Molto gradito: spiccato orientamento al paziente e ottime capacità organizzative\n• E inoltre: ottime doti di team player, preferenza per un sistema a tre turni, anche con turni serali e notturni\n• Indispensabile: piacere di lavorare in un ambiente ospedaliero vario e vivace\n\nVantaggi:\nAssistenza a 360°: asilo nido convenzionato in sede, indennità educative complete, brevi assenze retribuite per assistenza in caso di emergenza\n\nArea: Ortopedia e traumatologia\n\nGrado di occupazione: 60%\n\nKSBL Kantonsspital Baselland — sedi di Bruderholz, Liestal, Laufen. ~4'500 collaboratori in 3 sedi nella regione di Basilea.",
-        "en": "Start date by agreement · Bruderholz, Orthopaedics & Traumatology · Job reference 12810 · Permanent position\n\nResponsibilities:\n• Caring for patients using the zone model on a ward with around 24 beds in a three-shift system\n• Managing a zone with the assigned group of patients\n• Appropriate delegation of nursing tasks to care staff\n• Working according to Lean Hospital principles in a dynamic team\n\nRequirements:\n• Essential: Diploma as a registered nurse (HF, FH or equivalent)\n• Preferred: Experience in an acute care setting\n• Highly preferred: Strong patient focus and excellent organizational skills\n• Also: Great team-player qualities, with a preference for working a three-shift system, including late and night shifts\n• Essential: Enjoyment of a varied and lively hospital routine\n\nBenefits:\nComprehensive support: Discounted on-site daycare, full child allowances, paid short absences for emergency childcare\n\nDepartment: Orthopedics & Traumatology\n\nEmployment level: 60%\n\nKSBL Kantonsspital Baselland — locations Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt nach Vereinbarung · Bruderholz, Orthopädie & Traumatologie · Stellenreferenz 12810 · Festanstellung\n\nAufgaben:\n• Pflegen von Patientinnen und Patienten im Zonenmodell auf der Station mit rund 24 Betten im drei Schicht System\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen an Mitarbeitende der Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/Pflegefachmann (HF, FH oder äquivalent)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: tolle Teamplayer-Qualitäten, Präferenz im drei Schicht System auch für Spät und Nacht\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Orthopädie & Traumatologie\n\nBeschäftigungsgrad: 60%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Entrée en fonction à convenir · Bruderholz, orthopédie et traumatologie · référence du poste 12810 · contrat à durée indéterminée\n\nTâches :\n• Prise en charge des patientes et des patients selon le modèle par zones dans l’unité, qui compte environ 24 lits, selon un système à trois équipes\n• Gérer une zone avec le groupe de patients qui vous est attribué\n• Délégation adéquate des actes de soins au personnel soignant\n• Travailler selon les principes du Lean Hospital au sein d'une équipe dynamique\n\nExigences :\n• Base : diplôme d'infirmière/infirmier (ES, HES ou équivalent)\n• Souhaité : expérience dans un établissement de soins aigus\n• Très souhaité : forte orientation vers les patients et sens aigu de l'organisation\n• Et aussi : excellentes qualités de travail en équipe, préférence pour le système à trois équipes, y compris les services du soir et de nuit\n• Indispensable : plaisir à évoluer dans le quotidien hospitalier varié et animé\n\nAvantages :\nPris en charge de A à Z : crèche à tarif réduit sur place, allocations pour enfants à taux plein, absences de courte durée rémunérées en cas de garde d'urgence\n\nDomaine : Orthopédie & traumatologie\n\nTaux d'activité : 60%\n\nKSBL Kantonsspital Baselland — sites de Bruderholz, Liestal, Laufen. ~4'500 collaborateurs sur 3 sites dans la région de Bâle."
-      },
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/27e35763-70bc-4abb-9a4b-85565f19ac1f",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:27.660Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/27e35763-70bc-4abb-9a4b-85565f19ac1f",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-9p2nll"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
-        ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-9p2nll"
-        ]
-      },
-      "firstSeenAt": "2026-05-19T10:23:51.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:04:27.660Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
     },
     {
       "id": "ksbl-3123969891f9",
@@ -2514,95 +2257,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:04:26.852Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ksbl-e26f60c459c8",
-      "slug": "infermiera-a-kantonsspital-baselland-ksbl-liestal",
-      "slugByLocale": {
-        "it": "infermiera-a-kantonsspital-baselland-ksbl-liestal",
-        "en": "dipl-nurse-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "fr": "infirmiere-diplomee-a-kantonsspital-baselland-ksbl-liestal"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
-      "titleByLocale": {
-        "it": "Infermiera (a)",
-        "en": "Dipl. Nurse (a)",
-        "de": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
-        "fr": "Infirmière diplômée a)"
-      },
-      "description": "Eintritt nach Vereinbarung · Bruderholz, Orthopädie & Traumatologie · Stellenreferenz 12803 · Festanstellung\n\nAufgaben:\n• Pflegen von Patientinnen und Patienten im Zonenmodell auf der Station mit rund 36 Betten\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen in der patientenzentrierten Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team von 30 Mitarbeitenden\n• Verantwortlich für den Pflegeprozess im Bezugspflegmodellnach WZW Kriterien\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/Pflegefachmann (HF, FH oder äquivalent)\n• Idealerweise: Erfahrung in einem Akutbetrieb mit Schwerpunkt Orthopädie\n• Sehr gerne: hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: aufgestellte, kreative Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag mit Interesse mit zu gestalten\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Orthopädie & Traumatologie\n\nBeschäftigungsgrad: 80-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Inizio secondo accordi · Bruderholz, Ortopedia e traumatologia · Riferimento della posizione 12803 · Assunzione a tempo indeterminato\n\nMansioni:\n• Assistenza alle pazienti e ai pazienti secondo il modello a zone nel reparto con circa 36 posti letto\n• Gestione di una zona con il gruppo di pazienti assegnato\n• Delega adeguata degli interventi assistenziali nell’assistenza centrata sulla paziente e sul paziente\n• Lavorare secondo i principi del Lean Hospital in un team dinamico di 30 collaboratori\n• Responsabilità del processo assistenziale nel modello di assistenza infermieristica di riferimento secondo i criteri WZW\n\nRequisiti:\n• Di base: diploma di infermiera/infermiere (HF, FH o equivalente)\n• Preferibilmente: esperienza in una struttura per acuti con specializzazione in ortopedia\n• Molto volentieri: forte orientamento al paziente e spiccate capacità organizzative\n• E anche: qualità di team player positivo e creativo\n• Indispensabile: piacere per una quotidianità ospedaliera varia e vivace, con interesse a contribuire a plasmarla\n\nVantaggi:\nEssere e restare in forma: offerte interessanti per sport, relax e alimentazione\n\nArea: Ortopedia e traumatologia\n\nGrado di occupazione: 80-100%\n\nKSBL Kantonsspital Baselland — sedi Bruderholz, Liestal, Laufen. ~4'500 dipendenti in 3 sedi nella regione di Basilea.",
-        "en": "Start date by agreement · Bruderholz, Orthopedics & Traumatology · Job reference 12803 · Permanent position\n\nResponsibilities:\n• Providing care to patients in the zone model on a ward with around 36 beds\n• Managing a zone with the assigned patient group\n• Appropriately delegating nursing activities in patient-centered care\n• Working according to Lean Hospital principles in a dynamic team of 30 employees\n• Responsible for the nursing process in the primary nursing model according to WZW criteria\n\nRequirements:\n• Essential: Diploma as a registered nurse (HF, FH, or equivalent)\n• Ideally: Experience in an acute care setting with a focus on orthopedics\n• Highly desirable: Strong patient focus and excellent organizational skills\n• Also: Positive, creative team-player qualities\n• Essential: Enjoyment of a varied and lively hospital routine, with an interest in helping shape it\n\nBenefits:\nStay fit: Attractive offers for sports, relaxation & nutrition\n\nField: Orthopedics & Traumatology\n\nEmployment level: 80-100%\n\nKSBL Kantonsspital Baselland — locations in Bruderholz, Liestal, and Laufen. ~4'500 employees across 3 locations in the Basel region.",
-        "de": "Eintritt nach Vereinbarung · Bruderholz, Orthopädie & Traumatologie · Stellenreferenz 12803 · Festanstellung\n\nAufgaben:\n• Pflegen von Patientinnen und Patienten im Zonenmodell auf der Station mit rund 36 Betten\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen in der patientenzentrierten Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team von 30 Mitarbeitenden\n• Verantwortlich für den Pflegeprozess im Bezugspflegmodellnach WZW Kriterien\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/Pflegefachmann (HF, FH oder äquivalent)\n• Idealerweise: Erfahrung in einem Akutbetrieb mit Schwerpunkt Orthopädie\n• Sehr gerne: hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: aufgestellte, kreative Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag mit Interesse mit zu gestalten\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Orthopädie & Traumatologie\n\nBeschäftigungsgrad: 80-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Date d'entrée à convenir · Bruderholz, orthopédie & traumatologie · Référence du poste 12803 · Contrat à durée indéterminée\n\nTâches :\n• Soigner des patientes et patients selon le modèle de zones dans l'unité comptant environ 36 lits\n• Gérer une zone avec le groupe de patients qui vous est attribué\n• Délégation adéquate des actes de soins dans le cadre de soins centrés sur les patients\n• Travailler selon les principes du Lean Hospital au sein d'une équipe dynamique de 30 collaborateurs\n• Responsable du processus de soins dans le modèle de soins de référence, selon les critères WZW\n\nExigences :\n• Base : diplôme d’infirmière/infirmier diplômé (ES, HES ou équivalent)\n• Idéalement : expérience dans un établissement de soins aigus, avec une spécialisation en orthopédie\n• Très appréciée : grande orientation patient et sens aigu de l’organisation\n• Et aussi : esprit d’équipe dynamique et créatif\n• Indispensable : aimer le quotidien hospitalier varié et animé et souhaiter contribuer à son évolution\n\nAvantages :\nÊtre et rester en forme : offres attrayantes autour du sport, de la détente et de l’alimentation\n\nService : orthopédie et traumatologie\n\nTaux d’activité : 80-100%\n\nKSBL Kantonsspital Baselland — sites de Bruderholz, Liestal, Laufen. Environ 4'500 collaboratrices et collaborateurs répartis sur 3 sites dans la région de Bâle."
-      },
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/9c4567ad-4375-43f2-bfa0-040fda7adc34",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:26.009Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/9c4567ad-4375-43f2-bfa0-040fda7adc34",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
-        ],
-        "en": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
-        ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
-        ],
-        "fr": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
-        ]
-      },
-      "firstSeenAt": "2026-05-19T10:23:51.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:04:26.009Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
     },
     {
       "id": "ksbl-6aab1a6e4693",
@@ -2915,7 +2569,8 @@
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal",
         "dipl-stazione-privata-a-kantonsspital-baselland-ksbl-liestal",
-        "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal-5oe3vx"
+        "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal-5oe3vx",
+        "dipl-poste-prive-de-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal-6303d1"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2928,6 +2583,10 @@
         ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal-5oe3vx"
+        ],
+        "fr": [
+          "dipl-poste-prive-de-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal-6303d1",
+          "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal"
         ]
       },
       "firstSeenAt": "2026-07-10T13:25:57.911Z",
@@ -2947,7 +2606,20 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:04:24.931Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "dipl-stazione-privata-a-kantonsspital-baselland-ksbl-liestal": "BL",
+          "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal": "BL"
+        },
+        "en": {
+          "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal": "BL"
+        },
+        "fr": {
+          "dipl-poste-prive-de-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal-6303d1": "BL",
+          "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal": "BL"
+        }
+      }
     },
     {
       "id": "ksbl-37f4efa57ed3",
@@ -4339,7 +4011,22 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:04:19.042Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "vice-responsabile-di-stazione-kantonsspital-baselland-ksbl-liestal": "BL",
+          "stv-stationsleiterin-stationsleiter-a-ksbl-liestal": "BL"
+        },
+        "en": {
+          "deputy-ward-manager-kantonsspital-baselland-ksbl-liestal": "BL"
+        },
+        "de": {
+          "stv-stationsleiter-in-ksbl-liestal": "BL"
+        },
+        "fr": {
+          "responsable-adjoint-e-de-station-kantonsspital-baselland-ksbl-liestal": "BL"
+        }
+      }
     },
     {
       "id": "ksbl-3c4b477a2233",
@@ -4523,7 +4210,19 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:04:17.711Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "assistente-sociosanitario-a-reparto-privato-a-kantonsspital-baselland-ksbl-liestal": "BL",
+          "fage-privatstation-a-ksbl-liestal": "BL"
+        },
+        "en": {
+          "healthcare-assistant-private-ward-a-kantonsspital-baselland-ksbl-liestal": "BL"
+        },
+        "fr": {
+          "assc-en-unite-privee-a-kantonsspital-baselland-ksbl-liestal": "BL"
+        }
+      }
     },
     {
       "id": "ksbl-f558b53d8957",
@@ -4619,87 +4318,6 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:04:16.768Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ksbl-1c77ddc35d5b",
-      "slug": "vice-responsabile-di-stazione-kantonsspital-baselland-ksbl-liestal",
-      "slugByLocale": {
-        "it": "vice-responsabile-di-stazione-kantonsspital-baselland-ksbl-liestal",
-        "en": "deputy-ward-manager-kantonsspital-baselland-ksbl-liestal",
-        "de": "stv-stationsleiter-in-ksbl-liestal",
-        "fr": "responsable-adjoint-e-de-station-kantonsspital-baselland-ksbl-liestal"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "Stv. Stationsleiterin/Stationsleiter (a)",
-      "titleByLocale": {
-        "it": "Direttore della stazione (a)",
-        "en": "Station manager (a)",
-        "de": "Stv. Stationsleiterin/Stationsleiter (a)",
-        "fr": "Directeur de station a)"
-      },
-      "description": "Eintritt nach Vereinbarung · Bruderholz, Innere Medizin · Stellenreferenz 13379 · Festanstellung\n\nAufgaben:\nFührung beginnt mit der Bereitschaft, etwas zu bewegen.\nWenn du deine fachlichen und persönlichen Stärken gezielt einsetzen, Mitarbeitende fördern und die Weiterentwicklung unserer Pflege aktiv mitprägen möchtest, erwartet dich bei uns eine abwechslungsreiche Führungsaufgabe mit Gestaltungsspielraum und Perspektive.\n• Unterstützung der Stationsleitung bei Planungs-, Organisations- und Führungsaufgaben\n• Mitverantwortung für die Umsetzung der Leistungsziele auf der Station mit 40 Betten\n• Aktive Mitgestaltung der Pflegequalität sowie nachhaltige Umsetzung und Weiterentwicklung von LeanHospital\n• Mitglied des Stationsleitungsgremiums im Sinne von Shared Governance\n• Aktive Mitarbeit in der direkten Pflege sowie Mitgestaltung einer wertschätzenden und professionellen Teamkultur\n• Führung einer Zone mit der zugeteilten Patientengruppe sowie Fokussierung auf die Umsetzung der ganzheitlichen und patientenzentrierten Pflege\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/-mann (HF, FH oder äquivalent)\n• Gerne: Berufserfahrung in einem Akutbetrieb mit Schwerpunkt Innere Medizin\n• Sehr gerne: Lust, Führungsaufgaben zu übernehmen und mit positiver Grundeinstellung voranzuschreiten\n• Und auch: Empathie sowie Freude an Organisation, Kommunikation und aktivem Mitgestalten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag Teilst du unsere Werte – versiert, herzlich, anpackend und verlässlich? Dann passt du hervorragend zu uns!\n\nBenefits:\nLust auf Schnäppchen? Attraktive Rabatte für Reisen, Mode, Sport, Technik, Fahrzeuge ...\n\nBereich: Innere Medizin\n\nBeschäftigungsgrad: 80-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Inizio secondo accordi · Bruderholz, Medicina interna · Riferimento dell’offerta di lavoro 13379 · Assunzione a tempo indeterminato\n\nCompiti:\nLa leadership inizia con la volontà di cambiare le cose.\nSe desideri mettere a frutto in modo mirato i tuoi punti di forza professionali e personali, valorizzare i collaboratori e contribuire attivamente allo sviluppo della nostra assistenza infermieristica, da noi ti attende un incarico dirigenziale vario, con margine di manovra e prospettive.\n• Supporto alla direzione del reparto nelle attività di pianificazione, organizzazione e gestione\n• Corresponsabilità per il raggiungimento degli obiettivi di prestazione nel reparto con 40 posti letto\n• Contributo attivo alla definizione della qualità dell’assistenza infermieristica e attuazione sostenibile e ulteriore sviluppo di LeanHospital\n• Membro del comitato di direzione del reparto nell’ambito della Shared Governance\n• Partecipazione attiva all’assistenza diretta e contributo alla creazione di una cultura di équipe basata sulla stima reciproca e sulla professionalità\n• Gestione di una zona con il gruppo di pazienti assegnato e attenzione all’attuazione di un’assistenza olistica e centrata sul paziente\n\nRequisiti:\n• Requisito di base: diploma di infermiere/a professionale (HF, FH o equivalente)\n• Gradita: esperienza professionale in una struttura ospedaliera per acuti, con specializzazione in medicina interna\n• Molto gradito: desiderio di assumere compiti dirigenziali e di fare da guida con un atteggiamento positivo\n• E inoltre: empatia e passione per l’organizzazione, la comunicazione e la partecipazione attiva\n• Indispensabile: passione per una quotidianità ospedaliera varia e vivace Condividi i nostri valori – competenza, cordialità, concretezza e affidabilità? Allora sei perfetto/a per noi!\n\nVantaggi:\nTi piacciono le occasioni? Sconti vantaggiosi su viaggi, moda, sport, tecnologia, veicoli ...\n\nSettore: medicina interna\n\nGrado di occupazione: 80-100%\n\nKSBL Kantonsspital Baselland — sedi di Bruderholz, Liestal, Laufen. ~4'500 collaboratori in 3 sedi nella regione di Basilea.",
-        "en": "Admission by appointment · Bruderholz, Internal Medicine · Job reference 13379 · Permanent employment\n\nTasks:\nLeadership begins with a willingness to make a difference.\nIf you want to use your professional and personal strengths in a targeted manner, promote employees and actively shape the further development of our care, a varied management task with creative scope and perspective awaits you.\n• Support of station management in planning, organisation and management tasks\n• Co-responsibility for the implementation of the performance targets on the station with 40 beds\n• Active participation in the quality of care as well as sustainable implementation and further development of LeanHospital\n• Member of the Station Management Board in the sense of shared governance\n• Active participation in the direct care and co-creation of an appreciative and professional team culture\n• Management of a zone with the assigned patient group and focus on the implementation of holistic and patient-centered care\n\nRequirements\n• Basis: Diploma as nurse (HF, FH or equivalent)\n• Glad: Professional experience in an acute operation with a focus on internal medicine\n• Very happy: Desire to take on management tasks and move forward with a positive basic attitude\n• And also: Empathy as well as enjoyment of organization, communication and active participation\n• Absolutely: Joy in a varied and lively hospital everyday life Do you share our values – savvy, warm, hands-on and reliable? Then you are a great fit for us!\n\nBenefits:\nWant to get a bargain? Attractive discounts for travel, fashion, sports, technology, vehicles ...\n\nArea: Internal medicine\n\nLevel of employment: 80-100 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt nach Vereinbarung · Bruderholz, Innere Medizin · Stellenreferenz 13379 · Festanstellung\n\nAufgaben:\nFührung beginnt mit der Bereitschaft, etwas zu bewegen.\nWenn du deine fachlichen und persönlichen Stärken gezielt einsetzen, Mitarbeitende fördern und die Weiterentwicklung unserer Pflege aktiv mitprägen möchtest, erwartet dich bei uns eine abwechslungsreiche Führungsaufgabe mit Gestaltungsspielraum und Perspektive.\n• Unterstützung der Stationsleitung bei Planungs-, Organisations- und Führungsaufgaben\n• Mitverantwortung für die Umsetzung der Leistungsziele auf der Station mit 40 Betten\n• Aktive Mitgestaltung der Pflegequalität sowie nachhaltige Umsetzung und Weiterentwicklung von LeanHospital\n• Mitglied des Stationsleitungsgremiums im Sinne von Shared Governance\n• Aktive Mitarbeit in der direkten Pflege sowie Mitgestaltung einer wertschätzenden und professionellen Teamkultur\n• Führung einer Zone mit der zugeteilten Patientengruppe sowie Fokussierung auf die Umsetzung der ganzheitlichen und patientenzentrierten Pflege\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/-mann (HF, FH oder äquivalent)\n• Gerne: Berufserfahrung in einem Akutbetrieb mit Schwerpunkt Innere Medizin\n• Sehr gerne: Lust, Führungsaufgaben zu übernehmen und mit positiver Grundeinstellung voranzuschreiten\n• Und auch: Empathie sowie Freude an Organisation, Kommunikation und aktivem Mitgestalten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag Teilst du unsere Werte – versiert, herzlich, anpackend und verlässlich? Dann passt du hervorragend zu uns!\n\nBenefits:\nLust auf Schnäppchen? Attraktive Rabatte für Reisen, Mode, Sport, Technik, Fahrzeuge ...\n\nBereich: Innere Medizin\n\nBeschäftigungsgrad: 80-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Admission sur rendez-vous · Bruderholz, Médecine interne · Référence professionnelle 13379 · Emploi permanent\n\nTâches :\nLe leadership commence par une volonté de faire une différence.\nSi vous voulez utiliser vos forces professionnelles et personnelles de manière ciblée, promouvoir les employés et façonner activement le développement de nos soins, une tâche de gestion variée avec une portée et une perspective créatives vous attend.\n• Appui à la gestion des stations dans les tâches de planification, d'organisation et de gestion\n• Coresponsabilité pour la réalisation des objectifs de performance de la station avec 40 lits\n• Participation active à la qualité des soins ainsi qu'à la mise en œuvre durable et au développement de LeanHospital\n• Membre du conseil d'administration de la station au sens de la gouvernance partagée\n• Participation active aux soins directs et à la co-création d'une culture d'équipe reconnaissante et professionnelle\n• Prise en charge d'une zone avec le groupe de patients assigné et mise en place de soins holistiques et centrés sur le patient\n\nExigences\n• Base : Diplôme d'infirmière (HF, FH ou équivalent)\n• Heureux: Expérience professionnelle dans une opération aiguë mettant l'accent sur la médecine interne\n• Très heureux: Désir d'assumer des tâches de gestion et d'aller de l'avant avec une attitude de base positive\n• Et aussi: Empathie ainsi que jouissance de l'organisation, de la communication et de la participation active\n• Absolument : la joie dans un hôpital varié et animé quotidien Partagez-vous nos valeurs – savoureuses, chaudes, pratiques et fiables ? Alors, vous êtes un grand bon pour nous !\n\nAvantages:\nTu veux un marché ? Réductions attractives pour les voyages, la mode, le sport, la technologie, les véhicules ...\n\nDomaine: Médecine interne\n\nNiveau d'emploi: 80-100 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employés dans 3 sites de la région de Bâle."
-      },
-      "needsRetranslation": false,
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stationsleiter-a/7c80e992-1187-45e7-9ebe-573cc96b2077",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:16.497Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stationsleiter-a/7c80e992-1187-45e7-9ebe-573cc96b2077",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "stv-stationsleiterin-stationsleiter-a-ksbl-liestal"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "stv-stationsleiterin-stationsleiter-a-ksbl-liestal"
-        ],
-        "de": [
-          "stv-stationsleiterin-stationsleiter-a-ksbl-liestal"
-        ]
-      },
-      "firstSeenAt": "2026-05-27T13:02:53.197Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:04:16.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5145,155 +4763,19 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:04:14.632Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ksbl-a04d7db0a9c5",
-      "slug": "tecnica-tecnico-di-radiologia-diplomata-o-hf-a-kantonsspital-baselland-ksbl-liestal",
-      "slugByLocale": {
-        "it": "tecnica-tecnico-di-radiologia-diplomata-o-hf-a-kantonsspital-baselland-ksbl-liestal",
-        "en": "diploma-qualified-radiologic-technologist-hf-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "dipl-radiologiefachfrau-radiologiefachmann-hf-a-ksbl-liestal",
-        "fr": "technicienne-diplomee-technicien-diplome-en-radiologie-medicale-es-a-kantonsspital-baselland-ksbl-liestal"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "Dipl. Radiologiefachfrau/Radiologiefachmann HF (a)",
-      "titleByLocale": {
-        "it": "Dipl. Specialista di radiologia HF (a)",
-        "en": "Dipl. Radiology specialist HF (a)",
-        "de": "Dipl. Radiologiefachfrau/Radiologiefachmann HF (a)",
-        "fr": "Spécialiste de radiologie HF (a)"
-      },
-      "description": "Eintritt per 1. Januar 2027 · Liestal, Radiologie · Stellenreferenz 13316 · Festanstellung\n\nAufgaben:\n• Abwechslungsreiche Einsätze am CT und in der konventionellen Röntgendiagnostik sowie die Möglichkeit der Rotation in die Modalitäten MRT, Angiographie und Mammographie sowie in dem Fachbereich Nuklearmedizin\n• Selbstständige, verantwortungsvolle und fachgerechte Durchführung radiologischer Untersuchungen sowie kompetente Assistenz bei radiologisch gesteuerten Interventionen\n• Engagierte Mitarbeit in einem dynamischen Mehrschichtbetrieb mit Einsätzen im Nacht-, Spät- und Wochenenddienst, stets mit Blick auf eine hohe Dienstleistungsqualität und die Einhaltung unserer Qualitätsstandards\n• Aktive Mitgestaltung einer wertschätzenden Teamkultur, Freude an der interdisziplinären Zusammenarbeit sowie Engagement in der Begleitung und Betreuung unserer Studierenden\n\nAnforderungen:\n• Diplom als Radiologiefachfrau/Radiologiefachmann HF sowie idealerweise mehrjährige Berufserfahrung\n• Teamorientierte, professionelle und flexible Persönlichkeit mit ausgeprägter Sozialkompetenz\n• Selbstständige und zuverlässige Arbeitsweise, verbunden mit einem hohen Verantwortungs- und Qualitätsbewusstsein\n• Respektvolle, wertschätzende Haltung und ein ausgeprägtes Gespür für die Bedürfnisse unserer Patientinnen und Patienten\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Radiologie\n\nBeschäftigungsgrad: 60-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Iscrizione al 1° gennaio 2027 · Liestal, radiologia · Job reference 13316 · Lavoro permanente\n\nCompiti:\n• Applicazioni varie a CT e nella diagnostica a raggi X convenzionali, nonché la possibilità di rotazione nelle modalità di risonanza magnetica, angiografia e mammografia, nonché nel campo della medicina nucleare\n• Gestione indipendente, responsabile e professionale degli esami radiologici e assistenza competente negli interventi radiologicamente controllati\n• Impegnato in una dinamica operazione multi-shift con servizio notturno, tardo e fine settimana, sempre in vista di alta qualità di servizio e conformità ai nostri standard di qualità\n• Partecipazione attiva alla formazione di una cultura del team apprezzata, godimento della cooperazione interdisciplinare e impegno ad accompagnare e sostenere i nostri studenti\n\nRequisiti\n• Diploma come specialista di radiologia HF e idealmente diversi anni di esperienza professionale\n• Personalità orientata al team, professionale e flessibile con forti competenze sociali\n• Metodo di lavoro indipendente e affidabile, combinato con un elevato senso di responsabilità e qualità\n• Attuazione rispettosa, apprezzativa e forte senso delle esigenze dei nostri pazienti\n\nVantaggi:\nEssere in forma e stare in forma: Offerte interessanti intorno sport, relax e nutrizione\n\nArea: Radiologia\n\nLivello di occupazione: 60-100 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 dipendenti in 3 sedi nella regione di Basilea.",
-        "en": "Entry as of 1 January 2027 · Liestal, radiology · Job reference 13316 · Permanent employment\n\nTasks:\n• Varied applications at CT and in conventional X-ray diagnostics as well as the possibility of rotation in the modalities of MRI, angiography and mammography as well as in the field of nuclear medicine\n• Independent, responsible and professional conduct of radiological examinations as well as competent assistance in radiologically controlled interventions\n• Engaged in a dynamic multi-shift operation with night, late and weekend service, always with a view to high service quality and compliance with our quality standards\n• Active participation in shaping an appreciative team culture, enjoyment of interdisciplinary cooperation and commitment to accompanying and supporting our students\n\nRequirements\n• Diploma as radiology specialist HF and ideally several years of professional experience\n• Team-oriented, professional and flexible personality with strong social skills\n• Independent and reliable working method, combined with a high sense of responsibility and quality\n• Respectful, appreciative attitude and a strong sense of the needs of our patients\n\nBenefits:\nBeing fit & staying fit: Attractive offers around sports, relaxation & nutrition\n\nArea: Radiology\n\nLevel of employment: 60-100 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt per 1. Januar 2027 · Liestal, Radiologie · Stellenreferenz 13316 · Festanstellung\n\nAufgaben:\n• Abwechslungsreiche Einsätze am CT und in der konventionellen Röntgendiagnostik sowie die Möglichkeit der Rotation in die Modalitäten MRT, Angiographie und Mammographie sowie in dem Fachbereich Nuklearmedizin\n• Selbstständige, verantwortungsvolle und fachgerechte Durchführung radiologischer Untersuchungen sowie kompetente Assistenz bei radiologisch gesteuerten Interventionen\n• Engagierte Mitarbeit in einem dynamischen Mehrschichtbetrieb mit Einsätzen im Nacht-, Spät- und Wochenenddienst, stets mit Blick auf eine hohe Dienstleistungsqualität und die Einhaltung unserer Qualitätsstandards\n• Aktive Mitgestaltung einer wertschätzenden Teamkultur, Freude an der interdisziplinären Zusammenarbeit sowie Engagement in der Begleitung und Betreuung unserer Studierenden\n\nAnforderungen:\n• Diplom als Radiologiefachfrau/Radiologiefachmann HF sowie idealerweise mehrjährige Berufserfahrung\n• Teamorientierte, professionelle und flexible Persönlichkeit mit ausgeprägter Sozialkompetenz\n• Selbstständige und zuverlässige Arbeitsweise, verbunden mit einem hohen Verantwortungs- und Qualitätsbewusstsein\n• Respektvolle, wertschätzende Haltung und ein ausgeprägtes Gespür für die Bedürfnisse unserer Patientinnen und Patienten\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Radiologie\n\nBeschäftigungsgrad: 60-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Entrée au 1er janvier 2027 · Liestal, radiologie · Référence de l'emploi 13316 · Emploi permanent\n\nTâches :\n• Applications variées au TC et dans les diagnostics conventionnels aux rayons X ainsi que la possibilité de rotation dans les modalités de l'IRM, de l'angiographie et de la mammographie ainsi que dans le domaine de la médecine nucléaire\n• Conduite indépendante, responsable et professionnelle des examens radiologiques et assistance compétente dans les interventions radiologiquement contrôlées\n• Engagés dans un fonctionnement dynamique multi-équipes avec service de nuit, de fin de semaine et de fin de semaine, toujours en vue d'une qualité de service élevée et le respect de nos normes de qualité\n• Participation active à l'élaboration d'une culture d'équipe reconnaissante, jouissance de la coopération interdisciplinaire et engagement à accompagner et soutenir nos étudiants\n\nExigences\n• Diplôme de spécialiste en radiologie HF et idéalement plusieurs années d'expérience professionnelle\n• Personnalité orientée vers l'équipe, professionnelle et flexible avec de solides compétences sociales\n• Méthode de travail indépendante et fiable, associée à un haut sens des responsabilités et de la qualité\n• Une attitude respectueuse, reconnaissante et un fort sens des besoins de nos patients\n\nAvantages:\nÊtre en forme & rester en forme: des offres attrayantes autour du sport, de la relaxation et de la nutrition\n\nDomaine: Radiologie\n\nNiveau d'emploi: 60-100 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employés dans 3 sites de la région de Bâle."
-      },
-      "needsRetranslation": false,
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-radiologiefachfrau-radiologiefachmann-hf-a/ad085868-19a5-42f3-bd35-4e9a1733528f",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:14.305Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-radiologiefachfrau-radiologiefachmann-hf-a/ad085868-19a5-42f3-bd35-4e9a1733528f",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-radiologiefachfrau-radiologiefachmann-hf-a-ksbl-liestal"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-radiologiefachfrau-radiologiefachmann-hf-a-ksbl-liestal"
-        ]
-      },
-      "firstSeenAt": "2026-10-27T21:38:45.124Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:04:14.305Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ksbl-af2794da4439",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-      "slugByLocale": {
-        "it": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "en": "qualified-nurse-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "fr": "infirmiere-diplomee-infirmier-diplome-a-kantonsspital-baselland-ksbl-liestal"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
-      "titleByLocale": {
-        "it": "Infermiera (a)",
-        "en": "Dipl. Nurse (a)",
-        "de": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
-        "fr": "Infirmière diplômée a)"
-      },
-      "description": "Eintritt per sofort oder nach Vereinbarung · Bruderholz, Pflege · Stellenreferenz 13407 · Festanstellung\n\nAufgaben:\n• Pflegen von Patient/innen im Zonenmodell auf der Station mit 24 Betten im 3-Schicht-System\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen an Mitarbeitende der Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team.\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/-mann (HF, FH oder äquivalent)\n• Gerne: Akuterfahrung im Bereich Chirurgie/Orthopädie\n• Sehr gerne: Hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: Tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Pflege\n\nBeschäftigungsgrad: 50-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Inizio immediato o da concordare · Bruderholz, assistenza infermieristica · riferimento dell’offerta 13407 · assunzione a tempo indeterminato\n\nMansioni:\n• Assistenza ai pazienti secondo il modello a zone nel reparto da 24 posti letto, con sistema a 3 turni\n• Gestione di una zona con il gruppo di pazienti assegnato\n• Delega adeguata delle attività assistenziali al personale infermieristico\n• Lavorare secondo i principi del Lean Hospital in un team dinamico.\n\nRequisiti:\n• Requisito di base: diploma da infermiera/infermiere (HF, FH o equivalente)\n• Gradita: esperienza in ambito acuto nel settore chirurgico/ortopedico\n• Molto gradite: spiccato orientamento al paziente e ottime capacità organizzative\n• E inoltre: ottime capacità di lavorare in squadra\n• Indispensabile: piacere nel lavorare in un ambiente ospedaliero vario e dinamico\n\nVantaggi:\nTutto incluso: asilo nido convenzionato in sede, assegni familiari completi, brevi assenze retribuite per assistenza d'emergenza\n\nSettore: assistenza infermieristica\n\nPercentuale lavorativa: 50-100%\n\nKSBL Kantonsspital Baselland — sedi di Bruderholz, Liestal, Laufen. ~4'500 collaboratori in 3 sedi nella regione di Basilea.",
-        "en": "Start immediately or by agreement · Bruderholz, Nursing · Job reference 13407 · Permanent position\n\nResponsibilities:\n• Caring for patients using the zone model on the 24-bed ward in a 3-shift system\n• Managing a zone with the assigned group of patients\n• Appropriate delegation of nursing tasks to nursing staff\n• Working according to Lean Hospital principles in a dynamic team.\n\nRequirements:\n• Basic: Diploma in nursing (HF, FH or equivalent)\n• Preferred: Acute care experience in surgery/orthopedics\n• Highly preferred: Strong patient focus and excellent organizational skills\n• Also: Excellent teamwork skills\n• Essential: Enjoyment of a varied and lively hospital routine\n\nBenefits:\nAll-around support: subsidized on-site childcare, full education allowances, paid short absences for emergency childcare\n\nDepartment: Nursing\n\nEmployment level: 50-100%\n\nKSBL Kantonsspital Baselland — locations Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt per sofort oder nach Vereinbarung · Bruderholz, Pflege · Stellenreferenz 13407 · Festanstellung\n\nAufgaben:\n• Pflegen von Patient/innen im Zonenmodell auf der Station mit 24 Betten im 3-Schicht-System\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen an Mitarbeitende der Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team.\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/-mann (HF, FH oder äquivalent)\n• Gerne: Akuterfahrung im Bereich Chirurgie/Orthopädie\n• Sehr gerne: Hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: Tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Pflege\n\nBeschäftigungsgrad: 50-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Entrée en fonction immédiate ou à convenir · Bruderholz, soins · Référence du poste 13407 · Contrat à durée indéterminée\n\nTâches :\n• Prendre en charge les patientes et patients dans le modèle de soins en zones, dans une unité de 24 lits fonctionnant en 3 équipes\n• Gérer une zone avec le groupe de patients attribué\n• Délégation adéquate des actes de soins aux membres du personnel soignant\n• Travailler selon les principes du Lean Hospital au sein d’une équipe dynamique.\n\nExigences :\n• Indispensable : diplôme d’infirmière/infirmier (ES, HES ou équivalent)\n• Apprécié : expérience en soins aigus dans le domaine de la chirurgie/orthopédie\n• Très apprécié : grand sens de l’orientation patient et excellentes capacités d’organisation\n• Et aussi : excellentes qualités d’esprit d’équipe\n• Indispensable : aimer le quotidien hospitalier varié et animé\n\nAvantages :\nPrise en charge complète : crèche à tarif réduit sur place, allocations pour enfants complètes, absences de courte durée rémunérées en cas de garde d’urgence\n\nDomaine : soins\n\nTaux d’activité : 50-100%\n\nKSBL Kantonsspital Baselland — sites de Bruderholz, Liestal et Laufen. ~4'500 membres du personnel répartis sur 3 sites dans la région de Bâle."
-      },
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/a5519236-276e-4df1-bc6a-2f0e429f9ad2",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:13.546Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/a5519236-276e-4df1-bc6a-2f0e429f9ad2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-05-19T10:23:51.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:04:13.546Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "previousSlugCantonByLocale": {
+        "it": {
+          "tecnica-tecnico-di-radiologia-diplomata-o-hf-a-kantonsspital-baselland-ksbl-liestal": "BL",
+          "dipl-radiologiefachfrau-radiologiefachmann-hf-a-ksbl-liestal": "BL"
+        },
+        "en": {
+          "diploma-qualified-radiologic-technologist-hf-a-kantonsspital-baselland-ksbl-liestal": "BL"
+        },
+        "fr": {
+          "technicienne-diplomee-technicien-diplome-en-radiologie-medicale-es-a-kantonsspital-baselland-ksbl-liestal": "BL"
+        }
+      }
     },
     {
       "id": "ksbl-a9ff0b8938e0",
@@ -5387,7 +4869,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:04:13.276Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "assistente-di-stazione-a-kantonsspital-baselland-ksbl-liestal-3fe4e9": "BL",
+          "stationsassistentin-stationsassistent-a-ksbl-liestal": "BL"
+        },
+        "en": {
+          "station-assistant-a-kantonsspital-baselland-ksbl-liestal-3fe4e9": "BL"
+        },
+        "fr": {
+          "assistant-de-poste-a-kantonsspital-baselland-ksbl-liestal-3fe4e9": "BL"
+        }
+      }
     },
     {
       "id": "ksbl-d22dfafe933f",
@@ -5939,7 +5433,19 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T21:04:11.663Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal-b8eec5": "BL",
+          "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal": "BL"
+        },
+        "en": {
+          "senior-physician-general-internal-medicine-a-kantonsspital-baselland-ksbl-liestal-b8eec5": "BL"
+        },
+        "fr": {
+          "medecin-principal-medecine-generale-interne-a-kantonsspital-baselland-ksbl-liestal-b8eec5": "BL"
+        }
+      }
     },
     {
       "id": "ksbl-a511f960f2f0",
@@ -6287,7 +5793,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:04:10.535Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "mpa-ambulatorium-oncology-haematology-a-kantonsspital-baselland-ksbl-liestal": "BL",
+          "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal": "BL"
+        },
+        "en": {
+          "mpa-ambulatorium-oncology-haematology-a-kantonsspital-baselland-ksbl-liestal": "BL"
+        },
+        "fr": {
+          "mpa-ambulatorium-oncology-haematology-a-kantonsspital-baselland-ksbl-liestal": "BL"
+        }
+      }
     },
     {
       "id": "ksbl-e18e82c5e378",
@@ -6367,84 +5885,6 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:04:10.271Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ksbl-7bdc6613fda7",
-      "slug": "assistente-sociosanitario-a-reparto-privato-a-kantonsspital-baselland-ksbl-liestal",
-      "slugByLocale": {
-        "it": "assistente-sociosanitario-a-reparto-privato-a-kantonsspital-baselland-ksbl-liestal",
-        "en": "healthcare-assistant-private-ward-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "fage-privatstation-a-ksbl-liestal",
-        "fr": "assc-en-unite-privee-a-kantonsspital-baselland-ksbl-liestal"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "FaGe Privatstation (a)",
-      "titleByLocale": {
-        "it": "FaGe Stazione privata (a)",
-        "en": "FaGe Private Station (a)",
-        "de": "FaGe Privatstation (a)",
-        "fr": "Station privée FaGe (a)"
-      },
-      "description": "Eintritt nach Vereinbarung · Bruderholz, Pflege · Stellenreferenz 13530 · Festanstellung\n\nAufgaben:\n• Pflegen von Patientinnen und Patienten im Zonenmodell auf zwei Stationen mit insgesamt 37 Betten\n• Ausführen medizinaltechnischer Verrichtungen\n• Zusammenarbeit mit einer für die Zone verantwortlichen Pflegefachperson\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team von 48 Mitarbeitenden\n\nAnforderungen:\n• Basis: Berufsausbildung als Fachfrau / Fachmann Gesundheit EFZ\n• Gerne: Erfahrung in der Rehabilitation\n• Sehr gerne: Hohe Patientenorientierung\n• Und auch: Tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nLust auf Schnäppchen? Attraktive Rabatte für Reisen, Mode, Sport, Technik, Fahrzeuge ...\n\nBereich: Pflege\n\nBeschäftigungsgrad: 50%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Ammissione su appuntamento · Bruderholz, cura · Lavoro di riferimento 13530 · Lavoro permanente\n\nCompiti:\n• Cura per i pazienti nel modello zona su due stazioni con un totale di 37 posti letto\n• Esecuzione di operazioni mediche-tecniche\n• Cooperazione con un'infermiera responsabile della zona\n• Lavorare secondo i principi di Lean Hospital in un team dinamico di 48 dipendenti\n\nRequisiti\n• Basi: Formazione professionale come specialista / professionista sanitario EFZ\n• Glad: Esperienza nella riabilitazione\n• Molto felice: Alto orientamento paziente\n• E anche: Grandi qualità di giocatore di squadra\n• Assolutamente: La gioia in un ospedale vario e vivace vita quotidiana\n\nVantaggi:\nVuoi fare un patto? Sconti interessanti per viaggi, moda, sport, tecnologia, veicoli ...\n\nArea: Cura\n\nLivello di occupazione: 50%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 dipendenti in 3 sedi nella regione di Basilea.",
-        "en": "Admission by appointment · Bruderholz, care · Job reference 13530 · Permanent employment\n\nTasks:\n• Caring for patients in the zone model on two stations with a total of 37 beds\n• Performing medical-technical operations\n• Cooperation with a nurse responsible for the zone\n• Working according to the principles of Lean Hospital in a dynamic team of 48 employees\n\nRequirements\n• Basis: Vocational training as a specialist / health professional EFZ\n• Glad: Experience in rehabilitation\n• Very happy: High patient orientation\n• And also: Great teamplayer qualities\n• Absolutely: Joy in a varied and lively hospital everyday life\n\nBenefits:\nWant to get a bargain? Attractive discounts for travel, fashion, sports, technology, vehicles ...\n\nArea: Care\n\nEmployment level: 50%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt nach Vereinbarung · Bruderholz, Pflege · Stellenreferenz 13530 · Festanstellung\n\nAufgaben:\n• Pflegen von Patientinnen und Patienten im Zonenmodell auf zwei Stationen mit insgesamt 37 Betten\n• Ausführen medizinaltechnischer Verrichtungen\n• Zusammenarbeit mit einer für die Zone verantwortlichen Pflegefachperson\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team von 48 Mitarbeitenden\n\nAnforderungen:\n• Basis: Berufsausbildung als Fachfrau / Fachmann Gesundheit EFZ\n• Gerne: Erfahrung in der Rehabilitation\n• Sehr gerne: Hohe Patientenorientierung\n• Und auch: Tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nLust auf Schnäppchen? Attraktive Rabatte für Reisen, Mode, Sport, Technik, Fahrzeuge ...\n\nBereich: Pflege\n\nBeschäftigungsgrad: 50%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Admission sur rendez-vous · Bruderholz, soins · Référence de l'emploi 13530 · Emploi permanent\n\nTâches :\n• Prendre soin des patients dans le modèle de zone sur deux stations avec un total de 37 lits\n• Opérations médicales et techniques\n• Coopération avec une infirmière responsable de la zone\n• Travailler selon les principes de l'hôpital Lean dans une équipe dynamique de 48 employés\n\nExigences\n• Base: Formation professionnelle en tant que spécialiste / professionnel de la santé EFZ\n• L'expérience de la réadaptation\n• Très heureux: haute orientation du patient\n• Et aussi: Grandes qualités de joueur d'équipe\n• Absolument: Joy dans un hôpital varié et animé vie quotidienne\n\nAvantages:\nTu veux un marché ? Réductions attractives pour les voyages, la mode, le sport, la technologie, les véhicules ...\n\nDomaine: soins\n\nNiveau d'emploi: 50%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employés dans 3 sites de la région de Bâle."
-      },
-      "needsRetranslation": false,
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-privatstation-a/2b3711fc-6092-4ec2-a644-d9cb3b7363ef",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:09.979Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-privatstation-a/2b3711fc-6092-4ec2-a644-d9cb3b7363ef",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fage-privatstation-a-ksbl-liestal"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fage-privatstation-a-ksbl-liestal"
-        ]
-      },
-      "firstSeenAt": "2026-10-01T09:29:18.927Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:04:09.979Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6981,170 +6421,6 @@
       "needsRetranslation": true
     },
     {
-      "id": "ksbl-1b6c1c8d1761",
-      "slug": "assco-a-kantonsspital-baselland-ksbl-liestal",
-      "slugByLocale": {
-        "it": "assco-a-kantonsspital-baselland-ksbl-liestal",
-        "en": "healthcare-assistant-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "fage-a-ksbl-liestal",
-        "fr": "assc-a-kantonsspital-baselland-ksbl-liestal"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "FaGe (a)",
-      "titleByLocale": {
-        "it": "ASSCO (a)",
-        "en": "Healthcare Assistant (a)",
-        "de": "FaGe (a)",
-        "fr": "ASSC (a)"
-      },
-      "description": "Eintritt per 1. Februar 2027 oder nach Vereinbarung · Bruderholz, Altersmedizin & Rehabilitation · Stellenreferenz 13475 · Festanstellung\n\nAufgaben:\n• Pflegen von Patientinnen und Patienten im Zonenmodell auf der Station mit rund 36 Betten\n• Ausführen medizinaltechnischer Verrichtungen\n• Zusammenarbeit mit einer für die Zone verantwortlichen Pflegefachperson\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team von 35 Mitarbeitenden\n\nAnforderungen:\n• Basis: Berufsausbildung als Fachfrau / Fachmann Gesundheit (EFZ)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: Hohe Patientenorientierung\n• Und auch: Tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\nAnpackend, versiert, herzlich und verlässlich – dann passt du zu uns!\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Altersmedizin & Rehabilitation\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Inizio dal 1° febbraio 2027 o da concordare · Bruderholz, Medicina geriatrica & riabilitazione · Riferimento posizione 13475 · Assunzione a tempo indeterminato\n\nMansioni:\n• Assistere le pazienti e i pazienti secondo il modello a zone in un reparto con circa 36 posti letto\n• Eseguire interventi di tecnica medica\n• Collaborare con un professionista infermieristico responsabile della zona\n• Lavorare secondo i principi del Lean Hospital in un team dinamico di 35 collaboratrici e collaboratori\n\nRequisiti:\n• Indispensabile: formazione professionale come operatrice / operatore sociosanitario (EFZ)\n• Gradita: esperienza in una struttura per acuti\n• Molto gradito: forte orientamento alle pazienti e ai pazienti\n• E anche: ottime capacità di lavorare in team\n• Indispensabile: piacere per una quotidianità ospedaliera varia e movimentata\nCon iniziativa, competente, cordiale e affidabile: allora sei la persona giusta per noi!\n\nVantaggi:\nEssere e restare in forma: offerte interessanti per sport, relax e alimentazione\n\nArea: Medicina geriatrica & riabilitazione\n\nPercentuale lavorativa: 100%\n\nKSBL Kantonsspital Baselland — sedi Bruderholz, Liestal, Laufen. ~4'500 collaboratrici e collaboratori in 3 sedi nella regione di Basilea.",
-        "en": "Start date: February 1, 2027, or by agreement · Bruderholz, Geriatric Medicine & Rehabilitation · Job reference 13475 · Permanent position\n\nResponsibilities:\n• Caring for patients in the zone-based model on a ward with around 36 beds\n• Carrying out medical and technical procedures\n• Working with a nursing professional responsible for the zone\n• Working according to the principles of Lean Hospital in a dynamic team of 35 employees\n\nRequirements:\n• Essential: Vocational training as a healthcare specialist (EFZ)\n• Preferred: Experience in an acute care setting\n• Highly preferred: Strong patient orientation\n• Also: Excellent team-player qualities\n• Essential: Enjoyment of a varied and lively hospital routine\nHands-on, skilled, warm, and reliable – then you’re a good fit for us!\n\nBenefits:\nStay fit: Attractive offers for sports, relaxation & nutrition\n\nDepartment: Geriatric Medicine & Rehabilitation\n\nEmployment level: 100%\n\nKSBL Kantonsspital Baselland — locations Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt per 1. Februar 2027 oder nach Vereinbarung · Bruderholz, Altersmedizin & Rehabilitation · Stellenreferenz 13475 · Festanstellung\n\nAufgaben:\n• Pflegen von Patientinnen und Patienten im Zonenmodell auf der Station mit rund 36 Betten\n• Ausführen medizinaltechnischer Verrichtungen\n• Zusammenarbeit mit einer für die Zone verantwortlichen Pflegefachperson\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team von 35 Mitarbeitenden\n\nAnforderungen:\n• Basis: Berufsausbildung als Fachfrau / Fachmann Gesundheit (EFZ)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: Hohe Patientenorientierung\n• Und auch: Tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\nAnpackend, versiert, herzlich und verlässlich – dann passt du zu uns!\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Altersmedizin & Rehabilitation\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Entrée en fonction le 1er février 2027 ou à convenir · Bruderholz, médecine gériatrique & réadaptation · Référence du poste 13475 · Emploi fixe\n\nMissions :\n• Soins aux patientes et patients selon le modèle en zones dans un service d’environ 36 lits\n• Réalisation d’actes médico-techniques\n• Collaboration avec une personne qualifiée en soins responsable de la zone\n• Travail selon les principes du Lean Hospital au sein d’une équipe dynamique de 35 collaboratrices et collaborateurs\n\nExigences :\n• Formation de base : apprentissage d’assistante / assistant en soins et santé communautaire (CFC)\n• Souhaité : expérience dans un établissement de soins aigus\n• Très souhaité : un grand sens de l’orientation patient\n• Et aussi : un excellent esprit d’équipe\n• Indispensable : aimer le quotidien varié et animé d’un hôpital\nDynamique, compétent·e, chaleureux·se et fiable : vous êtes fait·e pour nous !\n\nAvantages :\nÊtre et rester en forme : offres attrayantes autour du sport, de la détente et de l’alimentation\n\nDomaine : médecine gériatrique et réadaptation\n\nTaux d’activité : 100%\n\nKSBL Kantonsspital Baselland — sites Bruderholz, Liestal, Laufen. ~4'500 collaboratrices et collaborateurs sur 3 sites dans la région de Bâle."
-      },
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-a/17424e6d-840b-44d0-ac3d-45db11ec19d2",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:07.715Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-a/17424e6d-840b-44d0-ac3d-45db11ec19d2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fage-a-ksbl-liestal",
-        "fage-a-kantonsspital-baselland-ksbl-liestal-8d5d445dc5"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fage-a-ksbl-liestal",
-          "fage-a-kantonsspital-baselland-ksbl-liestal-8d5d445dc5"
-        ],
-        "en": [
-          "fage-a-ksbl-liestal"
-        ],
-        "fr": [
-          "fage-a-ksbl-liestal"
-        ]
-      },
-      "firstSeenAt": "2026-05-19T10:23:52.062Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:04:07.715Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
-    },
-    {
-      "id": "ksbl-4843c4a30994",
-      "slug": "assistente-di-stazione-a-kantonsspital-baselland-ksbl-liestal-3fe4e9",
-      "slugByLocale": {
-        "it": "assistente-di-stazione-a-kantonsspital-baselland-ksbl-liestal-3fe4e9",
-        "en": "station-assistant-a-kantonsspital-baselland-ksbl-liestal-3fe4e9",
-        "de": "stationsassistentin-stationsassistent-a-ksbl-liestal",
-        "fr": "assistant-de-poste-a-kantonsspital-baselland-ksbl-liestal-3fe4e9"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "Stationsassistentin/Stationsassistent (a)",
-      "titleByLocale": {
-        "it": "Assistente di stazione (a)",
-        "en": "Station assistant (a)",
-        "de": "Stationsassistentin/Stationsassistent (a)",
-        "fr": "Assistant de poste a)"
-      },
-      "description": "Eintritt per sofort oder nach Vereinbarung · Bruderholz, Altersmedizin & Rehabilitation · Stellenreferenz 13302 · Festanstellung\n\nAufgaben:\n• Bettenplankoordination und -bewirtschaftung im KISIM\n• Planung, Koordination und Durchführung von Ein- und Austritten sowie Verlegungen\n• Empfang von elektiv eintretenden Patientinnen und Patienten\n• Entgegennahme und Vermittlung interner und externer telefonischer Anfragen\n• Bewirtschaftung von Material und Stationsbedarf\n• Erledigung allgemeiner administrativer und organisatorischer Tätigkeiten im Stationsalltag\n• Durchführung medizinaltechnischer Verrichtungen\n• Administrative und organisatorische Unterstützung der Stationsleitung im operativen Tagesgeschäft\n• Einsätze von Montag bis Freitag im Frühdienst\n\nAnforderungen:\n• Basis: Abgeschlossene Berufsausbildung als Fachfrau / Fachmann Gesundheit (FaGe) oder als Medizinische Praxisassistentin / Medizinischer Praxisassistent (MPA)\n• Gerne: Flexible, selbstständige und pflichtbewusste Persönlichkeit mit proaktiver Arbeitsweise und effizienter Arbeitsorganisation\n• Sehr gerne: Ausgeprägtes kundenorientiertes Denken und ein guter Rundumblick für die Abläufe und Bedürfnisse im Stationsalltag\n• Unbedingt: Freude an einem lebhaften und abwechslungsreichen Spitalalltag\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Altersmedizin & Rehabilitation\n\nBeschäftigungsgrad: 80%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Ammissione immediata o su appuntamento · Bruderholz, Altermedizin & Rehabilitation · Lavoro di riferimento 13302 · Lavoro permanente\n\nCompiti:\n• Coordinamento e gestione del piano letto in KISIM\n• Pianificazione, coordinamento e attuazione di uscite e dislocazioni\n• Ricezione di pazienti elettivi\n• Ricevimento e mediazione delle richieste telefoniche interne ed esterne\n• Gestione dei materiali e delle forniture di stazioni\n• Completamento delle attività amministrative e organizzative generali nel giorno della stazione\n• Attuazione delle procedure mediche-tecniche\n• Supporto amministrativo e organizzativo della gestione della stazione nelle operazioni quotidiane\n• Assegnazioni dal lunedì al venerdì in servizio anticipato\n\nRequisiti\n• Basi: Formazione professionale completa come specialista / specialista sanitario (FaGe) o come assistente di pratica medica / assistente di pratica medica (MPA)\n• Glad: personalità flessibile, indipendente e dutiosa con un metodo di lavoro proattivo e un'organizzazione di lavoro efficiente\n• Molto felice: il pensiero orientato al cliente pronunciato e una buona visione a tutto tondo per i processi e le esigenze nella vita quotidiana della stazione\n• Assolutamente: La gioia in un ospedale vivace e vario\n\nVantaggi:\nEssere in forma e stare in forma: Offerte interessanti intorno sport, relax e nutrizione\n\nArea: Medicina di invecchiamento e riabilitazione\n\nLivello di occupazione: 80%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 dipendenti in 3 sedi nella regione di Basilea.",
-        "en": "Admission immediately or by appointment · Bruderholz, Altermedizin & Rehabilitation · Job reference 13302 · Permanent employment\n\nTasks:\n• Bed plan coordination and management at KISIM\n• Planning, coordination and implementation of entry and exits and relocations\n• Reception of electively entering patients\n• Reception and mediation of internal and external telephone inquiries\n• Management of materials and station supplies\n• Completion of general administrative and organizational activities in the station day\n• Implementation of medical-technical procedures\n• Administrative and organizational support of the station management in day-to-day operations\n• Assignments from Monday to Friday in early service\n\nRequirements\n• Basis: Completed vocational training as a specialist / health specialist (FaGe) or as a medical practice assistant / medical practice assistant (MPA)\n• Glad: Flexible, independent and dutiful personality with a proactive working method and efficient work organization\n• Very happy: Pronounced customer-oriented thinking and a good all-round view for the processes and needs in the station everyday life\n• Absolutely: Joy in a lively and varied hospital everyday life\n\nBenefits:\nBeing fit & staying fit: Attractive offers around sports, relaxation & nutrition\n\nArea: Aging Medicine & Rehabilitation\n\nEmployment level: 80%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt per sofort oder nach Vereinbarung · Bruderholz, Altersmedizin & Rehabilitation · Stellenreferenz 13302 · Festanstellung\n\nAufgaben:\n• Bettenplankoordination und -bewirtschaftung im KISIM\n• Planung, Koordination und Durchführung von Ein- und Austritten sowie Verlegungen\n• Empfang von elektiv eintretenden Patientinnen und Patienten\n• Entgegennahme und Vermittlung interner und externer telefonischer Anfragen\n• Bewirtschaftung von Material und Stationsbedarf\n• Erledigung allgemeiner administrativer und organisatorischer Tätigkeiten im Stationsalltag\n• Durchführung medizinaltechnischer Verrichtungen\n• Administrative und organisatorische Unterstützung der Stationsleitung im operativen Tagesgeschäft\n• Einsätze von Montag bis Freitag im Frühdienst\n\nAnforderungen:\n• Basis: Abgeschlossene Berufsausbildung als Fachfrau / Fachmann Gesundheit (FaGe) oder als Medizinische Praxisassistentin / Medizinischer Praxisassistent (MPA)\n• Gerne: Flexible, selbstständige und pflichtbewusste Persönlichkeit mit proaktiver Arbeitsweise und effizienter Arbeitsorganisation\n• Sehr gerne: Ausgeprägtes kundenorientiertes Denken und ein guter Rundumblick für die Abläufe und Bedürfnisse im Stationsalltag\n• Unbedingt: Freude an einem lebhaften und abwechslungsreichen Spitalalltag\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Altersmedizin & Rehabilitation\n\nBeschäftigungsgrad: 80%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Admission immédiate ou sur rendez-vous · Bruderholz, Altermedizin & Rehabilitation · Référence emploi 13302 · Emploi permanent\n\nTâches :\n• Coordination et gestion des plans de lit à KISIM\n• Planification, coordination et mise en œuvre des entrées, sorties et réinstallations\n• Réception des patients en entrée volontaire\n• Réception et médiation des demandes de renseignements téléphoniques internes et externes\n• Gestion des fournitures et fournitures de gare\n• Achèvement des activités administratives et organisationnelles générales de la journée de la station\n• Mise en œuvre des procédures médico-techniques\n• Appui administratif et organisationnel à la gestion de la station dans les opérations quotidiennes\n• Affectations du lundi au vendredi en début de service\n\nExigences\n• Base : Formation professionnelle complétée en tant que spécialiste / spécialiste de la santé (FaGe) ou en tant qu'assistant de la pratique médicale / assistant de la pratique médicale (MPA)\n• Heureux : Une personnalité flexible, indépendante et dévouée avec une méthode de travail proactive et une organisation du travail efficace\n• Très heureux : une pensée très axée sur le client et une bonne vue globale pour les processus et les besoins de la station au quotidien\n• Absolument : la joie dans un hôpital animé et varié quotidien\n\nAvantages:\nÊtre en forme & rester en forme: des offres attrayantes autour du sport, de la relaxation et de la nutrition\n\nDomaine : Vieillissement Médecine et réadaptation\n\nNiveau d'emploi: 80%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employés dans 3 sites de la région de Bâle."
-      },
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stationsassistentin-stationsassistent-a/02af5b53-e72d-4549-a5d2-edda3e365706",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:06.969Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "junior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stationsassistentin-stationsassistent-a/02af5b53-e72d-4549-a5d2-edda3e365706",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "stationsassistentin-stationsassistent-a-ksbl-liestal"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "stationsassistentin-stationsassistent-a-ksbl-liestal"
-        ]
-      },
-      "firstSeenAt": "2026-10-27T09:52:28.979Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:04:06.969Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
-    },
-    {
       "id": "ksbl-0e9ef0df0b91",
       "slug": "team-leader-segreteria-leader-del-team-universitary-center-movement-system-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
@@ -7227,89 +6503,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:04:06.695Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ksbl-0e8cee3df5ef",
-      "slug": "assco-a-kantonsspital-baselland-ksbl-liestal-1c25cb",
-      "slugByLocale": {
-        "it": "assco-a-kantonsspital-baselland-ksbl-liestal-1c25cb",
-        "en": "fage-a-ksbl-liestal",
-        "de": "fage-a-ksbl-liestal-f908ii",
-        "fr": "fage-a-ksbl-liestal"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "FaGe (a)",
-      "titleByLocale": {
-        "it": "ASSCO (a)",
-        "en": "Healthcare Assistant (a)",
-        "de": "FaGe (a)",
-        "fr": "ASSC (a)"
-      },
-      "description": "Eintritt per 1. Februar 2027 oder nach Vereinbarung · Bruderholz, Pflege · Stellenreferenz 13476 · Festanstellung\n\nAufgaben:\n• Pflegen von Patient/innen im Zonenmodell auf der Station mit rund 24 Betten\n• Ausführen medizinaltechnischer Verrichtungen\n• Zusammenarbeit mit einer für die Zone verantwortlichen Pflegefachperson\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team\n• Arbeiten im Drei-Schicht-System mit Früh-, Spät- und Nachtdienst\n\nAnforderungen:\n• Basis: Berufsausbildung als Fachfrau/-mann Gesundheit (EFZ)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: Hohe Patientenorientierung und Verantwortungsbewusstsein\n• Und auch: Tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Pflege\n\nBeschäftigungsgrad: 50-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Inizio il 1° febbraio 2027 o da concordare · Bruderholz, Assistenza infermieristica · Riferimento posizione 13476 · Impiego a tempo indeterminato\n\nCompiti:\n• Assistenza ai pazienti secondo il modello a zone nel reparto con circa 24 posti letto\n• Esecuzione di procedure medico-tecniche\n• Collaborazione con un professionista infermieristico responsabile della zona\n• Lavorare secondo i principi del Lean Hospital in un team dinamico\n• Lavoro su tre turni: mattina, pomeriggio e notte\n\nRequisiti:\n• Formazione di base: formazione professionale come operatrice/operatore sociosanitario (AFC)\n• Gradita: esperienza in una struttura per acuti\n• Molto gradite: spiccata attenzione ai pazienti e senso di responsabilità\n• E inoltre: ottime capacità di lavorare in squadra\n• Indispensabile: piacere per un lavoro vario e dinamico nella quotidianità ospedaliera\n\nVantaggi:\nEssere e restare in forma: offerte interessanti per sport, relax e alimentazione\n\nSettore: assistenza infermieristica\n\nPercentuale d'impiego: 50-100%\n\nKSBL Kantonsspital Baselland — sedi di Bruderholz, Liestal, Laufen. ~4'500 dipendenti in 3 sedi nella regione di Basilea.",
-        "en": "Start date: February 1, 2027, or by agreement · Bruderholz, Nursing · Job reference 13476 · Permanent position\n\nDuties:\n• Caring for patients using the zone model on a ward with around 24 beds\n• Performing medical and technical procedures\n• Working with a registered nurse responsible for the zone\n• Working according to the principles of Lean Hospital in a dynamic team\n• Working a three-shift system with early, late and night shifts\n\nRequirements:\n• Essential: Vocational training as a healthcare specialist (EFZ)\n• Preferred: Experience in an acute care setting\n• Highly preferred: Strong patient focus and a sense of responsibility\n• Also: Excellent team-player qualities\n• A must: Enjoyment of a varied and lively hospital routine\n\nBenefits:\nStay fit: Attractive offers in sports, relaxation & nutrition\n\nDepartment: Nursing\n\nEmployment level: 50-100%\n\nKSBL Kantonsspital Baselland — locations Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt per 1. Februar 2027 oder nach Vereinbarung · Bruderholz, Pflege · Stellenreferenz 13476 · Festanstellung\n\nAufgaben:\n• Pflegen von Patient/innen im Zonenmodell auf der Station mit rund 24 Betten\n• Ausführen medizinaltechnischer Verrichtungen\n• Zusammenarbeit mit einer für die Zone verantwortlichen Pflegefachperson\n• Arbeiten nach den Prinzipien von Lean Hospital in einem dynamischen Team\n• Arbeiten im Drei-Schicht-System mit Früh-, Spät- und Nachtdienst\n\nAnforderungen:\n• Basis: Berufsausbildung als Fachfrau/-mann Gesundheit (EFZ)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: Hohe Patientenorientierung und Verantwortungsbewusstsein\n• Und auch: Tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Pflege\n\nBeschäftigungsgrad: 50-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Entrée en fonction le 1er février 2027 ou à convenir · Bruderholz, soins infirmiers · Référence du poste 13476 · Contrat à durée indéterminée\n\nTâches :\n• Prendre en charge les patients selon le modèle en zones dans le service d'environ 24 lits\n• Réaliser des actes médico-techniques\n• Collaborer avec un membre du personnel infirmier responsable de la zone\n• Travailler selon les principes du Lean Hospital au sein d'une équipe dynamique\n• Travailler selon un système en trois équipes : service du matin, du soir et de nuit\n\nProfil requis :\n• Formation initiale : assistant(e) en soins et santé communautaire (CFC)\n• Souhaité : expérience dans un établissement de soins aigus\n• Très souhaité : forte orientation vers les patients et sens des responsabilités\n• Et aussi : excellent esprit d'équipe\n• Indispensable : apprécier le quotidien hospitalier varié et animé\n\nAvantages :\nRestez en forme : offres attrayantes autour du sport, de la détente et de l’alimentation\n\nDomaine : soins\n\nTaux d’activité : 50-100%\n\nKSBL Kantonsspital Baselland — sites de Bruderholz, Liestal, Laufen. ~4'500 collaborateurs sur 3 sites dans la région de Bâle."
-      },
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-a/9fa75a64-7119-4af9-b1c1-d7d2221330ea",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:06.384Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-a/9fa75a64-7119-4af9-b1c1-d7d2221330ea",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "de": [
-          "fage-a-ksbl-liestal"
-        ],
-        "it": [
-          "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c",
-          "fage-a-ksbl-liestal"
-        ]
-      },
-      "previousSlugs": [
-        "fage-a-ksbl-liestal",
-        "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c"
-      ],
-      "firstSeenAt": "2026-05-19T10:23:52.062Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:04:06.384Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
     },
     {
       "id": "ksbl-5776d52e4842",
@@ -7812,162 +7005,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "ksbl-aab7fc151460",
-      "slug": "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal-b8eec5",
-      "slugByLocale": {
-        "it": "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal-b8eec5",
-        "en": "senior-physician-general-internal-medicine-a-kantonsspital-baselland-ksbl-liestal-b8eec5",
-        "de": "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal",
-        "fr": "medecin-principal-medecine-generale-interne-a-kantonsspital-baselland-ksbl-liestal-b8eec5"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "Oberärztin/Oberarzt Allgemeine Innere Medizin (a)",
-      "titleByLocale": {
-        "it": "Medicina interna generale (a)",
-        "en": "Senior physician General Internal Medicine (a)",
-        "de": "Oberärztin/Oberarzt Allgemeine Innere Medizin (a)",
-        "fr": "Médecin principal Médecine générale interne (a)"
-      },
-      "description": "Eintritt nach Vereinbarung · Laufen, Gesundheitszentrum Laufen · Stellenreferenz 13549 · Festanstellung\n\nAufgaben:\nDas Gesundheitszentrum Laufen bietet ein modernes und zukunftsorientiertes ambulantes Versorgungsmodell, das Akut- und Notfallmedizin mit kontinuierlicher hausärztlicher Betreuung und den Vorteilen einer spitalnahen medizinischen Infrastruktur verbindet.\nDich erwartet ein vielseitiges und dynamisches Tätigkeitsfeld mit einem breiten medizinischen Patientenspektrum, hoher fachlicher Eigenständigkeit und kurzen interdisziplinären Kommunikationswegen.\n• Eigenverantwortliche Beurteilung und Behandlung akut- und notfallmedizinischer Krankheitsbilder\n• Abwechslungsreiche internistische Tätigkeit mit einem breiten diagnostischen und therapeutischen Spektrum\n• Erweiterte diagnostische Möglichkeiten mit Radiologie direkt vor Ort\n• Enge interdisziplinäre Zusammenarbeit mit den Fachdisziplinen des KSBL\n• Kontinuierliche medizinische Betreuung über die akute Versorgung hinaus\n• Hohe medizinische Eigenständigkeit und Freiraum für individuelle klinische Entscheidungen\n• Möglichkeit, eigene medizinische Schwerpunkte einzubringen und weiterzuentwickeln\n• Aktive Mitgestaltung innovativer ambulanter und sektorenübergreifender Versorgungskonzepte\n• Kollegialer Austausch auf Augenhöhe und Unterstützung durch ein erfahrenes MPA-Team\n\nAnforderungen:\n• Eidgenössischer Facharzttitel Allgemeine Innere Medizin oder gleichwertiger, MEBEKO-anerkannter Facharzttitel\n• Erfahrung und Freude an der Akut- und Notfallmedizin\n• Sicherheit in der Beurteilung und Behandlung eines breiten medizinischen Patientenspektrums\n• Freude an eigenverantwortlicher ärztlicher Tätigkeit und interdisziplinärer Zusammenarbeit\n• Eigeninitiative und Interesse an der Weiterentwicklung moderner medizinischer Versorgungskonzepte\n• Eine offene, empathische Persönlichkeit mit Teamgeist, Freude an der Medizin und einem wertschätzenden, unkomplizierten Miteinander\n• Fliessende Deutschkenntnisse; weitere Sprachkenntnisse sind willkommen\n\nBenefits:\nAuf und davon: mind. 5 Wochen Ferien, Treueferien, 11 bezahlte Feier- und Brückentage\n\nBereich: Gesundheitszentrum Laufen\n\nBeschäftigungsgrad: 80-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Entrata su appuntamento · Esegui, Centro sanitario Esegui · Riferimento del lavoro 13549 · Occupazione permanente\n\nCompiti:\nIl Laufen Health Center offre un modello di cura ambulatorio moderno e futuro che combina la medicina acuta e di emergenza con la cura continua della famiglia e i vantaggi di un'infrastruttura medica collegata all'ospedale.\nSi può aspettare un campo di attività versatile e dinamico con un ampio spettro di pazienti medici, alta indipendenza professionale e brevi percorsi di comunicazione interdisciplinare.\n• Valutazione auto-responsabile e trattamento delle condizioni mediche acute e di emergenza\n• Attività internistica variata con ampio spettro diagnostico e terapeutico\n• Opzioni diagnostiche avanzate con radiologia direttamente sul sito\n• Una stretta collaborazione interdisciplinare con le discipline KSBL\n• Assistenza medica continua oltre la cura acuta\n• Alta indipendenza medica e libertà per le singole decisioni cliniche\n• Possibilità di introdurre e sviluppare ulteriormente le proprie priorità mediche\n• Partecipazione attiva alla progettazione di innovativi concetti di cura ambulatoriale e trasversale\n• Scambio collegiale a livello degli occhi e supporto di un team MPA esperto\n\nRequisiti\n• Swiss Specialist Titolo Generale Medicina Interna o equivalente, MEBEKO-approvato Titolo Specialista\n• Esperienza e piacere nella medicina acuta e di emergenza\n• Sicurezza nella valutazione e nel trattamento di un ampio spettro di pazienti medici\n• Sfruttamento del lavoro medico responsabile e cooperazione interdisciplinare\n• Proprio iniziativa e interesse per l'ulteriore sviluppo di moderni concetti di assistenza medica\n• Una personalità aperta, empatica con lo spirito di squadra, la gioia nella medicina e una cooperazione accattivante e semplice\n• conoscenza fluente del tedesco; Ulteriori competenze linguistiche sono benvenute\n\nVantaggi:\nSu e fuori: mente. 5 settimane vacanze, vacanze di fedeltà, 11 giorni festivi e ponti\n\nArea: Centro sanitario in esecuzione\n\nLivello di occupazione: 80-100 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 dipendenti in 3 sedi nella regione di Basilea.",
-        "en": "Entry by appointment · Run, Health Center Run · Job reference 13549 · Permanent employment\n\nTasks:\nThe Laufen Health Center offers a modern and future-oriented outpatient care model that combines acute and emergency medicine with continuous family care and the advantages of a hospital-related medical infrastructure.\nYou can expect a versatile and dynamic field of activity with a broad spectrum of medical patients, high professional independence and short interdisciplinary communication paths.\n• Self-responsible assessment and treatment of acute and emergency medical conditions\n• Varied internistic activity with a broad diagnostic and therapeutic spectrum\n• Advanced diagnostic options with radiology directly on site\n• Close interdisciplinary cooperation with KSBL disciplines\n• Continuous medical care beyond acute care\n• High medical independence and freedom for individual clinical decisions\n• Possibility to introduce and further develop your own medical priorities\n• Active participation in the design of innovative outpatient and cross-sectoral care concepts\n• Collegial exchange at eye level and support by an experienced MPA team\n\nRequirements\n• Swiss Specialist Title General Internal Medicine or equivalent, MEBEKO-approved Specialist Title\n• Experience and pleasure in acute and emergency medicine\n• Safety in the assessment and treatment of a broad spectrum of medical patients\n• Enjoyment of self-responsible medical work and interdisciplinary cooperation\n• Own initiative and interest in the further development of modern medical care concepts\n• An open, empathetic personality with team spirit, joy in medicine and an appreciative, uncomplicated cooperation\n• fluent knowledge of German; Further language skills are welcome\n\nBenefits:\nOn and off: mind. 5 weeks holidays, loyalty holidays, 11 paid holidays and bridge days\n\nArea: Health Center Running\n\nLevel of employment: 80-100 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt nach Vereinbarung · Laufen, Gesundheitszentrum Laufen · Stellenreferenz 13549 · Festanstellung\n\nAufgaben:\nDas Gesundheitszentrum Laufen bietet ein modernes und zukunftsorientiertes ambulantes Versorgungsmodell, das Akut- und Notfallmedizin mit kontinuierlicher hausärztlicher Betreuung und den Vorteilen einer spitalnahen medizinischen Infrastruktur verbindet.\nDich erwartet ein vielseitiges und dynamisches Tätigkeitsfeld mit einem breiten medizinischen Patientenspektrum, hoher fachlicher Eigenständigkeit und kurzen interdisziplinären Kommunikationswegen.\n• Eigenverantwortliche Beurteilung und Behandlung akut- und notfallmedizinischer Krankheitsbilder\n• Abwechslungsreiche internistische Tätigkeit mit einem breiten diagnostischen und therapeutischen Spektrum\n• Erweiterte diagnostische Möglichkeiten mit Radiologie direkt vor Ort\n• Enge interdisziplinäre Zusammenarbeit mit den Fachdisziplinen des KSBL\n• Kontinuierliche medizinische Betreuung über die akute Versorgung hinaus\n• Hohe medizinische Eigenständigkeit und Freiraum für individuelle klinische Entscheidungen\n• Möglichkeit, eigene medizinische Schwerpunkte einzubringen und weiterzuentwickeln\n• Aktive Mitgestaltung innovativer ambulanter und sektorenübergreifender Versorgungskonzepte\n• Kollegialer Austausch auf Augenhöhe und Unterstützung durch ein erfahrenes MPA-Team\n\nAnforderungen:\n• Eidgenössischer Facharzttitel Allgemeine Innere Medizin oder gleichwertiger, MEBEKO-anerkannter Facharzttitel\n• Erfahrung und Freude an der Akut- und Notfallmedizin\n• Sicherheit in der Beurteilung und Behandlung eines breiten medizinischen Patientenspektrums\n• Freude an eigenverantwortlicher ärztlicher Tätigkeit und interdisziplinärer Zusammenarbeit\n• Eigeninitiative und Interesse an der Weiterentwicklung moderner medizinischer Versorgungskonzepte\n• Eine offene, empathische Persönlichkeit mit Teamgeist, Freude an der Medizin und einem wertschätzenden, unkomplizierten Miteinander\n• Fliessende Deutschkenntnisse; weitere Sprachkenntnisse sind willkommen\n\nBenefits:\nAuf und davon: mind. 5 Wochen Ferien, Treueferien, 11 bezahlte Feier- und Brückentage\n\nBereich: Gesundheitszentrum Laufen\n\nBeschäftigungsgrad: 80-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Entrée sur rendez-vous · Run, Health Center Run · Référence d'emploi 13549 · Emploi permanent\n\nTâches :\nLe Laufen Health Center propose un modèle de soins ambulatoires moderne et orienté vers l'avenir qui combine la médecine aiguë et d'urgence avec des soins familiaux continus et les avantages d'une infrastructure médicale liée à l'hôpital.\nVous pouvez vous attendre à un champ d'activité polyvalent et dynamique avec un large éventail de patients médicaux, une grande indépendance professionnelle et de courtes voies de communication interdisciplinaire.\n• Évaluation et traitement autoresponsables des affections aiguës et d'urgence\n• Activité interniste variée avec un large spectre diagnostique et thérapeutique\n• Options de diagnostic avancées avec radiologie directement sur place\n• Coopération interdisciplinaire étroite avec les disciplines KSBL\n• Soins médicaux continus au-delà des soins aigus\n• Haute indépendance médicale et liberté pour les décisions cliniques individuelles\n• Possibilité d'introduire et de développer vos propres priorités médicales\n• Participation active à la conception de concepts innovants de soins ambulatoires et intersectoriels\n• Échange collégial au niveau des yeux et soutien par une équipe de MPA expérimentée\n\nExigences\n• Suisse Spécialiste Titre Médecine interne générale ou équivalent, approuvé par MEBEKO\n• Expérience et plaisir en médecine aiguë et d'urgence\n• Sécurité dans l'évaluation et le traitement d'un large éventail de patients\n• Appréciation du travail médical autonome et de la coopération interdisciplinaire\n• Initiative propre et intérêt pour le développement des concepts modernes de soins médicaux\n• Une personnalité ouverte et empathique avec esprit d'équipe, la joie de la médecine et une coopération reconnaissante et simple\n• Connaissance de l'allemand; D'autres compétences linguistiques sont les bienvenues\n\nAvantages:\nOn et on: esprit. 5 semaines de vacances, fidélisation, 11 jours fériés payés et jours de pont\n\nDomaine: Centre de santé\n\nNiveau d'emploi: 80-100 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employés dans 3 sites de la région de Bâle."
-      },
-      "needsRetranslation": false,
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-allgemeine-innere-medizin-a/50d6ec7d-e2d9-4ed7-abb5-1c6df5f31a17",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:04.440Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-allgemeine-innere-medizin-a/50d6ec7d-e2d9-4ed7-abb5-1c6df5f31a17",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal"
-        ]
-      },
-      "firstSeenAt": "2026-10-30T21:49:22.060Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:04:04.440Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ksbl-6a3fd073cda3",
-      "slug": "mpa-ambulatorium-oncology-haematology-a-kantonsspital-baselland-ksbl-liestal",
-      "slugByLocale": {
-        "it": "mpa-ambulatorium-oncology-haematology-a-kantonsspital-baselland-ksbl-liestal",
-        "en": "mpa-ambulatorium-oncology-haematology-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal",
-        "fr": "mpa-ambulatorium-oncology-haematology-a-kantonsspital-baselland-ksbl-liestal"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "MPA Ambulatorium Onkologie & Hämatologie (a)",
-      "titleByLocale": {
-        "it": "MPA Ambulatorium Oncology & Haematology (a)",
-        "en": "MPA Ambulatorium Oncology & Haematology (a)",
-        "de": "MPA Ambulatorium Onkologie & Hämatologie (a)",
-        "fr": "MPA Oncologie et hématologie ambulatoire (a)"
-      },
-      "description": "Eintritt per 1. März 2027 oder nach Vereinbarung · Bruderholz, Onkologie & Hämatologie · Stellenreferenz 13582 · Festanstellung\n\nAufgaben:\n• Sicherstellung eines speditiven, exakten und patientenorientierten Ablaufs der Sprechstunden\n• Planung und Koordination der Sprechstundentermine sowie Empfang und Betreuung der Patientinnen und Patienten\n• Vorbereitung und Organisation ambulanter Sprechstunden- und Untersuchungstermine\n• Übernahme allgemeiner administrativer Tätigkeiten\n• Telefonische sowie persönliche Patientenberatung\n• Einsatz an definierten Arbeitstagen von Montag bis Freitag\n• Keine Abend- oder Wochenenddienste\n\nAnforderungen:\n• Basis: Abgeschlossene Ausbildung als Medizinische/r Praxisassistent/in oder Arztsekretär/in\n• Gerne: proaktive, selbstständige Arbeitsweisemit ausgeprägtem Dienstleistungsverständnis\n• Sehr gerne: hohe Patientenorientierung sowie ein sehr gutes Organisationsvermögen\n• Und auch: ausgeprägte Teamfähigkeit und Freude an der Zusammenarbeit in einemkleinen, gut eingespielten Team mit offener Kommunikationskultur\n• Unbedingt: Begeisterung für einen abwechslungsreichen und lebhaften Ambulatoriumsalltag\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Onkologie & Hämatologie\n\nBeschäftigungsgrad: 50%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Entrata di 1. Marzo 2027 o su appuntamento · Bruderholz, Oncologia & Ematologia · Riferimento del lavoro 13582 · Occupazione permanente\n\nCompiti:\n• Garantire una procedura previsionale, esatta e orientata al paziente per le ore di consultazione\n• Pianificazione e coordinamento degli appuntamenti, accoglienza e cura dei pazienti\n• Preparazione e organizzazione di consultazioni e visite ambulatoriale\n• Occupazione delle attività amministrative generali\n• Telefono e consulenza personale del paziente\n• Utilizzare nei giorni lavorativi definiti dal lunedì al venerdì\n• Nessun servizio serale o fine settimana\n\nRequisiti\n• Base: Formazione completa come assistente medico o segretario medico\n• Glad: metodo di lavoro proattivo e indipendente con una forte comprensione dei servizi\n• Molto felice: alto orientamento del paziente e una buona capacità organizzativa\n• E anche: forte lavoro di squadra e il piacere di lavorare insieme in un piccolo e consolidato team con una cultura di comunicazione aperta\n• Assolutamente: l'entusiasmo per una vita quotidiana ambulatoria varia e vivace\n\nVantaggi:\nEssere in forma e stare in forma: Offerte interessanti intorno sport, relax e nutrizione\n\nArea: Oncologia e Ematologia\n\nLivello di occupazione: 50%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 dipendenti in 3 sedi nella regione di Basilea.",
-        "en": "Entrance by 1. March 2027 or by appointment · Bruderholz, Oncology & Hematology · Job reference 13582 · Permanent employment\n\nTasks:\n• Ensuring a forward-looking, exact and patient-oriented procedure for consultation hours\n• Planning and coordination of appointments as well as reception and care of patients\n• Preparation and organisation of outpatient consultation and examination appointments\n• Taking over general administrative activities\n• Telephone and personal patient advice\n• Use on defined working days from Monday to Friday\n• No evening or weekend services\n\nRequirements\n• Basis: Completed training as medical assistant or medical secretary\n• Glad: proactive, independent working method with a strong understanding of services\n• Very happy: high patient orientation and a very good organizational ability\n• And also: strong teamwork and enjoyment of working together in a small, well-established team with an open communication culture\n• Absolutely: enthusiasm for a varied and lively ambulatory everyday life\n\nBenefits:\nBeing fit & staying fit: Attractive offers around sports, relaxation & nutrition\n\nArea: Oncology & Hematology\n\nEmployment level: 50%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt per 1. März 2027 oder nach Vereinbarung · Bruderholz, Onkologie & Hämatologie · Stellenreferenz 13582 · Festanstellung\n\nAufgaben:\n• Sicherstellung eines speditiven, exakten und patientenorientierten Ablaufs der Sprechstunden\n• Planung und Koordination der Sprechstundentermine sowie Empfang und Betreuung der Patientinnen und Patienten\n• Vorbereitung und Organisation ambulanter Sprechstunden- und Untersuchungstermine\n• Übernahme allgemeiner administrativer Tätigkeiten\n• Telefonische sowie persönliche Patientenberatung\n• Einsatz an definierten Arbeitstagen von Montag bis Freitag\n• Keine Abend- oder Wochenenddienste\n\nAnforderungen:\n• Basis: Abgeschlossene Ausbildung als Medizinische/r Praxisassistent/in oder Arztsekretär/in\n• Gerne: proaktive, selbstständige Arbeitsweisemit ausgeprägtem Dienstleistungsverständnis\n• Sehr gerne: hohe Patientenorientierung sowie ein sehr gutes Organisationsvermögen\n• Und auch: ausgeprägte Teamfähigkeit und Freude an der Zusammenarbeit in einemkleinen, gut eingespielten Team mit offener Kommunikationskultur\n• Unbedingt: Begeisterung für einen abwechslungsreichen und lebhaften Ambulatoriumsalltag\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Onkologie & Hämatologie\n\nBeschäftigungsgrad: 50%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Entrée par 1. Mars 2027 ou par nomination · Bruderholz, Oncologie & Hématologie · Référence de l'emploi 13582 · Emploi permanent\n\nTâches :\n• Assurer une procédure prospective, exacte et axée sur le patient pour les heures de consultation\n• Planification et coordination des rendez-vous ainsi que de l'accueil et des soins des patients\n• Préparation et organisation des consultations et des examens ambulatoires\n• Prise en charge des activités administratives générales\n• Conseils téléphoniques et personnels des patients\n• Utilisation les jours ouvrables définis du lundi au vendredi\n• Pas de service le soir ou le week-end\n\nExigences\n• Base : Formation complète en tant qu'assistant médical ou secrétaire médical\n• Heureux : méthode de travail proactive et indépendante avec une bonne compréhension des services\n• Très heureux : une forte orientation du patient et une très bonne capacité organisationnelle\n• Et aussi: travail d'équipe et plaisir de travailler ensemble dans une petite équipe bien établie avec une culture de communication ouverte\n• Absolument : enthousiasme pour une vie quotidienne ambulatoire variée et vivante\n\nAvantages:\nÊtre en forme & rester en forme: des offres attrayantes autour du sport, de la relaxation et de la nutrition\n\nDomaine : Oncologie et hématologie\n\nNiveau d'emploi: 50%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employés dans 3 sites de la région de Bâle."
-      },
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mpa-ambulatorium-onkologie-haematologie-a/b7e719b2-d982-47d3-b4f3-d3d164d01264",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:04.178Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mpa-ambulatorium-onkologie-haematologie-a/b7e719b2-d982-47d3-b4f3-d3d164d01264",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal"
-        ]
-      },
-      "firstSeenAt": "2026-11-05T21:40:29.933Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:04:04.178Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
-    },
-    {
       "id": "ksbl-0cd170802673",
       "slug": "tecnica-chirurgica-specialistica-hf-nella-molla-di-allenamento-2028-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
@@ -8386,91 +7423,6 @@
       "validThrough": "2027-03-16T21:04:02.249Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true
-    },
-    {
-      "id": "ksbl-95279965920f",
-      "slug": "dipl-stazione-privata-a-kantonsspital-baselland-ksbl-liestal",
-      "slugByLocale": {
-        "it": "dipl-stazione-privata-a-kantonsspital-baselland-ksbl-liestal",
-        "en": "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal",
-        "de": "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal",
-        "fr": "dipl-poste-prive-de-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal-6303d1"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "Dipl. Pflegefachfrau/Pflegefachmann Privatstation (a)",
-      "titleByLocale": {
-        "it": "Dipl. Stazione privata (a)",
-        "en": "Dipl. Nursing professional Private station (a)",
-        "de": "Dipl. Pflegefachfrau/Pflegefachmann Privatstation (a)",
-        "fr": "Dipl. Poste privé de soins infirmiers (a)"
-      },
-      "description": "Eintritt per 1. März 2027 · Liestal, Pflege · Stellenreferenz 13569 · Festanstellung\n\nAufgaben:\n• Pflegen von Patient/innen im Zonenmodell auf der Station mit rund 18 Betten\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen an Mitarbeitende der Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem kompetenten und motivierten Team von 22 Mitarbeitenden\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/-mann (HF, FH oder äquivalent)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Pflege\n\nBeschäftigungsgrad: 40%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Entrata di 1. marzo 2027 · Liestal, Care · Job reference 13569 · Lavoro permanente\n\nCompiti:\n• Cura per i pazienti nel modello zona sul reparto con circa 18 letti\n• Guidare una zona con il gruppo paziente assegnato\n• Delegazione adeguata delle attività di allattamento al personale infermieristico\n• Lavorare secondo i principi di Lean Hospital in un team competente e motivato di 22 dipendenti\n\nRequisiti\n• Basi: Diploma come infermiera (HF, FH o equivalente)\n• Glad: Esperienza in un'operazione acuta\n• Molto felice: alto orientamento paziente e forte capacità organizzativa\n• E anche: grandi qualità di giocatore di squadra\n• Assolutamente: La gioia in un ospedale vario e vivace vita quotidiana\n\nVantaggi:\nCura a tutto tondo: assistenza giornaliera scontata in loco, indennità di genitorialità completa, assenze corte pagate in caso di assistenza di emergenza\n\nArea: Cura\n\nLivello di occupazione: 40 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 dipendenti in 3 sedi nella regione di Basilea.",
-        "en": "Entrance by 1. March 2027 · Liestal, Care · Job reference 13569 · Permanent employment\n\nTasks:\n• Caring for patients in the zone model on the ward with around 18 beds\n• Leading a zone with the assigned patient group\n• Adequate delegation of nursing activities to nursing staff\n• Working according to the principles of Lean Hospital in a competent and motivated team of 22 employees\n\nRequirements\n• Basis: Diploma as nurse (HF, FH or equivalent)\n• Glad: Experience in an acute operation\n• Very happy: high patient orientation and strong organizational capacity\n• And also: great team player qualities\n• Absolutely: Joy in a varied and lively hospital everyday life\n\nBenefits:\nAll-round care: discounted day care on site, full parenting allowances, paid short absences in case of emergency care\n\nArea: Care\n\nLevel of employment: 40 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt per 1. März 2027 · Liestal, Pflege · Stellenreferenz 13569 · Festanstellung\n\nAufgaben:\n• Pflegen von Patient/innen im Zonenmodell auf der Station mit rund 18 Betten\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen an Mitarbeitende der Pflege\n• Arbeiten nach den Prinzipien von Lean Hospital in einem kompetenten und motivierten Team von 22 Mitarbeitenden\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/-mann (HF, FH oder äquivalent)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einem abwechslungsreichen und lebhaften Spitalalltag\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Pflege\n\nBeschäftigungsgrad: 40%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Entrée par 1. Mars 2027 · Liestal, Care · Référence de l'emploi 13569 · Emploi permanent\n\nTâches :\n• Prendre soin des patients dans le modèle de zone sur le quartier avec environ 18 lits\n• Diriger une zone avec le groupe de patients assigné\n• Délégation adéquate des activités de soins infirmiers au personnel infirmier\n• Travailler selon les principes de l'hôpital Lean dans une équipe compétente et motivée de 22 employés\n\nExigences\n• Base : Diplôme d'infirmière (HF, FH ou équivalent)\n• Heureux: Expérience dans une opération aiguë\n• Très heureux : grande orientation des patients et forte capacité organisationnelle\n• Et aussi: de grandes qualités de joueur d'équipe\n• Absolument: Joy dans un hôpital varié et animé vie quotidienne\n\nAvantages:\nSoins complets: soins de jour à prix réduit sur place, allocations parentales complètes, absences courtes payées en cas de soins d'urgence\n\nDomaine: soins\n\nNiveau d'emploi: 40 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employés dans 3 sites de la région de Bâle."
-      },
-      "needsRetranslation": false,
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-privatstation-a/7ac08728-f6d9-46a2-ac13-17886cc1669a",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:04:01.970Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-privatstation-a/7ac08728-f6d9-46a2-ac13-17886cc1669a",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal",
-        "dipl-nursing-professional-private-station-a-kantonsspital-baselland-ksbl-liestal"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal"
-        ],
-        "en": [
-          "dipl-nursing-professional-private-station-a-kantonsspital-baselland-ksbl-liestal"
-        ],
-        "fr": [
-          "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal"
-        ]
-      },
-      "firstSeenAt": "2026-07-10T13:25:57.911Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:04:01.970Z",
-      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ksbl-ef670429c36f",
