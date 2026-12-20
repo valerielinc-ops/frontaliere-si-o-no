@@ -4,12 +4,20 @@ import {
   activeJobLivenessExclusionReason,
   selectLiveListingInventory,
 } from '../scripts/lib/active-job-liveness.mjs';
+import { crawlerJobActivity } from '../scripts/lib/crawler-job-activity.mjs';
 
 const RETIRED_SOURCE_URL =
   'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
 
 describe('shared active listing inventory', () => {
+  it('keeps the public crawler activity API identical for expired, grace, and unknown metadata', () => {
+    expect(crawlerJobActivity({ expiredAt: 'expired-by-archive' })).toBe('expired');
+    expect(crawlerJobActivity({ crawlerMissStreak: 2 })).toBe('grace');
+    expect(crawlerJobActivity({ expiredAt: { timestamp: 'unrecognized' }, crawlerMissStreak: 'unknown' })).toBe('active');
+    expect(activeJobLivenessExclusionReason({ expiredAt: { timestamp: 'unrecognized' } })).toBeNull();
+  });
+
   it('filters retired and expired rows before stable-ID deduplication while retaining crawler grace', () => {
     const expiredDuplicate = {
       id: 'stable-live-id',

@@ -25,7 +25,8 @@
 // nessuno di quelli scartati sia letto dal percorso del sender lo dimostra
 // tests/job-alert-inventory.test.ts con un Proxy che registra ogni lettura.
 
-import { jobInventoryTimestampMs } from './job-alert-newness.mjs';
+import { isOpenJobAlertJob, jobInventoryTimestampMs } from './job-alert-newness.mjs';
+import { selectLiveListingInventoryInSourceOrder } from './active-job-liveness.mjs';
 
 /**
  * Campi grandi che nessun consumatore del sender legge: matching
@@ -100,6 +101,14 @@ export function buildAlertInventory(jobs, {
   let freshCount = 0;
   if (!Array.isArray(jobs)) return { inventory, recentCount, freshCount, locationIndex, cityToCanton };
 
+  // Preserve historical geography metadata below, but offers sent by the
+  // matcher must come from the current live inventory and have one stable-ID
+  // representative. The shared selector filters retired/expired rows before
+  // choosing the newest eligible duplicate; source order among distinct rows
+  // remains intact for the sender's existing ranking tie-breaks.
+  const eligibleOffers = jobs.filter((job) => isOpenJobAlertJob(job, nowMs));
+  const liveOffers = selectLiveListingInventoryInSourceOrder(eligibleOffers);
+
   for (const j of jobs) {
     const geo = [j.location || j.addressLocality || '', j.canton || ''].filter(Boolean);
     const company = j.company || '';
@@ -116,6 +125,9 @@ export function buildAlertInventory(jobs, {
         if (c && !cityToCanton.has(c)) cityToCanton.set(c, canton);
       }
     }
+  }
+
+  for (const j of liveOffers) {
     // needsRetranslation is NOT checked here: this pool is shared across every
     // subscriber alert regardless of locale, and the flag only means
     // translations FROM the job's source locale are stale — it never means

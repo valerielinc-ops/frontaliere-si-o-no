@@ -1,4 +1,4 @@
-import { crawlerJobActivity } from './crawler-job-activity.mjs';
+import { crawlerJobActivity } from './crawler-job-activity-core.mjs';
 import { isRetiredJobPosting } from './retired-job-postings.mjs';
 import { dedupeListingInventoryById, listingInventoryId } from './listing-inventory-identity.mjs';
 import { compareActiveJobsByStableOrder } from '../../build-plugins/shared/activeJobOrder.mjs';
