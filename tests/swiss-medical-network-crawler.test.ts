@@ -28,7 +28,7 @@ describe('Swiss Medical Network umbrella ownership', () => {
   };
 
   it('excludes Obach postings even before the dedicated slice contains the id', () => {
-    expect(isDedicatedClinicOwnedPosting(obachPosting, new Set())).toBe(true);
+    expect(isDedicatedClinicOwnedPosting(obachPosting)).toBe(true);
   });
 
   it('excludes Villa im Park PKV postings before the dedicated slice contains the id', () => {
@@ -36,17 +36,16 @@ describe('Swiss Medical Network umbrella ownership', () => {
       id: '744000124593045',
       location: 'Rothrist',
       hospital: 'Privatklinik Villa im Park',
-    }, new Set())).toBe(true);
+    })).toBe(true);
   });
 
-  it('keeps unrelated SMN postings unless a dedicated slice owns the id', () => {
+  it('does not infer clinic ownership from a stored posting id', () => {
     const networkPosting = {
       id: '744000100000000',
       hospital: 'Swiss Medical Network',
       location: 'Genolier',
     };
-    expect(isDedicatedClinicOwnedPosting(networkPosting, new Set())).toBe(false);
-    expect(isDedicatedClinicOwnedPosting(networkPosting, new Set(['744000100000000']))).toBe(true);
+    expect(isDedicatedClinicOwnedPosting(networkPosting)).toBe(false);
   });
 
   it('applies every dedicated clinic matcher before any slice snapshot exists', () => {
@@ -66,7 +65,7 @@ describe('Swiss Medical Network umbrella ownership', () => {
         id: `posting-${hospital}`,
         hospital,
         location: city,
-      }, new Set()), hospital).toBe(true);
+      }), hospital).toBe(true);
     }
   });
 
@@ -76,8 +75,8 @@ describe('Swiss Medical Network umbrella ownership', () => {
       hospital: "Réseau de l'Arc",
       location: city,
     });
-    expect(isDedicatedClinicOwnedPosting(reseauPosting('Moutier'), new Set())).toBe(true);
-    expect(isDedicatedClinicOwnedPosting(reseauPosting('Saint-Imier'), new Set())).toBe(false);
+    expect(isDedicatedClinicOwnedPosting(reseauPosting('Moutier'))).toBe(true);
+    expect(isDedicatedClinicOwnedPosting(reseauPosting('Saint-Imier'))).toBe(false);
   });
 
   it('keeps the configured umbrella seed on the permitted unfiltered public board', () => {

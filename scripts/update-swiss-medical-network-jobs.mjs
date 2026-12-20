@@ -27,7 +27,7 @@ import { runDedicatedBaseCrawler, validateDedicatedLocaleCoverage, mergePreserve
 import { dropStaleLocaleDescriptions, sourceSlotTitleAndSlug } from './lib/source-locale-slots.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
 import { sourceLocaleDescription } from './lib/source-locale-description.mjs';
-import { extractSmnPostingId, slugify, dropSwissMedicalNetworkFabricatedText } from './lib/swiss-medical-network-job-parser.mjs';
+import { slugify, dropSwissMedicalNetworkFabricatedText } from './lib/swiss-medical-network-job-parser.mjs';
 import { matchesCliniqueDeGenolierPosting } from './lib/clinique-de-genolier-job-parser.mjs';
 import { matchesCliniqueDeMontchoisiPosting } from './lib/clinique-de-montchoisi-job-parser.mjs';
 import { matchesCliniqueDeValerePosting } from './lib/clinique-de-valere-job-parser.mjs';
@@ -41,7 +41,6 @@ import { matchesVillaImParkPosting } from './lib/villa-im-park-job-parser.mjs';
 import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
-import { listSliceFileNames } from './lib/crawler-slice-files.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
 import {
   fetchCompleteSwissMedicalNetworkBoardCensus,
@@ -125,43 +124,13 @@ function detectExperienceLevel(title = '') {
 }
 
 /**
- * Posting ids already owned by a DEDICATED SMN clinic crawler (genolier,
- * montchoisi, valère, beaulieu, ste-anne, bethanien, obach, siloah, moutier, …).
- * They read the same SmartRecruiters tenant with a clinic filter, so the CH-wide
- * umbrella must skip those postings to avoid duplicate / canonical-churn pages
- * (the dedicated crawler keeps its stable per-clinic slug). Future dedicated SMN
- * crawlers are covered automatically — any non-umbrella slice with a
- * SwissMedicalNetwork1 URL claims its posting ids.
- */
-function loadDedicatedClinicPostingIds() {
-  const ids = new Set();
-  const dir = path.resolve(ROOT, 'data', 'jobs', 'by-crawler');
-  const files = listSliceFileNames(dir);
-  for (const f of files) {
-    if (f === `${COMPANY_KEY}.json`) continue; // skip the umbrella's own slice
-    let data;
-    try { data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf-8')); } catch { continue; }
-    const jobs = data?.jobs || (Array.isArray(data) ? data : []);
-    for (const j of jobs) {
-      const id = extractSmnPostingId(j?.url);
-      if (id) ids.add(id);
-    }
-  }
-  return ids;
-}
-
-/**
  * The umbrella and dedicated clinic crawlers read the same public listing.
- * Snapshot ids remain a useful catch-all for legacy clinics, but
- * cannot prevent a new clinic posting from leaking when the umbrella and a
- * dedicated crawler run in parallel. Apply every dedicated clinic's source
- * predicate directly so ownership does not depend on which slice finishes
- * first.
+ * Only exact source-owned `.hospital` predicates can assign a board card to a
+ * dedicated clinic. Stored slice ids are not evidence about current source
+ * ownership and cannot override the live card.
  */
-export function isDedicatedClinicOwnedPosting(card, dedicatedIds = new Set()) {
-  const id = String(card?.id || '');
-  return (id !== '' && dedicatedIds.has(id))
-    || DEDICATED_CLINIC_MATCHERS.some((matches) => matches(card));
+export function isDedicatedClinicOwnedPosting(card) {
+  return DEDICATED_CLINIC_MATCHERS.some((matches) => matches(card));
 }
 
 /**
@@ -294,8 +263,7 @@ async function main() {
   // One two-pass complete census drives the umbrella and every dedicated
   // clinic parser. Only source-owned card labels decide clinic ownership.
   const census = await fetchCompleteSwissMedicalNetworkBoardCensus();
-  const dedicatedIds = loadDedicatedClinicPostingIds();
-  const postings = census.cards.filter((card) => !isDedicatedClinicOwnedPosting(card, dedicatedIds));
+  const postings = census.cards.filter((card) => !isDedicatedClinicOwnedPosting(card));
   const skippedDedicated = census.cards.length - postings.length;
   console.log(`  📋 Public board: ${postings.length} / ${census.total} cards for the umbrella (skipped ${skippedDedicated} exact clinic-owned labels)`);
 
