@@ -856,7 +856,7 @@ describe('employerProfilePagesPlugin', () => {
   });
 
   it('applies a known active-detail allowlist before all profile aggregates', async () => {
-    // large-dataset-read-ok: root is the small test-only temporary fixture written in beforeAll.
+    // large-dataset-read-ok: fixture di poche righe scritta dal test in una cartella temporanea
     const jobs = JSON.parse(fs.readFileSync(path.join(root, 'data', 'jobs.json'), 'utf-8')) as Array<Record<string, unknown>>;
     expect(jobs.some((candidate) => candidate.id === 'acme-14')).toBe(true);
     const allowlist = new Set<string>();
@@ -892,7 +892,7 @@ describe('employerProfilePagesPlugin', () => {
   });
 
   it('keeps an English profile aligned when the active-detail allowlist has English routes only', async () => {
-    // large-dataset-read-ok: root is the small test-only temporary fixture written in beforeAll.
+    // large-dataset-read-ok: fixture di poche righe scritta dal test in una cartella temporanea
     const jobs = JSON.parse(fs.readFileSync(path.join(root, 'data', 'jobs.json'), 'utf-8')) as Array<Record<string, unknown>>;
     const englishOnlyRows = jobs
       .filter(isListingInventoryJob)
@@ -937,7 +937,7 @@ describe('employerProfilePagesPlugin', () => {
   });
 
   it('retains profile facts and cards in locales unaffected by a localized route collision', async () => {
-    // large-dataset-read-ok: root is the small test-only temporary fixture written in beforeAll.
+    // large-dataset-read-ok: fixture di poche righe scritta dal test in una cartella temporanea
     const jobs = JSON.parse(fs.readFileSync(path.join(root, 'data', 'jobs.json'), 'utf-8')) as Array<Record<string, unknown>>;
     const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
     const ownerJobs = Array.from({ length: 3 }, (_, index) => ({

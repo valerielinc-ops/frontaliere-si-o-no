@@ -188,15 +188,6 @@
         ],
         "createdAt": "2026-11-17T11:04:02.649Z",
         "reason": "Frontaliere Ticino design system (DESIGN.md): these literals map to fixed responsive ad sizes; Chrome previews at 320x50, 320x100, 728x90, 970x250 and 160x600 show the copy fits without clipping."
-      },
-      {
-        "rule": "broken-image",
-        "value": "*",
-        "files": [
-          "tests/employer-profile-pages.test.ts"
-        ],
-        "createdAt": "2026-12-20T21:01:33.933Z",
-        "reason": "Agent: line 482 is a regex assertion over generated HTML, not an img element; a separate test checks renderable logo sources for every committed profile."
       }
     ]
   },
