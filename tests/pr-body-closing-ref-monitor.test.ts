@@ -53,6 +53,7 @@ import {
   UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE,
   closingRefFor,
 } from '../scripts/lib/pr-body-generator-contract.mjs';
+import { CAR_TRANSFER_GROWTH_CTR_ISSUE_IDENTITY } from '../scripts/lib/seo-ctr-page-acceptance-identity.mjs';
 import { CORPUS_RUNNER_LABEL } from '../scripts/lib/classify-issue.mjs';
 import { ISSUE_FAMILY_LABEL as REVENUE_SIGNAL_ISSUE_FAMILY_LABEL, ISSUE_TITLE as REVENUE_SIGNAL_ISSUE_TITLE } from '../scripts/lib/revenue-signals.mjs';
 import { ISSUE_FAMILY_LABEL as TRACKING_HEALTH_ISSUE_FAMILY_LABEL, ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE } from '../scripts/lib/tracking-health.mjs';
@@ -332,6 +333,29 @@ describe('closingRefFor sulle issue di un monitor', () => {
     expect(source).toContain('await resolveGithubIssue(ctrBelowTargetTitle(family), { exactTitle: true, workflow: \'SEO CTR by template\' });');
     expect(source).toContain('if (ctrFamilyRecovered({ counted, ctr, target }))');
     expect(source).toContain('else await closeRecoveredFamilyIssue(family);');
+  });
+
+  it('usa Addresses solo per #21488 con titolo e URL esatti del closer page-specifico', async () => {
+    const { issueNumber, issueTitle, path: issuePath, url } = CAR_TRANSFER_GROWTH_CTR_ISSUE_IDENTITY;
+    const issueBody = `Pagina monitorata: \`${issuePath}\``;
+    expect(closingRefFor({ number: issueNumber, title: issueTitle, body: issueBody })).toMatchObject({
+      line: `Addresses #${issueNumber}`,
+      keyword: 'Addresses',
+      aggregate: false,
+    });
+    expect(closingRefFor({ number: issueNumber + 1, title: issueTitle, body: issueBody })?.keyword).toBe('Closes');
+    expect(closingRefFor({ number: issueNumber, title: `${issueTitle} (duplicate)`, body: issueBody })?.keyword).toBe('Closes');
+    expect(closingRefFor({ number: issueNumber, title: issueTitle, body: issuePath }).keyword).toBe('Closes');
+    expect(closingRefFor({ number: issueNumber, title: issueTitle, body: `\`${issuePath}child/\`` })?.keyword).toBe('Closes');
+
+    const monitor = await fs.readFile(path.join(REPO, SEO_CTR_MONITOR_SOURCE), 'utf8');
+    const acceptance = await fs.readFile(path.join(REPO, 'scripts/lib/seo-ctr-page-acceptance.mjs'), 'utf8');
+    expect(monitor).toContain('resolveGithubIssueByNumber(CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.issueNumber');
+    expect(monitor).toContain("queryRegex: '.*'");
+    expect(monitor).toContain("process.env.GITHUB_REF === 'refs/heads/main'");
+    expect(acceptance).toContain('CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.expectedCtr');
+    expect(acceptance).toContain('minimumPostMergeWindowSpanDays');
+    expect(url).toContain(issuePath);
   });
 
   it.each(LONG_TITLE_MONITOR_OWNERS)('tratta solo il titolo monitor esatto come Addresses: $title', async (monitorOwner) => {

@@ -57,6 +57,7 @@ import {
   ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE,
 } from './tracking-health.mjs';
 import { CORPUS_RUNNER_LABEL } from './classify-issue.mjs';
+import { CAR_TRANSFER_GROWTH_CTR_ISSUE_IDENTITY } from './seo-ctr-page-acceptance-identity.mjs';
 
 // ---------------------------------------------------------------------------
 // 1. Il vocabolario degli stati, dal lato di chi SCRIVE
@@ -205,6 +206,10 @@ export function closingRefFor(issue) {
 
   const labels = labelNames(issue?.labels);
   const title = String(issue?.title ?? '');
+  const body = String(issue?.body ?? '');
+  const isCarTransferGrowthMonitorIssue = num === CAR_TRANSFER_GROWTH_CTR_ISSUE_IDENTITY.issueNumber
+    && title === CAR_TRANSFER_GROWTH_CTR_ISSUE_IDENTITY.issueTitle
+    && body.includes(`\`${CAR_TRANSFER_GROWTH_CTR_ISSUE_IDENTITY.path}\``);
   // The resolver steps query by exact title and do not require a label. Keep
   // the PR classifier aligned with that ownership key so a removed label
   // cannot make GitHub close a monitor-owned issue at merge.
@@ -229,7 +234,7 @@ export function closingRefFor(issue) {
     };
   }
 
-  if (isCorpusRunnerOwnedIssue || isTrackingHealthMonitorIssue || isRevenueSignalMonitorIssue
+  if (isCarTransferGrowthMonitorIssue || isCorpusRunnerOwnedIssue || isTrackingHealthMonitorIssue || isRevenueSignalMonitorIssue
     || LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.test(title)
     || (!hasExactTrackingMonitorTitle && !hasExactRevenueMonitorTitle && MONITOR_OWNED_CLOSE_TITLE_RE.test(title))) {
     return {
@@ -237,7 +242,9 @@ export function closingRefFor(issue) {
       keyword: 'Addresses',
       number: num,
       aggregate: false,
-      reason: isCorpusRunnerOwnedIssue
+      reason: isCarTransferGrowthMonitorIssue
+        ? 'issue #21488: il monitor SEO CTR chiude solo dopo due misure post-merge, comparabili per URL, posizione e copertura query, sopra il target atteso fisso'
+        : isCorpusRunnerOwnedIssue
         ? `alert di runner Cloud Run esterno (label ${CORPUS_RUNNER_LABEL}): la PR non prova il recupero R2; il proprietario lo chiude dopo una run sana.`
         : 'issue di un monitor che la chiude da sé dopo una misura pulita '
           + '(tracking/revenue/AdSense/pharmacy, article-hub, deploy-skew, glossario, hydrated-article, plate-auction, social-readiness, fuel-price, job-email-affinity, border-live-data, crawler-health, Cloud Function Errors Monitor, crawler site-health/ledger reconciler, live-data test per-file oppure portal-stop recovery): '
