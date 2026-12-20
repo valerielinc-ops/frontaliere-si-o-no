@@ -576,6 +576,39 @@ describe('pharmacy enrichment', () => {
     expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
   });
 
+  it('does not treat a label inside a discarded tel link as owned by the next link', async () => {
+    const pharmacyWithExistingPhone = { ...sanGiorgio, phone: '+41 91 945 41 01' };
+    const result = await enrichPharmacyRecords([pharmacyWithExistingPhone], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <ul><li>
+            <a href="tel:123"><span>Telefono</span>int. 123</a>
+            <a href="tel:+41919454101">+41 91 945 41 01</a>
+          </li></ul>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it('allows a separate sibling label after a discarded tel link to own the next link', async () => {
+    const result = await enrichPharmacyRecords([sanGiorgio], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <ul><li>
+            <a href="tel:123">int. 123</a>
+            <span>Telefono</span>
+            <a href="tel:+41919454101">+41 91 945 41 01</a>
+          </li></ul>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
+  });
+
   it('recognizes terms inside a grouped definition-list wrapper', async () => {
     const result = await enrichPharmacyRecords([sanGiorgio], localConfig({ sources: [sanGiorgioSource] }), {
       checkedAt,

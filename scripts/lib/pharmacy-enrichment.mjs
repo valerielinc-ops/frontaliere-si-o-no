@@ -512,7 +512,10 @@ function localPhoneContactKind(link) {
     .filter((candidate) => candidate !== link && Boolean(candidate.compareDocumentPosition(link) & 4))
     .at(-1);
   const ownedLabelNodes = previousTelLink
-    ? precedingLabelNodes.filter(({ node }) => Boolean(previousTelLink.compareDocumentPosition(node) & 4))
+    ? precedingLabelNodes.filter(({ node }) => {
+      const relation = previousTelLink.compareDocumentPosition(node);
+      return !previousTelLink.contains(node) && Boolean(relation & 4);
+    })
     : precedingLabelNodes;
   if (ownedLabelNodes.length) return combinePhoneContactKinds(...ownedLabelNodes.map((entry) => entry.kind));
   // Do not let extractHtmlFacts' container-text fallback reuse a label that
