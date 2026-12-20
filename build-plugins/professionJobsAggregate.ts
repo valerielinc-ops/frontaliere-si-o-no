@@ -690,7 +690,7 @@ export function aggregateProfessionJobsByCity(
       resolveJobCanton(job as { canton?: string; location?: string }) === def.cantonUrlKey
       && (def.isTi
         ? jobMatchesCity(job, def.key)
-        : jobMatchesChCity(job, def.display));
+        : jobMatchesChCity(job, def.display)));
     const perProfession = {} as Record<ProfessionId, ProfessionJobsSnapshot>;
     for (const id of PROFESSION_IDS) {
       // `includeAllJobs`: the city landing names its real offers
