@@ -25,7 +25,7 @@ const unknownPage = () => ({
   fields: [], buttons: [{ id: 'unknown', text: 'Apply' }], errors: [], captcha: false, passwordVisible: false,
 });
 
-function fixture(decide: any, onShadowSinkResult?: (saved: boolean) => void) {
+function fixture(decide: any, onShadowSinkResult?: (saved: boolean) => void, decisionRound?: number) {
   state.snapshot = unknownPage();
   const guard = vi.fn(async () => {});
   const click = vi.fn(async () => {});
@@ -46,7 +46,8 @@ function fixture(decide: any, onShadowSinkResult?: (saved: boolean) => void) {
   const run = () => submitViaPortal({
     applyUrl: profileUrl, channelType: undefined, job: { title }, language: 'en',
     candidate: { identity: { fullName: 'Anna Beispiel' }, profile: {} }, files: {}, codex: vi.fn(), launch: async () => browser,
-    onBeforeSubmit: guard, decisionRef: 'order_1', ...(decide ? { decisionDeps: { decide, onShadowSinkResult } } : {}),
+    onBeforeSubmit: guard, decisionRef: 'order_1', ...(decisionRound === undefined ? {} : { decisionRound }),
+    ...(decide ? { decisionDeps: { decide, onShadowSinkResult } } : {}),
   });
   return { run, guard, click };
 }
@@ -139,5 +140,15 @@ describe('the runner stops on a page it cannot name', () => {
       shadowSinkFailure: saved ? 0 : 1,
     });
     expect(observer).toHaveBeenCalledExactlyOnceWith(saved);
+  });
+
+  it('counts sink results from deferred shadow-page reads in encrypted-run evidence', async () => {
+    const decide = vi.fn(async (_input: any, deps: any) => {
+      deps.onShadowSinkResult(true);
+      return answers('closed', false);
+    });
+    const result = await fixture(decide, vi.fn(), 1).run();
+    expect(decide.mock.calls.length).toBeGreaterThan(1);
+    expect(result.evidence.readinessTelemetry.shadowSinkSuccess).toBe(decide.mock.calls.length);
   });
 });

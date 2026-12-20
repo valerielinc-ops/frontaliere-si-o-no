@@ -19517,7 +19517,7 @@ export async function submitViaPortal(ctx) {
     await browser?.close().catch(() => {});
     for (const observation of shadowPages.values()) {
       observation.routeOutcome ||= shadowHandoff ? 'handoff' : evidence.finalButton ? 'final_button' : 'stopped';
-      await readPage(observation.url, observation, ctx.decisionDeps || {}).catch(() => {});
+      await readPage(observation.url, observation, decisionDeps).catch(() => {});
     }
   }
 }
