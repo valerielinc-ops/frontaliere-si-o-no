@@ -453,6 +453,43 @@ export default function AssistedApplicationAutomationPanel({
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   });
+  useEffect(() => {
+    const origin = 'https://frontaliereticino.ch';
+    if (!user || window.top !== window || window.location.origin !== origin) return;
+    let active = true;
+    const onAccountRequest = (event: MessageEvent) => {
+      if (event.source !== window || event.origin !== origin) return;
+      const request = event.data as {
+        source?: unknown; type?: unknown; orderId?: unknown; requestId?: unknown;
+        action?: unknown; params?: { host?: unknown } | null;
+      } | null;
+      if (request?.source !== 'compila-candidatura' || request.type !== 'queue-request' || request.orderId !== order.orderId) return;
+      const { requestId, action } = request;
+      if (typeof requestId !== 'string' || !/^[A-Za-z0-9_-]{1,120}$/.test(requestId)) return;
+      if (action !== 'automationPortalAccount' && action !== 'automationAccountVerification' && action !== 'automationPortalAccountVerified') return;
+      const host = request.params?.host;
+      if (typeof host !== 'string' || host.length > 200 || !host.includes('.')) return;
+      const reply = (result: { ok: true; data: Record<string, unknown> } | { ok: false; error: string }) => {
+        if (!active) return;
+        window.postMessage({
+          source: 'frontaliere-queue', type: 'queue-response', orderId: order.orderId, requestId, ...result,
+        }, origin);
+      };
+      // The server rechecks owner authorization and takeover for each action.
+      void runAutomationAdminAction(user, order.orderId, action, { host }).then(
+        (data) => reply({ ok: true, data }),
+        (error: unknown) => {
+          const code = error instanceof Error && 'code' in error ? error.code : null;
+          reply({ ok: false, error: typeof code === 'string' && /^[a-z0-9_]{1,80}$/.test(code) ? code : 'queue_action_failed' });
+        },
+      );
+    };
+    window.addEventListener('message', onAccountRequest);
+    return () => {
+      active = false;
+      window.removeEventListener('message', onAccountRequest);
+    };
+  }, [order.orderId, user]);
   const fillWithExtension = async () => {
     if (busy) return;
     setBusy('automationFillKit');
