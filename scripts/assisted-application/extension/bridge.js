@@ -35,6 +35,37 @@
   window.addEventListener('message', onMessage);
 
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (message?.type === 'queue-request') {
+      // A portal tab asks the queue for the order's account on that portal, the e-mail it received, or says
+      // «verified». The queue answers through the page (it holds the owner's session); never anything else.
+      const requestId = String(message.requestId || '');
+      if (!requestId) {
+        sendResponse({ ok: false, error: 'missing_request_id' });
+        return;
+      }
+      let settled = false;
+      const finish = (response) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        window.removeEventListener('message', onAnswer);
+        sendResponse(response);
+      };
+      const onAnswer = (event) => {
+        if (event.source !== window || event.origin !== window.location.origin) return;
+        const data = event.data;
+        if (data?.source !== 'frontaliere-queue' || data.type !== 'queue-response'
+          || data.orderId !== message.orderId || data.requestId !== requestId) return;
+        finish(data.ok ? { ok: true, data: data.data || {} } : { ok: false, error: String(data.error || 'queue_action_failed').slice(0, 200) });
+      };
+      const timer = window.setTimeout(() => finish({ ok: false, error: 'queue_answer_timeout' }), 30_000);
+      window.addEventListener('message', onAnswer);
+      window.postMessage({
+        source: 'compila-candidatura', type: 'queue-request', orderId: message.orderId, requestId,
+        action: String(message.action || ''), params: message.params && typeof message.params === 'object' ? message.params : {},
+      }, window.location.origin);
+      return true;
+    }
     if (message?.type !== 'fill-status') return;
     const payload = { source: 'compila-candidatura', type: 'fill-status', orderId: message.orderId, status: message.status, detail: message.detail };
     if (message.status !== 'submitted') {
