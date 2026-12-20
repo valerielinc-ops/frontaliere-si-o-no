@@ -3,7 +3,7 @@
  * leave an issue OPEN after the PR that fixes it merges. ZERO Claude (pure
  * regex), used by pr-body-contract.yml.
  *
- * Two defects, one question: **will GitHub actually close what the body says it
+ * Three defects, one question: **will GitHub actually close what the body says it
  * closes?** The body is verified for its EFFECT, not for its shape.
  *
  *   1. MULTI-REF — `Closes #12 #34 #56` closes only #12 (below).
@@ -14,6 +14,10 @@
  *      stayed in the backlog with its fix already on `main` until someone
  *      closed it by hand. Census over merged PRs since 2026-07-25: 7 (1 corpus,
  *      6 here — #5417, #5372, #5368, #5338, #5300, #5271).
+ *   3. EFFECTIVE KEYWORD IN ADDRESSES PROSE — `Addresses #12` deliberately
+ *      leaves an aggregate or monitor-owned issue open, but a sentence elsewhere
+ *      in the same body can still contain `closes #12`. GitHub acts on that
+ *      sentence independently of the `Addresses` reference.
  *
  * Defect 2 was invisible to this module by construction: the detector started
  * FROM the valid keywords, so a line that never uses one was neither a
@@ -196,6 +200,58 @@ function effectiveRefs(body) {
 }
 
 /**
+ * Effective close refs in prose can override the intended non-closing effect
+ * of an `Addresses #N` reference. Keep explicit close-reference lines and
+ * quoted examples valid, while surfacing closing refs embedded in prose.
+ *
+ * @param {string} body
+ * @returns {Array<{ keyword: string, ref: string, line: number, text: string }>}
+ */
+export function findClosingRefsInProse(body = '') {
+  const masked = maskQuoted(body);
+  const lines = masked.split(/\r?\n/);
+  const rawLines = String(body || '').split(/\r?\n/);
+  const addressesRefRe = new RegExp('\\baddresses\\b' + MD_GAP + REF, 'i');
+  const closingRefRe = new RegExp('\\b(' + EFFECTIVE_KW + ')\\b' + MD_GAP + '(' + REF + ')', 'gi');
+  if (!lines.some((line) => !/^\s*>/.test(line) && addressesRefRe.test(line))) return [];
+
+  const found = [];
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^\s*>/.test(line)) continue; // Markdown block quotes are examples, not prose claims.
+
+    closingRefRe.lastIndex = 0;
+    const matches = [...line.matchAll(closingRefRe)];
+    if (matches.length === 0 || lineHasMultiCloseViolation(line)) continue;
+
+    const content = line.replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)?/, '');
+    const referenceContent = content.replace(/^[*_]+|[*_]+$/g, '');
+    closingRefRe.lastIndex = 0;
+    const directMatches = [...referenceContent.matchAll(closingRefRe)];
+    const afterOnlyRef = directMatches.length === 1
+      ? referenceContent.slice(directMatches[0].index + directMatches[0][0].length)
+      : null;
+    const separatorsOnly = content
+      .replace(new RegExp(closingRefRe.source, 'gi'), '')
+      .replace(/\band\b/gi, '')
+      .replace(/[\s,:;&.!?*_]/g, '');
+    const clearReferenceLine = directMatches.length > 0
+      && (separatorsOnly === '' || (afterOnlyRef !== null && /^\s*[.!?]\s+\S[\s\S]*$/.test(afterOnlyRef)));
+    if (clearReferenceLine) continue;
+
+    for (const match of matches) {
+      found.push({
+        keyword: match[1],
+        ref: match[2],
+        line: i + 1,
+        text: (rawLines[i] ?? line).trim(),
+      });
+    }
+  }
+  return found;
+}
+
+/**
  * Refs a line claims to close with a token GitHub ignores.
  *
  * The report guards inspect the whole prefix and one previous body line. A
@@ -305,6 +361,19 @@ export function checkClosesLines(body = '') {
           `Scrivi invece: \`Closes ${ref}\``,
       });
     }
+  }
+  for (const { keyword, ref, line, text } of findClosingRefsInProse(body)) {
+    violations.push({
+      type: 'effective-closing-keyword-in-addresses-prose',
+      line,
+      text,
+      ref,
+      keyword,
+      message:
+        keyword + ' ' + ref + ' in unquoted prose is an effective GitHub closing reference, ' +
+        'even when this body uses `Addresses` for an aggregate or monitor-owned issue. ' +
+        'Keep intentional close references on their own line or rewrite this sentence without ' + ref + '.',
+    });
   }
   return { ok: violations.length === 0, violations };
 }
