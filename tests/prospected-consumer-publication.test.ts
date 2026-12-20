@@ -37,6 +37,10 @@ function buerstenDetailHtml() {
     <meta name="description" content="Lehrbeginn 2027 bei A+B Bürsten-Technik AG">
     <script type="application/ld+json">${JSON.stringify(posting)}</script>
   </head><body>
+    <script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'Organization',
+      name: 'A+B Bürsten-Technik AG', url: 'https://www.buersten-technik.ch/',
+    })}</script>
     <script>Yousty.ApprenticeshipProfile({ apprenticeshipId: "00000000-0000-4000-8000-000000000001", widgetId: "00000000-0000-4000-8000-000000000002", companyProfileUrl: "${BUERSTEN_PROFILE_URL}", displayYears: "[2027,2028,2029]" });</script>
     <noscript><h1>${BUERSTEN_DETAIL_TITLE}</h1><h2>Lehrstellenbeschreibung</h2><div><p>${fixture.body}</p></div>
       <h2>Dein Arbeitsort</h2><div>Bahnhofstrasse 1, 8000 Zürich</div>
