@@ -19,7 +19,7 @@ import path from 'node:path';
 import { exitCrawlerOnError } from './lib/crawler-template.mjs';
 import { fileURLToPath } from 'node:url';
 import { printPublishedJobUrls, writeJobsSummary, snapshotJobSlugs, computeCrawlDiff, printCrawlChangeSummary, writeCrawlChangeSummaryToGH, setCrawlerStartTime, getCrawlerElapsedMs } from './jobs-url-helper.mjs';
-import { writeJobsCrawlerSlice, writeJobsCrawlerSliceVerified, writeSummaryCrawlerSlice,
+import { writeJobsCrawlerSlice, writeSummaryCrawlerSlice,
   registerCrawlerSummaryGuard, assembleJobsDataset, readExistingCrawlerJobs,
 } from './assemble-jobs-dataset.mjs';
 import { runDedicatedBaseCrawler, validateDedicatedLocaleCoverage, mergePreserveLocaleData,
@@ -41,7 +41,6 @@ import { matchesVillaImParkPosting } from './lib/villa-im-park-job-parser.mjs';
 import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
-import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
 import {
   fetchCompleteSwissMedicalNetworkBoardCensus,
   fetchSwissMedicalNetworkPublicPostingDetail,
@@ -239,18 +238,6 @@ function updateAdapterConfig() {
 
 function runBaseCrawler() {
   return runDedicatedBaseCrawler({ root: ROOT, companyKeys: COMPANY_KEY, localizeOnlyCompanyKeys: COMPANY_KEY, forceLocalizeKeys: COMPANY_KEY, localizeExistingOnly: true, extraEnv: { JOBS_CRAWLER_MAX_JOB_LINKS: '100000', JOBS_CRAWLER_MAX_GENERIC_DETAIL_PAGES: '100000' } });
-}
-
-// The zero-job exits keep the stored slice: remove from it the text the
-// crawler once wrote, as the merge does (stored-jobs-soft-exit.mjs).
-function cleanStoredJobsOnSoftExit() {
-  return rewritePreparedStoredJobs({
-    prepare: (jobs) => { for (const job of jobs) dropSwissMedicalNetworkFabricatedText(job); },
-    storedJobs: readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isSwissMedicalJob),
-    companyKey: COMPANY_KEY,
-    companyLabel: COMPANY_NAME,
-    write: (jobs, options) => writeJobsCrawlerSliceVerified(COMPANY_KEY, jobs, options),
-  });
 }
 
 async function main() {

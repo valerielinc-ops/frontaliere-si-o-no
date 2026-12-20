@@ -99,6 +99,7 @@ describe('Swiss Medical Network umbrella ownership', () => {
     expect(detailRead).toBeGreaterThan(censusRead);
     expect(adapterWrite).toBeGreaterThan(detailRead);
     expect(sliceWrite).toBeGreaterThan(adapterWrite);
+    expect(source).not.toContain('cleanStoredJobsOnSoftExit');
   });
 });
 

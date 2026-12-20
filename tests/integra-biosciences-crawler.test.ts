@@ -622,11 +622,24 @@ describe('INTEGRA Biosciences — jobsAllData listing and Umantis detail pages',
     expect(isAuthoritativeEmptySnapshot(proven)).toBe(true);
     expect(authoritativeEmptySnapshotValidator(INTEGRA_BIOSCIENCES_COMPANY_NAME)(proven)).toBe(true);
     expect(fetchDetail).not.toHaveBeenCalled();
+  });
 
-    // A listing that could not be read (Cloudflare + Jina both failed) is not a zero.
-    const unread = await fetchAllIntegraBiosciencesJobs({ fetchListing: async () => '', fetchDetail });
-    expect(unread).toEqual([]);
-    expect(isAuthoritativeEmptySnapshot(unread)).toBe(false);
+  it('proves a zero from a complete empty jobsAllData array', async () => {
+    const completeEmptyListing = '<script type="application/json" data-drupal-selector="drupal-settings-json">{"jobsAllData":[]}</script>';
+    const fetchDetail = vi.fn(async () => '');
+    const proven = await fetchAllIntegraBiosciencesJobs({ fetchListing: async () => completeEmptyListing, fetchDetail });
+
+    expect(proven).toEqual([]);
+    expect(isAuthoritativeEmptySnapshot(proven)).toBe(true);
+    expect(authoritativeEmptySnapshotValidator(INTEGRA_BIOSCIENCES_COMPANY_NAME)(proven)).toBe(true);
+    expect(fetchDetail).not.toHaveBeenCalled();
+  });
+
+  it('rejects an unread empty listing body instead of treating it as a zero', async () => {
+    const fetchDetail = vi.fn(async () => '');
+    await expect(fetchAllIntegraBiosciencesJobs({ fetchListing: async () => '', fetchDetail }))
+      .rejects.toThrow('INTEGRA listing read failed: empty response body');
+    expect(fetchDetail).not.toHaveBeenCalled();
   });
 
   it('does not stamp the Zizers HQ address on an ad that names another workplace', async () => {

@@ -25,6 +25,7 @@ import {
   matchesVillaImParkPosting,
 } from '../scripts/lib/villa-im-park-job-parser.mjs';
 import { createSmnClinicParser } from '../scripts/lib/smn-clinic-job-parser.mjs';
+import { fetchCompleteSwissMedicalNetworkBoardCensus } from '../scripts/lib/swiss-medical-network-public-board.mjs';
 import { isDedicatedClinicOwnedPosting } from '../scripts/update-swiss-medical-network-jobs.mjs';
 import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 
@@ -454,6 +455,15 @@ describe('Villa im Park crawler ownership and source allowlist', () => {
 });
 
 describe('shared SMN public-board ownership census', () => {
+  it('accepts zero only after two complete identical empty board censuses', async () => {
+    installCensuses(census([]));
+
+    const result = await fetchCompleteSwissMedicalNetworkBoardCensus();
+
+    expect(result).toEqual({ total: 0, pageCount: 1, cards: [] });
+    expect(source.calls.map(({ url }) => url)).toEqual([boardPageUrl(1), boardPageUrl(1)]);
+  });
+
   it('reuses the same verified unfiltered board for clinic and umbrella ownership decisions', async () => {
     const pages = census([
       card({ id: '1001', hospital: 'Privatklinik Villa im Park' }),
