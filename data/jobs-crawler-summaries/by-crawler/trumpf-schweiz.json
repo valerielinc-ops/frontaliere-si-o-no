@@ -1,7 +1,7 @@
 {
   "key": "trumpf-schweiz",
   "label": "trumpf",
-  "generatedAt": "2026-12-20T08:28:03.999Z",
+  "generatedAt": "2026-12-20T23:00:18.908Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -9,7 +9,7 @@
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "workday-rate-limit-cooldown",
+  "abortKind": "retryable-http-response",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "c58a2d5c34a711da96ba71d70799241d01ea6608",
+  "codeCommit": "6a6f880b047f68b859830c616b9727783105c042",
   "workdayRateLimit": {
     "tenant": "https://trumpf.wd3.myworkdayjobs.com/wday/cxs/trumpf/TRUMPF_Graduates_and_Professionals",
     "firstRateLimitedAt": "2026-12-20T06:33:56.304Z",
-    "lastRateLimitedAt": "2026-12-20T06:33:56.304Z",
-    "consecutiveRuns": 1,
-    "nextAttemptAfter": "2026-12-20T12:33:56.304Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-20T23:00:18.916Z",
+    "consecutiveRuns": 2,
+    "nextAttemptAfter": "2026-12-21T11:00:18.916Z",
+    "outcome": "rate-limited"
   }
 }
