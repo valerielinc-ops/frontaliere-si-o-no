@@ -1,0 +1,27 @@
+{
+  "companyKey": "gundu-ch",
+  "companyName": "G&U JOB4YOU GmbH",
+  "companyHost": "gundu.ch",
+  "verifiedEmployerDomain": "gundu.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.gundu.ch/stellen/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 10,
+  "sampleTitles": [
+    "Mitarbeiter*in Direktionsassistenz Gesundheitswesen Temporär Bern 80–100 Mehr Infos",
+    "Mitarbeiter*in ICT-Support – 2nd Level öffent­li­che Verwaltung Temporär Bern 100 Mehr Infos",
+    "Spezialist*in Banking Operations Finanzieren Bank Temporär Bern 70–100 Mehr Infos",
+    "Mitarbeiter*in Fraud Prevention Finanzdienstleistung Temporär Bern 100 Mehr Infos",
+    "Mitarbeiter*in Verkaufsinnendienst Gesundheitswesen Try & Hire Bern 100 Mehr Infos"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-20T13:17:18.806Z",
+  "candidateKey": "g-u-job4you@bern"
+}

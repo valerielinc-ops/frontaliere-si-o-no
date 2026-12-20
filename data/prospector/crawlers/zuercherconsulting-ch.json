@@ -1,0 +1,27 @@
+{
+  "companyKey": "zuercherconsulting-ch",
+  "companyName": "ZÜRCHER Consulting",
+  "companyHost": "zuercherconsulting.ch",
+  "verifiedEmployerDomain": "zuercherconsulting.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.zuercherconsulting.ch/offenestellen/"
+  ],
+  "detailTemplate": "/offenestellen/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 473,
+  "sampleTitles": [
+    "Projekt- und Bauleiter Tiefbau / Infrastrukturbau (all)",
+    "Bereichleiter Statik (all)",
+    "Architekt Ausführungsplanung 80-100% (all)",
+    "Zeichner EFZ Fachrichtung Ingenieurbau (all)",
+    "Leiter Ausführung Tiefbau (all)"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-20T13:17:30.241Z",
+  "candidateKey": "zurcher-consulting@luzern"
+}

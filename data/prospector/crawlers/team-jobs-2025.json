@@ -1,0 +1,24 @@
+{
+  "companyKey": "team-jobs-2025",
+  "companyName": "il team sa",
+  "companyHost": "team-jobs-2025.vercel.app",
+  "verifiedEmployerDomain": "team.jobs",
+  "platform": "vercel.app",
+  "mode": "template",
+  "seedUrls": [
+    "https://team-jobs-2025.vercel.app/it/jobs"
+  ],
+  "detailTemplate": "/it/per-candidati/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "I vantaggi di ilteam",
+    "Candidarsi spontaneamente"
+  ],
+  "canton": "TI",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-20T13:16:29.655Z",
+  "candidateKey": "il-team@locarno"
+}

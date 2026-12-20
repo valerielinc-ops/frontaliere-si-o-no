@@ -1,0 +1,27 @@
+{
+  "companyKey": "work24-com-work24-com",
+  "companyName": "work24.com ag",
+  "companyHost": "work24.com",
+  "verifiedEmployerDomain": "work24.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.work24.com/fuer-stellensuchende/jobs/"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 158,
+  "sampleTitles": [
+    "Produktionsmitarbeiter/in Lebensmittel 9562 Maerwil TG per sofort oder nach Vereinbarung",
+    "Anlagenführer:in Dauernachtschicht 8590 Romanshorn per sofort oder nach Vereinbarung",
+    "Betonschaler/-in / Schalungsbauer/-in 100% ab Januar 9245 Oberbüren per sofort oder nach Vereinbarung",
+    "Produktionsmitarbeiterin im Reinraum gesucht 9442 Berneck per sofort oder nach Vereinbarung",
+    "Produktionsmitarbeiter/-in Löten 9100 Herisau per sofort oder nach Vereinbarung"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-20T13:16:12.157Z",
+  "candidateKey": "work24-com@weinfelden"
+}
