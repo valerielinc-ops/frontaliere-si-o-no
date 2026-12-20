@@ -20,12 +20,15 @@ describe('DEKRA Arbeit Schweiz AG crawler parser', () => {
       expect(isDekraArbeitChJob({ companyKey: 'dekra-arbeit-ch' })).toBe(true);
     });
 
-    it('matches by company name', () => {
-      expect(isDekraArbeitChJob({ company: 'DEKRA Arbeit Schweiz AG' })).toBe(true);
-    });
-
-    it('matches by URL domain', () => {
-      expect(isDekraArbeitChJob({ url: 'https://dekra-arbeit.ch/jobs/123' })).toBe(true);
+    it('matches only the exact company key, even when a sibling shares the name and domain', () => {
+      expect(isDekraArbeitChJob({ companyKey: 'dekra-arbeit-ch' })).toBe(true);
+      expect(isDekraArbeitChJob({
+        companyKey: 'dekra-arbeit-ch-2',
+        company: 'DEKRA Arbeit Schweiz AG',
+        url: 'https://dekra-arbeit.ch/jobs/123',
+      })).toBe(false);
+      expect(isDekraArbeitChJob({ company: 'DEKRA Arbeit Schweiz AG' })).toBe(false);
+      expect(isDekraArbeitChJob({ url: 'https://dekra-arbeit.ch/jobs/123' })).toBe(false);
     });
 
     it('rejects unrelated jobs', () => {

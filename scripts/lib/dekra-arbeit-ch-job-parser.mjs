@@ -50,20 +50,7 @@ function normalizeSpace(s = '') {
  * Used by the template to filter this company's jobs from the global dataset.
  */
 export function isDekraArbeitChJob(job) {
-  const key = normalize(job?.companyKey || job?.company || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  const company = normalize(job?.company || '');
-  const url = normalize(job?.url || '');
-
-  return (
-    key === DEKRA_ARBEIT_CH_KEY ||
-    key.startsWith('dekra-arbeit-ch-') ||
-    company.includes('dekra arbeit schweiz ag') ||
-    url.includes('dekra-arbeit.ch')
-  );
+  return job?.companyKey === DEKRA_ARBEIT_CH_KEY;
 }
 
 /**
