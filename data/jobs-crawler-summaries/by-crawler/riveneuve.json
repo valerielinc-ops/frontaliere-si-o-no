@@ -1,7 +1,7 @@
 {
   "key": "riveneuve",
   "label": "Fondation Rive-Neuve",
-  "generatedAt": "2026-12-19T21:08:11.356Z",
+  "generatedAt": "2026-12-20T21:36:42.388Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 4,
   "removedCount": 0,
-  "unchangedCount": 4,
-  "durationMs": 155538,
-  "avgDurationMs": 155538,
+  "unchangedCount": 0,
+  "durationMs": 102027,
+  "avgDurationMs": 102027,
   "durationHistory": [
-    155538
+    102027
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "riveneuve-6211b5c5e83a",
       "slug": "infermiere-a-a-tempo-pieno-tasso-negoziabile-fondation-rive-neuve-blonay",
@@ -39,7 +37,7 @@
       "url": "https://www.riveneuve.ch/jcms/rivd_32273/fr/un-e-infirmier-ere-a-100-taux-negociable",
       "source": "Rive-Neuve Dedicated Parser (Jalios JCMS publication-body)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:06:33.116Z",
+      "crawledAt": "2026-12-20T21:36:32.099Z",
       "addressLocality": "Blonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -76,7 +74,7 @@
       },
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T21:06:33.116Z",
+      "validThrough": "2027-01-19T21:36:32.099Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -98,7 +96,7 @@
       "url": "https://www.riveneuve.ch/jcms/rivd_32285/fr/un-e-assistant-e-en-soins-et-sante-communautaire-a-80",
       "source": "Rive-Neuve Dedicated Parser (Jalios JCMS publication-body)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:06:17.071Z",
+      "crawledAt": "2026-12-20T21:36:15.100Z",
       "addressLocality": "Blonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -135,7 +133,7 @@
       },
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T21:06:17.071Z",
+      "validThrough": "2027-01-19T21:36:15.100Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -157,7 +155,7 @@
       "url": "https://www.riveneuve.ch/jcms/rivd_32286/fr/un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere",
       "source": "Rive-Neuve Dedicated Parser (Jalios JCMS publication-body)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:06:06.763Z",
+      "crawledAt": "2026-12-20T21:35:51.584Z",
       "addressLocality": "Blonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -194,7 +192,7 @@
       },
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T21:06:06.763Z",
+      "validThrough": "2027-01-19T21:35:51.584Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -217,7 +215,7 @@
       "url": "https://www.riveneuve.ch/jcms/rivd_32287/fr/un-e-infirmier-ere-journalier-ere",
       "source": "Rive-Neuve Dedicated Parser (Jalios JCMS publication-body)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:05:55.837Z",
+      "crawledAt": "2026-12-20T21:35:29.471Z",
       "addressLocality": "Blonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -254,7 +252,7 @@
       },
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T21:05:55.837Z",
+      "validThrough": "2027-01-19T21:35:29.471Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -265,5 +263,7 @@
       }
     }
   ],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }

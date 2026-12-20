@@ -1643,8 +1643,8 @@ async function sendSingle(email, forceProvider, finalizeForProvider, beforeProvi
       // request. Keep this outside the provider-error catch: a failed intent
       // write is not a provider rejection and must never fall through to the
       // next provider.
+      let preflight;
       if (typeof beforeProviderAttempt === 'function') {
-        let preflight;
         try {
           preflight = await beforeProviderAttempt(email, provider.id);
         } catch (err) {
@@ -1684,10 +1684,22 @@ async function sendSingle(email, forceProvider, finalizeForProvider, beforeProvi
         // preferred/first provider) — matters when the cascade falls back to a
         // different provider with a different scheduledSend capability/lookahead.
         const resolved = resolveScheduledAt(email, provider);
+        const providerAttemptStartedAt = new Date();
+        const attemptMs = providerAttemptStartedAt.getTime();
+        const hasValidityWindow = preflight?.validFromMs != null || preflight?.validUntilMs != null;
+        if (hasValidityWindow && (
+          !Number.isFinite(preflight.validFromMs)
+          || !Number.isFinite(preflight.validUntilMs)
+          || attemptMs < preflight.validFromMs
+          || attemptMs > preflight.validUntilMs
+        )) {
+          incrementCounter(provider.id, -1);
+          return { skipped: true, provider: provider.id, skipReason: 'consent-unknown', definiteProviderRejection };
+        }
         const result = await SEND_FNS[provider.id](email, resolved, signal, mailerooAliasApiKey);
         const providerAcceptedAt = new Date();
         recordRealSent(provider.id);
-        const outcome = { ...result, scheduledFor: resolved ? resolved.toISOString() : null };
+        const outcome = { ...result, providerAttemptStartedAt, scheduledFor: resolved ? resolved.toISOString() : null };
         providerAcceptanceTimes.set(outcome, providerAcceptedAt);
         return outcome;
       } catch (err) {
@@ -1809,6 +1821,7 @@ async function sendSingleThrottled(email, forceProvider, lastSendMap, delayMs, f
  * @property {string} provider
  * @property {'identified'|'unidentifiable'} ack
  * @property {string|null} scheduledFor
+ * @property {Date} providerAttemptStartedAt
  * @property {boolean} [persistFailed]
  * @property {boolean} [skipped]
  */
@@ -1817,7 +1830,7 @@ async function sendSingleThrottled(email, forceProvider, lastSendMap, delayMs, f
 /** @typedef {Error & {provider?: string|null, ambiguousDelivery?: boolean, ack?: 'identified'|'unidentifiable'}} EmailCascadeAmbiguousError */
 
 /** A job may provide a reason when it must stop before a provider request. */
-/** @typedef {{allowed: boolean, reason?: string}} EmailCascadePreProviderDecision */
+/** @typedef {{allowed: boolean, reason?: string, validFromMs?: number, validUntilMs?: number}} EmailCascadePreProviderDecision */
 
 /** A send failure, or the original item if no provider was configured. */
 /** @typedef {EmailCascadeItem & {error?: string, provider?: string|null, ambiguousDelivery?: boolean, ambiguousPersistFailed?: boolean}} EmailCascadeFailure */
@@ -1884,7 +1897,8 @@ async function sendSingleThrottled(email, forceProvider, lastSendMap, delayMs, f
  *   message ID. New queue claims pause while it runs; a write failure stops the run.
  * @param {(item: EmailCascadeItem, provider: string) => boolean|EmailCascadePreProviderDecision|Promise<boolean|EmailCascadePreProviderDecision>} [opts.beforeProviderAttempt]
  *   Awaited before each provider request. Return false, or `{allowed:false, reason}`,
- *   to skip a recipient; a rejection stops new queue claims.
+ *   to skip a recipient; a rejection stops new queue claims. An allow decision
+ *   may bound the request time with `validFromMs` and `validUntilMs`.
  * @param {Function} [opts.finalizeForProvider] - Called just before sending, once
  *   the provider is chosen: (payload, providerId) => void. May mutate the payload
  *   (e.g. swap the subject for that provider). Must not throw.

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "edmond-de-rothschild",
-  "assembledAt": "2026-12-19T01:10:22.847Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-20T21:36:40.035Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "edmond-de-rothschild-3967a1f10d6c",
@@ -34,7 +34,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3081",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:09:00.155Z",
+      "crawledAt": "2026-12-20T21:36:28.086Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T01:09:00.155Z",
+      "validThrough": "2027-02-01T21:36:28.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3038",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:08:59.710Z",
+      "crawledAt": "2026-12-20T21:36:27.643Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -154,7 +154,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T01:08:59.710Z",
+      "validThrough": "2027-02-02T21:36:27.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -188,7 +188,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3131",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:08:59.251Z",
+      "crawledAt": "2026-12-20T21:36:27.119Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -209,6 +209,9 @@
       "jobReqId": "3131",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "asset-manager-immobilier-h-f-suisse-romande-edmond-de-rothschild-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "asset-manager-immobilier-h-f-suisse-romande-edmond-de-rothschild-ch"
@@ -220,9 +223,6 @@
           "asset-manager-immobilier-h-f-suisse-romande-edmond-de-rothschild-ch"
         ]
       },
-      "previousSlugs": [
-        "asset-manager-immobilier-h-f-suisse-romande-edmond-de-rothschild-ch"
-      ],
       "firstSeenAt": "2026-12-18T01:28:25.069Z",
       "salaryMin": 174500,
       "salaryMax": 306000,
@@ -238,7 +238,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T01:08:59.251Z",
+      "validThrough": "2027-03-09T21:36:27.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -272,7 +272,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3147",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:08:58.811Z",
+      "crawledAt": "2026-12-20T21:36:26.675Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -293,7 +293,9 @@
       "jobReqId": "3147",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-18T01:28:24.556Z",
+      "previousSlugs": [
+        "quantitative-analyst-multi-management-edmond-de-rothschild-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "quantitative-analyst-multi-management-edmond-de-rothschild-ch"
@@ -305,9 +307,7 @@
           "quantitative-analyst-multi-management-edmond-de-rothschild-ch"
         ]
       },
-      "previousSlugs": [
-        "quantitative-analyst-multi-management-edmond-de-rothschild-ch"
-      ],
+      "firstSeenAt": "2026-12-18T01:28:24.556Z",
       "salaryMin": 104500,
       "salaryMax": 183500,
       "salarySource": "estimated",
@@ -322,7 +322,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T01:08:58.811Z",
+      "validThrough": "2027-03-10T21:36:26.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -351,12 +351,13 @@
         "de": "Angebunden an den Wealth Planning Service intervenieren Sie in Steuerfragen im Zusammenhang mit Finanzprodukten und Anlagen für einen internationalen Kunden.\n\nSTELLUNG\nSie unterstützen interne Teams in Steuerfragen rund um Finanzprodukte und Investments für internationale Kunden. Sie helfen, Steuerfragen bei vorgeschlagenen Anlagelösungen zu berücksichtigen. Sie sind ein Bezugspunkt für Banker, Portfoliomanager und Anlageberater.\n\nHauptzuständigkeiten:\n\n• Beratung interner Teams und gegebenenfalls Kunden bei der steuerlichen Behandlung von Finanzprodukten und Anlagen.\n\n• Nehmen Sie an Kundenterminen mit Bankern und Beratern teil, um die Steuerfragen zu erläutern und die steuerliche Angemessenheit der vorgeschlagenen Lösungen zu informieren.\n\n• Entwicklung und Aktualisierung von Steuermatrizen für Anlagelösungen in wichtigen Kundenländern.\n\n• Erstellen und aktualisieren Sie Referenzdokumente und praktische Materialien für DPM, Anlageberatung und andere relevante Funktionen.\n\n• Vorbereitung und Durchführung von Präsentationen und internen Schulungen.\n\n• Pflegen Sie aktualisierte Expertise in der Investitionsbesteuerung, auch in Bezug auf vorrangige Märkte und Gerichtsbarkeiten.\n\n• Koordinieren Sie die Erhebung, Konsolidierung und Verbreitung von Steuerinformationen über Konzernprodukte.\n\n• Führen Sie Kontrollen auf der ersten Ebene der steuerlichen Behandlung von Produkten durch und bitten Sie bei Bedarf interne oder externe Experten.\n\nIhr Profil\nTechnische Expertise\n\n• Sehr gute Kenntnisse der Finanzprodukte und ihrer wirtschaftlichen, rechtlichen und technischen Dimensionen.\n\n• Kontrolle der Steuergrundsätze und deren Anwendung auf Finanzprodukte und -anlagen.\n\n• Verständnis von Rechtskonzepten in Bezug auf Finanzprodukte, Steuern und Kundeneigentumssituationen.\n\n• Kenntnis der Bankgeschäfte, Quellenabzüge und -einziehungen, Steuererklärungen und Steuerkonformität.\n\n• Verwenden Sie mit Computer-Tools, Steuerdaten und Medienvorbereitung.\n\nAusbildung und Erfahrung\n\n• Sie rechtfertigen eine Bank-, Handels- oder Steuerausbildung oder einen Hochschulabschluss in Finanzen, Wirtschaft oder einem gleichwertigen Bereich.\n\n• Sie verfügen über mindestens fünf Jahre Berufserfahrung in den Bereichen Produktbesteuerung, Betriebsbesteuerung, Bankwesen oder Beratung.\n\nPersönliche Eignung\n\n• Strenge, analytischer Geist und die Fähigkeit, konkrete Lösungen vorzuschlagen.\n\n• Autonomie, Flexibilität und gutes Prioritätenmanagement.\n\n• Service Sinn, Kundenorientierung und Sorge um Qualität.\n\n• Fähigkeit, als Team zu arbeiten und ausgezeichnete Kommunikationsfähigkeiten.\n\n• Fähigkeit, technische Themen klar zu erklären.\n\nSprachen\n\n• Sie sprechen fließend Englisch und Französisch, sowohl mündlich als auch schriftlich.\n\n• Jede andere Sprache ist ein Gewinn.\n\nStandort\n\n• Heimat in der Schweiz idealerweise in der Region Genf.\n\nWir danken allen Bewerbern für ihr Interesse an unserem Haus. Nur Profile, die für eine weitere Rekrutierung ausgewählt wurden, werden kontaktiert.",
         "fr": "Rattaché(e) au service Wealth Planning, vous intervenez sur les questions de fiscalité liées aux produits financiers et aux investissements pour une clientèle internationale.\n\nMISSION\nVous accompagnez les équipes internes sur les questions de fiscalité des produits financiers et des investissements destinés à une clientèle internationale. Vous contribuez à la prise en compte des enjeux fiscaux dans les solutions d’investissement proposées. Vous êtes un interlocuteur de référence pour les banquiers, les gérants de portefeuille, et les conseillers en investissement.\n\nPrincipales responsabilités :\n\n• Conseiller les équipes internes et, le cas échéant, les clients sur le traitement fiscal des produits financiers et des investissements.\n\n• Participer aux rendez-vous clients avec les banquiers et les conseillers pour expliquer les enjeux fiscaux et éclairer l’adéquation fiscale des solutions envisagées.\n\n• Développer et actualiser les matrices fiscales relatives aux solutions d’investissement dans les principales juridictions de la clientèle.\n\n• Produire et mettre à jour les documents de référence et les supports pratiques destinés aux équipes DPM, Investment Advisory et aux autres fonctions concernées.\n\n• Préparer et animer des présentations et des formations internes.\n\n• Maintenir une expertise actualisée en fiscalité des investissements, notamment sur les marchés et juridictions prioritaires.\n\n• Coordonner la collecte, la consolidation et la diffusion des informations fiscales relatives aux produits du Groupe.\n\n• Réaliser des contrôles de premier niveau sur le traitement fiscal des produits et solliciter les experts internes ou externes lorsque nécessaire.\n\nVotre Profil\nExpertise technique\n\n• Très bonne connaissance des produits financiers et de leurs dimensions économiques, juridiques et techniques.\n\n• Maîtrise des principes fiscaux et de leur application aux produits financiers et aux investissements.\n\n• Compréhension des concepts juridiques liés aux produits financiers, à la fiscalité et aux situations patrimoniales des clients.\n\n• Connaissance des opérations bancaires, des retenues à la source et de leur récupération, des états fiscaux et de la conformité fiscale.\n\n• Aisance avec les outils informatiques, les données fiscales et la préparation de supports.\n\nFormation et expérience\n\n• Vous justifiez d’une formation bancaire, commerciale ou spécialisée en fiscalité, ou d’un diplôme universitaire en finance, en économie ou dans un domaine équivalent.\n\n• Vous bénéficiez d’au moins cinq ans d’expérience professionnelle en fiscalité des produits, en fiscalité opérationnelle, dans le secteur bancaire, ou au sein d’un cabinet de conseil.\n\nQualités personnelles\n\n• Rigueur, esprit d’analyse et capacité à proposer des solutions concrètes.\n\n• Autonomie, flexibilité et bonne gestion des priorités.\n\n• Sens du service, orientation client et souci de la qualité.\n\n• Aptitude au travail en équipe et excellentes compétences en communication.\n\n• Capacité à expliquer clairement des sujets techniques.\n\nLangues\n\n• Vous maîtrisez couramment le français et l’anglais, à l’oral comme à l’écrit.\n\n• Toute autre langue constitue un atout.\n\nLocalisation\n\n• Domicile en Suisse idéalement dans la région genevoise.\n\nNous remercions l’ensemble des candidats pour l’intérêt porté à notre Maison. Seuls les profils dont la candidature aura été retenue pour la suite du processus de recrutement seront contactés."
       },
+      "needsRetranslation": false,
       "location": "Switzerland",
       "canton": "GE",
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3165",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:08:58.316Z",
+      "crawledAt": "2026-12-20T21:36:26.131Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -377,6 +378,9 @@
       "jobReqId": "3165",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "collaborateur-trice-fiscalite-des-produits-et-investissements-edmond-de-rothschild-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "collaborateur-trice-fiscalite-des-produits-et-investissements-edmond-de-rothschild-ch"
@@ -388,9 +392,6 @@
           "collaborateur-trice-fiscalite-des-produits-et-investissements-edmond-de-rothschild-ch"
         ]
       },
-      "previousSlugs": [
-        "collaborateur-trice-fiscalite-des-produits-et-investissements-edmond-de-rothschild-ch"
-      ],
       "firstSeenAt": "2026-12-18T01:28:22.701Z",
       "salaryMin": 104500,
       "salaryMax": 183500,
@@ -406,7 +407,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T01:08:58.316Z",
+      "validThrough": "2027-03-16T21:36:26.131Z",
       "validThroughSource": "last-observed-window"
     }
   ]

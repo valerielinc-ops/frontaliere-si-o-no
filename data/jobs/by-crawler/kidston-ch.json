@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kidston-ch",
-  "assembledAt": "2026-12-20T11:01:23.761Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T21:50:58.549Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "kidston-ch-00fc418aecb7",
@@ -34,7 +34,7 @@
       "url": "https://kidston.ch/job/5442/junior-tester-50",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:00:29.496Z",
+      "crawledAt": "2026-12-20T21:50:48.950Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -90,7 +90,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:00:29.496Z",
+      "validThrough": "2027-03-08T21:50:48.950Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://kidston.ch/job/5460/ict-business-owner-iam",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:00:29.494Z",
+      "crawledAt": "2026-12-20T21:50:48.948Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -178,7 +178,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:00:29.494Z",
+      "validThrough": "2027-03-08T21:50:48.948Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -212,7 +212,7 @@
       "url": "https://kidston.ch/job/5464/mitarbeiter-in-projektierung-elektro",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:00:29.492Z",
+      "crawledAt": "2026-12-20T21:50:48.946Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -270,7 +270,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:00:29.492Z",
+      "validThrough": "2027-03-08T21:50:48.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -304,7 +304,7 @@
       "url": "https://kidston.ch/job/5465/mitarbeiter-in-planung-techn-kv",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:00:29.491Z",
+      "crawledAt": "2026-12-20T21:50:48.940Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -362,7 +362,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:00:29.491Z",
+      "validThrough": "2027-03-08T21:50:48.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -371,7 +371,7 @@
       "slugByLocale": {
         "it": "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-zurich",
         "en": "commercial-employee-survey-west-switzerland-temporary-kidston-people-gmbh-bern",
-        "de": "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-zurich",
+        "de": "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch",
         "fr": "collaborateur-trice-commercial-e-en-enquete-suisse-occidentale-temporaire-kidston-people-gmbh-bern"
       },
       "company": "Kidston People GmbH",
@@ -396,7 +396,7 @@
       "url": "https://kidston.ch/job/5470/kaufm-mitarbeiter-in-befragung",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:00:29.489Z",
+      "crawledAt": "2026-12-20T21:50:48.938Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -416,14 +416,12 @@
       "applyUrl": "https://kidston.ch/job/5470/kaufm-mitarbeiter-in-befragung",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
-        "kaufm-collaboratore-trice-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
-        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
-        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch",
-        "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-bern"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-zurich"
+        ],
         "it": [
           "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
           "kaufm-collaboratore-trice-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
@@ -433,15 +431,18 @@
         "en": [
           "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern"
         ],
-        "de": [
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch"
-        ],
         "fr": [
           "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern"
         ]
       },
+      "previousSlugs": [
+        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
+        "kaufm-collaboratore-trice-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
+        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
+        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch",
+        "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-bern",
+        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-zurich"
+      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-08T21:41:45.339Z",
       "salaryMin": 73500,
@@ -458,7 +459,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:00:29.489Z",
+      "validThrough": "2027-03-08T21:50:48.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -467,7 +468,7 @@
       "slugByLocale": {
         "it": "responsabile-senior-di-progetto-ict-iam-80-100-svizzera-settentrionale-bs-b-temporaneo-kidston-people-gmbh-zurich",
         "en": "senior-ict-project-manager-iam-80-100-northern-switzerland-bs-b-temporary-kidston-people-gmbh-bern-region",
-        "de": "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich",
+        "de": "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch",
         "fr": "chef-fe-de-projet-senior-ict-iam-80-100-suisse-du-nord-bs-b-temporaire-kidston-people-gmbh-bern-region"
       },
       "company": "Kidston People GmbH",
@@ -492,7 +493,7 @@
       "url": "https://kidston.ch/job/5472/senior-ict-projektleiter-in-iam-80-100",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:00:29.487Z",
+      "crawledAt": "2026-12-20T21:50:48.932Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -512,14 +513,12 @@
       "applyUrl": "https://kidston.ch/job/5472/senior-ict-projektleiter-in-iam-80-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
-        "senior-ict-responsabile-di-progetto-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
-        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
-        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch",
-        "responsabile-senior-di-progetto-ict-iam-80-100-svizzera-settentrionale-bs-b-temporaneo-kidston-people-gmbh-bern"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
+          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
+          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
+        ],
         "it": [
           "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
           "senior-ict-responsabile-di-progetto-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
@@ -529,15 +528,18 @@
         "en": [
           "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch"
         ],
-        "de": [
-          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
-          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
-          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch"
-        ],
         "fr": [
           "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
+        "senior-ict-responsabile-di-progetto-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
+        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
+        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch",
+        "responsabile-senior-di-progetto-ict-iam-80-100-svizzera-settentrionale-bs-b-temporaneo-kidston-people-gmbh-bern",
+        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
+      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-08T21:41:45.338Z",
       "salaryMin": 121500,
@@ -554,7 +556,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:00:29.487Z",
+      "validThrough": "2027-03-08T21:50:48.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -588,7 +590,7 @@
       "url": "https://kidston.ch/job/5477/devops-engineer-90-100",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:00:29.478Z",
+      "crawledAt": "2026-12-20T21:50:48.919Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -644,7 +646,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:00:29.478Z",
+      "validThrough": "2027-03-08T21:50:48.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -653,7 +655,7 @@
       "slugByLocale": {
         "it": "responsabile-di-progetto-software-60-80-svizzera-settentrionale-bs-b-a-tempo-determinato-kidston-people-gmbh-zurich",
         "en": "software-project-manager-60-80-northern-switzerland-basel-stadt-temporary-kidston-people-gmbh-zurich-region",
-        "de": "software-projektleiter-60-80-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich",
+        "de": "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch",
         "fr": "chef-de-projet-logiciel-60-80-suisse-septentrionale-bs-b-temporaire-kidston-people-gmbh-zurich-region"
       },
       "company": "Kidston People GmbH",
@@ -678,7 +680,7 @@
       "url": "https://kidston.ch/job/5478/software-projektleiter-60-80",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:00:29.475Z",
+      "crawledAt": "2026-12-20T21:50:48.916Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -698,11 +700,10 @@
       "applyUrl": "https://kidston.ch/job/5478/software-projektleiter-60-80",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch",
-        "software-projektleiter-60-80-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "software-projektleiter-60-80-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
+        ],
         "it": [
           "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch",
           "software-projektleiter-60-80-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
@@ -712,11 +713,12 @@
         ],
         "fr": [
           "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch"
-        ],
-        "de": [
-          "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch",
+        "software-projektleiter-60-80-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
+      ],
       "firstSeenAt": "2026-12-19T01:42:20.461Z",
       "salaryMin": 97200,
       "salaryMax": 165200,
@@ -732,7 +734,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:00:29.475Z",
+      "validThrough": "2027-03-19T21:50:48.916Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -766,7 +768,7 @@
       "url": "https://kidston.ch/job/5479/senior-it-pmo-hermes-testing",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T23:00:29.468Z",
+      "crawledAt": "2026-12-20T21:50:48.909Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -786,7 +788,9 @@
       "applyUrl": "https://kidston.ch/job/5479/senior-it-pmo-hermes-testing",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-19T01:42:20.448Z",
+      "previousSlugs": [
+        "senior-it-pmo-hermes-testing-zurich-region-temporar-zurich-region-kidston-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "senior-it-pmo-hermes-testing-zurich-region-temporar-zurich-region-kidston-ch-ch"
@@ -798,9 +802,7 @@
           "senior-it-pmo-hermes-testing-zurich-region-temporar-zurich-region-kidston-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "senior-it-pmo-hermes-testing-zurich-region-temporar-zurich-region-kidston-ch-ch"
-      ],
+      "firstSeenAt": "2026-12-19T01:42:20.448Z",
       "salaryMin": 121500,
       "salaryMax": 206500,
       "salarySource": "estimated",
@@ -815,7 +817,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:00:29.468Z",
+      "validThrough": "2027-03-19T21:50:48.909Z",
       "validThroughSource": "last-observed-window"
     }
   ]

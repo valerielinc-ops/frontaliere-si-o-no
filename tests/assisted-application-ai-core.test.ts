@@ -329,6 +329,20 @@ describe('fact gate', () => {
 });
 
 describe('application channel', () => {
+  it.each(['pdf', 'DOC', 'docx', 'odt', 'rtf'])('holds a direct %s document for channel review', (extension) => {
+    expect(classifyApplicationChannel({ applyUrl: `https://cdn.example.ch/bando.${extension}` })).toEqual({
+      type: 'unknown', label: 'Sconosciuto', email: '', applyUrl: '', host: '', requiresAccount: false, document: true,
+    });
+  });
+
+  it('keeps a verified application email when the apply URL is a PDF', () => {
+    expect(classifyApplicationChannel({
+      applyUrl: 'https://cdn.example.ch/bando.pdf',
+      postingText: 'Invia la candidatura a jobs@example.test',
+      applicationEmail: 'jobs@example.test',
+    })).toMatchObject({ type: 'email', email: 'jobs@example.test' });
+  });
+
   it('recognises the ATS behind the apply link', () => {
     expect(classifyApplicationChannel({ applyUrl: 'https://sunrise.wd3.myworkdayjobs.com/Sunrise/job/x/apply' })).toMatchObject({ type: 'workday', requiresAccount: true });
     expect(classifyApplicationChannel({ applyUrl: 'https://jobs.lever.co/tsmg/abc/apply' })).toMatchObject({ type: 'lever', requiresAccount: false });
@@ -1282,6 +1296,42 @@ describe('SuccessFactors anchor resolver and runner module identity agree', () =
 });
 
 describe('verified submission methods', () => {
+  const documents = [
+    'il modulo di partecipazione compilato e firmato in ogni sua parte secondo le istruzioni allegate al presente avviso',
+    'un curriculum aggiornato che descriva la formazione, le esperienze professionali e le mansioni svolte',
+    'una copia leggibile dei diplomi conseguiti e degli attestati relativi ai corsi di formazione continua',
+    'i certificati di lavoro che indichino la durata degli impieghi precedenti e il grado di occupazione',
+    'un estratto recente del casellario giudiziale rilasciato dall’autorità competente nel luogo di domicilio',
+    'una copia di un documento di identità valido e una dichiarazione firmata sulla disponibilità a iniziare il servizio',
+  ].join(', ');
+  const postalInstructions = 'dovranno pervenire alla Cancelleria comunale di Esempio, Via delle Prove 1, 6900 Esempio, in busta chiusa';
+  const longPostalInstruction = `Le candidature, corredate da ${documents}, ${postalInstructions}`;
+
+  it('keeps the full verified quote when the sealed envelope is requested late in a long sentence', () => {
+    const quote = `${longPostalInstruction}.`;
+    expect(quote.length).toBeGreaterThanOrEqual(600);
+    expect(quote.indexOf('in busta chiusa')).toBeGreaterThan(450);
+    const requirements = sanitizeRequirements({ submissionMethod: { method: 'postal', quote } });
+    expect(verifyQuotes(requirements, quote).submissionMethod).toMatchObject({ method: 'postal', quote });
+    const alteredQuote = quote.replace('Via delle Prove 1', 'Via delle Prove 2');
+    const altered = sanitizeRequirements({ submissionMethod: { method: 'postal', quote: alteredQuote } });
+    expect(verifyQuotes(altered, quote).submissionMethod).toMatchObject({ method: 'unknown', quote: '' });
+  });
+
+  it('rejects a long postal instruction with an alternative email address', () => {
+    const applicationEmail = 'concorsi@example.test';
+    const quote = `${longPostalInstruction} oppure all'indirizzo ${applicationEmail}.`;
+    const requirements = sanitizeRequirements({ applicationEmail, submissionMethod: { method: 'postal', quote } });
+    expect(verifyQuotes(requirements, quote).submissionMethod).toMatchObject({ method: 'unknown', quote: '' });
+  });
+
+  it('does not trust a postal classification when the envelope instruction is beyond the quote limit', () => {
+    const quote = `Le candidature, corredate da ${documents}, ${documents}, ${postalInstructions}.`;
+    expect(quote.indexOf('in busta chiusa')).toBeGreaterThan(1200);
+    const requirements = sanitizeRequirements({ submissionMethod: { method: 'postal', quote } });
+    expect(verifyQuotes(requirements, quote).submissionMethod).toMatchObject({ method: 'unknown', quote: '' });
+  });
+
   it('keeps literal paper instructions and clears a rejected email from the letterhead', () => {
     const submissionMethod = {
       method: 'postal',
@@ -1302,9 +1352,9 @@ describe('verified submission methods', () => {
   });
 
   it('sanitizes unknown methods and caps quoted fields', () => {
-    const raw = { method: 'fax', quote: 'x'.repeat(401), deadline: '  entro domani  ' };
+    const raw = { method: 'fax', quote: 'x'.repeat(1201), deadline: '  entro domani  ' };
     expect(sanitizeRequirements({ submissionMethod: raw }).submissionMethod).toMatchObject({
-      method: 'unknown', quote: 'x'.repeat(400), deadline: 'entro domani', photoQuote: '',
+      method: 'unknown', quote: 'x'.repeat(1200), deadline: 'entro domani', photoQuote: '',
     });
   });
 
