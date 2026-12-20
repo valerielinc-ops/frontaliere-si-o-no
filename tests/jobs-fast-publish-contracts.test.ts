@@ -8,11 +8,14 @@ import {
   buildFastLaneHubVisibleJobIdsByLocale,
   canonicalPathsForFastLaneJob,
   extractFirstPartyAssetUrls,
+  filterAssetDeferredOffers,
   hasGoogleAnalyticsRuntime,
   normalizeJobHtmlForParity,
+  prepareFastJobAssets,
   prepareOffloadedPages,
   previousJobSitemapEntriesToRemove,
   selectBatch,
+  validateFirstPartyAssets,
   validateFullBuildActiveJobAlternates,
   writeDryRunParityDiff,
 } from "../scripts/publish-jobs-fast.mjs";
@@ -125,6 +128,65 @@ describe("jobs fast-publish parity diagnostics", () => {
       expect(readFileSync(pageFile, "utf8")).toBe(html);
     } finally {
       vi.unstubAllEnvs();
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("jobs fast-publish missing assets", () => {
+  const receipt = {
+    pages: [
+      { id: "missing", path: "/offerta/" },
+      { id: "missing", path: "/en/offer/" },
+      { id: "healthy", path: "/altra-offerta/" },
+    ],
+    sitemapEntries: [{ id: "missing" }, { id: "healthy" }],
+    hubUpdates: [{ path: "/cerca-lavoro/" }],
+  };
+  function withAssets(root: string) {
+    const dist = join(root, "dist");
+    for (const page of receipt.pages) {
+      const file = join(dist, page.path, "index.html");
+      const slug = page.path === "/offerta/" ? "missing-card" : "known-card";
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, `<html><head><meta property="og:image" content="https://frontaliereticino.ch/og/jobs/${slug}.webp"></head></html>`);
+    }
+    return dist;
+  }
+
+  it.each([true, false])("validates the full-build OG fallback before admitting an offer (fallback available: %s)", async (available) => {
+    const root = mkdtempSync(join(tmpdir(), "jobs-fast-assets-"));
+    const request = vi.fn(async (url: URL) => new Response(null, {
+      status: url.pathname.endsWith("/missing-card.webp") ||
+        (!available && url.pathname.endsWith("/archive-landing-card.webp")) ? 404 : 200,
+    }));
+    try {
+      symlinkSync(resolve("scripts"), join(root, "scripts"), "dir");
+      const result = await prepareFastJobAssets(root, receipt, [], withAssets(root), join(root, "scratch"), true, request);
+      expect(request.mock.calls.some(([url]) => url.pathname === "/og/jobs/archive-landing-card.webp")).toBe(true);
+      expect(readFileSync(join(result.offloadedDist, "offerta/index.html"), "utf8"))
+        .toContain("https://cdn.frontaliereticino.ch/og/jobs/archive-landing-card.webp");
+      const eligible = filterAssetDeferredOffers(receipt, result.deferredIds);
+      expect([...result.deferredIds]).toEqual(available ? [] : ["missing"]);
+      expect(eligible.pages).toEqual(available ? receipt.pages : [receipt.pages[2]]);
+      expect(eligible.sitemapEntries).toEqual(available ? receipt.sitemapEntries : [receipt.sitemapEntries[1]]);
+      expect(eligible.hubUpdates).toEqual(available ? receipt.hubUpdates : []);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it.each(["index.css", "index-entry.js"])("blocks the batch when the shared %s is unavailable", async (asset) => {
+    const root = mkdtempSync(join(tmpdir(), "jobs-fast-assets-"));
+    try {
+      const dist = withAssets(root);
+      writeFileSync(join(dist, "offerta/index.html"), asset.endsWith(".css")
+        ? `<link rel="stylesheet" href="/assets/${asset}">`
+        : `<script src="/assets/${asset}"></script>`);
+      await expect(validateFirstPartyAssets(receipt, dist, async (url: URL) =>
+        new Response(null, { status: url.pathname.startsWith("/assets/") ? 404 : 200 })))
+        .rejects.toThrow(`/assets/${asset} HTTP 404`);
+    } finally {
       rmSync(root, { recursive: true, force: true });
     }
   });
