@@ -18,6 +18,7 @@
 // `npm ci`. Importing slugify from crawler-template.mjs would pull in
 // ./prospector/public-fetch-policy.mjs -> npm `undici` and kill that observer
 // at module load. Guarded by scripts/ci/check-dependency-free-import-closure.mjs.
+import { decode } from 'html-entities';
 import { slugify } from './slugify.mjs';
 
 export const OFCT_REGIONS = [
@@ -27,18 +28,8 @@ export const OFCT_REGIONS = [
   { key: 'biasca-e-valli', name: 'Biasca e Valli', url: 'https://www.ofct.ch/biasca-e-valli/' },
 ];
 
-function decodeEntities(str = '') {
-  return String(str || '')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0?39;|&apos;/g, "'")
-    .replace(/&nbsp;/g, ' ');
-}
-
 function textify(html = '') {
-  return decodeEntities(String(html || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  return decode(String(html || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 }
 
 /**

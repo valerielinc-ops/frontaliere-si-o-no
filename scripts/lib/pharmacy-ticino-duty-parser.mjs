@@ -8,6 +8,7 @@
  * starts. The last row is intentionally not emitted until a following boundary
  * exists. This avoids inventing an expiry when the source page is truncated.
  */
+import { decode } from 'html-entities';
 import { localDateTimeToIso } from '../../services/pharmacies/time.mjs';
 import { slugify } from './crawler-template.mjs';
 import { OFCT_REGIONS } from './pharmacy-ticino-parser.mjs';
@@ -15,18 +16,8 @@ import { OFCT_REGIONS } from './pharmacy-ticino-parser.mjs';
 const DUTY_TABLE_ID = 'tabella_mese_corrente_compatta';
 const MISSING_BOUNDARY = Symbol('missingBoundary');
 
-function decodeEntities(str = '') {
-  return String(str || '')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0?39;|&apos;/g, "'")
-    .replace(/&nbsp;/g, ' ');
-}
-
 function textify(html = '') {
-  return decodeEntities(String(html || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  return decode(String(html || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 }
 
 function escapeRegExp(value) {
@@ -157,7 +148,7 @@ export function markDutyConflicts(duties) {
   return duties.map((duty) => conflicts.has(duty.id) ? { ...duty, status: 'conflicting' } : duty);
 }
 
-export function buildPharmacyDuties(html, region, fetchedAt, pharmacyIds = new Set()) {
+export function buildPharmacyDuties(html, region, fetchedAt, pharmacyIds = new Set(), { includeIdentity = false } = {}) {
   const parsed = parsePharmacyDutyRows(html);
   const warnings = [...parsed.warnings];
   const duties = [];
@@ -199,6 +190,7 @@ export function buildPharmacyDuties(html, region, fetchedAt, pharmacyIds = new S
     duties.push({
       id: `ti-duty-${region.key}-${row.startsAt}-${pharmacyId}`.replace(/[^a-zA-Z0-9_-]/g, '-'),
       pharmacyId,
+      ...(includeIdentity ? { _sourceIdentity: { name: row.name, city: row.city, postalCode: row.postalCode } } : {}),
       coverageType: 'region',
       coverageName: region.name,
       startsAt: row.startsAt,
