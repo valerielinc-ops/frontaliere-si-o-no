@@ -16,7 +16,7 @@ import {
   validateLoopRegistry,
   loadLoopPolicyForRun,
 } from '../lib/loop-fleet-contract.mjs';
-import { buildLoopOutcomeCandidate } from '../lib/loop-fleet-outcome.mjs';
+import { buildValidatedLoopOutcome } from '../lib/loop-fleet-outcome.mjs';
 import { readL7ActiveExperiments } from './export-l7-experiment-outcomes.mjs';
 
 export const LOOP_ID = 'L7';
@@ -641,7 +641,7 @@ function buildExperimentOutcome({ source, verdict, policy, registry, plan, now }
   };
   const explicitIndependent = source?.independent === true;
   // A source-owned `independent` flag and ledger metadata are not enough to
-  // promote an outcome. The common outcome builder verifies the direct
+  // promote an outcome. The validated common builder verifies the direct
   // candidate/source/decision chain when the source supplies it.
   const outcomeEvidence = object(source?.outcomeProvenance) ? source.outcomeProvenance : null;
   const ledgerStatus = outcomeLedgerStatus(outcomeSnapshot);
@@ -662,7 +662,7 @@ function buildExperimentOutcome({ source, verdict, policy, registry, plan, now }
     : (outcomeSnapshot.quality === 'stale'
       ? 'stale'
       : (outcomeSnapshot.quality === 'unmeasurable' ? 'unmeasurable' : 'partial'));
-  const outcome = buildLoopOutcomeCandidate({
+  const outcome = buildValidatedLoopOutcome({
     registry,
     loopId: LOOP_ID,
     quality: status,
