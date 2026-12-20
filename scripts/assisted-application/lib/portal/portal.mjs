@@ -16681,6 +16681,79 @@ export async function submitViaPortal(ctx) {
             && !targetStage.prefinal
             && (targetEntryBound || !['receipt', 'review_navigation', 'final_review', 'posting_mismatch'].includes(targetStage.kind));
         };
+        const workdayActionGuard = async (targetPage, action, actionInfo = {}, { allowApplicationEntry = false } = {}) => {
+          if (!isWorkdayTenantUrl(ctx.applyUrl)) return { allow: true };
+          const targetUrl = targetPage.url();
+          const currentSnapshot = await extractFields(targetPage, NAVIGATION).catch(() => null);
+          if (!currentSnapshot || currentSnapshot.url !== targetUrl) return { allow: false };
+          const stageSnapshot = { ...currentSnapshot, text: await pageText(targetPage) };
+          const stageOptions = {
+            applyUrl: ctx.applyUrl,
+            postingUrl,
+            sourceProtocol,
+            postingEntry: enteredFromMatchingPosting,
+            applicationEntryUrl,
+            applicationEntryProven: enteredThroughApplicationEntry,
+            workdayStepContinuity,
+            ...stageEntryProvenance(targetUrl),
+            job: ctx.job,
+            url: targetUrl,
+          };
+          let stage = applicationStage(stageSnapshot, stageOptions);
+          if (!workdayStepContinuity && stage.kind === 'form') {
+            workdayStepContinuity = workdayApplicationStepProof(currentSnapshot, {
+              url: targetUrl,
+              applyUrl: ctx.applyUrl,
+              postingUrl,
+            });
+            if (!workdayStepContinuity) return { allow: false };
+            stage = applicationStage(stageSnapshot, { ...stageOptions, workdayStepContinuity });
+          }
+          if (stage.kind === 'application_start' && allowApplicationEntry
+            && isWorkdayJobRouteBound(targetUrl, ctx.applyUrl)) return { allow: true };
+          const matchesLiveControl = (expected) => Boolean(expected
+            && actionInfo.id === expected.id
+            && actionInfo.documentInstance === expected.documentInstance
+            && actionInfo.controlInstance === expected.controlInstance
+            && actionInfo.formId === expected.formId
+            && actionInfo.formInstance === expected.formInstance
+            && actionInfo.frame === expected.frame
+            && actionInfo.frameUrl === expected.frameUrl
+            && actionInfo.pageUrl === expected.pageUrl);
+          const actionUrl = action.action === 'goto'
+            ? String(action.value || '')
+            : String(actionInfo.href || '');
+          if (stage.kind === 'review_navigation' && stage.destination
+            && ['click', 'goto'].includes(action.action)
+            && (action.action === 'goto' || matchesLiveControl(stage.control))) {
+            let sameDestination = false;
+            try {
+              sameDestination = new URL(actionUrl, targetUrl).href === new URL(stage.destination, targetUrl).href;
+            } catch { /* Unparseable destinations are not runner-owned routes. */ }
+            if (!sameDestination) return { allow: false };
+            try {
+              await targetPage.goto(stage.destination, { waitUntil: 'domcontentloaded' });
+              return { allow: true, handled: true };
+            } catch {
+              return { allow: false };
+            }
+          }
+          if (stage.kind !== 'form' || stage.workdayStepContinuation !== true
+            || !workdayStepContinuity || action.action !== 'click' && action.action !== 'press'
+            || action.action === 'press' && action.value !== 'Enter'
+            || workdayStepControlIntent({ text: String(actionInfo.name || '') }) !== 'next'
+            || !matchesLiveControl(stage.control)) return { allow: false };
+          try {
+            await clickWorkdayStepNext(targetPage, stage.control, {
+              applyUrl: ctx.applyUrl,
+              postingUrl,
+              continuity: workdayStepContinuity,
+            });
+            return { allow: true, handled: true };
+          } catch {
+            return { allow: false };
+          }
+        };
         agent = await completeWithAgent({
           page,
           context,
@@ -16696,6 +16769,7 @@ export async function submitViaPortal(ctx) {
           maxRuntimeMs: Math.max(1, agentDeadline - Date.now()),
           navigationEnabled: autonomousNavigation,
           allowApplicationEntry: canOpenApplicationEntry,
+          workdayActionGuard,
           posting: {
             title: String(ctx.job?.title || ''),
             company: String(ctx.job?.company || ctx.job?.organization || ''),
