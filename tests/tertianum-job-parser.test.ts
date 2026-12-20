@@ -77,6 +77,24 @@ describe('Tertianum route locality stays bound to the detail title and official 
     });
   });
 
+  it('reconstructs Zürich 8053 from Tertianum’s exact source route pair', async () => {
+    const title = 'Assistentin / Assistent Gesundheit und Soziales EBA ODER Pflegehelferin / Pflegehelfer SRK 60-80%';
+    const url = 'https://jobs.tertianum.ch/job/Z%C3%BCrich-Assistentin-Assistent-Gesundheit-und-Soziales-EBA-ODER-Pflegehelferin-Pflegehelfer-SRK-60-80-Z%C3%BCri-8053/1258796501/';
+    const sitemap = `<urlset><url><loc>${url}</loc></url></urlset>`;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, {
+      [url]: detailHtml(title),
+    })));
+    const jobs = await fetchAllTertianumJobs();
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0]).toMatchObject({
+      location: 'Zürich', addressLocality: 'Zürich', canton: 'ZH', postalCode: '8053',
+    });
+    const facts = buildJobPostingFacts(jobs[0], 'de');
+    expect(facts.jobLocation.address).toMatchObject({
+      addressLocality: 'Zürich', addressRegion: 'ZH', addressCountry: 'CH', postalCode: '8053',
+    });
+  });
+
   it('matches the exact multi-hyphen detail title before choosing the city boundary', () => {
     expect(parseTertianumUrlMetadata(
       'https://jobs.tertianum.ch/job/Horgen-Directeur-de-projet-clinique-ZH-8810/1234567/',
