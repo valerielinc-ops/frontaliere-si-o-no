@@ -381,7 +381,7 @@ export function parseHilconaDetailHtml(html) {
       ? 'LI'
       : /\bDeutschland\b/i.test(mapRoute)
         ? 'DE'
-        : /\bÖsterreich\b/i.test(mapRoute)
+        : /(?<![\p{L}\p{N}])Österreich(?![\p{L}\p{N}])/iu.test(mapRoute)
           ? 'AT'
           : '';
 
