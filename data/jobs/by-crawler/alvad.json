@@ -8,9 +8,9 @@
       "slug": "stage-52-settimane-alvad-locarno",
       "slugByLocale": {
         "it": "stage-52-settimane-alvad-locarno",
-        "en": "stage-52-settimane-alvad-locarno",
-        "de": "stage-52-settimane-alvad-locarno",
-        "fr": "stage-52-settimane-alvad-locarno"
+        "en": "stage-52-weeks-alvad-locarno",
+        "de": "phase-52-wochen-alvad-locarno",
+        "fr": "etape-52-semaines-alvad-locarno"
       },
       "company": "ALVAD",
       "companyKey": "alvad",
@@ -67,16 +67,27 @@
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:36:43.118Z"
+      "firstSeenAt": "2026-12-20T09:36:43.118Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "stage-52-settimane-alvad-locarno"
+        ],
+        "de": [
+          "stage-52-settimane-alvad-locarno"
+        ],
+        "fr": [
+          "stage-52-settimane-alvad-locarno"
+        ]
+      }
     },
     {
       "id": "alvad-a32b0d9be321bdce",
       "slug": "impiegata-o-amministrativa-o-grado-d-impiego-80-100-alvad-locarno",
       "slugByLocale": {
         "it": "impiegata-o-amministrativa-o-grado-d-impiego-80-100-alvad-locarno",
-        "en": "impiegata-o-amministrativa-o-grado-d-impiego-80-100-alvad-locarno",
-        "de": "impiegata-o-amministrativa-o-grado-d-impiego-80-100-alvad-locarno",
-        "fr": "impiegata-o-amministrativa-o-grado-d-impiego-80-100-alvad-locarno"
+        "en": "employee-administrative-or-employment-rate-80-100-alvad-locarno",
+        "de": "arbeitnehmer-verwaltungskraft-oder-beschaftigungsquote-80-100-alvad-locarno",
+        "fr": "employe-administratif-ou-taux-d-emploi-80-100-alvad-locarno"
       },
       "company": "ALVAD",
       "companyKey": "alvad",
@@ -131,7 +142,18 @@
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:36:43.117Z"
+      "firstSeenAt": "2026-12-20T09:36:43.117Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "impiegata-o-amministrativa-o-grado-d-impiego-80-100-alvad-locarno"
+        ],
+        "de": [
+          "impiegata-o-amministrativa-o-grado-d-impiego-80-100-alvad-locarno"
+        ],
+        "fr": [
+          "impiegata-o-amministrativa-o-grado-d-impiego-80-100-alvad-locarno"
+        ]
+      }
     }
   ]
 }
