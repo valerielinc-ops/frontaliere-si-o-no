@@ -259,9 +259,9 @@ describe('expired route evidence', () => {
     const sgPath = emittedRoutePath('it', 'SG', slug);
 
     expect(archiveOwnedRoutePath({ locale: 'it', slug, path: agPath, archive, identityRecorded: true }))
-      .toBe(agPath);
+      .toBe(`${agPath}/`);
     expect(archiveOwnedRoutePath({ locale: 'it', slug, path: sgPath, archive, identityRecorded: true }))
-      .toBe(sgPath);
+      .toBe(`${sgPath}/`);
   });
 
   it('converts a complete legacy scalar owner to the canonical path-keyed list at archive normalization', () => {

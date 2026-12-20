@@ -33,7 +33,8 @@ describe('expired slice overflow', () => {
     expect(source).toContain('const routeAwarePaths = sweepTask.routePaths ? { ...sweepTask.routePaths } : { ...trackedPaths };');
     expect(source).toContain('blocked: !owner && expiredArchiveOwners.hasClaim(slug)');
     expect(source).toContain('if (expiredArchiveOwners.hasRouteClaim(path)) return expiredArchiveOwners.matchesRoute(job, path);');
-    expect(source).toContain('&& (pathScopedArchiveRoute');
+    expect(source).toContain('&& !expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, archiveRoute)');
+    expect(source).toContain('archiveOwnedRoutePath({ locale: routeLocale, slug, path: routePath, archive: ejData');
     expect(source).toContain('if (!sweepTask.pathScoped');
     expect(source).toContain('if (expiredArchiveOwners.pathScopedRoutes(slug).length > 0) expiredSlugs.push(slug);');
     expect(source).toContain('expiredRouteOwnedByAnotherArchive(demandLocale, demandPath, ejData)');
