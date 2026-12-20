@@ -65,7 +65,14 @@ describe('report panel provenance', () => {
   );
   it('derives Ticino counts and salary averages from the same raw observation panel in four locales', async () => {
     const pages = await emit([
+      { ...job, id: 'reported-0', expiredAt: 'archive-marker' },
       ...Array.from({ length: 3 }, (_, i) => ({ ...job, id: `reported-${i}` })),
+      { ...job, id: 'reported-0', salaryMin: 180000, salaryMax: 220000 },
+      {
+        ...job,
+        id: 'reported-retired',
+        sourceUrl: 'https://www.air-zermatt.ch/en/service/vacancies/paramedic-with-some-airport-duty-100-571',
+      },
       { ...job, company: 'Estimated employer', salarySource: 'estimated', salaryMin: 200000, salaryMax: 300000 },
       { ...job, company: 'Unknown employer', salarySource: 'existing' },
       { ...job, canton: 'ZH', company: 'Zurich employer' },

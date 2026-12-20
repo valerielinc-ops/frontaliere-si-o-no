@@ -3,9 +3,15 @@ import { readJsonFile } from '../../scripts/lib/read-large-json.mjs';
 import path from 'node:path';
 import { isReportedAnnualChfSalary, type SalaryCarrier } from './realSalaryMedian';
 import { DatasetReadError } from './readJobsDatasetStrict';
+import { selectLiveListingInventory } from '../../scripts/lib/active-job-liveness.mjs';
 
 export interface ReportJob extends SalaryCarrier {
   id?: string;
+  slug?: string;
+  url?: string;
+  expiredAt?: string;
+  sourceUrl?: string;
+  sourceIdentity?: string;
   canton?: string;
   company?: string;
   location?: string;
@@ -49,15 +55,16 @@ export function loadReportJobPanel(rootDir: string, year: number): ReportJob[] |
     throw new DatasetReadError('report-job-panel', file, err);
   }
   if (!Array.isArray(raw) || !raw.every(isReportJob)) return null;
-  return raw.filter((job) => isReportYearJob(job, year));
+  return selectLiveListingInventory(raw.filter((job) => isReportYearJob(job, year)));
 }
 
 /** Runtime JSON is untrusted even when the build's TypeScript callers are typed. */
 function isReportJob(value: unknown): value is ReportJob {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
   const row = value as Record<string, unknown>;
-  const textFields = ['id', 'canton', 'company', 'location', 'sector', 'currency',
-    'datePosted', 'postedDate', 'salarySource', 'salaryPeriod'];
+  const textFields = ['id', 'slug', 'url', 'expiredAt', 'sourceUrl', 'sourceIdentity',
+    'canton', 'company', 'location', 'sector', 'currency', 'datePosted', 'postedDate',
+    'salarySource', 'salaryPeriod'];
   if (textFields.some((key) => row[key] != null && typeof row[key] !== 'string')) return false;
   if (['salaryMin', 'salaryMax'].some((key) => row[key] != null && typeof row[key] !== 'number')) return false;
   if (row.baseSalary != null) {

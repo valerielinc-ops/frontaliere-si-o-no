@@ -57,6 +57,7 @@ import { extractTsStringArray } from './lib/ts-array-extract.mjs';
 // build graph via build-plugins' own imports).
 import { TI_LEGACY_CITY_HUB_KEYS, CITY_HUB_DISPLAY_NAME, jobMatchesCity } from '../build-plugins/cityJobsHub.ts';
 import { resolveJobCanton } from '../build-plugins/shared/cantonSection.ts';
+import { selectLiveListingInventory } from './lib/active-job-liveness.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -136,8 +137,9 @@ async function main() {
   // ─── Cross-check live job inventory (same resolveJobCanton +
   // jobMatchesCity + matchProfession the professionCityLandings.ts floor
   // gate will use) ──────────────────────────────────────────────────────
-  const jobs = loadJobs();
-  const tiJobs = jobs.filter((job) => resolveJobCanton(job) === 'TI');
+  const tiJobs = selectLiveListingInventory(
+    loadJobs().filter((job) => resolveJobCanton(job) === 'TI'),
+  );
   const jobCountByCombo = new Map(); // "profession|city" -> count
   for (const job of tiJobs) {
     const id = matchProfession(String(job.title || ''));

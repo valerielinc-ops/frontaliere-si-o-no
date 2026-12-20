@@ -1,6 +1,7 @@
 import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { readJobsArrayStrict } from './shared/readJobsDatasetStrict';
+import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 /**
  * Build-time aggregator for the profession landings (AE-3 template B).
  *
@@ -49,6 +50,9 @@ import { CULINARY_ROLE_TITLE } from '../scripts/lib/culinary-role.mjs';
 interface JobRecord {
   id?: string;
   slug?: string;
+  expiredAt?: string;
+  sourceUrl?: string;
+  sourceIdentity?: string;
   slugByLocale?: Partial<Record<ProfessionLocale, string>>;
   title?: string;
   titleByLocale?: Partial<Record<ProfessionLocale, string>>;
@@ -502,7 +506,9 @@ export function aggregateProfessionJobs(
   if (_snapshotCache && _cacheRootDir === rootDir) return _snapshotCache;
 
   const allJobs = loadJobs(rootDir);
-  const jobs = allJobs.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI');
+  const jobs = selectLiveListingInventory(
+    allJobs.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI'),
+  );
   const out = {} as Record<ProfessionId, ProfessionJobsSnapshot>;
   for (const id of PROFESSION_IDS) {
     out[id] = buildSnapshotForProfession(jobs, PROFESSION_MATCHERS[id], now, true);
@@ -604,7 +610,7 @@ export function aggregateProfessionJobsByCanton(
 ): Record<string, Record<AnyProfessionId, ProfessionJobsSnapshot>> {
   if (_cantonSnapshotCache && _cantonCacheRootDir === rootDir) return _cantonSnapshotCache;
 
-  const allJobs = loadJobs(rootDir);
+  const allJobs = selectLiveListingInventory(loadJobs(rootDir));
   const byCanton = new Map<string, JobRecord[]>();
   for (const job of allJobs) {
     const key = jobCantonUrlKey(job);
@@ -680,12 +686,12 @@ export function aggregateProfessionJobsByCity(
 
   const out = {} as Record<CityHubKey, Record<ProfessionId, ProfessionJobsSnapshot>>;
   for (const def of PROFESSION_CITY_DEFS) {
-    const cantonJobs = allJobs.filter(
-      (job) => resolveJobCanton(job as { canton?: string; location?: string }) === def.cantonUrlKey,
-    );
-    const cityJobs = def.isTi
-      ? cantonJobs.filter((job) => jobMatchesCity(job, def.key))
-      : cantonJobs.filter((job) => jobMatchesChCity(job, def.display));
+    const cityJobs = selectLiveListingInventory(allJobs.filter((job) => (
+      resolveJobCanton(job as { canton?: string; location?: string }) === def.cantonUrlKey
+      && (def.isTi
+        ? jobMatchesCity(job, def.key)
+        : jobMatchesChCity(job, def.display))
+    )));
     const perProfession = {} as Record<ProfessionId, ProfessionJobsSnapshot>;
     for (const id of PROFESSION_IDS) {
       // `includeAllJobs`: the city landing names its real offers

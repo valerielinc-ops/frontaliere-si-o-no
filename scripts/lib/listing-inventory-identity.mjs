@@ -11,3 +11,17 @@ export function listingInventoryId(job) {
   // fallback identity so explicit IDs/slugs and dedup equivalence are retained.
   return `listing-${bytesToHex(sha256(new TextEncoder().encode(`${company}-${title}`)))}`;
 }
+
+/** Keep the first eligible source row for each stable listing identity. */
+export function dedupeListingInventoryById(jobs) {
+  const selected = [];
+  const seen = new Set();
+  for (const job of Array.isArray(jobs) ? jobs : []) {
+    if (!job || typeof job !== 'object' || Array.isArray(job)) continue;
+    const id = listingInventoryId(job);
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    selected.push(job);
+  }
+  return selected;
+}

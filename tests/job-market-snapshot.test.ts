@@ -36,6 +36,7 @@ import {
 import {
   bucketHistoryByMonth,
   bucketHistoryByWeek,
+  buildActiveJobsPool,
   buildWeeklyTrendSeries,
   generateJobMarketSnapshotPages,
   generateSectorSnapshotPages,
@@ -134,6 +135,56 @@ function buildMultiWeekHistory(): any[] {
   }
   return entries;
 }
+
+describe('active job market snapshot inventory', () => {
+  it('filters retired and expired records before stable-ID deduplication', () => {
+    const expiredDuplicate = {
+      id: 'stable-market-job',
+      slug: 'expired-market-route',
+      title: 'Infermiere',
+      company: 'EOC',
+      expiredAt: 'expired-by-archive',
+    };
+    const expiredFlagDuplicate = {
+      id: 'stable-flagged-job',
+      slug: 'expired-flagged-route',
+      title: 'Medico',
+      company: 'Ospedale',
+      expired: true,
+    };
+    const survivor = {
+      id: 'stable-market-job',
+      slug: 'live-market-route',
+      title: 'Infermiere',
+      company: 'EOC',
+      crawlerMissStreak: 2,
+    };
+    const flaggedSurvivor = {
+      id: 'stable-flagged-job',
+      slug: 'live-flagged-route',
+      title: 'Medico',
+      company: 'Ospedale',
+    };
+    const retiredUrl = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
+    const retired = {
+      id: 'retired-market-job',
+      slug: 'retired-market-route',
+      title: 'Paramedico',
+      company: 'Air Zermatt',
+      sourceUrl: retiredUrl,
+    };
+    const duplicateSurvivor = { ...survivor, slug: 'older-live-route' };
+
+    expect(buildActiveJobsPool([
+      expiredDuplicate,
+      expiredFlagDuplicate,
+      retired,
+      survivor,
+      flaggedSurvivor,
+      duplicateSurvivor,
+    ])).toEqual([survivor, flaggedSurvivor]);
+  });
+});
 
 // ── Slug tables / path builders ─────────────────────────
 

@@ -40,6 +40,7 @@ import { buildBridgeBreadcrumbLd, JOBS_SECTION_LABEL } from './shared/bridgeBrea
 import { renderCantonSeoProse, buildCantonSeoProseFaqItems, type CantonSeoLocale } from './shared/cantonSeoProse';
 import { isSliceFile } from '../scripts/lib/crawler-slice-files.mjs';
 import { isHeldFromPublication } from '../scripts/lib/translation-publication-hold.mjs';
+import { activeJobLivenessExclusionReason } from '../scripts/lib/active-job-liveness.mjs';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import type { Locale } from '../services/i18n';
 import { inlineScriptJson } from './shared/inlineJsonScript';
@@ -233,6 +234,7 @@ function loadCompanyCantonAvailability(rootDir: string): CompanyCantonAvailabili
           ? (parsed as { jobs: Array<Record<string, unknown>> }).jobs
           : [];
       for (const job of jobs) {
+        if (activeJobLivenessExclusionReason(job) !== null) continue;
         const company = String(job.company || '').trim();
         if (!company) continue;
         // A job held out of publication for translation (agency admission

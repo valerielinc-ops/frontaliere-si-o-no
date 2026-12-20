@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { isListingInventoryJob, normalizeListingIdentity, selectJobBoardInventory } from '../services/jobBoardInventory';
+import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
 
 const valid = { id: 'one', title: 'Ingegnere', company: 'Esempio SA', canton: 'ZH', location: 'Zürich' };
 
@@ -39,5 +40,13 @@ describe('shared job listing eligibility', () => {
     expect(jobs).toHaveLength(4);
     expect(selectJobBoardInventory([], 'ZH')).toEqual([]);
     expect(selectJobBoardInventory([{ ...valid, canton: 'BL' }, { ...valid, id: 'bs', canton: 'BS' }], 'BASILEA')).toHaveLength(2);
+  });
+
+  it('deduplicates a national inventory by stable ID while preserving first-row ownership', () => {
+    const first = { ...valid, id: 'stable-job', canton: 'TI' };
+    const duplicate = { ...first, slug: 'older-route', canton: 'ZH', location: 'Zürich' };
+    const survivor = { ...valid, id: 'other-job', canton: 'GR' };
+
+    expect(dedupeListingInventoryById([first, duplicate, survivor])).toEqual([first, survivor]);
   });
 });

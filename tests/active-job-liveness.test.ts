@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import {
+  activeJobLivenessExclusionReason,
+  selectLiveListingInventory,
+} from '../scripts/lib/active-job-liveness.mjs';
+
+const RETIRED_SOURCE_URL =
+  'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
+
+describe('shared active listing inventory', () => {
+  it('filters retired and expired rows before stable-ID deduplication while retaining crawler grace', () => {
+    const expiredDuplicate = {
+      id: 'stable-live-id',
+      title: 'Infermiere',
+      company: 'EOC',
+      expiredAt: 'expired-by-archive',
+    };
+    const activeSurvivor = {
+      id: 'stable-live-id',
+      title: 'Infermiere',
+      company: 'EOC',
+      crawlerMissStreak: 2,
+    };
+    const retired = {
+      id: 'retired-id',
+      title: 'Paramedico',
+      company: 'Air Zermatt',
+      sourceUrl: RETIRED_SOURCE_URL,
+    };
+    const duplicateSurvivor = { ...activeSurvivor, slug: 'older-route' };
+    const otherLive = { id: 'other-live-id', title: 'Tecnico', company: 'Altra SA' };
+
+    expect(activeJobLivenessExclusionReason(expiredDuplicate)).toBe('expired');
+    expect(activeJobLivenessExclusionReason(retired)).toBe('retired');
+    expect(activeJobLivenessExclusionReason(activeSurvivor)).toBeNull();
+    expect(selectLiveListingInventory([
+      expiredDuplicate,
+      retired,
+      activeSurvivor,
+      duplicateSurvivor,
+      otherLive,
+    ])).toEqual([activeSurvivor, otherLive]);
+  });
+
+  it('routes both downstream opportunity aggregators through the shared inventory selector', () => {
+    const locationGapMiner = fs.readFileSync(
+      new URL('../scripts/mine-search-location-gaps.mjs', import.meta.url),
+      'utf8',
+    );
+    const keywordOpportunityMiner = fs.readFileSync(
+      new URL('../scripts/profession-keyword-opportunities.mjs', import.meta.url),
+      'utf8',
+    );
+    const sectorCoverageMonitor = fs.readFileSync(
+      new URL('../scripts/monitor-sector-coverage.mjs', import.meta.url),
+      'utf8',
+    );
+    const sectorPagePlugin = fs.readFileSync(
+      new URL('../build-plugins/jobSectorPagesPlugin.ts', import.meta.url),
+      'utf8',
+    );
+    const relatedSearchPlugin = fs.readFileSync(
+      new URL('../build-plugins/relatedSearchClustersPlugin.ts', import.meta.url),
+      'utf8',
+    );
+    const jobsSeoPlugin = fs.readFileSync(
+      new URL('../build-plugins/jobsSeoPagesPlugin.ts', import.meta.url),
+      'utf8',
+    );
+
+    expect(locationGapMiner).toMatch(/selectLiveListingInventory\(\s*loadJobs\(\)\.filter\(\(job\) => resolveJobCanton\(job\) === 'TI'\)/);
+    expect(keywordOpportunityMiner).toContain('selectLiveListingInventory(loadJobs())');
+    expect(sectorCoverageMonitor).toMatch(/selectLiveListingInventory\(\s*jobs\.filter\(\(job\) => resolveJobCanton\(job\) === 'TI'\)/);
+    expect(sectorPagePlugin).toMatch(/jobs = selectLiveListingInventory\(\s*jobs\.filter\(\(job\) => sharedResolveJobCanton\(job\) === 'TI'\)/);
+    expect(relatedSearchPlugin).toMatch(/return selectLiveListingInventory\(Array\.isArray\(raw\) \? raw as RawJob\[\] : \[\]\)/);
+    expect(jobsSeoPlugin).toMatch(/const exclusionReason = activeJobDetailInventoryExclusionReason\(rawJob\);[\s\S]*?const stableId = listingInventoryId\(rawJob\);[\s\S]*?seenActiveJobIds\.add\(stableId\)/);
+  });
+});

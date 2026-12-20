@@ -327,6 +327,50 @@ describe('companyHubBridgePlugin — legacy aliases stay canton-scoped', () => {
     }
   });
 
+  it('excludes stale and retired crawler rows from the nearest-canton live count', async () => {
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'company-hub-live-count-test-'));
+    tmpDirs.push(rootDir);
+    const crawlerDir = path.join(rootDir, 'data', 'jobs', 'by-crawler');
+    fs.mkdirSync(crawlerDir, { recursive: true });
+    fs.mkdirSync(path.join(rootDir, 'dist'), { recursive: true });
+    fs.writeFileSync(path.join(crawlerDir, 'fixture-crawler.json'), JSON.stringify({
+      jobs: [
+        { id: 'live-1', company: 'Fixture Corp', companyKey: 'fixture-corp', canton: 'BE' },
+        { id: 'expired-1', company: 'Fixture Corp', companyKey: 'fixture-corp', canton: 'BE', expiredAt: 'archived' },
+        {
+          id: 'retired-1',
+          company: 'Fixture Corp',
+          companyKey: 'fixture-corp',
+          canton: 'BE',
+          sourceUrl: 'https://www.air-zermatt.ch/en/service/vacancies/paramedic-with-some-airport-duty-100-571',
+        },
+      ],
+    }));
+    fs.mkdirSync(path.join(rootDir, 'data'), { recursive: true });
+    fs.writeFileSync(path.join(rootDir, 'data', 'gsc-company-hubs.json'), JSON.stringify({
+      hubs: [{
+        locale: 'it',
+        companySlug: 'fixture-corp',
+        url: 'https://frontaliereticino.ch/cerca-lavoro-ticino/azienda-fixture-corp/',
+        kind: 'unmatched',
+        displayName: 'Fixture Corp',
+        jobCount: 0,
+      }],
+    }));
+
+    const plugin = companyHubBridgePlugin(rootDir) as unknown as {
+      closeBundle: { handler: () => Promise<void> };
+    };
+    await plugin.closeBundle.handler();
+
+    const html = fs.readFileSync(
+      path.join(rootDir, 'dist', 'cerca-lavoro-ticino', 'azienda-fixture-corp', 'index.html'),
+      'utf8',
+    );
+    expect(html).toContain('1 annuncio');
+    expect(html).not.toContain('3 annunci');
+  });
+
   it('does not replace an empty canton filter with the Switzerland-wide employer profile', async () => {
     const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'company-hub-profile-alias-test-'));
     tmpDirs.push(rootDir);

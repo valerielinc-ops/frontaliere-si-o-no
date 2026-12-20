@@ -1,7 +1,6 @@
 import { isActiveJobSitemapGroupCandidate } from './activeJobSitemapEligibility.ts';
 import { isFixtureJob } from '../../scripts/lib/fixture-data-filter.mjs';
-import { crawlerJobActivity } from '../../scripts/lib/crawler-job-activity.mjs';
-import { isRetiredJobPosting } from '../../scripts/lib/retired-job-postings.mjs';
+import { activeJobLivenessExclusionReason } from '../../scripts/lib/active-job-liveness.mjs';
 import { listingInventoryId } from '../../scripts/lib/listing-inventory-identity.mjs';
 import { isListingInventoryRecord } from './listingInventoryRules.mjs';
 
@@ -15,8 +14,8 @@ import { isListingInventoryRecord } from './listingInventoryRules.mjs';
  */
 export function activeJobDetailInventoryExclusionReason(job) {
   if (!job || typeof job !== 'object' || Array.isArray(job)) return 'invalid';
-  if (isRetiredJobPosting(job)) return 'retired';
-  if (crawlerJobActivity(job) === 'expired') return 'expired';
+  const livenessReason = activeJobLivenessExclusionReason(job);
+  if (livenessReason !== null) return livenessReason;
   if (isFixtureJob(job)) return 'fixture';
   if (!isListingInventoryRecord(job)) return 'not-listing';
   return null;

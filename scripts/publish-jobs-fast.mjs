@@ -6,6 +6,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { readJsonFile } from "./lib/read-large-json.mjs";
 import { isFixtureJob } from "./lib/fixture-data-filter.mjs";
+import { activeJobLivenessExclusionReason } from "./lib/active-job-liveness.mjs";
+import { dedupeListingInventoryById } from "./lib/listing-inventory-identity.mjs";
 import {
   discoverFastPublishJobs,
   markFastPublishJobsPublished,
@@ -1647,11 +1649,13 @@ export async function runJobsFastPublish({
   const { jobsSeoPagesPlugin, compareActiveJobsByStableOrder } = jobRenderer;
   const { employerProfilePagesPlugin } = employerRenderer;
   const rawJobs = parseJobInput(readJsonFile(dataPath));
-  let validJobs = rawJobs
+  const eligibleJobs = rawJobs
+    .filter((job) => activeJobLivenessExclusionReason(job) === null)
     .filter((job) => !isFixtureJob(job))
     .filter((job) => isListingInventoryJob(job))
     .map((job) => normalizeListingIdentity(job))
-    .filter((job) => Boolean(job.slug))
+    .filter((job) => Boolean(job.slug));
+  let validJobs = dedupeListingInventoryById(eligibleJobs)
     .sort(compareActiveJobsByStableOrder);
   rawJobs.length = 0;
 

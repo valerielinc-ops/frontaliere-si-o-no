@@ -84,4 +84,40 @@ describe('profession landing build signal generations', () => {
     await runBuildGeneration(producer, consumer);
     expect(sectorPage(root)).not.toContain(professionPath);
   });
+
+  it('counts and renders only live unique sector listings while preserving the live same-ID survivor', async () => {
+    vi.stubEnv('FAST_BUILD', '1');
+    vi.stubEnv('BUILD_LOCALE', '');
+
+    const description = Array.from({ length: 60 }, (_, index) => `dettaglio${index}`).join(' ');
+    const liveSurvivor = { ...nurseJob(1), description };
+    const expiredDuplicate = {
+      ...liveSurvivor,
+      slug: 'expired-nurse-copy',
+      expiredAt: 'expired-by-archive',
+    };
+    const retiredUrl = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
+    const retired = {
+      ...nurseJob(4),
+      slug: 'retired-nurse',
+      url: retiredUrl,
+      sourceUrl: retiredUrl,
+    };
+    const duplicateLiveRoute = { ...liveSurvivor, slug: 'duplicate-live-route' };
+    const root = makeRoot([
+      expiredDuplicate,
+      liveSurvivor,
+      { ...nurseJob(2), description },
+      { ...nurseJob(3), description },
+      duplicateLiveRoute,
+      retired,
+    ]);
+
+    await (jobSectorPagesPlugin(root).closeBundle as () => Promise<void>)();
+
+    const html = sectorPage(root);
+    expect(html).toContain('data-sector-inventory-count="3"');
+    expect(html).not.toContain('expired-nurse-copy');
+    expect(html).not.toContain('retired-nurse');
+  });
 });

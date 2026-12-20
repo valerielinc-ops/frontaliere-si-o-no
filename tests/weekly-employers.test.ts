@@ -322,8 +322,8 @@ describe('buildCityWeeklyStats', () => {
 
   it('keeps SECO employers separate when the crawler key is shared', () => {
     const jobs = [
-      makeJob({ company: 'Adecco SA', companyKey: 'seco-jobroom', companyLogoKey: 'adecco-sa' }),
-      makeJob({ company: 'Medacta International SA', companyKey: 'seco-jobroom', companyLogoKey: 'medacta-international-sa' }),
+      makeJob({ slug: 'adecco-job', company: 'Adecco SA', companyKey: 'seco-jobroom', companyLogoKey: 'adecco-sa' }),
+      makeJob({ slug: 'medacta-job', company: 'Medacta International SA', companyKey: 'seco-jobroom', companyLogoKey: 'medacta-international-sa' }),
     ];
 
     const stats = buildCityWeeklyStats({

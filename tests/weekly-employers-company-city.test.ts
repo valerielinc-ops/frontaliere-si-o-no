@@ -469,6 +469,55 @@ describe('enumerateCompanyCityPairs', () => {
     expect(keys).not.toContain('mendrisio:eoc-ente-ospedaliero-cantonale');
   });
 
+  it('excludes retired/expired rows and counts each stable listing ID once', () => {
+    const liveJobs = makeEocJobs(3, 'Lugano').map((job, index) => ({
+      ...job,
+      id: `eoc-live-${index}`,
+    }));
+    const duplicate = { ...liveJobs[0], slug: 'eoc-live-duplicate-route' };
+    const expired = makeJob({
+      id: 'eoc-expired',
+      slug: 'eoc-expired',
+      company: 'EOC - Ente Ospedaliero Cantonale',
+      companyKey: 'eoc-ente-ospedaliero-cantonale',
+      expiredAt: 'expired-by-crawler-archive',
+    });
+    const retiredUrl = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
+    const retired = makeJob({
+      id: 'eoc-retired',
+      slug: 'eoc-retired',
+      company: 'EOC - Ente Ospedaliero Cantonale',
+      companyKey: 'eoc-ente-ospedaliero-cantonale',
+      url: retiredUrl,
+      sourceUrl: retiredUrl,
+    });
+    const jobs = [...liveJobs, duplicate, expired, retired];
+
+    const pair = enumerateCompanyCityPairs(jobs)
+      .find((candidate) => candidate.city === 'lugano'
+        && candidate.companySlug === 'eoc-ente-ospedaliero-cantonale');
+    const stats = buildCompanyCityStats({
+      city: 'lugano',
+      companySlug: 'eoc-ente-ospedaliero-cantonale',
+      employerKey: 'eoc-ente-ospedaliero-cantonale',
+      locale: 'it',
+      jobs,
+      previousSnapshot: null,
+    });
+
+    expect(pair?.active).toBe(3);
+    expect(stats?.activeJobs).toHaveLength(3);
+  });
+
+  it('keeps the cron mirror on the shared liveness and stable-ID gates', () => {
+    const source = fs.readFileSync(
+      new URL('../scripts/refresh-weekly-employers-top-pairs.mjs', import.meta.url),
+      'utf8',
+    );
+    expect(source).toContain('activeJobLivenessExclusionReason(job) !== null');
+    expect(source).toContain("uniqueActiveJobs(jobs, 'it')");
+  });
+
   it('produces a deterministic order (city asc, active desc, slug asc)', () => {
     const jobs: WeeklyCountableJob[] = [
       ...makeEocJobs(3, 'Lugano'),

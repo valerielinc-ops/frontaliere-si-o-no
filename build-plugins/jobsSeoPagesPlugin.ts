@@ -104,7 +104,7 @@ import {
  sortCategoryListingJobs,
 } from './shared/categoryListingInventory';
 import { buildSlimSeed } from './shared/slimJobIndex';
-import { normalizeListingIdentity, selectJobBoardInventory } from '../services/jobBoardInventory';
+import { listingInventoryId, normalizeListingIdentity, selectJobBoardInventory } from '../services/jobBoardInventory';
 import { iterateCompatPaths } from '../scripts/lib/compat-paths-store.mjs';
 import { readAllKnownJobSlugs, writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 import { getSafeDistPageTargets, isDistPathOverFilesystemLimits, isSafeDistPath } from './shared/distPathSafety';
@@ -3334,6 +3334,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // validJobs pipeline or leak routes into the active-detail ownership graph.
  let fixtureCount = 0;
  let validJobs: any[] = [];
+ const seenActiveJobIds = new Set<string>();
  for (const rawJob of iterateJsonArrayFile(jobsPath)) {
   const exclusionReason = activeJobDetailInventoryExclusionReason(rawJob);
   if (exclusionReason === 'fixture') {
@@ -3341,6 +3342,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    continue;
   }
   if (exclusionReason !== null) continue;
+  const stableId = listingInventoryId(rawJob);
+  if (!stableId || seenActiveJobIds.has(stableId)) continue;
+  seenActiveJobIds.add(stableId);
   const normalized = normalizeListingIdentity(rawJob);
   if (normalized.slug) validJobs.push(normalized);
  }

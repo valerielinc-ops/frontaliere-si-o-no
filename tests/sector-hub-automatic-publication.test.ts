@@ -145,6 +145,55 @@ describe('automatic sector hub publication', () => {
     }
   });
 
+  it('keeps retired and expired postings out of sector inventory while preserving stable-ID dedupe', () => {
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'auto-sector-liveness-'));
+    const dataDir = path.join(rootDir, 'data');
+    fs.mkdirSync(dataDir, { recursive: true });
+    const publication = {
+      slug: 'tecnica',
+      routeKind: 'dynamic',
+      label: 'Tecnica',
+      labelByLocale: { it: 'Tecnica' },
+      sourceFields: ['category'],
+      matchLabels: ['tecnica'],
+      firstPublishedAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+      status: 'active',
+    };
+    const survivor = {
+      ...jobsForCategory('tecnica', 'live', 1, 1, new Date())[0],
+      id: 'live-stable-id',
+      slug: 'live-current-route',
+    };
+    const duplicate = { ...survivor, slug: 'live-stale-route' };
+    const expired = {
+      ...jobsForCategory('tecnica', 'expired', 1, 1, new Date())[0],
+      id: 'expired-stable-id',
+      expiredAt: new Date().toISOString(),
+    };
+    const retiredSource = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
+    const retired = {
+      ...jobsForCategory('tecnica', 'retired', 1, 1, new Date())[0],
+      id: 'retired-stable-id',
+      url: retiredSource,
+      sourceUrl: retiredSource,
+    };
+
+    try {
+      fs.writeFileSync(path.join(dataDir, 'sector-hub-publications.json'), JSON.stringify({
+        schemaVersion: 1,
+        generatedAt: new Date().toISOString(),
+        sourceWeek: '2026-W51',
+        hubs: [publication],
+      }));
+      fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify([survivor, duplicate, expired, retired]));
+
+      const inventory = readAutoSectorHubInventory(rootDir);
+      expect(inventory.jobsBySlug.get('tecnica')?.map((job) => job.id)).toEqual(['live-stable-id']);
+    } finally {
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
+  });
+
   it('keeps retired hubs nonindexable above recovery thresholds until the writer updates the registry', () => {
     const publication = {
       slug: 'tecnica',
@@ -254,6 +303,44 @@ describe('automatic sector hub publication', () => {
       .toMatchObject({ activeJobCount: 5, employerCount: 1, automaticPromotionEligible: false });
     expect(report.candidates.find((candidate) => candidate.suggestedSlug === 'telecomunicazioni-alpine'))
       .toMatchObject({ activeJobCount: 5, employerCount: 2, automaticPromotionEligible: false });
+  });
+
+  it('excludes retired and expired source rows from category counts and deduplicates stable IDs', () => {
+    const now = new Date();
+    const survivors = jobsForCategory('analisi oceanografica', 'ocean-live', 5, 3, now);
+    const duplicate = { ...survivors[0], slug: 'ocean-live-duplicate-route' };
+    const expired = {
+      ...jobsForCategory('analisi oceanografica', 'ocean-expired', 1, 1, now)[0],
+      id: 'ocean-expired',
+      expiredAt: new Date(now.getTime() - 86400000).toISOString(),
+    };
+    const retiredUrl = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
+    const retired = {
+      ...jobsForCategory('analisi oceanografica', 'ocean-retired', 1, 1, now)[0],
+      id: 'ocean-retired',
+      url: retiredUrl,
+      sourceUrl: retiredUrl,
+    };
+    const jobs = [...survivors, duplicate, expired, retired];
+    const popularity = Object.fromEntries(jobs.map((job) => [job.slug!, 10]));
+    const traffic: TrafficSnapshot = {
+      generatedAt: now.toISOString(),
+      window: { startDate: new Date(now.getTime() - 28 * 86400000).toISOString().slice(0, 10), endDate: now.toISOString().slice(0, 10) },
+      gsc: { queries: {}, pages: {} },
+      ga4: { pages: {}, coverage: { complete: true } },
+    };
+
+    const report = buildSectorHubDiscoveryReport({
+      jobs,
+      popularity,
+      popularityScannedAt: now.toISOString(),
+      traffic,
+      now,
+    });
+
+    expect(report.sourceCoverage.jobs.activeTicinoJobs).toBe(5);
+    expect(report.candidates.find((candidate) => candidate.suggestedSlug === 'analisi-oceanografica'))
+      .toMatchObject({ activeJobCount: 5 });
   });
 
   it('uses the same 5-ad and 2-employer minimum for indexability', () => {

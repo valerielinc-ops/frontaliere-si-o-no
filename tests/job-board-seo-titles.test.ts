@@ -272,6 +272,12 @@ describe('getActiveJobCountsByLocale', () => {
         { id: 'ti-a', title: 'Ruolo A', company: 'Esempio SA', canton: 'TI', descriptionByLocale: { it: longDesc } },
         { id: 'ti-b', title: 'Ruolo B', company: 'Esempio SA', canton: 'TI' },
         { id: 'zh-a', title: 'Ruolo C', company: 'Esempio SA', canton: 'ZH', descriptionByLocale: { it: longDesc, en: longDesc } },
+        { id: 'ti-expired', title: 'Ruolo scaduto', company: 'Esempio SA', canton: 'TI', expiredAt: new Date().toISOString() },
+        {
+          id: 'ti-retired', title: 'Ruolo ritirato', company: 'Esempio SA', canton: 'TI',
+          url: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
+          sourceUrl: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
+        },
       ]
       fs.writeFileSync(path.join(tmp, 'data/jobs.json'), JSON.stringify(jobs))
       expect(getActiveJobCountsByLocale(tmp)).toEqual({ it: 3, en: 3, de: 3, fr: 3 })

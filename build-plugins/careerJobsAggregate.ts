@@ -33,6 +33,7 @@ import { reportedSalarySummary, type ReportedSalarySummary } from './shared/real
 import { firstParsableMs } from './shared/firstParsableDate';
 import { SECTION_LEGACY_TI_ROOT } from './shared/cantonSection';
 import { normalizeCitySlug } from './shared/cantonResolvers.mjs';
+import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -63,6 +64,9 @@ interface JobRecord {
   employmentType?: string;
   url?: string;
   applyUrl?: string;
+  expiredAt?: string;
+  sourceUrl?: string;
+  sourceIdentity?: string;
   deadline?: string;
   crawledAt?: string;
 }
@@ -580,7 +584,9 @@ export function aggregateCareerLandings(
   // (JOB_BOARD_BASE_PATH below). Filter to canton=TI so the aggregate
   // (counts, top employers, featured jobs) matches the editorial scope —
   // mirrors the fix in `aggregateProfessionJobs` / `aggregateNursingJobs`.
-  const jobs = allJobs.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI');
+  const jobs = selectLiveListingInventory(
+    allJobs.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI'),
+  );
   const staffing = buildStaffingSnapshot(rootDir, jobs, now);
   const publicSector = buildPublicSectorSnapshot(rootDir, jobs, now);
   const internship = buildInternshipSnapshot(jobs, now);

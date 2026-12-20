@@ -1,5 +1,6 @@
 import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
+import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 /**
  * Vite build plugin that emits static HTML for every registered sector-based
  * job hub in all 4 locales.
@@ -1038,7 +1039,9 @@ export function jobSectorPagesPlugin(rootDir: string): Plugin {
       // These pages are branded "Cerca lavoro in Ticino" — scope to TI jobs only.
       // Without this, sector counts/listings ingest every canton in Switzerland
       // (same bug class as #3232, fixed for employer hubs in jobsSeoPagesPlugin.ts).
-      jobs = jobs.filter((job) => sharedResolveJobCanton(job) === 'TI');
+      jobs = selectLiveListingInventory(
+        jobs.filter((job) => sharedResolveJobCanton(job) === 'TI'),
+      );
 
       const counts = countSectorJobsByLocale(jobs);
       const sectorProseData = loadSectorProseData(rootDir);

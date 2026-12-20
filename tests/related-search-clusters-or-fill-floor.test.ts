@@ -27,6 +27,7 @@ import type {
   CandidateEntry,
   RawJob,
 } from '../build-plugins/relatedSearchClustersData';
+import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 import { stripSearchQueryBoilerplate } from '@/services/relatedSearchClusters';
 import { normalizeSearchText, stemSearchToken } from '@/services/textUtils';
 
@@ -76,6 +77,20 @@ describe('OR-fill relevance floor — TokenIndex.matchingJobs', () => {
 });
 
 describe('OR-fill relevance floor — buildClusterContext derivation', () => {
+  it('does not let an expired record keep a below-floor cluster alive', () => {
+    const rows: RawJob[] = [
+      { id: 'live-infermiere-1', title: 'Infermiere' },
+      { id: 'live-infermiere-2', title: 'Infermiere' },
+      { id: 'archived-infermiere', title: 'Infermiere', expiredAt: 'archived' },
+    ];
+    const staleIncluded = buildClusterContext(makeCandidate('infermiere'), new TokenIndex(rows), rows);
+    const activeRows = selectLiveListingInventory(rows);
+    const liveOnly = buildClusterContext(makeCandidate('infermiere'), new TokenIndex(activeRows), activeRows);
+
+    expect(staleIncluded?.matchingJobs).toHaveLength(3);
+    expect(liveOnly).toBeNull();
+  });
+
   it('multi-content-token keyword suppresses off-topic single-token listings', () => {
     const index = new TokenIndex(JOBS);
     const ctx = buildClusterContext(makeCandidate('responsabile neurologia'), index, JOBS);

@@ -203,6 +203,31 @@ beforeAll(async () => {
       ...Array.from({ length: 3 }, (_, i) => minusioJob(i + 1)),
       ...Array.from({ length: 3 }, (_, i) => risingCompanyJob(i + 1)),
       ...Array.from({ length: 2 }, (_, i) => freshBridgeJob(i + 1)),
+      {
+        ...job(109),
+        id: 'multi-ti',
+        slug: 'expired-multi-ti-copy',
+        company: 'Multi Canton Co',
+        companyKey: 'multi-canton-co',
+        canton: 'ZH',
+        location: 'Zürich',
+        addressLocality: 'Zürich',
+        expiredAt: 'expired-by-archive',
+        salaryMin: 900000,
+        salaryMax: 990000,
+      },
+      {
+        ...job(109),
+        id: 'multi-ti',
+        slug: 'retired-multi-ti-copy',
+        company: 'Multi Canton Co',
+        companyKey: 'multi-canton-co',
+        canton: 'ZH',
+        location: 'Zürich',
+        addressLocality: 'Zürich',
+        url: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
+        sourceUrl: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
+      },
       // Duplicate stable identity must contribute once even when its stale
       // route field is missing.
       { ...job(7), slug: '' },
@@ -579,21 +604,6 @@ describe('employerProfilePagesPlugin', () => {
     expect(html).toContain('Zürich');
     expect(html).toContain('Chur');
     expect(html).not.toContain('Bellinzona'); // duplicate stable id is counted once
-    const itemList = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
-      .map((match) => JSON.parse(match[1]))
-      .find((script) => script['@type'] === 'ItemList');
-    expect(itemList.numberOfItems).toBe(3);
-    expect(itemList.itemListElement).toHaveLength(3);
-  });
-
-  it('uses the all-canton union of unique postings for the profile and ItemList', () => {
-    const html = read('aziende/multi-canton-co/index.html');
-    expect(html).toContain('Offerte di lavoro Multi Canton Co');
-    expect(html).toContain('3 posizioni aperte');
-    expect(html).toContain('Lugano');
-    expect(html).toContain('Zürich');
-    expect(html).toContain('Chur');
-    expect(html).not.toContain('Bellinzona'); // duplicate stable ID is counted once
     const itemList = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .map((match) => JSON.parse(match[1]))
       .find((script) => script['@type'] === 'ItemList');

@@ -48,6 +48,8 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { jobsArrayFromParsed } from './lib/read-large-json.mjs';
 import { baseCompanySlug } from '../build-plugins/shared/companyProfileSlug.mjs';
+import { activeJobLivenessExclusionReason } from './lib/active-job-liveness.mjs';
+import { dedupeListingInventoryById } from './lib/listing-inventory-identity.mjs';
 import {
   companyLogoKeyForJob,
   EMPLOYER_SCOPED_LOGO_SOURCE_KEYS,
@@ -99,6 +101,7 @@ function wordCount(s) {
 function jobIsActive(job, locale) {
   if (!job || typeof job !== 'object') return false;
   if (job.expired) return false;
+  if (activeJobLivenessExclusionReason(job) !== null) return false;
   const nr = job.needsRetranslation;
   // needsRetranslation=true only means translations FROM the source locale
   // are stale — never that the source locale's own content is bad (#4715).
@@ -108,6 +111,10 @@ function jobIsActive(job, locale) {
   const fallback = locale === 'it' ? job.description : undefined;
   const desc = localeDesc && localeDesc.trim().length > 0 ? localeDesc : fallback;
   return wordCount(desc) >= 50;
+}
+
+function uniqueActiveJobs(jobs, locale) {
+  return dedupeListingInventoryById(jobs.filter((job) => jobIsActive(job, locale)));
 }
 
 /** Mirror of `jobMatchesCity` in weeklyEmployersPlugin.ts:227. */
@@ -146,10 +153,10 @@ const canonicalCompanySlug = baseCompanySlug;
  */
 function enumerateQualifyingPairs(jobs) {
   const pairs = [];
+  const activeJobs = uniqueActiveJobs(jobs, 'it');
   for (const city of COMPANY_CITY_LIST) {
     const counts = new Map();
-    for (const job of jobs) {
-      if (!jobIsActive(job, 'it')) continue;
+    for (const job of activeJobs) {
       if (!jobMatchesCity(job, city)) continue;
       const company = String(job.company || '').trim();
       if (!company) continue;

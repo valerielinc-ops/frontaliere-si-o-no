@@ -77,6 +77,13 @@ describe("jobs fast-publish HTML asset contract", () => {
     expect(fastPublisher).not.toContain("__BRIDGE_TARGET_SLUG__");
     expect(fastPublisher).not.toContain("previousSlugsByLocale");
     expect(fastPublisher).toContain("canonicalPathsForFastLaneJob");
+    const livenessFilter = fastPublisher.indexOf(".filter((job) => activeJobLivenessExclusionReason(job) === null)");
+    const stableDedupe = fastPublisher.indexOf("dedupeListingInventoryById(eligibleJobs)");
+    const pathOwnership = fastPublisher.indexOf("const fullBuildPathOwners");
+    expect(livenessFilter).toBeGreaterThan(-1);
+    expect(livenessFilter).toBeLessThan(pathOwnership);
+    expect(stableDedupe).toBeGreaterThan(livenessFilter);
+    expect(stableDedupe).toBeLessThan(pathOwnership);
   });
 
   it("matches the full build's all-or-nothing active hreflang contract", () => {

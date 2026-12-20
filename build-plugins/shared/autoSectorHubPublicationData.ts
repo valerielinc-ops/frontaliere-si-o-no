@@ -19,12 +19,15 @@ import {
   type ListingInventoryJob,
 } from '../../services/jobBoardInventory';
 import { isFixtureJob } from '../../scripts/lib/fixture-data-filter.mjs';
+import { activeJobLivenessExclusionReason } from '../../scripts/lib/active-job-liveness.mjs';
 import { resolveJobCanton } from './cantonSection';
 
 export type AutoSectorJob = SectorHubJobLike & Record<string, unknown>;
 
 function isPublishableListingJob(job: AutoSectorJob): job is AutoSectorJob & ListingInventoryJob {
-  return !isFixtureJob(job) && isListingInventoryJob(job);
+  return activeJobLivenessExclusionReason(job) === null
+    && !isFixtureJob(job)
+    && isListingInventoryJob(job);
 }
 
 const EMPTY_REGISTRY: SectorHubPublicationRegistry = {

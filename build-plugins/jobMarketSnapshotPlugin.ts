@@ -40,6 +40,8 @@
 
 import type { Plugin } from 'vite';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
+import { activeJobLivenessExclusionReason } from '../scripts/lib/active-job-liveness.mjs';
+import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
 import fs from 'node:fs';
 import np from 'node:path';
 import { peelDanglingClauseTail } from './shared/clauseTail.mjs';
@@ -269,6 +271,8 @@ interface StatsHistoryDataset {
 }
 
 interface JobRecord {
+  id?: unknown;
+  slug?: unknown;
   title?: string;
   company?: string;
   location?: string;
@@ -284,6 +288,9 @@ interface JobRecord {
   postedDate?: string;
   needsRetranslation?: boolean | Partial<Record<JobMarketSnapshotLocale, boolean>>;
   expired?: boolean;
+  expiredAt?: string;
+  sourceUrl?: string;
+  sourceIdentity?: string;
   baseSalary?: {
     value?: {
       minValue?: number;
@@ -447,13 +454,13 @@ export function buildActiveJobsPool(
   // aggregates (hero stats, sector stats) shared across all 4 locale pages
   // by design, so gating on a per-locale translation flag here wrongly
   // deflated real, active job counts (#4715).
-  const out: JobRecord[] = [];
-  for (const job of jobs) {
-    if (!job || typeof job !== 'object') continue;
-    if (job.expired) continue;
-    out.push(job);
-  }
-  return out;
+  const eligible = jobs.filter((job) => (
+    !!job
+    && typeof job === 'object'
+    && !job.expired
+    && activeJobLivenessExclusionReason(job) === null
+  ));
+  return dedupeListingInventoryById(eligible);
 }
 
 /**
@@ -2194,7 +2201,8 @@ export function generateJobMarketSnapshotPages(opts: GeneratorInputs): Generator
     return bucketKey < currentMonthKey;
   });
 
-  const medianSalary = computeMedianSalaryFromJobs(opts.jobs);
+  const activeJobsPool = buildActiveJobsPool(opts.jobs);
+  const medianSalary = computeMedianSalaryFromJobs(activeJobsPool);
 
   const pages: Record<string, string> = {};
   const noindexPaths = new Set<string>();
@@ -2212,10 +2220,10 @@ export function generateJobMarketSnapshotPages(opts: GeneratorInputs): Generator
   } else if (allWeekBuckets.length > 0) {
     const latest = allWeekBuckets[allWeekBuckets.length - 1];
     heroStats = buildWeeklyAggregates(latest, trendSeries, medianSalary);
-  } else if (opts.jobs.length > 0) {
+  } else if (activeJobsPool.length > 0) {
     // No history — synthesise a very lightweight hero stat line from jobs.json.
     // Filter active jobs ONCE (was: 3 separate scans of opts.jobs below).
-    const activePool = buildActiveJobsPool(opts.jobs);
+    const activePool = activeJobsPool;
     const activeEmployers = new Set<string>();
     for (const job of activePool) {
       if (job.company) activeEmployers.add(job.company);

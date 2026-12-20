@@ -63,6 +63,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { GH_EXEC_MAX_BUFFER } from './lib/gh-exec-buffer.mjs';
+import { selectLiveListingInventory } from './lib/active-job-liveness.mjs';
 import { buildScheda } from './lib/monitor-scheda.mjs';
 import { SECTION_LEGACY_TI_PATH } from '../build-plugins/shared/cantonSection.ts';
 
@@ -578,7 +579,9 @@ async function checkTiSectorHubs({ resolveJobCanton, jobs }) {
     path.join(REPO_ROOT, 'build-plugins/jobSectorLanding.ts')
   );
 
-  const tiJobs = jobs.filter((job) => resolveJobCanton(job) === 'TI');
+  const tiJobs = selectLiveListingInventory(
+    jobs.filter((job) => resolveJobCanton(job) === 'TI'),
+  );
   const counts = countSectorJobsByLocale(tiJobs);
   const zeroSectors = SECTOR_HUB_KEYS.filter((sector) => (counts.it?.[sector] ?? 0) === 0);
   const { structuralZeroSectors, actionableZeroSectors } = classifyTiSectorZeros(zeroSectors);

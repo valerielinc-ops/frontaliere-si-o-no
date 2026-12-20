@@ -1,6 +1,7 @@
 import { HOSPITALITY_CHEF_TITLE } from '../scripts/lib/culinary-role.mjs';
 import { localizedJobDisplayTitle } from '../scripts/lib/job-title-identity.mjs';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
+import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 import { isPaginationSitemapEligible, paginationRobots } from './shared/paginationIndexPolicy';
 import { PAGINATION_NOINDEX_TARGET_MARKER } from '../packages/articles/engine/shared/paginationNoindexMarker.mjs';
 import { CALC_HREF } from './shared/calcHref';
@@ -984,7 +985,7 @@ function loadJobs(rootDir: string): RawJob[] {
   }
   try {
     const raw = readJsonFile(jobsPath) as unknown;
-    return Array.isArray(raw) ? (raw as RawJob[]) : [];
+    return selectLiveListingInventory(Array.isArray(raw) ? raw as RawJob[] : []) as RawJob[];
   } catch (err) {
     console.warn('\x1b[33m[related-search-clusters]\x1b[0m failed to parse jobs.json:', err);
     return [];

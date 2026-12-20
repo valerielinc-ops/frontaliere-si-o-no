@@ -18,6 +18,7 @@ import {
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
 import { buildLocaleJob, type JobEntry } from './shared/slimJobIndex';
 import { isFixtureJob } from '../scripts/lib/fixture-data-filter.mjs';
+import { activeJobLivenessExclusionReason } from '../scripts/lib/active-job-liveness.mjs';
 import type { JobBoardLocale } from './jobBoardSeoPure';
 
 /**
@@ -48,7 +49,9 @@ export function getActiveJobCountsByLocale(
     for (const value of iterateJsonArrayFile(file)) {
       if (!value || typeof value !== 'object') continue;
       const rawJob = value as JobEntry;
-      if (isFixtureJob(rawJob) || !isListingInventoryJob(rawJob)) continue;
+      if (activeJobLivenessExclusionReason(rawJob) !== null
+        || isFixtureJob(rawJob)
+        || !isListingInventoryJob(rawJob)) continue;
       const job = normalizeListingIdentity(rawJob);
       for (const locale of ['it', 'en', 'de', 'fr'] as const) {
         const localized = buildLocaleJob(job, locale);

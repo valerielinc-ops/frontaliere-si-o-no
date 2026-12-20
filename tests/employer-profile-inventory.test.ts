@@ -51,8 +51,11 @@ describe('employer profile inventory', () => {
     const ti = job('ti-1', 'TI', 'Lugano');
     const zh = job('zh-1', 'ZH', 'Zürich');
     const gr = job('gr-1', 'GR', 'Chur');
+    const expiredTi = { ...ti, expiredAt: 'expired-by-archive' };
+    const retiredUrl = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
+    const retiredTi = { ...ti, sourceUrl: retiredUrl, url: retiredUrl };
     const duplicateTi = { ...ti, slug: 'stale-route-for-same-posting', location: 'Bellinzona', addressLocality: 'Bellinzona' };
-    const selected = selectEmployerProfileInventory([ti, zh, gr, duplicateTi]);
+    const selected = selectEmployerProfileInventory([expiredTi, retiredTi, ti, zh, gr, duplicateTi]);
 
     expect(selected).toEqual([ti, zh, gr]);
     const group = groupJobsByEmployerSlug(selected).get('multi-canton-co');

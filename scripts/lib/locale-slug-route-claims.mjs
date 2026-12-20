@@ -37,6 +37,7 @@ import { compareActiveJobsByStableOrder } from '../../build-plugins/shared/activ
 import { createCantonResolvers } from '../../build-plugins/shared/cantonResolvers.mjs';
 import { isListingInventoryRecord } from '../../build-plugins/shared/listingInventoryRules.mjs';
 import { isFixtureJob } from './fixture-data-filter.mjs';
+import { activeJobLivenessExclusionReason } from './active-job-liveness.mjs';
 import { appendSlugDisambiguator, stableSlugHash } from './dedicated-crawler-common.mjs';
 import { recordSlugMutation } from './slug-history-journal.mjs';
 
@@ -227,7 +228,10 @@ export function applyLocaleSlugRouteClaims(jobs, { owners, updatedAt, resolveCan
   const claims = new Map();
   const reserved = new Set(Object.keys(owners));
   for (const job of jobs) {
-    if (!job || typeof job !== 'object' || isFixtureJob(job) || !isListingInventoryRecord(job)) continue;
+    if (!job || typeof job !== 'object'
+      || activeJobLivenessExclusionReason(job) !== null
+      || isFixtureJob(job)
+      || !isListingInventoryRecord(job)) continue;
     if (!claimantId(job)) continue;
     const canton = resolveCanton(job);
     for (const locale of ROUTE_OWNER_LOCALES) {

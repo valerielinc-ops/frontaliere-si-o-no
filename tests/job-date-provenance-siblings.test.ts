@@ -45,7 +45,14 @@ describe('publication provenance through remaining listing consumers', () => {
     const root = temporaryRoot();
     const facility = HEALTH_FACILITIES.find((item) => item.companyKeys.length > 0)!;
     expect(facility).toBeDefined();
-    const records = jobs.map((job) => ({ ...job, companyKey: facility.companyKeys[0], employmentType: 'INTERN' }));
+    const activeRecords = jobs.map((job) => ({ ...job, companyKey: facility.companyKeys[0], employmentType: 'INTERN' }));
+    const retiredUrl = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
+    const records = [
+      { ...activeRecords[0], expiredAt: 'expired-by-archive' },
+      { ...activeRecords[0], sourceUrl: retiredUrl },
+      ...activeRecords,
+      { ...activeRecords[0], slug: 'duplicate-live-route' },
+    ];
     writeFileSync(join(root, 'data/jobs.json'), JSON.stringify(records));
     try {
       const now = Date.now();
