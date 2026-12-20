@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-19T11:19:05.055Z",
+  "assembledAt": "2026-12-20T11:25:58.311Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -150213,11 +150213,10 @@
         "de": "Wechselausstellung Textilkunst",
         "fr": "Wechselausstellung Textilkunst"
       },
-      "startDate": "2026-09-06",
-      "endDate": "2026-10-11",
-      "startTime": "02:00",
-      "category": "Exhibition",
-      "venue": "Textilverein ROSENGANG",
+      "startDate": "2026-12-26",
+      "endDate": "2027-03-14",
+      "category": "Event",
+      "venue": "Münster (Goms)",
       "comune": "Goms",
       "canton": "VS",
       "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/wechselausstellung-textilkunst/",
@@ -150228,7 +150227,14 @@
         "lng": 8.2130571
       },
       "recurring": true,
-      "sourceDescriptionHash": "29aebbd298d8d711c0ec957ce5a519b9a0a0c7f5111757fef8df1d724e2d63c6"
+      "sourceDescriptionHash": "29aebbd298d8d711c0ec957ce5a519b9a0a0c7f5111757fef8df1d724e2d63c6",
+      "previousRoutes": [
+        {
+          "canton": "VS",
+          "comune": "Goms",
+          "slug": "wechselausstellung-textilkunst-2026-09-06"
+        }
+      ]
     },
     {
       "id": "myswitzerland:ced5bf3de1d349cb96b4d077a03ef421",
@@ -290901,6 +290907,411 @@
       },
       "recurring": true,
       "sourceDescriptionHash": "cb9a330e8acff47322ec1ead86dd7e620b61badb2b71c0ce84cc5f1196a0e236"
+    },
+    {
+      "id": "myswitzerland:cfb4a92174ef4d5a9fa8cc58b5965af6",
+      "title": "Pub Crawl Party Tour Zürich",
+      "titleByLocale": {
+        "it": "Pub Crawl Party Tour Zürich",
+        "en": "Pub Crawl Party Tour Zürich",
+        "de": "Pub Crawl Party Tour Zürich",
+        "fr": "Pub Crawl Party Tour Zürich"
+      },
+      "startDate": "2026-12-19",
+      "endDate": "2027-12-25",
+      "category": "Event",
+      "venue": "Zurigo",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/pub-crawl-party-tour-zuerich/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3698776,
+        "lng": 8.533527
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Pub Crawl Party Tour"
+      },
+      "sourceDescriptionHash": "fdebf266c1cf8e86993bcf135f1522a269096eefb6d32f93755fdfac854dda04"
+    },
+    {
+      "id": "myswitzerland:cfabab84893a443190bb210af26bf43d",
+      "title": "New Year's Eve on the Rothorn",
+      "titleByLocale": {
+        "it": "New Year's Eve on the Rothorn",
+        "en": "New Year's Eve on the Rothorn",
+        "de": "Silvester auf dem Rothorn",
+        "fr": "New Year's Eve on the Rothorn"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "category": "Event",
+      "venue": "Lenzerheide",
+      "comune": "Lantsch/Lenz",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/silvester-auf-dem-rothorn/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7425295,
+        "lng": 9.5973254
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e7b12b02c117e0685c3a0ddb0f499deaa1fa02504f272e86e995b5c921368077"
+    },
+    {
+      "id": "myswitzerland:cf9668f0e9c2490388a867207f7b92fa",
+      "title": "Ice disco",
+      "titleByLocale": {
+        "it": "Ice disco",
+        "en": "Ice disco",
+        "de": "Eisdisco",
+        "fr": "Ice disco"
+      },
+      "startDate": "2026-12-23",
+      "endDate": "2027-03-03",
+      "category": "Event",
+      "venue": "Nendaz",
+      "comune": "Nendaz",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/ice-disco-6/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.181766,
+        "lng": 7.2913073
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "1b31e6625508281bd106cb19fa027f49beaf4a56db2a95422b29cecdae5c7ad0"
+    },
+    {
+      "id": "myswitzerland:cf5824dc94fd4950bfa1ab6fadc44593",
+      "title": "Schnupperproben - Tenore gesucht",
+      "titleByLocale": {
+        "it": "Schnupperproben - Tenore gesucht",
+        "en": "Schnupperproben - Tenore gesucht",
+        "de": "Schnupperproben - Tenore gesucht",
+        "fr": "Schnupperproben - Tenore gesucht"
+      },
+      "startDate": "2027-01-05",
+      "endDate": "2027-01-12",
+      "category": "Event",
+      "venue": "Sempach",
+      "comune": "Sempach",
+      "canton": "LU",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/schnupperproben/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1172621,
+        "lng": 8.1964421
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "053e82d24f49f3f0dc23712fe6c752f362bead1a48ff0a7334aabf3341f4189c"
+    },
+    {
+      "id": "myswitzerland:ce37d168aad54911b859d22eecbb5bac",
+      "title": "Joel Lyssarides & Georgios Prokopiou (SE/GR): Arcs and Rivers (Piano, Bouzouki)",
+      "titleByLocale": {
+        "it": "Joel Lyssarides & Georgios Prokopiou (SE/GR): Arcs and Rivers (Piano, Bouzouki)",
+        "en": "Joel Lyssarides & Georgios Prokopiou (SE/GR): Arcs and Rivers (Piano, Bouzouki)",
+        "de": "Joel Lyssarides & Georgios Prokopiou (SE/GR): Arcs and Rivers (Piano, Bouzouki)",
+        "fr": "Joel Lyssarides & Georgios Prokopiou (SE/GR): Arcs and Rivers (Piano, Bouzouki)"
+      },
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-13",
+      "category": "Event",
+      "venue": "Allschwil",
+      "comune": "Allschwil",
+      "canton": "BL",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/joel-lyssarides-georgios-prokopiou-segr-arcs-and-rivers-piano-bouzouki/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5515709741864,
+        "lng": 7.53895346892548
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Anne Sofie"
+      },
+      "sourceDescriptionHash": "58e704a184f9a8c6632f961369d73d6c0c1c194e5628d0875d5fc419c4a641f6"
+    },
+    {
+      "id": "myswitzerland:ce153f81f92f44b4b7c8a74e00969c6f",
+      "title": "Öffentliche Themenführung «Juwelen der Schadau» (de)",
+      "titleByLocale": {
+        "it": "Öffentliche Themenführung «Juwelen der Schadau» (de)",
+        "en": "Öffentliche Themenführung «Juwelen der Schadau» (de)",
+        "de": "Öffentliche Themenführung «Juwelen der Schadau» (de)",
+        "fr": "Öffentliche Themenführung «Juwelen der Schadau» (de)"
+      },
+      "startDate": "2027-04-03",
+      "endDate": "2027-10-23",
+      "category": "Event",
+      "venue": "Thun",
+      "comune": "Thun",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/oeffentliche-themenfuehrung-juwelen-der-schadau-de/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.745672,
+        "lng": 7.635996
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "196d9ed3d36dd033b57f154e0c3bda6205295794831df28bf47f26669d6c4d96"
+    },
+    {
+      "id": "myswitzerland:cda2d8af227749ad9068be7a66795d64",
+      "title": "Ebenezer: a christmas carol",
+      "titleByLocale": {
+        "it": "Ebenezer: a christmas carol",
+        "en": "Ebenezer: a christmas carol",
+        "de": "Ebenezer: A Christmas Carol",
+        "fr": "Ebenezer: a christmas carol"
+      },
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-26",
+      "category": "Event",
+      "venue": "Davos",
+      "comune": "Davos",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/ebenezer-a-christmas-carol/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7967781,
+        "lng": 9.8223277
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "08a671445287db6e6a507a2f02f9dad71c6f97e5f55d1b88552ef340710aa671"
+    },
+    {
+      "id": "myswitzerland:cd7757bea21942bda14bb5296a89ac4d",
+      "title": "CREAFAIR",
+      "titleByLocale": {
+        "it": "CREAFAIR",
+        "en": "CREAFAIR",
+        "de": "CREAFAIR",
+        "fr": "CREAFAIR"
+      },
+      "startDate": "2027-03-05",
+      "endDate": "2027-03-07",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/creafair/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4117158,
+        "lng": 8.5399435
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "cfbbae93296ee380fb1dfe60864be0cf05b028df89f6e0aa54f42088113cbca3"
+    },
+    {
+      "id": "myswitzerland:cd3dd8d5eea648c09eabf3b22d2b8b24",
+      "title": "Generationenkurs – Schellen schmieden",
+      "titleByLocale": {
+        "it": "Generationenkurs – Schellen schmieden",
+        "en": "Generationenkurs – Schellen schmieden",
+        "de": "Generationenkurs – Schellen schmieden",
+        "fr": "Generationenkurs – Schellen schmieden"
+      },
+      "startDate": "2027-08-21",
+      "endDate": "2027-08-21",
+      "category": "Event",
+      "venue": "Alt St. Johann",
+      "comune": "Wildhaus-Alt St. Johann",
+      "canton": "SG",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/generationenkurs-schellen-schmieden/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1934509,
+        "lng": 9.2790134
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Feuer"
+        },
+        {
+          "name": "Hammer"
+        }
+      ],
+      "sourceDescriptionHash": "01e257960becb986c43c2063e976132413d48a094c366f5322fb6e2795181526"
+    },
+    {
+      "id": "myswitzerland:cd075cf055c044eaa88873e5e197a9f4",
+      "title": "Doppelkonzert: MJ Soundwalker feat. Bruno Spoerri / OUU!D",
+      "titleByLocale": {
+        "it": "Doppelkonzert: MJ Soundwalker feat. Bruno Spoerri / OUU!D",
+        "en": "Doppelkonzert: MJ Soundwalker feat. Bruno Spoerri / OUU!D",
+        "de": "Doppelkonzert: MJ Soundwalker feat. Bruno Spoerri / OUU!D",
+        "fr": "Doppelkonzert: MJ Soundwalker feat. Bruno Spoerri / OUU!D"
+      },
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-25",
+      "category": "Event",
+      "venue": "Chur",
+      "comune": "Chur",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/doppelkonzert-mj-soundwalker-feat-bruno-spoerri-ouud/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8498788,
+        "lng": 9.529387
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Bruno Spoerri"
+        },
+        {
+          "name": "Generationen"
+        }
+      ],
+      "sourceDescriptionHash": "f32fa1afa08a4f4755a3f3ccdf0297c671d5d9d513721f66c22aa8a15c3ece44"
+    },
+    {
+      "id": "myswitzerland:cc1ed7bcc4d44d65994ba0a849827c77",
+      "title": "Les Vieilles",
+      "titleByLocale": {
+        "it": "Les Vieilles",
+        "en": "Les Vieilles",
+        "de": "Les Vieilles",
+        "fr": "Les Vieilles"
+      },
+      "startDate": "2027-02-19",
+      "endDate": "2027-02-20",
+      "category": "Event",
+      "venue": "Neuchâtel",
+      "comune": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/les-vieilles/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9891852,
+        "lng": 6.9217095
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "5532180ca5bd1cfefc5b04d2d64751653edc6bc4933ab6d69a239d953c1d2aac"
+    },
+    {
+      "id": "myswitzerland:cbd70a632c814e768359157e3c13f592",
+      "title": "INFINITE ROSE",
+      "titleByLocale": {
+        "it": "INFINITE ROSE",
+        "en": "INFINITE ROSE",
+        "de": "UNENDLICHE ROSE",
+        "fr": "ROSE INFINITE"
+      },
+      "startDate": "2027-02-14",
+      "endDate": "2027-02-14",
+      "category": "Event",
+      "venue": "Sierre",
+      "comune": "Sierre",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/rose-infinite/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2942168,
+        "lng": 7.5371419
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Atem"
+        },
+        {
+          "name": "Erlebnis"
+        }
+      ],
+      "sourceDescriptionHash": "5ae290d11546c534e2689f3a8733bdb45b22b1ab784a260f0ea53f780b5115a8"
+    },
+    {
+      "id": "myswitzerland:cb7d3f75dce447fa9be8fdc26c518a96",
+      "title": "Skitourenabend ins Ortstockhaus, 15. Januar 2027",
+      "titleByLocale": {
+        "it": "Skitourenabend ins Ortstockhaus, 15. Januar 2027",
+        "en": "Skitourenabend ins Ortstockhaus, 15. Januar 2027",
+        "de": "Skitourenabend ins Ortstockhaus, 15. Januar 2027",
+        "fr": "Skitourenabend ins Ortstockhaus, 15. Januar 2027"
+      },
+      "startDate": "2027-01-15",
+      "endDate": "2027-01-15",
+      "category": "Event",
+      "venue": "Braunwald",
+      "comune": "Ins",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/skitourenabend-ins-ortstockhaus-15-januar-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.948082,
+        "lng": 8.9766795
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d4b7ca3b45540106006e4f6d1796ecb4b85894c9c5cb634c660da681ab0a06ae"
+    },
+    {
+      "id": "myswitzerland:cb6954eff7d946d0a73759e6ebb89120",
+      "title": "Dimanche en famille",
+      "titleByLocale": {
+        "it": "Dimanche en famille",
+        "en": "Dimanche en famille",
+        "de": "Dimanche en famille",
+        "fr": "Dimanche en famille"
+      },
+      "startDate": "2027-01-17",
+      "endDate": "2027-03-14",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/dimanche-en-famille/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5181393,
+        "lng": 6.6241716
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "1529df2770da2f45c1fb0269367fd53cd21fca0682beaff07c861cc8a863d591"
+    },
+    {
+      "id": "myswitzerland:cae91fa6c1cd4f6dbedc9da384f27a2c",
+      "title": "Einblicke «Ruth Asawa»",
+      "titleByLocale": {
+        "it": "Einblicke «Ruth Asawa»",
+        "en": "Insights «Ruth Asawa» (in German)",
+        "de": "Einblicke «Ruth Asawa»",
+        "fr": "Perspectives «Ruth Asawa» (en allemand)"
+      },
+      "startDate": "2026-12-21",
+      "endDate": "2027-01-04",
+      "category": "Event",
+      "venue": "Riehen",
+      "comune": "Riehen",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/einblicke-ruth-asawa/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.587166,
+        "lng": 7.6508354
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "263a9a361803ea2aa6c4ab235030adec0a18e9a1f604daa5a0db78ba98081b8e"
     }
   ]
 }

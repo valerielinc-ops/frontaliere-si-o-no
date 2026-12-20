@@ -3,7 +3,7 @@
   "sourceKey": "ge-agenda",
   "sourceName": "Ville de Genève Agenda",
   "canton": "GE",
-  "assembledAt": "2026-12-19T11:22:21.775Z",
+  "assembledAt": "2026-12-20T11:28:29.659Z",
   "events": [
     {
       "id": "ge-agenda:restons-dynamiques-echauffement-musique",
@@ -2290,7 +2290,7 @@
       "url": "https://www.geneve.ch/agenda/soiree-prepro-delcia-arthur",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -7025,8 +7025,8 @@
     },
     {
       "id": "ge-agenda:parcours-immersif-enfants-familles-futur-quoi",
-      "title": "Complet - Parcours immersif pour enfants et familles : Le futur, c’est quoi?",
-      "startDate": "2026-10-04",
+      "title": "Parcours immersif pour enfants et familles : Le futur, c’est quoi?",
+      "startDate": "2027-01-10",
       "category": "Animation",
       "region": "Genève",
       "comune": "Genève",
@@ -7035,23 +7035,20 @@
       "url": "https://www.geneve.ch/agenda/parcours-immersif-enfants-familles-futur-quoi",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-10-03T11:16:04.314Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
-        "isFree": true,
-        "url": "https://billetterie-meg.geneve.ch/api/1/redirect/product?id=10229284335180&lang=fr"
+        "isFree": true
       },
-      "organizer": {
-        "@type": "Organization",
-        "name": "Ville de Genève Agenda",
-        "url": "https://www.geneve.ch/agenda"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Ville de Genève Agenda"
-      },
-      "sourceDescriptionHash": "810762ca24f55e28505676c70ad83807bf8cf7ac8dd916409da0e50fa25c2b4a"
+      "sourceDescriptionHash": "1c8b8395f7540125bc2b432cb96853e09196658d4beab7240391f3a42bbc6abd",
+      "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "complet-parcours-immersif-pour-enfants-et-2026-10-04"
+        }
+      ]
     },
     {
       "id": "ge-agenda:verre-dela-matiere-collections-cirva-3",
@@ -10571,7 +10568,7 @@
       "url": "https://www.geneve.ch/agenda/atelier-realisez-truffes-chocolat",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 90,
         "currency": "CHF",
@@ -19727,7 +19724,7 @@
       "url": "https://www.geneve.ch/agenda/hobbs-style",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -19784,7 +19781,7 @@
       "url": "https://www.geneve.ch/agenda/blind-test-musical-hobbs",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -22875,7 +22872,7 @@
     {
       "id": "ge-agenda:kris-afro-dancehall",
       "title": "DJ KRIS · HIP HOP AFRO DANCEHALL",
-      "startDate": "2026-10-24",
+      "startDate": "2027-01-09",
       "category": "Clubbing",
       "region": "Genève",
       "comune": "Genève",
@@ -22884,22 +22881,20 @@
       "url": "https://www.geneve.ch/agenda/kris-afro-dancehall",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-10-23T10:58:08.749Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
         "isFree": true
       },
-      "organizer": {
-        "@type": "Organization",
-        "name": "Ville de Genève Agenda",
-        "url": "https://www.geneve.ch/agenda"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Ville de Genève Agenda"
-      },
-      "sourceDescriptionHash": "1b2cbff4053333178d68a230298117128460dbcfc962e1a377e2e54357344142"
+      "sourceDescriptionHash": "1b2cbff4053333178d68a230298117128460dbcfc962e1a377e2e54357344142",
+      "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "dj-kris-hip-hop-afro-dancehall-2026-10-24"
+        }
+      ]
     },
     {
       "id": "ge-agenda:stage-alex-breahna-inscape",
@@ -29104,7 +29099,7 @@
       "url": "https://www.geneve.ch/agenda/tresors-caches-arts-graphiques",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": null,
         "currency": "CHF",
@@ -29284,7 +29279,7 @@
       "url": "https://www.geneve.ch/agenda/atelier-decouverte-ecole-chocolat",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 25,
         "currency": "CHF",
@@ -32253,7 +32248,7 @@
       "url": "https://www.geneve.ch/agenda/visite-commentee-futur-quoi",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -41657,7 +41652,7 @@
       "url": "https://www.geneve.ch/agenda/tasty-dancehall-afro",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -44750,7 +44745,7 @@
       "url": "https://www.geneve.ch/agenda/chivi-reggaeton-salsa-merengue-bachata-0",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -55573,7 +55568,7 @@
       "url": "https://www.geneve.ch/agenda/atelier-creez-tablette-chocolat-0",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 50,
         "currency": "CHF",
@@ -58025,8 +58020,7 @@
     {
       "id": "ge-agenda:tete-espace-autres-oeuvres",
       "title": "LA TÊTE DANS L’ESPACE ET AUTRES ŒUVRES",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-20",
+      "startDate": "2026-12-20",
       "category": "Exposition",
       "region": "Genève",
       "comune": "Genève",
@@ -58035,7 +58029,7 @@
       "url": "https://www.geneve.ch/agenda/tete-espace-autres-oeuvres",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -58044,6 +58038,11 @@
       },
       "sourceDescriptionHash": "dcbabea8669950505dff59c3c48de6b3851ec9bba7c245af500e371e5ff9a2fe",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "la-tete-dans-lespace-et-autres-uvres-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -58451,8 +58450,7 @@
     {
       "id": "ge-agenda:visites-guidees-exposition-citrus-cabinet-agrumes-rares-todoli-citrus-fundacio",
       "title": "Visites guidées de l'exposition \"The Citrus Cabinet: Agrumes rares de la Todolí Citrus Fundació\"",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-20",
+      "startDate": "2026-12-20",
       "category": "Visite commentée",
       "region": "Genève",
       "comune": "Genève",
@@ -58461,7 +58459,7 @@
       "url": "https://www.geneve.ch/agenda/visites-guidees-exposition-citrus-cabinet-agrumes-rares-todoli-citrus-fundacio",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -58470,6 +58468,11 @@
       },
       "sourceDescriptionHash": "241080b8b42a7f6cc850d887d80950b8c469264ffe06da4f792d66271bba44fa",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "visites-guidees-de-lexposition-the-citrus-cabinet-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -58540,7 +58543,7 @@
       "url": "https://www.geneve.ch/agenda/grands-dimanches-commerces-ouverts-fete-ville-13-20-decembre",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -58710,7 +58713,7 @@
       "url": "https://www.geneve.ch/agenda/atelier-creez-tablette-chocolat-1",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 50,
         "currency": "CHF",
@@ -58785,8 +58788,7 @@
     {
       "id": "ge-agenda:kiss",
       "title": "Kiss & Cry",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-20",
+      "startDate": "2026-12-20",
       "category": "Spectacle - Théâtre",
       "region": "Genève",
       "comune": "Genève",
@@ -58795,7 +58797,7 @@
       "url": "https://www.geneve.ch/agenda/kiss",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 10,
         "currency": "CHF",
@@ -58804,6 +58806,11 @@
       },
       "sourceDescriptionHash": "a82c33fbb102cd5bbb7dd53ea037387ad8122d7b61beed46c4d600bcea5b129e",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "kiss-cry-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -58889,7 +58896,7 @@
     {
       "id": "ge-agenda:seniors-rencontrer-polaroid-espace-conversation-langues-etrangeres",
       "title": "Seniors, se rencontrer | Polaroïd, espace de conversation de langues étrangères",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-22",
       "category": "Animation",
       "region": "Genève",
@@ -58899,7 +58906,7 @@
       "url": "https://www.geneve.ch/agenda/seniors-rencontrer-polaroid-espace-conversation-langues-etrangeres",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -58907,6 +58914,11 @@
       },
       "sourceDescriptionHash": "b294c412dfc694e55d82238c9a52387ed771e4104073f3e5d6427810e8c23d59",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "seniors-se-rencontrer-polaroid-espace-de-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -58992,7 +59004,7 @@
     {
       "id": "ge-agenda:jeux-lient-societe-cooperative-habitation-geneve",
       "title": "Ces jeux qui nous lient à la Société Coopérative Habitation Genève",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-21",
       "category": "Atelier",
       "region": "Genève",
@@ -59002,7 +59014,7 @@
       "url": "https://www.geneve.ch/agenda/jeux-lient-societe-cooperative-habitation-geneve",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -59010,6 +59022,11 @@
       },
       "sourceDescriptionHash": "ba2f23b1d8bc433b597351af3cb57219dd47fe6c3f2951d11b3246be7f3f4923",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "ces-jeux-qui-nous-lient-a-la-societe-cooperative-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -59095,8 +59112,7 @@
     {
       "id": "ge-agenda:poche-cabaret-chant-bruants-fous",
       "title": "LE POCHE CABARET II | LE CHANT DES BRUANTS FOUS",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-20",
+      "startDate": "2026-12-20",
       "category": "Spectacle - Théâtre",
       "region": "Genève",
       "comune": "Genève",
@@ -59105,7 +59121,7 @@
       "url": "https://www.geneve.ch/agenda/poche-cabaret-chant-bruants-fous",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 10,
         "currency": "CHF",
@@ -59114,6 +59130,11 @@
       },
       "sourceDescriptionHash": "8425c22604eb72f0a31f523998e1900f1f030b8b8fa8937a274b70d7268c1410",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "le-poche-cabaret-ii-le-chant-des-bruants-fous-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -59210,7 +59231,7 @@
     {
       "id": "ge-agenda:chance",
       "title": "La Chance !",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-23",
       "category": "Spectacle - Théâtre",
       "region": "Genève",
@@ -59220,7 +59241,7 @@
       "url": "https://www.geneve.ch/agenda/chance",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 10,
         "currency": "CHF",
@@ -59229,6 +59250,11 @@
       },
       "sourceDescriptionHash": "7f496a6dac14fec9814dd07678f003d6e4ade8400f56c7dd93489c5a55c4646e",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "la-chance-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -59294,8 +59320,7 @@
     {
       "id": "ge-agenda:basket-cendrillon",
       "title": "La Basket de Cendrillon",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-20",
+      "startDate": "2026-12-20",
       "category": "Spectacle - Théâtre",
       "region": "Genève",
       "comune": "Genève",
@@ -59304,7 +59329,7 @@
       "url": "https://www.geneve.ch/agenda/basket-cendrillon",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 10,
         "currency": "CHF",
@@ -59313,6 +59338,11 @@
       },
       "sourceDescriptionHash": "62bb6747b03dff1062a463705846b20a36fac2dc6eeda98bfb28210d456f00ad",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "la-basket-de-cendrillon-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -59363,7 +59393,7 @@
     {
       "id": "ge-agenda:parler-changement-climatique-enfants-cycle-3-ateliers",
       "title": "Comment parler du changement climatique à nos enfants ? Cycle de 3 ateliers.",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-22",
       "category": "Atelier",
       "region": "Genève",
@@ -59373,7 +59403,7 @@
       "url": "https://www.geneve.ch/agenda/parler-changement-climatique-enfants-cycle-3-ateliers",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 120,
         "currency": "CHF",
@@ -59382,6 +59412,11 @@
       },
       "sourceDescriptionHash": "c345d545c79c5c0c36995bb758708f216f7fb4f35a83bff48dcdf80138cd560f",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "comment-parler-du-changement-climatique-a-nos-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -59453,8 +59488,7 @@
     {
       "id": "ge-agenda:adieu-reste",
       "title": "Adieu je reste!",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-20",
+      "startDate": "2026-12-20",
       "category": "Spectacle - Théâtre",
       "region": "Genève",
       "comune": "Genève",
@@ -59463,7 +59497,7 @@
       "url": "https://www.geneve.ch/agenda/adieu-reste",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": null,
         "currency": "CHF",
@@ -59472,6 +59506,11 @@
       },
       "sourceDescriptionHash": "4ddee4d03a3b13848c7ff36de3a6692a8fe31f155ee47436584f59fd13d47119",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "adieu-je-reste-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -59567,7 +59606,7 @@
       "url": "https://www.geneve.ch/agenda/fete-slip-pipo-puissance",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 15,
         "currency": "CHF",
@@ -59589,7 +59628,7 @@
       "url": "https://www.geneve.ch/agenda/happy-market",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": null,
         "currency": "CHF",
@@ -59609,7 +59648,7 @@
       "url": "https://www.geneve.ch/agenda/dimanches-cite-seniors-concert-noel",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -59629,7 +59668,7 @@
       "url": "https://www.geneve.ch/agenda/violonissimo-camerata-contrepoint",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": null,
         "currency": "CHF",
@@ -59649,7 +59688,7 @@
       "url": "https://www.geneve.ch/agenda/gala-noel-petits-grands",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 10,
         "currency": "CHF",
@@ -59670,7 +59709,7 @@
       "url": "https://www.geneve.ch/agenda/marche-createur-ices",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -59691,7 +59730,7 @@
       "url": "https://www.geneve.ch/agenda/noel-pianoconvoce-concert-anniversaire",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 25,
         "currency": "CHF",
@@ -59712,7 +59751,7 @@
       "url": "https://www.geneve.ch/agenda/white-christmas-matt-dusk",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": null,
         "currency": "CHF",
@@ -59733,7 +59772,7 @@
       "url": "https://www.geneve.ch/agenda/atelier-creez-tablette-chocolat-2",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 50,
         "currency": "CHF",
@@ -59813,7 +59852,7 @@
     {
       "id": "ge-agenda:creez-carte-voeux-vegetale",
       "title": "Créez votre carte de vœux végétale",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-23",
       "category": "Atelier",
       "region": "Genève",
@@ -59823,7 +59862,7 @@
       "url": "https://www.geneve.ch/agenda/creez-carte-voeux-vegetale",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -59831,6 +59870,11 @@
       },
       "sourceDescriptionHash": "1f27b0e425af92b5e9f86c8882fa3c072fcbd3cc9cbd902f499e6047cfd699a3",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "creez-votre-carte-de-v-ux-vegetale-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -59901,7 +59945,7 @@
     {
       "id": "ge-agenda:nuit-escalade-2026",
       "title": "La nuit de l'Escalade (2026)",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-24",
       "category": "Exposition",
       "region": "Genève",
@@ -59911,7 +59955,7 @@
       "url": "https://www.geneve.ch/agenda/nuit-escalade-2026",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -59919,6 +59963,11 @@
       },
       "sourceDescriptionHash": "400079d20b89dbb88025bd0cf8303d82710c24116571a616ce94fa6027143839",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "la-nuit-de-lescalade-2026-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -59999,7 +60048,7 @@
     {
       "id": "ge-agenda:seniors-rencontrer-groupe-echecs-cite-seniors",
       "title": "Seniors, se rencontrer | Groupe d’échecs de Cité Seniors",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-23",
       "category": "Animation",
       "region": "Genève",
@@ -60009,7 +60058,7 @@
       "url": "https://www.geneve.ch/agenda/seniors-rencontrer-groupe-echecs-cite-seniors",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -60017,6 +60066,11 @@
       },
       "sourceDescriptionHash": "08e8e59a057eea568c13121cf35d1be8b7f066a94ad53c09bd8b4c788f65ddab",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "seniors-se-rencontrer-groupe-dechecs-de-cite-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -60092,7 +60146,7 @@
     {
       "id": "ge-agenda:escape-game-speciale-escalade",
       "title": "Escape Game La Spéciale Escalade",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-23",
       "category": "Animation",
       "region": "Genève",
@@ -60102,7 +60156,7 @@
       "url": "https://www.geneve.ch/agenda/escape-game-speciale-escalade",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 24,
         "currency": "CHF",
@@ -60111,6 +60165,11 @@
       },
       "sourceDescriptionHash": "a272cf1639620995eb166c294f1cc0330c33a34555a73b9f7b927994258cff57",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "escape-game-la-speciale-escalade-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -60186,7 +60245,7 @@
     {
       "id": "ge-agenda:remake-design-project",
       "title": "Re:Make Design Project",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-23",
       "category": "Exposition",
       "region": "Genève",
@@ -60196,7 +60255,7 @@
       "url": "https://www.geneve.ch/agenda/remake-design-project",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -60205,6 +60264,11 @@
       },
       "sourceDescriptionHash": "f762ecfd624d98d4459611389cc77682c208e9ba079ae11bbaaccf519586ea76",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "re-make-design-project-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -60280,7 +60344,7 @@
     {
       "id": "ge-agenda:escape-game-special-fetes",
       "title": "Escape Game Spécial Fêtes.",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-23",
       "category": "Animation",
       "region": "Genève",
@@ -60290,7 +60354,7 @@
       "url": "https://www.geneve.ch/agenda/escape-game-special-fetes",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 24,
         "currency": "CHF",
@@ -60299,6 +60363,11 @@
       },
       "sourceDescriptionHash": "573336391f4f8536d65c6e9137dc947070308d44b478b96b0be0971b65cb63a6",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "escape-game-special-fetes-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -60374,7 +60443,7 @@
     {
       "id": "ge-agenda:noel-quai",
       "title": "Noël au Quai",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-24",
       "category": "Manifestation – Salon",
       "region": "Genève",
@@ -60384,7 +60453,7 @@
       "url": "https://www.geneve.ch/agenda/noel-quai",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -60392,6 +60461,11 @@
       },
       "sourceDescriptionHash": "6cbe41636deec4033421b06388ed5ae6f0453fce7073f26b2b0c1d38485735f3",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "noel-au-quai-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -60467,7 +60541,7 @@
     {
       "id": "ge-agenda:visite-guidee",
       "title": "Visite guidée",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-27",
       "category": "Visite commentée",
       "region": "Genève",
@@ -60477,7 +60551,7 @@
       "url": "https://www.geneve.ch/agenda/visite-guidee",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": null,
         "currency": "CHF",
@@ -60486,6 +60560,11 @@
       },
       "sourceDescriptionHash": "8dce68eb725c58d63beaa61425905c330c34cbaf0cce2a60ed3ff4004c791313",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "visite-guidee-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -60561,7 +60640,7 @@
     {
       "id": "ge-agenda:marche-noel-mont-blanc",
       "title": "Marché de Noël du Mont-Blanc",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-27",
       "category": "Marché – Stand",
       "region": "Genève",
@@ -60571,7 +60650,7 @@
       "url": "https://www.geneve.ch/agenda/marche-noel-mont-blanc",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": null,
         "currency": "CHF",
@@ -60579,6 +60658,11 @@
       },
       "sourceDescriptionHash": "575f7f9b281afb131f2ad9ffc6396d36a884c9be3799165e29a6b70b90f817a6",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "marche-de-noel-du-mont-blanc-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -60727,7 +60811,7 @@
       "url": "https://www.geneve.ch/agenda/marche-noel-fusterie",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": null,
         "currency": "CHF",
@@ -60769,7 +60853,7 @@
       "url": "https://www.geneve.ch/agenda/noel",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -60790,7 +60874,7 @@
       "url": "https://www.geneve.ch/agenda/jazz-night-groove-party-matthieu-llodra-0",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -60810,7 +60894,7 @@
       "url": "https://www.geneve.ch/agenda/concert-noel-chants-noel-classique-airs-opera-jazz-improvisations-artistes-concertus-orchestre-choeur-solistes",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": null,
         "currency": "CHF",
@@ -60832,7 +60916,7 @@
       "url": "https://www.geneve.ch/agenda/disco-noel",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 10,
         "currency": "CHF",
@@ -60844,7 +60928,7 @@
     {
       "id": "ge-agenda:geneve-borges-tour",
       "title": "Genève Borges tour",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-27",
       "category": "Visite commentée",
       "region": "Genève",
@@ -60854,7 +60938,7 @@
       "url": "https://www.geneve.ch/agenda/geneve-borges-tour",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 25,
         "currency": "CHF",
@@ -60863,6 +60947,11 @@
       },
       "sourceDescriptionHash": "8787ba238aa86d1e4f6d5c0fe1d585d54e63b07bc756c37e9f50577ede705a1a",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "geneve-borges-tour-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -61065,7 +61154,7 @@
       "url": "https://www.geneve.ch/agenda/grand-gala-giuseppe-verdi",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 1.19,
         "currency": "CHF",
@@ -61169,8 +61258,7 @@
     {
       "id": "ge-agenda:monde",
       "title": "Un Monde en Soi",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-20",
+      "startDate": "2026-12-20",
       "category": "Spectacle - Théâtre",
       "region": "Genève",
       "comune": "Genève",
@@ -61179,7 +61267,7 @@
       "url": "https://www.geneve.ch/agenda/monde",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -61187,6 +61275,11 @@
       },
       "sourceDescriptionHash": "260102c8bc4220c0f4f061ec6241c12fbbf44a75a2235fd351bf4e7cd1e331d0",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "un-monde-en-soi-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -61232,7 +61325,7 @@
     {
       "id": "ge-agenda:association-avvec-campagne-annuelle-depistage-violences-conjugales-societe-mobilise-participez-cette-campagne",
       "title": "Association AVVEC - Campagne annuelle de dépistage des violences conjugales - La société se mobilise, vous aussi participez à cette campagne !",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-31",
       "category": "Atelier",
       "region": "Genève",
@@ -61242,7 +61335,7 @@
       "url": "https://www.geneve.ch/agenda/association-avvec-campagne-annuelle-depistage-violences-conjugales-societe-mobilise-participez-cette-campagne",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -61250,6 +61343,11 @@
       },
       "sourceDescriptionHash": "1f4394e07ec67d4a899b5fce02eaabfc4ca9086ca7392772d2569b0d56b64301",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "association-avvec-campagne-annuelle-de-depistage-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -61377,7 +61475,7 @@
     {
       "id": "ge-agenda:borges-2026",
       "title": "BORGES 2026",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2027-01-01",
       "category": "Festival",
       "region": "Genève",
@@ -61387,7 +61485,7 @@
       "url": "https://www.geneve.ch/agenda/borges-2026",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -61396,6 +61494,11 @@
       },
       "sourceDescriptionHash": "86fcfe05ee694b8a331ea3be25292986d9970eb71972c2615f76bf9b56edf9e1",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "borges-2026-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -61461,7 +61564,7 @@
       "url": "https://www.geneve.ch/agenda/noces-figaro",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 20,
         "currency": "CHF",
@@ -61503,7 +61606,7 @@
       "url": "https://www.geneve.ch/agenda/atelier-creez-tablette-chocolat-3",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 50,
         "currency": "CHF",
@@ -61524,7 +61627,7 @@
       "url": "https://www.geneve.ch/agenda/verre-dela-matiere-collections-cirva-6",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -61578,7 +61681,7 @@
     {
       "id": "ge-agenda:verre-dela-matiere",
       "title": "LE VERRE, AU-DELÀ DE LA MATIÈRE",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2027-01-03",
       "category": "Exposition",
       "region": "Genève",
@@ -61588,7 +61691,7 @@
       "url": "https://www.geneve.ch/agenda/verre-dela-matiere",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 9,
         "currency": "CHF",
@@ -61596,6 +61699,11 @@
       },
       "sourceDescriptionHash": "035a664a266a4fc790ca6b121113835175726e1ef30b210f4b4b52c2d388562c",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "le-verre-au-dela-de-la-matiere-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -61641,7 +61749,7 @@
     {
       "id": "ge-agenda:recette-secrete-noel-piste-famille-vieille-ville-geneve",
       "title": "La recette secrète de Noël : jeu de piste en famille, de la Vieille-Ville de Genève au lac",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2027-01-06",
       "category": "Balade – Excursion",
       "region": "Genève",
@@ -61651,7 +61759,7 @@
       "url": "https://www.geneve.ch/agenda/recette-secrete-noel-piste-famille-vieille-ville-geneve",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 39,
         "currency": "CHF",
@@ -61660,6 +61768,11 @@
       },
       "sourceDescriptionHash": "a717789cc70ee85286f2c62411820a507b38a4743734e1ffceaea8fa2ed51d4c",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "la-recette-secrete-de-noel-jeu-de-piste-en-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -61690,7 +61803,7 @@
     {
       "id": "ge-agenda:louise-desnos-acedia",
       "title": "Louise Desnos. Acedia",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2027-01-08",
       "category": "Exposition",
       "region": "Genève",
@@ -61700,7 +61813,7 @@
       "url": "https://www.geneve.ch/agenda/louise-desnos-acedia",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -61708,6 +61821,11 @@
       },
       "sourceDescriptionHash": "598833030adcf0c23a7b2dc70fcc4fe3f60d63b03a164aeb0fd8e92cee0f7631",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "louise-desnos-acedia-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -61845,7 +61963,7 @@
       "url": "https://www.geneve.ch/agenda/milonga-brava-emilia-andrada",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 15,
         "currency": "CHF",
@@ -61941,7 +62059,7 @@
     {
       "id": "ge-agenda:marche-createurs",
       "title": "Marché des créateurs",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-24",
       "category": "Marché – Stand",
       "region": "Genève",
@@ -61951,7 +62069,7 @@
       "url": "https://www.geneve.ch/agenda/marche-createurs",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -61959,6 +62077,11 @@
       },
       "sourceDescriptionHash": "463db621ad9c88d46ce48d642c99873475897ac0dfd2fce0017014e476c5edcb",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "marche-des-createurs-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -62019,7 +62142,7 @@
       "url": "https://www.geneve.ch/agenda/lundi-soir-bois-batie-course-pied-groupe",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -62040,7 +62163,7 @@
       "url": "https://www.geneve.ch/agenda/visite-commissaires-exposition",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-14T23:40:41.166Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -62100,7 +62223,7 @@
       "url": "https://www.geneve.ch/agenda/spectacle-patinage-contemporain-bastions",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -62111,7 +62234,7 @@
     {
       "id": "ge-agenda:vitamin-market",
       "title": "Vitamin C Market",
-      "startDate": "2026-12-19",
+      "startDate": "2026-12-20",
       "endDate": "2026-12-23",
       "category": "Marché – Stand",
       "region": "Genève",
@@ -62121,7 +62244,7 @@
       "url": "https://www.geneve.ch/agenda/vitamin-market",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
@@ -62129,6 +62252,11 @@
       },
       "sourceDescriptionHash": "a7063d11ebef3d4cd02e9d06ce916045a38135f6844f1ad2cb2ad5cd9c88b814",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "vitamin-c-market-2026-12-19"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -62168,13 +62296,20 @@
       "url": "https://www.geneve.ch/agenda/visite-commissaires-exposition-1",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-18T12:01:14.709Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
         "isFree": true
       },
-      "sourceDescriptionHash": "d7e8ce76293d720f188e9a47c72149122c4acf2111d8f1cea752192eabf265ea"
+      "sourceDescriptionHash": "d7e8ce76293d720f188e9a47c72149122c4acf2111d8f1cea752192eabf265ea",
+      "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "visite-des-commissaires-de-lexposition-2027-01-09-2"
+        }
+      ]
     },
     {
       "id": "ge-agenda:atelier-chocolaterie-artisanale-sapin-rochers",
@@ -62188,7 +62323,7 @@
       "url": "https://www.geneve.ch/agenda/atelier-chocolaterie-artisanale-sapin-rochers",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 70,
         "currency": "CHF",
@@ -62209,7 +62344,7 @@
       "url": "https://www.geneve.ch/agenda/realisez-pain-epices",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 90,
         "currency": "CHF",
@@ -62230,7 +62365,7 @@
       "url": "https://www.geneve.ch/agenda/realisez-biscuits-noel",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 90,
         "currency": "CHF",
@@ -62251,7 +62386,7 @@
       "url": "https://www.geneve.ch/agenda/atelier-chocolat-enfants-lutin-chocolat",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 40,
         "currency": "CHF",
@@ -62272,7 +62407,7 @@
       "url": "https://www.geneve.ch/agenda/atelier-creez-carte-voeux-chocolat",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 50,
         "currency": "CHF",
@@ -62293,7 +62428,7 @@
       "url": "https://www.geneve.ch/agenda/atelier-creez-tablette-chocolat-4",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 50,
         "currency": "CHF",
@@ -62314,14 +62449,21 @@
       "url": "https://www.geneve.ch/agenda/atelier-chocolat-enfants-lutin-chocolat-1",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 40,
         "currency": "CHF",
         "isFree": false,
         "url": "https://shop.labonbonniere.ch/atelier/atelier-lutin-chocolat-enfants-5/"
       },
-      "sourceDescriptionHash": "38618bf7458d121cfb6d4dd6c9b3904ec60e6380b30db45b54a64b394a0905a9"
+      "sourceDescriptionHash": "38618bf7458d121cfb6d4dd6c9b3904ec60e6380b30db45b54a64b394a0905a9",
+      "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "atelier-chocolat-pour-les-enfants-lutin-en-2026-12-29-2"
+        }
+      ]
     },
     {
       "id": "ge-agenda:atelier-chocolat-enfants-lutin-chocolat-0",
@@ -62335,7 +62477,7 @@
       "url": "https://www.geneve.ch/agenda/atelier-chocolat-enfants-lutin-chocolat-0",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 40,
         "currency": "CHF",
@@ -62356,7 +62498,7 @@
       "url": "https://www.geneve.ch/agenda/atelier-creer-bombes-chocolats",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 50,
         "currency": "CHF",
@@ -62377,7 +62519,7 @@
       "url": "https://www.geneve.ch/agenda/atelier-creez-tablette-chocolat-5",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 50,
         "currency": "CHF",
@@ -62398,7 +62540,7 @@
       "url": "https://www.geneve.ch/agenda/rencontre-louise-desnos",
       "sourceKey": "ge-agenda",
       "sourceName": "Ville de Genève Agenda",
-      "crawledAt": "2026-12-19T11:22:21.775Z",
+      "crawledAt": "2026-12-20T11:28:29.659Z",
       "price": {
         "amount": 0,
         "currency": "CHF",
