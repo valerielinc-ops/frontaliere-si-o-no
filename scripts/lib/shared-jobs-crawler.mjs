@@ -38,7 +38,7 @@ import { getFirestoreDb } from './firestore-admin.mjs';
 import { validateJobUrls } from './validate-job-url.mjs';
 import { stripScriptsAndStyles } from './crawler-template.mjs';
 import { hasAnyJobSignal } from './job-like.mjs';
-import { assertJsonListShape, assertJsonListShapeMultiKey } from './assert-json-list-shape.mjs';
+import { assertJsonListShape, assertJsonListShapeMultiKey, requireJsonListShape } from './assert-json-list-shape.mjs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { writeJobsSummary, snapshotJobSlugs, computeCrawlDiff, printCrawlChangeSummary, writeCrawlChangeSummaryToGH } from '../jobs-url-helper.mjs';
@@ -164,6 +164,7 @@ import {
   TEXT_RESCUE_AMBIGUOUS_TOKENS,
 } from './target-swiss-locations.mjs';
 import { recoverWorkdayPrimarySwissPlace } from './workday-swiss-job-parser-common.mjs';
+import { normalizeWorkdayTotal } from './ats-clients/workday-client.mjs';
 import {
   isFederalJobsPortalUrl,
   normalizeFederalDepartmentCompany,
@@ -4081,7 +4082,7 @@ async function crawlWorkdayJobs(
       failure.workdayFeedUnavailable = true;
       throw failure;
     }
-    const postings = assertJsonListShape(payload, { key: 'jobPostings', source: `workday:${company?.name || source?.endpoint || ''}` });
+    const postings = requireJsonListShape(payload, { key: 'jobPostings', source: `workday:${company?.name || source?.endpoint || ''} offset ${offset}` });
     pageCount += 1;
     // Trust the API `total` only as a positive upper bound. An unfiltered Workday
     // query (appliedFacets:{}) can echo total:0 with a full page; the old
@@ -4089,8 +4090,8 @@ async function crawlWorkdayJobs(
     // `offset < total` guard used to stop after page 1, silently dropping every
     // posting on pages 2+. The short-page break is the genuine terminator, but
     // it is only accepted early when the source has not declared more records.
-    const pageTotal = Number(payload?.total);
-    if (Number.isFinite(pageTotal) && pageTotal > 0 && (declaredTotal === null || declaredTotal === 0)) {
+    const pageTotal = normalizeWorkdayTotal(payload.total);
+    if (pageTotal > 0 && declaredTotal === null) {
       declaredTotal = pageTotal;
     }
     scanned += postings.length;
