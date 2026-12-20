@@ -337,7 +337,7 @@ describe('expired route evidence', () => {
       locale: string;
       path: string;
     }) => ({ locale: claim.locale, path: claim.path, job: archive })));
-    expect(routeTasks.map((task) => task.routePaths.it)).toEqual(
+    expect(routeTasks.map((task) => `${task.routePaths.it}/`)).toEqual(
       expect.arrayContaining([canonicalPath, mirrorPath]),
     );
 
