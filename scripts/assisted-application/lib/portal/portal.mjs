@@ -8109,6 +8109,65 @@ function withoutNonIdentityControlLabels(text, controlLabels, job = {}) {
   return result;
 }
 
+function pemsaVacancyAddress(value) {
+  try {
+    const url = new URL(value);
+    if (!['https://www.pemsa.ch', 'https://pemsa.ch'].includes(url.origin)
+      || url.username || url.password) return null;
+    const posting = /^\/(?:de|fr|it|en)\/job\/[^/]+-(\d+)\/?$/u.exec(url.pathname);
+    return { path: url.pathname.replace(/\/$/u, ''), id: posting?.[1] || '' };
+  } catch {
+    return null;
+  }
+}
+
+async function pemsaFormPostingMatch(page, snapshot, job, { selectedPostingUrl, applyUrl }) {
+  const pageUrl = page.url();
+  const current = pemsaVacancyAddress(pageUrl);
+  const selected = pemsaVacancyAddress(selectedPostingUrl || applyUrl);
+  if (!current && !selected?.id) return null;
+  if (!current?.id || !selected?.id || current.path !== selected.path || snapshot.url !== pageUrl) {
+    return 'mismatch';
+  }
+  // Bind the native requisition controls to the same form that owns the
+  // application fields in this snapshot. A newsletter form is not a candidate.
+  const formIds = [...new Set(snapshot.fields.filter(field => field.frame === 0 && field.formId)
+    .map(field => field.formId))];
+  const candidates = formIds.filter(formId => hasApplicationForm({
+    ...snapshot,
+    fields: snapshot.fields.filter(field => field.frame === 0 && field.formId === formId),
+  }));
+  if (candidates.length !== 1) return 'mismatch';
+  const [formId] = candidates;
+  if (snapshot.fields.some(field => !field.chrome && (field.frame !== 0 || field.formId !== formId))) return 'mismatch';
+  const proof = await page.evaluate(({ formId, pageUrl }) => {
+    if (location.href !== pageUrl) return null;
+    const forms = [...document.forms].filter(form => form.getAttribute('data-aa-id') === formId);
+    if (forms.length !== 1) return null;
+    const [form] = forms;
+    if (!form.hasAttribute('action') || form.method !== 'post') return null;
+    const controls = [...form.elements];
+    if (controls.some(control => control.hasAttribute('formaction'))) return null;
+    const nativeValue = (name) => {
+      const matches = controls.filter(control => control.name === name && control.form === form);
+      if (matches.length !== 1 || !(matches[0] instanceof HTMLInputElement)
+        || matches[0].type !== 'hidden' || matches[0].matches(':disabled')) return '';
+      return matches[0].value.trim();
+    };
+    const action = new URL(form.action);
+    if (action.origin !== location.origin || action.search !== location.search
+      || action.username || action.password) return null;
+    return { actionPath: action.pathname, id: nativeValue('input_6'), title: nativeValue('input_7') };
+  }, { formId, pageUrl }).catch(() => null);
+  const title = proof?.title.replace(/\s+/gu, ' ').trim().toLocaleLowerCase('it');
+  return page.url() === pageUrl
+    && proof?.actionPath.replace(/\/$/u, '') === current.path
+    && proof.id === selected.id
+    && title && jobTitleCandidates({ ...job, observedPostingTitle: '' })
+      .some(candidate => candidate.toLocaleLowerCase('it') === title)
+    ? 'match' : 'mismatch';
+}
+
 export function formPostingMatch(formText, job = {}, {
   postingMatched = false,
   postingEntry = false,
@@ -14925,7 +14984,10 @@ export async function readPortalRequirements(ctx) {
       const pageHeading = Array.isArray(pageHeadings) && pageHeadings.length === 1 ? pageHeadings[0] : '';
       const formText = `${pageTitle}\n${snapshot.text || ''}\n${page.url()}`;
       const applicationEntry = sourcePostingMatched && opened.enteredThroughApplicationEntry === true;
-      const formMatch = formPostingMatch(formText, portalJob, {
+      const pemsaMatch = await pemsaFormPostingMatch(page, snapshot, ctx.job, {
+        selectedPostingUrl: ctx.postingUrl, applyUrl: ctx.applyUrl,
+      });
+      const formMatch = pemsaMatch ?? formPostingMatch(formText, portalJob, {
         postingMatched: verifiedPostingEntry || applicationEntry,
         postingEntry: verifiedPostingEntry || jobRoomExternalAdFollowed,
         applicationEntry,
@@ -15763,7 +15825,10 @@ export async function submitViaPortal(ctx) {
     // employer and uses a localized role title.
     const workdayRouteEntryProven = initialApplicationEntryProven
       && workdayPostingRouteMatchesCurrent(page.url(), ctx.applyUrl, postingUrl);
-    let postingVacancyMatched = enteredFromMatchingPosting || jobRoomExternalAdFollowed || postingDocumentHost
+    const initialPemsaMatch = await pemsaFormPostingMatch(page, snapshot, ctx.job, {
+      selectedPostingUrl: ctx.postingUrl, applyUrl: ctx.applyUrl,
+    });
+    let postingVacancyMatched = initialPemsaMatch === 'match' || enteredFromMatchingPosting || jobRoomExternalAdFollowed || postingDocumentHost
       || workdayRouteEntryProven || initialJobRoomEntryProven
       || hasVacancySpecificPostingEvidence(initialPageText, portalJob, {
         pageUrl: postingUrl,
@@ -15879,7 +15944,11 @@ export async function submitViaPortal(ctx) {
           applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl, job: portalJob,
           allowSingleExternalApplicationEntry: true,
         }).length === 1;
-      const result = formPostingMatch(seen, portalJob, {
+      const pemsaMatch = await pemsaFormPostingMatch(page, current, ctx.job, {
+        selectedPostingUrl: ctx.postingUrl, applyUrl: ctx.applyUrl,
+      });
+      if (pemsaMatch === 'mismatch') bindingDiag.guard = 'pemsa_native_requisition_mismatch';
+      const result = pemsaMatch ?? formPostingMatch(seen, portalJob, {
         postingMatched: formPostingMatched,
         postingEntry: enteredFromMatchingPosting,
         applicationEntry,
@@ -15901,8 +15970,9 @@ export async function submitViaPortal(ctx) {
       if (lastFormMatchDiagnostics) evidence.formMatchDiagnostics = { step: evidence.steps.length, ...lastFormMatchDiagnostics };
       // Said in the evidence: the company was read on the posting (or in its data), the form names only the role.
       if (result === 'match' && postingMatch(seen, portalJob, pageUrl) === 'mismatch') {
-        evidence.postingMatchVia = successFactorsRequisitionShown(seen, ctx.job, { pageUrl, applyUrl: ctx.applyUrl }) ? 'successfactors_requisition'
-          : namedByItsData ? 'posting_data' : 'posting_page';
+        evidence.postingMatchVia = pemsaMatch === 'match' ? 'pemsa_native_requisition'
+          : successFactorsRequisitionShown(seen, ctx.job, { pageUrl, applyUrl: ctx.applyUrl }) ? 'successfactors_requisition'
+            : namedByItsData ? 'posting_data' : 'posting_page';
       }
       return result;
     };
