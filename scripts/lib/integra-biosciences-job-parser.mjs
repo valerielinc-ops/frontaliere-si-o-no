@@ -289,7 +289,8 @@ function parseListingTableSnapshot(html = '') {
   const tableRegex = /<table\b[^>]*>[\s\S]*?<\/table\s*>/gi;
   const tables = [...html.matchAll(tableRegex)].map(([table]) => table);
   const containers = tables.length
-    ? tables.filter((table) => /\bviews-field(?:-[\w-]+)?\b/i.test(table))
+    ? tables.filter((table) => /\bviews-field-title\b/i.test(table)
+      && /\bviews-field-field-job-country\b/i.test(table))
     : [html];
 
   for (const container of containers) {

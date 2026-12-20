@@ -708,10 +708,10 @@ describe('INTEGRA Biosciences — jobsAllData listing and Umantis detail pages',
     })).rejects.toMatchObject({ specListingFailure: true });
   });
 
-  it('ignores unrelated footer tables when reading a valid fallback listing', async () => {
+  it('ignores unrelated Views tables when reading a valid fallback listing', async () => {
     const valid = '<tr><td headers="view-title-table-column" class="views-field views-field-title"><a href="/global/en/careers/engineer">Engineer</a></td>'
       + '<td class="views-field-field-job-country">Switzerland</td></tr>';
-    const listing = `<html><body><table><tbody>${valid}</tbody></table><table><tbody><tr><td>footer</td></tr></tbody></table></body></html>`;
+    const listing = `<html><body><table><tbody>${valid}</tbody></table><table class="views-table"><tbody><tr><td class="views-field-field-footer">footer</td></tr></tbody></table></body></html>`;
 
     const jobs = await fetchAllIntegraBiosciencesJobs({
       fetchListing: async () => listing,
