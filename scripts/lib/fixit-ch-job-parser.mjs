@@ -38,6 +38,7 @@ const SITEMAP_LOCALES = ['de', 'fr', 'en', 'it'];
 const KNOWN_SITEMAP_PARTITIONS = new Set(['pages', 'fixitjobs', 'products', 'objectReferences', 'news']);
 const FIXIT_XML_PARSER = new XMLParser({
   ignoreAttributes: true,
+  ignoreDeclaration: true,
   parseTagValue: false,
   trimValues: true,
 });
@@ -248,13 +249,14 @@ function validateFixitDetailLocs(urlset, sourceOrigin, detailTemplate, context) 
  * Build a complete Fixit vacancy census from locale indexes declared by the
  * employer's robots.txt. Sitemap locations and cHash values are read from the
  * source each run; individual vacancy identifiers are never stored.
- * @param {{ spec?: Record<string, any>, fetchImpl?: typeof politeFetch }} [options]
+ * @param {{ spec?: { seedUrls: string[], detailTemplate?: string | string[] }, fetchImpl?: typeof politeFetch }} [options]
  * @returns {Promise<{ urls: string[], localeCounts: Record<string, number> }>}
  */
 export async function discoverFixitChSitemapSnapshot({
   spec = loadSpec(FIXIT_CH_KEY),
   fetchImpl = politeFetch,
 } = {}) {
+  if (!spec.detailTemplate) throw fixitListingFailure('crawler spec has no reviewed Fixit detail route template');
   const sourceOrigin = sourceOriginFromSpec(spec);
   const robotsUrl = new URL('/robots.txt', sourceOrigin).href;
   const robots = await fetchImpl(robotsUrl, {

@@ -57,12 +57,12 @@ type CensusOptions = {
 };
 
 function xmlLocs(rootName: 'urlset', urls: string[]) {
-  return `<${rootName}>${urls.map((url) => `<url><loc>${url}</loc></url>`).join('')}</${rootName}>`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<${rootName}>${urls.map((url) => `<url><loc>${url}</loc></url>`).join('')}</${rootName}>`;
 }
 
 function sitemapIndex(locale: string, partitionNames: string[]) {
   const root = ROOTS[locale];
-  return `<sitemapindex>${partitionNames.map((partition, index) => {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex>${partitionNames.map((partition, index) => {
     const chash = `${(index + 1).toString(16).padStart(32, '0')}`;
     return `<sitemap><loc>${root}?sitemap=${partition}&amp;cHash=${chash}</loc></sitemap>`;
   }).join('')}</sitemapindex>`;
