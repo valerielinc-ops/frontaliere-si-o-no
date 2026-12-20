@@ -615,6 +615,9 @@ export type AutomationAdminAction =
   | 'automationMarkClicked'
   | 'automationMarkSubmitted'
   | 'automationVerificationLink'
+  | 'automationPortalAccount'
+  | 'automationAccountVerification'
+  | 'automationPortalAccountVerified'
   | 'automationForwardInbound'
   | 'automationAssignInbound';
 
