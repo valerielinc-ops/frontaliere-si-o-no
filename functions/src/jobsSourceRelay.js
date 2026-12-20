@@ -543,7 +543,7 @@ async function fetchAllowedTarget(initialTarget, {
       const status = Number(response?.status || 0);
       // The tenant's own rate limit, whatever its content type: surfaced as a
       // distinct, upstream-marked 429 so the caller stops instead of retrying.
-      if (status === 429 && target.upstream === 'workday') {
+      if (status === 429 && (target.upstream === 'workday' || target.upstream === 'axa-jibe')) {
         const retryAfter = getResponseHeader(response, 'retry-after');
         return {
           kind: 'upstream_rate_limited',

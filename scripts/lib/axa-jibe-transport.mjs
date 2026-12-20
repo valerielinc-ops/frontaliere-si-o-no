@@ -91,7 +91,20 @@ export async function fetchAxaJibeListingJson(url, {
       throw directError;
     }
 
-    const relayed = await relayImpl(url, { timeoutMs, env, method: 'GET' });
+    const deadline = Date.now() + timeoutMs;
+    let relayed;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) break;
+      relayed = await relayImpl(url, { timeoutMs: remaining, env, method: 'GET' });
+      if (relayed?.upstream !== true || relayed.status !== 429 || attempt === 2) break;
+      const hint = String(relayed.retryAfter || '').trim();
+      const seconds = /^\d+$/.test(hint) ? Number(hint) * 1000 : NaN;
+      const date = Date.parse(hint);
+      const delay = Number.isFinite(seconds) ? seconds : Number.isFinite(date) ? Math.max(0, date - Date.now()) : 1000;
+      if (delay >= deadline - Date.now()) break;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
     if (relayed?.upstream === true && relayed.status >= 200 && relayed.status < 300) {
       try {
         return JSON.parse(relayed.text);
@@ -109,6 +122,7 @@ export async function fetchAxaJibeListingJson(url, {
     if (relayed?.upstream === true) {
       const relayError = new Error(`AXA listing endpoint returned HTTP ${relayed.status} via source relay for ${url}`);
       relayError.status = relayed.status;
+      relayError.retryAfter = relayed.retryAfter;
       relayError.cause = directError;
       throw relayError;
     }
