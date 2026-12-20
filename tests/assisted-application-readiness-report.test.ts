@@ -10,6 +10,15 @@ const rows = (id: string, quote = 'quote_0') => [
 ].map((row) => ({ ...row, use: 'portal_page', ref: id, created_at: at, confidence: 1 }));
 
 describe('application readiness', () => {
+  it('counts a repeated keyed question once and keeps the first outcome', () => {
+    const records = rows('proved').map((row) => ({ ...row, page_key: 'fixture-page' }));
+    const data = { receipts: new Map([['proved', [at + 1]]]), attempts: [], now: at + 2 };
+    const report = analyze({ ...data, records });
+    expect(report.recent.portal).toBe(3);
+    expect(report.portal).toMatchObject({ known: 1, agree: 1 });
+    expect(analyze({ ...data, records: [...records, { ...records[0], model_outcome: 'error' }] })).toEqual(report);
+  });
+
   it('separates valid proof, absent citations, pending and expired cases', () => {
     const records = [...rows('proved'), ...rows('pending'), ...rows('no-quote', 'none')];
     const receipts = new Map([['proved', [at + 1]]]);
