@@ -329,6 +329,20 @@ describe('fact gate', () => {
 });
 
 describe('application channel', () => {
+  it.each(['pdf', 'DOC', 'docx', 'odt', 'rtf'])('holds a direct %s document for channel review', (extension) => {
+    expect(classifyApplicationChannel({ applyUrl: `https://cdn.example.ch/bando.${extension}` })).toEqual({
+      type: 'unknown', label: 'Sconosciuto', email: '', applyUrl: '', host: '', requiresAccount: false, document: true,
+    });
+  });
+
+  it('keeps a verified application email when the apply URL is a PDF', () => {
+    expect(classifyApplicationChannel({
+      applyUrl: 'https://cdn.example.ch/bando.pdf',
+      postingText: 'Invia la candidatura a jobs@example.test',
+      applicationEmail: 'jobs@example.test',
+    })).toMatchObject({ type: 'email', email: 'jobs@example.test' });
+  });
+
   it('recognises the ATS behind the apply link', () => {
     expect(classifyApplicationChannel({ applyUrl: 'https://sunrise.wd3.myworkdayjobs.com/Sunrise/job/x/apply' })).toMatchObject({ type: 'workday', requiresAccount: true });
     expect(classifyApplicationChannel({ applyUrl: 'https://jobs.lever.co/tsmg/abc/apply' })).toMatchObject({ type: 'lever', requiresAccount: false });
