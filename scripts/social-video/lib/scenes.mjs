@@ -11,23 +11,11 @@ import { CHECK_PATH, CROSS_PATH, CROWN, STAMP_SEAL, SPARK, CURSOR, BELL, HEART, 
 import { esc, fitBlock, fitText, measureText, FONTS, MIN_FONT_PX, glueUnits, BREAKABLE, NBSP } from './text-fit.mjs';
 import { projectMap } from './places.mjs';
 import { normToken } from './align.mjs';
-import { motifMarkup, motifSchedule, stageFor } from './motifs.mjs';
+import { motifMarkup, motifSchedule, stageFor, waitPulse } from './motifs.mjs';
 const r3 = (n) => Math.round(n * 1000) / 1000;
 
-/**
- * Pulsazione d'attesa di un elemento che aspetta la voce: parte a `from` e finisce poco PRIMA di `until`
- * (un tween ancora attivo dopo `until` batterebbe il `set` dell'istante `until`). Le mezze corse sono tutte
- * uguali, non più lunghe di `half`, e riempiono l'intervallo per intero (prima solo cicli interi da 0,9 s:
- * nel resto restava fermo, e il solo cambio d'opacità del posto, pallido, non superava la soglia del controllo).
- * → { start, half, halves } oppure null se l'attesa è troppo breve per muoversi.
- */
-export const WAIT_PULSE = Object.freeze({ half: 0.45, minSpan: 0.2, guard: 0.04 });
-export function waitPulse(from, until) {
-  const span = until - WAIT_PULSE.guard - from;
-  if (span < WAIT_PULSE.minSpan) return null;
-  const halves = Math.max(1, Math.ceil(span / WAIT_PULSE.half));
-  return { start: r3(from), half: Math.round((span / halves) * 1e6) / 1e6, halves };
-}
+// La pulsazione d'attesa vive in motifs.mjs (la usa anche il motivo del gancio); qui la si riesporta.
+export { WAIT_PULSE, waitPulse } from './motifs.mjs';
 
 export const CARD = Object.freeze({ x: 84, y: 352, w: 732, h: 676 });
 export const PAD = 40;
