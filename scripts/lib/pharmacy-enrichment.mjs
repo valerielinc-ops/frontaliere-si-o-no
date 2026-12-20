@@ -445,29 +445,46 @@ function tablePhoneContactKind(link, localKind = 'unknown') {
     return combinePhoneContactKinds(localKind, phoneContactKind(cell.textContent));
   }
 
-  const rowHeaders = [...row.cells].filter((candidate) => candidate.tagName.toLowerCase() === 'th'
+  const dataCells = [...row.cells];
+  const columnIndex = dataCells.indexOf(cell);
+  if (columnIndex < 0 || dataCells.some((candidate) => candidate.colSpan !== 1 || candidate.rowSpan !== 1)) return 'ambiguous';
+  const rowHeaders = dataCells.filter((candidate) => candidate.tagName.toLowerCase() === 'th'
     && candidate !== cell
     && (!candidate.scope || candidate.scope.toLowerCase() === 'row'));
   if (rowHeaders.length > 1) return 'ambiguous';
-  const rowHeaderKind = rowHeaders.length === 1 ? phoneContactKind(rowHeaders[0].textContent) : undefined;
+  const rowHeader = rowHeaders[0];
+  const rowHeaderKind = rowHeader ? phoneContactKind(rowHeader.textContent) : undefined;
+  const table = row.closest('table');
+  const headerSections = [...(table?.children || [])]
+    .filter((candidate) => candidate.tagName.toLowerCase() === 'thead');
+  if (headerSections.length > 1) return 'ambiguous';
+  const headerRows = headerSections.length ? [...headerSections[0].rows] : [];
 
-  const headerRows = row.closest('table')?.tHead?.rows;
   if (!headerRows?.length) {
     if (rowHeaderKind && rowHeaderKind !== 'unknown'
       && localKind !== 'unknown' && rowHeaderKind !== localKind) return 'ambiguous';
     return combinePhoneContactKinds(localKind, rowHeaderKind);
   }
-  if (headerRows.length !== 1) return 'ambiguous';
-  const headerRow = headerRows[0];
-  const dataCells = [...row.cells];
-  const headerCells = [...headerRow.cells];
-  const columnIndex = dataCells.indexOf(cell);
-  // Without a complete span map, a table header cannot safely own a link.
-  if (columnIndex < 0 || dataCells.some((candidate) => candidate.colSpan !== 1 || candidate.rowSpan !== 1)
-    || headerCells.some((candidate) => candidate.colSpan !== 1 || candidate.rowSpan !== 1)) return 'ambiguous';
-  const header = headerCells[columnIndex];
-  if (!header) return 'ambiguous';
-  const columnHeaderKind = phoneContactKind(header.textContent);
+
+  const rowHeaderIndex = rowHeader ? dataCells.indexOf(rowHeader) : -1;
+  const columnHeaderKinds = [];
+  for (const headerRow of headerRows) {
+    const headerCells = [...headerRow.cells];
+    // Physical indices are safe only when every header row has a proven cell
+    // for every data column. A row-header stub must occupy the same index.
+    if (headerCells.length !== dataCells.length
+      || headerCells.some((candidate) => candidate.tagName.toLowerCase() !== 'th'
+        || candidate.colSpan !== 1 || candidate.rowSpan !== 1)) return 'ambiguous';
+    if (rowHeaderIndex >= 0) {
+      const rowHeaderStub = headerCells[rowHeaderIndex];
+      if (!rowHeaderStub || phoneContactKind(rowHeaderStub.textContent) !== 'unknown'
+        || (rowHeaderStub.scope && rowHeaderStub.scope.toLowerCase() !== 'col')) return 'ambiguous';
+    }
+    const header = headerCells[columnIndex];
+    if (!header || (header.scope && header.scope.toLowerCase() !== 'col')) return 'ambiguous';
+    columnHeaderKinds.push(phoneContactKind(header.textContent));
+  }
+  const columnHeaderKind = combinePhoneContactKinds(...columnHeaderKinds);
   if (rowHeaderKind && rowHeaderKind !== 'unknown'
     && localKind !== 'unknown' && rowHeaderKind !== localKind) return 'ambiguous';
   if (rowHeaderKind && rowHeaderKind !== 'unknown' && columnHeaderKind !== 'unknown'
@@ -547,11 +564,35 @@ function definitionListPhoneContactKind(link) {
   return combinePhoneContactKinds(...termKinds);
 }
 
+function ariaLabelledByPhoneContactKind(link) {
+  if (!link.hasAttribute('aria-labelledby')) return undefined;
+  const ids = String(link.getAttribute('aria-labelledby') || '').trim().split(/\s+/).filter(Boolean);
+  if (!ids.length) return 'ambiguous';
+
+  const elementsById = new Map();
+  for (const element of link.ownerDocument.querySelectorAll('[id]')) {
+    const id = element.getAttribute('id');
+    const matches = elementsById.get(id) || [];
+    matches.push(element);
+    elementsById.set(id, matches);
+  }
+  const kinds = [];
+  for (const id of ids) {
+    const matches = elementsById.get(id);
+    // ARIA IDREF ownership is usable only when the reference resolves to one
+    // concrete element in this document; broken or duplicate ids fail closed.
+    if (matches?.length !== 1) return 'ambiguous';
+    kinds.push(phoneContactKind(matches[0].textContent));
+  }
+  return combinePhoneContactKinds(...kinds);
+}
+
 function phoneContactKindForLink(link) {
   const accessibleLabel = phoneContactKind(link.getAttribute('aria-label'));
+  const accessibleLabelledBy = ariaLabelledByPhoneContactKind(link);
   const localKind = localPhoneContactKind(link);
   const definitionKind = definitionListPhoneContactKind(link);
-  const labelKind = combinePhoneContactKinds(accessibleLabel, localKind, definitionKind);
+  const labelKind = combinePhoneContactKinds(accessibleLabel, accessibleLabelledBy, localKind, definitionKind);
 
   // Keep row ownership in agreement with a specific label inside its cell;
   // local Mobile can refine a generic Telefono column, but contradictory row
