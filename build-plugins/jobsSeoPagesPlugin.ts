@@ -6232,47 +6232,46 @@ ${staticAnalyticsHtml}
  if (options.fastLaneResultFile) {
   fs.mkdirSync(np.dirname(options.fastLaneResultFile), { recursive: true });
   const fastLaneSitemapEntries = activeJobsToRender.flatMap((job) => {
-   if (!isActiveJobSitemapEligible(job)) return [];
    const canton = sharedResolveJobCanton(job as { canton?: string; location?: string });
    const paths = new Map<typeof localeList[number], string>();
-   const urls = new Map<typeof localeList[number], string>();
    for (const locale of localeList) {
     const slug = localizedSlug(job, locale);
     const path = buildCanonicalJobDetailPath(locale, job, slug, canton);
-    const url = `${BASE_URL}${path}`;
-    if (resolveCanonicalUrl(slug, url) !== url || jobSitemapLocOwner.get(url) !== job) continue;
-    paths.set(locale, path);
-    urls.set(locale, url);
+    if (jobSitemapLocOwner.get(`${BASE_URL}${path}`) === job) paths.set(locale, path);
    }
-   const itUrl = urls.get('it');
-   if (!itUrl) return [];
-   const alternates = [...urls.entries()].map(([locale, href]) => ({ hreflang: locale, href }));
-   const itPath = paths.get('it')!;
-   const xDefault = { hreflang: 'x-default', href: itUrl };
+   if (paths.size === 0) return [];
+   const source = pendingTranslationSourceLocale(job);
+   const itPath = paths.get('it');
+   const itUrl = itPath && `${BASE_URL}${itPath}`;
+   const alternates = activeJobSitemapAlternates(paths, source, BASE_URL);
+   const alternateLinks = alternates.map(({ hreflang, href }) =>
+    ` <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`).join('\n');
    const lastmod = jobSitemapLastmodDay(job);
    const emittedLastmod = renderJobSitemapLastmod(job);
-   const urlEntry = ` <url>\n <loc>${itUrl}</loc>\n${alternates.map(({ hreflang, href }) => ` <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`).join('\n')}\n <xhtml:link rel="alternate" hreflang="x-default" href="${itUrl}" />\n${emittedLastmod ? ` ${emittedLastmod}\n` : ''} <changefreq>weekly</changefreq>\n <priority>0.6</priority>\n </url>`;
+   const urlEntry = itUrl && ` <url>\n <loc>${itUrl}</loc>\n${alternateLinks}\n${emittedLastmod ? ` ${emittedLastmod}\n` : ''} <changefreq>weekly</changefreq>\n <priority>0.6</priority>\n </url>`;
    const cantonSlug = getCantonUrlSlugLocal(canton, 'it');
-   const variants = [...urls.entries()].filter(([locale]) => locale !== 'it').map(([locale, loc]) => ({
+   const variants = [...paths.entries()].filter(([locale]) => locale !== 'it').map(([locale, path]) => ({
     locale,
-    loc,
+    loc: `${BASE_URL}${path}`,
     cantonSlug,
     lastmod,
-    alternates: [...alternates, xDefault],
-    changefreq: 'weekly',
+    alternates,
+    changefreq: itUrl ? 'weekly' : NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ,
     priority: 0.6,
    }));
-   // sitemap-new-jobs.xml rows for this job: every language it lists in the
-   // regular sitemap, same hreflang group, `lastmod` = first seen. Empty when the
-   // job was not first seen in the last 72 hours.
-   const newJobFirstSeen = newJobFirstSeenIso(job, Date.now());
+   // Keep the existing fast-lane admission for the separate 72-hour sitemap.
+   // Its rows use first seen as lastmod.
+   const newJobFirstSeen = itUrl && isActiveJobSitemapEligible(job)
+    ? newJobFirstSeenIso(job, Date.now())
+    : undefined;
+   const newJobAlternates = newJobFirstSeen ? activeJobSitemapAlternates(paths, null, BASE_URL) : [];
    const newJobBlocks = newJobFirstSeen
-    ? [...urls.values()].map((loc) => ({
-     loc,
-     block: renderNewJobsSitemapEntry({ loc, alternates: [...alternates, xDefault], lastmod: newJobFirstSeen }),
-    }))
+    ? [...paths.values()].map((path) => {
+     const loc = `${BASE_URL}${path}`;
+     return { loc, block: renderNewJobsSitemapEntry({ loc, alternates: newJobAlternates, lastmod: newJobFirstSeen }) };
+    })
     : [];
-   return [{ id: stableJobId(job), loc: itUrl, urlEntry, cantonSlug, variants, newJobBlocks }];
+   return [{ id: stableJobId(job), ...(itUrl ? { loc: itUrl, urlEntry } : {}), cantonSlug, variants, newJobBlocks }];
   });
   const affectedCantons = new Set<string>([
    ...activeJobsToRender.map((job) => sharedResolveJobCanton(job as { canton?: string; location?: string })),
