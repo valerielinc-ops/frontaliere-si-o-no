@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloads } from '../build-plugins/shared/expiredSliceOverflow';
+import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 
 describe('expired slice overflow', () => {
   it('streams each crawler slice instead of materializing its JSON array', () => {
@@ -28,6 +29,11 @@ describe('expired slice overflow', () => {
     expect(source).toContain('expiredArchiveOwners.pathScopedRoutes(slug)');
     expect(source).toContain('const expiredRouteOwner = sweepTask.owner;');
     expect(source).toContain('const routeAwarePaths = sweepTask.routePaths ? { ...sweepTask.routePaths } : { ...trackedPaths };');
+    expect(source).toContain('blocked: !owner && expiredArchiveOwners.hasClaim(slug)');
+    expect(source).toContain('if (expiredArchiveOwners.hasRouteClaim(path)) return expiredArchiveOwners.matchesRoute(job, path);');
+    expect(source).toContain('&& (pathScopedArchiveRoute');
+    expect(source).toContain('if (!sweepTask.pathScoped');
+    expect(source).toContain('if (expiredArchiveOwners.pathScopedRoutes(slug).length > 0) expiredSlugs.push(slug);');
     const recency = source.slice(source.indexOf('const _expiredSlugRecency ='), source.indexOf('expiredSlugs.sort('));
     expect(recency).toContain('expiredSliceOverflow?.recency(s)');
     expect(recency).not.toContain('expiredSliceOverflow.get(');
@@ -158,9 +164,10 @@ describe('expired slice overflow', () => {
       owners.add([ag, sg], 1, () => 1);
       const routes = owners.pathScopedRoutes(slug);
       expect(routes.map(({ path }) => path).sort()).toEqual([
-        'cerca-lavoro-argovia/role-example-buchs',
-        'cerca-lavoro-san-gallo/role-example-buchs',
+        buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, ''),
+        buildCanonicalJobDetailPath('it', 'SG', slug).replace(/^\/+|\/+$/g, ''),
       ]);
+      expect(new Set(routes.map(({ path }) => `/${path}/`)).size).toBe(2);
       expect(routes.map(({ job }) => job.id).sort()).toEqual(['buchs-ag-posting', 'buchs-sg-posting']);
       expect(routes.every(({ job, path }) => owners.matchesRoute(job, path))).toBe(true);
       expect(owners.matchesRoute(ag, 'cerca-lavoro-san-gallo/role-example-buchs')).toBe(false);
