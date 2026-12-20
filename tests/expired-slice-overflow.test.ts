@@ -43,11 +43,11 @@ describe('expired slice overflow', () => {
       readersByRow,
     );
     const edgeSkipRelease = source.indexOf(
-      'releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner);',
+      'releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);',
       lastReaderRelease,
     );
     const normalRelease = source.indexOf(
-      'releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner);',
+      'releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);',
       edgeSkipRelease + 1,
     );
     const crossLocalePass = source.indexOf('/* ── Cross-locale reconciliation for expired jobs');
