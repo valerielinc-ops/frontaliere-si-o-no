@@ -1,7 +1,7 @@
 {
   "crawlerKey": "postauto",
-  "assembledAt": "2026-12-19T22:36:49.061Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T22:04:44.965Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "postauto-802eb2f68ba8",
@@ -34,7 +34,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75305-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:36:41.058Z",
+      "crawledAt": "2026-12-20T22:04:35.252Z",
       "addressLocality": "Hausen am Albis",
       "addressRegion": "ZH",
       "streetAddress": "Hausen am Albis",
@@ -119,7 +119,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75309-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:36:40.641Z",
+      "crawledAt": "2026-12-20T22:04:34.866Z",
       "addressLocality": "Balsthal",
       "addressRegion": "SO",
       "streetAddress": "Balsthal",
@@ -204,7 +204,7 @@
       "url": "https://job.post.ch/default/job/Ticketkontrolleurin-und-Kundenberatung/75337-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:36:40.136Z",
+      "crawledAt": "2026-12-20T22:04:34.457Z",
       "addressLocality": "Interlaken",
       "addressRegion": "BE",
       "streetAddress": "Interlaken",
@@ -296,7 +296,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Chauffeurin/75357-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:36:39.093Z",
+      "crawledAt": "2026-12-20T22:04:33.559Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "streetAddress": "Sarnen",
@@ -379,7 +379,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Chauffeurin/75394-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:36:38.702Z",
+      "crawledAt": "2026-12-20T22:04:33.182Z",
       "addressLocality": "Schiers",
       "addressRegion": "GR",
       "streetAddress": "Schiers",
@@ -419,12 +419,12 @@
           "postauto-chauffeur-in-postauto-schiers",
           "postauto-driver-postauto-ag-schiers-2e494283"
         ],
+        "de": [
+          "postauto-chauffeur-in-postauto-ag-schiers-2e494283"
+        ],
         "fr": [
           "postauto-chauffeur-in-postauto-schiers",
           "chauffeur-chauffeuse-de-carpostal-postauto-ag-schiers-2e494283"
-        ],
-        "de": [
-          "postauto-chauffeur-in-postauto-ag-schiers-2e494283"
         ]
       },
       "firstSeenAt": "2026-12-02T15:24:34.141Z",
@@ -442,22 +442,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "autista-di-autopostale-postauto-ag-schiers-2e494283": "GR",
-          "postauto-chauffeur-in-postauto-ag-schiers-2e494283": "GR"
-        },
-        "en": {
-          "postauto-driver-postauto-ag-schiers-2e494283": "GR"
-        },
-        "de": {
-          "postauto-chauffeur-in-postauto-ag-schiers-2e494283": "GR"
-        },
-        "fr": {
-          "chauffeur-chauffeuse-de-carpostal-postauto-ag-schiers-2e494283": "GR"
-        }
-      }
+      "validThroughSource": "source"
     },
     {
       "id": "postauto-e915a52694f4",
@@ -490,7 +475,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75404-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:36:38.285Z",
+      "crawledAt": "2026-12-20T22:04:32.716Z",
       "addressLocality": "Uznach",
       "addressRegion": "SG",
       "streetAddress": "Uznach",
@@ -573,7 +558,7 @@
       "url": "https://job.post.ch/default/job/Kundenbetreuerin-Gesch%C3%A4ftskunden-Post/75420-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:36:37.907Z",
+      "crawledAt": "2026-12-20T22:04:32.321Z",
       "addressLocality": "Moosseedorf",
       "addressRegion": "BE",
       "streetAddress": "Moosseedorf",
@@ -658,7 +643,7 @@
       "url": "https://job.post.ch/default/job/Sicherheitsspezialistin-%C3%96ffentlicher-Verkehr/75095-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:36:37.433Z",
+      "crawledAt": "2026-12-20T22:04:31.932Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
@@ -743,7 +728,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75339-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:36:37.012Z",
+      "crawledAt": "2026-12-20T22:04:31.517Z",
       "addressLocality": "Reichenburg",
       "addressRegion": "SZ",
       "streetAddress": "Reichenburg",
@@ -826,7 +811,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75555-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:36:36.607Z",
+      "crawledAt": "2026-12-20T22:04:31.097Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "streetAddress": "Brig",
@@ -889,24 +874,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "autista-postauto-postauto-ag-brig-e4d3259d": "VS",
-          "postauto-fahrer-in-postauto-ag-brig-e4d3259d": "VS"
-        },
-        "en": {
-          "postauto-driver-postauto-ag-brig": "VS",
-          "postauto-fahrer-in-postauto-ag-brig-e4d3259d": "VS"
-        },
-        "de": {
-          "postauto-fahrer-in-postauto-ag-brig-e4d3259d": "VS"
-        },
-        "fr": {
-          "conducteur-rice-de-postauto-postauto-ag-brig-e4d3259d": "VS",
-          "postauto-fahrer-in-postauto-ag-brig-e4d3259d": "VS"
-        }
-      }
+      "validThroughSource": "source"
     },
     {
       "id": "postauto-470735d94766",
@@ -939,7 +907,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75569-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:36:36.151Z",
+      "crawledAt": "2026-12-20T22:04:30.661Z",
       "addressLocality": "Laax GR",
       "addressRegion": "GR",
       "streetAddress": "Laax GR",
@@ -980,12 +948,12 @@
           "postauto-driver-postauto-ag-laax-gr-b7411065",
           "postauto-fahrer-in-postauto-ag-laax-gr-b7411065"
         ],
+        "de": [
+          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065"
+        ],
         "fr": [
           "postauto-fahrer-in-postauto-laax-gr",
           "conducteur-rice-de-postauto-postauto-ag-laax-gr-b7411065",
-          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065"
-        ],
-        "de": [
           "postauto-fahrer-in-postauto-ag-laax-gr-b7411065"
         ]
       },
@@ -1003,24 +971,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "autista-postauto-postauto-ag-laax-gr-b7411065": "GR",
-          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065": "GR"
-        },
-        "en": {
-          "postauto-driver-postauto-ag-laax-gr-b7411065": "GR",
-          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065": "GR"
-        },
-        "de": {
-          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065": "GR"
-        },
-        "fr": {
-          "conducteur-rice-de-postauto-postauto-ag-laax-gr-b7411065": "GR",
-          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065": "GR"
-        }
-      }
+      "validThroughSource": "source"
     }
   ]
 }
