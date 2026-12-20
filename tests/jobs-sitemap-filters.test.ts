@@ -15,7 +15,7 @@
  *
  * Run: npx vitest run tests/jobs-sitemap-filters.test.ts
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   isActiveJobLocaleIndexable,
@@ -361,17 +361,18 @@ describe('pending translation: sitemap eligibility per locale', () => {
   const alternatesFor = (job: SitemapJob, locales: ActiveJobSitemapLocale[]) =>
     activeJobSitemapAlternates(new Map(locales.map((locale) => [locale, url(locale)])), pendingTranslationSourceLocale(job), '');
 
-  it('lists IT, EN and FR from a French posting whose German title is English', () => {
+  it('lists the German page with German prose even when its title is flagged as English', () => {
     const locales = listedLocales(frenchJob);
-    expect(locales).toEqual(['it', 'en', 'fr']);
+    expect(locales).toEqual(['it', 'en', 'de', 'fr']);
     expect(alternatesFor(frenchJob, locales)).toEqual([
       { hreflang: 'it', href: url('it') },
       { hreflang: 'en', href: url('en') },
+      { hreflang: 'de', href: url('de') },
       { hreflang: 'fr', href: url('fr') },
       { hreflang: 'x-default', href: url('it') },
     ]);
     const withoutIt = listedLocales(frenchJob, { it: { effectiveCanonicalUrl: url('fr') } });
-    expect(withoutIt).toEqual(['en', 'fr']);
+    expect(withoutIt).toEqual(['en', 'de', 'fr']);
     expect(alternatesFor(frenchJob, withoutIt).at(-1)).toEqual({ hreflang: 'x-default', href: url('fr') });
     expect(LOCALES.filter((locale) => isNewJobLocaleSitemapEligible(frenchJob, locale))).toEqual(['fr']);
   });
@@ -412,8 +413,22 @@ describe('pending translation: sitemap eligibility per locale', () => {
   });
 
   it('accepts a shared short title when its description is translated', () => {
-    const job = { ...frenchJob, titleByLocale: { it: 'Crew', en: 'Crew', fr: 'Crew' } };
-    expect(listedLocales(job)).toEqual(['it', 'en', 'fr']);
+    const job = { ...frenchJob, titleByLocale: { it: 'Crew', en: 'Crew', de: 'Crew', fr: 'Crew' } };
+    expect(listedLocales(job)).toEqual(['it', 'en', 'de', 'fr']);
+  });
+
+  it('records source and short descriptions as exclusions and title flags as diagnostics only', () => {
+    const recordPendingContentDiagnostic = vi.fn();
+    const check = (job: SitemapJob) => isActiveJobLocaleSitemapEligible(job, 'de', {
+      ...decisionFor('de'),
+      recordPendingContentDiagnostic,
+    });
+    expect(check(frenchJob)).toBe(true);
+    expect(check({ ...frenchJob, descriptionByLocale: { fr, de: fr } })).toBe(false);
+    expect(check({ ...frenchJob, descriptionByLocale: { fr, de: descriptionWithWords(49) } })).toBe(false);
+    expect(recordPendingContentDiagnostic.mock.calls).toEqual([
+      ['titleWouldExclude'], ['sourceDescription'], ['shortDescription'],
+    ]);
   });
 
   it('produces the same sitemap rows for unflagged jobs as the previous Italian group rule', () => {
