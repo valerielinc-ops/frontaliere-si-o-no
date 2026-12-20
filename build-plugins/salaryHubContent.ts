@@ -794,28 +794,34 @@ const EXCHANGE_SCENARIO_LINK_LABEL: Record<Locale, (chf: string) => string> = {
   fr: (chf) => `Combien valent ${chf} CHF en euros ? Taux du jour et historique`,
 };
 
+const OFFICIAL_BORDER_MUNICIPALITIES_URL = 'https://www.estv.admin.ch/dam/it/sd-web/nNcONtU7G1ke/int-laender-it-dba-aa-20231222-it.pdf';
+
 const SALARY_STEP_COPY = {
   it: {
     heading: 'Quanto cambia il netto con un altro lordo?',
     intro: 'Il confronto mantiene lo stesso regime fiscale, distanza dal confine e profilo familiare.',
+    eligibility: `Il regime fiscale qui simulato presuppone la residenza in un comune dell’<a href="${OFFICIAL_BORDER_MUNICIPALITIES_URL}">elenco ufficiale</a>, il lavoro in Ticino, nei Grigioni o in Vallese e il rientro al domicilio principale in linea di principio ogni giorno.`,
     change: 'Variazione annua',
     most: 'La voce di trattenuta che aumenta di più è',
   },
   en: {
     heading: 'How does net pay change at the next salary level?',
     intro: 'The comparison keeps the same tax regime, distance from the border and family profile.',
+    eligibility: `The tax regime shown assumes you live in a municipality on the <a href="${OFFICIAL_BORDER_MUNICIPALITIES_URL}">official list</a>, work in Ticino, Graubünden or Valais, and generally return to your main home each day.`,
     change: 'Annual change',
     most: 'The deduction that increases most is',
   },
   de: {
     heading: 'Wie ändert sich der Nettolohn bei einem anderen Bruttolohn?',
     intro: 'Steuerregime, Entfernung zur Grenze und Familiensituation bleiben im Vergleich gleich.',
+    eligibility: `Das hier berechnete Steuerregime setzt den Wohnsitz in einer Gemeinde auf der <a href="${OFFICIAL_BORDER_MUNICIPALITIES_URL}">offiziellen Liste</a>, eine Tätigkeit im Tessin, in Graubünden oder im Wallis und die grundsätzlich tägliche Rückkehr an den Hauptwohnsitz voraus.`,
     change: 'Jährliche Veränderung',
     most: 'Am stärksten steigt folgender Abzug',
   },
   fr: {
     heading: 'Comment change le salaire net avec un autre salaire brut ?',
     intro: 'La comparaison garde le même régime fiscal, la même distance à la frontière et la même situation familiale.',
+    eligibility: `Le régime fiscal simulé suppose de résider dans une commune figurant sur la <a href="${OFFICIAL_BORDER_MUNICIPALITIES_URL}">liste officielle</a>, de travailler au Tessin, dans les Grisons ou en Valais et de regagner en principe chaque jour son domicile principal.`,
     change: 'Variation annuelle',
     most: 'La retenue qui augmente le plus est',
   },
@@ -863,6 +869,7 @@ function salaryStepHtml(
   return `
     <h2>${copy.heading}</h2>
     <p>${copy.intro}</p>
+    ${scenario.distanceZone === 'WITHIN_20KM' ? `<p>${copy.eligibility}</p>` : ''}
     <div class="results-table-wrap">
       <table class="results-table">
         <thead><tr><th scope="col">${l.itFrontier}</th><th scope="col">${heading(lowerIT.grossIncome)}</th><th scope="col">${heading(higherIT.grossIncome)}</th><th scope="col">${copy.change}</th></tr></thead>
