@@ -805,17 +805,9 @@ export function writeDryRunParityDiff(live, rendered, directory) {
   };
 }
 
-export function normalizeJobHtmlForParity(live, rendered) {
-  // Related-job titles are snapshot data, but their destinations are internal links
-  // owned by the renderer contract and must remain part of the parity comparison.
-  const related = /<section class=(?:"related"|related)><h2>[^<]*<\/h2><ul class=(?:"rul"|rul)>[\s\S]*?<\/ul><\/section>/gu;
-  const normalizeRelatedLinks = (html) => html.replace(related, (section) => {
-    const hrefs = Array.from(
-      section.matchAll(/<a\b[^>]*?\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/giu),
-      ([, doubleQuoted, singleQuoted, unquoted]) => doubleQuoted ?? singleQuoted ?? unquoted,
-    );
-    return `<related-job-hrefs>${JSON.stringify(hrefs)}</related-job-hrefs>`;
-  });
+export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) {
+  // Retain every byte outside the renderer-owned list of related vacancies.
+  const related = /<section class=(?:"related"|related)><h2>[^<]*<\/h2><ul class=(?:"rul"|rul)>[\s\S]*?<\/ul><\/section>/u;
   const liveWithoutChallenge = live.replace(/<script>([\s\S]*?)<\/script>/giu, (script, body, offset) => {
     const rest = live.slice(offset + script.length);
     return /^\s*<\/body>/iu.test(rest) &&
@@ -829,7 +821,19 @@ export function normalizeJobHtmlForParity(live, rendered) {
   const edgeRendered = head && isArticlesApiBaseInjectionActive()
     ? rendered.slice(0, head.end) + articlesApiBaseScriptTag() + rendered.slice(head.end)
     : rendered;
-  return { live: normalizeRelatedLinks(liveWithoutChallenge), rendered: normalizeRelatedLinks(edgeRendered) };
+  const renderedRelated = edgeRendered.match(related)?.[0] || "";
+  const renderedRelatedHrefs = scanMarkupStartTags(renderedRelated, "a")
+    .filter(({ raw }) => readAttr(raw, "class") === "rja")
+    .map(({ raw }) => readAttr(raw, "href"));
+  // Ignore snapshot drift only after the current rendered selection matches its plan.
+  // Missing, replaced, or reordered rendered links retain their comparison block.
+  const relatedMatchesPlan = Array.isArray(expectedRelatedHrefs) &&
+    JSON.stringify(renderedRelatedHrefs) === JSON.stringify(expectedRelatedHrefs);
+  return {
+    live: liveWithoutChallenge.replace(related, ""),
+    rendered: relatedMatchesPlan ? edgeRendered.replace(related, "") : edgeRendered,
+    relatedMatchesPlan,
+  };
 }
 
 async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offloadedDist, tempDir) {
@@ -844,15 +848,15 @@ async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offload
       );
     const live = await fetchLiveText(`${BASE_URL}${sample.path}`);
     const expected = fs.readFileSync(routeToDistFile(offloadedDist, sample.path), "utf8");
-    const comparison = normalizeJobHtmlForParity(live, expected);
-    if (comparison.live !== comparison.rendered) {
+    const comparison = normalizeJobHtmlForParity(live, expected, sample.relatedHrefs);
+    if (!comparison.relatedMatchesPlan || comparison.live !== comparison.rendered) {
       const directory = process.env.JOBS_FAST_PARITY_ARTIFACT_DIR || path.join(tempDir, "parity-diff");
       fs.mkdirSync(directory, { recursive: true });
       fs.writeFileSync(path.join(directory, "live.html"), live);
       fs.writeFileSync(path.join(directory, "rendered.html"), expected);
       const { byteOffset, liveBytes, renderedBytes, changedBlocks, liveContext, renderedContext } =
         writeDryRunParityDiff(comparison.live, comparison.rendered, path.join(directory, "comparison"));
-      console.error(`[jobs-fast] parity diff (normalized) locale=${locale} path=${sample.path} first_byte_offset=${byteOffset} live_bytes=${liveBytes} rendered_bytes=${renderedBytes} changed_blocks=${changedBlocks}`);
+      console.error(`[jobs-fast] parity diff (normalized) locale=${locale} path=${sample.path} related_matches_plan=${comparison.relatedMatchesPlan} first_byte_offset=${byteOffset} live_bytes=${liveBytes} rendered_bytes=${renderedBytes} changed_blocks=${changedBlocks}`);
       console.error(`[jobs-fast] parity live context=${JSON.stringify(liveContext)}`);
       console.error(`[jobs-fast] parity rendered context=${JSON.stringify(renderedContext)}`);
       throw new Error(
