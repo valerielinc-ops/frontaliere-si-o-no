@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,11 +16,18 @@ function resolveLocalModule(fromFile: string, specifier: string): string | null 
 
 function importSpecifiers(source: string): string[] {
   const specifiers = new Set<string>();
-  for (const match of source.matchAll(/\b(?:from|import)\s*(['"])([^'"]+)\1/g)) {
-    specifiers.add(match[2]);
-  }
-  for (const match of source.matchAll(/\bimport\(\s*(['"])([^'"]+)\1\s*\)/g)) {
-    specifiers.add(match[2]);
+  const syntax = ts.createSourceFile('module.mjs', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+  for (const statement of syntax.statements) {
+    if ((ts.isImportDeclaration(statement) || ts.isExportDeclaration(statement))
+      && statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)) {
+      specifiers.add(statement.moduleSpecifier.text);
+    }
+    if (!ts.isExpressionStatement(statement) || !ts.isCallExpression(statement.expression)) continue;
+    const call = statement.expression;
+    if (call.expression.kind === ts.SyntaxKind.ImportKeyword
+      && call.arguments.length === 1 && ts.isStringLiteral(call.arguments[0])) {
+      specifiers.add(call.arguments[0].text);
+    }
   }
   return [...specifiers];
 }

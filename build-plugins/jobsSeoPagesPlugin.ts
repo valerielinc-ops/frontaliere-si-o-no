@@ -621,7 +621,7 @@ export const JOB_SEO_LOCALES = ACTIVE_JOB_PAGE_LOCALES;
 
 type JobSeoLocale = (typeof JOB_SEO_LOCALES)[number];
 type JobRouteTracking = Record<string, Partial<Record<JobSeoLocale, string>>>;
-type NormalizedListingRecord = ReturnType<typeof normalizeListingIdentity>;
+type NormalizedListingRecord = JobInput & Record<string, unknown> & { id: string; slug: string };
 const CURRENT_JOB_SLUG = 1 << JOB_SEO_LOCALES.length;
 const localeOwnerBit = (locale: JobSeoLocale): number => 1 << JOB_SEO_LOCALES.indexOf(locale);
 const normalizedRoutePath = (value: string): string => {
