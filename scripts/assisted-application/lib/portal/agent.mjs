@@ -646,16 +646,27 @@ export function guardAgentStep(raw, candidate = null, grounded = new Set(), { na
 async function describe(locator) {
   const info = await locator.evaluate((element) => {
     const otpFieldRe = /\b(?:otp|one[- ]time(?:\s+(?:password|passcode|code))?|verification code|confirmation code|code (?:de |di )?(?:vérification|verification|confirmation|verifica)|bestätigungs(?:code|passwort)|verifizierungscode|einmal(?:passwort|kennwort|code))\b/iu;
-    const button = element.closest('button, a, [role="button"], [role="link"], input[type="submit"], input[type="button"], [onclick]');
+    const button = element.closest('button, a, [role="button"], [role="link"], input[type="submit"], input[type="image"], input[type="button"], [onclick]');
     const control = button || element;
-    const name = (control.getAttribute('aria-label') || control.innerText || control.value || control.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    const labelledBy = (control.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean)
+      .map((id) => element.ownerDocument.getElementById(id)?.textContent || '');
+    const imageSubmit = control.tagName === 'INPUT' && String(control.type || '').toLowerCase() === 'image';
+    const associatedLabels = imageSubmit ? control.labels : element.labels;
+    const labelName = [...(associatedLabels || []), ...labelledBy.map((text) => ({ textContent: text }))]
+      .map((label) => label.textContent || '').join(' ').replace(/\s+/g, ' ').trim().slice(0, 200);
+    const rawName = control.getAttribute('aria-label') || control.innerText || control.value || control.textContent || '';
+    const imageSubmitName = imageSubmit
+      ? [rawName, control.getAttribute('alt') || '', labelName].filter(Boolean).join(' ')
+      : rawName;
+    const name = imageSubmitName.replace(/\s+/g, ' ').trim().slice(0, 120);
     const title = (control.getAttribute('title') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
     const tag = element.tagName.toLowerCase();
     // `form` also resolves controls associated through `form="id"` when the
     // control sits outside the form's DOM subtree.
     const form = control.form || control.closest('form');
     const identity = window.__frontalierePortalControlIdentity;
-    const submits = Boolean(form) && ((control.tagName === 'BUTTON' && (control.getAttribute('type') || 'submit').toLowerCase() === 'submit') || (control.tagName === 'INPUT' && control.type === 'submit'));
+    const submits = Boolean(form) && ((control.tagName === 'BUTTON' && (control.getAttribute('type') || 'submit').toLowerCase() === 'submit')
+      || (control.tagName === 'INPUT' && ['submit', 'image'].includes(String(control.type || '').toLowerCase())));
     const formAction = String(control.formAction || control.getAttribute('formaction') || form?.action || '');
     const authForm = Boolean(form && [...form.querySelectorAll('input, textarea')].some((field) => {
       const identity = [field.type, field.name, field.id, field.autocomplete, field.getAttribute('aria-label'), field.placeholder]
@@ -678,10 +689,6 @@ async function describe(locator) {
       && !control.closest('main, [role="main"], form, [role="form"], dialog, [role="dialog"], [aria-modal="true"]');
     // The associated labels (<label for>, a wrapping <label>, aria-labelledby): a checkbox
     // whose only name is an external «I accept» label is still the account's privacy control.
-    const labelledBy = (control.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean)
-      .map((id) => element.ownerDocument.getElementById(id)?.textContent || '');
-    const labelName = [...(element.labels || []), ...labelledBy.map((text) => ({ textContent: text }))]
-      .map((label) => label.textContent || '').join(' ').replace(/\s+/g, ' ').trim().slice(0, 200);
     // Only a fieldset or explicit semantic role can own sibling lookup text.
     // An aria label on an arbitrary wrapper does not associate its separate controls.
     const semanticOwner = control.closest('fieldset, [role="group"], [role="radiogroup"], [role="search"]');

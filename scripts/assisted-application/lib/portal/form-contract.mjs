@@ -14,6 +14,15 @@ export function installFinalFormGuardCaptureInPage(targetDocument = globalThis.d
     return `${control?.innerText || control?.textContent || ''} ${form?.getAttribute?.('aria-label') || ''} ${form?.getAttribute?.('name') || ''} ${form?.id || ''} ${form?.innerText || form?.textContent || ''}`
       .replace(/\s+/gu, ' ').trim().slice(0, 1200);
   };
+  const controlName = control => [
+    control?.getAttribute?.('aria-label'),
+    ...(control?.labels ? [...control.labels].map(label => label?.innerText || label?.textContent || '') : []),
+    control?.getAttribute?.('alt'),
+    control?.getAttribute?.('title'),
+    control?.value,
+    control?.innerText,
+    control?.textContent,
+  ].filter(Boolean).join(' ').replace(/\s+/gu, ' ').trim();
   const isFinalControl = (control, name) => {
     const context = formContext(control);
     if (nonApplicationContextRe.test(context) || preferenceConfirmationRe.test(name)) return false;
@@ -35,9 +44,8 @@ export function installFinalFormGuardCaptureInPage(targetDocument = globalThis.d
     if (!locks || !Object.keys(locks).length) return;
     const path = typeof event.composedPath === 'function' ? event.composedPath() : [event.target];
     const target = path.find(node => node?.nodeType === 1) || event.target;
-    const control = target?.closest?.('button, a, input[type="submit"], input[type="button"], [role="button"], [role="link"], [onclick]') || target;
-    const name = String(control?.getAttribute?.('aria-label') || control?.getAttribute?.('title')
-      || control?.value || control?.innerText || control?.textContent || '').replace(/\s+/gu, ' ').trim();
+    const control = target?.closest?.('button, a, input[type="submit"], input[type="image"], input[type="button"], [role="button"], [role="link"], [onclick]') || target;
+    const name = controlName(control);
     const finalControl = isFinalControl(control, name);
     const applicationVerb = /\b(?:apply|bewerb|candida|postul)\w*\b/iu.test(name);
     const allowedEntries = view.__frontaliereAgentAllowedEntryClicks;
@@ -65,8 +73,7 @@ export function installFinalFormGuardCaptureInPage(targetDocument = globalThis.d
     const explicitlyArmed = Object.values(registry).some(state => state.status === 'click_checked'
       && state.button?.form === form);
     if (explicitlyArmed) return;
-    const name = String(submitter?.getAttribute?.('aria-label') || submitter?.getAttribute?.('title')
-      || submitter?.value || submitter?.innerText || submitter?.textContent || '').replace(/\s+/gu, ' ').trim();
+    const name = controlName(submitter);
     const nonApplicationForm = nonApplicationContextRe.test(formContext(form));
     const finalSubmit = !submitter
       ? !nonApplicationForm
@@ -83,7 +90,7 @@ export function installFinalFormGuardCaptureInPage(targetDocument = globalThis.d
 /** Allow one explicitly authorized application-entry control outside a form. */
 export function allowAgentApplicationEntryClickInPage(element, targetWindow = globalThis.window) {
   const view = targetWindow;
-  const control = element?.closest?.('button, a, input[type="submit"], input[type="button"], [role="button"], [role="link"], [onclick]') || element;
+  const control = element?.closest?.('button, a, input[type="submit"], input[type="image"], input[type="button"], [role="button"], [role="link"], [onclick]') || element;
   if (!view || !control || control.closest?.('form, [role="form"]')) return false;
   const allowed = view.__frontaliereAgentAllowedEntryClicks || (view.__frontaliereAgentAllowedEntryClicks = new WeakSet());
   allowed.add(control);
@@ -151,7 +158,9 @@ export function armFinalFormClickGuardInPage(button, {
   const accessibleName = node => {
     const ids = String(node?.getAttribute?.('aria-labelledby') || '').split(/\s+/u).filter(Boolean);
     const labelled = ids.map(id => textFor(document.getElementById(id))).filter(Boolean).join(' ');
-    return compact(labelled || node?.getAttribute?.('aria-label') || node?.getAttribute?.('title') || node?.value || textFor(node));
+    const associated = node?.labels ? [...node.labels].map(textFor).filter(Boolean).join(' ') : '';
+    return compact([labelled || node?.getAttribute?.('aria-label'), associated, node?.getAttribute?.('alt'),
+      node?.getAttribute?.('title'), node?.value, textFor(node)].filter(Boolean).join(' '));
   };
   const optionContract = option => ({
     value: String(option.value ?? ''),
@@ -165,7 +174,7 @@ export function armFinalFormClickGuardInPage(button, {
     const labels = [
       ...(node.labels ? [...node.labels].map(textFor) : []),
       ...String(node.getAttribute('aria-labelledby') || '').split(/\s+/u).filter(Boolean).map(id => textFor(document.getElementById(id))),
-      node.getAttribute('aria-label') || '', node.getAttribute('title') || '', node.getAttribute('placeholder') || '',
+      node.getAttribute('aria-label') || '', node.getAttribute('alt') || '', node.getAttribute('title') || '', node.getAttribute('placeholder') || '',
     ].map(compact).filter(Boolean);
     const uniqueLabels = [...new Set(labels)];
     const fieldset = node.closest?.('fieldset');
@@ -194,7 +203,7 @@ export function armFinalFormClickGuardInPage(button, {
       'data-automation-id', 'autocomplete', 'accept', 'min', 'max', 'minlength', 'maxlength',
       'pattern', 'step', 'multiple', 'required', 'aria-required', 'aria-invalid', 'disabled',
       'readonly', 'aria-disabled', 'aria-checked', 'aria-selected', 'aria-expanded', 'form',
-      'formaction', 'formmethod', 'formenctype', 'formtarget', 'formnovalidate',
+      'formaction', 'formmethod', 'formenctype', 'formtarget', 'formnovalidate', 'alt',
     ]) {
       if (node.hasAttribute?.(name)) attributes[name] = String(node.getAttribute(name) ?? '');
     }
@@ -291,21 +300,21 @@ export function armFinalFormClickGuardInPage(button, {
     const candidate = (path.includes(button) || (event.target && button.contains(event.target)))
       ? button
       : path.find(node => node && node.nodeType === 1 && (
-        node === button || node.matches?.('button, input[type="submit"], input[type="button"], a[href], [role="button"]')
+        node === button || node.matches?.('button, input[type="submit"], input[type="image"], input[type="button"], a[href], [role="button"]')
       ));
     if (!candidate) return;
     const sameName = expectedName && accessibleName(candidate) === expectedName;
     if (ownerFor(candidate) !== owner && candidate !== button && !sameName) return;
 
     const isSubmitterCandidate = candidate === button
-      || candidate.matches?.('button[type="submit"], input[type="submit"]')
+      || candidate.matches?.('button[type="submit"], input[type="submit"], input[type="image"]')
       || sameName;
     if (!isSubmitterCandidate) return;
 
     const isSecondaryFormSubmitter = candidate !== button
       && state.status === 'click_checked'
       && ownerFor(candidate) === owner
-      && (isCaptchaControl(candidate) || String(candidate.type || '').toLowerCase() === 'submit');
+      && (isCaptchaControl(candidate) || ['submit', 'image'].includes(String(candidate.type || '').toLowerCase()));
 
     if (isSecondaryFormSubmitter) {
       return;
