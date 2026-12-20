@@ -512,6 +512,22 @@ export const RECOVERY_REQUIRED_JOBS = Object.freeze({
     'validate-dist / validate-dist-postbuild',
     'validate-live / validate-live',
   ]),
+  // L4 can finish green when path filters skip its export, audit, and evidence
+  // recorder. A wrapper success only proves recovery when the audit job ran.
+  'Loop L4 alert to return': Object.freeze([
+    'audit',
+  ]),
+});
+
+/** Named evidence steps that must succeed together in one job of the latest attempt. */
+export const RECOVERY_REQUIRED_STEPS = Object.freeze({
+  'Loop L4 alert to return': Object.freeze({
+    audit: Object.freeze([
+      'Export fresh L4 outcomes',
+      'Audit alert to return',
+      'Record canonical L4 evidence',
+    ]),
+  }),
 });
 /** Fallimenti tollerati nella finestra: 1 è quello che ha aperto la issue. */
 export const DEFAULT_MAX_RECURRENCES = 1;
@@ -1326,7 +1342,7 @@ function readRunJobs(databaseId, repo = REPO, token) {
   const key = `${repo || ''}\n${databaseId}`;
   if (runJobsMemo.has(key)) return runJobsMemo.get(key);
   const out = gh(
-    ['api', `repos/${repo || '{owner}/{repo}'}/actions/runs/${databaseId}/jobs?per_page=100`],
+    ['api', `repos/${repo || '{owner}/{repo}'}/actions/runs/${databaseId}/jobs?filter=latest&per_page=100`],
     { allowFailure: true, token },
   );
   let data = null;
@@ -1504,14 +1520,34 @@ export function dropSkippedRuns(runs) {
   return runs.filter((r) => r?.conclusion !== 'skipped');
 }
 
-/** True when a workflow's required recovery jobs all completed successfully. */
+/** True when a workflow's required jobs and named evidence steps completed successfully. */
 export function hasRequiredRecoveryJobs(workflowName, jobsPayload) {
   const required = RECOVERY_REQUIRED_JOBS[workflowName];
   if (!required) return true;
   if (!Array.isArray(jobsPayload?.jobs)) return false;
-  return required.every((name) => jobsPayload.jobs.some((job) => (
+  if (!required.every((name) => jobsPayload.jobs.some((job) => (
     job?.name === name && job?.conclusion === 'success'
-  )));
+  )))) return false;
+
+  const requiredStepsByJob = RECOVERY_REQUIRED_STEPS[workflowName];
+  if (!requiredStepsByJob) return true;
+  const totalCount = Number(jobsPayload.total_count);
+  if (!Number.isInteger(totalCount) || totalCount !== jobsPayload.jobs.length) return false;
+
+  return Object.entries(requiredStepsByJob).every(([jobName, requiredSteps]) => {
+    const matchingJobs = jobsPayload.jobs.filter((job) => job?.name === jobName);
+    if (matchingJobs.length !== 1) return false;
+    const [job] = matchingJobs;
+    if (job?.status !== 'completed' || job?.conclusion !== 'success' || !Array.isArray(job.steps)) {
+      return false;
+    }
+    return requiredSteps.every((stepName) => {
+      const matchingSteps = job.steps.filter((step) => step?.name === stepName);
+      return matchingSteps.length === 1
+        && matchingSteps[0]?.status === 'completed'
+        && matchingSteps[0]?.conclusion === 'success';
+    });
+  });
 }
 
 /**
