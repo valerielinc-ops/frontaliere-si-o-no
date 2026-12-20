@@ -112,6 +112,21 @@ describe('buildMatcherHealthProbes', () => {
       .toHaveLength(0);
   });
 
+  it('does not seed a probe from an unknown canton and normalizes a valid code', () => {
+    const malformed = buildMatcherHealthProbes([
+      job('unknown-canton', { title: 'Infermiere diplomato', category: 'Sanità', canton: 'xx' }),
+    ]);
+    const normalized = buildMatcherHealthProbes([
+      job('normalized-canton', { title: 'Infermiere diplomato', category: 'Sanità', canton: ' TI ' }),
+    ]);
+
+    expect(malformed.probes).toEqual([]);
+    expect(malformed.groupCount).toBe(0);
+    expect(normalized.probes.length).toBeGreaterThan(0);
+    expect(normalized.probes.every((probe) => probe.canton === 'ti')).toBe(true);
+    expect(normalized.probes.every((probe) => probe.alert.cantonFilter[0] === 'ti')).toBe(true);
+  });
+
   it('picks the same seed on a rerun, whatever the inventory order', () => {
     const forward = buildMatcherHealthProbes(ACTIVE).probes.map((p) => p.alert.id + p.sourceJobId);
     const reversed = buildMatcherHealthProbes([...ACTIVE].reverse()).probes.map((p) => p.alert.id + p.sourceJobId);
