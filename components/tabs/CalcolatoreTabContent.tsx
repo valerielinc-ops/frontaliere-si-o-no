@@ -6,9 +6,8 @@ import { useNavigation } from '@/services/NavigationContext';
 import { useTabContent } from '@/services/TabContentContext';
 import { useTranslation, getCantonI18nParams } from '@/services/i18n';
 import { Analytics } from '@/services/analyticsProxy';
-import { isLocaleRoot, pushRoute } from '@/services/router';
-import { calculatorEntryCopy } from '@/services/calculatorEntryCopy';
-import { calculatorIndexPath, isCalculatorIndexPath } from '@/services/calculatorIndexPath';
+import { pushRoute } from '@/services/router';
+import { isCalculatorIndexPath } from '@/services/calculatorIndexPath';
 import type { ActiveTab, CalcolatoreSubTab, BlogArticleId } from '@/services/router';
 import { Briefcase } from 'lucide-react';
 import {
@@ -43,17 +42,6 @@ const SocialProofBadge = lazyRetry(() => import('@/components/shared/SocialProof
 const AdSenseBanner = lazyRetry(() => import('@/components/shared/AdSenseBanner'));
 import { AD_SLOTS } from '@/services/adsenseSlots';
 
-// Keep the GPT/manual-ad lifecycle out of the calculator entry chunk. The
-// fallback reserves the same 90px desktop footprint, so the banner remains
-// layout-stable while its independent chunk loads after the shell can paint.
-const DesktopTopBanner = lazyRetry(() => import('@/components/shared/DesktopTopBanner'));
-const DesktopTopBannerSlot = () => (
- <Suspense fallback={<div aria-hidden="true" className="hidden lg:block w-full text-center mb-4 min-h-[90px] [contain:layout]" />}>
-  <DesktopTopBanner />
- </Suspense>
-);
-
-
 /* CLS fix (#3529): the ResultsView chunk resolves >500ms after the toggle /
    idle auto-calc, so its Suspense swap counts as layout shift. A 34px
    fallback (the old LazyFallback) understated the real pane by ~2700px;
@@ -70,7 +58,7 @@ export default function CalcolatoreTabContent() {
  showDeferredHomeWidgets, seoLanding, userProfile, authUser,
  setActiveTab, setBlogArticle, navigateTo,
  } = useTabContent();
- const { t, locale } = useTranslation();
+ const { t } = useTranslation();
  const onCalculatorIndex = isCalculatorIndexPath(window.location.pathname);
  const hasPrerenderedHomepageFaq = onCalculatorIndex && document.getElementById('hp-faq-visible') !== null;
  // Hidden desktop results still ran charts/effects on every mobile salary edit.
@@ -145,13 +133,10 @@ export default function CalcolatoreTabContent() {
  )}
  </div>
  </>);
+ // The first-screen heading and regime warning render from CalculatorAboveFold
+ // in App.tsx, before this heavier calculator body chunk resolves.
  return (
  <>
- {/* Dedicated desktop top-banner (GPT/GAM leaderboard) above the H1 —
- replaces reliance on the variable-height Auto Ad whose box left a blank
- band above the fold. Outside space-y-8 so the hidden (mobile) slot adds
- no phantom top gap. */}
- <DesktopTopBannerSlot />
  <div className="space-y-8">
  {seoLanding === 'new-frontier-over20km' ? (
  <Suspense fallback={<div className="h-64 rounded-3xl bg-surface-raised animate-pulse mb-6" />}>
@@ -163,27 +148,6 @@ export default function CalcolatoreTabContent() {
  </Suspense>
  ) : (
  <>
- <h1 className="text-xl sm:text-2xl font-extrabold font-display text-heading tracking-tight mb-1">
- {t(onCalculatorIndex ? 'seoContent.calculatorIndex.title' : 'seoContent.calculator.title')}
- </h1>
- <p className="text-sm text-muted mb-4">
- {onCalculatorIndex ? calculatorEntryCopy[locale].intro : t('seoContent.calculator.subtitle')}
- {isLocaleRoot(window.location.pathname) && <> {' '}<a className="font-semibold text-link underline" href={calculatorIndexPath(locale)}>{calculatorEntryCopy[locale].link}</a></>}
- </p>
-
- {/* Regime scope (issue #4545 follow-up). The engine is hardwired to the
-     Italy-Switzerland regime — Ticino withholding tables plus Italian IRPEF
-     and FRANCHIGIA_NUOVI_FRONTALIERI — and takes no country-of-residence
-     input, yet the France/Germany/Austria/Liechtenstein border-municipality
-     pages all link here. Without this line a Lörrach resident reads an
-     Italian-regime net as if it were theirs: a wrong NUMBER, which is
-     believed more readily than wrong prose. Delete this together with
-     build-plugins/shared/calculatorRegimeScope.ts once the calculator
-     accepts a residence country. */}
- <p className="text-xs text-muted mb-4 border-l-2 border-edge pl-3" data-testid="calculator-regime-scope">
- {t('calculator.regimeScope.notice')}
- </p>
-
  {onCalculatorIndex && calculatorControls}
 
  {/* Above-the-fold job-board onward-nav CTA (follow-up #2814; same intent as
@@ -409,7 +373,6 @@ export default function CalcolatoreTabContent() {
  if (calcolatoreSubTab === 'payslip') {
  return (
  <>
- <DesktopTopBannerSlot />
  <div className="w-full"><PayslipSimulator key={authUser?.uid ?? 'anonymous'} userProfile={userProfile} />{adBottom}</div>
  </>
  );
@@ -417,7 +380,6 @@ export default function CalcolatoreTabContent() {
  if (calcolatoreSubTab === 'whatif') {
  return (
  <>
- <DesktopTopBannerSlot />
  <div className={`w-full transition-opacity duration-200${isResultStale ? ' opacity-50' : ''}`}>
  {result && <WhatIfSimulator key={authUser?.uid ?? 'anonymous'} baseInputs={inputs} baseResult={result} userProfile={userProfile} />}
  {adBottom}
@@ -428,7 +390,6 @@ export default function CalcolatoreTabContent() {
  if (calcolatoreSubTab === 'ral') {
  return (
  <>
- <DesktopTopBannerSlot />
  <div className="max-w-7xl mx-auto"><RalComparator key={authUser?.uid ?? 'anonymous'} userProfile={userProfile} />{adBottom}</div>
  </>
  );
@@ -436,7 +397,6 @@ export default function CalcolatoreTabContent() {
  if (calcolatoreSubTab === 'bonus') {
  return (
  <>
- <DesktopTopBannerSlot />
  <div className="max-w-7xl mx-auto"><BonusCalculator key={authUser?.uid ?? 'anonymous'} userProfile={userProfile} />{adBottom}</div>
  </>
  );
@@ -444,7 +404,6 @@ export default function CalcolatoreTabContent() {
  if (calcolatoreSubTab === 'parental-leave') {
  return (
  <>
- <DesktopTopBannerSlot />
  <div className="max-w-7xl mx-auto"><ParentalLeaveCalculator key={authUser?.uid ?? 'anonymous'} userProfile={userProfile} />{adBottom}</div>
  </>
  );
@@ -452,7 +411,6 @@ export default function CalcolatoreTabContent() {
  if (calcolatoreSubTab === 'residency') {
  return (
  <>
- <DesktopTopBannerSlot />
  <div className="max-w-7xl mx-auto"><ResidencySimulator />{adBottom}</div>
  </>
  );
@@ -460,7 +418,6 @@ export default function CalcolatoreTabContent() {
  if (calcolatoreSubTab === 'salary-quiz') {
  return (
  <>
- <DesktopTopBannerSlot />
  <div className="max-w-7xl mx-auto"><SalaryQuiz />{adBottom}</div>
  </>
  );
