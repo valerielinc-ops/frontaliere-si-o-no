@@ -751,6 +751,9 @@ export async function submitApplication(ctx) {
     postingUrls: [draft.job?.postingUrl, channel.postingUrl, draft.job?.applyUrl, channel.applyUrl, order.jobUrl],
     fallback: postingUrl,
   });
+  if (channelType === 'employer_site' && isPostingDocumentUrl(applyUrl)) {
+    return { type: 'submit_failed', error: 'apply_url_is_document' };
+  }
   if (WAVE1_CHANNELS.has(channelType) && applyUrl && ctx.codex) {
     // The same durable guard as the e-mail: a re-dispatched run never submits
     // twice. A run may restart only after a confirmed pre-click failure
