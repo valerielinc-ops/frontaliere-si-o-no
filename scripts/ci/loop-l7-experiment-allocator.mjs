@@ -640,6 +640,10 @@ function buildExperimentOutcome({ source, verdict, policy, registry, plan, now }
     contaminatedAssignments: integer(outcomeSnapshot.contaminatedAssignments) ? outcomeSnapshot.contaminatedAssignments : null,
   };
   const explicitIndependent = source?.independent === true;
+  // A source-owned `independent` flag and ledger metadata are not enough to
+  // promote an outcome. The common outcome builder verifies the direct
+  // candidate/source/decision chain when the source supplies it.
+  const outcomeEvidence = object(source?.outcomeProvenance) ? source.outcomeProvenance : null;
   const ledgerStatus = outcomeLedgerStatus(outcomeSnapshot);
   const metadataComplete = Boolean(
     outcomeSnapshot.preRegistration
@@ -666,6 +670,7 @@ function buildExperimentOutcome({ source, verdict, policy, registry, plan, now }
     numerator: reportedValues.primaryOutcomes,
     denominator: reportedValues.eligibleCohort,
     observedAt: generatedAt?.toISOString() || null,
+    evidence: outcomeEvidence,
     reason: measured
       ? 'explicit independent experiment ledger with persistent assignment, guardrails and expiry'
       : (outcomeSnapshot.idle === true
