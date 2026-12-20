@@ -49,6 +49,7 @@ import {
  *                                                            → run assembly
  */
 
+import { publicJobSlugHistory } from './lib/offensive-term-guard.mjs';
 import { repairJobTranslationSemanticsInPlace } from './lib/job-title-semantic-repair.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -4687,7 +4688,7 @@ function assembleSummaries() {
 export function normalizeAndPersistExpiredSlice(slicePath, entries, options = {}) {
   // offensive_repair (K7) applies to archived records too: their soft-landing
   // pages and `sitemap-jobs-expired-*` URLs come from these slugs.
-  const offensive = repairOffensiveJobsInPlace(entries);
+  const offensive = repairOffensiveJobsInPlace(entries, { preferSourceSlug: true });
   const normalized = normalizeExpiredAtEntries(entries, options)
     + entries.reduce((count, job) => count + repairJobTranslationSemanticsInPlace(job), 0)
     + offensive.records;
@@ -4732,7 +4733,7 @@ export function repairOffensiveExpiredSlices({ sliceDir = EXPIRED_SLICES_DIR } =
     if (!Array.isArray(entries)) {
       throw new Error(`offensive_repair: expired slice ${path.basename(slicePath)} is unreadable or not an array`);
     }
-    const repaired = repairOffensiveJobsInPlace(entries);
+    const repaired = repairOffensiveJobsInPlace(entries, { preferSourceSlug: true });
     if (repaired.records === 0) continue;
     try {
       writeJson(slicePath, entries);
@@ -4879,6 +4880,7 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
     // normal return path so the caller repairs route ownership against the
     // active dataset and persists the repaired archive below.
     const retainedLegacyEntries = filterRetiredJobPostings(legacyEntries);
+    repairOffensiveJobsInPlace(retainedLegacyEntries, { preferSourceSlug: true });
     normalizeExpiredAtEntries(retainedLegacyEntries, { source: 'assemble/legacy-aggregate' });
     const collapsedLegacy = collapseDuplicateRouteEntries(retainedLegacyEntries, {
       source: 'assemble-jobs-dataset/expired-legacy',
@@ -5014,6 +5016,10 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
   return assembled;
 }
 
+function publicJobRecord(job) {
+  return { ...job, ...publicJobSlugHistory(job) };
+}
+
 export function persistExpiredArchive(entries, {
   aggregatePath = DATA_EXPIRED,
   publicPath = PUBLIC_EXPIRED,
@@ -5021,7 +5027,7 @@ export function persistExpiredArchive(entries, {
   const publishableEntries = filterRetiredJobPostings(entries);
   writeJson(aggregatePath, publishableEntries, { streamArray: true });
   fs.mkdirSync(path.dirname(publicPath), { recursive: true });
-  writeJson(publicPath, publishableEntries, { streamArray: true });
+  writeJson(publicPath, publishableEntries.map(publicJobRecord), { streamArray: true });
 }
 
 /* ── Auto slug-history tracking ────────────────────────────────────── */
@@ -5628,12 +5634,10 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
     });
     const restorePairs = [
       [path.join(cacheDir, 'jobs.json'), DATA_JOBS],
-      [path.join(cacheDir, 'jobs.json'), PUBLIC_JOBS],
       [path.join(cacheDir, 'jobs-meta.json'), DATA_META],
     ];
     if (withExpired) {
       restorePairs.push([path.join(cacheDir, 'expired-jobs.json'), DATA_EXPIRED]);
-      restorePairs.push([path.join(cacheDir, 'expired-jobs.json'), PUBLIC_EXPIRED]);
     }
     // Preserve the --no-summaries contract: a snapshot may carry a prior
     // summary, but a runner with no prior summary can still reuse the other
@@ -5658,6 +5662,8 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
         const srcStat = fs.statSync(src);
         fs.utimesSync(dst, srcStat.atime, srcStat.mtime);
       }
+      writeJson(PUBLIC_JOBS, readJson(DATA_JOBS, []).map(publicJobRecord), { compact: true, streamArray: true });
+      if (withExpired) writeJson(PUBLIC_EXPIRED, readJson(DATA_EXPIRED, []).map(publicJobRecord), { streamArray: true });
       const dt = ((Date.now() - t0) / 1000).toFixed(2);
       console.log(`✅ assemble-jobs cache HIT (key=${cacheKey.slice(0, 12)}..., restored ${restorePairs.length} files in ${dt}s)`);
       // K7c: the aggregates are repaired, the expired slices of this checkout
@@ -5826,7 +5832,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
 
     writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
     fs.mkdirSync(path.dirname(PUBLIC_JOBS), { recursive: true });
-    writeJson(PUBLIC_JOBS, assembled, { compact: true, streamArray: true });
+    writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
     console.log(`✅ data/jobs.json assembled: ${assembled.length} jobs from ${listSliceFiles(JOBS_SLICES_DIR).length} slices`);
 
     // --- PostalCode enrichment (ensures 100% postalCode for JobPosting schema) ---
@@ -5860,7 +5866,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
     }
     if (postalFilled > 0) {
       writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-      writeJson(PUBLIC_JOBS, assembled, { compact: true, streamArray: true });
+      writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
       console.log(`  📮 PostalCode enrichment: corrected/filled ${postalFilled}/${assembled.length} jobs`);
     }
 
@@ -5873,7 +5879,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
     }
     if (qsChanged > 0) {
       writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-      writeJson(PUBLIC_JOBS, assembled, { compact: true, streamArray: true });
+      writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
       console.log(`  📊 Quality score: computed for ${assembled.length} jobs (${qsChanged} changed)`);
     }
 
@@ -5905,7 +5911,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
         + `merged ${sliceRepair.mergedSlugs} slugs into active previousSlugs`,
       );
       writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-      writeJson(PUBLIC_JOBS, assembled, { compact: true, streamArray: true });
+      writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
     }
     const expiredJobs = assembleExpiredJobs();
     const publishHeap = startHeapPhase('expired archive: reconcile and persist');
@@ -5932,7 +5938,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
           console.log(`  👻 Ghost reconciliation: removed ${ghostCount} ghost expired entries, merged ${mergedSlugs} slugs into active previousSlugs`);
           // Write back active jobs with merged previousSlugs
           writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-          writeJson(PUBLIC_JOBS, assembled, { compact: true, streamArray: true });
+          writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
         }
         persistExpiredArchive(cleanedExpired);
         console.log(`✅ data/expired-jobs.json assembled: ${cleanedExpired.length} expired jobs`);
@@ -5961,7 +5967,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
             if (orphanResult.mergedCount > 0) {
               console.log(`  🔗 Orphan reconciliation: ${orphanResult.mergedCount} slugs merged into active jobs' previousSlugs`);
               writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-              writeJson(PUBLIC_JOBS, assembled, { compact: true, streamArray: true });
+              writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
             }
           }
 
@@ -5970,7 +5976,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
           if (expResult.mergedCount > 0) {
             console.log(`  🔗 Expired reconciliation: ${expResult.mergedCount} slugs merged into active jobs' previousSlugs`);
             writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-            writeJson(PUBLIC_JOBS, assembled, { compact: true, streamArray: true });
+            writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
             persistExpiredArchive(cleanedExpired);
           }
         } catch (err) {
@@ -5988,7 +5994,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
             + `pruned ${ownership.emptyLocaleBucketsPruned} empty locale bucket(s)`,
           );
           writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-          writeJson(PUBLIC_JOBS, assembled, { compact: true, streamArray: true });
+          writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
         }
       } else {
         persistExpiredArchive(repairedExpiredJobs);

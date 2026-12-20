@@ -49,7 +49,7 @@ import { fileURLToPath } from 'node:url';
 import { readJsonFile } from './read-large-json.mjs';
 import { JOB_BOARD_COMPANY_HUB_PATH_RX } from './jobBoardCompanyHubPath.mjs';
 import { slugify, slugTokenSet } from './regenerate-slugs-helpers.mjs';
-import { introducesOffensiveTerm } from './offensive-term-guard.mjs';
+import { introducesOffensiveTerm, jobOffensiveSourceTitle } from './offensive-term-guard.mjs';
 import { loadFirstSeen, urlFirstSeenStorePaths } from './url-first-seen-store.mjs';
 import {
   TRANSLATION_HOLD_RELEASED_FIELD,
@@ -335,12 +335,6 @@ export function jobSlugsUnpublished(job, { justReleased = false, nowMs = Date.no
   return Number.isFinite(releasedAt) && nowMs - releasedAt >= 0 && nowMs - releasedAt <= RELEASED_HOLD_SLUG_WINDOW_MS;
 }
 
-/** The employer's own title(s): what an offensive term must NOT be introduced against. */
-function offensiveSourceTitle(job) {
-  const sourceLang = job?.sourceLang;
-  return [job?.title, sourceLang && job?.titleByLocale?.[sourceLang]].filter(Boolean).join(' ');
-}
-
 /**
  * Whether a writer may replace `currentSlug` with a title-derived slug.
  *
@@ -358,7 +352,7 @@ export function mayReplacePublishedSlug(
   // The one exception to "a served slug stays canonical" (K7, offensive_repair):
   // a slug carrying an offensive term the employer's title lacks is replaced
   // even when it was served and indexed. Everything else stays frozen.
-  if (job && locale && introducesOffensiveTerm(currentSlug, locale, offensiveSourceTitle(job))) return true;
+  if (job && locale && introducesOffensiveTerm(currentSlug, locale, jobOffensiveSourceTitle(job))) return true;
   if (jobSlugsUnpublished(job, { justReleased, nowMs })) return true;
   if (locale && slugWasServed(locale, currentSlug, job) === false) return true;
   return !publishedSlugKeepsIdentity(currentSlug, identity);

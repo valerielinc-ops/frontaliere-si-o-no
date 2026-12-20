@@ -62,6 +62,7 @@
  *   their versioned release key comes from edge/sections/registry.json.
  */
 
+import { hasOffensiveTerm } from '../../scripts/lib/offensive-term-guard.mjs';
 import { JOB_CANON_VACANCY_SHARD_PROOF, readJobCanonVacancyProof, verifyOriginBodyStream } from './job-canon-vacancy-proof.js';
 import { WEEKLY_EMPLOYERS_LEGACY_REDIRECTS } from '../../build-plugins/shared/weeklyEmployersRoutes.mjs';
 import { PHARMACY_DUTY_CITY_REDIRECTS } from '../../scripts/lib/pharmacySections.mjs';
@@ -5943,13 +5944,49 @@ function endRequestProfile(profile, url, response) {
   }
 }
 
+// A section alias or origin slash redirect can bypass the 404 recovery.
+async function verifyJobRedirectLocation(url, response, ctx) {
+  const location = response.headers.get('Location');
+  if (response.status < 300 || response.status >= 400 || !location) return response;
+  let destination;
+  let slug;
+  try {
+    destination = new URL(location, url);
+    const match = JOB_DETAIL_RE.exec(destination.pathname);
+    if (!match) return response;
+    slug = lowerSegment(match[1]);
+  } catch {
+    return response;
+  }
+  const route = matchSection(destination.pathname);
+  if (!route || (destination.hostname !== url.hostname && destination.hostname !== 'frontaliereticino.ch')
+    || !hasOffensiveTerm(slug, route.locale)) return response;
+  const marker = await fetchJobCanonBuildId();
+  if (marker.kind !== 'available') {
+    return aliasVerificationUnavailable(url, 'job-redirect-location', { cause: 'marker-unavailable' });
+  }
+  const requestMap = {};
+  const result = await fetchJobCanonMapForRequest(slug, marker.buildId, requestMap);
+  if (result.kind === 'unavailable') {
+    return aliasVerificationUnavailable(url, 'job-redirect-location', result.failure);
+  }
+  const entry = result.kind === 'map' ? result.map[slug] : null;
+  const target = jobCanonTarget(entry, slug, route.locale);
+  if (target === destination.pathname.replace(/\/+$/, '') + '/') return response;
+  if (target && !hasOffensiveTerm(target.split('/').filter(Boolean).pop(), route.locale)) {
+    const repaired = await recoverCantonDriftOrphan(destination, route.locale, null, ctx, marker.buildId, requestMap);
+    if (repaired instanceof Response) return repaired;
+  }
+  return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
+}
+
 export default {
   async fetch(inbound, env, ctx) {
     const url = new URL(inbound.url);
     const profile = beginRequestProfile();
     let response;
     try {
-      response = await handleRouterRequest(inbound, env, ctx);
+      response = await verifyJobRedirectLocation(url, await handleRouterRequest(inbound, env, ctx), ctx);
       return response;
     } finally {
       endRequestProfile(profile, url, response);
