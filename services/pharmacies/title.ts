@@ -31,12 +31,17 @@ export function pharmacyNameForSeo(name: string): string {
   const terminalForm = TERMINAL_COMPANY_FORM_RE.exec(shortened);
   if (terminalForm) {
     removedCompanySuffix = true;
-    const ownerDelimiter = ' della ';
-    const ownerDelimiterIndex = shortened.toLowerCase().lastIndexOf(ownerDelimiter, terminalForm.index);
-    if (ownerDelimiterIndex >= 0) {
-      const beforeOwnerName = shortened.slice(0, ownerDelimiterIndex);
+    const ownerDelimiterPattern = /\s+della\s+/gi;
+    let ownerDelimiterMatch: RegExpExecArray | null = null;
+    let nextOwnerDelimiter = ownerDelimiterPattern.exec(shortened);
+    while (nextOwnerDelimiter && nextOwnerDelimiter.index < terminalForm.index) {
+      ownerDelimiterMatch = nextOwnerDelimiter;
+      nextOwnerDelimiter = ownerDelimiterPattern.exec(shortened);
+    }
+    if (ownerDelimiterMatch) {
+      const beforeOwnerName = shortened.slice(0, ownerDelimiterMatch.index);
       const ownerForm = TERMINAL_COMPANY_FORM_RE.exec(beforeOwnerName);
-      const ownerName = shortened.slice(ownerDelimiterIndex + ownerDelimiter.length, terminalForm.index).trim();
+      const ownerName = shortened.slice(ownerDelimiterMatch.index + ownerDelimiterMatch[0].length, terminalForm.index).trim();
       if (ownerForm && ownerName) {
         shortened = beforeOwnerName.slice(0, ownerForm.index).trimEnd();
       } else {

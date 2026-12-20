@@ -1251,6 +1251,10 @@ describe('pharmacy enrichment', () => {
     expect(pharmacyNameForSeo('Farmacia Delta, & C. Centro')).toBe('Farmacia Delta, & C. Centro');
   });
 
+  it('keeps Unicode prefixes intact while removing terminal ownership suffixes', () => {
+    expect(pharmacyNameForSeo('Farmacia İX S.a.s. della HSA Farma S.r.l.')).toBe('Farmacia İX');
+  });
+
   it('builds clean, complete local titles from the reported directory records', () => {
     const zocchi = requirePharmacyForTitle('it-msal-3824');
     const zocchiLegalTail = ' & C.SAS';
