@@ -217,6 +217,20 @@ export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired =
     && typeof job.slug === 'string' && job.slug === slug
     && typeof currentItalianSlug === 'string' && currentItalianSlug !== job.slug;
   if (masterItalianMirror) {
+    const localeAliases = job.previousSlugsByLocale?.it;
+    const attributedAliases = new Set(
+      Object.values(job.previousSlugsByLocale || {})
+        .filter(Array.isArray)
+        .flat(),
+    );
+    const isActiveAlias = (Array.isArray(localeAliases) && localeAliases.includes(slug))
+      || (Array.isArray(job.previousSlugs) && job.previousSlugs.includes(slug)
+        && !attributedAliases.has(slug));
+    if (isActiveAlias) {
+      const routeOwner = { ...job, canton };
+      const paths = jobDetailPathsFor(locale, slug, routeOwner);
+      return paths.length > 0 ? { canton, paths } : null;
+    }
     if (canton === 'TI') return { canton, paths: [] };
     const { SECTION_LEGACY_TI } = resolvers;
     return {

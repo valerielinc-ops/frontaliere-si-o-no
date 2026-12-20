@@ -264,6 +264,14 @@ describe('served-path ledger matching', () => {
       ...localized,
       canton: 'TI',
     })?.paths).toEqual([]);
+    const localizedAlias = {
+      ...localized,
+      previousSlugsByLocale: { it: [masterSlug] },
+    };
+    expect(jobDetailOwnershipPathsFor('it', masterSlug, localizedAlias)?.paths).toEqual([
+      buildCanonicalJobDetailPath('it', localizedAlias, masterSlug).replace(/\/$/, ''),
+      buildCanonicalJobDetailPath('it', 'TI', masterSlug).replace(/\/$/, ''),
+    ]);
   });
 
   it('keeps identical final slug text separate across locales', () => {
