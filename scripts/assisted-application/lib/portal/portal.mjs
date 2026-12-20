@@ -15757,9 +15757,55 @@ export async function submitViaPortal(ctx) {
     const uploadedCv = uploadedCvUrls.has(uploadedCvPageKey(page.url()))
       || earlierCvHeld(current.buttons, cvFileNames, keptCvUrls.has(page.url()));
     const snapshot = { ...current, text: await pageText(page), uploadedCv };
+    const postingUrl = ctx.postingUrl || ctx.job?.jobRoomExternalUrl || ctx.job?.postingUrl || ctx.applyUrl;
+    if (isWorkdayTenantUrl(ctx.applyUrl) && !workdayStepContinuity) {
+      const initialStage = applicationStage(snapshot, {
+        applyUrl: ctx.applyUrl,
+        postingUrl,
+        sourceProtocol,
+        postingEntry: enteredFromMatchingPosting,
+        applicationEntryUrl,
+        applicationEntryProven: enteredThroughApplicationEntry,
+        ...stageEntryProvenance(page.url()),
+        job: ctx.job,
+        url: page.url(),
+      });
+      if (initialStage.kind === 'form') {
+        workdayStepContinuity = workdayApplicationStepProof(snapshot, {
+          url: page.url(),
+          applyUrl: ctx.applyUrl,
+          postingUrl,
+        });
+        if (!workdayStepContinuity) {
+          return {
+            submit: null,
+            next: null,
+            stage: { kind: 'unknown_apply', prefinal: true, workdayStepContinuityFailed: true },
+          };
+        }
+        const provenStage = applicationStage(snapshot, {
+          applyUrl: ctx.applyUrl,
+          postingUrl,
+          sourceProtocol,
+          postingEntry: enteredFromMatchingPosting,
+          workdayStepContinuity,
+          applicationEntryUrl,
+          applicationEntryProven: enteredThroughApplicationEntry,
+          ...stageEntryProvenance(page.url()),
+          job: ctx.job,
+          url: page.url(),
+        });
+        if (provenStage.workdayStepContinuation !== true) {
+          return {
+            submit: null,
+            next: null,
+            stage: { kind: 'unknown_apply', prefinal: true, workdayStepContinuityFailed: true },
+          };
+        }
+      }
+    }
     const controls = pageControls(current.buttons, known, page.url(), {
-      snapshot, applyUrl: ctx.applyUrl,
-      postingUrl: ctx.postingUrl || ctx.job?.jobRoomExternalUrl || ctx.job?.postingUrl || ctx.applyUrl,
+      snapshot, applyUrl: ctx.applyUrl, postingUrl,
       sourceProtocol, postingEntry: enteredFromMatchingPosting,
       workdayStepContinuity,
       applicationEntryUrl, applicationEntryProven: enteredThroughApplicationEntry,
@@ -18103,6 +18149,16 @@ export async function submitViaPortal(ctx) {
         }
       }
       if ((next || advance) && !submit) {
+        if (isWorkdayTenantUrl(ctx.applyUrl)) {
+          const nextIntent = next ? workdayStepControlIntent(next) : 'none';
+          const routeBoundNavigation = stage?.kind === 'application_start' || stage?.kind === 'review_navigation';
+          const continuityBoundNext = stage?.kind === 'form'
+            && stage?.workdayStepContinuation === true
+            && Boolean(workdayStepContinuity);
+          if (advance || (nextIntent !== 'none' && !routeBoundNavigation && !continuityBoundNext)) {
+            return await handoff('application_stage_unknown');
+          }
+        }
         const transitionSourceUrl = page.url();
         if (compareBeforeHandoff && fieldMemory.wantedFor(pageEpoch).length) {
           lastFilledPage = { epoch: pageEpoch, url: transitionSourceUrl, snapshot: after };
