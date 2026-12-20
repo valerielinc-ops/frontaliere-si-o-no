@@ -343,7 +343,7 @@ describe('employerProfilePagesPlugin', () => {
     const italian = read('aziende/english-only-co/index.html');
     const english = read('en/aziende/english-only-co/index.html');
 
-    expect(italian).toContain('noindex, follow');
+    expect(italian).toContain('noindex,follow');
     expect(italian).toContain('English Only Co ha attualmente 0 posizioni aperte');
     expect(italian).not.toContain('English role 1');
     const italianItemList = [...italian.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
@@ -351,7 +351,7 @@ describe('employerProfilePagesPlugin', () => {
       .find((script) => script['@type'] === 'ItemList');
     expect(italianItemList).toBeUndefined();
 
-    expect(english).toContain('index, follow');
+    expect(english).toContain('index,follow');
     expect(english).toContain('3 open positions');
     expect(english).toContain('English role 1');
     const englishItemList = [...english.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
