@@ -275,7 +275,7 @@ export interface WeeklyCountableJob {
       value?: number;
       unitText?: string;
     };
-  };
+  } | null;
   streetAddress?: string;
   postalCode?: string;
   companyDomain?: string;
@@ -325,7 +325,7 @@ function isWeeklyCountableJob(value: unknown): value is WeeklyCountableJob {
   if (value.needsRetranslation !== undefined && typeof value.needsRetranslation !== 'boolean'
     && !isLocaleRecord(value.needsRetranslation, (entry) => typeof entry === 'boolean')) return false;
   const baseSalary = value.baseSalary;
-  if (baseSalary !== undefined) {
+  if (baseSalary !== undefined && baseSalary !== null) {
     if (!isPlainRecord(baseSalary) || !optionalStringField(baseSalary, 'currency')) return false;
     const salaryValue = baseSalary.value;
     if (salaryValue !== undefined) {

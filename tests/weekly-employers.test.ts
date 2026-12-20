@@ -1047,6 +1047,7 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
         canton: 'ZH',
         location: 'Zürich',
         addressLocality: 'Zürich',
+        ...(index === 0 ? { baseSalary: null } : {}),
         description,
         descriptionByLocale: { it: description, en: description, de: description, fr: description },
       })),
@@ -1083,6 +1084,7 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
       expect(fs.readFileSync(itPage, 'utf-8')).toContain(
         '<meta name=robots content="index, follow',
       );
+      expect(fs.readFileSync(itPage, 'utf-8')).toContain('Ruolo unico 0');
       expect(log.mock.calls.some(([message]) => String(message).includes('ZH/de:4'))).toBe(true);
       expect(warn.mock.calls.some(([message]) => String(message).includes('P2.S1 per-canton emit failed'))).toBe(false);
     } finally {
