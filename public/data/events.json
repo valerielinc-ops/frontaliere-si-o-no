@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T14:48:27.449Z",
+  "generatedAt": "2026-12-20T15:35:04.897Z",
   "totalEvents": 21403,
   "events": [
     {
@@ -844152,7 +844152,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento associato a Say Yes Dog è indicato alla Reitschule. È classificato come altro evento.",
+      "descriptionByLocale": {
+        "it": "L’evento associato a Say Yes Dog è indicato alla Reitschule. È classificato come altro evento.",
+        "en": "The event featuring Say Yes Dog is listed at Reitschule. It is categorized as an other event.",
+        "de": "Die Veranstaltung mit Say Yes Dog ist in der Reitschule angesetzt. Sie ist als sonstige Veranstaltung eingestuft.",
+        "fr": "L’événement associé à Say Yes Dog est indiqué à la Reitschule. Il est classé dans la catégorie des autres événements."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A3evuhM",

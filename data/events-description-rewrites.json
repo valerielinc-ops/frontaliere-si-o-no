@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-20T14:32:55.823Z",
+  "generatedAt": "2026-12-20T15:23:06.245Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -66169,6 +66169,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T13:34:54.835Z"
+    },
+    "guidle:AkXcdHd::7442e2550f5cbb17baa7f7b4e14e7262f5ee1bf5502ea124f9a011e9d9b7382e": {
+      "id": "guidle:AkXcdHd",
+      "sourceDescriptionHash": "7442e2550f5cbb17baa7f7b4e14e7262f5ee1bf5502ea124f9a011e9d9b7382e",
+      "description": "L’evento associato a Say Yes Dog è indicato alla Reitschule. È classificato come altro evento.",
+      "descriptionByLocale": {
+        "it": "L’evento associato a Say Yes Dog è indicato alla Reitschule. È classificato come altro evento.",
+        "en": "The event featuring Say Yes Dog is listed at Reitschule. It is categorized as an other event.",
+        "de": "Die Veranstaltung mit Say Yes Dog ist in der Reitschule angesetzt. Sie ist als sonstige Veranstaltung eingestuft.",
+        "fr": "L’événement associé à Say Yes Dog est indiqué à la Reitschule. Il est classé dans la catégorie des autres événements."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T15:16:46.249Z"
     },
     "guidle:AKXd5dn::b1709c14c3db6dbd14d889818c1841e0f7a006ae202ec4781d3a6d1fbbd79176": {
       "id": "guidle:AKXd5dn",
@@ -241166,15 +241180,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AkXcdHd::7442e2550f5cbb17baa7f7b4e14e7262f5ee1bf5502ea124f9a011e9d9b7382e": {
-      "id": "guidle:AkXcdHd",
-      "sourceDescriptionHash": "7442e2550f5cbb17baa7f7b4e14e7262f5ee1bf5502ea124f9a011e9d9b7382e",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T13:19:15.489Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:Akygu5T::7f581b1bb50e78a69b59e3fe4063f75dee4800039eec947faa16b97b3abdef75": {
       "id": "guidle:Akygu5T",
       "sourceDescriptionHash": "7f581b1bb50e78a69b59e3fe4063f75dee4800039eec947faa16b97b3abdef75",
@@ -241925,9 +241930,9 @@
     "guidle:ArkXpcG::137b3d2b231d6bb11b40e8e1701b402729c1c5dc6439cd9dd6cd364ed9f0cf35": {
       "id": "guidle:ArkXpcG",
       "sourceDescriptionHash": "137b3d2b231d6bb11b40e8e1701b402729c1c5dc6439cd9dd6cd364ed9f0cf35",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T13:21:55.045Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T15:17:48.703Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
