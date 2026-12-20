@@ -1406,6 +1406,7 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
     }
     return {
       ok: true,
+      ...(['fill', 'type', 'select'].includes(action.action) && { filledId: info.id, filledValue: value }),
       ...(uploaded ? { files: uploaded } : {}),
       ...(info.href ? { clickedHref: info.href } : {}),
       ...(action.action === 'click' ? { clickedName: info.name } : {}),
@@ -1585,7 +1586,7 @@ export async function completeWithAgent({
   page, context = null, hint, errors = [], candidate, candidateLocale, codex, files = {}, secrets = [],
   maxRounds = AGENT_ROUNDS, maxRuntimeMs = AGENT_MAX_RUNTIME_MS, fields = [], reservedButtons = [],
   navigationEnabled = true, allowApplicationEntry = false, posting = {}, ats = null, log = () => {},
-  stopForAccountSurface = null, publicAlertOnlyForPage = null, workdayActionGuard = null,
+  stopForAccountSurface = null, publicAlertOnlyForPage = null, workdayActionGuard = null, observeFill = null,
 }) {
   let activePage = page;
   const startedAt = Date.now();
@@ -1756,6 +1757,9 @@ export async function completeWithAgent({
         posting: { ...posting, publicAlertOnly },
         context,
         workdayActionGuard,
+      });
+      if (result.ok && result.filledId) observeFill?.({
+        page: pageBefore, url: urlBefore, id: result.filledId, action: action.action, value: result.filledValue,
       });
       if (result.nextPage) activePage = result.nextPage;
       await activePage.waitForTimeout(250).catch(() => {});
