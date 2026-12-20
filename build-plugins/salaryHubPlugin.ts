@@ -153,7 +153,7 @@ export function salaryHubPlugin(rootDir: string): Plugin {
         const result = results.get(scenario)!;
 
         for (const locale of LOCALES) {
-          const html = generatePageHtml(scenario, result, locale, scenarios, distDir);
+          const html = generatePageHtml(scenario, result, locale, scenarios, distDir, results);
           const urlPath = buildFullPath(scenario, locale);
 
           // Write /calcola-stipendio/slug/index.html
