@@ -570,7 +570,9 @@ describe('employerProfilePagesPlugin', () => {
   it('keeps the repeated profile payload bounded while exposing the live total', () => {
     const source = fs.readFileSync(path.resolve(__dirname, '../build-plugins/employerProfilePagesPlugin.ts'), 'utf8');
     expect(source).toContain('const MAX_JOBS_LISTED = JOBLIST_AD_EVERY_N * JOBLIST_AD_MAX_PER_LIST + 1;');
-    expect(source).toContain('const listed = filterJobsToActiveDetails(group, jobSitemapAllowlist).slice(0, MAX_JOBS_LISTED);');
+    expect(source).toContain('const localeGroup = selectProfileLocaleInventory(group, locale);');
+    expect(source).toContain('const listed = filterJobsToActiveDetails(localeGroup, jobSitemapAllowlist)');
+    expect(source).toContain('const liveActive = localeGroup.length;');
     expect(source).toContain('${esc(JOBS_HEADING[locale](name, profile.activeJobs))}');
   });
 

@@ -1253,6 +1253,25 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         return;
       }
 
+      const belowFloorByLocale = new Map<string, Partial<Record<Locale, BelowFloorRecord>>>();
+      for (const rec of belowFloor) {
+        const group = bySlug.get(rec.slug) || [];
+        const localizedRecords: Partial<Record<Locale, BelowFloorRecord>> = {};
+        for (const locale of LOCALES) {
+          const facts = deriveEmployerProfileFacts(rec.slug, selectProfileLocaleInventory(group, locale), {
+            salarySummary: reportedSalarySummary,
+          });
+          localizedRecords[locale] = {
+            slug: rec.slug,
+            name: facts.name,
+            activeJobs: facts.activeJobs,
+            sector: facts.sector,
+            canton: facts.cantons[0]?.name ?? null,
+          };
+        }
+        belowFloorByLocale.set(rec.slug, localizedRecords);
+      }
+
       // ── Release the jobs corpus: this loop was its last reader ─────────────
       //
       // Everything below this point (the below-floor bridge loop, the
@@ -1306,19 +1325,8 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       for (const rec of belowFloor) {
         const slug = rec.slug;
         if (!slug) continue;
-        const group = bySlug.get(slug) || [];
         for (const locale of LOCALES) {
-          const localeGroup = selectProfileLocaleInventory(group, locale);
-          const facts = deriveEmployerProfileFacts(slug, localeGroup, {
-            salarySummary: reportedSalarySummary,
-          });
-          const localeRecord: BelowFloorRecord = {
-            slug,
-            name: facts.name,
-            activeJobs: facts.activeJobs,
-            sector: facts.sector,
-            canton: facts.cantons[0]?.name ?? null,
-          };
+          const localeRecord = belowFloorByLocale.get(slug)?.[locale] ?? rec;
           if (locale === 'it') employerJobCounts.set(slug, localeRecord.activeJobs);
           const hreflangHtml = hreflangFor(slug);
           const urlPath = profilePath(locale, slug);
@@ -1334,17 +1342,17 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             // (emitEmployerBelowFloorBridge), so `{name}: {phrase}` can't
             // collide with it either.
             title: composePlaceTitle(
-              employerTitleCandidates(locale, rec.name),
+              employerTitleCandidates(locale, localeRecord.name),
               TITLE_MAX_CHARS,
               (s) => esc(s).length,
             ),
-            description: `${rec.name} — ${rec.activeJobs} ${OPEN_ROLES_LABEL[locale].toLowerCase()}.`,
+            description: `${localeRecord.name} — ${localeRecord.activeJobs} ${OPEN_ROLES_LABEL[locale].toLowerCase()}.`,
             canonicalUrl,
             robots: 'noindex,follow',
             ogType: 'website',
             ogLocale: OG_LOCALE[locale],
             hreflangHtml,
-            jsonLdScripts: [breadcrumbLd(locale, slug, rec.name)],
+            jsonLdScripts: [breadcrumbLd(locale, slug, localeRecord.name)],
             bodyHtml,
             distDir,
             skipMainWrap: true,
