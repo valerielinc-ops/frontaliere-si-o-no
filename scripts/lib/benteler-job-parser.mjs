@@ -32,6 +32,7 @@
  *   - isTrustedDomain()           — Validate URLs belong to this company
  *   - slugify() / stripHtml()     — Re-exported from crawler-template.mjs
  */
+import { settleVacancyLocations, VacancyLocationError } from './vacancy-location-exclusion.mjs';
 import { successFactorsPostingDateFields } from './ats-clients/successfactors-client.mjs';
 import { mergeSourcePostingDates, withLegacyPostingDay } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
@@ -336,7 +337,7 @@ async function listSwissJobs() {
   }
 
   const swissRows = allRows.filter(
-    (r) => isSwissLocation(r.locationText) || r.hasMoreLocations,
+    (r) => isSwissLocation(r.locationText) || r.hasMoreLocations || !hasExplicitCountryCode(r.locationText),
   );
   console.log(
     `  🎯 Filtered ${allRows.length} total → ${swissRows.length} Swiss/multi-location candidates`,
@@ -457,7 +458,7 @@ export async function fetchAllBentelerJobs() {
 
   console.log(`  📋 Swiss job listings found: ${listings.length}`);
 
-  const jobs = [];
+  const settled = [];
   const verifiedForeignMultiLocationHrefs = new Set();
   for (const listing of listings) {
     if (!listing.href) continue;
@@ -471,14 +472,23 @@ export async function fetchAllBentelerJobs() {
     // one of the addresses is actually Swiss.
     const visiblySwiss = isSwissLocation(listing.locationText);
     const detailSwiss = (detail.addresses || []).some((a) => a.addressCountry === 'CH');
-    if (listing.hasMoreLocations && !visiblySwiss) {
-      const addresses = detail.addresses || [];
-      if (addresses.length === 0 || addresses.some((address) => !hasExplicitCountryCode(address.addressCountry))) {
-        throw new Error('Jobs2Web multi-location detail lacks complete country evidence: ' + detail.url);
-      }
-      if (!detailSwiss) verifiedForeignMultiLocationHrefs.add(listing.href);
+    const addresses = detail.addresses || [];
+    const completeCountries = addresses.length > 0
+      && addresses.every((address) => address.addressCountry === 'CH' || hasExplicitCountryCode(address.addressCountry));
+    if (visiblySwiss && completeCountries && !detailSwiss) {
+      throw new Error('Jobs2Web listing/detail location evidence conflicts: ' + detail.url);
+    }
+    if (!visiblySwiss && !completeCountries) {
+      const code = listing.locationText || addresses.length ? 'unverifiable' : 'missing';
+      settled.push({ status: 'rejected', reason: new VacancyLocationError(detail.url, code) });
+      await new Promise((r) => setTimeout(r, 300));
+      continue;
+    }
+    if (listing.hasMoreLocations && !visiblySwiss && !detailSwiss) {
+      verifiedForeignMultiLocationHrefs.add(listing.href);
     }
     if (!visiblySwiss && !detailSwiss) {
+      settled.push({ status: 'fulfilled', value: null });
       console.log(`     ↳ skipped (no Swiss site among ${detail.addresses?.length || 0} locations)`);
       await new Promise((r) => setTimeout(r, 300));
       continue;
@@ -486,15 +496,26 @@ export async function fetchAllBentelerJobs() {
 
     const title = normalizeSpace(listing.title || '');
     if (!title || title.length < 3) {
+      settled.push({ status: 'fulfilled', value: null });
       await new Promise((r) => setTimeout(r, 300));
       continue;
     }
 
-    // Listing locationText is "City, Region, CC" — keep only the city part
-    // as fallback when the microdata has no locality.
     const listingCity = normalizeSpace((listing.locationText || '').split(',')[0]);
-    const location = normalizeSpace(detail.addressLocality || listingCity) || HQ?.city || 'Zug';
-    const canton = inferAnyCanton(`${location} ${detail.addressRegion || ''}`) || HQ?.canton || '';
+    const listingCanton = visiblySwiss && listingCity ? inferAnyCanton(listingCity) : '';
+    const detailCity = normalizeSpace(detail.addressLocality || '');
+    const detailCanton = detailCity ? inferAnyCanton(detailCity) : '';
+    if (!listing.hasMoreLocations && listingCanton && detailCanton && listingCanton !== detailCanton) {
+      throw new Error('Jobs2Web listing/detail location evidence conflicts: ' + detail.url);
+    }
+    const location = detailCanton ? detailCity : listingCanton ? listingCity : '';
+    const canton = detailCanton || listingCanton;
+    if (!location) {
+      const code = detailCity || listingCity ? 'unverifiable' : 'missing';
+      settled.push({ status: 'rejected', reason: new VacancyLocationError(detail.url, code) });
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      continue;
+    }
     // Detail-page description can also be j2w page chrome (same widget bleed
     // as the title); sanitize before it can fall through to the fallback text.
     const descriptionText = sanitizeSuccessFactorsField(stripHtml(detail.descriptionHtml || ''));
@@ -542,10 +563,12 @@ export async function fetchAllBentelerJobs() {
       requirementsByLocale: { [sourceLang]: [] },
     };
 
-    jobs.push(job);
+    settled.push({ status: 'fulfilled', value: job });
     await new Promise((r) => setTimeout(r, 300));
   }
 
+  const { values, locationExclusions } = settleVacancyLocations(BENTELER_KEY, settled);
+  const jobs = values.filter(Boolean);
   console.log(`\n📋 Total Benteler jobs discovered: ${jobs.length}`);
   const sourceIsExplicitlyForeign = listings.allRows.every((row) => (
     !isSwissLocation(row.locationText)
@@ -559,5 +582,5 @@ export async function fetchAllBentelerJobs() {
         + ' unique postings; every location has explicit non-Swiss country evidence and all multi-location details were checked.',
     );
   }
-  return jobs;
+  return Object.assign(jobs, { locationExclusions });
 }

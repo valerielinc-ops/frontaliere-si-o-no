@@ -194,7 +194,7 @@ async function buildAvaloqJobs() {
       slugByLocale: localized.slugByLocale,
     };
   });
-  return { jobs, authoritativeEmptySnapshot, authoritativeSnapshotVerified };
+  return { jobs, authoritativeEmptySnapshot, authoritativeSnapshotVerified, locationExclusions: Reflect.get(details, 'locationExclusions') };
 }
 
 function jobMatchKey(job = {}) {
@@ -296,6 +296,7 @@ async function main() {
     jobs,
     authoritativeEmptySnapshot,
     authoritativeSnapshotVerified,
+    locationExclusions,
   } = await buildAvaloqJobs();
   const { total, added, updated, diff} = mergeJobs(jobs);
   updateAdapterConfig(jobs);
@@ -328,6 +329,7 @@ async function main() {
     total: _sliceJobs.length,
     authoritativeEmptySnapshot,
     authoritativeSnapshotVerified,
+    ...(locationExclusions?.count > 0 ? { locationExclusions } : {}),
     newCount: diff.newJobs.length,
     updatedCount: diff.updatedJobs.length,
     removedCount: diff.removedJobs.length,

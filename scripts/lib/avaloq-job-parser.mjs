@@ -1,3 +1,4 @@
+import { settleVacancyLocations, VacancyLocationError } from './vacancy-location-exclusion.mjs';
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 import { JSDOM } from 'jsdom';
 import {
@@ -136,7 +137,8 @@ function hasRecognizedSourceLocation(posting = {}) {
  * }>>}
  */
 export async function fetchAvaloqJobsFromApi(timeoutMs = 20000, locationFilter = () => true) {
-  const details = [];
+  const settled = [];
+  const listingLocations = new Map();
   let sourcePostingCount = 0;
   let classifiedPostingCount = 0;
   let sourceRead = {
@@ -150,7 +152,10 @@ export async function fetchAvaloqJobsFromApi(timeoutMs = 20000, locationFilter =
       // Read the complete source before filtering. Applying the city predicate
       // in the shared client would make a zero indistinguishable from a source
       // read that returned no matching rows.
-      filter: () => true,
+      filter: (posting) => {
+        listingLocations.set(String(posting.id || ''), posting.location);
+        return true;
+      },
       // Detail fetch is required: the listing endpoint omits `jobAd.sections`.
       fetchDetail: true,
       detailConcurrency: 5,
@@ -170,11 +175,26 @@ export async function fetchAvaloqJobsFromApi(timeoutMs = 20000, locationFilter =
       if (!posting || typeof posting !== 'object' || !String(posting.id || '').trim()) {
         throw new Error(`SmartRecruiters returned a degraded Avaloq posting at source row ${sourcePostingCount}`);
       }
+      const listingLocation = listingLocations.get(String(posting.id));
+      const listingCountry = classifyCountryValue(normalizeCountry(listingLocation?.country));
+      const detailCountry = classifyCountryValue(normalizeCountry(posting.location?.country));
+      const listingCanton = inferAnyCanton(listingLocation?.city || '');
+      const detailCanton = inferAnyCanton(posting.location?.city || '');
+      if ((listingCountry === 'CH' && detailCountry === 'foreign')
+          || (listingCountry === 'foreign' && detailCountry === 'CH')
+          || (listingCountry !== 'foreign' && detailCountry !== 'foreign'
+            && listingCanton && detailCanton && listingCanton !== detailCanton)) {
+        throw new Error(`Avaloq listing/detail location evidence conflicts for vacancy ${posting.id}`);
+      }
       if (!hasRecognizedSourceLocation(posting)) {
-        throw new Error(`SmartRecruiters returned an unrecognised Avaloq location at source row ${sourcePostingCount}`);
+        const code = posting.location?.city || posting.location?.fullLocation ? 'unverifiable' : 'missing';
+        settled.push({ status: 'rejected', reason: new VacancyLocationError(posting.id, code) });
+        continue;
       }
       classifiedPostingCount += 1;
-      details.push(buildDetailFromPosting(posting));
+      const detail = buildDetailFromPosting(posting);
+      const target = locationFilter(Reflect.get(detail, 'avaloqSourceLocation') || detail.location);
+      settled.push({ status: 'fulfilled', value: target ? detail : null });
     }
   } catch (err) {
     if (err instanceof SmartRecruitersApiError) {
@@ -184,10 +204,12 @@ export async function fetchAvaloqJobsFromApi(timeoutMs = 20000, locationFilter =
     }
     throw err;
   }
-  const targetDetails = details.filter((detail) => locationFilter(
-    Reflect.get(detail, 'avaloqSourceLocation') || detail.location,
-  ));
+  const { values, locationExclusions } = settled.length
+    ? settleVacancyLocations('avaloq', settled)
+    : { values: [], locationExclusions: { count: 0, reasons: {} } };
+  const targetDetails = values.filter(Boolean);
   Object.defineProperties(targetDetails, {
+    locationExclusions: { value: locationExclusions },
     avaloqSourceSnapshot: { value: 'authoritative-api-snapshot', enumerable: false },
     avaloqSourceReadComplete: {
       value: sourceRead.terminationProven === true
@@ -244,7 +266,7 @@ export function assertCompleteAvaloqSnapshot(details) {
     || !paginationIntegrityProven
     || Reflect.get(details, 'avaloqSourceTerminationProven') !== true
     || !Number.isInteger(sourcePostingCount)
-    || sourcePostingCount !== classifiedPostingCount
+    || sourcePostingCount !== classifiedPostingCount + (Reflect.get(details, 'locationExclusions')?.count ?? 0)
     || sourcePostingCount !== sourceRecordsSeen
     || (Number.isFinite(totalFound) && sourcePostingCount < totalFound)
   ) {
