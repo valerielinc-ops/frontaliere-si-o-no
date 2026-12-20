@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { filterNewForeignClaims } from '../scripts/lib/crawler-commit-ownership.mjs';
 import { loadSourceHostOwnership } from '../scripts/lib/crawler-source-hosts.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const SCRIPT_PATH = resolve(ROOT, 'scripts/lib/git-commit-data.sh');
@@ -181,6 +182,19 @@ describe('git-commit-data.sh cross-job decontamination preservation', () => {
       }));
 
       const ownership = loadSourceHostOwnership(root, { routes: true });
+      const ownerRoute = jobDetailOwnershipRouteClaimsFor({
+        canton: 'ZH',
+        slug: 'zurich-current-route',
+        previousSlugsByLocale: { it: [sharedSlug] },
+      }, { expired: false }).find((claim) => claim.locale === 'it' && claim.slug === sharedSlug);
+      const claimantRoute = jobDetailOwnershipRouteClaimsFor({
+        canton: 'TI',
+        slug: 'ticino-current-route',
+        previousSlugsByLocale: { it: [sharedSlug] },
+      }, { expired: false }).find((claim) => claim.locale === 'it' && claim.slug === sharedSlug);
+      expect(ownerRoute?.routeKey).not.toBe(claimantRoute?.routeKey);
+      expect(ownership.routeOwners.get(ownerRoute?.routeKey || '')).toEqual(new Set(['zurich-owner']));
+      expect(ownership.routeOwners.has(claimantRoute?.routeKey || '')).toBe(false);
       const stale = {
         jobs: [{
           url: 'https://jobs.example.test/ticino',
