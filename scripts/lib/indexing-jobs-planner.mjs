@@ -80,6 +80,9 @@ const SITE_ORIGIN = 'https://frontaliereticino.ch';
 const JOB_DETAIL_PATH_RX = new RegExp(
   `^(?:/(?:en|de|fr))?/(?:${JOB_BOARD_SECTION_PREFIX_SOURCE})-[a-z][a-z-]*/([a-z0-9][a-z0-9-]*)/$`,
 );
+const PREFERRED_CANTON_PATH_RX = new RegExp(
+  `^(?:/(?:en|de|fr))?/(?:${JOB_BOARD_SECTION_PREFIX_SOURCE})-(?:ticino|tessin|grigioni|graubunden|grisons)/`,
+);
 const PAGINATION_SLUG_RX = /^(?:pagina|page|seite)-\d+$/;
 
 /**
@@ -370,10 +373,10 @@ export function observeSitemap(ledger, entries, today, { datasetOnly = null } = 
  * is not an active sitemap job.
  *
  * @param {object} ledger
- * @param {{today: string, max: number, priority?: string[], groups?: Map<string, {key: string, sourceLang?: string|null}>|null}} opts
- * @returns {Array<{url: string, type: 'URL_UPDATED'|'URL_DELETED', tier: string}>}
+ * @param {{today: string, max: number, priority?: string[], groups?: Map<string, {key: string, sourceLang?: string|null, listed?: boolean}>|null, hasDemand?: (url: string) => boolean, newValueCounts?: number[]|null}} opts
+ * @returns {Array<{url: string, type: 'URL_UPDATED'|'URL_DELETED', tier: string, valueGroup?: number}>}
  */
-export function planSubmissions(ledger, { today, max, priority = [], groups = null }) {
+export function planSubmissions(ledger, { today, max, priority = [], groups = null, hasDemand = () => false, newValueCounts = null }) {
   if (!(max > 0)) return [];
   const out = [];
   const taken = new Set();
@@ -391,7 +394,7 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
       chosenJobs.add(key);
     }
     taken.add(url);
-    out.push({ url, type, tier });
+    out.push({ url, type, tier, ...(tier === 'new' ? { valueGroup: valueGroups.get(url) } : {}) });
   };
   const fresh = (e) => isFreshEntry(e, today);
   const entries = Object.entries(ledger.urls);
@@ -437,13 +440,19 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
     (e.m && daysBetween(e.m, today) <= NEW_JOB_DAYS)
     || (!e.o && e.f > ledger.createdAt && daysBetween(e.f, today) <= NEW_JOB_DAYS)
   );
-  // Jobs the source grouped rank by canton alone (their representative is the
-  // chosen locale); URLs without group metadata keep the Italian-first ranking.
-  const rank = (url) => (groups?.has(url) ? ticinoRank(url) : newRank(url));
-  const newUrls = [...jobs.values()]
-    .filter((job) => job.rep && job.urls.some((u) => isNew(ledger.urls[u])))
-    .map((job) => job.rep)
-    .sort((ua, ub) => rank(ua) - rank(ub) || (ledger.urls[ub].m || '').localeCompare(ledger.urls[ua].m || ''));
+  const valueGroups = new Map();
+  const newUrls = [];
+  for (const job of jobs.values()) {
+    if (!job.rep || !job.urls.some((url) => isNew(ledger.urls[url]))) continue;
+    const activeUrls = job.urls.filter((url) => !ledger.urls[url].gone);
+    const group = activeUrls.some((url) => isPreferredNewJobUrl(url, !ledger.urls[url].o)) ? 1
+      : activeUrls.some(hasDemand) ? 2 : 3;
+    valueGroups.set(job.rep, group);
+    if (newValueCounts) newValueCounts[group - 1] += 1;
+    newUrls.push(job.rep);
+  }
+  newUrls.sort((a, b) => valueGroups.get(a) - valueGroups.get(b)
+    || (ledger.urls[b].m || '').localeCompare(ledger.urls[a].m || ''));
 
   const priorityJobs = new Set();
   const priorityUrls = [...new Set(priority)].filter((url) => {
@@ -494,22 +503,9 @@ export function countDedupSkipped(ledger, { today = null, priority = [] } = {}) 
   return n;
 }
 
-/**
- * Order inside the "new" tier: the Italian URL of every new job before any
- * EN/DE/FR alternate (one request per job reaches Google first), Ticino first.
- * @param {string} url
- */
-export function newRank(url) {
-  const path = url.slice(SITE_ORIGIN.length);
-  const localized = /^\/(?:en|de|fr)\//.test(path) ? 2 : 0;
-  const ticino = /^(?:\/(?:en|de|fr))?\/[a-z-]*-(?:ticino|tessin)\//.test(path) ? 0 : 1;
-  return localized + ticino;
-}
-
-/** New-tier order for a job notified through one URL: Ticino first. */
-function ticinoRank(url) {
-  const path = url.slice(SITE_ORIGIN.length);
-  return /^(?:\/(?:en|de|fr))?\/[a-z-]*-(?:ticino|tessin)\//.test(path) ? 0 : 1;
+/** Preferred canton, or an Italian URL actually listed in the sitemaps. */
+export function isPreferredNewJobUrl(url, listed) {
+  return PREFERRED_CANTON_PATH_RX.test(url.slice(SITE_ORIGIN.length)) || (listed && urlLocale(url) === 'it');
 }
 
 /**
