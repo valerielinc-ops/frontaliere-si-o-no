@@ -155,7 +155,7 @@ describe('expired slice overflow', () => {
       owners.add([ag, sg], 1, () => 1);
       const routes = owners.pathScopedRoutes(slug);
       expect(routes.map(({ path }) => path).sort()).toEqual([
-        'cerca-lavoro-aargau/role-example-buchs',
+        'cerca-lavoro-argovia/role-example-buchs',
         'cerca-lavoro-san-gallo/role-example-buchs',
       ]);
       expect(routes.map(({ job }) => job.id).sort()).toEqual(['buchs-ag-posting', 'buchs-sg-posting']);
