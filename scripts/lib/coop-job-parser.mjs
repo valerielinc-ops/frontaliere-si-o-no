@@ -569,12 +569,16 @@ function absorbRepublishedRoutes(keeper, removed) {
   const foreign = (slug) => Boolean(slug) && !active.has(slug);
   const entriesOf = (map) => Object.entries(map && typeof map === 'object' && !Array.isArray(map) ? map : {});
   const routes = {
+    canton: removed?.canton,
+    location: removed?.location,
+    addressLocality: removed?.addressLocality,
     slug: foreign(removed?.slug) ? removed.slug : '',
     slugByLocale: Object.fromEntries(entriesOf(removed?.slugByLocale).filter(([, slug]) => foreign(slug))),
     previousSlugs: (Array.isArray(removed?.previousSlugs) ? removed.previousSlugs : []).filter(foreign),
     previousSlugsByLocale: Object.fromEntries(entriesOf(removed?.previousSlugsByLocale)
       .map(([locale, slugs]) => [locale, (Array.isArray(slugs) ? slugs : []).filter(foreign)])
       .filter(([, slugs]) => slugs.length > 0)),
+    previousSlugCantonByLocale: removed?.previousSlugCantonByLocale,
   };
   const hasRoutes = routes.slug || routes.previousSlugs.length > 0
     || Object.keys(routes.slugByLocale).length > 0 || Object.keys(routes.previousSlugsByLocale).length > 0;

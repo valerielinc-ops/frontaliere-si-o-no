@@ -20,6 +20,7 @@ import { countDuplicateListings, fingerprintsForCrawler } from '../scripts/audit
 import { jobLocationRedundancy } from '../scripts/lib/job-location-display.mjs';
 import { fingerprintJob, mergeAndDeduplicate, LEGACY_PREV_SLUGS_CAP } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { archiveRemovedJobsToSlice, localeRouteKeys, readExpiredSlice } from '../scripts/lib/expired-jobs-archive.mjs';
+import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { __testables as sharedCrawlerTestables } from '../scripts/lib/shared-jobs-crawler.mjs';
 import {
   extractJsonLd,
@@ -2226,6 +2227,7 @@ describe('Coop reposts without a street address (parser-quality audit #5253)', (
       title: 'Nachwuchskader Verkauf Engadin',
       description: 'same source body with enough words to represent the accepted vacancy text',
       location: 'Sankt Moritz',
+      canton: 'GR',
       company: 'Coop',
       sourceReference: '155808',
       _enrichedFromDetail: true,
@@ -2267,6 +2269,7 @@ describe('Coop reposts without a street address (parser-quality audit #5253)', (
       title: 'Nachwuchskader Verkauf Engadin',
       description: 'same source body with enough words to represent the accepted vacancy text',
       location: 'Sankt Moritz',
+      canton: 'GR',
       company: 'Coop',
       _enrichedFromDetail: true,
     };
@@ -2325,6 +2328,7 @@ describe('Coop reposts without a street address (parser-quality audit #5253)', (
   it('moves every route of a collapsed full-address repost onto the record it keeps', () => {
     const base = {
       title: 'Transportdisponent:in', location: 'Gossau', postalCode: '9200', streetAddress: 'Industriestrasse 109',
+      canton: 'SG',
       description: '- Arbeitsort: Coop, Industriestrasse 109, 9200 Gossau\n- Pensum: 100 %\n\n## Aufgaben\n- Touren planen',
     };
     const keeper = {
@@ -2355,6 +2359,7 @@ describe('Coop reposts without a street address (parser-quality audit #5253)', (
     const slug = 'transportdisponent-in-coop-gossau';
     const base = {
       companyKey: 'coop-ticino', company: 'Coop', title: 'Transportdisponent:in', location: 'Gossau',
+      canton: 'SG',
       postalCode: '9200', streetAddress: 'Industriestrasse 109',
       description: '- Arbeitsort: Coop, Industriestrasse 109, 9200 Gossau\n- Pensum: 100 %\n\n## Aufgaben\n- Touren planen',
     };
@@ -2380,6 +2385,7 @@ describe('Coop reposts without a street address (parser-quality audit #5253)', (
       const activeRoutes = new Set(kept.flatMap((job) => [...localeRouteKeys(job)]));
       const archivedRoutes = new Set(archived.flatMap((job) => [...localeRouteKeys(job)]));
       const servedRoutes = new Set([...activeRoutes, ...archivedRoutes]);
+      const repostDePath = jobDetailOwnershipPathsFor('de', 'transportdisponent-in-gossau-repost', archived[0], { expired: true })?.paths[0];
 
       expect(collapsed).toEqual([{ url: repost.url, keptUrl: keeper.url }]);
       expect(kept).toEqual([keeper]);
@@ -2387,7 +2393,8 @@ describe('Coop reposts without a street address (parser-quality audit #5253)', (
       expect(keeper.previousSlugs).not.toContain('overflow-old-route');
       expect(archived).toHaveLength(1);
       expect(archived[0].previousSlugs).toContain('overflow-old-route');
-      expect(archivedRoutes.has(`de:transportdisponent-in-gossau-repost`)).toBe(true);
+      expect(repostDePath).toBeTruthy();
+      expect(archivedRoutes.has(repostDePath!)).toBe(true);
       expect([...archivedRoutes].some((route) => activeRoutes.has(route))).toBe(false);
       expect([...localeRouteKeys(repost)].every((route) => servedRoutes.has(route))).toBe(true);
     } finally {
@@ -2398,6 +2405,7 @@ describe('Coop reposts without a street address (parser-quality audit #5253)', (
   it('keeps both reposts when the keeper cannot accept another legacy route', () => {
     const base = {
       title: 'Transportdisponent:in', location: 'Gossau', postalCode: '9200', streetAddress: 'Industriestrasse 109',
+      canton: 'SG',
       description: '- Arbeitsort: Coop, Industriestrasse 109, 9200 Gossau\n- Pensum: 100 %\n\n## Aufgaben\n- Touren planen',
     };
     const keeper = {
@@ -2426,6 +2434,7 @@ describe('Coop reposts without a street address (parser-quality audit #5253)', (
   it('keeps repost owners in different cantons when a same-slug history transfer is ambiguous', () => {
     const base = {
       title: 'Transportdisponent:in', location: 'Buchs', postalCode: '9470', streetAddress: 'Bahnhofstrasse 1',
+      canton: 'SG',
       description: '- Arbeitsort: Coop, Bahnhofstrasse 1, 9470 Buchs\n- Pensum: 100 %\n\n## Aufgaben\n- Touren planen',
     };
     const keeper = {
@@ -2448,9 +2457,14 @@ describe('Coop reposts without a street address (parser-quality audit #5253)', (
     };
 
     const { kept, collapsed } = collapseRepublishedCoopVacancies([keeper, repost]);
+    const keeperRoute = jobDetailOwnershipPathsFor('it', 'buchs-shared-opening', keeper, { expired: true })?.paths[0];
+    const repostRoute = jobDetailOwnershipPathsFor('it', 'buchs-shared-opening', repost, { expired: true })?.paths[0];
     expect(collapsed).toEqual([]);
     expect(kept).toEqual([keeper, repost]);
     expect(keeper.previousSlugsByLocale.it).toEqual(['buchs-shared-opening']);
     expect(repost.canton).toBe('SG');
+    expect(keeperRoute).toBeTruthy();
+    expect(repostRoute).toBeTruthy();
+    expect(keeperRoute).not.toBe(repostRoute);
   });
 });

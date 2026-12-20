@@ -19,11 +19,13 @@ import {
   formatRunCounters,
   isTrustedDomain,
   restoreSecoRecoveryRoutes,
+  SECO_JOBROOM_KEY,
   scrubContactData,
   selectPublishableJobs,
   validateReconciledSecoSnapshot,
 } from '../scripts/lib/seco-jobroom-job-parser.mjs';
 import { isTranslationHoldCrawlerKey } from '../scripts/lib/translation-publication-hold.mjs';
+import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 const NOW = new Date();
 const day = (offset: number) => new Date(NOW.getTime() + offset * 86_400_000).toISOString().slice(0, 10);
@@ -54,6 +56,28 @@ describe('SECO verified recovery route ownership', () => {
       expiredAt: new Date(NOW.getTime() - 10 * 86_400_000).toISOString(),
     };
 
+    const previousPath = jobDetailOwnershipPathsFor('it', 'buchs-shared-opening', previous, { expired: true })?.paths[0];
+    const archivePath = jobDetailOwnershipPathsFor('it', 'buchs-shared-opening', archived, { expired: true })?.paths[0];
+    expect(previousPath).toBeTruthy();
+    expect(archivePath).toBeTruthy();
+    expect(previousPath).not.toBe(archivePath);
+    expect(restoreSecoRecoveryRoutes(job, previous, archived)).toBeNull();
+  });
+
+  it('leaves an advertisement unrecovered when an archive slug has no explicit canton owner', () => {
+    const url = 'https://www.job-room.ch/job-search/job/67890';
+    const job = {
+      id: '67890', url, companyKey: SECO_JOBROOM_KEY, canton: 'AG', postingDateSource: 'reported',
+      sourceLang: 'de', title: 'Transportdisponent', slug: 'buchs-current', slugByLocale: { it: 'buchs-current' },
+    };
+    const previous = {
+      ...job, slug: 'buchs-history', slugByLocale: { it: 'buchs-history' },
+    };
+    const archived = {
+      ...previous, canton: undefined, previousSlugCantonByLocale: {},
+    };
+
+    expect(jobDetailOwnershipPathsFor('it', 'buchs-history', archived, { expired: true })?.paths[0]).toBeUndefined();
     expect(restoreSecoRecoveryRoutes(job, previous, archived)).toBeNull();
   });
 });
@@ -714,7 +738,7 @@ describe('fetchAllSecoJobroomJobs', () => {
       companyKey: 'seco-jobroom', sourceIdentity: `url:${prior.url}`, id: prior.id,
       slug: 'archived-gr-alias', slugByLocale: { it: 'archived-gr-alias' },
       previousSlugsByLocale: { it: ['historical-gr'] },
-      previousSlugCantonByLocale: { it: { 'historical-gr': 'GR' } },
+      previousSlugCantonByLocale: { it: { 'historical-gr': 'GR', 'archived-gr-alias': 'GR' } },
     };
     const feed = jobRoom([{ id: 'fresh', age: 1 }]);
     const result = await fetchAllSecoJobroomJobs({

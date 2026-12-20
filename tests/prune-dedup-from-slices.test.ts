@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { filterSliceJobs, pruneDedupFromSlices } from '../scripts/prune-dedup-from-slices.mjs';
+import { filterSliceJobs, inheritPrunedRoutes, pruneDedupFromSlices } from '../scripts/prune-dedup-from-slices.mjs';
 import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 function job(url: string, slug: string, title = 'Engineer') {
@@ -14,6 +14,7 @@ function job(url: string, slug: string, title = 'Engineer') {
     title,
     company: 'Example AG',
     location: 'Zurich',
+    canton: 'TI',
   };
 }
 
@@ -72,6 +73,7 @@ describe('prune-dedup-from-slices route inheritance', () => {
     title: 'Verkäufer/in 100%',
     company: 'Denner AG',
     location: 'Lugano',
+    canton: 'TI',
     ...extra,
   });
 
@@ -150,25 +152,21 @@ describe('prune-dedup-from-slices route inheritance', () => {
     }
   });
 
-  it('archives a cross-canton pruned owner instead of transferring its same-slug route', () => {
+  it('refuses a same-slug route transfer when the owners have different canonical paths', () => {
     const slug = 'buchs-shared-opening';
-    const pruned = denner('https://jobs.denner.ch/12345', { it: slug }, { canton: 'AG' });
-    const survivor = denner('https://www.jobs.ch/en/vacancies/detail/abc/', { it: slug }, { canton: 'SG' });
-    const { root, read, readExpired } = setup({ denner: [pruned], 'jobs-ch': [survivor] }, [survivor]);
-    try {
-      expect(pruneDedupFromSlices(root)).toMatchObject({ totalPruned: 1, inherited: 0, archived: 1 });
-      expect(read('denner')).toEqual([]);
-      expect(read('jobs-ch')).toEqual([survivor]);
-      const [archive] = readExpired('denner');
-      expect(archive.canton).toBe('AG');
-      expect(archive.slugByLocale.it).toBe(slug);
-      const agPath = jobDetailOwnershipPathsFor('it', slug, archive, { expired: true })?.paths[0];
-      const sgPath = jobDetailOwnershipPathsFor('it', slug, survivor, { expired: false })?.paths[0];
-      expect(agPath).toBeTruthy();
-      expect(sgPath).toBeTruthy();
-      expect(agPath).not.toBe(sgPath);
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
+    const pruned = denner('https://jobs.denner.ch/12345', { it: slug }, {
+      location: 'Buchs', postalCode: '5033', canton: 'AG',
+    });
+    const survivor = denner('https://www.jobs.ch/en/vacancies/detail/abc/', { it: slug }, {
+      location: 'Buchs', postalCode: '9470', canton: 'SG',
+    });
+    const before = structuredClone(survivor);
+    const agPath = jobDetailOwnershipPathsFor('it', slug, pruned, { expired: false })?.paths[0];
+    const sgPath = jobDetailOwnershipPathsFor('it', slug, survivor, { expired: false })?.paths[0];
+    expect(agPath).toBeTruthy();
+    expect(sgPath).toBeTruthy();
+    expect(agPath).not.toBe(sgPath);
+    expect(inheritPrunedRoutes(survivor, pruned)).toBe(false);
+    expect(survivor).toEqual(before);
   });
 });

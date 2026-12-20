@@ -74,6 +74,11 @@ export function isDistinctRouteOwnershipRefusal(error) {
   return error?.code === DISTINCT_ROUTE_OWNERSHIP_CODE;
 }
 
+/** True only when the route record has no safe canton owner. */
+export function isUnresolvedRouteOwnershipRefusal(error) {
+  return error?.code === UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+}
+
 /**
  * Build an expired-job archive entry from a job object. Preserves the fields
  * the build plugin needs to render an enriched JobExpiredView under any
