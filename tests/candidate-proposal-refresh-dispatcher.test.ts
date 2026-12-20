@@ -4,6 +4,7 @@ import { queueCandidateApplicationProposals } from '../functions/src/candidateAp
 import {
   CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE,
   CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK,
+  CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
   dispatchCandidateProposalRefreshBatch,
 } from '../functions/src/candidateProposalRefreshDispatcher.js';
 
@@ -162,7 +163,7 @@ function makeDb(seed: Record<string, Record<string, any>>) {
   return db;
 }
 
-it('limits each scheduler invocation to four profiles and drains the next batch on the next tick', async () => {
+it('limits active workers while processing the full batch and drains the next batch on the next tick', async () => {
   const db = makeDb(Object.fromEntries(Array.from({ length: 7 }, (_, index) => [
     `owner-${index}`, proposalProfile(`owner-${index}`),
   ])));
@@ -180,14 +181,24 @@ it('limits each scheduler invocation to four profiles and drains the next batch 
   });
 
   await expect(dispatchCandidateProposalRefreshBatch({ db, run, now })).resolves.toMatchObject({
-    acquired: true, scanned: CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE, processed: 4, failed: 0,
+    acquired: true,
+    scanned: CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE,
+    processed: 4,
+    failed: 0,
+    workersStarted: 4,
+    workerLimit: CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
+    peakWorkers: CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
   });
-  expect(peak).toBe(4);
+  expect(peak).toBe(CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY);
   expect(run).toHaveBeenCalledTimes(4);
   expect(db.list('user_cv_profiles').filter(([, value]) => value.proposalRefresh.status === 'pending')).toHaveLength(3);
 
   await expect(dispatchCandidateProposalRefreshBatch({ db, run, now })).resolves.toMatchObject({
-    acquired: true, scanned: 3, processed: 3,
+    acquired: true,
+    scanned: 3,
+    processed: 3,
+    workersStarted: 3,
+    peakWorkers: CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
   });
   expect(run).toHaveBeenCalledTimes(7);
 });
@@ -212,16 +223,58 @@ it('makes overlapping ticks a fast no-op while the global lease is held', async 
 
   const first = dispatchCandidateProposalRefreshBatch({ db, run, now });
   try {
-    await vi.waitFor(() => expect(enteredCount).toBe(CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE), { timeout: 1_000 });
+    await vi.waitFor(() => expect(enteredCount).toBe(CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY), { timeout: 1_000 });
     await expect(dispatchCandidateProposalRefreshBatch({ db, run, now })).resolves.toEqual({
       acquired: false, scanned: 0, processed: 0, failed: 0, stale: 0,
     });
-    expect(run).toHaveBeenCalledTimes(CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE);
-    expect(peak).toBe(CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE);
+    expect(run).toHaveBeenCalledTimes(CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY);
+    expect(peak).toBe(CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY);
   } finally {
     unblock();
   }
-  await expect(first).resolves.toMatchObject({ acquired: true, scanned: 4, processed: 4 });
+  await expect(first).resolves.toMatchObject({
+    acquired: true,
+    scanned: 4,
+    processed: 4,
+    workersStarted: 4,
+    peakWorkers: CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
+  });
+});
+
+it('stops dequeuing after the shared batch deadline aborts and releases the global lease', async () => {
+  const db = makeDb(Object.fromEntries(Array.from({ length: 4 }, (_, index) => [
+    `owner-${index}`, proposalProfile(`owner-${index}`),
+  ])));
+  const controller = new AbortController();
+  let unblock!: () => void;
+  const blocked = new Promise<void>(resolve => { unblock = resolve; });
+  let enteredCount = 0;
+  const run = vi.fn(async ({ signal }: { signal: AbortSignal }) => {
+    enteredCount += 1;
+    await blocked;
+    signal.throwIfAborted();
+    return { status: 'done', proposed: false, emailed: false };
+  });
+
+  const running = dispatchCandidateProposalRefreshBatch({ db, run, now, signal: controller.signal });
+  try {
+    await vi.waitFor(() => expect(enteredCount).toBe(CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY), { timeout: 1_000 });
+    controller.abort();
+  } finally {
+    unblock();
+  }
+
+  await expect(running).resolves.toMatchObject({
+    acquired: true,
+    scanned: 4,
+    processed: 0,
+    failed: CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
+    workersStarted: CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
+    peakWorkers: CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
+  });
+  expect(run).toHaveBeenCalledTimes(CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY);
+  expect(db.read(CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK, 'global')).toBeUndefined();
+  expect(db.list('user_cv_profiles').every(([, value]) => value.proposalRefresh.status === 'pending')).toBe(true);
 });
 
 it('recovers only working profiles whose per-profile lease has expired', async () => {
