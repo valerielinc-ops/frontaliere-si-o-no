@@ -12,6 +12,7 @@ import {
 export interface ListingInventoryJob {
   id?: unknown;
   slug?: unknown;
+  listingIdentityReliable?: boolean;
   title?: unknown;
   company?: unknown;
   canton?: string | null;
@@ -31,6 +32,7 @@ export function isListingInventoryJob(value: unknown): value is ListingInventory
 
 export { listingInventoryId };
 export { copyListingIdentityProof };
+export { hasReliableListingIdentity };
 
 /** Persist the same route fallback before locale flattening or SPA defaults. */
 export function normalizeListingIdentity<T extends ListingInventoryJob>(job: T): T & { id: string; slug: string } {

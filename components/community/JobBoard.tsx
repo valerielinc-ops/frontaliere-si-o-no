@@ -26,7 +26,13 @@ import {
   shouldWaitForJobBoardLcp,
   waitForInitialPaintOpportunity,
 } from '@/services/initialPaintBootstrap';
-import { copyListingIdentityProof, isForeignLocation, isListingInventoryJob, normalizeListingIdentity } from '@/services/jobBoardInventory';
+import {
+ copyListingIdentityProof,
+ hasReliableListingIdentity,
+ isForeignLocation,
+ isListingInventoryJob,
+ normalizeListingIdentity,
+} from '@/services/jobBoardInventory';
 import React, { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, Suspense } from 'react';
 import { useSyncExternalStore } from 'react';
 import { lazyRetry } from '@/services/lazyRetry';
@@ -549,6 +555,8 @@ type DateRange = 'all' | '24h' | '3d' | '7d' | '30d' | '90d';
 
 export interface JobListing {
  id: string;
+ /** Source identity confidence persisted in the slim index across JSON reloads. */
+ listingIdentityReliable?: boolean;
  slug?: string;
  slugByLocale?: Partial<Record<Locale, string>>;
  company: string;
@@ -2286,17 +2294,24 @@ function scoreListingJob(job: JobListing): number {
 }
 
 export function dedupeJobsForListing(jobs: JobListing[]): JobListing[] {
- const byKey = new Map<string, JobListing>();
- for (const job of jobs) {
+ const byKey = new Map<string, { firstIndex: number; job: JobListing }>();
+ const candidates: Array<{ firstIndex: number; job: JobListing }> = [];
+ for (const [firstIndex, job] of jobs.entries()) {
+ if (!hasReliableListingIdentity(job)) {
+ candidates.push({ firstIndex, job });
+ continue;
+ }
  const key = buildListingDedupKey(job);
  const existing = byKey.get(key);
  if (!existing) {
- byKey.set(key, job);
+ const candidate = { firstIndex, job };
+ byKey.set(key, candidate);
+ candidates.push(candidate);
  continue;
  }
- byKey.set(key, scoreListingJob(job) > scoreListingJob(existing) ? job : existing);
+ if (scoreListingJob(job) > scoreListingJob(existing.job)) existing.job = job;
  }
- return Array.from(byKey.values());
+ return candidates.sort((a, b) => a.firstIndex - b.firstIndex).map(({ job }) => job);
 }
 
 /** Why a job was surfaced as "similar" to the currently-viewed job, in priority order. */

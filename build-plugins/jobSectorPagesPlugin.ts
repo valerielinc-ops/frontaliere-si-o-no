@@ -1,6 +1,9 @@
 import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
-import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
+import {
+  isActiveJobDetailLocaleRouteOwner,
+  selectActiveJobDetailInventoryWithRouteOwners,
+} from './shared/activeJobDetailInventory.mjs';
 /**
  * Vite build plugin that emits static HTML for every registered sector-based
  * job hub in all 4 locales.
@@ -1036,13 +1039,28 @@ export function jobSectorPagesPlugin(rootDir: string): Plugin {
         throw new DatasetReadError('job-sector-pages', jobsPath, err);
       }
 
-      // These pages are branded "Cerca lavoro in Ticino" — scope to TI jobs only.
-      // Without this, sector counts/listings ingest every canton in Switzerland
-      // (same bug class as #3232, fixed for employer hubs in jobsSeoPagesPlugin.ts).
-      jobs = selectLiveListingInventory(jobs)
-        .filter((job) => sharedResolveJobCanton(job) === 'TI');
+      // Match the active detail renderer's global stable-ID winners and exact
+      // (canton, locale, slug) owner before deriving any sector count or card.
+      // Scope to TI only after the cross-canton winner/owner decision.
+      const resolveInventoryCanton = (job: SectorCountableJob): string =>
+        sharedResolveJobCanton({
+          canton: typeof job.canton === 'string' ? job.canton : undefined,
+          location: job.location,
+        });
+      const inventory = selectActiveJobDetailInventoryWithRouteOwners(
+        jobs,
+        resolveInventoryCanton,
+      );
+      jobs = inventory.jobs.filter((job) => resolveInventoryCanton(job) === 'TI');
+      const isOwnedRoute = (job: SectorCountableJob, locale: JobBoardLocale): boolean =>
+        isActiveJobDetailLocaleRouteOwner(
+          job,
+          locale,
+          resolveInventoryCanton,
+          inventory.routeOwners,
+        );
 
-      const counts = countSectorJobsByLocale(jobs);
+      const counts = countSectorJobsByLocale(jobs, isOwnedRoute);
       const sectorProseData = loadSectorProseData(rootDir);
 
       // Race-free SPA bundle hash extraction. See spaBundleResolver.ts.
@@ -1086,7 +1104,13 @@ export function jobSectorPagesPlugin(rootDir: string): Plugin {
           const count = counts[locale][sector];
           // Keep the complete matching set for metrics and deterministic page
           // slicing. Each emitted page renders only its fixed-size window.
-          const matchingJobs = filterSectorJobs(jobs, sector, locale, Number.MAX_SAFE_INTEGER);
+          const matchingJobs = filterSectorJobs(
+            jobs,
+            sector,
+            locale,
+            Number.MAX_SAFE_INTEGER,
+            isOwnedRoute,
+          );
           if (matchingJobs.length !== count) {
             throw new Error(
               `[job-sector-pages] inventory mismatch for ${locale}/${sector}: ` +

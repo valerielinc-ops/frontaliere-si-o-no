@@ -87,11 +87,16 @@ describe('shared active listing inventory', () => {
       new URL('../build-plugins/jobsSeoPagesPlugin.ts', import.meta.url),
       'utf8',
     );
+    const weeklyEmployersPlugin = fs.readFileSync(
+      new URL('../build-plugins/weeklyEmployersPlugin.ts', import.meta.url),
+      'utf8',
+    );
 
     expect(locationGapMiner).toMatch(/selectLiveListingInventory\(loadJobs\(\)\)\s*\.filter\(\(job\) => resolveJobCanton\(job\) === 'TI'\)/);
     expect(keywordOpportunityMiner).toContain('selectLiveListingInventory(loadJobs())');
     expect(sectorCoverageMonitor).toMatch(/selectLiveListingInventory\(jobs\)\s*\.filter\(\(job\) => resolveJobCanton\(job\) === 'TI'\)/);
-    expect(sectorPagePlugin).toMatch(/jobs = selectLiveListingInventory\(jobs\)\s*\.filter\(\(job\) => sharedResolveJobCanton\(job\) === 'TI'\)/);
+    expect(sectorPagePlugin).toMatch(/selectActiveJobDetailInventoryWithRouteOwners\([\s\S]*?isActiveJobDetailLocaleRouteOwner\([\s\S]*?inventory\.routeOwners/);
+    expect(weeklyEmployersPlugin).toMatch(/selectActiveJobDetailInventoryWithRouteOwners\([\s\S]*?partitionWeeklyEmployerJobs\(weeklyJobs, activeInventory\.routeOwners\)/);
     expect(relatedSearchPlugin).toMatch(/return selectLiveListingInventory\(Array\.isArray\(raw\) \? raw as RawJob\[\] : \[\]\)/);
     expect(jobsSeoPlugin).toMatch(/const exclusionReason = activeJobDetailInventoryExclusionReason\(rawJob\);[\s\S]*?activeCandidates\.push\(normalized\);[\s\S]*?dedupeListingInventoryById\(\s*activeCandidates\.sort\(compareActiveJobsByStableOrder\)/);
   });

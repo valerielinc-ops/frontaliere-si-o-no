@@ -39,10 +39,21 @@ describe('shared job listing eligibility', () => {
     const raw = { title: 'Cuoco', company: 'Acme' };
     const fromFirstSource = normalizeListingIdentity({ ...raw, sourceIdentity: 'url:https://jobs.example/a' });
     const fromSecondSource = normalizeListingIdentity({ ...raw, sourceIdentity: 'url:https://jobs.example/b' });
+    const sameCityFromFirstSource = normalizeListingIdentity({
+      ...raw,
+      location: 'Lugano',
+      sourceIdentity: 'url:https://jobs.example/city-a',
+    });
+    const sameCityFromSecondSource = normalizeListingIdentity({
+      ...raw,
+      location: 'Lugano',
+      sourceIdentity: 'url:https://jobs.example/city-b',
+    });
     const ambiguousFirst = normalizeListingIdentity(raw);
     const ambiguousSecond = normalizeListingIdentity({ ...raw, salaryMin: 70_000 });
 
     expect(fromFirstSource.id).not.toBe(fromSecondSource.id);
+    expect(sameCityFromFirstSource.id).not.toBe(sameCityFromSecondSource.id);
     expect(hasReliableListingIdentity(ambiguousFirst)).toBe(false);
     expect(dedupeListingInventoryById([ambiguousFirst, ambiguousSecond])).toEqual([
       ambiguousFirst,

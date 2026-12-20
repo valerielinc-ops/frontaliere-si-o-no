@@ -43,6 +43,8 @@ export function hasReliableListingIdentity(job) {
   if (!record) return false;
   const proof = listingIdentityProof.get(record);
   if (typeof proof === 'boolean') return proof;
+  if (record.listingIdentityReliable === false) return false;
+  if (record.listingIdentityReliable === true) return true;
 
   const explicitId = normalizedIdentityPart(record.id);
   const explicitSlug = normalizedIdentityPart(record.slug);
@@ -69,13 +71,12 @@ export function listingInventoryId(job) {
   const location = normalizedIdentityPart(record?.location, true)
     || normalizedIdentityPart(record?.addressLocality, true);
   const source = normalizedIdentityPart(record?.sourceIdentity);
-  const discriminator = location
-    ? `location:${location}`
-    : source
-      ? `source:${source}`
-      : '';
-  const fallbackIdentity = discriminator
-    ? JSON.stringify([company, title, discriminator])
+  const discriminators = [
+    ...(location ? [`location:${location}`] : []),
+    ...(source ? [`source:${source}`] : []),
+  ];
+  const fallbackIdentity = discriminators.length > 0
+    ? JSON.stringify([company, title, ...discriminators])
     : `${company}-${title}`;
   // The generated ID also names a JSON asset. Hash fallback identity so raw
   // location/URL text cannot become a path segment. Distinct cities or source
