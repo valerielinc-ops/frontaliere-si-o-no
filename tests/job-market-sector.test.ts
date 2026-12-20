@@ -384,4 +384,6 @@ it('distinguishes French wait staff from IT server jobs', () => {
   expect(JOB_MARKET_SECTOR_MATCHERS.ristorazione.test('Serveurs et stockage')).toBe(false);
   expect(JOB_MARKET_SECTOR_MATCHERS.ristorazione.test('Serveurs et réseaux')).toBe(false);
   expect(JOB_MARKET_SECTOR_MATCHERS.ristorazione.test('Serveurs et networking')).toBe(false);
+  expect(JOB_MARKET_SECTOR_MATCHERS.ristorazione.test("Serveur d'applications")).toBe(false);
+  expect(JOB_MARKET_SECTOR_MATCHERS.ristorazione.test('Serveur d’application')).toBe(false);
 });

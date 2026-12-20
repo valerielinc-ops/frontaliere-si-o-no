@@ -68,6 +68,8 @@ it('counts canonical Swiss service titles for the waiter profession', () => {
     { title: 'Serveurs et stockage' },
     { title: 'Serveurs et réseaux' },
     { title: 'Serveurs et networking' },
+    { title: "Serveur d'applications" },
+    { title: 'Serveur d’application' },
     { title: 'Mitarbeiter im Service Desk' },
     { title: 'IT Specialist', titleByLocale: { fr: 'Serveuse' } },
   ].map((job, index) => ({
