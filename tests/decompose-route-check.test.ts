@@ -330,8 +330,8 @@ describe('contratto di issue-decompose.yml', () => {
     expect(check).toBeGreaterThan(agent);
     expect(telemetry).toBeGreaterThan(check);
     const step = steps[check];
-    expect(step.if).toContain('always()');
-    expect(step.if).toContain("steps.corpus_pause.outputs.paused != 'true'");
+    expect(step.if).toBe("always() && steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false'");
+    expect(step.if).not.toContain('||');
     expect(step['continue-on-error']).toBe(true);
     expect(step.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
     expect(step.env?.ISSUE_NUMBER).toBe('${{ github.event.issue.number }}');
@@ -339,10 +339,9 @@ describe('contratto di issue-decompose.yml', () => {
 
   it('il prompt instrada nel corpus e vieta le schede «ritargettare»; il bridge ha lo scope del corpus', () => {
     const agent = steps[idx((s) => s.id === 'codex_decompose')];
-    expect(agent.with?.codex_corpus_github_token)
-      .toContain('env.CORPUS_GITHUB_PAT || env.GITHUB_PAT');
-    expect(agent.with?.codex_corpus_github_token)
-      .toContain("steps.corpus_pause.outputs.paused != 'true'");
+    expect(agent.with?.codex_corpus_github_token).toBe(
+      "${{ steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false' && (env.CORPUS_GITHUB_PAT || env.GITHUB_PAT) || '' }}",
+    );
     const prompt = String(agent.with?.prompt ?? '');
     expect(prompt).toContain('gh issue create --repo ${{ env.CORPUS_REPOSITORY }}');
     expect(prompt).toContain('git ls-tree --name-only HEAD -- <path>');
@@ -367,6 +366,8 @@ describe('contratto di issue-decompose.yml', () => {
     const snap = steps[snapIdx] as (typeof steps)[number] & { 'timeout-minutes'?: number };
     expect(snap['continue-on-error']).toBe(true);
     expect(snap['timeout-minutes']).toBeLessThanOrEqual(2);
+    expect(snap.if).toBe("steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false'");
+    expect(snap.if).not.toContain('||');
     expect(snap.env?.CORPUS_SNAPSHOT_DIR).toBe('.decompose-corpus');
     const run = String(snap.run ?? '');
     expect(run).toContain('https://github.com/${CORPUS_REPOSITORY}.git');

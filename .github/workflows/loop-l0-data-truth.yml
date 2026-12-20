@@ -70,7 +70,30 @@ jobs:
           } >> "$GITHUB_ENV"
       # Intentional fail-closed verdict owner: L0 Data Truth: corpus manifest is not usable.
       # Keep this family prefix aligned with VERDICT_STEPS in the central failure scanner.
+      - name: Check corpus account pause
+        if: always()
+        id: corpus_pause
+        run: |
+          if paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"; then
+            case "$paused" in
+              true|false) ;;
+              *)
+                echo 'paused=true' >> "$GITHUB_OUTPUT"
+                echo '::error::Corpus pause state is invalid; L0 corpus work is skipped.'
+                exit 1
+                ;;
+            esac
+          else
+            echo 'paused=true' >> "$GITHUB_OUTPUT"
+            echo '::error::Corpus pause state could not be read; L0 corpus work is skipped.'
+            exit 1
+          fi
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; publisher recovery is paused. The public CDN manifest audit and canonical L0 evidence remain enabled.'
+          fi
       - name: Audit corpus manifest
+        if: always()
         id: audit-manifest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -86,15 +109,6 @@ jobs:
             args+=(--dry-run)
           fi
           node scripts/ci/loop-l0-data-truth.mjs "${args[@]}" | tee "$REPORT_DIR/stdout.json" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Check corpus account pause for publisher recovery
-        if: always()
-        id: corpus_pause
-        run: |
-          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
-          echo "paused=$paused" >> "$GITHUB_OUTPUT"
-          if [ "$paused" = 'true' ]; then
-            echo '::notice::The corpus account is paused. L0 publisher recovery is disabled. The CDN audit and evidence recording remain enabled.'
-          fi
       - name: Decide whether stale-manifest recovery is needed
         if: always()
         id: stale-recovery
@@ -117,7 +131,7 @@ jobs:
           echo "needed=$needed" >> "$GITHUB_OUTPUT"
           echo "quality=$quality" >> "$GITHUB_OUTPUT"
       - name: Prepare Firebase credentials for stale-manifest recovery
-        if: always() && steps.corpus_pause.outputs.paused == 'false' && steps.stale-recovery.outputs.needed == 'true'
+        if: always() && steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false' && steps.stale-recovery.outputs.needed == 'true'
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -129,7 +143,7 @@ jobs:
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-sa.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
       - name: Request bounded publisher recovery for stale manifest
-        if: always() && steps.corpus_pause.outputs.paused == 'false' && steps.stale-recovery.outputs.needed == 'true'
+        if: always() && steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false' && steps.stale-recovery.outputs.needed == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -150,6 +164,27 @@ jobs:
           ISSUE_ENABLED: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.issue == true }}
           REPORT_DIR: ${{ runner.temp }}/loop-fleet-l0
         run: node scripts/ci/record-loop-fleet-evidence.mjs --loop L0 --report-dir "$REPORT_DIR" --registry data/loop-fleet/loop-registry.json
+      - name: Record paused L0 observation
+        if: always() && steps.corpus_pause.outputs.paused == 'true'
+        env:
+          PAUSE_CHECK_OUTCOME: ${{ steps.corpus_pause.outcome }}
+          REPORT_DIR: ${{ runner.temp }}/loop-fleet-l0
+        run: |
+          mkdir -p "$REPORT_DIR"
+          if [ "$PAUSE_CHECK_OUTCOME" = 'success' ]; then
+            paused=true
+            reason='corpus repository calls are paused'
+          else
+            paused=null
+            reason='corpus pause state could not be read; L0 corpus work was skipped fail-closed'
+          fi
+          cat > "$REPORT_DIR/paused.json" <<JSON
+          {
+            "loopId": "L0",
+            "paused": ${paused},
+            "reason": "${reason}"
+          }
+          JSON
       - name: Upload L0 observation and decision
         if: always()
         uses: actions/upload-artifact@v7

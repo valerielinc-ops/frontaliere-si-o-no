@@ -322,6 +322,32 @@ describe('extractAlternateUrls (public/-registry compensation)', () => {
 });
 
 describe('tiered post-deploy IndexNow submission', () => {
+  it('sends the new-job sitemap delta first without re-sending already listed jobs', async () => {
+    const old = BASE + 'cerca-lavoro-ticino/example-old/';
+    const fresh = BASE + 'cerca-lavoro-ticino/example-new/';
+    const other = BASE + 'articoli-frontaliere/example/';
+    const current = snapshot({
+      'sitemap-new-jobs.xml': [old, fresh], 'sitemap-jobs.xml': [old, fresh], 'sitemap-pages.xml': [other],
+    }, { 'sitemap-new-jobs.xml': 'after', 'sitemap-jobs.xml': 'after' });
+    const previous = snapshot({
+      'sitemap-new-jobs.xml': [old], 'sitemap-jobs.xml': [old], 'sitemap-pages.xml': [],
+    }, { 'sitemap-new-jobs.xml': 'before', 'sitemap-jobs.xml': 'before' });
+    vi.stubEnv('BING_API_KEY', '');
+    vi.stubEnv('GITHUB_STEP_SUMMARY', createSummaryFile());
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (String(input) === KEY_LOCATION) return new Response(INDEXNOW_KEY, { status: 200 });
+      return new Response(null, { status: init?.method === 'POST' ? 202 : 200 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+
+    expect(await runSubmitToIndexNow({ current, previous })).toBe(0);
+    const batches = fetchMock.mock.calls.filter(([, init]) => init?.method === 'POST')
+      .map(([, init]) => JSON.parse(String(init?.body)).urlList);
+    expect(batches).toEqual([[fresh], [other]]);
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('[new-jobs] IndexNow: 1 URLs accepted (HTTP 202'));
+  });
+
   it('suppresses unchanged active job-list URLs but submits membership changes and small-sitemap digests', async () => {
     const stableOne = BASE + 'annunci/indexnow-job-list-stable-one/';
     const stableTwo = BASE + 'annunci/indexnow-job-list-stable-two/';

@@ -262,7 +262,7 @@ jobs:
             exit "$run_code"
           fi
       - name: Record canonical L4 evidence
-        if: always() && steps.l4-scope.outputs.run_audit == 'true'
+        if: always() && steps.l4-scope.outputs.run_audit == 'true' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_ENABLED: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.issue == true }}

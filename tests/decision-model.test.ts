@@ -10,13 +10,14 @@ import {
   resetDecisionModelState,
 } from '../functions/src/lib/decisionModel.js';
 
-const { loadAdminApp, writeShadowRecord } = vi.hoisted(() => ({
+const { loadAdminApp, writeShadowRecord, adminApps } = vi.hoisted(() => ({
   loadAdminApp: vi.fn(),
   writeShadowRecord: vi.fn(),
+  adminApps: [{}],
 }));
 vi.mock('firebase-admin/app', () => {
   loadAdminApp();
-  return { getApps: () => [{}] };
+  return { getApps: () => adminApps };
 });
 vi.mock('firebase-admin/firestore', () => ({
   getFirestore: () => ({ collection: () => ({ add: writeShadowRecord }) }),
@@ -62,14 +63,21 @@ const run = (config: Record<string, string>, deps: Record<string, unknown>, extr
   { config, readRemote: async () => '', ...deps },
 );
 
-beforeEach(() => { resetDecisionModelState(); vi.spyOn(console, 'warn').mockImplementation(() => {}); });
+beforeEach(() => {
+  resetDecisionModelState();
+  adminApps.splice(0, adminApps.length, {});
+  loadAdminApp.mockClear();
+  writeShadowRecord.mockClear();
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+});
 afterEach(() => vi.restoreAllMocks());
 
 describe('decide: answers', () => {
   it('skips the default shadow sink under Vitest or NODE_ENV=test and warns once', async () => {
     const net = network({ openai: () => reply(openAiOk()) });
     const config = { ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' };
-    const deps = { fetchImpl: net.fetchImpl };
+    const sinkResults: boolean[] = [];
+    const deps = { fetchImpl: net.fetchImpl, onShadowSinkResult: (saved: boolean) => sinkResults.push(saved) };
     try {
       vi.stubEnv('VITEST', 'true');
       vi.stubEnv('NODE_ENV', 'production');
@@ -82,8 +90,27 @@ describe('decide: answers', () => {
       expect(loadAdminApp).not.toHaveBeenCalled();
       expect(writeShadowRecord).not.toHaveBeenCalled();
       expect(console.warn).toHaveBeenCalledExactlyOnceWith('decision_model: shadow records not written in tests');
+      expect(sinkResults).toEqual([false, false]);
     } finally {
       vi.unstubAllEnvs();
+    }
+  });
+
+  it('reports a missing Firebase Admin app as a failed default shadow sink', async () => {
+    const net = network({ openai: () => reply(openAiOk()) });
+    const results: boolean[] = [];
+    try {
+      vi.stubEnv('VITEST', undefined);
+      vi.stubEnv('NODE_ENV', 'production');
+      adminApps.length = 0;
+      const config = { ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' };
+      expect((await run(config, { fetchImpl: net.fetchImpl, onShadowSinkResult: (saved: boolean) => results.push(saved) })).state.reason)
+        .toBe('shadow');
+      expect(results).toEqual([false]);
+      expect(writeShadowRecord).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+      adminApps.splice(0, adminApps.length, {});
     }
   });
 
@@ -239,6 +266,9 @@ describe('decide: switches', () => {
     expect(records).toHaveLength(2);
     expect(records[0]).toMatchObject({ use: 'portal_page', locale: 'it', mode: 'shadow', question: 'state', rules_outcome: 'submitted', model_outcome: 'form', confidence: 0.99, provider: 'openai' });
     expect(records[1]).toMatchObject({ question: 'sent', rules_outcome: 'true', model_outcome: 'false' });
+    expect(records[0]).toMatchObject({ sink_correlation_version: 1 });
+    expect(records[0].sink_id).toMatch(/^[0-9a-f-]{36}$/i);
+    expect(records[1].sink_id).toBe(records[0].sink_id);
     expect(records[0].expires_at.getTime() - records[0].created_at.getTime()).toBe(DECISION_SHADOW_TTL_MS);
     expect(records[0].text_hash).toMatch(/^[0-9a-f]{24}$/);
     expect(JSON.stringify(records)).not.toContain('Lettera di motivazione');
@@ -275,6 +305,22 @@ describe('decide: switches', () => {
     expect(records[0]).toMatchObject({ provider: 'none', model_outcome: null, failure: 'http_500' });
     const out = await run({ ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' }, { fetchImpl: net.fetchImpl, shadowSink: async () => { throw new Error('down'); } });
     expect(out.state.reason).toBe('shadow');
+  });
+
+  it('observes only whether a shadow sink persisted, without exposing its error', async () => {
+    const net = network({ openai: () => reply(openAiOk()) });
+    const results: Array<{ saved: boolean; sinkId: string }> = [];
+    const persisted: any[] = [];
+    const shadow = { ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' };
+    await run(shadow, {
+      fetchImpl: net.fetchImpl,
+      shadowSink: async (batch: any[]) => { persisted.push(...batch); },
+      onShadowSinkResult: (saved: boolean, sinkId: string) => results.push({ saved, sinkId }),
+    });
+    await run(shadow, { fetchImpl: net.fetchImpl, shadowSink: async () => { throw new Error('private sink detail'); }, onShadowSinkResult: (saved: boolean, sinkId: string) => results.push({ saved, sinkId }) });
+    expect(results.map(({ saved }) => saved)).toEqual([true, false]);
+    expect(new Set(results.map(({ sinkId }) => sinkId)).size).toBe(2);
+    expect(results[0].sinkId).toBe(persisted[0].sink_id);
   });
 
   it('declares the uses and reads modes defensively', () => {
@@ -330,7 +376,7 @@ describe('decide: what leaves and what is logged', () => {
 });
 
 describe('Firestore shadow rows', () => {
-  it('preserves the first row and saves new questions during a retry', async () => {
+  it('fails closed when a retry mixes prior and new sink identities', async () => {
     const stored = new Map();
     const sink = firestoreShadowSink({
       collection: () => ({
@@ -339,17 +385,53 @@ describe('Firestore shadow rows', () => {
             if (stored.has(id)) throw Object.assign(new Error('duplicate'), { code: 6 });
             stored.set(id, record);
           },
+          get: async () => ({ exists: stored.has(id), data: () => stored.get(id) }),
         }),
       }),
     });
-    const state = { page_key: 'fixture-page', mode: 'shadow', question: 'state', model_outcome: 'form' };
-    const sent = { ...state, question: 'sent', model_outcome: 'false' };
+    const state = { page_key: 'fixture-page', mode: 'shadow', question: 'state', model_outcome: 'form', sink_correlation_version: 1, sink_id: '00000000-0000-4000-8000-000000000001' };
+    const sent = { ...state, question: 'sent', model_outcome: 'false', sink_id: '00000000-0000-4000-8000-000000000002' };
     const info = vi.spyOn(console, 'info').mockImplementation(() => {});
     try {
       await sink([state]);
-      await sink([{ ...state, model_outcome: 'error' }, sent]);
+      await expect(sink([{ ...state, model_outcome: 'error', sink_id: sent.sink_id }, sent])).resolves.toBe(false);
       expect([...stored.values()]).toEqual([state, sent]);
       expect(info).toHaveBeenCalledExactlyOnceWith('decision_model: shadow_duplicates=1');
+    } finally {
+      info.mockRestore();
+    }
+  });
+
+  it('reports the persisted identity for an all-duplicate retry', async () => {
+    const stored = new Map();
+    const sink = firestoreShadowSink({
+      collection: () => ({
+        doc: (id: string) => ({
+          create: async (record: object) => {
+            if (stored.has(id)) throw Object.assign(new Error('duplicate'), { code: 6 });
+            stored.set(id, record);
+          },
+          get: async () => ({ exists: stored.has(id), data: () => stored.get(id) }),
+        }),
+      }),
+    });
+    const net = network({ openai: () => reply(openAiOk()) });
+    const results: Array<{ saved: boolean; sinkId: string; duplicateOf?: string }> = [];
+    const config = { ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' };
+    const deps = {
+      fetchImpl: net.fetchImpl,
+      shadowSink: sink,
+      onShadowSinkResult: (saved: boolean, sinkId: string, duplicateOf?: string) => results.push({ saved, sinkId, duplicateOf }),
+    };
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    try {
+      await run(config, deps, { pageKey: 'fixture-page' });
+      await run(config, deps, { pageKey: 'fixture-page' });
+      const [persisted] = [...stored.values()] as any[];
+      expect(results).toHaveLength(2);
+      expect(results[0]).toMatchObject({ saved: true, sinkId: persisted.sink_id });
+      expect(results[1]).toEqual({ saved: true, sinkId: expect.any(String), duplicateOf: persisted.sink_id });
+      expect(results[1].sinkId).not.toBe(results[1].duplicateOf);
     } finally {
       info.mockRestore();
     }

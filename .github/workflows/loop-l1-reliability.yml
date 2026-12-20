@@ -149,7 +149,7 @@ jobs:
             exit "$run_code"
           fi
       - name: Record canonical L1 evidence
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_ENABLED: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.issue == true }}

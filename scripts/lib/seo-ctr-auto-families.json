@@ -46,5 +46,21 @@
     "note": "Auto-registrata da discovery template job-board (cantonCode=VD), scoperta via /trouver-emploi-vaud/.",
     "impressions90d": 51522,
     "measuredOn": "2026-09-27"
+  },
+  {
+    "pathContains": "/articoli-lucerna/",
+    "pathAliases": [
+      "/lucerne-articles/",
+      "/luzern-artikel/",
+      "/articles-lucerne/"
+    ],
+    "id": "articoli-lucerna",
+    "label": "Articoli LU",
+    "kind": "template",
+    "targetCtr": 0.03,
+    "monitored": true,
+    "note": "Auto-registrata da discovery template articoli cantonali (LU), scoperta via /articoli-lucerna/.",
+    "impressions90d": 66778,
+    "measuredOn": "2026-12-20"
   }
 ]

@@ -207,7 +207,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: jobs-fast-parity-${{ github.run_id }}
-          path: ${{ runner.temp }}/jobs-fast-parity/*.html
+          path: ${{ runner.temp }}/jobs-fast-parity/**/*.html
           retention-days: 3
           if-no-files-found: ignore
 
@@ -282,7 +282,6 @@ jobs:
             !/data/url-first-seen/
             !/data/jobs-snapshots-history/
             !/data/slug-registry.json
-            !/data/evidence-index.json
             !/data/health-premiums/
             !/data/jobs-crawler-summaries/
           sparse-checkout-cone-mode: false

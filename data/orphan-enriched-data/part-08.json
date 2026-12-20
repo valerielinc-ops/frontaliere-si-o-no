@@ -13829,43 +13829,43 @@
       "queries": [
         {
           "query": "case anziani ticino offerte di lavoro",
-          "clicks": 129,
-          "impressions": 1585
+          "clicks": 132,
+          "impressions": 1604
         },
         {
           "query": "offerte di lavoro casa di riposo svizzera",
-          "clicks": 108,
-          "impressions": 998
+          "clicks": 109,
+          "impressions": 1006
         },
         {
           "query": "offerte lavoro casa di riposo svizzera",
           "clicks": 90,
-          "impressions": 940
+          "impressions": 946
         },
         {
           "query": "case anziani lugano posti di lavoro",
-          "clicks": 45,
-          "impressions": 510
+          "clicks": 46,
+          "impressions": 514
         },
         {
           "query": "offerte lavoro casa anziani ticino",
           "clicks": 33,
-          "impressions": 331
+          "impressions": 335
         },
         {
           "query": "casa anziani comunale bellinzona offerte di lavoro",
           "clicks": 23,
-          "impressions": 312
+          "impressions": 316
         },
         {
           "query": "offerte di lavoro casa anziani ticino",
           "clicks": 38,
-          "impressions": 307
+          "impressions": 311
         },
         {
           "query": "casa anziani chiasso lavoro",
           "clicks": 30,
-          "impressions": 215
+          "impressions": 219
         },
         {
           "query": "case di riposo ticino lavora con noi",
@@ -13880,7 +13880,7 @@
         {
           "query": "casa anziani mendrisio lavoro",
           "clicks": 10,
-          "impressions": 148
+          "impressions": 153
         },
         {
           "query": "casa anziani paradiso offerta lavoro",
@@ -13895,7 +13895,7 @@
         {
           "query": "offerte lavoro assistente di cura ticino",
           "clicks": 7,
-          "impressions": 76
+          "impressions": 77
         },
         {
           "query": "concorso casa anziani bellinzona",
@@ -13910,17 +13910,17 @@
         {
           "query": "casa anziani giornico lavoro",
           "clicks": 6,
-          "impressions": 49
+          "impressions": 52
         },
         {
           "query": "offerte di lavoro presso casa anziani comunale",
           "clicks": 9,
-          "impressions": 41
+          "impressions": 43
         },
         {
           "query": "offerte di lavoro centri diurni ticino",
           "clicks": 1,
-          "impressions": 30
+          "impressions": 31
         },
         {
           "query": "assistente di cura ticino lavoro",
@@ -13928,8 +13928,8 @@
           "impressions": 26
         }
       ],
-      "totalImpressions": 6693,
-      "totalClicks": 600,
+      "totalImpressions": 6761,
+      "totalClicks": 605,
       "topQuery": "case anziani ticino offerte di lavoro",
       "title": "Case anziani",
       "titleByLocale": {
@@ -55312,6 +55312,68 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "offre-d-emploi-srg-ssr-cuira-44wrsa",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-grisons/offre-d-emploi-srg-ssr-cuira-44wrsa/",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-grisons/offre-d-emploi-srg-ssr-cuira-44wrsa/"
+      },
+      "queries": [
+        {
+          "query": "offre d'emploi suisse frontalier",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "offre emploi frontalier suisse",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 2,
+      "totalClicks": 0,
+      "topQuery": "offre d'emploi suisse frontalier",
+      "title": "Offre emploi srg ssr cuira 44wrsa",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "offre-d-emploi-srg-ssr-cuira-44wrsa",
+        "en": "offre-d-emploi-srg-ssr-cuira-44wrsa",
+        "de": "offre-d-emploi-srg-ssr-cuira-44wrsa",
+        "fr": "offre-d-emploi-srg-ssr-cuira-44wrsa"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-grigioni/offre-d-emploi-srg-ssr-cuira-44wrsa",
+        "en": "/en/find-jobs-graubunden/offre-d-emploi-srg-ssr-cuira-44wrsa",
+        "de": "/de/jobs-im-graubunden/offre-d-emploi-srg-ssr-cuira-44wrsa",
+        "fr": "/fr/trouver-emploi-grisons/offre-d-emploi-srg-ssr-cuira-44wrsa"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {

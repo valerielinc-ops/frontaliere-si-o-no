@@ -49,7 +49,9 @@ import { realpathSync } from 'node:fs';
  */
 
 import { isAggregate } from '../ci/check-issue-already-resolved.mjs';
-import { RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE } from './github-actions-failure-title-contract.mjs';
+import {
+  RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE,
+} from './github-actions-failure-title-contract.mjs';
 import { ASSISTED_APPLICATION_READINESS_ISSUE_TITLE_RE } from './assisted-application-readiness-title-contract.mjs';
 import { ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE } from './orchestrator-heartbeat-issue-contract.mjs';
 import {
@@ -256,7 +258,7 @@ export function closingRefFor(issue) {
         : isCorpusRunnerOwnedIssue
         ? `alert di runner Cloud Run esterno (label ${CORPUS_RUNNER_LABEL}): la PR non prova il recupero R2; il proprietario lo chiude dopo una run sana.`
         : 'issue di un monitor che la chiude da sé dopo una misura pulita '
-          + '(tracking/revenue/AdSense/pharmacy, article-hub, deploy-skew, glossario, hydrated-article, plate-auction, social-readiness, fuel-price, job-email-affinity, border-live-data, L4 Alert to Return, crawler-health, Cloud Function Errors Monitor, Crawler Failure, Workflow/Crawler/CI Failure recovery reconciler, assisted-application readiness monitor, crawler site-health/ledger reconciler, live-data test per-file oppure portal-stop recovery): '
+        + '(tracking/revenue/AdSense/pharmacy, article-hub, deploy-skew, glossario, hydrated-article, plate-auction, social-readiness, fuel-price, job-email-affinity, border-live-data, L4 Alert to Return, crawler-health, Cloud Function Errors Monitor, Crawler Failure, Workflow/Crawler/CI Failure stable-title family, assisted-application readiness monitor, crawler site-health/ledger reconciler, live-data test per-file oppure portal-stop recovery): '
           + '`Closes` la chiuderebbe al merge, prima che il monitor abbia misurato il codice corretto.',
     };
   }

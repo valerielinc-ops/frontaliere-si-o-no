@@ -200,7 +200,7 @@ jobs:
       # riconoscere deve essere leggibile per misurare la metrica prima di
       # creare una figlia nel repository del sito.
       - name: Snapshot corpus for child routing (zero-Claude)
-        if: steps.corpus_pause.outputs.paused != 'true'
+        if: steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false'
         continue-on-error: true
         timeout-minutes: 2
         env:
@@ -251,7 +251,7 @@ jobs:
           codex_github_token: ${{ env.APP_TOKEN || env.GITHUB_PAT }}
           # Scope separato del bridge, accettato solo per le issue del corpus
           # esatto (`gh issue create --repo ${{ env.CORPUS_REPOSITORY }}`).
-          codex_corpus_github_token: ${{ steps.corpus_pause.outputs.paused != 'true' && (env.CORPUS_GITHUB_PAT || env.GITHUB_PAT) || '' }}
+          codex_corpus_github_token: ${{ steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false' && (env.CORPUS_GITHUB_PAT || env.GITHUB_PAT) || '' }}
           prompt: |
             Sei l'agente di DECOMPOSIZIONE per la issue #${{ github.event.issue.number }} ("${{ github.event.issue.title }}").
             La issue è stata instradata qui perché è troppo grande o eterogenea per un singolo run di fix (max-turns, contenitore di lavoro residuo, o escalation too-large). Il tuo compito NON è implementare: è scorporarla in sub-issue ATOMICHE che il fixer autonomo possa chiudere una alla volta.
@@ -311,7 +311,7 @@ jobs:
       # proprietario. Non chiude e non crea issue altrove; esce sempre 0.
       - name: Check decompose child routing (zero-Claude)
         id: route_check
-        if: always() && steps.corpus_pause.outputs.paused != 'true'
+        if: always() && steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

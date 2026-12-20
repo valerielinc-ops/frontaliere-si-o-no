@@ -2307,9 +2307,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "agente-di-ufficio-anteriore-100-f-m-i-burgenstock-hotels-ag-obburgen",
         "de": "front-office-agent-100-w-m-i-buergenstock-hotels-obburgen",
-        "fr": "agent-de-reception-100-f-m-i-burgenstock-hotels-ag-obburgen"
+        "fr": "agent-de-reception-100-f-m-i-burgenstock-hotels-ag-obburgen",
+        "it": "agente-di-ufficio-anteriore-100-f-m-i-burgenstock-hotels-ag-obburgen",
+        "en": "agente-di-ufficio-anteriore-100-f-m-i-burgenstock-hotels-ag-obburgen"
       },
       "localePaths": {
         "it": "/cerca-lavoro-nidvaldo/agente-di-ufficio-anteriore-100-f-m-i-burgenstock-hotels-ag-obburgen",
@@ -8139,10 +8140,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "assistent-e-social-e-100-cdi-evam-vevey",
-        "en": "assistent-e-social-e-100-cdi-evam-vevey",
+        "it": "assistente-sociale-100-cdi-evam-vevey",
+        "en": "social-assistant-100-cdi-evam-vevey",
         "de": "assistent-e-social-e-100-cdi-evam-vevey",
-        "fr": "assistent-e-social-e-100-cdi-evam-vevey"
+        "fr": "assistant-e-social-e-100-cdi-evam-vevey"
       },
       "localePaths": {
         "it": "/cerca-lavoro-vaud/assistent-e-social-e-100-cdi-evam-vevey",
@@ -8156,6 +8157,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -9314,9 +9316,9 @@
       "salaryCurrency": "CHF",
       "slugByLocale": {
         "it": "assistente-sociale-100-cdi-evam-vevey",
-        "en": "assistente-sociale-100-cdi-evam-vevey",
-        "de": "assistente-sociale-100-cdi-evam-vevey",
-        "fr": "assistente-sociale-100-cdi-evam-vevey"
+        "en": "social-assistant-100-cdi-evam-vevey",
+        "de": "assistent-e-social-e-100-cdi-evam-vevey",
+        "fr": "assistant-e-social-e-100-cdi-evam-vevey"
       },
       "localePaths": {
         "it": "/cerca-lavoro-vaud/assistente-sociale-100-cdi-evam-vevey",
@@ -9330,6 +9332,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -18804,9 +18807,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
+        "de": "mitarbeiter-felgencenter-a-galliker-altishofen",
         "it": "collaboratore-trice-felgencenter-a-galliker-transport-ag-altishofen",
         "en": "employee-rim-center-a-galliker-transport-ag-altishofen",
-        "de": "mitarbeiter-felgencenter-a-galliker-altishofen",
         "fr": "centre-rim-des-employes-a-galliker-transport-ag-altishofen"
       },
       "localePaths": {
@@ -18815,7 +18818,7 @@
         "de": "/de/jobs-im-basel/collaboratore-trice-felgencenter-a-galliker-transport-ag-altishofen",
         "fr": "/fr/trouver-emploi-lucerne/collaboratore-trice-felgencenter-a-galliker-transport-ag-altishofen"
       },
-      "sourceUrl": "https://apply.refline.ch/878019/0475/pub/1/index.html",
+      "sourceUrl": "https://apply.refline.ch/878019/0475/pub/4/index.html",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
@@ -79757,9 +79760,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "senior-qa-specialiste-process-validation-80-100-f-m-d-lonza-visp",
-        "en": "senior-qa-specialiste-process-validation-80-100-f-m-d-lonza-visp",
-        "de": "senior-qa-specialiste-process-validation-80-100-f-m-d-lonza-visp",
+        "en": "senior-qa-specialist-process-validation-80-100-f-m-d-lonza-ch",
+        "it": "senior-qa-specialista-process-validation-80-100-f-m-d-lonza-visp",
+        "de": "senior-qa-spezialist-process-validation-80-100-f-m-d-lonza-visp",
         "fr": "senior-qa-specialiste-process-validation-80-100-f-m-d-lonza-visp"
       },
       "localePaths": {
@@ -79774,6 +79777,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -103516,10 +103520,10 @@
         "fr": "zusteller-in-briefe-und-pakete-post-4"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-berna/zusteller-in-briefe-und-pakete-post-4",
-        "en": "/en/find-jobs-bern/zusteller-in-briefe-und-pakete-post-4",
-        "de": "/de/jobs-in-bern/zusteller-in-briefe-und-pakete-post-4",
-        "fr": "/fr/trouver-emploi-berne/zusteller-in-briefe-und-pakete-post-4"
+        "it": "/cerca-lavoro-svitto/zusteller-in-briefe-und-pakete-post-4",
+        "en": "/en/find-jobs-schwyz/zusteller-in-briefe-und-pakete-post-4",
+        "de": "/de/jobs-in-schwyz/zusteller-in-briefe-und-pakete-post-4",
+        "fr": "/fr/trouver-emploi-schwytz/zusteller-in-briefe-und-pakete-post-4"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

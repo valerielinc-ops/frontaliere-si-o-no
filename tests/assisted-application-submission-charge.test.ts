@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('firebase-admin/firestore', () => {
   class DeleteTransform {}
@@ -27,7 +27,13 @@ import {
 } from '../functions/src/assistedApplicationSubmissionCharge.js';
 
 const DAY = 24 * 60 * 60 * 1000;
-const NOW = 1_800_000_000_000;
+const NOW = Date.now();
+let cycleNow = NOW;
+beforeEach(() => {
+  cycleNow = NOW;
+  vi.spyOn(Date, 'now').mockImplementation(() => cycleNow);
+});
+afterEach(() => vi.mocked(Date.now).mockRestore());
 
 /** The in-memory transaction is not isolated: serialise them, as Firestore's contention retry effectively does. */
 function serialised(memory: ReturnType<typeof createMemoryFirestore>) {
@@ -117,7 +123,10 @@ function fakeSumUp(behaviour: Behaviour | Behaviour[] = 'paid') {
   return { client, calls, checkouts };
 }
 
-const cycle = (db: any, sumup: any, nowMs = NOW) => runSubmissionChargeCycle({ db, sumup, nowMs });
+const cycle = (db: any, sumup: any, nowMs = NOW) => {
+  cycleNow = nowMs;
+  return runSubmissionChargeCycle({ db, sumup, nowMs });
+};
 const orderOf = (memory: any, id = 'order-1') => memory.read(`assisted_applications/${id}`);
 const secretsOf = (memory: any, id = 'order-1') => memory.read(`assisted_application_payment_secrets/${id}`);
 const eventTypes = (memory: any, id = 'order-1') => memory.list(`assisted_applications/${id}/events/`).map((path: string) => memory.read(path).eventType);
@@ -141,6 +150,34 @@ describe('«paga dopo»: the charge after the application was sent', () => {
     // A second cycle finds nothing to do.
     await cycle(db, sumup.client);
     expect(sumup.calls.puts).toHaveLength(1);
+  });
+
+  it('starts no saved-card attempt while a withdrawal is sending', async () => {
+    const { memory, db } = seed('order-1', authorizedOrder({ unpaidWithdrawal: { status: 'sending' } }));
+    const sumup = fakeSumUp('paid');
+    await cycle(db, sumup.client);
+    expect(sumup.calls.created).toEqual([]);
+    expect(sumup.calls.puts).toEqual([]);
+    expect(orderOf(memory).paymentStatus).toBe('authorized');
+  });
+
+  it('holds a late saved-card capture until withdrawal delivery is resolved', async () => {
+    const { memory, db } = seed();
+    const sumup = fakeSumUp('paid');
+    const providerCharge = sumup.client.chargeWithSavedCard.getMockImplementation()!;
+    sumup.client.chargeWithSavedCard.mockImplementationOnce(async (...args) => {
+      const checkout = await providerCharge(...args);
+      await db.collection('assisted_applications').doc('order-1').set({
+        unpaidWithdrawal: { status: 'sending' },
+      }, { merge: true });
+      return checkout;
+    });
+    await cycle(db, sumup.client);
+    expect(orderOf(memory)).toMatchObject({
+      paymentStatus: 'authorized',
+      unpaidWithdrawal: { heldPayment: { paymentStatus: 'paid', sumupTransactionId: 'txn-chk-1', amountTotal: 599 } },
+    });
+    expect(orderOf(memory).paidAt).toBeUndefined();
   });
 
   it('charges once even with two concurrent cycles', async () => {

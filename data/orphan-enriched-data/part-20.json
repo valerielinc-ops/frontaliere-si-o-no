@@ -23127,7 +23127,7 @@
       "totalImpressions": 2,
       "totalClicks": 0,
       "topQuery": "villa castagnola jobs",
-      "title": "Demichef de rang grand hotel villa castagnola ticino switzerland",
+      "title": "Demichef de rang ticino switzerland",
       "titleByLocale": {
         "it": "",
         "en": "",
@@ -23140,8 +23140,8 @@
         "de": "",
         "fr": ""
       },
-      "company": "",
-      "companyKey": "",
+      "company": "Grand Hotel Villa Castagnola",
+      "companyKey": "grand-hotel-villa-castagnola",
       "location": "Lugano",
       "sector": "",
       "salaryMin": 0,
@@ -41076,9 +41076,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "installateur-electricien-pour-les-installations-a-courant-fort-et-faible-stellenpartner-ag-winterthur",
-        "en": "installateur-electricien-pour-les-installations-a-courant-fort-et-faible-stellenpartner-ag-winterthur",
-        "de": "installateur-electricien-pour-les-installations-a-courant-fort-et-faible-stellenpartner-ag-winterthur",
+        "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich",
+        "it": "installatore-trice-elettrico-a-per-installazioni-a-corrente-forte-e-bassa-stellenpartner-ag-winterthur",
+        "en": "electrical-installer-for-heavy-and-low-current-installations-stellenpartner-ag-winterthur",
         "fr": "installateur-electricien-pour-les-installations-a-courant-fort-et-faible-stellenpartner-ag-winterthur"
       },
       "localePaths": {
@@ -41087,12 +41087,13 @@
         "de": "/de/jobs-im-zurich/installateur-electricien-pour-les-installations-a-courant-fort-et-faible-stellenpartner-ag-winterthur",
         "fr": "/fr/trouver-emploi-zurich/installateur-electricien-pour-les-installations-a-courant-fort-et-faible-stellenpartner-ag-winterthur"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.stellenpartner.ch/stellen/elektroinstallateur-in-winterthur-dauerstelle-114645",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -71512,19 +71513,19 @@
           "impressions": 26
         },
         {
-          "query": "lavoro zurigo ristoranti",
-          "clicks": 0,
-          "impressions": 22
-        },
-        {
           "query": "ristorazione",
           "clicks": 1,
-          "impressions": 21
+          "impressions": 22
         },
         {
           "query": "offerte lavoro ristorazione svizzera per italiani",
           "clicks": 0,
-          "impressions": 20
+          "impressions": 22
+        },
+        {
+          "query": "lavoro zurigo ristoranti",
+          "clicks": 0,
+          "impressions": 22
         },
         {
           "query": "tutti ch ristorazione",
@@ -71577,7 +71578,7 @@
           "impressions": 11
         }
       ],
-      "totalImpressions": 829,
+      "totalImpressions": 834,
       "totalClicks": 31,
       "topQuery": "ristoranti italiani a zurigo che cercano personale",
       "title": "Ristorazione",
@@ -72133,10 +72134,7 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "de": "sachbearbeiter-in-kanton-gr-ch",
-        "it": "sachbearbeiter-in-kantonale-verwaltung-graubunden-chur",
-        "en": "sachbearbeiter-in-kantonale-verwaltung-graubunden-chur",
-        "fr": "sachbearbeiter-in-kantonale-verwaltung-graubunden-chur"
+        "de": "sachbearbeiter-in-kanton-gr-ch"
       },
       "localePaths": {
         "it": "/cerca-lavoro-grigioni/sachbearbeiter-in-kantonale-verwaltung-graubunden-chur",
@@ -77852,10 +77850,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "senior-qa-spezialist-process-validation-80-100-f-m-d-lonza-visp",
-        "en": "senior-qa-spezialist-process-validation-80-100-f-m-d-lonza-visp",
+        "en": "senior-qa-specialist-process-validation-80-100-f-m-d-lonza-ch",
+        "it": "senior-qa-specialista-process-validation-80-100-f-m-d-lonza-visp",
         "de": "senior-qa-spezialist-process-validation-80-100-f-m-d-lonza-visp",
-        "fr": "senior-qa-spezialist-process-validation-80-100-f-m-d-lonza-visp"
+        "fr": "senior-qa-specialiste-process-validation-80-100-f-m-d-lonza-visp"
       },
       "localePaths": {
         "it": "/cerca-lavoro-vallese/senior-qa-spezialist-process-validation-80-100-f-m-d-lonza-visp",
@@ -77869,6 +77867,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
