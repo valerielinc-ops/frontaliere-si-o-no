@@ -299,11 +299,13 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
     const current = job.slugByLocale?.[locale] || (locale === 'it' ? job.slug : '');
     const slugs = new Set();
     if (typeof current === 'string' && current.trim()) slugs.add(current);
-    // The Italian master slug is part of the route inventory even when a
-    // localized canonical differs: active jobs emit only the renderer's
-    // allowed compatibility mirror, while expired rows retain the master URL
-    // under their expired canton route.
-    if (locale === 'it' && typeof job.slug === 'string' && job.slug.trim()) {
+    // A live renderer emits a localized job's old Italian master as a bridge
+    // at its canton route (and the legacy-TI mirror for non-TI jobs). Expired
+    // rows have no such implicit bridge: the master is served only when the
+    // archive stores it as an Italian history alias, added by the alias loops
+    // below.
+    if (isExpired === false && locale === 'it' && typeof job.slug === 'string'
+      && job.slug.trim() && current !== job.slug) {
       slugs.add(job.slug);
     }
     const localizedAliases = byLocale?.[locale];

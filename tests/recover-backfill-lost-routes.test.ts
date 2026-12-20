@@ -257,9 +257,8 @@ describe('the Italian master of an archived record with another Italian slug', (
     const rows = [archived(['uno'])];
     const result = recoverCrawlerRows(rows, [master], new Set(keys(rows)));
 
-    expect(result.added).toEqual([]);
-    expect(result.skipped).toEqual([{ key: routeKey('it', 'cuoco-acme', 'GR'), reason: 'already-served' }]);
-    expect(result.rows[0].previousSlugsByLocale.it).toEqual(['uno']);
+    expect(result.added).toEqual([routeKey('it', 'cuoco-acme', 'GR')]);
+    expect(result.rows[0].previousSlugsByLocale.it).toEqual(['uno', 'cuoco-acme']);
     expect(result.rows[0].previousSlugCantonByLocale.it['cuoco-acme']).toBe('GR');
   });
 

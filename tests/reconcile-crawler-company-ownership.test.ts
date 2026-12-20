@@ -896,7 +896,7 @@ describe('issue #6759 reconciliation', () => {
     expect(forward.unmergeable).toBe(1);
     expect(forward.collapsed).toBe(0);
     expect(forward.entries.map((e) => e.slug).sort()).toEqual(['a-middle', 'b-newest', 'c-oldest']);
-    const stolen = forward.entries.filter((e) => [...localeRouteKeys(e)].includes('de:fr-b-0'));
+    const stolen = forward.entries.filter((e) => [...localeRouteKeys(e)].includes(routeKey('de', 'fr-b-0')!));
     expect(stolen.map((e) => e.slug)).toEqual(['c-oldest']);
 
     // E l'esito non dipende da dove le voci stanno nell'input: l'insieme delle
@@ -1294,7 +1294,7 @@ describe('issue #6759 reconciliation', () => {
     const b = { slug: 'other-slug', slugByLocale: { it: 'other-slug', de: 'shared-slug' }, canton: 'TI', url: 'https://jobs.example.test/b' };
 
     expect(() => assertNoDuplicateRoutesWithin([a, b], 'canonical merge'))
-      .toThrow('canonical merge: route /de/jobs-im-tessin/shared-slug is owned by more than one job');
+      .toThrow(`canonical merge: route ${routeKey('de', 'shared-slug')} is owned by more than one job`);
     expect(() => assertNoDuplicateRoutesWithin([a], 'canonical merge')).not.toThrow();
   });
 
