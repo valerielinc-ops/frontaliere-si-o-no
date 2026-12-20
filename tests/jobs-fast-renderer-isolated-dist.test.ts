@@ -87,7 +87,7 @@ afterEach(() => {
 });
 
 describe('fast publisher isolated renderer dist', () => {
-  it('renders a non-empty publisher batch, writes the receipt, and passes its render contract without a full slug map', async () => {
+  it.each([false, true])('validates a publisher batch without a full slug map (pending German translation: %s)', async (pendingGerman) => {
     previousEnv = Object.fromEntries(controlledEnvNames.map((name) => [name, process.env[name]])) as typeof previousEnv;
     for (const name of controlledEnvNames) delete process.env[name];
     process.env.JOBS_SEO_FALLBACK_WORKERS = '0';
@@ -135,6 +135,16 @@ describe('fast publisher isolated renderer dist', () => {
       firstSeenAt: daysAgo(3),
       crawledAt: daysAgo(1),
     };
+    if (pendingGerman) {
+      const description = 'Für diese Stelle suchen wir eine zuverlässige Person mit Erfahrung in der Verwaltung. Sie bearbeiten Anfragen, pflegen die internen Unterlagen und koordinieren Termine. Dabei arbeiten Sie eng mit den anderen Abteilungen zusammen. Wir bieten eine gründliche Einarbeitung und unterstützen Ihre berufliche Weiterbildung. Sie bringen eine abgeschlossene Ausbildung sowie gute Kenntnisse der üblichen Büroanwendungen mit und arbeiten sorgfältig, selbstständig und gerne im Team.';
+      Object.assign(job, {
+        needsRetranslation: true,
+        sourceLang: 'de',
+        title: job.titleByLocale.de,
+        description,
+        descriptionByLocale: { ...job.descriptionByLocale, it: description, de: description },
+      });
+    }
     const { root, distDir } = makeRoot(job);
     const receiptFile = path.join(root, 'tmp', 'render-receipt.json');
     process.env.JOBS_FAST_DIST_DIR = distDir;
@@ -200,7 +210,32 @@ describe('fast publisher isolated renderer dist', () => {
     const fullBuildSitemapLocs = signals.getJobSitemapAllowlist();
     expect(fullBuildSitemapLocs).not.toBeNull();
     const receipt = JSON.parse(fs.readFileSync(receiptFile, 'utf8'));
-    checkJobPageContracts(receipt, expectedPagePlan);
+    checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs);
+
+    if (pendingGerman) {
+      const italianPage = receipt.pages.find((page: { locale: string }) => page.locale === 'it');
+      const germanPage = receipt.pages.find((page: { locale: string }) => page.locale === 'de');
+      const italianHtml = fs.readFileSync(path.join(distDir, italianPage.path.slice(1), 'index.html'), 'utf8');
+      expect(italianHtml).toMatch(/<meta name="robots" content="index\b/);
+      expect(fullBuildSitemapLocs?.has(`https://frontaliereticino.ch${italianPage.path}`)).toBe(false);
+      expect(receipt.sitemapEntries).toMatchObject([{
+        variants: [{ locale: 'de', loc: `https://frontaliereticino.ch${germanPage.path}`, alternates: [], changefreq: 'daily' }],
+      }]);
+      expect(receipt.sitemapEntries[0]).not.toHaveProperty('loc');
+
+      expect(() => checkJobPageContracts(
+        { ...receipt, pages: structuredClone(receipt.pages), sitemapEntries: [] },
+        expectedPagePlan,
+        fullBuildSitemapLocs,
+      )).toThrow(`sitemap-eligible offer page is missing from the jobs sitemap receipt: ${germanPage.path}`);
+
+      const germanFile = path.join(distDir, germanPage.path.slice(1), 'index.html');
+      const germanHtml = fs.readFileSync(germanFile, 'utf8');
+      expect(germanHtml).toMatch(/<meta name="robots" content="index\b/);
+      fs.writeFileSync(germanFile, germanHtml.replace('<meta name="robots" content="index', '<meta name="robots" content="noindex'));
+      expect(() => checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs))
+        .toThrow('noindex offer page is present in the jobs sitemap receipt');
+    }
     expect(receipt.schema).toBe('jobs-fast-render/v1');
     expect(receipt.requestedIds).toEqual(batchIds);
     expect(receipt.pages.length).toBeGreaterThan(0);

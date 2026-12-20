@@ -404,7 +404,7 @@ export function validateFullBuildActiveJobAlternates(
   }
 }
 
-export function checkJobPageContracts(receipt, expectedPagePlan) {
+export function checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs) {
   if (
     receipt?.schema !== RENDER_RECEIPT_SCHEMA ||
     !Array.isArray(receipt.pages) ||
@@ -412,6 +412,11 @@ export function checkJobPageContracts(receipt, expectedPagePlan) {
   ) {
     throw new Error(
       "[jobs-fast] renderer receipt is missing or has an unknown schema",
+    );
+  }
+  if (!fullBuildSitemapLocs) {
+    throw new Error(
+      "[jobs-fast] jobs SEO renderer did not publish the full-build sitemap allowlist",
     );
   }
   const expectedIds = [...expectedPagePlan.pagesById.keys()].sort();
@@ -551,9 +556,11 @@ export function checkJobPageContracts(receipt, expectedPagePlan) {
         page.locale,
       );
       const pageUrl = `${BASE_URL}${page.path}`;
-      if (!page._noindex && !sitemapLocs.has(pageUrl)) {
+      // The full-build allowlist comes from isActiveJobLocaleSitemapEligible,
+      // including its source-content, locale and canonical checks.
+      if (!page._noindex && fullBuildSitemapLocs.has(pageUrl) && !sitemapLocs.has(pageUrl)) {
         throw new Error(
-          `[jobs-fast] indexable offer page is missing from the jobs sitemap receipt: ${page.path}`,
+          `[jobs-fast] sitemap-eligible offer page is missing from the jobs sitemap receipt: ${page.path}`,
         );
       }
       if (page._noindex && sitemapLocs.has(pageUrl)) {
@@ -925,10 +932,11 @@ async function prepareSitemapUpdates(
   );
   for (const loc of stalePublishedRemovals.get("/sitemap-jobs.xml") || [])
     rootRemovals.add(loc);
-  if (entries.length > 0 || rootRemovals.size > 0) {
+  const italianEntries = entries.filter((entry) => entry.loc);
+  if (italianEntries.length > 0 || rootRemovals.size > 0) {
     updates.set(
       "/sitemap-jobs.xml",
-      mergeFastJobsSitemap(jobsXml, entries, {
+      mergeFastJobsSitemap(jobsXml, italianEntries, {
         removeLocs: [...rootRemovals],
       }),
     );
@@ -1891,7 +1899,7 @@ export async function runJobsFastPublish({
     }
 
     const receipt = JSON.parse(fs.readFileSync(receiptFile, "utf8"));
-    checkJobPageContracts(receipt, expectedPagePlan);
+    checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs);
     const outputPageCount =
       receipt.pages.length + (receipt.hubUpdates || []).length;
     if (outputPageCount > MAX_PAGES_PER_RUN)
