@@ -81,7 +81,14 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
   const draftRef = ref.collection('ai_drafts').doc('current');
   function closeAsPaid(transaction, patch = {}, closeReason = 'payment_confirmed') {
     transaction.set(ref, {
-      unpaidWithdrawal: { ...patch, status: 'paid_before_withdrawal', closedAt: nowMs, by: actor },
+      unpaidWithdrawal: {
+        ...patch,
+        status: 'paid_before_withdrawal',
+        closedAt: nowMs,
+        by: actor,
+        sendIntentId: FieldValue.delete(),
+        dispatchStartedAt: FieldValue.delete(),
+      },
       submissionCharge: { dunning: { closedAt: nowMs, closeReason } },
     }, { merge: true });
     return { status: 'paid_before_withdrawal' };
@@ -265,6 +272,25 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     return { status: 'dispatch_started', sendIntentId: intentId };
   });
   if (dispatch.sendIntentId !== intentId) return dispatch;
+  async function authorizeWithdrawalDispatch() {
+    return db.runTransaction(async transaction => {
+      const current = (await transaction.get(ref)).data();
+      const active = current?.unpaidWithdrawal;
+      if (active?.status !== 'sending' || active.sendIntentId !== intentId) {
+        return { allowed: false, status: active?.status || 'not_due' };
+      }
+      if (applyHeldWithdrawalPayment(transaction, ref, active, nowMs, 'paid_before_withdrawal')
+        || withdrawalPaymentConfirmed(current)) {
+        return { ...closeAsPaid(transaction), allowed: false };
+      }
+      return { allowed: true, status: 'dispatch_started' };
+    });
+  }
+  // A payment may be recorded after the dispatch-intent transaction resolves.
+  // Reconcile it before invoking the mail cascade, then repeat the same check at
+  // the provider-attempt boundary to close the async gap inside the cascade.
+  const beforeSend = await authorizeWithdrawalDispatch();
+  if (!beforeSend.allowed) return { status: beforeSend.status };
   let status = 'unknown';
   let confirmedNotSent = false;
   try {
@@ -277,7 +303,17 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
       payload: { from, to: [withdrawal.to], ...thread, text, html: textToHtml(text), replyTo, tracking: false, openTracking: false },
       recipient: { email: withdrawal.to },
       meta: { orderId, key: 'employer_unpaid_withdrawal' },
-    }], { delayMs: 0, forceProvider: providers, ...providerOptions });
+    }], {
+      delayMs: 0,
+      forceProvider: providers,
+      ...providerOptions,
+      beforeProviderAttempt: async () => {
+        const authorization = await authorizeWithdrawalDispatch();
+        return authorization.allowed
+          ? { allowed: true }
+          : { allowed: false, reason: `withdrawal-${authorization.status}` };
+      },
+    });
     if (result.sent.length && !result.failed.length) status = 'sent';
     confirmedNotSent = !result.sent.length && result.failed.length > 0
       && result.failed.every(entry => entry.ambiguousDelivery === false);
