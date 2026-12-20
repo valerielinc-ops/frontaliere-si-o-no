@@ -22,6 +22,7 @@ import {
   validateHistoricalOutcomeAgainstPolicy,
   validateLifecycleEvent,
   validateLoopRegistry,
+  text,
 } from '../lib/loop-fleet-contract.mjs';
 import { listLoopFleetLedgerFiles } from '../lib/loop-fleet-ledger-files.mjs';
 
@@ -41,10 +42,6 @@ export const LOOP_WORKFLOWS = Object.freeze({
   L10: 'loop-l10-fleet-control.yml',
   L11: 'technical-operations-supervisor.yml',
 });
-
-function text(value) {
-  return typeof value === 'string' && value.trim() ? value.trim() : null;
-}
 
 function object(value) {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value));

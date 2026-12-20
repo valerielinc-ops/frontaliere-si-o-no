@@ -38,6 +38,10 @@ export const AUTONOMY_LEVELS = Object.freeze(['A0', 'A1', 'A2', 'A3', 'A4']);
 
 export const AUTONOMY_ORDER = Object.freeze({ A0: 0, A1: 1, A2: 2, A3: 3, A4: 4 });
 
+export function text(value) {
+  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
+}
+
 // Lifecycle events are deliberately narrower than the loop state machine:
 // the first two are emitted by the recorder, while the remaining events can
 // only be asserted by an independent PR/Actions observer.  In particular,

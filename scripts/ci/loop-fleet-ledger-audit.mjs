@@ -23,6 +23,7 @@ import {
   validateHistoricalLifecycleEvent,
   validateHistoricalOutcomeAgainstPolicy,
   validateLoopRegistry,
+  text,
 } from '../lib/loop-fleet-contract.mjs';
 import { listLoopFleetLedgerFiles, LOOP_FLEET_LEDGER_FILES } from '../lib/loop-fleet-ledger-files.mjs';
 
@@ -40,10 +41,6 @@ const RECORD_TYPES = Object.freeze({
   lifecycle: 'lifecycle-event',
 });
 const SHA_RE = /^[0-9a-f]{40}$/iu;
-
-function text(value) {
-  return typeof value === 'string' && value.trim() ? value.trim() : null;
-}
 
 function object(value) {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value));

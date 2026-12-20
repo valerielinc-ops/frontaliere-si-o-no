@@ -22,6 +22,7 @@ import {
   validateLifecycleEvent,
   validateOutcomeAgainstPolicy,
   validateLoopRegistry,
+  text,
 } from '../lib/loop-fleet-contract.mjs';
 import { digestDocument } from '../lib/canonical-json-digest.mjs';
 import {
@@ -50,10 +51,6 @@ const RECORD_TYPES = Object.freeze({
   health: 'health',
   lifecycle: 'lifecycle-event',
 });
-
-function text(value) {
-  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
-}
 
 function object(value) {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value));

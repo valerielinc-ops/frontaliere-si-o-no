@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseDocument } from 'yaml';
 import {
+  text,
   validateLoopRegistry,
 } from '../lib/loop-fleet-contract.mjs';
 import { lineAt } from './line-at.mjs';
@@ -43,10 +44,6 @@ function finding(file, rule, message, line = 1, evidence = null) {
     message,
     ...(evidence ? { evidence } : {}),
   };
-}
-
-function text(value) {
-  return typeof value === 'string' && value.trim() ? value.trim() : null;
 }
 
 function relativePath(value) {

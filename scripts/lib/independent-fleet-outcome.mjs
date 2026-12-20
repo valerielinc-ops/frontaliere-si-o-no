@@ -9,7 +9,7 @@
  * mismatches and bounded-source failures stay partial/unmeasurable; they are
  * never converted into a clean zero.
  */
-import { buildOutcome } from './loop-fleet-contract.mjs';
+import { buildOutcome, text } from './loop-fleet-contract.mjs';
 
 // The durable-ledger bridge deliberately does not persist cancelled source
 // runs. Keep the independent denominator aligned with that contract while
@@ -21,10 +21,6 @@ const DEFAULT_TOP_ERROR_CLASSES = 10;
 function object(value) {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value));
 }
-function text(value) {
-  return typeof value === 'string' && value.trim() ? value.trim() : null;
-}
-
 function iso(value) {
   return typeof value === 'string' && Number.isFinite(Date.parse(value))
     ? new Date(value).toISOString()
