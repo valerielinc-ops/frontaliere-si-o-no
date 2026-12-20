@@ -53,3 +53,31 @@ for (const company of companies) {
     });
   });
 }
+
+it('continues the Zuger crawler past a vacancy with no workplace on the source', async () => {
+  const title = 'Fachperson für Simulationstraining';
+  const urls = Array.from({ length: 5 }, (_, index) =>
+    `https://jobs.zgks.ch/Simulationstraining-de-j${90001 + index}.html`);
+  vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
+    const target = String(input);
+    if (target.endsWith('/stellenangebote.html')) {
+      const listing = urls.map((url) =>
+        `<article class="joboffer_container" onclick="window.location.href='${url}'"><a href="${url}">${title}</a></article>`);
+      return new Response(listing.join(''));
+    }
+    const index = urls.indexOf(target);
+    if (index < 0) return new Response('', { status: 404 });
+    const posting = {
+      '@context': 'https://schema.org', '@type': 'JobPosting', title, url: target, description,
+      ...(index === 2 ? {} : { jobLocation: { '@type': 'Place', address: {
+        '@type': 'PostalAddress', addressCountry: 'CH', addressLocality: 'Baar', addressRegion: 'ZG',
+      } } }),
+    };
+    return new Response(`<script type="application/ld+json">${JSON.stringify(posting)}</script>
+      <h1>${title}</h1><h2>Ihre Aufgaben</h2><p>${description}</p>`);
+  }));
+
+  const jobs = await fetchAllZugerKantonsspitalJobs();
+  expect(jobs.map((job: { url: string }) => job.url)).toEqual([urls[0], urls[1], urls[3], urls[4]]);
+  expect(jobs.locationExclusions).toEqual({ count: 1, reasons: { 'location-missing': 1 } });
+});

@@ -206,7 +206,7 @@ describe('Kantonsspital Uri shared rexx parser', () => {
   it('rejects rich detail with no source workplace instead of publishing the configured headquarters', async () => {
     stubKantonsspitalSource(realRexxDetailFixture({ includeJobLocation: false }));
 
-    await expect(fetchAllKantonsspitalUriJobs()).resolves.toEqual([]);
+    await expect(fetchAllKantonsspitalUriJobs()).rejects.toThrow(/threshold 20%.*excluded=1\/1, valid=0/);
   });
 
   it('expands an employer label only when source postal or region evidence corroborates it', async () => {
@@ -216,7 +216,7 @@ describe('Kantonsspital Uri shared rexx parser', () => {
       postalCode: '',
     }));
 
-    await expect(fetchAllKantonsspitalUriJobs()).resolves.toEqual([]);
+    await expect(fetchAllKantonsspitalUriJobs()).rejects.toThrow(/threshold 20%.*excluded=1\/1, valid=0/);
   });
 
   it.each([
@@ -268,7 +268,7 @@ describe('Kantonsspital Uri shared rexx parser', () => {
     </article>`;
     stubKantonsspitalSource(realRexxDetailFixture({ extraStructuredHtml: foreignMicrodata }));
 
-    await expect(fetchAllKantonsspitalUriJobs()).resolves.toEqual([]);
+    await expect(fetchAllKantonsspitalUriJobs()).rejects.toThrow(/location evidence conflicts/);
   });
 
   it('does not consume a rich JobPosting that belongs to a different vacancy', async () => {
@@ -519,7 +519,7 @@ describe('Kantonsspital Uri shared rexx parser', () => {
       return new Response('', { status: 404 });
     }));
 
-    await expect(fetchAllKantonsspitalUriJobs()).resolves.toEqual([]);
+    await expect(fetchAllKantonsspitalUriJobs()).rejects.toThrow(/location evidence conflicts/);
   });
 
   it('still fails closed when the contradicted records are systemic rather than outliers', async () => {
@@ -556,15 +556,6 @@ describe('Kantonsspital Uri shared rexx parser', () => {
     await expect(fetchAllKantonsspitalUriJobs()).resolves.toEqual([]);
   });
 
-  /**
-   * The other half of the #7459 split, and the one that is easy to get wrong:
-   * `resolveRexxWorkplace` returns nothing both when the source PROVES the
-   * vacancy is elsewhere and when nobody could place it (no address block, a
-   * multi-canton homonym like Buchs or Wald, an uncorroborated employer label).
-   * Only the first is a statement about that record. Quarantining the second
-   * would silently drop a live Swiss vacancy whose address the run simply
-   * failed to read — the same de-indexing loss #7459 is about, mirrored.
-   */
   it('fails the whole batch closed when a record location is unresolved rather than contradicted', async () => {
     const UNPLACED_URL = 'https://stellen.ksuri.ch/Pflegefachperson-de-j212.html';
     vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
@@ -595,7 +586,7 @@ describe('Kantonsspital Uri shared rexx parser', () => {
       return new Response('', { status: 404 });
     }));
 
-    await expect(fetchAllKantonsspitalUriJobs()).resolves.toEqual([]);
+    await expect(fetchAllKantonsspitalUriJobs()).rejects.toThrow(/threshold 20%.*excluded=1\/3, valid=2/);
   });
 
   it('fails closed when a detail request times out', async () => {

@@ -409,7 +409,7 @@ describe('createJobupChFeedParser — fail-closed detail contract', () => {
     expect(crossOriginFetches).toBe(0);
   });
 
-  it.each(['', '75000 Paris', 'Bern, US'])('rejects missing or foreign source lieu instead of using configured headquarters: %s', async (lieu) => {
+  it.each([['', true], ['75000 Paris', true], ['Bern, US', false]])('rejects missing or foreign source lieu instead of using configured headquarters: %s', async (lieu, locationUnproven) => {
     let detailFetches = 0;
     stubJobupSource(() => {
       detailFetches++;
@@ -417,7 +417,11 @@ describe('createJobupChFeedParser — fail-closed detail contract', () => {
     }, [{ ...JOBUP_FEED_JOB, lieu }]);
     const parser = createJobupChFeedParser(JOBUP_CONSUMERS[0]);
 
-    await expect(parser.fetchAllJobs()).resolves.toEqual([]);
+    if (locationUnproven) {
+      await expect(parser.fetchAllJobs()).rejects.toThrow(/threshold 20%.*excluded=1\/1, valid=0/);
+    } else {
+      await expect(parser.fetchAllJobs()).resolves.toEqual([]);
+    }
     expect(detailFetches).toBe(0);
   });
 
@@ -473,12 +477,6 @@ describe('createJobupChFeedParser — fail-closed detail contract', () => {
     expect(jobs.every((job) => job.canton !== '' && job.country === 'CH')).toBe(true);
   });
 
-  /**
-   * The mirror invariant of the case above. `Suisse romande` is not a place
-   * the source excluded — it is a `lieu` the parser cannot resolve to a
-   * canton. Quarantining it would drop a live Swiss vacancy from the slice
-   * because the run failed to read it, so the batch must stay atomic.
-   */
   it('invalidates the whole batch when a row lieu is unresolved rather than foreign', async () => {
     const unplacedJob = {
       ...JOBUP_FEED_JOB,
@@ -489,7 +487,7 @@ describe('createJobupChFeedParser — fail-closed detail contract', () => {
     stubJobupSource(() => new Response(RICH_JOBUP_DETAIL, { status: 200 }), [JOBUP_FEED_JOB, unplacedJob]);
     const parser = createJobupChFeedParser(JOBUP_CONSUMERS[0]);
 
-    await expect(parser.fetchAllJobs()).resolves.toEqual([]);
+    await expect(parser.fetchAllJobs()).rejects.toThrow(/threshold 20%.*excluded=1\/2, valid=1/);
   });
 
   // Four rejected rows out of five: above the sample floor (#7702) the ratio

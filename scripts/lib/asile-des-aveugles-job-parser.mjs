@@ -10,6 +10,7 @@
  * from the board itself. No marketplace or employer-HQ fallback can create a
  * posting that is absent from the official open-vacancy table.
  */
+import { settleVacancyLocations, VacancyLocationError } from './vacancy-location-exclusion.mjs';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { detectLang } from './dedicated-crawler-common.mjs';
@@ -284,7 +285,7 @@ export function parseAsileDetailPage(
     const locationMatch = /(?:^|\n)Lieu de travail\s*:\s*([^\n]+)/iu.exec(description);
     const location = normalizeSpace(locationMatch?.[1] || '');
     if (!location) {
-      throw new Error('Asile des aveugles detail has no source-backed Lausanne workplace');
+      throw new VacancyLocationError(identity.id, 'missing');
     }
     const canton = inferSwissTargetCanton(location);
     if (canton !== SOURCE_LOCATION.canton) {
@@ -439,21 +440,29 @@ export async function fetchAllAsileDesAveuglesJobs(runtime = {}) {
   }
 
   const now = runtime.now instanceof Date ? runtime.now : new Date();
-  const jobs = [];
+  const settled = [];
   for (const listing of targets) {
     const detailHtml = await fetchPage(listing.url);
-    const detail = parseAsileDetailPage(
-      detailHtml,
-      listing.url,
-      listing.title,
-      { allowSameCantonNonTargetLocation: true },
-    );
-    if (!isAsileDesAveuglesTargetLocation(detail.location)) {
-      console.log(`   Skipping same-title vacancy outside ${SOURCE_CITY}: ${detail.sourceId} (${detail.location})`);
-      continue;
+    try {
+      const detail = parseAsileDetailPage(
+        detailHtml,
+        listing.url,
+        listing.title,
+        { allowSameCantonNonTargetLocation: true },
+      );
+      if (!isAsileDesAveuglesTargetLocation(detail.location)) {
+        console.log(`   Skipping same-title vacancy outside ${SOURCE_CITY}: ${detail.sourceId} (${detail.location})`);
+        settled.push({ status: 'fulfilled', value: null });
+        continue;
+      }
+      settled.push({ status: 'fulfilled', value: buildAsileJob(listing, detail, address, now) });
+    } catch (error) {
+      if (!(error instanceof VacancyLocationError)) throw error;
+      settled.push({ status: 'rejected', reason: error });
     }
-    jobs.push(buildAsileJob(listing, detail, address, now));
   }
+  const { values, locationExclusions } = settleVacancyLocations(ASILE_DES_AVEUGLES_KEY, settled);
+  const jobs = values.filter(Boolean);
   if (jobs.length === 0) {
     return markAuthoritativeEmptySnapshot(
       [],
@@ -461,5 +470,6 @@ export async function fetchAllAsileDesAveuglesJobs(runtime = {}) {
     );
   }
   console.log(`   Official vacancies: ${rows.length}; source-backed oss:VD jobs: ${jobs.length}`);
+  if (locationExclusions.count) jobs.locationExclusions = locationExclusions;
   return jobs;
 }
