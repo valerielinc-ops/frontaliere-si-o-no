@@ -2188,7 +2188,20 @@ async function sendBatch(emails) {
       console.warn('⚠️ Discovery failure persistence failed; pending claim retained:', redactEmailAddresses(error?.message));
     }
   }
-  const failedItems = discoveryOutcomes.failedItems;
+  // A first-send consent lookup can fail only after a provider returned a
+  // definite rejection. Once that ledger intent is released, keep the rendered
+  // message in the durable retry queue; processRetryQueue rechecks consent
+  // before any later provider request. Denied consent and ambiguous provider
+  // outcomes are deliberately excluded.
+  const retryableConsentStops = (result.skipped || []).filter((item) =>
+    item?.skipReason === 'consent-unknown'
+    && hasDefiniteProviderRejectionBeforeConsentStop(item)
+    && !item.meta?.discoveryClaim
+    && !item.meta?.isOperatorVerification);
+  const failedItems = [...discoveryOutcomes.failedItems, ...retryableConsentStops.map((item) => ({
+    ...item,
+    error: item.skipReason,
+  }))];
   const definiteFailedItems = result.failed.filter((item) => item.ambiguousDelivery !== true);
   for (const item of definiteFailedItems) {
     if (item.meta?.discoveryClaim || item.meta?.isOperatorVerification) continue;
@@ -2204,6 +2217,7 @@ async function sendBatch(emails) {
       && typeof item?.provider === 'string' && item.provider.trim().length > 0
       && typeof item?.messageId === 'string' && item.messageId.trim().length > 0);
   const skippedCount = Math.max(0, cascadeEmails.length - result.sent.length - result.failed.length);
+  const nonRetryableSkippedCount = Math.max(0, skippedCount - retryableConsentStops.length);
   // Per-user send-time observability (#3798 follow-up): the cascade returns
   // the authoritative scheduledFor per item (sent[i] === { ...cascadeEmail,
   // ...result }, see sendEmailCascade in email-cascade.mjs) — a provider may
@@ -2237,7 +2251,7 @@ async function sendBatch(emails) {
     persistFailedItems: confirmed.filter((item) => item.persistFailed),
     // The funnel's failure row includes transport-ambiguous and ledger-blocked
     // items too; enqueueFailedEmails applies the stricter retryable filter.
-    failed: failedItems.length + skippedCount,
+    failed: failedItems.length + nonRetryableSkippedCount,
     failedItems,
     scheduleOutcomes,
     ambiguous: discoveryOutcomes.ambiguous,

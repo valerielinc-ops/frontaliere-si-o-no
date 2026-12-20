@@ -30,6 +30,7 @@ vi.mock('../scripts/lib/email-cascade.mjs', () => ({
 
 import {
   __setFirestoreAdminForTest,
+  enqueueFailedEmails,
   persistJobAlertProviderAttempt,
   processRetryQueue,
   sendBatch,
@@ -55,6 +56,7 @@ function createConsentStopDb({
   let getAllCalls = 0;
   let batchCommitCalls = 0;
   let transactionCalls = 0;
+  let retryDocCounter = 0;
   const nextTime = () => new FakeTimestamp(++clock);
   docs.set(rootPath, { data: { status: 'active' }, updateTime: nextTime() });
   docs.set(newsletterPath, { data: { status: 'active' }, updateTime: nextTime() });
@@ -98,7 +100,9 @@ function createConsentStopDb({
     }
   };
   const db = {
-    collection: (name: string) => ({ doc: (id: string) => refOf(`${name}/${id}`) }),
+    collection: (name: string) => ({
+      doc: (id?: string) => refOf(`${name}/${id || `retry-${++retryDocCounter}`}`),
+    }),
     getAll: async (...refs: any[]) => {
       getAllCalls += 1;
       if (failGetAllAt === getAllCalls) throw new Error('temporary consent read failure');
@@ -106,9 +110,14 @@ function createConsentStopDb({
     },
     batch: () => {
       const updates: Array<{ ref: any; fields: Record<string, any>; precondition?: any }> = [];
+      const sets: Array<{ ref: any; fields: Record<string, any> }> = [];
       return {
         update(ref: any, fields: Record<string, any>, precondition?: any) {
           updates.push({ ref, fields, precondition });
+          return this;
+        },
+        set(ref: any, fields: Record<string, any>) {
+          sets.push({ ref, fields });
           return this;
         },
         async commit() {
@@ -127,6 +136,9 @@ function createConsentStopDb({
             const current = docs.get(update.ref.path)!;
             applyFields(current.data, update.fields);
             current.updateTime = writeTime;
+          }
+          for (const write of sets) {
+            docs.set(write.ref.path, { data: { ...write.fields }, updateTime: writeTime });
           }
           return updates.map(() => ({ writeTime }));
         },
@@ -166,6 +178,9 @@ function createConsentStopDb({
       alert.updateTime = nextTime();
     },
     batchCommitCalls: () => batchCommitCalls,
+    retryRows: () => [...docs.entries()]
+      .filter(([path]) => path.startsWith('job_alert_retry_queue/'))
+      .map(([, doc]) => doc.data),
     transactionCalls: () => transactionCalls,
     getAllCalls: () => getAllCalls,
   };
@@ -363,7 +378,19 @@ describe('provider rejection followed by a stopped consent gate', () => {
 
     expect(providerAttempts).toEqual(['mailgun']);
     expect(fake.getAllCalls()).toBe(2);
-    expect(result.failedItems).toEqual([]);
+    expect(result.failedItems).toHaveLength(status === 'unknown' ? 1 : 0);
+    if (status === 'unknown') {
+      await enqueueFailedEmails(fake.db, result.failedItems);
+      expect(fake.retryRows()).toHaveLength(1);
+      expect(fake.retryRows()[0]).toMatchObject({
+        alertId: fake.alertId,
+        email: fake.email,
+        deliveryState: 'definite-failure',
+        sourceAttemptId: 'first-attempt',
+        retryCount: 0,
+        error: 'consent-unknown',
+      });
+    }
     expect(fake.alert().data.deliveryLastOutcomeReason).toBe('provider-rejected');
     expect(fake.alert().data.deliveryLedger).toEqual({});
     expect(deliveryEntryBlocksRetry(fake.alert().data.deliveryLedger[jobDedupKey(fake.job)])).toBe(false);
