@@ -114,15 +114,19 @@ describe('jobsSourceRelay', () => {
     }
   });
 
-  it('declares the CI service account as the only IAM invoker', () => {
+  it('declares only the GitHub CI and GCP crawler service accounts as IAM invokers', () => {
     const source = readFileSync('functions/index.js', 'utf8');
+    const relayConfig = readFileSync('functions/src/sourceRelayConfig.js', 'utf8');
     const generator = readFileSync('scripts/generate-crawler-group-workflows.mjs', 'utf8');
     const account = /SOURCE_RELAY_SERVICE_ACCOUNT\s*=\s*'([^']+)'/u.exec(generator)?.[1];
+    const gcpAccount = /SOURCE_RELAY_GCP_INVOKER_SERVICE_ACCOUNT\s*=\s*'([^']+)'/u.exec(relayConfig)?.[1];
+    const invokers = /const SOURCE_RELAY_INVOKER_SERVICE_ACCOUNTS\s*=\s*\[\s*'([^']+)'\s*,\s*SOURCE_RELAY_GCP_INVOKER_SERVICE_ACCOUNT\s*,\s*\]/u.exec(source);
 
     expect(account).toBe('jobs-source-relay-ci@frontaliere-ticino.iam.gserviceaccount.com');
-    expect(source).toContain(`SOURCE_RELAY_INVOKER_SERVICE_ACCOUNT = '${account}'`);
+    expect(gcpAccount).toBe('crawler-runner@frontaliere-ticino.iam.gserviceaccount.com');
+    expect(invokers?.[1]).toBe(account);
     // A bare 'private' makes each deploy empty the Cloud Run policy (#20279).
-    expect(source).toMatch(/export const jobsSourceRelay = onRequest\(\s*\{\s*invoker: \[SOURCE_RELAY_INVOKER_SERVICE_ACCOUNT\],/u);
+    expect(source).toMatch(/export const jobsSourceRelay = onRequest\(\s*\{\s*invoker: SOURCE_RELAY_INVOKER_SERVICE_ACCOUNTS,/u);
   });
 
   it('returns 403 for a host outside the allowlist', async () => {
