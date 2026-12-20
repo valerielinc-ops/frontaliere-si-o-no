@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kanton-gr",
-  "assembledAt": "2026-12-19T21:33:50.481Z",
+  "assembledAt": "2026-12-20T10:58:34.338Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -189,7 +189,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:33:39.871Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-d20512b025b5",
@@ -462,7 +463,8 @@
       "streetAddress": "Scuol",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:33:37.464Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-60840280f0cd",
@@ -547,7 +549,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:33:36.929Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-ea5060ea169e",
@@ -633,7 +636,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:33:35.842Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-52bf8e0cfd90",
@@ -927,7 +931,7 @@
       "slugByLocale": {
         "it": "apprendistato-come-automobil-mechatroniker-in-cfc-personenwagen-kantonale-verwaltung-graubunden-scuol",
         "en": "apprenticeship-as-an-automotive-mechatronics-engineer-in-efz-passenger-car-kantonale-verwaltung-graubunden-scuol",
-        "de": "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kantonale-verwaltung-graubunden-scuol",
+        "de": "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch",
         "fr": "apprentissage-en-tant-qu-ingenieur-mecatronique-automobile-en-efz-voiture-de-tourisme-kantonale-verwaltung-graubunden"
       },
       "company": "Kantonale Verwaltung Graubünden",
@@ -973,7 +977,8 @@
       "department": "Tiefbauamt Graubünden, Bezirk 4 Scuol",
       "applicationDeadline": "2027-07-31",
       "previousSlugs": [
-        "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch"
+        "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch",
+        "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kantonale-verwaltung-graubunden-scuol"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -983,7 +988,7 @@
           "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch"
         ],
         "de": [
-          "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch"
+          "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kantonale-verwaltung-graubunden-scuol"
         ],
         "fr": [
           "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch"
@@ -1007,7 +1012,8 @@
       "streetAddress": "Scuol",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:33:32.584Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-be26dcc7d390",
@@ -1095,7 +1101,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:33:32.049Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-96eb136723a2",
@@ -1852,7 +1859,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:33:26.383Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-e3685fea52ec",
@@ -1934,7 +1942,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:33:25.847Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-4bdc41be4b84",
@@ -2104,7 +2113,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:33:24.759Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-656927280697",
@@ -2526,7 +2536,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:33:22.081Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-f751664af5cc",
@@ -3272,7 +3283,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:33:17.035Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-fda9c768b026",
@@ -3984,7 +3996,8 @@
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:33:12.770Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-e862e63ade03",
@@ -4151,7 +4164,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:33:11.699Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-ce9ac1cc9cdd",
@@ -4476,7 +4490,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:33:10.056Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

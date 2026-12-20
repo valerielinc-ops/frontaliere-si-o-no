@@ -1,6 +1,6 @@
 {
   "crawlerKey": "unibe",
-  "assembledAt": "2026-12-19T21:31:58.748Z",
+  "assembledAt": "2026-12-20T11:24:23.639Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -84,7 +84,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:53.060Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-4b3654bc0a5f",
@@ -167,7 +168,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:27:53.058Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-3c5ae0243c35",
@@ -252,13 +254,14 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:27:53.056Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-d4c50183341b",
       "slug": "wissenschaftliche-assistenz-universitat-bern-bern",
       "slugByLocale": {
-        "de": "wissenschaftliche-assistenz-unibe-bern",
+        "de": "wissenschaftliche-assistenz-universitat-bern-bern",
         "it": "wissenschaftliche-assistenz-universitat-bern-bern",
         "en": "wissenschaftliche-assistenz-universitat-bern-bern",
         "fr": "wissenschaftliche-assistenz-universitat-bern-bern"
@@ -310,10 +313,17 @@
       "previousSlugsByLocale": {
         "it": [
           "wissenschaftliche-assistenz-unibe-bern"
+        ],
+        "fr": [
+          "assistant-e-scientifique-universitat-bern-bern"
+        ],
+        "de": [
+          "wissenschaftliche-assistenz-unibe-bern"
         ]
       },
       "previousSlugs": [
-        "wissenschaftliche-assistenz-unibe-bern"
+        "wissenschaftliche-assistenz-unibe-bern",
+        "assistant-e-scientifique-universitat-bern-bern"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -331,7 +341,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T21:27:53.054Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T23:13:09.252Z"
+      "firstSeenAt": "2026-09-19T23:13:09.252Z",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-6491a9212a82",
@@ -496,7 +507,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:27:53.050Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-c60a4fed7221",
@@ -1976,7 +1988,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:27:53.026Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-8b453d2737df",
@@ -2231,7 +2244,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:27:53.022Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-aa7497a06f6d",
@@ -2316,7 +2330,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:27:53.021Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-45d5e9161d21",
@@ -2744,7 +2759,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:27:53.014Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-865105e9582f",
@@ -2919,7 +2935,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:27:53.012Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-4274576e25d8",
@@ -3118,7 +3135,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:27:53.009Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-8627c238cf2f",
@@ -3375,7 +3393,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:27:53.006Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-cf3dcbbce265",
@@ -3544,7 +3563,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:27:53.003Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-6db0cf748e60",
@@ -3793,7 +3813,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:27:52.995Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-0b3919ec9bd6",
@@ -4048,7 +4069,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:27:52.988Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-e783370bef18",
@@ -4551,7 +4573,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:27:52.979Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-1a8379ef3210",
@@ -4804,7 +4827,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:27:52.973Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-3d95d71f49da",

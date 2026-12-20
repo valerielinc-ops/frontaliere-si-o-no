@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import {
   ARTICLE_PROMPT_PATH,
+  MAX_CORRECTION_ROUNDS,
   MAX_PATCH_SCENES,
   applyScenePatch,
   parseModelScript,
@@ -64,6 +65,15 @@ describe('the prompt is built from the constants the validator reads', () => {
     expect(prompt).toContain(`MASSIMO ${ARTICLE_EDITORIAL.hookMaxWords} PAROLE`);
     expect(prompt).toContain(`da ${ARTICLE_EDITORIAL.sceneCount.min} a ${ARTICLE_EDITORIAL.sceneCount.max}`);
     expect(promptValues().MIN_TYPES).toBeGreaterThanOrEqual(5);
+  });
+
+  it('aims for 125-138 spoken words within the accepted range', () => {
+    expect(prompt).toContain('punta a 125-138 parole');
+    expect(prompt).toContain('Il controllo accetta 120-145 parole');
+  });
+
+  it('allows three correction rounds', () => {
+    expect(MAX_CORRECTION_ROUNDS).toBe(3);
   });
 
   it('an unknown placeholder is an error, not a silent hole in the prompt', () => {
@@ -254,6 +264,7 @@ describe('a correction of one or two scenes asks for just those scenes', () => {
     expect(ask).toMatch(/\{"correzioni"/);
     expect(ask).not.toMatch(/JSON completo/);
     expect(ask).toContain('label troppo lungo');
+    expect(ask).toContain(`Il campo ha ${longLabel.length} caratteri, il massimo è 40: togli almeno ${longLabel.length - 40} caratteri`);
     expect(result.script.scenes).toHaveLength(model.scenes.length);
     expect(result.script.scenes[2].show.label).toBe(model.scenes[2].show.label);
     expect(result.script.scenes[0].say).toBe(model.scenes[0].say);
@@ -278,6 +289,37 @@ describe('a correction of one or two scenes asks for just those scenes', () => {
     const seen: string[] = [];
     await run(vi.fn(async (messages: { content: string }[]) => { seen.push(messages.at(-1)!.content); return seen.length === 1 ? short : raw; }));
     expect(seen[1]).toMatch(/JSON completo/);
+  });
+
+  it('a 157-word draft gets a cut target and word caps for its two longest scenes', async () => {
+    const additions = [
+      'Prima di partire controlla con calma quello che serve per preparare la domanda.',
+      'Se hai ancora qualche dubbio puoi rileggere il regolamento del Comune prima di decidere.',
+    ];
+    const scenes = model.scenes.map((s: { say: string }, i: number) => i === 6 || i === 7
+      ? { ...s, say: `${s.say} ${additions[i - 6]}` }
+      : s);
+    const seen: string[] = [];
+    const result = await run(vi.fn(async (messages: { content: string }[]) => {
+      seen.push(messages.at(-1)!.content);
+      return seen.length === 1 ? JSON.stringify({ ...model, scenes }) : raw;
+    }));
+    expect(result.attempts[0].words).toBe(157);
+    expect(seen[1]).toContain('toglierne almeno 17, obiettivo 130-140');
+    expect(seen[1]).toContain('Parole per scena: 1: 10, 2: 14, 3: 15, 4: 15, 5: 12, 6: 11, 7: 30, 8: 34, 9: 16');
+    expect(seen[1]).toContain('due scene: la 7 e 8');
+    expect(seen[1]).toContain('scena 7: massimo 21 parole');
+    expect(seen[1]).toContain('scena 8: massimo 26 parole');
+  });
+
+  it('quotes the entire long sentence and asks to split it', async () => {
+    const sentence = 'Se vuoi comprare la bici elettrica puoi leggere con calma il regolamento del Comune prima di decidere.';
+    const seen: string[] = [];
+    await run(vi.fn(async (messages: { content: string }[]) => {
+      seen.push(messages.at(-1)!.content);
+      return seen.length === 1 ? withScene(1, { say: sentence }) : raw;
+    }));
+    expect(seen[1]).toContain(`«${sentence}» ha 17 parole, il massimo è 14. Dividila in due frasi`);
   });
 
   it('a model that answers a patch with the whole script is accepted all the same', async () => {

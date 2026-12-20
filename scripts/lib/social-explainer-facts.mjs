@@ -26,7 +26,16 @@ export const ACRONYM_ALLOWLIST = Object.freeze(new Set([
 ]));
 
 const INSTITUTION_HEADS = 'Ufficio|Dipartimento|Agenzia|Istituto|Cassa|Consiglio|Segreteria|Servizio|Ministero|Tribunale|Commissione|Autorità|Ispettorato|Fondazione|Banca|Camera|Sezione|Direzione|Amministrazione|Ente|Sportello|Cantone|Comune|Confederazione';
-const ENTITY_STOP = new Set(['che', 'e', 'ed', 'è', 'ha', 'hanno', 'può', 'possono', 'si', 'non', 'deve', 'devono', 'ti', 'ci', 'in', 'a', 'da', 'se', 'ma', 'o', 'come', 'quando', 'dove', 'chiede', 'dice', 'indica', 'prevede', 'ricorda', 'spiega']);
+const ENTITY_STOP = new Set([
+  'che', 'e', 'ed', 'è', 'ha', 'hanno', 'può', 'possono', 'si', 'non', 'deve', 'devono',
+  'ti', 'ci', 'in', 'a', 'da', 'se', 'ma', 'o', 'come', 'quando', 'dove',
+  'chiede', 'dice', 'indica', 'prevede', 'ricorda', 'spiega',
+  'un', 'una', 'uno', "un'",
+  'cerca', 'cercano', 'assume', 'assumono', 'offre', 'offrono', 'propone', 'propongono',
+  'apre', 'aprono', 'pubblica', 'pubblicano', 'paga', 'pagano', 'versa', 'versano',
+  'applica', 'applicano', 'riconosce', 'riconoscono', 'seleziona', 'selezionano',
+  'garantisce', 'rimborsa',
+]);
 
 /** Lowercase, no accents, ASCII apostrophes, single spaces: the form used to compare names. */
 export function foldText(text) {
@@ -237,7 +246,8 @@ export function extractFacts(rawText, { decorative = false } = {}) {
     for (const match of String(rawText ?? '').matchAll(entityRegex)) {
       const tail = [];
       for (const token of match[2].trim().split(/\s+/u).filter(Boolean)) {
-        if (ENTITY_STOP.has(token.toLowerCase())) break;
+        const stopWord = token.toLowerCase().replace(/^un['’].*$/u, "un'");
+        if (ENTITY_STOP.has(stopWord)) break;
         tail.push(token);
       }
       // A head alone («il Comune», «la Cassa») names nothing checkable.

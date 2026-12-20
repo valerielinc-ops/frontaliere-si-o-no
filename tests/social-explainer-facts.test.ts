@@ -96,6 +96,24 @@ describe('validateScriptFacts: facts present in the source pass', () => {
     );
     expect(result.ok).toBe(true);
   });
+
+  it('accepts a municipal employer followed by the hiring phrase', () => {
+    const result = validateScriptFacts(script(scene('Comune di Chiasso cerca un educatore.')), 'Comune di Chiasso');
+    expect(result.errors).toEqual([]);
+  });
+
+  it('keeps the existing four-word tail of a long institution name', () => {
+    expect(extractFacts('Ufficio federale per la migrazione rilascia permessi.').entities)
+      .toEqual([{ raw: 'Ufficio federale per la migrazione', key: 'ufficio federale per la migrazione' }]);
+  });
+
+  it.each(['un educatore', 'una cuoca', 'uno specialista', "un'educatrice", 'un’educatrice'])(
+    'ends the institution name before the indefinite article in «%s»',
+    (role) => {
+      expect(extractFacts(`Comune di Chiasso ${role}`).entities)
+        .toEqual([{ raw: 'Comune di Chiasso', key: 'comune di chiasso' }]);
+    },
+  );
 });
 
 describe('validateScriptFacts: anything the source does not say is rejected', () => {
@@ -121,6 +139,11 @@ describe('validateScriptFacts: anything the source does not say is rejected', ()
   it('rejects an acronym or an institution the source never names', () => {
     expect(run("Chiedi all'INPS.").unsupported).toEqual([expect.objectContaining({ type: 'sigla', claim: 'INPS' })]);
     expect(run("Scrivi all'Ufficio delle migrazioni.").unsupported).toEqual([expect.objectContaining({ type: 'ente' })]);
+  });
+
+  it('rejects an invented employer followed by the hiring phrase', () => {
+    const result = run('Ufficio delle tasse di Lugano cerca un educatore.');
+    expect(result.errors).toEqual([expect.stringMatching(/ente «Ufficio delle tasse di Lugano» .* non compare nella fonte/u)]);
   });
 
   it('rejects an invented number written in words', () => {

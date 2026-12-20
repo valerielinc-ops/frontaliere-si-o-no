@@ -1,6 +1,6 @@
 {
   "crawlerKey": "usz",
-  "assembledAt": "2026-12-19T21:08:25.925Z",
+  "assembledAt": "2026-12-20T11:24:59.071Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -85,7 +85,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:01:46.500Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-04b5ab9cf7a3",
@@ -779,7 +780,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:01:46.490Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-e4ff77476116",
@@ -1197,7 +1199,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:01:46.484Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-efabb97fc7fb",
@@ -2038,7 +2041,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:01:46.474Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-b221ecbe52a1",
@@ -3433,7 +3437,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:01:46.444Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-e0bc7ca43032",
@@ -3601,7 +3606,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:01:46.441Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-e597dd473801",
@@ -4184,7 +4190,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:01:46.427Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-bd6fed7a10aa",
@@ -4267,7 +4274,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:01:46.425Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-5b155cd448fe",
@@ -5886,7 +5894,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T21:01:46.387Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-7b3571b6d3f1",
@@ -6786,7 +6795,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:01:46.366Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-5d58bc846ae9",
@@ -6871,7 +6881,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:01:46.364Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-021bf1a70567",
@@ -7379,7 +7390,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:01:46.353Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-85be6497c578",
@@ -7554,7 +7566,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:01:46.350Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-dff01734c712",
@@ -7639,7 +7652,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:01:46.347Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-9061a432ce54",
@@ -7726,7 +7740,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:01:46.345Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-d1dfefa90303",
@@ -8277,7 +8292,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:01:46.332Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-fa768c8f0768",
@@ -8595,7 +8611,7 @@
       "slugByLocale": {
         "it": "formatore-trice-professionale-in-cure-infermieristiche-reparto-di-degenza-di-cardiologia-e-cardiochirurgia-80-100",
         "en": "vocational-trainer-in-nursing-for-the-cardiology-cardiac-surgery-inpatient-ward-80-100-universitatsspital-zurich-usz",
-        "de": "berufsbildner-in-pflege-bettenstation-kardiologie-amp-herzchirurgie-80-100-usz-ch",
+        "de": "berufsbildner-in-pflege-bettenstation-kardiologie-herzchirurgie-80-100-universitatsspital-zurich-usz-zurich",
         "fr": "formateur-trice-professionnel-le-en-soins-infirmiers-unite-d-hospitalisation-de-cardiologie-et-de-chirurgie-cardiaque-80"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -8640,8 +8656,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "berufsbildner-in-pflege-bettenstation-kardiologie-amp-herzchirurgie-80-100-usz-ch",
-        "berufsbildner-in-pflege-bettenstation-kardiologie-herzchirurgie-80-100-universitatsspital-zurich-usz-zurich"
+        "berufsbildner-in-pflege-bettenstation-kardiologie-amp-herzchirurgie-80-100-usz-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8651,7 +8666,7 @@
           "berufsbildner-in-pflege-bettenstation-kardiologie-amp-herzchirurgie-80-100-usz-ch"
         ],
         "de": [
-          "berufsbildner-in-pflege-bettenstation-kardiologie-herzchirurgie-80-100-universitatsspital-zurich-usz-zurich"
+          "berufsbildner-in-pflege-bettenstation-kardiologie-amp-herzchirurgie-80-100-usz-ch"
         ],
         "fr": [
           "berufsbildner-in-pflege-bettenstation-kardiologie-amp-herzchirurgie-80-100-usz-ch"
@@ -9976,7 +9991,7 @@
       "slug": "fellowship-clinica-in-microchirurgia-linfatica-robotica-e-biologia-lymfatica-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "it": "fellowship-clinica-in-microchirurgia-linfatica-robotica-e-biologia-lymfatica-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch",
+        "en": "clinical-fellowship-in-robotic-lymphatic-microsurgery-lymphatic-biology-80-100-universitatsspital-zurich-usz-zurich",
         "de": "clinical-fellow-in-robotic-lymphatic-microsurgery-lymphatic-biology-80-100-universitatsspital-zurich-usz-zurich",
         "fr": "bourse-clinique-en-microchirurgie-lymphatique-robotique-et-biologie-lymphatique-80-100-universitatsspital-zurich-usz"
       },
@@ -10022,15 +10037,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch",
-        "clinical-fellowship-in-robotic-lymphatic-microsurgery-lymphatic-biology-80-100-universitatsspital-zurich-usz-zurich"
+        "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch"
         ],
         "en": [
-          "clinical-fellowship-in-robotic-lymphatic-microsurgery-lymphatic-biology-80-100-universitatsspital-zurich-usz-zurich"
+          "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch"
         ],
         "de": [
           "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch"
@@ -10056,7 +10070,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:01:46.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-da35777a8ef3",
@@ -10212,7 +10227,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:01:46.285Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-b846dd0807f0",
@@ -11878,7 +11894,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:01:46.247Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-2fa7a2d30f5a",
@@ -12542,7 +12559,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:01:46.231Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-878c9ec74767",
@@ -13853,7 +13871,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:01:46.203Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-e98b2f866388",
@@ -15017,7 +15036,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:01:46.178Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-bd504350d89e",
@@ -15681,7 +15701,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:01:46.163Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-8f3e442fc8b6",
@@ -17060,7 +17081,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:01:46.127Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-848f2772007f",
@@ -17221,7 +17243,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:01:46.122Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-e13ea484bacc",
@@ -17556,7 +17579,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:01:46.110Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-215801c89cb5",
@@ -17803,7 +17827,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:01:46.102Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-54fe71c67f65",
@@ -17811,7 +17836,7 @@
       "slugByLocale": {
         "it": "automazione-degli-edifici-80-100-universitatsspital-zurich-usz-zurich-0b5d30bffa",
         "en": "building-automation-80-100-universitatsspital-zurich-usz-zurich",
-        "de": "gebaudeautomatiker-in-80-100-usz-ch",
+        "de": "gebaudeautomatiker-in-80-100-universitatsspital-zurich-usz-zurich",
         "fr": "automatisation-des-batiments-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -17863,6 +17888,9 @@
         "it": [
           "gebaudeautomatiker-in-80-100-usz-ch",
           "automazione-degli-edifici-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "de": [
+          "gebaudeautomatiker-in-80-100-usz-ch"
         ]
       },
       "firstSeenAt": "2026-09-19T23:11:10.360Z",

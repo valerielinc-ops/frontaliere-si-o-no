@@ -1,6 +1,6 @@
 {
   "crawlerKey": "equans",
-  "assembledAt": "2026-12-19T22:32:36.705Z",
+  "assembledAt": "2026-12-20T10:51:51.012Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -78,7 +78,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:30:03.521Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-8dcfd849b980",
@@ -1477,7 +1478,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T22:30:03.302Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-df55c1acd772",
@@ -2213,7 +2215,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T22:30:03.188Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-ae748291cf41",
@@ -3890,7 +3893,7 @@
       "slugByLocale": {
         "it": "general-project-manager-m-f-d-equans-switzerland-bern",
         "en": "general-project-manager-m-f-d-equans-switzerland-bern",
-        "de": "gesamtprojektleiter-w-m-d-equans-bern",
+        "de": "gesamtprojektleiter-w-m-d-equans-switzerland-bern",
         "fr": "directeur-general-de-projet-h-f-d-equans-switzerland-bern"
       },
       "company": "Equans Switzerland",
@@ -3949,7 +3952,7 @@
           "gesamtprojektleiter-w-m-d-equans-switzerland-bern"
         ],
         "de": [
-          "gesamtprojektleiter-w-m-d-equans-switzerland-bern"
+          "gesamtprojektleiter-w-m-d-equans-bern"
         ],
         "fr": [
           "gesamtprojektleiter-w-m-d-equans-switzerland-bern"
@@ -4953,7 +4956,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T22:30:02.934Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-28d8e6fa706a",
@@ -6382,7 +6386,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T22:30:02.827Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-254639194046",
@@ -6794,9 +6799,9 @@
     },
     {
       "id": "equans-f383f9d81355",
-      "slug": "servicetechniker-in-br-luftung-klima-equans-switzerland-st-gallen",
+      "slug": "tecnico-a-di-assistenza-br-ventilazione-e-climatizzazione-equans-switzerland-st-gallen",
       "slugByLocale": {
-        "it": "servicetechniker-in-br-luftung-klima-equans-switzerland-st-gallen",
+        "it": "tecnico-a-di-assistenza-br-ventilazione-e-climatizzazione-equans-switzerland-st-gallen",
         "en": "service-technician-br-ventilation-air-conditioning-equans-switzerland-st-gallen",
         "de": "servicetechniker-in-br-luftung-amp-klima-equans-st-gallen",
         "fr": "technicien-ne-de-service-br-ventilation-et-climatisation-equans-switzerland-st-gallen"
@@ -6844,11 +6849,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "servicetechniker-in-br-luftung-amp-klima-equans-st-gallen"
+        "servicetechniker-in-br-luftung-amp-klima-equans-st-gallen",
+        "servicetechniker-in-br-luftung-klima-equans-switzerland-st-gallen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "servicetechniker-in-br-luftung-amp-klima-equans-st-gallen"
+          "servicetechniker-in-br-luftung-amp-klima-equans-st-gallen",
+          "servicetechniker-in-br-luftung-klima-equans-switzerland-st-gallen"
         ],
         "en": [
           "servicetechniker-in-br-luftung-amp-klima-equans-st-gallen"
@@ -7368,7 +7375,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T22:30:02.740Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-d810a82ad465",
@@ -7780,7 +7788,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-13T22:30:02.710Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-3d1fce9368f9",
@@ -9658,12 +9667,16 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "elektroinstallateur-in-equans-chur",
-        "installatore-trice-elettrico-a-in-equans-switzerland-chur-3f1002d5f4"
+        "installatore-trice-elettrico-a-in-equans-switzerland-chur-3f1002d5f4",
+        "elektroinstallateur-in-equans-switzerland-chur"
       ],
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-equans-chur",
           "installatore-trice-elettrico-a-in-equans-switzerland-chur-3f1002d5f4"
+        ],
+        "de": [
+          "elektroinstallateur-in-equans-switzerland-chur"
         ]
       },
       "firstSeenAt": "2026-09-23T23:41:14.870Z",
@@ -9738,12 +9751,16 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "sanitarmonteur-in-equans-chur",
-        "tagliatori-sanitari-equans-switzerland-chur-9c0264f9b9"
+        "tagliatori-sanitari-equans-switzerland-chur-9c0264f9b9",
+        "sanitarmonteur-in-equans-switzerland-chur"
       ],
       "previousSlugsByLocale": {
         "it": [
           "sanitarmonteur-in-equans-chur",
           "tagliatori-sanitari-equans-switzerland-chur-9c0264f9b9"
+        ],
+        "de": [
+          "sanitarmonteur-in-equans-switzerland-chur"
         ]
       },
       "firstSeenAt": "2026-09-23T23:41:14.868Z",
@@ -9897,11 +9914,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "kaltesystemmonteur-in-equans-chur"
+        "kaltesystemmonteur-in-equans-chur",
+        "kaltesystemmonteur-in-equans-switzerland-chur"
       ],
       "previousSlugsByLocale": {
         "it": [
           "kaltesystemmonteur-in-equans-chur"
+        ],
+        "de": [
+          "kaltesystemmonteur-in-equans-switzerland-chur"
         ]
       },
       "firstSeenAt": "2026-09-23T23:41:14.864Z",
@@ -10460,11 +10481,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "luftungsmonteur-in-equans-aarau"
+        "luftungsmonteur-in-equans-aarau",
+        "luftungsmonteur-in-equans-switzerland-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
           "luftungsmonteur-in-equans-aarau"
+        ],
+        "de": [
+          "luftungsmonteur-in-equans-switzerland-aarau"
         ]
       },
       "firstSeenAt": "2026-08-27T19:57:22.101Z",

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "epi-geneve",
-  "assembledAt": "2026-12-19T22:42:48.270Z",
+  "assembledAt": "2026-12-20T10:51:06.864Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -81,7 +81,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T22:42:35.606Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epi-geneve-fdd2d572d62f",
@@ -168,7 +169,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T22:42:35.602Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epi-geneve-43d095990678",
@@ -255,7 +257,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T22:42:35.599Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epi-geneve-d9fa2d5efe90",
@@ -264,7 +267,7 @@
         "it": "un-a-maestro-a-di-laboratorio-falegnameria-spark-100-contratto-a-tempo-indeterminato-etablissements-publics-pour-l",
         "en": "a-workshop-master-carpentry-spark-100-cdi-etablissements-publics-pour-l-integration-plan-les-ouates",
         "de": "ein-werkstattmeister-schreinerei-spark-100-cdi-etablissements-publics-pour-l-integration-plan-les-ouates",
-        "fr": "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge"
+        "fr": "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-etablissements-publics-pour-l-integration-plan-les-ouates"
       },
       "company": "Établissements publics pour l'intégration",
       "companyKey": "epi-geneve",
@@ -319,15 +322,14 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-etablissements-publics-pour-l-integration-plan-les-ouates"
+          "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge"
         ],
         "it": [
           "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge"
         ]
       },
       "previousSlugs": [
-        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge",
-        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-etablissements-publics-pour-l-integration-plan-les-ouates"
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge"
       ],
       "firstSeenAt": "2026-10-20T21:12:19.127Z",
       "salaryMin": 68000,
@@ -425,7 +427,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:42:35.589Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epi-geneve-f0dbad3ce40a",
@@ -434,7 +437,7 @@
         "it": "un-assistente-socio-educativo-esa-piscina-di-rinforzo-servizio-b-80-cdi-etablissements-publics-pour-l-integration-collonge-634405eac1",
         "en": "a-socio-educational-assistant-esa-pool-of-reinforcement-service-b-80-cdi-etablissements-publics-pour-l-integration",
         "de": "fachperson-betreuung-fabe-verstarkungspool-bereich-b-80-unbefristet-etablissements-publics-pour-l-integration-collonge",
-        "fr": "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve"
+        "fr": "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-etablissements-publics-pour-l-integration"
       },
       "company": "Établissements publics pour l'intégration",
       "companyKey": "epi-geneve",
@@ -481,7 +484,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-etablissements-publics-pour-l-integration"
+          "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve"
         ],
         "it": [
           "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve",
@@ -490,8 +493,7 @@
       },
       "previousSlugs": [
         "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve",
-        "un-assistente-socio-educativo-esa-piscina-di-rinforzo-servizio-b-80-cdi-etablissements-publics-pour-l-integration",
-        "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-etablissements-publics-pour-l-integration"
+        "un-assistente-socio-educativo-esa-piscina-di-rinforzo-servizio-b-80-cdi-etablissements-publics-pour-l-integration"
       ],
       "firstSeenAt": "2026-12-03T09:16:09.646Z",
       "salaryMin": 48400,
@@ -509,7 +511,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:42:35.582Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epi-geneve-c37dfbb0a1d2",
@@ -677,7 +680,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T22:42:35.550Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

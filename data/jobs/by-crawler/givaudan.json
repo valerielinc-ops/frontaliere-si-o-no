@@ -1,6 +1,6 @@
 {
   "crawlerKey": "givaudan",
-  "assembledAt": "2026-12-19T21:41:15.335Z",
+  "assembledAt": "2026-12-20T10:53:39.078Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -84,7 +84,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T21:41:07.151Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-25c1c915e037",
@@ -92,7 +93,7 @@
       "slugByLocale": {
         "it": "specialista-naturals-m-f-d-givaudan-dubendorf",
         "en": "naturals-specialist-m-f-d-givaudan-dubendorf",
-        "de": "fachkraft-naturals-m-w-d-givaudan-dubendorf",
+        "de": "fachkraft-naturals-m-w-d-givaudan-ch",
         "fr": "specialiste-naturals-h-f-d-givaudan-dubendorf"
       },
       "company": "Givaudan",
@@ -138,7 +139,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fachkraft-naturals-m-w-d-givaudan-ch"
+        "fachkraft-naturals-m-w-d-givaudan-ch",
+        "fachkraft-naturals-m-w-d-givaudan-dubendorf"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -151,7 +153,7 @@
           "fachkraft-naturals-m-w-d-givaudan-ch"
         ],
         "de": [
-          "fachkraft-naturals-m-w-d-givaudan-ch"
+          "fachkraft-naturals-m-w-d-givaudan-dubendorf"
         ]
       },
       "firstSeenAt": "2026-12-18T02:36:04.873Z",
@@ -820,7 +822,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:41:04.745Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-c28a80656dc1",
@@ -1068,7 +1071,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:41:03.832Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-d7546834c05b",
@@ -1151,7 +1155,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T21:41:03.479Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-3d3b81e18a57",
@@ -1234,14 +1239,15 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T21:41:03.270Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-f5cd2f4fe21f",
       "slug": "footprint-tirocinante-m-wd-givaudan-vernier",
       "slugByLocale": {
         "it": "footprint-tirocinante-m-wd-givaudan-vernier",
-        "en": "footprint-intern-m-wd-givaudan-vernier",
+        "en": "footprint-intern-m-wd-givaudan-ch",
         "de": "footprint-praktikant-m-wd-givaudan-vernier",
         "fr": "footprint-stagiaire-m-wd-givaudan-vernier"
       },
@@ -1288,7 +1294,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "footprint-intern-m-wd-givaudan-ch"
+        "footprint-intern-m-wd-givaudan-ch",
+        "footprint-intern-m-wd-givaudan-vernier"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1301,7 +1308,7 @@
           "footprint-intern-m-wd-givaudan-ch"
         ],
         "en": [
-          "footprint-intern-m-wd-givaudan-ch"
+          "footprint-intern-m-wd-givaudan-vernier"
         ]
       },
       "needsRetranslation": true,
@@ -1404,7 +1411,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T21:41:02.875Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-03f9ec147252",
@@ -1570,7 +1578,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:41:02.210Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-ec0b70f6b3a6",
@@ -2163,7 +2172,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:40:59.177Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-287281cdf1ed",
@@ -2246,7 +2256,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T21:40:58.609Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-5ce034a82105",

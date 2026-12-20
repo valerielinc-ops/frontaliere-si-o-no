@@ -70,18 +70,21 @@
  *
  * Fetch outcome (issue #7897): a summary slice MAY report `lastFetchOutcome`,
  * the run's own verdict on WHY it ended up empty — `ok`, `anti_bot_block`,
- * `selector_miss`, `filtered_empty`, `connection_error`, `exhausted_retry` or
- * `feed_endpoint_unavailable`. It answers on the FIRST
+ * `selector_miss`, `filtered_empty`, `connection_error`, `exhausted_retry`,
+ * `robots_disallowed` or `feed_endpoint_unavailable`. It answers on the FIRST
  * observation the
  * question the empty-streak gate can only guess at after three days, and even
  * then only as "0 jobs, cause unknown": a source that refused the fetch, a
  * parser whose selectors stopped matching, and a source that is legitimately
  * quiet all publish the same `total: 0`. `selector_miss`/`anti_bot_block`,
- * `connection_error`, `exhausted_retry` and `feed_endpoint_unavailable` are
+ * `connection_error`, `exhausted_retry`, `robots_disallowed` and
+ * `feed_endpoint_unavailable` are
  * proof of a broken refresh, so they flag `broken` immediately and NAME the
  * cause. Early exits at the fetch boundary (`connection-level-fetch` and
  * `retryable-http-response`) preserve the previous slice, so the monitor keeps
  * the normal three-run corroboration gate and the same stale-success floor.
+ * A robots-disallowed path is a deterministic policy block: no request is
+ * made, no source zero is observed, and the monitor marks it broken immediately.
  * `connection-level-fetch` is a generic abort marker: when `lastFetchOutcome`
  * is present, that more specific outcome names the cause for diagnosis. This
  * includes response-based outcomes such as `anti_bot_block` and
@@ -1071,7 +1074,10 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
     Number.isFinite(lastSuccessAtMs) &&
     nowMs - lastSuccessAtMs > TRANSPORT_ABORT_STALE_FLOOR_MS;
   const transientFetchBoundaryAbort =
-    abortedRun && isFetchBoundaryAbortKind(abortKind) && !transportAbortOutlivedFloor;
+    abortedRun &&
+    isFetchBoundaryAbortKind(abortKind) &&
+    fetchOutcome !== 'robots_disallowed' &&
+    !transportAbortOutlivedFloor;
   // Same evidence as the #5945 filtered-empty counts, stated directly instead
   // of derived: the run fetched and parsed fine, its own filter kept nothing.
   const filteredEmptyOutcome = fetchOutcome === 'filtered_empty' && lastObservedJobs === 0;
@@ -1293,6 +1299,8 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
         ? 'lastFetchOutcome=exhausted_retry'
         : 'abortKind=retryable-http-response';
       reason = `run reported ${responseEvidence} with 0 jobs — the source returned retryable HTTP responses until the response retry budget was exhausted; look at the source response/retry behavior, not at crawler egress or selectors`;
+    } else if (fetchOutcome === 'robots_disallowed') {
+      reason = 'run reported lastFetchOutcome=robots_disallowed with 0 jobs — the configured listing path is disallowed by the source robots policy, so no request was made and no empty snapshot was observed; keep the previous slice and provide an authorized source contract';
     } else if (fetchOutcome === 'anti_bot_block') {
       reason = 'run reported lastFetchOutcome=anti_bot_block with 0 jobs — the source refused the fetch (WAF/anti-bot/IP reputation) and the selectors were never exercised; look at the fetch transport, not at the parser';
     } else if (fetchOutcome === 'selector_miss') {
@@ -1317,7 +1325,9 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
     // crawler; when the run aborted, both are the wrong place to look and the
     // source is usually still full. Say what actually happened instead.
     let abortKindDiagnosis;
-    if (fetchOutcome === 'anti_bot_block') {
+    if (fetchOutcome === 'robots_disallowed') {
+      abortKindDiagnosis = 'the configured listing path is disallowed by the source robots policy; no request was made and the previous slice remains live';
+    } else if (fetchOutcome === 'anti_bot_block') {
       abortKindDiagnosis = 'the source refused the fetch (WAF/anti-bot/IP reputation) before the selectors were exercised';
     } else if (fetchOutcome === 'selector_miss') {
       abortKindDiagnosis = 'the fetch succeeded and the parser matched nothing it used to match (selector/label drift); look at the parser config, the source is reachable';

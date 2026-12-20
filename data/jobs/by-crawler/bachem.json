@@ -1,6 +1,6 @@
 {
   "crawlerKey": "bachem",
-  "assembledAt": "2026-12-19T21:19:52.026Z",
+  "assembledAt": "2026-12-20T10:45:05.863Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -70,7 +70,8 @@
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:18:20.606Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-29d9801a54f3",
@@ -962,7 +963,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T21:18:16.980Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-959c0ea829d8",
@@ -1056,7 +1058,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-14T21:18:16.677Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-248c0b10a219",
@@ -3037,7 +3040,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T21:18:09.845Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-3d7ae5cdbc15",
@@ -3396,7 +3400,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-12T21:18:08.457Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-f91a386a6701",
@@ -3492,7 +3497,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-21T21:18:08.114Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-e21c7801d623",
@@ -3861,7 +3867,7 @@
       "slug": "senior-capex-controller-a-100-bachem-bubendorf",
       "slugByLocale": {
         "it": "senior-capex-controller-a-100-bachem-bubendorf",
-        "en": "senior-capex-controller-a-100-bachem-bubendorf",
+        "en": "senior-capex-controller-m-f-full-time-bachem-ag-bubendorf",
         "de": "senior-capex-controller-a-100-bachem-bubendorf",
         "fr": "controleur-principal-du-capex-a-100-bachem-ag-bubendorf"
       },
@@ -3909,11 +3915,11 @@
       "previousSlugs": [
         "controleur-principal-capex-a-100-bachem-ag-bubendorf",
         "senior-capex-controller-a-100-bachem-ag-bubendorf",
-        "senior-capex-controller-m-f-full-time-bachem-ag-bubendorf"
+        "senior-capex-controller-a-100-bachem-bubendorf"
       ],
       "previousSlugsByLocale": {
         "en": [
-          "senior-capex-controller-m-f-full-time-bachem-ag-bubendorf"
+          "senior-capex-controller-a-100-bachem-bubendorf"
         ],
         "fr": [
           "controleur-principal-capex-a-100-bachem-ag-bubendorf",
@@ -4463,7 +4469,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T21:18:04.485Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-ddc44bfde708",
@@ -4824,7 +4831,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:18:03.170Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-884f419cae46",
@@ -5001,7 +5009,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:18:02.427Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-5702cf0f22ad",
@@ -5184,7 +5193,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-19T21:18:01.758Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-661420a19b7a",
@@ -5360,7 +5370,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:18:01.072Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-dd72411e645f",

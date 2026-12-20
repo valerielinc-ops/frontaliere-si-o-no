@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ksw",
-  "assembledAt": "2026-12-19T21:27:25.967Z",
+  "assembledAt": "2026-12-20T11:02:15.488Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -174,7 +174,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:14.686Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-88fb36ab4dc0",
@@ -703,7 +704,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:14.685Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-0f2d1493a5c6",
@@ -1567,7 +1569,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:27:14.682Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-9c6bacd8658f",
@@ -1667,7 +1670,7 @@
       "slugByLocale": {
         "it": "projektmitarbeiterin-projektmitarbeiter-kantonsspital-winterthur-ksw-winterthur",
         "en": "project-employee-project-employee-kantonsspital-winterthur-ksw-winterthur",
-        "de": "projektmitarbeiterin-projektmitarbeiter-kantonsspital-winterthur-ksw-winterthur",
+        "de": "projektmitarbeiterin-projektmitarbeiter-ksw-ch",
         "fr": "collaboratrice-collaborateur-de-projet-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
@@ -1727,7 +1730,7 @@
           "projektmitarbeiterin-projektmitarbeiter-kantonsspital-winterthur-ksw-winterthur"
         ],
         "de": [
-          "projektmitarbeiterin-projektmitarbeiter-ksw-ch"
+          "projektmitarbeiterin-projektmitarbeiter-kantonsspital-winterthur-ksw-winterthur"
         ]
       },
       "firstSeenAt": "2026-12-19T00:58:12.051Z",
@@ -2482,7 +2485,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:14.680Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-7b48cd9262c5",
@@ -2819,7 +2823,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T21:27:14.680Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-73d184dd34ff",
@@ -3157,7 +3162,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:14.679Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-1e8de8504d81",
@@ -3976,7 +3982,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:14.677Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-3cdaa8f98de5",
@@ -4060,7 +4067,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T21:27:14.677Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-fe96becf6a4e",
@@ -4226,7 +4234,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T21:27:14.676Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-0bff13df3a71",
@@ -4395,7 +4404,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:14.676Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-32472c1deb5b",
@@ -4479,7 +4489,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:27:14.676Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-ea727fdb3fba",
@@ -4560,7 +4571,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:14.675Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-366ac03cb11b",
@@ -4644,7 +4656,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:27:14.675Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-5dd19e908b12",
@@ -4729,7 +4742,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T21:27:14.675Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-9607ca5fe6dd",
@@ -4813,7 +4827,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:14.675Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-231da04a7cd9",
@@ -5067,7 +5082,7 @@
       "slugByLocale": {
         "it": "recruiter-hr-per-le-professioni-infermieristiche-kantonsspital-winterthur-ksw-winterthur",
         "en": "hr-recruiter-for-nursing-professions-kantonsspital-winterthur-ksw-winterthur",
-        "de": "hr-recruiter-in-pflegeberufe-kantonsspital-winterthur-ksw-winterthur",
+        "de": "hr-recruiter-in-pflegeberufe-ksw-ch",
         "fr": "recruteur-ou-recruteuse-rh-pour-les-metiers-des-soins-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
@@ -5113,7 +5128,8 @@
       "requirementsByLocale": {},
       "department": "HR Beratung",
       "previousSlugs": [
-        "hr-recruiter-in-pflegeberufe-ksw-ch"
+        "hr-recruiter-in-pflegeberufe-ksw-ch",
+        "hr-recruiter-in-pflegeberufe-kantonsspital-winterthur-ksw-winterthur"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5126,7 +5142,7 @@
           "hr-recruiter-in-pflegeberufe-ksw-ch"
         ],
         "de": [
-          "hr-recruiter-in-pflegeberufe-ksw-ch"
+          "hr-recruiter-in-pflegeberufe-kantonsspital-winterthur-ksw-winterthur"
         ]
       },
       "firstSeenAt": "2026-12-18T01:44:17.119Z",
@@ -5406,7 +5422,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:14.674Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-3686608b96aa",
@@ -5810,7 +5827,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:27:14.673Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-c88f6e658a66",
@@ -6829,7 +6847,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:27:14.669Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-0399bb8ba325",
@@ -6913,7 +6932,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:14.668Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-78adfaec8946",
@@ -7163,7 +7183,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:27:14.667Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-172a00e982a3",

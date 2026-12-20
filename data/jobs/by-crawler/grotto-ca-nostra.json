@@ -1,6 +1,6 @@
 {
   "crawlerKey": "grotto-ca-nostra",
-  "assembledAt": "2026-12-20T09:13:43.809Z",
+  "assembledAt": "2026-12-20T10:55:08.958Z",
   "runId": "179775762529962627",
   "jobs": [
     {
@@ -217,7 +217,8 @@
       "addressLocality": "Brione sopra Minusio / Magadino",
       "streetAddress": "Brione sopra Minusio / Magadino",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grotto-ca-nostra-7c028891ff2b87be",
@@ -300,7 +301,7 @@
       "slugByLocale": {
         "it": "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino",
         "en": "runner-dish-service-part-time-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
-        "de": "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino",
+        "de": "runner-servizio-piatti-teilzeit-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
         "fr": "runner-servizio-piatti-temps-partiel-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino"
       },
       "company": "Grotto Ca’ Nostra / Ristorante Cento",
@@ -340,6 +341,9 @@
         ],
         "fr": [
           "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ],
+        "de": [
+          "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino"
         ]
       },
       "firstSeenAt": "2026-12-19T09:15:16.151Z",
@@ -364,7 +368,11 @@
       "addressLocality": "Brione sopra Minusio / Magadino",
       "streetAddress": "Brione sopra Minusio / Magadino",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugs": [
+        "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino"
+      ]
     },
     {
       "id": "grotto-ca-nostra-cdd1c4d24862de6e",

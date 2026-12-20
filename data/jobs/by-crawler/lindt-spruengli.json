@@ -1,6 +1,6 @@
 {
   "crawlerKey": "lindt-spruengli",
-  "assembledAt": "2026-12-19T22:45:17.424Z",
+  "assembledAt": "2026-12-20T11:03:01.467Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -248,7 +248,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:43:50.761Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindt-spruengli-5310434cf717",
@@ -419,7 +420,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:43:49.893Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindt-spruengli-cb26f372c283",
@@ -500,7 +502,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T22:43:49.498Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindt-spruengli-1969af39551e",
@@ -584,7 +587,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T22:43:49.097Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindt-spruengli-81d08db03cec",
@@ -762,7 +766,7 @@
       "slugByLocale": {
         "it": "operatore-operatrice-di-avvolgitrici-lindt-sprungli-kilchberg",
         "en": "winding-machine-operator-lindt-sprungli-kilchberg",
-        "de": "wickelmaschinenfuhrer-in-lindt-sprungli-kilchberg",
+        "de": "wickelmaschinenfuhrer-in-lindt-spruengli-kilchberg",
         "fr": "conducteur-conductrice-de-machines-a-bobiner-lindt-sprungli-kilchberg"
       },
       "company": "Lindt & Sprüngli",
@@ -824,7 +828,7 @@
           "wickelmaschinenfuhrer-in-lindt-sprungli-kilchberg"
         ],
         "de": [
-          "wickelmaschinenfuhrer-in-lindt-spruengli-kilchberg"
+          "wickelmaschinenfuhrer-in-lindt-sprungli-kilchberg"
         ]
       },
       "firstSeenAt": "2026-12-18T23:44:47.858Z",
@@ -1268,7 +1272,7 @@
       "slugByLocale": {
         "it": "responsabile-del-servizio-esterno-lindt-sprungli-kilchberg",
         "en": "head-of-field-sales-lindt-sprungli-kilchberg",
-        "de": "leiter-in-aussendienst-lindt-sprungli-kilchberg",
+        "de": "leiter-in-aussendienst-lindt-spruengli-kilchberg",
         "fr": "responsable-du-service-exterieur-lindt-sprungli-kilchberg"
       },
       "company": "Lindt & Sprüngli",
@@ -1330,7 +1334,7 @@
           "leiter-in-aussendienst-lindt-spruengli-kilchberg"
         ],
         "de": [
-          "leiter-in-aussendienst-lindt-spruengli-kilchberg"
+          "leiter-in-aussendienst-lindt-sprungli-kilchberg"
         ]
       },
       "firstSeenAt": "2026-12-18T23:44:45.251Z",
@@ -1433,7 +1437,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:43:45.188Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindt-spruengli-9d8be6b4f5da",
@@ -1525,7 +1530,7 @@
       "slugByLocale": {
         "it": "lindt-chocolate-consulente-40-60-lindt-sprungli-olten",
         "en": "lindt-chocolate-advisor-40-60-lindt-spruengli-olten",
-        "de": "lindt-chocolate-advisor-40-60-lindt-sprungli-olten",
+        "de": "lindt-chocolate-advisor-40-60-lindt-spruengli-olten",
         "fr": "lindt-chocolate-conseiller-40-60-lindt-sprungli-olten"
       },
       "company": "Lindt & Sprüngli",
@@ -1579,11 +1584,12 @@
           "lindt-chocolate-advisor-40-60-lindt-spruengli-olten"
         ],
         "de": [
-          "lindt-chocolate-advisor-40-60-lindt-spruengli-olten"
+          "lindt-chocolate-advisor-40-60-lindt-sprungli-olten"
         ]
       },
       "previousSlugs": [
-        "lindt-chocolate-advisor-40-60-lindt-spruengli-olten"
+        "lindt-chocolate-advisor-40-60-lindt-spruengli-olten",
+        "lindt-chocolate-advisor-40-60-lindt-sprungli-olten"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:44:43.518Z",
@@ -1685,7 +1691,8 @@
         "en": [
           "plant-operator-lindt-spruengli-altendorf"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "lindt-spruengli-13baa33c0f8d",
@@ -2023,7 +2030,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-03T22:43:42.399Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

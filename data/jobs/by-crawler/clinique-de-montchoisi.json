@@ -1,6 +1,6 @@
 {
   "crawlerKey": "clinique-de-montchoisi",
-  "assembledAt": "2026-12-19T22:59:17.187Z",
+  "assembledAt": "2026-12-20T10:46:11.862Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -92,7 +92,7 @@
         "it": "cm-assc-clinique-de-montchoisi",
         "en": "cm-assc-clinique-de-montchoisi",
         "de": "cm-assc-clinique-de-montchoisi",
-        "fr": "cm-assc-clinique-de-montchoisi-lausanne"
+        "fr": "cm-assc-clinique-de-montchoisi"
       },
       "company": "Clinique de Montchoisi",
       "companyKey": "clinique-de-montchoisi",
@@ -163,7 +163,7 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "cm-assc-clinique-de-montchoisi"
+          "cm-assc-clinique-de-montchoisi-lausanne"
         ]
       },
       "firstSeenAt": "2026-11-13T09:29:22.840Z",
@@ -182,7 +182,10 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T22:59:08.031Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugs": [
+        "cm-assc-clinique-de-montchoisi-lausanne"
+      ]
     },
     {
       "id": "clinique-de-montchoisi-dbca8b487d9c",
@@ -264,7 +267,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T22:59:08.029Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "clinique-de-montchoisi-2360b7193f9b",
@@ -369,7 +373,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T22:59:08.026Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

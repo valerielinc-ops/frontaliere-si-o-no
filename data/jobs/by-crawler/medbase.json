@@ -1,6 +1,6 @@
 {
   "crawlerKey": "medbase",
-  "assembledAt": "2026-12-19T22:53:55.405Z",
+  "assembledAt": "2026-12-20T11:06:11.797Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -4684,7 +4684,8 @@
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:51:59.529Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-23cab34cefb7",
@@ -5032,7 +5033,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:51:57.973Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-bb7f873bb23b",
@@ -5219,7 +5221,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T22:51:57.237Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-088d6474c63c",
@@ -6294,7 +6297,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:51:52.632Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-6b85c47a1d6b",
@@ -6640,7 +6644,8 @@
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:51:51.117Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-7f1ccf373186",
@@ -6810,7 +6815,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:51:50.361Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-add82a408db4",
@@ -6894,7 +6900,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:51:49.994Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-94044704ebd3",
@@ -6978,7 +6985,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:51:49.623Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-7de0fc137674",
@@ -7065,7 +7073,8 @@
       "streetAddress": "Volketswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:51:49.234Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-a506873eec1e",
@@ -7234,7 +7243,8 @@
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:51:48.482Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-8536594fce77",
@@ -7505,7 +7515,8 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:51:47.343Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-333e767a1538",
@@ -7843,7 +7854,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:51:45.856Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:45.856Z"
+      "firstSeenAt": "2026-12-19T22:51:45.856Z",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-c483a8da8132",
@@ -8205,12 +8217,12 @@
     },
     {
       "id": "medbase-cc1eaf755d08",
-      "slug": "apotheker-in-a-60-100-mit-bab-medbase-ch",
+      "slug": "farmacista-a-60-100-con-bab-medbase-zurich",
       "slugByLocale": {
         "de": "apotheker-in-a-60-100-mit-bab-medbase-ch",
-        "it": "apotheker-in-a-60-100-mit-bab-medbase-ch",
-        "en": "apotheker-in-a-60-100-mit-bab-medbase-ch",
-        "fr": "apotheker-in-a-60-100-mit-bab-medbase-ch"
+        "it": "farmacista-a-60-100-con-bab-medbase-zurich",
+        "en": "pharmacist-a-60-100-with-bab-medbase-zurich",
+        "fr": "pharmacien-ne-a-60-100-avec-bab-medbase-zurich"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -8273,7 +8285,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:51:44.016Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:44.016Z"
+      "firstSeenAt": "2026-12-19T22:51:44.016Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apotheker-in-a-60-100-mit-bab-medbase-ch"
+        ],
+        "en": [
+          "apotheker-in-a-60-100-mit-bab-medbase-ch"
+        ],
+        "fr": [
+          "apotheker-in-a-60-100-mit-bab-medbase-ch"
+        ]
+      },
+      "previousSlugs": [
+        "apotheker-in-a-60-100-mit-bab-medbase-ch"
+      ]
     },
     {
       "id": "medbase-e824658ef040",
@@ -8442,12 +8468,12 @@
     },
     {
       "id": "medbase-a379504dc941",
-      "slug": "apotheker-in-mit-bab-80-100-medbase-ch",
+      "slug": "farmacista-con-bab-80-100-medbase-oensingen",
       "slugByLocale": {
         "de": "apotheker-in-mit-bab-80-100-medbase-ch",
-        "it": "apotheker-in-mit-bab-80-100-medbase-ch",
-        "en": "apotheker-in-mit-bab-80-100-medbase-ch",
-        "fr": "apotheker-in-mit-bab-80-100-medbase-ch"
+        "it": "farmacista-con-bab-80-100-medbase-oensingen",
+        "en": "pharmacist-with-bab-80-100-medbase-oensingen",
+        "fr": "pharmacien-ne-avec-bab-80-100-medbase-oensingen"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -8510,7 +8536,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:51:42.854Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:42.854Z"
+      "firstSeenAt": "2026-12-19T22:51:42.854Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apotheker-in-mit-bab-80-100-medbase-ch"
+        ],
+        "en": [
+          "apotheker-in-mit-bab-80-100-medbase-ch"
+        ],
+        "fr": [
+          "apotheker-in-mit-bab-80-100-medbase-ch"
+        ]
+      },
+      "previousSlugs": [
+        "apotheker-in-mit-bab-80-100-medbase-ch"
+      ]
     },
     {
       "id": "medbase-221a332113b0",
@@ -8607,7 +8647,8 @@
         "fr": [
           "medizinische-praxisassistenz-a-50-80-winterthur-brunngasse-medbase-ch"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "medbase-2f04e6d3ea5e",
@@ -8693,7 +8734,8 @@
       "streetAddress": "Gampelen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:51:42.108Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-b5825a90149b",
@@ -8872,7 +8914,8 @@
         "fr": [
           "praktikum-schulisch-organisierte-grundbildung-2027-mpa-efz-medbase-ch"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "medbase-2176d58cb0b4",
@@ -9295,7 +9338,8 @@
         "en": [
           "assistant-e-medical-e-chef-fe-tous-genres-80-100-medbase-ch"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "medbase-1707381f5759",
@@ -9593,7 +9637,8 @@
         "fr": [
           "medizinische-praxisassistentin-medizinischer-praxisassistent-a-100-medbase-ch"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "medbase-c7494f6a96ef",
@@ -9946,7 +9991,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:51:36.930Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-02T13:39:48.727Z"
+      "firstSeenAt": "2026-09-02T13:39:48.727Z",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-9223ec7f4e04",
@@ -10052,7 +10098,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T22:51:36.568Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-fb2ff8729db4",
@@ -10132,7 +10179,8 @@
         "en": [
           "assistant-e-medical-e-tous-genres-80-medbase-ch"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "medbase-89ccbd448894",
@@ -10316,7 +10364,7 @@
       "slugByLocale": {
         "it": "massaggiatore-trice-medicale-medbase-wil",
         "en": "medical-massage-therapist-medbase-wil",
-        "de": "medizinische-r-masseur-in-a-20-40-medbase-ch",
+        "de": "medizinische-r-masseur-in-a-20-40-medbase-wil",
         "fr": "masseur-euse-medical-e-medbase-wil"
       },
       "company": "Medbase",
@@ -10363,7 +10411,8 @@
       "previousSlugsByLocale": {
         "de": [
           "medizinische-masseur-in-medbase-ch",
-          "medizinische-masseur-in-medbase-wil"
+          "medizinische-masseur-in-medbase-wil",
+          "medizinische-r-masseur-in-a-20-40-medbase-ch"
         ],
         "it": [
           "medizinische-masseur-in-medbase-ch",
@@ -10583,7 +10632,8 @@
         "fr": [
           "medizinische-praxisassistenz-a-80-100-zurich-oerlikon-medbase-ch"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "medbase-558706a71dc6",
@@ -10674,11 +10724,11 @@
     },
     {
       "id": "medbase-414bbc086f99",
-      "slug": "medizinische-leitung-medical-center-a-80-100-medbase-ch",
+      "slug": "medical-director-medical-center-a-80-100-medbase-frauenfeld",
       "slugByLocale": {
         "de": "medizinische-leitung-medical-center-a-80-100-medbase-ch",
-        "it": "medizinische-leitung-medical-center-a-80-100-medbase-ch",
-        "en": "medizinische-leitung-medical-center-a-80-100-medbase-ch",
+        "it": "medical-director-medical-center-a-80-100-medbase-frauenfeld",
+        "en": "medical-director-medical-center-a-80-100-medbase-frauenfeld",
         "fr": "directeur-medical-centre-medical-a-80-100-medbase-frauenfeld"
       },
       "company": "Medbase",
@@ -10746,8 +10796,17 @@
       "previousSlugsByLocale": {
         "fr": [
           "medizinische-leitung-medical-center-a-80-100-medbase-ch"
+        ],
+        "it": [
+          "medizinische-leitung-medical-center-a-80-100-medbase-ch"
+        ],
+        "en": [
+          "medizinische-leitung-medical-center-a-80-100-medbase-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "medizinische-leitung-medical-center-a-80-100-medbase-ch"
+      ]
     },
     {
       "id": "medbase-30fe4adb77b5",
@@ -10830,7 +10889,8 @@
         "fr": [
           "medizinische-praxisassistenz-mpa-a-100-baden-medbase-ch"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "medbase-dcdfa8781d76",
@@ -10913,7 +10973,8 @@
         "en": [
           "assistant-e-medical-e-tous-genres-80-100-medbase-ch"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "medbase-d3135f099799",
@@ -11180,13 +11241,14 @@
         "fr": [
           "fachfrau-fachmann-apotheke-a-efz-80-100-medbase-ch"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "medbase-e63e25b79736",
       "slug": "farmacista-a-50-medbase-basel",
       "slugByLocale": {
-        "de": "apotheker-in-a-50-medbase-ch",
+        "de": "apotheker-in-a-50-medbase-basel",
         "it": "farmacista-a-50-medbase-basel",
         "en": "pharmacist-a-50-medbase-basel",
         "fr": "pharmacien-ne-a-50-medbase-basel"
@@ -11262,8 +11324,15 @@
         ],
         "fr": [
           "apotheker-in-a-50-medbase-ch"
+        ],
+        "de": [
+          "apotheker-in-a-50-medbase-ch"
         ]
-      }
+      },
+      "needsRetranslation": true,
+      "previousSlugs": [
+        "apotheker-in-a-50-medbase-ch"
+      ]
     },
     {
       "id": "medbase-7f22adb4ca6d",
@@ -11614,7 +11683,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:51:29.964Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-4ca84a8d7e92",
@@ -11711,7 +11781,8 @@
         "fr": [
           "medizinische-praxisassistenz-kardiologie-a-80-100-medbase-ch"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "medbase-a355712f9f21",
@@ -11815,7 +11886,7 @@
       "id": "medbase-4c7c738733c4",
       "slug": "farmacista-a-80-100-medbase-uster-ost-apo",
       "slugByLocale": {
-        "de": "apotheker-in-a-80-100-medbase-ch",
+        "de": "apotheker-in-a-80-100-medbase-uster-ost-apo",
         "it": "farmacista-a-80-100-medbase-uster-ost-apo",
         "en": "pharmacist-a-80-100-medbase-uster-ost-apo",
         "fr": "pharmacien-ne-a-80-100-medbase-uster-ost-apo"
@@ -11891,8 +11962,15 @@
         ],
         "fr": [
           "apotheker-in-a-80-100-medbase-ch"
+        ],
+        "de": [
+          "apotheker-in-a-80-100-medbase-ch"
         ]
-      }
+      },
+      "needsRetranslation": true,
+      "previousSlugs": [
+        "apotheker-in-a-80-100-medbase-ch"
+      ]
     },
     {
       "id": "medbase-d336521f66e5",
@@ -12245,7 +12323,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:51:27.374Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-abb50a9b0301",
@@ -13887,7 +13966,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://medbase.wd502.myworkdayjobs.com/en-us/medbase_jobs/job/winterthur/medizinische-praxisassistenz--a--80---100-_jr07759",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:52:19.028Z"
+      "crawlerMissAt": "2026-12-19T22:52:19.028Z",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-62eda965ba78",
@@ -14242,7 +14322,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://medbase.wd502.myworkdayjobs.com/en-us/medbase_jobs/job/oensingen/fachfrau---fachmann-apotheke--a--efz-60-_jr07855",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:52:19.028Z"
+      "crawlerMissAt": "2026-12-19T22:52:19.028Z",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-87d3c499d39a",
@@ -14425,7 +14506,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://medbase.wd502.myworkdayjobs.com/en-us/medbase_jobs/job/wetzikon/medizinische-praxisassistenz--a--80-100-_jr07406",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:52:19.028Z"
+      "crawlerMissAt": "2026-12-19T22:52:19.028Z",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-1a0765f70b93",
@@ -14778,7 +14860,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://medbase.wd502.myworkdayjobs.com/en-us/medbase_jobs/job/amriswil/medizinische-praxisassistenz--a--80-100-_jr07944",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:52:19.028Z"
+      "crawlerMissAt": "2026-12-19T22:52:19.028Z",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-7153a2217933",
@@ -14865,7 +14948,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://medbase.wd502.myworkdayjobs.com/en-us/medbase_jobs/job/wil/medizinische-praxisassistenz--a--60-100----wil_jr07968",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:52:19.028Z"
+      "crawlerMissAt": "2026-12-19T22:52:19.028Z",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-00696c709605",
@@ -15009,7 +15093,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://medbase.wd502.myworkdayjobs.com/en-us/medbase_jobs/job/reinach/apotheker-in--a--80-100-_jr08032",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:52:19.028Z"
+      "crawlerMissAt": "2026-12-19T22:52:19.028Z",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-8aec3521c42b",
@@ -15271,7 +15356,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://medbase.wd502.myworkdayjobs.com/en-us/medbase_jobs/job/lausanne/assistante-en-pharmacie--tous-genres--80---100-_jr08031",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:52:19.028Z"
+      "crawlerMissAt": "2026-12-19T22:52:19.028Z",
+      "needsRetranslation": true
     },
     {
       "id": "medbase-e6a039cb6d92",

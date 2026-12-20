@@ -1,6 +1,6 @@
 {
   "crawlerKey": "posta-svizzera-centro-regionale",
-  "assembledAt": "2026-12-19T22:34:10.393Z",
+  "assembledAt": "2026-12-20T11:11:48.434Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -82,7 +82,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-26T10:12:04.446Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-logisticiennelogisticien%e2%80%afafp-vaud/73823-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-logisticiennelogisticien%e2%80%afafp-vaud/73823-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-de-logisticiennelogisticien-CFC%E2%80%AFDistribution-mixte-%E2%80%AF-Vaud/74046-fr_FR",
@@ -815,7 +816,8 @@
       "streetAddress": "Colombier NE",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-logisticiennelogisticien%e2%80%afafp-neuch%c3%a2tel/74037-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-logisticiennelogisticien%e2%80%afafp-neuch%c3%a2tel/74037-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-de-gestionnaire-de-commerce-de-d%C3%A9tail-CFC%E2%80%AF-Neuch%C3%A2tel/74008-fr_FR",
@@ -896,7 +898,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T13:47:51.005Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-gestionnaire-de-commerce-de-d%c3%a9tail-cfc%e2%80%af-neuch%c3%a2tel/74008-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-gestionnaire-de-commerce-de-d%c3%a9tail-cfc%e2%80%af-neuch%c3%a2tel/74008-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-de-gestionnaire-de-commerce-de-d%C3%A9tail-CFC%E2%80%AF-Gen%C3%A8ve/74005-fr_FR",
@@ -977,7 +980,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-12T13:06:41.825Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-gestionnaire-de-commerce-de-d%c3%a9tail-cfc%e2%80%af-gen%c3%a8ve/74005-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-gestionnaire-de-commerce-de-d%c3%a9tail-cfc%e2%80%af-gen%c3%a8ve/74005-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-d'agenteagent-relation-client-CFC%E2%80%AF-Berne-%28francophone%29/74003-fr_FR",
@@ -1058,7 +1062,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-13T22:00:30.262Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-d'agenteagent-relation-client-cfc%e2%80%af-berne-%28francophone%29/74003-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-d'agenteagent-relation-client-cfc%e2%80%af-berne-%28francophone%29/74003-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-d'employ%C3%A9eemploy%C3%A9-de-commerce-CFC-way-up-Services-et-administration%E2%80%AF-%E2%80%AFVaud/73909-fr_FR",
@@ -1708,7 +1713,8 @@
       "streetAddress": "Lausanne, Prilly, Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-gestionnaire-de-commerce-de-d%c3%a9tail-cfc%e2%80%af-vaud/74010-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-de-gestionnaire-de-commerce-de-d%c3%a9tail-cfc%e2%80%af-vaud/74010-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-de-logisticiennelogisticien-CFC%E2%80%AFDistribution-mixte-%E2%80%AF-Fribourg-%28francophone%29/73777-fr_FR",
@@ -1870,7 +1876,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-06T21:58:16.485Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-d'agenteagent-relation-client-cfc%e2%80%af-fribourg-%28francophone%29/73820-fr_fr"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprentissage-d'agenteagent-relation-client-cfc%e2%80%af-fribourg-%28francophone%29/73820-fr_fr",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprentissage-d'employ%C3%A9eemploy%C3%A9-de-commerce-CFC-Banque%E2%80%AF-%E2%80%AF-Fribourg-%28francophone%29/73862-fr_FR",
@@ -2193,7 +2200,8 @@
       "streetAddress": "Cadenazzo",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-addettao-in-logistica-cfp/73963-it_it"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-addettao-in-logistica-cfp/73963-it_it",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprendistato-come-impiegata-o-in-logistica-AFC-Distribuzione-Recapito-misto-%28lettere-e-pacchi%29/73955-it_IT",
@@ -2280,7 +2288,8 @@
       "streetAddress": "Arbedo",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-impiegata-o-in-logistica-afc-distribuzione-recapito-misto-%28lettere-e-pacchi%29/73955-it_it"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-impiegata-o-in-logistica-afc-distribuzione-recapito-misto-%28lettere-e-pacchi%29/73955-it_it",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprendistato-come-impiegataimpiegato-del-commercio-al-dettaglio-AFC/73968-it_IT",
@@ -2358,7 +2367,8 @@
       "streetAddress": "Chiasso, Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-impiegataimpiegato-del-commercio-al-dettaglio-afc/73968-it_it"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-impiegataimpiegato-del-commercio-al-dettaglio-afc/73968-it_it",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprendistato-come-impiegataimpiegato-del-commercio-al-dettaglio-AFC/73966-it_IT",
@@ -2440,7 +2450,8 @@
         "it": {
           "apprendistato-come-impiegata-impiegato-del-commercio-al-dettaglio-afc-post": "TI"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprendistato-come-operatriceoperatore-per-la-comunicazione-con-la-clientela-AFC/74002-it_IT",
@@ -2580,7 +2591,8 @@
       "firstSeenAt": "2026-10-29T09:59:21.517Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-informatica-o-afc-sviluppo-di-applicazioni/74000-it_it"
+      "sourceIdentity": "url:https://job.post.ch/default/job/apprendistato-come-informatica-o-afc-sviluppo-di-applicazioni/74000-it_it",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Apprendistato-come-impiegata-o-di-commercio-AFC-Banca/73995-it_IT",
@@ -2756,9 +2768,9 @@
         "de": "Lehre als Logistiker:in EFZ Distribution gemischte Zustellung (Briefe und Pakete)",
         "fr": "Apprentissage de logisticien·ne CFC en distribution, distribution mixte (lettres et colis)"
       },
-      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
+      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a",
       "slugByLocale": {
-        "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
+        "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a",
         "en": "teaching-as-a-logistician-mixed-delivery-letters-and-packages-in-efz-distribution-die-schweizerische-post-solothurn",
         "de": "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
         "fr": "enseignement-en-tant-que-logisticien-livraison-mixte-lettres-et-colis-dans-efz-distribution-die-schweizerische-4e738e"
@@ -2783,12 +2795,14 @@
       "previousSlugsByLocale": {
         "it": [
           "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a"
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a",
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische"
         ]
       },
       "previousSlugs": [
         "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a"
+        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a",
+        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische"
       ],
       "id": "posta-svizzera-centro-regionale-a580e7f121f8",
       "salaryMin": 57500,
@@ -3065,7 +3079,8 @@
         "it": {
           "lehre-als-automatikmonteur-in-efz-post": "ZH"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-gemischte-Zustellung-%28Briefe-und-Pakete%29/74014-de_DE",
@@ -3299,7 +3314,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/74017-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/74017-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-gemischte-Zustellung-%28Briefe-und-Pakete%29/74016-de_DE",
@@ -3648,9 +3664,9 @@
         "de": "Lehre als Logistiker:in EFZ Distribution gemischte Zustellung (Briefe und Pakete)",
         "fr": "Apprentissage de logisticien·ne CFC, distribution avec tournée mixte (lettres et colis)"
       },
-      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
+      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e",
       "slugByLocale": {
-        "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
+        "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e",
         "en": "teaching-as-a-logistician-mixed-delivery-letters-and-packages-in-efz-distribution-die-schweizerische-post-buchs-ag",
         "de": "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
         "fr": "enseignement-en-tant-que-logisticien-livraison-mixte-lettres-et-paquets-dans-efz-distribution-die-schweizerische-post"
@@ -3675,12 +3691,14 @@
       "previousSlugsByLocale": {
         "it": [
           "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e"
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e",
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische"
         ]
       },
       "previousSlugs": [
         "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e"
+        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e",
+        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische"
       ],
       "id": "posta-svizzera-centro-regionale-5fe62367bba2",
       "salaryMin": 52000,
@@ -4835,7 +4853,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-11T23:19:01.011Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration/73989-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration/73989-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Kaufmann-frau-EFZ-Way-up-Dienstleistung-und-Administration/73986-de_DE",
@@ -4913,7 +4932,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-11T23:19:01.011Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration/73986-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration/73986-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Kaufmann-frau-EFZ-Way-up-Dienstleistung-und-Administration/73984-de_DE",
@@ -4995,7 +5015,8 @@
         "it": {
           "lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration-post": "AG"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Kaufmann-frau-EFZ-Way-up-Dienstleistung-und-Administration/73985-de_DE",
@@ -5073,7 +5094,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-11T23:19:01.011Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration/73985-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-kaufmann-frau-efz-way-up-dienstleistung-und-administration/73985-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EBA-%28Sortierzentrum-oder-Inhouse-in-einem-Distributionsgebiet%29/73961-de_DE",
@@ -6265,7 +6287,8 @@
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/73956-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/73956-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-gemischte-Zustellung-%28Briefe-und-Pakete%29/73969-de_DE",
@@ -6343,7 +6366,8 @@
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/73969-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/73969-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Fachmann-frau-Kundendialog-EFZ/73882-de_DE",
@@ -6421,7 +6445,8 @@
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-fachmann-frau-kundendialog-efz/73882-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-fachmann-frau-kundendialog-efz/73882-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-Paketzustellung/73896-de_DE",
@@ -6513,7 +6538,8 @@
       "streetAddress": "Urdorf",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-paketzustellung/73896-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-paketzustellung/73896-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-gemischte-Zustellung-%28Briefe-und-Pakete%29/73924-de_DE",
@@ -6595,7 +6621,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/73924-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/73924-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Logistikerin-EFZ-Distribution-gemischte-Zustellung-%28Briefe-und-Pakete%29/74625-de_DE",
@@ -6683,7 +6710,8 @@
       "streetAddress": "Adligenswil",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/74625-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/lehre-als-logistikerin-efz-distribution-gemischte-zustellung-%28briefe-und-pakete%29/74625-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Lehre-als-Automatikerin-EFZ/73853-de_DE",
@@ -7526,7 +7554,8 @@
       "streetAddress": "Soletta",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://job.post.ch/default/job/zustellerin-briefe-und-pakete/74665-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/zustellerin-briefe-und-pakete/74665-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75332-de_DE",
@@ -7712,7 +7741,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-09-23T13:57:56.331Z",
-      "sourceIdentity": "url:https://job.post.ch/default/job/zustellerin-pakete/75088-de_de"
+      "sourceIdentity": "url:https://job.post.ch/default/job/zustellerin-pakete/75088-de_de",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75328-de_DE",
@@ -8853,7 +8883,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-26T10:00:31.794Z"
+      "firstSeenAt": "2026-11-26T10:00:31.794Z",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/DevOps-Engineer-Billing/75239-de_DE",
@@ -10289,7 +10320,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-31T17:19:19.415Z"
+      "firstSeenAt": "2026-08-31T17:19:19.415Z",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75449-de_DE",
@@ -10457,7 +10489,8 @@
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-31T17:19:19.415Z"
+      "firstSeenAt": "2026-08-31T17:19:19.415Z",
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Subject-Matter-Expert-IT-Branchenl%C3%B6sungen/75438-de_DE",
@@ -12961,7 +12994,8 @@
         "it": {
           "senior-business-engineer-sendungsvorbereitung-und-sendungssteuerung-post": "TI"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Senior-Business-Engineer-Kundensupport-und-Vertragsmanagement/75501-de_DE",
@@ -13053,7 +13087,8 @@
         "it": {
           "senior-business-engineer-kundensupport-und-vertragsmanagement-post": "TI"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Senior-Digital-Employee-Experience-Spezialistin/75460-de_DE",
@@ -13253,7 +13288,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-risorse-umane-services-die-schweizerische-post-bern",
         "en": "associate-hr-services-die-schweizerische-post-bern-olten",
-        "de": "mitarbeiter-in-hr-services-die-schweizerische-post-bern",
+        "de": "mitarbeiter-in-hr-services-post",
         "fr": "collaborateur-trice-ressources-humaines-services-die-schweizerische-post-bern-olten"
       },
       "sourceLang": "de",
@@ -13285,7 +13320,7 @@
           "mitarbeiter-in-hr-services-die-schweizerische-post-bern"
         ],
         "de": [
-          "mitarbeiter-in-hr-services-post"
+          "mitarbeiter-in-hr-services-die-schweizerische-post-bern"
         ]
       },
       "previousSlugs": [
@@ -13315,7 +13350,8 @@
         "it": {
           "mitarbeiter-in-hr-services-post": "BE"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Pakete/75527-de_DE",
@@ -13876,7 +13912,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-risorse-umane-services-die-schweizerische-post-bellinzona",
         "en": "associate-hr-services-die-schweizerische-post-bellinzona",
-        "de": "mitarbeiter-in-hr-services-die-schweizerische-post-bellinzona",
+        "de": "mitarbeiter-in-hr-services-post",
         "fr": "collaborateur-trice-ressources-humaines-services-die-schweizerische-post-bellinzona"
       },
       "sourceLang": "de",
@@ -13909,7 +13945,7 @@
           "mitarbeiter-in-hr-services-die-schweizerische-post-bellinzona"
         ],
         "de": [
-          "mitarbeiter-in-hr-services-post"
+          "mitarbeiter-in-hr-services-die-schweizerische-post-bellinzona"
         ]
       },
       "previousSlugs": [
@@ -13940,7 +13976,8 @@
         "it": {
           "mitarbeiter-in-hr-services-post": "TI"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75565-de_DE",
@@ -14487,7 +14524,7 @@
         "it": "collaboratore-specializzato-collaboratore-di-risorse-umane-la-poste-suisse-delemont",
         "en": "human-resources-specialist-human-resources-specialist-la-poste-suisse-delemont",
         "de": "fachspezialistin-fachspezialist-im-personalwesen-la-poste-suisse-delemont",
-        "fr": "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-la-poste-suisse-delemont"
+        "fr": "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post"
       },
       "sourceLang": "fr",
       "department": "",
@@ -14537,11 +14574,12 @@
           "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post"
         ],
         "fr": [
-          "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post"
+          "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-la-poste-suisse-delemont"
         ]
       },
       "previousSlugs": [
-        "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post"
+        "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post",
+        "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-la-poste-suisse-delemont"
       ]
     },
     {
@@ -14573,7 +14611,7 @@
         "it": "elettricista-di-esercizio-contratto-a-tempo-determinato-6-9-mesi-la-poste-suisse-geneve",
         "en": "operations-electrician-operations-electrician-fixed-term-contract-6-9-months-la-poste-suisse-geneve",
         "de": "betriebselektrikerin-betriebselektriker-befristet-fur-6-9-monate-la-poste-suisse-geneve",
-        "fr": "electricienne-electricien-d-exploitation-cdd-6-9-mois-la-poste-suisse-geneve"
+        "fr": "electricienne-electricien-d-exploitation-cdd-6-9-mois-post"
       },
       "sourceLang": "fr",
       "department": "",
@@ -14623,11 +14661,12 @@
           "electricienne-electricien-d-exploitation-cdd-6-9-mois-post"
         ],
         "fr": [
-          "electricienne-electricien-d-exploitation-cdd-6-9-mois-post"
+          "electricienne-electricien-d-exploitation-cdd-6-9-mois-la-poste-suisse-geneve"
         ]
       },
       "previousSlugs": [
-        "electricienne-electricien-d-exploitation-cdd-6-9-mois-post"
+        "electricienne-electricien-d-exploitation-cdd-6-9-mois-post",
+        "electricienne-electricien-d-exploitation-cdd-6-9-mois-la-poste-suisse-geneve"
       ]
     },
     {

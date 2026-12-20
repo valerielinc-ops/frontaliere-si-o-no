@@ -1,6 +1,6 @@
 {
   "crawlerKey": "trafigura",
-  "assembledAt": "2026-12-19T21:04:29.472Z",
+  "assembledAt": "2026-12-20T11:23:01.145Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -334,7 +334,8 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:04:18.539Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "trafigura-317e67822d2b",
@@ -421,7 +422,8 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:04:18.172Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "trafigura-1387be9f6b93",
@@ -592,16 +594,17 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:04:17.431Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "trafigura-a8c46ba169b5",
-      "slug": "associate-forward-deployed-engineer-geneva-trafigura-ch",
+      "slug": "associate-forward-deployed-ingegnere-geneva-trafigura-geneva",
       "slugByLocale": {
         "en": "associate-forward-deployed-engineer-geneva-trafigura-ch",
-        "it": "associate-forward-deployed-engineer-geneva-trafigura-ch",
-        "de": "associate-forward-deployed-engineer-geneva-trafigura-ch",
-        "fr": "associate-forward-deployed-engineer-geneva-trafigura-ch"
+        "it": "associate-forward-deployed-ingegnere-geneva-trafigura-geneva",
+        "de": "associate-forward-deployed-ingenieur-geneva-trafigura-geneva",
+        "fr": "associate-forward-deployed-ingenieur-geneva-trafigura-geneva"
       },
       "company": "Trafigura",
       "companyKey": "trafigura",
@@ -664,7 +667,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T21:04:17.064Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:04:17.064Z"
+      "firstSeenAt": "2026-12-19T21:04:17.064Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "associate-forward-deployed-engineer-geneva-trafigura-ch"
+        ],
+        "de": [
+          "associate-forward-deployed-engineer-geneva-trafigura-ch"
+        ],
+        "fr": [
+          "associate-forward-deployed-engineer-geneva-trafigura-ch"
+        ]
+      },
+      "previousSlugs": [
+        "associate-forward-deployed-engineer-geneva-trafigura-ch"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "migros-hq",
-  "assembledAt": "2026-12-19T22:27:47.515Z",
+  "assembledAt": "2026-12-20T11:06:20.686Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "devsecops-ingegnere-w-m-d-migros-hq-zurich-zurich",
         "en": "devsecops-engineer-m-f-d-migros-hq-zurich-zurich",
-        "de": "devsecops-engineer-w-m-d-migros-hq-ch",
+        "de": "devsecops-engineer-w-m-d-migros-hq-zurich-zurich",
         "fr": "devsecops-ingenieur-w-m-d-migros-hq-zurich-zurich"
       },
       "company": "Migros HQ Zürich",
@@ -55,8 +55,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "devsecops-engineer-w-m-d-migros-hq-ch",
-        "devsecops-engineer-w-m-d-migros-hq-zurich-zurich"
+        "devsecops-engineer-w-m-d-migros-hq-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -66,7 +65,7 @@
           "devsecops-engineer-w-m-d-migros-hq-ch"
         ],
         "de": [
-          "devsecops-engineer-w-m-d-migros-hq-zurich-zurich"
+          "devsecops-engineer-w-m-d-migros-hq-ch"
         ],
         "fr": [
           "devsecops-engineer-w-m-d-migros-hq-ch"

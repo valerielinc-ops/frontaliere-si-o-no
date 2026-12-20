@@ -1,6 +1,6 @@
 {
   "crawlerKey": "nord-anglia",
-  "assembledAt": "2026-12-19T17:44:58.976Z",
+  "assembledAt": "2026-12-20T11:08:34.561Z",
   "runId": "179770206929961701",
   "jobs": [
     {
@@ -334,7 +334,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T17:43:57.938Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nord-anglia-7f13815d476b",
@@ -412,7 +413,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T17:43:57.918Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nord-anglia-586f36aeb733",
@@ -661,7 +663,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T17:43:57.856Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nord-anglia-9e800df5a8b0",
@@ -739,7 +742,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T17:43:57.841Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nord-anglia-80dba858f70e",
@@ -997,7 +1001,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T17:43:57.813Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nord-anglia-1285a3d982fa",
@@ -1250,7 +1255,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T17:43:57.710Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nord-anglia-c10f8babe3d8",
@@ -1426,13 +1432,14 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T17:43:57.636Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nord-anglia-30bfae95436c",
-      "slug": "assistente-aggiunto-nord-anglia-education-switzerland-geneva",
+      "slug": "assistente-aggiunto-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
-        "it": "assistente-aggiunto-nord-anglia-education-switzerland-geneva",
+        "it": "assistente-aggiunto-nord-anglia-education-switzerland-geneve",
         "en": "administrative-assistant-50-nord-anglia-education-switzerland-geneve",
         "de": "administrative-assistent-50-nord-anglia-education-switzerland-geneva",
         "fr": "assistante-administrative-nord-anglia-education-switzerland-geneva"
@@ -1485,7 +1492,8 @@
           "administrative-assistant-50-nord-anglia-geneva"
         ],
         "it": [
-          "administrative-assistant-50-nord-anglia-geneva"
+          "administrative-assistant-50-nord-anglia-geneva",
+          "assistente-aggiunto-nord-anglia-education-switzerland-geneva"
         ],
         "de": [
           "administrative-assistant-50-nord-anglia-geneva"
@@ -1495,7 +1503,8 @@
         ]
       },
       "previousSlugs": [
-        "administrative-assistant-50-nord-anglia-geneva"
+        "administrative-assistant-50-nord-anglia-geneva",
+        "assistente-aggiunto-nord-anglia-education-switzerland-geneva"
       ],
       "firstSeenAt": "2026-12-18T14:42:26.544Z",
       "salaryMin": 25600,
@@ -1517,9 +1526,9 @@
     },
     {
       "id": "nord-anglia-d6fd57b78461",
-      "slug": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva",
+      "slug": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
-        "it": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva",
+        "it": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneve",
         "en": "activity-leader-on-call-nord-anglia-education-switzerland-geneve",
         "de": "aktivitatsleiter-auf-abruf-nord-anglia-education-switzerland-geneva",
         "fr": "responsable-d-activite-de-garde-nord-anglia-education-switzerland-geneva"
@@ -1572,7 +1581,8 @@
           "activity-leader-on-call-nord-anglia-geneva"
         ],
         "it": [
-          "activity-leader-on-call-nord-anglia-geneva"
+          "activity-leader-on-call-nord-anglia-geneva",
+          "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva"
         ],
         "de": [
           "activity-leader-on-call-nord-anglia-geneva"
@@ -1582,7 +1592,8 @@
         ]
       },
       "previousSlugs": [
-        "activity-leader-on-call-nord-anglia-geneva"
+        "activity-leader-on-call-nord-anglia-geneva",
+        "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva"
       ],
       "firstSeenAt": "2026-12-18T14:42:26.524Z",
       "salaryMin": 77500,

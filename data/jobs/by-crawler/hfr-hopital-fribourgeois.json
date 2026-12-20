@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hfr-hopital-fribourgeois",
-  "assembledAt": "2026-12-19T21:27:06.059Z",
+  "assembledAt": "2026-12-20T10:56:46.151Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -83,7 +83,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:26:54.749Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-4f74c8067dc5",
@@ -566,7 +567,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:26:52.732Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-959146abc73a",
@@ -651,7 +653,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:26:52.309Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-1df5e95f3232",
@@ -819,7 +822,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:26:51.477Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-86dd599daf8a",
@@ -990,7 +994,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:26:50.637Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-2251c74ebe6c",
@@ -1161,7 +1166,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:26:49.832Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-a9ab7bb1278a",
@@ -1374,9 +1380,9 @@
     },
     {
       "id": "hfr-hopital-fribourgeois-1e6bbcb48efb",
-      "slug": "terapeuta-del-lavoro-hopital-fribourgeois-hfr-fribourg",
+      "slug": "terapeuta-del-lavoro-hopital-fribourgeois-hfr-tafers",
       "slugByLocale": {
-        "it": "terapeuta-del-lavoro-hopital-fribourgeois-hfr-fribourg",
+        "it": "terapeuta-del-lavoro-hopital-fribourgeois-hfr-tafers",
         "en": "occupational-therapist-hopital-fribourgeois-hfr-fribourg",
         "de": "ergotherapeut-hopital-fribourgeois-hfr-fribourg",
         "fr": "ergotherapeute-hfr-hopital-fribourgeois-tafers"
@@ -1427,12 +1433,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "ergotherapeute-hfr-hopital-fribourgeois-fribourg",
-        "ergotherapeute-hfr-hopital-fribourgeois-tafers"
+        "ergotherapeute-hfr-hopital-fribourgeois-tafers",
+        "terapeuta-del-lavoro-hopital-fribourgeois-hfr-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
           "ergotherapeute-hfr-hopital-fribourgeois-fribourg",
-          "ergotherapeute-hfr-hopital-fribourgeois-tafers"
+          "ergotherapeute-hfr-hopital-fribourgeois-tafers",
+          "terapeuta-del-lavoro-hopital-fribourgeois-hfr-fribourg"
         ],
         "en": [
           "ergotherapeute-hfr-hopital-fribourgeois-fribourg"
@@ -1460,7 +1468,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:26:48.592Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-33d8351effa7",
@@ -1631,7 +1640,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:26:47.797Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-7d34f7158e89",
@@ -2050,7 +2060,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T21:26:45.748Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-e3926d8b37c7",
@@ -2137,7 +2148,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:26:45.333Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-b469153c9ca6",
@@ -2249,7 +2261,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:26:44.943Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-2f05d1b37c22",
@@ -2361,7 +2374,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:26:44.551Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-11c13387f7f8",
@@ -2471,13 +2485,14 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:26:44.136Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-a2b3c53c0f0c",
-      "slug": "addetto-a-alla-preparazione-in-farmacia-cdd-di-6-mesi-con-possibilita-di-proroga-hopital-fribourgeois-hfr-fribourg",
+      "slug": "addetto-a-alla-preparazione-in-farmacia-contratto-a-termine-di-6-mesi-con-possibilita-di-proroga-hopital-fribourgeois",
       "slugByLocale": {
-        "it": "addetto-a-alla-preparazione-in-farmacia-cdd-di-6-mesi-con-possibilita-di-proroga-hopital-fribourgeois-hfr-fribourg",
+        "it": "addetto-a-alla-preparazione-in-farmacia-contratto-a-termine-di-6-mesi-con-possibilita-di-proroga-hopital-fribourgeois",
         "en": "pharmacy-preparation-assistant-6-month-fixed-term-contract-with-extension-option-hopital-fribourgeois-hfr-fribourg",
         "de": "mitarbeiter-in-apothekenzubereitung-befristung-6-monate-mit-verlangerungsmoglichkeit-hopital-fribourgeois-hfr-fribourg",
         "fr": "preparateur-trice-en-pharmacie-cdd-de-6-mois-avec-possibilite-de-prolongation-hfr-hopital"
@@ -2555,11 +2570,13 @@
       },
       "previousSlugs": [
         "preparateur-trice-en-pharmacie-cdd-de-6-mois-avec-possibilite-de-prolongation-hfr-hopital",
-        "mitarbeiter-in-in-der-apothekenproduktion-befristung-6-monate-mit-verlangerungsoption-hopital-fribourgeois-hfr-fribourg"
+        "mitarbeiter-in-in-der-apothekenproduktion-befristung-6-monate-mit-verlangerungsoption-hopital-fribourgeois-hfr-fribourg",
+        "addetto-a-alla-preparazione-in-farmacia-cdd-di-6-mesi-con-possibilita-di-proroga-hopital-fribourgeois-hfr-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "preparateur-trice-en-pharmacie-cdd-de-6-mois-avec-possibilite-de-prolongation-hfr-hopital"
+          "preparateur-trice-en-pharmacie-cdd-de-6-mois-avec-possibilite-de-prolongation-hfr-hopital",
+          "addetto-a-alla-preparazione-in-farmacia-cdd-di-6-mesi-con-possibilita-di-proroga-hopital-fribourgeois-hfr-fribourg"
         ],
         "de": [
           "mitarbeiter-in-in-der-apothekenproduktion-befristung-6-monate-mit-verlangerungsoption-hopital-fribourgeois-hfr-fribourg"
@@ -2581,7 +2598,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:26:43.678Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-381b39ca9b31",
@@ -2695,7 +2713,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:26:43.256Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-bffaf07084ab",
@@ -2809,7 +2828,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:26:42.841Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-7fa300ec2af9",
@@ -2919,7 +2939,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:26:42.425Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-b3b6f0820c15",
@@ -3004,7 +3025,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:26:41.990Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-ad109f78ef91",
@@ -3086,7 +3108,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:26:41.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hfr-hopital-fribourgeois-b32f61711c7a",
@@ -3250,7 +3273,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T21:26:40.724Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

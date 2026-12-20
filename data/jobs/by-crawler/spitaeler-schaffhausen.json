@@ -1,6 +1,6 @@
 {
   "crawlerKey": "spitaeler-schaffhausen",
-  "assembledAt": "2026-12-19T21:25:39.095Z",
+  "assembledAt": "2026-12-20T11:16:13.749Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -663,7 +663,7 @@
       "slugByLocale": {
         "it": "dipl-specialista-infermieristico-specialista-infermieristico-hf-spitaler-schaffhausen-schaffhausen",
         "en": "dipl-nursing-specialist-nursing-specialist-hf-spitaler-schaffhausen-schaffhausen",
-        "de": "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen",
+        "de": "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen",
         "fr": "dipl-specialiste-en-soins-infirmiers-specialiste-en-soins-infirmiers-hf-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -730,6 +730,9 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2",
+          "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
           "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen"
         ]
       },
@@ -826,7 +829,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:23:45.533Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-d6b2d54d43f7",
@@ -918,7 +922,7 @@
       "slugByLocale": {
         "it": "aiuto-primario-di-ortopedia-spitaler-schaffhausen-schaffhausen",
         "en": "senior-physician-orthopaedics-spitaler-schaffhausen-schaffhausen",
-        "de": "oberarzt-oberarztin-orthopadie-spitaeler-schaffhausen-schaffhausen",
+        "de": "oberarzt-oberarztin-orthopadie-spitaler-schaffhausen-schaffhausen",
         "fr": "orthopedie-du-medecin-principal-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -964,8 +968,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "oberarzt-oberarztin-orthopadie-spitaeler-schaffhausen-schaffhausen",
-        "oberarzt-oberarztin-orthopadie-spitaler-schaffhausen-schaffhausen"
+        "oberarzt-oberarztin-orthopadie-spitaeler-schaffhausen-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -975,7 +978,7 @@
           "oberarzt-oberarztin-orthopadie-spitaeler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "oberarzt-oberarztin-orthopadie-spitaler-schaffhausen-schaffhausen"
+          "oberarzt-oberarztin-orthopadie-spitaeler-schaffhausen-schaffhausen"
         ],
         "fr": [
           "oberarzt-oberarztin-orthopadie-spitaeler-schaffhausen-schaffhausen"
@@ -997,7 +1000,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:23:45.528Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-3ab7c9ece92c",
@@ -1005,7 +1009,7 @@
       "slugByLocale": {
         "it": "mpa-ambulatorium-centrale-spitaler-schaffhausen-schaffhausen",
         "en": "mpa-central-ambulatorium-spitaler-schaffhausen-schaffhausen",
-        "de": "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen",
+        "de": "mpa-zentrales-ambulatorium-spitaler-schaffhausen-schaffhausen",
         "fr": "mpa-ambulateur-central-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1052,8 +1056,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen",
-        "mpa-zentrales-ambulatorium-spitaler-schaffhausen-schaffhausen"
+        "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1063,7 +1066,7 @@
           "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "mpa-zentrales-ambulatorium-spitaler-schaffhausen-schaffhausen"
+          "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen"
         ],
         "fr": [
           "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen"
@@ -1093,7 +1096,7 @@
       "slugByLocale": {
         "it": "responsabilita-educativa-nds-intensive-care-spitaler-schaffhausen-schaffhausen",
         "en": "bildungsverantwortung-nds-intensivpflege-spitaler-schaffhausen-schaffhausen",
-        "de": "bildungsverantwortung-nds-intensivpflege-spitaeler-schaffhausen-schaffhausen",
+        "de": "bildungsverantwortung-nds-intensivpflege-spitaler-schaffhausen-schaffhausen",
         "fr": "bildungsverantwortung-nds-intensivpflege-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1154,7 +1157,7 @@
           "educational-responsibility-nds-intensive-care-spitaler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "bildungsverantwortung-nds-intensivpflege-spitaler-schaffhausen-schaffhausen"
+          "bildungsverantwortung-nds-intensivpflege-spitaeler-schaffhausen-schaffhausen"
         ],
         "fr": [
           "responsabilite-educative-snd-soins-intensifs-spitaler-schaffhausen-schaffhausen"
@@ -1501,7 +1504,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:23:45.512Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-603f06dfdc62",
@@ -1580,7 +1584,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:23:45.510Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-8f6abcc1ce11",
@@ -1588,7 +1593,7 @@
       "slugByLocale": {
         "it": "anestesia-subassista-spitaler-schaffhausen-schaffhausen-30b3d49238",
         "en": "sub-assistant-anesthesia-spitaler-schaffhausen-schaffhausen",
-        "de": "unterassistentin-unterassistent-anasthesie-spitaeler-schaffhausen-schaffhausen",
+        "de": "unterassistentin-unterassistent-anasthesie-spitaler-schaffhausen-schaffhausen",
         "fr": "anesthesie-sous-assistante-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1635,8 +1640,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "unterassistentin-unterassistent-anasthesie-spitaeler-schaffhausen-schaffhausen",
-        "anestesia-subassista-spitaler-schaffhausen-schaffhausen",
-        "unterassistentin-unterassistent-anasthesie-spitaler-schaffhausen-schaffhausen"
+        "anestesia-subassista-spitaler-schaffhausen-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1644,7 +1648,7 @@
           "anestesia-subassista-spitaler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "unterassistentin-unterassistent-anasthesie-spitaler-schaffhausen-schaffhausen"
+          "unterassistentin-unterassistent-anasthesie-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-09-03T23:29:38.958Z",
@@ -1663,7 +1667,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:23:45.508Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-2d45eed21ee8",
@@ -1742,7 +1747,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:23:45.505Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-301a05de8425",
@@ -1750,7 +1756,7 @@
       "slugByLocale": {
         "it": "assistente-assistente-medicina-di-emergenza-spitaler-schaffhausen-schaffhausen-1d607c0929",
         "en": "assistant-assistant-emergency-medicine-spitaler-schaffhausen-schaffhausen",
-        "de": "unterassistentin-unterassistent-notfallmedizin-spitaeler-schaffhausen-schaffhausen",
+        "de": "unterassistentin-unterassistent-notfallmedizin-spitaler-schaffhausen-schaffhausen",
         "fr": "assistant-assistant-en-medecine-d-urgence-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1797,8 +1803,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "unterassistentin-unterassistent-notfallmedizin-spitaeler-schaffhausen-schaffhausen",
-        "assistente-assistente-medicina-di-emergenza-spitaler-schaffhausen-schaffhausen",
-        "unterassistentin-unterassistent-notfallmedizin-spitaler-schaffhausen-schaffhausen"
+        "assistente-assistente-medicina-di-emergenza-spitaler-schaffhausen-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1806,7 +1811,7 @@
           "assistente-assistente-medicina-di-emergenza-spitaler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "unterassistentin-unterassistent-notfallmedizin-spitaler-schaffhausen-schaffhausen"
+          "unterassistentin-unterassistent-notfallmedizin-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-09-03T23:29:38.977Z",
@@ -1825,7 +1830,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:23:45.503Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-125363e79fce",
@@ -1904,7 +1910,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:23:45.501Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-63abac429365",
@@ -1912,7 +1919,7 @@
       "slugByLocale": {
         "it": "geriatria-subassista-spitaler-schaffhausen-schaffhausen-40723174ca",
         "en": "sub-assistant-geriatrics-spitaler-schaffhausen-schaffhausen",
-        "de": "unterassistentin-unterassistent-geriatrie-spitaeler-schaffhausen-schaffhausen",
+        "de": "unterassistentin-unterassistent-geriatrie-spitaler-schaffhausen-schaffhausen",
         "fr": "geriatriques-secondaires-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1959,8 +1966,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "unterassistentin-unterassistent-geriatrie-spitaeler-schaffhausen-schaffhausen",
-        "geriatria-subassista-spitaler-schaffhausen-schaffhausen",
-        "unterassistentin-unterassistent-geriatrie-spitaler-schaffhausen-schaffhausen"
+        "geriatria-subassista-spitaler-schaffhausen-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1968,7 +1974,7 @@
           "geriatria-subassista-spitaler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "unterassistentin-unterassistent-geriatrie-spitaler-schaffhausen-schaffhausen"
+          "unterassistentin-unterassistent-geriatrie-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-09-03T23:29:38.980Z",
@@ -1987,7 +1993,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:23:45.498Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-e750bebc45df",
@@ -2066,7 +2073,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:23:45.496Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-dc84455aa17a",
@@ -2074,7 +2082,7 @@
       "slugByLocale": {
         "it": "assistente-medico-assistente-medico-chirurgia-spitaler-schaffhausen-schaffhausen-2611f26d46",
         "en": "assistant-doctor-assistant-doctor-surgery-spitaler-schaffhausen-schaffhausen",
-        "de": "assistenzarztin-assistenzarzt-chirurgie-spitaeler-schaffhausen-schaffhausen",
+        "de": "assistenzarztin-assistenzarzt-chirurgie-spitaler-schaffhausen-schaffhausen",
         "fr": "assistant-medecin-assistant-medecin-chirurgie-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -2121,8 +2129,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "assistenzarztin-assistenzarzt-chirurgie-spitaeler-schaffhausen-schaffhausen",
-        "assistente-medico-assistente-medico-chirurgia-spitaler-schaffhausen-schaffhausen",
-        "assistenzarztin-assistenzarzt-chirurgie-spitaler-schaffhausen-schaffhausen"
+        "assistente-medico-assistente-medico-chirurgia-spitaler-schaffhausen-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2130,7 +2137,7 @@
           "assistente-medico-assistente-medico-chirurgia-spitaler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "assistenzarztin-assistenzarzt-chirurgie-spitaler-schaffhausen-schaffhausen"
+          "assistenzarztin-assistenzarzt-chirurgie-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-09-03T23:29:38.967Z",
@@ -2149,7 +2156,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:23:45.494Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-07d08e523e78",
@@ -2228,7 +2236,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:23:45.492Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-ba4e5021b9cf",
@@ -2307,7 +2316,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:23:45.490Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-c40d3d9d913a",
@@ -2398,7 +2408,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:23:45.487Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-c4e2116509fc",
@@ -2487,7 +2498,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:23:45.485Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-18c077f901ff",
@@ -2495,7 +2507,7 @@
       "slugByLocale": {
         "it": "pneumologia-del-medico-senior-spitaler-schaffhausen-schaffhausen",
         "en": "senior-physician-pneumology-spitaler-schaffhausen-schaffhausen",
-        "de": "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen",
+        "de": "oberarzt-oberarztin-pneumologie-spitaler-schaffhausen-schaffhausen",
         "fr": "pneumologie-chez-le-medecin-principal-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -2542,8 +2554,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen",
-        "oberarzt-oberarztin-pneumologie-spitaler-schaffhausen-schaffhausen"
+        "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2553,7 +2564,7 @@
           "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "oberarzt-oberarztin-pneumologie-spitaler-schaffhausen-schaffhausen"
+          "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen"
         ],
         "fr": [
           "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen"
@@ -2583,7 +2594,7 @@
       "slugByLocale": {
         "it": "responsabile-di-progetto-per-lo-sviluppo-aziendale-spitaler-schaffhausen-schaffhausen",
         "en": "corporate-development-project-manager-spitaler-schaffhausen-schaffhausen",
-        "de": "projektleiter-in-unternehmensentwicklung-spitaeler-schaffhausen-schaffhausen",
+        "de": "projektleiter-in-unternehmensentwicklung-spitaler-schaffhausen-schaffhausen",
         "fr": "responsable-de-projet-en-developpement-d-entreprise-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -2643,7 +2654,7 @@
           "projektleiter-in-unternehmensentwicklung-spitaler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "projektleiter-in-unternehmensentwicklung-spitaler-schaffhausen-schaffhausen"
+          "projektleiter-in-unternehmensentwicklung-spitaeler-schaffhausen-schaffhausen"
         ],
         "fr": [
           "projektleiter-in-unternehmensentwicklung-spitaler-schaffhausen-schaffhausen"
@@ -2751,7 +2762,7 @@
       "slugByLocale": {
         "it": "medico-senior-pediatrico-spitaler-schaffhausen-schaffhausen",
         "en": "senior-physician-pediatrics-spitaler-schaffhausen-schaffhausen",
-        "de": "oberarzt-oberarztin-padiatrie-spitaeler-schaffhausen-schaffhausen",
+        "de": "oberarzt-oberarztin-padiatrie-spitaler-schaffhausen-schaffhausen",
         "fr": "medecin-principal-pediatre-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -2802,6 +2813,9 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarzt-oberarztin-padiatrie-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "oberarzt-oberarztin-padiatrie-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-09-10T23:22:10.655Z",
@@ -2820,7 +2834,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T21:23:45.474Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-e6cb5ddaae0e",
@@ -2828,7 +2843,7 @@
       "slugByLocale": {
         "it": "responsabile-del-gruppo-della-segreteria-delle-terapie-spitaler-schaffhausen-schaffhausen",
         "en": "group-leader-therapy-secretariat-spitaler-schaffhausen-schaffhausen",
-        "de": "gruppenleiter-in-sekretariat-therapien-spitaeler-schaffhausen-schaffhausen",
+        "de": "gruppenleiter-in-sekretariat-therapien-spitaler-schaffhausen-schaffhausen",
         "fr": "responsable-de-groupe-du-secretariat-des-therapies-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -2886,6 +2901,9 @@
         ],
         "fr": [
           "gruppenleiter-in-sekretariat-therapien-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "gruppenleiter-in-sekretariat-therapien-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-12-15T16:06:47.805Z",
@@ -2912,7 +2930,7 @@
       "slugByLocale": {
         "it": "prestatore-di-servizio-civile-casa-spitaler-schaffhausen-schaffhausen",
         "en": "civil-service-worker-household-spitaler-schaffhausen-schaffhausen",
-        "de": "zivildienstleistender-hauswirtschaft-spitaeler-schaffhausen-schaffhausen",
+        "de": "zivildienstleistender-hauswirtschaft-spitaler-schaffhausen-schaffhausen",
         "fr": "travailleur-civil-du-service-domestique-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -2991,6 +3009,9 @@
       "previousSlugsByLocale": {
         "it": [
           "zivildienstleistender-hauswirtschaft-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "zivildienstleistender-hauswirtschaft-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.645Z",
@@ -3020,7 +3041,7 @@
       "slugByLocale": {
         "it": "addetto-al-servizio-civile-in-gastronomia-ospedale-cantonale-spitaler-schaffhausen-schaffhausen",
         "en": "civilian-service-worker-in-catering-cantonal-hospital-spitaler-schaffhausen-schaffhausen",
-        "de": "zivildienstleistender-gastronomie-kantonsspital-spitaeler-schaffhausen-schaffhausen",
+        "de": "zivildienstleistender-gastronomie-kantonsspital-spitaler-schaffhausen-schaffhausen",
         "fr": "employe-du-service-civil-en-restauration-hopital-cantonal-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -3093,6 +3114,9 @@
       "previousSlugsByLocale": {
         "it": [
           "zivildienstleistender-gastronomie-kantonsspital-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "zivildienstleistender-gastronomie-kantonsspital-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.647Z",
@@ -3122,7 +3146,7 @@
       "slugByLocale": {
         "it": "fornitore-di-servizi-civili-di-servizio-tecnico-spitaler-schaffhausen-schaffhausen",
         "en": "civil-service-provider-of-technical-service-spitaler-schaffhausen-schaffhausen",
-        "de": "zivildienstleistender-technischer-dienst-spitaeler-schaffhausen-schaffhausen",
+        "de": "zivildienstleistender-technischer-dienst-spitaler-schaffhausen-schaffhausen",
         "fr": "fournisseur-de-services-techniques-de-la-fonction-publique-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -3174,6 +3198,9 @@
       "previousSlugsByLocale": {
         "it": [
           "zivildienstleistender-technischer-dienst-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "zivildienstleistender-technischer-dienst-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-21T13:18:10.840Z",
@@ -3203,7 +3230,7 @@
       "slugByLocale": {
         "it": "guardia-di-sicurezza-oraria-spitaler-schaffhausen-schaffhausen",
         "en": "hourly-security-guard-spitaler-schaffhausen-schaffhausen",
-        "de": "sitzwache-im-stundenlohn-spitaeler-schaffhausen-schaffhausen",
+        "de": "sitzwache-im-stundenlohn-spitaler-schaffhausen-schaffhausen",
         "fr": "agent-de-securite-a-l-heure-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -3255,6 +3282,9 @@
       "previousSlugsByLocale": {
         "it": [
           "sitzwache-im-stundenlohn-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "sitzwache-im-stundenlohn-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.644Z",
@@ -3284,7 +3314,7 @@
       "slugByLocale": {
         "it": "addetto-al-servizio-civile-cucina-ospedale-cantonale-spitaler-schaffhausen-schaffhausen",
         "en": "civilian-service-worker-kitchen-canton-hospital-spitaler-schaffhausen-schaffhausen",
-        "de": "zivildienstleistender-kuche-kantonsspital-spitaeler-schaffhausen-schaffhausen",
+        "de": "zivildienstleistender-kuche-kantonsspital-spitaler-schaffhausen-schaffhausen",
         "fr": "employe-du-service-civil-cuisine-hopital-cantonal-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -3357,6 +3387,9 @@
       "previousSlugsByLocale": {
         "it": [
           "zivildienstleistender-kuche-kantonsspital-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "zivildienstleistender-kuche-kantonsspital-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.646Z",
@@ -3386,7 +3419,7 @@
       "slugByLocale": {
         "it": "assistente-volontario-in-medicina-spitaler-schaffhausen-schaffhausen",
         "en": "civil-service-medical-assistant-spitaler-schaffhausen-schaffhausen",
-        "de": "zivildienstleistender-assistenzarzt-spitaeler-schaffhausen-schaffhausen",
+        "de": "zivildienstleistender-assistenzarzt-spitaler-schaffhausen-schaffhausen",
         "fr": "assistant-civil-de-sante-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -3458,6 +3491,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "zivildienstleistender-assistenzarzt-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
           "zivildienstleistender-assistenzarzt-spitaeler-schaffhausen-schaffhausen"
         ]
       },
@@ -3593,7 +3629,7 @@
       "slugByLocale": {
         "it": "volontario-di-servizio-civile-magazzino-centrale-e-trasporto-pazienti-spitaler-schaffhausen-schaffhausen",
         "en": "civil-service-volunteer-central-warehouse-and-patient-transport-spitaler-schaffhausen-schaffhausen",
-        "de": "zivildienstleistender-zentrallager-und-patiententransport-spitaeler-schaffhausen",
+        "de": "zivildienstleistender-zentrallager-und-patiententransport-spitaler-schaffhausen-schaffhausen",
         "fr": "benevole-service-civil-entrepot-central-et-transport-patient-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -3663,6 +3699,9 @@
       "previousSlugsByLocale": {
         "it": [
           "zivildienstleistender-zentrallager-und-patiententransport-spitaeler-schaffhausen"
+        ],
+        "de": [
+          "zivildienstleistender-zentrallager-und-patiententransport-spitaeler-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.650Z",
@@ -3692,7 +3731,7 @@
       "slugByLocale": {
         "it": "tirocinante-tirocinante-ospedale-cantonale-spitaler-schaffhausen-schaffhausen",
         "en": "intern-intern-at-cantonal-hospital-spitaler-schaffhausen-schaffhausen",
-        "de": "praktikantin-praktikant-kantonsspital-spitaeler-schaffhausen-schaffhausen",
+        "de": "praktikantin-praktikant-kantonsspital-spitaler-schaffhausen-schaffhausen",
         "fr": "stagiaire-stagiaire-hopital-cantonal-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -3744,6 +3783,9 @@
       "previousSlugsByLocale": {
         "it": [
           "praktikantin-praktikant-kantonsspital-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "praktikantin-praktikant-kantonsspital-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.643Z",
@@ -3770,7 +3812,7 @@
       "slugByLocale": {
         "it": "tirocinante-in-gestione-della-salute-aziendale-spitaler-schaffhausen-schaffhausen",
         "en": "intern-workplace-health-management-spitaler-schaffhausen-schaffhausen",
-        "de": "praktikant-in-betriebliches-gesundheitsmanagement-spitaeler-schaffhausen-schaffhausen",
+        "de": "praktikant-in-betriebliches-gesundheitsmanagement-spitaler-schaffhausen-schaffhausen",
         "fr": "stagiaire-en-gestion-de-la-sante-en-entreprise-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -3830,6 +3872,9 @@
         ],
         "fr": [
           "praktikant-in-betriebliches-gesundheitsmanagement-spitaler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "praktikant-in-betriebliches-gesundheitsmanagement-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-12-15T16:06:47.781Z",
@@ -3931,7 +3976,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T21:23:45.432Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-aaf152f626ad",
@@ -4014,7 +4060,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T21:23:45.430Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-027cb65d1ee1",
@@ -4093,7 +4140,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T21:23:45.425Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-b1eb5e87ab4d",
@@ -4172,7 +4220,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T21:23:45.421Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-d283ed574580",
@@ -4336,7 +4385,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-infermiera-specialista-hf-spitaler-schaffhausen-schaffhausen",
         "en": "dipl-nurse-nurse-specialist-hf-spitaler-schaffhausen-schaffhausen",
-        "de": "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen",
+        "de": "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen",
         "fr": "dipl-infirmiere-infirmiere-specialiste-hf-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -4383,11 +4432,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2",
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-09-17T07:28:05.116Z",
@@ -4414,7 +4467,7 @@
       "slugByLocale": {
         "it": "responsabile-della-cucina-dietetica-spitaler-schaffhausen-schaffhausen",
         "en": "head-of-the-dietary-kitchen-spitaler-schaffhausen-schaffhausen",
-        "de": "leiter-in-diatkuche-spitaeler-schaffhausen-schaffhausen",
+        "de": "leiter-in-diatkuche-spitaler-schaffhausen-schaffhausen",
         "fr": "responsable-de-la-cuisine-dietetique-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -4465,6 +4518,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-diatkuche-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
           "leiter-in-diatkuche-spitaeler-schaffhausen-schaffhausen"
         ]
       },

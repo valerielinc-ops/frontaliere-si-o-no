@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kanton-zuerich",
-  "assembledAt": "2026-12-20T08:34:21.826Z",
+  "assembledAt": "2026-12-20T11:01:03.078Z",
   "runId": "50601262447",
   "jobs": [
     {
@@ -82,7 +82,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T08:33:49.950Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-4f3a8bbc782d",
@@ -761,7 +762,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T08:33:45.278Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-218ddc3e5361",
@@ -930,7 +932,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:33:44.157Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-8e42269e4367",
@@ -1020,7 +1023,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:33:43.533Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-be62dbe7d292",
@@ -1273,7 +1277,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T08:33:41.867Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-7ccf55fb7c39",
@@ -1358,7 +1363,8 @@
       "streetAddress": "Fällanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T08:33:41.329Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-d84389bdf047",
@@ -2010,7 +2016,8 @@
       "streetAddress": "Dielsdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T08:33:37.237Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-3ff13dd70ea2",
@@ -2727,7 +2734,8 @@
       "streetAddress": "8706 Meilen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:33:32.583Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-d7bca9928616",
@@ -2978,7 +2986,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T08:33:30.934Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-0f946f1f5d77",
@@ -3479,7 +3488,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T08:33:27.675Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-a9b066cdbe68",
@@ -3559,7 +3569,8 @@
       "streetAddress": "Uitikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T08:33:27.113Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-d1ce42130b01",
@@ -4426,7 +4437,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:33:21.343Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-e43ac719003a",
@@ -4591,7 +4603,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:33:20.203Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-136498b73344",
@@ -5283,7 +5296,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:33:15.634Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-214757eb3243",
@@ -6047,7 +6061,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T08:33:10.382Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-07adab859f7f",
@@ -6215,7 +6230,8 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:33:09.139Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-bfd13c01f45c",
@@ -6305,7 +6321,8 @@
       "streetAddress": "Bezirk Bülach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T08:33:08.461Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-215cbe02d8bb",
@@ -6386,7 +6403,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:33:07.828Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-5a550212b773",
@@ -6819,7 +6837,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:33:04.945Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-3f155f45aaac",
@@ -7250,7 +7269,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T08:33:01.859Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-3b8de93f302a",
@@ -7337,7 +7357,8 @@
       "streetAddress": "Kleinandelfingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:33:01.316Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-676fcdbbe50e",
@@ -7588,7 +7609,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T08:32:59.520Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-f8bdd6ed044e",
@@ -8343,7 +8365,8 @@
       "streetAddress": "Au ZH",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T08:32:54.668Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-b53c44d3bb90",
@@ -8602,7 +8625,8 @@
       "streetAddress": "Wädenswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T08:32:52.933Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-b395743f122c",
@@ -9128,7 +9152,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T08:32:49.727Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-13c99a30d148",
@@ -10652,7 +10677,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T08:32:39.739Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-69a81613a905",
@@ -10739,7 +10765,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T08:32:39.199Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-655bc115bc4c",
@@ -10820,7 +10847,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T08:32:38.664Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-892c0e834a8b",
@@ -11787,7 +11815,7 @@
       "slugByLocale": {
         "it": "aspirante-poliziotto-kantonale-verwaltung-zurich-zurich-8c0e60fe96",
         "en": "police-aspirant-kantonale-verwaltung-zurich-zurich",
-        "de": "polizeiaspirant-in-kanton-zuerich-zurich",
+        "de": "polizeiaspirant-in-kantonale-verwaltung-zurich-zurich",
         "fr": "aspirant-e-de-police-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -11844,6 +11872,9 @@
         "it": [
           "polizeiaspirant-in-kanton-zuerich-zurich",
           "aspirante-poliziotto-kantonale-verwaltung-zurich-zurich"
+        ],
+        "de": [
+          "polizeiaspirant-in-kanton-zuerich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-08T13:51:26.443Z",
@@ -12199,7 +12230,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T08:32:30.014Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-5c4ccb74a75b",
@@ -12299,7 +12331,8 @@
       "streetAddress": "Lindau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:32:29.484Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-48ef74a29ab7",
@@ -12468,7 +12501,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:32:28.417Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-e55c1b7287c4",
