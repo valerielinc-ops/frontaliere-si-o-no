@@ -1,7 +1,7 @@
 {
   "key": "monte-tamaro",
   "label": "Monte Tamaro",
-  "generatedAt": "2026-12-20T06:35:41.198Z",
+  "generatedAt": "2026-12-20T08:30:23.740Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 48632,
-  "avgDurationMs": 48632,
+  "durationMs": 28231,
+  "avgDurationMs": 28231,
   "durationHistory": [
-    48632
+    28231
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,12 +42,11 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=a68d4d82ba37701b#:~:text=Tecnico%20Specializzato%20Impianti%20a%20Fune%2080%2D100%25",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T06:34:29.630Z",
+      "crawledAt": "2026-12-20T08:29:46.500Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T06:34:29.630Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-20T08:29:46.500Z",
       "firstSeenAt": "2026-12-19T09:22:44.433Z",
       "category": "engineering",
       "salaryMin": 58000,
@@ -60,11 +59,11 @@
       "streetAddress": "Rivera",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 87,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     },
@@ -84,12 +83,11 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=5e50c8aff07bb7b8#:~:text=Tecnico%20%E2%80%93%20Impianti%20a%20Fune%2080%2D100%25",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T06:34:29.630Z",
+      "crawledAt": "2026-12-20T08:29:46.500Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T06:34:29.630Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-20T08:29:46.500Z",
       "firstSeenAt": "2026-12-19T09:22:44.434Z",
       "category": "engineering",
       "experienceLevel": "junior",
@@ -103,11 +101,11 @@
       "streetAddress": "Rivera",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 87,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     },
@@ -127,12 +125,11 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=a2c9b451c6298499#:~:text=Adetto%20Tirolese%2FSlittovia%2C%20tuttofare",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T06:34:29.630Z",
+      "crawledAt": "2026-12-20T08:29:46.500Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T06:34:29.630Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-20T08:29:46.500Z",
       "firstSeenAt": "2026-12-19T09:22:44.434Z",
       "category": "hospitality",
       "experienceLevel": "junior",
@@ -146,14 +143,14 @@
       "streetAddress": "Rivera",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 89,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "codeCommit": "6728625f08712f6b4dda60a8f62233c92b4b3159"
+  "codeCommit": "c58a2d5c34a711da96ba71d70799241d01ea6608"
 }

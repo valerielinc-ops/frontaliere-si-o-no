@@ -1,7 +1,7 @@
 {
   "crawlerKey": "monte-tamaro",
-  "assembledAt": "2026-12-20T06:35:22.374Z",
-  "runId": "50590876949",
+  "assembledAt": "2026-12-20T08:30:16.506Z",
+  "runId": "50601262447",
   "jobs": [
     {
       "id": "monte-tamaro-5012ee0858cc2996",
@@ -38,11 +38,12 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=a68d4d82ba37701b#:~:text=Tecnico%20Specializzato%20Impianti%20a%20Fune%2080%2D100%25",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T06:34:29.630Z",
+      "crawledAt": "2026-12-20T08:29:46.500Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T06:34:29.630Z",
+      "validThrough": "2027-03-20T08:29:46.500Z",
+      "firstSeenAt": "2026-12-19T09:22:44.433Z",
       "category": "engineering",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -63,8 +64,7 @@
       "addressLocality": "Rivera",
       "streetAddress": "Rivera",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T09:22:44.433Z"
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "monte-tamaro-813778e190063072",
@@ -101,11 +101,12 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=5e50c8aff07bb7b8#:~:text=Tecnico%20%E2%80%93%20Impianti%20a%20Fune%2080%2D100%25",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T06:34:29.630Z",
+      "crawledAt": "2026-12-20T08:29:46.500Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T06:34:29.630Z",
+      "validThrough": "2027-03-20T08:29:46.500Z",
+      "firstSeenAt": "2026-12-19T09:22:44.434Z",
       "category": "engineering",
       "experienceLevel": "junior",
       "salaryMin": 58000,
@@ -127,8 +128,7 @@
       "addressLocality": "Rivera",
       "streetAddress": "Rivera",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T09:22:44.434Z"
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "monte-tamaro-994a13ee3c2ca783",
@@ -165,11 +165,17 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=a2c9b451c6298499#:~:text=Adetto%20Tirolese%2FSlittovia%2C%20tuttofare",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T06:34:29.630Z",
+      "crawledAt": "2026-12-20T08:29:46.500Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T06:34:29.630Z",
+      "validThrough": "2027-03-20T08:29:46.500Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T09:22:44.434Z",
       "category": "hospitality",
       "experienceLevel": "junior",
       "salaryMin": 53500,
@@ -191,13 +197,7 @@
       "addressLocality": "Rivera",
       "streetAddress": "Rivera",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T09:22:44.434Z",
-      "previousSlugsByLocale": {
-        "de": [
-          "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera"
-        ]
-      }
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
