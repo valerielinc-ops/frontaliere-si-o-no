@@ -219,3 +219,29 @@ export function introducedOffensiveTerms(text, locale, sourceText = '') {
 export function introducesOffensiveTerm(text, locale, sourceText = '') {
   return introducedOffensiveTerms(text, locale, sourceText).length > 0;
 }
+
+/** Employer title used as evidence by publication boundaries. */
+export function jobOffensiveSourceTitle(job) {
+  return [job?.originalTitle, job?.title, job?.titleByLocale?.[job?.sourceLang]]
+    .filter(Boolean).join(' ');
+}
+
+/** Historic offensive spellings are private redirect inputs, never public listing history. */
+export function publicJobSlugHistory(job) {
+  const source = jobOffensiveSourceTitle(job);
+  const previousSlugs = (Array.isArray(job.previousSlugs) ? job.previousSlugs : undefined)?.filter((slug) => !introducesOffensiveTerm(slug, '', source));
+  const previousSlugsByLocale = job.previousSlugsByLocale && Object.fromEntries(
+    Object.entries(job.previousSlugsByLocale).map(([locale, slugs]) => [
+      locale, Array.isArray(slugs) ? slugs.filter((slug) => !introducesOffensiveTerm(slug, locale, source)) : slugs,
+    ]),
+  );
+  return { previousSlugs, previousSlugsByLocale };
+}
+
+/** Use recorded source text when a rendered title introduces a term. */
+export function safeJobDisplayTitle(title, locale, job, fallback) {
+  const recordedTitle = job?.originalTitle || job?.title;
+  return (introducesOffensiveTerm(title, locale, jobOffensiveSourceTitle(job))
+    ? recordedTitle
+    : title) || fallback;
+}
