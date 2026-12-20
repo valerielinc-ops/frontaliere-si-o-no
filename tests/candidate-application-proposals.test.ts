@@ -317,7 +317,7 @@ it('defers a deadline abort without consuming the final profile attempt', async 
   await expect(runCandidateApplicationProposal({
     db, userId, scheduledAt: nowMs, select: async () => { throw new Error('provider_unavailable'); },
     fetchIndex: async () => [], signal: new AbortController().signal,
-  })).rejects.toThrow('provider_unavailable');
+  })).resolves.toMatchObject({ status: 'failed' });
   expect(records.get(userId)).toMatchObject({ proposalRefresh: { attempts: 3, status: 'failed' } });
 });
 
