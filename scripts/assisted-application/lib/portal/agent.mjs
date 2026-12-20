@@ -646,15 +646,27 @@ export function guardAgentStep(raw, candidate = null, grounded = new Set(), { na
 async function describe(locator) {
   const info = await locator.evaluate((element) => {
     const otpFieldRe = /\b(?:otp|one[- ]time(?:\s+(?:password|passcode|code))?|verification code|confirmation code|code (?:de |di )?(?:vérification|verification|confirmation|verifica)|bestätigungs(?:code|passwort)|verifizierungscode|einmal(?:passwort|kennwort|code))\b/iu;
-    const button = element.closest('button, a, [role="button"], [role="link"], input[type="submit"], input[type="button"], [onclick]');
+    const button = element.closest('button, a, [role="button"], [role="link"], input[type="submit"], input[type="image"], input[type="button"], [onclick]');
     const control = button || element;
-    const name = (control.getAttribute('aria-label') || control.innerText || control.value || control.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    const labelledBy = (control.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean)
+      .map((id) => element.ownerDocument.getElementById(id)?.textContent || '');
+    const imageSubmit = control.tagName === 'INPUT' && String(control.type || '').toLowerCase() === 'image';
+    const associatedLabels = imageSubmit ? control.labels : element.labels;
+    const labelName = [...(associatedLabels || []), ...labelledBy.map((text) => ({ textContent: text }))]
+      .map((label) => label.textContent || '').join(' ').replace(/\s+/g, ' ').trim().slice(0, 200);
+    const rawName = control.getAttribute('aria-label') || control.innerText || control.value || control.textContent || '';
+    const imageSubmitName = imageSubmit
+      ? [rawName, control.getAttribute('alt') || '', labelName].filter(Boolean).join(' ')
+      : rawName;
+    const name = imageSubmitName.replace(/\s+/g, ' ').trim().slice(0, 120);
     const title = (control.getAttribute('title') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
     const tag = element.tagName.toLowerCase();
     // `form` also resolves controls associated through `form="id"` when the
     // control sits outside the form's DOM subtree.
     const form = control.form || control.closest('form');
-    const submits = Boolean(form) && ((control.tagName === 'BUTTON' && (control.getAttribute('type') || 'submit').toLowerCase() === 'submit') || (control.tagName === 'INPUT' && control.type === 'submit'));
+    const identity = window.__frontalierePortalControlIdentity;
+    const submits = Boolean(form) && ((control.tagName === 'BUTTON' && (control.getAttribute('type') || 'submit').toLowerCase() === 'submit')
+      || (control.tagName === 'INPUT' && ['submit', 'image'].includes(String(control.type || '').toLowerCase())));
     const formAction = String(control.formAction || control.getAttribute('formaction') || form?.action || '');
     const authForm = Boolean(form && [...form.querySelectorAll('input, textarea')].some((field) => {
       const identity = [field.type, field.name, field.id, field.autocomplete, field.getAttribute('aria-label'), field.placeholder]
@@ -677,10 +689,6 @@ async function describe(locator) {
       && !control.closest('main, [role="main"], form, [role="form"], dialog, [role="dialog"], [aria-modal="true"]');
     // The associated labels (<label for>, a wrapping <label>, aria-labelledby): a checkbox
     // whose only name is an external «I accept» label is still the account's privacy control.
-    const labelledBy = (control.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean)
-      .map((id) => element.ownerDocument.getElementById(id)?.textContent || '');
-    const labelName = [...(element.labels || []), ...labelledBy.map((text) => ({ textContent: text }))]
-      .map((label) => label.textContent || '').join(' ').replace(/\s+/g, ' ').trim().slice(0, 200);
     // Only a fieldset or explicit semantic role can own sibling lookup text.
     // An aria label on an arbitrary wrapper does not associate its separate controls.
     const semanticOwner = control.closest('fieldset, [role="group"], [role="radiogroup"], [role="search"]');
@@ -708,6 +716,12 @@ async function describe(locator) {
         labelName,
       ].join(' ').replace(/([a-z])([A-Z])/gu, '$1 $2').replace(/[_-]+/gu, ' ')),
       button: Boolean(button),
+      id: String(control.getAttribute('data-aa-id') || ''),
+      documentInstance: String(control.ownerDocument?.__frontalierePortalDocumentInstance || ''),
+      controlInstance: String(identity?.nodes?.get(control) || ''),
+      formId: String(form?.getAttribute('data-aa-id') || ''),
+      formInstance: String(form && identity?.nodes?.get(form) || ''),
+      frameUrl: String(window.location?.href || ''),
       tag,
       inputType: tag === 'input' ? element.type : '',
       role: control.getAttribute('role') || '',
@@ -1183,8 +1197,16 @@ function snapshotLinkEntries(snapshot = '') {
   return entries;
 }
 
-export async function runAction(page, action, files = {}, { reservedButtons = [], navigationEnabled = true, allowApplicationEntry = false, snapshot = '', posting = {}, context = null } = {}) {
+export async function runAction(page, action, files = {}, { reservedButtons = [], navigationEnabled = true, allowApplicationEntry = false, snapshot = '', posting = {}, context = null, workdayActionGuard = null } = {}) {
   try {
+    const guardWorkdayAction = async (actionInfo = {}, actionLocator = null) => {
+      if (typeof workdayActionGuard !== 'function') return { allow: true };
+      return await Promise.resolve(workdayActionGuard(page, action, actionInfo, {
+        snapshot,
+        allowApplicationEntry,
+        locator: actionLocator,
+      })).catch(() => ({ allow: false }));
+    };
     if (action.action === 'goto') {
       if (!navigationEnabled) return { ok: false, error: 'navigation_reserved' };
       const target = safeUrl(action.value, page.url());
@@ -1194,13 +1216,20 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
         && isSelectedPostingReturnTarget(target.href, page.url(), posting);
       const matchingLinks = target ? snapshotLinkEntries(snapshot)
         .filter((entry) => safeAgentUrl(entry.href) === safeAgentUrl(target.href)) : [];
-      const matchingLinkRecords = await Promise.all(matchingLinks.map(async (entry) => ({
-        entry,
-        info: entry.ref && typeof page.locator === 'function'
-          ? await describe(page.locator(`aria-ref=${entry.ref}`)).catch(() => null)
-          : null,
-      })));
+      const matchingLinkRecords = await Promise.all(matchingLinks.map(async (entry) => {
+        if (!entry.ref || typeof page.locator !== 'function') return { entry, info: null };
+        const locator = page.locator(`aria-ref=${entry.ref}`);
+        const described = await describe(locator).catch(() => null);
+        if (!described) return { entry, info: null };
+        const handle = await locator.elementHandle().catch(() => null);
+        const frame = await handle?.ownerFrame().catch(() => null) || page.mainFrame();
+        return {
+          entry,
+          info: { ...described, frame: page.frames().indexOf(frame), pageUrl: page.url() },
+        };
+      }));
       const link = matchingLinkRecords[0]?.entry || null;
+      const linkInfo = matchingLinkRecords[0]?.info || {};
       const explicitSignInLabel = matchingLinkRecords.length > 0 && matchingLinkRecords.every(({ entry, info }) => (
         [entry.label, info?.name, info?.labelName, info?.title]
           .some((label) => isExplicitSignInNavigationLabel(label))
@@ -1256,6 +1285,14 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
         && !selectedVerifiedRouteAddress && !explicitSignInContinuation) {
         return { ok: false, error: 'public_alert_only' };
       }
+      const guarded = await guardWorkdayAction({
+        ...linkInfo,
+        name: link?.label || '',
+        href: link?.href || visibleHref || target.href,
+        leaves: true,
+      });
+      if (guarded?.allow !== true) return { ok: false, error: 'workday_step_continuity_required' };
+      if (guarded.handled === true) return { ok: true, navigation: true };
       await page.goto(visibleHref || target.href, { waitUntil: 'domcontentloaded', timeout: ACTION_TIMEOUT_MS * 10 });
       return {
         ok: true,
@@ -1277,7 +1314,12 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
       return { ok: true, navigation: true, nextPage };
     }
     const locator = page.locator(`aria-ref=${action.ref}`);
-    const info = await describe(locator);
+    let info = await describe(locator);
+    if (info.button || info.href || action.action === 'press' && action.value === 'Enter') {
+      const handle = await locator.elementHandle().catch(() => null);
+      const frame = await handle?.ownerFrame().catch(() => null) || page.mainFrame();
+      info = { ...info, frame: page.frames().indexOf(frame), pageUrl: page.url() };
+    }
     const enterSubmitsForm = action.action === 'press' && action.value === 'Enter'
       && info.inForm && (info.tag === 'input' || info.inList);
     const clickDestination = info.href || ((info.submits || enterSubmitsForm) ? info.formAction : '');
@@ -1325,9 +1367,25 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
     if (posting?.publicAlertOnly === true && !namedApplicationEntry) {
       if (!explicitSignInContinuation && !selectedRouteNavigation) return { ok: false, error: 'public_alert_only' };
     }
+    if (action.action === 'press' && action.value === 'Enter') {
+      const guarded = await guardWorkdayAction({ ...info, enterSubmitsForm }, locator);
+      if (guarded?.allow !== true) return { ok: false, error: 'workday_step_continuity_required' };
+      if (guarded.handled === true) {
+        return { ok: true, ...(guarded.navigation ? { navigation: true } : {}), clickedName: info.name, workdayGuarded: true };
+      }
+    }
     const refusalInfo = ownedNonJobSearchDestination ? { ...info, nonApplicationForm: true } : info;
     const refused = refusal(action, refusalInfo, { reservedButtons, navigationEnabled, allowApplicationEntry });
     if (refused) return { ok: false, error: refused };
+    const workdaySensitiveAction = action.action === 'click'
+      && (info.button || info.leaves || advanceName(info.name) || allowApplicationEntry || info.submits);
+    if (workdaySensitiveAction) {
+      const guarded = await guardWorkdayAction({ ...info, enterSubmitsForm }, locator);
+      if (guarded?.allow !== true) return { ok: false, error: 'workday_step_continuity_required' };
+      if (guarded.handled === true) {
+        return { ok: true, ...(guarded.navigation ? { navigation: true } : {}), clickedName: info.name, workdayGuarded: true };
+      }
+    }
     const value = String(action.value || '');
     let uploaded = 0;
     const applicationEntryClick = action.action === 'click' && navigationEnabled && allowApplicationEntry && !info.inForm
@@ -1527,7 +1585,7 @@ export async function completeWithAgent({
   page, context = null, hint, errors = [], candidate, candidateLocale, codex, files = {}, secrets = [],
   maxRounds = AGENT_ROUNDS, maxRuntimeMs = AGENT_MAX_RUNTIME_MS, fields = [], reservedButtons = [],
   navigationEnabled = true, allowApplicationEntry = false, posting = {}, ats = null, log = () => {},
-  stopForAccountSurface = null, publicAlertOnlyForPage = null,
+  stopForAccountSurface = null, publicAlertOnlyForPage = null, workdayActionGuard = null,
 }) {
   let activePage = page;
   const startedAt = Date.now();
@@ -1697,6 +1755,7 @@ export async function completeWithAgent({
         reservedButtons, navigationEnabled, allowApplicationEntry: entryAllowed, snapshot,
         posting: { ...posting, publicAlertOnly },
         context,
+        workdayActionGuard,
       });
       if (result.nextPage) activePage = result.nextPage;
       await activePage.waitForTimeout(250).catch(() => {});
@@ -1736,6 +1795,15 @@ export async function completeWithAgent({
         return await finish({ status: 'ACCOUNT_STEP', reason: record.reason });
       }
       results.push({ ref: action.ref, action: action.action, question: action.question, ok: result.ok, ...(result.error ? { error: result.error } : {}) });
+      if (result.error === 'workday_step_continuity_required') {
+        record.status = 'PARKED';
+        record.reason = 'PARKED: workday_step_dispatch_unproven';
+        return await finish({
+          status: 'PARKED',
+          reason: record.reason,
+          handoffReason: 'application_stage_unknown',
+        });
+      }
       if (result.ok && action.question && action.source !== 'widget') answers.push({ question: action.question, answer: action.answer || action.value, source: action.source });
       const pageChanged = activePage !== pageBefore || activePage.url() !== urlBefore || result.navigation || Boolean(result.clickedHref);
       if (pageChanged) justNavigated = true;
