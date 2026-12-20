@@ -1326,6 +1326,8 @@ describe('verified submission methods', () => {
     ['postal', 'Bewerbungen bitte per Post im verschlossenen Umschlag.'],
     ['in_person', 'Please hand-deliver your application in person.'],
     ['in_person', 'Bitte persönlich abgeben.'],
+    ['in_person', 'Consegna la candidatura di persona.'],
+    ['in_person', 'Déposez votre candidature en personne.'],
   ])('accepts verified %s instructions in %s', (method, quote) => {
     expect(verifyQuotes(sanitizeRequirements({ submissionMethod: { method, quote } }), quote).submissionMethod.method).toBe(method);
   });

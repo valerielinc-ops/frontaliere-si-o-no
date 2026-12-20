@@ -425,7 +425,7 @@ export function hasUnverifiedCurrentStudentEligibility(postingText, profile = {}
 }
 
 /** A quote the posting does not contain verbatim is dropped, not trusted. */
-const PAPER_SUBMISSION_RE = /\b(?:bust[ae]|plic[oh][i]?|per posta|posta raccomandata|a mano|umschlag|per post|postalisch|briefpost|sous pli|par courrier|par la poste|voie postale|en mains propres|personlich abgeben|by (?:registered )?(?:post|mail)|sealed envelope|in person|hand.deliver)\b/;
+const PAPER_SUBMISSION_RE = /\b(?:bust[ae]|plic[oh][i]?|per posta|posta raccomandata|a mano|di persona|consegn\w* personalmente|umschlag|per post|postalisch|briefpost|sous pli|par courrier|par la poste|voie postale|en mains propres|en personne|personlich (?:abgeben|einreichen)|by (?:registered )?(?:post|mail)|sealed envelope|in person|hand.deliver)\b/;
 const SUBMISSION_REJECTION_RE = /\b(?:non\b[^.!?]*\b(?:considerat|accettat|ritenut|ammess)\w*|entsorgt|nicht (?:berucksichtigt|angenommen|akzeptiert)|ne\b[^.!?]*\bpas\b|(?:not|never)\s+(?:be\s+)?(?:accepted|considered)|(?:will|are)\s+not\s+(?:be\s+)?(?:accepted|considered)|refus\w*|rejected)\b/;
 const ELECTRONIC_SUBMISSION_RE = /\b(?:e[ -]?mail|online|(?:modulo|formulaire|formular)\s+(?:web|en ligne|online)|portale|portail|bewerbungsportal)\b/;
 
