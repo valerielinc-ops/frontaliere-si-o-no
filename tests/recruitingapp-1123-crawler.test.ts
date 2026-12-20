@@ -119,7 +119,20 @@ describe('BIG & ARE Stellen crawler parser', () => {
         '/Jobs/1': listingHtml(['101']),
         '/Vacancies/101/': richDetail.replace('<p>Standort: Bern</p>', ''),
       });
-      await expect(fetchAllRecruitingapp1123Jobs(runtime)).rejects.toThrow(/detail location is missing/);
+      await expect(fetchAllRecruitingapp1123Jobs(runtime)).rejects.toThrow(/threshold 20%.*excluded=1\/1, valid=0/);
+    });
+
+    it('continues past one locationless detail and verifies publication parity', async () => {
+      const ids = ['90101', '90102', '90103', '90104', '90105'];
+      const routes = Object.fromEntries(ids.map((id, index) => [
+        `/Vacancies/${id}/`,
+        index === 2 ? richDetail.replace('<p>Standort: Bern</p>', '') : richDetail,
+      ]));
+      const jobs = await fetchAllRecruitingapp1123Jobs(runtimeFor({ '/Jobs/1': listingHtml(ids), ...routes }));
+
+      expect(jobs.map((job: { url: string }) => job.url.split('/')[4])).toEqual(['90101', '90102', '90104', '90105']);
+      expect(jobs.locationExclusions).toEqual({ count: 1, reasons: { 'location-missing': 1 } });
+      expect(assertCompleteRecruitingapp1123Snapshot(jobs)).toBe(true);
     });
 
     it('rejects contradictory Swiss and foreign structured detail locations', async () => {
