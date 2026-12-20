@@ -1,5 +1,5 @@
 // Swiss job titles shared by sector and profession landings.
-export const FRENCH_WAIT_STAFF = /\b(?:serveur|serveuse)s?\b(?![ \t]*(?:(?:et|de|[&/])[ \t]*)?(?:stockage|informatique|linux|windows|web|virtualis))/i;
+export const FRENCH_WAIT_STAFF = /\b(?:serveur|serveuse)s?\b(?![ \t]*(?:(?:et|de|[&/])[ \t]*)?(?:stockage|informatique|linux|windows|web|virtualis|réseau(?:x)?|reseau(?:x)?|network(?:s|ing)?))/i;
 export const SERVICE_STAFF_TITLE = new RegExp([
   /\bservice(?![^\n]*\b(?:kundendienst|kundenservice|service[ -]?desk|it[ -]support)\b)(?:-?(?:fach|mitarb|angest)|kraft|aushilf)\w*/,
   /\bsystemgastronomie(?:fach(?:frau|mann|person)|praktiker)\w*|\brestaura(?:nt|tions)fach\w*|\brestaurationsangestellt/,
