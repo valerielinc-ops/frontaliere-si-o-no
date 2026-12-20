@@ -13,7 +13,7 @@ const deWhatsnew: Record<string, string> = {
   'whatsNew.v31030.answerMemory.desc': "Wenn dieselbe Frage in einer späteren unterstützten Bewerbung wieder auftaucht, füllen wir deine bestätigte Freitextantwort für dich ein. Du kannst sie jederzeit ändern.",
   'whatsNew.v31029.title': "So zahlst du oder bewirbst dich per Link",
   'whatsNew.v31029.payOnSubmit.title': "Du zahlst erst, wenn die Bewerbung versendet ist",
-  'whatsNew.v31029.payOnSubmit.desc': "Du hinterlegst deine Karte für 0 € und zahlst 5,99 € erst, wenn die Bewerbung versendet wurde. Wenn du willst, zahlst du gleich 2,99 €.",
+  'whatsNew.v31029.payOnSubmit.desc': "Du hinterlegst deine Karte für 0 € und zahlst 5,99 € erst, wenn die Bewerbung versendet wurde. Wenn du willst, zahlst du gleich 2,99 €. Schlägt die Belastung fehl, schreiben wir dir täglich. Auf der Bestellseite kannst du auch mit einer anderen Karte zahlen. Nach drei Hinweisen ohne Zahlung können wir die Bewerbung zurückziehen.",
   'whatsNew.v31029.pasteLink.title': "Mit einem Link bewerben, den du anderswo gefunden hast",
   'whatsNew.v31029.pasteLink.desc': "Du hast eine Stellenanzeige auf einer anderen Seite gefunden? Füge den Link ein und wir bereiten die Bewerbung für 2,99 € pro Link vor.",
   'whatsNew.v31028.title': "Nettolohn-Rechner",

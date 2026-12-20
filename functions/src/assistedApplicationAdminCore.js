@@ -36,7 +36,7 @@ import { deleteStored } from './assistedApplicationCvCommit.js';
 import { draftRefFor, flowRefFor } from './assistedApplicationAutomation.js';
 import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplicationSubmissionGuard.js';
 import { runAutomationEffect } from './assistedApplicationAutomationEffects.js';
-import { chargeReleasable, closeUnsentCharge, declineHeldCharge, releaseHeldCharge } from './assistedApplicationSubmissionCharge.js';
+import { CHARGE_ATTEMPT_OFFSETS_MS, chargeReleasable, closeUnsentCharge, declineHeldCharge, releaseHeldCharge } from './assistedApplicationSubmissionCharge.js';
 import { readRendererCheck } from './assistedApplicationRendererCheck.js';
 import { handleFieldMemoryView } from './assistedApplicationFieldMemoryView.js';
 import { buildSendStats, SEND_STATS_MAX_AGE_DAYS, SEND_STATS_WINDOWS_DAYS } from './assistedApplicationSendStats.js';
@@ -51,6 +51,11 @@ import {
   hasAssistedApplicationConsent,
   isAssistedApplicationOrderActive,
   canStartAssistedApplicationWork,
+  hasUnpaidSubmissionDecline,
+  DAILY_DUNNING_SCHEDULE,
+  DAILY_DUNNING_DAY_MS,
+  DAILY_DUNNING_NOTICE_KEYS,
+  DAILY_DUNNING_OFFSETS_MS,
 } from './assistedApplicationConstants.js';
 
 export { ASSISTED_APPLICATION_ADMIN_STATUSES };
@@ -214,6 +219,32 @@ function amountFor(order) {
   return Number.isFinite(amount) ? amount : null;
 }
 
+function dunningForAdmin(order, nowMs = Date.now()) {
+  const charge = order.submissionCharge;
+  const dunning = charge?.dunning;
+  if (!dunning) return {};
+
+  const daily = dunning.schedule === DAILY_DUNNING_SCHEDULE;
+  const startedAt = Number(dunning.startedAt);
+  const deadlineAt = Number(dunning.deadlineAt);
+  const firstAttemptAt = Number(charge.firstAttemptAt) || startedAt;
+  const notices = daily
+    ? DAILY_DUNNING_NOTICE_KEYS.map((key, index) => [key, startedAt + DAILY_DUNNING_OFFSETS_MS[index]])
+    : [
+      [DAILY_DUNNING_NOTICE_KEYS[0], startedAt],
+      [DAILY_DUNNING_NOTICE_KEYS[1], firstAttemptAt + CHARGE_ATTEMPT_OFFSETS_MS[1]],
+      ['customer_charge_failed', Number(charge.failedAt) || firstAttemptAt + CHARGE_ATTEMPT_OFFSETS_MS[2]],
+      [DAILY_DUNNING_NOTICE_KEYS[2], deadlineAt - 2 * DAILY_DUNNING_DAY_MS],
+    ];
+  const sentNotices = notices.filter(([key]) => order.notifications?.[key]?.status === 'sent').length;
+  const next = hasUnpaidSubmissionDecline(order) && !order.unpaidWithdrawal && nowMs < deadlineAt
+    ? notices.find(([key, at], index) => at > 0 && at < deadlineAt
+      && !['sent', 'ambiguous'].includes(order.notifications?.[key]?.status)
+      && (daily ? nowMs < at + DAILY_DUNNING_DAY_MS : index >= Math.min(3, charge.attempt - 1)))
+    : null;
+  return { dunningSchedule: daily ? DAILY_DUNNING_SCHEDULE : 'legacy', sentNotices, nextNoticeAt: next?.[1] ?? null };
+}
+
 function serializeOrder(doc, cvUrl) {
   const data = doc.data() || {};
   return {
@@ -253,6 +284,7 @@ function serializeOrder(doc, cvUrl) {
         chargedAt: Number(data.submissionCharge?.chargedAt) || null,
         deadlineAt: Number(data.submissionCharge?.dunning?.deadlineAt) || null,
         dunningClosedAt: Number(data.submissionCharge?.dunning?.closedAt) || null,
+        ...dunningForAdmin(data),
       },
       // What the candidate accepted (the amount of the single charge) and what the owner may do about the charge.
       authorizedAmountCents: Number.isSafeInteger(data.paymentAuthorization?.amountCents) ? data.paymentAuthorization.amountCents : null,

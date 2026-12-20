@@ -929,7 +929,7 @@ const deCore: Record<string, string> = {
  'jobBoard.assisted.payNow.title': 'Sofort',
  'jobBoard.assisted.payNow.hint': 'Einmalzahlung, kein Abonnement',
  'jobBoard.assisted.payLater.title': 'Erst nach dem Versand',
- 'jobBoard.assisted.payLater.hint': 'Geht sie nicht raus, zahlst du nichts. Schlägt die Belastung fehl und zahlst du nicht innerhalb von 14 Tagen nach Versand, können wir die Bewerbung beim Arbeitgeber zurückziehen.',
+ 'jobBoard.assisted.payLater.hint': 'Geht sie nicht raus, zahlst du nichts. Schlägt die Belastung fehl, benachrichtigen wir dich täglich. Nach drei Hinweisen ohne Zahlung können wir deine Bewerbung beim Arbeitgeber zurückziehen. Du kannst auf der Bestellseite auch mit einer anderen Karte bezahlen.',
  'jobBoard.assisted.payLater.today': 'heute {amount}',
  'jobBoard.assisted.payLater.limit': 'Du hast bereits zwei Bewerbungen, die mit dieser Zahlungsart auf den Versand warten. Sobald eine verschickt oder geschlossen ist, kannst du sie wieder wählen.',
  'jobBoard.assisted.bar.today': 'Heute zahlst du',

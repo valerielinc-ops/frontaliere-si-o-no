@@ -287,6 +287,9 @@ export interface AssistedApplicationAdminOrder {
     chargedAt: number | null;
     deadlineAt?: number | null;
     dunningClosedAt?: number | null;
+    dunningSchedule?: 'daily3' | 'legacy';
+    sentNotices?: number;
+    nextNoticeAt?: number | null;
   } | null;
   authorizedAt?: string | null;
   /** What the candidate accepted (`paymentAuthorization.amountCents`), the amount of the single charge. */

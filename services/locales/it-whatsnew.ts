@@ -13,7 +13,7 @@ const translations: Record<string, string> = {
   'whatsNew.v31030.answerMemory.desc': "Quando la stessa domanda ricompare in una candidatura assistita, ti riproponiamo già compilata la risposta a testo libero che hai confermato. Puoi sempre modificarla.",
   'whatsNew.v31029.title': "Paga all’invio o candidati con un link",
   'whatsNew.v31029.payOnSubmit.title': "Paghi solo a candidatura inviata",
-  'whatsNew.v31029.payOnSubmit.desc': "Registri la carta a 0 € e paghi 5,99 € solo quando la candidatura risulta inviata. Se preferisci, paghi 2,99 € subito.",
+  'whatsNew.v31029.payOnSubmit.desc': "Registri la carta a 0 € e paghi 5,99 € solo quando la candidatura risulta inviata. Se preferisci, paghi 2,99 € subito. Se l’addebito non va a buon fine, ti avvisiamo ogni giorno. Puoi pagare dalla pagina dell’ordine anche con un’altra carta. Dopo tre avvisi senza pagamento possiamo ritirare la candidatura.",
   'whatsNew.v31029.pasteLink.title': "Candidati con un link trovato altrove",
   'whatsNew.v31029.pasteLink.desc': "Hai trovato un annuncio su un altro sito? Incolla il link e prepariamo la candidatura per 2,99 € a link.",
   'whatsNew.v31028.title': "Calcolatore stipendio netto",
