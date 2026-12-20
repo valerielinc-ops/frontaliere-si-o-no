@@ -26,7 +26,7 @@ import {
   shouldWaitForJobBoardLcp,
   waitForInitialPaintOpportunity,
 } from '@/services/initialPaintBootstrap';
-import { isForeignLocation, isListingInventoryJob, normalizeListingIdentity } from '@/services/jobBoardInventory';
+import { copyListingIdentityProof, isForeignLocation, isListingInventoryJob, normalizeListingIdentity } from '@/services/jobBoardInventory';
 import React, { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, Suspense } from 'react';
 import { useSyncExternalStore } from 'react';
 import { lazyRetry } from '@/services/lazyRetry';
@@ -1010,9 +1010,10 @@ export function normalizeIncomingJob(raw: any): JobListing {
  const rawApplyUrl = String(raw?.applyUrl || '').trim();
  const displayPostingDate = resolveRolloutPostingDate(raw || {}, () => '') || '';
 
- return {
+ const identity = normalizeListingIdentity(raw ?? {});
+ const normalized: JobListing = {
  ...raw,
- ...normalizeListingIdentity(raw ?? {}),
+ ...identity,
  company,
  companyKey,
  title,
@@ -1044,6 +1045,7 @@ export function normalizeIncomingJob(raw: any): JobListing {
  applyUrl: rawApplyUrl || undefined,
  sector: String(raw?.sector || '').trim() || undefined,
  };
+ return copyListingIdentityProof(identity, normalized);
 }
 
 /** Yield large pool normalization so a search box remains responsive. */

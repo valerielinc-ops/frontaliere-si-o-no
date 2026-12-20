@@ -3,7 +3,24 @@ import { bytesToHex } from '@noble/hashes/utils.js';
 import { slugifyJobPart } from './job-slug.mjs';
 
 export const DEFAULT_LISTING_LOCATION = 'Ticino';
+/** @type {WeakMap<object, boolean>} */
 const listingIdentityProof = new WeakMap();
+
+/**
+ * Copy the internal identity verdict when a consumer creates a normalized
+ * copy. An unrecorded source has no internal verdict to transfer.
+ *
+ * @template {object} T
+ * @param {unknown} source
+ * @param {T} target
+ * @returns {T}
+ */
+export function copyListingIdentityProof(source, target) {
+  if (!source || typeof source !== 'object') return target;
+  const proof = listingIdentityProof.get(source);
+  if (typeof proof === 'boolean') listingIdentityProof.set(target, proof);
+  return target;
+}
 
 function normalizedIdentityPart(value, lowerCase = false) {
   if (typeof value !== 'string') return '';

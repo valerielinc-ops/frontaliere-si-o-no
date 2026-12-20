@@ -2,6 +2,7 @@
 import { expandCantonGroup } from './cantonList';
 import { isForeignLocation, isListingInventoryRecord } from '../build-plugins/shared/listingInventoryRules.mjs';
 import {
+  copyListingIdentityProof,
   DEFAULT_LISTING_LOCATION,
   hasReliableListingIdentity,
   listingInventoryId,
@@ -29,6 +30,7 @@ export function isListingInventoryJob(value: unknown): value is ListingInventory
 }
 
 export { listingInventoryId };
+export { copyListingIdentityProof };
 
 /** Persist the same route fallback before locale flattening or SPA defaults. */
 export function normalizeListingIdentity<T extends ListingInventoryJob>(job: T): T & { id: string; slug: string } {
