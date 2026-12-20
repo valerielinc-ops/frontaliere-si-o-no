@@ -164,7 +164,7 @@ function routeClaimKeysFor(job, expired) {
 
 function activePrimaryRouteKey(job) {
   const locale = 'it';
-  const slug = activeJobSlug(job, locale);
+  const slug = nonblank(job?.slug) ? job.slug.trim() : activeJobSlug(job, locale);
   const ownership = jobDetailOwnershipPathsFor(locale, slug, job, { expired: false });
   return ownership?.paths[0] || `unresolved:${JSON.stringify([locale, slug])}`;
 }
