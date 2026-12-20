@@ -167,7 +167,7 @@ describe('Villa im Park official board census', () => {
           ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 16]
           : current === 10
             ? [7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
-            : [current, 16];
+            : [...new Set([current, 16])];
         pages.set(new URL(boardPageUrl(current)).pathname, page({
           current,
           last: 16,
