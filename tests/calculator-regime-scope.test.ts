@@ -208,10 +208,9 @@ describe('the notice tables are complete and say what they must', () => {
 });
 
 describe('the calculator the CTA lands on repeats the scope', () => {
-  // Source-level, because the destination is a React tab deep in the SPA
-  // shell. Kept narrow: the key and the test id, both of which a removal or a
-  // rename would take with it.
-  const CALC_TAB = path.join(ROOT, 'components/tabs/CalcolatoreTabContent.tsx');
+  // The warning sits in the eager header shell so it can paint before the lazy
+  // calculator controls arrive. Keep the source check narrow to its key and id.
+  const CALC_TAB = path.join(ROOT, 'components/tabs/CalculatorAboveFold.tsx');
 
   it('renders the regime-scope paragraph', () => {
     const src = fs.readFileSync(CALC_TAB, 'utf-8');

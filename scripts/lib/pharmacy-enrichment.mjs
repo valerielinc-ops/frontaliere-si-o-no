@@ -413,25 +413,214 @@ function parseSourceModifiedAt(document) {
   return Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : undefined;
 }
 
+const PHONE_PRIMARY_MARKER_RE = /\b(?:phone|telephone|telefono|telefon(?:nummer)?|tel)\b/i;
+const PHONE_SECONDARY_MARKER_RE = /\b(?:mobile|mobil(?:e|telefon(?:nummer)?)?|cell(?:ular|ulare)?|handy|portable|whatsapp|fax)\b/i;
+const SECONDARY_PHONE_PHRASE_RE = /\b(?:phone|telephone|telefono|telefon(?:nummer)?|tel)\s+(?:mobile|mobil(?:e|telefon(?:nummer)?)?|cell(?:ular|ulare)?|handy|portable)\b|\b(?:mobile|mobil(?:e|telefon(?:nummer)?)?|cell(?:ular|ulare)?|handy|portable)\s+(?:phone|telephone|telefono|telefon(?:nummer)?|tel)\b/i;
+const LOCAL_PHONE_CONTACT_OWNERSHIP_RESET = Symbol('local phone contact ownership reset');
+
 function phoneContactKind(context) {
   const label = normalize(context);
-  if (/\b(?:mobile|cell(?:ular|ulare)?|handy|whatsapp|fax)\b/i.test(label)) return 'secondary';
-  if (/\b(?:phone|telephone|telefono|telefon(?:nummer)?|tel)\b/i.test(label)) return 'primary';
+  const hasPrimaryMarker = PHONE_PRIMARY_MARKER_RE.test(label);
+  const hasSecondaryMarker = PHONE_SECONDARY_MARKER_RE.test(label);
+  if (hasPrimaryMarker && hasSecondaryMarker) {
+    return SECONDARY_PHONE_PHRASE_RE.test(label) ? 'secondary' : 'ambiguous';
+  }
+  if (hasSecondaryMarker) return 'secondary';
+  if (hasPrimaryMarker) return 'primary';
   return 'unknown';
+}
+
+function combinePhoneContactKinds(...kinds) {
+  const knownKinds = kinds.filter((kind) => kind && kind !== 'unknown');
+  if (knownKinds.includes('ambiguous')) return 'ambiguous';
+  const uniqueKinds = [...new Set(knownKinds)];
+  if (uniqueKinds.length > 1) return 'ambiguous';
+  return uniqueKinds[0] || 'unknown';
+}
+
+function tablePhoneContactKind(link, localKind = 'unknown') {
+  const cell = link.closest('td,th');
+  const row = cell?.closest('tr');
+  if (!cell || !row) return undefined;
+  if (cell.tagName.toLowerCase() === 'th') {
+    return combinePhoneContactKinds(localKind, phoneContactKind(cell.textContent));
+  }
+
+  const dataCells = [...row.cells];
+  const columnIndex = dataCells.indexOf(cell);
+  if (columnIndex < 0 || dataCells.some((candidate) => candidate.colSpan !== 1 || candidate.rowSpan !== 1)) return 'ambiguous';
+  const rowHeaders = dataCells.filter((candidate) => candidate.tagName.toLowerCase() === 'th'
+    && candidate !== cell
+    && (!candidate.scope || candidate.scope.toLowerCase() === 'row'));
+  if (rowHeaders.length > 1) return 'ambiguous';
+  const rowHeader = rowHeaders[0];
+  const rowHeaderKind = rowHeader ? phoneContactKind(rowHeader.textContent) : undefined;
+  const table = row.closest('table');
+  const headerSections = [...(table?.children || [])]
+    .filter((candidate) => candidate.tagName.toLowerCase() === 'thead');
+  if (headerSections.length > 1) return 'ambiguous';
+  const headerRows = headerSections.length ? [...headerSections[0].rows] : [];
+
+  if (!headerRows?.length) {
+    if (rowHeaderKind && rowHeaderKind !== 'unknown'
+      && localKind !== 'unknown' && rowHeaderKind !== localKind) return 'ambiguous';
+    return combinePhoneContactKinds(localKind, rowHeaderKind);
+  }
+
+  const rowHeaderIndex = rowHeader ? dataCells.indexOf(rowHeader) : -1;
+  const columnHeaderKinds = [];
+  for (const headerRow of headerRows) {
+    const headerCells = [...headerRow.cells];
+    // Physical indices are safe only when every header row has a proven cell
+    // for every data column. A row-header stub must occupy the same index.
+    if (headerCells.length !== dataCells.length
+      || headerCells.some((candidate) => candidate.tagName.toLowerCase() !== 'th'
+        || candidate.colSpan !== 1 || candidate.rowSpan !== 1)) return 'ambiguous';
+    if (rowHeaderIndex >= 0) {
+      const rowHeaderStub = headerCells[rowHeaderIndex];
+      if (!rowHeaderStub || phoneContactKind(rowHeaderStub.textContent) !== 'unknown'
+        || (rowHeaderStub.scope && rowHeaderStub.scope.toLowerCase() !== 'col')) return 'ambiguous';
+    }
+    const header = headerCells[columnIndex];
+    if (!header || (header.scope && header.scope.toLowerCase() !== 'col')) return 'ambiguous';
+    columnHeaderKinds.push(phoneContactKind(header.textContent));
+  }
+  const columnHeaderKind = combinePhoneContactKinds(...columnHeaderKinds);
+  if (rowHeaderKind && rowHeaderKind !== 'unknown'
+    && localKind !== 'unknown' && rowHeaderKind !== localKind) return 'ambiguous';
+  if (rowHeaderKind && rowHeaderKind !== 'unknown' && columnHeaderKind !== 'unknown'
+    && rowHeaderKind !== columnHeaderKind) return 'ambiguous';
+  if (localKind !== 'unknown' && columnHeaderKind !== 'unknown' && localKind !== columnHeaderKind) {
+    // A generic "Telefono" column can contain a specifically labelled mobile
+    // number. A mobile column contradicting a local phone label is ambiguous.
+    if (columnHeaderKind !== 'primary' || localKind !== 'secondary') return 'ambiguous';
+  }
+  const effectiveColumnKind = localKind === 'secondary' && columnHeaderKind === 'primary'
+    ? 'unknown'
+    : columnHeaderKind;
+  return combinePhoneContactKinds(localKind, rowHeaderKind, effectiveColumnKind);
+}
+
+function localPhoneContactKind(link) {
+  const container = link.closest('li,dd') || link.parentElement;
+  if (!container) return undefined;
+  const labelNodes = [...container.querySelectorAll('h1,h2,h3,h4,h5,h6,label,strong,span,dt,th')]
+    .map((node) => ({ node, kind: phoneContactKind(node.textContent) }))
+    .filter((entry) => entry.kind !== 'unknown');
+  const precedingLabelNodes = labelNodes.filter(({ node }) => Boolean(node.compareDocumentPosition(link) & 4));
+  const previousTelLink = [...container.querySelectorAll('a[href^="tel:"]')]
+    .filter((candidate) => candidate !== link && Boolean(candidate.compareDocumentPosition(link) & 4))
+    .at(-1);
+  const ownedLabelNodes = previousTelLink
+    ? precedingLabelNodes.filter(({ node }) => {
+      const relation = previousTelLink.compareDocumentPosition(node);
+      return !previousTelLink.contains(node) && Boolean(relation & 4);
+    })
+    : precedingLabelNodes;
+  if (ownedLabelNodes.length) return combinePhoneContactKinds(...ownedLabelNodes.map((entry) => entry.kind));
+  // Do not let extractHtmlFacts' container-text fallback reuse a label that
+  // belonged to an earlier tel link in this same item. Keep this separate from
+  // conflicting label content: an explicit current-link label can still own it.
+  if (previousTelLink) return LOCAL_PHONE_CONTACT_OWNERSHIP_RESET;
+  if (labelNodes.length === 1) return labelNodes[0].kind;
+  if (labelNodes.length > 1) return 'ambiguous';
+
+  let previous = link.previousElementSibling;
+  while (previous) {
+    const kind = phoneContactKind(previous.textContent);
+    if (kind !== 'unknown') return kind;
+    previous = previous.previousElementSibling;
+  }
+  return phoneContactKind(container.textContent);
+}
+
+function definitionListPhoneContactKind(link) {
+  const definition = link.closest('dd');
+  const list = definition?.closest('dl');
+  if (!definition || !list) return undefined;
+
+  const items = [];
+  const collectItems = (parent) => {
+    for (const child of parent.children) {
+      const tagName = child.tagName.toLowerCase();
+      if (tagName === 'dl') continue;
+      if ((tagName === 'dt' || tagName === 'dd') && child.closest('dl') === list) {
+        items.push(child);
+      } else {
+        collectItems(child);
+      }
+    }
+  };
+  collectItems(list);
+  const definitionIndex = items.indexOf(definition);
+  if (definitionIndex < 0) return 'ambiguous';
+  const lastTermIndex = items.slice(0, definitionIndex)
+    .map((child, index) => (child.tagName.toLowerCase() === 'dt' ? index : -1))
+    .filter((index) => index >= 0)
+    .at(-1);
+  if (lastTermIndex === undefined) return undefined;
+  const previousDefinitionIndex = items.slice(0, lastTermIndex)
+    .map((child, index) => (child.tagName.toLowerCase() === 'dd' ? index : -1))
+    .filter((index) => index >= 0)
+    .at(-1) ?? -1;
+  const termKinds = items.slice(previousDefinitionIndex + 1, definitionIndex)
+    .filter((child) => child.tagName.toLowerCase() === 'dt')
+    .map((term) => phoneContactKind(term.textContent));
+  return combinePhoneContactKinds(...termKinds);
+}
+
+function ariaLabelledByPhoneContactKind(link) {
+  if (!link.hasAttribute('aria-labelledby')) return undefined;
+  const ids = String(link.getAttribute('aria-labelledby') || '').trim().split(/\s+/).filter(Boolean);
+  if (!ids.length) return 'ambiguous';
+
+  const elementsById = new Map();
+  for (const element of link.ownerDocument.querySelectorAll('[id]')) {
+    const id = element.getAttribute('id');
+    const matches = elementsById.get(id) || [];
+    matches.push(element);
+    elementsById.set(id, matches);
+  }
+  const kinds = [];
+  for (const id of ids) {
+    const matches = elementsById.get(id);
+    // ARIA IDREF ownership is usable only when the reference resolves to one
+    // concrete element in this document; broken or duplicate ids fail closed.
+    if (matches?.length !== 1) return 'ambiguous';
+    kinds.push(phoneContactKind(matches[0].textContent));
+  }
+  return combinePhoneContactKinds(...kinds);
+}
+
+function phoneContactKindForLink(link) {
+  const accessibleLabel = phoneContactKind(link.getAttribute('aria-label'));
+  const accessibleLabelledBy = ariaLabelledByPhoneContactKind(link);
+  const localEvidence = localPhoneContactKind(link);
+  const ownershipReset = localEvidence === LOCAL_PHONE_CONTACT_OWNERSHIP_RESET;
+  const localKind = ownershipReset ? 'unknown' : localEvidence;
+  const definitionKind = definitionListPhoneContactKind(link);
+  const labelKind = combinePhoneContactKinds(accessibleLabel, accessibleLabelledBy, localKind, definitionKind);
+
+  // Keep row ownership in agreement with a specific label inside its cell;
+  // local Mobile can refine a generic Telefono column, but contradictory row
+  // labels or a non-generic column marker fail closed.
+  const tableKind = tablePhoneContactKind(link, labelKind);
+  const resolvedKind = tableKind === undefined ? labelKind : tableKind;
+  return ownershipReset && resolvedKind === 'unknown' ? 'ambiguous' : resolvedKind;
 }
 
 function selectPublicPhone(telLinks, currentPhone) {
   const primary = telLinks.filter((entry) => entry.contactKind === 'primary');
-  const candidates = primary.length > 0
-    ? primary
-    : telLinks.length === 1 && telLinks[0].contactKind === 'unknown'
-      ? telLinks
-      : [];
+  const onlyExplicitlyClassified = telLinks.every((entry) => (
+    entry.contactKind === 'primary' || entry.contactKind === 'secondary'
+  ));
   const existingMatch = currentPhone
-    ? candidates.filter((entry) => digits(entry.value) === currentPhone)
+    ? primary.filter((entry) => digits(entry.value) === currentPhone)
     : [];
-  if (existingMatch.length === 1) return existingMatch[0];
-  return candidates.length === 1 ? candidates[0] : undefined;
+  if (onlyExplicitlyClassified && existingMatch.length === 1) return existingMatch[0];
+  if (onlyExplicitlyClassified && primary.length === 1) return primary[0];
+  if (telLinks.length === 1 && telLinks[0].contactKind === 'unknown') return telLinks[0];
+  return undefined;
 }
 
 function extractHtmlFacts(html, pharmacy, source) {
@@ -447,10 +636,11 @@ function extractHtmlFacts(html, pharmacy, source) {
       const label = text(link.textContent);
       const contactText = text((link.closest('li') || link.parentElement)?.textContent)
         .replace(label, ' ');
+      const contactKind = phoneContactKindForLink(link);
       return {
         value: link.getAttribute('href')?.replace(/^tel:/i, '').trim(),
         label,
-        contactKind: phoneContactKind(contactText),
+        contactKind: contactKind === 'unknown' ? phoneContactKind(contactText) : contactKind,
       };
     })
     .filter((entry) => digits(entry.value).length >= 8);

@@ -1019,10 +1019,10 @@ export async function runStandardCrawlerPipeline(config) {
   // `written === 0`) and check-crawler-health calls a broken crawler healthy.
   // `counts.lastFetchOutcome` (issue #7897) is the run's own verdict on WHY it
   // ended up empty, when its parser can tell: `ok`, `anti_bot_block`,
-  // `selector_miss`, `filtered_empty`, `connection_error`, `exhausted_retry`
-  // or `feed_endpoint_unavailable`. `discovered`/`parsed` let the monitor
-  // INFER a cause by comparing counts; this reports one observed at the
-  // fetch/parse boundary, which is the only place an anti-bot block and a dead
+  // `selector_miss`, `filtered_empty`, `connection_error`, `exhausted_retry`,
+  // `robots_disallowed` or `feed_endpoint_unavailable`. `discovered`/`parsed`
+  // let the monitor INFER a cause by comparing counts; this reports one observed
+  // at the fetch/parse boundary, which is the only place an anti-bot block and a dead
   // selector are distinguishable at all. It rides the same `counts` object so
   // the exit-guard slice carries it too — the zero-match boundary is precisely
   // the run whose cause matters most. Parsers that don't set `.fetchOutcome`
@@ -1092,6 +1092,22 @@ export async function runStandardCrawlerPipeline(config) {
       return finishWithoutPublish({ kind: WORKDAY_COOLDOWN_ABORT_KIND });
     }
     counts.fetchReceipt = normalizeCrawlerFetchReceipt(err?.specFetchReceipt);
+    // A robots-disallowed source is a deterministic source-policy boundary,
+    // not a transient transport failure. The producer has already checked
+    // source policy without requesting the path; preserve the slice and carry
+    // the typed outcome so crawler-health can point to the required source
+    // contract instead of interpreting this as an empty feed.
+    if (err?.fetchOutcome === 'robots_disallowed') {
+      counts.discovered = 0;
+      counts.parsed = 0;
+      counts.lastFetchOutcome = 'robots_disallowed';
+      counts.abortKind = 'robots-disallowed';
+      console.warn(
+        `\n⚠️ ${companyLabel}: configured listing path is disallowed by robots; no request made. `
+        + 'Keeping the existing slice until an authorized source contract is available.',
+      );
+      return finishWithoutPublish({ kind: 'robots-disallowed' });
+    }
     // Connection-level fetch failure = the runner's datacenter egress could not
     // reach an otherwise-healthy source (transient IP-reputation / egress block,
     // ~1-3% of fetches per wave; sites return 200 from a clean IP). This is
