@@ -77,9 +77,9 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
       pageSinkGroupsUnkeyed++;
       continue;
     }
-    const [id] = ids;
-    if (pageSinkIds.has(id)) pageSinkGroupsDuplicate++;
-    pageSinkIds.add(id);
+    const [sinkId] = ids;
+    if (pageSinkIds.has(sinkId)) pageSinkGroupsDuplicate++;
+    pageSinkIds.add(sinkId);
   }
   const proofOrders = new Set();
   for (const [, group] of activePages) {
