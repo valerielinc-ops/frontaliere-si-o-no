@@ -5,7 +5,7 @@
  * Every case runs the real `processSlice` over a throwaway git history.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -503,5 +503,105 @@ describe('replacing an archived record with a newer payload (cleanup-jobs)', () 
 
   it('accepts a payload that replaces nothing', () => {
     expect(carryReplacedExpiredEntry(record('barista-ascona', 3), undefined, 'test')).toBe(true);
+  });
+});
+
+describe('history backfill complete ownership and evidence gates', () => {
+  it('refuses an active/expired owner collision before changing either target file', () => {
+    const historicalActive = activeJob('acme-active', 'shared-route', 31, { firstSeenAt: daysAgo(70) });
+    const currentActive = activeJob('acme-active', 'shared-route', 31);
+    const conflictingExpired = record('shared-route', 32);
+    commit({ active: [historicalActive] });
+    commit({ active: [currentActive], expired: [conflictingExpired] });
+    const activeBytes = readFileSync(activePath());
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.activeEnriched).toBe(1);
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(activePath())).toEqual(activeBytes);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
+  it('deduplicates repeated blob OIDs without changing recovered records or canton route evidence', () => {
+    const lost = activeJob('acme-lost', 'caporeparto-lugano', 41, {
+      firstSeenAt: daysAgo(50),
+      canton: 'TI',
+      slugByLocale: {
+        it: 'caporeparto-lugano',
+        de: 'teamleiter-lugano',
+        en: 'team-lead-lugano',
+        fr: 'chef-equipe-lugano',
+      },
+      previousSlugsByLocale: {
+        it: ['capo-lugano'],
+        de: ['leiter-lugano'],
+      },
+      previousSlugCantonByLocale: {
+        it: { 'capo-lugano': 'TI' },
+        de: { 'leiter-lugano': 'TI' },
+      },
+    });
+    commit({ active: [lost] });
+    commit({ active: [] });
+    commit({ active: [lost] }); // same blob OID as the first commit
+    commit({ active: [] });
+
+    const controlRoot = mkdtempSync(path.join(tmpdir(), 'backfill-expired-no-dedup-'));
+    rmSync(controlRoot, { recursive: true, force: true });
+    cpSync(root, controlRoot, { recursive: true });
+    const optimized = run();
+    const reference = processSlice(FILE, {
+      rootDir: controlRoot,
+      byCrawlerDir: path.join(controlRoot, 'data', 'jobs', 'by-crawler'),
+      expiredDir: path.join(controlRoot, 'data', 'jobs', 'expired', 'by-crawler'),
+      deduplicateHistoryBlobs: false,
+    });
+    const optimizedArchive = readArchive();
+    const referenceArchive = JSON.parse(readFileSync(
+      path.join(controlRoot, 'data', 'jobs', 'expired', 'by-crawler', FILE),
+      'utf8',
+    ));
+
+    expect(optimized?.lostJobs).toBeGreaterThan(0);
+    expect(optimized?.added).toBeGreaterThan(0);
+    expect(optimized?.historyBlobParseCount).toBe(optimized?.historyBlobCount);
+    expect(reference?.historyBlobParseCount).toBeGreaterThan(reference?.historyBlobCount || 0);
+    expect(optimizedArchive).toEqual(referenceArchive);
+    expect(optimizedArchive[0].previousSlugCantonByLocale).toEqual({
+      it: { 'capo-lugano': 'TI' },
+      de: { 'leiter-lugano': 'TI' },
+    });
+    expect(optimized?.routesAfter.map((route) => route.routeKey)).toEqual(expect.arrayContaining([
+      'it:caporeparto-lugano', 'de:teamleiter-lugano', 'en:team-lead-lugano',
+      'fr:chef-equipe-lugano', 'it:capo-lugano', 'de:leiter-lugano',
+    ]));
+    expect(optimized?.routesAfter.find((route) => route.routeKey === 'it:capo-lugano')?.cantons).toContain('TI');
+    rmSync(controlRoot, { recursive: true, force: true });
+  });
+
+  it('discovers a renamed slice predecessor and recovers its historical posting', () => {
+    const oldPath = path.join(root, 'data', 'jobs', 'by-crawler', 'acme-legacy.json');
+    const previous = activeJob('acme-renamed', 'impiegato-mendrisio', 51, { firstSeenAt: daysAgo(60) });
+    writeFileSync(oldPath, `${JSON.stringify([previous], null, 2)}\n`);
+    const commitWithDate = (message: string) => {
+      clock += 60;
+      const date = `${clock} +0000`;
+      git(['add', '-A']);
+      git(['commit', '-qm', message], { GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date });
+    };
+    commitWithDate('legacy crawler path');
+    git(['mv', oldPath, activePath()]);
+    commitWithDate('rename crawler path');
+    writeFileSync(activePath(), '[]\n');
+    commitWithDate('posting disappeared');
+
+    const result = run();
+
+    expect(result?.historyComplete).toBe(true);
+    expect(result?.historyBlobParseCount).toBe(result?.historyBlobCount);
+    expect(readArchive().some((row) => row.slug === 'impiegato-mendrisio')).toBe(true);
   });
 });

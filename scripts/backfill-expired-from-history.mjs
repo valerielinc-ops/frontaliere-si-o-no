@@ -56,7 +56,12 @@ import {
 } from './lib/expired-slice-store.mjs';
 import { historySinceArgs } from './ci/prefetch-history-blobs.mjs';
 import { compareExpiredAt } from './lib/compare-expired-at.mjs';
-import { archiveRecordSourceIdentities, buildStableJobIdentity } from './lib/job-identity.mjs';
+import {
+  archiveRecordNamesPosting,
+  archiveRecordSourceIdentities,
+  buildStableJobIdentity,
+  stablePostingIdentities,
+} from './lib/job-identity.mjs';
 import { ambiguousJobIdentities, createFirstSeenMetadataIndex } from './lib/first-seen-history.mjs';
 import { isHeldFromPublication } from './lib/translation-publication-hold.mjs';
 
@@ -76,12 +81,13 @@ const envKeys = String(process.env.CRAWLER_KEYS || '')
   .filter(Boolean);
 const onlyKeys = new Set([...argv, ...envKeys]);
 
-function git(args, { quiet = false, cwd = ROOT } = {}) {
+function git(args, { quiet = false, cwd = ROOT, input } = {}) {
   return execFileSync('git', args, {
     cwd,
     encoding: 'utf-8',
     maxBuffer: 256 * 1024 * 1024,
-    ...(quiet ? { stdio: ['ignore', 'pipe', 'ignore'] } : {}),
+    ...(input === undefined ? {} : { input }),
+    ...(quiet ? { stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'ignore'] } : {}),
   });
 }
 
@@ -180,21 +186,132 @@ function listSliceFiles() {
     .filter((f) => (onlyKeys.size === 0 ? true : onlyKeys.has(path.basename(f, '.json'))));
 }
 
-function listHistoryCommits(relPath, cwd) {
-  try {
-    return git(['log', '--all', '--follow', ...historySinceArgs(), '--format=%ct %H', '--', relPath], { cwd })
-      .trim()
-      .split('\n')
-      .filter(Boolean)
-      .map((line) => {
-        const [timestamp, sha] = line.split(/\s+/);
-        return { sha, timestamp: Number(timestamp) || 0 };
-      })
-      .filter(({ sha }) => sha);
-  } catch (err) {
-    console.error(`⚠️  git log failed for ${relPath}: ${err.message}`);
-    return [];
+const HISTORY_COMMIT_RE = /^(\d+) ([0-9a-f]{40}(?:[0-9a-f]{24})?)$/u;
+const HISTORY_STATUS_RE = /^[ACDMRTUXB]\d*$/u;
+
+function parseHistoryNameStatus(output) {
+  const tokens = String(output).split('\0');
+  const commits = [];
+  let currentCommit = null;
+
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index];
+    const commitMatch = token.match(HISTORY_COMMIT_RE);
+    if (commitMatch) {
+      currentCommit = { timestamp: Number(commitMatch[1]) || 0, sha: commitMatch[2] };
+      commits.push({ ...currentCommit, changes: [] });
+      continue;
+    }
+    if (!currentCommit || !HISTORY_STATUS_RE.test(token)) continue;
+    const status = token[0];
+    const pathCount = status === 'R' || status === 'C' ? 2 : 1;
+    const paths = tokens.slice(index + 1, index + 1 + pathCount);
+    if (paths.length !== pathCount || paths.some((file) => !file)) {
+      throw new Error('Malformed Git history name-status output.');
+    }
+    commits.at(-1).changes.push({ status, paths });
+    index += pathCount;
   }
+
+  return commits;
+}
+
+/**
+ * Discover all versions of the active slice and current expired shards with a
+ * shared path-history walk. A multi-path `git log` reports rename pairs; when
+ * it finds a predecessor, add that path and repeat. This keeps `--all`, date
+ * cutoff and rename coverage while avoiding one expensive `--follow` walk per
+ * archive shard.
+ */
+export function discoverHistoryBlobRefs(initialPaths, {
+  rootDir = ROOT,
+  since = process.env.HISTORY_SINCE,
+} = {}) {
+  const rolesByPath = new Map();
+  for (const item of initialPaths) {
+    if (!item || typeof item.path !== 'string' || !item.path || typeof item.role !== 'string') {
+      throw new TypeError('History paths require a repository-relative path and role.');
+    }
+    const roles = rolesByPath.get(item.path) || new Set();
+    roles.add(item.role);
+    rolesByPath.set(item.path, roles);
+  }
+
+  let parsedCommits = [];
+  let renameDiscoveryRounds = 0;
+  for (; renameDiscoveryRounds < 64; renameDiscoveryRounds += 1) {
+    const output = git([
+      'log', '--all', '--full-history', '--find-renames',
+      ...historySinceArgs(since), '--format=%ct %H', '--name-status', '-z',
+      '--', ...rolesByPath.keys(),
+    ], { cwd: rootDir, quiet: true });
+    parsedCommits = parseHistoryNameStatus(output);
+
+    let addedPredecessor = false;
+    for (const commit of parsedCommits) {
+      for (const change of commit.changes) {
+        if (change.status !== 'R') continue;
+        const [oldPath, newPath] = change.paths;
+        const inheritedRoles = new Set([
+          ...(rolesByPath.get(oldPath) || []),
+          ...(rolesByPath.get(newPath) || []),
+        ]);
+        if (inheritedRoles.size === 0) continue;
+        for (const renamedPath of [oldPath, newPath]) {
+          let roles = rolesByPath.get(renamedPath);
+          if (!roles) {
+            roles = new Set();
+            rolesByPath.set(renamedPath, roles);
+            addedPredecessor = true;
+          }
+          for (const role of inheritedRoles) roles.add(role);
+        }
+      }
+    }
+    if (!addedPredecessor) break;
+  }
+  if (renameDiscoveryRounds >= 64) throw new Error('Git history rename discovery exceeded 64 path expansions.');
+
+  const commitBySha = new Map();
+  const eventByRef = new Map();
+  for (const commit of parsedCommits) {
+    commitBySha.set(commit.sha, { sha: commit.sha, timestamp: commit.timestamp });
+    for (const change of commit.changes) {
+      if (change.status === 'D') continue;
+      const changedPath = change.status === 'R' ? change.paths[1] : change.paths.at(-1);
+      const roles = rolesByPath.get(changedPath);
+      if (!roles || roles.size === 0) continue;
+      const key = `${commit.sha}\0${changedPath}`;
+      const previous = eventByRef.get(key);
+      if (previous) for (const role of roles) previous.roles.add(role);
+      else eventByRef.set(key, { sha: commit.sha, timestamp: commit.timestamp, path: changedPath, roles: new Set(roles) });
+    }
+  }
+
+  const commits = [...commitBySha.values()].sort((a, b) =>
+    b.timestamp - a.timestamp || (a.sha < b.sha ? -1 : a.sha > b.sha ? 1 : 0));
+  const commitOrder = new Map(commits.map((commit, index) => [commit.sha, index]));
+  const events = [...eventByRef.values()].sort((a, b) =>
+    (commitOrder.get(a.sha) ?? 0) - (commitOrder.get(b.sha) ?? 0)
+      || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+  if (events.length === 0) return { commits, events: [], renameDiscoveryRounds: renameDiscoveryRounds + 1 };
+
+  const refs = events.map(({ sha, path: file }) => `${sha}:${file}`);
+  const output = git(['cat-file', '--batch-check'], {
+    cwd: rootDir,
+    quiet: true,
+    input: `${refs.join('\n')}\n`,
+  });
+  const lines = output.trimEnd().split('\n');
+  if (lines.length !== events.length) throw new Error('Git returned an incomplete historical slice object index.');
+  const withOids = events.map((event, index) => {
+    const [oid, type, size] = lines[index].split(/\s+/u);
+    if (!/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/u.test(oid || '') || type !== 'blob' || !Number.isFinite(Number(size))) {
+      throw new Error(`Historical slice blob is unavailable: ${event.sha}:${event.path}`);
+    }
+    return { ...event, oid };
+  });
+  return { commits, events: withOids, renameDiscoveryRounds: renameDiscoveryRounds + 1 };
 }
 
 /**
@@ -230,7 +347,6 @@ function createListingIdentityCollector() {
   const ambiguous = new Set();
   const fragmentByIdentity = new Map();
   const groupsByIdentity = new Map(); // identity -> disjoint Set<id/slug key>[]
-  const seenSightings = new Set();
 
   const addSighting = (identity, record) => {
     if (!identity || namesOnePosting(identity)) return;
@@ -245,10 +361,9 @@ function createListingIdentityCollector() {
       ...slugs.map((slug) => `slug:${slug}`),
     ];
     if (keys.length === 0) return;
-    // Most versions repeat the previous one.
-    const signature = JSON.stringify([identity, keys]);
-    if (seenSightings.has(signature)) return;
-    seenSightings.add(signature);
+    // Repeated blob versions arrive often in the history walk. Set union is
+    // idempotent, so retaining a JSON signature per sighting only grows memory
+    // without changing the component/ambiguity result.
     const merged = new Set(keys);
     const apart = [];
     for (const group of groupsByIdentity.get(identity) || []) {
@@ -261,6 +376,9 @@ function createListingIdentityCollector() {
   return {
     isAmbiguous: (identity) => ambiguous.has(identity)
       || (groupsByIdentity.get(identity)?.length || 0) > 1,
+    identityCount: () => groupsByIdentity.size,
+    evidenceCount: () => [...groupsByIdentity.values()]
+      .reduce((total, groups) => total + groups.reduce((count, group) => count + group.size, 0), 0),
     addArchiveRow(row) {
       for (const identity of archiveRecordSourceIdentities(row)) {
         addSighting(identity, row || {});
@@ -289,6 +407,111 @@ function createListingIdentityCollector() {
   };
 }
 
+function routeCanton(record, locale, slug) {
+  const historical = record?.previousSlugCantonByLocale?.[locale];
+  if (historical && Object.hasOwn(historical, slug) && typeof historical[slug] === 'string') {
+    return historical[slug];
+  }
+  const current = record?.slugByLocale?.[locale] || (locale === 'it' ? record?.slug : '');
+  return current === slug && typeof record?.canton === 'string' ? record.canton : null;
+}
+
+function routeOwnerIdentities(record) {
+  return stablePostingIdentities(record);
+}
+
+function sameProvenRouteOwner(left, right, isAmbiguousIdentity) {
+  const leftIdentities = routeOwnerIdentities(left);
+  const rightIdentities = routeOwnerIdentities(right);
+  if (leftIdentities.size === 0 || rightIdentities.size === 0) return false;
+  if (!archiveRecordNamesPosting(left, right)) return false;
+  return [...leftIdentities].some((identity) => rightIdentities.has(identity)
+    && (identity.startsWith('id:') || !isAmbiguousIdentity(identity)));
+}
+
+function routeOwnersByKey(records) {
+  const owners = new Map();
+  for (const { record, source } of records) {
+    for (const routeKey of localeRouteKeys(record)) {
+      const separator = routeKey.indexOf(':');
+      const locale = routeKey.slice(0, separator);
+      const slug = routeKey.slice(separator + 1);
+      const routeOwners = owners.get(routeKey) || [];
+      routeOwners.push({
+        record,
+        source,
+        identities: routeOwnerIdentities(record),
+        canton: routeCanton(record, locale, slug),
+      });
+      owners.set(routeKey, routeOwners);
+    }
+  }
+  return owners;
+}
+
+function routeSnapshot(ownersByKey) {
+  return [...ownersByKey.entries()]
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([routeKey, holders]) => {
+      const separator = routeKey.indexOf(':');
+      const owners = new Set();
+      const cantons = new Set();
+      for (const holder of holders) {
+        if (holder.identities.size === 0) owners.add('unknown');
+        else for (const identity of holder.identities) owners.add(identity);
+        if (holder.canton) cantons.add(holder.canton);
+      }
+      return {
+        routeKey,
+        locale: routeKey.slice(0, separator),
+        slug: routeKey.slice(separator + 1),
+        owners: [...owners].sort(),
+        cantons: [...cantons].sort(),
+      };
+    });
+}
+
+function routeOwnershipConflicts(ownersByKey, isAmbiguousIdentity) {
+  const conflicts = [];
+  for (const [routeKey, holders] of ownersByKey) {
+    if (holders.length < 2) continue;
+    for (let left = 0; left < holders.length; left += 1) {
+      for (let right = left + 1; right < holders.length; right += 1) {
+        if (sameProvenRouteOwner(holders[left].record, holders[right].record, isAmbiguousIdentity)) continue;
+        conflicts.push({
+          routeKey,
+          owners: [
+            holders[left].identities.size > 0 ? [...holders[left].identities].sort() : ['unknown'],
+            holders[right].identities.size > 0 ? [...holders[right].identities].sort() : ['unknown'],
+          ],
+          cantons: [holders[left].canton, holders[right].canton],
+          sources: [holders[left].source, holders[right].source],
+        });
+        break;
+      }
+      if (conflicts.at(-1)?.routeKey === routeKey) break;
+    }
+  }
+  return conflicts;
+}
+
+function routeOwnerChanges(before, after) {
+  const afterByKey = new Map(after.map((route) => [route.routeKey, route]));
+  const beforeByKey = new Map(before.map((route) => [route.routeKey, route]));
+  const lost = [...beforeByKey.keys()].filter((routeKey) => !afterByKey.has(routeKey)).sort();
+  const added = [...afterByKey.keys()].filter((routeKey) => !beforeByKey.has(routeKey)).sort();
+  const ownerChanged = [];
+  for (const [routeKey, prior] of beforeByKey) {
+    const current = afterByKey.get(routeKey);
+    if (!current) continue;
+    const priorOwners = prior.owners.filter((owner) => owner !== 'unknown');
+    const currentOwners = current.owners.filter((owner) => owner !== 'unknown');
+    if (priorOwners.length > 0 && currentOwners.length > 0
+      && !priorOwners.some((owner) => currentOwners.includes(owner))) ownerChanged.push(routeKey);
+  }
+  return { lost, added, ownerChanged };
+}
+
 /**
  * Backfill one crawler's expired archive. The directories are parameters so a
  * test can run the real history walk inside a throwaway git repository.
@@ -297,6 +520,7 @@ export function processSlice(sliceFile, {
   rootDir = ROOT,
   byCrawlerDir = path.join(rootDir, 'data', 'jobs', 'by-crawler'),
   expiredDir = path.join(rootDir, 'data', 'jobs', 'expired', 'by-crawler'),
+  deduplicateHistoryBlobs = true,
 } = {}) {
   const crawlerKey = path.basename(sliceFile, '.json');
   const currentRel = `data/jobs/by-crawler/${sliceFile}`;
@@ -317,29 +541,22 @@ export function processSlice(sliceFile, {
   const currentIds = new Set(currentJobs.map((j) => j.id).filter(Boolean));
   const currentSlugs = new Set(currentJobs.map((j) => j.slug).filter(Boolean));
 
-  // Walk commits that touched this file. --follow handles renames; the
-  // tradeoff is git ignores merge commits' textual diff, which is fine —
-  // squash-merged commits still show, and we cover them via the per-commit
-  // blob read below.
   // --all is required here: the 2026-05-27 history rewrite (PR #645)
-  // stranded the pre-rewrite branch tips. Those reachable-only-via-reflog
-  // commits hold the very job data we're trying to recover — without
-  // --all the walk only sees the ~5 post-rewrite commits. The expired path is
-  // included as well: later housekeeping can collapse or remove an archive
-  // entry even though its source posting remains recoverable in Git.
-  const commitBySha = new Map();
-  for (const commit of [
-    ...listHistoryCommits(currentRel, rootDir),
-    ...expiredRels.flatMap((expiredRel) => listHistoryCommits(expiredRel, rootDir)),
-  ]) {
-    const prior = commitBySha.get(commit.sha);
-    if (!prior || commit.timestamp > prior.timestamp) commitBySha.set(commit.sha, commit);
-  }
-  const commits = [...commitBySha.values()]
-    .sort((a, b) => b.timestamp - a.timestamp || (a.sha < b.sha ? -1 : a.sha > b.sha ? 1 : 0))
-    .map(({ sha }) => sha);
-  if (commits.length === 0) return null;
-  const sliceCommits = MAX_COMMITS > 0 ? commits.slice(0, MAX_COMMITS) : commits;
+  // stranded the pre-rewrite branch tips. Those refs hold recoverable rows.
+  // One path-set walk covers the active slice and all current expired shards;
+  // rename pairs expand the path set until predecessor history is included.
+  const discovery = discoverHistoryBlobRefs([
+    { path: currentRel, role: 'active' },
+    ...expiredRels.map((file) => ({ path: file, role: 'expired' })),
+  ], { rootDir });
+  const discoveredCommits = discovery.commits;
+  if (discoveredCommits.length === 0) return null;
+  const sliceCommitRecords = MAX_COMMITS > 0
+    ? discoveredCommits.slice(0, MAX_COMMITS)
+    : discoveredCommits;
+  const sliceCommits = sliceCommitRecords.map(({ sha }) => sha);
+  const selectedCommitSet = new Set(sliceCommits);
+  const historyEvents = discovery.events.filter((event) => selectedCommitSet.has(event.sha));
 
   // Walk commits NEWEST → OLDEST (git log default order). First time we see
   // a lost id wins — that's the most recent version of the job. The compact
@@ -353,48 +570,94 @@ export function processSlice(sliceFile, {
   const historicalIndex = createFirstSeenMetadataIndex();
   const listingIdentities = createListingIdentityCollector();
   listingIdentities.addVersion(currentJobs);
-  let previousActiveBlob = null;
-  for (const sha of sliceCommits) {
-    let blob = null;
-    try {
-      blob = git(['show', `${sha}:${currentRel}`], { quiet: true, cwd: rootDir });
-    } catch {
-      // File didn't exist at that commit (rename predecessor) — skip
-    }
-    if (blob != null) {
-      const jobs = readJobsFromSlice(blob);
-      // Most commits touch only the archive: do not re-scan an unchanged slice.
-      if (blob !== previousActiveBlob) listingIdentities.addVersion(jobs);
-      previousActiveBlob = blob;
-      for (const job of jobs) {
-        historicalIndex.add(job);
-        if (!job?.id || !job?.slug) continue;
-        if (currentIds.has(job.id)) continue;
-        if (currentSlugs.has(job.slug)) continue; // same slug, different id — treat as kept
-        if (lostById.has(job.id) || heldLostIds.has(job.id)) continue;
-        if (isHeldFromPublication(job)) {
-          heldLostIds.add(job.id);
-          continue;
-        }
-        lostById.set(job.id, job);
-      }
-    }
+  const eventsByCommit = new Map();
+  const rolesByOid = new Map();
+  for (const event of historyEvents) {
+    const inCommit = eventsByCommit.get(event.sha) || [];
+    inCommit.push(event);
+    eventsByCommit.set(event.sha, inCommit);
+    const roles = rolesByOid.get(event.oid) || new Set();
+    for (const role of event.roles) roles.add(role);
+    rolesByOid.set(event.oid, roles);
+  }
+  const parsedOids = new Set();
+  let historyBlobParseCount = 0;
+  let lastPhaseCommitCount = 0;
+  const phaseStartedAt = Date.now();
+  const phaseLogPath = process.env.BACKFILL_PHASE_LOG;
+  const recordPhase = (entry) => {
+    if (!phaseLogPath) return;
+    fs.appendFileSync(phaseLogPath, `${JSON.stringify({
+      crawlerKey,
+      elapsedMs: Date.now() - phaseStartedAt,
+      rssBytes: process.memoryUsage().rss,
+      ...entry,
+    })}\n`);
+  };
+  recordPhase({
+    phase: 'history-listed',
+    commits: sliceCommits.length,
+    blobRefs: historyEvents.length,
+    distinctBlobs: rolesByOid.size,
+    renameDiscoveryRounds: discovery.renameDiscoveryRounds,
+  });
 
-    for (const expiredRel of expiredRels) {
-      let expiredBlob = null;
-      try {
-        expiredBlob = git(['show', `${sha}:${expiredRel}`], { quiet: true, cwd: rootDir });
-      } catch {
-        // The per-crawler archive (or this shard) did not exist at that commit.
+  const processActiveBlob = (jobs) => {
+    listingIdentities.addVersion(jobs);
+    for (const job of jobs) {
+      historicalIndex.add(job);
+      if (!job?.id || !job?.slug) continue;
+      if (currentIds.has(job.id)) continue;
+      if (currentSlugs.has(job.slug)) continue; // same slug, different id — treat as kept
+      if (lostById.has(job.id) || heldLostIds.has(job.id)) continue;
+      if (isHeldFromPublication(job)) {
+        heldLostIds.add(job.id);
+        continue;
       }
-      if (expiredBlob == null) continue;
-      for (const entry of readJobsFromSlice(expiredBlob)) {
-        if (!entry?.slug) continue;
-        const previous = historicalExpiredBySlug.get(entry.slug);
-        if (!previous || compareExpiredAt(previous.expiredAt, entry.expiredAt) < 0) {
-          historicalExpiredBySlug.set(entry.slug, entry);
-        }
+      lostById.set(job.id, JSON.stringify(job));
+    }
+  };
+  const processExpiredBlob = (jobs) => {
+    for (const entry of jobs) {
+      if (!entry?.slug) continue;
+      const previous = historicalExpiredBySlug.get(entry.slug);
+      if (!previous || compareExpiredAt(previous.expiredAt, entry.expiredAt) < 0) {
+        historicalExpiredBySlug.set(entry.slug, {
+          expiredAt: entry.expiredAt,
+          json: JSON.stringify(entry),
+        });
       }
+    }
+  };
+
+  for (let commitIndex = 0; commitIndex < sliceCommits.length; commitIndex += 1) {
+    const sha = sliceCommits[commitIndex];
+    for (const event of eventsByCommit.get(sha) || []) {
+      if (deduplicateHistoryBlobs && parsedOids.has(event.oid)) continue;
+      const blob = git(['cat-file', 'blob', event.oid], { quiet: true, cwd: rootDir });
+      const jobs = readJobsFromSlice(blob);
+      historyBlobParseCount += 1;
+      if (deduplicateHistoryBlobs) {
+        parsedOids.add(event.oid);
+        const roles = rolesByOid.get(event.oid) || event.roles;
+        if (roles.has('active')) processActiveBlob(jobs);
+        if (roles.has('expired')) processExpiredBlob(jobs);
+      } else {
+        if (event.roles.has('active')) processActiveBlob(jobs);
+        if (event.roles.has('expired')) processExpiredBlob(jobs);
+      }
+    }
+    if ((commitIndex + 1) % 10 === 0 || commitIndex + 1 === sliceCommits.length) {
+      lastPhaseCommitCount = commitIndex + 1;
+      recordPhase({
+        phase: 'history-walk',
+        commitsScanned: lastPhaseCommitCount,
+        commitTotal: sliceCommits.length,
+        parsedBlobs: historyBlobParseCount,
+        distinctBlobs: rolesByOid.size,
+        listingIdentityCount: listingIdentities.identityCount(),
+        listingEvidenceCount: listingIdentities.evidenceCount(),
+      });
     }
   }
 
@@ -408,6 +671,11 @@ export function processSlice(sliceFile, {
   // starting fresh would rewrite it with only the recovered rows.
   const existingShards = readExpiredSliceShards(crawlerKey, { dir: expiredDir });
   const existing = existingShards.flatMap((shard) => shard.rows);
+  const routeOwnersBefore = routeOwnersByKey([
+    ...currentJobs.map((record) => ({ record, source: 'active' })),
+    ...existing.map((record) => ({ record, source: 'expired' })),
+  ]);
+  const routesBefore = routeSnapshot(routeOwnersBefore);
 
   const bySlug = new Map();
   for (const ej of existing) {
@@ -416,8 +684,9 @@ export function processSlice(sliceFile, {
 
   // Every sighting is in before the first identity lookup. Archive rows count
   // too: a bounded history may know a departed posting only from them.
-  for (const row of [...existing, ...historicalExpiredBySlug.values()]) {
-    listingIdentities.addArchiveRow(row);
+  for (const row of existing) listingIdentities.addArchiveRow(row);
+  for (const { json } of historicalExpiredBySlug.values()) {
+    listingIdentities.addArchiveRow(JSON.parse(json));
   }
 
   // What the archive serves before this run: none of it may disappear below.
@@ -495,11 +764,14 @@ export function processSlice(sliceFile, {
   const historicalIdentityIndex = indexArchive();
   // Rows whose slug the archive still holds go first, so that their routes count
   // as served when the vanished slugs are examined.
-  const historicalEntries = [...historicalExpiredBySlug.values()].sort(newestFirst);
-  for (const entry of [
-    ...historicalEntries.filter((candidate) => bySlug.has(candidate.slug)),
-    ...historicalEntries.filter((candidate) => !bySlug.has(candidate.slug)),
+  const historicalEntries = [...historicalExpiredBySlug.entries()]
+    .map(([slug, payload]) => ({ slug, ...payload }))
+    .sort(newestFirst);
+  for (const candidate of [
+    ...historicalEntries.filter((entry) => bySlug.has(entry.slug)),
+    ...historicalEntries.filter((entry) => !bySlug.has(entry.slug)),
   ]) {
+    const entry = JSON.parse(candidate.json);
     if (recover(entry, historicalIdentityIndex)) recoveredFromHistory++;
   }
 
@@ -510,17 +782,11 @@ export function processSlice(sliceFile, {
   const metadata = historicalIndex.enrich([...bySlug.values()]);
   const activeMetadata = historicalIndex.enrichActive(currentJobs);
 
-  if (activeMetadata.enrichedEntries > 0 && !DRY_RUN) {
-    const nextPayload = Array.isArray(currentPayload)
-      ? currentJobs
-      : { ...(currentPayload || {}), jobs: currentJobs };
-    writeJsonAtomic(currentPath, nextPayload);
-  }
-
   let added = 0;
   // Indexed after the enrichment, which gives legacy rows their sourceIdentity.
   const lostIdentityIndex = indexArchive();
-  for (const entry of [...lostById.values()].map(buildExpiredEntry).sort(newestFirst)) {
+  for (const serialized of lostById.values()) {
+    const entry = buildExpiredEntry(JSON.parse(serialized));
     if (recover(entry, lostIdentityIndex)) added++;
   }
 
@@ -536,24 +802,6 @@ export function processSlice(sliceFile, {
 
   // A repair adds no slug, so `added` stays put: write it out anyway,
   // otherwise the unorderable value survives on disk until an unrelated add.
-  if (
-    added === 0
-    && recoveredFromHistory === 0
-    && repaired === 0
-    && metadata.enrichedEntries === 0
-    && activeMetadata.enrichedEntries === 0
-  ) {
-    return {
-      crawlerKey,
-      scannedCommits: sliceCommits.length,
-      lost: lostById.size,
-      added: 0,
-      recovered: 0,
-      enriched: 0,
-      activeEnriched: 0,
-    };
-  }
-
   // Same slug-keyed dedup as the pipeline writers: `bySlug` keeps the CURRENT
   // slug, so two entries whose histories overlap on a locale route both
   // survive it. Collapse by route before writing.
@@ -564,47 +812,142 @@ export function processSlice(sliceFile, {
   // Last boundary before the write: whatever step caused it, a route the
   // archive served on entry and nobody serves now would become a 404. Keep the
   // archive on disk untouched and say which routes were at stake.
-  const servedAfter = new Set([...archived, ...currentJobs].flatMap((entry) => [...localeRouteKeys(entry)]));
+  const routeOwnersAfter = routeOwnersByKey([
+    ...currentJobs.map((record) => ({ record, source: 'active' })),
+    ...archived.map((record) => ({ record, source: 'expired' })),
+  ]);
+  const routesAfter = routeSnapshot(routeOwnersAfter);
+  const routeChanges = routeOwnerChanges(routesBefore, routesAfter);
+  const ownershipConflicts = routeOwnershipConflicts(routeOwnersAfter, listingIdentities.isAmbiguous);
+  const servedAfter = new Set(routeOwnersAfter.keys());
   const droppedRoutes = [...routesServedBefore].filter((routeKey) => !servedAfter.has(routeKey));
-  if (droppedRoutes.length > 0) {
+  const refusedRouteKeys = new Set([
+    ...droppedRoutes,
+    ...routeChanges.lost,
+    ...routeChanges.ownerChanged,
+    ...ownershipConflicts.map((conflict) => conflict.routeKey),
+  ]);
+  const historyComplete = MAX_COMMITS <= 0 || discoveredCommits.length <= sliceCommits.length;
+  if (refusedRouteKeys.size > 0 || !historyComplete) {
     console.error(
-      `::error::backfill-expired-from-history/${sliceFile}: refusing to write the archive, `
-      + `${droppedRoutes.length} served route(s) would be lost (${droppedRoutes.slice(0, 10).join(', ')})`,
+      `::error::backfill-expired-from-history/${sliceFile}: refusing writes, `
+      + `lost=${routeChanges.lost.length} ownerChanged=${routeChanges.ownerChanged.length} `
+      + `ambiguous=${ownershipConflicts.length} historyComplete=${historyComplete} `
+      + `routes=${[...refusedRouteKeys].slice(0, 10).join(', ')}`,
     );
     return {
       crawlerKey,
       scannedCommits: sliceCommits.length,
-      lost: lostById.size,
+      historyCommitCount: discoveredCommits.length,
+      historyComplete,
+      historyBlobCount: rolesByOid.size,
+      historyBlobParseCount,
+      rssBytes: process.memoryUsage().rss,
+      lost: routeChanges.lost.length,
+      lostJobs: lostById.size,
       added: 0,
       recovered: 0,
       enriched: 0,
       activeEnriched: activeMetadata.enrichedEntries,
-      refusedRoutes: droppedRoutes.length,
+      routesAdded: routeChanges.added.length,
+      ownerChanged: routeChanges.ownerChanged.length,
+      ambiguousRoutes: ownershipConflicts.length,
+      refusedRoutes: refusedRouteKeys.size,
+      ownershipConflicts,
+      routesBefore,
+      routesAfter,
     };
   }
+
+  if (
+    added === 0
+    && recoveredFromHistory === 0
+    && repaired === 0
+    && metadata.enrichedEntries === 0
+    && activeMetadata.enrichedEntries === 0
+  ) {
+    return {
+      crawlerKey,
+      scannedCommits: sliceCommits.length,
+      historyCommitCount: discoveredCommits.length,
+      historyComplete,
+      historyBlobCount: rolesByOid.size,
+      historyBlobParseCount,
+      rssBytes: process.memoryUsage().rss,
+      lost: routeChanges.lost.length,
+      lostJobs: lostById.size,
+      added: 0,
+      recovered: 0,
+      enriched: 0,
+      activeEnriched: 0,
+      routesAdded: routeChanges.added.length,
+      ownerChanged: routeChanges.ownerChanged.length,
+      ambiguousRoutes: ownershipConflicts.length,
+      refusedRoutes: 0,
+      routesBefore,
+      routesAfter,
+    };
+  }
+
   if (!DRY_RUN) {
     // Shard placement + the 90 MB ceiling on every file.
     writeExpiredSliceRows(crawlerKey, archived, { dir: expiredDir, existing: existingShards });
+    if (activeMetadata.enrichedEntries > 0) {
+      const nextPayload = Array.isArray(currentPayload)
+        ? currentJobs
+        : { ...(currentPayload || {}), jobs: currentJobs };
+      writeJsonAtomic(currentPath, nextPayload);
+    }
   }
   return {
     crawlerKey,
     scannedCommits: sliceCommits.length,
-    lost: lostById.size,
+    historyCommitCount: discoveredCommits.length,
+    historyComplete,
+    historyBlobCount: rolesByOid.size,
+    historyBlobParseCount,
+    rssBytes: process.memoryUsage().rss,
+    lost: routeChanges.lost.length,
+    lostJobs: lostById.size,
     added: added + recoveredFromHistory,
     recovered: recoveredFromHistory,
     enriched: metadata.enrichedEntries,
     activeEnriched: activeMetadata.enrichedEntries,
+    routesAdded: routeChanges.added.length,
+    ownerChanged: routeChanges.ownerChanged.length,
+    ambiguousRoutes: ownershipConflicts.length,
+    refusedRoutes: 0,
+    routesBefore,
+    routesAfter,
   };
 }
 
 function main() {
+  const startedAt = Date.now();
   if (!fs.existsSync(BY_CRAWLER_DIR)) {
     console.error(`❌ ${BY_CRAWLER_DIR} not found`);
+    process.exitCode = 1;
     process.exit(1);
   }
   const files = listSliceFiles();
+  const requestedKeys = onlyKeys.size > 0
+    ? [...onlyKeys].sort()
+    : files.map((file) => path.basename(file, '.json')).sort();
+  const missingKeys = requestedKeys.filter((key) => !files.includes(`${key}.json`));
   if (files.length === 0) {
     console.log('ℹ️  No slice files matched.');
+    writeRunReport({
+      schemaVersion: 1,
+      requestedKeys,
+      processedKeys: [],
+      missing: missingKeys,
+      reports: [],
+      complete: requestedKeys.length === 0,
+      elapsedSeconds: Math.ceil((Date.now() - startedAt) / 1000),
+      rssBytes: process.memoryUsage().rss,
+      totals: { lost: 0, ownerChanged: 0, historyCommits: 0, scannedCommits: 0 },
+    });
+    if (requestedKeys.length > 0) process.exitCode = 1;
     return;
   }
   console.log(`🧮 Backfilling expired slices from history${DRY_RUN ? ' (DRY RUN)' : ''}`);
@@ -619,36 +962,88 @@ function main() {
     enrichedTotal: 0,
     activeEnrichedTotal: 0,
     lostTotal: 0,
+    routeLostTotal: 0,
+    ownerChangedTotal: 0,
     scannedTotal: 0,
     refusedArchives: 0,
   };
+  const reports = [];
+  const errors = [];
+  const missing = [...missingKeys];
   for (const file of files) {
-    const result = processSlice(file);
-    if (!result) continue;
+    const crawlerKey = path.basename(file, '.json');
+    let result;
+    try {
+      result = processSlice(file);
+    } catch (error) {
+      errors.push({ crawlerKey, error: error instanceof Error ? error.message : String(error) });
+      missing.push(crawlerKey);
+      console.error(`::error::backfill-expired-from-history/${crawlerKey}: ${errors.at(-1).error}`);
+      continue;
+    }
+    if (!result) {
+      missing.push(crawlerKey);
+      continue;
+    }
+    reports.push(result);
     summary.crawlers++;
     summary.scannedTotal += result.scannedCommits;
-    if (result.lost > 0) summary.withDrops++;
-    summary.lostTotal += result.lost;
+    if (result.lostJobs > 0) summary.withDrops++;
+    summary.lostTotal += result.lostJobs || 0;
+    summary.routeLostTotal += result.lost || 0;
+    summary.ownerChangedTotal += result.ownerChanged || 0;
     if (result.refusedRoutes > 0) summary.refusedArchives++;
     summary.addedTotal += result.added;
     summary.recoveredTotal += result.recovered;
     summary.enrichedTotal += result.enriched;
     summary.activeEnrichedTotal += result.activeEnriched || 0;
     if (result.enriched > 0 || result.activeEnriched > 0) summary.withMetadata++;
-    if (result.lost > 0 || result.enriched > 0 || result.activeEnriched > 0 || process.env.VERBOSE === '1') {
+    if (result.lostJobs > 0 || result.lost > 0 || result.enriched > 0 || result.activeEnriched > 0 || process.env.VERBOSE === '1') {
       console.log(
-        `  ${result.crawlerKey}: scanned=${result.scannedCommits} lost=${result.lost} added=${result.added} recovered=${result.recovered} metadata=${result.enriched} activeMetadata=${result.activeEnriched || 0}`,
+        `  ${result.crawlerKey}: scanned=${result.scannedCommits}/${result.historyCommitCount} lostRoutes=${result.lost} lostJobs=${result.lostJobs || 0} ownerChanged=${result.ownerChanged || 0} added=${result.added} recovered=${result.recovered} metadata=${result.enriched} activeMetadata=${result.activeEnriched || 0}`,
       );
     }
   }
+  const complete = missing.length === 0
+    && reports.length === requestedKeys.length
+    && reports.every((result) => result.historyComplete && result.refusedRoutes === 0);
+  const report = {
+    schemaVersion: 1,
+    requestedKeys,
+    processedKeys: reports.map((result) => result.crawlerKey).sort(),
+    missing: [...new Set(missing)].sort(),
+    errors,
+    complete,
+    elapsedSeconds: Math.ceil((Date.now() - startedAt) / 1000),
+    rssBytes: process.memoryUsage().rss,
+    totals: {
+      lost: summary.routeLostTotal,
+      ownerChanged: summary.ownerChangedTotal,
+      historyCommits: reports.reduce((total, result) => total + result.historyCommitCount, 0),
+      scannedCommits: summary.scannedTotal,
+      historyBlobCount: reports.reduce((total, result) => total + result.historyBlobCount, 0),
+      historyBlobParseCount: reports.reduce((total, result) => total + result.historyBlobParseCount, 0),
+    },
+    reports,
+  };
+  writeRunReport(report);
   console.log('');
   console.log(`✅ Done. Crawlers: ${summary.crawlers}, with drops: ${summary.withDrops}`);
-  console.log(`   Total lost: ${summary.lostTotal}, newly archived: ${summary.addedTotal}`);
+  console.log(`   Lost jobs: ${summary.lostTotal}, lost routes: ${summary.routeLostTotal}, owner changes: ${summary.ownerChangedTotal}, newly archived: ${summary.addedTotal}`);
   console.log(`   Recovered historical archive entries: ${summary.recoveredTotal}`);
   console.log(`   Archives enriched: ${summary.enrichedTotal} entries across ${summary.withMetadata} crawlers`);
   console.log(`   Active slices enriched: ${summary.activeEnrichedTotal} jobs`);
   console.log(`   Total commits scanned: ${summary.scannedTotal}`);
   console.log(`   Archives left untouched (route loss refused): ${summary.refusedArchives}`);
+  console.log(`   Complete workset: ${complete ? 'yes' : 'no'}; elapsed=${report.elapsedSeconds}s; RSS=${report.rssBytes}`);
+  if (!complete) process.exitCode = 1;
+}
+
+function writeRunReport(report) {
+  const reportPath = String(process.env.BACKFILL_REPORT_PATH || '').trim();
+  if (!reportPath) return;
+  fs.mkdirSync(path.dirname(path.resolve(reportPath)), { recursive: true });
+  fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
 }
 
 // Importing the module (tests) must not start a repository-wide backfill.

@@ -43,6 +43,11 @@ on:
         required: false
         type: string
         default: '45 days ago'
+      expected_commits:
+        description: 'Optional comma-separated crawlerKey=count expectations for a measured dry-run (for example coop-ticino=672).'
+        required: false
+        type: string
+        default: ''
 
 concurrency:
   group: jobs-data-pipeline
@@ -85,6 +90,68 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Dry-run route-equivalence report and gate
+        if: github.event_name == 'workflow_dispatch' && (inputs.dry_run == true || inputs.dry_run == 'true')
+        env:
+          MAX_COMMITS: ${{ inputs.max_commits || '0' }}
+          CRAWLER_KEYS: ${{ inputs.crawler_keys || '' }}
+          HISTORY_SINCE: ${{ inputs.history_since || '45 days ago' }}
+          EXPECTED_COMMITS: ${{ inputs.expected_commits || '' }}
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/backfill-dry-run.json"
+          summary="$RUNNER_TEMP/backfill-dry-run-summary.json"
+          phases="$RUNNER_TEMP/backfill-dry-run-phases.jsonl"
+          : > "$phases"
+
+          case "$HISTORY_SINCE" in
+            ''|all) HISTORY_SINCE=all ;;
+            *)
+              if ! HISTORY_SINCE="$(date -u -d "$HISTORY_SINCE" '+%Y-%m-%dT%H:%M:%SZ')"; then
+                echo "::error::Unable to resolve HISTORY_SINCE to an immutable UTC cutoff"
+                exit 2
+              fi
+              ;;
+          esac
+
+          set +e
+          DRY_RUN=1 \
+            MAX_COMMITS="$MAX_COMMITS" \
+            CRAWLER_KEYS="$CRAWLER_KEYS" \
+            HISTORY_SINCE="$HISTORY_SINCE" \
+            BACKFILL_REPORT_PATH="$report" \
+            BACKFILL_PHASE_LOG="$phases" \
+            node scripts/backfill-expired-from-history.mjs
+          backfill_status=$?
+          set -e
+
+          summary_args=(--input "$report" --output "$summary" --max-elapsed-seconds 4800)
+          if [ -n "$CRAWLER_KEYS" ]; then summary_args+=(--expected-keys "$CRAWLER_KEYS"); fi
+          if [ -n "$EXPECTED_COMMITS" ]; then
+            IFS=',' read -r -a commit_specs <<< "$EXPECTED_COMMITS"
+            for commit_spec in "${commit_specs[@]}"; do
+              [ -n "$commit_spec" ] || continue
+              summary_args+=(--expected-commits "$commit_spec")
+            done
+          fi
+          node scripts/ci/summarize-backfill-dry-run.mjs "${summary_args[@]}"
+          if [ "$backfill_status" -ne 0 ]; then
+            echo '::error::The backfill process reported an incomplete or unsafe dry-run.'
+            exit "$backfill_status"
+          fi
+
+      - name: Upload dry-run route-equivalence evidence
+        if: always() && github.event_name == 'workflow_dispatch' && (inputs.dry_run == true || inputs.dry_run == 'true')
+        uses: actions/upload-artifact@v4
+        with:
+          name: backfill-expired-route-equivalence-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/backfill-dry-run.json
+            ${{ runner.temp }}/backfill-dry-run-summary.json
+            ${{ runner.temp }}/backfill-dry-run-phases.jsonl
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Prepare Firebase credentials for push auth
         if: inputs.dry_run != true && inputs.dry_run != 'true'
