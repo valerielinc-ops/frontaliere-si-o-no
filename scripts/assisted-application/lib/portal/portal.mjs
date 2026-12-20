@@ -15810,7 +15810,7 @@ export async function submitViaPortal(ctx) {
   const evidence = {
     steps: [],
     applyUrl: ctx.applyUrl,
-    readinessTelemetry: { version: 1, shadowSinkSuccess: 0, shadowSinkFailure: 0 },
+    readinessTelemetry: { version: 2, shadowSinkSuccess: 0, shadowSinkFailure: 0, sinkResults: [] },
   };
   const registrationRestarts = new Set();
   let candidateRequestRound = Number.isInteger(Number(ctx.candidateRequestRound))
@@ -15902,9 +15902,10 @@ export async function submitViaPortal(ctx) {
   const readPage = pageReader();
   const decisionDeps = {
     ...ctx.decisionDeps,
-    onShadowSinkResult: (saved) => {
+    onShadowSinkResult: (saved, sinkId) => {
       evidence.readinessTelemetry[saved ? 'shadowSinkSuccess' : 'shadowSinkFailure'] += 1;
-      try { ctx.decisionDeps?.onShadowSinkResult?.(saved); } catch { /* optional test observer */ }
+      evidence.readinessTelemetry.sinkResults.push({ sinkId, saved });
+      try { ctx.decisionDeps?.onShadowSinkResult?.(saved, sinkId); } catch { /* optional test observer */ }
     },
   };
   const modelPageRoute = async () => {

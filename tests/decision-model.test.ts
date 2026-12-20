@@ -265,6 +265,8 @@ describe('decide: switches', () => {
     expect(records).toHaveLength(2);
     expect(records[0]).toMatchObject({ use: 'portal_page', locale: 'it', mode: 'shadow', question: 'state', rules_outcome: 'submitted', model_outcome: 'form', confidence: 0.99, provider: 'openai' });
     expect(records[1]).toMatchObject({ question: 'sent', rules_outcome: 'true', model_outcome: 'false' });
+    expect(records[0].sink_id).toMatch(/^[0-9a-f-]{36}$/i);
+    expect(records[1].sink_id).toBe(records[0].sink_id);
     expect(records[0].expires_at.getTime() - records[0].created_at.getTime()).toBe(DECISION_SHADOW_TTL_MS);
     expect(records[0].text_hash).toMatch(/^[0-9a-f]{24}$/);
     expect(JSON.stringify(records)).not.toContain('Lettera di motivazione');
@@ -305,11 +307,18 @@ describe('decide: switches', () => {
 
   it('observes only whether a shadow sink persisted, without exposing its error', async () => {
     const net = network({ openai: () => reply(openAiOk()) });
-    const results: boolean[] = [];
+    const results: Array<{ saved: boolean; sinkId: string }> = [];
+    const persisted: any[] = [];
     const shadow = { ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' };
-    await run(shadow, { fetchImpl: net.fetchImpl, shadowSink: async () => {}, onShadowSinkResult: (saved: boolean) => results.push(saved) });
-    await run(shadow, { fetchImpl: net.fetchImpl, shadowSink: async () => { throw new Error('private sink detail'); }, onShadowSinkResult: (saved: boolean) => results.push(saved) });
-    expect(results).toEqual([true, false]);
+    await run(shadow, {
+      fetchImpl: net.fetchImpl,
+      shadowSink: async (batch: any[]) => { persisted.push(...batch); },
+      onShadowSinkResult: (saved: boolean, sinkId: string) => results.push({ saved, sinkId }),
+    });
+    await run(shadow, { fetchImpl: net.fetchImpl, shadowSink: async () => { throw new Error('private sink detail'); }, onShadowSinkResult: (saved: boolean, sinkId: string) => results.push({ saved, sinkId }) });
+    expect(results.map(({ saved }) => saved)).toEqual([true, false]);
+    expect(new Set(results.map(({ sinkId }) => sinkId)).size).toBe(2);
+    expect(results[0].sinkId).toBe(persisted[0].sink_id);
   });
 
   it('declares the uses and reads modes defensively', () => {

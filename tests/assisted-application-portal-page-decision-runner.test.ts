@@ -127,28 +127,34 @@ describe('the runner stops on a page it cannot name', () => {
     expect(JSON.stringify(await input.known())).toContain('Anna Beispiel');
   });
 
-  it.each([true, false])('stores a count-only shadow sink result (%s) in encrypted-run evidence', async (saved) => {
+  it.each([true, false])('stores a privacy-safe shadow sink result (%s) in encrypted-run evidence', async (saved) => {
+    const sinkId = '00000000-0000-4000-8000-000000000001';
     const decide = vi.fn(async (_input: any, deps: any) => {
-      deps.onShadowSinkResult(saved);
+      deps.onShadowSinkResult(saved, sinkId);
       return answers('closed', false);
     });
     const observer = vi.fn();
     const result = await fixture(decide, observer).run();
     expect(result.evidence.readinessTelemetry).toEqual({
-      version: 1,
+      version: 2,
       shadowSinkSuccess: saved ? 1 : 0,
       shadowSinkFailure: saved ? 0 : 1,
+      sinkResults: [{ sinkId, saved }],
     });
-    expect(observer).toHaveBeenCalledExactlyOnceWith(saved);
+    expect(observer).toHaveBeenCalledExactlyOnceWith(saved, sinkId);
   });
 
   it('counts sink results from deferred shadow-page reads in encrypted-run evidence', async () => {
+    let sinkCount = 0;
     const decide = vi.fn(async (_input: any, deps: any) => {
-      deps.onShadowSinkResult(true);
+      sinkCount++;
+      const sinkId = `00000000-0000-4000-8000-${String(sinkCount).padStart(12, '0')}`;
+      deps.onShadowSinkResult(true, sinkId);
       return answers('closed', false);
     });
     const result = await fixture(decide, vi.fn(), 1).run();
     expect(decide.mock.calls.length).toBeGreaterThan(1);
     expect(result.evidence.readinessTelemetry.shadowSinkSuccess).toBe(decide.mock.calls.length);
+    expect(result.evidence.readinessTelemetry.sinkResults).toHaveLength(decide.mock.calls.length);
   });
 });

@@ -1,13 +1,21 @@
 import { describe, expect, it, vi } from 'vitest';
+import { createHash } from 'node:crypto';
 import { analyze, decisionApiEnabled, reconcileSwitches, render } from '../scripts/assisted-application/readiness-report.mjs';
 
 const at = Date.now();
 const horizon = 72 * 3600 * 1000;
-const rows = (id: string, quote = 'quote_0') => [
-  { question: 'state', model_outcome: 'submitted' },
-  { question: 'sent', model_outcome: 'true' },
-  { question: 'evidence', model_outcome: quote },
-].map((row) => ({ ...row, use: 'portal_page', ref: id, created_at: at, confidence: 1 }));
+const sinkIdFor = (value: string) => {
+  const hex = createHash('sha256').update(value).digest('hex');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+};
+const rows = (id: string, quote = 'quote_0') => {
+  const sink_id = sinkIdFor(id);
+  return [
+    { question: 'state', model_outcome: 'submitted' },
+    { question: 'sent', model_outcome: 'true' },
+    { question: 'evidence', model_outcome: quote },
+  ].map((row) => ({ ...row, sink_id, use: 'portal_page', ref: id, created_at: at, confidence: 1 }));
+};
 const healthySources = { firestore: 'available', uploads: 'available', remoteConfig: 'available', labels: 'available', decisionApiEnabled: true };
 
 describe('non-secret decision prerequisite', () => {
@@ -104,11 +112,13 @@ describe('application readiness', () => {
     const records = Array.from({ length: 20 }, (_, index) => rows(`valid-${index}`)).flat();
     records.push({
       use: 'portal_page', ref: 'incomplete', created_at: at, text_hash: 'incomplete',
-      question: 'state', model_outcome: 'form', rules_outcome: 'form', confidence: 1, locale: 'it',
+      question: 'state', model_outcome: 'form', rules_outcome: 'form', confidence: 1, locale: 'it', sink_id: sinkIdFor('incomplete'),
     });
     const receipts = new Map(Array.from({ length: 20 }, (_, index) => [`valid-${index}`, [at + 1]]));
-    const attempts = Array.from({ length: 21 }, () => ({ at, evidence: {
-      readinessTelemetry: { version: 1, shadowSinkSuccess: 1, shadowSinkFailure: 0 },
+    const attemptIds = [...Array.from({ length: 20 }, (_, index) => `valid-${index}`), 'incomplete'];
+    const attempts = attemptIds.map((id) => ({ at, evidence: {
+      readinessTelemetry: { version: 2, shadowSinkSuccess: 1, shadowSinkFailure: 0,
+        sinkResults: [{ sinkId: sinkIdFor(id), saved: true }] },
     } }));
     const report = analyze({
       records, attempts, receipts, sourceStatus: healthySources,
@@ -127,20 +137,44 @@ describe('application readiness', () => {
     expect(rc.publishTemplate).not.toHaveBeenCalled();
   });
 
-  it('blocks portal readiness when post-cutoff sink counts exceed the page-group count', async () => {
-    const records = Array.from({ length: 20 }, (_, index) => rows(`sink-count-${index}`)).flat();
-    const receipts = new Map(Array.from({ length: 20 }, (_, index) => [`sink-count-${index}`, [at + 1]]));
-    const attempts = Array.from({ length: 21 }, () => ({ at, evidence: {
-      readinessTelemetry: { version: 1, shadowSinkSuccess: 1, shadowSinkFailure: 0 },
+  it('blocks portal readiness when sink successes exceed the page-group count', async () => {
+    const pageIds = Array.from({ length: 20 }, (_, index) => `sink-count-${index}`);
+    const records = pageIds.flatMap((id) => rows(id));
+    const receipts = new Map(pageIds.map((id) => [id, [at + 1]]));
+    const attempts = [...pageIds, 'extra-page'].map((id) => ({ at, evidence: {
+      readinessTelemetry: { version: 2, shadowSinkSuccess: 1, shadowSinkFailure: 0,
+        sinkResults: [{ sinkId: sinkIdFor(id), saved: true }] },
     } }));
     const report = analyze({
       records, attempts, receipts, sourceStatus: healthySources,
       uploadStats: { enumerated: 21, matching: 21, failed: 0 },
     });
     expect(report.portal).toMatchObject({ known: 20, agree: 20 });
+    expect(report.sources).toMatchObject({ pageGroups: 20, sinkSuccess: 21, sinkUnmatched: 1 });
+
+    const { config, rc } = fixture();
+    const reconciled = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(reconciled.states[portal]).toBe('shadow');
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+  });
+
+  it('blocks portal readiness when sink successes use the wrong identity at an otherwise equal count', async () => {
+    const pageIds = Array.from({ length: 20 }, (_, index) => `sink-count-${index}`);
+    const records = pageIds.flatMap((id) => rows(id));
+    const receipts = new Map(pageIds.map((id) => [id, [at + 1]]));
+    const attemptedIds = [...pageIds.slice(0, 19), 'different-page'];
+    const attempts = attemptedIds.map((id) => ({ at, evidence: {
+      readinessTelemetry: { version: 2, shadowSinkSuccess: 1, shadowSinkFailure: 0,
+        sinkResults: [{ sinkId: sinkIdFor(id), saved: true }] },
+    } }));
+    const report = analyze({
+      records, attempts, receipts, sourceStatus: healthySources,
+      uploadStats: { enumerated: 20, matching: 20, failed: 0 },
+    });
+    expect(report.portal).toMatchObject({ known: 20, agree: 20 });
     expect(report.sources).toMatchObject({
-      pageGroups: 20, portalTelemetryPayloads: 21, portalTelemetryUnobservedPayloads: 0,
-      sinkSuccess: 21, sinkFailure: 0, sinkUnmatched: 1,
+      pageGroups: 20, portalTelemetryPayloads: 20, portalTelemetryUnobservedPayloads: 0,
+      sinkSuccess: 20, sinkFailure: 0, sinkUnmatched: 2,
     });
 
     const { config, rc } = fixture();
@@ -158,7 +192,7 @@ describe('application readiness', () => {
       fields: Array.from({ length: 10 }, () => ({ status: 'same', required: false })),
     };
     const attempts = [valid, malformed].map((presubmitCompare) => ({ evidence: {
-      readinessTelemetry: { version: 1, shadowSinkSuccess: 0, shadowSinkFailure: 0 },
+      readinessTelemetry: { version: 2, shadowSinkSuccess: 0, shadowSinkFailure: 0, sinkResults: [] },
       presubmitCompare,
     } }));
     const report = analyze({
@@ -178,12 +212,16 @@ describe('application readiness', () => {
   });
 
   it('counts upload denominators and sink outcomes, and keeps the portal switch shadow after a sink failure', async () => {
+    const savedSinkId = sinkIdFor('sink-failure');
+    const failedSinkId = sinkIdFor('sink-failure-extra');
     const attempts = [
-      { id: 'fixture-a', evidence: {
-        readinessTelemetry: { version: 1, shadowSinkSuccess: 1, shadowSinkFailure: 1 },
+      { id: 'fixture-a', at, evidence: {
+        readinessTelemetry: { version: 2, shadowSinkSuccess: 1, shadowSinkFailure: 1, sinkResults: [
+          { sinkId: savedSinkId, saved: true }, { sinkId: failedSinkId, saved: false },
+        ] },
         presubmitCompare: { mode: 'shadow', checked: 4, fields: Array.from({ length: 4 }, () => ({ status: 'same' })) }, fieldMemoryChecks: [],
       } },
-      { id: 'fixture-b', evidence: {
+      { id: 'fixture-b', at, evidence: {
         presubmitCompare: { mode: 'shadow', checked: 5, fields: Array.from({ length: 5 }, () => ({ status: 'same' })) }, fieldMemoryChecks: [],
       } },
     ];

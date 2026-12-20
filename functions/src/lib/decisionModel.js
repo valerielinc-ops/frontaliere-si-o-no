@@ -31,7 +31,7 @@
  * caller does. Nothing here logs a key, a text or a provider message.
  */
 
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { redactPersonalData } from './decisionRedaction.js';
 
 export const DECISION_PRIMARY_MODEL = 'gpt-6-luna';
@@ -362,7 +362,7 @@ async function defaultShadowSink(records) {
 
 const outcomeText = (value) => (value === null || value === undefined ? null : String(value).slice(0, 60));
 
-function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome, textHash, ms, now, ref, pageKey, routeOutcome }) {
+function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome, textHash, ms, now, ref, pageKey, routeOutcome, sinkId }) {
   const created = new Date(now());
   const expires = new Date(now() + DECISION_SHADOW_TTL_MS);
   return questions.map((question) => {
@@ -380,6 +380,7 @@ function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome
       ms,
       text_hash: textHash,
       ref: typeof ref === 'string' && ref ? ref.slice(0, 128) : null,
+      ...(use === 'portal_page' && { sink_id: sinkId }),
       ...(pageKey && { page_key: pageKey, route_outcome: routeOutcome || null }),
       created_at: created,
       expires_at: expires,
@@ -469,17 +470,18 @@ async function decideChecked(input, deps) {
   const recorded = questions.filter(({ name }) => shadowQuestions.has(name) || (definition.recordOn && Object.hasOwn(outcome.answers ?? {}, name)));
   if (recorded.length) {
     const textHash = createHash('sha256').update(cleaned).digest('hex').slice(0, 24);
+    const sinkId = randomUUID();
     let saved = false;
     try {
       const result = await (deps.shadowSink || defaultShadowSink)(
-        shadowRecords({ use, locale: normalizedLocale, questions: recorded, shadowQuestions, rules: shadowQuestions.size && input.observeRules ? await input.observeRules() : rules, outcome, textHash, ms, now, ref: input.ref, pageKey: input.pageKey, routeOutcome: input.routeOutcome }),
+        shadowRecords({ use, locale: normalizedLocale, questions: recorded, shadowQuestions, rules: shadowQuestions.size && input.observeRules ? await input.observeRules() : rules, outcome, textHash, ms, now, ref: input.ref, pageKey: input.pageKey, routeOutcome: input.routeOutcome, sinkId }),
       );
       saved = result !== false;
     } catch {
       // The record is a measurement: losing one changes nothing for the caller.
     }
     try {
-      deps.onShadowSinkResult?.(saved);
+      deps.onShadowSinkResult?.(saved, sinkId);
     } catch {
       // Telemetry must never change the decision result.
     }

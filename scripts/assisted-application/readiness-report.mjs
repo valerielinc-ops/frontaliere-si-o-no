@@ -15,6 +15,8 @@ const FIELD_CUTOFF = Date.parse('2026-12-18T17:55:51Z'); // #22225
 const HORIZON = 72 * 60 * 60 * 1000;
 const FLAGS = ['DECISION_USE_PORTAL_PAGE', 'ASSISTED_APPLICATION_PRESUBMIT_COMPARE', 'ASSISTED_APPLICATION_FIELD_MEMORY'];
 const millis = (time) => time?.toMillis?.() ?? Number(time);
+const isSinkId = (value) => typeof value === 'string'
+  && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 
 export function analyze({ records = [], attempts = [], receipts = new Map(), labels = {}, now = Date.now(), sourceStatus = {}, uploadStats = {} } = {}) {
   const portal = { known: 0, agree: 0, pending: 0, doubtful: 0, wrongSent: 0, noQuote: 0 };
@@ -40,6 +42,20 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     const id = record.page_key || JSON.stringify([record.ref, at, record.text_hash, record.mode ?? 'shadow']);
     if (!pages.has(id)) pages.set(id, {});
     pages.get(id)[record.question] = record;
+  }
+  const pageSinkIds = new Set();
+  let pageSinkGroupsUnkeyed = 0;
+  let pageSinkGroupsDuplicate = 0;
+  for (const group of pages.values()) {
+    const rows = [group.state, group.sent, group.evidence].filter(Boolean);
+    const ids = rows.map((row) => row.sink_id);
+    if (!rows.length || ids.some((id) => !isSinkId(id)) || new Set(ids).size !== 1) {
+      pageSinkGroupsUnkeyed++;
+      continue;
+    }
+    const [id] = ids;
+    if (pageSinkIds.has(id)) pageSinkGroupsDuplicate++;
+    pageSinkIds.add(id);
   }
   const proofOrders = new Set();
   for (const { state, sent, evidence } of pages.values()) {
@@ -178,15 +194,28 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
   let portalTelemetryPayloads = 0;
   let portalTelemetryMalformedPayloads = 0;
   let portalTelemetryUnobservedPayloads = 0;
+  const successSinkIds = new Set();
+  const failureSinkIds = new Set();
+  const seenPortalSinkIds = new Set();
   for (const attempt of attempts) {
     const telemetry = attempt?.evidence?.readinessTelemetry;
     const runAt = typeof attempt?.at === 'number' && Number.isFinite(attempt.at) ? attempt.at : null;
     const inPortalWindow = runAt === null || runAt >= CUTOFF;
     if (inPortalWindow && telemetry === undefined) portalTelemetryUnobservedPayloads++;
     if (telemetry === undefined) continue;
-    if (!telemetry || telemetry.version !== 1
+    const results = telemetry?.sinkResults;
+    const validResults = Array.isArray(results) && results.every((result) => result && typeof result === 'object'
+      && !Array.isArray(result) && isSinkId(result.sinkId) && typeof result.saved === 'boolean');
+    const successCount = validResults ? results.filter((result) => result.saved).length : -1;
+    const failureCount = validResults ? results.length - successCount : -1;
+    const resultIds = validResults ? results.map((result) => result.sinkId) : [];
+    const duplicateIds = new Set(resultIds).size !== resultIds.length
+      || (inPortalWindow && resultIds.some((id) => seenPortalSinkIds.has(id)));
+    if (!telemetry || telemetry.version !== 2
       || !Number.isSafeInteger(telemetry.shadowSinkSuccess) || telemetry.shadowSinkSuccess < 0
-      || !Number.isSafeInteger(telemetry.shadowSinkFailure) || telemetry.shadowSinkFailure < 0) {
+      || !Number.isSafeInteger(telemetry.shadowSinkFailure) || telemetry.shadowSinkFailure < 0
+      || !validResults || telemetry.shadowSinkSuccess !== successCount || telemetry.shadowSinkFailure !== failureCount
+      || duplicateIds) {
       telemetryMalformedPayloads++;
       if (inPortalWindow) {
         portalTelemetryMalformedPayloads++;
@@ -197,8 +226,13 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     telemetryPayloads++;
     if (inPortalWindow) {
       portalTelemetryPayloads++;
-      sinkSuccess += telemetry.shadowSinkSuccess;
-      sinkFailure += telemetry.shadowSinkFailure;
+      for (const result of results) {
+        seenPortalSinkIds.add(result.sinkId);
+        if (result.saved) successSinkIds.add(result.sinkId);
+        else failureSinkIds.add(result.sinkId);
+      }
+      sinkSuccess += successCount;
+      sinkFailure += failureCount;
     }
   }
   const matching = Number.isSafeInteger(uploadStats.matching) && uploadStats.matching >= 0 ? uploadStats.matching : attempts.length;
@@ -209,6 +243,10 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     : ['available', 'incomplete', 'unavailable'].includes(sourceStatus.uploads) ? sourceStatus.uploads : 'unknown';
   const firestoreStatus = malformedRecords ? 'incomplete'
     : ['available', 'incomplete', 'unavailable'].includes(sourceStatus.firestore) ? sourceStatus.firestore : 'unknown';
+  let sinkUnmatched = pageSinkGroupsUnkeyed + pageSinkGroupsDuplicate;
+  for (const id of pageSinkIds) if (!successSinkIds.has(id)) sinkUnmatched++;
+  for (const id of successSinkIds) if (!pageSinkIds.has(id)) sinkUnmatched++;
+  for (const id of failureSinkIds) if (pageSinkIds.has(id)) sinkUnmatched++;
   const sourceCounts = {
     firestore: firestoreStatus,
     uploads: uploadsStatus,
@@ -240,9 +278,11 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     portalTelemetryPayloads,
     portalTelemetryMalformedPayloads,
     portalTelemetryUnobservedPayloads,
+    pageSinkGroupsUnkeyed,
+    pageSinkGroupsDuplicate,
     sinkSuccess,
     sinkFailure,
-    sinkUnmatched: Math.abs(pages.size - sinkSuccess - sinkFailure),
+    sinkUnmatched,
   };
   return { portal, compare, memory, review, recent, sources: sourceCounts };
 }
@@ -260,7 +300,7 @@ function switchRows({ portal: p, compare: c, memory: m, recent = {}, sources: s 
       ready: portalSourceReady && p.known >= 20 && !p.noQuote && !p.wrongSent && p.agree / p.known >= 0.9,
       sourceReady: portalSourceReady,
       violations: { noQuote: p.noQuote, wrongSent: p.wrongSent },
-      counts: `sorgenti Firestore ${s.firestore}, Storage ${s.uploads}, Remote Config ${s.remoteConfig}; records letti ${s.recordsRead ?? 0} (${s.portalRecordsRead ?? 0} portal), gruppi ${s.pageGroups ?? 0}, incompleti ${s.incomplete ?? 0}, confidenza bassa ${s.lowConfidence ?? 0}, errori provider ${s.providerFailures ?? 0}; API abilitata ${s.decisionApiEnabled === true ? 'sì' : s.decisionApiEnabled === false ? 'no' : 'sconosciuto'}; sink ok ${s.sinkSuccess ?? 0}, falliti ${s.sinkFailure ?? 0}, disallineati ${s.sinkUnmatched ?? 0}, payload portal con telemetria ${s.portalTelemetryPayloads ?? 0}, senza telemetria ${s.portalTelemetryUnobservedPayloads ?? 0}, malformati ${s.portalTelemetryMalformedPayloads ?? 0}; esiti noti ${p.known}, accordi ${p.agree}, in attesa ${p.pending}, dubbi ${p.doubtful}, inviate senza citazione ${p.noQuote}, senza prova entro 72 ore ${p.wrongSent}`,
+      counts: `sorgenti Firestore ${s.firestore}, Storage ${s.uploads}, Remote Config ${s.remoteConfig}; records letti ${s.recordsRead ?? 0} (${s.portalRecordsRead ?? 0} portal), gruppi ${s.pageGroups ?? 0}, incompleti ${s.incomplete ?? 0}, confidenza bassa ${s.lowConfidence ?? 0}, errori provider ${s.providerFailures ?? 0}; API abilitata ${s.decisionApiEnabled === true ? 'sì' : s.decisionApiEnabled === false ? 'no' : 'sconosciuto'}; sink ok ${s.sinkSuccess ?? 0}, falliti ${s.sinkFailure ?? 0}, disallineati ${s.sinkUnmatched ?? 0}, gruppi senza chiave ${s.pageSinkGroupsUnkeyed ?? 0}, gruppi con chiave duplicata ${s.pageSinkGroupsDuplicate ?? 0}, payload portal con telemetria ${s.portalTelemetryPayloads ?? 0}, senza telemetria ${s.portalTelemetryUnobservedPayloads ?? 0}, malformati ${s.portalTelemetryMalformedPayloads ?? 0}; esiti noti ${p.known}, accordi ${p.agree}, in attesa ${p.pending}, dubbi ${p.doubtful}, inviate senza citazione ${p.noQuote}, senza prova entro 72 ore ${p.wrongSent}`,
     },
     {
       recent: recent.compare || 0,
@@ -423,7 +463,7 @@ async function main() {
   if (db) {
     try {
       const snapshot = await db.collection(DECISION_SHADOW_COLLECTION).where('created_at', '>=', new Date(CUTOFF))
-        .select('use', 'mode', 'locale', 'question', 'created_at', 'text_hash', 'ref', 'confidence', 'model_outcome', 'rules_outcome', 'page_key', 'failure').get();
+        .select('use', 'mode', 'locale', 'question', 'created_at', 'text_hash', 'ref', 'confidence', 'model_outcome', 'rules_outcome', 'page_key', 'sink_id', 'failure').get();
       records = snapshot.docs.map((doc) => doc.data());
       sourceStatus.firestore = 'available';
     } catch {
