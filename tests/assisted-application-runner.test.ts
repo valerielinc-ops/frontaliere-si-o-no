@@ -1343,6 +1343,30 @@ describe('submit mode', () => {
     expect(portalRunner).not.toHaveBeenCalled();
   });
 
+  it('stops a classifier-marked document channel before claiming or opening a portal', async () => {
+    const pdf = 'https://employer.example/bando.pdf';
+    const portalRunner = vi.fn();
+    const claim = vi.fn();
+    const fetchImpl = vi.fn(async (url: string) => url === pdf
+      ? new Response('%PDF-1.4', { headers: { 'content-type': 'application/pdf' } })
+      : new Response('', { status: 404 }));
+    const result = await submitApplication({
+      order: { ...order, jobUrl: pdf },
+      orderId: ORDER_ID,
+      draft: {
+        ...baseDraft,
+        channel: { type: 'unknown', document: true },
+        job: { applyUrl: pdf },
+      },
+      flow: { answers: { salary_expectation: 'CHF 80k' } },
+      cvBuffer: cvPdf(), cvType: 'pdf', bucket: fakeBucket(), runKey: KEY, sendCascade: vi.fn(),
+      resolve: publicDns, fetchImpl, log: quiet, codex: vi.fn(), portalRunner, submissionGuard: { claim },
+    });
+    expect(result).toEqual({ type: 'submit_failed', error: 'apply_url_is_document' });
+    expect(claim).not.toHaveBeenCalled();
+    expect(portalRunner).not.toHaveBeenCalled();
+  });
+
   // ECAM, CVRDEqJ3 2026-11-11: the posting is a PDF notice, its data names the career page for applications.
   it('keeps the apply page of a posting published as a document instead of opening the document', async () => {
     const jobId = 'ecam-0123456789ab';

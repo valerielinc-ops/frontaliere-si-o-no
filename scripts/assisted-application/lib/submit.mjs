@@ -549,6 +549,7 @@ export async function submitApplication(ctx) {
   if (!facts.ok && !factCheckAcknowledged(draft, facts)) return { type: 'submit_failed', error: 'fact_check_not_acknowledged', factCheck: facts };
 
   const channel = draft.channel || {};
+  if (channel.document === true) return { type: 'submit_failed', error: 'apply_url_is_document' };
   const to = String(draft.applicationEmail?.to || channel.email || '').trim().toLowerCase();
   if (channel.type === 'email' && isPlausibleEmail(to) && to !== OWNER_MAILBOX) {
     const guard = ctx.submissionGuard || null;
