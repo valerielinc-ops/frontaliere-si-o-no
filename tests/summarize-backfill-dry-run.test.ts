@@ -93,7 +93,7 @@ describe('backfill dry-run summary gate', () => {
     expect(summary.complete).toBe(false);
     expect(summary.lost).toBe(1);
     expect(summary.ownerChanged).toBe(1);
-    expect(summary.cantonLost).toBe(1);
+    expect(summary.cantonLost).toBe(2);
   });
 
   it('rejects duplicate blob parsing and elapsed time beyond the budget', () => {

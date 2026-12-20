@@ -195,7 +195,7 @@ function parseHistoryNameStatus(output) {
   let currentCommit = null;
 
   for (let index = 0; index < tokens.length; index += 1) {
-    const token = tokens[index];
+    const token = tokens[index].replace(/^\n/u, '');
     const commitMatch = token.match(HISTORY_COMMIT_RE);
     if (commitMatch) {
       currentCommit = { timestamp: Number(commitMatch[1]) || 0, sha: commitMatch[2] };
