@@ -23446,9 +23446,9 @@
       "salaryCurrency": "CHF",
       "slugByLocale": {
         "it": "dentalassistentin-cfc-universitat-bern-bern",
-        "en": "dentalassistentin-cfc-universitat-bern-bern",
-        "de": "dentalassistentin-cfc-universitat-bern-bern",
-        "fr": "dentalassistentin-cfc-universitat-bern-bern"
+        "en": "dental-assistant-efz-universitat-bern-bern",
+        "de": "dentalassistentin-efz-unibe-bern",
+        "fr": "assistant-dentaire-efz-universitat-bern-bern"
       },
       "localePaths": {
         "it": "/cerca-lavoro-berna/dentalassistentin-cfc-universitat-bern-bern",
@@ -23462,6 +23462,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -29900,10 +29901,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
+        "de": "einstieg-ins-financial-consulting-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch",
         "it": "entrata-in-financial-consulting-servizi-di-gestione-patrimoniale-indipendenti-vz-vermogenszentrum-horgen",
-        "en": "entrata-in-financial-consulting-servizi-di-gestione-patrimoniale-indipendenti-vz-vermogenszentrum-horgen",
-        "de": "entrata-in-financial-consulting-servizi-di-gestione-patrimoniale-indipendenti-vz-vermogenszentrum-horgen",
-        "fr": "entrata-in-financial-consulting-servizi-di-gestione-patrimoniale-indipendenti-vz-vermogenszentrum-horgen"
+        "en": "entry-into-financial-consulting-independent-asset-management-services-vz-vermogenszentrum-horgen",
+        "fr": "entree-dans-conseils-financiers-services-independants-de-gestion-d-actifs-vz-vermogenszentrum-horgen"
       },
       "localePaths": {
         "it": "/cerca-lavoro-zurigo/entrata-in-financial-consulting-servizi-di-gestione-patrimoniale-indipendenti-vz-vermogenszentrum-horgen",
@@ -29917,6 +29918,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },
@@ -42530,10 +42532,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
+        "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich",
         "it": "installatore-trice-elettrico-a-per-installazioni-a-corrente-forte-e-bassa-stellenpartner-ag-winterthur",
-        "en": "installatore-trice-elettrico-a-per-installazioni-a-corrente-forte-e-bassa-stellenpartner-ag-winterthur",
-        "de": "installatore-trice-elettrico-a-per-installazioni-a-corrente-forte-e-bassa-stellenpartner-ag-winterthur",
-        "fr": "installatore-trice-elettrico-a-per-installazioni-a-corrente-forte-e-bassa-stellenpartner-ag-winterthur"
+        "en": "electrical-installer-for-heavy-and-low-current-installations-stellenpartner-ag-winterthur",
+        "fr": "installateur-electricien-pour-les-installations-a-courant-fort-et-faible-stellenpartner-ag-winterthur"
       },
       "localePaths": {
         "it": "/cerca-lavoro-zurigo/installatore-trice-elettrico-a-per-installazioni-a-corrente-forte-e-bassa-stellenpartner-ag-winterthur",
@@ -42541,12 +42543,13 @@
         "de": "/de/jobs-im-zurich/installatore-trice-elettrico-a-per-installazioni-a-corrente-forte-e-bassa-stellenpartner-ag-winterthur",
         "fr": "/fr/trouver-emploi-zurich/installatore-trice-elettrico-a-per-installazioni-a-corrente-forte-e-bassa-stellenpartner-ag-winterthur"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.stellenpartner.ch/stellen/elektroinstallateur-in-winterthur-dauerstelle-114645",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -56321,9 +56324,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "menuisier-ere-pour-des-amenagements-interieurs-exigeants-fachkraft-ch-gmbh-luzern",
-        "en": "menuisier-ere-pour-des-amenagements-interieurs-exigeants-fachkraft-ch-gmbh-luzern",
-        "de": "menuisier-ere-pour-des-amenagements-interieurs-exigeants-fachkraft-ch-gmbh-luzern",
+        "it": "falegname-per-allestimenti-d-interni-esigenti-fachkraft-ch-gmbh-luzern",
+        "en": "carpenter-for-demanding-interior-fit-outs-fachkraft-ch-gmbh-luzern",
+        "de": "schreiner-in-fur-anspruchsvollen-innenausbau-luzern-luzern-fachkraft-ch",
         "fr": "menuisier-ere-pour-des-amenagements-interieurs-exigeants-fachkraft-ch-gmbh-luzern"
       },
       "localePaths": {
@@ -56332,12 +56335,13 @@
         "de": "/de/jobs-im-luzern/menuisier-ere-pour-des-amenagements-interieurs-exigeants-fachkraft-ch-gmbh-luzern",
         "fr": "/fr/trouver-emploi-lucerne/menuisier-ere-pour-des-amenagements-interieurs-exigeants-fachkraft-ch-gmbh-luzern"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.fachkraft.ch/stellen/schreiner-in-luzern-dauerstelle-318283",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -58258,6 +58262,141 @@
         "en": "/en/find-jobs-ticino/mitarbeiterin-sales-associate-metzgerei-transgourmet-schweiz-ag-dubendorf",
         "de": "/de/jobs-im-tessin/mitarbeiterin-sales-associate-metzgerei-transgourmet-schweiz-ag-dubendorf",
         "fr": "/fr/trouver-emploi-tessin/mitarbeiterin-sales-associate-metzgerei-transgourmet-schweiz-ag-dubendorf"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "mitarbeiterverkaufe-kinder-40-manor-ag-basel",
+      "locale": "de",
+      "path": "/de/jobs-in-basel/mitarbeiterverkaufe-kinder-40-manor-ag-basel/",
+      "observedPaths": {
+        "de": "/de/jobs-in-basel/mitarbeiterverkaufe-kinder-40-manor-ag-basel/"
+      },
+      "queries": [
+        {
+          "query": "manor basel job",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "job manor basel",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "lohn manor verkauf",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "manor basel",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "manor jobs",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 6,
+      "totalClicks": 0,
+      "topQuery": "manor basel job",
+      "title": "Mitarbeiterverkaufe kinder 40",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "Manor AG",
+      "companyKey": "manor-ag",
+      "location": "Basel",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "mitarbeiterverkaufe-kinder-40-manor-ag-basel",
+        "en": "mitarbeiterverkaufe-kinder-40-manor-ag-basel",
+        "de": "mitarbeiterverkaufe-kinder-40-manor-ag-basel",
+        "fr": "mitarbeiterverkaufe-kinder-40-manor-ag-basel"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-basilea/mitarbeiterverkaufe-kinder-40-manor-ag-basel",
+        "en": "/en/find-jobs-basel/mitarbeiterverkaufe-kinder-40-manor-ag-basel",
+        "de": "/de/jobs-im-basel/mitarbeiterverkaufe-kinder-40-manor-ag-basel",
+        "fr": "/fr/trouver-emploi-bale/mitarbeiterverkaufe-kinder-40-manor-ag-basel"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "mohlin",
+      "locale": "en",
+      "path": "/en/find-jobs-aargau/mohlin/",
+      "observedPaths": {
+        "en": "/en/find-jobs-aargau/mohlin/"
+      },
+      "queries": [
+        {
+          "query": "möhlin jobs",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "möhlin jobs",
+      "title": "Mohlin",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "mohlin",
+        "en": "mohlin",
+        "de": "mohlin",
+        "fr": "mohlin"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-argovia/mohlin",
+        "en": "/en/find-jobs-aargau/mohlin",
+        "de": "/de/jobs-im-aargau/mohlin",
+        "fr": "/fr/trouver-emploi-argovie/mohlin"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

@@ -778,6 +778,18 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     expect(stripeCheckoutSessionsCreate).not.toHaveBeenCalled();
   });
 
+  it('refuses checkout creation for an order with a withdrawal in progress', async () => {
+    assistedApplicationPaymentProvider.mockResolvedValue('sumup');
+    const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
+    const first = await handleCreateAssistedApplicationCheckout(request());
+    expect(first.status).toBe(200);
+    store.assisted_applications['order-1'].unpaidWithdrawal = { status: 'sending' };
+    expect(await handleCreateAssistedApplicationCheckout(request())).toMatchObject({
+      status: 409, body: { error: 'assisted_application_request_conflict' },
+    });
+    expect(sumUpCheckoutCreate).toHaveBeenCalledTimes(1);
+  });
+
   it('rotates an expired Stripe checkout when its expiration webhook was missed', async () => {
     const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
     stripeCheckoutSessionsCreate.mockImplementationOnce(async () => ({

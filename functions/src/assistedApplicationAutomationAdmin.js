@@ -7,6 +7,7 @@
  * owner gate.
  */
 
+import { actOnUnpaidWithdrawal } from './assistedApplicationUnpaidWithdrawal.js';
 import {
   checkDraftTexts,
   clean,
@@ -73,6 +74,11 @@ export const AUTOMATION_ADMIN_ACTIONS = new Set([
   'automationFillKit',
   'automationMarkClicked',
   'automationMarkSubmitted',
+  'automationSendUnpaidWithdrawal',
+  'automationConfirmUnpaidWithdrawalSent',
+  'automationConfirmUnpaidWithdrawalNotSent',
+  'automationMarkUnpaidWithdrawal',
+  'automationKeepUnpaidWithdrawal',
   'automationVerificationLink',
   'automationPortalAccount',
   'automationAccountVerification',
@@ -807,6 +813,16 @@ export async function handleAutomationAdminAction(db, raw, adminEmail, deps) {
       const result = await assignUnmatchedMessage({ db, bucket: deps.bucket, messageId, orderId, adminEmail, nowMs });
       if (!result.ok) throw new AutomationAdminError(result.error || 'assign_failed', result.error === 'unmatched_message_not_found' ? 404 : 409);
       return result;
+    }
+    case 'automationSendUnpaidWithdrawal':
+    case 'automationConfirmUnpaidWithdrawalSent':
+    case 'automationConfirmUnpaidWithdrawalNotSent':
+    case 'automationMarkUnpaidWithdrawal':
+    case 'automationKeepUnpaidWithdrawal': {
+      const action = { automationSendUnpaidWithdrawal: 'email', automationMarkUnpaidWithdrawal: 'manual',
+        automationConfirmUnpaidWithdrawalSent: 'confirm_sent', automationConfirmUnpaidWithdrawalNotSent: 'confirm_not_sent',
+        automationKeepUnpaidWithdrawal: 'keep' }[raw.action];
+      return { ok: true, ...await actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCascade: deps.sendCascade, nowMs }) };
     }
     case 'automationMarkSubmitted': {
       // The fill extension saw the portal's confirmation, or Valerie says so.
