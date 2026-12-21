@@ -6,7 +6,7 @@ import { createStaticAdSlotEligibility } from '../services/staticAdSlotEligibili
 import { createStaticAdDelivery } from '../services/staticAdDelivery';
 import { probeIabAdBlock } from '../services/iabAdBlockProbe';
 import { installAdRecovery } from '../services/adRecovery';
-import { emitAdDiagnostic } from '../services/adDiagnostics';
+import { serializeStaticFunction } from '../build-plugins/shared/serializeStaticFunction';
 import { ADSENSE_LOADER_CONTENT, FC_ENSURE_JS } from '../build-plugins/constants';
 import { READER_SUBSCRIPTION_PATHS } from '../services/readerSubscriptionPath';
 
@@ -41,12 +41,18 @@ afterEach(() => { mutationObservers.forEach((observer) => observer.disconnect())
 
 describe('GA4 ad diagnostic dimensions', () => {
   it('keeps recovery reasons and sources queryable through registered dimensions', () => {
-    const send = local(emitAdDiagnostic);
+    const source = serializeStaticFunction(new URL('../services/ga4TrafficParams.ts', import.meta.url), 'emitAdDiagnostic');
+    const send = w.eval(source);
     send('ad_recovery_action', { action: 'reload', reason: 'script_failed' });
     expect(emit).toHaveBeenCalledWith('event', 'ad_recovery_action', expect.objectContaining({ action: 'reload', component: 'script_failed' }));
 
     send('ad_block_probe', { source: 'iab_quick_bait', result: 'blocked' });
-    expect(emit).toHaveBeenCalledWith('event', 'ad_block_probe', expect.objectContaining({ action: 'blocked', component: 'iab_quick_bait' }));
+    expect(emit).toHaveBeenLastCalledWith('event', 'ad_block_probe', expect.objectContaining({
+      action: 'blocked',
+      component: 'iab_quick_bait',
+      event_source: 'iab_quick_bait',
+    }));
+    expect(emit.mock.calls.at(-1)?.[2]).not.toHaveProperty('source');
 
     send('ad_reliability_state', { reason: 'response_pending', cmp_state: 'loaded' });
     expect(emit).toHaveBeenCalledWith('event', 'ad_reliability_state', expect.objectContaining({ action: 'response_pending', component: 'loaded' }));
