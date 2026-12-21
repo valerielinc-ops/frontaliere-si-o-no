@@ -11,10 +11,15 @@ import {
  * historical alias can have been served under another canton, so transferred
  * aliases carry an exact per-locale slug → canton map. The top-level value is
  * the backward-compatible fallback for rows written before that map existed.
+ *
+ * `routeClaims`, when given, is what `jobDetailOwnershipRouteClaimsFor(entry,
+ * { expired: true })` returns, or any subset that keeps every claim of `slug`.
+ * Deriving them costs every locale × alias route of the entry: a caller that
+ * resolves many routes of one entry passes them instead of paying it per call.
  */
-export function resolveExpiredRouteCanton(entry, locale, slug, path = null) {
+export function resolveExpiredRouteCanton(entry, locale, slug, path = null, routeClaims = null) {
   const normalizePath = (value) => String(value ?? '').trim().replace(/^\/+|\/+$/g, '');
-  const explicitClaims = jobDetailOwnershipRouteClaimsFor(entry, { expired: true })
+  const explicitClaims = (routeClaims ?? jobDetailOwnershipRouteClaimsFor(entry, { expired: true }))
     .filter((claim) => claim.routeOwner === true && claim.locale === locale && claim.slug === slug);
   if (explicitClaims.some((claim) => !claim.resolved || !claim.path || !claim.canton)) return undefined;
   const matchingExplicit = path == null

@@ -25,10 +25,13 @@ import {
   resolveExpiredCanonicalRouteClaim,
   resolveExpiredRouteCanton,
 } from '../../scripts/lib/expired-route-canton.mjs';
+import type { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 import { AGGREGATE_KEY, resolveKnownJobCanton } from './cantonSection';
 import { buildCanonicalJobDetailPath } from './jobDetailPath';
 
 export type ExpiredArchiveRouteLocale = 'it' | 'en' | 'de' | 'fr';
+/** An archive's expired route claims: all of them, or every claim of one slug. */
+export type ExpiredArchiveRouteClaims = ReadonlyArray<ReturnType<typeof jobDetailOwnershipRouteClaimsFor>[number]>;
 
 export interface ExpiredArchiveRouteSource {
   readonly canton?: unknown;
@@ -70,8 +73,9 @@ export function resolveArchiveRouteCanton(
   locale: ExpiredArchiveRouteLocale,
   slug: string,
   path?: string,
+  routeClaims?: ExpiredArchiveRouteClaims,
 ): string | undefined {
-  const recorded = resolveExpiredRouteCanton(entry, locale, slug, path);
+  const recorded = resolveExpiredRouteCanton(entry, locale, slug, path, routeClaims);
   if (!recorded) return undefined;
   return resolveKnownJobCanton({ canton: recorded }) ?? undefined;
 }
@@ -131,10 +135,12 @@ export function archiveOwnedRoutePath(input: {
   readonly archive?: ExpiredArchiveRouteSource | null;
   /** `hasRecordedJobIdentity(archive)` or the recorded identity of the orphan evidence. */
   readonly identityRecorded: boolean;
+  /** The archive's expired route claims for `slug`, when the caller already derived them. */
+  readonly routeClaims?: ExpiredArchiveRouteClaims;
 }): string | null {
   const { locale, slug, archive, identityRecorded } = input;
   if (!identityRecorded || !archive || !slug) return null;
-  const routeCanton = resolveArchiveRouteCanton(archive, locale, slug, input.path);
+  const routeCanton = resolveArchiveRouteCanton(archive, locale, slug, input.path, input.routeClaims);
   if (!routeCanton) return null;
   // An unknown or conflicting canton is not evidence of a section.
   const known = resolveKnownJobCanton({ canton: routeCanton });

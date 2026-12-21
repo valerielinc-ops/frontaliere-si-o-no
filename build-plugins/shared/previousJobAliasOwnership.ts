@@ -4,7 +4,9 @@ import {
 import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 import { localizedActiveJobSlug } from './activeJobPageSelection';
 import { verifiedExpiredArchiveRoute, type ExpiredArchiveRecord } from './expiredArchiveOwner';
-import { archiveOwnedRoutePath, type ExpiredArchiveRouteSource } from './expiredArchiveRoute';
+import {
+  archiveOwnedRoutePath, type ExpiredArchiveRouteClaims, type ExpiredArchiveRouteSource,
+} from './expiredArchiveRoute';
 import { JOB_CANON_LOCALES, type ActiveJobSlugMapRow, type AdmitPreviousJobAlias, type JobCanonLocale } from './jobCanonBridgePaths';
 import { resolveJobCanton } from './cantonSection';
 import { buildCanonicalJobDetailPath } from './jobDetailPath';
@@ -55,21 +57,27 @@ export function createPreviousJobAliasOwnership(
   const candidateKey = (job: ActiveJobSlugMapRow, locale: string): string =>
     JSON.stringify([String(job.id || job.slug || ''), localizedActiveJobSlug(job, locale)]);
 
-  const observeArchive = (record: Archive, slug: string): void => {
+  // `slugClaims`: the record's expired route claims for `slug`, as the
+  // archive owner index already grouped them. Without it they are derived here,
+  // once per call rather than once per locale.
+  const observeArchive = (record: Archive, slug: string, slugClaims?: ExpiredArchiveRouteClaims): void => {
     const previousCandidate = activeLeaves.has(slug);
     if (!previousCandidate && !activeCurrentLeaves.has(slug)) return;
+    let ownClaims = slugClaims;
+    let owner: string | null | undefined;
     for (const locale of JOB_CANON_LOCALES) {
       const history = record.previousSlugsByLocale?.[locale];
       const hasLocalizedClaim = record.slugByLocale?.[locale] === slug
         || (Array.isArray(history) && history.includes(slug));
       if (!hasLocalizedClaim && record.slug !== slug) continue;
-      if (!verifiedExpiredArchiveRoute(record, slug, locale)) continue;
-      const owner = primaryPosting(record);
-      const claims = jobDetailOwnershipRouteClaimsFor(record, { expired: true })
-        .filter((claim) => claim.locale === locale && claim.slug === slug);
+      ownClaims ??= jobDetailOwnershipRouteClaimsFor(record, { expired: true })
+        .filter((claim) => claim.slug === slug);
+      if (!verifiedExpiredArchiveRoute(record, slug, locale, false, ownClaims)) continue;
+      if (owner === undefined) owner = primaryPosting(record);
+      const claims = ownClaims.filter((claim) => claim.locale === locale);
       const observedClaims = [...claims];
       if (!hasLocalizedClaim && record.slug === slug && observedClaims.length === 0) {
-        const path = archiveOwnedRoutePath({ locale, slug, archive: record, identityRecorded: true });
+        const path = archiveOwnedRoutePath({ locale, slug, archive: record, identityRecorded: true, routeClaims: ownClaims });
         const registeredPath = registryPath(locale, slug);
         if (path && registeredPath && normalizedTarget(path) === normalizedTarget(registeredPath)) {
           // The registry is the only path evidence for a legacy unlocalized
@@ -87,7 +95,7 @@ export function createPreviousJobAliasOwnership(
         const path = claim.routeOwner === true
           ? claim.path
           : archiveOwnedRoutePath({
-            locale, slug, path: claim.path, archive: record, identityRecorded: true,
+            locale, slug, path: claim.path, archive: record, identityRecorded: true, routeClaims: ownClaims,
           });
         // A compatibility route owner is itself exact emitted-path evidence.
         // The unlocalized master route still needs the registry to name its
