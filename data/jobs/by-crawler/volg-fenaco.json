@@ -5679,9 +5679,9 @@
       },
       "slugByLocale": {
         "it": "chauffeuse-chauffeur-cat-ce-pallets-semi-trailer-elettrico-m-f-d-traveco-transporte-ag-lyssach",
-        "en": "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach",
-        "de": "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach",
-        "fr": "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach"
+        "en": "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach-8clnz7",
+        "de": "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach-8clnz7",
+        "fr": "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach-8clnz7"
       },
       "crawledAt": "2026-12-21T09:38:28.460Z",
       "id": "volg-fenaco-f7e3581c2d98",
@@ -5704,12 +5704,17 @@
       "firstSeenAt": "2026-09-29T21:11:57.551Z",
       "previousSlugsByLocale": {
         "en": [
-          "chauffeuse-chauffeur-cat-ce-pallets-electric-semi-trailer-m-f-d-traveco-transporte-ag-lyssach"
+          "chauffeuse-chauffeur-cat-ce-pallets-electric-semi-trailer-m-f-d-traveco-transporte-ag-lyssach",
+          "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach"
         ],
         "fr": [
-          "chauffeuse-chauffeur-cat-ce-palettes-semi-remorque-electrique-h-f-d-traveco-transporte-ag-lyssach"
+          "chauffeuse-chauffeur-cat-ce-palettes-semi-remorque-electrique-h-f-d-traveco-transporte-ag-lyssach",
+          "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach"
         ],
         "it": [
+          "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach"
+        ],
+        "de": [
           "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach"
         ]
       },
@@ -13478,7 +13483,6 @@
           "venditore-venditore-m-f-d-volg-wolfenschiessen-618d960358",
           "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen-cc8e8e24a4",
           "venditore-venditore-m-f-d-volg-wolfenschiessen-84c06f",
-          "venditore-venditore-m-f-d-volg-wolfenschiessen-b01c9abc24",
           "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen",
           "venditore-venditore-m-f-d-volg-wolfenschiessen"
         ],
@@ -13502,7 +13506,6 @@
         "venditore-venditore-m-f-d-volg-wolfenschiessen-84c06f",
         "seller-seller-m-f-d-volg-wolfenschiessen-84c06f",
         "vendeur-vendeur-h-f-d-volg-wolfenschiessen-84c06f",
-        "venditore-venditore-m-f-d-volg-wolfenschiessen-b01c9abc24",
         "venditore-venditore-m-f-d-volg-wolfenschiessen"
       ],
       "previousSlugCantonByLocale": {
@@ -21766,19 +21769,21 @@
           "venditore-venditore-m-f-d-volg-krauchthal-0cfcff6fb7",
           "venditore-venditore-m-f-d-volg-krauchthal-86a907",
           "venditrice-venditore-m-f-d-volg-krauchthal",
-          "venditore-venditore-m-f-d-volg-krauchthal-6c8dbd1cc7",
           "verkauferin-verkaufer-m-w-d-volg-krauchthal",
-          "venditore-venditore-m-f-d-volg-krauchthal"
+          "venditore-venditore-m-f-d-volg-krauchthal",
+          "verkauferin-verkaufer-m-w-d-volg-krauchthal-ckrm2u"
         ],
         "en": [
           "seller-seller-m-f-d-volg-krauchthal-86a907",
           "verkauferin-verkaufer-m-w-d-volg-krauchthal",
-          "saleswoman-salesman-m-f-d-volg-krauchthal"
+          "saleswoman-salesman-m-f-d-volg-krauchthal",
+          "verkauferin-verkaufer-m-w-d-volg-krauchthal-ckrm2u"
         ],
         "fr": [
           "vendeur-vendeur-h-f-d-volg-krauchthal-86a907",
           "verkauferin-verkaufer-m-w-d-volg-krauchthal",
-          "vendeuse-vendeur-h-f-d-volg-krauchthal"
+          "vendeuse-vendeur-h-f-d-volg-krauchthal",
+          "verkauferin-verkaufer-m-w-d-volg-krauchthal-ckrm2u"
         ],
         "de": [
           "verkauferin-verkaufer-m-w-d-volg-krauchthal"
@@ -21793,8 +21798,6 @@
         "venditrice-venditore-m-f-d-volg-krauchthal",
         "saleswoman-salesman-m-f-d-volg-krauchthal",
         "vendeuse-vendeur-h-f-d-volg-krauchthal",
-        "venditore-venditore-m-f-d-volg-krauchthal-6c8dbd1cc7",
-        "verkauferin-verkaufer-m-w-d-volg-krauchthal-ckrm2u",
         "venditore-venditore-m-f-d-volg-krauchthal"
       ],
       "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/verkaeuferin-verkaeufer-m-w-d/9f62c326-d21b-4364-b7b1-33a95efbbde8",
@@ -43576,7 +43579,6 @@
         "fr": "vendeur-volg-buchberg-sh-h-f-d-volg-buchberg"
       },
       "crawledAt": "2026-12-21T09:38:28.462Z",
-      "needsRetranslation": true,
       "id": "volg-fenaco-316f74e72b50",
       "salaryMin": 68500,
       "salaryMax": 105000,

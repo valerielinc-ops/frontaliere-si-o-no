@@ -4379,8 +4379,7 @@
       "streetAddress": "Zürich, Lausanne oder Thun",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T19:08:30.394Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-12-15T19:08:30.394Z"
     },
     {
       "title": "Projektkauffrau/-mann Kommerz Wirkung Boden",
@@ -12115,8 +12114,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "crawledAt": "2026-12-21T09:16:40.876Z",
-      "crawledAtSource": "slice-writer",
-      "needsRetranslation": true
+      "crawledAtSource": "slice-writer"
     },
     {
       "title": "ICT-System-Ingenieur/-in Expert (819)",
@@ -12272,8 +12270,7 @@
       },
       "previousSlugs": [
         "ict-security-ingenieur-in-1192-1193-confederazione-zollikofen"
-      ],
-      "needsRetranslation": true
+      ]
     },
     {
       "title": "Kodiererin / Kodierer Todesursachen",
@@ -18278,7 +18275,6 @@
       "validThroughSource": "last-observed-window",
       "crawledAt": "2026-12-21T09:16:40.876Z",
       "crawledAtSource": "slice-writer",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "ict-system-ingenieur-in-senior-1257-1258-confederazione-zollikofen"
@@ -18611,8 +18607,7 @@
       },
       "previousSlugs": [
         "ict-system-ingenieur-in-1305-1306-confederazione-zollikofen"
-      ],
-      "needsRetranslation": true
+      ]
     },
     {
       "title": "Servicetechniker/-in Gebäudetechnik",
@@ -19749,8 +19744,7 @@
       },
       "previousSlugs": [
         "ict-system-ingenieur-in-1029-1278-confederazione-zollikofen"
-      ],
-      "needsRetranslation": true
+      ]
     },
     {
       "title": "ICT-System-Ingenieur/-in (1229, 1230, 1232)",
@@ -20562,7 +20556,6 @@
         "fr": "jurist-in-sektion-rechtsetzung-und-politische-geschafte-confederazione-bern"
       },
       "id": "confederazione-ticino-1af097968ecc",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "jurist-in-sektion-rechtsetzung-und-politische-geschafte-confederazione-bern"
@@ -20637,7 +20630,6 @@
         "fr": "product-owner-in-alarmierungs-und-ereigniskommunikationssysteme-confederazione-bern"
       },
       "id": "confederazione-ticino-cb6d3b339876",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "product-owner-in-alarmierungs-und-ereigniskommunikationssysteme-confederazione-bern"
@@ -20712,7 +20704,6 @@
         "fr": "qm-projektmanager-in-confederazione-bern"
       },
       "id": "confederazione-ticino-515cc8be3e84",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
           "qm-projektmanager-in-confederazione-bern"
