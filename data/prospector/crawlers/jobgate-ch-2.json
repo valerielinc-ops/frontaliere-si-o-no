@@ -1,0 +1,27 @@
+{
+  "companyKey": "jobgate-ch-2",
+  "companyName": "jobgate ag",
+  "companyHost": "jobgate.ch",
+  "verifiedEmployerDomain": "jobgate.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://jobgate.ch/stellenangebote/"
+  ],
+  "detailTemplate": "/job/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 8,
+  "sampleTitles": [
+    "Teamleiter CNC-Programmierung & Industrialisierung (a)",
+    "Teamleiter CNC-Fertigung (a)",
+    "Sachbearbeiter HR und Rechnungswesen (a)",
+    "Magaziner Logistiker / Equipmentverantwortlicher (a)",
+    "Autolackierer / Carrosserielackierer EFZ (a)"
+  ],
+  "canton": "BL",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-21T14:30:11.402Z",
+  "candidateKey": "jobgate@aarau"
+}

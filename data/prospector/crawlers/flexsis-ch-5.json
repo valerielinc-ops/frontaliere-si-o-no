@@ -1,0 +1,23 @@
+{
+  "companyKey": "flexsis-ch-5",
+  "companyName": "Flexsis SA, succursale di Locarno",
+  "companyHost": "flexsis.ch",
+  "verifiedEmployerDomain": "flexsis.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.flexsis.ch/emploi/3836580224-chauffeur-livreur-h-f-temps-partiel-50-fr/"
+  ],
+  "detailTemplate": "/emploi/3836580224-chauffeur-livreur-h-f-temps-partiel-50-fr/",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Chauffeur-livreur – Temps partiel 50 %"
+  ],
+  "canton": "TI",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-21T14:38:04.279Z",
+  "candidateKey": "flexsis-locarno@locarno"
+}
