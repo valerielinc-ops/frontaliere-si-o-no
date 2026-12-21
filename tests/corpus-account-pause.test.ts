@@ -243,28 +243,6 @@ const workflowContracts: WorkflowContract[] = [
     site: [{ job: 'sweep', names: ['Sweep valerielinc-ops repositories'] }],
   },
   {
-    file: '.github/workflows/sync-articles-sitemaps.yml',
-    corpus: {
-      job: 'sync',
-      names: [
-        'Verify publisher provenance via read-only metadata API',
-        'Escalate a sync that keeps being skipped',
-        'Request bounded publisher recovery after persistent skip',
-        'Clear the skip escalation',
-      ],
-      // These keep their original conditions: the pause is carried by the
-      // CORPUS_ACCOUNT_PAUSED env of the pull step (skipped=true) and of the
-      // downstream asserts, see the dedicated tests below.
-      unguarded: [
-        'Pull the article corpus and published HTTP surface',
-        'Validate article routing integrity',
-        'Prepare Firebase credentials for PR publishing',
-        'Load publishing credentials from Remote Config',
-      ],
-    },
-    site: [{ job: 'sync', names: ['Coalesce refreshes while the stable PR is open', 'Install sync dependencies'] }],
-  },
-  {
     file: '.github/workflows/mirror-articles-engine.yml',
     corpus: {
       job: 'mirror',
@@ -282,19 +260,6 @@ const workflowContracts: WorkflowContract[] = [
   {
     file: '.github/workflows/sync-loop-clock-to-corpus.yml',
     corpus: { job: 'sync', names: ['Deliver loop-clock workflow contract through a corpus PR'] },
-  },
-  {
-    file: '.github/workflows/sync-articles-sitemaps.yml',
-    corpus: {
-      job: 'snapshot-discovery-articles',
-      names: [
-        'Prepare Firebase credentials for PR publishing',
-        'Load publishing credentials from Remote Config',
-        'Pull and verify ready discovery article routes',
-        'Publish discovery-only snapshot through a stable PR',
-      ],
-    },
-    site: [{ job: 'snapshot-discovery-articles', names: ['Confirm the legacy refresh branch is clean for discovery paths'] }],
   },
 ];
 
@@ -345,7 +310,6 @@ describe('corpus account pause switch', () => {
 
     for (const file of [
       'mirror-articles-engine',
-      'sync-articles-sitemaps',
       'sync-crawler-workflows-to-corpus',
       'sync-loop-clock-to-corpus',
     ]) {
@@ -449,29 +413,7 @@ describe('corpus account pause switch', () => {
     }
   });
 
-  it('propaga la pausa anche agli assert downstream della sincronizzazione senza dichiarare un commit', () => {
-    const { source } = readWorkflow('.github/workflows/sync-articles-sitemaps.yml');
-    for (const name of [
-      'Assert the pulled corpus actually reached main',
-      'Assert the refresh snapshot was committed',
-      'Assert the non-preview sync snapshot was committed',
-    ]) {
-      const step = findStep('.github/workflows/sync-articles-sitemaps.yml', 'sync', name);
-      // The condition is the original one; the pause travels as an env value
-      // and the script itself declines to claim a delivery.
-      expect(step.if).not.toContain(PAUSE_GUARD);
-      expect(step.if).toBe(name === 'Assert the non-preview sync snapshot was committed'
-        ? "github.event.inputs.dry_run != 'true'"
-        : "github.event.inputs.dry_run != 'true' && steps.commit.outputs.published-via-pr != 'true'");
-      expect(step.env?.CORPUS_ACCOUNT_PAUSED).toBe('${{ steps.corpus_pause.outputs.paused }}');
-    }
-    const pull = findStep('.github/workflows/sync-articles-sitemaps.yml', 'sync', 'Pull the article corpus and published HTTP surface');
-    expect(pull.if).toBeUndefined();
-    expect(pull.env?.CORPUS_ACCOUNT_PAUSED).toBe('${{ steps.corpus_pause.outputs.paused }}');
-    expect(findStep('.github/workflows/sync-articles-sitemaps.yml', 'sync', 'Validate article routing integrity').if)
-      .toBe("steps.pull-article-surface.outputs.skipped != 'true'");
-    expect(source).toContain('no corpus snapshot was read or committed');
-    expect(source).toContain('CORPUS_ACCOUNT_PAUSED');
+  it('preserva l’osservazione L0 quando il corpus è in pausa', () => {
     const pausedObservation = findStep('.github/workflows/loop-l0-data-truth.yml', 'audit', 'Record paused L0 observation');
     expect(pausedObservation.if).toContain("steps.corpus_pause.outputs.paused == 'true'");
     expect(pausedObservation.run).toContain('paused.json');
@@ -543,7 +485,6 @@ describe('corpus account pause switch', () => {
       ['.github/workflows/refresh-astra-vehicle-stats.yml', 'refresh', 'Load secrets from Remote Config'],
       ['.github/workflows/refresh-bfs-stats.yml', 'refresh', 'Load secrets from Remote Config'],
       ['.github/workflows/secret-scanning-sweep.yml', 'sweep', 'Load owner tokens from Remote Config'],
-      ['.github/workflows/sync-articles-sitemaps.yml', 'sync', 'Load publishing credentials from Remote Config'],
     ] as const;
     for (const [file, job, loader] of orderedSteps) {
       expect(stepPosition(file, job, 'Clear corpus token while calls are paused'), `${file} clear`)

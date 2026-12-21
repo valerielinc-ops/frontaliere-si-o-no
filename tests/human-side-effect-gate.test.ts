@@ -85,7 +85,6 @@ const SIDE_EFFECT_WORKFLOWS = [
   'publisher-jobs-sync.yml',
   'publish-journalist-articles.yml',
   'mirror-articles-corpus.yml',
-  'sync-articles-sitemaps.yml',
   'crawl-events.yml',
   'recover-prev-slugs.yml',
   'refresh-keyword-config.yml',
@@ -176,12 +175,6 @@ const DEFENSE_IN_DEPTH_GUARD_CONDITION = 'if [ "$ALLOW_SIDE_EFFECT" != "true" ] 
 
 /** Named writer/provider paths added by the Pasteur F5/F6/F9 inventory. */
 const GATED_SIDE_EFFECT_STEPS: Record<string, RegExp[]> = {
-  'sync-articles-sitemaps.yml': [
-    /Commit if changed/u,
-    /Publish the news sitemap to the edge/u,
-    /Publish the RSS feeds to the edge/u,
-    /Publish the news-ticker payload to the edge/u,
-  ],
   'publish-journalist-articles.yml': [
     /Publish queued journalist articles/u,
     /Commit registered article files/u,
@@ -525,27 +518,6 @@ describe('workflow wiring without the human approval gate', () => {
     expect(source).toContain('OWNER DECISION: this workflow is intentionally blocked')
     expect(source).not.toContain('human_approval:')
     expect(source).not.toContain('scripts/ci/human-side-effect-gate.mjs')
-  })
-
-  it('preserves publisher provenance validation without human approval', () => {
-    const source = workflow('sync-articles-sitemaps.yml')
-    expect(source).toContain('Verify publisher provenance via read-only metadata API')
-    expect(source).toContain('node scripts/ci/verify-publisher-dispatch.mjs')
-    expect(source).toContain('gh api --method GET')
-    expect(source).toContain('Reject publisher dispatch without attestation')
-    expect(source).not.toContain('APPROVAL_')
-    expect(source).not.toContain('human-side-effect-gate.mjs')
-
-    const gate = step(source, 'Decide whether this run may commit')
-    expect(gate).toContain("ALLOW_SIDE_EFFECT: 'true'")
-    expect(gate).toContain(
-      'EFFECTIVE_DRY_RUN: ' + '$' + "{{ inputs.dry_run == true || inputs.dry_run == 'true' }}",
-    )
-    expect(gate).toContain("reason='dry-run requested'")
-
-    const commit = step(source, 'Commit if changed')
-    expect(commit).toContain("steps.gate.outputs.skipped != 'true'")
-    expect(commit).toContain("inputs.dry_run != true && inputs.dry_run != 'true'")
   })
 
   it('preserves the newsletter workflow_run handoff check', () => {

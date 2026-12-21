@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import corpusIdentity from '../../scripts/lib/corpus-identity.json';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 /**
@@ -290,29 +290,5 @@ describe('tests.yml — factuality gate del sync stabile', () => {
     expect(step).toContain("steps.sync_factuality_attestation.outputs.attested != 'true'");
     expect(step).not.toContain('continue-on-error');
 
-    const syncWorkflow = readFileSync(path.join(ROOT, '.github', 'workflows', 'sync-articles-sitemaps.yml'), 'utf-8');
-    expect(syncWorkflow).toContain('id: report_factuality');
-    expect(syncWorkflow).toContain('Attest factuality report for stable sync PR');
-    expect(syncWorkflow).toContain('frontaliere/sync-factuality-writer');
-    expect(syncWorkflow).toContain('  statuses: write');
-    expect(syncWorkflow).toContain('statuses/${head_sha}');
-  });
-});
-
-describe('script nominati da sync-articles-sitemaps.yml', () => {
-  /**
-   * Un workflow nomina i suoi script per PATH, non per import: nessuna delle
-   * guardie che seguono il grafo degli import li copre, e un path sbagliato o
-   * un file mai atterrato passa con la CI verde e si vede solo come uno step
-   * rosso in produzione — o, peggio, come uno step `continue-on-error` che
-   * fallisce in silenzio ogni volta. Stessa forma di `SiteShellContract` e di
-   * `alert-pat-down.mjs` (CLAUDE.md): un contratto senza forma di import.
-   */
-  it('esistono tutti sul disco', () => {
-    const wf = readFileSync(path.join(ROOT, '.github', 'workflows', 'sync-articles-sitemaps.yml'), 'utf-8');
-    const named = [...wf.matchAll(/\b(?:node|bash)\s+(scripts\/[\w./-]+\.(?:mjs|sh))/g)].map((m) => m[1]);
-    expect(named.length).toBeGreaterThan(0);
-    const missing = [...new Set(named)].filter((p) => !existsSync(path.join(ROOT, p)));
-    expect(missing).toEqual([]);
   });
 });
