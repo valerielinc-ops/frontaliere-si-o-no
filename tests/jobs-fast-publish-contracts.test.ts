@@ -19,6 +19,7 @@ import {
   previousJobSitemapEntriesToRemove,
   pruneAssetDeferredRelatedLinks,
   selectBatch,
+  renderFastBatchWithinCap,
   validateFirstPartyAssets,
   validateFullBuildActiveJobAlternates,
   writeDryRunParityDiff,
@@ -670,8 +671,8 @@ describe("jobs fast-publish HTML asset contract", () => {
           previousPaths: [],
         },
       ],
-      resolveFixtureJobCanton,
       () => 0,
+      () => [],
     );
 
     expect(selected.map((candidate: { id: string }) => candidate.id)).toEqual([
@@ -869,5 +870,32 @@ describe("jobs fast-publish HTML asset contract", () => {
     expect(renderer).toContain(
       "if (!options.fastLane && jobCanton !== 'TI' && !isCompanyHubNamespaceSlug(job.slug, locale))",
     );
+  });
+});
+
+describe("fast publisher output cap", () => {
+  it("passes only the oldest fitting render to publication", async () => {
+    const candidates = ["oldest", "middle", "newest"].map((id) => ({ id }));
+    const render = vi.fn(async (batch: typeof candidates) => ({
+      pages: batch.flatMap(({ id }) => Array.from({ length: 80 }, () => ({ id }))),
+      hubUpdates: [{}],
+    }));
+    const publish = vi.fn();
+    const { batch, receipt, pageCount } = await renderFastBatchWithinCap(candidates, render);
+    await publish(receipt, batch);
+
+    expect(render.mock.calls.map(([attempt]) => attempt.map(({ id }) => id))).toEqual([
+      ["oldest", "middle", "newest"], ["oldest"],
+    ]);
+    expect(pageCount).toBe(81);
+    expect(publish).toHaveBeenCalledExactlyOnceWith(receipt, [candidates[0]]);
+    expect(candidates.map(({ id }) => id)).toEqual(["oldest", "middle", "newest"]);
+  });
+
+  it("fails when the actual singleton still exceeds the cap", async () => {
+    const render = vi.fn(async () => ({ pages: Array(200), hubUpdates: [{}] }));
+    await expect(renderFastBatchWithinCap([{ id: "oldest" }], render))
+      .rejects.toThrow("output page cap exceeded (201 > 200)");
+    expect(render).toHaveBeenCalledOnce();
   });
 });
