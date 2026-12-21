@@ -57,6 +57,12 @@ describe('P12 employer legal registration', () => {
     expect(request).toMatchObject({ method: 'POST', headers: {
       soapaction: '"http://www.uid.admin.ch/xmlns/uid-wse/IPublicServices/Search"',
     } });
+    // Production XSDs: PublicServices.svc?xsd=xsd0 (Search) and ?xsd=xsd9 (searchConfiguration).
+    const requestBody = String(request.body);
+    expect(requestBody).toContain('xmlns:u="http://www.uid.admin.ch/xmlns/uid-wse"');
+    expect(requestBody).toContain('xmlns:c="http://www.uid.admin.ch/xmlns/uid-wse-shared/2"');
+    expect(requestBody).toMatch(/<u:config><c:searchMode>Normal<\/c:searchMode><c:maxNumberOfRecords>30<\/c:maxNumberOfRecords><c:searchNameAndAddressHistory>false<\/c:searchNameAndAddressHistory><\/u:config>/);
+    expect(requestBody).not.toContain('searchSettings');
     const xml = new XMLParser({ removeNSPrefix: true, parseTagValue: false }).parse(String(request.body));
     expect(xml.Envelope.Body.Search).toEqual({
       searchParameters: { uidEntitySearchParameters: {
