@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "9b8795df56ee5bf4c9ef54ea284723313e097821",
+  "sourceCommit": "33eb1a3a2e33b69ddf343f1a121b0768fddc5288",
   "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "9b8795df56ee5bf4c9ef54ea284723313e097821"
+    "sourceCommit": "33eb1a3a2e33b69ddf343f1a121b0768fddc5288"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 761,
+  "crawlerCount": 762,
   "crawlerRosterCardinality": {
-    "sourceCommit": "9b8795df56ee5bf4c9ef54ea284723313e097821",
+    "sourceCommit": "33eb1a3a2e33b69ddf343f1a121b0768fddc5288",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 761
+    "crawlerCount": 762
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:d24ab7fc0dc01cd23ba56d7cc762220530f3b325a62d8356841262273e3189f7",
+    "rosterDigest": "sha256:aff6d59d6588193b0ed8a76b6b4b75b84cd46821fa401f06bc5ad56d3edabe6b",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -256,6 +256,7 @@
     "scripts/update-css-versicherung-jobs.mjs",
     "scripts/update-csvm-mustair-jobs.mjs",
     "scripts/update-csvp-poschiavo-jobs.mjs",
+    "scripts/update-daetwyler-jobs.mjs",
     "scripts/update-daler-hopital-jobs.mjs",
     "scripts/update-data-unit-ag-jobs.mjs",
     "scripts/update-debiopharm-jobs.mjs",
@@ -1335,8 +1336,8 @@
     {
       "file": "crawler-group-14.yml",
       "sourceLogic": "crawler-group-14-logic.yml",
-      "sourceSha256": "b64f9efd77b82bc39d10a5f7582a9cec7d82df61ea5cd5983407b3913fbb7770",
-      "artifactSha256": "7524131110f8c77598d2c8fc42b8d20ddc8e8709401e71ab99f8c0ec0cb34a2b",
+      "sourceSha256": "737038f2b02c23e73e896c68d04b6f285254aad15b6c0f585746456f8538f83a",
+      "artifactSha256": "e0a28c65be16bd9439b78bda4ab9cebd36c2b79f4507a3c3e003b4289a30abb6",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "spruengli",
@@ -1371,7 +1372,8 @@
         "seiro",
         "bankslm",
         "p3b-ch",
-        "croce-rossa-sottoceneri"
+        "croce-rossa-sottoceneri",
+        "daetwyler"
       ]
     },
     {

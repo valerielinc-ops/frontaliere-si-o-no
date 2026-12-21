@@ -91,6 +91,11 @@ Disallow: /*?status=*
 # URL and cannot read any on-page signal; the canonical only helps links seen elsewhere
 Disallow: /*?q=*
 Disallow: /*&q=*
+# Agent search endpoint (`/.well-known/search?q=…`, the path the Cloudflare
+# "Search for Agents" convention advertises to AI agents). It is the one place
+# where `?q=` is a public search meant to be fetched: the longest matching rule
+# wins (RFC 9309 §2.2.2), so this Allow beats `/*?q=*` for this path only.
+Allow: /.well-known/search
 # AI-readable content files (llmstxt.org standard)
 # /llms.txt — structured site summary for AI systems
 # /llms-full.txt — comprehensive domain knowledge for citation
@@ -168,7 +173,7 @@ Disallow: /
 # Google and Bing ignore; the www → non-www canonical host is enforced by the
 # edge 301, not here.
 #
-# The index enumerates every sub-sitemap (pages, blog, glossario, jobs, guides,
+# The index enumerates the build's sub-sitemaps (pages, glossario, jobs, guides,
 # and 60+ other template families) — those are NOT listed individually here:
 # crawlers follow the index fine, and a hand-maintained per-shard list drifts
 # stale as new template families ship (issue #4413 — the list had 7 lines vs 73
@@ -184,3 +189,13 @@ Sitemap: https://frontaliereticino.ch/sitemap-news.xml
 # indexes cannot nest and sitemap.xml is fixed at build time. Answers 404 until
 # the corpus publishes its first live canton section.
 Sitemap: https://frontaliereticino.ch/sitemap-cantons.xml
+# Article sitemaps, published by the article corpus and served from R2 by the
+# edge Worker (EDGE_PUSHED_FILES in infra/cloudflare-worker/locale-router.js).
+# Every <url> is the Italian article with its en/de/fr/x-default hreflang
+# alternates, so these two lines cover the articles in all four languages; the
+# en/de/fr URLs are also <loc> entries of sitemap-locale-variants-*.xml. Listed
+# here because the live sitemap.xml index does not carry them (measured
+# 2026-12-21: 0 of 167 entries), which left a crawler that reads only the
+# robots.txt sitemaps with no route to the ~7,400 Italian articles.
+Sitemap: https://frontaliereticino.ch/sitemap-blog.xml
+Sitemap: https://frontaliereticino.ch/sitemap-blog-ch.xml

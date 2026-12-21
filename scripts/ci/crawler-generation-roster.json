@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 761,
+  "crawlerCount": 762,
   "groups": {
     "10": [
       "atec-personal",
@@ -153,6 +153,7 @@
       "city-pop",
       "clinique-de-genolier",
       "croce-rossa-sottoceneri",
+      "daetwyler",
       "daler-hopital",
       "delvitech-sa",
       "duferco",
@@ -999,6 +1000,7 @@
     "css-versicherung": "data/jobs/by-crawler/css-versicherung.json",
     "csvm-mustair": "data/jobs/by-crawler/csvm-mustair.json",
     "csvp-poschiavo": "data/jobs/by-crawler/csvp-poschiavo.json",
+    "daetwyler": "data/jobs/by-crawler/daetwyler.json",
     "daler-hopital": "data/jobs/by-crawler/daler-hopital.json",
     "damiani-group": "data/jobs/by-crawler/damiani-group.json",
     "data-unit-ag": "data/jobs/by-crawler/data-unit-ag.json",
@@ -1578,5 +1580,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:d24ab7fc0dc01cd23ba56d7cc762220530f3b325a62d8356841262273e3189f7"
+  "digest": "sha256:aff6d59d6588193b0ed8a76b6b4b75b84cd46821fa401f06bc5ad56d3edabe6b"
 }
