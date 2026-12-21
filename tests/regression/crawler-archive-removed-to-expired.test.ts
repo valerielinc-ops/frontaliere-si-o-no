@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {
+  archiveFilteredJobsToSlices,
   archiveRemovedJobsToSlice,
   buildExpiredEntry,
   localeRouteKeys,
@@ -79,7 +80,66 @@ const removedUpdJob = {
   currency: 'CHF',
 };
 
+const removedCoopWilJob = {
+  id: 'company-lj8qh6',
+  slug: 'metzger-in-fleischfachfrau-fleischfachmann-coop-wil',
+  title: 'Metzger:in (Fleischfachfrau / Fleischfachmann)',
+  company: 'Coop Genossenschaft',
+  companyKey: 'coop-ticino',
+  location: 'Turgovia',
+  canton: 'TG',
+  slugByLocale: {
+    it: 'macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-turgovia',
+    en: 'butcher-meat-specialist-coop-wil-lj8qh6',
+    de: 'metzger-in-fleischfachfrau-fleischfachmann-coop-san-gallo',
+    fr: 'boucher-specialiste-de-la-viande-coop-wil-lj8qh6',
+  },
+  previousSlugs: [
+    'metzger-in-fleischfachfrau-fleischfachmann-coop-wil-lj8qh6',
+    'metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-turgovia',
+  ],
+  previousSlugsByLocale: {
+    it: ['metzger-in-fleischfachfrau-fleischfachmann-coop-wil-lj8qh6'],
+    en: ['metzger-in-fleischfachfrau-fleischfachmann-coop-wil-lj8qh6'],
+    de: [
+      'metzger-in-fleischfachfrau-fleischfachmann-coop-wil-lj8qh6',
+      'metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-turgovia',
+    ],
+    fr: ['metzger-in-fleischfachfrau-fleischfachmann-coop-wil-lj8qh6'],
+  },
+  url: 'https://jobs.coopjobs.ch/offene-stellen/metzger-in-fleischfachfrau-fleischfachmann/f71df465-0a75-4522-aaf6-290708653fb0',
+};
+
 describe('archiveRemovedJobsToSlice', () => {
+  it('keeps the exact Turgovia owner and legacy-TI mirror when archiving a Swiss-gate Coop Wil drop', () => {
+    const dir = makeTmpDir();
+    const result = archiveFilteredJobsToSlices([
+      { job: removedCoopWilJob, reason: 'unknown locality' },
+    ], { dir });
+
+    expect(result).toEqual({ added: 1, skipped: 0, byCrawler: { 'coop-ticino': 1 } });
+    const entries = readSlice(dir, 'coop-ticino') as Array<Record<string, unknown>>;
+    const entry = entries.find((candidate) => candidate.slug === removedCoopWilJob.slug);
+    expect(entry).toBeDefined();
+    expect(entry?.routeOwners).toEqual(expect.arrayContaining([
+      {
+        locale: 'it',
+        slug: removedCoopWilJob.slug,
+        path: '/cerca-lavoro-turgovia/metzger-in-fleischfachfrau-fleischfachmann-coop-wil',
+        canton: 'TG',
+      },
+      {
+        locale: 'it',
+        slug: removedCoopWilJob.slug,
+        path: '/cerca-lavoro-ticino/metzger-in-fleischfachfrau-fleischfachmann-coop-wil',
+        canton: 'TI',
+      },
+    ]));
+    const routes = localeRouteKeys(entry as Record<string, unknown>, { expired: true });
+    expect(routes.has('/cerca-lavoro-turgovia/metzger-in-fleischfachfrau-fleischfachmann-coop-wil')).toBe(true);
+    expect(routes.has('/cerca-lavoro-ticino/metzger-in-fleischfachfrau-fleischfachmann-coop-wil')).toBe(true);
+  });
+
   it('writes a new slice file when no prior archive exists', () => {
     const dir = makeTmpDir();
     const added = archiveRemovedJobsToSlice([removedUpdJob], 'upd', { dir });
