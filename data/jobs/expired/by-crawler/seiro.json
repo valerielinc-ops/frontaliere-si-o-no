@@ -829,18 +829,24 @@
     "expiredAt": "2026-11-25T21:22:03.338Z",
     "previousSlugs": [
       "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau",
-      "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-e-immunologie-aarau-seiro-gmbh-aarau"
+      "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-e-immunologie-aarau-seiro-gmbh-aarau",
+      "medica-vice-responsabile-medico-vice-responsabile-in-reumatologia-e-immunologia-aarau-seiro-seiro-gmbh-aarau-aargau",
+      "deputy-senior-physician-deputy-senior-physician-rheumatology-and-immunology-aarau-seiro-seiro-gmbh-aarau-aargau",
+      "medecin-chef-fe-adjoint-e-en-rhumatologie-et-immunologie-aarau-seiro-seiro-gmbh-aarau-aargau"
     ],
     "previousSlugsByLocale": {
       "it": [
         "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau",
-        "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-e-immunologie-aarau-seiro-gmbh-aarau"
+        "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-e-immunologie-aarau-seiro-gmbh-aarau",
+        "medica-vice-responsabile-medico-vice-responsabile-in-reumatologia-e-immunologia-aarau-seiro-seiro-gmbh-aarau-aargau"
       ],
       "en": [
-        "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau"
+        "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau",
+        "deputy-senior-physician-deputy-senior-physician-rheumatology-and-immunology-aarau-seiro-seiro-gmbh-aarau-aargau"
       ],
       "fr": [
-        "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau"
+        "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau",
+        "medecin-chef-fe-adjoint-e-en-rhumatologie-et-immunologie-aarau-seiro-seiro-gmbh-aarau-aargau"
       ]
     },
     "postalCode": "5000",
@@ -858,12 +864,22 @@
         "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-e-immunologie-aarau-seiro-gmbh-aarau": "AG"
       },
       "en": {
-        "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau": "AG"
+        "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau": "AG",
+        "deputy-senior-physician-deputy-senior-physician-rheumatology-and-immunology-aarau-seiro-seiro-gmbh-aarau-aargau": "AG"
       },
       "fr": {
-        "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau": "AG"
+        "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau": "AG",
+        "medecin-chef-fe-adjoint-e-en-rhumatologie-et-immunologie-aarau-seiro-seiro-gmbh-aarau-aargau": "AG"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "medica-vice-responsabile-medico-vice-responsabile-in-reumatologia-e-immunologia-aarau-seiro-seiro-gmbh-aarau-aargau",
+        "path": "/cerca-lavoro-ticino/medica-vice-responsabile-medico-vice-responsabile-in-reumatologia-e-immunologia-aarau-seiro-seiro-gmbh-aarau-aargau",
+        "canton": "TI"
+      }
+    ]
   },
   {
     "id": "seiro-150faf092a24",
@@ -1038,13 +1054,15 @@
       "specialist-psychiatry-and-psychotherapy-zurich-seiro-seiro-gmbh-zurich-zurich",
       "specialist-specialist-psychiatry-and-psychotherapy-zurich-seiro-seiro-gmbh-zurich-zurich",
       "specialiste-en-psychiatrie-et-psychotherapie-zurich-seiro-gmbh-zurich-zurich",
-      "specialiste-specialiste-psychiatrie-et-psychotherapie-zurich-seiro-gmbh-zurich-zurich"
+      "specialiste-specialiste-psychiatrie-et-psychotherapie-zurich-seiro-gmbh-zurich-zurich",
+      "medico-specialista-in-psichiatria-e-psicoterapia-zurigo-seiro-seiro-gmbh-zurich-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
         "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-seiro-zurich-zurich-seiro-ch",
         "facharztin-facharzt-psychiatrie-e-psychotherapie-zurich-seiro-gmbh-zurich",
-        "medica-specialista-medico-specialista-in-psichiatria-e-psicoterapia-a-zurigo-seiro-seiro-gmbh-zurich-zurich"
+        "medica-specialista-medico-specialista-in-psichiatria-e-psicoterapia-a-zurigo-seiro-seiro-gmbh-zurich-zurich",
+        "medico-specialista-in-psichiatria-e-psicoterapia-zurigo-seiro-seiro-gmbh-zurich-zurich"
       ],
       "en": [
         "specialist-psychiatry-and-psychotherapy-zurich-seiro-seiro-gmbh-zurich-zurich",
@@ -1069,7 +1087,15 @@
         "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-seiro-zurich-zurich-seiro-ch": "ZH",
         "facharztin-facharzt-psychiatrie-e-psychotherapie-zurich-seiro-gmbh-zurich": "ZH"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "medico-specialista-in-psichiatria-e-psicoterapia-zurigo-seiro-seiro-gmbh-zurich-zurich",
+        "path": "/cerca-lavoro-ticino/medico-specialista-in-psichiatria-e-psicoterapia-zurigo-seiro-seiro-gmbh-zurich-zurich",
+        "canton": "TI"
+      }
+    ]
   },
   {
     "id": "seiro-3f911b5b51df",
