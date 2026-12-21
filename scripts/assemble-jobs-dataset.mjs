@@ -92,7 +92,7 @@ import { hardenJobsWithStructuredSalary } from './lib/structured-salary.mjs';
 import { normalizeDescriptionBullets, cleanCrawlerArtifacts, restoreExistingSlugIdentity } from './lib/crawler-template.mjs';
 import { reconcileDuplicateIdJobs } from './reconcile-duplicate-stable-id-jobs.mjs';
 import { repairJobMojibakeInPlace } from './lib/repair-mojibake.mjs';
-import { computeCrawlerQualityAggregate, computeJobQualityScore, buildStableId, cleanPreviousSlugsPerLocale, isLocationExplicitlyForeign, healTruncatedStLocalities, addPreviousSlugForLocale, captureLostSlugs, DEFAULT_PREV_SLUG_CAP, stableSlugHash, appendSlugDisambiguator, isLikelyJobDetailUrl, isSelfCanonicalPreviousSlug, restoreFlatOnlyRoute, LOCALES, repairOffensiveJobsInPlace, repairOffensiveJobLocales, buildLocaleSlugClaims, getOffensiveRepairStats, resetOffensiveRepairStats, formatOffensiveRepairLog } from './lib/dedicated-crawler-common.mjs';
+import { computeCrawlerQualityAggregate, computeJobQualityScore, buildStableId, cleanPreviousSlugsPerLocale, isLocationExplicitlyForeign, healTruncatedStLocalities, addPreviousSlugForLocale, captureLostSlugs, DEFAULT_PREV_SLUG_CAP, stableSlugHash, appendSlugDisambiguator, isLikelyJobDetailUrl, isSelfCanonicalPreviousSlug, getPreviousSlugsForLocale, restoreFlatOnlyRoute, LOCALES, repairOffensiveJobsInPlace, repairOffensiveJobLocales, buildLocaleSlugClaims, getOffensiveRepairStats, resetOffensiveRepairStats, formatOffensiveRepairLog } from './lib/dedicated-crawler-common.mjs';
 import { inferAnyCanton, isKnownSwissCity, isCantonOnlyLabel, isKnownSwissLocationFieldToken, isKnownSwissMunicipalityInCanton, locationFieldHasSwissSignal, normalizeSwissTargetLocationText, swissCityFromLocationField, rescueSwissCityFromText, isTargetCanton, TARGET_CANTONS } from './lib/target-swiss-locations.mjs';
 import { inferCantonFromJobEvidence } from './lib/canton-evidence.mjs';
 import { createCrawlerLocationRecordIndex } from './lib/crawler-location-record-index.mjs';
@@ -5165,9 +5165,8 @@ export function trackSlugHistoryDrift(priorJobs, activeJobs) {
     // had their flat history trimmed by the runner on 2026-11-28 and restored
     // into the Italian bucket, and en/de URLs left the site.
     for (const s of priorFlatOnly) {
-      const served = localeRouteKeys(job);
       const narrowed = LOCALES.some((locale) => (
-        !served.has(`${locale}:${s}`) && !isSelfCanonicalPreviousSlug(job, locale, s)
+        !getPreviousSlugsForLocale(job, locale).includes(s) && !isSelfCanonicalPreviousSlug(job, locale, s)
       ));
       if (!narrowed) continue;
       restoreFlatOnlyRoute(job, s, 'trackSlugHistoryDrift/carry-forward-flat');
