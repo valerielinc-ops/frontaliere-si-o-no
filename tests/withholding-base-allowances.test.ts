@@ -61,3 +61,25 @@ describe('base imponibile = lordo + assegni familiari', () => {
     expect(-line.amount).toBeCloseTo(62580 * getWithholdingRate(60000, 'single', 1), 6);
   });
 });
+
+describe('selezione dell’anno nel motore con assegni familiari', () => {
+  it('applica le tariffe 2027 su CHF 62.580 imponibili nei due rami', () => {
+    const inputs = {
+      ...DEFAULT_INPUTS,
+      annualIncomeCHF: 60000,
+      children: 1,
+      maritalStatus: 'SINGLE',
+      spouseWorks: false,
+      frontierWorkerType: 'NEW',
+      distanceZone: 'WITHIN_20KM',
+    } as const;
+
+    const result = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear: 2027 });
+    const withholding = result.itResident.breakdown.find((line) => line.label === 'calc.sourceCHPartial|U1');
+
+    // Record H1N e U1N di tar27ti per CHF 5.215 mensili, assegni inclusi.
+    expect(result.chResident.taxes).toBeCloseTo(62580 * 0.027, 6);
+    expect(withholding?.amount).toBeCloseTo(-62580 * 0.031, 6);
+    expect(calculateSimulation(inputs)).toEqual(calculateSimulation({ ...inputs, ticinoWithholdingTaxYear: 2026 }));
+  });
+});
