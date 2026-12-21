@@ -19,7 +19,14 @@ import {
   stripLeadingSectionLabel,
   truncateBody,
 } from './social-post-utils.mjs';
+import { resolveCantonGroup } from './canton-url-slugs.mjs';
 import { isGeneratedSocialCopyMode } from './social-copy-pack.mjs';
+import {
+  normalizeSwissCantonCode,
+  normalizeSwissTargetLocationText,
+  rescueSwissCityFromText,
+  sameSwissLocalityLabel,
+} from './target-swiss-locations.mjs';
 
 /** LinkedIn hard-rejects commentary over 3000 chars; stay under it. */
 export const COMMENTARY_MAX = 2900;
@@ -191,21 +198,29 @@ export function resolveOrganizationUrn(job) {
   );
 }
 
+export function resolveMemberJobGeography(job) {
+  const address = job?.jobLocation?.address;
+  const country = firstAddressValue(address?.addressCountry, job?.addressCountry, job?.country);
+  // Match the site's known-canton resolver: an explicit job canton wins over address fallback.
+  const addressRegion = firstAddressValue(address?.addressRegion, job?.addressRegion);
+  const declaredRegion = firstAddressValue(job?.canton, addressRegion);
+  const reportedCanton = normalizeMemberRegion(declaredRegion.replace(/^canton\s+/i, ''));
+  const foreign = country && !isSwissCountry(country);
+  const canton = foreign ? '' : reportedCanton;
+  const sourceLocality = firstAddressValue(address?.addressLocality, job?.addressLocality, job?.location);
+  // Assembled records can carry display suffixes in either locality field.
+  const location = normalizeMemberJobLocation(sourceLocality, reportedCanton, country, addressRegion);
+  return { location, canton, country };
+}
+
 export function resolveJobLocation(job) {
-  if (!job || typeof job !== 'object') return '';
-  const city = String(
-    job.jobLocation?.address?.addressLocality || job.location || '',
-  ).trim();
-  const cantonCode = String(
-    job.canton || job.jobLocation?.address?.addressRegion || '',
-  ).trim();
-  const cantonName = CANTON_NAME_BY_CODE[cantonCode] || '';
-  if (city && cantonName && !city.toLowerCase().includes(cantonName.toLowerCase())) {
-    return `${city}, Canton ${cantonName}`;
-  }
-  if (city) return city;
-  if (cantonName) return `Canton ${cantonName}`;
-  return '';
+  const { location, canton } = resolveMemberJobGeography(job);
+  const cantonName = CANTON_NAME_BY_CODE[canton];
+  if (!cantonName || [...mentionedCantons(location)].some(region => regionSupports(region, canton))) return location;
+  const regionLabel = canton === 'BASILEA' || canton === 'APPENZELLO'
+    ? cantonName
+    : `Canton ${cantonName}`;
+  return [location, regionLabel].filter(Boolean).join(', ');
 }
 
 export function resolveJobDescription(job) {
@@ -215,8 +230,7 @@ export function resolveJobDescription(job) {
 }
 
 /**
- * Article geo: explicit location wins, else a canton named in title/path,
- * else Ticino (the site's home canton — never blocks the post).
+ * Article geo: explicit location wins, else a canton named in title/path.
  *
  * @param {{ title?: string, path?: string, location?: string }} pick
  * @returns {string}
@@ -224,11 +238,8 @@ export function resolveJobDescription(job) {
 export function inferArticleLocation(pick = {}) {
   const explicit = String(pick.location || '').trim();
   if (explicit) return explicit;
-  const hay = `${pick.title || ''} ${pick.path || ''}`.toLowerCase();
-  for (const name of Object.values(CANTON_NAME_BY_CODE)) {
-    if (name && hay.includes(String(name).toLowerCase())) return name;
-  }
-  return 'Ticino';
+  const matches = mentionedCantons(`${pick.title || ''} ${pick.path || ''}`);
+  return matches.size === 1 ? CANTON_NAME_BY_CODE[[...matches][0]] : '';
 }
 
 /**
@@ -283,72 +294,75 @@ export function buildMemberCommentary(opts = {}) {
   const title = stripViewCounts(String(opts.title || '').trim());
   const url = String(opts.url || '').trim();
   const day = String(opts.day || '');
-  const location = String(opts.location || '').trim();
-  const canton = String(opts.canton || '').trim();
+  const country = String(opts.country || '').trim();
+  const foreign = kind === 'job' && country && !isSwissCountry(country);
+  const rawLocation = String(opts.location || '').trim();
+  const reportedCanton = normalizeMemberRegion(opts.canton);
+  const location = kind === 'job' ? normalizeMemberJobLocation(rawLocation, reportedCanton, country) : rawLocation;
+  const canton = foreign ? '' : reportedCanton;
   const company = String(opts.company || '').trim();
   const companyMention = formatCompanyMention(company, opts.organizationUrn);
-  const excerpt = stripViewCounts(
-    String(opts.excerpt || '').trim() || fallbackExcerpt(kind, { location, title }),
-  );
+  const cantonName = Object.hasOwn(CANTON_NAME_BY_CODE, canton) ? CANTON_NAME_BY_CODE[canton] : '';
+  const sourceExcerpt = stripViewCounts(String(opts.excerpt || '').trim());
+  const swiss = hasSwissLocation(canton, location, country) ||
+    (kind === 'article' && /\bsvizzer[aoe]\b/i.test(`${title} ${sourceExcerpt}`));
+  const excerpt = sourceExcerpt || fallbackExcerpt(kind, { location, title, swiss });
+  const hashtags = buildMemberHashtags({ kind, title, location, canton, company, swiss });
+  const chosenCopy = resolveMemberSocialCopy(opts.socialCopy, { country, canton, location, swiss, title, excerpt: sourceExcerpt, kind });
+  const generatedCopy = isGeneratedSocialCopyMode(chosenCopy?.copyMode) ? chosenCopy : null;
+  const context = { excerpt, location, url, companyMention, swiss };
+  const [templateBlocks, templateCta] = kind === 'job'
+    ? JOB_TEMPLATES[editorialIndex(day, JOB_ANGLES)](context)
+    : ARTICLE_TEMPLATES[editorialIndex(day, ARTICLE_ANGLES)](context);
+  const firstLine = kind === 'job'
+    ? [cantonName ? `Offerte di lavoro in ${cantonName}` : 'Offerte di lavoro', title, location].filter(Boolean).join(' · ')
+    : title;
 
-  const hashtags = buildMemberHashtags({
-    kind,
-    title,
-    location,
-    canton,
-    company,
-  });
+  const blocks = [
+    generatedCopy?.hook,
+    kind === 'job' && swiss ? 'Lavoro in Svizzera: requisiti e candidatura nella scheda.' : '',
+    kind === 'article' && swiss
+      ? 'Lavoro in Svizzera: approfondimento per frontalieri.' : '',
+    ...templateBlocks,
+  ];
+  const cta = generatedCopy ? [generatedCopy.cta, url].filter(Boolean).join('\n') : templateCta;
+  const reserved = [cta, hashtags].filter(Boolean).join('\n\n');
+  const blocksRoom = COMMENTARY_MAX - reserved.length - (reserved ? 2 : 0);
+  if (blocksRoom < 0) throw new RangeError('LinkedIn CTA and URL exceed the commentary budget');
 
-  const generatedCopy = isGeneratedSocialCopyMode(opts.socialCopy?.copyMode) ? opts.socialCopy : null;
-  const ctx = { title, excerpt, location, url, company, companyMention, includeFallbackCta: !generatedCopy };
-  const body =
-    kind === 'job'
-      ? JOB_TEMPLATES[editorialIndex(day, JOB_ANGLES)](ctx)
-      : ARTICLE_TEMPLATES[editorialIndex(day, ARTICLE_ANGLES)](ctx);
-
-  if (!generatedCopy) return withHashtags(body, hashtags);
-  const blocks = body.split(/\n\n/);
-  if (blocks.length > 0) {
-    if (kind === 'article') {
-      // The first article block is a deterministic editorial hook; replace it
-      // instead of stacking a second hook at the top of the post.
-      blocks[0] = generatedCopy.hook;
-    } else {
-      // Job openers carry employer/title facts, so keep them and place the
-      // generated hook after that factual lead.
-      blocks.splice(1, 0, generatedCopy.hook);
-    }
-  }
-  const lastBlock = blocks.at(-1) || '';
-  const linkedUrl = url && lastBlock.includes(url) ? url : '';
-  blocks[blocks.length - 1] = linkedUrl ? generatedCopy.cta + '\n' + linkedUrl : generatedCopy.cta;
-  return withHashtags(blocks.join('\n\n'), hashtags);
+  const lead = blocksRoom > 0 ? truncateBody(firstLine, blocksRoom) : '';
+  const bodyRoom = blocksRoom - lead.length - (lead ? 2 : 0);
+  const body = [...new Set(blocks.filter(block => block && block !== firstLine && block !== cta && block !== generatedCopy?.cta))].join('\n\n');
+  return [lead, bodyRoom > 0 ? truncateBody(body, bodyRoom) : '', reserved].filter(Boolean).join('\n\n');
 }
 
 /**
- * @param {{ kind: string, title?: string, location?: string, canton?: string, company?: string }} opts
+ * @param {{ kind: string, title?: string, location?: string, canton?: string, company?: string, swiss?: boolean }} opts
  * @returns {string}
  */
-export function buildMemberHashtags({ kind, title, location, canton, company } = {}) {
+export function buildMemberHashtags({ kind, title, location, canton, company, swiss = hasSwissLocation(canton, location) } = {}) {
   const tags = [];
   const push = (t) => {
     if (t && !tags.includes(t) && tags.length < 8) tags.push(t);
   };
 
-  push('#frontalieri');
-  push('#lavoroinSvizzera');
+  if (swiss) {
+    push('#frontalieri');
+    push('#lavoroinSvizzera');
+  }
   if (kind === 'job') push('#offertedilavoro');
 
-  const cantonName = CANTON_NAME_BY_CODE[canton] || '';
+  const cantonName = Object.hasOwn(CANTON_NAME_BY_CODE, canton) ? CANTON_NAME_BY_CODE[canton] : '';
   if (cantonName) push(hashtagToken(cantonName));
   const city = firstLocationWord(location);
   if (city && city.toLowerCase() !== String(cantonName).toLowerCase()) {
     push(hashtagToken(city));
   }
-  if (!cantonName && !city) push('#Ticino');
 
-  push('#Svizzera');
-  push('#Italia');
+  if (swiss) {
+    push('#Svizzera');
+    push('#Italia');
+  }
 
   const hay = `${title || ''} ${company || ''}`;
   if (/\bimposta\b|\bfonte\b/i.test(hay)) push('#impostaallasfonte');
@@ -362,179 +376,202 @@ export function buildMemberHashtags({ kind, title, location, canton, company } =
 // ── templates ────────────────────────────────────────────────
 
 const ARTICLE_TEMPLATES = [
-  ({ title, excerpt, location, url }) =>
-    joinBlocks([
-      'Lavori in Svizzera e ti chiedi come si combina la busta paga con le regole italiane?',
-      title,
-      excerpt,
-      `È il dubbio classico dei frontalieri: lavoro in Svizzera, dichiarazione in Italia, quadro utile per ${placePhrase(location)}. Niente traffico del sito, solo il contenuto.`,
-      `👉 Leggi la guida: ${url}`,
-    ]),
-  ({ title, excerpt, location, url }) =>
-    joinBlocks([
-      'Chi cerca «frontalieri» o «lavoro in Svizzera» sta leggendo questo.',
-      title,
-      excerpt,
-      `Guida pratica per chi vive in Italia e lavora in ${placePhrase(location)}: regole, tasse, cosa cambia sul serio.`,
-      `👉 Approfondisci: ${url}`,
-    ]),
-  ({ title, excerpt, location, url }) =>
-    joinBlocks([
-      'Tre cose da sapere se sei un frontaliere e cerchi risposte sul lavoro in Svizzera.',
-      title,
-      excerpt,
-      `Niente allarmismo: il quadro utile per ${placePhrase(location)}, scritto in italiano per chi fa il transfrontaliero ogni giorno.`,
-      `👉 La guida completa: ${url}`,
-    ]),
-  ({ title, excerpt, location, url }) =>
-    joinBlocks([
-      'Aggiornamento per i frontalieri: lavoro in Svizzera, regole italiane.',
-      title,
-      excerpt,
-      `Se lavori in ${placePhrase(location)} — o lo stai valutando — vale la pena leggerlo prima della prossima scadenza.`,
-      `👉 ${url}`,
-    ]),
-  ({ title, excerpt, location, url }) =>
-    joinBlocks([
-      'Se vivi in Italia e ti occupi di lavoro in Svizzera, questo ti riguarda.',
-      title,
-      excerpt,
-      `Scritto per i frontalieri: linguaggio chiaro, casi concreti, ${placePhrase(location)} incluso.`,
-      `👉 Leggi ora: ${url}`,
-    ]),
-  ({ title, excerpt, location, url }) =>
-    joinBlocks([
-      "C'è un malinteso ricorrente su questo tema, soprattutto tra chi fa il frontaliere.",
-      title,
-      excerpt,
-      `Lo chiarisco per chi cerca lavoro in Svizzera e vive il quotidiano tra Italia e ${placePhrase(location)}.`,
-      `👉 Leggi: ${url}`,
-    ]),
-  ({ title, excerpt, location, url }) =>
-    joinBlocks([
-      'Salvalo: è il tipo di articolo che i frontalieri si inoltrano quando arriva la dichiarazione.',
-      title,
-      excerpt,
-      `Lavoro in Svizzera, regole italiane, pratica di ${placePhrase(location)}. Tutto in un posto solo.`,
-      `👉 ${url}`,
-    ]),
+  ({ excerpt, location, url, swiss }) => [
+    [excerpt, `${swiss ? 'Il dubbio classico dei frontalieri: lavoro in Svizzera e dichiarazione in Italia.' : 'Il punto di partenza per orientarsi tra le regole e le eccezioni.'} ${articleLocationNote(location)}`],
+    `👉 Leggi la guida: ${url}`.trim(),
+  ],
+  ({ excerpt, location, url, swiss }) => [
+    [excerpt, `${swiss ? 'Guida pratica per chi vive in Italia e lavora in Svizzera.' : 'Una guida pratica per leggere requisiti e passaggi.'} ${articleLocationNote(location)}`],
+    `👉 Approfondisci: ${url}`.trim(),
+  ],
+  ({ excerpt, location, url }) => [
+    [excerpt, `Il quadro per chi fa il transfrontaliero ogni giorno. ${articleLocationNote(location)}`],
+    `👉 La guida completa: ${url}`.trim(),
+  ],
+  ({ excerpt, location, url }) => [
+    [excerpt, `Prima della prossima scadenza, controlla come si applicano le regole al tuo caso. ${articleLocationNote(location)}`],
+    `👉 ${url}`.trim(),
+  ],
+  ({ excerpt, location, url }) => [
+    [excerpt, `Scritto per i frontalieri: linguaggio chiaro e casi concreti. ${articleLocationNote(location)}`],
+    `👉 Leggi ora: ${url}`.trim(),
+  ],
+  ({ excerpt, location, url, swiss }) => [
+    [excerpt, `${swiss ? 'Un chiarimento per chi si muove tra Italia e Svizzera.' : 'Un chiarimento su un dubbio ricorrente.'} ${articleLocationNote(location)}`],
+    `👉 Leggi: ${url}`.trim(),
+  ],
+  ({ excerpt, location, url, swiss }) => [
+    [excerpt, `${swiss ? 'Lavoro in Svizzera e regole italiane in un unico approfondimento.' : 'I riferimenti utili riuniti in un unico approfondimento.'} ${articleLocationNote(location)}`],
+    `👉 ${url}`.trim(),
+  ],
 ];
 
 const JOB_TEMPLATES = [
-  ({ title, excerpt, location, url, companyMention, includeFallbackCta }) =>
-    joinBlocks([
-      companyMention
-        ? `${companyMention} assume: ${title}`
-        : `Nuova offerta: ${title}`,
-      location ? `📍 ${location}` : '',
-      excerpt,
-      'Offerta pensata anche per i frontalieri che cercano lavoro in Svizzera.',
-      includeFallbackCta ? 'Candidati dalla scheda: requisiti, sede, contratto.' : '',
-      `👉 ${url}`,
-    ]),
-  ({ title, excerpt, location, url, companyMention, includeFallbackCta }) =>
-    joinBlocks([
-      location
-        ? `${location}: c'è una posizione aperta per chi fa il frontaliere.`
-        : "C'è una posizione aperta per chi fa il frontaliere.",
-      companyMention ? `${title} presso ${companyMention}` : title,
-      excerpt,
-      `Lavoro in Svizzera${location ? `, in ${location}` : ''}.`,
-      includeFallbackCta ? "Guarda l'annuncio completo e candidati." : '',
-      `👉 ${url}`,
-    ]),
-  ({ title, excerpt, location, url, companyMention, includeFallbackCta }) =>
-    joinBlocks([
-      includeFallbackCta
-        ? `Cerchi lavoro in Svizzera come ${title}?`
-        : location ? `Offerta per ${title} in ${location}.` : `Annuncio per ${title}.`,
-      [companyMention, location].filter(Boolean).join(' · '),
-      excerpt,
-      'Annuncio per frontalieri e chi valuta il passo. La scheda riporta dettagli e modalità di candidatura.',
-      `👉 ${url}`,
-    ]),
-  ({ title, excerpt, location, url, companyMention, includeFallbackCta }) =>
-    joinBlocks([
-      'Nuova offerta di lavoro in Svizzera.',
-      title,
-      companyMention ? `Azienda: ${companyMention}` : '',
-      location ? `Sede: ${location}` : '',
-      excerpt,
-      includeFallbackCta
-        ? "Se sei un frontaliere, apri la scheda: è il testo dell'annuncio, non un riassunto."
-        : "La scheda contiene il testo completo dell'annuncio, senza riassunti.",
-      `👉 ${url}`,
-    ]),
-  ({ title, excerpt, location, url, companyMention }) =>
-    joinBlocks([
-      location
-        ? `Candidatura aperta: ${title} a ${location}.`
-        : `Candidatura aperta: ${title}.`,
-      companyMention
-        ? `${companyMention} cerca profili per questa sede. Per i frontalieri che già fanno (o vogliono fare) il lavoro in Svizzera.`
-        : 'Per i frontalieri che già fanno (o vogliono fare) il lavoro in Svizzera.',
-      excerpt,
-      `👉 Invia la candidatura: ${url}`,
-    ]),
-  ({ title, excerpt, location, url, companyMention }) =>
-    joinBlocks([
-      `${title} — lavoro in Svizzera per frontalieri.`,
-      location ? `Sede: ${location}` : '',
-      companyMention ? `Azienda: ${companyMention}` : '',
-      excerpt,
-      'Requisiti e come candidarsi sono nella scheda.',
-      `👉 ${url}`,
-    ]),
-  ({ title, excerpt, location, url, companyMention, includeFallbackCta }) =>
-    joinBlocks([
-      includeFallbackCta
-        ? location
-          ? `Qualcuno nella tua rete sta cercando questo ruolo in ${location}?`
-          : 'Qualcuno nella tua rete sta cercando questo ruolo in Svizzera?'
-        : location
-          ? `Posizione aperta per frontalieri in ${location}.`
-          : 'Posizione aperta per frontalieri.',
-      companyMention ? `${title} da ${companyMention}` : title,
-      excerpt,
-      includeFallbackCta ? 'Condividi con chi fa il frontaliere o valuta il lavoro in Svizzera.' : '',
-      `👉 Annuncio: ${url}`,
-    ]),
+  ({ excerpt, location, url, companyMention, swiss }) => [
+    [jobCompanyLine(companyMention), location ? `📍 ${location}` : '', excerpt,
+      swiss ? 'Offerta pensata anche per i frontalieri che cercano lavoro in Svizzera.' : 'Nella scheda trovi requisiti e contratto.'],
+    `Candidati dalla scheda: requisiti, sede, contratto.\n👉 ${url}`.trim(),
+  ],
+  ({ excerpt, location, url, companyMention }) => [
+    [jobCompanyLine(companyMention), excerpt, location ? `Sede: ${location}.` : 'La scheda riporta i dettagli della posizione.'],
+    `Guarda l’annuncio completo e candidati.\n👉 ${url}`.trim(),
+  ],
+  ({ excerpt, location, url, companyMention }) => [
+    [[companyMention, location].filter(Boolean).join(' · '), excerpt, 'La scheda riporta dettagli e modalità di candidatura.'],
+    `👉 ${url}`.trim(),
+  ],
+  ({ excerpt, location, url, companyMention, swiss }) => [
+    [jobCompanyLine(companyMention), location ? `Sede: ${location}` : '', excerpt,
+      "La scheda contiene il testo completo dell'annuncio, senza riassunti."],
+    `${swiss ? 'Se sei un frontaliere, ' : ''}apri la scheda: è il testo dell’annuncio, non un riassunto.\n👉 ${url}`.trim(),
+  ],
+  ({ excerpt, url, companyMention, swiss }) => [
+    [companyMention ? `${companyMention} cerca profili per questa sede.` : '', excerpt,
+      swiss ? 'Per chi già lavora in Svizzera o sta valutando il passo.' : 'Per chi sta valutando il prossimo passo professionale.'],
+    `👉 Invia la candidatura: ${url}`.trim(),
+  ],
+  ({ excerpt, location, url, companyMention }) => [
+    [location ? `Sede: ${location}` : '', jobCompanyLine(companyMention), excerpt,
+      'Requisiti e come candidarsi sono nella scheda.'],
+    `👉 ${url}`.trim(),
+  ],
+  ({ excerpt, url, companyMention, swiss }) => [
+    [jobCompanyLine(companyMention), excerpt],
+    `${swiss ? 'Condividi con chi fa il frontaliere o valuta il lavoro in Svizzera.' : 'Condividi con chi cerca questo ruolo.'}\n👉 Annuncio: ${url}`.trim(),
+  ],
 ];
 
 // ── internals ────────────────────────────────────────────────
 
-function fallbackExcerpt(kind, { location, title }) {
-  if (kind === 'job') {
-    return location
-      ? `Annuncio di lavoro in Svizzera (${location}) per frontalieri. Dettagli, sede e candidatura nella scheda.`
-      : 'Annuncio di lavoro in Svizzera per frontalieri. Dettagli e candidatura nella scheda.';
+const SWISS_COUNTRY = /^(?:ch|che|756|svizzera|schweiz|suisse|switzerland|svizra)$/;
+const COUNTRY_MENTIONS = {
+  IT: /\b(?:italia|italie|italy|italien)\b/,
+  FR: /\b(?:francia|france|frankreich)\b/,
+  DE: /\b(?:germania|allemagne|germany|deutschland)\b/,
+  AT: /\b(?:austria|autriche|osterreich)\b/,
+  LI: /\bliechtenstein\b/,
+};
+
+function isSwissCountry(country) {
+  return SWISS_COUNTRY.test(normalizeSwissTargetLocationText(country));
+}
+
+function hasSwissLocation(canton, location, country = '') {
+  if (country) return isSwissCountry(country);
+  const parts = String(location || '').split(',').map(part => part.trim().replace(/^canton\s+/i, ''));
+  return Boolean(normalizeMemberRegion(canton)) ||
+    parts.some(part => isSwissCountry(part) || (part.length > 2 && normalizeMemberRegion(part)));
+}
+
+const CANTON_GROUP_ALIASES = new Map([
+  ['basilea', 'BASILEA'], ['basel', 'BASILEA'], ['bale', 'BASILEA'],
+  ['appenzello', 'APPENZELLO'], ['appenzell', 'APPENZELLO'],
+]);
+
+function normalizeMemberRegion(value) {
+  return CANTON_GROUP_ALIASES.get(normalizeSwissTargetLocationText(value)) ||
+    normalizeSwissCantonCode(value);
+}
+
+function regionSupports(proven, claimed) {
+  return proven === claimed || resolveCantonGroup(proven) === claimed;
+}
+
+function firstAddressValue(...values) {
+  return values.map(value => typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '')
+    .find(Boolean) || '';
+}
+
+// A locality such as Uri can also be foreign. Only inspect terminal,
+// delimited markers, and keep the undecorated name as the source locality.
+function normalizeMemberJobLocation(location, reportedCanton, country, addressRegion = '') {
+  const foreign = country && !isSwissCountry(country);
+  const confirmedAddressRegion = normalizeMemberRegion(addressRegion.replace(/^canton\s+/i, ''));
+  let display = location;
+  for (;;) {
+    const [, head, trailing = '', parenthetical = ''] = /^(.*?)(?:,\s*([^,()]+)|\s*\(([^()]+)\))$/.exec(display) || [];
+    if (!head?.trim()) return display;
+    const marker = (trailing || parenthetical).trim();
+    const explicitCanton = /^canton\s+/i.test(marker);
+    const region = normalizeMemberRegion(marker.replace(/^canton\s+/i, ''));
+    const removeCountry = isSwissCountry(marker) && Boolean(country || reportedCanton);
+    const confirmed = region && (region === confirmedAddressRegion || region === reportedCanton ||
+      (!foreign && reportedCanton && (regionSupports(reportedCanton, region) || regionSupports(region, reportedCanton))));
+    const explicitCode = !foreign && reportedCanton && /^[A-Z]{2}$/.test(marker);
+    const removeCanton = region && (explicitCanton || confirmed || explicitCode) && (foreign || reportedCanton);
+    if (!removeCountry && !removeCanton) return display;
+    display = head.trim();
   }
-  const topic = title ? ` Tema: ${title}.` : '';
-  return location
-    ? `Guida pratica per i frontalieri che vivono il lavoro in Svizzera, con il quadro utile per ${placePhrase(location)}.${topic}`
-    : `Guida pratica per i frontalieri che vivono il lavoro in Svizzera tra Italia e Canton Ticino.${topic}`;
 }
 
-function placePhrase(location) {
-  const loc = String(location || '').trim();
-  if (!loc) return 'il Canton Ticino';
-  if (/^canton\b/i.test(loc)) return loc;
-  return loc;
+function mentionedCantons(text) {
+  const words = normalizeSwissTargetLocationText(text).split(' ');
+  const cantons = new Set();
+  for (let start = 0; start < words.length; start++) {
+    for (let count = Math.min(4, words.length - start); count >= 1; count--) {
+      const phrase = words.slice(start, start + count).join(' ');
+      if (phrase.length <= 2) continue;
+      const canton = normalizeMemberRegion(phrase);
+      if (!canton) continue;
+      cantons.add(canton);
+      start += count - 1;
+      break;
+    }
+  }
+  return cantons;
 }
 
-function joinBlocks(lines) {
-  return lines
-    .filter((line) => line !== null && line !== undefined && String(line).trim() !== '')
-    .join('\n\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+/** Discard unsupported claims before creating tracking or storing an exposure. */
+export function resolveMemberSocialCopy(copy, {
+  location = '', canton = '', country = '', kind = 'job', title = '', excerpt = '',
+  swiss = hasSwissLocation(canton, location, country),
+} = {}) {
+  if (!isGeneratedSocialCopyMode(copy?.copyMode)) return copy;
+  const cantonCode = normalizeMemberRegion(canton);
+  const place = kind === 'job' ? normalizeMemberJobLocation(location, cantonCode, country) : location;
+  const evidence = kind === 'article' ? `${title} ${excerpt} ${place}` : place;
+  const provenCantons = kind === 'job' && cantonCode
+    ? new Set([cantonCode])
+    : mentionedCantons(evidence);
+  if (cantonCode && kind === 'article') provenCantons.add(cantonCode);
+  const evidenceText = normalizeSwissTargetLocationText(evidence);
+
+  for (const block of [copy.hook, copy.cta]) {
+    const text = String(block || '').replace(/\bFrontaliere Ticino\b/g, '');
+    const folded = normalizeSwissTargetLocationText(text);
+    if (/\b(?:svizzer[aoe]|switzerland|schweiz|suisse|svizra)\b/.test(folded) &&
+      !(swiss || (kind === 'article' && /\bsvizzer[aoe]\b/.test(evidenceText)))) return null;
+    if (Object.entries(COUNTRY_MENTIONS).some(([code, pattern]) =>
+      pattern.test(folded) && String(country).trim().toUpperCase() !== code && !pattern.test(evidenceText))) return null;
+    if ([...mentionedCantons(text)].some(claimed =>
+      (kind === 'job' && country && !isSwissCountry(country)) ||
+      ![...provenCantons].some(proven => regionSupports(proven, claimed)))) return null;
+
+    const locality = rescueSwissCityFromText(text, { foreignContext: true });
+    const normalizedLocality = normalizeSwissTargetLocationText(locality);
+    if (normalizedLocality && kind === 'job' && country && !isSwissCountry(country)) return null;
+    if (normalizedLocality && !normalizeMemberRegion(locality) &&
+      !(` ${evidenceText} `).includes(` ${normalizedLocality} `) &&
+      !(place && sameSwissLocalityLabel(place, locality, cantonCode))) return null;
+  }
+  return copy;
 }
 
-function withHashtags(body, hashtags) {
-  const tags = String(hashtags || '').trim();
-  const room = COMMENTARY_MAX - (tags ? tags.length + 2 : 0);
-  const trimmed = truncateBody(String(body || '').trim(), Math.max(80, room));
-  return tags ? `${trimmed}\n\n${tags}` : trimmed;
+function articleLocationNote(location) {
+  return location ? `Il quadro per chi cerca informazioni su ${location}.` : '';
+}
+
+function jobCompanyLine(companyMention) {
+  return companyMention ? `Azienda: ${companyMention}` : '';
+}
+
+function fallbackExcerpt(kind, { location, title, swiss }) {
+  if (kind === 'job') {
+    const market = swiss ? ' in Svizzera' : '';
+    const place = location ? ` (${location})` : '';
+    return `Annuncio di lavoro${market}${place}. Dettagli, sede e candidatura nella scheda.`;
+  }
+  return [title ? `Tema: ${title}.` : '', articleLocationNote(location), 'Leggi l’approfondimento.'].filter(Boolean).join(' ');
 }
 
 function hashtagToken(word) {

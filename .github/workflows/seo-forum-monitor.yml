@@ -1,0 +1,38 @@
+name: Monitor SEO forum
+
+on:
+  schedule:
+    - cron: '41 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-forum-monitor
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/seo-forum-monitor.test.mjs
+      - name: Leggi il feed e prepara le bozze
+        id: monitor
+        run: node scripts/seo-forum-monitor.mjs "$RUNNER_TEMP/seo-forum-monitor.json"
+      - uses: actions/upload-artifact@v7
+        if: always() && (steps.monitor.outcome == 'success' || steps.monitor.outcome == 'failure')
+        with:
+          name: seo-forum-monitor
+          path: ${{ runner.temp }}/seo-forum-monitor.json
+          retention-days: 14
+          if-no-files-found: error

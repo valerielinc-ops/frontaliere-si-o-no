@@ -124,7 +124,7 @@ pubblica la storia (`lib/instagram-story.mjs`).
   rischio (verdetto «too long», rifiuto del file, scheda Facebook, elenco dei
   dialoghi, attributo `accept` del campo di caricamento): se la lettura *fallisce*
   è `story-read-failed`, non «niente da segnalare».
-- **Etichetta IA**: nel compositore non esiste. La dichiarazione è scritta nel video
+- **Etichetta IA**: il kit rispetta `SOCIAL_AI_LABEL_MODE` (default `on`), con la riga sempre presente per Supertonic. Attiva `off` dopo la verifica del supporto del robot. Nel compositore della storia non esiste un interruttore IA. La dichiarazione è scritta nel video
   (il kit) e la voce di coda deve avere `aiDisclosureInVideo: true` (campo della voce, dalla traccia del kit); in `live`
   il flusso rifiuta il video senza (`ai-disclosure-missing`, prima di aprire il
   browser).

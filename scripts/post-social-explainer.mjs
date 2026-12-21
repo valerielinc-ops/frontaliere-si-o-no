@@ -188,9 +188,10 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
     },
     uploadVideo: (file, { channel, keyPrefix }) => uploadCarouselVideo(readFileSync(file), { channel, keyPrefix }),
     uploadCover: (buffer, { channel, keyPrefix }) => uploadCarouselSlides([buffer], { channel, keyPrefix })[0],
-    saveArtifacts: ({ outDir, script, attempts, meaning }) => {
+    saveArtifacts: ({ outDir, script, attempts, meaning, captions }) => {
       mkdirSync(outDir, { recursive: true });
       writeFileSync(path.join(outDir, 'script.json'), `${JSON.stringify(script, null, 2)}\n`);
+      if (captions) writeFileSync(path.join(outDir, 'captions.json'), `${JSON.stringify(captions, null, 2)}\n`);
       if (attempts) writeFileSync(path.join(outDir, 'attempts.json'), `${JSON.stringify(attempts, null, 2)}\n`);
       if (meaning) writeFileSync(path.join(outDir, 'meaning.json'), `${JSON.stringify(meaning, null, 2)}\n`);
     },

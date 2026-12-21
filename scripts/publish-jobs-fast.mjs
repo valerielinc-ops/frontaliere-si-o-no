@@ -440,6 +440,7 @@ export async function checkJobPageContracts(receipt, expectedPagePlan, fullBuild
   if (
     receipt?.schema !== RENDER_RECEIPT_SCHEMA ||
     !Array.isArray(receipt.pages) ||
+    !Array.isArray(receipt.sitemapEntries) ||
     !Array.isArray(receipt.requestedIds)
   ) {
     throw new Error(
@@ -564,12 +565,43 @@ export async function checkJobPageContracts(receipt, expectedPagePlan, fullBuild
     page._alternates = extractAlternates(html);
   }
 
-  const sitemapLocs = new Set(
-    (receipt.sitemapEntries || []).flatMap((entry) => [
-      entry.loc,
-      ...(entry.variants || []).map((variant) => variant.loc),
-    ]),
+  const sitemapLocs = new Set();
+  for (const entry of receipt.sitemapEntries) {
+    if (!entry || typeof entry !== "object") {
+      throw new Error("[jobs-fast] sitemap receipt contains an invalid entry");
+    }
+    if (
+      typeof entry.loc !== "string" ||
+      entry.loc.trim() === "" ||
+      entry.loc !== entry.loc.trim()
+    ) {
+      throw new Error("[jobs-fast] sitemap receipt contains an invalid canonical URL");
+    }
+    sitemapLocs.add(entry.loc);
+    const variants = entry.variants ?? [];
+    if (!Array.isArray(variants))
+      throw new Error("[jobs-fast] sitemap receipt contains invalid locale variants");
+    for (const variant of variants) {
+      if (typeof variant?.loc !== "string")
+        throw new Error("[jobs-fast] sitemap receipt contains an invalid locale URL");
+      sitemapLocs.add(variant.loc);
+    }
+  }
+  const renderedPageLocs = new Set(
+    receipt.pages.map((page) => `${BASE_URL}${String(page?.path || "")}`),
   );
+  for (const loc of sitemapLocs) {
+    if (!fullBuildSitemapLocs.has(loc)) {
+      throw new Error(
+        `[jobs-fast] sitemap receipt route is outside the full-build locale allowlist: ${loc}`,
+      );
+    }
+    if (!renderedPageLocs.has(loc)) {
+      throw new Error(
+        `[jobs-fast] sitemap receipt route has no rendered active page: ${loc}`,
+      );
+    }
+  }
   for (const [id, pages] of pagesById) {
     const expectedPages = expectedPagePlan.pagesById.get(id) || [];
     for (const page of pages) {
@@ -1164,7 +1196,12 @@ export async function prepareSitemapUpdates(
   );
   for (const loc of stalePublishedRemovals.get("/sitemap-jobs.xml") || [])
     rootRemovals.add(loc);
-  const italianCandidates = entries.filter((entry) => entry.loc);
+  const italianCandidates = entries.filter(
+    (entry) =>
+      typeof entry?.loc === "string" &&
+      entry.loc.startsWith(`${BASE_URL}/`) &&
+      localeForRoute(entry.loc.slice(BASE_URL.length)) === "it",
+  );
   const legacyLocs = new Set();
   if (italianCandidates.length > 0) {
     for (const filename of legacyPagesFiles) {
@@ -1671,12 +1708,24 @@ export function selectBatch(candidates, pageCountForId, planHubUpdates) {
     const expectedPageCount = estimateFastBatchPages(
       [...selected, candidate], pageCountForId, planHubUpdates,
     );
-    // Keep the oldest-first prefix. Render even an oversized first estimate
-    // so only the actual singleton receipt can prove it exceeds the cap.
-    if (selected.length > 0 && expectedPageCount > MAX_PAGES_PER_RUN) break;
+    // The estimate includes the fixed retry hubs. Never admit an oversized
+    // first candidate: the renderer can shrink active jobs, but cannot shrink
+    // that retry set without dropping durable work from this publish.
+    if (expectedPageCount > MAX_PAGES_PER_RUN) break;
     selected.push(candidate);
   }
   return selected;
+}
+
+export function selectFastLaneRetryHubs(
+  pendingHubs,
+  maxCount = MAX_PAGES_PER_RUN,
+) {
+  if (!Array.isArray(pendingHubs))
+    throw new Error("[jobs-fast] pending hub retries must be an array");
+  if (!Number.isSafeInteger(maxCount) || maxCount < 0 || maxCount > MAX_PAGES_PER_RUN)
+    throw new Error("[jobs-fast] pending hub retry budget is invalid");
+  return pendingHubs.slice(0, maxCount);
 }
 
 export async function renderFastBatchWithinCap(candidates, render, paritySampleId) {
@@ -2050,7 +2099,17 @@ export async function runJobsFastPublish({
       "[jobs-fast] JOBS_SEO_SAMPLE must be unset for production rendering",
     );
 
-  const retryHubs = await readFastPublishPendingHubs();
+  const persistedRetryHubs = await readFastPublishPendingHubs();
+  // Pending hubs are durable and acknowledged only after verified publish.
+  // Bound the render input so a legacy backlog larger than the page cap is
+  // drained over successive runs instead of making every run fail the guard.
+  const retryHubBudget = dryRun
+    ? MAX_PAGES_PER_RUN - 3 * LOCALES.length
+    : MAX_PAGES_PER_RUN;
+  const retryHubs = selectFastLaneRetryHubs(
+    persistedRetryHubs,
+    retryHubBudget,
+  );
   const buildId = await getLiveBuildId();
   process.env.ASSET_CDN = CDN_ASSET_ORIGIN;
   process.env.DEPLOY_BUILD_ID = buildId;

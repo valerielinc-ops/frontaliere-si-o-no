@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T16:42:56.988Z",
+  "generatedAt": "2026-12-21T17:44:20.269Z",
   "totalEvents": 21533,
   "events": [
     {
@@ -724150,7 +724150,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La pista dei Bastioni ospita una proposta scenica legata al pattinaggio contemporaneo. La interpreta il Collectif de patinage contemporain, composto da pattinatrici.",
+      "descriptionByLocale": {
+        "it": "La pista dei Bastioni ospita una proposta scenica legata al pattinaggio contemporaneo. La interpreta il Collectif de patinage contemporain, composto da pattinatrici.",
+        "en": "The Bastions ice rink is the setting for a performance drawing on contemporary skating. It features the Collectif de patinage contemporain, a group of women skaters.",
+        "de": "Auf der Eisbahn bei den Bastions wird eine zeitgenössische Eislaufvorstellung gezeigt. Mitwirkende sind die Eiskunstläuferinnen des Collectif de patinage contemporain.",
+        "fr": "La glace des Bastions accueille un spectacle qui explore le patinage sous une forme contemporaine. Le Collectif de patinage contemporain assure la performance avec des patineuses."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:spectacle-patinage-contemporain-bastions-31-decembre-2026",
@@ -739714,7 +739722,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’atelier « Le tour du monde » se tient à Genève. La programmation familiale comprend des ateliers et des spectacles autour du partage de la musique.",
+      "descriptionByLocale": {
+        "it": "L’atelier « Le tour du monde » se tient à Genève. La programmation familiale comprend des ateliers et des spectacles autour du partage de la musique.",
+        "en": "The “Around the World” workshop takes place in Geneva. The family programme includes workshops and performances centred on sharing music.",
+        "de": "Der Workshop „Rund um die Welt“ findet in Genf statt. Das Familienprogramm umfasst Workshops und Aufführungen rund um das gemeinsame Erleben von Musik.",
+        "fr": "L’atelier « Le tour du monde » se tient à Genève. La programmation familiale comprend des ateliers et des spectacles autour du partage de la musique."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AXKhL4V",
@@ -741030,7 +741046,15 @@
         "cropped",
         "resized",
         "converted-to-webp"
-      ]
+      ],
+      "description": "L’evento è una visita guidata a una mostra a Ginevra. I curatori della mostra partecipano alla visita.",
+      "descriptionByLocale": {
+        "it": "L’evento è una visita guidata a una mostra a Ginevra. I curatori della mostra partecipano alla visita.",
+        "en": "The event is a guided visit to an exhibition in Geneva. Exhibition curators take part in the visit.",
+        "de": "Die Veranstaltung ist eine Führung durch eine Ausstellung in Genf. Kuratorinnen und Kuratoren der Ausstellung nehmen an der Führung teil.",
+        "fr": "Il s’agit d’une visite commentée d’une exposition à Genève. Des commissaires de l’exposition participent à la visite."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A6vNhsb",
@@ -742074,7 +742098,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Café mortel è un incontro dedicato al confronto sul tema della morte. L’evento è classificato come conferenza-incontro a Ginevra.",
+      "descriptionByLocale": {
+        "it": "Café mortel è un incontro dedicato al confronto sul tema della morte. L’evento è classificato come conferenza-incontro a Ginevra.",
+        "en": "Café mortel is a gathering focused on discussion of death. The event is categorized as a conference and discussion in Geneva.",
+        "de": "Café mortel ist eine Begegnung, bei der Gespräche über den Tod im Mittelpunkt stehen. Die Veranstaltung ist in Genf als Konferenz und Begegnung eingeordnet.",
+        "fr": "Café mortel est une rencontre consacrée aux échanges sur le thème de la mort. L’événement est classé dans la catégorie conférence-rencontre à Genève."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "fr-agenda:cafe-visite-la-migration-des-oiseaux",
@@ -768968,7 +769000,15 @@
         "cropped",
         "resized",
         "converted-to-webp"
-      ]
+      ],
+      "description": "L’appuntamento è dedicato ai suoni new wave e dark wave. Si svolge all’OYA Bar.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è dedicato ai suoni new wave e dark wave. Si svolge all’OYA Bar.",
+        "en": "The event focuses on New Wave and Dark Wave music. It takes place at OYA Bar.",
+        "de": "Die Veranstaltung widmet sich Klängen aus New Wave und Dark Wave. Sie findet in der OYA Bar statt.",
+        "fr": "Le rendez-vous est consacré aux sonorités new wave et dark wave. Il se déroule à l’OYA Bar."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A8y61UD",
