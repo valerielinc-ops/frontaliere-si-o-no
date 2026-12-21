@@ -3143,11 +3143,9 @@ function renderArchivePage(inp: ArchiveInputs): string {
 
   const daysInMonth = history.filter((day) => day.date.startsWith(monthKey));
   const perHour = Array.from({ length: 24 }, () => ({ sum: 0, samples: 0 }));
-  let hasArchiveData = false;
   let observedDays = 0;
   for (const day of daysInMonth) {
     const raw = day.perCrossing[crossing] ?? [];
-    if (raw.some((cell) => typeof cell?.avg === 'number' && Number.isFinite(cell.avg))) hasArchiveData = true;
     if (raw.some(isAttestedArchiveCell)) observedDays += 1;
     for (const [hour, cell] of raw.entries()) {
       if (!isAttestedArchiveCell(cell) || hour >= perHour.length) continue;
@@ -3332,7 +3330,7 @@ function renderArchivePage(inp: ArchiveInputs): string {
     title,
     description,
     canonicalUrl,
-    robots: hasArchiveData ? 'index,follow' : 'noindex,follow',
+    robots: sampleCount > 0 ? 'index,follow' : 'noindex,follow',
     ogType: 'website',
     ogLocale: LOCALE_OG[locale],
     jsonLdScripts: [breadcrumbLd, webPageLd],

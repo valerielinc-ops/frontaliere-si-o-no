@@ -26,6 +26,17 @@ describe('durable border-wait monthly facts', () => {
     const writer = source.slice(source.indexOf('for (const [path, html] of Object.entries(archives))'));
     expect(writer).toContain('if (htmlHasIndexableRobots(html)) sitemapPaths.push(path)');
   });
+  it('marks legacy-only archive pages noindex and indexes an attested zero', () => {
+    const legacy = { date: previousDay, perCrossing: { gaggiolo: [{ avg: 5 }] } };
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const archivePath = buildArchivePath(locale, 'gaggiolo', previousDay.slice(0, 7));
+      const withoutEvidence = generateBorderWaitArchives({ history: [legacy], today })[archivePath];
+      expect(withoutEvidence).toContain('<meta name=robots content=noindex,follow>');
+      const withZero = generateBorderWaitArchives({ history: [row(previousDay, 0)], today })[archivePath];
+      expect(htmlHasIndexableRobots(withZero)).toBe(true);
+    }
+  });
+
   it('stages monthly facts in every active workflow that directly invokes a collector entry point', () => {
     const workflowsDir = new URL('../.github/workflows/', import.meta.url);
     const writers = fs.readdirSync(workflowsDir).filter((file) => /\.ya?ml$/.test(file)).map((file) => {
