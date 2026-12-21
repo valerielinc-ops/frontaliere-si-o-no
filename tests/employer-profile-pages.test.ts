@@ -14,7 +14,7 @@ import { canonicalCompanyProfileSlug } from '../build-plugins/shared/companyProf
 import { TITLE_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
 import { releaseJobsJson } from '../build-plugins/shared/loadJobsJson';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
-import { setJobSitemapAllowlist } from '../build-plugins/shared/buildSignals';
+import { employerProfilesFlushed, setJobSitemapAllowlist } from '../build-plugins/shared/buildSignals';
 import { isListingInventoryJob, normalizeListingIdentity } from '../services/jobBoardInventory';
 import { BASE_URL } from '../build-plugins/constants';
 import { countStaticAdSlots, countVisibleHtmlChars } from '../scripts/adsense-prereview-thresholds.mjs';
@@ -82,6 +82,7 @@ function eocJob(i: number) {
     slug: `infermiere-${i}-eoc-ente-ospedaliero-cantonale-lugano`,
     company: 'EOC – Ente Ospedaliero Cantonale',
     companyKey: 'eoc-ente-ospedaliero-cantonale',
+    companyDomain: 'eoc.ch',
     sector: 'Sanità',
     title: `Infermiere EOC ${i}`,
   };
@@ -242,6 +243,13 @@ beforeAll(async () => {
     JSON.stringify([
       ...Array.from({ length: 14 }, (_, i) => job(i + 1)),
       ...Array.from({ length: 6 }, (_, i) => eocJob(i + 1)),
+      ...Array.from({ length: 3 }, (_, i) => ({
+        ...eocJob(i + 20),
+        slug: `role-${i}-eoc-services`,
+        company: 'EOC Services',
+        companyKey: 'eoc-services',
+        companyDomain: 'eoc.ch.example',
+      })),
       ...Array.from({ length: 3 }, (_, i) => smallCompanyJob(i + 1)),
       ...Array.from({ length: 3 }, (_, i) => minusioJob(i + 1)),
       ...Array.from({ length: 3 }, (_, i) => risingCompanyJob(i + 1)),
@@ -489,6 +497,105 @@ describe('employerProfilePagesPlugin', () => {
     const profiles = (committedDataset as { profiles: EmployerProfile[] }).profiles;
     const missing = profiles.filter((profile) => !employerProfileLogoSrc(profile));
     expect(missing).toEqual([]);
+  });
+
+  it('specializes the attested EOC profile in four locales without changing job delivery', async () => {
+    const profiles = await employerProfilesFlushed;
+    const slug = 'eoc-ente-ospedaliero-cantonale';
+    const locales = ['it', 'en', 'de', 'fr'] as const;
+    const route = (locale: typeof locales[number]) => `${locale === 'it' ? '' : `/${locale}`}/aziende/${slug}/`;
+    const titles = ['rete e carriere', 'network and careers', 'Spitäler und Karriere', 'réseau et carrières'];
+    const locationsLabels = ['Sedi con annunci', 'Sites with active listings', 'Standorte mit offenen Stellen', 'Sites avec des annonces actives'];
+
+    for (const [index, locale] of locales.entries()) {
+      const urlPath = route(locale);
+      const html = read(`${urlPath.slice(1)}index.html`);
+      const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+      const headline = html.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1];
+      const description = html.match(/<meta name=description content="([^"]*)">/)?.[1];
+
+      expect(title).toContain(titles[index]);
+      expect(headline).toMatch(/^EOC – /);
+      expect(description).toContain('Ente Ospedaliero Cantonale');
+      expect(description).not.toMatch(/\b6\b/);
+      expect(html).toContain(locationsLabels[index]);
+      expect(html).toContain('Locarno');
+      expect(html).toContain('https://www.eoc.ch/ospedali-e-istituti.html');
+      expect(html).toContain('https://www.eoc.ch/lavorare-in-eoc/offerte-lavoro.html');
+      expect(html).toMatch(new RegExp(`rel=["']?canonical["']? href=["']?${BASE_URL}${urlPath}`));
+      for (const alternate of locales) {
+        expect(html).toMatch(new RegExp(`hreflang=["']?${alternate}["']? href=["']?${BASE_URL}${route(alternate)}`));
+      }
+
+      const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]));
+      expect(jsonLd.find((node) => node['@type'] === 'BreadcrumbList')?.itemListElement[1].name).toBe(headline);
+      expect(jsonLd.find((node) => node['@type'] === 'ItemList')).toMatchObject({ name: headline, numberOfItems: 6 });
+      expect(html).toContain(listingDetailPath(locale, eocJob(1)));
+      expect(profiles.find((profile) => profile.locale === locale && profile.path === urlPath)).toMatchObject({
+        title,
+        companyKey: slug,
+        indexable: true,
+      });
+    }
+
+    const namesake = read('aziende/eoc-services/index.html');
+    expect(namesake).toContain('Offerte di lavoro EOC Services');
+    expect(namesake).not.toContain('www.eoc.ch/ospedali-e-istituti.html');
+    const namesakeOrganization = [...namesake.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((node) => node['@type'] === 'Organization');
+    expect(namesakeOrganization?.sameAs).toBe('https://eoc.ch.example');
+  });
+
+  it.each([
+    { label: 'an explicitly different identity', companyKey: 'other-same-name', companyDomain: 'unrelated.example' },
+    { label: 'a different key alone', companyKey: 'other-same-name', companyDomain: undefined },
+    { label: 'a different domain alone', companyKey: undefined, companyDomain: 'unrelated.example' },
+    { label: 'an incomplete but compatible identity', companyKey: undefined, companyDomain: 'www.eoc.ch', attested: true },
+    { label: 'no attested identity', companyKey: 'eoc-ente-ospedaliero-cantonale', companyDomain: undefined, noEvidence: true },
+    { label: 'only the official domain', companyKey: undefined, companyDomain: 'eoc.ch', noEvidence: true },
+    { label: 'only the official key', companyKey: 'eoc-ente-ospedaliero-cantonale', companyDomain: 'different.example', noEvidence: true },
+  ])('handles $label in the same-name EOC bucket', async (row) => {
+    const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'emp-eoc-identity-'));
+    const slug = 'eoc-ente-ospedaliero-cantonale';
+    const urlPath = `/aziende/${slug}/`;
+    const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+    const older = [1, 2, 3].map((i) => ({
+      ...eocJob(i),
+      companyKey: row.noEvidence ? row.companyKey : slug,
+      companyDomain: row.noEvidence ? row.companyDomain : 'eoc.ch',
+      datePosted: daysAgo(i + 2),
+    }));
+    const latest = {
+      ...eocJob(4),
+      companyKey: row.companyKey,
+      companyDomain: row.companyDomain,
+      title: 'Newest job in the EOC-name bucket',
+      datePosted: daysAgo(1),
+    };
+
+    try {
+      fs.mkdirSync(path.join(fixtureRoot, 'data'), { recursive: true });
+      fs.mkdirSync(path.join(fixtureRoot, 'dist'), { recursive: true });
+      fs.writeFileSync(path.join(fixtureRoot, 'data', 'jobs.json'), JSON.stringify([...older, latest]));
+      const plugin = employerProfilePagesPlugin(fixtureRoot) as unknown as { closeBundle: () => Promise<void> };
+      await plugin.closeBundle();
+      const html = fs.readFileSync(path.join(fixtureRoot, 'dist', urlPath, 'index.html'), 'utf8');
+      const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+      expect(title).toContain(row.attested ? 'rete e carriere' : 'offerte di lavoro');
+      expect(html).toContain(latest.title);
+      expect(html).toMatch(new RegExp(`rel=["']?canonical["']? href=["']?${BASE_URL}${urlPath}`));
+
+      const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]));
+      const organization = jsonLd.find((node) => node['@type'] === 'Organization');
+      expect(organization).toMatchObject({ url: `${BASE_URL}${urlPath}` });
+      expect(organization.sameAs).toBe(row.attested ? 'https://eoc.ch' : undefined);
+      expect(jsonLd.find((node) => node['@type'] === 'ItemList')).toMatchObject({ numberOfItems: 4 });
+    } finally {
+      fs.rmSync(fixtureRoot, { recursive: true, force: true });
+    }
   });
 
   it('keeps BreadcrumbList + ItemList naming in step with the visible H1', () => {

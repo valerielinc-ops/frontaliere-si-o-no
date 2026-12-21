@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const deWhatsnew: Record<string, string> = {
+  'whatsNew.v31033.title': "EOC-Profil",
+  'whatsNew.v31033.eoc.title': "Das Spitalnetz des EOC kennenlernen",
+  'whatsNew.v31033.eoc.desc': "Das Profil des Ente Ospedaliero Cantonale unterscheidet Spitalstandorte von Standorten mit offenen Stellen und verlinkt zum offiziellen Bewerbungsportal.",
   'whatsNew.v31032.title': "Franken in Euro wechseln",
   'whatsNew.v31032.exchange.title': "Vergleichen Sie die Gutschrift in Euro",
   'whatsNew.v31032.exchange.desc': "Ein Beispiel zeigt, wie sich die Gutschrift ändert, wenn die Festgebühr vor dem Wechsel in CHF oder danach in EUR abgezogen wird.",
