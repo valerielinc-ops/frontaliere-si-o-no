@@ -17,6 +17,10 @@ import { describe, expect, it } from 'vitest';
 import latest from '../data/pension-parameters/latest.json';
 import { AC_SALARY_CAP_CHF, DEFAULT_TECH_PARAMS } from '@/constants';
 import * as pensionParameters from '@/services/pensionParameters';
+import itCore from '../services/locales/it-core';
+import enCore from '../services/locales/en-core';
+import deCore from '../services/locales/de-core';
+import frCore from '../services/locales/fr-core';
 import {
   BSV_FEDERAL_AMOUNTS_2027_URL,
   CANTONAL_PUBLIC_PENSION_FUNDS,
@@ -65,7 +69,7 @@ const BSV_3A_HTML =
   'istituto di previdenza o fino al 20 per cento del proprio reddito fino a un massimo di 36 288 franchi all’anno se si è lavoratori indipendenti</p>';
 const BSV_LPP_HTML = '<p>Guthaben wird aus den jährlichen Altersgutschriften inklusive eines Zinses von mindestens 1,25 % ab 2024 gebildet</p>';
 const BSV_LPP_ROLLOVER_HTML =
-  '<p>Zinses von mindestens 2 % ab 2027 gebildet (2024–2026: 1,25 %; 2017-2023: 1 %).</p>';
+  '<p>Dieses Guthaben wird aus den jährlichen Altersgutschriften inklusive eines Zinses von mindestens 2 % ab 2027 gebildet (2024–2026: 1,25 %; 2017-2023: 1 %).</p>';
 const BSV_AMOUNTS_NOTICE = [
   'Importi validi dal 1 ° gennaio 2027',
   'Rendita minima di vecchiaia 1280 fr.',
@@ -134,6 +138,12 @@ describe('parser delle fonti ufficiali', () => {
       expect.objectContaining({ id: 'bsv-pillar-3a', url: BSV_FEDERAL_AMOUNTS_2027_URL }),
       expect.objectContaining({ id: 'ahv-iv-leaflets', url: federal.contributions.source }),
     ]));
+  });
+
+  it('pagina UFAS LPP: legge il tasso intero corrente e ignora i tassi storici', () => {
+    expect(parseMinimumInterestPage(BSV_LPP_ROLLOVER_HTML, 2027)).toEqual({ ratePct: 2, since: 2027 });
+    expect(() => parseMinimumInterestPage('<p>(2024-2026: 1,25 %; 2017-2023: 1 %)</p>', 2026)).toThrow(/non trovato/);
+    expect(() => parseMinimumInterestPage(`${BSV_LPP_ROLLOVER_HTML}${BSV_LPP_ROLLOVER_HTML}`, 2027)).toThrow(/ambigua/);
   });
 
   it('elenco ahv-iv.ch delle casse AVS cantonali, anche senza riga «Webseite»', () => {
@@ -212,6 +222,45 @@ describe('le costanti del sito leggono il dataset', () => {
     expect(AC_SALARY_CAP_CHF).toBe(f.unemployment.salaryCapCHF);
     expect(DEFAULT_TECH_PARAMS.avsRate).toBeCloseTo(f.contributions.employeePct / 100, 10);
     expect(DEFAULT_TECH_PARAMS.acRate).toBeCloseTo(f.unemployment.employeePct / 100, 10);
+  });
+});
+
+describe('tasso LPP della proiezione TFR', () => {
+  it('usa il minimo vigente del dataset e distingue il tasso scelto dalla copia legale in tutte le lingue', () => {
+    expect(pensionParameters.PENSION_PARAMETERS_YEAR).toBe(2026);
+    expect(pensionParameters.LPP_MIN_INTEREST_RATE).toBe(0.0125);
+    expect(pensionParameters.LPP_MIN_INTEREST_RATE_EFFECTIVE_YEAR).toBe(2024);
+
+    const locales = {
+      it: itCore,
+      en: enCore,
+      de: deCore,
+      fr: frCore,
+    };
+    const scalarProjectionCopy = {
+      it: 'ipotesi costante per tutti gli anni simulati',
+      en: 'one constant assumption for every simulated year',
+      de: 'gleichbleibende Annahme für jedes simulierte Jahr',
+      fr: 'hypothèse constante pour chaque année simulée',
+    };
+    const selectedRateCopy = {
+      it: 'tasso annuo costante scelto',
+      en: 'selected constant annual rate',
+      de: 'gewählten konstanten Jahreszins',
+      fr: 'taux annuel constant choisi',
+    };
+
+    for (const [locale, copy] of Object.entries(locales) as Array<[keyof typeof locales, typeof itCore]>) {
+      expect(copy['tfr.lppInterestRate']).toMatch(/projection|proiezione|projektion/iu);
+      for (const key of ['tfr.lppPoint2', 'tfr.lppInterestRateInfo', 'tfr.diffReturnLpp', 'tfr.disclaimer']) {
+        const text = copy[key];
+        expect(text).toContain('{rate}');
+        expect(text).toContain('{year}');
+      }
+      expect(copy['tfr.diffReturnLpp']).toContain('{minimumRate}');
+      expect(copy['tfr.diffReturnLpp']).toContain(selectedRateCopy[locale]);
+      expect(copy['tfr.lppInterestRateInfo']).toContain(scalarProjectionCopy[locale]);
+    }
   });
 });
 

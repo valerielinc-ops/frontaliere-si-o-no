@@ -29,7 +29,9 @@ export const LPP_ENTRY_THRESHOLD_CHF: number = federal.lpp.entryThresholdCHF;
 export const LPP_COORDINATION_DEDUCTION_CHF: number = federal.lpp.coordinationDeductionCHF;
 export const LPP_MIN_COORDINATED_SALARY_CHF: number = federal.lpp.minCoordinatedSalaryCHF;
 export const LPP_MAX_INSURED_SALARY_CHF: number = federal.lpp.maxInsuredSalaryCHF;
+/** Published minimum rate; it can be future-effective, so pair it with the year below. */
 export const LPP_MIN_INTEREST_RATE: number = federal.lpp.minInterestRatePct / 100;
+export const LPP_MIN_INTEREST_RATE_EFFECTIVE_YEAR: number = federal.lpp.minInterestRateSince;
 export const LPP_MIN_CONVERSION_RATE: number = federal.lpp.minConversionRatePct / 100;
 
 /** Massimali annui deducibili del pilastro 3a. */

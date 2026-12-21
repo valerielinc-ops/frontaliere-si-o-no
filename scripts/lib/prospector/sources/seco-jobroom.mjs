@@ -595,6 +595,7 @@ export async function fetchSecoEmployers(opts = {}) {
         canton: cantons.length === 1 ? cantons[0] : '',
         website: c.website || undefined,
         applyHosts: [],
+        applyTenantPaths: [],
         emailDomains: [],
         adCount: 0,
         titles: [],
@@ -609,7 +610,15 @@ export async function fetchSecoEmployers(opts = {}) {
     const url = jc.externalUrl || jc.applyChannel?.formUrl || null;
     if (url) {
       try {
-        const host = normalizeHost(new URL(url).hostname);
+        const parsed = new URL(url);
+        const host = normalizeHost(parsed.hostname);
+        const tenant = host === 'apply.refline.ch' && /^https?:$/.test(parsed.protocol)
+          && !parsed.username && !parsed.password && !parsed.port
+          ? parsed.pathname.match(/^\/(\d+)(?:\/|$)/)?.[1] : null;
+        if (tenant) {
+          const path = `${host}/${tenant}`;
+          if (!e.applyTenantPaths.includes(path)) e.applyTenantPaths.push(path);
+        }
         if (host) {
           if (!e.applyHosts.includes(host)) e.applyHosts.push(host);
           hostHistogram[host] = (hostHistogram[host] || 0) + 1;

@@ -14,7 +14,7 @@
  *     the HERE Router v8 /routes response.
  *  2. getTomTomFlowSegmentData — computes congestion ratio from
  *     the TomTom Traffic Flow Segment /flowSegmentData response.
- *  3. resolveTrafficProvider priority: TomTom > HERE > Google Maps > null
+ *  3. resolveTrafficProvider priority: TomTom > HERE > null
  *     (TomTom preferred over HERE since #2180 — HERE bills per call and its
  *     free tier is exhausted ~day 6/month; TomTom's free tier covers full demand.)
  */
@@ -351,7 +351,7 @@ describe('resolveTrafficProvider', () => {
   // Direct priority assertions (function exported since #2180) + indirect
   // verification through fetchCrossingTraffic (which API URL is called).
   //
-  // Expected priority: TomTom > HERE > Google Maps > null
+  // Expected priority: TomTom > HERE > null
 
   it('prefers TomTom over HERE when both keys are present (#2180 — avoids HERE billing)', async () => {
     const { resolveTrafficProvider } = await import('../functions/src/trafficSchedulerCore.js');
@@ -363,9 +363,9 @@ describe('resolveTrafficProvider', () => {
     expect(resolveTrafficProvider({ hereApiKey: 'h' })).toBe('here');
   });
 
-  it('falls back to Google Maps when only googleApiKey is set; null when no keys', async () => {
+  it('ignores legacy Google keys and returns null without a routing key', async () => {
     const { resolveTrafficProvider } = await import('../functions/src/trafficSchedulerCore.js');
-    expect(resolveTrafficProvider({ googleApiKey: 'g' })).toBe('google-maps');
+    expect(resolveTrafficProvider({ googleApiKey: 'g', googleRoutesApiKey: 'r' })).toBe(null);
     expect(resolveTrafficProvider({})).toBe(null);
   });
 

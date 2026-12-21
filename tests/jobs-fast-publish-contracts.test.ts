@@ -1,7 +1,8 @@
+import { AGENT_SEARCH_HEAD_HTML, articlesApiBaseScriptTag, setAgentSearchMetaForTests } from "../infra/cloudflare-worker/locale-router.js";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   acquireFastLaneWritableBatch,
   assertFastJobSitemapTargets,
@@ -19,6 +20,7 @@ import {
   previousJobSitemapEntriesToRemove,
   pruneAssetDeferredRelatedLinks,
   selectBatch,
+  renderFastBatchWithinCap,
   validateFirstPartyAssets,
   validateFullBuildActiveJobAlternates,
   writeDryRunParityDiff,
@@ -58,6 +60,19 @@ const renderedJobParityFixture = `<!doctype html>
 const employerLink = '<p class=cbl><a href="/aziende/endress-hauser/">Endress+Hauser: offerte di lavoro &rarr;</a></p>';
 
 describe("jobs fast-publish parity diagnostics", () => {
+  beforeEach(() => setAgentSearchMetaForTests(false));
+  afterEach(() => setAgentSearchMetaForTests());
+
+  it.each([true, false])("matches live agent search metadata only when enabled (%s)", (enabled) => {
+    setAgentSearchMetaForTests(enabled);
+    const rendered = "<html><head><meta charset=utf-8></head><body></body></html>";
+    const live = rendered
+      .replace("<head>", "<head>" + articlesApiBaseScriptTag())
+      .replace("</head>", AGENT_SEARCH_HEAD_HTML + "</head>");
+    const comparison = normalizeJobHtmlForParity(live, rendered, []);
+    expect(comparison.live === comparison.rendered).toBe(enabled);
+  });
+
   it("compares the real page shape after the edge bootstrap and ignores only related jobs and the edge challenge", () => {
     const expectedRelatedHrefs = ["/cerca-lavoro-basilea/esempio/", "/cerca-lavoro-basilea/altra-offerta/"];
     const fixedRender = renderedJobParityFixture.replace("<section", `${employerLink}\n<section`);
@@ -670,8 +685,8 @@ describe("jobs fast-publish HTML asset contract", () => {
           previousPaths: [],
         },
       ],
-      resolveFixtureJobCanton,
       () => 0,
+      () => [],
     );
 
     expect(selected.map((candidate: { id: string }) => candidate.id)).toEqual([
@@ -869,5 +884,32 @@ describe("jobs fast-publish HTML asset contract", () => {
     expect(renderer).toContain(
       "if (!options.fastLane && jobCanton !== 'TI' && !isCompanyHubNamespaceSlug(job.slug, locale))",
     );
+  });
+});
+
+describe("fast publisher output cap", () => {
+  it("passes only the oldest fitting render to publication", async () => {
+    const candidates = ["oldest", "middle", "newest"].map((id) => ({ id }));
+    const render = vi.fn(async (batch: typeof candidates) => ({
+      pages: batch.flatMap(({ id }) => Array.from({ length: 80 }, () => ({ id }))),
+      hubUpdates: [{}],
+    }));
+    const publish = vi.fn();
+    const { batch, receipt, pageCount } = await renderFastBatchWithinCap(candidates, render);
+    await publish(receipt, batch);
+
+    expect(render.mock.calls.map(([attempt]) => attempt.map(({ id }) => id))).toEqual([
+      ["oldest", "middle", "newest"], ["oldest"],
+    ]);
+    expect(pageCount).toBe(81);
+    expect(publish).toHaveBeenCalledExactlyOnceWith(receipt, [candidates[0]]);
+    expect(candidates.map(({ id }) => id)).toEqual(["oldest", "middle", "newest"]);
+  });
+
+  it("fails when the actual singleton still exceeds the cap", async () => {
+    const render = vi.fn(async () => ({ pages: Array(200), hubUpdates: [{}] }));
+    await expect(renderFastBatchWithinCap([{ id: "oldest" }], render))
+      .rejects.toThrow("output page cap exceeded (201 > 200)");
+    expect(render).toHaveBeenCalledOnce();
   });
 });
