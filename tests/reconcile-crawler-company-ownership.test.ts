@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import {
   existsSync,
   mkdirSync,
@@ -21,6 +22,7 @@ import {
   mergeRetiredCrawlerArchive,
   reconcileExpiredArchive,
   RETIREMENTS,
+  run,
   SHARED_BOARD_TRANSFERS,
   sweepExpiredArchiveSlices,
   transferSlugHistory,
@@ -38,9 +40,14 @@ import {
 } from '../scripts/lib/dedicated-crawler-common.mjs';
 import {
   archiveRemovedJobsToSlice,
+  buildExpiredEntry,
   collapseDuplicateRouteEntries,
 } from '../scripts/lib/expired-jobs-archive.mjs';
-import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+  preserveActiveRouteOwnersInExpiredEntry,
+} from '../scripts/lib/published-slug-stability.mjs';
 import { COMPANY_HQ } from '../scripts/lib/crawler-location-config.mjs';
 import { resolveBrandCanonical } from '../build-plugins/shared/brandCanonicalMap.mjs';
 import { SKIP_LIVE_DATA } from './helpers/live-data';
@@ -165,14 +172,30 @@ describe('issue #6759 reconciliation', () => {
       const canonicalJobs = JSON.parse(
         readFileSync(`data/jobs/expired/by-crawler/${canonical}.json`, 'utf8'),
       );
-      const routeOwners = new Map<string, number>();
+      const resolvedRouteOwners = new Map<string, number>();
+      const unresolvedRouteOwners = new Map<string, Set<number>>();
       canonicalJobs.forEach((entry: FixtureJob, index: number) => {
         expect(entry.companyKey).toBe(canonical);
-        for (const route of localeRouteKeys(entry)) {
-          expect(routeOwners.has(route), `${canonical}:${route}`).toBe(false);
-          routeOwners.set(route, index);
+        for (const claim of jobDetailOwnershipRouteClaimsFor(entry, { expired: true })) {
+          if (!claim.resolved || !claim.path) {
+            expect(claim.path, `${canonical}:${claim.locale}:${claim.slug}`).toBeNull();
+            const key = JSON.stringify([claim.locale, claim.slug]);
+            const owners = unresolvedRouteOwners.get(key) || new Set<number>();
+            owners.add(index);
+            unresolvedRouteOwners.set(key, owners);
+            continue;
+          }
+          expect(resolvedRouteOwners.has(claim.path), `${canonical}:${claim.path}`).toBe(false);
+          resolvedRouteOwners.set(claim.path, index);
         }
       });
+      expect(resolvedRouteOwners.size, `${canonical}: resolved routes remain served`).toBeGreaterThan(0);
+      if (canonical === 'soh-solothurner-spitaeler') {
+        expect(unresolvedRouteOwners.get(JSON.stringify([
+          'en',
+          'informatica-informatica-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn',
+        ]))?.size).toBe(2);
+      }
     }
   });
 
@@ -912,25 +935,152 @@ describe('issue #6759 reconciliation', () => {
     expect(reversed.unmergeable).toBe(forward.unmergeable);
   });
 
-  // Dato vivo: il dry run gira sulle slice attive e scadute reali del checkout, riscritte dai cron.
-  it.skipIf(SKIP_LIVE_DATA)('observes a zero-change dry run after repairing the SOH stale-writer resurrection', () => {
-    const dryRun = JSON.parse(execFileSync(
-      process.execPath,
-      ['scripts/reconcile-crawler-company-ownership.mjs'],
-      { encoding: 'utf8' },
-    ));
-    const soh = dryRun.report.find(
-      (entry: { retired?: string }) => entry.retired === 'solothurner-spitaeler',
-    );
+  it('refuses the ambiguous SOH stale-writer route without changing the archive', () => {
+    const file = 'data/jobs/expired/by-crawler/soh-solothurner-spitaeler.json';
+    const alias = 'informatica-informatica-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn';
+    const before = readFileSync(file, 'utf8');
+    const jobs = JSON.parse(before) as FixtureJob[];
+    const aliasOwners = jobs.filter((entry) => entry.previousSlugs?.includes(alias)
+      || Object.values(entry.previousSlugsByLocale || {}).some((slugs) => slugs.includes(alias)));
+    expect(aliasOwners).toHaveLength(2);
+    for (const owner of aliasOwners) {
+      expect(jobDetailOwnershipRouteClaimsFor(owner, { expired: true }).find((claim) => (
+        claim.locale === 'en' && claim.slug === alias
+      ))).toMatchObject({ resolved: false, path: null });
+    }
 
-    expect(dryRun.mode).toBe('dry-run');
-    expect(soh).toMatchObject({
-      canonical: 'soh-solothurner-spitaeler',
-      active: { skipped: 'retired active slice already absent' },
-      archive: {
-        skipped: 'retired expired slice already absent; canonical archive already deduplicated',
+    let failure: unknown;
+    try {
+      assertNoDuplicateRoutesWithin(jobs, 'soh-solothurner-spitaeler archive merge');
+    } catch (error) {
+      failure = error;
+    }
+    expect(failure).toBeInstanceOf(Error);
+    expect((failure as Error).message).toContain(
+      `route unresolved:${JSON.stringify(['en', alias])} is owned by more than one job`,
+    );
+    expect(readFileSync(file, 'utf8')).toBe(before);
+  });
+
+  it('rolls back the SOH active merge when its expired alias is ambiguous', () => {
+    const root = mkdtempSync(join(tmpdir(), 'soh-ambiguous-route-apply-'));
+    const activeDir = join(root, 'active');
+    const expiredDir = join(root, 'expired');
+    mkdirSync(activeDir, { recursive: true });
+    mkdirSync(expiredDir, { recursive: true });
+    const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+
+    const canonicalActive = {
+      ...job('soh-solothurner-spitaeler', 'shared-owner', 'soh-active-master'),
+      id: 'soh-active-owner',
+      url: '',
+      canton: 'SO',
+      slugByLocale: { it: 'soh-active-master', en: 'soh-active-en' },
+      previousSlugs: [],
+      previousSlugsByLocale: {},
+    };
+    const retiredActive = {
+      ...canonicalActive,
+      slug: 'retired-active-master',
+      slugByLocale: { it: 'retired-active-master', en: 'retired-active-en' },
+      previousSlugs: [],
+      previousSlugsByLocale: {},
+    };
+    const alias = 'informatica-informatica-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn';
+    const fixtureOnlySentinel = 'soh-fixture-only-ambiguous-it-route';
+    const ambiguousCookingArchive = {
+      company: 'SOH',
+      companyKey: 'soh-solothurner-spitaeler',
+      slug: 'kochin-koch-efz-in-ausbildung-w-m-d-soh-ch-2-b8288da8',
+      title: 'Köchin / Koch in Ausbildung (w/m/d)',
+      expiredAt: daysAgo(3),
+      slugByLocale: { it: 'kochin-koch-efz-in-ausbildung-w-m-d-soh-ch-2-b8288da8' },
+      previousSlugs: [alias],
+      previousSlugsByLocale: { it: [fixtureOnlySentinel] },
+      sourceIdentity: 'url:https://jobs.so-h.ch/offene-stellen/koechin-koch-in-ausbildung-w-m-d/f7f54bde-b2c2-43a7-a455-f1901531e2f7',
+    };
+    const ambiguousInformaticsArchive = {
+      company: 'SOH',
+      companyKey: 'soh-solothurner-spitaeler',
+      slug: 'informatico-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn-5e02c396',
+      title: 'Informatikerin / Informatiker in Ausbildung (w/m/d)',
+      expiredAt: daysAgo(4),
+      slugByLocale: { it: 'informatico-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn-5e02c396' },
+      previousSlugs: [alias],
+      previousSlugsByLocale: {
+        it: [fixtureOnlySentinel],
+        en: [alias],
+        de: [alias],
+        fr: [alias],
       },
+    };
+    const retiredArchive = {
+      company: 'SOH',
+      companyKey: 'solothurner-spitaeler',
+      slug: 'retired-soh-archive-record',
+      title: 'Distinct retired SOH posting',
+      expiredAt: daysAgo(5),
+      slugByLocale: { it: 'retired-soh-archive-record' },
+      previousSlugs: [],
+      previousSlugsByLocale: {},
+    };
+
+    const canonicalActiveFile = join(activeDir, 'soh-solothurner-spitaeler.json');
+    const retiredActiveFile = join(activeDir, 'solothurner-spitaeler.json');
+    const canonicalExpiredFile = join(expiredDir, 'soh-solothurner-spitaeler.json');
+    const retiredExpiredFile = join(expiredDir, 'solothurner-spitaeler.json');
+    const targets = new Map([
+      [canonicalActiveFile, JSON.stringify([canonicalActive])],
+      [retiredActiveFile, JSON.stringify([retiredActive])],
+      [canonicalExpiredFile, JSON.stringify([ambiguousCookingArchive, ambiguousInformaticsArchive])],
+      [retiredExpiredFile, JSON.stringify([retiredArchive])],
+    ]);
+    for (const [file, bytes] of targets) writeFileSync(file, bytes);
+    const activeMutations: Array<{ operation: 'write' | 'delete'; file: string }> = [];
+    const originalRenameSync = fs.renameSync;
+    const originalRmSync = fs.rmSync;
+    const renameSpy = vi.spyOn(fs, 'renameSync').mockImplementation((source, destination) => {
+      if (String(destination) === canonicalActiveFile) {
+        activeMutations.push({ operation: 'write', file: String(destination) });
+      }
+      return originalRenameSync(source, destination);
     });
+    const removeSpy = vi.spyOn(fs, 'rmSync').mockImplementation((file, options) => {
+      if (String(file) === retiredActiveFile) {
+        activeMutations.push({ operation: 'delete', file: String(file) });
+      }
+      return originalRmSync(file, options);
+    });
+
+    try {
+      const aliasClaims = [ambiguousCookingArchive, ambiguousInformaticsArchive]
+        .flatMap((entry) => jobDetailOwnershipRouteClaimsFor(entry, { expired: true }))
+        .filter((claim) => claim.locale === 'en' && claim.slug === alias);
+      expect(aliasClaims).toHaveLength(2);
+      expect(aliasClaims.every((claim) => claim.resolved === false)).toBe(true);
+
+      // This unique conflict proves the error came from the injected archive
+      // files; the tracked corpus also has the SOH alias, but cannot claim this slug.
+      expect(() => run({ apply: true, slicesDir: activeDir, expiredSlicesDir: expiredDir }))
+        .toThrow(`solothurner-spitaeler->soh-solothurner-spitaeler archive merge: route unresolved:${JSON.stringify(['it', fixtureOnlySentinel])} is owned by more than one job`);
+
+      expect(activeMutations).toEqual([
+        { operation: 'write', file: canonicalActiveFile },
+        { operation: 'delete', file: retiredActiveFile },
+      ]);
+      for (const [file, bytes] of targets) expect(readFileSync(file, 'utf8')).toBe(bytes);
+      const restoredActiveOwner = JSON.parse(readFileSync(canonicalActiveFile, 'utf8'))[0];
+      const expectedOwnerRoute = jobDetailOwnershipRouteClaimsFor(canonicalActive, { expired: false })
+        .find((claim) => claim.locale === 'de' && claim.slug === 'soh-active-master');
+      const restoredOwnerRoute = jobDetailOwnershipRouteClaimsFor(restoredActiveOwner, { expired: false })
+        .find((claim) => claim.locale === 'de' && claim.slug === 'soh-active-master');
+      expect(expectedOwnerRoute).toMatchObject({ resolved: true });
+      expect(restoredOwnerRoute).toEqual(expectedOwnerRoute);
+    } finally {
+      renameSpy.mockRestore();
+      removeSpy.mockRestore();
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it('merges expired aliases by locale route without losing soft landings', () => {
@@ -1468,22 +1618,35 @@ describe('issue #6797 reconciliation', () => {
     expect(result.targetJobs[0].slugByLocale).toEqual(dedicated.slugByLocale);
   });
 
-  // Dato vivo: il job testimone vive in data/jobs/by-crawler/{privatklinik-obach,swiss-medical-network}.json, riscritte a ogni crawl.
-  it.skipIf(SKIP_LIVE_DATA)('keeps the checked-in witness under Obach only, with both former SMN locale routes bridged', () => {
-    const readJobs = (key: string) => JSON.parse(
-      readFileSync(`data/jobs/by-crawler/${key}.json`, 'utf8'),
-    ).jobs as FixtureJob[];
-    const witness = (entry: FixtureJob) => entry.url.includes('744000146478439');
-    const obach = readJobs('privatklinik-obach').filter(witness);
-    const umbrella = readJobs('swiss-medical-network').filter(witness);
+  it('keeps former SMN locale routes bridged by the Obach owner after board transfer', () => {
+    const formerSlug = 'ausbildung-dipl-pflegefachperson-hf-swiss-medical-network';
+    const broad = job('swiss-medical-network', 'fixture-witness', formerSlug);
+    broad.slugByLocale = { en: formerSlug, it: formerSlug };
+    broad.previousSlugs = [];
+    broad.previousSlugsByLocale = {};
+    const dedicated = job('privatklinik-obach', 'fixture-witness', 'obach-current-role');
+    dedicated.slugByLocale = {
+      de: 'obach-current-role-de',
+      en: 'obach-current-role-en',
+      fr: 'obach-current-role-fr',
+      it: 'obach-current-role-it',
+    };
 
-    expect(obach).toHaveLength(1);
-    expect(umbrella).toHaveLength(0);
-    expect(getPreviousSlugsForLocale(obach[0], 'en')).toContain(
-      'ausbildung-dipl-pflegefachperson-hf-swiss-medical-network',
-    );
-    expect(getPreviousSlugsForLocale(obach[0], 'it')).toContain(
-      'ausbildung-dipl-pflegefachperson-hf-swiss-medical-network',
-    );
+    const result = transferOverlappingJobs([broad], [dedicated]);
+    expect(result.sourceJobs).toEqual([]);
+    expect(result.targetJobs).toHaveLength(1);
+    const owner = result.targetJobs[0];
+    expect(getPreviousSlugsForLocale(owner, 'en')).toContain(formerSlug);
+    expect(getPreviousSlugsForLocale(owner, 'it')).toContain(formerSlug);
+
+    const activeClaims = jobDetailOwnershipRouteClaimsFor(owner, { expired: false })
+      .filter((claim) => claim.slug === formerSlug && claim.resolved);
+    const expired = buildExpiredEntry(owner);
+    preserveActiveRouteOwnersInExpiredEntry(expired, owner);
+    const expiredClaims = jobDetailOwnershipRouteClaimsFor(expired, { expired: true });
+    expect(activeClaims.map(({ locale }) => locale).sort()).toEqual(['de', 'en', 'fr', 'it']);
+    for (const claim of activeClaims) {
+      expect(expiredClaims.some((archived) => archived.resolved && archived.path === claim.path)).toBe(true);
+    }
   });
 });

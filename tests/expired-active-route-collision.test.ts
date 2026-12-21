@@ -30,7 +30,7 @@ function activeJob() {
     id: 'active-1',
     url: ACTIVE_URL,
     slug: COLLIDING_ROUTE,
-    slugByLocale: { it: COLLIDING_ROUTE, de: COLLIDING_ROUTE, en: 'active-en' },
+    slugByLocale: { it: COLLIDING_ROUTE, de: COLLIDING_ROUTE, en: 'active-en', fr: 'active-fr' },
     previousSlugs: ['active-old'],
     location: 'Lugano',
     canton: 'TI',
@@ -57,8 +57,8 @@ describe('repairExpiredRoutesAgainstActive', () => {
 
     const result = repairExpiredRoutesAgainstActive([expired], [active]);
 
-    expect(result.changed).toBe(2);
-    expect(result.repairedRoutes).toBe(2);
+    expect(result.changed).toBe(4);
+    expect(result.repairedRoutes).toBe(4);
     expect(expired.slug).toMatch(/^same-title-company-lugano-[0-9a-f]{8}$/);
     expect(expired.slugByLocale.it).toBe(expired.slug);
     expect(expired.slugByLocale.de).toBe(expired.slug);
@@ -66,8 +66,8 @@ describe('repairExpiredRoutesAgainstActive', () => {
     expect(expired.previousSlugsByLocale).toEqual({
       it: [expired.slug],
       de: [expired.slug],
-      en: [COLLIDING_ROUTE],
-      fr: [COLLIDING_ROUTE],
+      en: [expired.slug],
+      fr: [expired.slug],
     });
     expect(active.slug).toBe(COLLIDING_ROUTE);
     expect(active.slugByLocale.de).toBe(COLLIDING_ROUTE);
@@ -82,32 +82,77 @@ describe('repairExpiredRoutesAgainstActive', () => {
     const firstResult = repairExpiredRoutesAgainstActive([firstExpired], [active], { activeRouteOwners });
     const secondResult = repairExpiredRoutesAgainstActive([secondExpired], [active], { activeRouteOwners });
 
-    expect(firstResult.changed).toBe(2);
-    expect(secondResult.changed).toBe(2);
+    expect(firstResult.changed).toBe(4);
+    expect(secondResult.changed).toBe(4);
     expect(firstExpired.slug).toMatch(/^same-title-company-lugano-[0-9a-f]{8}$/);
     expect(secondExpired.slug).toMatch(/^same-title-company-lugano-[0-9a-f]{8}$/);
     expect(secondExpired.slug).not.toBe(firstExpired.slug);
     expect(activeRouteOwners.get(routeFor('it', COLLIDING_ROUTE))).toEqual([active]);
   });
 
+  it('indexes non-Italian master bridges and locale fallbacks before archive collision repair', () => {
+    const master = 'shared-master-route-lugano';
+    const active = {
+      id: 'active-master-owner',
+      url: 'https://jobs.example.test/active-master-owner',
+      slug: master,
+      slugByLocale: { it: 'active-it-route', en: 'active-en-route', de: '   ', fr: 'active-fr-route' },
+      location: 'Lugano',
+      canton: 'TI',
+    };
+    const expired = {
+      id: 'expired-master-collision',
+      url: EXPIRED_URL,
+      sourceIdentity: `url:${EXPIRED_URL}`,
+      slug: 'expired-master-route',
+      slugByLocale: { it: 'expired-it-route', en: master, de: master, fr: master },
+      location: 'Lugano',
+      canton: 'TI',
+      expiredAt: '2026-10-20T00:00:00.000Z',
+    };
+    const activeRouteOwners = createActiveRouteOwnersIndex([active]);
+    const masterPaths = (['en', 'de', 'fr'] as const).map((locale) => routeFor(locale, master)!);
+    expect(masterPaths.every((route) => activeRouteOwners.get(route)?.includes(active))).toBe(true);
+    expect(masterPaths.every((route) => localeRouteKeys(expired, { expired: true }).has(route))).toBe(true);
+
+    const result = repairExpiredRoutesAgainstActive([expired], [active], { activeRouteOwners });
+
+    expect(result.repairedRoutes).toBe(3);
+    expect(masterPaths.every((route) => activeRouteOwners.get(route)?.includes(active))).toBe(true);
+    expect(masterPaths.some((route) => localeRouteKeys(expired, { expired: true }).has(route))).toBe(false);
+  });
+
   it('repairs only the locale whose route collides with the active posting', () => {
-    const active = { ...activeJob(), slugByLocale: { it: COLLIDING_ROUTE } };
+    const active = {
+      ...activeJob(),
+      slugByLocale: {
+        it: 'active-it-only',
+        de: 'active-de-only',
+        en: 'active-en-only',
+        fr: 'active-fr-only',
+      },
+    };
     const expired = {
       ...expiredJob(`url:${EXPIRED_URL}`),
-      slugByLocale: { it: COLLIDING_ROUTE, de: COLLIDING_ROUTE },
+      slug: 'expired-master',
+      slugByLocale: {
+        it: 'expired-it-only',
+        de: 'expired-de-only',
+        en: COLLIDING_ROUTE,
+        fr: 'expired-fr-only',
+      },
       previousSlugs: [],
-      previousSlugsByLocale: { it: [COLLIDING_ROUTE], de: [COLLIDING_ROUTE] },
+      previousSlugsByLocale: {},
     };
 
     const result = repairExpiredRoutesAgainstActive([expired], [active]);
 
     expect(result.repairedRoutes).toBe(1);
-    expect(expired.slugByLocale.it).not.toBe(COLLIDING_ROUTE);
-    expect(expired.slugByLocale.de).toBe(COLLIDING_ROUTE);
-    expect(expired.previousSlugsByLocale).toEqual({
-      it: [expired.slug],
-      de: [COLLIDING_ROUTE],
-    });
+    expect(expired.slugByLocale.it).toBe('expired-it-only');
+    expect(expired.slugByLocale.de).toBe('expired-de-only');
+    expect(expired.slugByLocale.en).not.toBe(COLLIDING_ROUTE);
+    expect(expired.slugByLocale.fr).toBe('expired-fr-only');
+    expect(expired.previousSlugsByLocale).toEqual({});
   });
 
   it('moves an exact legacy-TI route owner while preserving the source canton', () => {
@@ -159,7 +204,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
     expect(second.slug).toBe(first.slug);
     expect(second.slugByLocale).toEqual(first.slugByLocale);
     expect(second.previousSlugs).toEqual(first.previousSlugs);
-    expect(secondResult.changed).toBe(2);
+    expect(secondResult.changed).toBe(4);
     expect(thirdResult.changed).toBe(0);
   });
 
@@ -201,7 +246,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
       expect(published).toEqual(persisted);
       expect(published[0].slug).not.toBe(COLLIDING_ROUTE);
       expect(active.slug).toBe(COLLIDING_ROUTE);
-      expect(repair.repairedRoutes).toBe(2);
+      expect(repair.repairedRoutes).toBe(4);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

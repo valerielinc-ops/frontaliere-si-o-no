@@ -32,4 +32,36 @@ describe('createJobPageUrlResolver', () => {
     expect(lookup.has(`${url}?utm_source=x`)).toBe(true);
     expect(lookup.has(url.replace('ingegnere-esempio-lugano', 'scaduto'))).toBe(false);
   });
+
+  it.each([
+    ['en', 'find-jobs-ticino'],
+    ['de', 'jobs-im-tessin'],
+    ['fr', 'trouver-emploi-tessin'],
+  ] as const)('%s uses the master when its localized slug is blank and Italian differs', (locale, section) => {
+    const routeOwner = {
+      ...job,
+      slug: 'master-job-route',
+      slugByLocale: { it: 'italian-canonical-route', [locale]: '  ' },
+    };
+
+    expect(jobPageUrl(routeOwner, locale)).toBe(
+      `https://example.test/${locale}/${section}/master-job-route/`,
+    );
+  });
+
+  it.each([
+    ['en', 'find-jobs-ticino'],
+    ['de', 'jobs-im-tessin'],
+    ['fr', 'trouver-emploi-tessin'],
+  ] as const)('%s uses the master when its localized slug is missing and Italian differs', (locale, section) => {
+    const routeOwner = {
+      ...job,
+      slug: 'master-job-route',
+      slugByLocale: { it: 'italian-canonical-route' },
+    };
+
+    expect(jobPageUrl(routeOwner, locale)).toBe(
+      `https://example.test/${locale}/${section}/master-job-route/`,
+    );
+  });
 });

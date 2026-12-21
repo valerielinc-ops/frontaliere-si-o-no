@@ -126,6 +126,52 @@ describe('migrate-prospected-slugs', () => {
     ], activeOwners)).toThrow(/it:.*claimed by/);
   });
 
+  it('rejects a planned EN route already emitted as another job master-slug bridge', () => {
+    const target = fixture('https://example.test/jobs/target');
+    const plan = planProspectedSlugMigration(target);
+    const external = {
+      id: 'external-en-bridge-job',
+      slug: plan.nextSlugByLocale.en,
+      slugByLocale: {
+        it: 'external-it',
+        en: 'external-en-canonical',
+        de: 'external-de',
+        fr: 'external-fr',
+      },
+      canton: 'TI',
+    };
+    const activeOwners = buildProspectedSlugOwnerMap([
+      { job: external, owner: 'job:external-en-bridge-job' },
+    ]);
+
+    expect(() => validateProspectedSlugPlans([
+      { crawlerKey: 'accor', job: target, plan, owner: 'job:target' },
+    ], activeOwners)).toThrow(/en:.*claimed by/);
+  });
+
+  it('rejects a planned DE route already emitted as a missing-locale master fallback', () => {
+    const target = fixture('https://example.test/jobs/target');
+    const plan = planProspectedSlugMigration(target);
+    const external = {
+      id: 'external-de-fallback-job',
+      slug: plan.nextSlugByLocale.de,
+      slugByLocale: {
+        it: 'external-it',
+        en: 'external-en',
+        de: '  ',
+        fr: 'external-fr',
+      },
+      canton: 'TI',
+    };
+    const activeOwners = buildProspectedSlugOwnerMap([
+      { job: external, owner: 'job:external-de-fallback-job' },
+    ]);
+
+    expect(() => validateProspectedSlugPlans([
+      { crawlerKey: 'accor', job: target, plan, owner: 'job:target' },
+    ], activeOwners)).toThrow(/de:.*claimed by/);
+  });
+
   it('keeps same locale and slug as distinct owners when their emitted canton paths differ', () => {
     const target = fixture('https://example.test/jobs/target');
     const plan = planProspectedSlugMigration(target);

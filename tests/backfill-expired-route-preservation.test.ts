@@ -10,10 +10,11 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { collapseBackfillArchiveCandidates, processSlice } from '../scripts/backfill-expired-from-history.mjs';
-import { carryReplacedExpiredEntry, localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
+import { buildExpiredEntry, carryReplacedExpiredEntry, localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
 import {
   jobDetailOwnershipPathsFor,
   jobDetailOwnershipRouteClaimsFor,
+  preserveActiveRouteOwnersInExpiredEntry,
 } from '../scripts/lib/published-slug-stability.mjs';
 
 type Row = Record<string, any>;
@@ -71,6 +72,9 @@ const routePath = (locale: string, slug: string, canton = 'TI') => jobDetailOwne
   { slug, slugByLocale: { [locale]: slug }, canton, expiredAt: '2026-01-01T00:00:00.000Z' },
   { expired: true },
 )?.paths[0];
+const fallbackLocaleRoutes = (slug: string) => ['it', 'en', 'de', 'fr']
+  .map((locale) => routePath(locale, slug)!)
+  .sort();
 const missing = (before: Set<string>, rows: Row[]) => {
   const after = routesOf(rows);
   return [...before].filter((key) => !after.has(key)).sort();
@@ -196,7 +200,12 @@ describe('history backfill: served expired routes', () => {
       return row;
     };
     const survivor = record('infermiere-chur', 11, {
-      previousSlugsByLocale: { it: ['curante-chur', 'assistente-chur'] },
+      previousSlugsByLocale: {
+        it: ['curante-chur', 'assistente-chur'],
+        en: ['curante-chur', 'assistente-chur'],
+        de: ['curante-chur', 'assistente-chur'],
+        fr: ['curante-chur', 'assistente-chur'],
+      },
     });
     // An earlier run merged this row into the survivor; history still has it.
     commit({
@@ -340,9 +349,15 @@ describe('history backfill: one listing URL for successive postings', () => {
   const onListing = (id: string, slug: string, extra: Row = {}) => (
     activeJob(id, slug, 0, { url: listing, title: `Posting ${id}`, ...extra })
   );
-  const listingRecord = (slug: string, extra: Row = {}) => (
-    record(slug, 0, { sourceIdentity: `url:${listing}`, ...extra })
-  );
+  const listingRecord = (slug: string, extra: Row = {}) => {
+    const active = record(slug, 0, { sourceIdentity: `url:${listing}`, ...extra });
+    const expired = buildExpiredEntry(active);
+    preserveActiveRouteOwnersInExpiredEntry(expired, active);
+    return {
+      ...active,
+      routeOwners: expired.routeOwners || [],
+    };
+  };
   const routesBySlug = (rows: Row[]) => Object.fromEntries(
     rows.filter((row) => row.slug !== 'custode-airolo')
       .map((row) => [row.slug, [...routesOf([row])].sort()]),
@@ -363,8 +378,8 @@ describe('history backfill: one listing URL for successive postings', () => {
     const { first, second } = runTwice();
 
     expect(routesBySlug(first)).toEqual({
-      old: [routePath('de', 'alt'), routePath('it', 'old')].sort(),
-      new: [routePath('de', 'neu'), routePath('it', 'new')].sort(),
+      old: [routePath('de', 'alt'), routePath('de', 'old'), routePath('it', 'old'), routePath('en', 'old'), routePath('fr', 'old')].sort(),
+      new: [routePath('de', 'neu'), routePath('de', 'new'), routePath('it', 'new'), routePath('en', 'new'), routePath('fr', 'new')].sort(),
     });
     expect(second).toEqual(first);
   });
@@ -375,7 +390,7 @@ describe('history backfill: one listing URL for successive postings', () => {
 
     const { first, second } = runTwice();
 
-    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')] });
+    expect(routesBySlug(first)).toEqual({ old: fallbackLocaleRoutes('old') });
     expect(second).toEqual(first);
   });
 
@@ -385,7 +400,7 @@ describe('history backfill: one listing URL for successive postings', () => {
 
     const { first, second } = runTwice();
 
-    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')], new: [routePath('it', 'new')] });
+    expect(routesBySlug(first)).toEqual({ old: fallbackLocaleRoutes('old'), new: fallbackLocaleRoutes('new') });
     expect(second).toEqual(first);
   });
 
@@ -437,7 +452,7 @@ describe('history backfill: one listing URL for successive postings', () => {
     commit({});
     run();
 
-    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')], new: [routePath('it', 'new')] });
+    expect(routesBySlug(first)).toEqual({ old: fallbackLocaleRoutes('old'), new: fallbackLocaleRoutes('new') });
     expect(routesBySlug(second)).toEqual(routesBySlug(first));
     // The second run only completes `a`'s identity history with its own primary
     // identity (the existing same-slug merge); from there nothing moves.
@@ -479,7 +494,10 @@ describe('history backfill: one listing URL for successive postings', () => {
     expect(Object.keys(routesBySlug(first)).sort())
       .toEqual(['gessatore-faido', 'lattoniere-esperto-faido']);
     expect(routesBySlug(first)['lattoniere-esperto-faido'])
-      .toEqual([routePath('it', 'lattoniere-esperto-faido'), routePath('it', 'lattoniere-faido')]);
+      .toEqual([
+        ...fallbackLocaleRoutes('lattoniere-esperto-faido'),
+        ...fallbackLocaleRoutes('lattoniere-faido'),
+      ].sort());
     expect(second).toEqual(first);
   });
 

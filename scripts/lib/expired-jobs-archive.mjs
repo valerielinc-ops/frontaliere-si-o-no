@@ -48,6 +48,9 @@ import { isHeldFromPublication } from './translation-publication-hold.mjs';
 import { assertByteSizeCeiling } from './assert-file-size-ceiling.mjs';
 import { readExpiredSliceRows, readExpiredSliceShards, writeExpiredSliceRows } from './expired-slice-store.mjs';
 import {
+  activeJobEmittedRouteSlugsForLocale,
+} from './active-job-route-slug.mjs';
+import {
   moveExpiredRouteCanton,
   resolveExpiredRouteCanton,
   setExpiredRouteCanton,
@@ -856,7 +859,6 @@ export function mergeExpiredRouteEvidence(
   try {
     transferSlugHistory(candidate, historical, source, {
       syncLegacy: false,
-      skipSelfCanonical: true,
       preserveAllExpiredRoutes: true,
     });
   } catch (error) {
@@ -1381,7 +1383,7 @@ function carryRemovedRoutesOntoLiveTwin(active, removed, source) {
       if (active[field]) candidate[field] = structuredClone(active[field]);
     }
     const before = localeRouteKeys(active, { expired: false });
-    transferSlugHistory(candidate, removed, source, { skipSelfCanonical: true });
+    transferSlugHistory(candidate, removed, source);
     const after = localeRouteKeys(candidate, { expired: false });
     const required = [...localeRouteKeys({ ...removed, expiredAt: undefined }, { expired: false }), ...before];
     if (!required.every((routeKey) => after.has(routeKey))) {
@@ -1713,7 +1715,6 @@ export function transferSlugHistory(
   source = 'reconcile-crawler-company-ownership',
   {
     syncLegacy = true,
-    skipSelfCanonical = false,
     preserveAllExpiredRoutes = false,
     allowDistinctRouteOwnership = false,
     preserveActivePaths = false,
@@ -1814,6 +1815,21 @@ export function transferSlugHistory(
     const survivorOwnership = jobDetailOwnershipPathsFor(locale, slug, survivor, { expired: true });
     return survivorOwnership?.canton === sourceOwnership.canton ? undefined : sourceOwnership.canton;
   };
+  const currentRouteSlugsForTransfer = (record, locale) => {
+    if (preserveAllExpiredRoutes
+      || (record && typeof record === 'object' && Object.hasOwn(record, 'expiredAt'))) {
+      const explicit = String(record.slugByLocale?.[locale] || '').trim();
+      const italianMaster = locale === 'it' ? String(record.slug || '').trim() : '';
+      return [...new Set([explicit, italianMaster].filter(Boolean))];
+    }
+    return activeJobEmittedRouteSlugsForLocale(record, locale).map(({ slug }) => slug);
+  };
+  const exactRouteClaimsForTransfer = (record, locale, slug) => {
+    const expired = preserveAllExpiredRoutes
+      || (record && typeof record === 'object' && Object.hasOwn(record, 'expiredAt'));
+    return jobDetailOwnershipRouteClaimsFor(record, { expired })
+      .filter((claim) => claim.locale === locale && claim.slug === slug);
+  };
   let transferred = 0;
   const requiredRoutes = new Map();
   const requiredRouteCantons = new Map();
@@ -1821,8 +1837,7 @@ export function transferSlugHistory(
     const required = new Set([
       ...getPreviousSlugsForLocale(survivor, locale),
       ...getPreviousSlugsForLocale(removed, locale),
-      ...(removed.slugByLocale?.[locale] ? [removed.slugByLocale[locale]] : []),
-      ...(locale === 'it' && removed.slug ? [removed.slug] : []),
+      ...currentRouteSlugsForTransfer(removed, locale),
     ]);
     requiredRoutes.set(locale, required);
     const cantons = new Map();
@@ -1833,11 +1848,34 @@ export function transferSlugHistory(
     requiredRouteCantons.set(locale, cantons);
   }
   const add = (locale, slug, routeCanton = routeCantonForTransfer(locale, slug)) => {
-    const activeSlug = skipSelfCanonical
-      ? survivor.slugByLocale?.[locale]
-        || (locale === 'it' ? survivor.slug : '')
-      : survivor.slugByLocale?.[locale];
-    if (!slug || slug === activeSlug) return;
+    const activeRouteSlugs = new Set(currentRouteSlugsForTransfer(survivor, locale));
+    if (!slug) return;
+    if (activeRouteSlugs.has(slug)) {
+      const sourceClaims = exactRouteClaimsForTransfer(removed, locale, slug);
+      if (sourceClaims.length === 0) return;
+      const survivorClaims = exactRouteClaimsForTransfer(survivor, locale, slug);
+      const unresolvedClaim = [...sourceClaims, ...survivorClaims]
+        .find((claim) => !claim.resolved || !claim.path);
+      if (unresolvedClaim) {
+        const error = new Error(
+          `${source}: ${locale}:${slug} has unresolved exact route ownership`,
+        );
+        error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+        throw error;
+      }
+      const survivorPaths = new Set(survivorClaims.map((claim) => claim.path));
+      const missingPaths = sourceClaims
+        .map((claim) => claim.path)
+        .filter((routePath) => !survivorPaths.has(routePath));
+      if (missingPaths.length === 0) return;
+      if (!preserveAllExpiredRoutes && !allowDistinctRouteOwnership) {
+        const error = new Error(
+          `${source}: ${locale}:${slug} has exact route paths the survivor does not own: ${missingPaths.join(', ')}`,
+        );
+        error.code = DISTINCT_ROUTE_OWNERSHIP_CODE;
+        throw error;
+      }
+    }
     if (preserveAllExpiredRoutes) {
       const flatLegacy = Array.isArray(survivor.previousSlugs)
         && survivor.previousSlugs.includes(slug);
@@ -1861,7 +1899,11 @@ export function transferSlugHistory(
         const targetCanton = targetLocale === locale
           ? routeCanton
           : routeCantonForTransfer(targetLocale, slug);
-        if (targetCanton && !knownCanton) {
+        const currentRouteKeepsItsRowCanton = currentRouteSlugsForTransfer(survivor, targetLocale).includes(slug)
+          && (routeOwnerCandidate.routeOwners || []).some((owner) => (
+            owner.locale === targetLocale && owner.slug === slug && owner.canton === targetCanton
+          ));
+        if (targetCanton && !knownCanton && !currentRouteKeepsItsRowCanton) {
           setExpiredRouteCanton(survivor, targetLocale, slug, targetCanton);
         }
       }
@@ -1882,7 +1924,9 @@ export function transferSlugHistory(
   };
 
   for (const locale of LOCALES) {
-    add(locale, removed.slugByLocale?.[locale]);
+    for (const slug of currentRouteSlugsForTransfer(removed, locale)) {
+      add(locale, slug, routeCantonForTransfer(locale, slug));
+    }
     for (const slug of removed.previousSlugsByLocale?.[locale] || []) {
       add(locale, slug, routeCantonForTransfer(locale, slug));
     }

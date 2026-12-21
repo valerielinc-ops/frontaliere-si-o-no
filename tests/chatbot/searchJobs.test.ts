@@ -133,6 +133,17 @@ describe('chatbotTools › buildJobUrl', () => {
  // No German slug in fixture → uses canonical `slug` field
  expect(urlDe).toContain('infermiere-lugano-ospedale-regionale');
  });
+
+ it.each(['en', 'de', 'fr'] as const)('%s trims a whitespace-only locale slug before building the job URL', (locale) => {
+ const job = {
+ ...FIXTURES[0],
+ slug: 'master-job-route',
+ slugByLocale: { it: 'italian-canonical-route', [locale]: '  ' },
+ };
+ const url = buildJobUrl(job, locale);
+ expect(url.endsWith('/master-job-route/')).toBe(true);
+ expect(url).not.toContain('/italian-canonical-route/');
+ });
 });
 
 describe('chatbotTools › searchJobs', () => {
@@ -150,6 +161,18 @@ describe('chatbotTools › searchJobs', () => {
  expect(top.slug).toBe('infermiere-lugano-ospedale-regionale');
  expect(top.url).toMatch(/infermiere-lugano/);
  expect(top.title).toContain('Infermiere');
+ });
+
+ it.each(['en', 'de', 'fr'] as const)('%s returns the master slug and emitted URL for a whitespace-only locale leaf', async (locale) => {
+ const job = {
+ ...FIXTURES[0],
+ slug: 'master-job-route',
+ slugByLocale: { it: 'italian-canonical-route', [locale]: '  ' },
+ };
+ const results = await searchJobs({ query: 'Lugano', locale, jobs: [job], limit: 1 });
+ expect(results).toHaveLength(1);
+ expect(results[0].slug).toBe('master-job-route');
+ expect(results[0].url.endsWith('/master-job-route/')).toBe(true);
  });
 
  it('returns [] for an empty query', async () => {

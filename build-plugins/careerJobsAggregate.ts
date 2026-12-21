@@ -34,6 +34,7 @@ import { firstParsableMs } from './shared/firstParsableDate';
 import { SECTION_LEGACY_TI_ROOT } from './shared/cantonSection';
 import { normalizeCitySlug } from './shared/cantonResolvers.mjs';
 import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
+import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -620,7 +621,7 @@ export function buildCareerFeaturedJobUrl(
   job: CareerFeaturedJob,
   locale: CareerLocale,
 ): string {
-  const slug = job.slugByLocale[locale] ?? job.slug;
+  const slug = activeJobPersistedSlugForLocale(job, locale);
   return `${JOB_BOARD_BASE_PATH[locale]}/${slug}/`;
 }
 

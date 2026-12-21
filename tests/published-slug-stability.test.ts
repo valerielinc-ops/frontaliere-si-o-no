@@ -11,6 +11,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { buildCanonicalJobDetailPath, type CanonicalJobDetailLocale } from '../build-plugins/shared/jobDetailPath.ts';
 import { hardenJobLocaleFields } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { ensureLocaleFields } from '../scripts/lib/shared-jobs-crawler.mjs';
+import { activeJobMasterSlugBridgeForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 import {
   URL_FIRST_SEEN_SHARD_IDS,
   urlFirstSeenShardFileName,
@@ -324,6 +325,93 @@ describe('served-path ledger matching', () => {
       buildCanonicalJobDetailPath('it', localizedAlias, masterSlug).replace(/\/$/, ''),
       buildCanonicalJobDetailPath('it', 'TI', masterSlug).replace(/\/$/, ''),
     ]);
+  });
+
+  it('claims the localized canonical route and the master bridge in each non-Italian locale', () => {
+    const masterSlug = 'synthetic-master-role-employer-lugano';
+    const localeSlugs = {
+      it: 'synthetic-italian-role-employer-lugano',
+      en: 'synthetic-english-role-employer-lugano',
+      de: 'synthetische-deutsche-rolle-arbeitgeber-lugano',
+      fr: 'synthetique-role-francaise-employeur-lugano',
+    };
+    const job = {
+      ...syntheticJob(),
+      slug: masterSlug,
+      slugByLocale: localeSlugs,
+      canton: 'ZH',
+    };
+    const claims = jobDetailOwnershipRouteClaimsFor(job, { expired: false });
+
+    for (const locale of ['en', 'de', 'fr'] as const) {
+      const localizedSlug = localeSlugs[locale];
+      const localizedPath = buildCanonicalJobDetailPath(locale, job, localizedSlug).replace(/\/$/, '');
+      const masterBridgePath = buildCanonicalJobDetailPath(locale, job, masterSlug).replace(/\/$/, '');
+
+      expect(activeJobMasterSlugBridgeForLocale(job, locale)).toBe(masterSlug);
+      expect(claims).toContainEqual(expect.objectContaining({
+        locale,
+        slug: localizedSlug,
+        path: localizedPath,
+        canton: 'ZH',
+        resolved: true,
+      }));
+      expect(claims).toContainEqual(expect.objectContaining({
+        locale,
+        slug: masterSlug,
+        path: masterBridgePath,
+        canton: 'ZH',
+        resolved: true,
+      }));
+    }
+  });
+
+  it.each([
+    ['missing locale value', { it: 'synthetic-italian-slug', fr: 'synthetic-french-slug' }, 'en'],
+    ['empty locale value', { it: 'synthetic-italian-slug', en: '', fr: 'synthetic-french-slug' }, 'en'],
+    ['whitespace locale value', { it: 'synthetic-italian-slug', de: '  \t ', fr: 'synthetic-french-slug' }, 'de'],
+  ] as const)('claims the active master slug for a locale with a %s', (_caseName, slugByLocale, locale) => {
+    const masterSlug = 'synthetic-master-role-employer-lugano';
+    const job = syntheticJob({ slug: masterSlug, slugByLocale, canton: 'ZH' });
+    const claims = jobDetailOwnershipRouteClaimsFor(job, { expired: false });
+    const masterClaims = claims.filter((claim) => claim.locale === locale && claim.slug === masterSlug);
+    const expectedPath = jobDetailOwnershipPathsFor(locale, masterSlug, job, { expired: false })?.paths[0];
+
+    expect(expectedPath).toBeTruthy();
+    expect(activeJobMasterSlugBridgeForLocale(job, locale)).toBeNull();
+    expect(masterClaims).toHaveLength(1);
+    expect(claims).toContainEqual(expect.objectContaining({
+      locale,
+      slug: masterSlug,
+      routeKey: expectedPath,
+      path: expectedPath,
+      resolved: true,
+    }));
+  });
+
+  it('claims only explicit archived locale leaves; active fallback bridges need exact route owners', () => {
+    const masterSlug = 'synthetic-master-role-employer-lugano';
+    const job = {
+      ...syntheticJob({
+        slug: masterSlug,
+        slugByLocale: {
+          it: 'synthetic-italian-role-employer-lugano',
+          en: 'synthetic-english-role-employer-lugano',
+          de: '   ',
+        },
+        canton: 'ZH',
+      }),
+      expiredAt: daysAgo(2),
+    };
+    const claims = jobDetailOwnershipRouteClaimsFor(job, { expired: true });
+    for (const [locale, canonicalSlug] of [['it', job.slugByLocale.it], ['en', job.slugByLocale.en]] as const) {
+      const canonicalPath = buildCanonicalJobDetailPath(locale, job, canonicalSlug).replace(/\/$/, '');
+      expect(claims).toContainEqual(expect.objectContaining({
+        locale, slug: canonicalSlug, path: canonicalPath, canton: 'ZH', resolved: true,
+      }));
+    }
+    expect(claims.some((claim) => claim.locale === 'de' || claim.locale === 'fr')).toBe(false);
+    expect(claims.some((claim) => claim.slug === masterSlug)).toBe(false);
   });
 
   it('returns exact route claims and leaves missing ownership unresolved', () => {

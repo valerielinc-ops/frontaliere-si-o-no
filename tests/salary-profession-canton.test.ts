@@ -21,6 +21,7 @@ import {
   renderSalaryProfessionCantonPage,
   emitSalaryProfessionCantonPages,
 } from '../build-plugins/salaryProfessionCantonPages';
+import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { renderProfessionCantonPage } from '../build-plugins/professionCantonLandings';
 import { _resetProfessionJobsAggregateCache, type FeaturedJob, type ProfessionJobsSnapshot } from '../build-plugins/professionJobsAggregate';
 import { resolveSearchConsoleCompatTarget } from '../build-plugins/searchConsoleCompat';
@@ -151,6 +152,26 @@ describe('salaryProfessionCanton — render', () => {
     expect(html).toMatch(/class="?jc-card/);
     expect(html).toMatch(new RegExp(`data-job-save="?${FEATURED.id}`));
   });
+
+  it.each(['en', 'de', 'fr'] as const)(
+    'uses the master fallback in both the job card and ItemList URL when %s slug is missing or blank',
+    (locale) => {
+      const masterSlug = 'master-nurse-route';
+      for (const slugByLocale of [{}, { [locale]: '   ' }]) {
+        const featured = { ...FEATURED, slug: masterSlug, slugByLocale };
+        const { html } = renderSalaryProfessionCantonPage({
+          locale,
+          cantonKey: 'ZH',
+          id: 'infermiere',
+          preset: PRESET,
+          snapshot: { ...SNAP, featured: [featured] },
+          distDir: '',
+        });
+        const expectedPath = buildCanonicalJobDetailPath(locale, 'ZH', masterSlug);
+        expect(html.split(expectedPath)).toHaveLength(3);
+      }
+    },
+  );
 
   it('recovers a real title when the source field contains an AI translation narrative', () => {
     const pollutedSnapshot: ProfessionJobsSnapshot = {

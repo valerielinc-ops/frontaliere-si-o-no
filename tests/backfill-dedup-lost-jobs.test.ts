@@ -10,7 +10,10 @@ import {
   slugifyLocality,
   validateExpiredEntry,
 } from '../scripts/backfill-dedup-lost-jobs.mjs';
-import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+} from '../scripts/lib/published-slug-stability.mjs';
 
 const SAMPLE_AUDIT = `
 # Housekeeping Slug-Dedup Audit
@@ -91,6 +94,39 @@ describe('buildBackfillExpiredEntry', () => {
     expect(entry?.postalCode).toBe('6986');
     expect(entry?.streetAddress).toBe('Via Clinica 1');
     expect(entry?.employmentType).toBe('FULL_TIME');
+  });
+
+  it('preserves exact route owners for active non-IT master bridges', () => {
+    const activeJob = {
+      ...baseJob,
+      slug: 'master-job-route',
+      slugByLocale: {
+        it: 'italian-canonical-route',
+        en: 'english-canonical-route',
+        de: 'german-canonical-route',
+        fr: 'french-canonical-route',
+      },
+      canton: 'ZH',
+      url: 'https://jobs.example.test/posting/master-bridge-test',
+    };
+
+    const entry = buildBackfillExpiredEntry(activeJob, '2026-04-07T07:52:57Z');
+    expect(entry).not.toBeNull();
+    const expectedBridgeClaims = jobDetailOwnershipRouteClaimsFor(activeJob, { expired: false })
+      .filter((claim) => ['en', 'de', 'fr'].includes(claim.locale) && claim.slug === activeJob.slug);
+    expect(expectedBridgeClaims).toHaveLength(3);
+    for (const expected of expectedBridgeClaims) {
+      expect(entry?.routeOwners).toContainEqual({
+        locale: expected.locale,
+        slug: expected.slug,
+        path: expected.path,
+        canton: expected.canton,
+      });
+      expect(jobDetailOwnershipRouteClaimsFor(entry, { expired: true })).toContainEqual({
+        ...expected,
+        routeOwner: true,
+      });
+    }
   });
 
   it('applies Ticino fallbacks when source data is missing mandatory fields', () => {

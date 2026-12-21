@@ -2013,7 +2013,7 @@ function companyRouteSlugCandidates(company: string, companyKey?: string): Set<s
  return out;
 }
 
-function deriveLocalizedJobSlug(job: JobListing, locale: Locale): string {
+export function deriveLocalizedJobSlug(job: JobListing, locale: Locale): string {
  const explicit = String(job.slugByLocale?.[locale] || '').trim();
  if (explicit) return explicit;
  // When loaded from the slim locale index, slugByLocale is stripped but
@@ -10017,7 +10017,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   variant: gateVariant,
   experimentId: gateExperimentId,
  });
- const jobSlug = job.slugByLocale?.[locale] ?? job.slug;
+ const jobSlug = deriveLocalizedJobSlug(job, locale);
  const section = getJobBoardSectionSlug(locale);
  const prefix = locale === 'it' ? '' : `/${locale}`;
  signInWithLinkedIn(`${prefix}/${section}/${jobSlug}/`.replace(/\/+/g, '/'))
@@ -11507,7 +11507,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   variant: gateVariant,
   experimentId: gateExperimentId,
  });
- const jobSlug = job.slugByLocale?.[locale] ?? job.slug;
+ const jobSlug = deriveLocalizedJobSlug(job, locale);
  const section = getJobBoardSectionSlug(locale);
  const prefix = locale === 'it' ? '' : `/${locale}`;
  signInWithLinkedIn(`${prefix}/${section}/${jobSlug}/`.replace(/\/+/g, '/'))

@@ -9,8 +9,9 @@ import { buildCanonicalJobDetailPath } from './jobDetailPath';
 import { ALL_CANTON_CODES, resolveCantonFromSection, resolveCantonGroup } from './cantonSection';
 import { JOB_CANON_LOCALES, type JobCanonLocale, type ActiveJobSlugMapRow } from './jobCanonBridgePaths';
 import { localizedActiveJobSlug } from './activeJobPageSelection';
+import { activeJobEmittedRouteSlugsForLocale } from '../../scripts/lib/active-job-route-slug.mjs';
 
-const SCHEMA = 'job-canon-preprep-active-owners-v1';
+const SCHEMA = 'job-canon-preprep-active-owners-v2';
 export const jobCanonOwnerHandoff = 'data/job-canon-active-owners.json';
 const leaf = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const stableId = /^[A-Za-z0-9][A-Za-z0-9._:-]*$/;
@@ -22,7 +23,7 @@ const digest = (bytes: string | Buffer) => createHash('sha256').update(bytes).di
 
 type Owner = { id: string; ats: string };
 type RouteOwner = Owner & { route: string };
-type LocaleLeaves = Partial<Record<JobCanonLocale, string>>;
+type LocaleLeaves = Partial<Record<JobCanonLocale, string[]>>;
 type SourceClaim = [string, string, string, LocaleLeaves] | [string, null, null, LocaleLeaves];
 interface SourceOwners {
   forAlias(locale: JobCanonLocale, slug: string): RouteOwner | null | undefined;
@@ -83,11 +84,12 @@ export function captureJobCanonActiveOwners(files: readonly string[], sourceSha:
       if (!canton) continue;
       const leaves: LocaleLeaves = {};
       for (const locale of JOB_CANON_LOCALES) {
-        // Only a locale's explicit current slug comes from this authority.
-        const slug = record.slugByLocale?.[locale];
-        if (typeof slug !== 'string' || !leaf.test(slug)) continue;
-        const route = buildCanonicalJobDetailPath(locale, canton, slug);
-        if (routeCanton(locale, route) === canton) leaves[locale] = slug;
+        for (const { slug } of activeJobEmittedRouteSlugsForLocale(record, locale)) {
+          if (!leaf.test(slug)) continue;
+          const route = buildCanonicalJobDetailPath(locale, canton, slug);
+          if (routeCanton(locale, route) !== canton) continue;
+          (leaves[locale] ??= []).push(slug);
+        }
       }
       if (Object.keys(leaves).length) {
         claims.push(owner ? [canton, owner.id, owner.ats, leaves] : [canton, null, null, leaves]);
@@ -144,20 +146,24 @@ export function loadJobCanonSourceOwners(
     if (!unknown && (typeof id !== 'string' || !stableId.test(id) || typeof ats !== 'string' || !sha256.test(ats))) {
       throw new Error('[job-canon] invalid owner claim identity');
     }
-    for (const [name, slug] of Object.entries(leaves)) {
+    for (const [name, slugs] of Object.entries(leaves)) {
       const locale = name as JobCanonLocale;
-      if (!JOB_CANON_LOCALES.includes(locale) || typeof slug !== 'string' || !leaf.test(slug)) {
+      if (!JOB_CANON_LOCALES.includes(locale) || !Array.isArray(slugs) || slugs.length === 0
+          || slugs.some((slug) => typeof slug !== 'string' || !leaf.test(slug))
+          || new Set(slugs).size !== slugs.length) {
         throw new Error('[job-canon] invalid owner claim locale or leaf');
       }
-      const route = buildCanonicalJobDetailPath(locale, canton, slug);
-      if (routeCanton(locale, route) !== canton) throw new Error('[job-canon] invalid owner claim canton');
-      const key = ownerKey(locale, slug);
-      if (unknown) {
-        exactOwners.set(route, null);
-        protectedOwners.set(key, null);
-      } else {
-        addUnique(exactOwners, route, { id, ats }, sameOwner);
-        addUnique(protectedOwners, key, { route, id, ats }, (a, b) => a.route === b.route && sameOwner(a, b));
+      for (const slug of slugs) {
+        const route = buildCanonicalJobDetailPath(locale, canton, slug);
+        if (routeCanton(locale, route) !== canton) throw new Error('[job-canon] invalid owner claim canton');
+        const key = ownerKey(locale, slug);
+        if (unknown) {
+          exactOwners.set(route, null);
+          protectedOwners.set(key, null);
+        } else {
+          addUnique(exactOwners, route, { id, ats }, sameOwner);
+          addUnique(protectedOwners, key, { route, id, ats }, (a, b) => a.route === b.route && sameOwner(a, b));
+        }
       }
     }
   }

@@ -28,6 +28,7 @@ import { reportedSalarySummary } from './shared/realSalaryMedian';
 import { firstParsableMs } from './shared/firstParsableDate';
 import { SECTION_LEGACY_TI_ROOT } from './shared/cantonSection';
 import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
+import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 
 // Re-export the snapshot/featured types so the plugin imports a single
 // canonical shape — different alias keeps grep-ability without forking the
@@ -270,13 +271,10 @@ const JOB_BOARD_BASE_PATH: Record<NursingLocale, string> = SECTION_LEGACY_TI_ROO
 
 /**
  * Build the canonical detail-page URL for a featured job in the target locale.
- * Falls back to the IT slug when the locale-specific one is missing.
+ * Falls back to the master slug when the locale-specific slug is missing or blank.
  */
 export function buildFeaturedJobUrl(job: NursingFeaturedJob, locale: NursingLocale): string {
-  // `slugByLocale` is keyed on the same 'it'|'en'|'de'|'fr' string union as
-  // NursingLocale; the index access is safe even though the declared key type
-  // comes from ProfessionLocale (identical string union).
-  const slug = job.slugByLocale[locale as keyof typeof job.slugByLocale] ?? job.slug;
+  const slug = activeJobPersistedSlugForLocale(job, locale);
   return `${JOB_BOARD_BASE_PATH[locale]}/${slug}/`;
 }
 

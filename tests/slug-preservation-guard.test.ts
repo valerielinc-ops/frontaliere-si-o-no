@@ -166,6 +166,30 @@ describe('slug-preservation-guard (issue #5157)', () => {
     expect(next.jobs[0].previousSlugsByLocale.en).toContain('old-en');
   });
 
+  it('preserves EN bridge and blank or missing DE/FR fallback routes when the master changes', () => {
+    const previousValue = {
+      jobs: [{
+        id: 'j1',
+        slug: 'old-master',
+        slugByLocale: { it: 'stable-it', en: 'english-canonical', de: '' },
+      }],
+    };
+    const next = {
+      jobs: [{
+        id: 'j1',
+        slug: 'new-master',
+        slugByLocale: { it: 'stable-it', en: 'english-canonical', de: '' },
+      }],
+    };
+
+    const result = preserveSlugHistory(SLICE, next, { previousValue, denylist: new Set() });
+
+    expect(next.jobs[0].previousSlugsByLocale.en).toContain('old-master');
+    expect(next.jobs[0].previousSlugsByLocale.de).toContain('old-master');
+    expect(next.jobs[0].previousSlugsByLocale.fr).toContain('old-master');
+    expect(result.restored).toBe(4);
+  });
+
   it('recaptures an active slug when the same text moves to another locale', () => {
     const previousValue = {
       jobs: [{ id: 'j1', slugByLocale: { en: 'shared-slug' } }],

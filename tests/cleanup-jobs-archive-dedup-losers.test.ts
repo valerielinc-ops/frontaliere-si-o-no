@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { stableSlugHash } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 const SCRIPT_PATH = path.resolve(process.cwd(), 'scripts/cleanup-jobs.mjs');
 
@@ -46,6 +47,7 @@ interface CleanupSliceJob {
   streetAddress?: string;
   addressLocality?: string;
   applyUrl?: string;
+  canton?: string;
   previousSlugs?: string[];
   previousSlugsByLocale?: Record<string, string[]>;
   slugByLocale?: Record<string, string>;
@@ -60,6 +62,7 @@ interface ExpiredEntry {
   previousSlugs?: string[];
   dedupArchive?: boolean;
   expiredAt: string;
+  routeOwners?: Array<{ locale: string; slug: string; path: string; canton: string }>;
 }
 
 async function runCleanupSlice(slicePath: string, expiredDir: string): Promise<RunResult> {
@@ -613,6 +616,55 @@ describe('cleanup-jobs slice mode — archives within-slice slug-dedup losers', 
     expect(bySlug.get('designer-bellinzona-stale')?.title).toBe('Designer Bellinzona (stale B)');
   }, 30000);
 
+  it('preserves exact route owners for active non-IT master bridges', async () => {
+    const dir = makeTempDir();
+    const slicePath = path.join(dir, 'non-it-master-bridge-cleanup-test.json');
+    const expiredDir = path.join(dir, 'expired');
+    const crawlerKey = `non-it-master-bridge-cleanup-${Date.now()}`;
+    const activeJob = buildJob({
+      id: 'job-non-it-master-bridge-cleanup',
+      slug: 'master-job-route',
+      slugByLocale: {
+        it: 'italian-canonical-route',
+        en: 'english-canonical-route',
+        de: 'german-canonical-route',
+        fr: 'french-canonical-route',
+      },
+      canton: 'ZH',
+      title: 'Master bridge cleanup test job',
+      crawledAt: daysAgo(90),
+    });
+
+    fs.writeFileSync(slicePath, JSON.stringify({ crawlerKey, jobs: [activeJob] }, null, 2), 'utf-8');
+
+    const result = await runCleanupSlice(slicePath, expiredDir);
+    const output = result.stdout + result.stderr;
+    expect(result.code, output).toBe(0);
+
+    const expiredSlicePath = path.join(expiredDir, `${crawlerKey}.json`);
+    expect(fs.existsSync(expiredSlicePath)).toBe(true);
+    const expiredEntries: ExpiredEntry[] = JSON.parse(fs.readFileSync(expiredSlicePath, 'utf-8'));
+    const archived = expiredEntries.find((entry) => entry.id === activeJob.id);
+    expect(archived).toBeDefined();
+
+    const expectedBridgeClaims = jobDetailOwnershipRouteClaimsFor(activeJob, { expired: false })
+      .filter((claim) => ['en', 'de', 'fr'].includes(claim.locale) && claim.slug === activeJob.slug);
+    expect(expectedBridgeClaims).toHaveLength(3);
+    for (const expected of expectedBridgeClaims) {
+      const exactOwner = {
+        locale: expected.locale,
+        slug: expected.slug,
+        path: expected.path,
+        canton: expected.canton,
+      };
+      expect(archived?.routeOwners).toContainEqual(exactOwner);
+      expect(jobDetailOwnershipRouteClaimsFor(archived, { expired: true })).toContainEqual({
+        ...expected,
+        routeOwner: true,
+      });
+    }
+  }, 30000);
+
   it('does not collide id-less slice jobs when validating URLs (checkById/fallbackById)', async () => {
     const server = http.createServer((req, res) => {
       if (req.url === '/apply') {
@@ -710,6 +762,12 @@ describe('cleanup-jobs standard mode — archives within-slice slug-dedup losers
     );
     fs.mkdirSync(path.join(sandbox, 'data'), { recursive: true });
     fs.mkdirSync(path.join(sandbox, 'public', 'data'), { recursive: true });
+    // Active-route ownership validates canton-qualified paths while archiving
+    // losers, so provide its resolver data inside this isolated sandbox.
+    fs.copyFileSync(
+      path.resolve(process.cwd(), 'data', 'canton-url-slugs.json'),
+      path.join(sandbox, 'data', 'canton-url-slugs.json'),
+    );
     // Several crawler helpers statically import these git-tracked data files
     // (see docs/AGENTS-HISTORY.md#spa-bundle-resolver-static-filenames,
     // "terzo giro") — symlink them in like scripts/ above, since a static ESM

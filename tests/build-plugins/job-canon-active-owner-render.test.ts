@@ -39,7 +39,10 @@ it('writes the admitted exact bridge and the exact restored archive in the stock
   const data = path.join(root, 'data');
   const dist = path.join(root, 'dist');
   const old = 'protected-be-previous';
-  const owner = preparedJob('z-owner', 'owner-canonical', 'https://ats.example/job/1420504833/', 'Verwaltungsleitung Original');
+  const owner = {
+    ...preparedJob('z-owner', 'owner-master', 'https://ats.example/job/1420504833/', 'Verwaltungsleitung Original'),
+    slugByLocale: { it: 'owner-master', en: 'owner-master', de: 'owner-canonical', fr: 'owner-master' },
+  };
   const rival = {
     ...preparedJob('a-rival', 'rival-canonical', 'https://ats.example/job/1382572533/', 'Buchhaltungsleitung Konkurrent'),
     previousSlugsByLocale: { de: [old] },
@@ -92,8 +95,12 @@ it('writes the admitted exact bridge and the exact restored archive in the stock
     await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
     const read = (slug: string): string => fs.readFileSync(path.join(dist, route(slug), 'index.html'), 'utf8');
     const previousHtml = read(old);
-    expect(previousHtml).toContain(`href="https://frontaliereticino.ch${route(owner.slug)}"`);
+    expect(previousHtml).toContain(`href="https://frontaliereticino.ch${route(owner.slugByLocale.de)}"`);
     expect(previousHtml).not.toContain(rival.title);
+    const masterBridgeHtml = read(owner.slug);
+    expect(masterBridgeHtml).toContain(owner.title);
+    expect(masterBridgeHtml).toMatch(/<meta\s+name=["']?robots["']?\s+content=["']?noindex,follow["']?/i);
+    expect(masterBridgeHtml).toContain(`window.__BRIDGE_TARGET_SLUG__="${owner.slugByLocale.de}"`);
     const archiveHtml = read(archived.slug);
     expect(archiveHtml).toContain(`href="https://frontaliereticino.ch${route(archived.slug)}"`);
     expect(archiveHtml).toContain(archived.title);

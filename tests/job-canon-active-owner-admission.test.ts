@@ -179,6 +179,68 @@ describe('pre-prep canonical owners', () => {
       ('de', old, destination)).toBe(false);
   });
 
+  it('claims locale fallbacks and master bridges by exact identity while leaving verified history bridges live', () => {
+    const masterBridgeJob = {
+      ...original,
+      slug: 'master-bridge-posting',
+      slugByLocale: { de: 'localized-bridge-posting' },
+    };
+    const bridgePath = buildCanonicalJobDetailPath('de', 'BE', masterBridgeJob.slug);
+    const bridgeFixture = setup([masterBridgeJob]);
+    const bridgeOwners = loadJobCanonActiveOwnerAdmission(
+      bridgeFixture.root, bridgeFixture.slugmap, () => true, bridgeFixture.env,
+    )!;
+    const sourceOwners = loadJobCanonSourceOwners(bridgeFixture.root, bridgeFixture.env)!;
+    const snapshot = JSON.parse(fs.readFileSync(path.join(bridgeFixture.root, jobCanonOwnerHandoff), 'utf8'));
+    const bridgeClaim = snapshot.claims.find((claim: unknown[]) => (
+      Array.isArray(claim) && (claim[3] as Record<string, string[]> | undefined)?.de?.includes(masterBridgeJob.slug)
+    ));
+    expect(snapshot.schema).toBe('job-canon-preprep-active-owners-v2');
+    expect((bridgeClaim?.[3] as Record<string, string[]> | undefined)?.de)
+      .toEqual(expect.arrayContaining(['localized-bridge-posting', masterBridgeJob.slug]));
+    expect(sourceOwners.forPath(bridgePath)).toBeTruthy();
+    expect(sourceOwners.admitsPhysicalBridge(bridgePath, masterBridgeJob)).toBe(true);
+    expect(sourceOwners.admitsPhysicalBridge(bridgePath, active)).toBe(false);
+    expect(sourceOwners.matchesArchive(bridgePath, { ...masterBridgeJob, expiredAt: '2026-12-01T00:00:00.000Z' })).toBe(true);
+    expect(sourceOwners.matchesArchive(bridgePath, active)).toBe(false);
+    expect(bridgeOwners('de', masterBridgeJob.slug, destination, bridgePath)).toBe(false);
+
+    const fallbackJob = { ...original, slug: 'fallback-master-posting', slugByLocale: { de: '   ' } };
+    const fallbackPath = buildCanonicalJobDetailPath('de', 'BE', fallbackJob.slug);
+    const fallbackFixture = setup([fallbackJob]);
+    const fallbackOwners = loadJobCanonSourceOwners(fallbackFixture.root, fallbackFixture.env)!;
+    expect(fallbackOwners.forPath(fallbackPath)).toBeTruthy();
+    expect(fallbackOwners.admitsPhysicalBridge(fallbackPath, fallbackJob)).toBe(true);
+
+    const unknownJob = { ...fallbackJob, url: null };
+    const unknownFixture = setup([unknownJob]);
+    const unknownOwners = loadJobCanonSourceOwners(unknownFixture.root, unknownFixture.env)!;
+    expect(unknownOwners.forPath(fallbackPath)).toBeNull();
+    expect(unknownOwners.admitsPhysicalBridge(fallbackPath, fallbackJob)).toBe(false);
+
+    const unknownBridgeJob = {
+      ...original,
+      url: null,
+      slug: 'unknown-master-bridge',
+      slugByLocale: { de: 'unknown-localized-route' },
+    };
+    const unknownBridgePath = buildCanonicalJobDetailPath('de', 'BE', unknownBridgeJob.slug);
+    const unknownBridgeFixture = setup([unknownBridgeJob]);
+    const unknownBridgeOwners = loadJobCanonSourceOwners(unknownBridgeFixture.root, unknownBridgeFixture.env)!;
+    const unknownBridgeSnapshot = JSON.parse(fs.readFileSync(
+      path.join(unknownBridgeFixture.root, jobCanonOwnerHandoff), 'utf8',
+    ));
+    expect(unknownBridgeSnapshot.schema).toBe('job-canon-preprep-active-owners-v2');
+    expect(unknownBridgeSnapshot.claims).toContainEqual([
+      'BE', null, null, expect.objectContaining({ de: expect.arrayContaining([unknownBridgeJob.slug]) }),
+    ]);
+    expect(unknownBridgeOwners.forPath(unknownBridgePath)).toBeNull();
+    expect(unknownBridgeOwners.admitsPhysicalBridge(unknownBridgePath, masterBridgeJob)).toBe(false);
+
+    const verifiedHistoryPath = buildCanonicalJobDetailPath('de', 'BE', 'unclaimed-history-leaf');
+    expect(sourceOwners.admitsPhysicalBridge(verifiedHistoryPath, masterBridgeJob)).toBe(true);
+  });
+
   it('elects the exact owner before a persisted rival and elects the unrelated TI mirror independently', () => {
     const ownerTarget = { ...active, id: original.id, url: original.url, slugByLocale: { de: 'owner-posting' } };
     const exactTarget = buildCanonicalJobDetailPath('de', 'BE', 'owner-posting');

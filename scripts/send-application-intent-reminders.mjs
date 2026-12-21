@@ -54,6 +54,7 @@ import {
 import { getFirestoreDb } from './lib/firestore-admin.mjs';
 import { isOpenJobAlertJob } from './lib/job-alert-newness.mjs';
 import { selectLiveListingInventoryInSourceOrder } from './lib/active-job-liveness.mjs';
+import { activeJobPersistedSlugForLocale } from './lib/active-job-route-slug.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -77,7 +78,7 @@ const { resolveCantonSection, resolveJobCanton } = createCantonResolvers({ canto
 function jobPageUrl(job, locale = 'it') {
   const cantonCode = resolveJobCanton({ canton: job.canton, location: job.location });
   const boardPath = resolveCantonSection(locale, cantonCode);
-  const slug = job.slugByLocale?.[locale] || job.slugByLocale?.it || job.slug || '';
+  const slug = activeJobPersistedSlugForLocale(job, locale);
   return slug
     ? `${BASE_URL}${localePathPrefix(locale)}/${boardPath}/${slug}/`
     : `${BASE_URL}${localePathPrefix(locale)}/${resolveCantonSection(locale, 'TI')}/`;
@@ -87,7 +88,7 @@ function jobPageUrl(job, locale = 'it') {
 // It is not a job detail page, so it must not count against manifest coverage
 // or be treated as a dead detail URL by the liveness preflight.
 function liveJobPageUrl(job, locale = 'it') {
-  const slug = job?.slugByLocale?.[locale] || job?.slugByLocale?.it || job?.slug || '';
+  const slug = activeJobPersistedSlugForLocale(job, locale);
   return slug ? jobPageUrl(job, locale) : null;
 }
 
