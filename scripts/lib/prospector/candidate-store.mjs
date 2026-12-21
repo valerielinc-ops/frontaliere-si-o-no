@@ -608,7 +608,7 @@ function matchesTraceEvidenceSnapshot(candidate, snapshot) {
 }
 
 /** @param {Record<string, any>} candidate */
-function hasExhaustedDomainResolution(candidate) {
+export function hasExhaustedDomainResolution(candidate) {
   return Number(candidate?.traceAttempts) >= DOMAIN_RETRY_FRESH_OBSERVATION_AFTER
     && String(candidate?.reason || '') === 'dominio non risolto';
 }
@@ -882,7 +882,10 @@ export function isRetryableTraceReason(reason = '') {
  * @returns {boolean}
  */
 export function isTraceRetryDue(candidate, now = Date.now()) {
-  if (discoveryNoiseReason(candidate)) return false;
+  return !discoveryNoiseReason(candidate) && isEligibleTraceRetryDue(candidate, now);
+}
+
+function isEligibleTraceRetryDue(candidate, now) {
   if (hasUntriedEmailDomainHint(candidate)) return true;
   if (hasExhaustedDomainResolution(candidate)) {
     const lastEvidence = candidate?.traceLastEvidenceSnapshot;
@@ -939,6 +942,31 @@ export function reconcileDiscoveryNoise(store) {
     }
   }
   return counts;
+}
+
+/** Classify the current TRACE queue using the same retry gate as TRACE. */
+export function traceQueueReason(candidate, now = Date.now()) {
+  const noise = discoveryNoiseReason(candidate);
+  if (noise) return noise;
+  if (isEligibleTraceRetryDue(candidate, now)) return Number(candidate?.traceAttempts) ? 'inCoda' : 'maiTentato';
+  return hasExhaustedDomainResolution(candidate) ? 'esaurito' : 'cooldown';
+}
+
+/** Partition every new candidate into one retry or discovery-noise class. */
+export function summarizeTraceQueue(candidates, now = Date.now()) {
+  const retry = { maiTentato: 0, inCoda: 0, cooldown: 0, esaurito: 0 };
+  const noise = {};
+  let excluded = 0;
+  for (const candidate of candidates) {
+    if (candidate.status !== 'new') continue;
+    const reason = traceQueueReason(candidate, now);
+    if (Object.hasOwn(retry, reason)) retry[reason]++;
+    else {
+      noise[reason] = (noise[reason] || 0) + 1;
+      excluded++;
+    }
+  }
+  return { retry, noise, excluded };
 }
 
 /**

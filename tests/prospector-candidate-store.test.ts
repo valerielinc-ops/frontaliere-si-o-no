@@ -15,6 +15,9 @@ import {
   reconcileDiscoveryNoise,
   traceDiscoveryCandidate,
   verifiedDiscoveryTenantKey,
+  traceQueueReason,
+  summarizeTraceQueue,
+  statusCounts,
   pruneTerminal,
   reopenRejectedCandidate,
   requeuePromotedCandidate,
@@ -1897,4 +1900,40 @@ describe('prospector candidate store — retryable synthesis failures', () => {
     });
     expect(isSynthesisRetryDue(store.candidates[key])).toBe(true);
   });
+});
+
+
+it('classifies the TRACE queue consistently with retry eligibility', () => {
+  const now = Date.parse('2026-12-21T12:00:00Z');
+  const rows = [
+    {},
+    { traceAttempts: 1 },
+    { traceAttempts: 1, traceRetryAt: '2026-12-22T12:00:00Z' },
+    { traceAttempts: 4, reason: 'dominio non risolto' },
+    { traceAttempts: 4, reason: 'dominio non risolto', emailDomainHints: ['acme.test'] },
+  ];
+  expect(rows.map((row) => traceQueueReason(row, now))).toEqual(['maiTentato', 'inCoda', 'cooldown', 'esaurito', 'inCoda']);
+});
+
+it('reconciles the report with all new candidates and counts discovery noise separately', () => {
+  const now = Date.now();
+  const future = new Date(now + DAY_MS).toISOString();
+  const rows = {
+    fresh: { status: 'new', sources: ['osm'], osmTags: { amenity: 'cafe' }, discoveryNoise: 'osm_infrastructure' },
+    queued: { status: 'new', traceAttempts: 1 },
+    cooldown: { status: 'new', traceAttempts: 1, traceRetryAt: future },
+    exhausted: { status: 'new', traceAttempts: 4, reason: 'dominio non risolto' },
+    parking: { status: 'new', sources: ['osm'], osmTags: { amenity: 'parking' } },
+    numeric: { status: 'new', name: '123', sources: ['seco'], traceRetryAt: future },
+    malformed: { status: 'new', sources: ['osm'], domain: '192.0.2.1' },
+    promoted: { status: 'promoted', sources: ['osm'], osmTags: { amenity: 'parking' } },
+  };
+  const summary = summarizeTraceQueue(Object.values(rows), now);
+  expect(summary).toEqual({
+    retry: { maiTentato: 1, inCoda: 1, cooldown: 1, esaurito: 1 },
+    noise: { osm_infrastructure: 1, seco_placeholder_name: 1, invalid_employer_host: 1 },
+    excluded: 3,
+  });
+  expect(Object.values(summary.retry).reduce((total, count) => total + count, summary.excluded))
+    .toBe(statusCounts(storeWith(rows)).new);
 });

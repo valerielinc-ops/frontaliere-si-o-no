@@ -11,6 +11,10 @@
 import { createHash } from 'node:crypto';
 import { parse as parseHtml } from 'parse5';
 import { fetchHtml, normalizeSpace } from './crawler-template.mjs';
+import { resolveVacancyCanton } from './vacancy-canton.mjs';
+import { settleVacancyLocations, VacancyLocationError } from './vacancy-location-exclusion.mjs';
+import { officialLocalityPostalCode, resolveSwissLocalityCanton, resolveSwissPostalCodePlace } from './swiss-locality-directory.mjs';
+import { normalizeSwissCantonCode } from './target-swiss-locations.mjs';
 export const SWISS_MEDICAL_NETWORK_BOARD_ORIGIN = 'https://www.swissmedical.net';
 export const SWISS_MEDICAL_NETWORK_BOARD_PATH = '/de/karriere/stellenangebote';
 export const SWISS_MEDICAL_NETWORK_BOARD_URL = `${SWISS_MEDICAL_NETWORK_BOARD_ORIGIN}${SWISS_MEDICAL_NETWORK_BOARD_PATH}`;
@@ -378,33 +382,30 @@ async function collectCompleteBoardCensus() {
   if (pageCount === 1 && pageRefs.length === 0) {
     pageRefs = [{ page: 1, url: SWISS_MEDICAL_NETWORK_BOARD_URL }];
   }
-  if (!hasCompletePageRefSet(pageRefs, pageCount)) {
-    const terminalPage = pageCount;
-    const interiorRefs = pageRefs.filter((ref) => ref.page > 1 && ref.page < terminalPage);
-    const highestInteriorRef = interiorRefs.at(-1);
-    const lowerRefs = pageRefs.filter((ref) => ref.page < terminalPage);
-    const missingAfterVisibleWindow = terminalPage - (highestInteriorRef?.page ?? 1) - 1;
-    // The CMS uses a finite pager window plus an explicit terminal link. One
-    // discovery fetch through the highest interior href may complete that
-    // window; a larger gap has no bounded proof in the observed links.
-    if (!highestInteriorRef || missingAfterVisibleWindow > lowerRefs.length) {
+  while (!hasCompletePageRefSet(pageRefs, pageCount)) {
+    const firstGap = pageRefs.findIndex((ref, index) => ref.page !== index + 1);
+    const contiguousRefs = firstGap < 0 ? pageRefs : pageRefs.slice(0, firstGap);
+    const frontier = contiguousRefs.at(-1);
+    const missingBeforeTerminal = pageCount - (frontier?.page ?? 1) - 1;
+    // Follow the edge of the observed pager window. Each probe must extend
+    // the contiguous prefix; the declared terminal page bounds the traversal.
+    if (!frontier || frontier.page <= 1 || frontier.page >= pageCount
+      || missingBeforeTerminal > contiguousRefs.length) {
       throw new Error('Swiss Medical Network board pager links do not provide a finite complete page URL census');
     }
-
     const probePage = parseBoardPage(
-      await fetchBoardPage(highestInteriorRef.page, highestInteriorRef.url),
-      highestInteriorRef.page,
+      await fetchBoardPage(frontier.page, frontier.url),
+      frontier.page,
       pageCount,
     );
     if (probePage.total !== total) {
       throw new Error('Swiss Medical Network board declared total changed during pager URL preflight');
     }
-    cachedPages.set(highestInteriorRef.page, probePage);
+    cachedPages.set(frontier.page, probePage);
     pageRefs = mergePageRefs(pageRefs, probePage.pageRefs);
-  }
-
-  if (!hasCompletePageRefSet(pageRefs, pageCount)) {
-    throw new Error('Swiss Medical Network board pager links do not cover every page contiguously');
+    if (pageRefs[frontier.page]?.page !== frontier.page + 1) {
+      throw new Error('Swiss Medical Network board pager links do not cover every page contiguously');
+    }
   }
 
   const cards = [];
@@ -451,13 +452,12 @@ export class SwissMedicalNetworkPublicDetailError extends Error {
 
 export function normalizeSwissMedicalNetworkEmploymentType(value = '') {
   const text = normalizeIdentity(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  if (/part[\s_-]?time|teilzeit|temps\s+partiel|tempo\s+parziale|a\s+tempo\s+parziale/.test(text)) {
-    return 'PART_TIME';
-  }
-  if (/full[\s_-]?time|vollzeit|temps\s+plein|tempo\s+pieno|a\s+tempo\s+pieno/.test(text)) {
-    return 'FULL_TIME';
-  }
-  return '';
+  const partTime = /part[\s_-]?time|teilzeit|temps\s+partiel|tempo\s+parziale|a\s+tempo\s+parziale/.test(text);
+  const fullTime = /full[\s_-]?time|vollzeit|temps\s+(?:plein|complet)|tempo\s+pieno|a\s+tempo\s+pieno/.test(text);
+  if (partTime !== fullTime) return partTime ? 'PART_TIME' : 'FULL_TIME';
+  if (text === 'stage') return 'INTERN';
+  if (text === 'werkvertrag') return 'CONTRACTOR';
+  return 'OTHER';
 }
 
 /**
@@ -551,8 +551,10 @@ export function parseSwissMedicalNetworkPublicPostingDetail(html, card) {
     itempropNodes(hiringOrganization, 'name'),
     'hiringOrganization.name',
   ));
-  const employmentTypeText = propertyValue(one('employmentType', 'employmentType'));
-  const employmentType = normalizeSwissMedicalNetworkEmploymentType(employmentTypeText);
+  const employmentNodes = itempropNodes(root, 'employmentType');
+  const employmentType = employmentNodes.length === 1
+    ? normalizeSwissMedicalNetworkEmploymentType(propertyValue(employmentNodes[0]))
+    : 'OTHER';
   const location = exactlyOneDetailNode(itempropNodes(root, 'jobLocation'), 'jobLocation');
   const address = exactlyOneDetailNode(itempropNodes(location, 'address'), 'jobLocation.address');
   const addressValue = (name) => {
@@ -565,19 +567,30 @@ export function parseSwissMedicalNetworkPublicPostingDetail(html, card) {
   const descriptionNode = one('description', 'description');
   const description = normalizeSpaceSafe(detailText(descriptionNode)).replace(/\s*\n\s*/g, '\n').trim();
   const descriptionWords = description.split(/\s+/).filter(Boolean).length;
-  const addressLocality = addressValue('addressLocality') || normalizeSpaceSafe(card.location);
+  let addressLocality = addressValue('addressLocality') || normalizeSpaceSafe(card.location);
   const addressRegion = addressValue('addressRegion');
-  const postalCode = addressValue('postalCode');
+  let postalCode = addressValue('postalCode');
+  // The ATS occasionally transposes these two fields. Require the board
+  // locality and the unique official postal locality to agree before repair.
+  if (/^\d{4}$/.test(addressLocality) && postalCode) {
+    const indexedPlace = resolveSwissPostalCodePlace(addressLocality);
+    const region = normalizeSwissCantonCode(addressRegion.replace(/^Canton\s+(?:de|du|of)\s+/iu, ''));
+    const boardLocation = normalizeIdentity(card.location);
+    const sameBoardLocality = boardLocation === normalizeIdentity(postalCode);
+    const sameBoardPostalCode = boardLocation === addressLocality && region === indexedPlace?.canton;
+    if (indexedPlace && (!addressRegion || region === indexedPlace.canton)
+      && normalizeIdentity(indexedPlace.locality) === normalizeIdentity(postalCode)
+      && (sameBoardLocality || sameBoardPostalCode)) {
+      [addressLocality, postalCode] = [postalCode, addressLocality];
+    }
+  }
   const streetAddress = addressValue('streetAddress');
   const addressCountry = addressValue('addressCountry');
 
   const missingFields = [
     ['title', title],
     ['datePosted', datePosted],
-    ['employmentType', employmentType],
     ['hiringOrganization.name', hiringOrganizationName],
-    ['addressLocality', addressLocality],
-    ['postalCode', postalCode],
     ['streetAddress', streetAddress],
   ].filter(([, value]) => !value).map(([field]) => field);
   if (missingFields.length > 0) {
@@ -586,7 +599,7 @@ export function parseSwissMedicalNetworkPublicPostingDetail(html, card) {
       `Public detail ${card.id} omits required JobPosting field(s): ${missingFields.join(', ')}`,
     );
   }
-  if (!/^\d{4}$/.test(postalCode) || !streetAddress) {
+  if (postalCode && !/^\d{4}$/.test(postalCode)) {
     throw detailFailure('malformed-address', `Public detail ${card.id} has an incomplete PostalAddress`);
   }
   if (normalizeIdentity(title) !== normalizeIdentity(card.title)) {
@@ -599,8 +612,23 @@ export function parseSwissMedicalNetworkPublicPostingDetail(html, card) {
     throw detailFailure('non-swiss-location', `Public detail ${card.id} does not declare a Swiss job location`);
   }
 
+  let resolvedCanton;
+  if (!postalCode || !addressLocality) {
+    let canton;
+    try {
+      canton = resolveVacancyCanton(addressLocality, { fallbackCanton: null, inferCanton: resolveSwissLocalityCanton });
+    } catch (error) {
+      if (!(error instanceof VacancyLocationError)) throw error;
+    }
+    if (!canton) throw new VacancyLocationError(card.id, 'unverifiable', { sourceLocation: addressLocality });
+    postalCode ||= officialLocalityPostalCode(addressLocality, canton);
+    if (!postalCode) throw new VacancyLocationError(card.id, 'unverifiable', { sourceLocation: addressLocality });
+    resolvedCanton = canton;
+  }
+
   return {
     ...card,
+    ...(resolvedCanton ? { resolvedCanton } : {}),
     title,
     description,
     datePosted,
@@ -636,4 +664,21 @@ export async function fetchSwissMedicalNetworkPublicPostingDetail(card) {
     throw detailFailure('detail-redirect-unverified', `Official public detail ${card.id} did not pass its redirect validator`);
   }
   return parseSwissMedicalNetworkPublicPostingDetail(html, card);
+}
+
+/** Keep source-wide failures atomic and apply the exclusion budget only to known vacancy defects. */
+export async function fetchSwissMedicalNetworkPublicDetails(cards, crawler) {
+  const settled = [];
+  for (const card of cards) {
+    try {
+      const value = await fetchSwissMedicalNetworkPublicPostingDetail(card);
+      settled.push({ status: 'fulfilled', value });
+    } catch (reason) {
+      if (!(reason instanceof VacancyLocationError)) throw reason;
+      settled.push({ status: 'rejected', reason, url: card.publicUrl });
+    }
+    if (settled.length < cards.length) await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+  if (settled.length === 0) return { values: [] };
+  return settleVacancyLocations(crawler, settled);
 }
