@@ -296,8 +296,8 @@ async function passAssistedPortalChallenge(page, browser, log = () => {}) {
     return { passed: false, challenged: true, clicked: false, state: null };
   }
   if (!portalChallengePresent(initial)) return { passed: true, challenged: false, clicked: false, state: initial };
-  if (initial.recaptcha || initial.hcaptcha) {
-    log('[challenge-pass] unsupported CAPTCHA; handing off to Valerie');
+  if (initial.recaptcha || initial.hcaptcha || isUmantisUrl(page.url())) {
+    log('[challenge-pass] CAPTCHA requires owner handoff');
     return { passed: false, challenged: true, clicked: false, state: initial };
   }
 
