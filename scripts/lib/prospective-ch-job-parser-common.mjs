@@ -34,6 +34,8 @@ import {
   isKnownSwissMunicipality,
   isKnownSwissMunicipalityInCanton,
 } from './target-swiss-locations.mjs';
+import { prospectivePlatformFetch } from './prospective-platform-fetch.mjs';
+import { fetchFollowingValidatedRedirectsWithUrl } from './prospector/public-fetch-policy.mjs';
 import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 
 const USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
@@ -565,34 +567,26 @@ export function selectProspectiveDetailDescription(html, { title = '', listingTe
  * @param {string} url
  * @param {{ fetchImpl?: DetailFetch, timeoutMs?: number }} [opts]
  */
-async function fetchDetailHtml(url, { fetchImpl = fetch, timeoutMs } = {}) {
-  const limit = timeoutMs || Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
+async function fetchDetailHtml(url, { transport, isTrustedDomain }) {
   return fetchWithRetry(async () => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), limit);
-    try {
-      const res = await fetchImpl(url, {
-        headers: { Accept: 'text/html', 'User-Agent': USER_AGENT },
-        redirect: 'follow',
-        signal: controller.signal,
-      });
-      if (DETAIL_GONE_STATUS.has(res.status)) return { status: res.status, url: res.url || url, html: '' };
-      if (!res.ok) {
-        const err = new Error(`HTTP ${res.status} from ${url}`);
-        err.status = res.status;
-        err.retryable = RETRYABLE_STATUS.has(res.status);
-        throw err;
-      }
-      // Only a declared HTML document is a rendered vacancy. A JSON or
-      // plain-text answer (API error body, proxy page) can echo the listing
-      // text and pass the coverage check, and so can an answer that declares
-      // no type at all: fail closed before reading the body.
-      const type = String(res.headers?.get?.('content-type') || '');
-      if (!/\bhtml\b/i.test(type)) return { status: res.status, url: res.url || url, html: '', notHtml: true };
-      return { status: res.status, url: res.url || url, html: await res.text() };
-    } finally {
-      clearTimeout(timer);
+    const { response: res, effectiveUrl } = await fetchFollowingValidatedRedirectsWithUrl(url, {
+      fetchImpl: transport,
+      validateUrl: (hop) => {
+        if (!/^https:\/\//iu.test(hop) || !isTrustedDomain(hop)) throw new Error(`Untrusted Prospective redirect: ${hop}`);
+      },
+      requestOptions: { headers: { Accept: 'text/html', 'User-Agent': USER_AGENT } },
+    });
+    if (res.status === 429 || DETAIL_GONE_STATUS.has(res.status)) return { status: res.status, url: effectiveUrl, html: '' };
+    if (!res.ok) {
+      const err = new Error(`HTTP ${res.status} from ${url}`);
+      err.status = res.status;
+      err.retryable = RETRYABLE_STATUS.has(res.status);
+      throw err;
     }
+    // A JSON or text response may echo listing text without being a vacancy.
+    const type = String(res.headers?.get?.('content-type') || '');
+    if (!/\bhtml\b/i.test(type)) return { status: res.status, url: effectiveUrl, html: '', notHtml: true };
+    return { status: res.status, url: effectiveUrl, html: await res.text() };
   }, { label: `prospective-ch detail ${url}` });
 }
 
@@ -605,7 +599,7 @@ async function fetchDetailHtml(url, { fetchImpl = fetch, timeoutMs } = {}) {
  *
  * @param {object[]} jobs  crawler jobs ({ url, title, description, descriptionByLocale, sourceLang })
  * @param {{ isTrustedDomain?: (url: string) => boolean, label?: string, concurrency?: number,
- *   delayMs?: number, fetchImpl?: DetailFetch, includePostingDate?: boolean,
+ *   delayMs?: number, fetchImpl?: DetailFetch, transport?: DetailFetch, includePostingDate?: boolean,
  *   onDetailPage?: (context: { job: object, html: string, posting: object|null }) => object|void }} [opts]
  * @returns {Promise<{ used: number, fallback: Record<string, number>, pageDescribed: Set<object> }>}
  */
@@ -615,6 +609,10 @@ export async function enrichProspectiveJobsFromDetailPages(jobs, {
   concurrency = 3,
   delayMs = 250,
   fetchImpl = fetch,
+  transport = prospectivePlatformFetch(fetchImpl, {
+    timeoutMs: Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20_000,
+    shouldReadBody: (response) => response.ok && /\bhtml\b/i.test(response.headers?.get?.('content-type') || ''),
+  }),
   includePostingDate = false,
   onDetailPage,
 } = {}) {
@@ -636,7 +634,7 @@ export async function enrichProspectiveJobsFromDetailPages(jobs, {
         // One vacancy can back several records (PwC explodes a multi-city
         // listing per city): its page is fetched once.
         if (!pageByUrl.has(url)) {
-          pageByUrl.set(url, fetchDetailHtml(url, { fetchImpl }).finally(
+          pageByUrl.set(url, fetchDetailHtml(url, { transport, isTrustedDomain }).finally(
             () => (delayMs > 0 ? new Promise((resolve) => setTimeout(resolve, delayMs)) : null),
           ));
         }
