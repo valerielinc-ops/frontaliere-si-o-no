@@ -994,7 +994,7 @@ describe('issue #6759 reconciliation', () => {
       expiredAt: daysAgo(3),
       slugByLocale: { it: 'kochin-koch-efz-in-ausbildung-w-m-d-soh-ch-2-b8288da8' },
       previousSlugs: [alias],
-      previousSlugsByLocale: { it: [alias] },
+      previousSlugsByLocale: {},
       sourceIdentity: 'url:https://jobs.so-h.ch/offene-stellen/koechin-koch-in-ausbildung-w-m-d/f7f54bde-b2c2-43a7-a455-f1901531e2f7',
     };
     const ambiguousInformaticsArchive = {
