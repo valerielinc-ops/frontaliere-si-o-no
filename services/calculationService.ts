@@ -198,10 +198,36 @@ const calculateTicinoWealthTax = (netWealth: number): number => {
  return Math.round(tax);
 };
 
-export const calculateSimulation = (inputs: SimulationInputs & {
+type SimulationTaxInputs = SimulationInputs & {
  /** Anno della sola tariffa alla fonte ticinese. Se omesso, usa il 2026. */
  ticinoWithholdingTaxYear?: TicinoWithholdingTaxYear;
-}): SimulationResult => {
+};
+
+export const calculateSimulation = (inputs: SimulationTaxInputs): SimulationResult => calculateSalaryComparison(inputs);
+
+/** Proiezione distinta dal confronto storico, solo per il reddito coperto dall’art. 9. */
+export function calculateTransitionalFrontierNet(
+ inputs: SimulationInputs,
+ withholding: TicinoWithholdingEstimate,
+ annualTaxableIncomeCHF: number | undefined,
+ confirmsCoveredEmployment: boolean,
+): { year: TicinoWithholdingTaxYear; comparison: SimulationResult } | undefined {
+ if (!confirmsCoveredEmployment || withholding.status !== 'estimated' || withholding.regime !== 'OLD_FRONTIER') return;
+ if (inputs.frontierWorkerType !== 'OLD' || inputs.distanceZone !== 'WITHIN_20KM') return;
+ if (!Number.isFinite(inputs.annualIncomeCHF) || inputs.annualIncomeCHF <= 0 ||
+     !Number.isFinite(inputs.customExchangeRate) || inputs.customExchangeRate <= 0 ||
+     !Number.isInteger(inputs.children) || inputs.children < 0 || inputs.children > TI_TARIFF_MAX_CHILDREN) return;
+ const modeledTaxableCHF = ticinoSourceTaxableIncomeCHF(inputs.annualIncomeCHF, inputs.children);
+ if (annualTaxableIncomeCHF === undefined ||
+     Math.round(modeledTaxableCHF * 100) !== Math.round(annualTaxableIncomeCHF * 100) ||
+     withholding.annualWithholdingCHF !== annualTaxableIncomeCHF * withholding.rate ||
+     ticinoTariffCode(inputs) !== withholding.code) return;
+
+ const comparison = calculateSalaryComparison({ ...inputs, monthsBasis: 12, ticinoWithholdingTaxYear: undefined }, withholding.annualWithholdingCHF);
+ return { year: withholding.year, comparison };
+}
+
+function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWithholdingCHF?: number): SimulationResult {
  const { annualIncomeCHF, children, healthInsuranceCHF, frontierWorkerType, customExchangeRate, monthsBasis, distanceZone, age, maritalStatus, spouseWorks, avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itAddizionaleRate, itWorkDeduction, expensesCH, expensesIT, enableOldFrontierHealthTax, ssnHealthTaxPercentage, netWealthCHF, childrenAges, spouseAnnualIncomeEUR, ticinoWithholdingTaxYear } = inputs;
  const EXCHANGE_RATE = customExchangeRate;
 
@@ -256,7 +282,7 @@ export const calculateSimulation = (inputs: SimulationInputs & {
  const withheldTariff = newFrontierWithin20km
  ? getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks, true, ticinoWithholdingTaxYear)
  : { rate: effectiveTaxRateCH, code: ordinaryTariffCode };
- const taxWithheldInCH_CHF = sourceTaxableIncomeCHF * withheldTariff.rate;
+ const taxWithheldInCH_CHF = transitionalWithholdingCHF ?? sourceTaxableIncomeCHF * withheldTariff.rate;
  const expensesTotalIT = calcExpensesTotal(expensesIT);
  const expensesTotalIT_CHF = expensesTotalIT / EXCHANGE_RATE; // Convert EUR to CHF
 
@@ -434,7 +460,7 @@ export const calculateSimulation = (inputs: SimulationInputs & {
  exchangeRate: EXCHANGE_RATE,
  monthsBasis: monthsBasis
  };
-};
+}
 
 /**
  * Italian IRPEF brackets for tax year 2026 (art. 11 TUIR as amended by

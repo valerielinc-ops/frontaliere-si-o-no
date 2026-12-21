@@ -175,7 +175,7 @@ export default function CalcolatoreTabContent() {
  <div className="ml-auto flex-shrink-0 text-xs font-semibold text-on-accent/70 whitespace-nowrap hidden sm:block">{t('jobBoard.homeCta.button')}</div>
  </a>
 
- {onCalculatorIndex && <TicinoWithholdingPanel />}
+ {onCalculatorIndex && <TicinoWithholdingPanel comparisonInputs={inputs} />}
 
  {/* Persistent SilentErrorBoundary (see mobile block below for rationale):
  keeping it mounted across the showDeferredHomeWidgets idle-flip and
