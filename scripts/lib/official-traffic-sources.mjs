@@ -201,14 +201,6 @@ function parseBoolean(value) {
   return /^(true|1|yes|ja|si)$/i.test(String(value ?? '').trim());
 }
 
-function extractNumberByKeys(record, keys) {
-  for (const key of keys) {
-    const value = finiteNumber(record?.[key]);
-    if (value !== null) return value;
-  }
-  return null;
-}
-
 function walkObjects(value, visit) {
   if (!value || typeof value !== 'object') return;
   if (Array.isArray(value)) {
