@@ -11,8 +11,9 @@ import { extractUmantisDetailFields } from './lib/prospector/umantis-detail.mjs'
 import { evaluateSourceBackedSwissGeography } from './lib/prospector/location-evidence.mjs';
 import { settleVacancyLocations, VacancyLocationError } from './lib/vacancy-location-exclusion.mjs';
 
+const SCHAFFHAUSEN_SCHULEN_KEY = 'umantis-schaffhausen-schulen';
 const tenants = {
-  'umantis-schaffhausen-schulen': ['recruitingapp-2929.umantis.com', '/Jobs/All', 'Schulen Kanton Schaffhausen', 'SH', 'de'],
+  [SCHAFFHAUSEN_SCHULEN_KEY]: ['recruitingapp-2929.umantis.com', '/Jobs/All', 'Schulen Kanton Schaffhausen', 'SH', 'de'],
 };
 
 const companyKey = process.argv[2];
@@ -80,7 +81,7 @@ async function parseVacancy({ title, url, vacancyId, crawledAt, row }) {
   const candidates = [...(generic.locationCandidates || []), ...(detail.locationCandidates || [])];
   if (!candidates.length) {
     const workplaceCell = html.match(/<td\b[^>]*>\s*(?:Lieu de travail|Arbeitsort|Dienstort)\s*:?\s*<\/td>\s*<td\b[^>]*>([^<]+)<\/td>/iu)?.[1];
-    const schoolLocality = companyKey === 'umantis-schaffhausen-schulen'
+    const schoolLocality = companyKey === SCHAFFHAUSEN_SCHULEN_KEY
       ? /^Schule\s+(.+)$/u.exec(row?.companyValue || '')?.[1] : '';
     const locality = decodeEntities(workplaceCell || schoolLocality || '').trim();
     if (locality) candidates.push({ addressLocality: locality, addressRegion: canton });
