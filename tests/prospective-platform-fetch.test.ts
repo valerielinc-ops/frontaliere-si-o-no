@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { prospectivePlatformFetch } from '../scripts/lib/prospective-platform-fetch.mjs';
 import { enrichProspectiveJobsFromDetailPages } from '../scripts/lib/prospective-ch-job-parser-common.mjs';
 import { fetchProspectiveTenantJobs } from '../scripts/update-prospective-tenant-jobs.mjs';
@@ -9,7 +9,17 @@ function clock() {
   return { now: () => time, wait: async (ms: number) => { time += ms; } };
 }
 
-it('shares cooldown across tenant domains and caps Retry-After', async () => {
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllEnvs();
+});
+
+it('shares cooldown and logs one line per positive wait across tenant domains', async () => {
+  vi.stubEnv('CRAWLER_MEMBER', '');
+  vi.stubEnv('CRAWLER_GROUP', '');
+  vi.stubEnv('CRAWLER_LAUNCH_SLUG', 'prospective-fixture');
+  vi.stubEnv('GROUP_OVERRIDE', '19');
+  const log = vi.spyOn(console, 'log').mockImplementation(() => {});
   const time = clock();
   const calls: [string, number][] = [];
   const transport = prospectivePlatformFetch(async (url: string) => {
@@ -18,9 +28,19 @@ it('shares cooldown across tenant domains and caps Retry-After', async () => {
     if (calls.length === 3) return new Response('', { status: 429 });
     return new Response('ok');
   }, time);
-  await Promise.all([transport('https://zg.prospective.ch/'), transport('https://jobs.unibe.ch/')]);
+  await Promise.all([transport('https://zg.prospective.ch/private-path?fixture=hidden'), transport('https://jobs.unibe.ch/')]);
   expect(calls.map(([host]) => host)).toEqual(['zg.prospective.ch', 'jobs.unibe.ch', 'zg.prospective.ch', 'zg.prospective.ch']);
   expect(calls.slice(1).map(([, time], i) => time - calls[i][1])).toEqual([60_000, 2500, 5000]);
+  const at = (call: number) => new Date(calls[call][1]).toISOString();
+  expect(log.mock.calls).toEqual([
+    [`PROSPECTIVE_THROTTLE wait_ms=60000 reason=retry-after host=jobs.unibe.ch member=prospective-fixture group=19 at=${at(0)}`],
+    [`PROSPECTIVE_THROTTLE wait_ms=2500 reason=gap host=zg.prospective.ch member=prospective-fixture group=19 at=${at(1)}`],
+    [`PROSPECTIVE_THROTTLE wait_ms=5000 reason=backoff host=zg.prospective.ch member=prospective-fixture group=19 at=${at(2)}`],
+  ]);
+  log.mockClear();
+  await time.wait(2500);
+  await transport('https://zg.prospective.ch/');
+  expect(log).not.toHaveBeenCalled();
 });
 
 it('stops shared detail enrichment after three 429s and keeps listing text', async () => {
