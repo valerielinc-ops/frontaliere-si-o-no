@@ -100,6 +100,7 @@ export const SCENES = {
       const wordT = [];
       let prev = t0 + 0.1 - 0.3, vAfter = t0 - 0.2;
       tw.forEach((w, k) => {
+        if (ctx.frameZeroTitle) { wordT.push(0); return; }
         const hit = ctx.find(w.split(NBSP)[0], vAfter);
         let t;
         if (hit) { vAfter = hit.start + 0.01; t = Math.min(hit.start - 0.04, prev + 1.3); }
@@ -115,7 +116,7 @@ export const SCENES = {
         const cap = lastMax - (wordT.length - 1 - k) * 0.12;
         if (wordT[k] > cap) wordT[k] = r3(Math.max(cap, t0 + 0.05));
       }
-      wordT.forEach((t, k) => { ctx.ev(t, 'title-word', true); if (k % 2 === 0) ctx.sfx(t, 'tick', 0.5); });
+      if (!ctx.frameZeroTitle) wordT.forEach((t, k) => { ctx.ev(t, 'title-word', true); if (k % 2 === 0) ctx.sfx(t, 'tick', 0.5); });
       ctx.ev(t0 + 0.05, 'hook-zoom', true); ctx.sfx(t0 + 0.02, 'thud', 0.8);
       let motifSch = null;
       if (!n) {
@@ -144,7 +145,7 @@ export const SCENES = {
           options: inT.map((t) => around(t + HOOK_OPTION_IN, reveal ?? ctx.end)),
         };
       }
-      return { data: { n, wrong, right: opts.map((_, i) => i).filter((i) => !wrong.includes(i)), motif: n ? null : ctx.motif }, beats: { titleIn: t0, words: wordT, motif: motifSch, optIn: inT, reveal, ...(pulse ? { pulse } : {}) } };
+      return { data: { n, wrong, right: opts.map((_, i) => i).filter((i) => !wrong.includes(i)), motif: n ? null : ctx.motif }, beats: { titleIn: ctx.frameZeroTitle ? 0 : t0, frameZeroTitle: Boolean(ctx.frameZeroTitle), words: wordT, motif: motifSch, optIn: inT, reveal, ...(pulse ? { pulse } : {}) } };
     },
   },
 

@@ -958,3 +958,9 @@ describe('invocation and kit loading', () => {
     expect(queue.pending.map((e: { id: string }) => e.id)).toEqual(['border-2026-12-07', 'article-2026-12-16']);
   });
 });
+
+it.each([undefined, 'off', 'ON', 'on'])('enables discovery only for the explicit on RC value: %s', (mode) => {
+  const deps = createDeps({ env: { SOCIAL_EXPLAINER_SEARCH_MODE: mode }, day: '2026-12-16', outRoot: os.tmpdir() });
+  expect(deps.discovery).toBe(mode === 'on');
+  expect(typeof deps.article.topSearchQuery).toBe(mode === 'on' ? 'function' : 'undefined');
+});
