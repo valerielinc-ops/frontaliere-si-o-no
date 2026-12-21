@@ -951,9 +951,11 @@ export function repairTicinoCatalogueIdentityCollisions(previous, legacy, region
   const officialMatch = (record) => {
     if (record.sourceType !== 'official') return null;
     const rows = regionalByIdentity.get(ofctIdentityKey(record));
-    if (rows?.length !== 1) return null;
-    const [row] = rows;
-    return record.sourceUrl === row.sourceUrl && slugifyPharmacy(record.address) === slugifyPharmacy(row.address) ? row : null;
+    const address = slugifyPharmacy(record.address);
+    if (!address) return null;
+    const matches = (rows || []).filter((row) => row.sourceUrl === record.sourceUrl
+      && slugifyPharmacy(row.address) === address);
+    return matches.length === 1 ? matches[0] : null;
   };
   const legacyById = new Map();
   const legacyByOfficialRow = new Map();
