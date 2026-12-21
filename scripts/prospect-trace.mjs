@@ -41,6 +41,7 @@ import {
 } from './lib/prospector/candidate-store.mjs';
 import { loadRegistry, saveRegistry, observePlatform } from './lib/prospector/platform-registry.mjs';
 import { registrableDomain } from './lib/prospector/registrable.mjs';
+import { loadCoverage } from './lib/prospector/coverage.mjs';
 import { mapPool } from './lib/prospector/polite-fetch.mjs';
 import {
   CONCURRENCY,
@@ -49,7 +50,7 @@ import {
 } from './lib/prospector/config.mjs';
 import { assertKnownFlags } from './lib/prospector/cli-flags.mjs';
 import { parseTraceLimit, prioritizeTraceCandidates } from './lib/prospector/trace-priority.mjs';
-import { attributableTraceHosts, traceCandidate } from './lib/prospector/trace-candidate.mjs';
+import { applicationDomainHints, attributableTraceHosts, indexApplicationHostOwners, indexApplicationTenants, traceWithApplicationTenant } from './lib/prospector/trace-candidate.mjs';
 import { createPersistentGooglePlacesBudget } from './lib/google-places-budget.mjs';
 import {
   appendDiscoveryHealth,
@@ -72,6 +73,7 @@ startLedgerPhase('trace', { dryRun });
 
 const store = loadCandidates();
 const registry = loadRegistry();
+const applicationHostOwners = indexApplicationHostOwners(Object.values(store.candidates));
 const knownDomainOwners = new Map();
 for (const candidate of Object.values(store.candidates)) {
   const domain = candidate?.domain ? registrableDomain(candidate.domain) : null;
@@ -108,15 +110,25 @@ if (rechecked.length) console.log(`ricontrollo periodico: ${rechecked.length} si
 if (retriedDomains.length) console.log(`nuovo generatore di domini: ${retriedDomains.length} candidati rimessi in coda`);
 console.log(`in coda: ${queue.length} candidati (di ${byStatus(store, 'new').length} nuovi)\n`);
 
-const results = await mapPool(queue, CONCURRENCY, (c) => traceCandidate(c, {
+// A bounded prepass uses the EXPAND probe and the existing TRACE batch.
+const indexedTenants = indexApplicationTenants(Object.values(store.candidates), registry);
+const applicationTenantKeys = new Set(queue.filter((c) => indexedTenants.has(c.key)).slice(0, 20).map((c) => c.key));
+const coverage = applicationTenantKeys.size ? loadCoverage() : null;
+const results = await mapPool(queue, CONCURRENCY, (c) => traceWithApplicationTenant(c, {
+  applicationTenant: applicationTenantKeys.has(c.key) ? indexedTenants.get(c.key) : undefined,
+  registry,
+  coverage,
   googlePlaces: {
     apiKey: process.env.GOOGLE_MAPS_API_KEY,
     budget: googlePlacesBudget,
   },
   knownDomainOwners,
+  applyDomainHints: applicationDomainHints(c, applicationHostOwners, registry),
 }));
 
 let traced = 0;
+let applicationDomainsVerified = 0;
+let applicationTenantsVerified = 0;
 let dead = 0;
 let deferred = 0;
 let platformHits = 0;
@@ -125,6 +137,19 @@ const promoted = [];
 for (const r of results) {
   if (!r) continue;
   const { c } = r;
+  if (r.verdict === 'application_tenant') {
+    if (store.candidates[c.key]?.status !== 'new') continue;
+    setStatus(store, c.key, 'traced', {
+      ...r.tenantPatch,
+      reason: null,
+      traceRetryable: null,
+      traceRetryAt: null,
+    });
+    traced++;
+    applicationTenantsVerified++;
+    continue;
+  }
+  if (r.resolution?.source === 'seco_apply_host') applicationDomainsVerified++;
   if (r.resolution?.googlePlaces) {
     recordDomainResolverOutcome(resolverHealth, 'google_places', r.resolution.googlePlaces);
   }
@@ -188,6 +213,8 @@ for (const r of results) {
 }
 
 console.log(`\ntracciati: ${traced}   rimandati: ${deferred}   esauriti: ${dead}   sightings piattaforma: ${platformHits}`);
+console.log(`Domini verificati da host SECO: ${applicationDomainsVerified}`);
+console.log(`Tenant verificati da host SECO: ${applicationTenantsVerified}/${applicationTenantKeys.size} candidati selezionati`);
 console.log(`Google Places: ${googlePlacesBudget.requests}/${googlePlacesBudget.monthlyLimit} richieste riservate${googlePlacesBudget.reason() ? ` · ${googlePlacesBudget.reason()}` : ''}`);
 if (promoted.length) console.log(`PIATTAFORME PROMOSSE a confirmed: ${[...new Set(promoted)].join(', ')}`);
 const conf = Object.values(registry.platforms).filter((p) => p.status !== 'candidate' && p.status !== 'rejected');
