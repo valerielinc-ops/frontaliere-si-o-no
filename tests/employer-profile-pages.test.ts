@@ -544,6 +544,53 @@ describe('employerProfilePagesPlugin', () => {
     expect(namesake).not.toContain('www.eoc.ch/ospedali-e-istituti.html');
   });
 
+  it.each([
+    { label: 'an explicitly different identity', companyKey: 'other-same-name', companyDomain: 'unrelated.example' },
+    { label: 'a different key alone', companyKey: 'other-same-name', companyDomain: undefined },
+    { label: 'a different domain alone', companyKey: undefined, companyDomain: 'unrelated.example' },
+    { label: 'an incomplete but compatible identity', companyKey: undefined, companyDomain: 'www.eoc.ch', attested: true },
+    { label: 'no attested identity', companyKey: 'eoc-ente-ospedaliero-cantonale', companyDomain: undefined, noEvidence: true },
+  ])('handles $label in the same-name EOC bucket', async (row) => {
+    const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'emp-eoc-identity-'));
+    const slug = 'eoc-ente-ospedaliero-cantonale';
+    const urlPath = `/aziende/${slug}/`;
+    const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+    const older = [1, 2, 3].map((i) => ({
+      ...eocJob(i),
+      companyDomain: row.noEvidence ? undefined : 'eoc.ch',
+      datePosted: daysAgo(i + 2),
+    }));
+    const latest = {
+      ...eocJob(4),
+      companyKey: row.companyKey,
+      companyDomain: row.companyDomain,
+      title: 'Newest job in the EOC-name bucket',
+      datePosted: daysAgo(1),
+    };
+
+    try {
+      fs.mkdirSync(path.join(fixtureRoot, 'data'), { recursive: true });
+      fs.mkdirSync(path.join(fixtureRoot, 'dist'), { recursive: true });
+      fs.writeFileSync(path.join(fixtureRoot, 'data', 'jobs.json'), JSON.stringify([...older, latest]));
+      const plugin = employerProfilePagesPlugin(fixtureRoot) as unknown as { closeBundle: () => Promise<void> };
+      await plugin.closeBundle();
+      const html = fs.readFileSync(path.join(fixtureRoot, 'dist', urlPath, 'index.html'), 'utf8');
+      const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+      expect(title).toContain(row.attested ? 'rete e carriere' : 'offerte di lavoro');
+      expect(html).toContain(latest.title);
+      expect(html).toMatch(new RegExp(`rel=["']?canonical["']? href=["']?${BASE_URL}${urlPath}`));
+
+      const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]));
+      const organization = jsonLd.find((node) => node['@type'] === 'Organization');
+      expect(organization).toMatchObject({ url: `${BASE_URL}${urlPath}` });
+      expect(organization.sameAs).toBe(row.attested ? 'https://eoc.ch' : undefined);
+      expect(jsonLd.find((node) => node['@type'] === 'ItemList')).toMatchObject({ numberOfItems: 4 });
+    } finally {
+      fs.rmSync(fixtureRoot, { recursive: true, force: true });
+    }
+  });
+
   it('keeps BreadcrumbList + ItemList naming in step with the visible H1', () => {
     // Structured data must not advertise a heading the page does not show.
     const html = read('aziende/acme-corp/index.html');

@@ -283,6 +283,15 @@ export function employerTitleCandidates(locale: Locale, name: string, hasReporte
 }
 
 const EOC_COMPANY_KEY = 'eoc-ente-ospedaliero-cantonale';
+
+function isEocDomain(domain: string | undefined): boolean {
+  const host = domain?.trim().toLowerCase();
+  return host === 'eoc.ch' || host === 'www.eoc.ch';
+}
+
+function isAttestedEocJob(job: CorpusJob): boolean {
+  return job.companyKey === EOC_COMPANY_KEY && isEocDomain(job.companyDomain);
+}
 const EOC_NETWORK_URL = 'https://www.eoc.ch/ospedali-e-istituti.html';
 const EOC_CAREERS_URL = 'https://www.eoc.ch/lavorare-in-eoc/offerte-lavoro.html';
 
@@ -1158,6 +1167,13 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         // the hreflang/alternate set lists ONLY indexable locales — an index
         // page never points an alternate at a noindex sibling (reviewer
         // adversarial check). Rendering is reused in the emit loop below.
+        // The slug groups display names, so even a row withheld in one locale
+        // can contradict the identity of the employer shared by the bucket.
+        const hasEocConflict = group.some(isAttestedEocJob) && group.some((job) => {
+          const key = job.companyKey?.trim();
+          const domain = job.companyDomain?.trim();
+          return Boolean((key && key !== EOC_COMPANY_KEY) || (domain && !isEocDomain(domain)));
+        });
         const rendered = LOCALES.map((locale) => {
           const localeGroup = filterJobsToActiveDetails(
             selectProfileLocaleInventory(group, locale),
@@ -1174,11 +1190,8 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             salarySummary: reportedSalarySummary,
             trend: profile.trend ?? null,
           });
-          const eocCopy = liveProfile.companyKey === EOC_COMPANY_KEY
-            && localeGroup.some((job) => job.companyKey === EOC_COMPANY_KEY
-              && ['eoc.ch', 'www.eoc.ch'].includes(job.companyDomain?.trim().toLowerCase() ?? ''))
-            ? EOC_PROFILE_COPY[locale]
-            : undefined;
+          const eocIdentity = hasEocConflict ? undefined : localeGroup.find(isAttestedEocJob);
+          const eocCopy = eocIdentity ? EOC_PROFILE_COPY[locale] : undefined;
           const salary = reportedSalarySummary(localeGroup);
           const hasReportedPay = salary.sampleCount > 0
             && (salary.medianChf !== null || reportedSalaryRange(localeGroup) !== null);
@@ -1207,6 +1220,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             indexable,
             liveProfile,
             eocCopy,
+            eocIdentity,
             listed,
             liveActive,
             hasReportedPay,
@@ -1223,7 +1237,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           ...(indexableLocales.includes('it') ? [`x-default|${BASE_URL}${profilePath('it', slug)}`] : []),
         ];
 
-        for (const { locale, bodyHtml, indexable, liveProfile, eocCopy, listed, liveActive, hasReportedPay } of rendered) {
+        for (const { locale, bodyHtml, indexable, liveProfile, eocCopy, eocIdentity, listed, liveActive, hasReportedPay } of rendered) {
           const urlPath = profilePath(locale, slug);
           const canonicalUrl = `${BASE_URL}${urlPath}`;
 
@@ -1244,9 +1258,9 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             .map((posting, idx) => ({ '@type': 'ListItem', position: idx + 1, item: posting }));
           const representativeJob = listed.find((job) => String(job.companyDomain || '').trim()) || listed[0];
           const organization = buildCompanyOrganization({
-            company: liveProfile.name,
-            companyKey: liveProfile.companyKey,
-            companyDomain: representativeJob?.companyDomain,
+            company: eocIdentity?.company ?? liveProfile.name,
+            companyKey: eocIdentity?.companyKey ?? liveProfile.companyKey,
+            companyDomain: hasEocConflict ? undefined : (eocIdentity ?? representativeJob)?.companyDomain,
           }, {
             locale,
             baseUrl: BASE_URL,
@@ -1314,10 +1328,10 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           emittedProfiles.push({
             locale,
             path: urlPath,
-            label: liveProfile.name,
+            label: eocIdentity?.company ?? liveProfile.name,
             title,
             indexable,
-            companyKey: liveProfile.companyKey ?? null,
+            companyKey: eocIdentity?.companyKey ?? liveProfile.companyKey ?? null,
           });
 
           if (locale === 'it' && indexable) {
