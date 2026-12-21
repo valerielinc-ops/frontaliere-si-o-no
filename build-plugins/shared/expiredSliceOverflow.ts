@@ -279,11 +279,16 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       if (!claim.resolved || !claim.path || !this.locationVerified(job, slug)) continue;
       const routePath = String(claim.path).replace(/^\/+|\/+$/g, '');
       const prior = this.pathScopedOwners.get(routePath);
-      if (prior && prior.identity !== identity) {
-        this.pathScopedOwners.set(routePath, { ...prior, ambiguous: true });
-        continue;
+      if (prior) {
+        if (prior.rank > rank) continue;
+        if (prior.rank === rank) {
+          if (prior.ambiguous) continue;
+          if (prior.identity !== identity) {
+            this.pathScopedOwners.set(routePath, { ...prior, ambiguous: true });
+          }
+          continue;
+        }
       }
-      if (prior) continue;
       this.pathScopedOwners.set(routePath, {
         job,
         identity,

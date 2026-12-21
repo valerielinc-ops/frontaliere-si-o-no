@@ -349,6 +349,48 @@ describe('expired slice overflow', () => {
     }
   });
 
+  it('lets an exact multi-route claim replace a previous-slug owner for the shared path', () => {
+    const slug = 'role-example-buchs';
+    const agPath = buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, '');
+    const tiPath = buildCanonicalJobDetailPath('it', 'TI', slug).replace(/^\/+|\/+$/g, '');
+    const prior = {
+      id: 'previous-ag-posting',
+      url: 'https://example.test/jobs/previous-ag-posting',
+      slug: 'different-current-role-buchs',
+      slugByLocale: { it: 'different-current-role-buchs' },
+      previousSlugsByLocale: { it: [slug] },
+      title: 'Previous AG posting',
+      location: 'Buchs',
+      canton: 'AG',
+    };
+    const incoming = {
+      id: 'exact-ag-ti-posting',
+      url: 'https://example.test/jobs/exact-ag-ti-posting',
+      slug,
+      slugByLocale: { it: slug },
+      title: 'Exact AG posting',
+      location: 'Buchs',
+      canton: 'AG',
+      routeOwners: [{ locale: 'it', slug, path: `/${tiPath}`, canton: 'TI' }],
+    };
+
+    for (const jobs of [[prior, incoming], [incoming, prior]]) {
+      const primary = new Map<string, typeof incoming>();
+      const overflow = new ExpiredSliceOverflow<typeof incoming>();
+      const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
+      try {
+        owners.add(jobs, 1, () => 1);
+        const routes = owners.pathScopedRoutes(slug);
+        expect(routes.map(({ path }) => path).sort()).toEqual([agPath, tiPath].sort());
+        expect(routes.every(({ job }) => job === incoming)).toBe(true);
+        expect(owners.matchesRoute(prior, agPath)).toBe(false);
+        expect(owners.matchesRoute(incoming, agPath)).toBe(true);
+        expect(owners.matchesRoute(incoming, tiPath)).toBe(true);
+        expect(owners.exactClaimStats()).toEqual({ claims: 2, resolved: 2, payloadMissing: 0, ambiguous: 0, unverified: 0 });
+      } finally { overflow.close(); }
+    }
+  });
+
   it('does not admit a route whose explicit owner canton is unknown', () => {
     const slug = 'role-example-buchs';
     const record = {
