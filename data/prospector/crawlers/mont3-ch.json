@@ -1,0 +1,25 @@
+{
+  "companyKey": "mont3-ch",
+  "companyName": "Mont3 Suisse",
+  "companyHost": "mont3.ch",
+  "verifiedEmployerDomain": "mont3.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://mont3.ch/jobs/"
+  ],
+  "detailTemplate": "/jobs/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Social media genius",
+    "Vibe coder",
+    "Sales"
+  ],
+  "canton": "TI",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-21T14:42:20.582Z",
+  "candidateKey": "mont3@lugano"
+}
