@@ -1041,7 +1041,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  structuredData: [
  {
  "@context": "https://schema.org",
- "@type": "WebPage",
+ "@type": "WebApplication",
  "name": "Simulazione Tasse Nuovi Frontalieri 2026",
  "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/`,
  "description": "Simulatore gratuito per il calcolo delle tasse dei nuovi frontalieri secondo il nuovo accordo fiscale Italia-Svizzera: imposta alla fonte, IRPEF con franchigia €10.000, credito d'imposta.",

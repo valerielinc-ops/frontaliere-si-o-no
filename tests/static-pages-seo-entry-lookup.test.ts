@@ -4,6 +4,8 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { BASE_URL } from '../build-plugins/constants';
+import { renderStaticSeoStructuredData } from '../build-plugins/staticPagesPlugin';
+import { editorialModifiedDate } from '../build-plugins/shared/editorialDates';
 import { jsToJson } from '../build-plugins/shared/jsToJson';
 import { FISCAL_PARAMS_UPDATED_AT } from '../services/contentDates';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
@@ -385,23 +387,17 @@ describe('seo source files parse contract (real files)', () => {
     expect(offenders, offenders.join('\n')).toEqual([]);
   });
 
-  it('uses the fiscal model date in both static and SPA simulation metadata', () => {
+  it('emits the fiscal data date once in the simulation JSON-LD without an editorial date', () => {
     const src = readFileSync(path.resolve(ROOT, 'services', 'seo', 'seo-pages.ts'), 'utf-8');
-    const spaEntry = SEO_PAGES_METADATA.newFrontierTaxSim;
-    const source = parseEntries(src).get(spaEntry.canonicalPath!)?.sd ?? '';
-    const staticNodes = JSON.parse(jsToJson(source, {
-      baseUrl: BASE_URL,
-      buildDateIso: '2026-01-01T00:00:00.000Z',
-    })) as Array<Record<string, unknown>>;
+    const canonicalPath = '/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/';
+    const source = parseEntries(src).get(canonicalPath)?.sd ?? '';
+    const separator = '</script>\n <script type="application/ld+json">';
+    const serialized = renderStaticSeoStructuredData(source, '2026-01-01T00:00:00.000Z');
+    const nodes = serialized.split(separator).map((block) => JSON.parse(block));
 
-    expect(staticNodes).toContainEqual(expect.objectContaining({
-      '@type': 'WebPage',
-      dateModified: FISCAL_PARAMS_UPDATED_AT,
-    }));
-    expect(spaEntry.structuredData).toContainEqual(expect.objectContaining({
-      '@type': 'WebPage',
-      dateModified: FISCAL_PARAMS_UPDATED_AT,
-    }));
+    expect(nodes.map((node) => node['@type'])).toEqual(['WebApplication', 'HowTo', 'FAQPage']);
+    expect(nodes[0].dateModified).toBe(FISCAL_PARAMS_UPDATED_AT);
+    expect(editorialModifiedDate(serialized, separator)).toBeUndefined();
   });
 
   it('/supporto/ and /metodologia/ structuredData parse to their declared @type', () => {

@@ -165,8 +165,8 @@ describe('FAQ della simulazione nuovi frontalieri', () => {
     expect(serialized).not.toMatch(/tabella A\/B\/C\/H/);
     expect(serialized).not.toMatch(/\(A, B, C o H\)\./);
     expect(serialized).toMatch(/R, S, T/);
-    const webPage = entry.structuredData.find((node) => node['@type'] === 'WebPage')!;
-    expect(webPage.dateModified.slice(0, 10)).toBe(FISCAL_PARAMS_UPDATED_AT);
+    const application = entry.structuredData.find((node) => node['@type'] === 'WebApplication');
+    expect(application?.dateModified).toBe(FISCAL_PARAMS_UPDATED_AT);
   });
 
   it('il testo visibile contiene tutte le domande: nessun limite di 5 per questa pagina', () => {
