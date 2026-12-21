@@ -1,7 +1,7 @@
 {
   "crawlerKey": "postfinance",
-  "assembledAt": "2026-12-20T22:04:12.231Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T09:09:51.257Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "url": "https://jobs.postfinance.ch/job/Teamleitung-Finanzplanung/75260-de_DE",
@@ -91,7 +91,9 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T09:09:45.035Z"
     },
     {
       "url": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Z%C3%BCrich-&-Zentralschweiz/75265-de_DE",
@@ -178,7 +180,9 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T09:09:45.035Z"
     },
     {
       "url": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Ostschweiz/75266-de_DE",
@@ -265,7 +269,9 @@
       "addressRegion": "SG",
       "streetAddress": "Ostschweiz",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T09:09:45.035Z"
     },
     {
       "url": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Mittelland-&-Nordwestschweiz/75267-de_DE",
@@ -354,7 +360,9 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T09:09:45.035Z"
     },
     {
       "url": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Romandie/75268-de_DE",
@@ -447,7 +455,9 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T09:09:45.035Z"
     },
     {
       "url": "https://jobs.postfinance.ch/job/Architecture-Owner-%28wmd%29/75191-de_DE",
@@ -488,8 +498,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:16.380Z",
-      "validThrough": "2027-02-21T22:02:16.380Z",
+      "crawledAt": "2026-12-21T09:09:45.016Z",
+      "validThrough": "2027-02-22T09:09:45.016Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
@@ -500,24 +510,24 @@
         "location": "Bern"
       },
       "id": "postfinance-db3ae37bd0a1",
+      "previousSlugs": [
+        "architecture-owner-w-m-d-postfinance",
+        "architecture-owner-w-m-d-postfinance-bern"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "architecture-owner-w-m-d-postfinance-bern"
-        ],
         "it": [
           "architecture-owner-w-m-d-postfinance"
         ],
         "en": [
           "architecture-owner-w-m-d-postfinance"
         ],
+        "de": [
+          "architecture-owner-w-m-d-postfinance-bern"
+        ],
         "fr": [
           "architecture-owner-w-m-d-postfinance"
         ]
       },
-      "previousSlugs": [
-        "architecture-owner-w-m-d-postfinance",
-        "architecture-owner-w-m-d-postfinance-bern"
-      ],
       "firstSeenAt": "2026-11-23T09:51:59.547Z",
       "salaryMin": 73000,
       "salaryMax": 124500,
@@ -579,8 +589,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:15.774Z",
-      "validThrough": "2027-02-21T22:02:15.774Z",
+      "crawledAt": "2026-12-21T09:09:44.356Z",
+      "validThrough": "2027-02-22T09:09:44.356Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -707,7 +717,9 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T09:09:45.035Z"
     },
     {
       "url": "https://jobs.postfinance.ch/job/AI-Engineer-Chat-und-Voicebot/74762-de_DE",
@@ -748,8 +760,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:14.726Z",
-      "validThrough": "2027-01-19T22:02:14.726Z",
+      "crawledAt": "2026-12-21T09:09:43.838Z",
+      "validThrough": "2027-01-20T09:09:43.838Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
@@ -829,8 +841,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:14.234Z",
-      "validThrough": "2027-03-02T22:02:14.234Z",
+      "crawledAt": "2026-12-21T09:09:43.287Z",
+      "validThrough": "2027-03-03T09:09:43.287Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -916,8 +928,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:13.733Z",
-      "validThrough": "2027-03-02T22:02:13.733Z",
+      "crawledAt": "2026-12-21T09:09:42.709Z",
+      "validThrough": "2027-03-03T09:09:42.709Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "junior",
@@ -1003,8 +1015,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:13.272Z",
-      "validThrough": "2027-02-03T22:02:13.272Z",
+      "crawledAt": "2026-12-21T09:09:42.118Z",
+      "validThrough": "2027-02-04T09:09:42.118Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -1095,7 +1107,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:12.784Z",
+      "crawledAt": "2026-12-21T09:09:41.596Z",
       "validThrough": "2027-01-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -1176,8 +1188,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:12.335Z",
-      "validThrough": "2027-03-03T22:02:12.335Z",
+      "crawledAt": "2026-12-21T09:09:41.066Z",
+      "validThrough": "2027-03-04T09:09:41.066Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -1266,7 +1278,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:11.786Z",
+      "crawledAt": "2026-12-21T09:09:40.458Z",
       "validThrough": "2027-07-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -1350,8 +1362,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:11.324Z",
-      "validThrough": "2027-03-08T22:02:11.324Z",
+      "crawledAt": "2026-12-21T09:09:39.779Z",
+      "validThrough": "2027-03-09T09:09:39.779Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -1442,7 +1454,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:10.884Z",
+      "crawledAt": "2026-12-21T09:09:39.156Z",
       "validThrough": "2027-05-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -1529,7 +1541,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:10.312Z",
+      "crawledAt": "2026-12-21T09:09:38.610Z",
       "validThrough": "2027-08-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -1618,7 +1630,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:09.735Z",
+      "crawledAt": "2026-12-21T09:09:38.094Z",
       "validThrough": "2027-08-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -1705,7 +1717,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:09.267Z",
+      "crawledAt": "2026-12-21T09:09:37.521Z",
       "validThrough": "2027-08-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -1793,7 +1805,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:08.667Z",
+      "crawledAt": "2026-12-21T09:09:36.902Z",
       "validThrough": "2027-11-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -1880,7 +1892,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:08.071Z",
+      "crawledAt": "2026-12-21T09:09:36.373Z",
       "validThrough": "2027-11-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -1968,8 +1980,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:07.602Z",
-      "validThrough": "2027-03-15T22:02:07.602Z",
+      "crawledAt": "2026-12-21T09:09:35.836Z",
+      "validThrough": "2027-03-16T09:09:35.836Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -2055,8 +2067,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:07.022Z",
-      "validThrough": "2027-03-17T22:02:07.022Z",
+      "crawledAt": "2026-12-21T09:09:35.293Z",
+      "validThrough": "2027-03-18T09:09:35.293Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
@@ -2074,10 +2086,10 @@
         "it": [
           "teamlead-credit-risk-control-w-m-d-postfinance"
         ],
-        "fr": [
+        "en": [
           "teamlead-credit-risk-control-w-m-d-postfinance"
         ],
-        "en": [
+        "fr": [
           "teamlead-credit-risk-control-w-m-d-postfinance"
         ]
       },
@@ -2142,8 +2154,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:02:06.576Z",
-      "validThrough": "2027-03-19T22:02:06.576Z",
+      "crawledAt": "2026-12-21T09:09:34.769Z",
+      "validThrough": "2027-03-19T09:09:34.769Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",

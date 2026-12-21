@@ -141,6 +141,7 @@
     "https://team.lidl.ch/de/jobs/stv.-filialleiter-stv.-filialleiterin-m-w-d-80-100-luzern-771606",
     "https://team.lidl.ch/de/jobs/stv.-filialleiter-stv.-filialleiterin-m-w-d-80-100-lyss-779679",
     "https://team.lidl.ch/de/jobs/stv.-filialleiter-stv.-filialleiterin-m-w-d-80-100-muri-ag-773205",
+    "https://team.lidl.ch/de/jobs/stv.-filialleiter-stv.-filialleiterin-m-w-d-80-100-oeschgen-782708",
     "https://team.lidl.ch/de/jobs/stv.-filialleiter-stv.-filialleiterin-m-w-d-80-100-ostermundigen-713806",
     "https://team.lidl.ch/de/jobs/stv.-filialleiter-stv.-filialleiterin-m-w-d-80-100-perlen-763040",
     "https://team.lidl.ch/de/jobs/stv.-filialleiter-stv.-filialleiterin-m-w-d-80-100-rapperswil-jona-712401",
@@ -262,7 +263,7 @@
     "https://team.lidl.ch/it/jobs/apprendistato-nel-commercio-al-dettaglio-cfp-o-afc-riazzino-738062"
   ],
   "notes": "Dedicated Lidl crawler seeds from team.lidl.ch LiCa search API (/it/api/v1/search), drained through count-bound language partitions whose totals equal the national CH-wide feed; per-job canton inferred from source-backed city/postal signals, with unresolved CH locations failing closed.",
-  "updatedAt": "2026-12-20T21:51:55.417Z",
+  "updatedAt": "2026-12-21T09:03:04.441Z",
   "seedMetaByUrl": {
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-40-60-1-sierre-707576": {
       "location": "Sierre",
@@ -1902,6 +1903,15 @@
       "companyDomain": "lidl.ch",
       "contract": "Part-time"
     },
+    "https://team.lidl.ch/de/jobs/stv.-filialleiter-stv.-filialleiterin-m-w-d-80-100-oeschgen-782708": {
+      "location": "Oeschgen",
+      "addressLocality": "Oeschgen",
+      "canton": "AG",
+      "country": "CH",
+      "company": "Lidl Svizzera",
+      "companyDomain": "lidl.ch",
+      "contract": "Part-time"
+    },
     "https://team.lidl.ch/de/jobs/lehrstelle-detailhandel-eba-oder-efz-kloten-727528": {
       "location": "Kloten",
       "addressLocality": "Kloten",
@@ -2307,6 +2317,15 @@
       "companyDomain": "lidl.ch",
       "contract": "Part-time"
     },
+    "https://team.lidl.ch/fr/jobs/agent-agente-de-nettoyage-h-f-d-20-bulle-768299": {
+      "location": "Bulle",
+      "addressLocality": "Bulle",
+      "canton": "FR",
+      "country": "CH",
+      "company": "Lidl Svizzera",
+      "companyDomain": "lidl.ch",
+      "contract": "Part-time"
+    },
     "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-40-bulle-768283": {
       "location": "Bulle",
       "addressLocality": "Bulle",
@@ -2325,15 +2344,6 @@
       "companyDomain": "lidl.ch",
       "contract": "Part-time"
     },
-    "https://team.lidl.ch/fr/jobs/agent-agente-de-nettoyage-h-f-d-20-bulle-768299": {
-      "location": "Bulle",
-      "addressLocality": "Bulle",
-      "canton": "FR",
-      "country": "CH",
-      "company": "Lidl Svizzera",
-      "companyDomain": "lidl.ch",
-      "contract": "Part-time"
-    },
     "https://team.lidl.ch/fr/jobs/apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-matran-725994": {
       "location": "Matran",
       "addressLocality": "Matran",
@@ -2342,15 +2352,6 @@
       "company": "Lidl Svizzera",
       "companyDomain": "lidl.ch",
       "contract": "Full-time"
-    },
-    "https://team.lidl.ch/fr/jobs/vendeur-polyvalent-vendeuse-polyvalente-h-f-d-40-matran-696138": {
-      "location": "Matran",
-      "addressLocality": "Matran",
-      "canton": "FR",
-      "country": "CH",
-      "company": "Lidl Svizzera",
-      "companyDomain": "lidl.ch",
-      "contract": "Part-time"
     },
     "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-40-matran-768473": {
       "location": "Matran",
@@ -2362,6 +2363,15 @@
       "contract": "Part-time"
     },
     "https://team.lidl.ch/fr/jobs/job-etudiant-etudiante-vente-h-f-d-20-matran-780165": {
+      "location": "Matran",
+      "addressLocality": "Matran",
+      "canton": "FR",
+      "country": "CH",
+      "company": "Lidl Svizzera",
+      "companyDomain": "lidl.ch",
+      "contract": "Part-time"
+    },
+    "https://team.lidl.ch/fr/jobs/vendeur-polyvalent-vendeuse-polyvalente-h-f-d-40-matran-696138": {
       "location": "Matran",
       "addressLocality": "Matran",
       "canton": "FR",
@@ -2415,7 +2425,7 @@
       "companyDomain": "lidl.ch",
       "contract": "Part-time"
     },
-    "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-40-fribourg-768484": {
+    "https://team.lidl.ch/fr/jobs/job-etudiant-etudiante-vente-h-f-d-20-fribourg-780166": {
       "location": "Fribourg",
       "addressLocality": "Fribourg",
       "canton": "FR",
@@ -2424,7 +2434,7 @@
       "companyDomain": "lidl.ch",
       "contract": "Part-time"
     },
-    "https://team.lidl.ch/fr/jobs/job-etudiant-etudiante-vente-h-f-d-20-fribourg-780166": {
+    "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-40-fribourg-768484": {
       "location": "Fribourg",
       "addressLocality": "Fribourg",
       "canton": "FR",
