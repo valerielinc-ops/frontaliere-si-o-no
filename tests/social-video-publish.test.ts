@@ -309,13 +309,20 @@ describe('API video social', () => {
     );
     const { options, rows } = publisher('live');
     const adapter = facebookReels({ accountId: fbPage, token: 'synthetic', fetchImpl });
+    const resume = vi.spyOn(adapter, 'resumeMediaPreparation');
+    const reconcile = vi.spyOn(adapter, 'reconcile');
     const input = { ...options, adapter };
     await expect(publishVideo(input)).rejects.toMatchObject({ status: 503 });
     expect(await options.progress.read()).toMatchObject({ mediaId: fbId, stage: 'media-preparation' });
     await expect(publishVideo(input)).resolves.toMatchObject({ outcome: 'live', nativePostId: fbId });
     const finishes = fetchImpl.mock.calls.filter(([, init]) => (init?.body as URLSearchParams)?.get?.('upload_phase') === 'finish');
     expect(finishes).toHaveLength(1);
+    expect(fetchImpl.mock.calls.filter(([, init]) => (init?.body as URLSearchParams)?.get?.('upload_phase') === 'start')).toHaveLength(1);
     expect((finishes[0][1]?.body as URLSearchParams).get('video_id')).toBe(fbId);
+    expect(resume).toHaveBeenCalledTimes(1);
+    expect(resume).toHaveBeenCalledWith(expect.objectContaining({ mediaId: fbId, stage: 'media-preparation' }));
+    expect(reconcile).not.toHaveBeenCalled();
+    expect(options.select).toHaveBeenCalledTimes(1);
     expect(options.reservations.claim).toHaveBeenCalledTimes(1);
     expect(options.reservations.mark).toHaveBeenCalledTimes(1);
     expect(rows).toHaveLength(1);
@@ -352,16 +359,32 @@ describe('API video social', () => {
     );
     const { options, rows } = publisher('live');
     const adapter = linkedinMemberVideo({ accountId: liMember, token: 'synthetic', fetchImpl });
+    const resume = vi.spyOn(adapter, 'resumeMediaPreparation');
+    const reconcile = vi.spyOn(adapter, 'reconcile');
     const input = { ...options, platform: 'linkedinMember', adapter };
     await expect(publishVideo(input)).rejects.toMatchObject({ status: 503 });
     expect(await options.progress.read()).toMatchObject({ mediaId: liMedia, stage: 'media-preparation' });
     await expect(publishVideo(input)).resolves.toMatchObject({ outcome: 'live', nativePostId: liPost });
     const posts = fetchImpl.mock.calls.filter(([url, init]) => String(url).endsWith('/posts') && init?.method === 'POST');
     expect(posts).toHaveLength(1);
+    expect(fetchImpl.mock.calls.filter(([url]) => String(url).includes('action=initializeUpload'))).toHaveLength(1);
     expect(JSON.parse(String(posts[0][1]?.body)).content.media.id).toBe(liMedia);
+    expect(resume).toHaveBeenCalledTimes(1);
+    expect(resume).toHaveBeenCalledWith(expect.objectContaining({ mediaId: liMedia, stage: 'media-preparation' }));
+    expect(reconcile).not.toHaveBeenCalled();
+    expect(options.select).toHaveBeenCalledTimes(1);
     expect(options.reservations.claim).toHaveBeenCalledTimes(1);
     expect(options.reservations.mark).toHaveBeenCalledTimes(1);
     expect(rows).toHaveLength(1);
+  });
+
+  it('ferma un checkpoint pre-pubblicazione quando il canale non offre la ripresa', async () => {
+    const { options } = publisher('live');
+    await options.progress.begin({ mode: 'live', stage: 'media-preparation', mediaId: fbId, sha256 });
+    await expect(publishVideo(options)).rejects.toThrow('Checkpoint pre-pubblicazione video non riprendibile');
+    expect(options.adapter.reconcile).not.toHaveBeenCalled();
+    expect(options.adapter.create).not.toHaveBeenCalled();
+    expect(options.reservations.release).not.toHaveBeenCalled();
   });
 
   it('non replica il POST LinkedIn dopo la perdita della risposta e non sblocca i record legacy', async () => {
@@ -378,6 +401,7 @@ describe('API video social', () => {
         throw new Error('Risposta persa dopo l’invio');
       });
     const adapter = linkedinMemberVideo({ accountId: liMember, token: 'synthetic', fetchImpl });
+    const resume = vi.spyOn(adapter, 'resumeMediaPreparation');
     const input = { ...options, platform: 'linkedinMember', adapter };
     await expect(publishVideo(input)).rejects.toMatchObject({ ambiguous: true });
     expect(checkpointAtSend).toMatchObject({ mediaId: liMedia, stage: 'publication-started' });
@@ -385,6 +409,7 @@ describe('API video social', () => {
     await options.progress.begin({ mode: 'live', mediaId: liMedia, sha256 });
     await expect(publishVideo(input)).rejects.toThrow('ID del post');
     expect(fetchImpl.mock.calls.filter(([url, init]) => String(url).endsWith('/posts') && init?.method === 'POST')).toHaveLength(1);
+    expect(resume).not.toHaveBeenCalled();
     expect(options.reservations.mark).not.toHaveBeenCalled();
     expect(options.reservations.release).not.toHaveBeenCalled();
   });

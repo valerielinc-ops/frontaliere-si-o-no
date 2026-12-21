@@ -76,7 +76,7 @@ export function facebookReels({ accountId, token, fetchImpl = fetch, wait = slee
     accountId,
     limits: { min: 3000, max: 90_000 },
     reconcile,
-    async resume({ mediaId, pendingVideo, pendingCaption, uploadConfirmed, checkpoint, download }) {
+    async resumeMediaPreparation({ mediaId, pendingVideo, pendingCaption, uploadConfirmed, checkpoint, download }) {
       if (!FACEBOOK_ID.test(mediaId ?? '') || !pendingVideo || typeof pendingCaption !== 'string') {
         throw new Error('Checkpoint Reel Facebook incompleto');
       }

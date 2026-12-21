@@ -50,10 +50,19 @@ export async function publishVideo({
     if (mode === 'dry' && state.proof) {
       return { outcome: 'dry-already-done', evidence: state.proof.evidence, mediaId: state.mediaId };
     }
-    if (mode === 'live' && state.stage === 'media-preparation' && !state.nativePostId && adapter.resume) {
-      return complete(await adapter.resume({ ...state, checkpoint, download, now }));
+    // Una ricevuta nativa, un invio già avviato o un record legacy
+    // consentono soltanto la riconciliazione in lettura.
+    if (mode !== 'live' || state.stage !== 'media-preparation' || state.nativePostId) {
+      return complete(await adapter.reconcile(state));
     }
-    return complete(await adapter.reconcile(state));
+
+    // La fase salvata attesta che il POST pubblico non è ancora partito.
+    // Riprendi l'ID esistente senza selezione, prenotazione o nuova sessione.
+    if (state.mode !== 'live' || !state.mediaId || !adapter.resumeMediaPreparation) {
+      throw new Error('Checkpoint pre-pubblicazione video non riprendibile');
+    }
+    const proof = await adapter.resumeMediaPreparation({ ...state, checkpoint, download, now });
+    return complete(proof);
   }
 
   const seen = new Set(ledger.map((row) => row.sha256));

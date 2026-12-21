@@ -122,7 +122,7 @@ export function linkedinMemberVideo({ accountId, token, fetchImpl = fetch, wait 
     accountId,
     limits: { min: 3000, max: 90_000 },
     reconcile,
-    async resume({ mediaId, pendingCaption, checkpoint, now }) {
+    async resumeMediaPreparation({ mediaId, pendingCaption, checkpoint, now }) {
       if (!VIDEO.test(mediaId ?? '') || typeof pendingCaption !== 'string') {
         throw new Error('Checkpoint video LinkedIn incompleto');
       }
