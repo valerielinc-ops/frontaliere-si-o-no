@@ -66,7 +66,7 @@ import {
   normalizeJobLocale,
   sourceLocaleTextCandidates,
   sourceLocaleTextForTranslation,
-  titleLooksUntranslated,
+  titleLooksUntranslatedForRepair,
 } from './lib/job-locale-utils.mjs';
 import { fillUnsupportedSourceTitleSlots } from './lib/dedicated-crawler-common.mjs';
 import {
@@ -1049,7 +1049,8 @@ export function classifyMopupStructure({
         decision: existing === incoming ? 'skip:no-op' : 'skip:existing-good',
       };
     }
-    const ask = (title) => titleLooksUntranslated({
+    const ask = (title) => titleLooksUntranslatedForRepair({
+      englishTitle: job.titleByLocale?.en,
       title,
       sourceTitle: normalizedSourceText,
       sourceLang: srcLang,
