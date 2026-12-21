@@ -203,6 +203,23 @@ describe('job intent landings', () => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
   });
 
+  it.each([
+    'Work is Monday to Friday only, restaurant has a Saturday brunch.',
+    'Arbeit ausschließlich von Montag bis Freitag, Samstag gibt es einen Markt.',
+    'Turni dal lunedì al venerdì, sede vicino al mercato del sabato.',
+  ])('does not attach a separate weekend statement to the work schedule: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
+  it.each([
+    'Lavoro a turni, sabato e domenica.',
+    'Turni da concordare, sabato, domenica e festivi compresi.',
+    'Working days are Friday, Saturday and Sunday.',
+    'Disponibilità nel lavorare a turni, giorni domenicali e festivi compresi.',
+  ])('keeps a comma followed by a list of scheduled days: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
   it('uses the same five active, distinct Ticino jobs in its feed and related links', () => {
     const now = new Date();
     const dates = (days: number) => new Date(now.getTime() + days * 86_400_000).toISOString();

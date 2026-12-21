@@ -201,6 +201,7 @@ const EXPERIENCE_EXCEPTION = /\b(?:senza (?:alcuna )?esperienza|(?:without (?:an
 const WEEKEND_EXCLUDED_CONTEXT = /\b(?:non|nessun[oa]?|senza|mai|esclus[oaie]|facoltativ[oaie]|liber[oi]|riposo|tempo libero|chius[oi]|apert[oi]|apertura|event[oi]|no|not|never|without|off|free|leisure|excluded|optional|closed|opening|open hours|events?|festival|kein(?:e[nsrm]?)?|nicht|nie|ohne|ausgeschlossen|ausgenommen|freiwillig|frei(?:e[nsrm]?)?|freizeit|geschlossen|geoffnet|offnungszeiten|veranstaltung(?:en)?|pas|jamais|sans|exclu(?:e|s|es)?|facultati(?:f|ve)s?|repos|temps libre|libres?|ferme(?:e|s|es)?|ouvert(?:e|s|es)?|ouverture|evenement(?:s)?)\b/;
 const WEEKEND_SIGNAL_DISTANCE = 55;
 const WEEKEND_CONTEXT_DISTANCE = 80;
+const DAY_LIST_WORDS = /\b(?:lunedi|martedi|mercoledi|giovedi|venerdi|giorn[oi]|festivi|e|ed|o|compres[oi]|inclus[oi]|monday|tuesday|wednesday|thursday|friday|public holidays?|and|or|including|included|montag|dienstag|mittwoch|donnerstag|freitag|feiertage?|und|oder|einschlie(?:ss|ß)lich|lundi|mardi|mercredi|jeudi|vendredi|jours feries|et|ou|compris|inclus)\b/g;
 // A comma before a fresh affirmative requirement separates two propositions.
 // Ordinary commas remain in the clause, including lists of days and exclusions.
 const WEEKEND_REQUIREMENT_START = new RegExp(`,\\s*(?=(?:${
@@ -228,6 +229,18 @@ function matchesWeekendClause(clause: string): boolean {
       const signalEnd = signal.index + signal[0].length;
       return signal.index < day.index ? text.slice(signalEnd, day.index) : text.slice(dayEnd, signal.index);
     };
+    const staysInSchedule = (signal: RegExpMatchArray, gap: string) => {
+      const comma = gap.indexOf(',');
+      if (comma < 0) return true;
+      if (signal.index > day.index) return false;
+      // A following comma can continue the schedule only with day-list items.
+      // Inspect the end of the day's item too, so "Saturday has a market"
+      // does not qualify as a scheduled day just because it starts with one.
+      const listStart = signal.index + signal[0].length + comma + 1;
+      const nextComma = text.indexOf(',', dayEnd);
+      const continuation = text.slice(listStart, nextComma < 0 ? text.length : nextComma);
+      return DIRECT_TIME_LINK.test(continuation.replace(WEEKEND_DAYS, ' ').replace(DAY_LIST_WORDS, ' '));
+    };
     // With a nearby amenity, a generic mention of work cannot qualify the day.
     // A work schedule can still use shift modifiers; standalone availability cannot.
     return workSignals.some((signal) => {
@@ -239,10 +252,11 @@ function matchesWeekendClause(clause: string): boolean {
       }
       const gap = gapToDay(signal);
       return gap.length <= WEEKEND_SIGNAL_DISTANCE
+        && staysInSchedule(signal, gap)
         && (!hasOtherAvailability || DIRECT_TIME_LINK.test(gap.replace(SHIFT_MODIFIERS, ' ')));
     }) || (!hasOtherAvailability && availabilitySignals.some((signal) => {
       const gap = gapToDay(signal);
-      return gap.length <= WEEKEND_SIGNAL_DISTANCE && DIRECT_TIME_LINK.test(gap);
+      return gap.length <= WEEKEND_SIGNAL_DISTANCE && staysInSchedule(signal, gap) && DIRECT_TIME_LINK.test(gap);
     }));
   });
 }
