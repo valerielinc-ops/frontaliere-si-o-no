@@ -195,11 +195,11 @@ describe('prune-dedup-from-slices route inheritance', () => {
     const survivor = {
       ...denner('https://www.jobs.ch/en/vacancies/detail/abc/', {
         it: 'survivor-it-buchs',
-        en: 'survivor-en-buchs',
+        en: master,
         de: 'survivor-de-buchs',
         fr: 'survivor-fr-buchs',
       }, { canton: 'SG' }),
-      slug: master,
+      slug: 'survivor-master-buchs',
     };
     const prunedBridge = jobDetailOwnershipPathsFor('en', master, pruned, { expired: false })?.paths[0];
     const survivorBridge = jobDetailOwnershipPathsFor('en', master, survivor, { expired: false })?.paths[0];
@@ -229,11 +229,11 @@ describe('prune-dedup-from-slices route inheritance', () => {
     const survivor = {
       ...denner('https://www.jobs.ch/en/vacancies/detail/abc/', {
         it: 'survivor-it-buchs',
-        en: 'survivor-en-buchs',
+        en: master,
         de: 'survivor-de-buchs',
         fr: 'survivor-fr-buchs',
       }, { canton: 'SG' }),
-      slug: master,
+      slug: 'survivor-master-buchs',
     };
     const prunedBridge = jobDetailOwnershipPathsFor('en', master, pruned, { expired: false })?.paths[0];
     const { root, read, readExpired } = setup({ denner: [pruned], 'jobs-ch': [survivor] }, [survivor]);
