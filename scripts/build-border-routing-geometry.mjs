@@ -10,6 +10,10 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 const EARTH_RADIUS_METERS = 6_371_008.8;
 const RADIANS = Math.PI / 180;
 const OFFSET_METERS = 1_000;
+// Nel replay preliminare di 47 coppie: massimo 321 m dall'ancora e 16 m
+// fra i due attraversamenti. Il margine tollera l'incertezza del catalogo.
+const MAX_CATALOG_OFFSET_METERS = 350;
+const MAX_DIRECTION_GAP_METERS = 50;
 const DRIVABLE_ROADS = new Set([
   'motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link',
   'secondary', 'secondary_link', 'tertiary', 'tertiary_link', 'unclassified',
@@ -51,26 +55,43 @@ function allowedWay(tags, orientation) {
   return ['yes', '1', 'true'].includes(oneWay) && orientation === 1;
 }
 
+function selectArc(nodes, coordinates, entryNode, exitNode, id) {
+  const start = nodes.indexOf(entryNode);
+  const end = nodes.indexOf(exitNode);
+  const closed = nodes[0] === nodes.at(-1);
+  if (start < 0 || end < 0 || start === end || (!closed && start > end)) {
+    throw new Error(`Arco non connesso lungo la way ${id}`);
+  }
+  if (start < end) return [nodes.slice(start, end + 1), coordinates.slice(start, end + 1)];
+  return [
+    nodes.slice(start, -1).concat(nodes.slice(0, end + 1)),
+    coordinates.slice(start, -1).concat(coordinates.slice(0, end + 1)),
+  ];
+}
+
 function makeLegs(chain, roads) {
   let length = 0;
   let previousNode;
   const legs = [];
-  for (const [id, orientation] of chain) {
+  for (const [id, orientation, ...arcNodes] of chain) {
+    if (arcNodes.length !== 0 && arcNodes.length !== 2) throw new Error(`Arco incompleto: way ${id}`);
     const way = roads[id];
     if (!way || ![1, -1].includes(orientation) || !allowedWay(way[1], orientation)) {
       throw new Error(`Senso o accesso auto senza prova sulla way ${id}`);
     }
     const [, , ids, coords] = way;
     if (ids.length !== coords.length || ids.length < 2) throw new Error(`Way ${id} incompleta`);
-    const nodes = orientation === 1 ? ids : ids.toReversed();
-    const points = orientation === 1 ? coords : coords.toReversed();
+    let nodes = orientation === 1 ? ids : ids.toReversed();
+    let points = orientation === 1 ? coords : coords.toReversed();
+    const arc = arcNodes.length ? { entryNode: arcNodes[0], exitNode: arcNodes[1] } : undefined;
+    if (arc) [nodes, points] = selectArc(nodes, points, arc.entryNode, arc.exitNode, id);
     if (previousNode !== undefined && previousNode !== nodes[0]) {
       throw new Error(`Way ${id} non connessa all'estremità precedente`);
     }
     segments(points).forEach(([a, b], index) => {
       const size = distance(a, b);
       if (size === 0) return;
-      legs.push({ a, b, fromNode: nodes[index], toNode: nodes[index + 1], id, orientation, start: length, size });
+      legs.push({ a, b, fromNode: nodes[index], toNode: nodes[index + 1], id, orientation, arc, start: length, size });
       length += size;
     });
     previousNode = nodes.at(-1);
@@ -164,13 +185,42 @@ function rounded(point) {
   return point.map(value => Number(value.toFixed(7)));
 }
 
-export function buildDirection(snapshot, chain, toSwitzerland) {
+function boundaryCells(a, b) {
+  const resolution = 20;
+  const margin = 1e-8;
+  const west = Math.floor((Math.min(a[0], b[0]) - margin) * resolution);
+  const east = Math.floor((Math.max(a[0], b[0]) + margin) * resolution);
+  const south = Math.floor((Math.min(a[1], b[1]) - margin) * resolution);
+  const north = Math.floor((Math.max(a[1], b[1]) + margin) * resolution);
+  const cells = [];
+  for (let x = west; x <= east; x++) {
+    for (let y = south; y <= north; y++) cells.push(`${x},${y}`);
+  }
+  return cells;
+}
+
+function indexBoundary(boundary) {
+  const byCell = new Map();
+  const lines = [];
+  for (const [id, [, , points]] of Object.entries(boundary)) {
+    for (const line of segments(points)) {
+      lines.push(line);
+      const segment = [Number(id), line];
+      for (const key of boundaryCells(...line)) {
+        if (!byCell.has(key)) byCell.set(key, []);
+        byCell.get(key).push(segment);
+      }
+    }
+  }
+  return { lines, byCell };
+}
+
+export function buildDirection(snapshot, chain, toSwitzerland, boundary = indexBoundary(snapshot.boundary)) {
   const { legs, length } = makeLegs(chain, snapshot.roads);
-  const boundary = Object.entries(snapshot.boundary).flatMap(([id, [, , points]]) =>
-    segments(points).map(points => [Number(id), points]));
   const crossings = [];
   for (const leg of legs) {
-    for (const [way, [a, b]] of boundary) {
+    const nearby = new Set(boundaryCells(leg.a, leg.b).flatMap(key => boundary.byCell.get(key) ?? []));
+    for (const [way, [a, b]] of nearby) {
       const t = intersection(leg.a, leg.b, a, b);
       if (t === null) continue;
       const offset = leg.start + leg.size * t;
@@ -188,16 +238,18 @@ export function buildDirection(snapshot, chain, toSwitzerland) {
   const after = offset + OFFSET_METERS;
   const origin = pointOnLegs(legs, before);
   const destination = pointOnLegs(legs, after);
-  const edges = boundary.map(([, points]) => points);
-  if (insideSwitzerland(origin, edges) !== !toSwitzerland
-    || insideSwitzerland(destination, edges) !== toSwitzerland) {
+  if (insideSwitzerland(origin, boundary.lines) !== !toSwitzerland
+    || insideSwitzerland(destination, boundary.lines) !== toSwitzerland) {
     throw new Error('I lati del confine non corrispondono al verso');
   }
   const used = legs.filter(leg => leg.start < after && leg.start + leg.size > before);
   verifyTransitions(used, snapshot);
   const ways = [];
-  for (const { id, orientation } of used) {
-    if (ways.at(-1)?.id !== id) ways.push({ id, version: snapshot.roads[id][0], orientation });
+  for (const { id, orientation, arc } of used) {
+    const previous = ways.at(-1);
+    if (previous?.id !== id || previous.entryNode !== arc?.entryNode || previous.exitNode !== arc?.exitNode) {
+      ways.push({ id, version: snapshot.roads[id][0], orientation, ...arc });
+    }
   }
   return {
     origin: rounded(origin),
@@ -211,6 +263,33 @@ export function buildDirection(snapshot, chain, toSwitzerland) {
 
 const DIRECTION_KEYS = ['toSwitzerland', 'fromSwitzerland'];
 
+function verifyCatalogIdentity(crossing, { toSwitzerland, fromSwitzerland }) {
+  const center = [crossing.lng, crossing.lat];
+  const borders = [toSwitzerland.border, fromSwitzerland.border];
+  if (!center.every(Number.isFinite)
+    || borders.some(border => distance(border, center) > MAX_CATALOG_OFFSET_METERS)
+    || distance(...borders) > MAX_DIRECTION_GAP_METERS) {
+    throw new Error(`Punto di confine incoerente con il catalogo o con l'altro verso: ${crossing.slug}`);
+  }
+}
+
+function normalizedRoadName(name) {
+  return name.normalize('NFKD').replace(/\p{Mark}/gu, '').toLowerCase().replaceAll('ß', 'ss').replace(/[^a-z0-9]/g, '');
+}
+
+function verifyAlgorithmicIdentity(crossing, directions, snapshot, ids) {
+  const name = crossing.name ?? '';
+  const street = name.split(',').slice(1).join(',').trim();
+  const names = new Set([name, street].filter(Boolean).map(normalizedRoadName));
+  const corroborates = ({ id }) => {
+    const taggedName = snapshot.roads[id]?.[1].name;
+    return ids.includes(id) && typeof taggedName === 'string' && names.has(normalizedRoadName(taggedName));
+  };
+  if (!Object.values(directions).every(direction => direction.ways.some(corroborates))) {
+    throw new Error(`Nome OSM non corroborato in entrambi i versi: ${crossing.slug}`);
+  }
+}
+
 export function buildRoutingDataset(catalogue, snapshot, review) {
   if (typeof snapshot.timestamp !== 'string' || !Number.isFinite(Date.parse(snapshot.timestamp))
     || !/^[0-9a-f]{64}$/.test(snapshot.sha256 ?? '')
@@ -223,6 +302,7 @@ export function buildRoutingDataset(catalogue, snapshot, review) {
     || reviewed.some(slug => !slugs.has(slug))) {
     throw new Error('Le decisioni devono coprire ogni slug del catalogo una sola volta');
   }
+  const boundary = indexBoundary(snapshot.boundary);
   const records = Object.fromEntries(catalogue.map(crossing => {
     const decision = review[crossing.slug];
     if (!decision.evidence?.trim()) throw new Error(`Motivazione mancante: ${crossing.slug}`);
@@ -234,19 +314,25 @@ export function buildRoutingDataset(catalogue, snapshot, review) {
       if (DIRECTION_KEYS.some(direction => decision[direction])) {
         throw new Error(`Punti non ammessi per un'eccezione: ${crossing.slug}`);
       }
-      return [crossing.slug, { status: 'unavailable', reason: decision.reason, ...common }];
+      return [crossing.slug, { status: decision.candidate ? 'candidate' : 'unavailable', reason: decision.reason, ...common }];
     }
+    if (decision.candidate) throw new Error(`Motivo mancante per il candidato: ${crossing.slug}`);
     const directions = Object.fromEntries(DIRECTION_KEYS.map(direction => {
       if (!Array.isArray(decision[direction]) || !decision[direction].length) {
         throw new Error(`Way da verificare: ${crossing.slug} ${direction}`);
       }
       try {
-        return [direction, buildDirection(snapshot, decision[direction], direction === 'toSwitzerland')];
+        return [direction, buildDirection(snapshot, decision[direction], direction === 'toSwitzerland', boundary)];
       } catch (error) {
         throw new Error(`${crossing.slug} ${direction}: ${error.message}`, { cause: error });
       }
     }));
-    return [crossing.slug, { status: 'verified', ...common, ...directions }];
+    verifyCatalogIdentity(crossing, directions);
+    const method = decision.manualReview ? 'manual' : 'algorithmic';
+    if (method === 'algorithmic') {
+      verifyAlgorithmicIdentity(crossing, directions, snapshot, decision.identityWays ?? []);
+    }
+    return [crossing.slug, { status: 'verified', method, ...common, ...directions }];
   }));
   return {
     source: {

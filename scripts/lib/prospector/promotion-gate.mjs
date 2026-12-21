@@ -24,6 +24,7 @@
  */
 
 import { tenantHostOwner } from './coverage.mjs';
+import { compareCandidateValue, selectWithRestCantonQuota } from './coverage-priority.mjs';
 import { qualityContractVersionOf } from './quality-contract.mjs';
 import { KNOWN_AGGREGATOR_DOMAINS } from '../known-aggregator-domains.mjs';
 import { normalizeHost, registrableDomain } from './registrable.mjs';
@@ -438,9 +439,8 @@ export function findOpenPromotionPr(openPrs = [], prefix = 'prospector/promote-'
 /**
  * Rank and cap the promotable set.
  *
- * Ranked by vacancies, because the point of promoting a crawler is the
- * inventory it adds, and capped because an unattended pipeline that can add
- * ten crawlers a day is recoverable while one that can add four hundred is not.
+ * Rank by shared vacancy value after the full quality gate, with the same
+ * geographic share used by the other stages.
  *
  * @param {Record<string, any>[]} candidates
  * @param {{ existingKeys?: Set<string>, hostOwners?: Map<string, Set<string>> }} [ctx]
@@ -456,9 +456,12 @@ export function selectForPromotion(candidates, ctx = {}, opts = {}) {
     if (res.passed) promotable.push(c);
     else blocked.push({ candidate: c, reasons: res.reasons, checks: res.checks });
   }
-  promotable.sort((a, b) => (b.vacancyCount || 0) - (a.vacancyCount || 0));
-  const capped = Math.max(0, promotable.length - g.maxPerRun);
-  return { promotable: promotable.slice(0, g.maxPerRun), blocked, capped };
+  const now = Date.now();
+  const selected = selectWithRestCantonQuota(promotable, g.maxPerRun, {
+    compare: (a, b) => compareCandidateValue(a, b, now)
+      || String(a.key ?? a.crawlerKey ?? '').localeCompare(String(b.key ?? b.crawlerKey ?? '')),
+  });
+  return { promotable: selected, blocked, capped: promotable.length - selected.length };
 }
 
 /** @param {{ checks?: Record<string, boolean> }} item */

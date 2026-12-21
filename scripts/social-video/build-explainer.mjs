@@ -17,6 +17,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validateExplainerScript, normalizeScript } from './lib/script-schema.mjs';
 import { synthesizeExplainerVoice } from './lib/tts.mjs';
 import { alignSpoken, alignWords, scriptWords } from './lib/align.mjs';
+import { requiresExplainerAiDisclosure } from './lib/ai-disclosure.mjs';
 import { composeExplainer, explainerLayout, FPS, TAIL_SEC } from './lib/compose.mjs';
 import { LEAD_SILENCE_SEC, muxAudio, padVoice } from './lib/audio.mjs';
 import { detectSilences, probe } from './lib/media.mjs';
@@ -102,7 +103,8 @@ export async function buildExplainer(script, opts = {}) {
   lap('allineamento', t);
 
   // 3) composizione
-  const comp = composeExplainer(s, { words: aligned.words, duration }, { format });
+  const includeAiDisclosure = requiresExplainerAiDisclosure(voice.provider, env);
+  const comp = composeExplainer(s, { words: aligned.words, duration }, { format, includeAiDisclosure });
   const proj = path.join(work, 'project');
   writeProject(proj, comp.html);
   const spokenValues = s.scenes.flatMap(({ type, show }, scene) => type === 'number' && show.spokenValue
@@ -141,7 +143,7 @@ export async function buildExplainer(script, opts = {}) {
   const timedStep = async (key, fn) => { const t1 = Date.now(); try { return await fn(); } finally { times[key] = r2((Date.now() - t1) / 1000); } };
   const [mux, dom] = await Promise.all([
     timedStep('audio', () => muxAudio({ videoPath: silent, voicePadded: padded, sfxEvents: comp.sfx, durationSec: duration, outPath: videoPath, workDir: work, music, maxBytes: layout.maxVideoBytes })),
-    timedStep('dom', () => runDomChecks(proj, { plan: comp.plan, script: s, coverT, coverPath, format, env })),
+    timedStep('dom', () => runDomChecks(proj, { plan: comp.plan, script: s, coverT, coverPath, format, includeAiDisclosure, env })),
   ]);
   // niente ripiego sul fotogramma del video (può contenere i sottotitoli): se lo scatto dal DOM non c'è, errore bloccante
   const coverProblem = coverShotProblem(dom, { exists: existsSync(coverPath), bytes: existsSync(coverPath) ? statSync(coverPath).size : 0 });
@@ -205,7 +207,7 @@ export async function buildExplainer(script, opts = {}) {
     voiceDirection: { version: CONFIG.voice.direction.version, style: CONFIG.voice.direction.style },
     hookMotif: hookData.motif ?? null,
     hookType: hookData.n > 0 ? 'quiz' : 'titolo',
-    aiDisclosureInVideo: dom.aiDisclosureInVideo === true && qa.checks.some((c) => c.name.startsWith('dichiarazione IA') && c.ok),
+    aiDisclosureInVideo: dom.aiDisclosureInVideo === true,
     checksSummary: { ok: failedBlocking.length === 0, total: qa.checks.length, blockingFailed: failedBlocking, advisoryFailed: qa.checks.filter((c) => !c.ok && c.advisory).map((c) => c.name) },
   };
   const captionsPath = format === 'landscape' ? path.join(out, `${s.id}.vtt`) : undefined;

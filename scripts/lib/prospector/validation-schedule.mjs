@@ -1,6 +1,7 @@
 import { qualityContractVersionOf } from './quality-contract.mjs';
 import {
   compareCoveragePriority,
+  compareValuePriority,
   selectWithRestCantonQuota,
 } from './coverage-priority.mjs';
 import {
@@ -176,8 +177,8 @@ export function prioritizeProductionAuditSpecs(specs, candidateForSpec, options 
  *
  * A quarter of the daily budget is reserved for candidates whose latest
  * complete result is their first good UTC day and which are now due for day 2.
- * Remaining slots preserve oldest-first fairness across unvalidated and
- * retryable candidates, using first-seen time for candidates without history.
+ * Remaining slots rank each validation pool by shared vacancy value,
+ * breaking ties by the oldest observation or first-seen time.
  * Candidates with two good days stay in the background
  * while unfinished candidates remain.
  *
@@ -224,7 +225,7 @@ export function prioritizeValidationSpecs(specs, candidateForSpec, options = {})
     const candidate = candidateForSpec(spec) || {};
     return { ...candidate, canton: candidate.canton || spec?.canton || candidate.addressRegion };
   };
-  const compareOldest = (a, b) => compareCoveragePriority(
+  const compareWithinPool = (a, b) => compareValuePriority(
     candidateForPriority(a),
     candidateForPriority(b),
     now.getTime(),
@@ -232,9 +233,9 @@ export function prioritizeValidationSpecs(specs, candidateForSpec, options = {})
       .localeCompare(validationSortAt(b, candidateForSpec(b), options.adapterVersionFor, options.previousValidationForSpec))
       || String(a.companyKey).localeCompare(String(b.companyKey)),
   );
-  dueSecondDay.sort(compareOldest);
-  retryable.sort(compareOldest);
-  alreadyStable.sort(compareOldest);
+  dueSecondDay.sort(compareWithinPool);
+  retryable.sort(compareWithinPool);
+  alreadyStable.sort(compareWithinPool);
 
   const reservedSlots = dueSecondDay.length
     ? Math.min(limit, Math.max(1, Math.ceil(limit * 0.25)))
@@ -245,17 +246,11 @@ export function prioritizeValidationSpecs(specs, candidateForSpec, options = {})
     ...dueSecondDay.slice(reservedSlots),
     ...alreadyStable,
   ];
-  const remainingLimit = Math.max(0, limit - reserved.length);
   const remainingOrder = new Map(remaining.map((spec, index) => [spec, index]));
-  const compareRemaining = (a, b) => compareCoveragePriority(
-    candidateForPriority(a),
-    candidateForPriority(b),
-    now.getTime(),
-    () => remainingOrder.get(a) - remainingOrder.get(b),
-  );
-  const selected = selectWithRestCantonQuota(remaining, remainingLimit, {
-    compare: compareRemaining,
+  const selected = selectWithRestCantonQuota(remaining, limit, {
+    reserved,
+    compare: (a, b) => remainingOrder.get(a) - remainingOrder.get(b),
     cantonFor: (spec) => candidateForPriority(spec).canton,
   });
-  return [...reserved, ...selected].slice(0, limit);
+  return [...reserved, ...selected];
 }

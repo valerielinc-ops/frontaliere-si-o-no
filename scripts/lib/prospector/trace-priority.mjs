@@ -10,7 +10,7 @@
 
 import { hasUntriedEmailDomainHint } from './candidate-store.mjs';
 import {
-  compareCoveragePriority,
+  compareValuePriority,
   hasRecentSecoDemand,
   isDirectRecentSeco,
   selectWithRestCantonQuota,
@@ -51,7 +51,7 @@ export function parseTraceLimit(rawValue, fallback = 40) {
  * @returns {number}
  */
 export function compareTraceCandidates(a, b, now = Date.now()) {
-  return compareCoveragePriority(a, b, now, compareTraceEvidence);
+  return compareValuePriority(a, b, now, (left, right) => compareTraceEvidence(left, right, now));
 }
 
 function compareTraceEvidence(a, b, now) {

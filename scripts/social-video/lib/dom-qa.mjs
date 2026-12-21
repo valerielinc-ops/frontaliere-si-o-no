@@ -61,9 +61,18 @@ export function checkStorySafe(m, { topPx, bottomPx, height = 1920 } = {}) {
 /**
  * Dichiarazione «voce generata con IA» dentro il video: presente a ogni istante campionato (ogni 0,5 s, dall'inizio
  * alla fine, outro compresa), col testo della configurazione, opaca e dentro la zona sicura.
+ * Con expected=null, ogni campione deve confermare l’assenza del nodo.
  * samples: [{t, text, opacity, top, bottom, left, right}|{t, missing:true}]
  */
 export function checkAiDisclosure(samples, expected, { topPx = 250, bottomPx = 340, height = 1920, left = 0, right = 1080 } = {}) {
+  if (expected === null) {
+    const failures = samples.filter((sample) => sample.missing !== true).length;
+    return {
+      name: 'assenza dichiarazione IA nel video (DOM)', ok: samples.length > 0 && failures === 0,
+      detail: samples.length ? `${failures}/${samples.length} campioni con il nodo presente` : 'nessun campione',
+      samples: samples.length, failures,
+    };
+  }
   const bad = [];
   const norm = (x) => String(x ?? '').replace(/\s+/gu, ' ').trim();
   for (const m of samples) {
@@ -130,7 +139,7 @@ async function loadPuppeteer(env = process.env) {
 /**
  * @returns {{checks:object[], coverOk:boolean}}  scrive la copertina in coverPath
  */
-export async function runDomChecks(projectDir, { plan, script, coverT, coverPath, format, env = process.env }) {
+export async function runDomChecks(projectDir, { plan, script, coverT, coverPath, format, includeAiDisclosure = true, env = process.env }) {
   const { width, height, safe: frameSafe, maxCoverBytes } = explainerLayout(format);
   const pp = await loadPuppeteer(env); const exe = resolveBrowser(env);
   if (!pp || !exe) {
@@ -174,7 +183,8 @@ export async function runDomChecks(projectDir, { plan, script, coverT, coverPath
         cards.forEach((i) => take(`#c${i}`, `card ${i}`));
         take('#caps .cw', 'sottotitolo'); take('#src .src span', 'fonte');
         take('#o-logo', 'outro logo'); take('#o-q', 'outro domanda'); take('#o-btn .o-btn-in', 'outro invito'); take('.o-chip', 'outro chip');
-        const ae = document.querySelector('#aidisc span');
+        const disclosure = document.querySelector('#aidisc');
+        const ae = disclosure?.querySelector('span') ?? disclosure;
         if (ae) { const r = ae.getBoundingClientRect(); out.push({ ai: true, text: ae.textContent, opacity: vis(ae), top: r.top, bottom: r.bottom, left: r.left, right: r.right }); }
         else out.push({ ai: true, missing: true });
         return out;
@@ -223,14 +233,14 @@ export async function runDomChecks(projectDir, { plan, script, coverT, coverPath
       ? { height, topPx: frameSafe.y, bottomPx: height - frameSafe.y - frameSafe.h, left: frameSafe.x, right: frameSafe.x + frameSafe.w }
       : { topPx: SAFE.storySafeTopPx, bottomPx: SAFE.storySafeBottomPx };
     const storySafe = checkStorySafe(safe, bounds);
-    const ai = checkAiDisclosure(aiSamples, voiceDisclosure(script.language, format), bounds);
+    const ai = checkAiDisclosure(aiSamples, includeAiDisclosure ? voiceDisclosure(script.language, format) : null, bounds);
     const checks = [numbers, coverCheck, storySafe, ai];
     if (frameSafe) {
       const bytes = statSync(coverPath).size;
       checks.push({ name: 'larghezza area sicura', ok: !horizontalProblem, detail: horizontalProblem ?? 'testo entro il 90% della larghezza' });
       checks.push({ name: 'peso copertina', ok: bytes < maxCoverBytes, detail: `${bytes} byte (limite ${maxCoverBytes})` });
     }
-    return { coverOk: true, safe, aiDisclosureInVideo: ai.ok, checks };
+    return { coverOk: true, safe, aiDisclosureInVideo: includeAiDisclosure && ai.ok, checks };
   } finally {
     await browser.close().catch(() => {});
   }

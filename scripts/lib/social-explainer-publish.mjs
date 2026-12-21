@@ -101,7 +101,11 @@ export function explainerTrace({ video = {}, script = null } = {}) {
     qaOutcome: text(video?.qaOutcome ?? summarizeChecksSummary(video?.checksSummary) ?? summarizeChecks(video?.qa)),
     aiDisclosureInVideo: typeof video?.aiDisclosureInVideo === 'boolean' ? video.aiDisclosureInVideo : null,
   };
-  return Object.fromEntries(EXPLAINER_TRACE_KEYS.map((key) => [key, trace[key] ?? null]));
+  const voiceProvider = (typeof voice === 'object' ? text(voice?.provider) : null) ?? text(video?.qa?.provider);
+  return Object.fromEntries([
+    ...EXPLAINER_TRACE_KEYS.map((key) => [key, trace[key] ?? null]),
+    ...(voiceProvider ? [['voiceProvider', voiceProvider.toLowerCase()]] : []),
+  ]);
 }
 
 /** Creative metadata copied into every ledger row, per channel. */
@@ -172,9 +176,9 @@ function sentence(text) {
  * ranked lines when the video is a list, the question for the comments, the
  * link-in-bio line of each channel, the synthetic-voice note and the hashtags.
  *
- * @param {{ channel: 'instagram'|'tiktok', script: object, lines?: string[] }} input
+ * @param {{ channel: 'instagram'|'tiktok', script: object, lines?: string[], aiDisclosureInVideo?: boolean|null }} input
  */
-export function buildExplainerCaption({ channel, script, lines = [] }) {
+export function buildExplainerCaption({ channel, script, lines = [], aiDisclosureInVideo = null }) {
   const hook = script.scenes?.[0]?.show?.title || script.scenes?.[0]?.say || '';
   const outro = script.scenes?.[script.scenes.length - 1]?.show?.question || '';
   const kind = script.kind;
@@ -186,7 +190,8 @@ export function buildExplainerCaption({ channel, script, lines = [] }) {
     : tiktokHashtags(kind).join(' ');
   const limit = channel === 'instagram' ? INSTAGRAM_CAPTION_MAX_CHARS : TIKTOK_CAPTION_MAX_CHARS;
   const head = [String(hook).trim(), '', sentence(script.summary)].filter((part, i) => i === 1 || part);
-  const footer = [outro && `💬 ${String(outro).trim()}`, bio, SYNTHETIC_VOICE_NOTE, '', hashtags].filter((part) => part !== '' ? Boolean(part) : true);
+  const voiceNote = aiDisclosureInVideo === false ? [] : [SYNTHETIC_VOICE_NOTE];
+  const footer = [outro && `💬 ${String(outro).trim()}`, bio, ...voiceNote, '', hashtags].filter((part) => part !== '' ? Boolean(part) : true);
   const base = [...head, '', ...footer].join('\n');
   const room = limit - base.length - 2;
   let listBlock = '';
