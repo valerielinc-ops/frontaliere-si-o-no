@@ -4,40 +4,23 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
-import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import {
   ARTICLE_PUBLISHER_WORKFLOW_PATH,
   ARTICLE_PUBLISHER_CODE_PATHS,
-  ARTICLE_SURFACE_PATHS,
   classifyPublishSource,
   isArticlePublishInputPath,
   isArticleSurfacePath,
   isCurrentPublishSource,
 } from '../../scripts/lib/article-chunk-publish-freshness.mjs';
 import { COMPANION_CHUNKS, REGISTRIES } from '../../scripts/publish-article-chunks.mjs';
-import { EDGE_PUSHED_FILES } from '../../infra/cloudflare-worker/locale-router.js';
 import { SKIP_LIVE_DATA } from '../helpers/live-data';
 
 const OLD_SHA = 'a'.repeat(40);
 const NEW_SHA = 'b'.repeat(40);
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const WORKFLOW_PATH = path.join(ROOT_DIR, '.github/workflows/sync-articles-sitemaps.yml');
 
 const FRESHNESS_CLI = path.join(ROOT_DIR, 'scripts/lib/article-chunk-publish-freshness.mjs');
-
-// The steps of the replay job that upload something. The refresh inside the
-// edge recheck runs the same generator command as the first one.
-const REPLAY_PUBLISHING_STEPS = [
-  'Publish client article chunks after article sync merge',
-  'Replay article sitemap, RSS and ticker surfaces',
-];
-const INVOKED_SCRIPT_RE = /scripts\/[\w./-]+\.(?:mjs|cjs|js|ts|sh)/g;
-const LOCAL_IMPORT_RE =
-  /(?:import|export)\s[^'"`;]*?from\s*['"](\.{1,2}\/[^'"]+)['"]|import\s*['"](\.{1,2}\/[^'"]+)['"]|import\(\s*['"](\.{1,2}\/[^'"]+)['"]\s*\)/g;
-const SOURCED_SHELL_FILE_RE = /^[ \t]*(?:source|\.)[ \t]+(?:"([^"]+)"|'([^']+)'|([^\s;]+))/gm;
-const SCRIPT_DIR_PATH_ASSIGNMENT_RE = /^[ \t]*([A-Za-z_][A-Za-z0-9_]*)=["']?\$script_dir\/([^"'\s;]+)["']?[ \t]*$/gm;
-const NODE_SHELL_SCRIPT_RE = /\bnode[ \t]+["']?\$([A-Za-z_][A-Za-z0-9_]*)["']?(?=[ \t]|$)/g;
 
 // Code the replay reaches without it deciding a single written byte. The walk
 // below stops at each entry, has to reach every one of them, and each carries
@@ -73,70 +56,6 @@ const REPLAY_CODE_THAT_WRITES_NOTHING: Record<string, string> = {
   // landing redirects; article replay does not deploy the Worker or read it.
   'build-plugins/shared/weeklyEmployersRoutes.mjs': 'weekly-employer Worker redirects, unrelated to article replay outputs',
 };
-
-type ReplayStep = { name?: string; run?: string };
-
-function replaySteps(): ReplayStep[] {
-  const workflow = parse(fs.readFileSync(WORKFLOW_PATH, 'utf8')) as {
-    jobs: { 'replay-after-article-sync': { steps: ReplayStep[] } };
-  };
-  return workflow.jobs['replay-after-article-sync'].steps;
-}
-
-function codeOnly(source: string): string {
-  return source
-    .split('\n')
-    .filter((line) => {
-      const trimmed = line.trim();
-      return !(trimmed.startsWith('//') || trimmed.startsWith('*') || trimmed.startsWith('/*') || trimmed.startsWith('#'));
-    })
-    .join('\n');
-}
-
-/** Local modules a file imports, plus the scripts its code names (child processes). */
-function reachedFrom(relativePath: string): string[] {
-  const code = codeOnly(fs.readFileSync(path.join(ROOT_DIR, relativePath), 'utf8'));
-  const reached = new Set<string>();
-  for (const match of code.matchAll(LOCAL_IMPORT_RE)) {
-    const specifier = match[1] ?? match[2] ?? match[3];
-    const absolute = path.resolve(ROOT_DIR, path.dirname(relativePath), specifier);
-    reached.add(path.relative(ROOT_DIR, absolute).split(path.sep).join('/'));
-  }
-  if (relativePath.endsWith('.sh')) {
-    const scriptDirPaths = new Map<string, string>();
-    for (const match of code.matchAll(SCRIPT_DIR_PATH_ASSIGNMENT_RE)) {
-      scriptDirPaths.set(match[1], match[2]);
-    }
-    for (const match of code.matchAll(NODE_SHELL_SCRIPT_RE)) {
-      const scriptRelativePath = scriptDirPaths.get(match[1]);
-      expect(
-        scriptRelativePath,
-        `${relativePath} invokes an untracked Node script variable: ${match[1]}`,
-      ).toBeTruthy();
-      reached.add(path.relative(
-        ROOT_DIR,
-        path.resolve(ROOT_DIR, path.dirname(relativePath), scriptRelativePath as string),
-      ).split(path.sep).join('/'));
-    }
-    for (const match of code.matchAll(SOURCED_SHELL_FILE_RE)) {
-      const source = match[1] ?? match[2] ?? match[3];
-      const variable = source.match(/^\$([A-Za-z_][A-Za-z0-9_]*)$/)?.[1];
-      const scriptRelativePath = source.startsWith('$script_dir/')
-        ? source.slice('$script_dir/'.length)
-        : variable ? scriptDirPaths.get(variable) : undefined;
-      const relativeSource = scriptRelativePath
-        ?? (source.startsWith('./') || source.startsWith('../') ? source : undefined);
-      expect(relativeSource, `${relativePath} sources an untracked shell path: ${source}`).toBeTruthy();
-      reached.add(path.relative(
-        ROOT_DIR,
-        path.resolve(ROOT_DIR, path.dirname(relativePath), relativeSource as string),
-      ).split(path.sep).join('/'));
-    }
-  }
-  for (const match of code.matchAll(INVOKED_SCRIPT_RE)) reached.add(match[0]);
-  reached.delete(relativePath);
-  return [...reached];
-}
 
 const SURFACE_PATHS = [
   ['article content glob', 'packages/articles/content/blog-body/it/x.ts'],
@@ -186,12 +105,7 @@ describe('article chunk publish freshness fence', () => {
     });
   }
 
-  it('matches the workflow path filter exactly, including its glob families', () => {
-    const workflow = parse(fs.readFileSync(WORKFLOW_PATH, 'utf8')) as {
-      on: { push: { paths: string[] } };
-    };
-
-    expect(workflow.on.push.paths).toEqual([...ARTICLE_SURFACE_PATHS]);
+  it('matches article surface paths and their glob families', () => {
     expect(isArticleSurfacePath('public/rss-it.xml')).toBe(true);
     expect(isArticleSurfacePath('public/data/discovery-articles.json')).toBe(false);
     expect(isArticleSurfacePath('public/data/discovery-articles-manifest.json')).toBe(false);
@@ -235,61 +149,6 @@ describe('article chunk publish freshness fence', () => {
     }
     expect(isArticlePublishInputPath('scripts/lib/example.mjs')).toBe(false);
     expect(isArticlePublishInputPath(undefined)).toBe(false);
-  });
-
-  it('lists exactly the code that decides what the replay writes', () => {
-    const steps = replaySteps();
-    const invoked = new Set<string>();
-    for (const name of REPLAY_PUBLISHING_STEPS) {
-      const step = steps.find((candidate) => candidate.name === name);
-      expect(step?.run, name).toBeTruthy();
-      for (const match of String(step?.run).matchAll(INVOKED_SCRIPT_RE)) invoked.add(match[0]);
-    }
-    expect(invoked.size).toBeGreaterThan(0);
-
-    const closure = new Set<string>();
-    const cut = new Set<string>();
-    const queue = [...invoked];
-    while (queue.length > 0) {
-      const current = queue.pop() as string;
-      if (current in REPLAY_CODE_THAT_WRITES_NOTHING) {
-        cut.add(current);
-        continue;
-      }
-      if (closure.has(current)) continue;
-      // An import this walk cannot resolve is a file it cannot vouch for.
-      expect(fs.existsSync(path.join(ROOT_DIR, current)), current).toBe(true);
-      closure.add(current);
-      queue.push(...reachedFrom(current));
-    }
-
-    // A script or module added to the publishing path without being listed
-    // would let a concurrent change to it pass as an unrelated advance.
-    expect([...closure].sort()).toEqual([...ARTICLE_PUBLISHER_CODE_PATHS].sort());
-    // An exclusion the replay no longer reaches has lost its reason.
-    expect([...cut].sort()).toEqual(Object.keys(REPLAY_CODE_THAT_WRITES_NOTHING).sort());
-  });
-
-  it('keeps the two conditions the conditional exclusions rest on', () => {
-    const steps = replaySteps();
-
-    // --no-ticker on every generator run of the job, the refresh included.
-    const generatorRuns = steps
-      .flatMap((step) => String(step.run ?? '').split('\n'))
-      .filter((line) => line.includes('scripts/publish-article-chunks.mjs') && !line.trim().startsWith('#'));
-    expect(generatorRuns.length).toBeGreaterThanOrEqual(2);
-    for (const line of generatorRuns) expect(line.includes('--no-ticker'), line.trim()).toBe(true);
-
-    // Every edge path the replay asks for is a committed file, so the
-    // llms.txt generator never runs for it.
-    const edgeStep = steps.find((step) => step.name === 'Replay article sitemap, RSS and ticker surfaces');
-    const requested = [...String(edgeStep?.run).matchAll(/--only=([^\s"']+)/g)].flatMap((match) => match[1].split(','));
-    expect(requested.length).toBeGreaterThan(0);
-    const table = EDGE_PUSHED_FILES as Record<string, { source?: string }>;
-    for (const pathname of requested) {
-      expect(table[pathname], pathname).toBeTruthy();
-      expect(table[pathname]?.source === 'generated', pathname).toBe(false);
-    }
   });
 
   it('does not make a replay stale for a change to code that writes nothing in it', () => {

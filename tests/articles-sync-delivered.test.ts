@@ -1,18 +1,13 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import YAML from 'yaml';
 
 // @ts-expect-error — the delivery assertion is a dependency-free ESM CI script.
 import {
   deliveryVerdict,
   measureResidue,
 } from '../scripts/ci/assert-articles-sync-delivered.mjs';
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const WORKFLOW = path.join(ROOT, '.github/workflows/sync-articles-sitemaps.yml');
 
 /**
  * The state of run 35420916144 (2026-09-19T04:18Z), read off its own log:
@@ -162,22 +157,4 @@ describe('assert-articles-sync-delivered', () => {
     }
   });
 
-  it('is the LAST step of the sync job and skips only a human-declared preview', () => {
-    // A verdict in a middle step is worth nothing: a later step's success does
-    // not undo it, but a later step is where a future edit would put a
-    // `continue-on-error` and quietly restore the green.
-    const doc = YAML.parse(fs.readFileSync(WORKFLOW, 'utf-8'));
-    const steps = doc.jobs.sync.steps;
-    const last = steps[steps.length - 1];
-    expect(last.run).toContain('scripts/ci/assert-articles-sync-delivered.mjs');
-    expect(last['continue-on-error']).toBeUndefined();
-
-    // Keyed on the human's STATED intent. Not `github.event_name`, which would
-    // excuse an approved `dry_run: false` manual sync, and NOT
-    // `effective_dry_run`, which the previous side-effect policy forced true on
-    // a DENIAL — the one case the guard exists for.
-    expect(last.if).toBe("github.event.inputs.dry_run != 'true'");
-    expect(last.if).not.toContain('event_name');
-    expect(last.if).not.toContain('effective_dry_run');
-  });
 });

@@ -907,11 +907,6 @@ export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
     reason: 'the test verifies the synchronized live article metadata and SEO shards; those files are rewritten by the corpus sync pipeline and are intentionally the subject of the assertion',
   },
   {
-    file: 'tests/sync-articles-sitemaps-parse-gate.test.ts',
-    roots: ['packages/articles/content/'],
-    reason: 'packages/articles/content/ appears as text the workflow steps must contain and as a made-up changed path handed to a stubbed git; the test runs the real step script in a temporary directory with git and npx replaced by recording stubs and reads no synced file',
-  },
-  {
     file: 'tests/dist-history-accumulators.test.ts',
     roots: ['data/dist-size-history.jsonl', 'data/jobs.json', 'data/url-first-seen/'],
     reason: 'the data paths are string arguments for the size guard and the allowlist (sparse files and fixtures are created only under mkdtemp); the checkout read is limited to the script under test',
