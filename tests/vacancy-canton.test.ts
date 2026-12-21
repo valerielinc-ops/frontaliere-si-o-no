@@ -27,15 +27,31 @@ describe('resolveVacancyCanton', () => {
     expect(resolve).toThrow(expect.objectContaining({ code: 'unverifiable' }));
   });
 
+  it('counts resolved vacancies even when all are filtered before publication', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const batch = createVacancyLocationBatch('fixture');
+    for (let index = 0; index < 5; index++) {
+      expect(batch.resolve(`valid-${index}`, () => 'ZH')).toBe('ZH');
+    }
+    const canton = batch.resolve('ambiguous', () =>
+      resolveVacancyCanton('Rickenbach', { fallbackCanton: 'GE' }));
+    expect(canton).toBeUndefined();
+
+    const jobs = batch.finish([]);
+    expect(jobs).toHaveLength(0);
+    expect(jobs).toHaveProperty('locationExclusions.count', 1);
+  });
+
   it('fails the batch when location exclusions exceed 20%', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const batch = createVacancyLocationBatch('fixture');
+    batch.resolve('valid-1', () => 'ZH');
     const canton = batch.resolve('vacancy-1', () =>
       resolveVacancyCanton('Rickenbach', { fallbackCanton: 'GE' }));
     expect(canton).toBeUndefined();
-    expect(() => batch.finish([{ canton: 'GE' }])).toThrow(/excluded=1\/2/);
+    expect(() => batch.finish([])).toThrow(/excluded=1\/2/);
     expect(warn).toHaveBeenCalledWith(
-      'CRAWLER_VACANCY_EXCLUDED crawler=fixture vacancy=vacancy-1 reason=location-unverifiable',
+      'CRAWLER_VACANCY_EXCLUDED crawler=fixture vacancy=vacancy-1 reason=location-unverifiable location="Rickenbach"',
     );
   });
 });
@@ -73,6 +89,6 @@ it('localsearch corrects Bremgarten and excludes only the ambiguous vacancy', as
     reasons: { 'location-unverifiable': 1 },
   });
   expect(warn).toHaveBeenCalledWith(expect.stringMatching(
-    /^CRAWLER_VACANCY_EXCLUDED crawler=localsearch vacancy=\S+\/fixture-5\/ reason=location-unverifiable$/,
+    /^CRAWLER_VACANCY_EXCLUDED crawler=localsearch vacancy=\S+\/fixture-5\/ reason=location-unverifiable location="Onnens"$/,
   ));
 });

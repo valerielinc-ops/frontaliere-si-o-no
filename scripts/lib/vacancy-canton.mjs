@@ -12,31 +12,33 @@ export function resolveVacancyCanton(location, {
   const candidates = swissMunicipalityCantons(locality, { includeOfficialLocalities: true });
   if (candidates.length === 1) return candidates[0];
   if (candidates.length === 0 || candidates.includes(fallbackCanton)) return fallbackCanton;
-  throw new VacancyLocationError(locality, 'unverifiable');
+  throw new VacancyLocationError(locality, 'unverifiable', { sourceLocation: location });
 }
 
 /** Bridge for sequential crawlers that build vacancies in a loop. */
 export function createVacancyLocationBatch(crawler) {
-  const rejected = [];
+  const settled = [];
+  let hasExclusions = false;
   return {
     resolve(vacancyId, resolve) {
       try {
-        return resolve();
+        const value = resolve();
+        settled.push({ status: 'fulfilled', value });
+        return value;
       } catch (error) {
         if (!(error instanceof VacancyLocationError) || error.code !== 'unverifiable') throw error;
-        rejected.push({
+        hasExclusions = true;
+        settled.push({
           status: 'rejected',
-          reason: new VacancyLocationError(vacancyId, error.code),
+          reason: new VacancyLocationError(vacancyId, error.code, { sourceLocation: error.sourceLocation }),
         });
         return undefined;
       }
     },
     finish(jobs) {
-      if (!rejected.length) return jobs;
-      const { locationExclusions } = settleVacancyLocations(crawler, [
-        ...jobs.map(value => ({ status: 'fulfilled', value })),
-        ...rejected,
-      ]);
+      if (!hasExclusions) return jobs;
+      // Publication filters and deduplication do not change the evaluated lot.
+      const { locationExclusions } = settleVacancyLocations(crawler, settled);
       return Object.assign(jobs, { locationExclusions });
     },
   };

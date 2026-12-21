@@ -257,7 +257,9 @@ export async function fetchAllHugJobs() {
       const locationText = composeLocationText(posting?.location) || 'Genève';
       const city = (posting?.location?.city && String(posting.location.city).trim())
         || locationText.split(',')[0].trim();
-      const canton = locations.resolve(posting.id, () => resolveVacancyCanton(locationText, {
+      const postingId = String(posting?.id ?? '').trim();
+      const { publicUrl, applyUrl } = hugPostingUrls(posting);
+      const canton = locations.resolve(postingId || publicUrl, () => resolveVacancyCanton(locationText, {
         fallbackCanton: 'GE',
         inferCanton: value => inferSwissTargetCanton(value) || inferSwissTargetCanton(city),
         locality: city,
@@ -266,9 +268,6 @@ export async function fetchAllHugJobs() {
 
       const descriptionRaw = extractPostingDescription(posting) || normalized.descriptionHtml || '';
       const descriptionText = stripHtml(descriptionRaw);
-
-      const postingId = String(posting?.id || '').trim();
-      const { publicUrl, applyUrl } = hugPostingUrls(posting);
 
       const sourceLang = detectLang(descriptionText || title, 'fr');
       const jobSlug = slugify(`${title} hug ${city || 'geneve'}`);
