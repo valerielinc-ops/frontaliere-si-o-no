@@ -66,8 +66,11 @@ describe('finestra di lancio', () => {
   });
 
   it('runGroup passa il corpo di lancio a stripRelayLines nella finestra', () => {
-    expect(runGroup.toString()).toMatch(
-      /launchInWindow\(\{\s*members:\s*launchOrder,\s*windowSize,\s*launch:\s*\(member\)\s*=>\s*execute\(member\.launch,\s*\{[^\n]*\brun:\s*stripRelayLines\(member\.launch\.run\)/u,
+    const [launchBody] = runGroup.toString().match(
+      /launchInWindow\(\{\s*members:\s*launchOrder,\s*windowSize,\s*launch:\s*async\s*\(member\)\s*=>\s*\{([\s\S]*?)\n\s*\},\s*isFinished:/u,
+    )?.slice(1) ?? [];
+    expect(launchBody).toMatch(
+      /return execute\(member\.launch,\s*\{\s*id:[^\n]+,\s*run:\s*stripRelayLines\(member\.launch\.run\)/u,
     );
   });
 

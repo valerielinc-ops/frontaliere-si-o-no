@@ -33,6 +33,7 @@ export const FIXED_CODE_ROOTS = Object.freeze([
   'scripts/ci/crawler-wave-plan.mjs',
   'scripts/ci/crawler-wave-diff.mjs',
   'scripts/ci/crawler-wave-tiers.json',
+  'infra/crawler-runner/vm/schedule.json',
   'scripts/ci/crawler-runner-closure.mjs',
   'scripts/lib/crawler-group-lease.mjs',
   'scripts/lib/git-commit-data.sh',

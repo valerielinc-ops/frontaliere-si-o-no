@@ -12,6 +12,7 @@ import {
 import { loadGroupPlan } from '../scripts/ci/crawler-group-launcher.mjs';
 import { writePageStoreFiles, buildPageStoreEntry } from '../scripts/lib/residential-page-store.mjs';
 import { DEFAULT_CONFIG } from '../infra/crawler-runner/vm/run-wave.mjs';
+import { baseWaveIntervalHours } from '../scripts/lib/crawler-wave-schedule.mjs';
 import { decideWaveDue, loadWaveSchedule, nextWaveTime, resolveStoreFreshKeys } from '../scripts/lib/workday-wave-store.mjs';
 
 const NOW = new Date('2026-12-16T21:00:00Z');
@@ -47,7 +48,7 @@ describe('piano delle ondate con uno store residenziale', () => {
   });
 
   it('un membro in backoff per 429 con uno store fresco e\' dovuto secondo la sola fascia', () => {
-    // 30 h di eta' in fascia da 24 h: dovuto senza backoff; con 11 esecuzioni vuote il backoff (x4) lo salterebbe
+    // 30 h di eta' in fascia da 12 h: dovuto senza backoff; con 11 esecuzioni vuote il backoff (x4) lo salterebbe
     const health = healthOf({ [KEY_A]: broken(11) });
     const without = planGroup({ group: '02', plan: PLAN, health, tiersDoc: TIERS, now: NOW });
     expect(without.due).not.toContain(A.slug);
@@ -66,7 +67,7 @@ describe('piano delle ondate con uno store residenziale', () => {
   });
 
   it('lo store non rende dovuto cio\' che la fascia non rende dovuto', () => {
-    const health = healthOf({ [KEY_A]: { ...broken(11), _lastObservedFreshnessAt: hoursAgo(24 - DUE_SLACK_HOURS - 1) } });
+    const health = healthOf({ [KEY_A]: { ...broken(11), _lastObservedFreshnessAt: hoursAgo(12 - DUE_SLACK_HOURS - 1) } });
     const result = planGroup({ group: '02', plan: PLAN, health, tiersDoc: TIERS, now: NOW, storeFresh: new Set([KEY_A]) });
     expect(result.due).not.toContain(A.slug);
     expect(result.skipped.find((item: { slug: string }) => item.slug === A.slug)?.reason).toBe('not-due');
@@ -119,7 +120,10 @@ describe('prossima ondata (fonte unica: infra/crawler-runner/vm/schedule.json)',
       const file = path.join(dir, 'schedule.json');
       fs.writeFileSync(file, JSON.stringify({ timeZone: 'UTC', start: '30 5 * * *', retry: '0 1 * * *' }));
       const custom = loadWaveSchedule({ file });
+      expect(baseWaveIntervalHours(custom)).toBe(24);
       expect(nextWaveTime(new Date('2026-12-16T07:00:00Z'), custom).toISOString()).toBe('2026-12-17T05:30:00.000Z');
+      fs.writeFileSync(file, JSON.stringify({ timeZone: 'UTC', start: '0 5,13,21 * * *', retry: '0 1 * * *' }));
+      expect(baseWaveIntervalHours(loadWaveSchedule({ file }))).toBe(8);
       for (const start of ['0 21 * * 1', '*/5 * * * *', '0 25 * * *', '0 9,25 * * *', '0 9,09 * * *', '0 21']) {
         fs.writeFileSync(file, JSON.stringify({ timeZone: 'UTC', start, retry: '0 1 * * *' }));
         expect(() => loadWaveSchedule({ file })).toThrow();
@@ -288,13 +292,13 @@ describe('membro dovuto alla prossima ondata (lato Mac)', () => {
   }
 
   it('calcola all\'ora della prossima ondata e ignora backoff e cooldown: conta solo la fascia', async () => {
-    // alle 07:00Z l'ondata e' alle 09:00Z: A ha 30 h di eta' alle 09:00 -> dovuto; B no (ne ha 10)
+    // alle 07:00Z l'ondata e' alle 09:00Z: A ha 7 h di eta' alle 09:00 -> dovuto; B no (ne ha 3)
     const now = new Date('2026-12-16T07:00:00Z');
     const wave = new Date('2026-12-16T09:00:00Z');
     const health = healthOf({
-      [KEY_A]: { ...broken(11), _lastObservedFreshnessAt: hoursAgo(30, wave) },
-      [KEY_B]: { ...broken(11), _lastObservedFreshnessAt: hoursAgo(10, wave) },
-      [KEY_C]: { _lastObservedFreshnessAt: hoursAgo(30, wave) },
+      [KEY_A]: { ...broken(11), _lastObservedFreshnessAt: hoursAgo(7, wave) },
+      [KEY_B]: { ...broken(11), _lastObservedFreshnessAt: hoursAgo(3, wave) },
+      [KEY_C]: { _lastObservedFreshnessAt: hoursAgo(7, wave) },
     });
     const paths = setup(health);
     const a = await decideWaveDue({ member: KEY_A, now, env: {}, loadMembers: members, ...paths });
@@ -309,8 +313,8 @@ describe('membro dovuto alla prossima ondata (lato Mac)', () => {
 
   it('accettazione: alle 19:30Z con ondata da schedule.json alle 21:00Z un membro che diventa dovuto alle 20:30Z e\' incluso', async () => {
     const now = new Date('2026-12-16T19:30:00Z');
-    // fascia da 24 h con slack 8 h: dovuto da 16 h di eta'. Freschezza 04:30Z -> a 19:30Z ha 15 h (non dovuto), alle 20:30Z ha 16 h (dovuto)
-    const health = healthOf({ [KEY_A]: { ...broken(11), _lastObservedFreshnessAt: '2026-12-16T04:30:00.000Z' } });
+    // fascia da 12 h con slack 8 h: freschezza delle 16:30Z, soglia di 4 h alle 20:30Z
+    const health = healthOf({ [KEY_A]: { ...broken(11), _lastObservedFreshnessAt: '2026-12-16T16:30:00.000Z' } });
     const paths = setup(health);
     const result = await decideWaveDue({ member: KEY_A, now, loadMembers: members, ...paths });
     expect(result.wave).toBe('2026-12-16T21:00:00.000Z');
