@@ -148,6 +148,30 @@ describe('job intent landings', () => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
   });
 
+  it.each([
+    'Non si lavora nei fine settimana, si richiede disponibilità per il colloquio di sabato.',
+    'Il turno è feriale; disponibilità di parcheggio anche il sabato.',
+    'Lavoro nei giorni feriali e disponibilità di parcheggio il sabato.',
+    'Candidates must be available for a work interview on Saturday.',
+    'Parking availability on Saturday.',
+    'Bereitschaft für ein Vorstellungsgespräch am Sonntag.',
+    'Disponibilité pour un entretien le dimanche.',
+    'Disponibilité de la navette le dimanche.',
+  ])('excludes interview and service availability: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
+  it.each([
+    'Disponibilità fine settimana.',
+    'Weekend availability required.',
+    'Disponibilité demandée les samedis et dimanches.',
+    'Bereitschaft am Wochenende.',
+    'Colloqui il sabato, si richiede disponibilità a lavorare la domenica.',
+    'Addetto al parcheggio con turno il sabato.',
+  ])('keeps direct candidate availability and work in a separate proposition: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
   it('uses the same five active, distinct Ticino jobs in its feed and related links', () => {
     const now = new Date();
     const dates = (days: number) => new Date(now.getTime() + days * 86_400_000).toISOString();
