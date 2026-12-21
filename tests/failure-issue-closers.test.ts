@@ -384,7 +384,6 @@ describe('apertura e chiusura delle issue di fallimento sono accoppiate (#5437)'
       // reconciler al primo verde del cron giornaliero.
       'secret-scanning-sweep.yml': 'close-recovered-failure-issues',
       'social-copy-pack.yml': 'close-recovered-failure-issues',
-      'sync-articles-sitemaps.yml': 'close-recovered-failure-issues',
       // L'osservatore post-job dello sweep deve usare lo stesso titolo
       // canonico, così il closer centrale può chiudere il thread al primo
       // run verde successivo.
@@ -403,7 +402,6 @@ describe('apertura e chiusura delle issue di fallimento sono accoppiate (#5437)'
       ...Array.from({ length: 9 }, () => 'deploy-publish.yml\tclose-recovered-failure-issues'),
       'issue-fix.yml\tclose-recovered-failure-issues',
       'issue-fix.yml\tclose-recovered-failure-issues',
-      'sync-articles-sitemaps.yml\tclose-recovered-failure-issues',
       // needs-human-sweep osserva separatamente prepass, verdetto del closer
       // e sweep agentico, ma tutti aprono lo stesso thread canonico.
       ...Array.from({ length: 2 }, () => 'needs-human-sweep.yml\tclose-recovered-failure-issues'),

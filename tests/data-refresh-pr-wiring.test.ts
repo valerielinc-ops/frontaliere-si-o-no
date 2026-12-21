@@ -43,13 +43,11 @@ describe('protected data refreshes publish through pull requests', () => {
     expect(workflow).not.toContain('scripts/lib/git-commit-data.sh');
   });
 
-  it('routes article corpus and hub sitemap writers through stable PRs', () => {
-    const sync = read('.github/workflows/sync-articles-sitemaps.yml');
+  it('routes article and hub sitemap writers through stable PRs', () => {
     const rerender = read('.github/workflows/rerender-article-hubs.yml');
     const fastPublish = read('.github/workflows/fast-publish-article.yml');
 
     for (const [workflowPath, workflow] of [
-      ['.github/workflows/sync-articles-sitemaps.yml', sync],
       ['.github/workflows/rerender-article-hubs.yml', rerender],
       ['.github/workflows/fast-publish-article.yml', fastPublish],
     ] as const) {
@@ -58,27 +56,12 @@ describe('protected data refreshes publish through pull requests', () => {
       expect(workflow, workflowPath).not.toContain('scripts/lib/git-push-with-retry.sh');
     }
 
-    expect(sync).toContain('--branch chore/sync-articles-sitemaps');
-    expect(sync).toContain('--reset-refresh-path-to-main public/data/discovery-articles.json');
-    expect(sync).toContain('--reset-refresh-path-to-main public/data/discovery-articles-manifest.json');
-    expect(sync).toContain('snapshot-discovery-articles:');
-    expect(sync).toContain('scripts/ci/pull-discovery-article-snapshot.mjs');
-    expect(sync).toContain('--branch chore/sync-discovery-articles');
     expect(rerender).toContain('--branch "chore/rerender-article-hub-sitemap-$INPUT_SECTION"');
     expect(rerender).toContain('--path "public/$REL"');
     expect(fastPublish).toContain('--branch "chore/fast-publish-article-sitemap-${{ inputs.section }}"');
     expect(fastPublish).toContain('--path "public/$dist_path"');
     expect(rerender).toContain("- 'packages/articles/content/**'");
     expect(rerender).toContain('workflow_run:');
-  });
-
-  it('detects and stages ranking snapshot changes in the corpus sync PR', () => {
-    const sync = read('.github/workflows/sync-articles-sitemaps.yml');
-    const files = sync.match(/^\s*FILES=\(([\s\S]*?)^\s*\)/m)?.[1]?.trim().split(/\s+/);
-    const publisher = sync.match(/bash scripts\/lib\/open-data-refresh-pr\.sh([\s\S]*?)--branch chore\/sync-articles-sitemaps/)?.[1];
-
-    expect(files).toContain('public/data/border-wait-ranking.json');
-    expect(publisher).toMatch(/^\s*--path public\/data\/border-wait-ranking\.json \\$/m);
   });
 
   it('keeps the shared publisher on the PR path, never main', () => {

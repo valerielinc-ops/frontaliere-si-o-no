@@ -41,16 +41,10 @@ import {
   CRAWLER_GENERATION_OBSERVER_RUNTIME_PATHS,
   CRAWLER_GENERATION_RUNTIME_PATHS,
 } from '../lib/crawler-generation-runtime-paths.mjs';
-import {
-  isArticlePublisherCodePath,
-  isArticlePublisherWorkflowPath,
-} from '../lib/article-chunk-publish-freshness.mjs';
+import { isArticlePublisherCodePath } from '../lib/article-chunk-publish-freshness.mjs';
 import { isScanned as isSecretScanned, scanText } from './scan-site-hardcoded-secrets.mjs';
 import { TRANSPORT_MANIFEST, transportManifestPaths } from './corpus-ahead-check.mjs';
 import { stripSourceComments } from '../lib/source-comments.mjs';
-
-const isArticlePublisherSelectionPath = (file) =>
-  isArticlePublisherCodePath(file) || isArticlePublisherWorkflowPath(file);
 
 const changedPathFile = process.env.CHANGED_PATHS_FILE || 'changed-paths.txt';
 const changedStatusFile = process.env.CHANGED_PATHS_STATUS_FILE || 'changed-paths-status.txt';
@@ -341,7 +335,7 @@ const sourceTreeLintTests = new Map([
   // ma ne importa solo due. Un import nuovo in uno degli altri allarga la
   // chiusura senza che il grafo scelga il test. Il perimetro e' l'elenco che
   // il classificatore stesso usa.
-  ['tests/scripts/article-chunk-publish-freshness.test.ts', isArticlePublisherSelectionPath],
+  ['tests/scripts/article-chunk-publish-freshness.test.ts', isArticlePublisherCodePath],
   // Il ledger durevole dei loop e' riletto a runtime contro il registry
   // corrente: un cambio di sourceRefs senza historicalSourceRefs lo rende
   // illeggibile. Registry e ledger sono dati, nessun import li collega al test
@@ -605,10 +599,7 @@ const relatedAssetFileScopes = new Map([
   ...workflowAssetGlobalTests.map((file) => [file, allWorkflowAssetScope]),
   ['tests/assisted-application-portal-replay.test.ts', portalReplayWorkflowScope],
   ['tests/social-robot.test.ts', socialWorkflowScope],
-  ['tests/scripts/article-chunk-publish-freshness.test.ts', [
-    isArticlePublisherCodePath,
-    isArticlePublisherWorkflowPath,
-  ]],
+  ['tests/scripts/article-chunk-publish-freshness.test.ts', [isArticlePublisherCodePath]],
   ...[
     'tests/deploy-workflow.test.ts',
     'tests/deploy-matrix-experiment-workflow.test.ts',
