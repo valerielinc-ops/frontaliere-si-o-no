@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { auditQueryRows, collectMonthlyQueryGaps, extractCentralText, groupQueryRows } from '../scripts/lib/seo-monthly-query-gaps.mjs';
 import { formatMonthlyComment } from '../scripts/seo-monthly-query-gaps.mjs';
-import { GSC_QUERY_MAX_PAGES, GSC_QUERY_ROW_LIMIT } from '../scripts/lib/gsc-recovery-source.mjs';
+import { GSC_QUERY_ROW_LIMIT } from '../scripts/lib/gsc-recovery-source.mjs';
 import { gscCalendarDay, shiftGscDay } from '../scripts/lib/gsc-final-window.mjs';
 
 const page = 'https://frontaliereticino.ch/en/guide/';
@@ -61,7 +61,7 @@ test('distinguishes page eligibility, redirect destinations, errors and exhauste
     ['https://frontaliereticino.ch/it/b/', 'crawl_budget_exhausted', 170],
     ['https://frontaliereticino.ch@invalid.test/it/a/', 'out_of_scope_url', 160],
     ['http://frontaliereticino.ch/it/a/', 'out_of_scope_url', 150],
-    ['https://frontaliereticino.ch/en/guide/?example=yes', 'out_of_scope_url', 140],
+    ['https://frontaliereticino.ch/en/guide/?example=yes', 'non_canonical_input_url', 140],
   ];
   const result = await auditQueryRows(cases.map(([url, , impressions]) => row(url, 'term', 4, impressions)), {
     now: () => now, pause: async ms => { now += ms; }, budgetMs: 2_500,
@@ -101,7 +101,9 @@ function gscFixture(createdAt, result) {
     assert.deepEqual(request.dimensions, ['page', 'query']);
     assert.equal(request.type, 'web');
     assert.equal(request.dataState, 'final');
-    assert.equal(request.dimensionFilterGroups, undefined);
+    assert.deepEqual(request.dimensionFilterGroups, [{ filters: [{
+      dimension: 'page', operator: 'excludingRegex', expression: '/[a-z0-9-]+-[0-9a-f]{8}/?$',
+    }] }]);
     assert.equal(request.endDate, today);
     assert.equal(request.startDate, shiftGscDay(today, -27));
     return { ok: true, json: async () => ({ rows: result(request) }) };
@@ -119,7 +121,7 @@ test('reads the anchored final window and detects pagination saturation before a
   const report = await collectMonthlyQueryGaps({ token: 'fixture', createdAt, gscFetch,
     siteOptions: { fetchImpl: assert.fail } });
   assert.equal(report.reason, 'gsc_pagination_saturated');
-  assert.deepEqual(seen, Array.from({ length: GSC_QUERY_MAX_PAGES }, (_, i) => i * GSC_QUERY_ROW_LIMIT));
+  assert.deepEqual(seen, Array.from({ length: 16 }, (_, i) => i * GSC_QUERY_ROW_LIMIT));
   assert.equal(formatMonthlyComment(report), null);
 });
 

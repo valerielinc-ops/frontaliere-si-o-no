@@ -2,10 +2,13 @@ import { parse } from 'parse5';
 import { setTimeout as delay } from 'node:timers/promises';
 import { gscCalendarDay } from './gsc-final-window.mjs';
 import { GSC_SITE_PROPERTY, GSC_SITE_URL } from './gsc-property.mjs';
-import { fetchGscSearchAnalyticsRows, selectGscRecoveryWindows } from './gsc-recovery-source.mjs';
+import { GSC_QUERY_ROW_LIMIT, fetchGscSearchAnalyticsRows, selectGscRecoveryWindows } from './gsc-recovery-source.mjs';
 
 const thresholds = { minPosition: 4, maxPosition: 20, minImpressions: 50 };
-const limits = { minSpacingMs: 1_000, fetchTimeoutMs: 12_000, htmlBytes: 4 * 1024 * 1024, crawlBudgetMs: 17 * 60_000 };
+// Match the stable-page population and retrieval ceiling in the plan's baseline export.
+const jobDetailFilter = { dimension: 'page', operator: 'excludingRegex', expression: '/[a-z0-9-]+-[0-9a-f]{8}/?$' };
+const gscMaxPages = 16;
+const limits = { gscRows: gscMaxPages * GSC_QUERY_ROW_LIMIT, minSpacingMs: 1_000, fetchTimeoutMs: 12_000, htmlBytes: 4 * 1024 * 1024, crawlBudgetMs: 17 * 60_000 };
 const ignoredTags = new Set(['aside', 'footer', 'form', 'nav', 'noscript', 'script', 'style', 'svg', 'template']);
 const navigationRoles = new Set(['banner', 'complementary', 'contentinfo', 'navigation', 'search']);
 const normalize = text => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/ß/g, 'ss')
@@ -176,7 +179,7 @@ export async function auditQueryRows(rows, {
   const pages = [];
   for (const page of grouped.ordered) {
     const url = canonicalSiteUrl(page.url);
-    let result = { reason: 'out_of_scope_url' };
+    let result = { reason: url ? 'non_canonical_input_url' : 'out_of_scope_url' };
     if (url && !url.search && !url.hash && url.href === page.url && url.pathname.endsWith('/')) {
       const wait = Math.max(0, lastStart + limits.minSpacingMs - now());
       let remaining = deadline - now();
@@ -220,7 +223,8 @@ export async function collectMonthlyQueryGaps({ token, createdAt, gscFetch, site
     runCreatedAt: timestamp,
     month: timestamp.slice(0, 7),
     coverage: 'Righe esposte da Search Analytics. Query anonimizzate e righe omesse da Google non sono osservabili.',
-    source: { property: GSC_SITE_PROPERTY, type: 'web', dataState: 'final', dimensions: ['page', 'query'], timezone: 'America/Los_Angeles' },
+    source: { property: GSC_SITE_PROPERTY, type: 'web', dataState: 'final', dimensions: ['page', 'query'],
+      timezone: 'America/Los_Angeles', pageFilter: jobDetailFilter },
     limits, thresholds,
   };
   const unavailable = (reason, window = null) => ({ ...base, window, status: 'inconcludente', reason });
@@ -243,7 +247,8 @@ export async function collectMonthlyQueryGaps({ token, createdAt, gscFetch, site
     result = await fetchGscSearchAnalyticsRows(token, {
       startDate: window.start, endDate: window.end,
       type: 'web', dimensions: base.source.dimensions, dataState: 'final',
-    }, { fetchImpl });
+      dimensionFilterGroups: [{ filters: [jobDetailFilter] }],
+    }, { fetchImpl, maxPages: gscMaxPages });
   } catch (error) {
     return unavailable(error.message?.startsWith('GSC response incomplete:') ? 'gsc_pagination_saturated' : 'gsc_query_request_error', window);
   }
