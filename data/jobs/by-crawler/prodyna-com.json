@@ -435,7 +435,7 @@
       "slugByLocale": {
         "en": "cloud-architect-all-genders-basel-prodyna-com-ch",
         "it": "cloud-architect-all-genders-basel-prodyna-com-ch",
-        "de": "cloud-architect-all-genders-basel-prodyna-com-ch",
+        "de": "cloud-architect-alle-geschlechter-prodyna-schweiz-ag-basel",
         "fr": "cloud-architect-all-genders-basel-prodyna-com-ch"
       },
       "company": "PRODYNA (Schweiz) AG",
@@ -498,7 +498,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:24:18.750Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:24:18.750Z"
+      "firstSeenAt": "2026-12-20T23:24:18.750Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "cloud-architect-all-genders-basel-prodyna-com-ch"
+        ]
+      }
     },
     {
       "id": "prodyna-com-c4b1cf7c8c0d",
@@ -506,7 +511,7 @@
       "slugByLocale": {
         "en": "cloud-architect-all-genders-zurich-prodyna-com-ch",
         "it": "cloud-architect-all-genders-zurich-prodyna-com-ch",
-        "de": "cloud-architect-all-genders-zurich-prodyna-com-ch",
+        "de": "cloud-architect-alle-geschlechter-prodyna-schweiz-ag-zurich",
         "fr": "cloud-architect-all-genders-zurich-prodyna-com-ch"
       },
       "company": "PRODYNA (Schweiz) AG",
@@ -569,7 +574,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:24:18.747Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:24:18.747Z"
+      "firstSeenAt": "2026-12-20T23:24:18.747Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "cloud-architect-all-genders-zurich-prodyna-com-ch"
+        ]
+      }
     },
     {
       "id": "prodyna-com-f5f5ab6d7814",
@@ -577,7 +587,7 @@
       "slugByLocale": {
         "en": "cloud-architect-all-genders-bern-prodyna-com-ch",
         "it": "cloud-architect-all-genders-bern-prodyna-com-ch",
-        "de": "cloud-architect-all-genders-bern-prodyna-com-ch",
+        "de": "cloud-architect-alle-geschlechter-prodyna-schweiz-ag-bern",
         "fr": "cloud-architect-all-genders-bern-prodyna-com-ch"
       },
       "company": "PRODYNA (Schweiz) AG",
@@ -640,7 +650,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:24:18.743Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:24:18.743Z"
+      "firstSeenAt": "2026-12-20T23:24:18.743Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "cloud-architect-all-genders-bern-prodyna-com-ch"
+        ]
+      }
     },
     {
       "id": "prodyna-com-227cd4ac5dec",

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "seco-jobroom-0ad99800-2a95-4ae3-b715-0606763f3e3a",
-      "slug": "stv-filialleiter-in-denner-ag-schluein-0ad99800",
+      "slug": "vice-responsabile-di-filiale-denner-ag-schluein-0ad99800",
       "slugByLocale": {
         "de": "stv-filialleiter-in-denner-ag-schluein-0ad99800",
-        "it": "stv-filialleiter-in-denner-ag-schluein-0ad99800",
-        "en": "stv-filialleiter-in-denner-ag-schluein-0ad99800",
-        "fr": "stv-filialleiter-in-denner-ag-schluein-0ad99800"
+        "it": "vice-responsabile-di-filiale-denner-ag-schluein-0ad99800",
+        "en": "deputy-branch-manager-denner-ag-schluein-0ad99800",
+        "fr": "responsable-adjoint-e-de-succursale-denner-ag-schluein-0ad99800"
       },
       "slugDisambiguator": "0ad99800",
       "company": "Denner AG",
@@ -75,7 +75,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-filialleiter-in-denner-ag-schluein-0ad99800"
+        ],
+        "en": [
+          "stv-filialleiter-in-denner-ag-schluein-0ad99800"
+        ],
+        "fr": [
+          "stv-filialleiter-in-denner-ag-schluein-0ad99800"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-0c7f7d26-9b9c-4795-ae50-045c52bb6627",
@@ -165,12 +176,12 @@
     },
     {
       "id": "seco-jobroom-0e7c519e-f957-4c14-bbc6-035bcb08441c",
-      "slug": "sachbearbeiter-leistungen-apotheken-m-w-80-100-groupe-mutuel-sion-0e7c519e",
+      "slug": "servizi-del-personale-farmacie-m-f-80-100-groupe-mutuel-sion-0e7c519e",
       "slugByLocale": {
         "de": "sachbearbeiter-leistungen-apotheken-m-w-80-100-groupe-mutuel-sion-0e7c519e",
-        "it": "sachbearbeiter-leistungen-apotheken-m-w-80-100-groupe-mutuel-sion-0e7c519e",
-        "en": "sachbearbeiter-leistungen-apotheken-m-w-80-100-groupe-mutuel-sion-0e7c519e",
-        "fr": "sachbearbeiter-leistungen-apotheken-m-w-80-100-groupe-mutuel-sion-0e7c519e"
+        "it": "servizi-del-personale-farmacie-m-f-80-100-groupe-mutuel-sion-0e7c519e",
+        "en": "personnel-services-pharmacies-m-f-80-100-groupe-mutuel-sion-0e7c519e",
+        "fr": "services-du-personnel-pharmacies-h-f-80-100-groupe-mutuel-sion-0e7c519e"
       },
       "slugDisambiguator": "0e7c519e",
       "company": "Groupe Mutuel",
@@ -235,7 +246,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-leistungen-apotheken-m-w-80-100-groupe-mutuel-sion-0e7c519e"
+        ],
+        "en": [
+          "sachbearbeiter-leistungen-apotheken-m-w-80-100-groupe-mutuel-sion-0e7c519e"
+        ],
+        "fr": [
+          "sachbearbeiter-leistungen-apotheken-m-w-80-100-groupe-mutuel-sion-0e7c519e"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-164e0c7a-b373-4859-bc5d-a297689abc52",
@@ -243,7 +265,7 @@
       "slugByLocale": {
         "fr": "assistant-administratif-immobilier-f-h-d-societe-cooperative-migros-valais-164e0c7a",
         "it": "assistant-administratif-immobilier-f-h-d-societe-cooperative-migros-valais-164e0c7a",
-        "en": "assistant-administratif-immobilier-f-h-d-societe-cooperative-migros-valais-164e0c7a",
+        "en": "real-estate-administrative-assistant-m-f-d-societe-cooperative-migros-valais-martigny-164e0c7a",
         "de": "assistant-administratif-immobilier-f-h-d-societe-cooperative-migros-valais-164e0c7a"
       },
       "slugDisambiguator": "164e0c7a",
@@ -323,7 +345,12 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "assistant-administratif-immobilier-f-h-d-societe-cooperative-migros-valais-164e0c7a"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-240f8a2c-c22f-4b51-932f-a4f17959ec4e",
@@ -331,8 +358,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-verkauf-80-coop-genossenschaft-landquart-240f8a2c",
         "it": "addetto-a-alle-vendite-80-coop-genossenschaft-landquart-56b4a843f4",
-        "en": "mitarbeiter-in-verkauf-80-coop-genossenschaft-landquart-240f8a2c",
-        "fr": "mitarbeiter-in-verkauf-80-coop-genossenschaft-landquart-240f8a2c"
+        "en": "associate-sales-80-coop-genossenschaft-landquart-240f8a2c",
+        "fr": "collaborateur-trice-vente-80-coop-genossenschaft-landquart-240f8a2c"
       },
       "slugDisambiguator": "240f8a2c",
       "company": "Coop Genossenschaft",
@@ -382,6 +409,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-verkauf-80-coop-genossenschaft-landquart-240f8a2c"
+        ],
+        "en": [
+          "mitarbeiter-in-verkauf-80-coop-genossenschaft-landquart-240f8a2c"
+        ],
+        "fr": [
           "mitarbeiter-in-verkauf-80-coop-genossenschaft-landquart-240f8a2c"
         ]
       },
@@ -491,12 +524,12 @@
     },
     {
       "id": "seco-jobroom-300558fc-9dd2-48c9-9d83-e7ddc1d53d9c",
-      "slug": "verkaufer-in-denner-ag-landquart-300558fc",
+      "slug": "venditore-venditrice-denner-ag-landquart-300558fc",
       "slugByLocale": {
         "de": "verkaufer-in-denner-ag-landquart-300558fc",
-        "it": "verkaufer-in-denner-ag-landquart-300558fc",
-        "en": "verkaufer-in-denner-ag-landquart-300558fc",
-        "fr": "verkaufer-in-denner-ag-landquart-300558fc"
+        "it": "venditore-venditrice-denner-ag-landquart-300558fc",
+        "en": "salesperson-denner-ag-landquart-300558fc",
+        "fr": "vendeur-euse-denner-ag-landquart-300558fc"
       },
       "slugDisambiguator": "300558fc",
       "company": "Denner AG",
@@ -561,7 +594,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-denner-ag-landquart-300558fc"
+        ],
+        "en": [
+          "verkaufer-in-denner-ag-landquart-300558fc"
+        ],
+        "fr": [
+          "verkaufer-in-denner-ag-landquart-300558fc"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-3378724e-3fdc-4e2c-8c47-cd8205859a3c",
@@ -736,12 +780,12 @@
     },
     {
       "id": "seco-jobroom-3d663fe0-a306-4437-ac22-5de1339173dd",
-      "slug": "stv-geschaftsfuhrer-in-filisur-coop-genossenschaft-filisur-3d663fe0",
+      "slug": "vice-direttore-direttrice-generale-filisur-coop-genossenschaft-filisur-3d663fe0",
       "slugByLocale": {
         "de": "stv-geschaftsfuhrer-in-filisur-coop-genossenschaft-filisur-3d663fe0",
-        "it": "stv-geschaftsfuhrer-in-filisur-coop-genossenschaft-filisur-3d663fe0",
-        "en": "stv-geschaftsfuhrer-in-filisur-coop-genossenschaft-filisur-3d663fe0",
-        "fr": "stv-geschaftsfuhrer-in-filisur-coop-genossenschaft-filisur-3d663fe0"
+        "it": "vice-direttore-direttrice-generale-filisur-coop-genossenschaft-filisur-3d663fe0",
+        "en": "deputy-managing-director-filisur-coop-genossenschaft-filisur-3d663fe0",
+        "fr": "directeur-trice-general-e-adjoint-e-a-filisur-coop-genossenschaft-filisur-3d663fe0"
       },
       "slugDisambiguator": "3d663fe0",
       "company": "Coop Genossenschaft",
@@ -806,16 +850,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-geschaftsfuhrer-in-filisur-coop-genossenschaft-filisur-3d663fe0"
+        ],
+        "en": [
+          "stv-geschaftsfuhrer-in-filisur-coop-genossenschaft-filisur-3d663fe0"
+        ],
+        "fr": [
+          "stv-geschaftsfuhrer-in-filisur-coop-genossenschaft-filisur-3d663fe0"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-429bac0a-70d9-409b-b117-b07daa969684",
-      "slug": "instandhaltungsmechaniker-m-w-d-jabil-raron-429bac0a",
+      "slug": "meccanico-di-manutenzione-m-f-d-jabil-raron-429bac0a",
       "slugByLocale": {
         "de": "instandhaltungsmechaniker-m-w-d-jabil-raron-429bac0a",
-        "it": "instandhaltungsmechaniker-m-w-d-jabil-raron-429bac0a",
-        "en": "instandhaltungsmechaniker-m-w-d-jabil-raron-429bac0a",
-        "fr": "instandhaltungsmechaniker-m-w-d-jabil-raron-429bac0a"
+        "it": "meccanico-di-manutenzione-m-f-d-jabil-raron-429bac0a",
+        "en": "maintenance-mechanic-m-f-d-jabil-raron-429bac0a",
+        "fr": "mecanicien-d-entretien-h-f-d-jabil-raron-429bac0a"
       },
       "slugDisambiguator": "429bac0a",
       "company": "Jabil",
@@ -880,16 +935,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "instandhaltungsmechaniker-m-w-d-jabil-raron-429bac0a"
+        ],
+        "en": [
+          "instandhaltungsmechaniker-m-w-d-jabil-raron-429bac0a"
+        ],
+        "fr": [
+          "instandhaltungsmechaniker-m-w-d-jabil-raron-429bac0a"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-47a4c0f6-dbda-4f84-abca-6fbde7430eb4",
-      "slug": "data-analyst-forfirm-forfirm-consulting-sagl-lugano-47a4c0f6",
+      "slug": "data-analista-forfirm-forfirm-consulting-sagl-lugano-47a4c0f6",
       "slugByLocale": {
         "en": "data-analyst-forfirm-forfirm-consulting-sagl-lugano-47a4c0f6",
-        "it": "data-analyst-forfirm-forfirm-consulting-sagl-lugano-47a4c0f6",
-        "de": "data-analyst-forfirm-forfirm-consulting-sagl-lugano-47a4c0f6",
-        "fr": "data-analyst-forfirm-forfirm-consulting-sagl-lugano-47a4c0f6"
+        "it": "data-analista-forfirm-forfirm-consulting-sagl-lugano-47a4c0f6",
+        "de": "datenanalyst-forfirm-forfirm-consulting-sagl-lugano-47a4c0f6",
+        "fr": "data-analyste-forfirm-forfirm-consulting-sagl-lugano-47a4c0f6"
       },
       "slugDisambiguator": "47a4c0f6",
       "company": "FORFIRM CONSULTING SAGL",
@@ -954,7 +1020,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "data-analyst-forfirm-forfirm-consulting-sagl-lugano-47a4c0f6"
+        ],
+        "de": [
+          "data-analyst-forfirm-forfirm-consulting-sagl-lugano-47a4c0f6"
+        ],
+        "fr": [
+          "data-analyst-forfirm-forfirm-consulting-sagl-lugano-47a4c0f6"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-4c5e27eb-5a16-4cf7-a88b-ed36ab5c37ad",
@@ -1041,12 +1118,12 @@
     },
     {
       "id": "seco-jobroom-624aa787-f874-4a16-a337-679a6134ada0",
-      "slug": "charge-e-de-recrutement-a-100-medicalis-sion-624aa787",
+      "slug": "addetto-a-alla-selezione-del-personale-al-100-medicalis-sion-624aa787",
       "slugByLocale": {
         "de": "charge-e-de-recrutement-a-100-medicalis-sion-624aa787",
-        "it": "charge-e-de-recrutement-a-100-medicalis-sion-624aa787",
-        "en": "charge-e-de-recrutement-a-100-medicalis-sion-624aa787",
-        "fr": "charge-e-de-recrutement-a-100-medicalis-sion-624aa787"
+        "it": "addetto-a-alla-selezione-del-personale-al-100-medicalis-sion-624aa787",
+        "en": "recruitment-officer-at-100-medicalis-sion-624aa787",
+        "fr": "charge-e-de-recrutement-a-temps-plein-medicalis-sion-624aa787"
       },
       "slugDisambiguator": "624aa787",
       "company": "Medicalis",
@@ -1111,7 +1188,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-e-de-recrutement-a-100-medicalis-sion-624aa787"
+        ],
+        "en": [
+          "charge-e-de-recrutement-a-100-medicalis-sion-624aa787"
+        ],
+        "fr": [
+          "charge-e-de-recrutement-a-100-medicalis-sion-624aa787"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-7756b533-051e-4423-9f26-d414b31f35bb",
@@ -1269,12 +1357,12 @@
     },
     {
       "id": "seco-jobroom-8698b35a-cde6-48e5-a4de-f0ccd464124b",
-      "slug": "assistent-in-im-bereich-dienstleistung-e-weiterbildung-50-60-zhaw-dept-life-sciences-und-termine",
+      "slug": "assistente-nell-ambito-dei-servizi-e-della-formazione-continua-50-60-zhaw-dept-life-sciences-und-termine-8698b35a",
       "slugByLocale": {
         "de": "assistent-in-im-bereich-dienstleistung-und-weiterbildung-50-60-zhaw-dept-life-8698b35a",
-        "it": "assistent-in-im-bereich-dienstleistung-e-weiterbildung-50-60-zhaw-dept-life-sciences-und-termine",
-        "en": "assistent-in-im-bereich-dienstleistung-und-weiterbildung-50-60-zhaw-dept-life-8698b35a",
-        "fr": "assistent-in-im-bereich-dienstleistung-und-weiterbildung-50-60-zhaw-dept-life-8698b35a"
+        "it": "assistente-nell-ambito-dei-servizi-e-della-formazione-continua-50-60-zhaw-dept-life-sciences-und-termine-8698b35a",
+        "en": "assistant-in-services-and-continuing-education-50-60-zhaw-dept-life-sciences-und-termine-8698b35a",
+        "fr": "assistant-e-dans-le-domaine-des-services-et-de-la-formation-continue-50-60-zhaw-dept-life-sciences-und-termine-8698b35a"
       },
       "slugDisambiguator": "8698b35a",
       "company": "ZHAW Dept. Life Sciences und",
@@ -1324,11 +1412,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "assistent-in-im-bereich-dienstleistung-und-weiterbildung-50-60-zhaw-dept-life-8698b35a",
+          "assistent-in-im-bereich-dienstleistung-e-weiterbildung-50-60-zhaw-dept-life-sciences-und-termine"
+        ],
+        "en": [
+          "assistent-in-im-bereich-dienstleistung-und-weiterbildung-50-60-zhaw-dept-life-8698b35a"
+        ],
+        "fr": [
           "assistent-in-im-bereich-dienstleistung-und-weiterbildung-50-60-zhaw-dept-life-8698b35a"
         ]
       },
       "previousSlugs": [
-        "assistent-in-im-bereich-dienstleistung-und-weiterbildung-50-60-zhaw-dept-life-8698b35a"
+        "assistent-in-im-bereich-dienstleistung-und-weiterbildung-50-60-zhaw-dept-life-8698b35a",
+        "assistent-in-im-bereich-dienstleistung-e-weiterbildung-50-60-zhaw-dept-life-sciences-und-termine"
       ],
       "salaryMin": 29700,
       "salaryMax": 45000,
@@ -1347,7 +1443,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-89327080-e286-41c5-a8ca-9b143ace9e89",
@@ -1588,12 +1684,12 @@
     },
     {
       "id": "seco-jobroom-aa97e3f7-4efc-4cee-a059-99fb0aa0b849",
-      "slug": "stv-rayonleiter-in-in-hausbackerei-coop-genossenschaft-mund-aa97e3f7",
+      "slug": "vice-responsabile-di-reparto-nel-panificio-coop-genossenschaft-mund-aa97e3f7",
       "slugByLocale": {
         "de": "stv-rayonleiter-in-in-hausbackerei-coop-genossenschaft-mund-aa97e3f7",
-        "it": "stv-rayonleiter-in-in-hausbackerei-coop-genossenschaft-mund-aa97e3f7",
-        "en": "stv-rayonleiter-in-in-hausbackerei-coop-genossenschaft-mund-aa97e3f7",
-        "fr": "stv-rayonleiter-in-in-hausbackerei-coop-genossenschaft-mund-aa97e3f7"
+        "it": "vice-responsabile-di-reparto-nel-panificio-coop-genossenschaft-mund-aa97e3f7",
+        "en": "assistant-department-manager-in-the-in-store-bakery-coop-genossenschaft-mund-aa97e3f7",
+        "fr": "adjoint-e-au-a-la-responsable-de-rayon-en-boulangerie-maison-coop-genossenschaft-mund-aa97e3f7"
       },
       "slugDisambiguator": "aa97e3f7",
       "company": "Coop Genossenschaft",
@@ -1658,16 +1754,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-rayonleiter-in-in-hausbackerei-coop-genossenschaft-mund-aa97e3f7"
+        ],
+        "en": [
+          "stv-rayonleiter-in-in-hausbackerei-coop-genossenschaft-mund-aa97e3f7"
+        ],
+        "fr": [
+          "stv-rayonleiter-in-in-hausbackerei-coop-genossenschaft-mund-aa97e3f7"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-b296d13d-4d67-4471-ae48-d109d70b51d8",
-      "slug": "maschinenfuhrer-veredelung-4-schicht-m-w-d-100-landqart-ag-landquart-b296d13d",
+      "slug": "raffreddamento-operatore-macchina-4-strati-m-f-d-100-landqart-ag-landquart-b296d13d",
       "slugByLocale": {
         "de": "maschinenfuhrer-veredelung-4-schicht-m-w-d-100-landqart-ag-landquart-b296d13d",
-        "it": "maschinenfuhrer-veredelung-4-schicht-m-w-d-100-landqart-ag-landquart-b296d13d",
-        "en": "maschinenfuhrer-veredelung-4-schicht-m-w-d-100-landqart-ag-landquart-b296d13d",
-        "fr": "maschinenfuhrer-veredelung-4-schicht-m-w-d-100-landqart-ag-landquart-b296d13d"
+        "it": "raffreddamento-operatore-macchina-4-strati-m-f-d-100-landqart-ag-landquart-b296d13d",
+        "en": "machine-operator-refinement-4-layer-m-f-d-100-landqart-ag-landquart-b296d13d",
+        "fr": "raffinement-de-la-machine-4-couches-h-f-d-100-landqart-ag-landquart-b296d13d"
       },
       "slugDisambiguator": "b296d13d",
       "company": "Landqart AG",
@@ -1746,15 +1853,26 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maschinenfuhrer-veredelung-4-schicht-m-w-d-100-landqart-ag-landquart-b296d13d"
+        ],
+        "en": [
+          "maschinenfuhrer-veredelung-4-schicht-m-w-d-100-landqart-ag-landquart-b296d13d"
+        ],
+        "fr": [
+          "maschinenfuhrer-veredelung-4-schicht-m-w-d-100-landqart-ag-landquart-b296d13d"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-d4924037-ce1a-4906-aa0a-e5ada900f876",
-      "slug": "coordinateur-de-projet-durabilite-m-w-d-40-50-temporaire-6-mois-groupe-mutuel-martigny",
+      "slug": "coordinatore-di-progetto-sostenibilita-m-f-40-50-temporaneo-6-mesi-groupe-mutuel-martigny-d4924037",
       "slugByLocale": {
         "de": "coordinateur-de-projet-durabilite-h-f-40-50-temporaire-6-mois-groupe-mutuel-d4924037",
-        "it": "coordinateur-de-projet-durabilite-m-w-d-40-50-temporaire-6-mois-groupe-mutuel-martigny",
-        "en": "coordinateur-de-projet-durabilite-h-f-40-50-temporaire-6-mois-groupe-mutuel-d4924037",
+        "it": "coordinatore-di-progetto-sostenibilita-m-f-40-50-temporaneo-6-mesi-groupe-mutuel-martigny-d4924037",
+        "en": "sustainability-project-coordinator-m-f-40-50-temporary-6-months-groupe-mutuel-martigny-d4924037",
         "fr": "coordinateur-de-projet-durabilite-h-f-40-50-temporaire-6-mois-groupe-mutuel-d4924037"
       },
       "slugDisambiguator": "d4924037",
@@ -1806,11 +1924,16 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "coordinateur-de-projet-durabilite-h-f-40-50-temporaire-6-mois-groupe-mutuel-d4924037",
+          "coordinateur-de-projet-durabilite-m-w-d-40-50-temporaire-6-mois-groupe-mutuel-martigny"
+        ],
+        "en": [
           "coordinateur-de-projet-durabilite-h-f-40-50-temporaire-6-mois-groupe-mutuel-d4924037"
         ]
       },
       "previousSlugs": [
-        "coordinateur-de-projet-durabilite-h-f-40-50-temporaire-6-mois-groupe-mutuel-d4924037"
+        "coordinateur-de-projet-durabilite-h-f-40-50-temporaire-6-mois-groupe-mutuel-d4924037",
+        "coordinateur-de-projet-durabilite-m-w-d-40-50-temporaire-6-mois-groupe-mutuel-martigny"
       ],
       "salaryMin": 30300,
       "salaryMax": 45800,
@@ -1833,12 +1956,12 @@
     },
     {
       "id": "seco-jobroom-d6908efc-9e0d-4895-95d8-ef6a39ebce50",
-      "slug": "projektleiter-immobiliengesamtservice-m-w-d-progress-personal-ag-chur",
+      "slug": "project-manager-immobiliesgesamtservice-m-f-d-progress-personal-ag-chur-d6908efc",
       "slugByLocale": {
         "de": "projektleiter-immobiliengesamtservice-w-m-d-progress-personal-ag-chur-d6908efc",
-        "it": "projektleiter-immobiliengesamtservice-m-w-d-progress-personal-ag-chur",
+        "it": "project-manager-immobiliesgesamtservice-m-f-d-progress-personal-ag-chur-d6908efc",
         "en": "projektleiter-immobiliengesamtservice-w-m-d-progress-personal-ag-chur-d6908efc",
-        "fr": "projektleiter-immobiliengesamtservice-w-m-d-progress-personal-ag-chur-d6908efc"
+        "fr": "gestionnaire-de-projet-immobiliesgesamtservice-h-f-d-progress-personal-ag-chur-d6908efc"
       },
       "slugDisambiguator": "d6908efc",
       "company": "Progress personal AG",
@@ -1889,11 +2012,16 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-immobiliengesamtservice-w-m-d-progress-personal-ag-chur-d6908efc",
+          "projektleiter-immobiliengesamtservice-m-w-d-progress-personal-ag-chur"
+        ],
+        "fr": [
           "projektleiter-immobiliengesamtservice-w-m-d-progress-personal-ag-chur-d6908efc"
         ]
       },
       "previousSlugs": [
-        "projektleiter-immobiliengesamtservice-w-m-d-progress-personal-ag-chur-d6908efc"
+        "projektleiter-immobiliengesamtservice-w-m-d-progress-personal-ag-chur-d6908efc",
+        "projektleiter-immobiliengesamtservice-m-w-d-progress-personal-ag-chur"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -1912,16 +2040,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-dc85342f-485f-450a-b9e8-dc48e23f300b",
-      "slug": "collaboratore-trice-pflege-gastroenterologie-70-80-kantonsspital-graubunden-chur",
+      "slug": "addetto-a-all-assistenza-in-gastroenterologia-70-80-kantonsspital-graubunden-chur-dc85342f",
       "slugByLocale": {
         "de": "mitarbeiter-in-pflege-gastroenterologie-70-80-kantonsspital-graubunden-chur-dc85342f",
-        "it": "collaboratore-trice-pflege-gastroenterologie-70-80-kantonsspital-graubunden-chur",
-        "en": "mitarbeiter-in-pflege-gastroenterologie-70-80-kantonsspital-graubunden-chur-dc85342f",
-        "fr": "mitarbeiter-in-pflege-gastroenterologie-70-80-kantonsspital-graubunden-chur-dc85342f"
+        "it": "addetto-a-all-assistenza-in-gastroenterologia-70-80-kantonsspital-graubunden-chur-dc85342f",
+        "en": "nursing-staff-member-in-gastroenterology-70-80-kantonsspital-graubunden-chur-dc85342f",
+        "fr": "collaborateur-rice-en-soins-gastro-enterologie-70-80-kantonsspital-graubunden-chur-dc85342f"
       },
       "slugDisambiguator": "dc85342f",
       "company": "Kantonsspital Graubünden",
@@ -1971,11 +2099,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-pflege-gastroenterologie-70-80-kantonsspital-graubunden-chur-dc85342f",
+          "collaboratore-trice-pflege-gastroenterologie-70-80-kantonsspital-graubunden-chur"
+        ],
+        "en": [
+          "mitarbeiter-in-pflege-gastroenterologie-70-80-kantonsspital-graubunden-chur-dc85342f"
+        ],
+        "fr": [
           "mitarbeiter-in-pflege-gastroenterologie-70-80-kantonsspital-graubunden-chur-dc85342f"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-pflege-gastroenterologie-70-80-kantonsspital-graubunden-chur-dc85342f"
+        "mitarbeiter-in-pflege-gastroenterologie-70-80-kantonsspital-graubunden-chur-dc85342f",
+        "collaboratore-trice-pflege-gastroenterologie-70-80-kantonsspital-graubunden-chur"
       ],
       "salaryMin": 65200,
       "salaryMax": 91200,
@@ -1997,12 +2133,12 @@
     },
     {
       "id": "seco-jobroom-e6e488a4-da5f-44af-a11e-8663857c66d5",
-      "slug": "un-e-laborantin-e-huntsman-advanced-materials-monthey-e6e488a4",
+      "slug": "a-laborantine-huntsman-advanced-materials-monthey-e6e488a4",
       "slugByLocale": {
         "fr": "un-e-laborantin-e-huntsman-advanced-materials-monthey-e6e488a4",
-        "it": "un-e-laborantin-e-huntsman-advanced-materials-monthey-e6e488a4",
+        "it": "a-laborantine-huntsman-advanced-materials-monthey-e6e488a4",
         "en": "un-e-laborantin-e-huntsman-advanced-materials-monthey-e6e488a4",
-        "de": "un-e-laborantin-e-huntsman-advanced-materials-monthey-e6e488a4"
+        "de": "ein-laborantine-huntsman-advanced-materials-monthey-e6e488a4"
       },
       "slugDisambiguator": "e6e488a4",
       "company": "Huntsman Advanced Materials",
@@ -2067,7 +2203,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-e-laborantin-e-huntsman-advanced-materials-monthey-e6e488a4"
+        ],
+        "de": [
+          "un-e-laborantin-e-huntsman-advanced-materials-monthey-e6e488a4"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-f35db6e5-ed52-4364-a02f-4763688bbf63",
@@ -2144,12 +2288,12 @@
     },
     {
       "id": "seco-jobroom-f79e7ce3-2f65-40d1-8c76-40deafb23a08",
-      "slug": "bauleiter-o-junior-bauleiter-immobiliengesamtservice-m-w-d-progress-personal-ag-chur",
+      "slug": "capocantiere-o-capocantiere-junior-servizi-integrali-immobiliari-m-f-d-progress-personal-ag-chur-f79e7ce3",
       "slugByLocale": {
         "de": "bauleiter-oder-junior-bauleiter-immobiliengesamtservice-w-m-d-progress-personal-f79e7ce3",
-        "it": "bauleiter-o-junior-bauleiter-immobiliengesamtservice-m-w-d-progress-personal-ag-chur",
-        "en": "bauleiter-oder-junior-bauleiter-immobiliengesamtservice-w-m-d-progress-personal-f79e7ce3",
-        "fr": "bauleiter-oder-junior-bauleiter-immobiliengesamtservice-w-m-d-progress-personal-f79e7ce3"
+        "it": "capocantiere-o-capocantiere-junior-servizi-integrali-immobiliari-m-f-d-progress-personal-ag-chur-f79e7ce3",
+        "en": "construction-manager-or-junior-construction-manager-real-estate-service-m-f-d-progress-personal-ag-chur-f79e7ce3",
+        "fr": "directeur-de-la-construction-ou-directeur-de-la-construction-adjoint-service-immobilier-h-f-d-progress-personal-f79e7ce3"
       },
       "slugDisambiguator": "f79e7ce3",
       "company": "Progress personal AG",
@@ -2200,11 +2344,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "bauleiter-oder-junior-bauleiter-immobiliengesamtservice-w-m-d-progress-personal-f79e7ce3",
+          "bauleiter-o-junior-bauleiter-immobiliengesamtservice-m-w-d-progress-personal-ag-chur"
+        ],
+        "en": [
+          "bauleiter-oder-junior-bauleiter-immobiliengesamtservice-w-m-d-progress-personal-f79e7ce3"
+        ],
+        "fr": [
           "bauleiter-oder-junior-bauleiter-immobiliengesamtservice-w-m-d-progress-personal-f79e7ce3"
         ]
       },
       "previousSlugs": [
-        "bauleiter-oder-junior-bauleiter-immobiliengesamtservice-w-m-d-progress-personal-f79e7ce3"
+        "bauleiter-oder-junior-bauleiter-immobiliengesamtservice-w-m-d-progress-personal-f79e7ce3",
+        "bauleiter-o-junior-bauleiter-immobiliengesamtservice-m-w-d-progress-personal-ag-chur"
       ],
       "salaryMin": 60000,
       "salaryMax": 76000,
@@ -2223,7 +2375,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-f8a38740-bedd-44a4-80a6-fa97f71d269b",
@@ -2474,7 +2626,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-03ff29b2-a5d0-475a-aa19-1854b53adc61",
@@ -3136,7 +3288,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-294d5071-3c7b-404c-947f-eda0d9fc257a",
@@ -3895,12 +4047,12 @@
     },
     {
       "id": "seco-jobroom-509618ae-48c3-45a6-816b-78162c553191",
-      "slug": "schreiner-monteur-m-w-yellowshark-chur-509618ae",
+      "slug": "carpenter-m-f-yellowshark-chur-509618ae",
       "slugByLocale": {
         "de": "schreiner-monteur-m-w-yellowshark-chur-509618ae",
-        "it": "schreiner-monteur-m-w-yellowshark-chur-509618ae",
+        "it": "carpenter-m-f-yellowshark-chur-509618ae",
         "en": "schreiner-monteur-m-w-yellowshark-chur-509618ae",
-        "fr": "schreiner-monteur-m-w-yellowshark-chur-509618ae"
+        "fr": "charpentier-h-f-yellowshark-chur-509618ae"
       },
       "slugDisambiguator": "509618ae",
       "company": "Yellowshark",
@@ -3965,7 +4117,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-monteur-m-w-yellowshark-chur-509618ae"
+        ],
+        "fr": [
+          "schreiner-monteur-m-w-yellowshark-chur-509618ae"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-56207ec6-8f94-49b8-b45e-c39975c9f4b1",
@@ -4134,12 +4294,12 @@
     },
     {
       "id": "seco-jobroom-594fdf7b-b04d-4aac-9360-85924bec16ad",
-      "slug": "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
+      "slug": "responsabile-sviluppo-del-software-business-solutions-engineering-m-f-d-100-muntener-thomas-personal-und-594fdf7b",
       "slugByLocale": {
         "de": "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b",
-        "it": "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
-        "en": "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b",
-        "fr": "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b"
+        "it": "responsabile-sviluppo-del-software-business-solutions-engineering-m-f-d-100-muntener-thomas-personal-und-594fdf7b",
+        "en": "head-of-software-development-business-solutions-engineering-m-f-d-100-muntener-thomas-personal-und-594fdf7b",
+        "fr": "responsable-du-developpement-logiciel-solutions-d-affaires-ingenierie-h-f-d-100-muntener-thomas-personal-und-594fdf7b"
       },
       "slugDisambiguator": "594fdf7b",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -4189,11 +4349,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b",
+          "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+        ],
+        "en": [
+          "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b"
+        ],
+        "fr": [
           "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b"
         ]
       },
       "previousSlugs": [
-        "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b"
+        "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b",
+        "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
       ],
       "salaryMin": 92000,
       "salaryMax": 140000,
@@ -4212,7 +4380,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T01:10:54.238Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-5c088cab-d5ea-45f8-918d-a49e9cec9695",
@@ -5053,12 +5221,12 @@
     },
     {
       "id": "seco-jobroom-8127b6e1-aed6-4fb0-9eb3-27ae44e510b7",
-      "slug": "team-leader-facilities-ems-80-100-w-m-d-hamilton-bonaduz-8127b6e1",
+      "slug": "capo-squadra-facilities-ems-80-100-w-m-d-hamilton-bonaduz-8127b6e1",
       "slugByLocale": {
         "de": "team-leader-facilities-ems-80-100-w-m-d-hamilton-bonaduz-8127b6e1",
-        "it": "team-leader-facilities-ems-80-100-w-m-d-hamilton-bonaduz-8127b6e1",
+        "it": "capo-squadra-facilities-ems-80-100-w-m-d-hamilton-bonaduz-8127b6e1",
         "en": "team-leader-facilities-ems-80-100-w-m-d-hamilton-bonaduz-8127b6e1",
-        "fr": "team-leader-facilities-ems-80-100-w-m-d-hamilton-bonaduz-8127b6e1"
+        "fr": "installations-du-chef-d-equipe-ems-80-100-h-f-d-hamilton-bonaduz-8127b6e1"
       },
       "slugDisambiguator": "8127b6e1",
       "company": "Hamilton",
@@ -5137,7 +5305,15 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "team-leader-facilities-ems-80-100-w-m-d-hamilton-bonaduz-8127b6e1"
+        ],
+        "fr": [
+          "team-leader-facilities-ems-80-100-w-m-d-hamilton-bonaduz-8127b6e1"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-848d4397-6d9f-4ec0-820d-57b7a5d81b19",
@@ -5227,11 +5403,11 @@
     },
     {
       "id": "seco-jobroom-869ed0fc-050d-4396-9459-5f9c3aeb9b85",
-      "slug": "spitex-pflegehilfe-srk-80-100-spital-davos-spital-davos-davos-platz-869ed0fc",
+      "slug": "spitex-assistenza-sanitaria-srk-80-100-hospital-davos-spital-davos-davos-platz-869ed0fc",
       "slugByLocale": {
         "de": "spitex-pflegehilfe-srk-80-100-spital-davos-spital-davos-davos-platz-869ed0fc",
-        "it": "spitex-pflegehilfe-srk-80-100-spital-davos-spital-davos-davos-platz-869ed0fc",
-        "en": "spitex-pflegehilfe-srk-80-100-spital-davos-spital-davos-davos-platz-869ed0fc",
+        "it": "spitex-assistenza-sanitaria-srk-80-100-hospital-davos-spital-davos-davos-platz-869ed0fc",
+        "en": "spitex-nursing-assistance-srk-80-100-hospital-davos-spital-davos-davos-platz-869ed0fc",
         "fr": "spitex-pflegehilfe-srk-80-100-spital-davos-spital-davos-davos-platz-869ed0fc"
       },
       "slugDisambiguator": "869ed0fc",
@@ -5297,7 +5473,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spitex-pflegehilfe-srk-80-100-spital-davos-spital-davos-davos-platz-869ed0fc"
+        ],
+        "en": [
+          "spitex-pflegehilfe-srk-80-100-spital-davos-spital-davos-davos-platz-869ed0fc"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-88a72bc2-2693-421f-8c0f-e65f264ebd58",
@@ -5306,7 +5490,7 @@
         "en": "manager-hygiene-central-hygiene-gmp-cleaning-80-100-lonza-group-visp-88a72bc2",
         "it": "manager-hygiene-central-hygiene-gmp-cleaning-80-100-lonza-group-visp-88a72bc2",
         "de": "manager-hygiene-central-hygiene-gmp-cleaning-80-100-lonza-group-visp-88a72bc2",
-        "fr": "manager-hygiene-central-hygiene-gmp-cleaning-80-100-lonza-group-visp-88a72bc2"
+        "fr": "gestionnaire-hygiene-hygiene-centrale-nettoyage-gmp-80-100-lonza-group-visp-88a72bc2"
       },
       "slugDisambiguator": "88a72bc2",
       "company": "Lonza Group",
@@ -5372,7 +5556,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "manager-hygiene-central-hygiene-gmp-cleaning-80-100-lonza-group-visp-88a72bc2"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-8c815143-81bf-4ae5-a40c-d1275a1e4df3",
@@ -5535,12 +5724,12 @@
     },
     {
       "id": "seco-jobroom-8f603d0e-38ce-41d4-b202-e4ce58e754e6",
-      "slug": "sozialarbeiterin-fh-60-80-krebsliga-graubunden-chur-8f603d0e",
+      "slug": "lavoratore-sociale-fh-60-80-krebsliga-graubunden-chur-8f603d0e",
       "slugByLocale": {
         "de": "sozialarbeiterin-fh-60-80-krebsliga-graubunden-chur-8f603d0e",
-        "it": "sozialarbeiterin-fh-60-80-krebsliga-graubunden-chur-8f603d0e",
-        "en": "sozialarbeiterin-fh-60-80-krebsliga-graubunden-chur-8f603d0e",
-        "fr": "sozialarbeiterin-fh-60-80-krebsliga-graubunden-chur-8f603d0e"
+        "it": "lavoratore-sociale-fh-60-80-krebsliga-graubunden-chur-8f603d0e",
+        "en": "social-worker-fh-60-80-krebsliga-graubunden-chur-8f603d0e",
+        "fr": "travailleurs-sociaux-fh-60-80-krebsliga-graubunden-chur-8f603d0e"
       },
       "slugDisambiguator": "8f603d0e",
       "company": "Krebsliga Graubünden",
@@ -5605,16 +5794,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialarbeiterin-fh-60-80-krebsliga-graubunden-chur-8f603d0e"
+        ],
+        "en": [
+          "sozialarbeiterin-fh-60-80-krebsliga-graubunden-chur-8f603d0e"
+        ],
+        "fr": [
+          "sozialarbeiterin-fh-60-80-krebsliga-graubunden-chur-8f603d0e"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-9256262f-3266-499c-a2c4-97e72d61ca4e",
-      "slug": "stationsleiterin-stationsleiter-a-80-100-hirslanden-ag-betten-9256262f",
+      "slug": "responsabile-della-stazione-a-80-100-hirslanden-ag-betten-9256262f",
       "slugByLocale": {
         "de": "stationsleiterin-stationsleiter-a-80-100-hirslanden-ag-betten-9256262f",
-        "it": "stationsleiterin-stationsleiter-a-80-100-hirslanden-ag-betten-9256262f",
-        "en": "stationsleiterin-stationsleiter-a-80-100-hirslanden-ag-betten-9256262f",
-        "fr": "stationsleiterin-stationsleiter-a-80-100-hirslanden-ag-betten-9256262f"
+        "it": "responsabile-della-stazione-a-80-100-hirslanden-ag-betten-9256262f",
+        "en": "station-manager-a-80-100-hirslanden-ag-betten-9256262f",
+        "fr": "gestionnaire-de-station-a-80-100-hirslanden-ag-betten-9256262f"
       },
       "slugDisambiguator": "9256262f",
       "company": "Hirslanden AG",
@@ -5679,7 +5879,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stationsleiterin-stationsleiter-a-80-100-hirslanden-ag-betten-9256262f"
+        ],
+        "en": [
+          "stationsleiterin-stationsleiter-a-80-100-hirslanden-ag-betten-9256262f"
+        ],
+        "fr": [
+          "stationsleiterin-stationsleiter-a-80-100-hirslanden-ag-betten-9256262f"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-927a54ed-0223-4ba9-b67e-b3521ef9315d",
@@ -5769,12 +5980,12 @@
     },
     {
       "id": "seco-jobroom-94eec95d-d4dd-4d47-9daa-b83b7d45c3a1",
-      "slug": "schreiner-m-w-yellowshark-chur-94eec95d",
+      "slug": "carpenter-m-f-yellowshark-chur-94eec95d",
       "slugByLocale": {
         "de": "schreiner-m-w-yellowshark-chur-94eec95d",
-        "it": "schreiner-m-w-yellowshark-chur-94eec95d",
+        "it": "carpenter-m-f-yellowshark-chur-94eec95d",
         "en": "schreiner-m-w-yellowshark-chur-94eec95d",
-        "fr": "schreiner-m-w-yellowshark-chur-94eec95d"
+        "fr": "charpentier-h-f-yellowshark-chur-94eec95d"
       },
       "slugDisambiguator": "94eec95d",
       "company": "Yellowshark",
@@ -5839,7 +6050,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-m-w-yellowshark-chur-94eec95d"
+        ],
+        "fr": [
+          "schreiner-m-w-yellowshark-chur-94eec95d"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-9c6770ab-a03a-4857-99a8-e8ec1cf124d7",
@@ -6016,12 +6235,12 @@
     },
     {
       "id": "seco-jobroom-a3cd27a2-0041-4afa-82dd-c81e2fc709e0",
-      "slug": "geschaftsleitung-20-25-umwelt-graubunden-chur-a3cd27a2",
+      "slug": "gestione-20-25-umwelt-graubunden-chur-a3cd27a2",
       "slugByLocale": {
         "de": "geschaftsleitung-20-25-umwelt-graubunden-chur-a3cd27a2",
-        "it": "geschaftsleitung-20-25-umwelt-graubunden-chur-a3cd27a2",
-        "en": "geschaftsleitung-20-25-umwelt-graubunden-chur-a3cd27a2",
-        "fr": "geschaftsleitung-20-25-umwelt-graubunden-chur-a3cd27a2"
+        "it": "gestione-20-25-umwelt-graubunden-chur-a3cd27a2",
+        "en": "management-20-25-umwelt-graubunden-chur-a3cd27a2",
+        "fr": "gestion-20-25-umwelt-graubunden-chur-a3cd27a2"
       },
       "slugDisambiguator": "a3cd27a2",
       "company": "Umwelt Graubünden",
@@ -6086,7 +6305,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "geschaftsleitung-20-25-umwelt-graubunden-chur-a3cd27a2"
+        ],
+        "en": [
+          "geschaftsleitung-20-25-umwelt-graubunden-chur-a3cd27a2"
+        ],
+        "fr": [
+          "geschaftsleitung-20-25-umwelt-graubunden-chur-a3cd27a2"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-a4c84b19-306c-4fa5-92a5-befd25f9b386",
@@ -6341,8 +6571,8 @@
       "slugByLocale": {
         "en": "head-of-supply-chain-planning-m-f-d-lonza-group-visp-b4a1d669",
         "it": "head-of-supply-chain-planning-m-f-d-lonza-group-visp-b4a1d669",
-        "de": "head-of-supply-chain-planning-m-f-d-lonza-group-visp-b4a1d669",
-        "fr": "head-of-supply-chain-planning-m-f-d-lonza-group-visp-b4a1d669"
+        "de": "leiter-lieferkette-planning-m-f-d-lonza-group-visp-b4a1d669",
+        "fr": "responsable-chaine-d-approvisionnement-planning-m-f-d-lonza-group-visp-b4a1d669"
       },
       "slugDisambiguator": "b4a1d669",
       "company": "Lonza Group",
@@ -6406,14 +6636,22 @@
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-20T23:18:26.501Z"
+      "firstSeenAt": "2026-12-20T23:18:26.501Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "head-of-supply-chain-planning-m-f-d-lonza-group-visp-b4a1d669"
+        ],
+        "fr": [
+          "head-of-supply-chain-planning-m-f-d-lonza-group-visp-b4a1d669"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-b5326c15-e5e6-40c9-9bfd-e3acaf09ded0",
-      "slug": "msat-process-expert-dsp-hays-schweiz-ag-visp-b5326c15",
+      "slug": "esperto-di-processo-msat-dsp-hays-schweiz-ag-visp-b5326c15",
       "slugByLocale": {
         "de": "msat-process-expert-dsp-hays-schweiz-ag-visp-b5326c15",
-        "it": "msat-process-expert-dsp-hays-schweiz-ag-visp-b5326c15",
+        "it": "esperto-di-processo-msat-dsp-hays-schweiz-ag-visp-b5326c15",
         "en": "msat-process-expert-dsp-hays-schweiz-ag-visp-b5326c15",
         "fr": "msat-process-expert-dsp-hays-schweiz-ag-visp-b5326c15"
       },
@@ -6481,15 +6719,20 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldSince": "2026-12-20T23:25:11.813Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "msat-process-expert-dsp-hays-schweiz-ag-visp-b5326c15"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-b8ba991c-2e30-4dc0-b989-dc2fb5dbe522",
-      "slug": "platrier-platriere-cfc-ou-equivalent-h-f-d-rentree-2027-das-team-ag-martigny-b8ba991c",
+      "slug": "intonacatore-intonacatrice-afc-o-equivalente-m-f-d-inizio-2027-das-team-ag-martigny-b8ba991c",
       "slugByLocale": {
         "de": "platrier-platriere-cfc-ou-equivalent-h-f-d-rentree-2027-das-team-ag-martigny-b8ba991c",
-        "it": "platrier-platriere-cfc-ou-equivalent-h-f-d-rentree-2027-das-team-ag-martigny-b8ba991c",
-        "en": "platrier-platriere-cfc-ou-equivalent-h-f-d-rentree-2027-das-team-ag-martigny-b8ba991c",
+        "it": "intonacatore-intonacatrice-afc-o-equivalente-m-f-d-inizio-2027-das-team-ag-martigny-b8ba991c",
+        "en": "plasterer-cfc-or-equivalent-m-f-d-2027-intake-das-team-ag-martigny-b8ba991c",
         "fr": "platrier-platriere-cfc-ou-equivalent-h-f-d-rentree-2027-das-team-ag-martigny-b8ba991c"
       },
       "slugDisambiguator": "b8ba991c",
@@ -6556,7 +6799,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldSince": "2026-12-20T23:25:11.813Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "platrier-platriere-cfc-ou-equivalent-h-f-d-rentree-2027-das-team-ag-martigny-b8ba991c"
+        ],
+        "en": [
+          "platrier-platriere-cfc-ou-equivalent-h-f-d-rentree-2027-das-team-ag-martigny-b8ba991c"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-c5221cd4-36b2-410d-a8fa-78d886b0ef6f",
@@ -6746,12 +6997,12 @@
     },
     {
       "id": "seco-jobroom-c57bb3ec-335d-4bfb-a6c8-93318b050171",
-      "slug": "luftungsmonteur-m-w-yellowshark-chur-c57bb3ec",
+      "slug": "filetto-di-ventilazione-m-f-yellowshark-chur-c57bb3ec",
       "slugByLocale": {
         "de": "luftungsmonteur-m-w-yellowshark-chur-c57bb3ec",
-        "it": "luftungsmonteur-m-w-yellowshark-chur-c57bb3ec",
-        "en": "luftungsmonteur-m-w-yellowshark-chur-c57bb3ec",
-        "fr": "luftungsmonteur-m-w-yellowshark-chur-c57bb3ec"
+        "it": "filetto-di-ventilazione-m-f-yellowshark-chur-c57bb3ec",
+        "en": "ventilation-fitter-m-f-yellowshark-chur-c57bb3ec",
+        "fr": "monteur-de-ventilation-h-f-yellowshark-chur-c57bb3ec"
       },
       "slugDisambiguator": "c57bb3ec",
       "company": "Yellowshark",
@@ -6816,7 +7067,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "luftungsmonteur-m-w-yellowshark-chur-c57bb3ec"
+        ],
+        "en": [
+          "luftungsmonteur-m-w-yellowshark-chur-c57bb3ec"
+        ],
+        "fr": [
+          "luftungsmonteur-m-w-yellowshark-chur-c57bb3ec"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-cc0f38a1-5478-4273-9f4f-110ff97dbf5a",
@@ -7460,7 +7722,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-e7435803-644c-4931-8c06-e510f1e15bf3",
@@ -7869,8 +8131,8 @@
       "slugByLocale": {
         "de": "lehre-als-detailhandelsfachmann-frau-efz-post-ch-ag-landquart-f50bd221",
         "it": "apprendistato-come-addetto-a-al-commercio-al-dettaglio-cfc-post-ch-ag-landquart",
-        "en": "lehre-als-detailhandelsfachmann-frau-efz-post-ch-ag-landquart-f50bd221",
-        "fr": "lehre-als-detailhandelsfachmann-frau-efz-post-ch-ag-landquart-f50bd221"
+        "en": "apprenticeship-as-a-retail-specialist-efz-post-ch-ag-landquart-f50bd221",
+        "fr": "apprentissage-de-gestionnaire-du-commerce-de-detail-cfc-post-ch-ag-landquart-f50bd221"
       },
       "slugDisambiguator": "f50bd221",
       "company": "Post CH AG",
@@ -7921,6 +8183,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehre-als-detailhandelsfachmann-frau-efz-post-ch-ag-landquart-f50bd221"
+        ],
+        "en": [
+          "lehre-als-detailhandelsfachmann-frau-efz-post-ch-ag-landquart-f50bd221"
+        ],
+        "fr": [
+          "lehre-als-detailhandelsfachmann-frau-efz-post-ch-ag-landquart-f50bd221"
         ]
       },
       "previousSlugs": [
@@ -7943,7 +8211,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-f6a6a6bb-ec2f-4655-a81f-6b8e5aad0132",
@@ -8033,12 +8301,12 @@
     },
     {
       "id": "seco-jobroom-f9163c77-de52-4c12-afdd-01e4ae414f20",
-      "slug": "strategischer-beschaffer-elektronics-electronic-components-80-100-w-m-d-hamilton-f9163c77",
+      "slug": "strategic-procurer-electronics-componenti-elettronici-80-100-m-f-d-hamilton-bonaduz-f9163c77",
       "slugByLocale": {
         "de": "strategischer-beschaffer-elektronics-electronic-components-80-100-w-m-d-hamilton-f9163c77",
-        "it": "strategischer-beschaffer-elektronics-electronic-components-80-100-w-m-d-hamilton-f9163c77",
-        "en": "strategischer-beschaffer-elektronics-electronic-components-80-100-w-m-d-hamilton-f9163c77",
-        "fr": "strategischer-beschaffer-elektronics-electronic-components-80-100-w-m-d-hamilton-f9163c77"
+        "it": "strategic-procurer-electronics-componenti-elettronici-80-100-m-f-d-hamilton-bonaduz-f9163c77",
+        "en": "strategic-procurer-electronics-electronic-components-80-100-m-f-d-hamilton-bonaduz-f9163c77",
+        "fr": "achat-strategique-electronique-composants-electroniques-80-100-h-f-d-hamilton-bonaduz-f9163c77"
       },
       "slugDisambiguator": "f9163c77",
       "company": "Hamilton",
@@ -8117,7 +8385,18 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "strategischer-beschaffer-elektronics-electronic-components-80-100-w-m-d-hamilton-f9163c77"
+        ],
+        "en": [
+          "strategischer-beschaffer-elektronics-electronic-components-80-100-w-m-d-hamilton-f9163c77"
+        ],
+        "fr": [
+          "strategischer-beschaffer-elektronics-electronic-components-80-100-w-m-d-hamilton-f9163c77"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-ffecef3f-e0c1-4734-bb10-92d47674f2e4",
@@ -11848,12 +12127,12 @@
     },
     {
       "id": "seco-jobroom-b75be2c3-53fa-43f8-b35e-6771b88bd650",
-      "slug": "leiter-finanzen-e-verwaltung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
+      "slug": "responsabile-finanze-e-amministrazione-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-b75be2c3",
       "slugByLocale": {
         "de": "leiter-finanzen-und-verwaltung-m-w-d-80-100-muntener-thomas-personal-und-b75be2c3",
-        "it": "leiter-finanzen-e-verwaltung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
-        "en": "leiter-finanzen-und-verwaltung-m-w-d-80-100-muntener-thomas-personal-und-b75be2c3",
-        "fr": "leiter-finanzen-und-verwaltung-m-w-d-80-100-muntener-thomas-personal-und-b75be2c3"
+        "it": "responsabile-finanze-e-amministrazione-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-b75be2c3",
+        "en": "head-of-finance-and-administration-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-b75be2c3",
+        "fr": "responsable-des-finances-et-de-l-administration-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-b75be2c3"
       },
       "slugDisambiguator": "b75be2c3",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -11903,11 +12182,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiter-finanzen-und-verwaltung-m-w-d-80-100-muntener-thomas-personal-und-b75be2c3",
+          "leiter-finanzen-e-verwaltung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+        ],
+        "en": [
+          "leiter-finanzen-und-verwaltung-m-w-d-80-100-muntener-thomas-personal-und-b75be2c3"
+        ],
+        "fr": [
           "leiter-finanzen-und-verwaltung-m-w-d-80-100-muntener-thomas-personal-und-b75be2c3"
         ]
       },
       "previousSlugs": [
-        "leiter-finanzen-und-verwaltung-m-w-d-80-100-muntener-thomas-personal-und-b75be2c3"
+        "leiter-finanzen-und-verwaltung-m-w-d-80-100-muntener-thomas-personal-und-b75be2c3",
+        "leiter-finanzen-e-verwaltung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
       ],
       "salaryMin": 165000,
       "salaryMax": 290000,
@@ -11926,7 +12213,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-18T02:08:19.661Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-c8bf7fa0-2269-4a04-a213-ea41821b83ef",
@@ -26792,7 +27079,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-b7d8e709-f6ec-4e9c-a5f6-8be56a8f71c4",
@@ -27462,7 +27749,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-ed04687b-4916-4fa7-8d6f-47824d125ef0",
@@ -28834,7 +29121,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-83e3d762-c60c-46d9-837f-6a5d53bd4e82",
@@ -37007,10 +37294,10 @@
     },
     {
       "id": "seco-jobroom-ece3d523-5bf8-4aa8-82bd-6c4e4268296c",
-      "slug": "magaziner-in-vendita-coop-genossenschaft-landquart",
+      "slug": "magazziniere-a-per-la-vendita-coop-genossenschaft-landquart-ece3d523",
       "slugByLocale": {
         "de": "magaziner-in-verkauf-coop-genossenschaft-landquart-ece3d523",
-        "it": "magaziner-in-vendita-coop-genossenschaft-landquart",
+        "it": "magazziniere-a-per-la-vendita-coop-genossenschaft-landquart-ece3d523",
         "en": "magaziner-in-verkauf-coop-genossenschaft-landquart-ece3d523",
         "fr": "magaziner-in-verkauf-coop-genossenschaft-landquart-ece3d523"
       },
@@ -37062,11 +37349,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "magaziner-in-verkauf-coop-genossenschaft-landquart-ece3d523"
+          "magaziner-in-verkauf-coop-genossenschaft-landquart-ece3d523",
+          "magaziner-in-vendita-coop-genossenschaft-landquart"
         ]
       },
       "previousSlugs": [
-        "magaziner-in-verkauf-coop-genossenschaft-landquart-ece3d523"
+        "magaziner-in-verkauf-coop-genossenschaft-landquart-ece3d523",
+        "magaziner-in-vendita-coop-genossenschaft-landquart"
       ],
       "salaryMin": 68500,
       "salaryMax": 105000,
@@ -38360,12 +38649,12 @@
     },
     {
       "id": "seco-jobroom-2e4f755b-1232-4a81-8f79-d05530174ca8",
-      "slug": "koch-m-w-in-chur-panoramic-gourmet-ag-chur-2e4f755b",
+      "slug": "chef-m-f-a-chur-panoramic-gourmet-ag-chur-2e4f755b",
       "slugByLocale": {
         "de": "koch-m-w-in-chur-panoramic-gourmet-ag-chur-2e4f755b",
-        "it": "koch-m-w-in-chur-panoramic-gourmet-ag-chur-2e4f755b",
-        "en": "koch-m-w-in-chur-panoramic-gourmet-ag-chur-2e4f755b",
-        "fr": "koch-m-w-in-chur-panoramic-gourmet-ag-chur-2e4f755b"
+        "it": "chef-m-f-a-chur-panoramic-gourmet-ag-chur-2e4f755b",
+        "en": "chef-m-f-in-chur-panoramic-gourmet-ag-chur-2e4f755b",
+        "fr": "chef-h-f-a-chur-panoramic-gourmet-ag-chur-2e4f755b"
       },
       "slugDisambiguator": "2e4f755b",
       "company": "Panoramic Gourmet AG",
@@ -38430,7 +38719,18 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-18T02:08:19.661Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-m-w-in-chur-panoramic-gourmet-ag-chur-2e4f755b"
+        ],
+        "en": [
+          "koch-m-w-in-chur-panoramic-gourmet-ag-chur-2e4f755b"
+        ],
+        "fr": [
+          "koch-m-w-in-chur-panoramic-gourmet-ag-chur-2e4f755b"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-2eb917c3-4813-4271-89fb-e66507f028bf",
@@ -42110,7 +42410,7 @@
         "de": "crew-member-m-w-in-chur-panoramic-gourmet-ag-chur-a65bd09d",
         "it": "crew-member-m-w-in-chur-panoramic-gourmet-ag-chur-a65bd09d",
         "en": "crew-member-m-w-in-chur-panoramic-gourmet-ag-chur-a65bd09d",
-        "fr": "crew-member-m-w-in-chur-panoramic-gourmet-ag-chur-a65bd09d"
+        "fr": "membre-d-equipage-h-f-a-chur-panoramic-gourmet-ag-chur-a65bd09d"
       },
       "slugDisambiguator": "a65bd09d",
       "company": "Panoramic Gourmet AG",
@@ -42175,7 +42475,12 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-18T02:08:19.661Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "crew-member-m-w-in-chur-panoramic-gourmet-ag-chur-a65bd09d"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-a6f11ac8-45ea-44b3-92ec-2481f6ea18f6",
@@ -44357,7 +44662,7 @@
         "de": "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-e4813513",
         "it": "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-e4813513",
         "en": "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-e4813513",
-        "fr": "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-e4813513"
+        "fr": "membre-de-l-equipage-h-f-a-st-moritz-panoramic-gourmet-ag-chur-e4813513"
       },
       "slugDisambiguator": "e4813513",
       "company": "Panoramic Gourmet AG",
@@ -44423,7 +44728,12 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-18T02:08:19.661Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "crew-member-m-w-in-st-moritz-panoramic-gourmet-ag-chur-e4813513"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-e66c59e3-8001-485b-a2e1-fd6b45a36876",
@@ -50125,12 +50435,12 @@
     },
     {
       "id": "seco-jobroom-d56cd6d6-686f-4ab4-8dc1-9a18be432c2c",
-      "slug": "reinigungsangestellte-r-honegger-sa-zermatt-d56cd6d6",
+      "slug": "personale-di-pulizia-honegger-sa-zermatt-d56cd6d6",
       "slugByLocale": {
         "de": "reinigungsangestellte-r-honegger-sa-zermatt-d56cd6d6",
-        "it": "reinigungsangestellte-r-honegger-sa-zermatt-d56cd6d6",
-        "en": "reinigungsangestellte-r-honegger-sa-zermatt-d56cd6d6",
-        "fr": "reinigungsangestellte-r-honegger-sa-zermatt-d56cd6d6"
+        "it": "personale-di-pulizia-honegger-sa-zermatt-d56cd6d6",
+        "en": "cleaning-staff-honegger-sa-zermatt-d56cd6d6",
+        "fr": "personnel-de-nettoyage-honegger-sa-zermatt-d56cd6d6"
       },
       "slugDisambiguator": "d56cd6d6",
       "company": "Honegger SA",
@@ -50195,7 +50505,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-18T02:08:19.661Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reinigungsangestellte-r-honegger-sa-zermatt-d56cd6d6"
+        ],
+        "en": [
+          "reinigungsangestellte-r-honegger-sa-zermatt-d56cd6d6"
+        ],
+        "fr": [
+          "reinigungsangestellte-r-honegger-sa-zermatt-d56cd6d6"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-d721a44f-6f8b-4805-a072-dacca63cc7c8",
@@ -50883,7 +51204,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-df70162d-aeab-480f-a666-74d2edf6189d",
@@ -51732,7 +52053,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-ff9d4754-dbb6-4ae6-a279-b7ba1941e0b3",
@@ -55184,7 +55505,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-08T21:33:53.573Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-eefbc95b-ec14-4473-8ca0-04dce48ffa49",
@@ -55627,7 +55948,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-08T21:33:53.573Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-00a04810-3581-4421-a809-79fa7842981f",
@@ -59013,7 +59334,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T01:10:54.238Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-61b33588-78ea-4f2f-b40a-95b491a25032",
@@ -75166,7 +75487,7 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-5ee4335a-b924-47f6-a917-604d57436429",
@@ -84336,7 +84657,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-16T21:25:00.672Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-ac845c1a-6bdd-4e07-bead-868e480b8333",
@@ -98983,7 +99304,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-2d61b030-f0bd-421d-a20e-a61df862dfc4",
@@ -99136,7 +99457,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-32a9a286-a8de-4ee5-afe2-43808158d57c",
@@ -128101,7 +128422,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-24T21:44:52.622Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-169bf6dd-3be4-41ac-be6d-b9ec287a3b4c",
@@ -130521,7 +130842,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-24T21:44:52.622Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-5e7e7e26-486e-4a30-818b-af2d314cda4a",
@@ -133482,7 +133803,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-24T21:44:52.622Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-dc70be5a-3c1c-4f7a-bea1-c1a0c6d843ef",
@@ -134469,7 +134790,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-24T21:44:52.622Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-10e374f8-a25d-4064-85cb-9551dcd1f10c",
@@ -137889,7 +138210,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-10-31T22:00:02.073Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-904ed6f6-3dac-46f1-82a6-e1faa196f705",
@@ -138800,7 +139121,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-23T21:46:29.279Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-c489ea75-106c-4e09-ad63-9a4c2554f3ee",
@@ -142886,8 +143207,8 @@
       "slugByLocale": {
         "fr": "praticantato-in-consulenza-finanziaria-inizio-da-febbraio-2027-durata-di-1-anno-45ec7046",
         "it": "praticantato-in-consulenza-finanziaria-inizio-da-febbraio-2027-durata-di-1-anno-45ec7046",
-        "en": "praticantato-in-consulenza-finanziaria-inizio-da-febbraio-2027-durata-di-1-anno-45ec7046",
-        "de": "praticantato-in-consulenza-finanziaria-inizio-da-febbraio-2027-durata-di-1-anno-45ec7046"
+        "en": "traineeship-in-financial-consulting-starting-february-2027-duration-of-1-year-vz-vermogenszentrum-lugano-45ec7046",
+        "de": "praktikum-in-der-finanzberatung-beginn-ab-februar-2027-dauer-1-jahr-vz-vermogenszentrum-lugano-45ec7046"
       },
       "slugDisambiguator": "45ec7046",
       "company": "VZ VermögensZentrum",
@@ -142953,7 +143274,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldSince": "2026-12-20T23:25:11.813Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "praticantato-in-consulenza-finanziaria-inizio-da-febbraio-2027-durata-di-1-anno-45ec7046"
+        ],
+        "de": [
+          "praticantato-in-consulenza-finanziaria-inizio-da-febbraio-2027-durata-di-1-anno-45ec7046"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-62314337-06ab-451a-bd2d-1f18b6ef2f1b",
@@ -143380,12 +143709,12 @@
     },
     {
       "id": "seco-jobroom-8209b207-578b-4527-b158-138654b00da1",
-      "slug": "infermiera-anesthesia-nds-hf-60-100-flury-stiftung-schiers-8209b207",
+      "slug": "infermiera-anesthesia-nds-hf-60-100-flury-stiftung-schiers",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-anasthesie-nds-hf-60-100-flury-stiftung-schiers-8209b207",
-        "it": "infermiera-anesthesia-nds-hf-60-100-flury-stiftung-schiers-8209b207",
-        "en": "dipl-nurse-anesthesia-nds-hf-60-100-flury-stiftung-schiers-8209b207",
-        "fr": "dipl-infirmiere-anesthesie-nds-hf-60-100-flury-stiftung-schiers-8209b207"
+        "it": "infermiera-anesthesia-nds-hf-60-100-flury-stiftung-schiers",
+        "en": "dipl-nurse-anesthesia-nds-hf-60-100-flury-stiftung-schiers",
+        "fr": "dipl-infirmiere-anesthesie-nds-hf-60-100-flury-stiftung-schiers"
       },
       "slugDisambiguator": "8209b207",
       "company": "Flury Stiftung",
@@ -143433,11 +143762,21 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachperson-anasthesie-nds-hf-60-100-flury-stiftung-schiers-8209b207"
+          "dipl-pflegefachperson-anasthesie-nds-hf-60-100-flury-stiftung-schiers-8209b207",
+          "infermiera-anesthesia-nds-hf-60-100-flury-stiftung-schiers-8209b207"
+        ],
+        "en": [
+          "dipl-nurse-anesthesia-nds-hf-60-100-flury-stiftung-schiers-8209b207"
+        ],
+        "fr": [
+          "dipl-infirmiere-anesthesie-nds-hf-60-100-flury-stiftung-schiers-8209b207"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachperson-anasthesie-nds-hf-60-100-flury-stiftung-schiers-8209b207"
+        "dipl-pflegefachperson-anasthesie-nds-hf-60-100-flury-stiftung-schiers-8209b207",
+        "infermiera-anesthesia-nds-hf-60-100-flury-stiftung-schiers-8209b207",
+        "dipl-nurse-anesthesia-nds-hf-60-100-flury-stiftung-schiers-8209b207",
+        "dipl-infirmiere-anesthesie-nds-hf-60-100-flury-stiftung-schiers-8209b207"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -143732,12 +144071,12 @@
     },
     {
       "id": "seco-jobroom-a8e4f82e-b86e-4551-87ca-8aba160f3bc3",
-      "slug": "tecnico-a-di-servizio-grosskuchentechnik-m-w-d-80-100-region-oberwallis-das-team-ag-eyholz",
+      "slug": "tecnico-a-dell-assistenza-per-cucine-professionali-m-f-d-80-100-regione-dell-alto-vallese-das-team-ag-eyholz-a8e4f82e",
       "slugByLocale": {
         "de": "servicetechniker-in-grosskuchentechnik-m-w-d-80-100-region-oberwallis-das-team-a8e4f82e",
-        "it": "tecnico-a-di-servizio-grosskuchentechnik-m-w-d-80-100-region-oberwallis-das-team-ag-eyholz",
-        "en": "servicetechniker-in-grosskuchentechnik-m-w-d-80-100-region-oberwallis-das-team-a8e4f82e",
-        "fr": "servicetechniker-in-grosskuchentechnik-m-w-d-80-100-region-oberwallis-das-team-a8e4f82e"
+        "it": "tecnico-a-dell-assistenza-per-cucine-professionali-m-f-d-80-100-regione-dell-alto-vallese-das-team-ag-eyholz-a8e4f82e",
+        "en": "commercial-kitchen-service-technician-m-f-d-80-100-upper-valais-region-das-team-ag-eyholz-a8e4f82e",
+        "fr": "technicien-ne-de-service-en-technique-de-grandes-cuisines-h-f-d-80-100-region-du-haut-valais-das-team-ag-eyholz-a8e4f82e"
       },
       "slugDisambiguator": "a8e4f82e",
       "company": "das team ag",
@@ -143787,11 +144126,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-in-grosskuchentechnik-m-w-d-80-100-region-oberwallis-das-team-a8e4f82e",
+          "tecnico-a-di-servizio-grosskuchentechnik-m-w-d-80-100-region-oberwallis-das-team-ag-eyholz"
+        ],
+        "en": [
+          "servicetechniker-in-grosskuchentechnik-m-w-d-80-100-region-oberwallis-das-team-a8e4f82e"
+        ],
+        "fr": [
           "servicetechniker-in-grosskuchentechnik-m-w-d-80-100-region-oberwallis-das-team-a8e4f82e"
         ]
       },
       "previousSlugs": [
-        "servicetechniker-in-grosskuchentechnik-m-w-d-80-100-region-oberwallis-das-team-a8e4f82e"
+        "servicetechniker-in-grosskuchentechnik-m-w-d-80-100-region-oberwallis-das-team-a8e4f82e",
+        "tecnico-a-di-servizio-grosskuchentechnik-m-w-d-80-100-region-oberwallis-das-team-ag-eyholz"
       ],
       "salaryMin": 65500,
       "salaryMax": 82500,
@@ -144105,10 +144452,10 @@
     },
     {
       "id": "seco-jobroom-bc4362bc-f07d-4cab-99af-006df0dadde4",
-      "slug": "customer-service-administrator-export-80-100-w-m-d-hamilton-medical-ag-domat-ems-bc4362bc",
+      "slug": "servizio-clienti-administrator-export-80-100-w-m-d-hamilton-medical-ag-domat-ems-bc4362bc",
       "slugByLocale": {
         "de": "customer-service-administrator-export-80-100-w-m-d-hamilton-medical-ag-domat-ems-bc4362bc",
-        "it": "customer-service-administrator-export-80-100-w-m-d-hamilton-medical-ag-domat-ems-bc4362bc",
+        "it": "servizio-clienti-administrator-export-80-100-w-m-d-hamilton-medical-ag-domat-ems-bc4362bc",
         "en": "customer-service-administrator-export-80-100-w-m-d-hamilton-medical-ag-domat-ems-bc4362bc",
         "fr": "customer-service-administrator-export-80-100-w-m-d-hamilton-medical-ag-domat-ems-bc4362bc"
       },
@@ -144176,7 +144523,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "customer-service-administrator-export-80-100-w-m-d-hamilton-medical-ag-domat-ems-bc4362bc"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-c477fecd-bc6d-48b3-8ff0-dd4aef0d85ca",
@@ -144330,12 +144682,12 @@
     },
     {
       "id": "seco-jobroom-c4ac011e-9df0-40fa-ab6a-1b58412471ac",
-      "slug": "fachspezialist-in-leit-e-automatisierungstechnik-80-bis-100-engadiner-kraftwerke-ag-zernez",
+      "slug": "specialista-in-tecnologie-di-controllo-e-automazione-dall-80-al-100-engadiner-kraftwerke-ag-zernez-c4ac011e",
       "slugByLocale": {
         "de": "fachspezialist-in-leit-und-automatisierungstechnik-80-bis-100-engadiner-c4ac011e",
-        "it": "fachspezialist-in-leit-e-automatisierungstechnik-80-bis-100-engadiner-kraftwerke-ag-zernez",
-        "en": "fachspezialist-in-leit-und-automatisierungstechnik-80-bis-100-engadiner-c4ac011e",
-        "fr": "fachspezialist-in-leit-und-automatisierungstechnik-80-bis-100-engadiner-c4ac011e"
+        "it": "specialista-in-tecnologie-di-controllo-e-automazione-dall-80-al-100-engadiner-kraftwerke-ag-zernez-c4ac011e",
+        "en": "specialist-in-control-and-automation-technology-80-to-100-engadiner-kraftwerke-ag-zernez-c4ac011e",
+        "fr": "specialiste-en-technique-de-commande-et-d-automatisation-80-a-100-engadiner-kraftwerke-ag-zernez-c4ac011e"
       },
       "slugDisambiguator": "c4ac011e",
       "company": "Engadiner Kraftwerke AG",
@@ -144385,11 +144737,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachspezialist-in-leit-und-automatisierungstechnik-80-bis-100-engadiner-c4ac011e",
+          "fachspezialist-in-leit-e-automatisierungstechnik-80-bis-100-engadiner-kraftwerke-ag-zernez"
+        ],
+        "en": [
+          "fachspezialist-in-leit-und-automatisierungstechnik-80-bis-100-engadiner-c4ac011e"
+        ],
+        "fr": [
           "fachspezialist-in-leit-und-automatisierungstechnik-80-bis-100-engadiner-c4ac011e"
         ]
       },
       "previousSlugs": [
-        "fachspezialist-in-leit-und-automatisierungstechnik-80-bis-100-engadiner-c4ac011e"
+        "fachspezialist-in-leit-und-automatisierungstechnik-80-bis-100-engadiner-c4ac011e",
+        "fachspezialist-in-leit-e-automatisierungstechnik-80-bis-100-engadiner-kraftwerke-ag-zernez"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -144408,7 +144768,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-d08d63ac-d902-4419-8a6d-761eb6b38402",
@@ -144739,8 +145099,8 @@
       "slugByLocale": {
         "de": "leiter-in-administration-kanton-graubunden-chur-dd6c7949",
         "it": "responsabile-administration-kanton-graubunden-chur",
-        "en": "leiter-in-administration-kanton-graubunden-chur-dd6c7949",
-        "fr": "leiter-in-administration-kanton-graubunden-chur-dd6c7949"
+        "en": "head-of-administration-kanton-graubunden-chur-dd6c7949",
+        "fr": "responsable-de-l-administration-kanton-graubunden-chur-dd6c7949"
       },
       "slugDisambiguator": "dd6c7949",
       "company": "Kanton Graubünden",
@@ -144789,6 +145149,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-administration-kanton-graubunden-chur-dd6c7949"
+        ],
+        "en": [
+          "leiter-in-administration-kanton-graubunden-chur-dd6c7949"
+        ],
+        "fr": [
+          "leiter-in-administration-kanton-graubunden-chur-dd6c7949"
         ]
       },
       "previousSlugs": [
@@ -144815,12 +145181,12 @@
     },
     {
       "id": "seco-jobroom-e3029acb-ade4-47e8-b609-938bb3aa8bf6",
-      "slug": "fachperson-kommunikation-events-zentrale-dienste-30-80-jobsharing-moglich-e3029acb",
+      "slug": "comunicazione-specialistica-eventi-e-servizi-centrali-30-80-possibile-condivisione-del-lavoro-engadiner-e3029acb",
       "slugByLocale": {
         "de": "fachperson-kommunikation-events-zentrale-dienste-30-80-jobsharing-moglich-e3029acb",
-        "it": "fachperson-kommunikation-events-zentrale-dienste-30-80-jobsharing-moglich-e3029acb",
-        "en": "fachperson-kommunikation-events-zentrale-dienste-30-80-jobsharing-moglich-e3029acb",
-        "fr": "fachperson-kommunikation-events-zentrale-dienste-30-80-jobsharing-moglich-e3029acb"
+        "it": "comunicazione-specialistica-eventi-e-servizi-centrali-30-80-possibile-condivisione-del-lavoro-engadiner-e3029acb",
+        "en": "specialist-communication-events-central-services-30-80-job-sharing-possible-engadiner-kraftwerke-ag-zernez-e3029acb",
+        "fr": "communication-specialisee-evenements-et-services-centraux-30-80-partage-d-emplois-possible-engadiner-kraftwerke-e3029acb"
       },
       "slugDisambiguator": "e3029acb",
       "company": "Engadiner Kraftwerke AG",
@@ -144885,7 +145251,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-20T23:18:26.501Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-kommunikation-events-zentrale-dienste-30-80-jobsharing-moglich-e3029acb"
+        ],
+        "en": [
+          "fachperson-kommunikation-events-zentrale-dienste-30-80-jobsharing-moglich-e3029acb"
+        ],
+        "fr": [
+          "fachperson-kommunikation-events-zentrale-dienste-30-80-jobsharing-moglich-e3029acb"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-e80fd398-62db-4b37-97ef-d9dda238ff5b",
@@ -145482,12 +145859,12 @@
     },
     {
       "id": "seco-jobroom-f651f075-4f5e-4f78-b25d-ba145fdb4cd7",
-      "slug": "project-coordinator-event-specialist-regional-research-id2228-ao-foundation-f651f075",
+      "slug": "project-coordinatore-event-specialista-regional-ricerca-id2228-ao-foundation-zizers-f651f075",
       "slugByLocale": {
         "en": "project-coordinator-event-specialist-regional-research-id2228-ao-foundation-f651f075",
-        "it": "project-coordinator-event-specialist-regional-research-id2228-ao-foundation-f651f075",
-        "de": "project-coordinator-event-specialist-regional-research-id2228-ao-foundation-f651f075",
-        "fr": "project-coordinator-event-specialist-regional-research-id2228-ao-foundation-f651f075"
+        "it": "project-coordinatore-event-specialista-regional-ricerca-id2228-ao-foundation-zizers-f651f075",
+        "de": "project-koordinator-event-spezialist-regional-forschung-id2228-ao-foundation-zizers-f651f075",
+        "fr": "project-coordinateur-event-specialiste-regional-recherche-id2228-ao-foundation-zizers-f651f075"
       },
       "slugDisambiguator": "f651f075",
       "company": "AO Foundation",
@@ -145552,7 +145929,18 @@
       "streetAddress": "Zizers",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-20T23:18:26.501Z"
+      "firstSeenAt": "2026-12-20T23:18:26.501Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "project-coordinator-event-specialist-regional-research-id2228-ao-foundation-f651f075"
+        ],
+        "de": [
+          "project-coordinator-event-specialist-regional-research-id2228-ao-foundation-f651f075"
+        ],
+        "fr": [
+          "project-coordinator-event-specialist-regional-research-id2228-ao-foundation-f651f075"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-1136a37b-4c64-4401-b219-b82e51038cf2",
@@ -147100,7 +147488,7 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-20T23:25:11.813Z"
+      "translationHoldReleasedAt": "2026-12-21T10:11:32.210Z"
     },
     {
       "id": "seco-jobroom-8a631bb3-0535-4677-a444-f154cb9c4584",

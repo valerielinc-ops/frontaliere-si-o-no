@@ -8,9 +8,9 @@
       "slug": "venditore-consulente-commerciale-ferrari-industria-ticino",
       "slugByLocale": {
         "it": "venditore-consulente-commerciale-ferrari-industria-ticino",
-        "en": "venditore-consulente-commerciale-ferrari-industria-ticino",
-        "de": "venditore-consulente-commerciale-ferrari-industria-ticino",
-        "fr": "venditore-consulente-commerciale-ferrari-industria-ticino"
+        "en": "seller-commercial-consultant-ferrari-industria-ticino",
+        "de": "verkaufer-handelsberater-ferrari-industria-ticino",
+        "fr": "vendeur-consultant-commercial-ferrari-industria-ticino"
       },
       "company": "Ferrari Industria",
       "companyKey": "ferrari-industria",
@@ -65,7 +65,18 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T22:59:19.575Z"
+      "firstSeenAt": "2026-12-20T22:59:19.575Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "venditore-consulente-commerciale-ferrari-industria-ticino"
+        ],
+        "de": [
+          "venditore-consulente-commerciale-ferrari-industria-ticino"
+        ],
+        "fr": [
+          "venditore-consulente-commerciale-ferrari-industria-ticino"
+        ]
+      }
     }
   ]
 }

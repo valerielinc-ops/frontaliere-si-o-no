@@ -1142,12 +1142,12 @@
     },
     {
       "id": "stadt-bern-337bf892e3ca",
-      "slug": "gruppenleiter-in-leistungen-stadt-bern-bern",
+      "slug": "responsabile-di-gruppo-prestazioni-stadt-bern-bern",
       "slugByLocale": {
         "de": "gruppenleiter-in-leistungen-stadt-bern-bern",
-        "it": "gruppenleiter-in-leistungen-stadt-bern-bern",
-        "en": "gruppenleiter-in-leistungen-stadt-bern-bern",
-        "fr": "gruppenleiter-in-leistungen-stadt-bern-bern"
+        "it": "responsabile-di-gruppo-prestazioni-stadt-bern-bern",
+        "en": "group-leader-services-stadt-bern-bern",
+        "fr": "responsable-de-groupe-prestations-stadt-bern-bern"
       },
       "company": "Stadt Bern",
       "companyKey": "stadt-bern",
@@ -1209,7 +1209,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-20T23:14:45.250Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:14:45.250Z"
+      "firstSeenAt": "2026-12-20T23:14:45.250Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gruppenleiter-in-leistungen-stadt-bern-bern"
+        ],
+        "en": [
+          "gruppenleiter-in-leistungen-stadt-bern-bern"
+        ],
+        "fr": [
+          "gruppenleiter-in-leistungen-stadt-bern-bern"
+        ]
+      }
     },
     {
       "id": "stadt-bern-3dc059a98751",
@@ -2093,10 +2104,10 @@
     },
     {
       "id": "stadt-bern-85616e807aa7",
-      "slug": "apprendistato-koch-kochin-cfc-stadt-bern",
+      "slug": "posto-di-apprendistato-per-cuoco-a-afc-stadt-bern-bern",
       "slugByLocale": {
         "de": "lehrstelle-koch-kochin-efz-stadt-bern-bern",
-        "it": "apprendistato-koch-kochin-cfc-stadt-bern",
+        "it": "posto-di-apprendistato-per-cuoco-a-afc-stadt-bern-bern",
         "en": "lehrstelle-koch-kochin-efz-stadt-bern-bern",
         "fr": "lehrstelle-koch-kochin-efz-stadt-bern-bern"
       },
@@ -2146,11 +2157,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "lehrstelle-koch-kochin-efz-stadt-bern-bern"
+          "lehrstelle-koch-kochin-efz-stadt-bern-bern",
+          "apprendistato-koch-kochin-cfc-stadt-bern"
         ]
       },
       "previousSlugs": [
-        "lehrstelle-koch-kochin-efz-stadt-bern-bern"
+        "lehrstelle-koch-kochin-efz-stadt-bern-bern",
+        "apprendistato-koch-kochin-cfc-stadt-bern"
       ],
       "salaryMin": 54000,
       "salaryMax": 68000,

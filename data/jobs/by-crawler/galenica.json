@@ -8626,9 +8626,9 @@
       "postedDate": "",
       "source": "company-website",
       "sourceLang": "de",
-      "slug": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-rickenbach-b-wil",
+      "slug": "assistente-farmaceutico-assistente-farmaceutico-m-f-d-galenica-galenica-rickenbach-b",
       "slugByLocale": {
-        "it": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-rickenbach-b-wil",
+        "it": "assistente-farmaceutico-assistente-farmaceutico-m-f-d-galenica-galenica-rickenbach-b",
         "en": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-rickenbach-b-wil",
         "de": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-rickenbach-b-wil",
         "fr": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-rickenbach-b-wil"
@@ -8662,7 +8662,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-19T23:19:58.754Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-04-13T21:44:00.314Z"
+      "firstSeenAt": "2026-04-13T21:44:00.314Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-rickenbach-b-wil"
+        ]
+      }
     },
     {
       "title": "Apotheker / Apothekerin als Stellvertretung (w/m/d)",

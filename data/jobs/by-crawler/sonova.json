@@ -505,7 +505,7 @@
       "slugByLocale": {
         "it": "tecnico-di-costruzione-hlk-m-f-d-sonova-staefa-switzerland",
         "en": "building-technician-hlk-m-f-d-sonova-staefa-switzerland",
-        "de": "gebaudetechniker-hlk-m-w-d-sonova-ch",
+        "de": "gebaudetechniker-hlk-m-w-d-sonova-staefa",
         "fr": "technicien-en-batiment-hlk-h-f-d-sonova-staefa-switzerland"
       },
       "company": "Sonova",
@@ -549,7 +549,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gebaudetechniker-hlk-m-w-d-sonova-staefa"
+          "gebaudetechniker-hlk-m-w-d-sonova-ch"
         ],
         "it": [
           "gebaudetechniker-hlk-m-w-d-sonova-ch",
@@ -591,7 +591,7 @@
       "slug": "designer-dell-interazione-sonova-staefa",
       "slugByLocale": {
         "it": "designer-dell-interazione-sonova-staefa",
-        "en": "interaction-designer-sonova-ch",
+        "en": "interaction-designer-sonova-staefa",
         "de": "interaktionsdesigner-sonova-staefa",
         "fr": "designer-d-interaction-sonova-staefa"
       },
@@ -665,15 +665,14 @@
       },
       "previousSlugsByLocale": {
         "en": [
-          "interaction-designer-sonova-staefa"
+          "interaction-designer-sonova-ch"
         ],
         "it": [
           "interaction-designer-sonova-ch"
         ]
       },
       "previousSlugs": [
-        "interaction-designer-sonova-ch",
-        "interaction-designer-sonova-staefa"
+        "interaction-designer-sonova-ch"
       ],
       "firstSeenAt": "2026-09-21T15:55:54.670Z",
       "salaryMin": 79000,

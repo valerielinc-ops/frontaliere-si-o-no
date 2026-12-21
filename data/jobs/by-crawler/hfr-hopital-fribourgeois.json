@@ -1273,12 +1273,12 @@
     },
     {
       "id": "hfr-hopital-fribourgeois-b15f20fbf03b",
-      "slug": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
+      "slug": "capo-della-clinica-hopital-fribourgeois-hfr-riaz-switzerland-ac9b51",
       "slugByLocale": {
-        "it": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
+        "fr": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz",
+        "it": "capo-della-clinica-hopital-fribourgeois-hfr-riaz-switzerland-ac9b51",
         "en": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
-        "de": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
-        "fr": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz"
+        "de": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
@@ -1340,7 +1340,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T09:06:15.532Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T21:42:58.586Z"
+      "firstSeenAt": "2026-11-13T21:42:58.586Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2"
+        ]
+      }
     },
     {
       "id": "hfr-hopital-fribourgeois-1e6bbcb48efb",
@@ -2229,12 +2234,12 @@
     },
     {
       "id": "hfr-hopital-fribourgeois-2f05d1b37c22",
-      "slug": "ergotherapeute-hfr-hopital-fribourgeois-riaz-2",
+      "slug": "terapeuta-del-lavoro-hopital-fribourgeois-hfr-riaz-switzerland",
       "slugByLocale": {
-        "it": "ergotherapeute-hfr-hopital-fribourgeois-riaz-2",
+        "fr": "ergotherapeute-hfr-hopital-fribourgeois-riaz",
+        "it": "terapeuta-del-lavoro-hopital-fribourgeois-hfr-riaz-switzerland",
         "en": "ergotherapeute-hfr-hopital-fribourgeois-riaz-2",
-        "de": "ergotherapeute-hfr-hopital-fribourgeois-riaz-2",
-        "fr": "ergotherapeute-hfr-hopital-fribourgeois-riaz"
+        "de": "ergotherapeute-hfr-hopital-fribourgeois-riaz-2"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
@@ -2296,16 +2301,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T09:06:10.966Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T13:44:34.949Z"
+      "firstSeenAt": "2026-12-15T13:44:34.949Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ergotherapeute-hfr-hopital-fribourgeois-riaz-2"
+        ]
+      }
     },
     {
       "id": "hfr-hopital-fribourgeois-11c13387f7f8",
-      "slug": "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2",
+      "slug": "assistente-medico-hopital-fribourgeois-hfr-riaz-switzerland",
       "slugByLocale": {
-        "it": "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2",
+        "fr": "medecin-assistant-e-hfr-hopital-fribourgeois-riaz",
+        "it": "assistente-medico-hopital-fribourgeois-hfr-riaz-switzerland",
         "en": "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2",
-        "de": "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2",
-        "fr": "medecin-assistant-e-hfr-hopital-fribourgeois-riaz"
+        "de": "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
@@ -2367,7 +2377,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-12T09:06:10.544Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T21:42:59.573Z"
+      "firstSeenAt": "2026-11-13T21:42:59.573Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2"
+        ]
+      }
     },
     {
       "id": "hfr-hopital-fribourgeois-a2b3c53c0f0c",
@@ -3087,12 +3102,12 @@
     },
     {
       "id": "hfr-hopital-fribourgeois-6c3646dd485c",
-      "slug": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
+      "slug": "segretario-medico-hopital-fribourgeois-hfr-fribourg-switzerland",
       "slugByLocale": {
-        "it": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
+        "fr": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg",
+        "it": "segretario-medico-hopital-fribourgeois-hfr-fribourg-switzerland",
         "en": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
-        "de": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
-        "fr": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg"
+        "de": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
@@ -3154,7 +3169,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T09:06:07.093Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-12T09:58:00.862Z"
+      "firstSeenAt": "2026-11-12T09:58:00.862Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
+        ]
+      }
     }
   ]
 }

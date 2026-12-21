@@ -5074,12 +5074,12 @@
     },
     {
       "id": "spital-sts-85afc9d4fccd",
-      "slug": "pflegefachperson-dipl-fage-mpa-o-pa-dialyse-zweisimmen-spital-sts-zweisimmen",
+      "slug": "infermiere-a-dipl-fage-mpa-o-pa-dialisi-a-zweisimmen-spital-sts-zweisimmen",
       "slugByLocale": {
         "de": "pflegefachperson-dipl-fage-mpa-oder-pa-dialyse-zweisimmen-spital-sts-zweisimmen",
-        "it": "pflegefachperson-dipl-fage-mpa-o-pa-dialyse-zweisimmen-spital-sts-zweisimmen",
-        "en": "pflegefachperson-dipl-fage-mpa-oder-pa-dialyse-zweisimmen-spital-sts-zweisimmen",
-        "fr": "pflegefachperson-dipl-fage-mpa-oder-pa-dialyse-zweisimmen-spital-sts-zweisimmen"
+        "it": "infermiere-a-dipl-fage-mpa-o-pa-dialisi-a-zweisimmen-spital-sts-zweisimmen",
+        "en": "nurse-dipl-fage-mpa-or-pa-dialysis-two-simms-spital-sts-zweisimmen",
+        "fr": "infirmiere-dipl-fage-mpa-ou-pa-dialyse-deux-sims-spital-sts-zweisimmen"
       },
       "company": "Spital STS",
       "companyKey": "spital-sts",
@@ -5127,11 +5127,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachperson-dipl-fage-mpa-oder-pa-dialyse-zweisimmen-spital-sts-zweisimmen",
+          "pflegefachperson-dipl-fage-mpa-o-pa-dialyse-zweisimmen-spital-sts-zweisimmen"
+        ],
+        "en": [
+          "pflegefachperson-dipl-fage-mpa-oder-pa-dialyse-zweisimmen-spital-sts-zweisimmen"
+        ],
+        "fr": [
           "pflegefachperson-dipl-fage-mpa-oder-pa-dialyse-zweisimmen-spital-sts-zweisimmen"
         ]
       },
       "previousSlugs": [
-        "pflegefachperson-dipl-fage-mpa-oder-pa-dialyse-zweisimmen-spital-sts-zweisimmen"
+        "pflegefachperson-dipl-fage-mpa-oder-pa-dialyse-zweisimmen-spital-sts-zweisimmen",
+        "pflegefachperson-dipl-fage-mpa-o-pa-dialyse-zweisimmen-spital-sts-zweisimmen"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,

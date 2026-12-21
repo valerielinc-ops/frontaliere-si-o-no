@@ -2330,10 +2330,10 @@
       "id": "spitaeler-schaffhausen-c4e2116509fc",
       "slug": "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen",
       "slugByLocale": {
-        "it": "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen",
-        "en": "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-2",
         "de": "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen",
-        "fr": "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-2"
+        "it": "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen",
+        "en": "healthcare-specialist-with-federal-vet-diploma-spitaler-schaffhausen-schaffhausen",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-spitaler-schaffhausen-schaffhausen-80bf38"
       },
       "company": "Spitäler Schaffhausen",
       "companyKey": "spitaeler-schaffhausen",
@@ -2379,6 +2379,12 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-2"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-2"
+        ],
+        "fr": [
           "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-2"
         ]
       },

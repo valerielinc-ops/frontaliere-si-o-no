@@ -3247,12 +3247,12 @@
     },
     {
       "id": "decathlon-922962f6adbd",
-      "slug": "velo-e-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-basel",
+      "slug": "meccanico-a-di-biciclette-e-d-officina-m-f-d-70-100-basilea-decathlon-basel",
       "slugByLocale": {
         "de": "velo-und-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-ch",
-        "it": "velo-e-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-basel",
-        "en": "velo-und-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-ch",
-        "fr": "velo-und-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-ch"
+        "it": "meccanico-a-di-biciclette-e-d-officina-m-f-d-70-100-basilea-decathlon-basel",
+        "en": "bicycle-and-workshop-mechanic-m-f-d-70-100-basel-decathlon-basel",
+        "fr": "mecanicien-ne-velo-et-atelier-h-f-d-70-100-bale-decathlon-basel"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3299,11 +3299,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "velo-und-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-ch",
+          "velo-e-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-basel"
+        ],
+        "en": [
+          "velo-und-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-ch"
+        ],
+        "fr": [
           "velo-und-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-ch"
         ]
       },
       "previousSlugs": [
-        "velo-und-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-ch"
+        "velo-und-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-ch",
+        "velo-e-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-basel"
       ],
       "salaryMin": 72500,
       "salaryMax": 110500,

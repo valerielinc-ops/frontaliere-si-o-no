@@ -736,7 +736,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-logistica-m-f-d-heineken-switzerland-luzern",
         "en": "logistics-specialist-m-f-d-heineken-switzerland-luzern",
-        "de": "logistikerin-m-w-d-heineken-ch-luzern",
+        "de": "logistikerin-m-w-d-heineken-switzerland-luzern",
         "fr": "logisticien-ne-h-f-d-heineken-switzerland-luzern"
       },
       "company": "Heineken Switzerland",
@@ -778,11 +778,10 @@
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
       "crawledAt": "2026-12-21T09:24:31.634Z",
-      "previousSlugs": [
-        "logistikerin-m-w-d-heineken-ch-luzern",
-        "logistikerin-m-w-d-heineken-switzerland-luzern"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "logistikerin-m-w-d-heineken-ch-luzern"
+        ],
         "it": [
           "logistikerin-m-w-d-heineken-ch-luzern",
           "logistikerin-m-w-d-heineken-switzerland-luzern"
@@ -790,13 +789,14 @@
         "en": [
           "logistikerin-m-w-d-heineken-switzerland-luzern"
         ],
-        "de": [
-          "logistikerin-m-w-d-heineken-switzerland-luzern"
-        ],
         "fr": [
           "logistikerin-m-w-d-heineken-switzerland-luzern"
         ]
       },
+      "previousSlugs": [
+        "logistikerin-m-w-d-heineken-ch-luzern",
+        "logistikerin-m-w-d-heineken-switzerland-luzern"
+      ],
       "firstSeenAt": "2026-12-18T23:02:23.049Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -823,7 +823,7 @@
       "slugByLocale": {
         "it": "autista-m-f-d-heineken-switzerland-chur",
         "en": "chauffeur-m-f-d-heineken-switzerland-chur",
-        "de": "chauffeurin-m-w-d-heineken-ch-chur",
+        "de": "chauffeurin-m-w-d-heineken-switzerland-chur",
         "fr": "chauffeur-h-f-d-heineken-switzerland-chur"
       },
       "company": "Heineken Switzerland",
@@ -865,24 +865,23 @@
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
       "crawledAt": "2026-12-21T09:24:27.269Z",
-      "previousSlugs": [
-        "chauffeurin-m-w-d-heineken-ch-chur",
-        "chauffeurin-m-w-d-heineken-switzerland-chur"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "chauffeurin-m-w-d-heineken-ch-chur"
+        ],
         "it": [
           "chauffeurin-m-w-d-heineken-ch-chur"
         ],
         "en": [
           "chauffeurin-m-w-d-heineken-ch-chur"
         ],
-        "de": [
-          "chauffeurin-m-w-d-heineken-switzerland-chur"
-        ],
         "fr": [
           "chauffeurin-m-w-d-heineken-ch-chur"
         ]
       },
+      "previousSlugs": [
+        "chauffeurin-m-w-d-heineken-ch-chur"
+      ],
       "firstSeenAt": "2026-12-18T23:02:15.938Z",
       "salaryMin": 57500,
       "salaryMax": 87000,

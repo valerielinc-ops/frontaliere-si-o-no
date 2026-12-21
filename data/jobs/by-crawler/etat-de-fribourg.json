@@ -9858,10 +9858,10 @@
     },
     {
       "id": "etat-de-fribourg-45b66e2640ea",
-      "slug": "sitel-ict-application-operation-manager-etat-de-fribourg-ch",
+      "slug": "sitel-ict-responsabile-delle-operazioni-applicative-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "fr": "sitel-ict-application-operation-manager-etat-de-fribourg-ch",
-        "it": "sitel-ict-application-operation-manager-etat-de-fribourg-ch",
+        "it": "sitel-ict-responsabile-delle-operazioni-applicative-etat-de-fribourg-givisiez",
         "en": "sitel-ict-application-operation-manager-etat-de-fribourg-ch",
         "de": "sitel-ict-application-operation-manager-etat-de-fribourg-ch"
       },
@@ -9929,7 +9929,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:02:30.232Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:15.809Z"
+      "firstSeenAt": "2026-12-16T23:11:15.809Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sitel-ict-application-operation-manager-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-b23e6f4e5794",

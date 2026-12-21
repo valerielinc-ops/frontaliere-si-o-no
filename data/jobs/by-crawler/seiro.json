@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "seiro-d06037249ec1",
-      "slug": "leitende-arztin-leitender-arzt-padiatrische-intensivmedizin-graubunden-seiro-chur-seiro-ch",
+      "slug": "medico-senior-medico-senior-pediatric-intensive-care-medicine-grigioni-seiro-seiro-gmbh-chur",
       "slugByLocale": {
         "de": "leitende-arztin-leitender-arzt-padiatrische-intensivmedizin-graubunden-seiro-chur-seiro-ch",
-        "it": "leitende-arztin-leitender-arzt-padiatrische-intensivmedizin-graubunden-seiro-chur-seiro-ch",
-        "en": "leitende-arztin-leitender-arzt-padiatrische-intensivmedizin-graubunden-seiro-chur-seiro-ch",
-        "fr": "leitende-arztin-leitender-arzt-padiatrische-intensivmedizin-graubunden-seiro-chur-seiro-ch"
+        "it": "medico-senior-medico-senior-pediatric-intensive-care-medicine-grigioni-seiro-seiro-gmbh-chur",
+        "en": "senior-physician-senior-physician-pediatric-intensive-care-medicine-graubunden-seiro-seiro-gmbh-chur",
+        "fr": "medecin-principal-medecin-principal-pediatrie-soins-intensifs-medecine-graubunden-seiro-gmbh-chur"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -72,16 +72,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:37:56.452Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-19T21:46:08.507Z"
+      "firstSeenAt": "2026-11-19T21:46:08.507Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-arztin-leitender-arzt-padiatrische-intensivmedizin-graubunden-seiro-chur-seiro-ch"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-padiatrische-intensivmedizin-graubunden-seiro-chur-seiro-ch"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-padiatrische-intensivmedizin-graubunden-seiro-chur-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-0b96b9c45eb2",
-      "slug": "leitende-arztin-leitender-arzt-hausarztmedizin-luzern-seiro-luzern-luzern-seiro-ch",
+      "slug": "lead-medico-lead-medico-medicina-famiglia-lucerne-seiro-seiro-gmbh-luzern-luzern",
       "slugByLocale": {
         "de": "leitende-arztin-leitender-arzt-hausarztmedizin-luzern-seiro-luzern-luzern-seiro-ch",
-        "it": "leitende-arztin-leitender-arzt-hausarztmedizin-luzern-seiro-luzern-luzern-seiro-ch",
-        "en": "leitende-arztin-leitender-arzt-hausarztmedizin-luzern-seiro-luzern-luzern-seiro-ch",
-        "fr": "leitende-arztin-leitender-arzt-hausarztmedizin-luzern-seiro-luzern-luzern-seiro-ch"
+        "it": "lead-medico-lead-medico-medicina-famiglia-lucerne-seiro-seiro-gmbh-luzern-luzern",
+        "en": "lead-doctor-lead-doctor-family-medicine-lucerne-seiro-seiro-gmbh-luzern-luzern",
+        "fr": "medecin-en-chef-medecin-en-chef-medecine-familiale-lucerne-seiro-gmbh-luzern-luzern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -143,7 +154,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:37:56.452Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-22T21:24:10.491Z"
+      "firstSeenAt": "2026-10-22T21:24:10.491Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-arztin-leitender-arzt-hausarztmedizin-luzern-seiro-luzern-luzern-seiro-ch"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-hausarztmedizin-luzern-seiro-luzern-luzern-seiro-ch"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-hausarztmedizin-luzern-seiro-luzern-luzern-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-2de550bee839",

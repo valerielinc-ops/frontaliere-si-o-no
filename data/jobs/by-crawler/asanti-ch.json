@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "asanti-ch-ec4a1aad2617",
-      "slug": "leiter-in-finanz-rechnungswesen-100-asanti-ag-zurich",
+      "slug": "responsabile-finanza-contabilita-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "leiter-in-finanz-rechnungswesen-100-8000-zurich-asanti-ch-ch",
-        "it": "leiter-in-finanz-rechnungswesen-100-asanti-ag-zurich",
-        "en": "leiter-in-finanz-rechnungswesen-100-8000-zurich-asanti-ch-ch",
-        "fr": "leiter-in-finanz-rechnungswesen-100-8000-zurich-asanti-ch-ch"
+        "it": "responsabile-finanza-contabilita-100-asanti-ag-8000-zurich",
+        "en": "head-of-finance-accounting-100-asanti-ag-8000-zurich",
+        "fr": "responsable-des-finances-et-de-la-comptabilite-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -56,11 +56,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-finanz-rechnungswesen-100-8000-zurich-asanti-ch-ch",
+          "leiter-in-finanz-rechnungswesen-100-asanti-ag-zurich"
+        ],
+        "en": [
+          "leiter-in-finanz-rechnungswesen-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
           "leiter-in-finanz-rechnungswesen-100-8000-zurich-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
-        "leiter-in-finanz-rechnungswesen-100-8000-zurich-asanti-ch-ch"
+        "leiter-in-finanz-rechnungswesen-100-8000-zurich-asanti-ch-ch",
+        "leiter-in-finanz-rechnungswesen-100-asanti-ag-zurich"
       ],
       "salaryMin": 189000,
       "salaryMax": 331500,
@@ -84,12 +92,12 @@
     },
     {
       "id": "asanti-ch-c3bfc42a2beb",
-      "slug": "technische-r-sachbearbeiter-in-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "impiegato-a-tecnico-a-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "technische-r-sachbearbeiter-in-80-100-8000-zurich-asanti-ch-ch",
-        "it": "technische-r-sachbearbeiter-in-80-100-8000-zurich-asanti-ch-ch",
-        "en": "technische-r-sachbearbeiter-in-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "technische-r-sachbearbeiter-in-80-100-8000-zurich-asanti-ch-ch"
+        "it": "impiegato-a-tecnico-a-80-100-asanti-ag-8000-zurich",
+        "en": "technical-administrator-80-100-asanti-ag-8000-zurich",
+        "fr": "collaborateur-rice-technique-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -151,16 +159,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T23:18:36.609Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:18:36.609Z"
+      "firstSeenAt": "2026-12-20T23:18:36.609Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technische-r-sachbearbeiter-in-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "technische-r-sachbearbeiter-in-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "technische-r-sachbearbeiter-in-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-c8f4bd9be499",
-      "slug": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
+      "slug": "impiegato-a-amministrativo-a-in-ambito-rischi-e-conformita-100-banca-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
+        "it": "impiegato-a-amministrativo-a-in-ambito-rischi-e-conformita-100-banca-asanti-ag-8000-zurich",
         "en": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch"
+        "fr": "gestionnaire-risques-et-conformite-100-banque-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -222,16 +241,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T23:18:36.607Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:18:36.607Z"
+      "firstSeenAt": "2026-12-20T23:18:36.607Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-29e7885e5505",
-      "slug": "ubersetzer-in-de-it-50-100-traduzioni-de-it-50-100-8000-zurich-asanti-ch-ch",
+      "slug": "traduttore-traduttrice-de-it-50-100-traduzioni-de-it-50-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "ubersetzer-in-de-it-50-100-traduzioni-de-it-50-100-8000-zurich-asanti-ch-ch",
-        "it": "ubersetzer-in-de-it-50-100-traduzioni-de-it-50-100-8000-zurich-asanti-ch-ch",
-        "en": "ubersetzer-in-de-it-50-100-traduzioni-de-it-50-100-8000-zurich-asanti-ch-ch",
-        "fr": "ubersetzer-in-de-it-50-100-traduzioni-de-it-50-100-8000-zurich-asanti-ch-ch"
+        "it": "traduttore-traduttrice-de-it-50-100-traduzioni-de-it-50-100-asanti-ag-zurich",
+        "en": "translator-de-it-50-100-translations-de-it-50-100-asanti-ag-8000-zurich",
+        "fr": "traducteur-trice-de-it-50-100-traductions-de-it-50-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -293,7 +320,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T23:18:36.602Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:41:16.575Z"
+      "firstSeenAt": "2026-11-28T09:41:16.575Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ubersetzer-in-de-it-50-100-traduzioni-de-it-50-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "ubersetzer-in-de-it-50-100-traduzioni-de-it-50-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "ubersetzer-in-de-it-50-100-traduzioni-de-it-50-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-2e9a0e49c000",
@@ -386,7 +424,7 @@
       "slugByLocale": {
         "it": "m-f-d-asanti-ag-zurich",
         "en": "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-        "de": "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
+        "de": "plattenleger-m-w-d-asanti-ag-zurich",
         "fr": "h-f-d-asanti-ag-8000-zurich-aarau"
       },
       "company": "Asanti AG",
@@ -432,7 +470,7 @@
       "previousSlugsByLocale": {
         "de": [
           "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-          "plattenleger-m-w-d-asanti-ag-zurich"
+          "plattenleger-m-w-d-8000-zurich-asanti-ch-ch"
         ],
         "it": [
           "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
@@ -448,8 +486,7 @@
         "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
         "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
         "m-f-d-asanti-ag-8000-zurich-aarau",
-        "m-f-d-asanti-ag-8000-zurich",
-        "plattenleger-m-w-d-asanti-ag-zurich"
+        "m-f-d-asanti-ag-8000-zurich"
       ],
       "firstSeenAt": "2026-12-02T15:27:36.573Z",
       "salaryMin": 83000,

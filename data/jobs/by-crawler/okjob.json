@@ -86,12 +86,12 @@
     },
     {
       "id": "okjob-d0b391a1f57a",
-      "slug": "disponent-ok-job-sa-succursale-di-mendrisio-geneve",
+      "slug": "disponibile-ok-job-sa-succursale-di-mendrisio-1201-geneve-d0b391a1",
       "slugByLocale": {
-        "it": "disponent-ok-job-sa-succursale-di-mendrisio-geneve",
-        "en": "disponent-ok-job-sa-succursale-di-mendrisio-1201-geneve-d0b391a1",
-        "de": "disponent-ok-job-sa-succursale-di-mendrisio-1201-geneve-d0b391a1",
-        "fr": "disponent-ok-job-sa-succursale-di-mendrisio-1201-geneve-d0b391a1"
+        "fr": "disponent-ok-job-sa-succursale-di-mendrisio-1201-geneve-d0b391a1",
+        "it": "disponibile-ok-job-sa-succursale-di-mendrisio-1201-geneve-d0b391a1",
+        "en": "available-ok-job-sa-succursale-di-mendrisio-1201-geneve-d0b391a1",
+        "de": "verfugbar-ok-job-sa-succursale-di-mendrisio-1201-geneve-d0b391a1"
       },
       "slugDisambiguator": "d0b391a1",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -137,11 +137,19 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "disponent-ok-job-sa-succursale-di-mendrisio-1201-geneve-d0b391a1",
+          "disponent-ok-job-sa-succursale-di-mendrisio-geneve"
+        ],
+        "en": [
+          "disponent-ok-job-sa-succursale-di-mendrisio-1201-geneve-d0b391a1"
+        ],
+        "de": [
           "disponent-ok-job-sa-succursale-di-mendrisio-1201-geneve-d0b391a1"
         ]
       },
       "previousSlugs": [
-        "disponent-ok-job-sa-succursale-di-mendrisio-1201-geneve-d0b391a1"
+        "disponent-ok-job-sa-succursale-di-mendrisio-1201-geneve-d0b391a1",
+        "disponent-ok-job-sa-succursale-di-mendrisio-geneve"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -1597,12 +1605,12 @@
     },
     {
       "id": "okjob-ae219c05cd96",
-      "slug": "pianificatore-di-produzione-100-m-f-d-ok-job-sa-succursale-di-mendrisio-soleure-ae219c05",
+      "slug": "pianificatore-di-produzione-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-ae219c05",
       "slugByLocale": {
         "de": "produktionsplaner-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-ae219c05",
-        "it": "pianificatore-di-produzione-100-m-f-d-ok-job-sa-succursale-di-mendrisio-soleure-ae219c05",
-        "en": "production-planner-100-m-f-d-ok-job-sa-succursale-di-mendrisio-soleure-ae219c05",
-        "fr": "planificateur-de-production-100-h-f-d-ok-job-sa-succursale-di-mendrisio-soleure-ae219c05"
+        "it": "pianificatore-di-produzione-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-ae219c05",
+        "en": "production-planner-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-ae219c05",
+        "fr": "planificateur-de-production-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-ae219c05"
       },
       "slugDisambiguator": "ae219c05",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1670,17 +1678,23 @@
       "crawlerMissAt": "2026-12-21T09:04:49.489Z",
       "previousSlugsByLocale": {
         "it": [
-          "produktionsplaner-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-ae219c05"
+          "produktionsplaner-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-ae219c05",
+          "pianificatore-di-produzione-100-m-f-d-ok-job-sa-succursale-di-mendrisio-soleure-ae219c05"
         ],
         "en": [
-          "produktionsplaner-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-ae219c05"
+          "produktionsplaner-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-ae219c05",
+          "production-planner-100-m-f-d-ok-job-sa-succursale-di-mendrisio-soleure-ae219c05"
         ],
         "fr": [
-          "produktionsplaner-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-ae219c05"
+          "produktionsplaner-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-ae219c05",
+          "planificateur-de-production-100-h-f-d-ok-job-sa-succursale-di-mendrisio-soleure-ae219c05"
         ]
       },
       "previousSlugs": [
-        "produktionsplaner-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-ae219c05"
+        "produktionsplaner-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-ae219c05",
+        "pianificatore-di-produzione-100-m-f-d-ok-job-sa-succursale-di-mendrisio-soleure-ae219c05",
+        "production-planner-100-m-f-d-ok-job-sa-succursale-di-mendrisio-soleure-ae219c05",
+        "planificateur-de-production-100-h-f-d-ok-job-sa-succursale-di-mendrisio-soleure-ae219c05"
       ]
     },
     {

@@ -1595,9 +1595,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-mitarbeiter-in-logistik-100-hochdorf",
+      "slug": "collaboratore-trice-in-logistik-100-manor-ag-hochdorf",
       "slugByLocale": {
-        "it": "manor-mitarbeiter-in-logistik-100-hochdorf",
+        "it": "collaboratore-trice-in-logistik-100-manor-ag-hochdorf",
         "en": "manor-mitarbeiter-in-logistik-100-hochdorf",
         "de": "manor-mitarbeiter-in-logistik-100-hochdorf",
         "fr": "manor-mitarbeiter-in-logistik-100-hochdorf"
@@ -1630,7 +1630,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T23:18:26.745Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-24T10:34:00.052Z"
+      "firstSeenAt": "2026-08-24T10:34:00.052Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manor-mitarbeiter-in-logistik-100-hochdorf"
+        ]
+      }
     },
     {
       "title": "Collaborateur/trice supermarché (Boucherie) 80% de suite",
@@ -2039,11 +2044,11 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-floor-manager-100-lausanne",
+      "slug": "gestione-del-pavimento-100-manor-ag-lausanne",
       "slugByLocale": {
-        "it": "manor-floor-manager-100-lausanne",
+        "it": "gestione-del-pavimento-100-manor-ag-lausanne",
         "en": "manor-floor-manager-100-lausanne",
-        "de": "manor-floor-manager-100-lausanne",
+        "de": "bodenmanager-100-manor-ag-lausanne",
         "fr": "manor-floor-manager-100-lausanne"
       },
       "titleByLocale": {
@@ -2056,7 +2061,11 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "manor-floor-manager-100-lausanne-2"
+          "manor-floor-manager-100-lausanne-2",
+          "manor-floor-manager-100-lausanne"
+        ],
+        "de": [
+          "manor-floor-manager-100-lausanne"
         ]
       },
       "previousSlugs": [
@@ -4722,9 +4731,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-i-al-supermercato-epicerie-50-manor-ag-st-gallen",
+      "slug": "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt",
       "slugByLocale": {
-        "it": "collaboratore-i-al-supermercato-epicerie-50-manor-ag-st-gallen",
+        "it": "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt",
         "en": "employee-supermarket-epicerie-50-manor-ag-st-gallen-mitarbeiterin-supermarkt",
         "de": "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt",
         "fr": "mitarbeiter-dans-supermarkt-epicerie-50-manor-ag-st-gallen"
@@ -4741,14 +4750,14 @@
         "collaboratore-trice-in-supermarkt-epicerie-50-manor-ag-st-gallen-mitarbeiterin-supermarkt",
         "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen",
         "collaboratore-trice-in-supermarkt-epicerie-50-manor-ag-st-gallen",
-        "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt"
+        "collaboratore-i-al-supermercato-epicerie-50-manor-ag-st-gallen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "collaboratore-trice-in-supermarkt-epicerie-50-manor-ag-st-gallen-mitarbeiterin-supermarkt",
           "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen",
           "collaboratore-trice-in-supermarkt-epicerie-50-manor-ag-st-gallen",
-          "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt"
+          "collaboratore-i-al-supermercato-epicerie-50-manor-ag-st-gallen"
         ]
       },
       "firstSeenAt": "2026-07-07T12:11:24.549Z",
@@ -4798,9 +4807,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "dipendente-vendite-40-manor-ag-zurich",
+      "slug": "manor-mitarbeiter-in-verkauf-40-zurich",
       "slugByLocale": {
-        "it": "dipendente-vendite-40-manor-ag-zurich",
+        "it": "manor-mitarbeiter-in-verkauf-40-zurich",
         "en": "mitarbeiter-in-sales-40-manor-ag-zurich",
         "de": "manor-mitarbeiter-in-verkauf-40-zurich",
         "fr": "mitarbeiter-in-vente-40-manor-ag-zurich"
@@ -4815,12 +4824,12 @@
       "id": "manor-14565c6a4999",
       "previousSlugs": [
         "collaboratore-trice-in-vendita-40-manor-ag-zurich",
-        "manor-mitarbeiter-in-verkauf-40-zurich"
+        "dipendente-vendite-40-manor-ag-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
           "collaboratore-trice-in-vendita-40-manor-ag-zurich",
-          "manor-mitarbeiter-in-verkauf-40-zurich"
+          "dipendente-vendite-40-manor-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-09-11T13:43:49.840Z",
@@ -5262,9 +5271,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "operatore-trice-del-commercio-al-dettaglio-afc-100-manor-ag-emmen",
+      "slug": "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100",
       "slugByLocale": {
-        "it": "operatore-trice-del-commercio-al-dettaglio-afc-100-manor-ag-emmen",
+        "it": "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100",
         "en": "detailshandelsfachmann-frau-efz-100-manor-ag-emmen-detailhandelsfachmannfrau-efz-100",
         "de": "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100",
         "fr": "detailshandelsfachmann-frau-efz-100-manor-ag-emmen"
@@ -5280,13 +5289,13 @@
       "previousSlugs": [
         "manor-detailhandelsfachmann-frau-efz-100-emmen",
         "detailhandelsfachmann-frau-cfc-100-manor-ag-emmen",
-        "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100"
+        "operatore-trice-del-commercio-al-dettaglio-afc-100-manor-ag-emmen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "manor-detailhandelsfachmann-frau-efz-100-emmen",
           "detailhandelsfachmann-frau-cfc-100-manor-ag-emmen",
-          "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100"
+          "operatore-trice-del-commercio-al-dettaglio-afc-100-manor-ag-emmen"
         ]
       },
       "firstSeenAt": "2026-09-04T13:38:05.738Z",
@@ -7000,9 +7009,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "impiegato-a-in-logistica-afc-addetto-a-alla-logistica-cfp-manor-ag-mohlin",
+      "slug": "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba",
       "slugByLocale": {
-        "it": "impiegato-a-in-logistica-afc-addetto-a-alla-logistica-cfp-manor-ag-mohlin",
+        "it": "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba",
         "en": "logistics-specialist-efz-eba-manor-ag-mohlin",
         "de": "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba",
         "fr": "logisticien-ne-efz-eba-manor-ag-mohlin"
@@ -7017,12 +7026,12 @@
       "id": "manor-2d335ec48093",
       "previousSlugs": [
         "manor-logistiker-in-efz-eba-mohlin",
-        "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba"
+        "impiegato-a-in-logistica-afc-addetto-a-alla-logistica-cfp-manor-ag-mohlin"
       ],
       "previousSlugsByLocale": {
         "it": [
           "manor-logistiker-in-efz-eba-mohlin",
-          "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba"
+          "impiegato-a-in-logistica-afc-addetto-a-alla-logistica-cfp-manor-ag-mohlin"
         ]
       },
       "firstSeenAt": "2026-08-14T10:36:13.546Z",
@@ -7071,12 +7080,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-mitarbeiter-in-service-60-emmen",
+      "slug": "addetto-a-al-servizio-60-manor-ag-emmen",
       "slugByLocale": {
-        "it": "manor-mitarbeiter-in-service-60-emmen",
-        "en": "manor-mitarbeiter-in-service-60-emmen",
+        "it": "addetto-a-al-servizio-60-manor-ag-emmen",
+        "en": "service-employee-60-manor-ag-emmen",
         "de": "manor-mitarbeiter-in-service-60-emmen",
-        "fr": "manor-mitarbeiter-in-service-60-emmen"
+        "fr": "employe-e-de-service-60-manor-ag-emmen-8fea84"
       },
       "titleByLocale": {
         "it": "Addetto/a al servizio 60%",
@@ -7087,7 +7096,14 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "manor-mitarbeiter-in-service-60-emmen-2"
+          "manor-mitarbeiter-in-service-60-emmen-2",
+          "manor-mitarbeiter-in-service-60-emmen"
+        ],
+        "en": [
+          "manor-mitarbeiter-in-service-60-emmen"
+        ],
+        "fr": [
+          "manor-mitarbeiter-in-service-60-emmen"
         ]
       },
       "previousSlugs": [
@@ -7931,9 +7947,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "head-of-retail-media-100-manor-ag-basel-1a8dd4ab6a",
+      "slug": "manor-head-of-retail-media-100-basel",
       "slugByLocale": {
-        "it": "head-of-retail-media-100-manor-ag-basel-1a8dd4ab6a",
+        "it": "manor-head-of-retail-media-100-basel",
         "en": "manor-head-of-retail-media-100-basel",
         "de": "manor-head-of-retail-media-100-basel",
         "fr": "manor-head-of-retail-media-100-basel"
@@ -7966,14 +7982,14 @@
       "validThrough": "2027-01-19T23:18:26.745Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-04T13:38:05.738Z",
-      "previousSlugs": [
-        "manor-head-of-retail-media-100-basel"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "manor-head-of-retail-media-100-basel"
+          "head-of-retail-media-100-manor-ag-basel-1a8dd4ab6a"
         ]
-      }
+      },
+      "previousSlugs": [
+        "head-of-retail-media-100-manor-ag-basel-1a8dd4ab6a"
+      ]
     },
     {
       "title": "Collaborateur/trice supermarché (Epicerie) 35%",
@@ -9278,9 +9294,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-trice-alla-logistica-100-manor-ag-hochdorf",
+      "slug": "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100",
       "slugByLocale": {
-        "it": "collaboratore-trice-alla-logistica-100-manor-ag-hochdorf",
+        "it": "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100",
         "en": "staff-in-logistics-100-manor-ag-hochdorf",
         "de": "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100",
         "fr": "personnel-en-logistique-100-manor-ag-hochdorf"
@@ -9374,7 +9390,8 @@
         "manor-mitarbeiter-in-logistik-100-hochdorf-b59dd0f8",
         "manor-mitarbeiter-in-logistik-100-hochdorf-2-69a4ba25",
         "manor-mitarbeiter-in-logistik-100-hochdorf-c379e3bc",
-        "manor-mitarbeiter-in-logistik-100-hochdorf-2-a7fa249d"
+        "manor-mitarbeiter-in-logistik-100-hochdorf-2-a7fa249d",
+        "collaboratore-trice-alla-logistica-100-manor-ag-hochdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -9396,7 +9413,7 @@
           "manor-mitarbeiter-in-logistik-100-hochdorf-993df404",
           "dipendente-100-logistica-manor-ag-hochdorf",
           "collaboratore-trice-nella-logistica-100-manor-ag-hochdorf",
-          "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100"
+          "collaboratore-trice-alla-logistica-100-manor-ag-hochdorf"
         ],
         "en": [
           "manor-mitarbeiter-in-logistik-100-hochdorf",
@@ -9839,9 +9856,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "addetto-a-alle-vendite-cartoleria-accessori-60-manor-ag-thun",
+      "slug": "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie",
       "slugByLocale": {
-        "it": "addetto-a-alle-vendite-cartoleria-accessori-60-manor-ag-thun",
+        "it": "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie",
         "en": "mitarbeiter-in-sales-papeterie-accesoires-60-manor-ag-thun",
         "de": "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie",
         "fr": "mitarbeiter-in-vente-papeterie-accesoires-60-manor-ag-thun"
@@ -9856,12 +9873,12 @@
       "id": "manor-e829b05dd529",
       "previousSlugs": [
         "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun",
-        "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie"
+        "addetto-a-alle-vendite-cartoleria-accessori-60-manor-ag-thun"
       ],
       "previousSlugsByLocale": {
         "it": [
           "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun",
-          "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie"
+          "addetto-a-alle-vendite-cartoleria-accessori-60-manor-ag-thun"
         ]
       },
       "firstSeenAt": "2026-07-20T13:02:14.490Z",
@@ -9916,7 +9933,7 @@
         "it": "manor-store-manager-100-pfaffikon",
         "en": "manor-store-manager-100-pfaffikon",
         "de": "manor-store-manager-100-pfaffikon",
-        "fr": "manor-store-manager-100-pfaffikon"
+        "fr": "gestionnaire-de-magasins-100-manor-ag-pfaffikon"
       },
       "titleByLocale": {
         "it": "Store Manager 100%",
@@ -9929,6 +9946,9 @@
       "previousSlugsByLocale": {
         "it": [
           "manor-store-manager-100-pfaffikon-2"
+        ],
+        "fr": [
+          "manor-store-manager-100-pfaffikon"
         ]
       },
       "previousSlugs": [
@@ -10362,9 +10382,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "operatore-logistico-afc-cfp-100-manor-ag-hochdorf",
+      "slug": "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100",
       "slugByLocale": {
-        "it": "operatore-logistico-afc-cfp-100-manor-ag-hochdorf",
+        "it": "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100",
         "en": "logistician-efz-eba-100-manor-ag-hochdorf",
         "de": "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100",
         "fr": "logistiker-dans-efz-eba-100-manor-ag-hochdorf"
@@ -10380,13 +10400,13 @@
       "previousSlugs": [
         "manor-logistiker-in-efz-eba-100-hochdorf",
         "logistiker-in-cfc-afp-100-manor-ag-hochdorf",
-        "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100"
+        "operatore-logistico-afc-cfp-100-manor-ag-hochdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
           "manor-logistiker-in-efz-eba-100-hochdorf",
           "logistiker-in-cfc-afp-100-manor-ag-hochdorf",
-          "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100"
+          "operatore-logistico-afc-cfp-100-manor-ag-hochdorf"
         ]
       },
       "firstSeenAt": "2026-08-24T22:01:54.783Z",
@@ -10967,9 +10987,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-koch-kochin-100-emmen",
+      "slug": "cucinare-cucinare-100-manor-ag-emmen-70124f",
       "slugByLocale": {
-        "it": "manor-koch-kochin-100-emmen",
+        "it": "cucinare-cucinare-100-manor-ag-emmen-70124f",
         "en": "manor-koch-kochin-100-emmen",
         "de": "manor-koch-kochin-100-emmen",
         "fr": "manor-koch-kochin-100-emmen"
@@ -10983,7 +11003,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "manor-koch-kochin-100-emmen-2"
+          "manor-koch-kochin-100-emmen-2",
+          "manor-koch-kochin-100-emmen"
         ]
       },
       "previousSlugs": [
@@ -11332,11 +11353,11 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-boulanger-ere-100-monthey",
+      "slug": "pane-orecchie-100-manor-ag-monthey",
       "slugByLocale": {
-        "it": "manor-boulanger-ere-100-monthey",
-        "en": "manor-boulanger-ere-100-monthey",
-        "de": "manor-boulanger-ere-100-monthey",
+        "it": "pane-orecchie-100-manor-ag-monthey",
+        "en": "baker-ear-100-manor-ag-monthey",
+        "de": "backer-ohr-100-manor-ag-monthey",
         "fr": "manor-boulanger-ere-100-monthey"
       },
       "titleByLocale": {
@@ -11348,7 +11369,14 @@
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
-          "manor-boulanger-ere-100-monthey-2"
+          "manor-boulanger-ere-100-monthey-2",
+          "manor-boulanger-ere-100-monthey"
+        ],
+        "en": [
+          "manor-boulanger-ere-100-monthey"
+        ],
+        "de": [
+          "manor-boulanger-ere-100-monthey"
         ]
       },
       "previousSlugs": [

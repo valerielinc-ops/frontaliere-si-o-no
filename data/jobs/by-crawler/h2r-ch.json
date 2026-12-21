@@ -5,11 +5,11 @@
   "jobs": [
     {
       "id": "h2r-ch-cbc119710b57",
-      "slug": "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "plasterer-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "plasterer-m-f-h2r-sa-2000-neuchatel",
         "en": "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch",
+        "de": "gipser-m-w-h2r-sa-2000-neuchatel",
         "fr": "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -70,15 +70,23 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.096Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-e542b3cd715f",
-      "slug": "aide-installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "aiuto-installatore-sanitario-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "aide-installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "aide-installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "aide-installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "aiuto-installatore-sanitario-m-f-h2r-sa-2000-neuchatel",
+        "en": "help-sanitary-installer-m-f-h2r-sa-2000-neuchatel",
+        "de": "hilfe-sanitarinstallation-m-w-h2r-sa-2000-neuchatel",
         "fr": "aide-installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -139,15 +147,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.095Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "aide-installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "aide-installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-275e18db695c",
-      "slug": "op-233-rateur-en-horlogerie-d-233-partement-d-233-coration-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "operatore-orologio-dipartimento-decorativo-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "op-233-rateur-en-horlogerie-d-233-partement-d-233-coration-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "op-233-rateur-en-horlogerie-d-233-partement-d-233-coration-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "op-233-rateur-en-horlogerie-d-233-partement-d-233-coration-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "operatore-orologio-dipartimento-decorativo-m-f-h2r-sa-2000-neuchatel",
+        "en": "clock-operator-decorative-department-m-f-h2r-sa-2000-neuchatel",
+        "de": "uhrenbetreiber-dekorationsabteilung-m-w-h2r-sa-2000-neuchatel",
         "fr": "op-233-rateur-en-horlogerie-d-233-partement-d-233-coration-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -208,15 +227,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.095Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "op-233-rateur-en-horlogerie-d-233-partement-d-233-coration-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "op-233-rateur-en-horlogerie-d-233-partement-d-233-coration-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "op-233-rateur-en-horlogerie-d-233-partement-d-233-coration-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-f5bb2541c7e6",
-      "slug": "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "bancomat-cfc-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "bancomat-cfc-m-f-h2r-sa-2000-neuchatel",
+        "en": "workshop-carpenter-cfc-m-f-h2r-sa-2000-neuchatel",
+        "de": "werkstatt-schreiner-cfc-m-w-h2r-sa-2000-neuchatel",
         "fr": "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -277,15 +307,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.095Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-f2eb7ea59976",
-      "slug": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "pittura-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "pittura-m-f-h2r-sa-2000-neuchatel",
+        "en": "painter-m-f-h2r-sa-2000-neuchatel",
+        "de": "maler-m-w-h2r-sa-2000-neuchatel",
         "fr": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -346,15 +387,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.094Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-8374bf774c3c",
-      "slug": "b-251-cheron-paysagiste-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "logger-landscaper-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "b-251-cheron-paysagiste-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "logger-landscaper-m-f-h2r-sa-2000-neuchatel",
         "en": "b-251-cheron-paysagiste-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "b-251-cheron-paysagiste-h-f-2000-neuchatel-h2r-ch-ch",
+        "de": "logger-landscaper-m-w-h2r-sa-2000-neuchatel",
         "fr": "b-251-cheron-paysagiste-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -415,15 +467,23 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.094Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "b-251-cheron-paysagiste-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "b-251-cheron-paysagiste-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-10a94d93cb03",
-      "slug": "installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "installatore-sanitario-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "installatore-sanitario-m-f-h2r-sa-2000-neuchatel",
+        "en": "m-f-sanitary-installer-h2r-sa-2000-neuchatel",
+        "de": "sanitarinstallateur-m-w-h2r-sa-2000-neuchatel",
         "fr": "installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -484,15 +544,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.093Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "installateur-sanitaire-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-d7718aeaab6b",
-      "slug": "menuisier-sp-233-cialiste-cuisine-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "carpenter-specialista-cucina-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "menuisier-sp-233-cialiste-cuisine-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "menuisier-sp-233-cialiste-cuisine-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "menuisier-sp-233-cialiste-cuisine-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "carpenter-specialista-cucina-m-f-h2r-sa-2000-neuchatel",
+        "en": "carpenter-kitchen-specialist-m-f-h2r-sa-2000-neuchatel",
+        "de": "zimmermann-kuchenspezialist-m-w-h2r-sa-2000-neuchatel",
         "fr": "menuisier-sp-233-cialiste-cuisine-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -553,15 +624,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.093Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "menuisier-sp-233-cialiste-cuisine-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "menuisier-sp-233-cialiste-cuisine-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "menuisier-sp-233-cialiste-cuisine-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-864452b31415",
-      "slug": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "carpenter-di-installazione-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "carpenter-di-installazione-m-f-h2r-sa-2000-neuchatel",
+        "en": "installation-carpenter-m-f-h2r-sa-2000-neuchatel",
+        "de": "installation-schreiner-m-w-h2r-sa-2000-neuchatel",
         "fr": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -622,15 +704,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.092Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-5a1881fa204f",
-      "slug": "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "mason-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "mason-m-f-h2r-sa-2000-neuchatel",
         "en": "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch",
+        "de": "maurer-m-w-h2r-sa-2000-neuchatel",
         "fr": "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -691,15 +784,23 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.091Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-076f4f60b929",
-      "slug": "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "ferrantier-cfc-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "ferrantier-cfc-m-f-h2r-sa-2000-neuchatel",
         "en": "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+        "de": "ferrantier-cfc-m-w-h2r-sa-2000-neuchatel",
         "fr": "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -760,15 +861,23 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.091Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-d13ac8255402",
-      "slug": "op-233-rateur-r-233-gleur-2000-neuchatel-h2r-ch-ch",
+      "slug": "operatore-regolatore-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "op-233-rateur-r-233-gleur-2000-neuchatel-h2r-ch-ch",
-        "en": "op-233-rateur-r-233-gleur-2000-neuchatel-h2r-ch-ch",
-        "de": "op-233-rateur-r-233-gleur-2000-neuchatel-h2r-ch-ch",
+        "it": "operatore-regolatore-h2r-sa-2000-neuchatel",
+        "en": "operator-regulator-h2r-sa-2000-neuchatel",
+        "de": "betreiber-regulierer-h2r-sa-2000-neuchatel",
         "fr": "op-233-rateur-r-233-gleur-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -829,15 +938,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.090Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "op-233-rateur-r-233-gleur-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "op-233-rateur-r-233-gleur-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "op-233-rateur-r-233-gleur-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-90e1fcc123f0",
-      "slug": "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "ingegnere-resistente-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "ingegnere-resistente-m-f-h2r-sa-2000-neuchatel",
+        "en": "heavy-duty-engineer-m-f-h2r-sa-2000-neuchatel",
+        "de": "hochleistungsingenieur-m-w-h2r-sa-2000-neuchatel",
         "fr": "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -898,15 +1018,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.090Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-3e95f95e829b",
-      "slug": "carrossier-t-244-lier-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "trooper-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "carrossier-t-244-lier-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "trooper-m-f-h2r-sa-2000-neuchatel",
         "en": "carrossier-t-244-lier-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "carrossier-t-244-lier-h-f-2000-neuchatel-h2r-ch-ch",
+        "de": "soldat-m-w-h2r-sa-2000-neuchatel",
         "fr": "carrossier-t-244-lier-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -967,15 +1098,23 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.089Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "carrossier-t-244-lier-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "carrossier-t-244-lier-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-ca31a6d962f6",
-      "slug": "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch",
+      "slug": "cfc-elettricista-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch",
-        "en": "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch",
-        "de": "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch",
+        "it": "cfc-elettricista-h2r-sa-2000-neuchatel",
+        "en": "cfc-electrician-h2r-sa-2000-neuchatel",
+        "de": "cfc-elektriker-h2r-sa-2000-neuchatel",
         "fr": "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -1036,15 +1175,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.089Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-e54c97c39618",
-      "slug": "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "driver-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "driver-m-f-h2r-sa-2000-neuchatel",
         "en": "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch",
+        "de": "fahrer-m-w-h2r-sa-2000-neuchatel",
         "fr": "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -1105,15 +1255,23 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.088Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-c6b71f6d3dcd",
-      "slug": "installateur-sanitaire-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "installatore-sanitario-cfc-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "installateur-sanitaire-cfc-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "installateur-sanitaire-cfc-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "installateur-sanitaire-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "installatore-sanitario-cfc-m-f-h2r-sa-2000-neuchatel",
+        "en": "cfc-m-f-sanitary-installer-h2r-sa-2000-neuchatel",
+        "de": "cfc-sanitarinstallateur-m-w-h2r-sa-2000-neuchatel",
         "fr": "installateur-sanitaire-cfc-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -1174,15 +1332,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.087Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "installateur-sanitaire-cfc-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "installateur-sanitaire-cfc-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "installateur-sanitaire-cfc-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-cbe25222c465",
-      "slug": "electroplaste-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "electroplast-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "electroplaste-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "electroplast-m-f-h2r-sa-2000-neuchatel",
         "en": "electroplaste-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "electroplaste-h-f-2000-neuchatel-h2r-ch-ch",
+        "de": "elektroplastik-m-w-h2r-sa-2000-neuchatel",
         "fr": "electroplaste-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -1243,15 +1412,23 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.087Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "electroplaste-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "electroplaste-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-3de99ec297be",
-      "slug": "contr-244-leur-qualit-233-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "controllo-qualita-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "contr-244-leur-qualit-233-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "contr-244-leur-qualit-233-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "contr-244-leur-qualit-233-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "controllo-qualita-m-f-h2r-sa-2000-neuchatel",
+        "en": "quality-controller-m-f-h2r-sa-2000-neuchatel",
+        "de": "qualitatskontroller-m-w-h2r-sa-2000-neuchatel",
         "fr": "contr-244-leur-qualit-233-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -1312,15 +1489,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.086Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "contr-244-leur-qualit-233-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "contr-244-leur-qualit-233-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "contr-244-leur-qualit-233-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-c3db31638344",
-      "slug": "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "driver-di-lavoro-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "driver-di-lavoro-m-f-h2r-sa-2000-neuchatel",
+        "en": "work-driver-m-f-h2r-sa-2000-neuchatel",
+        "de": "fahrer-m-w-h2r-sa-2000-neuchatel-42be12",
         "fr": "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -1381,15 +1569,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.085Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-74effb2aab4d",
-      "slug": "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "direttore-di-produzione-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "direttore-di-produzione-m-f-h2r-sa-2000-neuchatel",
+        "en": "production-manager-m-f-h2r-sa-2000-neuchatel",
+        "de": "produktionsleiter-m-w-h2r-sa-2000-neuchatel",
         "fr": "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -1450,15 +1649,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.085Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-aa0d6b7bf8cd",
-      "slug": "machiniste-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "macchinista-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "machiniste-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "machiniste-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "machiniste-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "macchinista-m-f-h2r-sa-2000-neuchatel",
+        "en": "machinist-m-f-h2r-sa-2000-neuchatel",
+        "de": "maschinist-m-w-h2r-sa-2000-neuchatel",
         "fr": "machiniste-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -1519,15 +1729,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.083Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "machiniste-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "machiniste-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "machiniste-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-584fcf738067",
-      "slug": "manoeurvre-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "manoeuvrevre-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "manoeurvre-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "manoeuvrevre-m-f-h2r-sa-2000-neuchatel",
         "en": "manoeurvre-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "manoeurvre-h-f-2000-neuchatel-h2r-ch-ch",
+        "de": "manuskript-m-w-h2r-sa-2000-neuchatel",
         "fr": "manoeurvre-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -1588,15 +1809,23 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.083Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "manoeurvre-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "manoeurvre-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-04e22e1a52f8",
-      "slug": "contrema-238-tre-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "foreman-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "contrema-238-tre-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "foreman-m-f-h2r-sa-2000-neuchatel",
         "en": "contrema-238-tre-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "contrema-238-tre-h-f-2000-neuchatel-h2r-ch-ch",
+        "de": "vorarbeiter-m-w-h2r-sa-2000-neuchatel",
         "fr": "contrema-238-tre-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -1657,15 +1886,23 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.082Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "contrema-238-tre-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "contrema-238-tre-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-88c028188e2f",
-      "slug": "technicien-de-m-233-thodes-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "metodo-tecnico-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "technicien-de-m-233-thodes-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "technicien-de-m-233-thodes-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "technicien-de-m-233-thodes-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "metodo-tecnico-m-f-h2r-sa-2000-neuchatel",
+        "en": "method-technician-m-f-h2r-sa-2000-neuchatel",
+        "de": "methodentechniker-m-w-h2r-sa-2000-neuchatel",
         "fr": "technicien-de-m-233-thodes-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -1726,15 +1963,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.081Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-de-m-233-thodes-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "technicien-de-m-233-thodes-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "technicien-de-m-233-thodes-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-d0715060aa5b",
-      "slug": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch-2",
+      "slug": "carpenter-di-installazione-m-f-h2r-sa-2000-neuchatel-2319e9",
       "slugByLocale": {
-        "it": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch-2",
-        "en": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch-2",
-        "de": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch-2",
+        "it": "carpenter-di-installazione-m-f-h2r-sa-2000-neuchatel-2319e9",
+        "en": "installation-carpenter-m-f-h2r-sa-2000-neuchatel-2319e9",
+        "de": "installation-schreiner-m-w-h2r-sa-2000-neuchatel-2319e9",
         "fr": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch-s2tbwv"
       },
       "company": "H2R SA",
@@ -1797,21 +2045,31 @@
       "validThrough": "2027-03-20T23:01:43.080Z",
       "validThroughSource": "last-observed-window",
       "previousSlugs": [
-        "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch"
+        "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch",
+        "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch-2"
       ],
       "previousSlugsByLocale": {
         "fr": [
           "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "it": [
+          "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch-2"
+        ],
+        "en": [
+          "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch-2"
+        ],
+        "de": [
+          "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch-2"
         ]
       }
     },
     {
       "id": "h2r-ch-1c42fb315fc3",
-      "slug": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch-2",
+      "slug": "pittura-m-f-h2r-sa-2000-neuchatel-8d9614",
       "slugByLocale": {
-        "it": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch-2",
-        "en": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch-2",
-        "de": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch-2",
+        "it": "pittura-m-f-h2r-sa-2000-neuchatel-8d9614",
+        "en": "painter-m-f-h2r-sa-2000-neuchatel-8d9614",
+        "de": "maler-m-w-h2r-sa-2000-neuchatel-8d9614",
         "fr": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch-s2tbxi"
       },
       "company": "H2R SA",
@@ -1874,21 +2132,31 @@
       "validThrough": "2027-03-20T23:01:43.079Z",
       "validThroughSource": "last-observed-window",
       "previousSlugs": [
-        "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch"
+        "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch",
+        "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch-2"
       ],
       "previousSlugsByLocale": {
         "fr": [
           "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "it": [
+          "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch-2"
+        ],
+        "en": [
+          "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch-2"
+        ],
+        "de": [
+          "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch-2"
         ]
       }
     },
     {
       "id": "h2r-ch-6bb403a6731c",
-      "slug": "logisticien-op-233-rationnel-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "logistica-operativa-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "logisticien-op-233-rationnel-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "logisticien-op-233-rationnel-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "logisticien-op-233-rationnel-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "logistica-operativa-m-f-h2r-sa-2000-neuchatel",
+        "en": "operational-logistician-m-f-h2r-sa-2000-neuchatel",
+        "de": "betriebslogistiker-m-w-h2r-sa-2000-neuchatel",
         "fr": "logisticien-op-233-rationnel-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -1949,15 +2217,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.079Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "logisticien-op-233-rationnel-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "logisticien-op-233-rationnel-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "logisticien-op-233-rationnel-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-e0fdd45b90da",
-      "slug": "m-233-canicien-faiseur-d-39-233-tampes-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "produttore-di-francobolli-m-f-meccanico-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "m-233-canicien-faiseur-d-39-233-tampes-h-f-2000-neuchatel-h2r-ch-ch",
-        "en": "m-233-canicien-faiseur-d-39-233-tampes-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "m-233-canicien-faiseur-d-39-233-tampes-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "produttore-di-francobolli-m-f-meccanico-h2r-sa-2000-neuchatel",
+        "en": "mechanic-m-f-stamp-maker-h2r-sa-2000-neuchatel",
+        "de": "mechanischer-m-w-stempelhersteller-h2r-sa-2000-neuchatel",
         "fr": "m-233-canicien-faiseur-d-39-233-tampes-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -2018,15 +2297,26 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.077Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "m-233-canicien-faiseur-d-39-233-tampes-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "en": [
+          "m-233-canicien-faiseur-d-39-233-tampes-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "m-233-canicien-faiseur-d-39-233-tampes-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-aba672d4ba0a",
-      "slug": "menuisier-h-f-2000-neuchatel-h2r-ch-ch",
+      "slug": "carpenter-m-f-h2r-sa-2000-neuchatel",
       "slugByLocale": {
-        "it": "menuisier-h-f-2000-neuchatel-h2r-ch-ch",
+        "it": "carpenter-m-f-h2r-sa-2000-neuchatel",
         "en": "menuisier-h-f-2000-neuchatel-h2r-ch-ch",
-        "de": "menuisier-h-f-2000-neuchatel-h2r-ch-ch",
+        "de": "zimmermann-m-w-h2r-sa-2000-neuchatel",
         "fr": "menuisier-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
@@ -2087,7 +2377,15 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.074Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "menuisier-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "menuisier-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     }
   ]
 }

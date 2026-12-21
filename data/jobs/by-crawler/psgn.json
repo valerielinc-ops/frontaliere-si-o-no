@@ -342,12 +342,12 @@
     },
     {
       "id": "psgn-9cfffd5a53bf",
-      "slug": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+      "slug": "infermiere-a-diplomato-a-sss-sup-psychiatrie-st-gallen-wil-sg",
       "slugByLocale": {
-        "it": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-        "en": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "it": "infermiere-a-diplomato-a-sss-sup-psychiatrie-st-gallen-wil-sg",
+        "en": "qualified-nurse-hf-fh-psychiatrie-st-gallen-wil-sg",
         "de": "dipl-pflegefachperson-hf-fh-psgn-pfafers",
-        "fr": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "fr": "infirmier-ere-diplome-e-es-hes-psychiatrie-st-gallen-wil-sg"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -397,13 +397,21 @@
         "it": [
           "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
           "dipl-pflegefachperson-hf-fh-psgn-pfafers",
-          "dipl-pflegefachperson-hf-fh-psgn-wil-sg"
+          "dipl-pflegefachperson-hf-fh-psgn-wil-sg",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers",
-        "dipl-pflegefachperson-hf-fh-psgn-wil-sg"
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg",
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
       ],
       "firstSeenAt": "2026-09-21T15:58:38.959Z",
       "salaryMin": 81500,
@@ -426,12 +434,12 @@
     },
     {
       "id": "psgn-c9ac94354624",
-      "slug": "fachverantwortliche-fachverantwortlicher-pflege-psychiatrie-st-gallen-pfafers",
+      "slug": "responsabile-specializzata-responsabile-specializzato-in-assistenza-infermieristica-psychiatrie-st-gallen-wil-sg",
       "slugByLocale": {
-        "it": "fachverantwortliche-fachverantwortlicher-pflege-psychiatrie-st-gallen-pfafers",
-        "en": "fachverantwortliche-fachverantwortlicher-pflege-psychiatrie-st-gallen-pfafers",
+        "it": "responsabile-specializzata-responsabile-specializzato-in-assistenza-infermieristica-psychiatrie-st-gallen-wil-sg",
+        "en": "nursing-subject-matter-specialist-nursing-subject-matter-specialist-psychiatrie-st-gallen-wil-sg",
         "de": "fachverantwortliche-fachverantwortlicher-pflege-psgn-pfafers",
-        "fr": "fachverantwortliche-fachverantwortlicher-pflege-psychiatrie-st-gallen-pfafers"
+        "fr": "responsable-specialisee-responsable-specialise-en-soins-psychiatrie-st-gallen-wil-sg"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -481,12 +489,20 @@
         ],
         "it": [
           "fachverantwortliche-fachverantwortlicher-pflege-psgn-pfafers",
-          "fachverantwortliche-fachverantwortlicher-pflege-psgn-wil-sg"
+          "fachverantwortliche-fachverantwortlicher-pflege-psgn-wil-sg",
+          "fachverantwortliche-fachverantwortlicher-pflege-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "fachverantwortliche-fachverantwortlicher-pflege-psychiatrie-st-gallen-pfafers"
+        ],
+        "fr": [
+          "fachverantwortliche-fachverantwortlicher-pflege-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
         "fachverantwortliche-fachverantwortlicher-pflege-psgn-pfafers",
-        "fachverantwortliche-fachverantwortlicher-pflege-psgn-wil-sg"
+        "fachverantwortliche-fachverantwortlicher-pflege-psgn-wil-sg",
+        "fachverantwortliche-fachverantwortlicher-pflege-psychiatrie-st-gallen-pfafers"
       ],
       "firstSeenAt": "2026-12-18T01:01:30.124Z",
       "salaryMin": 110500,

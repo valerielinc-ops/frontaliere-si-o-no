@@ -2979,7 +2979,7 @@
       "slugByLocale": {
         "it": "assistente-falegname-montaggio-e-allestimento-di-interni-stellentreff-ag-herisau",
         "en": "cabinetmaking-assistant-for-installation-and-interior-fit-out-stellentreff-ag-herisau",
-        "de": "schreinerpraktiker-in-fur-montage-und-innenausbau-herisau-appenzell-ausserrhoden",
+        "de": "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau",
         "fr": "praticien-ne-en-menuiserie-pour-le-montage-et-l-amenagement-interieur-stellentreff-ag-herisau"
       },
       "company": "Stellentreff AG",
@@ -3024,7 +3024,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau"
+          "schreinerpraktiker-in-fur-montage-und-innenausbau-herisau-appenzell-ausserrhoden"
         ],
         "it": [
           "schreinerpraktiker-in-fur-montage-und-innenausbau-herisau-appenzell-ausserrhoden",
@@ -7938,12 +7938,12 @@
     },
     {
       "id": "stellentreff-aff54dfef928",
-      "slug": "schreiner-in-responsabile-di-progetto-per-fensterprojekte-stellentreff-ag-luzern",
+      "slug": "falegname-responsabile-di-progetto-per-progetti-di-finestre-stellentreff-ag-luzern",
       "slugByLocale": {
         "de": "schreiner-in-projektleiter-in-fur-fensterprojekte-luzern-luzern-stellentreff-ch",
-        "it": "schreiner-in-responsabile-di-progetto-per-fensterprojekte-stellentreff-ag-luzern",
-        "en": "schreiner-in-projektleiter-in-fur-fensterprojekte-luzern-luzern-stellentreff-ch",
-        "fr": "schreiner-in-projektleiter-in-fur-fensterprojekte-luzern-luzern-stellentreff-ch"
+        "it": "falegname-responsabile-di-progetto-per-progetti-di-finestre-stellentreff-ag-luzern",
+        "en": "carpenter-project-manager-for-window-projects-stellentreff-ag-luzern-luzern",
+        "fr": "menuisier-ere-chef-fe-de-projet-pour-des-projets-de-fenetres-stellentreff-ag-luzern-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -7996,29 +7996,29 @@
         "menuisier-iere-responsable-de-projet-pour-projets-de-fenetres-stellentreff-ag-luzern-luzern",
         "schreiner-in-project-manager-fur-fensterprojekte-stellentreff-ag-luzern-luzern",
         "schreiner-in-chef-de-projet-fur-fensterprojekte-stellentreff-ag-luzern-luzern",
-        "falegname-responsabile-di-progetto-per-progetti-di-finestre-stellentreff-ag-luzern",
-        "carpenter-project-manager-for-window-projects-stellentreff-ag-luzern-luzern",
         "menuisier-iere-chef-fe-de-projet-pour-des-projets-de-fenetres-stellentreff-ag-luzern-luzern",
-        "schreiner-in-projektleiter-in-fur-fensterprojekte-luzern-luzern-stellentreff-ch"
+        "schreiner-in-projektleiter-in-fur-fensterprojekte-luzern-luzern-stellentreff-ch",
+        "schreiner-in-responsabile-di-progetto-per-fensterprojekte-stellentreff-ag-luzern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "falegname-responsabile-di-progetto-per-progetti-di-finestre-stellentreff-ag-luzern-luzern-ec8f0e",
           "falegname-a-responsabile-di-progetto-per-progetti-di-finestre-stellentreff-ag-luzern-luzern",
-          "falegname-responsabile-di-progetto-per-progetti-di-finestre-stellentreff-ag-luzern",
-          "schreiner-in-projektleiter-in-fur-fensterprojekte-luzern-luzern-stellentreff-ch"
+          "schreiner-in-projektleiter-in-fur-fensterprojekte-luzern-luzern-stellentreff-ch",
+          "schreiner-in-responsabile-di-progetto-per-fensterprojekte-stellentreff-ag-luzern"
         ],
         "en": [
           "carpenter-window-project-manager-stellentreff-ag-luzern",
           "schreiner-in-project-manager-fur-fensterprojekte-stellentreff-ag-luzern-luzern",
-          "carpenter-project-manager-for-window-projects-stellentreff-ag-luzern-luzern"
+          "schreiner-in-projektleiter-in-fur-fensterprojekte-luzern-luzern-stellentreff-ch"
         ],
         "fr": [
           "menuisier-iere-chef-fe-de-projet-pour-projets-de-fenetres-stellentreff-ag-luzern-luzern",
           "menuisier-ere-responsable-de-projet-pour-les-projets-de-fenetres-stellentreff-ag-luzern",
           "menuisier-iere-responsable-de-projet-pour-projets-de-fenetres-stellentreff-ag-luzern-luzern",
           "schreiner-in-chef-de-projet-fur-fensterprojekte-stellentreff-ag-luzern-luzern",
-          "menuisier-iere-chef-fe-de-projet-pour-des-projets-de-fenetres-stellentreff-ag-luzern-luzern"
+          "menuisier-iere-chef-fe-de-projet-pour-des-projets-de-fenetres-stellentreff-ag-luzern-luzern",
+          "schreiner-in-projektleiter-in-fur-fensterprojekte-luzern-luzern-stellentreff-ch"
         ]
       },
       "salaryMin": 107000,
@@ -14909,7 +14909,7 @@
       "slugByLocale": {
         "it": "meccanico-a-polimeccanico-a-per-la-manutenzione-degli-impianti-di-produzione-stellentreff-ag-frauenfeld",
         "en": "polymechanic-for-maintenance-of-production-equipment-stellentreff-ag-frauenfeld",
-        "de": "polymechaniker-in-fur-instandhaltung-von-produktionsanlagen-frauenfeld-thurgau",
+        "de": "polymechaniker-in-fur-instandhaltung-von-produktionsanlagen-stellentreff-ag-frauenfeld",
         "fr": "polymecanicien-ne-pour-la-maintenance-des-installations-de-production-stellentreff-ag-frauenfeld"
       },
       "company": "Stellentreff AG",
@@ -14954,7 +14954,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-fur-instandhaltung-von-produktionsanlagen-stellentreff-ag-frauenfeld"
+          "polymechaniker-in-fur-instandhaltung-von-produktionsanlagen-frauenfeld-thurgau"
         ],
         "it": [
           "polymechaniker-in-fur-instandhaltung-von-produktionsanlagen-frauenfeld-thurgau",
@@ -17293,7 +17293,7 @@
       "slugByLocale": {
         "it": "meccanico-a-polimeccanico-a-capo-team-della-preparazione-del-lavoro-e-vice-responsabile-operativo-stellentreff-ag",
         "en": "polymechanic-team-leader-work-preparation-avor-and-deputy-operations-manager-stellentreff-ag-munchwilen-tg",
-        "de": "polymechaniker-in-teamleiter-avor-und-stv-betriebsleitung-munchwilen-tg-thurgau",
+        "de": "polymechaniker-in-teamleiter-avor-und-stv-betriebsleitung-stellentreff-ag-munchwilen-tg",
         "fr": "polymecanicien-ne-chef-fe-d-equipe-de-preparation-du-travail-et-adjoint-e-a-la-direction-d-exploitation-stellentreff-ag"
       },
       "company": "Stellentreff AG",
@@ -17338,7 +17338,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-teamleiter-avor-und-stv-betriebsleitung-stellentreff-ag-munchwilen-tg"
+          "polymechaniker-in-teamleiter-avor-und-stv-betriebsleitung-munchwilen-tg-thurgau"
         ],
         "it": [
           "polymechaniker-in-teamleiter-avor-und-stv-betriebsleitung-munchwilen-tg-thurgau",
@@ -18070,7 +18070,7 @@
       "slugByLocale": {
         "it": "polimeccanico-assemblaggio-per-assemblaggio-meccanico-internazionale-stellentreff-ag-weinfelden",
         "en": "polymechanic-assembly-for-machine-assembly-international-stellentreff-ag-weinfelden",
-        "de": "polymechaniker-in-montage-fur-maschinenmontage-international-weinfelden-thurgau",
+        "de": "polymechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden",
         "fr": "polymecanique-assemblage-pour-assemblage-de-machines-international-stellentreff-ag-weinfelden"
       },
       "company": "Stellentreff AG",
@@ -18115,7 +18115,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden"
+          "polymechaniker-in-montage-fur-maschinenmontage-international-weinfelden-thurgau"
         ],
         "it": [
           "polymechaniker-in-montage-fur-maschinenmontage-international-weinfelden-thurgau",
@@ -26323,8 +26323,8 @@
       "slugByLocale": {
         "de": "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch",
         "it": "metallbauer-in-teamleiter-in-per-fassaden-e-stahlbau-stellentreff-ag-luzern",
-        "en": "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch",
-        "fr": "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch"
+        "en": "metalworker-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern",
+        "fr": "constructeur-trice-metallique-chef-fe-d-equipe-pour-la-construction-de-facades-et-de-structures-metalliques-stellentreff"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -26373,7 +26373,6 @@
         "metalworker-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern-202018",
         "metallier-ere-chef-fe-d-equipe-pour-la-construction-de-facades-et-de-structures-metalliques-stellentreff-ag-luzern",
         "carpentiere-a-metallico-a-caposquadra-per-facciate-e-costruzioni-in-acciaio-stellentreff-ag-luzern-luzern",
-        "metalworker-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern",
         "constructeur-rice-metallique-chef-fe-d-equipe-pour-la-construction-de-facades-et-de-structures-en-acier-stellentreff-ag",
         "carpentiere-metallico-a-caposquadra-per-costruzioni-di-facciate-e-strutture-in-acciaio-stellentreff-ag-luzern-luzern",
         "metal-fabricator-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern",
@@ -26389,13 +26388,14 @@
         ],
         "en": [
           "metalworker-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern-202018",
-          "metalworker-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern",
-          "metal-fabricator-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern"
+          "metal-fabricator-team-leader-for-facade-and-steel-construction-stellentreff-ag-luzern-luzern",
+          "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch"
         ],
         "fr": [
           "metallier-ere-chef-fe-d-equipe-pour-la-construction-de-facades-et-de-structures-metalliques-stellentreff-ag-luzern",
           "constructeur-rice-metallique-chef-fe-d-equipe-pour-la-construction-de-facades-et-de-structures-en-acier-stellentreff-ag",
-          "constructeur-trice-metallique-chef-fe-d-equipe-en-facades-et-construction-metallique-stellentreff-ag-luzern-luzern"
+          "constructeur-trice-metallique-chef-fe-d-equipe-en-facades-et-construction-metallique-stellentreff-ag-luzern-luzern",
+          "metallbauer-in-teamleiter-in-fur-fassaden-und-stahlbau-luzern-luzern-stellentreff-ch"
         ]
       },
       "salaryMin": 69500,
@@ -26589,7 +26589,7 @@
       "slugByLocale": {
         "it": "carpentiere-a-metallico-a-responsabile-di-progetto-per-progetti-edilizi-complessi-stellentreff-ag-willisau-luzern",
         "en": "metalworker-project-manager-for-demanding-construction-projects-stellentreff-ag-willisau-luzern",
-        "de": "metallbauer-in-projektleiter-in-fur-anspruchsvolle-bauprojekte-willisau-luzern",
+        "de": "metallbauer-in-projektleiter-in-fur-anspruchsvolle-bauprojekte-stellentreff-ag-willisau",
         "fr": "constructeur-constructrice-metallique-chef-cheffe-de-projet-pour-des-projets-de-construction-exigeants-stellentreff-ag"
       },
       "company": "Stellentreff AG",
@@ -26634,7 +26634,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-projektleiter-in-fur-anspruchsvolle-bauprojekte-stellentreff-ag-willisau"
+          "metallbauer-in-projektleiter-in-fur-anspruchsvolle-bauprojekte-willisau-luzern"
         ],
         "it": [
           "metallbauer-in-projektleiter-in-fur-anspruchsvolle-bauprojekte-willisau-luzern",
@@ -26649,8 +26649,7 @@
       },
       "previousSlugs": [
         "metallbauer-in-projektleiter-in-fur-anspruchsvolle-bauprojekte-willisau-luzern",
-        "metallbauer-in-responsabile-di-progetto-per-anspruchsvolle-bauprojekte-stellentreff-ag-willisau",
-        "metallbauer-in-projektleiter-in-fur-anspruchsvolle-bauprojekte-stellentreff-ag-willisau"
+        "metallbauer-in-responsabile-di-progetto-per-anspruchsvolle-bauprojekte-stellentreff-ag-willisau"
       ],
       "firstSeenAt": "2026-12-16T22:55:38.584Z",
       "salaryMin": 96000,
@@ -31525,7 +31524,7 @@
       "slugByLocale": {
         "it": "progettista-60-80-stellentreff-ag-meilen",
         "en": "design-engineer-60-80-stellentreff-ag-meilen-zurich",
-        "de": "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch",
+        "de": "konstrukteur-in-60-80-stellentreff-ag-meilen",
         "fr": "constructeur-trice-60-80-stellentreff-ag-meilen-zurich"
       },
       "company": "Stellentreff AG",
@@ -31570,7 +31569,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "konstrukteur-in-60-80-stellentreff-ag-meilen"
+          "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch"
         ],
         "it": [
           "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch",
@@ -31585,8 +31584,7 @@
       },
       "previousSlugs": [
         "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch",
-        "progettista-60-80-stellentreff-ag-meilen-zurich",
-        "konstrukteur-in-60-80-stellentreff-ag-meilen"
+        "progettista-60-80-stellentreff-ag-meilen-zurich"
       ],
       "firstSeenAt": "2026-12-02T15:21:05.514Z",
       "salaryMin": 58800,
@@ -34581,7 +34579,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-manutenzione-e-modifiche-stellentreff-ag-sursee-luzern",
         "en": "gardener-gardening-and-landscaping-with-maintenance-and-alterations-stellentreff-ag-sursee-luzern",
-        "de": "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-sursee-luzern",
+        "de": "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-stellentreff-ag-sursee",
         "fr": "jardinier-ere-amenagement-paysager-avec-entretien-et-reamenagements-stellentreff-ag-sursee-luzern"
       },
       "company": "Stellentreff AG",
@@ -34626,7 +34624,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-stellentreff-ag-sursee"
+          "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-sursee-luzern"
         ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-sursee-luzern",
@@ -34641,8 +34639,7 @@
       },
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-sursee-luzern",
-        "gartner-in-garten-e-landschaftsbau-con-unterhalt-e-umanderungen-stellentreff-ag-sursee",
-        "gartner-in-garten-und-landschaftsbau-mit-unterhalt-und-umanderungen-stellentreff-ag-sursee"
+        "gartner-in-garten-e-landschaftsbau-con-unterhalt-e-umanderungen-stellentreff-ag-sursee"
       ],
       "firstSeenAt": "2026-12-19T02:13:11.469Z",
       "salaryMin": 69500,
@@ -37758,7 +37755,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-per-technischen-support-e-reparaturen-stellentreff-ag-zofingen",
         "en": "electrical-installer-for-technical-support-and-repairs-stellentreff-ag-zofingen-aargau",
-        "de": "elektroinstallateur-in-fur-technischen-support-und-reparaturen-zofingen-aargau",
+        "de": "elektroinstallateur-in-fur-technischen-support-und-reparaturen-stellentreff-ag-zofingen",
         "fr": "installateur-electricien-installatrice-electricienne-pour-l-assistance-technique-et-les-reparations-stellentreff-ag"
       },
       "company": "Stellentreff AG",
@@ -37803,7 +37800,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-fur-technischen-support-und-reparaturen-stellentreff-ag-zofingen"
+          "elektroinstallateur-in-fur-technischen-support-und-reparaturen-zofingen-aargau"
         ],
         "it": [
           "elektroinstallateur-in-fur-technischen-support-und-reparaturen-zofingen-aargau"
@@ -42344,7 +42341,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-macchine-edili-per-impianti-di-produzione-e-impianti-tecnici-per-edifici-stellentreff-ag-willisau-luzern",
         "en": "construction-machinery-mechanic-for-production-facilities-and-building-services-stellentreff-ag-willisau-luzern",
-        "de": "baumaschinenmechaniker-in-fur-produktionsanlagen-und-haustechnik-willisau-luzern",
+        "de": "baumaschinenmechaniker-in-fur-produktionsanlagen-und-haustechnik-stellentreff-ag-willisau",
         "fr": "mecanicien-mecanicienne-en-machines-de-chantier-pour-les-installations-de-production-et-les-installations-techniques-du"
       },
       "company": "Stellentreff AG",
@@ -42389,7 +42386,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "baumaschinenmechaniker-in-fur-produktionsanlagen-und-haustechnik-stellentreff-ag-willisau"
+          "baumaschinenmechaniker-in-fur-produktionsanlagen-und-haustechnik-willisau-luzern"
         ],
         "it": [
           "baumaschinenmechaniker-in-fur-produktionsanlagen-und-haustechnik-willisau-luzern",
@@ -48765,7 +48762,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-tuttofare-giardinaggio-e-paesaggistica-stellentreff-ag-herisau-appenzell-ausserrhoden",
         "en": "gardener-all-rounder-in-gardening-and-landscaping-stellentreff-ag-herisau-appenzell-ausserrhoden",
-        "de": "gartner-in-garten-und-landschaftsbau-allrounder-herisau-appenzell-ausserrhoden",
+        "de": "gartner-in-garten-und-landschaftsbau-allrounder-stellentreff-ag-herisau",
         "fr": "jardinier-ere-polyvalent-en-amenagement-paysager-stellentreff-ag-herisau-appenzell-ausserrhoden"
       },
       "company": "Stellentreff AG",
@@ -48810,7 +48807,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-garten-und-landschaftsbau-allrounder-stellentreff-ag-herisau"
+          "gartner-in-garten-und-landschaftsbau-allrounder-herisau-appenzell-ausserrhoden"
         ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-allrounder-herisau-appenzell-ausserrhoden",
@@ -48825,8 +48822,7 @@
       },
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-allrounder-herisau-appenzell-ausserrhoden",
-        "gartner-in-garten-e-landschaftsbau-allrounder-stellentreff-ag-herisau",
-        "gartner-in-garten-und-landschaftsbau-allrounder-stellentreff-ag-herisau"
+        "gartner-in-garten-e-landschaftsbau-allrounder-stellentreff-ag-herisau"
       ],
       "firstSeenAt": "2026-12-19T02:13:11.344Z",
       "salaryMin": 65000,
@@ -51481,7 +51477,7 @@
       "slugByLocale": {
         "it": "operatore-operatrice-stradale-cfp-in-un-team-collaborativo-stellentreff-ag-appenzell-appenzell-innerrhoden",
         "en": "road-construction-technician-eba-in-a-friendly-team-stellentreff-ag-appenzell-appenzell-innerrhoden",
-        "de": "strassenbaupraktiker-in-eba-in-kollegialem-team-appenzell-appenzell-innerrhoden",
+        "de": "strassenbaupraktiker-in-eba-in-kollegialem-team-stellentreff-ag-appenzell",
         "fr": "ouvrier-ouvriere-en-construction-de-routes-afp-au-sein-d-une-equipe-collegiale-stellentreff-ag-appenzell-appenzell"
       },
       "company": "Stellentreff AG",
@@ -51526,7 +51522,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "strassenbaupraktiker-in-eba-in-kollegialem-team-stellentreff-ag-appenzell"
+          "strassenbaupraktiker-in-eba-in-kollegialem-team-appenzell-appenzell-innerrhoden"
         ],
         "it": [
           "strassenbaupraktiker-in-eba-in-kollegialem-team-appenzell-appenzell-innerrhoden",
@@ -59323,7 +59319,7 @@
       "slugByLocale": {
         "it": "carpentiere-a-metallico-a-operaio-a-ausiliario-a-per-montaggi-e-interventi-di-assistenza-stellentreff-ag-sursee-luzern",
         "en": "metalworker-general-laborer-for-installations-and-service-calls-stellentreff-ag-sursee-luzern",
-        "de": "metallbauer-in-hilfsarbeiter-in-fur-montagen-und-serviceeinsatze-sursee-luzern",
+        "de": "metallbauer-in-hilfsarbeiter-in-fur-montagen-und-serviceeinsatze-stellentreff-ag-sursee",
         "fr": "constructeur-constructrice-metallique-ouvrier-ouvriere-auxiliaire-pour-les-travaux-de-montage-et-les-interventions-de"
       },
       "company": "Stellentreff AG",
@@ -59368,7 +59364,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-hilfsarbeiter-in-fur-montagen-und-serviceeinsatze-stellentreff-ag-sursee"
+          "metallbauer-in-hilfsarbeiter-in-fur-montagen-und-serviceeinsatze-sursee-luzern"
         ],
         "it": [
           "metallbauer-in-hilfsarbeiter-in-fur-montagen-und-serviceeinsatze-sursee-luzern",
@@ -61985,7 +61981,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-per-macchine-fresatrici-cnc-e-lavorazione-dei-profili-stellentreff-ag-weinfelden",
         "en": "polymechanic-for-cnc-milling-machines-and-profile-machining-stellentreff-ag-weinfelden",
-        "de": "polymechaniker-in-fur-cnc-frasmaschinen-und-profilbearbeitung-weinfelden-thurgau",
+        "de": "polymechaniker-in-fur-cnc-frasmaschinen-und-profilbearbeitung-stellentreff-ag-weinfelden",
         "fr": "polymecanicien-ne-pour-machines-de-fraisage-cnc-et-usinage-de-profils-stellentreff-ag-weinfelden"
       },
       "company": "Stellentreff AG",
@@ -62030,7 +62026,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-fur-cnc-frasmaschinen-und-profilbearbeitung-stellentreff-ag-weinfelden"
+          "polymechaniker-in-fur-cnc-frasmaschinen-und-profilbearbeitung-weinfelden-thurgau"
         ],
         "it": [
           "polymechaniker-in-fur-cnc-frasmaschinen-und-profilbearbeitung-weinfelden-thurgau",
@@ -65176,7 +65172,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-tecnico-a-nel-settore-della-sicurezza-tecnica-stellentreff-ag-dietikon-zurich",
         "en": "electrical-installer-technician-in-the-field-of-security-technology-stellentreff-ag-dietikon-zurich",
-        "de": "elektroinstallateur-in-techniker-im-bereich-sicherheitstechnik-dietikon-zurich",
+        "de": "elektroinstallateur-in-techniker-im-bereich-sicherheitstechnik-stellentreff-ag-dietikon",
         "fr": "installateur-trice-electricien-ne-technicien-ne-en-systemes-de-securite-stellentreff-ag-dietikon-zurich"
       },
       "company": "Stellentreff AG",
@@ -65221,7 +65217,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-techniker-im-bereich-sicherheitstechnik-stellentreff-ag-dietikon"
+          "elektroinstallateur-in-techniker-im-bereich-sicherheitstechnik-dietikon-zurich"
         ],
         "it": [
           "elektroinstallateur-in-techniker-im-bereich-sicherheitstechnik-dietikon-zurich",

@@ -1552,7 +1552,7 @@
       "slug": "reclutamento-stadler-rail-bussnang",
       "slugByLocale": {
         "it": "reclutamento-stadler-rail-bussnang",
-        "en": "recruiting-stadler-rail-ch",
+        "en": "recruiting-stadler-rail-bussnang",
         "de": "einstellung-stadler-rail-bussnang",
         "fr": "recrutement-stadler-rail-bussnang"
       },
@@ -1597,18 +1597,13 @@
       "applyUrl": "https://careers.stadlerrail.com/job/Bussnang-Recruiting-TG-T-9565/1378833755/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "recruiting-stadler-rail-ch-3",
-        "recruiting-stadler-rail-ch-2",
-        "recruiting-stadler-rail-bussnang"
-      ],
       "previousSlugsByLocale": {
+        "en": [
+          "recruiting-stadler-rail-ch"
+        ],
         "it": [
           "recruiting-stadler-rail-ch-3",
           "recruiting-stadler-rail-ch-2"
-        ],
-        "en": [
-          "recruiting-stadler-rail-bussnang"
         ],
         "de": [
           "recruiting-stadler-rail-ch-3"
@@ -1617,6 +1612,11 @@
           "recruiting-stadler-rail-ch-3"
         ]
       },
+      "previousSlugs": [
+        "recruiting-stadler-rail-ch-3",
+        "recruiting-stadler-rail-ch-2",
+        "recruiting-stadler-rail-ch"
+      ],
       "firstSeenAt": "2026-10-27T09:40:41.667Z",
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -2505,12 +2505,12 @@
     },
     {
       "id": "stadler-rail-a18f1adc3f9b",
-      "slug": "qehs-specialist-stadler-rail-ch-2",
+      "slug": "qehs-specialista-stadler-rail-wallisellen",
       "slugByLocale": {
-        "it": "qehs-specialist-stadler-rail-ch-2",
         "en": "qehs-specialist-stadler-rail-ch",
-        "de": "qehs-specialist-stadler-rail-ch-2",
-        "fr": "qehs-specialist-stadler-rail-ch-2"
+        "it": "qehs-specialista-stadler-rail-wallisellen",
+        "de": "qehs-spezialist-stadler-rail-wallisellen-2413c0",
+        "fr": "qehs-specialiste-stadler-rail-wallisellen-2413c0"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -2574,10 +2574,20 @@
       "previousSlugsByLocale": {
         "en": [
           "qehs-specialist-stadler-rail-ch-ppi2p6"
+        ],
+        "it": [
+          "qehs-specialist-stadler-rail-ch-2"
+        ],
+        "de": [
+          "qehs-specialist-stadler-rail-ch-2"
+        ],
+        "fr": [
+          "qehs-specialist-stadler-rail-ch-2"
         ]
       },
       "previousSlugs": [
-        "qehs-specialist-stadler-rail-ch-ppi2p6"
+        "qehs-specialist-stadler-rail-ch-ppi2p6",
+        "qehs-specialist-stadler-rail-ch-2"
       ]
     },
     {
@@ -7825,12 +7835,12 @@
     },
     {
       "id": "stadler-rail-356f72dd1bef",
-      "slug": "recruiting-stadler-rail-ch-3",
+      "slug": "reclutamento-stadler-rail-wallisellen-bfc4a9",
       "slugByLocale": {
-        "it": "recruiting-stadler-rail-ch-3",
         "en": "recruiting-stadler-rail-ch",
-        "de": "recruiting-stadler-rail-ch-3",
-        "fr": "recruiting-stadler-rail-ch-3"
+        "it": "reclutamento-stadler-rail-wallisellen-bfc4a9",
+        "de": "einstellung-stadler-rail-wallisellen",
+        "fr": "recrutement-stadler-rail-wallisellen-bfc4a9"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -7890,16 +7900,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T09:19:15.698Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-27T09:40:41.667Z"
+      "firstSeenAt": "2026-10-27T09:40:41.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "recruiting-stadler-rail-ch-3"
+        ],
+        "de": [
+          "recruiting-stadler-rail-ch-3"
+        ],
+        "fr": [
+          "recruiting-stadler-rail-ch-3"
+        ]
+      },
+      "previousSlugs": [
+        "recruiting-stadler-rail-ch-3"
+      ]
     },
     {
       "id": "stadler-rail-6f1020116c24",
-      "slug": "recruiting-stadler-rail-ch-4",
+      "slug": "reclutamento-stadler-rail-wallisellen-381396",
       "slugByLocale": {
-        "it": "recruiting-stadler-rail-ch-4",
         "en": "recruiting-stadler-rail-ch",
-        "de": "recruiting-stadler-rail-ch-4",
-        "fr": "recruiting-stadler-rail-ch-4"
+        "it": "reclutamento-stadler-rail-wallisellen-381396",
+        "de": "einstellung-stadler-rail-wallisellen-381396",
+        "fr": "recrutement-stadler-rail-wallisellen-381396"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -7959,7 +7983,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T09:19:05.280Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-27T09:40:41.667Z"
+      "firstSeenAt": "2026-10-27T09:40:41.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "recruiting-stadler-rail-ch-4"
+        ],
+        "de": [
+          "recruiting-stadler-rail-ch-4"
+        ],
+        "fr": [
+          "recruiting-stadler-rail-ch-4"
+        ]
+      },
+      "previousSlugs": [
+        "recruiting-stadler-rail-ch-4"
+      ]
     },
     {
       "id": "stadler-rail-72d6bab15199",
@@ -8298,7 +8336,7 @@
       "slugByLocale": {
         "it": "ingegnere-disistema-stadler-rail-bussnang",
         "en": "systemsengineer-stadler-rail-bussnang",
-        "de": "systemingenieur-in-stadler-rail-ch",
+        "de": "systemingenieur-in-stadler-rail-bussnang",
         "fr": "ingenieursysteme-stadler-rail-bussnang"
       },
       "company": "Stadler Rail",
@@ -8342,11 +8380,10 @@
       "applyUrl": "https://careers.stadlerrail.com/job/Bussnang-Systemingenieurin-TG-T-9565/1376449355/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "systemingenieur-in-stadler-rail-ch",
-        "systemingenieur-in-stadler-rail-bussnang"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "systemingenieur-in-stadler-rail-ch"
+        ],
         "it": [
           "systemingenieur-in-stadler-rail-ch",
           "systemingenieur-in-stadler-rail-bussnang"
@@ -8354,13 +8391,14 @@
         "en": [
           "systemingenieur-in-stadler-rail-bussnang"
         ],
-        "de": [
-          "systemingenieur-in-stadler-rail-bussnang"
-        ],
         "fr": [
           "systemingenieur-in-stadler-rail-bussnang"
         ]
       },
+      "previousSlugs": [
+        "systemingenieur-in-stadler-rail-ch",
+        "systemingenieur-in-stadler-rail-bussnang"
+      ],
       "firstSeenAt": "2026-11-10T21:41:18.438Z",
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -11800,12 +11838,12 @@
     },
     {
       "id": "stadler-rail-0a0625b003ad",
-      "slug": "recruiting-stadler-rail-ch-5",
+      "slug": "reclutamento-stadler-rail-wallisellen-8ce47d",
       "slugByLocale": {
-        "it": "recruiting-stadler-rail-ch-5",
         "en": "recruiting-stadler-rail-ch",
-        "de": "recruiting-stadler-rail-ch-5",
-        "fr": "recruiting-stadler-rail-ch-5"
+        "it": "reclutamento-stadler-rail-wallisellen-8ce47d",
+        "de": "einstellung-stadler-rail-wallisellen-8ce47d",
+        "fr": "recrutement-stadler-rail-wallisellen-8ce47d"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -11865,7 +11903,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T09:09:54.156Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-27T09:40:41.667Z"
+      "firstSeenAt": "2026-10-27T09:40:41.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "recruiting-stadler-rail-ch-5"
+        ],
+        "de": [
+          "recruiting-stadler-rail-ch-5"
+        ],
+        "fr": [
+          "recruiting-stadler-rail-ch-5"
+        ]
+      },
+      "previousSlugs": [
+        "recruiting-stadler-rail-ch-5"
+      ]
     },
     {
       "id": "stadler-rail-1e5bea45dc78",
@@ -12294,7 +12346,7 @@
       "slugByLocale": {
         "it": "ingegnere-di-protezione-antincendio-stadler-rail-st-margrethen",
         "en": "fire-protection-engineer-stadler-rail-st-margrethen",
-        "de": "brandschutzingenieur-in-stadler-rail-ch",
+        "de": "brandschutzingenieur-in-stadler-rail-st-margrethen",
         "fr": "ingenieur-en-protection-incendie-stadler-rail-st-margrethen"
       },
       "company": "Stadler Rail",
@@ -12322,6 +12374,7 @@
       "crawledAt": "2026-12-21T09:08:31.382Z",
       "addressLocality": "St_",
       "postalCode": "9430",
+      "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
       "category": "engineering",
@@ -12337,11 +12390,10 @@
       "applyUrl": "https://careers.stadlerrail.com/job/St_-Margrethen-Brandschutzingenieurin-SG-S-9430/1381336555/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "brandschutzingenieur-in-stadler-rail-ch",
-        "brandschutzingenieur-in-stadler-rail-st-margrethen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "brandschutzingenieur-in-stadler-rail-ch"
+        ],
         "it": [
           "brandschutzingenieur-in-stadler-rail-ch",
           "brandschutzingenieur-in-stadler-rail-st-margrethen"
@@ -12349,13 +12401,14 @@
         "en": [
           "brandschutzingenieur-in-stadler-rail-st-margrethen"
         ],
-        "de": [
-          "brandschutzingenieur-in-stadler-rail-st-margrethen"
-        ],
         "fr": [
           "brandschutzingenieur-in-stadler-rail-st-margrethen"
         ]
       },
+      "previousSlugs": [
+        "brandschutzingenieur-in-stadler-rail-ch",
+        "brandschutzingenieur-in-stadler-rail-st-margrethen"
+      ],
       "firstSeenAt": "2026-12-17T22:00:04.338Z",
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -12370,7 +12423,6 @@
           "unitText": "YEAR"
         }
       },
-      "addressRegion": "SG",
       "streetAddress": "St_",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T09:08:31.382Z",
@@ -13223,7 +13275,7 @@
       "slug": "reclutamento-stadler-rail-frauenfeld-bfc0ab65ed",
       "slugByLocale": {
         "it": "reclutamento-stadler-rail-frauenfeld-bfc0ab65ed",
-        "en": "recruiting-stadler-rail-ch",
+        "en": "recruiting-stadler-rail-frauenfeld",
         "de": "einstellung-stadler-rail-frauenfeld",
         "fr": "recrutement-stadler-rail-frauenfeld"
       },
@@ -13268,24 +13320,16 @@
       "applyUrl": "https://careers.stadlerrail.com/job/Frauenfeld-Recruiting-TG-T-8500/1377594055/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "recruiting-stadler-rail-ch",
-        "reclutamento-stadler-rail-frauenfeld",
-        "reclutamento-stadler-rail-frauenfeld-f3e625a7a4",
-        "recruiting-stadler-rail-ch-4",
-        "recruiting-stadler-rail-ch-6",
-        "recruiting-stadler-rail-frauenfeld"
-      ],
       "previousSlugsByLocale": {
+        "en": [
+          "recruiting-stadler-rail-ch"
+        ],
         "it": [
           "recruiting-stadler-rail-ch",
           "reclutamento-stadler-rail-frauenfeld",
           "reclutamento-stadler-rail-frauenfeld-f3e625a7a4",
           "recruiting-stadler-rail-ch-4",
           "recruiting-stadler-rail-ch-6"
-        ],
-        "en": [
-          "recruiting-stadler-rail-frauenfeld"
         ],
         "de": [
           "recruiting-stadler-rail-ch",
@@ -13296,6 +13340,13 @@
           "recruiting-stadler-rail-ch-4"
         ]
       },
+      "previousSlugs": [
+        "recruiting-stadler-rail-ch",
+        "reclutamento-stadler-rail-frauenfeld",
+        "reclutamento-stadler-rail-frauenfeld-f3e625a7a4",
+        "recruiting-stadler-rail-ch-4",
+        "recruiting-stadler-rail-ch-6"
+      ],
       "firstSeenAt": "2026-10-27T09:40:41.667Z",
       "salaryMin": 67000,
       "salaryMax": 102000,

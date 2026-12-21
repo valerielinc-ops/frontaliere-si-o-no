@@ -920,12 +920,12 @@
     },
     {
       "id": "spital-emmental-6889f5a03181",
-      "slug": "dipl-pflegefachperson-a-spital-emmental-langnau",
+      "slug": "infermiera-a-spital-emmental-langnau",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-a-spital-emmental-langnau",
-        "it": "dipl-pflegefachperson-a-spital-emmental-langnau",
-        "en": "dipl-pflegefachperson-a-spital-emmental-langnau",
-        "fr": "dipl-pflegefachperson-a-spital-emmental-langnau"
+        "it": "infermiera-a-spital-emmental-langnau",
+        "en": "dipl-nurse-a-spital-emmental-langnau",
+        "fr": "dipl-infirmiere-a-spital-emmental-langnau"
       },
       "company": "Spital Emmental",
       "companyKey": "spital-emmental",
@@ -993,7 +993,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:31:02.645Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-03T09:10:14.957Z"
+      "firstSeenAt": "2026-10-03T09:10:14.957Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-a-spital-emmental-langnau"
+        ],
+        "en": [
+          "dipl-pflegefachperson-a-spital-emmental-langnau"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-a-spital-emmental-langnau"
+        ]
+      }
     },
     {
       "id": "spital-emmental-5bbfe980df98",
@@ -1177,12 +1188,12 @@
     },
     {
       "id": "spital-emmental-38786c3632be",
-      "slug": "dipl-pflegefachperson-mit-option-fachverantwortung-pflege-a-spital-emmental-burgdorf",
+      "slug": "infermiere-a-diplomato-a-con-possibilita-di-assumere-la-responsabilita-specialistica-dell-assistenza-a-spital-emmental",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-mit-option-fachverantwortung-pflege-a-spital-emmental-burgdorf",
-        "it": "dipl-pflegefachperson-mit-option-fachverantwortung-pflege-a-spital-emmental-burgdorf",
-        "en": "dipl-pflegefachperson-mit-option-fachverantwortung-pflege-a-spital-emmental-burgdorf",
-        "fr": "dipl-pflegefachperson-mit-option-fachverantwortung-pflege-a-spital-emmental-burgdorf"
+        "it": "infermiere-a-diplomato-a-con-possibilita-di-assumere-la-responsabilita-specialistica-dell-assistenza-a-spital-emmental",
+        "en": "dipl-nurse-with-option-professional-responsibility-nursing-a-spital-emmental-burgdorf",
+        "fr": "oui-infirmiere-avec-option-responsabilite-professionnelle-infirmiere-a-spital-emmental-burgdorf"
       },
       "company": "Spital Emmental",
       "companyKey": "spital-emmental",
@@ -1264,7 +1275,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-19T21:31:01.332Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-07T15:03:15.193Z"
+      "firstSeenAt": "2026-09-07T15:03:15.193Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-mit-option-fachverantwortung-pflege-a-spital-emmental-burgdorf"
+        ],
+        "en": [
+          "dipl-pflegefachperson-mit-option-fachverantwortung-pflege-a-spital-emmental-burgdorf"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-mit-option-fachverantwortung-pflege-a-spital-emmental-burgdorf"
+        ]
+      }
     },
     {
       "id": "spital-emmental-b491f4dbf5fe",
@@ -4165,12 +4187,12 @@
     },
     {
       "id": "spital-emmental-00ae80e66da9",
-      "slug": "stv-abteilungsleitung-a-spital-emmental-burgdorf",
+      "slug": "capo-dipartimento-a-spital-emmental-burgdorf-69a0c5",
       "slugByLocale": {
         "de": "stv-abteilungsleitung-a-spital-emmental-burgdorf",
-        "it": "stv-abteilungsleitung-a-spital-emmental-burgdorf",
-        "en": "stv-abteilungsleitung-a-spital-emmental-burgdorf",
-        "fr": "stv-abteilungsleitung-a-spital-emmental-burgdorf"
+        "it": "capo-dipartimento-a-spital-emmental-burgdorf-69a0c5",
+        "en": "head-of-department-a-spital-emmental-burgdorf-69a0c5",
+        "fr": "chef-de-departement-a-spital-emmental-burgdorf-69a0c5"
       },
       "company": "Spital Emmental",
       "companyKey": "spital-emmental",
@@ -4252,7 +4274,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-19T21:30:48.290Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-21T21:24:40.750Z"
+      "firstSeenAt": "2026-11-21T21:24:40.750Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-abteilungsleitung-a-spital-emmental-burgdorf"
+        ],
+        "en": [
+          "stv-abteilungsleitung-a-spital-emmental-burgdorf"
+        ],
+        "fr": [
+          "stv-abteilungsleitung-a-spital-emmental-burgdorf"
+        ]
+      }
     },
     {
       "id": "spital-emmental-0d4292859904",

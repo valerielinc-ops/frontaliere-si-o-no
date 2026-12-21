@@ -827,12 +827,12 @@
     },
     {
       "id": "bcvs-8300e36d9281",
-      "slug": "conseiller-ere-clientele-sales-center-bcvs-sion",
+      "slug": "centro-commerciale-advisor-ere-clientele-banque-cantonale-du-valais-sion",
       "slugByLocale": {
         "fr": "conseiller-ere-clientele-sales-center-bcvs-sion",
-        "it": "conseiller-ere-clientele-sales-center-bcvs-sion",
+        "it": "centro-commerciale-advisor-ere-clientele-banque-cantonale-du-valais-sion",
         "en": "conseiller-ere-clientele-sales-center-bcvs-sion",
-        "de": "conseiller-ere-clientele-sales-center-bcvs-sion"
+        "de": "advisor-ere-clientele-verkaufszentrum-banque-cantonale-du-valais-sion"
       },
       "company": "Banque Cantonale du Valais",
       "companyKey": "bcvs",
@@ -924,7 +924,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-20T23:02:23.384Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:02:23.384Z"
+      "firstSeenAt": "2026-12-20T23:02:23.384Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-clientele-sales-center-bcvs-sion"
+        ],
+        "de": [
+          "conseiller-ere-clientele-sales-center-bcvs-sion"
+        ]
+      }
     },
     {
       "id": "bcvs-6559ceb5bdc2",
@@ -933,7 +941,7 @@
         "it": "trader-trading-desk-banque-cantonale-du-valais-sion",
         "en": "trading-desk-trader-banque-cantonale-du-valais-sion",
         "de": "handler-in-trading-desk-banque-cantonale-du-valais-sion",
-        "fr": "negociant-e-trading-desk-bcvs-sion"
+        "fr": "negociant-e-trading-desk-banque-cantonale-du-valais-sion"
       },
       "company": "Banque Cantonale du Valais",
       "companyKey": "bcvs",
@@ -992,7 +1000,7 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "negociant-e-trading-desk-banque-cantonale-du-valais-sion"
+          "negociant-e-trading-desk-bcvs-sion"
         ],
         "it": [
           "negociant-e-trading-desk-bcvs-sion"
@@ -1005,8 +1013,7 @@
         ]
       },
       "previousSlugs": [
-        "negociant-e-trading-desk-bcvs-sion",
-        "negociant-e-trading-desk-banque-cantonale-du-valais-sion"
+        "negociant-e-trading-desk-bcvs-sion"
       ],
       "firstSeenAt": "2026-12-18T02:38:22.771Z",
       "salaryMin": 104500,
@@ -1041,12 +1048,12 @@
     },
     {
       "id": "bcvs-41d6ada25004",
-      "slug": "responsable-produits-bcvs-sion",
+      "slug": "responsabile-del-prodotto-banque-cantonale-du-valais-sion",
       "slugByLocale": {
         "fr": "responsable-produits-bcvs-sion",
-        "it": "responsable-produits-bcvs-sion",
-        "en": "responsable-produits-bcvs-sion",
-        "de": "responsable-produits-bcvs-sion"
+        "it": "responsabile-del-prodotto-banque-cantonale-du-valais-sion",
+        "en": "product-manager-banque-cantonale-du-valais-sion",
+        "de": "produktmanager-banque-cantonale-du-valais-sion"
       },
       "company": "Banque Cantonale du Valais",
       "companyKey": "bcvs",
@@ -1130,7 +1137,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-20T23:02:22.591Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:02:22.591Z"
+      "firstSeenAt": "2026-12-20T23:02:22.591Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-produits-bcvs-sion"
+        ],
+        "en": [
+          "responsable-produits-bcvs-sion"
+        ],
+        "de": [
+          "responsable-produits-bcvs-sion"
+        ]
+      }
     }
   ]
 }

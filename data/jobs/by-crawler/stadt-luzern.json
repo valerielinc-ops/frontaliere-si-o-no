@@ -2502,10 +2502,10 @@
     },
     {
       "id": "stadt-luzern-9329a1d884c3",
-      "slug": "gartner-in-80-100-stadt-luzern-luzern",
+      "slug": "giardiniere-a-80-100-stadt-luzern-luzern",
       "slugByLocale": {
         "de": "gartner-in-80-100-stadt-luzern-luzern",
-        "it": "gartner-in-80-100-stadt-luzern-luzern",
+        "it": "giardiniere-a-80-100-stadt-luzern-luzern",
         "en": "gartner-in-80-100-stadt-luzern-luzern",
         "fr": "gartner-in-80-100-stadt-luzern-luzern"
       },
@@ -2569,7 +2569,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-19T23:16:28.528Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-16T21:21:03.978Z"
+      "firstSeenAt": "2026-10-16T21:21:03.978Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gartner-in-80-100-stadt-luzern-luzern"
+        ]
+      }
     }
   ]
 }
