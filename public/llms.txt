@@ -31,14 +31,14 @@
 
 ## Search for Agents
 
-Search the site's articles instead of crawling it: every article listed in the article sitemaps (cross-border workers and Switzerland sections), in Italian, English, German and French, matched on title and summary. Each result links to the full article and to its versions in the other languages.
+Search the site instead of crawling it: every article listed in the article sitemaps (cross-border workers, Switzerland and the 24 canton sections), plus the glossary terms and the guides, in Italian, English, German and French, matched on title and summary. Each result says what it is (article, glossary term, guide) and links to the full page and to its versions in the other languages.
 
 - **Search**: `GET https://frontaliereticino.ch/.well-known/search?q={query}` — example: [?q=permesso+G+imposta+alla+fonte](https://frontaliereticino.ch/.well-known/search?q=permesso+G+imposta+alla+fonte)
 - **QUERY method**: `QUERY https://frontaliereticino.ch/.well-known/search` with a `text/plain` body (the query) or a JSON body `{"q": "..."}`
 - **Options**: `lang=it|en|de|fr` (language filter), `limit=1..10` (default 10), `format=json` or `Accept: application/json` (default output: Markdown)
 - **OpenSearch description**: [/opensearch.xml](https://frontaliereticino.ch/opensearch.xml)
 - Every HTML page declares the same endpoint in `<meta name="agent:endpoint">`, with `agent:instructions`, `agent:method` and `agent:documentation`.
-- Fair use: up to 60 requests per minute per client; answers are cached for an hour and the index is rebuilt every few hours from the published articles.
+- Fair use: up to 60 requests per minute per client; answers are cached for an hour and the index is rebuilt every few hours from the published articles and pages.
 
 ---
 

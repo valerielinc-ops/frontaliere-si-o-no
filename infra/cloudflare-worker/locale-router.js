@@ -5604,7 +5604,7 @@ export function shouldInjectArticlesApiBase(request, response) {
 export const AGENT_SEARCH_META_ENABLED = true;
 export const AGENT_SEARCH_ENDPOINT_TEMPLATE = 'https://frontaliereticino.ch/.well-known/search?q={query}';
 export const AGENT_SEARCH_HEAD_HTML = [
-  '<meta name="agent:instructions" content="Search the articles of this site (Swiss-Italian cross-border work, taxes, pensions, health insurance, permits) in Italian, English, German or French: GET agent:endpoint with {query} replaced by URL-encoded keywords, or send QUERY with a text/plain body. Results are Markdown with each article URL.">',
+  '<meta name="agent:instructions" content="Search the articles, canton news, glossary and guides of this site (Swiss-Italian cross-border work, taxes, pensions, health insurance, permits) in Italian, English, German or French: GET agent:endpoint with {query} replaced by URL-encoded keywords, or send QUERY with a text/plain body. Results are Markdown with each page URL.">',
   `<meta name="agent:endpoint" content="${AGENT_SEARCH_ENDPOINT_TEMPLATE}">`,
   '<meta name="agent:method" content="GET">',
   '<meta name="agent:documentation" content="https://frontaliereticino.ch/llms.txt">',
