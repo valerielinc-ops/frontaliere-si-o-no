@@ -13,6 +13,7 @@ import {
 import { sectionTreePhysicalPath } from "./lib/ticino-tree-fanout.mjs";
 import { purgeCdnAssets } from "./lib/cdn-shell-assets.mjs";
 import { readJsonFile } from "./lib/read-large-json.mjs";
+import { positiveIntFromEnv } from "./lib/int-from-env.mjs";
 import { isFixtureJob } from "./lib/fixture-data-filter.mjs";
 import { activeJobLivenessExclusionReason } from "./lib/active-job-liveness.mjs";
 import { dedupeListingInventoryById } from "./lib/listing-inventory-identity.mjs";
@@ -1820,7 +1821,7 @@ async function readFastShardHistory({ section, locale }, request = fetch) {
 
 export async function deferFastShardHistoryCap(receipt, scopeForRoute, {
   readHistory = readFastShardHistory,
-  cap = Number(process.env.SHARD_HISTORY_CAP || "50"),
+  cap = positiveIntFromEnv("SHARD_HISTORY_CAP", 50),
 } = {}) {
   if (!Number.isSafeInteger(cap) || cap < 1)
     throw new Error("[jobs-fast] invalid SHARD_HISTORY_CAP");
@@ -1980,7 +1981,7 @@ export function fastShardOriginUrl(section, locale, route, layout) {
   return `https://${SECTION_ORIGIN[section][locale]}${sectionRoute}${physical.slice(0, -"index.html".length)}`;
 }
 
-async function publishSectionPayloads(sections, markers, heartbeat, runnerTemp, fallbackFile) {
+async function publishSectionPayloads(sections, markers, heartbeat, runnerTemp, fallbackFile, historyCap) {
   const pushes = [];
   for (const [key, { section, locale, distDir, routes }] of sections) {
     heartbeat.assertHealthy();
@@ -1988,7 +1989,7 @@ async function publishSectionPayloads(sections, markers, heartbeat, runnerTemp, 
       ...process.env,
       SHARD_PUSH_MODE: "fast-overlay",
       SHARD_FAST_OVERLAY_ONLY: "1",
-      SHARD_HISTORY_CAP: process.env.SHARD_HISTORY_CAP || "50",
+      SHARD_HISTORY_CAP: String(historyCap),
       RUNNER_TEMP: runnerTemp,
       JOB_OG_DEFERRED_FALLBACKS_FILE: fallbackFile,
     };
@@ -2450,7 +2451,8 @@ export async function runJobsFastPublish({
       receipt = admission.receipt;
       outputPageCount = receipt.pages.length + receipt.hubUpdates.length;
       assertPublishPrerequisites(rootDir, leaseSet.locks);
-      const history = await deferFastShardHistoryCap(receipt, scopeForRoute);
+      const historyCap = positiveIntFromEnv("SHARD_HISTORY_CAP", 50);
+      const history = await deferFastShardHistoryCap(receipt, scopeForRoute, { cap: historyCap });
       heartbeat.assertHealthy();
       retainSitemapPathsAndPruneLinks(history.receipt, history.deferredIds);
       receipt = history.receipt;
@@ -2521,7 +2523,7 @@ export async function runJobsFastPublish({
       const { liveIndexablePaths, verifiedHubs } = await publishPreparedFastBatch({
         assertWriterHealthy: () => heartbeat.assertHealthy(),
         queueHubs: () => updateFastPublishPendingHubs({ add: allHubUpdates }),
-        writeShards: () => publishSectionPayloads(scopePlan.sections, markers, heartbeat, runnerTemp, fallbackFile),
+        writeShards: () => publishSectionPayloads(scopePlan.sections, markers, heartbeat, runnerTemp, fallbackFile, historyCap),
         purgeShards: (pushes) => propagateFastShards(pushes, {
           assertHealthy: () => heartbeat.assertHealthy(),
           purge: ({ originUrls }) => purgePublishedShardPages(rootDir, originUrls, heartbeat),
