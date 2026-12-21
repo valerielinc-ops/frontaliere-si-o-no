@@ -458,7 +458,7 @@ export async function readActiveStories(page, { url = BUSINESS_SUITE_ACTIVE_STOR
     const snapshot = await page.evaluate(activeStoriesSnapshot).catch(() => null);
     if (snapshot) {
       const empty = STORY_RX.noActivity.test(snapshot.text);
-      if (snapshot.ids.length > 0) return { ids: snapshot.ids, empty: false, unreadable: false };
+      if (snapshot.ids.length > 0) return { ids: snapshot.ids, empty: false, unreadable: false, nativeIds: true };
       if (empty) return { ids: [], empty: true, unreadable: false };
       if (snapshot.rows.length > 0) return { ids: snapshot.rows, empty: false, unreadable: false };
     }
@@ -654,6 +654,9 @@ export async function instagramStoryFlow({
       await side.close().catch(() => {});
     }
     const listed = storyAppeared(before, after);
+    const hasComparableIds = listed && after.nativeIds && (before.nativeIds || before.empty);
+    const newIds = hasComparableIds ? after.ids.filter((id) => !before.ids.includes(id)) : [];
+    const storyId = newIds.length === 1 && /^[\w-]+$/.test(newIds[0]) ? newIds[0] : null;
     if (!toast && !listed) {
       throw new RobotError('confirmation-missing', 'Share was pressed but Business Suite showed no story toast and no new active story', { step: 'confirmation', pressed: true });
     }
@@ -661,6 +664,7 @@ export async function instagramStoryFlow({
     return {
       status: 'published',
       evidence: [toast ? `toast: ${toast.slice(0, 80)}` : null, listed ? `active_stories +${Math.max(1, after.ids.filter((id) => !before.ids.includes(id)).length)}` : null].filter(Boolean).join('; '),
+      ...(storyId ? { storyId } : {}),
       shareTo: destination.shareTo,
       facebookReelOption: reelOption,
       aiDisclosureInVideo: aiDisclosure,

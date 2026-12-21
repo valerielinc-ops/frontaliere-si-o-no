@@ -232,6 +232,8 @@ export async function runStoryScenarios({ tab, base, state, work, files, human, 
   r = await run('story-live-list', { dryRun: false, query: 'confirm=list' });
   check(r.result?.status === 'published' && /active_stories/.test(r.result.evidence) && story.stories.length === before.stories + 1, `without a toast, a new story in the active list is the proof (${r.result?.evidence || r.error?.message})`);
 
+  check(r.result?.storyId === story.stories.at(-1), 'the new native Story ID is captured only from the active list');
+
   before = { shares: story.shares.length };
   r = await run('story-live-silent', { dryRun: false, query: 'confirm=none' });
   check(r.error?.errorClass === 'confirmation-missing' && r.error.pressed === true && story.shares.length === before.shares + 1, `a press with no toast and no new story is confirmation-missing with pressed=true (${r.error?.errorClass || r.result?.status})`);
