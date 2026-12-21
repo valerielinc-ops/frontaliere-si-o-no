@@ -21,6 +21,7 @@ vi.mock('../scripts/lib/prospector/candidate-store.mjs', () => ({
   upsertCandidate: vi.fn(),
   candidateKey: vi.fn(() => 'unused'),
   reconcileCandidateDuplicates: vi.fn(() => ({ merged: 0, groupsChecked: 0 })),
+  reconcileDiscoveryNoise: vi.fn(() => ({})),
   reviveRetryableDeadCandidate: vi.fn(),
   statusCounts: vi.fn(() => ({})),
   pruneTerminal: vi.fn(() => 0),
