@@ -217,7 +217,7 @@ describe('ensureLocaleFields — unreachable from the scheduled crawler fan-out'
     // mode, so it spends exactly zero budget: it drains only.
     const src = readFileSync(resolve(ROOT, 'scripts/relocalize-pending-jobs.mjs'), 'utf-8');
     expect(src).toMatch(/JOBS_CRAWLER_LOCALIZE_EXISTING_ONLY: *'1'/);
-    expect(src).toMatch(/runSharedCrawlerPipeline\(\)/);
+    expect(src).toMatch(/runSharedCrawlerPipeline\(\{\s*(?:\/\/[^\n]*\n\s*)*retranslationLocalesFor:/);
   });
 
   it('is skipped by the shared crawler template every dedicated crawler routes through', () => {

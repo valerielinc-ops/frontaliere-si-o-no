@@ -48,6 +48,7 @@ import {
   sourceLocaleTextCandidates,
   sourceLocaleTextForTranslation,
   titleLooksUntranslated,
+  titleLooksUntranslatedForRepair,
   titleLooksUntranslatedFromSource,
 } from './job-locale-utils.mjs';
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
@@ -3042,7 +3043,7 @@ async function aiTranslateJobTitleUnguardedDCC({ title, locale, sourceLang = 'en
   return deterministicFallback();
 }
 
-export async function aiLocalizeJobContentDCC({ title, company, location, description, requirements, sourceLang, titleSourceLang = sourceLang, maxLocales = 4, minChars = 120 }, ctx = {}) {
+export async function aiLocalizeJobContentDCC({ title, company, location, description, requirements, sourceLang, titleSourceLang = sourceLang, maxLocales = 4, minChars = 120, requestedLocales }, ctx = {}) {
   if (!aiLocalizeJobContentDCC._cacheStats) {
     aiLocalizeJobContentDCC._cacheStats = { busted: 0 };
   }
@@ -3061,7 +3062,8 @@ export async function aiLocalizeJobContentDCC({ title, company, location, descri
   const titleSourceLocale = String(titleSourceLang || sourceLang || 'en').trim().toLowerCase();
   const canTranslateTitle = titleSourceLocale === descriptionSourceLocale;
   const titleForBodySource = canTranslateTitle ? title : '';
-  const targetLocales = locales.slice(0, maxLocales).filter((l) => l !== sourceLang);
+  const targetLocales = (requestedLocales ?? locales.slice(0, maxLocales)).filter((l) => l !== sourceLang);
+  if (targetLocales.length === 0) return null;
   const unsupportedSource = isUnsupportedSourceLang(sourceLang);
 
   // Local pipeline first
@@ -3302,6 +3304,13 @@ export async function enrichJobLocalesDCC(job, crawlerConfig, ctx = {}) {
   const exReqFn = exReq || extractRequirementsFromText;
   const h2stFn = h2st || htmlToStructuredTextDCC;
 
+  const pending = ctx.retranslationLocales;
+  const hasScopedRepair = Array.isArray(pending);
+  const repairLocales = hasScopedRepair
+    ? locales.filter((locale) => pending.includes(locale))
+    : locales;
+  if (repairLocales.length === 0) return job;
+
   const out = { ...job, titleByLocale: { ...job.titleByLocale }, descriptionByLocale: { ...job.descriptionByLocale } };
   repairJobTranslationSemanticsInPlace(out);
   const titleByLocale = (out.titleByLocale && typeof out.titleByLocale === 'object') ? { ...out.titleByLocale } : {};
@@ -3332,7 +3341,9 @@ export async function enrichJobLocalesDCC(job, crawlerConfig, ctx = {}) {
   const sourceTitle = nsFn(titleByLocale[titleSourceLang] || '') || nsFn(out.title || '');
   if (sourceTitle) titleByLocale[titleSourceLang] = sourceTitle;
 
-  const titleVerdictFor = (locale, text) => titleLooksUntranslated({
+  const titleVerdictFor = (locale, text) => (hasScopedRepair
+    ? titleLooksUntranslatedForRepair : titleLooksUntranslated)({
+    englishTitle: titleByLocale.en,
     title: nsFn(text || ''),
     sourceTitle,
     sourceLang: titleSourceLang,
@@ -3355,7 +3366,7 @@ export async function enrichJobLocalesDCC(job, crawlerConfig, ctx = {}) {
    * On an ordinary (unflagged) crawl the old "leave it alone" rule stands.
    */
   const isQueuedBrokenTitle = (locale, text) => {
-    if (!out.needsRetranslation) return false;
+    if (!out.needsRetranslation && !hasScopedRepair) return false;
     const value = nsFn(text || '');
     if (!value) return false;
     // Generic labels are deploy-safe placeholders emitted for unmapped
@@ -3371,7 +3382,7 @@ export async function enrichJobLocalesDCC(job, crawlerConfig, ctx = {}) {
     return titleVerdictFor(locale, value).untranslated;
   };
 
-  const titleNeedsLocalization = locales
+  const titleNeedsLocalization = repairLocales
     .filter((l) => l !== titleSourceLang)
     .some((locale) => {
       const localizedTitle = nsFn(titleByLocale[locale] || '');
@@ -3468,9 +3479,9 @@ export async function enrichJobLocalesDCC(job, crawlerConfig, ctx = {}) {
   // again creates an infinite loop: cache hit → same bad translations →
   // isIncomplete() still true → flag stays → next run hits cache again.
   // Bust the cache entries so fresh AI calls are made.
-  if (out.needsRetranslation && ctx.buildAiCacheKey && ctx.deleteCachedAiResponse) {
+  if ((out.needsRetranslation || hasScopedRepair) && ctx.buildAiCacheKey && ctx.deleteCachedAiResponse) {
     const { buildAiCacheKey: bck, deleteCachedAiResponse: delCache } = ctx;
-    const targetLocales = locales.slice(0, 4).filter((l) => l !== sourceLang);
+    const targetLocales = repairLocales.slice(0, 4).filter((l) => l !== sourceLang);
     // Bust the main multi-locale localization cache
     const titleSourceLocale = String(titleSourceLang || sourceLang || 'en').trim().toLowerCase();
     const mainKey = bck(
@@ -3489,7 +3500,7 @@ export async function enrichJobLocalesDCC(job, crawlerConfig, ctx = {}) {
     const cleanTitle = titleSourceLocale.startsWith('de')
       ? normalizeGermanGenderForms(sourceTitleText).replace(/(\w):in(nen)?\b/gi, '$1/in$2')
       : sourceTitleText.replace(/(\w):in(nen)?\b/gi, '$1/in$2');
-    for (const locale of locales) {
+    for (const locale of repairLocales) {
       if (locale !== sourceLang) delCache(bck('translate-desc-v2', [cleanDesc, locale, sourceLang]));
       if (locale !== titleSourceLang && cleanTitle) {
         delCache(bck('translate-title-v2', [cleanTitle, locale, titleSourceLang]));
@@ -3538,14 +3549,14 @@ export async function enrichJobLocalesDCC(job, crawlerConfig, ctx = {}) {
     ? await aiLocalizeJobContentDCC({
         title: sourceTitle, company: out.company, location: out.location,
         description: resolvedSourceDescription, requirements: out.requirements || [],
-        sourceLang, titleSourceLang, minChars: localeDescFloor,
+        sourceLang, titleSourceLang, minChars: localeDescFloor, requestedLocales: repairLocales,
       }, ctx)
     : null;
   if (shouldRunDescriptionLocalization && ctx.incrAiLocalizationCalls) ctx.incrAiLocalizationCalls();
 
    const reqByLocale = (out.requirementsByLocale && typeof out.requirementsByLocale === 'object') ? { ...out.requirementsByLocale } : {};
   if (aiLocalized) {
-    for (const locale of locales) {
+    for (const locale of repairLocales) {
       const localized = aiLocalized[locale];
       if (!localized) continue;
       // CRITICAL: Never overwrite the source-lang title with AI output.
@@ -3565,7 +3576,7 @@ export async function enrichJobLocalesDCC(job, crawlerConfig, ctx = {}) {
   }
   if (shouldRunTitleLocalization) {
     // Parallelize per-locale title translations (IT→EN + IT→DE + IT→FR concurrently)
-    const titleJobs = locales
+    const titleJobs = repairLocales
       .filter((locale) => {
         if (locale === titleSourceLang) return false;
         const localizedTitle = nsFn(titleByLocale[locale] || '');
@@ -3613,20 +3624,20 @@ export async function enrichJobLocalesDCC(job, crawlerConfig, ctx = {}) {
   // Strict fallback for forced companies — parallelize per-locale
   if (forceLocalization) {
     const sourceDesc = cleanFn(currentSourceDescription);
-    const forceJobs = locales
+    const forceJobs = repairLocales
       .filter((locale) => locale !== sourceLang)
       .map(async (locale) => {
         const curDesc = cleanFn(currentByLocale[locale] || '');
         // Also retranslate thin stubs (< 45% of source) — these are AI boilerplate, not real translations
         const isThinStub = sourceDesc.length >= 500 && curDesc.length > 0 && curDesc.length < sourceDesc.length * 0.45;
-        // When needsRetranslation is explicitly set, force retranslation of all non-source
-        // locales — the existing content may be in the wrong language (e.g. Italian in EN slot).
+        // An explicit queue request forces the description in the selected
+        // locale. Legacy jobs enter this loop for every non-source locale.
         // Structure parity (#3721/#3836): also retranslate fossil translations that
         // flattened away the source's bulleted list (pre-fix cascade/merge output).
         const needsDesc = !curDesc || curDesc.length < localeDescFloor
           || currentSourceDescriptionCandidates.some((source) =>
             source.length >= localeDescFloor && isDescriptionSourceCopy(curDesc, source))
-          || isThinStub || out.needsRetranslation ||
+          || isThinStub || out.needsRetranslation || hasScopedRepair ||
           isStructureFlattenedCopy(sourceDesc, curDesc);
         let desc = null;
         if (needsDesc) {
@@ -3671,7 +3682,7 @@ export async function enrichJobLocalesDCC(job, crawlerConfig, ctx = {}) {
   const sourceDescForTrunc = cleanFn(currentSourceDescription);
   const sourceDescLenForTrunc = sourceDescForTrunc.length;
   if (sourceDescLenForTrunc >= 200) {
-    for (const locale of locales) {
+    for (const locale of repairLocales) {
       if (locale === sourceLang) continue;
       const localized = cleanFn(currentByLocale[locale] || '');
       if (localized.length > 0 && localized.length < sourceDescLenForTrunc * TRUNCATION_RATIO) {
@@ -3689,7 +3700,7 @@ export async function enrichJobLocalesDCC(job, crawlerConfig, ctx = {}) {
   // Cross-locale copy detection
   const sourceDescNorm = cleanFn(currentSourceDescription);
   if (sourceDescNorm.length >= localeDescFloor) {
-    for (const locale of locales) {
+    for (const locale of repairLocales) {
       if (locale === sourceLang) continue;
       const localizedNorm = cleanFn(currentByLocale[locale] || '').toLowerCase();
       if (localizedNorm && currentSourceDescriptionCandidates.some((source) =>

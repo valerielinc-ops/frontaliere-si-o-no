@@ -840,6 +840,45 @@ export function titleLooksUntranslated({
 }
 
 /**
+ * Additional evidence available in the translation queue. Keep this out of
+ * title-derived slug repair, which must not rederive served paths from it.
+ */
+export function titleLooksUntranslatedForRepair({ englishTitle, ...input }) {
+  const verdict = titleLooksUntranslated(input);
+  if (verdict.untranslated || input.targetLocale !== 'it') return verdict;
+
+  const body = foldText(stripEntityNames(input.title, input.company, input.location));
+  const source = foldText(stripEntityNames(input.sourceTitle, input.company, input.location));
+  const mark = (reason, evidence) => ({
+    ...verdict, untranslated: true, reason, evidence, markers: [...verdict.markers, reason],
+  });
+
+  // A copied English engineering role is actionable when the authoritative
+  // title names the role in another language. English corporate titles whose
+  // authoritative title already uses the English role stay on the base rule.
+  if (input.sourceLang !== 'en' &&
+      /\b(?:ingenieur(?:e|in)?|ingegnere)\b/.test(source) &&
+      /\bengineers?\b/.test(body) &&
+      verdict.detected.lang === 'en' && verdict.detected.confidence >= 0.55 &&
+      isTitleSourceCopy(input.title, englishTitle)) {
+    return mark('source-copy', englishTitle);
+  }
+
+  // Distinguish a partially translated German role from a borrowed job name
+  // or gender code: both the professional qualifier and the work schedule
+  // must still match words in the authoritative German title.
+  if (input.sourceLang === 'de') {
+    const qualifier = body.match(/\bberuflich(?:e[rmns]?)?\b/)?.[0];
+    const schedule = body.match(/\b(?:teilzeit|vollzeit)\b/)?.[0];
+    if (qualifier && schedule && contentTokens(source).includes(qualifier) &&
+        contentTokens(source).includes(schedule)) {
+      return mark('source-overlap', `${qualifier} ${schedule}`);
+    }
+  }
+  return verdict;
+}
+
+/**
  * Generic "this slot is not in `targetLocale`" check — the 3-argument form kept
  * for the call sites in dedicated-crawler-common.mjs.
  *

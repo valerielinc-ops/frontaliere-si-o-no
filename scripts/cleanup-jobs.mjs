@@ -23,6 +23,7 @@ import {
   DEFAULT_TIMEOUT_MS,
 } from './lib/validate-job-url.mjs';
 import { hardenJobLocaleFields, stableSlugHash } from './lib/dedicated-crawler-common.mjs';
+import { classifyRetranslation } from './lib/translation-incomplete.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { resolveJobDiffKey } from './lib/job-match-key.mjs';
 import { sliceSlugFieldsChanged } from './lib/slice-slug-fields-changed.mjs';
@@ -1087,6 +1088,7 @@ async function main() {
   }
 
   const finalJobs = HOUSEKEEPING_SCOPE ? [...untouchedJobs, ...kept] : kept;
+  for (const job of kept) classifyRetranslation(job);
   localeReportJobs = finalJobs;
 
   writeJson(DATA_JOBS_PATH, finalJobs);

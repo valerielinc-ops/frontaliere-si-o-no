@@ -58,6 +58,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+import { getRetranslationLocales } from './lib/translation-incomplete.mjs';
 import { isIncomplete, reconcileRetranslationState } from './relocalize-pending-jobs.mjs';
 import {
   isDescriptionSourceCopy,
@@ -65,7 +66,7 @@ import {
   normalizeJobLocale,
   sourceLocaleTextCandidates,
   sourceLocaleTextForTranslation,
-  titleLooksUntranslated,
+  titleLooksUntranslatedForRepair,
 } from './lib/job-locale-utils.mjs';
 import { fillUnsupportedSourceTitleSlots } from './lib/dedicated-crawler-common.mjs';
 import {
@@ -384,8 +385,9 @@ export function missingSlots(job) {
   const sourceTitle = mopupSourceText(job, 'title', MIN_TITLE_CHARS);
   const sourceDescCandidates = sourceLocaleTextCandidates(job, 'description');
   const slots = [];
+  const pending = job.needsRetranslationLocales ?? getRetranslationLocales(job);
 
-  for (const locale of LOCALES) {
+  for (const locale of pending ?? LOCALES) {
     const title = (tbl[locale] || '').trim();
     const desc = (dbl[locale] || '').trim();
 
@@ -1047,7 +1049,8 @@ export function classifyMopupStructure({
         decision: existing === incoming ? 'skip:no-op' : 'skip:existing-good',
       };
     }
-    const ask = (title) => titleLooksUntranslated({
+    const ask = (title) => titleLooksUntranslatedForRepair({
+      englishTitle: job.titleByLocale?.en,
       title,
       sourceTitle: normalizedSourceText,
       sourceLang: srcLang,
