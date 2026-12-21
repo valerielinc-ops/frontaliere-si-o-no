@@ -3470,7 +3470,7 @@ function runJobAlertMatcherHealth(inventoryJobs, {
   }
 }
 
-async function main() {
+async function main({ availability } = {}) {
   console.log('🔔 Job Alert Matching — Starting...');
   console.log(`   Mode: ${DRY_RUN ? 'DRY RUN' : 'LIVE'}`);
   console.log(`   Ranking impressions: ${JOB_EMAIL_RANKING_IMPRESSIONS_MODE} (requested=${process.env.JOB_EMAIL_RANKING_IMPRESSIONS_MODE || 'auto'}; ranking enabled=${JOB_EMAIL_RANKING_CONFIG.enabled}, rollout=${JOB_EMAIL_RANKING_CONFIG.rollout}, treatment=${JOB_EMAIL_RANKING_CONFIG.treatmentVariant})`);
@@ -3532,7 +3532,9 @@ async function main() {
   // slug/slugByLocale/canton/location fields are absent from data/jobs.json and
   // the one-tap precision boost never materializes. Expected: ≫ 0.
   console.log(`   Geo index entries (slug/id → location): ${locationIndex.size}`);
+  if (availability) availability.emailsAccepted = retryOutcome.succeeded;
   if (inventoryJobs.length === 0) {
+    // Missing inventory is visible as an incomplete measurement.
     await printJobAlertFunnel({ retryOutcome });
     console.log('   No live inventory jobs — skipping.');
     return;
@@ -3620,6 +3622,7 @@ async function main() {
   console.log(`   Active alerts: ${alerts.length}`);
   if (alerts.length === 0) {
     await printJobAlertFunnel({ funnelIn, retryOutcome });
+    if (availability) availability.complete = true;
     console.log('   No active alerts — skipping.');
     return;
   }
@@ -4216,6 +4219,8 @@ async function main() {
   }
 
   // 3. Match alerts to jobs
+  const evaluatedRecipients = availability ? new Set() : null;
+  const recipientsWithNewJobs = availability ? new Set() : null;
   let totalMatches = 0;
   // Shared across every alert/locale below so the same job's page is never
   // HEAD-checked twice in one run (#3172).
@@ -4653,6 +4658,7 @@ async function main() {
         quotaExhausted = true;
         break;
       }
+      if (evaluatedRecipients) evaluatedRecipients.add(alert.email.trim().toLowerCase());
       addZeroMatchPlanToSummary(zeroMatchAccumulator, {
         candidateCount,
         rankedCount,
@@ -4729,6 +4735,9 @@ async function main() {
     // out next run. buildAlertEmail renders up to MAX_JOB_CARDS cards.
     // References, not copies — cheap to carry to the post-send persistence step.
     const sentJobs = rankedForEmail.slice(0, MAX_JOB_CARDS);
+    if (recipientsWithNewJobs && !discoveryMode && sentJobs.some((job) => isActuallyNewJob(job, now))) {
+      recipientsWithNewJobs.add(alert.email.trim().toLowerCase());
+    }
 
     // Per-user send-time (#3798): this channel's own preferred hour first
     // (job_alert_subscribers/{email}), falling back to the subscriber's
@@ -4993,6 +5002,14 @@ async function main() {
     }
   }
 
+  if (availability) {
+    availability.subscribersEvaluated = evaluatedRecipients.size;
+    availability.subscribersWithNewJobs = recipientsWithNewJobs.size;
+    availability.emailsAccepted += runStats.sent;
+    // A provider cap can prevent evaluating the intended audience. An
+    // inventory with no fresh jobs still gives an exact zero.
+    availability.complete = zeroMatchSummary.alertCount === alerts.length || genuinelyFreshJobs === 0;
+  }
   jobAlertMetrics.set('alertsEligible', funnelIn.eligible);
   jobAlertMetrics.set('emailsPlanned', runStats.planned);
   jobAlertMetrics.set('emailsSent', runStats.sent);
@@ -5092,7 +5109,22 @@ export function emitJobAlertMetrics({ metrics = jobAlertMetrics, log = console.l
 
 async function runMain() {
   try {
-    await main();
+    const availability = process.argv.includes('--measure-primary-availability') && !DRY_RUN && !ALLOWED_EMAILS
+      ? { day: TODAY_ISO, subscribersEvaluated: 0, subscribersWithNewJobs: 0, emailsAccepted: 0, complete: false }
+      : undefined;
+    await main({ availability });
+    if (availability) {
+      try {
+        const { recordJobAlertAvailability } = await import('./lib/job-alert-availability-monitor.mjs');
+        const row = await recordJobAlertAvailability(await getFirestoreAdmin(), {
+          ...availability,
+          measuredAt: new Date().toISOString(),
+        });
+        console.log('JOB_ALERT_AVAILABILITY', JSON.stringify(row));
+      } catch (error) {
+        console.warn(`::warning::Job-alert availability monitoring failed: ${redactEmailAddresses(error?.message)}`);
+      }
+    }
   } finally {
     emitJobAlertMetrics();
   }

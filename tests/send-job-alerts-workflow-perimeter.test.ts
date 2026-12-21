@@ -68,7 +68,7 @@ function resolveImport(from: string, specifier: string): string | null {
   return null;
 }
 
-function importClosure(entries: string[]) {
+function importClosure(entries: string[], { senderSecretsOnly = false } = {}) {
   const seen = new Map<string, string>();
   const missing: string[] = [];
   const queue = [...entries];
@@ -81,6 +81,11 @@ function importClosure(entries: string[]) {
     if (!/\.(m?js|ts|tsx)$/.test(rel)) continue;
     for (const spec of importSpecifiers(src)) {
       const target = resolveImport(rel, spec);
+      // This lazy import lives inside the Auth deletion handler's
+      // cleanup of payment secrets. The sender reads tombstone predicates
+      // from the same module and never runs the deletion handler.
+      if (senderSecretsOnly && rel === 'functions/src/authAccountCleanup.js'
+        && target === 'functions/src/assistedApplicationSubmissionCharge.js') continue;
       if (target && !seen.has(target)) queue.push(target);
     }
   }
@@ -197,7 +202,7 @@ describe('segreti: solo le chiavi che il codice legge', () => {
 
   it('ogni chiave Remote Config letta dal codice del job e elencata', () => {
     const missing: string[] = [];
-    for (const rel of closure.files.keys()) {
+    for (const rel of importClosure(ENTRY_POINTS, { senderSecretsOnly: true }).files.keys()) {
       if (KEYS_NOT_NEEDED_FROM.has(rel) || !/\.(m?js|ts)$/.test(rel)) continue;
       for (const name of readFromProcessEnv(rel)) {
         if (mapped.has(name) && !listed.has(name)) missing.push(`${name} (${rel})`);

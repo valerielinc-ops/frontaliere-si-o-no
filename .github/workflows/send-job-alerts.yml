@@ -218,10 +218,15 @@ jobs:
           TARGET_EMAIL: ${{ inputs.target_email }}
           ALLOW_SIDE_EFFECT: 'true'
           EFFECTIVE_DRY_RUN: ${{ inputs.dry_run == true || inputs.dry_run == 'true' }}
+          SCHEDULED_SLOT: ${{ github.ref == 'refs/heads/main' && inputs.trigger_source == 'cloud-scheduler' && inputs.scheduled_slot || '' }}
           # Bypass newsletter cooldown when targeting a single test recipient
           SKIP_NEWSLETTER_COOLDOWN: ${{ inputs.target_email != '' && '1' || '' }}
         run: |
-          node scripts/send-job-alerts.mjs
+          args=()
+          if [[ "$SCHEDULED_SLOT" == "$(date -u +%F)T05:00:00.000Z" ]]; then
+            args+=(--measure-primary-availability)
+          fi
+          node scripts/send-job-alerts.mjs "${args[@]}"
 
       - name: Report failure to GitHub Issues
         if: steps.send-alerts.outcome == 'failure'
