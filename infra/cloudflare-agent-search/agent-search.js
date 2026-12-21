@@ -436,18 +436,24 @@ async function mapLimit(items, limit, fn) {
  * than PAGE_MIN_SUCCESS_SHARE pages answering means the site did not answer:
  * the build fails like for a missing source instead of caching a gap. A page
  * that answers with noindex or a canonical elsewhere counts as answered: it is
- * left out on purpose, not lost.
+ * left out on purpose, not lost. The pages are read six at a time, each to
+ * its </head> and then closed, after every other source of the build has been
+ * read: the six-connection limit holds by construction.
  */
 export async function fetchPages(fetchImpl, sitemaps) {
   const pages = [];
   for (const { def, xml } of sitemaps) {
     const seen = new Set();
+    const before = pages.length;
     for (const urls of parseArticleSitemap(xml)) {
       if (!urls.it || seen.has(urls.it) || /\.(?:pdf|xml|txt|json)(?:[?#]|$)/i.test(urls.it)) continue;
       seen.add(urls.it);
       const id = lastPathSegment(urls.it);
       if (id) pages.push({ key: def.key, id, urls });
     }
+    // A sitemap that answers but lists no page is a broken source, not an
+    // empty section: fail like for a missing one instead of caching the gap.
+    if (pages.length === before) throw new Error(`agent-search: ${def.sitemap} lists no ${def.label} page`);
   }
   const jobs = pages.flatMap((page, pageIdx) => LOCALES.filter((l) => page.urls[l]).map((locale) => ({ pageIdx, locale })));
   const heads = await mapLimit(jobs, PAGE_FETCH_CONCURRENCY, ({ pageIdx, locale }) => fetchPageHead(fetchImpl, pages[pageIdx].urls[locale]));
@@ -609,23 +615,72 @@ export function resetAgentSearchStateForTests() {
   rateWindows.clear();
 }
 
-/** Starts the download now; the body is parsed only when `read()` is awaited. */
-function startFetch(fetchImpl, url, as) {
-  const pending = fetchImpl(url, {
-    cf: { cacheTtl: SOURCE_CACHE_SECONDS, cacheEverything: true },
-    signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
-  }).then((response) => {
-    if (!response.ok) throw new Error(`agent-search: ${url} answered ${response.status}`);
-    return response;
-  });
-  pending.catch(() => {}); // surfaced by read(); avoids an unhandled rejection meanwhile
-  return { read: async () => { const response = await pending; return as === 'json' ? response.json() : response.text(); } };
+/** Connections an invocation keeps open at once (Workers limit). */
+export const MAX_OPEN_SOURCES = 6;
+
+/**
+ * The downloads of one build. `start(url, as)` queues a download and returns
+ * `read()`; at most MAX_OPEN_SOURCES are started and not yet read, and the
+ * next queued one starts only when a body has been read to the end (or its
+ * download failed). The queue is FIFO and every caller reads in the order it
+ * started, so the oldest open download is always the one being read: the
+ * runtime never sees connections waiting on unread bodies, which is when it
+ * cancels the least recently used one.
+ */
+export function createSourceFetcher(fetchImpl, limit = MAX_OPEN_SOURCES) {
+  let open = 0;
+  const queue = [];
+  const acquire = () => {
+    if (open < limit) {
+      open += 1;
+      return Promise.resolve();
+    }
+    return new Promise((resolve) => queue.push(resolve));
+  };
+  const release = () => {
+    const next = queue.shift();
+    if (next) next();
+    else open -= 1;
+  };
+  return {
+    start(url, as) {
+      let held = true;
+      const done = () => {
+        if (held) {
+          held = false;
+          release();
+        }
+      };
+      const pending = acquire()
+        .then(() => fetchImpl(url, {
+          cf: { cacheTtl: SOURCE_CACHE_SECONDS, cacheEverything: true },
+          signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
+        }))
+        .then((response) => {
+          if (!response.ok) {
+            response.body?.cancel?.().catch?.(() => {});
+            throw new Error(`agent-search: ${url} answered ${response.status}`);
+          }
+          return response;
+        });
+      pending.catch(done); // a failed download frees its slot; read() surfaces the error
+      return {
+        read: async () => {
+          try {
+            const response = await pending;
+            return as === 'json' ? await response.json() : await response.text();
+          } finally {
+            done();
+          }
+        },
+      };
+    },
+  };
 }
 
 /**
- * Downloads in phases, each read in the order it was started: an invocation
- * keeps at most six connections open, and a download waiting for a slot held
- * by an unread body is what makes the runtime cancel connections. Within a
+ * Downloads in phases through one createSourceFetcher (at most six started
+ * and unread at once), each phase read in the order it was started. Within a
  * phase the downloads overlap; bodies are parsed and dropped one at a time.
  *
  *   1. slugs.json, the two article sitemaps and date files, canton-articles.json
@@ -635,14 +690,15 @@ function startFetch(fetchImpl, url, as) {
  */
 export async function fetchSourcesAndBuild({ fetchImpl = fetch, now = Date.now(), minArticles } = {}) {
   const builder = createIndexBuilder();
+  const sources = createSourceFetcher(fetchImpl);
 
-  const slugsSource = startFetch(fetchImpl, SLUGS_URL, 'json');
+  const slugsSource = sources.start(SLUGS_URL, 'json');
   const sectionSources = SECTIONS.map((def) => ({
     def,
-    sitemap: startFetch(fetchImpl, def.sitemap, 'text'),
-    articles: startFetch(fetchImpl, def.articles, 'json'),
+    sitemap: sources.start(def.sitemap, 'text'),
+    articles: sources.start(def.articles, 'json'),
   }));
-  const cantonArticlesSource = startFetch(fetchImpl, CANTON_ARTICLES_URL, 'json');
+  const cantonArticlesSource = sources.start(CANTON_ARTICLES_URL, 'json');
   let slugs = await slugsSource.read();
   const handles = [];
   for (const source of sectionSources) {
@@ -656,7 +712,7 @@ export async function fetchSourcesAndBuild({ fetchImpl = fetch, now = Date.now()
     cantonArticles.get(article?.section).push(article);
   }
 
-  const cantonSitemaps = cantons.map((canton) => startFetch(fetchImpl, cantonSitemapUrl(canton.key), 'text'));
+  const cantonSitemaps = cantons.map((canton) => sources.start(cantonSitemapUrl(canton.key), 'text'));
   const cantonHandle = [];
   for (const [i, canton] of cantons.entries()) {
     cantonHandle.push(...builder.addSection(canton.key, await cantonSitemaps[i].read(), canton.reverse, cantonArticles.get(canton.key)));
@@ -666,10 +722,10 @@ export async function fetchSourcesAndBuild({ fetchImpl = fetch, now = Date.now()
   const metaSources = [
     ...SECTIONS.map((def, i) => ({ handle: handles[i], url: def.meta })),
     { handle: cantonHandle, url: cantonMetaUrl },
-  ].flatMap(({ handle, url }) => LOCALES.map((locale) => ({ handle, locale, meta: startFetch(fetchImpl, url(locale), 'json') })));
+  ].flatMap(({ handle, url }) => LOCALES.map((locale) => ({ handle, locale, meta: sources.start(url(locale), 'json') })));
   for (const source of metaSources) builder.addLocale(source.handle, source.locale, await source.meta.read());
 
-  const pageSitemaps = PAGE_SOURCES.map((def) => ({ def, sitemap: startFetch(fetchImpl, def.sitemap, 'text') }));
+  const pageSitemaps = PAGE_SOURCES.map((def) => ({ def, sitemap: sources.start(def.sitemap, 'text') }));
   const sitemaps = [];
   for (const { def, sitemap } of pageSitemaps) sitemaps.push({ def, xml: await sitemap.read() });
   for (const page of await fetchPages(fetchImpl, sitemaps)) builder.addPage(page.key, page.id, page.urls, page.texts);

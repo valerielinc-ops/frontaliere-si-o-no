@@ -17,6 +17,7 @@ const {
   CDN_EDGE,
   INDEX_CACHE_KEY,
   INDEX_MAX_AGE_MS,
+  MAX_OPEN_SOURCES,
   MAX_QUERY_CHARS,
   OPENSEARCH_PATH,
   RATE_LIMIT_MAX,
@@ -221,6 +222,49 @@ function fakeFetch(overrides: Record<string, number> = {}) {
   return Object.assign(fn, { seen });
 }
 
+/**
+ * Like fakeFetch, but counts the downloads started and not yet consumed: a
+ * body counts as consumed once its stream is read to the end or cancelled
+ * (the page heads are cancelled after </head>). `extra` adds or replaces sources.
+ */
+function countingFetch(extra: Record<string, unknown> = {}) {
+  const state = { open: 0, maxOpen: 0, calls: 0 };
+  const all: Record<string, unknown> = { ...SOURCES, ...extra };
+  const fn = async (input: string) => {
+    const url = String(input);
+    state.calls += 1;
+    state.open += 1;
+    state.maxOpen = Math.max(state.maxOpen, state.open);
+    const found = url in all;
+    const raw = found ? (typeof all[url] === 'string' ? (all[url] as string) : JSON.stringify(all[url])) : 'missing';
+    let closed = false;
+    const close = () => {
+      if (!closed) {
+        closed = true;
+        state.open -= 1;
+      }
+    };
+    let sent = false;
+    const body = new ReadableStream({
+      pull(controller) {
+        if (!sent) {
+          sent = true;
+          controller.enqueue(new TextEncoder().encode(raw));
+        } else {
+          controller.close();
+          close();
+        }
+      },
+      cancel() {
+        close();
+      },
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    return new Response(body, { status: found ? 200 : 404 });
+  };
+  return Object.assign(fn, { state });
+}
+
 function fakeCache() {
   const store = new Map<string, Response>();
   return {
@@ -377,6 +421,29 @@ describe('canton articles, glossary and guides', () => {
     expect(at(cantonMetaUrl('fr'))).toBeLessThan(at(PAGE_SOURCES[0].sitemap));
     expect(at(PAGE_SOURCES[1].sitemap)).toBeLessThan(at(`${S}/glossario-frontaliere/tredicesima/`));
     expect(fetchImpl.seen.filter((url: string) => url.includes('sitemap-articles-'))).toEqual([cantonSitemapUrl('canton-ti')]);
+  });
+
+  it('never has more than six downloads started and unread, with 24 canton sitemaps and 12 meta files', async () => {
+    const codes = ['ag', 'ai', 'ar', 'be', 'bl', 'bs', 'fr', 'ge', 'gl', 'gr', 'ju', 'lu', 'ne', 'nw', 'ow', 'sg', 'sh', 'so', 'sz', 'tg', 'ur', 'vd', 'vs'];
+    const cantons: Record<string, unknown> = { ...SLUGS.cantons };
+    const extra: Record<string, unknown> = {};
+    for (const code of codes) {
+      cantons[`canton-${code}`] = {};
+      extra[cantonSitemapUrl(`canton-${code}`)] = '<?xml version="1.0"?><urlset></urlset>';
+    }
+    extra[`${CDN_EDGE}/articles-api/slugs.json`] = { ...SLUGS, cantons };
+    const fetchImpl = countingFetch(extra);
+    const index = await fetchSourcesAndBuild({ fetchImpl, now: 1, minArticles: 1 });
+    expect(index.articles.some((a: unknown[]) => a[0] === 'canton-ti')).toBe(true);
+    // 6 + 24 canton sitemaps + 12 meta + 2 page sitemaps + 5 page heads
+    expect(fetchImpl.state.calls).toBe(49);
+    expect(fetchImpl.state.maxOpen).toBe(MAX_OPEN_SOURCES);
+    expect(fetchImpl.state.open).toBe(0);
+  });
+
+  it('refuses a page sitemap that answers but lists no page', async () => {
+    const fetchImpl = countingFetch({ [PAGE_SOURCES[1].sitemap]: '<?xml version="1.0"?><urlset></urlset>' });
+    await expect(fetchSourcesAndBuild({ fetchImpl, now: 1, minArticles: 1 })).rejects.toThrow(/sitemap-guides\.xml lists no guide page/);
   });
 
   it('reads title and description whatever the attribute order and quoting, and drops the site suffix', () => {
