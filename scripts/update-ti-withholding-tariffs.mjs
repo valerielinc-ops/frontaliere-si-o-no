@@ -32,7 +32,8 @@
  * Copre le tariffe A, B, C, H (ordinarie) e R, S, T, U (nuovi frontalieri,
  * Accordo 2020 art. 3: l'aliquota e' gia' quella dell'80%) con 0-5 figli,
  * cioe' 46 codici (H e U esistono solo con almeno 1 figlio), sempre nella
- * variante N (nessuna imposta di culto).
+ * variante N (nessuna imposta di culto). Dal 2027 include W, X, Y, Z per
+ * residenti all'estero fuori accordo: 23 codici aggiuntivi, con Z da 1 figlio.
  *
  * Formato dell'output: per codice una lista piatta `[da, aliquota, da,
  * aliquota, ...]` dove `da` e' il reddito mensile in CHF dal quale vale
@@ -44,8 +45,9 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const LETTERS = ['A', 'B', 'C', 'H', 'R', 'S', 'T', 'U'];
+const NON_AGREEMENT_LETTERS = ['W', 'X', 'Y', 'Z'];
 const MAX_CHILDREN = 5;
-const MIN_CHILDREN = { H: 1, U: 1 };
+const MIN_CHILDREN = { H: 1, U: 1, Z: 1 };
 const CHURCH_VARIANT = 'N';
 const STEP_CENTS = 5000;
 const FIRST_FROM_CENTS = 100;
@@ -53,10 +55,11 @@ const FIRST_STEP_CENTS = 25000;
 
 export const SOURCE_PAGE_URL = 'https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme';
 
-/** I 46 codici coperti, nell'ordine in cui compaiono nel JSON. */
-export function coveredCodes() {
+/** Codici coperti per l'anno, nell'ordine in cui compaiono nel JSON. */
+export function coveredCodes(year = 2026) {
+  const letters = year >= 2027 ? [...LETTERS, ...NON_AGREEMENT_LETTERS] : LETTERS;
   const codes = [];
-  for (const letter of LETTERS) {
+  for (const letter of letters) {
     for (let kids = MIN_CHILDREN[letter] ?? 0; kids <= MAX_CHILDREN; kids += 1) codes.push(`${letter}${kids}`);
   }
   return codes;
@@ -94,7 +97,8 @@ export function buildTariffDocument(text, { year, sourceUrl }) {
   const header = lines.find((line) => line.startsWith('00'));
   if (!header || header.slice(2, 4) !== 'TI') fail('manca la riga di testata 00TI: il file non e\' della tariffa Ticino');
   const fileDate = header.slice(19, 27).trim();
-  const wanted = new Set(coveredCodes().map((code) => `${code}${CHURCH_VARIANT}`));
+  const codes = coveredCodes(year);
+  const wanted = new Set(codes.map((code) => `${code}${CHURCH_VARIANT}`));
   const byCode = new Map();
   lines.forEach((line, index) => {
     if (!line.startsWith('06')) return;
@@ -106,7 +110,7 @@ export function buildTariffDocument(text, { year, sourceUrl }) {
 
   const tariffs = {};
   let sourceRows = 0;
-  for (const code of coveredCodes()) {
+  for (const code of codes) {
     const rows = byCode.get(`${code}${CHURCH_VARIANT}`);
     if (!rows?.length) fail(`codice ${code}${CHURCH_VARIANT} assente dal file`);
     const flat = [];

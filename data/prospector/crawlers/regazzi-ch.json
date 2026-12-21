@@ -1,0 +1,24 @@
+{
+  "companyKey": "regazzi-ch",
+  "companyName": "Regazzi Holding SA",
+  "companyHost": "regazzi.ch",
+  "verifiedEmployerDomain": "regazzi.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.regazzi.ch/de/rollladen-ueber-uns/jobs"
+  ],
+  "detailTemplate": "/assets/Stellenangebote/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Tecnico manutentore (100%) Regazzi offerta lavoro tecnico manutentore",
+    "Mitarbeiter*in Verkaufsinnendienst (100%) Stellenangebot Mitarbeiter*in Verkaufsinnendienst"
+  ],
+  "canton": "TI",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-21T14:39:20.969Z",
+  "candidateKey": "regazzi@gordola"
+}

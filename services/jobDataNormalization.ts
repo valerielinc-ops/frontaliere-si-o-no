@@ -654,6 +654,7 @@ export const CRAWLED_COMPANY_LOGOS: Record<string, string> = {
  'zaugg': '/images/brands/zaugg.png',
  'zindel-united-swiss': 'https://www.zindel-united.swiss/apple-touch-icon.png',
  'zucchetti-switzerland': gFavicon('zucchetti.com'),
+ 'zuercherconsulting-ch': 'https://www.zuercherconsulting.ch/wp-content/uploads/2018/11/logo.jpg',
  'zuger-kantonsspital': cLogo('zgks.ch'),
  'zurich-insurance': cLogo('zurichinsurance.ch'),
  'zurich-insurance-sede-ticino': gFavicon('zurich.ch'),

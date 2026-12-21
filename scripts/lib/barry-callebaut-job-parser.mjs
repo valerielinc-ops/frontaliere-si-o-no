@@ -228,11 +228,13 @@ export async function fetchAllBarryCallebautJobs() {
     if (!title || title.length < 3) continue;
 
     // `g:location` format: "Zurich, CH, 8005" — city is the first segment.
-    const locationCity = (listing.location || '').split(',')[0].trim() || 'Zurich';
+    const [city, country, postalCode] = (listing.location || '').split(',').map((part) => part.trim());
+    const locationCity = city || 'Zurich';
     const canton = locations.resolve(listing.jobId || listing.url, () => resolveVacancyCanton(listing.location, {
       fallbackCanton: 'ZH',
       inferCanton: inferSwissTargetCanton,
       locality: locationCity,
+      postalCode: city && country?.toUpperCase() === 'CH' ? postalCode : undefined,
     }));
     if (canton === undefined) continue;
     const descriptionHtml = listing.descriptionHtml || '';

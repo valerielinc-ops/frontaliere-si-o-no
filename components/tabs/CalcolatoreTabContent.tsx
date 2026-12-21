@@ -19,6 +19,7 @@ import {
 import AiExtractableTable from '@/components/shared/AiExtractableTable';
 import FaqAccordion from '@/components/shared/FaqAccordion';
 import StructuredFaqList from '@/components/calculator/StructuredFaqList';
+import TicinoWithholdingPanel from '@/components/calculator/TicinoWithholdingPanel';
 import { SilentErrorBoundary } from '@/components/shared/ErrorBoundary';
 
 // Eagerly load InputCard in THIS chunk so it parses only when CalcolatoreTabContent loads.
@@ -173,6 +174,8 @@ export default function CalcolatoreTabContent() {
  </div>
  <div className="ml-auto flex-shrink-0 text-xs font-semibold text-on-accent/70 whitespace-nowrap hidden sm:block">{t('jobBoard.homeCta.button')}</div>
  </a>
+
+ {onCalculatorIndex && <TicinoWithholdingPanel />}
 
  {/* Persistent SilentErrorBoundary (see mobile block below for rationale):
  keeping it mounted across the showDeferredHomeWidgets idle-flip and

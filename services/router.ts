@@ -321,7 +321,7 @@ export type ActiveTab = 'calculator' | 'confronti' | 'fisco' | 'guida' | 'vita' 
 
 export type CalcolatoreSubTab = 'calculator' | 'whatif' | 'payslip' | 'ral' | 'bonus' | 'parental-leave' | 'residency' | 'salary-quiz';
 export type ConfrontiSubTab = 'exchange' | 'banks' | 'health' | 'mobile' | 'shopping' | 'cost-of-living' | 'jobs' | 'renovation';
-export type FiscoSubTab = 'tax-return' | 'calendar' | 'holidays' | 'ristorni' | 'pension' | 'pillar3' | 'quiz' | 'tax-credit' | 'withholding-rates' | 'new-frontier-tax-sim';
+export type FiscoSubTab = 'tax-return' | 'calendar' | 'holidays' | 'ristorni' | 'pension' | 'pillar3' | 'quiz' | 'tax-credit' | 'withholding-rates' | 'withholding-rates-2027' | 'new-frontier-tax-sim';
 export type GuidaSubTab = 'first-day' | 'permits' | 'border' | 'unemployment' | 'car-transfer' | 'car-cost' | 'permit-compare' | 'border-map';
 export type VitaSubTab = 'living-ch' | 'living-it' | 'companies' | 'schools' | 'nursery' | 'places' | 'transport' | 'municipalities';
 export type StatsSubTab = 'overview' | 'livability' | 'jobs-observatory' | 'salary-compare' | 'traffic-history' | 'unemployment' | 'mortgage' | 'fuel-prices' | 'health-premiums';
@@ -887,7 +887,7 @@ const GLOSSARY_TERM_REVERSE: Record<Locale, Record<string, GlossaryTermId>> = {
 export const ALL_NAVIGABLE_TABS: string[] = ['calculator', 'feedback', 'stats', 'confronti', 'fisco', 'guida', 'vita', 'plate-auctions', 'forum', 'contact', 'profile', 'gamification', 'morning', 'blog', 'glossario', 'dialetto', 'sitemap'];
 export const ALL_CALCOLATORE_SUBTABS: string[] = ['calculator', 'whatif', 'payslip', 'ral', 'bonus', 'parental-leave', 'residency', 'salary-quiz'];
 export const ALL_CONFRONTI_SUBTABS: string[] = ['exchange', 'banks', 'health', 'mobile', 'shopping', 'cost-of-living', 'jobs', 'renovation'];
-export const ALL_FISCO_SUBTABS: string[] = ['tax-return', 'calendar', 'holidays', 'ristorni', 'pension', 'pillar3', 'quiz', 'tax-credit', 'withholding-rates', 'new-frontier-tax-sim'];
+export const ALL_FISCO_SUBTABS: string[] = ['tax-return', 'calendar', 'holidays', 'ristorni', 'pension', 'pillar3', 'quiz', 'tax-credit', 'withholding-rates', 'withholding-rates-2027', 'new-frontier-tax-sim'];
 export const ALL_GUIDA_SUBTABS: string[] = ['first-day', 'permits', 'border', 'unemployment', 'car-transfer', 'car-cost', 'permit-compare', 'border-map'];
 export const ALL_VITA_SUBTABS: string[] = ['living-ch', 'living-it', 'companies', 'schools', 'nursery', 'places', 'transport', 'municipalities'];
 export const ALL_STATS_SUBTABS: string[] = ['overview', 'livability', 'jobs-observatory', 'salary-compare', 'traffic-history', 'unemployment', 'mortgage', 'fuel-prices', 'health-premiums'];
@@ -1251,6 +1251,7 @@ const FISCO_SUB_TO_SLUG: Record<FiscoSubTab, keyof SlugTable & string> = {
  quiz: 'quiz',
  'tax-credit': 'taxCredit',
  'withholding-rates': 'withholdingRates',
+ 'withholding-rates-2027': 'withholdingRates2027',
  'new-frontier-tax-sim': 'newFrontierTaxSim',
 };
 
@@ -4370,7 +4371,7 @@ export function getSeoSection(route: AppRoute): string {
  }
  const map: Record<string, string> = {
  'tax-return': 'tax-return', calendar: 'calendar', holidays: 'holidays',
- ristorni: 'ristorni', pension: 'pension', pillar3: 'pillar3', quiz: 'quiz', 'tax-credit': 'taxCredit', 'withholding-rates': 'withholdingRates', 'new-frontier-tax-sim': 'newFrontierTaxSim',
+ ristorni: 'ristorni', pension: 'pension', pillar3: 'pillar3', quiz: 'quiz', 'tax-credit': 'taxCredit', 'withholding-rates': 'withholdingRates', 'withholding-rates-2027': 'withholdingRates2027', 'new-frontier-tax-sim': 'newFrontierTaxSim',
  };
  return map[sub] || 'fisco';
  }

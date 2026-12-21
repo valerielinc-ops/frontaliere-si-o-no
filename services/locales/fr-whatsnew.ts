@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
+  'whatsNew.v31031.title': "Impôt à la source au Tessin",
+  'whatsNew.v31031.withholding.title': "Estimez la retenue pour 2026 ou 2027",
+  'whatsNew.v31031.withholding.desc': "Choisissez l’année, puis indiquez votre revenu mensuel imposable et votre situation pour estimer la retenue tessinoise sur 12 mois.",
   'whatsNew.v31030.title': "Candidatures spontanées",
   'whatsNew.v31030.similarJobs.title': "Trouve des offres similaires",
   'whatsNew.v31030.similarJobs.desc': "Quand une page secteur et canton ne propose aucune offre, tu peux voir des offres du même secteur dans les cantons voisins ou de secteurs proches dans le canton choisi.",

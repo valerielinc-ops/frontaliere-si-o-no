@@ -53,6 +53,44 @@ import { registrableDomain, normalizeHost, sameOrg } from './registrable.mjs';
 
 const EMPTY = { version: 1, updatedAt: null, platforms: {} };
 
+/** Register curated tenant hints without changing learned evidence or rejected providers. */
+export function seedCuratedTenants(registry) {
+  for (const [domain, host] of [
+    ['breezy.hr', 'microhabitat.breezy.hr'],
+    ['softgarden.io', 'lifefitness.softgarden.io'],
+  ]) {
+    let platform = registry.platforms[domain];
+    if (!platform) {
+      platform = registry.platforms[domain] = {
+        domain, status: 'candidate', seenOn: [], markers: [], hostSamples: [],
+        tenantShape: 'unknown', hostHits: {}, hostEmployers: {},
+        hostEmployerUnknown: {}, pathHits: {}, tenantCount: 0,
+        discoveredAt: new Date().toISOString(),
+      };
+    }
+    if (platform.status === 'rejected') continue;
+    platform.hostSamples ||= [];
+    if (!platform.hostSamples.includes(host)) platform.hostSamples.push(host);
+  }
+}
+
+export async function probeCuratedCandidates(registry, { onlyPlatform, maxPlatforms, maxProbe, probe }) {
+  const results = new Map();
+  for (const [domain, host] of [['breezy.hr', 'microhabitat.breezy.hr'], ['softgarden.io', 'lifefitness.softgarden.io']]) {
+    const platform = registry.platforms[domain];
+    if ((onlyPlatform && registrableDomain(onlyPlatform) !== domain) || platform?.status !== 'candidate'
+      || results.size >= maxPlatforms || results.size >= maxProbe) continue;
+    try {
+      const result = await probe(host);
+      results.set(domain, result);
+      if (result?.live && result.vacancyCount > 0) platform.status = 'confirmed';
+    } catch {
+      results.set(domain, null);
+    }
+  }
+  return results;
+}
+
 /**
  * @param {string} [file]
  * @returns {{ version: number, updatedAt: string|null, platforms: Record<string, Platform> }}

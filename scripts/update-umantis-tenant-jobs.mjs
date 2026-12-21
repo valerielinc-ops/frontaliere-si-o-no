@@ -10,7 +10,7 @@ import { extractDetailFields } from './lib/prospector/extract.mjs';
 import { extractUmantisDetailFields } from './lib/prospector/umantis-detail.mjs';
 import { evaluateSourceBackedSwissGeography } from './lib/prospector/location-evidence.mjs';
 import { resolveVacancyCanton } from './lib/vacancy-canton.mjs';
-import { normalizeSwissCantonCode, swissMunicipalityCantons } from './lib/target-swiss-locations.mjs';
+import { isKnownSwissMunicipalityInCanton, normalizeSwissCantonCode } from './lib/target-swiss-locations.mjs';
 import { settleVacancyLocations, VacancyLocationError } from './lib/vacancy-location-exclusion.mjs';
 
 const SCHAFFHAUSEN_SCHULEN_KEY = 'umantis-schaffhausen-schulen';
@@ -131,19 +131,33 @@ async function parseVacancy({ title, url, vacancyId, crawledAt, row }) {
       hasForeignLocation = true;
       continue;
     }
-    const locality = (candidate.addressLocality || candidate.location || '').replace(/^Stadt\s+/u, '').trim();
-    const matches = swissMunicipalityCantons(locality, { includeOfficialLocalities: true });
-    if (matches.length !== 1) continue;
-    const resolved = resolveVacancyCanton(locality, { fallbackCanton: null });
+    const rawLocality = (candidate.addressLocality || candidate.location || '').replace(/^Stadt\s+/u, '').trim();
+    const postalMatch = /^(\d{4})\s+(.+)$/.exec(rawLocality);
+    const locality = postalMatch?.[2] || rawLocality;
+    const postalCode = candidate.postalCode || postalMatch?.[1];
+    let resolved;
+    try {
+      resolved = resolveVacancyCanton(rawLocality, {
+        fallbackCanton: null,
+        inferCanton: () => null,
+        postalCode,
+      });
+    } catch (error) {
+      if (!(error instanceof VacancyLocationError) || error.code !== 'unverifiable') throw error;
+      continue;
+    }
+    if (!resolved) continue;
     const declaredCanton = normalizeSwissCantonCode(candidate.addressRegion);
     if (declaredCanton && declaredCanton !== resolved) throw new VacancyLocationError(vacancyId, 'unverifiable');
-    if (resolved === matches[0]) workplaces.set(locality, { locality, resolved, candidate });
+    if (isKnownSwissMunicipalityInCanton(locality, resolved, { allowOfficialLocality: true })) {
+      workplaces.set(`${locality}|${resolved}`, { locality, resolved, candidate, postalCode });
+    }
   }
   if (hasForeignLocation && !workplaces.size) return null;
   if (hasForeignLocation || workplaces.size !== 1) {
     throw new VacancyLocationError(vacancyId, candidates.length ? 'unverifiable' : 'missing');
   }
-  const [{ locality: addressLocality, resolved, candidate }] = workplaces.values();
+  const [{ locality: addressLocality, resolved, candidate, postalCode }] = workplaces.values();
   if (resolved !== canton) return null;
   if (!description) throw new Error(`Missing Umantis description for vacancy ${vacancyId}`);
   const sourceLang = detectLang(description, defaultSourceLang);
@@ -154,7 +168,7 @@ async function parseVacancy({ title, url, vacancyId, crawledAt, row }) {
     title: decodeEntities(title), titleByLocale: { [sourceLang]: decodeEntities(title) },
     description, descriptionByLocale: { [sourceLang]: description },
     canton: resolved, location: candidate.location || addressLocality, addressLocality,
-    postalCode: candidate.postalCode, streetAddress: candidate.streetAddress,
+    postalCode, streetAddress: candidate.streetAddress,
     addressCountry: 'CH', addressRegion: resolved,
     employmentType: generic.employmentType || 'OTHER',
     postedDate: generic.postedDate, url, applyUrl: url,

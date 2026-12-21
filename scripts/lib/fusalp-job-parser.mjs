@@ -358,6 +358,7 @@ export async function fetchAllFusalpJobs() {
 
       const canton = locations.resolve(detailUrl, () => country === 'CH' ? resolveVacancyCanton(city, {
         fallbackCanton: 'VS',
+        postalCode: jobLocation.addressLocality ? jobLocation.postalCode : undefined,
       }) : '');
       if (canton === undefined) continue;
 
