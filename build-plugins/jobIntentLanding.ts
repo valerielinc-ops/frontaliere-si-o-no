@@ -192,6 +192,16 @@ const EXPERIENCE_EXCEPTION = /\b(?:senza (?:alcuna )?esperienza|(?:without (?:an
 const WEEKEND_EXCLUDED_CONTEXT = /\b(?:non|nessun[oa]?|senza|mai|esclus[oaie]|facoltativ[oaie]|liber[oi]|riposo|tempo libero|chius[oi]|apert[oi]|apertura|event[oi]|no|not|never|without|off|free|leisure|excluded|optional|closed|opening|open hours|events?|festival|kein(?:e[nsrm]?)?|nicht|nie|ohne|ausgeschlossen|ausgenommen|freiwillig|frei(?:e[nsrm]?)?|freizeit|geschlossen|geoffnet|offnungszeiten|veranstaltung(?:en)?|pas|jamais|sans|exclu(?:e|s|es)?|facultati(?:f|ve)s?|repos|temps libre|libres?|ferme(?:e|s|es)?|ouvert(?:e|s|es)?|ouverture|evenement(?:s)?)\b/;
 const WEEKEND_SIGNAL_DISTANCE = 55;
 const WEEKEND_CONTEXT_DISTANCE = 80;
+// A comma before a fresh affirmative requirement separates two propositions.
+// Ordinary commas remain in the clause, including lists of days and exclusions.
+const WEEKEND_REQUIREMENT_START = new RegExp(`,\\s*(?=(?:${
+  [
+    'e richiest[oaie]|si richied[eo]|si esige',
+    '(?:candidates?|applicants?|you) (?:must|are required to)|(?:we|the role) require[s]?',
+    'bereitschaft\\b[^,;]*\\b(?:ist erforderlich|wird vorausgesetzt)|vorausgesetzt wird',
+    'disponibilite\\b[^,;]*\\b(?:exigee|requise)|(?:il faut|nous exigeons)',
+  ].join('|')
+})\\b)`);
 
 function matchesWeekendClause(clause: string): boolean {
   // An experience waiver does not waive the weekend requirement. Preserve
@@ -215,7 +225,8 @@ function matchesWeekendWork(job: JobLike): boolean {
   return [job.title, job.description, job.requirements].flat().some((field) => {
     if (typeof field !== 'string') return false;
     const text = field.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-    return text.split(/[.!?;\r\n•]+|\b(?:ma|but|aber|mais)\b/).some(matchesWeekendClause);
+    return text.split(/[.!?;\r\n•]+|\b(?:ma|but|aber|mais)\b/)
+      .some((sentence) => sentence.split(WEEKEND_REQUIREMENT_START).some(matchesWeekendClause));
   });
 }
 

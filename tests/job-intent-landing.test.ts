@@ -122,6 +122,8 @@ describe('job intent landings', () => {
     'Es ist keine Bereitschaft zur Arbeit am Samstag oder Sonntag erforderlich.',
     'Arbeitszeiten: Montag bis Freitag, Samstag ausgenommen.',
     'Samstags- und Sonntagsschichten sind freiwillig.',
+    'Non è richiesta disponibilità a lavorare, né il sabato né la domenica.',
+    'Lavoro a turni, sabato e domenica esclusi.',
   ])('excludes explicitly unrequired, optional or unrelated weekend work: %s', (description) => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
   });
@@ -132,6 +134,17 @@ describe('job intent landings', () => {
     'Arbeit am Samstag auch ohne Berufserfahrung möglich.',
     'Disponibilité le week-end, sans expérience préalable.',
   ])('keeps explicit weekend work alongside an experience waiver: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
+  it.each([
+    'Non serve il patentino per il muletto, è richiesta disponibilità a lavorare il sabato.',
+    'Non è richiesta esperienza nel settore, è richiesta disponibilità a lavorare il sabato.',
+    'No driving licence required, candidates must be available for weekend shifts.',
+    'Die Arbeitsstelle ist nicht befristet, Bereitschaft zur Arbeit am Samstag ist erforderlich.',
+    'Le permis de conduire n’est pas nécessaire, disponibilité pour travailler le dimanche exigée.',
+    'Disponibilità al lavoro il venerdì, sabato, domenica e festivi.',
+  ])('keeps an independent weekend requirement and comma-separated day lists: %s', (description) => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
   });
 
