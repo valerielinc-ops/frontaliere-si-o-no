@@ -36,8 +36,9 @@ const LISTING_URL = `${CAREER_BASE}?country=Switzerland&pagesize=50`;
 const ORIGIN = new URL(CAREER_BASE).origin;
 const BOT_TOKEN = 'FrontaliereTicino-Bot';
 const USER_AGENT = `${BOT_TOKEN}/1.0 (+https://frontaliereticino.ch/bot)`;
-const PAGE_SIZE = 50;
-const MAX_PAGES = 20;
+// If the source ignores the country and page-size filters, its default
+// pages contain 20 worldwide results (1,284 results would take 65 pages).
+const MAX_PAGES = 100;
 const MIN_REQUEST_INTERVAL_MS = 2_000;
 const RATE_LIMIT_COOLDOWN_MS = 600_000;
 const HTTP_TIMEOUT_MS = 30_000;
@@ -238,9 +239,8 @@ function detailSnapshotFailure(candidates, dropped) {
   return error;
 }
 
-/** Read one page of the filtered listing. */
-async function fetchListingPage(reader, renderedPage, page) {
-  const url = page === 1 ? LISTING_URL : `${LISTING_URL}&page=${page}`;
+/** Read one page of the public listing and its pagination evidence. */
+async function fetchListingPage(reader, renderedPage, url) {
   const { html, reason } = await reader.read(url);
   if (!html) return { rows: [], total: null, failed: reason || 'empty_document' };
   await renderedPage.setContent(html);
@@ -251,8 +251,7 @@ async function fetchListingPage(reader, renderedPage, page) {
       const a = card.querySelector('a.stretched-link, .card-title a');
       const titleEl = card.querySelector('.card-title');
       const metas = [...card.querySelectorAll('ul.job-meta li, .job-meta li')]
-        .map((li) => (li.textContent || '').trim())
-        .filter(Boolean);
+        .map((li) => (li.textContent || '').trim());
       return {
         id,
         title: (titleEl?.textContent || a?.textContent || '').trim(),
@@ -263,8 +262,26 @@ async function fetchListingPage(reader, renderedPage, page) {
         location: metas[2] || '',
       };
     });
-    const summary = (document.body.innerText.match(/Displaying\s+\d+\s+to\s+\d+\s+of\s+(\d+)\s+matching\s+jobs/i) || [])[1];
-    return { rows, total: summary ? Number(summary) : null };
+    const summary = document.body.innerText.match(/Displaying\s+(\d+)\s+to\s+(\d+)\s+of\s+(\d+)\s+matching\s+jobs/i);
+    const results = document.querySelector('#js-job-search-results')?.getAttribute('data-results');
+    const declaredTotal = /^\d+$/.test(results || '') ? Number(results) : null;
+    const summaryTotal = summary ? Number(summary[3]) : null;
+    const pagination = document.querySelector('.pagination');
+    const current = pagination?.querySelector('[aria-current="page"]')?.textContent.trim();
+    const numberedPages = [...(pagination?.querySelectorAll('.page-link') ?? [])]
+      .map(link => Number(link.textContent.trim()))
+      .filter(number => Number.isInteger(number) && number > 0);
+    return {
+      rows,
+      total: declaredTotal ?? summaryTotal,
+      start: summary ? Number(summary[1]) : null,
+      end: summary ? Number(summary[2]) : null,
+      currentPage: /^\d+$/.test(current || '') ? Number(current) : null,
+      lastVisiblePage: Math.max(0, ...numberedPages),
+      nextHref: pagination?.querySelector('a[rel~="next"]')?.getAttribute('href'),
+      failed: declaredTotal !== null && summaryTotal !== null && declaredTotal !== summaryTotal
+        ? 'listing_total_mismatch' : null,
+    };
   });
 
   if (!data.rows.length && data.total === null) data.failed = 'listing_selector_missing';
@@ -409,110 +426,73 @@ async function discoverAllRows() {
     const seenIds = new Set();
     const rows = [];
     let totalLabel = null;
+    let url = LISTING_URL;
     let paginationComplete = false;
 
     for (let page = 1; page <= MAX_PAGES; page++) {
       let listing;
       try {
-        listing = await fetchListingPage(reader, renderedPage, page);
+        listing = await fetchListingPage(reader, renderedPage, url);
         if (/^http_5\d\d$/.test(listing.failed || '')) {
-          listing = await fetchListingPage(reader, renderedPage, page);
+          listing = await fetchListingPage(reader, renderedPage, url);
         }
       } catch (error) {
         throw listingSnapshotFailure(error.message, rows.length);
       }
-      const { rows: pageRows, total, failed } = listing;
-      if (total !== null && totalLabel === null) {
-        totalLabel = total;
-        console.log(`   Richemont reports ${total} matching jobs`);
-      } else if (total !== null && totalLabel !== total) {
-        throw listingSnapshotFailure(
-          `Richemont listing total changed during pagination (${totalLabel} → ${total})`,
-          rows.length,
-        );
-      }
+      const { rows: pageRows, total, failed, start, end, currentPage, lastVisiblePage, nextHref } = listing;
       if (failed) {
-        // A failed response cannot prove the end of the listing.
-        throw listingSnapshotFailure(
-          `Richemont listing page ${page} failed (${failed}); refusing partial publication`,
-          rows.length,
-        );
+        throw listingSnapshotFailure(`Richemont listing page ${page} failed (${failed})`, rows.length);
       }
-      if (!pageRows.length) {
-        if (totalLabel !== null && rows.length > totalLabel) {
-          throw listingSnapshotFailure(
-            `Richemont listing exceeded its declared total (${rows.length} > ${totalLabel})`,
-            rows.length,
-          );
-        }
-        if (totalLabel !== null && rows.length < totalLabel) {
-          throw listingSnapshotFailure(
-            `Richemont listing ended at ${rows.length}/${totalLabel} rows`,
-            rows.length,
-          );
-        }
-        paginationComplete = true;
-        break;
+      if (total !== null && totalLabel !== null && totalLabel !== total) {
+        throw listingSnapshotFailure(`Richemont listing total changed (${totalLabel} → ${total})`, rows.length);
+      }
+      totalLabel ??= total;
+
+      if ((currentPage != null && currentPage !== page)
+        || (pageRows.length && start != null && (start !== seenIds.size + 1 || end !== seenIds.size + pageRows.length))) {
+        throw listingSnapshotFailure(`Richemont listing page ${page} did not advance to the requested range`, rows.length);
       }
 
-      // The origin can return the worldwide listing when the country filter
-      // is ignored. Its total cannot prove coverage of the Swiss snapshot.
-      if (pageRows.some(row => !/,\s*CH$/i.test(row.location))) {
-        throw listingSnapshotFailure(`Richemont listing page ${page} did not honour the Switzerland filter`, rows.length);
-      }
-
-      let added = 0;
-      let invalidRows = 0;
-      for (const r of pageRows) {
-        const href = String(r.href || '');
-        const id = r.id || (href.match(/jobs\/(jr\d+)/i) || [])[1] || '';
-        if (!id || !href || !String(r.title || '').trim()) {
-          invalidRows += 1;
-          continue;
+      // Count every card for completeness. Enrich only cards whose explicit
+      // listing country is Switzerland, even if the source ignored its filter.
+      for (const row of pageRows) {
+        const href = String(row.href || '');
+        const id = row.id || (href.match(/jobs\/(jr\d+)/i) || [])[1];
+        const country = row.location?.match(/,\s*([A-Z]{2})$/i)?.[1]?.toUpperCase();
+        if (!id || !href || !String(row.title || '').trim() || !country) {
+          throw listingSnapshotFailure(`Richemont listing page ${page} has a card without ID, URL, title or country`, rows.length);
         }
-        if (seenIds.has(id)) continue;
+        if (seenIds.has(id)) {
+          throw listingSnapshotFailure(`Richemont listing page ${page} repeated a vacancy before coverage was complete`, rows.length);
+        }
         seenIds.add(id);
-        const url = href.startsWith('http') ? href : `${ORIGIN}${href.startsWith('/') ? '' : '/'}${href}`;
-        rows.push({ ...r, id, url });
-        added++;
+        if (country === 'CH') {
+          const detailUrl = href.startsWith('http') ? href : `${ORIGIN}${href.startsWith('/') ? '' : '/'}${href}`;
+          rows.push({ ...row, id, url: detailUrl });
+        }
       }
-      if (invalidRows > 0) {
-        throw listingSnapshotFailure(
-          `Richemont listing page ${page} contained ${invalidRows} row(s) without a stable id, URL, or title`,
-          rows.length + invalidRows,
-        );
+      console.log(`   Richemont listing page ${page}: ${seenIds.size}/${totalLabel ?? '?'} cards, ${rows.length} Swiss`);
+
+      if (totalLabel !== null && seenIds.size > totalLabel) {
+        throw listingSnapshotFailure(`Richemont listing exceeded its declared total (${seenIds.size} > ${totalLabel})`, rows.length);
       }
-      console.log(`   Page ${page}: ${pageRows.length} rows on page, ${added} new (running total: ${rows.length})`);
-      if (totalLabel !== null && rows.length > totalLabel) {
-        throw listingSnapshotFailure(
-          `Richemont listing exceeded its declared total (${rows.length} > ${totalLabel})`,
-          rows.length,
-        );
-      }
-      if (totalLabel !== null && rows.length >= totalLabel) {
-        paginationComplete = true;
-        break;
-      }
-      if (added === 0) {
-        throw listingSnapshotFailure(
-          `Richemont listing page ${page} added no new jobs before coverage was complete`,
-          rows.length,
-        );
-      }
-      if (pageRows.length < PAGE_SIZE) {
-        // When the portal omits its summary, a valid short response is the
-        // only available end-of-pagination signal. A declared total remains
-        // authoritative: an earlier branch already rejects a short page that
-        // leaves that total uncovered.
-        if (totalLabel !== null) {
-          throw listingSnapshotFailure(
-            `Richemont listing page ${page} ended at ${rows.length}/${totalLabel} rows`,
-            rows.length,
-          );
+      if (!nextHref) {
+        const missingPage = lastVisiblePage > page;
+        const totalMatches = totalLabel === null ? currentPage === page && pageRows.length > 0 : seenIds.size === totalLabel;
+        if (missingPage || !totalMatches) {
+          throw listingSnapshotFailure(`Richemont listing ended without complete coverage (${seenIds.size}/${totalLabel ?? '?'})`, rows.length);
         }
         paginationComplete = true;
         break;
       }
+
+      const nextUrl = URL.parse(nextHref, url);
+      if (!pageRows.length || seenIds.size === totalLabel || nextUrl?.origin !== ORIGIN
+        || nextUrl.pathname !== new URL(CAREER_BASE).pathname || nextUrl.searchParams.get('page') !== String(page + 1)) {
+        throw listingSnapshotFailure(`Richemont listing page ${page} has an inconsistent next link`, rows.length);
+      }
+      nextUrl.hash = '';
+      url = nextUrl.href;
     }
 
     if (!paginationComplete) {
@@ -521,6 +501,7 @@ async function discoverAllRows() {
         rows.length,
       );
     }
+    console.log(`   Richemont complete listing: ${rows.length} Swiss vacancies from ${seenIds.size} cards`);
 
     // Enrich the proven Swiss snapshot in the same sequential request stream.
     if (rows.length) {

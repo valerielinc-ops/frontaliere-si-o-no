@@ -3,7 +3,7 @@ import { afterEach, describe, it, expect, vi } from 'vitest';
 
 const runtimeState = vi.hoisted(() => {
   return {
-    scenario: 'none' as 'none' | 'partial-listing' | 'listing-failure' | 'detail-failure' | 'structured-detail' | 'over-total-empty' | 'discovery-error' | 'foreign-listing' | 'rate-limited' | 'native-markup',
+    scenario: 'none' as 'none' | 'partial-listing' | 'listing-failure' | 'detail-failure' | 'structured-detail' | 'over-total-empty' | 'discovery-error' | 'rate-limited' | 'native-markup' | 'global-markup' | 'repeated-page' | 'missing-country',
     calls: 0,
     requests: [] as { url: string, at: number }[],
   };
@@ -11,9 +11,6 @@ const runtimeState = vi.hoisted(() => {
 
 vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
   const evaluate = async () => {
-    if (runtimeState.scenario === 'foreign-listing') {
-      return { rows: [{ id: 'jr1', location: 'Paris, FR' }], total: 1284 };
-    }
     if (runtimeState.scenario === 'rate-limited') return { rows: [], total: 0 };
     if (runtimeState.scenario === 'partial-listing') {
       return {
@@ -51,6 +48,7 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
             location: 'Geneva, CH',
           })),
           total: null,
+          nextHref: '/en/jobs/?page=2',
         };
       }
       return { rows: [], total: 10 };
@@ -67,19 +65,21 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
             location: 'Geneva, CH',
           })),
           total: null,
+          nextHref: '/en/jobs/?page=2',
         };
       }
       throw new Error('evaluate failed');
     }
     throw new Error('unexpected Richemont runtime call');
   };
+  const useMarkup = () => ['native-markup', 'global-markup', 'repeated-page', 'missing-country'].includes(runtimeState.scenario);
   const context = {
     route: vi.fn(),
     newPage: async () => {
       let dom: JSDOM;
       return {
         setContent: async (html: string) => {
-          if (runtimeState.scenario !== 'native-markup') return;
+          if (!useMarkup()) return;
           dom?.window.close();
           dom = new JSDOM(html, { runScripts: 'outside-only' });
           Object.defineProperty(dom.window.HTMLElement.prototype, 'innerText', {
@@ -87,7 +87,7 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
           });
         },
         evaluate: async (fn: (...args: never[]) => unknown, arg?: unknown) => {
-          if (runtimeState.scenario !== 'native-markup') return evaluate();
+          if (!useMarkup()) return evaluate();
           return dom.window.eval(`(${fn.toString()})(${JSON.stringify(arg)})`);
         },
       };
@@ -104,14 +104,25 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
           status: () => status,
           text: async () => {
             if (robots) return 'User-agent: *\nAllow: /';
-            if (runtimeState.scenario !== 'native-markup') return '<html></html>';
+            if (!useMarkup()) return '<html></html>';
             if (url.includes('?')) {
-              const cards = ['Le Brassus', 'Le Sentier', 'Glovelier', 'Buttes', 'Geneva'].map((site, i) => `
-                <div class="card card-job" data-id="jr${i}">
-                  <h3 class="card-title"><a href="/en/jobs/jr${i}/synthetic-role/">Synthetic role</a></h3>
-                  <ul class="job-meta"><li>Maison example</li><li>Workshop</li><li>${site}, CH</li></ul>
+              const switzerland = ['Le Brassus, CH', 'Le Sentier, CH', 'Glovelier, CH', 'Buttes, CH', 'Geneva, CH'];
+              const native = runtimeState.scenario === 'native-markup';
+              const second = new URL(url).searchParams.get('page') === '2' && runtimeState.scenario !== 'repeated-page';
+              const locations = native ? switzerland : second ? [...switzerland.slice(2), 'Berlin, DE']
+                : [...switzerland.slice(0, 2), runtimeState.scenario === 'missing-country' ? 'Unknown' : 'Paris, FR'];
+              const start = second ? 4 : 1;
+              const end = start + locations.length - 1;
+              const total = native ? locations.length : 7;
+              const cards = locations.map((location, i) => `
+                <div class="card card-job" data-id="jr${start + i}">
+                  <h3 class="card-title"><a href="/en/jobs/jr${start + i}/synthetic-role/">Synthetic role</a></h3>
+                  <ul class="job-meta"><li>Maison example</li><li>Workshop</li><li>${location}</li></ul>
                 </div>`);
-              return `${cards.join('')}<p>Displaying <strong>1</strong> to <strong>5</strong> of <strong>5</strong> matching jobs</p>`;
+              const next = native || second ? '' : '<a rel="next nofollow" href="/en/jobs/?page=2&amp;country=Switzerland&amp;pagesize=50#results">Next</a>';
+              return `<div id="js-job-search-results" data-results="${total}">${cards.join('')}</div>
+                <p>Displaying <strong>${start}</strong> to <strong>${end}</strong> of <strong>${total}</strong> matching jobs</p>
+                <nav class="pagination"><a aria-current="page">${second ? 2 : 1}</a>${next}</nav>`;
             }
             const paragraph = 'Assemble the sample components and document any variation in the fictional workshop. ';
             return `<main><div class="job-detail">
@@ -254,10 +265,37 @@ describe('Richemont crawler parser', () => {
     expect(runtimeState.calls).toBe(2);
   });
 
-  it('fails closed when the portal returns a worldwide listing', async () => {
-    runtimeState.scenario = 'foreign-listing';
+  it('counts the whole worldwide listing and only fetches Swiss details', async () => {
+    runtimeState.scenario = 'global-markup';
     const { result, advance } = fetchWithFakeTime();
-    const rejection = expect(result).rejects.toThrow('did not honour the Switzerland filter');
+    await advance();
+    const jobs = await result;
+    expect(jobs.map(({ location }) => location)).toEqual(['Le Brassus', 'Le Sentier', 'Glovelier', 'Buttes', 'Geneva']);
+    expect(runtimeState.requests.map(({ url }) => new URL(url).pathname)).toEqual([
+      '/robots.txt', '/en/jobs/', '/en/jobs/', '/en/jobs/jr1/synthetic-role/',
+      '/en/jobs/jr2/synthetic-role/', '/en/jobs/jr4/synthetic-role/', '/en/jobs/jr5/synthetic-role/',
+      '/en/jobs/jr6/synthetic-role/',
+    ]);
+    expect(runtimeState.requests[2].url).toContain('?page=2&country=Switzerland&pagesize=50');
+  });
+
+  it('fails closed before enrichment when the server repeats page one', async () => {
+    runtimeState.scenario = 'repeated-page';
+    const { result, advance } = fetchWithFakeTime();
+    const rejection = expect(result).rejects.toMatchObject({
+      specListingFailure: true,
+      specDiscoveredCount: 2,
+      message: expect.stringContaining('did not advance'),
+    });
+    await advance();
+    await rejection;
+    expect(runtimeState.calls).toBe(2);
+  });
+
+  it('fails closed rather than assuming a card without a country is foreign', async () => {
+    runtimeState.scenario = 'missing-country';
+    const { result, advance } = fetchWithFakeTime();
+    const rejection = expect(result).rejects.toThrow('without ID, URL, title or country');
     await advance();
     await rejection;
     expect(runtimeState.calls).toBe(1);
