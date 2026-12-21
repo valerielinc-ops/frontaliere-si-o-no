@@ -81,6 +81,8 @@ export const MAX_BODY_BYTES = 2048;
 export const DEFAULT_LIMIT = 10;
 export const MAX_LIMIT = 10;
 export const INDEX_MAX_AGE_MS = 6 * 60 * 60 * 1000;
+/** An index built without the glossary and guides pages is rebuilt sooner. */
+export const PARTIAL_INDEX_MAX_AGE_MS = 30 * 60 * 1000;
 export const RESULT_CACHE_SECONDS = 3600;
 export const SOURCE_CACHE_SECONDS = 1800;
 export const SOURCE_TIMEOUT_MS = 15_000;
@@ -281,7 +283,7 @@ export function createIndexBuilder() {
       articles.push([key, id, '', '', ...LOCALES.map((l) => (texts?.[l]?.title && urls?.[l]) || '')]);
       for (const [l, i] of present) addDoc(articleIdx, i, texts[l].title, texts[l].excerpt || '');
     },
-    finish({ builtAt, minArticles = MIN_INDEXED_ARTICLES }) {
+    finish({ builtAt, minArticles = MIN_INDEXED_ARTICLES, partial = false }) {
       const indexed = new Set(docs.map((d) => d[0])).size;
       if (indexed < minArticles) {
         throw new Error(`agent-search: ${indexed} articles indexed, below the ${minArticles} floor (truncated sources?)`);
@@ -289,6 +291,7 @@ export function createIndexBuilder() {
       return {
         v: INDEX_FORMAT_VERSION,
         builtAt,
+        ...(partial ? { partial: true } : {}),
         indexedArticles: indexed,
         avgLen: docs.length ? totalLength / docs.length : 0,
         articles,
@@ -653,6 +656,9 @@ export function createSourceFetcher(fetchImpl, limit = MAX_OPEN_SOURCES) {
       };
       const pending = acquire()
         .then(() => fetchImpl(url, {
+          // The site's router answers 403 to a request without User-Agent
+          // (the CDN does not): the glossary and guides sitemaps need it.
+          headers: { 'User-Agent': AGENT_SEARCH_USER_AGENT },
           cf: { cacheTtl: SOURCE_CACHE_SECONDS, cacheEverything: true },
           signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
         }))
@@ -725,12 +731,32 @@ export async function fetchSourcesAndBuild({ fetchImpl = fetch, now = Date.now()
   ].flatMap(({ handle, url }) => LOCALES.map((locale) => ({ handle, locale, meta: sources.start(url(locale), 'json') })));
   for (const source of metaSources) builder.addLocale(source.handle, source.locale, await source.meta.read());
 
-  const pageSitemaps = PAGE_SOURCES.map((def) => ({ def, sitemap: sources.start(def.sitemap, 'text') }));
-  const sitemaps = [];
-  for (const { def, sitemap } of pageSitemaps) sitemaps.push({ def, xml: await sitemap.read() });
-  for (const page of await fetchPages(fetchImpl, sitemaps)) builder.addPage(page.key, page.id, page.urls, page.texts);
+  // Glossary and guides are a few dozen pages next to thousands of articles:
+  // when they cannot be read the articles are indexed anyway, the index is
+  // marked partial (rebuilt after PARTIAL_INDEX_MAX_AGE_MS) and the cause is
+  // logged, instead of the whole search going down with them.
+  let pages = [];
+  let partial = false;
+  try {
+    const pageSitemaps = PAGE_SOURCES.map((def) => ({ def, sitemap: sources.start(def.sitemap, 'text') }));
+    const sitemaps = [];
+    let failure = null;
+    for (const { def, sitemap } of pageSitemaps) {
+      try {
+        sitemaps.push({ def, xml: await sitemap.read() });
+      } catch (error) {
+        failure ??= error; // keep reading the others: an unread body would hold a connection
+      }
+    }
+    if (failure) throw failure;
+    pages = await fetchPages(fetchImpl, sitemaps);
+  } catch (error) {
+    partial = true;
+    console.warn(`agent-search: glossary and guides left out of this build: ${error?.message || error}`);
+  }
+  for (const page of pages) builder.addPage(page.key, page.id, page.urls, page.texts);
 
-  return builder.finish({ builtAt: now, minArticles });
+  return builder.finish({ builtAt: now, minArticles, partial });
 }
 
 const toAsciiJson = (value) => JSON.stringify(value)
@@ -775,12 +801,15 @@ export function indexCacheResponse(data) {
     },
   });
   return new Response(body, {
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${INDEX_MAX_AGE_MS / 1000}` },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': `public, max-age=${(data?.partial ? PARTIAL_INDEX_MAX_AGE_MS : INDEX_MAX_AGE_MS) / 1000}`,
+    },
   });
 }
 
 /** Freshness is the BUILD time: a copy read from the cache is as old as its build, not as its read. */
-const isFresh = (index, now) => !!index && now - index.builtAt < INDEX_MAX_AGE_MS;
+const isFresh = (index, now) => !!index && now - index.builtAt < (index.partial ? PARTIAL_INDEX_MAX_AGE_MS : INDEX_MAX_AGE_MS);
 
 async function loadIndex(deps) {
   const now = deps.now();

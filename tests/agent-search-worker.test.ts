@@ -13,11 +13,13 @@ import { readFileSync } from 'node:fs';
 import * as worker from '../infra/cloudflare-agent-search/agent-search.js';
 
 const {
+  AGENT_SEARCH_USER_AGENT,
   CANTON_ARTICLES_URL,
   CDN_EDGE,
   INDEX_CACHE_KEY,
   INDEX_MAX_AGE_MS,
   MAX_OPEN_SOURCES,
+  PARTIAL_INDEX_MAX_AGE_MS,
   MAX_QUERY_CHARS,
   OPENSEARCH_PATH,
   RATE_LIMIT_MAX,
@@ -209,11 +211,16 @@ const SOURCES: Record<string, unknown> = {
   ...PAGES,
 };
 
+// Like the site's router (live, 2026-12-21): no User-Agent, 403. The CDN lets
+// it through, but every source download sends the Worker's own anyway.
+const withoutUserAgent = (init?: RequestInit) => !new Headers(init?.headers).get('User-Agent');
+
 function fakeFetch(overrides: Record<string, number> = {}) {
   const seen: string[] = [];
-  const fn = async (input: string) => {
+  const fn = async (input: string, init?: RequestInit) => {
     const url = String(input);
     seen.push(url);
+    if (withoutUserAgent(init)) return new Response('forbidden', { status: 403 });
     if (overrides[url]) return new Response('nope', { status: overrides[url] });
     if (!(url in SOURCES)) return new Response('missing', { status: 404 });
     const body = SOURCES[url];
@@ -225,12 +232,14 @@ function fakeFetch(overrides: Record<string, number> = {}) {
 /**
  * Like fakeFetch, but counts the downloads started and not yet consumed: a
  * body counts as consumed once its stream is read to the end or cancelled
- * (the page heads are cancelled after </head>). `extra` adds or replaces sources.
+ * (the page heads are cancelled after </head>). `extra` adds or replaces
+ * sources, `missing` removes some (they answer 404).
  */
-function countingFetch(extra: Record<string, unknown> = {}) {
+function countingFetch(extra: Record<string, unknown> = {}, missing: string[] = []) {
   const state = { open: 0, maxOpen: 0, calls: 0 };
   const all: Record<string, unknown> = { ...SOURCES, ...extra };
-  const fn = async (input: string) => {
+  for (const url of missing) delete all[url];
+  const fn = async (input: string, init?: RequestInit) => {
     const url = String(input);
     state.calls += 1;
     state.open += 1;
@@ -260,7 +269,7 @@ function countingFetch(extra: Record<string, unknown> = {}) {
       },
     });
     await new Promise((resolve) => setTimeout(resolve, 0));
-    return new Response(body, { status: found ? 200 : 404 });
+    return new Response(body, { status: withoutUserAgent(init) ? 403 : found ? 200 : 404 });
   };
   return Object.assign(fn, { state });
 }
@@ -402,14 +411,33 @@ describe('canton articles, glossary and guides', () => {
     expect(body).toContain('- Language: it · Type: glossary term · Score:');
   });
 
-  it('tolerates a page that does not answer, and refuses a build where most pages failed', async () => {
+  it('tolerates a page that does not answer; when most pages fail it indexes the articles alone, as a partial index', async () => {
     const one = fakeFetch({ [`${S}/guides/permesso-g-vantaggi-svantaggi/`]: 500 });
     const index = hydrateIndex(await build(one));
+    expect(index.partial).toBeUndefined();
     expect(searchIndex(index, 'tredicesima')[0].section).toBe('glossary');
     // 1 of 5 lost, 2 left out on purpose (noindex, canonical elsewhere): 4 answered, the build stands.
     expect(searchIndex(index, 'vantaggi svantaggi')).toEqual([]);
     const all = fakeFetch(Object.fromEntries(Object.keys(PAGES).map((url) => [url, 503])));
-    await expect(build(all)).rejects.toThrow(/only 0 of 5 glossary\/guide pages answered/);
+    const partial = await build(all);
+    expect(partial.partial).toBe(true);
+    expect(partial.articles.some((a: unknown[]) => a[0] === 'glossary' || a[0] === 'guides')).toBe(false);
+    expect(searchIndex(hydrateIndex(partial), 'permesso G')[0]).toMatchObject({ id: 'permesso-g', section: 'blog' });
+    expect(indexCacheResponse(partial).headers.get('Cache-Control')).toBe(`public, max-age=${PARTIAL_INDEX_MAX_AGE_MS / 1000}`);
+    expect(indexCacheResponse(await build()).headers.get('Cache-Control')).toBe(`public, max-age=${INDEX_MAX_AGE_MS / 1000}`);
+  });
+
+  it('sends its User-Agent on every download: the site answers 403 without one (deploy 50816351127)', async () => {
+    const agents: Array<string | null> = [];
+    const base = fakeFetch();
+    const fetchImpl = Object.assign(async (input: string, init?: RequestInit) => {
+      agents.push(new Headers(init?.headers).get('User-Agent'));
+      return base(input, init);
+    }, { seen: base.seen });
+    const index = await build(fetchImpl);
+    expect(index.partial).toBeUndefined();
+    expect(agents.length).toBe(base.seen.length);
+    expect(new Set(agents)).toEqual(new Set([AGENT_SEARCH_USER_AGENT]));
   });
 
   it('downloads in phases, each read in the order it started (an invocation keeps six connections open)', async () => {
@@ -441,9 +469,15 @@ describe('canton articles, glossary and guides', () => {
     expect(fetchImpl.state.open).toBe(0);
   });
 
-  it('refuses a page sitemap that answers but lists no page', async () => {
-    const fetchImpl = countingFetch({ [PAGE_SOURCES[1].sitemap]: '<?xml version="1.0"?><urlset></urlset>' });
-    await expect(fetchSourcesAndBuild({ fetchImpl, now: 1, minArticles: 1 })).rejects.toThrow(/sitemap-guides\.xml lists no guide page/);
+  it('treats a page sitemap that answers but lists no page as a broken source: partial index, no connection left open', async () => {
+    const fetchImpl = countingFetch({ [PAGE_SOURCES[0].sitemap]: '<?xml version="1.0"?><urlset></urlset>' });
+    const index = await fetchSourcesAndBuild({ fetchImpl, now: 1, minArticles: 1 });
+    expect(index.partial).toBe(true);
+    expect(fetchImpl.state.open).toBe(0);
+    const failing = countingFetch({}, [PAGE_SOURCES[0].sitemap]);
+    expect((await fetchSourcesAndBuild({ fetchImpl: failing, now: 1, minArticles: 1 })).partial).toBe(true);
+    // The guides sitemap was started next to the failed one: it is read anyway, never left holding a connection.
+    expect(failing.state.open).toBe(0);
   });
 
   it('reads title and description whatever the attribute order and quoting, and drops the site suffix', () => {
