@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import test from 'node:test';
-import { isoWeek, pilotSlots, runSlots } from '../scripts/seo-pulse-drafts.mjs';
+import { isoWeek, pilotSlots, recordReview, runSlots } from '../scripts/seo-pulse-drafts.mjs';
 
 const cta = 'https://frontaliereticino.ch/fixture/';
 const source = 'https://example.admin.ch/fixture';
@@ -116,6 +116,55 @@ test('keeps missing evidence, invalid CTA and failed commits recoverable without
   assert.deepEqual(await runSlots(opts), { ready: 2, imported: 0, recovered: 2, pending: 0 });
   assert.deepEqual(await runSlots({ ...opts, fetchImpl: assert.fail, generate: assert.fail }),
     { ready: 0, imported: 0, recovered: 4, pending: 0 });
+});
+
+test('review and replay attest the original bytes and recover after restoring them', async t => {
+  const input = await sandbox(t);
+  const [first, , generated] = fixtures;
+  const opts = { ...input, now: new Date(generated.plannedAt) };
+  const fresh = { verifiedOn: '2027-01-11', url: source, title: 'Fonte fixture', version: 'v1' };
+  await writeFile(join(input.dossiers, generated.promptId + '.json'), JSON.stringify(dossier(generated, { sources: [fresh] })));
+  assert.deepEqual(await runSlots(opts), { ready: 1, imported: 2, recovered: 0, pending: 0 });
+
+  const original = join(input.imports, first.existing);
+  const originalBytes = await readFile(original);
+  const originalRecord = join(input.directory, first.id + '.json');
+  const originalRecordBytes = await readFile(originalRecord);
+  const before = await readdir(input.directory);
+  const importedReview = { ...opts, id: first.id, verdict: 'approved' };
+  const mismatch = { code: 'draft_attestation_mismatch' };
+  await writeFile(original, 'Sostituzione della bozza A con B');
+  await assert.rejects(runSlots(opts), mismatch);
+  await assert.rejects(recordReview(importedReview), mismatch);
+  await writeFile(original, originalBytes);
+  await chmod(original, 0o644);
+  await assert.rejects(recordReview(importedReview), mismatch);
+  assert.deepEqual(await readFile(originalRecord), originalRecordBytes);
+  assert.deepEqual(await readdir(input.directory), before);
+  await chmod(original, 0o600);
+  assert.deepEqual(await runSlots({ ...opts, fetchImpl: assert.fail, generate: assert.fail }),
+    { ready: 0, imported: 0, recovered: 3, pending: 0 });
+  await recordReview(importedReview);
+
+  const generatedPath = join(input.directory, generated.id + '.json');
+  const generatedBytes = await readFile(generatedPath);
+  const generatedRecord = JSON.parse(generatedBytes);
+  const changedDraft = { ...generatedRecord, draft: { ...generatedRecord.draft, body: 'Testo sostituito' } };
+  const generatedReview = { ...opts, id: generated.id, verdict: 'approved' };
+  await writeFile(generatedPath, JSON.stringify(changedDraft));
+  await assert.rejects(recordReview(generatedReview), mismatch);
+  await assert.rejects(runSlots(opts), mismatch);
+  await writeFile(generatedPath, generatedBytes);
+  await recordReview(generatedReview);
+
+  const names = (await readdir(input.directory)).filter(name => name.includes('-review-'));
+  assert.equal(names.length, 2);
+  const imported = JSON.parse(await readFile(join(input.directory, names.find(name => name.startsWith(first.id)))));
+  assert.equal(imported.sha256, createHash('sha256').update(originalBytes).digest('hex'));
+  assert.equal(imported.recordSha256, createHash('sha256').update(originalRecordBytes).digest('hex'));
+  const reviewed = JSON.parse(await readFile(join(input.directory, names.find(name => name.startsWith(generated.id)))));
+  assert.equal(reviewed.sha256, createHash('sha256').update(JSON.stringify(generatedRecord.draft)).digest('hex'));
+  assert.equal(reviewed.recordSha256, createHash('sha256').update(generatedBytes).digest('hex'));
 });
 
 test('launcher contends under a host lock and exits 75 without a network call', async t => {

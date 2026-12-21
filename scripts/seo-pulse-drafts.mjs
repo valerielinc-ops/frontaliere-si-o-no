@@ -54,11 +54,11 @@ async function privateDirectory(path) {
   }
 }
 
-async function readLocal(path, requirePrivate = true) {
+async function readLocal(path) {
   const file = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
   try {
     const info = await file.stat();
-    if (!info.isFile() || info.uid !== process.getuid() || (requirePrivate && (info.mode & 0o777) !== 0o600) ||
+    if (!info.isFile() || info.uid !== process.getuid() || (info.mode & 0o777) !== 0o600 ||
         info.size > 256_000) throw new Error('Invalid input file');
     return await file.readFile();
   } finally {
@@ -170,6 +170,38 @@ function checkedDraft(output, slot, dossier) {
   return { title, body, disclosure, cta: dossier.cta, sources: dossier.sources, checkedOn: dossier.checkedOn };
 }
 
+function sha256(bytes) {
+  return createHash('sha256').update(bytes).digest('hex');
+}
+
+async function attestDraft(record, slot, imports) {
+  if (record.slot?.id !== slot.id || record.status !== 'ready_for_review') throw new Error('Invalid record');
+  const mismatch = new Error('Digest della bozza diverso dal record privato o originale non accessibile.');
+  mismatch.code = 'draft_attestation_mismatch';
+  if (slot.existing) {
+    const reference = join(imports, slot.existing);
+    if (record.import?.reference !== reference) throw mismatch;
+    const bytes = await readLocal(reference).catch(() => { throw mismatch; });
+    const digest = sha256(bytes);
+    if (digest !== record.import.sha256) throw mismatch;
+    return digest;
+  }
+  if (!record.draft) throw mismatch;
+  const digest = sha256(JSON.stringify(record.draft));
+  if (digest !== record.draftSha256) throw mismatch;
+  return digest;
+}
+
+export async function recordReview({ directory, imports, id, verdict, now }) {
+  await privateDirectory(directory);
+  const slot = pilotSlots().find(entry => entry.id === id);
+  if (!slot || !['approved', 'changes_requested'].includes(verdict)) throw new Error('Invalid review');
+  const bytes = await readLocal(join(directory, id + '.json'));
+  const digest = await attestDraft(JSON.parse(bytes), slot, imports);
+  await writeRecord(join(directory, id + '-review-' + randomUUID() + '.json'),
+    { id, verdict, reviewedAt: now.toISOString(), sha256: digest, recordSha256: sha256(bytes) });
+}
+
 export async function runSlots({ directory, imports, dossiers, now, fetchImpl, generate }) {
   await privateDirectory(directory);
   const counts = { ready: 0, imported: 0, recovered: 0, pending: 0 };
@@ -177,7 +209,7 @@ export async function runSlots({ directory, imports, dossiers, now, fetchImpl, g
     const path = join(directory, slot.id + '.json');
     try {
       const previous = JSON.parse(await readLocal(path));
-      if (previous.slot.id !== slot.id || previous.status !== 'ready_for_review') throw new Error('Invalid record');
+      await attestDraft(previous, slot, imports);
       counts.recovered += 1;
       continue;
     } catch (error) {
@@ -187,14 +219,15 @@ export async function runSlots({ directory, imports, dossiers, now, fetchImpl, g
       const record = { slot, status: 'ready_for_review', readyAt: now.toISOString() };
       if (slot.existing) {
         const reference = join(imports, slot.existing);
-        const bytes = await readLocal(reference, false);
+        const bytes = await readLocal(reference);
         if (!bytes.length) throw new Error('Missing original draft');
-        record.import = { reference, sha256: createHash('sha256').update(bytes).digest('hex') };
+        record.import = { reference, sha256: sha256(bytes) };
       } else {
         const input = JSON.parse(await readLocal(join(dossiers, slot.promptId + '.json')));
         const today = now.toISOString().slice(0, 10);
         const dossier = await verifyDossier(checkedDossier(input, slot, today), fetchImpl, today);
         record.draft = checkedDraft(await generate(slot, dossier), slot, dossier);
+        record.draftSha256 = sha256(JSON.stringify(record.draft));
       }
       await writeRecord(path, record);
       counts[slot.existing ? 'imported' : 'ready'] += 1;
@@ -253,14 +286,7 @@ async function main() {
     throw new Error('Invalid configuration');
   }
   if (values.review || values.verdict) {
-    await privateDirectory(values.directory);
-    if (!pilotSlots().some(slot => slot.id === values.review) || !['approved', 'changes_requested'].includes(values.verdict)) {
-      throw new Error('Invalid review');
-    }
-    const existing = JSON.parse(await readLocal(join(values.directory, values.review + '.json')));
-    if (existing.slot.id !== values.review || existing.status !== 'ready_for_review') throw new Error('Invalid review');
-    await writeRecord(join(values.directory, values.review + '-review-' + randomUUID() + '.json'),
-      { id: values.review, verdict: values.verdict, reviewedAt: new Date().toISOString() });
+    await recordReview({ ...values, id: values.review, now: new Date() });
     return;
   }
   const counts = await runSlots({ ...values, now: new Date(), fetchImpl: fetch,
@@ -271,5 +297,8 @@ async function main() {
 }
 
 if (isInvokedDirectly(import.meta.url)) {
-  main().catch(error => { process.exitCode = error.code === 75 ? 75 : 1; });
+  main().catch(error => {
+    if (error.code === 'draft_attestation_mismatch') process.stderr.write(error.message + '\n');
+    process.exitCode = error.code === 75 ? 75 : 1;
+  });
 }
