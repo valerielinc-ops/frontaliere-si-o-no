@@ -7,6 +7,7 @@ import {
   isInstagramBrowserPublishingApproved,
   isTikTokBrowserPublishingApproved,
   partitionAutomatedDeliveryChannels,
+  resolveSocialAiLabelMode,
   shouldHoldAutomatedSocialDelivery,
   socialAutomatedDeliveryPolicy,
 } from '../scripts/lib/social-automation-policy.mjs';
@@ -14,6 +15,13 @@ import {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 describe('social automated delivery policy', () => {
+  it.each([['off', 'off'], [' OFF ', 'off'], ['on', 'on'], ['false', 'on'], [undefined, 'on']])(
+    'resolves disclosure mode %s to %s',
+    (value, expected) => {
+      expect(resolveSocialAiLabelMode({ SOCIAL_AI_LABEL_MODE: value })).toBe(expected);
+    },
+  );
+
   it('holds both browser routes until their explicit approval flags are enabled', () => {
     expect(socialAutomatedDeliveryPolicy('tiktok')).toMatchObject({
       allowed: false,

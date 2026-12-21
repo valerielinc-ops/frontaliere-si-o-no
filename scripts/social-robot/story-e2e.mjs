@@ -207,12 +207,12 @@ export async function runStoryScenarios({ tab, base, state, work, files, human, 
   const t = { ...timeouts, share: 8_000, activeStories: 6_000, option: 3_000 };
   const url = (query = '') => `${base}/bs/latest/story_composer/${query ? `?${query}` : ''}`;
   const activeStoriesUrl = `${base}/bs/latest/posts/active_stories`;
-  const run = async (label, { query = '', dryRun, video = { ...VIDEO, aiDisclosureInVideo: true } }) => {
+  const run = async (label, { query = '', dryRun, aiLabelMode, video = { ...VIDEO, aiDisclosureInVideo: true } }) => {
     const dir = path.join(work, 'diagnostics', label);
     const step = stepTracker();
     const snap = (name) => captureDiagnostics(tab, dir, name, { channel: 'instagram-story', step: step.get() });
     try {
-      return { result: await instagramStoryFlow({ page: tab, files, dryRun, human, snap, step, video, composerUrl: url(query), activeStoriesUrl, timeouts: t }), dir };
+      return { result: await instagramStoryFlow({ page: tab, files, dryRun, human, snap, step, video, aiLabelMode, composerUrl: url(query), activeStoriesUrl, timeouts: t }), dir };
     } catch (err) {
       return { error: err, dir };
     }
@@ -248,6 +248,9 @@ export async function runStoryScenarios({ tab, base, state, work, files, human, 
   check(r.error?.errorClass === 'ai-disclosure-missing' && story.composerLoads === before.loads, 'a live story of a video without aiDisclosureInVideo is refused before the browser opens the composer');
   r = await run('story-no-ai-declaration-dry', { dryRun: true, video: { ...VIDEO } });
   check(r.result?.status === 'dry-run' && r.result.aiDisclosureInVideo === false, 'a dry run still rehearses it and reports aiDisclosureInVideo=false');
+
+  r = await run('story-live-label-off', { dryRun: false, query: 'confirm=toast', video: { ...VIDEO }, aiLabelMode: 'off' });
+  check(r.result?.status === 'published' && r.result.aiDisclosureInVideo === false, 'mode off permits a live story without an in-video disclosure');
 
   r = await run('story-too-long-record', { dryRun: false, video: { ...VIDEO, durationMs: 62_000, aiDisclosureInVideo: true } });
   check(r.error?.errorClass === 'story-too-long' && r.error.step === 'story-precheck', 'a record longer than 60 s is refused before the browser opens');
