@@ -146,6 +146,32 @@ function installCensus(options: CensusOptions = {}) {
   return fixture;
 }
 
+function runtimeReceipt() {
+  return {
+    specKey: 'fixit-ch',
+    seedUrls: [`${ORIGIN}/karriere/jobs/position/lager-fachperson`],
+    phase: 'listing',
+    pages: 1,
+    httpStatuses: [{ status: 503, url: `${ORIGIN}/sitemap.xml` }],
+    listingTerminalStatus: 503,
+    listingCompletion: null,
+    proxiedBy: [],
+    fetchOutcome: 'http_error',
+    fetchDetail: 'listing request returned 503',
+    privateSourceBody: 'must be removed by summary normalization',
+  };
+}
+
+function runFixitPipeline() {
+  return runStandardCrawlerPipeline({
+    companyKey: 'fixit-ch',
+    companyLabel: 'Fixit AG',
+    fetchJobs: fetchAllFixitChJobs,
+    isCompanyJob: isFixitChJob,
+    isTrustedDomain: () => true,
+  });
+}
+
 function expectListingFailure(
   operation: Promise<unknown>,
   failureStage: string,
@@ -350,5 +376,125 @@ describe('Fixit source-owned sitemap census', () => {
       failureStage: 'parser_output',
       failureKind: 'census_mismatch',
     });
+  });
+
+  it('keeps the bounded receipt when an otherwise unknown runtime error is wrapped as a census failure', async () => {
+    installCensus();
+    mocks.runSpecInProduction.mockRejectedValueOnce(Object.assign(new Error('runtime parser failed'), {
+      specFetchReceipt: runtimeReceipt(),
+    }));
+
+    await runFixitPipeline();
+
+    expect(mocks.registerCrawlerSummaryGuard.mock.calls.at(-1)?.[2]).toMatchObject({
+      abortKind: 'source-extraction-failed',
+      lastFetchOutcome: 'selector_miss',
+      failureStage: 'runtime_census',
+      failureKind: 'runtime_error',
+      fetchReceipt: {
+        specKey: 'fixit-ch',
+        listingTerminalStatus: 503,
+        httpStatuses: [{ status: 503, url: `${ORIGIN}/sitemap.xml` }],
+      },
+    });
+    expect(mocks.registerCrawlerSummaryGuard.mock.calls.at(-1)?.[2].fetchReceipt)
+      .not.toHaveProperty('privateSourceBody');
+    expect(mocks.writeJobsCrawlerSliceVerified).not.toHaveBeenCalled();
+  });
+
+  it('lets typed listing failures reach the shared summary classifier with status and receipt intact', async () => {
+    installCensus();
+    mocks.runSpecInProduction.mockRejectedValueOnce(Object.assign(new Error('listing response failed'), {
+      specListingFailure: true,
+      specDiscoveredCount: 4,
+      failureStage: 'jobs_partition_fetch',
+      failureKind: 'http_error',
+      failureStatus: 503,
+      status: 503,
+      retryable: true,
+      specFetchReceipt: runtimeReceipt(),
+    }));
+
+    await runFixitPipeline();
+
+    expect(mocks.registerCrawlerSummaryGuard.mock.calls.at(-1)?.[2]).toMatchObject({
+      abortKind: 'source-extraction-failed',
+      lastFetchOutcome: 'selector_miss',
+      discovered: 4,
+      failureStage: 'jobs_partition_fetch',
+      failureKind: 'http_error',
+      failureStatus: 503,
+      fetchReceipt: {
+        listingTerminalStatus: 503,
+        httpStatuses: [{ status: 503, url: `${ORIGIN}/sitemap.xml` }],
+      },
+    });
+    expect(mocks.writeJobsCrawlerSliceVerified).not.toHaveBeenCalled();
+  });
+
+  it('keeps a runtime detail-drop receipt and typed HTTP evidence together', async () => {
+    installCensus();
+    mocks.runSpecInProduction.mockRejectedValueOnce(Object.assign(new Error('detail snapshot incomplete'), {
+      status: 503,
+      retryable: false,
+      specDiscoveredCount: 4,
+      specDetailDrop: { candidates: 4, gone: 2, rejected: 1 },
+      specFetchReceipt: runtimeReceipt(),
+    }));
+
+    await runFixitPipeline();
+
+    expect(mocks.registerCrawlerSummaryGuard.mock.calls.at(-1)?.[2]).toMatchObject({
+      abortKind: 'source-extraction-failed',
+      lastFetchOutcome: 'selector_miss',
+      discovered: 4,
+      detailDrop: { candidates: 4, gone: 2, rejected: 1, dropped: 3 },
+      fetchReceipt: {
+        listingTerminalStatus: 503,
+        httpStatuses: [{ status: 503, url: `${ORIGIN}/sitemap.xml` }],
+      },
+    });
+    expect(mocks.registerCrawlerSummaryGuard.mock.calls.at(-1)?.[2]).not.toHaveProperty('failureStage');
+    expect(mocks.writeJobsCrawlerSliceVerified).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    {
+      label: 'connection failure',
+      error: Object.assign(new TypeError('fetch failed'), { specFetchReceipt: runtimeReceipt() }),
+      expected: { lastFetchOutcome: 'connection_error', abortKind: 'connection-level-fetch' },
+    },
+    {
+      label: 'exhausted retry',
+      error: Object.assign(new Error('HTTP 503 retry budget exhausted'), {
+        status: 503,
+        retryable: true,
+        retryBudgetExhausted: true,
+        specFetchReceipt: runtimeReceipt(),
+      }),
+      expected: { lastFetchOutcome: 'exhausted_retry', abortKind: 'retryable-http-response' },
+    },
+    {
+      label: 'anti-bot exhaustion',
+      error: Object.assign(new Error('anti-bot fence exhausted'), {
+        status: 403,
+        retryable: false,
+        antiBotExhausted: true,
+        specFetchReceipt: runtimeReceipt(),
+      }),
+      expected: { lastFetchOutcome: 'connection_error', abortKind: 'connection-level-fetch' },
+    },
+  ])('preserves $label semantics from the runtime spec', async ({ error, expected }) => {
+    installCensus();
+    mocks.runSpecInProduction.mockRejectedValueOnce(error);
+
+    await runFixitPipeline();
+
+    expect(mocks.registerCrawlerSummaryGuard.mock.calls.at(-1)?.[2]).toMatchObject({
+      ...expected,
+      fetchReceipt: { listingTerminalStatus: 503 },
+    });
+    expect(mocks.registerCrawlerSummaryGuard.mock.calls.at(-1)?.[2])
+      .not.toHaveProperty('failureStage');
   });
 });
