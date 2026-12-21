@@ -192,13 +192,14 @@ describe('social-explainer-video.yml', () => {
     expect(job.env.ONLY).toContain("github.event.schedule == '5 7 * * 1' && 'border'");
   });
 
-  it('a manual dispatch is a dry run by default and exposes both dry overrides', () => {
+  it('a manual dispatch is a dry run by default with explicit overrides', () => {
     const inputs = doc.on.workflow_dispatch.inputs;
-    expect(Object.keys(inputs)).toEqual(['dry_search_mode', 'only', 'date', 'dry_run', 'dry_voice_provider', 'loop_clock']);
+    expect(Object.keys(inputs)).toEqual(['dry_search_mode', 'only', 'date', 'dry_run', 'dry_voice_provider', 'dry_border_fixture', 'loop_clock']);
     expect(inputs.dry_search_mode).toMatchObject({ default: 'remote-config', options: ['remote-config', 'on'] });
     expect(inputs.dry_run.default).toBe('true');
     expect(inputs.dry_voice_provider.default).toBe('remote-config');
     expect(inputs.dry_voice_provider.options).toEqual(['remote-config', 'openai-realtime']);
+    expect(inputs.dry_border_fixture).toMatchObject({ required: false, default: false, type: 'boolean' });
     // Set only by the Cloud Scheduler loop clock: empty on a hand-started run.
     expect(inputs.loop_clock).toMatchObject({ required: false, default: '' });
   });
@@ -225,6 +226,43 @@ describe('social-explainer-video.yml', () => {
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
+  });
+
+  it('rejects a synthetic border request outside a manual Cedar dry run', () => {
+    const validate = step('social-explainer-video.yml', /^Validate the synthetic border dispatch$/);
+    const env = {
+      PATH: process.env.PATH, GITHUB_EVENT_NAME: 'workflow_dispatch', DRY_BORDER_FIXTURE: 'true',
+      DISPATCH_DRY_RUN: 'true', ONLY: 'border', DRY_VOICE_PROVIDER: 'openai-realtime', LOOP_CLOCK: '',
+    };
+    expect(all[0]).toEqual(validate);
+    expect(validate.if).toBe("env.DRY_BORDER_FIXTURE != 'false'");
+    expect(spawnSync('bash', ['-c', validate.run!], { env }).status).toBe(0);
+    for (const forbidden of [
+      { GITHUB_EVENT_NAME: 'schedule' }, { DRY_BORDER_FIXTURE: 'unexpected' },
+      { DISPATCH_DRY_RUN: 'false' }, { ONLY: '' }, { ONLY: 'article,border' },
+      { DRY_VOICE_PROVIDER: 'remote-config' }, { LOOP_CLOCK: 'clock' },
+    ]) {
+      expect(spawnSync('bash', ['-c', validate.run!], { env: { ...env, ...forbidden } }).status).toBe(1);
+    }
+  });
+
+  it('builds only the tracked synthetic border fixture and skips the ordinary writers', () => {
+    const file = 'social-explainer-video.yml';
+    const synthetic = step(file, /^Build the synthetic border fixture$/);
+    expect(synthetic.if).toContain("env.DRY_BORDER_FIXTURE == 'true'");
+    expect(synthetic.run).toContain(`test "$SOCIAL_EXPLAINER_LIVE" = 'false'`);
+    expect(synthetic.run).toContain('SOCIAL_AI_LABEL_MODE=off node scripts/social-video/build-explainer.mjs');
+    expect(synthetic.run).toContain('--script=scripts/social-video/examples/border-attese-settimana.json');
+    expect(synthetic.run).toContain('--voice=cedar');
+    expect(step(file, /^Load the OpenAI voice credential$/).run).toContain('--only-env=WORKFLOW_API_KEY');
+    for (const title of [
+      /^Load secrets from Remote Config$/, /^Build the videos and queue them$/, /^Commit the queue entries$/,
+      /^Upload the proof artifact$/, /^Upload the QA reports$/, /^Raise the alarm/, /^Resolve the alarm/,
+    ]) {
+      expect(step(file, title).if).toContain("&& env.DRY_BORDER_FIXTURE == 'false'");
+    }
+    const evidence = step(file, /^Upload the synthetic border evidence$/) as Step & { with?: { name?: string } };
+    expect(evidence.with?.name).toMatch(/^social-explainer-synthetic-border-/);
   });
 
   it('serialises runs, runs on main only, has permission to commit and enough time', () => {

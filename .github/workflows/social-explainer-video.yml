@@ -64,6 +64,11 @@ on:
         default: 'remote-config'
         type: choice
         options: ['remote-config', 'openai-realtime']
+      dry_border_fixture:
+        description: 'Build the synthetic border fixture only (manual dry run with Cedar)'
+        required: false
+        default: false
+        type: boolean
       loop_clock:
         description: 'Set only by the Cloud Scheduler loop clock (entry id @ slot)'
         required: false
@@ -95,7 +100,17 @@ jobs:
       DISPATCH_DRY_RUN: ${{ github.event.inputs.dry_run || '' }}
       LOOP_CLOCK: ${{ github.event.inputs.loop_clock || '' }}
       DRY_VOICE_PROVIDER: ${{ github.event.inputs.dry_voice_provider || 'remote-config' }}
+      DRY_BORDER_FIXTURE: ${{ github.event.inputs.dry_border_fixture || 'false' }}
     steps:
+      - name: Validate the synthetic border dispatch
+        if: env.DRY_BORDER_FIXTURE != 'false'
+        run: |
+          set -euo pipefail
+          if [[ "$DRY_BORDER_FIXTURE" != 'true' || "$GITHUB_EVENT_NAME" != 'workflow_dispatch' || "$DISPATCH_DRY_RUN" != 'true' || "$ONLY" != 'border' || "$DRY_VOICE_PROVIDER" != 'openai-realtime' || -n "$LOOP_CLOCK" ]]; then
+            echo '::error::The synthetic border fixture requires a manual dry run with only=border, dry_voice_provider=openai-realtime and no loop_clock.'
+            exit 1
+          fi
+
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
@@ -118,7 +133,7 @@ jobs:
         run: node scripts/lib/social-explainer-mode.mjs --gate-run
 
       - name: Load secrets from Remote Config
-        if: env.SOCIAL_EXPLAINER_RUN == 'true'
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.DRY_BORDER_FIXTURE == 'false'
         run: node scripts/load-rc-env.mjs
 
       - name: Select the voice for this dry run
@@ -182,7 +197,7 @@ jobs:
           ffmpeg -version | head -n 1
 
       - name: Select search discovery for this dry run
-        if: env.SOCIAL_EXPLAINER_RUN == 'true' && github.event_name == 'workflow_dispatch' && inputs.dry_search_mode != 'remote-config'
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && github.event_name == 'workflow_dispatch' && inputs.dry_search_mode != 'remote-config' && env.DRY_BORDER_FIXTURE == 'false'
         env:
           DRY_SEARCH_MODE: ${{ inputs.dry_search_mode }}
         run: |
@@ -241,7 +256,7 @@ jobs:
       # committed below; the run is failed at the end instead.
       - name: Build the videos and queue them
         id: build
-        if: env.SOCIAL_EXPLAINER_RUN == 'true'
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.DRY_BORDER_FIXTURE == 'false'
         continue-on-error: true
         env:
           CODEX_AUTH_BROKER_SOCKET: ${{ steps.setup_claude_haiku_fallback.outputs.codex_auth_broker_socket }}
@@ -257,6 +272,33 @@ jobs:
           if [ -n "$ONLY" ]; then ARGS+=("--only=$ONLY"); fi
           if [ -n "$REPORT_DATE" ]; then ARGS+=("--date=$REPORT_DATE"); fi
           npx --no-install tsx scripts/post-social-explainer.mjs "${ARGS[@]}"
+
+      - name: Build the synthetic border fixture
+        id: synthetic_border
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.DRY_BORDER_FIXTURE == 'true'
+        env:
+          OUT_DIR: ${{ runner.temp }}/synthetic-border-fixture
+        run: |
+          set -euo pipefail
+          test "$SOCIAL_EXPLAINER_LIVE" = 'false'
+          test "$SOCIAL_EXPLAINER_VOICE_PROVIDER" = 'openai-realtime'
+          mkdir -p "$OUT_DIR"
+          SOCIAL_AI_LABEL_MODE=off node scripts/social-video/build-explainer.mjs \
+            --script=scripts/social-video/examples/border-attese-settimana.json \
+            --out="$OUT_DIR" --voice=cedar > "$OUT_DIR/build-result.json"
+
+      - name: Upload the synthetic border evidence
+        if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && (steps.synthetic_border.outcome == 'success' || steps.synthetic_border.outcome == 'failure')
+        uses: actions/upload-artifact@v7
+        with:
+          name: social-explainer-synthetic-border-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/synthetic-border-fixture/*.mp4
+            ${{ runner.temp }}/synthetic-border-fixture/*-cover.jpg
+            ${{ runner.temp }}/synthetic-border-fixture/*-qa.json
+            ${{ runner.temp }}/synthetic-border-fixture/build-result.json
+          retention-days: 14
+          if-no-files-found: error
 
       # Save the cache even when a video failed, but ONLY if everything in it is
       # really there and verified, offline: the voice model (size + SHA-256 of
@@ -301,7 +343,7 @@ jobs:
       # A proof (dry run, mode dry, manual): the mp4, the cover and the script
       # of each content, for the owner to watch before switching to live.
       - name: Upload the proof artifact
-        if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE != 'true'
+        if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE != 'true' && env.DRY_BORDER_FIXTURE == 'false'
         uses: actions/upload-artifact@v7
         with:
           name: social-explainer-${{ github.run_id }}
@@ -312,7 +354,7 @@ jobs:
       # The QA report of every video (each check with its measure), live runs
       # included: a check that passes close to its limit is visible after the fact.
       - name: Upload the QA reports
-        if: always() && env.SOCIAL_EXPLAINER_RUN == 'true'
+        if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && env.DRY_BORDER_FIXTURE == 'false'
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
@@ -324,7 +366,7 @@ jobs:
       # The queue entries are written by the build step; this commit is the
       # only publication point. Both platforms' queues travel in ONE commit.
       - name: Commit the queue entries
-        if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE == 'true'
+        if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE == 'true' && env.DRY_BORDER_FIXTURE == 'false'
         run: |
           set -euo pipefail
           files=()
@@ -363,7 +405,7 @@ jobs:
       # committed and pushed) closes the open issue. Best-effort: the build
       # step already resolves it in-process when it can.
       - name: Resolve the alarm when the run is green
-        if: success() && steps.build.outcome == 'success' && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE == 'true'
+        if: success() && steps.build.outcome == 'success' && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE == 'true' && env.DRY_BORDER_FIXTURE == 'false'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -385,7 +427,7 @@ jobs:
       # under continue-on-error a failed build leaves the job green until the
       # "Fail the run" step, and this condition must not depend on that order.
       - name: Raise the alarm when the run failed outside the build
-        if: (failure() || steps.build.outcome == 'failure') && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE == 'true' && steps.build.outputs.alarm != 'raised'
+        if: (failure() || steps.build.outcome == 'failure') && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE == 'true' && steps.build.outputs.alarm != 'raised' && env.DRY_BORDER_FIXTURE == 'false'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
