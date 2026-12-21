@@ -30,7 +30,7 @@ describe('JobBoard post-auth return routes', () => {
 
   it('uses the same derived slug in modal and inline LinkedIn return URLs', () => {
     const slugResolver = 'const jobSlug = deriveLocalizedJobSlug(job, locale);';
-    const returnUrl = "signInWithLinkedIn(`${prefix}/${section}/${jobSlug}/`).replace(/\\/+/g, '/')";
+    const returnUrl = "signInWithLinkedIn(`${prefix}/${section}/${jobSlug}/`.replace(/\\/+/g, '/'))";
 
     expect(SOURCE.split(slugResolver)).toHaveLength(3);
     expect(SOURCE.split(returnUrl)).toHaveLength(3);
