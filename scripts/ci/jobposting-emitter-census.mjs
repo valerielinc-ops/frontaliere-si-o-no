@@ -128,6 +128,7 @@ const SOURCE_ROOTS = Object.freeze([
 
 const SOURCE_EXTENSIONS = new Set(['.js', '.jsx', '.mjs', '.ts', '.tsx']);
 const BUILDER_MODULE_RE = /(?:^|\/)(?:jobPostingSchema|jobListEntry)(?:\.[cm]?[jt]sx?)?$/u;
+const BUILDER_EXPORTS = new Set(['buildJobPostingSchema', 'buildJobListEntry']);
 const DIRECT_JOBPOSTING_SOURCE_RE = /['"]@type['"]\s*:\s*['"]JobPosting['"]/u;
 
 function propertyNameText(name) {
@@ -177,10 +178,13 @@ export function inspectJobPostingEmitter(rootDir, emitterEntry) {
     if (ts.isImportDeclaration(node)) {
       const moduleName = stringLiteralText(node.moduleSpecifier);
       if (moduleName && BUILDER_MODULE_RE.test(moduleName)) {
-        const bindings = node.importClause?.namedBindings;
+        const importClause = node.importClause;
+        const bindings = importClause?.isTypeOnly ? null : importClause?.namedBindings;
         if (bindings && ts.isNamedImports(bindings)) {
           for (const element of bindings.elements) {
+            if (element.isTypeOnly) continue;
             const importedName = propertyNameText(element.propertyName) || propertyNameText(element.name);
+            if (!BUILDER_EXPORTS.has(importedName)) continue;
             importedBuilders.set(propertyNameText(element.name), importedName);
           }
         }
