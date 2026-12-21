@@ -120,24 +120,14 @@ describe('buildJobBoardSeo (F3a — CTR-optimized titles)', () => {
     expect(entry.desc).not.toMatch(/\b\d{2,}\b/)
   })
 
-  it('mentions primary sector keywords in every locale description', () => {
-    // Desc now leads with "sanità/healthcare/Pflege/santé" as primary sector
-    // anchor — matches highest-impression queries like "lavoro sanità ticino".
-    const it = buildJobBoardSeo('it', 1200, year)
-    expect(it.desc).toContain('sanità')
-    expect(it.desc).toContain('EOC')
-
-    const en = buildJobBoardSeo('en', 1200, year)
-    expect(en.desc).toContain('healthcare')
-    expect(en.desc).toContain('EOC')
-
-    const de = buildJobBoardSeo('de', 1200, year)
-    expect(de.desc).toContain('Pflege')
-    expect(de.desc).toContain('EOC')
-
-    const fr = buildJobBoardSeo('fr', 1200, year)
-    expect(fr.desc).toContain('santé')
-    expect(fr.desc).toContain('EOC')
+  it('describes listing details without assuming a sector or employer is available', () => {
+    const locationLabels = { it: 'sede', en: 'locations', de: 'Arbeitsort', fr: 'lieu de travail' } as const
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const { desc } = buildJobBoardSeo(locale, 1200, year)
+      expect(desc).toContain('1200')
+      expect(desc).toContain(locationLabels[locale])
+      expect(desc).not.toContain('EOC')
+    }
   })
 
   it('produces locale-appropriate copy', () => {
@@ -147,7 +137,7 @@ describe('buildJobBoardSeo (F3a — CTR-optimized titles)', () => {
 
     const de = buildJobBoardSeo('de', 2394, year)
     expect(de.title).toContain('Jobs im Tessin')
-    expect(de.desc).toContain('Pflege')
+    expect(de.desc).toContain('Stellenangebote im Tessin')
 
     const fr = buildJobBoardSeo('fr', 2406, year)
     expect(fr.title).toContain('Emploi Tessin')
