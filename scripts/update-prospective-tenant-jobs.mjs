@@ -10,7 +10,7 @@ import { politeFetch } from './lib/prospector/polite-fetch.mjs';
 import { createSpecUrlPolicy } from './lib/prospector/public-fetch-policy.mjs';
 import { sourcePostingDateFields } from './lib/source-posting-date.mjs';
 import { resolveVacancyCanton } from './lib/vacancy-canton.mjs';
-import { swissMunicipalityCantons } from './lib/target-swiss-locations.mjs';
+import { normalizeSwissCantonCode, swissMunicipalityCantons } from './lib/target-swiss-locations.mjs';
 import { settleVacancyLocations, VacancyLocationError } from './lib/vacancy-location-exclusion.mjs';
 
 const ZUG_KEY = 'prospective-kanton-zug';
@@ -69,6 +69,8 @@ async function parseVacancy({ id, url, text, tenant, companyKey, urlPolicy, fetc
     const matches = swissMunicipalityCantons(locality, { includeOfficialLocalities: true });
     if (matches.length !== 1) continue;
     const resolved = resolveVacancyCanton(locality, { fallbackCanton: null });
+    const declaredCanton = normalizeSwissCantonCode(source.addressRegion);
+    if (declaredCanton && declaredCanton !== resolved) throw new VacancyLocationError(id, 'unverifiable');
     if (resolved === matches[0]) workplaces.set(locality, { locality, resolved, source });
   }
   if (hasForeignLocation && !workplaces.size) return null;

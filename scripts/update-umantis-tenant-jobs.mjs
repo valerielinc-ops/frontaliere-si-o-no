@@ -10,7 +10,7 @@ import { extractDetailFields } from './lib/prospector/extract.mjs';
 import { extractUmantisDetailFields } from './lib/prospector/umantis-detail.mjs';
 import { evaluateSourceBackedSwissGeography } from './lib/prospector/location-evidence.mjs';
 import { resolveVacancyCanton } from './lib/vacancy-canton.mjs';
-import { swissMunicipalityCantons } from './lib/target-swiss-locations.mjs';
+import { normalizeSwissCantonCode, swissMunicipalityCantons } from './lib/target-swiss-locations.mjs';
 import { settleVacancyLocations, VacancyLocationError } from './lib/vacancy-location-exclusion.mjs';
 
 const SCHAFFHAUSEN_SCHULEN_KEY = 'umantis-schaffhausen-schulen';
@@ -135,6 +135,8 @@ async function parseVacancy({ title, url, vacancyId, crawledAt, row }) {
     const matches = swissMunicipalityCantons(locality, { includeOfficialLocalities: true });
     if (matches.length !== 1) continue;
     const resolved = resolveVacancyCanton(locality, { fallbackCanton: null });
+    const declaredCanton = normalizeSwissCantonCode(candidate.addressRegion);
+    if (declaredCanton && declaredCanton !== resolved) throw new VacancyLocationError(vacancyId, 'unverifiable');
     if (resolved === matches[0]) workplaces.set(locality, { locality, resolved, candidate });
   }
   if (hasForeignLocation && !workplaces.size) return null;

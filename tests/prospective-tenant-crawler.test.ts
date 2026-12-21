@@ -5,7 +5,7 @@ import { fetchProspectiveTenantJobs } from '../scripts/update-prospective-tenant
 it('resolves an official locality and excludes ambiguous or missing workplaces', async () => {
   const listing = 'https://sz.prospective.ch';
   const details = 'https://jobs.sz.ch';
-  const localities = ['Ibach', ...Array(7).fill('Freienbach'), 'Colombier', null];
+  const localities = ['Ibach', ...Array(11).fill('Freienbach'), 'Colombier', null, 'Ibach'];
   const paths = localities.map((_, i) =>
     `/offene-stellen/offerta-${i}/12345678-1234-1234-1234-${String(i).padStart(12, '0')}`);
   const request = vi.fn(async (input: string) => {
@@ -30,18 +30,18 @@ it('resolves an official locality and excludes ambiguous or missing workplaces',
       ...(localities[index] === null ? {} : {
         jobLocation: {
           '@type': 'Place',
-          address: { '@type': 'PostalAddress', addressLocality: localities[index], addressRegion: 'Region Zentralschweiz', addressCountry: 'Schweiz' },
+          address: { '@type': 'PostalAddress', addressLocality: localities[index], addressRegion: index === localities.length - 1 ? 'ZH' : 'Region Zentralschweiz', addressCountry: 'Schweiz' },
         },
       }),
     };
     return new Response(`<main><h1>${title}</h1><p>${description}</p></main><script type="application/ld+json">${JSON.stringify(posting)}</script>`);
   });
   const jobs = await fetchProspectiveTenantJobs('prospective-kanton-schwyz', { fetchImpl: request });
-  expect(jobs).toHaveLength(8);
-  expect(jobs.locationExclusions).toEqual({ count: 2, reasons: { 'location-unverifiable': 1, 'location-missing': 1 } });
-  expect(jobs.map((job: { addressLocality: string }) => job.addressLocality)).toEqual(['Ibach', ...Array(7).fill('Freienbach')]);
+  expect(jobs).toHaveLength(12);
+  expect(jobs.locationExclusions).toEqual({ count: 3, reasons: { 'location-unverifiable': 2, 'location-missing': 1 } });
+  expect(jobs.map((job: { addressLocality: string }) => job.addressLocality)).toEqual(['Ibach', ...Array(11).fill('Freienbach')]);
   expect(jobs[0].canton).toBe('SZ');
   for (const path of paths) {
     expect(request.mock.calls.filter(([url]) => url === details + path)).toHaveLength(1);
   }
-}, 25_000);
+}, 35_000);
