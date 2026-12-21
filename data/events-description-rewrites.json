@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-21T22:25:11.994Z",
+  "generatedAt": "2026-12-21T23:21:25.489Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -39093,6 +39093,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-20T16:16:39.932Z"
+    },
+    "guidle:A9f9xPk::ce9a570d32b9879b4aa34cd6a6fcf2d7fcfbf5d9996e8a67cf57ddedba1cabc9": {
+      "id": "guidle:A9f9xPk",
+      "sourceDescriptionHash": "ce9a570d32b9879b4aa34cd6a6fcf2d7fcfbf5d9996e8a67cf57ddedba1cabc9",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ebullition Centre Culturel; comune: Bulle; cantone: FR; categoria: Pop generalmente; data: 2027-04-30; ora: 20:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ebullition Centre Culturel; comune: Bulle; cantone: FR; categoria: Pop generalmente; data: 2027-04-30; ora: 20:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Ebullition Centre Culturel; municipality: Bulle; canton: FR; category: Pop generalmente; date: 2027-04-30; time: 20:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Ebullition Centre Culturel; gemeinde: Bulle; kanton: FR; kategorie: Pop generalmente; datum: 2027-04-30; uhrzeit: 20:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Ebullition Centre Culturel; commune: Bulle; canton: FR; catégorie: Pop generalmente; date: 2027-04-30; heure: 20:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T23:15:40.277Z"
     },
     "guidle:A9fLiAt::06cbd714ccf4dbd204ac786870d1bb85a0d6e108c4b6be79acfa6cf47d0e83a8": {
       "id": "guidle:A9fLiAt",
@@ -241957,15 +241971,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T07:26:50.748Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:A9f9xPk::ce9a570d32b9879b4aa34cd6a6fcf2d7fcfbf5d9996e8a67cf57ddedba1cabc9": {
-      "id": "guidle:A9f9xPk",
-      "sourceDescriptionHash": "ce9a570d32b9879b4aa34cd6a6fcf2d7fcfbf5d9996e8a67cf57ddedba1cabc9",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-21T22:18:34.668Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
