@@ -31,7 +31,10 @@ export const PANEL_PROMPTS = [
 const DOMAIN = 'frontaliereticino.ch';
 const ENGINES = ['chatgpt', 'gemini_ai_mode', 'perplexity', 'google_forum_tab'];
 const CITED = /^(content_references|citations|citation|footnotes|sources_footnote)$/i;
-const RETRIEVED = /^(search_result_groups|search_results|retrieved|search_display_results|safe_urls)$/i;
+const RETRIEVED = /^(search_result_groups|search_results|results|entries|retrieved|sources|search_display_results|safe_urls)$/i;
+const DESTINATION = /^(url|link|source_url|uri)$/i;
+const LINK_CHILDREN = /^(items|links|references|sources|entries|results|search_results|search_result_groups|search_display_results)$/i;
+const ASSET = /(?:favicon|thumbnail|icon|image|logo|asset|attachment)/i;
 const QUERY = /^(q|query|queries|search_query|search_queries|search_model_queries|fanout_queries)$/i;
 const VIDEO = /^(short_videos|video_shorts|short_video_results|video_brevi)$/i;
 
@@ -43,7 +46,8 @@ function parseExport(text) {
   } catch {
     const lines = text.split(/\r?\n/).filter(line => line.startsWith('data:'));
     try {
-      return lines.map(line => line.slice(5).trim()).filter(data => data !== '[DONE]').map(data => JSON.parse(data));
+      return lines.map(line => line.slice(5).trim()).filter(data => data !== '[DONE]')
+        .map(data => JSON.parse(data)).filter(root => root && typeof root === 'object' && !Array.isArray(root));
     } catch {
       return [];
     }
@@ -56,6 +60,58 @@ export function isOwnUrl(value) {
     (url.hostname === DOMAIN || url.hostname.endsWith('.' + DOMAIN)));
 }
 
+function isVisibleAnswer(message) {
+  return message?.author?.role === 'assistant' && !message.metadata?.is_visually_hidden_from_conversation &&
+    (!message.channel || message.channel === 'final') && (!message.recipient || message.recipient === 'all');
+}
+
+function activeMessages(root) {
+  const mapping = root.mapping;
+  if (!mapping || typeof mapping !== 'object' || Array.isArray(mapping)) return [];
+  let active = root.current_node;
+  if (!Object.hasOwn(root, 'current_node')) {
+    // A branch without a selected node has no uniquely attributable answer.
+    const parents = new Set(Object.values(mapping).map(node => node?.parent));
+    const leaves = Object.keys(mapping).filter(id => !parents.has(id));
+    if (leaves.length !== 1) return [];
+    active = leaves[0];
+  }
+  const seen = new Set();
+  const messages = [];
+  if (typeof active !== 'string' || !active) return [];
+  while (active != null) {
+    if (typeof active !== 'string' || !Object.hasOwn(mapping, active) || seen.has(active)) return [];
+    seen.add(active);
+    const node = mapping[active];
+    if (!node || typeof node !== 'object' || !Object.hasOwn(node, 'parent')) return [];
+    if (node.message) messages.push(node.message);
+    active = node.parent;
+  }
+  messages.reverse();
+  const currentTurn = messages.slice(messages.findLastIndex(message => message.author?.role === 'user') + 1);
+  const answer = currentTurn.findLastIndex(isVisibleAnswer);
+  if (answer < 0) return [];
+  return [
+    ...currentTurn.slice(0, answer).filter(message => message.author?.role === 'tool')
+      .map(message => ({ content: message, tool: true })),
+    { content: currentTurn[answer], tool: false },
+  ];
+}
+
+function responseContents(roots) {
+  if (roots.some(root => root?.schema === 'e5-local-report')) return [];
+  const mappings = roots.filter(root => root && Object.hasOwn(root, 'mapping'));
+  if (mappings.length) return activeMessages(mappings.at(-1));
+  const messages = roots.map(root => root?.message ?? root).filter(message => message?.author?.role);
+  if (messages.length) {
+    const turn = messages.slice(messages.findLastIndex(message => message.author.role === 'user') + 1);
+    const answer = turn.findLast(isVisibleAnswer);
+    return answer ? [{ content: answer, tool: false }] : [];
+  }
+  // Standalone response JSON and SSE chunks may contain observation containers directly.
+  return roots.map(content => ({ content, tool: false }));
+}
+
 function inspectRoots(roots) {
   const cited = new Set();
   const retrieved = new Set();
@@ -63,41 +119,57 @@ function inspectRoots(roots) {
   let observable = false;
   let shortVideos = null;
 
-  function walk(node, context = null) {
+  function collectLinks(node, output) {
     if (typeof node === 'string') {
-      if (context === 'query' && !/^https?:\/\//i.test(node) && node.trim()) queries.add(node.trim());
-      if ((context === 'cited' || context === 'retrieved') && /^https?:\/\//i.test(node)) {
-        const url = URL.parse(node);
-        if (!url) return;
-        for (const key of [...url.searchParams.keys()]) {
-          if (key.startsWith('utm_')) url.searchParams.delete(key);
-        }
-        (context === 'cited' ? cited : retrieved).add(url.href);
+      if (!/^https?:\/\//i.test(node)) return;
+      const url = URL.parse(node);
+      if (!url) return;
+      for (const key of [...url.searchParams.keys()]) {
+        if (key.startsWith('utm_')) url.searchParams.delete(key);
       }
-      return;
-    }
-    if (Array.isArray(node)) {
-      for (const child of node) walk(child, context);
-      return;
-    }
-    if (!node || typeof node !== 'object' || node.author?.role === 'user') return;
-    for (const [key, value] of Object.entries(node)) {
-      if (CITED.test(key) || RETRIEVED.test(key)) {
-        // Explicit empty arrays are observations. An omitted/null field is not.
-        if (!value || typeof value !== 'object') continue;
-        observable = true;
-        walk(value, CITED.test(key) || context === 'cited' ? 'cited' : 'retrieved');
-      } else if (VIDEO.test(key) && Array.isArray(value)) {
-        shortVideos = Boolean(shortVideos || value.length);
-      } else if (QUERY.test(key)) {
-        walk(value, 'query');
-      } else {
-        walk(value, context);
+      output.add(url.href);
+    } else if (Array.isArray(node)) {
+      for (const child of node) collectLinks(child, output);
+    } else if (node && typeof node === 'object') {
+      if (typeof node.type === 'string' && ASSET.test(node.type)) return;
+      for (const [key, value] of Object.entries(node)) {
+        if ((DESTINATION.test(key) && typeof value === 'string') || LINK_CHILDREN.test(key)) collectLinks(value, output);
       }
     }
   }
 
-  for (const root of roots) walk(root);
+  function collectQueries(node) {
+    if (typeof node === 'string' && node.trim() && !/^https?:\/\//i.test(node)) queries.add(node.trim());
+    else if (Array.isArray(node)) for (const child of node) collectQueries(child);
+    else if (node && typeof node === 'object') {
+      for (const [key, value] of Object.entries(node)) {
+        if (QUERY.test(key)) collectQueries(value);
+      }
+    }
+  }
+
+  function walk(node, tool) {
+    if (Array.isArray(node)) {
+      for (const child of node) walk(child, tool);
+    } else if (node && typeof node === 'object') {
+      for (const [key, value] of Object.entries(node)) {
+        if (ASSET.test(key)) continue;
+        if (CITED.test(key) || RETRIEVED.test(key)) {
+          if (!value || !['object', 'string'].includes(typeof value)) continue;
+          observable = true;
+          collectLinks(value, !tool && CITED.test(key) ? cited : retrieved);
+        } else if (VIDEO.test(key) && Array.isArray(value)) {
+          shortVideos = Boolean(shortVideos || value.length);
+        } else if (QUERY.test(key)) {
+          collectQueries(value);
+        } else {
+          walk(value, tool);
+        }
+      }
+    }
+  }
+
+  for (const { content, tool } of responseContents(roots)) walk(content, tool);
   const citedHere = [...cited].some(isOwnUrl);
   const status = citedHere ? 'citato' : [...retrieved].some(isOwnUrl) ? 'recuperato' :
     observable ? 'osservato_senza_riscontro' : 'non_osservabile';
@@ -128,7 +200,7 @@ export async function extractPanel(directory) {
       continue;
     }
     const roots = parseExport(exports[0]);
-    if (!roots.length) {
+    if (!roots.length || roots.some(root => root?.schema === 'e5-local-report')) {
       rows.push({ id, status: 'non_osservabile', reason: 'export_non_riconosciuto' });
       continue;
     }

@@ -30,6 +30,54 @@ test('only exact hosts and real subdomains count, and citations differ from retr
   assert.equal(inspectExport(JSON.stringify([{ file: '01.json', citations: observed.citations }])).status, 'non_osservabile');
 });
 
+test('citations ignore assets and preserve supported retrieval destinations', () => {
+  const own = 'https://frontaliereticino.ch/';
+  const thirdParty = 'https://example.ch/article/';
+  const response = {
+    annotations: { citations: [{ url: thirdParty, favicon: own, thumbnail: { url: own },
+      description: own, items: [{ type: 'image', url: own }] }] },
+    search_result_groups: [{ entries: [{ source_url: own }, { image: { url: own } }], results: [{ uri: thirdParty }] }],
+    sources: ['https://cdn.frontaliereticino.ch/source/'],
+  };
+  const inspected = inspectExport(JSON.stringify(response));
+  assert.equal(inspected.status, 'recuperato');
+  assert.deepEqual(inspected.cited, [thirdParty]);
+  assert.deepEqual(inspected.retrieved, [own, thirdParty, 'https://cdn.frontaliereticino.ch/source/']);
+  assert.equal(inspectExport(JSON.stringify({ citations: [{ link: own }] })).status, 'citato');
+});
+
+test('the active conversation branch and its latest visible response determine the observation', () => {
+  const node = (parent, role, metadata) => ({ parent, message: { author: { role }, metadata } });
+  const own = 'https://frontaliereticino.ch/';
+  const conversation = { mapping: {
+    start: node(null, 'user'),
+    initial: node('start', 'assistant', { citations: [{ url: own }] }),
+    retry: node('start', 'assistant', { citations: [{ url: own }] }),
+    secondPrompt: node('initial', 'user'),
+    browse: node('secondPrompt', 'tool', { citations: [{ url: own }] }),
+    selected: node('browse', 'assistant', { citations: [{ url: 'https://example.ch/article/' }] }),
+    inactive: node('browse', 'assistant', { citations: [{ url: own }] }),
+    hidden: node('selected', 'assistant', { citations: [{ url: own }], is_visually_hidden_from_conversation: true }),
+  }, current_node: 'hidden' };
+  const result = inspectExport(JSON.stringify(conversation));
+  assert.equal(result.status, 'recuperato');
+  assert.deepEqual(result.cited, ['https://example.ch/article/']);
+  assert.equal(inspectExport(JSON.stringify({ ...conversation, current_node: 'unknown' })).status, 'non_osservabile');
+  assert.equal(inspectExport(JSON.stringify({ mapping: conversation.mapping })).status, 'non_osservabile');
+  assert.equal(inspectExport(JSON.stringify({ ...conversation, current_node: 'secondPrompt' })).status, 'non_osservabile');
+});
+
+test('a renamed report cannot enter the export rows even if it contains link-bearing nested data', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'e5-aggregate-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const content = JSON.stringify({ schema: 'e5-local-report',
+    fanout: [{ citations: [{ url: 'https://frontaliereticino.ch/' }] }] });
+  await writeFile(join(directory, '01.json'), content);
+  assert.equal(inspectExport(content).status, 'non_osservabile');
+  const [first] = await extractPanel(directory);
+  assert.deepEqual(first, { id: '01', status: 'non_osservabile', reason: 'export_non_riconosciuto' });
+});
+
 test('twenty named exports and sixty human observations produce all 80 cells', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'e5-test-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
@@ -99,6 +147,17 @@ test('missing GSC days and failed GA4 are unavailable, not zero', async () => {
   assert.equal(summarizePanel([]).chatgpt.osservati, 0);
 });
 
+test('malformed GSC final metadata leaves the complete month retryable', async () => {
+  for (const firstIncompleteDate of ['zzz', '2027-02-31', 123]) {
+    const report = await collectMonth(period, { now, auth, gaFetch, search: async (_token, request) => {
+      assert.ok(request.dimensions.length, 'only the two coverage probes are allowed');
+      return { complete: true, rows, metadata: request.dataState === 'all' ? { firstIncompleteDate } : null };
+    } });
+    assert.equal(report.gsc.status, 'unavailable');
+    assert.equal(report.ga4.status, 'ok');
+  }
+});
+
 test('a single dedicated issue survives missing sources, complementary retries and replays', async () => {
   const issues = [];
   const gh = {
@@ -110,6 +169,7 @@ test('a single dedicated issue survives missing sources, complementary retries a
   assert.equal(await syncIssue(period, null, gh), 'unchanged');
   assert.equal(issues[0].body.split('\n').filter(line => /^- \d{2} \(/.test(line)).length, 20);
   assert.match(issues[0].body, /scripts\/chatgpt-fanout\.mjs --dir/);
+  assert.match(issues[0].body, /Se manca, aggiungi .*video_brevi\(s\/n\)/);
   const report = await collectMonth(period, { now, auth, search, gaFetch });
   const onlyGsc = { ...report, ga4: { status: 'unavailable', timezone: report.ga4.timezone } };
   const onlyGa4 = { ...report, gsc: { status: 'unavailable', timezone: report.gsc.timezone } };

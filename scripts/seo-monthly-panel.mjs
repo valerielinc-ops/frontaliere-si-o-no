@@ -8,7 +8,7 @@ import { isSettledDate } from './lib/analytics-settled-window.mjs';
 import { DEFAULT_GA4_PROPERTY_ID, fetchRetry, getServiceAccountToken } from './lib/ga4-service-account.mjs';
 import { GA4_REPORT_TIMEZONE } from './lib/ga4-report-timezone.mjs';
 import { fetchGsc } from './lib/gsc-fetch.mjs';
-import { gscCalendarDay, normalizeGscFirstIncompleteDate, shiftGscDay } from './lib/gsc-final-window.mjs';
+import { assessGscFinalWindow, gscCalendarDay, normalizeGscFirstIncompleteDate, shiftGscDay } from './lib/gsc-final-window.mjs';
 import { GSC_READONLY_SCOPE, GSC_SITE_PROPERTY } from './lib/gsc-property.mjs';
 import { fetchGscSearchAnalyticsRows } from './lib/gsc-recovery-source.mjs';
 import { aggregateRows } from './lib/seo-monday-gsc.mjs';
@@ -52,12 +52,12 @@ async function readGsc(window, now, { auth, search }) {
   const probe = (endDate, dataState) => search(token, { ...common, endDate, dataState, dimensions: ['date'] }, { fetchImpl: fetchGsc });
   const [final, recent] = await Promise.all([probe(window.end, 'final'), probe(today, 'all')]);
   const metadata = normalizeGscFirstIncompleteDate(recent.metadata);
-  const finalDays = new Set(final.rows.map(row => row?.keys?.[0]));
-  if (!final.complete || !recent.complete || metadata.error ||
-      (metadata.firstIncompleteDate && metadata.firstIncompleteDate <= window.end)) throw new Error('incomplete');
-  for (let day = window.start; day <= window.end; day = shiftGscDay(day, 1)) {
-    if (!finalDays.has(day)) throw new Error('incomplete');
-  }
+  const coverage = assessGscFinalWindow(window, {
+    availableDates: final.rows.map(row => row?.keys?.[0]),
+    firstIncompleteDate: metadata.firstIncompleteDate,
+    metadataError: metadata.error,
+  });
+  if (!final.complete || !recent.complete || !coverage.complete) throw new Error('incomplete');
   return Object.fromEntries(await Promise.all(GSC_FILTERS.map(async ([key, options]) => {
     const result = await search(token, { ...common, dataState: 'final', dimensions: [], ...options }, { fetchImpl: fetchGsc });
     if (!result.complete || result.rows.length > 1) throw new Error('incomplete');
@@ -183,7 +183,8 @@ export function issueBody(window, report) {
     '## Rilevazione mensile', '',
     'Esegui i 20 prompt su ChatGPT con ricerca, Gemini o AI Mode, Perplexity e la scheda Forum di Google.',
     'Salva una copia della griglia nella cartella del mese e annota citazioni, URL, domini e thread.',
-    'Nella colonna video_brevi(s/n) indica s o n se osservabile. Lascia vuoti gli esiti non determinabili.', '',
+    'Se manca, aggiungi alla griglia una colonna con intestazione esatta video_brevi(s/n).',
+    'Inserisci s se il blocco è presente e n se è assente. Lascia vuoti gli esiti non determinabili.', '',
     ...PANEL_PROMPTS.map(([id, language, prompt]) => '- ' + id + ' (' + language + ') · ' + prompt),
     '', 'Salva le singole risposte ChatGPT dal campo Response di DevTools come 01.json … 20.json (anche SSE).',
     'Dalla root del sito esegui questo comando. Directory, output e risposte restano nella cartella privata del piano.', '',
