@@ -29,7 +29,7 @@ import {
   parseSalaryContributionsLeaflet,
   parseUnemploymentLeaflet,
 } from '../scripts/lib/swiss-pension-sources.mjs';
-import { assertPensionParametersDataset, buildFederalParameters, federalAmountsNoticeUrl } from '../scripts/fetch-pension-parameters.mjs';
+import { assertPensionParametersDataset, buildFederalParameters, buildPensionParametersDataset, federalAmountsNoticeUrl } from '../scripts/fetch-pension-parameters.mjs';
 import { validatePensionParameters } from '../scripts/validate-pension-parameters.mjs';
 import { SWISS_CANTON_CODES } from '../scripts/lib/estv-tax-statistics.mjs';
 
@@ -125,6 +125,15 @@ describe('parser delle fonti ufficiali', () => {
     expect(federal.lpp).toMatchObject({ entryThresholdCHF: 23040, coordinationDeductionCHF: 26880, minInterestRatePct: 2 });
     expect(federal.pillar3a).toMatchObject({ maxWithLppCHF: 7373, maxWithoutLppCHF: 36864, source: BSV_FEDERAL_AMOUNTS_2027_URL });
     expect(federal.contributions.asOf).toBe(2026);
+    expect(federal.unemployment.asOf).toBe(2025);
+    const dataset = buildPensionParametersDataset({
+      year: 2027, federal, compensationFunds: {}, capitalTax: {}, generatedAt: '2027-01-01T00:00:00Z',
+    });
+    expect(dataset.sources).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: 'bsv-annual-amounts', url: BSV_FEDERAL_AMOUNTS_2027_URL }),
+      expect.objectContaining({ id: 'bsv-pillar-3a', url: BSV_FEDERAL_AMOUNTS_2027_URL }),
+      expect.objectContaining({ id: 'ahv-iv-leaflets', url: federal.contributions.source }),
+    ]));
   });
 
   it('elenco ahv-iv.ch delle casse AVS cantonali, anche senza riga «Webseite»', () => {

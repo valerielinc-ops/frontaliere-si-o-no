@@ -189,12 +189,26 @@ export function buildPensionParametersDataset({ year, federal, compensationFunds
       capitalWithdrawalTax: tax ? { municipality: tax.municipality, bfsId: tax.bfsId, taxCHF: tax.taxCHF } : null,
     };
   }
+  const annualAmountsSource = federal.avs.source === BSV_FEDERAL_AMOUNTS_2027_URL;
   return {
     schemaVersion: PENSION_PARAMETERS_SCHEMA_VERSION,
     year,
     generatedAt,
     sources: [
-      { id: 'ahv-iv-leaflets', publisher: "Centro d'informazione AVS/AI con l'UFAS", url: AHV_IV_LEAFLETS.oldAgePensions, note: 'Promemoria 3.01, 2.01, 2.08: URL permanenti, anno dichiarato in copertina' },
+      {
+        id: 'ahv-iv-leaflets',
+        publisher: "Centro d'informazione AVS/AI con l'UFAS",
+        url: annualAmountsSource ? AHV_IV_LEAFLETS.salaryContributions : AHV_IV_LEAFLETS.oldAgePensions,
+        note: annualAmountsSource
+          ? 'Promemoria 2.01 e 2.08 su contributi salariali e disoccupazione, con i rispettivi anni in copertina'
+          : 'Promemoria 3.01, 2.01, 2.08: URL permanenti, anno dichiarato in copertina',
+      },
+      ...(annualAmountsSource ? [{
+        id: 'bsv-annual-amounts',
+        publisher: 'Ufficio federale delle assicurazioni sociali (UFAS/BSV)',
+        url: federal.avs.source,
+        note: 'Rendite AVS e massimali 3a validi dal 1° gennaio 2027',
+      }] : []),
       { id: 'bsv-pillar-3a', publisher: 'Ufficio federale delle assicurazioni sociali (UFAS/BSV)', url: federal.pillar3a.source },
       { id: 'bsv-occupational', publisher: 'Ufficio federale delle assicurazioni sociali (UFAS/BSV)', url: BSV_OCCUPATIONAL_PENSION_URL },
       { id: 'fedlex-bvg', publisher: 'Raccolta sistematica del diritto federale', url: FEDLEX_BVG_URL },
