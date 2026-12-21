@@ -51,6 +51,7 @@ describe('AXA Jibe listing JSON transport', () => {
       method: 'GET',
       headers: { Accept: 'application/json' },
       returnResponse: true,
+      fetchImpl: expect.any(Function),
     });
     expect(relay).not.toHaveBeenCalled();
   });
