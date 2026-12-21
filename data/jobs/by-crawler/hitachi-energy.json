@@ -683,7 +683,7 @@
       "slugByLocale": {
         "it": "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-switzerland",
         "en": "cnc-turner-m-f-d-hitachi-energy-zurich-switzerland",
-        "de": "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland",
+        "de": "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland-fmzo22",
         "fr": "tourneur-euse-cnc-h-f-d-hitachi-energy-zurich-switzerland"
       },
       "id": "hitachi-energy-2dd513495917",
@@ -752,6 +752,9 @@
           "tourneur-tourneuse-cnc-h-f-d-hitachi-energy-zurich-switzerland",
           "tour-cnc-h-f-d-hitachi-energy-zurich-switzerland",
           "tourneur-euse-cnc-h-f-d-hitachi-energy-zurich-switzerland-df8856"
+        ],
+        "de": [
+          "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland"
         ]
       },
       "previousSlugCantonByLocale": {
@@ -1461,7 +1464,7 @@
       },
       "slugByLocale": {
         "it": "field-service-ingegnere-w-m-d-hitachi-energy-zurich-c49f4a5257",
-        "en": "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland",
+        "en": "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland-fmzpkc",
         "de": "field-service-ingenieur-w-m-d-hitachi-energy-zurich",
         "fr": "field-service-ingenieur-w-m-d-hitachi-energy-zurich"
       },
@@ -1496,6 +1499,9 @@
         ],
         "it": [
           "field-service-ingegnere-w-m-d-hitachi-energy-zurich-01eba60e29",
+          "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland"
+        ],
+        "en": [
           "field-service-engineer-w-m-d-hitachi-energy-zurich-switzerland"
         ]
       },
@@ -2730,7 +2736,7 @@
       },
       "slugByLocale": {
         "it": "project-manager-ingegneria-primaria-m-f-d-hitachi-energy-zurich",
-        "en": "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland",
+        "en": "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland-fn0uhu",
         "de": "projektleiter-primartechnik-m-w-d-hitachi-energy-zurich",
         "fr": "gestionnaire-de-projet-genie-primaire-h-f-d-hitachi-energy-zurich"
       },
@@ -2773,7 +2779,8 @@
           "gestionnaire-de-projet-genie-primaire-h-f-d-hitachi-energy-zurich-switzerland"
         ],
         "en": [
-          "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland-fn0uhu"
+          "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland-fn0uhu",
+          "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland"
         ]
       },
       "previousSlugs": [
@@ -4172,7 +4179,6 @@
         "fr": "tourneur-tourneuse-cnc-h-f-d-hitachi-energy-zurich"
       },
       "id": "hitachi-energy-e246ac582662",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland"
@@ -6412,7 +6418,6 @@
         "fr": "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland"
       },
       "id": "hitachi-energy-0ebdf2f45805",
-      "needsRetranslation": true,
       "salaryMin": 59000,
       "salaryMax": 90500,
       "currency": "CHF",

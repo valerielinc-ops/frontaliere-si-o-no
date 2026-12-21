@@ -868,7 +868,7 @@
       "slugByLocale": {
         "it": "formazione-professionale-m-f-universitats-kinderspital-zurich-kispi-zurich-b0413a",
         "en": "vocational-trainer-care-m-f-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "berufsbildnerin-pflege-m-w-kispi-zurich-zurich",
+        "de": "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsmru",
         "fr": "soins-aux-formateurs-professionnels-h-f-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -949,7 +949,8 @@
           "nursing-education-supervisor-m-f-universitats-kinderspital-zurich-kispi-zurich"
         ],
         "de": [
-          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsmru"
+          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsmru",
+          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich"
         ],
         "fr": [
           "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-2",
@@ -1238,7 +1239,7 @@
       "id": "kispi-zurich-cf43ac7e40c5",
       "slug": "formazione-professionale-m-f-universitats-kinderspital-zurich-kispi-zurich",
       "slugByLocale": {
-        "de": "berufsbildnerin-pflege-m-w-kispi-zurich-zurich",
+        "de": "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsne6",
         "it": "formazione-professionale-m-f-universitats-kinderspital-zurich-kispi-zurich",
         "en": "vocational-trainer-care-m-f-universitats-kinderspital-zurich-kispi-zurich",
         "fr": "soins-aux-formateurs-professionnels-h-f-universitats-kinderspital-zurich-kispi-zurich"
@@ -1291,12 +1292,11 @@
           "berufsbildnerin-pflege-m-w-kispi-zurich-zurich"
         ],
         "de": [
-          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsne6"
+          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "berufsbildnerin-pflege-m-w-kispi-zurich-zurich",
-        "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsne6"
+        "berufsbildnerin-pflege-m-w-kispi-zurich-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,

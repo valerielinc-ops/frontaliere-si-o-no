@@ -3465,7 +3465,7 @@
       "slug": "responsabile-delle-performance-di-linea-nestle-romont",
       "slugByLocale": {
         "it": "responsabile-delle-performance-di-linea-nestle-romont",
-        "en": "line-performance-leader-nestle-ch",
+        "en": "line-performance-leader-nestle-ch-pv56f9",
         "de": "leiter-der-linienleistung-nestle-romont",
         "fr": "line-performance-leader-nestle-ch"
       },
@@ -3510,7 +3510,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "line-performance-leader-nestle-ch",
-        "line-performance-leader-nestle-ch-2"
+        "line-performance-leader-nestle-ch-2",
+        "line-performance-leader-nestle-ch-pv56f9"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3518,11 +3519,15 @@
           "line-performance-leader-nestle-ch-2"
         ],
         "en": [
-          "line-performance-leader-nestle-ch-2"
+          "line-performance-leader-nestle-ch-2",
+          "line-performance-leader-nestle-ch"
         ],
         "de": [
           "line-performance-leader-nestle-ch",
           "line-performance-leader-nestle-ch-2"
+        ],
+        "fr": [
+          "line-performance-leader-nestle-ch-pv56f9"
         ]
       },
       "needsRetranslation": true,

@@ -12639,7 +12639,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100"
@@ -27003,7 +27002,7 @@
       "slugByLocale": {
         "de": "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office",
         "it": "direttore-dei-sistemi-informativi-cio-a-100-hirslanden-klinik-hirslanden-corporate-office",
-        "en": "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office",
+        "en": "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-tx7v5k",
         "fr": "directeur-des-systemes-d-information-cio-a-100-hirslanden-klinik-hirslanden-corporate-office"
       },
       "company": "Hirslanden Klinik",
@@ -27049,7 +27048,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office",
-        "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2"
+        "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2",
+        "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-tx7v5k"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -27061,7 +27061,11 @@
           "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2"
         ],
         "de": [
-          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2"
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-2",
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-tx7v5k"
+        ],
+        "en": [
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office"
         ]
       },
       "needsRetranslation": true,
@@ -27137,7 +27141,6 @@
       "requirementsByLocale": {
         "en": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "en": [
           "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office"
