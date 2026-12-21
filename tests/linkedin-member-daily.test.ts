@@ -606,6 +606,46 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     expect(text).not.toContain('#Ticino');
   });
 
+  it('keeps the entire UTM URL and CTA after shortening a long article', () => {
+    const title = 'Imposta alla fonte 2027';
+    const url = ARTICLE_FIXTURE.url + '&utm_medium=social&utm_campaign=daily';
+    const socialCopy = { copyMode: 'codex', hook: title, cta: 'Apri la guida' };
+    const text = commentaryOf(ARTICLE_FIXTURE, ARTICLE_FIXTURE.dayA, {
+      title, url, socialCopy, excerpt: 'Un approfondimento. '.repeat(132).slice(0, 2510),
+    });
+    expect(text.split('\n')[0]).toBe(title);
+    expect(text.split('\n\n').filter(block => block === title)).toHaveLength(1);
+    expect(text).toContain(socialCopy.cta + '\n' + url);
+    expect(text.length).toBeLessThanOrEqual(2900);
+  });
+
+  it('keeps the factual job excerpt once when it repeats the title and company', () => {
+    const excerpt = 'Infermiere presso Esempio';
+    const text = commentaryOf(JOB_FIXTURE, JOB_FIXTURE.dayA, {
+      title: 'Infermiere', company: 'Esempio', organizationUrn: '', excerpt,
+    });
+    expect(text.split('\n\n').filter(block => block === excerpt)).toHaveLength(1);
+  });
+
+  it('uses documented job geography in every template and fallback', () => {
+    const generatedCopy = { copyMode: 'codex', hook: 'La posizione è aperta', cta: 'Apri la scheda' };
+    for (let index = 0; index < 7; index++) {
+      const day = `2026-12-${21 + index}`;
+      for (const socialCopy of [undefined, generatedCopy]) {
+        const job = { kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url, day, socialCopy };
+        const unknown = buildMemberCommentary(job);
+        expect(unknown.split('\n')[0]).toBe('Offerte di lavoro · Tecnico');
+        expect(unknown.replaceAll(job.url, '')).not.toMatch(/Svizzera|Ticino|Italia/i);
+        expect(unknown).toContain(job.url);
+
+        const known = buildMemberCommentary({ ...job, canton: 'ZH', location: 'Zurigo' });
+        expect(known.split('\n')[0]).toContain('Offerte di lavoro in Zurigo');
+        expect(known).toMatch(/lavoro in Svizzera/i);
+        expect(known.replaceAll(job.url, '')).not.toMatch(/Ticino/i);
+      }
+    }
+  });
+
   it('missing company or location never blocks the post', () => {
     const text = buildMemberCommentary({
       kind: 'job',
