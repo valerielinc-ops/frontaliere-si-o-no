@@ -4,7 +4,7 @@ export interface LppProjectionCopyInputs {
   lppInterestRate: number;
 }
 
-export interface LppProjectionRateCopyParams {
+export interface LppProjectionRateCopyParams extends Record<string, string | number> {
   rate: string;
   minimumRate: string;
   year: number;
