@@ -29,6 +29,7 @@ import {
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 import type { ExpiredArchiveRecordWithIdentity } from '../build-plugins/shared/expiredArchiveOwner';
+import { writeExpiredCrossLocaleBridgeHtml } from '../build-plugins/shared/expiredCrossLocaleBridge';
 
 const emittedRoutePath = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string) => (
   buildCanonicalJobDetailPath(locale, canton, slug).replace(/\/+$/, '')
@@ -349,7 +350,6 @@ describe('expired route evidence', () => {
     if (bridgeRoute.kind !== 'resolved') throw new Error('expected a resolved cross-locale bridge route');
     expect(resolveArchiveRouteCanton(archive, 'it', englishSlug, bridgeRoute.path)).toBe('ZH');
 
-    const { writeExpiredCrossLocaleBridgeHtml } = await import('../build-plugins/jobsSeoPagesPlugin');
     const outputRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-cross-locale-bridge-'));
     try {
       const writtenPaths: string[] = [];

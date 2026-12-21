@@ -95,7 +95,6 @@ import { BASE_URL, STATIC_PAGE_BUILD_ID, buildCanonicalBridgePage, SPA_ACTION_RE
 import { buildSimplePage, asyncCssHeadBlock, rootShell, esc as escHtml } from './htmlTemplate';
 import { railGutters } from './shared/railGutters';
 import { buildSeoPageHtml as buildSeoPageHtmlBase } from './shared/seoPageShell';
-import { readLiveMetaAttr, scanLiveMetaTags } from '../scripts/lib/live-meta-tags.mjs';
 import { JOB_BOARD_HEAD_TAGS } from './jobBoardGpt';
 import { firstParsableMs } from './shared/firstParsableDate';
 import {
@@ -250,8 +249,14 @@ import { readJobsData, cantonArchivePageCount } from './shared/cantonArchivePlan
 import { markCantonCompanyHub } from './shared/cantonCompanyHubRegistry';
 import { markCantonSectorPage } from './shared/cantonSectorPageRegistry';
 import { COMPANY_CANTON_NOINDEX_BRIDGE_MARKER } from './shared/companyCantonBridgeMarker.mjs';
-import { JOB_BOARD_NOINDEX_TARGET_MARKER } from './shared/jobBoardNoindexTargetMarker.mjs';
 import { JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER } from './shared/jobBoardEditorialBridgeMarker.mjs';
+import {
+ hasNoindexRobotsMeta,
+ markJobBoardNoindexTargetHtml,
+ noindexJobAliasHtml,
+ writeExpiredCrossLocaleBridgeHtml,
+} from './shared/expiredCrossLocaleBridge';
+export { writeExpiredCrossLocaleBridgeHtml };
 // Reverse crosslink lavoro -> evento (#3646, epic #3125) — the item PR #3696
 // declared open. Isolated module reusing eventsSeoPagesPlugin's own data
 // primitives (AGENTS.md §6); see build-plugins/shared/jobEventsCrosslink.ts.
@@ -1109,41 +1114,6 @@ export function buildReservedHubSlugs(): Set<string> {
  return reserved;
 }
 
-/**
- * Old job URLs stay useful for bookmarks and crawlers, but only the current
- * canonical detail may compete in search. Reuse the canonical HTML for the
- * bridge UX, replacing its robots directive at the last moment so incremental
- * HTML reuse cannot resurrect an indexable alias.
- */
-function noindexJobAliasHtml(html: string): string {
-  const noindexTag = ROBOTS_NOINDEX_FOLLOW.trim();
-  const robotsMeta = /<meta\b(?=[^>]*\bname\s*=\s*["']?robots["']?)[^>]*>/i;
-  const existingRobotsTag = html.match(robotsMeta)?.[0];
-  if (existingRobotsTag === noindexTag) return markJobBoardNoindexTargetHtml(html);
-  const noindexHtml = existingRobotsTag
-    ? html.replace(robotsMeta, noindexTag)
-    : html.replace('</head>', ` ${noindexTag}\n </head>`);
-  return markJobBoardNoindexTargetHtml(noindexHtml);
-}
-
-export function writeExpiredCrossLocaleBridgeHtml(input: {
- path: string;
- baseHtml: string;
- targetSlug: string;
- alreadyBridge?: boolean;
- write: (path: string, html: string) => void;
-}): string {
- const bridgeHtml = input.alreadyBridge
-  ? input.baseHtml
-  : input.baseHtml.replace(
-   '</head>',
-   ` <script>window.__BRIDGE_TARGET_SLUG__=${inlineScriptJson(input.targetSlug)};</script>\n </head>`,
-  );
- const noindexHtml = noindexJobAliasHtml(bridgeHtml);
- input.write(input.path, noindexHtml);
- return noindexHtml;
-}
-
 const ACTIVE_BRIDGE_TARGET_SCRIPT_RE = /<script\b[^>]*>\s*window\.__BRIDGE_TARGET_SLUG__\s*=\s*[\s\S]*?;\s*<\/script\s*>/gi;
 const ACTIVE_BRIDGE_CANONICAL_LINK_RE = /<link\b(?=[^>]*\srel\s*=\s*(?:"canonical"|'canonical'|canonical)(?=[\s>]))[^>]*>/gi;
 
@@ -1177,24 +1147,6 @@ export function ensureRetainedActiveBridgeMetadata(
   ` ${canonicalLink}\n ${targetScript}\n </head>`,
  );
  return noindexJobAliasHtml(withTargetMetadata);
-}
-
-function hasNoindexRobotsMeta(html: string): boolean {
-  for (const raw of scanLiveMetaTags(String(html || ''))) {
-    if (readLiveMetaAttr(raw, 'name').toLowerCase() !== 'robots') continue;
-    if (/\bnoindex\b/i.test(readLiveMetaAttr(raw, 'content'))) return true;
-  }
-  return false;
-}
-
-/**
- * Mark only an emitted job-board document whose robots directive is noindex.
- * This is deliberately post-rendered so incremental HTML reuse receives the
- * same declaration as a fresh render without changing the robots policy.
- */
-function markJobBoardNoindexTargetHtml(html: string): string {
-  if (!hasNoindexRobotsMeta(html) || html.includes(JOB_BOARD_NOINDEX_TARGET_MARKER)) return html;
-  return html.replace('</head>', ` ${JOB_BOARD_NOINDEX_TARGET_MARKER}\n </head>`);
 }
 
 /**

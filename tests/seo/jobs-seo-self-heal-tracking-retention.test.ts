@@ -126,7 +126,7 @@ describe('self-heal tracking retention', () => {
   });
 
   it('releases expired-sweep rows on every sweep exit and preserves cross-locale rows', () => {
-    const release = pluginSource.indexOf('const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number, owner: any, task: ExpiredSweepTask)');
+    const release = pluginSource.indexOf('const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number, owner: ExpiredArchiveRecordWithIdentity | undefined, task: ExpiredSweepTask)');
     const releaseCalls = [...pluginSource.matchAll(/releaseExpiredSweepSlug\(slug, expiredSlugIndex, expiredRouteOwner, sweepTask\);/gu)]
       .map((match) => match.index ?? -1);
     const noResolvedLocalePaths = pluginSource.indexOf('if (!localeList.some((locale) => paths[locale])) {');
