@@ -665,8 +665,11 @@ describe('jobSectorLanding — sector match regex', () => {
     expect(jobMatchesSector(pharmacy, 'farmacisti')).toBe(true);
     expect(jobMatchesSector(pharmacy, 'farmaceutica', 'en')).toBe(false);
     expect(jobMatchesSector({ title: 'Responsabile produzione Pharma' }, 'farmaceutica')).toBe(true);
-    expect(jobMatchesSector({ title: 'Pharma‑Assistentin' }, 'farmaceutica')).toBe(false);
-    expect(jobMatchesSector({ title: 'Pharma‑Assistentin' }, 'farmacisti')).toBe(true);
+    for (const title of ['Pharma‑Assistentin', 'Pharma\u00a0Assistent', 'Pharma\u202fAssistent']) {
+      const job = { title, titleByLocale: { en: 'Pharmaceutical assistant' } };
+      expect(jobMatchesSector(job, 'farmaceutica', 'en')).toBe(false);
+      expect(jobMatchesSector(job, 'farmacisti')).toBe(true);
+    }
 
     const architect = { title: 'Architekt für verteilte IT-Systeme', titleByLocale: { it: 'Architetto' } };
     expect(jobMatchesSector(architect, 'architetti', 'it')).toBe(false);
@@ -677,6 +680,8 @@ describe('jobSectorLanding — sector match regex', () => {
 
     for (const sector of ['camerieri', 'ristorazione'] as const) {
       expect(jobMatchesSector({ title: 'Administrateur de serveurs' }, sector)).toBe(false);
+      expect(jobMatchesSector({ title: 'Ingénieur systèmes serveurs' }, sector)).toBe(false);
+      expect(jobMatchesSector({ title: 'Ingénieur systèmes et réseaux serveurs' }, sector)).toBe(false);
       expect(jobMatchesSector({ title: 'Serveur-web' }, sector)).toBe(false);
       expect(jobMatchesSector({ title: 'Spécialiste des systèmes TIC Senior Serveurs et stockage' }, sector)).toBe(false);
       expect(jobMatchesSector({ title: 'Serveuse en salle' }, sector)).toBe(true);
