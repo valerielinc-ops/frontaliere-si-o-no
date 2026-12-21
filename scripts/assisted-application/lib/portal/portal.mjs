@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { DECISION_SINK_CORRELATION_VERSION, DECISION_SINK_TELEMETRY_VERSION } from '../../../../functions/src/lib/decisionModel.js';
+import { DECISION_SINK_CORRELATION_VERSION, DECISION_SINK_TELEMETRY_VERSION, firestoreShadowSink } from '../../../../functions/src/lib/decisionModel.js';
 import { isPostingDocumentUrl } from '../../../../functions/src/lib/postingDocumentUrl.js';
 
 export { isPostingDocumentUrl } from '../../../../functions/src/lib/postingDocumentUrl.js';
@@ -15928,6 +15928,7 @@ export async function submitViaPortal(ctx) {
   // once per page (address and content). Off and shadow answer null, so nothing below changes.
   const readPage = pageReader();
   const decisionDeps = {
+    shadowSink: ctx.decisionDb ? firestoreShadowSink(ctx.decisionDb) : async () => false,
     ...ctx.decisionDeps,
     onShadowSinkResult: (saved, sinkId, duplicateOf) => {
       evidence.readinessTelemetry[saved ? 'shadowSinkSuccess' : 'shadowSinkFailure'] += 1;
