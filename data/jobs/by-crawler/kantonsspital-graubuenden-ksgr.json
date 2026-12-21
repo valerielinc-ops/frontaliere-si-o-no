@@ -26,10 +26,10 @@
       "employmentType": "100 - 100%",
       "category": "Gesundheitswesen",
       "crawledAt": "2026-12-21T10:43:42.564Z",
-      "slug": "arztsekretar-in-orthopadie-und-unfallchirurgie-kantonsspital-graubunden-chur",
+      "slug": "segreteria-medica-ortopedia-e-chirurgia-trauma-kantonsspital-graubunden-chur",
       "slugByLocale": {
         "de": "arztsekretar-in-orthopadie-und-unfallchirurgie-kantonsspital-graubunden-chur",
-        "it": "arztsekretar-in-orthopadie-und-unfallchirurgie-kantonsspital-graubunden-chur",
+        "it": "segreteria-medica-ortopedia-e-chirurgia-trauma-kantonsspital-graubunden-chur",
         "en": "arztsekretar-in-orthopadie-und-unfallchirurgie-kantonsspital-graubunden-chur",
         "fr": "arztsekretar-in-orthopadie-und-unfallchirurgie-kantonsspital-graubunden-chur"
       },
@@ -65,7 +65,12 @@
       "salaryMax": 114000,
       "currency": "CHF",
       "salarySource": "reported",
-      "firstSeenAt": "2026-09-29T09:24:28.416Z"
+      "firstSeenAt": "2026-09-29T09:24:28.416Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretar-in-orthopadie-und-unfallchirurgie-kantonsspital-graubunden-chur"
+        ]
+      }
     },
     {
       "id": "10304465",
@@ -90,12 +95,12 @@
       "employmentType": "100 - 100%",
       "category": "Gesundheitswesen",
       "crawledAt": "2026-12-21T10:43:42.564Z",
-      "slug": "rettungssanitater-in-kantonsspital-graubunden-chur",
+      "slug": "paramedici-kantonsspital-graubunden-chur",
       "slugByLocale": {
         "de": "rettungssanitater-in-kantonsspital-graubunden-chur",
-        "it": "rettungssanitater-in-kantonsspital-graubunden-chur",
-        "en": "rettungssanitater-in-kantonsspital-graubunden-chur",
-        "fr": "rettungssanitater-in-kantonsspital-graubunden-chur"
+        "it": "paramedici-kantonsspital-graubunden-chur",
+        "en": "paramedics-kantonsspital-graubunden-chur",
+        "fr": "paramedicaux-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
         "de": "Rettungssanitäter:in",
@@ -129,7 +134,18 @@
       "salaryMax": 114000,
       "currency": "CHF",
       "salarySource": "reported",
-      "firstSeenAt": "2026-12-21T10:43:42.564Z"
+      "firstSeenAt": "2026-12-21T10:43:42.564Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "rettungssanitater-in-kantonsspital-graubunden-chur"
+        ],
+        "en": [
+          "rettungssanitater-in-kantonsspital-graubunden-chur"
+        ],
+        "fr": [
+          "rettungssanitater-in-kantonsspital-graubunden-chur"
+        ]
+      }
     },
     {
       "id": "10303649",
@@ -4799,12 +4815,12 @@
       "employmentType": "100 - 100%",
       "category": "Gesundheitswesen",
       "crawledAt": "2026-12-21T10:43:42.584Z",
-      "slug": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
+      "slug": "professionisti-professionisti-industria-alberghiera-kantonsspital-graubunden-chur",
       "slugByLocale": {
         "de": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
-        "it": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
-        "en": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
-        "fr": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur"
+        "it": "professionisti-professionisti-industria-alberghiera-kantonsspital-graubunden-chur",
+        "en": "professionals-professionals-hotel-industry-kantonsspital-graubunden-chur",
+        "fr": "professionnels-professionnels-industrie-hoteliere-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
         "de": "Berufslehre Fachfrau / Fachmann Hotellerie-Hauswirtschaft",
@@ -4838,7 +4854,18 @@
       "salaryMax": 114000,
       "currency": "CHF",
       "salarySource": "reported",
-      "firstSeenAt": "2026-05-17T10:33:43.517Z"
+      "firstSeenAt": "2026-05-17T10:33:43.517Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur"
+        ],
+        "en": [
+          "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur"
+        ],
+        "fr": [
+          "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur"
+        ]
+      }
     },
     {
       "id": "10020193",

@@ -24318,9 +24318,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-pemsa-pregassona",
-        "en": "idraulico-pemsa-pregassona",
-        "de": "idraulico-pemsa-pregassona",
-        "fr": "idraulico-pemsa-pregassona"
+        "en": "idraulation-pemsa-pregassona",
+        "de": "idraulierung-pemsa-pregassona",
+        "fr": "l-idraulation-pemsa-pregassona"
       },
       "id": "pemsa-4d1d73e436db",
       "salaryMin": 58000,
@@ -24343,7 +24343,18 @@
       "streetAddress": "Pregassona",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T10:16:07.262Z"
+      "firstSeenAt": "2026-12-21T10:16:07.262Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-pemsa-pregassona"
+        ],
+        "de": [
+          "idraulico-pemsa-pregassona"
+        ],
+        "fr": [
+          "idraulico-pemsa-pregassona"
+        ]
+      }
     },
     {
       "title": "IDRAULICO",
@@ -24384,9 +24395,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-pemsa-breganzona",
-        "en": "idraulico-pemsa-breganzona",
-        "de": "idraulico-pemsa-breganzona",
-        "fr": "idraulico-pemsa-breganzona"
+        "en": "idraulation-pemsa-breganzona",
+        "de": "idraulierung-pemsa-breganzona",
+        "fr": "l-idraulation-pemsa-breganzona"
       },
       "id": "pemsa-788af9b1b988",
       "salaryMin": 58000,
@@ -24409,7 +24420,18 @@
       "streetAddress": "Breganzona",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T10:16:07.262Z"
+      "firstSeenAt": "2026-12-21T10:16:07.262Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-pemsa-breganzona"
+        ],
+        "de": [
+          "idraulico-pemsa-breganzona"
+        ],
+        "fr": [
+          "idraulico-pemsa-breganzona"
+        ]
+      }
     },
     {
       "title": "Aiuto muratore",

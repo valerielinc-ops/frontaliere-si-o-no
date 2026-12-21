@@ -28253,7 +28253,8 @@
         "en": [
           "zimmermann-m-w-st-gallen-sg-yellowshark-ch",
           "zimmermann-m-f-yellowshark-ag-st-gallen",
-          "zimmermann-m-w-d-yellowshark-ag-st-gallen"
+          "zimmermann-m-w-d-yellowshark-ag-st-gallen",
+          "zimmermann-m-w-d-yellowshark-ag-st-gallen-bgu91p"
         ],
         "de": [
           "zimmermann-m-w-yellowshark-ag-st-gallen",
@@ -28262,7 +28263,8 @@
         "fr": [
           "zimmermann-m-w-st-gallen-sg-yellowshark-ch",
           "zimmermann-h-f-yellowshark-ag-st-gallen",
-          "zimmermann-m-w-d-yellowshark-ag-st-gallen"
+          "zimmermann-m-w-d-yellowshark-ag-st-gallen",
+          "zimmermann-m-w-d-yellowshark-ag-st-gallen-bgu91p"
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.515Z",
@@ -28544,7 +28546,7 @@
       "slug": "carpenter-m-f-yellowshark-ag-aarau-ag-bb953f",
       "slugByLocale": {
         "it": "carpenter-m-f-yellowshark-ag-aarau-ag-bb953f",
-        "en": "schreiner-monteur-m-w-aarau-ag-yellowshark-ch-bhxqmf",
+        "en": "carpenter-m-f-yellowshark-ag-aarau-ag-bb953f",
         "de": "schreiner-monteur-m-w-aarau-ag-yellowshark-ch-bhxqmf",
         "fr": "charpentier-h-f-yellowshark-ag-aarau-ag"
       },
@@ -28610,7 +28612,8 @@
         ],
         "en": [
           "carpenter-m-f-yellowshark-ag-aarau",
-          "schreiner-monteur-m-w-aarau-ag-yellowshark-ch"
+          "schreiner-monteur-m-w-aarau-ag-yellowshark-ch",
+          "schreiner-monteur-m-w-aarau-ag-yellowshark-ch-bhxqmf"
         ],
         "fr": [
           "charpentier-h-f-yellowshark-ag-aarau-ag-c30c1d",
@@ -29658,9 +29661,9 @@
     },
     {
       "id": "yellowshark-1557562dd197",
-      "slug": "giardini-nuovi-m-f-yellowshark-ag-zug-024e65c422",
+      "slug": "giardini-nuovi-m-f-yellowshark-ag-zug-zg",
       "slugByLocale": {
-        "it": "giardini-nuovi-m-f-yellowshark-ag-zug-024e65c422",
+        "it": "giardini-nuovi-m-f-yellowshark-ag-zug-zg",
         "en": "gardeners-new-m-f-yellowshark-ag-zug-zg",
         "de": "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch",
         "fr": "jardiniers-nouveau-h-f-yellowshark-ag-zug-zg"
@@ -29711,13 +29714,13 @@
         "gardeners-new-m-f-yellowshark-ag-zug",
         "jardiniers-nouveau-h-f-yellowshark-ag-zug",
         "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch",
-        "giardini-nuovi-m-f-yellowshark-ag-zug-zg"
+        "giardini-nuovi-m-f-yellowshark-ag-zug-024e65c422"
       ],
       "previousSlugsByLocale": {
         "it": [
           "giardini-nuovi-m-f-yellowshark-ag-zug",
           "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch",
-          "giardini-nuovi-m-f-yellowshark-ag-zug-zg"
+          "giardini-nuovi-m-f-yellowshark-ag-zug-024e65c422"
         ],
         "en": [
           "gardeners-new-m-f-yellowshark-ag-zug",
@@ -40488,7 +40491,7 @@
       "slugByLocale": {
         "de": "schreiner-m-w-bern-be-yellowshark-ch",
         "it": "carpenter-m-f-yellowshark-ag-bern-be",
-        "en": "carpenter-m-f-yellowshark-ag-bern-bhxqlk",
+        "en": "carpenter-m-f-yellowshark-ag-bern",
         "fr": "charpentier-h-f-yellowshark-ag-bern-be"
       },
       "company": "yellowshark AG",
@@ -40537,12 +40540,13 @@
           "schreiner-m-w-bern-be-yellowshark-ch"
         ],
         "en": [
-          "carpenter-m-f-yellowshark-ag-bern"
+          "carpenter-m-f-yellowshark-ag-bern",
+          "carpenter-m-f-yellowshark-ag-bern-bhxqlk"
         ]
       },
       "previousSlugs": [
         "schreiner-m-w-bern-be-yellowshark-ch",
-        "carpenter-m-f-yellowshark-ag-bern"
+        "carpenter-m-f-yellowshark-ag-bern-bhxqlk"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -44654,7 +44658,7 @@
       "slugByLocale": {
         "de": "plattenleger-m-w-luzern-lu-yellowshark-ch",
         "it": "m-f-yellowshark-ag-luzern-lu",
-        "en": "m-f-yellowshark-ag-luzern-bguc4w",
+        "en": "m-f-yellowshark-ag-luzern",
         "fr": "h-f-yellowshark-ag-luzern-lu"
       },
       "company": "yellowshark AG",
@@ -44703,12 +44707,13 @@
           "plattenleger-m-w-luzern-lu-yellowshark-ch"
         ],
         "en": [
-          "m-f-yellowshark-ag-luzern"
+          "m-f-yellowshark-ag-luzern",
+          "m-f-yellowshark-ag-luzern-bguc4w"
         ]
       },
       "previousSlugs": [
         "plattenleger-m-w-luzern-lu-yellowshark-ch",
-        "m-f-yellowshark-ag-luzern"
+        "m-f-yellowshark-ag-luzern-bguc4w"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -70542,9 +70547,9 @@
     },
     {
       "id": "yellowshark-9b2089f28a37",
-      "slug": "it-system-ingegnere-workplace-m-w-80-100-yellowshark-ag-zurich-3b53c1ca14",
+      "slug": "it-system-ingegnere-workplace-m-w-80-100-yellowshark-ag-zurich",
       "slugByLocale": {
-        "it": "it-system-ingegnere-workplace-m-w-80-100-yellowshark-ag-zurich-3b53c1ca14",
+        "it": "it-system-ingegnere-workplace-m-w-80-100-yellowshark-ag-zurich",
         "en": "it-system-engineer-8211-workplace-m-w-80-100-zurich-zh-yellowshark-ch-biibew",
         "de": "it-system-engineer-8211-workplace-m-w-80-100-zurich-zh-yellowshark-ch-biibew",
         "fr": "it-system-ingenieur-workplace-m-w-80-100-yellowshark-ag-zurich"
@@ -70592,12 +70597,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "it-system-engineer-8211-workplace-m-w-80-100-zurich-zh-yellowshark-ch",
-        "it-system-ingegnere-workplace-m-w-80-100-yellowshark-ag-zurich"
+        "it-system-ingegnere-workplace-m-w-80-100-yellowshark-ag-zurich-3b53c1ca14"
       ],
       "previousSlugsByLocale": {
         "it": [
           "it-system-engineer-8211-workplace-m-w-80-100-zurich-zh-yellowshark-ch",
-          "it-system-ingegnere-workplace-m-w-80-100-yellowshark-ag-zurich"
+          "it-system-ingegnere-workplace-m-w-80-100-yellowshark-ag-zurich-3b53c1ca14"
         ],
         "fr": [
           "it-system-engineer-8211-workplace-m-w-80-100-zurich-zh-yellowshark-ch"
@@ -71345,7 +71350,7 @@
       "slug": "m-f-yellowshark-ag-luzern-lu-5608b2",
       "slugByLocale": {
         "it": "m-f-yellowshark-ag-luzern-lu-5608b2",
-        "en": "m-f-yellowshark-ag-luzern-lu-bhxacv",
+        "en": "m-f-yellowshark-ag-luzern-lu",
         "de": "plattenleger-m-w-luzern-lu-yellowshark-ch",
         "fr": "h-f-yellowshark-ag-luzern-lu-5608b2"
       },
@@ -71403,7 +71408,8 @@
         "h-f-yellowshark-ag-luzern-lu-489333",
         "h-f-yellowshark-ag-luzern",
         "h-f-yellowshark-ag-luzern-lu",
-        "plattenleger-m-w-luzern-lu-yellowshark-ch"
+        "plattenleger-m-w-luzern-lu-yellowshark-ch",
+        "m-f-yellowshark-ag-luzern-lu-bhxacv"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -71420,7 +71426,8 @@
           "m-f-yellowshark-ag-luzern",
           "plattenleger-m-w-luzern-lu-yellowshark-ch",
           "m-f-yellowshark-ag-luzern-lu",
-          "m-f-yellowshark-ag-luzern-lu-5608b2"
+          "m-f-yellowshark-ag-luzern-lu-5608b2",
+          "m-f-yellowshark-ag-luzern-lu-bhxacv"
         ],
         "de": [
           "plattenleger-m-w-yellowshark-ag-luzern",
@@ -71893,10 +71900,10 @@
     },
     {
       "id": "yellowshark-9be2fe61ff2c",
-      "slug": "gartner-neuanlagen-m-w-yellowshark-ag-zug-d7901d1d59",
+      "slug": "giardini-nuovi-m-f-yellowshark-ag-zug-zg",
       "slugByLocale": {
         "de": "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch",
-        "it": "gartner-neuanlagen-m-w-yellowshark-ag-zug-d7901d1d59",
+        "it": "giardini-nuovi-m-f-yellowshark-ag-zug-zg",
         "en": "gardeners-new-m-f-yellowshark-ag-zug-zg",
         "fr": "jardiniers-nouveau-h-f-yellowshark-ag-zug-zg"
       },
@@ -71946,12 +71953,12 @@
       "previousSlugsByLocale": {
         "it": [
           "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch",
-          "giardini-nuovi-m-f-yellowshark-ag-zug-zg"
+          "gartner-neuanlagen-m-w-yellowshark-ag-zug-d7901d1d59"
         ]
       },
       "previousSlugs": [
         "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch",
-        "giardini-nuovi-m-f-yellowshark-ag-zug-zg"
+        "gartner-neuanlagen-m-w-yellowshark-ag-zug-d7901d1d59"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -72029,7 +72036,8 @@
           "zimmermann-m-w-st-gallen-sg-yellowshark-ch"
         ],
         "en": [
-          "zimmermann-m-f-yellowshark-ag-st-gallen"
+          "zimmermann-m-f-yellowshark-ag-st-gallen",
+          "zimmermann-m-f-yellowshark-ag-st-gallen-bgtlhk"
         ]
       },
       "previousSlugs": [
@@ -72136,12 +72144,12 @@
     },
     {
       "id": "yellowshark-df19a9f24c15",
-      "slug": "maschinist-schreitbagger-m-w-zug-zg-yellowshark-ch",
+      "slug": "macchina-di-lavaggio-m-f-yellowshark-ag-zug-zg",
       "slugByLocale": {
         "de": "maschinist-schreitbagger-m-w-zug-zg-yellowshark-ch",
-        "it": "maschinist-schreitbagger-m-w-zug-zg-yellowshark-ch",
-        "en": "maschinist-schreitbagger-m-w-zug-zg-yellowshark-ch",
-        "fr": "maschinist-schreitbagger-m-w-zug-zg-yellowshark-ch"
+        "it": "macchina-di-lavaggio-m-f-yellowshark-ag-zug-zg",
+        "en": "machine-scrubber-m-f-yellowshark-ag-zug-zg",
+        "fr": "epurateur-de-machine-h-f-yellowshark-ag-zug-zg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72203,7 +72211,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:43:25.779Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-28T21:58:25.584Z"
+      "firstSeenAt": "2026-09-28T21:58:25.584Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maschinist-schreitbagger-m-w-zug-zg-yellowshark-ch"
+        ],
+        "en": [
+          "maschinist-schreitbagger-m-w-zug-zg-yellowshark-ch"
+        ],
+        "fr": [
+          "maschinist-schreitbagger-m-w-zug-zg-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-d2f4ff68d54a",
@@ -72284,11 +72303,11 @@
     },
     {
       "id": "yellowshark-51b5bf3a3908",
-      "slug": "schreiner-monteur-m-w-aarau-ag-yellowshark-ch",
+      "slug": "carpenter-m-f-yellowshark-ag-aarau-ag",
       "slugByLocale": {
         "de": "schreiner-monteur-m-w-aarau-ag-yellowshark-ch",
         "fr": "charpentier-h-f-yellowshark-ag-aarau-ag",
-        "it": "schreiner-monteur-m-w-aarau-ag-yellowshark-ch",
+        "it": "carpenter-m-f-yellowshark-ag-aarau-ag",
         "en": "schreiner-monteur-m-w-aarau-ag-yellowshark-ch"
       },
       "company": "yellowshark AG",
@@ -72355,6 +72374,9 @@
       "previousSlugsByLocale": {
         "de": [
           "schreiner-monteur-m-w-aarau-ag-yellowshark-ch-bfs04o"
+        ],
+        "it": [
+          "schreiner-monteur-m-w-aarau-ag-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -72446,11 +72468,11 @@
     },
     {
       "id": "yellowshark-683d2dcbc9fd",
-      "slug": "maurer-m-w-zurich-zh-yellowshark-ch",
+      "slug": "mason-m-f-yellowshark-ag-zurich-zh-8071c6",
       "slugByLocale": {
         "de": "maurer-m-w-zurich-zh-yellowshark-ch",
         "fr": "mason-h-f-yellowshark-ag-zurich",
-        "it": "maurer-m-w-zurich-zh-yellowshark-ch",
+        "it": "mason-m-f-yellowshark-ag-zurich-zh-8071c6",
         "en": "maurer-m-w-zurich-zh-yellowshark-ch"
       },
       "company": "yellowshark AG",
@@ -72513,7 +72535,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T09:43:25.747Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-28T21:58:25.549Z"
+      "firstSeenAt": "2026-09-28T21:58:25.549Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maurer-m-w-zurich-zh-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-e1d34a34426b",
@@ -72762,12 +72789,12 @@
     },
     {
       "id": "yellowshark-1ee65ddf44c7",
-      "slug": "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch",
+      "slug": "supporto-it-m-f-80-100-yellowshark-ag-aadorf-tg",
       "slugByLocale": {
         "de": "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch",
-        "it": "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch",
+        "it": "supporto-it-m-f-80-100-yellowshark-ag-aadorf-tg",
         "en": "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch",
-        "fr": "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch"
+        "fr": "support-informatique-h-f-80-100-yellowshark-ag-aadorf-tg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72829,14 +72856,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T09:43:25.628Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T09:53:35.264Z"
+      "firstSeenAt": "2026-11-17T09:53:35.264Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch"
+        ],
+        "fr": [
+          "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-4840eca0b213",
-      "slug": "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch",
+      "slug": "specialista-di-supporto-it-microsoft-80-100-m-f-yellowshark-ag-weinfelden-tg",
       "slugByLocale": {
         "de": "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch",
-        "it": "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch",
+        "it": "specialista-di-supporto-it-microsoft-80-100-m-f-yellowshark-ag-weinfelden-tg",
         "en": "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch",
         "fr": "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch"
       },
@@ -72900,16 +72935,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T09:43:25.616Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T09:53:35.278Z"
+      "firstSeenAt": "2026-11-17T09:53:35.278Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-7dfe0cb0507e",
-      "slug": "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch",
+      "slug": "supporto-it-80-100-m-f-yellowshark-ag-bolligen-be",
       "slugByLocale": {
         "de": "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch",
-        "it": "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch",
+        "it": "supporto-it-80-100-m-f-yellowshark-ag-bolligen-be",
         "en": "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch",
-        "fr": "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch"
+        "fr": "support-informatique-80-100-h-f-yellowshark-ag-bolligen-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72971,16 +73011,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T09:43:25.597Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-15T10:10:34.802Z"
+      "firstSeenAt": "2026-11-15T10:10:34.802Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch"
+        ],
+        "fr": [
+          "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-a5422b1be298",
-      "slug": "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch",
+      "slug": "specialista-di-supporto-it-80-100-yellowshark-ag-ostermundigen-be",
       "slugByLocale": {
         "de": "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch",
-        "it": "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch",
+        "it": "specialista-di-supporto-it-80-100-yellowshark-ag-ostermundigen-be",
         "en": "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch",
-        "fr": "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch"
+        "fr": "specialiste-du-soutien-informatique-80-100-yellowshark-ag-ostermundigen-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73042,16 +73090,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T09:43:25.583Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-14T10:02:09.100Z"
+      "firstSeenAt": "2026-11-14T10:02:09.100Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch"
+        ],
+        "fr": [
+          "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-96f1c5e2259d",
-      "slug": "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch",
+      "slug": "supporto-it-80-100-m-f-yellowshark-ag-uetikon-am-see-zh",
       "slugByLocale": {
         "de": "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch",
-        "it": "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch",
+        "it": "supporto-it-80-100-m-f-yellowshark-ag-uetikon-am-see-zh",
         "en": "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch",
-        "fr": "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch"
+        "fr": "support-informatique-80-100-h-f-yellowshark-ag-uetikon-am-see-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73113,16 +73169,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T09:43:25.567Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T22:16:21.989Z"
+      "firstSeenAt": "2026-11-13T22:16:21.989Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-8edb95fd8393",
-      "slug": "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch",
+      "slug": "supporto-it-m-f-80-100-yellowshark-ag-oberrieden-zh",
       "slugByLocale": {
         "de": "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch",
-        "it": "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch",
+        "it": "supporto-it-m-f-80-100-yellowshark-ag-oberrieden-zh",
         "en": "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch",
-        "fr": "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch"
+        "fr": "support-informatique-h-f-80-100-yellowshark-ag-oberrieden-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73184,16 +73248,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T09:43:25.554Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T22:16:22.009Z"
+      "firstSeenAt": "2026-11-13T22:16:22.009Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-d5cb082a7b9f",
-      "slug": "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch",
+      "slug": "supporto-it-m-f-80-100-yellowshark-ag-wohlen-ag-ag",
       "slugByLocale": {
         "de": "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch",
-        "it": "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch",
+        "it": "supporto-it-m-f-80-100-yellowshark-ag-wohlen-ag-ag",
         "en": "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch",
-        "fr": "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch"
+        "fr": "support-informatique-h-f-80-100-yellowshark-ag-wohlen-ag-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73255,16 +73327,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T09:43:25.543Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T22:16:22.040Z"
+      "firstSeenAt": "2026-11-13T22:16:22.040Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-48ef11bae3e8",
-      "slug": "system-ingegnere-it-projektleiter-m-w-d-80-100-yellowshark-ag-zurich",
+      "slug": "ingegnere-di-sistema-responsabile-di-progetto-it-80-100-m-f-d-yellowshark-ag-zurich-zh",
       "slugByLocale": {
         "de": "system-engineer-it-projektleiter-m-w-d-80-100-zurich-zh-yellowshark-ch",
-        "it": "system-ingegnere-it-projektleiter-m-w-d-80-100-yellowshark-ag-zurich",
+        "it": "ingegnere-di-sistema-responsabile-di-progetto-it-80-100-m-f-d-yellowshark-ag-zurich-zh",
         "en": "system-engineer-it-projektleiter-m-w-d-80-100-zurich-zh-yellowshark-ch",
-        "fr": "system-engineer-it-projektleiter-m-w-d-80-100-zurich-zh-yellowshark-ch"
+        "fr": "ingenieur-systeme-chef-de-projet-informatique-h-f-d-80-100-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73311,11 +73391,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "system-engineer-it-projektleiter-m-w-d-80-100-zurich-zh-yellowshark-ch",
+          "system-ingegnere-it-projektleiter-m-w-d-80-100-yellowshark-ag-zurich"
+        ],
+        "fr": [
           "system-engineer-it-projektleiter-m-w-d-80-100-zurich-zh-yellowshark-ch"
         ]
       },
       "previousSlugs": [
-        "system-engineer-it-projektleiter-m-w-d-80-100-zurich-zh-yellowshark-ch"
+        "system-engineer-it-projektleiter-m-w-d-80-100-zurich-zh-yellowshark-ch",
+        "system-ingegnere-it-projektleiter-m-w-d-80-100-yellowshark-ag-zurich"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -73338,12 +73423,12 @@
     },
     {
       "id": "yellowshark-091518a14d77",
-      "slug": "spezialist-elektronik-038-steuerungstechnik-80-100-m-w-liestal-bl-yellowshark-ch",
+      "slug": "elettronica-specializzata-tecnologia-di-controllo-80-100-m-f-yellowshark-ag-liestal-bl",
       "slugByLocale": {
         "de": "spezialist-elektronik-038-steuerungstechnik-80-100-m-w-liestal-bl-yellowshark-ch",
-        "it": "spezialist-elektronik-038-steuerungstechnik-80-100-m-w-liestal-bl-yellowshark-ch",
-        "en": "spezialist-elektronik-038-steuerungstechnik-80-100-m-w-liestal-bl-yellowshark-ch",
-        "fr": "spezialist-elektronik-038-steuerungstechnik-80-100-m-w-liestal-bl-yellowshark-ch"
+        "it": "elettronica-specializzata-tecnologia-di-controllo-80-100-m-f-yellowshark-ag-liestal-bl",
+        "en": "specialist-electronics-control-technology-80-100-m-f-yellowshark-ag-liestal-bl",
+        "fr": "specialiste-electronique-et-technologie-de-controle-80-100-h-f-yellowshark-ag-liestal-bl"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73405,16 +73490,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:43:25.537Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:43:25.537Z"
+      "firstSeenAt": "2026-12-21T09:43:25.537Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-elektronik-038-steuerungstechnik-80-100-m-w-liestal-bl-yellowshark-ch"
+        ],
+        "en": [
+          "spezialist-elektronik-038-steuerungstechnik-80-100-m-w-liestal-bl-yellowshark-ch"
+        ],
+        "fr": [
+          "spezialist-elektronik-038-steuerungstechnik-80-100-m-w-liestal-bl-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-83b1cfeb68d0",
-      "slug": "servicetechniker-elektrotechnik-80-100-m-w-d-yellowshark-ag-feuerthalen",
+      "slug": "tecnico-di-servizio-ingegneria-elettrica-80-100-m-f-yellowshark-ag-feuerthalen-zh",
       "slugByLocale": {
         "de": "servicetechniker-elektrotechnik-80-100-m-w-feuerthalen-zh-yellowshark-ch",
-        "it": "servicetechniker-elektrotechnik-80-100-m-w-d-yellowshark-ag-feuerthalen",
-        "en": "servicetechniker-elektrotechnik-80-100-m-w-feuerthalen-zh-yellowshark-ch",
-        "fr": "servicetechniker-elektrotechnik-80-100-m-w-feuerthalen-zh-yellowshark-ch"
+        "it": "tecnico-di-servizio-ingegneria-elettrica-80-100-m-f-yellowshark-ag-feuerthalen-zh",
+        "en": "service-technician-electrical-engineering-80-100-m-f-yellowshark-ag-feuerthalen-zh",
+        "fr": "technicien-de-service-genie-electrique-80-100-h-f-yellowshark-ag-feuerthalen-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73461,11 +73557,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-elektrotechnik-80-100-m-w-feuerthalen-zh-yellowshark-ch",
+          "servicetechniker-elektrotechnik-80-100-m-w-d-yellowshark-ag-feuerthalen"
+        ],
+        "en": [
+          "servicetechniker-elektrotechnik-80-100-m-w-feuerthalen-zh-yellowshark-ch"
+        ],
+        "fr": [
           "servicetechniker-elektrotechnik-80-100-m-w-feuerthalen-zh-yellowshark-ch"
         ]
       },
       "previousSlugs": [
-        "servicetechniker-elektrotechnik-80-100-m-w-feuerthalen-zh-yellowshark-ch"
+        "servicetechniker-elektrotechnik-80-100-m-w-feuerthalen-zh-yellowshark-ch",
+        "servicetechniker-elektrotechnik-80-100-m-w-d-yellowshark-ag-feuerthalen"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -73488,12 +73592,12 @@
     },
     {
       "id": "yellowshark-7979680d7c04",
-      "slug": "schaler-m-w-luzern-lu-yellowshark-ch",
+      "slug": "shell-m-f-yellowshark-ag-luzern-lu",
       "slugByLocale": {
         "de": "schaler-m-w-luzern-lu-yellowshark-ch",
-        "it": "schaler-m-w-luzern-lu-yellowshark-ch",
+        "it": "shell-m-f-yellowshark-ag-luzern-lu",
         "en": "schaler-m-w-luzern-lu-yellowshark-ch",
-        "fr": "schaler-m-w-luzern-lu-yellowshark-ch"
+        "fr": "shell-h-f-yellowshark-ag-luzern-lu"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73555,16 +73659,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:43:25.535Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-28T21:58:25.607Z"
+      "firstSeenAt": "2026-09-28T21:58:25.607Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schaler-m-w-luzern-lu-yellowshark-ch"
+        ],
+        "fr": [
+          "schaler-m-w-luzern-lu-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-9f1e6a53f13e",
-      "slug": "sachbearbeiter-in-verkaufsinnendienst-80-100-gossau-sg-sg-yellowshark-ch",
+      "slug": "impiegato-a-vendite-interne-80-100-yellowshark-ag-gossau-sg-sg",
       "slugByLocale": {
         "de": "sachbearbeiter-in-verkaufsinnendienst-80-100-gossau-sg-sg-yellowshark-ch",
-        "it": "sachbearbeiter-in-verkaufsinnendienst-80-100-gossau-sg-sg-yellowshark-ch",
-        "en": "sachbearbeiter-in-verkaufsinnendienst-80-100-gossau-sg-sg-yellowshark-ch",
-        "fr": "sachbearbeiter-in-verkaufsinnendienst-80-100-gossau-sg-sg-yellowshark-ch"
+        "it": "impiegato-a-vendite-interne-80-100-yellowshark-ag-gossau-sg-sg",
+        "en": "sales-support-administrator-80-100-yellowshark-ag-gossau-sg-sg",
+        "fr": "employe-e-administratif-ve-au-service-commercial-interne-80-100-yellowshark-ag-gossau-sg-sg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73626,16 +73738,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:43:25.534Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:43:25.534Z"
+      "firstSeenAt": "2026-12-21T09:43:25.534Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-verkaufsinnendienst-80-100-gossau-sg-sg-yellowshark-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-verkaufsinnendienst-80-100-gossau-sg-sg-yellowshark-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-verkaufsinnendienst-80-100-gossau-sg-sg-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-3f20593d049a",
-      "slug": "projektingenieur-fh-100-m-w-dubendorf-zh-yellowshark-ch",
+      "slug": "ingegnere-del-progetto-fh-100-m-f-yellowshark-ag-dubendorf-zh",
       "slugByLocale": {
         "de": "projektingenieur-fh-100-m-w-dubendorf-zh-yellowshark-ch",
-        "it": "projektingenieur-fh-100-m-w-dubendorf-zh-yellowshark-ch",
-        "en": "projektingenieur-fh-100-m-w-dubendorf-zh-yellowshark-ch",
-        "fr": "projektingenieur-fh-100-m-w-dubendorf-zh-yellowshark-ch"
+        "it": "ingegnere-del-progetto-fh-100-m-f-yellowshark-ag-dubendorf-zh",
+        "en": "project-engineer-fh-100-m-f-yellowshark-ag-dubendorf-zh",
+        "fr": "ingenieur-de-projet-fh-100-h-f-yellowshark-ag-dubendorf-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73697,16 +73820,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:43:25.533Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:43:25.533Z"
+      "firstSeenAt": "2026-12-21T09:43:25.533Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projektingenieur-fh-100-m-w-dubendorf-zh-yellowshark-ch"
+        ],
+        "en": [
+          "projektingenieur-fh-100-m-w-dubendorf-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "projektingenieur-fh-100-m-w-dubendorf-zh-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-4118bdce7223",
-      "slug": "sachbearbeiter-export-m-w-80-100-baden-ag-yellowshark-ch",
+      "slug": "agente-di-esportazione-m-f-80-100-yellowshark-ag-baden-ag",
       "slugByLocale": {
         "de": "sachbearbeiter-export-m-w-80-100-baden-ag-yellowshark-ch",
-        "it": "sachbearbeiter-export-m-w-80-100-baden-ag-yellowshark-ch",
+        "it": "agente-di-esportazione-m-f-80-100-yellowshark-ag-baden-ag",
         "en": "sachbearbeiter-export-m-w-80-100-baden-ag-yellowshark-ch",
-        "fr": "sachbearbeiter-export-m-w-80-100-baden-ag-yellowshark-ch"
+        "fr": "agent-d-exportation-h-f-80-100-yellowshark-ag-baden-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73768,7 +73902,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:43:25.533Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:43:25.533Z"
+      "firstSeenAt": "2026-12-21T09:43:25.533Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-export-m-w-80-100-baden-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-export-m-w-80-100-baden-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-0acccb9a3a85",
@@ -73920,12 +74062,12 @@
     },
     {
       "id": "yellowshark-1801b68eadc5",
-      "slug": "automatiker-mechatroniker-m-w-80-100-schlatt-tg-tg-yellowshark-ch",
+      "slug": "automatici-meccatronica-m-f-80-100-yellowshark-ag-schlatt-tg-tg",
       "slugByLocale": {
         "de": "automatiker-mechatroniker-m-w-80-100-schlatt-tg-tg-yellowshark-ch",
-        "it": "automatiker-mechatroniker-m-w-80-100-schlatt-tg-tg-yellowshark-ch",
-        "en": "automatiker-mechatroniker-m-w-80-100-schlatt-tg-tg-yellowshark-ch",
-        "fr": "automatiker-mechatroniker-m-w-80-100-schlatt-tg-tg-yellowshark-ch"
+        "it": "automatici-meccatronica-m-f-80-100-yellowshark-ag-schlatt-tg-tg",
+        "en": "automatics-mechatronics-m-f-80-100-yellowshark-ag-schlatt-tg-tg",
+        "fr": "automatique-mecatronique-h-f-80-100-yellowshark-ag-schlatt-tg-tg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73987,7 +74129,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:43:25.522Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:43:25.522Z"
+      "firstSeenAt": "2026-12-21T09:43:25.522Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-mechatroniker-m-w-80-100-schlatt-tg-tg-yellowshark-ch"
+        ],
+        "en": [
+          "automatiker-mechatroniker-m-w-80-100-schlatt-tg-tg-yellowshark-ch"
+        ],
+        "fr": [
+          "automatiker-mechatroniker-m-w-80-100-schlatt-tg-tg-yellowshark-ch"
+        ]
+      }
     }
   ]
 }

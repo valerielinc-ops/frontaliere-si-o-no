@@ -325,7 +325,8 @@ function validateVideoMetadata(video) {
 }
 
 /** The keys an explainer video carries for later comparison: always these, each a short string or null. */
-export const EXPLAINER_TRACE_KEYS = Object.freeze(['kitVersion', 'voiceId', 'voiceDirection', 'hookMotif', 'hookType', 'qaOutcome', 'aiDisclosureInVideo']);
+export const OPTIONAL_EXPLAINER_TRACE_KEYS = Object.freeze(['searchKeyword', 'searchKeywordSource', 'hookFamily']);
+export const EXPLAINER_TRACE_KEYS = Object.freeze(['kitVersion', 'voiceId', 'voiceDirection', 'hookMotif', 'hookType', 'qaOutcome', 'aiDisclosureInVideo', ...OPTIONAL_EXPLAINER_TRACE_KEYS]);
 
 /**
  * Traceability of an explainer video (kit version, voice and its direction, hook motif and type, a short outcome of
@@ -341,7 +342,7 @@ export function sanitizeExplainerTrace(trace) {
     const text = String(value).replace(/\s+/g, ' ').trim();
     return text && text.length <= 120 ? text : null;
   };
-  return Object.fromEntries(EXPLAINER_TRACE_KEYS.map((key) => [key, key === 'aiDisclosureInVideo' ? (typeof trace[key] === 'boolean' ? trace[key] : null) : clean(trace[key])]));
+  return Object.fromEntries(EXPLAINER_TRACE_KEYS.filter((key) => !OPTIONAL_EXPLAINER_TRACE_KEYS.includes(key) || clean(trace[key])).map((key) => [key, key === 'aiDisclosureInVideo' ? (typeof trace[key] === 'boolean' ? trace[key] : null) : clean(trace[key])]));
 }
 
 export function isExpired(entry, now = Date.now()) {

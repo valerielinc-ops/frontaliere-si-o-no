@@ -3162,12 +3162,12 @@
     },
     {
       "id": "concordia-0c831ba9f60e",
-      "slug": "kundenberater-in-geschaftsstelle-65-in-rain-concordia-rain",
+      "slug": "consulente-clienti-in-filiale-65-a-rain-concordia-rain",
       "slugByLocale": {
         "de": "kundenberater-in-geschaftsstelle-65-in-rain-concordia-rain",
-        "it": "kundenberater-in-geschaftsstelle-65-in-rain-concordia-rain",
-        "en": "kundenberater-in-geschaftsstelle-65-in-rain-concordia-rain",
-        "fr": "kundenberater-in-geschaftsstelle-65-in-rain-concordia-rain"
+        "it": "consulente-clienti-in-filiale-65-a-rain-concordia-rain",
+        "en": "customer-advisor-branch-office-65-in-rain-concordia-rain",
+        "fr": "conseiller-ere-a-la-clientele-en-agence-65-a-rain-concordia-rain"
       },
       "company": "Concordia",
       "companyKey": "concordia",
@@ -3229,7 +3229,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:28:22.958Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:28:22.958Z"
+      "firstSeenAt": "2026-12-21T10:28:22.958Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-in-geschaftsstelle-65-in-rain-concordia-rain"
+        ],
+        "en": [
+          "kundenberater-in-geschaftsstelle-65-in-rain-concordia-rain"
+        ],
+        "fr": [
+          "kundenberater-in-geschaftsstelle-65-in-rain-concordia-rain"
+        ]
+      }
     },
     {
       "id": "concordia-072728b33752",

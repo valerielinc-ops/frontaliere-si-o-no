@@ -217,7 +217,7 @@ export function validateScriptStructure(script, { words = SCRIPT_WORDS, minDisti
     if (followAt < 0) errors.push('manca la scena follow («segui» con un motivo) a metà video');
     else if (followAt < 2 || followAt > scenes.length - 3) errors.push('la scena follow va a metà video, non in apertura o in chiusura');
     const outro = scenes[scenes.length - 1];
-    if (outro?.type === 'outro' && !/\?\s*$/.test(String(outro.show?.question ?? ''))) errors.push('outro.question deve essere una domanda (finisce con «?»)');
+    if (outro?.type === 'outro' && !script.searchKeywordSource && !/\?\s*$/.test(String(outro.show?.question ?? ''))) errors.push('outro.question deve essere una domanda (finisce con «?»)');
     scenes.forEach((scene, index) => {
       for (const sentence of spokenSentences(scene?.say)) {
         if (countWords(sentence) > sentenceMax) errors.push(`scena ${index + 1}: frase troppo lunga per essere parlata (${countWords(sentence)} parole, al massimo ${sentenceMax}): «${sentence.slice(0, 60)}…»`);

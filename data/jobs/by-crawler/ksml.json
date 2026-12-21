@@ -22081,8 +22081,8 @@
       "slugByLocale": {
         "de": "dringend-gesucht-kompetente-und-warmherzige-lehrperson-an-der-basisstufe-ab-10-01-27-in-52466",
         "it": "dringend-gesucht-kompetente-e-warmherzige-lehrperson-an-der-basisstufe-ab-10-01-27-in-einem-pensum-von-50-60-primarschule-kriechenwil",
-        "en": "dringend-gesucht-kompetente-und-warmherzige-lehrperson-an-der-basisstufe-ab-10-01-27-in-52466",
-        "fr": "dringend-gesucht-kompetente-und-warmherzige-lehrperson-an-der-basisstufe-ab-10-01-27-in-52466"
+        "en": "urgently-sought-competent-and-warm-hearted-teacher-at-the-basic-level-from-10-01-27-in-a-workload-of-50-60-52466",
+        "fr": "cherche-d-urgence-enseignant-competent-et-chaleureux-au-niveau-de-base-a-partir-du-10-01-27-avec-une-charge-de-52466"
       },
       "slugDisambiguator": "52466",
       "company": "Primarschule Kriechenwil",
@@ -22132,6 +22132,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dringend-gesucht-kompetente-und-warmherzige-lehrperson-an-der-basisstufe-ab-10-01-27-in-52466"
+        ],
+        "en": [
+          "dringend-gesucht-kompetente-und-warmherzige-lehrperson-an-der-basisstufe-ab-10-01-27-in-52466"
+        ],
+        "fr": [
+          "dringend-gesucht-kompetente-und-warmherzige-lehrperson-an-der-basisstufe-ab-10-01-27-in-52466"
         ]
       },
       "previousSlugs": [
@@ -22157,12 +22163,12 @@
     },
     {
       "id": "ksml-440780bf7562",
-      "slug": "fachlehrperson-ttg-3-4-klasse-4-lektionen-schule-wangen-an-der-aare-standort-wangen-wangen-52464",
+      "slug": "istruttore-specializzato-ttg-3-4-classe-4-lezioni-schule-wangen-an-der-aare-standort-wangen-wangen-an-der-aare-52464",
       "slugByLocale": {
         "de": "fachlehrperson-ttg-3-4-klasse-4-lektionen-schule-wangen-an-der-aare-standort-wangen-wangen-52464",
-        "it": "fachlehrperson-ttg-3-4-klasse-4-lektionen-schule-wangen-an-der-aare-standort-wangen-wangen-52464",
-        "en": "fachlehrperson-ttg-3-4-klasse-4-lektionen-schule-wangen-an-der-aare-standort-wangen-wangen-52464",
-        "fr": "fachlehrperson-ttg-3-4-klasse-4-lektionen-schule-wangen-an-der-aare-standort-wangen-wangen-52464"
+        "it": "istruttore-specializzato-ttg-3-4-classe-4-lezioni-schule-wangen-an-der-aare-standort-wangen-wangen-an-der-aare-52464",
+        "en": "specialist-instructor-ttg-3-4-class-4-lessons-schule-wangen-an-der-aare-standort-wangen-wangen-an-der-aare-52464",
+        "fr": "professeur-specialise-ttg-3-4-classe-4-lecons-schule-wangen-an-der-aare-standort-wangen-wangen-an-der-aare-52464"
       },
       "slugDisambiguator": "52464",
       "company": "Schule Wangen an der Aare (Standort Wangen)",
@@ -22225,16 +22231,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:56:29.086Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:56:29.086Z"
+      "firstSeenAt": "2026-12-21T10:56:29.086Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachlehrperson-ttg-3-4-klasse-4-lektionen-schule-wangen-an-der-aare-standort-wangen-wangen-52464"
+        ],
+        "en": [
+          "fachlehrperson-ttg-3-4-klasse-4-lektionen-schule-wangen-an-der-aare-standort-wangen-wangen-52464"
+        ],
+        "fr": [
+          "fachlehrperson-ttg-3-4-klasse-4-lektionen-schule-wangen-an-der-aare-standort-wangen-wangen-52464"
+        ]
+      }
     },
     {
       "id": "ksml-0aedb2c56b68",
-      "slug": "stv-klassenlehrperson-an-einer-3-klasse-16l-primarschule-untere-au-heimberg-52459",
+      "slug": "insegnante-di-classe-supplente-in-una-3-classe-16l-primarschule-untere-au-heimberg-52459",
       "slugByLocale": {
         "de": "stv-klassenlehrperson-an-einer-3-klasse-16l-primarschule-untere-au-heimberg-52459",
-        "it": "stv-klassenlehrperson-an-einer-3-klasse-16l-primarschule-untere-au-heimberg-52459",
-        "en": "stv-klassenlehrperson-an-einer-3-klasse-16l-primarschule-untere-au-heimberg-52459",
-        "fr": "stv-klassenlehrperson-an-einer-3-klasse-16l-primarschule-untere-au-heimberg-52459"
+        "it": "insegnante-di-classe-supplente-in-una-3-classe-16l-primarschule-untere-au-heimberg-52459",
+        "en": "deputy-class-teacher-for-a-3rd-grade-class-16l-primarschule-untere-au-heimberg-52459",
+        "fr": "enseignant-e-titulaire-remplacant-e-d-une-classe-de-3e-annee-16-periodes-primarschule-untere-au-heimberg-52459"
       },
       "slugDisambiguator": "52459",
       "company": "Primarschule Untere Au",
@@ -22297,16 +22314,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:56:27.880Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:56:27.880Z"
+      "firstSeenAt": "2026-12-21T10:56:27.880Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-klassenlehrperson-an-einer-3-klasse-16l-primarschule-untere-au-heimberg-52459"
+        ],
+        "en": [
+          "stv-klassenlehrperson-an-einer-3-klasse-16l-primarschule-untere-au-heimberg-52459"
+        ],
+        "fr": [
+          "stv-klassenlehrperson-an-einer-3-klasse-16l-primarschule-untere-au-heimberg-52459"
+        ]
+      }
     },
     {
       "id": "ksml-87655f5a0471",
-      "slug": "dozent-in-im-modul-industrie-4-0-advanced-56-lektionen-unterricht-jeweils-am-freitag-52455",
+      "slug": "docente-nel-modulo-industria-4-0-advanced-56-lezioni-lezioni-ogni-venerdi-sabato-technische-fachschule-bern-bern-52455",
       "slugByLocale": {
         "de": "dozent-in-im-modul-industrie-4-0-advanced-56-lektionen-unterricht-jeweils-am-freitag-52455",
-        "it": "dozent-in-im-modul-industrie-4-0-advanced-56-lektionen-unterricht-jeweils-am-freitag-52455",
-        "en": "dozent-in-im-modul-industrie-4-0-advanced-56-lektionen-unterricht-jeweils-am-freitag-52455",
-        "fr": "dozent-in-im-modul-industrie-4-0-advanced-56-lektionen-unterricht-jeweils-am-freitag-52455"
+        "it": "docente-nel-modulo-industria-4-0-advanced-56-lezioni-lezioni-ogni-venerdi-sabato-technische-fachschule-bern-bern-52455",
+        "en": "lecturer-in-the-industry-4-0-advanced-module-56-lessons-classes-every-friday-saturday-technische-fachschule-bern-52455",
+        "fr": "charge-e-de-cours-dans-le-module-industrie-4-0-advanced-56-lecons-cours-chaque-vendredi-samedi-technische-52455"
       },
       "slugDisambiguator": "52455",
       "company": "Technische Fachschule Bern",
@@ -22369,16 +22397,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:56:26.881Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:56:26.881Z"
+      "firstSeenAt": "2026-12-21T10:56:26.881Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dozent-in-im-modul-industrie-4-0-advanced-56-lektionen-unterricht-jeweils-am-freitag-52455"
+        ],
+        "en": [
+          "dozent-in-im-modul-industrie-4-0-advanced-56-lektionen-unterricht-jeweils-am-freitag-52455"
+        ],
+        "fr": [
+          "dozent-in-im-modul-industrie-4-0-advanced-56-lektionen-unterricht-jeweils-am-freitag-52455"
+        ]
+      }
     },
     {
       "id": "ksml-bfe3a0983ff2",
-      "slug": "stellvertretung-12-lektionen-an-einer-5-klasse-schule-bernstrasse-ostermundigen-52454",
+      "slug": "supplenza-12-lezioni-in-una-classe-di-quinta-schule-bernstrasse-ostermundigen-52454",
       "slugByLocale": {
         "de": "stellvertretung-12-lektionen-an-einer-5-klasse-schule-bernstrasse-ostermundigen-52454",
-        "it": "stellvertretung-12-lektionen-an-einer-5-klasse-schule-bernstrasse-ostermundigen-52454",
-        "en": "stellvertretung-12-lektionen-an-einer-5-klasse-schule-bernstrasse-ostermundigen-52454",
-        "fr": "stellvertretung-12-lektionen-an-einer-5-klasse-schule-bernstrasse-ostermundigen-52454"
+        "it": "supplenza-12-lezioni-in-una-classe-di-quinta-schule-bernstrasse-ostermundigen-52454",
+        "en": "substitute-teaching-12-lessons-in-a-5th-grade-class-schule-bernstrasse-ostermundigen-52454",
+        "fr": "remplacement-12-lecons-dans-une-classe-de-5e-annee-schule-bernstrasse-ostermundigen-52454"
       },
       "slugDisambiguator": "52454",
       "company": "Schule Bernstrasse",
@@ -22441,7 +22480,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:56:25.827Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:56:25.827Z"
+      "firstSeenAt": "2026-12-21T10:56:25.827Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretung-12-lektionen-an-einer-5-klasse-schule-bernstrasse-ostermundigen-52454"
+        ],
+        "en": [
+          "stellvertretung-12-lektionen-an-einer-5-klasse-schule-bernstrasse-ostermundigen-52454"
+        ],
+        "fr": [
+          "stellvertretung-12-lektionen-an-einer-5-klasse-schule-bernstrasse-ostermundigen-52454"
+        ]
+      }
     },
     {
       "id": "ksml-8ba2fd8e3b64",
@@ -22449,8 +22499,8 @@
       "slugByLocale": {
         "de": "berufsfachschullehrperson-fur-den-berufskundlichen-unterricht-polymechaniker-in-efz-und-52453",
         "it": "berufsfachschullehrperson-per-den-berufskundlichen-unterricht-polymechaniker-in-cfc-e-konstrukteur-in-cfc-40-50-technische-fachschule-bern",
-        "en": "berufsfachschullehrperson-fur-den-berufskundlichen-unterricht-polymechaniker-in-efz-und-52453",
-        "fr": "berufsfachschullehrperson-fur-den-berufskundlichen-unterricht-polymechaniker-in-efz-und-52453"
+        "en": "vocational-school-teacher-for-occupational-studies-in-polymechanic-efz-and-design-engineer-efz-40-50-technische-52453",
+        "fr": "enseignant-e-d-ecole-professionnelle-pour-l-enseignement-des-connaissances-professionnelles-aux-polymecanicien-ne-52453"
       },
       "slugDisambiguator": "52453",
       "company": "Technische Fachschule Bern",
@@ -22500,6 +22550,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufsfachschullehrperson-fur-den-berufskundlichen-unterricht-polymechaniker-in-efz-und-52453"
+        ],
+        "en": [
+          "berufsfachschullehrperson-fur-den-berufskundlichen-unterricht-polymechaniker-in-efz-und-52453"
+        ],
+        "fr": [
+          "berufsfachschullehrperson-fur-den-berufskundlichen-unterricht-polymechaniker-in-efz-und-52453"
         ]
       },
       "previousSlugs": [
@@ -22529,8 +22585,8 @@
       "slugByLocale": {
         "de": "berufsfachschullehrperson-fur-den-berufskundlichen-unterricht-polymechaniker-in-efz-und-52451",
         "it": "berufsfachschullehrperson-per-den-berufskundlichen-unterricht-polymechaniker-in-cfc-e-konstrukteur-in-cfc-sowie-den-berufspraktischen-unterricht-konstrukteur-in-cfc-80-100-technisc",
-        "en": "berufsfachschullehrperson-fur-den-berufskundlichen-unterricht-polymechaniker-in-efz-und-52451",
-        "fr": "berufsfachschullehrperson-fur-den-berufskundlichen-unterricht-polymechaniker-in-efz-und-52451"
+        "en": "vocational-school-teacher-for-occupational-studies-in-polymechanic-efz-and-design-engineer-efz-as-well-as-52451",
+        "fr": "enseignant-e-d-ecole-professionnelle-pour-l-enseignement-des-connaissances-professionnelles-aux-polymecanicien-ne-52451"
       },
       "slugDisambiguator": "52451",
       "company": "Technische Fachschule Bern",
@@ -22580,6 +22636,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufsfachschullehrperson-fur-den-berufskundlichen-unterricht-polymechaniker-in-efz-und-52451"
+        ],
+        "en": [
+          "berufsfachschullehrperson-fur-den-berufskundlichen-unterricht-polymechaniker-in-efz-und-52451"
+        ],
+        "fr": [
+          "berufsfachschullehrperson-fur-den-berufskundlichen-unterricht-polymechaniker-in-efz-und-52451"
         ]
       },
       "previousSlugs": [
@@ -22609,8 +22671,8 @@
       "slugByLocale": {
         "de": "wir-suchen-sie-eine-klassenhilfe-fur-die-4-klasse-ca-5-stunden-woche-primarschule-linde-52450",
         "it": "wir-suchen-sie-eine-klassenhilfe-per-la-4-klasse-ca-5-stunden-woche-primarschule-linde-biel-bienne",
-        "en": "wir-suchen-sie-eine-klassenhilfe-fur-die-4-klasse-ca-5-stunden-woche-primarschule-linde-52450",
-        "fr": "wir-suchen-sie-eine-klassenhilfe-fur-die-4-klasse-ca-5-stunden-woche-primarschule-linde-52450"
+        "en": "we-are-looking-for-you-a-class-help-for-the-4th-grade-about-5-hours-week-primarschule-linde-biel-bienne-52450",
+        "fr": "nous-vous-recherchons-une-aide-en-classe-pour-la-4eme-annee-environ-5-heures-semaine-primarschule-linde-biel-52450"
       },
       "slugDisambiguator": "52450",
       "company": "Primarschule Linde",
@@ -22660,6 +22722,12 @@
       "previousSlugsByLocale": {
         "it": [
           "wir-suchen-sie-eine-klassenhilfe-fur-die-4-klasse-ca-5-stunden-woche-primarschule-linde-52450"
+        ],
+        "en": [
+          "wir-suchen-sie-eine-klassenhilfe-fur-die-4-klasse-ca-5-stunden-woche-primarschule-linde-52450"
+        ],
+        "fr": [
+          "wir-suchen-sie-eine-klassenhilfe-fur-die-4-klasse-ca-5-stunden-woche-primarschule-linde-52450"
         ]
       },
       "previousSlugs": [
@@ -22685,12 +22753,12 @@
     },
     {
       "id": "ksml-b36742340188",
-      "slug": "stellvertretung-3-klasse-22-lektionen-ab-17-03-27-bis-voraussichtlich-14-05-27-stegmatt-52449",
+      "slug": "vice-terza-classe-22-lezioni-dal-17-03-27-al-previsto-14-05-27-stegmatt-lyss-52449",
       "slugByLocale": {
         "de": "stellvertretung-3-klasse-22-lektionen-ab-17-03-27-bis-voraussichtlich-14-05-27-stegmatt-52449",
-        "it": "stellvertretung-3-klasse-22-lektionen-ab-17-03-27-bis-voraussichtlich-14-05-27-stegmatt-52449",
-        "en": "stellvertretung-3-klasse-22-lektionen-ab-17-03-27-bis-voraussichtlich-14-05-27-stegmatt-52449",
-        "fr": "stellvertretung-3-klasse-22-lektionen-ab-17-03-27-bis-voraussichtlich-14-05-27-stegmatt-52449"
+        "it": "vice-terza-classe-22-lezioni-dal-17-03-27-al-previsto-14-05-27-stegmatt-lyss-52449",
+        "en": "deputy-3rd-class-22-lessons-from-17-03-27-to-expected-14-05-27-stegmatt-lyss-52449",
+        "fr": "cours-adjoints-de-3e-classe-22-du-17-03-27-au-14-05-27-stegmatt-lyss-52449"
       },
       "slugDisambiguator": "52449",
       "company": "Stegmatt",
@@ -22753,7 +22821,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:56:21.824Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:56:21.824Z"
+      "firstSeenAt": "2026-12-21T10:56:21.824Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretung-3-klasse-22-lektionen-ab-17-03-27-bis-voraussichtlich-14-05-27-stegmatt-52449"
+        ],
+        "en": [
+          "stellvertretung-3-klasse-22-lektionen-ab-17-03-27-bis-voraussichtlich-14-05-27-stegmatt-52449"
+        ],
+        "fr": [
+          "stellvertretung-3-klasse-22-lektionen-ab-17-03-27-bis-voraussichtlich-14-05-27-stegmatt-52449"
+        ]
+      }
     },
     {
       "id": "ksml-a46010b2b060",
@@ -22856,8 +22935,8 @@
       "slugByLocale": {
         "de": "klassenhilfe-3-4-klasse-thorigen-8-stunden-pro-woche-montag-und-dienstag-8-15-11-50-uhr-52446",
         "it": "klassenhilfe-3-4-klasse-thorigen-8-stunden-pro-woche-montag-e-dienstag-8-15-11-50-uhr-schule-bettenhausen-ochlenberg-thorigen",
-        "en": "klassenhilfe-3-4-klasse-thorigen-8-stunden-pro-woche-montag-und-dienstag-8-15-11-50-uhr-52446",
-        "fr": "klassenhilfe-3-4-klasse-thorigen-8-stunden-pro-woche-montag-und-dienstag-8-15-11-50-uhr-52446"
+        "en": "class-aid-3-4-class-members-8-hours-per-week-monday-and-tuesday-8-15-11-50-schule-bettenhausen-ochlenberg-thorigen-52446",
+        "fr": "aide-de-classe-3-4-membres-de-la-classe-8-heures-par-semaine-lundi-et-mardi-8-15-11-50-schule-bettenhausen-52446"
       },
       "slugDisambiguator": "52446",
       "company": "Schule Bettenhausen-Ochlenberg-Thörigen",
@@ -22906,6 +22985,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "klassenhilfe-3-4-klasse-thorigen-8-stunden-pro-woche-montag-und-dienstag-8-15-11-50-uhr-52446"
+        ],
+        "en": [
+          "klassenhilfe-3-4-klasse-thorigen-8-stunden-pro-woche-montag-und-dienstag-8-15-11-50-uhr-52446"
+        ],
+        "fr": [
           "klassenhilfe-3-4-klasse-thorigen-8-stunden-pro-woche-montag-und-dienstag-8-15-11-50-uhr-52446"
         ]
       },

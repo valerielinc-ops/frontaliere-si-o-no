@@ -1672,12 +1672,12 @@
     },
     {
       "id": "kanton-solothurn-c011653f2c4f",
-      "slug": "beauftragte-r-per-kulturprojekte-60-80-kanton-solothurn",
+      "slug": "incaricato-a-per-progetti-culturali-60-80-kanton-solothurn-solothurn",
       "slugByLocale": {
         "de": "beauftragte-r-fur-kulturprojekte-60-80-kanton-solothurn-solothurn",
-        "it": "beauftragte-r-per-kulturprojekte-60-80-kanton-solothurn",
-        "en": "beauftragte-r-fur-kulturprojekte-60-80-kanton-solothurn-solothurn",
-        "fr": "beauftragte-r-fur-kulturprojekte-60-80-kanton-solothurn-solothurn"
+        "it": "incaricato-a-per-progetti-culturali-60-80-kanton-solothurn-solothurn",
+        "en": "commissioner-for-cultural-projects-60-80-kanton-solothurn-solothurn",
+        "fr": "commissaire-aux-projets-culturels-60-80-kanton-solothurn-solothurn"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -1725,11 +1725,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "beauftragte-r-fur-kulturprojekte-60-80-kanton-solothurn-solothurn",
+          "beauftragte-r-per-kulturprojekte-60-80-kanton-solothurn"
+        ],
+        "en": [
+          "beauftragte-r-fur-kulturprojekte-60-80-kanton-solothurn-solothurn"
+        ],
+        "fr": [
           "beauftragte-r-fur-kulturprojekte-60-80-kanton-solothurn-solothurn"
         ]
       },
       "previousSlugs": [
-        "beauftragte-r-fur-kulturprojekte-60-80-kanton-solothurn-solothurn"
+        "beauftragte-r-fur-kulturprojekte-60-80-kanton-solothurn-solothurn",
+        "beauftragte-r-per-kulturprojekte-60-80-kanton-solothurn"
       ],
       "salaryMin": 47200,
       "salaryMax": 86800,

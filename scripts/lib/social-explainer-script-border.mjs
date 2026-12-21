@@ -290,7 +290,7 @@ function buildCalmScenes({ rows, namesOf, weekStart }) {
  *   least 3 are needed.
  * @returns {{ script: object, factsSheet: string, allowedNumbers: number[], variant: 'peak'|'calm' }}
  */
-export function buildBorderScript({ hourly, displayName, pagePath, weekStart, weekEnd }) {
+export function buildBorderScript({ hourly, displayName, pagePath, weekStart, weekEnd, discovery = false }) {
   if (!Array.isArray(hourly) || hourly.length < 3) throw new Error('servono almeno 3 valichi con rilevazioni sufficienti nei giorni feriali');
   const rows = hourly.slice(0, MAX_ROWS);
   const namesOf = (row) => spokenCrossing(row.slug, displayName(row.slug));
@@ -298,14 +298,24 @@ export function buildBorderScript({ hourly, displayName, pagePath, weekStart, we
   const variant = calm ? 'calm' : 'peak';
   const { scenes: body, shared } = calm ? buildCalmScenes({ rows, namesOf, weekStart }) : buildPeakScenes({ rows, namesOf, weekStart });
 
+  const opening = body[0];
+  const [question, continuation] = opening.say.split('?');
+  const searchKeyword = `${question}?`.length <= 64 ? `${question}?` : 'Quando conviene passare il confine?';
+  if (discovery) {
+    opening.say = `${searchKeyword}${continuation ?? ''}`;
+    opening.show.title = searchKeyword;
+  }
+  const follow = discovery ? 'Salvalo e segui il profilo per i prossimi orari dei valichi.' : FOLLOWS[rotationIndex(weekStart, 'border-follow', FOLLOWS.length)];
+  const outro = discovery
+    ? { question: 'Mandalo a chi passa il confine', say: 'Mandalo a chi passa il confine. Sul sito trovi le attese di oggi.' }
+    : OUTROS[rotationIndex(weekStart, 'border-outro', OUTROS.length)];
+
   // the story limit is hard: if the script is long (long crossing names), the map loses its second sentence
-  const total = () => body.reduce((n, scene) => n + countWords(scene.say), 0) + countWords(FOLLOWS[rotationIndex(weekStart, 'border-follow', FOLLOWS.length)]) + countWords(OUTROS[rotationIndex(weekStart, 'border-outro', OUTROS.length)].say);
+  const total = () => body.reduce((n, scene) => n + countWords(scene.say), 0) + countWords(follow) + countWords(outro.say);
   if (total() > SCRIPT_WORDS.max - 4) {
     const map = body.find((scene) => scene.type === 'map');
     if (map) map.say = map.say.replace(/\s*\d+ su \d+ toccano il massimo[^.]*\./u, '');
   }
-  const follow = FOLLOWS[rotationIndex(weekStart, 'border-follow', FOLLOWS.length)];
-  const outro = OUTROS[rotationIndex(weekStart, 'border-outro', OUTROS.length)];
   const scenes = [
     ...body,
     { type: 'follow', say: follow, show: { text: 'Ogni lunedì: gli orari da evitare' } },
@@ -330,6 +340,7 @@ export function buildBorderScript({ hourly, displayName, pagePath, weekStart, we
       sourceLabel: 'frontaliereticino.ch · attese in dogana',
     }),
     scenes: scenes.map((scene) => ({ ...scene, say: speakable(scene.say) })),
+    ...(discovery ? { searchKeyword, searchKeywordSource: 'domanda', hookFamily: 'classifica', hashtags: ['#frontalieri', '#ticino', '#dogane'] } : {}),
     summary: calm
       ? `Settimana tranquilla ai valichi del Ticino ${range}: nessun picco oltre ${calmLimit(rows[0].worst.avg)} minuti.`
       : `L'ora peggiore ai valichi del Ticino ${range}: ${topNames.short} ${spokenHour(rows[0].worst.hour)}, ${spokenWait(rows[0].worst.avg)} in media.`,

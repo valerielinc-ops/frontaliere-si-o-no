@@ -464,16 +464,51 @@ async function getSegmentWithProviderFallback(originLat, originLng, destLat, des
  throw lastError;
 }
 
+function isRoutingPoint(point) {
+ return Array.isArray(point) && point.length === 2
+  && Number.isFinite(point[0]) && Math.abs(point[0]) <= 180
+  && Number.isFinite(point[1]) && Math.abs(point[1]) <= 90;
+}
+
+function routingDirection(measurementAt) {
+ const hour = measurementAt instanceof Date ? measurementAt.getUTCHours() : NaN;
+ if (!Number.isFinite(hour)) return null;
+ return hour < 12 ? 'toSwitzerland' : 'fromSwitzerland';
+}
+
+// The V4 dataset stores points in GeoJSON order; providers take lat, lon.
+function resolveRoutingSegments(crossing, options) {
+ const { lat, lng } = crossing;
+ const record = options.routingGeometries?.get(slugifyCrossingName(crossing.name));
+ const direction = routingDirection(options.routingMeasurementAt);
+ const route = record?.status === 'verified' && direction ? record[direction] : null;
+ if (route && [route.origin, route.border, route.destination].every(isRoutingPoint)) {
+  const [originLon, originLat] = route.origin;
+  const [borderLon, borderLat] = route.border;
+  const [destinationLon, destinationLat] = route.destination;
+  return {
+   crossing: [borderLat, borderLon, destinationLat, destinationLon],
+   approach: [originLat, originLon, borderLat, borderLon],
+   border: [borderLat, borderLon],
+   source: 'verified',
+  };
+ }
+ return {
+  crossing: [lat, lng, lat + 0.01, lng],
+  approach: [lat - 0.0045, lng, lat, lng],
+  border: [lat, lng],
+  source: 'provisionalOffset',
+ };
+}
+
 /**
- * Fetches traffic data for a single border crossing via two live-routing calls:
- * 1. Approach segment: Italian approach point (≈500 m south) → crossing
- * 2. Crossing segment: crossing → Swiss checkpoint (≈1 km north)
+ * Fetches traffic from the approach to the border and from the border
+ * to the destination, with a provisional offset for uncovered crossings.
  *
  * @param {{ name: string, lat: number, lng: number }} crossing
  * @param {{ [key: string]: any }} options
  */
 export async function fetchCrossingTraffic(crossing, options = {}) {
- const { lat, lng } = crossing;
  const provider = options.providerOverride ?? resolveTrafficProvider(options);
  const providerChain = options.providerChain;
 
@@ -481,10 +516,8 @@ export async function fetchCrossingTraffic(crossing, options = {}) {
  throw new Error('No live traffic provider configured');
  }
 
- // Swiss checkpoint: ≈1 km north of the crossing (same offset used in trafficService.ts)
- const checkpointLat = lat + 0.01;
- // Italian approach point: ≈500 m south of the crossing
- const approachLat = lat - 0.0045;
+ const segments = resolveRoutingSegments(crossing, options);
+ if (options.routingGeometryCounts) options.routingGeometryCounts[segments.source]++;
 
  const segmentFetcher = providerChain?.length
   ? (originLat, originLng, destLat, destLng) => getSegmentWithProviderFallback(
@@ -508,7 +541,7 @@ export async function fetchCrossingTraffic(crossing, options = {}) {
  // parallel approach request would spend a second static-provider route for
  // the same crossing even though it cannot provide a traffic delay.
  const [crossingResult] = await Promise.allSettled([
-  segmentFetcher(lat, lng, checkpointLat, lng),
+  segmentFetcher(...segments.crossing),
  ]);
  const selectedCrossingProvider = crossingResult.status === 'fulfilled'
   ? crossingResult.value.provider
@@ -520,7 +553,7 @@ export async function fetchCrossingTraffic(crossing, options = {}) {
   : false;
  const shouldFetchApproach = crossingResult.status === 'rejected' || selectedProviderIsTrafficAware;
  const approachResult = shouldFetchApproach
-  ? (await Promise.allSettled([segmentFetcher(approachLat, lng, lat, lng)]))[0]
+  ? (await Promise.allSettled([segmentFetcher(...segments.approach)]))[0]
   : { status: 'skipped' };
 
  const waitTimeMinutes = measuredSegmentDelay(crossingResult);
@@ -549,7 +582,7 @@ export async function fetchCrossingTraffic(crossing, options = {}) {
   && waitTimeMinutes !== null
   && waitTimeMinutes < 5) {
  try {
- const flow = await getTomTomFlowSegmentData(crossing.lat, crossing.lng, options.tomtomApiKey, options);
+ const flow = await getTomTomFlowSegmentData(...segments.border, options.tomtomApiKey, options);
  if (flow.ratio < 0.3 && flow.confidence > 0.5) {
  flowDiagnostic = { ratio: flow.ratio, confidence: flow.confidence };
  console.log(`🚦 Flow queue signal for ${crossing.name}: ratio=${flow.ratio.toFixed(2)}, confidence=${flow.confidence}`);
@@ -808,7 +841,7 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
  // preflight calls and concurrent segment calls all consume the same atomic
  // provider quota document.
  const runtime = createProviderMeshRuntime(providerChain);
- const probe = BORDER_CROSSINGS[0];
+ const probe = resolveRoutingSegments(BORDER_CROSSINGS[0], options);
  let selectedProvider = null;
 
  // Probe in preference order. This catches account-wide 401/403/429 states
@@ -819,10 +852,7 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
   if (!(await runtime.ensureProvider(providerId))) continue;
   try {
    await getSegmentTravelTimes(
-    probe.lat,
-    probe.lng,
-    probe.lat + 0.01,
-    probe.lng,
+    ...probe.crossing,
     { ...options, providerRuntime: runtime, providerOverride: providerId },
    );
    selectedProvider = providerId;
@@ -848,10 +878,12 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
  }
 
  const selectedSpec = TRAFFIC_PROVIDER_SPECS[selectedProvider];
+ const routingGeometryCounts = options.routingGeometries ? { verified: 0, provisionalOffset: 0 } : null;
  const effectiveOptions = {
   ...options,
   providerChain,
   providerRuntime: runtime,
+  routingGeometryCounts,
   enableTomTomFlow: selectedProvider === 'tomtom',
  };
  console.log(`🚦 Starting traffic collection for ${BORDER_CROSSINGS.length} crossings via ${selectedProvider} (provider mesh)…`);
@@ -876,6 +908,16 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
   }
  }
 
+ if (routingGeometryCounts) {
+  const direction = routingDirection(options.routingMeasurementAt);
+  console.log('🧭 Traffic request geometry:', JSON.stringify({
+   measurementStartedAt: direction ? options.routingMeasurementAt.toISOString() : null,
+   direction,
+   datasetAt: options.routingGeometryDatasetAt ?? null,
+   preflight: probe.source,
+   crossings: routingGeometryCounts,
+  }));
+ }
  const persisted = await persistIfPublishable(results, errors, 'provider-mesh');
  console.log(
   `✅ Provider-mesh collection done – ${results.length}/${BORDER_CROSSINGS.length} crossings OK, `

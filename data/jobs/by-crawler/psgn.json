@@ -609,7 +609,7 @@
       "slugByLocale": {
         "it": "direttrice-direttore-pfafers-psychiatrie-st-gallen-pfafers",
         "en": "director-of-pfafers-psychiatrie-st-gallen-pfafers",
-        "de": "direktorin-direktor-pfafers-psgn-pfafers",
+        "de": "direktorin-direktor-pfafers-psychiatrie-st-gallen-pfafers",
         "fr": "directrice-directeur-pfafers-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -655,8 +655,8 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "direktorin-direktor-pfafers-psychiatrie-st-gallen-pfafers",
-          "direktorin-direktor-pfafers-psgn-wil-sg"
+          "direktorin-direktor-pfafers-psgn-wil-sg",
+          "direktorin-direktor-pfafers-psgn-pfafers"
         ],
         "it": [
           "direktorin-direktor-pfafers-psgn-pfafers",
@@ -671,7 +671,6 @@
       },
       "previousSlugs": [
         "direktorin-direktor-pfafers-psgn-pfafers",
-        "direktorin-direktor-pfafers-psychiatrie-st-gallen-pfafers",
         "direktorin-direktor-pfafers-psgn-wil-sg"
       ],
       "firstSeenAt": "2026-12-19T00:02:29.202Z",
@@ -699,7 +698,7 @@
       "slugByLocale": {
         "it": "analista-biomedica-analista-biomedico-psychiatrie-st-gallen-pfafers",
         "en": "biomedical-analyst-psychiatrie-st-gallen-pfafers",
-        "de": "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-pfafers",
+        "de": "biomedizinische-analytikerin-biomedizinischer-analytiker-psychiatrie-st-gallen-pfafers",
         "fr": "analyste-biomedicale-analyste-biomedical-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -746,8 +745,8 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "biomedizinische-analytikerin-biomedizinischer-analytiker-psychiatrie-st-gallen-pfafers",
-          "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-wil-sg"
+          "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-wil-sg",
+          "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-pfafers"
         ],
         "it": [
           "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-pfafers",
@@ -791,7 +790,7 @@
       "slugByLocale": {
         "it": "responsabile-di-progetto-per-la-tecnica-degli-edifici-psychiatrie-st-gallen-pfafers",
         "en": "building-services-project-manager-psychiatrie-st-gallen-pfafers",
-        "de": "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers",
+        "de": "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers",
         "fr": "cheffe-de-projet-en-technique-du-batiment-chef-de-projet-en-technique-du-batiment-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -838,8 +837,8 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers",
-          "gebaudetechnik-projektleiterin-projektleiter-psgn-wil-sg"
+          "gebaudetechnik-projektleiterin-projektleiter-psgn-wil-sg",
+          "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers"
         ],
         "it": [
           "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers",
@@ -879,12 +878,12 @@
     },
     {
       "id": "psgn-519bf1df50eb",
-      "slug": "betriebswirtschaftliches-praktikum-psychiatrie-st-gallen-pfafers",
+      "slug": "stage-di-affari-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "de": "betriebswirtschaftliches-praktikum-psgn-pfafers",
-        "it": "betriebswirtschaftliches-praktikum-psychiatrie-st-gallen-pfafers",
-        "en": "betriebswirtschaftliches-praktikum-psychiatrie-st-gallen-pfafers",
-        "fr": "betriebswirtschaftliches-praktikum-psychiatrie-st-gallen-pfafers"
+        "it": "stage-di-affari-psychiatrie-st-gallen-pfafers",
+        "en": "business-internship-psychiatrie-st-gallen-pfafers",
+        "fr": "stage-en-entreprise-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -931,11 +930,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "betriebswirtschaftliches-praktikum-psgn-pfafers"
+          "betriebswirtschaftliches-praktikum-psgn-pfafers",
+          "betriebswirtschaftliches-praktikum-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "betriebswirtschaftliches-praktikum-psychiatrie-st-gallen-pfafers"
+        ],
+        "fr": [
+          "betriebswirtschaftliches-praktikum-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
-        "betriebswirtschaftliches-praktikum-psgn-pfafers"
+        "betriebswirtschaftliches-praktikum-psgn-pfafers",
+        "betriebswirtschaftliches-praktikum-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 48500,
       "salaryMax": 89500,

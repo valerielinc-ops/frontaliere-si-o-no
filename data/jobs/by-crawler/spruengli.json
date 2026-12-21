@@ -1875,12 +1875,12 @@
     },
     {
       "id": "spruengli-2a0c4052a630",
-      "slug": "abteilungsleiter-in-teige-e-geback-100-confiserie-sprungli-ag-dietikon",
+      "slug": "responsabile-di-reparto-impasti-e-prodotti-da-forno-100-confiserie-sprungli-ag-dietikon",
       "slugByLocale": {
         "de": "abteilungsleiter-in-teige-und-geback-100-spruengli-dietikon",
-        "it": "abteilungsleiter-in-teige-e-geback-100-confiserie-sprungli-ag-dietikon",
-        "en": "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon",
-        "fr": "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon"
+        "it": "responsabile-di-reparto-impasti-e-prodotti-da-forno-100-confiserie-sprungli-ag-dietikon",
+        "en": "department-head-doughs-and-pastries-100-confiserie-sprungli-ag-dietikon",
+        "fr": "responsable-de-departement-pates-et-patisseries-100-confiserie-sprungli-ag-dietikon"
       },
       "company": "Confiserie Sprüngli AG",
       "companyKey": "spruengli",
@@ -1930,11 +1930,20 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "abteilungsleiter-in-teige-und-geback-100-spruengli-dietikon"
+          "abteilungsleiter-in-teige-und-geback-100-spruengli-dietikon",
+          "abteilungsleiter-in-teige-e-geback-100-confiserie-sprungli-ag-dietikon"
+        ],
+        "en": [
+          "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon"
+        ],
+        "fr": [
+          "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon"
         ]
       },
       "previousSlugs": [
-        "abteilungsleiter-in-teige-und-geback-100-spruengli-dietikon"
+        "abteilungsleiter-in-teige-und-geback-100-spruengli-dietikon",
+        "abteilungsleiter-in-teige-e-geback-100-confiserie-sprungli-ag-dietikon",
+        "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon"
       ],
       "salaryMin": 76000,
       "salaryMax": 102500,

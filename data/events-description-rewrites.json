@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-21T19:22:50.182Z",
+  "generatedAt": "2026-12-21T20:32:23.914Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -6711,6 +6711,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-26T19:17:15.633Z"
+    },
+    "ge-agenda:cafes-jubilants::40348bba0593aaad2113f0d4953eceef800169d40dd63cab621cb6bebe1dca7f": {
+      "id": "ge-agenda:cafes-jubilants",
+      "sourceDescriptionHash": "40348bba0593aaad2113f0d4953eceef800169d40dd63cab621cb6bebe1dca7f",
+      "description": "L’appuntamento è classificato come conferenza e incontro. Si svolge presso il Café-Bar La Rebelle a Ginevra.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è classificato come conferenza e incontro. Si svolge presso il Café-Bar La Rebelle a Ginevra.",
+        "en": "The event is categorized as a conference and meeting. It takes place at Café-Bar La Rebelle in Geneva.",
+        "de": "Die Veranstaltung ist als Konferenz und Begegnung kategorisiert. Sie findet im Café-Bar La Rebelle in Genf statt.",
+        "fr": "Ce rendez-vous relève de la catégorie conférence et rencontre. Il se tient au Café-Bar La Rebelle, à Genève."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T20:19:28.813Z"
     },
     "ge-agenda:cafes-quartier-futur-quoi::b68fc3dd8bc1e546195b5e6cf2ca34de65432a37bc473bf77937e0fc850afe21": {
       "id": "ge-agenda:cafes-quartier-futur-quoi",
@@ -48390,6 +48404,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-02T06:20:30.726Z"
     },
+    "guidle:ADCigS3::dcbcd30f3709d22aafc1cc64af48cad1ee2ddc52d36823705d0341822f8f6a3f": {
+      "id": "guidle:ADCigS3",
+      "sourceDescriptionHash": "dcbcd30f3709d22aafc1cc64af48cad1ee2ddc52d36823705d0341822f8f6a3f",
+      "description": "L’appuntamento musicale segna il 33º capitolo di una residenza e si svolge all’Helsinki Klub. La descrizione richiama un percorso condiviso nel tempo, legato alla ricerca di libertà.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento musicale segna il 33º capitolo di una residenza e si svolge all’Helsinki Klub. La descrizione richiama un percorso condiviso nel tempo, legato alla ricerca di libertà.",
+        "en": "This music event marks the 33rd installment of a residency and takes place at Helsinki Klub. Its description points to a shared, ongoing pursuit of freedom.",
+        "de": "Die Musikveranstaltung ist die 33. Ausgabe einer Residenz und findet im Helsinki Klub statt. Die Beschreibung verweist auf ein gemeinsames, fortlaufendes Streben nach Freiheit.",
+        "fr": "Cet événement musical marque le 33e volet d’une résidence et se tient au Helsinki Klub. Sa description évoque une quête de liberté menée ensemble au fil du temps."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T20:21:21.735Z"
+    },
     "guidle:AdcRiHk::f68db5c2d4efea759add5c8b0f858b2f43ee4e566a9dcefebadf199a4f8aa4aa": {
       "id": "guidle:AdcRiHk",
       "sourceDescriptionHash": "f68db5c2d4efea759add5c8b0f858b2f43ee4e566a9dcefebadf199a4f8aa4aa",
@@ -64405,6 +64433,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-15T15:05:19.318Z"
+    },
+    "guidle:AJXKtJ7::c76c39de1916b719eab71b6322fa9e0c721362a07a0166874cf7d80f30dd63a7": {
+      "id": "guidle:AJXKtJ7",
+      "sourceDescriptionHash": "c76c39de1916b719eab71b6322fa9e0c721362a07a0166874cf7d80f30dd63a7",
+      "description": "WizTheMC figura tra gli artisti di un evento all’EXIL. La categoria assegnata è quella delle altre proposte musicali.",
+      "descriptionByLocale": {
+        "it": "WizTheMC figura tra gli artisti di un evento all’EXIL. La categoria assegnata è quella delle altre proposte musicali.",
+        "en": "The listing names WizTheMC for an event at EXIL. It is classified under other music.",
+        "de": "Im EXIL ist eine Veranstaltung mit WizTheMC aufgeführt. Sie ist der Kategorie „sonstige Musik“ zugeordnet.",
+        "fr": "La fiche associe WizTheMC à un événement à EXIL. Celui-ci relève de la catégorie des autres musiques."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T20:26:07.632Z"
     },
     "guidle:Ajxm34A::d56881613880c013ce60fc71e55df1b69c98778501b18cf90dd13ca99b0c74a9": {
       "id": "guidle:Ajxm34A",
@@ -89577,6 +89619,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-16T08:02:42.678Z"
+    },
+    "guidle:AVCY62W::7887250279db4d1faf45848582706f92581443231865d9f2ec336982bdb5ba4e": {
+      "id": "guidle:AVCY62W",
+      "sourceDescriptionHash": "7887250279db4d1faf45848582706f92581443231865d9f2ec336982bdb5ba4e",
+      "description": "Sheherazaad rientra nella categoria del rock indipendente e alternative. L’evento si svolge al Palace.",
+      "descriptionByLocale": {
+        "it": "Sheherazaad rientra nella categoria del rock indipendente e alternative. L’evento si svolge al Palace.",
+        "en": "Sheherazaad is listed under independent and alternative rock. The event takes place at Palace.",
+        "de": "Sheherazaad wird dem Independent- und Alternative-Rock zugeordnet. Die Veranstaltung findet im Palace statt.",
+        "fr": "Sheherazaad est classé dans les catégories rock indépendant et rock alternatif. L’événement se déroule au Palace."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T20:19:20.008Z"
     },
     "guidle:AVCy6ks::76b05c1afcf34e086a0cd7e944bdaf0e6699cebafe6567121ef6970e843c559a": {
       "id": "guidle:AVCy6ks",
@@ -240260,6 +240316,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-21T15:22:42.594Z"
     },
+    "tio-agenda:65502::07e95ab8f98e06df4a942b60eb6f3a57413eaf80b5163e1a12ce22d6e888f1dc": {
+      "id": "tio-agenda:65502",
+      "sourceDescriptionHash": "07e95ab8f98e06df4a942b60eb6f3a57413eaf80b5163e1a12ce22d6e888f1dc",
+      "description": "Al Teatro Dimitri di Verscio è in programma uno spettacolo di varietà invernale rivolto anche alle famiglie. La proposta alterna acrobazie, magia e momenti poetici; si svolge senza parole e senza intervallo.",
+      "descriptionByLocale": {
+        "it": "Al Teatro Dimitri di Verscio è in programma uno spettacolo di varietà invernale rivolto anche alle famiglie. La proposta alterna acrobazie, magia e momenti poetici; si svolge senza parole e senza intervallo.",
+        "en": "A winter variety performance is scheduled at Teatro Dimitri in Verscio, in the Locarnese. The programme features acrobatics, magic and poetic scenes, with no spoken words or interval.",
+        "de": "Im Teatro Dimitri in Verscio ist eine winterliche Varietévorstellung geplant, die sich auch an Familien richtet. Zum Programm gehören Akrobatik, Zauberei und poetische Szenen; gesprochen wird nicht, und eine Pause ist nicht vorgesehen.",
+        "fr": "Le Teatro Dimitri de Verscio accueille un spectacle de variété hivernal ouvert à tous les publics. Le programme mêle acrobaties, magie et tableaux poétiques, sans paroles ni entracte."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T20:21:01.683Z"
+    },
     "tio-agenda:65505::2df70c4f62bbf5cb42a5c14a5a2b81d2d3456274001c830002006f874630ce36": {
       "id": "tio-agenda:65505",
       "sourceDescriptionHash": "2df70c4f62bbf5cb42a5c14a5a2b81d2d3456274001c830002006f874630ce36",
@@ -240573,15 +240643,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:cafes-jubilants::40348bba0593aaad2113f0d4953eceef800169d40dd63cab621cb6bebe1dca7f": {
-      "id": "ge-agenda:cafes-jubilants",
-      "sourceDescriptionHash": "40348bba0593aaad2113f0d4953eceef800169d40dd63cab621cb6bebe1dca7f",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:20:25.567Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:cartes-memoires-passe::632a691091c842ccc07deb93492ea02b449fb9ba2b5d28d44caac7b083f7fef9": {
       "id": "ge-agenda:cartes-memoires-passe",
       "sourceDescriptionHash": "632a691091c842ccc07deb93492ea02b449fb9ba2b5d28d44caac7b083f7fef9",
@@ -240847,8 +240908,8 @@
       "id": "ge-agenda:lecture-resonance-3-christian-bobin",
       "sourceDescriptionHash": "4a145ac677983c21488b630f25c57064f5327775178cd1044bf71585060f50a2",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:19:25.214Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:19:11.000Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241171,8 +241232,8 @@
       "id": "ge-agenda:wall-performed-friends-floyd",
       "sourceDescriptionHash": "b74f64824b39d03825b6cece9bef7caa0968284bf6967366f6f5dc34598d5939",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:19:53.071Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:21:11.617Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241296,9 +241357,9 @@
     "guidle:A2Xb5iM::119a0695cdb9b8f3cb5c580310c7a1e397278718590099f2f94d40517d468994": {
       "id": "guidle:A2Xb5iM",
       "sourceDescriptionHash": "119a0695cdb9b8f3cb5c580310c7a1e397278718590099f2f94d40517d468994",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:21:48.588Z",
+      "code": "new-number",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:20:39.874Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241324,8 +241385,8 @@
       "id": "guidle:A3JrMQg",
       "sourceDescriptionHash": "e05daae4cf69696a34dc2cb6e603d36015fa42acf13c2356e2da05bb9775986b",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:28:38.716Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:21:03.246Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242058,15 +242119,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:ADCigS3::dcbcd30f3709d22aafc1cc64af48cad1ee2ddc52d36823705d0341822f8f6a3f": {
-      "id": "guidle:ADCigS3",
-      "sourceDescriptionHash": "dcbcd30f3709d22aafc1cc64af48cad1ee2ddc52d36823705d0341822f8f6a3f",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:23:20.484Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AdCTkyi::ad7b9dfea440930c5cd955314a9dc6c88e91652c40a95cecd1438eda8d88ada8": {
       "id": "guidle:AdCTkyi",
       "sourceDescriptionHash": "ad7b9dfea440930c5cd955314a9dc6c88e91652c40a95cecd1438eda8d88ada8",
@@ -242593,8 +242645,8 @@
       "id": "guidle:AHWGXS6",
       "sourceDescriptionHash": "93abec6e2e9147eef20810382580928e6caf909477f65a0155edc49249053d3d",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:27:08.580Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:20:11.616Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242692,8 +242744,8 @@
       "id": "guidle:Aj8JADQ",
       "sourceDescriptionHash": "4c9105b86a4bc9b6f5504554cff737cbd262404fb37dc7f26813f92538aec221",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:29:29.588Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:25:03.997Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242784,15 +242836,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T22:23:45.801Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AJXKtJ7::c76c39de1916b719eab71b6322fa9e0c721362a07a0166874cf7d80f30dd63a7": {
-      "id": "guidle:AJXKtJ7",
-      "sourceDescriptionHash": "c76c39de1916b719eab71b6322fa9e0c721362a07a0166874cf7d80f30dd63a7",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:26:02.604Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243421,8 +243464,8 @@
       "id": "guidle:APGb3Cq",
       "sourceDescriptionHash": "813875ddb9e76e663bb6d04fc53b935e00602fc993f77d64d77ba5b3e0b9d1a4",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:30:08.586Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:24:09.346Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243483,9 +243526,9 @@
     "guidle:ApqhYAs::f15c0c860e6739701efa2a3b2f967b5d057f84d56c11e6f41bec37df4cbb773d": {
       "id": "guidle:ApqhYAs",
       "sourceDescriptionHash": "f15c0c860e6739701efa2a3b2f967b5d057f84d56c11e6f41bec37df4cbb773d",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:31:00.740Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:25:01.749Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243646,8 +243689,8 @@
       "id": "guidle:AR72dAa",
       "sourceDescriptionHash": "008f554865385b38bd9de434741428d48879670a794b6040dc2bd8ba91702b1e",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:24:11.528Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:26:06.493Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243763,8 +243806,8 @@
       "id": "guidle:As4Aa2c",
       "sourceDescriptionHash": "8da2b63ac6ef79acd89d597ebc6dd0f8701e8a142ccf96c7c988e2ed3f15ffcc",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:24:21.301Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:22:35.303Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243898,8 +243941,8 @@
       "id": "guidle:At32Thb",
       "sourceDescriptionHash": "a23294b145c8fefa1560d9f098b895482ed30178251f80bfd43c4c24f664ff39",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:26:56.498Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:19:19.746Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -244024,8 +244067,8 @@
       "id": "guidle:ATthPee",
       "sourceDescriptionHash": "1c08c06133e46704cf96f9a485955309bad997e55e87164da5fc29b60867178e",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:28:47.716Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:24:16.540Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -244224,15 +244267,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-11T05:22:59.232Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AVCY62W::7887250279db4d1faf45848582706f92581443231865d9f2ec336982bdb5ba4e": {
-      "id": "guidle:AVCY62W",
-      "sourceDescriptionHash": "7887250279db4d1faf45848582706f92581443231865d9f2ec336982bdb5ba4e",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:26:00.802Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245995,8 +246029,8 @@
       "id": "myswitzerland:3f62ea62d90745118f5f54dabd617223",
       "sourceDescriptionHash": "0120e3f3b912bf6b5b5f4cff236cbe95db4297dcef976de3fe3fb7e4f9be2507",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:21:59.333Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:22:20.638Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246004,8 +246038,8 @@
       "id": "myswitzerland:3fcc0fcadb6d4f6eaf3d1e56aec366bf",
       "sourceDescriptionHash": "34765a5282467c79e1b690bf293be756f22fb7b32f89c54dcd0ecc9f9d93f9ca",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:27:43.711Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:20:13.807Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246040,8 +246074,8 @@
       "id": "myswitzerland:4275a3cdc45543a5a2f9001d40a81010",
       "sourceDescriptionHash": "b58c6a9cdaeabf5c943f70a4059e4c780a7944222e0ecd65aea6855992bd6037",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:25:12.221Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-21T20:27:06.888Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250218,15 +250252,6 @@
       "code": "new-number",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-26T09:47:41.496Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65502::07e95ab8f98e06df4a942b60eb6f3a57413eaf80b5163e1a12ce22d6e888f1dc": {
-      "id": "tio-agenda:65502",
-      "sourceDescriptionHash": "07e95ab8f98e06df4a942b60eb6f3a57413eaf80b5163e1a12ce22d6e888f1dc",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-21T17:22:34.148Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }

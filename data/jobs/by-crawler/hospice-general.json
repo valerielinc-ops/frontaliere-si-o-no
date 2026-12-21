@@ -445,12 +445,12 @@
     },
     {
       "id": "hospice-general-25a2f23b5c33",
-      "slug": "collaborateur-organisation-analyse-h-f-100-cdm-direction-generale-hospice-general-geneve",
+      "slug": "organizzazione-e-analisi-collaboratore-m-f-100-cdm-direzione-generale-hospice-general-geneve-ge-switzerland",
       "slugByLocale": {
         "fr": "collaborateur-organisation-analyse-h-f-100-cdm-direction-generale-hospice-general-geneve",
-        "it": "collaborateur-organisation-analyse-h-f-100-cdm-direction-generale-hospice-general-geneve",
-        "en": "collaborateur-organisation-analyse-h-f-100-cdm-direction-generale-hospice-general-geneve",
-        "de": "collaborateur-organisation-analyse-h-f-100-cdm-direction-generale-hospice-general-geneve"
+        "it": "organizzazione-e-analisi-collaboratore-m-f-100-cdm-direzione-generale-hospice-general-geneve-ge-switzerland",
+        "en": "organization-analysis-collaborator-m-f-100-cdm-directorate-general-hospice-general-geneve-ge-switzerland",
+        "de": "organisation-analyse-mitarbeiter-m-w-100-cdm-generaldirektion-hospice-general-geneve-ge-switzerland"
       },
       "company": "Hospice général",
       "companyKey": "hospice-general",
@@ -513,7 +513,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:11:50.410Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:11:50.410Z"
+      "firstSeenAt": "2026-12-21T10:11:50.410Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-organisation-analyse-h-f-100-cdm-direction-generale-hospice-general-geneve"
+        ],
+        "en": [
+          "collaborateur-organisation-analyse-h-f-100-cdm-direction-generale-hospice-general-geneve"
+        ],
+        "de": [
+          "collaborateur-organisation-analyse-h-f-100-cdm-direction-generale-hospice-general-geneve"
+        ]
+      }
     },
     {
       "id": "hospice-general-e408d13ce57c",
@@ -685,12 +696,12 @@
     },
     {
       "id": "hospice-general-493f8623da76",
-      "slug": "responsable-d-unite-h-f-100-cdi-unite-permanence-information-et-orientation-aide-aux",
+      "slug": "capo-unita-m-f-100-cdi-unita-permanente-informazione-e-guida-assistenza-ai-migranti-hospice-general-meyrin-ge",
       "slugByLocale": {
         "fr": "responsable-d-unite-h-f-100-cdi-unite-permanence-information-et-orientation-aide-aux",
-        "it": "responsable-d-unite-h-f-100-cdi-unite-permanence-information-et-orientation-aide-aux",
-        "en": "responsable-d-unite-h-f-100-cdi-unite-permanence-information-et-orientation-aide-aux",
-        "de": "responsable-d-unite-h-f-100-cdi-unite-permanence-information-et-orientation-aide-aux"
+        "it": "capo-unita-m-f-100-cdi-unita-permanente-informazione-e-guida-assistenza-ai-migranti-hospice-general-meyrin-ge",
+        "en": "head-of-unit-m-f-100-cdi-permanent-unit-information-and-guidance-assistance-to-migrants-hospice-general-meyrin-ge",
+        "de": "referatsleiter-m-w-100-cdi-standige-einheit-information-und-anleitung-hilfe-fur-migranten-hospice-general-meyrin-ge"
       },
       "company": "Hospice général",
       "companyKey": "hospice-general",
@@ -753,7 +764,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:11:50.401Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:11:50.401Z"
+      "firstSeenAt": "2026-12-21T10:11:50.401Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-d-unite-h-f-100-cdi-unite-permanence-information-et-orientation-aide-aux"
+        ],
+        "en": [
+          "responsable-d-unite-h-f-100-cdi-unite-permanence-information-et-orientation-aide-aux"
+        ],
+        "de": [
+          "responsable-d-unite-h-f-100-cdi-unite-permanence-information-et-orientation-aide-aux"
+        ]
+      }
     }
   ]
 }

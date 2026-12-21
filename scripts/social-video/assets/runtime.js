@@ -448,7 +448,7 @@
     var id = sc.id, b = sc.beats, d = sc.data, t0 = sc.ready;
     var words = qa('#' + id + '-title .wd');
     // le parole entrano mentre la voce le pronuncia; ognuna «sbatte» dentro la card
-    words.forEach(function (w, i) {
+    if (!b.frameZeroTitle) words.forEach(function (w, i) {
       var t = b.words[i] === undefined ? t0 + i * 0.3 : b.words[i];
       st(w, { opacity: 0 }, 0);
       ft(w, { y: 70, scale: 1.9, rotation: i % 2 ? 5 : -5, opacity: 0 }, { y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.34, ease: 'back.out(2.2)' }, t);

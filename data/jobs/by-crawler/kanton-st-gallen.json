@@ -7895,12 +7895,12 @@
     },
     {
       "id": "kanton-st-gallen-7cdc48c0af76",
-      "slug": "fachspezialist-in-arbeitslosenversicherung-m-w-d-kanton-st-gallen-ch",
+      "slug": "specialista-dell-assicurazione-contro-la-disoccupazione-m-f-d-kanton-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "fachspezialist-in-arbeitslosenversicherung-m-w-d-kanton-st-gallen-ch",
-        "it": "fachspezialist-in-arbeitslosenversicherung-m-w-d-kanton-st-gallen-ch",
-        "en": "fachspezialist-in-arbeitslosenversicherung-m-w-d-kanton-st-gallen-ch",
-        "fr": "fachspezialist-in-arbeitslosenversicherung-m-w-d-kanton-st-gallen-ch"
+        "it": "specialista-dell-assicurazione-contro-la-disoccupazione-m-f-d-kanton-st-gallen-st-gallen",
+        "en": "specialist-in-unemployment-insurance-m-f-d-kanton-st-gallen-st-gallen",
+        "fr": "specialiste-de-l-assurance-chomage-h-f-d-kanton-st-gallen-st-gallen"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -7963,7 +7963,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:27:35.101Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:27:35.101Z"
+      "firstSeenAt": "2026-12-21T10:27:35.101Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-arbeitslosenversicherung-m-w-d-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "fachspezialist-in-arbeitslosenversicherung-m-w-d-kanton-st-gallen-ch"
+        ],
+        "fr": [
+          "fachspezialist-in-arbeitslosenversicherung-m-w-d-kanton-st-gallen-ch"
+        ]
+      }
     },
     {
       "id": "kanton-st-gallen-a1a4fadd6731",
@@ -7971,8 +7982,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-administration-berufsakademie-und-grundbildung-kanton-st-gallen-ch",
         "it": "collaboratore-trice-administration-berufsakademie-e-grundbildung-kanton-st-gallen-wattwil",
-        "en": "mitarbeiter-in-administration-berufsakademie-und-grundbildung-kanton-st-gallen-ch",
-        "fr": "mitarbeiter-in-administration-berufsakademie-und-grundbildung-kanton-st-gallen-ch"
+        "en": "administration-employee-professional-academy-and-basic-education-kanton-st-gallen-wattwil",
+        "fr": "collaborateur-trice-en-administration-academie-professionnelle-et-formation-initiale-kanton-st-gallen-wattwil"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -8021,6 +8032,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-administration-berufsakademie-und-grundbildung-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-administration-berufsakademie-und-grundbildung-kanton-st-gallen-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-administration-berufsakademie-und-grundbildung-kanton-st-gallen-ch"
         ]
       },

@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "kind": "article",
+  "slotDay": "2026-12-20",
+  "builtAt": "2026-12-21T19:56:53.157Z",
+  "script": {
+    "version": 1,
+    "id": "article-2026-12-20",
+    "kind": "article",
+    "day": "2026-12-20",
+    "sourceUrl": "https://frontaliereticino.ch/articoli-svizzera/podologo-frontaliere-ticino-guida/",
+    "sourceLabel": "frontaliereticino.ch · Podologo in Ticino: stipendio, requisiti e permesso G",
+    "scenes": [
+      {
+        "type": "hook",
+        "show": {
+          "kicker": "LIMITE FISCALE",
+          "title": "L'imposta svizzera alla fonte non sparisce con 10.000 euro."
+        },
+        "say": "L'imposta svizzera alla fonte non sparisce con 10.000 euro."
+      },
+      {
+        "type": "number",
+        "say": "I 10000 euro sono solo un limite per redditi dipendenti svolti all'estero. Riguarda attività continuative ed esclusive in zona di frontiera o Paese limitrofo. Devi essere residente in Italia.",
+        "show": {
+          "label": "Limite per redditi dipendenti esteri",
+          "value": 10000,
+          "unit": "EUR",
+          "note": "Attività continuativa ed esclusiva; residenti italiani"
+        }
+      },
+      {
+        "type": "document",
+        "say": "Per lavorare legalmente in Ticino, devi ottenere il riconoscimento dei tuoi titoli di studio.",
+        "show": {
+          "title": "Titoli di studio",
+          "lines": [
+            "Riconoscimento necessario per esercitare"
+          ]
+        }
+      },
+      {
+        "type": "steps",
+        "say": "AVS, AI e IPG trattengono il 5.3 per cento. La disoccupazione pesa 1.1 per cento, fino al tetto di 148200 franchi.",
+        "show": {
+          "title": "Trattenute sullo stipendio",
+          "items": [
+            "AVS/AI/IPG 5,3%",
+            "Disoccupazione 1,1%",
+            "Tetto 148.200 CHF"
+          ]
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Seguimi: ti aiuto con permesso e riconoscimento. Poi capisci le trattenute dello stipendio da podologo in Ticino.",
+        "show": {
+          "text": "Permesso, titoli e trattenute"
+        }
+      },
+      {
+        "type": "steps",
+        "say": "Dopo il riconoscimento, cerca un contratto. Con il contratto firmato, il datore supporta la richiesta del permesso G.",
+        "show": {
+          "title": "Per iniziare a lavorare",
+          "items": [
+            "Ottieni il riconoscimento",
+            "Cerca e firma un contratto",
+            "Richiedi il permesso G"
+          ]
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, ti servono permesso G e titoli riconosciuti. L'imposta alla fonte è trattenuta in Svizzera.",
+        "show": {
+          "title": "In breve",
+          "rows": [
+            {
+              "badge": "Permesso",
+              "text": "Permesso G necessario"
+            },
+            {
+              "badge": "Titoli",
+              "text": "Riconoscimento obbligatorio"
+            },
+            {
+              "badge": "Imposta",
+              "text": "Trattenuta alla fonte in Svizzera"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Hai già verificato il riconoscimento? Leggi l'articolo completo sul sito, link in bio.",
+        "show": {
+          "question": "Hai già verificato il riconoscimento?",
+          "cta": "Articolo completo: link in bio"
+        }
+      }
+    ],
+    "summary": "Per il podologo frontaliere, requisiti professionali, trattenute e limite fiscale di 10.000 euro."
+  },
+  "ledgerItems": [
+    {
+      "id": "podologo-frontaliere-ticino-guida",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/podologo-frontaliere-ticino-guida/",
+      "views": 4
+    }
+  ],
+  "lines": [],
+  "video": {
+    "bytes": 11724497,
+    "sha256": "6e046d343144bb9b6a9f55d7762d0cfab2bad3ec1b50553c8be87e4188a2976d",
+    "durationMs": 52266,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+d7354c92",
+    "voiceId": "supertonic-3/M4/molto-espressiva",
+    "voiceDirection": "supertonic-direction-2/molto-espressiva",
+    "hookMotif": "money",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 16/16 superati",
+    "aiDisclosureInVideo": true,
+    "voiceProvider": "supertonic"
+  },
+  "story": true,
+  "aiDisclosureInVideo": true,
+  "meaning": {
+    "calls": 14,
+    "claims": [
+      {
+        "n": 1,
+        "scene": 1,
+        "channel": "voce",
+        "text": "10.000 euro non sono una franchigia generale.",
+        "verdetto": "sostenuta",
+        "citazione": "I 10.000 euro dell’art. 4 L. 83/2023 sono soltanto il limite per i redditi richiamati dall’art. 1, comma 175, L. 147/2013, non una franchigia generale.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 2,
+        "scene": 1,
+        "channel": "card",
+        "text": "10.000 euro non sono una franchigia generale.",
+        "verdetto": "sostenuta",
+        "citazione": "I 10.000 euro dell’art. 4 L. 83/2023 sono soltanto il limite per i redditi richiamati dall’art. 1, comma 175, L. 147/2013, non una franchigia generale.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 3,
+        "scene": 2,
+        "channel": "voce",
+        "text": "I 10000 euro sono solo un limite per redditi dipendenti svolti all'estero.",
+        "verdetto": "sostenuta",
+        "citazione": "La soglia di 10.000 euro dell’art. 4 della L. 83/2023 riguarda esclusivamente i redditi da lavoro dipendente svolto all’estero",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 4,
+        "scene": 2,
+        "channel": "voce",
+        "text": "Riguarda attività continuative ed esclusive in zona di frontiera o Paese limitrofo.",
+        "verdetto": "sostenuta",
+        "citazione": "in una zona di frontiera o in un Paese limitrofo, in modo continuativo ed esclusivo",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 5,
+        "scene": 2,
+        "channel": "voce",
+        "text": "Devi essere residente in Italia.",
+        "verdetto": "sostenuta",
+        "citazione": "da persone residenti in Italia",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 6,
+        "scene": 2,
+        "channel": "card",
+        "text": "Limite per redditi dipendenti esteri: 10000 EUR (Attività continuativa ed esclusiva; residenti italiani)",
+        "verdetto": "sostenuta",
+        "citazione": "La soglia di 10.000 euro dell’art. 4 della L. 83/2023 riguarda esclusivamente i redditi da lavoro dipendente svolto all’estero",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 7,
+        "scene": 3,
+        "channel": "voce",
+        "text": "Per lavorare legalmente in Ticino, devi ottenere il riconoscimento dei tuoi titoli di studio.",
+        "verdetto": "sostenuta",
+        "citazione": "Per operare legalmente nel settore sanitario svizzero, il professionista deve soddisfare precisi requisiti di formazione e ottenere il riconoscimento dei propri titoli di studio, un passaggio fondamentale per poter accedere al mercato del lavoro cantonale.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 8,
+        "scene": 3,
+        "channel": "card",
+        "text": "Titoli di studio: Riconoscimento necessario per esercitare",
+        "verdetto": "sostenuta",
+        "citazione": "Per operare legalmente nel settore sanitario svizzero, il professionista deve soddisfare precisi requisiti di formazione e ottenere il riconoscimento dei propri titoli di studio, un passaggio fondamentale per poter accedere al mercato del lavoro cantonale.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 9,
+        "scene": 4,
+        "channel": "voce",
+        "text": "AVS, AI e IPG trattengono il 5.3 per cento.",
+        "verdetto": "sostenuta",
+        "citazione": "La quota per AVS/AI/IPG è pari al 5.3% a carico del dipendente.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 10,
+        "scene": 4,
+        "channel": "voce",
+        "text": "La disoccupazione pesa 1.1 per cento, fino al tetto di 148200 franchi.",
+        "verdetto": "sostenuta",
+        "citazione": "Per l'assicurazione disoccupazione (AD/AC), l'aliquota è dell'1.1%, con un tetto massimo di reddito di CHF 148'200.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 11,
+        "scene": 4,
+        "channel": "card",
+        "text": "AVS/AI/IPG 5,3%",
+        "verdetto": "sostenuta",
+        "citazione": "La quota per AVS/AI/IPG è pari al 5.3% a carico del dipendente.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 12,
+        "scene": 4,
+        "channel": "card",
+        "text": "Disoccupazione 1,1%",
+        "verdetto": "sostenuta",
+        "citazione": "Per l'assicurazione disoccupazione (AD/AC), l'aliquota è dell'1.1%, con un tetto massimo di reddito di CHF 148'200.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 13,
+        "scene": 4,
+        "channel": "card",
+        "text": "Tetto 148.200 CHF",
+        "verdetto": "sostenuta",
+        "citazione": "Per l'assicurazione disoccupazione (AD/AC), l'aliquota è dell'1.1%, con un tetto massimo di reddito di CHF 148'200.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 14,
+        "scene": 6,
+        "channel": "voce",
+        "text": "Dopo il riconoscimento, cerca un contratto.",
+        "verdetto": "sostenuta",
+        "citazione": "Una volta ottenuto il riconoscimento, è possibile candidarsi tramite annunci di lavoro o contatti diretti con studi podologici e cliniche.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 15,
+        "scene": 6,
+        "channel": "voce",
+        "text": "Con il contratto firmato, il datore supporta la richiesta del permesso G.",
+        "verdetto": "sostenuta",
+        "citazione": "Una volta firmato il contratto, il datore di lavoro supporta l'istanza per il permesso di frontaliere presso l'autorità cantonale.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 16,
+        "scene": 6,
+        "channel": "card",
+        "text": "Ottieni il riconoscimento",
+        "verdetto": "sostenuta",
+        "citazione": "Il primo passo è presentare la domanda di riconoscimento del diploma di podologo agli enti competenti svizzeri (come l'UFSP/BAG) per verificare l'equivalenza con gli standard nazionali.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 17,
+        "scene": 6,
+        "channel": "card",
+        "text": "Cerca e firma un contratto",
+        "verdetto": "sostenuta",
+        "citazione": "Una volta ottenuto il riconoscimento, è possibile candidarsi tramite annunci di lavoro o contatti diretti con studi podologici e cliniche.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 18,
+        "scene": 6,
+        "channel": "card",
+        "text": "Richiedi il permesso G",
+        "verdetto": "sostenuta",
+        "citazione": "Una volta firmato il contratto, il datore di lavoro supporta l'istanza per il permesso di frontaliere presso l'autorità cantonale.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 19,
+        "scene": 7,
+        "channel": "voce",
+        "text": "In breve, ti servono permesso G e titoli riconosciuti.",
+        "verdetto": "sostenuta",
+        "citazione": "L'esercizio della professione di podologo in Ticino per chi risiede in Italia richiede l'ottenimento del permesso G, il documento che abilita l'attività di frontaliere.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 20,
+        "scene": 7,
+        "channel": "voce",
+        "text": "L'imposta alla fonte è trattenuta in Svizzera.",
+        "verdetto": "sostenuta",
+        "citazione": "È fondamentale ricordare che l'imposta alla fonte sul reddito da lavoro viene trattenuta in Svizzera",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 21,
+        "scene": 7,
+        "channel": "card",
+        "text": "Permesso: Permesso G necessario",
+        "verdetto": "sostenuta",
+        "citazione": "L'esercizio della professione di podologo in Ticino per chi risiede in Italia richiede l'ottenimento del permesso G, il documento che abilita l'attività di frontaliere.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 22,
+        "scene": 7,
+        "channel": "card",
+        "text": "Titoli: Riconoscimento obbligatorio",
+        "verdetto": "sostenuta",
+        "citazione": "Per operare legalmente nel settore sanitario svizzero, il professionista deve soddisfare precisi requisiti di formazione e ottenere il riconoscimento dei propri titoli di studio, un passaggio fondamentale per poter accedere al mercato del lavoro cantonale.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 23,
+        "scene": 7,
+        "channel": "card",
+        "text": "Imposta: Trattenuta alla fonte in Svizzera",
+        "verdetto": "sostenuta",
+        "citazione": "È fondamentale ricordare che l'imposta alla fonte sul reddito da lavoro viene trattenuta in Svizzera",
+        "correzione": "",
+        "motivo": "sostenuta"
+      }
+    ],
+    "hooks": [
+      {
+        "g": 0,
+        "text": "10.000 euro non sono una franchigia generale.",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "I 10.000 euro dell’art. 4 L. 83/2023 sono soltanto il limite per i redditi richiamati dall’art. 1, comma 175, L. 147/2013, non una franchigia generale.",
+        "concretezza": 3,
+        "posta": 2,
+        "sorpresa": 2,
+        "punti": 7
+      },
+      {
+        "g": 1,
+        "text": "Il permesso G non basta: servono titoli riconosciuti.",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "Per operare legalmente nel settore sanitario svizzero, il professionista deve soddisfare precisi requisiti di formazione e ottenere il riconoscimento dei propri titoli di studio, un passaggio fondamentale per poter accedere al mercato del lavoro cantonale.",
+        "concretezza": 2,
+        "posta": 3,
+        "sorpresa": 2,
+        "punti": 7
+      },
+      {
+        "g": 2,
+        "text": "L'imposta svizzera alla fonte non sparisce con 10.000 euro.",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "La soglia di 10.000 euro dell’art. 4 della L. 83/2023 riguarda esclusivamente i redditi da lavoro dipendente svolto all’estero, in una zona di frontiera o in un Paese limitrofo, in modo continuativo ed esclusivo, da persone residenti in Italia, richiamati dall’art. 1, comma 175, della L. 147/2013; non è una franchigia generale né un’esenzione dall’imposta svizzera alla fonte.",
+        "concretezza": 3,
+        "posta": 3,
+        "sorpresa": 2,
+        "punti": 8
+      }
+    ],
+    "hookChoice": {
+      "writer": 0,
+      "final": 2,
+      "swapped": true
+    },
+    "freshness": {
+      "verdetto": "attuale",
+      "motivo": "La fonte descrive regole e una guida che non risultano limitate a una scadenza passata, e indica l’applicazione del nuovo accordo dal 2024.",
+      "citazione": "Nuovo Accordo Frontalieri firmato il 23 dicembre 2020 ed applicato dal 1° gennaio 2024"
+    },
+    "modelCalls": 14
+  },
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-20.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-20-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-20.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-20-0.jpg"
+    }
+  }
+}

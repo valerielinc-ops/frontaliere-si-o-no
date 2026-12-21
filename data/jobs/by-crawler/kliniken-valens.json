@@ -9203,12 +9203,12 @@
     },
     {
       "id": "kliniken-valens-fc7e4fe66eb2",
-      "slug": "medizinische-r-codierer-in-m-w-a-80-kliniken-valens-sargans",
+      "slug": "codificatore-medico-codificatrice-medica-m-f-d-80-kliniken-valens-sargans",
       "slugByLocale": {
         "de": "medizinische-r-codierer-in-m-w-a-80-kliniken-valens-sargans",
-        "it": "medizinische-r-codierer-in-m-w-a-80-kliniken-valens-sargans",
-        "en": "medizinische-r-codierer-in-m-w-a-80-kliniken-valens-sargans",
-        "fr": "medizinische-r-codierer-in-m-w-a-80-kliniken-valens-sargans"
+        "it": "codificatore-medico-codificatrice-medica-m-f-d-80-kliniken-valens-sargans",
+        "en": "medical-coder-m-f-other-80-kliniken-valens-sargans",
+        "fr": "codeur-medical-codeuse-medicale-h-f-a-80-kliniken-valens-sargans"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -9270,7 +9270,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:13:18.700Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:13:18.700Z"
+      "firstSeenAt": "2026-12-21T10:13:18.700Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-codierer-in-m-w-a-80-kliniken-valens-sargans"
+        ],
+        "en": [
+          "medizinische-r-codierer-in-m-w-a-80-kliniken-valens-sargans"
+        ],
+        "fr": [
+          "medizinische-r-codierer-in-m-w-a-80-kliniken-valens-sargans"
+        ]
+      }
     },
     {
       "id": "kliniken-valens-1e77c8bf9768",

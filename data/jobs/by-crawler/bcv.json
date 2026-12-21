@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "bcv-8b375558016f",
-      "slug": "specialiste-fiscalite-operationnelle-bcv-lausanne",
+      "slug": "specialista-fiscale-operativo-banque-cantonale-vaudoise-lausanne",
       "slugByLocale": {
         "fr": "specialiste-fiscalite-operationnelle-bcv-lausanne",
-        "it": "specialiste-fiscalite-operationnelle-bcv-lausanne",
-        "en": "specialiste-fiscalite-operationnelle-bcv-lausanne",
-        "de": "specialiste-fiscalite-operationnelle-bcv-lausanne"
+        "it": "specialista-fiscale-operativo-banque-cantonale-vaudoise-lausanne",
+        "en": "operational-tax-specialist-banque-cantonale-vaudoise-lausanne",
+        "de": "betriebssteuerspezialist-banque-cantonale-vaudoise-lausanne"
       },
       "company": "Banque Cantonale Vaudoise",
       "companyKey": "bcv",
@@ -73,7 +73,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:29:02.491Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:29:02.491Z"
+      "firstSeenAt": "2026-12-21T10:29:02.491Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-fiscalite-operationnelle-bcv-lausanne"
+        ],
+        "en": [
+          "specialiste-fiscalite-operationnelle-bcv-lausanne"
+        ],
+        "de": [
+          "specialiste-fiscalite-operationnelle-bcv-lausanne"
+        ]
+      }
     },
     {
       "id": "bcv-11af5c449c40",

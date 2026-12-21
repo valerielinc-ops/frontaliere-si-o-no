@@ -6162,7 +6162,7 @@
     },
     {
       "id": "helvetia-0e75d51e9a07",
-      "slug": "addetto-a-alla-gestione-dei-sinistri-di-veicoli-a-motore-con-esperienza-assicurativa-m-f-d-tempo-parziale-tempo-pieno-helvetia-f3235fa3d9",
+      "slug": "addetto-a-alla-gestione-dei-sinistri-di-veicoli-a-motore-con-esperienza-assicurativa-m-f-d-tempo-parziale-tempo-pieno",
       "slugByLocale": {
         "it": "addetto-a-alla-gestione-dei-sinistri-di-veicoli-a-motore-con-esperienza-assicurativa-m-f-d-tempo-parziale-tempo-pieno",
         "en": "motor-vehicle-with-insurance-experience-m-f-d-part-time-full-time-helvetia-versicherungen-basel",
@@ -6213,11 +6213,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "aushilfe-schadenbearbeitung-motorfahrzeug-mit-versicherungserfahrung-w-m-d-teilzeit"
+        "aushilfe-schadenbearbeitung-motorfahrzeug-mit-versicherungserfahrung-w-m-d-teilzeit",
+        "addetto-a-alla-gestione-dei-sinistri-di-veicoli-a-motore-con-esperienza-assicurativa-m-f-d-tempo-parziale-tempo-pieno-helvetia-f3235fa3d9"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "aushilfe-schadenbearbeitung-motorfahrzeug-mit-versicherungserfahrung-w-m-d-teilzeit"
+          "aushilfe-schadenbearbeitung-motorfahrzeug-mit-versicherungserfahrung-w-m-d-teilzeit",
+          "addetto-a-alla-gestione-dei-sinistri-di-veicoli-a-motore-con-esperienza-assicurativa-m-f-d-tempo-parziale-tempo-pieno-helvetia-f3235fa3d9"
         ],
         "en": [
           "aushilfe-schadenbearbeitung-motorfahrzeug-mit-versicherungserfahrung-w-m-d-teilzeit"
@@ -12485,10 +12487,10 @@
     },
     {
       "id": "helvetia-15a9363757d7",
-      "slug": "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel",
+      "slug": "studente-di-lavoro-m-f-d-customer-experience-management-part-time-helvetia-versicherungen-basel",
       "slugByLocale": {
         "de": "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel",
-        "it": "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel",
+        "it": "studente-di-lavoro-m-f-d-customer-experience-management-part-time-helvetia-versicherungen-basel",
         "en": "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel",
         "fr": "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel"
       },
@@ -12552,7 +12554,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:31:38.405Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-26T21:15:04.878Z"
+      "firstSeenAt": "2026-11-26T21:15:04.878Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel"
+        ]
+      }
     },
     {
       "id": "helvetia-1047b70440b8",
@@ -12639,8 +12646,8 @@
       "slugByLocale": {
         "de": "senior-underwriter-w-m-d-technische-versicherung-mit-fokus-bau-teilzeit-oder-vollzeit",
         "it": "senior-underwriter-m-w-d-technische-versicherung-con-fokus-bau-teilzeit-o-vollzeit-helvetia-versicherungen-st-gallen",
-        "en": "senior-underwriter-w-m-d-technische-versicherung-mit-fokus-bau-teilzeit-oder-vollzeit",
-        "fr": "senior-underwriter-w-m-d-technische-versicherung-mit-fokus-bau-teilzeit-oder-vollzeit"
+        "en": "senior-underwriter-m-f-d-technical-insurance-with-focus-on-construction-part-time-or-full-time-helvetia-versicherungen",
+        "fr": "aine-sous-traitant-h-f-d-assurance-technique-axee-sur-la-construction-a-temps-partiel-ou-a-temps-plein-helvetia"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12689,6 +12696,12 @@
       "previousSlugsByLocale": {
         "it": [
           "senior-underwriter-w-m-d-technische-versicherung-mit-fokus-bau-teilzeit-oder-vollzeit"
+        ],
+        "en": [
+          "senior-underwriter-w-m-d-technische-versicherung-mit-fokus-bau-teilzeit-oder-vollzeit"
+        ],
+        "fr": [
+          "senior-underwriter-w-m-d-technische-versicherung-mit-fokus-bau-teilzeit-oder-vollzeit"
         ]
       },
       "previousSlugs": [
@@ -12714,12 +12727,12 @@
     },
     {
       "id": "helvetia-14c56bb1ebd0",
-      "slug": "werkstudent-w-m-d-transportversicherung-teilzeit-40-helvetia-basel",
+      "slug": "studente-di-lavoro-m-f-d-assicurazione-di-trasporto-tempo-parziale-40-helvetia-versicherungen-basel",
       "slugByLocale": {
         "de": "werkstudent-w-m-d-transportversicherung-teilzeit-40-helvetia-basel",
-        "it": "werkstudent-w-m-d-transportversicherung-teilzeit-40-helvetia-basel",
-        "en": "werkstudent-w-m-d-transportversicherung-teilzeit-40-helvetia-basel",
-        "fr": "werkstudent-w-m-d-transportversicherung-teilzeit-40-helvetia-basel"
+        "it": "studente-di-lavoro-m-f-d-assicurazione-di-trasporto-tempo-parziale-40-helvetia-versicherungen-basel",
+        "en": "working-student-m-f-d-transport-insurance-part-time-40-helvetia-versicherungen-basel",
+        "fr": "etudiante-au-travail-h-f-d-assurance-transport-a-temps-partiel-40-helvetia-versicherungen-basel"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12781,7 +12794,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:31:38.382Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:31:38.382Z"
+      "firstSeenAt": "2026-12-21T10:31:38.382Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "werkstudent-w-m-d-transportversicherung-teilzeit-40-helvetia-basel"
+        ],
+        "en": [
+          "werkstudent-w-m-d-transportversicherung-teilzeit-40-helvetia-basel"
+        ],
+        "fr": [
+          "werkstudent-w-m-d-transportversicherung-teilzeit-40-helvetia-basel"
+        ]
+      }
     }
   ]
 }

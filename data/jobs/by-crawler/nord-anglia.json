@@ -326,12 +326,12 @@
     },
     {
       "id": "nord-anglia-182714489dab",
-      "slug": "it-service-technician-80-nord-anglia-villars-sur-ollon",
+      "slug": "it-servizio-tecnico-80-nord-anglia-education-switzerland-villars-sur-ollon",
       "slugByLocale": {
         "en": "it-service-technician-80-nord-anglia-villars-sur-ollon",
-        "it": "it-service-technician-80-nord-anglia-villars-sur-ollon",
-        "de": "it-service-technician-80-nord-anglia-villars-sur-ollon",
-        "fr": "it-service-technician-80-nord-anglia-villars-sur-ollon"
+        "it": "it-servizio-tecnico-80-nord-anglia-education-switzerland-villars-sur-ollon",
+        "de": "it-service-techniker-80-nord-anglia-education-switzerland-villars-sur-ollon",
+        "fr": "it-service-technicien-80-nord-anglia-education-switzerland-villars-sur-ollon"
       },
       "company": "Nord Anglia Education Switzerland",
       "companyKey": "nord-anglia",
@@ -394,7 +394,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:47:13.630Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:47:13.630Z"
+      "firstSeenAt": "2026-12-21T09:47:13.630Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-service-technician-80-nord-anglia-villars-sur-ollon"
+        ],
+        "de": [
+          "it-service-technician-80-nord-anglia-villars-sur-ollon"
+        ],
+        "fr": [
+          "it-service-technician-80-nord-anglia-villars-sur-ollon"
+        ]
+      }
     },
     {
       "id": "nord-anglia-be2fb534ac8f",
@@ -1157,12 +1168,12 @@
     },
     {
       "id": "nord-anglia-8af166a43eb0",
-      "slug": "maintenance-manager-nord-anglia-villars-sur-ollon",
+      "slug": "gestione-della-manutenzione-nord-anglia-education-switzerland-villars-sur-ollon",
       "slugByLocale": {
         "fr": "maintenance-manager-nord-anglia-villars-sur-ollon",
-        "it": "maintenance-manager-nord-anglia-villars-sur-ollon",
+        "it": "gestione-della-manutenzione-nord-anglia-education-switzerland-villars-sur-ollon",
         "en": "maintenance-manager-nord-anglia-villars-sur-ollon",
-        "de": "maintenance-manager-nord-anglia-villars-sur-ollon"
+        "de": "instandhaltungsleiter-nord-anglia-education-switzerland-villars-sur-ollon"
       },
       "company": "Nord Anglia Education Switzerland",
       "companyKey": "nord-anglia",
@@ -1226,7 +1237,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:47:13.452Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:47:13.452Z"
+      "firstSeenAt": "2026-12-21T09:47:13.452Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maintenance-manager-nord-anglia-villars-sur-ollon"
+        ],
+        "de": [
+          "maintenance-manager-nord-anglia-villars-sur-ollon"
+        ]
+      }
     },
     {
       "id": "nord-anglia-1285a3d982fa",

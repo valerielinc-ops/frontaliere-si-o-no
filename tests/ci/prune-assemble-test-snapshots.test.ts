@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   pruneAssembleTestSnapshots,
+  pruneVitestCaches,
   selectCachesToPrune,
   selectVitestCachesToPrune,
   SNAPSHOT_CACHE_PREFIX,
@@ -91,4 +92,90 @@ it('caps main Vitest generations while protecting the current and active keys', 
   expect(ids(selectVitestCachesToPrune({
     caches, prefix, currentKey: prefix + sha(6), activeShas: new Set([sha(7)]),
   }))).toEqual([8]);
+});
+
+// Faithful to @octokit/plugin-paginate-rest: a list endpoint that wraps its
+// items (`{ total_count, actions_caches }`) reaches gather() and any map
+// function with `response.data` already normalized to the item array.
+function octokitPaginate(pagesByMethod: Map<unknown, Array<Record<string, unknown>>>) {
+  return vi.fn(async (method: unknown, _params: unknown, mapFn?: (response: { data: unknown }) => unknown) => {
+    let results: unknown[] = [];
+    for (const page of pagesByMethod.get(method) ?? []) {
+      const data: Record<string, unknown> = { ...page };
+      delete data.incomplete_results;
+      delete data.repository_selection;
+      delete data.total_count;
+      const response = { data: data[Object.keys(data)[0]] };
+      results = results.concat(mapFn ? mapFn(response) : response.data);
+    }
+    return results;
+  });
+}
+
+describe('prune with the real Octokit pagination contract', () => {
+  const sha = (n: number) => n.toString(16).padStart(40, '0');
+  const VITEST = 'vitest-transform-Linux-config-';
+
+  function fakeGithub(caches: unknown[], runsByStatus: Record<string, unknown[]> = {}) {
+    const deleted: number[] = [];
+    const getActionsCacheList = () => undefined;
+    const listWorkflowRuns = vi.fn();
+    const pages = new Map<unknown, Array<Record<string, unknown>>>([
+      [getActionsCacheList, [
+        { total_count: caches.length, actions_caches: caches.slice(0, 2) },
+        { total_count: caches.length, actions_caches: caches.slice(2) },
+      ]],
+    ]);
+    const paginate = octokitPaginate(pages);
+    const github = {
+      paginate: vi.fn(async (method: unknown, params: { status?: string }, mapFn?: never) => {
+        if (method !== listWorkflowRuns) return paginate(method, params, mapFn);
+        const runs = runsByStatus[params.status ?? ''] ?? [];
+        return octokitPaginate(new Map([[method, [{ total_count: runs.length, workflow_runs: runs }]]]))(method, params, mapFn);
+      }),
+      rest: {
+        actions: {
+          getActionsCacheList,
+          listWorkflowRuns,
+          deleteActionsCacheById: async ({ cache_id }: { cache_id: number }) => { deleted.push(cache_id); },
+        },
+      },
+    };
+    return { github, deleted };
+  }
+  const context = { repo: { owner: 'o', repo: 'r' } };
+
+  it('deletes the age-selected caches from wrapped cache list pages', async () => {
+    const { github, deleted } = fakeGithub([entry(1, `${P}cur`, 9, 9), entry(2, `${P}old`, 9, 9), entry(3, `${P}young`, 1, 1)]);
+    const count = await pruneAssembleTestSnapshots({ github, core: { info: vi.fn() }, context, currentKey: `${P}cur`, now: NOW });
+    expect(count).toBe(1);
+    expect(deleted).toEqual([2]);
+  });
+
+  it('caps Vitest generations from wrapped run and cache pages', async () => {
+    const caches = Array.from({ length: 9 }, (_, n) => ({ ...entry(n, VITEST + sha(n), n, n), ref: 'refs/heads/main' }));
+    const { github, deleted } = fakeGithub(caches, { in_progress: [{ id: 70, head_sha: sha(7) }] });
+    const count = await pruneVitestCaches({
+      github, core: { info: vi.fn() }, context, runnerOs: 'Linux', currentKey: VITEST + sha(6),
+    });
+    expect(count).toBe(1);
+    expect(deleted).toEqual([8]);
+  });
+
+  it('fails instead of pruning nothing when a page is not a list of objects', async () => {
+    const github = {
+      paginate: vi.fn(async () => [undefined]),
+      rest: { actions: { getActionsCacheList: () => undefined, deleteActionsCacheById: vi.fn() } },
+    };
+    await expect(pruneAssembleTestSnapshots({ github, core: { info: vi.fn() }, context, now: NOW }))
+      .rejects.toThrow(/did not return a list of objects/);
+    expect(github.rest.actions.deleteActionsCacheById).not.toHaveBeenCalled();
+  });
+
+  it('refuses an active run without a readable head SHA', async () => {
+    const { github, deleted } = fakeGithub([], { queued: [{ id: 71 }] });
+    await expect(pruneVitestCaches({ github, core: { info: vi.fn() }, context, runnerOs: 'Linux', currentKey: '' }))
+      .rejects.toThrow(/run 71 has no readable head_sha/);
+    expect(deleted).toEqual([]);
+  });
 });

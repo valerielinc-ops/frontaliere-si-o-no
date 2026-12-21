@@ -1949,12 +1949,12 @@
     },
     {
       "id": "buehler-6cc1585b807d",
-      "slug": "life-cycle-manager-r-amp-d-buehler-uzwil",
+      "slug": "responsabile-del-ciclo-di-vita-r-s-buhler-group-uzwil",
       "slugByLocale": {
         "en": "life-cycle-manager-r-amp-d-buehler-uzwil",
-        "it": "life-cycle-manager-r-amp-d-buehler-uzwil",
-        "de": "life-cycle-manager-r-amp-d-buehler-uzwil",
-        "fr": "life-cycle-manager-r-amp-d-buehler-uzwil"
+        "it": "responsabile-del-ciclo-di-vita-r-s-buhler-group-uzwil",
+        "de": "lebenszyklusmanager-f-e-buhler-group-uzwil",
+        "fr": "gestionnaire-du-cycle-de-vie-r-d-buhler-group-uzwil"
       },
       "company": "Bühler Group",
       "companyKey": "buehler",
@@ -2016,16 +2016,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:08:58.592Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:08:58.592Z"
+      "firstSeenAt": "2026-12-21T10:08:58.592Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "life-cycle-manager-r-amp-d-buehler-uzwil"
+        ],
+        "de": [
+          "life-cycle-manager-r-amp-d-buehler-uzwil"
+        ],
+        "fr": [
+          "life-cycle-manager-r-amp-d-buehler-uzwil"
+        ]
+      }
     },
     {
       "id": "buehler-ed08937c2921",
-      "slug": "project-manager-grinding-amp-dispersing-buehler-uzwil",
+      "slug": "responsabile-di-progetto-macinazione-e-dispersione-buhler-group-uzwil",
       "slugByLocale": {
         "de": "project-manager-grinding-amp-dispersing-buehler-uzwil",
-        "it": "project-manager-grinding-amp-dispersing-buehler-uzwil",
+        "it": "responsabile-di-progetto-macinazione-e-dispersione-buhler-group-uzwil",
         "en": "project-manager-grinding-amp-dispersing-buehler-uzwil",
-        "fr": "project-manager-grinding-amp-dispersing-buehler-uzwil"
+        "fr": "gestionnaire-de-projet-broyage-et-dispersion-buhler-group-uzwil"
       },
       "company": "Bühler Group",
       "companyKey": "buehler",
@@ -2088,7 +2099,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T10:08:58.584Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-26T21:45:02.818Z"
+      "firstSeenAt": "2026-10-26T21:45:02.818Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "project-manager-grinding-amp-dispersing-buehler-uzwil"
+        ],
+        "fr": [
+          "project-manager-grinding-amp-dispersing-buehler-uzwil"
+        ]
+      }
     }
   ]
 }

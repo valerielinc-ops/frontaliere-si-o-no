@@ -36,6 +36,7 @@ import { loadJobIndex, loadJobSections, loadLedger } from './lib/social-post-uti
 import { enqueuePost, ledgerPathFor, loadQueue, queuePathFor } from './lib/social-publish-queue.mjs';
 import { uploadCarouselSlides, uploadCarouselVideo } from './lib/social-carousel-upload.mjs';
 import { isScheduledTrigger, resolveSocialExplainerMode, resolveSocialStoryMode } from './lib/social-explainer-mode.mjs';
+import { topSearchQuery } from './gsc-page-query-export.mjs';
 import { buildArticleSource, loadArticlePrompt } from './lib/social-explainer-script-article.mjs';
 import { ALARM_TITLE, addDays, runExplainer } from './lib/social-explainer-run.mjs';
 import { createModelCaller } from './lib/social-explainer-model-calls.mjs';
@@ -164,6 +165,7 @@ function readSupersededArticles(file, todayIso, log) {
 
 /** Real dependencies of the run. */
 export function createDeps({ day, outRoot, env = process.env, log = console.log, root = ROOT, allowFixtureVoice = false } = {}) {
+  const discovery = env.SOCIAL_EXPLAINER_SEARCH_MODE === 'on';
   const recordDir = path.join(root, 'data', 'social-explainer');
   const supersededFile = path.join(recordDir, 'superseded-articles.json');
   const ledger = (channel) => loadLedger(ledgerPathFor(root, channel));
@@ -195,7 +197,9 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
       if (attempts) writeFileSync(path.join(outDir, 'attempts.json'), `${JSON.stringify(attempts, null, 2)}\n`);
       if (meaning) writeFileSync(path.join(outDir, 'meaning.json'), `${JSON.stringify(meaning, null, 2)}\n`);
     },
+    discovery,
     article: {
+      ...(discovery ? { topSearchQuery } : {}),
       prompt: loadArticlePrompt(),
       candidates: async (reportDay) => {
         const report = await rows(reportDay);
