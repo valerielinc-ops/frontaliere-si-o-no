@@ -969,12 +969,23 @@ export function repairTicinoCatalogueIdentityCollisions(previous, legacy, region
   }
   const fullyCorroboratedIdentityGroup = (record) => {
     const rows = regionalByIdentity.get(ofctIdentityKey(record)) || [];
-    return rows.length > 0 && rows.every((row) => legacyByOfficialRow.get(row)?.length === 1);
+    // Larger homonym groups need group-level reconciliation, not pair repair.
+    return rows.length > 0 && rows.length <= 2
+      && rows.every((row) => legacyByOfficialRow.get(row)?.length === 1);
   };
 
-  const currentOwnerMatches = (owner, observed) => {
+  const currentOwnerMatches = (owner, observed, repairingId) => {
     if (!owner || owner.sourceType !== 'official') return false;
-    if (officialMatch(owner) === observed) return true;
+    const ownerRow = officialMatch(owner);
+    if (ownerRow === observed) return true;
+    if (ownerRow) {
+      if (ofctIdentityKey(ownerRow) !== ofctIdentityKey(observed)
+        || legacyById.get(owner.id) !== observed) return false;
+      const reciprocalOwners = legacyByOfficialRow.get(ownerRow);
+      if (reciprocalOwners?.length !== 1 || reciprocalOwners[0].id !== repairingId) return false;
+      const reciprocalCurrent = previousById.get(repairingId);
+      return Boolean(reciprocalCurrent && officialMatch(reciprocalCurrent) === observed);
+    }
     if (!isTicinoPharmacyPdfUrl(owner.sourceUrl)) return false;
 
     // The canton PDF may spell out "Farmacia" and omit a street's given name.
@@ -1013,7 +1024,7 @@ export function repairTicinoCatalogueIdentityCollisions(previous, legacy, region
     const owners = legacyByOfficialRow.get(observed);
     const expectedOwners = legacyByOfficialRow.get(expected);
     if (owners?.length !== 1 || expectedOwners?.length !== 1
-      || !currentOwnerMatches(previousById.get(owners[0].id), observed)) return record;
+      || !currentOwnerMatches(previousById.get(owners[0].id), observed, record.id)) return record;
 
     // Rebuild from the corroborated site. The wrong site's enrichment must
     // not survive the repair, but the stable ID and canonical slug still do.
