@@ -15,6 +15,12 @@ import { reportCaughtError } from '@/services/errorReporter';
 import { isNewsletterAutologinInFlight, parseNewsletterAutologin } from './newsletterAutologinSignal';
 import { resilientImport } from '@/services/resilientImport';
 import {
+ clearOneTapCooldown,
+ isFedCmPromptContext,
+ isOneTapCoolingDown,
+ recordOneTapRefusal,
+} from '@/services/oneTapCooldown';
+import {
  hasFirebaseAuthPersistence,
  setFirebaseAuthSessionMarker,
 } from '@/services/firebaseAuthPersistence';
@@ -1734,7 +1740,7 @@ declare global {
  accounts: {
  id: {
  initialize: (config: OneTapConfig) => void;
- prompt: (listener?: (notification: { isDismissedMoment: () => boolean }) => void) => void | Promise<void>;
+ prompt: (listener?: (notification: OneTapPromptMoment) => void) => void | Promise<void>;
  cancel: () => void;
  disableAutoSelect?: () => void;
  renderButton: (parent: HTMLElement, options: OneTapButtonOptions) => void;
@@ -1742,6 +1748,16 @@ declare global {
  };
  };
  }
+}
+
+/**
+ * The prompt moments GIS still reports when FedCM serves One Tap. Google's
+ * FedCM migration guide removes the display-moment methods and the skipped
+ * reason, and keeps `isSkippedMoment()` and `isDismissedMoment()`.
+ */
+interface OneTapPromptMoment {
+ isDismissedMoment: () => boolean;
+ isSkippedMoment: () => boolean;
 }
 
 interface OneTapConfig {
@@ -1859,7 +1875,13 @@ export async function initOneTap(): Promise<boolean> {
  callback: handleOneTapResponse,
  auto_select: true,
  use_fedcm_for_prompt: true,
- cancel_on_tap_outside: true,
+ // Tap-outside belongs to the legacy iframe card. Under FedCM the prompt is
+ // the browser's own dialog with its own close button, and GIS can only
+ // emulate tap-outside by aborting the credential request on the next page
+ // click: the dialog vanished within 5 s of the prompt in 81% of cases, the
+ // browser never recorded a dismissal (so the next session asked again), and
+ // every abort logged "FedCM get() rejects with AbortError".
+ cancel_on_tap_outside: !isFedCmPromptContext(),
  context: 'signin',
  itp_support: true,
  intermediate_iframe_close_callback: () => {
@@ -1893,6 +1915,7 @@ async function handleOneTapResponse(response: OneTapResponse): Promise<void> {
  const credential = _authModule.GoogleAuthProvider.credential(response.credential);
  const result = await _authModule.signInWithCredential(authInstance, credential);
  mirrorAuthSessionMarker(result.user);
+ clearOneTapCooldown();
  const { Analytics } = await import('@/services/analytics');
  Analytics.trackExperimentUIInteraction(
   'auth',
@@ -1965,6 +1988,13 @@ export async function promptOneTap(options: { surface?: string } = {}): Promise<
   trackOneTapMetric('blocked', `surface=${surface}|reason=active_slot`);
   return;
  }
+ // This browser refused a FedCM prompt recently (no Google session, dialog
+ // closed, browser cooldown): asking again only repeats the refusal. Checked
+ // before init so the GIS script is not even loaded for it.
+ if (isOneTapCoolingDown()) {
+  trackOneTapMetric('blocked', `surface=${surface}|reason=cooldown`);
+  return;
+ }
 
  if (!oneTapInitialized) {
  const initialized = await initOneTap();
@@ -1974,24 +2004,35 @@ export async function promptOneTap(options: { surface?: string } = {}): Promise<
  }
  }
 
- if (generation !== oneTapGeneration || oneTapPromptActive ||
+ if (generation !== oneTapGeneration || oneTapPromptActive || isOneTapCoolingDown() ||
      getAuthInstance()?.currentUser || isNewsletterAutologinInFlight() || hasActiveSlot()) return;
  const identity = window.google?.accounts?.id;
  if (!identity) return;
  oneTapPromptActive = true;
  trackOneTapMetric('prompted', `surface=${surface}`);
  // Names the consent surface of a credential from this prompt (`job_gate`
- // when the job gate asked). FedCM does not provide a reliable display-moment
+ // when the job gate asked). FedCM does not provide a display-moment
  // callback, so the credential callback remains the success signal.
  lastOneTapPromptSurface = surface;
- // FedCM display and skip callbacks are unreliable. Dismissal only releases
- // the active prompt; the credential callback owns successful sign-in.
+ // Under FedCM a refused browser request reaches the listener as a skipped
+ // moment: release the prompt and start the cooldown. Dismissal (credential,
+ // cancel, restarted flow) only releases it. The legacy iframe prompt gets no
+ // listener: there it carries no refusal to act on, and any listener makes GIS
+ // print its FedCM migration warning once per page.
+ const onMoment = isFedCmPromptContext()
+  ? (notification: OneTapPromptMoment) => {
+     if (generation !== oneTapGeneration) return;
+     if (notification.isSkippedMoment()) {
+      oneTapPromptActive = false;
+      recordOneTapRefusal();
+      trackOneTapMetric('skipped', `surface=${surface}`);
+     } else if (notification.isDismissedMoment()) {
+      oneTapPromptActive = false;
+     }
+    }
+  : undefined;
  try {
-  await identity.prompt(notification => {
-   if (generation === oneTapGeneration && notification.isDismissedMoment()) {
-    oneTapPromptActive = false;
-   }
-  });
+  await identity.prompt(onMoment);
  } catch (error) {
   if (generation === oneTapGeneration) oneTapPromptActive = false;
   if (!(error instanceof DOMException && error.name === 'AbortError' && generation !== oneTapGeneration)) {
