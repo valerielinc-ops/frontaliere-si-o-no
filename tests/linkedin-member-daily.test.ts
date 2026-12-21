@@ -731,7 +731,7 @@ describe('member commentary — daily rotation, no views, search keywords', () =
       [{ addressCountry: 'IT', addressLocality: 'Uri' },
         { country: 'IT', location: 'Uri', canton: '' }],
       [{ country: 'CH', addressRegion: 'ZH', addressLocality: 'Winterthur', location: 'Display precedente' },
-        { country: 'CH', location: 'Winterthur, Canton Zurigo', canton: 'ZH' }],
+        { country: 'CH', location: 'Winterthur', canton: 'ZH' }],
       [{ addressCountry: 'CH', addressLocality: 'Lugano', canton: 'TI',
         jobLocation: { address: { addressCountry: 'IT', addressLocality: 'Varese' } } },
         { country: 'IT', location: 'Varese', canton: '' }],
@@ -756,6 +756,36 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     expect(text.split('\n')[0]).toContain('Offerte di lavoro in Berna');
     expect(text).not.toMatch(/Nidvaldo/i);
     expect(text).toContain(JOB_FIXTURE.url);
+  });
+
+  it('normalizes Swiss suffixes before choosing a hook or rendering the location', () => {
+    const vaud = { copyMode: 'codex', hook: 'Lavoro nel Canton Vaud', cta: 'Apri l’offerta' };
+    const ticino = { ...vaud, hook: 'Lavoro in Ticino' };
+    const geo = { country: 'CH', canton: 'TI', location: 'Locarno, Canton Vaud' };
+    const job = { kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url, day: JOB_FIXTURE.dayA };
+    expect(resolveMemberSocialCopy(vaud, geo)).toBeNull();
+    expect(resolveMemberSocialCopy(ticino, geo)).toBe(ticino);
+    expect(resolveMemberJobGeography({
+      addressCountry: 'CH', canton: 'TI', addressRegion: 'VD', addressLocality: geo.location,
+    })).toEqual({ country: 'CH', canton: 'TI', location: 'Locarno' });
+    for (const location of [geo.location, 'Locarno (TI)', 'Locarno, TI', 'Locarno, Tessin']) {
+      const text = buildMemberCommentary({ ...job, ...geo, location, socialCopy: vaud });
+      expect(text.split('\n')[0]).toBe('Offerte di lavoro in Ticino · Tecnico · Locarno');
+      expect(text).not.toMatch(/Vaud|Tessin|\(TI\)|, TI\b/);
+      expect(text).toContain(JOB_FIXTURE.url);
+    }
+    expect(resolveMemberJobGeography({
+      addressCountry: 'CH', canton: 'TI', addressRegion: 'VD', addressLocality: 'Locarno, Vaud',
+    }).location).toBe('Locarno');
+    for (const location of ['Locarno, Lugano', 'Locarno, Uri']) {
+      expect(resolveMemberJobGeography({ addressCountry: 'CH', canton: 'TI', addressLocality: location }).location).toBe(location);
+    }
+    expect(resolveMemberSocialCopy({ ...vaud, hook: 'Lavoro nel Canton Uri' }, {
+      ...geo, location: 'Locarno, Uri',
+    })).toBeNull();
+    expect(resolveJobLocation({
+      addressCountry: 'CH', canton: 'TI', addressLocality: 'Locarno (TI)',
+    })).toBe('Locarno, Canton Ticino');
   });
 
   it('only drops explicit or confirmed Swiss suffixes from a foreign location', () => {

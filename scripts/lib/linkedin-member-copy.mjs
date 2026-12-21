@@ -202,25 +202,25 @@ export function resolveMemberJobGeography(job) {
   const address = job?.jobLocation?.address;
   const country = firstAddressValue(address?.addressCountry, job?.addressCountry, job?.country);
   // Match the site's known-canton resolver: an explicit job canton wins over address fallback.
-  const declaredRegion = firstAddressValue(job?.canton, address?.addressRegion, job?.addressRegion);
+  const addressRegion = firstAddressValue(address?.addressRegion, job?.addressRegion);
+  const declaredRegion = firstAddressValue(job?.canton, addressRegion);
   const reportedCanton = normalizeMemberRegion(declaredRegion.replace(/^canton\s+/i, ''));
   const foreign = country && !isSwissCountry(country);
   const canton = foreign ? '' : reportedCanton;
   const sourceLocality = firstAddressValue(address?.addressLocality, job?.addressLocality, job?.location);
-  // Assembled records can carry a display suffix in addressLocality as well.
-  const locality = foreign ? withoutSwissDisplaySuffix(sourceLocality, reportedCanton) : sourceLocality;
-  const cantonName = CANTON_NAME_BY_CODE[canton];
-  if (!cantonName || [...mentionedCantons(locality)].some(region => regionSupports(region, canton))) {
-    return { location: locality, canton, country };
-  }
-  const regionLabel = canton === 'BASILEA' || canton === 'APPENZELLO'
-    ? cantonName
-    : `Canton ${cantonName}`;
-  return { location: [locality, regionLabel].filter(Boolean).join(', '), canton, country };
+  // Assembled records can carry display suffixes in either locality field.
+  const location = normalizeMemberJobLocation(sourceLocality, reportedCanton, country, addressRegion);
+  return { location, canton, country };
 }
 
 export function resolveJobLocation(job) {
-  return resolveMemberJobGeography(job).location;
+  const { location, canton } = resolveMemberJobGeography(job);
+  const cantonName = CANTON_NAME_BY_CODE[canton];
+  if (!cantonName || [...mentionedCantons(location)].some(region => regionSupports(region, canton))) return location;
+  const regionLabel = canton === 'BASILEA' || canton === 'APPENZELLO'
+    ? cantonName
+    : `Canton ${cantonName}`;
+  return [location, regionLabel].filter(Boolean).join(', ');
 }
 
 export function resolveJobDescription(job) {
@@ -298,7 +298,7 @@ export function buildMemberCommentary(opts = {}) {
   const foreign = kind === 'job' && country && !isSwissCountry(country);
   const rawLocation = String(opts.location || '').trim();
   const reportedCanton = normalizeMemberRegion(opts.canton);
-  const location = foreign ? withoutSwissDisplaySuffix(rawLocation, reportedCanton) : rawLocation;
+  const location = kind === 'job' ? normalizeMemberJobLocation(rawLocation, reportedCanton, country) : rawLocation;
   const canton = foreign ? '' : reportedCanton;
   const company = String(opts.company || '').trim();
   const companyMention = formatCompanyMention(company, opts.organizationUrn);
@@ -482,9 +482,11 @@ function firstAddressValue(...values) {
     .find(Boolean) || '';
 }
 
-// Preserve the locality. A Swiss name as a standalone token can also be the
-// name of a foreign municipality (e.g. Uri, Italy).
-function withoutSwissDisplaySuffix(location, reportedCanton) {
+// A locality such as Uri can also be foreign. Only inspect terminal,
+// delimited markers, and keep the undecorated name as the source locality.
+function normalizeMemberJobLocation(location, reportedCanton, country, addressRegion = '') {
+  const foreign = country && !isSwissCountry(country);
+  const confirmedAddressRegion = normalizeMemberRegion(addressRegion.replace(/^canton\s+/i, ''));
   let display = location;
   for (;;) {
     const [, head, trailing = '', parenthetical = ''] = /^(.*?)(?:,\s*([^,()]+)|\s*\(([^()]+)\))$/.exec(display) || [];
@@ -492,7 +494,12 @@ function withoutSwissDisplaySuffix(location, reportedCanton) {
     const marker = (trailing || parenthetical).trim();
     const explicitCanton = /^canton\s+/i.test(marker);
     const region = normalizeMemberRegion(marker.replace(/^canton\s+/i, ''));
-    if (!isSwissCountry(marker) && !(region && (explicitCanton || region === reportedCanton))) return display;
+    const removeCountry = isSwissCountry(marker) && Boolean(country || reportedCanton);
+    const confirmed = region && (region === confirmedAddressRegion || region === reportedCanton ||
+      (!foreign && reportedCanton && (regionSupports(reportedCanton, region) || regionSupports(region, reportedCanton))));
+    const explicitCode = !foreign && reportedCanton && /^[A-Z]{2}$/.test(marker);
+    const removeCanton = region && (explicitCanton || confirmed || explicitCode) && (foreign || reportedCanton);
+    if (!removeCountry && !removeCanton) return display;
     display = head.trim();
   }
 }
@@ -520,10 +527,13 @@ export function resolveMemberSocialCopy(copy, {
   swiss = hasSwissLocation(canton, location, country),
 } = {}) {
   if (!isGeneratedSocialCopyMode(copy?.copyMode)) return copy;
-  const evidence = kind === 'article' ? `${title} ${excerpt} ${location}` : location;
-  const provenCantons = mentionedCantons(evidence);
   const cantonCode = normalizeMemberRegion(canton);
-  if (cantonCode) provenCantons.add(cantonCode);
+  const place = kind === 'job' ? normalizeMemberJobLocation(location, cantonCode, country) : location;
+  const evidence = kind === 'article' ? `${title} ${excerpt} ${place}` : place;
+  const provenCantons = kind === 'job' && cantonCode
+    ? new Set([cantonCode])
+    : mentionedCantons(evidence);
+  if (cantonCode && kind === 'article') provenCantons.add(cantonCode);
   const evidenceText = normalizeSwissTargetLocationText(evidence);
 
   for (const block of [copy.hook, copy.cta]) {
@@ -542,7 +552,7 @@ export function resolveMemberSocialCopy(copy, {
     if (normalizedLocality && kind === 'job' && country && !isSwissCountry(country)) return null;
     if (normalizedLocality && !normalizeMemberRegion(locality) &&
       !(` ${evidenceText} `).includes(` ${normalizedLocality} `) &&
-      !(location && sameSwissLocalityLabel(location, locality, cantonCode))) return null;
+      !(place && sameSwissLocalityLabel(place, locality, cantonCode))) return null;
   }
   return copy;
 }
