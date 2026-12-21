@@ -72,7 +72,8 @@ import {
   inferArticleLocation,
   resolveJobCompany,
   resolveJobDescription,
-  resolveJobLocation,
+  resolveMemberJobGeography,
+  resolveMemberSocialCopy,
   resolveOrganizationUrn,
 } from './lib/linkedin-member-copy.mjs';
 import { fetchPageOg, uploadLinkedInImage } from './lib/linkedin-member-media.mjs';
@@ -265,9 +266,9 @@ async function main() {
     const title = job
       ? [jobTitle, company].filter(Boolean).join(' — ')
       : pick.title || pick.slug.replace(/-/g, ' ');
-    const location = job
-      ? resolveJobLocation(job)
-      : inferArticleLocation({ title, path: pick.path });
+    const { location, canton, country } = job
+      ? resolveMemberJobGeography(job)
+      : { location: inferArticleLocation({ title, path: pick.path }), canton: '', country: '' };
 
     // Live page OG: excerpt for the body + og:image for the card thumbnail.
     // Posts API does not scrape OG; without a thumbnail URN the card is text-only.
@@ -275,7 +276,7 @@ async function main() {
     const excerpt =
       slot.kind === 'job' ? resolveJobDescription(job) : pageMeta.ogDescription;
 
-    const socialCopy = await selectSocialCopyForPublish({
+    const selectedCopy = await selectSocialCopyForPublish({
       pack: SOCIAL_COPY_PACK,
       channel: 'linkedin',
       kind: slot.kind,
@@ -284,6 +285,13 @@ async function main() {
       allowExperimentExposure: !dryRun,
       dryRun,
     });
+    const socialCopy = resolveMemberSocialCopy(selectedCopy, { kind: slot.kind, location, canton, country, title, excerpt });
+    if (socialCopy !== selectedCopy) {
+      await releaseUnpublishedSocialCopyAssignmentBestEffort(selectedCopy, {
+        reason: 'LinkedIn copy geography not supported by the selected content',
+        onFailure: (err) => console.error(`⚠️  Could not release incompatible LinkedIn copy for ${pick.slug}: ${err.message}`),
+      });
+    }
     let reservedCopy = socialCopy;
     let deliveryAttempted = false;
     try {
@@ -301,7 +309,8 @@ async function main() {
       company,
       organizationUrn: resolveOrganizationUrn(job),
       location,
-      canton: job?.canton || '',
+      canton,
+      country,
       socialCopy,
     });
 

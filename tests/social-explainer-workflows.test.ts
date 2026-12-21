@@ -353,10 +353,12 @@ describe('social-explainer-video.yml', () => {
     expect((qa as { with?: { path?: string } }).with?.path).toContain('*-qa.json');
   });
 
-  it('uploads the proof artifact (mp4, cover, script) when it did not queue', () => {
+  it('uploads the dry proof artifact with the generated captions when it did not queue', () => {
     const upload = step('social-explainer-video.yml', /Upload the proof artifact/);
     expect(upload.if).toContain("env.SOCIAL_EXPLAINER_LIVE != 'true'");
     expect(upload.uses).toMatch(/^actions\/upload-artifact@/);
+    expect((upload as Step & { with?: { path?: string } }).with?.path).toBe('${{ runner.temp }}/social-explainer');
+    expect(read('scripts/post-social-explainer.mjs')).toContain("path.join(outDir, 'captions.json')");
   });
 });
 

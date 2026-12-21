@@ -493,6 +493,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
           SOURCE_SHA: ${{ inputs.source_sha }}
           RECOVERY_REASON: ${{ needs.resolve-publish-plan.outputs.recovery_reason || 'legacy-publish-contract' }}
         run: |
@@ -500,6 +501,7 @@ jobs:
           node scripts/ci/deploy-rearm-request.mjs \
             --reason "$RECOVERY_REASON" \
             --source-run-id "$SOURCE_RUN_ID" \
+            --source-run-attempt "$SOURCE_RUN_ATTEMPT" \
             --source-sha "$SOURCE_SHA"
 
   # Commit statuses are the durable idempotency ledger. The source artifacts

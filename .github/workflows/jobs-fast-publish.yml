@@ -192,6 +192,7 @@ jobs:
           JOBS_FAST_DIST_DIR: ${{ runner.temp }}/jobs-fast-dist
           JOBS_FAST_PARITY_ARTIFACT_DIR: ${{ runner.temp }}/jobs-fast-parity
           JOBS_FAST_PRIORITY_FILE: ${{ runner.temp }}/jobs-fast-priority.json
+          JOBS_FAST_HISTORY_CAP_MARKER: ${{ runner.temp }}/jobs-fast-history-cap-required
           ASSET_CDN: 'https://cdn.frontaliereticino.ch'
           STATIC_BUILD_ID_META: ${{ vars.STATIC_BUILD_ID_META == 'off' && 'off' || '' }}
         run: |
@@ -217,15 +218,23 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          marker="$RUNNER_TEMP/section-tree-layout-preflight-required"
-          if [ ! -f "$marker" ]; then
-            echo '[jobs-fast] publish failed without a section layout preflight request.'
-            exit 0
+          section_marker="$RUNNER_TEMP/section-tree-layout-preflight-required"
+          history_cap_marker="$RUNNER_TEMP/jobs-fast-history-cap-required"
+          if [ -f "$history_cap_marker" ]; then
+            echo '[jobs-fast] queuing full deploy recovery: jobs-fast-history-cap-recovery'
+            node scripts/ci/deploy-rearm-request.mjs \
+              --reason jobs-fast-history-cap-recovery \
+              --source-run-id "$GITHUB_RUN_ID" \
+              --source-sha "$GITHUB_SHA"
+          elif [ -f "$section_marker" ]; then
+            echo '[jobs-fast] queuing full deploy recovery: section-tree-layout-preflight-required'
+            node scripts/ci/deploy-rearm-request.mjs \
+              --reason section-tree-layout-preflight-required \
+              --source-run-id "$GITHUB_RUN_ID" \
+              --source-sha "$GITHUB_SHA"
+          else
+            echo '[jobs-fast] publish failed without a full-deploy recovery request.'
           fi
-          node scripts/ci/deploy-rearm-request.mjs \
-            --reason section-tree-layout-preflight-required \
-            --source-run-id "$GITHUB_RUN_ID" \
-            --source-sha "$GITHUB_SHA"
 
       - name: Fast publish first-party asset validation failed
         if: always() && steps.fast-publish.outcome == 'failure' && steps.fast-publish.outputs.failure_code == 'first-party-asset-unavailable'
@@ -236,7 +245,7 @@ jobs:
       - name: Preserve fast publish failure
         if: always() && steps.fast-publish.outcome == 'failure' && steps.fast-publish.outputs.failure_code != 'first-party-asset-unavailable'
         run: |
-          echo '::error::The fast publisher failed. Any section tree preflight request was queued for the full cross-locale deploy.'
+          echo '::error::The fast publisher failed. Any section-tree preflight or history-cap recovery request was queued for the full cross-locale deploy.'
           exit 1
 
       - name: Confirm live offer publication

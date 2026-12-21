@@ -502,7 +502,7 @@ video. The creative variant is `explainer-v1`. Rollback is `SOCIAL_EXPLAINER_MOD
   explicit error in `live` and in the workflow's `dry` runs (the fixture voice exists only in tests and with
   `--allow-fixture-voice`, refused when `SOCIAL_EXPLAINER_LIVE=true`). Level 2, before the upload and the queue:
   a result with a fixture voice or provider, without a passed re-transcription in its checks, or without
-  `aiDisclosureInVideo: true` is refused. `aiDisclosureInVideo` travels in the queue entry and in the slot
+  the expected `aiDisclosureInVideo` value is refused. `aiDisclosureInVideo` travels in the queue entry and in the slot
   record for the story flow. Code: `scripts/lib/social-explainer-voice-guard.mjs`.
 - **Stories.** Every video also goes out as a story (60 s): at most 145 spoken words, set in one file
   (`scripts/lib/social-explainer-limits.json`). With Remote Config `SOCIAL_STORY_MODE` (`off` | `dry` |
@@ -546,9 +546,10 @@ video. The creative variant is `explainer-v1`. Rollback is `SOCIAL_EXPLAINER_MOD
   `meaning.json` of the proof artifact and in the slot record.
 - **No slide fallback.** A video that cannot be built raises one deduplicated
   issue and is retried by the recovery cron; the slides are not published instead.
-- **Disclosure.** The video carries a synthetic voice: the robot switches on each
-  platform's AI-generated-content label before publishing and the caption says
-  «Voce sintetica». The `social-explainer-script` and robot details are in
+- **Disclosure.** `SOCIAL_AI_LABEL_MODE` defaults to `on`. With `off`, a Cedar video
+  omits the AI line and «Voce sintetica» in its caption. Supertonic keeps the
+  declaration required by its licence. The proof artifact includes both captions
+  in `captions.json`. Enable `off` after verifying robot support. Robot details are in
   `scripts/social-robot/README.md`.
 - **Measurement.** Ledger rows and queue video metadata carry `creativeVariant:
   explainer-v1`; the UTM content is `explainer-v1--<id>`. The GA4 copy-pack
