@@ -90,6 +90,19 @@ describe('WhatsNewModal', () => {
     expect(container.querySelector('a[href*="/2026-09-14/"]')).toHaveAttribute('href', href);
   });
 
+  it.each([
+    ['it', '/calcola-stipendio/'],
+    ['en', '/en/calculate-salary/'],
+    ['de', '/de/gehalt-berechnen/'],
+    ['fr', '/fr/calculer-salaire/'],
+  ] as const)('links the withholding note to the dedicated calculator in %s', async (locale, href) => {
+    await ensureLocaleLoaded(locale);
+    setLocale(locale);
+    await loadNamespaceTranslations('whatsnew');
+    const { container } = render(<WhatsNewModal open={true} onClose={vi.fn()} />);
+    expect(container.querySelector(`a[href="${href}"]`)).toBeInTheDocument();
+  });
+
   it('renders nothing when open=false', () => {
     const { container } = render(<WhatsNewModal open={false} onClose={vi.fn()} />);
     expect(container.innerHTML).toBe('');

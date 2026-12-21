@@ -15876,12 +15876,13 @@ ${staticAnalyticsHtml}
  for (const slug of expiredSlugs) {
   const scopedRoutes = expiredArchiveOwners.pathScopedRoutes(slug);
   if (scopedRoutes.length === 0) {
-   const owner = expiredBySlug.get(slug) ?? archiveOverflow.get(slug);
+   // Keep overflow payloads on disk until their individual render slot.
+   const owner = expiredBySlug.get(slug);
    expiredSweepTasks.push({
     slug,
     owner,
     pathScoped: false,
-    blocked: !owner && expiredArchiveOwners.hasClaim(slug),
+    blocked: !owner && !archiveOverflow.has(slug) && expiredArchiveOwners.hasClaim(slug),
    });
    continue;
   }
@@ -16082,7 +16083,9 @@ ${staticAnalyticsHtml}
   await drainExpiredSweepSlot(expiredSlugIndex);
   continue;
  }
- const expiredRouteOwner = sweepTask.owner;
+ const expiredRouteOwner = sweepTask.owner ?? (sweepTask.pathScoped ? undefined : archiveOverflow.get(slug));
+ // The task queue has no further readers of this payload after dispatch.
+ sweepTask.owner = undefined;
  const trackedPaths = tracking[slug];
  const routeAwarePaths = sweepTask.routePaths ? { ...sweepTask.routePaths } : { ...trackedPaths };
  for (const locale of localeList) {
