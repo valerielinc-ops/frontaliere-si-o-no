@@ -101,6 +101,58 @@ describe('Tertianum route locality stays bound to the detail title and official 
     });
   });
 
+  it('corroborates a non-primary postal code with the exact indexed locality and canton', () => {
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Winterthur-Pflegefachfrau-Z%C3%BCri-8408/1234567/',
+      'Pflegefachfrau',
+    )).toMatchObject({ city: 'Winterthur', canton: 'ZH', postalCode: '8408' });
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Horgen-Pflegefachfrau-ZH-8408/1234567/',
+      'Pflegefachfrau',
+    )).toBeNull();
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Winterthur-Pflegefachfrau-SG-8408/1234567/',
+      'Pflegefachfrau',
+    )).toBeNull();
+  });
+
+  it('requires the exact source locality when a postal code is shared', () => {
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Luzern-Pflegefachfrau-LU-6005/1234567/',
+      'Pflegefachfrau',
+    )).toMatchObject({ city: 'Luzern', canton: 'LU', postalCode: '6005' });
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Horgen-Pflegefachfrau-LU-6005/1234567/',
+      'Pflegefachfrau',
+    )).toBeNull();
+  });
+
+  it.each([true, false])('requires detail evidence for a qualified postal locality (present: %s)', async (hasLocality) => {
+    const title = 'Assistant de soins';
+    const url = 'https://jobs.tertianum.ch/job/Nendaz-Assistant-de-soins-VS-1994/1234567/';
+    const sitemap = `<urlset><url><loc>${url}</loc></url></urlset>`;
+    const html = detailHtml(title).replace('Source description text.', hasLocality ? 'Poste situé à Aproz.' : 'Poste situé à Sion.');
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, { [url]: html })));
+
+    if (hasLocality) {
+      await expect(fetchAllTertianumJobs()).resolves.toMatchObject([{
+        addressLocality: 'Aproz (Nendaz)', canton: 'VS', postalCode: '1994',
+      }]);
+    } else {
+      await expect(fetchAllTertianumJobs()).rejects.toThrow(/locality\/postal evidence/);
+    }
+  });
+
+  it('decodes XML apostrophes in sitemap URLs before matching the detail title', async () => {
+    const title = "Responsable d'unité";
+    const url = "https://jobs.tertianum.ch/job/Montreux-Responsable-d'unit%C3%A9-VD-1820/1234567/";
+    const sitemap = `<urlset><url><loc>${url.replace("'", '&apos;')}</loc></url></urlset>`;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, {
+      [url]: detailHtml(title),
+    })));
+    await expect(fetchAllTertianumJobs()).resolves.toMatchObject([{ addressLocality: 'Montreux', canton: 'VD' }]);
+  });
+
   it('matches the exact multi-hyphen detail title before choosing the city boundary', () => {
     expect(parseTertianumUrlMetadata(
       'https://jobs.tertianum.ch/job/Horgen-Directeur-de-projet-clinique-ZH-8810/1234567/',

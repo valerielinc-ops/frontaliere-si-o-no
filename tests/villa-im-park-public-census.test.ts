@@ -25,7 +25,7 @@ import {
   matchesVillaImParkPosting,
 } from '../scripts/lib/villa-im-park-job-parser.mjs';
 import { createSmnClinicParser } from '../scripts/lib/smn-clinic-job-parser.mjs';
-import { fetchCompleteSwissMedicalNetworkBoardCensus } from '../scripts/lib/swiss-medical-network-public-board.mjs';
+import { fetchCompleteSwissMedicalNetworkBoardCensus, normalizeSwissMedicalNetworkEmploymentType, parseSwissMedicalNetworkPublicPostingDetail } from '../scripts/lib/swiss-medical-network-public-board.mjs';
 import { isDedicatedClinicOwnedPosting } from '../scripts/update-swiss-medical-network-jobs.mjs';
 import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 
@@ -161,19 +161,19 @@ function installCensuses(first: Map<string, string>, second = first, details = n
 }
 
 describe('Villa im Park official board census', () => {
-  it('preflights a finite union of official pager URLs before accepting the full board', async () => {
+  it.each([16, 17])('preflights a rolling window of official pager URLs for a %i-page board', async (last) => {
     const makePages = () => {
       const pages = new Map<string, string>();
-      for (let current = 1; current <= 16; current += 1) {
+      for (let current = 1; current <= last; current += 1) {
         const visiblePages = current === 1
-          ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 16]
+          ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, last]
           : current === 10
-            ? [7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
-            : [...new Set([current, 16])];
+            ? [7, 8, 9, 10, 11, 12, 13, 14, 15, last]
+            : [...new Set([current, last])];
         pages.set(new URL(boardPageUrl(current)).pathname, page({
           current,
-          last: 16,
-          total: 16,
+          last,
+          total: last,
           cards: [card({ id: `10${current}`, hospital: 'Privatklinik Bethanien' })],
           visiblePages,
         }));
@@ -185,9 +185,10 @@ describe('Villa im Park official board census', () => {
     const jobs = await fetchAllVillaImParkJobs();
 
     expect(jobs).toEqual([]);
-    expect(source.calls.slice(0, 2).map(({ url }) => url)).toEqual([boardPageUrl(1), boardPageUrl(10)]);
-    expect(new Set(source.calls.map(({ url }) => new URL(url).pathname)).size).toBe(16);
-    expect(source.calls).toHaveLength(32);
+    const probes = last === 17 ? [1, 10, 15] : [1, 10];
+    expect(source.calls.slice(0, probes.length).map(({ url }) => url)).toEqual(probes.map(boardPageUrl));
+    expect(new Set(source.calls.map(({ url }) => new URL(url).pathname)).size).toBe(last);
+    expect(source.calls).toHaveLength(last * 2);
   });
 
   it('stamps a zero only after two complete identical path-only censuses', async () => {
@@ -250,6 +251,29 @@ describe('Villa im Park official board census', () => {
     });
     expect(source.calls.at(-1)?.url).toBe(villaDetailUrl);
     expect(source.calls.every(({ url }) => new URL(url).hostname !== 'api.smartrecruiters.com')).toBe(true);
+  });
+
+  it('decodes French full-time and repairs transposed address fields only with matching board evidence', () => {
+    const html = detailHtml()
+      .replace('FULL_TIME', 'Temps complet')
+      .replace('itemprop="postalCode">4852', 'itemprop="postalCode">Rothrist')
+      .replace('itemprop="addressLocality">Rothrist', 'itemprop="addressLocality">4852');
+    const posting = { id: '1001', location: 'Rothrist', title: 'Dipl. Pflegefachperson' };
+    expect(parseSwissMedicalNetworkPublicPostingDetail(html, posting)).toMatchObject({
+      employmentType: 'FULL_TIME', addressLocality: 'Rothrist', postalCode: '4852',
+    });
+    expect(parseSwissMedicalNetworkPublicPostingDetail(html, { ...posting, location: '4852' }))
+      .toMatchObject({ addressLocality: 'Rothrist', postalCode: '4852' });
+    expect(() => parseSwissMedicalNetworkPublicPostingDetail(html, { ...posting, location: 'Zürich' }))
+      .toThrow(/incomplete PostalAddress/);
+    expect(() => parseSwissMedicalNetworkPublicPostingDetail(html.replace('addressRegion" content="AG', 'addressRegion" content="ZH'), posting))
+      .toThrow(/incomplete PostalAddress/);
+  });
+
+  it('recognizes stated internships and contractor work without guessing a generic contract type', () => {
+    expect(normalizeSwissMedicalNetworkEmploymentType('Stage')).toBe('INTERN');
+    expect(normalizeSwissMedicalNetworkEmploymentType('Werkvertrag')).toBe('CONTRACTOR');
+    expect(normalizeSwissMedicalNetworkEmploymentType('Contrat')).toBe('');
   });
 
   it('normalizes embedded line breaks in official card and JobPosting titles before comparing them', async () => {

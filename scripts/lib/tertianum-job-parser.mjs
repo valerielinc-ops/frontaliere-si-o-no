@@ -39,9 +39,11 @@ import { successFactorsPostingDateFields } from './ats-clients/successfactors-cl
  * Implements the 4 exports required by the standard crawler template.
  */
 import { createHash } from 'node:crypto';
+import { decode as decodeXmlEntities } from 'html-entities';
 import SWISS_LOCALITY_POSTAL_CODES from '../../data/swiss-locality-postal-codes.json' with { type: 'json' };
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripScriptsAndStyles } from './crawler-template.mjs';
+import { resolveSwissPostalCodePlace } from './swiss-locality-directory.mjs';
 import { readAllAttr, readAttr, readMetaContent, readTagByAttr } from './html-attr.mjs';
 import {
   fetchHtml,
@@ -72,10 +74,10 @@ export function parseTertianumSitemap(xml = '') {
   const re = /<loc>\s*(https?:\/\/jobs\.tertianum\.ch\/job\/[^<\s]+)\s*<\/loc>/gi;
   let m;
   while ((m = re.exec(xml)) !== null) {
-    const url = m[1].trim();
-    const idMatch = url.match(/\/(\d{6,})\/?$/);
-    if (!idMatch) throw new Error('Tertianum sitemap contains an unidentifiable job route');
-    out.push({ url, jobId: idMatch[1] });
+    const url = decodeXmlEntities(m[1], { level: 'xml', scope: 'strict' });
+    const route = parseTertianumRoute(url);
+    if (!route) throw new Error('Tertianum sitemap contains an unidentifiable job route');
+    out.push({ url, jobId: route.jobId });
   }
   return out;
 }
@@ -151,19 +153,16 @@ for (const [canton, localities] of Object.entries(SWISS_LOCALITY_POSTAL_CODES.ca
   }
 }
 
-// Tertianum uses the Swiss Post city-wide postal alias 3000 for Bern in some
-// career routes; the locality registry's municipality entry starts at 3004.
-// Keep this exact source pair explicit rather than inferring from a 30xx prefix.
-const bernPostalCodes = localityPostalsByKey.get(normalizeLocationKey('Bern'));
-if (bernPostalCodes) {
-  bernPostalCodes.set('3000', new Set([...(bernPostalCodes.get('3000') || []), 'BE']));
-}
-
-// Swiss Post assigns 8053 to Zürich, but the locality registry omits this city-district postal code.
-// Keep the exact source route pair explicit rather than accepting a postal prefix or city fallback.
-const zurichPostalCodes = localityPostalsByKey.get(normalizeLocationKey('Zürich'));
-if (zurichPostalCodes) {
-  zurichPostalCodes.set('8053', new Set([...(zurichPostalCodes.get('8053') || []), 'ZH']));
+// Exact postal pairs absent from the representative locality index.
+// 6005 is shared by Luzern and St. Niklausen LU in the official directory,
+// so it cannot be recovered from the unique postal-code index either.
+for (const [locality, postalCode, canton] of [
+  ['Bern', '3000', 'BE'],
+  ['Zürich', '8053', 'ZH'],
+  ['Luzern', '6005', 'LU'],
+]) {
+  const postals = localityPostalsByKey.get(normalizeLocationKey(locality));
+  if (postals) postals.set(postalCode, new Set([...(postals.get(postalCode) || []), canton]));
 }
 
 function parseTertianumRoute(url = '') {
@@ -202,16 +201,30 @@ function canonicalRouteCity(rawCity = '') {
   return { city: canonical, lookupKey };
 }
 
-function resolveTertianumAddress(city, routeRegion, postalCode) {
+function resolveTertianumAddress(city, routeRegion, postalCode, description = '') {
   const region = routeCantonForLabel(routeRegion);
   if (!region.recognized || !/^\d{4}$/.test(postalCode)) return null;
   const normalizedCity = canonicalRouteCity(city);
   if (!normalizedCity) return null;
 
-  const exactPostalCodes = localityPostalsByKey.get(normalizedCity.lookupKey)?.get(postalCode) || new Set();
-  // A postal prefix can identify a canton, but it cannot attest that this
-  // municipality owns that postal code. Require the exact official pair first.
-  const candidates = [...exactPostalCodes].filter((code) => !region.canton || code === region.canton);
+  const exactCantons = new Set(localityPostalsByKey.get(normalizedCity.lookupKey)?.get(postalCode));
+  // The locality directory keeps a representative postal code per locality.
+  // Validate additional codes only when the official inverse index gives
+  // the same locality and the source region agrees with the result.
+  const postalPlace = resolveSwissPostalCodePlace(postalCode);
+  if (postalPlace && normalizeLocationKey(postalPlace.locality) === normalizedCity.lookupKey) {
+    exactCantons.add(postalPlace.canton);
+  }
+  const qualifiedPlace = postalPlace?.locality.match(/^(.+?) \(([^()]+)\)$/u);
+  if (exactCantons.size === 0 && qualifiedPlace
+      && (!region.canton || region.canton === postalPlace.canton)
+      && normalizeLocationKey(qualifiedPlace[2]) === normalizedCity.lookupKey
+      && ` ${normalizeLocationKey(description)} `.includes(` ${normalizeLocationKey(qualifiedPlace[1])} `)) {
+    // The source route can name the qualifier while the detail names the
+    // actual postal locality. Require both names before emitting its address.
+    return { city: postalPlace.locality, canton: postalPlace.canton, postalCode };
+  }
+  const candidates = [...exactCantons].filter((code) => !region.canton || code === region.canton);
   if (candidates.length !== 1) return null;
   return { city: normalizedCity.city, canton: candidates[0], postalCode };
 }
@@ -344,7 +357,7 @@ export async function fetchAllTertianumJobs() {
       await new Promise((resolve) => setTimeout(resolve, DETAIL_DELAY_MS));
       continue;
     }
-    const urlMeta = resolveTertianumAddress(match.city, match.routeRegion, match.postalCode);
+    const urlMeta = resolveTertianumAddress(match.city, match.routeRegion, match.postalCode, detail?.descriptionText);
     if (!urlMeta) {
       throw new Error(`Tertianum detail locality/postal evidence could not be reconciled for job ${listing.jobId}`);
     }
