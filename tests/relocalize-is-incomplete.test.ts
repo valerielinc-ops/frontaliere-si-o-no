@@ -6,6 +6,8 @@ import {
   reconcileRetranslationState,
 } from '../scripts/relocalize-pending-jobs.mjs';
 
+import { classifyRetranslation } from '../scripts/lib/translation-incomplete.mjs';
+
 const MIN_DESC = 'x'.repeat(120);
 
 function makeJob(overrides: Record<string, unknown> = {}) {
@@ -29,6 +31,38 @@ function makeJob(overrides: Record<string, unknown> = {}) {
   };
 }
 
+describe('Italian title repair evidence from published job titles', () => {
+  it.each([
+    [54, 'fr', 'Ingénieur en gestion de données industrielles (H/F)',
+      'Industrial Data Management Engineer (H/F)', 'Industrial Data Management Engineer (H/F)', true],
+    [59, 'de', 'Produktmanager (m/w/d) Berufliche Vorsorge Teilzeit / Vollzeit',
+      'Produktmanager (m/w/d) Berufliche previdenza Teilzeit / Vollzeit',
+      'Product Manager (m/f/d) Professional pension provision part-time / full-time', true],
+    [11, 'en', 'Talent Marketing Partner (18 month contract)',
+      'Talent Marketing Partner (18 mesi)', 'Talent Marketing Partner (18 month contract)', false],
+    [41, 'en', 'IT Process Manager (w/m/d) 80-100%',
+      'IT Process Manager (m/f/d) 80-100%', 'IT Process Manager (w/m/d) 80-100%', false],
+    [42, 'en', '(Senior Associate) Marketing Technology Lead',
+      '(Associato Senior) Marketing Technology Lead', '(Senior Associate) Marketing Technology Lead', false],
+  ])('classifies the Italian slot of sample %i', (_sample, sourceLang, title, italian, english, pending) => {
+    const job = makeJob({
+      sourceLang,
+      title,
+      titleByLocale: {
+        de: 'Empfang und Bueroassistenz',
+        fr: 'Assistant accueil et bureau',
+        [sourceLang as string]: title,
+        it: italian,
+        en: english,
+      },
+    });
+    classifyRetranslation(job);
+    const locales = (job as typeof job & { needsRetranslationLocales: string[] }).needsRetranslationLocales;
+    expect(locales.includes('it')).toBe(pending);
+    expect(job).toMatchObject({ needsRetranslation: pending });
+  });
+});
+
 describe('isIncomplete – per-slot title verdict (S3: no cross-locale escape hatch)', () => {
   it('flags a source-copy slot even when the other non-source locales differ', () => {
     // This test used to assert the OPPOSITE, and it encoded the defect.
@@ -46,6 +80,27 @@ describe('isIncomplete – per-slot title verdict (S3: no cross-locale escape ha
     // give-up test below.
     const job = makeJob();
     expect(isIncomplete(job)).toBe(true);
+  });
+
+  it('classifies only the defective locale and keeps the corrected verdict on replay', () => {
+    const job = {
+      ...makeJob({
+        titleByLocale: {
+          it: 'Front Desk & Office Support',
+          en: 'Front Desk & Office Support',
+          de: 'Empfang und Bueroassistenz',
+          fr: 'Assistant accueil et bureau',
+        },
+      }),
+      needsRetranslation: true,
+    };
+    classifyRetranslation(job);
+    expect(job).toMatchObject({ needsRetranslation: true, needsRetranslationLocales: ['en'] });
+
+    job.titleByLocale.en = 'Front Desk Assistant';
+    classifyRetranslation(job);
+    classifyRetranslation(job);
+    expect(job).toMatchObject({ needsRetranslation: false, needsRetranslationLocales: [] });
   });
 
   it('bounds the cost of a title no translator can improve (give-up after 3 attempts)', () => {

@@ -22,7 +22,7 @@ import {
   normalizeJobLocale,
   sourceLocaleTextCandidates,
   sourceLocaleTextForTranslation,
-  titleLooksUntranslated,
+  titleLooksUntranslatedForRepair,
 } from './job-locale-utils.mjs';
 import { normalizeForLengthComparison } from './dedicated-crawler-common.mjs';
 import { detectLanguageWithConfidence } from './detect-language.mjs';
@@ -50,9 +50,9 @@ function containsMojibake(value) {
 
 /**
  * Check if a job has incomplete locale coverage.
- * Returns true if any locale is missing an adequate title or description.
+ * Yield each incomplete locale once, in publication order.
  */
-export function isIncomplete(job) {
+function* incompleteLocales(job) {
   const dbl = job.descriptionByLocale || {};
   const tbl = job.titleByLocale || {};
   const srcLang = normalizeJobLocale(job.sourceLang) || 'it';
@@ -67,7 +67,7 @@ export function isIncomplete(job) {
   // crawler slices. A title/description-only check lets malformed bullets
   // survive every completeness pass, so inspect the complete visible tree.
   if (containsMojibake(job.requirements)
-    || containsMojibake(job.requirementsByLocale)) return true;
+    || containsMojibake(job.requirementsByLocale)) yield null;
 
   // Source locale 85% guard: if the source locale copy has lost significant content
   // compared to the authoritative base, the job needs reprocessing.
@@ -75,14 +75,17 @@ export function isIncomplete(job) {
   // Threshold 0.55: crawlers often clean raw descriptions (strip recruitment blurbs,
   // PDF links, footer text) so dbl[srcLang] is naturally 20-35% shorter than
   // job.description. Only flag when >45% of content is genuinely missing.
+  let sourceDescriptionTruncated = false;
   if (baseDesc.length >= 120 && (baseDesc.match(/<[^>]+>/g) || []).length <= 10) {
     const currentSrc = (dbl[srcLang] || '').trim();
     if (currentSrc) {
       const normBase = normalizeForLengthComparison(baseDesc);
       const normSrc = normalizeForLengthComparison(currentSrc);
-      if (normSrc.length / Math.max(1, normBase.length) < 0.55) return true;
+      sourceDescriptionTruncated = normSrc.length / Math.max(1, normBase.length) < 0.55;
     }
   }
+
+  if (sourceDescriptionTruncated && !LOCALES.includes(srcLang)) yield null;
 
   // Repetition profiles of the texts a slot was translated from, built once per
   // job: the crawled description and the source-locale slot (see below).
@@ -91,16 +94,26 @@ export function isIncomplete(job) {
   const profileOf = (text) => (text ? repetitionProfile(text) : null);
 
   for (const locale of LOCALES) {
+    if (locale === srcLang && sourceDescriptionTruncated) {
+      yield locale;
+      continue;
+    }
     const title = (tbl[locale] || '').trim();
     const desc = (dbl[locale] || '').trim();
 
     // Missing or too short
-    if (title.length < MIN_TITLE_CHARS || desc.length < MIN_DESC_CHARS) return true;
+    if (title.length < MIN_TITLE_CHARS || desc.length < MIN_DESC_CHARS) {
+      yield locale;
+      continue;
+    }
 
     // A visible locale slot with malformed UTF-8 must be regenerated even if
     // it otherwise has plausible length, language and structure. This catches
     // fossilized provider output that predates the publish-time repair.
-    if (hasMojibake(title) || hasMojibake(desc)) return true;
+    if (hasMojibake(title) || hasMojibake(desc)) {
+      yield locale;
+      continue;
+    }
 
     // A slot holding a model's answer ABOUT the request instead of the text:
     // a refusal («Sorry, I can't help with that.»), a request for the input
@@ -112,7 +125,10 @@ export function isIncomplete(job) {
     // repair. Judged against the crawled text: wording the source itself
     // carries is not a meta-response. Titles also get the reasoning/prompt-echo
     // check of the descriptions below («<think> Okay, let's tackle…»).
-    if (isModelMetaAnswer(title, job.title || '')) return true;
+    if (isModelMetaAnswer(title, job.title || '')) {
+      yield locale;
+      continue;
+    }
 
     // A slot holding an AI model's reasoning or an echo of its prompt instead
     // of the ad (formatter leak, then translated into every locale — 11 jobs /
@@ -122,7 +138,10 @@ export function isIncomplete(job) {
     // Checked on every slot, source included: the forced relocalization resets
     // the source slot from the crawled description and retranslates from it.
     // Same predicate as the title above: reasoning leak or meta-response.
-    if (isModelMetaAnswer(desc, baseDesc)) return true;
+    if (isModelMetaAnswer(desc, baseDesc)) {
+      yield locale;
+      continue;
+    }
 
     // A slot where the translator fell into a repetition loop
     // («Risk-Lights-Lights-Lights-…», 181 jobs / 284 slots on 2026-09-29), judged
@@ -134,7 +153,10 @@ export function isIncomplete(job) {
     if (baseProfile === undefined) baseProfile = profileOf(baseDesc);
     if (sourceSlotProfile === undefined) sourceSlotProfile = profileOf((dbl[srcLang] || '').trim());
     const references = locale === srcLang ? [baseProfile] : [sourceSlotProfile, baseProfile];
-    if (detectDegenerateRepetition(desc, { references })) return true;
+    if (detectDegenerateRepetition(desc, { references })) {
+      yield locale;
+      continue;
+    }
 
     // Title still in a language that is not `locale`.
     //
@@ -165,7 +187,8 @@ export function isIncomplete(job) {
     // improve are absorbed by the existing give-up valve
     // (MAX_RETRANSLATION_ATTEMPTS → `localeMismatchSuppressed`).
     if (locale !== titleSrcLang && title) {
-      const verdict = titleLooksUntranslated({
+      const verdict = titleLooksUntranslatedForRepair({
+        englishTitle: tbl.en,
         title,
         sourceTitle: (tbl[titleSrcLang] || job.title || '').trim(),
         sourceLang: titleSrcLang,
@@ -173,19 +196,28 @@ export function isIncomplete(job) {
         company: job.company || '',
         location: job.addressLocality || job.location || '',
       });
-      if (verdict.untranslated) return true;
+      if (verdict.untranslated) {
+        yield locale;
+        continue;
+      }
     }
 
     // Description identical to source (not translated). Compare both the
     // canonical source-locale slot and the legacy `description` field: crawlers
     // can preserve different whitespace/HTML encoding in those two fields.
-    if (locale !== srcLang && sourceDescriptions.some((source) => isDescriptionSourceCopy(desc, source))) return true;
+    if (locale !== srcLang && sourceDescriptions.some((source) => isDescriptionSourceCopy(desc, source))) {
+      yield locale;
+      continue;
+    }
 
     // A source list that disappeared from a saved locale is a translation
     // defect even when the flattened text is long enough and not a byte-copy.
     // Keep this in the selector so fossil slots without needsRetranslation are
     // queued for repair instead of waiting for a crawler to touch them again.
-    if (locale !== srcLang && isStructureFlattenedCopy(sourceStructureDesc, desc)) return true;
+    if (locale !== srcLang && isStructureFlattenedCopy(sourceStructureDesc, desc)) {
+      yield locale;
+      continue;
+    }
 
     // Cross-locale description contamination: description text detected as a
     // DIFFERENT language than the locale slot it sits in. This catches:
@@ -204,7 +236,8 @@ export function isIncomplete(job) {
         detected.lang !== locale &&
         LOCALES.includes(detected.lang)
       ) {
-        return true;
+        yield locale;
+        continue;
       }
     }
 
@@ -224,7 +257,10 @@ export function isIncomplete(job) {
         const thinRatio = srcLangThin === 'it' ? 0.45
           : (srcLangThin === 'fr' || srcLangThin === 'de') ? 0.50
           : 0.55;
-        if (normSrc.length >= 500 && normDesc.length < normSrc.length * thinRatio) return true;
+        if (normSrc.length >= 500 && normDesc.length < normSrc.length * thinRatio) {
+          yield locale;
+          continue;
+        }
       }
     }
 
@@ -239,6 +275,29 @@ export function isIncomplete(job) {
   //   isIncomplete() flags for slug → clearRetranslationFlags can't clear →
   //   translate pipeline re-processes job → no translation needed → flag stays → repeat
   // 342 jobs were stuck in this loop. Slugs are now decoupled from translation completeness.
+}
 
-  return false;
+export function isIncomplete(job) {
+  return !incompleteLocales(job).next().done;
+}
+
+// Null signals repair debt whose locale cannot be attributed safely.
+export function getRetranslationLocales(job) {
+  const locales = [];
+  for (const locale of incompleteLocales(job)) {
+    if (locale === null) return null;
+    locales.push(locale);
+  }
+  return locales;
+}
+
+export function classifyRetranslation(job) {
+  const locales = getRetranslationLocales(job);
+  if (locales === null) {
+    delete job.needsRetranslationLocales;
+    job.needsRetranslation = true;
+    return;
+  }
+  job.needsRetranslationLocales = locales;
+  job.needsRetranslation = locales.length > 0;
 }

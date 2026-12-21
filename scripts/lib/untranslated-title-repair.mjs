@@ -1,4 +1,4 @@
-import { jobTitleSourceLang, titleLooksUntranslated } from './job-locale-utils.mjs';
+import { jobTitleSourceLang, titleLooksUntranslatedForRepair } from './job-locale-utils.mjs';
 
 // Reasons that send a title to the Codex repair lane. Gender codes are
 // reported by titleLooksUntranslated(), but are not an untranslated verdict
@@ -92,7 +92,8 @@ export function titleRepairQueueLocales(job, locales = []) {
  */
 export function titleRepairDetectorVerdict({ job, locale, title } = {}) {
   const sourceLang = titleRepairSourceLang(job);
-  return titleLooksUntranslated({
+  return titleLooksUntranslatedForRepair({
+    englishTitle: job?.titleByLocale?.en,
     title,
     sourceTitle: titleRepairSourceTitle(job),
     sourceLang,

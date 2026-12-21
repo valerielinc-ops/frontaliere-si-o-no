@@ -58,6 +58,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+import { getRetranslationLocales } from './lib/translation-incomplete.mjs';
 import { isIncomplete, reconcileRetranslationState } from './relocalize-pending-jobs.mjs';
 import {
   isDescriptionSourceCopy,
@@ -384,8 +385,9 @@ export function missingSlots(job) {
   const sourceTitle = mopupSourceText(job, 'title', MIN_TITLE_CHARS);
   const sourceDescCandidates = sourceLocaleTextCandidates(job, 'description');
   const slots = [];
+  const pending = job.needsRetranslationLocales ?? getRetranslationLocales(job);
 
-  for (const locale of LOCALES) {
+  for (const locale of pending ?? LOCALES) {
     const title = (tbl[locale] || '').trim();
     const desc = (dbl[locale] || '').trim();
 

@@ -58,7 +58,7 @@ import {
 } from './lib/dedicated-crawler-common.mjs';
 import { legacyTruncatedCompanyKey, normalizeCompanyKeyAlias } from './lib/company-key.mjs';
 import { collectMissingAssembledBridges } from './scatter-jobs-to-slices.mjs';
-import { isIncomplete } from './lib/translation-incomplete.mjs';
+import { getRetranslationLocales, isIncomplete } from './lib/translation-incomplete.mjs';
 import {
   assertTrafficPriorityUsable,
   buildTrafficPriority,
@@ -1068,7 +1068,13 @@ async function runSharedCrawler(
 
   try {
     const { runSharedCrawlerPipeline } = await import('./lib/shared-jobs-crawler.mjs');
-    return await runSharedCrawlerPipeline();
+    return await runSharedCrawlerPipeline({
+      // Re-read the verdict from the current text at the execution boundary.
+      // Keep it invocation-local so the crawler's slice writer never sees it.
+      retranslationLocalesFor: (job) => job.localeMismatchSuppressed && !needsTranslation(job)
+        ? []
+        : getRetranslationLocales(job),
+    });
   } finally {
     // Restore original env
     for (const [key, value] of Object.entries(originals)) {

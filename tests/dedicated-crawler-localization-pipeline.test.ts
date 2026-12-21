@@ -36,6 +36,44 @@ describe('dedicated crawler localization pipeline integration', () => {
     resetJobLocalizationPipelineStateForTests();
   });
 
+  it.each([
+    { pending: ['de'], expected: ['de'] },
+    { pending: undefined, expected: ['de', 'en', 'fr'] },
+    { pending: [], expected: [] },
+  ])('limits cascade provider requests for $pending', async ({ pending, expected }) => {
+    const sourceTitle = 'Assistente amministrativo';
+    const sourceDescription = 'La persona collabora con il team amministrativo, prepara la documentazione, gestisce gli archivi e assiste i clienti durante le pratiche di registrazione. Risponde alle richieste di informazioni e aggiorna i registri interni secondo le procedure aziendali.';
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+      const { targetLang, target, text, q } = JSON.parse(String(init?.body || '{}'));
+      return {
+        ok: true,
+        json: async () => ({ translatedText: (text || q) === sourceTitle
+          ? ({ de: 'Verwaltungsassistenz', en: 'Administrative Assistant', fr: 'Assistant administratif' } as Record<string, string>)[targetLang || target]
+          : 'An administrative team member prepares documentation and handles correspondence, coordinates the intake of new registrations and works with clients. The role includes updating company records and responding to incoming questions about procedures.' }),
+      };
+    });
+    vi.stubGlobal('fetch', fetchMock as unknown as typeof fetch);
+    const result = await enrichJobLocalesDCC({
+      title: sourceTitle,
+      description: sourceDescription,
+      sourceLang: 'it',
+      companyKey: 'example',
+      needsRetranslation: true,
+    }, { minDescriptionChars: 120 }, {
+      retranslationLocales: pending,
+      isAnyModelAvailable: () => true,
+      FORCE_LOCALIZE_COMPANY_KEYS: new Set(['example']),
+      normalizeCompanyKey: (value: string) => value.toLowerCase(),
+    });
+
+    const targets = fetchMock.mock.calls.map(([, init]) => {
+      const body = JSON.parse(String(init?.body || '{}'));
+      return body.targetLang || body.target;
+    });
+    expect([...new Set(targets)].sort()).toEqual(expected);
+    expect(result).not.toHaveProperty('needsRetranslationLocales');
+  });
+
   it('fills missing locales through the local pipeline before legacy free APIs', async () => {
     fs.writeFileSync(jobsPath, `${JSON.stringify([{
       slug: 'job-demo',
