@@ -597,7 +597,7 @@ function matchesTraceEvidenceSnapshot(candidate, snapshot) {
 }
 
 /** @param {Record<string, any>} candidate */
-function hasExhaustedDomainResolution(candidate) {
+export function hasExhaustedDomainResolution(candidate) {
   return Number(candidate?.traceAttempts) >= DOMAIN_RETRY_FRESH_OBSERVATION_AFTER
     && String(candidate?.reason || '') === 'dominio non risolto';
 }
@@ -883,6 +883,12 @@ export function isTraceRetryDue(candidate, now = Date.now()) {
   }
   const at = Date.parse(String(candidate?.traceRetryAt || ''));
   return !Number.isFinite(at) || at <= now;
+}
+
+/** Classify the current TRACE queue using the same retry gate as TRACE. */
+export function traceQueueReason(candidate, now = Date.now()) {
+  if (isTraceRetryDue(candidate, now)) return Number(candidate?.traceAttempts) ? 'inCoda' : 'maiTentato';
+  return hasExhaustedDomainResolution(candidate) ? 'esaurito' : 'cooldown';
 }
 
 /**

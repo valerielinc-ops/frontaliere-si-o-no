@@ -12,10 +12,10 @@
  *   node scripts/prospect-report.mjs --markdown   # for a workflow summary
  */
 import fs from 'node:fs';
-import { loadCandidates, statusCounts } from './lib/prospector/candidate-store.mjs';
+import { loadCandidates, statusCounts, traceQueueReason } from './lib/prospector/candidate-store.mjs';
 import { loadRegistry, enumerablePlatforms, sharedHostPlatforms } from './lib/prospector/platform-registry.mjs';
 import { loadCoverage } from './lib/prospector/coverage.mjs';
-import { CANTONS, VALIDATION_PATH } from './lib/prospector/config.mjs';
+import { CANTONS, VALIDATION_PATH, LEDGER_PATH } from './lib/prospector/config.mjs';
 import { loadChannelHealth, loadCursor } from './lib/prospector/sources/commoncrawl-careers.mjs';
 import { isTransportLogistics } from './lib/prospector/sector-signal.mjs';
 import {
@@ -49,6 +49,32 @@ const tableHead = (a, b) => (md ? `\n| ${a} | ${b} |\n|---|---|` : '');
 
 const out = [];
 out.push(md ? '# Prospector — stato del loop' : '═══ Prospector — stato del loop ═══');
+
+out.push(h('Imbuto e capacità'));
+out.push(tableHead('metrica', 'valore'));
+for (const status of ['new', 'traced', 'synthesized', 'validated', 'promoting', 'promoted', 'awaiting_first_crawl', 'production', 'dead', 'rejected']) {
+  out.push(row(status, counts[status] || 0));
+}
+const traceLimit = process.env.TRACE_LIMIT || '1000';
+const promoteLimit = process.env.PROMOTE_MAX || '15 (default)';
+out.push(row('capacità TRACE / sintesi / validazione / promozione', `${traceLimit} / 120 / 60 / ${promoteLimit}`));
+const newReasons = { maiTentato: 0, inCoda: 0, cooldown: 0, esaurito: 0 };
+for (const candidate of all.filter((item) => item.status === 'new')) {
+  newReasons[traceQueueReason(candidate)]++;
+}
+out.push(row('mai tentati / in coda / cooldown / esauriti', Object.values(newReasons).join(' / ')));
+try {
+  const since = Date.now() - 7 * 86_400_000;
+  const events = fs.readFileSync(LEDGER_PATH, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));
+  const recent = events.filter((event) => Date.parse(event.at) >= since);
+  const validated = recent.filter((event) => event.eventType === 'candidate_transition' && event.to === 'validated').length;
+  const syntheses = recent.filter((event) => event.eventType === 'phase_finished' && event.phase === 'synthesize' && Number.isSafeInteger(event.inputCount));
+  const attempts = syntheses.reduce((sum, event) => sum + event.inputCount, 0);
+  out.push(row('transizioni a validated negli ultimi 7 giorni', validated));
+  out.push(row('transizioni a validated / 100 sintesi negli ultimi 7 giorni', attempts ? `${(100 * validated / attempts).toFixed(1)} (${validated}/${attempts})` : 'non disponibile · nessuna sintesi registrata'));
+} catch {
+  out.push(row('validati e sintesi degli ultimi 7 giorni', 'non disponibili · ledger assente o non leggibile'));
+}
 
 out.push(h('Copertura'));
 out.push(tableHead('metrica', 'valore'));
