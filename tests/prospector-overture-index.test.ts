@@ -121,6 +121,25 @@ describe('indice Overture fissato a una generazione', () => {
     });
   });
 
+  it('conta i byte falliti e rifiuta previous prima dello stream quando supera il residuo', async () => {
+    await withOutput(async (output, dir) => {
+      const { store, streams } = fakeStore({ invalidCurrent: true });
+      const result = await prepareOvertureIndex(store, output, { totalPayloadBytes: payload.length * 2 - 4 });
+      expect(result).toMatchObject({ outcome: 'unavailable', transferred: payload.length - 3 });
+      expect(streams).toEqual(['101']);
+      expect(await readdir(dir)).toEqual([]);
+    });
+  });
+
+  it('consente il fallback entro il limite cumulativo', async () => {
+    await withOutput(async (output) => {
+      const { store, streams } = fakeStore({ invalidCurrent: true });
+      const result = await prepareOvertureIndex(store, output, { totalPayloadBytes: payload.length * 2 - 3 });
+      expect(result).toMatchObject({ outcome: 'ready', slot: 'previous', transferred: payload.length * 2 - 3 });
+      expect(streams).toEqual(['101', '77']);
+    });
+  });
+
   it('scarta un gzip valido con lo stesso numero di byte ma checksum diverso', async () => {
     await withOutput(async (output, dir) => {
       const different = Buffer.from(payload);
