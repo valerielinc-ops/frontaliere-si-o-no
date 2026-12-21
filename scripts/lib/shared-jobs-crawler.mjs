@@ -3277,10 +3277,12 @@ async function searchBingRss(query, limit = 8) {
   }
 }
 
-async function searchWeb(query, limit = 8) {
-  const bing = await searchBingRss(query, limit);
+async function searchWeb(query, limit = 8, companyDomain = null) {
+  const bing = (await searchBingRss(query, limit))
+    .filter((url) => isSearchResultUsefulForJobs(url, companyDomain));
   if (bing.length > 0) return { provider: 'bing-rss', urls: bing.slice(0, limit) };
-  const ddg = await searchDuckDuckGo(query, limit);
+  const ddg = (await searchDuckDuckGo(query, limit))
+    .filter((url) => isSearchResultUsefulForJobs(url, companyDomain));
   return { provider: 'duckduckgo', urls: ddg.slice(0, limit) };
 }
 
@@ -3332,7 +3334,7 @@ async function discoverCareerUrlsFromWebSearch(company, crawlerConfig) {
   for (const query of buildWebDiscoveryQueries(company)) {
     queries += 1;
     // eslint-disable-next-line no-await-in-loop
-    const { provider, urls } = await searchWeb(query, WEB_DISCOVERY_RESULTS_PER_QUERY);
+    const { provider, urls } = await searchWeb(query, WEB_DISCOVERY_RESULTS_PER_QUERY, domain);
     providers.add(provider);
     for (const url of urls) {
       if (!isSearchResultUsefulForJobs(url, domain)) continue;
@@ -7131,6 +7133,7 @@ export const __testables = {
   pruneStaleCrawlerJobs,
   getCompanyAdapter,
   discoverCareerUrlsWithBrowserFallback,
+  discoverCareerUrlsFromWebSearch,
   absoluteLinks,
   absoluteSameHostLinks,
   // Canton mis-tagging guard: the JSON-LD → job mapper and the
