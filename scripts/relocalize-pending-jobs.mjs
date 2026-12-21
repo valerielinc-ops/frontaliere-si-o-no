@@ -58,7 +58,8 @@ import {
 } from './lib/dedicated-crawler-common.mjs';
 import { legacyTruncatedCompanyKey, normalizeCompanyKeyAlias } from './lib/company-key.mjs';
 import { collectMissingAssembledBridges } from './scatter-jobs-to-slices.mjs';
-import { getRetranslationLocales, isIncomplete } from './lib/translation-incomplete.mjs';
+import { isIncomplete } from './lib/translation-incomplete.mjs';
+import { getRetranslationLocales } from './lib/translation-incomplete.mjs';
 import {
   assertTrafficPriorityUsable,
   buildTrafficPriority,
