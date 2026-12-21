@@ -296,8 +296,8 @@ async function passAssistedPortalChallenge(page, browser, log = () => {}) {
     return { passed: false, challenged: true, clicked: false, state: null };
   }
   if (!portalChallengePresent(initial)) return { passed: true, challenged: false, clicked: false, state: initial };
-  if (initial.recaptcha || initial.hcaptcha) {
-    log('[challenge-pass] unsupported CAPTCHA; handing off to Valerie');
+  if (initial.recaptcha || initial.hcaptcha || isUmantisUrl(page.url())) {
+    log('[challenge-pass] CAPTCHA requires owner handoff');
     return { passed: false, challenged: true, clicked: false, state: initial };
   }
 
@@ -3652,9 +3652,14 @@ export function portalRateLimitOf(response) {
   }
 }
 
-export function initialPortalHandoffReason({ snapshot = {}, liveness = {} } = {}) {
+export function initialPortalHandoffReason({ snapshot = {}, liveness = {}, url = '', status = 0 } = {}) {
   if (liveness?.code === 'runner_ip_blocked') return 'application_region_unsupported';
-  return snapshot?.captcha || liveness?.code === 'bot_challenge' ? 'captcha' : null;
+  if (snapshot?.captcha || liveness?.code === 'bot_challenge') return 'captcha';
+  if (isUmantisUrl(url) && liveness?.code === 'access_blocked' && !liveness.rateLimited) {
+    if (status === 403) return 'access_blocked';
+    if (status === 503) return 'navigation_unavailable';
+  }
+  return null;
 }
 
 const portalUsableChoiceOption = (option) => typeof option === 'string'
@@ -16496,8 +16501,9 @@ export async function submitViaPortal(ctx) {
     const initialPageText = await pageText(page);
     // The posting as a browser renders it (career-ops liveness-browser): the
     // fetch before the run sees only the empty shell of a JavaScript portal.
+    const documentStatus = response?.status() || 0;
     const rendered = classifyLiveness({
-      status: response?.status() || 0,
+      status: documentStatus,
       requestedUrl: entryUrl,
       finalUrl: page.url(),
       bodyText: initialPageText,
@@ -16506,7 +16512,7 @@ export async function submitViaPortal(ctx) {
     });
     evidence.liveness = { result: rendered.result, code: rendered.code };
     if (isHardClosed(rendered)) return { event: { type: 'posting_closed', reason: rendered.code }, evidence };
-    const initialHandoff = initialPortalHandoffReason({ snapshot, liveness: rendered });
+    const initialHandoff = initialPortalHandoffReason({ snapshot, liveness: rendered, url: page.url(), status: documentStatus });
     if (initialHandoff) return await handoff(initialHandoff);
     if (unprovenSuccessFactorsEntry) {
       // The public posting was already checked above. A recovery cannot
