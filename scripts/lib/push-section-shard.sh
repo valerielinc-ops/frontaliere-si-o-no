@@ -222,6 +222,19 @@ shard_phase() {
   return 0
 }
 
+mark_jobs_fast_history_cap_recovery() {
+  local marker="${JOBS_FAST_HISTORY_CAP_MARKER:-}"
+  if [ -z "$marker" ]; then
+    echo "::error::$section-$loc shard: history-cap recovery marker path is missing" >&2
+    return 1
+  fi
+  if ! mkdir -p "$(dirname "$marker")" || ! : > "$marker"; then
+    echo "::error::$section-$loc shard: could not write history-cap recovery marker" >&2
+    return 1
+  fi
+  return 0
+}
+
 push_section_shard() {
   local key_var key_val stage stage_src keyfile src_n prev_n rc missing_deploy_key fallback_token editorial_server_auth=0 source_path_layout manifest_path_layout
   local private_tmp previous_tmpdir
@@ -599,15 +612,17 @@ push_section_shard() {
           shard_orphan_init "$stage"
           dcount=0
           prev_n=0
+        elif [ "${SHARD_FAST_OVERLAY_ONLY:-}" = 1 ] \
+          && [ "$dcount" -ge "$SHARD_HISTORY_CAP" ]; then
+          mark_jobs_fast_history_cap_recovery
+          echo "::error::$section-$loc shard: fast overlay reached history cap; refusing orphan flatten" >&2
+          exit 1
+        elif [ "${SHARD_FAST_OVERLAY_ONLY:-}" = 1 ] \
+          && [ "$((dcount + 1))" -ge "$SHARD_HISTORY_CAP" ]; then
+          mark_jobs_fast_history_cap_recovery
+          echo "::error::$section-$loc shard: fast overlay reached history cap; refusing orphan flatten" >&2
+          exit 1
         elif [ "$dcount" -ge "$SHARD_HISTORY_CAP" ]; then
-          if [ "${SHARD_FAST_OVERLAY_ONLY:-}" = 1 ]; then
-            if [ -n "${JOBS_FAST_HISTORY_CAP_MARKER:-}" ]; then
-              mkdir -p "$(dirname "$JOBS_FAST_HISTORY_CAP_MARKER")"
-              : > "$JOBS_FAST_HISTORY_CAP_MARKER"
-            fi
-            echo "::error::$section-$loc shard: fast overlay reached history cap; refusing orphan flatten" >&2
-            exit 1
-          fi
           echo "$section-$loc shard: history cap $SHARD_HISTORY_CAP reached (dcount=$dcount) — flattening with orphan force-push"
           rm -rf "$stage"; mkdir -p "$stage"
           shard_orphan_init "$stage"

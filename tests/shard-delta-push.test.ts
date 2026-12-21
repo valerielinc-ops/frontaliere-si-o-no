@@ -730,10 +730,28 @@ describe('delta push degli shard', () => {
       writeManifest(scenario, ['pages/a'], 'v1', 'en/find-jobs-ticino');
       expect(runPush(scenario, 'full', {}, sectionTarget).status).toBe(0);
       const before = git(['-C', scenario.remote, 'rev-parse', 'main']);
+      expect(git(['-C', scenario.remote, 'show', 'main:.shard-deploys'])).toBe('1');
 
       writeSectionPayload(scenario, { 'pages/a': '<html>A v2</html>' });
       writeManifest(scenario, ['pages/a'], 'v2', 'en/find-jobs-ticino');
-      const result = runPush(
+      const preCapResult = runPush(
+        scenario,
+        'fast-overlay',
+        {
+          SHARD_FAST_OVERLAY_ONLY: '1',
+          SHARD_HISTORY_CAP: '2',
+          JOBS_FAST_HISTORY_CAP_MARKER: marker,
+        },
+        sectionTarget,
+      );
+
+      expect(preCapResult.status).toBe(1);
+      expect(preCapResult.output).toContain('fast overlay reached history cap');
+      expect(existsSync(marker)).toBe(true);
+      expect(git(['-C', scenario.remote, 'rev-parse', 'main'])).toBe(before);
+
+      rmSync(marker, { force: true });
+      const atCapResult = runPush(
         scenario,
         'fast-overlay',
         {
@@ -743,9 +761,8 @@ describe('delta push degli shard', () => {
         },
         sectionTarget,
       );
-
-      expect(result.status).toBe(1);
-      expect(result.output).toContain('fast overlay reached history cap');
+      expect(atCapResult.status).toBe(1);
+      expect(atCapResult.output).toContain('fast overlay reached history cap');
       expect(existsSync(marker)).toBe(true);
       expect(git(['-C', scenario.remote, 'rev-parse', 'main'])).toBe(before);
       expect(git(['-C', scenario.remote, 'rev-list', '--count', 'main'])).toBe('1');
