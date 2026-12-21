@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T17:44:20.269Z",
+  "generatedAt": "2026-12-21T20:45:19.664Z",
   "totalEvents": 21533,
   "events": [
     {
@@ -712865,7 +712865,15 @@
       },
       "imageSourcePageUrl": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/",
       "imageCopyrightNotice": "© Shamba Datta",
-      "imageAcquireLicensePage": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/"
+      "imageAcquireLicensePage": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/",
+      "description": "L’appuntamento musicale segna il 33o capitolo di una residenza e si svolge all’Helsinki Klub. La descrizione richiama un percorso condiviso nel tempo, legato alla ricerca di libertà.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento musicale segna il 33o capitolo di una residenza e si svolge all’Helsinki Klub. La descrizione richiama un percorso condiviso nel tempo, legato alla ricerca di libertà.",
+        "en": "This music event marks the 33rd installment of a residency and takes place at Helsinki Klub. Its description points to a shared, ongoing pursuit of freedom.",
+        "de": "Die Musikveranstaltung ist die 33. Ausgabe einer Residenz und findet im Helsinki Klub statt. Die Beschreibung verweist auf ein gemeinsames, fortlaufendes Streben nach Freiheit.",
+        "fr": "Cet événement musical marque le 33e volet d’une résidence et se tient au Helsinki Klub. Sa description évoque une quête de liberté menée ensemble au fil du temps."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ACtHvMu",
@@ -714861,7 +714869,15 @@
         "cropped",
         "resized",
         "converted-to-webp"
-      ]
+      ],
+      "description": "Al Teatro Dimitri di Verscio è in programma uno spettacolo di varietà invernale rivolto anche alle famiglie. La proposta alterna acrobazie, magia e momenti poetici; si svolge senza parole e senza intervallo.",
+      "descriptionByLocale": {
+        "it": "Al Teatro Dimitri di Verscio è in programma uno spettacolo di varietà invernale rivolto anche alle famiglie. La proposta alterna acrobazie, magia e momenti poetici; si svolge senza parole e senza intervallo.",
+        "en": "A winter variety performance is scheduled at Teatro Dimitri in Verscio, in the Locarnese. The programme features acrobatics, magic and poetic scenes, with no spoken words or interval.",
+        "de": "Im Teatro Dimitri in Verscio ist eine winterliche Varietévorstellung geplant, die sich auch an Familien richtet. Zum Programm gehören Akrobatik, Zauberei und poetische Szenen; gesprochen wird nicht, und eine Pause ist nicht vorgesehen.",
+        "fr": "Le Teatro Dimitri de Verscio accueille un spectacle de variété hivernal ouvert à tous les publics. Le programme mêle acrobaties, magie et tableaux poétiques, sans paroles ni entracte."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AnDMcw9",
@@ -785373,7 +785389,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Sheherazaad rientra nella categoria del rock indipendente e alternative. L’evento si svolge al Palace.",
+      "descriptionByLocale": {
+        "it": "Sheherazaad rientra nella categoria del rock indipendente e alternative. L’evento si svolge al Palace.",
+        "en": "Sheherazaad is listed under independent and alternative rock. The event takes place at Palace.",
+        "de": "Sheherazaad wird dem Independent- und Alternative-Rock zugeordnet. Die Veranstaltung findet im Palace statt.",
+        "fr": "Sheherazaad est classé dans les catégories rock indépendant et rock alternatif. L’événement se déroule au Palace."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AXdcVRv",
@@ -832379,7 +832403,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "WizTheMC figura tra gli artisti di un evento all’EXIL. La categoria assegnata è quella delle altre proposte musicali.",
+      "descriptionByLocale": {
+        "it": "WizTheMC figura tra gli artisti di un evento all’EXIL. La categoria assegnata è quella delle altre proposte musicali.",
+        "en": "The listing names WizTheMC for an event at EXIL. It is classified under other music.",
+        "de": "Im EXIL ist eine Veranstaltung mit WizTheMC aufgeführt. Sie ist der Kategorie „sonstige Musik“ zugeordnet.",
+        "fr": "La fiche associe WizTheMC à un événement à EXIL. Celui-ci relève de la catégorie des autres musiques."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:0ab8ee21100f4c7c82ccbac42b85151f",
