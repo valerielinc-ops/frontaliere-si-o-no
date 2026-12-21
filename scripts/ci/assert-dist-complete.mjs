@@ -63,6 +63,7 @@ import { readdir, readFile, access, stat, writeFile } from 'node:fs/promises';
 import { join, dirname, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { flatString } from '../lib/flat-string.mjs';
+import { isExternallyServedSitemapFile } from '../lib/externally-served-paths.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
@@ -342,6 +343,13 @@ async function main() {
     try {
       xml = await readFile(join(DIST, file), 'utf-8');
     } catch (e) {
+      // A corpus-published article sitemap (sitemap-blog.xml, ...) is served by
+      // the Worker from R2 and lists pages this dist never holds: its absence
+      // is the expected state, not a hole in the index.
+      if (e.code === 'ENOENT' && isExternallyServedSitemapFile(file)) {
+        console.log(`[assert-dist-complete] ${file}: served by the edge from R2 for the corpus, absent from dist by design, skipped`);
+        continue;
+      }
       if (listed.has(file)) unreadable.push({ name: file, cause: `listed in the index but not readable in dist (${e.code ?? e.message})` });
       continue;
     }
