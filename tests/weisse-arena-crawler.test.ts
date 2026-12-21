@@ -728,6 +728,7 @@ describe('TalentLink pagination completeness', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'weisse-arena-crawler-'));
     mocks.scratchPath = path.join(tmp, 'jobs.json');
     vi.stubEnv('GITHUB_STEP_SUMMARY', path.join(tmp, 'step-summary.md'));
+    vi.stubEnv('CRAWLER_SLICE_ONLY', '1');
 
     try {
       const existingJobs = Array.from({ length: 11 }, (_, index) => {
