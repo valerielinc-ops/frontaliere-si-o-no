@@ -1,7 +1,7 @@
 {
   "key": "engadin-tourismus",
   "label": "Engadin Tourismus AG",
-  "generatedAt": "2026-12-21T10:29:08.136Z",
+  "generatedAt": "2026-12-21T23:20:16.181Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 44944,
-  "avgDurationMs": 44944,
+  "durationMs": 76704,
+  "avgDurationMs": 76704,
   "durationHistory": [
-    44944
+    76704
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -53,7 +53,7 @@
       "applyUrl": "https://www.engadintourismus.ch/ueber-uns/jobs/jobs/mitarbeiter-in-human-resources-80-100",
       "source": "Engadin Tourismus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:28:24.167Z",
+      "crawledAt": "2026-12-21T23:19:00.238Z",
       "firstSeenAt": "2026-09-29T21:19:13.663Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -72,7 +72,7 @@
       },
       "streetAddress": "Via Maistra 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T10:28:24.167Z",
+      "validThrough": "2027-01-20T23:19:00.238Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -109,7 +109,7 @@
       "applyUrl": "https://www.engadintourismus.ch/ueber-uns/jobs/jobs/mitarbeiter-in-finanz-rechnungswesen-60-100",
       "source": "Engadin Tourismus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:28:23.991Z",
+      "crawledAt": "2026-12-21T23:18:59.995Z",
       "firstSeenAt": "2026-12-19T00:14:40.051Z",
       "salaryMin": 99000,
       "salaryMax": 174000,
@@ -128,7 +128,7 @@
       },
       "streetAddress": "Via Maistra 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T10:28:23.991Z",
+      "validThrough": "2027-03-19T23:18:59.995Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -165,7 +165,7 @@
       "applyUrl": "https://www.engadintourismus.ch/ueber-uns/jobs/jobs/lead-digital-100-m-w-d",
       "source": "Engadin Tourismus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:28:23.782Z",
+      "crawledAt": "2026-12-21T23:18:59.750Z",
       "firstSeenAt": "2026-12-19T00:14:39.344Z",
       "salaryMin": 92000,
       "salaryMax": 156500,
@@ -184,7 +184,7 @@
       },
       "streetAddress": "Via Maistra 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T10:28:23.782Z",
+      "validThrough": "2027-03-19T23:18:59.750Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -195,5 +195,5 @@
       }
     }
   ],
-  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
+  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
 }

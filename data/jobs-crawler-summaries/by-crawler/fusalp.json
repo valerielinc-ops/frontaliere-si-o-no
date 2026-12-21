@@ -1,7 +1,7 @@
 {
   "key": "fusalp",
   "label": "Fusalp",
-  "generatedAt": "2026-12-21T10:27:48.269Z",
+  "generatedAt": "2026-12-21T23:18:06.374Z",
   "total": 0,
   "discovered": 10,
   "parsed": 0,
@@ -15,10 +15,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 7468,
-  "avgDurationMs": 7468,
+  "durationMs": 6925,
+  "avgDurationMs": 6925,
   "durationHistory": [
-    7468
+    6925
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -26,5 +26,5 @@
   "unchangedJobs": [],
   "earlyExit": false,
   "exitCode": 0,
-  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
+  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
 }

@@ -74,22 +74,32 @@
     "slugByLocale": {
       "it": "geriatria-professionale-della-salute-spital-muri-muri-ag",
       "en": "professional-health-acute-geriatrics-spital-muri-muri-ag",
-      "de": "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag",
+      "de": "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag-6c3a1496",
       "fr": "sante-professionnelle-geriatrie-aigue-spital-muri-muri-ag"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-19T00:09:37.218Z",
-    "previousSlugs": [
-      "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag-6c3a1496",
+        "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag"
+      ],
+      "en": [
+        "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag"
+      ],
+      "de": [
+        "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag-6c3a1496"
+      ],
+      "fr": [
         "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag": "AG"
+        "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag-6c3a1496": "AG"
+      },
+      "de": {
+        "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag-6c3a1496": "AG"
       }
     },
     "postalCode": "5630",
@@ -111,6 +121,9 @@
         "firstSeenAt": "2026-09-29T21:16:43.996Z",
         "title": "Fachfrau/Fachmann Gesundheit Akutgeriatrie"
       }
+    ],
+    "previousSlugs": [
+      "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag"
     ]
   },
   {
