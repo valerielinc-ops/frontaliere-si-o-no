@@ -53,6 +53,10 @@ function rehearsedSocket(outcomes: Array<string | number>) {
           this.emit('message', JSON.stringify({ type: 'session.updated' }));
           return;
         }
+        if (this.outcome === 'close') {
+          this.emit('close');
+          return;
+        }
         for (const event of [
           { type: 'response.output_audio.delta', delta: pcm },
           { type: 'response.output_audio_transcript.delta', delta: this.outcome },
@@ -93,6 +97,19 @@ describe('voce Cedar via Realtime', () => {
     expect(result.diagnostics).not.toHaveProperty('transcript');
     expect(wavInfo(result.wavPath)).toMatchObject({ channels: 1, sampleRate: 24000, durationSec: 0.1 });
     expect(sleep.mock.calls).toEqual([[1000]]);
+  });
+
+  it('ritenta se la connessione si chiude prima di response.done', async () => {
+    const socket = rehearsedSocket(['close', spoken]);
+    const sleep = vi.fn();
+    const result = await synthesize(segments, {
+      outDir: tmp(), config: CONFIG, env: { WORKFLOW_API_KEY: 'synthetic-workflow-key' },
+      deps: { WebSocket: socket.FakeSocket, sleep },
+    });
+    expect(socket.connections).toHaveLength(2);
+    expect(sleep.mock.calls).toEqual([[1000]]);
+    expect(result.diagnostics).toMatchObject({ attempts: 2, fidelity: 1 });
+    expect(wavInfo(result.wavPath)).toMatchObject({ channels: 1, sampleRate: 24000, durationSec: 0.1 });
   });
 
   it.each([401, 403])('ferma HTTP %s al primo tentativo', async (status) => {
