@@ -63,10 +63,10 @@ describe('base imponibile = lordo + assegni familiari', () => {
 });
 
 describe('selezione dell’anno nel motore con assegni familiari', () => {
-  it('applica le tariffe 2027 su CHF 62.580 imponibili nei due rami', () => {
+  it('seleziona H1 e U1 per anno su CHF 64.580 imponibili e usa il 2026 come default', () => {
     const inputs = {
       ...DEFAULT_INPUTS,
-      annualIncomeCHF: 60000,
+      annualIncomeCHF: 62000,
       children: 1,
       maritalStatus: 'SINGLE',
       spouseWorks: false,
@@ -74,12 +74,16 @@ describe('selezione dell’anno nel motore con assegni familiari', () => {
       distanceZone: 'WITHIN_20KM',
     } as const;
 
-    const result = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear: 2027 });
-    const withholding = result.itResident.breakdown.find((line) => line.label === 'calc.sourceCHPartial|U1');
+    const result2026 = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear: 2026 });
+    const result2027 = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear: 2027 });
+    const withholding2026 = result2026.itResident.breakdown.find((line) => line.label === 'calc.sourceCHPartial|U1');
+    const withholding2027 = result2027.itResident.breakdown.find((line) => line.label === 'calc.sourceCHPartial|U1');
 
-    // Record H1N e U1N di tar27ti per CHF 5.215 mensili, assegni inclusi.
-    expect(result.chResident.taxes).toBeCloseTo(62580 * 0.027, 6);
-    expect(withholding?.amount).toBeCloseTo(-62580 * 0.031, 6);
-    expect(calculateSimulation(inputs)).toEqual(calculateSimulation({ ...inputs, ticinoWithholdingTaxYear: 2026 }));
+    // Record AFC H1N e U1N sul mese medio di CHF 64.580 / 12, assegni inclusi.
+    expect(result2026.chResident.taxes).toBeCloseTo(64580 * 0.029, 6);
+    expect(withholding2026?.amount).toBeCloseTo(-64580 * 0.023, 6);
+    expect(result2027.chResident.taxes).toBeCloseTo(64580 * 0.030, 6);
+    expect(withholding2027?.amount).toBeCloseTo(-64580 * 0.032, 6);
+    expect(calculateSimulation(inputs)).toEqual(result2026);
   });
 });
