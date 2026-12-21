@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 762,
+  "crawlerCount": 763,
   "groups": {
     "10": [
       "atec-personal",
@@ -141,7 +141,8 @@
       "staubli",
       "ubp",
       "uroviva",
-      "zfv-unternehmungen"
+      "zfv-unternehmungen",
+      "zuercherconsulting-ch"
     ],
     "14": [
       "abbott",
@@ -1576,9 +1577,10 @@
     "zfv-unternehmungen": "data/jobs/by-crawler/zfv-unternehmungen.json",
     "zindel-united-swiss": "data/jobs/by-crawler/zindel-united-swiss.json",
     "zkb": "data/jobs/by-crawler/zkb.json",
+    "zuercherconsulting-ch": "data/jobs/by-crawler/zuercherconsulting-ch.json",
     "zuger-kantonsspital": "data/jobs/by-crawler/zuger-kantonsspital.json",
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:aff6d59d6588193b0ed8a76b6b4b75b84cd46821fa401f06bc5ad56d3edabe6b"
+  "digest": "sha256:b31e046ddb02f3f363dbb5d850cbdb97ceb6f99e55c5d1b9cefc1481e9767da7"
 }

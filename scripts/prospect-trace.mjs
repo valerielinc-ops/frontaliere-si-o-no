@@ -29,6 +29,8 @@ import {
   setStatus,
   byStatus,
   isTraceRetryDue,
+  discoveryNoiseReason,
+  traceDiscoveryCandidate,
   NO_CAREERS_REASON,
   NO_CAREERS_RECHECK_BATCH,
   reviveStaleNoCareersCandidates,
@@ -95,13 +97,16 @@ const retriedDomains = onlyKey || onlySource || dryRun ? [] : reviveUnresolvedDo
 
 const queue = onlyKey
   // Manual --key intentionally bypasses automatic retry cooldown/evidence suppression.
-  ? [store.candidates[resolveCandidateKey(store, onlyKey)]].filter(Boolean)
+  ? [store.candidates[resolveCandidateKey(store, onlyKey)]]
+    .filter((candidate) => candidate && !discoveryNoiseReason(candidate))
+    .map(traceDiscoveryCandidate)
   : prioritizeTraceCandidates(
     // Prefer direct careers URLs, known employer domains and recent SECO
     // observations; reserve a weighted share for weaker fallback candidates.
     byStatus(store, 'new')
       .filter((c) => isTraceRetryDue(c))
-      .filter((c) => !onlySource || (c.sources || []).includes(onlySource)),
+      .filter((c) => !onlySource || (c.sources || []).includes(onlySource))
+      .map(traceDiscoveryCandidate),
     limit,
   );
 
@@ -137,10 +142,13 @@ const promoted = [];
 for (const r of results) {
   if (!r) continue;
   const { c } = r;
+  const stored = store.candidates[c.key];
+  const documentSignal = c === stored ? {} : { discoveryDocumentUrl: c.discoveryDocumentUrl };
   if (r.verdict === 'application_tenant') {
     if (store.candidates[c.key]?.status !== 'new') continue;
     setStatus(store, c.key, 'traced', {
       ...r.tenantPatch,
+      ...documentSignal,
       reason: null,
       traceRetryable: null,
       traceRetryAt: null,
@@ -160,7 +168,7 @@ for (const r of results) {
   }
   if (r.verdict === 'retry') {
     deferred++;
-    setStatus(store, c.key, 'new', scheduleTraceRetry(c, r.reason));
+    setStatus(store, c.key, 'new', scheduleTraceRetry(stored, r.reason));
     console.log(`  ↻ ${String(c.name).slice(0, 32).padEnd(34)} ${r.reason} — riprovo dopo ${store.candidates[c.key].traceRetryAt}`);
     continue;
   }
@@ -191,6 +199,7 @@ for (const r of results) {
   }
   const best = attributableHosts.slice().sort((a, b) => b.score - a.score)[0];
   setStatus(store, c.key, 'traced', {
+    ...documentSignal,
     domain: r.domain,
     ...(r.resolution?.placeId ? { googlePlaceId: r.resolution.placeId } : {}),
     domainEvidence: r.resolution?.evidence,

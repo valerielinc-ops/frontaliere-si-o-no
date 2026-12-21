@@ -14,7 +14,7 @@
  *                    looks like its own platform and nothing ever clusters.
  */
 
-import { canonicalJobHost } from '../job-url-host.mjs';
+import { absoluteJobUrl, canonicalJobHost } from '../job-url-host.mjs';
 
 /** Multi-label public suffixes seen on Swiss/EU employer sites. */
 const MULTI_LABEL_SUFFIXES = new Set([
@@ -62,6 +62,18 @@ export function registrableDomain(raw = '') {
   const lastTwo = parts.slice(-2).join('.');
   if (MULTI_LABEL_SUFFIXES.has(lastTwo) && parts.length >= 3) return parts.slice(-3).join('.');
   return lastTwo;
+}
+
+/** Parse a discovery observation before using its host as employer evidence. */
+export function parseDiscoveryWebsite(raw) {
+  let url;
+  try { url = new URL(absoluteJobUrl(raw)); } catch { return null; }
+  if (!/^https?:$/.test(url.protocol) || url.username || url.password) return null;
+  const host = normalizeHost(url.hostname);
+  if (!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])$/i.test(host)) return null;
+  const domain = registrableDomain(host);
+  if (registrableDomain(`candidate.${domain}`) !== domain) return null;
+  return { url, host, domain };
 }
 
 /**
@@ -124,6 +136,12 @@ export function safeDecodePath(urlOrPath) {
     raw = String(urlOrPath ?? '');
   }
   try { return decodeURIComponent(raw); } catch { return raw; }
+}
+
+/** Identify a PDF document URL without depending on query strings or fragments. */
+export function isDiscoveryPdf(raw) {
+  const url = raw instanceof URL ? raw : parseDiscoveryWebsite(raw)?.url;
+  return Boolean(url && /\.pdf$/i.test(safeDecodePath(url)));
 }
 
 /**
