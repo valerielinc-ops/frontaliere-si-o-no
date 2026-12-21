@@ -47,7 +47,11 @@ async function run() {
   if (platform === 'facebook') {
     adapter = facebookReels({ accountId: env.FB_PAGE_ID, token: env.FB_PAGE_ACCESS_TOKEN });
   } else if (platform === 'youtube') {
-    adapter = youtubeShorts({ token: mode === 'live' ? await youtubeAccessToken(env) : undefined });
+    if (mode === 'live' && !env.SERVER_YOUTUBE_UPLOAD_CHECKPOINT_KEY) throw new Error('Chiave checkpoint YouTube assente');
+    adapter = youtubeShorts({
+      token: mode === 'live' ? await youtubeAccessToken(env) : undefined,
+      checkpointKey: env.SERVER_YOUTUBE_UPLOAD_CHECKPOINT_KEY,
+    });
   } else {
     const token = await getLinkedInMemberAccessToken({ env });
     const status = await linkedinTokenStatus({

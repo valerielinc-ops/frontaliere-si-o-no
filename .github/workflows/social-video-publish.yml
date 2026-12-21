@@ -113,7 +113,7 @@ jobs:
         if: env.SOCIAL_VIDEO_YOUTUBE_MODE == 'live' && (github.event_name == 'workflow_run' || inputs.channel == 'youtube')
         run: >-
           node scripts/load-rc-env.mjs
-          --only-env=YOUTUBE_CLIENT_ID,SERVER_YOUTUBE_CLIENT_SECRET,SERVER_YOUTUBE_REFRESH_TOKEN
+          --only-env=YOUTUBE_CLIENT_ID,SERVER_YOUTUBE_CLIENT_SECRET,SERVER_YOUTUBE_REFRESH_TOKEN,SERVER_YOUTUBE_UPLOAD_CHECKPOINT_KEY
       - name: Process YouTube Shorts
         id: youtube
         if: github.event_name == 'workflow_run' || inputs.channel == 'youtube'
