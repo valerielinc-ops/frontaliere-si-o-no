@@ -6,11 +6,8 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import YAML from 'yaml';
 
-// @ts-expect-error moduli .mjs senza tipi
 import synthesize from '../scripts/social-video/lib/tts-providers/openai-realtime.mjs';
-// @ts-expect-error moduli .mjs senza tipi
 import { CONFIG } from '../scripts/social-video/lib/config.mjs';
-// @ts-expect-error moduli .mjs senza tipi
 import { wavInfo } from '../scripts/social-video/lib/wav.mjs';
 
 const dirs: string[] = [];

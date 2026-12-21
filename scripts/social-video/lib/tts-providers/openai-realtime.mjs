@@ -106,6 +106,11 @@ function count(value) {
   return Number.isSafeInteger(value) && value >= 0 ? value : 0;
 }
 
+/**
+ * @param {{index: number, text: string}[]} segments
+ * @param {{outDir: string, env?: Record<string, string|undefined>, config: typeof import('../config.mjs').CONFIG,
+ *   deps?: {WebSocket?: Function, sleep?: (ms: number) => void|Promise<void>}}} options
+ */
 export default async function synthesize(segments, {
   outDir, env = process.env, config, deps = {},
 } = {}) {
