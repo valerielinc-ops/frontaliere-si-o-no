@@ -391,7 +391,6 @@ function fakePlatforms() {
       case '/ig-wrong-author/': return send(200, instagramPage({ responseAuthor: '4321' }));
       case '/tt-retry-open/tiktokstudio/upload':
         state.ttOpenAttempts += 1;
-        if (state.ttOpenAttempts === 1) return;
         return send(200, tiktokPage());
       case '/ig/': return send(200, instagramPage());
       case '/ig-meta-account-ready/': return send(200, instagramPage({ metaAccountReady: true }));
@@ -825,11 +824,24 @@ async function main() {
     const openedTabs = [];
     const recordTab = (opened) => openedTabs.push(opened);
     context.on('page', recordTab);
-    r = await run('tiktok', `${base}/tt-retry-open/tiktokstudio/upload`, {
-      dryRun: true, label: 'tt-retry-open', flowTimeouts: { ...timeouts, navigation: 8_000 },
-    });
-    check(r.result?.status === 'dry-run' && state.ttOpenAttempts === 2 && state.ttPosts.length === postsBeforeRetry, 'TikTok retries one pre-upload timeout on a new tab without posting');
-    context.off('page', recordTab);
+    const originalGoto = tab.goto;
+    let timedOutNavigations = 0;
+    tab.goto = async (url, options) => {
+      if (url === 'about:blank') return originalGoto.call(tab, url, options);
+      timedOutNavigations += 1;
+      throw Object.assign(new Error('simulated pre-upload navigation timeout'), { name: 'TimeoutError' });
+    };
+    try {
+      r = await run('tiktok', `${base}/tt-retry-open/tiktokstudio/upload`, {
+        dryRun: true, label: 'tt-retry-open',
+      });
+    } finally {
+      tab.goto = originalGoto;
+      context.off('page', recordTab);
+    }
+    check(r.result?.status === 'dry-run' && timedOutNavigations === 1
+      && state.ttOpenAttempts === 1 && state.ttPosts.length === postsBeforeRetry,
+    `TikTok retries one pre-upload timeout on a new tab without posting (${r.error?.message || 'ok'})`);
     check(openedTabs.length === 1 && openedTabs[0] !== tab && openedTabs[0].isClosed() && context.pages().length === tabsBefore, 'one distinct retry tab opened and closed');
 
     const shares = state.igShares.length;

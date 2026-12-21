@@ -1913,6 +1913,8 @@ export async function tiktokFlow(opts) {
     await open(page);
   } catch (error) {
     if (error?.name !== 'TimeoutError') throw error;
+    // Retire a pending navigation before another tab opens the same URL.
+    await page.goto('about:blank', { waitUntil: 'commit', timeout: 5_000 }).catch(() => {});
     const retry = await page.context().newPage();
     try {
       await open(retry);
