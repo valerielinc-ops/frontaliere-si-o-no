@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 
+import { buildExplainerCaption } from '../scripts/lib/social-explainer-publish.mjs';
 import { checkMapColours, checkShowSay, validateScriptFacts } from '../scripts/lib/social-explainer-facts.mjs';
 import {
   buildHourlyRanking,
@@ -304,12 +305,42 @@ describe('meaning check: the reviewer\'s answer', () => {
   });
 });
 
+function expectDiscovery(script: any, phrase: string, source: string) {
+  expect(script.searchKeyword).toBe(phrase);
+  expect(script.searchKeywordSource).toBe(source);
+  expect(script.scenes[0].say.toLowerCase()).toContain(phrase.toLowerCase());
+  expect(script.scenes[0].show.title.toLowerCase()).toContain(phrase.toLowerCase());
+  expect(script.scenes.map((scene: any) => scene.say).join(' ').match(/\?/gu)).toHaveLength(1);
+  for (const channel of ['instagram', 'tiktok'] as const) {
+    const caption = buildExplainerCaption({ channel, script });
+    expect(caption.split('\n')[0]).toBe(phrase);
+    expect(caption.match(/#[\p{L}\p{N}_]+/gu)).toEqual(script.hashtags);
+    expect(script.hashtags.length).toBeGreaterThanOrEqual(3);
+    expect(script.hashtags.length).toBeLessThanOrEqual(4);
+  }
+}
+
 describe('meaning check in the article loop', () => {
   const { source, raw, model } = promptExample();
   const candidates = [{ slug: 'alfa', path: '/articoli-frontaliere/alfa', title: 'alfa', views: 9 }];
   const run = (verify: unknown, generate = vi.fn(async () => raw), extra = {}) => buildArticleScript({
     candidates, recent: new Set(), day: '2026-12-16', fetchSource: async () => source, generate, verify, ...extra,
   } as never);
+
+  it.each(['bonus bici', null])('carries the query or opening question through review and captions: %s', async (keyword) => {
+    const edited = structuredClone(model);
+    edited.hooks = ['Chi può perdere il bonus bici?', 'Bonus bici da 450 franchi: hai tempo fino al 31 ottobre?', 'Bonus bici dopo il 31 ottobre: perdi 450 franchi?'];
+    edited.hookChoice = 0;
+    edited.scenes[0].show.title = edited.hooks[0];
+    edited.scenes.find((scene: any) => scene.type === 'steps').say = 'Se vivi fuori da Valdombra, devi lavorare in Comune almeno 8 mesi all’anno. Poi presenta la domanda.';
+    edited.scenes.at(-1).say = 'Mandalo a chi cerca il bonus bici. Trovi tutti i requisiti sul sito.';
+    edited.scenes.at(-1).show.question = 'Mandalo a chi cerca il bonus bici';
+    edited.hashtags = ['Valdombra', 'bonusbici'];
+    const query = vi.fn(async () => keyword);
+    const result = await run(fakeReviewer(source).verify, vi.fn(async () => JSON.stringify(edited)), { topSearchQuery: query });
+    expect(query).toHaveBeenCalledWith(candidates[0].path);
+    expectDiscovery(result.script, keyword ?? edited.hooks[0], keyword ? 'gsc' : 'domanda');
+  });
 
   it('a script whose every claim is supported passes, with the verdicts kept for the record', async () => {
     const reviewer = fakeReviewer(source);
@@ -959,4 +990,18 @@ describe('border script: not enough data', () => {
   it('needs at least three crossings with enough working-day readings', () => {
     expect(() => buildBorderScript(input([]))).toThrow(/almeno 3 valichi/);
   });
+});
+
+it('carries the job ranking question through both captions without GSC attribution', () => {
+  const built = buildJobScript({ items: describeAll(), day: '2026-12-16', discovery: true });
+  expectDiscovery(built.script, built.script.searchKeyword, 'domanda');
+  expect(validateScriptStructure(built.script).errors).toEqual([]);
+  expect(validateScriptFacts(built.script, built.factsSheet, { allowedNumbers: built.allowedNumbers }).errors).toEqual([]);
+});
+
+it('carries the border question through both captions without GSC attribution', () => {
+  const built = buildBorderScript({ ...input(rank(historyDir(BUSY_WEEK))), discovery: true });
+  expectDiscovery(built.script, built.script.searchKeyword, 'domanda');
+  expect(validateScriptStructure(built.script).errors).toEqual([]);
+  expect(validateScriptFacts(built.script, built.factsSheet, { allowedNumbers: built.allowedNumbers }).errors).toEqual([]);
 });

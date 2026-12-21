@@ -32,6 +32,7 @@ import {
 } from './tiktok-links.mjs';
 import {
   EXPLAINER_TRACE_KEYS,
+  OPTIONAL_EXPLAINER_TRACE_KEYS,
   buildQueueEntry,
   isConfirmedInLedger,
   isPublishedForKindDay,
@@ -99,11 +100,14 @@ export function explainerTrace({ video = {}, script = null } = {}) {
     hookMotif: text(video?.hookMotif ?? video?.qa?.hookMotif ?? script?.scenes?.[0]?.show?.motif),
     hookType: text(video?.hookType ?? video?.qa?.hookType),
     qaOutcome: text(video?.qaOutcome ?? summarizeChecksSummary(video?.checksSummary) ?? summarizeChecks(video?.qa)),
+    searchKeyword: text(script?.searchKeyword),
+    searchKeywordSource: text(script?.searchKeywordSource),
+    hookFamily: text(script?.hookFamily),
     aiDisclosureInVideo: typeof video?.aiDisclosureInVideo === 'boolean' ? video.aiDisclosureInVideo : null,
   };
   const voiceProvider = (typeof voice === 'object' ? text(voice?.provider) : null) ?? text(video?.qa?.provider);
   return Object.fromEntries([
-    ...EXPLAINER_TRACE_KEYS.map((key) => [key, trace[key] ?? null]),
+    ...EXPLAINER_TRACE_KEYS.filter((key) => !OPTIONAL_EXPLAINER_TRACE_KEYS.includes(key) || trace[key]).map((key) => [key, trace[key] ?? null]),
     ...(voiceProvider ? [['voiceProvider', voiceProvider.toLowerCase()]] : []),
   ]);
 }
@@ -115,7 +119,7 @@ export function explainerLedgerFields(channel, trace = null) {
     creativeBaseId: 'explainer',
     creativeVariant: EXPLAINER_VARIANT,
     creativeLabel: EXPLAINER_LABEL,
-    ...Object.fromEntries(EXPLAINER_TRACE_KEYS.map((key) => [key, trace?.[key] ?? null])),
+    ...Object.fromEntries(EXPLAINER_TRACE_KEYS.filter((key) => !OPTIONAL_EXPLAINER_TRACE_KEYS.includes(key) || trace?.[key]).map((key) => [key, trace?.[key] ?? null])),
   };
   if (channel === 'instagram') {
     return {
@@ -185,11 +189,14 @@ export function buildExplainerCaption({ channel, script, lines = [], aiDisclosur
   const bio = channel === 'instagram'
     ? '🔎 Per dettagli e fonti: link in bio.'
     : '👉 Link in bio: frontaliereticino.ch';
-  const hashtags = channel === 'instagram'
+  const searchKeyword = text(script.searchKeyword);
+  const hashtags = searchKeyword && Array.isArray(script.hashtags)
+    ? tiktokHashtags(kind, script.hashtags).join(' ')
+    : channel === 'instagram'
     ? CAROUSEL_HASHTAGS[kind] || CAROUSEL_HASHTAGS.article
     : tiktokHashtags(kind).join(' ');
   const limit = channel === 'instagram' ? INSTAGRAM_CAPTION_MAX_CHARS : TIKTOK_CAPTION_MAX_CHARS;
-  const head = [String(hook).trim(), '', sentence(script.summary)].filter((part, i) => i === 1 || part);
+  const head = [searchKeyword || String(hook).trim(), '', sentence(script.summary)].filter((part, i) => i === 1 || part);
   const voiceNote = aiDisclosureInVideo === false ? [] : [SYNTHETIC_VOICE_NOTE];
   const footer = [outro && `💬 ${String(outro).trim()}`, bio, ...voiceNote, '', hashtags].filter((part) => part !== '' ? Boolean(part) : true);
   const base = [...head, '', ...footer].join('\n');

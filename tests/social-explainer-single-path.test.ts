@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { TIKTOK_VIDEO_CREATIVE_VARIANTS, isTikTokAnswerFormatAssigned, resolveTikTokVideoCreativeVariant } from '../scripts/lib/tiktok-video-creative.mjs';
 import { buildExplainerLedgerEntries, buildExplainerQueueEntry, explainerTrace, summarizeChecks } from '../scripts/lib/social-explainer-publish.mjs';
-import { EXPLAINER_TRACE_KEYS, confirmQueueEntry, parseLedger, parseQueue, sanitizeExplainerTrace } from '../scripts/lib/social-publish-queue.mjs';
+import { EXPLAINER_TRACE_KEYS, OPTIONAL_EXPLAINER_TRACE_KEYS, confirmQueueEntry, parseLedger, parseQueue, sanitizeExplainerTrace } from '../scripts/lib/social-publish-queue.mjs';
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -117,14 +117,19 @@ describe('traceability of an explainer video', () => {
     expect(full).toEqual({ kitVersion: '1.4.0', voiceId: 'M1', voiceDirection: 'regia-2', hookMotif: 'queue', hookType: 'myth', qaOutcome: 'ok · 2/2 bloccanti · 1 avvisi', aiDisclosureInVideo: null, voiceProvider: 'supertonic' });
     const bare = explainerTrace({ video: {}, script: { scenes: [{ type: 'hook', show: {} }] } });
     expect(bare).toEqual({ kitVersion: null, voiceId: null, voiceDirection: null, hookMotif: null, hookType: null, qaOutcome: null, aiDisclosureInVideo: null });
-    expect(Object.keys(bare)).toEqual([...EXPLAINER_TRACE_KEYS]);
+    expect(Object.keys(bare)).toEqual(EXPLAINER_TRACE_KEYS.filter((key: string) => !OPTIONAL_EXPLAINER_TRACE_KEYS.includes(key)));
   });
 
   it('keeps the legacy trace shape for a voice ID without provider evidence', () => {
     const legacy = explainerTrace({ video: { voice: 'M1' } });
     expect(legacy.voiceId).toBe('M1');
-    expect(Object.keys(legacy)).toEqual([...EXPLAINER_TRACE_KEYS]);
+    expect(Object.keys(legacy)).toEqual(EXPLAINER_TRACE_KEYS.filter((key: string) => !OPTIONAL_EXPLAINER_TRACE_KEYS.includes(key)));
     expect(explainerTrace({ video: { voice: 'M1', qa: { provider: ' Supertonic ' } } }).voiceProvider).toBe('supertonic');
+  });
+
+  it('keeps the keyword, provenance and hook family through sanitized trace', () => {
+    const script = { searchKeyword: 'detrazioni fiscali', searchKeywordSource: 'gsc', hookFamily: 'mito' };
+    expect(sanitizeExplainerTrace(explainerTrace({ script }))).toMatchObject(script);
   });
 
   it('summarises the checks: a failed blocking check is «non ok»', () => {

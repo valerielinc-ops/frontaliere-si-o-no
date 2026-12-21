@@ -62,7 +62,7 @@ async function getOAuthToken() {
     }),
   });
   if (!r.ok) {
-    console.error(`OAuth token refresh failed (${r.status}): ${await r.text()}`);
+    console.error(`OAuth token refresh failed (${r.status})`);
     return null;
   }
   return (await r.json()).access_token;
@@ -121,6 +121,24 @@ function normalizePage(page) {
   if (url.origin !== SITE_URL || url.search || url.hash) throw new Error('Page must be a canonical frontaliereticino.ch URL without query/hash');
   if (!url.pathname.endsWith('/')) url.pathname += '/';
   return url;
+}
+
+/** GSC aggregates at query granularity and returns the largest click count first. */
+export async function topSearchQuery(pagePath, { now = new Date(), token, fetchImpl = fetchRetry } = {}) {
+  const page = normalizePage(pagePath);
+  const endDate = shiftDay(gscDay(now), -2);
+  const response = await fetchImpl(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SITE)}/searchAnalytics/query`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token ?? await getToken()}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      startDate: shiftDay(endDate, -27), endDate, type: 'web', dataState: 'final',
+      dimensions: ['query'], aggregationType: 'byPage', rowLimit: 1,
+      dimensionFilterGroups: [{ filters: [{ dimension: 'page', operator: 'equals', expression: page.href }] }],
+    }),
+  }, 1, 10000);
+  if (!response.ok) throw new Error(`GSC query request failed (${response.status})`);
+  const query = (await response.json()).rows?.[0]?.keys?.[0];
+  return typeof query === 'string' ? query.replace(/\s+/gu, ' ').trim() || null : null;
 }
 
 export async function exportPage({ page, window, token, rowLimit = DEFAULT_ROW_LIMIT, maxRows = 100000, fetchImpl = fetchRetry }) {

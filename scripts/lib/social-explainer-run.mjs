@@ -102,6 +102,7 @@ async function scriptForArticle({ deps, day, todayIso, now, log }) {
     // the run date: the writer and the reviewer are told it, and a past deadline told as current stops the article
     today: todayIso,
     fetchSource: deps.article.fetchSource,
+    topSearchQuery: deps.article.topSearchQuery,
     generate: deps.article.generate,
     verify: deps.article.verify,
     prompt: deps.article.prompt,
@@ -139,7 +140,7 @@ async function scriptForJob({ deps, day, now, log }) {
   }
   if (skipped) log(`↪️  job: saltate ${skipped} offerte già usate negli ultimi 30 giorni`);
   if (items.length < 3) throw new Error(`servono almeno 3 offerte non ancora usate (trovate ${items.length})`);
-  const built = buildJobScript({ items, day, viewsSource: deps.job.viewsSource });
+  const built = buildJobScript({ items, day, viewsSource: deps.job.viewsSource, discovery: deps.discovery === true });
   return {
     script: built.script,
     sourceText: built.factsSheet,
@@ -151,7 +152,7 @@ async function scriptForJob({ deps, day, now, log }) {
 
 async function scriptForBorder({ deps, todayIso }) {
   const week = await deps.border.week(todayIso);
-  const built = buildBorderScript(week);
+  const built = buildBorderScript({ ...week, discovery: deps.discovery === true });
   return {
     script: built.script,
     sourceText: built.factsSheet,
