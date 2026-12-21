@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { RC_TO_ENV, SITE_ONLY_RC_KEYS } from '../scripts/load-rc-env.mjs';
+import { RC_TO_ENV, shouldMaskRcValue, SITE_ONLY_RC_KEYS } from '../scripts/load-rc-env.mjs';
 import { INPLACE_KEY } from '../functions/src/assistedApplicationDocxInPlace.js';
 import { RENDERER_KEY } from '../functions/src/assistedApplicationPdfRenderer.js';
 import { DOSSIER_KEY } from '../scripts/assisted-application/lib/dossier.mjs';
@@ -191,8 +191,9 @@ describe('RC_TO_ENV keeps the switches the assisted-application runner reads fro
 });
 
 describe('RC_TO_ENV keeps site-only Remote Config parameters on the site side', () => {
-  it('maps every newsletter/Eventfrog key without introducing a client alias', () => {
+  it('maps every site-only key without introducing a client alias', () => {
     expect([...SITE_ONLY_RC_KEYS]).toEqual([
+      'ASTRA_ROAD_EVENTS_SHADOW_ENABLED',
       'JOBS_FAST_PUBLISH_ENABLED',
       'NEWSLETTER_SECRET',
       'NEWSLETTER_FROM',
@@ -217,5 +218,13 @@ describe('RC_TO_ENV keeps site-only Remote Config parameters on the site side', 
       expect(RC_TO_ENV[key], key).toEqual([key]);
       expect(RC_TO_ENV[key].some((envKey) => envKey.startsWith('VITE_')), key).toBe(false);
     }
+  });
+
+  it('treats the site-only ASTRA shadow values as non-secret booleans', () => {
+    const key = 'ASTRA_ROAD_EVENTS_SHADOW_ENABLED';
+    expect(SITE_ONLY_RC_KEYS.has(key)).toBe(true);
+    expect(RC_TO_ENV[key]).toEqual([key]);
+    expect(shouldMaskRcValue('true', key)).toBe(false);
+    expect(shouldMaskRcValue('false', key)).toBe(false);
   });
 });
