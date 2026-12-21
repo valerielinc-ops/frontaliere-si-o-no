@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-21T15:48:50.986Z",
+  "generatedAt": "2026-12-21T16:25:26.499Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -45240,6 +45240,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-11T02:16:41.887Z"
     },
+    "guidle:Ac9RaqS::f4589159bc434fef5b00071d6279f3a7c8455919c533eb73e4ed41d93c060647": {
+      "id": "guidle:Ac9RaqS",
+      "sourceDescriptionHash": "f4589159bc434fef5b00071d6279f3a7c8455919c533eb73e4ed41d93c060647",
+      "description": "Lesram è un evento hip-hop a Monthey. Malvado è indicato come interprete e l’appuntamento si svolge al Pont Rouge.",
+      "descriptionByLocale": {
+        "it": "Lesram è un evento hip-hop a Monthey. Malvado è indicato come interprete e l’appuntamento si svolge al Pont Rouge.",
+        "en": "Lesram is a hip-hop event in Monthey. Malvado is listed as a performer, and the event takes place at Pont Rouge.",
+        "de": "Lesram ist eine Hip-Hop-Veranstaltung in Monthey. Malvado ist als Künstler angegeben; der Veranstaltungsort ist Pont Rouge.",
+        "fr": "Lesram est un événement hip-hop à Monthey. Malvado est indiqué comme interprète et le rendez-vous se tient au Pont Rouge."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T16:19:24.463Z"
+    },
     "guidle:AC9SXER::a3aca541067da9d2295f27859d0b6f5bea8d620f28c2e09e57b26a1d3156467e": {
       "id": "guidle:AC9SXER",
       "sourceDescriptionHash": "a3aca541067da9d2295f27859d0b6f5bea8d620f28c2e09e57b26a1d3156467e",
@@ -53192,6 +53206,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T15:21:05.948Z"
     },
+    "guidle:Af2H5M6::d063501a75dbf4bb3a5e9387cffca5d398793288c6fe541dddf39e2a9e96c5a0": {
+      "id": "guidle:Af2H5M6",
+      "sourceDescriptionHash": "d063501a75dbf4bb3a5e9387cffca5d398793288c6fe541dddf39e2a9e96c5a0",
+      "description": "Le Romandie ospita un evento di musica pop. Nel programma figurano Aymce e un artista di supporto.",
+      "descriptionByLocale": {
+        "it": "Le Romandie ospita un evento di musica pop. Nel programma figurano Aymce e un artista di supporto.",
+        "en": "Le Romandie hosts a pop music event. Aymce and a supporting act are on the programme.",
+        "de": "Le Romandie ist Veranstaltungsort eines Popmusik-Termins. Auf dem Programm stehen Aymce und ein Support-Act.",
+        "fr": "Le Romandie accueille un événement de musique pop. Aymce et un artiste de soutien figurent au programme."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T16:19:50.889Z"
+    },
     "guidle:AF2Nypg::6a8de41d7e5c5d42d858cece4aa78311c02a0c11928bb7b35ed8c21bd00ae55f": {
       "id": "guidle:AF2Nypg",
       "sourceDescriptionHash": "6a8de41d7e5c5d42d858cece4aa78311c02a0c11928bb7b35ed8c21bd00ae55f",
@@ -53681,6 +53709,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T12:14:57.676Z"
+    },
+    "guidle:AfbauNE::0569d24c311c5a79489fbcf62b60a00492cae1324e3f5edde4b4eca5901a5452": {
+      "id": "guidle:AfbauNE",
+      "sourceDescriptionHash": "0569d24c311c5a79489fbcf62b60a00492cae1324e3f5edde4b4eca5901a5452",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Albani Music Club; comune: Winterthur; cantone: ZH; categoria: Rap; partecipante: Stoner; data: 2027-05-08; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Albani Music Club; comune: Winterthur; cantone: ZH; categoria: Rap; partecipante: Stoner; data: 2027-05-08; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Albani Music Club; municipality: Winterthur; canton: ZH; category: Rap; participant: Stoner; date: 2027-05-08; time: 20:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Albani Music Club; gemeinde: Winterthur; kanton: ZH; kategorie: Rap; mitwirkender: Stoner; datum: 2027-05-08; uhrzeit: 20:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Albani Music Club; commune: Winterthur; canton: ZH; catégorie: Rap; participant: Stoner; date: 2027-05-08; heure: 20:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T16:15:48.154Z"
     },
     "guidle:AFbBkms::e3ffa8f2f99fec8da5088e13d928b0a32bb9fe3cf69068477955fca5a2c51364": {
       "id": "guidle:AFbBkms",
@@ -86147,6 +86189,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-05T16:36:52.629Z"
+    },
+    "guidle:ATZqWeC::27dc12431eb28e2f45a34c2f717a1aa6c751b86147bafdb244998a70385d8063": {
+      "id": "guidle:ATZqWeC",
+      "sourceDescriptionHash": "27dc12431eb28e2f45a34c2f717a1aa6c751b86147bafdb244998a70385d8063",
+      "description": "Charles Nguela si esibisce in uno spettacolo di stand-up comedy al KiFF - Kultur in der Futterfabrik di Aarau. TIMING è il suo quarto spettacolo di stand-up.",
+      "descriptionByLocale": {
+        "it": "Charles Nguela si esibisce in uno spettacolo di stand-up comedy al KiFF - Kultur in der Futterfabrik di Aarau. TIMING è il suo quarto spettacolo di stand-up.",
+        "en": "A stand-up performance by Charles Nguela is scheduled at KiFF - Kultur in der Futterfabrik in Aarau. TIMING is his fourth stand-up show.",
+        "de": "Charles Nguela tritt mit Stand-up-Comedy im KiFF - Kultur in der Futterfabrik in Aarau auf. TIMING ist seine vierte Stand-up-Show.",
+        "fr": "Charles Nguela présente un numéro de stand-up au KiFF - Kultur in der Futterfabrik, à Aarau. TIMING est son quatrième spectacle de stand-up."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T16:17:25.179Z"
     },
     "guidle:AtZyRyX::7f0834384d71b4472f349429f524b3f9fb918ed6aa9ad5517f1a7031af59c0cb": {
       "id": "guidle:AtZyRyX",
@@ -129926,6 +129982,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T09:15:59.981Z"
     },
+    "myswitzerland:3e06b5cbcb5e4b138f13998503d353a7::c970cb55af61fb333acdac46849e50bfa0639bc5c12294e15fcadbce05e2d923": {
+      "id": "myswitzerland:3e06b5cbcb5e4b138f13998503d353a7",
+      "sourceDescriptionHash": "c970cb55af61fb333acdac46849e50bfa0639bc5c12294e15fcadbce05e2d923",
+      "description": "Il mercato serale di Winterthur contempla la partecipazione sia di visitatori sia di venditori. L’evento offre quindi diversi modi di prendervi parte.",
+      "descriptionByLocale": {
+        "it": "Il mercato serale di Winterthur contempla la partecipazione sia di visitatori sia di venditori. L’evento offre quindi diversi modi di prendervi parte.",
+        "en": "The evening market in Winterthur includes participation by both visitors and sellers. The event therefore offers different ways to take part.",
+        "de": "Der Abendmarkt in Winterthur richtet sich sowohl an Besuchende als auch an Personen, die als Verkaufende teilnehmen. Die Veranstaltung umfasst damit unterschiedliche Formen der Beteiligung.",
+        "fr": "Le marché du soir de Winterthour s’adresse aux visiteurs comme aux personnes qui y participent en tant que vendeurs. L’événement prévoit ainsi plusieurs formes de participation."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T16:20:40.088Z"
+    },
     "myswitzerland:3e0d3e8e81be431fa7685b53513e7285::ac0775c55afed02581f17ba3394ea27794138103808534494fd65a2caad5c065": {
       "id": "myswitzerland:3e0d3e8e81be431fa7685b53513e7285",
       "sourceDescriptionHash": "ac0775c55afed02581f17ba3394ea27794138103808534494fd65a2caad5c065",
@@ -131451,6 +131521,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T14:25:10.526Z"
+    },
+    "myswitzerland:40647075e2ba45a484688473a0cc119a::a8bbb14b1ab4b0b4a642ca3576c4dea17525e6cbfaa27e36725d901ed9f8c3ec": {
+      "id": "myswitzerland:40647075e2ba45a484688473a0cc119a",
+      "sourceDescriptionHash": "a8bbb14b1ab4b0b4a642ca3576c4dea17525e6cbfaa27e36725d901ed9f8c3ec",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Lenzerheide; comune: Vaz/Obervaz; cantone: GR; categoria: Event; data: 2026-12-09. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Lenzerheide; comune: Vaz/Obervaz; cantone: GR; categoria: Event; data: 2026-12-09. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Lenzerheide; municipality: Vaz/Obervaz; canton: GR; category: Event; date: 2026-12-09. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Lenzerheide; gemeinde: Vaz/Obervaz; kanton: GR; kategorie: Event; datum: 2026-12-09. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Lenzerheide; commune: Vaz/Obervaz; canton: GR; catégorie: Event; date: 2026-12-09. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T16:16:17.175Z"
     },
     "myswitzerland:406637d227c84d79bbc5462a847cfe17::03f432032a2f9942b7dd9087c6fbf20a337440bc1e8045e2632e52dec167e7b6": {
       "id": "myswitzerland:406637d227c84d79bbc5462a847cfe17",
@@ -135161,6 +135245,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-17T20:24:54.389Z"
+    },
+    "myswitzerland:472fd9916b9b428ebaad52f6f34aefcd::73f347937adeb8c85c88578a2ef62dc67196d91b57a7e4dd2bab3b3a3d97a521": {
+      "id": "myswitzerland:472fd9916b9b428ebaad52f6f34aefcd",
+      "sourceDescriptionHash": "73f347937adeb8c85c88578a2ef62dc67196d91b57a7e4dd2bab3b3a3d97a521",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zermatt; cantone: VS; categoria: Event; data: 2026-12-10. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zermatt; cantone: VS; categoria: Event; data: 2026-12-10. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Zermatt; canton: VS; category: Event; date: 2026-12-10. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Zermatt; kanton: VS; kategorie: Event; datum: 2026-12-10. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Zermatt; canton: VS; catégorie: Event; date: 2026-12-10. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T16:18:00.023Z"
     },
     "myswitzerland:473bddecb0e6481d8e38d04b21910f14::171821add1ac1200c4cba4b7375b5633d1e567a898b22590bc78a0197edb07e1": {
       "id": "myswitzerland:473bddecb0e6481d8e38d04b21910f14",
@@ -241590,6 +241688,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T07:26:50.748Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:A9f9xPk::ce9a570d32b9879b4aa34cd6a6fcf2d7fcfbf5d9996e8a67cf57ddedba1cabc9": {
+      "id": "guidle:A9f9xPk",
+      "sourceDescriptionHash": "ce9a570d32b9879b4aa34cd6a6fcf2d7fcfbf5d9996e8a67cf57ddedba1cabc9",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-21T16:18:21.183Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
