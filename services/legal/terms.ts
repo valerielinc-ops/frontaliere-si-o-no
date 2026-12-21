@@ -7,7 +7,7 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
   "it": {
     "title": "Termini di Servizio",
     "description": "Termini e condizioni di utilizzo di Frontaliere Ticino.",
-    "updated": "Ultimo aggiornamento: 20 dicembre 2026",
+    "updated": "Ultimo aggiornamento: 21 dicembre 2026",
     "introHtml": "<p>Utilizzando la piattaforma <strong>Frontaliere Ticino</strong> (frontaliereticino.ch), accetti i seguenti termini e condizioni di utilizzo.</p>",
     "sections": [
       {
@@ -146,7 +146,7 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
   "en": {
     "title": "Terms of Service",
     "description": "Terms and conditions for using Frontaliere Ticino.",
-    "updated": "Last updated: 20 December 2026",
+    "updated": "Last updated: 21 December 2026",
     "introHtml": "<p>By using the <strong>Frontaliere Ticino</strong> platform (frontaliereticino.ch), you accept the following terms and conditions of use.</p>",
     "sections": [
       {
@@ -285,7 +285,7 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
   "de": {
     "title": "Nutzungsbedingungen",
     "description": "Bedingungen für die Nutzung von Frontaliere Ticino.",
-    "updated": "Letzte Aktualisierung: 20. Dezember 2026",
+    "updated": "Letzte Aktualisierung: 21. Dezember 2026",
     "introHtml": "<p>Mit der Nutzung der Plattform <strong>Frontaliere Ticino</strong> (frontaliereticino.ch) akzeptieren Sie die folgenden Nutzungsbedingungen.</p>",
     "sections": [
       {
@@ -424,7 +424,7 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
   "fr": {
     "title": "Conditions d’utilisation",
     "description": "Conditions d’utilisation de Frontaliere Ticino.",
-    "updated": "Dernière mise à jour : 20 décembre 2026",
+    "updated": "Dernière mise à jour : 21 décembre 2026",
     "introHtml": "<p>En utilisant la plateforme <strong>Frontaliere Ticino</strong> (frontaliereticino.ch), vous acceptez les conditions d’utilisation suivantes.</p>",
     "sections": [
       {
