@@ -118,6 +118,29 @@ describe('SEO localization', () => {
     globalThis.fetch = originalFetch;
   });
 
+  it.each([
+    ['it', 'Aliquote imposta alla fonte 2027'],
+    ['en', 'Official Ticino Withholding Tax Tables 2027'],
+    ['de', 'Offizielle Quellensteuertabellen Tessin 2027'],
+    ['fr', 'Barèmes officiels impôt à la source Tessin 2027'],
+  ] as const)('uses the %s breadcrumb label and path for 2027 withholding tables', async (locale, name) => {
+    const route: AppRoute = { activeTab: 'fisco', fiscoSubTab: 'withholding-rates-2027' };
+    const path = buildPath(route, locale);
+
+    await loadAllLocaleChunks(locale);
+    setLocale(locale);
+    window.history.replaceState({}, '', path);
+    await updateMetaTags(getSeoSection(route));
+
+    const breadcrumb = Array.from(document.querySelectorAll('script[data-dynamic-ld]'))
+      .map((script) => JSON.parse(script.textContent || '{}'))
+      .find((schema) => schema['@type'] === 'BreadcrumbList');
+    expect(breadcrumb?.itemListElement.at(-1)).toMatchObject({
+      name,
+      item: `https://frontaliereticino.ch${path}`,
+    });
+  });
+
   it('canton job-board pages reflect their OWN canton, not a hardcoded Ticino fallback', async () => {
     const route: AppRoute = { activeTab: 'job-board', jobBoardCanton: 'ZH' };
     const section = getSeoSection(route);
