@@ -194,7 +194,8 @@ const AVAILABILITY_OTHER_OBJECT = /\b(?:parcheggi[oa]|parking|car parks?|parkpla
 const RECRUITMENT_CONTEXT = /\b(?:colloqui[oi]|selezion[ei]|interviews?|entretiens?|selection|vorstellungs(?:gesprach|gesprache)|bewerbungs(?:gesprach|gesprache))\b/;
 const RECRUITMENT_DETAILS = /\b(?:dettagli (?:al|in sede di) colloquio|details? (?:at|during) (?:the )?interview|details? (?:im|beim) vorstellungsgesprach|details? (?:a|lors de) l['’]entretien)\b/g;
 const SHIFT_MODIFIERS = /\b(?:seral[ei]|notturn[oi]|diurn[oi]|mattutin[oi]|a rotazione|alternat[oi]|evening|night|daytime|rotating|early|late|abwechselnd|wechselnd|sp[ae]t|nachts?|de jour|de nuit|en soiree|tournants?)\b/g;
-const FRENCH_DUTY_CONTEXT = /\b(?:(?:horaires? de travail|missions? du poste|vos missions|(?:vos )?missions? principales?|taches? du poste|vos taches)\s*[:–-]|(?:le candidat|la candidate|vous)\s+(?:(?:doit|doivent|devra|devez|devrez)\s+)?(?:assur(?:e|ez|er)|effectu(?:e|ez|er))\b)/;
+const FRENCH_DUTY_CONTEXT = /\b(?:(?:horaires? de travail|missions? du poste|vos missions|taches? du poste|vos taches)\s*[:–-]|(?:le candidat|la candidate|vous)\s+(?:(?:doit|doivent|devra|devez|devrez)\s+)?(?:assur(?:e|ez|er)|effectu(?:e|ez|er))\b)/;
+const FRENCH_PRIMARY_DUTY_HEADING = /^\s*(?:vos )?missions? principales?\s*[:–-]/;
 const FRENCH_DUTY_NEGATION = /\baucun(?:e|s|es)?\s+(?:(?:prestation|mission|horaire) de\s+)?service en salle\b/;
 const EXPERIENCE_EXCEPTION = /\b(?:senza (?:alcuna )?esperienza|(?:without (?:any )?|no )experience|ohne (?:jegliche )?(?:berufs)?erfahrung|sans (?:aucune )?experience)\b/g;
 const WEEKEND_EXCLUDED_CONTEXT = /\b(?:non|nessun[oa]?|senza|mai|esclus[oaie]|facoltativ[oaie]|liber[oi]|riposo|tempo libero|chius[oi]|apert[oi]|apertura|event[oi]|no|not|never|without|off|free|leisure|excluded|optional|closed|opening|open hours|events?|festival|kein(?:e[nsrm]?)?|nicht|nie|ohne|ausgeschlossen|ausgenommen|freiwillig|frei(?:e[nsrm]?)?|freizeit|geschlossen|geoffnet|offnungszeiten|veranstaltung(?:en)?|pas|jamais|sans|exclu(?:e|s|es)?|facultati(?:f|ve)s?|repos|temps libre|libres?|ferme(?:e|s|es)?|ouvert(?:e|s|es)?|ouverture|evenement(?:s)?)\b/;
@@ -231,8 +232,10 @@ function matchesWeekendClause(clause: string): boolean {
     // A work schedule can still use shift modifiers; standalone availability cannot.
     return workSignals.some((signal) => {
       if (signal[0] === 'service en salle') {
-        const dutyPrefix = text.slice(Math.max(0, signal.index - WEEKEND_CONTEXT_DISTANCE), signal.index);
-        if (!FRENCH_DUTY_CONTEXT.test(dutyPrefix) || FRENCH_DUTY_NEGATION.test(context)) return false;
+        const dutyPrefixStart = Math.max(0, signal.index - WEEKEND_CONTEXT_DISTANCE);
+        const dutyPrefix = text.slice(dutyPrefixStart, signal.index);
+        const startsWithHeading = dutyPrefixStart === 0 && FRENCH_PRIMARY_DUTY_HEADING.test(dutyPrefix);
+        if ((!startsWithHeading && !FRENCH_DUTY_CONTEXT.test(dutyPrefix)) || FRENCH_DUTY_NEGATION.test(context)) return false;
       }
       const gap = gapToDay(signal);
       return gap.length <= WEEKEND_SIGNAL_DISTANCE
