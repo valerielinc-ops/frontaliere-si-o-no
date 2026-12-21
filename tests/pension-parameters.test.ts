@@ -62,6 +62,7 @@ const BSV_3A_HTML =
   '<p>Si può decidere liberamente quanto versare, fino a un massimo di 7258 franchi all’anno se si è salariati e affiliati a un ' +
   'istituto di previdenza o fino al 20 per cento del proprio reddito fino a un massimo di 36 288 franchi all’anno se si è lavoratori indipendenti</p>';
 const BSV_LPP_HTML = '<p>Guthaben wird aus den jährlichen Altersgutschriften inklusive eines Zinses von mindestens 1,25 % ab 2024 gebildet</p>';
+const BSV_LPP_2027_HTML = '<p>Dieses Guthaben wird aus den jährlichen Altersgutschriften inklusive eines Zinses von mindestens 2 % ab 2027 gebildet (2024-2026: 1,25 %; 2017-2023: 1 %).</p>';
 const FUNDS_HTML =
   '<div class="co-address-content " id="ti-ticino-1"> Nr. 21<br>Kanton: TI<br><br>\n\t\tIstituto delle assicurazioni sociali<br> Via Ghiringhelli 15a<br>' +
   '<table><tr><td>Webseite:</td><td style="padding-left:7px;"><a href="http://www4.ti.ch/dss/ias" target="_blank">x</a></td></tr></table></div>' +
@@ -86,6 +87,12 @@ describe('parser delle fonti ufficiali', () => {
   it('pagine UFAS: massimali 3a e tasso minimo LPP', () => {
     expect(parsePillar3aPage(BSV_3A_HTML)).toEqual({ withLpp: 7258, withoutLpp: 36288 });
     expect(parseMinimumInterestPage(BSV_LPP_HTML)).toEqual({ ratePct: 1.25, since: 2024 });
+  });
+
+  it('pagina UFAS LPP: legge il tasso intero corrente e ignora i tassi storici', () => {
+    expect(parseMinimumInterestPage(BSV_LPP_2027_HTML)).toEqual({ ratePct: 2, since: 2027 });
+    expect(() => parseMinimumInterestPage('<p>(2024-2026: 1,25 %; 2017-2023: 1 %)</p>')).toThrow(/non trovato/);
+    expect(() => parseMinimumInterestPage(`${BSV_LPP_2027_HTML}${BSV_LPP_2027_HTML}`)).toThrow(/ambigua/);
   });
 
   it('elenco ahv-iv.ch delle casse AVS cantonali, anche senza riga «Webseite»', () => {

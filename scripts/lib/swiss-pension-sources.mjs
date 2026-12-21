@@ -129,12 +129,27 @@ export function parsePillar3aPage(html) {
   return { withLpp: parseSwissInteger(m[1]), withoutLpp: parseSwissInteger(m[2]) };
 }
 
-/** Pagina UFAS sulla previdenza professionale: «Zinses von mindestens 1,25 % ab 2024». */
+/**
+ * Pagina UFAS sulla previdenza professionale: legge solo la clausola corrente
+ * «Zinses von mindestens <tasso> % ab <anno>». Il tasso può essere intero
+ * («2 % ab 2027») o decimale («1,25 % ab 2024»); i tassi storici in parentesi
+ * non hanno questo contesto e non devono diventare il dato corrente.
+ */
 export function parseMinimumInterestPage(html) {
   const t = normalizeText(stripTags(html));
-  const m = /Zinses von mindestens (\d+,\d+) ?% ab (\d{4})/.exec(t);
-  if (!m) throw new Error('pagina UFAS LPP: tasso d\'interesse minimo non trovato');
-  return { ratePct: parsePercent(m[1]), since: Number(m[2]) };
+  const matches = [...t.matchAll(/\bZinses von mindestens\s+(\d+(?:[,.]\d+)?)\s*%\s+ab\s+(\d{4})(?!\d)/gu)];
+  if (matches.length === 0) {
+    throw new Error('pagina UFAS LPP: tasso d\'interesse minimo non trovato');
+  }
+  if (matches.length !== 1) {
+    throw new Error(`pagina UFAS LPP: clausola del tasso minimo ambigua (${matches.length} occorrenze)`);
+  }
+  const ratePct = parsePercent(matches[0][1]);
+  const since = Number(matches[0][2]);
+  if (!Number.isFinite(ratePct) || ratePct <= 0 || !Number.isInteger(since)) {
+    throw new Error('pagina UFAS LPP: tasso d\'interesse minimo non valido');
+  }
+  return { ratePct, since };
 }
 
 /**
