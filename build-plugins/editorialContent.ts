@@ -763,6 +763,39 @@ function buildSchoolCalendarHero(locale: SchoolLocale): string {
  ].join('');
 }
 
+// Hypothetical values for the editorial example, independent of the rate snapshot.
+function renderExchangeExample(locale: string, labels: {
+ caption: string;
+ headers: [string, string, string];
+ rows: [string, string, string, string, string, string];
+}): string {
+ const budgetChf = 1000;
+ const referenceEurPerChf = 1 / 0.8;
+ const spread = 0.01;
+ const feeEur = 5;
+ const feeChf = 4;
+ const referenceEur = budgetChf * referenceEurPerChf;
+ const offeredEurPerChf = referenceEurPerChf * (1 - spread);
+ const afterFeeEur = budgetChf * offeredEurPerChf - feeEur;
+ const afterFeeChf = (budgetChf - feeChf) * offeredEurPerChf;
+ const money = (value: number, unit: 'CHF' | 'EUR') => new Intl.NumberFormat(locale, {
+  style: 'currency',
+  currency: unit,
+  currencyDisplay: 'code',
+ }).format(value);
+ const values = [
+  [money(budgetChf, 'CHF'), money(budgetChf, 'CHF')],
+  [money(referenceEur, 'EUR'), money(referenceEur, 'EUR')],
+  [money(spread * referenceEur, 'EUR'), money(spread * (budgetChf - feeChf) * referenceEurPerChf, 'EUR')],
+  [money(feeEur, 'EUR'), money(feeChf, 'CHF')],
+  [money(afterFeeEur, 'EUR'), money(afterFeeChf, 'EUR')],
+  [money((referenceEur - afterFeeEur) / referenceEurPerChf, 'CHF'), money((referenceEur - afterFeeChf) / referenceEurPerChf, 'CHF')],
+ ];
+ return `<div class="max-w-full overflow-x-auto"><table class="w-full text-left text-sm"><caption class="mb-2 text-left font-semibold">${labels.caption}</caption>
+ <thead><tr>${labels.headers.map(label => `<th scope="col" class="px-2 py-1">${label}</th>`).join('')}</tr></thead>
+ <tbody>${labels.rows.map((label, i) => `<tr><th scope="row" class="px-2 py-1">${label}</th><td class="px-2 py-1">${values[i][0]}</td><td class="px-2 py-1">${values[i][1]}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
 export const SECTION_EDITORIAL: SectionEditorialMap = {
  '/petizione-dosso-stabio': {
   it: [
@@ -909,47 +942,56 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  // ───── Comparators ────────────────────────────────────────────
  '/compara-servizi/cambio-franco-euro': {
  it: [
- '<h2 class="s-FoMhWG">Cambio franco-euro: tasso e spread in sintesi</h2>',
- '<p>Il <strong>cambio franco-euro (CHF/EUR)</strong> è uno dei più importanti per i frontalieri italiani: ogni CHF guadagnato in Svizzera deve essere convertito in EUR per le spese familiari in Italia. Il tasso "mid-market" è il prezzo reale di mercato interbancario (il valore del giorno è indicato in questa pagina). Il <strong>tasso "di vendita"</strong> applicato dai provider a un cliente retail è più alto di una percentuale chiamata <em>spread</em> che varia da 0,3% (servizi online) a oltre 3% (banche tradizionali e uffici di cambio). La differenza è il guadagno del provider e il costo per l\'utente.</p>',
- '<h2 class="s-FoMhWG">Tabella spread 2026 dei principali provider</h2>',
- '<p>Ecco i principali provider di cambio CHF/EUR ordinati per spread medio (gennaio-marzo 2026): <strong>Wise 0,35-0,60%</strong>, <strong>Revolut Standard 0,5% (+1% weekend)</strong>, <strong>Revolut Premium/Metal 0% (entro soglia)</strong>, <strong>N26 You/Metal 0,1%</strong>, <strong>PostFinance 1,3-1,8%</strong>, <strong>Raiffeisen 1,5-2%</strong>, <strong>UBS 1,8-2,5%</strong>, <strong>Banca Stato 1,2-1,8%</strong>, <strong>Banche italiane (Intesa, UniCredit) 2-3%</strong>, <strong>Uffici cambio aeroporto/stazione 3-6%</strong>. Per frontalieri che cambiano CHF 3.000-7.000/mese il risparmio di Wise rispetto a una banca tradizionale è tipicamente di CHF 60-150/mese, pari a CHF 720-1.800 all\'anno. Si tratta di un importo che giustifica ampiamente l\'apertura di un conto Wise gratuito.</p>',
- '<h2 class="s-FoMhWG">Calcolatore commissione: quanto costa davvero il cambio</h2>',
- '<p>Per calcolare il costo reale di un cambio si applica la formula: <code>costo = importo × (spread + commissione fissa)</code>. Esempio: cambio di CHF 5.000 con Wise (spread 0,45% + €3 fissi) = CHF 22,50 + €3 ≈ CHF 25,70. Stesso importo con PostFinance (spread 1,6%) = CHF 80. Differenza: CHF 54 per una singola operazione, CHF 648/anno se ripetuta mensilmente. Il nostro <em>calcolatore commissione cambio</em> confronta i 6 provider principali allo stesso tasso di riferimento di <a href="/cambio-franco-euro/">/cambio-franco-euro/</a>, considerando importo, frequenza, tipo di conto (corrente, multivaluta, carta prepagata). <strong>Attenzione</strong>: molti provider mostrano "commissione zero" ma inseriscono lo spread nel tasso di cambio — confrontare sempre il tasso effettivo ricevuto con il mid-market.</p>',
- '<h2 class="s-FoMhWG">Strategia ottimale per frontalieri</h2>',
- '<p>La strategia più conveniente dipende dall\'uso: <strong>(A) Famiglia in Italia, spese in EUR</strong>: ricevere stipendio su conto svizzero → ogni mese trasferire a Wise/Revolut la quota da spendere in Italia → cambio CHF→EUR a spread 0,3-0,5% → bonifico sul conto italiano. <strong>(B) Permesso B</strong>: conto svizzero principale, cambio solo per vacanze. <strong>(C) Freelance con partita IVA italiana</strong>: conto multivaluta (Wise Borderless, Revolut Business) con IBAN CH + IBAN EU. <strong>Dritta avanzata</strong>: impostare un alert di tasso con una soglia scelta sopra il valore del giorno, per cambiare quando il franco è più forte.</p>',
- '<h2 class="s-FoMhWG">Storia del tasso CHF/EUR e impatto</h2>',
- '<p>Il tasso CHF/EUR è stato storicamente volatile: dal <strong>floor</strong> imposto dalla BNS (1 EUR = 1,20 CHF) dal 2011 al 15 gennaio 2015 (famoso "Franken-Schock"), fino a un franco oltre la parità: dal 2023 al 2026 i tassi di riferimento BCE sono andati da circa 0,99 a 1,11 euro per franco. Per i frontalieri un franco forte significa stipendio EUR più alto a parità di CHF lordo (es. CHF 6.000 = EUR 6.600 a 1,10 contro EUR 6.300 a 1,05). Per pianificare le spese: conservare almeno 2-3 mensilità di stipendio in CHF su conto svizzero come "cuscinetto" in caso di deprezzamento rapido del franco, e monitorare le decisioni di politica monetaria trimestrali di BCE e BNS.</p>',
- '<p class="s-tTvoK-">Fonte: tasso interbancario rilevato una volta al giorno, lo stesso di <a class="s-OsohZU" href="/cambio-franco-euro/">Cambio franco-euro oggi</a>; storico da <a class="s-OsohZU" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">tassi di riferimento BCE</a>.</p>',
+ '<h2 class="s-FoMhWG">Cambio franco-euro: confronta gli euro ricevuti</h2>',
+ '<p>A parità di CHF spesi, conviene il preventivo che accredita più EUR. Confronta importo, tipo di conto, modalità di invio, data e ora. Verifica che il totale includa anche eventuali costi di trasferimento o di incasso.</p>',
+ '<h2 class="s-FoMhWG">Quanto incidono spread e commissioni</h2>',
+ '<p>In questo esempio ipotetico, 1 EUR vale 0,80 CHF, quindi 1 CHF vale 1,25 EUR. Lo spread dell’1% riduce il tasso in EUR per CHF. Non ci sono altri costi.</p>',
+ renderExchangeExample('it-IT', {
+  caption: 'Esempio ipotetico con lo stesso budget in CHF',
+  headers: ['Voce', 'Commissione in EUR dopo il cambio', 'Commissione in CHF prima del cambio'],
+  rows: ['Budget speso', 'Controvalore al riferimento', 'Costo dello spread', 'Commissione fissa', 'Importo ricevuto', 'Costo totale al tasso di riferimento'],
+ }),
+ '<p>Se la commissione è in EUR, sottraila dopo aver convertito i CHF al tasso offerto. Se è in CHF e viene trattenuta dal budget, sottraila prima di convertire. Per esprimere il costo totale in CHF, confronta il controvalore di riferimento e gli EUR ricevuti, poi riconverti la differenza al riferimento.</p>',
+ '<p class="s-tTvoK-">Come riferimento storico, il 21 dicembre 2026 la BCE indicava 0,9277 CHF per 1 EUR, cioè circa 1,0779 EUR per CHF. Il riferimento BCE è informativo. Il calcolatore usa il suo snapshot e, se il cambio non è aggiornato, il valore disponibile può risalire a una data precedente. Consulta <a class="s-OsohZU" href="/cambio-franco-euro/">Cambio franco-euro oggi</a> e i <a class="s-OsohZU" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">tassi di riferimento BCE</a>.</p>',
  ],
  en: [
- '<h2 class="s-FoMhWG">CHF/EUR exchange: rate and spread in a nutshell</h2>',
- '<p>The <strong>CHF/EUR exchange</strong> is one of the most important for Italian cross-border workers: every CHF earned in Switzerland must be converted to EUR for family expenses in Italy. The "mid-market" rate is the real interbank price (today\'s value is shown on this page). Retail "sell" rates from providers are higher than mid-market by a percentage called <em>spread</em>, ranging from 0.3% (online services) to over 3% (traditional banks and exchange bureaus).</p>',
- '<h2 class="s-FoMhWG">2026 spread table for main providers</h2>',
- '<p>Ranked by average spread (Q1 2026): Wise 0.35-0.60%, Revolut Standard 0.5% (+1% weekend), Revolut Premium 0%, N26 You/Metal 0.1%, PostFinance 1.3-1.8%, UBS 1.8-2.5%, Italian banks 2-3%, airport bureaus 3-6%. A cross-border worker exchanging CHF 5,000/month saves CHF 60-150 with Wise vs a traditional bank — roughly CHF 720-1,800 per year.</p>',
- '<h2 class="s-FoMhWG">Optimal strategy for cross-border workers</h2>',
- '<p>Receive your salary on a Swiss account → each month transfer the amount needed in Italy via Wise/Revolut → bank transfer to your Italian account. Advanced tip: set a rate alert above today\'s value to exchange when the franc is stronger. Keep 2-3 months of salary in CHF as a buffer against sudden CHF depreciation.</p>',
- 'Beyond instant conversion, interactive charts show the Swiss franc to euro exchange rate history over the last 12 months, useful for identifying the best time to convert your salary.',
- '<p class="s-tTvoK-">Source: interbank rate observed once a day, the same as on <a class="s-OsohZU" href="/en/chf-eur-exchange/">CHF to EUR today</a>; history from <a class="s-OsohZU" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">ECB reference rates</a>.</p>',
+ '<h2 class="s-FoMhWG">CHF to EUR: compare how much arrives</h2>',
+ '<p>For the same total spent in CHF, choose the quote that delivers more EUR. Compare the amount, account type, transfer method, date and time. Include any transfer or recipient fees in the comparison.</p>',
+ '<h2 class="s-FoMhWG">How the spread and fees affect the transfer</h2>',
+ '<p>In this hypothetical example, 1 EUR equals 0.80 CHF, so 1 CHF equals 1.25 EUR. The 1% spread lowers the rate in EUR per CHF. There are no other charges.</p>',
+ renderExchangeExample('en-GB', {
+  caption: 'Hypothetical example with the same CHF budget',
+  headers: ['Item', 'EUR fee after conversion', 'CHF fee before conversion'],
+  rows: ['Budget spent', 'Value at the reference rate', 'Cost of the spread', 'Fixed fee', 'Amount received', 'Total cost at the reference rate'],
+ }),
+ '<p>For a fee in EUR, subtract it after converting the CHF at the offered rate. If the fee is in CHF and comes out of the budget, subtract it before converting. To express the total cost in CHF, compare the reference value with the EUR received and convert the difference at the reference rate.</p>',
+ '<p class="s-tTvoK-">On 21 December 2026 the ECB published a historical reference of 0.9277 CHF per EUR, or about 1.0779 EUR per CHF. The ECB rate is for reference. The calculator uses its own snapshot, which may show an earlier date when an updated rate is unavailable. See <a class="s-OsohZU" href="/en/chf-eur-exchange/">CHF to EUR today</a> and the <a class="s-OsohZU" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">ECB reference rates</a>.</p>',
  ],
  de: [
- '<h2 class="s-FoMhWG">CHF/EUR Wechselkurs: Kurs und Spread im Überblick</h2>',
- '<p>Der <strong>CHF/EUR-Wechselkurs</strong> ist für italienische Grenzgänger einer der wichtigsten: Jeder in der Schweiz verdiente CHF muss in EUR umgewandelt werden. Der "Mid-Market"-Kurs ist der reale Interbankenkurs (der Tageswert steht auf dieser Seite). Der vom Anbieter angewandte Retail-Kurs ist um einen Spread von 0,3 % (Online-Dienste) bis über 3 % (traditionelle Banken) höher.</p>',
- '<h2 class="s-FoMhWG">Spread-Tabelle 2026 der wichtigsten Anbieter</h2>',
- '<p>Rangliste (Q1 2026): Wise 0,35-0,60 %, Revolut Standard 0,5 %, Revolut Premium 0 %, N26 You/Metal 0,1 %, PostFinance 1,3-1,8 %, UBS 1,8-2,5 %, italienische Banken 2-3 %. Ein Grenzgänger, der CHF 5.000/Monat wechselt, spart mit Wise CHF 60-150 gegenüber einer traditionellen Bank — etwa CHF 720-1.800 pro Jahr.</p>',
- '<h2 class="s-FoMhWG">Optimale Strategie für Grenzgänger</h2>',
- '<p>Lohn auf einem Schweizer Konto empfangen → monatlich den in Italien benötigten Betrag über Wise/Revolut überweisen. Tipp: einen Kurs-Alert über dem Tageswert einrichten, um bei stärkerem Franken zu wechseln. 2-3 Monatsgehälter als Puffer halten.</p>',
- 'Interaktive Grafiken zeigen den Verlauf des Schweizer Franken zum Euro über die letzten 12 Monate — nützlich, um den besten Zeitpunkt für die Gehaltsumrechnung zu finden.',
- '<p class="s-tTvoK-">Quelle: einmal täglich erfasster Interbankenkurs, derselbe wie auf der Seite <a class="s-OsohZU" href="/de/franken-euro-kurs/">CHF-EUR-Kurs heute</a>; Verlauf aus <a class="s-OsohZU" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">EZB-Referenzkursen</a>.</p>',
+ '<h2 class="s-FoMhWG">CHF in EUR wechseln: Was kommt an?</h2>',
+ '<p>Bei gleichen Gesamtausgaben in CHF ist das Angebot mit der höheren Gutschrift in EUR günstiger. Vergleichen Sie Betrag, Konto, Überweisungsart, Datum und Uhrzeit. Rechnen Sie mögliche Überweisungs- oder Empfangsgebühren mit ein.</p>',
+ '<h2 class="s-FoMhWG">So wirken sich Kursabschlag und Gebühren aus</h2>',
+ '<p>In diesem Rechenbeispiel entspricht 1 EUR 0,80 CHF. Damit entspricht 1 CHF 1,25 EUR. Der Abschlag von 1 % senkt den Kurs in EUR je CHF. Weitere Gebühren fallen in diesem Beispiel nicht an.</p>',
+ renderExchangeExample('de-DE', {
+  caption: 'Rechenbeispiel mit gleichem Budget in CHF',
+  headers: ['Posten', 'Gebühr in EUR nach dem Wechsel', 'Gebühr in CHF vor dem Wechsel'],
+  rows: ['Gesamtausgabe', 'Gegenwert zum Referenzkurs', 'Kosten des Kursabschlags', 'Festgebühr', 'Gutschrift', 'Gesamtkosten zum Referenzkurs'],
+ }),
+ '<p>Eine Gebühr in EUR ziehen Sie nach der Umrechnung zum angebotenen Kurs ab. Wird eine CHF-Gebühr vom Budget einbehalten, ziehen Sie diese vor dem Wechsel ab. Für die Gesamtkosten in CHF rechnen Sie die Differenz zwischen dem Referenzwert und der Gutschrift zum Referenzkurs zurück.</p>',
+ '<p class="s-tTvoK-">Am 21. Dezember 2026 veröffentlichte die EZB einen Referenzkurs von 0,9277 CHF je EUR, also rund 1,0779 EUR je CHF. Der EZB-Kurs dient der Information. Der Rechner nutzt seinen gespeicherten Kursstand, der ohne Aktualisierung ein früheres Datum haben kann. Siehe <a class="s-OsohZU" href="/de/franken-euro-kurs/">CHF-EUR-Kurs heute</a> und die <a class="s-OsohZU" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">EZB-Referenzkurse</a>.</p>',
  ],
  fr: [
- '<h2 class="s-FoMhWG">Change CHF/EUR : taux et spread en bref</h2>',
- '<p>Le <strong>change CHF/EUR</strong> est l\'un des plus importants pour les frontaliers italiens : chaque CHF gagné en Suisse doit être converti en EUR. Le taux "mid-market" est le prix réel interbancaire (la valeur du jour figure sur cette page). Le taux retail appliqué par les prestataires est supérieur d\'un <em>spread</em> variant de 0,3 % (services en ligne) à plus de 3 % (banques traditionnelles).</p>',
- '<h2 class="s-FoMhWG">Tableau des spreads 2026</h2>',
- '<p>Classement (T1 2026) : Wise 0,35-0,60 %, Revolut Standard 0,5 %, Revolut Premium 0 %, N26 You/Metal 0,1 %, PostFinance 1,3-1,8 %, UBS 1,8-2,5 %, banques italiennes 2-3 %. Un frontalier changeant CHF 5 000/mois économise avec Wise CHF 60-150 par rapport à une banque traditionnelle — environ CHF 720-1.800 par an.</p>',
- '<h2 class="s-FoMhWG">Stratégie optimale</h2>',
- '<p>Recevoir le salaire sur un compte suisse → chaque mois transférer le montant nécessaire en Italie via Wise/Revolut. Astuce : paramétrer une alerte de taux au-dessus de la valeur du jour pour changer quand le franc est plus fort. Conserver 2-3 mois de salaire en CHF comme tampon.</p>',
- 'Des graphiques interactifs montrent l\'historique du taux de change franc suisse / euro sur les 12 derniers mois, utile pour identifier le meilleur moment pour convertir votre salaire.',
- '<p class="s-tTvoK-">Source : taux interbancaire relevé une fois par jour, le même que sur <a class="s-OsohZU" href="/fr/change-franc-euro/">Taux CHF EUR du jour</a> ; historique issu des <a class="s-OsohZU" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">taux de référence BCE</a>.</p>',
+ '<h2 class="s-FoMhWG">Change CHF/EUR : comparez les euros reçus</h2>',
+ '<p>À dépense totale égale en CHF, le meilleur devis est celui qui crédite le plus d’EUR. Comparez le montant, le type de compte, le mode de transfert, la date et l’heure. Incluez les éventuels frais de transfert et de réception.</p>',
+ '<h2 class="s-FoMhWG">Effet de la marge de change et des frais</h2>',
+ '<p>Dans cet exemple fictif, 1 EUR vaut 0,80 CHF, donc 1 CHF vaut 1,25 EUR. La marge de 1 % réduit le taux exprimé en EUR par CHF. Aucun autre frais n’est appliqué dans cet exemple.</p>',
+ renderExchangeExample('fr-FR', {
+  caption: 'Exemple fictif avec le même budget en CHF',
+  headers: ['Poste', 'Frais en EUR après conversion', 'Frais en CHF avant conversion'],
+  rows: ['Budget dépensé', 'Contre-valeur au taux de référence', 'Coût de la marge', 'Frais fixes', 'Montant reçu', 'Coût total au taux de référence'],
+ }),
+ '<p>Déduisez des frais en EUR après avoir converti les CHF au taux proposé. Si des frais en CHF sont prélevés sur le budget, déduisez-les avant la conversion. Pour obtenir le coût total en CHF, convertissez au taux de référence l’écart entre la contre-valeur de référence et le montant reçu en EUR.</p>',
+ '<p class="s-tTvoK-">Le 21 décembre 2026, la BCE publiait un taux de référence de 0,9277 CHF par EUR, soit environ 1,0779 EUR par CHF. Le taux de la BCE est indicatif. Le calculateur utilise son propre taux enregistré, qui peut dater d’un jour antérieur faute d’actualisation. Consultez <a class="s-OsohZU" href="/fr/change-franc-euro/">le taux CHF/EUR du jour</a> et les <a class="s-OsohZU" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">taux de référence de la BCE</a>.</p>',
  ],
  },
  '/compara-servizi/confronta-casse-malati': {
