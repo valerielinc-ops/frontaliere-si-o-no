@@ -11,7 +11,7 @@ import type { JobLandingLocale, LandingJobLink } from './jobEditorialLanding';
  * The first two intents are backed by the observed Ticino search clusters
  * "tedesco/german-speaking" and "senza esperienza/without experience".
  */
-export const JOB_INTENT_KEYS = ['german-speaking', 'without-experience'] as const;
+export const JOB_INTENT_KEYS = ['german-speaking', 'without-experience', 'weekend'] as const;
 export type JobIntentKey = (typeof JOB_INTENT_KEYS)[number];
 export const JOB_INTENT_MIN_INDEXABLE_JOBS = 5;
 
@@ -131,9 +131,89 @@ const INTENT_COPY: Record<JobIntentKey, Record<JobLandingLocale, IntentCopy>> = 
       openAllLabel: 'Voir toutes les offres au Tessin',
     },
   },
+  weekend: {
+    it: {
+      slug: 'lavoro-weekend-ticino',
+      title: 'Lavoro nel weekend in Ticino | Offerte aggiornate',
+      heading: 'Lavoro nel weekend in Ticino',
+      description: (count) => `Consulta ${count} offerte attive in Ticino con turni o disponibilità richiesti nel fine settimana.`,
+      intro: 'Verifica nell’annuncio i giorni e gli orari richiesti: alcuni posti prevedono turni nel fine settimana oltre a quelli feriali.',
+      countsLabel: 'offerte con lavoro nel fine settimana',
+      feedLabel: 'Offerte con turni nel weekend',
+      latestLabel: 'Nuovi annunci degli ultimi 3 giorni',
+      relatedLabel: 'Altri percorsi di ricerca',
+      openAllLabel: 'Vedi tutte le offerte in Ticino',
+    },
+    en: {
+      slug: 'weekend-jobs-ticino',
+      title: 'Weekend jobs in Ticino | Updated listings',
+      heading: 'Weekend jobs in Ticino',
+      description: (count) => `Browse ${count} active jobs in Ticino that mention weekend shifts or weekend availability.`,
+      intro: 'Check the days and hours in each listing. Some roles include weekend shifts alongside weekdays.',
+      countsLabel: 'jobs with weekend work',
+      feedLabel: 'Jobs with weekend shifts',
+      latestLabel: 'New listings from the last 3 days',
+      relatedLabel: 'Other search paths',
+      openAllLabel: 'See all jobs in Ticino',
+    },
+    de: {
+      slug: 'wochenendjobs-tessin',
+      title: 'Wochenendjobs im Tessin | Aktuelle Stellen',
+      heading: 'Wochenendjobs im Tessin',
+      description: (count) => `Entdecken Sie ${count} aktive Stellen im Tessin mit Wochenendschichten oder erforderlicher Wochenendverfügbarkeit.`,
+      intro: 'Prüfen Sie die vorgesehenen Tage und Arbeitszeiten. Bei manchen Stellen kommen Wochenendschichten zu den Werktagen hinzu.',
+      countsLabel: 'Stellen mit Wochenendarbeit',
+      feedLabel: 'Stellen mit Wochenendschichten',
+      latestLabel: 'Neue Anzeigen der letzten 3 Tage',
+      relatedLabel: 'Weitere Suchwege',
+      openAllLabel: 'Alle Jobs im Tessin ansehen',
+    },
+    fr: {
+      slug: 'emplois-week-end-tessin',
+      title: 'Emplois le week-end au Tessin | Offres à jour',
+      heading: 'Emplois le week-end au Tessin',
+      description: (count) => `Consultez ${count} offres actives au Tessin avec des services le week-end ou une disponibilité demandée.`,
+      intro: 'Vérifiez les jours et les horaires dans chaque annonce. Certains postes prévoient aussi des services en semaine.',
+      countsLabel: 'offres avec travail le week-end',
+      feedLabel: 'Offres avec des services le week-end',
+      latestLabel: 'Nouvelles offres des 3 derniers jours',
+      relatedLabel: 'Autres parcours de recherche',
+      openAllLabel: 'Voir toutes les offres au Tessin',
+    },
+  },
 };
 
+// Work signals must qualify the days in the same clause. Check each field
+// separately so a title or a general requirement cannot qualify opening hours.
+const WEEKEND_DAYS = /\b(?:week[ -]?ends?|fine settimana|sabat[oi]|domenic(?:a|he|ale|ali)|saturdays?|sundays?|wochenend(?:e[ns]?)?|samstag(?:s|en)?|sonntag(?:s|en)?|samedis?|dimanches?)\b/g;
+const WEEKEND_WORK = /\b(?:lavor(?:o|are|ando)|turn[oi]|disponibilita|work(?:ing)?|shifts?|availability|available|arbeit(?:en)?|schicht(?:en)?|einsatz(?:e)?|bereitschaft|travail(?:ler)?|services?|disponibilite|disponible)\b/g;
+const WEEKEND_COMPOUND_WORK = /\bwochenend(?:arbeit|dienst(?:e)?|schicht(?:en)?|einsatz)\b/;
+const WEEKEND_OTHER_CONTEXT = /\b(?:non|nessun[oa]?|senza|liber[oi]|riposo|chius[oi]|apert[oi]|apertura|event[oi]|no|not|without|off|free|closed|opening|open(?:ing)? hours|events?|kein(?:e[nsrm]?)?|nicht|ohne|frei(?:e[nsrm]?)?|geschlossen|geoffnet|offnungszeiten|veranstaltung(?:en)?|pas|sans|repos|libres?|ferme(?:e|s|es)?|ouvert(?:e|s|es)?|ouverture|evenement(?:s)?)\b/;
+
+function matchesWeekendWork(job: JobLike): boolean {
+  return [job.title, job.description, job.requirements].flat().some((field) => {
+    if (typeof field !== 'string') return false;
+    const text = field.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    return text.split(/[.!?;\r\n•]+|\b(?:ma|but|aber|mais)\b/).some((clause) => {
+      if (WEEKEND_COMPOUND_WORK.test(clause) && !WEEKEND_OTHER_CONTEXT.test(clause)) return true;
+      for (const day of clause.matchAll(WEEKEND_DAYS)) {
+        const dayEnd = day.index + day[0].length;
+        for (const signal of clause.matchAll(WEEKEND_WORK)) {
+          const signalEnd = signal.index + signal[0].length;
+          const distance = Math.max(day.index - signalEnd, signal.index - dayEnd, 0);
+          if (distance > 55) continue;
+          const start = Math.max(0, Math.min(day.index, signal.index) - 24);
+          const end = Math.max(dayEnd, signalEnd) + 24;
+          if (!WEEKEND_OTHER_CONTEXT.test(clause.slice(start, end))) return true;
+        }
+      }
+      return false;
+    });
+  });
+}
+
 const INTENT_MATCHERS: Record<JobIntentKey, (job: JobLike) => boolean> = {
+  weekend: matchesWeekendWork,
   'german-speaking': (job) => {
     const text = intentText(job);
     return /\b(?:tedesc\w*|deutsch\w*|german(?:[- ]speaking|ophone)?\w*|allemand\w*)\b/i.test(text);
@@ -311,7 +391,7 @@ export function buildJobIntentLandingModel(options: {
   const relatedLinks = JOB_INTENT_KEYS
     .filter((key) => key !== options.intentKey)
     .map((key) => {
-      const count = options.jobs.filter((job) => resolveJobCanton(job) === canton && matchesJobIntent(job, key)).length;
+      const count = countJobIntentLandingMatches(options.jobs, key, canton);
       return {
         label: INTENT_COPY[key][options.locale].heading,
         href: ensureTrailingSlash(`${options.baseUrl.replace(/\/+$/, '')}${`${options.localePrefix}/${options.sectionSlug}/${getJobIntentLandingSlug(options.locale, key)}`.replace(/\/+/g, '/')}`),

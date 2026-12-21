@@ -4,8 +4,11 @@ import {
   countJobIntentLandingMatches,
   getJobIntentLandingSlug,
   JOB_INTENT_KEYS,
+  matchesJobIntent,
   resolveJobIntentKeyBySlug,
 } from '../build-plugins/jobIntentLanding';
+import { activeJobDetailInventoryExclusionReason } from '../build-plugins/shared/activeJobDetailInventory.mjs';
+import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
 import { resolveEditorialJobLandingDescriptor } from '../build-plugins/jobEditorialLanding';
 import { resolveSearchConsoleCompatTarget } from '../build-plugins/searchConsoleCompat';
 
@@ -25,7 +28,7 @@ function job(overrides: Record<string, unknown> = {}) {
 
 describe('job intent landings', () => {
   it('keeps a small, localized, trailing-slash intent URL set', () => {
-    expect(JOB_INTENT_KEYS).toEqual(['german-speaking', 'without-experience']);
+    expect(JOB_INTENT_KEYS).toEqual(['german-speaking', 'without-experience', 'weekend']);
     expect(getJobIntentLandingSlug('it', 'german-speaking')).toBe('lavoro-tedesco-ticino');
     expect(getJobIntentLandingSlug('de', 'without-experience')).toBe('jobs-ohne-erfahrung-tessin');
     expect(resolveJobIntentKeyBySlug('emplois-sans-experience-tessin')).toBe('without-experience');
@@ -98,4 +101,57 @@ describe('job intent landings', () => {
       expect.objectContaining({ count: 5 }),
     ]);
   });
+  it.each([
+    ['Disponibilità al lavoro a turni, domeniche e festivi compresi', 'Turni diurni e weekend liberi'],
+    ['Weekend shifts are required', 'Weekday shifts only. Opening hours on Saturdays'],
+    ['Bereitschaft zur Arbeit am Sonntag', 'Keine Arbeit am Wochenende'],
+    ['Disponibilité demandée les samedis et dimanches', 'Travail en semaine. Événements le dimanche'],
+  ])('recognizes explicit weekend requirements and excludes unrelated mentions', (positive, negative) => {
+    expect(matchesJobIntent(job({ description: positive }), 'weekend')).toBe(true);
+    expect(matchesJobIntent(job({ description: negative }), 'weekend')).toBe(false);
+  });
+
+  it('uses the same five active, distinct Ticino jobs in its feed and related links', () => {
+    const now = new Date();
+    const dates = (days: number) => new Date(now.getTime() + days * 86_400_000).toISOString();
+    const weekendJobs = Array.from({ length: 5 }, (_, index) => job({
+      id: `weekend-${index}`,
+      slug: `weekend-${index}`,
+      description: 'Disponibilità al lavoro a turni, domeniche e festivi compresi. Tedesco B2.',
+      crawledAt: dates(-1),
+      postedDate: dates(-1),
+    }));
+    const last = weekendJobs[4];
+    const selectJobs = (scenario: Array<ReturnType<typeof job> & { expiredAt?: string }>) => dedupeListingInventoryById([
+      ...scenario,
+      weekendJobs[0],
+      job({ ...last, id: 'outside-ti', canton: 'GR', location: 'Chur' }),
+    ].filter((listing) => activeJobDetailInventoryExclusionReason(listing) === null));
+    const options = {
+      locale: 'it' as const,
+      now,
+      localizedSlug: (item: Record<string, unknown>) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    };
+
+    const active = selectJobs(weekendJobs);
+    const weekend = buildJobIntentLandingModel({ ...options, jobs: active, intentKey: 'weekend' });
+    const german = buildJobIntentLandingModel({ ...options, jobs: active, intentKey: 'german-speaking' });
+    expect(countJobIntentLandingMatches(active, 'weekend')).toBe(5);
+    expect(weekend.totalJobs).toBe(5);
+    expect(weekend.feed.jobs.map(({ id }) => id).sort()).toEqual(weekendJobs.map(({ slug }) => slug));
+    expect(weekend.relatedLinks).toEqual([expect.objectContaining({
+      href: 'https://frontaliereticino.ch/cerca-lavoro-ticino/lavoro-tedesco-ticino/', count: 5,
+    })]);
+    expect(german.relatedLinks).toEqual([expect.objectContaining({
+      href: 'https://frontaliereticino.ch/cerca-lavoro-ticino/lavoro-weekend-ticino/', count: 5,
+    })]);
+
+    const belowFloor = selectJobs([...weekendJobs.slice(0, 4), { ...last, expiredAt: dates(-1) }]);
+    expect(countJobIntentLandingMatches(belowFloor, 'weekend')).toBe(4);
+    expect(buildJobIntentLandingModel({ ...options, jobs: belowFloor, intentKey: 'german-speaking' }).relatedLinks).toEqual([]);
+  });
+
 });
