@@ -624,7 +624,9 @@ describe('member crawl outcomes', () => {
     expect(manifest.reasons).toEqual(['wait_failed']);
     expect(validateGroupTerminalManifest(manifest)).toEqual({ valid: true, errors: [] });
     const ledger = readCrawlerGenerationLedger(fixture.work);
-    expect(ledger.at(-1)).toMatchObject({ valid: false, reasons: ['wait_failed'] });
+    expect(ledger.at(-1)).toMatchObject({
+      schemaVersion: 3, failedCrawlerIds: ['beta'], valid: false, reasons: ['wait_failed'],
+    });
     expect(validateCrawlerGenerationLedgerEntry(ledger.at(-1))).toEqual({ valid: true, errors: [] });
 
     // A succeeded crawl without receipt stays a delivery loss.

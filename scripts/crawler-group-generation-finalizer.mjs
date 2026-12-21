@@ -96,10 +96,10 @@ export function readCrawlerGenerationLedger(cwd, requestedPath = CRAWLER_GENERAT
   return entries;
 }
 
-export function appendCrawlerGenerationLedger(cwd, manifest, requestedPath = CRAWLER_GENERATION_LEDGER_PATH) {
+export function appendCrawlerGenerationLedger(cwd, manifest, requestedPath = CRAWLER_GENERATION_LEDGER_PATH, memberCrawlOutcomes) {
   const target = safeLedgerPath(cwd, requestedPath);
   readCrawlerGenerationLedger(cwd, requestedPath);
-  const entry = createCrawlerGenerationLedgerEntry(manifest);
+  const entry = createCrawlerGenerationLedgerEntry(manifest, memberCrawlOutcomes);
   const validation = validateCrawlerGenerationLedgerEntry(entry);
   if (!validation.valid) throw new TypeError(`Cannot append invalid crawler generation ledger record: ${validation.errors.join(', ')}`);
   fs.appendFileSync(target, `${JSON.stringify(entry)}\n`, { encoding: 'utf8', flag: 'a' });
@@ -446,7 +446,7 @@ export function finalizeCrawlerGroup(input) {
     });
   }
   try {
-    appendCrawlerGenerationLedger(input.cwd, manifest, input.ledgerPath ?? CRAWLER_GENERATION_LEDGER_PATH);
+    appendCrawlerGenerationLedger(input.cwd, manifest, input.ledgerPath, input.memberCrawlOutcomes);
   } catch (error) {
     // A corrupt durable history must block readiness, but it must not prevent
     // the terminal manifest from being written and uploaded for diagnosis.
