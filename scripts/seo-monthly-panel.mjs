@@ -107,13 +107,29 @@ async function readGa4(window, now, { auth, gaFetch }) {
     return reports;
   }));
   const counts = batches.flat().map((report, index) => {
-    if (report?.metadata?.subjectToThresholding || report?.metadata?.dataLossFromOtherRow ||
-        report?.metadata?.samplingMetadatas?.length || report?.metricHeaders?.[0]?.name !== 'sessions') {
+    if (!report || typeof report !== 'object' || Array.isArray(report)) throw new Error('invalid report');
+    const { metadata, metricHeaders, rows, rowCount } = report;
+    if (metadata !== undefined && (!metadata || typeof metadata !== 'object' || Array.isArray(metadata))) {
+      throw new Error('invalid metadata');
+    }
+    const sampling = metadata?.samplingMetadatas;
+    if (['subjectToThresholding', 'dataLossFromOtherRow'].some(key =>
+      metadata && Object.hasOwn(metadata, key) && metadata[key] !== false) ||
+        (sampling !== undefined && (!Array.isArray(sampling) || sampling.length > 0))) {
       throw new Error('unmeasurable');
     }
-    if (!report.rowCount && !report.rows?.length && index > 0) return 0;
-    const value = report.rows?.[0]?.metricValues?.[0]?.value;
-    if (report.rowCount !== 1 || report.rows?.length !== 1 || typeof value !== 'string' ||
+    const hasSessionHeader = Array.isArray(metricHeaders) && metricHeaders.length === 1 &&
+      metricHeaders[0]?.name === 'sessions' &&
+      (metricHeaders[0].type === undefined || metricHeaders[0].type === 'TYPE_INTEGER');
+    // GA4 may omit rowCount, rows and metricHeaders for a valid empty filtered report.
+    const empty = (rows === undefined || (Array.isArray(rows) && rows.length === 0)) &&
+      (rowCount === undefined || rowCount === 0);
+    if (index > 0 && empty && metadata?.timeZone === GA4_REPORT_TIMEZONE &&
+        (metricHeaders === undefined || hasSessionHeader)) return 0;
+    const values = rows?.[0]?.metricValues;
+    const value = values?.[0]?.value;
+    if (!hasSessionHeader || rowCount !== 1 || !Array.isArray(rows) || rows.length !== 1 ||
+        !Array.isArray(values) || values.length !== 1 || typeof value !== 'string' ||
         !/^\d+$/.test(value) || !Number.isSafeInteger(Number(value))) throw new Error('invalid rows');
     return Number(value);
   });

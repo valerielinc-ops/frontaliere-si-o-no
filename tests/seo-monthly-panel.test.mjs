@@ -220,6 +220,73 @@ test('collection exposes only validated aggregate metrics and scopes the calenda
   assert.equal(report.gsc.timezone, 'America/Los_Angeles');
 });
 
+const november = monthPeriod('2026-11');
+const gaMetadata = { timeZone: 'Europe/Zurich' };
+const gaHeaders = [{ name: 'sessions', type: 'TYPE_INTEGER' }];
+const gaRows = number => ({ metadata: gaMetadata, metricHeaders: gaHeaders, rowCount: 1,
+  rows: [{ metricValues: [{ value: String(number) }] }] });
+
+async function measureNovemberGa4(makeReports) {
+  const batchSizes = [];
+  const result = await collectMonth(november, {
+    now: new Date('2026-12-08T06:41:00Z'), auth,
+    search: async () => ({ complete: false, rows: [] }),
+    gaFetch: async (url, options) => {
+      assert.match(url, /properties\/524485296:batchRunReports$/);
+      const { requests } = JSON.parse(options.body);
+      const offset = requests.length === 5 ? 0 : 5;
+      for (const request of requests) {
+        assert.deepEqual(request.dateRanges, [{ startDate: november.start, endDate: november.end }]);
+      }
+      batchSizes.push(requests.length);
+      const reports = makeReports().slice(offset, offset + requests.length);
+      return { ok: true, json: async () => ({ reports }) };
+    },
+  });
+  assert.deepEqual(batchSizes, [5, 2]);
+  return result.ga4;
+}
+
+test('GA4 November wire responses preserve seven metrics including empty forum and YouTube', async () => {
+  const valid = () => [gaRows(100), gaRows(20), gaRows(3), { metadata: gaMetadata },
+    gaRows(4), gaRows(5), { metadata: gaMetadata }];
+  const expected = { total: 100, chatgpt: 20, chatgptGuideFisco: 3, forum: 0, reddit: 4, linkedin: 5, youtube: 0 };
+  const actual = await measureNovemberGa4(valid);
+  assert.deepEqual(actual, { status: 'ok', timezone: 'Europe/Zurich', value: expected });
+  const explicit = await measureNovemberGa4(() => {
+    const reports = valid();
+    reports[6] = { metadata: gaMetadata, rows: [], rowCount: 0, metricHeaders: gaHeaders };
+    return reports;
+  });
+  assert.deepEqual(explicit.value, expected);
+});
+
+test('GA4 empty reports fail closed on bad shapes, foreign headers, quality flags or missing totals', async () => {
+  const cases = [
+    [3, {}], [3, null], [3, { metadata: {} }],
+    [3, { metadata: { timeZone: 'UTC' } }],
+    [3, { metadata: gaMetadata, rows: {} }],
+    [3, { metadata: gaMetadata, rows: null }],
+    [3, { metadata: gaMetadata, rows: [], rowCount: 1 }],
+    [3, { metadata: gaMetadata, rows: [{ metricValues: [{ value: '0' }] }], rowCount: 0 }],
+    [3, { metadata: gaMetadata, metricHeaders: [{ name: 'totalUsers' }] }],
+    [3, { metadata: gaMetadata, metricHeaders: [{ name: 'sessions', type: 'TYPE_FLOAT' }] }],
+    [3, { metadata: { ...gaMetadata, subjectToThresholding: true } }],
+    [3, { metadata: { ...gaMetadata, dataLossFromOtherRow: true } }],
+    [3, { metadata: { ...gaMetadata, samplingMetadatas: [{ samplesReadCount: '100', samplingSpaceSize: '1000' }] } }],
+    [0, { metadata: gaMetadata, metricHeaders: gaHeaders }],
+    [4, { ...gaRows(3), rows: [{ metricValues: [{ value: '3' }, { value: '4' }] }] }],
+  ];
+  for (const [index, invalid] of cases) {
+    const outcome = await measureNovemberGa4(() => {
+      const reports = Array.from({ length: 7 }, (_, i) => gaRows(i ? 4 : 100));
+      reports[index] = invalid;
+      return reports;
+    });
+    assert.deepEqual(outcome, { status: 'unavailable', timezone: 'Europe/Zurich' }, JSON.stringify({ index, invalid }));
+  }
+});
+
 test('missing GSC days and failed GA4 are unavailable, not zero', async () => {
   const report = await collectMonth(period, { now, auth,
     search: async () => ({ complete: true, rows: rows.slice(1) }),
