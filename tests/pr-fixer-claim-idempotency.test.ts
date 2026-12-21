@@ -4,6 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import YAML from 'yaml';
+import { collectRelativeImportClosure } from './helpers/collectRelativeImportClosure';
 import {
   claimStatusFromOutcome,
   activeClaimsForArbitration,
@@ -343,7 +344,7 @@ describe('workflow wiring for the two site PR fixer consumers', () => {
       .map(([, body]) => body
         .split('\n')
         .map((line) => line.trim().replace(/\\$/u, '').replace(/; do$/u, '').trim())
-        .filter((line) => /^[\w./-]+\.mjs$/u.test(line)));
+        .filter((line) => /^[\w./-]+\.(?:mjs|js|json)$/u.test(line)));
   }
 
   it('persists a redflag claim before the bounded fixer and finalizes it', () => {
@@ -396,7 +397,10 @@ describe('workflow wiring for the two site PR fixer consumers', () => {
   });
 
   it('scarica l’intero import cone del claim in ogni bootstrap/finalizer trusted', () => {
-    expect(claimSource).toContain("from '../lib/is-invoked-directly.mjs'");
+    const requiredPaths = collectRelativeImportClosure(
+      path.resolve(import.meta.dirname, '..'),
+      'scripts/ci/pr-fixer-claim.mjs',
+    );
     for (const [name, source, expectedLists] of [
       ['redflag', redflag, 4],
       ['redcheck', redcheck, 2],
@@ -405,7 +409,7 @@ describe('workflow wiring for the two site PR fixer consumers', () => {
         paths.includes('scripts/ci/pr-fixer-claim.mjs'));
       expect(lists, `${name}: trusted claim policy list count`).toHaveLength(expectedLists);
       for (const paths of lists) {
-        expect(paths, `${name}: claim helper`).toContain('scripts/lib/is-invoked-directly.mjs');
+        expect(requiredPaths.filter((required) => !paths.includes(required)), `${name}: missing trusted imports`).toEqual([]);
       }
     }
   });

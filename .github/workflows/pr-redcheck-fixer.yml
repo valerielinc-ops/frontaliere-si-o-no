@@ -548,6 +548,8 @@ jobs:
           }
           for trusted_path in \
             scripts/ci/pr-fixer-claim.mjs \
+            scripts/lib/corpus-identity.mjs \
+            scripts/lib/corpus-identity.json \
             scripts/lib/is-invoked-directly.mjs \
             scripts/ci/prefetch-review-diff.mjs \
             scripts/ci/review-test-policy.mjs \
@@ -1728,6 +1730,8 @@ jobs:
           }
           for trusted_path in \
             scripts/ci/pr-fixer-claim.mjs \
+            scripts/lib/corpus-identity.mjs \
+            scripts/lib/corpus-identity.json \
             scripts/lib/is-invoked-directly.mjs \
             scripts/ci/lib/pr-review-admission.mjs \
             scripts/ci/lib/review-input-revision.mjs \
