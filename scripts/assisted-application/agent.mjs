@@ -339,6 +339,7 @@ async function main() {
       accounts: submitAccounts,
       // What each portal taught earlier confirmed submissions (self-correction, level 2).
       knowledge: portalKnowledgeStore({ db }),
+      decisionDb: db,
       // The record of a send whose outcome may stay unknown, on the draft before the send (null: it failed
       // for certain). A dry run sends nothing.
       keepSentAttempt: dryRun ? null : (sentAttempt) => orderRef.collection('ai_drafts').doc('current').set({ sentAttempt }, { merge: true }),

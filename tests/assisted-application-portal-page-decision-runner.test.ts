@@ -13,6 +13,7 @@ vi.mock('../scripts/assisted-application/lib/portal/diagnostics.mjs', async impo
     beginAttempt: async () => {}, beforeClick: () => {}, afterClick: () => {}, beforeSubmit: async () => {},
     finalClick: () => {}, challengeAfterClick: () => false, afterSubmit: async () => {}, finish: async () => {} }),
 }));
+import { analyze, render } from '../scripts/assisted-application/readiness-report.mjs';
 import { portalShadowPageKey, submitViaPortal } from '../scripts/assisted-application/lib/portal/portal.mjs';
 
 const title = 'Infrastructure Strategy Manager';
@@ -25,7 +26,7 @@ const unknownPage = () => ({
   fields: [], buttons: [{ id: 'unknown', text: 'Apply' }], errors: [], captcha: false, passwordVisible: false,
 });
 
-function fixture(decide: any, onShadowSinkResult?: (saved: boolean) => void, decisionRound?: number) {
+function fixture(decide: any, onShadowSinkResult?: (saved: boolean) => void, decisionRound?: number, decisionDb?: object) {
   state.snapshot = unknownPage();
   const guard = vi.fn(async () => {});
   const click = vi.fn(async () => {});
@@ -46,7 +47,7 @@ function fixture(decide: any, onShadowSinkResult?: (saved: boolean) => void, dec
   const run = () => submitViaPortal({
     applyUrl: profileUrl, channelType: undefined, job: { title }, language: 'en',
     candidate: { identity: { fullName: 'Anna Beispiel' }, profile: {} }, files: {}, codex: vi.fn(), launch: async () => browser,
-    onBeforeSubmit: guard, decisionRef: 'order_1', ...(decisionRound === undefined ? {} : { decisionRound }),
+    onBeforeSubmit: guard, decisionDb, decisionRef: 'order_1', ...(decisionRound === undefined ? {} : { decisionRound }),
     ...(decide ? { decisionDeps: { decide, onShadowSinkResult } } : {}),
   });
   return { run, guard, click };
@@ -143,6 +144,29 @@ describe('the runner stops on a page it cannot name', () => {
     });
     expect(result.evidence.decisionSinkCorrelationVersion).toBe(1);
     expect(observer).toHaveBeenCalledExactlyOnceWith(saved, sinkId);
+  });
+
+  it.each([true, false])('reports the actual decision-model write with a runner database (%s)', async (hasDb) => {
+    const { decide } = await import('../functions/src/lib/decisionModel.js');
+    const records: any[] = [];
+    const create = vi.fn(async (record) => { records.push(record); });
+    const collection = vi.fn(() => ({ doc: () => ({ create }) }));
+    const result = await fixture((input: any, deps: any) => decide(input, {
+      ...deps,
+      env: { DECISION_USE_PORTAL_PAGE: 'shadow', DECISION_API_ENABLED: '1', DECISION_API_KEY: 'test-key' },
+      fetchImpl: async () => ({
+        ok: true,
+        json: async () => ({ answers: [
+          { name: 'state', choice: 'form', confidence: 0.96 },
+          { name: 'sent', probability: 0.02 },
+          { name: 'evidence', choice: 'none', confidence: 0.98 },
+        ] }),
+      }),
+    }), undefined, 1, hasDb ? { collection } : undefined).run();
+
+    expect(create).toHaveBeenCalledTimes(hasDb ? 3 : 0);
+    const report = analyze({ records, attempts: [{ at: Date.now(), evidence: result.evidence }] });
+    expect(render(report, {})).toContain(hasDb ? 'sink ok 1, falliti 0' : 'sink ok 0, falliti 1');
   });
 
   it('keeps the persisted identity for a successful duplicate retry in encrypted-run evidence', async () => {
