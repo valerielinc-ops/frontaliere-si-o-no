@@ -201,7 +201,7 @@ export function resolveUszLocation(job = {}) {
 function pickPostalCode(job = {}) {
   const cityRaw = String(job?.szas?.['sza_location.city'] || '').trim();
   const m = cityRaw.match(/\b(\d{4})\s+/);
-  return m ? m[1] : '8091';
+  return m ? m[1] : '';
 }
 
 function buildDescription(job = {}) {
@@ -257,6 +257,7 @@ export async function fetchAllUszJobs() {
     const canton = locations.resolve(publicUrl, () => resolveVacancyCanton(location, {
       fallbackCanton: 'ZH',
       inferCanton: inferSwissTargetCanton,
+      postalCode: pickPostalCode(listing),
     }));
     if (canton === undefined) continue;
     const descriptionText = buildDescription(listing);
@@ -291,7 +292,7 @@ export async function fetchAllUszJobs() {
       addressRegion: canton,
       addressCountry: 'CH',
       country: 'CH',
-      postalCode: pickPostalCode(listing),
+      postalCode: pickPostalCode(listing) || '8091',
       category: detectCategory(title),
       contract: 'full-time',
       employmentType: pickEmploymentType(listing),

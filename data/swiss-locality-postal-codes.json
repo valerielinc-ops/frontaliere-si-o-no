@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-09-25",
+  "generatedAt": "2026-12-21",
   "source": "swisstopo with Swiss Post — Amtliches Ortschaftenverzeichnis mit Postleitzahl und Perimeter (official directory of localities with postcodes, open data)",
   "sourceUrl": "https://data.geo.admin.ch/ch.swisstopo-vd.ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz_2056.csv.zip",
-  "sourceVersion": "2026-08-28",
-  "sourceRows": 5718,
-  "sourceSha256": "f1e7deddddb159e0117ec08d931f5ce995b91ce8a113a1771e7ad9f2481b514d",
+  "sourceVersion": "2026-11-26",
+  "sourceRows": 5719,
+  "sourceSha256": "349b795bbb6eba11cf7a0f5b3defbb4e3fdbdfe6811e3bb6c4ec733406737c01",
   "selection": "One CAP per canton-scoped name. Municipality (BFS name): the lowest CAP of the locality bearing its name; else, by highest address share then lowest CAP, a locality whose name contains or is contained in it, else any of its localities. Other official localities: their highest-share CAP; names with conflicting CAPs across municipalities are omitted.",
   "totalMunicipalities": 2110,
   "cantons": {
@@ -2391,6 +2391,7 @@
       "Stein": "9655",
       "Steinach": "9323",
       "Thal": "9425",
+      "Trogen": "9043",
       "Trübbach": "9477",
       "Tscherlach": "8881",
       "Tübach": "9327",
@@ -4417,6 +4418,2596 @@
       "Zürich": "8001",
       "Zweidlen": "8192",
       "Zwillikon": "8909"
+    }
+  },
+  "minimumDominantShare": 90,
+  "crossCantonLocalities": {
+    "aadorf": {
+      "byPostalCode": {
+        "8355": {
+          "canton": "TG",
+          "addressShare": 96.81
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "aarburg": {
+      "byPostalCode": {
+        "4663": {
+          "canton": "AG",
+          "addressShare": 99.377
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "ablandschen": {
+      "byPostalCode": {
+        "1657": {
+          "canton": "BE",
+          "addressShare": 94.776
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "abtwil": {
+      "byPostalCode": {
+        "5646": {
+          "canton": "AG"
+        },
+        "9030": {
+          "canton": "SG"
+        }
+      }
+    },
+    "aesch": {
+      "byPostalCode": {
+        "4147": {
+          "canton": "BL"
+        },
+        "6287": {
+          "canton": "LU"
+        },
+        "8904": {
+          "canton": "ZH"
+        }
+      }
+    },
+    "aeschi": {
+      "byPostalCode": {
+        "3703": {
+          "canton": "BE"
+        },
+        "4556": {
+          "canton": "SO"
+        }
+      }
+    },
+    "altburon": {
+      "byPostalCode": {
+        "6147": {
+          "canton": "LU",
+          "addressShare": 99.578
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "altdorf": {
+      "byPostalCode": {
+        "6460": {
+          "canton": "UR"
+        },
+        "8243": {
+          "canton": "SH"
+        }
+      }
+    },
+    "altstatten": {
+      "byPostalCode": {
+        "9450": {
+          "canton": "SG",
+          "addressShare": 99.762
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "andwil": {
+      "byPostalCode": {
+        "8586": {
+          "canton": "TG"
+        },
+        "9204": {
+          "canton": "SG"
+        }
+      }
+    },
+    "arni": {
+      "byPostalCode": {
+        "3508": {
+          "canton": "BE"
+        },
+        "8905": {
+          "canton": "AG"
+        }
+      }
+    },
+    "au": {
+      "byPostalCode": {
+        "8376": {
+          "canton": "TG",
+          "addressShare": 93.793
+        },
+        "8804": {
+          "canton": "ZH"
+        },
+        "9434": {
+          "canton": "SG"
+        }
+      }
+    },
+    "avenches": {
+      "byPostalCode": {
+        "1580": {
+          "canton": "VD",
+          "addressShare": 98.986
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "ballwil": {
+      "byPostalCode": {
+        "6275": {
+          "canton": "LU",
+          "addressShare": 99.52
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "bargen": {
+      "byPostalCode": {
+        "3282": {
+          "canton": "BE"
+        },
+        "8233": {
+          "canton": "SH"
+        }
+      }
+    },
+    "barmelweid": {
+      "byPostalCode": {
+        "5017": {
+          "canton": "AG",
+          "addressShare": 76
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "barschwil": {
+      "byPostalCode": {
+        "4252": {
+          "canton": "SO",
+          "addressShare": 98.338
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "basel": {
+      "byPostalCode": {
+        "4001": {
+          "canton": "BS"
+        },
+        "4031": {
+          "canton": "BS"
+        },
+        "4051": {
+          "canton": "BS"
+        },
+        "4052": {
+          "canton": "BS",
+          "addressShare": 97.712
+        },
+        "4053": {
+          "canton": "BS",
+          "addressShare": 99.706
+        },
+        "4054": {
+          "canton": "BS"
+        },
+        "4055": {
+          "canton": "BS"
+        },
+        "4056": {
+          "canton": "BS"
+        },
+        "4057": {
+          "canton": "BS"
+        },
+        "4058": {
+          "canton": "BS"
+        },
+        "4059": {
+          "canton": "BS"
+        }
+      }
+    },
+    "beinwil": {
+      "byPostalCode": {
+        "4229": {
+          "canton": "SO",
+          "addressShare": 96.927
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "benken": {
+      "byPostalCode": {
+        "8463": {
+          "canton": "ZH"
+        },
+        "8717": {
+          "canton": "SG"
+        }
+      }
+    },
+    "bennau": {
+      "byPostalCode": {
+        "8836": {
+          "canton": "SZ",
+          "addressShare": 94.957
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "berg": {
+      "byPostalCode": {
+        "8572": {
+          "canton": "TG"
+        },
+        "9305": {
+          "canton": "SG"
+        }
+      }
+    },
+    "berneck": {
+      "byPostalCode": {
+        "9442": {
+          "canton": "SG",
+          "addressShare": 98.862
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "bibern": {
+      "byPostalCode": {
+        "4578": {
+          "canton": "SO"
+        },
+        "8242": {
+          "canton": "SH"
+        }
+      }
+    },
+    "bichelsee": {
+      "byPostalCode": {
+        "8363": {
+          "canton": "TG",
+          "addressShare": 95.687
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "biel benken": {
+      "byPostalCode": {
+        "4105": {
+          "canton": "BL",
+          "addressShare": 99.947
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "bischofszell": {
+      "byPostalCode": {
+        "9220": {
+          "canton": "TG",
+          "addressShare": 97.612
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "bisisthal": {
+      "byPostalCode": {
+        "6436": {
+          "canton": "SZ",
+          "addressShare": 79.553
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "bremgarten": {
+      "byPostalCode": {
+        "3047": {
+          "canton": "BE"
+        },
+        "5620": {
+          "canton": "AG"
+        }
+      }
+    },
+    "brugg": {
+      "byPostalCode": {
+        "2555": {
+          "canton": "BE"
+        },
+        "5200": {
+          "canton": "AG"
+        }
+      }
+    },
+    "brulisau": {
+      "byPostalCode": {
+        "9058": {
+          "canton": "AI",
+          "addressShare": 99.476
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "buch": {
+      "byPostalCode": {
+        "8263": {
+          "canton": "SH"
+        },
+        "8524": {
+          "canton": "TG"
+        },
+        "8586": {
+          "canton": "TG"
+        },
+        "9562": {
+          "canton": "TG"
+        }
+      }
+    },
+    "buchs": {
+      "byPostalCode": {
+        "5033": {
+          "canton": "AG"
+        },
+        "6211": {
+          "canton": "LU"
+        },
+        "8107": {
+          "canton": "ZH"
+        },
+        "9470": {
+          "canton": "SG"
+        }
+      }
+    },
+    "buhler": {
+      "byPostalCode": {
+        "9055": {
+          "canton": "AR",
+          "addressShare": 93.361
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "buren": {
+      "byPostalCode": {
+        "4413": {
+          "canton": "SO"
+        },
+        "6382": {
+          "canton": "NW"
+        }
+      }
+    },
+    "burgaschi": {
+      "byPostalCode": {
+        "4556": {
+          "canton": "SO",
+          "addressShare": 97.468
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "burglen": {
+      "byPostalCode": {
+        "6078": {
+          "canton": "OW"
+        },
+        "6463": {
+          "canton": "UR"
+        },
+        "8575": {
+          "canton": "TG"
+        }
+      }
+    },
+    "buriswilen": {
+      "byPostalCode": {
+        "9442": {
+          "canton": "AI",
+          "addressShare": 97.059
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "busswil": {
+      "byPostalCode": {
+        "3292": {
+          "canton": "BE"
+        },
+        "4917": {
+          "canton": "BE"
+        },
+        "8371": {
+          "canton": "TG"
+        }
+      }
+    },
+    "buttikon": {
+      "byPostalCode": {
+        "5619": {
+          "canton": "AG"
+        },
+        "8863": {
+          "canton": "SZ",
+          "addressShare": 99.177
+        }
+      }
+    },
+    "chatillon": {
+      "byPostalCode": {
+        "1473": {
+          "canton": "FR"
+        },
+        "2843": {
+          "canton": "JU"
+        }
+      }
+    },
+    "colombier": {
+      "byPostalCode": {
+        "1114": {
+          "canton": "VD"
+        },
+        "2013": {
+          "canton": "NE"
+        }
+      }
+    },
+    "corcelles": {
+      "byPostalCode": {
+        "2035": {
+          "canton": "NE"
+        },
+        "2747": {
+          "canton": "BE"
+        }
+      }
+    },
+    "corcelles pres payerne": {
+      "byPostalCode": {
+        "1562": {
+          "canton": "VD",
+          "addressShare": 99.688
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "cottens": {
+      "byPostalCode": {
+        "1116": {
+          "canton": "VD"
+        },
+        "1741": {
+          "canton": "FR"
+        }
+      }
+    },
+    "cousset": {
+      "byPostalCode": {
+        "1774": {
+          "canton": "FR",
+          "addressShare": 99.662
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "couvet": {
+      "byPostalCode": {
+        "2108": {
+          "canton": "NE",
+          "addressShare": 94.5
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "crans": {
+      "byPostalCode": {
+        "1299": {
+          "canton": "VD"
+        },
+        "3963": {
+          "canton": "VS"
+        }
+      }
+    },
+    "cressier": {
+      "byPostalCode": {
+        "1785": {
+          "canton": "FR"
+        },
+        "2088": {
+          "canton": "NE"
+        }
+      }
+    },
+    "cugy": {
+      "byPostalCode": {
+        "1053": {
+          "canton": "VD"
+        },
+        "1482": {
+          "canton": "FR"
+        }
+      }
+    },
+    "degersheim": {
+      "byPostalCode": {
+        "9113": {
+          "canton": "SG",
+          "addressShare": 98.692
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "dietikon": {
+      "byPostalCode": {
+        "8953": {
+          "canton": "ZH",
+          "addressShare": 99.747
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "domdidier": {
+      "byPostalCode": {
+        "1564": {
+          "canton": "FR",
+          "addressShare": 99.889
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "dompierre": {
+      "byPostalCode": {
+        "1563": {
+          "canton": "FR"
+        },
+        "1682": {
+          "canton": "VD"
+        }
+      }
+    },
+    "ecublens": {
+      "byPostalCode": {
+        "1024": {
+          "canton": "VD"
+        },
+        "1673": {
+          "canton": "FR"
+        }
+      }
+    },
+    "egg": {
+      "byPostalCode": {
+        "8132": {
+          "canton": "ZH"
+        },
+        "8847": {
+          "canton": "SZ"
+        }
+      }
+    },
+    "eggersriet": {
+      "byPostalCode": {
+        "9034": {
+          "canton": "SG",
+          "addressShare": 99.669
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "eigenthal": {
+      "byPostalCode": {
+        "6013": {
+          "canton": "LU",
+          "addressShare": 97.049
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "engelberg": {
+      "byPostalCode": {
+        "6390": {
+          "canton": "OW",
+          "addressShare": 93.084
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "ependes": {
+      "byPostalCode": {
+        "1434": {
+          "canton": "VD"
+        },
+        "1731": {
+          "canton": "FR"
+        }
+      }
+    },
+    "eriswil": {
+      "byPostalCode": {
+        "4952": {
+          "canton": "BE",
+          "addressShare": 99.376
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "erlinsbach": {
+      "byPostalCode": {
+        "5015": {
+          "canton": "SO"
+        },
+        "5018": {
+          "canton": "AG"
+        }
+      }
+    },
+    "eschenbach": {
+      "byPostalCode": {
+        "6274": {
+          "canton": "LU"
+        },
+        "8733": {
+          "canton": "SG"
+        }
+      }
+    },
+    "feldbach": {
+      "byPostalCode": {
+        "8714": {
+          "canton": "ZH",
+          "addressShare": 97.877
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "fischingen": {
+      "byPostalCode": {
+        "8376": {
+          "canton": "TG",
+          "addressShare": 90.313
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "freidorf": {
+      "byPostalCode": {
+        "9306": {
+          "canton": "TG",
+          "addressShare": 92.528
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "frumsen": {
+      "byPostalCode": {
+        "9467": {
+          "canton": "SG",
+          "addressShare": 99.473
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "gais": {
+      "byPostalCode": {
+        "9056": {
+          "canton": "AR",
+          "addressShare": 98.275
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "gampelen": {
+      "byPostalCode": {
+        "3236": {
+          "canton": "BE",
+          "addressShare": 98.926
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "gansbrunnen": {
+      "byPostalCode": {
+        "4716": {
+          "canton": "SO",
+          "addressShare": 95.556
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "gerlikon": {
+      "byPostalCode": {
+        "8500": {
+          "canton": "TG",
+          "addressShare": 99.275
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "giebenach": {
+      "byPostalCode": {
+        "4304": {
+          "canton": "BL",
+          "addressShare": 97.647
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "golaten": {
+      "byPostalCode": {
+        "3207": {
+          "canton": "BE",
+          "addressShare": 96.203
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "gondiswil": {
+      "byPostalCode": {
+        "4955": {
+          "canton": "BE",
+          "addressShare": 99.358
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "gonten": {
+      "byPostalCode": {
+        "9108": {
+          "canton": "AI",
+          "addressShare": 99.659
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "gossau": {
+      "byPostalCode": {
+        "8625": {
+          "canton": "ZH"
+        },
+        "9200": {
+          "canton": "SG",
+          "addressShare": 99.928
+        }
+      }
+    },
+    "grafenort": {
+      "byPostalCode": {
+        "6388": {
+          "canton": "NW",
+          "addressShare": 80
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "grasswil": {
+      "byPostalCode": {
+        "3365": {
+          "canton": "BE",
+          "addressShare": 99.815
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "grossdietwil": {
+      "byPostalCode": {
+        "6146": {
+          "canton": "LU",
+          "addressShare": 99.142
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "grub": {
+      "byPostalCode": {
+        "9035": {
+          "canton": "AR",
+          "addressShare": 99.432
+        },
+        "9036": {
+          "canton": "SG",
+          "addressShare": 98.598
+        }
+      }
+    },
+    "gummenen": {
+      "byPostalCode": {
+        "3205": {
+          "canton": "BE",
+          "addressShare": 98.1
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "hagenwil": {
+      "byPostalCode": {
+        "8580": {
+          "canton": "TG",
+          "addressShare": 93.636
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "hagenwil b amriswil": {
+      "byPostalCode": {
+        "8580": {
+          "canton": "TG",
+          "addressShare": 93.636
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "hasle": {
+      "byPostalCode": {
+        "3415": {
+          "canton": "BE"
+        },
+        "6166": {
+          "canton": "LU"
+        }
+      }
+    },
+    "haslen": {
+      "byPostalCode": {
+        "8773": {
+          "canton": "GL"
+        },
+        "9054": {
+          "canton": "AI"
+        }
+      }
+    },
+    "hauptwil": {
+      "byPostalCode": {
+        "9213": {
+          "canton": "TG",
+          "addressShare": 95.317
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "hellikon": {
+      "byPostalCode": {
+        "4316": {
+          "canton": "AG",
+          "addressShare": 99.065
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "hemmiken": {
+      "byPostalCode": {
+        "4465": {
+          "canton": "BL",
+          "addressShare": 96.39
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "hergiswil": {
+      "byPostalCode": {
+        "6052": {
+          "canton": "NW",
+          "addressShare": 99.867
+        },
+        "6133": {
+          "canton": "LU"
+        }
+      }
+    },
+    "herisau": {
+      "byPostalCode": {
+        "9100": {
+          "canton": "AR",
+          "addressShare": 99.791
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "hofen": {
+      "byPostalCode": {
+        "3631": {
+          "canton": "BE"
+        },
+        "8242": {
+          "canton": "SH"
+        }
+      }
+    },
+    "hofstetten": {
+      "byPostalCode": {
+        "3858": {
+          "canton": "BE"
+        },
+        "4114": {
+          "canton": "SO"
+        },
+        "8354": {
+          "canton": "ZH"
+        }
+      }
+    },
+    "holderbank": {
+      "byPostalCode": {
+        "4718": {
+          "canton": "SO"
+        },
+        "5113": {
+          "canton": "AG"
+        }
+      }
+    },
+    "horn": {
+      "byPostalCode": {
+        "9326": {
+          "canton": "TG",
+          "addressShare": 99.476
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "hosenruck": {
+      "byPostalCode": {
+        "9515": {
+          "canton": "TG",
+          "addressShare": 98.649
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "inwil": {
+      "byPostalCode": {
+        "6034": {
+          "canton": "LU",
+          "addressShare": 98.618
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "jungfraujoch": {
+      "byPostalCode": {
+        "3801": {
+          "canton": "VS",
+          "addressShare": 66.667
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "kaiseraugst": {
+      "byPostalCode": {
+        "4303": {
+          "canton": "AG",
+          "addressShare": 99.646
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "kefikon": {
+      "byPostalCode": {
+        "8543": {
+          "canton": "ZH"
+        },
+        "8546": {
+          "canton": "TG"
+        }
+      }
+    },
+    "kehrsiten": {
+      "byPostalCode": {
+        "6365": {
+          "canton": "NW",
+          "addressShare": 96.538
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "kerzers": {
+      "byPostalCode": {
+        "3210": {
+          "canton": "FR",
+          "addressShare": 99.446
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "kilchberg": {
+      "byPostalCode": {
+        "4496": {
+          "canton": "BL"
+        },
+        "8802": {
+          "canton": "ZH"
+        }
+      }
+    },
+    "kirchberg": {
+      "byPostalCode": {
+        "3422": {
+          "canton": "BE"
+        },
+        "9533": {
+          "canton": "SG"
+        }
+      }
+    },
+    "kirchdorf": {
+      "byPostalCode": {
+        "3116": {
+          "canton": "BE"
+        },
+        "5416": {
+          "canton": "AG"
+        }
+      }
+    },
+    "kleinlutzel": {
+      "byPostalCode": {
+        "4245": {
+          "canton": "SO",
+          "addressShare": 99.696
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "kleinwangen": {
+      "byPostalCode": {
+        "6277": {
+          "canton": "LU",
+          "addressShare": 99.054
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "klontal": {
+      "byPostalCode": {
+        "8750": {
+          "canton": "GL",
+          "addressShare": 98.734
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "kriechenwil": {
+      "byPostalCode": {
+        "3179": {
+          "canton": "BE",
+          "addressShare": 98.489
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "kriens": {
+      "byPostalCode": {
+        "6010": {
+          "canton": "LU",
+          "addressShare": 99.896
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "la cibourg": {
+      "byPostalCode": {
+        "2300": {
+          "canton": "NE"
+        },
+        "2333": {
+          "canton": "BE"
+        },
+        "2616": {
+          "canton": "BE"
+        }
+      }
+    },
+    "la ferriere": {
+      "byPostalCode": {
+        "2333": {
+          "canton": "BE",
+          "addressShare": 99.802
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "la forclaz": {
+      "byPostalCode": {
+        "1866": {
+          "canton": "VD"
+        },
+        "1985": {
+          "canton": "VS"
+        }
+      }
+    },
+    "la neuveville": {
+      "byPostalCode": {
+        "2520": {
+          "canton": "BE",
+          "addressShare": 99.636
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "langenbruck": {
+      "byPostalCode": {
+        "4438": {
+          "canton": "BL",
+          "addressShare": 97.133
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "laupen": {
+      "byPostalCode": {
+        "3177": {
+          "canton": "BE"
+        },
+        "8637": {
+          "canton": "ZH",
+          "addressShare": 99.58
+        }
+      }
+    },
+    "le cerneux veusil": {
+      "byPostalCode": {
+        "2345": {
+          "canton": "JU",
+          "addressShare": 54.074
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "le landeron": {
+      "byPostalCode": {
+        "2525": {
+          "canton": "NE",
+          "addressShare": 98.114
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "leimbach": {
+      "byPostalCode": {
+        "5733": {
+          "canton": "AG"
+        },
+        "8584": {
+          "canton": "TG"
+        }
+      }
+    },
+    "lengnau": {
+      "byPostalCode": {
+        "2543": {
+          "canton": "BE"
+        },
+        "5426": {
+          "canton": "AG"
+        }
+      }
+    },
+    "les breuleux": {
+      "byPostalCode": {
+        "2345": {
+          "canton": "JU",
+          "addressShare": 99.009
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "les ecorcheresses": {
+      "byPostalCode": {
+        "2748": {
+          "canton": "BE",
+          "addressShare": 64.516
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "les monts de corsier": {
+      "byPostalCode": {
+        "1808": {
+          "canton": "VD",
+          "addressShare": 96.538
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "liesberg": {
+      "byPostalCode": {
+        "4253": {
+          "canton": "BL",
+          "addressShare": 96.145
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "lignieres": {
+      "byPostalCode": {
+        "2523": {
+          "canton": "NE",
+          "addressShare": 95.073
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "lohn": {
+      "byPostalCode": {
+        "7433": {
+          "canton": "GR"
+        },
+        "8235": {
+          "canton": "SH"
+        }
+      }
+    },
+    "lohn ammannsegg": {
+      "byPostalCode": {
+        "4573": {
+          "canton": "SO",
+          "addressShare": 97.436
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "lommenschwil": {
+      "byPostalCode": {
+        "9308": {
+          "canton": "SG",
+          "addressShare": 99.478
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "luchingen": {
+      "byPostalCode": {
+        "9450": {
+          "canton": "SG",
+          "addressShare": 93.225
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "lully": {
+      "byPostalCode": {
+        "1132": {
+          "canton": "VD"
+        },
+        "1470": {
+          "canton": "FR"
+        }
+      }
+    },
+    "lumino": {
+      "byPostalCode": {
+        "6533": {
+          "canton": "TI",
+          "addressShare": 91.179
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "lutzenberg": {
+      "byPostalCode": {
+        "9426": {
+          "canton": "AR",
+          "addressShare": 99.027
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "malans": {
+      "byPostalCode": {
+        "7208": {
+          "canton": "GR"
+        },
+        "9479": {
+          "canton": "SG"
+        }
+      }
+    },
+    "marbach": {
+      "byPostalCode": {
+        "6196": {
+          "canton": "LU"
+        },
+        "9437": {
+          "canton": "SG",
+          "addressShare": 99.736
+        }
+      }
+    },
+    "messen": {
+      "byPostalCode": {
+        "3254": {
+          "canton": "SO",
+          "addressShare": 92.462
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "mex": {
+      "byPostalCode": {
+        "1031": {
+          "canton": "VD"
+        },
+        "1890": {
+          "canton": "VS"
+        }
+      }
+    },
+    "mezieres": {
+      "byPostalCode": {
+        "1083": {
+          "canton": "VD"
+        },
+        "1684": {
+          "canton": "FR"
+        }
+      }
+    },
+    "misery": {
+      "byPostalCode": {
+        "1721": {
+          "canton": "FR",
+          "addressShare": 99.506
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "mollens": {
+      "byPostalCode": {
+        "1146": {
+          "canton": "VD"
+        },
+        "3974": {
+          "canton": "VS"
+        }
+      }
+    },
+    "morgarten": {
+      "byPostalCode": {
+        "6315": {
+          "canton": "ZG",
+          "addressShare": 99.246
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "moutier": {
+      "byPostalCode": {
+        "2740": {
+          "canton": "JU",
+          "addressShare": 99.67
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "muhlau": {
+      "byPostalCode": {
+        "5642": {
+          "canton": "AG",
+          "addressShare": 99.356
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "muhledorf": {
+      "byPostalCode": {
+        "3116": {
+          "canton": "BE"
+        },
+        "4583": {
+          "canton": "SO"
+        }
+      }
+    },
+    "munchwilen": {
+      "byPostalCode": {
+        "4333": {
+          "canton": "AG"
+        },
+        "9542": {
+          "canton": "TG"
+        }
+      }
+    },
+    "muolen": {
+      "byPostalCode": {
+        "9313": {
+          "canton": "SG",
+          "addressShare": 96.97
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "muotathal": {
+      "byPostalCode": {
+        "6436": {
+          "canton": "SZ",
+          "addressShare": 95.781
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "mur vully": {
+      "byPostalCode": {
+        "1787": null
+      }
+    },
+    "muri": {
+      "byPostalCode": {
+        "3074": {
+          "canton": "BE"
+        },
+        "5630": {
+          "canton": "AG"
+        }
+      }
+    },
+    "niederglatt": {
+      "byPostalCode": {
+        "8172": {
+          "canton": "ZH"
+        },
+        "9240": {
+          "canton": "SG"
+        }
+      }
+    },
+    "niederteufen": {
+      "byPostalCode": {
+        "9052": {
+          "canton": "AR",
+          "addressShare": 99.006
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "niederwil": {
+      "byPostalCode": {
+        "4523": {
+          "canton": "SO"
+        },
+        "5524": {
+          "canton": "AG"
+        },
+        "9203": {
+          "canton": "SG"
+        }
+      }
+    },
+    "nods": {
+      "byPostalCode": {
+        "2518": {
+          "canton": "BE",
+          "addressShare": 99.651
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "nuglar": {
+      "byPostalCode": {
+        "4412": {
+          "canton": "SO",
+          "addressShare": 98.352
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "nussbaumen": {
+      "byPostalCode": {
+        "5415": {
+          "canton": "AG"
+        },
+        "8537": {
+          "canton": "TG"
+        }
+      }
+    },
+    "nuvilly": {
+      "byPostalCode": {
+        "1485": {
+          "canton": "FR",
+          "addressShare": 95.272
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "oberdorf": {
+      "byPostalCode": {
+        "4436": {
+          "canton": "BL"
+        },
+        "4515": {
+          "canton": "SO"
+        },
+        "6370": {
+          "canton": "NW"
+        }
+      }
+    },
+    "oberegg": {
+      "byPostalCode": {
+        "9413": {
+          "canton": "AI",
+          "addressShare": 99.221
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "oberhofen": {
+      "byPostalCode": {
+        "5273": {
+          "canton": "AG"
+        },
+        "8574": {
+          "canton": "TG"
+        }
+      }
+    },
+    "oberwangen": {
+      "byPostalCode": {
+        "3173": {
+          "canton": "BE"
+        },
+        "8374": {
+          "canton": "TG"
+        }
+      }
+    },
+    "oberwil": {
+      "byPostalCode": {
+        "3298": {
+          "canton": "BE"
+        },
+        "4104": {
+          "canton": "BL"
+        },
+        "6317": {
+          "canton": "ZG"
+        }
+      }
+    },
+    "oleyres": {
+      "byPostalCode": {
+        "1580": {
+          "canton": "VD",
+          "addressShare": 84.47
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "ollon": {
+      "byPostalCode": {
+        "1867": {
+          "canton": "VD"
+        },
+        "3971": {
+          "canton": "VS"
+        }
+      }
+    },
+    "olsberg": {
+      "byPostalCode": {
+        "4305": {
+          "canton": "AG",
+          "addressShare": 97.369
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "olten": {
+      "byPostalCode": {
+        "4600": {
+          "canton": "SO",
+          "addressShare": 99.869
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "onnens": {
+      "byPostalCode": {
+        "1425": {
+          "canton": "VD"
+        },
+        "1756": {
+          "canton": "FR"
+        }
+      }
+    },
+    "pfaffikon": {
+      "byPostalCode": {
+        "8330": {
+          "canton": "ZH"
+        },
+        "8808": {
+          "canton": "SZ"
+        }
+      }
+    },
+    "pfaffnau": {
+      "byPostalCode": {
+        "6264": {
+          "canton": "LU",
+          "addressShare": 99.773
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "ramiswil": {
+      "byPostalCode": {
+        "4719": {
+          "canton": "SO",
+          "addressShare": 99.669
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "rapperswil": {
+      "byPostalCode": {
+        "3255": {
+          "canton": "BE"
+        },
+        "8640": {
+          "canton": "SG"
+        }
+      }
+    },
+    "reigoldswil": {
+      "byPostalCode": {
+        "4418": {
+          "canton": "BL",
+          "addressShare": 99.798
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "reinach": {
+      "byPostalCode": {
+        "4153": {
+          "canton": "BL"
+        },
+        "5734": {
+          "canton": "AG"
+        }
+      }
+    },
+    "renan": {
+      "byPostalCode": {
+        "2616": {
+          "canton": "BE",
+          "addressShare": 94.494
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "reute": {
+      "byPostalCode": {
+        "9411": {
+          "canton": "AR",
+          "addressShare": 97.518
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "rickenbach": {
+      "byPostalCode": {
+        "4462": {
+          "canton": "BL"
+        },
+        "4613": {
+          "canton": "SO"
+        },
+        "6221": {
+          "canton": "LU"
+        },
+        "6432": {
+          "canton": "SZ"
+        },
+        "8545": {
+          "canton": "ZH"
+        },
+        "9532": {
+          "canton": "TG",
+          "addressShare": 97.043
+        }
+      }
+    },
+    "rickenbach b wil": {
+      "byPostalCode": {
+        "9532": {
+          "canton": "TG",
+          "addressShare": 97.043
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "rieden": {
+      "byPostalCode": {
+        "5415": {
+          "canton": "AG"
+        },
+        "8739": {
+          "canton": "SG"
+        }
+      }
+    },
+    "riemenstalden": {
+      "byPostalCode": {
+        "6452": {
+          "canton": "SZ",
+          "addressShare": 59.024
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "rigi kaltbad": {
+      "byPostalCode": {
+        "6356": {
+          "canton": "LU",
+          "addressShare": 67.626
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "roggenburg": {
+      "byPostalCode": {
+        "2814": {
+          "canton": "BL",
+          "addressShare": 95.177
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "roggwil": {
+      "byPostalCode": {
+        "4914": {
+          "canton": "BE",
+          "addressShare": 99.678
+        },
+        "9325": {
+          "canton": "TG"
+        }
+      }
+    },
+    "romont": {
+      "byPostalCode": {
+        "1680": {
+          "canton": "FR"
+        },
+        "2538": {
+          "canton": "BE"
+        }
+      }
+    },
+    "rossens": {
+      "byPostalCode": {
+        "1554": {
+          "canton": "VD"
+        },
+        "1728": {
+          "canton": "FR"
+        }
+      }
+    },
+    "rothenthurm": {
+      "byPostalCode": {
+        "6418": {
+          "canton": "SZ",
+          "addressShare": 94.047
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "roveredo": {
+      "byPostalCode": {
+        "6535": {
+          "canton": "GR"
+        },
+        "6957": {
+          "canton": "TI"
+        }
+      }
+    },
+    "ruti": {
+      "byPostalCode": {
+        "3099": {
+          "canton": "BE"
+        },
+        "3295": {
+          "canton": "BE"
+        },
+        "3421": {
+          "canton": "BE"
+        },
+        "8630": {
+          "canton": "ZH",
+          "addressShare": 99.78
+        },
+        "8782": {
+          "canton": "GL"
+        }
+      }
+    },
+    "samstagern": {
+      "byPostalCode": {
+        "8833": {
+          "canton": "ZH",
+          "addressShare": 99.229
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "sangernboden": {
+      "byPostalCode": {
+        "1738": {
+          "canton": "BE",
+          "addressShare": 84.069
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "sassel": {
+      "byPostalCode": {
+        "1534": {
+          "canton": "VD",
+          "addressShare": 94.709
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "sattel": {
+      "byPostalCode": {
+        "6417": {
+          "canton": "SZ",
+          "addressShare": 98.848
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "saules": {
+      "byPostalCode": {
+        "2063": {
+          "canton": "NE"
+        },
+        "2732": {
+          "canton": "BE"
+        }
+      }
+    },
+    "schachen": {
+      "byPostalCode": {
+        "6105": {
+          "canton": "LU"
+        },
+        "9112": {
+          "canton": "AR"
+        },
+        "9411": {
+          "canton": "AR"
+        }
+      }
+    },
+    "schangnau": {
+      "byPostalCode": {
+        "6197": {
+          "canton": "BE",
+          "addressShare": 95.649
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "schelten": {
+      "byPostalCode": {
+        "2827": {
+          "canton": "BE",
+          "addressShare": 75.758
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "schlatt": {
+      "byPostalCode": {
+        "8252": {
+          "canton": "TG"
+        },
+        "8418": {
+          "canton": "ZH"
+        }
+      }
+    },
+    "schmidruti": {
+      "byPostalCode": {
+        "8495": {
+          "canton": "ZH",
+          "addressShare": 75.225
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "schonengrund": {
+      "byPostalCode": {
+        "9105": {
+          "canton": "SG",
+          "addressShare": 51.986
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "schwanden": {
+      "byPostalCode": {
+        "3855": {
+          "canton": "BE"
+        },
+        "8762": {
+          "canton": "GL"
+        }
+      }
+    },
+    "schwarzenbach": {
+      "byPostalCode": {
+        "6215": {
+          "canton": "LU"
+        },
+        "9536": {
+          "canton": "SG",
+          "addressShare": 99.314
+        }
+      }
+    },
+    "schweizersholz": {
+      "byPostalCode": {
+        "9223": {
+          "canton": "TG",
+          "addressShare": 92.334
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "schwellbrunn": {
+      "byPostalCode": {
+        "9103": {
+          "canton": "AR",
+          "addressShare": 99.411
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "seedorf": {
+      "byPostalCode": {
+        "3267": {
+          "canton": "BE"
+        },
+        "6462": {
+          "canton": "UR"
+        }
+      }
+    },
+    "seehof": {
+      "byPostalCode": {
+        "2747": {
+          "canton": "BE",
+          "addressShare": 92.793
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "seelisberg": {
+      "byPostalCode": {
+        "6377": {
+          "canton": "UR",
+          "addressShare": 92.244
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "seewen": {
+      "byPostalCode": {
+        "4206": {
+          "canton": "SO"
+        },
+        "6423": {
+          "canton": "SZ"
+        }
+      }
+    },
+    "seigneux": {
+      "byPostalCode": {
+        "1525": {
+          "canton": "VD",
+          "addressShare": 93.562
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "siglistorf": {
+      "byPostalCode": {
+        "5462": {
+          "canton": "AG",
+          "addressShare": 97.025
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "sihlbrugg": {
+      "byPostalCode": {
+        "6340": {
+          "canton": "ZH",
+          "addressShare": 67.5
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "sisikon": {
+      "byPostalCode": {
+        "6452": {
+          "canton": "UR",
+          "addressShare": 81.27
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "sorenberg": {
+      "byPostalCode": {
+        "6174": {
+          "canton": "LU",
+          "addressShare": 98.675
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "speicher": {
+      "byPostalCode": {
+        "9042": {
+          "canton": "AR",
+          "addressShare": 97.26
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "speicherschwendi": {
+      "byPostalCode": {
+        "9037": {
+          "canton": "AR",
+          "addressShare": 93.193
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "st gallen": {
+      "byPostalCode": {
+        "9000": {
+          "canton": "SG"
+        },
+        "9008": {
+          "canton": "SG"
+        },
+        "9010": {
+          "canton": "SG"
+        },
+        "9011": {
+          "canton": "SG"
+        },
+        "9012": {
+          "canton": "SG",
+          "addressShare": 96.731
+        },
+        "9014": {
+          "canton": "SG",
+          "addressShare": 99.347
+        },
+        "9015": {
+          "canton": "SG"
+        },
+        "9016": {
+          "canton": "SG"
+        }
+      }
+    },
+    "st margarethen": {
+      "byPostalCode": {
+        "9543": {
+          "canton": "TG",
+          "addressShare": 96.743
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "st margrethenberg": {
+      "byPostalCode": {
+        "7313": {
+          "canton": "SG",
+          "addressShare": 98.089
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "st martin": {
+      "byPostalCode": {
+        "1609": {
+          "canton": "FR"
+        },
+        "1969": {
+          "canton": "VS"
+        }
+      }
+    },
+    "st niklausen": {
+      "byPostalCode": {
+        "6005": {
+          "canton": "LU"
+        },
+        "6066": {
+          "canton": "OW"
+        }
+      }
+    },
+    "st sulpice": {
+      "byPostalCode": {
+        "1025": {
+          "canton": "VD"
+        },
+        "2123": {
+          "canton": "NE"
+        }
+      }
+    },
+    "st urban": {
+      "byPostalCode": {
+        "4915": {
+          "canton": "LU",
+          "addressShare": 96.84
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "starrkirch wil": {
+      "byPostalCode": {
+        "4656": {
+          "canton": "SO",
+          "addressShare": 99.227
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "steg im tosstal": {
+      "byPostalCode": {
+        "8496": {
+          "canton": "ZH",
+          "addressShare": 99.878
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "stein": {
+      "byPostalCode": {
+        "4332": {
+          "canton": "AG"
+        },
+        "9063": {
+          "canton": "AR"
+        },
+        "9655": {
+          "canton": "SG"
+        }
+      }
+    },
+    "sternenberg": {
+      "byPostalCode": {
+        "8499": {
+          "canton": "ZH",
+          "addressShare": 93.694
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "stetten": {
+      "byPostalCode": {
+        "5608": {
+          "canton": "AG"
+        },
+        "8234": {
+          "canton": "SH"
+        }
+      }
+    },
+    "studen": {
+      "byPostalCode": {
+        "2557": {
+          "canton": "BE"
+        },
+        "8845": {
+          "canton": "SZ"
+        }
+      }
+    },
+    "sulz": {
+      "byPostalCode": {
+        "5085": {
+          "canton": "AG"
+        },
+        "6284": {
+          "canton": "LU"
+        }
+      }
+    },
+    "teufen": {
+      "byPostalCode": {
+        "8428": {
+          "canton": "ZH"
+        },
+        "9053": {
+          "canton": "AR",
+          "addressShare": 98.232
+        }
+      }
+    },
+    "thal": {
+      "byPostalCode": {
+        "9425": {
+          "canton": "SG",
+          "addressShare": 98.306
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "trogen": {
+      "byPostalCode": {
+        "9043": {
+          "canton": "AR",
+          "addressShare": 99.915
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "trubschachen": {
+      "byPostalCode": {
+        "3555": {
+          "canton": "BE",
+          "addressShare": 98.849
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "unterbach": {
+      "byPostalCode": {
+        "3857": {
+          "canton": "BE"
+        },
+        "3944": {
+          "canton": "VS"
+        }
+      }
+    },
+    "unterstammheim": {
+      "byPostalCode": {
+        "8476": {
+          "canton": "ZH",
+          "addressShare": 99.706
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "urnasch": {
+      "byPostalCode": {
+        "9107": {
+          "canton": "AR",
+          "addressShare": 98.264
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "uznach": {
+      "byPostalCode": {
+        "8730": {
+          "canton": "SG",
+          "addressShare": 99.482
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "vattis": {
+      "byPostalCode": {
+        "7315": {
+          "canton": "SG",
+          "addressShare": 80.105
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "vaumarcus": {
+      "byPostalCode": {
+        "2028": {
+          "canton": "NE",
+          "addressShare": 94.346
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "versoix": {
+      "byPostalCode": {
+        "1290": {
+          "canton": "GE",
+          "addressShare": 99.793
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "villeneuve": {
+      "byPostalCode": {
+        "1527": {
+          "canton": "FR"
+        },
+        "1844": {
+          "canton": "VD"
+        }
+      }
+    },
+    "vulliens": {
+      "byPostalCode": {
+        "1085": {
+          "canton": "VD",
+          "addressShare": 99.702
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "walchwil": {
+      "byPostalCode": {
+        "6318": {
+          "canton": "ZG",
+          "addressShare": 98.151
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "wald": {
+      "byPostalCode": {
+        "8636": {
+          "canton": "ZH",
+          "addressShare": 97.534
+        },
+        "9044": {
+          "canton": "AR"
+        }
+      }
+    },
+    "walde": {
+      "byPostalCode": {
+        "5046": {
+          "canton": "AG"
+        },
+        "8727": {
+          "canton": "SG"
+        }
+      }
+    },
+    "walterswil": {
+      "byPostalCode": {
+        "4942": {
+          "canton": "BE"
+        },
+        "5746": {
+          "canton": "SO"
+        }
+      }
+    },
+    "walzenhausen": {
+      "byPostalCode": {
+        "9428": {
+          "canton": "AR",
+          "addressShare": 99.433
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "wangen": {
+      "byPostalCode": {
+        "4612": {
+          "canton": "SO"
+        },
+        "8602": {
+          "canton": "ZH"
+        },
+        "8855": {
+          "canton": "SZ"
+        }
+      }
+    },
+    "weesen": {
+      "byPostalCode": {
+        "8872": {
+          "canton": "SG",
+          "addressShare": 88.488
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "weiningen": {
+      "byPostalCode": {
+        "8104": {
+          "canton": "ZH"
+        },
+        "8532": {
+          "canton": "TG"
+        }
+      }
+    },
+    "wetzikon": {
+      "byPostalCode": {
+        "8512": {
+          "canton": "TG"
+        },
+        "8620": {
+          "canton": "ZH"
+        },
+        "8623": {
+          "canton": "ZH"
+        }
+      }
+    },
+    "wienacht tobel": {
+      "byPostalCode": {
+        "9405": {
+          "canton": "AR",
+          "addressShare": 96.516
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "wil": {
+      "byPostalCode": {
+        "5276": {
+          "canton": "AG"
+        },
+        "8196": {
+          "canton": "ZH"
+        },
+        "9500": {
+          "canton": "SG",
+          "addressShare": 99.933
+        }
+      }
+    },
+    "wilen": {
+      "byPostalCode": {
+        "8525": {
+          "canton": "TG",
+          "addressShare": 56.637
+        },
+        "8832": {
+          "canton": "SZ"
+        },
+        "9535": {
+          "canton": "TG"
+        }
+      }
+    },
+    "wilen b neunforn": {
+      "byPostalCode": {
+        "8525": {
+          "canton": "TG",
+          "addressShare": 56.637
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "wileroltigen": {
+      "byPostalCode": {
+        "3207": {
+          "canton": "BE",
+          "addressShare": 98.735
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "winden": {
+      "byPostalCode": {
+        "9315": {
+          "canton": "TG",
+          "addressShare": 99.267
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "wisen": {
+      "byPostalCode": {
+        "4634": {
+          "canton": "SO",
+          "addressShare": 97.391
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "wohlen": {
+      "byPostalCode": {
+        "3033": {
+          "canton": "BE"
+        },
+        "5610": {
+          "canton": "AG"
+        }
+      }
+    },
+    "wolfhalden": {
+      "byPostalCode": {
+        "9427": {
+          "canton": "AR",
+          "addressShare": 99.747
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "wolfhausen": {
+      "byPostalCode": {
+        "8633": {
+          "canton": "ZH",
+          "addressShare": 99.341
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "wuppenau": {
+      "byPostalCode": {
+        "9514": {
+          "canton": "TG",
+          "addressShare": 99.593
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "zell": {
+      "byPostalCode": {
+        "6144": {
+          "canton": "LU"
+        },
+        "8487": {
+          "canton": "ZH"
+        }
+      }
+    },
+    "ziegelbrucke": {
+      "byPostalCode": {
+        "8866": {
+          "canton": "GL",
+          "addressShare": 70.115
+        }
+      },
+      "singlePostalLocality": true
+    },
+    "zuzwil": {
+      "byPostalCode": {
+        "3303": {
+          "canton": "BE"
+        },
+        "9524": {
+          "canton": "SG"
+        }
+      }
     }
   }
 }

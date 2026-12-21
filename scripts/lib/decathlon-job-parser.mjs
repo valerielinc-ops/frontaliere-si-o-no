@@ -269,12 +269,13 @@ export async function fetchAllDecathlonJobs() {
     // Swiss-only domain: location is always a Swiss city. Canton via the city,
     // fall back to the HQ canton (Vernier / GE) for the rare unmatched city.
     const location = normalizeSpace(listing.location || 'Vernier');
+    const postalCode = listing.address?.postalCode || listing.postalCode || parsePostalFromSlug(slug);
     const canton = locations.resolve(publicUrl, () => resolveVacancyCanton(location, {
       fallbackCanton: 'GE',
       inferCanton: inferSwissTargetCanton,
+      postalCode,
     }));
     if (canton === undefined) continue;
-    const postalCode = parsePostalFromSlug(slug);
 
     // The DigitalRecruiters listing API carries NO body — only metadata. Each
     // detail page DOES carry the full description in a schema.org/JobPosting
