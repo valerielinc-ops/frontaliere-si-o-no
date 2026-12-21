@@ -203,6 +203,7 @@ function makeWorld({ ga = true, kitFails = false, scriptFails = false } = {}) {
         pagePath: (s: string) => `/traffico-dogane/${s}/oggi/`,
       }),
     },
+    env: {} as NodeJS.ProcessEnv,
     // the voice guard: a real provider (the tests of the guard itself change this)
     voice: { provider: 'supertonic', allowFixture: false } as { provider?: string; allowFixture: boolean; live?: boolean },
     manifest: {
@@ -466,6 +467,44 @@ describe('a live run queues one video on both platforms', () => {
     it('level 2: a result without aiDisclosureInVideo: true is refused', async () => {
       await refuse({ aiDisclosureInVideo: false }, /aiDisclosureInVideo/);
       await refuse({ aiDisclosureInVideo: undefined }, /aiDisclosureInVideo/);
+    });
+
+    it('Cedar con off conserva la prova di assenza e le didascalie senza nota nel dry e nella coda', async () => {
+      const world = makeWorld();
+      world.deps.env.SOCIAL_AI_LABEL_MODE = 'off';
+      world.deps.voice.provider = 'openai-realtime';
+      world.buildExplainer.mockImplementation(async (_s: unknown, { outDir }: { outDir: string }) => kitResult(outDir, {
+        voice: { provider: 'openai-realtime', id: 'cedar' }, aiDisclosureInVideo: false,
+      }));
+      const dry = await run(world, { dryRun: true });
+      expect(dry.ok).toBe(true);
+      expect(world.uploads).toEqual([]);
+      expect(Object.keys(world.saved[0].captions).sort()).toEqual(['instagram', 'tiktok']);
+      for (const caption of Object.values(world.saved[0].captions)) expect(caption).not.toContain('Voce sintetica.');
+      expect((await run(world)).ok).toBe(true);
+      expect(world.manifests.get('job-2026-12-16').trace.voiceProvider).toBe('openai-realtime');
+      for (const channel of ['instagram', 'tiktok']) {
+        const entry = loadQueue(world.files[channel]).pending[0];
+        expect(entry.aiDisclosureInVideo).toBe(false);
+        expect(entry.caption).not.toContain('Voce sintetica.');
+      }
+      world.deps.env.SOCIAL_AI_LABEL_MODE = 'on';
+      world.buildExplainer.mockClear();
+      fs.writeFileSync(world.files.tiktok, JSON.stringify({ schemaVersion: 1, pending: [] }));
+      expect((await run(world)).results[0]).toMatchObject({ status: 'queued', channels: ['tiktok'] });
+      expect(world.buildExplainer).not.toHaveBeenCalled();
+      expect(loadQueue(world.files.tiktok).pending[0].caption).not.toContain('Voce sintetica.');
+    });
+
+    it('con off e fallback Supertonic la riga e la nota sono richieste', async () => {
+      const world = makeWorld();
+      world.deps.env.SOCIAL_AI_LABEL_MODE = 'off';
+      world.deps.voice.provider = 'openai-realtime';
+      expect((await run(world)).ok).toBe(true);
+      const manifest = world.manifests.get('job-2026-12-16');
+      expect(manifest.aiDisclosureInVideo).toBe(true);
+      expect(manifest.trace.voiceProvider).toBe('supertonic');
+      expect(loadQueue(world.files.instagram).pending[0].caption).toContain('Voce sintetica.');
     });
 
     it('a good result goes through and carries aiDisclosureInVideo in the queue entry and the record', async () => {

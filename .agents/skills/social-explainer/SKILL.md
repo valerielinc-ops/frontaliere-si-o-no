@@ -183,7 +183,7 @@ recovery pass retries, then one deduplicated issue opens
 |---|---|---|
 | Structure (`validateScriptStructure`) | scene count, words (110-145), sentence length, card field lengths, hook rules | fix the script or the prompt that produced it: cut what the card already shows; never raise the limit |
 | Voice (before building, in `live` and in `dry`) | `SOCIAL_EXPLAINER_VOICE_PROVIDER` missing or `fixture`: the kit would produce a synthetic signal instead of speech | set the provider in Remote Config; never allow the fixture voice in a real run |
-| Voice (before the upload and the queue) | the result has a fixture voice or provider, no PASSED re-transcription, or no `aiDisclosureInVideo: true` | fix the cause in the kit or the provider; the video is not queued |
+| Voice (before the upload and the queue) | the result has a fixture voice or provider, no PASSED re-transcription, or no proof of the expected `aiDisclosureInVideo` state | fix the cause in the kit or the provider; the video is not queued |
 | Story duration (story switch not `off`) | the built video lasts more than 58 s | shorten the script (fewer words), never the pauses or the speed |
 | Facts (`validateScriptFacts`) | a number, date, amount, article of law, acronym or name not in the source; screen and voice disagree (a «0» against «meno di un minuto») | fix the cause: the sentence, the source reading, the card. Never edit the source text, never add the number to an allow-list |
 | Meaning (articles) | the reviewer says `non sostenuta` or `condizione mancante`, or its quotation is not in the source | the exact error goes back to the writer for two corrections; if it keeps failing the next article is tried. Fix the prompt if one kind of error repeats |
@@ -217,7 +217,7 @@ do not declare a winner on one post (see `social-content`, Measurement).
 
 - Numbers, dates, amounts or claims that are not in the source.
 - The voice or the likeness of a real person; third-party brands, logos or
-  music. The voice is synthetic (Supertonic M4) and the caption and the picture say so («Voce sintetica», «Voce generata con IA»).
+  music. The caption and picture state the use of synthetic speech when `SOCIAL_AI_LABEL_MODE` is `on` (the default), or whenever the rendered voice uses Supertonic. Under `off`, Cedar omits both disclosures. Activate `off` after verifying robot support.
 - Paid voice services. Free options only (local models with a commercial
   licence, free tiers that allow commercial use); the only paid exception is
   OpenAI. No fal.ai, ElevenLabs, MiniMax, Together, Mistral keys.
