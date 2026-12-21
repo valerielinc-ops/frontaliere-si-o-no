@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { successFactorsPostingDateFields } from './ats-clients/successfactors-client.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { isSuccessFactorsWidgetText, sanitizeSuccessFactorsField } from './successfactors-jobs2web-widget-guard.mjs';
@@ -365,6 +366,7 @@ export async function fetchAllRolexJobs() {
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
+  const locations = createVacancyLocationBatch('rolex');
   const jobs = [];
   let withoutBody = 0;
   for (const listing of listings) {
@@ -386,7 +388,11 @@ export async function fetchAllRolexJobs() {
     }
 
     const location = (detail && detail.locality) || listing.location || 'Genève';
-    const canton = inferSwissTargetCanton(location) || 'GE'; // HQ fallback: Genève
+    const canton = locations.resolve(publicUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'GE',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
 
     const descriptionHtml = (detail && detail.descriptionHtml) || '';
     // Detail page can surface widget chrome as the "description" body too —
@@ -455,5 +461,5 @@ export async function fetchAllRolexJobs() {
     console.log(`  ⏭️ ${withoutBody} listing(s) without vacancy text on the detail page — not published.`);
   }
   console.log(`\n📋 Total Rolex jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

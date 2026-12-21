@@ -47,7 +47,7 @@ import {
   detectHealthcareExperienceLevel,
   detectHealthcareEmploymentType,
 } from './hospital-custom-html-helpers.mjs';
-import { inferAnyCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { extractMetaDescriptionRaw } from './meta-description-extract.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
@@ -206,7 +206,7 @@ function extractMainContent(html) {
 /* ── Canton inference ─────────────────────────────────────── */
 
 function inferCantonFromLocation(loc) {
-  return inferAnyCanton(loc) || 'BE'; // Solina HQ is in the Berner Oberland (BE)
+  return resolveVacancyCanton(loc, { fallbackCanton: 'BE' });
 }
 
 /* ── Main fetch ───────────────────────────────────────────── */
@@ -235,6 +235,7 @@ export async function fetchAllSolinaJobs() {
   console.log(`  📋 Total unique job URLs: ${urls.length}`);
   if (!urls.length) return [];
 
+  const locations = createVacancyLocationBatch('solina');
   const jobs = [];
 
   for (const url of urls) {
@@ -249,7 +250,8 @@ export async function fetchAllSolinaJobs() {
       const meta = extractMetaDescription(html);
       const { pensum, city: metaCity } = parseMetaDescription(meta);
       const city = metaCity || 'Heiligenschwendi';
-      const canton = inferCantonFromLocation(city);
+      const canton = locations.resolve(url, () => inferCantonFromLocation(city));
+      if (canton === undefined) continue;
       const applyUrl = extractApplyUrl(html) || url;
 
       // Only the page's text (issue 5253): the title and the vacancy body, no
@@ -308,5 +310,5 @@ export async function fetchAllSolinaJobs() {
   }
 
   console.log(`\n📋 Total ${SOLINA_COMPANY_NAME} jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

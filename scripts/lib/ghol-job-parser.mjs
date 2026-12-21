@@ -36,7 +36,8 @@ import {
   fetchJson,
 } from './crawler-template.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
-import { normalizeCantonCode, inferAnyCanton } from './target-swiss-locations.mjs';
+import { normalizeCantonCode } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -198,7 +199,6 @@ function buildJob(campaign) {
   // vitrea-gesundheit/triaplus) — validate against the real 26-canton registry,
   // then fall back to city-based inference before the HQ default.
   const state = String(location.state || '').toUpperCase().slice(0, 2);
-  const canton = normalizeCantonCode(state) || inferAnyCanton(city) || 'VD';
   const country = String(location.country || '').toLowerCase();
   const isCH =
     country.includes('suisse') ||
@@ -206,6 +206,7 @@ function buildJob(campaign) {
     country === 'ch' ||
     /^vd|vs|ge|fr|ne|ju|be|so|ti|gr|zh|bs|bl|ag|sg|sh|sz|nw|ow|ur|zg|tg|gl|ar|ai|li$/i.test(state);
   if (!isCH) return null;
+  const canton = normalizeCantonCode(state) || resolveVacancyCanton(city, { fallbackCanton: 'VD' });
 
   const postalCode = normalizeSpace(location.zip || '') || '1260';
   const inviteKey = normalizeSpace(campaign.inviteKey || '');
@@ -289,10 +290,11 @@ export async function fetchAllGholJobs() {
   const campaigns = assertJsonListShape(payload, { key: 'campaigns', source: 'ghol' });
   console.log(`   Beehire returned ${campaigns.length} campaign(s)\n`);
 
+  const locations = createVacancyLocationBatch('ghol');
   const jobs = [];
   for (const campaign of campaigns) {
     try {
-      const job = buildJob(campaign);
+      const job = locations.resolve(campaign?._id || campaign?.inviteKey, () => buildJob(campaign));
       if (job) jobs.push(job);
     } catch (err) {
       console.warn(`   ⚠️ Skipping campaign ${campaign?._id}: ${err?.message || err}`);
@@ -309,5 +311,5 @@ export async function fetchAllGholJobs() {
   }
 
   console.log(`\n📋 Total unique GHOL jobs: ${deduped.length}`);
-  return deduped;
+  return locations.finish(deduped);
 }

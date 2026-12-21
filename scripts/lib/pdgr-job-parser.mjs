@@ -20,7 +20,7 @@ import { extractJobPostingLd } from './jsonld-jobposting.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { fetchHtml, slugify, stripHtml } from './crawler-template.mjs';
-import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -413,6 +413,7 @@ export async function fetchAllPdgrJobs() {
 
   console.log(`  📋 Job cards found: ${cards.length}`);
 
+  const locations = createVacancyLocationBatch('pdgr');
   const jobs = [];
   const delayMs = Number(process.env.JOBS_CRAWLER_DELAY_MS) || 500;
 
@@ -433,7 +434,10 @@ export async function fetchAllPdgrJobs() {
     }
 
     const location = card.location || 'Chur';
-    const canton = inferAnyCanton(location) || 'GR';
+    const canton = locations.resolve(card.detailUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'GR',
+    }));
+    if (canton === undefined) continue;
     const publicUrl = card.detailUrl || CAREER_URL;
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
     const jobSlug = slugify(`${title} pdgr ch`);
@@ -513,5 +517,5 @@ export async function fetchAllPdgrJobs() {
   }
 
   console.log(`\n📋 Total PDGR jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

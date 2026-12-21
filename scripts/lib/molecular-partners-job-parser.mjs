@@ -26,6 +26,7 @@ import { JSDOM } from 'jsdom';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { extractTalentsoftOfferHtml } from './talentsoft-offer-detail.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
@@ -325,6 +326,7 @@ export async function fetchAllMolecularPartnersJobs() {
   console.log(`  ✓ ${rows.length} Talentsoft offers (deduped across pages)`);
   if (!rows.length) return [];
 
+  const locations = createVacancyLocationBatch('molecular-partners');
   const jobs = [];
   for (let i = 0; i < rows.length; i += 1) {
     const r = rows[i];
@@ -333,7 +335,11 @@ export async function fetchAllMolecularPartnersJobs() {
     const { description: detailText, location: detailLocation } = detail;
 
     const location = detailLocation || 'Zürich, Schlieren';
-    const canton = inferSwissTargetCanton(location) || 'ZH';
+    const canton = locations.resolve(r.detailUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'ZH',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
 
     // Only the vacancy's own text (issue 5253): no summary of labelled
     // listing fields (Referenza/Sede) plus a company sentence in place of a
@@ -382,7 +388,7 @@ export async function fetchAllMolecularPartnersJobs() {
   }
 
   console.log(`\n📋 Total ${MOLECULAR_PARTNERS_COMPANY_NAME} jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }
 
 export { LISTING_URL };

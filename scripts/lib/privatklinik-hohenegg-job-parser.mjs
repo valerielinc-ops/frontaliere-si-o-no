@@ -20,6 +20,7 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { fetchHtml, slugify, stripHtml, normalizeSpace } from './crawler-template.mjs';
 import { parseReflineDetail } from './refline-common.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -207,6 +208,7 @@ export async function fetchAllPrivatklinikHoheneggJobs() {
     return [];
   }
 
+  const locations = createVacancyLocationBatch('privatklinik-hohenegg');
   const jobs = [];
   for (const listing of listings) {
     let detail = { title: '', description: '' };
@@ -219,7 +221,11 @@ export async function fetchAllPrivatklinikHoheneggJobs() {
 
     const title = detail.title || listing.title;
     const location = 'Meilen';
-    const canton = inferSwissTargetCanton(location) || 'ZH';
+    const canton = locations.resolve(listing.url, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'ZH',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
     const postalCode = '8706';
 
     // Only the posting's own text (issue 5253): a detail body under the common
@@ -283,5 +289,5 @@ export async function fetchAllPrivatklinikHoheneggJobs() {
   }
 
   console.log(`\n📋 Total ${PRIVATKLINIK_HOHENEGG_COMPANY_NAME} jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

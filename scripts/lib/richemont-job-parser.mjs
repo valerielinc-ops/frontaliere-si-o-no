@@ -30,6 +30,7 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, normalizeDescriptionSpace, normalizeDescriptionBullets } from './crawler-template.mjs';
 import { inferSwissTargetCanton, inferAnyCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import {
   createBrowser,
   createPoliteContext,
@@ -587,6 +588,7 @@ export async function fetchAllRichemontJobs() {
     return [];
   }
 
+  const locations = createVacancyLocationBatch('richemont');
   const jobs = [];
   let withoutBody = 0;
   for (const row of rows) {
@@ -598,7 +600,11 @@ export async function fetchAllRichemontJobs() {
     const locationText = normalizeSpace(row.location || '');
     // Location format observed: "Le Sentier, CH" or "Genève, CH"
     const city = (locationText.split(',')[0] || '').trim() || 'Geneva';
-    const canton = inferSwissTargetCanton(city) || inferAnyCanton(city) || 'GE';
+    const canton = locations.resolve(row.id || row.href, () => resolveVacancyCanton(city, {
+      fallbackCanton: 'GE',
+      inferCanton: value => inferSwissTargetCanton(value) || inferAnyCanton(value),
+    }));
+    if (canton === undefined) continue;
 
     const path = row.href.startsWith('http')
       ? row.href
@@ -664,5 +670,5 @@ export async function fetchAllRichemontJobs() {
     console.log(`  ⏭️ ${withoutBody} row(s) without a readable vacancy body — not published.`);
   }
   console.log(`\n📋 Total Richemont jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

@@ -15,7 +15,7 @@ import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { fetchHtml, slugify, stripHtml } from './crawler-template.mjs';
-import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { readAttr } from './html-attr.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { FeedEndpointUnavailableError } from './feed-endpoint-guard.mjs';
@@ -527,6 +527,7 @@ export async function fetchAllFondationDomusJobs({
 
   console.log(`  📋 Listings found: ${listings.length}`);
 
+  const locations = createVacancyLocationBatch('fondation-domus');
   const jobs = [];
   for (const listing of listings) {
     const title = listing.title;
@@ -534,7 +535,8 @@ export async function fetchAllFondationDomusJobs({
     const isJobupSearchListing = listing.source === 'jobup-search';
 
     const city = inferCity(listing.location);
-    const canton = inferAnyCanton(city) || 'VS';
+    const canton = locations.resolve(listing.applyUrl, () => resolveVacancyCanton(city, { fallbackCanton: 'VS' }));
+    if (canton === undefined) continue;
     const pct = parseEmploymentPct(listing.percentage || title);
     let publication = sourcePostingDateFields(parseFrenchDate(listing.dateStr));
 
@@ -618,5 +620,5 @@ export async function fetchAllFondationDomusJobs({
   }
 
   console.log(`\n📋 Total Fondation Domus jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

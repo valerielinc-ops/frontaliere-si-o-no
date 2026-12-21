@@ -15,6 +15,7 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { decodeHtmlEntities } from './decode-html-entities.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -220,6 +221,7 @@ export async function fetchAllBarryCallebautJobs() {
 
   console.log(`  📋 Listings found: ${listings.length}`);
 
+  const locations = createVacancyLocationBatch('barry-callebaut');
   const jobs = [];
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
@@ -227,7 +229,12 @@ export async function fetchAllBarryCallebautJobs() {
 
     // `g:location` format: "Zurich, CH, 8005" — city is the first segment.
     const locationCity = (listing.location || '').split(',')[0].trim() || 'Zurich';
-    const canton = inferSwissTargetCanton(listing.location) || 'ZH';
+    const canton = locations.resolve(listing.jobId || listing.url, () => resolveVacancyCanton(listing.location, {
+      fallbackCanton: 'ZH',
+      inferCanton: inferSwissTargetCanton,
+      locality: locationCity,
+    }));
+    if (canton === undefined) continue;
     const descriptionHtml = listing.descriptionHtml || '';
     const descriptionText = stripHtml(descriptionHtml);
     const publicUrl = listing.url || CAREER_URL;
@@ -276,5 +283,5 @@ export async function fetchAllBarryCallebautJobs() {
   }
 
   console.log(`\n📋 Total Barry Callebaut jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

@@ -15,6 +15,7 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, normalizeDescriptionSpace } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -113,7 +114,7 @@ function detectEmploymentType(text = '') {
  */
 export function resolveAppleRetailSwitzerlandCanton(location = '') {
   if (location === 'Switzerland') return '';
-  return inferSwissTargetCanton(location) || 'ZH';
+  return resolveVacancyCanton(location, { fallbackCanton: 'ZH', inferCanton: inferSwissTargetCanton });
 }
 
 /* ── Fetch + Parse ─────────────────────────────────────────── */
@@ -341,6 +342,7 @@ export async function fetchAllAppleRetailSwitzerlandJobs() {
 
   console.log(`  📋 Listings found: ${listings.length}`);
 
+  const locations = createVacancyLocationBatch('apple-retail-switzerland');
   const jobs = [];
   const seenIds = new Set();
   let withoutBody = 0;
@@ -354,8 +356,9 @@ export async function fetchAllAppleRetailSwitzerlandJobs() {
     // for company-wide retail pipeline roles) — never a street/canton string.
     const locationEntry = Array.isArray(listing.locations) ? listing.locations[0] : null;
     const location = normalizeSpace(locationEntry?.name || 'Switzerland');
-    const canton = resolveAppleRetailSwitzerlandCanton(location);
     const publicUrl = buildJobUrl(listing);
+    const canton = locations.resolve(publicUrl, () => resolveAppleRetailSwitzerlandCanton(location));
+    if (canton === undefined) continue;
     const detailDescription = positionId ? await fetchAppleJobDescription(publicUrl) : '';
     if (positionId) await new Promise((r) => setTimeout(r, 300)); // polite detail pacing
     const descriptionSource = listing.jobSummary || '';
@@ -425,5 +428,5 @@ export async function fetchAllAppleRetailSwitzerlandJobs() {
     console.log(`  ⏭️ ${withoutBody} posting(s) without vacancy text — not published.`);
   }
   console.log(`\n📋 Total Apple Retail Switzerland jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

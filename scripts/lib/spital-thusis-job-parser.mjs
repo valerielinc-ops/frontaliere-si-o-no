@@ -24,7 +24,7 @@ import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { fetchHtml, slugify, stripHtml, normalizeSpace, normalizeDescriptionSpace } from './crawler-template.mjs';
-import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -434,6 +434,7 @@ export async function fetchAllSpitalThusisJobs() {
 
   console.log(`  📋 Job listings found: ${listings.length}`);
 
+  const locations = createVacancyLocationBatch('spital-thusis');
   const jobs = [];
   let withoutBody = 0;
   const delayMs = Number(process.env.JOBS_CRAWLER_DELAY_MS) || 500;
@@ -453,7 +454,10 @@ export async function fetchAllSpitalThusisJobs() {
     }
 
     const location = 'Thusis';
-    const canton = inferAnyCanton(location) || 'GR';
+    const canton = locations.resolve(listing.detailUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'GR',
+    }));
+    if (canton === undefined) continue;
     const publicUrl = listing.detailUrl;
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
     const jobSlug = slugify(`${title} spital-thusis ch`);
@@ -533,5 +537,5 @@ export async function fetchAllSpitalThusisJobs() {
     console.log(`  ⏭️ ${withoutBody} listing(s) without vacancy text on the detail page — not published.`);
   }
   console.log(`\n📋 Total Spital Thusis jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

@@ -27,6 +27,7 @@ import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton, isTargetSwissLocation } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import {
   fetchSmartRecruitersJobs,
   SmartRecruitersApiError,
@@ -232,6 +233,7 @@ export async function fetchAllHugJobs() {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || SR_REQUEST_TIMEOUT_MS;
   const userAgent = process.env.JOBS_CRAWLER_USER_AGENT || SR_USER_AGENT;
 
+  const locations = createVacancyLocationBatch('hug');
   const jobs = [];
   let yielded = 0;
   try {
@@ -255,7 +257,12 @@ export async function fetchAllHugJobs() {
       const locationText = composeLocationText(posting?.location) || 'Genève';
       const city = (posting?.location?.city && String(posting.location.city).trim())
         || locationText.split(',')[0].trim();
-      const canton = inferSwissTargetCanton(locationText) || inferSwissTargetCanton(city) || 'GE';
+      const canton = locations.resolve(posting.id, () => resolveVacancyCanton(locationText, {
+        fallbackCanton: 'GE',
+        inferCanton: value => inferSwissTargetCanton(value) || inferSwissTargetCanton(city),
+        locality: city,
+      }));
+      if (canton === undefined) continue;
 
       const descriptionRaw = extractPostingDescription(posting) || normalized.descriptionHtml || '';
       const descriptionText = stripHtml(descriptionRaw);
@@ -315,5 +322,5 @@ export async function fetchAllHugJobs() {
   }
 
   console.log(`\n📋 Total HUG jobs discovered: ${jobs.length} (yielded ${yielded})`);
-  return jobs;
+  return locations.finish(jobs);
 }
