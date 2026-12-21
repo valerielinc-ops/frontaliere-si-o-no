@@ -11,6 +11,7 @@ import { BBOX, IT_REGIONS, MAX_PAYLOAD_BYTES, PREFIX, digest } from './overture.
 
 const MAX_UNPACKED = 2 * 1024 ** 3;
 const MAX_DATABASE = 256 * 1024 ** 2;
+const MAX_TOTAL_PAYLOAD = 256 * 1024 ** 2;
 const MAX_LINE = 512 * 1024;
 const INDEX_VERSION = 1;
 const HASH = /^[0-9a-f]{64}$/u;
@@ -116,7 +117,11 @@ async function buildDatabase(db, loadBody, manifest, limits) {
   const verify = new Transform({
     transform(chunk, _encoding, done) {
       compressed += chunk.length;
-      limits.observeBytes(chunk.length);
+      try {
+        limits.observeBytes(chunk.length);
+      } catch (error) {
+        return done(error);
+      }
       if (compressed > manifest.bytes) return done(new InvalidOverture('payload oltre i byte dichiarati'));
       hash.update(chunk);
       done(null, chunk);
@@ -158,8 +163,11 @@ async function buildDatabase(db, loadBody, manifest, limits) {
  * destination unique to the run and uses only a ready result.
  */
 export async function prepareOvertureIndex(store, output, {
-  databaseBytes = MAX_DATABASE, unpackedBytes = MAX_UNPACKED,
+  databaseBytes = MAX_DATABASE, unpackedBytes = MAX_UNPACKED, totalPayloadBytes = MAX_TOTAL_PAYLOAD,
 } = {}) {
+  if (!Number.isSafeInteger(totalPayloadBytes) || totalPayloadBytes < 0 || totalPayloadBytes > MAX_TOTAL_PAYLOAD) {
+    throw new Error('limite cumulativo payload incompatibile');
+  }
   if (!isAbsolute(output)) throw new Error('l’indice Overture richiede un percorso assoluto');
   let transferred = 0;
   try {
@@ -191,13 +199,17 @@ export async function prepareOvertureIndex(store, output, {
       }
       const manifest = loadJson(bytes);
       validateManifest(manifest, release);
+      if (manifest.bytes > totalPayloadBytes - transferred) throw new InvalidOverture('limite cumulativo payload');
       const temp = join(directory, 'places.sqlite');
       const db = new DatabaseSync(temp);
       let metrics;
       try {
         const loadBody = () => store.stream(manifest.payload, manifest.payloadGeneration, manifest.bytes);
         metrics = await buildDatabase(db, loadBody, manifest, {
-          databaseBytes, unpackedBytes, observeBytes: count => { transferred += count; },
+          databaseBytes, unpackedBytes, observeBytes: count => {
+            transferred += count;
+            if (transferred > totalPayloadBytes) throw new InvalidOverture('limite cumulativo payload');
+          },
         });
       } finally {
         db.close();
