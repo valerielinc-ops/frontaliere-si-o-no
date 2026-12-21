@@ -41,6 +41,7 @@ import {
 } from '../scripts/lib/social-explainer-script-job.mjs';
 import { VIDEO_LIMITS, scriptEnvelope, scriptWordCount, validateScriptStructure } from '../scripts/lib/social-explainer-script.mjs';
 import { firstWords, shortJobRole } from '../scripts/lib/social-explainer-speech.mjs';
+import { validateExplainerScript } from '../scripts/social-video/lib/script-schema.mjs';
 
 // ───────────────────────── article ─────────────────────────
 
@@ -318,6 +319,20 @@ describe('meaning check in the article loop', () => {
     expect(result.meaning.claims.every((c: { verdetto: string; citazione: string }) => c.verdetto === 'sostenuta' && c.citazione)).toBe(true);
     expect(result.meaning.modelCalls).toBe(2);
     expect(result.attempts[0].meaning.hooks).toHaveLength(3);
+  });
+
+  it.each([
+    ['titolo breve', source.title, source.title],
+    ['titolo lungo', 'Guida al rinnovo del permesso per chi lavora in Ticino prossimamente', 'Guida al rinnovo del permesso per chi lavora in Ticino…'],
+    ['titolo Unicode al limite', '𠮷'.repeat(57), '𠮷'.repeat(57)],
+    ['titolo Unicode senza spazi', '𠮷'.repeat(70), '𠮷'.repeat(56) + '…'],
+  ])('emette una fonte valida per il kit con %s', async (_case, title, expected) => {
+    const result = await run(fakeReviewer(source).verify, undefined, {
+      fetchSource: async () => ({ ...source, title }),
+    });
+    expect(result.script.sourceUrl).toBe('https://frontaliereticino.ch/articoli-frontaliere/alfa/');
+    expect(result.script.sourceLabel).toBe(`frontaliereticino.ch · ${expected}`);
+    expect(validateExplainerScript(result.script).errors).toEqual([]);
   });
 
   it('the reviewer is a separate call from the writer\'s, and the writer\'s call never carries the verdicts of another script', async () => {
@@ -672,7 +687,7 @@ describe('job script', () => {
     }
   });
 
-  it('every day of the rotation stays inside the story limit (at most 145 spoken words, one config file)', () => {
+  it('every day of the rotation stays inside the story limit (at most 135 spoken words, one config file)', () => {
     for (const viewsSource of ['ga4-yesterday', 'popularity']) {
       for (let d = 1; d <= 30; d += 1) {
         const day = `2026-11-${String(d).padStart(2, '0')}`;

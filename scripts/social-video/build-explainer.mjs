@@ -182,7 +182,11 @@ export async function buildExplainer(script, opts = {}) {
     loudness: vc.loud,
   };
   qa.kitVersion = kitVersion(); qa.hookMotif = comp.plan.scenes[0].data?.motif ?? null; qa.hookType = (comp.plan.scenes[0].data?.n ?? 0) > 0 ? 'quiz' : 'titolo';
-  qa.voiceDirection = { version: CONFIG.voice.direction.version, style: CONFIG.voice.direction.style }; qa.coverT = r2(coverT);
+  qa.voiceDirection = voice.direction ?? (voice.provider === 'supertonic'
+    ? { version: CONFIG.voice.direction.version, style: CONFIG.voice.direction.style }
+    : null);
+  qa.voiceCostUsd = voice.diagnostics?.estimatedUsd ?? null;
+  qa.coverT = r2(coverT);
   qa.asr = tr?.asr ?? null; // motore e tempi della trascrizione del video finito (primario, eventuale secondo parere)
   qa.voiceAsr = voice.diagnostics?.asr ?? null; // motore della trascrizione delle prese durante la sintesi
   const { report: _drop, ...hfLite } = hfCheck;
@@ -204,7 +208,7 @@ export async function buildExplainer(script, opts = {}) {
   const trace = {
     kitVersion: kitVersion(),
     voiceId: voice.voice,
-    voiceDirection: { version: CONFIG.voice.direction.version, style: CONFIG.voice.direction.style },
+    voiceDirection: qa.voiceDirection,
     hookMotif: hookData.motif ?? null,
     hookType: hookData.n > 0 ? 'quiz' : 'titolo',
     aiDisclosureInVideo: dom.aiDisclosureInVideo === true,

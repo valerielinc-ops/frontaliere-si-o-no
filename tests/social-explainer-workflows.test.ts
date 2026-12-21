@@ -191,10 +191,12 @@ describe('social-explainer-video.yml', () => {
     expect(job.env.ONLY).toContain("github.event.schedule == '5 7 * * 1' && 'border'");
   });
 
-  it('a manual dispatch is a dry run by default and exposes only, date, dry_run and the loop-clock marker', () => {
+  it('a manual dispatch is a dry run by default and exposes the dry voice override alongside the existing inputs', () => {
     const inputs = doc.on.workflow_dispatch.inputs;
-    expect(Object.keys(inputs)).toEqual(['only', 'date', 'dry_run', 'loop_clock']);
+    expect(Object.keys(inputs)).toEqual(['only', 'date', 'dry_run', 'dry_voice_provider', 'loop_clock']);
     expect(inputs.dry_run.default).toBe('true');
+    expect(inputs.dry_voice_provider.default).toBe('remote-config');
+    expect(inputs.dry_voice_provider.options).toEqual(['remote-config', 'openai-realtime']);
     // Set only by the Cloud Scheduler loop clock: empty on a hand-started run.
     expect(inputs.loop_clock).toMatchObject({ required: false, default: '' });
   });

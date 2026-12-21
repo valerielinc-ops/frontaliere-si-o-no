@@ -33,7 +33,12 @@ const BOUNDS = {
 };
 const SHAPE = {
   schema: 'number',
-  voice: { provider: 'string', voiceId: 'string', direction: { version: 'string', style: 'string', params: 'object' } },
+  voice: {
+    provider: 'string',
+    voiceId: 'string',
+    direction: { version: 'string', style: 'string', params: 'object' },
+    'openai-realtime': { model: 'string', voice: 'string', instructions: 'string', direction: { version: 'string', style: 'string' } },
+  },
   checks: { durationSec: { min: 'number', max: 'number' }, lufs: { target: 'number', tolerance: 'number' }, truePeakMaxDb: 'number', uniformFrameMaxSec: 'number', cardStaticMaxSec: 'number', cardBlankMaxSec: 'number', storySafeTopPx: 'number', storySafeBottomPx: 'number', hookWindowSec: 'number', hookStaticMaxSec: 'number', asrMinCoverage: 'number', flashesPerSecMax: 'number', maxBytes: 'number' },
   disclosure: { aiVoiceText: 'string' },
   rubrics: 'rubrics',
@@ -60,6 +65,10 @@ function validateVoice(v, errors) {
   if (typeof prov === 'string') {
     if (!/^[a-z][a-z0-9-]{1,30}$/u.test(prov)) errors.push('voice.provider: nome non valido');
     else if (prov !== 'fixture' && !existsSync(fileURLToPath(new URL(`tts-providers/${prov}.mjs`, import.meta.url)))) errors.push(`voice.provider: «${prov}» non installato (manca lib/tts-providers/${prov}.mjs)`);
+  }
+  const realtime = v['openai-realtime'];
+  if (realtime && (realtime.model !== 'gpt-realtime-2.1-mini' || realtime.voice !== 'cedar')) {
+    errors.push('voice.openai-realtime: modello gpt-realtime-2.1-mini e voce cedar attesi');
   }
   if (prov === 'supertonic') {
     if (v.direction?.version !== SUPERTONIC_DIRECTION) errors.push(`voice.direction.version: «${v.direction?.version}» ≠ regia installata «${SUPERTONIC_DIRECTION}»`);
