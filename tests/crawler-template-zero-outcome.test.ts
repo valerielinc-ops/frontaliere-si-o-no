@@ -68,15 +68,6 @@ vi.mock('../scripts/assemble-jobs-dataset.mjs', () => ({
   writeSummaryCrawlerSlice: mocks.writeSummaryCrawlerSlice,
   registerCrawlerSummaryGuard: mocks.registerCrawlerSummaryGuard,
   markCrawlerSummaryAbortKind: mocks.markCrawlerSummaryAbortKind,
-  normalizeCrawlerFailureDiagnostic: (value: {
-    failureStage?: string | null;
-    failureKind?: string | null;
-    failureStatus?: number | null;
-  }) => ({
-    ...(value.failureStage ? { failureStage: value.failureStage } : {}),
-    ...(value.failureKind ? { failureKind: value.failureKind } : {}),
-    ...(value.failureStatus ? { failureStatus: value.failureStatus } : {}),
-  }),
   assembleJobsDataset: mocks.assembleJobsDataset,
   readExistingCrawlerJobs: mocks.readExistingCrawlerJobs,
   detectBoilerplateDescriptions: mocks.detectBoilerplateDescriptions,
@@ -475,7 +466,7 @@ describe('every exit without publication names its cause', () => {
 
     expect(counts).toMatchObject({
       abortKind: 'source-extraction-failed',
-      lastFetchOutcome: 'selector_miss',
+      lastFetchOutcome: 'source_extraction_failed',
       discovered: 20,
       parsed: 0,
     });
@@ -491,7 +482,7 @@ describe('every exit without publication names its cause', () => {
 
     expect(counts).toMatchObject({
       abortKind: 'source-extraction-failed',
-      lastFetchOutcome: 'selector_miss',
+      lastFetchOutcome: 'source_extraction_failed',
       discovered: 18,
       parsed: 0,
       failureStage: 'unknown',
@@ -512,7 +503,7 @@ describe('every exit without publication names its cause', () => {
 
     expect(counts).toMatchObject({
       abortKind: 'source-extraction-failed',
-      lastFetchOutcome: 'selector_miss',
+      lastFetchOutcome: 'source_extraction_failed',
       discovered: 18,
       parsed: 0,
       failureStage: 'jobs_partition_fetch',

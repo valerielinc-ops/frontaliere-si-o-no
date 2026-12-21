@@ -86,6 +86,7 @@ interface Observation {
   generatedAt: string | null;
   assembledAt: string | null;
   abortKind?: 'no-jobs-parsed' | 'connection-level-fetch' | 'retryable-http-response' | 'robots-disallowed' | 'crash' | null;
+  failureDiagnostic?: { failureStage?: string; failureKind?: string; failureStatus?: number } | null;
 }
 
 /** Convenience builder mirroring `inspectCrawler` output. */
@@ -103,6 +104,7 @@ function obs(
     generatedAt: opts.generatedAt ?? (source === 'summary' ? freshnessAt : null),
     assembledAt:
       opts.assembledAt ?? (source === 'by-crawler' ? freshnessAt : null),
+    ...(opts.failureDiagnostic ? { failureDiagnostic: opts.failureDiagnostic } : {}),
   };
 }
 
@@ -1641,6 +1643,80 @@ describe('nextCrawlerState — self-reported fetch outcome (#7897)', () => {
     expect(reason).toContain('selector_miss');
     expect(reason).toMatch(/parser config/);
     expect(state._lastObservedFetchOutcome).toBe('selector_miss');
+  });
+
+  it.each([
+    {
+      label: 'runtime census',
+      diagnostic: { failureStage: 'runtime_census', failureKind: 'runtime_error' },
+      expectedReason: /runtime census error at runtime_census/,
+    },
+    {
+      label: 'HTTP census failure',
+      diagnostic: { failureStage: 'jobs_partition_fetch', failureKind: 'http_error', failureStatus: 503 },
+      expectedReason: /HTTP listing response failure at jobs_partition_fetch \(status 503\)/,
+    },
+    {
+      label: 'unknown census failure',
+      diagnostic: { failureStage: 'unknown', failureKind: 'unknown' },
+      expectedReason: /incomplete source census at unknown \(kind unknown\)/,
+    },
+  ])('uses the sanitized $label diagnosis instead of selector drift', ({ diagnostic, expectedReason }) => {
+    const { status, reason, state } = nextCrawlerState(
+      undefined,
+      { ...obsWithOutcome(0, 'selector_miss'), failureDiagnostic: diagnostic },
+      NOW_ISO,
+      NOW_MS,
+    );
+
+    expect(status).toBe('broken');
+    expect(reason).toContain('source_extraction_failed');
+    expect(reason).toMatch(expectedReason);
+    expect(reason).not.toMatch(/selector\/label drift/);
+    expect(state._lastObservedFetchOutcome).toBe('source_extraction_failed');
+  });
+
+  it('keeps selector_miss only when the diagnostic identifies parser-output selector drift', () => {
+    const { reason, state } = nextCrawlerState(
+      undefined,
+      {
+        ...obsWithOutcome(0, 'selector_miss'),
+        failureDiagnostic: { failureStage: 'parser_output', failureKind: 'selector_miss' },
+      },
+      NOW_ISO,
+      NOW_MS,
+    );
+
+    expect(reason).toMatch(/parser config/);
+    expect(state._lastObservedFetchOutcome).toBe('selector_miss');
+  });
+
+  it('reads sanitized census diagnostics from the corpus summary before naming a failure', () => {
+    const observation = corpusObservationFromPayloads(
+      'fixit-ch',
+      { jobs: [] },
+      {
+        key: 'fixit-ch',
+        generatedAt: NOW_ISO,
+        total: 0,
+        lastFetchOutcome: 'selector_miss',
+        abortKind: 'source-extraction-failed',
+        failureStage: 'jobs_partition_fetch',
+        failureKind: 'http_error',
+        failureStatus: 503,
+        sourceErrorText: 'must not enter monitor diagnostics',
+      },
+    );
+
+    expect(observation.failureDiagnostic).toEqual({
+      failureStage: 'jobs_partition_fetch',
+      failureKind: 'http_error',
+      failureStatus: 503,
+    });
+    const { reason, state } = nextCrawlerState(undefined, observation, NOW_ISO, NOW_MS);
+    expect(reason).toContain('HTTP listing response failure at jobs_partition_fetch (status 503)');
+    expect(reason).not.toMatch(/selector\/label drift/);
+    expect(state._lastObservedFetchOutcome).toBe('source_extraction_failed');
   });
 
   it.each([

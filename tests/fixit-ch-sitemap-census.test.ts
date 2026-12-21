@@ -388,7 +388,7 @@ describe('Fixit source-owned sitemap census', () => {
 
     expect(mocks.registerCrawlerSummaryGuard.mock.calls.at(-1)?.[2]).toMatchObject({
       abortKind: 'source-extraction-failed',
-      lastFetchOutcome: 'selector_miss',
+      lastFetchOutcome: 'source_extraction_failed',
       failureStage: 'runtime_census',
       failureKind: 'runtime_error',
       fetchReceipt: {
@@ -419,7 +419,7 @@ describe('Fixit source-owned sitemap census', () => {
 
     expect(mocks.registerCrawlerSummaryGuard.mock.calls.at(-1)?.[2]).toMatchObject({
       abortKind: 'source-extraction-failed',
-      lastFetchOutcome: 'selector_miss',
+      lastFetchOutcome: 'source_extraction_failed',
       discovered: 4,
       failureStage: 'jobs_partition_fetch',
       failureKind: 'http_error',
@@ -446,7 +446,7 @@ describe('Fixit source-owned sitemap census', () => {
 
     expect(mocks.registerCrawlerSummaryGuard.mock.calls.at(-1)?.[2]).toMatchObject({
       abortKind: 'source-extraction-failed',
-      lastFetchOutcome: 'selector_miss',
+      lastFetchOutcome: 'source_extraction_failed',
       discovered: 4,
       detailDrop: { candidates: 4, gone: 2, rejected: 1, dropped: 3 },
       fetchReceipt: {
