@@ -250,7 +250,7 @@ export function isRobotsDeniedError(error) {
  * every run into an error-handling exercise instead of a discovery run.
  *
  * @param {string} url
- * @param {{ timeoutMs?: number, accept?: string, ignoreRobots?: boolean, method?: string, body?: string, contentType?: string, headers?: Record<string,string|undefined>, retries?: number, retryBaseMs?: number, maxRedirects?: number, fetchImpl?: typeof fetch, lookupImpl?: any, urlPolicy?: any, dispatcher?: unknown, signal?: AbortSignal, sleepImpl?: (ms: number) => Promise<unknown>, nowImpl?: () => number, hostDelayMs?: number, captureHeaders?: string[], fetchHandlesTimeout?: boolean }} [opts]
+ * @param {{ timeoutMs?: number, accept?: string, ignoreRobots?: boolean, method?: string, body?: string, contentType?: string, headers?: Record<string,string|undefined>, retries?: number, retryBaseMs?: number, maxRedirects?: number, fetchImpl?: typeof fetch, lookupImpl?: any, urlPolicy?: any, dispatcher?: unknown, signal?: AbortSignal, sleepImpl?: (ms: number) => Promise<unknown>, nowImpl?: () => number, hostDelayMs?: number, captureHeaders?: string[], fetchHandlesTimeout?: boolean, retryRateLimits?: boolean }} [opts]
  *   `captureHeaders`: response header names to hand back in `headers`. Opt-in,
  *   because the only callers that need one read a declared total off it.
  * @returns {Promise<{ ok: boolean, status: number, url: string, body: string, host: string, headers?: Record<string, string|null>, blockedByRobots?: boolean, policyBlocked?: boolean, error?: string }>}
@@ -312,6 +312,7 @@ export async function politeFetch(url, opts = {}) {
         };
       }
       if (last.status === 429) {
+        if (opts.retryRateLimits === false) return last;
         const fallbackMs = Number(opts.retryBaseMs ?? 1500) * (attempt + 1);
         const now = (opts.nowImpl || Date.now)();
         const cooldownMs = boundedRetryAfterMs(last[retryAfterHeader], fallbackMs, now);
@@ -437,7 +438,7 @@ async function fetchOnce(url, opts) {
   });
   const effectiveHost = normalizeHost(new URL(effectiveUrl).hostname);
   const rawRetryAfter = res.headers?.get?.('retry-after') || null;
-  if (res.status === 429) {
+  if (res.status === 429 && opts.retryRateLimits !== false) {
     const now = (opts.nowImpl || Date.now)();
     const fallbackMs = Number(opts.retryBaseMs ?? 1500);
     extendHostCooldown(

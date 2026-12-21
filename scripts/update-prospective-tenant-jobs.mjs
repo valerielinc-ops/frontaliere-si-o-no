@@ -38,7 +38,7 @@ function vacancyId(pathname, prefix) {
 
 async function readPage(url, urlPolicy, fetchImpl) {
   const result = await politeFetch(url, {
-    hostDelayMs: 0, retries: 0, fetchHandlesTimeout: true, urlPolicy, dispatcher: urlPolicy.dispatcher, fetchImpl,
+    hostDelayMs: 0, retryRateLimits: false, fetchHandlesTimeout: true, urlPolicy, dispatcher: urlPolicy.dispatcher, fetchImpl,
   });
   if (!result.ok) {
     throw Object.assign(new Error(`Prospective page unavailable (${result.status}): ${url} ${result.error || ''}`), {

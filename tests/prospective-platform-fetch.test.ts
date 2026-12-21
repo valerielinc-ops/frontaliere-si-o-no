@@ -34,23 +34,26 @@ it('stops shared detail enrichment after three 429s and keeps listing text', asy
   expect(job.description).toBe('Testo elenco');
 });
 
-for (const denied of ['listing', 'detail']) {
-  it(`handles a persistent 429 on the ${denied}`, async () => {
+for (const scenario of ['listing 429', 'detail 429', 'listing 503 then 200']) {
+  it(`handles ${scenario}`, async () => {
     const portal = 'https://sz.prospective.ch';
     const details = 'https://jobs.sz.ch';
     const paths = Array.from({ length: 5 }, (_, i) =>
       `/offene-stellen/test-${i}/12345678-1234-1234-1234-${String(i).padStart(12, '0')}`);
+    let listingAttempts = 0;
     const request = vi.fn(async (input: string) => {
       const url = new URL(input);
       if (url.pathname === '/robots.txt') return new Response('User-agent: *\nAllow: /');
       if (url.href === portal + '/') {
-        if (denied === 'listing') return new Response('', { status: 429 });
+        listingAttempts++;
+        if (scenario === 'listing 429') return new Response('', { status: 429 });
+        if (scenario === 'listing 503 then 200' && listingAttempts === 1) return new Response('', { status: 503 });
         return new Response('<a href="/careercenter/1677/jobabo">Test</a>'
           + paths.map((path) => `<a href="${details}${path}">Offerta sintetica</a>`).join(''));
       }
       const index = paths.indexOf(url.pathname);
       if (url.origin !== details || index < 0) throw new Error(`Unexpected fixture URL: ${input}`);
-      if (index === 0) return new Response('', { status: 429, headers: { 'Retry-After': '4' } });
+      if (index === 0 && scenario === 'detail 429') return new Response('', { status: 429, headers: { 'Retry-After': '4' } });
       const title = 'Offerta sintetica';
       const description = 'Descrizione sintetica della posizione con attività, requisiti e condizioni.';
       const posting = {
@@ -62,15 +65,18 @@ for (const denied of ['listing', 'detail']) {
     const result = fetchProspectiveTenantJobs('prospective-kanton-schwyz', {
       transport: prospectivePlatformFetch(request, clock()),
     });
-    if (denied === 'listing') {
+    if (scenario === 'listing 429') {
       await expect(result).rejects.toThrow('Prospective page unavailable (429)');
       expect(request.mock.calls.filter(([url]) => url === portal + '/')).toHaveLength(3);
       expect(request.mock.calls.some(([url]) => url.startsWith(details))).toBe(false);
-    } else {
+    } else if (scenario === 'detail 429') {
       const jobs = await result;
       expect(jobs).toHaveLength(4);
       expect(jobs.locationExclusions).toEqual({ count: 1, reasons: { 'location-unverifiable': 1 } });
       expect(request.mock.calls.filter(([url]) => url === details + paths[0])).toHaveLength(3);
+    } else {
+      expect(await result).toHaveLength(5);
+      expect(listingAttempts).toBe(2);
     }
   });
 }
