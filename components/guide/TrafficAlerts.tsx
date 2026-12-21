@@ -97,7 +97,7 @@ function effectiveWait(t: TrafficData): number | null {
 }
 
 function effectiveStatus(t: TrafficData): TrafficStatus | null {
- return t.status ?? null;
+ return effectiveWait(t) === null ? null : t.status ?? null;
 }
 
 interface TrafficAlertsProps {
@@ -326,6 +326,9 @@ const TrafficAlerts: React.FC<TrafficAlertsProps> = ({ initialCrossingId }) => {
  </div>
  </div>
 
+ {traffic && (traffic.officialBulletin || traffic.officialSources) && (
+ <p className="mt-2 text-xs text-muted">{traffic.officialBulletin ?? traffic.officialSources}</p>
+ )}
  {isSelected && (
  <div className="mt-3 pt-3 border-t border-edge space-y-1.5 text-sm">
  <div className="flex justify-between">
@@ -336,10 +339,10 @@ const TrafficAlerts: React.FC<TrafficAlertsProps> = ({ initialCrossingId }) => {
  <span className="text-muted">{t('traffic.customs')}</span>
  <span className="font-bold">{crossing.customsPresent ? t('traffic.yes') : t('traffic.no')}</span>
  </div>
- {traffic?.source && traffic.source !== 'mock' && (
+ {traffic?.crossingProvider && effectiveWait(traffic) !== null && (
  <div className="flex justify-between">
  <span className="text-muted">{t('traffic.source')}</span>
- <span className="inline-flex items-center gap-1 font-bold"><MapPin size={12} aria-hidden="true" /> Google Maps</span>
+ <span className="inline-flex items-center gap-1 font-bold"><MapPin size={12} aria-hidden="true" /> {traffic.crossingProvider}</span>
  </div>
  )}
  <a
@@ -457,7 +460,7 @@ const TrafficAlerts: React.FC<TrafficAlertsProps> = ({ initialCrossingId }) => {
  <div style={POPUP_ROW_STYLE}><span className="text-muted">{t('traffic.zone')}</span><span className="font-bold">{crossing.canton} — {crossing.province}</span></div>
  <div style={POPUP_ROW_STYLE}><span className="text-muted">{t('traffic.hours')}</span><span className="font-bold">{crossing.open24h ? '24/7' : t('traffic.limited')}</span></div>
  {crossing.customsPresent && (<div style={POPUP_ROW_STYLE}><span className="text-muted">{t('traffic.customs')}</span><span className="font-bold text-link">{t('traffic.customsPresent')}</span></div>)}
- {traffic?.source && traffic.source !== 'mock' && (<div style={POPUP_ROW_STYLE}><span className="text-muted">{t('traffic.source')}</span><span className="inline-flex items-center gap-1 font-bold"><MapPin size={12} aria-hidden="true" /> Google Maps</span></div>)}
+ {traffic?.crossingProvider && effectiveWait(traffic) !== null && (<div style={POPUP_ROW_STYLE}><span className="text-muted">{t('traffic.source')}</span><span className="inline-flex items-center gap-1 font-bold"><MapPin size={12} aria-hidden="true" /> {traffic.crossingProvider}</span></div>)}
  </div>
  <a href={`https://www.google.com/maps/dir/?api=1&destination=${crossing.coordinates[0]},${crossing.coordinates[1]}&travelmode=driving`} target="_blank" rel="noopener noreferrer" style={POPUP_NAV_LINK_STYLE}>{t('traffic.navigateHere')}</a>
  </div>
@@ -575,7 +578,7 @@ const TrafficAlerts: React.FC<TrafficAlertsProps> = ({ initialCrossingId }) => {
  <div style={POPUP_ROW_STYLE}><span className="text-muted">{t('traffic.zone')}</span><span className="font-bold">{crossing.canton} — {crossing.province}</span></div>
  <div style={POPUP_ROW_STYLE}><span className="text-muted">{t('traffic.hours')}</span><span className="font-bold">{crossing.open24h ? '24/7' : t('traffic.limited')}</span></div>
  {crossing.customsPresent && (<div style={POPUP_ROW_STYLE}><span className="text-muted">{t('traffic.customs')}</span><span className="font-bold text-link">{t('traffic.customsPresent')}</span></div>)}
- {traffic?.source && traffic.source !== 'mock' && (<div style={POPUP_ROW_STYLE}><span className="text-muted">{t('traffic.source')}</span><span className="inline-flex items-center gap-1 font-bold"><MapPin size={12} aria-hidden="true" /> Google Maps</span></div>)}
+ {traffic?.crossingProvider && effectiveWait(traffic) !== null && (<div style={POPUP_ROW_STYLE}><span className="text-muted">{t('traffic.source')}</span><span className="inline-flex items-center gap-1 font-bold"><MapPin size={12} aria-hidden="true" /> {traffic.crossingProvider}</span></div>)}
  </div>
  <a href={`https://www.google.com/maps/dir/?api=1&destination=${crossing.coordinates[0]},${crossing.coordinates[1]}&travelmode=driving`} target="_blank" rel="noopener noreferrer" style={POPUP_NAV_LINK_STYLE}>{t('traffic.navigateHere')}</a>
  </div>

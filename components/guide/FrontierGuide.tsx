@@ -35,18 +35,10 @@ import { MUNICIPALITIES as BORDER_MUNICIPALITIES } from '@/data/municipalities';
 import { borderMunicipalityPathFor } from '@/build-plugins/borderMunicipalityData';
 import { TICINO_VITA_CORRIDOR_PROVINCES } from '@/build-plugins/shared/borderMunicipalityCorridors';
 import { slugifyCrossingName } from '../../services/borderCrossingSlug';
+import { effectiveWaitMinutes, type BorderWaitCurrentEntry } from '@/services/borderWaitCurrentService';
 import { nearestOpenCrossing } from '@/services/nearestBorderCrossing';
 
-type WaitSnapshot = {
- perCrossing?: Record<string, {
- waitTimeMinutes?: number;
- approachMinutes?: number;
- totalCrossingMinutes?: number;
- status?: string;
- source?: string;
- lastUpdate?: string;
- }>;
-};
+type WaitSnapshot = { perCrossing?: Record<string, BorderWaitCurrentEntry> };
 
 // Build-time bundled snapshot — used as the initial value and as a fallback
 // when the live fetch fails. The live page refreshes this at runtime (see the
@@ -126,7 +118,7 @@ function getAgreementType(distanceKm: number): 'new' | 'old' | 'both' {
 
 function currentWaitLabel(slug: string, snapshot: WaitSnapshot = CURRENT_BORDER_WAIT): string {
  const current = snapshot.perCrossing?.[slug];
- const total = current?.totalCrossingMinutes ?? current?.waitTimeMinutes;
+ const total = effectiveWaitMinutes(current);
  return typeof total === 'number' ? `${Math.max(0, Math.round(total))} min` : 'n.d.';
 }
 

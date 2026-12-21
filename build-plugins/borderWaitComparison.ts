@@ -1,3 +1,4 @@
+import { attestedWaitMinutes, borderWaitStatus } from '../functions/src/borderWaitQuality.js';
 /**
  * Border-wait comparison surface.
  *
@@ -37,6 +38,10 @@ import {
 
 export interface BorderWaitComparisonEntry {
   waitTimeMinutes?: number | null;
+  approachMinutes?: number | null;
+  waitQuality?: string;
+  crossingProvider?: string;
+  approachProvider?: string;
   totalCrossingMinutes?: number | null;
   status?: 'green' | 'yellow' | 'red' | null;
   source?: string | null;
@@ -86,15 +91,6 @@ function escapeHtml(value: unknown): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-function effectiveWait(entry: BorderWaitComparisonEntry | undefined): number | null {
-  if (!entry) return null;
-  return typeof entry.totalCrossingMinutes === 'number'
-    ? entry.totalCrossingMinutes
-    : typeof entry.waitTimeMinutes === 'number'
-      ? entry.waitTimeMinutes
-      : null;
 }
 
 function intlLocale(locale: BorderWaitLocale): string {
@@ -256,8 +252,9 @@ export function renderBorderWaitComparison(params: {
   regionLabel: string;
   sourceLabels: Record<string, string>;
   limit?: number;
+  today?: Date;
 }): string {
-  const { locale, currentSlug, current, perCrossing, regionLabel, sourceLabels, limit = 5 } = params;
+  const { locale, currentSlug, current, perCrossing, regionLabel, sourceLabels, limit = 5, today = new Date() } = params;
   const candidates = getBorderComparisonCandidates(currentSlug, limit);
   if (candidates.length === 0) return '';
 
@@ -312,19 +309,20 @@ export function renderBorderWaitComparison(params: {
   ];
   const sourceLabelMap = escapeHtml(JSON.stringify(sourceLabels));
   const liveRows = rows.map(({ slug, entry, isCurrent }) => {
-    const wait = effectiveWait(entry);
+    const wait = attestedWaitMinutes(entry, today.getTime());
+    const observedAt = entry?.lastUpdate ? Date.parse(entry.lastUpdate) : NaN;
     const rowStyle = isCurrent ? ' style="background:var(--color-surface-alt)"' : '';
     const actionAttributes = isCurrent
       ? ''
       : ` ${DECISION_MOMENT_SURFACE_ATTRIBUTE}="border" ${DECISION_MOMENT_NEXT_ACTION_ATTRIBUTE}="compare_crossing"`;
-    return `<tr data-bw-crossing="${escapeHtml(slug)}" data-bw-comparison-current="${isCurrent ? 'true' : 'false'}"${rowStyle}>
+    return `<tr data-bw-crossing="${escapeHtml(slug)}" data-bw-comparison-current="${isCurrent ? 'true' : 'false'}" data-bw-observed-at="${Number.isFinite(observedAt) ? observedAt : ''}" data-bw-data-state="${wait === null ? 'unavailable' : 'live'}"${rowStyle}>
       <td class="${TABLE_CELL_CLASS}">
         <a href="${buildOggiPath(locale, slug)}"${actionAttributes} style="${LINK_ACCENT_STYLE};font-weight:600;text-decoration:underline;text-underline-offset:2px">${escapeHtml(BORDER_CROSSING_DISPLAY[slug])}</a>
         ${isCurrent ? `<span style="margin-left:8px;font-size:12px;font-weight:600;color:var(--color-subtle)">${escapeHtml(copy.current)}</span>` : ''}
       </td>
       <td class="${TABLE_CELL_CLASS}" style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap">
         <span data-bw-field="totalCrossingMinutes" style="font-weight:600;color:var(--color-heading)">${escapeHtml(formatWait(wait, locale))}</span>
-        <span data-bw-field="status" style="display:block;font-size:12px;color:var(--color-subtle)">${escapeHtml(statusLabel(entry?.status, locale))}</span>
+        <span data-bw-field="status" style="display:block;font-size:12px;color:var(--color-subtle)">${escapeHtml(statusLabel(borderWaitStatus(wait), locale))}</span>
       </td>
       <td class="${TABLE_CELL_CLASS}" style="white-space:nowrap;color:var(--color-subtle)" data-bw-field="lastUpdate">${escapeHtml(formatSnapshotTimestamp(entry?.lastUpdate, locale))}</td>
       <td class="${TABLE_CELL_CLASS}" style="color:var(--color-subtle)" data-bw-field="source">${escapeHtml(sourceLabel(entry?.source, sourceLabels, locale))}</td>

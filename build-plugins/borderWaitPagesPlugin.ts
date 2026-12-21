@@ -1,3 +1,4 @@
+import { attestedWaitMinutes, BORDER_READING_MAX_AGE_MS, borderWaitSample } from '../functions/src/borderWaitQuality.js';
 /**
  * Vite build plugin — emits static HTML for border-wait pages (F8).
  *
@@ -304,7 +305,14 @@ export interface BorderWaitCurrent {
     Record<
       BorderCrossingSlug,
       {
-        waitTimeMinutes: number;
+        waitTimeMinutes?: number;
+        waitQuality?: string;
+        crossingProvider?: string;
+        approachProvider?: string;
+        officialSources?: string;
+        officialBulletin?: string;
+        officialIncident?: boolean;
+        officialQueueMinutes?: number;
         approachMinutes?: number;
         totalCrossingMinutes?: number;
         status?: 'green' | 'yellow' | 'red';
@@ -315,13 +323,17 @@ export interface BorderWaitCurrent {
   >;
 }
 
+function crossingReadingState(reading: BorderWaitCurrent['perCrossing'][BorderCrossingSlug], today: Date) {
+  return borderWaitSample(reading) ? borderReadingState(reading?.lastUpdate, today) : 'unavailable';
+}
+
 /** Shape of daily history file: per-crossing hour-bucketed aggregates. */
 export interface BorderWaitHistoryDay {
   date: string; // YYYY-MM-DD
   perCrossing: Partial<
     Record<
       BorderCrossingSlug,
-      Array<null | { min: number; avg: number; max: number; samples: number }>
+      Array<null | { min: number; avg: number; max: number; samples: number; waitQuality?: string }>
     >
   >;
 }
@@ -1887,7 +1899,7 @@ function aggregateToday(
   if (!Array.isArray(series)) return buckets;
   for (let i = 0; i < 24; i++) {
     const cell = series[i];
-    if (cell && typeof cell.avg === 'number') buckets[i] = cell;
+    if (cell?.waitQuality === 'live' && typeof cell.avg === 'number') buckets[i] = cell;
   }
   return buckets;
 }
@@ -1906,7 +1918,7 @@ function aggregateWeekly(
     const dow = new Date(day.date).getUTCDay();
     for (let h = 0; h < 24; h++) {
       const cell = series[h];
-      if (cell && typeof cell.avg === 'number') acc[dow][h].push(cell.avg);
+      if (cell?.waitQuality === 'live' && typeof cell.avg === 'number') acc[dow][h].push(cell.avg);
     }
   }
   return acc.map((row) =>
@@ -2036,9 +2048,9 @@ function renderLeafPage(inp: LeafInputs): string {
   // legacy snapshots that did not record the total.
   const snapshot = current.perCrossing[crossing];
   const observedAt = sourceDateIso(snapshot?.lastUpdate, today);
-  const readingState = borderReadingState(snapshot?.lastUpdate, today);
+  const readingState = crossingReadingState(snapshot, today);
   const freshnessCopy = BORDER_FRESHNESS_COPY[locale];
-  const liveWait = snapshot?.totalCrossingMinutes ?? snapshot?.waitTimeMinutes ?? null;
+  const liveWait = attestedWaitMinutes(snapshot, today.getTime());
   const liveSource: WaitSource = snapshot?.source ?? 'static';
   const staticFallback = liveWait === null;
   const status = statusColor(readingState === 'live' ? liveWait : null);
@@ -2190,6 +2202,7 @@ function renderLeafPage(inp: LeafInputs): string {
       <div class="s-Zv0TZw">
         <div class="s-QHHL-d">${esc(freshnessCopy.observed)}</div>
         <div class="s-54GADM" data-bw-field="lastUpdate">${esc(formatSourceDate(snapshot?.lastUpdate, locale, today) ?? freshnessCopy.missing)}</div>
+        <div data-bw-field="officialNotice" data-bw-official-label="${esc(copy.sourceOfficial)}"${snapshot?.officialBulletin || snapshot?.officialSources ? '' : ' hidden'}>${esc(snapshot?.officialBulletin ? `${copy.sourceOfficial} · ${snapshot.officialBulletin}` : snapshot?.officialSources ? `${copy.sourceOfficial} · ${snapshot.officialSources}` : '')}</div>
       </div>
     </div>
   </section>`;
@@ -2306,6 +2319,7 @@ function renderLeafPage(inp: LeafInputs): string {
     perCrossing: current.perCrossing,
     regionLabel: regionDisplay,
     sourceLabels,
+    today,
   });
 
   // FAQ
@@ -2600,11 +2614,11 @@ function renderRootCrossingList(inp: {
   const { locale, crossings, current, today, copy, freshnessCopy, hubSourceLabelMap } = inp;
   const rows = crossings.map((c) => {
     const snap = current.perCrossing[c];
-    const wait = snap?.totalCrossingMinutes ?? snap?.waitTimeMinutes ?? null;
+    const wait = attestedWaitMinutes(snap, today.getTime());
     const src: WaitSource = snap?.source ?? 'static';
     const waitFmt = wait === null ? '—' : `${wait} min`;
     const updated = formatSourceDate(snap?.lastUpdate, locale, today) ?? freshnessCopy.missing;
-    const readingState = borderReadingState(snap?.lastUpdate, today);
+    const readingState = crossingReadingState(snap, today);
     const observedAt = sourceDateIso(snap?.lastUpdate, today);
     const sc = statusColor(readingState === 'live' ? wait : null);
     return `<li class="bw-crossing" data-bw-crossing="${esc(c)}" data-bw-data-state="${readingState}" data-bw-observed-at="${observedAt ? Date.parse(snap!.lastUpdate) : ''}">
@@ -2683,11 +2697,11 @@ function renderHubPage(inp: HubInputs): string {
   });
   const rows = region ? crossingsInScope.map((c) => {
     const snap = current.perCrossing[c];
-    const wait = snap?.totalCrossingMinutes ?? snap?.waitTimeMinutes ?? null;
+    const wait = attestedWaitMinutes(snap, today.getTime());
     const src: WaitSource = snap?.source ?? 'static';
     const waitFmt = wait === null ? '—' : `${wait} min`;
     const updated = formatSourceDate(snap?.lastUpdate, locale, today) ?? freshnessCopy.missing;
-    const readingState = borderReadingState(snap?.lastUpdate, today);
+    const readingState = crossingReadingState(snap, today);
     const sc = statusColor(readingState === 'live' ? wait : null);
     return `<tr role="row" class="block border-b border-edge last:border-b-0 md:table-row" data-bw-crossing="${esc(c)}" data-bw-data-state="${readingState}" data-bw-observed-at="${sourceDateIso(snap?.lastUpdate, today) ? Date.parse(snap!.lastUpdate) : ''}">
       <td role="cell" class="block px-4 pt-3 pb-2 text-base text-body md:table-cell md:py-3">
@@ -2743,9 +2757,7 @@ function renderHubPage(inp: HubInputs): string {
   // affermazione di «fluido». La regola sta in `hubHeroState`; lo script di
   // idratazione la ripete sulle letture live (`hub()`, vedi `renderLiveSwap`).
   const scopeWaits = crossingsInScope.map(
-    (c) => borderReadingState(current.perCrossing[c]?.lastUpdate, today) === 'live'
-      ? current.perCrossing[c]?.totalCrossingMinutes ?? current.perCrossing[c]?.waitTimeMinutes ?? null
-      : null,
+    (c) => attestedWaitMinutes(current.perCrossing[c], today.getTime()),
   );
   // Missing, negative or non-finite waits are unmeasured — same predicate as
   // `hubHeroState`, so the fastest card never sees a wait the state ignored.
@@ -2945,7 +2957,7 @@ function renderHubPage(inp: HubInputs): string {
   let statusBad = 0;
   let statusUnknown = 0;
   for (const c of crossingsInScope) {
-    const w = current.perCrossing[c]?.totalCrossingMinutes ?? current.perCrossing[c]?.waitTimeMinutes ?? null;
+    const w = attestedWaitMinutes(current.perCrossing[c], today.getTime());
     if (w === null) statusUnknown += 1;
     else if (w < 5) statusOk += 1;
     else if (w < 15) statusWarn += 1;
@@ -3206,26 +3218,33 @@ function renderArchivePage(inp: ArchiveInputs): string {
   const canonicalPath = buildArchivePath(locale, crossing, monthKey);
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
 
-  // Aggregate all days in the month
-  const daysInMonth = history.filter((h) => h.date.startsWith(monthKey));
-  const perHour: number[][] = Array.from({ length: 24 }, () => []);
-  for (const d of daysInMonth) {
-    const series = d.perCrossing[crossing];
-    if (!Array.isArray(series)) continue;
-    for (let h = 0; h < 24; h++) {
-      const cell = series[h];
-      if (cell) perHour[h].push(cell.avg);
+  const daysInMonth = history.filter((day) => day.date.startsWith(monthKey));
+  const perHour = Array.from({ length: 24 }, () => ({ sum: 0, samples: 0 }));
+  let hasArchiveData = false;
+  let observedDays = 0;
+  const attestedHistory = daysInMonth.map((day) => ({
+    ...day,
+    perCrossing: Object.fromEntries(Object.entries(day.perCrossing).map(([slug, series]) => [
+      slug,
+      series?.map((cell) => cell?.waitQuality === 'live' && Number.isFinite(cell.avg)
+        && cell.avg >= 0 && Number.isSafeInteger(cell.samples) && cell.samples > 0 ? cell : null),
+    ])),
+  }));
+  for (const [index, day] of attestedHistory.entries()) {
+    const raw = daysInMonth[index].perCrossing[crossing] ?? [];
+    if (raw.some((cell) => typeof cell?.avg === 'number' && Number.isFinite(cell.avg))) hasArchiveData = true;
+    const cells = day.perCrossing[crossing] ?? [];
+    if (cells.some(Boolean)) observedDays += 1;
+    for (const [hour, cell] of cells.entries()) {
+      if (!cell || hour >= perHour.length) continue;
+      perHour[hour].sum += cell.avg * cell.samples;
+      perHour[hour].samples += cell.samples;
     }
   }
-  const hourAvgs = perHour.map((s) =>
-    s.length === 0 ? null : Math.round(s.reduce((a, b) => a + b, 0) / s.length),
-  );
-  const overallAvg =
-    perHour.flat().length === 0
-      ? null
-      : Math.round(
-          perHour.flat().reduce((a, b) => a + b, 0) / perHour.flat().length,
-        );
+  const hourAvgs = perHour.map(({ sum, samples }) => samples === 0 ? null : Math.round(sum / samples));
+  const sampleCount = perHour.reduce((count, hour) => count + hour.samples, 0);
+  const overallSum = perHour.reduce((sum, hour) => sum + hour.sum, 0);
+  const overallAvg = sampleCount === 0 ? null : Math.round(overallSum / sampleCount);
 
   let h1 =
     locale === 'it'
@@ -3317,7 +3336,7 @@ function renderArchivePage(inp: ArchiveInputs): string {
     region,
     peakWindow,
     overallAvg,
-    daysInMonth.length,
+    observedDays,
   );
 
   // The month read by weekday and by date, plus the same-month ranking of the
@@ -3328,17 +3347,17 @@ function renderArchivePage(inp: ArchiveInputs): string {
     locale,
     crossing,
     monthKey,
-    history,
+    history: attestedHistory,
     headingStyle: H2_STYLE,
   });
 
   // Tagline above-the-fold (≤120 chars). Long intro migrates to the body
   // section above archiveProse, preserving text-to-HTML ratio.
   const archiveTaglineByLocale: Record<BorderWaitLocale, string> = {
-    it: `Archivio mensile ${crossingDisplay} (${monthKey}): ${overallAvg === null ? '—' : `media ${overallAvg} min`} su ${daysInMonth.length} giorni di dati.`,
-    en: `${crossingDisplay} monthly archive (${monthKey}): ${overallAvg === null ? '—' : `${overallAvg} min average`} across ${daysInMonth.length} days of data.`,
-    de: `${crossingDisplay} Monatsarchiv (${monthKey}): ${overallAvg === null ? '—' : `Durchschnitt ${overallAvg} Min.`} über ${daysInMonth.length} Datentage.`,
-    fr: `Archive mensuelle ${crossingDisplay} (${monthKey}) : ${overallAvg === null ? '—' : `moyenne ${overallAvg} min`} sur ${daysInMonth.length} jours de données.`,
+    it: `Archivio mensile ${crossingDisplay} (${monthKey}): ${overallAvg === null ? '—' : `media ${overallAvg} min`} su ${observedDays} giorni di dati.`,
+    en: `${crossingDisplay} monthly archive (${monthKey}): ${overallAvg === null ? '—' : `${overallAvg} min average`} across ${observedDays} days of data.`,
+    de: `${crossingDisplay} Monatsarchiv (${monthKey}): ${overallAvg === null ? '—' : `Durchschnitt ${overallAvg} Min.`} über ${observedDays} Datentage.`,
+    fr: `Archive mensuelle ${crossingDisplay} (${monthKey}) : ${overallAvg === null ? '—' : `moyenne ${overallAvg} min`} sur ${observedDays} jours de données.`,
   };
 
   // Stats tile labels — shared OKLCH semantic tokens already imported.
@@ -3348,10 +3367,12 @@ function renderArchivePage(inp: ArchiveInputs): string {
     de: { avg: 'Monatsdurchschnitt', peak: 'Schlechteste Stunde', best: 'Beste Stunde', days: 'Datentage' },
     fr: { avg: 'Moyenne mensuelle', peak: 'Heure pire', best: 'Heure meilleure', days: 'Jours de données' },
   };
+  const attestedSampleLabel = { it: 'Campioni verificati', en: 'Verified samples', de: 'Geprüfte Messungen', fr: 'Mesures vérifiées' }[locale];
   const archiveStatsHtml = `<section class="s-ctzQEF" aria-label="${esc(archiveTileLabels[locale].avg)}">
     <div class="s-SJxWYS">
       <div class="s-OYGznH">${esc(archiveTileLabels[locale].avg)}</div>
       <div class="s-8HrW26">${overallAvg === null ? '—' : `${overallAvg} min`}</div>
+      <small>${esc(attestedSampleLabel)} · ${sampleCount}</small>
     </div>
     ${peakHour
       ? `<div class="s-ZPeCE9">
@@ -3367,7 +3388,7 @@ function renderArchivePage(inp: ArchiveInputs): string {
       : ''}
     <div class="s-I-Jihi">
       <div class="s-OYGznH">${esc(archiveTileLabels[locale].days)}</div>
-      <div class="s-9IAp2z">${daysInMonth.length}</div>
+      <div class="s-9IAp2z">${observedDays}</div>
     </div>
   </section>`;
 
@@ -3409,7 +3430,7 @@ function renderArchivePage(inp: ArchiveInputs): string {
     title,
     description,
     canonicalUrl,
-    robots: overallAvg === null ? 'noindex,follow' : 'index,follow',
+    robots: hasArchiveData ? 'index,follow' : 'noindex,follow',
     ogType: 'website',
     ogLocale: LOCALE_OG[locale],
     jsonLdScripts: [breadcrumbLd, webPageLd],
@@ -3457,6 +3478,7 @@ export interface BorderWaitWidgetSnapshot {
     slug: BorderCrossingSlug;
     name: string;
     waitMinutes: number | null;
+    expiresAt: number | null;
     status: 'green' | 'yellow' | 'red' | null;
   }>;
 }
@@ -3466,18 +3488,19 @@ export interface BorderWaitWidgetSnapshot {
  * crossings for the public/embed/border-wait-widget.html iframe. Kept as a
  * pure function so tests can exercise it without touching the filesystem.
  */
-export function buildEmbedWidgetSnapshot(current: BorderWaitCurrent): BorderWaitWidgetSnapshot {
+export function buildEmbedWidgetSnapshot(current: BorderWaitCurrent, now = new Date()): BorderWaitWidgetSnapshot {
   return {
     updatedAt: current.updatedAt,
     canonicalUrl: `${BASE_URL}${buildRootHubPath('it')}`,
     crossings: TOP_5_CROSSINGS.map((slug) => {
       const reading = current.perCrossing[slug];
-      const liveWait = reading?.totalCrossingMinutes ?? reading?.waitTimeMinutes ?? null;
+      const liveWait = attestedWaitMinutes(reading, now.getTime());
       const colorLabel = statusColor(liveWait).label;
       return {
         slug,
         name: BORDER_CROSSING_DISPLAY[slug],
         waitMinutes: liveWait === null ? null : Math.round(liveWait),
+        expiresAt: liveWait === null || !reading ? null : Date.parse(reading.lastUpdate) + BORDER_READING_MAX_AGE_MS,
         status: colorLabel === 'unknown' ? null : colorLabel === 'ok' ? 'green' : colorLabel === 'warn' ? 'yellow' : 'red',
       };
     }),
@@ -3804,7 +3827,7 @@ ${urlEntries}
         fs.mkdirSync(embedDir, { recursive: true });
         fs.writeFileSync(
           np.join(embedDir, 'border-wait-widget-data.json'),
-          JSON.stringify(buildEmbedWidgetSnapshot(current), null, 2),
+          JSON.stringify(buildEmbedWidgetSnapshot(current, today), null, 2),
           'utf-8',
         );
       } catch (err) {

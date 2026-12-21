@@ -11,7 +11,7 @@ const today = new Date();
 const monthStart = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
 const previousDay = new Date(monthStart.getTime() - 86400000).toISOString().slice(0, 10);
 const now = today.toISOString().slice(0, 10);
-const row = (date = previousDay, avg = 12) => ({ date, perCrossing: { gaggiolo: Array.from({ length: 24 }, () => ({ avg, min: 0, max: 20, samples: 3 })) } });
+const row = (date = previousDay, avg = 12) => ({ date, perCrossing: { gaggiolo: Array.from({ length: 24 }, () => ({ avg, min: 0, max: 20, samples: 3, waitQuality: 'live', providerSamples: { tomtom: 3 } })) } });
 
 describe('durable border-wait monthly facts', () => {
   it('indexes an observed zero but not crossings with no observations in the month', () => {
@@ -42,10 +42,24 @@ describe('durable border-wait monthly facts', () => {
 
   it('keeps only observed hourly means for archive crossings, including zero', () => {
     const compact = compactBorderWaitArchiveDay({ ...row(previousDay, 0), privateData: 'discard', perCrossing: { ...row(previousDay, 0).perCrossing, unrelated: [{ avg: 999 }] } });
-    expect(compact.perCrossing.gaggiolo[0]).toEqual({ avg: 0 });
+    expect(compact.perCrossing.gaggiolo[0]).toEqual({ avg: 0, waitQuality: 'live', samples: 3, providerSamples: { tomtom: 3 } });
     expect(Object.keys(compact.perCrossing)).toEqual(['gaggiolo']);
     expect(compact).not.toHaveProperty('privateData');
     expect(compactBorderWaitArchiveDay({ date: previousDay, perCrossing: {} })).toBeNull();
+  });
+
+  it('keeps legacy cells readable while excluding them from monthly averages and sample counts', () => {
+    const day = row();
+    const legacyDay = { ...day, perCrossing: { gaggiolo: day.perCrossing.gaggiolo.map(() => ({ avg: 999 })) } };
+    const legacyArchive = compactBorderWaitArchiveDay(legacyDay);
+    expect(legacyArchive.perCrossing.gaggiolo[0]).toEqual({ avg: 999 });
+
+    const earlier = new Date(Date.parse(previousDay) - 86_400_000).toISOString().slice(0, 10);
+    const archives = generateBorderWaitArchives({ history: [day, { ...legacyArchive, date: earlier }], today });
+    const italian = Object.entries(archives).find(([url]) => url.startsWith('/traffico-dogane/gaggiolo/'))?.[1];
+    expect(italian).toContain('media 12 min');
+    expect(italian).toContain('Campioni verificati · 72');
+    expect(italian).not.toContain('999 min');
   });
 
   it('retains closed months after daily files disappear, without archiving the current month', () => {

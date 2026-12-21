@@ -58,8 +58,12 @@ describe('BorderMunicipalitiesMap — live border-wait popup (#4892)', () => {
       perCrossing: {
         [liveSlug]: {
           waitTimeMinutes: 4,
+          approachMinutes: 5,
+          approachProvider: 'here',
+          crossingProvider: 'here',
+          waitQuality: 'live',
           totalCrossingMinutes: 9,
-          status: 'green',
+          status: 'yellow',
           source: 'here',
           lastUpdate,
         },
@@ -92,7 +96,7 @@ describe('BorderMunicipalitiesMap — live border-wait popup (#4892)', () => {
     const snapshot: BorderWaitCurrentSnapshot = {
       updatedAt: new Date().toISOString(),
       perCrossing: {
-        [liveSlug]: { waitTimeMinutes: 4, totalCrossingMinutes: 9, status: 'green', source: 'here', lastUpdate: new Date().toISOString() },
+        [liveSlug]: { waitTimeMinutes: 4, approachMinutes: 5, totalCrossingMinutes: 9, status: 'yellow', source: 'here', lastUpdate: new Date().toISOString(), crossingProvider: 'here', approachProvider: 'here', waitQuality: 'live' },
       },
     };
     mockFetchBorderWaitCurrent.mockResolvedValue(snapshot);

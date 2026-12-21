@@ -13,6 +13,9 @@ describe('border wait map landing', () => {
       perCrossing: {
         'chiasso-brogeda': {
           totalCrossingMinutes: 12,
+          waitTimeMinutes: 12,
+          crossingProvider: 'tomtom',
+          waitQuality: 'live',
           status: 'yellow',
           source: 'tomtom',
           lastUpdate: '2026-09-27T06:08:57.019Z',

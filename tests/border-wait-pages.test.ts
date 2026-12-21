@@ -59,6 +59,8 @@ const MINIMAL_CURRENT: BorderWaitCurrent = {
       waitTimeMinutes: 18,
       source: 'tomtom',
       lastUpdate: '2026-04-21T06:00:00.000Z',
+      waitQuality: 'live',
+      crossingProvider: 'tomtom',
       status: 'red',
     },
     // HERE live-routing reading — must render the 'here' source badge, NOT the
@@ -68,18 +70,24 @@ const MINIMAL_CURRENT: BorderWaitCurrent = {
       waitTimeMinutes: 8,
       source: 'here',
       lastUpdate: '2026-04-21T06:00:00.000Z',
+      waitQuality: 'live',
+      crossingProvider: 'tomtom',
       status: 'yellow',
     },
     gaggiolo: {
       waitTimeMinutes: 22,
       source: 'tomtom',
       lastUpdate: '2026-04-21T06:00:00.000Z',
+      waitQuality: 'live',
+      crossingProvider: 'tomtom',
       status: 'red',
     },
     'ponte-tresa': {
       waitTimeMinutes: 4,
       source: 'google-maps',
       lastUpdate: '2026-04-21T06:00:00.000Z',
+      waitQuality: 'live',
+      crossingProvider: 'tomtom',
       status: 'green',
     },
     // Webcam-sourced reading (live image analysis) — must render the
@@ -88,6 +96,8 @@ const MINIMAL_CURRENT: BorderWaitCurrent = {
       waitTimeMinutes: 6,
       source: 'webcam',
       lastUpdate: '2026-04-21T06:00:00.000Z',
+      waitQuality: 'live',
+      crossingProvider: 'tomtom',
       status: 'green',
     },
   },
@@ -214,7 +224,7 @@ describe('borderWaitPagesPlugin — page generation', () => {
 
   it('keeps an unavailable widget reading out of the green status branch', () => {
     expect(BORDER_WAIT_WIDGET_SOURCE).toContain(
-      "var status = STATUS_LABEL[c.status] ? c.status : 'unknown';",
+      "var status = isCurrent && STATUS_LABEL[c.status] ? c.status : 'unknown';",
     );
     expect(BORDER_WAIT_WIDGET_SOURCE).toContain("unknown: 'non disponibile'");
   });
@@ -479,6 +489,8 @@ describe('borderWaitPagesPlugin — page generation', () => {
           waitTimeMinutes: 0,
           source: 'tomtom',
           lastUpdate: '2026-04-21T06:00:00.000Z',
+          waitQuality: 'live',
+          crossingProvider: 'tomtom',
           status: 'green',
         },
       },

@@ -9,7 +9,10 @@ import {
 import { readPublicTrafficHistory } from '../functions/src/publicTrafficHistory.js';
 
 function historyDocument(dayOfWeek: number, hour: number, totalCrossingMinutes: number) {
-  return { data: () => ({ dayOfWeek, hour, totalCrossingMinutes }) };
+  return { data: () => ({
+    dayOfWeek, hour, waitTimeMinutes: totalCrossingMinutes, approachMinutes: 0,
+    crossingProvider: 'tomtom', approachProvider: 'here', waitQuality: 'live',
+  }) };
 }
 
 describe('public traffic history read model', () => {
@@ -20,9 +23,13 @@ describe('public traffic history read model', () => {
       historyDocument(1, 7, 30),
       historyDocument(9, 25, 999),
       historyDocument(1, 8, Number.NaN),
+      { dayOfWeek: 1, hour: 7, waitTimeMinutes: 999, source: 'geoapify' },
+      { dayOfWeek: 1, hour: 7, waitTimeMinutes: 0, crossingProvider: 'tomtom', waitQuality: 'live' },
     ];
 
-    expect(aggregateTrafficHistoryDocuments(documents)).toEqual({ 1: { 7: 11 } });
+    const counts = {};
+    expect(aggregateTrafficHistoryDocuments(documents, undefined, counts)).toEqual({ 1: { 7: 11 } });
+    expect(counts).toEqual({ 1: { 7: 21 } });
     expect(aggregateTrafficHistoryDocuments(documents.slice(0, PUBLIC_TRAFFIC_HISTORY_MIN_SNAPSHOTS - 1))).toBeNull();
   });
 

@@ -40,6 +40,7 @@ describe('traffic provider migration', () => {
     expect(result).toEqual({
       durationNormalSec: 180,
       durationTrafficSec: 420,
+      hasTrafficEvidence: true,
     });
 
     const url = String(fetchMock.mock.calls[0][0]);
@@ -54,13 +55,13 @@ describe('traffic provider migration', () => {
       .mockResolvedValueOnce({
         ok: true,
         json: async () => ({
-          routes: [{ summary: { travelTimeInSeconds: 480, noTrafficTravelTimeInSeconds: 180 } }],
+          routes: [{ summary: { travelTimeInSeconds: 480, noTrafficTravelTimeInSeconds: 180, trafficDelayInSeconds: 300 } }],
         }),
       })
       .mockResolvedValueOnce({
         ok: true,
         json: async () => ({
-          routes: [{ summary: { travelTimeInSeconds: 240, noTrafficTravelTimeInSeconds: 120 } }],
+          routes: [{ summary: { travelTimeInSeconds: 240, noTrafficTravelTimeInSeconds: 120, trafficDelayInSeconds: 120 } }],
         }),
       });
 

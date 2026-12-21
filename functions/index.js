@@ -62,7 +62,7 @@ import { handleEmployerInsights } from './src/employerInsights.js';
 import { handleRecaptchaVerification } from './src/recaptchaVerification.js';
 import { getPublicConfigValues } from './src/publicConfig.js';
 import { resolveHouseAdCreativeAssignment } from './src/houseAdCreativeAssignment.js';
-import { getPublicTrafficCurrent } from './src/publicTrafficCurrent.js';
+import { getPublicTrafficCurrent, publicTrafficCacheSeconds } from './src/publicTrafficCurrent.js';
 import { getPublicTrafficHistory } from './src/publicTrafficHistory.js';
 import { handleGeminiGenerate } from './src/geminiGenerate.js';
 import { handleGetExchangeRate } from './src/exchangeRate.js';
@@ -786,7 +786,8 @@ export const getTrafficCurrent = onRequest(
  async (_req, res) => {
  try {
  const snapshot = await getPublicTrafficCurrent();
- res.set('Cache-Control', 'public, max-age=60, s-maxage=60');
+ const maxAge = publicTrafficCacheSeconds(snapshot);
+ res.set('Cache-Control', `public, max-age=${maxAge}, s-maxage=${maxAge}, must-revalidate`);
  res.status(200).json(snapshot);
  } catch (error) {
  console.error('[getTrafficCurrent]', error instanceof Error ? error.message : String(error));
