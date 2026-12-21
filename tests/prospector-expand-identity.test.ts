@@ -88,6 +88,17 @@ describe('prospect-expand tenant identity', () => {
     console.log = originalLog;
   });
 
+  it('skips the inherited tenant after its original donor leaves the store', async () => {
+    state.store.candidates['verified-seat'] = {
+      key: 'verified-seat', status: 'traced', name: 'Alpine Widgets',
+      trailVia: 'seco_apply_tenant', employerTenantInherited: true, tenantHost: 'jobs.smartrecruiters.com',
+    };
+    await import('../scripts/prospect-expand.mjs');
+    expect(Object.keys(state.store.candidates)).toEqual(['verified-seat']);
+    expect(state.statusUpdates).toHaveLength(0);
+    expect(state.finishes).toEqual([['dry_run', { inputCount: 1, successCount: 0, retryCount: 1 }]]);
+  });
+
   it('skips status updates and filed counts for repeated tenants with no reliable identity', async () => {
     await import('../scripts/prospect-expand.mjs');
     vi.resetModules();

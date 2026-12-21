@@ -246,8 +246,8 @@ export function tenantIdsAreNameLike(platform) {
  * root serves a login form and the vacancies live at /Vacancies.
  *
  * @param {string} host
- * @param {{ minScore?: number, paths?: string[], fetcher?: typeof politeFetch }} [opts]
- * @returns {Promise<{ host: string, live: boolean, score: number, vacancyCount: number, company: string, url: string, signals: string[], retryable: boolean, blocked: boolean, failureStatuses: number[] }>}
+ * @param {{ minScore?: number, paths?: string[], fetcher?: typeof politeFetch, includeVacancies?: boolean }} [opts]
+ * @returns {Promise<{ host: string, live: boolean, score: number, vacancyCount: number, company: string, url: string, signals: string[], retryable: boolean, blocked: boolean, failureStatuses: number[], vacancies?: ReturnType<typeof scoreVacancyPage>['vacancies'] }>}
  */
 export async function probeTenant(host, opts = {}) {
   const minScore = opts.minScore ?? 3;
@@ -327,6 +327,7 @@ export async function probeTenant(host, opts = {}) {
     company,
     url: res.url,
     signals: scored.signals,
+    ...(opts.includeVacancies ? { vacancies: scored.vacancies } : {}),
     retryable: failureStatuses.length > 0,
     blocked: blockedRequests > 0,
     failureStatuses,
