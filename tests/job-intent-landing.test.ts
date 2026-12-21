@@ -243,6 +243,22 @@ describe('job intent landings', () => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
   });
 
+  it.each([
+    'Turni esclusivamente dal lunedì al venerdì, sabato 10–18, mercato di quartiere.',
+    'Working hours weekdays only, Saturday 10 am to 6 pm, brunch for guests.',
+    'Travail du lundi au vendredi uniquement, samedi de 10 h à 18 h, marché municipal.',
+    'Arbeit ausschließlich von Montag bis Freitag, Samstag von 10 bis 18 Uhr, Markt auf dem Platz.',
+  ])('does not extend a weekday-only shift to another clock range: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
+  it.each([
+    'Lo sportello amministrativo apre esclusivamente dal lunedì al venerdì, è richiesta disponibilità a lavorare il sabato.',
+    'Schichten werktags, Samstag und Sonntag.',
+  ])('keeps a separate weekend requirement or a list without an exclusivity marker: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
   it('uses the same five active, distinct Ticino jobs in its feed and related links', () => {
     const now = new Date();
     const dates = (days: number) => new Date(now.getTime() + days * 86_400_000).toISOString();

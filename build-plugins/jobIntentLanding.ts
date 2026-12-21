@@ -206,6 +206,9 @@ const CLOCK_TIME = String.raw`(?:[01]?\d|2[0-3])(?::[0-5]\d|\s*h(?:\s*[0-5]\d)?|
 const CLOCK_RANGE = new RegExp(`\\b(?:(?:dalle\\s+)?${CLOCK_TIME}\\s+alle\\s+${CLOCK_TIME}|(?:from\\s+)?${CLOCK_TIME}\\s+to\\s+${CLOCK_TIME}|(?:von\\s+)?${CLOCK_TIME}\\s+bis\\s+${CLOCK_TIME}|de\\s+${CLOCK_TIME}\\s+a\\s+${CLOCK_TIME}|${CLOCK_TIME}\\s*[–-]\\s*${CLOCK_TIME})\\b`, 'g');
 const SHIFT_DURATION = /\b(?:(?:di|of|von|de)\s+)?(?:\d{1,2}|otto|eight|acht|huit)\s+(?:ore|hours?|stunden?|heures?)\b/g;
 const SHIFT_REQUIREMENT = /\b(?:obbligatori[oaie]|richiest[oaie]|required|mandatory|erforderlich|verpflichtend|obligatoires?|requis(?:es?)?)\b/g;
+const WEEKDAY_SPAN = '(?:giorni feriali|dal lunedi al venerdi|(?:on )?weekdays|(?:from )?monday to friday|werktags|(?:von )?montag bis freitag|jours ouvrables|(?:du )?lundi au vendredi)';
+const EXCLUSIVE_SCHEDULE = '(?:esclusivamente|soltanto|solo|only|exclusively|ausschlie(?:ss|ß)lich|nur|uniquement|seulement)';
+const WEEKDAYS_ONLY = new RegExp(`\\b(?:${EXCLUSIVE_SCHEDULE}\\s+${WEEKDAY_SPAN}|${WEEKDAY_SPAN}\\s+${EXCLUSIVE_SCHEDULE})\\b`);
 // A comma before a fresh affirmative requirement separates two propositions.
 // Ordinary commas remain in the clause, including lists of days and exclusions.
 const WEEKEND_REQUIREMENT_START = new RegExp(`,\\s*(?=(?:${
@@ -253,7 +256,10 @@ function matchesWeekendClause(clause: string): boolean {
       // A following comma can continue the schedule only with day-list items.
       // Inspect the end of the day's item too, so "Saturday has a market"
       // does not qualify as a scheduled day just because it starts with one.
-      const listStart = signalEnd + comma + 1;
+      const firstComma = signalEnd + comma;
+      const signalClause = text.slice(text.lastIndexOf(',', signal.index) + 1, firstComma);
+      if (WEEKDAYS_ONLY.test(signalClause)) return false;
+      const listStart = firstComma + 1;
       const nextComma = text.indexOf(',', dayEnd);
       const continuation = text.slice(listStart, nextComma < 0 ? text.length : nextComma);
       return isDayList(continuation);
