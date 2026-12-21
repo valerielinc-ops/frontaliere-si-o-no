@@ -313,7 +313,9 @@ export function buildMemberCommentary(opts = {}) {
   if (kind === 'job') {
     blocks.shift();
     for (let i = 0; i < blocks.length; i++) {
-      if (title && blocks[i].includes(title)) {
+      if (title && blocks[i] !== excerpt && !blocks[i].includes(url) &&
+          (blocks[i] === title || blocks[i] === `${title} presso ${companyMention}` ||
+           blocks[i] === `${title} da ${companyMention}`)) {
         blocks[i] = companyMention && blocks[i].includes(companyMention)
           ? `Azienda: ${companyMention}` : '';
       }
@@ -325,6 +327,12 @@ export function buildMemberCommentary(opts = {}) {
     blocks.shift();
     const titleIndex = blocks.indexOf(title);
     if (titleIndex >= 0) blocks.splice(titleIndex, 1);
+  }
+  if (kind === 'job' && canton && CANTON_NAME_BY_CODE[canton]) {
+    blocks.unshift('Lavoro in Svizzera: requisiti e candidatura nella scheda.');
+  }
+  if (kind === 'article' && (/svizzera/i.test(`${title} ${location} ${excerpt}`) || CANTON_NAME_BY_CODE[canton] || Object.values(CANTON_NAME_BY_CODE).some((name) => name.toLowerCase() === location.toLowerCase()))) {
+    blocks.unshift('Lavoro in Svizzera: approfondimento per frontalieri.');
   }
   if (generatedCopy) {
     blocks.unshift(generatedCopy.hook);
@@ -355,7 +363,7 @@ export function buildMemberHashtags({ kind, title, location, canton, company } =
   if (city && city.toLowerCase() !== String(cantonName).toLowerCase()) {
     push(hashtagToken(city));
   }
-  if (!cantonName && !city) push('#Ticino');
+
 
   push('#Svizzera');
   push('#Italia');

@@ -586,6 +586,26 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     expect(withoutUrn).not.toMatch(/@\[EOC\]\(urn:li:organization:/);
   });
 
+  it('preserves the title inside the excerpt and tracked URL for every job template', () => {
+    for (let index = 0; index < 7; index++) {
+      const text = buildMemberCommentary({
+        kind: 'job', title: 'infermiere', location: 'Zurigo', canton: 'ZH',
+        company: 'Esempio', excerpt: 'Cerchiamo infermiere con esperienza.',
+        url: 'https://example.test/infermiere/?utm_source=linkedin',
+        day: `2026-12-${21 + index}`,
+      });
+      expect(text).toContain('Cerchiamo infermiere con esperienza.');
+      expect(text).toContain('https://example.test/infermiere/?utm_source=linkedin');
+      expect(text.split('\n')[0]).toContain('Zurigo');
+      expect(text).not.toContain('#Ticino');
+    }
+  });
+
+  it('does not invent Ticino for an offer without a location', () => {
+    const text = buildMemberCommentary({ kind: 'job', title: 'Tecnico', url: 'https://example.test/' });
+    expect(text).not.toContain('#Ticino');
+  });
+
   it('missing company or location never blocks the post', () => {
     const text = buildMemberCommentary({
       kind: 'job',
