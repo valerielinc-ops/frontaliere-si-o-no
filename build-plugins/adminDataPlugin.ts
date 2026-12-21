@@ -57,6 +57,7 @@ const ADMIN_DATA_FILES = [
 const RUNTIME_DATA_FILES = [
  'data/job-popularity.json',
  'data/image-credits-blog.json',
+ 'data/social-reference-topics/feed.json',
 ];
 
 // The miner's raw candidates include rationale and demand metrics. Publish only
