@@ -1899,7 +1899,11 @@ export function transferSlugHistory(
         const targetCanton = targetLocale === locale
           ? routeCanton
           : routeCantonForTransfer(targetLocale, slug);
-        if (targetCanton && !knownCanton) {
+        const currentRouteKeepsItsRowCanton = currentRouteSlugsForTransfer(survivor, targetLocale).includes(slug)
+          && (routeOwnerCandidate.routeOwners || []).some((owner) => (
+            owner.locale === targetLocale && owner.slug === slug && owner.canton === targetCanton
+          ));
+        if (targetCanton && !knownCanton && !currentRouteKeepsItsRowCanton) {
           setExpiredRouteCanton(survivor, targetLocale, slug, targetCanton);
         }
       }

@@ -762,6 +762,12 @@ describe('cleanup-jobs standard mode — archives within-slice slug-dedup losers
     );
     fs.mkdirSync(path.join(sandbox, 'data'), { recursive: true });
     fs.mkdirSync(path.join(sandbox, 'public', 'data'), { recursive: true });
+    // Active-route ownership validates canton-qualified paths while archiving
+    // losers, so provide its resolver data inside this isolated sandbox.
+    fs.copyFileSync(
+      path.resolve(process.cwd(), 'data', 'canton-url-slugs.json'),
+      path.join(sandbox, 'data', 'canton-url-slugs.json'),
+    );
     // Several crawler helpers statically import these git-tracked data files
     // (see docs/AGENTS-HISTORY.md#spa-bundle-resolver-static-filenames,
     // "terzo giro") — symlink them in like scripts/ above, since a static ESM
