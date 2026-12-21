@@ -252,6 +252,7 @@ describe('locale-router Ticino-section shard routing', () => {
   });
 
   it('reads the old first-two-character physical layout during migration', async () => {
+    sectionTreeLayoutResponse = () => new Response('unavailable', { status: 503 });
     const slug = 'irgendein-job';
     const hashed = `/de/jobs-im-tessin/_tree/${ticinoTreeBucket(slug)}/${slug}/`;
     const legacy = `/de/jobs-im-tessin/_tree/${legacyTicinoTreeBucket(slug)}/${slug}/`;
@@ -285,12 +286,12 @@ describe('locale-router Ticino-section shard routing', () => {
     ]);
   });
 
-  it.each(['GET', 'HEAD'])('waits for the flat fallback after a fanned-path 404 (%s)', async (method) => {
+  it.each(['GET', 'HEAD'])('keeps the flat path when the registry is unavailable (%s)', async (method) => {
     const slug = 'frische-stelle-lucerna';
     const sourcePath = `/fr/trouver-emploi-lucerne/${slug}/`;
     const hashPath = `/fr/trouver-emploi-lucerne/_tree/${sectionTreeBucket(slug)}/${slug}/`;
     const cachedTarget = '/fr/trouver-emploi-lucerne/alte-kanonische-stelle/';
-    enableLucernaFanoutRegistry();
+    sectionTreeLayoutResponse = () => new Response('unavailable', { status: 503 });
     seedJobAliasRedirect(sourcePath, cachedTarget);
     upstreamHandler = (url) => {
       if (url.pathname === hashPath) return new Response('fanned miss', { status: 404 });
@@ -310,14 +311,13 @@ describe('locale-router Ticino-section shard routing', () => {
     expect(cacheAliasWriteCount).toBe(0);
     expect(jobCanonFetchCount).toBe(0);
     expect(upstreamPathHistory.filter((path) => path === sourcePath || path === hashPath)).toEqual([
-      hashPath,
       sourcePath,
     ]);
     if (method === 'GET') expect(await response.text()).toBe('flat page');
     else expect(await response.text()).toBe('');
   });
 
-  it.each(['GET', 'HEAD'])('reads a cached redirect only after fanned and flat 404s (%s)', async (method) => {
+  it.each(['GET', 'HEAD'])('reads a cached redirect only after a fanned 404 (%s)', async (method) => {
     const slug = 'cached-job-lucerna';
     const sourcePath = `/fr/trouver-emploi-lucerne/${slug}/`;
     const hashPath = `/fr/trouver-emploi-lucerne/_tree/${sectionTreeBucket(slug)}/${slug}/`;
@@ -333,14 +333,13 @@ describe('locale-router Ticino-section shard routing', () => {
     expect(cacheMatchCount).toBe(1);
     expect(cachePathsAtMatch[0].filter((path) => path === hashPath || path === sourcePath)).toEqual([
       hashPath,
-      sourcePath,
     ]);
     expect(jobCanonFetchCount).toBe(0);
     expect(cacheAliasWriteCount).toBe(0);
     if (method === 'HEAD') expect(await response.text()).toBe('');
   });
 
-  it.each(['GET', 'HEAD'])('runs map recovery after both paths miss and caches only a verified alias (%s)', async (method) => {
+  it.each(['GET', 'HEAD'])('runs map recovery after the hash path misses and caches only a verified alias (%s)', async (method) => {
     const sourceSlug = 'legacy-job-lucerna';
     const canonicalSlug = 'current-job-lucerna';
     const sourcePath = `/fr/trouver-emploi-lucerne/${sourceSlug}/`;
@@ -365,12 +364,10 @@ describe('locale-router Ticino-section shard routing', () => {
     expect(cacheMatchCount).toBe(1);
     expect(cachePathsAtMatch[0].filter((path) => path === hashPath || path === sourcePath)).toEqual([
       hashPath,
-      sourcePath,
     ]);
     expect(jobCanonFetchCount).toBe(1);
     expect(originPathsAtJobCanonFetch[0].filter((path) => path === hashPath || path === sourcePath)).toEqual([
       hashPath,
-      sourcePath,
     ]);
     expect(cacheAliasWriteCount).toBe(1);
     const [storedAliasKey] = aliasCacheKeys();
@@ -471,7 +468,8 @@ describe('locale-router Zurigo-section shard routing', () => {
     );
   });
 
-  it('retries the canonical Zurich path during hash-v1 migration', async () => {
+  it('retains the canonical Zurich fallback if the registry is unavailable', async () => {
+    sectionTreeLayoutResponse = () => new Response('unavailable', { status: 503 });
     const slug = 'irgendein-job';
     const hashed = `/de/jobs-in-zurich/_tree/${sectionTreeBucket(slug)}/${slug}/`;
     upstreamHandler = (url) => url.pathname === hashed
@@ -517,7 +515,7 @@ describe('locale-router Berna-section shard routing', () => {
     expect(SECTION_TREE_FANOUT_SECTIONS).toEqual(['ticino', 'zurigo', 'berna']);
   });
 
-  it('routes registry-fanned sections through hash-v1 and falls back to the canonical path during migration', async () => {
+  it('prunes the flat Lucerna fallback after hash-v1 is verified', async () => {
     const route = SECTION_ROUTES.find((entry: { section: string; locale: string }) => entry.section === 'lucerna' && entry.locale === 'de');
     expect(route).toBeDefined();
     sectionTreeLayoutResponse = () => new Response(JSON.stringify({
@@ -530,11 +528,9 @@ describe('locale-router Berna-section shard routing', () => {
 
     const page = `${APEX}${route.prefix}/sample-job/`;
     const response = await worker.fetch(new Request(page), {}, ctx);
-    expect(response.status).toBe(200);
-    expect(await response.text()).toContain('canonical fallback');
-    expect(upstreamPathHistory).toEqual([
+    expect(response.status).toBe(404);
+    expect(upstreamPathHistory.filter((path) => path.startsWith(route.prefix))).toEqual([
       route.prefix + `/_tree/${sectionTreeBucket('sample-job')}/sample-job/`,
-      route.prefix + '/sample-job/',
     ]);
     expect(sectionTreeLayoutFetches).toBe(1);
   });

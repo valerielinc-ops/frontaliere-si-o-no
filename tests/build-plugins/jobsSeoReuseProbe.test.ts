@@ -263,6 +263,35 @@ describe('jobs SEO reuse output probe (JOBS_SEO_REUSE_PROBE)', () => {
     expect(jobsSeoProbeInheritsEmitterChange(rootDir, ['it'], V1, V2)).toMatchObject({ inherit: true });
   });
 
+  it('renders a failed rewrite and continues probing with valid samples', async () => {
+    const allPages = pages(4);
+    const rootDir = fixture(allPages);
+    enableProbe();
+    const { outcomes, verdict } = await build(rootDir, allPages, renderV1, (html, page) => {
+      if (page === allPages[0]) throw new Error('missing JobPosting field');
+      return html;
+    });
+    expect(outcomes).toEqual(['render', 'probe', 'probe', 'reuse']);
+    expect(verdict.blocks.active).toMatchObject({
+      verdict: 'inherit', sampled: 2, identical: 2, differing: 0, unavailable: 1, reused: 1,
+    });
+  });
+
+  it('fails closed when a failed rewrite leaves its stratum without a valid sample', async () => {
+    const allPages = pages(4, (index) => index === 0);
+    const rootDir = fixture(allPages);
+    enableProbe();
+    const { outcomes, verdict } = await build(rootDir, allPages, renderV1, (html, page) => {
+      if (page === allPages[0]) throw new Error('missing JobPosting field');
+      return html;
+    });
+    expect(outcomes).toEqual(['render', 'probe', 'probe', 'reuse']);
+    expect(verdict.blocks.active).toMatchObject({
+      verdict: 'invalidate', reason: 'insufficient-valid-samples',
+      sampled: 2, identical: 2, differing: 0, unavailable: 1,
+    });
+  });
+
   it('samples every page shape and invalidates when one covered shape changes', async () => {
     // Target 2 is reached on salary-less pages; the first salary page is a new
     // stratum and is probed before any page of that shape can be reused.

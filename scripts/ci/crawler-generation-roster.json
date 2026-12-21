@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 758,
+  "crawlerCount": 759,
   "groups": {
     "10": [
       "atec-personal",
@@ -417,6 +417,7 @@
       "six-group",
       "spital-buelach",
       "stadtspital-zuerich",
+      "umantis-schaffhausen-schulen",
       "vtg"
     ],
     "22": [
@@ -1523,6 +1524,7 @@
     "ubp": "data/jobs/by-crawler/ubp.json",
     "ubs": "data/jobs/by-crawler/ubs.json",
     "ukbb": "data/jobs/by-crawler/ukbb.json",
+    "umantis-schaffhausen-schulen": "data/jobs/by-crawler/umantis-schaffhausen-schulen.json",
     "unibe": "data/jobs/by-crawler/unibe.json",
     "unidistance-ch": "data/jobs/by-crawler/unidistance-ch.json",
     "unispital-basel": "data/jobs/by-crawler/unispital-basel.json",
@@ -1572,5 +1574,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:c27f9b14ddc2cecc96b026f84f4f71204bfb1a982b17b59a2286cca29ce5428b"
+  "digest": "sha256:dcd17ee5a3be431fbbb3584fd14ab51fe2540b6fff656d889322a65a9ca394ae"
 }

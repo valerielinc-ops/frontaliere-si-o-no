@@ -18,7 +18,7 @@ import { resolve } from 'node:path';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
-import worker, { JOB_NOT_FOUND_CACHE_CONTROL, JOB_SHARD_NEGATIVE_TTL } from '../infra/cloudflare-worker/locale-router.js';
+import worker, { JOB_NOT_FOUND_CACHE_CONTROL, JOB_SHARD_NEGATIVE_TTL, resetJobRecoveryMemosForTests } from '../infra/cloudflare-worker/locale-router.js';
 
 const APEX = 'https://frontaliereticino.ch';
 const MAX_NEGATIVE_TTL_SECONDS = 300;
@@ -26,7 +26,7 @@ const SLUG = 'tecnico-impianti-a-fune-monte-tamaro-test';
 const JOB_PATH = `/cerca-lavoro-ticino/${SLUG}/`;
 const SECTION_ROOT = '/cerca-lavoro-ticino/';
 
-type CfInit = { cf?: { cacheEverything?: boolean; cacheTtlByStatus?: Record<string, number> } };
+type CfInit = { cf?: { cacheEverything?: boolean; cacheTtl?: number; cacheTtlByStatus?: Record<string, number> } };
 type Seen = { url: URL; cf: CfInit['cf'] };
 
 const cacheEntries = new Map<string, Response>();
@@ -84,6 +84,7 @@ function mockNetwork(opts: { jobStatus?: number; known?: boolean; active?: boole
 }
 
 beforeEach(() => {
+  resetJobRecoveryMemosForTests();
   cacheEntries.clear();
   cachePuts.length = 0;
   pending.length = 0;
@@ -134,9 +135,9 @@ describe('job shard negative TTL', () => {
     expect(res.status).toBe(302);
 
     const cached = seen.filter(({ url, cf }) => url.hostname.startsWith('origin-') && cf?.cacheEverything);
-    // The page itself and the probe of the hub root share the origin URL cache
-    // with the real requests for those pages.
-    expect(cached.some(({ url }) => url.pathname === SECTION_ROOT)).toBe(true);
+    // The root memo requires fresh evidence when its own TTL expires.
+    const rootProbe = seen.find(({ url }) => url.pathname === SECTION_ROOT);
+    expect(rootProbe?.cf).toEqual({ cacheEverything: false, cacheTtl: 0 });
     for (const { cf, url } of cached) {
       expect(ttlFor(cf, 404), `${url.href} 404 TTL`).toBeLessThanOrEqual(MAX_NEGATIVE_TTL_SECONDS);
     }

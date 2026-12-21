@@ -17,7 +17,7 @@ import { resolve } from 'node:path';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
-import worker, { jobCanonTarget, jobCanonV2ShardKey } from '../infra/cloudflare-worker/locale-router.js';
+import worker, { jobCanonTarget, jobCanonV2ShardKey, resetJobRecoveryMemosForTests } from '../infra/cloudflare-worker/locale-router.js';
 import { jobSlugShardKey } from '../services/jobSlugShards';
 
 const APEX = 'https://frontaliereticino.ch';
@@ -70,6 +70,7 @@ async function flushCacheWrites(): Promise<void> {
 }
 
 beforeEach(() => {
+  resetJobRecoveryMemosForTests();
   cacheEntries.clear();
   pendingCacheWrites.length = 0;
   cacheMatchCount = 0;
@@ -271,6 +272,8 @@ describe('locale-router canton-drift 301', () => {
     const edgeMapCache = new Map<string, Record<string, unknown>>();
     const mapRequests: string[] = [];
     let marker = '1001';
+    let now = Date.now();
+    vi.spyOn(Date, 'now').mockImplementation(() => now);
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
       const url = new URL(fetchUrl(input));
       if (url.pathname === '/cdn-build-id.txt') return new Response(marker);
@@ -299,6 +302,7 @@ describe('locale-router canton-drift 301', () => {
       ['1003', '/en/find-jobs-zurich/old-target'],
     ]) {
       marker = release;
+      now += 30_000;
       const response = await worker.fetch(new Request(`${APEX}/en/jobs-in-zurich/${slug}/`), {}, ctx);
       expect(response.status).toBe(301);
       expect(response.headers.get('Location')).toBe(`${target}/`);

@@ -157,7 +157,7 @@ export function createNetwork(spec = {}) {
       const last = segments[segments.length - 1] ?? '';
       // The drifted job lives in the Zurich shard only.
       const driftedHere = last === 'drift-engineer' && url.hostname.startsWith('origin-zurigo-');
-      if (LIVE_ROOTS.has(path) || ACTIVE_SLUGS.has(last) || driftedHere || path === '/en/') {
+      if ((LIVE_ROOTS.has(path) && state.root !== 'missing') || ACTIVE_SLUGS.has(last) || driftedHere || path === '/en/') {
         return html(`origin ${path}`);
       }
       if (/^\/(?:en|de|fr)\/find-jobs-bern\/seedorf\/$/u.test(path)) return html('hub');
@@ -286,7 +286,8 @@ function installGlobals(network) {
 export function openSession(bundle, netSpec = {}) {
   const network = createNetwork(netSpec);
   const globals = installGlobals(network);
-  bundle.sectionTreeLayoutReader.reset();
+  bundle.resetSectionTreeLayoutCacheForTests();
+  bundle.resetJobRecoveryMemosForTests?.();
   bundle.resetExpiredJobEdgeManifestMemoForTests?.();
   return {
     network,

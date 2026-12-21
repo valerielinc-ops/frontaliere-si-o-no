@@ -107,4 +107,48 @@ describe('recorded expired route ownership', () => {
     expect(verifiedExpiredArchiveRoute({ ...job, location: 'Neuchâtel / Bern' }, job.slug, 'it')).toBe(false);
     expect(verifiedExpiredArchiveRoute({ ...job, addressLocality: 'Bern' }, job.slug, 'it')).toBe(false);
   });
+
+  it('recognizes historical employer suffixes without the legal form', () => {
+    const validAlias = 'polymechaniker-8211-cnc-zurich-zurich-fachkraft-ch';
+    const wrongCityAlias = 'polymechaniker-8211-cnc-bern-fachkraft-ch';
+    const archived = {
+      slug: 'polymechaniker-cnc-fachkraft-ch-gmbh-zurich',
+      title: 'Polymechaniker CNC',
+      company: 'fachkraft.ch GmbH',
+      companyKey: 'fachkraft',
+      location: 'Zürich, Zürich',
+      addressLocality: 'Zürich',
+      canton: 'ZH',
+      previousSlugsByLocale: { it: [validAlias, wrongCityAlias] },
+    };
+
+    expect(verifiedExpiredArchiveRoute(archived, validAlias, 'it')).toBe(true);
+    expect(verifiedExpiredArchiveRoute(archived, wrongCityAlias, 'it')).toBe(false);
+  });
+});
+
+describe('archived routes with legacy employer leaves', () => {
+  it.each([
+    ['nurse-clinic-search-3', 'Hirslanden Clinique des Grange', 'GE', true, '1224', 'url:https://example.test/jobs/clinic-geneve-1224/123'],
+    ['project-manager-employer-ch', 'Pfäffikon, SZ', 'SZ', true],
+    ['medical-apprentice-employer-ch-7', 'Frauenfeld', 'TG', true],
+    ['waste-management-worker-campus-lausanne', 'Lausanne', 'VD', true],
+    ['radiology-specialist-employer', 'Kantonsspital Münsterlingen', 'TG', true, '8596'],
+    ['engineering-role-employer-alzenau', 'Alzenau', 'SG', false],
+    ['business-manager-employer-ch', 'Basel, CH', 'ZH', false],
+  ])('checks the recorded canton for %s', (slug, location, canton, admitted, postalCode, sourceIdentity) => {
+    const job = { slug: 'current-role', title: 'Archived vacancy', previousSlugs: [slug], location, canton, postalCode, sourceIdentity };
+    expect(verifiedExpiredArchiveRoute(job, slug, 'it')).toBe(admitted);
+  });
+
+  it('keeps a legacy registry URL without a verified archive record ineligible', () => {
+    expect(verifiedExpiredArchiveRoute(undefined, 'store-supervisor-employer-1', 'it')).toBe(false);
+  });
+
+  it('excludes a known employer suffix from conflicting locality evidence', () => {
+    const slug = 'senior-engineer-zurich';
+    const job = { slug, title: 'Senior engineer', location: 'Basel', canton: 'BS', companyKey: 'zurich' };
+    expect(verifiedExpiredArchiveRoute(job, slug, 'it')).toBe(true);
+    expect(verifiedExpiredArchiveRoute({ ...job, companyKey: 'example' }, slug, 'it')).toBe(false);
+  });
 });

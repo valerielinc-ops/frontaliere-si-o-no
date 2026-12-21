@@ -1,6 +1,9 @@
 import { isSlashSeparatedMultiLocation, splitJobLocation } from '../../scripts/lib/job-location-display.mjs';
 import { canonicalSwissCityName, swissMunicipalityCantons } from '../../scripts/lib/target-swiss-locations.mjs';
+import { resolveSwissPostalCodeCanton, resolveSwissPostalCodePlace } from '../../scripts/lib/swiss-locality-directory.mjs';
+import { introducesOffensiveTerm, jobOffensiveSourceTitle } from '../../scripts/lib/offensive-term-guard.mjs';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
+import { companyDisplayIdentityKeys } from './companyProfileSlug.mjs';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
 import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 import type { ExpiredJobSlugs } from './expiredSlugVariants';
@@ -14,6 +17,8 @@ export type ExpiredArchiveRecord = ExpiredJobSlugs & {
   addressLocality?: string;
   location?: string;
   canton?: string;
+  postalCode?: string;
+  sourceIdentity?: string;
   routeOwnerLocale?: string;
   routeOwnerSlug?: string;
   routeOwnerPath?: string;
@@ -25,7 +30,6 @@ export type ExpiredArchiveRecord = ExpiredJobSlugs & {
 export type ExpiredArchiveRecordWithIdentity = ExpiredArchiveRecord & Partial<JobInput> & {
   id?: string;
   url?: string;
-  sourceIdentity?: string;
   currency?: string | null;
   employerAttribution?: 'verified' | 'unverified';
   requirements?: string[] | null;
@@ -46,26 +50,58 @@ export function expiredSlugRank(job: ExpiredJobSlugs, slug: string, locale?: str
   return hasSlug(job.previousSlugs) || localizedHistory.some(hasSlug) ? 1 : 0;
 }
 
-/** A recorded municipality is evidence only when the slug ends in its city or full location. */
+/** Validate the recorded location, using a slug only to detect contradictory locality evidence. */
 export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: string): boolean {
+  if (introducesOffensiveTerm(slug, '', jobOffensiveSourceTitle(job))) return false;
   const raw = job.location || job.addressLocality || '';
   if (!raw || isSlashSeparatedMultiLocation(raw)) return false;
   const location = splitJobLocation(raw, job.canton);
   if (location.conflict) return false;
   const city = location.city.replace(/^\d{4}\s+/, '');
   const cantons = swissMunicipalityCantons(city, { includeOfficialLocalities: true });
-  if (!(location.canton ? cantons.includes(location.canton) : cantons.length === 1)) return false;
-  const locality = normalizeCitySlug(canonicalSwissCityName(city));
+  const postalCode = String(job.postalCode ?? '').trim();
+  const postalPlace = cantons.length === 0 ? resolveSwissPostalCodePlace(postalCode) : null;
+  const tokens = city.split(/\s+/);
+  const facilityLocality = cantons.length === 0 && tokens.length > 1 ? tokens.slice(1).join(' ') : '';
+  const facilityCantons = facilityLocality
+    ? swissMunicipalityCantons(facilityLocality, { includeOfficialLocalities: true })
+    : [];
+  const sourceNamesPostalCode = /^\d{4}$/.test(postalCode)
+    && new RegExp(`(?:^|[-/])${postalCode}(?:[-/]|$)`).test(job.sourceIdentity ?? '');
+  const confirmedLocality = cantons.length > 0 ? city
+    : postalPlace?.canton === location.canton && sourceNamesPostalCode ? postalPlace.locality
+      : location.canton && facilityCantons.includes(location.canton)
+        && resolveSwissPostalCodeCanton(postalCode) === location.canton ? facilityLocality : '';
+  if (!confirmedLocality || (cantons.length > 0
+    && !(location.canton ? cantons.includes(location.canton) : cantons.length === 1))) return false;
+  const locality = normalizeCitySlug(canonicalSwissCityName(confirmedLocality));
   if (job.addressLocality) {
     const split = splitJobLocation(job.addressLocality, location.canton);
-    if (split.conflict || normalizeCitySlug(canonicalSwissCityName(split.city.replace(/^\d{4}\s+/, ''))) !== locality) return false;
+    if (split.conflict || ![locality, normalizeCitySlug(city)].includes(normalizeCitySlug(canonicalSwissCityName(split.city.replace(/^\d{4}\s+/, ''))))) return false;
   }
   const leaf = slug.replace(/-(?:[0-9a-f]{6,12}|\d{1,5})$/i, '');
   const endsWith = (value: string, suffix: string): boolean => Boolean(suffix) && (value === suffix || value.endsWith(`-${suffix}`));
   const locations = new Set([locality, normalizeCitySlug(city), normalizeCitySlug(raw)]);
-  const company = normalizeCitySlug(job.companyKey || job.company || '');
-  const beforeCompany = endsWith(leaf, company) ? leaf.slice(0, -(company.length + 1)) : '';
-  return [...locations].some((candidate) => endsWith(leaf, candidate) || endsWith(beforeCompany, candidate));
+  if ([...locations].some((candidate) => endsWith(leaf, candidate))) return true;
+  const companySlugs = [
+    normalizeCitySlug(job.companyKey || ''),
+    normalizeCitySlug(job.company || ''),
+    ...companyDisplayIdentityKeys(job.company || ''),
+  ];
+  let companySuffix = '';
+  for (const candidate of companySlugs) {
+    if (candidate.length > companySuffix.length && endsWith(leaf, candidate)) companySuffix = candidate;
+  }
+  const locationLeaf = companySuffix ? leaf.slice(0, -(companySuffix.length + 1)) : leaf;
+  if ([...locations].some((candidate) => endsWith(locationLeaf, candidate))) return true;
+  // Legacy employer/numeric leaves often contain no locality. A recognizable
+  // but different municipality before the employer still makes the claim unsafe.
+  const segments = locationLeaf.split('-');
+  for (let size = 1; size <= Math.min(4, segments.length); size++) {
+    const suffix = segments.slice(-size).join(' ');
+    if (swissMunicipalityCantons(suffix, { includeOfficialLocalities: true }).length > 0) return false;
+  }
+  return true;
 }
 
 /** Exact route-specific evidence for an emitted compatibility mirror. */
