@@ -24,6 +24,7 @@
  *   node scripts/prospect-trace.mjs --limit=20 --dry-run
  */
 import {
+  appendLedger,
   loadCandidates,
   saveCandidates,
   setStatus,
@@ -35,12 +36,13 @@ import {
   NO_CAREERS_RECHECK_BATCH,
   reviveStaleNoCareersCandidates,
   reviveUnresolvedDomainCandidates,
-  scheduleTraceRetry,
   statusCounts,
   startLedgerPhase,
   finishLedgerPhase,
   resolveCandidateKey,
 } from './lib/prospector/candidate-store.mjs';
+import { reconcileEmployerRegistry, scheduleEmployerTraceRetry, shareEmployerResolver } from './lib/prospector/employer-registry.mjs';
+import { resolveDomain } from './lib/prospector/domain-resolve.mjs';
 import { loadRegistry, saveRegistry, observePlatform } from './lib/prospector/platform-registry.mjs';
 import { registrableDomain } from './lib/prospector/registrable.mjs';
 import { loadCoverage } from './lib/prospector/coverage.mjs';
@@ -75,6 +77,7 @@ startLedgerPhase('trace', { dryRun });
 
 const store = loadCandidates();
 const registry = loadRegistry();
+const employerRegistry = reconcileEmployerRegistry(store, registry.platforms);
 const applicationHostOwners = indexApplicationHostOwners(Object.values(store.candidates));
 const knownDomainOwners = new Map();
 for (const candidate of Object.values(store.candidates)) {
@@ -89,6 +92,24 @@ const googlePlacesBudget = createPersistentGooglePlacesBudget({
   checkedAt: new Date().toISOString(),
   monthlyLimit: PROSPECTOR_GOOGLE_PLACES_LIMIT,
   enabled: Boolean(process.env.GOOGLE_MAPS_API_KEY) && !dryRun,
+});
+function exactResolverScope(options) {
+  // TRACE always supplies the same owner index, Places key and budget object.
+  // If a new caller-specific option appears, skip the exact-query cache until
+  // its effect on the resolver is represented here.
+  if (Object.keys(options || {}).length !== 1) return null;
+  const places = options.googlePlaces;
+  if (!places || Object.keys(places).length !== 3
+    || places.apiKey !== process.env.GOOGLE_MAPS_API_KEY || places.budget !== googlePlacesBudget
+    || places.knownDomainOwners !== knownDomainOwners) return null;
+  return ['trace', googlePlacesBudget.month, googlePlacesBudget.reason()];
+}
+const employerResolve = shareEmployerResolver(employerRegistry, resolveDomain, {
+  manual: Boolean(onlyKey),
+  queryScope: exactResolverScope,
+  observe: ({ exactQuery, ...event }) => appendLedger({
+    ...event, eventType: exactQuery ? 'employer_query' : 'employer_resolution', at: new Date().toISOString(),
+  }),
 });
 const resolverHealth = startDiscoveryHealthRun({ phase: 'trace' });
 
@@ -120,6 +141,7 @@ const indexedTenants = indexApplicationTenants(Object.values(store.candidates), 
 const applicationTenantKeys = new Set(queue.filter((c) => indexedTenants.has(c.key)).slice(0, 20).map((c) => c.key));
 const coverage = applicationTenantKeys.size ? loadCoverage() : null;
 const results = await mapPool(queue, CONCURRENCY, (c) => traceWithApplicationTenant(c, {
+  resolveDomain: (input, options) => employerResolve(c, input, options),
   applicationTenant: applicationTenantKeys.has(c.key) ? indexedTenants.get(c.key) : undefined,
   registry,
   coverage,
@@ -168,7 +190,7 @@ for (const r of results) {
   }
   if (r.verdict === 'retry') {
     deferred++;
-    setStatus(store, c.key, 'new', scheduleTraceRetry(stored, r.reason));
+    setStatus(store, c.key, 'new', scheduleEmployerTraceRetry(stored, r.reason, r.resolution?.employerRetryAt));
     console.log(`  ↻ ${String(c.name).slice(0, 32).padEnd(34)} ${r.reason} — riprovo dopo ${store.candidates[c.key].traceRetryAt}`);
     continue;
   }
