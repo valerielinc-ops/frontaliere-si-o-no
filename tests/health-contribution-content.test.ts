@@ -34,6 +34,19 @@ describe('health contribution factual consistency', () => {
     expect(visible).toContain('25A06706');
   });
 
+  it.each([
+    ['it', '22 dicembre', 'una proposta'],
+    ['en', '22 December', 'a proposal'],
+    ['de', '22. Dezember', 'den Haushaltsentwurf 2027'],
+    ['fr', '22 décembre', 'une proposition'],
+  ] as const)('keeps %s budget proposal separate from the published decree', (locale, date, proposal) => {
+    const visible = editorial[locale].join('\n');
+    expect(visible).toContain(date);
+    expect(visible).toContain(proposal);
+    expect(visible).toContain('documenti.camera.it/leg19/dossier/testi/ID0016d.htm');
+    expect(visible).toContain('gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg');
+  });
+
   it('does not exempt old workers or promise an automatic foreign-tax credit', () => {
     const oldWorkers = questions.find(question => question.name.startsWith('I vecchi'))!.acceptedAnswer.text;
     expect(oldWorkers).toContain('non sono esclusi');
