@@ -1816,7 +1816,8 @@ export function transferSlugHistory(
     return survivorOwnership?.canton === sourceOwnership.canton ? undefined : sourceOwnership.canton;
   };
   const currentRouteSlugsForTransfer = (record, locale) => {
-    if (record && typeof record === 'object' && Object.hasOwn(record, 'expiredAt')) {
+    if (preserveAllExpiredRoutes
+      || (record && typeof record === 'object' && Object.hasOwn(record, 'expiredAt'))) {
       const explicit = String(record.slugByLocale?.[locale] || '').trim();
       const italianMaster = locale === 'it' ? String(record.slug || '').trim() : '';
       return [...new Set([explicit, italianMaster].filter(Boolean))];
