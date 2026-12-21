@@ -662,9 +662,14 @@ describe('locale publish workflow wiring', () => {
     expect(publish.jobs['recover-legacy-publish-contract']).toBeDefined();
     expect(publish.jobs['recover-legacy-publish-contract'].permissions)
       .toMatchObject({ statuses: 'write' });
-    expect(publish.jobs['recover-legacy-publish-contract'].steps
-      .find((step: Record<string, any>) => step.name === 'Enqueue one current build for the legacy source contract')?.run)
-      .toContain('deploy-rearm-request.mjs');
+    const legacyContractRecovery = publish.jobs['recover-legacy-publish-contract'].steps
+      .find((step: Record<string, any>) => step.name === 'Enqueue one current build for the legacy source contract');
+    expect(legacyContractRecovery?.run).toContain('deploy-rearm-request.mjs');
+    expect(legacyContractRecovery?.env).toMatchObject({
+      SOURCE_RUN_ID: '${{ inputs.source_run_id }}',
+      SOURCE_RUN_ATTEMPT: '${{ needs.resolve-publish-plan.outputs.source_run_attempt }}',
+    });
+    expect(legacyContractRecovery?.run).toContain('--source-run-attempt "$SOURCE_RUN_ATTEMPT"');
     expect(publish).not.toContain('gh workflow run deploy.yml');
     expect((publish.jobs['resolve-nonit-publish'].steps as Array<Record<string, any>>)
       .find((step) => step.name === 'Checkout current publish resolver')?.with?.ref)
