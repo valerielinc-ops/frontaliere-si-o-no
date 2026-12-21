@@ -22,6 +22,9 @@ import { remoteConfigTemplateUrl } from './lib/remote-config-template-url.mjs';
  *
  *     node scripts/load-rc-env.mjs --only-env=FB_PAGE_ID,FB_PAGE_ACCESS_TOKEN
  *
+ *   A Places job can request its server key alone with
+ *   --only-env=GOOGLE_PLACES_SERVER_API_KEY.
+ *
  * ─── Local mode ──────────────────────────────────────────────────────────
  *   Prints export KEY=VALUE lines to stdout.  Use with eval:
  *
@@ -87,7 +90,10 @@ export const SOCIAL_SCOPED_RC_KEYS = new Set([
   ...SOCIAL_SERVER_RC_KEYS,
 ]);
 
+const PLACES_SERVER_RC_KEY = 'GOOGLE_PLACES_SERVER_API_KEY';
+
 export const RC_TO_ENV = {
+  [PLACES_SERVER_RC_KEY]: [PLACES_SERVER_RC_KEY],
   WORKFLOW_API_KEY: ['WORKFLOW_API_KEY'],
   SOCIAL_AI_LABEL_MODE: ['SOCIAL_AI_LABEL_MODE'],
   SOCIAL_EXPLAINER_SEARCH_MODE: ['SOCIAL_EXPLAINER_SEARCH_MODE'],
@@ -970,6 +976,9 @@ function parseArgs(argv) {
   }
   const raw = argv[0].slice('--only-env='.length);
   const names = raw.split(',').map((name) => name.trim()).filter(Boolean);
+  if (names.includes(PLACES_SERVER_RC_KEY) && raw !== PLACES_SERVER_RC_KEY) {
+    throw new Error('Places Remote Config scope must be requested alone.');
+  }
   const mappedEnvKeys = new Set(Object.values(RC_TO_ENV).flat());
   if (!names.length || names.some((name) => !/^[A-Z][A-Z0-9_]*$/u.test(name) || !mappedEnvKeys.has(name))) {
     throw new Error('`--only-env` must list known uppercase environment keys');
@@ -977,7 +986,39 @@ function parseArgs(argv) {
   return { onlyEnvKeys: new Set(names) };
 }
 
+async function loadPlacesServerKey() {
+  const envFile = process.env.GITHUB_ENV;
+  if (process.env.GITHUB_ACTIONS !== 'true' || !envFile) {
+    console.warn('Places Remote Config scope requires GitHub Actions and GITHUB_ENV.');
+    return;
+  }
+  if (process.env[PLACES_SERVER_RC_KEY]) return;
+
+  try {
+    const accessToken = process.env.REMOTE_CONFIG_ACCESS_TOKEN;
+    const projectId = process.env.REMOTE_CONFIG_PROJECT_ID;
+    if (accessToken && !projectId) throw new Error('Missing Remote Config project ID.');
+    const template = accessToken
+      ? await fetchRemoteConfigTemplate({ projectId, accessToken, namespace: 'firebase-server' })
+      : await fetchTemplateViaRest('firebase-server');
+    const group = Object.values(template?.parameterGroups ?? {}).find(
+      (entry) => Object.hasOwn(entry?.parameters ?? {}, PLACES_SERVER_RC_KEY),
+    );
+    const value = getRcValue(template, PLACES_SERVER_RC_KEY) ?? getRcValue(group, PLACES_SERVER_RC_KEY);
+    if (isTrivialSecret(value) || /[\p{Cc}\p{White_Space}]/u.test(value)) {
+      console.warn('Places key is missing or invalid in server Remote Config.');
+      return;
+    }
+    process.stdout.write(`::add-mask::${value.replaceAll('%', '%25')}\n`);
+    const { appendFileSync } = await import('node:fs');
+    appendFileSync(envFile, `${PLACES_SERVER_RC_KEY}=${value}\n`);
+  } catch {
+    console.warn('Places key could not be loaded from server Remote Config.');
+  }
+}
+
 async function main({ onlyEnvKeys = null } = {}) {
+  if (onlyEnvKeys?.has(PLACES_SERVER_RC_KEY)) return loadPlacesServerKey();
   const isCI = !!process.env.GITHUB_ENV;
   const federatedAccessToken = process.env.REMOTE_CONFIG_ACCESS_TOKEN;
   const federatedProjectId = process.env.REMOTE_CONFIG_PROJECT_ID;
@@ -1058,6 +1099,7 @@ async function main({ onlyEnvKeys = null } = {}) {
   const queuedEnvKeys = new Set();
 
   for (const [rcKey, mappedEnvKeys] of Object.entries(RC_TO_ENV)) {
+    if (rcKey === PLACES_SERVER_RC_KEY) continue;
     if (SOCIAL_SCOPED_RC_KEYS.has(rcKey) && !onlyEnvKeys?.has(rcKey)) continue;
     const envKeys = onlyEnvKeys
       ? mappedEnvKeys.filter((envKey) => onlyEnvKeys.has(envKey))
