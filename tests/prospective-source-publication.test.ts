@@ -74,7 +74,7 @@ const title = 'Fachperson Pflege';
 const text = 'Sie arbeiten gemeinsam mit unserem erfahrenen Team an abwechslungsreichen Aufgaben und begleiten unsere Mitarbeitenden jeden Tag mit grosser Sorgfalt und Freude. '.repeat(5);
 
 describe.each(consumers)('Prospective scheduled %s runtime publication coverage', (company, fetchJobs, readsDetail) => {
-  beforeEach(() => { vi.useFakeTimers({ toFake: ['setTimeout'] }); vi.spyOn(console, 'log').mockImplementation(() => {}); });
+  beforeEach(() => { vi.useFakeTimers({ toFake: ['setTimeout', 'Date'] }); vi.spyOn(console, 'log').mockImplementation(() => {}); });
   afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
   it.each([['timestamp', past], ['missing', undefined], ['invalid', invalid], ['future', future]])(
     '%s uses only this validated detail response; non-opt-in stays unknown', async (_kind, datePosted) => {
@@ -101,7 +101,8 @@ describe.each(consumers)('Prospective scheduled %s runtime publication coverage'
 });
 
 describe('Prospective publication identity and existing helper callers', () => {
-  afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+  beforeEach(() => { vi.useFakeTimers({ toFake: ['setTimeout', 'Date'] }); });
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
   it.each(['unrelated body', 'other structured title', 'existing description-only caller'])(
     '%s cannot establish publication', async (scenario) => {
       const { enrichProspectiveJobsFromDetailPages } = await import('../scripts/lib/prospective-ch-job-parser-common.mjs');
@@ -110,8 +111,9 @@ describe('Prospective publication identity and existing helper callers', () => {
       const html = `<main><h1>${title}</h1><p>${scenario === 'unrelated body' ? 'Unrelated vacancy for a different employer.' : text}</p><p>Weitere Aufgaben und Informationen.</p></main><script type="application/ld+json">${JSON.stringify({ '@type': 'JobPosting', title: scenario === 'other structured title' ? 'Different role' : title, datePosted: past })}</script>`;
       const transport = vi.fn(async () => new Response(html, { headers: { 'content-type': 'text/html' } }));
       vi.spyOn(console, 'log').mockImplementation(() => {});
-      await enrichProspectiveJobsFromDetailPages([job], { delayMs: 0, fetchImpl: transport,
+      const pending = enrichProspectiveJobsFromDetailPages([job], { delayMs: 0, fetchImpl: transport,
         ...(scenario === 'existing description-only caller' ? {} : { includePostingDate: true }) });
+      await vi.runAllTimersAsync(); await pending;
       expect(job).toMatchObject(unknown); expect(transport).toHaveBeenCalledTimes(1);
     },
   );

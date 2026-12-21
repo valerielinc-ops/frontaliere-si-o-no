@@ -150,3 +150,22 @@ describe('il motore applica la riga ufficiale', () => {
     expect(line.label).toBe('calc.sourceCHPartial|A0');
   });
 });
+
+describe('selezione esplicita della tariffa AFC 2027', () => {
+  it('copre gli stessi 46 codici della simulazione 2026', () => {
+    expect(ticinoTariffCodes(2027).sort()).toEqual(CODES.map(({ code }) => code).sort());
+  });
+
+  // Record 06 degli archivi AFC tar26ti e tar27ti, a CHF 6.000 imponibili al mese.
+  it.each([
+    ['A0', 0.101, 0.102],
+    ['R0', 0.080, 0.081],
+    ['C0', 0.102, 0.103],
+    ['T0', 0.081, 0.082],
+  ])('%s mantiene il 2026 come default e usa le nuove aliquote su richiesta', (code, rate2026, rate2027) => {
+    expect(ticinoTariffRate(code, 72000)).toBe(rate2026);
+    expect(ticinoTariffRate(code, 72000, 2026)).toBe(rate2026);
+    expect(ticinoTariffRate(code, 72000, 2027)).toBe(rate2027);
+    expect(ticinoWithholdingTaxCHF(code, 72000, 2027)).toBeCloseTo(72000 * rate2027, 6);
+  });
+});

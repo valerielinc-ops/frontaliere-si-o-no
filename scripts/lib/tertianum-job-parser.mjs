@@ -40,6 +40,7 @@ import { successFactorsPostingDateFields } from './ats-clients/successfactors-cl
  */
 import { createHash } from 'node:crypto';
 import SWISS_LOCALITY_POSTAL_CODES from '../../data/swiss-locality-postal-codes.json' with { type: 'json' };
+import SWISS_POSTAL_CODE_INDEX from '../../data/swiss-postal-code-index.json' with { type: 'json' };
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripScriptsAndStyles } from './crawler-template.mjs';
 import { readAllAttr, readAttr, readMetaContent, readTagByAttr } from './html-attr.mjs';
@@ -212,8 +213,24 @@ function resolveTertianumAddress(city, routeRegion, postalCode) {
   // A postal prefix can identify a canton, but it cannot attest that this
   // municipality owns that postal code. Require the exact official pair first.
   const candidates = [...exactPostalCodes].filter((code) => !region.canton || code === region.canton);
-  if (candidates.length !== 1) return null;
-  return { city: normalizedCity.city, canton: candidates[0], postalCode };
+  if (exactPostalCodes.size > 0) {
+    if (candidates.length !== 1) return null;
+    return { city: normalizedCity.city, canton: candidates[0], postalCode };
+  }
+
+  // The locality registry deliberately retains one representative postal code
+  // for a municipality (Winterthur -> 8400), so it cannot prove all of the
+  // municipality's official delivery codes. The companion full postal index
+  // stores only unambiguous exact postal-code -> canton/locality pairs. Use it
+  // when the route names that same locality and an explicit route canton
+  // agrees; never infer from a prefix or let it override contradictory evidence.
+  const indexedPair = SWISS_POSTAL_CODE_INDEX?.postalCodes?.[postalCode];
+  if (!Array.isArray(indexedPair) || indexedPair.length !== 2) return null;
+  const [indexedCanton, indexedCity] = indexedPair;
+  if (!region.canton
+    || indexedCanton !== region.canton
+    || normalizeLocationKey(indexedCity) !== normalizedCity.lookupKey) return null;
+  return { city: normalizedCity.city, canton: indexedCanton, postalCode };
 }
 
 function matchTertianumRouteAddress(url, sourceTitle) {

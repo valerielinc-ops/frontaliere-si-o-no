@@ -115,9 +115,11 @@
  * `applyGenerationSummaryAbsence`.
  */
 
+import { execFile } from 'node:child_process';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import { CORPUS_ACCOUNT_PAUSED } from './ci/lib/corpus-account-pause.mjs';
 import { isGitHubRemote } from './lib/corpus-identity.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
@@ -139,6 +141,7 @@ import {
   normalizeWorkdayCooldownRecord,
 } from './lib/workday-rate-limit-cooldown.mjs';
 import { flapFromSummary, flapAdvisoryReason } from './lib/crawler-flap.mjs';
+import { acquireSingleFlightLockHandle } from './lib/single-flight-lock.mjs';
 import {
   EMPTY_OK_CRAWLERS,
   LEGACY_SOURCE_PROVEN_EMPTY_CRAWLERS,
@@ -147,6 +150,7 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
+const execFileAsync = promisify(execFile);
 
 const BY_CRAWLER_DIR = path.join(ROOT, 'data', 'jobs', 'by-crawler');
 const SUMMARIES_DIR = path.join(
@@ -708,6 +712,7 @@ async function inspectCorpusRecoveryBatch(
  * cause never got its receipt onto `main`.
  */
 export const SUMMARY_MISSING_ABORT_KIND = 'summary-missing';
+const GENERATION_FAILED_ABORT_KIND = 'failed';
 
 /**
  * Parse `data/crawler-generation-ledger.jsonl` leniently: one finalizer
@@ -716,7 +721,7 @@ export const SUMMARY_MISSING_ABORT_KIND = 'summary-missing';
  * monitor exactly as it was before this signal existed.
  *
  * @param {string} raw
- * @returns {Array<{group:string, checkedAt:string, callerRepository:string|null, callerRunId:string|null, callerRunAttempt:number|null, expectedCrawlerIds:string[]|null}>}
+ * @returns {Array<{group:string, checkedAt:string, callerRepository:string|null, callerRunId:string|null, callerRunAttempt:number|null, expectedCrawlerIds:string[]|null, failedCrawlerIds?:string[]}>}
  */
 export function parseCrawlerGenerationLedger(raw) {
   if (typeof raw !== 'string' || raw.length === 0) return [];
@@ -726,9 +731,9 @@ export function parseCrawlerGenerationLedger(raw) {
     let entry;
     try { entry = JSON.parse(line); } catch { continue; }
     if (!validateCrawlerGenerationLedgerEntry(entry).valid) continue;
-    // Keep v1 entries as time boundaries. Only v2 records with an intact
+    // Keep v1 entries as time boundaries. Only v2 and later records with an intact
     // roster attest which members were selected for the run.
-    const expectedCrawlerIds = entry.schemaVersion === 2 && !entry.reasons.includes('invalid_expected_roster')
+    const expectedCrawlerIds = entry.schemaVersion >= 2 && !entry.reasons.includes('invalid_expected_roster')
       ? entry.expectedCrawlerIds
       : null;
     entries.push({
@@ -738,6 +743,7 @@ export function parseCrawlerGenerationLedger(raw) {
       callerRunId: typeof entry.callerRunId === 'string' ? entry.callerRunId : null,
       callerRunAttempt: Number.isInteger(entry.callerRunAttempt) ? entry.callerRunAttempt : null,
       expectedCrawlerIds,
+      ...(entry.schemaVersion === 3 ? { failedCrawlerIds: entry.failedCrawlerIds } : {}),
     });
   }
   return entries;
@@ -765,10 +771,13 @@ export function parseCrawlerGenerationLedger(raw) {
  * observation and advances the streak; the same generation seen again is a
  * repeat, exactly as for a published summary.
  *
- * A generation where no member published is left alone: that is a group-wide
+ * With no explicit member outcome, a generation where no member published is left alone: that is a group-wide
  * fault (commit or setup), already reported once at group level, and turning
  * it into one broken alert per member would be the per-crawler issue storm the
  * group workflow deliberately avoids.
+ *
+ * An attested crawl failure does not need a sibling summary or an older
+ * generation. This evidence may be the first observation for that member.
  *
  * @param {Array<object>} observations site observations from `inspectCrawler`
  * @param {{groups?: Record<string, string[]>, ledgerEntries?: ReturnType<typeof parseCrawlerGenerationLedger>}} sources
@@ -792,30 +801,31 @@ export function applyGenerationSummaryAbsence(observations, { groups, ledgerEntr
     const entries = (entriesByGroup.get(group) ?? [])
       .slice()
       .sort((a, b) => Date.parse(a.checkedAt) - Date.parse(b.checkedAt));
-    if (entries.length < 2) continue;
+    if (entries.length === 0) continue;
     const latest = entries[entries.length - 1];
     if (!Array.isArray(latest.expectedCrawlerIds)) continue;
     const expectedIds = new Set(latest.expectedCrawlerIds);
     const expectedMembers = members.filter((slug) => expectedIds.has(slug));
     const latestAt = Date.parse(latest.checkedAt);
     const previous = entries.slice(0, -1).reverse().find((entry) => Date.parse(entry.checkedAt) < latestAt);
-    if (!previous) continue;
-    const previousAt = Date.parse(previous.checkedAt);
+    const previousAt = Date.parse(previous?.checkedAt ?? '');
+    const failedIds = new Set(latest.failedCrawlerIds ?? []);
 
     const generatedAtOf = (slug) => Date.parse(bySlug.get(slug)?.generatedAt ?? '');
     const publishedInGeneration = expectedMembers.filter((slug) => {
       const at = generatedAtOf(slug);
       return Number.isFinite(at) && at > previousAt && at <= latestAt;
     });
-    if (publishedInGeneration.length === 0) continue;
 
     for (const slug of expectedMembers) {
       const observation = bySlug.get(slug);
-      if (!observation) continue;
+      const failed = failedIds.has(slug);
+      if (!failed && (!observation || publishedInGeneration.length === 0)) continue;
       const at = generatedAtOf(slug);
-      if (Number.isFinite(at) && at > previousAt && at <= latestAt) continue;
+      if (at > latestAt || (at > previousAt && !failed)) continue;
       replacements.set(slug, {
         ...observation,
+        slug,
         freshnessAt: latest.checkedAt,
         freshnessSource: 'generation-ledger',
         jobCount: 0,
@@ -825,6 +835,9 @@ export function applyGenerationSummaryAbsence(observations, { groups, ledgerEntr
         detailDrop: null,
         flap: null,
         authoritativeEmpty: false,
+        authoritativeEmptySnapshot: false,
+        failureDiagnostic: null,
+        workdayRateLimit: null,
         lastFetchOutcome: null,
         abortKind: null,
         earlyExit: true,
@@ -838,7 +851,8 @@ export function applyGenerationSummaryAbsence(observations, { groups, ledgerEntr
           callerRepository: latest.callerRepository,
           callerRunId: latest.callerRunId,
           callerRunAttempt: latest.callerRunAttempt,
-          lastSummaryAt: observation.generatedAt ?? null,
+          lastSummaryAt: observation?.generatedAt ?? null,
+          ...(failed ? { failed: true } : {}),
           publishedMembers: publishedInGeneration.length,
           membershipAttested: true,
         },
@@ -848,11 +862,15 @@ export function applyGenerationSummaryAbsence(observations, { groups, ledgerEntr
 
   if (replacements.size === 0) return { observations: list, absent: [] };
   return {
-    observations: list.map((observation) => replacements.get(observation?.slug) ?? observation),
+    observations: [
+      ...list.map((observation) => replacements.get(observation?.slug) ?? observation),
+      ...[...replacements.values()].filter(({ slug }) => !bySlug.has(slug)),
+    ],
     absent: [...replacements.values()].map(({ slug, summaryMissing }) => ({
       slug,
       group: summaryMissing.group,
       checkedAt: summaryMissing.checkedAt,
+      ...(summaryMissing.failed ? { failed: true } : {}),
     })),
   };
 }
@@ -880,7 +898,7 @@ const OBSERVATION_DIAGNOSTIC_FIELDS = [
  * exit code would turn an observed bail-out into `unknown`.
  */
 function mergeMissingObservationDiagnostics(winner, loser) {
-  // A `summary-missing` observation is null on purpose: the diagnostics of an
+  // A ledger-only observation omits run diagnostics on purpose: the diagnostics of an
   // older published summary describe a different run.
   if (winner?.summaryMissing) return winner;
   // A failure diagnostic describes the run that produced its outcome. If the
@@ -998,6 +1016,68 @@ function describeSourceExtractionFailure(diagnostic) {
   return `incomplete source census at ${stage} (kind ${kind})`;
 }
 
+function isExtractionFailure(observation) {
+  return observation.parsed === 0 && observation.jobCount === 0
+    && !observation.authoritativeEmpty && !observation.authoritativeEmptySnapshot
+    && observation.lastFetchOutcome !== 'filtered_empty'
+    && (observation.lastFetchOutcome === 'source_extraction_failed'
+      || observation.abortKind === 'source-extraction-failed'
+      || (observation.earlyExit === true
+        && (observation.abortKind === 'no-jobs-parsed' || !observation.abortKind)));
+}
+
+// The monitor can miss runs between ticks. Use the previous committed
+// summary when it is newer than the last run that the monitor counted.
+async function inspectPreviousSummary(observation, previous) {
+  const { slug, generatedAt, freshnessSource } = observation;
+  if (freshnessSource !== 'summary' || !isExtractionFailure(observation)
+      || !/^[a-z0-9][a-z0-9._-]*$/.test(slug)) return null;
+  const file = path.relative(ROOT, path.join(SUMMARIES_DIR, `${slug}.json`));
+  const options = { cwd: ROOT, timeout: 5_000, maxBuffer: 4 * 1024 * 1024 };
+  try {
+    const { stdout } = await execFileAsync('git', ['log', '-2', '--format=%H', 'HEAD', '--', file], options);
+    const [, priorCommit] = stdout.trim().split('\n');
+    if (!priorCommit) return null;
+    const { stdout: raw } = await execFileAsync('git', ['show', `${priorCommit}:${file}`], options);
+    const summary = JSON.parse(raw);
+    const at = Date.parse(summary.generatedAt);
+    const currentAt = Date.parse(generatedAt);
+    const lastObservedAt = Date.parse(previous?._lastObservedFreshnessAt ?? '');
+    if (!(at < currentAt) || (lastObservedAt < currentAt && at <= lastObservedAt)) return null;
+    if (lastObservedAt === currentAt && previous.consecutiveExtractionFailures > 0) return null;
+    return isExtractionFailure({
+      ...summary,
+      jobCount: summary.total,
+      authoritativeEmpty: summaryHasAuthoritativeEmpty(slug, summary),
+      abortKind: normalizeAbortKind(summary.abortKind, normalizeFetchOutcome(summary.lastFetchOutcome)),
+    });
+  } catch {
+    return null;
+  }
+}
+
+async function enrichExtractionHistory(observations, previous) {
+  const candidates = observations.filter((item) => item.freshnessSource === 'summary' && isExtractionFailure(item));
+  if (candidates.length === 0) return;
+  let release;
+  try {
+    // A missing historical blob in a partial clone can trigger a lazy fetch.
+    const { stdout } = await execFileAsync('git', ['rev-parse', '--git-common-dir'], { cwd: ROOT, timeout: 5_000 });
+    const lock = path.resolve(ROOT, stdout.trim(), 'crawler-health-history.lock');
+    release = acquireSingleFlightLockHandle(lock);
+  } catch {
+    return;
+  }
+  if (!release) return;
+  try {
+    for (const item of candidates) {
+      item.previousSummaryExtractionFailed = await inspectPreviousSummary(item, previous[item.slug]);
+    }
+  } finally {
+    release();
+  }
+}
+
 function nextCrawlerState(prev, observation, nowIso, nowMs) {
   const previous = prev && typeof prev === 'object' ? prev : {};
   const hadPriorState = Boolean(prev);
@@ -1089,7 +1169,7 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
         (reportedFetchOutcome === null || reportedFetchOutcome === 'exhausted_retry')));
   const fetchOutcome = skippedByCooldown ? null : diagnosedFetchOutcome;
   const abortKind = summaryMissing
-    ? SUMMARY_MISSING_ABORT_KIND
+    ? (summaryMissing.failed ? GENERATION_FAILED_ABORT_KIND : SUMMARY_MISSING_ABORT_KIND)
     : skippedByCooldown
       ? WORKDAY_COOLDOWN_ABORT_KIND
       : normalizeAbortKind(observation.abortKind, fetchOutcome);
@@ -1240,6 +1320,30 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
         abortKind === 'retryable-http-response')) &&
     rateLimitSeriesAgeMs <= TRANSPORT_ABORT_STALE_FLOOR_MS;
 
+  const extractionFailed = isExtractionFailure({
+    ...observation, authoritativeEmpty, lastFetchOutcome: fetchOutcome, abortKind,
+  });
+  const trackedExtractionFailures = previous.consecutiveExtractionFailures
+    ?? (isExtractionFailure({
+      parsed: previous._lastObservedParsedCount,
+      jobCount: previous._lastObservedJobs,
+      earlyExit: previous._abortedRun,
+      authoritativeEmpty: previous._authoritativeEmptySnapshot,
+      lastFetchOutcome: previous._lastObservedFetchOutcome,
+      abortKind: previous._lastObservedAbortKind,
+    }) ? 1 : 0);
+  let consecutiveExtractionFailures = 0;
+  if (extractionFailed) {
+    if (observation.previousSummaryExtractionFailed !== null
+        && observation.previousSummaryExtractionFailed !== undefined) {
+      consecutiveExtractionFailures = observation.previousSummaryExtractionFailed ? 2 : 1;
+    } else {
+      consecutiveExtractionFailures = isRepeatObservation
+        ? Math.max(trackedExtractionFailures, 1)
+        : trackedExtractionFailures + 1;
+    }
+  }
+
   const consecutiveEmptyRuns = isRepeatObservation || skippedByCooldown || rateLimitedCooldown
     ? priorEmptyRuns
     : lastObservedJobs > 0 || emptyOk
@@ -1336,6 +1440,12 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
     const latestRun = skippedByCooldown ? 'last run skipped the request' : 'last run was rate limited';
     const ageNote = rateLimitedCooldown ? '' : ' — the rate-limit series exceeded the recovery window';
     reason = `tenant ${rateLimit.tenant} answered HTTP 429 on ${rateLimit.consecutiveRuns} consecutive attempts since ${rateLimit.firstRateLimitedAt}; ${latestRun}, next attempt after ${rateLimit.nextAttemptAfter}${dueNote} (abortKind=${abortKind ?? 'retryable-http-response'})${ageNote}; the previous slice is still live`;
+  } else if (summaryMissing?.failed) {
+    status = 'broken';
+    reason = `failed: crawler-group ${summaryMissing.group} attested a member crawl failure at ${summaryMissing.checkedAt} (abortKind=failed)`;
+  } else if (consecutiveExtractionFailures >= 2) {
+    status = 'broken';
+    reason = `extraction-failed-consecutive: ${consecutiveExtractionFailures} consecutive runs parsed 0 jobs (abortKind=${abortKind ?? 'unknown'})`;
   } else if (fetchFailed) {
     // FIRST observation, no streak. The empty-streak gate needs three runs
     // because `total: 0` on its own is ambiguous — anti-bot block, dead
@@ -1452,6 +1562,7 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
       lastNonZeroJobs,
       consecutiveEmptyRuns,
       consecutiveEmptyOkRuns,
+      ...(consecutiveExtractionFailures > 0 ? { consecutiveExtractionFailures } : {}),
       advisory,
       advisoryReason,
       lastFailureReason: reason,
@@ -1529,10 +1640,15 @@ async function main() {
     groups: roster?.groups,
     ledgerEntries: parseCrawlerGenerationLedger(ledgerRaw),
   });
-  for (const { slug, group, checkedAt } of absence.absent) {
+  for (const { slug, group, checkedAt, failed } of absence.absent) {
+    if (failed) {
+      console.warn(`[health] ${slug}: crawler-group ${group} attested a crawl failure at ${checkedAt}`);
+      continue;
+    }
     console.warn(`[health] ${slug}: crawler-group ${group} generation of ${checkedAt} published no summary for it — recorded as an aborted run (${SUMMARY_MISSING_ABORT_KIND})`);
   }
-  siteObservations.push(...absence.observations);
+  siteObservations.push(...absence.observations.filter(({ slug }) => !retiredSlugs.has(slug)));
+  await enrichExtractionHistory(siteObservations, prevCrawlers);
 
   const recoveryCandidates = siteObservations
     .filter((observation) => {
@@ -1646,8 +1762,9 @@ async function main() {
     const { singles, aggregates } = await groupSharedFamilyIssues(issues, resolveFamily);
     const published = [...aggregates, ...singles];
     await fs.writeFile(HEALTH_ISSUES_PATH, JSON.stringify(published, null, 2) + '\n');
+    const unhealthyCount = issues.filter(({ status }) => status === 'stale' || status === 'broken').length;
     console.error(
-      `[health] ${issues.length} crawler(s) stale/broken (${aggregates.length} shared-cause group(s)):`,
+      `[health] ${unhealthyCount} crawler(s) stale/broken, ${issues.length - unhealthyCount} other alert(s) (${aggregates.length} shared-cause group(s)):`,
       published.map((i) => `${i.slug}(${i.status})`).join(', '),
     );
     process.exit(1);
@@ -1670,6 +1787,7 @@ export {
   inspectCorpusRecoveryBatch,
   inspectCorpusRecoveryCrawler,
   inspectCrawler,
+  inspectPreviousSummary,
   listCrawlerSlugs,
   nextCrawlerState,
   selectNewestCrawlerObservation,
@@ -1798,7 +1916,7 @@ export async function groupSharedFamilyIssues(issues, resolveFamily) {
       issue.status === 'advisory' ||
       !String(issue.reason ?? '').includes(`abortKind=${kind}`)
     ) continue;
-    if (kind === SUMMARY_MISSING_ABORT_KIND) {
+    if (kind === SUMMARY_MISSING_ABORT_KIND || kind === GENERATION_FAILED_ABORT_KIND) {
       const evidence = issue.summaryMissing;
       if (evidence?.membershipAttested !== true ||
           !isCrawlerCallerRepository(evidence.callerRepository) ||
@@ -1835,12 +1953,15 @@ export async function groupSharedFamilyIssues(issues, resolveFamily) {
 function buildSummaryMissingWaveIssue(title, members) {
   const sorted = [...members].sort((a, b) => a.slug.localeCompare(b.slug));
   const slugs = sorted.map(({ slug }) => slug);
-  const reason = `${slugs.length} crawler con abortKind=${SUMMARY_MISSING_ABORT_KIND} nella stessa ondata attestata dal ledger`;
+  const abortKind = sorted[0].abortKind;
+  const reason = `${slugs.length} crawler con abortKind=${abortKind} nella stessa ondata attestata dal ledger`;
   const body = [
     `<!-- crawler-health-wave-members:${JSON.stringify(slugs)} -->`,
     reason,
     '',
-    'Il ledger attesta i membri attesi e la finestra di pubblicazione. Le summary elencate mancano. La causa della mancata pubblicazione va accertata dai log di ciascun gruppo.',
+    abortKind === GENERATION_FAILED_ABORT_KIND
+      ? 'Il ledger attesta il fallimento delle esecuzioni elencate. I log dei gruppi riportano i dettagli.'
+      : 'Il ledger attesta i membri attesi e la finestra di pubblicazione. Le summary elencate mancano. La causa della mancata pubblicazione va accertata dai log di ciascun gruppo.',
     '',
     '## Crawler colpiti',
     '',
@@ -1855,7 +1976,7 @@ function buildSummaryMissingWaveIssue(title, members) {
     summaryMissingWave: true,
     slug: title,
     title,
-    abortKind: SUMMARY_MISSING_ABORT_KIND,
+    abortKind,
     members: slugs,
     status: sorted.some(({ status }) => status === 'broken') ? 'broken' : 'stale',
     reason,

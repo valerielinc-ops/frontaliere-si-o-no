@@ -50,7 +50,8 @@ function ledgerLine(checkedAt: string, callerRunId: string, schemaVersion = 2) {
     manifestDigest: `sha256:${'0'.repeat(64)}`,
     valid: false,
     reasons: ['wait_failed'],
-    ...(schemaVersion === 2 ? { expectedCrawlerIds: EXPECTED_MEMBERS } : {}),
+    ...(schemaVersion >= 2 ? { expectedCrawlerIds: EXPECTED_MEMBERS } : {}),
+    ...(schemaVersion === 3 ? { failedCrawlerIds: ['a-group'] } : {}),
   };
   return JSON.stringify({ ...payload, digest: digestDocument(payload) });
 }
@@ -173,7 +174,7 @@ describe('crawler health: a group member that exits without a summary', () => {
     expect(absent).toEqual([]);
   });
 
-  it('does not treat a summary after the latest generation as its publication', () => {
+  it('does not overwrite a summary newer than the latest generation', () => {
     const future = new Date(Date.parse(GEN_LATEST) + HOUR_MS).toISOString();
     const { absent } = applyGenerationSummaryAbsence(
       [
@@ -183,7 +184,7 @@ describe('crawler health: a group member that exits without a summary', () => {
       ],
       { groups: GROUPS, ledgerEntries: parseCrawlerGenerationLedger(LEDGER) },
     );
-    expect(absent.map((entry: { slug: string }) => entry.slug)).toEqual(['a-group', 'pictet']);
+    expect(absent.map((entry: { slug: string }) => entry.slug)).toEqual(['a-group']);
   });
 
   it('skips malformed ledger lines instead of failing the monitor', () => {
@@ -203,4 +204,29 @@ describe('crawler health: a group member that exits without a summary', () => {
     expect(winner).toBe(observation);
     expect(winner.lastFetchOutcome).toBeNull();
   });
+});
+
+it('uses the member failure attested by the ledger even without sibling summaries', () => {
+  const ledgerEntries = parseCrawlerGenerationLedger(ledgerLine(GEN_LATEST, '300', 3));
+  const { observations: next, absent } = applyGenerationSummaryAbsence([], {
+    groups: GROUPS,
+    ledgerEntries,
+  });
+
+  expect(absent).toEqual([{ slug: 'a-group', group: '11', checkedAt: GEN_LATEST, failed: true }]);
+  expect(nextCrawlerState(undefined, next[0], NOW_ISO, NOW_MS)).toMatchObject({
+    status: 'broken',
+    reason: expect.stringContaining('failed: crawler-group 11'),
+    state: { _lastObservedAbortKind: 'failed' },
+  });
+});
+
+it('lets a summary produced after an attested failure supersede the ledger', () => {
+  const recovered = summaryObs('a-group', at(1), 3);
+  const result = applyGenerationSummaryAbsence([recovered], {
+    groups: GROUPS,
+    ledgerEntries: parseCrawlerGenerationLedger(ledgerLine(GEN_LATEST, '300', 3)),
+  });
+
+  expect(result).toEqual({ observations: [recovered], absent: [] });
 });

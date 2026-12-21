@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T11:16:23.315Z",
+  "updatedAt": "2026-12-21T13:40:12.220Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -23901,7 +23901,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/8a5a86c7-5d55-4cec-a437-3274d386bc3a/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/8a5a86c7-5d55-4cec-a437-3274d386bc3a/apply",
-        "checkedAt": "2026-11-19T14:46:10.012Z",
+        "checkedAt": "2026-12-21T13:40:09.736Z",
         "stage": "Driver / Data Collector in Zweisimmen, Switzerland",
         "fields": [
           {
@@ -24281,13 +24281,13 @@
     "lever:engel-voelkers-746d369d82ae:9a9f1b6f5291": {
       "provider": "lever",
       "jobId": "engel-voelkers-746d369d82ae",
-      "jobSlug": "consultant-anlageimmobilien-mehrfamilienhauser-100-m-w-d-basel-nordwestschweiz-ev-basel-commercial-immobilien-ag-basel",
+      "jobSlug": "consulente-immobili-d-investimento-edifici-plurifamiliari-100-m-f-d-basilea-svizzera-nord-occidentale-ev-basel",
       "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/02b1b02a-d94f-4ad9-8ad2-47f602bb0ec6/apply",
       "snapshot": {
         "provider": "lever",
         "sourceUrl": "https://jobs.eu.lever.co/engelvoelkers/02b1b02a-d94f-4ad9-8ad2-47f602bb0ec6/apply",
         "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/02b1b02a-d94f-4ad9-8ad2-47f602bb0ec6/apply",
-        "checkedAt": "2026-11-20T14:26:27.777Z",
+        "checkedAt": "2026-12-21T13:40:07.844Z",
         "stage": "Consultant Anlageimmobilien / Mehrfamilienhäuser 100% (m/w/d) | Basel & Nordwestschweiz",
         "fields": [
           {
@@ -24332,13 +24332,13 @@
     "greenhouse:vaxcyte-31f5fba6f298:e94fa67d072e": {
       "provider": "greenhouse",
       "jobId": "vaxcyte-31f5fba6f298",
-      "jobSlug": "senior-bioprocess-engineer-proteins-vaxcyte-ch",
+      "jobSlug": "senior-bioprocess-ingegnere-proteins-vaxcyte-visp",
       "jobUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5481965008",
       "snapshot": {
         "provider": "greenhouse",
         "sourceUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5481965008",
         "jobUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5481965008",
-        "checkedAt": "2026-11-20T14:26:27.778Z",
+        "checkedAt": "2026-12-21T13:40:05.490Z",
         "stage": "Senior Bioprocess Engineer, Proteins",
         "fields": [
           {
@@ -24493,7 +24493,7 @@
         "provider": "teamtailor",
         "sourceUrl": "https://ckw.teamtailor.com/jobs/8763980-projektleiter-in-solar-w-m-d/applications/new",
         "jobUrl": "https://ckw.teamtailor.com/jobs/8763980-projektleiter-in-solar-w-m-d",
-        "checkedAt": "2026-11-20T14:26:27.758Z",
+        "checkedAt": "2026-12-21T13:40:07.846Z",
         "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
         "fields": [
           {
@@ -24594,13 +24594,13 @@
     "teamtailor:axpo-group-588c32c5b574:fc131d12e619": {
       "provider": "teamtailor",
       "jobId": "axpo-group-588c32c5b574",
-      "jobSlug": "netzwerk-architekt-in-w-m-d-b5d32ca8-1b37-458c-9c89-fd6d732bd9a0",
+      "jobSlug": "network-architect-m-f-d-axpo-systems-ag-lupfig",
       "jobUrl": "https://axposystemsag.teamtailor.com/jobs/8743968-netzwerk-architekt-in-w-m-d",
       "snapshot": {
         "provider": "teamtailor",
         "sourceUrl": "https://axposystemsag.teamtailor.com/jobs/8743968-netzwerk-architekt-in-w-m-d/applications/new",
         "jobUrl": "https://axposystemsag.teamtailor.com/jobs/8743968-netzwerk-architekt-in-w-m-d",
-        "checkedAt": "2026-11-20T14:26:29.947Z",
+        "checkedAt": "2026-12-21T13:40:09.877Z",
         "stage": "Diese Website verwendet Cookies, um Ihnen das beste Erlebnis bieten zu können.",
         "fields": [
           {
@@ -38465,6 +38465,576 @@
           }
         ]
       }
+    },
+    "lever:anybotics-1e66c8a83618:5fcd08459105": {
+      "provider": "lever",
+      "jobId": "anybotics-1e66c8a83618",
+      "jobSlug": "robotics-systems-ingegnere-mechanical-anybotics-zurich-switzerland",
+      "jobUrl": "https://jobs.lever.co/anybotics/430256dc-e9b8-4673-8ec4-b48b16cee5eb",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/anybotics/430256dc-e9b8-4673-8ec4-b48b16cee5eb/apply",
+        "jobUrl": "https://jobs.lever.co/anybotics/430256dc-e9b8-4673-8ec4-b48b16cee5eb",
+        "checkedAt": "2026-12-21T13:40:05.489Z",
+        "stage": "Robotics Systems Engineer (Mechanical)",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Other website",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Nationality",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Afghanistan",
+              "Albania",
+              "Algeria",
+              "Andorra",
+              "Angola",
+              "Antigua and Barbuda",
+              "Argentina",
+              "Armenia",
+              "Australia",
+              "Austria",
+              "Azerbaijan",
+              "Bahamas",
+              "Bahrain",
+              "Bangladesh",
+              "Barbados",
+              "Belarus",
+              "Belgium",
+              "Belize",
+              "Benin",
+              "Bhutan",
+              "Bolivia",
+              "Bosnia and Herzegovina",
+              "Botswana",
+              "Brazil",
+              "Brunei",
+              "Bulgaria",
+              "Burkina Faso",
+              "Burundi",
+              "Cabo Verde",
+              "Cambodia",
+              "Cameroon",
+              "Canada",
+              "Central African Republic",
+              "Chad",
+              "Chile",
+              "China",
+              "Colombia",
+              "Comoros",
+              "Congo (Congo-Brazzaville)"
+            ]
+          },
+          {
+            "label": "Work Permit",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "No Permit",
+              "B",
+              "C",
+              "L",
+              "Swiss Citizen"
+            ]
+          },
+          {
+            "label": "When are you able to start?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Upload Letter of Motivation",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Upload Reference Letters",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Upload Grade Transcript",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Other Uploads",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Yes, ANYbotics can contact me about future job opportunities for up to 2 years",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2884473:2278ff69fc09": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2884473",
+      "jobSlug": "fachmitarbeiter-in-arbeitssicherheit-gesundheitsschutz-brack-alltron-willisau",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/fachmitarbeiterin-arbeitssicherheit-gesundheitsschutz/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/fachmitarbeiterin-arbeitssicherheit-gesundheitsschutz/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/fachmitarbeiterin-arbeitssicherheit-gesundheitsschutz/c/new",
+        "checkedAt": "2026-12-21T13:40:05.488Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Hast du Einträge im Strafregister?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Beschreibe ein konkretes Projekt oder eine Massnahme, die du im Bereich Arbeitssicherheit und Gesundheitsschutz erfolgreich umgesetzt hast. Welche Herausforderung bestand, wie bist du vorgegangen und welches Ergebnis konntest du erzielen?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Verfügst du über eine abgeschlossene Ausbildung als Spezialist*in für Arbeitssicherheit und Gesundheitsschutz (ASGS) oder eine vergleichbare Qualifikation?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Vergleichbare Ausbildung",
+              "Nein"
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2884534:e9a7ccb11663": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2884534",
+      "jobSlug": "projektkoordinator-in-facility-management-brack-alltron-willisau",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/projektkoordinatorin-facility-management/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/projektkoordinatorin-facility-management/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/projektkoordinatorin-facility-management/c/new",
+        "checkedAt": "2026-12-21T13:40:07.784Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Hast du Einträge im Strafregister?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Beschreibe ein technisches Projekt, das du eigenständig umgesetzt hast. Welche Verantwortung hast du übernommen und welche Herausforderungen musstest du lösen?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "teamtailor:axpo-group-06b55753ea12:9546ae3eace4": {
+      "provider": "teamtailor",
+      "jobId": "axpo-group-06b55753ea12",
+      "jobSlug": "tecnico-a-di-servizio-solar-m-w-d-ckw-luzern",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8913438-servicetechniker-in-solar-w-m-d",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://ckw.teamtailor.com/jobs/8913438-servicetechniker-in-solar-w-m-d/applications/new",
+        "jobUrl": "https://ckw.teamtailor.com/jobs/8913438-servicetechniker-in-solar-w-m-d",
+        "checkedAt": "2026-12-21T13:40:05.470Z",
+        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
+        "fields": [
+          {
+            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Weiblich",
+              "Männlich",
+              "Divers"
+            ]
+          },
+          {
+            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "E-Mail der Person, die dich empfohlen hat:",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "E-Mail",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Telefon",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bewerbungsschreiben",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "teamtailor:axpo-group-f8f237865aa6:901fc85fa065": {
+      "provider": "teamtailor",
+      "jobId": "axpo-group-f8f237865aa6",
+      "jobSlug": "stv-responsabile-geschaftsstelle-elektro-emmenbrucke-m-w-d-ckw-emmen",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8916682-stv-leiter-in-geschaeftsstelle-elektro-emmenbruecke-w-m-d",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://ckw.teamtailor.com/jobs/8916682-stv-leiter-in-geschaeftsstelle-elektro-emmenbruecke-w-m-d/applications/new",
+        "jobUrl": "https://ckw.teamtailor.com/jobs/8916682-stv-leiter-in-geschaeftsstelle-elektro-emmenbruecke-w-m-d",
+        "checkedAt": "2026-12-21T13:40:05.579Z",
+        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
+        "fields": [
+          {
+            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "E-Mail der Person, die dich empfohlen hat:",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Verfügst du über eine Grundausbildung in Elektroinstallation (EFZ)?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "In welchem Land hast du deine Ausbildung in Elektro absolviert?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Schweiz",
+              "EU / EFTA",
+              "Ausserhalb Europa"
+            ]
+          },
+          {
+            "label": "Hast du eine Anerkennung deiner Ausbildung durch das ESTI erhalten?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "Mit welchem Geschlecht identifizierst du dich? Diese Frage ist freiwillig. Wir erheben diese Information, um die Geschlechterverteilung unter den Bewerbenden einzuschätzen, besser zu verstehen, welche Personen sich von unseren Stellenanzeig",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Frau",
+              "Mann",
+              "Nicht-binär",
+              "Andere Geschlechtsidentität",
+              "Keine Angabe (möchte ich nicht machen)"
+            ]
+          },
+          {
+            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Willst du noch etwas mitteilen?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "E-Mail",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Telefon",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bewerbungsschreiben",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -40086,10 +40656,10 @@
     "lever:tsmg-e684d37e5366:87adeb953f2f": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/8a5a86c7-5d55-4cec-a437-3274d386bc3a/apply",
-      "attemptedAt": "2026-12-20T11:16:15.042Z",
-      "nextAttemptAt": "2026-12-21T11:16:19.119Z",
-      "attemptCount": 3,
-      "outcome": "error"
+      "attemptedAt": "2026-12-21T13:40:09.736Z",
+      "nextAttemptAt": "2027-01-20T13:40:12.159Z",
+      "attemptCount": 4,
+      "outcome": "captured"
     },
     "lever:tsmg-e6915a873efe:2eda2b8040c5": {
       "provider": "lever",
@@ -40198,33 +40768,33 @@
     "lever:engel-voelkers-746d369d82ae:9a9f1b6f5291": {
       "provider": "lever",
       "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/02b1b02a-d94f-4ad9-8ad2-47f602bb0ec6/apply",
-      "attemptedAt": "2026-11-20T14:26:27.777Z",
-      "nextAttemptAt": "2026-12-20T14:26:29.947Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-21T13:40:07.844Z",
+      "nextAttemptAt": "2027-01-20T13:40:09.736Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "greenhouse:vaxcyte-31f5fba6f298:e94fa67d072e": {
       "provider": "greenhouse",
       "jobUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5481965008",
-      "attemptedAt": "2026-11-20T14:26:27.778Z",
-      "nextAttemptAt": "2026-12-20T14:26:29.958Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-21T13:40:05.490Z",
+      "nextAttemptAt": "2027-01-20T13:40:05.579Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "teamtailor:axpo-group-1a047844961c:b005e5c7bf63": {
       "provider": "teamtailor",
       "jobUrl": "https://ckw.teamtailor.com/jobs/8763980-projektleiter-in-solar-w-m-d",
-      "attemptedAt": "2026-11-20T14:26:27.758Z",
-      "nextAttemptAt": "2026-12-20T14:26:30.119Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-21T13:40:07.846Z",
+      "nextAttemptAt": "2027-01-20T13:40:09.973Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "teamtailor:axpo-group-588c32c5b574:fc131d12e619": {
       "provider": "teamtailor",
       "jobUrl": "https://axposystemsag.teamtailor.com/jobs/8743968-netzwerk-architekt-in-w-m-d",
-      "attemptedAt": "2026-11-20T14:26:29.947Z",
-      "nextAttemptAt": "2026-12-20T14:26:30.763Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-21T13:40:09.877Z",
+      "nextAttemptAt": "2027-01-20T13:40:12.217Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "workable:guess-europe-2d652c3a8d95:7a3f2a2cada6": {
@@ -41192,6 +41762,46 @@
       "jobUrl": "https://jobs.lever.co/EnergyVault/c9ddb64a-da54-4fc0-a9ac-c33f8815bb1f",
       "attemptedAt": "2026-12-20T11:16:07.939Z",
       "nextAttemptAt": "2027-01-19T11:16:15.042Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:anybotics-1e66c8a83618:5fcd08459105": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/anybotics/430256dc-e9b8-4673-8ec4-b48b16cee5eb",
+      "attemptedAt": "2026-12-21T13:40:05.489Z",
+      "nextAttemptAt": "2027-01-20T13:40:07.784Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2884473:2278ff69fc09": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/fachmitarbeiterin-arbeitssicherheit-gesundheitsschutz/c/new",
+      "attemptedAt": "2026-12-21T13:40:05.488Z",
+      "nextAttemptAt": "2027-01-20T13:40:07.844Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2884534:e9a7ccb11663": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/projektkoordinatorin-facility-management/c/new",
+      "attemptedAt": "2026-12-21T13:40:07.784Z",
+      "nextAttemptAt": "2027-01-20T13:40:07.844Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:axpo-group-06b55753ea12:9546ae3eace4": {
+      "provider": "teamtailor",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8913438-servicetechniker-in-solar-w-m-d",
+      "attemptedAt": "2026-12-21T13:40:05.470Z",
+      "nextAttemptAt": "2027-01-20T13:40:09.877Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:axpo-group-f8f237865aa6:901fc85fa065": {
+      "provider": "teamtailor",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8916682-stv-leiter-in-geschaeftsstelle-elektro-emmenbruecke-w-m-d",
+      "attemptedAt": "2026-12-21T13:40:05.579Z",
+      "nextAttemptAt": "2027-01-20T13:40:10.060Z",
       "attemptCount": 1,
       "outcome": "captured"
     }

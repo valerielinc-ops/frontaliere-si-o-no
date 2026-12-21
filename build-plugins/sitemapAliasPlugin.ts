@@ -59,6 +59,7 @@ import {
   shouldEmitLocale,
 } from './shared/localeEmitFilter';
 import { isApexNonFinalLoc } from './shared/edgeRedirectMembership';
+import { EXTERNALLY_SERVED_SITEMAP_FILES } from '../scripts/lib/externally-served-paths.mjs';
 
 /**
  * Filenames that must NEVER appear in the sitemap index itself:
@@ -252,6 +253,39 @@ export async function reconcileRemainingSitemapsWithDist(
     'static sitemap',
     { ...options, keepPresentNonHtmlFiles: true },
   );
+}
+
+/**
+ * The entries of `/sitemap.xml`: every sitemap discovered in `distDir`, plus
+ * the sitemaps the corpus publishes to R2 itself (EXTERNALLY_SERVED_SITEMAP_FILES,
+ * today `sitemap-articles-archive.xml`, `sitemap-blog.xml` and
+ * `sitemap-blog-ch.xml`) when dist/ has no copy.
+ *
+ * Those files list article pages this build does not serve, so the final
+ * dist-truth pass empties the local copy and deletes it. `discoverSitemapFiles`
+ * then never sees them, and the index stopped listing the two blog article
+ * sitemaps although the apex Worker serves them from R2 (EDGE_PUSHED_FILES).
+ * A copy still present in dist/ keeps its content-derived lastmod; an absent
+ * one is listed undated, because this build holds nothing that dates it.
+ *
+ * Every writer of the index calls this: the plugin's closeBundle,
+ * plateAuctionsPagesPlugin's closeBundle (it rewrites the index after adding
+ * its shards) and scripts/ci/reconcile-rehydrated-sitemaps.ts.
+ */
+export async function discoverSitemapIndexEntries(
+  distDir: string,
+  externallyServed: readonly string[] = EXTERNALLY_SERVED_SITEMAP_FILES,
+): Promise<DiscoveredSitemap[]> {
+  const discovered = await discoverSitemapFiles(distDir);
+  const listed = new Set(discovered.map((entry) => entry.file));
+  for (const file of externallyServed) {
+    if (listed.has(file) || EXCLUDED_SITEMAP_FILES.has(file) || !SITEMAP_FILE_PATTERN.test(file)) continue;
+    if (isApexNonFinalLoc(`${BASE_URL}/${file}`)) continue;
+    listed.add(file);
+    discovered.push({ file });
+  }
+  discovered.sort((a, b) => a.file.localeCompare(b.file));
+  return discovered;
 }
 
 /**
@@ -810,8 +844,9 @@ function buildSitemapAliasPlugin(rootDir: string): Plugin {
         //    the file stops being published and the edge redirects its URL.
         fs.rmSync(path.join(distDir, 'sitemap-index.xml'), { force: true });
 
-        // 4. Auto-discover all sitemap-*.xml in dist/ and regenerate the index
-        const discovered = await discoverSitemapFiles(distDir);
+        // 4. Auto-discover all sitemap-*.xml in dist/, add the corpus-published
+        //    article sitemaps the Worker serves from R2, and regenerate the index
+        const discovered = await discoverSitemapIndexEntries(distDir);
         const indexPath = path.join(distDir, 'sitemap.xml');
         const xml = buildSitemapIndexXml(discovered, BASE_URL);
         fs.writeFileSync(indexPath, xml, 'utf-8');

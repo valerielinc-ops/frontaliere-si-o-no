@@ -418,6 +418,8 @@ describe('committed sitemaps — the #5110 invariant, end to end', () => {
   it('recovers the alternates the defect removed from sitemap-pages.xml', () => {
     const { entries } = collectLocaleVariantEntries(sources, () => true);
     const before = countAnnotations(readSeeded('sitemap-pages.xml'));
+    // 945: the previous 940 annotations plus the five alternates for the
+    // apply-with-a-link landing added by #22121.
     // 940: the previous 900 annotations plus the eight new direct-employer and
     // spontaneous-application groups (8 × 5 reciprocal annotations).
     // The previous 900 annotations were the previous 895 annotations plus the five reciprocal annotations of
@@ -437,7 +439,7 @@ describe('committed sitemaps — the #5110 invariant, end to end', () => {
     // The tripwire is kept as an exact count on purpose — the committed sitemap
     // is a static file nothing rebuilds, so an UNEXPLAINED change to it is exactly
     // what this assertion exists to surface.
-    expect(before).toBe(940);
+    expect(before).toBe(945);
 
     const withoutBackfill = sanitizeSitemapHreflangReciprocity(seeded);
     const withBackfill = sanitizeSitemapHreflangReciprocity([
