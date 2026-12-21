@@ -49,7 +49,6 @@ import { assertByteSizeCeiling } from './assert-file-size-ceiling.mjs';
 import { readExpiredSliceRows, readExpiredSliceShards, writeExpiredSliceRows } from './expired-slice-store.mjs';
 import {
   activeJobEmittedRouteSlugsForLocale,
-  activeJobPersistedSlugForLocale,
 } from './active-job-route-slug.mjs';
 import {
   moveExpiredRouteCanton,
@@ -860,7 +859,6 @@ export function mergeExpiredRouteEvidence(
   try {
     transferSlugHistory(candidate, historical, source, {
       syncLegacy: false,
-      skipSelfCanonical: true,
       preserveAllExpiredRoutes: true,
     });
   } catch (error) {
@@ -1385,7 +1383,7 @@ function carryRemovedRoutesOntoLiveTwin(active, removed, source) {
       if (active[field]) candidate[field] = structuredClone(active[field]);
     }
     const before = localeRouteKeys(active, { expired: false });
-    transferSlugHistory(candidate, removed, source, { skipSelfCanonical: true });
+    transferSlugHistory(candidate, removed, source);
     const after = localeRouteKeys(candidate, { expired: false });
     const required = [...localeRouteKeys({ ...removed, expiredAt: undefined }, { expired: false }), ...before];
     if (!required.every((routeKey) => after.has(routeKey))) {
@@ -1717,7 +1715,6 @@ export function transferSlugHistory(
   source = 'reconcile-crawler-company-ownership',
   {
     syncLegacy = true,
-    skipSelfCanonical = false,
     preserveAllExpiredRoutes = false,
     allowDistinctRouteOwnership = false,
     preserveActivePaths = false,
@@ -1837,10 +1834,10 @@ export function transferSlugHistory(
     requiredRouteCantons.set(locale, cantons);
   }
   const add = (locale, slug, routeCanton = routeCantonForTransfer(locale, slug)) => {
-    const activeSlug = skipSelfCanonical
-      ? activeJobPersistedSlugForLocale(survivor, locale)
-      : survivor.slugByLocale?.[locale];
-    if (!slug || slug === activeSlug) return;
+    const activeRouteSlugs = new Set(
+      activeJobEmittedRouteSlugsForLocale(survivor, locale).map(({ slug: activeRouteSlug }) => activeRouteSlug),
+    );
+    if (!slug || activeRouteSlugs.has(slug)) return;
     if (preserveAllExpiredRoutes) {
       const flatLegacy = Array.isArray(survivor.previousSlugs)
         && survivor.previousSlugs.includes(slug);
