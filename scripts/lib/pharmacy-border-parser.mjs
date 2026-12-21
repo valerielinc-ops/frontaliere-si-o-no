@@ -820,7 +820,8 @@ export function buildItalianBorderRecords(rawRecords, { fetchedAt, asOf, osmElem
 }
 
 export function ticinoCivic(address) {
-  const civic = text(address).match(/(?:^|\s)(\d+)\s*([a-z])?$/i);
+  const streetAddress = text(address).replace(/\s*,?\s*(?:interno|int\.?)\s+\d+[a-z]?$/i, '');
+  const civic = streetAddress.match(/(?:^|\s)(\d+)\s*([a-z])?$/i);
   return civic ? (civic[1] + (civic[2] || '')).toLowerCase() : '';
 }
 
