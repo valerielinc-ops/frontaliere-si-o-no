@@ -107,7 +107,17 @@ describe('the table of the switches', () => {
       'DECISION_USE_PORTAL_PAGE',
       'JOB_ALERT_CANDIDATE_INDEX_MODE',
       'JOB_EMAIL_RANKING_IMPRESSIONS_MODE',
+      'SOCIAL_AI_LABEL_MODE',
+      'SOCIAL_EXPLAINER_THEME',
       'SOCIAL_EXPLAINER_VOICE_PROVIDER',
+      'SOCIAL_LONG_CUT_WEEKDAY',
+      'SOCIAL_TOKEN_REAUTH_MODE',
+      'SOCIAL_TOPIC_FEED_WEIGHT',
+      'SOCIAL_VIDEO_FACEBOOK_MODE',
+      'SOCIAL_VIDEO_LINKEDIN_MODE',
+      'SOCIAL_VIDEO_THREADS_MODE',
+      'SOCIAL_VIDEO_YOUTUBE_MODE',
+      'TIKTOK_STUDIO_BROWSER_INSIGHTS_APPROVED',
       'TIKTOK_VIDEO_CREATIVE_MODE',
     ].sort());
     for (const key of keys) expect((RC_TO_ENV as Record<string, string[]>)[key], key).toContain(key);
