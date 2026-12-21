@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises';
 import { gunzipSync } from 'node:zlib';
 import { boundedBody, openRangeRelay } from './overture.mjs';
 
@@ -10,6 +11,12 @@ export const MAX_TOTAL_METADATA_BYTES = 2 * 1024 ** 2;
 export const MAX_SHARDS_PER_CRAWL = 8;
 export const MAX_PARQUET_REQUESTS = 2 * MAX_SHARDS_PER_CRAWL * 4;
 export const MAX_DATA_RANGE_BYTES = 0;
+export const FULL_MAX_SHARDS = 600;
+export const FULL_MAX_RANGE_REQUESTS = FULL_MAX_SHARDS * 3;
+export const FULL_MAX_REQUESTS = 2_000;
+export const FULL_MAX_METADATA_BYTES = 32 * 1024 ** 2;
+export const FULL_MIN_REQUEST_INTERVAL_MS = 500;
+const FULL_USER_AGENT = 'FrontalieriTicino-Prospector-Metadata/1 (https://frontaliereticino.ch/)';
 
 const PROVIDERS = [
   'breezy.hr', 'greenhouse.io', 'lever.co', 'myworkdayjobs.com', 'myworkdaysite.com',
@@ -70,7 +77,9 @@ export function warcShards(manifest, crawl) {
   return paths.sort();
 }
 
-export async function selectCommonCrawlShards(signal, fetcher = fetch) {
+export async function selectCommonCrawlShards(signal, fetcher = fetch, {
+  onBytes = () => {}, limit = MAX_CATALOG_MANIFEST_BYTES,
+} = {}) {
   let catalogManifestBytes = 0;
   async function load(url) {
     const response = await fetcher(url, { redirect: 'error', signal });
@@ -78,8 +87,9 @@ export async function selectCommonCrawlShards(signal, fetcher = fetch) {
       await response.body?.cancel();
       throw new Error('Inventario Common Crawl: HTTP ' + response.status);
     }
-    const bytes = await boundedBody(response, MAX_CATALOG_MANIFEST_BYTES - catalogManifestBytes);
+    const bytes = await boundedBody(response, limit - catalogManifestBytes);
     catalogManifestBytes += bytes.length;
+    onBytes(bytes.length);
     return bytes;
   }
 
@@ -185,7 +195,7 @@ export async function readParquetMetadata(collections, {
         if (remaining < 13) throw new Error('Budget cumulativo metadati Parquet esaurito');
         const { bytes, fileBytes, footerBytes } = await readParquetFooter(relay.urls[offsets[crawlIndex] + position], signal, remaining);
         remaining -= bytes.length;
-        const { report, envelope } = await inspect(bytes);
+        const { report: { providerEstimates: _estimates, ...report }, envelope } = await inspect(bytes);
         for (const [domain, groupCount] of Object.entries(report.overlapByProvider)) {
           if (groupCount > 0) covered.add(domain);
         }
@@ -226,6 +236,9 @@ export function summarizeRowGroups(schema, groups, providers) {
   if (!compatible || !Array.isArray(groups) || !groups.length) throw new Error('Schema o gruppi Common Crawl incompatibili');
   const intervals = providers.flatMap(provider => provider.intervals);
   const overlapByProvider = Object.fromEntries(providers.map(provider => [provider.domain, 0]));
+  const providerEstimates = Object.fromEntries(providers.map(({ domain }) => [domain, {
+    overlapping: 0, unknown: 0, retainedAllColumns: 0, retainedProjectedColumns: 0,
+  }]));
   const statistics = { modern: 0, legacy: 0, legacyOnly: 0, agree: 0, differ: 0, exact: 0, inexact: 0, exactnessMissing: 0 };
   const summary = {
     groups: groups.length, excluded: 0, overlapping: 0, unknown: 0, projectionUnknown: 0,
@@ -256,6 +269,13 @@ export function summarizeRowGroups(schema, groups, providers) {
     const conflictingBounds = modern && legacy && (min !== legacy_min || max !== legacy_max);
     const bound = inexact || conflictingBounds || !projectionKnown ? null : modern;
     usable.push(bound);
+    for (const provider of providers) {
+      if (!provider.intervals.length || (bound && !intersects(provider.intervals, bound.lower, bound.upper))) continue;
+      const estimate = providerEstimates[provider.domain];
+      estimate[bound ? 'overlapping' : 'unknown']++;
+      estimate.retainedAllColumns += all;
+      estimate.retainedProjectedColumns += projectedEstimate;
+    }
     if (!bound) {
       summary.unknown++;
     } else if (intersects(intervals, bound.lower, bound.upper)) {
@@ -273,5 +293,151 @@ export function summarizeRowGroups(schema, groups, providers) {
   const rowGroupOrder = compareSampleOrder(usable);
   const envelope = summary.unknown === 0 && rowGroupOrder.overlapOrReverse === 0
     ? { lower: usable[0].lower, upper: usable.at(-1).upper } : null;
-  return { report: { schema, ...summary, statistics, rowGroupOrder, overlapByProvider }, envelope };
+  return { report: { schema, ...summary, statistics, rowGroupOrder, overlapByProvider, providerEstimates }, envelope };
+}
+
+
+class MetadataStop extends Error {}
+
+function parseContentRange(value) {
+  const match = /^bytes (\d+)-(\d+)\/(\d+)$/u.exec(value ?? '');
+  const range = match?.slice(1).map(Number);
+  if (!range?.every(Number.isSafeInteger)) throw new MetadataStop('content-range-invalid');
+  const [start, end, total] = range;
+  if (end < start || end >= total || total < 13) throw new MetadataStop('content-range-invalid');
+  return { start, end, total };
+}
+
+async function fullFooter(url, requestRange, availableBytes) {
+  async function get(range, count, expected = null) {
+    const response = await requestRange(url, range, count, expected?.etag);
+    try {
+      if (response.status !== 206) throw new MetadataStop('range-http-' + response.status);
+      if (response.headers.get('content-length') !== String(count)
+        || ![null, 'identity'].includes(response.headers.get('content-encoding'))) {
+        throw new MetadataStop('range-length-or-encoding');
+      }
+      const parsed = parseContentRange(response.headers.get('content-range'));
+      const etag = response.headers.get('etag');
+      if (!/^"[^"\x00-\x20\x7f]+"$/u.test(etag ?? '') || (expected && etag !== expected.etag)) {
+        throw new MetadataStop('etag-missing-or-changed');
+      }
+      const start = expected?.start ?? parsed.total - 8;
+      if (parsed.start !== start || parsed.end !== start + count - 1 || (expected && parsed.total !== expected.total)) {
+        throw new MetadataStop('range-offset-or-total-changed');
+      }
+      let body;
+      try {
+        body = await boundedBody(response, count);
+      } catch {
+        throw new MetadataStop('range-body-invalid');
+      }
+      if (body.length !== count) throw new MetadataStop('range-body-invalid');
+      return { body, etag, total: parsed.total };
+    } finally {
+      if (!response.bodyUsed) await response.body?.cancel();
+    }
+  }
+
+  const trailer = await get('bytes=-8', 8);
+  const footerBytes = trailer.body.readUInt32LE(0);
+  if (!trailer.body.subarray(4).equals(MAGIC) || footerBytes === 0 || footerBytes > trailer.total - 12) {
+    throw new MetadataStop('footer-invalid');
+  }
+  if (footerBytes + 4 > availableBytes()) throw new MetadataStop('metadata-byte-cap');
+  const { etag, total } = trailer;
+  const header = await get('bytes=0-3', 4, { etag, total, start: 0 });
+  if (!header.body.equals(MAGIC)) throw new MetadataStop('header-invalid');
+  const start = total - 8 - footerBytes;
+  const footer = await get('bytes=' + start + '-' + (total - 9), footerBytes, { etag, total, start });
+  return Buffer.concat([header.body, footer.body, trailer.body]);
+}
+
+function addCounters(destination, input) {
+  for (const [key, count] of Object.entries(input)) destination[key] = (destination[key] ?? 0) + count;
+}
+
+function aggregateFullShard(aggregate, report) {
+  for (const field of ['groups', 'excluded', 'overlapping', 'unknown', 'projectionUnknown']) aggregate[field] += report[field];
+  addCounters(aggregate.compressedBytes, report.compressedBytes);
+  addCounters(aggregate.statistics, report.statistics);
+  for (const [domain, estimate] of Object.entries(report.providerEstimates)) {
+    addCounters(aggregate.byProvider[domain] ??= {}, estimate);
+  }
+}
+
+export async function runFullMetadata({
+  signal, inspect, fetcher = fetch, intervalMs = FULL_MIN_REQUEST_INTERVAL_MS,
+  byteLimit = FULL_MAX_METADATA_BYTES,
+}) {
+  const summaries = [];
+  let plannedShards = null;
+  let validatedShards = 0;
+  let requests = 0;
+  let rangeRequests = 0;
+  let requestedRangeBytes = 0;
+  let catalogManifestBytes = 0;
+  let validatedMetadataRangeBytes = 0;
+  let lastRequest = -Infinity;
+  let stopReason = null;
+  const availableBytes = () => byteLimit - catalogManifestBytes - requestedRangeBytes;
+
+  async function request(url, options, bytes = 0) {
+    if (requests >= FULL_MAX_REQUESTS || (bytes > 0 && rangeRequests >= FULL_MAX_RANGE_REQUESTS)) {
+      throw new MetadataStop('metadata-request-cap');
+    }
+    if (bytes > availableBytes()) throw new MetadataStop('metadata-byte-cap');
+    const wait = intervalMs - (performance.now() - lastRequest);
+    if (wait > 0) await delay(Math.ceil(wait), undefined, { signal });
+    signal.throwIfAborted();
+    lastRequest = performance.now();
+    requests++;
+    if (bytes > 0) rangeRequests++;
+    requestedRangeBytes += bytes;
+    const headers = { ...options.headers, 'user-agent': FULL_USER_AGENT };
+    const response = await fetcher(url, { ...options, headers, redirect: 'error',
+      signal: AbortSignal.any([signal, AbortSignal.timeout(30_000)]) });
+    if ([403, 429, 503].includes(response.status)) {
+      await response.body?.cancel();
+      throw new MetadataStop('source-http-' + response.status);
+    }
+    return response;
+  }
+
+  try {
+    const inventory = await selectCommonCrawlShards(signal, request, {
+      onBytes: bytes => { catalogManifestBytes += bytes; }, limit: Math.min(byteLimit, MAX_CATALOG_MANIFEST_BYTES),
+    });
+    plannedShards = inventory.collections.reduce((total, collection) => total + collection.paths.length, 0);
+    for (const { crawl, manifest, paths } of inventory.collections) {
+      summaries.push({ crawl, manifest, plannedShards: paths.length, validatedShards: 0,
+        groups: 0, excluded: 0, overlapping: 0, unknown: 0, projectionUnknown: 0,
+        compressedBytes: {}, statistics: {}, byProvider: {} });
+    }
+    if (plannedShards > FULL_MAX_SHARDS) throw new MetadataStop('manifest-shard-cap');
+    for (const [index, { paths }] of inventory.collections.entries()) {
+      for (const path of paths) {
+        const bytes = await fullFooter(ARCHIVE + '/' + path, (url, range, count, etag) => request(url, {
+          headers: { range, 'accept-encoding': 'identity', ...(etag && { 'if-match': etag }) },
+        }, count), availableBytes);
+        let report;
+        try {
+          ({ report } = await inspect(bytes));
+        } catch {
+          throw new MetadataStop('duckdb-footer-decode');
+        }
+        aggregateFullShard(summaries[index], report);
+        validatedMetadataRangeBytes += bytes.length;
+        summaries[index].validatedShards++;
+        validatedShards++;
+      }
+    }
+  } catch (error) {
+    stopReason = signal.aborted ? 'duration-cap' : error instanceof MetadataStop ? error.message : 'catalog-or-source-error';
+  }
+
+  return { catalog: CATALOG, catalogManifestBytes, plannedShards, validatedShards, collections: summaries,
+    coverage: stopReason === null ? 'complete' : 'partial', stopReason,
+    metadataRange: { requests: rangeRequests, requestedBytes: requestedRangeBytes, validatedBytes: validatedMetadataRangeBytes },
+    totalRequests: requests, observedDataRangeBytes: 0 };
 }

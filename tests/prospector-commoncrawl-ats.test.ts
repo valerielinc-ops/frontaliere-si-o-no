@@ -2,7 +2,7 @@ import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import {
   compareSampleOrder, latestCrawls, nextSamplePosition, readParquetMetadata, registryCoverage,
-  selectCommonCrawlShards, stratifiedPositions, summarizeRowGroups, warcShards,
+  runFullMetadata, selectCommonCrawlShards, stratifiedPositions, summarizeRowGroups, warcShards,
 } from '../scripts/lib/prospector/sources/commoncrawl-ats.mjs';
 
 const recent = 'CC-MAIN-2026-51';
@@ -149,4 +149,87 @@ describe('Common Crawl ATS metadata', () => {
     expect(compareSampleOrder([samples[1].envelope, samples[0].envelope, null]))
       .toEqual({ orderedNonoverlap: 0, overlapOrReverse: 1, unknown: 1 });
   });
+
+  const fullRanges = ['bytes=-8', 'bytes=0-3', 'bytes=68-72'];
+  function fullFixture(mode = 'ok') {
+    const calls: Array<{ range: string | null; match: string | null }> = [];
+    const fetcher = async (resource: string | URL | Request, request?: RequestInit) => {
+      const url = String(resource);
+      const headers = new Headers(request?.headers);
+      expect(headers.get('user-agent')).toMatch(/FrontalieriTicino/);
+      const range = headers.get('range');
+      calls.push({ range, match: headers.get('if-match') });
+      if (url.endsWith('/collinfo.json')) return new Response(JSON.stringify(catalog));
+      if (url.endsWith('.gz')) {
+        const crawl = url.includes(recent) ? recent : prior;
+        const count = mode === 'too-many' && crawl === recent ? 600 : 1;
+        return new Response(gzipSync(Array.from({ length: count }, (_, n) =>
+          path(crawl, 'warc', String(n).padStart(5, '0'))).join('\n')));
+      }
+      if (mode === 'quota' && range === 'bytes=-8' && url.includes(prior)) return new Response(null, { status: 429 });
+      if (mode === 'http-200') return new Response(file);
+      expect(range).toBeTruthy();
+      const [start, end] = range === 'bytes=-8' ? [73, 80] : range!.slice(6).split('-').map(Number);
+      return new Response(file.subarray(start, mode === 'short-body' ? end : end + 1), {
+        status: 206,
+        headers: {
+          'content-length': String(end - start + 1),
+          'content-range': mode === 'bad-suffix' ? 'bytes 0-7/81' : `bytes ${start}-${end}/81`,
+          etag: mode === 'changed' && range === 'bytes=0-3' ? '"second"' : mode === 'weak' ? 'W/"first"' : '"first"',
+        },
+      });
+    };
+    const inspect = async (bytes: Buffer) => {
+      expect(bytes).toEqual(Buffer.concat([header, metadata, trailer]));
+      return { report: {
+        groups: 2, excluded: 0, overlapping: 1, unknown: 1, projectionUnknown: 0,
+        compressedBytes: { retainedProjectedColumns: 25 }, statistics: { modern: 1 },
+        providerEstimates: { 'refline.ch': { overlapping: 1, unknown: 1,
+          retainedAllColumns: 200, retainedProjectedColumns: 25 } },
+      } };
+    };
+    return { calls, options: { signal: AbortSignal.timeout(5000), fetcher, inspect, intervalMs: 0 } };
+  }
+
+  it('validates every shard with three reads and fixed ETag, aggregating by crawl and provider', async () => {
+    const { options, calls } = fullFixture();
+    const result = await runFullMetadata(options);
+    expect(calls.map(({ range }) => range)).toEqual([null, null, null, ...fullRanges, ...fullRanges]);
+    expect(calls.slice(3).map(({ match }) => match)).toEqual([null, '"first"', '"first"', null, '"first"', '"first"']);
+    expect(result).toMatchObject({
+      coverage: 'complete', plannedShards: 2, validatedShards: 2, observedDataRangeBytes: 0,
+      metadataRange: { requests: 6, requestedBytes: 34, validatedBytes: 34 }, totalRequests: 9,
+    });
+    expect(result.collections[0]).toMatchObject({ groups: 2, byProvider: {
+      'refline.ch': { overlapping: 1, unknown: 1, retainedProjectedColumns: 25 },
+    } });
+  });
+
+  it.each([
+    ['changed', 'etag-missing-or-changed', 2],
+    ['weak', 'etag-missing-or-changed', 1],
+    ['bad-suffix', 'range-offset-or-total-changed', 1],
+    ['short-body', 'range-body-invalid', 1],
+    ['http-200', 'range-http-200', 1],
+    ['quota', 'source-http-429', 4],
+  ] as const)('stops %s without retry and reports partial coverage', async (mode, stopReason, count) => {
+    const { options } = fullFixture(mode);
+    const result = await runFullMetadata(options);
+    expect(result).toMatchObject({ coverage: 'partial', stopReason, plannedShards: 2,
+      validatedShards: mode === 'quota' ? 1 : 0, metadataRange: { requests: count }, observedDataRangeBytes: 0 });
+  });
+
+  it('enforces manifest and combined metadata limits before reading an unbudgeted footer', async () => {
+    const oversized = fullFixture('too-many');
+    const manifest = await runFullMetadata(oversized.options);
+    expect(manifest).toMatchObject({ coverage: 'partial', stopReason: 'manifest-shard-cap', plannedShards: 601,
+      validatedShards: 0, metadataRange: { requests: 0 } });
+    const limited = fullFixture();
+    const full = await runFullMetadata(limited.options);
+    const short = fullFixture();
+    const bounded = await runFullMetadata({ ...short.options, byteLimit: full.catalogManifestBytes + 16 });
+    expect(bounded).toMatchObject({ coverage: 'partial', stopReason: 'metadata-byte-cap', plannedShards: 2,
+      validatedShards: 0, metadataRange: { requests: 1, requestedBytes: 8 } });
+  });
+
 });
