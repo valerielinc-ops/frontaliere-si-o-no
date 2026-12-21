@@ -1,5 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { buildDirection, buildRoutingDataset } from '../scripts/build-border-routing-geometry.mjs';
+import { borderCrossings } from '../data/borderCrossings';
+import { slugifyCrossingName } from '../services/borderCrossingSlug';
 
 // OSM sintetico per il test. Nessun punto della fixture è destinato al dataset.
 function fixture() {
@@ -90,4 +94,109 @@ describe('buildRoutingDataset', () => {
     expect(() => buildRoutingDataset(catalogue, fixture(), { [key]: { ...decision, toSwitzerland: [[101, 1]] } }))
       .toThrow('Punti non ammessi');
   });
+});
+
+
+function roundaboutFixture() {
+  return {
+    ...fixture(),
+    roads: {
+      21: [1, { highway: 'primary' }, [1, 202], [[8.5, 45.975], [8.5, 45.994]]],
+      22: [4, { highway: 'primary', junction: 'roundabout' }, [200, 201, 202, 203, 200],
+        [[8.5, 45.996], [8.498, 45.995], [8.5, 45.994], [8.502, 45.995], [8.5, 45.996]]],
+      23: [1, { highway: 'primary' }, [200, 204], [[8.5, 45.996], [8.5, 46.015]]],
+    },
+  };
+}
+
+describe('Archi delle rotatorie', () => {
+  const chain = [[21, 1], [22, 1, 202, 200], [23, 1]];
+
+  it('segue l’ordine dei nodi anche attraversando l’inizio dell’anello', () => {
+    expect(buildDirection(roundaboutFixture(), chain, true)).toMatchObject({
+      border: [8.5, 46],
+      ways: [
+        { id: 21, version: 1, orientation: 1 },
+        { id: 22, version: 4, orientation: 1, entryNode: 202, exitNode: 200 },
+        { id: 23, version: 1, orientation: 1 },
+      ],
+    });
+  });
+
+  it('rifiuta il senso vietato e un ingresso fuori connessione', () => {
+    const snapshot = roundaboutFixture();
+    expect(() => buildDirection(snapshot, [[21, 1], [22, -1, 202, 200], [23, 1]], true)).toThrow('Senso o accesso');
+    expect(() => buildDirection(snapshot, [[21, 1], [22, 1, 201, 200], [23, 1]], true)).toThrow('non connessa');
+  });
+
+  it('controlla le barriere sui nodi attraversati e le restrizioni via-way', () => {
+    const snapshot = roundaboutFixture();
+    expect(() => buildDirection({ ...snapshot, barriers: { 203: { barrier: 'bollard' } } }, chain, true))
+      .toThrow('Accesso auto da verificare al nodo 203');
+    expect(() => buildDirection({ ...snapshot, restrictions: [
+      [41, { restriction: 'no_right_turn' }, [['w', 21, 'from'], ['w', 22, 'via'], ['w', 23, 'to']]],
+    ] }, chain, true)).toThrow('Restrizione via-way 41');
+  });
+});
+
+describe('Identità geografica del catalogo', () => {
+  const reference = { slug: 'un-valico', canton: 'TI', lat: 46, lng: 8.5 };
+  const selected = { evidence: 'Way dei due sensi nel valico sintetico', manualReview: true,
+    toSwitzerland: [[101, 1]], fromSwitzerland: [[102, 1]] };
+
+  it('rifiuta una coppia altrimenti valida assegnata al valico sbagliato', () => {
+    const selection = { [reference.slug]: selected };
+    expect(buildRoutingDataset([reference], fixture(), selection).records[reference.slug])
+      .toMatchObject({ status: 'verified', method: 'manual' });
+    expect(() => buildRoutingDataset([{ ...reference, lng: 8.52 }], fixture(), selection))
+      .toThrow('Punto di confine incoerente');
+  });
+
+  it('rifiuta due checkpoint di confine troppo lontani tra loro', () => {
+    const snapshot = fixture();
+    snapshot.roads[102][3] = [[8.502, 46.015], [8.502, 46], [8.502, 45.985]];
+    expect(() => buildRoutingDataset([reference], snapshot, { [reference.slug]: selected }))
+      .toThrow('Punto di confine incoerente');
+  });
+
+  it('richiede il nome OSM esatto per un abbinamento algoritmico', () => {
+    const snapshot = fixture();
+    Object.assign(snapshot.roads[101][1], { name: 'Via del Confine' });
+    Object.assign(snapshot.roads[102][1], { name: 'Via del Confine' });
+    const crossing = { ...reference, canton: 'GR', name: 'Borgo – Paese, Via del Confine' };
+    const review = { [reference.slug]: { ...selected, manualReview: false, identityWays: [101, 102] } };
+    expect(buildRoutingDataset([crossing], snapshot, review).records[reference.slug])
+      .toMatchObject({ status: 'verified', method: 'algorithmic' });
+    expect(() => buildRoutingDataset([{ ...crossing, name: 'Borgo – Paese, Via del Ponte' }], snapshot, review))
+      .toThrow('Nome OSM non corroborato');
+  });
+
+  it('distingue i candidati e li mantiene privi di coordinate', () => {
+    const decision = { evidence: 'Way trovate, identità da verificare', reason: 'da-verificare',
+      manualReview: true, candidate: true };
+    expect(buildRoutingDataset([reference], fixture(), { [reference.slug]: decision }).records[reference.slug])
+      .toEqual({ status: 'candidate', reason: 'da-verificare', evidence: decision.evidence, manualReview: true });
+  });
+});
+
+it('riproduce il dataset V4 dai soli dati OSM archiviati e dalle decisioni', () => {
+  const snapshot = JSON.parse(gunzipSync(readFileSync(new URL(
+    './fixtures/border-routing-geometry-v4.osm.json.gz', import.meta.url,
+  ))).toString('utf8'));
+  const review = JSON.parse(readFileSync(new URL('../data/border-routing-geometry-review.json', import.meta.url), 'utf8'));
+  const expected = readFileSync(new URL('../data/border-routing-geometry.json', import.meta.url), 'utf8');
+  const catalogue = borderCrossings.map(({ name, canton, lng, lat }) => ({ slug: slugifyCrossingName(name), name, canton, lng, lat }));
+  const dataset = buildRoutingDataset(catalogue, snapshot, review);
+  expect(dataset.source).toMatchObject({
+    attribution: snapshot.attribution, licence: 'ODbL-1.0', attributionUrl: snapshot.attributionUrl,
+  });
+  expect(`${JSON.stringify(dataset, null, 2)}\n`).toBe(expected);
+  const rows = Object.values(dataset.records);
+  expect(rows.filter(row => row.status === 'verified' && row.method === 'manual')).toHaveLength(11);
+  expect(rows.filter(row => row.status === 'verified' && row.method === 'algorithmic')).toHaveLength(5);
+  expect(rows.filter(row => row.status === 'candidate')).toHaveLength(28);
+  expect(rows.filter(row => row.status === 'unavailable')).toHaveLength(116);
+  expect(rows.filter(row => row.manualReview)).toHaveLength(26);
+  expect(rows.filter(row => row.status !== 'verified' && ('toSwitzerland' in row || 'fromSwitzerland' in row)))
+    .toHaveLength(0);
 });
