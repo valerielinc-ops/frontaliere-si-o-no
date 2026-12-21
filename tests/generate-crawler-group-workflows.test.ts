@@ -2638,7 +2638,12 @@ describe('cross-repo crawler execution artifacts', () => {
     );
     expect(importClosure).toContain('scripts/lib/job-identity.mjs');
     expect(importClosure).toContain('scripts/lib/stable-stringify.mjs');
-    const requiredPaths = [...importClosure, 'scripts/ci/crawler-generation-roster.json'].sort();
+    const requiredPaths = [
+      ...importClosure,
+      'build-plugins/shared/cantonResolvers.mjs',
+      'data/canton-url-slugs.json',
+      'scripts/ci/crawler-generation-roster.json',
+    ].sort();
 
     for (const jobId of ['sentinel', 'observe_event', 'reconcile_scheduled']) {
       const checkout = doc.jobs[jobId].steps.find(

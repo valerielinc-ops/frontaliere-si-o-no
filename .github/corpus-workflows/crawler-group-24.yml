@@ -2,6 +2,9 @@
 # - functions/src/githubApiHeaders.js
 # - scripts/crawler-group-generation-finalizer.mjs
 # - scripts/lib/accumulator-byte-floor-guard.mjs
+# - scripts/lib/ai-meta-response.mjs
+# - scripts/lib/ai-output-fidelity.mjs
+# - scripts/lib/atomic-shard-write.mjs
 # - scripts/lib/atomic-write-json.mjs
 # - scripts/lib/bounded-response-body.mjs
 # - scripts/lib/canonical-json-digest.mjs
@@ -13,22 +16,38 @@
 # - scripts/lib/crawler-generation-token.mjs
 # - scripts/lib/crawler-grace-policy.mjs
 # - scripts/lib/crawler-location-config.mjs
+# - scripts/lib/crawler-previous-run-slice.mjs
 # - scripts/lib/crawler-slice-integrity.mjs
+# - scripts/lib/decode-html-entities.mjs
 # - scripts/lib/detail-failure-reuse-policy.mjs
 # - scripts/lib/global-data-pipeline-lease.mjs
 # - scripts/lib/is-invoked-directly.mjs
 # - scripts/lib/job-identity.mjs
+# - scripts/lib/job-locale-core.mjs
 # - scripts/lib/job-match-key.mjs
+# - scripts/lib/job-title-source-locale.mjs
 # - scripts/lib/job-url-key.mjs
+# - scripts/lib/jobBoardCompanyHubPath.mjs
+# - scripts/lib/jobBoardSectionPrefixes.mjs
 # - scripts/lib/locale-map-diff.mjs
+# - scripts/lib/offensive-term-guard.mjs
 # - scripts/lib/prospector/country-inventory.mjs
+# - scripts/lib/prospector/entities.mjs
+# - scripts/lib/published-slug-stability.mjs
+# - scripts/lib/read-large-json.mjs
+# - scripts/lib/regenerate-slugs-helpers.mjs
+# - scripts/lib/repair-mojibake.mjs
 # - scripts/lib/slug-history-journal.mjs
 # - scripts/lib/slug-preservation-guard.mjs
+# - scripts/lib/slug-truncate.mjs
 # - scripts/lib/source-relay-admission.mjs
 # - scripts/lib/source-relay-fetch.mjs
 # - scripts/lib/stable-stringify.mjs
 # - scripts/lib/target-swiss-locations.mjs
 # - scripts/lib/transient-fetch.mjs
+# - scripts/lib/translation-publication-hold.mjs
+# - scripts/lib/translation-quality.mjs
+# - scripts/lib/url-first-seen-store.mjs
 name: Crawler Group 24 (sparse cross-repo execution)
 run-name: crawler-generation-${{ inputs.generation_token || format('{0}-{1}', github.run_id, github.run_attempt) }}-group-24
 on:

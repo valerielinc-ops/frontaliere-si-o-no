@@ -26,6 +26,7 @@ function rittmeyerCase(expiredAt: string) {
     company: 'Rittmeyer AG',
     companyKey: 'rittmeyer-ag',
     location: 'Camorino',
+    canton: 'TI',
     expiredAt,
     slugByLocale: {
       it: 'sales-project-engineer-a-ticino-rittmeyer-ag-tessin',
@@ -44,6 +45,7 @@ function rittmeyerCase(expiredAt: string) {
     company: 'Rittmeyer AG',
     companyKey: 'rittmeyer-ag',
     location: 'Camorino',
+    canton: 'TI',
     expiredAt,
     slugByLocale: {
       it: 'apprendistato-come-fachfrau-fachmann-gesundheit-e-cfc-vitrea-gesundheit-tschugg',
@@ -129,6 +131,6 @@ describe('collapseDuplicateRouteEntries identity guard', () => {
 
     expect(result.collapsed).toBe(1);
     expect(result.entries).toHaveLength(1);
-    expect(localeRouteKeys(result.entries[0]).has(`it:${salesProjectEngineer.slug}`)).toBe(true);
+    expect(localeRouteKeys(result.entries[0]).has(`/cerca-lavoro-ticino/${salesProjectEngineer.slug}`)).toBe(true);
   });
 });
