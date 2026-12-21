@@ -111,6 +111,30 @@ describe('job intent landings', () => {
     expect(matchesJobIntent(job({ description: negative }), 'weekend')).toBe(false);
   });
 
+  it.each([
+    'Non è richiesta disponibilità a lavorare il sabato e la domenica.',
+    'Orari di lavoro: da lunedì a venerdì, sabato escluso.',
+    'Lavoro a turni dal lunedì al venerdì, sabato e domenica riservati al tempo libero del dipendente.',
+    'The role never requires working on Saturdays or Sundays.',
+    'Saturday and Sunday shifts are entirely optional.',
+    'Travail du lundi au vendredi, samedi exclu.',
+    'Festival de la ville le dimanche : service de restauration pour les visiteurs.',
+    'Es ist keine Bereitschaft zur Arbeit am Samstag oder Sonntag erforderlich.',
+    'Arbeitszeiten: Montag bis Freitag, Samstag ausgenommen.',
+    'Samstags- und Sonntagsschichten sind freiwillig.',
+  ])('excludes explicitly unrequired, optional or unrelated weekend work: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
+  it.each([
+    'Disponibilità al lavoro nei fine settimana senza esperienza richiesta.',
+    'Weekend shifts required; no experience needed.',
+    'Arbeit am Samstag auch ohne Berufserfahrung möglich.',
+    'Disponibilité le week-end, sans expérience préalable.',
+  ])('keeps explicit weekend work alongside an experience waiver: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
   it('uses the same five active, distinct Ticino jobs in its feed and related links', () => {
     const now = new Date();
     const dates = (days: number) => new Date(now.getTime() + days * 86_400_000).toISOString();
@@ -126,6 +150,7 @@ describe('job intent landings', () => {
       ...scenario,
       weekendJobs[0],
       job({ ...last, id: 'outside-ti', canton: 'GR', location: 'Chur' }),
+      job({ id: 'weekday-only', slug: 'weekday-only', description: 'Orari di lavoro: da lunedì a venerdì, sabato escluso.' }),
     ].filter((listing) => activeJobDetailInventoryExclusionReason(listing) === null));
     const options = {
       locale: 'it' as const,

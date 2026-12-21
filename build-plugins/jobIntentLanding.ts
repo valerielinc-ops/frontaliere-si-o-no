@@ -188,27 +188,34 @@ const INTENT_COPY: Record<JobIntentKey, Record<JobLandingLocale, IntentCopy>> = 
 const WEEKEND_DAYS = /\b(?:week[ -]?ends?|fine settimana|sabat[oi]|domenic(?:a|he|ale|ali)|saturdays?|sundays?|wochenend(?:e[ns]?)?|samstag(?:s|en)?|sonntag(?:s|en)?|samedis?|dimanches?)\b/g;
 const WEEKEND_WORK = /\b(?:lavor(?:o|are|ando)|turn[oi]|disponibilita|work(?:ing)?|shifts?|availability|available|arbeit(?:en)?|schicht(?:en)?|einsatz(?:e)?|bereitschaft|travail(?:ler)?|services?|disponibilite|disponible)\b/g;
 const WEEKEND_COMPOUND_WORK = /\bwochenend(?:arbeit|dienst(?:e)?|schicht(?:en)?|einsatz)\b/;
-const WEEKEND_OTHER_CONTEXT = /\b(?:non|nessun[oa]?|senza|liber[oi]|riposo|chius[oi]|apert[oi]|apertura|event[oi]|no|not|without|off|free|closed|opening|open(?:ing)? hours|events?|kein(?:e[nsrm]?)?|nicht|ohne|frei(?:e[nsrm]?)?|geschlossen|geoffnet|offnungszeiten|veranstaltung(?:en)?|pas|sans|repos|libres?|ferme(?:e|s|es)?|ouvert(?:e|s|es)?|ouverture|evenement(?:s)?)\b/;
+const EXPERIENCE_EXCEPTION = /\b(?:senza (?:alcuna )?esperienza|(?:without (?:any )?|no )experience|ohne (?:jegliche )?(?:berufs)?erfahrung|sans (?:aucune )?experience)\b/g;
+const WEEKEND_EXCLUDED_CONTEXT = /\b(?:non|nessun[oa]?|senza|mai|esclus[oaie]|facoltativ[oaie]|liber[oi]|riposo|tempo libero|chius[oi]|apert[oi]|apertura|event[oi]|no|not|never|without|off|free|leisure|excluded|optional|closed|opening|open hours|events?|festival|kein(?:e[nsrm]?)?|nicht|nie|ohne|ausgeschlossen|ausgenommen|freiwillig|frei(?:e[nsrm]?)?|freizeit|geschlossen|geoffnet|offnungszeiten|veranstaltung(?:en)?|pas|jamais|sans|exclu(?:e|s|es)?|facultati(?:f|ve)s?|repos|temps libre|libres?|ferme(?:e|s|es)?|ouvert(?:e|s|es)?|ouverture|evenement(?:s)?)\b/;
+const WEEKEND_SIGNAL_DISTANCE = 55;
+const WEEKEND_CONTEXT_DISTANCE = 80;
+
+function matchesWeekendClause(clause: string): boolean {
+  // An experience waiver does not waive the weekend requirement. Preserve
+  // other exclusions and check them once per day, before considering signals.
+  const text = clause.replace(EXPERIENCE_EXCEPTION, ' ');
+  const signals = [...text.matchAll(WEEKEND_WORK)];
+  if (WEEKEND_COMPOUND_WORK.test(text) && !WEEKEND_EXCLUDED_CONTEXT.test(text)) return true;
+  return [...text.matchAll(WEEKEND_DAYS)].some((day) => {
+    const dayEnd = day.index + day[0].length;
+    const context = text.slice(Math.max(0, day.index - WEEKEND_CONTEXT_DISTANCE), dayEnd + WEEKEND_CONTEXT_DISTANCE);
+    if (WEEKEND_EXCLUDED_CONTEXT.test(context)) return false;
+    return signals.some((signal) => {
+      const signalEnd = signal.index + signal[0].length;
+      const distance = Math.max(day.index - signalEnd, signal.index - dayEnd, 0);
+      return distance <= WEEKEND_SIGNAL_DISTANCE;
+    });
+  });
+}
 
 function matchesWeekendWork(job: JobLike): boolean {
   return [job.title, job.description, job.requirements].flat().some((field) => {
     if (typeof field !== 'string') return false;
     const text = field.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-    return text.split(/[.!?;\r\n•]+|\b(?:ma|but|aber|mais)\b/).some((clause) => {
-      if (WEEKEND_COMPOUND_WORK.test(clause) && !WEEKEND_OTHER_CONTEXT.test(clause)) return true;
-      for (const day of clause.matchAll(WEEKEND_DAYS)) {
-        const dayEnd = day.index + day[0].length;
-        for (const signal of clause.matchAll(WEEKEND_WORK)) {
-          const signalEnd = signal.index + signal[0].length;
-          const distance = Math.max(day.index - signalEnd, signal.index - dayEnd, 0);
-          if (distance > 55) continue;
-          const start = Math.max(0, Math.min(day.index, signal.index) - 24);
-          const end = Math.max(dayEnd, signalEnd) + 24;
-          if (!WEEKEND_OTHER_CONTEXT.test(clause.slice(start, end))) return true;
-        }
-      }
-      return false;
-    });
+    return text.split(/[.!?;\r\n•]+|\b(?:ma|but|aber|mais)\b/).some(matchesWeekendClause);
   });
 }
 
