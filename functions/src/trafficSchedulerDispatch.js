@@ -31,12 +31,16 @@ export async function dispatchTrafficScheduler({
   const nominal = scheduledAt != null && slot.getTime() <= dispatchTime
     ? latestTrafficCollectionSlotAtOrBefore(slot)
     : null;
-  const shadowSlot = trafficShadowSlot(nominal?.toISOString(), dispatchTime);
-  if (shadowSlot) {
-    const shadow = await Promise.resolve().then(readShadowConfig).catch(() => null);
-    if (shadow?.enabled === true && shadow.tileCap > 0 && trafficShadowSlot(shadowSlot, now())) {
-      payload.inputs = { shadow_slot_utc: shadowSlot };
+  if (nominal) {
+    const collectionSlot = nominal.toISOString();
+    const inputs = { collection_slot_utc: collectionSlot };
+    if (trafficShadowSlot(collectionSlot, dispatchTime)) {
+      const shadow = await Promise.resolve().then(readShadowConfig).catch(() => null);
+      if (shadow?.enabled === true && shadow.tileCap > 0 && trafficShadowSlot(collectionSlot, now())) {
+        inputs.shadow_slot_utc = collectionSlot;
+      }
     }
+    payload.inputs = inputs;
   }
 
   const response = await fetchImpl(
