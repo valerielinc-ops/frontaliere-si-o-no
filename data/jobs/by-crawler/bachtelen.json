@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bachtelen",
-  "assembledAt": "2026-12-20T23:01:25.174Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T21:18:32.612Z",
+  "runId": "179788682629964780",
   "jobs": [
     {
       "id": "bachtelen-696d214df72c",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "educatore-trice-sociale-sup-sss-80-stiftung-bachtelen-grenchen-1ae8c8ced1",
         "en": "social-pedagogue-fh-hf-80-stiftung-bachtelen-grenchen",
-        "de": "sozialpadagog-in-fh-hf-80-stiftung-bachtelen-grenchen",
+        "de": "sozialpadagog-in-fh-hf-80-bachtelen-grenchen",
         "fr": "educateur-trice-social-e-hes-es-80-stiftung-bachtelen-grenchen"
       },
       "company": "Stiftung Bachtelen",
@@ -35,7 +35,7 @@
       "url": "https://www.bachtelen.ch/stelle/sozialpaedagoge-sozialpaedagogin-fh-hf-80/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.034Z",
+      "crawledAt": "2026-12-21T21:18:23.598Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -56,7 +56,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "sozialpadagog-in-fh-hf-80-bachtelen-grenchen"
+          "sozialpadagog-in-fh-hf-80-stiftung-bachtelen-grenchen"
         ],
         "it": [
           "sozialpadagog-in-fh-hf-80-bachtelen-grenchen",
@@ -65,7 +65,8 @@
       },
       "previousSlugs": [
         "sozialpadagog-in-fh-hf-80-bachtelen-grenchen",
-        "educatore-trice-sociale-sup-sss-80-stiftung-bachtelen-grenchen"
+        "educatore-trice-sociale-sup-sss-80-stiftung-bachtelen-grenchen",
+        "sozialpadagog-in-fh-hf-80-stiftung-bachtelen-grenchen"
       ],
       "firstSeenAt": "2026-09-21T16:15:14.629Z",
       "salaryMin": 58400,
@@ -83,7 +84,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.034Z",
+      "validThrough": "2027-01-20T21:18:23.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +119,7 @@
       "url": "https://www.bachtelen.ch/stelle/fachangestellter-betreuung-kindheit-sozialpaedagogin-40-60/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.032Z",
+      "crawledAt": "2026-12-21T21:18:23.594Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -173,7 +174,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.032Z",
+      "validThrough": "2027-01-20T21:18:23.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +208,7 @@
       "url": "https://www.bachtelen.ch/stelle/heilpaedagogen-heilpaedagoginnen-resp-lehrpersonen-60-100/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.031Z",
+      "crawledAt": "2026-12-21T21:18:23.591Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -267,7 +268,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.031Z",
+      "validThrough": "2027-01-20T21:18:23.591Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -302,7 +303,7 @@
       "url": "https://www.bachtelen.ch/stelle/praktikantinnen-schulsozialpaedagogik-70/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.029Z",
+      "crawledAt": "2026-12-21T21:18:23.588Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -351,7 +352,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.029Z",
+      "validThrough": "2027-01-20T21:18:23.588Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -386,7 +387,7 @@
       "url": "https://www.bachtelen.ch/stelle/fruehlogopaedin-fruehlogopaede-50-70/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.028Z",
+      "crawledAt": "2026-12-21T21:18:23.585Z",
       "addressLocality": "Solothurn und Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -435,7 +436,7 @@
       },
       "streetAddress": "Solothurn und Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.028Z",
+      "validThrough": "2027-01-20T21:18:23.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -470,7 +471,7 @@
       "url": "https://www.bachtelen.ch/stelle/schulischer-heilpaedagogin-resp-lehrperson-einer-zyklusdurchmischten-klasse-zyklus-1-und-2/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.026Z",
+      "crawledAt": "2026-12-21T21:18:23.582Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -521,7 +522,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.026Z",
+      "validThrough": "2027-01-20T21:18:23.582Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -556,7 +557,7 @@
       "url": "https://www.bachtelen.ch/stelle/schulischer-heilpaedagogin-resp-lehrperson/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.024Z",
+      "crawledAt": "2026-12-21T21:18:23.579Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -605,7 +606,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.024Z",
+      "validThrough": "2027-01-20T21:18:23.579Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -639,7 +640,7 @@
       "url": "https://www.bachtelen.ch/stelle/paedagogische-fachperson-80-100/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.022Z",
+      "crawledAt": "2026-12-21T21:18:23.575Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -694,7 +695,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T23:01:17.022Z",
+      "validThrough": "2027-02-10T21:18:23.575Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -728,7 +729,7 @@
       "url": "https://www.bachtelen.ch/stelle/miterzieherin-und-verantwortlicher-schuelertransport-40/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.020Z",
+      "crawledAt": "2026-12-21T21:18:23.566Z",
       "addressLocality": "Lommiswil",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -784,7 +785,7 @@
       },
       "streetAddress": "Lommiswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T23:01:17.020Z",
+      "validThrough": "2027-02-10T21:18:23.566Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -818,7 +819,7 @@
       "url": "https://www.bachtelen.ch/stelle/stellvertreterin-bereichsleiterin-schulen-50-80/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:16.979Z",
+      "crawledAt": "2026-12-21T21:18:23.513Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -867,7 +868,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:01:16.979Z",
+      "validThrough": "2027-02-16T21:18:23.513Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -901,7 +902,7 @@
       "url": "https://www.bachtelen.ch/stelle/lehrerin-2-4-lektionen/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:16.963Z",
+      "crawledAt": "2026-12-21T21:18:23.494Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -950,7 +951,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:01:16.963Z",
+      "validThrough": "2027-03-01T21:18:23.494Z",
       "validThroughSource": "last-observed-window"
     }
   ]

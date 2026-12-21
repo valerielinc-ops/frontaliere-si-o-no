@@ -1789,11 +1789,12 @@
       "collaboratore-trice-labor-emmi-suhr-cc5fee65",
       "collaboratore-trice-labor-emmi-suhr",
       "collaboratore-trice-labor-emmi-dagmersellen-81bf843e",
-      "mitarbeiter-in-labor-emmi-ch-2",
       "associate-labor-emmi-dagmersellen-luzern-601069bd",
       "mitarbeiter-in-labor-emmi-dagmersellen-2ff9ecac",
       "collaborateur-trice-labor-emmi-dagmersellen-luzern-09f262d7",
-      "mitarbeiter-in-labor-emmi-ch"
+      "mitarbeiter-in-labor-emmi-ch",
+      "mitarbeiter-in-labor-emmi-ch-2",
+      "mitarbeiter-in-labor-emmi-ch-2-b271c5f3"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1801,28 +1802,32 @@
         "collaboratore-trice-labor-emmi-suhr-cc5fee65",
         "collaboratore-trice-labor-emmi-suhr",
         "collaboratore-trice-labor-emmi-dagmersellen-81bf843e",
-        "mitarbeiter-in-labor-emmi-ch-2",
-        "mitarbeiter-in-labor-emmi-ch"
+        "mitarbeiter-in-labor-emmi-ch-2-b271c5f3",
+        "mitarbeiter-in-labor-emmi-ch",
+        "mitarbeiter-in-labor-emmi-ch-2"
       ],
       "en": [
         "mitarbeiter-in-labor-emmi-suhr",
         "mitarbeiter-in-labor-emmi-ch",
         "collaboratore-trice-labor-emmi-suhr",
         "associate-labor-emmi-dagmersellen-luzern-601069bd",
-        "mitarbeiter-in-labor-emmi-dagmersellen-2ff9ecac"
+        "mitarbeiter-in-labor-emmi-dagmersellen-2ff9ecac",
+        "mitarbeiter-in-labor-emmi-ch-2"
       ],
       "de": [
         "mitarbeiter-in-labor-emmi-suhr",
         "collaboratore-trice-labor-emmi-suhr",
         "mitarbeiter-in-labor-emmi-ch",
-        "mitarbeiter-in-labor-emmi-dagmersellen-2ff9ecac"
+        "mitarbeiter-in-labor-emmi-dagmersellen-2ff9ecac",
+        "mitarbeiter-in-labor-emmi-ch-2"
       ],
       "fr": [
         "mitarbeiter-in-labor-emmi-suhr",
         "mitarbeiter-in-labor-emmi-ch",
         "collaboratore-trice-labor-emmi-suhr",
         "collaborateur-trice-labor-emmi-dagmersellen-luzern-09f262d7",
-        "mitarbeiter-in-labor-emmi-dagmersellen-2ff9ecac"
+        "mitarbeiter-in-labor-emmi-dagmersellen-2ff9ecac",
+        "mitarbeiter-in-labor-emmi-ch-2"
       ]
     },
     "postalCode": "5034",
@@ -1856,8 +1861,8 @@
         "collaboratore-trice-labor-emmi-suhr": "AG",
         "mitarbeiter-in-labor-emmi-ch-4b207858": "AG",
         "collaboratore-trice-labor-emmi-suhr-cc5fee65": "AG",
-        "mitarbeiter-in-labor-emmi-ch-2": "LU",
-        "collaboratore-trice-labor-emmi-dagmersellen-81bf843e": "LU"
+        "collaboratore-trice-labor-emmi-dagmersellen-81bf843e": "LU",
+        "mitarbeiter-in-labor-emmi-ch-2-b271c5f3": "LU"
       },
       "en": {
         "mitarbeiter-in-labor-emmi-suhr": "AG",
@@ -5999,17 +6004,18 @@
       "betriebsmechaniker-in-emmi-dagmersellen-6448f393",
       "betriebsmechaniker-in-emmi-dagmersellen-353a5dd0",
       "betriebsmechaniker-in-emmi-dagmersellen-b8cda5a3",
-      "betriebsmechaniker-in-emmi-ch",
       "meccanico-a-di-manutenzione-emmi-emmen-a53a8a1e92",
       "meccanico-a-di-manutenzione-emmi-dagmersellen-127e1623",
       "meccanico-a-di-manutenzione-emmi-dagmersellen-8928b3b67c",
       "operational-mechanic-emmi-dagmersellen-14dde00f",
       "mecanicien-ne-d-exploitation-emmi-dagmersellen-05bb7d61",
       "betriebsmechaniker-in-emmi-dagmersellen-d5bab243",
+      "betriebsmechaniker-in-emmi-ch",
       "betriebsmechaniker-in-emmi-dagmersellen",
       "meccanico-a-di-manutenzione-emmi-dagmersellen",
       "operational-mechanic-emmi-dagmersellen",
-      "mecanicien-ne-d-exploitation-emmi-dagmersellen"
+      "mecanicien-ne-d-exploitation-emmi-dagmersellen",
+      "betriebsmechaniker-in-emmi-ch-4296cdf7"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6019,12 +6025,13 @@
         "betriebsmechaniker-in-emmi-ch-2-52eeadbd",
         "meccanico-a-di-manutenzione-emmi-emmen-37477945",
         "betriebsmechaniker-in-emmi-dagmersellen",
-        "betriebsmechaniker-in-emmi-ch",
+        "betriebsmechaniker-in-emmi-ch-4296cdf7",
         "meccanico-a-di-manutenzione-emmi-dagmersellen-127e1623",
         "meccanico-a-di-manutenzione-emmi-emmen-a53a8a1e92",
         "meccanico-a-di-manutenzione-emmi-dagmersellen-8928b3b67c",
         "operational-mechanic-emmi-dagmersellen",
         "mecanicien-ne-d-exploitation-emmi-dagmersellen",
+        "betriebsmechaniker-in-emmi-ch",
         "meccanico-a-di-manutenzione-emmi-dagmersellen"
       ],
       "de": [
@@ -6107,10 +6114,11 @@
         "betriebsmechaniker-in-emmi-dagmersellen-353a5dd0",
         "betriebsmechaniker-in-emmi-dagmersellen-b8cda5a3",
         "betriebsmechaniker-in-emmi-dagmersellen-d5bab243",
-        "betriebsmechaniker-in-emmi-ch",
+        "betriebsmechaniker-in-emmi-ch-4296cdf7",
         "meccanico-a-di-manutenzione-emmi-dagmersellen",
         "operational-mechanic-emmi-dagmersellen",
         "mecanicien-ne-d-exploitation-emmi-dagmersellen",
+        "betriebsmechaniker-in-emmi-ch",
         "betriebsmechaniker-in-emmi-dagmersellen"
       ],
       "en": [
@@ -6119,6 +6127,7 @@
         "operational-mechanic-emmi-dagmersellen-14dde00f",
         "meccanico-a-di-manutenzione-emmi-dagmersellen",
         "mecanicien-ne-d-exploitation-emmi-dagmersellen",
+        "betriebsmechaniker-in-emmi-ch",
         "operational-mechanic-emmi-dagmersellen"
       ],
       "fr": [
@@ -6127,6 +6136,7 @@
         "mecanicien-ne-d-exploitation-emmi-dagmersellen-05bb7d61",
         "meccanico-a-di-manutenzione-emmi-dagmersellen",
         "operational-mechanic-emmi-dagmersellen",
+        "betriebsmechaniker-in-emmi-ch",
         "mecanicien-ne-d-exploitation-emmi-dagmersellen"
       ]
     },
@@ -6188,7 +6198,6 @@
     "canton": "LU",
     "previousSlugCantonByLocale": {
       "it": {
-        "betriebsmechaniker-in-emmi-ch": "LU",
         "betriebsmechaniker-in-emmi-ch-738809d6": "LU",
         "meccanico-a-di-manutenzione-emmi-dagmersellen-0d103351": "LU",
         "meccanico-a-di-manutenzione-emmi-emmen-1ae31da535": "LU",
@@ -6197,7 +6206,8 @@
         "betriebsmechaniker-in-emmi-dagmersellen": "LU",
         "meccanico-a-di-manutenzione-emmi-emmen-a53a8a1e92": "LU",
         "meccanico-a-di-manutenzione-emmi-dagmersellen-8928b3b67c": "LU",
-        "meccanico-a-di-manutenzione-emmi-dagmersellen-127e1623": "LU"
+        "meccanico-a-di-manutenzione-emmi-dagmersellen-127e1623": "LU",
+        "betriebsmechaniker-in-emmi-ch-4296cdf7": "LU"
       },
       "en": {
         "operational-mechanic-emmi-emmen-49a76f67": "LU",
@@ -6205,7 +6215,6 @@
         "operational-mechanic-emmi-dagmersellen-14dde00f": "LU"
       },
       "de": {
-        "betriebsmechaniker-in-emmi-ch": "LU",
         "betriebsmechaniker-in-emmi-ch-738809d6": "LU",
         "betriebsmechaniker-in-emmi-emmen-0dad8cfd": "LU",
         "betriebsmechaniker-in-emmi-dagmersellen-86c3385e": "LU",
@@ -6284,7 +6293,8 @@
         "betriebsmechaniker-in-emmi-dagmersellen-6448f393": "LU",
         "betriebsmechaniker-in-emmi-dagmersellen-353a5dd0": "LU",
         "betriebsmechaniker-in-emmi-dagmersellen-b8cda5a3": "LU",
-        "betriebsmechaniker-in-emmi-dagmersellen-d5bab243": "LU"
+        "betriebsmechaniker-in-emmi-dagmersellen-d5bab243": "LU",
+        "betriebsmechaniker-in-emmi-ch-4296cdf7": "LU"
       },
       "fr": {
         "mecanicien-ne-d-exploitation-emmi-emmen-bf1f09ec": "LU",
@@ -6364,7 +6374,12 @@
       "tecnico-lattiero-caseario-emmi-landquart-770l08",
       "tecnologa-o-tecnologo-del-latte-emmi-emmen",
       "dairy-technologist-emmi-emmen",
-      "technologue-en-lait-ou-technologue-en-lait-emmi-emmen"
+      "technologue-en-lait-ou-technologue-en-lait-emmi-emmen",
+      "milchtechnologin-o-milchtechnologe-emmi-landquart-08829cfc",
+      "milchtechnologin-oder-milchtechnologe-emmi-ch-923b3578",
+      "milk-technologist-or-dairy-technologist-emmi-landquart-6eaed91f",
+      "technologue-du-lait-ou-technologue-du-lait-emmi-landquart-78f3a851",
+      "milchtechnologin-o-milchtechnologe-emmi-landquart-8e2dcd64b3"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6381,24 +6396,12 @@
         "milchtechnologin-o-milchtechnologe-emmi-landquart",
         "tecnico-lattiero-caseario-emmi-landquart-770l08",
         "tecnologa-o-tecnologo-del-latte-emmi-emmen",
-        "tecnico-lattiero-caseario-emmi-landquart"
+        "tecnico-lattiero-caseario-emmi-landquart",
+        "milchtechnologin-o-milchtechnologe-emmi-landquart-08829cfc",
+        "milchtechnologin-oder-milchtechnologe-emmi-ch-923b3578",
+        "milchtechnologin-o-milchtechnologe-emmi-landquart-8e2dcd64b3"
       ],
       "en": [
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-c9cca4b6",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-6f02040a",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-f19f3983",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-634d54a1",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-61005853",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-c9168e02",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-8cb00341",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-a6a5d6ca",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart",
-        "milk-technologist-or-dairy-technologist-emmi-landquart",
-        "dairy-technologist-emmi-emmen",
-        "milk-technologist-or-dairy-technologist-emmi-landquart-graubunden",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-8042df5e",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-ce2defb4",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-0a357d08",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-e3023bc8",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-50459346",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-50f92e77",
@@ -6412,24 +6415,15 @@
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-c959c924",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-6c292e1e",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-9d202840",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-b379c4d1"
+        "milchtechnologin-oder-milchtechnologe-emmi-landquart-b379c4d1",
+        "milk-technologist-or-dairy-technologist-emmi-landquart-6eaed91f",
+        "milchtechnologin-oder-milchtechnologe-emmi-landquart",
+        "milchtechnologin-oder-milchtechnologe-emmi-ch",
+        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart",
+        "milchtechnologin-o-milchtechnologe-emmi-landquart",
+        "milk-technologist-or-dairy-technologist-emmi-landquart"
       ],
       "fr": [
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-c9cca4b6",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-6f02040a",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-f19f3983",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-634d54a1",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-61005853",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-c9168e02",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-8cb00341",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-a6a5d6ca",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart",
-        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart",
-        "technologue-en-lait-ou-technologue-en-lait-emmi-emmen",
-        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart-graubunden",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-8042df5e",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-ce2defb4",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-0a357d08",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-e3023bc8",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-50459346",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-50f92e77",
@@ -6443,12 +6437,22 @@
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-c959c924",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-6c292e1e",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-9d202840",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-b379c4d1"
+        "milchtechnologin-oder-milchtechnologe-emmi-landquart-b379c4d1",
+        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart-78f3a851",
+        "milchtechnologin-oder-milchtechnologe-emmi-landquart",
+        "milchtechnologin-oder-milchtechnologe-emmi-ch",
+        "milk-technologist-or-dairy-technologist-emmi-landquart",
+        "milchtechnologin-o-milchtechnologe-emmi-landquart",
+        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart"
       ],
       "de": [
         "milchtechnologin-oder-milchtechnologe-emmi-ch-50db07cd",
         "milchtechnologin-oder-milchtechnologe-emmi-ch",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart"
+        "milchtechnologin-oder-milchtechnologe-emmi-landquart",
+        "milchtechnologin-oder-milchtechnologe-emmi-ch-923b3578",
+        "milk-technologist-or-dairy-technologist-emmi-landquart",
+        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart",
+        "milchtechnologin-o-milchtechnologe-emmi-landquart"
       ]
     },
     "postalCode": "7302",
@@ -6517,7 +6521,9 @@
         "milchtechnologin-oder-milchtechnologe-emmi-ch-50db07cd": "GR",
         "milchtechnologin-o-milchtechnologe-emmi-landquart-530fac44": "GR",
         "tecnico-lattiero-caseario-emmi-landquart-770l08": "GR",
-        "tecnologa-o-tecnologo-del-latte-emmi-emmen": "GR"
+        "tecnologa-o-tecnologo-del-latte-emmi-emmen": "GR",
+        "milchtechnologin-oder-milchtechnologe-emmi-ch-923b3578": "GR",
+        "milchtechnologin-o-milchtechnologe-emmi-landquart-8e2dcd64b3": "GR"
       },
       "en": {
         "milk-technologist-or-dairy-technologist-emmi-landquart": "GR",
@@ -6548,12 +6554,19 @@
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-c959c924": "GR",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-6c292e1e": "GR",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-9d202840": "GR",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-b379c4d1": "GR"
+        "milchtechnologin-oder-milchtechnologe-emmi-landquart-b379c4d1": "GR",
+        "milk-technologist-or-dairy-technologist-emmi-landquart-6eaed91f": "GR",
+        "milchtechnologin-oder-milchtechnologe-emmi-ch": "GR",
+        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart": "GR",
+        "milchtechnologin-o-milchtechnologe-emmi-landquart": "GR"
       },
       "de": {
         "milchtechnologin-oder-milchtechnologe-emmi-landquart": "GR",
         "milchtechnologin-oder-milchtechnologe-emmi-ch": "GR",
-        "milchtechnologin-oder-milchtechnologe-emmi-ch-50db07cd": "GR"
+        "milchtechnologin-oder-milchtechnologe-emmi-ch-50db07cd": "GR",
+        "milk-technologist-or-dairy-technologist-emmi-landquart": "GR",
+        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart": "GR",
+        "milchtechnologin-o-milchtechnologe-emmi-landquart": "GR"
       },
       "fr": {
         "technologue-du-lait-ou-technologue-du-lait-emmi-landquart": "GR",
@@ -6584,7 +6597,11 @@
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-c959c924": "GR",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-6c292e1e": "GR",
         "milchtechnologin-oder-milchtechnologe-emmi-landquart-9d202840": "GR",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart-b379c4d1": "GR"
+        "milchtechnologin-oder-milchtechnologe-emmi-landquart-b379c4d1": "GR",
+        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart-78f3a851": "GR",
+        "milchtechnologin-oder-milchtechnologe-emmi-ch": "GR",
+        "milk-technologist-or-dairy-technologist-emmi-landquart": "GR",
+        "milchtechnologin-o-milchtechnologe-emmi-landquart": "GR"
       }
     }
   },
@@ -6723,6 +6740,7 @@
         "automation-technician-emmi-dagmersellen-25acd604",
         "techniker-in-automation-emmi-dagmersellen",
         "technicien-ne-en-automatisation-emmi-dagmersellen",
+        "techniker-in-automation-emmi-ch",
         "automation-technician-emmi-dagmersellen"
       ],
       "de": [
@@ -6815,6 +6833,7 @@
         "technicien-ne-en-automatisation-emmi-dagmersellen-5ee14769",
         "techniker-in-automation-emmi-dagmersellen",
         "automation-technician-emmi-dagmersellen",
+        "techniker-in-automation-emmi-ch",
         "technicien-ne-en-automatisation-emmi-dagmersellen"
       ]
     },
@@ -9118,34 +9137,12 @@
       "anlagenfuhrer-in-100-emmi-frenkendorf",
       "operateur-trice-d-installation-emmi-frenkendorf-basel-landschaft",
       "anlagenfuhrer-in-kasekonfektionierung-emmi-ch",
-      "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen"
+      "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen",
+      "maschinenfuhrer-in-emmi-ch-af109c0b",
+      "maschinenfuhrer-in-emmi-emmen-15307bb1"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen-j1jqxs",
-        "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen-b902cb41",
-        "operatore-di-sistema-nella-preparazione-del-formaggio-emmi-emmen-luzern-4913c3",
-        "anlagenfuhrer-in-kasekonfektionierung-emmi-ch-2",
-        "operateur-du-systeme-dans-la-preparation-du-fromage-emmi-emmen-luzern-4913c3",
-        "system-operator-in-cheese-preparation-emmi-emmen-luzern-4913c3",
-        "anlagenfuhrer-in-kasekonfektionierung-100-emmi-ch",
-        "anlagenfuhrer-in-emmi-ch-b05e6db1",
-        "operatori-di-macchine-emmi-kirchberg-bern",
-        "operatore-macchina-emmi-emmen-luzern",
-        "conduttore-della-macchina-in-emmi-emmen",
-        "maschinenfuhrer-in-emmi-emmen-cegxx1",
-        "operatore-macchina-emmi-emmen",
-        "operatore-emmi-emmen-luzern",
-        "operator-in-emmi-emmen-luzern",
-        "operateur-in-emmi-emmen-luzern",
-        "maschinenfuhrer-in-emmi-ch-l5p4ro",
-        "anlagenfuhrer-in-kasekonfektionierung-emmi-ch-e3de117b",
-        "operateur-du-systeme-dans-la-preparation-du-fromage-emmi-emmen-luzern",
-        "operatore-trice-di-impianti-emmi-frenkendorf-basel-landschaft-e7e8f907",
-        "anlagenfuhrer-in-100-emmi-ch-d8773228",
-        "plant-operator-emmi-frenkendorf-basel-landschaft",
-        "anlagenfuhrer-in-100-emmi-frenkendorf",
-        "operateur-trice-d-installation-emmi-frenkendorf-basel-landschaft",
         "operatore-di-impianto-mixmatic-emmi-ostermundigen-bern",
         "system-manager-in-mixmatic-emmi-ostermundigen-bern",
         "anlagenfuhrer-in-mixmatic-emmi-ch",
@@ -9160,19 +9157,17 @@
         "anlagenfuhrer-in-100-emmi-ch",
         "anlagenfuhrer-in-emmi-ch",
         "anlagenfuhrer-in-kasekonfektionierung-emmi-ch",
-        "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen"
+        "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen",
+        "maschinenfuhrer-in-emmi-ch-af109c0b",
+        "conduttore-della-macchina-in-emmi-emmen",
+        "maschinenfuhrer-in-emmi-emmen-cegxx1",
+        "maschinenfuhrer-in-emmi-ch",
+        "operatori-di-macchine-emmi-kirchberg-bern"
       ],
       "en": [
-        "operator-in-emmi-kirchberg-bern",
-        "machine-operators-emmi-kirchberg-bern",
-        "machine-operator-emmi-emmen-luzern",
-        "operator-in-emmi-emmen-luzern",
-        "anlagenfuhrer-in-emmi-ch-b05e6db1",
         "plant-operator-emmi-frenkendorf-basel-landschaft-5642d624",
         "operatore-trice-di-impianti-emmi-frenkendorf-basel-landschaft",
         "anlagenfuhrer-in-100-emmi-ch",
-        "anlagenfuhrer-in-100-emmi-frenkendorf",
-        "operateur-trice-d-installation-emmi-frenkendorf-basel-landschaft",
         "operatore-di-impianto-mixmatic-emmi-ostermundigen-bern",
         "system-manager-in-mixmatic-emmi-ostermundigen-bern",
         "anlagenfuhrer-in-mixmatic-emmi-ch",
@@ -9184,17 +9179,12 @@
         "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen",
         "maschinenfuhrer-in-emmi-emmen-1c17ea4f",
         "maschinenfuhrer-in-emmi-ch",
-        "plant-operator-emmi-frenkendorf-basel-landschaft",
-        "anlagenfuhrer-in-emmi-ch"
+        "anlagenfuhrer-in-emmi-ch",
+        "maschinenfuhrer-in-emmi-emmen-15307bb1"
       ],
       "de": [
-        "maschinenfuhrer-in-emmi-ch-l5p4ro",
-        "anlagenfuhrer-in-kasekonfektionierung-emmi-ch-e3de117b",
-        "anlagenfuhrer-in-100-emmi-ch-d8773228",
         "anlagenfuhrer-in-100-emmi-frenkendorf-daaa249a",
         "operatore-trice-di-impianti-emmi-frenkendorf-basel-landschaft",
-        "plant-operator-emmi-frenkendorf-basel-landschaft",
-        "operateur-trice-d-installation-emmi-frenkendorf-basel-landschaft",
         "operatore-di-impianto-mixmatic-emmi-ostermundigen-bern",
         "system-manager-in-mixmatic-emmi-ostermundigen-bern",
         "anlagenfuhrer-in-mixmatic-emmi-ch",
@@ -9206,23 +9196,13 @@
         "maschinenfuhrer-in-emmi-ch-58fde093",
         "maschinenfuhrer-in-emmi-emmen",
         "anlagenfuhrer-in-100-emmi-ch",
-        "anlagenfuhrer-in-100-emmi-frenkendorf",
         "anlagenfuhrer-in-emmi-ch",
-        "anlagenfuhrer-in-kasekonfektionierung-emmi-ch"
+        "anlagenfuhrer-in-kasekonfektionierung-emmi-ch",
+        "maschinenfuhrer-in-emmi-ch-af109c0b"
       ],
       "fr": [
-        "operateur-in-emmi-kirchberg-bern",
-        "operateurs-de-machines-emmi-kirchberg-bern",
-        "operateur-de-machine-emmi-emmen-luzern",
-        "conducteur-conductrice-de-machines-emmi-emmen",
-        "operateur-in-emmi-emmen-luzern",
-        "anlagenfuhrer-in-emmi-ch-b05e6db1",
-        "operateur-du-systeme-dans-la-preparation-du-fromage-emmi-emmen-luzern",
-        "operateur-trice-d-installation-emmi-frenkendorf-basel-landschaft-7bcc1f8a",
         "operatore-trice-di-impianti-emmi-frenkendorf-basel-landschaft",
         "anlagenfuhrer-in-100-emmi-ch",
-        "plant-operator-emmi-frenkendorf-basel-landschaft",
-        "anlagenfuhrer-in-100-emmi-frenkendorf",
         "operatore-di-impianto-mixmatic-emmi-ostermundigen-bern",
         "system-manager-in-mixmatic-emmi-ostermundigen-bern",
         "anlagenfuhrer-in-mixmatic-emmi-ch",
@@ -9235,8 +9215,9 @@
         "maschinenfuhrer-in-emmi-emmen-1c17ea4f",
         "conducteur-trice-de-machines-emmi-emmen",
         "maschinenfuhrer-in-emmi-ch",
-        "operateur-trice-d-installation-emmi-frenkendorf-basel-landschaft",
-        "anlagenfuhrer-in-emmi-ch"
+        "anlagenfuhrer-in-emmi-ch",
+        "conducteur-conductrice-de-machines-emmi-emmen",
+        "maschinenfuhrer-in-emmi-emmen-15307bb1"
       ]
     },
     "postalCode": "3422",
@@ -9275,7 +9256,7 @@
       },
       {
         "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/maschinenfuehrer-in/f9351689-a87e-4bd3-860d-ef9161dc23a2",
-        "firstSeenAt": "2026-06-18T12:13:27.095Z",
+        "firstSeenAt": "2026-06-10T07:51:39.207Z",
         "title": "Maschinenführer:in"
       }
     ],
@@ -9315,7 +9296,8 @@
         "operateur-trice-d-installation-emmi-frenkendorf-basel-landschaft": "BE",
         "maschinenfuhrer-in-emmi-emmen-1c17ea4f": "BE",
         "maschinenfuhrer-in-emmi-ch-58fde093": "LU",
-        "maschinenfuhrer-in-emmi-emmen-7658f937": "BE"
+        "maschinenfuhrer-in-emmi-emmen-7658f937": "BE",
+        "maschinenfuhrer-in-emmi-ch-af109c0b": "BE"
       },
       "en": {
         "operatore-di-impianto-mixmatic-emmi-ostermundigen-bern": "BE",
@@ -9338,7 +9320,8 @@
         "anlagenfuhrer-in-kasekonfektionierung-emmi-ch": "BE",
         "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen": "BE",
         "maschinenfuhrer-in-emmi-ch": "BE",
-        "maschinenfuhrer-in-emmi-emmen-1c17ea4f": "BE"
+        "maschinenfuhrer-in-emmi-emmen-1c17ea4f": "BE",
+        "maschinenfuhrer-in-emmi-emmen-15307bb1": "BE"
       },
       "de": {
         "operatore-di-impianto-mixmatic-emmi-ostermundigen-bern": "BE",
@@ -9358,7 +9341,8 @@
         "operateur-trice-d-installation-emmi-frenkendorf-basel-landschaft": "BE",
         "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen": "BE",
         "maschinenfuhrer-in-emmi-ch-58fde093": "LU",
-        "maschinenfuhrer-in-emmi-emmen-1c17ea4f": "BE"
+        "maschinenfuhrer-in-emmi-emmen-1c17ea4f": "BE",
+        "maschinenfuhrer-in-emmi-ch-af109c0b": "BE"
       },
       "fr": {
         "operatore-di-impianto-mixmatic-emmi-ostermundigen-bern": "BE",
@@ -9384,7 +9368,8 @@
         "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen": "BE",
         "maschinenfuhrer-in-emmi-ch": "BE",
         "maschinenfuhrer-in-emmi-emmen-1c17ea4f": "BE",
-        "conducteur-trice-de-machines-emmi-emmen": "LU"
+        "conducteur-trice-de-machines-emmi-emmen": "LU",
+        "maschinenfuhrer-in-emmi-emmen-15307bb1": "BE"
       }
     }
   },
@@ -9418,112 +9403,6 @@
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/assistant-head-hr-switzerland/9d79b949-d380-4145-b05d-a60546aaaa3e",
     "firstSeenAt": "2026-10-22T21:25:32.522Z"
-  },
-  {
-    "id": "emmi-b74a237abbf8",
-    "slug": "operatori-di-macchine-emmi-kirchberg-bern",
-    "title": "Maschinenführer:in",
-    "titleByLocale": {
-      "it": "Operatori di macchine",
-      "en": "Machine operators",
-      "de": "Maschinenführer:in",
-      "fr": "Opérateurs de machines"
-    },
-    "company": "Emmi",
-    "companyKey": "emmi",
-    "location": "Kirchberg, Bern",
-    "canton": "BE",
-    "addressLocality": "Kirchberg",
-    "descriptionByLocale": {
-      "it": "Entrate a far parte del nostro team di formaggi - Pack godimento con passione!\n\nPer noi, tutto ruota intorno specialità di formaggio fine - e le persone che con il loro cuore e la mano assicurano che arrivino perfettamente con i nostri clienti in tutto il mondo.\n\nPuoi farlo.\n\n• 😆 Siete responsabili del funzionamento e del monitoraggio delle strutture di produzione assegnate per le nostre specialità di formaggio.\n\n• 🔎 Garantisci la perfetta qualità dei prodotti confezionati attraverso controlli regolari.\n\n• ✔️ Supporti attivamente la manutenzione tecnica degli impianti di produzione.\n\n• 📋 Fai rapporto ai tuoi colleghi durante il trasferimento a turni e incorpori debitamente le interruzioni nel MES.\n\n• Felicità Sei attivamente coinvolto nel processo di miglioramento e nella gestione delle idee.\n\nLo porti con te.\n\n• 🥨 Hai completato la formazione professionale nell'ambiente tecnico o nell'industria alimentare.\n\n• 🔪 L'abilità tecnica per le macchine e l'alta consapevolezza dell'igiene sono una questione naturalmente per voi.\n\n• 🚗 Sei mobile e pronto a lavorare in diverse ore di lavoro (1-2 turno).\n\n• ➜ Avete conoscenza fluente del tedesco nelle parole e nella scrittura.\n\nQuesto è ciò che vi offriamo\n\n• Attraente fondo pensionistico con piani di risparmio flessibili: La nostra fondazione pensione Emmi paga l'interesse per il risparmio di pensione al di sopra del minimo legale. Il vostro contributo si basa sul vostro stipendio annuale – senza deduzione di coordinamento. Scegliere tra piano di risparmio standard o più con 1% maggiori contributi di risparmio.\n\n• 5 settimane di vacanza: Godetevi cinque settimane di vacanza all'anno. Dall'età di 46 anni, il diritto di vacanza aumenta gradualmente fino a sei settimane.\n\n• Ulteriori opportunità di formazione e sviluppo: A Emmi, il focus è sull'ulteriore sviluppo dei nostri dipendenti: Offriamo programmi di talento, supporto formazione e formazione ulteriore e promuovere tutte le competenze per la vostra crescita professionale. Scopri di più sulle nostre offerte di sviluppo qui.\n\n• Focus sulla vostra salute: Offriamo la gestione della salute professionale, misure preventive e consulenza sociale gratuita dal nostro partner Proitera per le preoccupazioni professionali e private.\n\n• Parcheggio gratuito: Offriamo ai nostri dipendenti parcheggio gratuito nella posizione.\n\n• Pasti economici nel ristorante del personale: Per la prima colazione, pranzo e pausa pasti, è disponibile un ristorante personale con prezzi scontati dei dipendenti.\n\nMaggiori informazioni sui benefici",
-      "en": "Become part of our cheese crew - Pack enjoyment with passion!\n\nFor us, everything revolves around fine cheese specialties - and people who with their heart and hand ensure that they arrive perfectly with our customers worldwide.\n\nYou can do that.\n\n• 😆 You are responsible for operating and monitoring the assigned production facilities for our delicious cheese specialties.\n\n• 🔎 You ensure the perfect quality of the packaged products through regular checks.\n\n• ✔️ You actively support the technical maintenance of the production facilities.\n\n• 📋 You report to your colleagues during shift transfer and dutifully incorporate disruptions into the MES.\n\n• Happiness You are actively involved in the improvement process and idea management.\n\nYou bring that with you\n\n• 🥨 You have completed vocational training in the technical environment or in the food industry.\n\n• 🔪 Technical skill for machines as well as a high hygiene awareness are a matter of course for you.\n\n• 🚗 You are mobile and ready to work at different working hours (1-2 shift).\n\n• ➜ You have fluent knowledge of German in words and writing.\n\nThis is what we offer you\n\n• Attractive pension fund with flexible savings plans: Our Emmi pension foundation pays interest on your retirement savings above the legal minimum. Your contribution is based on your annual salary – without coordination deduction. Choose between standard or plus savings plan with 1% higher savings contributions.\n\n• 5 weeks of vacation: Enjoy five weeks of vacation per year. From the age of 46, your holiday entitlement gradually increases to up to six weeks.\n\n• Further education and development opportunities: At Emmi, the focus is on the further development of our employees: We offer talent programs, support training and further education and promote all skills for your professional growth. Find out more about our development offers here.\n\n• Focus on your health: We offer occupational health management, preventive measures and free social advice from our partner Proitera for professional and private concerns.\n\n• Free parking: We offer our employees free parking at the location.\n\n• Cheap meals in the staff restaurant: For breakfast, lunch and break meals, a staff restaurant with discounted employee prices is available.\n\nLearn more about benefits",
-      "de": "Werde Teil unserer Käse-Crew - Verpacke Genuss mit Leidenschaft!\n\nBei uns dreht sich alles um feine Käsespezialitäten - und um Menschen, die mit Herz und Hand dafür sorgen, dass diese perfekt bei unseren Kund:innen weltweit ankommen.\n\nDas kannst du bewirken\n\n• 🧀 Du bist verantwortlich für das Bedienen und Überwachen der dir zugeteilten Produktionsanlagen für unsere leckeren Käse-Spezialitäten.\n\n• 🔎 Du stellst die einwandfreie Qualität der abgepackten Produkte durch regelmässige Kontrollen sicher.\n\n• 🛠️ Du unterstützt tatkräftig beim technischen Unterhalt der Produktionsanlagen.\n\n• 📋 Du rapportierst an deine Arbeitskollegen bei der Schichtübergabe und trägst Störungen pflichtbewusst ins MES ein.\n\n• 💡 Du bringst dich aktiv im Verbesserungsprozess und Ideenmanagement ein.\n\nDas bringst du mit\n\n• 🥨 Du verfügst über eine abgeschlossene Berufsausbildung im technischen Umfeld oder in der Lebensmittelindustrie.\n\n• 🔧 Technisches Geschick für Maschinen sowie ein hohes Hygienebewusstsein sind für dich selbstverständlich.\n\n• 🚗 Du bist mobil und bereit, zu verschiedenen Arbeitszeiten zu arbeiten (1-2 Schicht).\n\n• 🗣 Du verfügst über fliessende Deutschkenntnisse in Wort und Schrift.\n\nDas bieten wir dir\n\n• Attraktive Pensionskasse mit flexiblen Sparplänen: Unsere Emmi Vorsorgestiftung verzinst dein Altersguthaben über dem gesetzlichen Minimum. Dein Beitrag basiert auf deinem Jahresgehalt – ohne Koordinationsabzug. Wähle zwischen Standard- oder Plus-Sparplan mit 1 % höheren Sparbeiträgen.\n\n• 5 Wochen Ferien: Geniesse fünf Wochen Ferien pro Jahr. Ab dem 46. Lebensjahr steigert sich dein Urlaubsanspruch schrittweise auf bis zu sechs Wochen.\n\n• Weiterbildung & Entwicklungsmöglichkeiten: Bei Emmi steht die Weiterentwicklung unserer Mitarbeitenden im Vordergrund: Wir bieten Talentprogramme, unterstützen Aus- und Weiterbildungen und fördern alle Kompetenzen für dein berufliches Wachstum. Erfahre hier mehr über unsere Entwicklungsangebote.\n\n• Deine Gesundheit im Fokus: Wir bieten betriebliches Gesundheitsmanagement, präventive Massnahmen und kostenlose Sozialberatung durch unseren Partner Proitera für berufliche und private Anliegen.\n\n• Kostenlose Parkplätze: Wir bieten unseren Mitarbeitenden gratis Parkplätze am Standort.\n\n• Günstige Verpflegung im Personalrestaurant: Für Frühstück, Mittagessen und Pausenverpflegung steht dir ein Personalrestaurant mit vergünstigten Mitarbeitendenpreisen zur Verfügung.\n\nMehr über Benefits erfahren",
-      "fr": "Devenez membre de notre équipe de fromages - Paquet plaisir avec passion!\n\nPour nous, tout tourne autour des spécialités de fromages fins - et les gens qui avec leur cœur et main assurent qu'ils arrivent parfaitement avec nos clients dans le monde entier.\n\nTu peux le faire.\n\n• Vous êtes responsable de l'exploitation et du suivi des installations de production assignées pour nos délicieuses spécialités de fromage.\n\n• Vous assurez la qualité parfaite des produits emballés par des contrôles réguliers.\n\n• Vous soutenez activement l'entretien technique des installations de production.\n\n• Vous faites rapport à vos collègues pendant le transfert de poste et incorporez avec diligence les perturbations dans le MES.\n\n• Le bonheur Vous participez activement au processus d'amélioration et à la gestion des idées.\n\nApporte ça avec toi.\n\n• Vous avez suivi une formation professionnelle dans l'environnement technique ou dans l'industrie alimentaire.\n\n• Les compétences techniques pour les machines ainsi qu'une haute sensibilisation à l'hygiène sont bien sûr une question pour vous.\n\n• Vous êtes mobile et prêt à travailler à différentes heures de travail (1-2 poste).\n\n• Vous connaissez couramment l'allemand en mots et en écriture.\n\nC'est ce que nous vous offrons.\n\n• Fonds de pension attrayant avec des régimes d'épargne flexibles: Notre fondation de pension Emmi verse des intérêts sur votre épargne retraite au-dessus du minimum légal. Votre cotisation est basée sur votre salaire annuel – sans déduction de coordination. Choisissez entre un régime d'épargne standard ou plus avec des cotisations d'épargne plus élevées de 1%.\n\n• 5 semaines de vacances: Profitez de cinq semaines de vacances par année. À partir de l'âge de 46 ans, votre droit de vacances augmente graduellement jusqu'à six semaines.\n\n• Possibilités d'éducation et de développement complémentaires: Chez Emmi, l'accent est mis sur le développement ultérieur de nos employés: Nous offrons des programmes de talents, de soutien à la formation et à la formation continue et de promouvoir toutes les compétences pour votre croissance professionnelle. En savoir plus sur nos offres de développement ici.\n\n• Focus sur votre santé: Nous offrons la gestion de la santé au travail, des mesures préventives et des conseils sociaux gratuits de notre partenaire Proitera pour des préoccupations professionnelles et privées.\n\n• Parking gratuit: Nous offrons à nos employés un parking gratuit à l'emplacement.\n\n• Repas bon marché dans le restaurant du personnel: Pour le petit déjeuner, le déjeuner et la pause, un restaurant du personnel avec des tarifs réduits est disponible.\n\nEn savoir plus sur les avantages"
-    },
-    "slugByLocale": {
-      "it": "operatori-di-macchine-emmi-kirchberg-bern",
-      "en": "machine-operators-emmi-kirchberg-bern",
-      "de": "maschinenfuhrer-in-emmi-ch-af109c0b",
-      "fr": "operateurs-de-machines-emmi-kirchberg-bern"
-    },
-    "sector": "Food & Beverage (dairy)",
-    "expiredAt": "2026-10-25T21:32:35.896Z",
-    "previousSlugs": [
-      "conduttore-della-macchina-in-emmi-emmen",
-      "conducteur-conductrice-de-machines-emmi-emmen",
-      "maschinenfuhrer-in-emmi-emmen-cegxx1",
-      "maschinenfuhrer-in-emmi-emmen-15307bb1",
-      "maschinenfuhrer-in-emmi-ch",
-      "maschinenfuhrer-in-emmi-emmen"
-    ],
-    "previousSlugsByLocale": {
-      "it": [
-        "maschinenfuhrer-in-emmi-ch-af109c0b",
-        "conduttore-della-macchina-in-emmi-emmen",
-        "maschinenfuhrer-in-emmi-emmen-cegxx1",
-        "maschinenfuhrer-in-emmi-ch",
-        "maschinenfuhrer-in-emmi-emmen"
-      ],
-      "en": [
-        "maschinenfuhrer-in-emmi-ch",
-        "maschinenfuhrer-in-emmi-emmen-15307bb1"
-      ],
-      "fr": [
-        "maschinenfuhrer-in-emmi-ch",
-        "conducteur-conductrice-de-machines-emmi-emmen",
-        "maschinenfuhrer-in-emmi-emmen-15307bb1"
-      ],
-      "de": [
-        "maschinenfuhrer-in-emmi-ch-af109c0b",
-        "maschinenfuhrer-in-emmi-emmen"
-      ]
-    },
-    "postalCode": "3422",
-    "streetAddress": "Winkelweg 4",
-    "salaryMin": 68500,
-    "salaryMax": 104000,
-    "salaryCurrency": "CHF",
-    "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/maschinenfuehrer-in/f9351689-a87e-4bd3-860d-ef9161dc23a2",
-    "firstSeenAt": "2026-06-10T07:51:39.207Z",
-    "sourceIdentityHistory": [
-      {
-        "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/maschinenfuehrer-in/82ce5c6a-92f7-44bc-89e7-fd028b969845",
-        "firstSeenAt": "2026-06-10T07:51:39.207Z",
-        "title": "Maschinenführer:in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/maschinenfuehrer-in/dd5fa58f-486e-4fb0-a090-c3bc1e989b4e",
-        "firstSeenAt": "2026-06-18T12:13:27.095Z",
-        "title": "Maschinenführer:in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/maschinenfuehrer-in/f9351689-a87e-4bd3-860d-ef9161dc23a2",
-        "firstSeenAt": "2026-06-10T07:51:39.207Z",
-        "title": "Maschinenführer:in"
-      }
-    ],
-    "previousSlugCantonByLocale": {
-      "it": {
-        "conduttore-della-macchina-in-emmi-emmen": "BE",
-        "maschinenfuhrer-in-emmi-emmen-cegxx1": "BE",
-        "maschinenfuhrer-in-emmi-ch-af109c0b": "BE",
-        "maschinenfuhrer-in-emmi-emmen-15307bb1": "BE"
-      },
-      "en": {
-        "maschinenfuhrer-in-emmi-ch": "BE",
-        "maschinenfuhrer-in-emmi-emmen-15307bb1": "BE"
-      },
-      "fr": {
-        "maschinenfuhrer-in-emmi-ch": "BE",
-        "conducteur-conductrice-de-machines-emmi-emmen": "BE",
-        "maschinenfuhrer-in-emmi-emmen-15307bb1": "BE"
-      },
-      "de": {
-        "maschinenfuhrer-in-emmi-ch-af109c0b": "BE",
-        "maschinenfuhrer-in-emmi-emmen-15307bb1": "BE"
-      }
-    }
   },
   {
     "slug": "specialista-in-elettrotecnica-emmi-ostermundigen-bern",
@@ -10621,149 +10500,6 @@
       },
       "fr": {
         "projektleiter-in-f-e-kase-und-sensorik-emmi-ch": "LU"
-      }
-    }
-  },
-  {
-    "slug": "milchtechnologin-o-milchtechnologe-emmi-landquart-8e2dcd64b3",
-    "title": "Milchtechnologin oder Milchtechnologe",
-    "titleByLocale": {
-      "it": "Milchtechnologin o Milchtechnologe",
-      "en": "Milk technologist or dairy technologist",
-      "de": "Milchtechnologin oder Milchtechnologe",
-      "fr": "Technologue du lait ou technologue du lait"
-    },
-    "company": "Emmi",
-    "companyKey": "emmi",
-    "location": "Landquart, Graubünden",
-    "addressLocality": "Landquart",
-    "descriptionByLocale": {
-      "it": "Benvenuti a Landquart, la più grande fabbrica di formaggi in Svizzera. Ogni anno trattiamo oltre 100 milioni di kg di latte in Raclette e Svizzera. Il nostro team è caratterizzato dal suo spirito creativo e dall'ambiente collegiale. Per far funzionare tutto senza intoppi, abbiamo bisogno di specialisti dedicati come te.\n\nPuoi farlo.\n\n• Assicurare un processo di produzione fluido monitorando la pastorizzazione, la CIP e la lavorazione del siero di latte.\n\n• Attuazione responsabile del lavoro secondo il programma settimanale e giornaliero.\n\n• Coordinamento stretto dei processi con i rifinitori, soprattutto nel caso di finitura e pulizia CIP.\n\n• Controllo attento di attrezzature e attrezzature prima di ogni inizio di produzione.\n\n• Documentazione trasparente e buona comunicazione tra sala di controllo e produzione.\n\nLo porti con te.\n\n• formazione come tecnologo caseario o simile.\n\n• Volontà da utilizzare in modo flessibile in tutta la zona di produzione.\n\n• Alta qualità e sicurezza, nonché uno stile di lavoro attento.\n\n• Gioia del lavoro di squadra e una comunicazione chiara e orientata alla soluzione.\n\n• Responsabilità nel trattare impianti, processi e orari.\n\n• Apertura per assumere ulteriori compiti come indicato.\n\nQuesto è ciò che vi offriamo\n\n• 5 settimane di vacanza: Godetevi cinque settimane di vacanza all'anno. Dall'età di 46 anni, il diritto di vacanza aumenta gradualmente fino a sei settimane.\n\n• Attraente fondo pensionistico con piani di risparmio flessibili: La nostra fondazione pensione Emmi paga l'interesse per il risparmio di pensione al di sopra del minimo legale. Il vostro contributo si basa sul vostro stipendio annuale – senza deduzione di coordinamento. Scegliere tra piano di risparmio standard o più con 1% maggiori contributi di risparmio.\n\n• Condivisione di successo volontaria: A seconda del successo aziendale, riceverai una condivisione volontaria di successo. In questo modo, vogliamo riconoscere il vostro prezioso contributo al successo dell’azienda.\n\n• Supplementi interessanti & servizi aggiuntivi: Riceverai il 20% di indennità di tempo a partire dalle 20:00, tempi di riscaldamento a pagamento, un tempo di credito per i tempi di cambio e un equo compenso per la piquetting al di fuori delle tue ore lavorative.\n\n• Piano di sviluppo individuale: con piani di sviluppo su misura, promuoviamo in modo specifico le vostre competenze individuali e sosteniamo la vostra crescita a lungo termine – una componente centrale della nostra strategia di sostenibilità. Per saperne di più.\n\n• Focus sulla vostra salute: Offriamo la gestione della salute professionale, misure preventive e consulenza sociale gratuita dal nostro partner Proitera per le preoccupazioni professionali e private.\n\nMaggiori informazioni sui benefici",
-      "en": "Welcome to Landquart, the largest cheese factory in Switzerland. Every year, we process more than 100 million kilograms of milk into Raclette and Switzerland Swiss. Our team is characterised by its creative spirit and collegial environment. In order for everything to run smoothly, we need dedicated specialists like you.\n\nYou can do that.\n\n• Ensure a smooth production process by monitoring pasteurisation, CIP and whey processing.\n\n• Responsible implementation of the work according to the weekly and daily schedule.\n\n• Close coordination of the processes with the finishers, especially in the case of finishing and CIP cleaning.\n\n• Careful inspection of equipment and equipment before each production start.\n\n• Transparent documentation and good communication between control room and production.\n\nYou bring that with you\n\n• training as a dairy technologist or similar.\n\n• Willingness to be used flexibly in the entire production area.\n\n• High quality and safety awareness as well as a careful working style.\n\n• Joy of teamwork and a clear, solution-oriented communication.\n\n• Responsibility in dealing with plants, processes and schedules.\n\n• Openness to take on additional tasks as directed.\n\nThis is what we offer you\n\n• 5 weeks of vacation: Enjoy five weeks of vacation per year. From the age of 46, your holiday entitlement gradually increases to up to six weeks.\n\n• Attractive pension fund with flexible savings plans: Our Emmi pension foundation pays interest on your retirement savings above the legal minimum. Your contribution is based on your annual salary – without coordination deduction. Choose between standard or plus savings plan with 1% higher savings contributions.\n\n• Voluntary Success Sharing: Depending on the business success, you will receive a voluntary success Sharing. In doing so, we want to acknowledge your valuable contribution to the company’s success.\n\n• Attractive surcharges & additional services: You will receive 20% time allowance from 8 pm, paid warm-up times, a time credit for changing times and a fair compensation for piquetting outside your working hours.\n\n• Individual development plan: With tailor-made development plans, we specifically promote your individual skills and support your long-term growth – a central component of our sustainability strategy. Learn more .\n\n• Focus on your health: We offer occupational health management, preventive measures and free social advice from our partner Proitera for professional and private concerns.\n\nLearn more about benefits",
-      "de": "Willkommen in Landquart, der grössten Käserei der Schweiz. Hier verarbeiten wir jährlich über 100 Milionen Kilogramm Milch zu Raclette und Switzerland Swiss. Unser Team zeichnet sich durch Machergeist und kollegiales Umfeld aus. Damit alles rund läuft, benötigen wir engagierte Fachkräfte wie dich.\n\nDas kannst du bewirken\n\n• Sicherstellen eines reibungslosen Produktionsablaufs durch die Überwachung von Pasteurisation, CIP und Molkenverarbeitung.\n\n• Verantwortungsvolle Umsetzung der Arbeiten gemäss Wochen- und Tagesplan.\n\n• Enge Koordination der Abläufe mit den Fertigern, insbesondere bei Fertigerfüllen und CIP-Reinigungen.\n\n• Sorgfältige Kontrolle der Anlagen und Gerätschaften vor jedem Produktionsstart.\n\n• Transparente Dokumentation und gute Kommunikation zwischen Leitstand und der Produktion.\n\nDas bringst du mit\n\n• Ausbildung als Milchtechnologin oder Milchtechnologe oder ähnliches.\n\n• Bereitschaft, flexibel im gesamten Produktionsbereich eingesetzt zu werden.\n\n• Hohes Qualitäts- und Sicherheitsbewusstsein sowie ein sorgfältiger Arbeitsstil.\n\n• Freude an Teamarbeit und eine klare, lösungsorientierte Kommunikation.\n\n• Verantwortungsbewusstsein im Umgang mit Anlagen, Prozessen und Zeitplänen.\n\n• Offenheit, zusätzliche Aufgaben nach Anweisung zu übernehmen.\n\nDas bieten wir dir\n\n• 5 Wochen Ferien: Geniesse fünf Wochen Ferien pro Jahr. Ab dem 46. Lebensjahr steigert sich dein Urlaubsanspruch schrittweise auf bis zu sechs Wochen.\n\n• Attraktive Pensionskasse mit flexiblen Sparplänen: Unsere Emmi Vorsorgestiftung verzinst dein Altersguthaben über dem gesetzlichen Minimum. Dein Beitrag basiert auf deinem Jahresgehalt – ohne Koordinationsabzug. Wähle zwischen Standard- oder Plus-Sparplan mit 1 % höheren Sparbeiträgen.\n\n• Freiwillige Erfolgsbeteiligung: Je nach Geschäftserfolg erhältst du eine freiwillige Erfolgsbeteiligung. Damit möchten wir deinen wertvollen Beitrag zum Unternehmenserfolg anerkennen.\n\n• Attraktive Zuschläge & Zusatzleistungen: Du erhältst 20 % Zeitzulage ab 20 Uhr, bezahlte Aufwärmzeiten, eine Zeitgutschrift für Umkleidezeiten und eine faire Entschädigung für Piketteinsätze ausserhalb deiner Arbeitszeit.\n\n• Individueller Entwicklungsplan: Mit massgeschneiderten Entwicklungsplänen fördern wir gezielt deine individuellen Kompetenzen und unterstützen dein langfristiges Wachstum – ein zentraler Bestandteil unserer Nachhaltigkeitsstrategie. Erfahre mehr .\n\n• Deine Gesundheit im Fokus: Wir bieten betriebliches Gesundheitsmanagement, präventive Massnahmen und kostenlose Sozialberatung durch unseren Partner Proitera für berufliche und private Anliegen.\n\nMehr über Benefits erfahren",
-      "fr": "Bienvenue à Landquart, la plus grande fabrique de fromage en Suisse. Chaque année, nous transformons plus de 100 millions de kilogrammes de lait en raclette et en Suisse Suisse. Notre équipe se caractérise par son esprit créatif et son environnement collégial. Pour que tout fonctionne bien, nous avons besoin de spécialistes dévoués comme vous.\n\nTu peux le faire.\n\n• Assurer un processus de production en douceur en surveillant la pasteurisation, le CIP et le traitement du lactosérum.\n\n• Mise en œuvre responsable du travail selon le calendrier hebdomadaire et quotidien.\n\n• Coordination étroite des processus avec les finisseurs, en particulier dans le cas de la finition et du nettoyage CIP.\n\n• Inspection minutieuse de l'équipement et de l'équipement avant chaque début de production.\n\n• Documentation transparente et bonne communication entre la salle de contrôle et la production.\n\nApporte ça avec toi.\n\n• formation en tant que technologue laitier ou similaire.\n\n• Volonté d'être utilisée avec souplesse dans toute la zone de production.\n\n• Haute qualité et sensibilisation à la sécurité ainsi qu'un style de travail soigné.\n\n• La joie du travail d'équipe et une communication claire et orientée vers la solution.\n\n• Responsabilité dans le traitement des plantes, des procédés et des calendriers.\n\n• Ouverture à assumer des tâches supplémentaires selon les directives.\n\nC'est ce que nous vous offrons.\n\n• 5 semaines de vacances: Profitez de cinq semaines de vacances par année. À partir de l'âge de 46 ans, votre droit de vacances augmente graduellement jusqu'à six semaines.\n\n• Fonds de pension attrayant avec des régimes d'épargne flexibles: Notre fondation de pension Emmi verse des intérêts sur votre épargne retraite au-dessus du minimum légal. Votre cotisation est basée sur votre salaire annuel – sans déduction de coordination. Choisissez entre un régime d'épargne standard ou plus avec des cotisations d'épargne plus élevées de 1%.\n\n• Partage volontaire du succès : Selon le succès de l'entreprise, vous recevrez un partage volontaire du succès. Ce faisant, nous voulons reconnaître votre précieuse contribution au succès de l'entreprise.\n\n• Suppléments attrayants et services supplémentaires: Vous recevrez une allocation de temps de 20 % à partir de 20 heures, des heures d'échauffement payées, un crédit de temps pour les changements de temps et une compensation équitable pour le picting en dehors de vos heures de travail.\n\n• Plan de développement individuel : Avec des plans de développement sur mesure, nous promouvons vos compétences individuelles et soutenons votre croissance à long terme – un élément central de notre stratégie de développement durable. En savoir plus .\n\n• Focus sur votre santé: Nous offrons la gestion de la santé au travail, des mesures préventives et des conseils sociaux gratuits de notre partenaire Proitera pour des préoccupations professionnelles et privées.\n\nEn savoir plus sur les avantages"
-    },
-    "slugByLocale": {
-      "it": "milchtechnologin-o-milchtechnologe-emmi-landquart-08829cfc",
-      "en": "milk-technologist-or-dairy-technologist-emmi-landquart-graubunden",
-      "de": "milchtechnologin-oder-milchtechnologe-emmi-ch-923b3578",
-      "fr": "technologue-du-lait-ou-technologue-du-lait-emmi-landquart-graubunden"
-    },
-    "sector": "Food & Beverage (dairy)",
-    "expiredAt": "2026-10-22T21:25:32.584Z",
-    "previousSlugs": [
-      "tecnico-lattiero-caseario-emmi-landquart-4p1cwa",
-      "milchtechnologin-oder-milchtechnologe-emmi-ch-2",
-      "tecnico-lattiero-caseario-emmi-landquart-6s079b",
-      "tecnico-lattiero-caseario-emmi-landquart",
-      "milchtechnologin-oder-milchtechnologe-emmi-landquart",
-      "milk-technologist-or-dairy-technologist-emmi-landquart-6eaed91f",
-      "technologue-du-lait-ou-technologue-du-lait-emmi-landquart-78f3a851",
-      "technologue-du-lait-ou-technologue-du-lait-emmi-landquart",
-      "milk-technologist-or-dairy-technologist-emmi-landquart",
-      "milchtechnologin-oder-milchtechnologe-emmi-ch",
-      "milchtechnologin-o-milchtechnologe-emmi-landquart"
-    ],
-    "previousSlugsByLocale": {
-      "it": [
-        "tecnico-lattiero-caseario-emmi-landquart-4p1cwa",
-        "milchtechnologin-oder-milchtechnologe-emmi-ch-2",
-        "tecnico-lattiero-caseario-emmi-landquart-6s079b",
-        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart",
-        "milk-technologist-or-dairy-technologist-emmi-landquart",
-        "tecnico-lattiero-caseario-emmi-landquart",
-        "milchtechnologin-oder-milchtechnologe-emmi-ch-923b3578",
-        "milchtechnologin-oder-milchtechnologe-emmi-ch",
-        "milchtechnologin-o-milchtechnologe-emmi-landquart"
-      ],
-      "en": [
-        "milk-technologist-or-dairy-technologist-emmi-landquart-6eaed91f",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart",
-        "milchtechnologin-oder-milchtechnologe-emmi-ch",
-        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart",
-        "milchtechnologin-o-milchtechnologe-emmi-landquart",
-        "milk-technologist-or-dairy-technologist-emmi-landquart"
-      ],
-      "fr": [
-        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart-78f3a851",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart",
-        "milchtechnologin-oder-milchtechnologe-emmi-ch",
-        "milk-technologist-or-dairy-technologist-emmi-landquart",
-        "milchtechnologin-o-milchtechnologe-emmi-landquart",
-        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart"
-      ],
-      "de": [
-        "milk-technologist-or-dairy-technologist-emmi-landquart",
-        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart",
-        "milchtechnologin-o-milchtechnologe-emmi-landquart",
-        "milchtechnologin-oder-milchtechnologe-emmi-ch"
-      ]
-    },
-    "postalCode": "7302",
-    "streetAddress": "Mühlestrasse 2",
-    "salaryMin": 57500,
-    "salaryMax": 87000,
-    "salaryCurrency": "CHF",
-    "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/milchtechnologin-oder-milchtechnologe/8b991c65-8d60-4442-924d-a0f9ce4b803b",
-    "firstSeenAt": "2026-08-10T21:49:51.289Z",
-    "sourceIdentityHistory": [
-      {
-        "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/milchtechnologin-oder-milchtechnologe/5241e632-0564-4dcd-a088-96eeea18e432",
-        "firstSeenAt": "2026-08-10T21:49:51.289Z",
-        "title": "Milchtechnologin oder Milchtechnologe"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/milchtechnologin-oder-milchtechnologe/579adbbb-fea3-403c-99ee-4e4cb7b747ff",
-        "firstSeenAt": "2026-08-10T21:49:51.289Z",
-        "title": "Milchtechnologin oder Milchtechnologe"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/milchtechnologin-oder-milchtechnologe/8b991c65-8d60-4442-924d-a0f9ce4b803b",
-        "firstSeenAt": "2026-08-10T21:49:51.289Z",
-        "title": "Milchtechnologin oder Milchtechnologe"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/milchtechnologin-oder-milchtechnologe/aa9b73da-6036-41e6-80bb-d4d9ea71b279",
-        "firstSeenAt": "2026-08-10T21:49:51.289Z",
-        "title": "Milchtechnologin oder Milchtechnologe"
-      }
-    ],
-    "canton": "GR",
-    "previousSlugCantonByLocale": {
-      "it": {
-        "milchtechnologin-o-milchtechnologe-emmi-landquart": "GR",
-        "tecnico-lattiero-caseario-emmi-landquart-4p1cwa": "GR",
-        "milchtechnologin-oder-milchtechnologe-emmi-ch-2": "GR",
-        "tecnico-lattiero-caseario-emmi-landquart-6s079b": "GR",
-        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart": "GR",
-        "milk-technologist-or-dairy-technologist-emmi-landquart": "GR",
-        "tecnico-lattiero-caseario-emmi-landquart": "GR",
-        "milchtechnologin-oder-milchtechnologe-emmi-ch": "GR",
-        "milchtechnologin-o-milchtechnologe-emmi-landquart-8e2dcd64b3": "GR",
-        "milchtechnologin-oder-milchtechnologe-emmi-ch-923b3578": "GR"
-      },
-      "en": {
-        "milk-technologist-or-dairy-technologist-emmi-landquart": "GR",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart": "GR",
-        "milk-technologist-or-dairy-technologist-emmi-landquart-6eaed91f": "GR",
-        "milchtechnologin-oder-milchtechnologe-emmi-ch": "GR",
-        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart": "GR",
-        "milchtechnologin-o-milchtechnologe-emmi-landquart": "GR"
-      },
-      "de": {
-        "milchtechnologin-oder-milchtechnologe-emmi-ch": "GR",
-        "milk-technologist-or-dairy-technologist-emmi-landquart": "GR",
-        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart": "GR",
-        "milchtechnologin-o-milchtechnologe-emmi-landquart": "GR"
-      },
-      "fr": {
-        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart": "GR",
-        "milchtechnologin-oder-milchtechnologe-emmi-landquart": "GR",
-        "technologue-du-lait-ou-technologue-du-lait-emmi-landquart-78f3a851": "GR",
-        "milchtechnologin-oder-milchtechnologe-emmi-ch": "GR",
-        "milk-technologist-or-dairy-technologist-emmi-landquart": "GR",
-        "milchtechnologin-o-milchtechnologe-emmi-landquart": "GR"
       }
     }
   },

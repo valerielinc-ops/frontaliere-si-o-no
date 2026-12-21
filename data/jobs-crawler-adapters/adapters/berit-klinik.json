@@ -14,7 +14,6 @@
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_oberarzt___rztin_allg._innere_medizin__50_60__de7265de53.pdf",
     "https://cms-berit-klinik.deployco.de/api/media/file/ausbildungsstelle_zur_dipl._pflegefachperson_hf__verk_rzt__65e531cb61.pdf",
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_lehrstelle_fachperson_hotellerie_hauswirtschaft_efz_a3e30da3c2.pdf",
-    "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_mitarbeiter_in_restaurant_80__785965013f.pdf",
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_leitung_fakturierung_100__87c105f729.pdf",
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_dipl._fachperson_op_technik__80__db527de639.pdf",
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_praktikant_in_pflege__100___93b16a583f.pdf",
@@ -22,7 +21,7 @@
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_mitarbeiter_in_hotellerie_50__b3d5298cba.pdf"
   ],
   "notes": "Dedicated Berit Klinik crawler parses the Next.js careers page and extracts descriptions from CMS-hosted Stelleninserat PDFs.",
-  "updatedAt": "2026-12-21T09:58:23.702Z",
+  "updatedAt": "2026-12-21T21:10:00.357Z",
   "seedMetaByUrl": {
     "https://cms-berit-klinik.deployco.de/api/media/file/ausbildungsstelle_zur_dipl._pflegefachperson_hf_dbd1e8bae0.pdf": {
       "location": "Speicher",
@@ -59,14 +58,6 @@
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_lehrstelle_fachperson_hotellerie_hauswirtschaft_efz_a3e30da3c2.pdf": {
       "location": "Speicher",
       "canton": "AR",
-      "company": "Berit Klinik",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown"
-    },
-    "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_mitarbeiter_in_restaurant_80__785965013f.pdf": {
-      "location": "Wattwil",
-      "canton": "SG",
       "company": "Berit Klinik",
       "datePosted": "",
       "postedDate": "",

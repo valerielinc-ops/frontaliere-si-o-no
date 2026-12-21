@@ -30,10 +30,10 @@
  * dal codice...): meglio nessun JSON che un JSON sbagliato.
  *
  * Copre le tariffe A, B, C, H (ordinarie) e R, S, T, U (nuovi frontalieri,
- * Accordo 2020 art. 3: l'aliquota e' gia' quella dell'80%) con 0-5 figli,
- * cioe' 46 codici (H e U esistono solo con almeno 1 figlio), sempre nella
- * variante N (nessuna imposta di culto). Dal 2027 include W, X, Y, Z per
- * residenti all'estero fuori accordo: 23 codici aggiuntivi, con Z da 1 figlio.
+ * Accordo 2020 art. 3: l'aliquota e' gia' quella dell'80%), variante N.
+ * Nel 2026 sono coperti 0-5 figli (H e U da 1). Dal 2027 le famiglie gia'
+ * coperte arrivano a 9 figli e W/X/Y/Z fuori accordo arrivano a 8 (Z da 1):
+ * 113 codici AFC complessivi.
  *
  * Formato dell'output: per codice una lista piatta `[da, aliquota, da,
  * aliquota, ...]` dove `da` e' il reddito mensile in CHF dal quale vale
@@ -46,7 +46,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const LETTERS = ['A', 'B', 'C', 'H', 'R', 'S', 'T', 'U'];
 const NON_AGREEMENT_LETTERS = ['W', 'X', 'Y', 'Z'];
-const MAX_CHILDREN = 5;
+const MAX_CHILDREN_2026 = 5;
+const MAX_CHILDREN_2027 = 9;
+const MAX_CHILDREN_2027_FOREIGN = 8;
 const MIN_CHILDREN = { H: 1, U: 1, Z: 1 };
 const CHURCH_VARIANT = 'N';
 const STEP_CENTS = 5000;
@@ -57,10 +59,14 @@ export const SOURCE_PAGE_URL = 'https://www.estv.admin.ch/de/quellensteuertarife
 
 /** Codici coperti per l'anno, nell'ordine in cui compaiono nel JSON. */
 export function coveredCodes(year = 2026) {
-  const letters = year >= 2027 ? [...LETTERS, ...NON_AGREEMENT_LETTERS] : LETTERS;
+  const is2027 = year === 2027;
+  const letters = is2027 ? [...LETTERS, ...NON_AGREEMENT_LETTERS] : LETTERS;
   const codes = [];
   for (const letter of letters) {
-    for (let kids = MIN_CHILDREN[letter] ?? 0; kids <= MAX_CHILDREN; kids += 1) codes.push(`${letter}${kids}`);
+    const maxChildren = is2027
+      ? NON_AGREEMENT_LETTERS.includes(letter) ? MAX_CHILDREN_2027_FOREIGN : MAX_CHILDREN_2027
+      : MAX_CHILDREN_2026;
+    for (let kids = MIN_CHILDREN[letter] ?? 0; kids <= maxChildren; kids += 1) codes.push(`${letter}${kids}`);
   }
   return codes;
 }
