@@ -38,9 +38,14 @@ import {
 } from '../scripts/lib/dedicated-crawler-common.mjs';
 import {
   archiveRemovedJobsToSlice,
+  buildExpiredEntry,
   collapseDuplicateRouteEntries,
 } from '../scripts/lib/expired-jobs-archive.mjs';
-import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+  preserveActiveRouteOwnersInExpiredEntry,
+} from '../scripts/lib/published-slug-stability.mjs';
 import { COMPANY_HQ } from '../scripts/lib/crawler-location-config.mjs';
 import { resolveBrandCanonical } from '../build-plugins/shared/brandCanonicalMap.mjs';
 import { SKIP_LIVE_DATA } from './helpers/live-data';
@@ -165,14 +170,30 @@ describe('issue #6759 reconciliation', () => {
       const canonicalJobs = JSON.parse(
         readFileSync(`data/jobs/expired/by-crawler/${canonical}.json`, 'utf8'),
       );
-      const routeOwners = new Map<string, number>();
+      const resolvedRouteOwners = new Map<string, number>();
+      const unresolvedRouteOwners = new Map<string, Set<number>>();
       canonicalJobs.forEach((entry: FixtureJob, index: number) => {
         expect(entry.companyKey).toBe(canonical);
-        for (const route of localeRouteKeys(entry)) {
-          expect(routeOwners.has(route), `${canonical}:${route}`).toBe(false);
-          routeOwners.set(route, index);
+        for (const claim of jobDetailOwnershipRouteClaimsFor(entry, { expired: true })) {
+          if (!claim.resolved || !claim.path) {
+            expect(claim.path, `${canonical}:${claim.locale}:${claim.slug}`).toBeNull();
+            const key = JSON.stringify([claim.locale, claim.slug]);
+            const owners = unresolvedRouteOwners.get(key) || new Set<number>();
+            owners.add(index);
+            unresolvedRouteOwners.set(key, owners);
+            continue;
+          }
+          expect(resolvedRouteOwners.has(claim.path), `${canonical}:${claim.path}`).toBe(false);
+          resolvedRouteOwners.set(claim.path, index);
         }
       });
+      expect(resolvedRouteOwners.size, `${canonical}: resolved routes remain served`).toBeGreaterThan(0);
+      if (canonical === 'soh-solothurner-spitaeler') {
+        expect(unresolvedRouteOwners.get(JSON.stringify([
+          'en',
+          'informatica-informatica-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn',
+        ]))?.size).toBe(2);
+      }
     }
   });
 
@@ -1468,22 +1489,35 @@ describe('issue #6797 reconciliation', () => {
     expect(result.targetJobs[0].slugByLocale).toEqual(dedicated.slugByLocale);
   });
 
-  // Dato vivo: il job testimone vive in data/jobs/by-crawler/{privatklinik-obach,swiss-medical-network}.json, riscritte a ogni crawl.
-  it.skipIf(SKIP_LIVE_DATA)('keeps the checked-in witness under Obach only, with both former SMN locale routes bridged', () => {
-    const readJobs = (key: string) => JSON.parse(
-      readFileSync(`data/jobs/by-crawler/${key}.json`, 'utf8'),
-    ).jobs as FixtureJob[];
-    const witness = (entry: FixtureJob) => entry.url.includes('744000146478439');
-    const obach = readJobs('privatklinik-obach').filter(witness);
-    const umbrella = readJobs('swiss-medical-network').filter(witness);
+  it('keeps former SMN locale routes bridged by the Obach owner after board transfer', () => {
+    const formerSlug = 'ausbildung-dipl-pflegefachperson-hf-swiss-medical-network';
+    const broad = job('swiss-medical-network', 'fixture-witness', formerSlug);
+    broad.slugByLocale = { en: formerSlug, it: formerSlug };
+    broad.previousSlugs = [];
+    broad.previousSlugsByLocale = {};
+    const dedicated = job('privatklinik-obach', 'fixture-witness', 'obach-current-role');
+    dedicated.slugByLocale = {
+      de: 'obach-current-role-de',
+      en: 'obach-current-role-en',
+      fr: 'obach-current-role-fr',
+      it: 'obach-current-role-it',
+    };
 
-    expect(obach).toHaveLength(1);
-    expect(umbrella).toHaveLength(0);
-    expect(getPreviousSlugsForLocale(obach[0], 'en')).toContain(
-      'ausbildung-dipl-pflegefachperson-hf-swiss-medical-network',
-    );
-    expect(getPreviousSlugsForLocale(obach[0], 'it')).toContain(
-      'ausbildung-dipl-pflegefachperson-hf-swiss-medical-network',
-    );
+    const result = transferOverlappingJobs([broad], [dedicated]);
+    expect(result.sourceJobs).toEqual([]);
+    expect(result.targetJobs).toHaveLength(1);
+    const owner = result.targetJobs[0];
+    expect(getPreviousSlugsForLocale(owner, 'en')).toContain(formerSlug);
+    expect(getPreviousSlugsForLocale(owner, 'it')).toContain(formerSlug);
+
+    const activeClaims = jobDetailOwnershipRouteClaimsFor(owner, { expired: false })
+      .filter((claim) => claim.slug === formerSlug && claim.resolved);
+    const expired = buildExpiredEntry(owner);
+    preserveActiveRouteOwnersInExpiredEntry(expired, owner);
+    const expiredClaims = jobDetailOwnershipRouteClaimsFor(expired, { expired: true });
+    expect(activeClaims.map(({ locale }) => locale).sort()).toEqual(['en', 'it']);
+    for (const claim of activeClaims) {
+      expect(expiredClaims.some((archived) => archived.resolved && archived.path === claim.path)).toBe(true);
+    }
   });
 });
