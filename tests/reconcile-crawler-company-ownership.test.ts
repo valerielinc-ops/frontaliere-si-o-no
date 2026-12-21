@@ -937,7 +937,6 @@ describe('issue #6759 reconciliation', () => {
   it('refuses the ambiguous SOH stale-writer route without changing the archive', () => {
     const file = 'data/jobs/expired/by-crawler/soh-solothurner-spitaeler.json';
     const alias = 'informatica-informatica-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn';
-    const fixtureOnlySentinel = 'soh-fixture-only-ambiguous-it-route';
     const before = readFileSync(file, 'utf8');
     const jobs = JSON.parse(before) as FixtureJob[];
     const aliasOwners = jobs.filter((entry) => entry.previousSlugs?.includes(alias)
@@ -977,7 +976,7 @@ describe('issue #6759 reconciliation', () => {
       canton: 'SO',
       slugByLocale: { it: 'soh-active-master', en: 'soh-active-en' },
       previousSlugs: [],
-      previousSlugsByLocale: { it: [fixtureOnlySentinel] },
+      previousSlugsByLocale: {},
     };
     const retiredActive = {
       ...canonicalActive,
@@ -987,6 +986,7 @@ describe('issue #6759 reconciliation', () => {
       previousSlugsByLocale: {},
     };
     const alias = 'informatica-informatica-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn';
+    const fixtureOnlySentinel = 'soh-fixture-only-ambiguous-it-route';
     const ambiguousCookingArchive = {
       company: 'SOH',
       companyKey: 'soh-solothurner-spitaeler',
@@ -995,7 +995,7 @@ describe('issue #6759 reconciliation', () => {
       expiredAt: daysAgo(3),
       slugByLocale: { it: 'kochin-koch-efz-in-ausbildung-w-m-d-soh-ch-2-b8288da8' },
       previousSlugs: [alias],
-      previousSlugsByLocale: {},
+      previousSlugsByLocale: { it: [fixtureOnlySentinel] },
       sourceIdentity: 'url:https://jobs.so-h.ch/offene-stellen/koechin-koch-in-ausbildung-w-m-d/f7f54bde-b2c2-43a7-a455-f1901531e2f7',
     };
     const ambiguousInformaticsArchive = {
