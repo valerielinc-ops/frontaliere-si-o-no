@@ -194,6 +194,7 @@ export function composeExplainer(script, aligned, opts = {}) {
       sfx, ev, chart: (c) => charts.push({ scene: i, ...c }),
       at: (f) => ready + f * Math.max(0.4, Math.max(leave, ready + 1.2) - 0.3 - ready),
       motif: sc.type === 'hook' ? (sc.show.motif ?? defaultMotif(script.kind, sc.show)) : null,
+      frameZeroTitle: i === 0 && sc.type === 'hook' && Boolean(script.searchKeyword),
       group: rankGroupOf[i] ?? null,
       /** prima parola della scena (dal tempo `after`) che combacia, o null: serve ad agganciare un elemento alla voce */
       find(match, after = -Infinity) { const fn = matcher(match); return sw.find((w) => w.start >= after && fn(w)) ?? null; },

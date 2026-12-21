@@ -16,6 +16,7 @@
  *   TOMTOM_API_KEY=… node scripts/collect-traffic.mjs
  */
 
+import { readFileSync } from 'node:fs';
 import { applicationDefault, getApps, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import {
@@ -42,6 +43,12 @@ if (!hereApiKey && !tomtomApiKey && !mapboxAccessToken
   process.exit(1);
 }
 
+const routingMeasurementAt = new Date();
+const geometryDataset = JSON.parse(readFileSync(
+  new URL('../data/border-routing-geometry.json', import.meta.url), 'utf8',
+));
+const routingGeometries = new Map(Object.entries(geometryDataset.records));
+
 let officialSignals = null;
 try {
   officialSignals = await collectOfficialTrafficSignals({
@@ -65,6 +72,9 @@ const { collected, errors, skipped } = await runTrafficCollection({
   openrouteserviceApiKey,
   stadiaApiKey,
   officialSignals: officialSignals?.byCrossing,
+  routingGeometries,
+  routingMeasurementAt,
+  routingGeometryDatasetAt: geometryDataset.source.timestamp,
   enableWebcam,
 });
 
