@@ -1,3 +1,4 @@
+import { SECTION_LEGACY_TI_PATH } from '../../build-plugins/shared/cantonResolvers.mjs';
 import { fetchGsc } from './gsc-fetch.mjs';
 import { gscCalendarDay, shiftGscDay } from './gsc-final-window.mjs';
 import { GSC_SITE_PROPERTY, GSC_SITE_URL } from './gsc-property.mjs';
@@ -6,7 +7,7 @@ import { isJobBoardCategoryHubPath, isJobBoardDetailPath } from './job-board-det
 import { hasJobPostingRichResult, isIndexedUrlInspection } from './job-rich-result-guard.mjs';
 import { collectScorecard } from '../seo-recovery-scorecard.mjs';
 
-const JOB_HUB = GSC_SITE_URL + '/cerca-lavoro-ticino/';
+const JOB_HUB = GSC_SITE_URL + SECTION_LEGACY_TI_PATH.it;
 const JOB_HUBS = ['da-ieri/', 'ultimi-3-giorni/'].map(path => JOB_HUB + path);
 const ARTICLE_FILTER = '(articoli-|artikel|-articles|articles-|guida-|guide|vita-in-ticino|domande-frequenti|faq)';
 const JOB_APPEARANCES = ['JOB_LISTING', 'JOB_DETAILS'];
@@ -160,6 +161,33 @@ export function recentHubLinks(html, hub) {
   return links;
 }
 
+export function summarizeRecentInspections(linkedOnHubs, scanned) {
+  const failures = {};
+  let inspected = 0;
+  let indexed = 0;
+  let withJobPostingRich = 0;
+  for (const item of scanned) {
+    const verdict = item.value?.indexStatusResult?.verdict;
+    if (item.status !== 'ok' || !['PASS', 'FAIL', 'NEUTRAL'].includes(verdict)) {
+      const reason = item.status === 'ok' ? 'inspection_verdict_undetermined' : item.reason;
+      failures[reason] = (failures[reason] ?? 0) + 1;
+      continue;
+    }
+    inspected++;
+    if (isIndexedUrlInspection({ verdict })) indexed++;
+    if (hasJobPostingRichResult(item.value.richResultsResult)) withJobPostingRich++;
+  }
+
+  const status = inspected === scanned.length ? 'ok' : inspected ? 'partial'
+    : scanned.some(item => item.status === 'error') ? 'error' : 'missing';
+  return {
+    status,
+    ...(status === 'missing' ? { reason: 'inspection_verdict_undetermined' } : {}),
+    value: { linkedOnHubs, sampled: scanned.length, inspected, indexed: inspected ? indexed : null,
+      withJobPostingRich: inspected ? withJobPostingRich : null, failures },
+  };
+}
+
 async function recentJobs(token) {
   const hubs = await Promise.all(JOB_HUBS.map(url => measure(async () => {
     const response = await fetchGsc(url, { headers: { 'User-Agent': 'frontaliere-seo-monday/1.0' } });
@@ -177,21 +205,10 @@ async function recentJobs(token) {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ inspectionUrl, siteUrl: GSC_SITE_PROPERTY, languageCode: 'en-US' }),
       });
-      const verdict = inspectionResult?.indexStatusResult?.verdict;
-      if (!verdict) return absent('inspection_verdict_missing');
-      return ok({ verdict: ['PASS', 'FAIL', 'NEUTRAL', 'PARTIAL'].includes(verdict) ? verdict : 'UNKNOWN',
-        rich: hasJobPostingRichResult(inspectionResult?.richResultsResult) });
+      return ok(inspectionResult);
     }))));
   }
-  const observed = scanned.filter(item => item.status === 'ok');
-  const failures = {};
-  for (const item of scanned) {
-    if (item.status !== 'ok') failures[item.reason] = (failures[item.reason] ?? 0) + 1;
-  }
-  return { status: observed.length === sample.length ? 'ok' : observed.length ? 'partial' : 'error',
-    value: { linkedOnHubs: links.length, sampled: sample.length, inspected: observed.length,
-      indexed: observed.length ? observed.filter(item => isIndexedUrlInspection(item.value)).length : null,
-      withJobPostingRich: observed.length ? observed.filter(item => item.value.rich).length : null, failures } };
+  return summarizeRecentInspections(links.length, scanned);
 }
 
 export async function collectMondayMeasurements({ token, asOf, scorecard = collectScorecard }) {

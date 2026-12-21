@@ -39,7 +39,7 @@ function comment(report, createdAt, runUrl) {
     ...(week ? [`- Settimana dal ${week.monday}. Web ${weekLine('web')}, JOB_LISTING ${weekLine('JOB_LISTING')}, JOB_DETAILS ${weekLine('JOB_DETAILS')}.`] : []),
     `- URL osservate in JOB_LISTING su 21 giorni. ${report.historical.value?.listingPages.value ?? 'Non misurabile'}.`,
     `- Sitemap. ${report.sitemaps.value ? Object.keys(report.sitemaps.value.submittedByFamily).length + ' famiglie con conteggi nell’artefatto' : 'Non misurabili'}.`,
-    recent ? `- Campione annunci. ${recent.inspected}/${recent.sampled} ispezionati, ${recent.indexed ?? '—'} indicizzati, ${recent.withJobPostingRich ?? '—'} con rich result JobPosting.` :
+    recent ? `- Campione annunci. ${recent.inspected}/${recent.sampled} con esito determinato, ${recent.indexed ?? '—'} indicizzati, ${recent.withJobPostingRich ?? '—'} con rich result JobPosting.` :
       `- Campione annunci non misurabile (${report.recentJobs.reason}).`,
     '', `[Run e artefatto JSON](${runUrl})`, '',
   ].join('\n');

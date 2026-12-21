@@ -55,7 +55,7 @@ jobs:
           name: seo-monday-comment-${{ github.run_attempt }}
           path: ${{ runner.temp }}/seo-monday/comment.md
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 35
 
   deliver:
     if: github.event_name == 'schedule'
