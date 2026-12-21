@@ -1,7 +1,7 @@
 {
   "crawlerKey": "brefispersonal",
-  "assembledAt": "2026-12-21T09:10:55.646Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-21T21:12:55.850Z",
+  "runId": "179788682629964780",
   "jobs": [
     {
       "id": "brefispersonal-cf4b00e892ef",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-sanitario-a-afc-brefis-personal-ag-zurich",
         "en": "sanitarinstallateur-in-efz-brefis-personal-ag-zurich",
-        "de": "sanitarinstallateur-in-efz-brefis-personal-ag-zurich",
+        "de": "sanitarinstallateur-in-efz-zurich-brefispersonal-ch",
         "fr": "sanitarinstallateur-in-efz-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
@@ -34,7 +34,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46037",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.994Z",
+      "crawledAt": "2026-12-21T21:12:44.670Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -66,7 +66,7 @@
           "plumbing-installer-efz-brefis-personal-ag-zurich"
         ],
         "de": [
-          "sanitarinstallateur-in-efz-zurich-brefispersonal-ch"
+          "sanitarinstallateur-in-efz-brefis-personal-ag-zurich"
         ],
         "fr": [
           "edc-installateur-sanitaire-brefis-personal-ag-zurich",
@@ -100,7 +100,100 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.994Z",
+      "validThrough": "2027-01-20T21:12:44.670Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "brefispersonal-ac6cf5f332fa",
+      "slug": "montatore-montatrice-sanitario-a-qualificato-a-brefis-personal-ag-zh",
+      "slugByLocale": {
+        "it": "montatore-montatrice-sanitario-a-qualificato-a-brefis-personal-ag-zh",
+        "en": "qualified-plumbing-fitter-brefis-personal-ag-zh",
+        "de": "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
+        "fr": "monteur-monteuse-sanitaire-qualifie-e-brefis-personal-ag-zh"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Sanitärmonteur/in gelernt",
+      "titleByLocale": {
+        "it": "Montatore/montatrice sanitario/a qualificato/a",
+        "en": "Qualified plumbing fitter",
+        "de": "Sanitärmonteur/in gelernt",
+        "fr": "Monteur/monteuse sanitaire qualifié(e)"
+      },
+      "description": "Wir begeistern unsere Mandanten mit hoher Eigeninitiative und persönlichem Engagement. Zur Verstärkung seines Teams suchen wir ab sofort eine fleissige Persönlichkeit als Sanitärmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\nAls bauleitende/r Sanitärmonteur/in können Sie Ihr Fachwissen, Ihre Menschenkenntnisse sowie Ihr Führungstalent unter einen Hut bringen. Ihre Aufgaben sehen wie folgt aus:\n- Sie betreuen die bestehenden Kunden und akquirieren neue und pflegen einen guten Kontakt mit unseren Lieferfirmen sowie Bauherren\n- Von Bauunternehmen oder Architekturbüros als Auftraggeber erhalten Sie meistens technische Zeichnungen, anhand derer Sie Skizzen anfertigen\n- Danach planen Sie die Bauausführung\nWir freuen uns, Sie professionell und tatkräftig bei Ihrer Stellensuche zu unterstützen. Bitte senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "it": "Ispiriamo i nostri clienti con grande iniziativa e impegno personale. Per rafforzare il suo team, stiamo cercando una personalità diligente come un apparecchio sanitario imparato per un lavoro temporaneo.\nI suoi compiti comprendono:\nIn qualità di direttore di costruzione / sanitari, è possibile combinare la vostra competenza, la vostra conoscenza delle persone e il vostro talento di leadership. I loro compiti sono i seguenti:\n- Si occupano di clienti esistenti e acquisiscono nuovi e mantengono un buon contatto con i nostri fornitori e costruttori\n- Dalle aziende edili o dagli uffici architettonici come cliente, di solito ricevi disegni tecnici sulla base dei quali fai schizzi\n- Allora pianificare la costruzione.\nNon vediamo l'ora di supportarti professionalmente e attivamente nella tua ricerca di lavoro. Vi preghiamo di inviarci i vostri documenti applicativi completi.\nNota: Si prega di notare che le domande vengono elaborate per posta, ma non vengono restituite per motivi amministrativi.",
+        "en": "We inspire our clients with great initiative and personal commitment. To strengthen his team, we are looking for a diligent personality as a sanitary fitter learned for temporary employment.\nIts tasks shall include:\nAs a construction manager / sanitary fitter you can combine your expertise, your knowledge of people and your leadership talent. Their tasks are as follows:\n- They look after existing customers and acquire new ones and maintain good contact with our suppliers and builders\n- From construction companies or architectural offices as a client, you usually receive technical drawings on the basis of which you make sketches\n- Then plan for the construction.\nWe look forward to supporting you professionally and actively in your job search. Please send us your complete application documents.\nNote: Please note that applications are processed by post, but are not returned for administrative reasons.",
+        "de": "Wir begeistern unsere Mandanten mit hoher Eigeninitiative und persönlichem Engagement. Zur Verstärkung seines Teams suchen wir ab sofort eine fleissige Persönlichkeit als Sanitärmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\nAls bauleitende/r Sanitärmonteur/in können Sie Ihr Fachwissen, Ihre Menschenkenntnisse sowie Ihr Führungstalent unter einen Hut bringen. Ihre Aufgaben sehen wie folgt aus:\n- Sie betreuen die bestehenden Kunden und akquirieren neue und pflegen einen guten Kontakt mit unseren Lieferfirmen sowie Bauherren\n- Von Bauunternehmen oder Architekturbüros als Auftraggeber erhalten Sie meistens technische Zeichnungen, anhand derer Sie Skizzen anfertigen\n- Danach planen Sie die Bauausführung\nWir freuen uns, Sie professionell und tatkräftig bei Ihrer Stellensuche zu unterstützen. Bitte senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Nous inspirons nos clients avec une grande initiative et un engagement personnel. Pour renforcer son équipe, nous cherchons une personnalité diligente en tant qu'installateur sanitaire appris pour un emploi temporaire.\nSes tâches comprennent:\nEn tant que responsable de la construction / installateur sanitaire, vous pouvez combiner votre expertise, votre connaissance des gens et votre talent de leadership. Leurs tâches sont les suivantes :\n- Ils s'occupent des clients existants et en acquièrent de nouveaux et maintiennent un bon contact avec nos fournisseurs et constructeurs\n- Des entreprises de construction ou des bureaux d'architecture en tant que client, vous recevez généralement des dessins techniques sur la base desquels vous faites des croquis\n- Alors planifiez la construction.\nNous sommes impatients de vous soutenir professionnellement et activement dans votre recherche d'emploi. Veuillez nous envoyer vos documents de candidature complets.\nRemarque : Veuillez noter que les demandes sont traitées par la poste, mais ne sont pas retournées pour des raisons administratives."
+      },
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46039",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-21T21:12:44.667Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8902",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-04-27",
+      "postedDate": "2026-04-27",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46039",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "installatore-trice-di-impianti-sanitari-qualificato-a-brefis-personal-ag-zh",
+          "sanitarmonteur-in-gelernt-zh-brefispersonal-ch"
+        ],
+        "en": [
+          "qualified-plumber-brefis-personal-ag-zh",
+          "sanitarmonteur-in-gelernt-zh-brefispersonal-ch"
+        ],
+        "de": [
+          "sanitarmonteur-in-gelernt-brefis-personal-ag-zh"
+        ],
+        "fr": [
+          "monteur-euse-sanitaire-qualifie-e-brefis-personal-ag-zh",
+          "sanitarmonteur-in-gelernt-zh-brefispersonal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "installatore-trice-di-impianti-sanitari-qualificato-a-brefis-personal-ag-zh",
+        "qualified-plumber-brefis-personal-ag-zh",
+        "monteur-euse-sanitaire-qualifie-e-brefis-personal-ag-zh",
+        "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
+        "sanitarmonteur-in-gelernt-brefis-personal-ag-zh"
+      ],
+      "firstSeenAt": "2026-12-19T22:35:09.354Z",
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-20T21:12:44.667Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -109,7 +202,7 @@
       "slugByLocale": {
         "it": "installatore-trice-di-impianti-di-riscaldamento-qualificato-a-brefis-personal-ag-zh",
         "en": "trained-heating-installer-brefis-personal-ag-zh",
-        "de": "heizungsmonteur-in-gelernt-brefis-personal-ag-zh",
+        "de": "heizungsmonteur-in-gelernt-zh-brefispersonal-ch",
         "fr": "monteur-monteuse-en-chauffage-qualifie-e-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
@@ -134,7 +227,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46040",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.992Z",
+      "crawledAt": "2026-12-21T21:12:44.666Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -162,7 +255,7 @@
           "heizungsmonteur-in-gelernt-brefis-personal-ag-zh"
         ],
         "de": [
-          "heizungsmonteur-in-gelernt-zh-brefispersonal-ch"
+          "heizungsmonteur-in-gelernt-brefis-personal-ag-zh"
         ],
         "fr": [
           "heizungsmonteur-in-gelernt-brefis-personal-ag-zh"
@@ -188,7 +281,7 @@
       },
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.992Z",
+      "validThrough": "2027-01-20T21:12:44.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +315,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46041",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.991Z",
+      "crawledAt": "2026-12-21T21:12:44.665Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -278,7 +371,95 @@
       },
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.991Z",
+      "validThrough": "2027-01-20T21:12:44.665Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "brefispersonal-02a60fea8ebb",
+      "slug": "installatore-trice-di-impianti-di-riscaldamento-efz-brefis-personal-ag-zurich",
+      "slugByLocale": {
+        "it": "installatore-trice-di-impianti-di-riscaldamento-efz-brefis-personal-ag-zurich",
+        "en": "heating-installer-efz-brefis-personal-ag-zurich",
+        "de": "heizungsinstallateur-in-efz-zurich-brefispersonal-ch",
+        "fr": "installateur-trice-en-chauffage-cfc-brefis-personal-ag-zurich"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Heizungsinstallateur/in EFZ",
+      "titleByLocale": {
+        "it": "Installatore/trice di impianti di riscaldamento EFZ",
+        "en": "Heating installer EFZ",
+        "de": "Heizungsinstallateur/in EFZ",
+        "fr": "Installateur/trice en chauffage CFC"
+      },
+      "description": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Heizungsinstallateur/in EFZ zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "it": "Se stai cercando un lavoro o sei semplicemente insoddisfatto del tuo ambiente di lavoro, contattaci. Stiamo cercando un installatore di riscaldamento addestrato per un impiego temporaneo per il nostro cliente nella zona più grande di Zurigo.\nI suoi compiti comprendono:\n- Sei l'esperto quando si tratta di riscaldamento e aria condizionata in edifici di ogni tipo\n- Segatura con macchine e utensili portatili e stazionari I tubi in metallo e plastica secondo gli schizzi\n- Per creare un circuito chiuso, saldare le singole parti del tubo insieme\n- Installare anche le valvole di spegnimento e di regolazione della pressione\n- Infine, la funzione dell'intero impianto è controllata\nAiutiamo dove è più necessario. Siamo la forza di sostegno. Contattateci e vi consigliamo. Attendiamo con ansia la vostra applicazione.\nNota: Si prega di notare che le domande vengono elaborate per posta, ma non vengono restituite per motivi amministrativi.",
+        "en": "If you are looking for a job or are simply dissatisfied with your work environment, please contact us. We are looking for a trained heating installer for temporary employment for our client in the greater Zurich area.\nIts tasks shall include:\n- You are the expert when it comes to heating and air conditioning in buildings of all kinds\n- Sawing with hand-held and stationary machines and tools The pipes made of metal and plastic according to the sketches\n- To create a closed circuit, weld the individual pipe parts together\n- Install the shut-off and pressure regulator valves also\n- Finally, the function of the entire plant is controlled\nWe help where it is most needed. We are the supporting force. Just contact us and let us advise you. We look forward to your application.\nNote: Please note that applications are processed by post, but are not returned for administrative reasons.",
+        "de": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Heizungsinstallateur/in EFZ zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Si vous cherchez un emploi ou si vous êtes simplement insatisfait de votre milieu de travail, veuillez nous contacter. Nous recherchons un installateur de chauffage qualifié pour un emploi temporaire pour notre client dans la grande région de Zurich.\nSes tâches comprennent:\n- Vous êtes l'expert en matière de chauffage et de climatisation dans les bâtiments de toutes sortes\n- Sciage avec machines et outils portatifs et fixes Les tuyaux en métal et en plastique selon les croquis\n- Pour créer un circuit fermé, souder les pièces individuelles du tuyau ensemble\n- Installez également les vannes d'arrêt et de détendeur\n- Enfin, la fonction de l'ensemble de la plante est contrôlée\nNous aidons là où c'est le plus nécessaire. Nous sommes la force de soutien. Contactez-nous et laissez-nous vous conseiller. Nous attendons avec impatience votre candidature.\nRemarque : Veuillez noter que les demandes sont traitées par la poste, mais ne sont pas retournées pour des raisons administratives."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46048",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-21T21:12:44.655Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-04",
+      "postedDate": "2026-05-04",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46048",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "heizungsinstallateur-in-efz-zurich-brefispersonal-ch",
+          "heizungsinstallateur-in-efz-brefis-personal-ag-zurich"
+        ],
+        "en": [
+          "heizungsinstallateur-in-efz-brefis-personal-ag-zurich"
+        ],
+        "de": [
+          "heizungsinstallateur-in-efz-brefis-personal-ag-zurich"
+        ],
+        "fr": [
+          "heizungsinstallateur-in-efz-brefis-personal-ag-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "heizungsinstallateur-in-efz-zurich-brefispersonal-ch",
+        "heizungsinstallateur-in-efz-brefis-personal-ag-zurich"
+      ],
+      "firstSeenAt": "2026-09-27T05:22:20.063Z",
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-20T21:12:44.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -287,7 +468,7 @@
       "slugByLocale": {
         "it": "installatore-trice-di-impianti-di-riscaldamento-afc-brefis-personal-ag-zh",
         "en": "heating-installer-efz-brefis-personal-ag-zh",
-        "de": "heizungsinstallateur-in-efz-brefis-personal-ag-zh",
+        "de": "heizungsinstallateur-in-efz-zh-brefispersonal-ch",
         "fr": "installateur-trice-en-chauffage-cfc-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
@@ -312,7 +493,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46047",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.988Z",
+      "crawledAt": "2026-12-21T21:12:44.655Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -341,7 +522,7 @@
           "heizungsinstallateur-in-efz-brefis-personal-ag-zh"
         ],
         "de": [
-          "heizungsinstallateur-in-efz-zh-brefispersonal-ch"
+          "heizungsinstallateur-in-efz-brefis-personal-ag-zh"
         ],
         "fr": [
           "heizungsinstallateur-in-efz-brefis-personal-ag-zh"
@@ -368,95 +549,7 @@
       },
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.988Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "brefispersonal-02a60fea8ebb",
-      "slug": "installatore-trice-di-impianti-di-riscaldamento-efz-brefis-personal-ag-zurich",
-      "slugByLocale": {
-        "it": "installatore-trice-di-impianti-di-riscaldamento-efz-brefis-personal-ag-zurich",
-        "en": "heating-installer-efz-brefis-personal-ag-zurich",
-        "de": "heizungsinstallateur-in-efz-brefis-personal-ag-zurich",
-        "fr": "installateur-trice-en-chauffage-cfc-brefis-personal-ag-zurich"
-      },
-      "company": "brefis personal ag",
-      "companyKey": "brefispersonal",
-      "companyDomain": "brefis.ch",
-      "title": "Heizungsinstallateur/in EFZ",
-      "titleByLocale": {
-        "it": "Installatore/trice di impianti di riscaldamento EFZ",
-        "en": "Heating installer EFZ",
-        "de": "Heizungsinstallateur/in EFZ",
-        "fr": "Installateur/trice en chauffage CFC"
-      },
-      "description": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Heizungsinstallateur/in EFZ zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
-      "descriptionByLocale": {
-        "it": "Se stai cercando un lavoro o sei semplicemente insoddisfatto del tuo ambiente di lavoro, contattaci. Stiamo cercando un installatore di riscaldamento addestrato per un impiego temporaneo per il nostro cliente nella zona più grande di Zurigo.\nI suoi compiti comprendono:\n- Sei l'esperto quando si tratta di riscaldamento e aria condizionata in edifici di ogni tipo\n- Segatura con macchine e utensili portatili e stazionari I tubi in metallo e plastica secondo gli schizzi\n- Per creare un circuito chiuso, saldare le singole parti del tubo insieme\n- Installare anche le valvole di spegnimento e di regolazione della pressione\n- Infine, la funzione dell'intero impianto è controllata\nAiutiamo dove è più necessario. Siamo la forza di sostegno. Contattateci e vi consigliamo. Attendiamo con ansia la vostra applicazione.\nNota: Si prega di notare che le domande vengono elaborate per posta, ma non vengono restituite per motivi amministrativi.",
-        "en": "If you are looking for a job or are simply dissatisfied with your work environment, please contact us. We are looking for a trained heating installer for temporary employment for our client in the greater Zurich area.\nIts tasks shall include:\n- You are the expert when it comes to heating and air conditioning in buildings of all kinds\n- Sawing with hand-held and stationary machines and tools The pipes made of metal and plastic according to the sketches\n- To create a closed circuit, weld the individual pipe parts together\n- Install the shut-off and pressure regulator valves also\n- Finally, the function of the entire plant is controlled\nWe help where it is most needed. We are the supporting force. Just contact us and let us advise you. We look forward to your application.\nNote: Please note that applications are processed by post, but are not returned for administrative reasons.",
-        "de": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Heizungsinstallateur/in EFZ zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
-        "fr": "Si vous cherchez un emploi ou si vous êtes simplement insatisfait de votre milieu de travail, veuillez nous contacter. Nous recherchons un installateur de chauffage qualifié pour un emploi temporaire pour notre client dans la grande région de Zurich.\nSes tâches comprennent:\n- Vous êtes l'expert en matière de chauffage et de climatisation dans les bâtiments de toutes sortes\n- Sciage avec machines et outils portatifs et fixes Les tuyaux en métal et en plastique selon les croquis\n- Pour créer un circuit fermé, souder les pièces individuelles du tuyau ensemble\n- Installez également les vannes d'arrêt et de détendeur\n- Enfin, la fonction de l'ensemble de la plante est contrôlée\nNous aidons là où c'est le plus nécessaire. Nous sommes la force de soutien. Contactez-nous et laissez-nous vous conseiller. Nous attendons avec impatience votre candidature.\nRemarque : Veuillez noter que les demandes sont traitées par la poste, mais ne sont pas retournées pour des raisons administratives."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://brefis.ch/Vacancyboard/Detail/46048",
-      "source": "brefis personal ag Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.988Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-05-04",
-      "postedDate": "2026-05-04",
-      "postingDateSource": "reported",
-      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46048",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "heizungsinstallateur-in-efz-zurich-brefispersonal-ch",
-          "heizungsinstallateur-in-efz-brefis-personal-ag-zurich"
-        ],
-        "en": [
-          "heizungsinstallateur-in-efz-brefis-personal-ag-zurich"
-        ],
-        "de": [
-          "heizungsinstallateur-in-efz-zurich-brefispersonal-ch"
-        ],
-        "fr": [
-          "heizungsinstallateur-in-efz-brefis-personal-ag-zurich"
-        ]
-      },
-      "previousSlugs": [
-        "heizungsinstallateur-in-efz-zurich-brefispersonal-ch",
-        "heizungsinstallateur-in-efz-brefis-personal-ag-zurich"
-      ],
-      "firstSeenAt": "2026-09-27T05:22:20.063Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.988Z",
+      "validThrough": "2027-01-20T21:12:44.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -465,7 +558,7 @@
       "slugByLocale": {
         "it": "elettromontatore-trice-qualificato-a-brefis-personal-ag-zh",
         "en": "trained-electrical-installer-brefis-personal-ag-zh",
-        "de": "elektromonteur-in-gelernt-brefis-personal-ag-zh",
+        "de": "elektromonteur-in-gelernt-zh-brefispersonal-ch",
         "fr": "electricien-ne-qualifie-e-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
@@ -490,7 +583,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46054",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.985Z",
+      "crawledAt": "2026-12-21T21:12:44.645Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -517,14 +610,15 @@
           "elektromonteur-in-gelernt-zh-brefispersonal-ch"
         ],
         "de": [
-          "elektromonteur-in-gelernt-zh-brefispersonal-ch"
+          "elektromonteur-in-gelernt-brefis-personal-ag-zh"
         ],
         "fr": [
           "elektromonteur-in-gelernt-zh-brefispersonal-ch"
         ]
       },
       "previousSlugs": [
-        "elektromonteur-in-gelernt-zh-brefispersonal-ch"
+        "elektromonteur-in-gelernt-zh-brefispersonal-ch",
+        "elektromonteur-in-gelernt-brefis-personal-ag-zh"
       ],
       "firstSeenAt": "2026-09-27T05:22:20.056Z",
       "salaryMin": 83000,
@@ -542,7 +636,7 @@
       },
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.985Z",
+      "validThrough": "2027-01-20T21:12:44.645Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -551,7 +645,7 @@
       "slugByLocale": {
         "it": "elettricista-di-montaggio-qualificato-a-brefis-personal-ag-zh",
         "en": "trained-installation-electrician-brefis-personal-ag-zh",
-        "de": "montageelektriker-in-gelernt-brefis-personal-ag-zh",
+        "de": "montageelektriker-in-gelernt-zh-brefispersonal-ch",
         "fr": "electricien-ne-de-montage-qualifie-e-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
@@ -576,7 +670,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46055",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.985Z",
+      "crawledAt": "2026-12-21T21:12:44.644Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -604,7 +698,7 @@
           "montageelektriker-in-gelernt-brefis-personal-ag-zh"
         ],
         "de": [
-          "montageelektriker-in-gelernt-zh-brefispersonal-ch"
+          "montageelektriker-in-gelernt-brefis-personal-ag-zh"
         ],
         "fr": [
           "montageelektriker-in-gelernt-brefis-personal-ag-zh"
@@ -630,7 +724,7 @@
       },
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.985Z",
+      "validThrough": "2027-01-20T21:12:44.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -639,7 +733,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-cfc-brefis-personal-ag-zurich",
         "en": "electrical-installer-efz-brefis-personal-ag-zurich",
-        "de": "elektroinstallateur-in-efz-brefis-personal-ag-zurich",
+        "de": "elektroinstallateur-in-efz-zurich-brefispersonal-ch",
         "fr": "installateur-trice-electricien-ne-efz-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
@@ -664,7 +758,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46057",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.984Z",
+      "crawledAt": "2026-12-21T21:12:44.643Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -691,7 +785,7 @@
           "elektroinstallateur-in-efz-brefis-personal-ag-zurich"
         ],
         "de": [
-          "elektroinstallateur-in-efz-zurich-brefispersonal-ch"
+          "elektroinstallateur-in-efz-brefis-personal-ag-zurich"
         ],
         "fr": [
           "elektroinstallateur-in-efz-brefis-personal-ag-zurich"
@@ -717,7 +811,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.984Z",
+      "validThrough": "2027-01-20T21:12:44.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -726,7 +820,7 @@
       "slugByLocale": {
         "it": "installatore-trice-di-impianti-di-riscaldamento-qualificato-a-brefis-personal-ag-zurich",
         "en": "trained-heating-installer-brefis-personal-ag-zurich",
-        "de": "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich",
+        "de": "heizungsmonteur-in-gelernt-zurich-brefispersonal-ch",
         "fr": "monteur-monteuse-en-chauffage-qualifie-e-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
@@ -751,7 +845,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46058",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.983Z",
+      "crawledAt": "2026-12-21T21:12:44.641Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -779,7 +873,7 @@
           "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich"
         ],
         "de": [
-          "heizungsmonteur-in-gelernt-zurich-brefispersonal-ch"
+          "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich"
         ],
         "fr": [
           "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich"
@@ -805,7 +899,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.983Z",
+      "validThrough": "2027-01-20T21:12:44.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -814,7 +908,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-cfc-brefis-personal-ag-zh",
         "en": "electrical-installer-efz-brefis-personal-ag-zh",
-        "de": "elektroinstallateur-in-efz-brefis-personal-ag-zh",
+        "de": "elektroinstallateur-in-efz-zh-brefispersonal-ch",
         "fr": "installateur-trice-electricien-ne-efz-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
@@ -839,7 +933,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46060",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.982Z",
+      "crawledAt": "2026-12-21T21:12:44.637Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -866,7 +960,7 @@
           "elektroinstallateur-in-efz-brefis-personal-ag-zh"
         ],
         "de": [
-          "elektroinstallateur-in-efz-zh-brefispersonal-ch"
+          "elektroinstallateur-in-efz-brefis-personal-ag-zh"
         ],
         "fr": [
           "elektroinstallateur-in-efz-brefis-personal-ag-zh"
@@ -892,7 +986,7 @@
       },
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.982Z",
+      "validThrough": "2027-01-20T21:12:44.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -901,7 +995,7 @@
       "slugByLocale": {
         "it": "costruttore-trice-metallico-a-afc-brefis-personal-ag-zurich",
         "en": "metal-fabricator-efz-brefis-personal-ag-zurich",
-        "de": "metallbauer-in-efz-brefis-personal-ag-zurich",
+        "de": "metallbauer-in-efz-zurich-brefispersonal-ch",
         "fr": "constructeur-trice-metallique-cfc-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
@@ -926,7 +1020,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46062",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.981Z",
+      "crawledAt": "2026-12-21T21:12:44.636Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -953,14 +1047,15 @@
           "metallbauer-in-efz-zurich-brefispersonal-ch"
         ],
         "de": [
-          "metallbauer-in-efz-zurich-brefispersonal-ch"
+          "metallbauer-in-efz-brefis-personal-ag-zurich"
         ],
         "fr": [
           "metallbauer-in-efz-zurich-brefispersonal-ch"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-efz-zurich-brefispersonal-ch"
+        "metallbauer-in-efz-zurich-brefispersonal-ch",
+        "metallbauer-in-efz-brefis-personal-ag-zurich"
       ],
       "firstSeenAt": "2026-09-27T05:22:20.043Z",
       "salaryMin": 83000,
@@ -978,7 +1073,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.981Z",
+      "validThrough": "2027-01-20T21:12:44.636Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -987,7 +1082,7 @@
       "slugByLocale": {
         "it": "montatore-trice-qualificato-a-di-impianti-di-ventilazione-brefis-personal-ag-zurich",
         "en": "trained-ventilation-installer-brefis-personal-ag-zurich",
-        "de": "luftungsmonteur-in-gelernt-brefis-personal-ag-zurich",
+        "de": "luftungsmonteur-in-gelernt-zurich-brefispersonal-ch",
         "fr": "monteur-euse-en-ventilation-qualifie-e-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
@@ -1012,7 +1107,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46069",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.978Z",
+      "crawledAt": "2026-12-21T21:12:44.626Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1040,7 +1135,7 @@
           "luftungsmonteur-in-gelernt-brefis-personal-ag-zurich"
         ],
         "de": [
-          "luftungsmonteur-in-gelernt-zurich-brefispersonal-ch"
+          "luftungsmonteur-in-gelernt-brefis-personal-ag-zurich"
         ],
         "fr": [
           "luftungsmonteur-in-gelernt-brefis-personal-ag-zurich"
@@ -1066,7 +1161,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.978Z",
+      "validThrough": "2027-01-20T21:12:44.626Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1075,7 +1170,7 @@
       "slugByLocale": {
         "it": "falegname-qualificato-a-brefis-personal-ag-zh",
         "en": "trained-carpenter-brefis-personal-ag-zh",
-        "de": "schreiner-in-gelernt-brefis-personal-ag-zh",
+        "de": "schreiner-in-gelernt-zh-brefispersonal-ch",
         "fr": "menuisier-ere-qualifie-e-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
@@ -1100,7 +1195,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46070",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.977Z",
+      "crawledAt": "2026-12-21T21:12:44.624Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1127,14 +1222,15 @@
           "schreiner-in-gelernt-zh-brefispersonal-ch"
         ],
         "de": [
-          "schreiner-in-gelernt-zh-brefispersonal-ch"
+          "schreiner-in-gelernt-brefis-personal-ag-zh"
         ],
         "fr": [
           "schreiner-in-gelernt-zh-brefispersonal-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-gelernt-zh-brefispersonal-ch"
+        "schreiner-in-gelernt-zh-brefispersonal-ch",
+        "schreiner-in-gelernt-brefis-personal-ag-zh"
       ],
       "firstSeenAt": "2026-09-27T05:22:20.060Z",
       "salaryMin": 83000,
@@ -1152,7 +1248,7 @@
       },
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.977Z",
+      "validThrough": "2027-01-20T21:12:44.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1161,7 +1257,7 @@
       "slugByLocale": {
         "it": "installatore-trice-sanitario-a-qualificato-a-brefis-personal-ag-zurich",
         "en": "qualified-sanitary-installer-brefis-personal-ag-zurich",
-        "de": "sanitarmonteur-in-gelernt-brefis-personal-ag-zurich",
+        "de": "sanitarmonteur-in-gelernt-zurich-brefispersonal-ch",
         "fr": "installateur-trice-sanitaire-qualifie-e-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
@@ -1186,7 +1282,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46071",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.977Z",
+      "crawledAt": "2026-12-21T21:12:44.623Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1213,14 +1309,15 @@
           "sanitarmonteur-in-gelernt-zurich-brefispersonal-ch"
         ],
         "de": [
-          "sanitarmonteur-in-gelernt-zurich-brefispersonal-ch"
+          "sanitarmonteur-in-gelernt-brefis-personal-ag-zurich"
         ],
         "fr": [
           "sanitarmonteur-in-gelernt-zurich-brefispersonal-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarmonteur-in-gelernt-zurich-brefispersonal-ch"
+        "sanitarmonteur-in-gelernt-zurich-brefispersonal-ch",
+        "sanitarmonteur-in-gelernt-brefis-personal-ag-zurich"
       ],
       "firstSeenAt": "2026-09-27T05:22:20.059Z",
       "salaryMin": 83000,
@@ -1238,7 +1335,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.977Z",
+      "validThrough": "2027-01-20T21:12:44.623Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1247,7 +1344,7 @@
       "slugByLocale": {
         "it": "copritetto-qualificato-a-brefis-personal-ag-zurich",
         "en": "trained-roofer-brefis-personal-ag-zurich",
-        "de": "dachdecker-in-gelernt-brefis-personal-ag-zurich",
+        "de": "dachdecker-in-gelernt-zurich-brefispersonal-ch",
         "fr": "couvreur-couvreuse-qualifie-e-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
@@ -1272,7 +1369,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46072",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.976Z",
+      "crawledAt": "2026-12-21T21:12:44.621Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1299,14 +1396,15 @@
           "dachdecker-in-gelernt-zurich-brefispersonal-ch"
         ],
         "de": [
-          "dachdecker-in-gelernt-zurich-brefispersonal-ch"
+          "dachdecker-in-gelernt-brefis-personal-ag-zurich"
         ],
         "fr": [
           "dachdecker-in-gelernt-zurich-brefispersonal-ch"
         ]
       },
       "previousSlugs": [
-        "dachdecker-in-gelernt-zurich-brefispersonal-ch"
+        "dachdecker-in-gelernt-zurich-brefispersonal-ch",
+        "dachdecker-in-gelernt-brefis-personal-ag-zurich"
       ],
       "firstSeenAt": "2026-12-19T22:35:09.321Z",
       "salaryMin": 83000,
@@ -1324,7 +1422,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.976Z",
+      "validThrough": "2027-01-20T21:12:44.621Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1333,7 +1431,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-qualificato-a-brefis-personal-ag-zurich",
         "en": "trained-electrical-fitter-brefis-personal-ag-zurich",
-        "de": "elektromonteur-in-gelernt-brefis-personal-ag-zurich",
+        "de": "elektromonteur-in-gelernt-zurich-brefispersonal-ch",
         "fr": "monteur-electricien-monteuse-electricienne-qualifie-e-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
@@ -1358,7 +1456,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46073",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.975Z",
+      "crawledAt": "2026-12-21T21:12:44.618Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1385,14 +1483,15 @@
           "elektromonteur-in-gelernt-zurich-brefispersonal-ch"
         ],
         "de": [
-          "elektromonteur-in-gelernt-zurich-brefispersonal-ch"
+          "elektromonteur-in-gelernt-brefis-personal-ag-zurich"
         ],
         "fr": [
           "elektromonteur-in-gelernt-zurich-brefispersonal-ch"
         ]
       },
       "previousSlugs": [
-        "elektromonteur-in-gelernt-zurich-brefispersonal-ch"
+        "elektromonteur-in-gelernt-zurich-brefispersonal-ch",
+        "elektromonteur-in-gelernt-brefis-personal-ag-zurich"
       ],
       "firstSeenAt": "2026-12-19T22:35:09.320Z",
       "salaryMin": 83000,
@@ -1410,7 +1509,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.975Z",
+      "validThrough": "2027-01-20T21:12:44.618Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1419,7 +1518,7 @@
       "slugByLocale": {
         "it": "falegname-qualificato-a-brefis-personal-ag-zurich",
         "en": "trained-carpenter-brefis-personal-ag-zurich",
-        "de": "schreiner-in-gelernt-brefis-personal-ag-zurich",
+        "de": "schreiner-in-gelernt-zurich-brefispersonal-ch",
         "fr": "menuisier-ere-qualifie-e-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
@@ -1444,7 +1543,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46076",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.973Z",
+      "crawledAt": "2026-12-21T21:12:44.613Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1471,14 +1570,15 @@
           "schreiner-in-gelernt-zurich-brefispersonal-ch"
         ],
         "de": [
-          "schreiner-in-gelernt-zurich-brefispersonal-ch"
+          "schreiner-in-gelernt-brefis-personal-ag-zurich"
         ],
         "fr": [
           "schreiner-in-gelernt-zurich-brefispersonal-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-gelernt-zurich-brefispersonal-ch"
+        "schreiner-in-gelernt-zurich-brefispersonal-ch",
+        "schreiner-in-gelernt-brefis-personal-ag-zurich"
       ],
       "firstSeenAt": "2026-09-27T05:22:20.044Z",
       "salaryMin": 83000,
@@ -1496,7 +1596,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.973Z",
+      "validThrough": "2027-01-20T21:12:44.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1505,7 +1605,7 @@
       "slugByLocale": {
         "it": "montatore-montatrice-elettrico-a-brefis-personal-ag-zh",
         "en": "electrical-installer-brefis-personal-ag-zh",
-        "de": "elektromonteur-in-brefis-personal-ag-zh",
+        "de": "elektromonteur-in-zh-brefispersonal-ch",
         "fr": "monteur-electricien-monteuse-electricienne-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
@@ -1530,7 +1630,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46097",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.962Z",
+      "crawledAt": "2026-12-21T21:12:44.577Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1557,14 +1657,15 @@
           "elektromonteur-in-zh-brefispersonal-ch"
         ],
         "de": [
-          "elektromonteur-in-zh-brefispersonal-ch"
+          "elektromonteur-in-brefis-personal-ag-zh"
         ],
         "fr": [
           "elektromonteur-in-zh-brefispersonal-ch"
         ]
       },
       "previousSlugs": [
-        "elektromonteur-in-zh-brefispersonal-ch"
+        "elektromonteur-in-zh-brefispersonal-ch",
+        "elektromonteur-in-brefis-personal-ag-zh"
       ],
       "firstSeenAt": "2026-12-19T22:35:09.298Z",
       "salaryMin": 83000,
@@ -1582,7 +1683,7 @@
       },
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.962Z",
+      "validThrough": "2027-01-20T21:12:44.577Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1591,7 +1692,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-di-impianti-di-ventilazione-qualificato-a-brefis-personal-ag-zh",
         "en": "qualified-ventilation-installer-brefis-personal-ag-zh",
-        "de": "luftungsmonteur-in-gelernt-brefis-personal-ag-zh",
+        "de": "luftungsmonteur-in-gelernt-zh-brefispersonal-ch",
         "fr": "monteur-en-ventilation-qualifie-monteuse-en-ventilation-qualifiee-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
@@ -1616,7 +1717,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46114",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.957Z",
+      "crawledAt": "2026-12-21T21:12:44.562Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1644,7 +1745,7 @@
           "luftungsmonteur-in-gelernt-brefis-personal-ag-zh"
         ],
         "de": [
-          "luftungsmonteur-in-gelernt-zh-brefispersonal-ch"
+          "luftungsmonteur-in-gelernt-brefis-personal-ag-zh"
         ],
         "fr": [
           "luftungsmonteur-in-gelernt-brefis-personal-ag-zh"
@@ -1670,7 +1771,7 @@
       },
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.957Z",
+      "validThrough": "2027-01-20T21:12:44.562Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1679,7 +1780,7 @@
       "slugByLocale": {
         "it": "montatore-montatrice-di-tapparelle-qualificato-a-brefis-personal-ag-zurich",
         "en": "qualified-blinds-installer-brefis-personal-ag-zurich",
-        "de": "storenmonteur-in-gelernt-brefis-personal-ag-zurich",
+        "de": "storenmonteur-in-gelernt-zurich-brefispersonal-ch",
         "fr": "monteur-de-stores-qualifie-monteuse-de-stores-qualifiee-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
@@ -1704,7 +1805,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46851",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.944Z",
+      "crawledAt": "2026-12-21T21:12:44.530Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1725,7 +1826,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "storenmonteur-in-gelernt-zurich-brefispersonal-ch"
+          "storenmonteur-in-gelernt-brefis-personal-ag-zurich"
         ],
         "it": [
           "storenmonteur-in-gelernt-zurich-brefispersonal-ch"
@@ -1738,7 +1839,8 @@
         ]
       },
       "previousSlugs": [
-        "storenmonteur-in-gelernt-zurich-brefispersonal-ch"
+        "storenmonteur-in-gelernt-zurich-brefispersonal-ch",
+        "storenmonteur-in-gelernt-brefis-personal-ag-zurich"
       ],
       "firstSeenAt": "2026-12-19T22:35:09.265Z",
       "salaryMin": 83000,
@@ -1756,7 +1858,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.944Z",
+      "validThrough": "2027-01-20T21:12:44.530Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1765,7 +1867,7 @@
       "slugByLocale": {
         "it": "direttore-direttrice-brefis-personal-ag-zh",
         "en": "managing-director-brefis-personal-ag-zh",
-        "de": "geschaftsfuhrer-in-brefis-personal-ag-zh",
+        "de": "geschaftsfuhrer-in-zh-brefispersonal-ch",
         "fr": "directeur-general-directrice-generale-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
@@ -1790,7 +1892,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46860",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.940Z",
+      "crawledAt": "2026-12-21T21:12:44.517Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1811,7 +1913,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "geschaftsfuhrer-in-zh-brefispersonal-ch"
+          "geschaftsfuhrer-in-brefis-personal-ag-zh"
         ],
         "it": [
           "geschaftsfuhrer-in-zh-brefispersonal-ch",
@@ -1844,7 +1946,7 @@
       },
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.940Z",
+      "validThrough": "2027-01-20T21:12:44.517Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1853,7 +1955,7 @@
       "slugByLocale": {
         "it": "costruttore-costruttrice-di-tetti-piani-qualificato-a-brefis-personal-ag-zh",
         "en": "qualified-flat-roofer-brefis-personal-ag-zh",
-        "de": "flachdachbauer-in-gelernt-brefis-personal-ag-zh",
+        "de": "flachdachbauer-in-gelernt-zh-brefispersonal-ch",
         "fr": "couvreur-euse-de-toits-plats-qualifie-e-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
@@ -1878,7 +1980,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46870",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.935Z",
+      "crawledAt": "2026-12-21T21:12:44.505Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1899,7 +2001,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "flachdachbauer-in-gelernt-zh-brefispersonal-ch"
+          "flachdachbauer-in-gelernt-brefis-personal-ag-zh"
         ],
         "it": [
           "flachdachbauer-in-gelernt-zh-brefispersonal-ch"
@@ -1912,7 +2014,8 @@
         ]
       },
       "previousSlugs": [
-        "flachdachbauer-in-gelernt-zh-brefispersonal-ch"
+        "flachdachbauer-in-gelernt-zh-brefispersonal-ch",
+        "flachdachbauer-in-gelernt-brefis-personal-ag-zh"
       ],
       "firstSeenAt": "2026-12-19T22:35:09.247Z",
       "salaryMin": 83000,
@@ -1930,7 +2033,7 @@
       },
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.935Z",
+      "validThrough": "2027-01-20T21:12:44.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1939,7 +2042,7 @@
       "slugByLocale": {
         "it": "costruttore-costruttrice-di-tetti-piani-qualificato-a-brefis-personal-ag-zurich",
         "en": "qualified-flat-roofer-brefis-personal-ag-zurich",
-        "de": "flachdachbauer-in-gelernt-brefis-personal-ag-zurich",
+        "de": "flachdachbauer-in-gelernt-zurich-brefispersonal-ch",
         "fr": "couvreur-euse-de-toits-plats-qualifie-e-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
@@ -1964,7 +2067,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46878",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.931Z",
+      "crawledAt": "2026-12-21T21:12:44.494Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1985,7 +2088,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "flachdachbauer-in-gelernt-zurich-brefispersonal-ch"
+          "flachdachbauer-in-gelernt-brefis-personal-ag-zurich"
         ],
         "it": [
           "flachdachbauer-in-gelernt-zurich-brefispersonal-ch"
@@ -1998,7 +2101,8 @@
         ]
       },
       "previousSlugs": [
-        "flachdachbauer-in-gelernt-zurich-brefispersonal-ch"
+        "flachdachbauer-in-gelernt-zurich-brefispersonal-ch",
+        "flachdachbauer-in-gelernt-brefis-personal-ag-zurich"
       ],
       "firstSeenAt": "2026-12-19T22:35:09.237Z",
       "salaryMin": 83000,
@@ -2016,102 +2120,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.931Z",
+      "validThrough": "2027-01-20T21:12:44.494Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "brefispersonal-ac6cf5f332fa",
-      "slug": "montatore-montatrice-sanitario-a-qualificato-a-brefis-personal-ag-zh",
-      "slugByLocale": {
-        "de": "sanitarmonteur-in-gelernt-brefis-personal-ag-zh",
-        "it": "montatore-montatrice-sanitario-a-qualificato-a-brefis-personal-ag-zh",
-        "en": "qualified-plumbing-fitter-brefis-personal-ag-zh",
-        "fr": "monteur-monteuse-sanitaire-qualifie-e-brefis-personal-ag-zh"
-      },
-      "company": "brefis personal ag",
-      "companyKey": "brefispersonal",
-      "companyDomain": "brefis.ch",
-      "title": "Sanitärmonteur/in gelernt",
-      "titleByLocale": {
-        "de": "Sanitärmonteur/in gelernt",
-        "it": "Montatore/montatrice sanitario/a qualificato/a",
-        "en": "Qualified plumbing fitter",
-        "fr": "Monteur/monteuse sanitaire qualifié(e)"
-      },
-      "description": "Wir begeistern unsere Mandanten mit hoher Eigeninitiative und persönlichem Engagement. Zur Verstärkung seines Teams suchen wir ab sofort eine fleissige Persönlichkeit als Sanitärmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\nAls bauleitende/r Sanitärmonteur/in können Sie Ihr Fachwissen, Ihre Menschenkenntnisse sowie Ihr Führungstalent unter einen Hut bringen. Ihre Aufgaben sehen wie folgt aus:\n- Sie betreuen die bestehenden Kunden und akquirieren neue und pflegen einen guten Kontakt mit unseren Lieferfirmen sowie Bauherren\n- Von Bauunternehmen oder Architekturbüros als Auftraggeber erhalten Sie meistens technische Zeichnungen, anhand derer Sie Skizzen anfertigen\n- Danach planen Sie die Bauausführung\nWir freuen uns, Sie professionell und tatkräftig bei Ihrer Stellensuche zu unterstützen. Bitte senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
-      "descriptionByLocale": {
-        "de": "Wir begeistern unsere Mandanten mit hoher Eigeninitiative und persönlichem Engagement. Zur Verstärkung seines Teams suchen wir ab sofort eine fleissige Persönlichkeit als Sanitärmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\nAls bauleitende/r Sanitärmonteur/in können Sie Ihr Fachwissen, Ihre Menschenkenntnisse sowie Ihr Führungstalent unter einen Hut bringen. Ihre Aufgaben sehen wie folgt aus:\n- Sie betreuen die bestehenden Kunden und akquirieren neue und pflegen einen guten Kontakt mit unseren Lieferfirmen sowie Bauherren\n- Von Bauunternehmen oder Architekturbüros als Auftraggeber erhalten Sie meistens technische Zeichnungen, anhand derer Sie Skizzen anfertigen\n- Danach planen Sie die Bauausführung\nWir freuen uns, Sie professionell und tatkräftig bei Ihrer Stellensuche zu unterstützen. Bitte senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
-        "it": "Ispiriamo i nostri clienti con grande iniziativa e impegno personale. Per rafforzare il suo team, stiamo cercando una personalità diligente come un apparecchio sanitario imparato per un lavoro temporaneo.\nI suoi compiti comprendono:\nIn qualità di direttore di costruzione / sanitari, è possibile combinare la vostra competenza, la vostra conoscenza delle persone e il vostro talento di leadership. I loro compiti sono i seguenti:\n- Si occupano di clienti esistenti e acquisiscono nuovi e mantengono un buon contatto con i nostri fornitori e costruttori\n- Dalle aziende edili o dagli uffici architettonici come cliente, di solito ricevi disegni tecnici sulla base dei quali fai schizzi\n- Allora pianificare la costruzione.\nNon vediamo l'ora di supportarti professionalmente e attivamente nella tua ricerca di lavoro. Vi preghiamo di inviarci i vostri documenti applicativi completi.\nNota: Si prega di notare che le domande vengono elaborate per posta, ma non vengono restituite per motivi amministrativi.",
-        "en": "We inspire our clients with great initiative and personal commitment. To strengthen his team, we are looking for a diligent personality as a sanitary fitter learned for temporary employment.\nIts tasks shall include:\nAs a construction manager / sanitary fitter you can combine your expertise, your knowledge of people and your leadership talent. Their tasks are as follows:\n- They look after existing customers and acquire new ones and maintain good contact with our suppliers and builders\n- From construction companies or architectural offices as a client, you usually receive technical drawings on the basis of which you make sketches\n- Then plan for the construction.\nWe look forward to supporting you professionally and actively in your job search. Please send us your complete application documents.\nNote: Please note that applications are processed by post, but are not returned for administrative reasons.",
-        "fr": "Nous inspirons nos clients avec une grande initiative et un engagement personnel. Pour renforcer son équipe, nous cherchons une personnalité diligente en tant qu'installateur sanitaire appris pour un emploi temporaire.\nSes tâches comprennent:\nEn tant que responsable de la construction / installateur sanitaire, vous pouvez combiner votre expertise, votre connaissance des gens et votre talent de leadership. Leurs tâches sont les suivantes :\n- Ils s'occupent des clients existants et en acquièrent de nouveaux et maintiennent un bon contact avec nos fournisseurs et constructeurs\n- Des entreprises de construction ou des bureaux d'architecture en tant que client, vous recevez généralement des dessins techniques sur la base desquels vous faites des croquis\n- Alors planifiez la construction.\nNous sommes impatients de vous soutenir professionnellement et activement dans votre recherche d'emploi. Veuillez nous envoyer vos documents de candidature complets.\nRemarque : Veuillez noter que les demandes sont traitées par la poste, mais ne sont pas retournées pour des raisons administratives."
-      },
-      "location": "ZH",
-      "canton": "ZH",
-      "url": "https://brefis.ch/Vacancyboard/Detail/46039",
-      "source": "brefis personal ag Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:10:49.993Z",
-      "addressLocality": "ZH",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8902",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-04-27",
-      "postedDate": "2026-04-27",
-      "postingDateSource": "reported",
-      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46039",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "previousSlugs": [
-        "installatore-trice-di-impianti-sanitari-qualificato-a-brefis-personal-ag-zh",
-        "qualified-plumber-brefis-personal-ag-zh",
-        "monteur-euse-sanitaire-qualifie-e-brefis-personal-ag-zh",
-        "sanitarmonteur-in-gelernt-zh-brefispersonal-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "installatore-trice-di-impianti-sanitari-qualificato-a-brefis-personal-ag-zh",
-          "sanitarmonteur-in-gelernt-zh-brefispersonal-ch"
-        ],
-        "en": [
-          "qualified-plumber-brefis-personal-ag-zh",
-          "sanitarmonteur-in-gelernt-zh-brefispersonal-ch"
-        ],
-        "de": [
-          "sanitarmonteur-in-gelernt-zh-brefispersonal-ch"
-        ],
-        "fr": [
-          "monteur-euse-sanitaire-qualifie-e-brefis-personal-ag-zh",
-          "sanitarmonteur-in-gelernt-zh-brefispersonal-ch"
-        ]
-      },
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "ZH",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:10:49.993Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:35:09.354Z"
     }
   ]
 }
