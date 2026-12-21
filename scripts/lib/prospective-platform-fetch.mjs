@@ -10,6 +10,7 @@ const directory = process.env.PROSPECTIVE_THROTTLE_DIR
   || (process.env.CRAWLER_WAVE_RUNTIME === 'vm' ? '/work' : '');
 let tail = Promise.resolve();
 let nextAt = 0;
+let waitReason = 'gap';
 
 function retryAfterMs(value, now) {
   if (!value) return 0;
@@ -40,10 +41,15 @@ async function withPlatformLock(fn) {
       if (error.code === 'ENOENT') return '0';
       throw error;
     });
-    const timestamp = Number(saved);
+    const [deadline, reason = 'gap'] = saved.trim().split(' ');
+    const timestamp = Number(deadline);
     if (!Number.isFinite(timestamp)) throw new Error('Invalid Prospective platform cooldown');
-    nextAt = Math.max(nextAt, timestamp);
-    return await fn((value) => writeFile(state, String(value)));
+    if (timestamp >= nextAt) {
+      nextAt = timestamp;
+      waitReason = reason === 'retry-after' || reason === 'backoff' ? reason : 'gap';
+    }
+    // Keep the cause with the deadline so a different group can log the actual wait.
+    return await fn(() => writeFile(state, waitReason === 'gap' ? String(nextAt) : `${nextAt} ${waitReason}`));
   } finally {
     child.stdin.end();
     await ended;
@@ -61,17 +67,31 @@ export function prospectivePlatformFetch(fetchImpl = undiciFetch, { now = Date.n
   return async (url, options) => {
     for (let attempt = 0; ; attempt++) {
       const response = await queue(async (persist = async () => {}) => {
-        const pause = nextAt - now();
-        if (pause > 0) await wait(pause);
+        const startedAt = now();
+        const pause = nextAt - startedAt;
+        if (pause > 0) {
+          const host = new URL(url.url ?? url).hostname;
+          const member = process.env.CRAWLER_MEMBER || process.env.CRAWLER_LAUNCH_SLUG || '';
+          const group = process.env.CRAWLER_GROUP || process.env.GROUP_OVERRIDE || '';
+          console.log(`PROSPECTIVE_THROTTLE wait_ms=${pause} reason=${waitReason} host=${host} member=${member} group=${group} at=${new Date(startedAt).toISOString()}`);
+          await wait(pause);
+        }
         nextAt = now() + GAP_MS;
-        await persist(nextAt);
+        waitReason = 'gap';
+        await persist();
         const timeout = AbortSignal.timeout(timeoutMs);
         const signal = options?.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
         const result = await fetchImpl(url, { ...options, signal });
         if (result.status === 429) {
-          const delay = Math.max(GAP_MS * 2 ** attempt, retryAfterMs(result.headers?.get?.('retry-after'), now()));
-          nextAt = Math.max(nextAt, now() + delay);
-          await persist(nextAt);
+          const backoff = GAP_MS * 2 ** attempt;
+          const retryAfter = retryAfterMs(result.headers?.get?.('retry-after'), now());
+          const delay = Math.max(backoff, retryAfter);
+          const retryAt = now() + delay;
+          if (retryAt >= nextAt) {
+            nextAt = retryAt;
+            waitReason = retryAfter >= backoff ? 'retry-after' : 'backoff';
+          }
+          await persist();
         }
         // Release only after the body is consumed, so groups cannot overlap
         // downloads. The two consumers only need the response metadata/text.
