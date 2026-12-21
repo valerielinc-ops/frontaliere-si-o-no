@@ -5,7 +5,13 @@ on:
   # functions/index.js. GitHub's native schedule was removed after multi-hour
   # dispatch delays made live traffic stale; manual and freshness self-heals
   # keep using the same workflow_dispatch entrypoint.
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      shadow_slot_utc:
+        type: string
+        description: Nominal UTC slot supplied by the traffic collection dispatcher
+        required: false
+        default: ''
 
 concurrency:
   group: traffic-scheduler
@@ -123,3 +129,31 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           priority: '2'
           labels: Bug
+
+
+  shadow-pilot:
+    if: ${{ github.ref == 'refs/heads/main' && inputs.shadow_slot_utc != '' && vars.TRAFFIC_SHADOW_PILOT_SERVICE_ACCOUNT != '' && vars.TRAFFIC_SHADOW_PILOT_BUCKET != '' }}
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        with:
+          project_id: frontaliere-ticino
+          workload_identity_provider: projects/957502085858/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: ${{ vars.TRAFFIC_SHADOW_PILOT_SERVICE_ACCOUNT }}
+      - name: Run private traffic shadow pilot
+        env:
+          TRAFFIC_SHADOW_SLOT_UTC: ${{ inputs.shadow_slot_utc }}
+          TRAFFIC_SHADOW_BUCKET: ${{ vars.TRAFFIC_SHADOW_PILOT_BUCKET }}
+        run: node scripts/run-traffic-shadow-pilot.mjs
