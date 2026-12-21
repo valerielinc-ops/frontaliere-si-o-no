@@ -69,7 +69,6 @@ jobs:
           --only-env=FB_PAGE_ID,FB_PAGE_ACCESS_TOKEN,SOCIAL_COPY_EXPERIMENT_CONFIG
 
       - name: Schedule FB articles
-        if: inputs.dry_run != true && inputs.dry_run != 'true'
         env:
           FB_ARTICLE_VOLUME: ${{ github.event.inputs.volume || '4' }}
           FB_ARTICLE_MAX_AGE_DAYS: ${{ github.event.inputs.max_age_days || '2' }}
