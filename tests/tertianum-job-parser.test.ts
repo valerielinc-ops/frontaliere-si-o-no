@@ -34,6 +34,7 @@ vi.mock('../scripts/lib/expired-jobs-archive.mjs', () => ({
 }));
 
 import { buildJobPostingFacts } from '../build-plugins/shared/jobPostingSchema';
+import * as localityDirectory from '../scripts/lib/swiss-locality-directory.mjs';
 import { runStandardCrawlerPipeline } from '../scripts/lib/crawler-template.mjs';
 import {
   fetchAllTertianumJobs,
@@ -99,6 +100,58 @@ describe('Tertianum route locality stays bound to the detail title and official 
     expect(facts.jobLocation.address).toMatchObject({
       addressLocality: 'Zürich', addressRegion: 'ZH', addressCountry: 'CH', postalCode: '8053',
     });
+  });
+
+  it('corroborates a non-primary postal code with the exact indexed locality and canton', () => {
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Winterthur-Pflegefachfrau-Z%C3%BCri-8408/1234567/',
+      'Pflegefachfrau',
+    )).toMatchObject({ city: 'Winterthur', canton: 'ZH', postalCode: '8408' });
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Horgen-Pflegefachfrau-ZH-8408/1234567/',
+      'Pflegefachfrau',
+    )).toBeNull();
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Winterthur-Pflegefachfrau-SG-8408/1234567/',
+      'Pflegefachfrau',
+    )).toBeNull();
+  });
+
+  it('requires the exact source locality when a postal code is shared', () => {
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Luzern-Pflegefachfrau-LU-6005/1234567/',
+      'Pflegefachfrau',
+    )).toMatchObject({ city: 'Luzern', canton: 'LU', postalCode: '6005' });
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Horgen-Pflegefachfrau-LU-6005/1234567/',
+      'Pflegefachfrau',
+    )).toBeNull();
+  });
+
+  it.each([true, false])('requires detail evidence for a qualified postal locality (present: %s)', async (hasLocality) => {
+    const title = 'Assistant de soins';
+    const url = 'https://jobs.tertianum.ch/job/Nendaz-Assistant-de-soins-VS-1994/1234567/';
+    const sitemap = `<urlset><url><loc>${url}</loc></url></urlset>`;
+    const html = detailHtml(title).replace('Source description text.', hasLocality ? 'Poste situé à Aproz.' : 'Poste situé à Sion.');
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, { [url]: html })));
+
+    if (hasLocality) {
+      await expect(fetchAllTertianumJobs()).resolves.toMatchObject([{
+        addressLocality: 'Aproz (Nendaz)', canton: 'VS', postalCode: '1994',
+      }]);
+    } else {
+      await expect(fetchAllTertianumJobs()).resolves.toMatchObject([{ addressLocality: 'Nendaz', canton: 'VS' }]);
+    }
+  });
+
+  it('decodes XML apostrophes in sitemap URLs before matching the detail title', async () => {
+    const title = "Responsable d'unité";
+    const url = "https://jobs.tertianum.ch/job/Montreux-Responsable-d'unit%C3%A9-VD-1820/1234567/";
+    const sitemap = `<urlset><url><loc>${url.replace("'", '&apos;')}</loc></url></urlset>`;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, {
+      [url]: detailHtml(title),
+    })));
+    await expect(fetchAllTertianumJobs()).resolves.toMatchObject([{ addressLocality: 'Montreux', canton: 'VD' }]);
   });
 
   it.each([
@@ -226,16 +279,26 @@ describe('Tertianum route locality stays bound to the detail title and official 
 });
 
 describe('Tertianum snapshot publication', () => {
-  it.each([5, 4])('applies the location exclusion limit to %i title-matched routes', async (count) => {
+  it.each([
+    { count: 5, emptyOfficialPostalCode: false },
+    { count: 4, emptyOfficialPostalCode: false },
+    { count: 5, emptyOfficialPostalCode: true },
+  ])('applies the location exclusion limit to $count routes (empty official CAP: $emptyOfficialPostalCode)', async ({ count, emptyOfficialPostalCode }) => {
     const details = Object.fromEntries(Array.from({ length: count }, (_, index) => {
-      const city = index === 0 ? 'Unknownville' : 'Horgen';
-      const url = `https://jobs.tertianum.ch/job/${city}-Engineer-${index}-ZH-8810/${1234600 + index}/`;
+      const city = index === 0 && !emptyOfficialPostalCode ? 'Unknownville' : 'Horgen';
+      const postalCode = index === 0 && emptyOfficialPostalCode ? '8013' : '8810';
+      const url = `https://jobs.tertianum.ch/job/${city}-Engineer-${index}-ZH-${postalCode}/${1234600 + index}/`;
       return [url, detailHtml(`Engineer ${index}`)];
     }));
     const sitemap = `<urlset>${Object.keys(details).map((url) => `<url><loc>${url}</loc></url>`).join('')}</urlset>`;
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, details)));
 
+    mocks.readExisting.mockImplementation(() => [{
+      url: Object.keys(details)[0], id: 'previously-valid', companyKey: 'tertianum', slug: 'previously-valid',
+    }]);
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tertianum-location-exclusion-'));
+    const postalLookup = vi.spyOn(localityDirectory, 'officialLocalityPostalCode');
+    if (emptyOfficialPostalCode) postalLookup.mockReturnValueOnce('');
     try {
       const result = runStandardCrawlerPipeline({
         companyKey: 'tertianum',
@@ -250,18 +313,36 @@ describe('Tertianum snapshot publication', () => {
         expect(mocks.writeSlice).not.toHaveBeenCalled();
       } else {
         await result;
-        expect(mocks.writeSlice).toHaveBeenCalledWith(
-          'tertianum',
-          expect.arrayContaining([expect.objectContaining({ url: Object.keys(details)[1] })]),
-          expect.anything(),
-        );
-        expect(mocks.writeSlice.mock.calls[0][1]).toHaveLength(4);
+        const publishedJobs = mocks.writeSlice.mock.calls[0][1];
+        expect(publishedJobs).toHaveLength(4);
+        expect(publishedJobs).toEqual(expect.arrayContaining(
+          Object.keys(details).slice(1).map((url) => expect.objectContaining({ url, postalCode: '8810' })),
+        ));
+        if (emptyOfficialPostalCode) expect(postalLookup).toHaveBeenCalledWith('Horgen', 'ZH');
         expect(mocks.writeSummary).toHaveBeenCalledWith(expect.objectContaining({
           locationExclusions: { count: 1, reasons: { 'location-unverifiable': 1 } },
         }));
       }
     } finally {
+      postalLookup.mockRestore();
       fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps the verified locality and records a contradictory source postal code', async () => {
+    const url = 'https://jobs.tertianum.ch/job/Bern-Engineer-BE-8013/1234600/';
+    const sitemap = `<urlset><url><loc>${url}</loc></url></urlset>`;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, {
+      [url]: detailHtml('Engineer'),
+    })));
+    const warn = vi.spyOn(console, 'warn');
+    try {
+      const [job] = await fetchAllTertianumJobs();
+      expect(job).toMatchObject({ addressLocality: 'Bern', canton: 'BE' });
+      expect(job.postalCode).not.toBe('8013');
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('sourcePostalCode=8013'));
+    } finally {
+      warn.mockRestore();
     }
   });
 
@@ -271,7 +352,7 @@ describe('Tertianum snapshot publication', () => {
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, {
       [url]: detailHtml('Engineer'),
     })));
-    await expect(fetchAllTertianumJobs()).rejects.toThrow(/locality\/postal evidence could not be reconciled/);
+    await expect(fetchAllTertianumJobs()).rejects.toThrow(/location exclusion limit.*excluded=1\/1/);
   });
 
   it('rejects a mixed snapshot at a mismatched detail title and leaves the previous slice untouched', async () => {

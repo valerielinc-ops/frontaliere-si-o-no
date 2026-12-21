@@ -334,6 +334,29 @@ describe('Prospector discovery source outcomes', () => {
     expect(result.businesses).toHaveLength(1);
   });
 
+  it('discovers all website tags, deduplicates domains and rejects directory URLs', async () => {
+    let requestBody = '';
+    const result = await fetchOsmBusinesses('TI', {
+      fetchImpl: async (url, init) => {
+        requestBody = decodeURIComponent(String(init?.body || ''));
+        return response(String(url), 200, JSON.stringify({ elements: [
+          { tags: { name: 'Alpha', website: 'https://alpha.ch', url: 'https://jobs.ch' } },
+          { tags: { name: 'Beta', 'contact:website': 'https://beta.ch' } },
+          { tags: { name: 'Gamma', url: 'https://gamma.ch' } },
+          { tags: { name: 'Duplicate', url: 'https://gamma.ch' } },
+          { tags: { name: 'Directory', url: 'https://jobs.ch' } },
+        ] }));
+      },
+      lookupImpl,
+      sleepImpl,
+    });
+    expect(requestBody).toContain('["website"]');
+    expect(requestBody).toContain('["contact:website"]');
+    expect(requestBody).toContain('["url"]');
+    expect(result.businesses.map((business) => business.domain)).toEqual(['alpha.ch', 'beta.ch', 'gamma.ch']);
+    expect(result.outcome).toBe('complete');
+  });
+
   it('does not query generic man_made features that include non-employers such as masts', async () => {
     let requestBody = '';
     await fetchOsmBusinesses('TI', {

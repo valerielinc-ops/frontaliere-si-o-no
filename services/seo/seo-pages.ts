@@ -172,7 +172,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
   "sameAs": [
    "https://www.facebook.com/frontaliereticino/",
    "https://www.linkedin.com/company/frontaliere-ticino/",
-   "https://github.com/valerielinc-ops/frontaliere-si-o-no"
+   "https://www.instagram.com/frontaliereticino/",
+   "https://www.tiktok.com/@frontaliereticino",
+   "https://www.threads.com/@frontaliereticino",
+   "https://www.youtube.com/@frontaliereticino"
   ],
   "logo": {
    "@type": "ImageObject",
@@ -962,6 +965,16 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  ]
  }
  ]
+ },
+
+ withholdingRates2027: {
+ title: 'Tabelle ufficiali imposta alla fonte Ticino 2027',
+ h1: 'Aliquote alla fonte in Ticino dal 2027',
+ description: 'PDF ufficiali Ticino dal 1° gennaio 2027: A/B/C/H, R/S/T/U e nuove tabelle W/X/Y/Z per residenti all’estero fuori dall’accordo.',
+ keywords: 'tabelle imposta alla fonte ticino 2027, aliquote frontalieri ticino 2027, W X Y Z, tariffe R S T U',
+ ogTitle: 'Tabelle ufficiali imposta alla fonte Ticino 2027',
+ ogDescription: 'PDF ufficiali Ticino dal 1° gennaio 2027: A/B/C/H, R/S/T/U e nuove tabelle W/X/Y/Z per residenti all’estero fuori dall’accordo.',
+ canonicalPath: '/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2027/',
  },
 
  withholdingRates: {
@@ -6565,7 +6578,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
   "sameAs": [
    "https://www.facebook.com/frontaliereticino/",
    "https://www.linkedin.com/company/frontaliere-ticino/",
-   "https://github.com/valerielinc-ops/frontaliere-si-o-no"
+   "https://www.instagram.com/frontaliereticino/",
+   "https://www.tiktok.com/@frontaliereticino",
+   "https://www.threads.com/@frontaliereticino",
+   "https://www.youtube.com/@frontaliereticino"
   ],
   "logo": {
    "@type": "ImageObject",
@@ -6720,7 +6736,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
   "sameAs": [
    "https://www.facebook.com/frontaliereticino/",
    "https://www.linkedin.com/company/frontaliere-ticino/",
-   "https://github.com/valerielinc-ops/frontaliere-si-o-no"
+   "https://www.instagram.com/frontaliereticino/",
+   "https://www.tiktok.com/@frontaliereticino",
+   "https://www.threads.com/@frontaliereticino",
+   "https://www.youtube.com/@frontaliereticino"
   ],
   "logo": {
    "@type": "ImageObject",

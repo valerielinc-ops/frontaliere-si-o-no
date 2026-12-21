@@ -124,6 +124,18 @@ describe('Swiss Medical Network umbrella ownership', () => {
     expect(merged.map(({ url }) => url)).toEqual(existing.map(({ url }) => url));
   });
 
+  it('removes only explicitly excluded identities instead of applying miss grace to them', () => {
+    const rejected = 'https://jobs.smartrecruiters.com/SwissMedicalNetwork1/12345678-rejected/';
+    const retained = 'https://jobs.smartrecruiters.com/SwissMedicalNetwork1/87654321-unobserved/';
+    const merged = mergeSwissMedicalNetworkCompanyJobs(
+      [{ url: rejected }, { url: retained }],
+      [],
+      { total: 2 },
+      [rejected.replace('rejected', 'new-slug')],
+    );
+    expect(merged.map(({ url }) => url)).toEqual([retained]);
+  });
+
   it('keeps the configured umbrella seed on the permitted unfiltered public board', () => {
     const adapter = JSON.parse(readFileSync(
       new URL('../data/jobs-crawler-adapters/adapters/swiss-medical-network.json', import.meta.url),
@@ -137,9 +149,9 @@ describe('Swiss Medical Network umbrella ownership', () => {
     const source = readFileSync(new URL('../scripts/update-swiss-medical-network-jobs.mjs', import.meta.url), 'utf8');
     const main = source.slice(source.indexOf('async function main()'));
     const censusRead = main.indexOf('await fetchCompleteSwissMedicalNetworkBoardCensus()');
-    const detailRead = main.indexOf('await fetchSwissMedicalNetworkPublicPostingDetail(card)');
+    const detailRead = main.indexOf('await fetchSwissMedicalNetworkPublicDetails(postings, COMPANY_KEY)');
     const adapterWrite = main.indexOf('updateAdapterConfig();');
-    const snapshotWrite = main.indexOf('await mergeJobs(discoveredJobs, census);');
+    const snapshotWrite = main.indexOf('await mergeJobs(discoveredJobs, census, excludedVacancyUrls);');
     const crawlerSliceWrite = main.indexOf('writeJobsCrawlerSlice(COMPANY_KEY, companyJobs);');
     expect(censusRead).toBeGreaterThanOrEqual(0);
     expect(detailRead).toBeGreaterThan(censusRead);
