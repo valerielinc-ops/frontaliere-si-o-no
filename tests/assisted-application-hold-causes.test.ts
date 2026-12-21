@@ -121,7 +121,7 @@ describe('every motive an order can be held for has a label', () => {
   it('labels a document stop with the instructions for the owner', () => {
     expect(holdCause('apply_url_is_document')).toMatchObject({
       known: true,
-      label: "L'indirizzo di candidatura è un documento (PDF), non un modulo: verificare nel bando come candidarsi",
+      label: "L'indirizzo di candidatura è un file da scaricare (PDF, Word o simile), non un modulo: verificare nel bando come candidarsi",
     });
   });
 

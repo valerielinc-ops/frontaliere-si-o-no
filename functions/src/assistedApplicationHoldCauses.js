@@ -106,7 +106,7 @@ const CAUSES = Object.freeze({
   portal_choice_not_registered: ['Scelta non registrata dal portale', FIX_ROBOT],
   portal_field_value_mismatch: ['Valore mostrato dal portale diverso da quello compilato', FIX_ROBOT],
   profile_section_row_incomplete: ['Riga del profilo sul portale incompleta', FIX_ROBOT],
-  apply_url_is_document: ["L'indirizzo di candidatura è un documento (PDF), non un modulo: verificare nel bando come candidarsi", 'Apri il bando e segui le istruzioni per la candidatura'],
+  apply_url_is_document: ["L'indirizzo di candidatura è un file da scaricare (PDF, Word o simile), non un modulo: verificare nel bando come candidarsi", 'Apri il bando e segui le istruzioni per la candidatura'],
   portal_reader_failed: ['Lettura del portale non riuscita', FIX_ROBOT],
   portal_workday_widget_unresolved: ['Campo di Workday non risolto prima di proseguire', FIX_ROBOT],
   upload_failed: ['Caricamento di un file sul portale non riuscito', FIX_ROBOT],
