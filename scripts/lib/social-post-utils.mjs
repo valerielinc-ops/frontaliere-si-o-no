@@ -26,6 +26,7 @@ import { excludeHeldFromPublication } from './translation-publication-hold.mjs';
 import { parseLedger } from './social-publish-queue.mjs';
 import { GRAPH_API, GRAPH_API_VERSION } from './instagram-graph-constants.mjs';
 import { isGeneratedSocialCopyMode } from './social-copy-mode.mjs';
+import { activeJobPersistedSlugForLocale } from './active-job-route-slug.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -465,11 +466,12 @@ export function buildTikTokCaption({ kind, dayLabel, picks, hashtags, socialCopy
  * Build the canonical IT-locale job-board URL for a job. Job-board section
  * is canton-aware (resolved from the job's canton/location) — a TI-only
  * literal here meant every non-TI canton job posted to Facebook/Reddit
- * linked back to the wrong (TI) job board. Slug source order:
- * slugByLocale.it → slug. Returns null when the job has no slug.
+ * linked back to the wrong (TI) job board. A nonblank persisted Italian slug
+ * wins; missing or whitespace-only values use the master slug. Returns null
+ * when the job has no slug.
  */
 export function buildJobUrl(job) {
-  const slug = job?.slugByLocale?.it || job?.slug;
+  const slug = activeJobPersistedSlugForLocale(job, 'it');
   if (!slug) return null;
   const section = resolveCantonSection('it', resolveJobCanton(job || {}));
   return `${SITE_URL}/${section}/${slug}/`;
