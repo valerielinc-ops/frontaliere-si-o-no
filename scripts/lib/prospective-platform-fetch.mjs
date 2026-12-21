@@ -70,7 +70,7 @@ export function prospectivePlatformFetch(fetchImpl = undiciFetch, { now = Date.n
         const startedAt = now();
         const pause = nextAt - startedAt;
         if (pause > 0) {
-          const host = new URL(url).hostname;
+          const host = new URL(url.url ?? url).hostname;
           const member = process.env.CRAWLER_MEMBER || process.env.CRAWLER_LAUNCH_SLUG || '';
           const group = process.env.CRAWLER_GROUP || process.env.GROUP_OVERRIDE || '';
           console.log(`PROSPECTIVE_THROTTLE wait_ms=${pause} reason=${waitReason} host=${host} member=${member} group=${group} at=${new Date(startedAt).toISOString()}`);

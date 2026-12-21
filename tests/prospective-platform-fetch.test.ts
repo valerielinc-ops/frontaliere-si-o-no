@@ -22,13 +22,16 @@ it('shares cooldown and logs one line per positive wait across tenant domains', 
   const log = vi.spyOn(console, 'log').mockImplementation(() => {});
   const time = clock();
   const calls: [string, number][] = [];
-  const transport = prospectivePlatformFetch(async (url: string) => {
-    calls.push([new URL(url).hostname, time.now()]);
+  const transport = prospectivePlatformFetch(async (url: string | Request) => {
+    calls.push([new URL(typeof url === 'string' ? url : url.url).hostname, time.now()]);
     if (calls.length === 1) return new Response('', { status: 429, headers: { 'Retry-After': '90' } });
     if (calls.length === 3) return new Response('', { status: 429 });
     return new Response('ok');
   }, time);
-  await Promise.all([transport('https://zg.prospective.ch/private-path?fixture=hidden'), transport('https://jobs.unibe.ch/')]);
+  await Promise.all([
+    transport('https://zg.prospective.ch/private-path?fixture=hidden'),
+    transport(new Request('https://jobs.unibe.ch/private-path')),
+  ]);
   expect(calls.map(([host]) => host)).toEqual(['zg.prospective.ch', 'jobs.unibe.ch', 'zg.prospective.ch', 'zg.prospective.ch']);
   expect(calls.slice(1).map(([, time], i) => time - calls[i][1])).toEqual([60_000, 2500, 5000]);
   const at = (call: number) => new Date(calls[call][1]).toISOString();
