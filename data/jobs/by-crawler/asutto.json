@@ -1,7 +1,7 @@
 {
   "crawlerKey": "asutto",
-  "assembledAt": "2026-12-20T10:43:47.924Z",
-  "runId": "179775762529962627",
+  "assembledAt": "2026-12-21T22:48:21.355Z",
+  "runId": "179788682629964780",
   "jobs": [
     {
       "id": "asutto-3f40a45632f319a0",
@@ -38,11 +38,29 @@
       "applyUrl": "https://asutto.com/it-it/lavora-con-noi?job_id=1",
       "source": "asutto-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:29:31.615Z",
+      "crawledAt": "2026-12-21T22:48:16.795Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:29:31.615Z",
+      "validThrough": "2027-03-20T22:48:16.795Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "elettromeccanico-asutto-lumino"
+        ],
+        "en": [
+          "elettromeccanico-a-sutto-lumino"
+        ],
+        "de": [
+          "elettromeccanico-asutto-lumino"
+        ],
+        "fr": [
+          "elettromeccanico-a-sutto-lumino"
+        ]
+      },
+      "previousSlugs": [
+        "elettromeccanico-asutto-lumino"
+      ],
+      "firstSeenAt": "2026-12-20T09:29:31.615Z",
       "category": "engineering",
       "experienceLevel": "junior",
       "salaryMin": 58000,
@@ -64,25 +82,7 @@
       "addressLocality": "Lumino",
       "streetAddress": "Lumino",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:29:31.615Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "elettromeccanico-asutto-lumino"
-        ],
-        "en": [
-          "elettromeccanico-a-sutto-lumino"
-        ],
-        "de": [
-          "elettromeccanico-asutto-lumino"
-        ],
-        "fr": [
-          "elettromeccanico-a-sutto-lumino"
-        ]
-      },
-      "previousSlugs": [
-        "elettromeccanico-asutto-lumino"
-      ]
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
