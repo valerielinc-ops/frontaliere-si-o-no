@@ -375,8 +375,20 @@ export function buildBackfillExpiredEntry(job, expiredAt, overrideSlug = null) {
     ? Array.from(new Set([sourceSlug, ...inheritedPrev]))
     : inheritedPrev;
 
+  // Route evidence is explicit source data. Preserve it instead of expecting
+  // the expired renderer to infer ownership from address or TI fallbacks.
+  const routeEvidence = {};
+  for (const field of ['canton', 'previousSlugCantonByLocale']) {
+    if (!Object.hasOwn(job, field)) continue;
+    const value = job[field];
+    routeEvidence[field] = value && typeof value === 'object'
+      ? JSON.parse(JSON.stringify(value))
+      : value;
+  }
+
   const entry = {
     id: job.id || job.externalId || job.jobId || undefined,
+    ...routeEvidence,
     slug: finalSlug,
     title: job.title,
     titleByLocale,

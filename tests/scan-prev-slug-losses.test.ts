@@ -25,6 +25,7 @@ import {
   parseSliceSnapshot,
 } from '../scripts/scan-prev-slug-losses.mjs';
 import { stableSlugHash } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 describe('parseSliceSnapshot', () => {
   it('accepts a jobs snapshot and rejects malformed or incomplete history', () => {
@@ -280,11 +281,18 @@ describe('safe cross-job decontamination classification (#5348)', () => {
   const claimantBefore = {
     id: 'claimant',
     url: 'https://claimant.example/jobs/22222222-2222-2222-2222-222222222222',
+    canton: 'TI',
     slug: 'claimant-current',
-    previousSlugs: [slug],
+    previousSlugsByLocale: { it: [slug] },
   };
-  const claimantAfter = { ...claimantBefore, previousSlugs: [] };
-  const owner = { id: 'stable-owner', url: ownerUrl, slug };
+  const claimantAfter = { ...claimantBefore, previousSlugsByLocale: {} };
+  const owner = {
+    id: 'stable-owner',
+    url: ownerUrl,
+    canton: 'TI',
+    slug,
+    slugByLocale: { it: slug, en: slug, de: slug, fr: slug },
+  };
 
   function removal() {
     return classifyJobSliceRemovals([claimantBefore], [claimantAfter])[0];
@@ -302,6 +310,45 @@ describe('safe cross-job decontamination classification (#5348)', () => {
     ]);
   });
 
+  it('keeps a TI alias loss when the stable hash owner serves the same slug only in ZH', () => {
+    const oldRoute = `senior-engineer-real-owner-zurich-${ownerHash}`;
+    const claimantBefore = {
+      id: 'claimant',
+      url: 'https://claimant.example/jobs/22222222-2222-2222-2222-222222222222',
+      canton: 'ZH',
+      expiredAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+      slug: 'claimant-current',
+      previousSlugsByLocale: { it: [oldRoute] },
+      previousSlugCantonByLocale: { it: { [oldRoute]: 'TI' } },
+    };
+    const claimantAfter = {
+      ...claimantBefore,
+      previousSlugsByLocale: {},
+      previousSlugCantonByLocale: {},
+    };
+    const cantonOwner = {
+      id: 'stable-owner',
+      url: ownerUrl,
+      canton: 'ZH',
+      slug: 'owner-current-route',
+      slugByLocale: { it: 'owner-current-route' },
+      previousSlugsByLocale: { it: [oldRoute] },
+    };
+    const claimantRoute = jobDetailOwnershipRouteClaimsFor(claimantBefore)
+      .find((claim) => claim.locale === 'it' && claim.slug === oldRoute);
+    const ownerRoute = jobDetailOwnershipRouteClaimsFor(cantonOwner)
+      .find((claim) => claim.locale === 'it' && claim.slug === oldRoute);
+    expect(claimantRoute?.routeKey).toContain('lavoro-ticino');
+    expect(ownerRoute?.routeKey).not.toBe(claimantRoute?.routeKey);
+
+    const removal = classifyJobSliceRemovals([claimantBefore], [claimantAfter])[0];
+    expect(classifyCrossJobDecontamination(
+      removal,
+      [claimantBefore, cantonOwner],
+      [claimantAfter, cantonOwner],
+    )).toEqual({ lost: [oldRoute], safeCrossJobDecontaminations: [] });
+  });
+
   it('keeps a real same-job loss recoverable and never treats an active-route drop as cleanup', () => {
     expect(classifyCrossJobDecontamination(
       removal(),
@@ -309,8 +356,8 @@ describe('safe cross-job decontamination classification (#5348)', () => {
       [claimantAfter],
     )).toEqual({ lost: [slug], safeCrossJobDecontaminations: [] });
 
-    const activeBefore = { id: 'claimant', slug };
-    const activeAfter = { id: 'claimant', slug: 'claimant-new' };
+    const activeBefore = { ...claimantBefore, slug };
+    const activeAfter = { ...claimantAfter, slug: 'claimant-new' };
     const activeRemoval = classifyJobSliceRemovals([activeBefore], [activeAfter])[0];
     expect(classifyCrossJobDecontamination(
       activeRemoval,
@@ -322,13 +369,13 @@ describe('safe cross-job decontamination classification (#5348)', () => {
   it.each([
     {
       name: 'collisione preesistente',
-      before: [claimantBefore, owner, { id: 'second-owner', url: ownerUrl, previousSlugs: [slug] }],
-      after: [claimantAfter, owner, { id: 'second-owner', url: ownerUrl, previousSlugs: [slug] }],
+      before: [claimantBefore, owner, { id: 'second-owner', url: ownerUrl, canton: 'TI', previousSlugs: [slug] }],
+      after: [claimantAfter, owner, { id: 'second-owner', url: ownerUrl, canton: 'TI', previousSlugs: [slug] }],
     },
     {
       name: 'owner swap',
       before: [claimantBefore, owner],
-      after: [claimantAfter, { id: 'replacement-owner', url: ownerUrl, slug }],
+      after: [claimantAfter, { id: 'replacement-owner', url: ownerUrl, canton: 'TI', slug }],
     },
     {
       name: 'route non più raggiungibile',
@@ -350,8 +397,9 @@ describe('safe cross-job decontamination classification (#5348)', () => {
   it('uses the active+expired owner union and is idempotent', () => {
     const activeBefore = [claimantBefore];
     const activeAfter = [claimantAfter];
-    const expiredBefore = [{ id: 'stable-owner', url: ownerUrl, previousSlugsByLocale: { de: [slug] } }];
-    const expiredAfter = [{ id: 'stable-owner', url: ownerUrl, previousSlugsByLocale: { de: [slug] } }];
+    const expiredAt = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const expiredBefore = [{ id: 'stable-owner', url: ownerUrl, canton: 'TI', expiredAt, previousSlugsByLocale: { de: [slug] } }];
+    const expiredAfter = [{ id: 'stable-owner', url: ownerUrl, canton: 'TI', expiredAt, previousSlugsByLocale: { de: [slug] } }];
     const inputBefore = [...activeBefore, ...expiredBefore];
     const inputAfter = [...activeAfter, ...expiredAfter];
     const event = removal();
@@ -377,19 +425,29 @@ describe('safe cross-job decontamination classification (#5348)', () => {
   it('classifies the 121-event #6909 shape as safe, split across active and expired owners', () => {
     const owners = Array.from({ length: 121 }, (_, i) => {
       const url = `https://owner.example/jobs/stable-posting-identifier-${String(i).padStart(6, '0')}`;
-      return { id: `owner-${i}`, url, slug: `cross-job-alias-${i}-${stableSlugHash({ url })}` };
+      const slug = `cross-job-alias-${i}-${stableSlugHash({ url })}`;
+      return {
+        id: `owner-${i}`,
+        url,
+        canton: 'TI',
+        slug,
+        slugByLocale: { it: slug, en: slug, de: slug, fr: slug },
+      };
     });
     expect(new Set(owners.map((job) => stableSlugHash(job))).size).toBe(121);
     const claimantsBefore = owners.map((ownerJob, i) => ({
       id: `claimant-${i}`,
       url: `https://claimant.example/jobs/stable-posting-identifier-${String(i).padStart(6, '0')}`,
+      canton: 'TI',
       slug: `claimant-current-${i}`,
       previousSlugs: [ownerJob.slug],
     }));
     const claimantsAfter = claimantsBefore.map(({ previousSlugs: _removed, ...job }) => job);
     const activeOwners = owners.slice(0, 61);
+    const expiredAt = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
     const expiredOwners = owners.slice(61).map(({ slug: route, ...job }) => ({
       ...job,
+      expiredAt,
       previousSlugs: [route],
     }));
     const beforeUniverse = [...claimantsBefore, ...activeOwners, ...expiredOwners];

@@ -34,6 +34,7 @@ function fixture(url = 'https://example.test/jobs/1') {
     },
     company: 'Acme',
     location: 'Lugano',
+    canton: 'TI',
     previousSlugs: ['older-acme-lugano'],
     previousSlugsByLocale: { it: ['older-acme-lugano'] },
   };
@@ -103,6 +104,7 @@ describe('migrate-prospected-slugs', () => {
     const external = {
       id: 'external-live-job',
       slug: plan.nextSlugByLocale.it,
+      canton: 'TI',
       slugByLocale: {
         it: plan.nextSlugByLocale.it,
         en: 'external-en',
@@ -121,6 +123,94 @@ describe('migrate-prospected-slugs', () => {
         plan,
         owner: 'job:target',
       },
+    ], activeOwners)).toThrow(/it:.*claimed by/);
+  });
+
+  it('keeps same locale and slug as distinct owners when their emitted canton paths differ', () => {
+    const target = fixture('https://example.test/jobs/target');
+    const plan = planProspectedSlugMigration(target);
+    const external = {
+      id: 'external-zurich-job',
+      // The same Italian locale slug is rendered under ZH; the different
+      // master slug means this is not the legacy-TI mirror.
+      slug: 'zurich-master-route',
+      slugByLocale: {
+        it: plan.nextSlugByLocale.it,
+        en: 'external-en',
+        de: 'external-de',
+        fr: 'external-fr',
+      },
+      canton: 'ZH',
+    };
+    const activeOwners = buildProspectedSlugOwnerMap([
+      { job: external, owner: 'job:external-zurich-job' },
+    ]);
+
+    expect(() => validateProspectedSlugPlans([
+      { crawlerKey: 'accor', job: target, plan, owner: 'job:target' },
+    ], activeOwners)).not.toThrow();
+  });
+
+  it('keeps a renderer emitted Italian TI mirror as a real collision', () => {
+    const target = fixture('https://example.test/jobs/target');
+    const plan = planProspectedSlugMigration(target);
+    const external = {
+      id: 'external-zurich-job',
+      slug: plan.nextSlugByLocale.it,
+      slugByLocale: {
+        it: plan.nextSlugByLocale.it,
+        en: 'external-en',
+        de: 'external-de',
+        fr: 'external-fr',
+      },
+      canton: 'ZH',
+    };
+    const activeOwners = buildProspectedSlugOwnerMap([
+      { job: external, owner: 'job:external-zurich-job' },
+    ]);
+
+    expect(() => validateProspectedSlugPlans([
+      { crawlerKey: 'accor', job: target, plan, owner: 'job:target' },
+    ], activeOwners)).toThrow(/it:.*claimed by/);
+  });
+
+  it('checks the Italian TI mirror newly emitted by a non-TI migration plan', () => {
+    const target = { ...fixture('https://example.test/jobs/target'), location: 'Zürich', canton: 'ZH' };
+    const plan = planProspectedSlugMigration(target);
+    const external = {
+      id: 'existing-ticino-job',
+      slug: plan.nextSlugByLocale.it,
+      slugByLocale: { it: plan.nextSlugByLocale.it },
+      location: 'Lugano',
+      canton: 'TI',
+    };
+    const activeOwners = buildProspectedSlugOwnerMap([
+      { job: external, owner: 'job:existing-ticino-job' },
+    ]);
+
+    expect(() => validateProspectedSlugPlans([
+      { crawlerKey: 'accor', job: target, plan, owner: 'job:target' },
+    ], activeOwners)).toThrow(/it:.*claimed by/);
+  });
+
+  it.each([
+    ['missing', undefined],
+    ['invalid', 'ZZ'],
+  ])('fails closed when an existing same-slug active owner has %s canton', (_label, canton) => {
+    const target = fixture('https://example.test/jobs/target');
+    const plan = planProspectedSlugMigration(target);
+    const external = {
+      id: 'external-unknown-job',
+      slug: plan.nextSlugByLocale.it,
+      slugByLocale: { it: plan.nextSlugByLocale.it },
+      ...(canton === undefined ? {} : { canton }),
+    };
+    const activeOwners = buildProspectedSlugOwnerMap([
+      { job: external, owner: 'job:external-unknown-job' },
+    ]);
+
+    expect(() => validateProspectedSlugPlans([
+      { crawlerKey: 'accor', job: target, plan, owner: 'job:target' },
     ], activeOwners)).toThrow(/it:.*claimed by/);
   });
 

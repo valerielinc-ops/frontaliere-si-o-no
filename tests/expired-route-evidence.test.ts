@@ -1,22 +1,39 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { readFileSync } from 'node:fs';
 import {
   buildExpiredEntry,
   localeRouteKeys,
   mergeExpiredRouteEvidence,
+  normalizeExpiredAtEntries,
   transferSlugHistory,
 } from '../scripts/lib/expired-jobs-archive.mjs';
 import { LEGACY_PREV_SLUGS_CAP } from '../scripts/lib/dedicated-crawler-common.mjs';
-import { resolveExpiredRouteCanton } from '../scripts/lib/expired-route-canton.mjs';
+import {
+  resolveExpiredCanonicalRouteClaim,
+  resolveExpiredRouteCanton,
+} from '../scripts/lib/expired-route-canton.mjs';
 import {
   archiveOwnedRoutePath,
+  expiredArchiveRouteSweepTasks,
   resolveArchiveRouteCanton,
+  resolveExpiredCanonicalRouteForEmission,
+  resolveExpiredRouteForEmission,
   expiredRouteLedgerKey,
   expiredRoutePrefix,
   parseExpiredRouteLedgerKey,
 } from '../build-plugins/shared/expiredArchiveRoute';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
+import type { ExpiredArchiveRecordWithIdentity } from '../build-plugins/shared/expiredArchiveOwner';
+import { writeExpiredCrossLocaleBridgeHtml } from '../build-plugins/shared/expiredCrossLocaleBridge';
+
+const emittedRoutePath = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string) => (
+  buildCanonicalJobDetailPath(locale, canton, slug).replace(/\/+$/, '')
+);
 
 describe('expired route evidence', () => {
   it('persists canton in new archive records and carries old locale routes into history', () => {
@@ -49,9 +66,13 @@ describe('expired route evidence', () => {
 
   it('does not overwrite a newer explicit canton context', () => {
     const survivor: Record<string, any> = { slug: 'canonical', canton: 'TI' };
-    const historical: Record<string, any> = { slug: 'canonical', canton: 'ZH', slugByLocale: { de: 'old-de' } };
+    const historical: Record<string, any> = {
+      slug: 'historical-canonical',
+      canton: 'ZH',
+      slugByLocale: { de: 'old-de' },
+    };
 
-    mergeExpiredRouteEvidence(survivor, historical);
+    expect(mergeExpiredRouteEvidence(survivor, historical)).toBe(true);
 
     expect(survivor.canton).toBe('TI');
     expect(survivor.previousSlugsByLocale?.de).toEqual(['old-de']);
@@ -64,7 +85,7 @@ describe('expired route evidence', () => {
       slugByLocale: { en: 'new' },
     };
     const historical: Record<string, any> = {
-      slug: 'canonical',
+      slug: 'historical-canonical',
       canton: 'ZH',
       slugByLocale: { en: 'old' },
     };
@@ -87,22 +108,22 @@ describe('expired route evidence', () => {
     };
     const historicalRoutes = Array.from({ length: 12 }, (_, index) => `historical-flat-${index}`);
     const historical: Record<string, any> = {
-      slug: 'canonical',
+      slug: 'historical-canonical',
       canton: 'ZH',
-      slugByLocale: { it: 'canonical' },
+      slugByLocale: { it: 'historical-canonical' },
       previousSlugs: historicalRoutes,
       previousSlugsByLocale: {},
       previousSlugCantonByLocale: { en: { [historicalRoutes[0]]: 'BE' } },
     };
     const expectedRoutes = new Set([
-      ...localeRouteKeys(survivor),
-      ...localeRouteKeys(historical),
+      ...localeRouteKeys(survivor, { expired: true }),
+      ...localeRouteKeys(historical, { expired: true }),
     ]);
 
     expect(survivor.previousSlugs.length + historical.previousSlugs.length).toBe(91);
     expect(mergeExpiredRouteEvidence(survivor, historical)).toBe(true);
     expect(survivor.previousSlugs).toHaveLength(91);
-    const mergedRoutes = localeRouteKeys(survivor);
+    const mergedRoutes = localeRouteKeys(survivor, { expired: true });
     expect([...expectedRoutes].filter((route) => !mergedRoutes.has(route))).toEqual([]);
     expect(resolveExpiredRouteCanton(survivor, 'en', historicalRoutes[0])).toBe('BE');
     expect(resolveExpiredRouteCanton(survivor, 'de', historicalRoutes[0])).toBe('ZH');
@@ -116,7 +137,7 @@ describe('expired route evidence', () => {
     const settled = JSON.stringify(routeBearingFields(survivor));
     expect(mergeExpiredRouteEvidence(survivor, historical)).toBe(false);
     expect(JSON.stringify(routeBearingFields(survivor))).toBe(settled);
-    expect(localeRouteKeys(survivor)).toEqual(mergedRoutes);
+    expect(localeRouteKeys(survivor, { expired: true })).toEqual(mergedRoutes);
   });
 
   it('counts route-only history enrichment as backfill work that must be written', () => {
@@ -165,7 +186,7 @@ describe('expired route evidence', () => {
     expect(resolveExpiredRouteCanton(survivor, 'en', 'historical-en-0')).toBe('BE');
   });
 
-  it('widens a flat route already attributed by the survivor without erasing its canton', () => {
+  it('keeps cross-canton owners separate when one locale and slug emit distinct paths', () => {
     const survivor: Record<string, any> = {
       slug: 'canonical',
       canton: 'TI',
@@ -180,27 +201,238 @@ describe('expired route evidence', () => {
       previousSlugs: ['shared-flat-route'],
       previousSlugsByLocale: {},
     };
-    const expectedRoutes = new Set([
-      ...localeRouteKeys(survivor),
-      ...localeRouteKeys(historical),
-    ]);
+    const survivorBefore = structuredClone(survivor);
+    const historicalBefore = structuredClone(historical);
+    const survivorRoutes = localeRouteKeys(survivor, { expired: true });
+    const historicalRoutes = localeRouteKeys(historical, { expired: true });
 
-    mergeExpiredRouteEvidence(survivor, historical);
-
-    const mergedRoutes = localeRouteKeys(survivor);
-    for (const locale of ['it', 'en', 'de', 'fr']) {
-      expect(mergedRoutes.has(`${locale}:shared-flat-route`)).toBe(true);
-    }
-    expect([...expectedRoutes].filter((route) => !mergedRoutes.has(route))).toEqual([]);
-    expect(survivor.previousSlugsByLocale.en).toContain('shared-flat-route');
-    expect(survivor.previousSlugs).toContain('shared-flat-route');
+    expect(mergeExpiredRouteEvidence(survivor, historical)).toBe(false);
+    expect(survivor).toEqual(survivorBefore);
+    expect(historical).toEqual(historicalBefore);
+    expect(survivorRoutes.has(emittedRoutePath('en', 'BE', 'shared-flat-route'))).toBe(true);
+    expect(historicalRoutes.has(emittedRoutePath('en', 'ZH', 'shared-flat-route'))).toBe(true);
+    expect(survivorRoutes.has(emittedRoutePath('it', 'TI', 'canonical'))).toBe(true);
+    expect(historicalRoutes.has(emittedRoutePath('it', 'ZH', 'canonical'))).toBe(true);
     expect(resolveExpiredRouteCanton(survivor, 'en', 'shared-flat-route')).toBe('BE');
-    expect(resolveExpiredRouteCanton(survivor, 'de', 'shared-flat-route')).toBe('ZH');
+    expect(resolveExpiredRouteCanton(historical, 'en', 'shared-flat-route')).toBe('ZH');
+  });
+
+  it('merges two proven canton paths for one posting into one idempotent routeOwners record', () => {
+    const slug = 'role-buchs-shared';
+    const identity = {
+      id: 'same-buchs-posting',
+      url: 'https://example.test/jobs/same-buchs-posting',
+      sourceIdentity: 'url:https://example.test/jobs/same-buchs-posting',
+      title: 'Role in Buchs',
+      location: 'Buchs',
+      slug,
+      slugByLocale: { it: slug },
+    };
+    const survivor: ExpiredArchiveRecordWithIdentity = { ...identity, canton: 'AG' };
+    const historical: ExpiredArchiveRecordWithIdentity = { ...identity, canton: 'SG' };
+    const agPath = emittedRoutePath('it', 'AG', slug);
+    const sgPath = emittedRoutePath('it', 'SG', slug);
+
+    expect(mergeExpiredRouteEvidence(survivor, historical)).toBe(true);
+    expect(survivor.canton).toBe('AG');
+    expect(survivor.routeOwners).toEqual([{ locale: 'it', slug, path: sgPath, canton: 'SG' }]);
+    expect(localeRouteKeys(survivor, { expired: true })).toEqual(new Set([agPath, sgPath]));
+    expect(resolveExpiredRouteCanton(survivor, 'it', slug)).toBeUndefined();
+    expect(resolveExpiredRouteCanton(survivor, 'it', slug, agPath)).toBe('AG');
+    expect(resolveExpiredRouteCanton(survivor, 'it', slug, sgPath)).toBe('SG');
+
+    const settled = JSON.stringify({
+      canton: survivor.canton,
+      routeOwners: survivor.routeOwners,
+      routes: [...localeRouteKeys(survivor, { expired: true })].sort(),
+    });
+    expect(mergeExpiredRouteEvidence(survivor, historical)).toBe(false);
+    expect(JSON.stringify({
+      canton: survivor.canton,
+      routeOwners: survivor.routeOwners,
+      routes: [...localeRouteKeys(survivor, { expired: true })].sort(),
+    })).toBe(settled);
+  });
+
+  it('resolves each exact archived route to its own canton when one posting has multiple route owners', () => {
+    const slug = 'role-buchs-shared';
+    const archive = {
+      id: 'same-buchs-posting',
+      url: 'https://example.test/jobs/same-buchs-posting',
+      sourceIdentity: 'url:https://example.test/jobs/same-buchs-posting',
+      title: 'Role in Buchs',
+      location: 'Buchs',
+      slug,
+      slugByLocale: { it: slug },
+      canton: 'AG',
+      routeOwners: [{ locale: 'it', slug, path: emittedRoutePath('it', 'SG', slug), canton: 'SG' }],
+    };
+    const agPath = emittedRoutePath('it', 'AG', slug);
+    const sgPath = emittedRoutePath('it', 'SG', slug);
+
+    expect(archiveOwnedRoutePath({ locale: 'it', slug, path: agPath, archive, identityRecorded: true }))
+      .toBe(`${agPath}/`);
+    expect(archiveOwnedRoutePath({ locale: 'it', slug, path: sgPath, archive, identityRecorded: true }))
+      .toBe(`${sgPath}/`);
+  });
+
+  it('selects the verified canonical locale path beside an explicit legacy-TI mirror', () => {
+    const slug = 'role-example-zurich';
+    const archive = {
+      id: 'cross-locale-route-owner',
+      url: 'https://example.test/jobs/cross-locale-route-owner',
+      sourceIdentity: 'url:https://example.test/jobs/cross-locale-route-owner',
+      title: 'Role in Zurich',
+      location: 'Zürich',
+      slug,
+      slugByLocale: { it: slug, en: 'role-example-en-zurich' },
+      canton: 'ZH',
+      routeOwners: [{
+        locale: 'it', slug, path: emittedRoutePath('it', 'TI', slug), canton: 'TI',
+      }],
+    };
+    const canonicalPath = emittedRoutePath('it', 'ZH', slug);
+    const mirrorPath = emittedRoutePath('it', 'TI', slug);
+
+    expect(resolveExpiredCanonicalRouteClaim(archive, 'it', slug)).toEqual({
+      kind: 'resolved', locale: 'it', slug, path: canonicalPath, canton: 'ZH',
+    });
+    expect(resolveExpiredRouteCanton(archive, 'it', slug)).toBeUndefined();
+    expect(resolveExpiredRouteCanton(archive, 'it', slug, canonicalPath)).toBe('ZH');
+    expect(resolveExpiredRouteCanton(archive, 'it', slug, mirrorPath)).toBe('TI');
+  });
+
+  it('emits the exact ZH canonical and TI mirror while writing the EN-slug bridge as noindex', async () => {
+    const italianSlug = 'ingegnere-example-zurich';
+    const englishSlug = 'senior-engineer-example-zurich';
+    const archive = {
+      id: 'expired-cross-locale-route-owner',
+      url: 'https://example.test/careers/expired-cross-locale-route-owner/',
+      sourceIdentity: 'url:https://example.test/careers/expired-cross-locale-route-owner/',
+      slug: italianSlug,
+      slugByLocale: { it: italianSlug, en: englishSlug },
+      title: 'Ingegnere senior',
+      canton: 'ZH',
+      routeOwners: [{
+        locale: 'it',
+        slug: italianSlug,
+        path: buildCanonicalJobDetailPath('it', 'TI', italianSlug).replace(/\/+$/, ''),
+        canton: 'TI',
+      }],
+    };
+    const canonicalPath = buildCanonicalJobDetailPath('it', 'ZH', italianSlug);
+    const mirrorPath = buildCanonicalJobDetailPath('it', 'TI', italianSlug);
+    const bridgePath = buildCanonicalJobDetailPath('it', 'ZH', englishSlug);
+    const canonicalClaim = resolveExpiredCanonicalRouteForEmission(archive, 'it', italianSlug);
+
+    expect(canonicalClaim).toEqual({
+      kind: 'resolved', locale: 'it', slug: italianSlug, path: canonicalPath, canton: 'ZH',
+    });
+    expect(resolveArchiveRouteCanton(archive, 'it', italianSlug, canonicalPath)).toBe('ZH');
+    expect(resolveArchiveRouteCanton(archive, 'it', italianSlug, mirrorPath)).toBe('TI');
+
+    const routeClaims = jobDetailOwnershipRouteClaimsFor(archive, { expired: true })
+      .filter((claim: { locale: string; slug: string; resolved: boolean; path: string | null }) => (
+        claim.locale === 'it' && claim.slug === italianSlug && claim.resolved && claim.path
+      ));
+    const routeTasks = expiredArchiveRouteSweepTasks(italianSlug, routeClaims.map((claim: {
+      locale: string;
+      path: string;
+    }) => ({ locale: claim.locale, path: claim.path, job: archive })));
+    expect(routeTasks.map((task) => `${task.routePaths.it}/`)).toEqual(
+      expect.arrayContaining([canonicalPath, mirrorPath]),
+    );
+
+    const bridgeRoute = resolveExpiredRouteForEmission(archive, 'it', englishSlug);
+    expect(bridgeRoute).toEqual({
+      kind: 'resolved', locale: 'it', slug: englishSlug, path: bridgePath, canton: 'ZH',
+    });
+    if (bridgeRoute.kind !== 'resolved') throw new Error('expected a resolved cross-locale bridge route');
+    expect(resolveArchiveRouteCanton(archive, 'it', englishSlug, bridgeRoute.path)).toBe('ZH');
+
+    const outputRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-cross-locale-bridge-'));
+    try {
+      const writtenPaths: string[] = [];
+      const baseHtml = '<!doctype html><html><head><meta name="robots" content="index,follow"></head><body>Ingegnere senior</body></html>';
+      const bridgeHtml = writeExpiredCrossLocaleBridgeHtml({
+        path: bridgeRoute.path,
+        baseHtml,
+        targetSlug: italianSlug,
+        write: (emittedPath, html) => {
+          writtenPaths.push(emittedPath);
+          const outputFile = path.join(
+            outputRoot,
+            emittedPath.replace(/^\/+|\/+$/g, ''),
+            'index.html',
+          );
+          fs.mkdirSync(path.dirname(outputFile), { recursive: true });
+          fs.writeFileSync(outputFile, html);
+        },
+      });
+      const outputFile = path.join(outputRoot, bridgePath.replace(/^\/+|\/+$/g, ''), 'index.html');
+      expect(writtenPaths).toEqual([bridgePath]);
+      expect(fs.readFileSync(outputFile, 'utf8')).toBe(bridgeHtml);
+      expect(bridgeHtml).toContain(`window.__BRIDGE_TARGET_SLUG__=${JSON.stringify(italianSlug)}`);
+      expect(bridgeHtml).toMatch(/<meta name="robots" content="noindex,follow"/i);
+    } finally {
+      fs.rmSync(outputRoot, { recursive: true, force: true });
+    }
+
+    const unresolvedArchive = {
+      ...archive,
+      routeOwners: [{ locale: 'it', slug: italianSlug, path: mirrorPath, canton: 'ZZ' }],
+    };
+    expect(resolveExpiredCanonicalRouteForEmission(unresolvedArchive, 'it', italianSlug))
+      .toEqual({ kind: 'unknown' });
+  });
+
+  it('does not select a canonical locale path when its ownership claim is unresolved', () => {
+    const slug = 'role-example-zurich';
+    const archive = {
+      slug,
+      slugByLocale: { it: slug },
+      canton: 'ZH',
+      routeOwners: [{
+        locale: 'it', slug, path: emittedRoutePath('it', 'TI', slug), canton: 'ZZ',
+      }],
+    };
+
+    expect(resolveExpiredCanonicalRouteClaim(archive, 'it', slug)).toEqual({ kind: 'unknown' });
+  });
+
+  it('converts a complete legacy scalar owner to the canonical path-keyed list at archive normalization', () => {
+    const legacy: {
+      slug: string;
+      canton: string;
+      location: string;
+      expiredAt: string;
+      routeOwnerLocale: string;
+      routeOwnerSlug: string;
+      routeOwnerPath: string;
+      routeOwnerCanton: string;
+      routeOwners?: Array<{ locale: string; slug: string; path: string; canton: string }>;
+    } = {
+      slug: 'role-lugano',
+      canton: 'ZH',
+      location: 'Zürich',
+      expiredAt: '2026-11-01T00:00:00.000Z',
+      routeOwnerLocale: 'it',
+      routeOwnerSlug: 'role-lugano',
+      routeOwnerPath: '/cerca-lavoro-ticino/role-lugano',
+      routeOwnerCanton: 'TI',
+    };
+    expect(normalizeExpiredAtEntries([legacy])).toBe(1);
+    expect(legacy.routeOwners).toEqual([{
+      locale: 'it', slug: 'role-lugano', path: '/cerca-lavoro-ticino/role-lugano', canton: 'TI',
+    }]);
+    expect(legacy).not.toHaveProperty('routeOwnerPath');
+    expect(localeRouteKeys(legacy, { expired: true }).has('/cerca-lavoro-ticino/role-lugano')).toBe(true);
   });
 
   it('keeps an existing flat route under every locale when new history attributes it', () => {
     const survivor: Record<string, any> = {
       slug: 'canonical',
+      canton: 'ZH',
       slugByLocale: { it: 'canonical' },
       previousSlugs: ['shared-flat-route'],
       previousSlugsByLocale: {},
@@ -212,15 +444,15 @@ describe('expired route evidence', () => {
       previousSlugsByLocale: { en: ['shared-flat-route'] },
     };
     const expectedRoutes = new Set([
-      ...localeRouteKeys(survivor),
-      ...localeRouteKeys(historical),
+      ...localeRouteKeys(survivor, { expired: true }),
+      ...localeRouteKeys(historical, { expired: true }),
     ]);
 
     mergeExpiredRouteEvidence(survivor, historical);
 
-    const mergedRoutes = localeRouteKeys(survivor);
-    for (const locale of ['it', 'en', 'de', 'fr']) {
-      expect(mergedRoutes.has(`${locale}:shared-flat-route`)).toBe(true);
+    const mergedRoutes = localeRouteKeys(survivor, { expired: true });
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      expect(mergedRoutes.has(emittedRoutePath(locale, 'ZH', 'shared-flat-route'))).toBe(true);
     }
     expect([...expectedRoutes].filter((route) => !mergedRoutes.has(route))).toEqual([]);
     expect(survivor.previousSlugs).toContain('shared-flat-route');
@@ -242,12 +474,14 @@ describe('expired route evidence', () => {
   it('preserves a full legacy route union without dropping the historical route', () => {
     const survivor: Record<string, any> = {
       slug: 'canonical',
+      canton: 'TI',
       location: 'Lugano',
       previousSlugs: Array.from({ length: LEGACY_PREV_SLUGS_CAP }, (_, index) => `legacy-${index}`),
       previousSlugsByLocale: {},
     };
     const historical: Record<string, any> = {
       slug: 'canonical',
+      canton: 'TI',
       previousSlugs: ['historical-only-route'],
     };
     expect(mergeExpiredRouteEvidence(survivor, historical)).toBe(true);
@@ -258,16 +492,17 @@ describe('expired route evidence', () => {
 
 describe('transferSlugHistory flat-only attribution', () => {
   it.each([false, true])('transfers a flat slug whose only bucket is unsupported (preserveAll=%s)', (preserveAllExpiredRoutes) => {
-    const survivor: Record<string, unknown> = { slug: 'ruolo-superstite' };
+    const survivor: Record<string, unknown> = { slug: 'ruolo-superstite', canton: 'TI' };
     transferSlugHistory(survivor, {
       slug: 'ruolo-rimosso',
+      canton: 'TI',
       previousSlugs: ['ruolo-storico'],
       previousSlugsByLocale: { es: ['ruolo-storico'] },
     }, 'unsupported-locale-test', { preserveAllExpiredRoutes });
 
-    const routes = localeRouteKeys(survivor);
-    for (const locale of ['it', 'en', 'de', 'fr']) {
-      expect([...routes]).toContain(`${locale}:ruolo-storico`);
+    const routes = localeRouteKeys(survivor, { expired: true });
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      expect(routes.has(emittedRoutePath(locale, 'TI', 'ruolo-storico'))).toBe(true);
     }
   });
 });
@@ -280,7 +515,7 @@ describe('archive-owned expired route', () => {
       slugByLocale: { en: 'new' },
     };
     const historical: Record<string, any> = {
-      slug: 'canonical',
+      slug: 'historical-canonical',
       canton: 'LU',
       slugByLocale: { en: 'old' },
     };
@@ -312,7 +547,13 @@ describe('archive-owned expired route', () => {
     expect(archiveOwnedRoutePath({ locale: 'fr', slug: 'x', archive: { canton: 'Wal' }, identityRecorded: true })).toBeNull();
     expect(archiveOwnedRoutePath({ locale: 'fr', slug: 'x', archive: { canton: 'Nowhere' }, identityRecorded: true })).toBeNull();
     expect(resolveArchiveRouteCanton({ canton: 'Walli' }, 'fr', 'x')).toBe('VS');
-    expect(resolveArchiveRouteCanton({ canton: 'Nowhere' }, 'fr', 'x')).toBe('NOWHERE');
+    expect(resolveArchiveRouteCanton({ canton: 'Nowhere' }, 'fr', 'x')).toBeUndefined();
+    expect(resolveArchiveRouteCanton({ canton: 'TI', previousSlugCantonByLocale: { fr: { x: 'ZZ' } } }, 'fr', 'x')).toBeUndefined();
+    expect(resolveArchiveRouteCanton({ canton: 'LU', previousSlugCantonByLocale: { fr: { x: '' } } }, 'fr', 'x')).toBeUndefined();
+    expect(resolveArchiveRouteCanton({ canton: 'LU', previousSlugCantonByLocale: { fr: [] } }, 'fr', 'x')).toBeUndefined();
+    expect(resolveExpiredRouteCanton({ canton: 'LU', previousSlugCantonByLocale: { fr: { x: 'ZZ' } } }, 'fr', 'x')).toBe('ZZ');
+    expect(resolveExpiredRouteCanton({ canton: 'LU', previousSlugCantonByLocale: { fr: { x: '' } } }, 'fr', 'x')).toBeUndefined();
+    expect(resolveExpiredRouteCanton({ canton: 'LU', previousSlugCantonByLocale: { fr: [] } }, 'fr', 'x')).toBeUndefined();
     expect(resolveArchiveRouteCanton({}, 'fr', 'x')).toBeUndefined();
   });
 

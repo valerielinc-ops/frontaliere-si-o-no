@@ -51,7 +51,10 @@ import { isHeldFromPublication } from '../lib/translation-publication-hold.mjs';
 import { isSliceFile } from '../lib/crawler-slice-files.mjs';
 import { expiredSliceKeyOf } from '../lib/expired-slice-names.mjs';
 import { DEFAULT_JSON_STRING_LIMIT, parseLargeJsonArray } from '../lib/read-large-json.mjs';
-import { createCantonResolvers } from '../../build-plugins/shared/cantonResolvers.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+} from '../lib/published-slug-stability.mjs';
 import {
   backfillHistoryBlobs,
   verifyPrefetchedBlobs,
@@ -62,11 +65,6 @@ const ROOT = path.resolve(path.dirname(__filename), '..', '..');
 const ACTIVE_DIR = 'data/jobs/by-crawler';
 const EXPIRED_DIR = 'data/jobs/expired/by-crawler';
 const JOB_LOCALES = ['it', 'en', 'de', 'fr'];
-const cantonResolvers = createCantonResolvers({
-  cantonSlugFile: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/canton-url-slugs.json'), 'utf8')),
-  municipalitiesFile: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/canton-municipalities.json'), 'utf8')),
-});
-
 const nonblank = (value) => typeof value === 'string' && value.trim().length > 0;
 
 /** Same identity evidence the build reads (build-plugins/shared/jobArchiveEvidence.ts). */
@@ -101,21 +99,8 @@ export function buildFailureIssueDescription(report = {}, runUrl = '') {
   return lines.join('\n');
 }
 
-function addRoutes(target, job, { withHistory }) {
-  const add = (value) => {
-    if (nonblank(value)) target.add(value.trim());
-  };
-  add(job?.slug);
-  if (job?.slugByLocale && typeof job.slugByLocale === 'object') {
-    for (const value of Object.values(job.slugByLocale)) add(value);
-  }
-  if (!withHistory) return;
-  if (Array.isArray(job?.previousSlugs)) job.previousSlugs.forEach(add);
-  if (job?.previousSlugsByLocale && typeof job.previousSlugsByLocale === 'object') {
-    for (const values of Object.values(job.previousSlugsByLocale)) {
-      if (Array.isArray(values)) values.forEach(add);
-    }
-  }
+function routeClaimsFor(job, expired) {
+  return jobDetailOwnershipRouteClaimsFor(job, { expired });
 }
 
 function slugify(value) {
@@ -128,65 +113,60 @@ function slugify(value) {
     .slice(0, 200);
 }
 
-/** Mirrors localizedActiveJobSlug() in build-plugins/shared/activeJobPageSelection.ts. */
-function localizedActiveJobSlug(job, locale) {
+/** Mirrors the active renderer's persisted-slug and safe title fallback. */
+function activeJobSlug(job, locale) {
   const explicit = String(job?.slugByLocale?.[locale] || '').trim();
   if (explicit) return explicit;
-
   const canonical = String(job?.slug || '').trim();
   if (canonical) return canonical;
-
   const localizedTitle = String(job?.titleByLocale?.[locale] || job?.title || '');
   return slugify(`${localizedTitle}-${job?.company || ''}-${job?.location || ''}`)
     || slugify(localizedTitle);
 }
 
-/** Exact canonical job path shape from build-plugins/shared/jobDetailPath.ts. */
-function activeJobPath(job, locale, slug) {
-  const canton = cantonResolvers.resolveJobCanton({ canton: job?.canton, location: job?.location });
-  const section = cantonResolvers.resolveCantonSection(locale, canton);
-  const normalizedSlug = String(slug ?? '')
-    .trim()
-    .replace(/^\/+|\/+$/g, '')
-    .replace(/\/+/g, '/');
-  const segments = [locale === 'it' ? '' : locale, section, normalizedSlug].filter(Boolean);
-  return `/${segments.join('/')}/`;
-}
-
-function addHistoryPathsByLocale(target, job) {
-  const localeHistory = job?.previousSlugsByLocale && typeof job.previousSlugsByLocale === 'object'
-    ? job.previousSlugsByLocale
-    : {};
-  const localeAwareSlugs = new Set();
-  for (const values of Object.values(localeHistory)) {
-    if (!Array.isArray(values)) continue;
-    for (const value of values) if (typeof value === 'string' && value) localeAwareSlugs.add(value);
-  }
-  // The renderer treats flat entries already claimed by any locale-aware
-  // bucket as locale-specific; only the remaining legacy entries fan out.
-  const legacyOnly = Array.isArray(job?.previousSlugs)
-    ? job.previousSlugs.filter((value) => nonblank(value) && !localeAwareSlugs.has(value))
-    : [];
-
-  for (const locale of JOB_LOCALES) {
-    const localeSpecific = Array.isArray(localeHistory[locale]) ? localeHistory[locale] : [];
-    for (const value of [...localeSpecific, ...legacyOnly]) {
-      if (nonblank(value)) target.add(activeJobPath(job, locale, value));
+function routeOwnershipFor(job, expired) {
+  const paths = new Set();
+  const unresolved = new Set();
+  const add = (locale, slug) => {
+    if (!nonblank(slug)) return;
+    const normalizedSlug = String(slug).trim();
+    const ownership = jobDetailOwnershipPathsFor(locale, normalizedSlug, job, { expired });
+    if (ownership?.paths.length) {
+      for (const routePath of ownership.paths) paths.add(routePath);
+    } else {
+      unresolved.add(`unresolved:${JSON.stringify([locale, normalizedSlug])}`);
     }
+  };
+
+  for (const locale of JOB_LOCALES) {
+    const slug = expired
+      ? job?.slugByLocale?.[locale] || job?.slug
+      : activeJobSlug(job, locale);
+    add(locale, slug);
   }
+  for (const claim of routeClaimsFor(job, expired)) {
+    if (claim.resolved && claim.path) paths.add(claim.path);
+    else unresolved.add(claim.routeKey);
+  }
+  return { paths, unresolved };
 }
 
-/** Adds only the archived route that each locale would actually serve. */
-function addExpiredHistoryPaths(target, entry) {
-  const canonical = nonblank(entry?.slug) ? entry.slug.trim() : '';
-  for (const locale of JOB_LOCALES) {
-    const localized = nonblank(entry?.slugByLocale?.[locale]) ? entry.slugByLocale[locale].trim() : '';
-    const slug = localized || canonical;
-    if (slug) target.add(activeJobPath(entry, locale, slug));
-  }
-  // Keep the same locale-specific and genuinely-flat legacy history rules as
-  // active rows; a flat value already claimed by a locale bucket stays local.
-  addHistoryPathsByLocale(target, entry);
+/** Only resolved renderer paths may prove that a row still serves a route. */
+function addResolvedRoutePaths(target, job, expired) {
+  for (const routePath of routeOwnershipFor(job, expired).paths) target.add(routePath);
+}
+
+/** Keep unresolved ownership visible as a missing key so it cannot pass coverage. */
+function routeClaimKeysFor(job, expired) {
+  const ownership = routeOwnershipFor(job, expired);
+  return [...ownership.paths, ...ownership.unresolved];
+}
+
+function activePrimaryRouteKey(job) {
+  const locale = 'it';
+  const slug = nonblank(job?.slug) ? job.slug.trim() : activeJobSlug(job, locale);
+  const ownership = jobDetailOwnershipPathsFor(locale, slug, job, { expired: false });
+  return ownership?.paths[0] || `unresolved:${JSON.stringify([locale, slug])}`;
 }
 
 function isHeld(job) {
@@ -210,17 +190,17 @@ function isHeld(job) {
 export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headActive, headExpired }) {
   const served = new Set();
   for (const rows of headActive.values()) {
-    for (const job of rows) addRoutes(served, job, { withHistory: true });
+    for (const job of rows) addResolvedRoutePaths(served, job, false);
   }
   for (const rows of headExpired.values()) {
     for (const entry of rows) {
-      if (hasArchivedTitle(entry)) addRoutes(served, entry, { withHistory: true });
+      if (hasArchivedTitle(entry)) addResolvedRoutePaths(served, entry, true);
     }
   }
 
-  const headActiveSlugs = new Set();
+  const headActivePaths = new Set();
   for (const rows of headActive.values()) {
-    for (const job of rows) addRoutes(headActiveSlugs, job, { withHistory: false });
+    for (const job of rows) addResolvedRoutePaths(headActivePaths, job, false);
   }
 
   const retiredUnarchived = [];
@@ -229,9 +209,11 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
     for (const job of rows) {
       if (!nonblank(job?.slug)) continue;
       if (typeof job.heldFromPublication === 'boolean' ? job.heldFromPublication : isHeldFromPublication(job)) continue;
-      if (headActiveSlugs.has(job.slug.trim())) continue;
+      const baseRoutes = [...new Set(routeClaimKeysFor(job, false))];
+      if (headActivePaths.has(activePrimaryRouteKey(job))) continue;
       retired++;
-      if (served.has(job.slug.trim())) continue;
+      const missingRoutes = baseRoutes.filter((routePath) => !served.has(routePath));
+      if (missingRoutes.length === 0) continue;
       retiredUnarchived.push({ crawlerKey, slug: job.slug, title: job.title || '', canton: job.canton || '' });
     }
   }
@@ -240,24 +222,6 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
   // part of that path, so an equal slug in another canton is not evidence that
   // this route is still served. IDs are diagnostic only; ownership is decided
   // by route equality, including routes owned by a different row.
-  const headActiveAndHistoryPaths = new Set();
-  for (const rows of headActive.values()) {
-    for (const job of rows) {
-      if (isHeld(job)) continue;
-      for (const locale of JOB_LOCALES) {
-        const slug = localizedActiveJobSlug(job, locale);
-        if (nonblank(slug)) headActiveAndHistoryPaths.add(activeJobPath(job, locale, slug));
-      }
-      addHistoryPathsByLocale(headActiveAndHistoryPaths, job);
-    }
-  }
-  for (const rows of headExpired.values()) {
-    for (const entry of rows) {
-      if (!hasArchivedTitle(entry)) continue;
-      addExpiredHistoryPaths(headActiveAndHistoryPaths, entry);
-    }
-  }
-
   const localeSlugCandidates = [];
   for (const [crawlerKey, rows] of baseActive) {
     for (const job of rows) {
@@ -269,19 +233,24 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
       for (const [locale, value] of Object.entries(job.slugByLocale)) {
         if (!JOB_LOCALES.includes(locale) || !nonblank(value)) continue;
         const slug = value.trim();
-        const routePath = activeJobPath(job, locale, slug);
-        if (headActiveAndHistoryPaths.has(routePath)) continue;
-        localeSlugCandidates.push({
-          routePath,
-          finding: {
-            crawlerKey,
-            locale,
-            slug,
-            path: routePath,
-            baseIdentifier,
-            baseSlug: baseSlug || slug,
-          },
-        });
+        const ownership = jobDetailOwnershipPathsFor(locale, slug, job, { expired: false });
+        const routePaths = ownership?.paths.length
+          ? ownership.paths
+          : [`unresolved:${JSON.stringify([locale, slug])}`];
+        for (const routePath of routePaths) {
+          if (served.has(routePath)) continue;
+          localeSlugCandidates.push({
+            routePath,
+            finding: {
+              crawlerKey,
+              locale,
+              slug,
+              path: routePath,
+              baseIdentifier,
+              baseSlug: baseSlug || slug,
+            },
+          });
+        }
       }
     }
   }
@@ -305,8 +274,12 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
     for (const entry of rows) {
       if (!nonblank(entry?.slug) || !hasArchivedTitle(entry)) continue;
       const slug = entry.slug.trim();
-      if (served.has(slug) || seenLost.has(slug)) continue;
-      seenLost.add(slug);
+      const missingRoutes = [...new Set(routeClaimKeysFor(entry, true))]
+        .filter((routePath) => !served.has(routePath));
+      if (missingRoutes.length === 0) continue;
+      const routeSignature = missingRoutes.sort().join('\u0000');
+      if (seenLost.has(routeSignature)) continue;
+      seenLost.add(routeSignature);
       archiveLost.push({ crawlerKey, slug, title: entry.title || '' });
     }
   }

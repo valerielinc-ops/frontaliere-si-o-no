@@ -20,6 +20,7 @@ import {
   readAllKnownJobSlugs,
   writeAllKnownJobSlugs,
 } from '../scripts/lib/all-known-job-slugs-store.mjs';
+import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(repoRoot, 'scripts', 'migrate-all-known-job-slugs-canton-aware.mjs');
@@ -79,6 +80,73 @@ describe('migrate-all-known-job-slugs-canton-aware', () => {
     }
     // Non-locale metadata preserved.
     expect(entry.source).toBe('gsc-404-import');
+  });
+
+  it('keeps the existing registry route when one alias has distinct AG and SG owners', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'migrate-canton-cross-owner-'));
+    tmpDirs.push(tmp);
+    const dataDir = path.join(tmp, 'data');
+    fs.mkdirSync(dataDir);
+    fs.copyFileSync(path.join(repoRoot, 'data', 'canton-url-slugs.json'), path.join(dataDir, 'canton-url-slugs.json'));
+    fs.copyFileSync(path.join(repoRoot, 'data', 'canton-municipalities.json'), path.join(dataDir, 'canton-municipalities.json'));
+
+    const SLUG = 'buchs-company-route';
+    const sgJob = {
+      id: 'buchs-sg', slug: SLUG, canton: 'SG',
+      slugByLocale: { it: SLUG, en: SLUG, de: SLUG, fr: SLUG },
+    };
+    const agJob = {
+      id: 'buchs-ag', slug: SLUG, canton: 'AG',
+      slugByLocale: { it: SLUG, en: SLUG, de: SLUG, fr: SLUG },
+    };
+    fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify([sgJob, agJob]));
+    const original = Object.fromEntries((['it', 'en', 'de', 'fr'] as const).map((locale) => [
+      locale,
+      `${jobDetailOwnershipPathsFor(locale, SLUG, agJob, { expired: false })!.paths[0]}/`,
+    ]));
+    writeAllKnownJobSlugs({ [SLUG]: original }, tmp);
+
+    const stdout = execFileSync('node', [SCRIPT], { cwd: tmp, encoding: 'utf8', stdio: 'pipe' });
+
+    const out = readAllKnownJobSlugs(tmp);
+    expect(out[SLUG]).toEqual(original);
+    expect(stdout).toContain('kept (ambiguous route owner): 1');
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const agPaths = jobDetailOwnershipPathsFor(locale, SLUG, agJob, { expired: false })!.paths;
+      const sgPaths = jobDetailOwnershipPathsFor(locale, SLUG, sgJob, { expired: false })!.paths;
+      expect(agPaths[0]).not.toBe(sgPaths[0]);
+      expect(out[SLUG][locale]).toBe(`${agPaths[0]}/`);
+    }
+  });
+
+  it('does not use location fallback when a same-alias owner has an invalid canton', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'migrate-canton-invalid-owner-'));
+    tmpDirs.push(tmp);
+    const dataDir = path.join(tmp, 'data');
+    fs.mkdirSync(dataDir);
+    fs.copyFileSync(path.join(repoRoot, 'data', 'canton-url-slugs.json'), path.join(dataDir, 'canton-url-slugs.json'));
+    fs.copyFileSync(path.join(repoRoot, 'data', 'canton-municipalities.json'), path.join(dataDir, 'canton-municipalities.json'));
+
+    const SLUG = 'buchs-company-route';
+    const agJob = {
+      id: 'buchs-ag', slug: SLUG, canton: 'AG',
+      slugByLocale: { it: SLUG, en: SLUG, de: SLUG, fr: SLUG },
+    };
+    const invalidOwner = {
+      id: 'unknown-owner', slug: SLUG, canton: 'ZZ', location: 'Zürich',
+      slugByLocale: { it: SLUG, en: SLUG, de: SLUG, fr: SLUG },
+    };
+    fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify([invalidOwner, agJob]));
+    const original = Object.fromEntries((['it', 'en', 'de', 'fr'] as const).map((locale) => [
+      locale,
+      `${jobDetailOwnershipPathsFor(locale, SLUG, agJob, { expired: false })!.paths[0]}/`,
+    ]));
+    writeAllKnownJobSlugs({ [SLUG]: original }, tmp);
+
+    const stdout = execFileSync('node', [SCRIPT], { cwd: tmp, encoding: 'utf8', stdio: 'pipe' });
+
+    expect(readAllKnownJobSlugs(tmp)[SLUG]).toEqual(original);
+    expect(stdout).toMatch(/kept \(unresolved canton\):\s+1/);
   });
 
   it('reconciles a stale NON-TI section to the job current canton (ZH→BE drift)', () => {

@@ -12,6 +12,7 @@ describe('collapseDuplicateRouteEntries', () => {
     const entries = [
       {
         companyKey: 'c',
+        canton: 'TI',
         sourceIdentity: 'url:0',
         slug: 's0',
         previousSlugs: ['r7'],
@@ -20,6 +21,7 @@ describe('collapseDuplicateRouteEntries', () => {
       },
       {
         companyKey: 'c',
+        canton: 'TI',
         sourceIdentity: 'url:1',
         slug: 's1',
         previousSlugs: ['r7', 'r19'],
@@ -31,6 +33,7 @@ describe('collapseDuplicateRouteEntries', () => {
       },
       {
         companyKey: 'c',
+        canton: 'TI',
         sourceIdentity: 'url:2',
         slug: 's2',
         previousSlugs: ['r2'],
