@@ -465,6 +465,69 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
 }
 
 /**
+ * Preserve exact routes emitted by the active renderer when the posting is archived.
+ * The expired renderer does not implicitly emit the Italian master-slug bridge or
+ * legacy-TI mirror, so each such URL needs an exact path and canton owner.
+ * @param {object} expiredEntry
+ * @param {object} activeJob
+ * @returns {boolean} whether an owner was added
+ */
+export function preserveActiveRouteOwnersInExpiredEntry(expiredEntry, activeJob) {
+  if (!expiredEntry || typeof expiredEntry !== 'object' || Array.isArray(expiredEntry)
+    || !activeJob || typeof activeJob !== 'object' || Array.isArray(activeJob)) return false;
+  const expiredClaims = jobDetailOwnershipRouteClaimsFor(expiredEntry, { expired: true });
+  const expiredPaths = new Set(expiredClaims.filter((claim) => claim.resolved && claim.path).map((claim) => claim.path));
+  const unresolvedKeys = new Set(expiredClaims.filter((claim) => !claim.resolved)
+    .map((claim) => `${claim.locale}\u0000${claim.slug}`));
+  const emittedClaims = jobDetailOwnershipRouteClaimsFor(activeJob, { expired: false });
+  let owners = Array.isArray(expiredEntry.routeOwners) ? [...expiredEntry.routeOwners] : [];
+  let changed = false;
+  for (const claim of emittedClaims) {
+    if (!claim.resolved || !claim.path || expiredPaths.has(claim.path)) continue;
+    if (unresolvedKeys.has(`${claim.locale}\u0000${claim.slug}`)) {
+      const error = new Error(`cannot preserve active route ${claim.path}: expired ownership is unresolved`);
+      error.code = 'UNRESOLVED_ROUTE_OWNERSHIP';
+      throw error;
+    }
+    const cantons = [claim.canton];
+    if (claim.locale === 'it' && claim.slug === activeJob.slug && claim.canton !== 'TI') cantons.push('TI');
+    let exactOwner;
+    for (const canton of cantons) {
+      if (typeof canton !== 'string' || !canton.trim()) continue;
+      const candidateOwner = { locale: claim.locale, slug: claim.slug, path: claim.path, canton };
+      const candidate = { ...expiredEntry, routeOwners: [...owners, candidateOwner] };
+      if (jobDetailOwnershipRouteClaimsFor(candidate, { expired: true }).some((routeClaim) => (
+        routeClaim.resolved && routeClaim.routeOwner === true
+        && routeClaim.locale === claim.locale && routeClaim.slug === claim.slug
+        && routeClaim.path === claim.path && routeClaim.canton === canton
+      ))) {
+        exactOwner = candidateOwner;
+        break;
+      }
+    }
+    if (!exactOwner) {
+      const error = new Error(`active route ${claim.path} has no exact expired owner proof`);
+      error.code = 'UNRESOLVED_ROUTE_OWNERSHIP';
+      throw error;
+    }
+    const existing = owners.find((owner) => owner?.path === exactOwner.path);
+    if (existing && (existing.locale !== exactOwner.locale || existing.slug !== exactOwner.slug
+      || existing.canton !== exactOwner.canton)) {
+      const error = new Error(`active route ${claim.path} conflicts with existing expired owner evidence`);
+      error.code = 'UNRESOLVED_ROUTE_OWNERSHIP';
+      throw error;
+    }
+    if (!existing) {
+      owners.push(exactOwner);
+      changed = true;
+    }
+    expiredPaths.add(claim.path);
+  }
+  if (changed) expiredEntry.routeOwners = owners;
+  return changed;
+}
+
+/**
  * Whether two ownership claim sets conflict. A known claim conflicts only
  * when both records name the same emitted URL. If either canton is unknown,
  * equal locale+slug claims are ambiguous and must be held fail-closed.

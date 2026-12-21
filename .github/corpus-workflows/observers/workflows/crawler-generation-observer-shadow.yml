@@ -111,6 +111,25 @@ jobs:
             /scripts/ci/crawler-generation-roster.json
             /scripts/crawler-generation-observer.mjs
             /scripts/lib/accumulator-byte-floor-guard.mjs
+            /scripts/lib/ai-meta-response.mjs
+            /scripts/lib/ai-output-fidelity.mjs
+            /scripts/lib/atomic-shard-write.mjs
+            /scripts/lib/crawler-previous-run-slice.mjs
+            /scripts/lib/decode-html-entities.mjs
+            /scripts/lib/job-locale-core.mjs
+            /scripts/lib/job-title-source-locale.mjs
+            /scripts/lib/jobBoardCompanyHubPath.mjs
+            /scripts/lib/jobBoardSectionPrefixes.mjs
+            /scripts/lib/offensive-term-guard.mjs
+            /scripts/lib/prospector/entities.mjs
+            /scripts/lib/published-slug-stability.mjs
+            /scripts/lib/read-large-json.mjs
+            /scripts/lib/regenerate-slugs-helpers.mjs
+            /scripts/lib/repair-mojibake.mjs
+            /scripts/lib/slug-truncate.mjs
+            /scripts/lib/translation-publication-hold.mjs
+            /scripts/lib/translation-quality.mjs
+            /scripts/lib/url-first-seen-store.mjs
             /scripts/lib/atomic-write-json.mjs
             /scripts/lib/canonical-json-digest.mjs
             /scripts/lib/crawler-generation-contract.mjs
@@ -463,6 +482,25 @@ jobs:
             /scripts/ci/crawler-generation-roster.json
             /scripts/crawler-generation-observer.mjs
             /scripts/lib/accumulator-byte-floor-guard.mjs
+            /scripts/lib/ai-meta-response.mjs
+            /scripts/lib/ai-output-fidelity.mjs
+            /scripts/lib/atomic-shard-write.mjs
+            /scripts/lib/crawler-previous-run-slice.mjs
+            /scripts/lib/decode-html-entities.mjs
+            /scripts/lib/job-locale-core.mjs
+            /scripts/lib/job-title-source-locale.mjs
+            /scripts/lib/jobBoardCompanyHubPath.mjs
+            /scripts/lib/jobBoardSectionPrefixes.mjs
+            /scripts/lib/offensive-term-guard.mjs
+            /scripts/lib/prospector/entities.mjs
+            /scripts/lib/published-slug-stability.mjs
+            /scripts/lib/read-large-json.mjs
+            /scripts/lib/regenerate-slugs-helpers.mjs
+            /scripts/lib/repair-mojibake.mjs
+            /scripts/lib/slug-truncate.mjs
+            /scripts/lib/translation-publication-hold.mjs
+            /scripts/lib/translation-quality.mjs
+            /scripts/lib/url-first-seen-store.mjs
             /scripts/lib/atomic-write-json.mjs
             /scripts/lib/canonical-json-digest.mjs
             /scripts/lib/crawler-generation-contract.mjs
@@ -589,6 +627,25 @@ jobs:
             /scripts/ci/crawler-generation-roster.json
             /scripts/crawler-generation-observer.mjs
             /scripts/lib/accumulator-byte-floor-guard.mjs
+            /scripts/lib/ai-meta-response.mjs
+            /scripts/lib/ai-output-fidelity.mjs
+            /scripts/lib/atomic-shard-write.mjs
+            /scripts/lib/crawler-previous-run-slice.mjs
+            /scripts/lib/decode-html-entities.mjs
+            /scripts/lib/job-locale-core.mjs
+            /scripts/lib/job-title-source-locale.mjs
+            /scripts/lib/jobBoardCompanyHubPath.mjs
+            /scripts/lib/jobBoardSectionPrefixes.mjs
+            /scripts/lib/offensive-term-guard.mjs
+            /scripts/lib/prospector/entities.mjs
+            /scripts/lib/published-slug-stability.mjs
+            /scripts/lib/read-large-json.mjs
+            /scripts/lib/regenerate-slugs-helpers.mjs
+            /scripts/lib/repair-mojibake.mjs
+            /scripts/lib/slug-truncate.mjs
+            /scripts/lib/translation-publication-hold.mjs
+            /scripts/lib/translation-quality.mjs
+            /scripts/lib/url-first-seen-store.mjs
             /scripts/lib/atomic-write-json.mjs
             /scripts/lib/canonical-json-digest.mjs
             /scripts/lib/crawler-generation-contract.mjs
