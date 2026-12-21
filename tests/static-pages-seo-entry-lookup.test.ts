@@ -395,7 +395,7 @@ describe('seo source files parse contract (real files)', () => {
     const serialized = renderStaticSeoStructuredData(source, '2026-01-01T00:00:00.000Z');
     const nodes = serialized.split(separator).map((block) => JSON.parse(block));
 
-    expect(nodes.map((node) => node['@type'])).toEqual(['WebApplication', 'HowTo', 'FAQPage']);
+    expect(nodes.map((node) => node['@type'])).toEqual(['CreativeWork', 'HowTo', 'FAQPage']);
     expect(nodes[0].dateModified).toBe(FISCAL_PARAMS_UPDATED_AT);
     expect(editorialModifiedDate(serialized, separator)).toBeUndefined();
   });

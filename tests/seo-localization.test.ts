@@ -18,7 +18,7 @@ describe('SEO localization', () => {
 
     const scripts = document.head.querySelectorAll('script[type="application/ld+json"][data-dynamic-ld]');
     const nodes = [...scripts].map((script) => JSON.parse(script.textContent ?? ''));
-    expect(nodes.map((node) => node['@type'])).toEqual(['WebApplication', 'HowTo', 'FAQPage', 'BreadcrumbList']);
+    expect(nodes.map((node) => node['@type'])).toEqual(['CreativeWork', 'HowTo', 'FAQPage', 'BreadcrumbList']);
     expect(nodes[0].dateModified).toBe(FISCAL_PARAMS_UPDATED_AT);
   });
 
