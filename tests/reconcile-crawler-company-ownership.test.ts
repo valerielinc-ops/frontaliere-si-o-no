@@ -1515,7 +1515,7 @@ describe('issue #6797 reconciliation', () => {
     const expired = buildExpiredEntry(owner);
     preserveActiveRouteOwnersInExpiredEntry(expired, owner);
     const expiredClaims = jobDetailOwnershipRouteClaimsFor(expired, { expired: true });
-    expect(activeClaims.map(({ locale }) => locale).sort()).toEqual(['en', 'it']);
+    expect(activeClaims.map(({ locale }) => locale).sort()).toEqual(['de', 'en', 'fr', 'it']);
     for (const claim of activeClaims) {
       expect(expiredClaims.some((archived) => archived.resolved && archived.path === claim.path)).toBe(true);
     }
