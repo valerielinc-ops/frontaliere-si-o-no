@@ -261,8 +261,11 @@ describe('fast publisher isolated renderer dist', () => {
         if (html === undefined) throw new Error(`Fixture not published: ${url}`);
         return html;
       };
-      const simulate = (failHub: boolean, retry = false) => publishPreparedFastBatch({
-        hubUpdates: [hub],
+      const simulate = (failHub: boolean, retry = false, loseLease = false) => publishPreparedFastBatch({
+        hubUpdates: loseLease ? [hub, { ...hub, path: '/second-hub/' }] : [hub],
+        assertWriterHealthy: () => {
+          if (loseLease && calls.includes('verify-hub')) throw new Error('writer lease lost');
+        },
         queueHubs: async () => { calls.push('queue'); pendingHubs.add(hub.path); },
         writeShards: async () => {
           calls.push('shards');
@@ -298,11 +301,17 @@ describe('fast publisher isolated renderer dist', () => {
       expect(first.verifiedHubs).toEqual([]);
       expect(savedJobs).toEqual(new Set([job.id]));
       expect(pendingHubs).toEqual(new Set([hub.path]));
-      expect(calls).toEqual(['queue', 'shards', 'purge', 'sitemaps', 'verify-details', 'state', 'verify-hub', 'ack']);
+      expect(calls).toEqual(['queue', 'shards', 'purge', 'sitemaps', 'verify-details', 'state', 'verify-hub']);
 
       const retried = await simulate(false, true);
       expect(retried.verifiedHubs).toEqual([hub.path]);
       expect(pendingHubs.size).toBe(0);
+
+      calls.length = 0;
+      await expect(simulate(false, true, true)).rejects.toThrow('writer lease lost');
+      expect(calls.filter(call => call === 'verify-hub')).toHaveLength(1);
+      expect(calls).not.toContain('ack');
+      expect(pendingHubs).toEqual(new Set([hub.path]));
     }
 
     if (!pendingGerman) {

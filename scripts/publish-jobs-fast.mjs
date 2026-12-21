@@ -1371,16 +1371,19 @@ export async function assertHubUpdateSelection(update, html) {
 
 export async function publishPreparedFastBatch({
   queueHubs, writeShards, purgeShards, writeSitemaps, verifyDetails, saveJobs,
-  verifyHub, acknowledgeHubs, hubUpdates,
+  verifyHub, acknowledgeHubs, hubUpdates, assertWriterHealthy,
 }) {
+  assertWriterHealthy();
   await queueHubs();
   await writeShards();
   await purgeShards();
   await writeSitemaps();
   const result = await verifyDetails();
+  assertWriterHealthy();
   await saveJobs();
   const verifiedHubs = [];
   for (const update of hubUpdates) {
+    assertWriterHealthy();
     try {
       await verifyHub(update);
       verifiedHubs.push(update.path);
@@ -1388,7 +1391,8 @@ export async function publishPreparedFastBatch({
       console.warn(`[jobs-fast] hub pending retry path=${update.path}: ${error.message}`);
     }
   }
-  await acknowledgeHubs(verifiedHubs);
+  assertWriterHealthy();
+  if (verifiedHubs.length > 0) await acknowledgeHubs(verifiedHubs);
   return { ...result, verifiedHubs };
 }
 
@@ -2369,6 +2373,7 @@ export async function runJobsFastPublish({
         }));
       const { liveIndexablePaths, verifiedHubs } = await publishPreparedFastBatch({
         hubUpdates: receipt.hubUpdates || [],
+        assertWriterHealthy: () => heartbeat.assertHealthy(),
         queueHubs: () => updateFastPublishPendingHubs({ add: receipt.hubUpdates || [] }),
         writeShards: () => publishSectionPayloads(scopePlan.sections, heartbeat, runnerTemp, fallbackFile),
         purgeShards: () => purgePublishedShardPages(rootDir, receipt, slugToSection, heartbeat),
@@ -2398,10 +2403,9 @@ export async function runJobsFastPublish({
           receipt, sitemapPayload.updates, offloadedDist, sitemapPayload.removalsByPath,
         ),
         saveJobs: () => markFastPublishJobsPublished(stateRecords),
-        verifyHub: async (update) => {
-          heartbeat.assertHealthy();
-          await assertHubUpdateSelection(update, await fetchLiveTextWithRetry(`${BASE_URL}${update.path}`));
-        },
+        verifyHub: async (update) => assertHubUpdateSelection(
+          update, await fetchLiveTextWithRetry(`${BASE_URL}${update.path}`),
+        ),
         acknowledgeHubs: (paths) => updateFastPublishPendingHubs({ remove: paths }),
       });
       const verifiedAtMs = Date.now();
