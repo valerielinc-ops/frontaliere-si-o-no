@@ -8,7 +8,7 @@
 const enWhatsnew: Record<string, string> = {
   'whatsNew.v31031.title': "Ticino withholding tax",
   'whatsNew.v31031.withholding.title': "Estimate your 2026 or 2027 withholding",
-  'whatsNew.v31031.withholding.desc': "Choose the year and enter monthly taxable pay and your circumstances to estimate Ticino withholding over 12 months.",
+  'whatsNew.v31031.withholding.desc': "Choose the year and enter monthly taxable pay and your circumstances to estimate Ticino withholding over 12 months. You can also estimate take-home pay for income covered by the Article 9 transitional rules only.",
   'whatsNew.v31030.title': "Spontaneous applications",
   'whatsNew.v31030.similarJobs.title': "Find similar jobs",
   'whatsNew.v31030.similarJobs.desc': "When a sector and canton page has no openings, you can see jobs in the same sector in neighboring cantons or in related sectors in your chosen canton.",

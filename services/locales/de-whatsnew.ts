@@ -8,7 +8,7 @@
 const deWhatsnew: Record<string, string> = {
   'whatsNew.v31031.title': "Quellensteuer im Tessin",
   'whatsNew.v31031.withholding.title': "Quellensteuer für 2026 oder 2027 schätzen",
-  'whatsNew.v31031.withholding.desc': "Wählen Sie das Jahr und geben Sie Ihren steuerbaren Monatslohn und Ihre persönlichen Verhältnisse an. So erhalten Sie eine Schätzung der Tessiner Quellensteuer für 12 Monate.",
+  'whatsNew.v31031.withholding.desc': "Wählen Sie das Jahr und geben Sie Ihren steuerbaren Monatslohn und Ihre persönlichen Verhältnisse an. So erhalten Sie eine Schätzung der Tessiner Quellensteuer für 12 Monate. Zusätzlich können Sie den Nettolohn für Einkommen schätzen, das unter die Übergangsregelung nach Art. 9 fällt.",
   'whatsNew.v31030.title': "Initiativbewerbungen",
   'whatsNew.v31030.similarJobs.title': "Ähnliche Stellen finden",
   'whatsNew.v31030.similarJobs.desc': "Wenn es für eine Branche im gewählten Kanton keine Stellen gibt, findest du Stellen derselben Branche in Nachbarkantonen oder verwandter Branchen im gewählten Kanton.",
