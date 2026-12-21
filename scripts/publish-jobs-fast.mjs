@@ -686,6 +686,12 @@ function buildScopePlan(receipt, slugToSection, sourceDist, rootTemp) {
   return { sections, register };
 }
 
+const ASSET_FAILURE_CODE = "first-party-asset-unavailable";
+
+function assetFailure(message) {
+  return Object.assign(new Error(message), { code: ASSET_FAILURE_CODE });
+}
+
 export async function validateFirstPartyAssets(receipt, distDir, fetchAsset = fetch) {
   const ownersByUrl = new Map();
   for (const page of receipt.pages) {
@@ -725,7 +731,7 @@ export async function validateFirstPartyAssets(receipt, distDir, fetchAsset = fe
         reason = error?.name || "request failed";
       }
       const detail = `${url.origin}${url.pathname} ${reason}`;
-      if (!url.pathname.startsWith("/assets/") && /\.(?:avif|gif|ico|jpe?g|png|svg|webp)$/iu.test(url.pathname)) {
+      if (url.origin === CDN_ASSET_ORIGIN && /^\/og\/jobs\/[a-z0-9][a-z0-9._-]*\.webp$/iu.test(url.pathname)) {
         imageFailures.push({ url, status, detail, ids: ownersByUrl.get(url.href) });
       } else {
         sharedFailures.push(detail);
@@ -734,7 +740,7 @@ export async function validateFirstPartyAssets(receipt, distDir, fetchAsset = fe
   });
   await Promise.all(workers);
   if (sharedFailures.length > 0)
-    throw new Error(
+    throw assetFailure(
       `[jobs-fast] first-party page assets are unavailable (${sharedFailures.slice(0, 8).join("; ")})`,
     );
   console.log(`[jobs-fast] first-party assets verified=${urls.length - imageFailures.length}`);
@@ -752,7 +758,7 @@ function jobOgFallbackFile(rootDir) {
 function missingJobOgCards(failures) {
   return failures.flatMap(({ url, status, ids }) => {
     const match = /^\/og\/jobs\/([a-z0-9][a-z0-9._-]*)\.webp$/iu.exec(url.pathname);
-    if (url.origin !== CDN_ASSET_ORIGIN || status !== 404 || !match ||
+    if (url.origin !== CDN_ASSET_ORIGIN || (status !== 404 && status !== 410) || !match ||
       match[1] === "archive-landing-card") return [];
     return [{ slug: match[1], key: url.pathname.slice(1), ids }];
   });
@@ -2363,6 +2369,7 @@ export async function runJobsFastPublish({
       );
       return {
         outcome: "published",
+        liveVerifiedOffers: stateRecords.filter(({ paths }) => paths.length > 0).length,
         offers: stateRecords.length,
         pages: outputPageCount,
       };
@@ -2395,11 +2402,14 @@ if (
       if (process.env.GITHUB_OUTPUT)
         fs.appendFileSync(
           process.env.GITHUB_OUTPUT,
-          `outcome=${result.outcome}\n`,
+          `outcome=${result.outcome}\nlive_verified_offers=${result.liveVerifiedOffers || 0}\n`,
         );
       process.stdout.write(`[jobs-fast] result=${JSON.stringify(result)}\n`);
     })
     .catch((error) => {
+      if (process.env.GITHUB_OUTPUT && error?.code === ASSET_FAILURE_CODE) {
+        fs.appendFileSync(process.env.GITHUB_OUTPUT, `failure_code=${ASSET_FAILURE_CODE}\n`);
+      }
       console.error(`[jobs-fast] ${error?.stack || error}`);
       process.exitCode = 1;
     });
