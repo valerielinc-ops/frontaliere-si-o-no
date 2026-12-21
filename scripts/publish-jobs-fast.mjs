@@ -1727,6 +1727,17 @@ export function selectFastLaneWritableBatch(receipt, busy, scopeForRoute, additi
   };
 }
 
+export function buildFastPublishStateRecords(candidates, discoveredIds, receipt, deferredIds) {
+  const pathsById = new Map();
+  for (const { id, path: route } of receipt.pages) {
+    if (!pathsById.has(id)) pathsById.set(id, new Set());
+    pathsById.get(id).add(route);
+  }
+  return candidates
+    .filter(({ id }) => discoveredIds.has(id) && !deferredIds.has(id))
+    .map(({ id, hash }) => ({ id, hash, paths: [...(pathsById.get(id) || [])] }));
+}
+
 export async function readPropagatedFastBatch(receipt, timedOut, scopeForRoute, fetchGeneration) {
   const ready = selectFastLaneWritableBatch(receipt, timedOut, scopeForRoute);
   const staleIds = new Set();
@@ -2448,12 +2459,12 @@ export async function runJobsFastPublish({
           if (timedOut.size > 0 || verified.staleIds.size > 0)
             console.log(`[jobs-fast] deferred pages-propagation offers=${verified.deferredIds.size} scopes=${[...timedOut].join(",")} stale_live_offers=${verified.staleIds.size}`);
           if (verified.deferredIds.size > 0) sitemapPayload = null;
+          stateRecords = buildFastPublishStateRecords(
+            candidates, discoveredIds, verified.receipt, verified.deferredIds,
+          );
           retainSitemapPathsAndPruneLinks(verified.receipt, verified.deferredIds, { prune: false });
           receipt = verified.receipt;
           outputPageCount = receipt.pages.length + receipt.hubUpdates.length;
-          stateRecords = candidates
-            .filter(({ id }) => discoveredIds.has(id))
-            .map(({ id, hash }) => ({ id, hash, paths: [...new Set(pagesById.get(id) || [])] }));
           return {
             ...await verifyPublishedDetails(receipt, offloadedDist, (url) => verified.liveHtml.get(url)),
             hubUpdates: receipt.hubUpdates,

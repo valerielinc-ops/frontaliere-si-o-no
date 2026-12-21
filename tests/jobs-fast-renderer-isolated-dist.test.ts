@@ -6,6 +6,7 @@ import {
   assertHubUpdateSelection,
   buildFastLaneExpectedPagePlan,
   buildFastLaneHubVisibleJobIdsByLocale,
+  buildFastPublishStateRecords,
   checkJobPageContracts,
   fastShardOriginUrl,
   prepareSitemapUpdates,
@@ -286,6 +287,7 @@ describe('fast publisher isolated renderer dist', () => {
         let oldOriginResponses = 0;
         let oldPublicResponses = 0;
         let selected = plan;
+        let stateRecords: ReturnType<typeof buildFastPublishStateRecords> = [];
         const verified = (url: string) => fetchFastPageGeneration(url, staged.get(new URL(url).pathname)!.marker, {
           assertHealthy: () => {},
           wait: async () => {},
@@ -350,7 +352,12 @@ describe('fast publisher isolated renderer dist', () => {
             const timedOut = new Set(readyScopes.has('waiting:it') ? [] : ['waiting:it']);
             const ready = await readPropagatedFastBatch(plan, timedOut, scopeForRoute, verified);
             selected = ready.receipt;
-            if (!retry) expect(ready.deferredIds).toEqual(new Set([timedOutPage.id]));
+            if (!retry) {
+              expect(ready.deferredIds).toEqual(new Set([timedOutPage.id]));
+              const candidates = [job.id, timedOutPage.id].map((id) => ({ id, hash: id }));
+              const discovered = new Set(candidates.map(({ id }) => id));
+              stateRecords = buildFastPublishStateRecords(candidates, discovered, selected, ready.deferredIds);
+            }
             return {
               ...await verifyPublishedDetails(selected, distDir, (url: string) => ready.liveHtml.get(url)),
               hubUpdates: selected.hubUpdates,
@@ -366,7 +373,7 @@ describe('fast publisher isolated renderer dist', () => {
           },
           saveJobs: async () => {
             calls.push('state');
-            for (const page of selected.pages) savedJobs.add(page.id);
+            for (const record of stateRecords) savedJobs.add(record.id);
           },
           verifyHub: async (update: typeof hub) => {
             calls.push('verify-hub');
