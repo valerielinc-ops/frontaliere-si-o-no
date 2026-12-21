@@ -1,20 +1,67 @@
 {
   "key": "vf-international-the-north-face-timberland",
   "label": "VF",
-  "generatedAt": "2026-12-20T21:35:25.699Z",
-  "total": 42,
+  "generatedAt": "2026-12-21T10:26:08.181Z",
+  "total": 41,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 42,
-  "durationMs": 117186,
-  "avgDurationMs": 117186,
+  "removedCount": 1,
+  "unchangedCount": 41,
+  "durationMs": 55461,
+  "avgDurationMs": 55461,
   "durationHistory": [
-    117186
+    55461
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
+  "removedJobs": [
+    {
+      "id": "company-padmbq",
+      "slug": "senior-manager-global-treasury-architecture-sistemi-e-processi-vf-international-the-north-face-timberland-stabio",
+      "company": "VF International (The North Face, Timberland)",
+      "title": "Senior Manager, Global Treasury Architecture, Systems & Processes",
+      "location": "Stabio",
+      "canton": "TI",
+      "category": "tech",
+      "contract": "part-time",
+      "currency": "CHF",
+      "featured": false,
+      "postedDate": "",
+      "url": "https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/EMEA--CHE--Stabio--Stabio---VF-Campus-VF1/Senior-Manager--Global-Treasury-Architecture--Systems---Processes_R-20260910-0019",
+      "source": "Company Careers Crawler",
+      "companyKey": "vf-international-the-north-face-timberland",
+      "companyDomain": "vfc.com",
+      "crawledAt": "2026-10-22T09:16:13.144Z",
+      "firstSeenAt": "2026-09-19T22:52:27.907Z",
+      "addressLocality": "Stabio",
+      "addressRegion": "TI",
+      "country": "CH",
+      "addressCountry": "CH",
+      "postalCode": "6855",
+      "sourceLang": "en",
+      "salaryMin": 79500,
+      "salaryMax": 135000,
+      "salarySource": "estimated",
+      "streetAddress": "Via Laveggio 5",
+      "employmentType": "FULL_TIME",
+      "applyUrl": "https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/EMEA--CHE--Stabio--VF-Campus-VF1/Senior-Manager--Global-Treasury-Architecture--Systems---Processes_R-20260910-0019",
+      "datePosted": "",
+      "postingDateSource": "unknown",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-19T21:06:04.508Z",
+      "validThroughSource": "build-clock-fallback",
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/senior-manager--global-treasury-architecture--systems---processes_r-20260910-0019",
+      "needsRetranslation": true,
+      "experienceLevel": "senior",
+      "_qualityScore": 98,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 25,
+        "translation": 25,
+        "completeness": 23
+      }
+    }
+  ],
   "unchangedJobs": [
     {
       "id": "company-eghxp8",
@@ -1345,5 +1392,5 @@
       }
     }
   ],
-  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

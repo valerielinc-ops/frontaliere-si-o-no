@@ -1,0 +1,38 @@
+# Cloudflare Worker config for the site's own agent search endpoint
+# (`/.well-known/search?q=…`, the path the "Search for Agents" convention
+# advertises). Deployed by .github/workflows/deploy-agent-search-worker.yml.
+#
+# Why a Worker of its own and not a branch of frontaliere-locale-router: the
+# BM25 index holds ~45 MB, which must not share the router isolate's 128 MB
+# with every page view; and a separate script name gives the cost monitor
+# (scripts/agent-search-usage-check.mjs) this endpoint's requests and CPU alone.
+#
+# Cost (owner rule 2026-12-21: no additional spend). No AI Search, Workers AI,
+# Vectorize, KV, D1 or R2 binding: only Worker requests and CPU, billed on the
+# existing Workers Paid plan. Index sources are 11 public files of the CDN,
+# fetched at most once per isolate every 6 hours.
+
+name = "frontaliere-agent-search"
+main = "agent-search.js"
+compatibility_date = "2026-01-01"
+# Source fetches to cdn.frontaliereticino.ch (same zone, R2 custom domain) take
+# the public path through the CDN cache, as an outside client's would, instead
+# of going straight to R2 on every rebuild.
+compatibility_flags = ["global_fetch_strictly_public"]
+
+# Both patterns are more specific than the router's `frontaliereticino.ch/*`,
+# so these paths reach this Worker and never the router.
+routes = [
+  { pattern = "frontaliereticino.ch/.well-known/search*", zone_name = "frontaliereticino.ch" },
+  { pattern = "frontaliereticino.ch/opensearch.xml*", zone_name = "frontaliereticino.ch" },
+]
+
+# Kill switch: any value other than "on" makes every route answer 404 (the
+# router's `agent:*` meta tags have their own switch, AGENT_SEARCH_META_ENABLED
+# in locale-router.js, to turn off together).
+[vars]
+AGENT_SEARCH_ENABLED = "on"
+
+[observability]
+enabled = true
+head_sampling_rate = 1

@@ -43,6 +43,10 @@ const TITLE_DECIDERS: Record<string, Entry> = {
     calls: 1,
     why: 'audit settimanale di Workers Logs: un controllo tornato verde chiude il proprio titolo stabile, con exactTitle',
   },
+  'scripts/agent-search-usage-check.mjs': {
+    calls: 2,
+    why: 'costo settimanale del Worker agent search: proiezione rientrata nel budget, o search_for_agents letto off, chiude il titolo stabile esatto (ISSUE_TITLE_COST / ISSUE_TITLE_ZONE) che lo stesso script apre con exactTitle',
+  },
   'scripts/audit-duplicate-crawler-companies.mjs': {
     // 0 chiamate dirette: l'unico uso passa dal default iniettabile
     // `creator.resolveGithubIssue` di reportFindingIssues.

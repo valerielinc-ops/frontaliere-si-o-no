@@ -34,6 +34,7 @@ export const AHV_IV_LEAFLETS = Object.freeze({
 export const AHV_IV_CANTONAL_FUNDS_URL = 'https://www.ahv-iv.ch/de/Kontakte/Kantonale-Ausgleichskassen';
 export const BSV_PILLAR_3A_URL = 'https://www.bsv.admin.ch/it/contributi-al-pilastro-3a';
 export const BSV_OCCUPATIONAL_PENSION_URL = 'https://www.bsv.admin.ch/de/altersvorsorge-beruflichen-vorsorge';
+export const BSV_FEDERAL_AMOUNTS_2027_URL = 'https://www.bsv.admin.ch/dam/it/sd-web/7b0mzel2zpRw/i_Importi-validi_2027_bf.pdf';
 export const FEDLEX_BVG_URL = 'https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/it';
 
 /** Spazi tipografici (sottile, non separabile) e trattini dei PDF → ASCII. */
@@ -129,12 +130,37 @@ export function parsePillar3aPage(html) {
   return { withLpp: parseSwissInteger(m[1]), withoutLpp: parseSwissInteger(m[2]) };
 }
 
-/** Pagina UFAS sulla previdenza professionale: «Zinses von mindestens 1,25 % ab 2024». */
-export function parseMinimumInterestPage(html) {
-  const t = normalizeText(stripTags(html));
-  const m = /Zinses von mindestens (\d+,\d+) ?% ab (\d{4})/.exec(t);
-  if (!m) throw new Error('pagina UFAS LPP: tasso d\'interesse minimo non trovato');
-  return { ratePct: parsePercent(m[1]), since: Number(m[2]) };
+/** Scheda UFAS con decorrenza esplicita, rendite AVS e massimali 3a. */
+export function parseFederalAmountsNotice(text, year) {
+  const t = normalizeText(text).replace(/\s+/g, ' ');
+  const date = /Importi validi dal 1\s*[°º]\s*gennaio (\d{4})/.exec(t);
+  const pension = /Rendita minima di vecchiaia ([\d '’]+?) fr\.\s*Rendita massima di vecchiaia ([\d '’]+?) fr\./.exec(t);
+  const pillar = /per chi è affiliato a un istituto di previdenza del secondo pilastro ([\d '’]+?) fr\.\s*per chi non è affiliato a un istituto di previdenza del secondo pilastro ([\d '’]+?) fr\./.exec(t);
+  if (Number(date?.[1]) !== year || !pension || !pillar) {
+    throw new Error('scheda UFAS: decorrenza o importi AVS/3a non trovati per il ' + year);
+  }
+  const minMonthly = parseSwissInteger(pension[1]);
+  const maxMonthly = parseSwissInteger(pension[2]);
+  if (!(minMonthly > 0) || maxMonthly !== minMonthly * 2) {
+    throw new Error('scheda UFAS: rendite AVS incoerenti');
+  }
+  return {
+    pensions: { standYear: year, minMonthly, maxMonthly },
+    pillar3aPage: { withLpp: parseSwissInteger(pillar[1]), withoutLpp: parseSwissInteger(pillar[2]) },
+  };
+}
+
+/** Il tasso UFAS dipende dal periodo che comprende l'anno del dataset. */
+export function parseMinimumInterestPage(html, year) {
+  const t = normalizeText(stripTags(html)).replace(/\s+/g, ' ');
+  const m = /Zinses von mindestens (\d+(?:[,.]\d+)?)\s*% ab (\d{4})\s*gebildet(?:\s*\(([^)]+)\))?/.exec(t);
+  if (!m) throw new Error("pagina UFAS LPP: tasso d'interesse minimo non trovato");
+  const since = Number(m[2]);
+  if (Number.isInteger(year) && year >= since) return { ratePct: parsePercent(m[1]), since };
+  const matches = [...(m[3] ?? '').matchAll(/(\d{4})\s*[-–]\s*(\d{4}):\s*(\d+(?:[,.]\d+)?)\s*%/g)]
+    .filter(([, from, to]) => Number(from) <= year && year <= Number(to));
+  if (matches.length !== 1) throw new Error('pagina UFAS LPP: periodo del ' + year + ' non trovato o ambiguo');
+  return { ratePct: parsePercent(matches[0][3]), since: Number(matches[0][1]) };
 }
 
 /**
