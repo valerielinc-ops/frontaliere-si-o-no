@@ -31,6 +31,10 @@ export const CRAWLER_FETCH_OUTCOMES = new Set([
   // The fetch succeeded and the parser matched nothing it used to match:
   // selector / label / markup drift. The source is reachable.
   'selector_miss',
+  // The crawler could not prove a complete listing/detail census. This names
+  // an observed extraction boundary, not selector drift; the failure diagnostic
+  // carries the stage, kind, and available HTTP status.
+  'source_extraction_failed',
   // Candidates were found and the crawler's own filter (geographic, ownership,
   // …) dropped all of them. Not a failure — the same evidence as a
   // `discovered > 0, written === 0` slice (#5945), stated directly.
@@ -59,6 +63,7 @@ export const CRAWLER_FETCH_OUTCOMES = new Set([
 export const CRAWLER_FETCH_FAILURE_OUTCOMES = new Set([
   'anti_bot_block',
   'selector_miss',
+  'source_extraction_failed',
   'connection_error',
   'exhausted_retry',
   'robots_disallowed',
@@ -193,7 +198,7 @@ export function isSuccessfulFilteredEmptyOutcome(value, discoveredCount, outputC
  * reading it as evidence would let a typo (`selector-miss`) flip a verdict.
  *
  * @param {unknown} value
- * @returns {'ok'|'anti_bot_block'|'selector_miss'|'filtered_empty'|'connection_error'|'exhausted_retry'|'robots_disallowed'|'feed_endpoint_unavailable'|null}
+ * @returns {'ok'|'anti_bot_block'|'selector_miss'|'source_extraction_failed'|'filtered_empty'|'connection_error'|'exhausted_retry'|'robots_disallowed'|'feed_endpoint_unavailable'|null}
  */
 export function normalizeFetchOutcome(value) {
   return typeof value === 'string' && CRAWLER_FETCH_OUTCOMES.has(value) ? value : null;

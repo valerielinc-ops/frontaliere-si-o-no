@@ -172,6 +172,9 @@ async function runPipeline(fetchJobs: () => Promise<unknown>, extra: Record<stri
     lastFetchOutcome: string | null;
     parsed: number | null;
     fetchReceipt: Record<string, unknown> | null;
+    failureStage: string | null;
+    failureKind: string | null;
+    failureStatus: number | null;
   };
 }
 
@@ -463,7 +466,7 @@ describe('every exit without publication names its cause', () => {
 
     expect(counts).toMatchObject({
       abortKind: 'source-extraction-failed',
-      lastFetchOutcome: 'selector_miss',
+      lastFetchOutcome: 'source_extraction_failed',
       discovered: 20,
       parsed: 0,
     });
@@ -479,9 +482,33 @@ describe('every exit without publication names its cause', () => {
 
     expect(counts).toMatchObject({
       abortKind: 'source-extraction-failed',
-      lastFetchOutcome: 'selector_miss',
+      lastFetchOutcome: 'source_extraction_failed',
       discovered: 18,
       parsed: 0,
+      failureStage: 'unknown',
+      failureKind: 'unknown',
+    });
+    expectSliceUntouched();
+  });
+
+  it('(e) preserves the sanitized listing stage, kind and HTTP status beside the legacy outcome', async () => {
+    const error = Object.assign(new Error('raw endpoint URL must not enter the summary'), {
+      specListingFailure: true,
+      specDiscoveredCount: 18,
+      failureStage: 'jobs_partition_fetch',
+      failureKind: 'http_error',
+      failureStatus: 503,
+    });
+    const counts = await runPipeline(async () => { throw error; });
+
+    expect(counts).toMatchObject({
+      abortKind: 'source-extraction-failed',
+      lastFetchOutcome: 'source_extraction_failed',
+      discovered: 18,
+      parsed: 0,
+      failureStage: 'jobs_partition_fetch',
+      failureKind: 'http_error',
+      failureStatus: 503,
     });
     expectSliceUntouched();
   });

@@ -159,6 +159,7 @@ import {
 import { isAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { normalizeDetailDrop, detailDropSummaryFields } from './crawler-detail-drop.mjs';
 import { normalizeCrawlerFetchReceipt } from './crawler-fetch-receipt.mjs';
+import { normalizeCrawlerFailureDiagnostic } from './crawler-failure-diagnostic.mjs';
 import { buildSpontaneousHousekeepingProof, divertSpontaneousJobs } from './spontaneous-channels.mjs';
 import {
   writeJobsCrawlerSlice,
@@ -1027,8 +1028,9 @@ export async function runStandardCrawlerPipeline(config) {
   // `written === 0`) and check-crawler-health calls a broken crawler healthy.
   // `counts.lastFetchOutcome` (issue #7897) is the run's own verdict on WHY it
   // ended up empty, when its parser can tell: `ok`, `anti_bot_block`,
-  // `selector_miss`, `filtered_empty`, `connection_error`, `exhausted_retry`,
-  // `robots_disallowed` or `feed_endpoint_unavailable`. `discovered`/`parsed`
+  // `selector_miss`, `source_extraction_failed`, `filtered_empty`,
+  // `connection_error`, `exhausted_retry`, `robots_disallowed` or
+  // `feed_endpoint_unavailable`. `discovered`/`parsed`
   // let the monitor INFER a cause by comparing counts; this reports one observed
   // at the fetch/parse boundary, which is the only place an anti-bot block and a dead
   // selector are distinguishable at all. It rides the same `counts` object so
@@ -1182,7 +1184,7 @@ export async function runStandardCrawlerPipeline(config) {
     if (err?.specDetailDrop && Number.isInteger(err?.specDiscoveredCount)) {
       counts.discovered = err.specDiscoveredCount;
       counts.parsed = 0;
-      counts.lastFetchOutcome = 'selector_miss';
+      counts.lastFetchOutcome = 'source_extraction_failed';
       counts.detailDrop = normalizeDetailDrop(err.specDetailDrop);
       console.warn(
         `\n⚠️ ${companyLabel}: spec detail snapshot incomplete; keeping existing jobs `
@@ -1200,8 +1202,13 @@ export async function runStandardCrawlerPipeline(config) {
       if (Number.isInteger(err?.specDiscoveredCount)) {
         counts.discovered = err.specDiscoveredCount;
       }
+      Object.assign(
+        counts,
+        { failureStage: 'unknown', failureKind: 'unknown' },
+        normalizeCrawlerFailureDiagnostic(err),
+      );
       counts.parsed = 0;
-      counts.lastFetchOutcome = 'selector_miss';
+      counts.lastFetchOutcome = 'source_extraction_failed';
       console.warn(
         `\n⚠️ ${companyLabel}: spec listing snapshot incomplete; keeping existing jobs `
         + `(${err?.message || 'listing extraction failed'}).`,
@@ -1344,6 +1351,7 @@ export async function runStandardCrawlerPipeline(config) {
       parsed: counts.parsed,
       lastFetchOutcome: 'filtered_empty',
       fetchReceipt: counts.fetchReceipt,
+      ...normalizeCrawlerFailureDiagnostic(counts),
       authoritativeEmptySnapshot: false,
       sourceBodyFailureCount: counts.sourceBodyFailures.length,
       sourceBodyFailures: counts.sourceBodyFailures,
@@ -1736,6 +1744,7 @@ export async function runStandardCrawlerPipeline(config) {
     parsed: counts.parsed,
     lastFetchOutcome: counts.lastFetchOutcome,
     fetchReceipt: counts.fetchReceipt,
+    ...normalizeCrawlerFailureDiagnostic(counts),
     sourceBodyFailureCount: counts.sourceBodyFailures.length,
     sourceBodyFailures: counts.sourceBodyFailures,
     written: sliceJobs.length,
