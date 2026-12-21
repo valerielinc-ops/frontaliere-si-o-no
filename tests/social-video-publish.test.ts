@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -93,16 +93,26 @@ describe('gate del tentativo upstream', () => {
     [ "$API_FAIL" = "false" ] || return 1
     printf '%s' "$API_PAGES"
   }`;
-  function evaluate(pages: unknown, apiFail = false) {
+  async function evaluate(pages: unknown, apiFail = false) {
     if (!gate) throw new Error('Gate upstream assente');
-    return spawnSync('bash', ['-c', `${stub}\n${gate}`], {
-      encoding: 'utf8',
-      env: {
-        PATH: process.env.PATH, GH_REPO: 'example/site', UPSTREAM_RUN_ID: '123', UPSTREAM_ATTEMPT: '2',
-        GITHUB_OUTPUT: '/dev/stdout', API_PAGES: JSON.stringify(pages), API_FAIL: String(apiFail),
-        SOCIAL_VIDEO_FACEBOOK_MODE: 'live',
-      },
-    });
+    // Actions usa un file reale. Con spawnSync, /dev/stdout può puntare
+    // a un socket che Bash su Linux non può riaprire in append.
+    const directory = await mkdtemp(join(tmpdir(), 'social-video-upstream-'));
+    try {
+      const output = join(directory, 'github-output');
+      await writeFile(output, '');
+      const result = spawnSync('bash', ['-c', `${stub}\n${gate}`], {
+        encoding: 'utf8',
+        env: {
+          PATH: process.env.PATH, GH_REPO: 'example/site', UPSTREAM_RUN_ID: '123', UPSTREAM_ATTEMPT: '2',
+          GITHUB_OUTPUT: output, API_PAGES: JSON.stringify(pages), API_FAIL: String(apiFail),
+          SOCIAL_VIDEO_FACEBOOK_MODE: 'live',
+        },
+      });
+      return { ...result, output: await readFile(output, 'utf8') };
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
   }
 
   it.each([
@@ -110,17 +120,17 @@ describe('gate del tentativo upstream', () => {
     ['passo assente', [{ jobs: [{ steps: [] }] }], false],
     ['cron live', [{ jobs: [{ steps: [queue('success')] }] }], true],
     ['loop-clock live sulla seconda pagina', [{ jobs: [] }, { jobs: [{ steps: [queue('success')] }] }], true],
-  ])('decide sul passo del tentativo esatto per %s', (_name, pages, live) => {
-    const result = evaluate(pages);
+  ])('decide sul passo del tentativo esatto per %s', async (_name, pages, live) => {
+    const result = await evaluate(pages);
     expect(result.status, result.stderr).toBe(0);
-    expect(result.stdout).toContain(`live=${live}\n`);
+    expect(result.output).toBe(`live=${live}\n`);
   });
 
-  it('distingue errori API e payload illeggibili da un tentativo dry', () => {
-    for (const result of [evaluate([{ jobs: [] }], true), evaluate([{ malformed: true }])]) {
+  it('distingue errori API e payload illeggibili da un tentativo dry', async () => {
+    for (const result of [await evaluate([{ jobs: [] }], true), await evaluate([{ malformed: true }])]) {
       expect(result.status).toBe(1);
       expect(result.stdout).toContain('::error::');
-      expect(result.stdout).not.toContain('live=');
+      expect(result.output).toBe('');
     }
     expect(workflow).toContain("github.event_name == 'workflow_run' && needs.upstream.result == 'success' && needs.upstream.outputs.live == 'true'");
     expect(workflow).toContain("github.event_name == 'workflow_dispatch' && inputs.execute == true");
