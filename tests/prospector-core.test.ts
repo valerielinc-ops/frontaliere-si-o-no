@@ -15,8 +15,31 @@ import { registrableDomain, tenantLabel, sameOrg, normalizeHost, safeDecodePath,
 import { clearPoliteFetchStateForTests, parseRobots, robotsAllows } from '../scripts/lib/prospector/polite-fetch.mjs';
 import {
   loadRegistry, observePlatform, isPlatformEligible, enumerablePlatforms, enumerablePathTenantPlatforms,
-  sharedHostPlatforms, listingPathHints, recordExpansionAttempt, recordExpansionResult,
+  sharedHostPlatforms, listingPathHints, recordExpansionAttempt, recordExpansionResult, seedCuratedTenants,
 } from '../scripts/lib/prospector/platform-registry.mjs';
+import { resolveDetailOrListingSwissGeography } from '../scripts/lib/prospector/location-evidence.mjs';
+
+it('seeds curated ATS tenants idempotently without changing learned evidence', () => {
+  const registry = { version: 1, updatedAt: null, platforms: {
+    'softgarden.io': { domain: 'softgarden.io', status: 'confirmed', hostSamples: ['existing.softgarden.io'], seenOn: ['one.ch'], hostHits: { 'existing.softgarden.io': 3 }, tenantCount: 1 },
+  } };
+  seedCuratedTenants(registry);
+  const first = structuredClone(registry);
+  seedCuratedTenants(registry);
+  expect(registry).toEqual(first);
+  expect(registry.platforms['breezy.hr']).toMatchObject({ status: 'candidate', hostSamples: ['microhabitat.breezy.hr'], seenOn: [], tenantCount: 0 });
+  expect(registry.platforms['softgarden.io']).toMatchObject({ status: 'confirmed', hostSamples: ['existing.softgarden.io', 'lifefitness.softgarden.io'], seenOn: ['one.ch'], tenantCount: 1 });
+  registry.platforms['breezy.hr'].status = 'rejected';
+  registry.platforms['breezy.hr'].hostSamples = [];
+  seedCuratedTenants(registry);
+  expect(registry.platforms['breezy.hr'].hostSamples).toEqual([]);
+});
+
+it('resolves mixed-country offers individually without assigning unknown locations', () => {
+  expect(resolveDetailOrListingSwissGeography({}, { location: 'Zürich', addressCountry: 'CH' }).geography?.canton).toBe('ZH');
+  expect(resolveDetailOrListingSwissGeography({}, { location: 'Berlin', addressCountry: 'DE' }).geography).toBeNull();
+  expect(resolveDetailOrListingSwissGeography({}, { addressCountry: 'CH' }).geography).toBeNull();
+});
 import {
   hasRecentSecoDemand,
   parseTraceLimit,

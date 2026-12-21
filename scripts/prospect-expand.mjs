@@ -31,9 +31,10 @@ import {
   enumerablePathTenantPlatforms,
   recordExpansionAttempt,
   recordExpansionResult,
+  seedCuratedTenants,
 } from './lib/prospector/platform-registry.mjs';
 import { loadCandidates, saveCandidates, upsertCandidate, setStatus, statusCounts, startLedgerPhase, finishLedgerPhase } from './lib/prospector/candidate-store.mjs';
-import { enumerateTenants } from './lib/prospector/tenant-enum.mjs';
+import { enumerateTenants, probeTenant } from './lib/prospector/tenant-enum.mjs';
 import { loadCoverage, isCovered } from './lib/prospector/coverage.mjs';
 import { registrableDomain, tenantLabel } from './lib/prospector/registrable.mjs';
 import { assertKnownFlags } from './lib/prospector/cli-flags.mjs';
@@ -56,11 +57,26 @@ const dryRun = flag('dry-run');
 startLedgerPhase('expand', { dryRun });
 
 const registry = loadRegistry();
+seedCuratedTenants(registry);
 const store = loadCandidates();
 const coverage = loadCoverage();
 const applicationTenants = new Set(Object.values(store.candidates)
   .filter((candidate) => candidate.trailVia === 'seco_apply_tenant' && candidate.tenantHost)
   .map((candidate) => candidate.tenantHost));
+
+// Probe the curated candidate once and reuse its result in this pass. Normal
+// enumeration takes over in subsequent passes after a positive observation.
+const breezy = registry.platforms['breezy.hr'];
+let breezyProbe = null;
+if ((!onlyPlatform || onlyPlatform === 'breezy.hr') && maxPlatforms > 0 && maxProbe > 0
+  && breezy?.status === 'candidate') {
+  try {
+    breezyProbe = await probeTenant('microhabitat.breezy.hr');
+    if (breezyProbe.live && breezyProbe.vacancyCount > 0) breezy.status = 'confirmed';
+  } catch (error) {
+    console.warn(`Breezy seed probe unavailable: ${String(error?.message || error).slice(0, 100)}`);
+  }
+}
 
 const targets = onlyPlatform
   ? [registry.platforms[registrableDomain(onlyPlatform)]].filter(Boolean)
@@ -72,6 +88,7 @@ const targets = onlyPlatform
 if (!targets.length) {
   console.log('Nessuna piattaforma confermata da espandere. Serve prima uno stadio TRACE.');
   finishLedgerPhase(dryRun ? 'dry_run' : 'no_targets', { inputCount: 0, successCount: 0 });
+  if (!dryRun) saveRegistry(registry);
   process.exit(0);
 }
 
@@ -100,7 +117,10 @@ for (const platform of targets) {
   recordExpansionAttempt(platform, expansionAt);
   let res;
   try {
-    res = await enumerateTenants(platform, {
+    res = platform === breezy && breezyProbe?.live ? {
+      discovered: [breezyProbe.host], live: [breezyProbe],
+      byMethod: { curated: 1 }, outcome: 'complete',
+    } : await enumerateTenants(platform, {
       nameSeeds: seeds,
       maxProbe,
       probeOffset: platform.expansionProbeOffset || 0,
