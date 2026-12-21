@@ -7,6 +7,8 @@
  * deliberately small, REST-shaped allowlist of fields.
  */
 
+import { BORDER_READING_MAX_AGE_MS, OFFICIAL_BORDER_TRAFFIC_FIELDS, publicBorderWaitFields } from './borderWaitQuality.js';
+
 export const PUBLIC_TRAFFIC_FIELDS = Object.freeze([
   'crossingName',
   'waitTimeMinutes',
@@ -14,9 +16,10 @@ export const PUBLIC_TRAFFIC_FIELDS = Object.freeze([
   'totalCrossingMinutes',
   'status',
   'source',
-  'officialSources',
-  'officialLastUpdate',
-  'officialQueueKm',
+  'waitQuality',
+  'crossingProvider',
+  'approachProvider',
+  ...OFFICIAL_BORDER_TRAFFIC_FIELDS,
   'dataQuality',
   'lastUpdate',
   'hour',
@@ -31,14 +34,25 @@ export const PUBLIC_TRAFFIC_PAGE_SIZE = 200;
 export const PUBLIC_TRAFFIC_MAX_DOCUMENTS = 2000;
 export const PUBLIC_TRAFFIC_CURRENT_CACHE_MS = 60 * 1000;
 
-let cachedSnapshot = null;
+export function publicTrafficCacheSeconds(snapshot, nowMs = Date.now()) {
+  let remaining = PUBLIC_TRAFFIC_CURRENT_CACHE_MS;
+  for (const { fields } of snapshot.documents) {
+    if (fields.waitQuality?.stringValue !== 'live') continue;
+    const observedAt = Date.parse(fields.lastUpdate?.timestampValue ?? fields.lastUpdate?.stringValue);
+    if (!Number.isFinite(observedAt)) return 0;
+    remaining = Math.min(remaining, observedAt + BORDER_READING_MAX_AGE_MS - nowMs);
+  }
+  return Math.max(0, Math.floor(remaining / 1000));
+}
+
+let cachedDocuments = null;
 let cachedAtMs = 0;
-let pendingSnapshot = null;
+let pendingDocuments = null;
 
 export function resetPublicTrafficCurrentCache() {
-  cachedSnapshot = null;
+  cachedDocuments = null;
   cachedAtMs = 0;
-  pendingSnapshot = null;
+  pendingDocuments = null;
 }
 
 /** Convert one allowlisted Firestore value to the REST response shape. */
@@ -67,8 +81,9 @@ export function encodeFirestoreValue(value) {
 }
 
 /** Build the intentionally narrow public representation of one document. */
-export function buildPublicTrafficDocument(document) {
-  const data = typeof document?.data === 'function' ? document.data() : {};
+export function buildPublicTrafficDocument(document, nowMs = Date.now()) {
+  const raw = typeof document?.data === 'function' ? document.data() : {};
+  const data = { ...raw, ...publicBorderWaitFields(raw, nowMs) };
   const fields = {};
 
   for (const field of PUBLIC_TRAFFIC_FIELDS) {
@@ -117,24 +132,29 @@ export async function readPublicTrafficDocuments(collectionRef) {
 }
 
 /** Read the latest public snapshot with Admin SDK and no client credential. */
-export async function getPublicTrafficCurrent({ db: injectedDb, nowMs = Date.now() } = {}) {
-  if (!injectedDb && cachedSnapshot && nowMs >= cachedAtMs && nowMs - cachedAtMs < PUBLIC_TRAFFIC_CURRENT_CACHE_MS) {
-    return cachedSnapshot;
-  }
-  if (!injectedDb && pendingSnapshot) return pendingSnapshot;
-
+export async function getPublicTrafficCurrent({ db: injectedDb, nowMs } = {}) {
+  const requestedAt = nowMs ?? Date.now();
   const load = async () => {
     const db = injectedDb || (await import('./newsletterResendWebhookCore.js')).getAdminDb();
     const documents = await readPublicTrafficDocuments(db.collection('trafficCurrent'));
-    const result = { documents: documents.map(buildPublicTrafficDocument) };
     if (!injectedDb) {
-      cachedSnapshot = result;
-      cachedAtMs = nowMs;
+      cachedDocuments = documents;
+      cachedAtMs = requestedAt;
     }
-    return result;
+    return documents;
   };
 
-  if (injectedDb) return load();
-  pendingSnapshot = load().finally(() => { pendingSnapshot = null; });
-  return pendingSnapshot;
+  const reusable = cachedDocuments && requestedAt >= cachedAtMs && requestedAt - cachedAtMs < PUBLIC_TRAFFIC_CURRENT_CACHE_MS;
+  let documents;
+  if (injectedDb) {
+    documents = await load();
+  } else if (reusable) {
+    documents = cachedDocuments;
+  } else {
+    pendingDocuments ??= load().finally(() => { pendingDocuments = null; });
+    documents = await pendingDocuments;
+  }
+  // Freshness applies to each response, even on a cache hit near the age cutoff.
+  const servedAt = nowMs ?? Date.now();
+  return { documents: documents.map(document => buildPublicTrafficDocument(document, servedAt)) };
 }

@@ -30,8 +30,11 @@ describe('border-wait comparison', () => {
     const html = renderBorderWaitComparison({
       locale: 'it',
       currentSlug: 'chiasso-brogeda',
+      today: new Date('2026-09-09T07:05:00Z'),
       current: {
         totalCrossingMinutes: 0,
+        waitQuality: 'live',
+        crossingProvider: 'tomtom',
         waitTimeMinutes: 0,
         status: 'green',
         source: 'tomtom',
@@ -40,6 +43,9 @@ describe('border-wait comparison', () => {
       perCrossing: {
         'chiasso-centro': {
           totalCrossingMinutes: 14,
+          waitTimeMinutes: 14,
+          waitQuality: 'live',
+          crossingProvider: 'tomtom',
           status: 'yellow',
           source: 'here',
           lastUpdate: '2026-09-09T07:00:00.000Z',

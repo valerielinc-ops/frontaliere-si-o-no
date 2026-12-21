@@ -9,7 +9,7 @@
  *
  * History file schema (one per day, `YYYY-MM-DD.json`):
  *   { date: 'YYYY-MM-DD', perCrossing: { [slug]: Array(24 hourly cells) } }
- *   cell = null | { min, avg, max, samples }
+ *   cell = null | { min, avg, max, samples, waitQuality, providerSamples }
  * `avg`/`samples` are TOTAL crossing minutes (approach + checkpoint queue),
  * same metric as compute-border-wait-averages.mjs.
  */
@@ -56,6 +56,13 @@ function readHistoryDoc(historyDir, fileName) {
   }
 }
 
+/** Historical aggregates written after provenance is checked by the collector. */
+export function isAttestedWaitCell(cell) {
+  return cell?.waitQuality === 'live'
+    && Number.isFinite(cell.avg) && cell.avg >= 0
+    && Number.isSafeInteger(cell.samples) && cell.samples > 0;
+}
+
 /**
  * Weighted-average total-crossing-minutes per slug over a trailing window.
  * Weight = `samples` per hourly cell, so busier hours count proportionally
@@ -72,7 +79,7 @@ export function aggregateCrossingStats(historyDir, todayIso, days = DEFAULT_WIND
       if (!Array.isArray(hours)) continue;
       const bucket = acc[slug] || { sum: 0, samples: 0 };
       for (const cell of hours) {
-        if (!cell || typeof cell.avg !== 'number' || typeof cell.samples !== 'number') continue;
+        if (!isAttestedWaitCell(cell)) continue;
         bucket.sum += cell.avg * cell.samples;
         bucket.samples += cell.samples;
       }

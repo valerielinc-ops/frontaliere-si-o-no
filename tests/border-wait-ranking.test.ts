@@ -18,7 +18,7 @@ import {
 } from '../scripts/lib/border-wait-ranking.mjs';
 
 function cell(avg: number, samples = 10) {
-  return { min: avg - 2, avg, max: avg + 2, samples };
+  return { min: avg - 2, avg, max: avg + 2, samples, waitQuality: 'live' };
 }
 
 function writeDay(dir: string, date: string, perCrossing: Record<string, Array<ReturnType<typeof cell> | null>>) {
@@ -45,7 +45,7 @@ describe('border-wait ranking lib', () => {
     expect(stats.fast.totalSamples).toBe(14 * 10 * 2);
   });
 
-  it('ignores null cells and files outside the window', () => {
+  it('ignores null and legacy cells and files outside the window', () => {
     const dir = mkdtempSync(path.join(os.tmpdir(), 'bwr-agg-null-'));
     writeDay(dir, '2026-06-01', { fast: makeHours(999, 999) }); // way outside a 7-day window
     writeDay(dir, '2026-07-02', { fast: makeHours(12, 5) });

@@ -33,6 +33,7 @@ export interface BorderWaitRankingMovers {
 export interface BorderWaitRankingSnapshot {
   updatedAt: string;
   windowDays: number;
+  waitQuality?: string;
   weekStart: string;
   weekEnd: string;
   ranking: BorderWaitRankingRow[];
@@ -41,13 +42,16 @@ export interface BorderWaitRankingSnapshot {
 }
 
 const DATA_URL = '/data/border-wait-ranking.json';
+const MAX_RANKING_AGE_MS = 14 * 24 * 60 * 60 * 1000;
 
 export async function fetchBorderWaitRanking(): Promise<BorderWaitRankingSnapshot | null> {
   try {
     const res = await fetch(cdnDataUrl(DATA_URL));
     if (!res.ok) return null;
     const data = (await res.json()) as BorderWaitRankingSnapshot;
-    if (!data || !Array.isArray(data.ranking) || typeof data.updatedAt !== 'string') return null;
+    if (!data || data.waitQuality !== 'live' || !Array.isArray(data.ranking) || typeof data.updatedAt !== 'string') return null;
+    const age = Date.now() - Date.parse(data.weekEnd);
+    if (!(age >= 0 && age <= MAX_RANKING_AGE_MS)) return null;
     return data;
   } catch {
     return null;

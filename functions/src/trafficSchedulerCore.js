@@ -21,6 +21,7 @@ import {
 } from 'firebase-admin/app';
 import { getFirestore, Timestamp } from 'firebase-admin/firestore';
 import { slugifyCrossingName, BORDER_CROSSINGS } from './borderCrossingsData.js';
+import { borderWaitStatus, trafficMinutes } from './borderWaitQuality.js';
 import {
   TRAFFIC_PROVIDER_SPECS,
   TRANSIENT_RESERVATION_REASONS,
@@ -47,7 +48,6 @@ const TRAFFIC_PROVIDER_TIMEOUT_MS = (() => {
  if (!Number.isFinite(value) || value <= 0) return 15_000;
  return Math.min(Math.floor(value), 120_000);
 })();
-const MAX_FLOW_DELAY_MIN = 45;
 // HERE "Time Aware Routing" has a paid meter after its free allowance. The
 // per-request guard in trafficProviderMesh.js now reserves each transaction
 // immediately before fetch, with both daily and monthly ceilings.
@@ -175,16 +175,24 @@ export async function getTomTomRouteTravelTimes(originLat, originLng, destLat, d
  throw new Error('TomTom Routing API: NO_ROUTE_SUMMARY');
  }
 
- const durationTrafficSec = summary.travelTimeInSeconds;
- const durationNormalSec =
- summary.noTrafficTravelTimeInSeconds ??
- Math.max(durationTrafficSec - (summary.trafficDelayInSeconds ?? 0), 0);
+ const explicitDelay = trafficMinutes(summary.trafficDelayInSeconds);
+ const liveTime = trafficMinutes(summary.liveTrafficIncidentsTravelTimeInSeconds);
+ const freeFlow = trafficMinutes(summary.noTrafficTravelTimeInSeconds);
+ const routeTime = trafficMinutes(summary.travelTimeInSeconds);
+ const durationTrafficSec = explicitDelay === null ? liveTime ?? routeTime : routeTime;
+ const durationNormalSec = explicitDelay === null
+  ? freeFlow ?? durationTrafficSec
+  : Math.max(durationTrafficSec - explicitDelay, 0);
 
- if (!Number.isFinite(durationTrafficSec) || !Number.isFinite(durationNormalSec)) {
+ if (durationTrafficSec === null || durationNormalSec === null) {
  throw new Error('TomTom Routing API: INVALID_TRAVEL_TIMES');
  }
 
- return { durationNormalSec, durationTrafficSec };
+ return {
+  durationNormalSec,
+  durationTrafficSec,
+  hasTrafficEvidence: explicitDelay !== null || (liveTime !== null && freeFlow !== null),
+ };
 }
 
 /**
@@ -205,7 +213,7 @@ export async function getHereMapsRouteTravelTimes(originLat, originLng, destLat,
  origin: `${originLat},${originLng}`,
  destination: `${destLat},${destLng}`,
  transportMode: 'car',
- return: 'summary',
+ return: 'summary,typicalDuration',
  departureTime: new Date().toISOString(),
  });
  const res = await fetch(`${HERE_ROUTER_URL}?${params}`, {
@@ -218,9 +226,13 @@ export async function getHereMapsRouteTravelTimes(originLat, originLng, destLat,
  const data = await res.json();
  const summary = data?.routes?.[0]?.sections?.[0]?.summary;
  if (!summary) throw new Error('HERE: NO_ROUTE_SUMMARY');
+ const duration = trafficMinutes(summary.duration);
+ const typical = trafficMinutes(summary.typicalDuration);
+ const baseline = trafficMinutes(summary.baseDuration);
  return {
- durationNormalSec: summary.baseDuration,
- durationTrafficSec: summary.duration,
+ durationNormalSec: baseline,
+ durationTrafficSec: duration,
+ hasTrafficEvidence: baseline !== null && duration !== null && typical !== null && duration !== typical,
  };
 }
 
@@ -269,18 +281,19 @@ export function applyWebcamTrafficSanity(waitTimeMinutes, approachMinutes, webca
  if (!webcam || webcam.visibility !== 'good') return waitTimeMinutes;
 
  if (webcam.queueDetected && waitTimeMinutes < WEBCAM_QUEUE_MIN_WAIT_MIN) {
- console.log(`📷 Webcam override for ${crossingName}: queueDetected=true → ${WEBCAM_QUEUE_MIN_WAIT_MIN} min`);
+ console.log(`📷 Webcam signal for ${crossingName}: queueDetected=true, estimate ${WEBCAM_QUEUE_MIN_WAIT_MIN} min`);
  return WEBCAM_QUEUE_MIN_WAIT_MIN;
  }
 
  if (
  !webcam.queueDetected &&
  waitTimeMinutes >= WEBCAM_CLEAR_HIGH_WAIT_MIN &&
+ approachMinutes !== null &&
  approachMinutes <= WEBCAM_CLEAR_APPROACH_MAX_MIN
  ) {
  console.warn(
  `📷 Webcam sanity filter for ${crossingName}: provider=${waitTimeMinutes} min, ` +
- `approach=${approachMinutes} min, clear webcam → ${WEBCAM_CLEAR_FALLBACK_WAIT_MIN} min`,
+ `approach=${approachMinutes} min, clear webcam estimate ${WEBCAM_CLEAR_FALLBACK_WAIT_MIN} min`,
  );
  return WEBCAM_CLEAR_FALLBACK_WAIT_MIN;
  }
@@ -380,16 +393,30 @@ function officialSignalForCrossing(options, crossing) {
  return signal && typeof signal === 'object' ? signal : null;
 }
 
-/** Apply only explicit official queue/approach values; incidents without a
- * measured delay remain provenance, not fabricated minutes. */
-function applyOfficialSignal(waitTimeMinutes, approachMinutes, signal) {
- if (!signal) return { waitTimeMinutes, approachMinutes };
- const officialQueue = legacyOfficialNonNegative(signal.queueMinutes ?? signal.officialQueueMinutes);
- const officialApproach = legacyOfficialNonNegative(signal.approachMinutes ?? signal.officialApproachMinutes);
+function officialTrafficFields(signal) {
+ if (!signal) return {};
+ const sources = Array.isArray(signal.sourceIds)
+  ? signal.sourceIds.filter(Boolean).join(',')
+  : typeof signal.sourceId === 'string' ? signal.sourceId : '';
+ const queueMinutes = legacyOfficialNonNegative(signal.queueMinutes ?? signal.officialQueueMinutes);
+ const approachMinutes = legacyOfficialNonNegative(signal.approachMinutes ?? signal.officialApproachMinutes);
+ const queueKm = legacyOfficialNonNegative(signal.queueKm);
  return {
-  waitTimeMinutes: officialQueue === null ? waitTimeMinutes : Math.max(waitTimeMinutes, Math.round(officialQueue)),
-  approachMinutes: officialApproach === null ? approachMinutes : Math.max(approachMinutes, Math.round(officialApproach)),
+  ...(sources ? { officialSources: sources } : {}),
+  ...(signal.updatedAt ? { officialLastUpdate: String(signal.updatedAt) } : {}),
+  ...(queueMinutes === null ? {} : { officialQueueMinutes: queueMinutes }),
+  ...(approachMinutes === null ? {} : { officialApproachMinutes: approachMinutes }),
+  ...(queueKm === null ? {} : { officialQueueKm: queueKm }),
+  ...(signal.incident === true ? { officialIncident: true } : {}),
+  ...(typeof signal.bulletinText === 'string' ? { officialBulletin: signal.bulletinText.slice(0, 500) } : {}),
  };
+}
+
+function measuredSegmentDelay(result) {
+ if (result.status !== 'fulfilled' || result.value.hasTrafficEvidence !== true) return null;
+ const { durationNormalSec, durationTrafficSec } = result.value;
+ if (trafficMinutes(durationNormalSec) === null || trafficMinutes(durationTrafficSec) === null) return null;
+ return Math.max(0, Math.round((durationTrafficSec - durationNormalSec) / 60));
 }
 
 async function getSegmentWithProviderFallback(originLat, originLng, destLat, destLng, options, providerChain) {
@@ -496,14 +523,14 @@ export async function fetchCrossingTraffic(crossing, options = {}) {
   ? (await Promise.allSettled([segmentFetcher(approachLat, lng, lat, lng)]))[0]
   : { status: 'skipped' };
 
- let waitTimeMinutes = 0;
- let approachMinutes = 0;
+ const waitTimeMinutes = measuredSegmentDelay(crossingResult);
+ const approachMinutes = measuredSegmentDelay(approachResult);
 
- if (crossingResult.status === 'fulfilled') {
- const { durationNormalSec, durationTrafficSec } = crossingResult.value;
- waitTimeMinutes = Math.max(0, Math.round((durationTrafficSec - durationNormalSec) / 60));
- } else {
+ if (crossingResult.status === 'rejected') {
  console.warn(`⚠️ Crossing segment failed for ${crossing.name}: ${crossingResult.reason?.message}`);
+ }
+ if (approachResult.status === 'rejected') {
+  console.warn(`⚠️ Approach segment failed for ${crossing.name}: ${approachResult.reason?.message}`);
  }
 
  const observedProviders = new Set(
@@ -514,20 +541,18 @@ export async function fetchCrossingTraffic(crossing, options = {}) {
  );
 
  // TomTom Flow sanity check: if road speed is <30% of free flow but routing says 0 min,
- // there's likely a queue the routing API missed. Override conservatively. In the mesh,
- // only a segment actually served by TomTom may trigger this extra API call.
- const tomTomWasUsed = providerChain?.length
-  ? observedProviders.has('tomtom')
-  : provider === 'tomtom';
+ // record a possible missed queue without converting a speed ratio into minutes.
+ let flowDiagnostic = null;
  if (((options.enableTomTomFlow ?? !providerChain) || provider === 'tomtom')
-  && tomTomWasUsed
+  && selectedCrossingProvider === 'tomtom'
   && options.tomtomApiKey
+  && waitTimeMinutes !== null
   && waitTimeMinutes < 5) {
  try {
  const flow = await getTomTomFlowSegmentData(crossing.lat, crossing.lng, options.tomtomApiKey, options);
  if (flow.ratio < 0.3 && flow.confidence > 0.5) {
- waitTimeMinutes = Math.round((1 - flow.ratio) * MAX_FLOW_DELAY_MIN);
- console.log(`🚦 Flow override for ${crossing.name}: ratio=${flow.ratio.toFixed(2)} → ${waitTimeMinutes} min`);
+ flowDiagnostic = { ratio: flow.ratio, confidence: flow.confidence };
+ console.log(`🚦 Flow queue signal for ${crossing.name}: ratio=${flow.ratio.toFixed(2)}, confidence=${flow.confidence}`);
  }
  } catch (flowErr) {
  // Flow check is best-effort — never block on it
@@ -535,25 +560,8 @@ export async function fetchCrossingTraffic(crossing, options = {}) {
  }
  }
 
- // Preserve the provider's raw crossing wait before official signals and the
- // webcam sanity filter touch it. This is the target value for the shadow
- // baseline; the published value below may legitimately be adjusted.
- const providerWaitBeforeWebcamSanity = waitTimeMinutes;
-
- if (approachResult.status === 'fulfilled') {
- const { durationNormalSec, durationTrafficSec } = approachResult.value;
- approachMinutes = Math.max(0, Math.round((durationTrafficSec - durationNormalSec) / 60));
- } else if (approachResult.status !== 'skipped') {
- console.warn(`⚠️ Approach segment failed for ${crossing.name}: ${approachResult.reason?.message}`);
- }
-
- const hasLiveData =
- crossingResult.status === 'fulfilled' || approachResult.status === 'fulfilled';
-
  const signal = officialSignalForCrossing(options, crossing);
- const officialAdjusted = applyOfficialSignal(waitTimeMinutes, approachMinutes, signal);
- waitTimeMinutes = officialAdjusted.waitTimeMinutes;
- approachMinutes = officialAdjusted.approachMinutes;
+ const hasLiveData = waitTimeMinutes !== null;
 
  // Source of the wait estimate. `provider` while live routing data exists; flips
  // to 'webcam' below when the webcam becomes the PRIMARY datum (no live routing).
@@ -563,16 +571,8 @@ export async function fetchCrossingTraffic(crossing, options = {}) {
    ? 'traffic-mesh'
    : provider;
 
- // Webcam analysis serves two distinct roles depending on whether live routing
- // data exists. We fetch it once (only road-facing CV cameras vote; tourist/
- // lake/town feeds are cvDetect:false and already excluded upstream) and branch:
- //   (a) live data present → applyWebcamTrafficSanity ADJUSTS the routing estimate
- //       (raise missed visible queues / suppress single-provider red outliers).
- //   (b) NO live data (both segments failed) → the webcam is the PRIMARY source:
- //       derive a granular estimate from congestionScore instead of throwing and
- //       letting the SPA fall back to the statistical mock model.
- // Only active when webcam analysis is enabled (options.enableWebcam) and the
- // crossing actually has a camera (analyzeWebcamForCrossing returns null otherwise).
+ // A camera can corroborate an attested route or provide an estimate when
+ // routing cannot measure the wait. Keep the latter distinct from live data.
  let webcam = null;
  const webcamObservedAt = new Date().toISOString();
  if (options.enableWebcam) {
@@ -587,76 +587,47 @@ export async function fetchCrossingTraffic(crossing, options = {}) {
  const webcamBaselineObservations = buildWebcamBaselineObservations({
   crossingName: crossing.name,
   provider: crossingResult.status === 'fulfilled' ? crossingResult.value.provider : null,
-  providerWaitMinutes: providerWaitBeforeWebcamSanity,
+  providerWaitMinutes: waitTimeMinutes,
   webcam,
   observedAt: webcamObservedAt,
  });
 
+ let webcamEstimateMinutes = null;
+ let webcamDiagnostic = null;
  if (hasLiveData) {
-  // (a) Adjust-only: never let the webcam replace a successful routing estimate.
-  waitTimeMinutes = applyWebcamTrafficSanity(waitTimeMinutes, approachMinutes, webcam, crossing.name);
-  // Official measured queues/approach signals are a lower bound. Re-apply them
-  // after the webcam sanity filter so a clear image cannot erase an official
-  // road authority signal.
-  const protectedOfficial = applyOfficialSignal(waitTimeMinutes, approachMinutes, signal);
-  waitTimeMinutes = protectedOfficial.waitTimeMinutes;
-  approachMinutes = protectedOfficial.approachMinutes;
+  const estimateMinutes = applyWebcamTrafficSanity(waitTimeMinutes, approachMinutes, webcam, crossing.name);
+  if (estimateMinutes !== waitTimeMinutes) webcamDiagnostic = { estimateMinutes, queueDetected: webcam?.queueDetected === true };
  } else if (webcam && webcam.visibility === 'good') {
-  // (b) Webcam-as-PRIMARY: both routing segments failed but a good-visibility
-  // camera saw the road. Use the granular congestion→minutes estimate.
   const calibratedEstimate = estimateWebcamWait(
    webcam.congestionScore,
    options.webcamWaitCalibration,
   );
-  // Keep the existing conservative fallback until the shadow benchmark has
-  // produced a validated calibration. The new estimator is never silently
-  // promoted by the presence of a webcam score alone.
-  if (calibratedEstimate.status === 'estimated') {
-   waitTimeMinutes = Math.max(waitTimeMinutes, calibratedEstimate.waitTimeMinutes);
-  } else {
-   waitTimeMinutes = Math.max(waitTimeMinutes, estimateWaitFromCongestion(webcam.congestionScore));
-  }
-  approachMinutes = 0; // no live approach datum to combine with
+  webcamEstimateMinutes = calibratedEstimate.status === 'estimated'
+   ? calibratedEstimate.waitTimeMinutes
+   : estimateWaitFromCongestion(webcam.congestionScore);
   source = signal ? 'official+webcam' : 'webcam';
-  console.log(
-   `📷 Webcam PRIMARY estimate for ${crossing.name}: routing unavailable, ` +
-   `congestionScore=${webcam.congestionScore == null ? 'null' : webcam.congestionScore.toFixed(2)} ` +
-   `(queueDetected=${webcam.queueDetected}) → ${waitTimeMinutes} min`,
-  );
- } else if (signal && (legacyOfficialNonNegative(signal.queueMinutes ?? signal.officialQueueMinutes) !== null
-  || legacyOfficialNonNegative(signal.approachMinutes ?? signal.officialApproachMinutes) !== null)) {
-  // Official open-data signals are a useful primary fallback when both route
-  // segments fail. Incident-only records deliberately do not reach this path.
+ } else if (signal) {
   source = 'official';
- } else {
-  // (b') No live data AND no usable webcam (night/poor/no camera) → preserve the
-  // existing behavior: throw so the crossing gets no data and the SPA falls back
-  // to the statistical mock model.
+ } else if (crossingResult.status === 'rejected' && approachResult.status === 'rejected') {
   throw new Error(`Both segments failed for ${crossing.name}: ${crossingResult.reason?.message}`);
  }
 
- const totalCrossingMinutes = waitTimeMinutes + approachMinutes;
-
- let status;
- if (waitTimeMinutes < 5) status = 'green';
- else if (waitTimeMinutes < 15) status = 'yellow';
- else status = 'red';
-
- const officialSources = Array.isArray(signal?.sourceIds)
-  ? signal.sourceIds.filter(Boolean).join(',')
-  : typeof signal?.sourceId === 'string' ? signal.sourceId : '';
+ const totalCrossingMinutes = approachMinutes === null || waitTimeMinutes === null ? null : waitTimeMinutes + approachMinutes;
  const result = {
- crossingName: crossing.name,
- waitTimeMinutes,
- approachMinutes,
- totalCrossingMinutes,
- status,
- source,
+  crossingName: crossing.name,
+  waitTimeMinutes,
+  approachMinutes,
+  totalCrossingMinutes,
+  status: borderWaitStatus(totalCrossingMinutes ?? waitTimeMinutes),
+  source,
+  crossingProvider: selectedCrossingProvider,
+  approachProvider: approachResult.status === 'fulfilled' ? approachResult.value.provider : null,
+  waitQuality: hasLiveData ? 'live' : 'unavailable',
+  ...(webcamEstimateMinutes === null ? {} : { webcamEstimateMinutes }),
+  ...(flowDiagnostic ? { flowDiagnostic } : {}),
+  ...(webcamDiagnostic ? { webcamDiagnostic } : {}),
+  ...officialTrafficFields(signal),
  };
- if (officialSources) result.officialSources = officialSources;
- if (signal?.updatedAt) result.officialLastUpdate = String(signal.updatedAt);
- const officialQueueKm = legacyOfficialNonNegative(signal?.queueKm);
- if (officialQueueKm !== null) result.officialQueueKm = officialQueueKm;
  if (signal) result.dataQuality = hasLiveData ? 'live+official' : 'official';
  if (webcamBaselineObservations.length > 0) {
   result.webcamBaselineObservations = webcamBaselineObservations;
@@ -961,7 +932,7 @@ export async function saveTrafficToFirestore(crossingResults) {
 
  for (const result of crossingResults) {
  const slug = slugifyCrossingName(result.crossingName);
- const { webcamBaselineObservations, ...publishedResult } = result;
+ const { webcamBaselineObservations, webcamDiagnostic, flowDiagnostic, ...publishedResult } = result;
  const docData = {
  ...publishedResult,
   lastUpdate: now,
@@ -982,9 +953,12 @@ export async function saveTrafficToFirestore(crossingResults) {
  // Keep the raw pair in the append-only operational history, not in the
  // current public document. The daily mirror only aggregates wait minutes,
  // so this shadow evidence never changes the public snapshot shape.
- batch.set(historyRef, webcamBaselineObservations?.length > 0
-  ? { ...docData, webcamBaselineObservations }
-  : docData);
+ batch.set(historyRef, {
+  ...docData,
+  ...(webcamBaselineObservations?.length ? { webcamBaselineObservations } : {}),
+  ...(webcamDiagnostic ? { webcamDiagnostic } : {}),
+  ...(flowDiagnostic ? { flowDiagnostic } : {}),
+ });
  }
 
  await batch.commit();
@@ -993,61 +967,23 @@ export async function saveTrafficToFirestore(crossingResults) {
 
 // ─── Webcam-only collection (no routing provider available) ────
 
-/**
- * Builds the same result-object shape `fetchCrossingTraffic` returns, but with
- * the wait derived purely from a webcam congestion score. Pure + synchronous so
- * the status derivation stays unit-testable without network or sharp.
- *
- * @param {{ name: string }} crossing
- * @param {number} waitTimeMinutes - already mapped via estimateWaitFromCongestion
- * @returns {{ crossingName: string, waitTimeMinutes: number, approachMinutes: number, totalCrossingMinutes: number, status: string, source: string }}
- */
-function buildWebcamCrossingResult(crossing, waitTimeMinutes, approachMinutes = 0, signal = null, webcamUsed = true) {
- const totalCrossingMinutes = waitTimeMinutes + approachMinutes;
-
- // Same green/yellow/red thresholds as fetchCrossingTraffic.
- let status;
- if (waitTimeMinutes < 5) status = 'green';
- else if (waitTimeMinutes < 15) status = 'yellow';
- else status = 'red';
-
- const result = {
- crossingName: crossing.name,
- waitTimeMinutes,
- approachMinutes,
- totalCrossingMinutes,
- status,
- source: signal ? (webcamUsed ? 'official+webcam' : 'official') : 'webcam',
+function buildWebcamCrossingResult(crossing, estimateMinutes, signal) {
+ const webcamUsed = estimateMinutes !== null;
+ return {
+  crossingName: crossing.name,
+  waitTimeMinutes: null,
+  approachMinutes: null,
+  totalCrossingMinutes: null,
+  status: null,
+  waitQuality: 'unavailable',
+  source: signal ? (webcamUsed ? 'official+webcam' : 'official') : 'webcam',
+  ...(signal ? { dataQuality: webcamUsed ? 'official+webcam' : 'official' } : {}),
+  ...(webcamUsed ? { webcamEstimateMinutes: estimateMinutes } : {}),
+  ...officialTrafficFields(signal),
  };
- const officialSources = Array.isArray(signal?.sourceIds)
-  ? signal.sourceIds.filter(Boolean).join(',')
-  : typeof signal?.sourceId === 'string' ? signal.sourceId : '';
- if (officialSources) result.officialSources = officialSources;
- if (signal?.updatedAt) result.officialLastUpdate = String(signal.updatedAt);
- const officialQueueKm = legacyOfficialNonNegative(signal?.queueKm);
- if (officialQueueKm !== null) result.officialQueueKm = officialQueueKm;
- if (signal) result.dataQuality = webcamUsed ? 'official+webcam' : 'official';
- return result;
 }
 
-/**
- * Webcam-only collection: derive a PRIMARY wait estimate from the road-facing
- * webcams for every crossing that has a CV-eligible camera, and persist the
- * snapshot through the SAME Firestore path the normal collection uses
- * (saveTrafficToFirestore → trafficCurrent/{slug} + trafficHistory). The
- * downstream JSON mirror in scripts/collect-traffic.mjs then refreshes
- * data/border-wait-current.json off that Firestore write, so the SPA shows the
- * fresh webcam-derived value instead of freezing on a stale snapshot.
- *
- * Used when no live routing datum exists for the whole run — either the HERE
- * monthly free-tier budget is exhausted, or no routing key is configured at all.
- * Only crossings whose `analyzeWebcamForCrossing` returns a good-visibility
- * verdict get a result; crossings with no camera or night/poor visibility are
- * skipped and keep falling back to the SPA's statistical mock model (intentional).
- *
- * @param {{ enableWebcam?: boolean }} options
- * @returns {Promise<{collected: number, errors: number, source: string}>}
- */
+/** Persist camera estimates and official notices separately from attested waits. */
 export async function runWebcamOnlyCollection(options = {}) {
  let analyzeWebcamForCrossing;
  try {
@@ -1073,17 +1009,8 @@ export async function runWebcamOnlyCollection(options = {}) {
  }
 
  const signal = officialSignalForCrossing(options, crossing);
- const officialMinutes = applyOfficialSignal(0, 0, signal);
- const hasOfficialMinutes = signal && (
-  legacyOfficialNonNegative(signal.queueMinutes ?? signal.officialQueueMinutes) !== null
-  || legacyOfficialNonNegative(signal.approachMinutes ?? signal.officialApproachMinutes) !== null
- );
- // A camera remains the preferred free primary signal. If it is absent/night,
- // an explicit official queue/approach measurement can still refresh the
- // crossing instead of freezing the whole snapshot.
  if (!webcam || webcam.visibility !== 'good') {
-  if (!hasOfficialMinutes) continue;
-  results.push(buildWebcamCrossingResult(crossing, officialMinutes.waitTimeMinutes, officialMinutes.approachMinutes, signal, false));
+  if (signal) results.push(buildWebcamCrossingResult(crossing, null, signal));
   continue;
  }
 
@@ -1094,12 +1021,11 @@ export async function runWebcamOnlyCollection(options = {}) {
  const webcamWaitMinutes = calibratedEstimate.status === 'estimated'
   ? calibratedEstimate.waitTimeMinutes
   : estimateWaitFromCongestion(webcam.congestionScore);
- const waitTimeMinutes = Math.max(officialMinutes.waitTimeMinutes, webcamWaitMinutes);
- results.push(buildWebcamCrossingResult(crossing, waitTimeMinutes, officialMinutes.approachMinutes, signal));
+ results.push(buildWebcamCrossingResult(crossing, webcamWaitMinutes, signal));
  console.log(
  `📷 Webcam-only estimate for ${crossing.name}: ` +
  `congestionScore=${webcam.congestionScore == null ? 'null' : webcam.congestionScore.toFixed(2)} ` +
- `(queueDetected=${webcam.queueDetected}) → ${waitTimeMinutes} min`,
+ `(queueDetected=${webcam.queueDetected}) → ${webcamWaitMinutes} min`,
  );
  }
 

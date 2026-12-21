@@ -539,7 +539,7 @@ describe('fetchCrossingTraffic — webcam as primary source', () => {
     vi.restoreAllMocks();
   });
 
-  it('uses the webcam estimate when BOTH HERE segments fail and the cam sees a queue', async () => {
+  it('stores a separate webcam estimate when both HERE segments fail', async () => {
     // Both routing calls reject → no live data.
     global.fetch = vi.fn().mockRejectedValue(new Error('HERE HTTP 503'));
     webcamVerdict.mockResolvedValue({
@@ -555,8 +555,9 @@ describe('fetchCrossingTraffic — webcam as primary source', () => {
     });
 
     expect(result.source).toBe('webcam');
-    expect(result.waitTimeMinutes).toBe(22);
-    expect(result.status).toBe('red');
+    expect(result.waitTimeMinutes).toBeNull();
+    expect(result.webcamEstimateMinutes).toBe(22);
+    expect(result.status).toBeNull();
   });
 
   it('still throws (→ mock fallback) when both segments fail and the webcam is unusable', async () => {
@@ -589,7 +590,7 @@ describe('fetchCrossingTraffic — webcam as primary source', () => {
     // false) the adjust-only sanity path is a no-op here, so the routing value
     // must pass through unchanged — and it must never become the 30-min primary.
     const hereResp = {
-      routes: [{ sections: [{ summary: { baseDuration: 180, duration: 1260 } }] }],
+      routes: [{ sections: [{ summary: { baseDuration: 180, typicalDuration: 1200, duration: 1260 } }] }],
     };
     global.fetch = vi.fn()
       .mockResolvedValueOnce({ ok: true, status: 200, json: async () => hereResp, text: async () => '' } as unknown as Response)
