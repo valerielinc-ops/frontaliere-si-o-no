@@ -4,27 +4,27 @@
   "generatorSha256": "7439b767eda9113ba13f09a1b8e080978c5e09c2edea8753d95066a927fd85e3",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "21a25a7961e81ba8726f6797878521b3d2e03144",
-  "sourceCommitVerified": true,
+  "sourceCommit": "622bd82a2ca98fcae603a524d18861031b647f04",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "7439b767eda9113ba13f09a1b8e080978c5e09c2edea8753d95066a927fd85e3",
     "sourceRef": "main",
-    "sourceCommit": "21a25a7961e81ba8726f6797878521b3d2e03144"
+    "sourceCommit": "622bd82a2ca98fcae603a524d18861031b647f04"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 758,
+  "crawlerCount": 759,
   "crawlerRosterCardinality": {
-    "sourceCommit": "21a25a7961e81ba8726f6797878521b3d2e03144",
+    "sourceCommit": "622bd82a2ca98fcae603a524d18861031b647f04",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 758
+    "crawlerCount": 759
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:c27f9b14ddc2cecc96b026f84f4f71204bfb1a982b17b59a2286cca29ce5428b",
+    "rosterDigest": "sha256:dcd17ee5a3be431fbbb3584fd14ab51fe2540b6fff656d889322a65a9ca394ae",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -687,6 +687,7 @@
     "scripts/update-ubp-jobs.mjs",
     "scripts/update-ubs-jobs.mjs",
     "scripts/update-ukbb-jobs.mjs",
+    "scripts/update-umantis-tenant-jobs.mjs",
     "scripts/update-unibe-jobs.mjs",
     "scripts/update-unidistance-ch-jobs.mjs",
     "scripts/update-unispital-basel-jobs.mjs",
@@ -1602,8 +1603,8 @@
     {
       "file": "crawler-group-21.yml",
       "sourceLogic": "crawler-group-21-logic.yml",
-      "sourceSha256": "2ea6734d52ce77f399478de56247902c2ccb0013d8e4e77a4bc580b871774020",
-      "artifactSha256": "3b1a01181ac32ea5af7cc510043d442b0de199b7e764384fd29cfb55c9fc7a2e",
+      "sourceSha256": "7eb2979b76e8d87ab06cbb77942c6a3e329b5f7ab89d1bc0da2f17f3caef42ca",
+      "artifactSha256": "e04b47be75fb08f98d76ccaaa8a6e12145d0c9396e83c1f6495da42dc89602f4",
       "generatorSha256": "7439b767eda9113ba13f09a1b8e080978c5e09c2edea8753d95066a927fd85e3",
       "members": [
         "orell-fuessli-thalia",
@@ -1638,7 +1639,8 @@
         "medimeo-ch",
         "policelavaux-ch",
         "bernertagesschulen-ch",
-        "info-centro"
+        "info-centro",
+        "umantis-schaffhausen-schulen"
       ]
     },
     {
