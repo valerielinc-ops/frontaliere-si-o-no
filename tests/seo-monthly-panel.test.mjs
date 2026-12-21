@@ -67,6 +67,30 @@ test('the active conversation branch and its latest visible response determine t
   assert.equal(inspectExport(JSON.stringify({ ...conversation, current_node: 'secondPrompt' })).status, 'non_osservabile');
 });
 
+test('SSE and mapping recover the same tool URLs from the selected assistant turn', () => {
+  const ours = 'https://frontaliereticino.ch/guida/';
+  const external = 'https://example.ch/article/';
+  const messages = [
+    { author: { role: 'user' } },
+    { author: { role: 'tool' }, metadata: { sources: [{ url: 'https://example.ch/previous/' }] } },
+    { author: { role: 'assistant' }, metadata: { citations: [] } },
+    { author: { role: 'user' } },
+    { author: { role: 'tool' }, metadata: { sources: [{ url: ours }] } },
+    { author: { role: 'assistant' }, metadata: { citations: [{ url: external }] } },
+  ];
+  const mapping = Object.fromEntries(messages.map((message, index) =>
+    [String(index), { parent: index ? String(index - 1) : null, message }]));
+  mapping.inactive = { parent: '4', message: {
+    author: { role: 'assistant' }, metadata: { citations: [{ url: ours }] },
+  } };
+  const conversation = inspectExport(JSON.stringify({ mapping, current_node: '5' }));
+  const sse = inspectExport(messages.map(message => 'data: ' + JSON.stringify({ message })).join('\n') + '\ndata: [DONE]');
+  assert.deepEqual(sse, conversation);
+  assert.equal(sse.status, 'recuperato');
+  assert.deepEqual(sse.cited, [external]);
+  assert.deepEqual(sse.retrieved, [ours, external]);
+});
+
 test('a renamed report cannot enter the export rows even if it contains link-bearing nested data', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'e5-aggregate-'));
   t.after(() => rm(directory, { recursive: true, force: true }));

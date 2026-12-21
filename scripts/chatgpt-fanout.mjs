@@ -87,7 +87,10 @@ function activeMessages(root) {
     if (node.message) messages.push(node.message);
     active = node.parent;
   }
-  messages.reverse();
+  return selectTurnContents(messages.reverse());
+}
+
+function selectTurnContents(messages) {
   const currentTurn = messages.slice(messages.findLastIndex(message => message.author?.role === 'user') + 1);
   const answer = currentTurn.findLastIndex(isVisibleAnswer);
   if (answer < 0) return [];
@@ -103,11 +106,7 @@ function responseContents(roots) {
   const mappings = roots.filter(root => root && Object.hasOwn(root, 'mapping'));
   if (mappings.length) return activeMessages(mappings.at(-1));
   const messages = roots.map(root => root?.message ?? root).filter(message => message?.author?.role);
-  if (messages.length) {
-    const turn = messages.slice(messages.findLastIndex(message => message.author.role === 'user') + 1);
-    const answer = turn.findLast(isVisibleAnswer);
-    return answer ? [{ content: answer, tool: false }] : [];
-  }
+  if (messages.length) return selectTurnContents(messages);
   // Standalone response JSON and SSE chunks may contain observation containers directly.
   return roots.map(content => ({ content, tool: false }));
 }
