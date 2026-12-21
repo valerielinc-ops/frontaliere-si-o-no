@@ -355,18 +355,52 @@ describe('TRACE Overture prepared index observation', () => {
     const close = vi.fn();
     openOvertureIndex.mockReturnValue({ source: { generation: '101' }, findByIdentity, close });
     const outcome = await withOvertureObservation('ready.sqlite', async observe => {
-      observe?.({ ...employer, category: undefined });
       observe?.({ ...employer, country: undefined });
       observe?.({ ...employer, zip: 'invalid' });
       observe?.({ ...employer, zip: '6500' }); // Registered seat differs from the POI.
       for (let i = 0; i < 5; i++) observe?.(employer);
     });
     expect(outcome.metrics).toMatchObject({
-      missing_identity: 3, no_match: 1, ambiguous: 1, saturated: 1, incompatible_domain: 2, query_error: 1,
+      missing_identity: 2, no_match: 1, ambiguous: 1, saturated: 1, incompatible_domain: 2, query_error: 1,
       proposed: 0, confirmed: 0,
     });
     expect(findByIdentity).toHaveBeenCalledTimes(6);
     expect(findByIdentity).toHaveBeenNthCalledWith(1, expect.objectContaining({ postcode: '6500' }));
     expect(close).toHaveBeenCalledTimes(1);
   });
+
+  it('counts cardinality without category and never reads a candidate domain', async () => {
+    const unseen = { get domain() { throw new Error('domain must remain unread'); } };
+    const findByIdentity = vi.fn()
+      .mockReturnValueOnce([])
+      .mockReturnValueOnce([unseen])
+      .mockReturnValueOnce([unseen, unseen])
+      .mockReturnValueOnce(Array.from({ length: 21 }, () => unseen))
+      .mockImplementationOnce(() => { throw new Error('synthetic unavailable row'); });
+    const close = vi.fn();
+    openOvertureIndex.mockReturnValue({ source: { generation: '101' }, findByIdentity, close });
+    const { category: _category, ...company } = employer;
+    const { result, metrics } = await withOvertureObservation('ready.sqlite', async observeOverture => {
+      observeOverture?.({ ...company, zip: '69000' });
+      observeOverture?.({ ...company, country: undefined });
+      observeOverture?.(company);
+      const resolution = await resolveDomain(company, { observeOverture, lookupImpl: onlyHosts() as never });
+      observeOverture?.({ ...company, category: ' ' });
+      observeOverture?.(company);
+      observeOverture?.(company);
+      return resolution;
+    });
+    expect(result.domain).toBeNull();
+    expect(metrics).toMatchObject({
+      missing_identity: 2, proposed: 0, confirmed: 0, no_match: 0, ambiguous: 0, saturated: 0,
+      query_error: 0,
+      without_category: { no_match: 1, single: 1, ambiguous: 1, saturated: 1, query_error: 1 },
+    });
+    expect(findByIdentity.mock.calls).toEqual(Array.from({ length: 5 }, () => [{
+      name: company.name, locality: company.city, postcode: company.zip, country: 'CH', category: '',
+    }]));
+    expect(politeFetch).not.toHaveBeenCalled();
+    expect(close).toHaveBeenCalledTimes(1);
+  });
+
 });
