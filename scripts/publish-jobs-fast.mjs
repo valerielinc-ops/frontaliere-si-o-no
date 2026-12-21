@@ -1690,9 +1690,10 @@ export function selectBatch(candidates, pageCountForId, planHubUpdates) {
     const expectedPageCount = estimateFastBatchPages(
       [...selected, candidate], pageCountForId, planHubUpdates,
     );
-    // Keep the oldest-first prefix. Render even an oversized first estimate
-    // so only the actual singleton receipt can prove it exceeds the cap.
-    if (selected.length > 0 && expectedPageCount > MAX_PAGES_PER_RUN) break;
+    // The estimate includes the fixed retry hubs. Never admit an oversized
+    // first candidate: the renderer can shrink active jobs, but cannot shrink
+    // that retry set without dropping durable work from this publish.
+    if (expectedPageCount > MAX_PAGES_PER_RUN) break;
     selected.push(candidate);
   }
   return selected;

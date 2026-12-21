@@ -742,6 +742,16 @@ describe("jobs fast-publish HTML asset contract", () => {
     expect(selected).toHaveLength(48);
   });
 
+  it("does not admit the first active job when fixed hub retries exceed the page cap", () => {
+    const selected = selectBatch(
+      [{ id: "active", job: { canton: "TI" }, previousPaths: [] }],
+      () => 4,
+      () => Array.from({ length: 197 }, (_, index) => ({ path: `/retry-${index}/` })),
+    );
+
+    expect(selected).toEqual([]);
+  });
+
   it("identifies public requests so Cloudflare accepts the Node publisher", () => {
     expect(buildFastLaneRequestHeaders("text/plain")).toEqual({
       accept: "text/plain",
