@@ -170,6 +170,32 @@ export function employerRegistration(candidate) {
   return '';
 }
 
+/** Exact registered identity evidence. Keep work locations on the candidate. */
+export function employerLegalSeatKey({ name, city, zip, country } = {}) {
+  const normalize = (value) => typeof value === 'string'
+    ? value.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase() : '';
+  const legalName = normalize(name);
+  const town = normalize(city);
+  const postalCode = String(zip ?? '').trim();
+  if (country !== 'CH' || !legalName || !town || !/^\d{4}$/.test(postalCode)) return '';
+  return JSON.stringify([legalName, town, postalCode]);
+}
+
+export function verifiedUidEvidence(candidate) {
+  const proof = candidate?.registeredEmployer;
+  const key = employerLegalSeatKey(candidate);
+  if (!key || proof?.source !== 'uid' || !/^CHE\d{9}$/.test(proof.uid)
+    || typeof proof.checkedAt !== 'string' || !Number.isFinite(Date.parse(proof.checkedAt))
+    || employerLegalSeatKey({ ...proof, name: proof.legalName }) !== key) return null;
+  const { source, uid, legalName, city, zip, country, checkedAt, lei, leiSource, leiCheckedAt } = proof;
+  const validLei = leiSource === 'gleif' && /^[A-Z0-9]{18}\d{2}$/.test(lei)
+    && typeof leiCheckedAt === 'string' && Number.isFinite(Date.parse(leiCheckedAt));
+  return {
+    source, uid, legalName, city, zip, country, checkedAt,
+    ...(validLei ? { lei, leiSource, leiCheckedAt } : {}),
+  };
+}
+
 export function employerNameCanton(candidate) {
   const name = normalizeCompanyName(candidate?.name || '');
   const canton = String(candidate?.canton || '').trim().toUpperCase();
