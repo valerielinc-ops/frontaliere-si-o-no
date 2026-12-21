@@ -258,12 +258,13 @@ export async function reconcileRemainingSitemapsWithDist(
 /**
  * The entries of `/sitemap.xml`: every sitemap discovered in `distDir`, plus
  * the sitemaps the corpus publishes to R2 itself (EXTERNALLY_SERVED_SITEMAP_FILES,
- * `sitemap-blog.xml` and `sitemap-blog-ch.xml` today) when dist/ has no copy.
+ * today `sitemap-articles-archive.xml`, `sitemap-blog.xml` and
+ * `sitemap-blog-ch.xml`) when dist/ has no copy.
  *
  * Those files list article pages this build does not serve, so the final
  * dist-truth pass empties the local copy and deletes it. `discoverSitemapFiles`
- * then never sees them, and the index stopped listing the two article
- * sitemaps although the apex Worker serves both from R2 (EDGE_PUSHED_FILES).
+ * then never sees them, and the index stopped listing the two blog article
+ * sitemaps although the apex Worker serves them from R2 (EDGE_PUSHED_FILES).
  * A copy still present in dist/ keeps its content-derived lastmod; an absent
  * one is listed undated, because this build holds nothing that dates it.
  *
