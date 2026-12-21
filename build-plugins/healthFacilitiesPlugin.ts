@@ -50,6 +50,7 @@ import {
   type JobCardJob,
 } from './shared/jobCardHtml';
 import { buildJobListEntry } from './shared/jobListEntry';
+import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 import {
   HEALTH_FACILITIES,
   HEALTH_FACILITY_LOCALES,
@@ -148,7 +149,7 @@ function cantonJobBoardPath(locale: HealthFacilityLocale, canton: string): strin
 /** Detail URL for a facility job (canton-aware, locale slug fallback). */
 function featuredJobPath(job: FacilityFeaturedJob, locale: HealthFacilityLocale): string {
   const canton = job.canton || 'TI';
-  const slug = job.slugByLocale[locale] ?? job.slug;
+  const slug = activeJobPersistedSlugForLocale(job, locale);
   return `${cantonJobBoardPath(locale, canton)}${slug}/`.replace(/\/{2,}/g, '/');
 }
 

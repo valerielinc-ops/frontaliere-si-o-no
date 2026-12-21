@@ -1,6 +1,7 @@
 import { runOnFirstEngagement } from '@/services/runOnFirstEngagement';
 import AffiliateLink from '@/components/shared/AffiliateLink';
 import { localizedJobDisplayTitle } from '../../scripts/lib/job-title-identity.mjs';
+import { activeJobPersistedSlugForLocale } from '../../scripts/lib/active-job-route-slug.mjs';
 import { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, Suspense, memo, Fragment, type FC, type ReactNode, type ReactElement, type CSSProperties } from 'react';
 import { lazyRetry } from '@/services/lazyRetry';
 import { resilientImport } from '@/services/resilientImport';
@@ -3081,12 +3082,13 @@ function BlogArticlesContent({
  </div>
  <div className="space-y-2">
  {relatedJobs.slice(0, 2).map(job => {
+ const jobSlug = activeJobPersistedSlugForLocale(job, locale) || job.id;
  const logo = jobLogoUrl(job);
  return (
  <div key={job.id} className="relative">
  <a
- href={buildPath({ activeTab: 'job-board', jobBoardCanton: resolveJobCanton(job), jobSlug: job.slugByLocale?.[locale] ?? job.slug ?? job.id })}
- onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); nav.navigateTo('job-board', job.slugByLocale?.[locale] ?? job.slug ?? job.id, resolveJobCanton(job)); Analytics.trackUIInteraction('blog_inline_jobs', 'card', 'click', job.id); }}
+ href={buildPath({ activeTab: 'job-board', jobBoardCanton: resolveJobCanton(job), jobSlug })}
+ onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); nav.navigateTo('job-board', jobSlug, resolveJobCanton(job)); Analytics.trackUIInteraction('blog_inline_jobs', 'card', 'click', job.id); }}
  className="flex items-center gap-3 p-2.5 pr-12 bg-surface/70 rounded-lg hover:bg-surface/50 transition-colors group"
  >
  <div className="w-8 h-8 rounded-lg bg-accent-subtle flex items-center justify-center shrink-0 overflow-hidden">
@@ -3302,7 +3304,7 @@ function BlogArticlesContent({
  </div>
  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
  {relatedJobs.map(job => {
- const jobSlug = job.slugByLocale?.[locale] || job.slug || '';
+ const jobSlug = activeJobPersistedSlugForLocale(job, locale) || job.id;
  const logo = jobLogoUrl(job);
  return (
  <div key={job.id} className="relative">

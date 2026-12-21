@@ -36,6 +36,7 @@ import { reportedSalarySummary, type ReportedSalarySummary } from './shared/real
 import { firstParsableMs } from './shared/firstParsableDate';
 import { SECTION_LEGACY_TI } from './shared/cantonSection';
 import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
+import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -373,10 +374,10 @@ const JOB_BOARD_LOCALE_PREFIX: Record<ColLocale, string> = {
 
 /**
  * Build the canonical detail-page URL for a featured job in the target locale.
- * Falls back to the IT slug when the locale-specific one is missing.
+ * Falls back to the master slug when the locale-specific slug is missing or blank.
  */
 export function buildFeaturedJobUrl(job: CityFeaturedJob, locale: ColLocale): string {
-  const slug = job.slugByLocale[locale] ?? job.slug;
+  const slug = activeJobPersistedSlugForLocale(job, locale);
   return `${JOB_BOARD_LOCALE_PREFIX[locale]}/${JOB_BOARD_SECTION[locale]}/${slug}/`;
 }
 
