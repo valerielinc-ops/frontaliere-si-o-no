@@ -587,6 +587,7 @@ function newProbeState(target) {
     reusedBeforeInvalidate: 0,
     wallMs: 0,
     strata: new Map(),
+    unavailableStrata: new Set(),
   };
 }
 
@@ -1680,6 +1681,13 @@ export class JobsSeoHtmlReuse {
           throw new Error('HTML rewrite must return a string or { html, changed }');
         }
       } catch (error) {
+        if (probe) {
+          probe.state.unavailable += 1;
+          probe.state.unavailableStrata.add(probe.stratum);
+          probe = null;
+        } else if (emitterFingerprintChanged) {
+          this.probeState(String(locale), block).reused -= 1;
+        }
         html = null;
         storage = null;
         missReason = 'html-rewrite-failed';
@@ -1754,7 +1762,9 @@ export class JobsSeoHtmlReuse {
     state.wallMs += elapsed;
     if (normalizeHtmlForReuseProbe(candidate.html) === normalizeHtmlForReuseProbe(renderedHtml)) {
       state.identical += 1;
-      state.strata.set(stratum, (state.strata.get(stratum) || 0) + 1);
+      const identicalInStratum = (state.strata.get(stratum) || 0) + 1;
+      state.strata.set(stratum, identicalInStratum);
+      if (identicalInStratum >= this.probe.perStratum) state.unavailableStrata.delete(stratum);
     } else {
       state.differing += 1;
       const mismatchReason = classifyHtmlReuseMismatch(candidate.html, renderedHtml);
@@ -1802,6 +1812,10 @@ export class JobsSeoHtmlReuse {
       ))) {
         verdict = 'invalidate';
         reason = 'template-or-fingerprint-contract-changed';
+      } else if (state.unavailable > 0
+        && (state.identical < state.target || state.unavailableStrata.size > 0)) {
+        verdict = 'invalidate';
+        reason = 'insufficient-valid-samples';
       } else if (state.eligible === 0) {
         verdict = 'inherit';
         reason = 'no-eligible-pages';

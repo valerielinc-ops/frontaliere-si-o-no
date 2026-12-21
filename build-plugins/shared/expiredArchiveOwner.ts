@@ -3,6 +3,7 @@ import { canonicalSwissCityName, swissMunicipalityCantons } from '../../scripts/
 import { resolveSwissPostalCodeCanton, resolveSwissPostalCodePlace } from '../../scripts/lib/swiss-locality-directory.mjs';
 import { introducesOffensiveTerm, jobOffensiveSourceTitle } from '../../scripts/lib/offensive-term-guard.mjs';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
+import { companyDisplayIdentityKeys } from './companyProfileSlug.mjs';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
 import type { ExpiredJobSlugs } from './expiredSlugVariants';
 
@@ -57,13 +58,21 @@ export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: stri
   const leaf = slug.replace(/-(?:[0-9a-f]{6,12}|\d{1,5})$/i, '');
   const endsWith = (value: string, suffix: string): boolean => Boolean(suffix) && (value === suffix || value.endsWith(`-${suffix}`));
   const locations = new Set([locality, normalizeCitySlug(city), normalizeCitySlug(raw)]);
-  const company = normalizeCitySlug(job.companyKey || job.company || '');
-  const hasCompanySuffix = endsWith(leaf, company);
-  const beforeCompany = hasCompanySuffix ? leaf.slice(0, -(company.length + 1)) : '';
-  if ([...locations].some((candidate) => endsWith(leaf, candidate) || endsWith(beforeCompany, candidate))) return true;
+  if ([...locations].some((candidate) => endsWith(leaf, candidate))) return true;
+  const companySlugs = [
+    normalizeCitySlug(job.companyKey || ''),
+    normalizeCitySlug(job.company || ''),
+    ...companyDisplayIdentityKeys(job.company || ''),
+  ];
+  let companySuffix = '';
+  for (const candidate of companySlugs) {
+    if (candidate.length > companySuffix.length && endsWith(leaf, candidate)) companySuffix = candidate;
+  }
+  const locationLeaf = companySuffix ? leaf.slice(0, -(companySuffix.length + 1)) : leaf;
+  if ([...locations].some((candidate) => endsWith(locationLeaf, candidate))) return true;
   // Legacy employer/numeric leaves often contain no locality. A recognizable
-  // but different municipality in the leaf still makes the claim unsafe.
-  const segments = (hasCompanySuffix ? beforeCompany : leaf).split('-');
+  // but different municipality before the employer still makes the claim unsafe.
+  const segments = locationLeaf.split('-');
   for (let size = 1; size <= Math.min(4, segments.length); size++) {
     const suffix = segments.slice(-size).join(' ');
     if (swissMunicipalityCantons(suffix, { includeOfficialLocalities: true }).length > 0) return false;
