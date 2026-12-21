@@ -25,6 +25,7 @@ import {
   type JobCardLocale,
 } from './jobCardHtml';
 import { RECENCY_HUB_LINK_LABEL } from './recencyHubLink';
+import { compareValidatedPostingDates, resolveReportedPostingDate } from '../../scripts/lib/job-posting-date.mjs';
 
 /** Empty placeholder emitted by staticPagesPlugin under the TI hub H1. */
 export const TI_HUB_LATEST_JOBS_SLOT = '<section data-ti-hub-latest-jobs-slot hidden></section>';
@@ -116,6 +117,7 @@ export function summarizeTiHubInventory(
 const COPY: Record<TiHubLocale, {
   heading: string;
   intro: string;
+  latestPosting: string;
   topCity: string;
   employers: string;
   topEmployer: string;
@@ -125,6 +127,7 @@ const COPY: Record<TiHubLocale, {
   it: {
     heading: 'Ultime offerte di lavoro in Ticino',
     intro: 'Gli annunci più recenti con sede in Canton Ticino: apri la scheda per requisiti, sede e candidatura.',
+    latestPosting: 'Data dell’annuncio più recente con data dichiarata',
     topCity: 'Città con più offerte',
     employers: 'Aziende che assumono',
     topEmployer: 'Datore con più annunci',
@@ -134,6 +137,7 @@ const COPY: Record<TiHubLocale, {
   en: {
     heading: 'Latest job openings in Ticino',
     intro: 'The most recent listings based in Canton Ticino: open each one for requirements, location and how to apply.',
+    latestPosting: 'Latest reported posting date',
     topCity: 'City with most openings',
     employers: 'Hiring employers',
     topEmployer: 'Top employer',
@@ -143,6 +147,7 @@ const COPY: Record<TiHubLocale, {
   de: {
     heading: 'Neueste Stellenangebote im Tessin',
     intro: 'Die aktuellsten Inserate mit Arbeitsort im Kanton Tessin: Anforderungen, Ort und Bewerbung stehen im Inserat.',
+    latestPosting: 'Neuestes angegebenes Veröffentlichungsdatum',
     topCity: 'Stadt mit den meisten Stellen',
     employers: 'Einstellende Unternehmen',
     topEmployer: 'Arbeitgeber mit den meisten Inseraten',
@@ -152,6 +157,7 @@ const COPY: Record<TiHubLocale, {
   fr: {
     heading: 'Dernières offres d’emploi au Tessin',
     intro: 'Les annonces les plus récentes situées au Tessin : ouvrez chaque fiche pour les exigences, le lieu et la candidature.',
+    latestPosting: 'Date de publication la plus récente indiquée',
     topCity: 'Ville avec le plus d’offres',
     employers: 'Employeurs qui recrutent',
     topEmployer: 'Employeur le plus actif',
@@ -170,6 +176,22 @@ export function renderTiHubLatestJobsBlock(input: TiHubLatestJobsInput): string 
   const cards = input.jobs.slice(0, TI_HUB_LATEST_JOBS_LIMIT);
   if (cards.length === 0) return '';
   const c = COPY[input.locale];
+  const now = new Date();
+  let latestPosting: string | null = null;
+  for (const { job } of cards) {
+    const reported = resolveReportedPostingDate(job, now);
+    if (reported && (!latestPosting || compareValidatedPostingDates(reported, latestPosting) > 0)) {
+      latestPosting = reported;
+    }
+  }
+  const latestPostingHtml = latestPosting
+    ? `<p>${esc(c.latestPosting)}: <time data-ti-hub-latest-posting datetime="${esc(latestPosting)}">${esc(
+        new Intl.DateTimeFormat(`${input.locale}-CH`, {
+          dateStyle: 'long',
+          timeZone: 'Europe/Zurich',
+        }).format(new Date(latestPosting)),
+      )}</time></p>`
+    : '';
   const fmt = (n: number) => n.toLocaleString('de-CH');
   const tiles: string[] = [];
   if (input.stats.topCity) {
@@ -208,6 +230,7 @@ export function renderTiHubLatestJobsBlock(input: TiHubLatestJobsInput): string 
     cta +
     `<h2 class="s-iEVPhz">${esc(c.heading)}</h2>` +
     `<p>${esc(c.intro)}</p>` +
+    latestPostingHtml +
     grid +
     `</section>`
   );
