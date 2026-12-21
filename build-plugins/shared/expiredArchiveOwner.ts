@@ -1,6 +1,7 @@
 import { isSlashSeparatedMultiLocation, splitJobLocation } from '../../scripts/lib/job-location-display.mjs';
 import { canonicalSwissCityName, swissMunicipalityCantons } from '../../scripts/lib/target-swiss-locations.mjs';
 import { resolveSwissPostalCodeCanton, resolveSwissPostalCodePlace } from '../../scripts/lib/swiss-locality-directory.mjs';
+import { introducesOffensiveTerm, jobOffensiveSourceTitle } from '../../scripts/lib/offensive-term-guard.mjs';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
 import type { ExpiredJobSlugs } from './expiredSlugVariants';
@@ -26,6 +27,7 @@ export function expiredSlugRank(job: ExpiredJobSlugs, slug: string, locale?: str
 
 /** Validate the recorded location, using a slug only to detect contradictory locality evidence. */
 export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: string): boolean {
+  if (introducesOffensiveTerm(slug, '', jobOffensiveSourceTitle(job))) return false;
   const raw = job.location || job.addressLocality || '';
   if (!raw || isSlashSeparatedMultiLocation(raw)) return false;
   const location = splitJobLocation(raw, job.canton);
