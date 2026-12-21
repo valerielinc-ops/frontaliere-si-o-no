@@ -2407,14 +2407,136 @@
     ]
   },
   "hilzingen-thayngen-schlattergasse": {
-    "evidence": "Catene percorribili in entrambi i versi: way 271083790 e 271083790; manca conferma indipendente del nome del valico.",
-    "reason": "identità-del-valico-da-verificare",
-    "candidate": true
+    "evidence": "Verifica algoritmica. Attraversamento OSM su way 271083790 v5 per entrambi i versi, membro di confine 70039687, a 1 m dall’ancora. Via Schlattergasse attestata dalla way 987350010 v4 in entrambe le catene (strada K 6141).",
+    "toSwitzerland": [
+      [
+        8056291,
+        1
+      ],
+      [
+        987350012,
+        1
+      ],
+      [
+        271083790,
+        1
+      ],
+      [
+        987350010,
+        1
+      ],
+      [
+        1169662356,
+        1
+      ],
+      [
+        35821500,
+        1
+      ],
+      [
+        8056290,
+        1
+      ]
+    ],
+    "fromSwitzerland": [
+      [
+        8056290,
+        -1
+      ],
+      [
+        35821500,
+        -1
+      ],
+      [
+        1169662356,
+        -1
+      ],
+      [
+        987350010,
+        -1
+      ],
+      [
+        271083790,
+        -1
+      ],
+      [
+        987350012,
+        -1
+      ],
+      [
+        8056291,
+        -1
+      ]
+    ],
+    "identityWays": [
+      987350010
+    ]
   },
   "hilzingen-thayngen-barzheimer-strasse": {
-    "evidence": "Catene percorribili in entrambi i versi: way 87215872 e 87215872; manca conferma indipendente del nome del valico.",
-    "reason": "identità-del-valico-da-verificare",
-    "candidate": true
+    "evidence": "Verifica algoritmica. Attraversamento OSM su way 87215872 v11 per entrambi i versi, membro di confine 70039687, a 1 m dall’ancora. Via Barzheimer Straße attestata dalla way 112569264 v4 in entrambe le catene (raccordo 87215873).",
+    "toSwitzerland": [
+      [
+        112569194,
+        1
+      ],
+      [
+        1496601112,
+        1
+      ],
+      [
+        112569264,
+        -1
+      ],
+      [
+        87215873,
+        -1
+      ],
+      [
+        87215872,
+        -1
+      ],
+      [
+        314896994,
+        -1
+      ],
+      [
+        87215960,
+        -1
+      ]
+    ],
+    "fromSwitzerland": [
+      [
+        87215960,
+        1
+      ],
+      [
+        314896994,
+        1
+      ],
+      [
+        87215872,
+        1
+      ],
+      [
+        87215873,
+        1
+      ],
+      [
+        112569264,
+        1
+      ],
+      [
+        1496601112,
+        -1
+      ],
+      [
+        112569194,
+        -1
+      ]
+    ],
+    "identityWays": [
+      112569264
+    ]
   },
   "dorflingen-gailingen-am-hochrhein-hinterdorf": {
     "evidence": "Candidati OSM riesaminabili: 49589899 2 K 6152/unclassified continuazione ambigua/continuazione ambigua.",
