@@ -108,3 +108,22 @@ describe('recorded expired route ownership', () => {
     expect(verifiedExpiredArchiveRoute({ ...job, addressLocality: 'Bern' }, job.slug, 'it')).toBe(false);
   });
 });
+
+describe('archived routes with legacy employer leaves', () => {
+  it.each([
+    ['nurse-clinic-search-3', 'Hirslanden Clinique des Grange', 'GE', true, '1224', 'url:https://example.test/jobs/clinic-geneve-1224/123'],
+    ['project-manager-employer-ch', 'Pfäffikon, SZ', 'SZ', true],
+    ['medical-apprentice-employer-ch-7', 'Frauenfeld', 'TG', true],
+    ['waste-management-worker-campus-lausanne', 'Lausanne', 'VD', true],
+    ['radiology-specialist-employer', 'Kantonsspital Münsterlingen', 'TG', true, '8596'],
+    ['engineering-role-employer-alzenau', 'Alzenau', 'SG', false],
+    ['business-manager-employer-ch', 'Basel, CH', 'ZH', false],
+  ])('checks the recorded canton for %s', (slug, location, canton, admitted, postalCode, sourceIdentity) => {
+    const job = { slug: 'current-role', title: 'Archived vacancy', previousSlugs: [slug], location, canton, postalCode, sourceIdentity };
+    expect(verifiedExpiredArchiveRoute(job, slug, 'it')).toBe(admitted);
+  });
+
+  it('keeps a legacy registry URL without a verified archive record ineligible', () => {
+    expect(verifiedExpiredArchiveRoute(undefined, 'store-supervisor-employer-1', 'it')).toBe(false);
+  });
+});
