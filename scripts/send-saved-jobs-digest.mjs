@@ -77,6 +77,7 @@ import path from 'node:path';
 import { createHmac } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createCantonResolvers } from '../build-plugins/shared/cantonResolvers.mjs';
+import { activeJobPersistedSlugForLocale } from './lib/active-job-route-slug.mjs';
 import { isCrossChannelStop } from '../services/emailSuppression.mjs';
 import {
   buildSavedJobsDigestAnchor,
@@ -204,7 +205,7 @@ function jobPageUrl(job, locale) {
   const cantonCode = resolveJobCanton({ canton: job.canton, location: job.location });
   const jobBoardPath = resolveCantonSection(locale, cantonCode);
   const localizedJobBoardPath = `${localePathPrefix(locale)}/${jobBoardPath}`;
-  const slug = job.slugByLocale?.[locale] || job.slugByLocale?.it || job.slug || '';
+  const slug = activeJobPersistedSlugForLocale(job, locale);
   return slug ? `${BASE_URL}${localizedJobBoardPath}/${slug}/` : legacyJobBoardUrl(locale);
 }
 

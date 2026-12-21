@@ -261,6 +261,34 @@ describe('application-intent reminder sender — main()', () => {
     expect(jobs.has('job-3')).toBe(false);
   });
 
+  it.each(['en', 'de', 'fr'] as const)(
+    '%s reminder link uses the master when the locale slug is blank and Italian differs',
+    (locale) => {
+      const url = jobPageUrl({
+        ...job(1),
+        slug: 'master-job-route',
+        slugByLocale: { it: 'italian-canonical-route', [locale]: '  ' },
+      }, locale);
+
+      expect(url.endsWith('/master-job-route/')).toBe(true);
+      expect(url).not.toContain('/italian-canonical-route/');
+    },
+  );
+
+  it.each(['en', 'de', 'fr'] as const)(
+    '%s reminder link uses the master when the locale slug is missing and Italian differs',
+    (locale) => {
+      const url = jobPageUrl({
+        ...job(1),
+        slug: 'master-job-route',
+        slugByLocale: { it: 'italian-canonical-route' },
+      }, locale);
+
+      expect(url.endsWith('/master-job-route/')).toBe(true);
+      expect(url).not.toContain('/italian-canonical-route/');
+    },
+  );
+
   it('reminds a producer-written click once, and only once, after 48 hours', async () => {
     const listing = job(1);
     __setJobsForTest([listing]);
