@@ -7,12 +7,20 @@ import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloa
 import type { ExpiredArchiveRecordWithIdentity } from '../build-plugins/shared/expiredArchiveOwner';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { expiredArchiveRouteSweepTasks } from '../build-plugins/shared/expiredArchiveRoute';
+import { buildExpiredEntry } from '../scripts/lib/expired-jobs-archive.mjs';
+import { preserveActiveRouteOwnersInExpiredEntry } from '../scripts/lib/published-slug-stability.mjs';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 const canonicalRoutePath = (locale: typeof LOCALES[number], canton: string, slug: string) =>
   buildCanonicalJobDetailPath(locale, canton, slug).replace(/^\/+|\/+$/g, '');
 const allLocaleRoutePaths = (canton: string, slug: string) =>
   LOCALES.map((locale) => canonicalRoutePath(locale, canton, slug)).sort();
+const persistActiveRouteOwners = <T extends Record<string, any>>(job: T): T => {
+  const expired = buildExpiredEntry(job);
+  preserveActiveRouteOwnersInExpiredEntry(expired, job);
+  job.routeOwners = expired.routeOwners || [];
+  return job;
+};
 
 describe('expired slice overflow', () => {
   it('streams each crawler slice instead of materializing its JSON array', () => {
@@ -174,7 +182,7 @@ describe('expired slice overflow', () => {
     const overflow = new ExpiredSliceOverflow<typeof ag>();
     const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
     try {
-      owners.add([ag, sg], 1, () => 1);
+      owners.add([persistActiveRouteOwners(ag), persistActiveRouteOwners(sg)], 1, () => 1);
       const routes = owners.pathScopedRoutes(slug);
       expect(routes.map(({ path }) => path).sort()).toEqual([
         ...allLocaleRoutePaths('AG', slug),
@@ -198,7 +206,7 @@ describe('expired slice overflow', () => {
       url: `https://example.test/jobs/${id}`,
       slug,
       slugByLocale: {
-        it: `${id}-it-buchs`,
+        it: slug,
         en: `${id}-en-buchs`,
         de: '   ',
         fr: `${id}-fr-buchs`,
@@ -207,15 +215,15 @@ describe('expired slice overflow', () => {
       location: 'Buchs',
       canton,
     });
-    const ag = makeRecord('buchs-ag-archive', 'AG');
-    const sg = makeRecord('buchs-sg-archive', 'SG');
+    const ag = persistActiveRouteOwners(makeRecord('buchs-ag-archive', 'AG'));
+    const sg = persistActiveRouteOwners(makeRecord('buchs-sg-archive', 'SG'));
     const primary = new Map<string, typeof ag>();
     const overflow = new ExpiredSliceOverflow<typeof ag>();
     const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
     try {
       owners.add([ag, sg], 0, () => 1);
       const routes = owners.pathScopedRoutes(slug);
-      const expected = (['en', 'de', 'fr'] as const).flatMap((locale) => [
+      const expected = (['it', 'en', 'de', 'fr'] as const).flatMap((locale) => [
         buildCanonicalJobDetailPath(locale, 'AG', slug).replace(/^\/+|\/+$/g, ''),
         buildCanonicalJobDetailPath(locale, 'SG', slug).replace(/^\/+|\/+$/g, ''),
       ]).sort();
@@ -256,7 +264,7 @@ describe('expired slice overflow', () => {
       const overflow = new ExpiredSliceOverflow<typeof ag>();
       const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
       try {
-        owners.add(jobs, 1, () => 1);
+        owners.add(jobs.map(persistActiveRouteOwners), 1, () => 1);
         const routes = owners.pathScopedRoutes(slug);
         expect(routes.map(({ path }) => path).sort()).toEqual(expected);
         expect(routes.map(({ job }) => job.id).sort()).toEqual([
@@ -309,7 +317,7 @@ describe('expired slice overflow', () => {
       const overflow = new ExpiredSliceOverflow<typeof agExact>();
       const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
       try {
-        owners.add(jobs, 1, () => 1);
+        owners.add(jobs.map(persistActiveRouteOwners), 1, () => 1);
         const routes = owners.pathScopedRoutes(slug);
         expect(routes.map(({ path }) => path).sort()).toEqual([
           ...allLocaleRoutePaths('AG', slug), tiPath,
@@ -341,7 +349,7 @@ describe('expired slice overflow', () => {
     const overflow = new ExpiredSliceOverflow<typeof record>();
     try {
       const owners = new ExpiredArchiveOwnerIndex(new Map<string, typeof record>(), overflow, (value) => value === slug);
-      owners.add([record], Infinity, () => 1);
+      owners.add([persistActiveRouteOwners(record)], Infinity, () => 1);
       const routes = owners.pathScopedRoutes(slug);
       expect(routes.map(({ path }) => path).sort()).toEqual([
         ...allLocaleRoutePaths('AG', slug),
@@ -375,8 +383,10 @@ describe('expired slice overflow', () => {
       canton: 'AG',
       routeOwners: routeOwners ?? [],
     });
-    const prior = makeRecord('distinct-ag-posting');
-    const incoming = makeRecord('distinct-ag-ti-posting', [{ locale: 'it', slug, path: `/${tiPath}`, canton: 'TI' }]);
+    const prior = persistActiveRouteOwners(makeRecord('distinct-ag-posting'));
+    const incoming = persistActiveRouteOwners(makeRecord(
+      'distinct-ag-ti-posting', [{ locale: 'it', slug, path: `/${tiPath}`, canton: 'TI' }],
+    ));
 
     for (const jobs of [[prior, incoming], [incoming, prior]]) {
       const primary = new Map<string, typeof incoming>();
@@ -401,7 +411,7 @@ describe('expired slice overflow', () => {
     const slug = 'role-example-buchs';
     const agPath = buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, '');
     const tiPath = buildCanonicalJobDetailPath('it', 'TI', slug).replace(/^\/+|\/+$/g, '');
-    const prior = {
+    const prior = persistActiveRouteOwners({
       id: 'previous-ag-posting',
       url: 'https://example.test/jobs/previous-ag-posting',
       slug: 'different-current-role-buchs',
@@ -411,8 +421,8 @@ describe('expired slice overflow', () => {
       location: 'Buchs',
       canton: 'AG',
       routeOwners: [],
-    };
-    const incoming = {
+    });
+    const incoming = persistActiveRouteOwners({
       id: 'exact-ag-ti-posting',
       url: 'https://example.test/jobs/exact-ag-ti-posting',
       slug,
@@ -421,7 +431,7 @@ describe('expired slice overflow', () => {
       location: 'Buchs',
       canton: 'AG',
       routeOwners: [{ locale: 'it', slug, path: `/${tiPath}`, canton: 'TI' }],
-    };
+    });
 
     for (const jobs of [[prior, incoming], [incoming, prior]]) {
       const primary = new Map<string, typeof incoming>();
@@ -446,7 +456,7 @@ describe('expired slice overflow', () => {
     const slug = 'role-example-buchs';
     const agPath = buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, '');
     const tiPath = buildCanonicalJobDetailPath('it', 'TI', slug).replace(/^\/+|\/+$/g, '');
-    const exact = {
+    const exact = persistActiveRouteOwners({
       id: 'exact-ag-ti-owner',
       url: 'https://example.test/jobs/exact-ag-ti-owner',
       slug,
@@ -455,7 +465,7 @@ describe('expired slice overflow', () => {
       location: 'Buchs',
       canton: 'AG',
       routeOwners: [{ locale: 'it', slug, path: '/' + tiPath, canton: 'TI' }],
-    };
+    });
     const unresolvedAlias = {
       id: 'unresolved-historical-owner',
       url: 'https://example.test/jobs/unresolved-historical-owner',
@@ -487,7 +497,7 @@ describe('expired slice overflow', () => {
     const slug = 'role-example-buchs';
     const agPath = buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, '');
     const tiPath = buildCanonicalJobDetailPath('it', 'TI', slug).replace(/^\/+|\/+$/g, '');
-    const exact = {
+    const exact = persistActiveRouteOwners({
       id: 'exact-ag-ti-owner',
       url: 'https://example.test/jobs/exact-ag-ti-owner',
       slug,
@@ -496,7 +506,7 @@ describe('expired slice overflow', () => {
       location: 'Buchs',
       canton: 'AG',
       routeOwners: [{ locale: 'it', slug, path: '/' + tiPath, canton: 'TI' }],
-    };
+    });
     const unresolvedExact = {
       id: 'unresolved-exact-owner',
       url: 'https://example.test/jobs/unresolved-exact-owner',
@@ -528,7 +538,7 @@ describe('expired slice overflow', () => {
     const agPath = buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, '');
     const tiPath = buildCanonicalJobDetailPath('it', 'TI', slug).replace(/^\/+|\/+$/g, '');
     const sgPath = buildCanonicalJobDetailPath('it', 'SG', slug).replace(/^\/+|\/+$/g, '');
-    const initial = {
+    const initial = persistActiveRouteOwners({
       id: 'initial-ag-ti-owner',
       url: 'https://example.test/jobs/initial-ag-ti-owner',
       slug,
@@ -537,7 +547,7 @@ describe('expired slice overflow', () => {
       location: 'Buchs',
       canton: 'AG',
       routeOwners: [{ locale: 'it', slug, path: '/' + tiPath, canton: 'TI' }],
-    };
+    });
     const unresolved = {
       id: 'unresolved-exact-owner',
       url: 'https://example.test/jobs/unresolved-exact-owner',
@@ -548,7 +558,7 @@ describe('expired slice overflow', () => {
       canton: 'ZZ',
       routeOwners: [],
     };
-    const later = {
+    const later = persistActiveRouteOwners({
       id: 'later-sg-owner',
       url: 'https://example.test/jobs/later-sg-owner',
       slug,
@@ -557,7 +567,7 @@ describe('expired slice overflow', () => {
       location: 'Buchs',
       canton: 'SG',
       routeOwners: [],
-    };
+    });
     const overflow = new ExpiredSliceOverflow<typeof initial>();
     const owners = new ExpiredArchiveOwnerIndex(new Map<string, typeof initial>(), overflow, (candidate) => candidate === slug);
     try {
@@ -608,8 +618,8 @@ describe('expired slice overflow', () => {
       title: 'Role in Buchs',
       location: 'Buchs',
     };
-    const ag = { ...common, canton: 'AG' };
-    const sg = { ...common, canton: 'SG' };
+    const ag = persistActiveRouteOwners({ ...common, canton: 'AG' });
+    const sg = persistActiveRouteOwners({ ...common, canton: 'SG' });
     const primary = new Map<string, typeof ag>();
     const overflow = new ExpiredSliceOverflow<typeof ag>();
     const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);

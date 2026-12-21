@@ -10,10 +10,11 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { collapseBackfillArchiveCandidates, processSlice } from '../scripts/backfill-expired-from-history.mjs';
-import { carryReplacedExpiredEntry, localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
+import { buildExpiredEntry, carryReplacedExpiredEntry, localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
 import {
   jobDetailOwnershipPathsFor,
   jobDetailOwnershipRouteClaimsFor,
+  preserveActiveRouteOwnersInExpiredEntry,
 } from '../scripts/lib/published-slug-stability.mjs';
 
 type Row = Record<string, any>;
@@ -348,9 +349,15 @@ describe('history backfill: one listing URL for successive postings', () => {
   const onListing = (id: string, slug: string, extra: Row = {}) => (
     activeJob(id, slug, 0, { url: listing, title: `Posting ${id}`, ...extra })
   );
-  const listingRecord = (slug: string, extra: Row = {}) => (
-    record(slug, 0, { sourceIdentity: `url:${listing}`, ...extra })
-  );
+  const listingRecord = (slug: string, extra: Row = {}) => {
+    const active = record(slug, 0, { sourceIdentity: `url:${listing}`, ...extra });
+    const expired = buildExpiredEntry(active);
+    preserveActiveRouteOwnersInExpiredEntry(expired, active);
+    return {
+      ...active,
+      routeOwners: expired.routeOwners || [],
+    };
+  };
   const routesBySlug = (rows: Row[]) => Object.fromEntries(
     rows.filter((row) => row.slug !== 'custode-airolo')
       .map((row) => [row.slug, [...routesOf([row])].sort()]),
