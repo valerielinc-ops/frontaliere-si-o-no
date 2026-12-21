@@ -107,4 +107,22 @@ describe('recorded expired route ownership', () => {
     expect(verifiedExpiredArchiveRoute({ ...job, location: 'Neuchâtel / Bern' }, job.slug, 'it')).toBe(false);
     expect(verifiedExpiredArchiveRoute({ ...job, addressLocality: 'Bern' }, job.slug, 'it')).toBe(false);
   });
+
+  it('recognizes historical employer suffixes without the legal form', () => {
+    const validAlias = 'polymechaniker-8211-cnc-zurich-zurich-fachkraft-ch';
+    const wrongCityAlias = 'polymechaniker-8211-cnc-bern-fachkraft-ch';
+    const archived = {
+      slug: 'polymechaniker-cnc-fachkraft-ch-gmbh-zurich',
+      title: 'Polymechaniker CNC',
+      company: 'fachkraft.ch GmbH',
+      companyKey: 'fachkraft',
+      location: 'Zürich, Zürich',
+      addressLocality: 'Zürich',
+      canton: 'ZH',
+      previousSlugsByLocale: { it: [validAlias, wrongCityAlias] },
+    };
+
+    expect(verifiedExpiredArchiveRoute(archived, validAlias, 'it')).toBe(true);
+    expect(verifiedExpiredArchiveRoute(archived, wrongCityAlias, 'it')).toBe(false);
+  });
 });
