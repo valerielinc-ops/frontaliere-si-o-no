@@ -4,10 +4,7 @@
     "slug": "initiativbewerbung-hilcona-basel",
     "title": "Initiativbewerbung",
     "titleByLocale": {
-      "it": "Applicazione d'iniziativa",
-      "en": "Own-initiative application",
-      "de": "Initiativbewerbung",
-      "fr": "Demande d'initiative"
+      "de": "Initiativbewerbung"
     },
     "company": "Bell Schweiz AG",
     "companyKey": "hilcona",
@@ -15,34 +12,24 @@
     "canton": "BS",
     "addressLocality": "Basel",
     "descriptionByLocale": {
-      "it": "$ Test 1\n\n• Tipo di contratto: Perpetuo\n• Pensum: 10% - 100%\n• Lavoro: da ora in poi\n• Lingua: Tedesco\n• Ubicazione: Bell Schweiz AG, Hagenaustrasse 3 4056 Basilea\n\nCompiti:\n• Prova 2\n\nRequisiti\n• Prova 3\n\nQuesto è ciò che offriamo:\n• Mobilità: Approfittate del nostro contributo alla mobilità rispettosa dell'ambiente, della connessione comoda ai trasporti pubblici e dell'abbonamento generale gratuito alle FFS (GA) o dell'acquisizione dell'abbonamento annuale D-Ticket JugendBW e del parcheggio sufficiente nel parcheggio",
-      "en": "$ Test 1\n\n• Contract type: Perpetual\n• Pensum: 10% - 100%\n• Job: from now on\n• Language: German\n• Location: Bell Schweiz AG, Hagenaustrasse 3 4056 Basel\n\nTasks:\n• Test 2\n\nRequirements\n• Test 3\n\nThis is what we offer:\n• Mobility: Benefit from our contribution to environmentally friendly mobility, convenient connection to public transport and free SBB general subscription (GA) or the takeover of the annual subscription D-Ticket JugendBW as well as sufficient parking in the car park",
-      "de": "$ Test 1\n\n• Vertragsart: Unbefristet\n• Pensum: 10% - 100%\n• Stellenantritt: ab Sofort\n• Sprache: Deutsch\n• Arbeitsort: Bell Schweiz AG, Hagenaustrasse 3 4056 Basel\n\nAufgaben:\n• Test 2\n\nAnforderungen:\n• Test 3\n\nDas bieten wir:\n• Mobilität: Profitiere von unserem Beitrag zur umweltfreundlichen Mobilität, bequemer Anbindung an den ÖV und kostenlosen SBB-Generalabonnement (GA) oder die Übernahme Jahresabo D-Ticket JugendBW sowie ausreichenden Parkmöglichkeiten im Parkhaus",
-      "fr": "Essai 1\n\n• Type de contrat: Perpétuel\n• Pensum: 10% - 100%\n• Emploi: désormais\n• Langue: allemand\n• Lieu: Bell Schweiz AG, Hagenaustrasse 3 4056 Bâle\n\nTâches :\n• Essai 2\n\nExigences\n• Essai 3\n\nVoici ce que nous offrons :\n• Mobilité: Bénéficiez de notre contribution à la mobilité respectueuse de l'environnement, d'une connexion pratique aux transports en commun et d'un abonnement général gratuit aux CFF (GA) ou de la reprise de l'abonnement annuel D-Ticket JugendBW ainsi que d'un stationnement suffisant dans le parking"
+      "de": "$ Test 1\n\n• Vertragsart: Unbefristet\n• Pensum: 10% - 100%\n• Stellenantritt: ab Sofort\n• Sprache: Deutsch\n• Arbeitsort: Bell Schweiz AG, Hagenaustrasse 3 4056 Basel\n\nAufgaben:\n• Test 2\n\nAnforderungen:\n• Test 3\n\nDas bieten wir:\n• Mobilität: Profitiere von unserem Beitrag zur umweltfreundlichen Mobilität, bequemer Anbindung an den ÖV und kostenlosen SBB-Generalabonnement (GA) oder die Übernahme Jahresabo D-Ticket JugendBW sowie ausreichenden Parkmöglichkeiten im Parkhaus"
     },
     "slugByLocale": {
-      "it": "applicazione-d-iniziativa-bell-schweiz-ag-basel",
-      "en": "own-initiative-application-bell-schweiz-ag-basel",
-      "de": "initiativbewerbung-hilcona-basel",
-      "fr": "demande-d-initiative-bell-schweiz-ag-basel"
+      "de": "initiativbewerbung-hilcona-basel"
     },
     "sector": "",
-    "expiredAt": "2026-12-21T09:50:32.059Z",
-    "previousSlugs": [
-      "initiativbewerbung-hilcona-basel",
-      "initiativbewerbung-bell-schweiz-ag-basel",
-      "applicazione-d-iniziativa-bell-schweiz-ag-basel"
-    ],
+    "expiredAt": "2026-12-21T22:00:45.335Z",
     "previousSlugsByLocale": {
       "it": [
-        "initiativbewerbung-hilcona-basel",
-        "initiativbewerbung-bell-schweiz-ag-basel",
-        "applicazione-d-iniziativa-bell-schweiz-ag-basel"
+        "applicazione-d-iniziativa-bell-schweiz-ag-basel",
+        "initiativbewerbung-bell-schweiz-ag-basel"
       ],
       "en": [
+        "own-initiative-application-bell-schweiz-ag-basel",
         "initiativbewerbung-bell-schweiz-ag-basel"
       ],
       "fr": [
+        "demande-d-initiative-bell-schweiz-ag-basel",
         "initiativbewerbung-bell-schweiz-ag-basel"
       ]
     },
@@ -50,7 +37,21 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://career.bellfoodgroup.com/de/stelle/initiativbewerbung-2212",
-    "firstSeenAt": "2026-09-29T21:18:16.260Z"
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "initiativbewerbung-hilcona-basel",
+        "path": "/cerca-lavoro-ticino/initiativbewerbung-hilcona-basel",
+        "canton": "TI"
+      }
+    ],
+    "firstSeenAt": "2026-09-29T21:18:16.260Z",
+    "previousSlugs": [
+      "initiativbewerbung-bell-schweiz-ag-basel",
+      "applicazione-d-iniziativa-bell-schweiz-ag-basel",
+      "own-initiative-application-bell-schweiz-ag-basel",
+      "demande-d-initiative-bell-schweiz-ag-basel"
+    ]
   },
   {
     "id": "hilcona-6c81ef90763f",
