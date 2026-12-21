@@ -1,7 +1,7 @@
 {
   "key": "climeworks",
   "label": "Climeworks",
-  "generatedAt": "2026-12-20T22:00:12.680Z",
+  "generatedAt": "2026-12-21T10:04:40.030Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 17805,
-  "avgDurationMs": 17805,
+  "durationMs": 4640,
+  "avgDurationMs": 4640,
   "durationHistory": [
-    17805
+    4640
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://climeworks.recruitee.com/o/principal-design-engineer-mechanical-equipment-80-100-101",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:59:52.661Z",
+      "crawledAt": "2026-12-21T10:04:34.946Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -62,7 +62,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:59:52.661Z",
+      "validThrough": "2027-01-20T10:04:34.946Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -84,7 +84,7 @@
       "url": "https://climeworks.recruitee.com/o/intern-in-carbon-dioxide-removals-cdr-verification-80-100",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:59:52.653Z",
+      "crawledAt": "2026-12-21T10:04:34.943Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -108,7 +108,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:59:52.653Z",
+      "validThrough": "2027-03-18T10:04:34.943Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://climeworks.recruitee.com/o/procurement-intern-80-100",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:59:52.640Z",
+      "crawledAt": "2026-12-21T10:04:34.940Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -154,7 +154,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:59:52.640Z",
+      "validThrough": "2027-03-18T10:04:34.940Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -176,7 +176,7 @@
       "url": "https://climeworks.recruitee.com/o/intern-in-data-and-ai-products-80-100",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:59:52.627Z",
+      "crawledAt": "2026-12-21T10:04:34.937Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -200,7 +200,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:59:52.627Z",
+      "validThrough": "2027-03-18T10:04:34.937Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -211,5 +211,5 @@
       }
     }
   ],
-  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }
