@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { BASE_URL } from '../build-plugins/constants';
 import { jsToJson } from '../build-plugins/shared/jsToJson';
+import { FISCAL_PARAMS_UPDATED_AT } from '../services/contentDates';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 
 /**
@@ -382,6 +383,25 @@ describe('seo source files parse contract (real files)', () => {
       if (m) offenders.push(`${cp}: spreads ${m[0]} — this file is regex-parsed, not imported`);
     }
     expect(offenders, offenders.join('\n')).toEqual([]);
+  });
+
+  it('uses the fiscal model date in both static and SPA simulation metadata', () => {
+    const src = readFileSync(path.resolve(ROOT, 'services', 'seo', 'seo-pages.ts'), 'utf-8');
+    const spaEntry = SEO_PAGES_METADATA.newFrontierTaxSim;
+    const source = parseEntries(src).get(spaEntry.canonicalPath!)?.sd ?? '';
+    const staticNodes = JSON.parse(jsToJson(source, {
+      baseUrl: BASE_URL,
+      buildDateIso: '2026-01-01T00:00:00.000Z',
+    })) as Array<Record<string, unknown>>;
+
+    expect(staticNodes).toContainEqual(expect.objectContaining({
+      '@type': 'WebPage',
+      dateModified: FISCAL_PARAMS_UPDATED_AT,
+    }));
+    expect(spaEntry.structuredData).toContainEqual(expect.objectContaining({
+      '@type': 'WebPage',
+      dateModified: FISCAL_PARAMS_UPDATED_AT,
+    }));
   });
 
   it('/supporto/ and /metodologia/ structuredData parse to their declared @type', () => {

@@ -7,6 +7,7 @@
 // BUILD PLUGINS: vite.config.ts staticPagesPlugin and llmsTxtPlugin regex-parse
 // this file at build time. Keep the same format as other seo-*.ts entries.
 
+import { FISCAL_PARAMS_UPDATED_AT } from '../contentDates';
 import type { SEOMetadata } from '../seoService';
 import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from './exchangeRateMeta';
 import { authorSeoPageEntries } from './authorProfileMetadata';
@@ -1047,7 +1048,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "applicationCategory": "FinanceApplication",
  "operatingSystem": "Web",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
- "dateModified": "2026-12-06T00:00:00+01:00",
+ "dateModified": FISCAL_PARAMS_UPDATED_AT,
  "provider": {
  "@type": "Organization",
  "name": "Frontaliere Ticino",
