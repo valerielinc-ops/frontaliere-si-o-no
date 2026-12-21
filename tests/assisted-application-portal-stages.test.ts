@@ -10,6 +10,25 @@ const receiptUrl = `${origin}/Careers/ApplicationComplete?jobId=42`;
 const known = { nextButtons: [], finalButtons: [] };
 const job = { title: 'Infrastructure Strategy Manager' };
 const instructions = 'Please review the information below. Once you have reviewed, please select Submit to finalise your application.';
+const workdaySingleSubmitFixture = (url: string, applyUrl: string) => {
+  const submitAction = `${applyUrl}/applyManually?view=submit`;
+  const submit = {
+    id: 'submit-control', text: 'Submit application', formId: 'application', frame: 0, disabled: false,
+    formInstance: 'form-instance-1', documentInstance: 'document-instance-1', controlInstance: 'control-instance-1',
+    frameUrl: url, pageUrl: url, formAction: submitAction, submitterFormAction: submitAction,
+    formMethod: 'post', submitterFormMethod: 'post', formTarget: '', submitterFormTarget: '',
+  };
+  return {
+    url,
+    text: 'Application details',
+    fields: [
+      { label: 'Given Name(s)*', inputType: 'text', formId: 'application', frame: 0 },
+      { label: 'Family Name*', inputType: 'text', formId: 'application', frame: 0 },
+      { label: 'Email Address*', inputType: 'email', formId: 'application', frame: 0 },
+    ],
+    buttons: [submit],
+  };
+};
 const profile = {
   url: profileUrl, fields: [], text: 'Thank you for your interest. Since you have already submitted your personal information, the application process will be simpler.',
   buttons: [{ id: 'continue', text: 'Apply', href: reviewUrl }, { text: 'My profile' }],
@@ -514,6 +533,106 @@ describe('application stage ownership', () => {
     })).toMatchObject({
       submit: readOnlySummaryButton, next: null, stage: { workdayStepFinalReviewSubmission: true },
     });
+  });
+
+  it.each([
+    ['explicit form view', '?view=form'],
+    ['query-free routeAccounts return', ''],
+  ])('proves an owned single-submit Workday form with entry and final guard evidence: %s', (_name, search) => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const url = `${applyUrl}/applyManually${search}`;
+    const snapshot = workdaySingleSubmitFixture(url, applyUrl);
+    const options = { applicationEntryProven: true, finalSubmitGuardProven: true };
+
+    expect(applicationStage(snapshot, { applyUrl, postingUrl, url, ...options }))
+      .toMatchObject({ kind: 'unknown_apply', workdaySingleSubmitCandidate: true });
+    const proof = workdayApplicationStepProof(snapshot, { url, applyUrl, postingUrl, ...options });
+    expect(proof).toMatchObject({ version: 2, uiState: search, routeIdentityKey: expect.any(String) });
+    expect(applicationStage(snapshot, {
+      applyUrl, postingUrl, url, ...options, workdayStepContinuity: proof,
+    })).toMatchObject({ kind: 'form', workdayStepFinalSubmission: true, control: snapshot.buttons[0] });
+    expect(pageControls(snapshot.buttons, known, url, {
+      snapshot, applyUrl, postingUrl, ...options, workdayStepContinuity: proof,
+    })).toMatchObject({ submit: snapshot.buttons[0], next: null, stage: { workdayStepFinalSubmission: true } });
+  });
+
+  it.each([
+    ['application entry is not proven', { applicationEntryProven: false, finalSubmitGuardProven: true }],
+    ['final-submit guard is missing', { applicationEntryProven: true, finalSubmitGuardProven: false }],
+  ])('keeps a single-submit Workday form unknown when %s', (_name, options) => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const url = `${applyUrl}/applyManually?view=form`;
+    const snapshot = workdaySingleSubmitFixture(url, applyUrl);
+
+    expect(workdayApplicationStepProof(snapshot, { url, applyUrl, postingUrl, ...options })).toBeNull();
+    expect(applicationStage(snapshot, { url, applyUrl, postingUrl, ...options }))
+      .toMatchObject({ kind: 'unknown_apply', workdaySingleSubmitCandidate: true });
+    expect(pageControls(snapshot.buttons, known, url, { snapshot, applyUrl, postingUrl, ...options }))
+      .toMatchObject({ submit: null, next: null, stage: { kind: 'unknown_apply' } });
+  });
+
+  it.each([
+    ['other requisition', 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-67890/apply/applyManually?view=form'],
+    ['other tenant', 'https://other.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345/apply/applyManually?view=form'],
+    ['unproven query state', 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345/apply/applyManually?extra=1&view=form'],
+  ])('rejects a single-submit Workday route for %s', (_name, url) => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const snapshot = workdaySingleSubmitFixture(url, applyUrl);
+
+    expect(workdayApplicationStepProof(snapshot, {
+      url, applyUrl, postingUrl, applicationEntryProven: true, finalSubmitGuardProven: true,
+    })).toBeNull();
+  });
+
+  it.each([
+    ['document replaced', { button: { documentInstance: 'document-instance-2' } }],
+    ['form replaced', { button: { formInstance: 'form-instance-2' } }],
+    ['submit control replaced', { button: { controlInstance: 'control-instance-2' } }],
+    ['frame changed', { button: { frame: 1 } }],
+    ['applicant fields moved to another form', { field: { formId: 'other-form' } }],
+    ['UI query changed', { url: '?view=other' }],
+  ])('fails closed after single-submit proof when the %s', (_name, mutation) => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const url = `${applyUrl}/applyManually?view=form`;
+    const snapshot = workdaySingleSubmitFixture(url, applyUrl);
+    const proof = workdayApplicationStepProof(snapshot, {
+      url, applyUrl, postingUrl, applicationEntryProven: true, finalSubmitGuardProven: true,
+    });
+    const laterUrl = mutation.url ? `${applyUrl}/applyManually${mutation.url}` : url;
+    const later = {
+      ...snapshot,
+      url: laterUrl,
+      fields: snapshot.fields.map(field => ({ ...field, ...mutation.field })),
+      buttons: snapshot.buttons.map(button => ({ ...button, ...mutation.button, frameUrl: laterUrl, pageUrl: laterUrl })),
+    };
+    const stage = applicationStage(later, {
+      applyUrl, postingUrl, url: laterUrl, applicationEntryProven: true,
+      finalSubmitGuardProven: true, workdayStepContinuity: proof,
+    });
+
+    expect(stage).toMatchObject({ kind: 'unknown_apply', workdayStepContinuityFailed: true });
+    expect(pageControls(later.buttons, known, laterUrl, {
+      snapshot: later, applyUrl, postingUrl, applicationEntryProven: true,
+      finalSubmitGuardProven: true, workdayStepContinuity: proof,
+    })).toMatchObject({ submit: null, next: null, stage: { workdayStepContinuityFailed: true } });
+  });
+
+  it('keeps a mixed Next plus Submit Workday form ambiguous', () => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const url = `${applyUrl}/applyManually?view=form`;
+    const snapshot = workdaySingleSubmitFixture(url, applyUrl);
+    snapshot.buttons.push({ ...snapshot.buttons[0], id: 'next-control', text: 'Save and Continue' });
+
+    expect(workdayApplicationStepProof(snapshot, {
+      url, applyUrl, postingUrl, applicationEntryProven: true, finalSubmitGuardProven: true,
+    })).toBeNull();
+    expect(applicationStage(snapshot, { url, applyUrl, postingUrl }))
+      .toMatchObject({ kind: 'unknown_apply', workdayAmbiguousStepControl: true });
   });
 
   it.each([

@@ -4,7 +4,7 @@ import { avaturePortalDirectory, avaturePostingJobKey, sameAvaturePortal } from 
 import { isCvDocumentLabel } from './document-labels.mjs';
 import { brassRingActiveFields, brassRingPrivacyGateControl, sameBrassRingPostingAddress } from './brass-ring-route.mjs';
 import { concorsiTiAddress, concorsiTiRouteMatchesSelected } from './concorsi-ti-route.mjs';
-import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenantAccountRoute, isWorkdayTenantUrl, sameWorkdayJobRoute, sameWorkdaySite, workdayCompletedApplicationRoute, workdayJobRoute } from './workday-route.mjs';
+import { isWorkdayApplicationFrameBound, isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenantAccountRoute, isWorkdayTenantUrl, sameWorkdayJobRoute, sameWorkdaySite, workdayCompletedApplicationRoute, workdayJobRoute } from './workday-route.mjs';
 import { authPageKind, codeField } from './account.mjs';
 import { POSTING_BINDING_STATUS, resolvePostingBinding, samePostingRouteAddress } from './posting-binding.mjs';
 import { CONFIRM_RE, NEXT_RE, REFUSED_RE, SUBMIT_RE } from './fill.mjs';
@@ -262,6 +262,57 @@ function workdayApplicationFormOwnerKey(control) {
   return frame === null || !formId ? '' : `${frame}\u0000${formId}`;
 }
 
+const WORKDAY_GIVEN_NAME_RE = /^(?:given\s+name(?:\s*\(s\))?|first\s+name|forename|vorname|pr[ée]nom|nome)(?:\b|[＊*]|\s|$)/iu;
+const WORKDAY_FAMILY_NAME_RE = /^(?:family\s+name|last\s+name|surname|nachname|nom(?:\s+de\s+famille)?|cognome)(?:\b|[＊*]|\s|$)/iu;
+const WORKDAY_EMAIL_RE = /^(?:e-?mail|email|adresse\s+e-?mail|indirizzo\s+e-?mail)\b/iu;
+
+function workdayRequisitionIdentityKey(value) {
+  const route = workdayJobRoute(value);
+  return route ? JSON.stringify([route.origin, route.basePath]) : '';
+}
+
+function workdaySubmitOnlyUiState(value) {
+  const route = workdayJobRoute(value);
+  return route && ['', '?view=form'].includes(route.search) ? route.search : null;
+}
+
+function workdaySubmitOnlyApplicantFields(fields) {
+  const labels = fields.map(field => applicantIdentityLabel(field?.label || field?.name || ''));
+  return labels.some(label => WORKDAY_GIVEN_NAME_RE.test(label))
+    && labels.some(label => WORKDAY_FAMILY_NAME_RE.test(label))
+    && fields.some((field, index) => field?.inputType === 'email' || WORKDAY_EMAIL_RE.test(labels[index]));
+}
+
+function workdaySubmitOnlyControlBinding(control, { url, applyUrl } = {}) {
+  const formKey = workdayApplicationFormOwnerKey(control);
+  const frameUrl = typeof control?.frameUrl === 'string' ? control.frameUrl : '';
+  const pageUrl = typeof control?.pageUrl === 'string' ? control.pageUrl : '';
+  const documentInstance = typeof control?.documentInstance === 'string' ? control.documentInstance : '';
+  const controlInstance = typeof control?.controlInstance === 'string' ? control.controlInstance : '';
+  const formInstance = typeof control?.formInstance === 'string' ? control.formInstance : '';
+  const formAction = typeof control?.formAction === 'string' ? control.formAction : '';
+  const submitterFormAction = typeof control?.submitterFormAction === 'string'
+    ? control.submitterFormAction : '';
+  const target = String(control?.formTarget || '').toLowerCase();
+  const submitterTarget = String(control?.submitterFormTarget || '').toLowerCase();
+  if (!formKey || !frameUrl || pageUrl !== url || !documentInstance || !controlInstance || !formInstance
+    || !isWorkdayApplicationFrameBound(frameUrl, url, applyUrl)
+    || String(control?.formMethod || '').toLowerCase() !== 'post'
+    || String(control?.submitterFormMethod || '').toLowerCase() !== 'post'
+    || !['', '_self'].includes(target) || !['', '_self'].includes(submitterTarget)
+    || !isWorkdayApplicationRouteBound(formAction, applyUrl)
+    || !isWorkdayApplicationRouteBound(submitterFormAction, applyUrl)) return null;
+  return { formKey, frameUrl, pageUrl, documentInstance, controlInstance, formInstance, formAction, submitterFormAction };
+}
+
+function sameWorkdaySubmitOnlyControl(control, binding) {
+  return Boolean(binding && workdayApplicationFormOwnerKey(control) === binding.formKey
+    && control?.frameUrl === binding.frameUrl && control?.pageUrl === binding.pageUrl
+    && control?.documentInstance === binding.documentInstance
+    && control?.controlInstance === binding.controlInstance && control?.formInstance === binding.formInstance
+    && control?.formAction === binding.formAction && control?.submitterFormAction === binding.submitterFormAction);
+}
+
 export function workdayRouteContinuityKey(value) {
   const route = workdayJobRoute(value);
   return route ? JSON.stringify([route.origin, route.basePath, route.search]) : '';
@@ -278,6 +329,8 @@ function workdayApplicationFormSurface(snapshot, {
   postingUrl = '',
   sourceProtocol = null,
   workdayStepContinuity = null,
+  applicationEntryProven = false,
+  finalSubmitGuardProven = false,
 } = {}) {
   if (!isWorkdayTenantUrl(url) || !isWorkdayApplicationRouteBound(url, applyUrl)) {
     return workdayStepContinuity ? { continuityFailed: true } : null;
@@ -304,6 +357,35 @@ function workdayApplicationFormSurface(snapshot, {
   const rawSubmitControls = actionControls.filter(({ intent }) => intent === 'submit').map(({ button }) => button);
   const nextControls = rawNextControls.filter(activeWorkdayStepControl);
   const submitControls = rawSubmitControls.filter(activeWorkdayStepControl);
+
+  if (workdayStepContinuity?.version === 2) {
+    const routeIdentityKey = workdayRequisitionIdentityKey(url);
+    const applyRouteIdentityKey = workdayRequisitionIdentityKey(applyUrl);
+    const postingRouteIdentityKey = workdayRequisitionIdentityKey(postingUrl);
+    const currentRouteKey = workdayRouteContinuityKey(url);
+    const applyRouteKey = workdayRouteContinuityKey(applyUrl);
+    const postingRouteKey = workdayRouteContinuityKey(postingUrl);
+    const uiState = workdaySubmitOnlyUiState(url);
+    const contextIsSame = routeIdentityKey !== ''
+      && routeIdentityKey === workdayStepContinuity.routeIdentityKey
+      && applyRouteIdentityKey === workdayStepContinuity.applyRouteIdentityKey
+      && postingRouteIdentityKey === workdayStepContinuity.postingRouteIdentityKey
+      && currentRouteKey === workdayStepContinuity.routeKey
+      && applyRouteKey === workdayStepContinuity.applyRouteKey
+      && postingRouteKey === workdayStepContinuity.postingRouteKey
+      && uiState !== null && uiState === workdayStepContinuity.uiState
+      && workdayStepContinuity.control?.formKey === workdayStepContinuity.formKey;
+    if (!contextIsSame || rawNextControls.length !== 0 || rawSubmitControls.length !== 1
+      || submitControls.length !== 1) return { continuityFailed: true };
+    const submitControl = submitControls[0];
+    const binding = workdaySubmitOnlyControlBinding(submitControl, { url, applyUrl });
+    if (!sameWorkdaySubmitOnlyControl(submitControl, workdayStepContinuity.control)
+      || !binding || binding.formKey !== workdayStepContinuity.formKey) return { continuityFailed: true };
+    const formFields = fields.filter(field => workdayApplicationFormOwnerKey(field) === binding.formKey);
+    return workdaySubmitOnlyApplicantFields(formFields)
+      ? { finalSubmission: true, control: submitControl }
+      : { continuityFailed: true };
+  }
 
   if (workdayStepContinuity) {
     const applyRouteKey = workdayRouteContinuityKey(applyUrl);
@@ -344,6 +426,25 @@ function workdayApplicationFormSurface(snapshot, {
   }
 
   if (rawNextControls.length > 0 && rawSubmitControls.length > 0) return { ambiguousStepControl: true };
+  if (rawNextControls.length === 0 && rawSubmitControls.length > 0) {
+    if (rawSubmitControls.length !== 1 || submitControls.length !== 1) return { ambiguousStepControl: true };
+    const submitControl = submitControls[0];
+    const formKey = workdayApplicationFormOwnerKey(submitControl);
+    const formFields = formKey ? fields.filter(field => workdayApplicationFormOwnerKey(field) === formKey) : [];
+    const routeIdentityKey = workdayRequisitionIdentityKey(url);
+    const applyRouteIdentityKey = workdayRequisitionIdentityKey(applyUrl);
+    const postingRouteIdentityKey = workdayRequisitionIdentityKey(postingUrl);
+    const uiState = workdaySubmitOnlyUiState(url);
+    const control = workdaySubmitOnlyControlBinding(submitControl, { url, applyUrl });
+    const routeIdentityBound = routeIdentityKey !== ''
+      && routeIdentityKey === applyRouteIdentityKey
+      && routeIdentityKey === postingRouteIdentityKey
+      && selectedWorkdayPostingMatches(postingUrl, currentRoute);
+    const initialSingleSubmit = applicationEntryProven === true && finalSubmitGuardProven === true
+      && routeIdentityBound && uiState !== null && control?.formKey === formKey
+      && workdaySubmitOnlyApplicantFields(formFields);
+    return { singleSubmitCandidate: true, ...(initialSingleSubmit ? { initialSingleSubmit: true, control, uiState } : {}) };
+  }
   if (rawNextControls.length !== 1 || rawSubmitControls.length !== 0 || nextControls.length !== 1) return null;
   const nextKey = workdayApplicationFormOwnerKey(nextControls[0]);
   // An unowned control cannot borrow identity/contact evidence from every
@@ -368,8 +469,38 @@ function workdayApplicationFormSurface(snapshot, {
  * for the same selected posting. The proof is in-memory runner state; it never
  * derives ownership from page copy or from a different frame/form.
  */
-export function workdayApplicationStepProof(snapshot, { url = snapshot?.url, applyUrl = '', postingUrl = '' } = {}) {
-  const surface = workdayApplicationFormSurface(snapshot, { url, applyUrl, postingUrl });
+export function workdayApplicationStepProof(snapshot, {
+  url = snapshot?.url,
+  applyUrl = '',
+  postingUrl = '',
+  applicationEntryProven = false,
+  finalSubmitGuardProven = false,
+} = {}) {
+  const surface = workdayApplicationFormSurface(snapshot, {
+    url, applyUrl, postingUrl, applicationEntryProven, finalSubmitGuardProven,
+  });
+  if (surface?.initialSingleSubmit) {
+    const routeKey = workdayRouteContinuityKey(url);
+    const applyRouteKey = workdayRouteContinuityKey(applyUrl);
+    const postingRouteKey = workdayRouteContinuityKey(postingUrl);
+    const routeIdentityKey = workdayRequisitionIdentityKey(url);
+    const applyRouteIdentityKey = workdayRequisitionIdentityKey(applyUrl);
+    const postingRouteIdentityKey = workdayRequisitionIdentityKey(postingUrl);
+    if (!routeKey || !routeIdentityKey || routeIdentityKey !== applyRouteIdentityKey
+      || routeIdentityKey !== postingRouteIdentityKey || !postingRouteKey) return null;
+    return {
+      version: 2,
+      routeKey,
+      applyRouteKey,
+      postingRouteKey,
+      routeIdentityKey,
+      applyRouteIdentityKey,
+      postingRouteIdentityKey,
+      uiState: surface.uiState,
+      formKey: surface.control.formKey,
+      control: surface.control,
+    };
+  }
   if (!surface?.initial) return null;
   const routeKey = workdayRouteContinuityKey(url);
   const applyRouteKey = workdayRouteContinuityKey(applyUrl);
@@ -796,7 +927,8 @@ export function applicationReceipt(snapshot, { url = snapshot?.url, applyUrl, su
  *   url?: string, applyUrl?: string, submissionUrl?: string, postingUrl?: string,
  *   sourceProtocol?: any, postingEntry?: boolean, applicationEntryUrl?: string,
  *   applicationEntryProven?: boolean, workdayApplicationEntryProven?: boolean,
- *   workdayStepContinuity?: any, brassRingApplicationEntryProven?: boolean, job?: any
+ *   workdayStepContinuity?: any, finalSubmitGuardProven?: boolean,
+ *   brassRingApplicationEntryProven?: boolean, job?: any
  * }} [options]
  */
 export function applicationStage(snapshot, {
@@ -808,6 +940,7 @@ export function applicationStage(snapshot, {
   postingEntry = false,
   applicationEntryUrl = '',
   applicationEntryProven = false,
+  finalSubmitGuardProven = false,
   workdayApplicationEntryProven = false,
   workdayStepContinuity = null,
   brassRingApplicationEntryProven = false,
@@ -878,6 +1011,8 @@ export function applicationStage(snapshot, {
     postingUrl,
     sourceProtocol,
     workdayStepContinuity,
+    applicationEntryProven,
+    finalSubmitGuardProven,
   });
   if (workdayForm?.ambiguousStepControl) {
     return { kind: 'unknown_apply', prefinal: true, workdayAmbiguousStepControl: true };
@@ -896,6 +1031,9 @@ export function applicationStage(snapshot, {
   }
   const finalReview = Object.values(finalReviewStageChecks(snapshot, { url, applyUrl, sourceProtocol })).every(Boolean);
   if (finalReview) return { kind: 'final_review' };
+  if (workdayForm?.singleSubmitCandidate) {
+    return { kind: 'unknown_apply', prefinal: true, workdaySingleSubmitCandidate: true };
+  }
   const pending = NOT_SUBMITTED_APPLICATION_RE.test(text) || PROFILE_CONTINUATION_RE.test(text)
     || incompleteApplication(text) || BEFORE_SEND_RE.test(text);
   const applicationStart = workdayApplicationStartControl(snapshot, { url, applyUrl })

@@ -16271,6 +16271,7 @@ export async function submitViaPortal(ctx) {
       || earlierCvHeld(current.buttons, cvFileNames, keptCvUrls.has(page.url()));
     const snapshot = { ...current, text: await pageText(page), uploadedCv };
     const postingUrl = ctx.postingUrl || ctx.job?.jobRoomExternalUrl || ctx.job?.postingUrl || ctx.applyUrl;
+    const finalSubmitGuardProven = typeof ctx.onBeforeSubmit === 'function' || ctx.dryRun === true || ctx.preReadOnly === true;
     if (isWorkdayTenantUrl(ctx.applyUrl) && !workdayStepContinuity) {
       const initialStage = applicationStage(snapshot, {
         applyUrl: ctx.applyUrl,
@@ -16279,15 +16280,18 @@ export async function submitViaPortal(ctx) {
         postingEntry: enteredFromMatchingPosting,
         applicationEntryUrl,
         applicationEntryProven: enteredThroughApplicationEntry,
+        finalSubmitGuardProven,
         ...stageEntryProvenance(page.url()),
         job: ctx.job,
         url: page.url(),
       });
-      if (initialStage.kind === 'form') {
+      if (initialStage.kind === 'form' || initialStage.workdaySingleSubmitCandidate === true) {
         workdayStepContinuity = workdayApplicationStepProof(snapshot, {
           url: page.url(),
           applyUrl: ctx.applyUrl,
           postingUrl,
+          applicationEntryProven: enteredThroughApplicationEntry,
+          finalSubmitGuardProven,
         });
         if (!workdayStepContinuity) {
           return {
@@ -16304,6 +16308,7 @@ export async function submitViaPortal(ctx) {
           workdayStepContinuity,
           applicationEntryUrl,
           applicationEntryProven: enteredThroughApplicationEntry,
+          finalSubmitGuardProven,
           ...stageEntryProvenance(page.url()),
           job: ctx.job,
           url: page.url(),
@@ -17228,17 +17233,20 @@ export async function submitViaPortal(ctx) {
             postingEntry: enteredFromMatchingPosting,
             applicationEntryUrl,
             applicationEntryProven: enteredThroughApplicationEntry,
+            finalSubmitGuardProven: typeof ctx.onBeforeSubmit === 'function' || ctx.dryRun === true || ctx.preReadOnly === true,
             workdayStepContinuity,
             ...stageEntryProvenance(targetUrl),
             job: ctx.job,
             url: targetUrl,
           };
           let stage = applicationStage(stageSnapshot, stageOptions);
-          if (!workdayStepContinuity && stage.kind === 'form') {
+          if (!workdayStepContinuity && (stage.kind === 'form' || stage.workdaySingleSubmitCandidate === true)) {
             workdayStepContinuity = workdayApplicationStepProof(currentSnapshot, {
               url: targetUrl,
               applyUrl: ctx.applyUrl,
               postingUrl,
+              applicationEntryProven: enteredThroughApplicationEntry,
+              finalSubmitGuardProven: stageOptions.finalSubmitGuardProven,
             });
             if (!workdayStepContinuity) stage = { kind: 'unknown_apply', workdayStepContinuityFailed: true };
             else stage = applicationStage(stageSnapshot, { ...stageOptions, workdayStepContinuity });
@@ -17813,22 +17821,34 @@ export async function submitViaPortal(ctx) {
       const stageSnapshot = { ...snapshot, text: await pageText(page) };
       let currentStage = applicationStage(stageSnapshot, {
         applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl, sourceProtocol,
-        postingEntry: enteredFromMatchingPosting, workdayStepContinuity,
+        postingEntry: enteredFromMatchingPosting,
+        applicationEntryProven: enteredThroughApplicationEntry,
+        finalSubmitGuardProven: typeof ctx.onBeforeSubmit === 'function'
+          || ctx.dryRun === true || ctx.preReadOnly === true,
+        workdayStepContinuity,
         ...stageEntryProvenance(page.url()), job: ctx.job, url: page.url(),
       });
       const hasWorkdayStepControl = isWorkdayTenantUrl(ctx.applyUrl)
         && (snapshot.buttons || []).some(button => !button?.chrome
-          && NEXT_RE.test(String(button?.text || button?.label || button?.ariaLabel || '')));
-      if (!workdayStepContinuity && hasWorkdayStepControl) {
-        workdayStepContinuity = currentStage.kind === 'form'
-          ? workdayApplicationStepProof(snapshot, {
-            url: page.url(), applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl,
-          })
-          : null;
+          && workdayStepControlIntent(button) !== 'none');
+      if (!workdayStepContinuity && hasWorkdayStepControl
+        && (currentStage.kind === 'form' || currentStage.workdaySingleSubmitCandidate === true)) {
+        workdayStepContinuity = workdayApplicationStepProof(snapshot, {
+          url: page.url(),
+          applyUrl: ctx.applyUrl,
+          postingUrl: ctx.postingUrl || postingUrl,
+          applicationEntryProven: enteredThroughApplicationEntry,
+          finalSubmitGuardProven: typeof ctx.onBeforeSubmit === 'function'
+            || ctx.dryRun === true || ctx.preReadOnly === true,
+        });
         if (!workdayStepContinuity) return await handoff('application_stage_unknown');
         currentStage = applicationStage(stageSnapshot, {
           applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl, sourceProtocol,
-          postingEntry: enteredFromMatchingPosting, workdayStepContinuity,
+          postingEntry: enteredFromMatchingPosting,
+          applicationEntryProven: enteredThroughApplicationEntry,
+          finalSubmitGuardProven: typeof ctx.onBeforeSubmit === 'function'
+            || ctx.dryRun === true || ctx.preReadOnly === true,
+          workdayStepContinuity,
           ...stageEntryProvenance(page.url()), job: ctx.job, url: page.url(),
         });
       }
@@ -19205,7 +19225,8 @@ export async function submitViaPortal(ctx) {
       if (workdayUnresolvedWidgets.has(page)) return await handoff('portal_workday_widget_unresolved');
       const guardToken = randomUUID();
       const widgetLease = workdayWidgetLeases.get(page) || null;
-      const workdayFinalGuardRequired = widgetLease !== null && isWorkdayTenantUrl(ctx.applyUrl);
+      const workdayFinalGuardRequired = (widgetLease !== null || workdayStepContinuity?.version === 2)
+        && isWorkdayTenantUrl(ctx.applyUrl);
       if (workdayFinalGuardRequired && (!final.formId || !final.documentInstance
         || !final.controlInstance || !final.formInstance)) {
         evidence.finalFormGuardFailure = { reason: 'workday_final_control_identity_unbound' };
