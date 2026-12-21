@@ -1,9 +1,9 @@
 import { spawn } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { setTimeout as sleep } from 'node:timers/promises';
 import { fetch as undiciFetch } from 'undici';
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const GAP_MS = 2500;
 const RETRY_AFTER_CAP_MS = 60_000;
 const directory = process.env.PROSPECTIVE_THROTTLE_DIR
