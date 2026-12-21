@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ch",
-  "assembledAt": "2026-12-19T22:25:13.331Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T22:58:46.411Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "ch-9e72d8e76c62",
@@ -34,7 +34,7 @@
       "url": "https://ch.talent.com/view?id=554547064889945322",
       "source": "Global Sana Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:25:12.778Z",
+      "crawledAt": "2026-12-20T22:58:45.640Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T22:25:12.778Z",
+      "validThrough": "2027-01-19T22:58:45.640Z",
       "validThroughSource": "last-observed-window"
     },
     {

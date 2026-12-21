@@ -103,7 +103,8 @@ import {
  sortCategoryListingJobs,
 } from './shared/categoryListingInventory';
 import { buildSlimSeed } from './shared/slimJobIndex';
-import { isListingInventoryJob, normalizeListingIdentity, selectJobBoardInventory } from '../services/jobBoardInventory';
+import { normalizeListingIdentity, selectJobBoardInventory } from '../services/jobBoardInventory';
+import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
 import { iterateCompatPaths } from '../scripts/lib/compat-paths-store.mjs';
 import { readAllKnownJobSlugs, writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 import { getSafeDistPageTargets, isDistPathOverFilesystemLimits, isSafeDistPath } from './shared/distPathSafety';
@@ -170,6 +171,8 @@ import {
  isRetiredJobRoutePath,
  RETIRED_JOB_ROUTE_PATHS,
 } from '../scripts/lib/retired-job-postings.mjs';
+import { isFixtureSlug } from '../scripts/lib/fixture-data-filter.mjs';
+import { activeJobDetailInventoryExclusionReason } from './shared/activeJobDetailInventory.mjs';
 import { truncateCodeUnits } from './shared/safeTruncate';
 import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
 import { selectRelevantArticles, renderRelevantArticlesBlock } from './shared/relevantArticleLinks';
@@ -234,6 +237,17 @@ import {
  type PendingJobSitemapContentDiagnostic,
  NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ,
 } from './shared/activeJobSitemapEligibility';
+import {
+ canonicalLocaleHasSignal,
+ cleanItems,
+ firstItems,
+ loadActiveJobCanonicalOverrides,
+ normalizeText,
+ parseCanonicalSections,
+ readCanonicalByLocale,
+ resolveSourceBackedLocaleIndexabilitySignals,
+ splitIntoParagraphs,
+} from './shared/activeJobLocaleIndexabilityEvidence';
 import {
   ALTERNATE_LOCALES,
   buildExpiredSitemapClusterEntries,
@@ -413,6 +427,7 @@ import {
  assertSectorHubTablesComplete,
  type SectorHubKey,
 } from './jobSectorLanding';
+import { findSimilarSectorJobs, recoverLocalSectorJobs, renderSimilarSectorJobs } from './shared/cantonSectorFallback';
 import { HUB_SLUG_BY_LOCALE, SEO_HUB_RESERVED_SLUGS, hubSlugFor } from './seoHubsData';
 import { buildCantonHubArchiveNavigation, buildCantonHubEditorial, buildCantonRealDataBlock } from './shared/cantonHubEditorial';
 import { renderCantonJobListingGrid } from './shared/cantonJobListingGrid';
@@ -631,6 +646,16 @@ export const JOB_SEO_LOCALES = ACTIVE_JOB_PAGE_LOCALES;
 
 type JobSeoLocale = (typeof JOB_SEO_LOCALES)[number];
 type JobRouteTracking = Record<string, Partial<Record<JobSeoLocale, string>>>;
+type NormalizedListingRecord = JobInput & Record<string, unknown> & {
+ id: string;
+ slug: string;
+ currency?: string | null;
+ baseSalary?: {
+  currency?: unknown;
+  value?: { minValue?: unknown; maxValue?: unknown; currency?: unknown } | null;
+ } | null;
+ previousSlugs?: string[] | null;
+};
 const CURRENT_JOB_SLUG = 1 << JOB_SEO_LOCALES.length;
 const localeOwnerBit = (locale: JobSeoLocale): number => 1 << JOB_SEO_LOCALES.indexOf(locale);
 const normalizedRoutePath = (value: string): string => {
@@ -2133,6 +2158,7 @@ export interface JobsSeoPagesPluginOptions {
  fastLane?: boolean;
  /** Rebuild the full-build job sitemap allowlist without rendering pages. */
  fastLaneSitemapOnly?: boolean;
+ fastLaneRetryHubs?: readonly { path: string; canton: string; locale: CantonLocale }[];
 }
 
 export function readFinalWorkerSlugMap(distDir: string): ActiveJobSlugMapRow[] {
@@ -3308,42 +3334,24 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const allIndexablePageLocales = indexableLocalePageSet(localeList, () => true);
  const localizedSlug = localizedActiveJobSlug;
 
- // Fixture-data guard — drop test/dev seed records (e.g. "Fixture Corp SA")
- // before they enter the validJobs pipeline. Without this, a local jobs.json
- // fixture would persist its slug into all-known-job-slugs.json and feed the
- // expired-job soft-landing pipeline forever.
- // Mirrors scripts/lib/fixture-data-filter.mjs (kept inline so this build
- // plugin has no .mjs dependency at TypeScript compile time).
- const FIXTURE_SLUG_RE = /^fixture-|-fixture-corp-|-fixture-canonical-/i;
- const FIXTURE_ID_RE = /^fixture-/i;
- const FIXTURE_COMPANY_KEY_RE = /^fixture(?:-|$)/i;
- const FIXTURE_COMPANY_NAMES = new Set(['fixture corp sa', 'fixture corp']);
- const isFixtureJob = (j: any): boolean => {
- if (!j || typeof j !== 'object') return false;
- if (j.id && FIXTURE_ID_RE.test(String(j.id))) return true;
- if (j.companyKey && FIXTURE_COMPANY_KEY_RE.test(String(j.companyKey))) return true;
- if (j.company && FIXTURE_COMPANY_NAMES.has(String(j.company).trim().toLowerCase())) return true;
- if (j.slug && FIXTURE_SLUG_RE.test(String(j.slug))) return true;
- if (j.slugByLocale && typeof j.slugByLocale === 'object') {
- for (const v of Object.values(j.slugByLocale)) {
- if (v && FIXTURE_SLUG_RE.test(String(v))) return true;
- }
- }
- return false;
- };
- const isFixtureSlug = (s: string): boolean => !!s && FIXTURE_SLUG_RE.test(s);
+ // Shared active-detail input gate — retired sources, expired rows, fixture
+ // seeds, and records outside the visible listing inventory must not enter the
+ // validJobs pipeline or leak routes into the active-detail ownership graph.
  let fixtureCount = 0;
- let validJobs: any[] = [];
+ const activeCandidates: NormalizedListingRecord[] = [];
  for (const rawJob of iterateJsonArrayFile(jobsPath)) {
-  if (isRetiredJobPosting(rawJob)) continue;
-  if (isFixtureJob(rawJob)) {
+  const exclusionReason = activeJobDetailInventoryExclusionReason(rawJob);
+  if (exclusionReason === 'fixture') {
    fixtureCount++;
    continue;
   }
-  if (!isListingInventoryJob(rawJob)) continue;
+  if (exclusionReason !== null) continue;
   const normalized = normalizeListingIdentity(rawJob);
-  if (normalized.slug) validJobs.push(normalized);
+  if (normalized.slug) activeCandidates.push(normalized);
  }
+ let validJobs: NormalizedListingRecord[] = dedupeListingInventoryById(
+  activeCandidates.sort(compareActiveJobsByStableOrder),
+ );
  if (fixtureCount > 0) {
  console.log(`\x1b[33m[jobs-seo-pages]\x1b[0m Filtered ${fixtureCount} fixture job(s) from input (test/dev seed records)`);
  }
@@ -3451,26 +3459,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   * specified winner URL instead of the page's own URL. The page itself still
   * exists (no 410, no delete) so backlinks survive.
   */
- const canonicalOverrides: Record<string, string> = (() => {
- try {
- const overridePath = np.resolve(rootDir, 'data/job-canonical-overrides.json');
- const raw = fs.readFileSync(overridePath, 'utf-8');
- const parsed = JSON.parse(raw);
- const map = parsed?.overrides && typeof parsed.overrides === 'object' ? parsed.overrides : {};
- const cleaned: Record<string, string> = {};
- for (const [k, v] of Object.entries(map)) {
- if (typeof k === 'string' && typeof v === 'string' && v.startsWith('http')) {
- cleaned[k] = v;
+ const canonicalOverrides = loadActiveJobCanonicalOverrides(rootDir);
+ if (Object.keys(canonicalOverrides).length > 0) {
+  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Loaded ${Object.keys(canonicalOverrides).length} canonical overrides`);
  }
- }
- if (Object.keys(cleaned).length > 0) {
- console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Loaded ${Object.keys(cleaned).length} canonical overrides`);
- }
- return cleaned;
- } catch {
- return {};
- }
- })();
  const exactVacancyDestinationOwners = new Map(
   loadExactVacancyClaims(rootDir).map(claim => [claim.destination, claim.ownerId]),
  );
@@ -3527,11 +3519,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  * paragraphs (S4), promotes section labels to `<h2>` (S5), and prevents
  * prose-to-heading mis-promotion (S2). */
  const plainTextToHtml = jobDescriptionTextToHtml;
- const normalizeText = (s: string) => String(s || '')
- .replace(/\r/g, '\n')
- .replace(/\t/g, ' ')
- .replace(/\s+/g, ' ')
- .trim();
  /** Strip markdown syntax, emojis & structured noise for clean meta descriptions. */
  const cleanMetaDescription = (raw: string): string => {
  let s = decodeHtmlEntities(raw);
@@ -3554,100 +3541,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  s = s.replace(/\s+/g, ' ').trim();
  return s;
  };
- const splitIntoParagraphs = (s: string): string[] => {
- // AI-translation flattening collapses paragraph breaks around visual
- // dividers (e.g. HFR `Ref.: HFR-M-251801 ____________ Le Département`).
- // Treat any run of 3+ `_`/`=`/`~` as an explicit paragraph break before
- // splitting so the divider doesn't leak into a paragraph body and trip
- // audit:no-literal-markdown (CLAUDE.md rule #1, 0-tolerance). Was `{6,}` —
- // stale vs. the `{3,}` threshold `scripts/audit-no-literal-markdown.mjs`
- // (SEPARATOR_RUN_RE) and every sibling stripper
- // (jobDescription/parser.ts, jobDescription/toHtml.ts) actually use, so a
- // 3-5 char run leaked through unconverted (audit regression #4593,
- // sibling-pattern fix per CLAUDE.md non-negotiable #6).
- const normalized = String(s || '').replace(/[_=~]{3,}/g, '\n\n');
- const viaBreaks = normalized
- .replace(/\r/g, '\n')
- .split(/\n{2,}/)
- .map((p) => p.trim())
- .filter((p) => p.length > 40);
- if (viaBreaks.length >= 2) return viaBreaks;
- return normalizeText(normalized)
- .split(/(?<=[.!?])\s+/)
- .map((p) => p.trim())
- .filter((p) => p.length > 40);
- };
- const firstItems = (value: unknown, max = 8): string[] => {
- if (!Array.isArray(value)) return [];
- return value
- .map((x) => normalizeText(String(x || '')))
- .filter((x) => x.length > 2)
- .slice(0, max);
- };
- // Do not memoize normalized items by source-array identity: most corpus
- // arrays are consumed once, while each cached result duplicates normalized
- // strings for as long as the source array remains reachable from validJobs.
- // The full-corpus deploy profile measured only a 1.2% hit rate, so the
- // retained copies cost substantially more than the work the cache avoids.
- const cleanItems = (value: unknown, max = 10): string[] => {
- if (!Array.isArray(value)) return [];
- const expanded: string[] = [];
- for (const entry of value) {
- const clean = normalizeText(String(entry || ''));
- if (!clean || clean.length < 3) continue;
- // Skip truncated artifacts (e.g. "Requisiti di ordine ge ...")
- if (/\.{2,}\s*$/.test(clean)) continue;
- // Split joined list items separated by "; - " or "; •"
- const parts = clean.split(/;\s*[-•]\s+/).map((p) => p.replace(/^[-•]\s*/, '').trim()).filter((p) => p.length >= 3);
- expanded.push(...(parts.length > 1 ? parts : [clean]));
- }
- const out: string[] = [];
- const seen = new Set<string>();
- for (const item of expanded) {
- const key = item.toLowerCase();
- if (seen.has(key)) continue;
- seen.add(key);
- out.push(item);
- if (out.length >= max) break;
- }
- return out;
- };
- const parseCanonicalSections = (value: unknown, max = 8): Array<{ id: string; heading: string; paragraphs: string[]; bullets: string[] }> => {
- if (!Array.isArray(value)) return [];
- const out: Array<{ id: string; heading: string; paragraphs: string[]; bullets: string[] }> = [];
- for (const item of value) {
- const raw = item as {
- id?: unknown;
- heading?: unknown;
- paragraphs?: unknown;
- bullets?: unknown;
- };
- const heading = normalizeText(String(raw?.heading || ''));
- const paragraphs = cleanItems(raw?.paragraphs, 8);
- const bullets = cleanItems(raw?.bullets, 10);
- if (!heading && paragraphs.length === 0 && bullets.length === 0) continue;
- out.push({
- id: normalizeText(String(raw?.id || 'details')).toLowerCase() || 'details',
- heading: heading || 'Details',
- paragraphs,
- bullets,
- });
- if (out.length >= max) break;
- }
- return out;
- };
- const readCanonicalByLocale = (job: any, locale: 'it' | 'en' | 'de' | 'fr') => {
- const byLocale = job?.canonicalContent?.byLocale || {};
- return byLocale?.[locale] || null;
- };
- const canonicalLocaleHasSignal = (canonicalLocaleRaw: any): boolean => !!canonicalLocaleRaw && (
-  cleanItems(canonicalLocaleRaw?.summary, 4).length > 0
-  || cleanItems(canonicalLocaleRaw?.responsibilities, 10).length > 0
-  || cleanItems(canonicalLocaleRaw?.requirements, 12).length > 0
-  || cleanItems(canonicalLocaleRaw?.benefits, 10).length > 0
-  || cleanItems(canonicalLocaleRaw?.process, 8).length > 0
-  || parseCanonicalSections(canonicalLocaleRaw?.sections, 8).length > 0
- );
  const fallbackCanonicalInput = (
   job: any,
   locale: 'it' | 'en' | 'de' | 'fr',
@@ -3659,59 +3552,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    ? (job.requirements as unknown[]).map((x) => String(x || '')).filter((x) => x.length > 0)
    : [],
  });
- type ActiveJobLocaleIndexabilitySignals = {
-  hasIndexableRenderedBody: boolean;
-  sourceDetailWordCount: number;
- };
- const resolveSourceBackedLocaleIndexabilitySignals = (
-  job: any,
-  locale: 'it' | 'en' | 'de' | 'fr',
- ): ActiveJobLocaleIndexabilitySignals => {
-  const localizedDescriptionRaw = stripLeadingSectionLabel(String(
-   job?.descriptionByLocale?.[locale] || job.description || '',
-  ));
-  const localizedDescription = normalizeText(localizedDescriptionRaw);
-  // Four deterministic job-specific FAQ entries make the rendered body clear
-  // the floor whenever localized source prose exists. The renderer asserts
-  // this shortcut against the actual HTML so a future template change fails
-  // closed instead of letting sitemap and robots drift.
-  if (localizedDescription.length > 0) {
-   return {
-    hasIndexableRenderedBody: true,
-    sourceDetailWordCount: 0,
-   };
-  }
-  const descriptionParagraphs = splitIntoParagraphs(localizedDescriptionRaw).slice(0, 10);
-  const rawRequirements = job?.requirementsByLocale?.[locale] || job?.requirements;
-  const requirements = firstItems(rawRequirements, 8);
-  // The sitemap prepass runs before the bounded canonical-fallback workers.
-  // Read only persisted source evidence here: materializing generated fallback
-  // content would duplicate the expensive worker path for every job × locale.
-  // A fallback-only page may remain indexable in HTML, but it is advertised
-  // only after source-backed locale evidence reaches the same 50-word floor.
-  const canonicalLocaleRaw = readCanonicalByLocale(job, locale);
-  const canonicalLocale = canonicalLocaleHasSignal(canonicalLocaleRaw)
-   ? canonicalLocaleRaw
-   : null;
-  const canonicalSections = parseCanonicalSections(canonicalLocale?.sections, 8)
-   .filter((section) => !['requirements', 'benefits', 'process'].includes(section.id));
-  const sourceDetailText = [
-   localizedDescriptionRaw,
-   ...descriptionParagraphs,
-   ...requirements,
-   ...cleanItems(canonicalLocale?.summary, 4),
-   ...cleanItems(canonicalLocale?.responsibilities, 10),
-   ...cleanItems(canonicalLocale?.requirements, 12),
-   ...cleanItems(canonicalLocale?.benefits, 10),
-   ...cleanItems(canonicalLocale?.process, 8),
-   ...cleanItems(canonicalLocale?.keywords, 8),
-   ...canonicalSections.flatMap((section) => [...section.paragraphs, ...section.bullets]),
-  ].join(' ');
-  return {
-   hasIndexableRenderedBody: false,
-   sourceDetailWordCount: countHtmlBodyWords(sourceDetailText),
-  };
- };
  const canonicalFallbackKeyForJobLocale = (
   job: any,
   locale: 'it' | 'en' | 'de' | 'fr',
@@ -4841,7 +4681,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   maybeForceJobsSeoHtmlGc();
  };
 
- const fastLaneRenderedPages: Array<{ id: string; locale: string; path: string }> = [];
+ const fastLaneRenderedPages: Array<{ id: string; locale: string; path: string; relatedHrefs: string[] }> = [];
  for (let activeJobIndex = 0; activeJobIndex < activeJobsToRender.length; activeJobIndex++) {
   if (activeJobIndex % CANONICAL_FALLBACK_JOB_BATCH_SIZE === 0) {
    await precomputeCanonicalFallbackWorkerBatch(
@@ -5144,6 +4984,19 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   },
  );
  let html: string;
+ // Related jobs cross-link block — densifies BFS reachability so the
+ // ~2400 job-detail pages are reachable from the city/sector hubs even
+ // when those hubs only embed top-30 cards. Selection: same category
+ // OR same location, sorted with a deterministic salt of the slug to
+ // distribute outbound links across the whole job graph rather than
+ // always picking the same freshest jobs (which would leave deeper
+ // listings orphaned). Cap held at 6 (1.5× the original 4) — high
+ // enough to keep the orphan pool reachable at ~8.2k edges
+ // (6 × 1370 reachable details), while keeping the related list focused.
+ const related = perJob_related.flatMap((relatedJob: any) => {
+  const href = activeCanonicalJobHref(relatedJob, locale);
+  return href ? [{ job: relatedJob, href }] : [];
+ });
  if (!activeReuse?.hit || jobsSeoReuse?.shouldRender(activeReuse)) {
  const localizedTitle = stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(job, locale));
  const jobLocation = perJob_jobLocation;
@@ -5331,19 +5184,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  recordPhase('canonical-fallback', __tPh_canonical);
  const logoUrl = perJob_logoUrl;
  const __tPh_related = phaseTimer();
- // Related jobs cross-link block — densifies BFS reachability so the
- // ~2400 job-detail pages are reachable from the city/sector hubs even
- // when those hubs only embed top-30 cards. Selection: same category
- // OR same location, sorted with a deterministic salt of the slug to
- // distribute outbound links across the whole job graph rather than
- // always picking the same freshest jobs (which would leave deeper
- // listings orphaned). Cap held at 6 (1.5× the original 4) — high
- // enough to keep the orphan pool reachable at ~8.2k edges
- // (6 × 1370 reachable details), while keeping the related list focused.
- const related = perJob_related.flatMap((relatedJob: any) => {
-  const href = activeCanonicalJobHref(relatedJob, locale);
-  return href ? [{ job: relatedJob, href }] : [];
- });
  // close related-pool phase (selection done); relatedHtml render goes into
  // the same bucket so the bucket measures the full cross-link block cost.
  const relatedHtml = related
@@ -6030,7 +5870,7 @@ ${staticAnalyticsHtml}
  jobsSeoReuse?.finish(activeReuse, html);
  activeJobPostingCoverage.record(locale, canonicalPath, html);
  if (options.fastLaneResultFile) {
-  fastLaneRenderedPages.push({ id: stableJobId(job), locale, path: canonicalPath });
+  fastLaneRenderedPages.push({ id: stableJobId(job), locale, path: canonicalPath, relatedHrefs: related.map(({ href }) => href) });
  }
  activeJobDirs.add(canonicalPath.slice(1).replace(/\/+$/, ''));
  _md(outDir);
@@ -6270,14 +6110,18 @@ ${staticAnalyticsHtml}
   });
   const affectedCantons = new Set<string>([
    ...activeJobsToRender.map((job) => sharedResolveJobCanton(job as { canton?: string; location?: string })),
-   AGGREGATE_KEY,
+   ...(activeJobsToRender.length > 0 ? [AGGREGATE_KEY] : []),
   ]);
+  const retryHubs = options.fastLaneRetryHubs ?? [];
+  const retryPaths = new Set(retryHubs.map(({ path }) => path));
+  const hubCantons = new Set([...affectedCantons, ...retryHubs.map(({ canton }) => canton)]);
   const tiHubBlocks = getTiHubLatestJobsBlocks();
   const fastLaneHubUpdates: Array<Record<string, unknown>> = [];
-  for (const canton of affectedCantons) {
+  for (const canton of hubCantons) {
    for (const locale of localeList) {
     const section = buildCantonAwareSection(locale, canton);
     const path = withSlash(`${localePrefix[locale]}/${section}`.replace(/\/+/g, '/'));
+    if (!affectedCantons.has(canton) && !retryPaths.has(path)) continue;
     if (canton === 'TI') {
      const block = tiHubBlocks?.[locale];
      if (typeof block !== 'string') throw new Error(`[jobs-seo-pages] missing Ticino hub block for ${locale}`);
@@ -10300,9 +10144,15 @@ ${staticAnalyticsHtml}
  // can't leak the job into/out of the other 3 locale variants of the page (#4715).
  const cantonSectorBuckets: Map<string, Map<SectorHubKey, Map<string, typeof validJobs>>> = new Map();
  const aggregateSectorBuckets: Map<SectorHubKey, Map<string, typeof validJobs>> = new Map();
+ const knownCantonJobs = new Map<string, typeof validJobs>();
  for (const job of validJobs) {
   await collector.awaitDrainSlot(6); // bound flush backlog (#1290)
  const c = sharedResolveJobCanton(job as { canton?: string; location?: string });
+ const knownCanton = resolveKnownJobCanton({ canton: job.canton ?? undefined, location: job.location ?? undefined });
+ if (knownCanton) {
+   if (!knownCantonJobs.has(knownCanton)) knownCantonJobs.set(knownCanton, []);
+   knownCantonJobs.get(knownCanton)!.push(job);
+ }
  for (const sector of SECTOR_HUB_KEYS) {
  for (const locale of localeList) {
  if (!jobMatchesSector(job as never, sector, locale as never)) continue;
@@ -10310,7 +10160,9 @@ ${staticAnalyticsHtml}
  const aggregateByLocale = aggregateSectorBuckets.get(sector)!;
  if (!aggregateByLocale.has(locale)) aggregateByLocale.set(locale, []);
  aggregateByLocale.get(locale)!.push(job);
- if (c === 'TI') continue;
+ // TI's separate emitter stays in place. Only geographically verified
+ // Ticino jobs are eligible as recommendations for its neighbors.
+ if (c === 'TI' && knownCanton !== 'TI') continue;
  if (!cantonSectorBuckets.has(c)) cantonSectorBuckets.set(c, new Map());
  const bySector = cantonSectorBuckets.get(c)!;
  if (!bySector.has(sector)) bySector.set(sector, new Map());
@@ -10320,6 +10172,25 @@ ${staticAnalyticsHtml}
  }
  }
  }
+ const recoveredJobs = new Map<string, typeof validJobs>();
+ const linkableCantonJobs = new Map<string, typeof validJobs>();
+ const ownCantonSectorJobs = (canton: string, sector: SectorHubKey, locale: typeof localeList[number]) => {
+   const normal = cantonSectorBuckets.get(canton)?.get(sector)?.get(locale);
+   if (normal?.length) return normal;
+   const key = canton + '|' + sector + '|' + locale;
+   let recovered = recoveredJobs.get(key);
+   if (!recovered) {
+     const cantonLocale = canton + '|' + locale;
+     let linkableJobs = linkableCantonJobs.get(cantonLocale);
+     if (!linkableJobs) {
+       linkableJobs = (knownCantonJobs.get(canton) ?? []).filter((job) => activeCanonicalJobHref(job, locale) !== null);
+       linkableCantonJobs.set(cantonLocale, linkableJobs);
+     }
+     recovered = recoverLocalSectorJobs(linkableJobs, sector).jobs;
+     recoveredJobs.set(key, recovered);
+   }
+   return recovered;
+ };
  const cantonDisplayLocalSec = (canton: string, locale: typeof localeList[number]): string => {
  return getCantonDisplayLabel(canton, locale);
  };
@@ -10328,27 +10199,30 @@ ${staticAnalyticsHtml}
  for (const canton of [...SHARED_ALL_CANTON_CODES, AGGREGATE_KEY]) {
  if (canton === 'TI') continue;
  const isAggregate = canton === AGGREGATE_KEY;
- const bySector = cantonSectorBuckets.get(canton);
  for (const sector of SECTOR_HUB_KEYS) {
  for (const locale of localeList) {
   const section = sharedResolveCantonSection(locale, canton);
   pagePathClaims.claim(locale, `${localePrefix[locale]}/${section}/${SECTOR_HUB_SLUG[locale][sector]}`);
  }
- const sJobsByLocale = isAggregate ? aggregateSectorBuckets.get(sector) : bySector?.get(sector);
+ const sJobsByLocale = aggregateSectorBuckets.get(sector);
  // Source of truth for seoHubsPlugin's canton `settori` hub: record that a
  // crawlable `/{section}/{sectorSlug}/` page exists for this (canton, sector)
  // so the hub deep-links it instead of a robots-disallowed `?q=` URL.
  markCantonSectorPage(canton, sector);
  for (const locale of localeList) {
  if (!shouldEmitLocale(locale) || !isIndexableLocalePage(locale, allIndexablePageLocales)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
- const sJobs = sJobsByLocale?.get(locale) ?? [];
- const sSorted = [...sJobs].sort((a: any, b: any) => {
+ const sJobs = isAggregate ? sJobsByLocale?.get(locale) ?? [] : ownCantonSectorJobs(canton, sector, locale);
+ const similar = !isAggregate && !sJobs.length
+   ? findSimilarSectorJobs(canton, sector, (candidate, key) => ownCantonSectorJobs(candidate, key, locale)
+       .filter((job) => activeCanonicalJobHref(job, locale) !== null))
+   : undefined;
+ const sortSectorJobs = (jobs: typeof validJobs) => [...jobs].sort((a, b) => {
  const da = firstParsableMs(b.crawledAt, b.datePosted);
  const db = firstParsableMs(a.crawledAt, a.datePosted);
  if (da !== db) return da - db;
- return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
+ return Number(b.qualityScore ?? 0) - Number(a.qualityScore ?? 0);
  });
- const cappedJobs = sSorted.slice(0, SECTOR_JOB_LIST_CAP);
+ const cappedJobs = sortSectorJobs(sJobs).slice(0, SECTOR_JOB_LIST_CAP);
  const __tSectorCanton = startTimer();
  const sectionSlug = sharedResolveCantonSection(locale, canton);
  const sectorSlug = SECTOR_HUB_SLUG[locale][sector];
@@ -10483,6 +10357,13 @@ ${staticAnalyticsHtml}
  ? locale === 'it' ? 'Apri tutte le offerte in Svizzera' : locale === 'en' ? 'View all jobs in Switzerland' : locale === 'de' ? 'Alle Stellen in der Schweiz' : 'Voir toutes les offres en Suisse'
  : locale === 'it' ? `Apri tutte le offerte in ${cDisplay}` : locale === 'en' ? `View all jobs in ${cDisplay}` : locale === 'de' ? `Alle Stellen ${cDisplay}` : `Voir toutes les offres à ${cDisplay}`;
  const listHtml = jobCardListBody(cappedJobs, locale);
+ const similarHtml = similar?.jobs.length
+   ? renderSimilarSectorJobs(locale, similar.source, jobCardListBody(
+       sortSectorJobs(similar.jobs).slice(0, SECTOR_JOB_LIST_CAP),
+       locale,
+     ))
+   : '';
+ const sectorListingsHtml = listHtml ? '<ul class="s-0WjlyL">' + listHtml + '</ul>' : similarHtml;
  // Content-first hero: emoji eyebrow + lively colored stat grid + primary CTA,
  // propagated from the TI sector hubs (PR #1118). The H1/headline keyword stays
  // clean (emoji is aria-hidden, only in the eyebrow). Secondary tiles drop out
@@ -10502,7 +10383,7 @@ ${staticAnalyticsHtml}
  if (sUniqueLocations.length > 0) statTiles.push({ label: citiesLabel, value: String(sUniqueLocations.length), tone: 'neutral' });
  const statGridHtml = renderStatGrid(statTiles);
  const ctaHtml = `<a href="${sectionRootUrl}" class="${CTA_PRIMARY_CLASS}" style="margin:0 0 24px">${esc(openAllLabel)} →</a>`;
- const bodyHtml = `${eyebrowHtml}\n<h1>${esc(pageHeading)}</h1>\n<p>${esc(pageDesc)}</p>\n${statGridHtml}\n${ctaHtml}\n${intro}\n<ul class="s-0WjlyL">${listHtml}</ul>\n${marketSection}\n${renderJobBoardListingDensityProse(locale, { subject: sectorDisplay, location: cDisplay, resultCount: sJobs.length, companyCount: sUniqueCompanies.length, locationCount: sUniqueLocations.length })}\n${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: cDisplay, omitCommute: true, sectorOrType: sectorDisplay, cantonDisplay: isAggregate ? null : cDisplay, cantonSlot: 'sectors-hub' }))}`;
+ const bodyHtml = `${eyebrowHtml}\n<h1>${esc(pageHeading)}</h1>\n<p>${esc(pageDesc)}</p>\n${statGridHtml}\n${ctaHtml}\n${intro}\n${sectorListingsHtml}\n${marketSection}\n${renderJobBoardListingDensityProse(locale, { subject: sectorDisplay, location: cDisplay, resultCount: sJobs.length, companyCount: sUniqueCompanies.length, locationCount: sUniqueLocations.length })}\n${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: cDisplay, omitCommute: true, sectorOrType: sectorDisplay, cantonDisplay: isAggregate ? null : cDisplay, cantonSlot: 'sectors-hub' }))}`;
  // buildSeoPageHtml (hydration-safe shell). See city-hub fix at line ~5420.
  const html = buildSeoPageHtml({
  locale,
@@ -14599,8 +14480,9 @@ ${staticAnalyticsHtml}
  (job as any).previousSlugsByLocale.it.push(slug);
  }
  // Also keep legacy flat array in sync
- if (!Array.isArray(job.previousSlugs)) job.previousSlugs = [];
- if (!job.previousSlugs.includes(slug)) job.previousSlugs.push(slug);
+ const previousSlugs = Array.isArray(job.previousSlugs) ? job.previousSlugs : [];
+ job.previousSlugs = previousSlugs;
+ if (!previousSlugs.includes(slug)) previousSlugs.push(slug);
  // Ensure tracking has this slug with correct locale paths
  if (!tracking[slug]) {
  tracking[slug] = {

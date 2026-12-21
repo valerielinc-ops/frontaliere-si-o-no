@@ -13,6 +13,9 @@
  *   • No `dark:` color classes in the generated HTML
  */
 
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   JOB_MARKET_SNAPSHOT_LOCALES,
@@ -36,12 +39,24 @@ import {
 import {
   bucketHistoryByMonth,
   bucketHistoryByWeek,
+  buildActiveJobsPool,
   buildWeeklyTrendSeries,
   generateJobMarketSnapshotPages,
   generateSectorSnapshotPages,
+  jobMarketSnapshotPlugin,
 } from '../build-plugins/jobMarketSnapshotPlugin';
+import {
+  clearChCantonPagesCache,
+  emitChCantonSnapshotPages,
+} from '../build-plugins/jobMarketSnapshotChCantonPages';
+import { buildCantonSnapshotPath } from '../build-plugins/jobMarketSnapshotChCantonPathsData';
 import { JOB_MARKET_SNAPSHOT_NOINDEX_MARKER } from '../build-plugins/shared/jobMarketSnapshotNoindexMarker.mjs';
+import { createNoopPluginContext } from './utils/noopPluginContext';
 import { htmlAttr, htmlTagWithAttrs, htmlTagWithClass } from './utils/htmlAttr';
+
+function daysAgo(days: number): string {
+  return new Date(Date.now() - days * 86_400_000).toISOString();
+}
 
 // ── Fixtures ─────────────────────────────────────────────
 
@@ -134,6 +149,249 @@ function buildMultiWeekHistory(): any[] {
   }
   return entries;
 }
+
+describe('active job market snapshot inventory', () => {
+  it('filters retired and expired records before stable-ID deduplication', () => {
+    const expiredDuplicate = {
+      id: 'stable-market-job',
+      slug: 'expired-market-route',
+      title: 'Infermiere',
+      company: 'EOC',
+      expiredAt: 'expired-by-archive',
+    };
+    const expiredFlagDuplicate = {
+      id: 'stable-flagged-job',
+      slug: 'expired-flagged-route',
+      title: 'Medico',
+      company: 'Ospedale',
+      expired: true,
+    };
+    const survivor = {
+      id: 'stable-market-job',
+      slug: 'live-market-route',
+      title: 'Infermiere',
+      company: 'EOC',
+      crawlerMissStreak: 2,
+    };
+    const flaggedSurvivor = {
+      id: 'stable-flagged-job',
+      slug: 'live-flagged-route',
+      title: 'Medico',
+      company: 'Ospedale',
+    };
+    const retiredUrl = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
+    const retired = {
+      id: 'retired-market-job',
+      slug: 'retired-market-route',
+      title: 'Paramedico',
+      company: 'Air Zermatt',
+      sourceUrl: retiredUrl,
+    };
+    const duplicateSurvivor = { ...survivor, slug: 'older-live-route' };
+
+    expect(buildActiveJobsPool([
+      expiredDuplicate,
+      expiredFlagDuplicate,
+      retired,
+      survivor,
+      flaggedSurvivor,
+      duplicateSurvivor,
+    ])).toEqual([flaggedSurvivor, survivor]);
+  });
+
+  it('uses the newest live duplicate before building market statistics', () => {
+    const older = {
+      id: 'stable-market-winner',
+      slug: 'old-market-route',
+      title: 'Old title',
+      company: 'Old employer',
+      datePosted: daysAgo(8),
+    };
+    const newer = {
+      ...older,
+      slug: 'current-market-route',
+      title: 'Current title',
+      company: 'Current employer',
+      datePosted: daysAgo(1),
+    };
+
+    expect(buildActiveJobsPool([older, newer])).toEqual([newer]);
+  });
+
+  it('derives each canton snapshot from its locale detail-route owners', async () => {
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'job-market-canton-route-owner-'));
+    const dataDir = path.join(rootDir, 'data');
+    const distDir = path.join(rootDir, 'dist');
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.mkdirSync(distDir, { recursive: true });
+    fs.copyFileSync(new URL('../data/canton-url-slugs.json', import.meta.url), path.join(dataDir, 'canton-url-slugs.json'));
+    fs.copyFileSync(new URL('../data/canton-municipalities.json', import.meta.url), path.join(dataDir, 'canton-municipalities.json'));
+    const sharedGermanSlug = 'route-owner-shared-de';
+    const routeOwnerSurvivor = {
+      id: 'snapshot-route-stable-survivor',
+      slug: 'snapshot-route-stable-survivor',
+      slugByLocale: {
+        it: 'snapshot-route-stable-it',
+        en: 'snapshot-route-stable-en',
+        de: 'snapshot-route-stable-de',
+        fr: 'snapshot-route-stable-fr',
+      },
+      title: 'Annuncio valido proprietario route',
+      company: 'Datore route',
+      canton: 'ZH',
+      location: 'Zürich',
+      addressLocality: 'Zürich',
+      addressRegion: 'BE',
+      category: 'Sanità',
+      datePosted: daysAgo(3),
+    };
+    const jobs = [
+      {
+        id: 'snapshot-route-older', slug: 'snapshot-route-older',
+        slugByLocale: { it: 'snapshot-old-it', en: 'snapshot-old-en', de: sharedGermanSlug, fr: 'snapshot-old-fr' },
+        title: 'Ruolo precedente', company: 'Datore precedente', canton: 'ZH', location: 'Zürich',
+        addressLocality: 'Zürich', category: 'Sanità', datePosted: daysAgo(8),
+      },
+      {
+        id: 'snapshot-route-newer', slug: 'snapshot-route-newer',
+        slugByLocale: { it: 'snapshot-new-it', en: 'snapshot-new-en', de: sharedGermanSlug, fr: 'snapshot-new-fr' },
+        title: 'Ruolo attuale', company: 'Datore attuale', canton: 'ZH', location: 'Zürich',
+        addressLocality: 'Zürich', category: 'Sanità', datePosted: daysAgo(1),
+      },
+      routeOwnerSurvivor,
+      ...Array.from({ length: 2 }, (_, index) => ({
+        id: `snapshot-route-unique-${index}`,
+        slug: `snapshot-route-unique-${index}`,
+        title: `Ruolo unico ${index}`,
+        company: `Datore unico ${index}`,
+        canton: 'ZH',
+        location: 'Zürich',
+        addressLocality: 'Zürich',
+        category: 'Sanità',
+        datePosted: daysAgo(index + 2),
+      })),
+    ];
+    const expiredStableIdDuplicate = {
+      ...routeOwnerSurvivor,
+      title: 'Annuncio boolean expired che non deve vincere',
+      datePosted: daysAgo(0),
+      expired: true,
+    };
+    const expiredUniqueRoute = {
+      id: 'snapshot-boolean-expired-unique',
+      slug: 'snapshot-boolean-expired-unique',
+      slugByLocale: {
+        it: 'snapshot-expired-it',
+        en: 'snapshot-expired-en',
+        de: 'snapshot-expired-de',
+        fr: 'snapshot-expired-fr',
+      },
+      title: 'Annuncio boolean expired unico',
+      company: 'Datore expired',
+      canton: 'ZH',
+      location: 'Zürich',
+      addressLocality: 'Zürich',
+      category: 'Sanità',
+      datePosted: daysAgo(0),
+      expired: true,
+    };
+    const halfCantonJobs = [
+      ...(['AI', 'AI', 'AI', 'AR', 'AR'] as const).map((canton, index) => ({
+        id: `snapshot-half-appenzello-${index}`,
+        slug: `snapshot-half-appenzello-${index}`,
+        title: `Ruolo Appenzello ${index}`,
+        company: `Datore Appenzello ${index}`,
+        canton,
+        category: 'Sanità',
+        datePosted: daysAgo(index + 1),
+      })),
+      ...(['BL', 'BL', 'BL', 'BS', 'BS'] as const).map((canton, index) => ({
+        id: `snapshot-half-basel-${index}`,
+        slug: `snapshot-half-basel-${index}`,
+        title: `Ruolo Basilea ${index}`,
+        company: `Datore Basilea ${index}`,
+        canton,
+        category: 'Sanità',
+        datePosted: daysAgo(index + 1),
+      })),
+    ];
+
+    clearChCantonPagesCache();
+    try {
+      const result = await emitChCantonSnapshotPages({
+        rootDir,
+        distDir,
+        jobs: [...jobs, expiredStableIdDuplicate, expiredUniqueRoute, ...halfCantonJobs],
+      });
+      expect(result.cantonsEmitted).toContainEqual({ code: 'ZH', locale: 'it', jobsCount: 5 });
+      expect(result.cantonsSkipped).toContainEqual({ code: 'ZH', locale: 'de', jobsCount: 4 });
+      expect(result.cantonsEmitted).toContainEqual({ code: 'APPENZELLO', locale: 'it', jobsCount: 5 });
+      expect(result.cantonsEmitted).toContainEqual({ code: 'BASILEA', locale: 'de', jobsCount: 5 });
+
+      const itPath = buildCantonSnapshotPath('it', 'zurigo');
+      const dePath = buildCantonSnapshotPath('de', 'zurich');
+      const appenzelloPath = buildCantonSnapshotPath('it', 'appenzello');
+      const basileaPath = buildCantonSnapshotPath('de', 'basel');
+      const itHtml = fs.readFileSync(path.join(distDir, itPath.slice(1), 'index.html'), 'utf-8');
+      const deHtml = fs.readFileSync(path.join(distDir, dePath.slice(1), 'index.html'), 'utf-8');
+      const appenzelloHtml = fs.readFileSync(path.join(distDir, appenzelloPath.slice(1), 'index.html'), 'utf-8');
+      const basileaHtml = fs.readFileSync(path.join(distDir, basileaPath.slice(1), 'index.html'), 'utf-8');
+      expect(itHtml).toContain('5 offerte attive');
+      expect(itHtml).not.toContain('hreflang="de"');
+      expect(itHtml).toMatch(/<meta[^>]*name=robots[^>]*content=(?:"|')?index,\s*follow/i);
+      expect(deHtml).toContain('noindex,follow');
+      expect(appenzelloHtml).toContain('5 offerte attive');
+      expect(appenzelloHtml).toMatch(/<meta[^>]*name=robots[^>]*content=(?:"|')?index,\s*follow/i);
+      expect(basileaHtml).toContain('5 aktive Stellen');
+      expect(basileaHtml).toMatch(/<meta[^>]*name=robots[^>]*content=(?:"|')?index,\s*follow/i);
+      expect(result.bridgesWritten).toBeGreaterThan(0);
+    } finally {
+      clearChCantonPagesCache();
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
+  });
+
+  it('passes the all-canton corpus from closeBundle into the CH snapshot emitter', async () => {
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'job-market-close-bundle-all-cantons-'));
+    const dataDir = path.join(rootDir, 'data');
+    const distDir = path.join(rootDir, 'dist');
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.mkdirSync(distDir, { recursive: true });
+    fs.copyFileSync(new URL('../data/canton-url-slugs.json', import.meta.url), path.join(dataDir, 'canton-url-slugs.json'));
+    fs.copyFileSync(new URL('../data/canton-municipalities.json', import.meta.url), path.join(dataDir, 'canton-municipalities.json'));
+    const jobs = Array.from({ length: 5 }, (_, index) => ({
+      id: `close-bundle-zh-${index}`,
+      slug: `close-bundle-zh-${index}`,
+      title: `Ruolo Zurigo ${index}`,
+      company: `Datore Zurigo ${index}`,
+      canton: 'ZH',
+      location: 'Zürich',
+      addressLocality: 'Zürich',
+      category: 'Sanità',
+      datePosted: daysAgo(index + 1),
+    }));
+    fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify(jobs));
+
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    clearChCantonPagesCache();
+    try {
+      const plugin = jobMarketSnapshotPlugin(rootDir);
+      if (typeof plugin.closeBundle !== 'function') throw new Error('Expected closeBundle handler.');
+      await plugin.closeBundle.call(await createNoopPluginContext());
+
+      const itPath = buildCantonSnapshotPath('it', 'zurigo');
+      const itHtml = fs.readFileSync(path.join(distDir, itPath.slice(1), 'index.html'), 'utf-8');
+      expect(itHtml).toContain('5 offerte attive');
+      expect(itHtml).toMatch(/<meta[^>]*name=robots[^>]*content=(?:"|')?index,\s*follow/i);
+    } finally {
+      clearChCantonPagesCache();
+      log.mockRestore();
+      warn.mockRestore();
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
+  });
+});
 
 // ── Slug tables / path builders ─────────────────────────
 

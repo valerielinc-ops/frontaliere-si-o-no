@@ -290,7 +290,7 @@ jobs:
           fi
 
       - name: Sync audited blog covers into the corpus publisher
-        if: always() && env.APPLY_REQUESTED == 'true' && steps.corpus_pause.outputs.paused != 'true'
+        if: always() && env.APPLY_REQUESTED == 'true' && steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false'
         run: |
           set -euo pipefail
           article_count="$(node --input-type=module -e "import fs from 'node:fs'; const x=JSON.parse(fs.readFileSync(process.argv[1])); console.log((x.actions?.generated || []).filter((item) => item.kind === 'article-hero').length);" "$RUNNER_TEMP/license-audit-final.json" 2>/dev/null || echo 0)"

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nant",
-  "assembledAt": "2026-12-19T22:23:18.734Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T22:37:20.902Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "nant-9efce10caa4c",
@@ -35,7 +35,7 @@
       "url": "https://app.beehire.com/invite/pBmWNTB_c",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T22:21:09.696Z",
+      "crawledAt": "2026-12-20T22:37:13.995Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -85,7 +85,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:21:09.696Z",
+      "validThrough": "2027-02-25T22:37:13.995Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://app.beehire.com/invite/62T5zjL5K",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T22:21:09.685Z",
+      "crawledAt": "2026-12-20T22:37:13.993Z",
       "addressLocality": "Corsier-sur-Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -139,6 +139,10 @@
       "requirements": [],
       "requirementsByLocale": {},
       "careerSiteUrl": "https://nant.ch/carrieres/",
+      "previousSlugs": [
+        "infirmier-ere-a-80-vaudaire-nant-corsier-sur-vevey",
+        "nurse-at-80-vaudaire-fondation-de-nant-corsier-sur-vevey"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "infirmier-ere-a-80-vaudaire-nant-corsier-sur-vevey"
@@ -147,10 +151,6 @@
           "nurse-at-80-vaudaire-fondation-de-nant-corsier-sur-vevey"
         ]
       },
-      "previousSlugs": [
-        "infirmier-ere-a-80-vaudaire-nant-corsier-sur-vevey",
-        "nurse-at-80-vaudaire-fondation-de-nant-corsier-sur-vevey"
-      ],
       "firstSeenAt": "2026-06-30T22:47:09.688Z",
       "salaryMin": 69200,
       "salaryMax": 96400,
@@ -167,7 +167,7 @@
       },
       "streetAddress": "Corsier-sur-Vevey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T22:21:09.685Z",
+      "validThrough": "2027-01-19T22:37:13.993Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://app.beehire.com/invite/bIZr6lj9a",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T22:21:09.668Z",
+      "crawledAt": "2026-12-20T22:37:13.992Z",
       "addressLocality": "Corsier-sur-Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -246,7 +246,7 @@
       },
       "streetAddress": "Corsier-sur-Vevey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T22:21:09.668Z",
+      "validThrough": "2027-01-19T22:37:13.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -281,7 +281,7 @@
       "url": "https://app.beehire.com/invite/ERrUfAGgv",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T22:21:09.667Z",
+      "crawledAt": "2026-12-20T22:37:13.990Z",
       "addressLocality": "Corsier-sur-Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -331,7 +331,7 @@
       },
       "streetAddress": "Corsier-sur-Vevey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T22:21:09.667Z",
+      "validThrough": "2027-01-19T22:37:13.990Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
       "url": "https://app.beehire.com/invite/vOH7Zsw7M",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T22:21:09.654Z",
+      "crawledAt": "2026-12-20T22:37:13.987Z",
       "addressLocality": "Corsier-sur-Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -418,7 +418,7 @@
       },
       "streetAddress": "Corsier-sur-Vevey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T22:21:09.654Z",
+      "validThrough": "2027-01-19T22:37:13.987Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -453,7 +453,7 @@
       "url": "https://app.beehire.com/invite/PzPmrtqqv",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T22:21:09.652Z",
+      "crawledAt": "2026-12-20T22:37:13.985Z",
       "addressLocality": "Corsier-sur-Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -508,7 +508,7 @@
       },
       "streetAddress": "Corsier-sur-Vevey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:21:09.652Z",
+      "validThrough": "2027-01-25T22:37:13.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -543,7 +543,7 @@
       "url": "https://app.beehire.com/invite/5MO3-bBGS",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T22:21:09.637Z",
+      "crawledAt": "2026-12-20T22:37:13.980Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -618,7 +618,7 @@
       },
       "streetAddress": "Vevey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:21:09.637Z",
+      "validThrough": "2027-03-15T22:37:13.980Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -647,12 +647,13 @@
         "de": "Um sein Notfall-, Krisen- und Verbindungsteam (UCL) abzuschließen, stellt die Nant Foundation im Wettbewerb eine Position von\n\nKrankenschwester bei 70%\n\nDIE EINLEITUNG\nDie Mission der Notfall-, Krisen- und Verbindungsabteilung ist es, alle Patienten in der Krise, die eine psychiatrische Notfallintervention benötigen, zu empfangen, zu bewerten und im Pflegesystem zu führen.\n• Ihre Mission wird es sein, auf den Telefonempfang zu reagieren, psychiatrische Notfallkonsultationen durchzuführen und die psychiatrische Verbindung für Patienten im HRC zu verfolgen.\n\nWIR ANGEBOT\nDie UCL deckt alle Verbindungsaktivitäten und psychiatrischen Notfälle im Waadtsektor ab. Er ist der Nant Foundation angeschlossen und ist der Hauptgesprächspartner für die Psychiatrie des HRC. Die Arbeit in diesem Team ist eine diversifizierte Aktivität in einem interdisziplinären Team.\n\nWIR SEHEN\nEine Krankenschwester mit Erfahrung in der Psychiatrie (vor allem in akuten Einheiten oder psychiatrischen Notfällen), Inhaber eines vom Schweizerischen Roten Kreuz anerkannten Diploms in Pflege. Wir suchen jemanden mit einem gesunden Organisationssinn, Autonomie in ihrer Arbeit und gutem Management von unvorhergesehenen Ereignissen und Stress. Eine gute Kapazität für interdisziplinäre Analyse und Koordination ist unerlässlich, um in diesem Umfeld zu arbeiten, sowie gute Beziehungs-, Kommunikations- und Verhandlungsfähigkeiten.\n\nAmtsantritt\n1. April 2027\n\nPostzeit\n4. Januar 2027\n\nArt des Vertrags\nUnbefristeter Vertrag\n\nEinsatzbedingungen\nGemäß dem Kollektivarbeitsübereinkommen im halböffentlichen Sektor von Voodoo.\n\nArbeitsort\nRennaz\n\nInformationen von\nOdile Du Pasquier, ICUS, Tel.: 021 965 79 33\nMorgane Wirthner, Nurse Chief of Service SPPA, Tel.: 021 965 70 03\n\nSoweit alle unsere Bewerbungen elektronisch bearbeitet werden, danken wir Ihnen für Ihre Bewerbung ausschließlich über das Internet, indem Sie uns mindestens einen Lebenslauf mit Anschreiben zusenden.\n\nMehr Informationen auf www.nant.ch\n\nNant Foundation — Psychiatrische Einrichtung im Herzen des Kantons Waadt, Standorte Corsier-sur-Vevey und SPAUL (Lausanne).",
         "fr": "Afin de compléter son équipe d’ urgence, crise et liaison (UCL) , la Fondation de Nant met au concours un poste d’\n\nInfirmier·ère à 70%\n\nLA MISSION\nL’unité d’urgence, crise et liaison a pour mission d’accueillir, d’évaluer, de prendre soin de tout.e patient.e en crise nécessitant une intervention psychiatrique en urgence et de l’orienter dans le système de soins. \n• Votre mission sera de répondre à l’accueil téléphonique , de conduire en binôme médico-infirmier des consultations d’urgences psychiatriques ainsi que le suivi de patient.e.s en liaison psychiatrique pour les patients hospitalisés à l’HRC.\n\nNOUS OFFRONS\nL’UCL couvre toute l’activité de liaison et d’urgences psychiatriques du secteur de l’est vaudois. Il est rattaché à la Fondation de Nant et est l’interlocuteur principal pour la psychiatrie de l’HRC. Travailler au sein de cette équipe, c’est exercer une activité diversifiée au sein d’une équipe interdisciplinaire .\n\nNOUS CHERCHONS\nUn infirmier.ère avec de l'expérience en psychiatrie (principalement dans les unités aiguës ou les urgences psychiatriques), détenteur.trice d’un diplôme en soins infirmiers reconnu par la Croix-Rouge suisse. Nous recherchons quelqu’un avec un bon sens de l’organisation , une autonomie dans son travail ainsi qu’une bonne gestion des imprévus et du stress . Avoir une bonne capacité d’analyse et de coordination interdisciplinaire est essentiel pour travailler dans ce milieu, ainsi que de bonnes capacités relationnelles , de communication et de négociation .\n\nEntrée en fonction\n1er avril 2027\n\nDélai de postulation\n4 janvier 2027\n\nType de contrat\nContrat à durée indéterminée\n\nConditions d’engagement\nSelon la Convention Collective de Travail dans le secteur parapublic vaudois.\n\nLieu de travail\nRennaz\n\nRenseignements auprès de\nOdile Du Pasquier, ICUS, Tél : 021 965 79 33\nMorgane Wirthner, Infirmière Cheffe de service SPPA, Tél : 021 965 70 03\n\nDans la mesure où toutes nos candidatures sont traitées de manière électronique, nous vous remercions de postuler exclusivement par internet, en nous adressant, au minimum, un curriculum vitae accompagné d’une lettre de motivation\n\nPlus d’information sur www.nant.ch\n\nFondation de Nant — Établissement psychiatrique au cœur du canton de Vaud, sites de Corsier-sur-Vevey et SPAUL (Lausanne)."
       },
+      "needsRetranslation": false,
       "location": "Rennaz",
       "canton": "VD",
       "url": "https://app.beehire.com/invite/9E-PEBJCF",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T22:21:09.625Z",
+      "crawledAt": "2026-12-20T22:37:13.978Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -672,6 +673,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "careerSiteUrl": "https://nant.ch/carrieres/",
+      "previousSlugs": [
+        "infirmier-ere-a-70-ucl-nant-rennaz"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "infirmier-ere-a-70-ucl-nant-rennaz"
@@ -683,9 +687,6 @@
           "infirmier-ere-a-70-ucl-nant-rennaz"
         ]
       },
-      "previousSlugs": [
-        "infirmier-ere-a-70-ucl-nant-rennaz"
-      ],
       "firstSeenAt": "2026-12-18T23:36:34.419Z",
       "salaryMin": 60500,
       "salaryMax": 84400,
@@ -702,7 +703,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:21:09.625Z",
+      "validThrough": "2027-03-19T22:37:13.978Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -737,7 +738,7 @@
       "url": "https://app.beehire.com/invite/Cc_-2JTB2",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T22:21:09.609Z",
+      "crawledAt": "2026-12-20T22:37:13.974Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -757,6 +758,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "careerSiteUrl": "https://nant.ch/carrieres/",
+      "previousSlugs": [
+        "infirmier-ere-a-100-uta-nant-montreux"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "infirmier-ere-a-100-uta-nant-montreux"
@@ -768,9 +772,6 @@
           "infirmier-ere-a-100-uta-nant-montreux"
         ]
       },
-      "previousSlugs": [
-        "infirmier-ere-a-100-uta-nant-montreux"
-      ],
       "firstSeenAt": "2026-12-18T23:36:34.416Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -787,7 +788,7 @@
       },
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:21:09.609Z",
+      "validThrough": "2027-03-19T22:37:13.974Z",
       "validThroughSource": "last-observed-window"
     }
   ]

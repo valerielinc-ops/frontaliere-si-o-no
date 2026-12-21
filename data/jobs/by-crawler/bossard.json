@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bossard",
-  "assembledAt": "2026-12-19T22:28:27.408Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T23:00:34.246Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "bossard-40d3e5c1b987",
@@ -35,7 +35,7 @@
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Mitarbeiter-in-Kundenservice-100---all-genders----Bossard-AG_-2",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:28:15.176Z",
+      "crawledAt": "2026-12-20T23:00:25.459Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -60,6 +60,7 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "employe-e-du-service-clientele-100-tous-les-genres-bossard-ag-bossard-group-zug",
           "customer-logistics-coordinator-smart-factory-logistics-100-all-genders-bossard-ag-bossard",
           "customer-logistics-coordinator-smart-factory-logistics-100-all-genders-bossard-ag-bossard-group-zug",
           "customer-logistique-coordinateur-smart-factory-logistique-100-all-genders-bossard-group-zug",
@@ -77,7 +78,6 @@
           "customer-service-100-all-genders-bossard-ag-bossard-group-zug-5f10925f",
           "customer-service-100-all-genders-bossard-ag-bossard-group-zug-99967e79",
           "service-a-la-clientele-100-tous-les-sexes-bossard-group-zug-e6855da2",
-          "mitarbeiter-in-kundenservice-100-all-genders-bossard-ag-bossard-zug",
           "collaborateur-trice-kundenservice-100-all-genders-bossard-ag-bossard-group-zug",
           "associate-kundenservice-100-all-genders-bossard-ag-bossard-group-zug"
         ],
@@ -102,8 +102,6 @@
         "mitarbeiter-in-kundenservice-100-all-genders-bossard-ag-bossard-zug",
         "customer-service-employee-100-all-genders-bossard-ag-bossard-group-zug",
         "employe-e-du-service-clientele-100-tous-les-genres-bossard-ag-bossard-group-zug",
-        "customer-logistics-coordinator-smart-factory-logistics-100-all-genders-bossard-zug",
-        "sachbearbeiter-in-smart-factory-logistics-80-100-all-genders-bossard-ag-bossard-zug",
         "customer-logistics-coordinator-smart-factory-logistics-100-all-genders-bossard-ag-bossard",
         "customer-logistics-coordinator-smart-factory-logistics-100-all-genders-bossard-ag-bossard-group-zug",
         "customer-logistique-coordinateur-smart-factory-logistique-100-all-genders-bossard-group-zug",
@@ -123,6 +121,8 @@
         "service-a-la-clientele-100-tous-les-sexes-bossard-group-zug-e6855da2",
         "collaborateur-trice-kundenservice-100-all-genders-bossard-ag-bossard-group-zug",
         "associate-kundenservice-100-all-genders-bossard-ag-bossard-group-zug",
+        "customer-logistics-coordinator-smart-factory-logistics-100-all-genders-bossard-zug",
+        "sachbearbeiter-in-smart-factory-logistics-80-100-all-genders-bossard-ag-bossard-zug",
         "collaboratore-trice-del-servizio-clienti-100-tutti-i-generi-bossard-ag-bossard-group-zug",
         "service-a-la-clientele-100-tous-les-sexes-bossard-group-zug-bec1f52e",
         "service-a-la-clientele-100-tous-les-sexes-bossard-group-zug-91fda280",
@@ -149,7 +149,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T22:28:15.176Z",
+      "validThrough": "2027-01-25T23:00:25.459Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-27T21:46:04.544Z"
     },
@@ -184,7 +184,7 @@
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Commercial-Externe---Product-Manager-Industrie-100----Suisse-romande---Verkaufsberater-in---Produktmanager-Westschweiz-100-_",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T22:28:14.753Z",
+      "crawledAt": "2026-12-20T23:00:25.047Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -205,6 +205,9 @@
       "jobReqId": null,
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "commercial-externe-product-manager-industrie-100-suisse-romande-verkaufsberater-in"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "commercial-externe-product-manager-industrie-100-suisse-romande-verkaufsberater-in"
@@ -216,9 +219,6 @@
           "commercial-externe-product-manager-industrie-100-suisse-romande-verkaufsberater-in"
         ]
       },
-      "previousSlugs": [
-        "commercial-externe-product-manager-industrie-100-suisse-romande-verkaufsberater-in"
-      ],
       "firstSeenAt": "2026-12-18T23:12:49.153Z",
       "salaryMin": 110500,
       "salaryMax": 169500,
@@ -234,7 +234,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T22:28:14.753Z",
+      "validThrough": "2027-02-22T23:00:25.047Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -263,12 +263,13 @@
         "de": "The Bossard Group is a leading strategic partner for industrial fastening and assembly technology solutions to OEM customers globally with proven expertise in engineereing and logistic services. Bossard was founded in Zug in 1831. The Bossard Group employs over 3,000 people in 33 countires world-wide and is listed on the SIX Swiss Exchange. Choose Bossard as your employer and benefit from attractive employment conditions.\n\nEinkäufer:in Sonderteile 80%-100% (all genders) | Bossard AG\n\nDu denkst technisch, handelst kaufmännisch und gibst dich nicht mit der erstbesten Lösung zufrieden? Ob du aus der Technik kommst und den Weg in den Einkauf suchst oder bereits Einkaufserfahrung mitbringst und technische Herausforderungen liebst: Wir suchen keine Standardlösung, sondern eine Persönlichkeit, die Verantwortung übernimmt, Chancen erkennt und bereit ist, gemeinsam mit internationalen Lieferanten die Extrameile zu gehen.\n\nDeine Aufgaben\n\n• Internationale Beschaffung von Sonderteilen und technischen Verbindungselementen nach Zeichnung oder Industrienorm\n\n• Bewertung, Entwicklung und Betreuung einer leistungsfähigen internationalen Lieferantenbasis\n\n• Verhandlung von Preisen, Lieferterminen und technischen Anforderungen mit Lieferanten weltweit\n\n• Selbstständige Abwicklung von Anfragen, Bestellungen, Auftragsbestätigungen und Reklamationen\n\n• Pflege relevanter Einkaufs- und Stammdaten sowie Sicherstellung hoher Datenqualität\n\n• Enge Zusammenarbeit mit Bossard Gesellschaften in Europa sowie Unterstützung weiterer Standorte im Einkauf\n\nDein Anforderungsprofil\n\n• Technische oder kaufmännische Grundausbildung mit Erfahrung im industriellen Umfeld (z. B. Produkti-on, Konstruktion, Technik, Supply Chain oder Einkauf)\n\n• Technisches Verständnis sowie Interesse an Beschaffungs-, Verhandlungs- und Lieferantenmanagement-Themen\n\n• Sehr gute Deutsch- sowie verhandlungssichere Englischkenntnisse in Wort und Schrift\n\n• Sicherer Umgang mit MS Office; MS Dynamics Erfahrung von Vorteil\n\n• Proaktive, lösungsorientierte und verhandlungsstarke Persönlichkeit mit hoher Eigeninitiative sowie der Bereitschaft, die Extrameile zu gehen",
         "fr": "Le Groupe Bossard est un partenaire stratégique de premier plan pour les solutions technologiques de fixation industrielle et d'assemblage pour les clients OEM dans le monde entier avec une expertise éprouvée dans les services d'ingénierie et de logistique. Bossard a été fondé à Zug en 1831. Le groupe Bossard emploie plus de 3000 personnes dans 33 comtes du monde entier et est coté à la SIX Swiss Exchange. Choisissez Bossard comme employeur et profitez de conditions d'emploi attrayantes.\n\nAcheteur: en pièces spéciales 80%-100% (tous genres)\n\nVous pensez techniquement, commercer commercialement et ne sont pas satisfaits de la première solution? Que vous soyez issu de la technologie et que vous soyez à la recherche de votre chemin vers l'achat ou que vous ayez déjà une expérience d'achat et que vous aimiez les défis techniques : Nous ne sommes pas à la recherche d'une solution standard, mais d'une personnalité qui prend ses responsabilités, qui reconnaît les opportunités et qui est disposée à aller au-delà avec les fournisseurs internationaux.\n\nVos tâches\n\n• Achat international de pièces spéciales et d'attaches techniques selon la norme du dessin ou de l'industrie\n\n• Évaluation, développement et appui d ' une base internationale de fournisseurs efficace\n\n• Négociation des prix, des dates de livraison et des exigences techniques avec les fournisseurs du monde entier\n\n• Traitement indépendant des demandes, des ordres, des confirmations de commande et des plaintes\n\n• Maintenir les données d'achat et de gestion pertinentes et garantir une qualité élevée des données\n\n• Coopération étroite avec les entreprises Bossard en Europe et soutien à d'autres lieux d'achat\n\nVotre profil de demande\n\n• Formation technique ou commerciale de base ayant une expérience de l'environnement industriel (par exemple, i-on produit, construction, technologie, chaîne d'approvisionnement ou achat)\n\n• Connaissance technique et intérêt pour les questions d'approvisionnement, de négociation et de gestion des fournisseurs\n\n• Très bonne maîtrise de l'allemand et de l'anglais à l'épreuve des négociations en paroles et en écriture\n\n• Gestion sécuritaire de MS Office; l'expérience MS Dynamics est bénéfique\n\n• Proactive, orientée vers la solution et la personnalité de négociation avec un haut niveau d'initiative et la volonté d'aller plus loin"
       },
+      "needsRetranslation": false,
       "location": "Zug",
       "canton": "ZG",
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Einkufer-in-Sonderteile-80--100---all-genders----Bossard-AG_",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:28:13.901Z",
+      "crawledAt": "2026-12-20T23:00:24.217Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -289,6 +290,9 @@
       "jobReqId": null,
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "einkaufer-in-sonderteile-80-100-all-genders-bossard-ag-bossard-zug"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "einkaufer-in-sonderteile-80-100-all-genders-bossard-ag-bossard-zug"
@@ -300,9 +304,6 @@
           "einkaufer-in-sonderteile-80-100-all-genders-bossard-ag-bossard-zug"
         ]
       },
-      "previousSlugs": [
-        "einkaufer-in-sonderteile-80-100-all-genders-bossard-ag-bossard-zug"
-      ],
       "firstSeenAt": "2026-12-18T23:12:48.306Z",
       "salaryMin": 78500,
       "salaryMax": 119000,
@@ -318,7 +319,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:28:13.901Z",
+      "validThrough": "2027-03-04T23:00:24.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -347,12 +348,13 @@
         "de": "The Bossard Group is a leading strategic partner for industrial fastening and assembly technology solutions to OEM customers globally with proven expertise in engineereing and logistic services. Bossard was founded in Zug in 1831. The Bossard Group employs over 3,000 people in 33 countires world-wide and is listed on the SIX Swiss Exchange. Choose Bossard as your employer and benefit from attractive employment conditions.\n\nTeamleiter:in Auftragsbearbeitung 100% (all genders) | Bossard AG\n\nDu übernimmst gerne Verantwortung, behältst den Überblick und packst auch selbst mit an?\nDann bist du bei Bossard genau richtig! In dieser vielseitigen Funktion führst du dein Team, koordinierst Abläufe und gestaltest eine effiziente Logistik aktiv mit.\n\nDas erwartet dich\n\n• Du führst, motivierst und entwickelst dein Team\n\n• Du koordinierst die Auftragsbearbeitung und stellst reibungslose Abläufe sicher\n\n• Du überwachst das Auftragsvolumen und setzt Prioritäten\n\n• Du unterstützt dein Team aktiv im Tagesgeschäft\n\n• Du optimierst Prozesse und stellst unsere Qualitäts- und Sicherheitsstandards sicher\n\nDas bringst du mi t\n\n• Abgeschlossene Logistikausbildung mit Weiterbildung zum Logistikfachmann\n\n• Mehrjährige Logistikerfahrung und ausgewiesene Führungserfahrung\n\n• Organisationsgeschick und eine selbstständige, lösungsorientierte Arbeitsweise\n\n• Kommunikationsstärke, Teamgeist und Verantwortungsbewusstsein\n\n• Sehr gute Deutschkenntnisse, Englisch von Vorteil. MS-Office-Kenntnisse\n\n• SUVA anerkannter Staplerausweis\n\nDas zeichnet dich au s\nDu bist eine engagierte Führungspersönlichkeit mit Hands-on-Mentalität, behältst auch in hektischen Situatio-nen den Überblick und überzeugst durch deine zuverlässige und wertschätzende Art.",
         "fr": "Le Groupe Bossard est un partenaire stratégique de premier plan pour les solutions technologiques de fixation industrielle et d'assemblage pour les clients OEM dans le monde entier avec une expertise éprouvée dans les services d'ingénierie et de logistique. Bossard a été fondé à Zug en 1831. Le groupe Bossard emploie plus de 3000 personnes dans 33 comtes du monde entier et est coté à la SIX Swiss Exchange. Choisissez Bossard comme employeur et profitez de conditions d'emploi attrayantes.\n\nChef d'équipe: dans le traitement des commandes 100% (tous les sexes)\n\nVous aimez prendre des responsabilités, garder un aperçu et aussi prendre sur vous-même?\nAlors vous êtes exactement à Bossard ! Dans cette fonction polyvalente, vous dirigez votre équipe, coordonnez les processus et façonnez activement une logistique efficace.\n\nC'est ce qui vous attend.\n\n• Vous dirigez, motivez et développez votre équipe\n\n• Vous coordonnez le traitement des commandes et assurez la fluidité des processus\n\n• Vous surveillez le volume des commandes et définissez les priorités\n\n• Vous soutenez activement votre équipe dans les affaires quotidiennes\n\n• Vous optimisez les processus et assurez nos normes de qualité et de sécurité\n\nC'est ce que vous apportez avec t\n\n• Formation logistique complétée avec formation continue en tant que spécialiste de la logistique\n\n• Plusieurs années d'expérience en logistique et d'expérience de gestion éprouvée\n\n• Compétence organisationnelle et méthode de travail indépendante axée sur la solution\n\n• Force de communication, esprit d'équipe et responsabilité\n\n• Très bonne connaissance de l'allemand, l'anglais est avantageux. États membres Compétences de bureau\n\n• Certificat de chariot élévateur reconnu VUSA\n\nCeci vous attire au s\nVous êtes un leader engagé avec une mentalité pratique, gardez un aperçu même dans des situations agitées et convainquez avec votre nature fiable et appréciatrice."
       },
+      "needsRetranslation": false,
       "location": "Zug",
       "canton": "ZG",
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Gruppenleiter-Auftragsbearbeitung-100---all-genders----Bossard-AG_",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:28:13.466Z",
+      "crawledAt": "2026-12-20T23:00:23.803Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -373,6 +375,9 @@
       "jobReqId": null,
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "teamleiter-in-auftragsbearbeitung-100-all-genders-bossard-ag-bossard-zug"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-in-auftragsbearbeitung-100-all-genders-bossard-ag-bossard-zug"
@@ -384,9 +389,6 @@
           "teamleiter-in-auftragsbearbeitung-100-all-genders-bossard-ag-bossard-zug"
         ]
       },
-      "previousSlugs": [
-        "teamleiter-in-auftragsbearbeitung-100-all-genders-bossard-ag-bossard-zug"
-      ],
       "firstSeenAt": "2026-12-18T23:12:47.875Z",
       "salaryMin": 96000,
       "salaryMax": 146000,
@@ -402,7 +404,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:28:13.466Z",
+      "validThrough": "2027-03-16T23:00:23.803Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -431,12 +433,13 @@
         "de": "The Bossard Group is a leading strategic partner for industrial fastening and assembly technology solutions to OEM customers globally with proven expertise in engineereing and logistic services. Bossard was founded in Zug in 1831. The Bossard Group employs over 3,000 people in 33 countires world-wide and is listed on the SIX Swiss Exchange. Choose Bossard as your employer and benefit from attractive employment conditions.\n\nTeamleiter:in Wareneingang 100% (all genders) | Bossard AG\n\nDu führst den Wareneingang mit Weitblick, behältst auch bei hohem Volumen den Überblick und sorgst mit deiner Menschenkenntnis für ein motiviertes und leistungsstarkes Team.\n\nDeine Aufgaben\n\n• Du führst und entwickelst das Team Wareneingang\n\n• Du stellst einen effizienten, termin- und qualitätsgerechten Warenfluss sicher\n\n• Du koordinierst die Zusammenarbeit mit internen Schnittstellen\n\n• Du erkennst Optimierungspotenziale und setzt Verbesserungen pragmatisch um\n\n• Du packst bei Bedarf selbst im Tagesgeschäft mit an\n\nDas bringst du mit\n\n• Logistikfachmann/-frau mit eidg. Fachausweis oder vergleichbare Weiterbildung\n\n• Mehrjährige Erfahrung in der Logistik sowie erste Führungserfahrung\n\n• Organisationsstärke und die Fähigkeit, Prioritäten auch bei hohem Arbeitsvolumen zu setzen\n\n• Hohe Sozialkompetenz und ein sicheres Gespür für unterschiedliche Persönlichkeiten\n\n• Deutsch fliessend, Englisch auf gutem Niveau\n\nDas zeichnet dich aus\n\n• Du denkst voraus, triffst Entscheidungen und übernimmst Verantwortung\n\n• Du bleibst auch unter Druck ruhig und handlungsfähig\n\n• Du kommunizierst klar und verbindlich\n\n• Du arbeitest pragmatisch, lösungsorientiert und mit einer Hands-on-Mentalität\n\n• Du förderst eine positive und leistungsorientierte Teamkultur",
         "fr": "Le Groupe Bossard est un partenaire stratégique de premier plan pour les solutions technologiques de fixation industrielle et d'assemblage pour les clients OEM dans le monde entier avec une expertise éprouvée dans les services d'ingénierie et de logistique. Bossard a été fondé à Zug en 1831. Le groupe Bossard emploie plus de 3000 personnes dans 33 comtes du monde entier et est coté à la SIX Swiss Exchange. Choisissez Bossard comme employeur et profitez de conditions d'emploi attrayantes.\n\nChef d'équipe: dans la réception des marchandises 100% (tous les sexes)\n\nVous guidez les produits entrants avec prévoyance, gardez un aperçu même à des volumes élevés et utilisez vos connaissances humaines pour assurer une équipe motivée et puissante.\n\nVos tâches\n\n• Vous dirigez et développez la réception de marchandises de l'équipe\n\n• Vous assurez un flux de marchandises efficace, rapide et de qualité\n\n• Vous coordonnez la coopération avec les interfaces internes\n\n• Vous reconnaissez le potentiel d'optimisation et implémentez les améliorations de façon pragmatique\n\n• Si nécessaire, vous pouvez prendre part aux affaires quotidiennes\n\nApporte ça avec toi.\n\n• Spécialiste en logistique avec un certificat fédéral ou une formation complémentaire comparable\n\n• Plusieurs années d'expérience en logistique et en gestion initiale\n\n• La force organisationnelle et la capacité de fixer des priorités, même à un volume de travail élevé\n\n• Des compétences sociales élevées et un sentiment de sécurité pour différentes personnalités\n\n• Allemand couramment, anglais à un bon niveau\n\nCela vous distingue\n\n• Vous pensez à l'avenir, prenez des décisions et prenez des responsabilités\n\n• Vous restez calme et capable d'agir sous la pression\n\n• Vous communiquez clairement et clairement\n\n• Vous travaillez de façon pragmatique, orientée vers la solution et avec une mentalité pratique\n\n• Vous faites la promotion d'une culture d'équipe positive et axée sur la performance"
       },
+      "needsRetranslation": false,
       "location": "Zug",
       "canton": "ZG",
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Teamleiter-in-Wareneingang-100---all-genders----Bossard-AG_",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:28:12.999Z",
+      "crawledAt": "2026-12-20T23:00:23.387Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -457,6 +460,9 @@
       "jobReqId": null,
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "teamleiter-in-wareneingang-100-all-genders-bossard-ag-bossard-zug"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-in-wareneingang-100-all-genders-bossard-ag-bossard-zug"
@@ -468,9 +474,6 @@
           "teamleiter-in-wareneingang-100-all-genders-bossard-ag-bossard-zug"
         ]
       },
-      "previousSlugs": [
-        "teamleiter-in-wareneingang-100-all-genders-bossard-ag-bossard-zug"
-      ],
       "firstSeenAt": "2026-12-18T23:12:47.454Z",
       "salaryMin": 96000,
       "salaryMax": 146000,
@@ -486,7 +489,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:28:12.999Z",
+      "validThrough": "2027-03-16T23:00:23.387Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "key": "formacomm-ch",
   "label": "formacomm Sàrl",
-  "generatedAt": "2026-12-19T22:49:24.247Z",
+  "generatedAt": "2026-12-20T22:29:32.423Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -35,16 +35,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 11346,
-  "avgDurationMs": 11346,
+  "unchangedCount": 1,
+  "durationMs": 7482,
+  "avgDurationMs": 7482,
   "durationHistory": [
-    11346
+    7482
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "formacomm-ch-2bd323f83c95",
       "slug": "formatore-in-contabilita-formacomm-sarl-lausanne-vd",
@@ -57,7 +59,7 @@
       "url": "https://formacomm.ch/emplois/formateur-en-comptabilite",
       "source": "formacomm Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T22:49:16.567Z",
+      "crawledAt": "2026-12-20T22:29:26.217Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -75,24 +77,21 @@
       "postedDate": "2026-12-07T16:33:26+00:00",
       "postingDateSource": "reported",
       "applyUrl": "https://formacomm.ch/emplois/formateur-en-comptabilite",
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-19T01:46:04.521Z",
       "salaryMin": 104500,
       "salaryMax": 183500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:49:16.567Z",
+      "validThrough": "2027-03-07T22:29:26.217Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 93,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 21,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }

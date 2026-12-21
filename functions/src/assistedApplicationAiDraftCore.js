@@ -100,6 +100,12 @@ export function sanitizeProfile(raw, { legacy = false, cvText = '' } = {}) {
 
 const EXPERIENCE_KINDS = new Set(['job', 'apprenticeship', 'internship', 'trial_apprenticeship', 'side_job', 'volunteer']);
 
+const SUBMISSION_METHODS = new Set(['online', 'email', 'postal', 'in_person', 'unknown']);
+const SUBMISSION_EVIDENCE_LIMITS = {
+  quote: 1200, emailExcludedQuote: 300, recipient: 200, address: 400,
+  deadline: 160, envelopeMarking: 200, photoQuote: 200,
+};
+
 export function sanitizeRequirements(raw) {
   const requirements = list(raw?.requirements, 12).map((item) => {
     const basis = item?.basis === 'inferred' ? 'inferred' : 'stated';
@@ -126,6 +132,11 @@ export function sanitizeRequirements(raw) {
     applicationEmail: clean(raw?.applicationEmail, 254),
     contactPerson: clean(raw?.contactPerson, 200),
     applicationInstructions: clean(raw?.applicationInstructions, 400),
+    submissionMethod: {
+      method: SUBMISSION_METHODS.has(raw?.submissionMethod?.method) ? raw.submissionMethod.method : 'unknown',
+      ...Object.fromEntries(Object.entries(SUBMISSION_EVIDENCE_LIMITS)
+        .map(([field, limit]) => [field, clean(raw?.submissionMethod?.[field], limit)])),
+    },
     requestedDocuments: list(raw?.requestedDocuments, 8).map((item) => ({
       document: clean(item?.document, 160),
       kind: clean(item?.kind, 30),
@@ -413,10 +424,16 @@ export function hasUnverifiedCurrentStudentEligibility(postingText, profile = {}
   });
 }
 
+// A paper-only claim needs a paper cue (an envelope, the post, or delivery to a named office), no rejection of it
+// and no electronic channel offered next to it (verifyQuotes).
+const PAPER_SUBMISSION_RE = /\b(?:bust[ae]|plic[oh][i]?|per posta|posta raccomandata|a mano|di persona|consegn\w* personalmente|umschlag|per post|postalisch|briefpost|sous pli|par courrier|par la poste|voie postale|en mains propres|en personne|personlich (?:abgeben|einreichen)|by (?:registered )?(?:post|mail)|sealed envelope|in person|hand.deliver|consegn\w*\s+(?:[\w']+,?\s+){0,4}?(?:presso|alla|allo|all'|al)\s*(?:(?:la|il|lo|l')\s*)?(?:cancelleria|segreteria|municipio|ufficio|sportello|amministrazione|casa comunale|ricezione)|(?:depos|remettre|remis)\w*\s+(?:[\w']+\s+){0,3}?(?:au|aux|a la|a l'|aupres d[eu] (?:la |l')?)\s*(?:chancellerie|secretariat|administration|guichet|bureau|greffe|reception)|(?:gemeindekanzlei|kanzlei|gemeindeverwaltung|schalter|empfang|sekretariat)\w*\s+(?:[\w']+\s+){0,4}?abzugeben|(?:deliver\w*|hand(?:ed)? in)\s+(?:[\w']+\s+){0,3}?(?:to|at) the\s+(?:[\w']+\s+)?(?:office|chancellery|reception|front desk|town hall|city hall))\b/;
+const SUBMISSION_REJECTION_RE = /\b(?:non\b[^.!?]*\b(?:considerat|accettat|ritenut|ammess)\w*|entsorgt|nicht (?:berucksichtigt|angenommen|akzeptiert)|ne\b[^.!?]*\bpas\b|(?:not|never)\s+(?:be\s+)?(?:accepted|considered)|(?:will|are)\s+not\s+(?:be\s+)?(?:accepted|considered)|refus\w*|rejected)\b/;
+const ELECTRONIC_SUBMISSION_RE = /\b(?:e[ -]?mail|online|(?:modulo|formulaire|formular)\s+(?:web|en ligne|online)|portale|portail|bewerbungsportal)\b/;
+
 /** A quote the posting does not contain verbatim is dropped, not trusted. */
 export function verifyQuotes(requirements, postingText) {
   const haystack = normalizedHaystack(postingText);
-  const holds = (quote) => !quote || haystack.includes(clean(quote, 400).toLowerCase());
+  const holds = (quote, limit = 400) => !quote || haystack.includes(clean(quote, limit).toLowerCase());
   const normalizedPosting = normalizeEligibilityEvidence(postingText);
   for (const item of requirements.requirements) {
     if (!holds(item.quote)) {
@@ -444,6 +461,33 @@ export function verifyQuotes(requirements, postingText) {
   }
   if (requirements.applicationEmail && !haystack.includes(requirements.applicationEmail.toLowerCase())) {
     requirements.applicationEmail = '';
+  }
+  const submission = requirements.submissionMethod;
+  if (submission) {
+    for (const [field, limit] of Object.entries(SUBMISSION_EVIDENCE_LIMITS)) {
+      if (!holds(submission[field], limit)) submission[field] = '';
+    }
+    const withoutEmail = normalizeEligibilityEvidence(submission.emailExcludedQuote);
+    const emailExcluded = /\be[ -]?mail\b/.test(withoutEmail) && SUBMISSION_REJECTION_RE.test(withoutEmail);
+    if (!emailExcluded) submission.emailExcludedQuote = '';
+    if (['postal', 'in_person'].includes(submission.method)) {
+      const quote = normalizeEligibilityEvidence(submission.quote);
+      // Check the whole source sentence even if the quoted excerpt stops before a rejection or an alternative.
+      const source = emailExcluded ? normalizedPosting.replace(withoutEmail, '') : normalizedPosting;
+      const sentences = source.split(/(?<=[.!?;])\s+/);
+      const conflictingSentence = sentences.some((sentence) => {
+        if (quote && sentence.includes(quote) && SUBMISSION_REJECTION_RE.test(sentence)) return true;
+        return ELECTRONIC_SUBMISSION_RE.test(sentence) && !SUBMISSION_REJECTION_RE.test(sentence)
+          && (PAPER_SUBMISSION_RE.test(sentence) || /\b(?:candidatur\w*|apply|applications?|bewerb\w*|postul\w*)\b/.test(sentence));
+      });
+      if (!PAPER_SUBMISSION_RE.test(quote) || SUBMISSION_REJECTION_RE.test(quote) || conflictingSentence
+        || (requirements.applicationEmail && !emailExcluded)) {
+        submission.method = 'unknown';
+        for (const field of Object.keys(SUBMISSION_EVIDENCE_LIMITS)) submission[field] = '';
+      } else if (submission.method === 'postal' && emailExcluded) {
+        requirements.applicationEmail = '';
+      }
+    }
   }
   return requirements;
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "microsoft",
-  "assembledAt": "2026-12-19T21:28:12.939Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T23:15:17.591Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "microsoft-200059047",
@@ -34,7 +34,7 @@
       "url": "https://apply.careers.microsoft.com/careers/job/1970393557020995",
       "source": "Microsoft Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:28:06.271Z",
+      "crawledAt": "2026-12-20T23:15:08.895Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -60,7 +60,7 @@
           "customer-success-account-management-student-worker-opportunities-microsoft-zurich"
         ]
       },
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "firstSeenAt": "2026-10-09T21:14:28.763Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -78,7 +78,7 @@
       "streetAddress": "The Circle 02",
       "postalCode": "8001",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:28:06.271Z",
+      "validThrough": "2027-03-18T23:15:08.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://apply.careers.microsoft.com/careers/job/1970393557048767",
       "source": "Microsoft Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:28:06.268Z",
+      "crawledAt": "2026-12-20T23:15:08.892Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -130,6 +130,9 @@
       "applyUrl": "https://apply.careers.microsoft.com/careers/job/1970393557048767",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-researcher-engineer-ai-for-biomolecular-modelling-and-simulation-microsoft-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "senior-researcher-engineer-ai-for-biomolecular-modelling-and-simulation-microsoft-zurich"
@@ -141,10 +144,7 @@
           "senior-researcher-engineer-ai-for-biomolecular-modelling-and-simulation-microsoft-zurich"
         ]
       },
-      "previousSlugs": [
-        "senior-researcher-engineer-ai-for-biomolecular-modelling-and-simulation-microsoft-zurich"
-      ],
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "firstSeenAt": "2026-12-19T00:59:31.248Z",
       "salaryMin": 113500,
       "salaryMax": 172000,
@@ -162,7 +162,7 @@
       "streetAddress": "The Circle 02",
       "postalCode": "8001",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T21:28:06.268Z",
+      "validThrough": "2027-03-11T23:15:08.892Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -196,7 +196,7 @@
       "url": "https://apply.careers.microsoft.com/careers/job/1970393556999278",
       "source": "Microsoft Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:28:06.266Z",
+      "crawledAt": "2026-12-20T23:15:08.889Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -239,7 +239,7 @@
       "streetAddress": "The Circle 02",
       "postalCode": "8001",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T21:28:06.266Z",
+      "validThrough": "2027-03-16T23:15:08.889Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -273,7 +273,7 @@
       "url": "https://apply.careers.microsoft.com/careers/job/1970393557115405",
       "source": "Microsoft Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:28:06.262Z",
+      "crawledAt": "2026-12-20T23:15:08.884Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -322,7 +322,7 @@
       "streetAddress": "The Circle 02",
       "postalCode": "8001",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T21:28:06.262Z",
+      "validThrough": "2027-03-13T23:15:08.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -356,7 +356,7 @@
       "url": "https://apply.careers.microsoft.com/careers/job/1970393557021004",
       "source": "Microsoft Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:28:06.257Z",
+      "crawledAt": "2026-12-20T23:15:08.875Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -405,7 +405,7 @@
       "streetAddress": "The Circle 02",
       "postalCode": "8001",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:28:06.257Z",
+      "validThrough": "2027-01-19T23:15:08.875Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -439,7 +439,7 @@
       "url": "https://apply.careers.microsoft.com/careers/job/1970393557020996",
       "source": "Microsoft Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:28:06.252Z",
+      "crawledAt": "2026-12-20T23:15:08.870Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -482,7 +482,7 @@
       "streetAddress": "The Circle 02",
       "postalCode": "8001",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:28:06.252Z",
+      "validThrough": "2027-02-21T23:15:08.870Z",
       "validThroughSource": "last-observed-window"
     }
   ]

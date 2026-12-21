@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clinique-cic",
-  "assembledAt": "2026-12-19T21:59:07.472Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T21:58:28.704Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "clinique-cic-75c5d5bcfec6",
@@ -34,7 +34,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/2595683c-c4ce-4b48-85de-374801a645d0/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:56:30.063Z",
+      "crawledAt": "2026-12-20T21:55:57.842Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -92,20 +92,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:56:30.063Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "infermiere-ra-clinique-cic-saxon-clarens-clarens": "VD",
-          "infirmier-ere-clinique-cic-clarens-2": "VD"
-        },
-        "en": {
-          "infirmier-ere-clinique-cic-clarens-2": "VD"
-        },
-        "de": {
-          "infirmier-ere-clinique-cic-clarens-2": "VD"
-        }
-      }
+      "validThrough": "2027-02-23T21:55:57.842Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "clinique-cic-8152519953b2",
@@ -139,7 +127,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/bb52bd53-dd6f-442f-b0e3-214ad46703fb/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:56:29.588Z",
+      "crawledAt": "2026-12-20T21:55:57.393Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -191,7 +179,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:56:29.588Z",
+      "validThrough": "2027-02-23T21:55:57.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -226,7 +214,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/f7f6f27d-f1d9-43b2-9e80-c454de4fe77b/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:56:29.131Z",
+      "crawledAt": "2026-12-20T21:55:56.920Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -278,7 +266,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:56:29.131Z",
+      "validThrough": "2027-02-23T21:55:56.920Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -312,7 +300,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/e009b67c-d3c5-4bb1-ba8b-323b2d3125a2/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:56:28.685Z",
+      "crawledAt": "2026-12-20T21:55:56.173Z",
       "addressLocality": "Saxon",
       "addressRegion": "VS",
       "streetAddress": "Saxon",
@@ -364,8 +352,83 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:56:28.685Z",
+      "validThrough": "2027-02-28T21:55:56.173Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "clinique-cic-cc392780ef25",
+      "slug": "infirmier-ere-clinique-cic-clarens-2",
+      "slugByLocale": {
+        "fr": "infirmier-ere-clinique-cic-clarens",
+        "it": "infirmier-ere-clinique-cic-clarens-2",
+        "en": "infirmier-ere-clinique-cic-clarens-2",
+        "de": "infirmier-ere-clinique-cic-clarens-2"
+      },
+      "company": "Clinique CIC (Saxon & Clarens)",
+      "companyKey": "clinique-cic",
+      "companyDomain": "cliniquecic-saxon.ch",
+      "title": "Infirmier/ère",
+      "titleByLocale": {
+        "fr": "Infirmier/ère",
+        "it": "Infirmier/ère",
+        "en": "Infirmier/ère",
+        "de": "Infirmier/ère"
+      },
+      "description": "Clinique CIC Suisse est un groupe de cliniques accessibles à tous, fondé sur deux principes forts :\n• Garantir des soins de qualité pour tous, quelle que soit la couverture assécurologique (division commune, semi-privée, privée).\n• Favoriser le contact avec nos patients en les accueillant dans des structures à visage humain. Clinique CIC Suisse offre à ses patients une prise en charge complète et personnalisée. Nos cliniques sont équipées avec des infrastructures chirurgicales de dernière génération permettant aux équipes médicales de pratiquer des techniques de pointe et de délivrer des soins et traitements de manière optimale. Clinique CIC Suisse déploie actuellement ses activités dans deux cliniques, situées à Clarens et à Saxon. Afin de renforcer son équipe, Clinique CIC Suisse recherche pour ses sites de Clarens et Saxon un·e : Infirmier·ère 80% à 100% CDD 6 mois évolutif Profil demandé :\n• Diplôme HES en soins infirmiers, ou équivalent avec reconnaissance Croix-Rouge\n• Expérience en chirurgie\n• Expérience aïgue en soins un atout\n• Maîtrise de la langue française, notions d'une deuxième langue un atout\n• Aptitude au travail en équipe et pluridisciplinaire\n• Flexibilité\n• Respect du secret professionnel Spécificités:\n• Travail en chirurgie (orthopédie, gynécologie, urologie, ...)\n• Majorité des horaires en 12h\n• Travail en semaine et week-end\n• Travail majoritaire de jour et de nuit Nous vous offrons :\n• Une fonction attrayante dansun secteur dynamique.\n• La possibilité d'évoluer dans un groupe en développement et à taille humaine.\n• Une activité variée.\n• Un fonds de prévoyance attractif. Date d'entrée : dès que possible ou à convenir En cas d'intérêt, nous vous remercions de bien vouloir nous faire parvenir votre dossier complet (CV, lettre de motivation, copie de diplômes et des certificats de travail) par le biais du site Jobup.",
+      "descriptionByLocale": {
+        "fr": "Clinique CIC Suisse est un groupe de cliniques accessibles à tous, fondé sur deux principes forts :\n• Garantir des soins de qualité pour tous, quelle que soit la couverture assécurologique (division commune, semi-privée, privée).\n• Favoriser le contact avec nos patients en les accueillant dans des structures à visage humain. Clinique CIC Suisse offre à ses patients une prise en charge complète et personnalisée. Nos cliniques sont équipées avec des infrastructures chirurgicales de dernière génération permettant aux équipes médicales de pratiquer des techniques de pointe et de délivrer des soins et traitements de manière optimale. Clinique CIC Suisse déploie actuellement ses activités dans deux cliniques, situées à Clarens et à Saxon. Afin de renforcer son équipe, Clinique CIC Suisse recherche pour ses sites de Clarens et Saxon un·e : Infirmier·ère 80% à 100% CDD 6 mois évolutif Profil demandé :\n• Diplôme HES en soins infirmiers, ou équivalent avec reconnaissance Croix-Rouge\n• Expérience en chirurgie\n• Expérience aïgue en soins un atout\n• Maîtrise de la langue française, notions d'une deuxième langue un atout\n• Aptitude au travail en équipe et pluridisciplinaire\n• Flexibilité\n• Respect du secret professionnel Spécificités:\n• Travail en chirurgie (orthopédie, gynécologie, urologie, ...)\n• Majorité des horaires en 12h\n• Travail en semaine et week-end\n• Travail majoritaire de jour et de nuit Nous vous offrons :\n• Une fonction attrayante dansun secteur dynamique.\n• La possibilité d'évoluer dans un groupe en développement et à taille humaine.\n• Une activité variée.\n• Un fonds de prévoyance attractif. Date d'entrée : dès que possible ou à convenir En cas d'intérêt, nous vous remercions de bien vouloir nous faire parvenir votre dossier complet (CV, lettre de motivation, copie de diplômes et des certificats de travail) par le biais du site Jobup.",
+        "it": "Clinique CIC Suisse est un groupe de cliniques accessibles à tous, fondé sur deux principes forts :\n• Garantir des soins de qualité pour tous, quelle que soit la couverture assécurologique (division commune, semi-privée, privée).\n• Favoriser le contact avec nos patients en les accueillant dans des structures à visage humain. Clinique CIC Suisse offre à ses patients une prise en charge complète et personnalisée. Nos cliniques sont équipées avec des infrastructures chirurgicales de dernière génération permettant aux équipes médicales de pratiquer des techniques de pointe et de délivrer des soins et traitements de manière optimale. Clinique CIC Suisse déploie actuellement ses activités dans deux cliniques, situées à Clarens et à Saxon. Afin de renforcer son équipe, Clinique CIC Suisse recherche pour ses sites de Clarens et Saxon un·e : Infirmier·ère 80% à 100% CDD 6 mois évolutif Profil demandé :\n• Diplôme HES en soins infirmiers, ou équivalent avec reconnaissance Croix-Rouge\n• Expérience en chirurgie\n• Expérience aïgue en soins un atout\n• Maîtrise de la langue française, notions d'une deuxième langue un atout\n• Aptitude au travail en équipe et pluridisciplinaire\n• Flexibilité\n• Respect du secret professionnel Spécificités:\n• Travail en chirurgie (orthopédie, gynécologie, urologie, ...)\n• Majorité des horaires en 12h\n• Travail en semaine et week-end\n• Travail majoritaire de jour et de nuit Nous vous offrons :\n• Une fonction attrayante dansun secteur dynamique.\n• La possibilité d'évoluer dans un groupe en développement et à taille humaine.\n• Une activité variée.\n• Un fonds de prévoyance attractif. Date d'entrée : dès que possible ou à convenir En cas d'intérêt, nous vous remercions de bien vouloir nous faire parvenir votre dossier complet (CV, lettre de motivation, copie de diplômes et des certificats de travail) par le biais du site Jobup.",
+        "en": "Clinique CIC Suisse est un groupe de cliniques accessibles à tous, fondé sur deux principes forts :\n• Garantir des soins de qualité pour tous, quelle que soit la couverture assécurologique (division commune, semi-privée, privée).\n• Favoriser le contact avec nos patients en les accueillant dans des structures à visage humain. Clinique CIC Suisse offre à ses patients une prise en charge complète et personnalisée. Nos cliniques sont équipées avec des infrastructures chirurgicales de dernière génération permettant aux équipes médicales de pratiquer des techniques de pointe et de délivrer des soins et traitements de manière optimale. Clinique CIC Suisse déploie actuellement ses activités dans deux cliniques, situées à Clarens et à Saxon. Afin de renforcer son équipe, Clinique CIC Suisse recherche pour ses sites de Clarens et Saxon un·e : Infirmier·ère 80% à 100% CDD 6 mois évolutif Profil demandé :\n• Diplôme HES en soins infirmiers, ou équivalent avec reconnaissance Croix-Rouge\n• Expérience en chirurgie\n• Expérience aïgue en soins un atout\n• Maîtrise de la langue française, notions d'une deuxième langue un atout\n• Aptitude au travail en équipe et pluridisciplinaire\n• Flexibilité\n• Respect du secret professionnel Spécificités:\n• Travail en chirurgie (orthopédie, gynécologie, urologie, ...)\n• Majorité des horaires en 12h\n• Travail en semaine et week-end\n• Travail majoritaire de jour et de nuit Nous vous offrons :\n• Une fonction attrayante dansun secteur dynamique.\n• La possibilité d'évoluer dans un groupe en développement et à taille humaine.\n• Une activité variée.\n• Un fonds de prévoyance attractif. Date d'entrée : dès que possible ou à convenir En cas d'intérêt, nous vous remercions de bien vouloir nous faire parvenir votre dossier complet (CV, lettre de motivation, copie de diplômes et des certificats de travail) par le biais du site Jobup.",
+        "de": "Clinique CIC Suisse est un groupe de cliniques accessibles à tous, fondé sur deux principes forts :\n• Garantir des soins de qualité pour tous, quelle que soit la couverture assécurologique (division commune, semi-privée, privée).\n• Favoriser le contact avec nos patients en les accueillant dans des structures à visage humain. Clinique CIC Suisse offre à ses patients une prise en charge complète et personnalisée. Nos cliniques sont équipées avec des infrastructures chirurgicales de dernière génération permettant aux équipes médicales de pratiquer des techniques de pointe et de délivrer des soins et traitements de manière optimale. Clinique CIC Suisse déploie actuellement ses activités dans deux cliniques, situées à Clarens et à Saxon. Afin de renforcer son équipe, Clinique CIC Suisse recherche pour ses sites de Clarens et Saxon un·e : Infirmier·ère 80% à 100% CDD 6 mois évolutif Profil demandé :\n• Diplôme HES en soins infirmiers, ou équivalent avec reconnaissance Croix-Rouge\n• Expérience en chirurgie\n• Expérience aïgue en soins un atout\n• Maîtrise de la langue française, notions d'une deuxième langue un atout\n• Aptitude au travail en équipe et pluridisciplinaire\n• Flexibilité\n• Respect du secret professionnel Spécificités:\n• Travail en chirurgie (orthopédie, gynécologie, urologie, ...)\n• Majorité des horaires en 12h\n• Travail en semaine et week-end\n• Travail majoritaire de jour et de nuit Nous vous offrons :\n• Une fonction attrayante dansun secteur dynamique.\n• La possibilité d'évoluer dans un groupe en développement et à taille humaine.\n• Une activité variée.\n• Un fonds de prévoyance attractif. Date d'entrée : dès que possible ou à convenir En cas d'intérêt, nous vous remercions de bien vouloir nous faire parvenir votre dossier complet (CV, lettre de motivation, copie de diplômes et des certificats de travail) par le biais du site Jobup."
+      },
+      "needsRetranslation": true,
+      "location": "Clarens",
+      "canton": "VD",
+      "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/d040cfb3-b169-49e6-8da9-9893161e4bc5/",
+      "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-20T21:55:55.721Z",
+      "addressLocality": "Clarens",
+      "addressRegion": "VD",
+      "streetAddress": "Clarens",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1815",
+      "hiringOrganization": {
+        "name": "Clinique CIC (Saxon & Clarens)"
+      },
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-11",
+      "postedDate": "2026-12-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.jobup.ch/fr/application/create/d040cfb3-b169-49e6-8da9-9893161e4bc5?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "salaryMin": 86500,
+      "salaryMax": 120500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 86500,
+          "maxValue": 120500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-11T21:55:55.721Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-10T10:50:11.262Z"
     }
   ]
 }

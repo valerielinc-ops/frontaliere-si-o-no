@@ -94,6 +94,20 @@ import { companyFollowMountPlaceholder } from './shared/companyFollowMountPlaceh
 import { adSlotHtml, infeedAdListItemHtml } from './lib/adSlotHtml';
 import { shouldPlaceInfeedAd } from '../services/adsenseSlots';
 import {
+  activeJobLivenessExclusionReason,
+  selectLiveListingInventory,
+} from '../scripts/lib/active-job-liveness.mjs';
+import {
+  activeJobDetailInventoryExclusionReason,
+  isActiveJobDetailLocaleRouteOwner,
+  selectActiveJobDetailInventoryWithRouteOwners,
+} from './shared/activeJobDetailInventory.mjs';
+import { compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
+import {
+  hasReliableListingIdentity,
+  listingInventoryId,
+} from '../scripts/lib/listing-inventory-identity.mjs';
+import {
   H1_STYLE,
   H2_STYLE,
   HERO_EYEBROW_STYLE,
@@ -113,6 +127,7 @@ import { buildTitleWithBrand } from './shared/titleSuffix';
 import { capSearchStatsLandingTitle } from './jobsSeoPagesPlugin';
 import { renderJobBoardCommuterContext } from './shared/jobBoardCommuterContext';
 import {
+  resolveCantonGroup as sharedResolveCantonGroup,
   resolveCantonSection as sharedResolveCantonSection,
   resolveJobCanton as sharedResolveJobCanton,
 } from './shared/cantonSection';
@@ -216,6 +231,8 @@ const WEEKLY_EMPLOYERS_DISCOVER_MORE_CTAS: Record<WeeklyEmployersLocale, Readonl
 export interface WeeklyCountableJob {
   id?: string;
   slug?: string;
+  listingIdentityReliable?: boolean;
+  canton?: string;
   slugByLocale?: Partial<Record<WeeklyEmployersLocale, string>>;
   title?: string;
   titleByLocale?: Partial<Record<WeeklyEmployersLocale, string>>;
@@ -225,11 +242,15 @@ export interface WeeklyCountableJob {
   companyLogoKey?: string | null;
   location?: string;
   addressLocality?: string;
+  addressRegion?: string;
   postingDateSource?: string;
   datePosted?: string;
   postedDate?: string;
   firstSeenAt?: string;
   expired?: boolean;
+  expiredAt?: string;
+  sourceUrl?: string;
+  sourceIdentity?: string;
   needsRetranslation?: boolean | Partial<Record<WeeklyEmployersLocale, boolean>>;
   sourceLang?: WeeklyEmployersLocale;
   description?: string;
@@ -254,11 +275,72 @@ export interface WeeklyCountableJob {
       value?: number;
       unitText?: string;
     };
-  };
+  } | null;
   streetAddress?: string;
   postalCode?: string;
   companyDomain?: string;
   url?: string;
+}
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function optionalStringField(record: Record<string, unknown>, key: string): boolean {
+  const value = record[key];
+  return value === undefined || typeof value === 'string';
+}
+
+function optionalNumberField(record: Record<string, unknown>, key: string): boolean {
+  const value = record[key];
+  return value === undefined || typeof value === 'number';
+}
+
+function isLocaleRecord(value: unknown, validValue: (entry: unknown) => boolean): boolean {
+  if (value === undefined) return true;
+  if (!isPlainRecord(value)) return false;
+  return Object.entries(value).every(([key, entry]) => (
+    WEEKLY_EMPLOYERS_LOCALES.some((locale) => locale === key) && validValue(entry)
+  ));
+}
+
+function isWeeklyCountableJob(value: unknown): value is WeeklyCountableJob {
+  if (!isPlainRecord(value)) return false;
+  const stringFields = [
+    'id', 'slug', 'canton', 'title', 'company', 'companyKey', 'municipalityKey',
+    'location', 'addressLocality', 'addressRegion', 'postingDateSource', 'datePosted',
+    'postedDate', 'firstSeenAt', 'expiredAt', 'sourceUrl', 'sourceIdentity', 'description',
+    'category', 'sector', 'contract', 'employmentType', 'salaryCurrency', 'streetAddress',
+    'postalCode', 'companyDomain', 'url',
+  ];
+  if (!stringFields.every((key) => optionalStringField(value, key))) return false;
+  if (value.listingIdentityReliable !== undefined && typeof value.listingIdentityReliable !== 'boolean') return false;
+  if (value.expired !== undefined && typeof value.expired !== 'boolean') return false;
+  if (!['salaryMin', 'salaryMax'].every((key) => optionalNumberField(value, key))) return false;
+  if (value.companyLogoKey !== undefined && value.companyLogoKey !== null && typeof value.companyLogoKey !== 'string') return false;
+  if (!isLocaleRecord(value.slugByLocale, (entry) => typeof entry === 'string')) return false;
+  if (!isLocaleRecord(value.titleByLocale, (entry) => typeof entry === 'string')) return false;
+  if (!isLocaleRecord(value.descriptionByLocale, (entry) => typeof entry === 'string')) return false;
+  if (value.sourceLang !== undefined && !WEEKLY_EMPLOYERS_LOCALES.some((locale) => locale === value.sourceLang)) return false;
+  if (value.needsRetranslation !== undefined && typeof value.needsRetranslation !== 'boolean'
+    && !isLocaleRecord(value.needsRetranslation, (entry) => typeof entry === 'boolean')) return false;
+  const baseSalary = value.baseSalary;
+  if (baseSalary !== undefined && baseSalary !== null) {
+    if (!isPlainRecord(baseSalary) || !optionalStringField(baseSalary, 'currency')) return false;
+    const salaryValue = baseSalary.value;
+    if (salaryValue !== undefined) {
+      if (!isPlainRecord(salaryValue)
+        || !['minValue', 'maxValue', 'value'].every((key) => optionalNumberField(salaryValue, key))
+        || !optionalStringField(salaryValue, 'unitText')) return false;
+    }
+  }
+  return true;
+}
+
+export type ActiveWeeklyCountableJob = WeeklyCountableJob & { id: string; slug: string };
+
+function hasActiveWeeklyIdentity(job: WeeklyCountableJob): job is ActiveWeeklyCountableJob {
+  return typeof job.id === 'string' && typeof job.slug === 'string';
 }
 
 /** Minimal shape persisted to data/jobs-snapshots-history/{YYYY-WW}.json. */
@@ -313,6 +395,7 @@ function jobIsActive(
 ): boolean {
   if (!job || typeof job !== 'object') return false;
   if (job.expired) return false;
+  if (activeJobLivenessExclusionReason(job) !== null) return false;
   const nr = job.needsRetranslation;
   // needsRetranslation=true only means translations FROM the source locale
   // are stale — never that the source locale's own content is bad (#4715).
@@ -324,6 +407,34 @@ function jobIsActive(
   const fallback = locale === 'it' ? job.description : undefined;
   const desc = localeDesc && localeDesc.trim().length > 0 ? localeDesc : fallback;
   return wordCount(desc) >= 50;
+}
+
+export function resolveWeeklyJobCanton(job: WeeklyCountableJob): string {
+  return sharedResolveJobCanton({
+    canton: typeof job.canton === 'string' ? job.canton : undefined,
+    location: job.location,
+  });
+}
+
+/** Select one active source row per stable listing ID for any count/group. */
+function uniqueActiveJobsForLocale(
+  jobs: readonly WeeklyCountableJob[],
+  locale: WeeklyEmployersLocale,
+  routeOwners?: ReadonlyMap<string, ActiveWeeklyCountableJob | null>,
+): WeeklyCountableJob[] {
+  const liveWinners = selectLiveListingInventory(jobs.filter((job) => !job.expired));
+  return liveWinners.filter((job) => {
+    if (routeOwners) {
+      if (!hasActiveWeeklyIdentity(job)) return false;
+      if (!isActiveJobDetailLocaleRouteOwner(
+        job,
+        locale,
+        resolveWeeklyJobCanton,
+        routeOwners,
+      )) return false;
+    }
+    return jobIsActive(job, locale);
+  });
 }
 
 /** Case-insensitive city match against location / addressLocality. */
@@ -378,10 +489,8 @@ function uniformMunicipalityKey(jobs: readonly WeeklyCountableJob[]): string | u
  *     each doing `jobs.filter(jobIsActive('it') && jobMatchesCity && key===)`.
  *
  * The partition pre-computes both groupings ONCE so each per-iteration body
- * becomes a Map lookup. Output (paths, counts, ordering) is byte-identical
- * because the underlying predicates and input order are unchanged — the
- * partition only memoises the filter result, it does not change WHAT
- * matches.
+ * becomes a Map lookup. It applies the same locale eligibility and city
+ * predicates, then counts each stable listing identity once per locale.
  */
 export interface WeeklyEmployersJobPartition {
   /**
@@ -403,16 +512,18 @@ export interface WeeklyEmployersJobPartition {
     WeeklyEmployersCompanyCity,
     ReadonlyMap<string, readonly WeeklyCountableJob[]>
   >;
+  /** Exact active-detail route owners used for locale-specific company cards. */
+  readonly routeOwners?: ReadonlyMap<string, ActiveWeeklyCountableJob | null>;
 }
 
 /**
- * Build the partition. Iterates `jobs` once per (locale × city) and once
- * more for the company-city map; the input order is preserved so any
- * downstream iteration produces the same ordering as the original
- * `.filter(...)` chain.
+ * Build the partition from live rows, deduplicated by stable listing ID.
+ * The input order is preserved so the first source record remains the
+ * deterministic representative when a posting appears more than once.
  */
 export function partitionWeeklyEmployerJobs(
   jobs: readonly WeeklyCountableJob[],
+  routeOwners?: ReadonlyMap<string, ActiveWeeklyCountableJob | null>,
 ): WeeklyEmployersJobPartition {
   const byLocaleCity = new Map<
     WeeklyEmployersLocale,
@@ -434,36 +545,43 @@ export function partitionWeeklyEmployerJobs(
     byCityEmployerIt.set(city, new Map());
   }
 
-  for (const job of jobs) {
+  const activeByLocale = new Map<WeeklyEmployersLocale, WeeklyCountableJob[]>();
+  for (const locale of WEEKLY_EMPLOYERS_LOCALES) {
+    const activeJobs = uniqueActiveJobsForLocale(jobs, locale, routeOwners);
+    activeByLocale.set(locale, activeJobs);
     // Per-locale × per-city active-job buckets.
-    for (const locale of WEEKLY_EMPLOYERS_LOCALES) {
-      if (!jobIsActive(job, locale)) continue;
+    for (const job of activeJobs) {
       const cityMap = byLocaleCity.get(locale)!;
       for (const city of WEEKLY_EMPLOYERS_CITIES) {
         if (!jobMatchesCity(job, city)) continue;
         cityMap.get(city)!.push(job);
       }
     }
-    // Per-city × per-employerKey IT-active buckets (skip "ticino" — the
-    // company-city pages are excluded for the regional hub).
-    if (jobIsActive(job, 'it')) {
-      const company = String(job.company || '').trim();
-      if (company) {
-        const key = normEmployerKey(company, job.companyKey, job.companyLogoKey);
-        if (key) {
-          for (const city of WEEKLY_EMPLOYERS_COMPANY_CITY_LIST) {
-            if (!jobMatchesCity(job, city)) continue;
-            const employerMap = byCityEmployerIt.get(city)!;
-            const list = employerMap.get(key);
-            if (list) list.push(job);
-            else employerMap.set(key, [job]);
-          }
+  }
+
+  // Per-city × per-employerKey IT-active buckets (skip "ticino" — the
+  // company-city pages are excluded for the regional hub).
+  for (const job of activeByLocale.get('it') || []) {
+    const company = String(job.company || '').trim();
+    if (company) {
+      const key = normEmployerKey(company, job.companyKey, job.companyLogoKey);
+      if (key) {
+        for (const city of WEEKLY_EMPLOYERS_COMPANY_CITY_LIST) {
+          if (!jobMatchesCity(job, city)) continue;
+          const employerMap = byCityEmployerIt.get(city)!;
+          const list = employerMap.get(key);
+          if (list) list.push(job);
+          else employerMap.set(key, [job]);
         }
       }
     }
   }
 
-  return { byLocaleCity, byCityEmployerIt };
+  return {
+    byLocaleCity,
+    byCityEmployerIt,
+    ...(routeOwners ? { routeOwners } : {}),
+  };
 }
 
 // ─────────────────────────────────────────────────────────────────────
@@ -490,8 +608,8 @@ export function partitionWeeklyEmployerJobs(
 //                    ▼
 //     ┌────────────────────────────────────────────────────────────────┐
 //     │ ChCantonJobsIndex                                              │
-//     │   byCanton:           Map<canton, JobRecord[]>                 │
-//     │   byCantonEmployerIt: Map<canton, Map<empKey, JobRecord[]>>    │
+//     │   byLocale: Map<locale, Map<canton, JobRecord[]>>                 │
+//     │   per-locale employer maps follow route ownership    │
 //     │                                                                │
 //     │ Built in O(M·log K) (M = active jobs, K = avg cities/canton)   │
 //     │ Replaces would-have-been O(M·N) per-canton .filter() scans.    │
@@ -559,6 +677,11 @@ export function loadChCantonMunicipalities(
   return out;
 }
 
+/** Canonical groups owned by the detail route resolver, including half-cantons. */
+const CH_CANTON_ROUTE_KEYS: readonly string[] = Object.freeze(
+  [...new Set(SWISS_CANTON_CODES.map(sharedResolveCantonGroup))],
+);
+
 /** Empty fallback map — every canton present, every set empty. */
 const EMPTY_CANTON_MAP: ReadonlyMap<SwissCantonCode, ReadonlySet<string>> = (() => {
   const m = new Map<SwissCantonCode, ReadonlySet<string>>();
@@ -585,13 +708,13 @@ export function resolveJobCanton(
   cantonMunicipalities: ReadonlyMap<SwissCantonCode, ReadonlySet<string>>,
 ): SwissCantonCode | null {
   // 1. explicit shard `canton` field (loose access — the type doesn't declare it).
-  const direct = (job as WeeklyCountableJob & { canton?: unknown }).canton;
+  const direct = job.canton;
   if (typeof direct === 'string' && direct.length === 2) {
     const upper = direct.toUpperCase() as SwissCantonCode;
     if (cantonMunicipalities.has(upper)) return upper;
   }
   // 2. Schema.org addressRegion (varies wildly: "TI", "Ticino", "CH-TI").
-  const region = (job as WeeklyCountableJob & { addressRegion?: unknown }).addressRegion;
+  const region = job.addressRegion;
   if (typeof region === 'string' && region.length > 0) {
     const m = /\b([A-Z]{2})\b/.exec(region.toUpperCase());
     if (m && cantonMunicipalities.has(m[1] as SwissCantonCode)) {
@@ -616,9 +739,9 @@ export function resolveJobCanton(
  * page emitter lands.
  */
 export interface ChCantonJobsBucket {
-  readonly canton: SwissCantonCode;
+  readonly canton: string;
   readonly activeJobsCount: number;
-  /** Active jobs in this canton (IT-locale gate, mirrors legacy). */
+  /** Jobs in this canonical canton route group for this locale. */
   readonly jobs: readonly WeeklyCountableJob[];
   /** employerKey → jobs[] for this canton. Only non-empty companies keyed. */
   readonly byEmployer: ReadonlyMap<string, readonly WeeklyCountableJob[]>;
@@ -630,58 +753,50 @@ export interface ChCantonJobsBucket {
  * array per (canton × locale) pair (would-be O(M·N) → actual O(M·log K)).
  */
 export interface ChCantonJobsIndex {
-  readonly byCanton: ReadonlyMap<SwissCantonCode, ChCantonJobsBucket>;
+  readonly byLocale: ReadonlyMap<
+    WeeklyEmployersLocale,
+    ReadonlyMap<string, ChCantonJobsBucket>
+  >;
 }
 
 /**
- * Build the CH-wide canton index from raw jobs + the BFS canton map.
+ * Build locale-specific CH canton indexes from renderer-owned route owners.
  *
- * Pure function — no I/O, no env access. Tests can pass a synthetic job
- * list and a hand-rolled `cantonMunicipalities` map.
+ * Pure function — no I/O, no env access. Tests can pass a synthetic job list
+ * and its exact `(canton, locale, slug)` owner map.
  *
  * @param jobs The full job array (already loaded by `loadAllJobs`).
- * @param cantonMunicipalities BFS-derived canton → municipality-slug map.
- * @returns A read-only `ChCantonJobsIndex` keyed by canton code.
+ * @param routeOwners Exact active-detail owners keyed by canton, locale and slug.
+ * @returns A read-only `ChCantonJobsIndex` keyed by locale and canton code.
  */
 export function buildCantonJobsIndex(
   jobs: readonly WeeklyCountableJob[],
-  cantonMunicipalities: ReadonlyMap<SwissCantonCode, ReadonlySet<string>>,
+  routeOwners: ReadonlyMap<string, ActiveWeeklyCountableJob | null>,
 ): ChCantonJobsIndex {
-  const buckets = new Map<
-    SwissCantonCode,
-    {
-      jobs: WeeklyCountableJob[];
-      byEmployer: Map<string, WeeklyCountableJob[]>;
+  const byLocale = new Map<WeeklyEmployersLocale, ReadonlyMap<string, ChCantonJobsBucket>>();
+  for (const locale of WEEKLY_EMPLOYERS_LOCALES) {
+    const buckets = new Map<string, { jobs: WeeklyCountableJob[]; byEmployer: Map<string, WeeklyCountableJob[]> }>();
+    for (const code of CH_CANTON_ROUTE_KEYS) buckets.set(code, { jobs: [], byEmployer: new Map() });
+    for (const job of uniqueActiveJobsForLocale(jobs, locale, routeOwners)) {
+      const resolved = resolveWeeklyJobCanton(job);
+      const canton = CH_CANTON_ROUTE_KEYS.find((code) => code === resolved);
+      if (!canton) continue;
+      const bucket = buckets.get(canton);
+      if (!bucket) continue;
+      bucket.jobs.push(job);
+      const company = String(job.company || '').trim();
+      if (!company) continue;
+      const key = normEmployerKey(company, job.companyKey, job.companyLogoKey);
+      if (!key) continue;
+      const list = bucket.byEmployer.get(key);
+      if (list) list.push(job);
+      else bucket.byEmployer.set(key, [job]);
     }
-  >();
-  for (const code of SWISS_CANTON_CODES) {
-    buckets.set(code, { jobs: [], byEmployer: new Map() });
+    const out = new Map<string, ChCantonJobsBucket>();
+    for (const [canton, bucket] of buckets.entries()) out.set(canton, { canton, activeJobsCount: bucket.jobs.length, jobs: bucket.jobs, byEmployer: bucket.byEmployer });
+    byLocale.set(locale, out);
   }
-  for (const job of jobs) {
-    if (!jobIsActive(job, 'it')) continue;
-    const canton = resolveJobCanton(job, cantonMunicipalities);
-    if (!canton) continue;
-    const bucket = buckets.get(canton);
-    if (!bucket) continue;
-    bucket.jobs.push(job);
-    const company = String(job.company || '').trim();
-    if (!company) continue;
-    const key = normEmployerKey(company, job.companyKey, job.companyLogoKey);
-    if (!key) continue;
-    const list = bucket.byEmployer.get(key);
-    if (list) list.push(job);
-    else bucket.byEmployer.set(key, [job]);
-  }
-  const out = new Map<SwissCantonCode, ChCantonJobsBucket>();
-  for (const [canton, bucket] of buckets.entries()) {
-    out.set(canton, {
-      canton,
-      activeJobsCount: bucket.jobs.length,
-      jobs: bucket.jobs,
-      byEmployer: bucket.byEmployer,
-    });
-  }
-  return { byCanton: out };
+  return { byLocale };
 }
 
 /**
@@ -689,19 +804,21 @@ export function buildCantonJobsIndex(
  *
  * The legacy TI hubs are emitted unconditionally by the existing pipeline
  * and are NOT filtered here — TI is excluded from the result set so a
- * caller wiring CH-wide pages doesn't double-emit Ticino. (Use
- * `index.byCanton.get('TI')` directly if you need the TI bucket.)
+ * caller wiring CH-wide pages doesn't double-emit Ticino.
  *
  * @param index Output of `buildCantonJobsIndex`.
  * @returns Array of canton codes (excluding TI) above the thin-content gate.
  */
 export function listEligibleChCantons(
   index: ChCantonJobsIndex,
-): readonly SwissCantonCode[] {
-  const out: SwissCantonCode[] = [];
-  for (const code of SWISS_CANTON_CODES) {
+  locale: WeeklyEmployersLocale = 'it',
+): readonly string[] {
+  const out: string[] = [];
+  const byCanton = index.byLocale.get(locale);
+  if (!byCanton) return out;
+  for (const code of CH_CANTON_ROUTE_KEYS) {
     if (code === 'TI') continue;
-    const bucket = index.byCanton.get(code);
+    const bucket = byCanton.get(code);
     if (!bucket) continue;
     if (!cantonMeetsThreshold(bucket)) continue;
     out.push(code);
@@ -740,7 +857,7 @@ export function buildCityWeeklyStats(opts: {
   const partitionedCityJobs = partition?.byLocaleCity.get(locale)?.get(city);
   const cityJobs = partitionedCityJobs
     ? (partitionedCityJobs as readonly WeeklyCountableJob[])
-    : jobs.filter((j) => jobIsActive(j, locale) && jobMatchesCity(j, city));
+    : uniqueActiveJobsForLocale(jobs, locale).filter((job) => jobMatchesCity(job, city));
 
   // Count per employer (active)
   const activeCounts = new Map<
@@ -1064,16 +1181,24 @@ export function buildCompanyCityStats(opts: {
   const partitionedMatching = partition?.byCityEmployerIt
     .get(city)
     ?.get(employerKey);
-  const matching: readonly WeeklyCountableJob[] = partitionedMatching
+  const matchingCandidates: readonly WeeklyCountableJob[] = partitionedMatching
     ? partitionedMatching
-    : jobs.filter((j) => {
-        if (!jobIsActive(j, 'it')) return false;
+    : uniqueActiveJobsForLocale(jobs, 'it').filter((j) => {
         if (!jobMatchesCity(j, city)) return false;
         const company = String(j.company || '').trim();
         if (!company) return false;
         const jobKey = normEmployerKey(company, j.companyKey, j.companyLogoKey);
         return jobKey === employerKey;
       });
+  const matching = partition?.routeOwners
+    ? matchingCandidates.filter((job) => hasActiveWeeklyIdentity(job)
+      && isActiveJobDetailLocaleRouteOwner(
+        job,
+        locale,
+        resolveWeeklyJobCanton,
+        partition.routeOwners,
+      ))
+    : matchingCandidates;
 
   if (!companyCityMeetsThreshold({ active: matching.length })) return null;
 
@@ -1231,6 +1356,9 @@ export function enumerateCompanyCityPairs(
       active: number;
     }
   >();
+  const activeItalianJobs = partition
+    ? null
+    : uniqueActiveJobsForLocale(jobs, 'it');
 
   for (const city of WEEKLY_EMPLOYERS_COMPANY_CITY_LIST) {
     const counts = new Map<
@@ -1246,8 +1374,7 @@ export function enumerateCompanyCityPairs(
         counts.set(key, { employer, employerKey: key, active: list.length });
       }
     } else {
-      for (const j of jobs) {
-        if (!jobIsActive(j, 'it')) continue;
+      for (const j of activeItalianJobs || []) {
         if (!jobMatchesCity(j, city)) continue;
         const company = String(j.company || '').trim();
         if (!company) continue;
@@ -4098,19 +4225,28 @@ export function readSnapshotHistory(rootDir: string): JobsSnapshot[] {
 /** Load all jobs from data/jobs.json + per-crawler slices. */
 function loadAllJobs(rootDir: string): WeeklyCountableJob[] {
   const dataDir = np.join(rootDir, 'data');
-  const out: WeeklyCountableJob[] = [];
-  const seen = new Set<string>();
+  const stableWinners = new Map<string, WeeklyCountableJob>();
+  const identityAmbiguous: WeeklyCountableJob[] = [];
+  const considerJob = (value: unknown): void => {
+    if (!isWeeklyCountableJob(value)) return;
+    if (activeJobDetailInventoryExclusionReason(value) !== null) return;
+    const job = value;
+    if (!hasReliableListingIdentity(job)) {
+      identityAmbiguous.push(job);
+      return;
+    }
+    const id = listingInventoryId(job);
+    const existing = stableWinners.get(id);
+    if (!existing || compareActiveJobsByStableOrder(job, existing) < 0) {
+      stableWinners.set(id, job);
+    }
+  };
 
   const mainPath = np.join(dataDir, 'jobs.json');
   if (fs.existsSync(mainPath)) {
     try {
       for (const value of iterateJsonArrayFile(mainPath)) {
-        const j = value as WeeklyCountableJob;
-        const key = String(j?.slug || j?.id || '');
-        if (key && !seen.has(key)) {
-          seen.add(key);
-          out.push(j);
-        }
+        considerJob(value);
       }
     } catch (err) {
       // Fail closed: continuing with 0 jobs would publish empty per-canton pages
@@ -4127,15 +4263,10 @@ function loadAllJobs(rootDir: string): WeeklyCountableJob[] {
         // reader item-wise too so one large employer slice cannot create a
         // second full string + array copy during the SEO build.
         for (const value of iterateJsonArrayFile(np.join(sliceDir, file))) {
-          const j = value as WeeklyCountableJob;
           // Held out of publication for translation (agency admission
           // threshold): not on the site, so not in its counts either.
-          if (isHeldFromPublication(j)) continue;
-          const key = String(j?.slug || (j as { id?: string })?.id || '');
-          if (key && !seen.has(key)) {
-            seen.add(key);
-            out.push(j);
-          }
+          if (isHeldFromPublication(value)) continue;
+          considerJob(value);
         }
       } catch (err) {
         throw new DatasetReadError('weekly-employers', np.join(sliceDir, file), err);
@@ -4143,7 +4274,7 @@ function loadAllJobs(rootDir: string): WeeklyCountableJob[] {
     }
   }
 
-  return out;
+  return [...stableWinners.values(), ...identityAmbiguous];
 }
 
 // ── Generator ───────────────────────────────────────────────────
@@ -4161,10 +4292,17 @@ export interface GenerationOptions {
   rootDir: string;
   jobs: readonly WeeklyCountableJob[];
   snapshots: readonly JobsSnapshot[];
+  /** Shared route-owned inventory supplied by the closeBundle pipeline. */
+  jobInventory?: WeeklyEmployerJobInventory;
   today?: Date;
   enableAutoStubs?: boolean;
   /** dist directory for entry-asset resolution (omit in tests). */
   distDir?: string;
+}
+
+export interface WeeklyEmployerJobInventory {
+  readonly jobs: readonly ActiveWeeklyCountableJob[];
+  readonly routeOwners: ReadonlyMap<string, ActiveWeeklyCountableJob | null>;
 }
 
 /**
@@ -4216,14 +4354,19 @@ export function generateWeeklyEmployerPages(opts: GenerationOptions): GeneratedP
   // `buildCompanyCityStats` (~160 calls) each re-scan the full ~2.5k job
   // array running `jobIsActive` + `jobMatchesCity` on every entry.
   const __tPartition = __weProfStart();
-  const jobPartition = partitionWeeklyEmployerJobs(opts.jobs);
+  const activeInventory = opts.jobInventory ?? selectActiveJobDetailInventoryWithRouteOwners(
+    opts.jobs,
+    resolveWeeklyJobCanton,
+  );
+  const weeklyJobs = activeInventory.jobs.filter((job) => resolveWeeklyJobCanton(job) === 'TI');
+  const jobPartition = partitionWeeklyEmployerJobs(weeklyJobs, activeInventory.routeOwners);
   __weProfRecord('gen-partition', __tPartition);
 
   // Pre-enumerate qualifying (city × company) pairs once so the city-hub
   // renderer can list every per-employer leaf URL it owns. The same pair
   // list is reused below for per-leaf page generation.
   const __tPairs = __weProfStart();
-  const qualifyingPairs = enumerateCompanyCityPairs(opts.jobs, jobPartition);
+  const qualifyingPairs = enumerateCompanyCityPairs(weeklyJobs, jobPartition);
   __weProfRecord('gen-pairs', __tPairs);
   const __tOrphans = __weProfStart();
   const orphanedPairs = findOrphanedCompanyCityPairs(opts.snapshots, qualifyingPairs);
@@ -4242,10 +4385,9 @@ export function generateWeeklyEmployerPages(opts: GenerationOptions): GeneratedP
   // `/de/unternehmen-einstellen/`, `/fr/entreprises-recrutent/`). Lists every
   // city hub in its locale + cross-links to other-locale top hubs so BFS
   // from `/` reaches the full link graph regardless of starting locale.
-  const totalActiveJobs = opts.jobs.filter((j) => jobIsActive(j, 'it')).length;
+  const totalActiveJobs = jobPartition.byLocaleCity.get('it')?.get('ticino')?.length ?? 0;
   const totalCompanies = new Set(
-    opts.jobs
-      .filter((j) => jobIsActive(j, 'it'))
+    (jobPartition.byLocaleCity.get('it')?.get('ticino') || [])
       .map((j) => normEmployerKey(String(j.company || ''), j.companyKey, j.companyLogoKey))
       .filter((k) => k.length > 0),
   ).size;
@@ -4258,7 +4400,7 @@ export function generateWeeklyEmployerPages(opts: GenerationOptions): GeneratedP
     const ticinoStats = buildCityWeeklyStats({
       city: 'ticino',
       locale,
-      jobs: opts.jobs,
+      jobs: weeklyJobs,
       previousSnapshot,
       historicalSnapshots: olderSnapshots,
       partition: jobPartition,
@@ -4291,7 +4433,7 @@ export function generateWeeklyEmployerPages(opts: GenerationOptions): GeneratedP
         buildCityWeeklyStats({
           city: c,
           locale,
-          jobs: opts.jobs,
+          jobs: weeklyJobs,
           previousSnapshot,
           historicalSnapshots: olderSnapshots,
           partition: jobPartition,
@@ -4453,7 +4595,7 @@ export function generateWeeklyEmployerPages(opts: GenerationOptions): GeneratedP
         companySlug: pair.companySlug,
         employerKey: pair.employerKey,
         locale,
-        jobs: opts.jobs,
+        jobs: weeklyJobs,
         previousSnapshot,
         partition: jobPartition,
       });
@@ -4549,11 +4691,15 @@ interface PluginResult {
   degradedMode: boolean;
 }
 
-export function weeklyEmployersPlugin(rootDir: string): Plugin {
-  return {
+export type WeeklyEmployersPlugin = Omit<Plugin, 'closeBundle'> & {
+  closeBundle: () => Promise<void>;
+};
+
+export function weeklyEmployersPlugin(rootDir: string): WeeklyEmployersPlugin {
+  const plugin = {
     name: 'weekly-employers-pages',
     apply: 'build',
-    async closeBundle() {
+    closeBundle: async () => {
       if (process.env.SKIP_WEEKLY_EMPLOYERS === '1') {
         console.log(
           '\x1b[33m[weekly-employers]\x1b[0m Skipped (SKIP_WEEKLY_EMPLOYERS=1)',
@@ -4586,20 +4732,13 @@ export function weeklyEmployersPlugin(rootDir: string): Plugin {
       const __tLoadJobs = __weProfStart();
       const allJobs = loadAllJobs(rootDir);
       __weProfRecord('load-jobs', __tLoadJobs);
-      // `data/jobs.json` (+ by-crawler slices) holds jobs from all of
-      // Switzerland. Every page this plugin emits — including the
-      // regional 'ticino' aggregate bucket in partitionWeeklyEmployerJobs
-      // (jobMatchesCity short-circuits `city === 'ticino' -> true` for
-      // every job on the assumption the input is already TI-only) — is
-      // TI-branded (WEEKLY_EMPLOYERS_CITIES is Lugano/Mendrisio/Chiasso/
-      // Stabio/Bellinzona/Locarno + 'ticino', no non-TI city exists here).
-      // Without this filter the regional hub counts/lists every canton in
-      // Switzerland under a TI-branded URL — same bug class as #4254/#4262
-      // (jobSectorPagesPlugin.ts / jobMarketSnapshotPlugin.ts), found via
-      // the mandatory sibling grep after fixing #4262. Per-city buckets
-      // (lugano, mendrisio, ...) already narrow via exact city-name match
-      // in jobMatchesCity and are unaffected either way.
-      const jobs = allJobs.filter((job) => sharedResolveJobCanton(job) === 'TI');
+      // Pass the full Swiss corpus into the page generator. It resolves
+      // global stable-ID and detail-route ownership first, then limits the
+      // weekly employer family to its published TI pages.
+      const activeInventory = selectActiveJobDetailInventoryWithRouteOwners(
+        allJobs,
+        resolveWeeklyJobCanton,
+      );
       const __tLoadSnap = __weProfStart();
       const snapshots = readSnapshotHistory(rootDir);
       __weProfRecord('load-snapshots', __tLoadSnap);
@@ -4615,8 +4754,9 @@ export function weeklyEmployersPlugin(rootDir: string): Plugin {
       const __tGen = __weProfStart();
       const pages = generateWeeklyEmployerPages({
         rootDir,
-        jobs,
+        jobs: allJobs,
         snapshots,
+        jobInventory: activeInventory,
         today,
         enableAutoStubs,
         distDir,
@@ -4738,16 +4878,16 @@ ${urlEntries}
         const r = await emitChCantonEmployersPages({
           rootDir,
           distDir,
-          jobs,
+          jobs: activeInventory.jobs,
+          routeOwners: activeInventory.routeOwners,
         });
-        const localesCount = WEEKLY_EMPLOYERS_LOCALES.length;
-        console.log(
-          `\x1b[36m[weekly-employers]\x1b[0m P2.S1 emitted ${r.cantonsEmitted.length} per-canton employer pages × ${localesCount} locales (+${r.bridgesWritten} below-floor bridges)`,
+                console.log(
+          `\x1b[36m[weekly-employers]\x1b[0m P2.S1 emitted ${r.cantonsEmitted.length} per-canton locale page(s) (+${r.bridgesWritten} below-floor bridges)`,
         );
         if (r.cantonsSkipped.length > 0) {
           const skipped = r.cantonsSkipped
             .filter((s) => s.jobsCount > 0)
-            .map((s) => `${s.code}:${s.jobsCount}`)
+            .map((s) => `${s.code}/${s.locale}:${s.jobsCount}`)
             .join(', ');
           if (skipped) {
             console.log(`[weekly-employers] P2.S1 skipped (below 5 jobs, bridged): ${skipped}`);
@@ -4761,7 +4901,8 @@ ${urlEntries}
       // WEEKLY_EMPLOYERS_PROFILE=0.
       __weProfPrint();
     },
-  };
+  } satisfies Plugin;
+  return plugin;
 }
 
 /**

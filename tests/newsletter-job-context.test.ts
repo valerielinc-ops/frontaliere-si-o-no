@@ -5,6 +5,8 @@ import {
   validateJobUrls,
 } from '../services/newsletter-content.mjs';
 
+const daysAgo = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+
 const JOBS = [
   {
     title: 'Sviluppatore backend', company: 'Tech SA', companyKey: 'tech-sa',
@@ -39,6 +41,45 @@ const JOBS = [
 ];
 
 describe('prepareNewsletterJobContext', () => {
+  it('excludes expired offers and keeps the newest eligible route for a duplicate stable ID', () => {
+    const olderDuplicate = {
+      ...JOBS[0],
+      id: 'newsletter-stable-duplicate',
+      slug: 'older-newsletter-route',
+      title: 'Ruolo newsletter precedente',
+      datePosted: daysAgo(2),
+    };
+    const expired = {
+      ...JOBS[1],
+      id: 'newsletter-expired',
+      slug: 'expired-newsletter-route',
+      title: 'Ruolo newsletter scaduto',
+      expiredAt: daysAgo(0),
+    };
+    const newestDuplicate = {
+      ...olderDuplicate,
+      slug: 'current-newsletter-route',
+      title: 'Ruolo newsletter attivo',
+      datePosted: daysAgo(1),
+    };
+    const prepared = prepareNewsletterJobContext([expired, olderDuplicate, JOBS[2], newestDuplicate]);
+
+    expect(prepared.jobs.map((job) => job.slug)).toEqual([
+      JOBS[2].slug,
+      'current-newsletter-route',
+    ]);
+    expect(prepared.validSlugs.has('expired-newsletter-route')).toBe(false);
+    expect(prepared.validSlugs.has('older-newsletter-route')).toBe(false);
+    expect(prepared.validSlugs.has('current-newsletter-route')).toBe(true);
+
+    const [matched] = matchJobsForSubscriber({ locationInterest: null, sectorInterest: null }, prepared, 1, 'it');
+    expect(matched).toMatchObject({
+      title: 'Ruolo newsletter attivo',
+      slug: 'current-newsletter-route',
+      url: expect.stringContaining('/current-newsletter-route/'),
+    });
+  });
+
   it('usa la display identity canonica e non una crawler key condivisa', () => {
     const collisionJobs = [
       {

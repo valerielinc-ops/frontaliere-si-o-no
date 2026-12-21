@@ -181,10 +181,15 @@ describe('job alert delivery record — ranking_jobs is the lean manifest', () =
       allowed: true,
       basis: 'explicit-alert',
       checkedAt: '2026-10-05T08:59:00.000Z',
-    }), { provider: 'maileroo', messageId: 'ref_consent' });
+    }), {
+      provider: 'maileroo',
+      messageId: 'ref_consent',
+      providerAttemptStartedAt: new Date('2026-10-05T09:00:00.000Z'),
+    }, new Date('2026-10-05T09:00:01.000Z'));
 
     expect(sets[0].data).toMatchObject({
-      outcome_contract_version: 1,
+      outcome_contract_version: 2,
+      provider_attempt_started_at: new Date('2026-10-05T09:00:00.000Z'),
       consent_checked: true,
       consent_allowed: true,
       consent_basis: 'explicit-alert',

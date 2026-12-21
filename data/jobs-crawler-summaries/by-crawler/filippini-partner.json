@@ -1,7 +1,7 @@
 {
   "key": "filippini-partner",
   "label": "Filippini & Partner",
-  "generatedAt": "2026-12-19T21:34:33.964Z",
+  "generatedAt": "2026-12-20T23:20:57.201Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -13,16 +13,19 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 2,
+  "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 8489,
-  "avgDurationMs": 8489,
+  "unchangedCount": 2,
+  "durationMs": 14161,
+  "avgDurationMs": 14161,
   "durationHistory": [
-    8489
+    14161
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "filippini-partner-cdca30da5162c69f",
       "slug": "specialista-in-trasformazione-digitale-filippini-partner-biasca",
@@ -39,12 +42,12 @@
       "applyUrl": "https://filippini-ing.ch/jobs/specialista-in-trasformazione-digitale/",
       "source": "filippini-partner-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-19T21:34:28.046Z",
+      "crawledAt": "2026-12-20T23:20:45.728Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T21:34:28.046Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-19T23:20:45.728Z",
+      "firstSeenAt": "2026-12-19T21:34:28.046Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -56,12 +59,11 @@
       "streetAddress": "Biasca",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:34:28.046Z",
-      "_qualityScore": 84,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     },
@@ -81,12 +83,12 @@
       "applyUrl": "https://filippini-ing.ch/jobs/ingegnere-civile/",
       "source": "filippini-partner-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-19T21:34:27.056Z",
+      "crawledAt": "2026-12-20T23:20:44.756Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T21:34:27.056Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-19T23:20:44.756Z",
+      "firstSeenAt": "2026-12-19T21:34:27.056Z",
       "category": "engineering",
       "experienceLevel": "junior",
       "salaryMin": 58000,
@@ -99,18 +101,14 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:34:27.056Z",
-      "_qualityScore": 89,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }

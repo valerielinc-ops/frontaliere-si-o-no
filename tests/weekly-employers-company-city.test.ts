@@ -43,6 +43,7 @@ import {
   type JobsSnapshot,
   type WeeklyCountableJob,
 } from '../build-plugins/weeklyEmployersPlugin';
+import { uniqueActiveJobs as uniqueRefreshActiveJobs } from '../scripts/refresh-weekly-employers-top-pairs.mjs';
 import {
   generateRelatedLinks,
   generateRelatedLinksBlock,
@@ -73,6 +74,10 @@ function makeJob(
       'Offerta di lavoro di prova con descrizione sufficientemente lunga per clearare il gate minimo di 50 parole richiesto dai quality gate per ogni locale. Questo testo esiste solo a fini di test automatico del pipeline di snapshot settimanale e non rappresenta una posizione reale. Aggiungiamo altre parole per sicurezza e superare il limite di parole richiesto.',
     ...overrides,
   };
+}
+
+function daysAgo(days: number): string {
+  return new Date(Date.now() - days * 86_400_000).toISOString();
 }
 
 function makeEocJobs(count: number, city = 'Lugano'): WeeklyCountableJob[] {
@@ -467,6 +472,107 @@ describe('enumerateCompanyCityPairs', () => {
     expect(keys).toContain('lugano:eoc-ente-ospedaliero-cantonale');
     expect(keys).toContain('lugano:beta-ag');
     expect(keys).not.toContain('mendrisio:eoc-ente-ospedaliero-cantonale');
+  });
+
+  it('excludes retired/expired rows and counts each stable listing ID once', () => {
+    const liveJobs = makeEocJobs(3, 'Lugano').map((job, index) => ({
+      ...job,
+      id: `eoc-live-${index}`,
+    }));
+    const duplicate = { ...liveJobs[0], slug: 'eoc-live-duplicate-route' };
+    const expired = makeJob({
+      id: 'eoc-expired',
+      slug: 'eoc-expired',
+      company: 'EOC - Ente Ospedaliero Cantonale',
+      companyKey: 'eoc-ente-ospedaliero-cantonale',
+      expiredAt: 'expired-by-crawler-archive',
+    });
+    const retiredUrl = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
+    const retired = makeJob({
+      id: 'eoc-retired',
+      slug: 'eoc-retired',
+      company: 'EOC - Ente Ospedaliero Cantonale',
+      companyKey: 'eoc-ente-ospedaliero-cantonale',
+      url: retiredUrl,
+      sourceUrl: retiredUrl,
+    });
+    const jobs = [...liveJobs, duplicate, expired, retired];
+
+    const pair = enumerateCompanyCityPairs(jobs)
+      .find((candidate) => candidate.city === 'lugano'
+        && candidate.companySlug === 'eoc-ente-ospedaliero-cantonale');
+    const stats = buildCompanyCityStats({
+      city: 'lugano',
+      companySlug: 'eoc-ente-ospedaliero-cantonale',
+      employerKey: 'eoc-ente-ospedaliero-cantonale',
+      locale: 'it',
+      jobs,
+      previousSnapshot: null,
+    });
+
+    expect(pair?.active).toBe(3);
+    expect(stats?.activeJobs).toHaveLength(3);
+  });
+
+  it('uses the newest live stable-ID row before company and city grouping', () => {
+    const olderEoc = makeEocJobs(3, 'Lugano').map((job, index) => ({
+      ...job,
+      id: `cross-employer-${index}`,
+      datePosted: daysAgo(8),
+    }));
+    const newerRows = olderEoc.map((job, index) => ({
+      ...job,
+      slug: `new-current-company-${index}`,
+      company: 'Current Employer SA',
+      companyKey: 'current-employer',
+      datePosted: daysAgo(1),
+    }));
+
+    const stats = buildCompanyCityStats({
+      city: 'lugano',
+      companySlug: 'eoc-ente-ospedaliero-cantonale',
+      employerKey: 'eoc-ente-ospedaliero-cantonale',
+      locale: 'it',
+      jobs: [...olderEoc, ...newerRows],
+      previousSnapshot: null,
+    });
+
+    expect(stats).toBeNull();
+  });
+
+  it('does not let an older locale-eligible row survive a newer stable-ID winner held for translation', () => {
+    const olderRows = makeEocJobs(3, 'Lugano').map((job, index) => ({
+      ...job,
+      id: `locale-winner-${index}`,
+      firstSeenAt: daysAgo(8),
+    }));
+    const sourceLang: 'en' = 'en';
+    const newerHeldRows = olderRows.map((job, index) => ({
+      ...job,
+      slug: `current-held-${index}`,
+      company: 'Current Employer SA',
+      companyKey: 'current-employer',
+      firstSeenAt: daysAgo(1),
+      sourceLang,
+      needsRetranslation: true,
+      descriptionByLocale: { en: job.description },
+    }));
+    const jobs = [...olderRows, ...newerHeldRows];
+
+    expect(enumerateCompanyCityPairs(jobs)).toEqual([]);
+    expect(uniqueRefreshActiveJobs(jobs, 'it')).toEqual([]);
+    expect(uniqueRefreshActiveJobs(jobs, 'en').map((job) => job.company)).toEqual(
+      Array.from({ length: 3 }, () => 'Current Employer SA'),
+    );
+  });
+
+  it('keeps the cron mirror on the shared liveness and stable-ID gates', () => {
+    const source = fs.readFileSync(
+      new URL('../scripts/refresh-weekly-employers-top-pairs.mjs', import.meta.url),
+      'utf8',
+    );
+    expect(source).toContain('activeJobLivenessExclusionReason(job) !== null');
+    expect(source).toContain("uniqueActiveJobs(jobs, 'it')");
   });
 
   it('produces a deterministic order (city asc, active desc, slug asc)', () => {

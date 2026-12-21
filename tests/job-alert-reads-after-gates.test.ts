@@ -151,7 +151,9 @@ describe('the cadence gate needs no newsletter document', () => {
   });
 
   it('suppression, consent and cooldown still run before planning for every sendable alert', () => {
-    const main = source.slice(source.indexOf('async function main()'));
+    const start = source.indexOf('async function main(');
+    expect(start).toBeGreaterThan(-1);
+    const main = source.slice(start);
     const order = ['isCrossChannelStop(data)', 'if (suppressedEmails.size > 0) {', 'evaluateJobAlertConsent({', 'newsletterCooldownSet.has(', 'funnelIn.eligible = alerts.length', 'forEachJobAlertPlanBatch(alerts'];
     let last = -1;
     for (const needle of order) {

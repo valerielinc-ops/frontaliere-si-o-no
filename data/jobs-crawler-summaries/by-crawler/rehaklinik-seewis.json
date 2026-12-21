@@ -1,7 +1,7 @@
 {
   "key": "rehaklinik-seewis",
   "label": "Kurhaus",
-  "generatedAt": "2026-12-19T22:39:11.536Z",
+  "generatedAt": "2026-12-20T22:05:53.241Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -50,10 +50,10 @@
   "updatedCount": 3,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 10006,
-  "avgDurationMs": 10006,
+  "durationMs": 10647,
+  "avgDurationMs": 10647,
   "durationHistory": [
-    10006
+    10647
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -69,7 +69,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2087506-oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:39:03.861Z",
+      "crawledAt": "2026-12-20T22:05:44.835Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -92,7 +92,7 @@
       "salaryMax": 154000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T22:39:03.861Z",
+      "validThrough": "2027-01-19T22:05:44.835Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -114,7 +114,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:39:03.858Z",
+      "crawledAt": "2026-12-20T22:05:44.828Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -137,7 +137,7 @@
       "salaryMax": 114000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:39:03.858Z",
+      "validThrough": "2027-02-10T22:05:44.828Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -159,7 +159,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592033-psychotherapeutin-a-50?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:39:03.837Z",
+      "crawledAt": "2026-12-20T22:05:44.787Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -177,24 +177,23 @@
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
       "applyUrl": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592033-psychotherapeutin-a-50?name=%C3%84rzteschaft",
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:16:07.219Z",
       "salaryMin": 40800,
       "salaryMax": 57000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:03.837Z",
+      "validThrough": "2027-03-18T22:05:44.787Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 93,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 21,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }

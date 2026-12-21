@@ -160,10 +160,14 @@ describe('portal candidate question contract', () => {
       candidateLocale: 'it',
       applicationLocale: 'de',
       codex: async () => { throw new Error('provider unavailable'); },
-    })).rejects.toMatchObject({ code: 'portal_question_localization_unavailable' });
+    })).resolves.toMatchObject({ questions: [expect.objectContaining({
+      // A retired code is never mapped to a current country: it reaches the candidate in the portal's own words.
+      localizationStatus: 'fallback', applicationQuestion: 'Land', applicationOptions: ['DD'], required: true,
+      options: expect.not.arrayContaining(['Germania']),
+    })] });
   });
 
-  it('fails closed on an unrecognized German country option during a localization outage', async () => {
+  it('keeps an unrecognized German country option native during a localization outage', async () => {
     await expect(portalRequirementsForCandidate({
       questions: [{
         id: 'country',
@@ -180,7 +184,9 @@ describe('portal candidate question contract', () => {
       candidateLocale: 'it',
       applicationLocale: 'de',
       codex: async () => { throw new Error('provider unavailable'); },
-    })).rejects.toMatchObject({ code: 'portal_question_localization_unavailable' });
+    })).resolves.toMatchObject({ questions: [expect.objectContaining({
+      localizationStatus: 'fallback', applicationQuestion: 'Land', applicationOptions: ['Unbekanntes Gebiet'], required: true,
+    })] });
   });
 
   it('uses a required live select and its full catalogue even when the planner describes text', () => {
@@ -422,12 +428,15 @@ describe('portal candidate question contract', () => {
     expect(localized[0]).toMatchObject({ localizationStatus: 'fallback', applicationQuestion: field.label });
   });
 
-  it('fails closed only at the candidate-facing request boundary when localization is unavailable', async () => {
+  it('hands the candidate the native question when localization is unavailable at the request boundary', async () => {
+    // portalRequirementsForCandidate: a readable fallback is a candidate question, not a runner failure;
+    // the required field stays unanswered, so the submit gate stays closed until the candidate answers.
     const { questions } = portalRequirementsFromMissingRequired([field], [planned]);
-    await expect(portalRequirementsForCandidate({ questions, documents: [] }, {
+    const request = await portalRequirementsForCandidate({ questions, documents: [] }, {
       candidateLocale: 'it', applicationLocale: 'de',
       codex: async () => { throw new Error('unavailable'); },
-    })).rejects.toMatchObject({ code: 'portal_question_localization_unavailable' });
+    });
+    expect(request.questions).toEqual([expect.objectContaining({ localizationStatus: 'fallback', applicationQuestion: field.label })]);
   });
 
   it('keeps an unconfirmed optional historical permit prefill in candidate review', () => {

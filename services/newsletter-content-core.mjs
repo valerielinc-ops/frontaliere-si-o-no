@@ -35,6 +35,7 @@ import {
   buildApplicationIntentJobKey,
   PERSONAL_APPLICATION_INTENT_BOOST,
 } from './applicationIntentRanking.mjs';
+import { selectLiveListingInventoryInSourceOrder } from '../scripts/lib/active-job-liveness.mjs';
 
 const BASE_URL = 'https://frontaliereticino.ch';
 
@@ -664,7 +665,7 @@ const MATCH_QUERY_CACHE_LIMIT = 64;
  * query cannot exist. Repeated cities/sectors then become Set lookups.
  */
 export function prepareNewsletterJobContext(jobs, recentlyFeaturedSlugs = []) {
-  const list = Array.isArray(jobs) ? jobs : [];
+  const list = selectLiveListingInventoryInSourceOrder(Array.isArray(jobs) ? jobs : []);
   const popularity = loadPopularity();
   const hasPopularity = popularity.size > 0;
   const recentSlugs = new Set(recentlyFeaturedSlugs || []);

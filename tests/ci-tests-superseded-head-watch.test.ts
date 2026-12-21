@@ -45,6 +45,18 @@ describe('tests.yml: self-cancel della run superata', () => {
     }
   });
 
+  it('collects required code checks before starting the review path', () => {
+    for (const id of ['vitest_related', 'seo-source-gate', 'collect-independent-gates', 'typecheck-gate']) {
+      const checkIdx = indexOf((s) => s.id === id);
+      expect(checkIdx, id).toBeGreaterThan(-1);
+      expect(checkIdx, id).toBeLessThan(resolveIdx);
+    }
+    const resolveStep = steps[resolveIdx];
+    expect(resolveStep.if).toContain("steps.vitest_related.outcome == 'success'");
+    expect(resolveStep.if).not.toMatch(/always\(\)|!cancelled\(\)|failure\(\)/);
+    expect(resolveStep.run).toContain('PR head changed; this run cannot review it.');
+  });
+
   it('lo stop gira anche dopo un rosso', () => {
     expect(steps[stopIdx].if).toContain('always()');
     expect(steps[stopIdx].if).toContain("steps.head_watch.outcome == 'success'");

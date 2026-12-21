@@ -139,6 +139,16 @@ export const REQUIREMENTS_SCHEMA = OBJ({
   applicationEmail: S('Address the posting gives for applications, copied exactly, else ""'),
   contactPerson: S(),
   applicationInstructions: S('How to apply, verbatim, max 400 chars, else ""'),
+  submissionMethod: OBJ({
+    method: E(['online', 'email', 'postal', 'in_person', 'unknown']),
+    quote: S('Exact sentence explaining how to apply'),
+    emailExcludedQuote: S('Exact sentence rejecting applications by email, else ""'),
+    recipient: S('Exact recipient, else ""'),
+    address: S('Exact delivery address, else ""'),
+    deadline: S('Exact deadline, else ""'),
+    envelopeMarking: S('Exact marking to put on the envelope, else ""'),
+    photoQuote: S('Exact excerpt requesting a photograph, else ""'),
+  }),
   // Rolex 2026-10-02: school reports and aptitude test results besides the CV and the letter.
   requestedDocuments: LIST(OBJ({
     document: S('The document as the posting names it, in the posting\'s language'),
@@ -177,6 +187,8 @@ Rules:
 - applicationEmail: an e-mail address the posting explicitly gives for sending applications, copied character by character. Never construct or guess an address; "" if there is none.
 - contactPerson: the person named as contact for applications, as written, else "".
 - applicationInstructions: the posting's own instructions on how to apply (documents requested, reference number, deadline), verbatim, max 400 characters, else "".
+- submissionMethod: use postal only for paper-only applications by post or delivered to an office (in busta chiusa, per posta, sous pli fermé, par courrier, per Post, im verschlossenen Umschlag). Use in_person if personal delivery is required. If an electronic channel is also accepted, choose that channel. A rejection of paper (Bewerbungen per Post werden entsorgt; le candidature cartacee non saranno considerate) never means postal. Use unknown if the method is not stated.
+  - Copy the complete application sentence into quote. Copy any explicit rejection of email into emailExcludedQuote. Copy recipient, address, deadline, envelope marking and photo request verbatim. Use "" for any missing text.
 - requestedDocuments: every document the posting asks applicants to send or upload BESIDES the CV/résumé and the cover/motivation letter (those always go): school reports or grades, aptitude or entrance test results (Multicheck, Basic-Check, EVA, GRI…), diplomas, certificates, work references (Arbeitszeugnisse, certificats de travail), a work-permit or identity copy, a portfolio. One item per document; a test the posting names is its own item (EVA and GRI are two items). Never a photo, a CV or a letter, never something only implied by the role.
   - document: as the posting words it, in its language ("Bulletins des trois dernières années scolaires", "Résultats du test EVA").
   - kind: the closest of the listed kinds, else other.

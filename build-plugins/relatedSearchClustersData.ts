@@ -114,6 +114,9 @@ export interface RawJob {
   salaryMax?: number | string | null;
   needsRetranslation?: boolean | Partial<Record<Locale, boolean>>;
   expired?: boolean;
+  expiredAt?: string;
+  sourceUrl?: string;
+  sourceIdentity?: string;
 }
 
 export interface LocaleCopy {

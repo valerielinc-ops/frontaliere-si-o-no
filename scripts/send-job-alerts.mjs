@@ -110,6 +110,11 @@ import {
   DEDUP_WINDOW_MS,
 } from './lib/alert-sent-jobs.mjs';
 import { computeDeliveryFinalize, computeProviderIntent, deliveryFinalizeAlreadyApplied } from './lib/job-alert-delivery-ledger.mjs';
+import {
+  L4_DELIVERY_CONTRACT_VERSION,
+  L4_DELIVERY_CONSENT_WINDOW_MS,
+  L4_DELIVERY_WATERMARK_PATH,
+} from './lib/l4-alert-delivery-contract.mjs';
 import { buildAlertInventory } from './lib/job-alert-inventory.mjs';
 import { createBatchBookkeeper, ledgerContext } from './lib/job-alert-batch-bookkeeping.mjs';
 import { derivePersonalizationPatch } from './lib/subscriber-personalization.mjs';
@@ -1688,12 +1693,8 @@ export async function buildJobAlertDeliveryWrite(item, sendResult, acceptedAt = 
   if (!email) return null;
   const db = await getFirestoreAdmin();
   const rankingDeliveryId = item.meta?.rankingDeliveryId || null;
-  // The audience filter may run long before a provider accepts this item
-  // (especially when a scheduled send waits in the cascade). Preserve the
-  // timestamp captured by that filter alongside the already-evaluated allow
-  // decision and its basis. `acceptedAt` is the provider-accepted boundary, not
-  // a consent read, so it must never replace the filter timestamp.
   const consentCheckedAt = consentProof?.checkedAt || null;
+  const providerAttemptStartedAt = sendResult?.providerAttemptStartedAt ?? null;
   // A successful provider send must remain observable even if an upstream
   // item lost its alert id. The null campaign_id keeps attribution closed;
   // the provider id/time fallback prevents two unknown sends collapsing into
@@ -1729,11 +1730,8 @@ export async function buildJobAlertDeliveryWrite(item, sendResult, acceptedAt = 
       // (personal/global) — absent entirely for retries, which never resolve one.
       scheduled_for: sendResult?.scheduledFor ?? null,
       send_time_source: item.meta?.sendTimeSource ?? null,
-      // L4 outcome contract v1: keep the allow decision, basis and real check
-      // time evaluated before the provider call. The exporter can then bound
-      // the filter-to-send interval without accepting a fabricated send-time
-      // consent read or trusting a later profile mutation.
-      outcome_contract_version: 1,
+      outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
+      provider_attempt_started_at: providerAttemptStartedAt,
       consent_checked: consentProof ? true : null,
       consent_allowed: consentProof ? consentProof.allowed === true : null,
       consent_basis: consentProof?.basis || null,
@@ -1753,6 +1751,61 @@ export async function persistJobAlertDelivery(item, sendResult, acceptedAt = new
   }
 }
 
+let l4StoredWatermarkMs = Infinity;
+let l4EarliestAcceptedAttemptMs = Infinity;
+let l4WatermarkWrite = null;
+let l4WatermarkRetryAfter = 0;
+
+async function flushL4DeliveryWatermark() {
+  try {
+    const db = await getFirestoreAdmin();
+    const ref = db.doc(L4_DELIVERY_WATERMARK_PATH);
+    while (l4EarliestAcceptedAttemptMs < l4StoredWatermarkMs) {
+      const candidate = l4EarliestAcceptedAttemptMs;
+      const persisted = await db.runTransaction(async (tx) => {
+        const snapshot = await tx.get(ref);
+        const providerAttempt = new Date(candidate);
+        if (!snapshot.exists) {
+          tx.create(ref, {
+            outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
+            provider_attempt_started_at: providerAttempt,
+          });
+          return candidate;
+        }
+
+        const data = snapshot.data();
+        const storedMs = data?.provider_attempt_started_at?.toMillis?.();
+        if (data?.outcome_contract_version !== L4_DELIVERY_CONTRACT_VERSION
+            || !Number.isFinite(storedMs) || storedMs <= 0) {
+          throw new Error('Invalid L4 delivery watermark');
+        }
+        if (storedMs <= candidate) return storedMs;
+        tx.update(ref, { provider_attempt_started_at: providerAttempt });
+        return candidate;
+      });
+      l4StoredWatermarkMs = persisted;
+      // An earlier attempt can finish during the transaction. Compare the
+      // latest in-process minimum again before releasing the shared lock.
+    }
+  } catch {
+    l4WatermarkRetryAfter = Date.now() + 60_000;
+    console.warn('⚠️ L4 delivery watermark write failed; a later accepted delivery will retry.');
+  } finally {
+    l4WatermarkWrite = null;
+  }
+}
+
+async function recordL4DeliveryWatermark(providerAttemptStartedAt, acceptedAt) {
+  if (!(providerAttemptStartedAt instanceof Date) || !(acceptedAt instanceof Date)) return;
+  const attemptMs = providerAttemptStartedAt.getTime();
+  const acceptedMs = acceptedAt.getTime();
+  if (!Number.isFinite(attemptMs) || !Number.isFinite(acceptedMs) || attemptMs <= 0 || attemptMs > acceptedMs) return;
+  l4EarliestAcceptedAttemptMs = Math.min(l4EarliestAcceptedAttemptMs, attemptMs);
+  if (l4EarliestAcceptedAttemptMs >= l4StoredWatermarkMs || Date.now() < l4WatermarkRetryAfter) return;
+  l4WatermarkWrite ??= flushL4DeliveryWatermark();
+  await l4WatermarkWrite;
+}
+
 // sendEmailCascade accepts a single onSent callback — compose both post-send
 // side effects here so both call sites (sendBatch, processRetryQueue) wire the
 // same behavior via one named reference.
@@ -1762,6 +1815,9 @@ async function onSentComposed(item, sendResult, providerAcceptedAt) {
   const acceptedAt = providerAcceptedAt instanceof Date && Number.isFinite(providerAcceptedAt.getTime())
     ? providerAcceptedAt
     : new Date();
+  if (!item.meta?.isOperatorVerification) {
+    await recordL4DeliveryWatermark(sendResult?.providerAttemptStartedAt, providerAcceptedAt);
+  }
   if (item.meta?.discoveryClaim) {
     try {
       const db = await getFirestoreAdmin();
@@ -1884,12 +1940,20 @@ async function persistJobAlertProviderAttempt(item, provider) {
 }
 
 async function beforeJobAlertProviderAttempt(item, provider) {
+  const intentPersisted = await persistJobAlertProviderAttempt(item, provider);
+  if (!intentPersisted) return { allowed: false, reason: 'delivery-ledger-blocked' };
   const consent = await ensureJobAlertConsentProof(item);
   if (consent.status !== 'allowed') {
     return { allowed: false, reason: `consent-${consent.status}` };
   }
-  const intentPersisted = await persistJobAlertProviderAttempt(item, provider);
-  return intentPersisted ? true : { allowed: false, reason: 'delivery-ledger-blocked' };
+  if (item.meta?.isOperatorVerification) return true;
+  const checkedAtMs = Date.parse(item.meta?.consentProof?.checkedAt);
+  if (!Number.isFinite(checkedAtMs)) return { allowed: false, reason: 'consent-unknown' };
+  return {
+    allowed: true,
+    validFromMs: checkedAtMs,
+    validUntilMs: checkedAtMs + L4_DELIVERY_CONSENT_WINDOW_MS,
+  };
 }
 
 async function persistJobAlertProviderAttemptTx(item, provider) {
@@ -2012,47 +2076,46 @@ async function finalizeDefiniteFailuresFromCascadeError(error) {
   }
 }
 
-function hasDefiniteProviderRejectionBeforeConsentStop(item) {
-  return item?.definiteProviderRejection?.outcome === 'definite-rejection'
-    && typeof item.definiteProviderRejection.provider === 'string'
+function hasIntentBeforeConsentStop(item) {
+  return Number.isFinite(item?.meta?.deliveryIntentAt)
     && ['consent-denied', 'consent-unknown'].includes(item?.skipReason);
 }
 
 function retryableConsentStopItems(items) {
   return (Array.isArray(items) ? items : []).filter((item) =>
     item?.skipReason === 'consent-unknown'
-    && hasDefiniteProviderRejectionBeforeConsentStop(item)
+    && hasIntentBeforeConsentStop(item)
     && !item.meta?.discoveryClaim
     && !item.meta?.isOperatorVerification);
 }
 
-async function finalizeProviderRejectionsBeforeConsentStops(items) {
+async function finalizeIntentsBeforeConsentStops(items) {
   let unresolved = 0;
   for (const item of Array.isArray(items) ? items : []) {
-    if (!hasDefiniteProviderRejectionBeforeConsentStop(item) || item?.meta?.isOperatorVerification) continue;
-    const rejection = {
-      provider: item.definiteProviderRejection.provider,
+    if (!hasIntentBeforeConsentStop(item) || item?.meta?.isOperatorVerification) continue;
+    const stop = {
+      provider: item.provider,
       error: item.skipReason,
     };
     try {
-      await finalizeJobAlertDeliveryAttempt(item, 'failed', rejection);
+      await finalizeJobAlertDeliveryAttempt(item, 'failed', stop);
       continue;
     } catch (firstError) {
       // The first finalize can fail after a transient batch/transaction error.
       // The same claim makes a second finalization idempotent; keep a real
       // concurrent/ambiguous ledger entry intact if ownership has changed.
       try {
-        await finalizeJobAlertDeliveryAttempt(item, 'failed', rejection);
+        await finalizeJobAlertDeliveryAttempt(item, 'failed', stop);
       } catch (retryError) {
         unresolved += 1;
         console.warn(
-          '⚠️ Could not release a rejected provider before a consent stop after retry:',
+          '⚠️ Could not release the delivery intent after retrying consent-stop cleanup:',
           redactEmailAddresses(retryError?.message || firstError?.message || retryError),
         );
       }
     }
   }
-  if (unresolved > 0) throw new Error(`Could not finalize ${unresolved} definite provider rejection(s) after consent stops.`);
+  if (unresolved > 0) throw new Error(`Could not finalize ${unresolved} delivery intent(s) after consent stops.`);
 }
 
 async function finalizeUnattemptedDiscoveryClaims(items, result, reason) {
@@ -2159,10 +2222,12 @@ async function sendBatch(emails) {
     });
   } catch (error) {
     await finalizeDefiniteFailuresFromCascadeError(error);
+    let consentIntentsReleased = false;
     try {
-      await finalizeProviderRejectionsBeforeConsentStops(error?.partialResult?.skipped);
+      await finalizeIntentsBeforeConsentStops(error?.partialResult?.skipped);
+      consentIntentsReleased = true;
     } catch (cleanupError) {
-      console.warn('⚠️ Could not release a rejected provider before a consent stop:', redactEmailAddresses(cleanupError?.message || cleanupError));
+      console.warn('⚠️ Could not release a delivery intent after a consent stop:', redactEmailAddresses(cleanupError?.message || cleanupError));
     }
     await finalizeUnattemptedDiscoveryClaims(cascadeEmails, error?.partialResult, 'cascade-aborted-before-provider');
     const partialResult = error?.partialResult;
@@ -2170,7 +2235,7 @@ async function sendBatch(emails) {
       ...(Array.isArray(partialResult?.failed)
         ? partialResult.failed.filter((item) => item?.ambiguousDelivery !== true)
         : []),
-      ...retryableConsentStopItems(partialResult?.skipped).map((item) => ({
+      ...(consentIntentsReleased ? retryableConsentStopItems(partialResult?.skipped) : []).map((item) => ({
         ...item,
         error: item.skipReason,
       })),
@@ -2184,7 +2249,7 @@ async function sendBatch(emails) {
     }
     throw error;
   }
-  await finalizeProviderRejectionsBeforeConsentStops(result.skipped);
+  await finalizeIntentsBeforeConsentStops(result.skipped);
   noteCascadeResult(result);
   await finalizeUnattemptedDiscoveryClaims(cascadeEmails, result, 'delivery-ledger-blocked-before-provider');
 
@@ -2203,11 +2268,8 @@ async function sendBatch(emails) {
       console.warn('⚠️ Discovery failure persistence failed; pending claim retained:', redactEmailAddresses(error?.message));
     }
   }
-  // A first-send consent lookup can fail only after a provider returned a
-  // definite rejection. Once that ledger intent is released, keep the rendered
-  // message in the durable retry queue; processRetryQueue rechecks consent
-  // before any later provider request. Denied consent and ambiguous provider
-  // outcomes are deliberately excluded.
+  // A failed consent lookup prevented a provider request. Retry only after
+  // the delivery intent is released and recheck consent for the next request.
   const retryableConsentStops = retryableConsentStopItems(result.skipped);
   const failedItems = [...discoveryOutcomes.failedItems, ...retryableConsentStops.map((item) => ({
     ...item,
@@ -2662,13 +2724,16 @@ async function processRetryQueue(db) {
   } catch (error) {
     await finalizeDefiniteFailuresFromCascadeError(error);
     try {
-      await finalizeProviderRejectionsBeforeConsentStops(error?.partialResult?.skipped);
+      await finalizeIntentsBeforeConsentStops(error?.partialResult?.skipped);
     } catch (cleanupError) {
-      console.warn('⚠️ Could not release a rejected retry provider before a consent stop:', redactEmailAddresses(cleanupError?.message || cleanupError));
+      console.warn('⚠️ Could not release a retry delivery intent after a consent stop:', redactEmailAddresses(cleanupError?.message || cleanupError));
     }
     throw error;
   }
-  await finalizeProviderRejectionsBeforeConsentStops(result.skipped);
+  await finalizeIntentsBeforeConsentStops(result.skipped);
+  for (const item of result.skipped || []) {
+    if (item.skipReason === 'consent-unknown') consentUnknownBeforeProviderKeys.add(jobAlertDeliveryKey(item));
+  }
   noteCascadeResult(result);
 
   const retryAcceptedKeys = new Set((result.accepted || [])
@@ -3405,7 +3470,7 @@ function runJobAlertMatcherHealth(inventoryJobs, {
   }
 }
 
-async function main() {
+async function main({ availability } = {}) {
   console.log('🔔 Job Alert Matching — Starting...');
   console.log(`   Mode: ${DRY_RUN ? 'DRY RUN' : 'LIVE'}`);
   console.log(`   Ranking impressions: ${JOB_EMAIL_RANKING_IMPRESSIONS_MODE} (requested=${process.env.JOB_EMAIL_RANKING_IMPRESSIONS_MODE || 'auto'}; ranking enabled=${JOB_EMAIL_RANKING_CONFIG.enabled}, rollout=${JOB_EMAIL_RANKING_CONFIG.rollout}, treatment=${JOB_EMAIL_RANKING_CONFIG.treatmentVariant})`);
@@ -3467,7 +3532,9 @@ async function main() {
   // slug/slugByLocale/canton/location fields are absent from data/jobs.json and
   // the one-tap precision boost never materializes. Expected: ≫ 0.
   console.log(`   Geo index entries (slug/id → location): ${locationIndex.size}`);
+  if (availability) availability.emailsAccepted = retryOutcome.succeeded;
   if (inventoryJobs.length === 0) {
+    // Missing inventory is visible as an incomplete measurement.
     await printJobAlertFunnel({ retryOutcome });
     console.log('   No live inventory jobs — skipping.');
     return;
@@ -3555,6 +3622,7 @@ async function main() {
   console.log(`   Active alerts: ${alerts.length}`);
   if (alerts.length === 0) {
     await printJobAlertFunnel({ funnelIn, retryOutcome });
+    if (availability) availability.complete = true;
     console.log('   No active alerts — skipping.');
     return;
   }
@@ -4151,6 +4219,8 @@ async function main() {
   }
 
   // 3. Match alerts to jobs
+  const evaluatedRecipients = availability ? new Set() : null;
+  const recipientsWithNewJobs = availability ? new Set() : null;
   let totalMatches = 0;
   // Shared across every alert/locale below so the same job's page is never
   // HEAD-checked twice in one run (#3172).
@@ -4588,6 +4658,7 @@ async function main() {
         quotaExhausted = true;
         break;
       }
+      if (evaluatedRecipients) evaluatedRecipients.add(alert.email.trim().toLowerCase());
       addZeroMatchPlanToSummary(zeroMatchAccumulator, {
         candidateCount,
         rankedCount,
@@ -4664,6 +4735,9 @@ async function main() {
     // out next run. buildAlertEmail renders up to MAX_JOB_CARDS cards.
     // References, not copies — cheap to carry to the post-send persistence step.
     const sentJobs = rankedForEmail.slice(0, MAX_JOB_CARDS);
+    if (recipientsWithNewJobs && !discoveryMode && sentJobs.some((job) => isActuallyNewJob(job, now))) {
+      recipientsWithNewJobs.add(alert.email.trim().toLowerCase());
+    }
 
     // Per-user send-time (#3798): this channel's own preferred hour first
     // (job_alert_subscribers/{email}), falling back to the subscriber's
@@ -4928,6 +5002,14 @@ async function main() {
     }
   }
 
+  if (availability) {
+    availability.subscribersEvaluated = evaluatedRecipients.size;
+    availability.subscribersWithNewJobs = recipientsWithNewJobs.size;
+    availability.emailsAccepted += runStats.sent;
+    // A provider cap can prevent evaluating the intended audience. An
+    // inventory with no fresh jobs still gives an exact zero.
+    availability.complete = zeroMatchSummary.alertCount === alerts.length || genuinelyFreshJobs === 0;
+  }
   jobAlertMetrics.set('alertsEligible', funnelIn.eligible);
   jobAlertMetrics.set('emailsPlanned', runStats.planned);
   jobAlertMetrics.set('emailsSent', runStats.sent);
@@ -5027,7 +5109,22 @@ export function emitJobAlertMetrics({ metrics = jobAlertMetrics, log = console.l
 
 async function runMain() {
   try {
-    await main();
+    const availability = process.argv.includes('--measure-primary-availability') && !DRY_RUN && !ALLOWED_EMAILS
+      ? { day: TODAY_ISO, subscribersEvaluated: 0, subscribersWithNewJobs: 0, emailsAccepted: 0, complete: false }
+      : undefined;
+    await main({ availability });
+    if (availability) {
+      try {
+        const { recordJobAlertAvailability } = await import('./lib/job-alert-availability-monitor.mjs');
+        const row = await recordJobAlertAvailability(await getFirestoreAdmin(), {
+          ...availability,
+          measuredAt: new Date().toISOString(),
+        });
+        console.log('JOB_ALERT_AVAILABILITY', JSON.stringify(row));
+      } catch (error) {
+        console.warn(`::warning::Job-alert availability monitoring failed: ${redactEmailAddresses(error?.message)}`);
+      }
+    }
   } finally {
     emitJobAlertMetrics();
   }

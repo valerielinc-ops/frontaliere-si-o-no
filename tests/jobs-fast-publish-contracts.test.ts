@@ -3,18 +3,29 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
+  acquireFastLaneWritableBatch,
+  assertFastJobSitemapTargets,
   buildFastLaneExpectedPagePlan,
   buildFastLaneRequestHeaders,
   buildFastLaneHubVisibleJobIdsByLocale,
   canonicalPathsForFastLaneJob,
   extractFirstPartyAssetUrls,
+  filterAssetDeferredOffers,
   hasGoogleAnalyticsRuntime,
+  normalizeJobHtmlForParity,
+  prepareFastJobAssets,
   prepareOffloadedPages,
+  prepareSitemapUpdates,
   previousJobSitemapEntriesToRemove,
+  pruneAssetDeferredRelatedLinks,
   selectBatch,
+  validateFirstPartyAssets,
   validateFullBuildActiveJobAlternates,
   writeDryRunParityDiff,
 } from "../scripts/publish-jobs-fast.mjs";
+import { discoverFastPublishJobs } from "../scripts/lib/jobs-fast-publish-state.mjs";
+import { dedupeListingInventoryById } from "../scripts/lib/listing-inventory-identity.mjs";
+import { compareActiveJobsByStableOrder } from "../build-plugins/shared/activeJobOrder.mjs";
 import { filterFastLaneHubInventory } from "../build-plugins/shared/fastLaneHubInventory";
 import {
   ACTIVE_JOB_PAGE_LOCALES,
@@ -24,7 +35,61 @@ import {
 import { buildCanonicalJobDetailPath } from "../build-plugins/shared/jobDetailPath";
 import { buildActiveJobBridgePathPlan } from "../build-plugins/shared/jobCanonBridgePaths";
 
+const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
+
+function resolveFixtureJobCanton<
+  Job extends Parameters<typeof localizedActiveJobSlug>[0] & { canton: string },
+>(job: Job): string {
+  return job.canton;
+}
+// Reduced from run 50658782289. Keep the emitted tag shapes, trim the
+// job cards and Cloudflare script to the literals relevant to this check.
+const liveJobParityFixture = `<!doctype html>
+<html lang=it><head><script>window.__ARTICLES_API_BASE__=window.__ARTICLES_API_BASE__||"https://cdn.frontaliereticino.ch/edge/articles-api"</script><meta charset=utf-8></head><body>
+<p class=cbl><a href="/aziende/endress-hauser/">Endress+Hauser: offerte di lavoro &rarr;</a></p>
+<section class=related><h2>Annunci correlati</h2><ul class=rul><li class=rj><a href="/cerca-lavoro-basilea/esempio/" class=rja>Titolo precedente</a></li></ul></section>
+<script>(function(){void "window.__CF$cv$params={}; /cdn-cgi/challenge-platform/scripts/jsd/main.js";})();</script></body>
+</html>`;
+const renderedJobParityFixture = `<!doctype html>
+<html lang=it><head><meta charset=utf-8></head><body>
+<section class=related><h2>Annunci correlati</h2><ul class=rul><li class=rj><a href="/cerca-lavoro-basilea/esempio/" class=rja>Titolo aggiornato</a></li><li class=rj><a href="/cerca-lavoro-basilea/altra-offerta/" class=rja>Altra offerta</a></li></ul></section>
+</body>
+</html>`;
+const employerLink = '<p class=cbl><a href="/aziende/endress-hauser/">Endress+Hauser: offerte di lavoro &rarr;</a></p>';
+
 describe("jobs fast-publish parity diagnostics", () => {
+  it("compares the real page shape after the edge bootstrap and ignores only related jobs and the edge challenge", () => {
+    const expectedRelatedHrefs = ["/cerca-lavoro-basilea/esempio/", "/cerca-lavoro-basilea/altra-offerta/"];
+    const fixedRender = renderedJobParityFixture.replace("<section", `${employerLink}\n<section`);
+    const match = normalizeJobHtmlForParity(liveJobParityFixture, fixedRender, expectedRelatedHrefs);
+    expect(match.relatedMatchesPlan).toBe(true);
+    expect(match.live).toBe(match.rendered);
+    expect(match.rendered).toContain("window.__ARTICLES_API_BASE__");
+    expect(match.live).toContain(employerLink);
+    expect(match.live).not.toContain("class=rj");
+    expect(match.live).not.toContain("window.__CF$cv$params");
+
+    const missingEmployer = normalizeJobHtmlForParity(liveJobParityFixture, renderedJobParityFixture, expectedRelatedHrefs);
+    expect(missingEmployer.live).not.toBe(missingEmployer.rendered);
+
+    const unrelatedScript = liveJobParityFixture.replace(
+      "/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+      "/assets/site-support.js",
+    );
+    const changed = normalizeJobHtmlForParity(unrelatedScript, fixedRender, expectedRelatedHrefs);
+    expect(changed.live).not.toBe(changed.rendered);
+
+    for (const broken of [
+      fixedRender.replace(' href="/cerca-lavoro-basilea/esempio/"', ""),
+      fixedRender.replace('/cerca-lavoro-basilea/esempio/', '/cerca-lavoro-basilea/sbagliato/'),
+      fixedRender.replace(/<li class=rj>.*?<\/li>/, ""),
+    ]) {
+      const badLink = normalizeJobHtmlForParity(liveJobParityFixture, broken, expectedRelatedHrefs);
+      expect(badLink.relatedMatchesPlan).toBe(false);
+      expect(badLink.live).not.toBe(badLink.rendered);
+    }
+  });
+
   it("reports the first UTF-8 byte, contextual snippets and changed blocks, and saves both versions", () => {
     const directory = mkdtempSync(join(tmpdir(), "jobs-fast-diff-"));
     const prefix = "à".repeat(450);
@@ -72,7 +137,248 @@ describe("jobs fast-publish parity diagnostics", () => {
   });
 });
 
+describe("jobs fast-publish missing assets", () => {
+  const receipt = {
+    pages: [
+      { id: "missing", path: "/offerta/" },
+      { id: "missing", path: "/en/offer/" },
+      { id: "healthy", path: "/altra-offerta/" },
+    ],
+    sitemapEntries: [{ id: "missing" }, { id: "healthy" }],
+    hubUpdates: [{ path: "/cerca-lavoro/" }],
+  };
+  function withAssets(root: string) {
+    const dist = join(root, "dist");
+    for (const page of receipt.pages) {
+      const file = join(dist, page.path, "index.html");
+      const slug = page.path === "/offerta/" ? "missing-card" : "known-card";
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, `<html><head><meta property="og:image" content="https://frontaliereticino.ch/og/jobs/${slug}.webp"></head></html>`);
+    }
+    return dist;
+  }
+
+  it.each([true, false])("validates the full-build OG fallback before admitting an offer (fallback available: %s)", async (available) => {
+    const root = mkdtempSync(join(tmpdir(), "jobs-fast-assets-"));
+    const request = vi.fn(async (url: URL) => new Response(null, {
+      status: url.pathname.endsWith("/missing-card.webp") ||
+        (!available && url.pathname.endsWith("/archive-landing-card.webp")) ? 404 : 200,
+    }));
+    try {
+      symlinkSync(resolve("scripts"), join(root, "scripts"), "dir");
+      const result = await prepareFastJobAssets(root, receipt, [], withAssets(root), join(root, "scratch"), true, request);
+      expect(request.mock.calls.some(([url]) => url.pathname === "/og/jobs/archive-landing-card.webp")).toBe(true);
+      expect(readFileSync(join(result.offloadedDist, "offerta/index.html"), "utf8"))
+        .toContain("https://cdn.frontaliereticino.ch/og/jobs/archive-landing-card.webp");
+      const eligible = filterAssetDeferredOffers(receipt, result.deferredIds);
+      expect([...result.deferredIds]).toEqual(available ? [] : ["missing"]);
+      expect(eligible.pages).toEqual(available ? receipt.pages : [receipt.pages[2]]);
+      expect(eligible.sitemapEntries).toEqual(available ? receipt.sitemapEntries : [receipt.sitemapEntries[1]]);
+      expect(eligible.hubUpdates).toEqual(available ? receipt.hubUpdates : []);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("adds a gone CDN job OG card to the fallback inventory", async () => {
+    const root = mkdtempSync(join(tmpdir(), "jobs-fast-assets-"));
+    const request = vi.fn(async (url: URL) => new Response(null, {
+      status: url.pathname.endsWith("/missing-card.webp") ? 410 : 200,
+    }));
+    try {
+      symlinkSync(resolve("scripts"), join(root, "scripts"), "dir");
+      const result = await prepareFastJobAssets(root, receipt, [], withAssets(root), join(root, "scratch"), true, request);
+      expect(request.mock.calls.some(([url]) => url.pathname === "/og/jobs/archive-landing-card.webp")).toBe(true);
+      expect(readFileSync(join(result.offloadedDist, "offerta/index.html"), "utf8"))
+        .toContain("https://cdn.frontaliereticino.ch/og/jobs/archive-landing-card.webp");
+      expect([...result.deferredIds]).toEqual([]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("removes a deferred destination from related cards while retaining healthy links", () => {
+    const deferred = "https://frontaliereticino.ch/offerta/";
+    const healthy = "https://frontaliereticino.ch/altra-offerta/";
+    const card = (href: string) => `<li class=rj><a href="${href}" class=rja>Offerta</a></li>`;
+    const unrelated = `<a href="${deferred}">Other section</a>`;
+    const section = `<section class=related><h2>Annunci correlati</h2><ul class=rul>${card(deferred)}${card(healthy)}</ul></section>`;
+    expect(pruneAssetDeferredRelatedLinks(unrelated + section, new Set([deferred])))
+      .toBe(unrelated + section.replace(card(deferred), ""));
+    expect(pruneAssetDeferredRelatedLinks(unrelated + section, new Set([deferred, healthy])))
+      .toBe(unrelated);
+  });
+
+  it.each(["index.css", "index-entry.js"])("blocks the batch when the shared %s is unavailable", async (asset) => {
+    const root = mkdtempSync(join(tmpdir(), "jobs-fast-assets-"));
+    try {
+      const dist = withAssets(root);
+      writeFileSync(join(dist, "offerta/index.html"), asset.endsWith(".css")
+        ? `<link rel="stylesheet" href="/assets/${asset}">`
+        : `<script src="/assets/${asset}"></script>`);
+      await expect(validateFirstPartyAssets(receipt, dist, async (url: URL) =>
+        new Response(null, { status: url.pathname.startsWith("/assets/") ? 404 : 200 })))
+        .rejects.toThrow(`/assets/${asset} HTTP 404`);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("jobs fast-publish writer admission", () => {
+  const receipt = {
+    pages: [
+      { id: "busy", path: "/zurigo/offer/" },
+      { id: "busy", path: "/fr/zurigo/offer/" },
+      { id: "free", path: "/ticino/offer/" },
+      { id: "free", path: "/fr/ticino/offer/" },
+    ],
+    sitemapEntries: [{ id: "busy" }, { id: "free" }],
+    hubUpdates: [
+      { path: "/fr/zurigo/", grid: "" },
+      { path: "/zurigo/", grid: '<a href="/zurigo/offer/">Busy</a>' },
+      { path: "/ticino/", grid: '<a href="/ticino/offer/">Free</a>' },
+    ],
+  };
+  const scopeForRoute = (route: string) => {
+    const [, first, second] = route.split("/");
+    return first === "fr" ? { section: second, locale: "fr" } : { section: first, locale: "it" };
+  };
+
+  it("retries atomically with healthy offers and only independent, unlocked hubs", async () => {
+    const acquire = vi.fn()
+      .mockResolvedValueOnce({ acquired: false, busy: ["zurigo:fr"] })
+      .mockResolvedValueOnce({ acquired: true });
+    const batch = await acquireFastLaneWritableBatch(receipt, scopeForRoute, { acquire });
+    expect([...batch.deferredIds]).toEqual(["busy"]);
+    expect(batch.receipt.pages).toEqual(receipt.pages.slice(2));
+    expect(batch.receipt.sitemapEntries).toEqual([receipt.sitemapEntries[1]]);
+    expect(batch.receipt.hubUpdates).toEqual([receipt.hubUpdates[2]]);
+    expect(acquire.mock.calls[1][0]).toEqual([
+      { section: "ticino", locale: "it" },
+      { section: "ticino", locale: "fr" },
+      { section: "__sitemaps__", locale: "it" },
+    ]);
+  });
+
+  it.each([[["zurigo:fr", "ticino:fr"]], [["__sitemaps__:it"]]])("retains writer-busy when the batch cannot make progress (%s)", async (busy) => {
+    const acquire = vi.fn().mockResolvedValue({ acquired: false, busy });
+    const batch = await acquireFastLaneWritableBatch(receipt, scopeForRoute, { acquire });
+    expect(batch.leaseSet).toBeNull();
+    expect([...batch.deferredIds]).toEqual(["busy", "free"]);
+    expect(acquire).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("jobs fast-publish sitemap ownership", () => {
+  const apex = "https://frontaliereticino.ch";
+  it("rejects a Pages path before the edge uploader can receive it", () => {
+    expect(() => assertFastJobSitemapTargets([
+      "/sitemap-jobs.xml", "/sitemap-jobs-zurigo-fr.xml", "/sitemap-jobs-zurigo-fr-001.xml",
+    ])).not.toThrow();
+    for (const pathname of ["/sitemap-jobs-legacy-001.xml", "/sitemap-index.xml"]) {
+      expect(() => assertFastJobSitemapTargets([pathname])).toThrow(pathname);
+    }
+  });
+
+  it("plans the active root update while leaving indexed legacy continuations to Pages", async () => {
+    const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
+    const route = "/cerca-lavoro-zurigo/esempio/";
+    const loc = apex + route;
+    const urlset = `<?xml version="1.0"?><urlset><url><loc>${loc}</loc></url></urlset>`;
+    const fetchSitemap = vi.fn(async () => `<?xml version="1.0"?><sitemapindex><sitemap><loc>${apex}/sitemap-jobs-legacy-001.xml</loc></sitemap></sitemapindex>`);
+    try {
+      const plan = await prepareSitemapUpdates(
+        { pages: [], sitemapEntries: [] }, temp, [route], new Map(), {}, new Set(),
+        new Set([loc]), urlset, fetchSitemap,
+      );
+      expect([...plan.updates.keys()]).toEqual(["/sitemap-jobs.xml"]);
+      expect(plan.updates.get("/sitemap-jobs.xml")).not.toContain(loc);
+      expect(fetchSitemap.mock.calls).toEqual([[apex + "/sitemap-index.xml"]]);
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
+    }
+  });
+  it("does not copy a Pages continuation loc into the edge root", async () => {
+    const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
+    const loc = apex + "/cerca-lavoro-zurigo/esempio/";
+    const urlEntry = ` <url><loc>${loc}</loc></url>`;
+    const emptyRoot = '<?xml version="1.0"?><urlset></urlset>';
+    const legacy = '/sitemap-jobs-legacy-001.xml';
+    const fetchSitemap = vi.fn(async (url: string) => url.endsWith(legacy)
+      ? `<?xml version="1.0"?><urlset>${urlEntry}</urlset>`
+      : `<?xml version="1.0"?><sitemapindex><sitemap><loc>${apex}${legacy}</loc></sitemap></sitemapindex>`);
+    try {
+      const plan = await prepareSitemapUpdates(
+        { pages: [], sitemapEntries: [{ loc, urlEntry }] }, temp, [], new Map(), {},
+        new Set([loc]), new Set([loc]), emptyRoot, fetchSitemap,
+      );
+      expect([...plan.updates.keys()]).toEqual([]);
+      expect(fetchSitemap).toHaveBeenCalledWith(apex + legacy);
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
+    }
+  });
+});
+
 describe("jobs fast-publish HTML asset contract", () => {
+  it("deduplicates an eligible repeated stable ID before the fast-publish state guard", async () => {
+    const rows = [
+      { id: "fast-duplicate", slug: "first-route", title: "Role", company: "Company" },
+      { id: "fast-duplicate", slug: "second-route", title: "Role", company: "Company" },
+    ];
+    await expect(discoverFastPublishJobs(rows, { now: Date.now() }))
+      .rejects.toThrow(/duplicate stable job ID in active corpus/);
+    expect(dedupeListingInventoryById(rows)).toEqual([rows[0]]);
+  });
+
+  it("keeps the newest durable duplicate as the full-build and fast-publish route owner", () => {
+    const older = {
+      id: "ordered-fast-job",
+      slug: "older-fast-route",
+      title: "Older role",
+      company: "Company",
+      canton: "ZH",
+      datePosted: daysAgo(12),
+    };
+    const newer = {
+      ...older,
+      slug: "newest-fast-route",
+      title: "Current role",
+      datePosted: daysAgo(1),
+    };
+    const selected = dedupeListingInventoryById(
+      [older, newer].sort(compareActiveJobsByStableOrder),
+    );
+
+    expect(selected).toEqual([newer]);
+    const owners = buildActiveJobPathOwners(
+      selected,
+      ACTIVE_JOB_PAGE_LOCALES,
+      resolveFixtureJobCanton,
+      localizedActiveJobSlug,
+    );
+    const paths = canonicalPathsForFastLaneJob(selected[0], {
+      buildCanonicalJobDetailPath,
+      resolveJobCanton: resolveFixtureJobCanton,
+      pathOwners: owners,
+    });
+    expect(paths).toContain(
+      buildCanonicalJobDetailPath("it", newer, newer.slug, "ZH"),
+    );
+
+    const fullRenderer = readFileSync(
+      new URL("../build-plugins/jobsSeoPagesPlugin.ts", import.meta.url),
+      "utf8",
+    );
+    const fastPublisher = readFileSync(
+      new URL("../scripts/publish-jobs-fast.mjs", import.meta.url),
+      "utf8",
+    );
+    expect(fullRenderer).toMatch(/dedupeListingInventoryById\(\s*activeCandidates\.sort\(compareActiveJobsByStableOrder\)/);
+    expect(fastPublisher).toMatch(/dedupeListingInventoryById\(\s*eligibleJobs\.sort\(compareActiveJobsByStableOrder\)/);
+  });
+
   it("matches full-build canonical routes and emits no previous-slug or cross-locale bridges", () => {
     const jobs = [{
       id: "fast-parity-active",
@@ -89,7 +395,7 @@ describe("jobs fast-publish HTML asset contract", () => {
     }];
     const helpers = {
       buildCanonicalJobDetailPath,
-      resolveJobCanton: (job: { canton: string }) => job.canton,
+      resolveJobCanton: resolveFixtureJobCanton,
     };
     const owners = buildActiveJobPathOwners(
       jobs,
@@ -129,6 +435,15 @@ describe("jobs fast-publish HTML asset contract", () => {
     expect(fastPublisher).not.toContain("__BRIDGE_TARGET_SLUG__");
     expect(fastPublisher).not.toContain("previousSlugsByLocale");
     expect(fastPublisher).toContain("canonicalPathsForFastLaneJob");
+    const livenessFilter = fastPublisher.indexOf(".filter((job) => activeJobLivenessExclusionReason(job) === null)");
+    const stableOrder = fastPublisher.indexOf(
+      "dedupeListingInventoryById(\n    eligibleJobs.sort(compareActiveJobsByStableOrder)",
+    );
+    const pathOwnership = fastPublisher.indexOf("const fullBuildPathOwners");
+    expect(livenessFilter).toBeGreaterThan(-1);
+    expect(livenessFilter).toBeLessThan(pathOwnership);
+    expect(stableOrder).toBeGreaterThan(livenessFilter);
+    expect(stableOrder).toBeLessThan(pathOwnership);
   });
 
   it("matches the full build's all-or-nothing active hreflang contract", () => {
@@ -200,7 +515,7 @@ describe("jobs fast-publish HTML asset contract", () => {
     ];
     const helpers = {
       buildCanonicalJobDetailPath,
-      resolveJobCanton: (job: { canton: string }) => job.canton,
+      resolveJobCanton: resolveFixtureJobCanton,
     };
     const plan = buildFastLaneExpectedPagePlan(
       jobs,
@@ -299,7 +614,7 @@ describe("jobs fast-publish HTML asset contract", () => {
       [partialTranslation.id],
       {
         buildCanonicalJobDetailPath,
-        resolveJobCanton: (job: { canton: string }) => job.canton,
+        resolveJobCanton: resolveFixtureJobCanton,
       },
     ).pagesById.get(partialTranslation.id);
     const currentReceiptLocs = new Set(
@@ -340,7 +655,7 @@ describe("jobs fast-publish HTML asset contract", () => {
           previousPaths: [],
         },
       ],
-      (job: { canton: string }) => job.canton,
+      resolveFixtureJobCanton,
       () => 0,
     );
 
@@ -446,7 +761,7 @@ describe("jobs fast-publish HTML asset contract", () => {
       sitemap,
       {
         buildCanonicalJobDetailPath,
-        resolveJobCanton: (job: { canton: string }) => job.canton,
+        resolveJobCanton: resolveFixtureJobCanton,
       },
     );
 
@@ -494,21 +809,20 @@ describe("jobs fast-publish HTML asset contract", () => {
     expect(renderer).toContain("fastLaneSitemapOnly?: boolean;");
     expect(renderer).toContain("setJobSitemapAllowlist(new Set(jobSitemapLocOwner.keys()));");
     expect(fastPublisher).toContain("const sitemapOnly = candidates.length === 0;");
-    expect(fastPublisher).toContain("fastLaneSitemapOnly: sitemapOnly,");
+    expect(fastPublisher).toContain("fastLaneSitemapOnly: sitemapOnly && retryHubs.length === 0,");
   });
 
   it('matches the full build active path and exits before full-build-only bridge work', () => {
     const job = { id: 'active-zurich-fast-parity', slug: 'active-zurich-fast-parity', canton: 'ZH' };
-    const resolveJobCanton = (candidate: { canton: string }) => candidate.canton;
     const pathOwners = buildActiveJobPathOwners(
       [job],
       ACTIVE_JOB_PAGE_LOCALES,
-      resolveJobCanton,
+      resolveFixtureJobCanton,
       localizedActiveJobSlug,
     );
     const fastPaths = canonicalPathsForFastLaneJob(job, {
       buildCanonicalJobDetailPath,
-      resolveJobCanton,
+      resolveJobCanton: resolveFixtureJobCanton,
       pathOwners,
     });
     const fullBuildDePath = buildCanonicalJobDetailPath('de', job, job.slug, 'ZH');

@@ -68,7 +68,22 @@ export function cityLabel(job) {
   return raw || null;
 }
 
+function fallbackEmployerName(slug) {
+  const words = String(slug || '').split(/[-_]+/u).filter(Boolean);
+  if (words.length === 0) return String(slug || '');
+  return words
+    .map((word) => `${word[0].toUpperCase()}${word.slice(1)}`)
+    .join(' ');
+}
+
 const cantonOf = (j) => String(j.canton || '').trim().toUpperCase() || null;
+
+/** @typedef {{ salaryMin?: number | null, salaryMax?: number | null, salarySource?: string, currency?: string }} ProfileSalaryJob */
+/** @typedef {{ medianChf: number | null, sampleCount: number }} SalarySummary */
+/** @typedef {{ added: number, removed: number, net: number, windowDays: number }} EmployerProfileTrend */
+/** @typedef {{ slug: string, name: string, companyKey: string | null, sector: string | null, activeJobs: number, cantons: Array<{ name: string, count: number }>, cities: Array<{ name: string, count: number }>, salaryMedianChf: number | null, salarySamples: number, trend: EmployerProfileTrend | null }} EmployerProfileFacts */
+/** @typedef {{ slug: string, name: string, activeJobs: number, sector: string | null, canton: string | null }} EmployerProfileBelowFloorFacts */
+/** @typedef {{ band: 'profile', record: EmployerProfileFacts } | { band: 'belowFloor', record: EmployerProfileBelowFloorFacts } | null} EmployerProfileRecordResult */
 
 /**
  * Canonical employer slug for one job, or '' when the job must not join any
@@ -84,7 +99,13 @@ export function employerProfileSlugForJob(job) {
   return slug;
 }
 
-/** Group active jobs by canonical employer slug (insertion order preserved). */
+/**
+ * Group active jobs by canonical employer slug (insertion order preserved).
+ *
+ * @template {Record<string, unknown> & { company?: string, companyKey?: string }} T
+ * @param {readonly T[]} jobs
+ * @returns {Map<string, T[]>}
+ */
 export function groupJobsByEmployerSlug(jobs) {
   const groups = new Map();
   for (const j of jobs) {
@@ -98,51 +119,70 @@ export function groupJobsByEmployerSlug(jobs) {
 }
 
 /**
+ * Derive every current employer fact from one already-filtered live group.
+ * This remains useful when a committed profile has fallen below its floor:
+ * stale snapshot names, locations, sectors, and salary values must not leak
+ * into a freshly rendered page while the route is retained as a bridge.
+ *
+ * @template {Record<string, unknown> & ProfileSalaryJob} T
+ * @param {string} slug
+ * @param {readonly T[]} group live jobs for this employer
+ * @param {{ salarySummary: (jobs: readonly T[]) => SalarySummary,
+ *           trend?: EmployerProfileTrend | null }} opts
+ * @returns {EmployerProfileFacts}
+ */
+export function deriveEmployerProfileFacts(slug, group, { salarySummary, trend = null }) {
+  const jobs = Array.isArray(group) ? group : [];
+  const summary = jobs.length
+    ? salarySummary(jobs)
+    : { medianChf: null, sampleCount: 0 };
+  return {
+    slug,
+    name: dominant(jobs, 'company') || fallbackEmployerName(slug),
+    companyKey: dominant(jobs, 'companyKey'),
+    sector: dominant(jobs, 'sector'),
+    activeJobs: jobs.length,
+    cantons: topBy(jobs, cantonOf, MAX_CANTONS),
+    cities: topBy(jobs, cityLabel, MAX_CITIES),
+    salaryMedianChf: summary.medianChf,
+    salarySamples: summary.sampleCount,
+    trend: trend || null,
+  };
+}
+
+/**
  * Build the dataset record for one employer group.
  *
+ * @template {Record<string, unknown> & ProfileSalaryJob} T
  * @param {string} slug
- * @param {Array<Record<string, unknown>>} group active jobs of this employer
- * @param {{ salarySummary: (jobs: any[]) => { medianChf: number | null, sampleCount: number },
- *           trend?: { added: number, removed: number, net: number, windowDays: number } | null }} opts
- * @returns {{ band: 'profile', record: object } | { band: 'belowFloor', record: object } | null}
+ * @param {readonly T[]} group active jobs of this employer
+ * @param {{ salarySummary: (jobs: readonly T[]) => SalarySummary,
+ *           trend?: EmployerProfileTrend | null }} opts
+ * @returns {EmployerProfileRecordResult}
  *   null for singletons (no page, no bridge).
  */
 export function buildEmployerProfileRecord(slug, group, { salarySummary, trend = null }) {
   const activeJobs = group.length;
   if (activeJobs < BRIDGE_FLOOR) return null;
 
-  const name = dominant(group, 'company') || slug;
-  const sector = dominant(group, 'sector');
+  const facts = deriveEmployerProfileFacts(slug, group, { salarySummary, trend });
 
   if (activeJobs < MIN_ACTIVE_JOBS) {
-    const topCanton = topBy(group, cantonOf, 1)[0];
     return {
       band: 'belowFloor',
       record: {
         slug,
-        name,
+        name: facts.name,
         activeJobs,
-        sector,
-        canton: topCanton ? topCanton.name : null,
+        sector: facts.sector,
+        canton: facts.cantons[0]?.name ?? null,
       },
     };
   }
 
-  const summary = salarySummary(group);
   return {
     band: 'profile',
-    record: {
-      slug,
-      name,
-      companyKey: dominant(group, 'companyKey'),
-      sector,
-      activeJobs,
-      cantons: topBy(group, cantonOf, MAX_CANTONS),
-      cities: topBy(group, cityLabel, MAX_CITIES),
-      salaryMedianChf: summary.medianChf,
-      salarySamples: summary.sampleCount,
-      trend: trend || null,
-    },
+    record: facts,
   };
 }
 

@@ -1,7 +1,7 @@
 {
   "key": "energy-vault",
   "label": "Energy Vault",
-  "generatedAt": "2026-12-19T22:03:33.890Z",
+  "generatedAt": "2026-12-20T22:02:19.016Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -13,19 +13,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 2,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 11048,
-  "avgDurationMs": 11048,
+  "unchangedCount": 1,
+  "durationMs": 21773,
+  "avgDurationMs": 21773,
   "durationHistory": [
-    11048
+    21773
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "energy-vault-681962a21b6a9332",
-      "slug": "projektmanager-batteriespeichersysteme-energy-vault-switzerland-remote",
+      "slug": "project-manager-sistemi-di-accumulo-a-batteria-energy-vault-switzerland-remote",
       "company": "Energy Vault",
       "companyKey": "energy-vault",
       "companyDomain": "energyvault.com",
@@ -39,16 +40,16 @@
       "applyUrl": "https://jobs.lever.co/EnergyVault/c9ddb64a-da54-4fc0-a9ac-c33f8815bb1f",
       "source": "energy-vault-dedicated-crawler",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:03:22.658Z",
+      "crawledAt": "2026-12-20T22:02:07.919Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T22:03:22.658Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-20T22:02:07.919Z",
+      "firstSeenAt": "2026-12-19T22:03:22.658Z",
       "category": "engineering",
       "experienceLevel": "senior",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 79500,
+      "salaryMax": 120500,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -56,15 +57,17 @@
       "streetAddress": "Switzerland (Remote)",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:03:22.658Z",
-      "_qualityScore": 81,
+      "_qualityScore": 90,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 16,
+        "translation": 25,
         "completeness": 20
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "energy-vault-74c8bc093e0073eb",
       "slug": "project-engineer-bess-energy-vault-lugano",
@@ -81,12 +84,13 @@
       "applyUrl": "https://jobs.lever.co/EnergyVault/f218122f-1146-4ce9-b240-2b24760dbc20",
       "source": "energy-vault-dedicated-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T22:03:22.653Z",
+      "crawledAt": "2026-12-20T22:02:07.907Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T22:03:22.653Z",
+      "validThrough": "2027-03-20T22:02:07.907Z",
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-19T22:03:22.653Z",
       "category": "engineering",
       "experienceLevel": "mid",
       "salaryMin": 58000,
@@ -99,18 +103,14 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:03:22.653Z",
-      "_qualityScore": 89,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 21,
+        "translation": 23,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }

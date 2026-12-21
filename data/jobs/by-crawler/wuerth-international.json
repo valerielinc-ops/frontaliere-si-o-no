@@ -1,7 +1,7 @@
 {
   "crawlerKey": "wuerth-international",
-  "assembledAt": "2026-12-19T01:59:29.621Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-20T21:31:54.125Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "wuerth-international-bdc84a71a252",
@@ -50,7 +50,7 @@
       "applyUrl": "https://www.wurth-international.com/CH-WINT/Karriere/Job-Portal/Bewerbungsformular_PraktikumCorp.Houskeeping.php",
       "source": "Wuerth International Dedicated Parser (HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:59:23.982Z",
+      "crawledAt": "2026-12-20T21:31:45.504Z",
       "previousSlugs": [
         "praktikum-im-bereich-corporate-houskeeping-40-wuerth-international-chur"
       ],
@@ -89,7 +89,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T01:59:23.982Z",
+      "validThrough": "2027-01-19T21:31:45.504Z",
       "validThroughSource": "last-observed-window"
     }
   ]

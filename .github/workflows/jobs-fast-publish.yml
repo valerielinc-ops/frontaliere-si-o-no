@@ -207,7 +207,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: jobs-fast-parity-${{ github.run_id }}
-          path: ${{ runner.temp }}/jobs-fast-parity/*.html
+          path: ${{ runner.temp }}/jobs-fast-parity/**/*.html
           retention-days: 3
           if-no-files-found: ignore
 
@@ -227,11 +227,23 @@ jobs:
             --source-run-id "$GITHUB_RUN_ID" \
             --source-sha "$GITHUB_SHA"
 
+      - name: Fast publish first-party asset validation failed
+        if: always() && steps.fast-publish.outcome == 'failure' && steps.fast-publish.outputs.failure_code == 'first-party-asset-unavailable'
+        run: |
+          echo '::error::The fast publisher could not verify the first-party assets in the offer HTML.'
+          exit 1
+
       - name: Preserve fast publish failure
-        if: always() && steps.fast-publish.outcome == 'failure'
+        if: always() && steps.fast-publish.outcome == 'failure' && steps.fast-publish.outputs.failure_code != 'first-party-asset-unavailable'
         run: |
           echo '::error::The fast publisher failed. Any section tree preflight request was queued for the full cross-locale deploy.'
           exit 1
+
+      - name: Confirm live offer publication
+        if: steps.fast-publish.outputs.outcome == 'published' && fromJSON(steps.fast-publish.outputs.live_verified_offers || '0') > 0
+        env:
+          LIVE_VERIFIED_OFFERS: ${{ steps.fast-publish.outputs.live_verified_offers }}
+        run: echo "Live verification passed for $LIVE_VERIFIED_OFFERS published offer(s)."
 
       - name: Upload Indexing API priority URLs
         if: steps.fast-publish.outputs.outcome == 'published'

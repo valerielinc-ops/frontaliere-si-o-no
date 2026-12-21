@@ -17,6 +17,7 @@ import { resolveJobsSeoSample, selectJobsSeoSample } from '../../build-plugins/s
 import { isListingInventoryJob, normalizeListingIdentity } from '../../services/jobBoardInventory';
 import { jobQueuedAtMs, jobTrafficScore } from './job-traffic-priority.mjs';
 import { isFixtureJob } from './fixture-data-filter.mjs';
+import { activeJobLivenessExclusionReason } from './active-job-liveness.mjs';
 import {
   AUTO_SECTOR_HUB_REACTIVATION_MIN_EMPLOYERS,
   AUTO_SECTOR_HUB_REACTIVATION_MIN_JOBS,
@@ -463,11 +464,17 @@ export function buildSectorHubDiscoveryReport({
   // listings in that page are allowed.
   const existingCategoryJobCounts = new Map<string, number>();
   const existingCategoryJobIds = new Map<string, Set<string>>();
+  const seenCategoryListingIds = new Set<string>();
   const categoryListingEntries = jobs.flatMap((job, index) => {
-    if (isFixtureJob(job) || !isListingInventoryJob(job)) return [];
+    if (activeJobLivenessExclusionReason(job) !== null
+      || isFixtureJob(job)
+      || !isListingInventoryJob(job)) return [];
     const listing = normalizeListingIdentity(job);
     if (!listing.slug || !normalizeJobCategoryKey(listing.category)) return [];
-    return [{ job: listing as DiscoveryJob, id: jobIdentity(listing, index) }];
+    const id = jobIdentity(listing, index);
+    if (seenCategoryListingIds.has(id)) return [];
+    seenCategoryListingIds.add(id);
+    return [{ job: listing as DiscoveryJob, id }];
   });
   const jobsSeoSample = resolveJobsSeoSample();
   const sampledCategoryJobs = jobsSeoSample === null
@@ -489,7 +496,9 @@ export function buildSectorHubDiscoveryReport({
     existingCategoryJobIds.set(categorySlug, ids);
   }
   jobs.forEach((job, index) => {
-    if (isFixtureJob(job) || !isListingInventoryJob(job)
+    if (activeJobLivenessExclusionReason(job) !== null
+      || isFixtureJob(job)
+      || !isListingInventoryJob(job)
       || !isSectorHubJobActive(job, 'it') || resolveJobCanton(job) !== 'TI') return;
     const listing = normalizeListingIdentity(job);
     const id = jobIdentity(listing, index);

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "air-zermatt",
-  "assembledAt": "2026-12-19T00:15:45.328Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-20T22:03:31.940Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "air-zermatt-dfbbe85d1afb",
@@ -49,7 +49,7 @@
       "applyUrl": "https://www.air-zermatt.ch/de/service/offene-stellen/stipendium-atc-amp-swiss-sherpa-foundation-442",
       "source": "Air Zermatt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:15:41.306Z",
+      "crawledAt": "2026-12-20T22:03:25.118Z",
       "previousSlugs": [
         "stipendium-atc-swiss-sherpa-foundation-raron-air-zermatt",
         "borsa-di-studio-atc-swiss-sherpa-foundation-air-zermatt-ag-raron-1c66ed752c"
@@ -77,7 +77,7 @@
       },
       "streetAddress": "Raron",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:15:41.306Z",
+      "validThrough": "2027-01-19T22:03:25.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -126,7 +126,7 @@
       "applyUrl": "https://www.air-zermatt.ch/de/service/offene-stellen/flughelferin-saisonnier-100--641",
       "source": "Air Zermatt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:15:41.109Z",
+      "crawledAt": "2026-12-20T22:03:24.704Z",
       "previousSlugs": [
         "flughelfer-in-saisonnier-100-raron-air-zermatt"
       ],
@@ -158,7 +158,7 @@
       },
       "streetAddress": "Raron",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T00:15:41.109Z",
+      "validThrough": "2027-03-04T22:03:24.704Z",
       "validThroughSource": "last-observed-window"
     }
   ]

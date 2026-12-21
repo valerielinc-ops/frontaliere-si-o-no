@@ -35,6 +35,7 @@ import {
 import { reportedSalarySummary, type ReportedSalarySummary } from './shared/realSalaryMedian';
 import { firstParsableMs } from './shared/firstParsableDate';
 import { SECTION_LEGACY_TI } from './shared/cantonSection';
+import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -65,6 +66,9 @@ interface JobRecord {
   employmentType?: string;
   url?: string;
   applyUrl?: string;
+  expiredAt?: string;
+  sourceUrl?: string;
+  sourceIdentity?: string;
 }
 
 export interface CityFeaturedJob {
@@ -328,7 +332,7 @@ export function aggregateAllCities(
 ): Record<ColCityId, CityJobsSnapshot> {
   if (_snapshotCache && _cacheRootDir === rootDir) return _snapshotCache;
 
-  const jobs = loadJobs(rootDir);
+  const jobs = selectLiveListingInventory(loadJobs(rootDir));
   const out = {} as Record<ColCityId, CityJobsSnapshot>;
   for (const id of COL_CITY_IDS) {
     out[id] = buildSnapshotForCity(jobs, id, now);

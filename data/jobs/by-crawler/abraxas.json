@@ -1,7 +1,7 @@
 {
   "crawlerKey": "abraxas",
-  "assembledAt": "2026-12-19T22:59:45.077Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T21:37:42.864Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "abraxas-e9700fa497b2",
@@ -34,7 +34,8 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/teamleiterin-quality-assurance-steuerloesungen-80-100-5961",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:26.648Z",
+      "crawledAt": "2026-12-20T21:37:31.424Z",
+      "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -58,6 +59,9 @@
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
+      "previousSlugs": [
+        "teamleiter-in-quality-assurance-steuerlosungen-80-100-abraxas-zurich-flughafen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-in-quality-assurance-steuerlosungen-80-100-abraxas-zurich-flughafen"
@@ -69,9 +73,6 @@
           "teamleiter-in-quality-assurance-steuerlosungen-80-100-abraxas-zurich-flughafen"
         ]
       },
-      "previousSlugs": [
-        "teamleiter-in-quality-assurance-steuerlosungen-80-100-abraxas-zurich-flughafen"
-      ],
       "firstSeenAt": "2026-12-19T01:09:34.244Z",
       "salaryMin": 121500,
       "salaryMax": 206500,
@@ -87,7 +88,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:58:26.648Z",
+      "validThrough": "2027-03-19T21:37:31.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +122,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/solution-architektin-80-100-7665",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:26.289Z",
+      "crawledAt": "2026-12-20T21:37:31.063Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -173,7 +174,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T22:58:26.289Z",
+      "validThrough": "2027-01-27T21:37:31.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +208,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/software-solution-architektin-80-100-mit-schwerpunkt-pre-sales-5436",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:25.950Z",
+      "crawledAt": "2026-12-20T21:37:30.720Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -279,7 +280,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T22:58:25.950Z",
+      "validThrough": "2027-01-19T21:37:30.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -313,7 +314,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/software-architektin-im-steuerbereich-80-100-7657",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:25.609Z",
+      "crawledAt": "2026-12-20T21:37:30.367Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -380,7 +381,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T22:58:25.609Z",
+      "validThrough": "2027-01-19T21:37:30.367Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -414,7 +415,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/servicenow-ki-solutions-engineer-80-100-4299",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:25.270Z",
+      "crawledAt": "2026-12-20T21:37:30.027Z",
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -490,7 +491,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:58:25.270Z",
+      "validThrough": "2027-02-03T21:37:30.027Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -507,25 +508,24 @@
       "companyDomain": "abraxas.ch",
       "title": "Senior Software-Engineer 80–100 %",
       "titleByLocale": {
-        "it": "Ingegnere Software Senior 80–100%",
+        "it": "Ingegnere software senior 80–100 %",
         "en": "Senior Software Engineer 80–100%",
         "de": "Senior Software-Engineer 80–100 %",
         "fr": "Ingénieur logiciel senior 80–100 %"
       },
       "description": "Du willst Software entwickeln, die wirklich etwas bewegt?\nBei uns gestaltest du die nächste Generation der Steuerlösungen mit – technologisch anspruchsvoll, fachlich relevant und mit spürbarem Impact für die öffentliche Verwaltung. Du arbeitest mit modernen Technologien, trägst Verantwortung für Architektur und Qualität und bringst deine Ideen direkt ins Produkt ein. Werde Teil eines Teams, das Innovation lebt und gemeinsam etwas Nachhaltiges schafft.\nDeine Rolle\n• Du entwickelst unsere neue Steuerlösung auf Basis einer modernen Microservices-Architektur und gestaltest den Technologie-Stack aktiv mit.\n• Du designst, implementierst und testest neue Features in einem agilen Team und sorgst gemeinsam für eine hohe Softwarequalität.\n• Du analysierst komplexe technische Fragestellungen und bringst Verbesserungsvorschläge ein.\n• Du arbeitest eng mit Product Ownern, Designern und anderen Entwicklern, sowie Nearshoring-Partnern zusammen und trägst zu einem effizienten Wissensaustausch bei um die Software kontinuierlich zu verbessern.\n• Du treibst die kontinuierliche Weiterentwicklung unserer Entwicklungsprozesse, Tools und Best Practices voran.\nDein Profil\n• Du bringst ein Informatikstudium oder eine gleichwertige Berufserfahrung mit und verfügst über mindestens fünf Jahre Erfahrung als Java-Software-Engineer\n• Deine Erfahrung in den folgenden Technologien zeichnet dich aus: Java, Spring Boot, Micro-Services, Maven und SQL (Oracle, Hibernate, Liquibase)\n• Dir sind Cloud-Technologien, serviceorientierte Architekturen, Containerisierung und moderne Plattformen und Tools wie GitLab, Docker und Kubernetes vertraut\n• Du zeichnest dich durch Kommunikationsstärke, Teamfähigkeit und eine hohe Lern- und Weiterentwicklungsbereitschaft aus\n• Du kommunizierst sicher auf Deutsch (mind. C1) und Englisch\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Förderung von Weiterbildungen zu 100 % finanziell oder zeitlich\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nBereit, die Steuerapplikation von morgen mitzugestalten? Wir freuen uns auf deine Bewerbung! Bei und pflegen wir eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken",
       "descriptionByLocale": {
-        "it": "Designazione delle merci\n\nVuoi sviluppare software che muova davvero qualcosa?\n\nCon noi formerete la prossima generazione di soluzioni fiscali. tecnologicamente impegnative, rilevanti per il settore tecnico e con impatto tangibile per la pubblica amministrazione. Lavorerete con tecnologie moderne, assumerete la responsabilità per l'architettura e la qualità e portare le vostre idee direttamente nel prodotto. Entrate a far parte di un team che vive l'innovazione e crea qualcosa di sostenibile insieme.\n\nIl tuo ruolo\n\n- State sviluppando la nostra nuova soluzione di controllo basata su una moderna architettura di microservizi e attivamente modellando lo stack tecnologico.\n- Progetta, implementare e testare nuove funzionalità in un team del nuovo team di Allean e lavora insieme per garantire un'elevata qualità del software.\n- Analizza problemi tecnici complessi e invia suggerimenti per il miglioramento.\n- Lavorate a stretto contatto con i proprietari dei prodotti, i progettisti e altri sviluppatori, così come con i partner vicini, e contribuire ad un efficiente scambio di conoscenze per migliorare continuamente il software.\n- State guidando lo sviluppo continuo dei nostri processi di sviluppo, strumenti e migliori pratiche.\n\nIl tuo profilo\n\n- Hai una laurea in informatica o un'esperienza professionale equivalente e hai almeno cinque anni di esperienza come ingegnere software Java\n- La vostra esperienza nelle seguenti tecnologie si distingue per: Java, Spring Boot, Micro-Services, Maven e SQL (Oracolo,ibernate, Liquibase)\n- Conoscete le tecnologie cloud, le architetture orientate ai servizi, la containerizzazione e le piattaforme moderne come GitLab, Docker e Kubernetes\n- Ti attiri attraverso la forza della comunicazione, le abilità del team e una grande disponibilità ad imparare e sviluppare\n- Stai certamente comunicando in tedesco (min. C1) e inglese\n\nTuo\n\n- Fino al 60% home office possibile con un carico di lavoro del 100%\n- Acquisto di un giorno (2 settimane all'anno)\n- 41h settimana con orari di lavoro flessibili a tempo pieno\n- Minimo 25 giorni di vacanze all'anno\n- Sostegno finanziario o temporaneo al 100% per la formazione continua\n- Sottoscrizione gratuita a metà imposta FFS per tutti i dipendenti\n\nContatto\n\nPronti a contribuire a modellare l'applicazione fiscale di domani? Siamo lieti di supportare e mantenere una cultura aperta della vostra. quindi sentitevi liberi di inviarci la vostra applicazione direttamente sotto forma di un du-form",
-        "en": "Description\n\nYou want to develop software that really moves something?\n\nWith us you will shape the next generation of tax solutions – technologically demanding, relevant to the technical field and with tangible impact for public administration. You will work with modern technologies, take responsibility for architecture and quality and bring your ideas directly into the product. Become part of a team that lives innovation and creates something sustainable together.\n\nYour role\n\n- You are developing our new control solution based on a modern microservices architecture and actively shaping the technology stack.\n- You design, implement and test new features in a team of the new Ailean team and work together to ensure high software quality.\n- You analyze complex technical issues and submit suggestions for improvement.\n- You work closely with product owners, designers and other developers, as well as with the near-shoring partners, and contribute to an efficient exchange of knowledge to continuously improve the software.\n- You are driving the continuous development of our development processes, tools and best practice.\n\nYour profile\n\n- You have a computer science degree or equivalent professional experience and have at least five years experience as a Java software engineer\n- Your experience in the following technologies is distinguished by: Java, Spring Boot, Micro-Services, Maven and SQL (Oracle, Hibernate, Liquibase)\n- You are familiar with cloud technologies, service-oriented architectures, containerization and modern platforms and tools such as GitLab, Docker and Kubernetes\n- You draw yourself through communication strength, team skills and a high willingness to learn and develop\n- You are certainly communicating in German (min. C1) and English\n\nYours\n\n- Up to 60% home office possible with a 100% workload\n- Holiday purchase (2 weeks per year)\n- 41h week with flexible working hours at a full-time\n- Minimum 25 days of holidays per year\n- 100% financial or temporary support for continuing training\n- Free SBB half-tax subscription for all employees\n\nContact\n\nReady to help shape the tax application of tomorrow? We look forward to your application! We are happy to support and maintain an open culture of yours – so feel free to send us your application directly in the form of a du-form",
-        "de": "Beschreibung\n\nDu willst Software entwickeln, die wirklich etwas bewegt?\n\nBei uns gestaltest du die nächste Generation der Steuerlösungen mit – technologisch anspruchsvoll, fachlich relevant und mit spürbarem Impact für die öffentliche Verwaltung. Du arbeitest mit modernen Technologien, trägst Verantwortung für Architektur und Qualität und bringst deine Ideen direkt ins Produkt ein. Werde Teil eines Teams, das Innovation lebt und gemeinsam etwas Nachhaltiges schafft.\n\nDeine Rolle\n\n- Du entwickelst unsere neue Steuerlösung auf Basis einer modernen Microservices-Architektur und gestaltest den Technologie-Stack aktiv mit.\n- Du designst, implementierst und testest neue Features in einem agilen Team und sorgst gemeinsam für eine hohe Softwarequalität.\n- Du analysierst komplexe technische Fragestellungen und bringst Verbesserungsvorschläge ein.\n- Du arbeitest eng mit Product Ownern, Designern und anderen Entwicklern, sowie Nearshoring-Partnern zusammen und trägst zu einem effizienten Wissensaustausch bei um die Software kontinuierlich zu verbessern.\n- Du treibst die kontinuierliche Weiterentwicklung unserer Entwicklungsprozesse, Tools und Best Practices voran.\n\nDein Profil\n\n- Du bringst ein Informatikstudium oder eine gleichwertige Berufserfahrung mit und verfügst über mindestens fünf Jahre Erfahrung als Java-Software-Engineer\n- Deine Erfahrung in den folgenden Technologien zeichnet dich aus: Java, Spring Boot, Micro-Services, Maven und SQL (Oracle, Hibernate, Liquibase)\n- Dir sind Cloud-Technologien, serviceorientierte Architekturen, Containerisierung und moderne Plattformen und Tools wie GitLab, Docker und Kubernetes vertraut\n- Du zeichnest dich durch Kommunikationsstärke, Teamfähigkeit und eine hohe Lern- und Weiterentwicklungsbereitschaft aus\n- Du kommunizierst sicher auf Deutsch (mind. C1) und Englisch\n\nDeine Benefits\n\n- Bis zu 60 % Home-Office bei einem 100 % Pensum möglich\n- Ferienkauf (2 Wochen pro Jahr)\n- 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n- Mind. 25 Tage Ferien pro Jahr\n- Förderung von Weiterbildungen zu 100 % finanziell oder zeitlich\n- Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\n\nKontakt\n\nBereit, die Steuerapplikation von morgen mitzugestalten? Wir freuen uns auf deine Bewerbung! Bei und pflegen wir eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken",
-        "fr": "Désignation des marchandises\n\nVous voulez développer un logiciel qui déplace vraiment quelque chose?\n\nAvec nous, vous façonnerez la prochaine génération de solutions fiscales – technologiquement exigeantes, pertinentes au domaine technique et ayant un impact tangible sur l'administration publique. Vous travaillerez avec les technologies modernes, vous assumerez la responsabilité de l'architecture et de la qualité et vous intégrerez directement dans le produit.\n\nVotre rôle\n\n- Vous développez notre nouvelle solution de contrôle basée sur une architecture moderne de microservices et façonnez activement la pile technologique.\n- Vous concevez, implémentez et testez de nouvelles fonctionnalités dans une équipe de la nouvelle équipe Ailean et travaillez ensemble pour assurer une qualité de logiciel élevée.\n- Vous analysez des questions techniques complexes et vous soumettez des suggestions d'amélioration.\n- Vous travaillez en étroite collaboration avec les propriétaires de produits, les concepteurs et les autres développeurs, ainsi qu'avec les partenaires de la quasi-shorrance, et contribuez à un échange efficace de connaissances pour améliorer continuellement le logiciel.\n- Vous dirigez le développement continu de nos processus de développement, outils et meilleures pratiques.\n\nVotre profil\n\n- Vous avez un diplôme en informatique ou une expérience professionnelle équivalente et avez au moins cinq ans d'expérience en tant qu'ingénieur logiciel Java\n- Votre expérience dans les technologies suivantes se distingue par: Java, Spring Boot, Micro-Services, Maven et SQL (Oracle, Hibernate, Liquibase)\n- Vous connaissez les technologies cloud, les architectures orientées service, la conteneurisation et les plateformes et outils modernes tels que GitLab, Docker et Kubernetes\n- Vous vous tirez de la force de la communication, des compétences d'équipe et une grande volonté d'apprendre et de développer\n- Vous êtes certainement en communication en allemand (min. C1) et en anglais\n\nLe vôtre\n\n- Jusqu'à 60 % de bureau à domicile possible avec une charge de travail de 100 %\n- Achat de vacances (2 semaines par an)\n- 41h semaine avec horaires flexibles à temps plein\n- Au moins 25 jours de congés par an\n- Soutien financier ou temporaire à 100% pour la formation continue\n- Abonnement gratuit à la demi-taxe CFF pour tous les salariés\n\nPersonne à contacter\n\nPrêt à aider à façonner l'application fiscale de demain? Nous attendons votre application! Nous sommes heureux de soutenir et de maintenir une culture ouverte de votre – alors n'hésitez pas à nous envoyer votre demande directement sous la forme d'un du-form"
+        "it": "Descrizione\n\nVuoi sviluppare software che faccia davvero la differenza?\n\nCon noi contribuirai a creare la prossima generazione di soluzioni fiscali: tecnologicamente avanzate, rilevanti sul piano specialistico e con un impatto concreto sulla pubblica amministrazione. Lavorerai con tecnologie moderne, ti assumerai responsabilità per l'architettura e la qualità e porterai le tue idee direttamente nel prodotto. Entra a far parte di un team che vive l'innovazione e crea insieme qualcosa di duraturo.\n\nIl tuo ruolo\n\n- Svilupperai la nostra nuova soluzione fiscale basata su una moderna architettura a microservizi e contribuirai attivamente a definire lo stack tecnologico.\n- Progetterai, implementerai e testerai nuove funzionalità in un team agile e contribuirai insieme agli altri a garantire un'elevata qualità del software.\n- Analizzerai questioni tecniche complesse e proporrai miglioramenti.\n- Collaborerai a stretto contatto con Product Owner, designer e altri sviluppatori, nonché con partner di nearshoring, e contribuirai a uno scambio efficiente di conoscenze per migliorare costantemente il software.\n- Promuoverai il continuo sviluppo dei nostri processi di sviluppo, strumenti e best practice.\n\nIl tuo profilo\n\n- Hai una laurea in informatica o un'esperienza professionale equivalente e almeno cinque anni di esperienza come Java Software Engineer\n- Ti contraddistingue la tua esperienza nelle seguenti tecnologie: Java, Spring Boot, Micro-Services, Maven e SQL (Oracle, Hibernate, Liquibase)\n- Hai familiarità con le tecnologie cloud, le architetture orientate ai servizi, la containerizzazione e piattaforme e strumenti moderni come GitLab, Docker e Kubernetes\n- Ti contraddistinguono spiccate capacità comunicative, attitudine al lavoro di squadra e una forte motivazione ad apprendere e crescere professionalmente\n- Comunichi con sicurezza in tedesco (almeno C1) e in inglese\n\nI tuoi benefit\n\n- È possibile lavorare da casa fino al 60% con un grado d'occupazione del 100%\n- Acquisto di ferie (2 settimane all'anno)\n- Settimana lavorativa di 41 ore, con orari flessibili per un impiego a tempo pieno\n- Almeno 25 giorni di ferie all'anno\n- Formazione continua finanziata al 100% o sostenuta con tempo dedicato\n- Abbonamento metà-prezzo SBB gratuito per tutti i collaboratori\n\nContatti\n\nPronto a contribuire a creare l'applicazione fiscale di domani? Non vediamo l'ora di ricevere la tua candidatura! Da noi promuoviamo una cultura informale, in cui ci si dà del tu: sentiti quindi libero di inviarci la tua candidatura dandoci del tu.",
+        "en": "Description\n\nDo you want to develop software that truly makes a difference?\n\nWith us, you’ll help shape the next generation of tax solutions—technologically challenging, professionally relevant, and with a tangible impact on public administration. You’ll work with modern technologies, take responsibility for architecture and quality, and bring your ideas directly into the product. Join a team that lives innovation and creates something sustainable together.\n\nYour role\n\n- You’ll develop our new tax solution based on a modern microservices architecture and actively help shape the technology stack.\n- You’ll design, implement, and test new features in an agile team and work together to ensure high software quality.\n- You’ll analyze complex technical questions and contribute suggestions for improvement.\n- You’ll work closely with product owners, designers, and other developers, as well as nearshoring partners, and contribute to efficient knowledge sharing in order to continuously improve the software.\n- You’ll drive the continuous development of our development processes, tools, and best practices.\n\nYour profile\n\n- You have a degree in computer science or equivalent professional experience and at least five years of experience as a Java software engineer\n- Your experience with the following technologies sets you apart: Java, Spring Boot, microservices, Maven, and SQL (Oracle, Hibernate, Liquibase)\n- You’re familiar with cloud technologies, service-oriented architectures, containerization, and modern platforms and tools such as GitLab, Docker, and Kubernetes\n- You stand out for your strong communication skills, teamwork, and willingness to learn and develop further\n- You communicate confidently in German (at least C1) and English\n\nYour benefits\n\n- Up to 60% working from home is possible with a 100% workload\n- Purchase of vacation days (2 weeks per year)\n- 41-hour week with flexible working hours at a full-time workload\n- At least 25 days of vacation per year\n- 100% financial or time support for continuing education\n- Free SBB Half-Fare Travelcard for all employees\n\nContact\n\nReady to help shape tomorrow's tax application? We look forward to your application! At and we foster an open informal you-culture – so feel free to send us your application directly using the informal form of address",
+        "de": "Du willst Software entwickeln, die wirklich etwas bewegt?\nBei uns gestaltest du die nächste Generation der Steuerlösungen mit – technologisch anspruchsvoll, fachlich relevant und mit spürbarem Impact für die öffentliche Verwaltung. Du arbeitest mit modernen Technologien, trägst Verantwortung für Architektur und Qualität und bringst deine Ideen direkt ins Produkt ein. Werde Teil eines Teams, das Innovation lebt und gemeinsam etwas Nachhaltiges schafft.\nDeine Rolle\n• Du entwickelst unsere neue Steuerlösung auf Basis einer modernen Microservices-Architektur und gestaltest den Technologie-Stack aktiv mit.\n• Du designst, implementierst und testest neue Features in einem agilen Team und sorgst gemeinsam für eine hohe Softwarequalität.\n• Du analysierst komplexe technische Fragestellungen und bringst Verbesserungsvorschläge ein.\n• Du arbeitest eng mit Product Ownern, Designern und anderen Entwicklern, sowie Nearshoring-Partnern zusammen und trägst zu einem effizienten Wissensaustausch bei um die Software kontinuierlich zu verbessern.\n• Du treibst die kontinuierliche Weiterentwicklung unserer Entwicklungsprozesse, Tools und Best Practices voran.\nDein Profil\n• Du bringst ein Informatikstudium oder eine gleichwertige Berufserfahrung mit und verfügst über mindestens fünf Jahre Erfahrung als Java-Software-Engineer\n• Deine Erfahrung in den folgenden Technologien zeichnet dich aus: Java, Spring Boot, Micro-Services, Maven und SQL (Oracle, Hibernate, Liquibase)\n• Dir sind Cloud-Technologien, serviceorientierte Architekturen, Containerisierung und moderne Plattformen und Tools wie GitLab, Docker und Kubernetes vertraut\n• Du zeichnest dich durch Kommunikationsstärke, Teamfähigkeit und eine hohe Lern- und Weiterentwicklungsbereitschaft aus\n• Du kommunizierst sicher auf Deutsch (mind. C1) und Englisch\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Förderung von Weiterbildungen zu 100 % finanziell oder zeitlich\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nBereit, die Steuerapplikation von morgen mitzugestalten? Wir freuen uns auf deine Bewerbung! Bei und pflegen wir eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken",
+        "fr": "Description\n\nVous souhaitez développer des logiciels qui ont un véritable impact ?\n\nChez nous, vous contribuez à façonner la nouvelle génération de solutions fiscales : technologiquement exigeantes, pertinentes sur le plan métier et ayant un impact tangible sur l’administration publique. Vous travaillez avec des technologies modernes, assumez des responsabilités en matière d’architecture et de qualité, et intégrez directement vos idées au produit. Rejoignez une équipe qui vit l’innovation et crée ensemble quelque chose de durable.\n\nVotre rôle\n\n- Vous développez notre nouvelle solution fiscale sur la base d’une architecture moderne de microservices et contribuez activement à définir la pile technologique.\n- Vous concevez, implémentez et testez de nouvelles fonctionnalités au sein d’une équipe agile et veillez ensemble à garantir une qualité logicielle élevée.\n- Vous analysez des problématiques techniques complexes et proposez des pistes d’amélioration.\n- Vous travaillez en étroite collaboration avec les responsables produit, les designers et les autres développeurs, ainsi qu’avec les partenaires de nearshoring, et contribuez à un échange de connaissances efficace afin d’améliorer continuellement le logiciel.\n- Vous faites avancer le développement continu de nos processus de développement, de nos outils et de nos bonnes pratiques.\n\nVotre profil\n\n- Vous avez suivi des études en informatique ou disposez d’une expérience professionnelle équivalente et possédez au moins cinq ans d’expérience en tant qu’ingénieur logiciel Java\n- Votre expérience des technologies suivantes vous distingue : Java, Spring Boot, microservices, Maven et SQL (Oracle, Hibernate, Liquibase)\n- Vous connaissez les technologies cloud, les architectures orientées services, la conteneurisation ainsi que les plateformes et outils modernes tels que GitLab, Docker et Kubernetes\n- Vous vous distinguez par vos excellentes compétences en communication, votre aptitude au travail en équipe et votre forte volonté d’apprendre et de vous perfectionner\n- Vous communiquez avec aisance en allemand (au moins C1) et en anglais\n\nVos avantages\n\n- Jusqu’à 60 % de télétravail possible pour un taux d’activité de 100 %\n- Achat de jours de vacances (2 semaines par an)\n- Semaine de 41 h avec des horaires de travail flexibles à temps plein\n- Au moins 25 jours de vacances par an\n- Prise en charge à 100 % des formations continues, financièrement ou en temps.\n- Abonnement demi-tarif SBB gratuit pour tous les collaborateurs\n\nContact\n\nVous êtes prêt à contribuer à façonner l’application fiscale de demain ? Nous nous réjouissons de recevoir votre candidature ! Chez et, nous cultivons une culture ouverte du tutoiement – n’hésitez donc pas à nous envoyer directement votre candidature en employant le tutoiement."
       },
       "location": "Zürich-Flughafen",
       "canton": "ZH",
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-software-engineer-80-100-7807",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:24.929Z",
-      "needsRetranslation": true,
+      "crawledAt": "2026-12-20T21:37:29.681Z",
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -621,9 +621,12 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:58:24.929Z",
+      "validThrough": "2027-01-25T21:37:29.681Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 2
+      "retranslationAttempts": 4,
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 2352,
+      "needsRetranslation": true
     },
     {
       "id": "abraxas-68941758e71a",
@@ -656,7 +659,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-servicenow-ki-engineer-80-100-3295",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:24.584Z",
+      "crawledAt": "2026-12-20T21:37:29.335Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -725,7 +728,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:58:24.584Z",
+      "validThrough": "2027-02-03T21:37:29.335Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -759,7 +762,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-projektleitung-im-bereich-steuerloesungen-80-100-5979",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:24.241Z",
+      "crawledAt": "2026-12-20T21:37:28.975Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -826,7 +829,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T22:58:24.241Z",
+      "validThrough": "2027-01-19T21:37:28.975Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -860,7 +863,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/release-train-engineer-rte-nach-safe-80-100-4351",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:23.897Z",
+      "crawledAt": "2026-12-20T21:37:28.624Z",
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -884,15 +887,15 @@
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
-      "firstSeenAt": "2026-12-19T01:09:31.511Z",
+      "previousSlugs": [
+        "release-train-engineer-rte-nach-safe-80-100-abraxas-zurich-flughafen"
+      ],
       "previousSlugsByLocale": {
         "fr": [
           "release-train-engineer-rte-nach-safe-80-100-abraxas-zurich-flughafen"
         ]
       },
-      "previousSlugs": [
-        "release-train-engineer-rte-nach-safe-80-100-abraxas-zurich-flughafen"
-      ],
+      "firstSeenAt": "2026-12-19T01:09:31.511Z",
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -907,7 +910,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:58:23.897Z",
+      "validThrough": "2027-03-19T21:37:28.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -941,7 +944,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/praktikum-im-bereich-ki-fuer-erstellung-von-ki-lerninhalten-und-projektarbeit-80-100-6-monate-befristet-2686",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:23.550Z",
+      "crawledAt": "2026-12-20T21:37:28.268Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -995,7 +998,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T22:58:23.550Z",
+      "validThrough": "2027-03-08T21:37:28.268Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1029,7 +1032,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/leiterin-solution-architektur-fokus-pre-sales-80-100-8982",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:23.176Z",
+      "crawledAt": "2026-12-20T21:37:27.908Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1082,7 +1085,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:58:23.176Z",
+      "validThrough": "2027-03-02T21:37:27.908Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1116,7 +1119,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/it-operation-engineer-kmu-kunden-80-100-5463",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:22.832Z",
+      "crawledAt": "2026-12-20T21:37:27.559Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1164,7 +1167,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T22:58:22.832Z",
+      "validThrough": "2027-01-19T21:37:27.559Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1198,7 +1201,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/ict-system-engineer-mit-wafidp-erfahrung-80-100-7111",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:22.487Z",
+      "crawledAt": "2026-12-20T21:37:27.200Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -1246,7 +1249,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:58:22.487Z",
+      "validThrough": "2027-03-02T21:37:27.200Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1280,7 +1283,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/business-analystin-80-100-6702",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:22.142Z",
+      "crawledAt": "2026-12-20T21:37:26.848Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -1331,7 +1334,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T22:58:22.142Z",
+      "validThrough": "2027-01-19T21:37:26.848Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1365,7 +1368,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/berater-abacus-hrlohnzeiterfassung-80-100-5137",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:21.454Z",
+      "crawledAt": "2026-12-20T21:37:26.139Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1419,7 +1422,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:58:21.454Z",
+      "validThrough": "2027-02-21T21:37:26.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1453,7 +1456,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/applikationsmanagerin-80-100-mit-steuererfahrung-7341",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:21.112Z",
+      "crawledAt": "2026-12-20T21:37:25.788Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1511,7 +1514,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:58:21.112Z",
+      "validThrough": "2027-02-25T21:37:25.788Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1545,7 +1548,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/applikations-managerin-mit-finanzerfahrung-80-100-9559",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:20.766Z",
+      "crawledAt": "2026-12-20T21:37:25.436Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1599,7 +1602,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:58:20.766Z",
+      "validThrough": "2027-03-04T21:37:25.436Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1633,7 +1636,8 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-bereichscontrollerin-80-100-9325",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:20.404Z",
+      "crawledAt": "2026-12-20T21:37:25.051Z",
+      "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1657,6 +1661,9 @@
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
+      "previousSlugs": [
+        "senior-bereichscontroller-in-80-100-abraxas-st-gallen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "senior-bereichscontroller-in-80-100-abraxas-st-gallen"
@@ -1668,9 +1675,6 @@
           "senior-bereichscontroller-in-80-100-abraxas-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "senior-bereichscontroller-in-80-100-abraxas-st-gallen"
-      ],
       "firstSeenAt": "2026-12-19T01:09:28.022Z",
       "salaryMin": 92000,
       "salaryMax": 156500,
@@ -1686,7 +1690,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:58:20.404Z",
+      "validThrough": "2027-03-19T21:37:25.051Z",
       "validThroughSource": "last-observed-window"
     }
   ]

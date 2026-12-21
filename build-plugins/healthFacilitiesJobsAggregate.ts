@@ -22,6 +22,7 @@ import { reportedSalarySummary, type ReportedSalarySummary } from './shared/real
 import { firstParsableMs } from './shared/firstParsableDate';
 import { classifyHealthcareRole, type HealthcareRole } from './healthFacilitiesMatch';
 import { HEALTH_FACILITIES, type HealthFacilityRecord } from './healthFacilitiesData';
+import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 
 const DAY_MS = 86_400_000;
 
@@ -57,6 +58,9 @@ interface JobRecord {
   postalCode?: string;
   sector?: string;
   category?: string;
+  expiredAt?: string;
+  sourceUrl?: string;
+  sourceIdentity?: string;
 }
 
 /** A live facility job projected for a card + the bounded schema projection. */
@@ -228,7 +232,7 @@ export function aggregateHealthFacilityJobs(
 ): Map<string, FacilitySnapshot> {
   if (_cache && _cacheRootDir === rootDir) return _cache;
 
-  const allJobs = loadJobsJson<JobRecord>(rootDir);
+  const allJobs = selectLiveListingInventory(loadJobsJson<JobRecord>(rootDir));
   const jobsByKey = new Map<string, JobRecord[]>();
   for (const job of allJobs) {
     const key = job.companyKey;

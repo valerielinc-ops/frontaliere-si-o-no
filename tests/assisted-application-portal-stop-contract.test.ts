@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { isAutoRetryablePortalHold, isInfrastructureRetryHold } from '../functions/src/assistedApplicationPortalRetryPolicy.js';
+import { transition } from '../functions/src/assistedApplicationFlow.js';
 import { HINTS } from '../scripts/assisted-application/lib/portal/agent.mjs';
 import { REASONS } from '../scripts/assisted-application/lib/portal/stop-report.mjs';
 import { SAFE_REPORT_CODES } from '../scripts/assisted-application/portal-replay.mjs';
@@ -32,6 +34,16 @@ describe('portal stop code contract', () => {
     for (const hold of PORTAL_STOP_REDISCOVERY_HOLDS) {
       expect(canonical.has(hold.replace(/^portal:/u, '')), `rediscovery: ${hold}`).toBe(true);
     }
+  });
+
+  it('sends a document stop to the owner without scheduling another run', () => {
+    const error = 'apply_url_is_document';
+    const { flow, effects } = transition({ state: 'submitting', round: 1 }, { type: 'submit_failed', error });
+    expect(flow).toMatchObject({ state: 'owner_takeover', heldBy: [error] });
+    expect(effects).toEqual([expect.objectContaining({ type: 'email', kind: 'owner_takeover' })]);
+    expect(portalStopContract(error)).toMatchObject({ known: true, category: PORTAL_STOP_CLASSES.TERMINAL, sourceRecovery: false });
+    expect(isAutoRetryablePortalHold(flow)).toBe(false);
+    expect(isInfrastructureRetryHold(flow)).toBe(false);
   });
 
   it('keeps question-label rediscovery narrow and unchanged', () => {

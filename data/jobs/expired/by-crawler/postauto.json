@@ -1095,7 +1095,7 @@
     },
     "slugByLocale": {
       "it": "autista-postauto-postauto-ag-brig-49f37cf2",
-      "en": "postauto-driver-postauto-ag-brig",
+      "en": "postauto-driver-postauto-ag-brig-2cf6b0e3",
       "de": "postauto-fahrer-in-postauto-brig-357c83db",
       "fr": "conducteur-rice-postauto-postauto-ag-brig"
     },
@@ -1106,7 +1106,8 @@
         "postauto-fahrer-in-postauto-brig-357c83db"
       ],
       "en": [
-        "postauto-fahrer-in-postauto-brig-357c83db"
+        "postauto-fahrer-in-postauto-brig-357c83db",
+        "postauto-driver-postauto-ag-brig"
       ],
       "fr": [
         "postauto-fahrer-in-postauto-brig-357c83db"
@@ -1127,7 +1128,8 @@
         "autista-postauto-postauto-ag-brig-49f37cf2": "VS"
       },
       "en": {
-        "postauto-fahrer-in-postauto-brig-357c83db": "VS"
+        "postauto-fahrer-in-postauto-brig-357c83db": "VS",
+        "postauto-driver-postauto-ag-brig-2cf6b0e3": "VS"
       },
       "fr": {
         "postauto-fahrer-in-postauto-brig-357c83db": "VS"
@@ -1135,7 +1137,10 @@
       "de": {
         "postauto-fahrer-in-postauto-brig-357c83db": "VS"
       }
-    }
+    },
+    "previousSlugs": [
+      "postauto-driver-postauto-ag-brig"
+    ]
   },
   {
     "slug": "postauto-autista-postauto-ag-einsiedeln",
@@ -1426,6 +1431,7 @@
       ],
       "en": [
         "postauto-fahrer-in-postauto-uznach-73222946",
+        "postauto-driver-postauto-ag-uznach-1aa8271f",
         "postauto-driver-postauto-ag-uznach"
       ],
       "fr": [
@@ -2062,6 +2068,7 @@
       ],
       "en": [
         "postauto-fahrer-in-postauto-schiers",
+        "postauto-driver-postauto-ag-schiers-8cad46e8",
         "postauto-driver-postauto-ag-schiers"
       ],
       "fr": [

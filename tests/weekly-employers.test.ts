@@ -12,8 +12,9 @@
  *   - Translation chunks: all 4 locales have the same keys (locale completeness).
  */
 
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -44,9 +45,20 @@ import {
   renderTopHubPage,
   jobMatchesCity,
   renderWeeklyEmployersPage,
+  buildCantonJobsIndex,
+  listEligibleChCantons,
+  resolveWeeklyJobCanton,
+  weeklyEmployersPlugin,
   type JobsSnapshot,
   type WeeklyCountableJob,
 } from '../build-plugins/weeklyEmployersPlugin';
+import {
+  buildCantonEmployersPath,
+  clearChCantonPagesCache,
+  emitChCantonEmployersPages,
+} from '../build-plugins/weeklyEmployersChCantonPages';
+import { activeJobPathOwnerKey } from '../build-plugins/shared/activeJobPageSelection';
+import { selectActiveJobDetailInventoryWithRouteOwners } from '../build-plugins/shared/activeJobDetailInventory.mjs';
 import { htmlAttr, htmlTagWithAttrs } from './utils/htmlAttr';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -322,8 +334,8 @@ describe('buildCityWeeklyStats', () => {
 
   it('keeps SECO employers separate when the crawler key is shared', () => {
     const jobs = [
-      makeJob({ company: 'Adecco SA', companyKey: 'seco-jobroom', companyLogoKey: 'adecco-sa' }),
-      makeJob({ company: 'Medacta International SA', companyKey: 'seco-jobroom', companyLogoKey: 'medacta-international-sa' }),
+      makeJob({ slug: 'adecco-job', company: 'Adecco SA', companyKey: 'seco-jobroom', companyLogoKey: 'adecco-sa' }),
+      makeJob({ slug: 'medacta-job', company: 'Medacta International SA', companyKey: 'seco-jobroom', companyLogoKey: 'medacta-international-sa' }),
     ];
 
     const stats = buildCityWeeklyStats({
@@ -877,5 +889,209 @@ describe('URL structure matches spec', () => {
     expect(buildArchiveWeekPath('fr', 'lugano', 16, 2026)).toBe(
       '/fr/entreprises-recrutent/lugano/semaine-16-2026/',
     );
+  });
+});
+
+describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
+  it('counts exact active-detail route owners before the CH canton page floor', async () => {
+    const description = Array.from({ length: 60 }, () => 'Esperienza professionale documentata').join(' ');
+    const jobs: WeeklyCountableJob[] = [
+      {
+        id: 'weekly-zh-route-owner',
+        slug: 'weekly-zh-owner-route',
+        slugByLocale: { it: 'weekly-zh-owner-it', de: 'weekly-zh-shared-de', en: 'weekly-zh-owner-en', fr: 'weekly-zh-owner-fr' },
+        title: 'Responsabile di reparto',
+        company: 'Datore canonico Zurigo',
+        companyKey: 'datore-canonico-zurigo',
+        canton: 'ZH',
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      },
+      {
+        id: 'weekly-zh-route-collision',
+        slug: 'weekly-zh-shadow-route',
+        slugByLocale: { it: 'weekly-zh-shadow-it', de: 'weekly-zh-shared-de', en: 'weekly-zh-shadow-en', fr: 'weekly-zh-shadow-fr' },
+        title: 'Ruolo sovrapposto',
+        company: 'Datore shadow Zurigo',
+        companyKey: 'datore-shadow-zurigo',
+        canton: 'ZH',
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      },
+      {
+        id: 'weekly-zh-geography-route',
+        slug: 'weekly-zh-geography-route',
+        title: 'Ruolo con coordinate conflittuali',
+        company: 'Datore con coordinate conflittuali',
+        companyKey: 'datore-geography-conflict',
+        location: 'Zürich',
+        addressRegion: 'BE',
+        addressLocality: 'Bern',
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      },
+      ...Array.from({ length: 2 }, (_, index) => ({
+        id: `weekly-zh-unique-${index}`,
+        slug: `weekly-zh-unique-route-${index}`,
+        title: `Ruolo unico ${index}`,
+        company: `Datore unico ${index}`,
+        companyKey: `datore-unico-${index}`,
+        canton: 'ZH',
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      })),
+    ];
+    const inventory = selectActiveJobDetailInventoryWithRouteOwners(
+      jobs,
+      resolveWeeklyJobCanton,
+    );
+    const index = buildCantonJobsIndex(inventory.jobs, inventory.routeOwners);
+    const zurichIt = index.byLocale.get('it')?.get('ZH');
+    const zurichDe = index.byLocale.get('de')?.get('ZH');
+    const bernDe = index.byLocale.get('de')?.get('BE');
+    const deRouteOwner = inventory.routeOwners.get(
+      activeJobPathOwnerKey('ZH', 'de', 'weekly-zh-shared-de'),
+    );
+
+    expect(zurichIt?.activeJobsCount).toBe(5);
+    expect(zurichDe?.activeJobsCount).toBe(4);
+    expect(zurichIt?.byEmployer.size).toBe(5);
+    expect(zurichDe?.byEmployer.size).toBe(4);
+    expect(bernDe?.activeJobsCount).toBe(0);
+    expect(zurichDe?.jobs.some((job) => job.id === deRouteOwner?.id)).toBe(true);
+    expect(zurichDe?.jobs.some((job) => job.id === 'weekly-zh-shadow-route')).toBe(false);
+    expect(zurichIt?.jobs.some((job) => job.id === 'weekly-zh-geography-route')).toBe(true);
+  });
+
+  it('keeps canonical half-canton groups in locale counts and page eligibility', async () => {
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'weekly-employers-half-canton-'));
+    const dataDir = path.join(rootDir, 'data');
+    const distDir = path.join(rootDir, 'dist');
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.copyFileSync(path.join(ROOT, 'data/canton-url-slugs.json'), path.join(dataDir, 'canton-url-slugs.json'));
+    const description = Array.from({ length: 60 }, () => 'Esperienza professionale documentata').join(' ');
+    const cantons = ['AI', 'AI', 'AI', 'AR', 'AR', 'BL', 'BL', 'BL', 'BS', 'BS'] as const;
+    const jobs: WeeklyCountableJob[] = cantons.map((canton, index) => ({
+      id: `half-canton-${index}`,
+      slug: `half-canton-route-${index}`,
+      title: `Posizione ${index}`,
+      company: `Datore ${index}`,
+      companyKey: `datore-${index}`,
+      canton,
+      description,
+      descriptionByLocale: { it: description, en: description, de: description, fr: description },
+    }));
+    const inventory = selectActiveJobDetailInventoryWithRouteOwners(jobs, resolveWeeklyJobCanton);
+    const index = buildCantonJobsIndex(inventory.jobs, inventory.routeOwners);
+
+    expect(index.byLocale.get('it')?.get('APPENZELLO')?.activeJobsCount).toBe(5);
+    expect(index.byLocale.get('de')?.get('BASILEA')?.activeJobsCount).toBe(5);
+    expect(listEligibleChCantons(index, 'it')).toContain('APPENZELLO');
+    expect(listEligibleChCantons(index, 'de')).toContain('BASILEA');
+
+    try {
+      const result = await emitChCantonEmployersPages({ rootDir, distDir, jobs: inventory.jobs, routeOwners: inventory.routeOwners });
+      const itPath = buildCantonEmployersPath('it', 'appenzello');
+      const itPage = fs.readFileSync(path.join(distDir, itPath.replace(/^\/+/, ''), 'index.html'), 'utf-8');
+      const dePath = buildCantonEmployersPath('de', 'basel');
+      const dePage = fs.readFileSync(path.join(distDir, dePath.replace(/^\/+/, ''), 'index.html'), 'utf-8');
+      expect(result.cantonsEmitted).toContainEqual({ code: 'APPENZELLO', locale: 'it', jobsCount: 5, employersCount: 5 });
+      expect(result.cantonsEmitted).toContainEqual({ code: 'BASILEA', locale: 'de', jobsCount: 5, employersCount: 5 });
+      expect(itPage).toContain('<meta name=robots content="index, follow');
+      expect(dePage).toContain('<meta name=robots content="index, follow');
+    } finally {
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
+  });
+
+  it('uses locale route ownership for canton counts, indexability, and bridges', async () => {
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'weekly-employers-close-bundle-'));
+    const dataDir = path.join(rootDir, 'data');
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.copyFileSync(path.join(ROOT, 'data/canton-url-slugs.json'), path.join(dataDir, 'canton-url-slugs.json'));
+    fs.copyFileSync(path.join(ROOT, 'data/canton-municipalities.json'), path.join(dataDir, 'canton-municipalities.json'));
+    const description = Array.from({ length: 60 }, () => 'Esperienza professionale documentata').join(' ');
+    const jobs: WeeklyCountableJob[] = [
+      {
+        id: 'weekly-zh-route-owner',
+        slug: 'weekly-zh-owner-route',
+        slugByLocale: { it: 'weekly-zh-owner-it', de: 'weekly-zh-shared-de', en: 'weekly-zh-owner-en', fr: 'weekly-zh-owner-fr' },
+        title: 'Responsabile di reparto',
+        company: 'Datore canonico Zurigo',
+        companyKey: 'datore-canonico-zurigo',
+        canton: 'ZH',
+        location: 'Zürich',
+        addressLocality: 'Zürich',
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      },
+      {
+        id: 'weekly-zh-route-collision',
+        slug: 'weekly-zh-shadow-route',
+        slugByLocale: { it: 'weekly-zh-shadow-it', de: 'weekly-zh-shared-de', en: 'weekly-zh-shadow-en', fr: 'weekly-zh-shadow-fr' },
+        title: 'Ruolo sovrapposto',
+        company: 'Datore shadow Zurigo',
+        companyKey: 'datore-shadow-zurigo',
+        canton: 'ZH',
+        location: 'Zürich',
+        addressLocality: 'Zürich',
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      },
+      ...Array.from({ length: 3 }, (_, index) => ({
+        id: `weekly-zh-unique-${index}`,
+        slug: `weekly-zh-unique-route-${index}`,
+        title: `Ruolo unico ${index}`,
+        company: `Datore unico ${index}`,
+        companyKey: `datore-unico-${index}`,
+        canton: 'ZH',
+        location: 'Zürich',
+        addressLocality: 'Zürich',
+        ...(index === 0 ? { baseSalary: null } : {}),
+        description,
+        descriptionByLocale: { it: description, en: description, de: description, fr: description },
+      })),
+    ];
+    const malformedRecord = {
+      id: 'weekly-zh-malformed-description',
+      slug: 'weekly-zh-malformed-description',
+      title: 'Record con descrizione non valida',
+      company: 'Datore record non valido',
+      canton: 'ZH',
+      location: 'Zürich',
+      description,
+      descriptionByLocale: { it: 123, en: description, de: description, fr: description },
+    };
+    fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify([...jobs, malformedRecord]), 'utf-8');
+
+    clearChCantonPagesCache();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    try {
+      const plugin = weeklyEmployersPlugin(rootDir);
+      if (typeof plugin.closeBundle !== 'function') throw new Error('weekly-employers closeBundle hook is missing');
+      await plugin.closeBundle();
+
+      const deCantonPath = buildCantonEmployersPath('de', 'zurich');
+      const deBridge = path.join(rootDir, 'dist', deCantonPath.replace(/^\/+/, ''), 'index.html');
+      expect(fs.existsSync(deBridge)).toBe(true);
+      expect(fs.readFileSync(deBridge, 'utf-8')).toContain(
+        '<meta name="robots" content="noindex,follow">',
+      );
+      const itCantonPath = buildCantonEmployersPath('it', 'zurigo');
+      const itPage = path.join(rootDir, 'dist', itCantonPath.replace(/^\/+/, ''), 'index.html');
+      expect(fs.existsSync(itPage)).toBe(true);
+      expect(fs.readFileSync(itPage, 'utf-8')).toContain(
+        '<meta name=robots content="index, follow',
+      );
+      expect(fs.readFileSync(itPage, 'utf-8')).toContain('5 aziende attive, 5 offerte attive');
+      expect(log.mock.calls.some(([message]) => String(message).includes('ZH/de:4'))).toBe(true);
+      expect(warn.mock.calls.some(([message]) => String(message).includes('P2.S1 per-canton emit failed'))).toBe(false);
+    } finally {
+      warn.mockRestore();
+      log.mockRestore();
+      clearChCantonPagesCache();
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
   });
 });

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "etavis",
-  "assembledAt": "2026-12-20T08:36:36.856Z",
-  "runId": "50601262447",
+  "assembledAt": "2026-12-20T23:06:13.272Z",
+  "runId": "50691035904",
   "jobs": [
     {
       "id": "etavis-5b6b036201f3",
@@ -34,7 +34,7 @@
       "url": "https://etavis.softgarden.io/job/56797623/Bauleitender-Monteur-w-m-d-80-100-?jobDbPVId=291319961&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:36:02.758Z",
+      "crawledAt": "2026-12-20T23:05:32.221Z",
       "addressLocality": "Biel",
       "postalCode": "2504",
       "streetAddress": "Mohnweg 5",
@@ -78,7 +78,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:36:02.758Z",
+      "validThrough": "2027-01-19T23:05:32.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://etavis.softgarden.io/job/56797408/Elektroinstallateur-Industrie-Umgebung-Biel-sowie-Solothurn-w-m-d-80-100-?jobDbPVId=291319971&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:36:02.362Z",
+      "crawledAt": "2026-12-20T23:05:31.963Z",
       "addressLocality": "Biel",
       "postalCode": "2501",
       "streetAddress": "-",
@@ -195,7 +195,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T08:36:02.362Z",
+      "validThrough": "2027-01-19T23:05:31.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -229,7 +229,7 @@
       "url": "https://etavis.softgarden.io/job/40351407/Elektroplaner-w-m-d-80%E2%80%93100-?jobDbPVId=291319996&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:36:01.964Z",
+      "crawledAt": "2026-12-20T23:05:31.708Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Wien-Strasse 2",
@@ -289,23 +289,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:36:01.964Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "progettista-elettrico-a-w-m-d-80-100-etavis-kriegel-schaffner-ag-basel-8692f29b04": "BS",
-          "elektroplaner-w-m-d-80-100-etavis-basel-2": "BS",
-          "progettista-elettrico-a-m-w-d-80-100-etavis-kriegel-schaffner-ag-basel": "BS"
-        },
-        "en": {
-          "electrical-planner-w-m-d-80-100-etavis-kriegel-schaffner-ag-basel-a4e33b": "BS",
-          "elektroplaner-w-m-d-80-100-etavis-basel-2": "BS"
-        },
-        "fr": {
-          "planificateur-trice-electrique-w-m-d-80-100-etavis-kriegel-schaffner-ag-basel-a4e33b": "BS",
-          "elektroplaner-w-m-d-80-100-etavis-basel-2": "BS"
-        }
-      }
+      "validThrough": "2027-01-19T23:05:31.708Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "etavis-bf32987fd50a",
@@ -338,7 +323,7 @@
       "url": "https://etavis.softgarden.io/job/62056279/ICT-Systemtechniker-IPTV-Multimedia-HF-Netzwerk-w-m-d-80-100-?jobDbPVId=291320021&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:36:01.582Z",
+      "crawledAt": "2026-12-20T23:05:31.449Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "-",
@@ -382,7 +367,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T08:36:01.582Z",
+      "validThrough": "2027-01-19T23:05:31.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -416,7 +401,7 @@
       "url": "https://etavis.softgarden.io/job/56776563/Elektroinstallateur-w-m-d-80%E2%80%93100-?jobDbPVId=291320026&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:36:01.197Z",
+      "crawledAt": "2026-12-20T23:05:31.193Z",
       "addressLocality": "Wohlen bei Bern",
       "postalCode": "3033",
       "streetAddress": "Kappelenring 69",
@@ -495,7 +480,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:36:01.197Z",
+      "validThrough": "2027-01-19T23:05:31.193Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +514,7 @@
       "url": "https://etavis.softgarden.io/job/64736116/Montatrice-tore-di-servizio-f-m-d-80-100-?jobDbPVId=292020201&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T08:36:00.812Z",
+      "crawledAt": "2026-12-20T23:05:30.938Z",
       "addressLocality": "Bellinzona",
       "postalCode": "6500",
       "streetAddress": "Viale Portone 12",
@@ -565,7 +550,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:36:00.812Z",
+      "validThrough": "2027-01-19T23:05:30.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -599,7 +584,7 @@
       "url": "https://etavis.softgarden.io/job/68441817/Strategischer-Eink%C3%A4ufer-Elektro-w-m-d-80%E2%80%93100-?jobDbPVId=292123951&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:36:00.418Z",
+      "crawledAt": "2026-12-20T23:05:30.679Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Pfingstweidstrasse 106",
@@ -649,7 +634,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T08:36:00.418Z",
+      "validThrough": "2027-01-27T23:05:30.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -683,7 +668,7 @@
       "url": "https://etavis.softgarden.io/job/63115909/Lernende-Elektroinstallateure-EFZ-w-m-d-2027?jobDbPVId=292123971&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:36:00.034Z",
+      "crawledAt": "2026-12-20T23:05:30.421Z",
       "addressLocality": "Burgdorf",
       "postalCode": "3400",
       "streetAddress": "Buchmattstrasse 5",
@@ -728,7 +713,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:36:00.034Z",
+      "validThrough": "2027-01-19T23:05:30.421Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -762,7 +747,7 @@
       "url": "https://etavis.softgarden.io/job/63115649/Lernende-Elektroinstallateure-EFZ-w-m-d-2027?jobDbPVId=292123986&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:59.657Z",
+      "crawledAt": "2026-12-20T23:05:30.164Z",
       "addressLocality": "Rüegsau",
       "postalCode": "3417",
       "streetAddress": "Rüegsaustrasse 2",
@@ -807,7 +792,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:59.657Z",
+      "validThrough": "2027-01-19T23:05:30.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -841,7 +826,7 @@
       "url": "https://etavis.softgarden.io/job/63115729/Lernende-Montage-Elektriker-EFZ-w-m-d-2027?jobDbPVId=292124006&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:59.267Z",
+      "crawledAt": "2026-12-20T23:05:29.905Z",
       "addressLocality": "Burgdorf",
       "postalCode": "3400",
       "streetAddress": "Buchmattstrasse 5",
@@ -886,7 +871,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:59.267Z",
+      "validThrough": "2027-01-19T23:05:29.905Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -920,7 +905,7 @@
       "url": "https://etavis.softgarden.io/job/63115294/Lernende-Montage-Elektriker-EFZ-w-m-d-2027?jobDbPVId=292124011&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:58.879Z",
+      "crawledAt": "2026-12-20T23:05:29.653Z",
       "addressLocality": "Rüegsau",
       "postalCode": "3417",
       "streetAddress": "Rüegsaustrasse 2",
@@ -965,7 +950,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:58.879Z",
+      "validThrough": "2027-01-19T23:05:29.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -999,7 +984,7 @@
       "url": "https://etavis.softgarden.io/job/63648764/Servicemonteur-w-m-d-80%E2%80%93100-?jobDbPVId=292124051&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:58.488Z",
+      "crawledAt": "2026-12-20T23:05:29.396Z",
       "addressLocality": "Biel",
       "postalCode": "2504",
       "streetAddress": "Mohnweg 5",
@@ -1043,7 +1028,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:58.488Z",
+      "validThrough": "2027-01-19T23:05:29.396Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1077,7 +1062,7 @@
       "url": "https://etavis.softgarden.io/job/67396397/Social-Media-Recruiting-Interviewer-m-w-d-auf-Stundenbasis?jobDbPVId=292182552&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:58.107Z",
+      "crawledAt": "2026-12-20T23:05:29.140Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Technoparkstrasse 1",
@@ -1128,7 +1113,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-26T08:35:58.107Z",
+      "validThrough": "2027-02-25T23:05:29.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1162,7 +1147,7 @@
       "url": "https://etavis.softgarden.io/job/64851897/KNX-Systemintegrator-w-m-d-80%E2%80%93100-?jobDbPVId=292251992&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:57.723Z",
+      "crawledAt": "2026-12-20T23:05:28.878Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Technoparkstrasse 1",
@@ -1249,7 +1234,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:57.723Z",
+      "validThrough": "2027-01-19T23:05:28.878Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1283,7 +1268,7 @@
       "url": "https://etavis.softgarden.io/job/64998038/Elektroinstallateur-Service-und-Kleininstallationen-w-m-d-80%E2%80%93100-?jobDbPVId=292404322&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:57.075Z",
+      "crawledAt": "2026-12-20T23:05:28.482Z",
       "addressLocality": "Wohlen bei Bern",
       "postalCode": "3033",
       "streetAddress": "Kappelenring 69",
@@ -1365,7 +1350,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:57.075Z",
+      "validThrough": "2027-01-19T23:05:28.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1399,7 +1384,7 @@
       "url": "https://etavis.softgarden.io/job/67216705/Elektroinstallateur-w-m-d-mit-Erfahrung-im-Bereich-Photovoltaik-80%E2%80%93100-?jobDbPVId=292694187&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:56.697Z",
+      "crawledAt": "2026-12-20T23:05:28.223Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Kehlstrasse 61B",
@@ -1445,7 +1430,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:56.697Z",
+      "validThrough": "2027-01-19T23:05:28.223Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1479,7 +1464,7 @@
       "url": "https://etavis.softgarden.io/job/65753281/Servicemonteur-w-m-d-80%E2%80%93100-?jobDbPVId=292694202&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:56.318Z",
+      "crawledAt": "2026-12-20T23:05:27.969Z",
       "addressLocality": "Neuhausen am Rheinfall",
       "postalCode": "8212",
       "streetAddress": "Schaffhauserstrasse 15",
@@ -1523,7 +1508,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:56.318Z",
+      "validThrough": "2027-01-19T23:05:27.969Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1557,7 +1542,7 @@
       "url": "https://etavis.softgarden.io/job/51169703/Lernende-Montage-Elektriker-EFZ-w-m-d-2027?jobDbPVId=292723447&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:55.941Z",
+      "crawledAt": "2026-12-20T23:05:27.711Z",
       "addressLocality": "Biel",
       "postalCode": "2504",
       "streetAddress": "Mohnweg 5",
@@ -1607,7 +1592,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:55.941Z",
+      "validThrough": "2027-01-19T23:05:27.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1641,7 +1626,7 @@
       "url": "https://etavis.softgarden.io/job/51169698/Lernende-Elektroinstallateure-EFZ-w-m-d-2027?jobDbPVId=292723452&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:55.553Z",
+      "crawledAt": "2026-12-20T23:05:27.459Z",
       "addressLocality": "Biel",
       "postalCode": "2504",
       "streetAddress": "Mohnweg 5",
@@ -1691,7 +1676,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:55.553Z",
+      "validThrough": "2027-01-19T23:05:27.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1725,7 +1710,7 @@
       "url": "https://etavis.softgarden.io/job/69238752/Projektleiter-Elektroinstallation-w-m-d-80-100-?jobDbPVId=292877042&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:55.169Z",
+      "crawledAt": "2026-12-20T23:05:27.204Z",
       "addressLocality": "Herisau",
       "postalCode": "9100",
       "streetAddress": "Alte Bahnhofstrasse 3",
@@ -1777,7 +1762,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T08:35:55.169Z",
+      "validThrough": "2027-03-08T23:05:27.204Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1811,7 +1796,7 @@
       "url": "https://etavis.softgarden.io/job/64622908/Bauleitender-Monteur-Elektroinstallation-w-m-d-80%E2%80%93100-?jobDbPVId=293179827&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:54.790Z",
+      "crawledAt": "2026-12-20T23:05:26.948Z",
       "addressLocality": "Kloten",
       "postalCode": "8302",
       "streetAddress": "Frachtstrasse",
@@ -1899,7 +1884,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:54.790Z",
+      "validThrough": "2027-01-19T23:05:26.948Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1933,7 +1918,7 @@
       "url": "https://etavis.softgarden.io/job/64588908/Lernende-Elektroinstallateure-EFZ-w-m-d-2027?jobDbPVId=293179887&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:53.607Z",
+      "crawledAt": "2026-12-20T23:05:26.285Z",
       "addressLocality": "Uetendorf",
       "postalCode": "3661",
       "streetAddress": "Gewerbestrasse 2",
@@ -1989,7 +1974,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:53.607Z",
+      "validThrough": "2027-01-19T23:05:26.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2023,7 +2008,7 @@
       "url": "https://etavis.softgarden.io/job/52143564/Bauleitender-Monteur-w-m-d-80-100-?jobDbPVId=293179892&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:53.221Z",
+      "crawledAt": "2026-12-20T23:05:26.029Z",
       "addressLocality": "Uetendorf",
       "postalCode": "3661",
       "streetAddress": "Gewerbestrasse 2",
@@ -2078,7 +2063,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T08:35:53.221Z",
+      "validThrough": "2027-01-19T23:05:26.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2112,7 +2097,7 @@
       "url": "https://etavis.softgarden.io/job/52142914/Elektroinstallateur-w-m-d-80-100-?jobDbPVId=293179897&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:52.836Z",
+      "crawledAt": "2026-12-20T23:05:25.774Z",
       "addressLocality": "Uetendorf",
       "postalCode": "3661",
       "streetAddress": "Gewerbestrasse 2",
@@ -2195,7 +2180,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T08:35:52.836Z",
+      "validThrough": "2027-01-19T23:05:25.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2229,7 +2214,7 @@
       "url": "https://etavis.softgarden.io/job/64588878/Lernende-Montage-Elektriker-EFZ-w-m-d-2027?jobDbPVId=293179917&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:52.455Z",
+      "crawledAt": "2026-12-20T23:05:25.520Z",
       "addressLocality": "Uetendorf",
       "postalCode": "3661",
       "streetAddress": "Gewerbestrasse 2",
@@ -2285,7 +2270,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:52.455Z",
+      "validThrough": "2027-01-19T23:05:25.520Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2319,7 +2304,7 @@
       "url": "https://etavis.softgarden.io/job/64623718/Lernende-Montage-Elektriker-EFZ-w-m-d-2027?jobDbPVId=293179952&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:52.070Z",
+      "crawledAt": "2026-12-20T23:05:25.260Z",
       "addressLocality": "Wohlen bei Bern",
       "postalCode": "3033",
       "streetAddress": "Kappelenring 69",
@@ -2364,7 +2349,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:52.070Z",
+      "validThrough": "2027-01-19T23:05:25.260Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2398,7 +2383,7 @@
       "url": "https://etavis.softgarden.io/job/64623753/Lernende-Elektroinstallateure-EFZ-w-m-d-2027?jobDbPVId=293179967&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:51.687Z",
+      "crawledAt": "2026-12-20T23:05:25.005Z",
       "addressLocality": "Wohlen bei Bern",
       "postalCode": "3033",
       "streetAddress": "Kappelenring 69",
@@ -2445,7 +2430,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:51.687Z",
+      "validThrough": "2027-01-19T23:05:25.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2479,7 +2464,7 @@
       "url": "https://etavis.softgarden.io/job/69325692/Montage-Elektriker-Ladenbau-E-Mobility-w-m-d-80-100-%C3%BCberregionaler-Einsatz-ganze-Schweiz-?jobDbPVId=293214777&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:51.300Z",
+      "crawledAt": "2026-12-20T23:05:24.750Z",
       "addressLocality": "Wil",
       "postalCode": "9500",
       "streetAddress": "Toggenburgerstrasse 120",
@@ -2529,7 +2514,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:51.300Z",
+      "validThrough": "2027-03-11T23:05:24.750Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2563,7 +2548,7 @@
       "url": "https://etavis.softgarden.io/job/69325687/Elektroinstallateur-Ladenbau-E-Mobility-w-m-d-80-100-%C3%BCberregionaler-Einsatz-ganze-Schweiz-?jobDbPVId=293214712&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:50.915Z",
+      "crawledAt": "2026-12-20T23:05:24.494Z",
       "addressLocality": "Wil",
       "postalCode": "9500",
       "streetAddress": "Toggenburgerstrasse 120",
@@ -2615,7 +2600,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:50.915Z",
+      "validThrough": "2027-03-11T23:05:24.494Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2649,7 +2634,7 @@
       "url": "https://etavis.softgarden.io/job/69325677/Bauleitender-Elektroinstallateur-Ladenbau-E-Mobility-w-m-d-80-100-%C3%BCberregionaler-Einsatz-ganze-Schweiz-?jobDbPVId=293214682&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:50.536Z",
+      "crawledAt": "2026-12-20T23:05:24.234Z",
       "addressLocality": "Wil",
       "postalCode": "9500",
       "streetAddress": "Toggenburgerstrasse 120",
@@ -2701,7 +2686,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:50.536Z",
+      "validThrough": "2027-03-11T23:05:24.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2735,7 +2720,7 @@
       "url": "https://etavis.softgarden.io/job/69325657/Servicetechniker-Ladenbau-E-Mobility-w-m-d-80-100-%C3%BCberregionaler-Einsatz-ganze-Schweiz-?jobDbPVId=293214662&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:50.158Z",
+      "crawledAt": "2026-12-20T23:05:23.973Z",
       "addressLocality": "Wil",
       "postalCode": "9500",
       "streetAddress": "Toggenburgerstrasse 120",
@@ -2787,7 +2772,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:50.158Z",
+      "validThrough": "2027-03-11T23:05:23.973Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2821,7 +2806,7 @@
       "url": "https://etavis.softgarden.io/job/69325542/Elektroinstallateur-w-m-d-80-100-?jobDbPVId=293214482&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:49.780Z",
+      "crawledAt": "2026-12-20T23:05:23.715Z",
       "addressLocality": "Widnau",
       "postalCode": "9443",
       "streetAddress": "Bahnhofstrasse 15",
@@ -2869,7 +2854,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:49.780Z",
+      "validThrough": "2027-03-11T23:05:23.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2903,7 +2888,7 @@
       "url": "https://etavis.softgarden.io/job/69325437/Elektroinstallateur-w-m-d-80-100-?jobDbPVId=293214072&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:49.393Z",
+      "crawledAt": "2026-12-20T23:05:23.456Z",
       "addressLocality": "Mels",
       "postalCode": "8887",
       "streetAddress": "Kirchstrasse 6",
@@ -2951,7 +2936,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:49.393Z",
+      "validThrough": "2027-03-11T23:05:23.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2985,7 +2970,7 @@
       "url": "https://etavis.softgarden.io/job/69325357/Elektroinstallateur-w-m-d-80-100-?jobDbPVId=293213532&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:49.001Z",
+      "crawledAt": "2026-12-20T23:05:23.198Z",
       "addressLocality": "Buchs",
       "postalCode": "9470",
       "streetAddress": "Fabrikstrasse 19",
@@ -3033,7 +3018,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:49.001Z",
+      "validThrough": "2027-03-11T23:05:23.198Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3067,7 +3052,7 @@
       "url": "https://etavis.softgarden.io/job/69325352/Bauleitender-Monteur-Elektroinstallation-w-m-d-80-100-?jobDbPVId=293213432&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:48.617Z",
+      "crawledAt": "2026-12-20T23:05:22.939Z",
       "addressLocality": "Vaz/Obervaz",
       "postalCode": "7082",
       "streetAddress": "Voa Tgapalotta 11",
@@ -3119,7 +3104,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:48.617Z",
+      "validThrough": "2027-03-11T23:05:22.939Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3153,7 +3138,7 @@
       "url": "https://etavis.softgarden.io/job/69325267/Elektroinstallateur-w-m-d-80-100-?jobDbPVId=293213307&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:48.233Z",
+      "crawledAt": "2026-12-20T23:05:22.678Z",
       "addressLocality": "Vaz/Obervaz",
       "postalCode": "7082",
       "streetAddress": "Voa Tgapalotta 11",
@@ -3201,7 +3186,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:48.233Z",
+      "validThrough": "2027-03-11T23:05:22.678Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3235,7 +3220,7 @@
       "url": "https://etavis.softgarden.io/job/69325262/Elektroinstallateur-w-m-d-80-100-?jobDbPVId=293213222&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:47.853Z",
+      "crawledAt": "2026-12-20T23:05:22.406Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "streetAddress": "Pulvermühlestrasse 93",
@@ -3283,7 +3268,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:47.853Z",
+      "validThrough": "2027-03-11T23:05:22.406Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3317,7 +3302,7 @@
       "url": "https://etavis.softgarden.io/job/69325172/Bauleitender-Monteur-Elektroinstallation-w-m-d-80-100-?jobDbPVId=293213132&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:47.469Z",
+      "crawledAt": "2026-12-20T23:05:22.147Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "streetAddress": "Pulvermühlestrasse 93",
@@ -3369,7 +3354,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:47.469Z",
+      "validThrough": "2027-03-11T23:05:22.147Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3403,7 +3388,7 @@
       "url": "https://etavis.softgarden.io/job/69325167/Servicetechniker-Elektroinstallation-w-m-d-80-100-?jobDbPVId=293213082&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:47.088Z",
+      "crawledAt": "2026-12-20T23:05:21.888Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "streetAddress": "Pulvermühlestrasse 93",
@@ -3457,7 +3442,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:47.088Z",
+      "validThrough": "2027-03-11T23:05:21.888Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3491,7 +3476,7 @@
       "url": "https://etavis.softgarden.io/job/69325127/Projektleiter-Elektroplanung-w-m-d-80-100-?jobDbPVId=293213042&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:46.709Z",
+      "crawledAt": "2026-12-20T23:05:21.630Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "streetAddress": "Harzbüchelstrasse 30A",
@@ -3545,7 +3530,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:46.709Z",
+      "validThrough": "2027-03-11T23:05:21.630Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3579,7 +3564,7 @@
       "url": "https://etavis.softgarden.io/job/69325027/Systemtechniker-ICT-Servicetechniker-w-m-d-80-100-?jobDbPVId=293212897&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:46.324Z",
+      "crawledAt": "2026-12-20T23:05:21.371Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "streetAddress": "Harzbüchelstrasse 30A",
@@ -3629,7 +3614,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:46.324Z",
+      "validThrough": "2027-03-11T23:05:21.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3663,7 +3648,7 @@
       "url": "https://etavis.softgarden.io/job/68588562/Servicetechniker-Elektroinstallation-w-m-d-80%E2%80%93100-?jobDbPVId=293212407&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:45.670Z",
+      "crawledAt": "2026-12-20T23:05:20.976Z",
       "addressLocality": "Arbon",
       "postalCode": "9320",
       "streetAddress": "Berglistrasse 2",
@@ -3717,7 +3702,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T08:35:45.670Z",
+      "validThrough": "2027-03-11T23:05:20.976Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3751,7 +3736,7 @@
       "url": "https://etavis.softgarden.io/job/64111368/Elektro-Projektleiter-w-m-d-80%E2%80%93100-?jobDbPVId=293313072&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:45.291Z",
+      "crawledAt": "2026-12-20T23:05:20.715Z",
       "addressLocality": "Wohlen bei Bern",
       "postalCode": "3033",
       "streetAddress": "Kappelenring 69",
@@ -3797,7 +3782,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:45.291Z",
+      "validThrough": "2027-01-19T23:05:20.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3831,7 +3816,7 @@
       "url": "https://etavis.softgarden.io/job/69351842/Junior-Elektro-Projektleiter-w-m-d-80%E2%80%93100-?jobDbPVId=293314867&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:44.911Z",
+      "crawledAt": "2026-12-20T23:05:20.463Z",
       "addressLocality": "Burgdorf",
       "postalCode": "3400",
       "streetAddress": "Buchmattstrasse 5",
@@ -3883,7 +3868,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-12T08:35:44.911Z",
+      "validThrough": "2027-03-11T23:05:20.463Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3917,7 +3902,7 @@
       "url": "https://etavis.softgarden.io/job/65160773/Projektleiter-Junior-Projektleiter-Elektroinstallation-w-m-d-80%E2%80%93100-?jobDbPVId=293353057&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:44.533Z",
+      "crawledAt": "2026-12-20T23:05:20.209Z",
       "addressLocality": "Winterthur",
       "postalCode": "8400",
       "streetAddress": "Im Hölderli 26",
@@ -3998,7 +3983,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:44.533Z",
+      "validThrough": "2027-01-19T23:05:20.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4032,7 +4017,7 @@
       "url": "https://etavis.softgarden.io/job/68707233/Stellvertretender-Business-Unit-Leiter-w-m-d-80%E2%80%93100-?jobDbPVId=293353077&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:44.146Z",
+      "crawledAt": "2026-12-20T23:05:19.946Z",
       "addressLocality": "Oftringen",
       "postalCode": "4665",
       "streetAddress": "Gärtnereiweg 4b",
@@ -4084,7 +4069,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T08:35:44.146Z",
+      "validThrough": "2027-02-10T23:05:19.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4118,7 +4103,7 @@
       "url": "https://etavis.softgarden.io/job/64633753/Servicemonteur-w-m-d-80%E2%80%93100-?jobDbPVId=293353102&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:43.759Z",
+      "crawledAt": "2026-12-20T23:05:19.689Z",
       "addressLocality": "Uetendorf",
       "postalCode": "3661",
       "streetAddress": "Gewerbestrasse 2",
@@ -4179,7 +4164,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:43.759Z",
+      "validThrough": "2027-01-19T23:05:19.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4213,7 +4198,7 @@
       "url": "https://etavis.softgarden.io/job/68046702/Capo-progetto-infrastruttura-f-m-d-80-100-?jobDbPVId=293474877&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T08:35:43.374Z",
+      "crawledAt": "2026-12-20T23:05:19.433Z",
       "addressLocality": "Lugano",
       "postalCode": "6900",
       "streetAddress": "Via Giovanni Maraini 19",
@@ -4249,7 +4234,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:43.374Z",
+      "validThrough": "2027-01-19T23:05:19.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4283,7 +4268,7 @@
       "url": "https://etavis.softgarden.io/job/64672289/Projektleiter-Elektroinstallation-w-m-d-80%E2%80%93100-?jobDbPVId=293598088&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:42.982Z",
+      "crawledAt": "2026-12-20T23:05:19.169Z",
       "addressLocality": "Kloten",
       "postalCode": "8302",
       "streetAddress": "Frachtstrasse",
@@ -4329,7 +4314,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:42.982Z",
+      "validThrough": "2027-01-19T23:05:19.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4363,7 +4348,7 @@
       "url": "https://etavis.softgarden.io/job/51190623/Lernende-Elektroinstallateure-EFZ-w-m-d-?jobDbPVId=293598103&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:42.599Z",
+      "crawledAt": "2026-12-20T23:05:18.910Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Wien-Strasse 2",
@@ -4408,7 +4393,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:42.599Z",
+      "validThrough": "2027-01-19T23:05:18.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4442,7 +4427,7 @@
       "url": "https://etavis.softgarden.io/job/64698834/Teamleiter-Gruppenleiter-w-m-d-80%E2%80%93100-?jobDbPVId=293860953&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:42.211Z",
+      "crawledAt": "2026-12-20T23:05:18.656Z",
       "addressLocality": "Neuhausen am Rheinfall",
       "postalCode": "8212",
       "streetAddress": "Schaffhauserstrasse 15",
@@ -4486,7 +4471,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:42.211Z",
+      "validThrough": "2027-01-19T23:05:18.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4520,7 +4505,7 @@
       "url": "https://etavis.softgarden.io/job/64698524/Bauleitender-Monteur-Elektroinstallation-w-m-d-80%E2%80%93100-?jobDbPVId=293860963&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:41.833Z",
+      "crawledAt": "2026-12-20T23:05:18.397Z",
       "addressLocality": "Neuhausen am Rheinfall",
       "postalCode": "8212",
       "streetAddress": "Schaffhauserstrasse 15",
@@ -4607,7 +4592,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:41.833Z",
+      "validThrough": "2027-01-19T23:05:18.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4641,7 +4626,7 @@
       "url": "https://etavis.softgarden.io/job/64692079/Projektleiter-Elektroinstallation-w-m-d-80-100-?jobDbPVId=293860983&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:41.450Z",
+      "crawledAt": "2026-12-20T23:05:18.129Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Technoparkstrasse 1",
@@ -4687,7 +4672,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:41.450Z",
+      "validThrough": "2027-01-19T23:05:18.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4721,7 +4706,7 @@
       "url": "https://etavis.softgarden.io/job/64677789/Servicemonteur-Elektroinstallateur-EFZ-w-m-d-80%E2%80%93100-?jobDbPVId=293860993&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:41.062Z",
+      "crawledAt": "2026-12-20T23:05:17.853Z",
       "addressLocality": "Uster",
       "postalCode": "8610",
       "streetAddress": "Winterthurerstrasse 35",
@@ -4799,7 +4784,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:41.062Z",
+      "validThrough": "2027-01-19T23:05:17.853Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4833,7 +4818,7 @@
       "url": "https://etavis.softgarden.io/job/64691379/Bauleitender-Monteur-Elektroinstallation-w-m-d-80-100-?jobDbPVId=293861013&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:40.676Z",
+      "crawledAt": "2026-12-20T23:05:17.596Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Technoparkstrasse 1",
@@ -4920,7 +4905,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:40.676Z",
+      "validThrough": "2027-01-19T23:05:17.596Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4954,7 +4939,7 @@
       "url": "https://etavis.softgarden.io/job/64690859/Elektroinstallateur-w-m-d-80-100-?jobDbPVId=293861028&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:40.290Z",
+      "crawledAt": "2026-12-20T23:05:17.330Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Technoparkstrasse 1",
@@ -5026,7 +5011,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:40.290Z",
+      "validThrough": "2027-01-19T23:05:17.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5060,7 +5045,7 @@
       "url": "https://etavis.softgarden.io/job/64691444/Bauleitender-Monteur-Elektroinstallation-w-m-d-80-100-?jobDbPVId=293861043&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:39.909Z",
+      "crawledAt": "2026-12-20T23:05:17.071Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Kehlstrasse 61B",
@@ -5136,7 +5121,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:39.909Z",
+      "validThrough": "2027-01-19T23:05:17.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5170,7 +5155,7 @@
       "url": "https://etavis.softgarden.io/job/64690814/Elektroinstallateur-w-m-d-80-100-?jobDbPVId=293861053&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:39.523Z",
+      "crawledAt": "2026-12-20T23:05:16.815Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Kehlstrasse 61B",
@@ -5230,7 +5215,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:39.523Z",
+      "validThrough": "2027-01-19T23:05:16.815Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5264,7 +5249,7 @@
       "url": "https://etavis.softgarden.io/job/64692879/Servicemonteur-w-m-d-80-100-?jobDbPVId=293861068&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:39.145Z",
+      "crawledAt": "2026-12-20T23:05:16.555Z",
       "addressLocality": "Oftringen",
       "postalCode": "4665",
       "streetAddress": "Gärtnereiweg 4b",
@@ -5308,7 +5293,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:39.145Z",
+      "validThrough": "2027-01-19T23:05:16.555Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5342,7 +5327,7 @@
       "url": "https://etavis.softgarden.io/job/64690639/Elektroinstallateur-w-m-d-80-100-?jobDbPVId=293861088&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:38.767Z",
+      "crawledAt": "2026-12-20T23:05:16.289Z",
       "addressLocality": "Oftringen",
       "postalCode": "4665",
       "streetAddress": "Gärtnereiweg 4b",
@@ -5410,7 +5395,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:38.767Z",
+      "validThrough": "2027-01-19T23:05:16.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5444,7 +5429,7 @@
       "url": "https://etavis.softgarden.io/job/69478613/Projektleiter-Elektroinstallation-w-m-d-80%E2%80%93100-?jobDbPVId=293880938&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:38.380Z",
+      "crawledAt": "2026-12-20T23:05:16.021Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Wien-Strasse 2",
@@ -5490,7 +5475,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T08:35:38.380Z",
+      "validThrough": "2027-03-17T23:05:16.021Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5524,7 +5509,7 @@
       "url": "https://etavis.softgarden.io/job/69487028/Kalkulator-Schaltanlagenbau-w-m-d-80-100-?jobDbPVId=293938443&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:38.002Z",
+      "crawledAt": "2026-12-20T23:05:15.764Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Wien-Strasse 2",
@@ -5570,7 +5555,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T08:35:38.002Z",
+      "validThrough": "2027-03-18T23:05:15.764Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5604,7 +5589,7 @@
       "url": "https://etavis.softgarden.io/job/69487288/Projektleiter-in-Elektroplanung-w-m-d-80%E2%80%93100-?jobDbPVId=293939873&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:37.619Z",
+      "crawledAt": "2026-12-20T23:05:15.495Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Wien-Strasse 2",
@@ -5650,7 +5635,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T08:35:37.619Z",
+      "validThrough": "2027-03-18T23:05:15.495Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5684,7 +5669,7 @@
       "url": "https://etavis.softgarden.io/job/69487478/Elektroinstallateur-w-m-d-80%E2%80%93100-?jobDbPVId=293941123&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:37.239Z",
+      "crawledAt": "2026-12-20T23:05:15.232Z",
       "addressLocality": "Frick",
       "postalCode": "5070",
       "streetAddress": "Bahnhofplatz 1",
@@ -5741,8 +5726,89 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T08:35:37.239Z",
+      "validThrough": "2027-03-18T23:05:15.232Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "etavis-72974ca4de5b",
+      "slug": "progettista-elettrico-a-m-w-d-80-100-etavis-kriegel-schaffner-ag-basel",
+      "slugByLocale": {
+        "de": "elektroplaner-w-m-d-80-100-etavis-basel",
+        "it": "progettista-elettrico-a-m-w-d-80-100-etavis-kriegel-schaffner-ag-basel",
+        "en": "elektroplaner-w-m-d-80-100-etavis-basel-2",
+        "fr": "elektroplaner-w-m-d-80-100-etavis-basel-2"
+      },
+      "company": "ETAVIS Kriegel+Schaffner AG",
+      "companyKey": "etavis",
+      "companyDomain": "etavis.ch",
+      "title": "Elektroplaner (w/m/d) 80–100%",
+      "titleByLocale": {
+        "de": "Elektroplaner (w/m/d) 80–100%",
+        "it": "Progettista elettrico/a (w/m/d) 80–100%",
+        "en": "Electrical Planner (w/m/d) 80–100%",
+        "fr": "Planificateur/trice électrique (w/m/d) 80–100%"
+      },
+      "description": "Hast du Interesse deine Power für unsere Elektroprojekte einzusetzen und diese technisch und administrativ zu begleiten? Das bewirkst du\n• Unterstützung der Projektleiter in verschiedenen interessanten Projekten\n• Selbständige Bearbeitung von kleineren Projekten\n• Zeichnen von Plänen\n• Erarbeiten von Ausschreibungen\n• Enge Zusammenarbeit mit anderen Fachabteilungen und externen Dienstleistern Das erleichtert dir den Einstieg\n• Abgeschlossene Lehre als Elektroplaner EFZ\n• Gute Anwenderkenntnisse von CAD-Systemen\n• Anwenderkenntnisse von Steiger und NPK\n• IT-Affinität\n• Engagierte, teamfähige und flexible Persönlichkeit\n• Sehr gute Deutschkenntnisse (mündlich & schriftlich)\n• Freude an technisch anspruchsvollen Aufgaben Das erwartet dich\n• Du bist uns wichtig - wir bieten dir ein offenes, wertschätzendes und familiäres Umfeld.\n• Wir sind erfolgreich - bei uns hast du eine langfristige und sichere Perspektive.\n• Wir beteiligen dich an unserem Erfolg – mit Mitarbeiteraktien und Boni.\n• Kompetente Führungskräfte sorgen für spannende Projekte und funktionierende Arbeitsabläufe.\n• Bei uns hast du vielfältige Weiterbildungsmöglichkeiten – wir unterstützen dich gern.\n• Wir haben eine 40-Stunden-Woche und jede Arbeitsstunde wird erfasst. Bewirb dich bei uns, wir sind in Aufbruchstimmung und suchen dich! Ist diese Stelle nicht das Richtige für dich? Weitere aktuelle und spannungsreiche Stellenangebote bei ETAVIS findest du hier . Das sind wir ETAVIS ist der optimale Partner für innovative Elektrotechnik-, Kommunikations- und Automationslösungen in der Schweiz und Liechtenstein. Wir bieten massgeschneiderte, hochwertige Lösungen für Geschäftskunden aller Branchen und Grössen sowie individuell zugeschnittene Dienstleistungen für Privatkunden. Als Teil der VINCI-Gruppe profitieren wir von globaler Innovationskraft und sind gleichzeitig mit unseren rund 60 Geschäftsstellen lokal verankert. Als das grösste Kleinunternehmen ticken wir menschlicher und familiärer – hier zählt jede:r Einzelne. Mit über 2'400 Mitarbeitenden und mehreren hundert Lernenden arbeiten wir täglich an einer nachhaltigeren, besser vernetzten Welt. Werde Teil des ETAVIS-Teams und bewirke Grosses – in der Spitzenliga der Elektrotechnik!",
+      "descriptionByLocale": {
+        "de": "Hast du Interesse deine Power für unsere Elektroprojekte einzusetzen und diese technisch und administrativ zu begleiten? Das bewirkst du\n• Unterstützung der Projektleiter in verschiedenen interessanten Projekten\n• Selbständige Bearbeitung von kleineren Projekten\n• Zeichnen von Plänen\n• Erarbeiten von Ausschreibungen\n• Enge Zusammenarbeit mit anderen Fachabteilungen und externen Dienstleistern Das erleichtert dir den Einstieg\n• Abgeschlossene Lehre als Elektroplaner EFZ\n• Gute Anwenderkenntnisse von CAD-Systemen\n• Anwenderkenntnisse von Steiger und NPK\n• IT-Affinität\n• Engagierte, teamfähige und flexible Persönlichkeit\n• Sehr gute Deutschkenntnisse (mündlich & schriftlich)\n• Freude an technisch anspruchsvollen Aufgaben Das erwartet dich\n• Du bist uns wichtig - wir bieten dir ein offenes, wertschätzendes und familiäres Umfeld.\n• Wir sind erfolgreich - bei uns hast du eine langfristige und sichere Perspektive.\n• Wir beteiligen dich an unserem Erfolg – mit Mitarbeiteraktien und Boni.\n• Kompetente Führungskräfte sorgen für spannende Projekte und funktionierende Arbeitsabläufe.\n• Bei uns hast du vielfältige Weiterbildungsmöglichkeiten – wir unterstützen dich gern.\n• Wir haben eine 40-Stunden-Woche und jede Arbeitsstunde wird erfasst. Bewirb dich bei uns, wir sind in Aufbruchstimmung und suchen dich! Ist diese Stelle nicht das Richtige für dich? Weitere aktuelle und spannungsreiche Stellenangebote bei ETAVIS findest du hier . Das sind wir ETAVIS ist der optimale Partner für innovative Elektrotechnik-, Kommunikations- und Automationslösungen in der Schweiz und Liechtenstein. Wir bieten massgeschneiderte, hochwertige Lösungen für Geschäftskunden aller Branchen und Grössen sowie individuell zugeschnittene Dienstleistungen für Privatkunden. Als Teil der VINCI-Gruppe profitieren wir von globaler Innovationskraft und sind gleichzeitig mit unseren rund 60 Geschäftsstellen lokal verankert. Als das grösste Kleinunternehmen ticken wir menschlicher und familiärer – hier zählt jede:r Einzelne. Mit über 2'400 Mitarbeitenden und mehreren hundert Lernenden arbeiten wir täglich an einer nachhaltigeren, besser vernetzten Welt. Werde Teil des ETAVIS-Teams und bewirke Grosses – in der Spitzenliga der Elektrotechnik!",
+        "it": "Hast du Interesse deine Power für unsere Elektroprojekte einzusetzen und diese technisch und administrativ zu begleiten? Das bewirkst du\n• Unterstützung der Projektleiter in verschiedenen interessanten Projekten\n• Selbständige Bearbeitung von kleineren Projekten\n• Zeichnen von Plänen\n• Erarbeiten von Ausschreibungen\n• Enge Zusammenarbeit mit anderen Fachabteilungen und externen Dienstleistern Das erleichtert dir den Einstieg\n• Abgeschlossene Lehre als Elektroplaner EFZ\n• Gute Anwenderkenntnisse von CAD-Systemen\n• Anwenderkenntnisse von Steiger und NPK\n• IT-Affinität\n• Engagierte, teamfähige und flexible Persönlichkeit\n• Sehr gute Deutschkenntnisse (mündlich & schriftlich)\n• Freude an technisch anspruchsvollen Aufgaben Das erwartet dich\n• Du bist uns wichtig - wir bieten dir ein offenes, wertschätzendes und familiäres Umfeld.\n• Wir sind erfolgreich - bei uns hast du eine langfristige und sichere Perspektive.\n• Wir beteiligen dich an unserem Erfolg – mit Mitarbeiteraktien und Boni.\n• Kompetente Führungskräfte sorgen für spannende Projekte und funktionierende Arbeitsabläufe.\n• Bei uns hast du vielfältige Weiterbildungsmöglichkeiten – wir unterstützen dich gern.\n• Wir haben eine 40-Stunden-Woche und jede Arbeitsstunde wird erfasst. Bewirb dich bei uns, wir sind in Aufbruchstimmung und suchen dich! Ist diese Stelle nicht das Richtige für dich? Weitere aktuelle und spannungsreiche Stellenangebote bei ETAVIS findest du hier . Das sind wir ETAVIS ist der optimale Partner für innovative Elektrotechnik-, Kommunikations- und Automationslösungen in der Schweiz und Liechtenstein. Wir bieten massgeschneiderte, hochwertige Lösungen für Geschäftskunden aller Branchen und Grössen sowie individuell zugeschnittene Dienstleistungen für Privatkunden. Als Teil der VINCI-Gruppe profitieren wir von globaler Innovationskraft und sind gleichzeitig mit unseren rund 60 Geschäftsstellen lokal verankert. Als das grösste Kleinunternehmen ticken wir menschlicher und familiärer – hier zählt jede:r Einzelne. Mit über 2'400 Mitarbeitenden und mehreren hundert Lernenden arbeiten wir täglich an einer nachhaltigeren, besser vernetzten Welt. Werde Teil des ETAVIS-Teams und bewirke Grosses – in der Spitzenliga der Elektrotechnik!",
+        "en": "Hast du Interesse deine Power für unsere Elektroprojekte einzusetzen und diese technisch und administrativ zu begleiten? Das bewirkst du\n• Unterstützung der Projektleiter in verschiedenen interessanten Projekten\n• Selbständige Bearbeitung von kleineren Projekten\n• Zeichnen von Plänen\n• Erarbeiten von Ausschreibungen\n• Enge Zusammenarbeit mit anderen Fachabteilungen und externen Dienstleistern Das erleichtert dir den Einstieg\n• Abgeschlossene Lehre als Elektroplaner EFZ\n• Gute Anwenderkenntnisse von CAD-Systemen\n• Anwenderkenntnisse von Steiger und NPK\n• IT-Affinität\n• Engagierte, teamfähige und flexible Persönlichkeit\n• Sehr gute Deutschkenntnisse (mündlich & schriftlich)\n• Freude an technisch anspruchsvollen Aufgaben Das erwartet dich\n• Du bist uns wichtig - wir bieten dir ein offenes, wertschätzendes und familiäres Umfeld.\n• Wir sind erfolgreich - bei uns hast du eine langfristige und sichere Perspektive.\n• Wir beteiligen dich an unserem Erfolg – mit Mitarbeiteraktien und Boni.\n• Kompetente Führungskräfte sorgen für spannende Projekte und funktionierende Arbeitsabläufe.\n• Bei uns hast du vielfältige Weiterbildungsmöglichkeiten – wir unterstützen dich gern.\n• Wir haben eine 40-Stunden-Woche und jede Arbeitsstunde wird erfasst. Bewirb dich bei uns, wir sind in Aufbruchstimmung und suchen dich! Ist diese Stelle nicht das Richtige für dich? Weitere aktuelle und spannungsreiche Stellenangebote bei ETAVIS findest du hier . Das sind wir ETAVIS ist der optimale Partner für innovative Elektrotechnik-, Kommunikations- und Automationslösungen in der Schweiz und Liechtenstein. Wir bieten massgeschneiderte, hochwertige Lösungen für Geschäftskunden aller Branchen und Grössen sowie individuell zugeschnittene Dienstleistungen für Privatkunden. Als Teil der VINCI-Gruppe profitieren wir von globaler Innovationskraft und sind gleichzeitig mit unseren rund 60 Geschäftsstellen lokal verankert. Als das grösste Kleinunternehmen ticken wir menschlicher und familiärer – hier zählt jede:r Einzelne. Mit über 2'400 Mitarbeitenden und mehreren hundert Lernenden arbeiten wir täglich an einer nachhaltigeren, besser vernetzten Welt. Werde Teil des ETAVIS-Teams und bewirke Grosses – in der Spitzenliga der Elektrotechnik!",
+        "fr": "Hast du Interesse deine Power für unsere Elektroprojekte einzusetzen und diese technisch und administrativ zu begleiten? Das bewirkst du\n• Unterstützung der Projektleiter in verschiedenen interessanten Projekten\n• Selbständige Bearbeitung von kleineren Projekten\n• Zeichnen von Plänen\n• Erarbeiten von Ausschreibungen\n• Enge Zusammenarbeit mit anderen Fachabteilungen und externen Dienstleistern Das erleichtert dir den Einstieg\n• Abgeschlossene Lehre als Elektroplaner EFZ\n• Gute Anwenderkenntnisse von CAD-Systemen\n• Anwenderkenntnisse von Steiger und NPK\n• IT-Affinität\n• Engagierte, teamfähige und flexible Persönlichkeit\n• Sehr gute Deutschkenntnisse (mündlich & schriftlich)\n• Freude an technisch anspruchsvollen Aufgaben Das erwartet dich\n• Du bist uns wichtig - wir bieten dir ein offenes, wertschätzendes und familiäres Umfeld.\n• Wir sind erfolgreich - bei uns hast du eine langfristige und sichere Perspektive.\n• Wir beteiligen dich an unserem Erfolg – mit Mitarbeiteraktien und Boni.\n• Kompetente Führungskräfte sorgen für spannende Projekte und funktionierende Arbeitsabläufe.\n• Bei uns hast du vielfältige Weiterbildungsmöglichkeiten – wir unterstützen dich gern.\n• Wir haben eine 40-Stunden-Woche und jede Arbeitsstunde wird erfasst. Bewirb dich bei uns, wir sind in Aufbruchstimmung und suchen dich! Ist diese Stelle nicht das Richtige für dich? Weitere aktuelle und spannungsreiche Stellenangebote bei ETAVIS findest du hier . Das sind wir ETAVIS ist der optimale Partner für innovative Elektrotechnik-, Kommunikations- und Automationslösungen in der Schweiz und Liechtenstein. Wir bieten massgeschneiderte, hochwertige Lösungen für Geschäftskunden aller Branchen und Grössen sowie individuell zugeschnittene Dienstleistungen für Privatkunden. Als Teil der VINCI-Gruppe profitieren wir von globaler Innovationskraft und sind gleichzeitig mit unseren rund 60 Geschäftsstellen lokal verankert. Als das grösste Kleinunternehmen ticken wir menschlicher und familiärer – hier zählt jede:r Einzelne. Mit über 2'400 Mitarbeitenden und mehreren hundert Lernenden arbeiten wir täglich an einer nachhaltigeren, besser vernetzten Welt. Werde Teil des ETAVIS-Teams und bewirke Grosses – in der Spitzenliga der Elektrotechnik!"
+      },
+      "location": "Basel",
+      "canton": "BS",
+      "url": "https://etavis.softgarden.io/job/69487488/Elektroplaner-w-m-d-80%E2%80%93100-?jobDbPVId=293941688&l=de",
+      "source": "ETAVIS Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-20T23:05:14.971Z",
+      "addressLocality": "Basel",
+      "postalCode": "4001",
+      "streetAddress": "Wien-Strasse 2",
+      "addressRegion": "BS",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Tecnica",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Impiantistica elettrica",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T09:03:16.121+01:00",
+      "postedDate": "2026-12-18T09:03:16.121+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://etavis.softgarden.io/job/69487488/Elektroplaner-w-m-d-80%E2%80%93100-?jobDbPVId=293941688&l=de",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "jobCategory": "Ingenieure und technische Berufe",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "elektroplaner-w-m-d-80-100-etavis-basel-2"
+        ]
+      },
+      "previousSlugs": [
+        "elektroplaner-w-m-d-80-100-etavis-basel-2"
+      ],
+      "salaryMin": 72500,
+      "salaryMax": 110500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 72500,
+          "maxValue": 110500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-18T23:05:14.971Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-04T10:51:36.417Z"
     },
     {
       "id": "etavis-979ff0540b15",
@@ -5775,7 +5841,7 @@
       "url": "https://etavis.softgarden.io/job/51183648/Lernende-Montage-Elektriker-EFZ-w-m-d-?jobDbPVId=294055703&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:36.478Z",
+      "crawledAt": "2026-12-20T23:05:14.708Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Kehlstrasse 61b",
@@ -5820,7 +5886,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:36.478Z",
+      "validThrough": "2027-01-19T23:05:14.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5854,7 +5920,7 @@
       "url": "https://etavis.softgarden.io/job/51187003/Lernende-Montage-Elektriker-EFZ-w-m-d-?jobDbPVId=294055708&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:36.101Z",
+      "crawledAt": "2026-12-20T23:05:14.453Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Technoparkstrasse 1",
@@ -5899,7 +5965,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:36.101Z",
+      "validThrough": "2027-01-19T23:05:14.453Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5933,7 +5999,7 @@
       "url": "https://etavis.softgarden.io/job/51186998/Lernende-Elektroinstallateure-EFZ-w-m-d-?jobDbPVId=294055718&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:35.708Z",
+      "crawledAt": "2026-12-20T23:05:14.168Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Technoparkstrasse 1",
@@ -5978,7 +6044,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:35.708Z",
+      "validThrough": "2027-01-19T23:05:14.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6012,7 +6078,7 @@
       "url": "https://etavis.softgarden.io/job/51184078/Lernende-Elektroinstallateure-EFZ-w-m-d-?jobDbPVId=294055713&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:35.312Z",
+      "crawledAt": "2026-12-20T23:05:13.883Z",
       "addressLocality": "Oftringen",
       "postalCode": "4665",
       "streetAddress": "Gärtnereiweg 4b",
@@ -6057,7 +6123,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:35.312Z",
+      "validThrough": "2027-01-19T23:05:13.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6091,7 +6157,7 @@
       "url": "https://etavis.softgarden.io/job/51183483/Lernende-Elektroinstallateure-EFZ-w-m-d-?jobDbPVId=294055723&l=de",
       "source": "ETAVIS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T08:35:34.924Z",
+      "crawledAt": "2026-12-20T23:05:13.618Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Kehlstrasse 61b",
@@ -6136,7 +6202,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T08:35:34.924Z",
+      "validThrough": "2027-01-19T23:05:13.618Z",
       "validThroughSource": "last-observed-window"
     }
   ]
