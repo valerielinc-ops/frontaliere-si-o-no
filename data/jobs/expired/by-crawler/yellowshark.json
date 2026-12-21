@@ -633,7 +633,13 @@
     "sector": "Altro",
     "expiredAt": "2026-12-20T23:13:27.647Z",
     "previousSlugs": [
-      "ict-system-engineer-m-w-80-100-aarau-ag-yellowshark-ch"
+      "ict-system-engineer-m-w-80-100-aarau-ag-yellowshark-ch",
+      "ict-system-engineer-m-w-80-100-aarau-ag-yellowshark-ch-bb9f5382",
+      "ict-system-engineer-m-w-80-100-aarau-ag-yellowshark-ch-3817db23",
+      "ict-system-engineer-m-w-80-100-aarau-ag-yellowshark-ch-2b76ddb8",
+      "ict-system-ingegnere-m-w-80-100-yellowshark-ag-aarau-e78782bd",
+      "ict-system-engineer-m-w-80-100-aarau-ag-yellowshark-ch-bd0152a6",
+      "ict-system-ingenieur-m-w-80-100-yellowshark-ag-aarau-f33d3c43"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6427,28 +6433,34 @@
     "slugByLocale": {
       "it": "supporto-it-m-f-80-100-yellowshark-ag-aadorf-tg",
       "en": "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch",
-      "de": "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch",
+      "de": "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch-8947c07c",
       "fr": "support-informatique-h-f-80-100-yellowshark-ag-aadorf-tg"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-18T23:22:17.662Z",
-    "previousSlugs": [
-      "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch"
+        "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch-8947c07c"
       ],
       "fr": [
         "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch"
+      ],
+      "en": [
+        "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch"
+      ],
+      "de": [
+        "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch-8947c07c"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch": "TG"
+        "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch-8947c07c": "TG"
       },
       "fr": {
         "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch": "TG"
+      },
+      "de": {
+        "it-supporter-m-w-80-100-aadorf-tg-yellowshark-ch-8947c07c": "TG"
       }
     },
     "postalCode": "8355",
@@ -8758,16 +8770,14 @@
     "slugByLocale": {
       "it": "specialista-di-supporto-it-microsoft-80-100-m-f-yellowshark-ag-weinfelden-tg",
       "en": "it-support-specialist-microsoft-80-100-m-f-yellowshark-ag-weinfelden",
-      "de": "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch",
+      "de": "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch-0870901c",
       "fr": "specialiste-du-support-informatique-microsoft-80-100-h-f-yellowshark-ag-weinfelden"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-17T22:48:50.031Z",
-    "previousSlugs": [
-      "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch-0870901c",
         "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch"
       ],
       "en": [
@@ -8775,17 +8785,23 @@
       ],
       "fr": [
         "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch"
+      ],
+      "de": [
+        "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch-0870901c"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch": "TG"
+        "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch-0870901c": "TG"
       },
       "en": {
         "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch": "TG"
       },
       "fr": {
         "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch": "TG"
+      },
+      "de": {
+        "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch-0870901c": "TG"
       }
     },
     "postalCode": "8570",
@@ -8795,7 +8811,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.yellowshark.com/job/sa069138",
-    "firstSeenAt": "2026-11-17T09:53:35.278Z"
+    "firstSeenAt": "2026-11-17T09:53:35.278Z",
+    "previousSlugs": [
+      "it-support-fachspezialist-microsoft-80-100-m-w-weinfelden-tg-yellowshark-ch"
+    ]
   },
   {
     "id": "yellowshark-945cfded4400",
@@ -9001,34 +9020,42 @@
     "slugByLocale": {
       "it": "supporto-it-80-100-m-f-yellowshark-ag-bolligen-be",
       "en": "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch",
-      "de": "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch",
+      "de": "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch-bb30aa5f",
       "fr": "support-informatique-80-100-h-f-yellowshark-ag-bolligen-be"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-17T22:48:50.025Z",
     "previousSlugs": [
-      "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch",
       "supporto-it-80-100-m-f-yellowshark-ag-bolligen",
       "support-informatique-80-100-h-f-yellowshark-ag-bolligen"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch",
+        "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch-bb30aa5f",
         "supporto-it-80-100-m-f-yellowshark-ag-bolligen"
       ],
       "fr": [
         "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch",
         "support-informatique-80-100-h-f-yellowshark-ag-bolligen"
+      ],
+      "en": [
+        "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch"
+      ],
+      "de": [
+        "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch-bb30aa5f"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch": "BE",
-        "supporto-it-80-100-m-f-yellowshark-ag-bolligen": "BE"
+        "supporto-it-80-100-m-f-yellowshark-ag-bolligen": "BE",
+        "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch-bb30aa5f": "BE"
       },
       "fr": {
         "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch": "BE",
         "support-informatique-80-100-h-f-yellowshark-ag-bolligen": "BE"
+      },
+      "de": {
+        "it-supporter-80-100-m-w-bolligen-be-yellowshark-ch-bb30aa5f": "BE"
       }
     },
     "postalCode": "3065",
@@ -9190,28 +9217,34 @@
     "slugByLocale": {
       "it": "specialista-di-supporto-it-80-100-yellowshark-ag-ostermundigen-be",
       "en": "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch",
-      "de": "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch",
+      "de": "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch-a43e205e",
       "fr": "specialiste-du-soutien-informatique-80-100-yellowshark-ag-ostermundigen-be"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-17T22:48:50.022Z",
-    "previousSlugs": [
-      "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch"
+        "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch-a43e205e"
       ],
       "fr": [
         "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch"
+      ],
+      "en": [
+        "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch"
+      ],
+      "de": [
+        "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch-a43e205e"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch": "BE"
+        "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch-a43e205e": "BE"
       },
       "fr": {
         "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch": "BE"
+      },
+      "de": {
+        "it-support-spezialist-80-100-ostermundigen-be-yellowshark-ch-a43e205e": "BE"
       }
     },
     "postalCode": "3072",
@@ -13648,28 +13681,34 @@
     "slugByLocale": {
       "it": "supporto-it-80-100-m-f-yellowshark-ag-uetikon-am-see-zh",
       "en": "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch",
-      "de": "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch",
+      "de": "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch-8a56a7ed",
       "fr": "support-informatique-80-100-h-f-yellowshark-ag-uetikon-am-see-zh"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-17T22:48:49.919Z",
-    "previousSlugs": [
-      "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch"
+        "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch-8a56a7ed"
       ],
       "fr": [
         "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch"
+      ],
+      "en": [
+        "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch"
+      ],
+      "de": [
+        "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch-8a56a7ed"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch": "ZH"
+        "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch-8a56a7ed": "ZH"
       },
       "fr": {
         "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch": "ZH"
+      },
+      "de": {
+        "it-supporter-80-100-m-w-uetikon-am-see-zh-yellowshark-ch-8a56a7ed": "ZH"
       }
     },
     "postalCode": "8707",
@@ -14299,28 +14338,34 @@
     "slugByLocale": {
       "it": "supporto-it-m-f-80-100-yellowshark-ag-oberrieden-zh",
       "en": "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch",
-      "de": "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch",
+      "de": "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch-39a30055",
       "fr": "support-informatique-h-f-80-100-yellowshark-ag-oberrieden-zh"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-17T22:48:49.911Z",
-    "previousSlugs": [
-      "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch"
+        "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch-39a30055"
       ],
       "fr": [
         "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch"
+      ],
+      "en": [
+        "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch"
+      ],
+      "de": [
+        "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch-39a30055"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch": "ZH"
+        "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch-39a30055": "ZH"
       },
       "fr": {
         "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch": "ZH"
+      },
+      "de": {
+        "it-supporter-m-w-80-100-oberrieden-zh-yellowshark-ch-39a30055": "ZH"
       }
     },
     "postalCode": "8942",
@@ -15197,28 +15242,34 @@
     "slugByLocale": {
       "it": "supporto-it-m-f-80-100-yellowshark-ag-wohlen-ag-ag",
       "en": "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch",
-      "de": "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch",
+      "de": "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch-d077ac0c",
       "fr": "support-informatique-h-f-80-100-yellowshark-ag-wohlen-ag-ag"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-17T22:48:49.887Z",
-    "previousSlugs": [
-      "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch"
+        "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch-d077ac0c"
       ],
       "fr": [
         "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch"
+      ],
+      "en": [
+        "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch"
+      ],
+      "de": [
+        "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch-d077ac0c"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch": "AG"
+        "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch-d077ac0c": "AG"
       },
       "fr": {
         "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch": "AG"
+      },
+      "de": {
+        "it-supporter-m-w-80-100-wohlen-ag-ag-yellowshark-ch-d077ac0c": "AG"
       }
     },
     "postalCode": "5610",
@@ -18183,9 +18234,11 @@
         "operativer-einkaufer-m-w-80-100-luzern-lu-yellowshark-ch-69f09d53"
       ],
       "en": [
+        "operativer-einkaufer-m-w-80-100-luzern-lu-yellowshark-ch-69f09d53",
         "operativer-einkaufer-m-w-80-100-luzern-lu-yellowshark-ch"
       ],
       "fr": [
+        "operativer-einkaufer-m-w-80-100-luzern-lu-yellowshark-ch-69f09d53",
         "operativer-einkaufer-m-w-80-100-luzern-lu-yellowshark-ch"
       ]
     },
@@ -18194,10 +18247,10 @@
         "operativer-einkaufer-m-w-80-100-luzern-lu-yellowshark-ch-69f09d53": "LU"
       },
       "en": {
-        "operativer-einkaufer-m-w-80-100-luzern-lu-yellowshark-ch": "LU"
+        "operativer-einkaufer-m-w-80-100-luzern-lu-yellowshark-ch-69f09d53": "LU"
       },
       "fr": {
-        "operativer-einkaufer-m-w-80-100-luzern-lu-yellowshark-ch": "LU"
+        "operativer-einkaufer-m-w-80-100-luzern-lu-yellowshark-ch-69f09d53": "LU"
       },
       "de": {
         "operativer-einkaufer-m-w-80-100-luzern-lu-yellowshark-ch-69f09d53": "LU"
@@ -18210,7 +18263,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.yellowshark.com/job/sa068758",
-    "firstSeenAt": "2026-10-26T09:56:38.870Z"
+    "firstSeenAt": "2026-10-26T09:56:38.870Z",
+    "previousSlugs": [
+      "operativer-einkaufer-m-w-80-100-luzern-lu-yellowshark-ch"
+    ]
   },
   {
     "id": "yellowshark-93dcc131cad7",
@@ -73318,13 +73374,12 @@
     "slugByLocale": {
       "it": "stantio-m-f-yellowshark-ag-luzern-c2221a69aa",
       "en": "formwork-carpenter-m-f-yellowshark-ag-luzern",
-      "de": "schaler-m-w-luzern-lu-yellowshark-ch",
+      "de": "schaler-m-w-luzern-lu-yellowshark-ch-e966e289",
       "fr": "coffreur-h-f-yellowshark-ag-luzern"
     },
     "sector": "Altro",
     "expiredAt": "2026-11-18T10:13:30.968Z",
     "previousSlugs": [
-      "schaler-m-w-luzern-lu-yellowshark-ch",
       "stantio-m-f-yellowshark-ag-luzern",
       "schaler-m-w-luzern-lu-yellowshark-ch-e506dfb0",
       "shell-m-f-yellowshark-ag-luzern-lu-3517a005",
@@ -73341,11 +73396,12 @@
       "schaler-m-w-yellowshark-ag-luzern-97a0d20c-e1d3543e",
       "shell-h-f-yellowshark-ag-luzern-a7a857c9",
       "shell-m-f-yellowshark-ag-luzern-a07f8f63",
-      "stantio-m-f-yellowshark-ag-luzern-5cfad7f9d4"
+      "stantio-m-f-yellowshark-ag-luzern-5cfad7f9d4",
+      "schaler-m-w-luzern-lu-yellowshark-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "schaler-m-w-luzern-lu-yellowshark-ch",
+        "schaler-m-w-luzern-lu-yellowshark-ch-e966e289",
         "stantio-m-f-yellowshark-ag-luzern",
         "schaler-m-w-luzern-lu-yellowshark-ch-e506dfb0",
         "shell-m-f-yellowshark-ag-luzern-lu-3517a005",
@@ -73355,7 +73411,8 @@
         "schaler-m-w-yellowshark-ag-luzern-97a0d20c",
         "shell-h-f-yellowshark-ag-luzern-lu-d30650eb",
         "shell-m-f-yellowshark-ag-luzern-a07f8f63",
-        "stantio-m-f-yellowshark-ag-luzern-5cfad7f9d4"
+        "stantio-m-f-yellowshark-ag-luzern-5cfad7f9d4",
+        "schaler-m-w-luzern-lu-yellowshark-ch"
       ],
       "en": [
         "schaler-m-w-luzern-lu-yellowshark-ch-ab5f436a",
@@ -73363,7 +73420,8 @@
         "shell-m-f-yellowshark-ag-luzern-lu",
         "schaler-m-w-luzern-lu-yellowshark-ch-e506dfb0",
         "schaler-m-w-yellowshark-ag-luzern-97a0d20c",
-        "shell-h-f-yellowshark-ag-luzern-lu"
+        "shell-h-f-yellowshark-ag-luzern-lu",
+        "schaler-m-w-luzern-lu-yellowshark-ch"
       ],
       "de": [
         "schaler-m-w-luzern-lu-yellowshark-ch-e506dfb0",
@@ -73372,7 +73430,8 @@
         "schaler-m-w-yellowshark-ag-luzern",
         "schaler-m-w-luzern-lu-yellowshark-ch-e506dfb0-c2eb1845",
         "schaler-m-w-yellowshark-ag-luzern-97a0d20c-e1d3543e",
-        "shell-h-f-yellowshark-ag-luzern-lu"
+        "shell-h-f-yellowshark-ag-luzern-lu",
+        "schaler-m-w-luzern-lu-yellowshark-ch-e966e289"
       ],
       "fr": [
         "shell-h-f-yellowshark-ag-luzern-6ea8c26d",
@@ -73383,7 +73442,8 @@
         "shell-h-f-yellowshark-ag-luzern-a7a857c9",
         "schaler-m-w-luzern-lu-yellowshark-ch-e506dfb0",
         "shell-h-f-yellowshark-ag-luzern-lu-d30650eb",
-        "schaler-m-w-yellowshark-ag-luzern-97a0d20c"
+        "schaler-m-w-yellowshark-ag-luzern-97a0d20c",
+        "schaler-m-w-luzern-lu-yellowshark-ch"
       ]
     },
     "postalCode": "6003",
@@ -73413,7 +73473,6 @@
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "schaler-m-w-luzern-lu-yellowshark-ch": "LU",
         "stantio-m-f-yellowshark-ag-luzern": "LU",
         "schaler-m-w-luzern-lu-yellowshark-ch-e506dfb0": "LU",
         "shell-m-f-yellowshark-ag-luzern-lu-3517a005": "LU",
@@ -73423,7 +73482,8 @@
         "schaler-m-w-yellowshark-ag-luzern-97a0d20c": "LU",
         "shell-h-f-yellowshark-ag-luzern-lu-d30650eb": "LU",
         "shell-m-f-yellowshark-ag-luzern-a07f8f63": "LU",
-        "stantio-m-f-yellowshark-ag-luzern-5cfad7f9d4": "LU"
+        "stantio-m-f-yellowshark-ag-luzern-5cfad7f9d4": "LU",
+        "schaler-m-w-luzern-lu-yellowshark-ch-e966e289": "LU"
       },
       "en": {
         "schaler-m-w-luzern-lu-yellowshark-ch-ab5f436a": "LU",
@@ -73440,7 +73500,8 @@
         "schaler-m-w-yellowshark-ag-luzern": "LU",
         "schaler-m-w-luzern-lu-yellowshark-ch-e506dfb0-c2eb1845": "LU",
         "schaler-m-w-yellowshark-ag-luzern-97a0d20c-e1d3543e": "LU",
-        "shell-h-f-yellowshark-ag-luzern-lu": "LU"
+        "shell-h-f-yellowshark-ag-luzern-lu": "LU",
+        "schaler-m-w-luzern-lu-yellowshark-ch-e966e289": "LU"
       },
       "fr": {
         "shell-h-f-yellowshark-ag-luzern-6ea8c26d": "LU",
@@ -94747,7 +94808,7 @@
     },
     "slugByLocale": {
       "it": "java-software-sviluppatore-m-w-80-100-yellowshark-ag-st-gallen",
-      "en": "java-software-developer-m-w-80-100-st-gallen-sg-yellowshark-ch",
+      "en": "java-software-developer-m-w-80-100-st-gallen-sg-yellowshark-ch-008b721d",
       "de": "java-software-developer-m-w-80-100-st-gallen-sg-yellowshark-ch-008b721d",
       "fr": "java-software-developpeur-m-w-80-100-yellowshark-ag-st-gallen"
     },
@@ -94758,6 +94819,7 @@
         "java-software-developer-m-w-80-100-st-gallen-sg-yellowshark-ch-008b721d"
       ],
       "fr": [
+        "java-software-developer-m-w-80-100-st-gallen-sg-yellowshark-ch-008b721d",
         "java-software-developer-m-w-80-100-st-gallen-sg-yellowshark-ch"
       ]
     },
@@ -94775,12 +94837,18 @@
         "java-software-developer-m-w-80-100-st-gallen-sg-yellowshark-ch-008b721d": "SG"
       },
       "fr": {
-        "java-software-developer-m-w-80-100-st-gallen-sg-yellowshark-ch": "SG"
+        "java-software-developer-m-w-80-100-st-gallen-sg-yellowshark-ch-008b721d": "SG"
       },
       "de": {
         "java-software-developer-m-w-80-100-st-gallen-sg-yellowshark-ch-008b721d": "SG"
+      },
+      "en": {
+        "java-software-developer-m-w-80-100-st-gallen-sg-yellowshark-ch-008b721d": "SG"
       }
-    }
+    },
+    "previousSlugs": [
+      "java-software-developer-m-w-80-100-st-gallen-sg-yellowshark-ch"
+    ]
   },
   {
     "slug": "modern-workplace-ingegnere-80-100-yellowshark-ag-zurich",
@@ -123270,7 +123338,20 @@
       "installatore-di-riscaldamento-m-f-yellowshark-ag-sarnen-ow-7fc4bfde",
       "heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-974daa83",
       "heating-installer-m-f-yellowshark-ag-sarnen-ow-4a0e2de2",
-      "installateur-de-chauffage-h-f-yellowshark-ag-sarnen-ow-22d68728"
+      "installateur-de-chauffage-h-f-yellowshark-ag-sarnen-ow-22d68728",
+      "heating-installer-m-f-yellowshark-ag-sarnen-ow",
+      "installateur-de-chauffage-h-f-yellowshark-ag-sarnen-ow",
+      "installatore-di-riscaldamento-m-f-yellowshark-ag-sarnen-ow-13ddeadb",
+      "heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-308a78ab",
+      "installatore-di-riscaldamento-m-f-yellowshark-ag-sarnen-5324d804ee-a547e8bc",
+      "heizungsmonteur-m-w-yellowshark-ag-sarnen-acf3c152",
+      "heizungsmonteur-m-w-sarnen-ow-yellowshark-ch",
+      "installatore-di-riscaldamento-m-f-yellowshark-ag-sarnen-ow",
+      "heating-installer-m-f-yellowshark-ag-sarnen-ow-447e7187",
+      "installatore-di-riscaldamento-m-f-yellowshark-ag-sarnen-5324d804ee",
+      "heizungsmonteur-m-w-yellowshark-ag-sarnen-474c2b53",
+      "installateur-de-chauffage-h-f-yellowshark-ag-sarnen-ow-c959c808",
+      "heizungsmonteur-m-w-yellowshark-ag-sarnen-bb703038"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -161830,7 +161911,8 @@
       "heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-d136062c-a5c78658",
       "heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-41d00681-9458bcf6",
       "heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-4e8a2283-9c6df891",
-      "heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-2376af4c-17289dc1"
+      "heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-2376af4c-17289dc1",
+      "heizungsmonteur-m-w-yellowshark-ag-sarnen-bb703038"
     ]
   },
   {
@@ -171525,7 +171607,7 @@
       "schaler-m-w-luzern-lu-yellowshark-ch-ff0f2338",
       "schaler-m-w-luzern-lu-yellowshark-ch-cbd49786",
       "schaler-m-w-luzern-lu-yellowshark-ch-ab5f436a",
-      "schaler-m-w-luzern-lu-yellowshark-ch"
+      "schaler-m-w-luzern-lu-yellowshark-ch-9d58490b"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -171761,7 +171843,7 @@
         "schaler-m-w-luzern-lu-yellowshark-ch-98d374fd",
         "schaler-m-w-luzern-lu-yellowshark-ch-d762aefe",
         "schaler-m-w-luzern-lu-yellowshark-ch-f29709e0",
-        "schaler-m-w-luzern-lu-yellowshark-ch"
+        "schaler-m-w-luzern-lu-yellowshark-ch-9d58490b"
       ],
       "fr": [
         "shell-h-f-yellowshark-ag-luzern",
@@ -171854,7 +171936,7 @@
         "schaler-m-w-luzern-lu-yellowshark-ch-98d374fd",
         "schaler-m-w-luzern-lu-yellowshark-ch-d762aefe",
         "schaler-m-w-luzern-lu-yellowshark-ch-f29709e0",
-        "schaler-m-w-luzern-lu-yellowshark-ch"
+        "schaler-m-w-luzern-lu-yellowshark-ch-9d58490b"
       ],
       "de": [
         "schaler-m-w-luzern-lu-yellowshark-ch-bd543043",
@@ -171903,7 +171985,8 @@
         "schaler-m-w-luzern-lu-yellowshark-ch-5721f9ee",
         "schaler-m-w-luzern-lu-yellowshark-ch-5ae9f9a9",
         "schaler-m-w-luzern-lu-yellowshark-ch-f202eb5f",
-        "schaler-m-w-luzern-lu-yellowshark-ch-ab5f436a"
+        "schaler-m-w-luzern-lu-yellowshark-ch-ab5f436a",
+        "schaler-m-w-luzern-lu-yellowshark-ch"
       ]
     },
     "postalCode": "6003",
@@ -171942,7 +172025,7 @@
       },
       "en": {
         "bowl-m-f-yellowshark-ag-luzern-lu": "LU",
-        "schaler-m-w-luzern-lu-yellowshark-ch": "LU"
+        "schaler-m-w-luzern-lu-yellowshark-ch-9d58490b": "LU"
       },
       "de": {
         "schaler-m-w-luzern-lu-yellowshark-ch-ab5f436a": "LU"
@@ -171950,7 +172033,7 @@
       "fr": {
         "echarpe-h-f-yellowshark-ag-luzern-lu": "LU",
         "shell-h-f-yellowshark-ag-luzern": "LU",
-        "schaler-m-w-luzern-lu-yellowshark-ch": "LU"
+        "schaler-m-w-luzern-lu-yellowshark-ch-9d58490b": "LU"
       }
     }
   },
@@ -203929,7 +204012,9 @@
       "gipser-m-w-sarnen-ow-yellowshark-ch-f2a6f9d1",
       "gipser-m-w-sarnen-ow-yellowshark-ch-2fb1df67",
       "gipser-m-w-sarnen-ow-yellowshark-ch-0108c957",
-      "gipser-m-w-sarnen-ow-yellowshark-ch-b8cd949e"
+      "gipser-m-w-sarnen-ow-yellowshark-ch-b8cd949e",
+      "gipser-m-w-yellowshark-ag-sarnen",
+      "gipser-m-w-yellowshark-ag-sarnen-73694596"
     ],
     "previousSlugsByLocale": {
       "it": [
