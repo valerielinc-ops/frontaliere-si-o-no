@@ -214,6 +214,17 @@ export function hasNoRefundAfterStartConsent(order) {
 
 export const PAY_LATER_DUNNING_DEADLINE_MS = 14 * 24 * 60 * 60 * 1000;
 
+export const DAILY_DUNNING_SCHEDULE = 'daily3';
+export const DAILY_DUNNING_DAY_MS = 24 * 60 * 60 * 1000;
+export const DAILY_DUNNING_OFFSETS_MS = Object.freeze([0, DAILY_DUNNING_DAY_MS, 2 * DAILY_DUNNING_DAY_MS]);
+export const DAILY_DUNNING_NOTICE_KEYS = Object.freeze([
+  'customer_charge_declined_1', 'customer_charge_declined_2', 'customer_charge_final_notice',
+]);
+
+export function startDailyDunning(startedAt) {
+  return { schedule: DAILY_DUNNING_SCHEDULE, startedAt, deadlineAt: startedAt + 3 * DAILY_DUNNING_DAY_MS };
+}
+
 export function unpaidWithdrawalBlocksPayment(order) {
   return ['claimed', 'sending', 'sent', 'unknown'].includes(order?.unpaidWithdrawal?.status);
 }

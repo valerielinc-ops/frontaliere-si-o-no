@@ -264,7 +264,9 @@ function workdayApplicationFormOwnerKey(control) {
 
 export function workdayRouteContinuityKey(value) {
   const route = workdayJobRoute(value);
-  return route ? JSON.stringify([route.origin, route.basePath, route.search]) : '';
+  // The requisition is bound by its path on the tenant origin.
+  // Query parameters such as ?view=form represent interface state.
+  return route ? JSON.stringify([route.origin, route.basePath]) : '';
 }
 
 function selectedWorkdayPostingMatches(postingUrl, currentRoute) {
@@ -344,14 +346,16 @@ function workdayApplicationFormSurface(snapshot, {
   }
 
   if (rawNextControls.length > 0 && rawSubmitControls.length > 0) return { ambiguousStepControl: true };
-  if (rawNextControls.length !== 1 || rawSubmitControls.length !== 0 || nextControls.length !== 1) return null;
-  const nextKey = workdayApplicationFormOwnerKey(nextControls[0]);
+  const firstNext = rawNextControls.length === 1 && rawSubmitControls.length === 0 && nextControls.length === 1;
+  const singleSubmit = rawNextControls.length === 0 && rawSubmitControls.length === 1 && submitControls.length === 1;
+  if (!firstNext && !singleSubmit) return null;
+  const formKey = workdayApplicationFormOwnerKey(firstNext ? nextControls[0] : submitControls[0]);
   // An unowned control cannot borrow identity/contact evidence from every
   // visible form on the page. Without the explicit form/frame binding, a
   // search or profile field can be combined with a contact field from a
   // different surface and falsely promote the page to an application form.
-  if (!nextKey) return null;
-  const formFields = fields.filter(field => workdayApplicationFormOwnerKey(field) === nextKey);
+  if (!formKey) return null;
+  const formFields = fields.filter(field => workdayApplicationFormOwnerKey(field) === formKey);
   const hasIdentity = formFields.some(field => WORKDAY_APPLICATION_IDENTITY_RE.test(String(field?.label || field?.name || '').trim()));
   const hasContact = formFields.some(field => field?.inputType === 'email'
     || WORKDAY_APPLICATION_CONTACT_RE.test(String(field?.label || field?.name || '').trim()));
@@ -359,7 +363,7 @@ function workdayApplicationFormSurface(snapshot, {
   const applyRouteKey = workdayRouteContinuityKey(applyUrl);
   const postingRouteKey = workdayRouteContinuityKey(postingUrl);
   return hasIdentity && hasContact && routeKey && routeKey === applyRouteKey && postingRouteKey
-    ? { initial: true, formKey: nextKey }
+    ? { initial: true, formKey }
     : null;
 }
 

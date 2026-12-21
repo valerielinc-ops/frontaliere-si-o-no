@@ -976,7 +976,7 @@ const translations: Record<string, string> = {
  'jobBoard.assisted.payNow.title': 'Subito',
  'jobBoard.assisted.payNow.hint': 'Pagamento unico, nessun abbonamento',
  'jobBoard.assisted.payLater.title': 'Solo a candidatura inviata',
- 'jobBoard.assisted.payLater.hint': 'Se non parte, non paghi nulla. Se l’addebito non va a buon fine e non saldi la quota entro 14 giorni dall’invio, possiamo ritirare la candidatura presso il datore di lavoro.',
+ 'jobBoard.assisted.payLater.hint': 'Se non parte, non paghi nulla. Se l’addebito non va a buon fine, ti avvisiamo ogni giorno. Dopo tre avvisi senza pagamento possiamo ritirare la candidatura presso il datore di lavoro. Puoi pagare dalla pagina dell’ordine, anche con un’altra carta.',
  'jobBoard.assisted.payLater.today': 'oggi {amount}',
  'jobBoard.assisted.payLater.limit': 'Hai già due candidature in attesa di essere inviate con questo modo di pagare. Appena una parte o si chiude, potrai sceglierlo di nuovo.',
  'jobBoard.assisted.bar.today': 'Oggi paghi',

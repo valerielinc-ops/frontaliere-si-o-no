@@ -14594,7 +14594,10 @@ ${staticAnalyticsHtml}
    if (!target) continue;
    const targetSlug = demandRouteSlug(target);
    if (RESERVED_HUB_SLUGS.has(targetSlug) || !expiredArchiveOwners.matches(archive, targetSlug)) continue;
-   if (normalizedRoutePath(tracking[targetSlug]?.[locale] ?? '') !== target) continue;
+   // The archive can publish the clean slug in its verified canton while
+   // tracking still points at the previous canton.
+   if (canonicalGermanRoutePath(locale, normalizedRoutePath(tracking[targetSlug]?.[locale] ?? '')) !== target
+       && !expiredArchiveRouteReplacesRegistry(locale, targetSlug, target, tracking, nativeJobPrefixByLocaleAndSlug, target)) continue;
    const awaiting = offensiveAliasesAwaitingTarget.get(target) ?? [];
    awaiting.push(expiredRouteLedgerKey(locale, oldSlug));
    offensiveAliasesAwaitingTarget.set(target, awaiting);
