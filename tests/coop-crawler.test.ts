@@ -2044,6 +2044,39 @@ describe('Coop-family detail page content outside the JSON-LD description', () =
     expect(kept.map((job) => job.url.slice(-1))).toEqual(['a', 'c', 'd', 'e']);
   });
 
+  it('keeps a matching slug in a different locale when collapsing a repost', () => {
+    const base = {
+      title: 'Transportdisponent:in', location: 'Gossau', canton: 'TI', postalCode: '9200',
+      streetAddress: 'Industriestrasse 109',
+      description: '- Arbeitsort: Coop, Industriestrasse 109, 9200 Gossau\n- Pensum: 100 %',
+    };
+    const keeper = {
+      ...base,
+      id: 'keeper',
+      slug: 'keeper-master',
+      slugByLocale: { it: 'keeper-master', de: 'shared-locale-slug' },
+      url: 'https://jobs.coopjobs.ch/offene-stellen/transportdisponent-in/keeper',
+      firstSeenAt: '2026-01-01T00:00:00.000Z',
+    };
+    const removed = {
+      ...base,
+      id: 'removed',
+      slug: 'removed-master',
+      slugByLocale: { it: 'removed-master', en: 'shared-locale-slug' },
+      url: 'https://jobs.coopjobs.ch/offene-stellen/transportdisponent-in/removed',
+      firstSeenAt: '2026-02-01T00:00:00.000Z',
+    };
+    const expectedEnglishPath = jobDetailOwnershipPathsFor(
+      'en', 'shared-locale-slug', removed, { expired: false },
+    )?.paths[0];
+    const { kept, collapsed } = collapseRepublishedCoopVacancies([keeper, removed]);
+
+    expect(collapsed).toHaveLength(1);
+    expect(kept).toHaveLength(1);
+    expect(expectedEnglishPath).toBeTruthy();
+    expect(localeRouteKeys(kept[0], { expired: false }).has(expectedEnglishPath!)).toBe(true);
+  });
+
   it('publishes the fenaco tasks, profile, facts and benefits the JSON-LD leaves out', () => {
     const listing = {
       id: 'volg-fenaco-stable', companyKey: 'volg-fenaco', url: pageOf('fenaco-generic').url,

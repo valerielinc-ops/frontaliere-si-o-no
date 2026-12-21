@@ -681,7 +681,7 @@ export function restoreSecoRecoveryRoutes(job, previous, archived) {
       setExpiredRouteCanton(restored, locale, slug, canton);
     }
   }
-  const historyOptions = { preserveAllExpiredRoutes: true, skipSelfCanonical: true };
+  const historyOptions = { preserveAllExpiredRoutes: true };
   const sameResolvedRouteClaims = (left, right) => {
     const key = (claim) => `${claim.locale}\u0000${claim.slug}\u0000${claim.path}`;
     const leftClaims = jobDetailOwnershipRouteClaimsFor(left, { expired: true });
