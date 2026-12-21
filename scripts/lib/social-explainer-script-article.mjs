@@ -546,7 +546,10 @@ export function withHook(script, hooks, index) {
 export async function reviewMeaning({ script, source, hooks, hookChoice, slug, round, verify, prompt, budget, when = null, log = () => {} }) {
   if (typeof verify !== 'function') throw new ExplainerScriptError('controllo del senso non configurato: il video non si produce senza');
   const claims = extractClaims(script);
-  const messages = buildMeaningMessages({ prompt, source, claims, hooks, script, when });
+  const reviewPrompt = script.searchKeywordSource
+    ? `${prompt}\n\nVerifica domande e risposte del quiz contro la fonte. La keyword è un tema, quindi non costituisce prova di alcuna affermazione.`
+    : prompt;
+  const messages = buildMeaningMessages({ prompt: reviewPrompt, source, claims, hooks, script, when });
   let parsed;
   let reason = '';
   for (let attempt = 0; attempt <= MAX_REVIEW_RETRIES; attempt += 1) {

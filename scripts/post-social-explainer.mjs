@@ -165,6 +165,7 @@ function readSupersededArticles(file, todayIso, log) {
 
 /** Real dependencies of the run. */
 export function createDeps({ day, outRoot, env = process.env, log = console.log, root = ROOT, allowFixtureVoice = false } = {}) {
+  const discovery = env.SOCIAL_EXPLAINER_SEARCH_MODE === 'on';
   const recordDir = path.join(root, 'data', 'social-explainer');
   const supersededFile = path.join(recordDir, 'superseded-articles.json');
   const ledger = (channel) => loadLedger(ledgerPathFor(root, channel));
@@ -196,9 +197,9 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
       if (attempts) writeFileSync(path.join(outDir, 'attempts.json'), `${JSON.stringify(attempts, null, 2)}\n`);
       if (meaning) writeFileSync(path.join(outDir, 'meaning.json'), `${JSON.stringify(meaning, null, 2)}\n`);
     },
-    discovery: true,
+    discovery,
     article: {
-      topSearchQuery,
+      ...(discovery ? { topSearchQuery } : {}),
       prompt: loadArticlePrompt(),
       candidates: async (reportDay) => {
         const report = await rows(reportDay);

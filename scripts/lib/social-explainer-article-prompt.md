@@ -11,8 +11,6 @@ Puoi dire solo ciò che la FONTE dice. Ogni numero, data, percentuale, importo, 
 - Il giorno di OGGI e la data di pubblicazione dell'articolo sono scritti sopra la FONTE. Non raccontare come presente o futuro una scadenza, una consultazione o un evento la cui data è già passata a OGGI («termina il 9 ottobre» detto a dicembre è falso): il controllo boccia il copione. Le date di una legge che vale ancora («dal 17 luglio 2023», «dal 1 gennaio 2026») vanno bene.
 - `say` e `show` dicono la stessa cosa: se la voce dice «450 franchi», la card mostra 450 CHF, non un altro numero.
 
-Se trovi l’indicazione MODALITÀ RICERCA, segui le sue regole per domanda, gancio, invito e hashtag.
-
 ## Passo 1 — tre ganci, prima del copione
 Scrivi PRIMA tre ganci diversi (campo `hooks`), poi scegli il più forte (`hookChoice`: 0, 1 o 2). Il codice copia il gancio scelto nel parlato della prima scena. Ometti `say` nella scena `hook` e scrivi la seconda scena senza ripetere il gancio.
 Un buon gancio:

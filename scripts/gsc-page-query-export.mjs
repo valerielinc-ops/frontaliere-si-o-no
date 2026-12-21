@@ -46,7 +46,7 @@ function argFlag(name, fallback) {
   return hit ? hit.split('=').slice(1).join('=') : fallback;
 }
 
-async function getOAuthToken() {
+async function getOAuthToken({ quiet = false } = {}) {
   const id = process.env.GSC_CLIENT_ID;
   const secret = process.env.GSC_CLIENT_SECRET;
   const refresh = process.env.GSC_REFRESH_TOKEN;
@@ -62,14 +62,14 @@ async function getOAuthToken() {
     }),
   });
   if (!r.ok) {
-    console.error(`OAuth token refresh failed (${r.status})`);
+    if (!quiet) console.error(`OAuth token refresh failed (${r.status}): ${await r.text()}`);
     return null;
   }
   return (await r.json()).access_token;
 }
 
-async function getToken() {
-  const oauth = await getOAuthToken();
+async function getToken(options = {}) {
+  const oauth = await getOAuthToken(options);
   if (oauth) return oauth;
   const sa = await getServiceAccountToken([GSC_READONLY_SCOPE]);
   if (sa) return sa;
@@ -129,7 +129,7 @@ export async function topSearchQuery(pagePath, { now = new Date(), token, fetchI
   const endDate = shiftDay(gscDay(now), -2);
   const response = await fetchImpl(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SITE)}/searchAnalytics/query`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${token ?? await getToken()}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${token ?? await getToken({ quiet: true })}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       startDate: shiftDay(endDate, -27), endDate, type: 'web', dataState: 'final',
       dimensions: ['query'], aggregationType: 'byPage', rowLimit: 1,
