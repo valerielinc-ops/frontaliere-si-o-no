@@ -73,6 +73,7 @@ import {
   resolveJobCompany,
   resolveJobDescription,
   resolveJobLocation,
+  resolveMemberSocialCopy,
   resolveOrganizationUrn,
 } from './lib/linkedin-member-copy.mjs';
 import { fetchPageOg, uploadLinkedInImage } from './lib/linkedin-member-media.mjs';
@@ -275,7 +276,7 @@ async function main() {
     const excerpt =
       slot.kind === 'job' ? resolveJobDescription(job) : pageMeta.ogDescription;
 
-    const socialCopy = await selectSocialCopyForPublish({
+    const selectedCopy = await selectSocialCopyForPublish({
       pack: SOCIAL_COPY_PACK,
       channel: 'linkedin',
       kind: slot.kind,
@@ -284,6 +285,16 @@ async function main() {
       allowExperimentExposure: !dryRun,
       dryRun,
     });
+    const address = job?.jobLocation?.address;
+    const country = address?.addressCountry || '';
+    const canton = job?.canton || address?.addressRegion || '';
+    const socialCopy = resolveMemberSocialCopy(selectedCopy, { kind: slot.kind, location, canton, country, title, excerpt });
+    if (socialCopy !== selectedCopy) {
+      await releaseUnpublishedSocialCopyAssignmentBestEffort(selectedCopy, {
+        reason: 'LinkedIn copy geography not supported by the selected content',
+        onFailure: (err) => console.error(`⚠️  Could not release incompatible LinkedIn copy for ${pick.slug}: ${err.message}`),
+      });
+    }
     let reservedCopy = socialCopy;
     let deliveryAttempted = false;
     try {
@@ -301,7 +312,8 @@ async function main() {
       company,
       organizationUrn: resolveOrganizationUrn(job),
       location,
-      canton: job?.canton || '',
+      canton,
+      country,
       socialCopy,
     });
 

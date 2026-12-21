@@ -59,6 +59,7 @@ import {
   resolveJobCompany,
   resolveJobDescription,
   resolveJobLocation,
+  resolveMemberSocialCopy,
   resolveOrganizationUrn,
   stripViewCounts,
 } from '../scripts/lib/linkedin-member-copy.mjs';
@@ -479,6 +480,13 @@ describe('the two LinkedIn surfaces stay separate', () => {
     expect(memberCode).toContain('process.exitCode = 1');
   });
 
+  it('passes the structured country to both geography validation and commentary', () => {
+    expect(memberCode).toContain("const country = address?.addressCountry || '';");
+    expect(memberCode).toContain('resolveMemberSocialCopy(selectedCopy, { kind: slot.kind, location, canton, country, title, excerpt })');
+    expect(memberCode).toMatch(/canton,\s+country,\s+socialCopy,/);
+    expect(memberCode).toContain('releaseUnpublishedSocialCopyAssignmentBestEffort(selectedCopy,');
+  });
+
   it('the member poster delegates copy and the article card to the shared builders', () => {
     expect(memberCode).toContain('buildMemberCommentary');
     expect(memberCode).toContain('buildArticleContent');
@@ -646,6 +654,37 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     }
   });
 
+  it('falls back on the active pack job hook when Ticino is unsupported', () => {
+    // Literal observed in active pack 044a27e7adb3725e, not a mutable pack fixture.
+    const socialCopy = {
+      id: 'li-job-contesto', copyMode: 'codex',
+      hook: 'Per un ruolo in Ticino, leggi le mansioni insieme alla sede indicata.',
+      cta: 'Apri la descrizione della posizione.',
+    };
+    const job = { kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url, day: JOB_FIXTURE.dayA };
+    for (const geo of [{}, { location: 'Zurigo', canton: 'ZH' }, { country: 'CH' }]) {
+      expect(resolveMemberSocialCopy(socialCopy, geo)).toBeNull();
+      expect(buildMemberCommentary({ ...job, ...geo, socialCopy }))
+        .toBe(buildMemberCommentary({ ...job, ...geo }));
+    }
+    expect(buildMemberCommentary({ ...job, canton: 'TI', socialCopy })).toContain(socialCopy.hook);
+    const ctaOnly = { ...socialCopy, hook: 'Un ruolo da valutare', cta: 'Apri l’offerta in Ticino' };
+    expect(resolveMemberSocialCopy(ctaOnly, { canton: 'ZH', country: 'CH' })).toBeNull();
+    const neutral = { ...ctaOnly, cta: 'Apri l’offerta' };
+    expect(buildMemberCommentary({ ...job, socialCopy: neutral })).toContain(neutral.hook);
+  });
+
+  it('uses CH from the structured address without inventing a canton', () => {
+    const job = { jobLocation: { address: { addressCountry: 'CH' } } };
+    const text = buildMemberCommentary({
+      kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url,
+      location: resolveJobLocation(job), country: job.jobLocation.address.addressCountry,
+    });
+    expect(text.split('\n')[0]).toBe('Offerte di lavoro · Tecnico');
+    expect(text).toMatch(/lavoro in Svizzera/i);
+    expect(text.replaceAll(JOB_FIXTURE.url, '')).not.toMatch(/Ticino/i);
+  });
+
   it('missing company or location never blocks the post', () => {
     const text = buildMemberCommentary({
       kind: 'job',
@@ -778,6 +817,16 @@ describe('company mention + job field resolvers', () => {
     );
     expect(formatCompanyMention('EOC', '')).toBe('EOC');
     expect(formatCompanyMention('', 'urn:li:organization:1')).toBe('');
+  });
+
+  it('resolves article canton names only on complete normalized tokens', () => {
+    expect(inferArticleLocation({
+      title: 'Curiosità sulle professioni', path: '/articoli-frontaliere/curiosita-professioni/',
+    })).toBe('');
+    expect(inferArticleLocation({ title: 'Lavorare a Zürich' })).toBe('Zurigo');
+    expect(inferArticleLocation({ path: '/articoli-svizzera/guida-al-canton-uri/' })).toBe('Uri');
+    expect(inferArticleLocation({ path: '/articoli-svizzera/guida-a-san-gallo/' })).toBe('San Gallo');
+    expect(inferArticleLocation({ title: 'Ticino e Zurigo a confronto' })).toBe('');
   });
 
   it('reads company, location and description off a real job-shaped record', () => {

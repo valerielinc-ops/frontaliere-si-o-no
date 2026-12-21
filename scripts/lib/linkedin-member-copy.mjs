@@ -20,6 +20,12 @@ import {
   truncateBody,
 } from './social-post-utils.mjs';
 import { isGeneratedSocialCopyMode } from './social-copy-pack.mjs';
+import {
+  normalizeSwissCantonCode,
+  normalizeSwissTargetLocationText,
+  rescueSwissCityFromText,
+  sameSwissLocalityLabel,
+} from './target-swiss-locations.mjs';
 
 /** LinkedIn hard-rejects commentary over 3000 chars; stay under it. */
 export const COMMENTARY_MAX = 2900;
@@ -223,11 +229,8 @@ export function resolveJobDescription(job) {
 export function inferArticleLocation(pick = {}) {
   const explicit = String(pick.location || '').trim();
   if (explicit) return explicit;
-  const hay = `${pick.title || ''} ${pick.path || ''}`.toLowerCase();
-  for (const name of Object.values(CANTON_NAME_BY_CODE)) {
-    if (name && hay.includes(String(name).toLowerCase())) return name;
-  }
-  return '';
+  const matches = mentionedCantons(`${pick.title || ''} ${pick.path || ''}`);
+  return matches.size === 1 ? CANTON_NAME_BY_CODE[[...matches][0]] : '';
 }
 
 /**
@@ -283,16 +286,18 @@ export function buildMemberCommentary(opts = {}) {
   const url = String(opts.url || '').trim();
   const day = String(opts.day || '');
   const location = String(opts.location || '').trim();
-  const canton = String(opts.canton || '').trim();
+  const country = opts.country || '';
+  const canton = country && !isSwissCountry(country) ? '' : normalizeSwissCantonCode(opts.canton);
   const company = String(opts.company || '').trim();
   const companyMention = formatCompanyMention(company, opts.organizationUrn);
   const cantonName = Object.hasOwn(CANTON_NAME_BY_CODE, canton) ? CANTON_NAME_BY_CODE[canton] : '';
   const sourceExcerpt = stripViewCounts(String(opts.excerpt || '').trim());
-  const swiss = hasSwissLocation(canton, location) ||
+  const swiss = hasSwissLocation(canton, location, country) ||
     (kind === 'article' && /\bsvizzer[aoe]\b/i.test(`${title} ${sourceExcerpt}`));
   const excerpt = sourceExcerpt || fallbackExcerpt(kind, { location, title, swiss });
   const hashtags = buildMemberHashtags({ kind, title, location, canton, company, swiss });
-  const generatedCopy = isGeneratedSocialCopyMode(opts.socialCopy?.copyMode) ? opts.socialCopy : null;
+  const chosenCopy = resolveMemberSocialCopy(opts.socialCopy, { country, canton, location, swiss, title, excerpt: sourceExcerpt, kind });
+  const generatedCopy = isGeneratedSocialCopyMode(chosenCopy?.copyMode) ? chosenCopy : null;
   const context = { excerpt, location, url, companyMention, swiss };
   const [templateBlocks, templateCta] = kind === 'job'
     ? JOB_TEMPLATES[editorialIndex(day, JOB_ANGLES)](context)
@@ -426,11 +431,73 @@ const JOB_TEMPLATES = [
 
 // ── internals ────────────────────────────────────────────────
 
-function hasSwissLocation(canton, location) {
-  const parts = String(location || '').toLowerCase().split(',').map(part => part.trim().replace(/^canton\s+/, ''));
-  return Object.hasOwn(CANTON_NAME_BY_CODE, canton) ||
-    parts.some(part => /^(?:svizzera|schweiz|suisse|switzerland|svizra)$/.test(part)) ||
-    Object.values(CANTON_NAME_BY_CODE).some(name => parts.includes(name.toLowerCase()));
+const SWISS_COUNTRY = /^(?:ch|che|756|svizzera|schweiz|suisse|switzerland|svizra)$/;
+const COUNTRY_MENTIONS = {
+  IT: /\b(?:italia|italie|italy|italien)\b/,
+  FR: /\b(?:francia|france|frankreich)\b/,
+  DE: /\b(?:germania|allemagne|germany|deutschland)\b/,
+  AT: /\b(?:austria|autriche|osterreich)\b/,
+  LI: /\bliechtenstein\b/,
+};
+
+function isSwissCountry(country) {
+  return SWISS_COUNTRY.test(normalizeSwissTargetLocationText(country));
+}
+
+function hasSwissLocation(canton, location, country = '') {
+  if (country) return isSwissCountry(country);
+  const parts = String(location || '').split(',').map(part => part.trim().replace(/^canton\s+/i, ''));
+  return Boolean(normalizeSwissCantonCode(canton)) ||
+    parts.some(part => isSwissCountry(part) || (part.length > 2 && normalizeSwissCantonCode(part)));
+}
+
+function mentionedCantons(text) {
+  const words = normalizeSwissTargetLocationText(text).split(' ');
+  const cantons = new Set();
+  for (let start = 0; start < words.length; start++) {
+    for (let count = Math.min(4, words.length - start); count >= 1; count--) {
+      const phrase = words.slice(start, start + count).join(' ');
+      if (phrase.length <= 2) continue;
+      const canton = normalizeSwissCantonCode(phrase);
+      if (!canton) continue;
+      cantons.add(canton);
+      start += count - 1;
+      break;
+    }
+  }
+  return cantons;
+}
+
+/** Discard unsupported claims before creating tracking or storing an exposure. */
+export function resolveMemberSocialCopy(copy, {
+  location = '', canton = '', country = '', kind = 'job', title = '', excerpt = '',
+  swiss = hasSwissLocation(canton, location, country),
+} = {}) {
+  if (!isGeneratedSocialCopyMode(copy?.copyMode)) return copy;
+  const evidence = kind === 'article' ? `${title} ${excerpt} ${location}` : location;
+  const provenCantons = mentionedCantons(evidence);
+  const cantonCode = normalizeSwissCantonCode(canton);
+  if (cantonCode) provenCantons.add(cantonCode);
+  const evidenceText = normalizeSwissTargetLocationText(evidence);
+
+  for (const block of [copy.hook, copy.cta]) {
+    const text = String(block || '').replace(/\bFrontaliere Ticino\b/g, '');
+    const folded = normalizeSwissTargetLocationText(text);
+    if (/\b(?:svizzer[aoe]|switzerland|schweiz|suisse|svizra)\b/.test(folded) &&
+      !(swiss || (kind === 'article' && /\bsvizzer[aoe]\b/.test(evidenceText)))) return null;
+    if (Object.entries(COUNTRY_MENTIONS).some(([code, pattern]) =>
+      pattern.test(folded) && String(country).trim().toUpperCase() !== code && !pattern.test(evidenceText))) return null;
+    if ([...mentionedCantons(text)].some(code =>
+      (kind === 'job' && country && !isSwissCountry(country)) || !provenCantons.has(code))) return null;
+
+    const locality = rescueSwissCityFromText(text, { foreignContext: true });
+    const normalizedLocality = normalizeSwissTargetLocationText(locality);
+    if (normalizedLocality && kind === 'job' && country && !isSwissCountry(country)) return null;
+    if (normalizedLocality && !normalizeSwissCantonCode(locality) &&
+      !(` ${evidenceText} `).includes(` ${normalizedLocality} `) &&
+      !(location && sameSwissLocalityLabel(location, locality, cantonCode))) return null;
+  }
+  return copy;
 }
 
 function articleLocationNote(location) {
