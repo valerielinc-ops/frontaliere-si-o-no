@@ -73,7 +73,7 @@ export async function publishVideo({
   }
   const manifest = await select(seen);
   if (!manifest) return { outcome: 'no-fresh-video' };
-  const caption = videoCaption(platform, manifest, aiLabelMode);
+  const caption = adapter.caption ? adapter.caption(manifest, aiLabelMode) : videoCaption(platform, manifest, aiLabelMode);
   const bytes = await download(manifest.video);
   const candidate = { mode, sha256: manifest.video.sha256, day: manifest.slotDay, kind: manifest.kind, startedAt: nowIso };
 
