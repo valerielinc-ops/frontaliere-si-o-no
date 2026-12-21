@@ -57,13 +57,16 @@ except BlockingIOError:
         pass
     sys.exit(75)
 
+def reject_non_json_constant(_constant):
+    raise ValueError('Invalid JSON constant')
+
 def read_private_json(name):
     handle = os.open(os.path.join(directory, name), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     with os.fdopen(handle, encoding='utf-8') as stream:
         info = os.fstat(stream.fileno())
         if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o600:
             return {}
-        value = json.load(stream)
+        value = json.load(stream, parse_constant=reject_non_json_constant)
         return value if isinstance(value, dict) else {}
 
 if mode != '--dry-run':

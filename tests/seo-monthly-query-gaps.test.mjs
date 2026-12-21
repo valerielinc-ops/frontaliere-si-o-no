@@ -365,7 +365,9 @@ test('the local launcher skips network work for a complete month, sanitizes fail
   const statusPath = join(state, 'status-scheduled.txt');
   const complete = 'complete 2026-12-25T08:00:00Z\n';
   await writeFile(statusPath, complete);
-  await writeFile(join(state, month + '.json'), JSON.stringify({ month, status: 'ok', runCreatedAt: timestamp }), { mode: 0o600 });
+  const reportPath = join(state, month + '.json');
+  const report = { month, status: 'ok', runCreatedAt: timestamp };
+  await writeFile(reportPath, JSON.stringify(report), { mode: 0o600 });
   const receiptPath = join(state, month + '-ricevuta.json');
   await writeFile(receiptPath, JSON.stringify({ month, timestamp, commentId: '42' }), { mode: 0o600 });
   await run();
@@ -373,6 +375,17 @@ test('the local launcher skips network work for a complete month, sanitizes fail
   assert.equal(await readFile(statusPath, 'utf8'), complete);
   await assert.rejects(run('--dry-run', '2026-12-26'), error => error.code === 4 && !error.stdout && !error.stderr);
   assert.equal(await readFile(statusPath, 'utf8'), complete);
+  for (const invalid of ['NaN', 'Infinity', '-Infinity']) {
+    await writeFile(reportPath, JSON.stringify({ ...report, pages: ['CONSTANT'] }).replace('"CONSTANT"', invalid));
+    await assert.rejects(run(), error => error.code === 4 && !error.stdout && !error.stderr);
+    assert.match(await readFile(statusPath, 'utf8'), /^retryable_runner /);
+  }
+  await writeFile(reportPath, JSON.stringify(report));
+  for (const commentId of [42, true]) {
+    await writeFile(receiptPath, JSON.stringify({ month, timestamp, commentId }));
+    await assert.rejects(run(), error => error.code === 4 && !error.stdout && !error.stderr);
+  }
+  await writeFile(receiptPath, JSON.stringify({ month, timestamp, commentId: '42' }));
   await chmod(receiptPath, 0o644);
   await assert.rejects(run(), error => error.code === 4 && !error.stdout && !error.stderr);
 });
