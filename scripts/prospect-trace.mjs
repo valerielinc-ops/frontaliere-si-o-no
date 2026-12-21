@@ -54,6 +54,7 @@ import {
 } from './lib/prospector/config.mjs';
 import { assertKnownFlags } from './lib/prospector/cli-flags.mjs';
 import { parseTraceLimit, prioritizeTraceCandidates } from './lib/prospector/trace-priority.mjs';
+import { createAttemptObserver, traceAttemptOutcome } from './lib/prospector/attempt-telemetry.mjs';
 import { applicationDomainHints, attributableTraceHosts, indexApplicationHostOwners, planApplicationTenantPrepass, traceWithApplicationTenant } from './lib/prospector/trace-candidate.mjs';
 import { createPersistentGooglePlacesBudget } from './lib/google-places-budget.mjs';
 import {
@@ -139,7 +140,8 @@ console.log(`in coda: ${queue.length} candidati (di ${byStatus(store, 'new').len
 // A bounded prepass uses the EXPAND probe and the existing TRACE batch.
 const tenantPrepass = planApplicationTenantPrepass(queue, Object.values(store.candidates), registry, employerRegistry);
 const coverage = tenantPrepass.selected.size ? loadCoverage() : null;
-const results = await mapPool(queue, CONCURRENCY, (c) => traceWithApplicationTenant(c, {
+const observeTrace = createAttemptObserver('trace', appendLedger, { dryRun });
+const results = await mapPool(queue, CONCURRENCY, (c) => observeTrace(() => traceWithApplicationTenant(c, {
   resolveDomain: (input, options) => employerResolve(c, input, options),
   applicationTenant: tenantPrepass.selected.get(c.key)?.tenant,
   inheritedApplicationTenant: tenantPrepass.selected.get(c.key)?.inherited,
@@ -151,7 +153,7 @@ const results = await mapPool(queue, CONCURRENCY, (c) => traceWithApplicationTen
   },
   knownDomainOwners,
   applyDomainHints: applicationDomainHints(c, applicationHostOwners, registry),
-}));
+}), traceAttemptOutcome));
 
 let traced = 0;
 let applicationDomainsVerified = 0;

@@ -48,7 +48,7 @@ const movers = {
 };
 
 function cell(avg: number, samples = 10) {
-  return { min: avg - 2, avg, max: avg + 2, samples };
+  return { min: avg - 2, avg, max: avg + 2, samples, waitQuality: 'live' };
 }
 
 function makeHours(avg: number, samples = 10): Array<ReturnType<typeof cell> | null> {

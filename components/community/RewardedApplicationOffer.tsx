@@ -244,6 +244,7 @@ export interface RewardedApplicationOfferProps {
   /** Price-message arm used by the paid choice before the Offerwall. */
   priceVariant?: AssistedApplicationPriceVariant;
   priceExperimentActive?: boolean;
+  priceExperimentReady?: boolean;
   /** Real job metadata, formatted by JobBoard and shared across all arms. */
   jobDetails?: AssistedApplicationJobDetails;
   /**
@@ -324,6 +325,7 @@ export default function RewardedApplicationOffer({
   layoutExperimentActive = false,
   priceVariant = 'control',
   priceExperimentActive = false,
+  priceExperimentReady = true,
   jobDetails,
   onContinue,
   onUnavailable,
@@ -1318,6 +1320,7 @@ export default function RewardedApplicationOffer({
         layoutExperimentActive={choice.unifiedCheckout ? false : layoutExperimentActive}
         priceVariant={priceVariant}
         priceExperimentActive={priceExperimentActive}
+        priceExperimentReady={priceExperimentReady}
         jobDetails={jobDetails}
         variant="rewarded_ad"
         trigger={choice.unifiedCheckout ? OFFERWALL_FIRST_UNIFIED_TRIGGER : CHOICE_TRIGGER}

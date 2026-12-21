@@ -31,6 +31,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isAttestedWaitCell } from './lib/border-wait-ranking.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -106,7 +107,7 @@ function main() {
     return;
   }
 
-  /** @type {Record<string, { morning: number[]; evening: number[] }>} */
+  /** @type {Record<string, { morning: { avg: number; samples: number }[]; evening: { avg: number; samples: number }[] }>} */
   const acc = {};
   for (const f of files) {
     const raw = fs.readFileSync(path.join(HISTORY_DIR, f), 'utf-8');
@@ -123,25 +124,25 @@ function main() {
       const bucket = acc[slug] || { morning: [], evening: [] };
       for (const h of MORNING_HOURS) {
         const cell = hours[h];
-        if (cell && typeof cell.avg === 'number') bucket.morning.push(cell.avg);
+        if (isAttestedWaitCell(cell)) bucket.morning.push(cell);
       }
       for (const h of EVENING_HOURS) {
         const cell = hours[h];
-        if (cell && typeof cell.avg === 'number') bucket.evening.push(cell.avg);
+        if (isAttestedWaitCell(cell)) bucket.evening.push(cell);
       }
       acc[slug] = bucket;
     }
   }
 
-  /** @type {Record<string, { morning: string; evening: string }>} */
+  /** @type {Record<string, { morning?: string; morningSamples?: number; evening?: string; eveningSamples?: number }>} */
   const out = {};
   for (const [slug, { morning, evening }] of Object.entries(acc)) {
-    const m = formatRange(rangeFor(morning));
-    const e = formatRange(rangeFor(evening));
+    const m = formatRange(rangeFor(morning.map((cell) => cell.avg)));
+    const e = formatRange(rangeFor(evening.map((cell) => cell.avg)));
     if (m === null && e === null) continue;
     out[slug] = {
-      ...(m !== null ? { morning: m } : {}),
-      ...(e !== null ? { evening: e } : {}),
+      ...(m !== null ? { morning: m, morningSamples: morning.reduce((n, cell) => n + cell.samples, 0) } : {}),
+      ...(e !== null ? { evening: e, eveningSamples: evening.reduce((n, cell) => n + cell.samples, 0) } : {}),
     };
   }
 

@@ -281,17 +281,18 @@ const MorningDashboard: React.FC = () => {
  return openCrossings
  .map(bc => {
  const live = traffic.find(t => t.crossingName === bc.name);
+ const waitMinutes = effectiveTrafficWaitMinutes(live, currentTime.getTime());
  return {
  name: bc.name,
  foreignSide: bc.foreignSide,
- waitMinutes: effectiveTrafficWaitMinutes(live),
- status: live?.status,
+ waitMinutes,
+ status: waitMinutes === null ? undefined : live?.status,
  type: bc.type,
  };
  })
  .sort((a, b) => (a.waitMinutes ?? Infinity) - (b.waitMinutes ?? Infinity))
  .slice(0, 5);
- }, [traffic]);
+ }, [traffic, currentTime]);
 
  const handleRefresh = useCallback(() => {
  refreshWeather();

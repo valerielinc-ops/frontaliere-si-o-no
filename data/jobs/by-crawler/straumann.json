@@ -5,10 +5,10 @@
   "jobs": [
     {
       "id": "straumann-5f31e06a741e",
-      "slug": "apu-manager-straumann-ch",
+      "slug": "responsabile-apu-straumann-villeret",
       "slugByLocale": {
         "fr": "apu-manager-straumann-ch",
-        "it": "apu-manager-straumann-ch",
+        "it": "responsabile-apu-straumann-villeret",
         "en": "apu-manager-straumann-ch",
         "de": "apu-manager-straumann-ch"
       },
@@ -73,7 +73,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:49:55.844Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:49:55.844Z"
+      "firstSeenAt": "2026-12-21T10:49:55.844Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apu-manager-straumann-ch"
+        ]
+      }
     },
     {
       "id": "straumann-dae1f864032e",

@@ -3650,11 +3650,11 @@
     },
     {
       "id": "etat-de-vaud-6314",
-      "slug": "responsable-juridique-etat-de-vaud-lausanne",
+      "slug": "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-lausanne-3784b3",
       "slugByLocale": {
         "fr": "responsable-juridique-etat-de-vaud-lausanne",
-        "it": "responsable-juridique-etat-de-vaud-lausanne",
-        "en": "responsable-juridique-etat-de-vaud-lausanne",
+        "it": "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-lausanne-3784b3",
+        "en": "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "de": "responsable-juridique-etat-de-vaud-lausanne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
@@ -3717,16 +3717,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:51:48.014Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:51:48.014Z"
+      "firstSeenAt": "2026-12-21T10:51:48.014Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-juridique-etat-de-vaud-lausanne"
+        ],
+        "en": [
+          "responsable-juridique-etat-de-vaud-lausanne"
+        ]
+      }
     },
     {
       "id": "etat-de-vaud-6311",
-      "slug": "exploitant-e-technique-des-batiments-etat-de-vaud-lausanne",
+      "slug": "operatore-tecnico-degli-edifici-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
         "fr": "exploitant-e-technique-des-batiments-etat-de-vaud-lausanne",
-        "it": "exploitant-e-technique-des-batiments-etat-de-vaud-lausanne",
-        "en": "exploitant-e-technique-des-batiments-etat-de-vaud-lausanne",
-        "de": "exploitant-e-technique-des-batiments-etat-de-vaud-lausanne"
+        "it": "operatore-tecnico-degli-edifici-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "en": "technical-operator-of-buildings-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "de": "technischer-betreiber-von-gebauden-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3788,14 +3796,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:51:47.682Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:51:47.682Z"
+      "firstSeenAt": "2026-12-21T10:51:47.682Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "exploitant-e-technique-des-batiments-etat-de-vaud-lausanne"
+        ],
+        "en": [
+          "exploitant-e-technique-des-batiments-etat-de-vaud-lausanne"
+        ],
+        "de": [
+          "exploitant-e-technique-des-batiments-etat-de-vaud-lausanne"
+        ]
+      }
     },
     {
       "id": "etat-de-vaud-6310",
-      "slug": "charge-e-de-missions-juridiques-et-strategiques-etat-de-vaud-lausanne",
+      "slug": "responsabile-delle-missioni-legali-e-strategiche-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
         "fr": "charge-e-de-missions-juridiques-et-strategiques-etat-de-vaud-lausanne",
-        "it": "charge-e-de-missions-juridiques-et-strategiques-etat-de-vaud-lausanne",
+        "it": "responsabile-delle-missioni-legali-e-strategiche-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "en": "charge-e-de-missions-juridiques-et-strategiques-etat-de-vaud-lausanne",
         "de": "charge-e-de-missions-juridiques-et-strategiques-etat-de-vaud-lausanne"
       },
@@ -3859,15 +3878,20 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:51:47.364Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-26T21:43:50.686Z"
+      "firstSeenAt": "2026-10-26T21:43:50.686Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-e-de-missions-juridiques-et-strategiques-etat-de-vaud-lausanne"
+        ]
+      }
     },
     {
       "id": "etat-de-vaud-6309",
-      "slug": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-cully",
+      "slug": "specialist-case-manager-giustizia-etat-de-vaud-administration-cantonale-vaudoise-cully",
       "slugByLocale": {
         "fr": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-cully",
-        "it": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-cully",
-        "en": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-cully",
+        "it": "specialist-case-manager-giustizia-etat-de-vaud-administration-cantonale-vaudoise-cully",
+        "en": "specialist-case-manager-judicial-etat-de-vaud-administration-cantonale-vaudoise-cully",
         "de": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-cully"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
@@ -3916,11 +3940,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-cully",
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-cully"
+        ],
+        "en": [
           "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-cully"
         ]
       },
       "previousSlugs": [
-        "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-cully"
+        "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-cully",
+        "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-cully"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -3942,12 +3971,12 @@
     },
     {
       "id": "etat-de-vaud-6307",
-      "slug": "responsable-d-atelier-patisserie-etat-de-vaud-orbe",
+      "slug": "pasticceria-direttore-etat-de-vaud-administration-cantonale-vaudoise-orbe",
       "slugByLocale": {
         "fr": "responsable-d-atelier-patisserie-etat-de-vaud-orbe",
-        "it": "responsable-d-atelier-patisserie-etat-de-vaud-orbe",
-        "en": "responsable-d-atelier-patisserie-etat-de-vaud-orbe",
-        "de": "responsable-d-atelier-patisserie-etat-de-vaud-orbe"
+        "it": "pasticceria-direttore-etat-de-vaud-administration-cantonale-vaudoise-orbe",
+        "en": "pastry-shop-manager-etat-de-vaud-administration-cantonale-vaudoise-orbe",
+        "de": "konditor-etat-de-vaud-administration-cantonale-vaudoise-orbe"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -4009,7 +4038,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:51:46.594Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:51:46.594Z"
+      "firstSeenAt": "2026-12-21T10:51:46.594Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-d-atelier-patisserie-etat-de-vaud-orbe"
+        ],
+        "en": [
+          "responsable-d-atelier-patisserie-etat-de-vaud-orbe"
+        ],
+        "de": [
+          "responsable-d-atelier-patisserie-etat-de-vaud-orbe"
+        ]
+      }
     },
     {
       "id": "etat-de-vaud-6293",
@@ -4092,10 +4132,10 @@
     },
     {
       "id": "etat-de-vaud-6280",
-      "slug": "charge-e-des-ressources-humaines-etat-de-vaud-renens-vd",
+      "slug": "responsabile-delle-risorse-umane-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
       "slugByLocale": {
         "fr": "charge-e-des-ressources-humaines-etat-de-vaud-renens-vd",
-        "it": "charge-e-des-ressources-humaines-etat-de-vaud-renens-vd",
+        "it": "responsabile-delle-risorse-umane-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
         "en": "charge-e-des-ressources-humaines-etat-de-vaud-renens-vd",
         "de": "charge-e-des-ressources-humaines-etat-de-vaud-renens-vd"
       },
@@ -4162,7 +4202,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:51:45.912Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-05T11:43:20.041Z"
+      "firstSeenAt": "2026-07-05T11:43:20.041Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-e-des-ressources-humaines-etat-de-vaud-renens-vd"
+        ]
+      }
     },
     {
       "id": "etat-de-vaud-6211",

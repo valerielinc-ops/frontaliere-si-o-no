@@ -21,6 +21,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createAttemptObserver } from './lib/prospector/attempt-telemetry.mjs';
 import {
   loadCandidates,
   saveCandidates,
@@ -190,23 +191,23 @@ function permanentApplicationPatch(synthesis, only = false) {
   };
 }
 
+const observeSynthesis = createAttemptObserver('synthesize', appendLedger, { dryRun });
 for (const c of queue) {
-  if (!dryRun) {
-    appendLedger({
-      eventType: 'synthesis_attempt_started',
-      key: c.key,
-      sources: Array.isArray(c.sources) ? [...new Set(c.sources)].sort() : [],
-      at: new Date().toISOString(),
-    });
-  }
-
   // Un datore rotto non deve affondare lo stadio. Il loop visita migliaia di
   // siti di sconosciuti e uno malformato ci sara' sempre: in produzione e'
   // bastato un `%E9` Latin-1 in un link perche' `URIError: URI malformed`
   // uccidesse l'intera sintesi, buttando via anche i candidati gia' riusciti.
   let synth;
   try {
-    synth = await synthesizeSpec(c);
+    synth = await observeSynthesis(
+      (attempt) => attempt ? synthesizeSpec(c, { attempt }) : synthesizeSpec(c),
+      (value) => value.spec ? { category: 'success', httpStatus: null } : undefined,
+      dryRun ? undefined : {
+        eventType: 'synthesis_attempt_started',
+        key: c.key,
+        sources: Array.isArray(c.sources) ? [...new Set(c.sources)].sort() : [],
+      },
+    );
   } catch (err) {
     refused++;
     // Un URIError/parse su input malformato e' rumore atteso del loop (vedi

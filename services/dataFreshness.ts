@@ -1,3 +1,4 @@
+import { BORDER_READING_MAX_AGE_MS } from '../functions/src/borderWaitQuality.js';
 import { sourceDateIso } from '../packages/articles/engine/shared/sourceDates';
 export { sourceDateIso } from '../packages/articles/engine/shared/sourceDates';
 
@@ -12,7 +13,7 @@ export function formatSourceDate(value: string | null | undefined, locale: strin
   }).format(new Date(iso));
 }
 
-export const BORDER_READING_MAX_AGE_MS = 2 * 60 * 60 * 1000;
+export { BORDER_READING_MAX_AGE_MS } from '../functions/src/borderWaitQuality.js';
 
 export function borderReadingState(value?: string | null, now = new Date()): 'live' | 'stale' | 'unavailable' {
   const iso = sourceDateIso(value, now);

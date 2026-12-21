@@ -41,6 +41,7 @@ import {
 } from '../scripts/lib/social-explainer-script-job.mjs';
 import { VIDEO_LIMITS, scriptEnvelope, scriptWordCount, validateScriptStructure } from '../scripts/lib/social-explainer-script.mjs';
 import { firstWords, shortJobRole } from '../scripts/lib/social-explainer-speech.mjs';
+import { validateExplainerScript } from '../scripts/social-video/lib/script-schema.mjs';
 
 // ───────────────────────── article ─────────────────────────
 
@@ -318,6 +319,20 @@ describe('meaning check in the article loop', () => {
     expect(result.meaning.claims.every((c: { verdetto: string; citazione: string }) => c.verdetto === 'sostenuta' && c.citazione)).toBe(true);
     expect(result.meaning.modelCalls).toBe(2);
     expect(result.attempts[0].meaning.hooks).toHaveLength(3);
+  });
+
+  it.each([
+    ['titolo breve', source.title, source.title],
+    ['titolo lungo', 'Guida al rinnovo del permesso per chi lavora in Ticino prossimamente', 'Guida al rinnovo del permesso per chi lavora in Ticino…'],
+    ['titolo Unicode al limite', '𠮷'.repeat(57), '𠮷'.repeat(57)],
+    ['titolo Unicode senza spazi', '𠮷'.repeat(70), '𠮷'.repeat(56) + '…'],
+  ])('emette una fonte valida per il kit con %s', async (_case, title, expected) => {
+    const result = await run(fakeReviewer(source).verify, undefined, {
+      fetchSource: async () => ({ ...source, title }),
+    });
+    expect(result.script.sourceUrl).toBe('https://frontaliereticino.ch/articoli-frontaliere/alfa/');
+    expect(result.script.sourceLabel).toBe(`frontaliereticino.ch · ${expected}`);
+    expect(validateExplainerScript(result.script).errors).toEqual([]);
   });
 
   it('the reviewer is a separate call from the writer\'s, and the writer\'s call never carries the verdicts of another script', async () => {
@@ -672,7 +687,7 @@ describe('job script', () => {
     }
   });
 
-  it('every day of the rotation stays inside the story limit (at most 145 spoken words, one config file)', () => {
+  it('every day of the rotation stays inside the story limit (at most 135 spoken words, one config file)', () => {
     for (const viewsSource of ['ga4-yesterday', 'popularity']) {
       for (let d = 1; d <= 30; d += 1) {
         const day = `2026-11-${String(d).padStart(2, '0')}`;
@@ -710,7 +725,7 @@ const WORKING_DAYS = ['2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15', '2
 const WEEKEND = ['2026-12-12', '2026-12-13'];
 
 /** A history directory: each crossing is `{ utcHour: [avg, max] }`, one reading per day. */
-function historyDir(crossings: Record<string, Record<number, [number, number]>>, { samples = 1, days = [...WORKING_DAYS, ...WEEKEND], weekend = { avg: 40, max: 60 } } = {}) {
+function historyDir(crossings: Record<string, Record<number, [number, number]>>, { samples = 1, days = [...WORKING_DAYS, ...WEEKEND], weekend = { avg: 40, max: 60 }, attested = true } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'border-hours-'));
   for (const day of days) {
     const perCrossing: Record<string, unknown[]> = {};
@@ -719,7 +734,7 @@ function historyDir(crossings: Record<string, Record<number, [number, number]>>,
         if (!hours[h]) return null;
         const isWeekend = WEEKEND.includes(day);
         const [avg, max] = isWeekend ? [weekend.avg, weekend.max] : hours[h];
-        return { min: 0, avg, max, samples };
+        return { min: 0, avg, max, samples, ...(attested ? { waitQuality: 'live' } : {}) };
       });
     }
     fs.writeFileSync(path.join(dir, `${day}.json`), JSON.stringify({ date: day, perCrossing }));
@@ -763,7 +778,7 @@ describe('border hours: UTC history → Zurich working hours', () => {
     // a peak at 08:00 local every working day: UTC 6 before the change, UTC 7 after; the doubled 02:00 of the Sunday
     // (and everything else that Sunday) is weekend and never counts
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'border-dst-'));
-    const cell = (avg: number) => ({ min: 0, avg, max: avg + 2, samples: 3 });
+    const cell = (avg: number) => ({ min: 0, avg, max: avg + 2, samples: 3, waitQuality: 'live' });
     const day = (date: string, cells: Record<number, number>) => {
       const hours = Array.from({ length: 24 }, (_, h) => (cells[h] === undefined ? null : cell(cells[h])));
       fs.writeFileSync(path.join(dir, `${date}.json`), JSON.stringify({ date, perCrossing: { gaggiolo: hours } }));
@@ -793,6 +808,13 @@ describe('border hours: UTC history → Zurich working hours', () => {
   it('drops a cell with too few readings', () => {
     const sparse = historyDir({ gaggiolo: { 7: [9, 12] } }, { days: ['2026-12-10', '2026-12-11'] });
     expect(buildHourlyRanking({ historyDir: sparse, todayIso: '2026-12-17' })).toEqual([]);
+  });
+
+  it('withholds the border script when only legacy readings are available', () => {
+    const hourly = rank(historyDir(BUSY_WEEK, { attested: false }));
+    expect(hourly).toEqual([]);
+    expect(isCalmWeek(hourly)).toBe(false);
+    expect(() => buildBorderScript(input(hourly))).toThrow(/almeno 3 valichi/);
   });
 
   it('describes the peak as a window and picks the nearest calm hour as the comparison', () => {

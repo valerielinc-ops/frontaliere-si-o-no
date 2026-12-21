@@ -1820,12 +1820,12 @@
     },
     {
       "id": "empa-d3c04d64cdbd",
-      "slug": "postdoc-in-the-synthesis-of-electrocaloric-materials-empa-dubendorf",
+      "slug": "postdoc-nella-sintesi-dei-materiali-elettrocalorici-empa-dubendorf",
       "slugByLocale": {
         "en": "postdoc-in-the-synthesis-of-electrocaloric-materials-empa-dubendorf",
-        "it": "postdoc-in-the-synthesis-of-electrocaloric-materials-empa-dubendorf",
-        "de": "postdoc-in-the-synthesis-of-electrocaloric-materials-empa-dubendorf",
-        "fr": "postdoc-in-the-synthesis-of-electrocaloric-materials-empa-dubendorf"
+        "it": "postdoc-nella-sintesi-dei-materiali-elettrocalorici-empa-dubendorf",
+        "de": "postdoc-bei-der-synthese-elektrokalorischer-materialien-empa-dubendorf",
+        "fr": "postdoc-dans-la-synthese-des-materiaux-electrocaloriques-empa-dubendorf"
       },
       "company": "Empa",
       "companyKey": "empa",
@@ -1889,7 +1889,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T10:55:04.107Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:55:04.107Z"
+      "firstSeenAt": "2026-12-21T10:55:04.107Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoc-in-the-synthesis-of-electrocaloric-materials-empa-dubendorf"
+        ],
+        "de": [
+          "postdoc-in-the-synthesis-of-electrocaloric-materials-empa-dubendorf"
+        ],
+        "fr": [
+          "postdoc-in-the-synthesis-of-electrocaloric-materials-empa-dubendorf"
+        ]
+      }
     }
   ]
 }

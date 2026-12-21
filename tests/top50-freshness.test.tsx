@@ -11,7 +11,7 @@ const daysAgo = (n: number) => new Date(today.getTime() - n * 86400000).toISOStr
 const observedAt = daysAgo(2);
 const current: BorderWaitCurrent = {
   updatedAt: daysAgo(1),
-  perCrossing: { 'chiasso-brogeda': { waitTimeMinutes: 9, source: 'tomtom', lastUpdate: observedAt } },
+  perCrossing: { 'chiasso-brogeda': { waitTimeMinutes: 9, waitQuality: 'live', crossingProvider: 'tomtom', source: 'tomtom', lastUpdate: observedAt } },
 };
 const borderPages = generateBorderWaitPages({ current, today });
 const premiumDataset: HealthPremiumsDataset = {
@@ -26,7 +26,7 @@ const webpage = (html: string) => [...parse(html).querySelectorAll('script[type=
   .map((s) => JSON.parse(s.textContent!)).flatMap((s) => s['@graph'] ?? [s]).find((s) => s['@type'] === 'WebPage');
 
 function doc(slug: string, lastUpdate: string, source = 'here') {
-  return { name: `trafficCurrent/${slug}`, fields: { waitTimeMinutes: { integerValue: '3' }, totalCrossingMinutes: { integerValue: '3' }, source: { stringValue: source }, lastUpdate: { timestampValue: lastUpdate } } };
+  return { name: `trafficCurrent/${slug}`, fields: { waitTimeMinutes: { integerValue: '3' }, totalCrossingMinutes: { integerValue: '3' }, source: { stringValue: source }, crossingProvider: { stringValue: source }, waitQuality: { stringValue: 'live' }, lastUpdate: { timestampValue: lastUpdate } } };
 }
 async function hydrate(documents: ReturnType<typeof doc>[], locale = 'it') {
   document.documentElement.lang = locale;

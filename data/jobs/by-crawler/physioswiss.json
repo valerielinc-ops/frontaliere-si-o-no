@@ -20489,12 +20489,12 @@
     },
     {
       "id": "physioswiss-6bd6a20e3276",
-      "slug": "wir-suchen-dich-physiotherapeutin-20-80-physio-swiss-basel",
+      "slug": "ti-stiamo-cercando-fisioterapista-20-80-physio-swiss-4051-basel",
       "slugByLocale": {
         "de": "wir-suchen-dich-physiotherapeutin-20-80-4051-basel-physioswiss-ch",
-        "it": "wir-suchen-dich-physiotherapeutin-20-80-physio-swiss-basel",
-        "en": "wir-suchen-dich-physiotherapeutin-20-80-physio-swiss-basel",
-        "fr": "wir-suchen-dich-physiotherapeutin-20-80-physio-swiss-basel"
+        "it": "ti-stiamo-cercando-fisioterapista-20-80-physio-swiss-4051-basel",
+        "en": "we-are-looking-for-you-physiotherapist-20-80-physio-swiss-4051-basel",
+        "fr": "nous-vous-recherchons-physiotherapeute-20-80-physio-swiss-4051-basel"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -20541,11 +20541,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "wir-suchen-dich-physiotherapeutin-20-80-4051-basel-physioswiss-ch"
+          "wir-suchen-dich-physiotherapeutin-20-80-4051-basel-physioswiss-ch",
+          "wir-suchen-dich-physiotherapeutin-20-80-physio-swiss-basel"
+        ],
+        "en": [
+          "wir-suchen-dich-physiotherapeutin-20-80-physio-swiss-basel"
+        ],
+        "fr": [
+          "wir-suchen-dich-physiotherapeutin-20-80-physio-swiss-basel"
         ]
       },
       "previousSlugs": [
-        "wir-suchen-dich-physiotherapeutin-20-80-4051-basel-physioswiss-ch"
+        "wir-suchen-dich-physiotherapeutin-20-80-4051-basel-physioswiss-ch",
+        "wir-suchen-dich-physiotherapeutin-20-80-physio-swiss-basel"
       ],
       "salaryMin": 70400,
       "salaryMax": 98400,

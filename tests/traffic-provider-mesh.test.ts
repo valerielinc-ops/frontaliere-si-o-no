@@ -218,7 +218,7 @@ describe('traffic provider mesh', () => {
       45.81,
       9.01,
       { mapboxAccessToken: 'public-token', fetchImpl: fetchMock },
-    )).resolves.toEqual({ durationNormalSec: 240, durationTrafficSec: 600 });
+    )).resolves.toEqual({ durationNormalSec: 240, durationTrafficSec: 600, hasTrafficEvidence: true });
     expect(String(fetchMock.mock.calls[0][0])).toContain('driving-traffic');
     expect(String(fetchMock.mock.calls[0][0])).not.toContain('secret-token');
   });

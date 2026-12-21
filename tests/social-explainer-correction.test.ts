@@ -67,9 +67,9 @@ describe('the prompt is built from the constants the validator reads', () => {
     expect(promptValues().MIN_TYPES).toBeGreaterThanOrEqual(5);
   });
 
-  it('aims for 125-138 spoken words within the accepted range', () => {
-    expect(prompt).toContain('punta a 125-138 parole');
-    expect(prompt).toContain('Il controllo accetta 120-145 parole');
+  it('aims for 125-132 spoken words within the accepted range', () => {
+    expect(prompt).toContain('punta a 125-132 parole');
+    expect(prompt).toContain('Il controllo accetta 120-135 parole');
   });
 
   it('allows three correction rounds', () => {
@@ -173,7 +173,7 @@ describe('which scenes an error list is about', () => {
   });
 
   it('an error about the script as a whole needs the whole script again', () => {
-    expect(errorScenes(['il parlato deve avere da 120 a 145 parole (ora 160)'])).toBeNull();
+    expect(errorScenes(['il parlato deve avere da 120 a 135 parole (ora 160)'])).toBeNull();
     expect(errorScenes(['scena 5 (compare): label troppo lungo', 'servono almeno 5 tipi di scena diversi (ora 4)'])).toBeNull();
     expect(errorScenes([])).toBeNull();
   });
@@ -305,11 +305,11 @@ describe('a correction of one or two scenes asks for just those scenes', () => {
       return seen.length === 1 ? JSON.stringify({ ...model, scenes }) : raw;
     }));
     expect(result.attempts[0].words).toBe(157);
-    expect(seen[1]).toContain('toglierne almeno 17, obiettivo 130-140');
+    expect(seen[1]).toContain('toglierne almeno 25, obiettivo 128-132');
     expect(seen[1]).toContain('Parole per scena: 1: 10, 2: 14, 3: 15, 4: 15, 5: 12, 6: 11, 7: 30, 8: 34, 9: 16');
     expect(seen[1]).toContain('due scene: la 7 e 8');
-    expect(seen[1]).toContain('scena 7: massimo 21 parole');
-    expect(seen[1]).toContain('scena 8: massimo 26 parole');
+    expect(seen[1]).toContain('scena 7: massimo 17 parole');
+    expect(seen[1]).toContain('scena 8: massimo 22 parole');
   });
 
   it('quotes the entire long sentence and asks to split it', async () => {
@@ -366,6 +366,6 @@ describe('a correction of one or two scenes asks for just those scenes', () => {
 describe('the example of the prompt is a script the structure check accepts', () => {
   it('passes validateScriptStructure with the article rules', () => {
     const { model } = promptExample();
-    expect(validateScriptStructure({ ...envelope(), scenes: model.scenes }, { words: { min: 120, max: 145 }, minDistinctTypes: 5, editorial: ARTICLE_EDITORIAL }).errors).toEqual([]);
+    expect(validateScriptStructure({ ...envelope(), scenes: model.scenes }, { words: { min: 120, max: 135 }, minDistinctTypes: 5, editorial: ARTICLE_EDITORIAL }).errors).toEqual([]);
   });
 });

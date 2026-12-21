@@ -3,6 +3,12 @@
   "voice": {
     "provider": "supertonic",
     "voiceId": "M4",
+    "openai-realtime": {
+      "model": "gpt-realtime-2.1-mini",
+      "voice": "cedar",
+      "instructions": "Parla in italiano standard con un tono caldo e sicuro, come un creator che spiega fisco e lavoro ai frontalieri. Usa un ritmo naturale e scorrevole e una dizione chiara.",
+      "direction": { "version": "openai-realtime-direction-1", "style": "naturale" }
+    },
     "direction": {
       "version": "supertonic-direction-2",
       "style": "molto-espressiva",

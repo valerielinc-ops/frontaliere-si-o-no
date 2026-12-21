@@ -48,7 +48,7 @@ describe('snapshot-border-wait-history script', () => {
 // ── Aggregation shape — history → plugin ───────────────────────────
 
 describe('history aggregation shape', () => {
-  it('plugin accepts a 24-bucket aggregate with {min,avg,max,samples} cells', () => {
+  it('plugin accepts a 24-bucket aggregate with attested cells', () => {
     const history: BorderWaitHistoryDay[] = [
       {
         date: '2026-04-21',
@@ -58,6 +58,7 @@ describe('history aggregation shape', () => {
             avg: h === 7 ? 35 : 5,
             max: 60,
             samples: 4,
+            waitQuality: 'live',
           })),
         },
       },

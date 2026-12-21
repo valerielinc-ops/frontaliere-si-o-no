@@ -2309,12 +2309,12 @@
     },
     {
       "id": "cnp-9eb648d6cd98",
-      "slug": "psychologue-psychotherapeute-unite-d-intervention-precoce-uip-tipp-cnp-marin-epagnier",
+      "slug": "psicologo-psicoterapeuta-unita-di-intervento-precoce-ipu-tipp-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
       "slugByLocale": {
         "fr": "psychologue-psychotherapeute-unite-d-intervention-precoce-uip-tipp-cnp-marin-epagnier",
-        "it": "psychologue-psychotherapeute-unite-d-intervention-precoce-uip-tipp-cnp-marin-epagnier",
-        "en": "psychologue-psychotherapeute-unite-d-intervention-precoce-uip-tipp-cnp-marin-epagnier",
-        "de": "psychologue-psychotherapeute-unite-d-intervention-precoce-uip-tipp-cnp-marin-epagnier"
+        "it": "psicologo-psicoterapeuta-unita-di-intervento-precoce-ipu-tipp-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
+        "en": "psychologist-psychotherapist-early-intervention-unit-ipu-tipp-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
+        "de": "psychologe-psychotherapeut-fruhinterventionseinheit-ipu-tipp-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier"
       },
       "company": "Centre Neuchâtelois de Psychiatrie (CNP)",
       "companyKey": "cnp",
@@ -2376,7 +2376,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:54:09.453Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:54:09.453Z"
+      "firstSeenAt": "2026-12-21T09:54:09.453Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologue-psychotherapeute-unite-d-intervention-precoce-uip-tipp-cnp-marin-epagnier"
+        ],
+        "en": [
+          "psychologue-psychotherapeute-unite-d-intervention-precoce-uip-tipp-cnp-marin-epagnier"
+        ],
+        "de": [
+          "psychologue-psychotherapeute-unite-d-intervention-precoce-uip-tipp-cnp-marin-epagnier"
+        ]
+      }
     }
   ]
 }

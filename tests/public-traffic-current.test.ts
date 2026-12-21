@@ -1,13 +1,20 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import {
   buildPublicTrafficDocument,
   encodeFirestoreValue,
+  getPublicTrafficCurrent,
+  publicTrafficCacheSeconds,
   PUBLIC_TRAFFIC_MAX_DOCUMENTS,
   PUBLIC_TRAFFIC_PAGE_SIZE,
   PUBLIC_TRAFFIC_FIELDS,
   readPublicTrafficDocuments,
+  resetPublicTrafficCurrentCache,
 } from '../functions/src/publicTrafficCurrent.js';
+import { BORDER_READING_MAX_AGE_MS } from '../functions/src/borderWaitQuality.js';
+
+const getAdminDb = vi.hoisted(() => vi.fn());
+vi.mock('../functions/src/newsletterResendWebhookCore.js', () => ({ getAdminDb }));
 
 describe('public traffic read model', () => {
   it('serializes the supported Firestore scalar and timestamp values', () => {
@@ -35,8 +42,10 @@ describe('public traffic read model', () => {
 
     expect(document.name).toBe('chiasso-brogeda');
     expect(Object.keys(document.fields).sort()).toEqual(
-      ['crossingName', 'lastUpdate', 'status', 'waitTimeMinutes'].sort(),
+      ['approachMinutes', 'crossingName', 'lastUpdate', 'status', 'totalCrossingMinutes', 'waitQuality', 'waitTimeMinutes'].sort(),
     );
+    expect(document.fields.waitTimeMinutes).toEqual({ nullValue: null });
+    expect(document.fields.status).toEqual({ nullValue: null });
     expect(PUBLIC_TRAFFIC_FIELDS).not.toContain('privateSecret');
   });
 
@@ -78,5 +87,39 @@ describe('public traffic read model', () => {
     expect(documents.at(-1)?.id).toBe('crossing-200');
     expect(startAfterIds).toEqual(['crossing-199']);
     expect(PUBLIC_TRAFFIC_MAX_DOCUMENTS).toBeGreaterThan(PUBLIC_TRAFFIC_PAGE_SIZE);
+  });
+
+  it('expires a live zero on a warm cache hit and bounds HTTP cache age', async () => {
+    resetPublicTrafficCurrentCache();
+    const now = Date.now();
+    const dbRead = vi.fn().mockResolvedValue({
+      docs: [{
+        id: 'gaggiolo',
+        data: () => ({
+          crossingName: 'Gaggiolo',
+          crossingProvider: 'tomtom',
+          waitQuality: 'live',
+          waitTimeMinutes: 0,
+          lastUpdate: new Date(now - BORDER_READING_MAX_AGE_MS + 2_100),
+        }),
+      }],
+    });
+    getAdminDb.mockReturnValue({
+      collection: () => ({ orderBy: () => ({ limit: () => ({ get: dbRead }) }) }),
+    });
+
+    const fresh = await getPublicTrafficCurrent({ nowMs: now });
+    expect(fresh.documents[0].fields).toMatchObject({ status: { stringValue: 'green' } });
+    expect(publicTrafficCacheSeconds(fresh, now)).toBe(2);
+    expect(publicTrafficCacheSeconds(fresh, now + 2_000)).toBe(0);
+
+    const expired = await getPublicTrafficCurrent({ nowMs: now + 2_101 });
+    expect(expired.documents[0].fields).toMatchObject({
+      status: { nullValue: null },
+      waitTimeMinutes: { nullValue: null },
+      waitQuality: { stringValue: 'unavailable' },
+    });
+    expect(dbRead).toHaveBeenCalledTimes(1);
+    resetPublicTrafficCurrentCache();
   });
 });
