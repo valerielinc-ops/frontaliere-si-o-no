@@ -182,6 +182,40 @@ describe('expired slice overflow', () => {
     } finally { overflow.close(); }
   });
 
+  it('retains fallback and master-bridge routes for spilled expired records', () => {
+    const slug = 'role-example-buchs';
+    const makeRecord = (id: string, canton: 'AG' | 'SG') => ({
+      id,
+      url: `https://example.test/jobs/${id}`,
+      slug,
+      slugByLocale: {
+        it: `${id}-it-buchs`,
+        en: `${id}-en-buchs`,
+        de: '   ',
+        fr: `${id}-fr-buchs`,
+      },
+      title: `Role for ${id}`,
+      location: 'Buchs',
+      canton,
+    });
+    const ag = makeRecord('buchs-ag-archive', 'AG');
+    const sg = makeRecord('buchs-sg-archive', 'SG');
+    const primary = new Map<string, typeof ag>();
+    const overflow = new ExpiredSliceOverflow<typeof ag>();
+    const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
+    try {
+      owners.add([ag, sg], 0, () => 1);
+      const routes = owners.pathScopedRoutes(slug);
+      const expected = (['en', 'de', 'fr'] as const).flatMap((locale) => [
+        buildCanonicalJobDetailPath(locale, 'AG', slug).replace(/^\/+|\/+$/g, ''),
+        buildCanonicalJobDetailPath(locale, 'SG', slug).replace(/^\/+|\/+$/g, ''),
+      ]).sort();
+      expect(routes.map(({ path }) => path).sort()).toEqual(expected);
+      expect(routes.every(({ job, path }) => owners.matchesRoute(job, path))).toBe(true);
+      expect(routes.some(({ locale, job }) => locale === 'de' && job === ag)).toBe(true);
+    } finally { overflow.close(); }
+  });
+
   it('preserves an exact Buchs AG owner and a previous-slug Buchs SG owner at different ranks', () => {
     const slug = 'role-example-buchs';
     const ag = {

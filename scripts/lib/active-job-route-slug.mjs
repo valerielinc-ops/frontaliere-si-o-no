@@ -28,3 +28,22 @@ export function activeJobMasterSlugBridgeForLocale(job, locale) {
   if (!masterSlug || activeJobPersistedSlugForLocale(job, locale) === masterSlug) return null;
   return masterSlug;
 }
+
+/**
+ * Active detail-route slugs emitted within one locale's canton section.
+ * The canonical localized route is always first. A distinct master-slug
+ * compatibility route is present only in EN/DE/FR; the separate Italian
+ * master and legacy-TI routes are intentionally handled by their own rules.
+ *
+ * @param {{ slug?: unknown, slugByLocale?: Record<string, unknown> | null } | null} job
+ * @param {string} locale
+ * @returns {Array<{kind: 'canonical' | 'master-slug-bridge', slug: string}>}
+ */
+export function activeJobEmittedRouteSlugsForLocale(job, locale) {
+  const canonicalSlug = activeJobPersistedSlugForLocale(job, locale);
+  if (!canonicalSlug) return [];
+  const routes = [{ kind: 'canonical', slug: canonicalSlug }];
+  const bridgeSlug = activeJobMasterSlugBridgeForLocale(job, locale);
+  if (bridgeSlug) routes.push({ kind: 'master-slug-bridge', slug: bridgeSlug });
+  return routes;
+}

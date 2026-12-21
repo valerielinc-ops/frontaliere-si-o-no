@@ -23,9 +23,10 @@
  *                       expired slice from a partial read, a merge that drops
  *                       records) falls here.
  *   active-locale-slug-lost
- *                       explicit locale routes on active base rows that have
- *                       no equal active, historical-alias, or titled-expired
- *                       path at head.
+ *                       emitted locale routes on active base rows (canonical
+ *                       fallback routes and EN/DE/FR master-slug bridges
+ *                       included) that have no equal active,
+ *                       historical-alias, or titled-expired path at head.
  *
  * All three are printed on every run, with totals per crawler. The two
  * existing thresholds retain their original behavior; the locale-slug
@@ -51,6 +52,7 @@ import { isHeldFromPublication } from '../lib/translation-publication-hold.mjs';
 import { isSliceFile } from '../lib/crawler-slice-files.mjs';
 import { expiredSliceKeyOf } from '../lib/expired-slice-names.mjs';
 import { DEFAULT_JSON_STRING_LIMIT, parseLargeJsonArray } from '../lib/read-large-json.mjs';
+import { activeJobEmittedRouteSlugsForLocale } from '../lib/active-job-route-slug.mjs';
 import {
   jobDetailOwnershipPathsFor,
   jobDetailOwnershipRouteClaimsFor,
@@ -225,31 +227,31 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
   const localeSlugCandidates = [];
   for (const [crawlerKey, rows] of baseActive) {
     for (const job of rows) {
-      if (isHeld(job) || !job?.slugByLocale || typeof job.slugByLocale !== 'object') continue;
+      if (isHeld(job)) continue;
       const baseSlug = nonblank(job.slug) ? job.slug.trim() : '';
       const baseIdentifier = nonblank(job.id)
         ? job.id.trim()
         : baseSlug || `locale-slug:${crawlerKey}`;
-      for (const [locale, value] of Object.entries(job.slugByLocale)) {
-        if (!JOB_LOCALES.includes(locale) || !nonblank(value)) continue;
-        const slug = value.trim();
-        const ownership = jobDetailOwnershipPathsFor(locale, slug, job, { expired: false });
-        const routePaths = ownership?.paths.length
-          ? ownership.paths
-          : [`unresolved:${JSON.stringify([locale, slug])}`];
-        for (const routePath of routePaths) {
-          if (served.has(routePath)) continue;
-          localeSlugCandidates.push({
-            routePath,
-            finding: {
-              crawlerKey,
-              locale,
-              slug,
-              path: routePath,
-              baseIdentifier,
-              baseSlug: baseSlug || slug,
-            },
-          });
+      for (const locale of JOB_LOCALES) {
+        for (const { slug } of activeJobEmittedRouteSlugsForLocale(job, locale)) {
+          const ownership = jobDetailOwnershipPathsFor(locale, slug, job, { expired: false });
+          const routePaths = ownership?.paths.length
+            ? ownership.paths
+            : [`unresolved:${JSON.stringify([locale, slug])}`];
+          for (const routePath of routePaths) {
+            if (served.has(routePath)) continue;
+            localeSlugCandidates.push({
+              routePath,
+              finding: {
+                crawlerKey,
+                locale,
+                slug,
+                path: routePath,
+                baseIdentifier,
+                baseSlug: baseSlug || slug,
+              },
+            });
+          }
         }
       }
     }

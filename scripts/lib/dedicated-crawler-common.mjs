@@ -3,6 +3,7 @@ import { PART_TIME_MAX_WORKLOAD, workloadPercent } from './employment-workload.m
 import { repairJobTranslationSemanticsInPlace } from './job-title-semantic-repair.mjs';
 import { losslessSlugTitle, slugDropsSourceWords } from './job-title-identity.mjs';
 import { jobSlugsUnpublished, mayReplacePublishedSlug, slugWasServed } from './published-slug-stability.mjs';
+import { activeJobEmittedRouteSlugsForLocale } from './active-job-route-slug.mjs';
 import { stripEntityArtifactTokens } from './entity-artifact-slug.mjs';
 import { introducesOffensiveTerm, jobOffensiveSourceTitle } from './offensive-term-guard.mjs';
 import { decode as decodeHTML } from 'html-entities';
@@ -9086,10 +9087,26 @@ export function repairOffensiveJobsInPlace(jobs, options = {}) {
 export function captureLostSlugs(job, prevSlugByLocale = {}, prevSlug = '', cap = DEFAULT_PREV_SLUG_CAP) {
   const lost = [];
 
-  // Master slug changed → add to IT locale (master slug serves the IT path)
-  if (prevSlug && prevSlug !== normalizeSpace(job.slug || '')) {
-    lost.push(prevSlug);
-    addPreviousSlugForLocale(job, 'it', prevSlug, cap, 'captureLostSlugs/master-rename');
+  // A renamed master loses its Italian route and can also retire an emitted
+  // EN/DE/FR canonical fallback or compatibility bridge. Capture only the
+  // locales where the prior master route disappeared from the new descriptor;
+  // an explicit locale that still equals the old master keeps that exact URL.
+  const previousMasterSlug = normalizeSpace(prevSlug || '');
+  const currentMasterSlug = normalizeSpace(job.slug || '');
+  if (previousMasterSlug && previousMasterSlug !== currentMasterSlug) {
+    lost.push(previousMasterSlug);
+    addPreviousSlugForLocale(job, 'it', previousMasterSlug, cap, 'captureLostSlugs/master-rename');
+
+    const previousMasterRoutes = { slug: previousMasterSlug, slugByLocale: prevSlugByLocale || {} };
+    for (const locale of ['en', 'de', 'fr']) {
+      const wasEmitted = activeJobEmittedRouteSlugsForLocale(previousMasterRoutes, locale)
+        .some((route) => route.slug === previousMasterSlug);
+      const remainsEmitted = activeJobEmittedRouteSlugsForLocale(job, locale)
+        .some((route) => route.slug === previousMasterSlug);
+      if (wasEmitted && !remainsEmitted) {
+        addPreviousSlugForLocale(job, locale, previousMasterSlug, cap, 'captureLostSlugs/master-rename');
+      }
+    }
   }
 
   // Per-locale slug changes

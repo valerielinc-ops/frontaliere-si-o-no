@@ -389,6 +389,37 @@ describe('served-path ledger matching', () => {
     }));
   });
 
+  it('claims expired locale fallbacks and non-Italian master bridges emitted by the archive renderer', () => {
+    const masterSlug = 'synthetic-master-role-employer-lugano';
+    const job = {
+      ...syntheticJob({
+        slug: masterSlug,
+        slugByLocale: {
+          it: 'synthetic-italian-role-employer-lugano',
+          en: 'synthetic-english-role-employer-lugano',
+          de: '   ',
+        },
+        canton: 'ZH',
+      }),
+      expiredAt: daysAgo(2),
+    };
+    const claims = jobDetailOwnershipRouteClaimsFor(job, { expired: true });
+    for (const locale of ['en', 'de', 'fr'] as const) {
+      const canonicalSlug = locale === 'en' ? job.slugByLocale.en : masterSlug;
+      const canonicalPath = buildCanonicalJobDetailPath(locale, job, canonicalSlug).replace(/\/$/, '');
+      expect(claims).toContainEqual(expect.objectContaining({
+        locale, slug: canonicalSlug, path: canonicalPath, canton: 'ZH', resolved: true,
+      }));
+      if (locale !== 'de') {
+        const masterPath = buildCanonicalJobDetailPath(locale, job, masterSlug).replace(/\/$/, '');
+        expect(claims).toContainEqual(expect.objectContaining({
+          locale, slug: masterSlug, path: masterPath, canton: 'ZH', resolved: true,
+        }));
+      }
+    }
+    expect(claims.some((claim) => claim.locale === 'it' && claim.slug === masterSlug)).toBe(false);
+  });
+
   it('returns exact route claims and leaves missing ownership unresolved', () => {
     const ti = {
       slug: 'shared-slug',

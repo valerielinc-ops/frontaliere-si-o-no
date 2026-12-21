@@ -154,12 +154,15 @@ describe('absorb: record and payload share a master slug that is not their Itali
       )),
     ].sort();
     expect(masterPaths.sort()).toEqual(expectedPaths);
-    expect(masterPaths.every((routePath) => !localeRouteKeys(record, { expired: true }).has(routePath))).toBe(true);
+    const italianMasterPaths = masterPaths.filter((routePath) => !/^\/(?:en|de|fr)\//.test(routePath));
+    const nonItalianMasterPaths = masterPaths.filter((routePath) => /^\/(?:en|de|fr)\//.test(routePath));
+    expect(italianMasterPaths.every((routePath) => !localeRouteKeys(record, { expired: true }).has(routePath))).toBe(true);
+    expect(nonItalianMasterPaths.every((routePath) => localeRouteKeys(record, { expired: true }).has(routePath))).toBe(true);
     const index = createSameIdentityArchiveIndex([record]);
     expect(index.absorb(expiredEntryForActiveJob(sharedMaster()))).toEqual({ record, changed: true });
     expect(masterPaths.every((routePath) => localeRouteKeys(record, { expired: true }).has(routePath))).toBe(true);
     expect(record.routeOwners?.filter((owner) => owner.slug === MASTER).map((owner) => owner.path).sort())
-      .toEqual(masterPaths);
+      .toEqual(italianMasterPaths);
     const settled = JSON.stringify(record);
     expect(index.absorb(expiredEntryForActiveJob(sharedMaster()))).toEqual({ record, changed: false });
     expect(JSON.stringify(record)).toBe(settled);

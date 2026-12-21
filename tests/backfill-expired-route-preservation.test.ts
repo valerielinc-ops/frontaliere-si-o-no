@@ -388,7 +388,7 @@ describe('history backfill: one listing URL for successive postings', () => {
 
     const { first, second } = runTwice();
 
-    expect(routesBySlug(first)).toEqual({ old: fallbackLocaleRoutes('old'), new: fallbackLocaleRoutes('new') });
+    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')], new: fallbackLocaleRoutes('new') });
     expect(second).toEqual(first);
   });
 

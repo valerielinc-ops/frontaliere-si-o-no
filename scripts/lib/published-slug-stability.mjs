@@ -50,8 +50,7 @@ import { readJsonFile } from './read-large-json.mjs';
 import { JOB_BOARD_COMPANY_HUB_PATH_RX } from './jobBoardCompanyHubPath.mjs';
 import { slugify, slugTokenSet } from './regenerate-slugs-helpers.mjs';
 import {
-  activeJobMasterSlugBridgeForLocale,
-  activeJobPersistedSlugForLocale,
+  activeJobEmittedRouteSlugsForLocale,
 } from './active-job-route-slug.mjs';
 import { introducesOffensiveTerm, jobOffensiveSourceTitle } from './offensive-term-guard.mjs';
 import { loadFirstSeen, urlFirstSeenStorePaths } from './url-first-seen-store.mjs';
@@ -359,19 +358,19 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
 
   const claims = new Map();
   for (const locale of locales) {
-    const current = isExpired === false
-      ? activeJobPersistedSlugForLocale(job, locale)
+    const emittedCurrentRoutes = typeof isExpired === 'boolean'
+      ? activeJobEmittedRouteSlugsForLocale(job, locale)
+      : [];
+    const current = typeof isExpired === 'boolean'
+      ? emittedCurrentRoutes.find((route) => route.kind === 'canonical')?.slug || ''
       : job.slugByLocale?.[locale] || (locale === 'it' ? job.slug : '');
-    const slugs = new Set();
-    if (typeof current === 'string' && current.trim()) slugs.add(current);
-    // The active renderer emits a master-slug bridge in non-Italian locales
-    // when the localized canonical slug differs. The Italian master bridge
-    // and legacy-TI mirror remain separate. Expired rows have no implicit
-    // bridge; archive routes must be explicit aliases or routeOwners.
-    const masterLocaleBridge = isExpired === false
-      ? activeJobMasterSlugBridgeForLocale(job, locale)
-      : null;
-    if (masterLocaleBridge) slugs.add(masterLocaleBridge);
+    const slugs = new Set(emittedCurrentRoutes.map((route) => route.slug));
+    if (isExpired === null && typeof current === 'string' && current.trim()) slugs.add(current);
+    // Both active and expired detail renderers use the persisted localized
+    // route, falling back to the master when it is absent/blank, and emit the
+    // master bridge in EN/DE/FR when the canonical slug differs. The separate
+    // Italian master route and legacy-TI mirror are added only for active rows
+    // or preserved as exact routeOwners when a posting expires.
     if (isExpired === false && locale === 'it' && typeof job.slug === 'string'
       && job.slug.trim() && current !== job.slug) {
       slugs.add(job.slug);

@@ -63,6 +63,7 @@ import { hasUsableJobId } from './lib/job-match-key.mjs';
 import { decontaminateSliceDirectory } from './decontaminate-prev-slugs.mjs';
 import { localeTitleDropsSourceWords, losslessSlugTitle } from './lib/job-title-identity.mjs';
 import { localizedActiveJobSlug } from '../build-plugins/shared/activeJobPageSelection.ts';
+import { activeJobEmittedRouteSlugsForLocale } from './lib/active-job-route-slug.mjs';
 import {
   loadServedSlugLedger,
   mayReplacePublishedSlug,
@@ -113,6 +114,11 @@ export function servedSlugCandidates(job, locale) {
   // for EN/DE/FR and its title fallback when no stored slug exists.
   const currentSlug = localizedActiveJobSlug(job, locale);
   add(currentSlug, 'active');
+  // Route ownership includes the full-content master bridge, even though a
+  // bridge-only URL is not itself a selectable canonical restoration target.
+  for (const route of activeJobEmittedRouteSlugsForLocale(job, locale)) {
+    if (route.kind === 'master-slug-bridge') add(route.slug, 'master-bridge');
+  }
   for (const slug of job.previousSlugsByLocale?.[locale] || []) add(slug, 'locale-history');
 
   const sourceLang = jobTitleSourceLang(job, job.sourceLang || 'it');
@@ -189,6 +195,10 @@ export function servedSlugSliceWriter(job, locale, {
   }
 
   const servedCandidates = servedSlugCandidates(job, locale)
+    // A master bridge reserves its emitted URL for collision checks, but a
+    // bridge alone is not provenance to make it the locale's canonical slug.
+    .filter((candidate) => !candidate.origins.includes('master-bridge')
+      || candidate.origins.some((origin) => origin !== 'master-bridge'))
     // FU-007 is specifically the title-derived URL that the deploy already
     // served while the slice retained a never-served value. Historical
     // candidates belong to the separately approved FU-005 restoration.

@@ -327,6 +327,81 @@ describe('K3-3b: a URL that is both history and title-derived is persisted', () 
   });
 });
 
+describe('active master bridge ownership during slug restoration', () => {
+  it('blocks a locale restore when another same-canton posting owns the master bridge', () => {
+    const master = 'shared-master-bridge-lugano';
+    const bridgeOwner = {
+      ...jobFor('en'),
+      id: 'bridge-owner-a',
+      slug: master,
+      slugByLocale: { it: 'owner-it-lugano', en: 'owner-en-lugano', de: 'owner-de-lugano', fr: 'owner-fr-lugano' },
+      title: '', titleByLocale: {}, company: '',
+    };
+    const restoring = {
+      ...jobFor('en'),
+      id: 'restoring-job-b',
+      slug: 'restoring-master-lugano',
+      slugByLocale: { it: 'restoring-it-lugano', en: 'later-served-en-lugano', de: 'restoring-de-lugano', fr: 'restoring-fr-lugano' },
+      previousSlugsByLocale: { en: [master] },
+      title: '', titleByLocale: {}, company: '',
+    };
+    const bridgeCandidate = servedSlugCandidates(bridgeOwner, 'en')
+      .find((candidate) => candidate.slug === master);
+    expect(bridgeCandidate).toMatchObject({ origin: 'master-bridge', origins: ['master-bridge'] });
+
+    const ledger: Record<string, string> = {
+      ...ledgerFor(restoring, 'en', master),
+      ...ledgerFor(restoring, 'en', 'later-served-en-lugano'),
+    };
+    for (const route of jobDetailPathsFor('en', master, restoring)) ledger[route] = '2026-10-01';
+    for (const route of jobDetailPathsFor('en', 'later-served-en-lugano', restoring)) ledger[route] = '2026-11-01';
+    useLedger(ledger);
+
+    const before = snapshot(restoring);
+    const result = servedSlugSliceWriter(restoring, 'en', {
+      usedSlugs: new Map([['later-served-en-lugano', restoring.id]]),
+      candidateClaims: claimsFor(bridgeOwner, restoring).get('en'),
+      allowFirstServedRestore: true,
+      source: 'test/master-bridge-collision',
+    });
+
+    expect(result).toMatchObject({ changed: false, reason: 'ambiguous-history' });
+    expect(restoring).toEqual(before);
+  });
+
+  it('counts a bridge as an owned route without selecting bridge-only provenance as canonical', () => {
+    const master = 'master-bridge-only-lugano';
+    const job = {
+      ...jobFor('en'),
+      id: 'bridge-only-job',
+      slug: master,
+      slugByLocale: { it: 'bridge-only-it-lugano', en: 'bridge-only-en-lugano', de: 'bridge-only-de-lugano', fr: 'bridge-only-fr-lugano' },
+      title: '', titleByLocale: {}, company: '',
+    };
+    expect(servedSlugCandidates(job, 'en')).toContainEqual(expect.objectContaining({
+      slug: master, origin: 'master-bridge', origins: ['master-bridge'],
+    }));
+    const ledger = {
+      ...ledgerFor(job, 'en', master),
+      ...ledgerFor(job, 'en', 'bridge-only-en-lugano'),
+    };
+    for (const route of jobDetailPathsFor('en', master, job)) ledger[route] = '2026-10-01';
+    for (const route of jobDetailPathsFor('en', 'bridge-only-en-lugano', job)) ledger[route] = '2026-11-01';
+    useLedger(ledger);
+
+    const before = snapshot(job);
+    const result = servedSlugSliceWriter(job, 'en', {
+      usedSlugs: new Map([['bridge-only-en-lugano', job.id]]),
+      candidateClaims: claimsFor(job).get('en'),
+      allowFirstServedRestore: true,
+      source: 'test/bridge-is-not-canonical-provenance',
+    });
+
+    expect(result.changed).toBe(false);
+    expect(job).toEqual(before);
+  });
+});
+
 describe('flatOnlyPreviousSlugs', () => {
   it('does not count a bucket for an unsupported locale as attribution', () => {
     expect(flatOnlyPreviousSlugs({

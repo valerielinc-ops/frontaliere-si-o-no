@@ -67,6 +67,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { activeJobEmittedRouteSlugsForLocale } from './active-job-route-slug.mjs';
 import { resolveJobDiffKey } from './job-match-key.mjs';
 import { recordSlugMutation } from './slug-history-journal.mjs';
 
@@ -275,9 +276,9 @@ function reachableSlugRoutes(job) {
     out.set(slugRouteKey(locale, norm), { slug: norm, locale });
   };
 
-  add(job?.slug, 'it'); // master slug serves the IT path
-  if (job?.slugByLocale && typeof job.slugByLocale === 'object') {
-    for (const locale of LOCALES) add(job.slugByLocale[locale], locale);
+  add(job?.slug, 'it'); // Italian master route remains separate from non-IT descriptors.
+  for (const locale of LOCALES) {
+    for (const { slug } of activeJobEmittedRouteSlugsForLocale(job, locale)) add(slug, locale);
   }
   if (job?.previousSlugsByLocale && typeof job.previousSlugsByLocale === 'object') {
     for (const locale of LOCALES) {
@@ -343,7 +344,9 @@ function activeSlugRoutes(job) {
     if (normalized) out.set(slugRouteKey(locale, normalized), { slug: normalized, locale });
   };
   add(job?.slug, 'it');
-  for (const locale of LOCALES) add(job?.slugByLocale?.[locale], locale);
+  for (const locale of LOCALES) {
+    for (const { slug } of activeJobEmittedRouteSlugsForLocale(job, locale)) add(slug, locale);
+  }
   return out;
 }
 

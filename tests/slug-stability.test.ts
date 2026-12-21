@@ -41,6 +41,32 @@ describe('captureLostSlugs', () => {
     expect(job.previousSlugs).toContain('old-slug-it');
   });
 
+  it('captures a renamed master in every non-Italian locale where its emitted route disappears', () => {
+    const job = {
+      slug: 'new-master-route',
+      slugByLocale: {
+        it: 'new-italian-route',
+        en: 'old-master-route',
+        de: '   ',
+        fr: 'new-french-route',
+      },
+      previousSlugs: [],
+    };
+
+    captureLostSlugs(job, {
+      it: 'old-italian-route',
+      en: 'old-english-route',
+      de: '',
+      fr: 'old-french-route',
+    }, 'old-master-route');
+
+    expect(job.previousSlugsByLocale.it).toContain('old-master-route');
+    expect(job.previousSlugsByLocale.en).toContain('old-english-route');
+    expect(job.previousSlugsByLocale.en).not.toContain('old-master-route');
+    expect(job.previousSlugsByLocale.de).toContain('old-master-route');
+    expect(job.previousSlugsByLocale.fr).toContain('old-master-route');
+  });
+
   it('should NOT capture slugs that are still active in slugByLocale', () => {
     const job = {
       slug: 'master-slug',
