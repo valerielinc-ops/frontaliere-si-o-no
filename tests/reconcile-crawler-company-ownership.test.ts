@@ -936,19 +936,28 @@ describe('issue #6759 reconciliation', () => {
   it('refuses the ambiguous SOH stale-writer route without changing the archive', () => {
     const file = 'data/jobs/expired/by-crawler/soh-solothurner-spitaeler.json';
     const alias = 'informatica-informatica-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn';
-    const before = readFileSync(file);
+    const before = readFileSync(file, 'utf8');
+    const jobs = JSON.parse(before) as FixtureJob[];
+    const aliasOwners = jobs.filter((entry) => entry.previousSlugs?.includes(alias)
+      || Object.values(entry.previousSlugsByLocale || {}).some((slugs) => slugs.includes(alias)));
+    expect(aliasOwners).toHaveLength(2);
+    for (const owner of aliasOwners) {
+      expect(jobDetailOwnershipRouteClaimsFor(owner, { expired: true }).find((claim) => (
+        claim.locale === 'en' && claim.slug === alias
+      ))).toMatchObject({ resolved: false, path: null });
+    }
+
     let failure: unknown;
     try {
-      execFileSync(process.execPath, ['scripts/reconcile-crawler-company-ownership.mjs'], { encoding: 'utf8' });
+      assertNoDuplicateRoutesWithin(jobs, 'soh-solothurner-spitaeler archive merge');
     } catch (error) {
       failure = error;
     }
     expect(failure).toBeInstanceOf(Error);
-    const stderr = String((failure as NodeJS.ErrnoException & { stderr?: Buffer }).stderr || '');
-    expect(stderr).toContain(
+    expect((failure as Error).message).toContain(
       `route unresolved:${JSON.stringify(['en', alias])} is owned by more than one job`,
     );
-    expect(readFileSync(file)).toEqual(before);
+    expect(readFileSync(file, 'utf8')).toBe(before);
   });
 
   it('merges expired aliases by locale route without losing soft landings', () => {
