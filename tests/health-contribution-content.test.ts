@@ -37,7 +37,7 @@ describe('health contribution factual consistency', () => {
   it.each([
     ['it', '22 dicembre', 'una proposta'],
     ['en', '22 December', 'a proposal'],
-    ['de', '22. Dezember', 'den Haushaltsentwurf 2027'],
+    ['de', '22. Dezember', 'des Haushaltsentwurfs 2027'],
     ['fr', '22 décembre', 'une proposition'],
   ] as const)('keeps %s budget proposal separate from the published decree', (locale, date, proposal) => {
     const visible = editorial[locale].join('\n');
