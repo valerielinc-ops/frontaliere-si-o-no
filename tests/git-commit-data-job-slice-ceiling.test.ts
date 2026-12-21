@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { delimiter, dirname, join, resolve } from 'node:path';
 import { JOB_SLICE_CEILING_BYTES, jobSliceCeilingBytes } from '../scripts/lib/main-push-guard.mjs';
 import { EXPIRED_SLICE_SIZE_LIMIT_BYTES } from '../scripts/lib/related-search-output-limit.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 /**
  * The isolated commit path merges the expired archive file by file. Two cases
@@ -135,6 +136,44 @@ describe('git-commit-data: whole-archive merge of the sharded expired archive', 
     const moved = rows.find((entry) => entry.slug === 'posting-3');
     expect(routes(moved)).toContain('remote-old-route');
     expect(moved?.location).toBe('Lugano');
+  });
+
+  it('detects movement by emitted route when Buchs AG and SG share a slug', () => {
+    const sharedSlug = 'role-example-buchs';
+    const sg = row('buchs-sg', {
+      id: 'buchs-sg-posting',
+      slug: sharedSlug,
+      slugByLocale: { it: sharedSlug },
+      canton: 'SG',
+      location: 'Buchs',
+    });
+    const ag = row('buchs-ag', {
+      id: 'buchs-ag-posting',
+      slug: sharedSlug,
+      slugByLocale: { it: sharedSlug },
+      canton: 'AG',
+      location: 'Buchs',
+    });
+    const { origin, writer, other } = harness({ [MONOLITH]: [sg, ag] });
+    publish(other, { [MONOLITH]: [withOldRoute(sg, 'buchs-sg-remote-alias'), ag] });
+    write(writer, MONOLITH, [ag]);
+    write(writer, SHARD, [sg]);
+
+    const result = commitData(writer);
+    expect(result.status, result.log).toBe(0);
+    expect(result.log).toContain('whole-archive merge of acme');
+    const publishedRows = published(origin).rows;
+    const emittedRoutes = new Set(publishedRows.flatMap((entry) => (
+      jobDetailOwnershipRouteClaimsFor(entry, { expired: true })
+        .filter((claim) => claim.resolved)
+        .map((claim) => claim.routeKey)
+    )));
+    for (const entry of [ag, sg]) {
+      const routes = jobDetailOwnershipRouteClaimsFor(entry, { expired: true });
+      for (const route of routes) expect(emittedRoutes.has(route.routeKey), route.routeKey).toBe(true);
+    }
+    expect(publishedRows.find((entry) => entry.id === 'buchs-sg-posting')?.previousSlugsByLocale)
+      .toEqual({ it: ['buchs-sg-remote-alias'] });
   });
 
   it('keeps the local edit of a row the remote moved to a shard', () => {

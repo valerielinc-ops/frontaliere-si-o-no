@@ -39,7 +39,7 @@ function daysAgo(days: number): string {
   return new Date(Date.now() - days * 86_400_000).toISOString();
 }
 
-function makeRoot(job: Record<string, unknown>): { root: string; distDir: string } {
+function makeRoot(job: Record<string, unknown>, expiredJobs: unknown[] = []): { root: string; distDir: string } {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'jobs-fast-isolated-render-'));
   roots.push(root);
   const dataDir = path.join(root, 'data');
@@ -54,7 +54,7 @@ function makeRoot(job: Record<string, unknown>): { root: string; distDir: string
     path.join(dataDir, 'canton-url-slugs.json'),
   );
   fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify([job]));
-  fs.writeFileSync(path.join(dataDir, 'expired-jobs.json'), '[]');
+  fs.writeFileSync(path.join(dataDir, 'expired-jobs.json'), JSON.stringify(expiredJobs));
   fs.writeFileSync(path.join(dataDir, 'employer-profiles.json'), JSON.stringify({ profiles: [], belowFloor: [] }));
   fs.writeFileSync(
     path.join(appDistDir, 'index.html'),
@@ -458,4 +458,5 @@ describe('fast publisher isolated renderer dist', () => {
       hubUpdates: retryHub ? [expect.objectContaining(wantedHub)] : [],
     });
   });
+
 });

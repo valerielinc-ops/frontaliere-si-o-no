@@ -35,6 +35,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { explicitExpiredRouteOwnersFor } from './published-slug-stability.mjs';
 
 export const DETAIL_REVISION_FIELD = '_sourceRevision';
 export const DEFAULT_DETAIL_REFRESH_DAYS = 14;
@@ -287,6 +288,7 @@ const ROUTE_IDENTITY_FIELDS = [
   'previousSlugs',
   'previousSlugsByLocale',
   'previousSlugCantonByLocale',
+  'routeOwners',
   'slugDisambiguator',
 ];
 
@@ -302,6 +304,15 @@ export function restoreStoredRouteIdentity(job, previous) {
     if (previous[field] === undefined) delete job[field];
     else job[field] = structuredClone(previous[field]);
   }
+  const routeOwnerEvidence = explicitExpiredRouteOwnersFor(previous);
+  if (routeOwnerEvidence.invalid.length > 0) {
+    const error = new Error('restoreStoredRouteIdentity: malformed route-owner evidence cannot be restored');
+    error.code = 'UNRESOLVED_ROUTE_OWNERSHIP';
+    throw error;
+  }
+  if (routeOwnerEvidence.owners.length > 0) job.routeOwners = structuredClone(routeOwnerEvidence.owners);
+  else delete job.routeOwners;
+  for (const field of ['routeOwnerLocale', 'routeOwnerSlug', 'routeOwnerPath', 'routeOwnerCanton']) delete job[field];
 }
 
 /**

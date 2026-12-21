@@ -298,7 +298,16 @@ describe('nessuna pagina scaduta, soft landing o alert per un job trattenuto', (
     const published = agencyJob(2);
     archiveRemovedJobsToSlice([held, published], 'sta', { dir });
     const archived = JSON.parse(fs.readFileSync(path.join(dir, 'sta.json'), 'utf8'));
-    expect(archived.map((entry: Job) => entry.slug)).toEqual([published.slug]);
+    expect(archived).toHaveLength(1);
+    expect(archived.filter((entry: Job) => entry.id === published.id)).toHaveLength(1);
+    expect(archived[0].canton).toBe(published.canton);
+    expect(archived[0].routeOwners).toEqual([{
+      locale: 'it',
+      slug: published.slug,
+      path: `/cerca-lavoro-ticino/${published.slug}`,
+      canton: 'TI',
+    }]);
+    expect(archived.some((entry: Job) => entry.id === held.id)).toBe(false);
   });
 
   it('slug mining does not register a held job, nor its slugs from registry/git sources', () => {

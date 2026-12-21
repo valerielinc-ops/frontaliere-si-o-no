@@ -46,6 +46,7 @@ import { loadGscIndexedSlugEvidence } from './lib/slug-preservation-guard.mjs';
 import { denylistKey, loadRestoreDenylist } from './backfill-prev-slugs-from-loss-events.mjs';
 import { DEFAULT_PREV_SLUG_CAP, LOCALES, stableSlugHash } from './lib/dedicated-crawler-common.mjs';
 import { createCatFileBatch } from './lib/git-cat-file-batch.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from './lib/published-slug-stability.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -235,9 +236,9 @@ function buildRouteOwners(jobs) {
   for (const job of Array.isArray(jobs) ? jobs : []) {
     const ownerKey = resolveJobDiffKey(job);
     if (!ownerKey) continue;
-    for (const slug of jobRouteSlugs(job)) {
-      if (!owners.has(slug)) owners.set(slug, new Set());
-      owners.get(slug).add(ownerKey);
+    for (const claim of jobDetailOwnershipRouteClaimsFor(job)) {
+      if (!owners.has(claim.routeKey)) owners.set(claim.routeKey, new Set());
+      owners.get(claim.routeKey).add(ownerKey);
     }
   }
   return owners;
@@ -280,6 +281,8 @@ export function classifyCrossJobDecontamination(removal, beforeJobs, afterJobs) 
   const historical = new Set(removal?.historicalLost || []);
   const lost = [];
   const safeCrossJobDecontaminations = [];
+  const claimantBefore = (Array.isArray(beforeJobs) ? beforeJobs : [])
+    .find((job) => resolveJobDiffKey(job) === removal?.jobKey);
 
   for (const slug of removal?.lost || []) {
     if (!historical.has(slug)) {
@@ -289,16 +292,31 @@ export function classifyCrossJobDecontamination(removal, beforeJobs, afterJobs) 
     const tail = HASH_TAIL_RE.exec(String(slug))?.[1];
     const prior = [...(beforeCanonicalOwners.get(tail) || [])].filter((key) => key !== removal.jobKey);
     const nextCanonical = [...(afterCanonicalOwners.get(tail) || [])].filter((key) => key !== removal.jobKey);
-    const next = [...(afterOwners.get(slug) || [])].filter((key) => key !== removal.jobKey);
-    const claimantOwnedBefore = beforeOwners.get(slug)?.has(removal.jobKey) || false;
-    const claimantStillOwns = afterOwners.get(slug)?.has(removal.jobKey) || false;
+    const claimantClaims = jobDetailOwnershipRouteClaimsFor(claimantBefore)
+      .filter((claim) => claim.slug === slug);
+    const allClaimsResolved = claimantClaims.length > 0
+      && claimantClaims.every((claim) => claim.resolved && claim.path);
+    const claimantOwnedBefore = allClaimsResolved && claimantClaims.every((claim) => (
+      beforeOwners.get(claim.routeKey)?.has(removal.jobKey) === true
+    ));
+    const nextOwnersClaimEveryRoute = allClaimsResolved && prior.length === 1
+      && claimantClaims.every((claim) => {
+        const unresolvedKey = `unresolved:${JSON.stringify([claim.locale, claim.slug])}`;
+        const owners = afterOwners.get(claim.routeKey);
+        return !afterOwners.has(unresolvedKey)
+          && owners instanceof Set
+          && owners.size === 1
+          && owners.has(prior[0]);
+      });
+    const claimantStillOwns = allClaimsResolved && claimantClaims.some((claim) => (
+      afterOwners.get(claim.routeKey)?.has(removal.jobKey) === true
+    ));
     if (
       claimantOwnedBefore
       && prior.length === 1
       && nextCanonical.length === 1
-      && next.length === 1
       && prior[0] === nextCanonical[0]
-      && prior[0] === next[0]
+      && nextOwnersClaimEveryRoute
       && !claimantStillOwns
     ) {
       safeCrossJobDecontaminations.push({ slug, ownerJobId: prior[0] });

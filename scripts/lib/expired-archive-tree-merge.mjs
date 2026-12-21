@@ -92,19 +92,22 @@ function loadShards(view, key) {
 
 const flatten = (shards) => shards.flatMap((shard) => shard.rows);
 
-function placement(shards) {
-  const bySlug = new Map();
+/** Emitted-route placement keeps equal slug text in distinct cantons separate. */
+export function placement(shards) {
+  const byRoute = new Map();
   for (const shard of shards) {
     for (const row of shard.rows) {
-      if (row?.slug && !bySlug.has(row.slug)) bySlug.set(row.slug, shard.name);
+      for (const route of localeRouteKeys(row)) {
+        if (!byRoute.has(route)) byRoute.set(route, shard.name);
+      }
     }
   }
-  return bySlug;
+  return byRoute;
 }
 
 function placementsDisagree(a, b) {
-  for (const [slug, file] of a) {
-    if (b.has(slug) && b.get(slug) !== file) return true;
+  for (const [route, file] of a) {
+    if (b.has(route) && b.get(route) !== file) return true;
   }
   return false;
 }

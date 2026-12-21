@@ -34,6 +34,7 @@ import { readJsonFile } from './lib/read-large-json.mjs';
 import path from 'node:path';
 import { createCantonResolvers, AGGREGATE_KEY } from '../build-plugins/shared/cantonResolvers.mjs';
 import { readAllKnownJobSlugs, writeAllKnownJobSlugs } from './lib/all-known-job-slugs-store.mjs';
+import { jobDetailOwnershipPathsFor } from './lib/published-slug-stability.mjs';
 
 const JOBS_PATH = path.resolve('data/jobs.json');
 const CANTON_SLUGS_PATH = path.resolve('data/canton-url-slugs.json');
@@ -47,7 +48,7 @@ const LOCALE_PREFIX = { it: '', en: '/en', de: '/de', fr: '/fr' };
 // JSON the raw-node runtime reads with `fs` (Vite consumers import it instead).
 const cantonSlugFile = JSON.parse(fs.readFileSync(CANTON_SLUGS_PATH, 'utf8'));
 const municipalitiesFile = JSON.parse(fs.readFileSync(MUNI_PATH, 'utf8'));
-const { resolveCantonSection, resolveJobCanton, ALL_CANTON_CODES } = createCantonResolvers({
+  const { resolveCantonSection, ALL_CANTON_CODES } = createCantonResolvers({
   cantonSlugFile,
   municipalitiesFile,
 });
@@ -72,8 +73,9 @@ for (const locale of LOCALES) {
 const tracking = readAllKnownJobSlugs();
 const jobs = readJsonFile(JOBS_PATH);
 
-// 1. Index every job slug-alias -> job (so we can resolve its canton).
-const slugToJob = new Map();
+// 1. Index every slug alias to all rows that claim it. A slug is only a URL
+// owner after the active renderer's canton path is resolved below.
+const slugToJobs = new Map();
 for (const job of jobs) {
   const aliases = new Set();
   if (job?.slug) aliases.add(String(job.slug));
@@ -88,7 +90,9 @@ for (const job of jobs) {
     }
   }
   for (const alias of aliases) {
-    if (!slugToJob.has(alias)) slugToJob.set(alias, job);
+    const owners = slugToJobs.get(alias) || [];
+    if (!owners.includes(job)) owners.push(job);
+    slugToJobs.set(alias, owners);
   }
 }
 
@@ -96,6 +100,8 @@ let rewritten = 0;
 let kept = 0;
 let orphanKept = 0;
 let nonSectionSkipped = 0;
+let ambiguousOwnerKept = 0;
+let unresolvedOwnerKept = 0;
 const cantonStats = new Map();
 
 const out = {};
@@ -104,13 +110,45 @@ for (const [trackingSlug, entry] of Object.entries(tracking)) {
     out[trackingSlug] = entry;
     continue;
   }
-  const job = slugToJob.get(trackingSlug);
-  if (!job) {
+  const owners = slugToJobs.get(trackingSlug);
+  if (!owners || owners.length === 0) {
     orphanKept++;
     out[trackingSlug] = entry;
     continue;
   }
-  const canton = resolveJobCanton({ canton: job.canton, location: job.location });
+  const cantonByLocale = new Map();
+  let ambiguous = false;
+  let unresolved = false;
+  for (const locale of LOCALES) {
+    const candidates = owners.map((job) => jobDetailOwnershipPathsFor(
+      locale,
+      trackingSlug,
+      job,
+      { expired: false },
+    ));
+    if (candidates.some((candidate) => !candidate || candidate.paths.length === 0)) {
+      unresolved = true;
+      break;
+    }
+    const canonicalPaths = new Set(candidates.map((candidate) => candidate.paths[0]));
+    if (canonicalPaths.size > 1) {
+      ambiguous = true;
+      break;
+    }
+    cantonByLocale.set(locale, candidates[0].canton);
+  }
+  if (unresolved || ambiguous) {
+    if (unresolved) unresolvedOwnerKept++;
+    else ambiguousOwnerKept++;
+    out[trackingSlug] = entry;
+    continue;
+  }
+  const canton = cantonByLocale.get('it');
+  if (!canton) {
+    unresolvedOwnerKept++;
+    out[trackingSlug] = entry;
+    continue;
+  }
   cantonStats.set(canton, (cantonStats.get(canton) || 0) + 1);
   // Reconcile EVERY locale path to the job's CURRENT canton section — not only
   // TI→canton. The old `if (!oldPath.startsWith(tiPrefix)) continue` skipped any
@@ -176,6 +214,8 @@ console.log(`  total tracking entries:      ${Object.keys(tracking).length}`);
 console.log(`  rewritten (non-TI job):      ${rewritten}`);
 console.log(`  kept (TI job — invariance):  ${kept}`);
 console.log(`  kept (orphan, no live job):  ${orphanKept}`);
+  console.log(`  kept (ambiguous route owner): ${ambiguousOwnerKept}`);
+  console.log(`  kept (unresolved canton):     ${unresolvedOwnerKept}`);
 console.log(`  skipped (non-section path):  ${nonSectionSkipped}`);
 console.log('  canton distribution of matched jobs:');
 const cantonSorted = [...cantonStats.entries()].sort((a, b) => b[1] - a[1]);

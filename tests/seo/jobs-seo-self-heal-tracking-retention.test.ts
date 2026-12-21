@@ -111,13 +111,15 @@ describe('self-heal tracking retention', () => {
   });
 
   it('prunes after expired-path readers and before the previous-slug phase', () => {
-    const lastExpiredPathRead = pluginSource.lastIndexOf('tracking[baseSlug]?.[baseLocale]');
+    const lastExpiredPathRead = pluginSource.lastIndexOf('const baseRelativePath = baseRoutePath;');
     const prune = pluginSource.indexOf('const selfHealTrackingRetention = pruneSelfHealTracking(');
     const previousSlugPhase = pluginSource.indexOf(
       '/* ── Retained full-content pages for previousSlugs',
     );
 
     expect(lastExpiredPathRead).toBeGreaterThan(-1);
+    expect(pluginSource).toContain('const baseRouteClaim = resolveExpiredCanonicalRouteForEmission(ej, baseLocale, baseSlug);');
+    expect(pluginSource).toContain('const baseRoutePath = withSlash(baseRouteClaim.path);');
     expect(prune).toBeGreaterThan(lastExpiredPathRead);
     expect(previousSlugPhase).toBeGreaterThan(prune);
     expect(pluginSource).toContain('const isSelfHealTrackingPathClaimed = (relativePath: string): boolean => pathWasClaimed(');
@@ -125,12 +127,12 @@ describe('self-heal tracking retention', () => {
   });
 
   it('releases expired-sweep rows on every sweep exit and preserves cross-locale rows', () => {
-    const release = pluginSource.indexOf('const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number, owner: any)');
-    const releaseCalls = [...pluginSource.matchAll(/releaseExpiredSweepSlug\(slug, expiredSlugIndex, expiredRouteOwner\);/gu)]
+    const release = pluginSource.indexOf('const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number, owner: ExpiredArchiveRecordWithIdentity | undefined, task: ExpiredSweepTask)');
+    const releaseCalls = [...pluginSource.matchAll(/releaseExpiredSweepSlug\(slug, expiredSlugIndex, expiredRouteOwner, sweepTask\);/gu)]
       .map((match) => match.index ?? -1);
     const noResolvedLocalePaths = pluginSource.indexOf('if (!localeList.some((locale) => paths[locale])) {');
     const noResolvedLocaleRelease = pluginSource.indexOf(
-      'releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner);',
+      'releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);',
       noResolvedLocalePaths,
     );
     const noResolvedLocaleDrain = pluginSource.indexOf(
@@ -151,7 +153,7 @@ describe('self-heal tracking retention', () => {
     expect(releaseCalls.every((index) => index > release && index < crossLocalePass)).toBe(true);
     expect(retainedCrossLocaleSlugs).toBeGreaterThan(release);
     expect(retainedCrossLocaleSlugs).toBeLessThan(crossLocalePass);
-    const payloadRetained = pluginSource.indexOf('retainUnclaimedArchiveRoutes(slug, owner);', release);
+    const payloadRetained = pluginSource.indexOf('retainUnclaimedArchiveRoutes(slug, owner, task.routePaths);', release);
     const originalAliasReleased = pluginSource.indexOf('archiveOverflow.delete(slug);', payloadRetained);
     expect(payloadRetained).toBeGreaterThan(release);
     expect(originalAliasReleased).toBeGreaterThan(payloadRetained);

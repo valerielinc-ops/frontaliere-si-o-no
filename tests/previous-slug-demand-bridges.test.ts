@@ -337,3 +337,33 @@ describe('cross-locale aliases at verified archive paths', () => {
     expect(run([matching], [archive, otherArchive]).aliases.has(`en:${oldSlug}`)).toBe(false);
   });
 });
+
+describe('path-keyed archived owners with a shared locale+slug', () => {
+  it('keeps both exact archive paths and refuses a slug-only Worker destination', () => {
+    const slug = 'role-buchs-shared';
+    const archived = {
+      id: 'same-buchs-posting',
+      url: 'https://example.test/jobs/same-buchs-posting',
+      sourceIdentity: 'url:https://example.test/jobs/same-buchs-posting',
+      slug,
+      slugByLocale: { it: slug },
+      title: 'Role in Buchs',
+      company: 'Example AG',
+      location: 'Buchs',
+      canton: 'AG',
+      routeOwners: [{
+        locale: 'it',
+        slug,
+        path: buildCanonicalJobDetailPath('it', 'TI', slug).replace(/\/+$/, ''),
+        canton: 'TI',
+      }],
+    };
+    const guard = createPreviousJobAliasOwnership(new Set([slug]));
+    guard.observeArchive(archived, slug);
+
+    expect(guard.archiveLeaves.has(slug)).toBe(true);
+    expect(guard.admitWorkerDestination('it', slug, buildCanonicalJobDetailPath('it', 'AG', 'another-job'))).toBe(false);
+    expect(guard.admitWorkerDestination('it', slug, buildCanonicalJobDetailPath('it', 'TI', 'another-job'))).toBe(false);
+    expect(guard.admitCrossLocaleDestination('it', slug, buildCanonicalJobDetailPath('en', 'AG', 'another-job'))).toBe(false);
+  });
+});

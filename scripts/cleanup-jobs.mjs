@@ -36,6 +36,7 @@ import {
   normalizeExpiredEntryTitles,
   normalizeExpiredAtEntries,
 } from './lib/expired-jobs-archive.mjs';
+import { explicitExpiredRouteOwnersFor } from './lib/published-slug-stability.mjs';
 import { isSliceFile, listSliceFilePaths } from './lib/crawler-slice-files.mjs';
 import { readExpiredSliceShards, writeExpiredSliceRows } from './lib/expired-slice-store.mjs';
 
@@ -298,6 +299,12 @@ const EXPIRED_JOBS_CAP = 5000;
  * Build an expired-job archive entry from a job object.
  */
 function buildExpiredEntry(job) {
+  const routeOwnerEvidence = explicitExpiredRouteOwnersFor(job);
+  if (routeOwnerEvidence.invalid.length > 0) {
+    const error = new Error('cleanup-jobs: malformed route-owner evidence cannot be archived');
+    error.code = 'UNRESOLVED_ROUTE_OWNERSHIP';
+    throw error;
+  }
   const sourceIdentity = job?.sourceIdentity || (job?.url ? buildStableJobIdentity(job) : '');
   const entry = {
     id: job?.id || job?.externalId || job?.jobId || undefined,
@@ -328,6 +335,9 @@ function buildExpiredEntry(job) {
         && Object.keys(job.previousSlugCantonByLocale).length > 0
       ? JSON.parse(JSON.stringify(job.previousSlugCantonByLocale))
       : undefined,
+    routeOwners: routeOwnerEvidence.owners.length > 0
+      ? JSON.parse(JSON.stringify(routeOwnerEvidence.owners))
+      : undefined,
     // FRO-343: preserve address + salary data for rich soft-landing pages
     postalCode: job.postalCode || '',
     streetAddress: job.streetAddress || '',
@@ -353,6 +363,7 @@ function buildExpiredEntry(job) {
   if (!entry.canton) delete entry.canton;
   if (!entry.id) delete entry.id;
   if (entry.dedupArchive !== true) delete entry.dedupArchive;
+  if (!entry.routeOwners) delete entry.routeOwners;
   if (sourceIdentity) entry.sourceIdentity = sourceIdentity;
   if (job.firstSeenAt) entry.firstSeenAt = job.firstSeenAt;
   if (!entry.sourceIdentityHistory) delete entry.sourceIdentityHistory;
