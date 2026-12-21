@@ -118,7 +118,8 @@ describe('self-heal tracking retention', () => {
     );
 
     expect(lastExpiredPathRead).toBeGreaterThan(-1);
-    expect(pluginSource).toContain('const baseRoutePath = buildCanonicalJobDetailPath(baseLocale, baseRouteCanton, baseSlug);');
+    expect(pluginSource).toContain('const baseRouteClaim = resolveExpiredCanonicalRouteForEmission(ej, baseLocale, baseSlug);');
+    expect(pluginSource).toContain('const baseRoutePath = withSlash(baseRouteClaim.path);');
     expect(prune).toBeGreaterThan(lastExpiredPathRead);
     expect(previousSlugPhase).toBeGreaterThan(prune);
     expect(pluginSource).toContain('const isSelfHealTrackingPathClaimed = (relativePath: string): boolean => pathWasClaimed(');

@@ -125,6 +125,10 @@ describe('SEO builder noindex guards', () => {
       path.resolve(__dirname, '..', 'build-plugins', 'jobsSeoPagesPlugin.ts'),
       'utf-8',
     );
+    const bridgeSource = readFileSync(
+      path.resolve(__dirname, '..', 'build-plugins', 'shared', 'expiredCrossLocaleBridge.ts'),
+      'utf-8',
+    );
 
     it('expired job soft-landing pages use self-canonical and conditional noindex for thin content', () => {
       const start = source.indexOf('// 3. Generate soft-landing pages for expired slugs');
@@ -334,9 +338,9 @@ describe('SEO builder noindex guards', () => {
     });
 
     it('does not clone an already-marked noindex alias', () => {
-      const start = source.indexOf('function noindexJobAliasHtml');
-      const end = source.indexOf('function hasNoindexRobotsMeta', start);
-      const helper = source.slice(start, end);
+      const start = bridgeSource.indexOf('export function noindexJobAliasHtml');
+      const end = bridgeSource.indexOf('export function writeExpiredCrossLocaleBridgeHtml', start);
+      const helper = bridgeSource.slice(start, end);
       expect(start).toBeGreaterThan(-1);
       expect(end).toBeGreaterThan(start);
       expect(helper).toContain('if (existingRobotsTag === noindexTag) return markJobBoardNoindexTargetHtml(html);');
@@ -348,9 +352,12 @@ describe('SEO builder noindex guards', () => {
       const expiredBlock = source.slice(expiredStart, expiredEnd);
       expect(expiredStart).toBeGreaterThan(-1);
       expect(expiredEnd).toBeGreaterThan(expiredStart);
-      expect(expiredBlock).toContain('const noindexCrossLocaleExpiredHtml = noindexJobAliasHtml(bridgeHtml);');
-      expect(expiredBlock).toContain('jobsSeoReuse?.finish(crossLocaleExpiredReuse, noindexCrossLocaleExpiredHtml);');
-      expect(expiredBlock).toContain('_qw(indexFile, noindexCrossLocaleExpiredHtml);');
+      expect(expiredBlock).toContain('const noindexCrossLocaleExpiredHtml = writeExpiredCrossLocaleBridgeHtml({');
+      expect(expiredBlock).toContain('targetSlug: baseSlug,');
+      expect(expiredBlock).toContain('jobsSeoReuse?.finish(crossLocaleExpiredReuse, html);');
+      expect(expiredBlock).toContain('_qw(indexFile, html);');
+      expect(bridgeSource).toContain('const noindexHtml = noindexJobAliasHtml(bridgeHtml);');
+      expect(bridgeSource).toContain('input.write(input.path, noindexHtml);');
 
       const activeStart = source.indexOf('/* ── Cross-locale reconciliation bridge pages');
       const activeEnd = source.indexOf('if (crossLocaleCount > 0)', activeStart);
