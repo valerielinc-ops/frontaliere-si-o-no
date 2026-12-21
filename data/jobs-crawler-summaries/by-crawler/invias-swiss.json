@@ -1,7 +1,7 @@
 {
   "key": "invias-swiss",
   "label": "Invias AG",
-  "generatedAt": "2026-12-20T23:20:23.114Z",
+  "generatedAt": "2026-12-21T10:40:42.250Z",
   "total": 5,
   "discovered": 5,
   "parsed": 5,
@@ -66,10 +66,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 17207,
-  "avgDurationMs": 17207,
+  "durationMs": 13280,
+  "avgDurationMs": 13280,
   "durationHistory": [
-    17207
+    13280
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -87,7 +87,7 @@
       "url": "https://invias.swiss/jobs/holzbauplanerin-80-100",
       "source": "Invias AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:20:13.205Z",
+      "crawledAt": "2026-12-21T10:40:37.379Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -124,7 +124,7 @@
         "checkedAt": "2026-11-09T15:44:06.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T23:20:13.205Z",
+      "validThrough": "2027-02-03T10:40:37.379Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -146,7 +146,7 @@
       "url": "https://invias.swiss/jobs/holzbauingenieurin-bauingenieurin-80-100",
       "source": "Invias AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:20:13.200Z",
+      "crawledAt": "2026-12-21T10:40:37.378Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -183,7 +183,7 @@
         "checkedAt": "2026-11-09T15:44:06.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T23:20:13.200Z",
+      "validThrough": "2027-02-03T10:40:37.378Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -205,7 +205,7 @@
       "url": "https://invias.swiss/jobs/bauleiterin-80-100",
       "source": "Invias AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:20:13.194Z",
+      "crawledAt": "2026-12-21T10:40:37.371Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -242,7 +242,7 @@
         "checkedAt": "2026-11-09T15:44:06.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T23:20:13.194Z",
+      "validThrough": "2027-02-03T10:40:37.371Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -264,7 +264,7 @@
       "url": "https://invias.swiss/jobs/projektleiterin-80-100",
       "source": "Invias AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:20:13.191Z",
+      "crawledAt": "2026-12-21T10:40:37.370Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -301,7 +301,7 @@
         "checkedAt": "2026-11-09T15:44:06.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T23:20:13.191Z",
+      "validThrough": "2027-02-03T10:40:37.370Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -323,7 +323,7 @@
       "url": "https://invias.swiss/jobs/zeichnerin-fachrichtung-architektur-60-100",
       "source": "Invias AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:20:13.187Z",
+      "crawledAt": "2026-12-21T10:40:37.368Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -360,7 +360,7 @@
         "checkedAt": "2026-11-09T15:44:06.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T23:20:13.187Z",
+      "validThrough": "2027-02-03T10:40:37.368Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -371,5 +371,5 @@
       }
     }
   ],
-  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }
