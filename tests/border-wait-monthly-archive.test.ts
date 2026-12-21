@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { compactBorderWaitArchiveDay, readBorderWaitArchive, writeBorderWaitArchive } from '../scripts/lib/border-wait-monthly-archive.mjs';
 import { generateBorderWaitArchives } from '../build-plugins/borderWaitPagesPlugin';
+import { buildArchivePath } from '../build-plugins/borderWaitData';
 import { htmlHasIndexableRobots } from '../build-plugins/shared/incrementalHtmlReuse.mjs';
 const today = new Date();
 const monthStart = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
@@ -60,6 +61,38 @@ describe('durable border-wait monthly facts', () => {
     expect(italian).toContain('media 12 min');
     expect(italian).toContain('Campioni verificati · 72');
     expect(italian).not.toContain('999 min');
+  });
+
+  it.each([
+    ['it', 'Rispetto a', 'Nessuna misura verificata disponibile'],
+    ['en', 'Compared with', 'No verified measurements are available'],
+    ['de', 'Gegenüber', 'keine geprüften Messungen vor'],
+    ['fr', 'Par rapport à', 'Aucune mesure vérifiée disponible'],
+  ] as const)('%s compares only attested months using the same sample weights as the tile', (locale, comparison, unavailable) => {
+    const prevDate = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 1, 0)).toISOString().slice(0, 10);
+    const current = { date: previousDay, perCrossing: {
+      gaggiolo: [
+        { avg: 4, samples: 1, waitQuality: 'live' },
+        { avg: 24, samples: 9, waitQuality: 'live' },
+        { avg: 999 },
+      ],
+    } };
+    const legacy = { date: prevDate, perCrossing: { gaggiolo: [{ avg: 888 }] } };
+    const attested = { date: prevDate, perCrossing: { gaggiolo: [{ avg: 9, samples: 2, waitQuality: 'live' }] } };
+    const currentPath = buildArchivePath(locale, 'gaggiolo', previousDay.slice(0, 7));
+    const previousPath = buildArchivePath(locale, 'gaggiolo', prevDate.slice(0, 7));
+    const withoutEvidence = generateBorderWaitArchives({ history: [current, legacy], today });
+    expect(withoutEvidence[previousPath]).toContain(unavailable);
+    expect(withoutEvidence[previousPath]).not.toMatch(/888 min|TomTom|15 (minuti|minuten|minutes)/i);
+    expect(withoutEvidence[currentPath]).not.toContain(comparison);
+
+    const verified = generateBorderWaitArchives({ history: [current, attested], today })[currentPath];
+    const insight = verified.match(new RegExp(`${comparison}[^<]*`))?.[0];
+    expect(insight).toContain('9 min');
+    expect(insight).toContain('22 min');
+    expect(verified).toContain('· 10</small>');
+    expect(verified).not.toMatch(/999 min|TomTom|15 (minuti|minuten|minutes)/i);
+    expect(verified).toContain(`https://frontaliereticino.ch${currentPath}`);
   });
 
   it('retains closed months after daily files disappear, without archiving the current month', () => {

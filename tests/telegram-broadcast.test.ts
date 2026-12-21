@@ -465,10 +465,12 @@ describe('no broadcast link ships untagged', () => {
 function cell(avg: number, samples = 10) {
   return { min: Math.max(0, avg - 2), avg, max: avg + 2, samples };
 }
-function makeHours(avg: number): Array<ReturnType<typeof cell> | null> {
-  return Array.from({ length: 24 }, (_, h) => (h >= 6 && h < 20 ? cell(avg) : null));
+type DigestCell = ReturnType<typeof cell> & { waitQuality?: 'live' };
+function makeHours(avg: number, attested = true): Array<DigestCell | null> {
+  const bucket: DigestCell = attested ? { ...cell(avg), waitQuality: 'live' } : cell(avg);
+  return Array.from({ length: 24 }, (_, h) => (h >= 6 && h < 20 ? bucket : null));
 }
-function writeDay(dir: string, date: string, perCrossing: Record<string, Array<ReturnType<typeof cell> | null>>) {
+function writeDay(dir: string, date: string, perCrossing: Record<string, Array<DigestCell | null>>) {
   writeFileSync(path.join(dir, `${date}.json`), JSON.stringify({ date, perCrossing }));
 }
 
@@ -488,10 +490,12 @@ describe('buildWeeklyBorderDigest', () => {
         'chiasso-centro': makeHours(2), // fastest
         'ponte-tresa': makeHours(25),   // slowest
         gaggiolo: makeHours(10),
+        'chiasso-brogeda': makeHours(0, false),
       });
     }
     const { text, rankedCount } = buildWeeklyBorderDigest({ historyDir: dir, todayIso: '2026-07-10' });
     expect(rankedCount).toBe(3);
+    expect(text).not.toContain('utm_content=chiasso-brogeda');
     // fastest section names Chiasso Centro before the slowest section
     const fastIdx = text.indexOf('Chiasso Centro');
     const slowIdx = text.indexOf('Ponte Tresa');

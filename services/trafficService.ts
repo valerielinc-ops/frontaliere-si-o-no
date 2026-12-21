@@ -88,6 +88,7 @@ function toTrafficData(
  nowMs: number,
 ): TrafficData {
  const sanitized = publicBorderWaitFields({ ...entry, lastUpdate }, nowMs);
+ const { status } = sanitized;
  return {
   crossingName,
   lastUpdate,
@@ -98,7 +99,7 @@ function toTrafficData(
   waitTimeMinutes: sanitized.waitTimeMinutes ?? undefined,
   approachMinutes: sanitized.approachMinutes ?? undefined,
   totalCrossingMinutes: sanitized.totalCrossingMinutes ?? undefined,
-  status: sanitized.status ?? undefined,
+  status: status === 'green' || status === 'yellow' || status === 'red' ? status : undefined,
   ...Object.fromEntries(OFFICIAL_BORDER_TRAFFIC_FIELDS.map(key => [key, entry[key as keyof BorderWaitSnapshotEntry]])),
  };
 }

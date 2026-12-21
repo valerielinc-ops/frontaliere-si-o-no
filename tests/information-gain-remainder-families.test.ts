@@ -309,7 +309,7 @@ const syntheticHistory = (): BorderWaitHistoryDay[] => {
           const peak = hour === 7 || hour === 8 || hour === 17 || hour === 18 ? 2.5 : 1;
           const weekdayFactor = weekday >= 5 ? 0.5 + unit(`${crossing}:${weekday}`) : 0.8 + unit(`${crossing}:${weekday}`);
           const avg = Math.round(base * peak * weekdayFactor * (0.6 + 0.8 * unit(`${crossing}:${date}:${hour}`)));
-          return { min: 0, avg, max: avg * 2, samples: 4 };
+          return { min: 0, avg, max: avg * 2, samples: 4, waitQuality: 'live' };
         });
       }
       days.push({ date, perCrossing });

@@ -303,16 +303,16 @@ describe('runWebcamOnlyCollection', () => {
     const saved = adminState.savedCurrent as unknown as CrossingResult[];
     for (const r of saved) {
       expect(r.source).toBe('webcam');
-      expect(r.approachMinutes).toBe(0);
-      expect(r.totalCrossingMinutes).toBe(r.waitTimeMinutes);
+      expect(r).toMatchObject({
+        waitTimeMinutes: null, approachMinutes: null, totalCrossingMinutes: null,
+        status: null, waitQuality: 'unavailable',
+      });
       expect(r).not.toHaveProperty('direction');
     }
 
     const byName = new Map(saved.map((r) => [r.crossingName, r]));
-    expect(byName.get(first.name)?.waitTimeMinutes).toBe(22);
-    expect(byName.get(first.name)?.status).toBe('red');
-    expect(byName.get(second.name)?.waitTimeMinutes).toBe(8);
-    expect(byName.get(second.name)?.status).toBe('yellow');
+    expect(byName.get(first.name)).toHaveProperty('webcamEstimateMinutes', 22);
+    expect(byName.get(second.name)).toHaveProperty('webcamEstimateMinutes', 8);
   });
 
   it('skips crossings with no CV feed (analyzeWebcamForCrossing → null)', async () => {
@@ -354,7 +354,7 @@ describe('runWebcamOnlyCollection', () => {
     expect(adminState.savedCurrent).toHaveLength(0);
   });
 
-  it('keeps numeric-string official measurements in the webcam-only fallback', async () => {
+  it('keeps numeric-string official notices separate from attested waits', async () => {
     const crossing = BORDER_CROSSINGS[0];
     const { runWebcamOnlyCollection } = (await import(
       '../functions/src/trafficSchedulerCore.js'
@@ -376,15 +376,18 @@ describe('runWebcamOnlyCollection', () => {
     expect(adminState.savedCurrent).toHaveLength(1);
     expect(adminState.savedCurrent[0]).toMatchObject({
       crossingName: crossing.name,
-      waitTimeMinutes: 12,
-      approachMinutes: 4,
-      totalCrossingMinutes: 16,
+      waitTimeMinutes: null,
+      approachMinutes: null,
+      totalCrossingMinutes: null,
+      waitQuality: 'unavailable',
+      officialQueueMinutes: 12,
+      officialApproachMinutes: 4,
       officialQueueKm: 1.5,
       source: 'official',
     });
   });
 
-  it('maps a clear road (low score) to a green 0-minute estimate', async () => {
+  it('keeps a clear webcam frame from producing a green live wait', async () => {
     const crossing = BORDER_CROSSINGS[0];
     webcamBySlug.set(slugifyCrossingName(crossing.name), {
       congestionScore: 0.1, // below the 0.40 trust floor → 0 min
@@ -401,8 +404,7 @@ describe('runWebcamOnlyCollection', () => {
 
     expect(result.collected).toBe(1);
     const saved = adminState.savedCurrent as unknown as CrossingResult[];
-    expect(saved[0].waitTimeMinutes).toBe(0);
-    expect(saved[0].status).toBe('green');
+    expect(saved[0]).toMatchObject({ waitTimeMinutes: null, status: null, webcamEstimateMinutes: 0 });
     expect(saved[0].source).toBe('webcam');
   });
 
@@ -468,7 +470,7 @@ describe('runTrafficCollection — routes to webcam-only fallback', () => {
     expect(result.collected).toBe(1);
     const saved = adminState.savedCurrent as unknown as CrossingResult[];
     expect(saved[0].source).toBe('webcam');
-    expect(saved[0].waitTimeMinutes).toBe(22);
+    expect(saved[0]).toMatchObject({ waitTimeMinutes: null, status: null, webcamEstimateMinutes: 22 });
   });
 
   it('keeps the original skip-and-return-0 behavior when webcam is disabled and budget is exhausted', async () => {
@@ -523,8 +525,7 @@ describe('runTrafficCollection — routes to webcam-only fallback', () => {
     expect(result.source).toBe('webcam-only');
     expect(result.collected).toBe(1);
     const saved = adminState.savedCurrent as unknown as CrossingResult[];
-    expect(saved[0].waitTimeMinutes).toBe(15);
-    expect(saved[0].status).toBe('red');
+    expect(saved[0]).toMatchObject({ waitTimeMinutes: null, status: null, webcamEstimateMinutes: 15 });
   });
 
   it('keeps returning 0 (no webcam work) when no provider AND webcam disabled', async () => {

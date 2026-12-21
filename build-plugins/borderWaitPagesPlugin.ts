@@ -93,7 +93,7 @@ import {
   renderBorderWaitComparison,
   renderBorderWaitPicker,
 } from './borderWaitComparison';
-import { renderArchiveMonthInsights } from './borderWaitArchiveInsights';
+import { isAttestedArchiveCell, renderArchiveMonthInsights, type ArchiveHistoryDay } from './borderWaitArchiveInsights';
 import { cleanNamespaces, cleanSitemapFiles } from './shared/distNamespaceCleanup';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { imageObjectLdDocument } from '../services/seo/imageObjectLd';
@@ -3052,16 +3052,11 @@ function renderHubPage(inp: HubInputs): string {
 
 // ── Monthly archive ────────────────────────────────────────────
 
-interface BorderWaitArchiveDay {
-  date: string;
-  perCrossing: Partial<Record<BorderCrossingSlug, Array<null | { avg: number }>>>;
-}
-
 interface ArchiveInputs {
   locale: BorderWaitLocale;
   crossing: BorderCrossingSlug;
   monthKey: string;
-  history: BorderWaitArchiveDay[];
+  history: ArchiveHistoryDay[];
   today: Date;
   /** dist directory for entry-asset resolution (omit in tests). */
   distDir?: string;
@@ -3081,9 +3076,7 @@ function renderArchiveContextProse(
   crossingLabel: string,
   monthKey: string,
   region: BorderCrossingRegion,
-  peakWindow: string,
   overallAvg: number | null,
-  observedDays: number,
 ): string {
   const regionDisplay = regionLabel(COPY[locale], region);
   const meanTxt = overallAvg === null
@@ -3092,121 +3085,51 @@ function renderArchiveContextProse(
       : locale === 'de' ? 'für den Monat nicht verfügbar'
       : 'non disponible pour le mois')
     : `${overallAvg} min`;
-  const peakDefault = peakWindow || (locale === 'fr' ? '6h30–8h30 et 17h00–19h00' : '6:30–8:30 and 17:00–19:00');
-  // The Lugano–A2 motorway-leg travel time and "events in Como" framing are
-  // verified facts for the Ticino–Italy corridor only; they are wrong for
-  // Switzerland–Germany crossings AND for the Grigioni/Vallese–Italy alpine
-  // corridor, so this prose (and the matching FAQ answer below) branches on
-  // the corridor, not the country (#4545).
-  const isTicinoCorridor = isTicinoRegion(region);
-
   const headline =
     locale === 'it' ? `Come leggere lo storico ${crossingLabel} (${monthKey})`
     : locale === 'en' ? `How to read the ${crossingLabel} archive (${monthKey})`
     : locale === 'de' ? `Wie das ${crossingLabel}-Archiv (${monthKey}) zu lesen ist`
     : `Comment lire les archives ${crossingLabel} (${monthKey})`;
 
-  const paragraphs = locale === 'it' ? [
-    `La tabella aggrega ${observedDays} giorni di osservazioni TomTom per ${crossingLabel} nel mese ${monthKey}. Ogni cella della colonna "minuti d'attesa" è la media oraria su tutti i giorni feriali e festivi del mese a quell'ora: la cella delle 07:00 racchiude tutte le rilevazioni fatte tra le 07:00 e le 07:59 di ogni giorno. La media mensile complessiva è ${meanTxt}, calcolata sull'intera giornata 24/24. Le ore con "—" non hanno raccolto abbastanza polling per produrre una stima affidabile (tipicamente le notti profonde, 02:00–04:00, sui valichi minori senza copertura BAZG).`,
-    `Per pianificare un viaggio futuro a ${crossingLabel}, confronta le ore di picco osservate con la finestra teorica della zona ${regionDisplay} (${peakDefault} CET). Le ore con valori sopra la media indicano una congestione stabile, prevedibile mese dopo mese e principalmente trainata dal flusso pendolare frontaliere; le ore con valori bassi rappresentano finestre operative — utili per anticipare la partenza al mattino, posticipare il rientro alla sera, o programmare uno spostamento atipico (visita medica, appuntamento, viaggio non lavorativo). Lo storico copre solo il segmento di approccio + checkpoint del valico: ${
-      isTicinoCorridor
-        ? `la percorrenza dell'autostrada A2 da Lugano fino a ${crossingLabel} non è inclusa e va sommata a parte (12–25 minuti tipici).`
-        : `il tempo di percorrenza per raggiungere il valico dal tuo punto di partenza non è incluso e va sommato a parte.`
-    }`,
-    `Per scegliere il valico migliore in un dato giorno, confronta lo storico di ${crossingLabel} con quello dei valichi alternativi della stessa zona ${regionDisplay}: nel mese ${monthKey} le code possono spostarsi da un valico all'altro a seconda di ${
-      isTicinoCorridor ? `cantieri sull'A2, manifestazioni a Como` : `lavori stradali, eventi locali`
-    } o eventi pendolari atipici. La pagina di dettaglio "oggi" del valico mostra il dato live aggiornato ogni 10–15 minuti durante le fasce di picco, mentre lo storico mensile resta utile come baseline contro cui confrontare l'anomalia del giorno.`,
-  ] : locale === 'en' ? [
-    `The table aggregates ${observedDays} days of TomTom observations for ${crossingLabel} in ${monthKey}. Each cell in the "wait minutes" column is the hourly average over every weekday and weekend in the month at that time: the 07:00 cell pools every reading taken between 07:00 and 07:59 each day. The monthly mean is ${meanTxt}, computed over the full 24-hour day. Hours showing "—" lack enough polling samples to produce a reliable estimate (typically deep night, 02:00–04:00, at minor crossings without BAZG coverage).`,
-    `To plan a future trip via ${crossingLabel}, compare the observed peak hours against the theoretical window for the ${regionDisplay} cluster (${peakDefault} CET). Hours above the monthly mean signal stable congestion, repeatable month after month and primarily driven by cross-border commuter flow; hours below the mean represent operational windows — useful for an earlier morning departure, a later evening return, or an atypical trip (medical appointment, non-work travel). The archive covers only the approach + checkpoint segment of the crossing: ${
-      isTicinoCorridor
-        ? `A2 motorway travel time from Lugano to ${crossingLabel} is not included and must be added separately (typically 12–25 minutes).`
-        : `motorway travel time to reach the crossing from your own starting point is not included and must be added separately.`
-    }`,
-    `To pick the best crossing for a given day, compare the ${crossingLabel} archive with the same-month archive of nearby crossings in the ${regionDisplay} cluster: in ${monthKey} queues can shift between crossings depending on ${
-      isTicinoCorridor ? `A2 roadworks, events in Como` : `roadworks, local events`
-    } or atypical commuter peaks. The crossing's "today" detail page shows the live value, refreshed every 10–15 minutes during peak windows, while the monthly archive stays useful as a baseline to detect day-of-week anomalies.`,
-  ] : locale === 'de' ? [
-    `Die Tabelle aggregiert ${observedDays} Beobachtungstage von TomTom für ${crossingLabel} im Monat ${monthKey}. Jede Zelle der Spalte "Wartezeit (Min.)" ist der Stundendurchschnitt über alle Werk- und Wochenendtage des Monats zur jeweiligen Stunde: Die 07:00-Zelle bündelt jede Messung zwischen 07:00 und 07:59 pro Tag. Der Monatsdurchschnitt liegt bei ${meanTxt}, gerechnet über die ganze 24-Stunden-Spanne. Stunden mit "—" haben zu wenig Polling-Proben für eine verlässliche Schätzung (typischerweise tiefe Nacht, 02:00–04:00, bei kleineren Übergängen ohne BAZG-Abdeckung).`,
-    `Zur Planung einer künftigen Fahrt über ${crossingLabel} vergleichen Sie die beobachteten Spitzenzeiten mit dem theoretischen Fenster der Zone ${regionDisplay} (${peakDefault} MEZ). Stunden über dem Monatsdurchschnitt signalisieren stabile Stauungen, monatlich wiederkehrend und hauptsächlich vom Grenzgänger-Pendlerstrom getrieben; Stunden unter dem Durchschnitt stellen operative Fenster dar — nützlich für einen früheren Morgenstart, eine spätere Rückfahrt am Abend oder eine atypische Fahrt (Arzttermin, nicht-arbeitsbezogene Reise). Das Archiv erfasst nur das Annäherungs- + Kontrollsegment: ${
-      isTicinoCorridor
-        ? `Die A2-Fahrzeit von Lugano nach ${crossingLabel} ist nicht enthalten und muss separat addiert werden (typisch 12–25 Minuten).`
-        : `Die Fahrzeit vom eigenen Ausgangspunkt bis zum Übergang ist nicht enthalten und muss separat addiert werden.`
-    }`,
-    `Um an einem bestimmten Tag den besten Übergang zu wählen, vergleichen Sie das ${crossingLabel}-Archiv mit dem Archiv benachbarter Übergänge in der Zone ${regionDisplay}: Im Monat ${monthKey} können sich Staus zwischen Übergängen verschieben, abhängig von ${
-      isTicinoCorridor ? `A2-Baustellen, Veranstaltungen in Como` : `Strassenarbeiten, lokalen Veranstaltungen`
-    } oder atypischen Pendlerspitzen. Die "heute"-Detailseite des Übergangs zeigt den Live-Wert, alle 10–15 Minuten in Spitzenzeiten aktualisiert, während das Monatsarchiv als Baseline dient, um wochentags-spezifische Anomalien zu erkennen.`,
-  ] : [
-    `Le tableau agrège ${observedDays} jours d'observations TomTom pour ${crossingLabel} au mois ${monthKey}. Chaque cellule de la colonne « minutes d'attente » est la moyenne horaire sur tous les jours ouvrés et week-ends du mois à cette heure : la cellule 07h00 regroupe chaque mesure prise entre 07h00 et 07h59 chaque jour. La moyenne mensuelle est de ${meanTxt}, calculée sur les 24 heures de la journée. Les heures affichant « — » manquent de suffisamment d'échantillons de polling pour produire une estimation fiable (typiquement nuit profonde, 02h00–04h00, sur les passages mineurs sans couverture BAZG).`,
-    `Pour planifier un futur trajet par ${crossingLabel}, comparez les heures de pointe observées à la fenêtre théorique du secteur ${regionDisplay} (${peakDefault} CET). Les heures au-dessus de la moyenne signalent une congestion stable, reproductible d'un mois à l'autre et principalement portée par le flux pendulaire frontalier ; les heures en dessous représentent des fenêtres opérationnelles — utiles pour un départ matinal anticipé, un retour du soir tardif ou un trajet atypique (rendez-vous médical, voyage non professionnel). L'archive couvre uniquement le segment d'approche + contrôle : ${
-      isTicinoCorridor
-        ? `le temps de trajet A2 de Lugano à ${crossingLabel} n'est pas inclus et doit être additionné séparément (12–25 minutes typiques).`
-        : `le temps de trajet depuis votre propre point de départ jusqu'au passage n'est pas inclus et doit être additionné séparément.`
-    }`,
-    `Pour choisir le meilleur passage un jour donné, comparez l'archive ${crossingLabel} avec l'archive du même mois des passages voisins du secteur ${regionDisplay} : au mois ${monthKey} les files peuvent se déplacer entre passages selon ${
-      isTicinoCorridor ? `les chantiers sur l'A2, les événements à Côme` : `les travaux routiers, les événements locaux`
-    } ou des pics pendulaires atypiques. La page de détail « aujourd'hui » du passage affiche la valeur live, rafraîchie toutes les 10–15 minutes en heures de pointe, alors que l'archive mensuelle reste utile comme référence pour détecter les anomalies propres au jour de la semaine.`,
-  ];
-
-  const faqLabels = locale === 'it'
-    ? {
-        title: `Domande sull'archivio ${monthKey}`,
-        q1: `Come è calcolata la media oraria di ${crossingLabel}?`,
-        a1: `Per ogni ora della giornata raggruppiamo tutte le misure TomTom dei ${observedDays} giorni del mese ${monthKey} a quell'ora (un campione ogni 10–15 minuti nelle fasce di punta, ogni 30–60 minuti fuori picco) e calcoliamo la media aritmetica. Le ore senza dati sufficienti restano "—" invece di mostrare un valore inaffidabile.`,
-        q2: `Posso usare questi dati per pianificare il rientro serale?`,
-        a2: `Sì: confronta la riga delle 17:00–19:00 con la finestra di picco osservata per ${crossingLabel} (${peakDefault} CET). Se la media è inferiore al picco di altre zone, ${crossingLabel} è una buona opzione per il rientro pendolare. ${
-          isTicinoCorridor
-            ? `Aggiungi sempre 12–25 minuti per la percorrenza autostradale Lugano–${crossingLabel} non inclusa nel dato di coda.`
-            : `Aggiungi sempre il tempo di percorrenza dal tuo punto di partenza fino al valico, non incluso nel dato di coda.`
-        }`,
-      }
-    : locale === 'en'
-    ? {
-        title: `${monthKey} archive FAQ`,
-        q1: `How is the hourly mean for ${crossingLabel} computed?`,
-        a1: `For every hour of the day we pool all TomTom samples taken in the ${observedDays} days of ${monthKey} at that hour (one sample every 10–15 minutes during peak windows, every 30–60 minutes off peak) and average them. Hours without enough samples stay at "—" instead of surfacing an unreliable value.`,
-        q2: `Can I use this data to plan an evening return?`,
-        a2: `Yes: compare the 17:00–19:00 row with the observed peak window for ${crossingLabel} (${peakDefault} CET). If the mean is below the peak of other clusters, ${crossingLabel} is a good option for the commuter return. ${
-          isTicinoCorridor
-            ? `Always add 12–25 minutes for the Lugano–${crossingLabel} motorway leg, which is not included in the queue figure.`
-            : `Always add the travel time from your own starting point to the crossing, which is not included in the queue figure.`
-        }`,
-      }
-    : locale === 'de'
-    ? {
-        title: `FAQ zum Archiv ${monthKey}`,
-        q1: `Wie wird der Stundendurchschnitt für ${crossingLabel} berechnet?`,
-        a1: `Für jede Stunde des Tages bündeln wir alle TomTom-Proben aus den ${observedDays} Tagen des Monats ${monthKey} zu dieser Stunde (eine Probe alle 10–15 Minuten in Spitzenzeiten, alle 30–60 Minuten ausserhalb) und mitteln sie. Stunden ohne ausreichende Proben bleiben auf "—" stehen statt einen unzuverlässigen Wert anzuzeigen.`,
-        q2: `Kann ich diese Daten zur Planung der Abendrückfahrt nutzen?`,
-        a2: `Ja: Vergleichen Sie die 17:00–19:00-Zeile mit dem beobachteten Spitzenfenster von ${crossingLabel} (${peakDefault} MEZ). Liegt der Durchschnitt unter dem Spitzenwert anderer Zonen, ist ${crossingLabel} eine gute Option für die Pendlerrückfahrt. ${
-          isTicinoCorridor
-            ? `Addieren Sie immer 12–25 Minuten für die Autobahnstrecke Lugano–${crossingLabel}, die nicht in der Wartezahl enthalten ist.`
-            : `Addieren Sie immer die Fahrzeit von Ihrem eigenen Ausgangspunkt bis zum Übergang, die nicht in der Wartezahl enthalten ist.`
-        }`,
-      }
-    : {
-        title: `FAQ archives ${monthKey}`,
-        q1: `Comment la moyenne horaire pour ${crossingLabel} est-elle calculée ?`,
-        a1: `Pour chaque heure de la journée, nous regroupons tous les échantillons TomTom des ${observedDays} jours du mois ${monthKey} à cette heure (un échantillon toutes les 10–15 minutes en heures de pointe, toutes les 30–60 minutes hors pointe) et calculons la moyenne. Les heures sans échantillons suffisants restent à « — » au lieu d'afficher une valeur peu fiable.`,
-        q2: `Puis-je utiliser ces données pour planifier le retour du soir ?`,
-        a2: `Oui : comparez la ligne 17h00–19h00 avec la fenêtre de pointe observée pour ${crossingLabel} (${peakDefault} CET). Si la moyenne est inférieure au pic d'autres secteurs, ${crossingLabel} est une bonne option pour le retour pendulaire. ${
-          isTicinoCorridor
-            ? `Ajoutez toujours 12–25 minutes pour le tronçon autoroutier Lugano–${crossingLabel}, non inclus dans la valeur de file.`
-            : `Ajoutez toujours le temps de trajet depuis votre propre point de départ jusqu'au passage, non inclus dans la valeur de file.`
-        }`,
-      };
+  const context = {
+    it: {
+      methodology: `Per ${crossingLabel}, nella zona ${regionDisplay}, la tabella raggruppa per ora i campioni verificati di ${monthKey}. La media mensile è ${meanTxt}. Ogni campione verificato contribuisce allo stesso modo alla media; «—» indica che per quell’ora mancano misure verificabili.`,
+      scope: 'Lo storico considera soltanto il tratto di approccio e il passaggio al controllo. Il tempo di viaggio fino all’approccio al valico va aggiunto a parte. Le medie descrivono i giorni coperti dalle misure e possono differire dalla situazione di oggi.',
+      title: `Domande sull’archivio ${monthKey}`,
+      question: 'Come interpreto un’ora senza misure?',
+      answer: 'Consulta la pagina di oggi per la disponibilità del dato attuale e per eventuali avvisi al valico. L’assenza di una misura storica non consente di dedurre se in quell’ora ci fosse coda.',
+    },
+    en: {
+      methodology: `For ${crossingLabel} in the ${regionDisplay} area, the table groups verified samples from ${monthKey} by hour. The monthly average is ${meanTxt}. Each verified sample contributes equally to the average; “—” indicates an hour without a verifiable measurement.`,
+      scope: 'The archive covers the approach to the crossing and the checkpoint. Add travel time to reach the approach separately. The averages describe the days covered by the measurements and may differ from today’s conditions.',
+      title: `${monthKey} archive FAQ`,
+      question: 'How should I read an hour without measurements?',
+      answer: 'Check the crossing’s today page for current data availability and any notices. A missing historical measurement cannot tell you whether there was a queue at that hour.',
+    },
+    de: {
+      methodology: `Für ${crossingLabel} in der Region ${regionDisplay} gruppiert die Tabelle die geprüften Messungen aus ${monthKey} nach Stunde. Der Monatsdurchschnitt ist ${meanTxt}. Jede geprüfte Messung zählt gleich viel; «—» kennzeichnet eine Stunde ohne überprüfbare Messung.`,
+      scope: 'Das Archiv umfasst die Zufahrt unmittelbar vor dem Übergang und die Kontrolle. Die Fahrt bis zur Zufahrt ist separat einzurechnen. Die Mittelwerte beschreiben die Tage, für die Messungen vorliegen, und können von der heutigen Situation abweichen.',
+      title: `Fragen zum Archiv ${monthKey}`,
+      question: 'Was bedeutet eine Stunde ohne Messung?',
+      answer: 'Die Seite für heute zeigt, ob aktuelle Daten oder Meldungen zum Übergang vorliegen. Eine fehlende historische Messung lässt keinen Rückschluss auf einen Stau zu dieser Stunde zu.',
+    },
+    fr: {
+      methodology: `Pour ${crossingLabel}, dans le secteur ${regionDisplay}, le tableau regroupe par heure les mesures vérifiées de ${monthKey}. La moyenne mensuelle est ${meanTxt}. Chaque mesure vérifiée a le même poids ; « — » indique une heure sans mesure vérifiable.`,
+      scope: 'Les archives couvrent l’approche du passage et le contrôle. Le trajet jusqu’à la zone d’approche se calcule séparément. Les moyennes décrivent les jours couverts par les mesures et peuvent différer de la situation du jour.',
+      title: `Questions sur les archives de ${monthKey}`,
+      question: 'Comment lire une heure sans mesure ?',
+      answer: 'Consultez la page du jour pour vérifier la disponibilité des données actuelles et les éventuels avis au passage. Une mesure historique manquante ne permet pas de déterminer si une file s’était formée à cette heure.',
+    },
+  }[locale];
 
   return `<section class="s-_cuQ7T" aria-labelledby="archiveContext">
     <h2 id="archiveContext" style="${H2_STYLE}">${esc(headline)}</h2>
-    ${paragraphs.map((p) => `<p class="s-KwuhOL">${esc(p)}</p>`).join('\n    ')}
-    <h3 class="s-lGLtkq">${esc(faqLabels.title)}</h3>
-    <details class="s-card" style="margin-bottom:8px">
-      <summary class="s-HBR0NM">${esc(faqLabels.q1)}</summary>
-      <p class="s-OCic8j">${esc(faqLabels.a1)}</p>
-    </details>
+    <p class="s-KwuhOL">${esc(context.methodology)}</p>
+    <p class="s-KwuhOL">${esc(context.scope)}</p>
+    <h3 class="s-lGLtkq">${esc(context.title)}</h3>
     <details class="s-card" style="margin-bottom:0">
-      <summary class="s-HBR0NM">${esc(faqLabels.q2)}</summary>
-      <p class="s-OCic8j">${esc(faqLabels.a2)}</p>
+      <summary class="s-HBR0NM">${esc(context.question)}</summary>
+      <p class="s-OCic8j">${esc(context.answer)}</p>
     </details>
   </section>`;
 }
@@ -3222,21 +3145,12 @@ function renderArchivePage(inp: ArchiveInputs): string {
   const perHour = Array.from({ length: 24 }, () => ({ sum: 0, samples: 0 }));
   let hasArchiveData = false;
   let observedDays = 0;
-  const attestedHistory = daysInMonth.map((day) => ({
-    ...day,
-    perCrossing: Object.fromEntries(Object.entries(day.perCrossing).map(([slug, series]) => [
-      slug,
-      series?.map((cell) => cell?.waitQuality === 'live' && Number.isFinite(cell.avg)
-        && cell.avg >= 0 && Number.isSafeInteger(cell.samples) && cell.samples > 0 ? cell : null),
-    ])),
-  }));
-  for (const [index, day] of attestedHistory.entries()) {
-    const raw = daysInMonth[index].perCrossing[crossing] ?? [];
+  for (const day of daysInMonth) {
+    const raw = day.perCrossing[crossing] ?? [];
     if (raw.some((cell) => typeof cell?.avg === 'number' && Number.isFinite(cell.avg))) hasArchiveData = true;
-    const cells = day.perCrossing[crossing] ?? [];
-    if (cells.some(Boolean)) observedDays += 1;
-    for (const [hour, cell] of cells.entries()) {
-      if (!cell || hour >= perHour.length) continue;
+    if (raw.some(isAttestedArchiveCell)) observedDays += 1;
+    for (const [hour, cell] of raw.entries()) {
+      if (!isAttestedArchiveCell(cell) || hour >= perHour.length) continue;
       perHour[hour].sum += cell.avg * cell.samples;
       perHour[hour].samples += cell.samples;
     }
@@ -3270,14 +3184,12 @@ function renderArchivePage(inp: ArchiveInputs): string {
     : null;
   const fmtHour = (h: number): string => `${String(h).padStart(2, '0')}:00`;
 
-  const intro =
-    locale === 'it'
-      ? `Statistiche aggregate dei tempi di attesa al valico ${crossingDisplay} nel mese ${monthKey}. Media mensile: ${overallAvg === null ? '—' : overallAvg + ' min'}. I dati derivano dal monitoraggio TomTom ogni 15 minuti nelle ore di picco pendolare. Utile per pianificare viaggi futuri in base al comportamento storico osservato.`
-      : locale === 'de'
-        ? `Aggregierte Statistiken zu den Wartezeiten am Grenzübergang ${crossingDisplay} im Monat ${monthKey}. Monatsdurchschnitt: ${overallAvg === null ? '—' : overallAvg + ' Min.'}. Die Daten stammen aus der TomTom-Verkehrsüberwachung alle 15 Minuten während der Pendler-Stosszeiten. Nützlich, um zukünftige Fahrten basierend auf dem beobachteten historischen Verhalten zu planen.`
-        : locale === 'fr'
-          ? `Statistiques agrégées sur les temps d'attente au passage ${crossingDisplay} pour le mois ${monthKey}. Moyenne mensuelle : ${overallAvg === null ? '—' : overallAvg + ' min'}. Les données proviennent de la surveillance TomTom toutes les 15 minutes pendant les heures de pointe pendulaire. Utile pour planifier les futurs trajets en fonction du comportement historique observé.`
-          : `Aggregated wait-time statistics at the ${crossingDisplay} crossing for month ${monthKey}. Monthly average: ${overallAvg === null ? '—' : overallAvg + ' min'}. Data comes from TomTom traffic monitoring every 15 minutes during commuter peak hours. Useful to plan future trips based on observed historical behaviour.`;
+  const intro = {
+    it: `Tempi di attesa a ${crossingDisplay}, ${monthKey}. ${overallAvg === null ? 'Nessuna misura verificata disponibile per questo mese.' : `Media dei campioni verificati: ${overallAvg} min.`}`,
+    en: `Wait times at ${crossingDisplay}, ${monthKey}. ${overallAvg === null ? 'No verified measurements are available for this month.' : `Average of verified samples: ${overallAvg} min.`}`,
+    de: `Wartezeiten am Übergang ${crossingDisplay}, ${monthKey}. ${overallAvg === null ? 'Für diesen Monat liegen keine geprüften Messungen vor.' : `Durchschnitt der geprüften Messungen: ${overallAvg} Min.`}`,
+    fr: `Temps d’attente à ${crossingDisplay}, ${monthKey}. ${overallAvg === null ? 'Aucune mesure vérifiée disponible pour ce mois.' : `Moyenne des mesures vérifiées : ${overallAvg} min.`}`,
+  }[locale];
 
   const rows = hourAvgs
     .map(
@@ -3327,17 +3239,7 @@ function renderArchivePage(inp: ArchiveInputs): string {
   // explanatory body copy. Each block uses the actual crossing name and
   // monthKey so per-page content is unique, not boilerplate.
   const region = CROSSING_TO_REGION[crossing];
-  const reg = crossingRegistry(crossing);
-  const peakWindow = reg?.peak ?? '';
-  const archiveProse = renderArchiveContextProse(
-    locale,
-    crossingDisplay,
-    monthKey,
-    region,
-    peakWindow,
-    overallAvg,
-    observedDays,
-  );
+  const archiveProse = renderArchiveContextProse(locale, crossingDisplay, monthKey, region, overallAvg);
 
   // The month read by weekday and by date, plus the same-month ranking of the
   // other archived crossings — the facts that belong to THIS cell of the
@@ -3347,7 +3249,7 @@ function renderArchivePage(inp: ArchiveInputs): string {
     locale,
     crossing,
     monthKey,
-    history: attestedHistory,
+    history,
     headingStyle: H2_STYLE,
   });
 
@@ -3632,7 +3534,7 @@ export function generateBorderWaitPages(opts: {
 }
 
 export function generateBorderWaitArchives(opts: {
-  history: BorderWaitArchiveDay[];
+  history: ArchiveHistoryDay[];
   today?: Date;
   /** dist directory for entry-asset resolution (omit in tests). */
   distDir?: string;

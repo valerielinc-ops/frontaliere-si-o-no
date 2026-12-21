@@ -30,7 +30,7 @@ describe('border map observation freshness', () => {
     const observedAt = '2026-09-25T23:30:00.000Z';
     const html = renderMap({ locale, dateStamp, today, current: {
       updatedAt: observedAt,
-      perCrossing: { 'chiasso-brogeda': { totalCrossingMinutes: 12, lastUpdate: observedAt } },
+      perCrossing: { 'chiasso-brogeda': { waitTimeMinutes: 12, waitQuality: 'live', crossingProvider: 'tomtom', lastUpdate: observedAt } },
     } }).html;
     const row = crossingRow(html, 'chiasso-brogeda');
     expect(row).toContain('data-bw-data-state=stale');
