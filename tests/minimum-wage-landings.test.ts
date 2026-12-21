@@ -169,6 +169,38 @@ describe('minimum-wage landings — render smoke', () => {
     }
   });
 
+  it('explains the Ticino CCL and CNL transition on the hub, CCL and Ticino pages in all four locales', () => {
+    const wording = {
+      it: { low: 'Minimo ordinario più basso', effective: '1° gennaio 2027', cutoff: '1° gennaio 2026', deadline: '31 dicembre 2029' },
+      en: { low: 'Lowest ordinary rate', effective: '1 January 2027', cutoff: '1 January 2026', deadline: '31 December 2029' },
+      de: { low: 'Tiefster ordentlicher Ansatz', effective: '1. Januar 2027', cutoff: '1. Januar 2026', deadline: '31. Dezember 2029' },
+      fr: { low: 'Minimum ordinaire le plus bas', effective: '1er janvier 2027', cutoff: '1er janvier 2026', deadline: '31 décembre 2029' },
+    };
+    for (const locale of MINWAGE_LOCALES) {
+      const dateStamp = '2026-12-31';
+      const pages = [
+        { kind: 'hub' },
+        { kind: 'ccl' },
+        { kind: 'canton', canton: 'ti' },
+      ] as const;
+      for (const page of pages) {
+        const { html } = __renderMinWagePageForTest({ locale, page, dateStamp });
+        const copy = wording[locale];
+        expect(html).toContain(copy.effective);
+        expect(html).toContain(copy.cutoff);
+        expect(html).toContain(copy.deadline);
+        expect(html).toContain('8bis');
+        expect(html).toContain('360a');
+        expect(html).toContain('20261012_-_FAQ_salario_minimo.pdf');
+        expect(html).toContain('BU_022.pdf#page=2');
+        if (page.kind === 'hub') expect(html).toContain(copy.low);
+      }
+      const { html } = __renderMinWagePageForTest({ locale, page: { kind: 'canton', canton: 'ne' }, dateStamp });
+      expect(html).toContain('CHF 18.30/h');
+      expect(html).not.toContain('BU_022.pdf#page=2');
+    }
+  });
+
   // Issue #5355 — audit:title-length regression. The `ccl` template's four
   // locale strings (IT/EN/FR) plus the EN `hub` string all overflowed the
   // audit's 66-char cap once the CCL year interpolation was in place

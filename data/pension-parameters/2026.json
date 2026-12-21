@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "year": 2026,
-  "generatedAt": "2026-12-21T10:57:54.401Z",
+  "generatedAt": "2026-10-05T09:44:09.891Z",
   "sources": [
     {
       "id": "ahv-iv-leaflets",
@@ -71,8 +71,8 @@
       "coordinationDeductionCHF": 26460,
       "minCoordinatedSalaryCHF": 3780,
       "maxInsuredSalaryCHF": 90720,
-      "minInterestRatePct": 2,
-      "minInterestRateSince": 2027,
+      "minInterestRatePct": 1.25,
+      "minInterestRateSince": 2024,
       "minConversionRatePct": 6.8,
       "derivation": "soglie art. 2, 7 e 8 LPP: 3/4, 7/8, 1/8 e 3 volte la rendita AVS massima annua; conversione minima art. 14 cpv. 2 LPP",
       "source": "https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/it",

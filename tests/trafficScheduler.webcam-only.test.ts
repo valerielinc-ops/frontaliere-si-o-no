@@ -37,6 +37,7 @@ const { adminState, firestore, Timestamp } = vi.hoisted(() => {
     savedHistory: [] as Array<Record<string, unknown>>,
     // Controls reserveHereTransactionBudget: { month, count } stored doc.
     budgetDoc: undefined as { month?: string; count?: number } | undefined,
+    trafficBudgets: new Map<string, { month?: string; period?: string; count?: number | string }>(),
   };
   const Timestamp = { now: () => ({ __ts: Date.now() }) };
   const firestore = {
@@ -56,6 +57,7 @@ const { adminState, firestore, Timestamp } = vi.hoisted(() => {
       // saveTrafficToFirestore: db.collection('trafficCurrent'|'trafficHistory').
       collection: (name: string) => ({
         doc: (id: string) => ({
+          path: `${name}/${id}`,
           __collection: name,
           __id: id,
           // trafficHistory chains .collection('snapshots').doc(id)
@@ -64,13 +66,17 @@ const { adminState, firestore, Timestamp } = vi.hoisted(() => {
       }),
       runTransaction: async (fn: (tx: unknown) => Promise<unknown>) =>
         fn({
-          get: async (ref: { __id?: string }) => ({
-            exists: ref?.__id === 'hereTransactionBudget' && adminState.budgetDoc != null,
-            data: () => ref?.__id === 'hereTransactionBudget' ? (adminState.budgetDoc ?? {}) : {},
-          }),
-          set: (ref: { __id?: string }, data: { month?: string; count?: number }) => {
+          get: async (ref: { __id: string }) => {
+            const data = ref.__id === 'hereTransactionBudget'
+              ? adminState.budgetDoc
+              : adminState.trafficBudgets.get(ref.__id);
+            return { exists: data !== undefined, data: () => data };
+          },
+          set: (ref: { __id: string }, data: { month?: string; period?: string; count?: number }) => {
             if (ref?.__id === 'hereTransactionBudget') {
               adminState.budgetDoc = { month: data.month, count: data.count };
+            } else if (ref.__id.includes('tomtom')) {
+              adminState.trafficBudgets.set(ref.__id, data);
             }
           },
         }),
@@ -151,6 +157,7 @@ function resetState() {
   adminState.savedCurrent.length = 0;
   adminState.savedHistory.length = 0;
   adminState.budgetDoc = undefined;
+  adminState.trafficBudgets.clear();
   webcamBySlug.clear();
 }
 
@@ -589,7 +596,95 @@ describe('runTrafficCollection — routes to webcam-only fallback', () => {
 
 // ─── runTrafficCollection — TomTom account-exhaustion fallback (#4743) ────
 
+describe('TomTom operation budgets', () => {
+  const historicalRun = new Date(Date.UTC(2026, 11, 7));
+  const month = '2026-12';
+  const route = 'trafficProviderQuota-tomtom-routing';
+  const flow = 'trafficProviderQuota-tomtom-flow';
+  const legacy = 'trafficProviderBudget-tomtom';
+
+  beforeEach(() => {
+    vi.stubEnv('TOMTOM_ROUTING_MONTHLY_BUDGET', '18000');
+    vi.stubEnv('TOMTOM_FLOW_MONTHLY_BUDGET', '18000');
+  });
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('reserves both operation ledgers with the historical full legacy total', async () => {
+    adminState.trafficBudgets.set(route, { period: month, count: 12_048 });
+    adminState.trafficBudgets.set(flow, { period: month, count: 5_955 });
+    adminState.trafficBudgets.set(legacy, { month, count: 18_000 });
+    const { reserveTrafficProviderRequest } = await import('../functions/src/trafficProviderMesh.js');
+
+    const results = await Promise.all([
+      reserveTrafficProviderRequest('tomtom', 'route', 1, historicalRun),
+      reserveTrafficProviderRequest('tomtom', 'flow', 1, historicalRun),
+    ]);
+    expect(results.map(({ allowed }) => allowed)).toEqual([true, true]);
+    expect(adminState.trafficBudgets.get(route)?.count).toBe(12_049);
+    expect(adminState.trafficBudgets.get(flow)?.count).toBe(5_956);
+    expect(adminState.trafficBudgets.get(legacy)).toEqual({ month, count: 18_000 });
+  });
+
+  it('migrates a missing operation ledger conservatively and keeps the two caps independent', async () => {
+    adminState.trafficBudgets.set(legacy, { month, count: '17999' });
+    const { reserveTrafficProviderRequest } = await import('../functions/src/trafficProviderMesh.js');
+
+    await expect(reserveTrafficProviderRequest('tomtom', 'route', 1, historicalRun))
+      .resolves.toMatchObject({ allowed: true, periods: [{ count: 18_000 }] });
+    await expect(reserveTrafficProviderRequest('tomtom', 'route', 1, historicalRun))
+      .resolves.toMatchObject({ allowed: false, reason: 'quota', count: 18_000 });
+    await expect(reserveTrafficProviderRequest('tomtom', 'flow', 1, historicalRun))
+      .resolves.toMatchObject({ allowed: true, periods: [{ count: 18_000 }] });
+    expect(adminState.trafficBudgets.get(legacy)).toEqual({ month, count: '17999' });
+  });
+
+  it('fails closed on a malformed current ledger and resets the allowance next month', async () => {
+    adminState.trafficBudgets.set(legacy, { month, count: 18_000 });
+    adminState.trafficBudgets.set(route, { period: month, count: 'invalid' });
+    const { reserveTrafficProviderRequest } = await import('../functions/src/trafficProviderMesh.js');
+
+    await expect(reserveTrafficProviderRequest('tomtom', 'route', 1, historicalRun))
+      .resolves.toMatchObject({ allowed: false, reason: 'quota' });
+    expect(adminState.trafficBudgets.get(route)?.count).toBe('invalid');
+    const nextMonth = new Date(Date.UTC(2027, 0, 1));
+    await expect(reserveTrafficProviderRequest('tomtom', 'route', 1, nextMonth))
+      .resolves.toMatchObject({ allowed: true, periods: [{ period: '2027-01', count: 1 }] });
+  });
+});
+
 describe('runTrafficCollection — TomTom account exhaustion fallback', () => {
+  it('keeps collecting with TomTom routing after Flow reaches its own cap', async () => {
+    const now = new Date();
+    const period = now.toISOString().slice(0, 7);
+    adminState.trafficBudgets.set('trafficProviderQuota-tomtom-routing', { period, count: 12_048 });
+    adminState.trafficBudgets.set('trafficProviderQuota-tomtom-flow', { period, count: 18_000 });
+    adminState.trafficBudgets.set('trafficProviderBudget-tomtom', { period, count: 18_000 });
+    vi.stubEnv('TOMTOM_ROUTING_MONTHLY_BUDGET', '18000');
+    vi.stubEnv('TOMTOM_FLOW_MONTHLY_BUDGET', '18000');
+    const fetchMock = vi.fn(async (url: unknown) => {
+      expect(String(url)).toContain('calculateRoute');
+      return {
+        ok: true,
+        json: async () => ({ routes: [{ summary: { travelTimeInSeconds: 300, noTrafficTravelTimeInSeconds: 300 } }] }),
+      } as unknown as Response;
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const { runTrafficCollection, BORDER_CROSSINGS } = await import('../functions/src/trafficSchedulerCore.js');
+
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
+    try {
+      const resultPromise = runTrafficCollection({ tomtomApiKey: 'tt-key', enableWebcam: false });
+      await vi.runAllTimersAsync();
+      await expect(resultPromise).resolves.toMatchObject({ collected: BORDER_CROSSINGS.length, errors: 0, persisted: true });
+      expect(fetchMock.mock.calls.some(([url]) => String(url).includes('flowSegmentData'))).toBe(false);
+      expect(adminState.savedCurrent.every((crossing) => crossing.source === 'tomtom')).toBe(true);
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllEnvs();
+    }
+  });
+
   it('falls back to HERE when a preflight call reveals TomTom InsufficientFunds', async () => {
     const insufficientFundsBody = {
       detailedError: { code: 'InsufficientFunds', message: 'You do not have enough credits to perform this action' },

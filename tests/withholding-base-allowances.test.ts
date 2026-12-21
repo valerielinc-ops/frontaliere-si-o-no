@@ -61,3 +61,29 @@ describe('base imponibile = lordo + assegni familiari', () => {
     expect(-line.amount).toBeCloseTo(62580 * getWithholdingRate(60000, 'single', 1), 6);
   });
 });
+
+describe('selezione dell’anno nel motore con assegni familiari', () => {
+  it('seleziona H1 e U1 per anno su CHF 64.580 imponibili e usa il 2026 come default', () => {
+    const inputs = {
+      ...DEFAULT_INPUTS,
+      annualIncomeCHF: 62000,
+      children: 1,
+      maritalStatus: 'SINGLE',
+      spouseWorks: false,
+      frontierWorkerType: 'NEW',
+      distanceZone: 'WITHIN_20KM',
+    } as const;
+
+    const result2026 = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear: 2026 });
+    const result2027 = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear: 2027 });
+    const withholding2026 = result2026.itResident.breakdown.find((line) => line.label === 'calc.sourceCHPartial|U1');
+    const withholding2027 = result2027.itResident.breakdown.find((line) => line.label === 'calc.sourceCHPartial|U1');
+
+    // Record AFC H1N e U1N sul mese medio di CHF 64.580 / 12, assegni inclusi.
+    expect(result2026.chResident.taxes).toBeCloseTo(64580 * 0.029, 6);
+    expect(withholding2026?.amount).toBeCloseTo(-64580 * 0.023, 6);
+    expect(result2027.chResident.taxes).toBeCloseTo(64580 * 0.030, 6);
+    expect(withholding2027?.amount).toBeCloseTo(-64580 * 0.032, 6);
+    expect(calculateSimulation(inputs)).toEqual(result2026);
+  });
+});

@@ -1,7 +1,7 @@
 {
   "key": "wokin",
   "label": "WOKIN GmbH",
-  "generatedAt": "2026-12-20T23:07:19.101Z",
+  "generatedAt": "2026-12-21T10:56:53.978Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 5756,
-  "avgDurationMs": 5756,
+  "durationMs": 3717,
+  "avgDurationMs": 3717,
   "durationHistory": [
-    5756
+    3717
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -45,7 +45,7 @@
       "applyUrl": "https://wokin.ch/stellen/",
       "source": "WOKIN Dedicated Parser (official Stellen and employer context)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:06:55.308Z",
+      "crawledAt": "2026-12-21T10:56:50.792Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
@@ -76,7 +76,7 @@
         "checkedAt": "2026-11-09T15:43:22.005Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T23:06:55.308Z",
+      "validThrough": "2027-01-20T10:56:50.792Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -87,5 +87,5 @@
       }
     }
   ],
-  "codeCommit": "6a6f880b047f68b859830c616b9727783105c042"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

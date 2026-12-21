@@ -1,7 +1,7 @@
 {
   "key": "nefrocure",
   "label": "Centro Dialisi Nefrocure",
-  "generatedAt": "2026-12-20T09:31:32.821Z",
+  "generatedAt": "2026-12-21T10:52:31.802Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -13,16 +13,19 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
+  "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 8565,
-  "avgDurationMs": 8565,
+  "unchangedCount": 1,
+  "durationMs": 6204,
+  "avgDurationMs": 6204,
   "durationHistory": [
-    8565
+    6204
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "nefrocure-45fc36d894caedc1",
       "slug": "medico-specializzato-in-nefrologia-con-numero-rcc-nefrocure-lugano",
@@ -39,12 +42,12 @@
       "applyUrl": "https://nefrocure.ch/it/LAVORA%20CON%20NOI?jobid=46bbe33918cdb100#:~:text=Medico%20specializzato%20in%20Nefrologia%20(con%20numero%20RCC)",
       "source": "nefrocure-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:31:25.389Z",
+      "crawledAt": "2026-12-21T10:52:27.051Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:31:25.389Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-20T10:52:27.051Z",
+      "firstSeenAt": "2026-12-20T09:31:25.389Z",
       "category": "health",
       "experienceLevel": "mid",
       "salaryMin": 70500,
@@ -57,18 +60,14 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:31:25.389Z",
-      "_qualityScore": 84,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "bf159daf8854309f7a5638b5f0710bdeed67af69"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

@@ -21,9 +21,9 @@ import { realpathSync } from 'node:fs';
  *            cassa pensioni pubblica del cantone (lista curata e verificata),
  *            imposta sul prelievo di capitale nel capoluogo (ESTV).
  *
- * L'anno del dataset e' quello DICHIARATO dal promemoria 3.01 («Stand am 1.
- * Januar <anno>»), non quello del calendario: il dataset non afferma mai cifre
- * per un anno che la fonte non copre. Il validatore fa fallire il workflow se
+ * L'anno del dataset è quello dichiarato dalla fonte AVS. Dal 1° gennaio 2027
+ * la scheda annuale UFAS documenta il passaggio anche se il 3.01 non è ancora
+ * ristampato. Il validatore fa fallire il workflow se
  * dopo gennaio l'anno corrente non e' coperto.
  *
  * Uso:
@@ -46,6 +46,7 @@ import {
 import {
   AHV_IV_CANTONAL_FUNDS_URL,
   AHV_IV_LEAFLETS,
+  BSV_FEDERAL_AMOUNTS_2027_URL,
   BSV_OCCUPATIONAL_PENSION_URL,
   BSV_PILLAR_3A_URL,
   CANTONAL_PUBLIC_PENSION_FUNDS,
@@ -53,6 +54,7 @@ import {
   FEDLEX_BVG_URL,
   deriveOccupationalLimits,
   parseCantonalCompensationFunds,
+  parseFederalAmountsNotice,
   parseMinimumInterestPage,
   parseOldAgePensionLeaflet,
   parsePillar3aPage,
@@ -116,7 +118,13 @@ async function leafletText(url, label) {
 }
 
 /** Pura: assembla il blocco federale e lo verifica contro le fonti incrociate. */
-export function buildFederalParameters({ pensions, contributions, unemployment, pillar3aPage, minimumInterest }) {
+export function buildFederalParameters({
+  pensions, contributions, unemployment, pillar3aPage, minimumInterest,
+  pensionsSource = AHV_IV_LEAFLETS.oldAgePensions, pillar3aSource = BSV_PILLAR_3A_URL,
+}) {
+  if (!Number.isInteger(minimumInterest.since) || minimumInterest.since > pensions.standYear) {
+    throw new Error('tasso minimo LPP: decorrenza incompatibile con l’anno delle rendite AVS');
+  }
   const derived = deriveOccupationalLimits(pensions.maxMonthly);
   if (derived.pillar3aMaxWithLpp !== pillar3aPage.withLpp || derived.pillar3aMaxWithoutLpp !== pillar3aPage.withoutLpp) {
     throw new Error(
@@ -131,7 +139,7 @@ export function buildFederalParameters({ pensions, contributions, unemployment, 
       maxAnnualCHF: derived.avsMaxAnnual,
       fullContributionYears: 44,
       asOf: pensions.standYear,
-      source: AHV_IV_LEAFLETS.oldAgePensions,
+      source: pensionsSource,
     },
     contributions: {
       avsPct: contributions.avsPct,
@@ -165,7 +173,7 @@ export function buildFederalParameters({ pensions, contributions, unemployment, 
       maxWithLppCHF: derived.pillar3aMaxWithLpp,
       maxWithoutLppCHF: derived.pillar3aMaxWithoutLpp,
       derivation: 'art. 7 cpv. 1 OPP3: 8% e 40% del limite superiore LPP',
-      source: BSV_PILLAR_3A_URL,
+      source: pillar3aSource,
     },
   };
 }
@@ -181,13 +189,27 @@ export function buildPensionParametersDataset({ year, federal, compensationFunds
       capitalWithdrawalTax: tax ? { municipality: tax.municipality, bfsId: tax.bfsId, taxCHF: tax.taxCHF } : null,
     };
   }
+  const annualAmountsSource = federal.avs.source === BSV_FEDERAL_AMOUNTS_2027_URL;
   return {
     schemaVersion: PENSION_PARAMETERS_SCHEMA_VERSION,
     year,
     generatedAt,
     sources: [
-      { id: 'ahv-iv-leaflets', publisher: "Centro d'informazione AVS/AI con l'UFAS", url: AHV_IV_LEAFLETS.oldAgePensions, note: 'Promemoria 3.01, 2.01, 2.08: URL permanenti, anno dichiarato in copertina' },
-      { id: 'bsv-pillar-3a', publisher: 'Ufficio federale delle assicurazioni sociali (UFAS/BSV)', url: BSV_PILLAR_3A_URL },
+      {
+        id: 'ahv-iv-leaflets',
+        publisher: "Centro d'informazione AVS/AI con l'UFAS",
+        url: annualAmountsSource ? AHV_IV_LEAFLETS.salaryContributions : AHV_IV_LEAFLETS.oldAgePensions,
+        note: annualAmountsSource
+          ? 'Promemoria 2.01 e 2.08 su contributi salariali e disoccupazione, con i rispettivi anni in copertina'
+          : 'Promemoria 3.01, 2.01, 2.08: URL permanenti, anno dichiarato in copertina',
+      },
+      ...(annualAmountsSource ? [{
+        id: 'bsv-annual-amounts',
+        publisher: 'Ufficio federale delle assicurazioni sociali (UFAS/BSV)',
+        url: federal.avs.source,
+        note: 'Rendite AVS e massimali 3a validi dal 1° gennaio 2027',
+      }] : []),
+      { id: 'bsv-pillar-3a', publisher: 'Ufficio federale delle assicurazioni sociali (UFAS/BSV)', url: federal.pillar3a.source },
       { id: 'bsv-occupational', publisher: 'Ufficio federale delle assicurazioni sociali (UFAS/BSV)', url: BSV_OCCUPATIONAL_PENSION_URL },
       { id: 'fedlex-bvg', publisher: 'Raccolta sistematica del diritto federale', url: FEDLEX_BVG_URL },
       { id: 'ahv-iv-cantonal-funds', publisher: "Centro d'informazione AVS/AI", url: AHV_IV_CANTONAL_FUNDS_URL },
@@ -234,6 +256,7 @@ export function assertPensionParametersDataset(ds, { now = null } = {}) {
   if (f.pillar3a?.maxWithLppCHF !== d.pillar3aMaxWithLpp || f.pillar3a?.maxWithoutLppCHF !== d.pillar3aMaxWithoutLpp) {
     errors.push('massimali 3a non coerenti con la rendita AVS massima');
   }
+  if (!Number.isInteger(f.lpp?.minInterestRateSince) || f.lpp.minInterestRateSince > year) errors.push('decorrenza del tasso minimo LPP incompatibile');
   if (!(f.lpp?.minInterestRatePct > 0 && f.lpp?.minInterestRatePct < 5)) errors.push('tasso minimo LPP fuori intervallo');
   const cantons = ds.cantons || {};
   const missing = SWISS_CANTON_CODES.filter((c) => !cantons[c]);
@@ -289,21 +312,37 @@ function writeIfChanged(filePath, dataset) {
   return true;
 }
 
-export async function main() {
+export function federalAmountsNoticeUrl(now) {
+  return now.getUTCFullYear() === 2027 ? BSV_FEDERAL_AMOUNTS_2027_URL : null;
+}
+
+export async function main({ now = new Date() } = {}) {
   const [pensionsText, contributionsText, unemploymentText] = await Promise.all([
     leafletText(AHV_IV_LEAFLETS.oldAgePensions, 'promemoria 3.01'),
     leafletText(AHV_IV_LEAFLETS.salaryContributions, 'promemoria 2.01'),
     leafletText(AHV_IV_LEAFLETS.unemploymentContributions, 'promemoria 2.08'),
   ]);
-  const pensions = parseOldAgePensionLeaflet(pensionsText);
-  if (!pensions.standYear) throw new Error('promemoria 3.01: anno di validita\' («Stand am») non trovato');
+  const leaflet = parseOldAgePensionLeaflet(pensionsText);
+  if (!leaflet.standYear) throw new Error('promemoria 3.01: anno di validità («Stand am») non trovato');
+  const calendarYear = now.getUTCFullYear();
+  const noticeUrl = federalAmountsNoticeUrl(now);
+  const notice = noticeUrl
+    ? parseFederalAmountsNotice(await leafletText(noticeUrl, 'scheda UFAS 2027'), calendarYear)
+    : null;
+  if (notice && leaflet.standYear === calendarYear &&
+      (leaflet.minMonthly !== notice.pensions.minMonthly || leaflet.maxMonthly !== notice.pensions.maxMonthly)) {
+    throw new Error('promemoria 3.01 e scheda UFAS: rendite AVS incoerenti');
+  }
+  const pensions = notice?.pensions ?? leaflet;
   const year = pensions.standYear;
   const federal = buildFederalParameters({
     pensions,
     contributions: parseSalaryContributionsLeaflet(contributionsText),
     unemployment: parseUnemploymentLeaflet(unemploymentText),
-    pillar3aPage: parsePillar3aPage(await (await fetchOk(BSV_PILLAR_3A_URL, 'UFAS 3a')).text()),
-    minimumInterest: parseMinimumInterestPage(await (await fetchOk(BSV_OCCUPATIONAL_PENSION_URL, 'UFAS LPP')).text()),
+    pillar3aPage: notice?.pillar3aPage ?? parsePillar3aPage(await (await fetchOk(BSV_PILLAR_3A_URL, 'UFAS 3a')).text()),
+    minimumInterest: parseMinimumInterestPage(await (await fetchOk(BSV_OCCUPATIONAL_PENSION_URL, 'UFAS LPP')).text(), year),
+    pensionsSource: noticeUrl ?? AHV_IV_LEAFLETS.oldAgePensions,
+    pillar3aSource: noticeUrl ?? BSV_PILLAR_3A_URL,
   });
   console.log(`✅ parametri federali ${year}: AVS ${federal.avs.minMonthlyCHF}-${federal.avs.maxMonthlyCHF}, LPP soglia ${federal.lpp.entryThresholdCHF}, 3a ${federal.pillar3a.maxWithLppCHF}`);
 
@@ -313,7 +352,7 @@ export async function main() {
   console.log(`✅ ESTV imposta sul prelievo di capitale ${year}: ${Object.keys(capitalTax).length}/26`);
 
   const dataset = buildPensionParametersDataset({ year, federal, compensationFunds, capitalTax, generatedAt: new Date().toISOString() });
-  assertPensionParametersDataset(dataset);
+  assertPensionParametersDataset(dataset, { now });
 
   const { dataDir, publicDir } = outDirs();
   const targets = [path.join(dataDir, `${year}.json`), path.join(publicDir, `${year}.json`)];

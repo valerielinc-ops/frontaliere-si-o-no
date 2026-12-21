@@ -22,16 +22,18 @@ import enCore from '../services/locales/en-core';
 import deCore from '../services/locales/de-core';
 import frCore from '../services/locales/fr-core';
 import {
+  BSV_FEDERAL_AMOUNTS_2027_URL,
   CANTONAL_PUBLIC_PENSION_FUNDS,
   deriveOccupationalLimits,
   parseCantonalCompensationFunds,
+  parseFederalAmountsNotice,
   parseMinimumInterestPage,
   parseOldAgePensionLeaflet,
   parsePillar3aPage,
   parseSalaryContributionsLeaflet,
   parseUnemploymentLeaflet,
 } from '../scripts/lib/swiss-pension-sources.mjs';
-import { assertPensionParametersDataset, buildFederalParameters } from '../scripts/fetch-pension-parameters.mjs';
+import { assertPensionParametersDataset, buildFederalParameters, buildPensionParametersDataset, federalAmountsNoticeUrl } from '../scripts/fetch-pension-parameters.mjs';
 import { validatePensionParameters } from '../scripts/validate-pension-parameters.mjs';
 import { SWISS_CANTON_CODES } from '../scripts/lib/estv-tax-statistics.mjs';
 
@@ -66,7 +68,17 @@ const BSV_3A_HTML =
   '<p>Si può decidere liberamente quanto versare, fino a un massimo di 7258 franchi all’anno se si è salariati e affiliati a un ' +
   'istituto di previdenza o fino al 20 per cento del proprio reddito fino a un massimo di 36 288 franchi all’anno se si è lavoratori indipendenti</p>';
 const BSV_LPP_HTML = '<p>Guthaben wird aus den jährlichen Altersgutschriften inklusive eines Zinses von mindestens 1,25 % ab 2024 gebildet</p>';
-const BSV_LPP_2027_HTML = '<p>Dieses Guthaben wird aus den jährlichen Altersgutschriften inklusive eines Zinses von mindestens 2 % ab 2027 gebildet (2024-2026: 1,25 %; 2017-2023: 1 %).</p>';
+const BSV_LPP_ROLLOVER_HTML =
+  '<p>Dieses Guthaben wird aus den jährlichen Altersgutschriften inklusive eines Zinses von mindestens 2 % ab 2027 gebildet (2024–2026: 1,25 %; 2017-2023: 1 %).</p>';
+const BSV_AMOUNTS_NOTICE = [
+  'Importi validi dal 1 ° gennaio 2027',
+  'Rendita minima di vecchiaia 1280 fr.',
+  'Rendita massima di vecchiaia 2560 fr.',
+  'per chi è affiliato a un istituto di',
+  'previdenza del secondo pilastro 7373 fr.',
+  'per chi non è affiliato a un istituto di',
+  'previdenza del secondo pilastro 36 864 fr.',
+].join('\n');
 const FUNDS_HTML =
   '<div class="co-address-content " id="ti-ticino-1"> Nr. 21<br>Kanton: TI<br><br>\n\t\tIstituto delle assicurazioni sociali<br> Via Ghiringhelli 15a<br>' +
   '<table><tr><td>Webseite:</td><td style="padding-left:7px;"><a href="http://www4.ti.ch/dss/ias" target="_blank">x</a></td></tr></table></div>' +
@@ -90,13 +102,48 @@ describe('parser delle fonti ufficiali', () => {
 
   it('pagine UFAS: massimali 3a e tasso minimo LPP', () => {
     expect(parsePillar3aPage(BSV_3A_HTML)).toEqual({ withLpp: 7258, withoutLpp: 36288 });
-    expect(parseMinimumInterestPage(BSV_LPP_HTML)).toEqual({ ratePct: 1.25, since: 2024 });
+    expect(parseMinimumInterestPage(BSV_LPP_HTML, 2026)).toEqual({ ratePct: 1.25, since: 2024 });
+  });
+
+  it('seleziona il tasso LPP pubblicato per ogni periodo e rifiuta anni scoperti', () => {
+    expect(parseMinimumInterestPage(BSV_LPP_ROLLOVER_HTML, 2026)).toEqual({ ratePct: 1.25, since: 2024 });
+    expect(parseMinimumInterestPage(BSV_LPP_ROLLOVER_HTML, 2027)).toEqual({ ratePct: 2, since: 2027 });
+    expect(parseMinimumInterestPage(BSV_LPP_ROLLOVER_HTML, 2023)).toEqual({ ratePct: 1, since: 2017 });
+    expect(() => parseMinimumInterestPage(BSV_LPP_ROLLOVER_HTML, 2016)).toThrow(/periodo del 2016/);
+  });
+
+  it('usa la scheda annuale UFAS da gennaio 2027 e verifica la sua decorrenza', () => {
+    expect(federalAmountsNoticeUrl(new Date('2026-12-31T23:59:59Z'))).toBeNull();
+    expect(federalAmountsNoticeUrl(new Date('2027-01-01T00:00:00Z'))).toBe(BSV_FEDERAL_AMOUNTS_2027_URL);
+    expect(federalAmountsNoticeUrl(new Date('2028-01-01T00:00:00Z'))).toBeNull();
+    expect(() => parseFederalAmountsNotice(BSV_AMOUNTS_NOTICE, 2026)).toThrow(/decorrenza/);
+    const federal = buildFederalParameters({
+      ...parseFederalAmountsNotice(BSV_AMOUNTS_NOTICE, 2027),
+      contributions: parseSalaryContributionsLeaflet(LEAFLET_201),
+      unemployment: parseUnemploymentLeaflet(LEAFLET_208),
+      minimumInterest: parseMinimumInterestPage(BSV_LPP_ROLLOVER_HTML, 2027),
+      pensionsSource: BSV_FEDERAL_AMOUNTS_2027_URL,
+      pillar3aSource: BSV_FEDERAL_AMOUNTS_2027_URL,
+    });
+    expect(federal.avs).toMatchObject({ asOf: 2027, minMonthlyCHF: 1280, maxMonthlyCHF: 2560, source: BSV_FEDERAL_AMOUNTS_2027_URL });
+    expect(federal.lpp).toMatchObject({ entryThresholdCHF: 23040, coordinationDeductionCHF: 26880, minInterestRatePct: 2 });
+    expect(federal.pillar3a).toMatchObject({ maxWithLppCHF: 7373, maxWithoutLppCHF: 36864, source: BSV_FEDERAL_AMOUNTS_2027_URL });
+    expect(federal.contributions.asOf).toBe(2026);
+    expect(federal.unemployment.asOf).toBe(2025);
+    const dataset = buildPensionParametersDataset({
+      year: 2027, federal, compensationFunds: {}, capitalTax: {}, generatedAt: '2027-01-01T00:00:00Z',
+    });
+    expect(dataset.sources).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: 'bsv-annual-amounts', url: BSV_FEDERAL_AMOUNTS_2027_URL }),
+      expect.objectContaining({ id: 'bsv-pillar-3a', url: BSV_FEDERAL_AMOUNTS_2027_URL }),
+      expect.objectContaining({ id: 'ahv-iv-leaflets', url: federal.contributions.source }),
+    ]));
   });
 
   it('pagina UFAS LPP: legge il tasso intero corrente e ignora i tassi storici', () => {
-    expect(parseMinimumInterestPage(BSV_LPP_2027_HTML)).toEqual({ ratePct: 2, since: 2027 });
-    expect(() => parseMinimumInterestPage('<p>(2024-2026: 1,25 %; 2017-2023: 1 %)</p>')).toThrow(/non trovato/);
-    expect(() => parseMinimumInterestPage(`${BSV_LPP_2027_HTML}${BSV_LPP_2027_HTML}`)).toThrow(/ambigua/);
+    expect(parseMinimumInterestPage(BSV_LPP_ROLLOVER_HTML, 2027)).toEqual({ ratePct: 2, since: 2027 });
+    expect(() => parseMinimumInterestPage('<p>(2024-2026: 1,25 %; 2017-2023: 1 %)</p>', 2026)).toThrow(/non trovato/);
+    expect(() => parseMinimumInterestPage(`${BSV_LPP_ROLLOVER_HTML}${BSV_LPP_ROLLOVER_HTML}`, 2027)).toThrow(/ambigua/);
   });
 
   it('elenco ahv-iv.ch delle casse AVS cantonali, anche senza riga «Webseite»', () => {
@@ -129,6 +176,7 @@ describe('derivazioni di legge e incrocio con UFAS', () => {
       minimumInterest: { ratePct: 1.25, since: 2024 },
     };
     expect(buildFederalParameters(args).lpp.coordinationDeductionCHF).toBe(26460);
+    expect(() => buildFederalParameters({ ...args, minimumInterest: { ratePct: 2, since: 2027 } })).toThrow(/decorrenza incompatibile/);
     expect(() => buildFederalParameters({ ...args, pillar3aPage: { withLpp: 7056, withoutLpp: 35280 } })).toThrow(/fonti incoerenti/);
   });
 });
@@ -178,10 +226,10 @@ describe('le costanti del sito leggono il dataset', () => {
 });
 
 describe('tasso LPP della proiezione TFR', () => {
-  it('separa il minimo valido nel 2026 dal default di proiezione effettivo dal 2027 in tutte le lingue', () => {
+  it('usa il minimo vigente del dataset e distingue il tasso scelto dalla copia legale in tutte le lingue', () => {
     expect(pensionParameters.PENSION_PARAMETERS_YEAR).toBe(2026);
-    expect(pensionParameters.LPP_MIN_INTEREST_RATE).toBe(0.02);
-    expect(pensionParameters.LPP_MIN_INTEREST_RATE_EFFECTIVE_YEAR).toBe(2027);
+    expect(pensionParameters.LPP_MIN_INTEREST_RATE).toBe(0.0125);
+    expect(pensionParameters.LPP_MIN_INTEREST_RATE_EFFECTIVE_YEAR).toBe(2024);
 
     const locales = {
       it: itCore,
@@ -195,17 +243,22 @@ describe('tasso LPP della proiezione TFR', () => {
       de: 'gleichbleibende Annahme für jedes simulierte Jahr',
       fr: 'hypothèse constante pour chaque année simulée',
     };
+    const selectedRateCopy = {
+      it: 'tasso annuo costante scelto',
+      en: 'selected constant annual rate',
+      de: 'gewählten konstanten Jahreszins',
+      fr: 'taux annuel constant choisi',
+    };
 
     for (const [locale, copy] of Object.entries(locales) as Array<[keyof typeof locales, typeof itCore]>) {
       expect(copy['tfr.lppInterestRate']).toMatch(/projection|proiezione|projektion/iu);
       for (const key of ['tfr.lppPoint2', 'tfr.lppInterestRateInfo', 'tfr.diffReturnLpp', 'tfr.disclaimer']) {
         const text = copy[key];
-        expect(text).toContain('2026');
-        expect(text).toMatch(/1(?:,|\.)25/u);
         expect(text).toContain('{rate}');
-        expect(text).toContain('{effectiveYear}');
+        expect(text).toContain('{year}');
       }
       expect(copy['tfr.diffReturnLpp']).toContain('{minimumRate}');
+      expect(copy['tfr.diffReturnLpp']).toContain(selectedRateCopy[locale]);
       expect(copy['tfr.lppInterestRateInfo']).toContain(scalarProjectionCopy[locale]);
     }
   });

@@ -8,7 +8,7 @@ import {
  LPP_MAX_INSURED_SALARY_CHF,
  LPP_MIN_CONVERSION_RATE,
  LPP_MIN_INTEREST_RATE,
- LPP_MIN_INTEREST_RATE_EFFECTIVE_YEAR,
+ PENSION_PARAMETERS_YEAR,
 } from '@/services/pensionParameters';
 import { formatLppProjectionRateCopyParams } from '@/services/lppProjectionCopy';
 
@@ -35,7 +35,6 @@ const LPP_RATES: { minAge: number; maxAge: number; rate: number }[] = [
 // UI labels the default's effective year rather than presenting it as current.
 const LPP_PROJECTION_DEFAULT_RATE = LPP_MIN_INTEREST_RATE;
 const LPP_PROJECTION_DEFAULT_RATE_PERCENT = LPP_PROJECTION_DEFAULT_RATE * 100;
-const LPP_PROJECTION_DEFAULT_RATE_EFFECTIVE_YEAR = LPP_MIN_INTEREST_RATE_EFFECTIVE_YEAR;
 const LPP_COORD_DEDUCTION = LPP_COORDINATION_DEDUCTION_CHF;
 const LPP_MAX_INSURED = LPP_MAX_INSURED_SALARY_CHF;
 const LPP_CONVERSION_RATE = LPP_MIN_CONVERSION_RATE;
@@ -136,7 +135,7 @@ const TfrCalculator: React.FC = () => {
  const { rate: CHF_EUR } = useExchangeRate();
  const lppRateCopyParams = {
   rate: new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(LPP_PROJECTION_DEFAULT_RATE_PERCENT),
-  effectiveYear: LPP_PROJECTION_DEFAULT_RATE_EFFECTIVE_YEAR,
+  year: PENSION_PARAMETERS_YEAR,
  };
 
  const [inputs, setInputs] = useState<TfrInputs>({
@@ -149,7 +148,7 @@ const TfrCalculator: React.FC = () => {
  compareFiscalImpact: true,
  });
 
- const selectedLppRateCopyParams = formatLppProjectionRateCopyParams(inputs.lppInterestRate, locale);
+ const selectedLppRateCopyParams = formatLppProjectionRateCopyParams(inputs, locale);
 
  const [showTable, setShowTable] = useState(false);
  const [copied, setCopied] = useState(false);

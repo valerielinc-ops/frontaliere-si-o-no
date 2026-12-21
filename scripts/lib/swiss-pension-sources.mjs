@@ -34,6 +34,7 @@ export const AHV_IV_LEAFLETS = Object.freeze({
 export const AHV_IV_CANTONAL_FUNDS_URL = 'https://www.ahv-iv.ch/de/Kontakte/Kantonale-Ausgleichskassen';
 export const BSV_PILLAR_3A_URL = 'https://www.bsv.admin.ch/it/contributi-al-pilastro-3a';
 export const BSV_OCCUPATIONAL_PENSION_URL = 'https://www.bsv.admin.ch/de/altersvorsorge-beruflichen-vorsorge';
+export const BSV_FEDERAL_AMOUNTS_2027_URL = 'https://www.bsv.admin.ch/dam/it/sd-web/7b0mzel2zpRw/i_Importi-validi_2027_bf.pdf';
 export const FEDLEX_BVG_URL = 'https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/it';
 
 /** Spazi tipografici (sottile, non separabile) e trattini dei PDF → ASCII. */
@@ -129,24 +130,54 @@ export function parsePillar3aPage(html) {
   return { withLpp: parseSwissInteger(m[1]), withoutLpp: parseSwissInteger(m[2]) };
 }
 
-/**
- * Pagina UFAS sulla previdenza professionale: legge solo la clausola corrente
- * «Zinses von mindestens <tasso> % ab <anno>». Il tasso può essere intero
- * («2 % ab 2027») o decimale («1,25 % ab 2024»); i tassi storici in parentesi
- * non hanno questo contesto e non devono diventare il dato corrente.
- */
-export function parseMinimumInterestPage(html) {
-  const t = normalizeText(stripTags(html));
-  const matches = [...t.matchAll(/\bZinses von mindestens\s+(\d+(?:[,.]\d+)?)\s*%\s+ab\s+(\d{4})(?!\d)/gu)];
-  if (matches.length === 0) {
+/** Scheda UFAS con decorrenza esplicita, rendite AVS e massimali 3a. */
+export function parseFederalAmountsNotice(text, year) {
+  const t = normalizeText(text).replace(/\s+/g, ' ');
+  const date = /Importi validi dal 1\s*[°º]\s*gennaio (\d{4})/.exec(t);
+  const pension = /Rendita minima di vecchiaia ([\d '’]+?) fr\.\s*Rendita massima di vecchiaia ([\d '’]+?) fr\./.exec(t);
+  const pillar = /per chi è affiliato a un istituto di previdenza del secondo pilastro ([\d '’]+?) fr\.\s*per chi non è affiliato a un istituto di previdenza del secondo pilastro ([\d '’]+?) fr\./.exec(t);
+  if (Number(date?.[1]) !== year || !pension || !pillar) {
+    throw new Error('scheda UFAS: decorrenza o importi AVS/3a non trovati per il ' + year);
+  }
+  const minMonthly = parseSwissInteger(pension[1]);
+  const maxMonthly = parseSwissInteger(pension[2]);
+  if (!(minMonthly > 0) || maxMonthly !== minMonthly * 2) {
+    throw new Error('scheda UFAS: rendite AVS incoerenti');
+  }
+  return {
+    pensions: { standYear: year, minMonthly, maxMonthly },
+    pillar3aPage: { withLpp: parseSwissInteger(pillar[1]), withoutLpp: parseSwissInteger(pillar[2]) },
+  };
+}
+
+/** Il tasso UFAS dipende dal periodo che comprende l'anno del dataset. */
+export function parseMinimumInterestPage(html, year) {
+  const t = normalizeText(stripTags(html)).replace(/\s+/g, ' ');
+  if (!Number.isInteger(year)) throw new Error('pagina UFAS LPP: anno di riferimento non valido');
+  const clauses = [...t.matchAll(/\bZinses von mindestens\s+(\d+(?:[,.]\d+)?)\s*%\s+ab\s+(\d{4})\s+gebildet(?:\s*\(([^)]+)\))?/gu)];
+  if (clauses.length === 0) {
     throw new Error('pagina UFAS LPP: tasso d\'interesse minimo non trovato');
   }
-  if (matches.length !== 1) {
-    throw new Error(`pagina UFAS LPP: clausola del tasso minimo ambigua (${matches.length} occorrenze)`);
+  if (clauses.length !== 1) {
+    throw new Error(`pagina UFAS LPP: clausola del tasso minimo ambigua (${clauses.length} occorrenze)`);
   }
-  const ratePct = parsePercent(matches[0][1]);
-  const since = Number(matches[0][2]);
-  if (!Number.isFinite(ratePct) || ratePct <= 0 || !Number.isInteger(since)) {
+
+  const [, currentRateRaw, currentSinceRaw, historyText] = clauses[0];
+  const currentRatePct = parsePercent(currentRateRaw);
+  const currentSince = Number(currentSinceRaw);
+  if (!Number.isFinite(currentRatePct) || currentRatePct <= 0 || !Number.isInteger(currentSince)) {
+    throw new Error('pagina UFAS LPP: tasso d\'interesse minimo non valido');
+  }
+  if (year >= currentSince) return { ratePct: currentRatePct, since: currentSince };
+
+  const historicalRates = [...(historyText ?? '').matchAll(/(\d{4})\s*[-–]\s*(\d{4}):\s*(\d+(?:[,.]\d+)?)\s*%/gu)]
+    .filter(([, from, to]) => Number(from) <= year && year <= Number(to));
+  if (historicalRates.length !== 1) {
+    throw new Error(`pagina UFAS LPP: periodo del ${year} non trovato o ambiguo`);
+  }
+  const since = Number(historicalRates[0][1]);
+  const ratePct = parsePercent(historicalRates[0][3]);
+  if (!Number.isInteger(since) || !Number.isFinite(ratePct) || ratePct <= 0) {
     throw new Error('pagina UFAS LPP: tasso d\'interesse minimo non valido');
   }
   return { ratePct, since };

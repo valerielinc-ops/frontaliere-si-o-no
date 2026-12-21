@@ -3,16 +3,16 @@ import { formatLppProjectionRateCopyParams } from '@/services/lppProjectionCopy'
 
 describe('parametri della spiegazione rendimento LPP', () => {
   it('mantiene il tasso scelto distinto dal minimo legale pubblicato', () => {
-    expect(formatLppProjectionRateCopyParams(3.5, 'en')).toEqual({
+    expect(formatLppProjectionRateCopyParams({ lppInterestRate: 3.5 }, 'en')).toEqual({
       rate: '3.5',
-      minimumRate: '2',
-      effectiveYear: 2027,
+      minimumRate: '1.25',
+      year: 2026,
     });
 
-    expect(formatLppProjectionRateCopyParams(1.25, 'de')).toEqual({
+    expect(formatLppProjectionRateCopyParams({ lppInterestRate: 1.25 }, 'de')).toEqual({
       rate: '1,25',
-      minimumRate: '2',
-      effectiveYear: 2027,
+      minimumRate: '1,25',
+      year: 2026,
     });
   });
 });

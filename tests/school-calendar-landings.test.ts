@@ -93,10 +93,55 @@ describe('school calendars — render', () => {
       for (const locale of SCHOOL_LOCALES) {
         const r = __renderSchoolCalendarPageForTest({ locale, startYear, dateStamp: today });
         expect(r.wordCount, `${locale}/${startYear}`).toBeGreaterThanOrEqual(MIN_INDEXABLE_WORDS);
-        expect(r.html).toMatch(new RegExp(`<title>[^<]*${schoolYearLabel(startYear).replace('/', '\\/')}`));
+        expect(r.html).toMatch(new RegExp(`<title>[^<]*${startYear}`));
         expect(r.html).toMatch(new RegExp(`rel="?canonical"? href="?https://frontaliereticino\\.ch${r.urlPath}`));
         expect(r.html).toContain(schoolCalendarFor(startYear)!.sourcePdf);
         expect((r.html.match(/<h1\b/g) ?? []).length).toBe(1);
+      }
+    }
+  });
+
+  it('shows the official calendar-year dates in order before the school-year table in all locales', () => {
+    const annualDates = [
+      ['2026-12-24', '2027-01-06'],
+      ['2027-02-06', '2027-02-14'],
+      ['2027-03-26', '2027-04-04'],
+      ['2027-05-07'],
+      ['2027-06-16'],
+      ['2027-06-17', '2027-08-29'],
+      ['2027-08-30'],
+      ['2027-10-30', '2027-11-07'],
+      ['2027-12-24', '2028-01-09'],
+    ];
+    for (const locale of SCHOOL_LOCALES) {
+      const { html } = __renderSchoolCalendarPageForTest({ locale, startYear: 2027, dateStamp: today });
+      const calendar = html.match(/<section[^>]*id="?calendar-year"?[^>]*>([\s\S]*?)<\/section>/);
+      expect(calendar, locale).not.toBeNull();
+      const rows = [...calendar![1].matchAll(/<li>(.*?)<\/li>/g)];
+      expect(rows, locale).toHaveLength(annualDates.length);
+      const longDate = new Intl.DateTimeFormat(`${locale}-CH`, {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+      });
+      for (const [index, dates] of annualDates.entries()) {
+        for (const iso of dates) {
+          expect(rows[index][1], `${locale}/${iso}`).toContain(longDate.format(new Date(`${iso}T12:00:00Z`)));
+        }
+      }
+      expect(calendar![1]).toContain(schoolCalendarFor(2026)!.sourcePdf);
+      expect(calendar![1]).toContain(schoolCalendarFor(2027)!.sourcePdf);
+      const structuredData = [...html.matchAll(/<script type="?application\/ld\+json"?>([\s\S]*?)<\/script>/g)]
+        .map((script) => JSON.parse(script[1]));
+      expect(structuredData.find((entry) => entry['@type'] === 'WebPage')?.isBasedOn)
+        .toEqual([schoolCalendarFor(2026)!.sourcePdf, schoolCalendarFor(2027)!.sourcePdf]);
+      const tableIndex = html.indexOf('<table', calendar!.index! + calendar![0].length);
+      expect(tableIndex).toBeGreaterThan(calendar!.index!);
+      expect(html.slice(tableIndex, html.indexOf('</table>', tableIndex))).toContain('2027/28');
+
+      const description = html.match(/<meta name="?description"? content="([^"]+)"/)?.[1] ?? '';
+      const compactDate = new Intl.DateTimeFormat(`${locale}-CH`, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+      expect(description.length, locale).toBeLessThanOrEqual(155);
+      for (const iso of [...annualDates[1], ...annualDates[2]]) {
+        expect(description, `${locale}/${iso}`).toContain(compactDate.format(new Date(`${iso}T12:00:00Z`)));
       }
     }
   });
