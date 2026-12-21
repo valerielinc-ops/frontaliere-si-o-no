@@ -6,6 +6,7 @@ import { extractProspectiveDetailText } from './lib/prospective-ch-job-parser-co
 import { extractLinks } from './lib/prospector/careers-trail.mjs';
 import { extractDetailFields } from './lib/prospector/extract.mjs';
 import { evaluateSourceBackedSwissGeography } from './lib/prospector/location-evidence.mjs';
+import { prospectivePlatformFetch } from './lib/prospective-platform-fetch.mjs';
 import { politeFetch } from './lib/prospector/polite-fetch.mjs';
 import { createSpecUrlPolicy } from './lib/prospector/public-fetch-policy.mjs';
 import { sourcePostingDateFields } from './lib/source-posting-date.mjs';
@@ -37,15 +38,22 @@ function vacancyId(pathname, prefix) {
 
 async function readPage(url, urlPolicy, fetchImpl) {
   const result = await politeFetch(url, {
-    hostDelayMs: 1100, urlPolicy, dispatcher: urlPolicy.dispatcher, fetchImpl,
+    hostDelayMs: 0, retryRateLimits: false, fetchHandlesTimeout: true, urlPolicy, dispatcher: urlPolicy.dispatcher, fetchImpl,
   });
-  if (!result.ok) throw new Error(`Prospective page unavailable (${result.status}): ${url} ${result.error || ''}`);
+  if (!result.ok) {
+    throw Object.assign(new Error(`Prospective page unavailable (${result.status}): ${url} ${result.error || ''}`), {
+      status: result.status,
+    });
+  }
   return result;
 }
 
 async function parseVacancy({ id, url, text, tenant, companyKey, urlPolicy, fetchImpl, crawledAt }) {
   const { company, canton, detailOrigin, detailPath } = tenant;
-  const detail = await readPage(url, urlPolicy, fetchImpl);
+  const detail = await readPage(url, urlPolicy, fetchImpl).catch((error) => {
+    if (error.status === 429) throw new VacancyLocationError(id, 'unverifiable');
+    throw error;
+  });
   if (new URL(detail.url).origin !== detailOrigin || vacancyId(new URL(detail.url).pathname, detailPath) !== id) {
     throw new Error(`Prospective detail changed vacancy: ${id}`);
   }
@@ -96,13 +104,13 @@ async function parseVacancy({ id, url, text, tenant, companyKey, urlPolicy, fetc
   };
 }
 
-export async function fetchProspectiveTenantJobs(companyKey, { fetchImpl } = {}) {
+export async function fetchProspectiveTenantJobs(companyKey, { fetchImpl, transport = prospectivePlatformFetch(fetchImpl) } = {}) {
   const tenant = tenants.get(companyKey);
   if (!tenant) throw new Error('Specify a registered Prospective tenant');
   const { careercenter, listing, detailOrigin, listedOrigins, detailPath } = tenant;
   const urlPolicy = createSpecUrlPolicy({ seedUrls: [listing, detailOrigin] });
   try {
-    const page = await readPage(listing, urlPolicy, fetchImpl);
+    const page = await readPage(listing, urlPolicy, transport);
     if (!page.body.includes(`/careercenter/${careercenter}/`)) {
       throw new Error(`Wrong Prospective careercenter: ${listing}`);
     }
@@ -119,7 +127,7 @@ export async function fetchProspectiveTenantJobs(companyKey, { fetchImpl } = {})
     const crawledAt = new Date().toISOString();
     for (const [id, { url, text }] of vacancies) {
       const [result] = await Promise.allSettled([
-        parseVacancy({ id, url, text, tenant, companyKey, urlPolicy, fetchImpl, crawledAt }),
+        parseVacancy({ id, url, text, tenant, companyKey, urlPolicy, fetchImpl: transport, crawledAt }),
       ]);
       results.push(result);
     }

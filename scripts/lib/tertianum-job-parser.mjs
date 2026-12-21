@@ -41,10 +41,11 @@ import { successFactorsPostingDateFields } from './ats-clients/successfactors-cl
 import { createHash } from 'node:crypto';
 import { decode as decodeXmlEntities } from 'html-entities';
 import SWISS_LOCALITY_POSTAL_CODES from '../../data/swiss-locality-postal-codes.json' with { type: 'json' };
+import SWISS_POSTAL_CODE_INDEX from '../../data/swiss-postal-code-index.json' with { type: 'json' };
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripScriptsAndStyles } from './crawler-template.mjs';
 import { resolveVacancyCanton } from './vacancy-canton.mjs';
-import { officialLocalityPostalCode, resolveSwissLocalityCanton, resolveSwissPostalCodePlace } from './swiss-locality-directory.mjs';
+import { officialLocalityPostalCode, resolveSwissLocalityCanton } from './swiss-locality-directory.mjs';
 import { readAllAttr, readAttr, readMetaContent, readTagByAttr } from './html-attr.mjs';
 import {
   fetchHtml,
@@ -208,26 +209,37 @@ function resolveTertianumAddress(city, routeRegion, postalCode, description = ''
   const normalizedCity = canonicalRouteCity(city);
   if (!normalizedCity) return null;
 
-  const exactCantons = new Set(localityPostalsByKey.get(normalizedCity.lookupKey)?.get(postalCode));
-  // The locality directory keeps a representative postal code per locality.
-  // Validate additional codes only when the official inverse index gives
-  // the same locality and the source region agrees with the result.
-  const postalPlace = resolveSwissPostalCodePlace(postalCode);
-  if (postalPlace && normalizeLocationKey(postalPlace.locality) === normalizedCity.lookupKey) {
-    exactCantons.add(postalPlace.canton);
+  const exactPostalCodes = localityPostalsByKey.get(normalizedCity.lookupKey)?.get(postalCode) || new Set();
+  // A postal prefix can identify a canton, but it cannot attest that this
+  // municipality owns that postal code. Require the exact official pair first.
+  const candidates = [...exactPostalCodes].filter((code) => !region.canton || code === region.canton);
+  if (exactPostalCodes.size > 0) {
+    if (candidates.length !== 1) return null;
+    return { city: normalizedCity.city, canton: candidates[0], postalCode };
   }
-  const qualifiedPlace = postalPlace?.locality.match(/^(.+?) \(([^()]+)\)$/u);
-  if (exactCantons.size === 0 && qualifiedPlace
-      && (!region.canton || region.canton === postalPlace.canton)
+
+  // The locality registry deliberately retains one representative postal code
+  // for a municipality (Winterthur -> 8400), so it cannot prove all of the
+  // municipality's official delivery codes. The companion full postal index
+  // stores only unambiguous exact postal-code -> canton/locality pairs. Use it
+  // when the route names that same locality and an explicit route canton
+  // agrees; never infer from a prefix or let it override contradictory evidence.
+  const indexedPair = SWISS_POSTAL_CODE_INDEX?.postalCodes?.[postalCode];
+  if (!Array.isArray(indexedPair) || indexedPair.length !== 2) return null;
+  const [indexedCanton, indexedCity] = indexedPair;
+  if (!region.canton || indexedCanton !== region.canton) return null;
+  if (normalizeLocationKey(indexedCity) === normalizedCity.lookupKey) {
+    return { city: normalizedCity.city, canton: indexedCanton, postalCode };
+  }
+  // A route can use the qualifier of the postal locality (e.g. Nendaz).
+  // The linked detail must independently name the actual postal locality.
+  const qualifiedPlace = indexedCity.match(/^(.+?) \(([^()]+)\)$/u);
+  if (qualifiedPlace
       && normalizeLocationKey(qualifiedPlace[2]) === normalizedCity.lookupKey
       && ` ${normalizeLocationKey(description)} `.includes(` ${normalizeLocationKey(qualifiedPlace[1])} `)) {
-    // The source route can name the qualifier while the detail names the
-    // actual postal locality. Require both names before emitting its address.
-    return { city: postalPlace.locality, canton: postalPlace.canton, postalCode };
+    return { city: indexedCity, canton: indexedCanton, postalCode };
   }
-  const candidates = [...exactCantons].filter((code) => !region.canton || code === region.canton);
-  if (candidates.length !== 1) return null;
-  return { city: normalizedCity.city, canton: candidates[0], postalCode };
+  return null;
 }
 
 function matchTertianumRouteAddress(url, sourceTitle) {

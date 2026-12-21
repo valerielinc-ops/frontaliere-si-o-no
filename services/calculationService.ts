@@ -2,12 +2,12 @@ import { estimateAnnualFrontierSsnEUR, normalizeFrontierSsnRate } from './fronti
 import { SimulationInputs, SimulationResult, TaxResult, TaxBreakdownItem, ExpenseItem } from '../types';
 import { AC_SALARY_CAP_CHF, FRANCHIGIA_NUOVI_FRONTALIERI, SWISS_CHILD_ALLOWANCE_ANNUAL, LINKS, LOMBARDIA_ADDIZIONALE_REGIONALE, DEFAULT_TECH_PARAMS } from '../constants';
 import { lppEmployeeContributionCHF, lppEmployeeRateForAge } from './pensionParameters';
-import { ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF } from './withholdingTariffTi';
+import { ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF, type TicinoWithholdingTaxYear } from './withholdingTariffTi';
 
-// --- Imposta alla fonte svizzera: tariffa ufficiale AFC (Ticino 2026) ---
+// --- Imposta alla fonte svizzera: tariffe ufficiali AFC (Ticino) ---
 // Le aliquote NON si calcolano piu' da punti interpolati: stanno nella tariffa
 // ufficiale (`services/withholdingTariffTi.ts`, dato in
-// `data/withholding-tax/ti-2026.json`). I nuovi frontalieri entro 20 km usano le
+// `data/withholding-tax/ti-<anno>.json`). I nuovi frontalieri entro 20 km usano le
 // tariffe R/S/T/U, che incorporano gia' il tetto dell'80% dell'Accordo 2020
 // art. 3 (non esiste piu' un fattore 0,8 da applicare in piu'); i figli sono
 // gia' nel codice tariffa (A0..A5, H1..H5, ...), quindi nessuna riduzione per
@@ -17,12 +17,12 @@ import { ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF } from
  * Aliquota di imposta alla fonte (frazione) e codice tariffa per un reddito
  * ANNUO soggetto (salario lordo + assegni familiari: l'aliquota si legge sul
  * mese medio, annuo / 12). `newFrontierWithin20km` seleziona R/S/T/U al posto di
- * A/B/C/H.
+ * A/B/C/H. `year` seleziona la tariffa annuale, con il 2026 come default.
  */
-export const getTicinoTaxRate = (income: number, marital: string, children: number, spouseWorks: boolean, newFrontierWithin20km: boolean = false): { rate: number, table: string, tableCode: string, code: string } => {
+export const getTicinoTaxRate = (income: number, marital: string, children: number, spouseWorks: boolean, newFrontierWithin20km: boolean = false, year?: TicinoWithholdingTaxYear): { rate: number, table: string, tableCode: string, code: string } => {
  const code = ticinoTariffCode({ maritalStatus: marital, children, spouseWorks, newFrontierWithin20km });
  const letter = code.charAt(0);
- return { rate: ticinoTariffRate(code, income), table: `calc.table${letter}`, tableCode: letter, code };
+ return { rate: ticinoTariffRate(code, income, year), table: `calc.table${letter}`, tableCode: letter, code };
 };
 
 /**
@@ -66,8 +66,11 @@ const calculateTicinoWealthTax = (netWealth: number): number => {
  return Math.round(tax);
 };
 
-export const calculateSimulation = (inputs: SimulationInputs): SimulationResult => {
- const { annualIncomeCHF, children, healthInsuranceCHF, frontierWorkerType, customExchangeRate, monthsBasis, distanceZone, age, maritalStatus, spouseWorks, avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itAddizionaleRate, itWorkDeduction, expensesCH, expensesIT, enableOldFrontierHealthTax, ssnHealthTaxPercentage, netWealthCHF, childrenAges, spouseAnnualIncomeEUR } = inputs;
+export const calculateSimulation = (inputs: SimulationInputs & {
+ /** Anno della sola tariffa alla fonte ticinese. Se omesso, usa il 2026. */
+ ticinoWithholdingTaxYear?: TicinoWithholdingTaxYear;
+}): SimulationResult => {
+ const { annualIncomeCHF, children, healthInsuranceCHF, frontierWorkerType, customExchangeRate, monthsBasis, distanceZone, age, maritalStatus, spouseWorks, avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itAddizionaleRate, itWorkDeduction, expensesCH, expensesIT, enableOldFrontierHealthTax, ssnHealthTaxPercentage, netWealthCHF, childrenAges, spouseAnnualIncomeEUR, ticinoWithholdingTaxYear } = inputs;
  const EXCHANGE_RATE = customExchangeRate;
 
  const avsAmount = annualIncomeCHF * avsRate;
@@ -90,7 +93,7 @@ export const calculateSimulation = (inputs: SimulationInputs): SimulationResult 
  const annualFamilyAllowanceCHF = sourceTaxableIncomeCHF - annualIncomeCHF;
 
  // Tariffa ordinaria A/B/C/H (residente in Svizzera, vecchio frontaliere, nuovo frontaliere oltre 20 km).
- const { table: appliedTable, tableCode, rate: effectiveTaxRateCH, code: ordinaryTariffCode } = getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks);
+ const { table: appliedTable, tableCode, rate: effectiveTaxRateCH, code: ordinaryTariffCode } = getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks, false, ticinoWithholdingTaxYear);
  const totalTaxCH = sourceTaxableIncomeCHF * effectiveTaxRateCH;
  const healthAnnualCH = healthInsuranceCHF * inputs.familyMembers * 12;
  const expensesTotalCH = calcExpensesTotal(expensesCH);
@@ -119,7 +122,7 @@ export const calculateSimulation = (inputs: SimulationInputs): SimulationResult 
  // art. 3); tutti gli altri casi: tariffa ordinaria A/B/C/H al 100%.
  const newFrontierWithin20km = frontierWorkerType === 'NEW' && distanceZone === 'WITHIN_20KM';
  const withheldTariff = newFrontierWithin20km
- ? getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks, true)
+ ? getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks, true, ticinoWithholdingTaxYear)
  : { rate: effectiveTaxRateCH, code: ordinaryTariffCode };
  const taxWithheldInCH_CHF = sourceTaxableIncomeCHF * withheldTariff.rate;
  const expensesTotalIT = calcExpensesTotal(expensesIT);

@@ -29,7 +29,6 @@ const articleLockWorkflows = [
   '.github/workflows/fast-publish-article.yml',
   '.github/workflows/resync-cdn-article-chunks.yml',
   '.github/workflows/rerender-article-hubs.yml',
-  '.github/workflows/sync-articles-sitemaps.yml',
 ];
 
 /**

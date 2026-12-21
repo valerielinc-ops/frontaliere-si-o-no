@@ -3,7 +3,14 @@ import { useExchangeRate } from '@/services/exchangeRateService';
 import { useTranslation } from '@/services/i18n';
 import { buildPath } from '@/services/router';
 import { lazyRetry } from '@/services/lazyRetry';
-import { LPP_COORDINATION_DEDUCTION_CHF, LPP_MAX_INSURED_SALARY_CHF, LPP_MIN_CONVERSION_RATE, LPP_MIN_INTEREST_RATE } from '@/services/pensionParameters';
+import {
+ LPP_COORDINATION_DEDUCTION_CHF,
+ LPP_MAX_INSURED_SALARY_CHF,
+ LPP_MIN_CONVERSION_RATE,
+ LPP_MIN_INTEREST_RATE,
+ PENSION_PARAMETERS_YEAR,
+} from '@/services/pensionParameters';
+import { formatLppProjectionRateCopyParams } from '@/services/lppProjectionCopy';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
 import {
@@ -22,10 +29,12 @@ const LPP_RATES: { minAge: number; maxAge: number; rate: number }[] = [
  { minAge: 55, maxAge: 65, rate: 0.18 },
 ];
 
-// BVG/LPP parameters from the official dataset (services/pensionParameters.ts):
-// minimum interest rate, coordination deduction, maximum insured salary and
-// minimum conversion rate at 65 for the year the sources declare.
-const LPP_INTEREST_RATE = LPP_MIN_INTEREST_RATE;
+// BVG/LPP parameters from the official dataset (services/pensionParameters.ts).
+// The source may publish a rate with a future effective year. This calculator
+// keeps one editable annual assumption across its full projection horizon; the
+// UI labels the default's effective year rather than presenting it as current.
+const LPP_PROJECTION_DEFAULT_RATE = LPP_MIN_INTEREST_RATE;
+const LPP_PROJECTION_DEFAULT_RATE_PERCENT = LPP_PROJECTION_DEFAULT_RATE * 100;
 const LPP_COORD_DEDUCTION = LPP_COORDINATION_DEDUCTION_CHF;
 const LPP_MAX_INSURED = LPP_MAX_INSURED_SALARY_CHF;
 const LPP_CONVERSION_RATE = LPP_MIN_CONVERSION_RATE;
@@ -49,6 +58,7 @@ interface TfrInputs {
  currentAge: number;
  yearsToSimulate: number;
  inflationRate: number;
+ /** One user-editable annual assumption applied uniformly to every projected year. */
  lppInterestRate: number;
  /** Whether the user has an Italian employment (for TFR comparison) */
  compareFiscalImpact: boolean;
@@ -121,8 +131,12 @@ const InfoTooltip = ({ text }: { text: string }) => {
 // ── Component ────────────────────────────────────────────────
 
 const TfrCalculator: React.FC = () => {
- const { t } = useTranslation();
+ const { t, locale } = useTranslation();
  const { rate: CHF_EUR } = useExchangeRate();
+ const lppRateCopyParams = {
+  rate: new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(LPP_PROJECTION_DEFAULT_RATE_PERCENT),
+  year: PENSION_PARAMETERS_YEAR,
+ };
 
  const [inputs, setInputs] = useState<TfrInputs>({
  grossSalaryCHF: 80_000,
@@ -130,9 +144,11 @@ const TfrCalculator: React.FC = () => {
  currentAge: 30,
  yearsToSimulate: 20,
  inflationRate: DEFAULT_INFLATION * 100,
- lppInterestRate: LPP_INTEREST_RATE * 100,
+ lppInterestRate: LPP_PROJECTION_DEFAULT_RATE_PERCENT,
  compareFiscalImpact: true,
  });
+
+ const selectedLppRateCopyParams = formatLppProjectionRateCopyParams(inputs, locale);
 
  const [showTable, setShowTable] = useState(false);
  const [copied, setCopied] = useState(false);
@@ -288,7 +304,7 @@ const TfrCalculator: React.FC = () => {
  </h3>
  <ul className="text-xs text-body space-y-1.5">
  <li className="flex items-start gap-1.5"><span className="text-accent">•</span> {t('tfr.lppPoint1')}</li>
- <li className="flex items-start gap-1.5"><span className="text-accent">•</span> {t('tfr.lppPoint2')}</li>
+ <li className="flex items-start gap-1.5"><span className="text-accent">•</span> {t('tfr.lppPoint2', lppRateCopyParams)}</li>
  <li className="flex items-start gap-1.5"><span className="text-accent">•</span> {t('tfr.lppPoint3')}</li>
  <li className="flex items-start gap-1.5"><span className="text-accent">•</span> {t('tfr.lppPoint4')}</li>
  </ul>
@@ -410,7 +426,7 @@ const TfrCalculator: React.FC = () => {
  <div>
  <label htmlFor="tfr-lpp-rate" className="block text-xs font-medium text-body mb-1">
  {t('tfr.lppInterestRate')}
- <InfoTooltip text={t('tfr.lppInterestRateInfo')} />
+ <InfoTooltip text={t('tfr.lppInterestRateInfo', lppRateCopyParams)} />
  </label>
  <div className="relative">
  <input
@@ -569,7 +585,7 @@ const TfrCalculator: React.FC = () => {
  </h3>
  <div className="space-y-1">
  <p className="text-xs text-body"><span className="font-medium text-danger">🇮🇹 TFR:</span> {t('tfr.diffReturnTfr')}</p>
- <p className="text-xs text-body"><span className="font-medium text-link">🇨🇭 LPP:</span> {t('tfr.diffReturnLpp')}</p>
+ <p className="text-xs text-body"><span className="font-medium text-link">🇨🇭 LPP:</span> {t('tfr.diffReturnLpp', selectedLppRateCopyParams)}</p>
  </div>
  </div>
 
@@ -637,7 +653,7 @@ const TfrCalculator: React.FC = () => {
  <div className="bg-surface-alt/50 border border-edge rounded-xl p-4">
  <p className="text-xs text-muted leading-relaxed">
  <AlertTriangle size={10} className="inline mr-1 -mt-0.5" />
- {t('tfr.disclaimer')}
+ {t('tfr.disclaimer', lppRateCopyParams)}
  </p>
  </div>
  <Suspense fallback={null}><RelatedTools context="payslip" /></Suspense>

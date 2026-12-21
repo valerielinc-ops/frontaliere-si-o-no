@@ -153,6 +153,38 @@ describe('Tertianum route locality stays bound to the detail title and official 
     await expect(fetchAllTertianumJobs()).resolves.toMatchObject([{ addressLocality: 'Montreux', canton: 'VD' }]);
   });
 
+  it.each([
+    {
+      postalCode: '8408',
+      title: 'Dipl. Pflegefachfrau / Pflegefachmann HF/FH/DNII 80- 100 %',
+      url: 'https://jobs.tertianum.ch/job/Winterthur-Dipl_-Pflegefachfrau-Pflegefachmann-HFFHDNII-80-100-Z%C3%BCri-8408/1462611833/',
+    },
+    {
+      postalCode: '8409',
+      title: 'Lehrstelle / Lehre als Koch / Köchin',
+      url: 'https://jobs.tertianum.ch/job/Winterthur-Lehrstelle-Lehre-als-Koch-K%C3%B6chin-Z%C3%BCri-8409/1465071333/',
+    },
+  ])('publishes the exact Winterthur postal-code pair $postalCode through crawler output', async ({ postalCode, title, url }) => {
+    const sitemap = `<urlset><url><loc>${url}</loc></url></urlset>`;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, {
+      [url]: detailHtml(title),
+    })));
+
+    const jobs = await fetchAllTertianumJobs();
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0]).toMatchObject({
+      title,
+      location: 'Winterthur',
+      addressLocality: 'Winterthur',
+      canton: 'ZH',
+      postalCode,
+    });
+    const facts = buildJobPostingFacts(jobs[0], 'de');
+    expect(facts.jobLocation.address).toMatchObject({
+      addressLocality: 'Winterthur', addressRegion: 'ZH', addressCountry: 'CH', postalCode,
+    });
+  });
+
   it('matches the exact multi-hyphen detail title before choosing the city boundary', () => {
     expect(parseTertianumUrlMetadata(
       'https://jobs.tertianum.ch/job/Horgen-Directeur-de-projet-clinique-ZH-8810/1234567/',
@@ -225,6 +257,21 @@ describe('Tertianum route locality stays bound to the detail title and official 
     // particular municipality owns the postal code.
     expect(parseTertianumUrlMetadata(
       'https://jobs.tertianum.ch/job/Horgen-Engineer-ZH-8001/1234567/',
+      'Engineer',
+    )).toBeNull();
+    // These postal codes are known only through the full postal index when the
+    // locality's representative CAP differs. They still require an exact
+    // route canton/locality match and cannot authorize an unknown code.
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Winterthur-Engineer-BE-8408/1234567/',
+      'Engineer',
+    )).toBeNull();
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Winterthur-Engineer-ZH-8600/1234567/',
+      'Engineer',
+    )).toBeNull();
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Winterthur-Engineer-ZH-9999/1234567/',
       'Engineer',
     )).toBeNull();
   });
