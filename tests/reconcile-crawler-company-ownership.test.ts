@@ -975,11 +975,15 @@ describe('issue #6759 reconciliation', () => {
       url: '',
       canton: 'SO',
       slugByLocale: { it: 'soh-active-master', en: 'soh-active-en' },
+      previousSlugs: [],
+      previousSlugsByLocale: {},
     };
     const retiredActive = {
       ...canonicalActive,
       slug: 'retired-active-master',
       slugByLocale: { it: 'retired-active-master', en: 'retired-active-en' },
+      previousSlugs: [],
+      previousSlugsByLocale: {},
     };
     const alias = 'informatica-informatica-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn';
     const ambiguousCookingArchive = {
