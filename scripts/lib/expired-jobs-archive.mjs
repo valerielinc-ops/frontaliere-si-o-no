@@ -48,6 +48,10 @@ import { isHeldFromPublication } from './translation-publication-hold.mjs';
 import { assertByteSizeCeiling } from './assert-file-size-ceiling.mjs';
 import { readExpiredSliceRows, readExpiredSliceShards, writeExpiredSliceRows } from './expired-slice-store.mjs';
 import {
+  activeJobEmittedRouteSlugsForLocale,
+  activeJobPersistedSlugForLocale,
+} from './active-job-route-slug.mjs';
+import {
   moveExpiredRouteCanton,
   resolveExpiredRouteCanton,
   setExpiredRouteCanton,
@@ -1821,7 +1825,7 @@ export function transferSlugHistory(
     const required = new Set([
       ...getPreviousSlugsForLocale(survivor, locale),
       ...getPreviousSlugsForLocale(removed, locale),
-      ...(removed.slugByLocale?.[locale] ? [removed.slugByLocale[locale]] : []),
+      ...activeJobEmittedRouteSlugsForLocale(removed, locale).map(({ slug }) => slug),
       ...(locale === 'it' && removed.slug ? [removed.slug] : []),
     ]);
     requiredRoutes.set(locale, required);
@@ -1834,8 +1838,7 @@ export function transferSlugHistory(
   }
   const add = (locale, slug, routeCanton = routeCantonForTransfer(locale, slug)) => {
     const activeSlug = skipSelfCanonical
-      ? survivor.slugByLocale?.[locale]
-        || (locale === 'it' ? survivor.slug : '')
+      ? activeJobPersistedSlugForLocale(survivor, locale)
       : survivor.slugByLocale?.[locale];
     if (!slug || slug === activeSlug) return;
     if (preserveAllExpiredRoutes) {
@@ -1882,7 +1885,9 @@ export function transferSlugHistory(
   };
 
   for (const locale of LOCALES) {
-    add(locale, removed.slugByLocale?.[locale]);
+    for (const route of activeJobEmittedRouteSlugsForLocale(removed, locale)) {
+      add(locale, route.slug, routeCantonForTransfer(locale, route.slug));
+    }
     for (const slug of removed.previousSlugsByLocale?.[locale] || []) {
       add(locale, slug, routeCantonForTransfer(locale, slug));
     }

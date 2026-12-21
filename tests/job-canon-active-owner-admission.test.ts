@@ -193,10 +193,10 @@ describe('pre-prep canonical owners', () => {
     const sourceOwners = loadJobCanonSourceOwners(bridgeFixture.root, bridgeFixture.env)!;
     const snapshot = JSON.parse(fs.readFileSync(path.join(bridgeFixture.root, jobCanonOwnerHandoff), 'utf8'));
     const bridgeClaim = snapshot.claims.find((claim: unknown[]) => (
-      Array.isArray(claim) && (claim[3] as Record<string, string[]> | undefined)?.en?.includes(masterBridgeJob.slug)
+      Array.isArray(claim) && (claim[3] as Record<string, string[]> | undefined)?.de?.includes(masterBridgeJob.slug)
     ));
     expect(snapshot.schema).toBe('job-canon-preprep-active-owners-v2');
-    expect((bridgeClaim?.[3] as Record<string, string[]> | undefined)?.en)
+    expect((bridgeClaim?.[3] as Record<string, string[]> | undefined)?.de)
       .toEqual(expect.arrayContaining(['localized-bridge-posting', masterBridgeJob.slug]));
     expect(sourceOwners.forPath(bridgePath)).toBeTruthy();
     expect(sourceOwners.admitsPhysicalBridge(bridgePath, masterBridgeJob)).toBe(true);
@@ -227,6 +227,13 @@ describe('pre-prep canonical owners', () => {
     const unknownBridgePath = buildCanonicalJobDetailPath('de', 'BE', unknownBridgeJob.slug);
     const unknownBridgeFixture = setup([unknownBridgeJob]);
     const unknownBridgeOwners = loadJobCanonSourceOwners(unknownBridgeFixture.root, unknownBridgeFixture.env)!;
+    const unknownBridgeSnapshot = JSON.parse(fs.readFileSync(
+      path.join(unknownBridgeFixture.root, jobCanonOwnerHandoff), 'utf8',
+    ));
+    expect(unknownBridgeSnapshot.schema).toBe('job-canon-preprep-active-owners-v2');
+    expect(unknownBridgeSnapshot.claims).toContainEqual([
+      'BE', null, null, expect.objectContaining({ de: expect.arrayContaining([unknownBridgeJob.slug]) }),
+    ]);
     expect(unknownBridgeOwners.forPath(unknownBridgePath)).toBeNull();
     expect(unknownBridgeOwners.admitsPhysicalBridge(unknownBridgePath, masterBridgeJob)).toBe(false);
 

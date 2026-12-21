@@ -14,6 +14,7 @@ import os from 'node:os';
 
 // We test captureLostSlugs directly — it's the core of slug preservation
 const COMMON_PATH = path.resolve(process.cwd(), 'scripts/lib/dedicated-crawler-common.mjs');
+const ORIGINAL_URL_FIRST_SEEN_OVERRIDE = process.env.URL_FIRST_SEEN_PATH_OVERRIDE;
 
 describe('captureLostSlugs', () => {
   let captureLostSlugs;
@@ -142,11 +143,17 @@ describe('hardenJobLocaleFields — idempotency', () => {
 
     tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'slug-test-'));
     tmpFile = path.join(tmpDir, 'jobs.json');
+    // This test verifies hardening cache idempotence, not the production URL
+    // ledger. Use a unique absent ledger path so it does not parse the full
+    // repository first-seen shards for a one-row fixture.
+    process.env.URL_FIRST_SEEN_PATH_OVERRIDE = path.join(tmpDir, 'url-first-seen.json');
   });
 
   afterEach(() => {
     resetHardenCache();
     fs.rmSync(tmpDir, { recursive: true, force: true });
+    if (ORIGINAL_URL_FIRST_SEEN_OVERRIDE === undefined) delete process.env.URL_FIRST_SEEN_PATH_OVERRIDE;
+    else process.env.URL_FIRST_SEEN_PATH_OVERRIDE = ORIGINAL_URL_FIRST_SEEN_OVERRIDE;
   });
 
   it('second call in the same process should be a no-op', () => {

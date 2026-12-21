@@ -199,7 +199,12 @@ describe('history backfill: served expired routes', () => {
       return row;
     };
     const survivor = record('infermiere-chur', 11, {
-      previousSlugsByLocale: { it: ['curante-chur', 'assistente-chur'] },
+      previousSlugsByLocale: {
+        it: ['curante-chur', 'assistente-chur'],
+        en: ['curante-chur', 'assistente-chur'],
+        de: ['curante-chur', 'assistente-chur'],
+        fr: ['curante-chur', 'assistente-chur'],
+      },
     });
     // An earlier run merged this row into the survivor; history still has it.
     commit({
@@ -388,7 +393,7 @@ describe('history backfill: one listing URL for successive postings', () => {
 
     const { first, second } = runTwice();
 
-    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')], new: fallbackLocaleRoutes('new') });
+    expect(routesBySlug(first)).toEqual({ old: fallbackLocaleRoutes('old'), new: fallbackLocaleRoutes('new') });
     expect(second).toEqual(first);
   });
 
@@ -483,7 +488,7 @@ describe('history backfill: one listing URL for successive postings', () => {
       .toEqual(['gessatore-faido', 'lattoniere-esperto-faido']);
     expect(routesBySlug(first)['lattoniere-esperto-faido'])
       .toEqual([
-        routePath('it', 'lattoniere-esperto-faido'),
+        ...fallbackLocaleRoutes('lattoniere-esperto-faido'),
         ...fallbackLocaleRoutes('lattoniere-faido'),
       ].sort());
     expect(second).toEqual(first);

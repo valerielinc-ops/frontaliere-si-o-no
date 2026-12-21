@@ -348,6 +348,11 @@ describe('active master bridge ownership during slug restoration', () => {
     const bridgeCandidate = servedSlugCandidates(bridgeOwner, 'en')
       .find((candidate) => candidate.slug === master);
     expect(bridgeCandidate).toMatchObject({ origin: 'master-bridge', origins: ['master-bridge'] });
+    const restoringCandidate = servedSlugCandidates(restoring, 'en')
+      .find((candidate) => candidate.slug === master);
+    expect(restoringCandidate).toMatchObject({ origin: 'locale-history', origins: ['locale-history'] });
+    const candidateClaims = claimsFor(bridgeOwner, restoring).get('en')!;
+    expect(candidateClaims.get(`en\u0000${master}`)).toEqual(new Set([bridgeOwner.id, restoring.id]));
 
     const ledger: Record<string, string> = {
       ...ledgerFor(restoring, 'en', master),
@@ -358,9 +363,11 @@ describe('active master bridge ownership during slug restoration', () => {
     useLedger(ledger);
 
     const before = snapshot(restoring);
+    const activeLocaleRoutes = new Map([['later-served-en-lugano', restoring.id]]);
+    expect(activeLocaleRoutes.has(master)).toBe(false);
     const result = servedSlugSliceWriter(restoring, 'en', {
-      usedSlugs: new Map([['later-served-en-lugano', restoring.id]]),
-      candidateClaims: claimsFor(bridgeOwner, restoring).get('en'),
+      usedSlugs: activeLocaleRoutes,
+      candidateClaims,
       allowFirstServedRestore: true,
       source: 'test/master-bridge-collision',
     });
