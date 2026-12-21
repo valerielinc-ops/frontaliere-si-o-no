@@ -14,7 +14,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { calculateSimulation, getTicinoTaxRate } from '@/services/calculationService';
+import { calculateSimulation, calculateTicinoWithholdingEstimate, defaultTicinoCalculatorTaxYear, getTicinoTaxRate, type TicinoWithholdingEstimateInput } from '@/services/calculationService';
 import { ticinoTariffCode, ticinoTariffCodes, ticinoTariffRate, ticinoWithholdingTaxCHF } from '@/services/withholdingTariffTi';
 import { DEFAULT_INPUTS, SWISS_CHILD_ALLOWANCE_ANNUAL } from '@/constants';
 
@@ -152,9 +152,25 @@ describe('il motore applica la riga ufficiale', () => {
 });
 
 describe('selezione esplicita della tariffa AFC 2027', () => {
-  it('copre gli stessi 46 codici della simulazione 2026', () => {
-    expect(ticinoTariffCodes(2027).sort()).toEqual(CODES.map(({ code }) => code).sort());
+  it('estende i 46 codici storici con 23 codici WXYZ fino a cinque figli', () => {
+    const foreignCodes = ['W', 'X', 'Y', 'Z'].flatMap((letter) =>
+      Array.from({ length: 6 }, (_, children) => `${letter}${children}`).filter((code) => code !== 'Z0'),
+    );
+    expect(foreignCodes).toHaveLength(23);
+    expect(ticinoTariffCodes(2027).sort()).toEqual([...CODES.map(({ code }) => code), ...foreignCodes].sort());
   });
+
+  // Record 06 AFC per CHF 6.000 imponibili/mese: prima cifra della stima 2027 fuori accordo.
+  it.each([
+    ['W0', 0.102],
+    ['X0', 0.052],
+    ['Y0', 0.103],
+    ['Z1', 0.049],
+  ])('%s coincide con la riga ufficiale', (code, rate) => {
+    expect(ticinoTariffRate(code, 72000, 2027)).toBe(rate);
+    expect(() => ticinoTariffRate(code, 72000, 2026)).toThrow(/codice tariffa sconosciuto/);
+  });
+
 
   // Record 06 degli archivi AFC tar26ti e tar27ti, a CHF 6.000 imponibili al mese.
   it.each([
@@ -167,5 +183,109 @@ describe('selezione esplicita della tariffa AFC 2027', () => {
     expect(ticinoTariffRate(code, 72000, 2026)).toBe(rate2026);
     expect(ticinoTariffRate(code, 72000, 2027)).toBe(rate2027);
     expect(ticinoWithholdingTaxCHF(code, 72000, 2027)).toBeCloseTo(72000 * rate2027, 6);
+  });
+});
+
+
+describe('stima esplicita della sola fonte ticinese', () => {
+  const input = {
+    year: 2027,
+    annualTaxableIncomeCHF: 72000,
+    profile: {
+      residence: 'IT',
+      subjectToSourceTax: true,
+      eligibleCrossBorderStatus: true,
+      domicileInList1: true,
+      returnFrequency: 'DAILY',
+      verifiedTransitionalRight: false,
+    },
+    family: { kind: 'UNMARRIED', qualifyingChildren: 0 },
+  } as const satisfies TicinoWithholdingEstimateInput;
+
+  it.each([
+    [true, 'DAILY', true, 'OLD_FRONTIER', 'A0'],
+    [true, 'DAILY', false, 'NEW_FRONTIER', 'R0'],
+    [true, 'WEEKLY', true, 'FOREIGN_NON_AGREEMENT', 'W0'],
+    [false, 'DAILY', true, 'FOREIGN_NON_AGREEMENT', 'W0'],
+    [false, 'WEEKLY', false, 'FOREIGN_NON_AGREEMENT', 'W0'],
+  ] as const)('elenco 1 %s, rientro %s, diritto transitorio %s', (domicileInList1, returnFrequency, verifiedTransitionalRight, regime, code) => {
+    expect(calculateTicinoWithholdingEstimate({
+      ...input,
+      profile: { ...input.profile, domicileInList1, returnFrequency, verifiedTransitionalRight },
+    })).toMatchObject({ status: 'estimated', year: 2027, regime, code });
+  });
+
+  it('tratta separatamente il dimorante e le situazioni fuori fonte', () => {
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: { residence: 'CH_DIMORANTE', subjectToSourceTax: true },
+    })).toMatchObject({ status: 'estimated', regime: 'CH_DIMORANTE', code: 'A0' });
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: { residence: 'CH_DIMORANTE', subjectToSourceTax: false },
+    })).toEqual({ status: 'outside-scope', year: 2027 });
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: { ...input.profile, eligibleCrossBorderStatus: false },
+    })).toEqual({ status: 'outside-scope', year: 2027 });
+  });
+
+  it('attende le informazioni mancanti senza restituire una cifra', () => {
+    const incomplete = { status: 'incomplete', year: 2027 };
+    expect(calculateTicinoWithholdingEstimate({ ...input, profile: { ...input.profile, verifiedTransitionalRight: undefined } })).toEqual(incomplete);
+    expect(calculateTicinoWithholdingEstimate({ ...input, profile: { ...input.profile, subjectToSourceTax: undefined } })).toEqual(incomplete);
+    expect(calculateTicinoWithholdingEstimate({ ...input, profile: { ...input.profile, returnFrequency: undefined } })).toEqual(incomplete);
+    expect(calculateTicinoWithholdingEstimate({ ...input, family: undefined })).toEqual(incomplete);
+    expect(calculateTicinoWithholdingEstimate({ ...input, annualTaxableIncomeCHF: undefined })).toEqual(incomplete);
+  });
+
+  it('usa le sole tabelle 2026 quando richieste esplicitamente', () => {
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, year: 2026, profile: { ...input.profile, returnFrequency: 'WEEKLY' },
+    })).toMatchObject({ status: 'estimated', year: 2026, regime: 'FOREIGN_NON_AGREEMENT', code: 'A0', rate: 0.101 });
+  });
+
+  const foreignProfile = { ...input.profile, domicileInList1: false } as const;
+  const cohabitant = { kind: 'UNMARRIED', qualifyingChildren: 1, cohabitsWithPartner: true } as const;
+
+  it('considera redditi del partner e sostentamento nell’attribuzione individuale', () => {
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: foreignProfile,
+      family: { kind: 'MARRIED_OR_REGISTERED', qualifyingChildren: 0, partnerHasQualifyingIncome: false },
+    })).toMatchObject({ code: 'X0', rate: 0.052 });
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: foreignProfile,
+      family: { kind: 'MARRIED_OR_REGISTERED', qualifyingChildren: 0, partnerHasQualifyingIncome: true },
+    })).toMatchObject({ code: 'Y0', rate: 0.103 });
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: foreignProfile, family: { ...cohabitant, earnsMoreThanPartner: true },
+    })).toEqual({
+      status: 'estimated', year: 2027, regime: 'FOREIGN_NON_AGREEMENT', code: 'Z1', rate: 0.049, annualWithholdingCHF: 3528,
+    });
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: foreignProfile, family: { ...cohabitant, earnsMoreThanPartner: false },
+    })).toMatchObject({ code: 'W0', rate: 0.102 });
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: foreignProfile, family: cohabitant,
+    })).toEqual({ status: 'incomplete', year: 2027 });
+  });
+
+  it('valida il codice da cedolino per anno, famiglia tariffaria e variante', () => {
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: foreignProfile, family: undefined, confirmedPayrollCode: ' z1n ',
+    })).toMatchObject({ code: 'Z1', rate: 0.049 });
+    for (const confirmedPayrollCode of ['Z0', 'W6', 'W0Y', 'R0']) {
+      expect(calculateTicinoWithholdingEstimate({ ...input, profile: foreignProfile, confirmedPayrollCode }))
+        .toEqual({ status: 'invalid-code', year: 2027 });
+    }
+  });
+
+  it('segnala imponibile o numero di figli fuori perimetro', () => {
+    expect(calculateTicinoWithholdingEstimate({ ...input, annualTaxableIncomeCHF: 1200001 }))
+      .toEqual({ status: 'invalid-income', year: 2027 });
+    expect(calculateTicinoWithholdingEstimate({ ...input, family: { kind: 'UNMARRIED', qualifyingChildren: 6 } }))
+      .toEqual({ status: 'unsupported-family', year: 2027 });
+  });
+
+  it('propone il 2027 dalla mezzanotte di Zurigo', () => {
+    expect(defaultTicinoCalculatorTaxYear(new Date('2026-12-31T22:59:59.999Z'))).toBe(2026);
+    expect(defaultTicinoCalculatorTaxYear(new Date('2026-12-31T23:00:00Z'))).toBe(2027);
   });
 });

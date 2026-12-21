@@ -29,8 +29,9 @@
 import { tariffs as TARIFFS_2026 } from '../data/withholding-tax/ti-2026.json';
 import { tariffs as TARIFFS_2027 } from '../data/withholding-tax/ti-2027.json';
 
-export type TicinoWithholdingTaxYear = 2026 | 2027;
 import { SWISS_CHILD_ALLOWANCE_ANNUAL } from '../constants';
+
+export type TicinoWithholdingTaxYear = 2026 | 2027;
 
 export type TicinoTariffLetter = 'A' | 'B' | 'C' | 'H' | 'R' | 'S' | 'T' | 'U';
 export type TicinoMaritalStatus = 'SINGLE' | 'MARRIED' | 'DIVORCED' | 'WIDOWED';
@@ -109,6 +110,11 @@ export function ticinoTariffRate(code: string, annualTaxableIncomeCHF: number, y
 export function ticinoWithholdingTaxCHF(code: string, annualTaxableIncomeCHF: number, year: TicinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR): number {
   if (!(annualTaxableIncomeCHF > 0)) return 0;
   return annualTaxableIncomeCHF * ticinoTariffRate(code, annualTaxableIncomeCHF, year);
+}
+
+/** Controlla che il codice, senza suffisso di culto, sia pubblicato per l'anno. */
+export function hasTicinoTariffCode(code: string, year: TicinoWithholdingTaxYear): boolean {
+  return Object.hasOwn(TARIFFS[year], code);
 }
 
 /** Codici presenti nel dato (per i test e per chi vuole enumerarli). */
