@@ -20,7 +20,7 @@
  *   - «Add link» is disabled for Instagram and «Edit» offers only Trim/Crop: no
  *     link sticker, no AI label control. The AI disclosure therefore lives in
  *     the video itself (`video.aiDisclosureInVideo === true`), and a live Story
- *     of a video that does not declare it is refused before the browser opens;
+ *     of a video that does not declare it is refused before the browser opens when disclosure mode is on;
  *   - the stories of the account are listed in
  *     `latest/posts/active_stories` (Active / Scheduled / Archived).
  *
@@ -536,7 +536,7 @@ async function discardComposer(page, { step, snap, guard }) {
 export async function instagramStoryFlow({
   page, files, dryRun, human, snap, video, targetUsername = DEFAULT_STORY_HANDLE,
   composerUrl = BUSINESS_SUITE_STORY_COMPOSER, activeStoriesUrl = BUSINESS_SUITE_ACTIVE_STORIES,
-  timeouts = {}, step = stepTracker(),
+  timeouts = {}, step = stepTracker(), aiLabelMode = 'on',
 }) {
   const t = { ...STORY_TIMEOUTS, ...timeouts };
   const guard = businessSuiteGuard(page, step);
@@ -544,7 +544,7 @@ export async function instagramStoryFlow({
 
   // Before the browser is touched: what can be decided from the record alone.
   step.set('story-precheck');
-  if (!dryRun && !aiDisclosure) {
+  if (!dryRun && aiLabelMode !== 'off' && !aiDisclosure) {
     throw new RobotError('ai-disclosure-missing', 'the story composer has no AI label control: a live story needs a video whose record declares aiDisclosureInVideo: true (the disclosure written in the video)', { step: 'story-precheck' });
   }
   if (Number.isFinite(video?.durationMs) && video.durationMs > STORY_MAX_DURATION_MS) {
