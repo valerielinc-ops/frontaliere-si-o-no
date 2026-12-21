@@ -17,7 +17,7 @@ const normalize = text => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerC
 function canonicalSiteUrl(value, base) {
   let url;
   try { url = new URL(value, base); } catch { return null; }
-  return url.origin === GSC_SITE_URL && !url.username && !url.password ? url : null;
+  return url.protocol === 'https:' && url.origin === GSC_SITE_URL && !url.username && !url.password ? url : null;
 }
 
 const language = pathname => pathname.match(/^\/(en|de|fr)(?:\/|$)/)?.[1] ?? 'it';

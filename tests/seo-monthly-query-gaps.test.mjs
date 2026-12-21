@@ -61,6 +61,7 @@ test('distinguishes page eligibility, redirect destinations, errors and exhauste
     ['https://frontaliereticino.ch/it/b/', 'crawl_budget_exhausted', 170],
     ['https://frontaliereticino.ch@invalid.test/it/a/', 'out_of_scope_url', 160],
     ['http://frontaliereticino.ch/it/a/', 'out_of_scope_url', 150],
+    ['blob:https://frontaliereticino.ch/it/a/', 'out_of_scope_url', 145],
     ['https://frontaliereticino.ch/en/guide/?example=yes', 'non_canonical_input_url', 140],
   ];
   const result = await auditQueryRows(cases.map(([url, , impressions]) => row(url, 'term', 4, impressions)), {
