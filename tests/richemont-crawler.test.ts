@@ -3,7 +3,7 @@ import { afterEach, describe, it, expect, vi } from 'vitest';
 
 const runtimeState = vi.hoisted(() => {
   return {
-    scenario: 'none' as 'none' | 'partial-listing' | 'listing-failure' | 'detail-failure' | 'structured-detail' | 'over-total-empty' | 'discovery-error' | 'rate-limited' | 'native-markup' | 'global-markup' | 'repeated-page' | 'missing-country' | 'browser-detail' | 'detail-rate-limited' | 'paginated',
+    scenario: 'none' as 'none' | 'partial-listing' | 'listing-failure' | 'detail-failure' | 'structured-detail' | 'over-total-empty' | 'discovery-error' | 'rate-limited' | 'native-markup' | 'global-markup' | 'repeated-page' | 'missing-country' | 'browser-detail' | 'browser-shell' | 'detail-rate-limited' | 'paginated',
     calls: 0,
     requests: [] as { url: string, at: number }[],
     navigation: [] as string[],
@@ -11,6 +11,7 @@ const runtimeState = vi.hoisted(() => {
     blockedResources: [] as string[],
     browserAgents: [] as string[],
     documentAgents: [] as string[],
+    rateLimitBrowserDetail: false,
   };
 });
 
@@ -75,14 +76,14 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
     }
     throw new Error('unexpected Richemont runtime call');
   };
-  const useMarkup = () => ['native-markup', 'global-markup', 'repeated-page', 'missing-country', 'browser-detail', 'detail-rate-limited', 'paginated'].includes(runtimeState.scenario);
+  const useMarkup = () => ['native-markup', 'global-markup', 'repeated-page', 'missing-country', 'browser-detail', 'browser-shell', 'detail-rate-limited', 'paginated'].includes(runtimeState.scenario);
   const contentFor = (url: string, browser = false) => {
     const robots = url.endsWith('/robots.txt');
     if (robots) return 'User-agent: *\nAllow: /';
     if (!useMarkup()) return '<html></html>';
     if (url.includes('?')) {
       const switzerland = ['Le Brassus, CH', 'Le Sentier, CH', 'Glovelier, CH', 'Buttes, CH', 'Geneva, CH'];
-      const native = ['native-markup', 'browser-detail', 'detail-rate-limited'].includes(runtimeState.scenario);
+      const native = ['native-markup', 'browser-detail', 'browser-shell', 'detail-rate-limited'].includes(runtimeState.scenario);
       const paginated = ['repeated-page', 'paginated'].includes(runtimeState.scenario);
       const second = runtimeState.scenario === 'paginated' && new URL(url).searchParams.has('page');
       const locations = native ? switzerland : paginated ? Array.from({ length: second ? 1 : 50 }, () => 'Geneva, CH')
@@ -99,6 +100,7 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
         <p>Displaying <strong>${start}</strong> to <strong>${end}</strong> of <strong>${total}</strong> matching jobs</p>`;
     }
     if (!browser && runtimeState.scenario === 'browser-detail') return '<main>Loading</main>';
+    if (!browser && runtimeState.scenario === 'browser-shell') return '<div class="job-detail"><div class="cms-content"></div></div>';
     const paragraph = 'Assemble the sample components and document any variation in the fictional workshop. ';
     return `<main><div class="job-detail">
       <article class="cms-content">
@@ -107,12 +109,13 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
       <aside class="related-jobs">Unrelated posting</aside>
     </div></main>`;
   };
-  const statusFor = (url: string) => {
+  const statusFor = (url: string, browser = false) => {
     runtimeState.requests.push({ url, at: Date.now() });
     if (url.endsWith('/robots.txt')) return 200;
     runtimeState.calls++;
     if (runtimeState.scenario === 'listing-failure') return 503;
     if (runtimeState.scenario === 'rate-limited' || (runtimeState.scenario === 'detail-rate-limited' && !url.includes('?'))) return 429;
+    if (browser && runtimeState.rateLimitBrowserDetail && !url.includes('?')) return 429;
     if (runtimeState.scenario === 'detail-failure' && !url.includes('?')) return 404;
     return 200;
   };
@@ -140,7 +143,7 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
         on: (_event: string, handler: (response: Response) => void) => { onResponse = handler; },
         goto: async (url: string) => {
           runtimeState.navigation.push(url);
-          const status = statusFor(url);
+          const status = statusFor(url, true);
           const respond = () => ({ url: () => url, status: () => status });
           handleRoute({ request: () => ({ url: () => url, resourceType: () => 'document' }),
             abort: vi.fn(), continue: () => onResponse(respond()) });
@@ -246,6 +249,7 @@ afterEach(() => {
   runtimeState.blockedResources.length = 0;
   runtimeState.browserAgents.length = 0;
   runtimeState.documentAgents.length = 0;
+  runtimeState.rateLimitBrowserDetail = false;
   vi.useRealTimers();
 });
 
@@ -343,6 +347,18 @@ describe('Richemont crawler parser', () => {
     expect(runtimeState.requests).toHaveLength(12);
   });
 
+  it('uses the rendered article when the GET contains an empty CMS shell', async () => {
+    runtimeState.scenario = 'browser-shell';
+    const { result, advance } = fetchWithFakeTime();
+    await Promise.all([expect(result).resolves.toHaveLength(5), advance()]);
+    const jobs = await result;
+    expect(jobs[0].description.length).toBeGreaterThan(200);
+    expect(jobs[0].description).toContain('Record each measurement in the sample register.');
+    expect(runtimeState.navigation.slice(1)).toEqual(jobs.map(job => job.url));
+    const times = runtimeState.requests.map(({ at }) => at);
+    expect(times.slice(1).every((at, index) => at - times[index] >= 2_000)).toBe(true);
+  });
+
   it('navigates both listing pages before fetching any details', async () => {
     runtimeState.scenario = 'paginated';
     const { result, advance } = fetchWithFakeTime();
@@ -374,29 +390,39 @@ describe('Richemont crawler parser', () => {
     expect(runtimeState.calls).toBe(1);
   });
 
-  it('waits ten minutes after HTTP 429 and stops after a second rejection', async () => {
+  it('stops at the first HTTP 429 on the browser listing', async () => {
     runtimeState.scenario = 'rate-limited';
     const { result, advance } = fetchWithFakeTime();
-    const rejection = expect(result).rejects.toThrow('HTTP 429 after cooldown');
+    const rejection = expect(result).rejects.toThrow('HTTP 429; stopping the crawl');
+    await advance();
+    await rejection;
+    expect(runtimeState.requests).toHaveLength(2);
+    const [robots, listing] = runtimeState.requests;
+    expect(robots.url).toMatch(/robots\.txt$/);
+    expect(listing.at - robots.at).toBe(2_000);
+  });
+
+  it('stops without trying the browser when a detail GET returns HTTP 429', async () => {
+    runtimeState.scenario = 'detail-rate-limited';
+    const { result, advance } = fetchWithFakeTime();
+    const rejection = expect(result).rejects.toThrow('HTTP 429; stopping the crawl');
     await advance();
     await rejection;
     expect(runtimeState.requests).toHaveLength(3);
-    const [robots, listing, retry] = runtimeState.requests;
-    expect(robots.url).toMatch(/robots\.txt$/);
-    expect(listing.at - robots.at).toBe(2_000);
-    expect(retry.at - listing.at).toBe(600_000);
+    expect(runtimeState.navigation).toHaveLength(1);
   });
 
-  it('shares the ten-minute cooldown with the detail GET and stops the remaining details', async () => {
-    runtimeState.scenario = 'detail-rate-limited';
+  it('stops all remaining details on HTTP 429 from the browser fallback', async () => {
+    runtimeState.scenario = 'browser-shell';
+    runtimeState.rateLimitBrowserDetail = true;
     const { result, advance } = fetchWithFakeTime();
-    const rejected = expect(result).rejects.toThrow('HTTP 429 after cooldown');
+    const rejection = expect(result).rejects.toThrow('HTTP 429; stopping the crawl');
     await advance();
-    await rejected;
+    await rejection;
     expect(runtimeState.requests).toHaveLength(4);
-    const [, , first, retry] = runtimeState.requests;
-    expect(first.url).toBe(retry.url);
-    expect(retry.at - first.at).toBe(600_000);
+    const [, , get, navigation] = runtimeState.requests;
+    expect(navigation.url).toBe(get.url);
+    expect(navigation.at - get.at).toBe(2_000);
   });
 
   it('fails closed when an empty page reveals a lower declared listing total', async () => {

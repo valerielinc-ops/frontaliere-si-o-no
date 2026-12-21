@@ -40,7 +40,6 @@ const BROWSER_USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWe
 const PAGE_SIZE = 50;
 const MAX_PAGES = 20;
 const MIN_REQUEST_INTERVAL_MS = 2_000;
-const RATE_LIMIT_COOLDOWN_MS = 600_000;
 const HTTP_TIMEOUT_MS = 30_000;
 const MIN_DETAIL_DESCRIPTION_LEN = 200;
 // `.job-detail .cms-content` is the vacancy article. `.job-detail` itself
@@ -158,7 +157,6 @@ function createDocumentReader(context) {
   const blocked = {};
   const uselessResources = new Set(['image', 'font', 'media']);
   let nextRequestAt = 0;
-  let cooldownUntil = 0;
   let rateLimits = 0;
   let robots;
 
@@ -170,25 +168,16 @@ function createDocumentReader(context) {
   function recordRateLimit(status) {
     if (status !== 429) return;
     rateLimits++;
-    if (rateLimits === 1) {
-      cooldownUntil = Date.now() + RATE_LIMIT_COOLDOWN_MS;
-      console.warn('   Richemont HTTP 429: pausing requests for 10 minutes.');
-    }
-  }
-
-  async function attempt(operation, interval) {
-    const wait = Math.max(nextRequestAt, cooldownUntil) - Date.now();
-    if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
-    nextRequestAt = Date.now() + interval;
-    return operation();
   }
 
   async function run(operation, interval = MIN_REQUEST_INTERVAL_MS) {
-    const before = rateLimits;
-    let result = await attempt(operation, interval);
-    if (before === 0 && rateLimits === 1) result = await attempt(operation, interval);
-    if (rateLimits >= 2) {
-      const error = new Error('Richemont HTTP 429 after cooldown; stopping the crawl');
+    for (let wait = nextRequestAt - Date.now(); wait > 0; wait = nextRequestAt - Date.now()) {
+      await new Promise(resolve => setTimeout(resolve, wait));
+    }
+    nextRequestAt = Date.now() + interval;
+    const result = await operation();
+    if (rateLimits > 0) {
+      const error = new Error('Richemont HTTP 429; stopping the crawl');
       error.rateLimited = true;
       throw error;
     }
@@ -249,6 +238,7 @@ function createDocumentReader(context) {
               count(blocked, request.url());
               return route.abort();
             }
+            if (request.resourceType() === 'document') nextRequestAt = Date.now() + interval;
             count(requests, request.url());
             return route.continue();
           });
@@ -389,14 +379,14 @@ async function extractDetailBody(page, html, url, expectedTitle) {
   return { reason: renderedText !== null || matched ? 'body_below_floor' : 'vacancy_body_missing' };
 }
 
-/** Prefer the document GET, then use the browser only if the body is absent. */
+/** Prefer the document GET, then use the browser if the GET body fails the source floor. */
 async function fetchRichDetailFields(reader, offlinePage, url, expectedTitle) {
   try {
     const document = await reader.read(url);
     if (document.html) {
       await offlinePage.setContent(document.html);
       const detail = await extractDetailBody(offlinePage, document.html, url, expectedTitle);
-      if (detail.reason !== 'vacancy_body_missing') return detail;
+      if (detail.reason !== 'vacancy_body_missing' && detail.reason !== 'body_below_floor') return detail;
     } else if (!['http_403', 'http_301', 'http_302', 'http_307', 'http_308'].includes(document.reason)) {
       return { reason: document.reason || 'empty_document' };
     }
