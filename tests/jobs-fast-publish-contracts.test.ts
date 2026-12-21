@@ -3,6 +3,8 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
+  acquireFastLaneWritableBatch,
+  assertFastJobSitemapTargets,
   buildFastLaneExpectedPagePlan,
   buildFastLaneRequestHeaders,
   buildFastLaneHubVisibleJobIdsByLocale,
@@ -13,6 +15,7 @@ import {
   normalizeJobHtmlForParity,
   prepareFastJobAssets,
   prepareOffloadedPages,
+  prepareSitemapUpdates,
   previousJobSitemapEntriesToRemove,
   pruneAssetDeferredRelatedLinks,
   selectBatch,
@@ -218,6 +221,102 @@ describe("jobs fast-publish missing assets", () => {
         .rejects.toThrow(`/assets/${asset} HTTP 404`);
     } finally {
       rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("jobs fast-publish writer admission", () => {
+  const receipt = {
+    pages: [
+      { id: "busy", path: "/zurigo/offer/" },
+      { id: "busy", path: "/fr/zurigo/offer/" },
+      { id: "free", path: "/ticino/offer/" },
+      { id: "free", path: "/fr/ticino/offer/" },
+    ],
+    sitemapEntries: [{ id: "busy" }, { id: "free" }],
+    hubUpdates: [
+      { path: "/fr/zurigo/", grid: "" },
+      { path: "/zurigo/", grid: '<a href="/zurigo/offer/">Busy</a>' },
+      { path: "/ticino/", grid: '<a href="/ticino/offer/">Free</a>' },
+    ],
+  };
+  const scopeForRoute = (route: string) => {
+    const [, first, second] = route.split("/");
+    return first === "fr" ? { section: second, locale: "fr" } : { section: first, locale: "it" };
+  };
+
+  it("retries atomically with healthy offers and only independent, unlocked hubs", async () => {
+    const acquire = vi.fn()
+      .mockResolvedValueOnce({ acquired: false, busy: ["zurigo:fr"] })
+      .mockResolvedValueOnce({ acquired: true });
+    const batch = await acquireFastLaneWritableBatch(receipt, scopeForRoute, { acquire });
+    expect([...batch.deferredIds]).toEqual(["busy"]);
+    expect(batch.receipt.pages).toEqual(receipt.pages.slice(2));
+    expect(batch.receipt.sitemapEntries).toEqual([receipt.sitemapEntries[1]]);
+    expect(batch.receipt.hubUpdates).toEqual([receipt.hubUpdates[2]]);
+    expect(acquire.mock.calls[1][0]).toEqual([
+      { section: "ticino", locale: "it" },
+      { section: "ticino", locale: "fr" },
+      { section: "__sitemaps__", locale: "it" },
+    ]);
+  });
+
+  it.each([[["zurigo:fr", "ticino:fr"]], [["__sitemaps__:it"]]])("retains writer-busy when the batch cannot make progress (%s)", async (busy) => {
+    const acquire = vi.fn().mockResolvedValue({ acquired: false, busy });
+    const batch = await acquireFastLaneWritableBatch(receipt, scopeForRoute, { acquire });
+    expect(batch.leaseSet).toBeNull();
+    expect([...batch.deferredIds]).toEqual(["busy", "free"]);
+    expect(acquire).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("jobs fast-publish sitemap ownership", () => {
+  const apex = "https://frontaliereticino.ch";
+  it("rejects a Pages path before the edge uploader can receive it", () => {
+    expect(() => assertFastJobSitemapTargets([
+      "/sitemap-jobs.xml", "/sitemap-jobs-zurigo-fr.xml", "/sitemap-jobs-zurigo-fr-001.xml",
+    ])).not.toThrow();
+    for (const pathname of ["/sitemap-jobs-legacy-001.xml", "/sitemap-index.xml"]) {
+      expect(() => assertFastJobSitemapTargets([pathname])).toThrow(pathname);
+    }
+  });
+
+  it("plans the active root update while leaving indexed legacy continuations to Pages", async () => {
+    const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
+    const route = "/cerca-lavoro-zurigo/esempio/";
+    const loc = apex + route;
+    const urlset = `<?xml version="1.0"?><urlset><url><loc>${loc}</loc></url></urlset>`;
+    const fetchSitemap = vi.fn(async () => `<?xml version="1.0"?><sitemapindex><sitemap><loc>${apex}/sitemap-jobs-legacy-001.xml</loc></sitemap></sitemapindex>`);
+    try {
+      const plan = await prepareSitemapUpdates(
+        { pages: [], sitemapEntries: [] }, temp, [route], new Map(), {}, new Set(),
+        new Set([loc]), urlset, fetchSitemap,
+      );
+      expect([...plan.updates.keys()]).toEqual(["/sitemap-jobs.xml"]);
+      expect(plan.updates.get("/sitemap-jobs.xml")).not.toContain(loc);
+      expect(fetchSitemap.mock.calls).toEqual([[apex + "/sitemap-index.xml"]]);
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
+    }
+  });
+  it("does not copy a Pages continuation loc into the edge root", async () => {
+    const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
+    const loc = apex + "/cerca-lavoro-zurigo/esempio/";
+    const urlEntry = ` <url><loc>${loc}</loc></url>`;
+    const emptyRoot = '<?xml version="1.0"?><urlset></urlset>';
+    const legacy = '/sitemap-jobs-legacy-001.xml';
+    const fetchSitemap = vi.fn(async (url: string) => url.endsWith(legacy)
+      ? `<?xml version="1.0"?><urlset>${urlEntry}</urlset>`
+      : `<?xml version="1.0"?><sitemapindex><sitemap><loc>${apex}${legacy}</loc></sitemap></sitemapindex>`);
+    try {
+      const plan = await prepareSitemapUpdates(
+        { pages: [], sitemapEntries: [{ loc, urlEntry }] }, temp, [], new Map(), {},
+        new Set([loc]), new Set([loc]), emptyRoot, fetchSitemap,
+      );
+      expect([...plan.updates.keys()]).toEqual([]);
+      expect(fetchSitemap).toHaveBeenCalledWith(apex + legacy);
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
     }
   });
 });
