@@ -54,7 +54,7 @@ const normalized = (text) => String(text || '').replace(/\s+/g, ' ').trim();
 
 const page = (title, body, script = '') => `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>${title}</title></head><body>${body}<script>${script}</script></body></html>`;
 
-function instagramPage({ confirm = true, afterShare = '', createMenu = true, fallbackCreate = false, rolelessCreateMenu = false, missingUpload = false, bareUpload = false, externalPost = false, reel = false, reelMenu = true, reelNextDelayMs = 0, reelCropStuck = false, confirmText = '', videoReelNotice = false, videoReelNoticeDelayMs = 0, discardPromptBeforeCaption = false, discardPromptOutsideDialog = false, discardPromptMissingSafeAction = false, uploadDialogDelayMs = 0, uploadDialogLoadingForever = false, unsavedPost = false, metaAccountReady = false, aiLabel = '' } = {}) {
+function instagramPage({ confirm = true, afterShare = '', createMenu = true, fallbackCreate = false, rolelessCreateMenu = false, missingUpload = false, bareUpload = false, externalPost = false, reel = false, reelMenu = true, reelNextDelayMs = 0, reelCropStuck = false, confirmText = '', videoReelNotice = false, videoReelNoticeDelayMs = 0, discardPromptBeforeCaption = false, discardPromptOutsideDialog = false, discardPromptMissingSafeAction = false, uploadDialogDelayMs = 0, uploadDialogLoadingForever = false, unsavedPost = false, metaAccountReady = false, aiLabel = '', profile = 'frontaliereticino', responseAuthor = '123456789' } = {}) {
   const igAiMarkup = aiLabel === 'advanced'
     ? '<div id="ig-advanced" role="button" tabindex="0">Impostazioni avanzate</div><div id="ig-advanced-panel" hidden><span>Aggiungi etichetta IA</span><input id="ig-ai-switch" type="checkbox" role="switch" aria-label="Aggiungi etichetta IA" aria-checked="false"></div>'
     : '';
@@ -114,7 +114,7 @@ function instagramPage({ confirm = true, afterShare = '', createMenu = true, fal
   const createAction = createMenu ? "$('menu').hidden = false;" : openDialog('direct');
   const postAction = createMenu ? `$('post-item').onclick = (e) => { e.preventDefault(); $('menu').hidden = true; ${openDialog('post')} };${reel && reelMenu ? `$('reel-item').onclick = (e) => { e.preventDefault(); $('menu').hidden = true; ${openDialog('reel')} };` : ''}` : '';
   return page('Instagram', `
-<nav>${createMarkup}<a href="/">Home</a><a href="/reels/">Reels</a></nav>
+<nav><a href="/${profile}/" aria-label="Profilo">Profilo</a>${createMarkup}<a href="/">Home</a><a href="/reels/">Reels</a></nav>
 ${externalPostMarkup}
 ${createMenuMarkup}
 ${dialogMarkup}${noticeMarkup}${discardPromptMarkup}${unsavedPostMarkup}${metaAccountReadyMarkup}`, `
@@ -142,7 +142,7 @@ function bindDialog() {
   ${unsavedPost ? "$('instagram-delete-post').onclick = () => { $('instagram-unsaved-post').dataset.action = 'delete'; $('instagram-unsaved-post').hidden = true; }; $('instagram-cancel-post').onclick = () => { $('instagram-unsaved-post').dataset.action = 'cancel'; $('instagram-unsaved-post').hidden = true; };" : ''}
   ${aiLabel === 'advanced' ? "$('ig-advanced').onclick = () => { $('ig-advanced-panel').hidden = false; }; $('ig-ai-switch').onclick = () => { $('ig-ai-switch').setAttribute('aria-checked', String($('ig-ai-switch').getAttribute('aria-checked') !== 'true')); };" : ''}
   $('share').onclick = async () => {
-    await fetch(${JSON.stringify(reel ? '/api/ig/reel' : '/api/ig/share')}, { method: 'POST', body: JSON.stringify({ caption: $('caption').innerText, files: count, aiLabel: ${aiLabel === 'advanced' ? "$('ig-ai-switch').getAttribute('aria-checked')" : "'absent'"} }) });
+    await fetch(${JSON.stringify(reel ? '/api/v1/media/configure_to_clips/' : '/api/v1/media/configure/')}, { method: 'POST', body: JSON.stringify({ caption: $('caption').innerText, author: ${JSON.stringify(responseAuthor)}, files: count, aiLabel: ${aiLabel === 'advanced' ? "$('ig-ai-switch').getAttribute('aria-checked')" : "'absent'"} }) });
     $('share-step').hidden = true;
     ${afterShare ? `location.href = '${afterShare}';` : confirm ? "$('done').hidden = false;" : ''}
   };
@@ -357,7 +357,7 @@ const tiktokUploadShell = () => page('TikTok Studio', `
 <main><div aria-label="Loading">TikTok Studio</div><script id="__Creator_Center_Context__" type="application/json">${JSON.stringify({ user: { uniqueId: 'frontaliereticino' } })}</script></main>`);
 
 function fakePlatforms() {
-  const state = { igShares: [], igReels: [], igKeepEditingClicks: 0, igDiscardClicks: 0, ttPosts: [], story: storyState() };
+  const state = { ttOpenAttempts: 0, igShares: [], igReels: [], igKeepEditingClicks: 0, igDiscardClicks: 0, ttPosts: [], story: storyState() };
   let shellRetryPending = true;
   const server = http.createServer((req, res) => {
     const send = (status, body, type = 'text/html; charset=utf-8', headers = {}) => {
@@ -369,8 +369,13 @@ function fakePlatforms() {
       req.on('data', (c) => (body += c));
       req.on('end', () => {
         const data = JSON.parse(body || '{}');
-        if (req.url === '/api/ig/share') state.igShares.push(data);
-        if (req.url === '/api/ig/reel') state.igReels.push(data);
+        if (req.url === '/api/v1/media/configure/' || req.url === '/api/v1/media/configure_to_clips/') {
+          const reel = req.url.includes('configure_to_clips');
+          (reel ? state.igReels : state.igShares).push(data);
+          return send(200, JSON.stringify({
+            status: 'ok', media: { pk: reel ? '222' : '111', user: { pk: data.author }, caption: { text: data.caption } },
+          }), 'application/json');
+        }
         if (req.url === '/api/ig/keep-editing') state.igKeepEditingClicks += 1;
         if (req.url === '/api/ig/discard-post') state.igDiscardClicks += 1;
         if (req.url === '/api/tt/post') state.ttPosts.push(data);
@@ -382,6 +387,12 @@ function fakePlatforms() {
     const url = new URL(req.url, 'http://x');
     if (storyRoute(url, send, state.story)) return;
     switch (url.pathname) {
+      case '/ig-wrong-profile/': return send(200, instagramPage({ profile: 'other' }));
+      case '/ig-wrong-author/': return send(200, instagramPage({ responseAuthor: '4321' }));
+      case '/tt-retry-open/tiktokstudio/upload':
+        state.ttOpenAttempts += 1;
+        if (state.ttOpenAttempts === 1) return;
+        return send(200, tiktokPage());
       case '/ig/': return send(200, instagramPage());
       case '/ig-meta-account-ready/': return send(200, instagramPage({ metaAccountReady: true }));
       case '/ig-discard-confirmation/': return send(200, instagramPage({ discardPromptBeforeCaption: true }));
@@ -476,6 +487,7 @@ async function main() {
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH;
   const stateDir = path.join(work, 'state');
   const context = await openProfile({ stateDir, headless: true, launch: executablePath ? { executablePath, kind: 'explicit' } : { kind: 'playwright-default' } });
+  await context.addCookies([{ name: 'ds_user_id', value: '123456789', url: base }]);
   const tab = context.pages()[0] || (await context.newPage());
   tab.setDefaultTimeout(1_500);
   // Browser startup can exceed the short selector timeout on the Mac host;
@@ -485,7 +497,7 @@ async function main() {
   const run = async (channel, startUrl, { dryRun, label, reel = false, musicVariant = 'control', flowTimeouts = timeouts, creativeVariant, aiLabelRequired, aiLabelMode }) => {
     const dir = path.join(work, 'diagnostics', label);
     const step = stepTracker();
-    const snap = (name) => captureDiagnostics(tab, dir, name, { channel, step: step.get() });
+    const snap = (name, activeTab = tab) => captureDiagnostics(activeTab, dir, name, { channel, step: step.get() });
     try {
       return { result: await FLOWS[channel]({ page: tab, files: channel === 'tiktok' || reel ? videoFiles : files, caption: CAPTION, dryRun, human, snap, startUrl, musicVariant, timeouts: flowTimeouts, video: channel === 'tiktok' || reel ? { bytes: 8, durationMs: 7_750, ...(creativeVariant ? { creativeVariant } : {}) } : undefined, ...(aiLabelRequired === undefined ? {} : { aiLabelRequired }), aiLabelMode, step }), dir };
     } catch (err) {
@@ -540,6 +552,13 @@ async function main() {
     check(r.result?.status === 'published' && /condiviso/i.test(r.result.evidence), `publish returns only with the confirmation (${r.result?.evidence || r.error?.message})`);
     check(state.igShares.length === 1 && state.igShares[0].files === files.length, 'one share with every slide');
     check(state.igShares[0].caption.includes('I 5 articoli più letti') && state.igShares[0].caption.includes('#frontalieri'), 'the caption reached the platform');
+
+    check(r.result?.mediaId === '111', 'the final Instagram response records the exact native ID');
+    const sharesBeforeWrongProfile = state.igShares.length;
+    r = await run('instagram', `${base}/ig-wrong-profile/`, { dryRun: false, label: 'ig-wrong-profile' });
+    check(r.error?.errorClass === 'account-mismatch' && state.igShares.length === sharesBeforeWrongProfile, 'a different authenticated profile never reaches Share');
+    r = await run('instagram', `${base}/ig-wrong-author/`, { dryRun: false, label: 'ig-wrong-author' });
+    check(r.result?.status === 'published' && !r.result.mediaId, 'visible proof still counts but a different author supplies no native ID');
 
     const sharesBeforeDiscardPrompt = state.igShares.length;
     const keepEditingBeforeDiscardPrompt = state.igKeepEditingClicks;
@@ -801,11 +820,20 @@ async function main() {
       reportIssue: async () => { throw new Error('no issue expected'); },
       log: { log: () => {}, warn: () => {}, error: console.error },
     });
+    const tabsBefore = context.pages().length;
+    const postsBeforeRetry = state.ttPosts.length;
+    r = await run('tiktok', `${base}/tt-retry-open/tiktokstudio/upload`, {
+      dryRun: true, label: 'tt-retry-open', flowTimeouts: { ...timeouts, navigation: 1_000 },
+    });
+    check(r.result?.status === 'dry-run' && state.ttOpenAttempts === 2 && state.ttPosts.length === postsBeforeRetry, 'TikTok retries one pre-upload timeout on a new tab without posting');
+    check(context.pages().length === tabsBefore, 'the temporary retry tab is closed');
+
     const shares = state.igShares.length;
     let out = await robot('publish', 'dry', `${base}/ig/`);
     check(out.dryRun && out.results[0].outcome === 'dry-run' && dispatched.length === 0 && state.igShares.length === shares, '--publish with Remote Config "dry" stays a dry run');
     out = await robot('publish', 'live', `${base}/ig/`);
     check(out.results[0].outcome === 'published' && dispatched.length === 1, 'live publish dispatches one confirmation');
+    check(journal.attempts.find((row) => row.outcome === 'published')?.mediaId === '111', 'the journal persists the confirmed native media ID');
     check(dispatched[0].sharesAtDispatch === shares + 1 && dispatched[0].queueId === entry.id, 'the dispatch follows the confirmed share of that entry');
     out = await robot('publish', 'live', `${base}/ig/`);
     check(out.results[0].outcome === 'empty' && state.igShares.length === shares + 1, 'the same entry is never pressed twice');

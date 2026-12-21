@@ -360,7 +360,7 @@ async function main() {
         publishWith: async (channel, entry, files, { dryRun, human, diagnosticsDir: dir }) => {
           const p = await page();
           const step = stepTracker();
-          const snap = (label) => captureDiagnostics(p, dir, label, { channel, queueId: entry.id, step: step.get() });
+          const snap = (label, tab = p) => captureDiagnostics(tab, dir, label, { channel, queueId: entry.id, step: step.get() });
           try {
             if (channel === STORY_CHANNEL) {
               return await instagramStoryFlow({
