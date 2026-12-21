@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { chmod, lstat, mkdtemp, readFile, readdir, rm, symlink } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import { auditQueryRows, collectMonthlyQueryGaps, extractCentralText, groupQueryRows } from '../scripts/lib/seo-monthly-query-gaps.mjs';
-import { formatMonthlyComment } from '../scripts/seo-monthly-query-gaps.mjs';
+import { formatMonthlyComment, publishMonthlySummary, runMonthly } from '../scripts/seo-monthly-query-gaps.mjs';
 import { GSC_QUERY_ROW_LIMIT } from '../scripts/lib/gsc-recovery-source.mjs';
 import { gscCalendarDay, shiftGscDay } from '../scripts/lib/gsc-final-window.mjs';
 
@@ -141,19 +143,89 @@ test('reads paginated rows without scope filters and uses a stable delivery mark
   assert.equal(report.returnedRows, GSC_QUERY_ROW_LIMIT + 1);
   assert.equal(report.thresholdRows, 1);
   assert.equal(report.outcomes.presente, 1);
-  const comment = formatMonthlyComment(report, 'https://github.com/valerielinc-ops/frontaliere-si-o-no/actions/runs/1');
+  const comment = formatMonthlyComment(report);
   assert.equal(comment.split('\n')[0], `<!-- seo-monthly-query-gaps:${createdAt.slice(0, 7)} -->`);
   assert.doesNotMatch(comment, /salary and working days/);
 });
 
-test('keeps dispatch dry and serializes scheduled bot delivery across attempts', async () => {
+test('GitHub runs only synthetic checks and has no collector or issue permission', async () => {
   const workflow = await readFile(new URL('../.github/workflows/seo-monthly-query-gaps.yml', import.meta.url), 'utf8');
-  assert.match(workflow, /cron: '41 7 25 \* \*'/);
-  assert.match(workflow, /cancel-in-progress: false/);
-  assert.match(workflow, /else\s+options\+=\(--dry-run\)/);
-  assert.match(workflow, /if: github\.event_name == 'schedule' && needs\.collect\.outputs\.deliverable == 'true'/);
-  assert.match(workflow, /gh api --paginate[^\n]+issues\/22629\/comments/);
-  assert.match(workflow, /github-actions\[bot\].*startswith\(\$marker/);
-  assert.match(workflow, /if \[\[ "\$existing" == 0 \]\]/);
-  assert.equal(workflow.match(/issues: write/g)?.length, 1);
+  assert.match(workflow, /pull_request:/);
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.match(workflow, /run: node --test tests\/seo-monthly-query-gaps\.test\.mjs/);
+  assert.doesNotMatch(workflow, /schedule:|upload-artifact|issue comment|issues: write|secrets\.|gh api|query-gaps\.json/);
+});
+
+test('keeps detailed canaries private, publishes aggregates only and retries after a lost receipt', async t => {
+  const base = await mkdtemp(join(tmpdir(), 'seo-monthly-test-'));
+  t.after(() => rm(base, { recursive: true, force: true }));
+  const directory = join(base, 'private');
+  const createdAt = new Date().toISOString();
+  const month = createdAt.slice(0, 7);
+  const day = createdAt.slice(0, 10);
+  const sensitive = { url: 'https://example.invalid/PRIVATE-CANARY/', query: 'GSC PRIVATE CANARY',
+    excerpt: 'PRIVATE EXCERPT', chat: 'PRIVATE CHAT' };
+  const report = {
+    month, status: 'ok', window: { start: day, end: day }, returnedRows: 1,
+    thresholdRows: 1, thresholdPages: 1, attemptedPages: 1,
+    outcomes: { presente: 0, candidato_assente: 1, inconcludente: 0 }, pages: [sensitive],
+  };
+  let reads = 0;
+  let posts = 0;
+  const collect = async () => { reads += 1; return report; };
+  const publish = report => publishMonthlySummary(report, '/fake/bin/gh-frontaliere', directory, async (_, args) => {
+    assert.doesNotMatch(JSON.stringify(args), /CANARY|EXCERPT|PRIVATE CHAT/);
+    if (args[1] === 'user') return { stdout: 'valerielinc-ops\n' };
+    if (args[0] === 'api') {
+      assert.ok(args.includes('--paginate'));
+      assert.ok(args.at(-1).includes(`seo-monthly-query-gaps:${month}`));
+      return { stdout: posts ? '123\n' : '' };
+    }
+    assert.ok(args.includes('--body-file'));
+    const path = args.at(-1);
+    assert.equal((await lstat(path)).mode & 0o777, 0o600);
+    const comment = await readFile(path, 'utf8');
+    assert.doesNotMatch(comment, /CANARY|EXCERPT|PRIVATE CHAT|example\.invalid/);
+    assert.match(comment, /1 candidati da verificare/);
+    posts += 1;
+    throw new Error('Risposta persa dopo la scrittura');
+  });
+
+  const input = { directory, createdAt, collect, publish };
+  assert.equal(await runMonthly(input), 'dry');
+  assert.equal(posts, 0);
+  assert.equal((await lstat(directory)).mode & 0o777, 0o700);
+  await assert.rejects(runMonthly({ ...input, scheduled: true }), /Risposta persa/);
+  assert.equal(await runMonthly({ ...input, scheduled: true }), 'scheduled');
+  assert.equal(reads, 2);
+  assert.equal(posts, 1);
+  const files = await readdir(directory);
+  assert.equal(files.length, 2);
+  for (const name of files) {
+    const path = join(directory, name);
+    assert.equal((await lstat(path)).mode & 0o777, 0o600);
+    assert.deepEqual(JSON.parse(await readFile(path, 'utf8')).pages, [sensitive]);
+  }
+
+  const alias = join(base, 'alias');
+  await symlink(directory, alias);
+  await assert.rejects(runMonthly({ ...input, directory: alias }), /Directory privata/);
+  await chmod(directory, 0o755);
+  await assert.rejects(runMonthly(input), /Directory privata/);
+});
+
+test('an inconclusive scheduled report never occupies the monthly delivery slot', async t => {
+  const base = await mkdtemp(join(tmpdir(), 'seo-monthly-incomplete-test-'));
+  t.after(() => rm(base, { recursive: true, force: true }));
+  const createdAt = new Date().toISOString();
+  const month = createdAt.slice(0, 7);
+  const status = await runMonthly({
+    directory: join(base, 'private'), createdAt, scheduled: true,
+    collect: async () => ({ status: 'inconcludente', month }),
+    publish: assert.fail,
+  });
+  assert.equal(status, 'incomplete');
+  const files = await readdir(join(base, 'private'));
+  assert.equal(files.length, 1);
+  assert.match(files[0], /-diagnosi-/);
 });
