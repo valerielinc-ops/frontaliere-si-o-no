@@ -105,12 +105,12 @@ const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SCHEDULE = loadWaveSchedule({ root: REPO_ROOT });
 
 describe('prossima ondata (fonte unica: infra/crawler-runner/vm/schedule.json)', () => {
-  it('21:00Z dello stesso giorno se non e\' ancora passata, altrimenti il giorno dopo', () => {
-    expect(SCHEDULE.startHourUtc).toBe(21);
-    expect(nextWaveTime(new Date('2026-12-16T07:00:00Z'), SCHEDULE).toISOString()).toBe('2026-12-16T21:00:00.000Z');
-    expect(nextWaveTime(new Date('2026-12-16T19:45:00Z'), SCHEDULE).toISOString()).toBe('2026-12-16T21:00:00.000Z');
-    expect(nextWaveTime(new Date('2026-12-16T21:00:00Z'), SCHEDULE).toISOString()).toBe('2026-12-17T21:00:00.000Z');
-    expect(nextWaveTime(new Date('2026-12-31T22:30:00Z'), SCHEDULE).toISOString()).toBe('2027-01-01T21:00:00.000Z');
+  it('sceglie il primo avvio strettamente futuro anche al cambio d’anno', () => {
+    expect(SCHEDULE.startHoursUtc).toEqual([9, 21]);
+    expect(nextWaveTime(new Date('2026-12-16T07:00:00Z'), SCHEDULE).toISOString()).toBe('2026-12-16T09:00:00.000Z');
+    expect(nextWaveTime(new Date('2026-12-16T09:00:00Z'), SCHEDULE).toISOString()).toBe('2026-12-16T21:00:00.000Z');
+    expect(nextWaveTime(new Date('2026-12-16T21:00:00Z'), SCHEDULE).toISOString()).toBe('2026-12-17T09:00:00.000Z');
+    expect(nextWaveTime(new Date('2026-12-31T22:30:00Z'), SCHEDULE).toISOString()).toBe('2027-01-01T09:00:00.000Z');
   });
 
   it('segue il file: un altro orario con minuti sposta la prossima ondata, una forma non gestita lancia', () => {
@@ -120,7 +120,7 @@ describe('prossima ondata (fonte unica: infra/crawler-runner/vm/schedule.json)',
       fs.writeFileSync(file, JSON.stringify({ timeZone: 'UTC', start: '30 5 * * *', retry: '0 1 * * *' }));
       const custom = loadWaveSchedule({ file });
       expect(nextWaveTime(new Date('2026-12-16T07:00:00Z'), custom).toISOString()).toBe('2026-12-17T05:30:00.000Z');
-      for (const start of ['0 21 * * 1', '*/5 * * * *', '0 25 * * *', '0 21']) {
+      for (const start of ['0 21 * * 1', '*/5 * * * *', '0 25 * * *', '0 9,25 * * *', '0 9,09 * * *', '0 21']) {
         fs.writeFileSync(file, JSON.stringify({ timeZone: 'UTC', start, retry: '0 1 * * *' }));
         expect(() => loadWaveSchedule({ file })).toThrow();
       }
@@ -141,11 +141,15 @@ describe('prossima ondata (fonte unica: infra/crawler-runner/vm/schedule.json)',
     expect(provision).not.toMatch(/0 1 \* \* \*/);
     expect(provision).not.toContain('--time-zone=UTC');
     const schedule = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'infra/crawler-runner/vm/schedule.json'), 'utf8'));
-    expect(schedule).toEqual({ timeZone: 'UTC', start: '0 21 * * *', retry: '0 1 * * *' });
+    expect(schedule).toEqual({ timeZone: 'UTC', start: '0 9,21 * * *', retry: '0 1,13 * * *' });
     // run-wave.mjs (gira dal bucket vm/, non dall'immagine) tiene la sua finestra a mano: deve contenere l'avvio
-    const { startHour, endHour } = DEFAULT_CONFIG.newWaveWindowUtc;
-    expect(SCHEDULE.startHourUtc).toBeGreaterThanOrEqual(startHour);
-    expect(SCHEDULE.startHourUtc).toBeLessThanOrEqual(endHour);
+    const windows = DEFAULT_CONFIG.newWaveWindowsUtc;
+    for (const hour of SCHEDULE.startHoursUtc) {
+      expect(windows.some(({ startHour, endHour }) => hour >= startHour && hour <= endHour)).toBe(true);
+    }
+    for (const hour of [1, 13]) {
+      expect(windows.some(({ startHour, endHour }) => hour >= startHour && hour <= endHour)).toBe(false);
+    }
   });
 
   it('provision.sh migra la VM solo se il tipo va aggiornato e lo stato è TERMINATED', () => {
@@ -284,22 +288,23 @@ describe('membro dovuto alla prossima ondata (lato Mac)', () => {
   }
 
   it('calcola all\'ora della prossima ondata e ignora backoff e cooldown: conta solo la fascia', async () => {
-    // alle 07:00Z l'ondata e' alle 21:00Z: A ha 30 h di eta' alle 21:00 -> dovuto; B no (ne ha 10)
+    // alle 07:00Z l'ondata e' alle 09:00Z: A ha 30 h di eta' alle 09:00 -> dovuto; B no (ne ha 10)
     const now = new Date('2026-12-16T07:00:00Z');
+    const wave = new Date('2026-12-16T09:00:00Z');
     const health = healthOf({
-      [KEY_A]: { ...broken(11), _lastObservedFreshnessAt: hoursAgo(30, NOW) },
-      [KEY_B]: { ...broken(11), _lastObservedFreshnessAt: hoursAgo(10, NOW) },
-      [KEY_C]: { _lastObservedFreshnessAt: hoursAgo(30, NOW) },
+      [KEY_A]: { ...broken(11), _lastObservedFreshnessAt: hoursAgo(30, wave) },
+      [KEY_B]: { ...broken(11), _lastObservedFreshnessAt: hoursAgo(10, wave) },
+      [KEY_C]: { _lastObservedFreshnessAt: hoursAgo(30, wave) },
     });
     const paths = setup(health);
     const a = await decideWaveDue({ member: KEY_A, now, env: {}, loadMembers: members, ...paths });
     expect(a.due).toBe(true);
-    expect(a.wave).toBe('2026-12-16T21:00:00.000Z');
+    expect(a.wave).toBe('2026-12-16T09:00:00.000Z');
     expect(a.group).toBe('02');
     const b = await decideWaveDue({ member: KEY_B, now, env: {}, loadMembers: members, ...paths });
     expect(b.due).toBe(false);
     expect(b.reason).toContain('non dovuto alla prossima ondata');
-    expect(b.reason).toContain('2026-12-16T21:00:00.000Z');
+    expect(b.reason).toContain('2026-12-16T09:00:00.000Z');
   });
 
   it('accettazione: alle 19:30Z con ondata da schedule.json alle 21:00Z un membro che diventa dovuto alle 20:30Z e\' incluso', async () => {
@@ -372,13 +377,14 @@ describe('store fresco per i membri della famiglia http', () => {
     expect([...fresh]).toEqual(['sito-http']);
   });
 
-  it('i membri http del registro (sbb, stellentreff, stellenpartner e i tre hotelcareer) stanno nei gruppi 10, 11 e 15 (slug del lanciatore, non nome della slice)', async () => {
+  it('i membri http del registro stanno nei gruppi 10, 11, 12 e 15 (slug del lanciatore, non nome della slice)', async () => {
     const { loadResidentialMembers } = await import('../scripts/residential/members.mjs');
     const http = (loadResidentialMembers() as Array<{ member: string; family: string }>).filter((member) => member.family === 'http').map((member) => member.member);
-    expect(http.sort()).toEqual(['blatters-hotel', 'ffs-officine-ferrovie-federali', 'grace-la-margna', 'stellenpartner', 'stellentreff', 'vereinaklosters']);
+    expect(http.sort()).toEqual(['axa-svizzera', 'blatters-hotel', 'ffs-officine-ferrovie-federali', 'grace-la-margna', 'stellenpartner', 'stellentreff', 'vereinaklosters']);
     const slugs = (group: string) => loadGroupPlan(group).members.map((member: { slug: string }) => member.slug);
     expect(slugs('10')).toContain('stellentreff');
     expect(slugs('11')).toContain('stellenpartner');
+    expect(slugs('12')).toContain('axa');
     expect(slugs('15')).toContain('sbb');
   });
 });
