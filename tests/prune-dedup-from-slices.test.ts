@@ -49,9 +49,16 @@ describe('prune-dedup-from-slices membership', () => {
 
       expect(pruneDedupFromSlices(root)).toMatchObject({ totalPruned: 1, modifiedSlices: 1 });
       const output = JSON.parse(readFileSync(join(slicesDir, 'example.json'), 'utf8'));
-      // The duplicate is gone; the retained copy now also serves its route.
+      // The duplicate is gone; the retained copy now serves its route in all
+      // four locale prefixes, including the master's fallback route.
       expect(output.jobs).toEqual([
-        { ...retained, previousSlugs: ['duplicate-slug'], previousSlugsByLocale: { it: ['duplicate-slug'] } },
+        {
+          ...retained,
+          previousSlugs: ['duplicate-slug'],
+          previousSlugsByLocale: {
+            it: ['duplicate-slug'], en: ['duplicate-slug'], de: ['duplicate-slug'], fr: ['duplicate-slug'],
+          },
+        },
         assemblyOnlyOmission,
       ]);
     } finally {

@@ -1815,6 +1815,14 @@ export function transferSlugHistory(
     const survivorOwnership = jobDetailOwnershipPathsFor(locale, slug, survivor, { expired: true });
     return survivorOwnership?.canton === sourceOwnership.canton ? undefined : sourceOwnership.canton;
   };
+  const currentRouteSlugsForTransfer = (record, locale) => {
+    if (record && typeof record === 'object' && Object.hasOwn(record, 'expiredAt')) {
+      const explicit = String(record.slugByLocale?.[locale] || '').trim();
+      const italianMaster = locale === 'it' ? String(record.slug || '').trim() : '';
+      return [...new Set([explicit, italianMaster].filter(Boolean))];
+    }
+    return activeJobEmittedRouteSlugsForLocale(record, locale).map(({ slug }) => slug);
+  };
   let transferred = 0;
   const requiredRoutes = new Map();
   const requiredRouteCantons = new Map();
@@ -1822,8 +1830,7 @@ export function transferSlugHistory(
     const required = new Set([
       ...getPreviousSlugsForLocale(survivor, locale),
       ...getPreviousSlugsForLocale(removed, locale),
-      ...activeJobEmittedRouteSlugsForLocale(removed, locale).map(({ slug }) => slug),
-      ...(locale === 'it' && removed.slug ? [removed.slug] : []),
+      ...currentRouteSlugsForTransfer(removed, locale),
     ]);
     requiredRoutes.set(locale, required);
     const cantons = new Map();
@@ -1834,9 +1841,7 @@ export function transferSlugHistory(
     requiredRouteCantons.set(locale, cantons);
   }
   const add = (locale, slug, routeCanton = routeCantonForTransfer(locale, slug)) => {
-    const activeRouteSlugs = new Set(
-      activeJobEmittedRouteSlugsForLocale(survivor, locale).map(({ slug: activeRouteSlug }) => activeRouteSlug),
-    );
+    const activeRouteSlugs = new Set(currentRouteSlugsForTransfer(survivor, locale));
     if (!slug || activeRouteSlugs.has(slug)) return;
     if (preserveAllExpiredRoutes) {
       const flatLegacy = Array.isArray(survivor.previousSlugs)
@@ -1882,8 +1887,8 @@ export function transferSlugHistory(
   };
 
   for (const locale of LOCALES) {
-    for (const route of activeJobEmittedRouteSlugsForLocale(removed, locale)) {
-      add(locale, route.slug, routeCantonForTransfer(locale, route.slug));
+    for (const slug of currentRouteSlugsForTransfer(removed, locale)) {
+      add(locale, slug, routeCantonForTransfer(locale, slug));
     }
     for (const slug of removed.previousSlugsByLocale?.[locale] || []) {
       add(locale, slug, routeCantonForTransfer(locale, slug));

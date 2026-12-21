@@ -358,19 +358,18 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
 
   const claims = new Map();
   for (const locale of locales) {
-    const emittedCurrentRoutes = typeof isExpired === 'boolean'
+    const activeCurrentRoutes = isExpired === false
       ? activeJobEmittedRouteSlugsForLocale(job, locale)
       : [];
-    const current = typeof isExpired === 'boolean'
-      ? emittedCurrentRoutes.find((route) => route.kind === 'canonical')?.slug || ''
+    const current = isExpired === false
+      ? activeCurrentRoutes.find((route) => route.kind === 'canonical')?.slug || ''
       : job.slugByLocale?.[locale] || (locale === 'it' ? job.slug : '');
-    const slugs = new Set(emittedCurrentRoutes.map((route) => route.slug));
-    if (isExpired === null && typeof current === 'string' && current.trim()) slugs.add(current);
-    // Both active and expired detail renderers use the persisted localized
-    // route, falling back to the master when it is absent/blank, and emit the
-    // master bridge in EN/DE/FR when the canonical slug differs. The separate
-    // Italian master route and legacy-TI mirror are added only for active rows
-    // or preserved as exact routeOwners when a posting expires.
+    const slugs = new Set(activeCurrentRoutes.map((route) => route.slug));
+    if (isExpired !== false && typeof current === 'string' && current.trim()) slugs.add(current);
+    // The active renderer falls back to the master and emits a distinct master
+    // bridge in EN/DE/FR. Expired rows claim only their stored locale leaves;
+    // live-only fallback and bridge paths survive expiry through exact
+    // routeOwners captured when the archive entry is created.
     if (isExpired === false && locale === 'it' && typeof job.slug === 'string'
       && job.slug.trim() && current !== job.slug) {
       slugs.add(job.slug);
