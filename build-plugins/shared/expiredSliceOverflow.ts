@@ -166,7 +166,14 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
           // A single archive record can explicitly preserve multiple emitted
           // canton routes for one locale/slug. Give every exact path its own
           // owner entry before rank-based slug selection can collapse them.
+          // Transfer the selected prior owner first: if its exact path is
+          // shared by a distinct posting, addPathScopedRecord marks that URL
+          // ambiguous instead of silently awarding it to this later row.
           this.pathScopedSlugs.add(slug);
+          if (prior?.verified) {
+            const priorJob = this.primary.get(slug) ?? this.overflow.get(slug);
+            if (priorJob) this.addPathScopedRecord(priorJob, slug, prior.identity, prior.rank);
+          }
           this.addPathScopedRecord(job, slug, identity, rank);
           this.primary.delete(slug);
           this.overflow.delete(slug);

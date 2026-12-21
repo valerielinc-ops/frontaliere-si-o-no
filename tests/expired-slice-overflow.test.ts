@@ -309,6 +309,44 @@ describe('expired slice overflow', () => {
     } finally { overflow.close(); }
   });
 
+  it('keeps a shared route ambiguous when a multi-route posting collides with a distinct owner', () => {
+    const slug = 'role-example-buchs';
+    const agPath = buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, '');
+    const tiPath = buildCanonicalJobDetailPath('it', 'TI', slug).replace(/^\/+|\/+$/g, '');
+    const makeRecord = (
+      id: string,
+      routeOwners?: Array<{ locale: string; slug: string; path: string; canton: string }>,
+    ) => ({
+      id,
+      url: `https://example.test/jobs/${id}`,
+      slug,
+      slugByLocale: { it: slug },
+      title: `Role for ${id}`,
+      location: 'Buchs',
+      canton: 'AG',
+      ...(routeOwners ? { routeOwners } : {}),
+    });
+    const prior = makeRecord('distinct-ag-posting');
+    const incoming = makeRecord('distinct-ag-ti-posting', [{ locale: 'it', slug, path: `/${tiPath}`, canton: 'TI' }]);
+
+    for (const jobs of [[prior, incoming], [incoming, prior]]) {
+      const primary = new Map<string, typeof incoming>();
+      const overflow = new ExpiredSliceOverflow<typeof incoming>();
+      const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
+      try {
+        owners.add(jobs, 1, () => 1);
+        const routes = owners.pathScopedRoutes(slug);
+        expect(routes.map(({ path }) => path)).toEqual([tiPath]);
+        expect(routes[0].job).toBe(incoming);
+        expect(owners.hasRouteClaim(agPath)).toBe(true);
+        expect(owners.matchesRoute(prior, agPath)).toBe(false);
+        expect(owners.matchesRoute(incoming, agPath)).toBe(false);
+        expect(owners.matchesRoute(incoming, tiPath)).toBe(true);
+        expect(owners.exactClaimStats()).toEqual({ claims: 2, resolved: 1, payloadMissing: 0, ambiguous: 1, unverified: 0 });
+      } finally { overflow.close(); }
+    }
+  });
+
   it('does not admit a route whose explicit owner canton is unknown', () => {
     const slug = 'role-example-buchs';
     const record = {
