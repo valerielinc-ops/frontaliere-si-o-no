@@ -2178,6 +2178,7 @@ export interface JobsSeoPagesPluginOptions {
  fastLane?: boolean;
  /** Rebuild the full-build job sitemap allowlist without rendering pages. */
  fastLaneSitemapOnly?: boolean;
+ fastLaneRetryHubs?: readonly { path: string; canton: string; locale: CantonLocale }[];
 }
 
 export function readFinalWorkerSlugMap(distDir: string): ActiveJobSlugMapRow[] {
@@ -6129,14 +6130,18 @@ ${staticAnalyticsHtml}
   });
   const affectedCantons = new Set<string>([
    ...activeJobsToRender.map((job) => sharedResolveJobCanton(job as { canton?: string; location?: string })),
-   AGGREGATE_KEY,
+   ...(activeJobsToRender.length > 0 ? [AGGREGATE_KEY] : []),
   ]);
+  const retryHubs = options.fastLaneRetryHubs ?? [];
+  const retryPaths = new Set(retryHubs.map(({ path }) => path));
+  const hubCantons = new Set([...affectedCantons, ...retryHubs.map(({ canton }) => canton)]);
   const tiHubBlocks = getTiHubLatestJobsBlocks();
   const fastLaneHubUpdates: Array<Record<string, unknown>> = [];
-  for (const canton of affectedCantons) {
+  for (const canton of hubCantons) {
    for (const locale of localeList) {
     const section = buildCantonAwareSection(locale, canton);
     const path = withSlash(`${localePrefix[locale]}/${section}`.replace(/\/+/g, '/'));
+    if (!affectedCantons.has(canton) && !retryPaths.has(path)) continue;
     if (canton === 'TI') {
      const block = tiHubBlocks?.[locale];
      if (typeof block !== 'string') throw new Error(`[jobs-seo-pages] missing Ticino hub block for ${locale}`);

@@ -3,10 +3,15 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  assertHubUpdateSelection,
   buildFastLaneExpectedPagePlan,
   buildFastLaneHubVisibleJobIdsByLocale,
   checkJobPageContracts,
+  prepareSitemapUpdates,
   previousJobSitemapEntriesToRemove,
+  publishPreparedFastBatch,
+  validateFirstPartyAssets,
+  verifyPublishedPagesAndSitemaps,
 } from '../scripts/publish-jobs-fast.mjs';
 import {
   ACTIVE_JOB_PAGE_LOCALES,
@@ -227,6 +232,89 @@ describe('fast publisher isolated renderer dist', () => {
     await checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs);
 
     if (!pendingGerman) {
+      // Feed the rendered dry-run sample through the production publishing order.
+      const apex = "https://frontaliereticino.ch";
+      const serve = new Map<string, string>();
+      const calls: string[] = [];
+      const hub = receipt.hubUpdates.find((update: { kind: string; canton: string }) =>
+        update.kind === "canton-list" && update.canton === "ZH");
+      expect(hub.grid).toContain('class="jc-link"');
+      hub.grid = hub.grid.replace('</section>', '<img src="/images/brands/example.png"></section>');
+      const stagedHub = `<html><body>${hub.grid}</body></html>`;
+      await assertHubUpdateSelection(hub, stagedHub);
+      const full = { ...receipt, hubUpdates: [hub] };
+      expect(await validateFirstPartyAssets(full, distDir, async () => new Response(null))).toEqual([]);
+
+      const empty = '<?xml version="1.0"?><urlset></urlset>';
+      const index = '<?xml version="1.0"?><sitemapindex>' + receipt.sitemapEntries
+        .flatMap((entry: { variants: { cantonSlug: string; locale: string }[] }) => entry.variants)
+        .map(({ cantonSlug, locale }: { cantonSlug: string; locale: string }) =>
+          `<sitemap><loc>${apex}/sitemap-jobs-${cantonSlug}-${locale}.xml</loc></sitemap>`).join('') + '</sitemapindex>';
+      const sitemapPayload = await prepareSitemapUpdates(
+        full, path.join(root, 'test-publish'), [], new Map(), {}, fullBuildSitemapLocs,
+        new Set(), empty, async (url: string) => url.endsWith('/sitemap-index.xml') ? index : empty,
+      );
+      const pendingHubs = new Set<string>();
+      const savedJobs = new Set<string>();
+      const fetchPublished = async (url: string) => {
+        const html = serve.get(new URL(url).pathname);
+        if (html === undefined) throw new Error(`Fixture not published: ${url}`);
+        return html;
+      };
+      const simulate = (failHub: boolean, retry = false, loseLease = false) => publishPreparedFastBatch({
+        hubUpdates: loseLease ? [hub, { ...hub, path: '/second-hub/' }] : [hub],
+        assertWriterHealthy: () => {
+          if (loseLease && calls.includes('verify-hub')) throw new Error('writer lease lost');
+        },
+        queueHubs: async () => { calls.push('queue'); pendingHubs.add(hub.path); },
+        writeShards: async () => {
+          calls.push('shards');
+          if (!retry) for (const page of receipt.pages) {
+            serve.set(page.path, fs.readFileSync(path.join(distDir, page.path.slice(1), 'index.html'), 'utf8'));
+          }
+          // The shard's CDN pass changes asset URLs while preserving the ordered cards.
+          const withCdn = stagedHub.replace('src="/images/brands/', 'src="https://cdn.frontaliereticino.ch/images/brands/');
+          serve.set(hub.path, failHub ? withCdn.replaceAll('class="jc-link"', 'class="other"') : withCdn);
+        },
+        purgeShards: async () => { calls.push('purge'); },
+        writeSitemaps: async () => {
+          calls.push('sitemaps');
+          if (!retry) for (const [pathname, xml] of sitemapPayload.updates) serve.set(pathname, xml);
+        },
+        verifyDetails: async () => {
+          calls.push('verify-details');
+          return verifyPublishedPagesAndSitemaps(
+            retry ? { pages: [] } : full, retry ? new Map() : sitemapPayload.updates,
+            distDir, sitemapPayload.removalsByPath, fetchPublished,
+          );
+        },
+        saveJobs: async () => { calls.push('state'); if (!retry) savedJobs.add(job.id); },
+        verifyHub: async (update: typeof hub) => {
+          calls.push('verify-hub');
+          await assertHubUpdateSelection(update, await fetchPublished(apex + update.path));
+        },
+        acknowledgeHubs: async (paths: string[]) => {
+          calls.push('ack'); for (const route of paths) pendingHubs.delete(route);
+        },
+      });
+      const first = await simulate(true);
+      expect(first.verifiedHubs).toEqual([]);
+      expect(savedJobs).toEqual(new Set([job.id]));
+      expect(pendingHubs).toEqual(new Set([hub.path]));
+      expect(calls).toEqual(['queue', 'shards', 'purge', 'sitemaps', 'verify-details', 'state', 'verify-hub']);
+
+      const retried = await simulate(false, true);
+      expect(retried.verifiedHubs).toEqual([hub.path]);
+      expect(pendingHubs.size).toBe(0);
+
+      calls.length = 0;
+      await expect(simulate(false, true, true)).rejects.toThrow('writer lease lost');
+      expect(calls.filter(call => call === 'verify-hub')).toHaveLength(1);
+      expect(calls).not.toContain('ack');
+      expect(pendingHubs).toEqual(new Set([hub.path]));
+    }
+
+    if (!pendingGerman) {
       const italianPage = receipt.pages.find((page: { locale: string }) => page.locale === 'it');
       const html = fs.readFileSync(path.join(distDir, italianPage.path.slice(1), 'index.html'), 'utf8');
       expect(html).toContain('href="/aziende/fast-publisher-runtime-example-ag/"');
@@ -298,7 +386,7 @@ describe('fast publisher isolated renderer dist', () => {
     expect(jobRenderer.readFinalWorkerSlugMap(distDir)).toEqual([]);
   });
 
-  it('rebuilds the full-build sitemap allowlist without rendering a zero-page batch', async () => {
+  it.each([false, true])('rebuilds the allowlist without detail pages (hub retry: %s)', async (retryHub) => {
     previousEnv = Object.fromEntries(controlledEnvNames.map((name) => [name, process.env[name]])) as typeof previousEnv;
     for (const name of controlledEnvNames) delete process.env[name];
     process.env.JOBS_SEO_FALLBACK_WORKERS = '0';
@@ -331,12 +419,15 @@ describe('fast publisher isolated renderer dist', () => {
     process.env.JOBS_FAST_RESULT_FILE = receiptFile;
 
     const { jobRenderer, signals } = await loadBuildModules();
+    signals.resolveEmployerProfilesFlushed([]);
+    const wantedHub = { path: '/cerca-lavoro-zurigo/', canton: 'ZH', locale: 'it' } as const;
     const renderer = jobRenderer.jobsSeoPagesPlugin(root, {
       activeJobIds: [],
       fastLaneVisibleJobIdsByLocale: { it: [], en: [], de: [], fr: [] },
       fastLaneDistDir: distDir,
       fastLane: true,
-      fastLaneSitemapOnly: true,
+      fastLaneSitemapOnly: !retryHub,
+      fastLaneRetryHubs: retryHub ? [wantedHub] : [],
       fastLaneResultFile: receiptFile,
     });
     await (renderer.closeBundle as () => Promise<void>).call(renderer);
@@ -364,7 +455,7 @@ describe('fast publisher isolated renderer dist', () => {
       requestedIds: [],
       pages: [],
       sitemapEntries: [],
-      hubUpdates: [],
+      hubUpdates: retryHub ? [expect.objectContaining(wantedHub)] : [],
     });
   });
 });
