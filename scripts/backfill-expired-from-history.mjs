@@ -579,7 +579,14 @@ export function collapseBackfillArchiveCandidates(records) {
   return output.sort((a, b) => compareExpiredAt(b.expiredAt, a.expiredAt));
 }
 
+/**
+ * Return exact archive routes claimed by more than one archived record.
+ *
+ * @param {Array<Record<string, unknown>>} records
+ * @returns {string[]}
+ */
 export function duplicateExpiredRouteKeys(records) {
+  /** @type {Map<string, number>} */
   const holdersByPath = new Map();
   for (const record of records) {
     for (const claim of jobDetailOwnershipRouteClaimsFor(record, { expired: true })) {
