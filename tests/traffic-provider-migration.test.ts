@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   fetchCrossingTraffic,
-  getGoogleDistanceMatrix,
   getHereMapsRouteTravelTimes,
   getTomTomRouteTravelTimes,
   getTomTomFlowSegmentData,
@@ -77,43 +76,16 @@ describe('traffic provider migration', () => {
     expect(result.status).toBe('yellow');
   });
 
-  it('falls back to Google when TomTom is not configured', async () => {
-    fetchMock
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({
-          status: 'OK',
-          rows: [{ elements: [{ status: 'OK', duration: { value: 180 }, duration_in_traffic: { value: 480 } }] }],
-        }),
-      })
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({
-          status: 'OK',
-          rows: [{ elements: [{ status: 'OK', duration: { value: 120 }, duration_in_traffic: { value: 240 } }] }],
-        }),
-      });
-
-    const result = await fetchCrossingTraffic(
+  it('does not route a crossing with only former Google credentials', async () => {
+    await expect(fetchCrossingTraffic(
       { name: 'Ponte Tresa', lat: 45.967, lng: 8.8589 },
-      { googleApiKey: 'google-key' },
-    );
-
-    expect(result.source).toBe('google-maps');
-    expect(String(fetchMock.mock.calls[0][0])).toContain('maps.googleapis.com/maps/api/distancematrix/json');
+      { googleApiKey: 'legacy-key', googleRoutesApiKey: 'routes-key' },
+    )).rejects.toThrow('No live traffic provider configured');
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('bounds every live provider request with an AbortSignal', async () => {
     fetchMock
-      .mockResolvedValueOnce({
-        ok: true,
-        status: 200,
-        json: async () => ({
-          status: 'OK',
-          rows: [{ elements: [{ status: 'OK', duration: { value: 60 }, duration_in_traffic: { value: 90 } }] }],
-        }),
-        text: async () => '',
-      })
       .mockResolvedValueOnce({
         ok: true,
         status: 200,
@@ -139,12 +111,11 @@ describe('traffic provider migration', () => {
       text: async () => '',
     });
 
-    await getGoogleDistanceMatrix(45.1, 9.1, 45.2, 9.2, 'google-key');
     await getTomTomRouteTravelTimes(45.1, 9.1, 45.2, 9.2, 'tomtom-key');
     await getHereMapsRouteTravelTimes(45.1, 9.1, 45.2, 9.2, 'here-key');
     await getTomTomFlowSegmentData(45.1, 9.1, 'tomtom-key');
 
-    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
     for (const [, init] of fetchMock.mock.calls) {
       expect(init.signal).toBeInstanceOf(AbortSignal);
     }

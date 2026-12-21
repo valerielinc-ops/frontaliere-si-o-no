@@ -125,8 +125,8 @@ describe('FAQ hub (AE-5) — dynamic count sync (#3653 regression)', () => {
       expect(re.test(html), `TOC entry for category "${cat}" should read (${count})`).toBe(true);
     }
 
-    // fisco grew from 10 to 13 entries as part of #3653.
-    expect(getFaqHubByCategory('fisco').length).toBe(13);
+    // The 2027 withholding-tax FAQ adds a fourteenth fiscal entry.
+    expect(getFaqHubByCategory('fisco').length).toBe(14);
   });
 });
 

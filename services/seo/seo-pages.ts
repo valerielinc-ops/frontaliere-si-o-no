@@ -7,6 +7,7 @@
 // BUILD PLUGINS: vite.config.ts staticPagesPlugin and llmsTxtPlugin regex-parse
 // this file at build time. Keep the same format as other seo-*.ts entries.
 
+import { FISCAL_PARAMS_UPDATED_AT } from '../contentDates';
 import type { SEOMetadata } from '../seoService';
 import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from './exchangeRateMeta';
 import { authorSeoPageEntries } from './authorProfileMetadata';
@@ -1040,14 +1041,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  structuredData: [
  {
  "@context": "https://schema.org",
- "@type": "WebPage",
- "name": "Simulazione Tasse Nuovi Frontalieri 2026",
+ "@type": "CreativeWork",
+ "name": "Modello di stima fiscale per i nuovi frontalieri",
  "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/`,
- "description": "Simulatore gratuito per il calcolo delle tasse dei nuovi frontalieri secondo il nuovo accordo fiscale Italia-Svizzera: imposta alla fonte, IRPEF con franchigia €10.000, credito d'imposta.",
- "applicationCategory": "FinanceApplication",
- "operatingSystem": "Web",
- "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
- "dateModified": "2026-12-06T00:00:00+01:00",
+ "description": "Modello di stima del simulatore per i nuovi frontalieri, basato sui parametri dell’imposta alla fonte, dell’IRPEF e del credito d’imposta.",
+ "dateModified": FISCAL_PARAMS_UPDATED_AT,
  "provider": {
  "@type": "Organization",
  "name": "Frontaliere Ticino",
