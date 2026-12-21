@@ -1,0 +1,207 @@
+import { randomUUID } from 'node:crypto';
+import { describe, expect, it, vi } from 'vitest';
+import { createPlacesClient } from '../scripts/lib/google-places/client.mjs';
+import { createPlacesLedger, placesBillingMonth } from '../scripts/lib/google-places/ledger.mjs';
+import { matchPlace } from '../scripts/lib/google-places/match.mjs';
+import { normalizePlace } from '../scripts/lib/google-places/normalize.mjs';
+import { classifyPlacesMask } from '../scripts/lib/google-places/skus.mjs';
+
+const enterprise = 'E967-44BC-B44D';
+const mask = 'places.id,places.websiteUri';
+const options = { mask, use: 'prospector' };
+const query = { textQuery: 'Synthetic Place' };
+const fixed = Date.parse('2026-12-10T09:00:00Z');
+const root = 'placesSpendLedger';
+
+function storage(initial = {}) {
+  const docs = new Map<string, any>(Object.entries(initial));
+  let tail: Promise<unknown> = Promise.resolve();
+  return {
+    docs,
+    db: {
+      doc: (path: string) => path,
+      runTransaction: (callback: (tx: any) => unknown) => {
+        const run = tail.then(async () => {
+          const next = new Map(docs);
+          const result = await callback({
+            get: async (path: string) => ({ exists: next.has(path), data: () => structuredClone(next.get(path)) }),
+            create: (path: string, value: unknown) => {
+              if (next.has(path)) throw new Error('duplicate receipt');
+              next.set(path, value);
+            },
+            update: (path: string, changes: Record<string, unknown>) => {
+              const value = structuredClone(next.get(path));
+              for (const [key, replacement] of Object.entries(changes)) {
+                const parts = key.split('.');
+                let current = value;
+                for (const part of parts.slice(0, -1)) current = current[part];
+                current[parts.at(-1)!] = replacement;
+              }
+              next.set(path, value);
+            },
+          });
+          docs.clear();
+          next.forEach((data, name) => docs.set(name, data));
+          return result;
+        });
+        tail = run.catch(() => {});
+        return run;
+      },
+    },
+  };
+}
+
+function monthState(requests = 1_000, recurringMicros = 0, limit = 10_000, month = '2026-12') {
+  return {
+    version: 1, month, reconciled: true, recurringMicros,
+    sku: { [enterprise]: { requests, limit } },
+    usedByUse: { prospector: { [enterprise]: 0 }, seco_backlog: { [enterprise]: 0 } },
+    limitsByUse: { prospector: { [enterprise]: limit }, seco_backlog: { [enterprise]: limit } },
+  };
+}
+
+function setup(state = monthState(), now = () => fixed) {
+  const monthPath = `${root}/month-${state.month}`;
+  const { db, docs } = storage({
+    [monthPath]: state,
+    [`${root}/seco-backlog`]: { version: 1, enabled: true, spentMicros: 99_965_000 },
+  });
+  const ledger = createPlacesLedger({ getDb: async () => db, now });
+  return { ledger, docs, monthPath };
+}
+
+describe('Places SKU', () => {
+  it('classifies the entire wire mask by method and highest field tier', () => {
+    expect(classifyPlacesMask('text', 'places.id,nextPageToken').unitMicros).toBe(0);
+    expect(classifyPlacesMask('text', 'places.id,places.formattedAddress').unitMicros).toBe(32_000);
+    expect(classifyPlacesMask('text', mask)).toMatchObject({ id: enterprise, freeUnits: 1_000, unitMicros: 35_000 });
+    expect(classifyPlacesMask('details', 'id,formattedAddress').unitMicros).toBe(5_000);
+    expect(classifyPlacesMask('details', 'id,regularOpeningHours').unitMicros).toBe(20_000);
+    expect(classifyPlacesMask('nearby', 'places.id').unitMicros).toBe(32_000);
+    expect(classifyPlacesMask('nearby', 'places.id,places.parkingOptions').unitMicros).toBe(40_000);
+  });
+
+  it.each(['*', 'places.reviews', 'places.photos', 'places.addressComponents.foo', 'places.rating', ''])('rejects %s before fetch or reservation', async invalid => {
+    const fetchImpl = vi.fn();
+    const reserve = vi.fn();
+    const client = createPlacesClient({ apiKey: 'test', enabled: true, fetchImpl, ledger: { reserve } });
+    await expect(client.searchText(query, { ...options, mask: invalid })).rejects.toThrow();
+    expect(reserve).not.toHaveBeenCalled();
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe('atomic Places spend', () => {
+  it('gives two runners only one final global SKU unit and charges the marginal price', async () => {
+    const { ledger, docs, monthPath } = setup(monthState(1_000, 0, 1_001));
+    const fetchImpl = vi.fn(async (_url: string, _init: RequestInit) => Response.json({ places: [] }));
+    const newClient = () => createPlacesClient({ apiKey: 'test', enabled: true, fetchImpl, ledger, now: () => fixed });
+    const results = await Promise.all([newClient().searchText(query, options), newClient().searchText(query, options)]);
+    expect(results.filter(result => result.ok)).toHaveLength(1);
+    expect(results).toContainEqual({ ok: false, reason: 'unit_limit' });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl.mock.calls[0][1]).toMatchObject({ redirect: 'manual', headers: { 'X-Goog-FieldMask': mask } });
+    expect(docs.get(monthPath).recurringMicros).toBe(35_000);
+  });
+
+  it('enforces the last dollars for monthly and once-only backlog independently', async () => {
+    const { ledger, docs, monthPath } = setup(monthState(1_000, 19_965_000));
+    const reserve = (use: string, id = randomUUID()) => ledger.reserve({ id, skuId: enterprise, use, until: fixed + 10_000 });
+    const id = randomUUID();
+    expect(await reserve('prospector', id)).toMatchObject({ allowed: true });
+    expect(await reserve('prospector', id)).toEqual({ allowed: false, reason: 'duplicate_attempt' });
+    expect(await reserve('prospector')).toEqual({ allowed: false, reason: 'monthly_limit' });
+    expect(await reserve('seco_backlog')).toMatchObject({ allowed: true });
+    expect(await reserve('seco_backlog')).toEqual({ allowed: false, reason: 'backlog_limit' });
+    expect(docs.get(monthPath).recurringMicros).toBe(20_000_000);
+    expect(docs.get(`${root}/seco-backlog`).spentMicros).toBe(100_000_000);
+  });
+
+  it('uses the shared free boundary across uses', async () => {
+    const { ledger } = setup(monthState(999));
+    const reserve = (use: string) => ledger.reserve({ id: randomUUID(), skuId: enterprise, use, until: fixed + 10_000 });
+    expect(await reserve('seco_backlog')).toMatchObject({ allowed: true, costMicros: 0 });
+    expect(await reserve('prospector')).toMatchObject({ allowed: true, costMicros: 35_000 });
+  });
+
+  it('blocks before fetch on missing reconciliation and uncertain commits', async () => {
+    const { ledger } = setup({ ...monthState(), reconciled: false });
+    const fetchImpl = vi.fn();
+    const now = () => fixed;
+    const create = (methods: typeof ledger) => createPlacesClient({ apiKey: 'test', enabled: true, ledger: methods, now, fetchImpl });
+    expect(await create(ledger).searchText(query, options)).toEqual({ ok: false, reason: 'ledger_unavailable' });
+    const ready = setup();
+    const ambiguous = { reserve: async (input: Parameters<typeof ledger.reserve>[0]) => {
+      await ready.ledger.reserve(input);
+      throw new Error('commit outcome unknown');
+    } };
+    expect(await create(ambiguous).searchText(query, options)).toEqual({ ok: false, reason: 'ledger_unavailable' });
+    expect(ready.docs.get(ready.monthPath).recurringMicros).toBe(35_000);
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it.each(['2026-12-01T08:00:00Z', '2027-07-01T07:00:00Z'])('rechecks Pacific midnight and re-reserves separated retries at %s', async boundary => {
+    const midnight = Date.parse(boundary);
+    let current = midnight - 120_000;
+    const now = () => current;
+    const beforeMonth = placesBillingMonth(current);
+    const afterMonth = placesBillingMonth(midnight);
+    expect(beforeMonth).not.toBe(afterMonth);
+    const { db, docs } = storage({
+      [`${root}/month-${beforeMonth}`]: monthState(1_000, 0, 10_000, beforeMonth),
+      [`${root}/month-${afterMonth}`]: monthState(1_000, 0, 10_000, afterMonth),
+    });
+    const ledger = createPlacesLedger({ getDb: async () => db, now });
+    const fetchImpl = vi.fn().mockRejectedValueOnce(new Error('network')).mockResolvedValue(Response.json({ places: [] }));
+    const client = createPlacesClient({ apiKey: 'test', enabled: true, ledger, now, fetchImpl, sleep: async () => { current = midnight + 1; } });
+    expect(await client.searchText(query, options)).toMatchObject({ ok: true });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(docs.get(`${root}/month-${beforeMonth}`).recurringMicros).toBe(35_000);
+    expect(docs.get(`${root}/month-${afterMonth}`).recurringMicros).toBe(35_000);
+    current = midnight - 60_000;
+    expect(await client.searchText(query, options)).toEqual({ ok: false, reason: 'billing_boundary' });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not retry redirects or forward the key', async () => {
+    const { ledger } = setup();
+    const fetchImpl = vi.fn(async () => new Response(null, { status: 302, headers: { location: 'https://example.invalid' } }));
+    const client = createPlacesClient({ apiKey: 'test', enabled: true, ledger, now: () => fixed, fetchImpl });
+    expect(await client.searchText(query, options)).toEqual({ ok: false, reason: 'http', status: 302 });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([401, 403, 429])('stops the client on %s without spending for a retry', async status => {
+    const { ledger } = setup();
+    const fetchImpl = vi.fn(async () => new Response(null, { status }));
+    const client = createPlacesClient({ apiKey: 'test', enabled: true, ledger, now: () => fixed, fetchImpl });
+    expect(await client.searchText(query, options)).toEqual({ ok: false, reason: 'http', status });
+    expect(await client.searchText(query, options)).toEqual({ ok: false, reason: 'stopped', status });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('normalization and seat verification', () => {
+  it('keeps the original break at midnight and a proved international number', () => {
+    const open = { day: 2, hour: 23, minute: 30 };
+    const close = { day: 3, hour: 1, minute: 15 };
+    expect(normalizePlace({
+      id: 'synthetic', internationalPhoneNumber: '+39 (031) 123456',
+      regularOpeningHours: { periods: [{ open, close }] },
+    })).toEqual({
+      placeId: 'synthetic', phone: '+39031123456', specialHours: null,
+      openingHours: { alwaysOpen: false, periods: [{ open, close }] },
+    });
+  });
+
+  it('rejects an ambiguous same-name result and a different seat', () => {
+    const location = { latitude: 46, longitude: 8 };
+    const site = { name: 'Example Clinic', location, postcode: '1234' };
+    const place = { id: 'synthetic', displayName: { text: site.name }, location,
+      addressComponents: [{ types: ['postal_code'], shortText: '1234' }] };
+    expect(matchPlace(site, [place])).toBe(place);
+    expect(matchPlace(site, [place, { ...place, id: 'other' }])).toBeNull();
+    expect(matchPlace(site, [{ ...place, location: { ...location, latitude: 46.01 } }])).toBeNull();
+    expect(matchPlace(site, [{ ...place, addressComponents: [{ types: ['postal_code'], shortText: '1235' }] }])).toBeNull();
+  });
+});
