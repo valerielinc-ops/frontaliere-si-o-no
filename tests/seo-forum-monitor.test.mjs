@@ -94,6 +94,9 @@ test('keeps contradictory residence, citizenship and work claims in research, in
     ['G permit in Ticino', eligible + ' My employer is in Italy.'],
     ['Permesso G: la mia residenza principale è in Svizzera', italianEligible],
     ['Permesso G in Ticino', italianEligible + ' La mia unica cittadinanza è britannica.'],
+    ['Permesso G in Ticino', italianEligible + ' Ho soltanto la cittadinanza britannica.'],
+    ['Permesso G in Ticino', italianEligible + ' Ho la residenza principale in Svizzera.'],
+    ['Permesso G in Ticino: ho soltanto la cittadinanza britannica', italianEligible],
     ['G permit in Ticino', '<q>' + eligible + '</q>'],
   ];
   for (const [title, description] of cases) {
@@ -107,7 +110,7 @@ test('keeps contradictory residence, citizenship and work claims in research, in
 test('keeps the Italian draft for explicitly eligible first-person statements', async () => {
   const report = await read(rss(item({
     title: 'Permesso G in Ticino',
-    description: '<p>Sono cittadina UE.</p><p>Vivo in Italia e lavoro in Ticino.</p>',
+    description: '<p>Sono cittadina UE.</p><p>Vivo in Italia e lavoro in Ticino.</p><p>Ho una domanda sulla procedura.</p>',
   })));
   assert.equal(report.counts.draft, 1);
   assert.equal(report.queue[0].language, 'it');
