@@ -93,6 +93,8 @@ async function collectDatex({ now, gazetteer, toGroup }) {
   if (!reservation?.allowed) {
     return { id: 'astra-datex2', status: 'skipped', reason: `quota guard: ${reservation?.reason ?? 'blocked'}`, events: [] };
   }
+  const shadowEnabled = process.env.ASTRA_ROAD_EVENTS_SHADOW_ENABLED === 'true';
+  const requestedAt = shadowEnabled ? Date.now() : null;
   const xml = await fetchText(
     DATEX_SITUATIONS_URL,
     {
@@ -115,6 +117,14 @@ async function collectDatex({ now, gazetteer, toGroup }) {
     `astra-datex2: ${stats.situations} situations, ${stats.expired} outside the window, ` +
       `${stats.kept} located (${coverage}% canton coverage), ${stats.unresolved} dropped (no single canton)`,
   );
+  if (requestedAt !== null) {
+    try {
+      const { summarizeAstraShadow } = await import('./lib/astra-situations.mjs');
+      log('astra-shadow: ' + JSON.stringify(summarizeAstraShadow(xml, { events, stats }, requestedAt, now.getTime())));
+    } catch {
+      log('astra-shadow: parse-or-reduce-failed');
+    }
+  }
   return { id: 'astra-datex2', status: 'ok', count: events.length, coverage: Number(coverage), events };
 }
 

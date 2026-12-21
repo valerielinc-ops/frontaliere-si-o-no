@@ -42,6 +42,7 @@ import { remoteConfigTemplateUrl } from './lib/remote-config-template-url.mjs';
 // Keep these in the site loader when an adapted twin is reconciled: the corpus
 // must not receive newsletter credentials or Eventfrog data/configuration.
 export const SITE_ONLY_RC_KEYS = new Set([
+  'ASTRA_ROAD_EVENTS_SHADOW_ENABLED',
   // Non-secret write-path switch; a missing parameter is treated as OFF by
   // the jobs fast-publish runner until the owner enables the lane.
   'JOBS_FAST_PUBLISH_ENABLED',
@@ -162,6 +163,7 @@ export const RC_TO_ENV = {
   GRAPHHOPPER_API_KEY:         ['GRAPHHOPPER_API_KEY'],
   OPENROUTESERVICE_API_KEY:    ['OPENROUTESERVICE_API_KEY'],
   STADIA_API_KEY:              ['STADIA_API_KEY'],
+  ASTRA_ROAD_EVENTS_SHADOW_ENABLED:            ['ASTRA_ROAD_EVENTS_SHADOW_ENABLED'],
   // OpenTransportData exposes three separate ASTRA plans. Keep each token and
   // its dashboard-only token hash distinct so the quota ledger cannot mix
   // plans. The LSA token also feeds the legacy collector variable below.

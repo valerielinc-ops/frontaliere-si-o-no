@@ -221,3 +221,48 @@ export function projectAstraCrossingNotices(state, { now, resolveLocation }) {
     }];
   }));
 }
+
+/** Compare one existing full response with the canonically parsed canton events.
+ *  Only counts leave this function, and no border projection is performed.
+ */
+export function summarizeAstraShadow(xml, canonical, requestedAt, now) {
+  const publication = parseAstraSituations(xml);
+  const { state } = applyAstraPublication(null, publication, { mode: 'full', requestedAt });
+  const canonicalById = new Map(canonical.events.map((event) => [event.id, event.type]));
+  const types = { works: 0, closure: 0, traffic: 0 };
+  const records = { valid: 0, revoked: 0, suspended: 0, expired: 0, future: 0 };
+  const canonicalType = { works: 'cantiere', closure: 'chiusura', traffic: 'traffico' };
+  let sharedSituations = 0;
+  let sharedTypeMatches = 0;
+  let revokedSituations = 0;
+  for (const { situation } of state.situations) {
+    const legacyType = canonicalById.get('astra-datex2:' + situation.id);
+    if (legacyType) sharedSituations++;
+    if (situation.revoked) revokedSituations++;
+    const activeTypes = new Set();
+    for (const record of situation.records) {
+      if (record.cancel || record.revokedComment) records.revoked++;
+      else if (record.suspended) records.suspended++;
+      else if (record.validTo !== null && now >= record.validTo) records.expired++;
+      else if (record.validFrom !== null && now < record.validFrom) records.future++;
+      else {
+        records.valid++;
+        types[record.type]++;
+        activeTypes.add(canonicalType[record.type]);
+      }
+    }
+    if (activeTypes.has(legacyType)) sharedTypeMatches++;
+  }
+  return {
+    source: 'astra-datex2',
+    publicationAgeSeconds: Math.floor((requestedAt - publication.publicationTime) / 1000),
+    situations: state.situations.length, revokedSituations, records, types,
+    canonicalSituations: canonical.stats.situations,
+    canonicalUniqueIds: canonicalById.size,
+    canonicalLocated: canonical.stats.kept,
+    canonicalUnresolved: canonical.stats.unresolved,
+    canonicalOutsideWindow: canonical.stats.expired,
+    sharedSituations,
+    sharedTypeMatches,
+  };
+}
