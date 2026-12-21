@@ -301,12 +301,17 @@ describe('nessuna pagina scaduta, soft landing o alert per un job trattenuto', (
     expect(archived).toHaveLength(1);
     expect(archived.filter((entry: Job) => entry.id === published.id)).toHaveLength(1);
     expect(archived[0].canton).toBe(published.canton);
-    expect(archived[0].routeOwners).toEqual([{
-      locale: 'it',
-      slug: published.slug,
-      path: `/cerca-lavoro-ticino/${published.slug}`,
-      canton: 'TI',
-    }]);
+    expect(archived[0].routeOwners).toEqual([
+      {
+        locale: 'it',
+        slug: published.slug,
+        path: `/cerca-lavoro-ticino/${published.slug}`,
+        canton: 'TI',
+      },
+      { locale: 'en', slug: published.slug, path: `/en/find-jobs-zurich/${published.slug}`, canton: 'ZH' },
+      { locale: 'de', slug: published.slug, path: `/de/jobs-in-zurich/${published.slug}`, canton: 'ZH' },
+      { locale: 'fr', slug: published.slug, path: `/fr/trouver-emploi-zurich/${published.slug}`, canton: 'ZH' },
+    ]);
     expect(archived.some((entry: Job) => entry.id === held.id)).toBe(false);
   });
 

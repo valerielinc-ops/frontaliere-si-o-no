@@ -49,6 +49,7 @@ describe('active crawler my', () => {
           de: 'initiativbewerbung-80-100-chur-my-ch',
         },
         location: 'Chur',
+        canton: 'GR',
       };
       const result = archiveRetiredMyJobs([record], dir);
       expect(result.archived).toBe(1);

@@ -4,19 +4,19 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "52be45ca9bf7ffedfb2e170b8fd5bfe1f26537b4",
-  "sourceCommitVerified": true,
+  "sourceCommit": "51598f6a0494902d7025ad2b316c24114d642bfb",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "52be45ca9bf7ffedfb2e170b8fd5bfe1f26537b4"
+    "sourceCommit": "51598f6a0494902d7025ad2b316c24114d642bfb"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
   "crawlerCount": 763,
   "crawlerRosterCardinality": {
-    "sourceCommit": "52be45ca9bf7ffedfb2e170b8fd5bfe1f26537b4",
+    "sourceCommit": "51598f6a0494902d7025ad2b316c24114d642bfb",
     "groupCount": 25,
     "artifactCount": 26,
     "crawlerCount": 763
@@ -46,6 +46,7 @@
     "scripts/fix-untranslated-descriptions.mjs",
     "scripts/fix-untranslated-titles.mjs",
     "scripts/lib/accumulator-byte-floor-guard.mjs",
+    "scripts/lib/active-job-route-slug.mjs",
     "scripts/lib/ai-meta-response.mjs",
     "scripts/lib/ai-output-fidelity.mjs",
     "scripts/lib/atomic-shard-write.mjs",
@@ -764,7 +765,7 @@
     {
       "source": "observers/workflows/crawler-generation-observer-shadow.yml",
       "target": ".github/workflows/crawler-generation-observer-shadow.yml",
-      "sha256": "c6e24105735e6cb287e4219fa9f882457880da0fcd66e8905987c3f07fc83d43"
+      "sha256": "4dccf40a168ea06c4c5d24c7d0e6958e71e0840ff9309b23d664cfe6b6ad2877"
     },
     {
       "source": "observers/scripts/crawler-generation-observer-selector.mjs",

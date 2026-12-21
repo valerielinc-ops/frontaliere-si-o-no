@@ -243,7 +243,12 @@ describe('archiveRemovedJobsToSlice', () => {
     expect(typeof primary.expiredAt).toBe('string');
     const legacyTiMirror = `/cerca-lavoro-ticino/${removedUpdJob.slug}`;
     expect(primary).toMatchObject({ canton: 'BE' });
-    expect(primary.routeOwners).toEqual([{ locale: 'it', slug: removedUpdJob.slug, path: legacyTiMirror, canton: 'TI' }]);
+    expect(primary.routeOwners).toEqual([
+      { locale: 'it', slug: removedUpdJob.slug, path: legacyTiMirror, canton: 'TI' },
+      { locale: 'en', slug: removedUpdJob.slug, path: `/en/find-jobs-bern/${removedUpdJob.slug}`, canton: 'BE' },
+      { locale: 'de', slug: removedUpdJob.slug, path: `/de/jobs-in-bern/${removedUpdJob.slug}`, canton: 'BE' },
+      { locale: 'fr', slug: removedUpdJob.slug, path: `/fr/trouver-emploi-berne/${removedUpdJob.slug}`, canton: 'BE' },
+    ]);
     expect(localeRouteKeys(primary, { expired: true }).has(legacyTiMirror)).toBe(true);
   });
 
