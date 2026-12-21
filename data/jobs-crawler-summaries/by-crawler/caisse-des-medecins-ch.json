@@ -1,7 +1,7 @@
 {
   "key": "caisse-des-medecins-ch",
   "label": "Caisse des médecins",
-  "generatedAt": "2026-12-21T10:43:51.485Z",
+  "generatedAt": "2026-12-21T23:24:25.261Z",
   "total": 4,
   "discovered": 5,
   "parsed": 4,
@@ -12,15 +12,11 @@
       "https://caisse-des-medecins.ch/a-propos-de-nous/carriere/postes-a-pourvoir/"
     ],
     "phase": "detail",
-    "pages": 13,
+    "pages": 11,
     "httpStatuses": [
       {
         "status": 200,
         "url": "https://caisse-des-medecins.ch/a-propos-de-nous/carriere/postes-a-pourvoir/"
-      },
-      {
-        "status": 503,
-        "url": "https://caisse-des-medecins.ch/"
       },
       {
         "status": 200,
@@ -48,11 +44,11 @@
       },
       {
         "status": 200,
-        "url": "https://caisse-des-medecins.ch/job/dba-sybase-ms-sql-h-f-a-100/"
+        "url": "https://caisse-des-medecins.ch/job/dba-postgresql-exploitation-h-f-100/"
       },
       {
         "status": 200,
-        "url": "https://caisse-des-medecins.ch/job/dba-postgresql-exploitation-h-f-100/"
+        "url": "https://caisse-des-medecins.ch/job/dba-sybase-ms-sql-h-f-a-100/"
       },
       {
         "status": 200,
@@ -82,10 +78,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 132309,
-  "avgDurationMs": 132309,
+  "durationMs": 22394,
+  "avgDurationMs": 22394,
   "durationHistory": [
-    132309
+    22394
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -103,7 +99,7 @@
       "url": "https://caisse-des-medecins.ch/job/senior-software-engineer-m-w-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:43:46.756Z",
+      "crawledAt": "2026-12-21T23:24:16.640Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -126,7 +122,7 @@
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:43:46.756Z",
+      "validThrough": "2027-02-02T23:24:16.640Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -148,7 +144,7 @@
       "url": "https://caisse-des-medecins.ch/job/it-operations-support-h-f-a-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:43:46.755Z",
+      "crawledAt": "2026-12-21T23:24:16.638Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -171,7 +167,7 @@
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:43:46.755Z",
+      "validThrough": "2027-02-03T23:24:16.638Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -193,7 +189,7 @@
       "url": "https://caisse-des-medecins.ch/job/dba-sybase-ms-sql-h-f-a-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:43:46.752Z",
+      "crawledAt": "2026-12-21T23:24:16.629Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -216,7 +212,7 @@
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:43:46.752Z",
+      "validThrough": "2027-02-02T23:24:16.629Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -238,7 +234,7 @@
       "url": "https://caisse-des-medecins.ch/job/dba-postgresql-exploitation-h-f-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:43:46.751Z",
+      "crawledAt": "2026-12-21T23:24:16.621Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -261,7 +257,7 @@
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:43:46.751Z",
+      "validThrough": "2027-02-02T23:24:16.621Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -272,5 +268,5 @@
       }
     }
   ],
-  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
+  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
 }
