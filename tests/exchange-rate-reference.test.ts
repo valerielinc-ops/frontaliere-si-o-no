@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 // Il tasso vero cambia ogni giorno: qui conta che la costante segua il file.
 vi.mock('../data/exchange-rate-snapshot.json', () => ({ currentRate: 1.0777, rateDate: '2026-10-30' }));
 
+import { SECTION_EDITORIAL } from '../build-plugins/editorialContent';
 import { DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE, DEFAULT_INPUTS } from '../constants';
 import { calculateSimulation } from '../services/calculationService';
 import { buildSpreadExample } from '../services/spreadExample';
@@ -43,6 +44,40 @@ describe('tasso CHF/EUR di riferimento', () => {
     expect(buildSpreadExample(1.1, 'it').real).toBe('1,1000');
     expect(buildSpreadExample(1.1, 'en-US').real).toBe('1.1000');
     expect(buildSpreadExample(1.1, 'en-US').spread).toBe('2.66');
+  });
+});
+
+describe('tabella SSR del cambio CHF/EUR', () => {
+  it.each([
+    ['it', 'it-IT', '/cambio-franco-euro/', '0,9277', '1,0779'],
+    ['en', 'en-GB', '/en/chf-eur-exchange/', '0.9277', '1.0779'],
+    ['de', 'de-DE', '/de/franken-euro-kurs/', '0,9277', '1,0779'],
+    ['fr', 'fr-FR', '/fr/change-franc-euro/', '0,9277', '1,0779'],
+  ])('separa riferimento, spread e commissioni in %s', (language, locale, ratePath, bceRate, inverseRate) => {
+    const html = SECTION_EDITORIAL['/compara-servizi/cambio-franco-euro'][language].join('');
+    const money = (value: number, currency: string) => new Intl.NumberFormat(locale, {
+      style: 'currency', currency, currencyDisplay: 'code',
+    }).format(value);
+    const rows = Array.from(html.matchAll(/<tr>(.*?)<\/tr>/gs), ([, row]) =>
+      Array.from(row.matchAll(/<td[^>]*>([^<]+)<\/td>/g), ([, value]) => value),
+    ).filter(row => row.length);
+    expect(html).toContain('<caption');
+    expect(html).toContain('overflow-x-auto');
+    expect(html.match(/scope="col"/g)).toHaveLength(3);
+    expect(html.match(/scope="row"/g)).toHaveLength(6);
+    expect(rows).toEqual([
+      [money(1000, 'CHF'), money(1000, 'CHF')],
+      [money(1250, 'EUR'), money(1250, 'EUR')],
+      [money(12.5, 'EUR'), money(12.45, 'EUR')],
+      [money(5, 'EUR'), money(4, 'CHF')],
+      [money(1232.50, 'EUR'), money(1232.55, 'EUR')],
+      [money(14, 'CHF'), money(13.96, 'CHF')],
+    ]);
+    expect(html).toContain(`href="${ratePath}"`);
+    expect(html).toContain('ecb.europa.eu');
+    expect(html).toContain(`${bceRate} CHF`);
+    expect(html).toContain(`${inverseRate} EUR`);
+    expect(html).not.toMatch(/Wise|Revolut|PostFinance/);
   });
 });
 
