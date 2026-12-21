@@ -13,6 +13,7 @@ import {
   HEALTH_FACILITY_LOCALES,
 } from '../../build-plugins/healthFacilitiesData';
 import { emitHealthFacilityPages, renderFacilityPage } from '../../build-plugins/healthFacilitiesPlugin';
+import { buildCanonicalJobDetailPath } from '../../build-plugins/shared/jobDetailPath';
 
 const tempRoots: string[] = [];
 
@@ -120,6 +121,30 @@ describe('health-facility visible inventory', () => {
     expect(html).toContain('"@type":"ItemList"');
     expect((html.match(/"@type":"WebPage"/g) || []).length).toBe(6);
   });
+
+  it.each(['en', 'de', 'fr'] as const)(
+    'uses the master fallback in the visible card and ItemList URL when %s slug is missing or blank',
+    (locale) => {
+      const root = fixtureRoot(8);
+      const facility = getHealthFacility('usz');
+      const snapshot = aggregateHealthFacilityJobs(root, Date.parse('2026-09-14T00:00:00.000Z')).get('usz');
+      if (!facility || !snapshot) throw new Error('USZ fixture did not aggregate');
+
+      const masterSlug = 'master-health-facility-job';
+      for (const slugByLocale of [{}, { [locale]: '   ' }]) {
+        const target = { ...snapshot.jobs[0], slug: masterSlug, slugByLocale };
+        const result = renderFacilityPage(
+          locale,
+          facility,
+          { ...snapshot, jobs: [target], featured: [target] },
+          '2026-09-14',
+          root,
+        );
+        const expectedPath = buildCanonicalJobDetailPath(locale, 'ZH', masterSlug);
+        expect(result.html.split(expectedPath)).toHaveLength(3);
+      }
+    },
+  );
 
   it('keeps long facility titles distinct after the metadata cap', () => {
     const root = fixtureRoot(8);
