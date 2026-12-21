@@ -15,4 +15,17 @@ describe('parametri della spiegazione rendimento LPP', () => {
       year: 2026,
     });
   });
+
+  it.each([
+    ['en', '1.234', '1.25'],
+    ['it', '1,234', '1,25'],
+    ['de', '1,234', '1,25'],
+    ['fr', '1,234', '1,25'],
+  ])('preserva 1.234 nel locale %s senza arrotondare la scelta', (locale, selectedRate, minimumRate) => {
+    expect(formatLppProjectionRateCopyParams({ lppInterestRate: 1.234 }, locale)).toEqual({
+      rate: selectedRate,
+      minimumRate,
+      year: 2026,
+    });
+  });
 });

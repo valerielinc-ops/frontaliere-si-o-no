@@ -15,9 +15,10 @@ export function formatLppProjectionRateCopyParams(
   locale: string,
 ): LppProjectionRateCopyParams {
   const formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const decimalSeparator = formatter.formatToParts(1.1).find((part) => part.type === 'decimal')?.value ?? '.';
 
   return {
-    rate: formatter.format(inputs.lppInterestRate),
+    rate: String(inputs.lppInterestRate).replace('.', decimalSeparator),
     minimumRate: formatter.format(LPP_MIN_INTEREST_RATE * 100),
     year: PENSION_PARAMETERS_YEAR,
   };
