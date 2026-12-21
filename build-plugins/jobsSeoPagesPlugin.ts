@@ -16054,13 +16054,13 @@ ${staticAnalyticsHtml}
  // leaves for a later emitter. The path key shares an overflow offset when
  // the row is already on disk, and holds no payload in memory otherwise.
  const historicalArchivePayloads = new HistoricalArchivePayloads(archiveOverflow);
- const recordWasVerifiedForRoute = (job: any, path: string, locale: string, slug: string, exactOnly = false): boolean => {
+ const recordWasVerifiedForRoute = (job: ExpiredArchiveRecordWithIdentity | undefined, path: string, locale: string, slug: string, exactOnly = false): boolean => {
   const leaf = demandRouteSlug(path);
   if (!verifiedExpiredArchiveRoute(job, leaf, locale, exactOnly)) return false;
   if (expiredArchiveOwners.hasRouteClaim(path)) return expiredArchiveOwners.matchesRoute(job, path);
   return leaf === slug || !expiredArchiveOwners.hasClaim(leaf) || expiredArchiveOwners.matches(job, leaf);
  };
- const retainUnclaimedArchiveRoutes = (slug: string, job: any, routePaths?: Partial<Record<JobSeoLocale, string>>): void => {
+ const retainUnclaimedArchiveRoutes = (slug: string, job: ExpiredArchiveRecordWithIdentity | undefined, routePaths?: Partial<Record<JobSeoLocale, string>>): void => {
   if (!job) return;
   const pendingPaths: string[] = [];
   for (const locale of selfHealLocales) {
@@ -16131,7 +16131,7 @@ ${staticAnalyticsHtml}
    if (!progressiveExpiredReadersByRow.has(row)) releaseExpiredSweepArchiveRow(row);
   }
  }
- const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number, owner: any, task: ExpiredSweepTask): void => {
+ const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number, owner: ExpiredArchiveRecordWithIdentity | undefined, task: ExpiredSweepTask): void => {
   retainUnclaimedArchiveRoutes(slug, owner, task.routePaths);
   if (!task.pathScoped) archiveOverflow.delete(slug);
   if (!progressiveExpiredReleaseEnabled) return;
