@@ -34,6 +34,7 @@ vi.mock('../scripts/lib/expired-jobs-archive.mjs', () => ({
 }));
 
 import { buildJobPostingFacts } from '../build-plugins/shared/jobPostingSchema';
+import * as localityDirectory from '../scripts/lib/swiss-locality-directory.mjs';
 import { runStandardCrawlerPipeline } from '../scripts/lib/crawler-template.mjs';
 import {
   fetchAllTertianumJobs,
@@ -278,10 +279,15 @@ describe('Tertianum route locality stays bound to the detail title and official 
 });
 
 describe('Tertianum snapshot publication', () => {
-  it.each([5, 4])('applies the location exclusion limit to %i title-matched routes', async (count) => {
+  it.each([
+    { count: 5, emptyOfficialPostalCode: false },
+    { count: 4, emptyOfficialPostalCode: false },
+    { count: 5, emptyOfficialPostalCode: true },
+  ])('applies the location exclusion limit to $count routes (empty official CAP: $emptyOfficialPostalCode)', async ({ count, emptyOfficialPostalCode }) => {
     const details = Object.fromEntries(Array.from({ length: count }, (_, index) => {
-      const city = index === 0 ? 'Unknownville' : 'Horgen';
-      const url = `https://jobs.tertianum.ch/job/${city}-Engineer-${index}-ZH-8810/${1234600 + index}/`;
+      const city = index === 0 && !emptyOfficialPostalCode ? 'Unknownville' : 'Horgen';
+      const postalCode = index === 0 && emptyOfficialPostalCode ? '8013' : '8810';
+      const url = `https://jobs.tertianum.ch/job/${city}-Engineer-${index}-ZH-${postalCode}/${1234600 + index}/`;
       return [url, detailHtml(`Engineer ${index}`)];
     }));
     const sitemap = `<urlset>${Object.keys(details).map((url) => `<url><loc>${url}</loc></url>`).join('')}</urlset>`;
@@ -291,6 +297,8 @@ describe('Tertianum snapshot publication', () => {
       url: Object.keys(details)[0], id: 'previously-valid', companyKey: 'tertianum', slug: 'previously-valid',
     }]);
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tertianum-location-exclusion-'));
+    const postalLookup = vi.spyOn(localityDirectory, 'officialLocalityPostalCode');
+    if (emptyOfficialPostalCode) postalLookup.mockReturnValueOnce('');
     try {
       const result = runStandardCrawlerPipeline({
         companyKey: 'tertianum',
@@ -305,18 +313,18 @@ describe('Tertianum snapshot publication', () => {
         expect(mocks.writeSlice).not.toHaveBeenCalled();
       } else {
         await result;
-        expect(mocks.writeSlice).toHaveBeenCalledWith(
-          'tertianum',
-          expect.arrayContaining([expect.objectContaining({ url: Object.keys(details)[1] })]),
-          expect.anything(),
-        );
-        expect(mocks.writeSlice.mock.calls[0][1]).toHaveLength(4);
-        expect(mocks.writeSlice.mock.calls[0][1].some(({ id }) => id === 'previously-valid')).toBe(false);
+        const publishedJobs = mocks.writeSlice.mock.calls[0][1];
+        expect(publishedJobs).toHaveLength(4);
+        expect(publishedJobs).toEqual(expect.arrayContaining(
+          Object.keys(details).slice(1).map((url) => expect.objectContaining({ url, postalCode: '8810' })),
+        ));
+        if (emptyOfficialPostalCode) expect(postalLookup).toHaveBeenCalledWith('Horgen', 'ZH');
         expect(mocks.writeSummary).toHaveBeenCalledWith(expect.objectContaining({
           locationExclusions: { count: 1, reasons: { 'location-unverifiable': 1 } },
         }));
       }
     } finally {
+      postalLookup.mockRestore();
       fs.rmSync(root, { recursive: true, force: true });
     }
   });

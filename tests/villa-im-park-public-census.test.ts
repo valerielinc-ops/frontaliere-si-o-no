@@ -27,6 +27,7 @@ import {
 import { createSmnClinicParser } from '../scripts/lib/smn-clinic-job-parser.mjs';
 import { fetchCompleteSwissMedicalNetworkBoardCensus, fetchSwissMedicalNetworkPublicDetails, normalizeSwissMedicalNetworkEmploymentType, parseSwissMedicalNetworkPublicPostingDetail } from '../scripts/lib/swiss-medical-network-public-board.mjs';
 import { isDedicatedClinicOwnedPosting } from '../scripts/update-swiss-medical-network-jobs.mjs';
+import * as localityDirectory from '../scripts/lib/swiss-locality-directory.mjs';
 import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 
 const BOARD_ORIGIN = 'https://www.swissmedical.net';
@@ -292,7 +293,7 @@ describe('Villa im Park official board census', () => {
     })).toMatchObject({ addressLocality: 'Rothrist', resolvedCanton: 'AG', postalCode: '4852' });
   });
 
-  it.each([false, true])('counts only location exclusions (missing locality: %s)', async (mixed) => {
+  it.each(['none', 'unknown locality', 'empty official CAP'])('counts only location exclusions (%s)', async (defect) => {
     const cards = Array.from({ length: 5 }, (_, index) => {
       const id = String(1001 + index);
       return {
@@ -303,18 +304,28 @@ describe('Villa im Park official board census', () => {
     const details = new Map(cards.map(({ publicUrl }, index) => {
       let html = detailHtml();
       if (index === 0) html = html.replace('FULL_TIME', 'Contrat');
-      if (index === 1 && mixed) {
-        html = html.replace('<span itemprop="postalCode">4852</span>', '').replace('>Rothrist<', '>Unknownville<');
-      }
+      if (index === 1 && defect !== 'none') html = html.replace('<span itemprop="postalCode">4852</span>', '');
+      if (index === 1 && defect === 'unknown locality') html = html.replace('>Rothrist<', '>Unknownville<');
       return [new URL(publicUrl).pathname, html];
     }));
     installCensuses(new Map(), undefined, details);
-    const { values, locationExclusions } = await fetchSwissMedicalNetworkPublicDetails(cards, 'synthetic-clinic');
-    expect(values).toHaveLength(mixed ? 4 : 5);
-    expect(values[0]).toMatchObject({ employmentType: 'OTHER' });
-    expect(locationExclusions).toEqual(mixed
-      ? { count: 1, reasons: { 'location-unverifiable': 1 } }
-      : { count: 0, reasons: {} });
+    const postalLookup = vi.spyOn(localityDirectory, 'officialLocalityPostalCode');
+    if (defect === 'empty official CAP') postalLookup.mockReturnValueOnce('');
+    try {
+      const { values, locationExclusions, excludedVacancyUrls } = await fetchSwissMedicalNetworkPublicDetails(cards, 'synthetic-clinic');
+      expect(values).toHaveLength(defect === 'none' ? 5 : 4);
+      expect(values[0]).toMatchObject({ employmentType: 'OTHER' });
+      expect(values.every(({ postalCode }) => postalCode === '4852')).toBe(true);
+      expect(locationExclusions).toEqual(defect === 'none'
+        ? { count: 0, reasons: {} }
+        : { count: 1, reasons: { 'location-unverifiable': 1 } });
+      if (defect === 'empty official CAP') {
+        expect(postalLookup).toHaveBeenCalledWith('Rothrist', 'AG');
+        expect(excludedVacancyUrls).toContain(cards[1].publicUrl);
+      }
+    } finally {
+      postalLookup.mockRestore();
+    }
   });
 
   it('normalizes embedded line breaks in official card and JobPosting titles before comparing them', async () => {

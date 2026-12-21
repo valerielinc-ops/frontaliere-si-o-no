@@ -621,8 +621,9 @@ export function parseSwissMedicalNetworkPublicPostingDetail(html, card) {
       if (!(error instanceof VacancyLocationError)) throw error;
     }
     if (!canton) throw new VacancyLocationError(card.id, 'unverifiable', { sourceLocation: addressLocality });
-    resolvedCanton = canton;
     postalCode ||= officialLocalityPostalCode(addressLocality, canton);
+    if (!postalCode) throw new VacancyLocationError(card.id, 'unverifiable', { sourceLocation: addressLocality });
+    resolvedCanton = canton;
   }
 
   return {

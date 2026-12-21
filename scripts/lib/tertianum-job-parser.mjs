@@ -375,7 +375,7 @@ export async function fetchAllTertianumJobs() {
       if (canton && region.recognized && (!region.canton || region.canton === canton)) {
         const postalCode = officialLocalityPostalCode(locality.city, canton);
         console.warn(`CRAWLER_VACANCY_POSTAL_INCONSISTENT crawler=${TERTIANUM_KEY} vacancy=${listing.jobId} location=${JSON.stringify(locality.city)} sourcePostalCode=${match.postalCode}`);
-        urlMeta = { city: locality.city, canton, postalCode };
+        if (postalCode) urlMeta = { city: locality.city, canton, postalCode };
       }
     }
     if (!urlMeta) {
