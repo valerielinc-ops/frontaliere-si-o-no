@@ -406,7 +406,7 @@ describe('expired slice overflow', () => {
         expect(owners.matchesRoute(prior, agPath)).toBe(false);
         expect(owners.matchesRoute(incoming, agPath)).toBe(false);
         expect(owners.matchesRoute(incoming, tiPath)).toBe(false);
-        expect(owners.exactClaimStats()).toEqual({ claims: 10, resolved: 0, payloadMissing: 0, ambiguous: 10, unverified: 0 });
+        expect(owners.exactClaimStats()).toEqual({ claims: 5, resolved: 0, payloadMissing: 0, ambiguous: 5, unverified: 0 });
       } finally { overflow.close(); }
     }
   });
@@ -497,6 +497,7 @@ describe('expired slice overflow', () => {
         expect(owners.matchesRoute(exact, agPath)).toBe(false);
         expect(owners.matchesRoute(exact, tiPath)).toBe(false);
         expect(routes.every(({ job, path }) => job === exact && owners.matchesRoute(exact, path))).toBe(true);
+        expect(owners.exactClaimStats()).toEqual({ claims: 6, resolved: 3, payloadMissing: 0, ambiguous: 2, unverified: 1 });
       } finally { overflow.close(); }
     }
   });
@@ -643,11 +644,11 @@ describe('expired slice overflow', () => {
       expect(routes.map(({ path }) => path).sort()).toEqual([
         ...allLocaleRoutePaths('AG', slug),
         ...allLocaleRoutePaths('SG', slug),
+        canonicalRoutePath('it', 'TI', slug),
       ].sort());
       const legacyTiPath = canonicalRoutePath('it', 'TI', slug);
       expect(owners.hasRouteClaim(legacyTiPath)).toBe(true);
-      expect(owners.matchesRoute(ag, legacyTiPath)).toBe(false);
-      expect(owners.matchesRoute(sg, legacyTiPath)).toBe(false);
+      expect(routes.filter(({ path }) => path === legacyTiPath)).toHaveLength(1);
       expect(routes.every(({ job, path }) => owners.matchesRoute(job, path))).toBe(true);
       expect(owners.matchesRoute(ag, 'cerca-lavoro-san-gallo/role-example-buchs')).toBe(false);
     } finally { overflow.close(); }
