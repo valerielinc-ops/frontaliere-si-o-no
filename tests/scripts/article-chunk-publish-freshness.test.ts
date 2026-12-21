@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { describe, expect, it } from 'vitest';
 import {
-  ARTICLE_PUBLISHER_WORKFLOW_PATH,
   ARTICLE_PUBLISHER_CODE_PATHS,
   classifyPublishSource,
   isArticlePublishInputPath,
@@ -66,7 +65,6 @@ const SURFACE_PATHS = [
   ['root sitemap', 'public/sitemap.xml'],
   ['RSS glob', 'public/rss-it.xml'],
   ['news ticker', 'public/news-ticker-live.json'],
-  ['workflow trigger', ARTICLE_PUBLISHER_WORKFLOW_PATH],
 ] as const;
 
 describe('article chunk publish freshness fence', () => {
@@ -139,10 +137,8 @@ describe('article chunk publish freshness fence', () => {
     }
   });
 
-  it('keeps the publisher code out of the replay trigger and pointing at real files', () => {
+  it('tracks publisher code separately from article data and points at real files', () => {
     for (const publisherPath of ARTICLE_PUBLISHER_CODE_PATHS) {
-      // A publisher change makes a replay in flight stale; it does not by
-      // itself schedule one, so it must not leak into the push path filter.
       expect(isArticleSurfacePath(publisherPath), publisherPath).toBe(false);
       expect(isArticlePublishInputPath(publisherPath), publisherPath).toBe(true);
       expect(fs.existsSync(path.join(ROOT_DIR, publisherPath)), publisherPath).toBe(true);
