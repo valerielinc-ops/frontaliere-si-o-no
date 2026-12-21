@@ -25,7 +25,7 @@ import worker, {
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS script module, no type declarations.
 import { selectedEntries } from '../scripts/publish-edge-files.mjs';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -274,6 +274,33 @@ describe('locale-router serves the frontaliere article sitemap from the edge ori
  * misses the table, and falls through to the same passthrough as today — the
  * behaviour the first describe block above pins.
  */
+it('keeps the retired article sitemap publisher out of GitHub Actions', () => {
+  const root = path.resolve(__dirname, '..');
+  const retired = 'sync-articles-sitemaps.yml';
+  const title = 'Sync article sitemaps, feeds and ticker from the articles API';
+  expect(existsSync(path.join(root, '.github/workflows', retired))).toBe(false);
+
+  const references = ['.github/workflows', 'scripts'].flatMap((directory) => {
+    const files = readdirSync(path.join(root, directory), { recursive: true, withFileTypes: true });
+    return files.flatMap((file) => {
+      if (!file.isFile() || !/\.(?:ya?ml|[cm]?js|[cm]?ts|sh|py)$/u.test(file.name)) return [];
+      const filename = path.join(file.parentPath, file.name);
+      const isHistoricalReporter = /^report-synced-article-(?:factuality|fabrication)\.mjs$/u.test(file.name)
+        && path.dirname(filename) === path.join(root, 'scripts/ci');
+      const referencesPublisher = readFileSync(filename, 'utf8').split('\n').some((line) => {
+        const code = line.trimStart();
+        if (/^(?:#|\/\/|\/\*|\*)/u.test(code)) return false;
+        // These two reporters retain the old identity in historical issue text.
+        if (isHistoricalReporter && /^(?:\+\s*['`]|(?:const )?workflow[: =])/u.test(code)) return false;
+        return code.includes(retired) || code.includes(title);
+      });
+      return referencesPublisher ? [path.relative(root, filename)] : [];
+    });
+  });
+
+  expect(references).toEqual([]);
+});
+
 describe('every EDGE_PUSHED_FILES route is query-string-proof', () => {
   const toml = readFileSync(
     path.resolve(__dirname, '..', 'infra', 'cloudflare-worker', 'wrangler.toml'),
