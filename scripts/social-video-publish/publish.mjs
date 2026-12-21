@@ -50,6 +50,9 @@ export async function publishVideo({
     if (mode === 'dry' && state.proof) {
       return { outcome: 'dry-already-done', evidence: state.proof.evidence, mediaId: state.mediaId };
     }
+    if (mode === 'live' && state.mode === 'live' && !state.nativePostId && adapter.resumePending) {
+      return complete(await adapter.resumePending({ ...state, checkpoint, download }));
+    }
     // Una ricevuta nativa, un invio già avviato o un record legacy
     // consentono soltanto la riconciliazione in lettura.
     if (mode !== 'live' || state.stage !== 'media-preparation' || state.nativePostId) {

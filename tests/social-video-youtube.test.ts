@@ -14,12 +14,15 @@ const manifest = {
   ledgerItems: [{ url: 'https://frontaliereticino.ch/articoli-frontaliere/tasse/' }], aiDisclosureInVideo: false,
 };
 const bytes = Buffer.from('video');
+const checkpointKey = Buffer.alloc(32, 1).toString('base64');
+const video = { sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length };
+const caption = youtubeMetadata(manifest, 'off');
 const location = 'https://www.googleapis.com/upload/youtube/v3/videos?upload_id=fixture';
 const channel = () => Response.json({ items: [{ id: YOUTUBE_CHANNEL }] });
 const insert = () => new Response(null, { headers: { location } });
 const uploaded = () => Response.json({ id: videoId, status: { containsSyntheticMedia: false } }, { status: 201 });
-const listed = () => Response.json({ items: [{ id: videoId, status: { privacyStatus: 'public', uploadStatus: 'processed' },
-  snippet: { channelId: YOUTUBE_CHANNEL, publishedAt: now.toISOString() } }] });
+const listed = (uploadStatus = 'processed') => Response.json({ items: [{ id: videoId, status: { privacyStatus: 'public', uploadStatus },
+  snippet: { ...caption.snippet, channelId: YOUTUBE_CHANNEL, publishedAt: now.toISOString() } }] });
 
 function fetchSequence(...results: Response[]) {
   return vi.fn<typeof fetch>().mockImplementation(async () => {
@@ -44,7 +47,9 @@ describe('Shorts', () => {
     expect(select({ ...raw, video: { ...raw.video, durationMs: 180_001 } })).toBeNull();
     expect(select({ ...raw, video: { ...raw.video, height: 500 } })).toBeNull();
     expect(freshManifest(`${name}.json`, raw, now, { min: 3000, max: 90_000 }, 'off')).toBeNull();
-    expect(select({ ...raw, trace: { ...raw.trace, searchKeyword: '' } })).toBeNull();
+    for (const searchKeyword of ['', 'attese\nvalico', 'lavoro<', 'a'.repeat(101), 42]) {
+      expect(select({ ...raw, trace: { ...raw.trace, searchKeyword } } as typeof raw)).toBeNull();
+    }
   });
 
   it('usa la keyword in testa e rispetta la disclosure esplicita', async () => {
@@ -63,28 +68,31 @@ describe('Shorts', () => {
 
   it('dopo un 503 interroga la stessa sessione, riprende il 308 e riconcilia l’ID', async () => {
     const fetchImpl = fetchSequence(channel(), insert(), new Response(null, { status: 503 }),
-      new Response(null, { status: 308, headers: { range: 'bytes=0-1' } }), uploaded(), listed());
+      new Response(null, { status: 308, headers: { range: 'bytes=0-1', location } }), uploaded(), listed());
     const checkpoint = vi.fn();
-    const adapter = youtubeShorts({ token: 'fixture', fetchImpl, wait: async () => {} });
-    await expect(adapter.create({ mode: 'live', bytes, caption: youtubeMetadata(manifest, 'off'), checkpoint }))
+    const adapter = youtubeShorts({ token: 'fixture', checkpointKey, fetchImpl, wait: async () => {} });
+    await expect(adapter.create({ mode: 'live', bytes, caption, checkpoint, video }))
       .resolves.toMatchObject({ nativePostId: videoId, evidence: 'api-read' });
     expect(fetchImpl.mock.calls.slice(2, 5).map(([url, init]) => [
       String(url), (init?.headers as Record<string, string>)['Content-Range'],
     ])).toEqual([[location, 'bytes 0-4/5'], [location, 'bytes */5'], [location, 'bytes 2-4/5']]);
-    expect(checkpoint.mock.calls).toEqual([[{ stage: 'publication-started' }], [
-      { nativePostId: videoId, disclosureVerified: true },
-    ]]);
+    const saved = checkpoint.mock.calls[0][0];
+    expect(saved).toMatchObject({ stage: 'youtube-upload-prepared', youtubeSession: { alg: 'aes-256-gcm' } });
+    expect(JSON.stringify(saved)).not.toContain(location);
+    expect(checkpoint.mock.calls[1]).toEqual([{ stage: 'publication-started' }, { stage: 'youtube-upload-prepared' }]);
+    expect(checkpoint.mock.calls[2][0]).toMatchObject({ nativePostId: videoId, disclosureVerified: true, youtubeSession: null });
+    expect(fetchImpl.mock.calls[3][1]?.redirect).toBe('manual');
   });
 
   it('se perde la sessione, il tentativo successivo non apre un altro insert', async () => {
-    const fetchImpl = fetchSequence(channel(), insert(), new Response(null, { status: 404 }));
-    const adapter = youtubeShorts({ token: 'fixture', fetchImpl });
+    const fetchImpl = fetchSequence(channel(), insert(), new Response(null, { status: 404 }), channel(), new Response(null, { status: 404 }));
+    const adapter = youtubeShorts({ token: 'fixture', checkpointKey, fetchImpl });
     let state: Record<string, unknown> | null = null;
     const progress = {
       read: async () => state, begin: async (fields: object) => { state = fields as Record<string, unknown>; },
       update: async (fields: object) => { state = { ...state, ...fields }; }, remove: vi.fn(),
     };
-    const record = { ...manifest, video: { sha256: 'a'.repeat(64) } };
+    const record = { ...manifest, video };
     const options = {
       platform: 'youtube', mode: 'live', adapter, progress, now, aiLabelMode: 'off',
       previousDry: { read: async () => null }, readLedger: async () => [], appendLedger: vi.fn(),
@@ -92,20 +100,63 @@ describe('Shorts', () => {
       select: async () => record, download: async () => bytes,
     };
     await expect(publishVideo(options)).rejects.toThrow('Esito upload YouTube incerto');
-    await expect(publishVideo(options)).rejects.toThrow('Ricevuta YouTube da verificare');
-    expect(fetchImpl).toHaveBeenCalledTimes(3);
+    await expect(publishVideo(options)).rejects.toThrow('Esito upload YouTube incerto');
+    expect(fetchImpl.mock.calls.map(([, init]) => init?.method)).toEqual([undefined, 'POST', 'PUT', undefined, 'PUT']);
     expect(progress.remove).not.toHaveBeenCalled();
     expect(options.reservations.release).not.toHaveBeenCalled();
+  });
+
+  it('dopo un arresto tra envelope e primo PUT riprende solo il ticket salvato e aspetta processed', async () => {
+    const initial = fetchSequence(channel(), insert());
+    const first = youtubeShorts({ token: 'fixture', checkpointKey, fetchImpl: initial });
+    let persisted: Record<string, unknown> = {};
+    const checkpoint = vi.fn(async (fields: object) => {
+      if ('youtubeSession' in fields) persisted = { ...persisted, ...fields };
+      else throw new Error('arresto simulato');
+    });
+    await expect(first.create({ mode: 'live', bytes, caption, checkpoint, video })).rejects.toThrow('arresto simulato');
+    expect(initial.mock.calls.map(([, req]) => req?.method)).toEqual([undefined, 'POST']);
+    expect(persisted.stage).toBe('youtube-upload-prepared');
+    expect(JSON.stringify(persisted)).not.toContain(location);
+
+    const later = fetchSequence(channel(), new Response(null, { status: 308, headers: { location } }), uploaded(), listed('uploaded'), listed());
+    const resumed = youtubeShorts({ token: 'fixture', checkpointKey, fetchImpl: later });
+    const save = vi.fn(async (fields: object) => { persisted = { ...persisted, ...fields }; });
+    const recover = { ...persisted, sha256: video.sha256, checkpoint: save, download: async () => bytes };
+    await expect(resumed.resumePending({ ...recover, sha256: 'b'.repeat(64) })).rejects.toThrow('Checkpoint YouTube diverso');
+    expect(later).not.toHaveBeenCalled();
+    await expect(resumed.resumePending(recover)).rejects.toThrow('Pubblicazione YouTube da riconciliare');
+    expect(later.mock.calls.slice(1, 3).map(([url, req]) => [String(url), req?.method, req?.redirect]))
+      .toEqual([[location, 'PUT', 'manual'], [location, 'PUT', 'manual']]);
+    expect(persisted).toMatchObject({ nativePostId: videoId, youtubeSession: null });
+    await expect(resumed.reconcile(persisted)).resolves.toMatchObject({ nativePostId: videoId });
+  });
+
+  it('chiave assente, record legacy e 308 di altro ticket non consentono una nuova sessione', async () => {
+    const emptyFetch = fetchSequence();
+    const checkpoint = vi.fn();
+    await expect(youtubeShorts({ token: 'fixture', fetchImpl: emptyFetch }).create({ mode: 'live', bytes, caption, checkpoint, video }))
+      .rejects.toThrow();
+    await expect(youtubeShorts({ token: 'fixture', checkpointKey, fetchImpl: emptyFetch })
+      .resumePending({ stage: 'publication-started', sha256: video.sha256, checkpoint, download: async () => bytes }))
+      .rejects.toThrow('Checkpoint YouTube non riprendibile');
+    expect(emptyFetch).not.toHaveBeenCalled();
+    const other = fetchSequence(channel(), insert(), new Response(null, {
+      status: 308, headers: { location: location.replace('fixture', 'altro') },
+    }));
+    await expect(youtubeShorts({ token: 'fixture', checkpointKey, fetchImpl: other })
+      .create({ mode: 'live', bytes, caption, checkpoint, video })).rejects.toThrow('Sessione YouTube diversa');
+    expect(other.mock.calls.map(([, req]) => req?.method)).toEqual([undefined, 'POST', 'PUT']);
   });
 
   it('rifiuta la sessione fuori host e l’identità Google sbagliata', async () => {
     const caption = youtubeMetadata(manifest, 'off');
     const checkpoint = vi.fn();
     const badLocation = fetchSequence(channel(), new Response(null, { headers: { location: 'https://example.com/' } }));
-    await expect(youtubeShorts({ token: 'fixture', fetchImpl: badLocation }).create({ mode: 'live', bytes, caption, checkpoint }))
+    await expect(youtubeShorts({ token: 'fixture', checkpointKey, fetchImpl: badLocation }).create({ mode: 'live', bytes, caption, checkpoint, video }))
       .rejects.toThrow('Sessione YouTube non valida');
     const wrongChannel = fetchSequence(Response.json({ items: [{ id: 'altro' }] }));
-    await expect(youtubeShorts({ token: 'fixture', fetchImpl: wrongChannel }).create({ mode: 'live', bytes, caption, checkpoint }))
+    await expect(youtubeShorts({ token: 'fixture', checkpointKey, fetchImpl: wrongChannel }).create({ mode: 'live', bytes, caption, checkpoint, video }))
       .rejects.toThrow('Canale YouTube diverso');
     expect(badLocation).toHaveBeenCalledTimes(2);
     expect(wrongChannel).toHaveBeenCalledTimes(1);

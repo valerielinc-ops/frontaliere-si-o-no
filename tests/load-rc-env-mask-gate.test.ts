@@ -191,8 +191,8 @@ describe('social credentials scoped by namespace', () => {
         globalThis.fetch = async (url) => {
           const server = String(url).includes('namespaces/firebase-server');
           const parameters = server
-            ? { SERVER_THREADS_APP_SECRET: { defaultValue: { value: 'server-only-value' } }, SERVER_YOUTUBE_REFRESH_TOKEN: { conditionalValues: { hidden: { value: 'conditional-value' } } } }
-            : { WORKFLOW_API_KEY: { defaultValue: { value: 'workflow-test-value' } }, SERVER_THREADS_APP_SECRET: { defaultValue: { value: 'client-wrong-value' } }, SERVER_YOUTUBE_REFRESH_TOKEN: { defaultValue: { value: 'client-wrong-token' } } };
+            ? { SERVER_THREADS_APP_SECRET: { defaultValue: { value: 'server-only-value' } }, SERVER_YOUTUBE_REFRESH_TOKEN: { conditionalValues: { hidden: { value: 'conditional-value' } } }, SERVER_YOUTUBE_UPLOAD_CHECKPOINT_KEY: { defaultValue: { value: 'server-checkpoint-fixture' } } }
+            : { WORKFLOW_API_KEY: { defaultValue: { value: 'workflow-test-value' } }, SERVER_THREADS_APP_SECRET: { defaultValue: { value: 'client-wrong-value' } }, SERVER_YOUTUBE_REFRESH_TOKEN: { defaultValue: { value: 'client-wrong-token' } }, SERVER_YOUTUBE_UPLOAD_CHECKPOINT_KEY: { defaultValue: { value: 'client-wrong-key' } } };
           return new Response(JSON.stringify({ parameters }), { status: 200 });
         };
       `);
@@ -202,11 +202,12 @@ describe('social credentials scoped by namespace', () => {
       });
       expect(run([]).status).toBe(0);
       expect(fs.existsSync(githubEnv)).toBe(false);
-      const result = run(['--only-env=WORKFLOW_API_KEY,SERVER_THREADS_APP_SECRET,SERVER_YOUTUBE_REFRESH_TOKEN']);
+      const result = run(['--only-env=WORKFLOW_API_KEY,SERVER_THREADS_APP_SECRET,SERVER_YOUTUBE_REFRESH_TOKEN,SERVER_YOUTUBE_UPLOAD_CHECKPOINT_KEY']);
       expect(result.status, result.stderr).toBe(0);
       const content = fs.readFileSync(githubEnv, 'utf8');
       expect(content).toContain('WORKFLOW_API_KEY=workflow-test-value');
       expect(content).toContain('SERVER_THREADS_APP_SECRET=server-only-value');
+      expect(content).toContain('SERVER_YOUTUBE_UPLOAD_CHECKPOINT_KEY=server-checkpoint-fixture');
       expect(content).not.toContain('client-wrong');
       expect(content).not.toContain('conditional-value');
     } finally {
