@@ -1,7 +1,7 @@
 {
   "key": "barry-callebaut",
   "label": "Barry Callebaut",
-  "generatedAt": "2026-12-21T10:46:22.520Z",
+  "generatedAt": "2026-12-21T23:07:20.383Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 5440,
-  "avgDurationMs": 5440,
+  "durationMs": 6718,
+  "avgDurationMs": 6718,
   "durationHistory": [
-    5440
+    6718
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://jobs.barry-callebaut.com/job/Zurich-Director%2C-Group-Accounting-&-Reporting-Accounting-Policies-8005/1430935500/",
       "source": "Barry Callebaut Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:46:18.321Z",
+      "crawledAt": "2026-12-21T23:07:14.810Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -54,11 +54,6 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.barry-callebaut.com/job/Zurich-Director%2C-Group-Accounting-&-Reporting-Accounting-Policies-8005/1430935500/",
       "firstSeenAt": "2026-09-18T23:21:12.084Z",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "director-group-accounting-reporting-accounting-policies-barry-callebaut-ch": "ZH"
-        }
-      },
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -66,7 +61,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T10:46:18.321Z",
+      "validThrough": "2027-01-20T23:07:14.810Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -88,7 +83,7 @@
       "url": "https://jobs.barry-callebaut.com/job/Zurich-Senior-Legal-Counsel-8005/1441744700/",
       "source": "Barry Callebaut Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:46:18.320Z",
+      "crawledAt": "2026-12-21T23:07:14.808Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -111,7 +106,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T10:46:18.320Z",
+      "validThrough": "2027-01-20T23:07:14.808Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -133,7 +128,7 @@
       "url": "https://jobs.barry-callebaut.com/job/Zurich-Head-of-ESG-8005/1459459000/",
       "source": "Barry Callebaut Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:46:18.318Z",
+      "crawledAt": "2026-12-21T23:07:14.805Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -156,7 +151,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:46:18.318Z",
+      "validThrough": "2027-03-19T23:07:14.805Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -178,7 +173,7 @@
       "url": "https://jobs.barry-callebaut.com/job/Zurich-Cocoa-Derivatives-Trader-8005/1428373800/",
       "source": "Barry Callebaut Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:46:18.313Z",
+      "crawledAt": "2026-12-21T23:07:14.796Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -201,7 +196,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T10:46:18.313Z",
+      "validThrough": "2027-01-20T23:07:14.796Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -212,5 +207,5 @@
       }
     }
   ],
-  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
+  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
 }
