@@ -4,6 +4,7 @@ import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
 import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 import type { ExpiredJobSlugs } from './expiredSlugVariants';
+import type { JobInput } from './jobPostingSchema';
 
 export type ExpiredArchiveRecord = ExpiredJobSlugs & {
   title?: string;
@@ -21,10 +22,18 @@ export type ExpiredArchiveRecord = ExpiredJobSlugs & {
 };
 
 /** Payload shape carried by the archive owner index and exact-route sweep. */
-export type ExpiredArchiveRecordWithIdentity = ExpiredArchiveRecord & {
+export type ExpiredArchiveRecordWithIdentity = ExpiredArchiveRecord & Partial<JobInput> & {
   id?: string;
   url?: string;
   sourceIdentity?: string;
+  currency?: string | null;
+  employerAttribution?: 'verified' | 'unverified';
+  requirements?: unknown[] | null;
+  requirementsByLocale?: Record<string, unknown> | null;
+  baseSalary?: {
+    currency?: string | null;
+    value?: { minValue?: number | null; maxValue?: number | null; currency?: string | null } | null;
+  } | null;
 };
 
 export function expiredSlugRank(job: ExpiredJobSlugs, slug: string, locale?: string): number {
