@@ -1,7 +1,7 @@
 {
   "crawlerKey": "anker-swiss",
-  "assembledAt": "2026-12-20T21:41:00.219Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T10:33:06.063Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "anker-swiss-bb4e3b0a07ec",
@@ -35,7 +35,7 @@
       "url": "https://anker-swiss.ch/stellen/recyclist-1635362/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.310Z",
+      "crawledAt": "2026-12-21T10:31:57.798Z",
       "addressLocality": "Greng",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.310Z",
+      "validThrough": "2027-02-21T10:31:57.798Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://anker-swiss.ch/stellen/wirtschaftsinformatiker-1635371/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.309Z",
+      "crawledAt": "2026-12-21T10:31:57.797Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.309Z",
+      "validThrough": "2027-02-21T10:31:57.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://anker-swiss.ch/stellen/bauleiter-hochbau-1635387/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.308Z",
+      "crawledAt": "2026-12-21T10:31:57.797Z",
       "addressLocality": "Zofingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -252,7 +252,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.308Z",
+      "validThrough": "2027-02-21T10:31:57.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -287,7 +287,7 @@
       "url": "https://anker-swiss.ch/stellen/logistiker-1635569/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T21:38:52.307Z",
+      "crawledAt": "2026-12-21T10:31:57.796Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -347,7 +347,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-21T21:38:52.307Z",
+      "validThrough": "2027-02-22T10:31:57.796Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -382,7 +382,7 @@
       "url": "https://anker-swiss.ch/stellen/zimmermann-1636574/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.306Z",
+      "crawledAt": "2026-12-21T10:31:57.795Z",
       "addressLocality": "Trub",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -416,7 +416,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.306Z",
+      "validThrough": "2027-02-22T10:31:57.795Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-21T21:43:48.404Z",
       "previousSlugsByLocale": {
@@ -463,7 +463,7 @@
       "url": "https://anker-swiss.ch/stellen/maurer-1636686/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.305Z",
+      "crawledAt": "2026-12-21T10:31:57.794Z",
       "addressLocality": "Lyss",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -498,7 +498,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.305Z",
+      "validThrough": "2027-02-22T10:31:57.794Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -533,7 +533,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbauer-1637143/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.304Z",
+      "crawledAt": "2026-12-21T10:31:57.794Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -582,7 +582,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.304Z",
+      "validThrough": "2027-02-22T10:31:57.794Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -617,7 +617,7 @@
       "url": "https://anker-swiss.ch/stellen/schreiner-1637511/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.301Z",
+      "crawledAt": "2026-12-21T10:31:57.791Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -666,7 +666,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.301Z",
+      "validThrough": "2027-02-22T10:31:57.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -701,7 +701,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbauer-1637385/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.301Z",
+      "crawledAt": "2026-12-21T10:31:57.792Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -755,7 +755,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.301Z",
+      "validThrough": "2027-02-22T10:31:57.792Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -790,7 +790,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbauer-1637658/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.300Z",
+      "crawledAt": "2026-12-21T10:31:57.791Z",
       "addressLocality": "Biglen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -825,7 +825,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.300Z",
+      "validThrough": "2027-02-22T10:31:57.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -860,7 +860,7 @@
       "url": "https://anker-swiss.ch/stellen/flachdachbauer-1639004/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.299Z",
+      "crawledAt": "2026-12-21T10:31:57.790Z",
       "addressLocality": "Hünenberg",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -909,7 +909,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.299Z",
+      "validThrough": "2027-02-22T10:31:57.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -944,7 +944,7 @@
       "url": "https://anker-swiss.ch/stellen/maurer-1639194/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.298Z",
+      "crawledAt": "2026-12-21T10:31:57.789Z",
       "addressLocality": "Küsnacht ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -987,7 +987,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.298Z",
+      "validThrough": "2027-02-22T10:31:57.789Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1022,7 +1022,7 @@
       "url": "https://anker-swiss.ch/stellen/dachdecker-1639257/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.297Z",
+      "crawledAt": "2026-12-21T10:31:57.788Z",
       "addressLocality": "Hünenberg",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1071,7 +1071,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.297Z",
+      "validThrough": "2027-02-22T10:31:57.788Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1106,7 +1106,7 @@
       "url": "https://anker-swiss.ch/stellen/elektroinstallateur-1639430/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.296Z",
+      "crawledAt": "2026-12-21T10:31:57.788Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1156,7 +1156,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.296Z",
+      "validThrough": "2027-02-22T10:31:57.788Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1191,7 +1191,7 @@
       "url": "https://anker-swiss.ch/stellen/elektroinstallateur-1639776/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.295Z",
+      "crawledAt": "2026-12-21T10:31:57.787Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1236,7 +1236,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.295Z",
+      "validThrough": "2027-02-22T10:31:57.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1271,7 +1271,7 @@
       "url": "https://anker-swiss.ch/stellen/heizungsinstallateur-1640085/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.294Z",
+      "crawledAt": "2026-12-21T10:31:57.786Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1320,7 +1320,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.294Z",
+      "validThrough": "2027-02-22T10:31:57.786Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1355,7 +1355,7 @@
       "url": "https://anker-swiss.ch/stellen/sanitaerinstallateur-1641842/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.293Z",
+      "crawledAt": "2026-12-21T10:31:57.786Z",
       "addressLocality": "Hintermoos",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1404,7 +1404,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.293Z",
+      "validThrough": "2027-02-22T10:31:57.786Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1439,7 +1439,7 @@
       "url": "https://anker-swiss.ch/stellen/heizungsinstallateur-1642001/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.292Z",
+      "crawledAt": "2026-12-21T10:31:57.785Z",
       "addressLocality": "Hintermoos",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1488,7 +1488,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:38:52.292Z",
+      "validThrough": "2027-02-22T10:31:57.785Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1523,7 +1523,7 @@
       "url": "https://anker-swiss.ch/stellen/schreiner-1642168/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.291Z",
+      "crawledAt": "2026-12-21T10:31:57.784Z",
       "addressLocality": "Kriessern",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1569,7 +1569,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.291Z",
+      "validThrough": "2027-02-22T10:31:57.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1604,7 +1604,7 @@
       "url": "https://anker-swiss.ch/stellen/kaufmann-1642642/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.290Z",
+      "crawledAt": "2026-12-21T10:31:57.784Z",
       "addressLocality": "Gümligen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1639,7 +1639,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.290Z",
+      "validThrough": "2027-02-22T10:31:57.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1674,7 +1674,7 @@
       "url": "https://anker-swiss.ch/stellen/schreiner-1642847/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.289Z",
+      "crawledAt": "2026-12-21T10:31:57.783Z",
       "addressLocality": "Gümligen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1736,7 +1736,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.289Z",
+      "validThrough": "2027-02-22T10:31:57.783Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1771,7 +1771,7 @@
       "url": "https://anker-swiss.ch/stellen/projektleiter-schreinerei-1643098/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.288Z",
+      "crawledAt": "2026-12-21T10:31:57.783Z",
       "addressLocality": "Gümligen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1822,7 +1822,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.288Z",
+      "validThrough": "2027-02-22T10:31:57.783Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1857,7 +1857,7 @@
       "url": "https://anker-swiss.ch/stellen/dachdecker-1643517/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.287Z",
+      "crawledAt": "2026-12-21T10:31:57.782Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1892,7 +1892,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.287Z",
+      "validThrough": "2027-02-23T10:31:57.782Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1927,7 +1927,7 @@
       "url": "https://anker-swiss.ch/stellen/spengler-1643765/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.286Z",
+      "crawledAt": "2026-12-21T10:31:57.781Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1962,7 +1962,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.286Z",
+      "validThrough": "2027-02-23T10:31:57.781Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1997,7 +1997,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbauer-1643785/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.285Z",
+      "crawledAt": "2026-12-21T10:31:57.780Z",
       "addressLocality": "Rothenburg",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2032,7 +2032,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.285Z",
+      "validThrough": "2027-02-23T10:31:57.780Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2067,7 +2067,7 @@
       "url": "https://anker-swiss.ch/stellen/spengler-1644189/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.284Z",
+      "crawledAt": "2026-12-21T10:31:57.779Z",
       "addressLocality": "Wittenbach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2102,7 +2102,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.284Z",
+      "validThrough": "2027-02-23T10:31:57.779Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2137,7 +2137,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbau-projektleiter-1644229/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.283Z",
+      "crawledAt": "2026-12-21T10:31:57.778Z",
       "addressLocality": "Lausen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2182,7 +2182,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.283Z",
+      "validThrough": "2027-02-23T10:31:57.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2217,7 +2217,7 @@
       "url": "https://anker-swiss.ch/stellen/boden-parkettleger-1644252/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.282Z",
+      "crawledAt": "2026-12-21T10:31:57.776Z",
       "addressLocality": "Inwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2266,7 +2266,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.282Z",
+      "validThrough": "2027-02-23T10:31:57.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2301,7 +2301,7 @@
       "url": "https://anker-swiss.ch/stellen/spengler-1644391/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.281Z",
+      "crawledAt": "2026-12-21T10:31:57.775Z",
       "addressLocality": "Degersheim",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2336,7 +2336,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.281Z",
+      "validThrough": "2027-02-23T10:31:57.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2371,7 +2371,7 @@
       "url": "https://anker-swiss.ch/stellen/spengler-1644434/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.280Z",
+      "crawledAt": "2026-12-21T10:31:57.774Z",
       "addressLocality": "Thal",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2406,7 +2406,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.280Z",
+      "validThrough": "2027-02-23T10:31:57.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2441,7 +2441,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbauer-1644531/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.279Z",
+      "crawledAt": "2026-12-21T10:31:57.774Z",
       "addressLocality": "Neuenhof",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2495,7 +2495,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.279Z",
+      "validThrough": "2027-02-23T10:31:57.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2530,7 +2530,7 @@
       "url": "https://anker-swiss.ch/stellen/flachdachbauer-1644982/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.278Z",
+      "crawledAt": "2026-12-21T10:31:57.773Z",
       "addressLocality": "Widnau",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2579,7 +2579,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.278Z",
+      "validThrough": "2027-02-23T10:31:57.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2614,7 +2614,7 @@
       "url": "https://anker-swiss.ch/stellen/heizungsinstallateur-1645079/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.277Z",
+      "crawledAt": "2026-12-21T10:31:57.772Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2668,7 +2668,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:38:52.277Z",
+      "validThrough": "2027-02-23T10:31:57.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2703,7 +2703,7 @@
       "url": "https://anker-swiss.ch/stellen/reinigungsangestellter-1645303/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.276Z",
+      "crawledAt": "2026-12-21T10:31:57.771Z",
       "addressLocality": "Wahlen b",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2752,7 +2752,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:38:52.276Z",
+      "validThrough": "2027-02-23T10:31:57.771Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2787,7 +2787,7 @@
       "url": "https://anker-swiss.ch/stellen/sanitaerinstallateur-1646176/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.275Z",
+      "crawledAt": "2026-12-21T10:31:57.770Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2836,7 +2836,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:38:52.275Z",
+      "validThrough": "2027-02-23T10:31:57.770Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2871,7 +2871,7 @@
       "url": "https://anker-swiss.ch/stellen/zimmermann-1646546/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.274Z",
+      "crawledAt": "2026-12-21T10:31:57.770Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2905,7 +2905,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:38:52.274Z",
+      "validThrough": "2027-02-24T10:31:57.770Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-21T21:43:48.403Z",
       "previousSlugsByLocale": {
@@ -2952,7 +2952,7 @@
       "url": "https://anker-swiss.ch/stellen/gebaeudetechnikplaner-heizung-1647043/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.273Z",
+      "crawledAt": "2026-12-21T10:31:57.769Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3001,7 +3001,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:38:52.273Z",
+      "validThrough": "2027-02-24T10:31:57.769Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3036,7 +3036,7 @@
       "url": "https://anker-swiss.ch/stellen/heizungsinstallateur-1646558/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.272Z",
+      "crawledAt": "2026-12-21T10:31:57.769Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3085,7 +3085,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:38:52.272Z",
+      "validThrough": "2027-02-24T10:31:57.769Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3120,7 +3120,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbauer-1646721/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.271Z",
+      "crawledAt": "2026-12-21T10:31:57.768Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3155,7 +3155,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:38:52.271Z",
+      "validThrough": "2027-02-24T10:31:57.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3190,7 +3190,7 @@
       "url": "https://anker-swiss.ch/stellen/holzbau-polier-1647196/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.270Z",
+      "crawledAt": "2026-12-21T10:31:57.768Z",
       "addressLocality": "Schmitten FR",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3239,7 +3239,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:38:52.270Z",
+      "validThrough": "2027-02-24T10:31:57.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3274,7 +3274,7 @@
       "url": "https://anker-swiss.ch/stellen/holzbau-baufuehrer-1647200/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.269Z",
+      "crawledAt": "2026-12-21T10:31:57.767Z",
       "addressLocality": "Schmitten FR",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3323,7 +3323,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:38:52.269Z",
+      "validThrough": "2027-02-24T10:31:57.767Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3358,7 +3358,7 @@
       "url": "https://anker-swiss.ch/stellen/technischer-zeichner-1647227/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.267Z",
+      "crawledAt": "2026-12-21T10:31:57.766Z",
       "addressLocality": "Gümligen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3409,7 +3409,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:38:52.267Z",
+      "validThrough": "2027-02-24T10:31:57.766Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3444,7 +3444,7 @@
       "url": "https://anker-swiss.ch/stellen/schaler-1647248/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.266Z",
+      "crawledAt": "2026-12-21T10:31:57.765Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -3479,7 +3479,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:38:52.266Z",
+      "validThrough": "2027-02-24T10:31:57.765Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3514,7 +3514,7 @@
       "url": "https://anker-swiss.ch/stellen/plattenleger-1647252/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.265Z",
+      "crawledAt": "2026-12-21T10:31:57.765Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -3549,7 +3549,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:38:52.265Z",
+      "validThrough": "2027-02-24T10:31:57.765Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3584,7 +3584,7 @@
       "url": "https://anker-swiss.ch/stellen/schreiner-1647397/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.264Z",
+      "crawledAt": "2026-12-21T10:31:57.764Z",
       "addressLocality": "Dieterswil",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3619,7 +3619,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:38:52.264Z",
+      "validThrough": "2027-02-24T10:31:57.764Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3654,7 +3654,7 @@
       "url": "https://anker-swiss.ch/stellen/dachdecker-1647598/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.263Z",
+      "crawledAt": "2026-12-21T10:31:57.764Z",
       "addressLocality": "Erstfeld",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -3708,7 +3708,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:38:52.263Z",
+      "validThrough": "2027-02-24T10:31:57.764Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3743,7 +3743,7 @@
       "url": "https://anker-swiss.ch/stellen/metall-und-fassadenbautechniker-1647608/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.262Z",
+      "crawledAt": "2026-12-21T10:31:57.763Z",
       "addressLocality": "Hermetschwil-Staffeln",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3794,7 +3794,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:38:52.262Z",
+      "validThrough": "2027-02-24T10:31:57.763Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3829,7 +3829,7 @@
       "url": "https://anker-swiss.ch/stellen/boden-parkettleger-1647629/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.261Z",
+      "crawledAt": "2026-12-21T10:31:57.762Z",
       "addressLocality": "Steinach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -3872,7 +3872,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:38:52.261Z",
+      "validThrough": "2027-02-24T10:31:57.762Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3907,7 +3907,7 @@
       "url": "https://anker-swiss.ch/stellen/heizungsinstallateur-1647729/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.260Z",
+      "crawledAt": "2026-12-21T10:31:57.762Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3961,7 +3961,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:38:52.260Z",
+      "validThrough": "2027-02-24T10:31:57.762Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3996,7 +3996,7 @@
       "url": "https://anker-swiss.ch/stellen/schaler-1647865/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.259Z",
+      "crawledAt": "2026-12-21T10:31:57.761Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4045,7 +4045,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:38:52.259Z",
+      "validThrough": "2027-02-24T10:31:57.761Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4080,7 +4080,7 @@
       "url": "https://anker-swiss.ch/stellen/gaertner-1649762/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.258Z",
+      "crawledAt": "2026-12-21T10:31:57.761Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4137,7 +4137,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:38:52.258Z",
+      "validThrough": "2027-02-25T10:31:57.761Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4172,7 +4172,7 @@
       "url": "https://anker-swiss.ch/stellen/gaertner-1649766/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.257Z",
+      "crawledAt": "2026-12-21T10:31:57.760Z",
       "addressLocality": "Selzach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -4221,7 +4221,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:38:52.257Z",
+      "validThrough": "2027-02-25T10:31:57.760Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4256,7 +4256,7 @@
       "url": "https://anker-swiss.ch/stellen/gaertner-1649768/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.256Z",
+      "crawledAt": "2026-12-21T10:31:57.760Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4310,7 +4310,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:38:52.256Z",
+      "validThrough": "2027-02-25T10:31:57.760Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4345,7 +4345,7 @@
       "url": "https://anker-swiss.ch/stellen/gaertner-1649770/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.254Z",
+      "crawledAt": "2026-12-21T10:31:57.759Z",
       "addressLocality": "Interlaken",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4394,7 +4394,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:38:52.254Z",
+      "validThrough": "2027-02-25T10:31:57.759Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4429,7 +4429,7 @@
       "url": "https://anker-swiss.ch/stellen/gipser-trockenbauer-1649964/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.253Z",
+      "crawledAt": "2026-12-21T10:31:57.759Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4486,7 +4486,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.253Z",
+      "validThrough": "2027-02-26T10:31:57.759Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4521,7 +4521,7 @@
       "url": "https://anker-swiss.ch/stellen/schreiner-1651017/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.252Z",
+      "crawledAt": "2026-12-21T10:31:57.758Z",
       "addressLocality": "Hünenberg",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -4567,7 +4567,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.252Z",
+      "validThrough": "2027-02-26T10:31:57.758Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4602,7 +4602,7 @@
       "url": "https://anker-swiss.ch/stellen/gaertner-1651641/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.251Z",
+      "crawledAt": "2026-12-21T10:31:57.758Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4659,7 +4659,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.251Z",
+      "validThrough": "2027-02-26T10:31:57.758Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4694,7 +4694,7 @@
       "url": "https://anker-swiss.ch/stellen/elektroinstallateur-1651652/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.250Z",
+      "crawledAt": "2026-12-21T10:31:57.757Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4745,16 +4745,16 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.250Z",
+      "validThrough": "2027-02-26T10:31:57.757Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "anker-swiss-622330adf218",
       "slug": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern",
       "slugByLocale": {
-        "de": "elektroinstallateur-100-anker-swiss-ticino-ag-bern-622330ad",
         "it": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern",
         "en": "electrical-installer-100-anker-swiss-ticino-ag-bern-622330ad",
+        "de": "elektroinstallateur-100-anker-swiss-ticino-ag-bern-622330ad",
         "fr": "installateur-electrique-100-anker-swiss-ticino-ag-bern-622330ad"
       },
       "slugDisambiguator": "622330ad",
@@ -4780,7 +4780,7 @@
       "url": "https://anker-swiss.ch/stellen/elektroinstallateur-1651676/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.249Z",
+      "crawledAt": "2026-12-21T10:31:57.757Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4799,9 +4799,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://anker-swiss.ch/stellen/elektroinstallateur-1651676/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-bc124d31",
@@ -4841,7 +4839,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.249Z",
+      "validThrough": "2027-02-26T10:31:57.757Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-09T21:24:34.908Z"
     },
@@ -4877,7 +4875,7 @@
       "url": "https://anker-swiss.ch/stellen/schreiner-1651682/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.248Z",
+      "crawledAt": "2026-12-21T10:31:57.756Z",
       "addressLocality": "Büron",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4912,7 +4910,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.248Z",
+      "validThrough": "2027-02-26T10:31:57.756Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4947,7 +4945,7 @@
       "url": "https://anker-swiss.ch/stellen/maler-1651793/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.247Z",
+      "crawledAt": "2026-12-21T10:31:57.755Z",
       "addressLocality": "Horw",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4996,7 +4994,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.247Z",
+      "validThrough": "2027-02-26T10:31:57.755Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5031,7 +5029,7 @@
       "url": "https://anker-swiss.ch/stellen/montage-elektriker-1652689/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.246Z",
+      "crawledAt": "2026-12-21T10:31:57.755Z",
       "addressLocality": "Wabern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5080,7 +5078,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.246Z",
+      "validThrough": "2027-02-26T10:31:57.755Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5115,7 +5113,7 @@
       "url": "https://anker-swiss.ch/stellen/montage-elektriker-1652691/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.245Z",
+      "crawledAt": "2026-12-21T10:31:57.754Z",
       "addressLocality": "Langnau im Emmental",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5164,7 +5162,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.245Z",
+      "validThrough": "2027-02-26T10:31:57.754Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5199,7 +5197,7 @@
       "url": "https://anker-swiss.ch/stellen/montage-elektriker-1652693/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.244Z",
+      "crawledAt": "2026-12-21T10:31:57.751Z",
       "addressLocality": "Uetendorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5248,7 +5246,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.244Z",
+      "validThrough": "2027-02-26T10:31:57.751Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5283,7 +5281,7 @@
       "url": "https://anker-swiss.ch/stellen/elektroinstallateur-1652700/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.243Z",
+      "crawledAt": "2026-12-21T10:31:57.751Z",
       "addressLocality": "Wilderswil",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5332,7 +5330,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.243Z",
+      "validThrough": "2027-02-26T10:31:57.751Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5367,7 +5365,7 @@
       "url": "https://anker-swiss.ch/stellen/elektroinstallateur-1652711/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.242Z",
+      "crawledAt": "2026-12-21T10:31:57.750Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -5410,7 +5408,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.242Z",
+      "validThrough": "2027-02-26T10:31:57.750Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5445,7 +5443,7 @@
       "url": "https://anker-swiss.ch/stellen/maurer-1652715/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.238Z",
+      "crawledAt": "2026-12-21T10:31:57.749Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5488,7 +5486,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.238Z",
+      "validThrough": "2027-02-26T10:31:57.749Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5523,7 +5521,7 @@
       "url": "https://anker-swiss.ch/stellen/bauarbeiter-bauhauptgewerbe-1652717/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.237Z",
+      "crawledAt": "2026-12-21T10:31:57.749Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5572,7 +5570,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.237Z",
+      "validThrough": "2027-02-26T10:31:57.749Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5607,7 +5605,7 @@
       "url": "https://anker-swiss.ch/stellen/maurer-1652718/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.236Z",
+      "crawledAt": "2026-12-21T10:31:57.747Z",
       "addressLocality": "Zuchwil",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -5642,7 +5640,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.236Z",
+      "validThrough": "2027-02-26T10:31:57.747Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5677,7 +5675,7 @@
       "url": "https://anker-swiss.ch/stellen/plattenleger-1652719/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.235Z",
+      "crawledAt": "2026-12-21T10:31:57.747Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5726,7 +5724,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:38:52.235Z",
+      "validThrough": "2027-02-26T10:31:57.747Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5761,7 +5759,7 @@
       "url": "https://anker-swiss.ch/stellen/maler-1619668/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.234Z",
+      "crawledAt": "2026-12-21T10:31:57.746Z",
       "addressLocality": "Schmitten FR",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5810,7 +5808,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T21:38:52.234Z",
+      "validThrough": "2027-02-26T10:31:57.746Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5845,7 +5843,7 @@
       "url": "https://anker-swiss.ch/stellen/maler-1624246/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.231Z",
+      "crawledAt": "2026-12-21T10:31:57.745Z",
       "addressLocality": "Thörishaus",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5907,7 +5905,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T21:38:52.231Z",
+      "validThrough": "2027-02-26T10:31:57.745Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5942,7 +5940,7 @@
       "url": "https://anker-swiss.ch/stellen/geologe-1652831/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.230Z",
+      "crawledAt": "2026-12-21T10:31:57.744Z",
       "addressLocality": "Kerzers",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5991,7 +5989,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:38:52.230Z",
+      "validThrough": "2027-02-28T10:31:57.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6026,7 +6024,7 @@
       "url": "https://anker-swiss.ch/stellen/projektleiter-schreinerei-1652848/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.227Z",
+      "crawledAt": "2026-12-21T10:31:57.741Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6080,7 +6078,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:38:52.227Z",
+      "validThrough": "2027-02-28T10:31:57.741Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6115,7 +6113,7 @@
       "url": "https://anker-swiss.ch/stellen/bauprojektleiter-1652857/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.226Z",
+      "crawledAt": "2026-12-21T10:31:57.740Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6164,7 +6162,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:38:52.226Z",
+      "validThrough": "2027-02-28T10:31:57.740Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6199,7 +6197,7 @@
       "url": "https://anker-swiss.ch/stellen/kaufmann-1652903/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.225Z",
+      "crawledAt": "2026-12-21T10:31:57.739Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6248,7 +6246,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:38:52.225Z",
+      "validThrough": "2027-02-28T10:31:57.739Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6283,7 +6281,7 @@
       "url": "https://anker-swiss.ch/stellen/bestuecker-elektrobranche-1653139/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T21:38:52.224Z",
+      "crawledAt": "2026-12-21T10:31:57.738Z",
       "addressLocality": "S",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -6332,7 +6330,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:38:52.224Z",
+      "validThrough": "2027-03-01T10:31:57.738Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6367,7 +6365,7 @@
       "url": "https://anker-swiss.ch/stellen/schaler-1653473/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.222Z",
+      "crawledAt": "2026-12-21T10:31:57.737Z",
       "addressLocality": "Geuensee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -6426,7 +6424,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:38:52.222Z",
+      "validThrough": "2027-03-01T10:31:57.737Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6461,7 +6459,7 @@
       "url": "https://anker-swiss.ch/stellen/einkaufsfachmann-1654492/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.221Z",
+      "crawledAt": "2026-12-21T10:31:57.736Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -6510,7 +6508,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:38:52.221Z",
+      "validThrough": "2027-03-01T10:31:57.736Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6545,7 +6543,7 @@
       "url": "https://anker-swiss.ch/stellen/maler-1654554/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.220Z",
+      "crawledAt": "2026-12-21T10:31:57.735Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6594,7 +6592,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.220Z",
+      "validThrough": "2027-03-01T10:31:57.735Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6629,7 +6627,7 @@
       "url": "https://anker-swiss.ch/stellen/maler-1654759/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.219Z",
+      "crawledAt": "2026-12-21T10:31:57.734Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6678,7 +6676,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.219Z",
+      "validThrough": "2027-03-01T10:31:57.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6713,7 +6711,7 @@
       "url": "https://anker-swiss.ch/stellen/maler-1654763/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.218Z",
+      "crawledAt": "2026-12-21T10:31:57.734Z",
       "addressLocality": "Schüpfen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6762,7 +6760,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.218Z",
+      "validThrough": "2027-03-01T10:31:57.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6797,7 +6795,7 @@
       "url": "https://anker-swiss.ch/stellen/maler-1654766/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.217Z",
+      "crawledAt": "2026-12-21T10:31:57.733Z",
       "addressLocality": "Neuenegg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6846,7 +6844,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.217Z",
+      "validThrough": "2027-03-01T10:31:57.733Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6881,7 +6879,7 @@
       "url": "https://anker-swiss.ch/stellen/maler-1654769/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.216Z",
+      "crawledAt": "2026-12-21T10:31:57.732Z",
       "addressLocality": "Lyss",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6930,7 +6928,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.216Z",
+      "validThrough": "2027-03-01T10:31:57.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6965,7 +6963,7 @@
       "url": "https://anker-swiss.ch/stellen/maler-1654773/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.215Z",
+      "crawledAt": "2026-12-21T10:31:57.731Z",
       "addressLocality": "Mirchel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -7014,7 +7012,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.215Z",
+      "validThrough": "2027-03-01T10:31:57.731Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7049,7 +7047,7 @@
       "url": "https://anker-swiss.ch/stellen/maler-1654771/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.215Z",
+      "crawledAt": "2026-12-21T10:31:57.732Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -7098,7 +7096,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.215Z",
+      "validThrough": "2027-03-01T10:31:57.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7133,7 +7131,7 @@
       "url": "https://anker-swiss.ch/stellen/maler-1654779/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.214Z",
+      "crawledAt": "2026-12-21T10:31:57.730Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -7182,7 +7180,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.214Z",
+      "validThrough": "2027-03-01T10:31:57.730Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7217,7 +7215,7 @@
       "url": "https://anker-swiss.ch/stellen/maler-1654785/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.213Z",
+      "crawledAt": "2026-12-21T10:31:57.730Z",
       "addressLocality": "Interlaken",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -7266,7 +7264,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.213Z",
+      "validThrough": "2027-03-01T10:31:57.730Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7301,7 +7299,7 @@
       "url": "https://anker-swiss.ch/stellen/gipser-trockenbauer-1654829/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.212Z",
+      "crawledAt": "2026-12-21T10:31:57.728Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -7350,7 +7348,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.212Z",
+      "validThrough": "2027-03-02T10:31:57.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7385,7 +7383,7 @@
       "url": "https://anker-swiss.ch/stellen/gipser-trockenbauer-1654833/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.211Z",
+      "crawledAt": "2026-12-21T10:31:57.727Z",
       "addressLocality": "Studen BE",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -7434,7 +7432,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.211Z",
+      "validThrough": "2027-03-02T10:31:57.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7469,7 +7467,7 @@
       "url": "https://anker-swiss.ch/stellen/gipser-trockenbauer-1654842/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.206Z",
+      "crawledAt": "2026-12-21T10:31:57.723Z",
       "addressLocality": "Ittigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -7518,7 +7516,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.206Z",
+      "validThrough": "2027-03-02T10:31:57.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7553,7 +7551,7 @@
       "url": "https://anker-swiss.ch/stellen/gipser-trockenbauer-1654846/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.202Z",
+      "crawledAt": "2026-12-21T10:31:57.723Z",
       "addressLocality": "Neuenegg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -7602,7 +7600,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.202Z",
+      "validThrough": "2027-03-02T10:31:57.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7637,7 +7635,7 @@
       "url": "https://anker-swiss.ch/stellen/gipser-trockenbauer-1654848/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.201Z",
+      "crawledAt": "2026-12-21T10:31:57.722Z",
       "addressLocality": "Düdingen",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -7686,7 +7684,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.201Z",
+      "validThrough": "2027-03-02T10:31:57.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7721,7 +7719,7 @@
       "url": "https://anker-swiss.ch/stellen/gipser-trockenbauer-1654849/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.200Z",
+      "crawledAt": "2026-12-21T10:31:57.722Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -7785,7 +7783,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.200Z",
+      "validThrough": "2027-03-02T10:31:57.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7820,7 +7818,7 @@
       "url": "https://anker-swiss.ch/stellen/gipser-trockenbauer-1654850/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.199Z",
+      "crawledAt": "2026-12-21T10:31:57.720Z",
       "addressLocality": "Ballmoos",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -7869,7 +7867,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.199Z",
+      "validThrough": "2027-03-02T10:31:57.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7904,7 +7902,7 @@
       "url": "https://anker-swiss.ch/stellen/gipser-trockenbauer-1654857/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.193Z",
+      "crawledAt": "2026-12-21T10:31:57.719Z",
       "addressLocality": "Emmenmatt",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -7953,7 +7951,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.193Z",
+      "validThrough": "2027-03-02T10:31:57.719Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7988,7 +7986,7 @@
       "url": "https://anker-swiss.ch/stellen/gipser-trockenbauer-1654859/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.192Z",
+      "crawledAt": "2026-12-21T10:31:57.718Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -8042,7 +8040,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.192Z",
+      "validThrough": "2027-03-02T10:31:57.718Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8077,7 +8075,7 @@
       "url": "https://anker-swiss.ch/stellen/gipser-trockenbauer-1654868/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.190Z",
+      "crawledAt": "2026-12-21T10:31:57.716Z",
       "addressLocality": "Interlaken",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -8131,7 +8129,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:38:52.190Z",
+      "validThrough": "2027-03-02T10:31:57.716Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8166,7 +8164,7 @@
       "url": "https://anker-swiss.ch/stellen/malerpraktiker-1655929/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T21:38:52.189Z",
+      "crawledAt": "2026-12-21T10:31:57.715Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -8226,7 +8224,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T21:38:52.189Z",
+      "validThrough": "2027-03-03T10:31:57.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8261,7 +8259,7 @@
       "url": "https://anker-swiss.ch/stellen/qualitaetsfachmann-1656078/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.187Z",
+      "crawledAt": "2026-12-21T10:31:57.711Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -8310,7 +8308,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:38:52.187Z",
+      "validThrough": "2027-03-03T10:31:57.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8345,7 +8343,7 @@
       "url": "https://anker-swiss.ch/stellen/spengler-1659633/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.185Z",
+      "crawledAt": "2026-12-21T10:31:57.709Z",
       "addressLocality": "Ittigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -8388,7 +8386,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:38:52.185Z",
+      "validThrough": "2027-03-04T10:31:57.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8423,7 +8421,7 @@
       "url": "https://anker-swiss.ch/stellen/dachdecker-1659634/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.184Z",
+      "crawledAt": "2026-12-21T10:31:57.708Z",
       "addressLocality": "Muntelier",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -8458,7 +8456,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:38:52.184Z",
+      "validThrough": "2027-03-04T10:31:57.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8493,7 +8491,7 @@
       "url": "https://anker-swiss.ch/stellen/dachdecker-1659637/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.183Z",
+      "crawledAt": "2026-12-21T10:31:57.707Z",
       "addressLocality": "Alchenflüh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -8542,7 +8540,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:38:52.183Z",
+      "validThrough": "2027-03-04T10:31:57.707Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8577,7 +8575,7 @@
       "url": "https://anker-swiss.ch/stellen/plattenleger-1659643/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.181Z",
+      "crawledAt": "2026-12-21T10:31:57.705Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -8626,7 +8624,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:38:52.181Z",
+      "validThrough": "2027-03-04T10:31:57.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8661,7 +8659,7 @@
       "url": "https://anker-swiss.ch/stellen/plattenleger-1659641/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.181Z",
+      "crawledAt": "2026-12-21T10:31:57.706Z",
       "addressLocality": "Münsingen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -8696,7 +8694,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:38:52.181Z",
+      "validThrough": "2027-03-04T10:31:57.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8731,7 +8729,7 @@
       "url": "https://anker-swiss.ch/stellen/plattenleger-1659646/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.180Z",
+      "crawledAt": "2026-12-21T10:31:57.703Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -8766,7 +8764,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:38:52.180Z",
+      "validThrough": "2027-03-04T10:31:57.703Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8801,7 +8799,7 @@
       "url": "https://anker-swiss.ch/stellen/spengler-1660878/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.178Z",
+      "crawledAt": "2026-12-21T10:31:57.698Z",
       "addressLocality": "Fällanden",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8847,7 +8845,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:38:52.178Z",
+      "validThrough": "2027-03-04T10:31:57.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8882,7 +8880,7 @@
       "url": "https://anker-swiss.ch/stellen/gaertner-1661107/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.177Z",
+      "crawledAt": "2026-12-21T10:31:57.698Z",
       "addressLocality": "Safnern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -8931,7 +8929,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:38:52.177Z",
+      "validThrough": "2027-03-05T10:31:57.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8966,7 +8964,7 @@
       "url": "https://anker-swiss.ch/stellen/gaertner-1661118/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.174Z",
+      "crawledAt": "2026-12-21T10:31:57.696Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -9015,7 +9013,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:38:52.174Z",
+      "validThrough": "2027-03-05T10:31:57.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9050,7 +9048,7 @@
       "url": "https://anker-swiss.ch/stellen/gaertner-1661139/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.173Z",
+      "crawledAt": "2026-12-21T10:31:57.695Z",
       "addressLocality": "Häusernmoos im Emmental",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -9099,7 +9097,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:38:52.173Z",
+      "validThrough": "2027-03-05T10:31:57.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9134,7 +9132,7 @@
       "url": "https://anker-swiss.ch/stellen/gaertner-1661120/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.173Z",
+      "crawledAt": "2026-12-21T10:31:57.695Z",
       "addressLocality": "Kerzers",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -9183,7 +9181,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:38:52.173Z",
+      "validThrough": "2027-03-05T10:31:57.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9218,7 +9216,7 @@
       "url": "https://anker-swiss.ch/stellen/gaertner-1661152/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.170Z",
+      "crawledAt": "2026-12-21T10:31:57.693Z",
       "addressLocality": "Gstaad",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -9267,7 +9265,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:38:52.170Z",
+      "validThrough": "2027-03-05T10:31:57.693Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9302,7 +9300,7 @@
       "url": "https://anker-swiss.ch/stellen/elektroinstallateur-1661159/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.164Z",
+      "crawledAt": "2026-12-21T10:31:57.692Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -9345,7 +9343,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:38:52.164Z",
+      "validThrough": "2027-03-05T10:31:57.692Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9380,7 +9378,7 @@
       "url": "https://anker-swiss.ch/stellen/bestuecker-elektrobranche-1661166/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T21:38:52.163Z",
+      "crawledAt": "2026-12-21T10:31:57.691Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -9440,7 +9438,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T21:38:52.163Z",
+      "validThrough": "2027-03-05T10:31:57.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9475,7 +9473,7 @@
       "url": "https://anker-swiss.ch/stellen/elektroinstallateur-1661162/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.163Z",
+      "crawledAt": "2026-12-21T10:31:57.691Z",
       "addressLocality": "Oey",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -9524,7 +9522,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:38:52.163Z",
+      "validThrough": "2027-03-05T10:31:57.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9559,7 +9557,7 @@
       "url": "https://anker-swiss.ch/stellen/zimmermann-1661518/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.161Z",
+      "crawledAt": "2026-12-21T10:31:57.690Z",
       "addressLocality": "Bülach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -9608,7 +9606,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:38:52.161Z",
+      "validThrough": "2027-03-05T10:31:57.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9643,7 +9641,7 @@
       "url": "https://anker-swiss.ch/stellen/elektroinstallateur-1661601/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.160Z",
+      "crawledAt": "2026-12-21T10:31:57.686Z",
       "addressLocality": "Effretikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -9692,7 +9690,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:38:52.160Z",
+      "validThrough": "2027-03-05T10:31:57.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9727,7 +9725,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbauer-1662521/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T21:38:52.159Z",
+      "crawledAt": "2026-12-21T10:31:57.685Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -9746,9 +9744,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://anker-swiss.ch/stellen/metallbauer-1662521/",
       "requirements": [],
-      "requirementsByLocale": {
-        "it": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-50213766"
@@ -9764,7 +9760,8 @@
         ]
       },
       "previousSlugs": [
-        "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-50213766"
+        "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-50213766",
+        "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-715ead67"
       ],
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -9791,7 +9788,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T21:38:52.159Z",
+      "validThrough": "2027-03-05T10:31:57.685Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-16T09:34:52.086Z"
     },
@@ -9827,7 +9824,7 @@
       "url": "https://anker-swiss.ch/stellen/sanitaerinstallateur-1661830/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.159Z",
+      "crawledAt": "2026-12-21T10:31:57.686Z",
       "addressLocality": "Buonas",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -9881,7 +9878,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:38:52.159Z",
+      "validThrough": "2027-03-05T10:31:57.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9916,7 +9913,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbaukonstrukteur-1662836/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.157Z",
+      "crawledAt": "2026-12-21T10:31:57.684Z",
       "addressLocality": "Lyss",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -9965,7 +9962,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:38:52.157Z",
+      "validThrough": "2027-03-08T10:31:57.684Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10000,7 +9997,7 @@
       "url": "https://anker-swiss.ch/stellen/brandschutzfachmann-1662837/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.156Z",
+      "crawledAt": "2026-12-21T10:31:57.683Z",
       "addressLocality": "Gümligen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10049,7 +10046,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:38:52.156Z",
+      "validThrough": "2027-03-08T10:31:57.683Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10084,7 +10081,7 @@
       "url": "https://anker-swiss.ch/stellen/dachdecker-1663208/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.155Z",
+      "crawledAt": "2026-12-21T10:31:57.683Z",
       "addressLocality": "Stettlen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10119,7 +10116,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:38:52.155Z",
+      "validThrough": "2027-03-09T10:31:57.683Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10154,7 +10151,7 @@
       "url": "https://anker-swiss.ch/stellen/avor-projektleiter-1663210/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.154Z",
+      "crawledAt": "2026-12-21T10:31:57.682Z",
       "addressLocality": "Mattstetten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10202,7 +10199,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:38:52.154Z",
+      "validThrough": "2027-03-09T10:31:57.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10237,7 +10234,7 @@
       "url": "https://anker-swiss.ch/stellen/schweissfachmann-1663226/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.152Z",
+      "crawledAt": "2026-12-21T10:31:57.677Z",
       "addressLocality": "Nidau",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10286,7 +10283,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:38:52.152Z",
+      "validThrough": "2027-03-09T10:31:57.677Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10321,7 +10318,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbauer-1663377/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.151Z",
+      "crawledAt": "2026-12-21T10:31:57.676Z",
       "addressLocality": "Mamishaus",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10367,7 +10364,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:38:52.151Z",
+      "validThrough": "2027-03-09T10:31:57.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10402,7 +10399,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbaukonstrukteur-1663621/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.150Z",
+      "crawledAt": "2026-12-21T10:31:57.676Z",
       "addressLocality": "Mamishaus",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10451,7 +10448,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:38:52.150Z",
+      "validThrough": "2027-03-09T10:31:57.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10486,7 +10483,7 @@
       "url": "https://anker-swiss.ch/stellen/industrie-und-unterlagsbodenbauer-1664179/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.147Z",
+      "crawledAt": "2026-12-21T10:31:57.674Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10535,7 +10532,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:38:52.147Z",
+      "validThrough": "2027-03-09T10:31:57.674Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10570,7 +10567,7 @@
       "url": "https://anker-swiss.ch/stellen/informatik-leiter-1664190/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.146Z",
+      "crawledAt": "2026-12-21T10:31:57.673Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -10621,7 +10618,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:38:52.146Z",
+      "validThrough": "2027-03-09T10:31:57.673Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10656,7 +10653,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbauer-m-w-d-1664393/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.145Z",
+      "crawledAt": "2026-12-21T10:31:57.672Z",
       "addressLocality": "Arch",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10705,7 +10702,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:38:52.145Z",
+      "validThrough": "2027-03-09T10:31:57.672Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10740,7 +10737,7 @@
       "url": "https://anker-swiss.ch/stellen/sanitaerinstallateur-m-w-d-1664531/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T21:38:52.144Z",
+      "crawledAt": "2026-12-21T10:31:57.672Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -10789,7 +10786,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:38:52.144Z",
+      "validThrough": "2027-03-10T10:31:57.672Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10824,7 +10821,7 @@
       "url": "https://anker-swiss.ch/stellen/rohrnetzmonteur-m-w-d-1664850/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T21:38:52.142Z",
+      "crawledAt": "2026-12-21T10:31:57.670Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -10873,7 +10870,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:38:52.142Z",
+      "validThrough": "2027-03-10T10:31:57.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10908,7 +10905,7 @@
       "url": "https://anker-swiss.ch/stellen/automobil-mechatroniker-m-w-d-1670161/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.139Z",
+      "crawledAt": "2026-12-21T10:31:57.668Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10957,7 +10954,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:38:52.139Z",
+      "validThrough": "2027-03-11T10:31:57.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10992,7 +10989,7 @@
       "url": "https://anker-swiss.ch/stellen/gaertner-m-w-d-1670625/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.136Z",
+      "crawledAt": "2026-12-21T10:31:57.665Z",
       "addressLocality": "Jaberg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11041,7 +11038,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:38:52.136Z",
+      "validThrough": "2027-03-11T10:31:57.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11076,7 +11073,7 @@
       "url": "https://anker-swiss.ch/stellen/gaertner-m-w-d-1670622/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.136Z",
+      "crawledAt": "2026-12-21T10:31:57.666Z",
       "addressLocality": "Mattstetten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11125,7 +11122,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:38:52.136Z",
+      "validThrough": "2027-03-11T10:31:57.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11160,7 +11157,7 @@
       "url": "https://anker-swiss.ch/stellen/gaertner-m-w-d-1670626/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.135Z",
+      "crawledAt": "2026-12-21T10:31:57.664Z",
       "addressLocality": "Huttwil",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11209,7 +11206,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:38:52.135Z",
+      "validThrough": "2027-03-11T10:31:57.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11244,7 +11241,7 @@
       "url": "https://anker-swiss.ch/stellen/montage-elektriker-m-w-d-1670643/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.131Z",
+      "crawledAt": "2026-12-21T10:31:57.661Z",
       "addressLocality": "Diemerswil",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11293,7 +11290,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:38:52.131Z",
+      "validThrough": "2027-03-12T10:31:57.661Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11328,7 +11325,7 @@
       "url": "https://anker-swiss.ch/stellen/montage-elektriker-m-w-d-1670647/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.130Z",
+      "crawledAt": "2026-12-21T10:31:57.660Z",
       "addressLocality": "Ostermundigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11377,7 +11374,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:38:52.130Z",
+      "validThrough": "2027-03-12T10:31:57.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11412,7 +11409,7 @@
       "url": "https://anker-swiss.ch/stellen/montage-elektriker-m-w-d-1670650/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.129Z",
+      "crawledAt": "2026-12-21T10:31:57.659Z",
       "addressLocality": "Gwatt (Thun)",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11461,7 +11458,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:38:52.129Z",
+      "validThrough": "2027-03-12T10:31:57.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11496,7 +11493,7 @@
       "url": "https://anker-swiss.ch/stellen/spengler-m-w-d-1684559/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.127Z",
+      "crawledAt": "2026-12-21T10:31:57.657Z",
       "addressLocality": "Emmen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -11545,7 +11542,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:38:52.127Z",
+      "validThrough": "2027-03-15T10:31:57.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11580,7 +11577,7 @@
       "url": "https://anker-swiss.ch/stellen/dachdecker-m-w-d-1684560/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.126Z",
+      "crawledAt": "2026-12-21T10:31:57.656Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -11629,7 +11626,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:38:52.126Z",
+      "validThrough": "2027-03-15T10:31:57.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11664,7 +11661,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbauer-m-w-d-1684563/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.125Z",
+      "crawledAt": "2026-12-21T10:31:57.653Z",
       "addressLocality": "Goldach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -11713,7 +11710,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:38:52.125Z",
+      "validThrough": "2027-03-15T10:31:57.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11748,7 +11745,7 @@
       "url": "https://anker-swiss.ch/stellen/heizungsinstallateur-m-w-d-1684567/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.122Z",
+      "crawledAt": "2026-12-21T10:31:57.651Z",
       "addressLocality": "Buonas",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -11797,7 +11794,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:38:52.122Z",
+      "validThrough": "2027-03-15T10:31:57.651Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11832,7 +11829,7 @@
       "url": "https://anker-swiss.ch/stellen/dachdecker-m-w-d-1684569/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.121Z",
+      "crawledAt": "2026-12-21T10:31:57.650Z",
       "addressLocality": "Kägiswil",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -11881,7 +11878,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:38:52.121Z",
+      "validThrough": "2027-03-15T10:31:57.650Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11916,7 +11913,7 @@
       "url": "https://anker-swiss.ch/stellen/spengler-m-w-d-1684571/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.120Z",
+      "crawledAt": "2026-12-21T10:31:57.650Z",
       "addressLocality": "Altdorf UR",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -11965,7 +11962,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:38:52.120Z",
+      "validThrough": "2027-03-15T10:31:57.650Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12000,7 +11997,7 @@
       "url": "https://anker-swiss.ch/stellen/dachdecker-m-w-d-1684572/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.119Z",
+      "crawledAt": "2026-12-21T10:31:57.649Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -12049,7 +12046,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:38:52.119Z",
+      "validThrough": "2027-03-15T10:31:57.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12084,7 +12081,7 @@
       "url": "https://anker-swiss.ch/stellen/maurer-m-w-d-1684573/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.118Z",
+      "crawledAt": "2026-12-21T10:31:57.648Z",
       "addressLocality": "Emmen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -12133,7 +12130,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:38:52.118Z",
+      "validThrough": "2027-03-15T10:31:57.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12168,7 +12165,7 @@
       "url": "https://anker-swiss.ch/stellen/baumaschinenfuehrer-m-w-d-1684574/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.117Z",
+      "crawledAt": "2026-12-21T10:31:57.647Z",
       "addressLocality": "Brunnen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -12223,7 +12220,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:38:52.117Z",
+      "validThrough": "2027-03-15T10:31:57.647Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12258,7 +12255,7 @@
       "url": "https://anker-swiss.ch/stellen/sanitaerinstallateur-m-w-d-1684580/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.116Z",
+      "crawledAt": "2026-12-21T10:31:57.647Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -12307,7 +12304,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:38:52.116Z",
+      "validThrough": "2027-03-15T10:31:57.647Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12333,7 +12330,7 @@
       "description": "Allrounder, Garten 100%\nWir bringen zusammen, was zusammen gehört!\nDie Anker Gruppe startete im April 2021 mit zwei Personen – nun sind wir bereits auf 9 Standorte gewachsen. Willst du auch Teil eines zukunftsorientierten Unternehmens sein?\nAb sofort oder nach Vereinbarung suchen wir für eine Temporär- oder Festanstellung eine/n Allrounder, Garten gelernt\nDeine Herausforderung:\n- Ausnivellieren und Einmessen\n- Baggerarbeiten (je nach Erfahrung)\n- Betonsteinbeläge\n- Bordsteine versetzen\n- Gärtnergeräte allgemein\n- Humus- Feinplanie\n- Naturstein verarbeiten\n- Natursteinbeläge\n- Natursteinmauern\n- Pflästerer\n- Pflästerungen verlegen\n- Planie erstellen\n- Randabschlüsse setzen\n- Untergrund vorbereiten\n- Verbundstein und Plattenbeläge\n- Verbundsteine verlegen\n- Vorabeiterfunktion ( 2-3 Mitarbeiter )\nDas bringst Du mit:\n- Allrounder, Garten gelernt\n- Hohe Leistungsbereitschaft und Flexibilität\n- Pünktlichkeit und Zuverlässigkeit\n- Selbständige, zuverlässige und exakte Arbeitsweise\nWas wir Dir bieten:\n- Tolles Arbeitsklima\n- Variable Zahlungen bei temporären Einsätzen (Monatlich oder Wöchentlich wählbar)\n- Bekannte Kunden\n- Schnell wachsendes Unternehmen\n- Langfristige Einsätze\n- Attraktive Anstellungsbedingungen mit gutem Lohn\n- Ein Team welches für Dich und deine Bedürfnisse da ist\nKontakt\nMarcus Vinicius Viana De Carvalho\nTelefon: +41417286665\nE-Mail: m.viana@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nAllrounder, Garten (m/w/d)\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nMehr als 3 Jahre\n- Sprache\nDeutsch",
       "descriptionByLocale": {
         "it": "Allrounder, giardino 100%\nRiuniamo ciò che appartiene insieme!\nIl Gruppo Anker ha iniziato nell'aprile del 2021 con due persone, ora siamo già cresciuti in 9 posizioni. Vuoi anche far parte di una società orientata al futuro?\nD'ora in poi o d'accordo stiamo cercando un lavoro temporaneo o permanente un tuttofare, giardino imparato\nLa tua sfida:\n- Livelli e calibrazione\n- Dredging (a seconda dell'esperienza)\n- Pietra di cemento\n- Le curve si muovono\n- Attrezzature da giardinaggio\n- Humus bel piano\n- Pietra naturale\n- Pietre naturali\n- Pareti in pietra naturale\n- Piante\n- Plastering\n- Creare un piano\n- Bilancio marginale\n- Preparare il substrato\n- Mattoncini compositi e rivestimenti\n- Posa mattoni compositi\n- Funzione preliminare ( 2-3 dipendenti)\nQuesto è ciò che portate con voi:\n- Allrounder, Giardino Imparare\n- Elevate prestazioni e flessibilità\n- puntualità e affidabilità\n- Metodo di lavoro indipendente, affidabile e preciso\nCosa ti offriamo:\n- Grande ambiente di lavoro\n- Pagamenti variabili per operazioni temporanee (scelta mensile o settimanale)\n- Clienti noti\n- Società in rapida crescita\n- Distribuzioni a lungo termine\n- Condizioni di lavoro attraenti con una buona retribuzione\n- Una squadra che è lì per voi e le vostre esigenze\nInformazioni di contatto\nMarco Vinicius Viana De Carvalho\nTelefono: +41417286665\nEmail: m.viana@anker-swiss.ch\n- Facebook\n- Iodio\n- Xing\n- Settore\nTuttofare, giardino (m/f/d)\n- Inizio del lavoro\nAccordo\n- Esperienza professionale\nPiù di 3 anni\n- Lingua\nGermania",
-        "en": "Allrounder, garden 100%\nWe bring together what belongs together!\nThe Anker Group started in April 2021 with two people – now we have already grown to 9 locations. Do you also want to be part of a future-oriented company?\nFrom now on or by appointment we are looking for a temporary or permanent employment an all-rounder, garden learned\nYour challenge:\n- Leveling and calibration\n- Dredging (depending on experience)\n- Concrete stone\n- Curbs move\n- Gardening equipment in general\n- Humus fine plan\n- Natural stone\n- Natural stones\n- Natural stone walls\n- Plasters\n- Plastering laid\n- Creating a plan\n- Marginal financial statements\n- Prepare the substrate\n- Composite bricks and board coverings\n- Laying composite bricks\n- Preliminary function ( 2-3 employees)\nThis is what you bring with you:\n- Allrounder, Garden Learned\n- High performance and flexibility\n- Punctuality and reliability\n- Independent, reliable and exact working method\nWhat we offer you:\n- Great working environment\n- Variable payments for temporary bets (monthly or weekly selectable)\n- Known customers\n- Fast-growing company\n- Long-term deployments\n- Attractive employment conditions with good pay\n- A team that is there for you and your needs\nContact details\nMarcus Vinicius Viana De Carvalho\nTelephone: +41417286665\nEmail: m.viana@anker-swiss.ch\n- Facebook\n- lindine\n- Xing\n- Sector\nAll-rounder, garden (m/f/d)\n- Start of work\nBy agreement\n- Professional experience\nMore than 3 years\n- Language\nGerman",
+        "en": "Allrounder, garden 100%\nWe bring together what belongs together!\nThe Anker Group started in April 2021 with two people – now we have already grown to 9 locations. Do you also want to be part of a future-oriented company?\nFrom now on or by appointment we are looking for a temporary or permanent employment an all-rounder, garden learned\nYour challenge:\n- Leveling and calibration\n- Dredging (depending on experience)\n- Concrete stone\n- Curbs move\n- Gardening equipment in general\n- Humus fine plan\n- Natural stone\n- Natural stones\n- Natural stone walls\n- Plasters\n- Plastering laid\n- Creating a plan\n- Marginal financial statements\n- Prepare the substrate\n- Composite bricks and board coverings\n- Laying composite bricks\n- Preliminary",
         "de": "Allrounder, Garten 100%\nWir bringen zusammen, was zusammen gehört!\nDie Anker Gruppe startete im April 2021 mit zwei Personen – nun sind wir bereits auf 9 Standorte gewachsen. Willst du auch Teil eines zukunftsorientierten Unternehmens sein?\nAb sofort oder nach Vereinbarung suchen wir für eine Temporär- oder Festanstellung eine/n Allrounder, Garten gelernt\nDeine Herausforderung:\n- Ausnivellieren und Einmessen\n- Baggerarbeiten (je nach Erfahrung)\n- Betonsteinbeläge\n- Bordsteine versetzen\n- Gärtnergeräte allgemein\n- Humus- Feinplanie\n- Naturstein verarbeiten\n- Natursteinbeläge\n- Natursteinmauern\n- Pflästerer\n- Pflästerungen verlegen\n- Planie erstellen\n- Randabschlüsse setzen\n- Untergrund vorbereiten\n- Verbundstein und Plattenbeläge\n- Verbundsteine verlegen\n- Vorabeiterfunktion ( 2-3 Mitarbeiter )\nDas bringst Du mit:\n- Allrounder, Garten gelernt\n- Hohe Leistungsbereitschaft und Flexibilität\n- Pünktlichkeit und Zuverlässigkeit\n- Selbständige, zuverlässige und exakte Arbeitsweise\nWas wir Dir bieten:\n- Tolles Arbeitsklima\n- Variable Zahlungen bei temporären Einsätzen (Monatlich oder Wöchentlich wählbar)\n- Bekannte Kunden\n- Schnell wachsendes Unternehmen\n- Langfristige Einsätze\n- Attraktive Anstellungsbedingungen mit gutem Lohn\n- Ein Team welches für Dich und deine Bedürfnisse da ist\nKontakt\nMarcus Vinicius Viana De Carvalho\nTelefon: +41417286665\nE-Mail: m.viana@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nAllrounder, Garten (m/w/d)\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nMehr als 3 Jahre\n- Sprache\nDeutsch",
         "fr": "Allrounder, jardin 100%\nNous réunissons ce qui nous appartient!\nLe groupe Anker a commencé en avril 2021 avec deux personnes – maintenant nous avons déjà augmenté à 9 emplacements. Voulez-vous aussi faire partie d'une entreprise tournée vers l'avenir?\nÀ partir de maintenant ou d'un commun accord, nous cherchons un emploi temporaire ou permanent, un jardin tout entier appris\nVotre défi:\n- Niveau et étalonnage\n- Dragage (selon l'expérience)\n- Pierre de béton\n- Les courbes bougent\n- Matériel de jardinage\n- Humus plan fin\n- Pierre naturelle\n- Pierres naturelles\n- Murs en pierre naturelle\n- Plaques\n- Plaqué\n- Création d'un plan\n- États financiers marginaux\n- Préparer le substrat\n- Briques composites et revêtements de planche\n- Pose de briques composites\n- Fonction préliminaire (2-3 employés)\nC'est ce que vous apportez avec vous:\n- Allrounder, Jardin appris\n- Haute performance et flexibilité\n- Ponctualité et fiabilité\n- Méthode de travail indépendante, fiable et exacte\nCe que nous vous offrons:\n- Grand environnement de travail\n- Paiements variables pour les opérations temporaires (mensuelles ou hebdomadaires)\n- Clients connus\n- Société à croissance rapide\n- Déploiements à long terme\n- Conditions d'emploi attrayantes et bien rémunérées\n- Une équipe qui est là pour vous et vos besoins\nCoordonnées\nMarcus Vinicius Viana De Carvalho\nTéléphone: +41417286665\nCourriel: m.viana@anker-swiss.ch\n- Facebook\n- lindine\n- Les\n- Secteur\nTout-terrain, jardin (h/f/d)\n- Début des travaux\nPar accord\n- Expérience professionnelle\nPlus de 3 ans\n- Langue\nAllemand"
       },
@@ -12342,7 +12339,7 @@
       "url": "https://anker-swiss.ch/stellen/allrounder-garten-m-w-d-1684589/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.115Z",
+      "crawledAt": "2026-12-21T10:31:57.646Z",
       "addressLocality": "Malters",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -12363,6 +12360,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-15T21:23:08.987Z",
+      "needsRetranslation": true,
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -12377,7 +12375,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:38:52.115Z",
+      "validThrough": "2027-03-15T10:31:57.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12412,7 +12410,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbaukonstrukteur-m-w-d-1684624/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.114Z",
+      "crawledAt": "2026-12-21T10:31:57.645Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -12466,7 +12464,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:38:52.114Z",
+      "validThrough": "2027-03-15T10:31:57.645Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12501,7 +12499,7 @@
       "url": "https://anker-swiss.ch/stellen/event-manager-m-w-d-1684836/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.111Z",
+      "crawledAt": "2026-12-21T10:31:57.643Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -12547,7 +12545,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:38:52.111Z",
+      "validThrough": "2027-03-15T10:31:57.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12582,7 +12580,7 @@
       "url": "https://anker-swiss.ch/stellen/metallbau-projektleiter-m-w-d-1684902/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.109Z",
+      "crawledAt": "2026-12-21T10:31:57.642Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -12637,7 +12635,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:38:52.109Z",
+      "validThrough": "2027-03-15T10:31:57.642Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12672,7 +12670,7 @@
       "url": "https://anker-swiss.ch/stellen/schreiner-m-w-d-1685141/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.108Z",
+      "crawledAt": "2026-12-21T10:31:57.641Z",
       "addressLocality": "Lyss",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -12721,7 +12719,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:38:52.108Z",
+      "validThrough": "2027-03-16T10:31:57.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12756,7 +12754,7 @@
       "url": "https://anker-swiss.ch/stellen/produktionsleiter-industrie-m-w-d-1686785/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.106Z",
+      "crawledAt": "2026-12-21T10:31:57.639Z",
       "addressLocality": "St. Margrethen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -12805,7 +12803,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:38:52.106Z",
+      "validThrough": "2027-03-16T10:31:57.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12840,7 +12838,7 @@
       "url": "https://anker-swiss.ch/stellen/spengler-m-w-d-1686971/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.103Z",
+      "crawledAt": "2026-12-21T10:31:57.638Z",
       "addressLocality": "Seon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -12889,7 +12887,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:38:52.103Z",
+      "validThrough": "2027-03-16T10:31:57.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12924,7 +12922,7 @@
       "url": "https://anker-swiss.ch/stellen/flachdachbauer-m-w-d-1687028/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.102Z",
+      "crawledAt": "2026-12-21T10:31:57.637Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -12984,7 +12982,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:38:52.102Z",
+      "validThrough": "2027-03-16T10:31:57.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13019,7 +13017,7 @@
       "url": "https://anker-swiss.ch/stellen/plattenleger-m-w-d-1687136/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.101Z",
+      "crawledAt": "2026-12-21T10:31:57.636Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -13068,7 +13066,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:38:52.101Z",
+      "validThrough": "2027-03-16T10:31:57.636Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13103,7 +13101,7 @@
       "url": "https://anker-swiss.ch/stellen/schreiner-m-w-d-1689866/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.094Z",
+      "crawledAt": "2026-12-21T10:31:57.634Z",
       "addressLocality": "Kleindöttingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -13152,7 +13150,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:38:52.094Z",
+      "validThrough": "2027-03-16T10:31:57.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13187,7 +13185,7 @@
       "url": "https://anker-swiss.ch/stellen/fassadenbauer-m-w-d-1698985/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.091Z",
+      "crawledAt": "2026-12-21T10:31:57.633Z",
       "addressLocality": "Gisikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -13236,7 +13234,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:38:52.091Z",
+      "validThrough": "2027-03-17T10:31:57.633Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13271,7 +13269,7 @@
       "url": "https://anker-swiss.ch/stellen/kranfuehrer-m-w-d-1699590/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.089Z",
+      "crawledAt": "2026-12-21T10:31:57.632Z",
       "addressLocality": "Meilen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -13320,7 +13318,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:38:52.089Z",
+      "validThrough": "2027-03-17T10:31:57.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13355,7 +13353,7 @@
       "url": "https://anker-swiss.ch/stellen/netzelektriker-m-w-d-1704594/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T21:38:52.087Z",
+      "crawledAt": "2026-12-21T10:31:57.631Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -13404,7 +13402,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:38:52.087Z",
+      "validThrough": "2027-03-18T10:31:57.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13439,7 +13437,7 @@
       "url": "https://anker-swiss.ch/stellen/zimmermann-m-w-d-1708528/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.083Z",
+      "crawledAt": "2026-12-21T10:31:57.629Z",
       "addressLocality": "Lindau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -13488,7 +13486,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:38:52.083Z",
+      "validThrough": "2027-03-18T10:31:57.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13523,7 +13521,7 @@
       "url": "https://anker-swiss.ch/stellen/lastwagenchauffeur-m-w-d-1718577/",
       "source": "Anker Swiss Ticino AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:38:52.080Z",
+      "crawledAt": "2026-12-21T10:31:57.627Z",
       "addressLocality": "Birmensdorf ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -13572,7 +13570,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:38:52.080Z",
+      "validThrough": "2027-03-19T10:31:57.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
