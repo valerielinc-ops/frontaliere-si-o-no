@@ -191,12 +191,14 @@ function permanentApplicationPatch(synthesis, only = false) {
 }
 
 for (const c of queue) {
-  appendLedger({
-    eventType: 'synthesis_attempt_started',
-    key: c.key,
-    sources: Array.isArray(c.sources) ? [...new Set(c.sources)].sort() : [],
-    at: new Date().toISOString(),
-  });
+  if (!dryRun) {
+    appendLedger({
+      eventType: 'synthesis_attempt_started',
+      key: c.key,
+      sources: Array.isArray(c.sources) ? [...new Set(c.sources)].sort() : [],
+      at: new Date().toISOString(),
+    });
+  }
 
   // Un datore rotto non deve affondare lo stadio. Il loop visita migliaia di
   // siti di sconosciuti e uno malformato ci sara' sempre: in produzione e'
