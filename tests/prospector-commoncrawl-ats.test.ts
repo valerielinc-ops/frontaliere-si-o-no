@@ -57,7 +57,7 @@ describe('Common Crawl ATS metadata', () => {
   const collections = [recent, prior].map(crawl => ({ crawl, manifest: 'fixture', paths: [path(crawl)] }));
   const emptyInspection = { report: { overlapByProvider: {} }, envelope: null };
   const providers = registryCoverage({ version: 1, platforms: {
-    'refline.ch': { status: 'confirmed', tenantShape: 'shared' },
+    'refline.ch': { status: 'confirmed', tenantShape: 'shared', hostSamples: ['apply.refline.ch'] },
     'myworkdayjobs.com': { status: 'confirmed', tenantShape: 'subdomain' },
   } });
   const ranges = ['bytes=0-3', 'bytes=73-80', 'bytes=68-72'];

@@ -34,12 +34,19 @@ export function registryCoverage(registry) {
     const status = entry?.status ?? 'unlisted';
     const shape = entry?.tenantShape ?? 'unknown';
     const seeded = domain === 'breezy.hr' && status === 'unlisted';
-    const host = domain === 'refline.ch' ? 'apply.refline.ch' : domain;
-    const hostPattern = domain === 'refline.ch' ? 'numeric-path-on-shared-host' : shape;
-    const intervals = status === 'confirmed' || seeded
-      ? hostIntervals(seeded ? 'microhabitat.breezy.hr' : host, ['subdomain', 'mixed'].includes(shape))
-      : [];
-    return { domain, status, hostPattern, seeded, intervals };
+    const hostPattern = domain === 'refline.ch' ? 'numeric-path-on-shared-host' : seeded ? 'seeded-exact-host' : shape;
+    const includeSubdomains = shape === 'subdomain' || shape === 'mixed';
+    let hosts = [];
+    if (seeded) hosts = ['microhabitat.breezy.hr'];
+    else if (status === 'confirmed' && includeSubdomains) hosts = [domain];
+    else if (status === 'confirmed' && shape === 'shared' && Array.isArray(entry.hostSamples)) {
+      hosts = entry.hostSamples.filter(host => typeof host === 'string'
+        && /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/u.test(host) && (host === domain || host.endsWith('.' + domain))
+        && (domain !== 'refline.ch' || host === 'apply.refline.ch'));
+    }
+    const distinctHosts = [...new Set(hosts)];
+    const intervals = distinctHosts.flatMap(host => hostIntervals(host, includeSubdomains));
+    return { domain, status, hostPattern, seeded, selectedHostPatterns: distinctHosts.length, intervals };
   });
 }
 
