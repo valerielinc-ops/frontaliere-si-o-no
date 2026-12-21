@@ -21,6 +21,7 @@ const job = (key: string, url: string, slug: string, extra: Record<string, unkno
     company: key === CANONICAL_KEY ? 'SKAN AG' : 'Skan AG',
     companyKey: key,
     companyDomain: 'jobs.skan.com',
+    canton: 'TI',
     source: key === CANONICAL_KEY ? 'SKAN AG Dedicated Parser' : 'Skan AG Dedicated Parser',
     title: slug,
     slug,
@@ -57,6 +58,17 @@ describe('migrateRetiredSkanJobs', () => {
     const routes = [...localeRouteKeys(result.jobs[0])];
     expect(routes.some((route: string) => route.includes('field-skan-ag'))).toBe(true);
     expect(routes.some((route: string) => route.includes('field-skan-com'))).toBe(true);
+  });
+
+  it('keeps the active twin when absorbing it would lose its legacy-TI mirror', () => {
+    const survivor = job(CANONICAL_KEY, twinUrl('1374656857'), 'field-skan-com', { canton: 'BL' });
+    const retired = job('skan', retiredUrl('1374656857'), 'field-skan-ag', { canton: 'BL' });
+    const result = migrateRetiredSkanJobs([survivor], [retired]);
+    expect(result.collapsed).toBe(0);
+    expect(result.jobs).toHaveLength(2);
+    expect(result.routesAfter).toBe(result.routesBefore);
+    expect(result.jobs.flatMap((entry: object) => [...localeRouteKeys(entry)]))
+      .toContain('/cerca-lavoro-ticino/field-skan-ag');
   });
 
   it('re-homes a record without a twin under skan-com with the survivor URL form, keeping its routes', () => {

@@ -95,7 +95,6 @@ import { BASE_URL, STATIC_PAGE_BUILD_ID, buildCanonicalBridgePage, SPA_ACTION_RE
 import { buildSimplePage, asyncCssHeadBlock, rootShell, esc as escHtml } from './htmlTemplate';
 import { railGutters } from './shared/railGutters';
 import { buildSeoPageHtml as buildSeoPageHtmlBase } from './shared/seoPageShell';
-import { readLiveMetaAttr, scanLiveMetaTags } from '../scripts/lib/live-meta-tags.mjs';
 import { JOB_BOARD_HEAD_TAGS } from './jobBoardGpt';
 import { firstParsableMs } from './shared/firstParsableDate';
 import {
@@ -133,7 +132,11 @@ import {
  isPaginationSitemapEligible,
  pushPaginationSitemapEntry,
 } from './shared/paginationIndexPolicy';
-import { verifiedExpiredArchiveRoute, type ExpiredArchiveRecord } from './shared/expiredArchiveOwner';
+import {
+ verifiedExpiredArchiveRoute,
+ type ExpiredArchiveRecord,
+ type ExpiredArchiveRecordWithIdentity,
+} from './shared/expiredArchiveOwner';
 import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle } from '../scripts/lib/offensive-term-guard.mjs';
 import { hasRecordedJobIdentity, unverifiedJobCopy } from './shared/jobArchiveEvidence';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
@@ -141,6 +144,9 @@ import { createExpiredArchivePublicationEvidence } from './shared/expiredArchive
 import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
 import {
  archiveOwnedRoutePath,
+ expiredArchiveRouteSweepTasks,
+  resolveExpiredCanonicalRouteForEmission,
+  resolveExpiredRouteForEmission,
  resolveArchiveRouteCanton,
  expiredRouteLedgerKey,
  expiredRoutePrefix,
@@ -257,8 +263,14 @@ import { readJobsData, cantonArchivePageCount } from './shared/cantonArchivePlan
 import { markCantonCompanyHub } from './shared/cantonCompanyHubRegistry';
 import { markCantonSectorPage } from './shared/cantonSectorPageRegistry';
 import { COMPANY_CANTON_NOINDEX_BRIDGE_MARKER } from './shared/companyCantonBridgeMarker.mjs';
-import { JOB_BOARD_NOINDEX_TARGET_MARKER } from './shared/jobBoardNoindexTargetMarker.mjs';
 import { JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER } from './shared/jobBoardEditorialBridgeMarker.mjs';
+import {
+ hasNoindexRobotsMeta,
+ markJobBoardNoindexTargetHtml,
+ noindexJobAliasHtml,
+ writeExpiredCrossLocaleBridgeHtml,
+} from './shared/expiredCrossLocaleBridge';
+export { writeExpiredCrossLocaleBridgeHtml };
 // Reverse crosslink lavoro -> evento (#3646, epic #3125) — the item PR #3696
 // declared open. Isolated module reusing eventsSeoPagesPlugin's own data
 // primitives (AGENTS.md §6); see build-plugins/shared/jobEventsCrosslink.ts.
@@ -995,8 +1007,11 @@ export function expiredOffensiveAliasTarget(
  if (typeof targetSlug !== 'string' || !targetSlug || targetSlug === oldSlug
   || isClaimedByActiveJob(targetSlug) || introducesOffensiveTerm(targetSlug, locale, sourceText)
   || !verifiedExpiredArchiveRoute(archive, targetSlug, locale, true)) return null;
- const canton = resolveKnownJobCanton({ canton: resolveArchiveRouteCanton(archive, locale, targetSlug) });
- return canton && canton !== CANTON_AGGREGATE_KEY ? buildCanonicalJobDetailPath(locale, canton, targetSlug) : null;
+ const targetClaim = resolveExpiredRouteForEmission(archive, locale, targetSlug);
+ if (targetClaim.kind !== 'resolved') return null;
+ const canton = resolveKnownJobCanton({ canton: targetClaim.canton });
+ if (!canton || canton === CANTON_AGGREGATE_KEY) return null;
+ return targetClaim.path;
 }
 
 type ExpiredJobEdgeSectionSlugs = Readonly<Record<string, Partial<Record<JobSeoLocale, string>>>>;
@@ -1124,23 +1139,6 @@ export function buildReservedHubSlugs(): Set<string> {
  return reserved;
 }
 
-/**
- * Old job URLs stay useful for bookmarks and crawlers, but only the current
- * canonical detail may compete in search. Reuse the canonical HTML for the
- * bridge UX, replacing its robots directive at the last moment so incremental
- * HTML reuse cannot resurrect an indexable alias.
- */
-function noindexJobAliasHtml(html: string): string {
-  const noindexTag = ROBOTS_NOINDEX_FOLLOW.trim();
-  const robotsMeta = /<meta\b(?=[^>]*\bname\s*=\s*["']?robots["']?)[^>]*>/i;
-  const existingRobotsTag = html.match(robotsMeta)?.[0];
-  if (existingRobotsTag === noindexTag) return markJobBoardNoindexTargetHtml(html);
-  const noindexHtml = existingRobotsTag
-    ? html.replace(robotsMeta, noindexTag)
-    : html.replace('</head>', ` ${noindexTag}\n </head>`);
-  return markJobBoardNoindexTargetHtml(noindexHtml);
-}
-
 const ACTIVE_BRIDGE_TARGET_SCRIPT_RE = /<script\b[^>]*>\s*window\.__BRIDGE_TARGET_SLUG__\s*=\s*[\s\S]*?;\s*<\/script\s*>/gi;
 const ACTIVE_BRIDGE_CANONICAL_LINK_RE = /<link\b(?=[^>]*\srel\s*=\s*(?:"canonical"|'canonical'|canonical)(?=[\s>]))[^>]*>/gi;
 
@@ -1174,24 +1172,6 @@ export function ensureRetainedActiveBridgeMetadata(
   ` ${canonicalLink}\n ${targetScript}\n </head>`,
  );
  return noindexJobAliasHtml(withTargetMetadata);
-}
-
-function hasNoindexRobotsMeta(html: string): boolean {
-  for (const raw of scanLiveMetaTags(String(html || ''))) {
-    if (readLiveMetaAttr(raw, 'name').toLowerCase() !== 'robots') continue;
-    if (/\bnoindex\b/i.test(readLiveMetaAttr(raw, 'content'))) return true;
-  }
-  return false;
-}
-
-/**
- * Mark only an emitted job-board document whose robots directive is noindex.
- * This is deliberately post-rendered so incremental HTML reuse receives the
- * same declaration as a fresh render without changing the robots policy.
- */
-function markJobBoardNoindexTargetHtml(html: string): string {
-  if (!hasNoindexRobotsMeta(html) || html.includes(JOB_BOARD_NOINDEX_TARGET_MARKER)) return html;
-  return html.replace('</head>', ` ${JOB_BOARD_NOINDEX_TARGET_MARKER}\n </head>`);
 }
 
 /**
@@ -2211,7 +2191,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   registerJobsSeoPagesProducer({ activePageManifest: ownsActivePageManifest() });
  },
  async closeBundle() {
- let expiredSliceOverflow: ExpiredSliceOverflow<any> | undefined;
+ let expiredSliceOverflow: ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity> | undefined;
  // A previous generation's ledger must never reach the job-canon map.
  setExpiredRoutePrefixes(null);
  setExpiredOffensiveAliases(null);
@@ -14317,11 +14297,11 @@ ${staticAnalyticsHtml}
  if (ta !== tb) return tb - ta;
  return String(a.id || a.slug || '').localeCompare(String(b.id || b.slug || ''));
  });
- const expiredBySlug = new Map<string, any>();
+ const expiredBySlug = new Map<string, ExpiredArchiveRecordWithIdentity>();
  jobsSeoMemContext.expiredBySlug = expiredBySlug;
  const isTrackedSlug = (slug: string): boolean => Object.prototype.hasOwnProperty.call(tracking, slug);
  const expiredSlicesDir = np.resolve(rootDir, 'data/jobs/expired/by-crawler');
- const archiveOverflow = new ExpiredSliceOverflow<any>();
+ const archiveOverflow = new ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity>();
  expiredSliceOverflow = archiveOverflow;
  const expiredArchiveOwners = new ExpiredArchiveOwnerIndex(expiredBySlug, archiveOverflow, isTrackedSlug);
  const previousAliasLeaves = collectActivePreviousJobSlugLeaves(validJobs);
@@ -14546,6 +14526,10 @@ ${staticAnalyticsHtml}
   if (RESERVED_HUB_SLUGS.has(slug)) continue;
   if (bridgeSlugSet.has(slug)) {
    if (previousAliasOwnership.archiveLeaves.has(slug)) bridgeExcludedArchiveSlugs.add(slug);
+   // A bridge owns only its emitted URL. Distinct archive routes that share
+   // the leaf still need their own route-keyed sweep tasks; the shared path
+   // claim below will skip only the URL the bridge actually emitted.
+   if (expiredArchiveOwners.pathScopedRoutes(slug).length > 0) expiredSlugs.push(slug);
    continue;
   }
   expiredSlugs.push(slug);
@@ -14574,30 +14558,58 @@ ${staticAnalyticsHtml}
  const offensiveAliasSourceSlugs = new Set<string>();
  for (const oldSlug of expiredSlugs) {
   if (!hasOffensiveTerm(oldSlug)) continue;
-  const archive = expiredArchiveOwners.redirectClaim(oldSlug);
-  if (!archive) continue;
+  const scopedRoutes = expiredArchiveOwners.pathScopedRoutes(oldSlug);
+  const scopedOwners = new Map<ExpiredArchiveRecordWithIdentity, Array<{ locale: string; path: string }>>();
+  for (const route of scopedRoutes) {
+   const ownerRoutes = scopedOwners.get(route.job) ?? [];
+   ownerRoutes.push({ locale: route.locale, path: route.path });
+   scopedOwners.set(route.job, ownerRoutes);
+  }
+  const redirectClaim = scopedRoutes.length > 0 ? undefined : expiredArchiveOwners.redirectClaim(oldSlug);
+  const candidates = scopedRoutes.length > 0
+   ? [...scopedOwners].map(([archive, routes]) => ({ archive, routes }))
+   : [{ archive: redirectClaim, routes: [] as Array<{ locale: string; path: string }> }];
+  for (const { archive, routes } of candidates) {
+   // A unique redirect claim supplies history, even if the offensive source
+   // leaf lost its locality. The clean destination still needs full proof.
+   if (!archive || !hasRecordedJobIdentity(archive)) continue;
   for (const locale of localeList) {
+   const sourceRoutes = routes.filter((route) => route.locale === locale);
+   if (routes.length > 0 && sourceRoutes.length !== 1) continue;
+   if (sourceRoutes.length === 1 && !expiredArchiveOwners.matchesRoute(archive, sourceRoutes[0].path)) continue;
    if (isCurrentSlugForLocale(oldSlug, locale)) continue;
    const target = expiredOffensiveAliasTarget(archive, oldSlug, locale, (slug) =>
     bridgeSlugSet.has(slug) || isCurrentSlugForLocale(slug, locale));
    if (!target) continue;
    const targetSlug = demandRouteSlug(target);
-   if (RESERVED_HUB_SLUGS.has(targetSlug) || !expiredArchiveOwners.matches(archive, targetSlug)) continue;
-   // The archive can publish the clean slug in its verified canton while
-   // tracking still points at the previous canton.
-   if (canonicalGermanRoutePath(locale, normalizedRoutePath(tracking[targetSlug]?.[locale] ?? '')) !== target
-       && !expiredArchiveRouteReplacesRegistry(locale, targetSlug, target, tracking, nativeJobPrefixByLocaleAndSlug, target)) continue;
+   if (RESERVED_HUB_SLUGS.has(targetSlug)) continue;
+   if (expiredArchiveOwners.hasRouteClaim(target)) {
+    const targetRoutes = expiredArchiveOwners.pathScopedRoutes(targetSlug)
+     .filter((route) => route.job === archive && route.locale === locale && normalizedRoutePath(route.path) === target);
+    if (targetRoutes.length !== 1 || !expiredArchiveOwners.matchesRoute(archive, target)) continue;
+   } else {
+    if (!expiredArchiveOwners.matches(archive, targetSlug)) continue;
+    // The archive can publish the clean slug in its verified canton while
+    // tracking still points at the previous canton.
+    if (canonicalGermanRoutePath(locale, normalizedRoutePath(tracking[targetSlug]?.[locale] ?? '')) !== target
+        && !expiredArchiveRouteReplacesRegistry(locale, targetSlug, target, tracking, nativeJobPrefixByLocaleAndSlug, target)) continue;
+   }
    const awaiting = offensiveAliasesAwaitingTarget.get(target) ?? [];
    awaiting.push(expiredRouteLedgerKey(locale, oldSlug));
    offensiveAliasesAwaitingTarget.set(target, awaiting);
    offensiveAliasSourceSlugs.add(oldSlug);
   }
+  }
  }
  bridgeSlugSet.clear();
- const recordOffensiveAliasTarget = (path: string, slug: string, archive: ExpiredArchiveRecord | undefined): void => {
+ const recordOffensiveAliasTarget = (path: string, slug: string, archive: ExpiredArchiveRecordWithIdentity | undefined): void => {
   const fullPath = withSlash(path);
   const awaiting = offensiveAliasesAwaitingTarget.get(fullPath);
-  if (!awaiting || !archive || !expiredArchiveOwners.matches(archive, slug) || demandRouteSlug(fullPath) !== slug) return;
+  if (!awaiting || !archive || demandRouteSlug(fullPath) !== slug) return;
+  const ownsTarget = expiredArchiveOwners.hasRouteClaim(fullPath)
+   ? expiredArchiveOwners.matchesRoute(archive, fullPath)
+   : expiredArchiveOwners.matches(archive, slug);
+  if (!ownsTarget) return;
   for (const alias of awaiting) expiredOffensiveAliases.set(alias, fullPath);
  };
  setExpiredOffensiveAliases(expiredOffensiveAliases, verifiedExpiredTermPaths);
@@ -15716,7 +15728,7 @@ ${staticAnalyticsHtml}
   if ((expiredSlugIndex + 1) % (EXPIRED_HTML_CACHE_CHUNK_SIZE * EXPIRED_MEM_MILESTONE_EVERY_CHUNKS) === 0) {
    logJobsSeoMem('expired-sweep-progress', {
     expiredSlugIndex: expiredSlugIndex + 1,
-    expiredSlugs: expiredSlugs.length,
+    expiredSlugs: expiredSweepTasks.length,
     expiredCount,
     expiredHtmlCacheChunks,
     jobsSeoHtmlGcRuns,
@@ -15840,20 +15852,51 @@ ${staticAnalyticsHtml}
  return a.localeCompare(b);
  });
 
+ // Most registry slugs have one archive owner and keep the compact slug-keyed
+ // path. When the same leaf names distinct canton routes, carry each selected
+ // payload forward with its canonical route instead of looking it up by leaf.
+ type ExpiredSweepTask = {
+  slug: string;
+  owner: ExpiredArchiveRecordWithIdentity | undefined;
+  routePaths?: Partial<Record<JobSeoLocale, string>>;
+  pathScoped: boolean;
+  blocked?: boolean;
+ };
+ const expiredSweepTasks: ExpiredSweepTask[] = [];
+ for (const slug of expiredSlugs) {
+  const scopedRoutes = expiredArchiveOwners.pathScopedRoutes(slug);
+  if (scopedRoutes.length === 0) {
+   const owner = expiredBySlug.get(slug) ?? archiveOverflow.get(slug);
+   expiredSweepTasks.push({
+    slug,
+    owner,
+    pathScoped: false,
+    blocked: !owner && expiredArchiveOwners.hasClaim(slug),
+   });
+   continue;
+  }
+  // One posting may own distinct canonical URLs with the same locale+slug
+  // (for example its canton route and the emitted legacy-TI mirror). Keep one
+  // exact route per sweep task so neither path is reconstructed from the
+  // record's single factual canton.
+  expiredSweepTasks.push(...expiredArchiveRouteSweepTasks(slug, scopedRoutes));
+ }
+
  // Retain payloads only for verified registry routes that the expired pass
  // leaves for a later emitter. The path key shares an overflow offset when
  // the row is already on disk, and holds no payload in memory otherwise.
  const historicalArchivePayloads = new HistoricalArchivePayloads(archiveOverflow);
- const recordWasVerifiedForRoute = (job: any, path: string, locale: string, slug: string, exactOnly = false): boolean => {
+ const recordWasVerifiedForRoute = (job: ExpiredArchiveRecordWithIdentity | undefined, path: string, locale: string, slug: string, exactOnly = false): boolean => {
   const leaf = demandRouteSlug(path);
-  return verifiedExpiredArchiveRoute(job, leaf, locale, exactOnly)
-   && (leaf === slug || !expiredArchiveOwners.hasClaim(leaf) || expiredArchiveOwners.matches(job, leaf));
+  if (!verifiedExpiredArchiveRoute(job, leaf, locale, exactOnly)) return false;
+  if (expiredArchiveOwners.hasRouteClaim(path)) return expiredArchiveOwners.matchesRoute(job, path);
+  return leaf === slug || !expiredArchiveOwners.hasClaim(leaf) || expiredArchiveOwners.matches(job, leaf);
  };
- const retainUnclaimedArchiveRoutes = (slug: string, job: any): void => {
+ const retainUnclaimedArchiveRoutes = (slug: string, job: ExpiredArchiveRecordWithIdentity | undefined, routePaths?: Partial<Record<JobSeoLocale, string>>): void => {
   if (!job) return;
   const pendingPaths: string[] = [];
   for (const locale of selfHealLocales) {
-   const path = tracking[slug]?.[locale];
+   const path = routePaths ? routePaths[locale] : tracking[slug]?.[locale];
    if (!path || isSelfHealTrackingPathClaimed(path) || !recordWasVerifiedForRoute(job, path, locale, slug, true)) continue;
    pendingPaths.push(localePathClaimKey(path));
   }
@@ -15906,8 +15949,8 @@ ${staticAnalyticsHtml}
    }
    aliases.push(alias);
   }
-  for (const slug of expiredSlugs) {
-   const row = expiredBySlug.get(slug);
+  for (const task of expiredSweepTasks) {
+   const row = task.owner;
    if (row) progressiveExpiredReadersByRow.set(
     row,
     (progressiveExpiredReadersByRow.get(row) ?? 0) + 1,
@@ -15920,11 +15963,11 @@ ${staticAnalyticsHtml}
    if (!progressiveExpiredReadersByRow.has(row)) releaseExpiredSweepArchiveRow(row);
   }
  }
- const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number, owner: any): void => {
-  retainUnclaimedArchiveRoutes(slug, owner);
-  archiveOverflow.delete(slug);
+ const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number, owner: ExpiredArchiveRecordWithIdentity | undefined, task: ExpiredSweepTask): void => {
+  retainUnclaimedArchiveRoutes(slug, owner, task.routePaths);
+  if (!task.pathScoped) archiveOverflow.delete(slug);
   if (!progressiveExpiredReleaseEnabled) return;
-  const archiveRow = expiredBySlug.get(slug);
+  const archiveRow = task.pathScoped ? owner : expiredBySlug.get(slug);
   if (archiveRow && progressiveExpiredAliasesByRow && progressiveExpiredReadersByRow) {
    const remainingReaders = (progressiveExpiredReadersByRow.get(archiveRow) ?? 1) - 1;
    if (remainingReaders <= 0) releaseExpiredSweepArchiveRow(archiveRow);
@@ -15936,14 +15979,14 @@ ${staticAnalyticsHtml}
    progressiveExpiredBySlugEntriesReleased++;
   }
   if (orphanGscData.delete(slug)) progressiveExpiredOrphanEntriesReleased++;
-  if (
+  if (!task.pathScoped && (
    !currentSlugs.has(slug)
    && !progressiveExpiredCrossLocaleSlugs?.has(slug)
    && pruneSelfHealTrackingRow(tracking, slug, selfHealLocales, isSelfHealTrackingPathClaimed)
-  ) {
+  )) {
    progressiveExpiredTrackingRowsReleased++;
   }
-  expiredSlugs[expiredSlugIndex] = '';
+  expiredSweepTasks[expiredSlugIndex].slug = '';
  };
 
  // Same safety predicate the sitemap candidate set applies: a route the
@@ -15972,10 +16015,38 @@ ${staticAnalyticsHtml}
  // variants a job can be emitted under (its key and its registry slug).
  const demandRouteCandidates = new Set<string>();
  let demandRouteOwners = new Map<string, Set<string>>();
+ const expiredSweepRouteOwners = new Map<string, Set<object>>();
+ for (const task of expiredSweepTasks) {
+  if (!task.owner || !task.routePaths) continue;
+  for (const [routeLocale, routePath] of Object.entries(task.routePaths)) {
+   if (!routePath) continue;
+   const key = demandRouteKey(routeLocale, normalizeDemandRoutePath(routePath));
+   let owners = expiredSweepRouteOwners.get(key);
+   if (!owners) {
+    owners = new Set<object>();
+    expiredSweepRouteOwners.set(key, owners);
+   }
+   owners.add(task.owner);
+  }
+ }
+ const expiredRouteOwnedByAnotherArchive = (locale: string, routePath: string, owner: object | undefined): boolean => {
+  const candidates = expiredSweepRouteOwners.get(demandRouteKey(locale, normalizeDemandRoutePath(routePath)));
+  if (!candidates) return false;
+  for (const candidate of candidates) if (candidate !== owner) return true;
+  return false;
+ };
  if (gscDemand.active && gscDemand.impressedRoutePaths) {
-  for (const candidateSlug of expiredSlugs) {
+  for (const task of expiredSweepTasks) {
+   const candidateSlug = task.slug;
+   if (!candidateSlug) continue;
    for (const candidateLocale of localeList) {
-    const registryLeaf = demandRouteSlug(tracking[candidateSlug]?.[candidateLocale] ?? '');
+    const candidatePath = task.pathScoped
+     ? task.routePaths?.[candidateLocale] ?? ''
+     : tracking[candidateSlug]?.[candidateLocale] ?? '';
+    if (task.routePaths?.[candidateLocale]) {
+     demandRouteCandidates.add(demandRouteKey(candidateLocale, candidatePath));
+    }
+    const registryLeaf = demandRouteSlug(candidatePath);
     for (const variant of registryLeaf && registryLeaf !== candidateSlug ? [candidateSlug, registryLeaf] : [candidateSlug]) {
      for (const found of gscDemand.impressedRoutePaths(candidateLocale, variant)) {
       demandRouteCandidates.add(demandRouteKey(candidateLocale, found));
@@ -15992,24 +16063,40 @@ ${staticAnalyticsHtml}
   const canton = resolveCantonFromSection(locale as CantonLocale, section);
   return canton !== null && canton !== AGGREGATE_KEY;
  };
- for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSlugs.length; expiredSlugIndex++) {
- const slug = expiredSlugs[expiredSlugIndex];
- const expiredRouteOwner = expiredBySlug.get(slug) ?? archiveOverflow.get(slug);
+ for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSweepTasks.length; expiredSlugIndex++) {
+ const sweepTask = expiredSweepTasks[expiredSlugIndex];
+ const slug = sweepTask.slug;
+ if (!slug) continue;
+ if (sweepTask.blocked) {
+  expiredSweepTasks[expiredSlugIndex].slug = '';
+  await drainExpiredSweepSlot(expiredSlugIndex);
+  continue;
+ }
+ const expiredRouteOwner = sweepTask.owner;
  const trackedPaths = tracking[slug];
- const routeAwarePaths = { ...trackedPaths };
+ const routeAwarePaths = sweepTask.routePaths ? { ...sweepTask.routePaths } : { ...trackedPaths };
  for (const locale of localeList) {
-  const trackedPath = trackedPaths?.[locale];
+  const trackedPath = sweepTask.pathScoped ? routeAwarePaths[locale] : trackedPaths?.[locale];
   if (!expiredRouteOwner) continue;
+  if (sweepTask.pathScoped && !trackedPath) continue;
   if (trackedPath && !recordWasVerifiedForRoute(expiredRouteOwner, trackedPath, locale, slug)) {
    // Keep this locale for self-healing, which resolves the actual route.
    delete routeAwarePaths[locale];
    continue;
   }
-  if (!trackedPath && !verifiedExpiredArchiveRoute(expiredRouteOwner, slug, locale)) continue;
-  const routeCanton = resolveArchiveRouteCanton(expiredRouteOwner, locale, slug);
-  if (routeCanton && (!trackedPath || demandRouteSlug(trackedPath) === slug)) {
+  if (sweepTask.pathScoped) continue;
+  if (trackedPath && demandRouteSlug(trackedPath) !== slug) continue;
+  if (!verifiedExpiredArchiveRoute(expiredRouteOwner, slug, locale)) continue;
+  const routeCanton = resolveArchiveRouteCanton(expiredRouteOwner, locale, slug, trackedPath);
+  if (routeCanton) {
    routeAwarePaths[locale] = buildCanonicalJobDetailPath(locale, routeCanton, slug);
+   continue;
   }
+  // A stale registry section is not evidence against a verified archive's
+  // canonical route. Resolve that route separately rather than emitting the
+  // archive payload under the stale section.
+  const canonical = resolveExpiredRouteForEmission(expiredRouteOwner, locale, slug);
+  if (canonical.kind === 'resolved') routeAwarePaths[locale] = canonical.path;
  }
  if (restoredArchiveSlugs.has(slug)) {
   for (const locale of localeList) {
@@ -16057,18 +16144,20 @@ ${staticAnalyticsHtml}
   delete paths[locale];
  }
  if (!localeList.some((locale) => paths[locale])) {
-  releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner);
+  releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
   await drainExpiredSweepSlot(expiredSlugIndex);
   continue;
  }
- const expiredArchiveOverflowOwned = !expiredBySlug.has(slug) && expiredSliceOverflow.has(slug);
+ const expiredArchiveOverflowOwned = sweepTask.pathScoped
+  ? !progressiveExpiredArchiveIndexByRow?.has(expiredRouteOwner)
+  : !expiredBySlug.has(slug) && expiredSliceOverflow.has(slug);
  const ejData = expiredRouteOwner;
  // Section owned by the archive record (non-IT, recorded identity, known
  // non-Ticino canton); see expiredArchiveRouteReplacesRegistry.
  const gscInfo = expiredArchiveOwners.hasClaim(slug) ? undefined : orphanGscData.get(slug);
  const __slArchiveIdentity = hasRecordedJobIdentity(ejData) || gscInfo?.recordedIdentity === true;
- const __slArchiveRoute = (routeLocale: JobSeoLocale): string | null =>
-  archiveOwnedRoutePath({ locale: routeLocale, slug, archive: ejData, identityRecorded: __slArchiveIdentity });
+ const __slArchiveRoute = (routeLocale: JobSeoLocale, routePath?: string): string | null =>
+  archiveOwnedRoutePath({ locale: routeLocale, slug, path: routePath, archive: ejData, identityRecorded: __slArchiveIdentity });
 
  // For orphan slugs with no ejData, extract info from the slug itself
  const slugInfo = !ejData?.title && !hasOffensiveTerm(slug) ? extractInfoFromSlug(slug) : null;
@@ -16134,6 +16223,7 @@ ${staticAnalyticsHtml}
     || activeJobDirs.has(localePathClaimKey(demandFull))
     || (demandSection !== null && emittedActiveJobPaths.has(activeJobPathOwnerKey(demandSection, demandLocale, demandSlug)))
     || [...(demandRouteOwners.get(demandRouteKey(demandLocale, demandPath)) ?? [])].some((ownerKey) => ownerKey !== slug)
+    || expiredRouteOwnedByAnotherArchive(demandLocale, demandPath, ejData)
     // Fail closed: a candidate the up-front scan did not look at cannot be proven free.
     || !demandRouteCandidates.has(demandRouteKey(demandLocale, demandPath));
   },
@@ -16163,7 +16253,7 @@ ${staticAnalyticsHtml}
    const candidatePath = paths[candidateLocale];
    if (!candidatePath || !expiredClusterClaim.unclaimedLocales.has(candidateLocale)) return false;
    if (bridgeClaimedPaths.has(candidatePath)
-       || expiredPathRecoveredByWorker(candidateLocale, slug, candidatePath, __slArchiveRoute(candidateLocale))) return false;
+       || expiredPathRecoveredByWorker(candidateLocale, slug, candidatePath, __slArchiveRoute(candidateLocale, candidatePath))) return false;
    const candidatePathKey = candidatePath.replace(/^\/+|\/+$/g, '');
    if (pagePathClaims.has(candidateLocale, candidatePath)
        || (shouldEmitLocale(candidateLocale) && activeJobDirs.has(candidatePathKey))) return false;
@@ -16277,7 +16367,7 @@ ${staticAnalyticsHtml}
  // the old path: it would shadow the Worker redirect and create a duplicate
  // canonical surface. The same guard is applied in the self-healing pass
  // below, which otherwise could recreate this page after the expired phase.
- if (expiredPathRecoveredByWorker(locale, slug, relPath, __slArchiveRoute(locale))) continue;
+ if (expiredPathRecoveredByWorker(locale, slug, relPath, __slArchiveRoute(locale, relPath))) continue;
  // Hoisted dedup pre-check: when a previous (most-recent) slug already
  // claimed this exact locale-prefixed path, skip BEFORE assembling
  // title / body / wc-robots / jsonld / shell. Run 26469566046 profiling
@@ -16296,7 +16386,8 @@ ${staticAnalyticsHtml}
  // another one: hand the section to the job-canon map (`expired-route`), so the
  // registry path (404 at the origin, no stub) is 301ed here by the Worker.
  // Decided here, before the shard filter, like the claim itself.
- if (expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, __slArchiveRoute(locale))
+ if (!sweepTask.pathScoped
+     && expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, __slArchiveRoute(locale, relPath))
      && expiredRouteWritable(relPath)) {
   expiredRouteLedger.set(expiredRouteLedgerKey(locale, slug), expiredRoutePrefix(relPath));
  }
@@ -17163,7 +17254,7 @@ ${staticAnalyticsHtml}
   );
  }
  }
- releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner);
+ releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
  // Bound the WriteCollector background-flush backlog INSIDE this
  // ~150k-page expired-soft-landing loop. Previously the only
  // awaitDrainSlot ran AFTER the whole loop, so _pendingFlushes
@@ -17307,13 +17398,20 @@ ${staticAnalyticsHtml}
  const ejCantonForCrossLocale = sharedResolveJobCanton(ej as { canton?: string; location?: string });
  for (const baseLocale of localeList) {
  const baseSlug = slugByLocale[baseLocale];
- if (!baseSlug || !expiredArchiveOwners.matches(ej, baseSlug)) continue;
+ if (!baseSlug) continue;
+ const baseRouteClaim = resolveExpiredCanonicalRouteForEmission(ej, baseLocale, baseSlug);
+ if (baseRouteClaim.kind !== 'resolved') continue;
+ const baseRouteCanton = baseRouteClaim.canton;
+ const baseRoutePath = withSlash(baseRouteClaim.path);
+ if (expiredArchiveOwners.hasRouteClaim(baseRoutePath)
+     ? !expiredArchiveOwners.matchesRoute(ej, baseRoutePath)
+     : !expiredArchiveOwners.matches(ej, baseSlug)) continue;
  // Per-locale shard build (BUILD_LOCALE): the expired cross-locale bridge is
  // written under baseLocale's prefix, so skip it for locales this shard
  // doesn't own (Fase 1c, same class as the active-job bridge loops below).
  // No-op in the all-locale build.
  if (!shouldEmitLocale(baseLocale)) continue;
- const baseRelativePath = tracking[baseSlug]?.[baseLocale] || '';
+ const baseRelativePath = baseRoutePath;
  const baseCacheKey = jobsSeoHtmlCacheKey(baseLocale, baseRelativePath);
  const baseHtml = readCachedOrEmittedHtml(
   expiredSoftLandingCache,
@@ -17323,7 +17421,7 @@ ${staticAnalyticsHtml}
  );
  if (!baseHtml) continue;
  const baseReuseHash = incrementalManifests?.get(baseLocale)?.getReuseHash(
-  tracking[baseSlug]?.[baseLocale],
+  baseRoutePath,
   'expired-soft-landing',
  ) ?? null;
  const foreignSlugs = new Set<string>();
@@ -17334,7 +17432,6 @@ ${staticAnalyticsHtml}
  }
  if (foreignSlugs.size === 0) continue;
  for (const foreignSlug of foreignSlugs) {
- if (expiredArchiveOwners.hasClaim(foreignSlug) && !expiredArchiveOwners.matches(ej, foreignSlug)) continue;
  // Sector/city hubs win over cross-locale reconciliation — same
  // rationale as the active-jobs block (jobSectorPagesPlugin owns
  // these paths).
@@ -17344,10 +17441,13 @@ ${staticAnalyticsHtml}
  // not let a job bridge occupy `/azienda-*` and produce a page without the
  // company-hub canonical contract (issue #2976).
  if (isCompanyHubNamespaceSlug(foreignSlug, baseLocale)) continue;
- const routeCanton = resolveArchiveRouteCanton(ej, baseLocale, foreignSlug);
- const trackedPath = routeCanton
-  ? buildCanonicalJobDetailPath(baseLocale, routeCanton, foreignSlug)
-  : `${localePrefix[baseLocale]}/${sectionByLocale[baseLocale]}/${foreignSlug}`.replace(/\/+/g, '/');
+ const foreignRouteClaim = resolveExpiredRouteForEmission(ej, baseLocale, foreignSlug);
+ if (foreignRouteClaim.kind !== 'resolved') continue;
+ const routeCanton = foreignRouteClaim.canton;
+ const trackedPath = foreignRouteClaim.path;
+ if (expiredArchiveOwners.hasRouteClaim(trackedPath)
+     ? !expiredArchiveOwners.matchesRoute(ej, trackedPath)
+     : expiredArchiveOwners.hasClaim(foreignSlug) && !expiredArchiveOwners.matches(ej, foreignSlug)) continue;
  const pathResolution = resolveExpiredPathForEmission(baseLocale, trackedPath, foreignSlug);
  if (pathResolution.kind === 'skip') continue;
  const relPath = pathResolution.path;
@@ -17402,19 +17502,23 @@ ${staticAnalyticsHtml}
   crossLocaleExpiredReuseInput,
   'cross-locale-reconciliation',
  );
- const bridgeHtml = crossLocaleExpiredReuse?.hit && !jobsSeoReuse?.shouldRender(crossLocaleExpiredReuse)
+ const reusedBridgeHtml = crossLocaleExpiredReuse?.hit && !jobsSeoReuse?.shouldRender(crossLocaleExpiredReuse)
   ? jobsSeoReuse.reusedHtml(crossLocaleExpiredReuse, STATIC_PAGE_BUILD_ID) || crossLocaleExpiredReuse.html
-  : baseHtml.replace(
-   '</head>',
-   ` <script>window.__BRIDGE_TARGET_SLUG__=${inlineScriptJson(baseSlug)};</script>\n </head>`,
-  );
- // This is a foreign-locale alias, not the canonical expired page. Apply the
- // alias policy after both fresh rendering and cache reuse so incremental HTML
- // cannot resurrect an indexable bridge.
- const noindexCrossLocaleExpiredHtml = noindexJobAliasHtml(bridgeHtml);
- jobsSeoReuse?.finish(crossLocaleExpiredReuse, noindexCrossLocaleExpiredHtml);
- _md(outDir);
- _qw(indexFile, noindexCrossLocaleExpiredHtml);
+  : null;
+ const noindexCrossLocaleExpiredHtml = writeExpiredCrossLocaleBridgeHtml({
+  path: relPath,
+  baseHtml: reusedBridgeHtml ?? baseHtml,
+  targetSlug: baseSlug,
+  alreadyBridge: reusedBridgeHtml !== null,
+  write: (outputPath, html) => {
+   if (outputPath !== relPath) {
+    throw new Error(`[jobs-seo-pages] expired cross-locale writer path changed: ${relPath} -> ${outputPath}`);
+   }
+   jobsSeoReuse?.finish(crossLocaleExpiredReuse, html);
+   _md(outDir);
+   _qw(indexFile, html);
+  },
+ });
  if (incrementalManifests) {
   registerIncrementalPage(baseLocale, relPath, 'cross-locale-reconciliation', crossLocaleExpiredReuseInput);
  }

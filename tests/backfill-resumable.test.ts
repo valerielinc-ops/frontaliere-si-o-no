@@ -584,6 +584,7 @@ describe('backfill-expired-from-history.yml — durable checkpoints', () => {
       title: 'Elettricista di cantiere',
       company: 'Azienda Fixture SA',
       location: 'Lugano',
+      canton: 'TI',
       url: 'https://careers.example.invalid/jobs/4711',
     };
     const active = {

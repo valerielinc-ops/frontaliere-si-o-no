@@ -87,6 +87,8 @@ describe('reconcile slug writer — stable ownership before slug fallback (#7920
 });
 
 describe('reconcile expired cleanup — byte-floor proof alignment', () => {
+  const postingUrl = 'https://example.invalid/jobs/store-manager-zurich';
+  const postingIdentity = `url:${postingUrl}`;
   const activeJob = (company: string) => ({
     slug: 'store-manager-zurich',
     slugByLocale: { it: 'store-manager-zurich' },
@@ -94,6 +96,9 @@ describe('reconcile expired cleanup — byte-floor proof alignment', () => {
     title: 'Store Manager',
     company,
     location: 'Zürich',
+    canton: 'ZH',
+    url: postingUrl,
+    sourceIdentity: postingIdentity,
   });
 
   const expiredJob = (company: string) => ({
@@ -102,6 +107,9 @@ describe('reconcile expired cleanup — byte-floor proof alignment', () => {
     title: 'Store Manager',
     company,
     location: 'Zürich',
+    canton: 'ZH',
+    url: postingUrl,
+    sourceIdentity: postingIdentity,
   });
 
   it('removes an already-attributed expired route only with matching owner metadata', () => {

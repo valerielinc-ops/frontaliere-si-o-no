@@ -729,6 +729,11 @@ describe('expired archive route replaces a stale registry section', () => {
     expect(source).toContain('expiredRouteLedger.set(expiredRouteLedgerKey(locale, slug), expiredRoutePrefix(relPath));');
     // Both expired-loop guards use the archive-aware predicate (sitemap candidates and emission).
     expect(source.match(/expiredPathRecoveredByWorker\((candidateLocale|locale), slug, (candidatePath|relPath), __slArchiveRoute\(/g)).toHaveLength(2);
+    expect(source).toContain('const __slArchiveRoute = (routeLocale: JobSeoLocale, routePath?: string): string | null =>');
+    expect(source).toContain('archiveOwnedRoutePath({ locale: routeLocale, slug, path: routePath, archive: ejData');
+    expect(source).toContain('__slArchiveRoute(candidateLocale, candidatePath)');
+    expect(source).toContain('__slArchiveRoute(locale, relPath)');
+    expect(source).not.toContain('pathScopedArchiveRoute');
     // The registry path never serves a stub for a slug whose archive page lives elsewhere.
     expect(source).toMatch(/const __archiveRoutePrefix = expiredRouteLedger\.get\(expiredRouteLedgerKey\(locale, slug\)\);\s*\n\s*if \(__archiveRoutePrefix !== undefined && __archiveRoutePrefix !== expiredRoutePrefix\(relPath\)\) continue;/);
   });

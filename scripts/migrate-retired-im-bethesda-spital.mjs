@@ -38,7 +38,8 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { mergeRetiredCrawlerJobs, localeRouteKeys } from './reconcile-crawler-company-ownership.mjs';
-import { archiveRemovedJobsToSlice } from './lib/expired-jobs-archive.mjs';
+import { archiveRemovedJobsToSlice, isDistinctRouteOwnershipRefusal } from './lib/expired-jobs-archive.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from './lib/published-slug-stability.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
 import { extractUmantisDetailContent, isDetailContentValid } from './lib/umantis-listing-common.mjs';
 import { normalizeDescriptionBullets } from './lib/crawler-template.mjs';
@@ -76,10 +77,9 @@ export const RETIRED_FRAGMENT_TO_VACANCY = new Map([
  *   canonical slice does not hold yet ('' when the page gave nothing usable).
  * @returns {{ jobs: object[], archived: object[], collapsed: number, rehomed: number,
  *   slugsTransferred: number, routesBefore: number, routesAfter: number }}
- *   `archived`: retired records whose vacancy has no usable canonical body.
- *   They are NOT published under the canonical crawler with the retired
- *   teaser text; the caller files them in the expired archive, where their
- *   routes stay served as soft landings.
+ *   `archived`: retired records without a usable canonical body or with
+ *   verified routes the active canonical record cannot emit. The caller
+ *   files them in the expired archive to preserve those routes.
  */
 export function migrateRetiredImBethesdaJobs(canonicalJobs, retiredJobs, opts = {}) {
   const detailFor = typeof opts.detailFor === 'function' ? opts.detailFor : () => '';
@@ -118,7 +118,16 @@ export function migrateRetiredImBethesdaJobs(canonicalJobs, retiredJobs, opts = 
       needsRetranslation: true,
     });
   }
-  const result = mergeRetiredCrawlerJobs(canonicalJobs, toMerge, CANONICAL_KEY);
+  const result = mergeRetiredCrawlerJobs(canonicalJobs, toMerge, CANONICAL_KEY, {
+    onUnmergeable(job, error) {
+      const claims = jobDetailOwnershipRouteClaimsFor(job, { expired: false });
+      if (!isDistinctRouteOwnershipRefusal(error) || claims.length === 0
+        || claims.some((claim) => !claim.resolved)) throw error;
+      // The canonical record still publishes this vacancy. Keep its former
+      // exact paths in the archive and never rehome the retired teaser.
+      archived.push({ ...job, companyKey: CANONICAL_KEY, company: canonicalJobs[0]?.company || job.company });
+    },
+  });
   const before = new Set([...canonicalJobs, ...retiredJobs].flatMap((job) => [...localeRouteKeys(job)]));
   const after = new Set([...result.jobs, ...archived].flatMap((job) => [...localeRouteKeys(job)]));
   const lost = [...before].filter((route) => !after.has(route));

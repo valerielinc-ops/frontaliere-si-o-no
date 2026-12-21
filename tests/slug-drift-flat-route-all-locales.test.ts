@@ -7,9 +7,8 @@
  */
 import { describe, it, expect, beforeEach } from 'vitest';
 import { trackSlugHistoryDrift } from '../scripts/assemble-jobs-dataset.mjs';
-import { localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
 import { clear } from '../scripts/lib/slug-history-journal.mjs';
-import { LOCALES as WRITER_LOCALES } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { LOCALES as WRITER_LOCALES, getPreviousSlugsForLocale } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { DEFAULT_JOB_LOCALES } from '../scripts/lib/job-locale-core.mjs';
 
 const FLAT = 'old-unattributed-route-example';
@@ -24,8 +23,7 @@ const posting = (extra: Record<string, unknown> = {}) => ({
 });
 
 const servedIn = (job: unknown, slug: string) => {
-  const keys = localeRouteKeys(job as never);
-  return LOCALES.filter((locale) => keys.has(`${locale}:${slug}`));
+  return LOCALES.filter((locale) => getPreviousSlugsForLocale(job, locale).includes(slug));
 };
 
 describe('trackSlugHistoryDrift keeps an unattributed route on every locale', () => {

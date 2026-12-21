@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   checkJobPostingEmitterCensus,
+  inspectJobPostingEmitter,
   JOBPOSTING_EMITTER_MANIFEST,
   JOBPOSTING_EMITTER_MANIFEST_VERSION,
   JOBPOSTING_PUBLIC_VARIANTS,
@@ -12,6 +13,19 @@ describe('public JobPosting emitter census', () => {
   it('keeps every public path registered and builder-backed', () => {
     const result = checkJobPostingEmitterCensus();
     expect(result.failures, result.failures.join('\n')).toEqual([]);
+  });
+
+  it('does not count the expired archive owner type import as a public emitter', () => {
+    const source = readFileSync('build-plugins/shared/expiredArchiveOwner.ts', 'utf8');
+    expect(source).toContain("import type { JobInput } from './jobPostingSchema';");
+    expect(inspectJobPostingEmitter(process.cwd(), {
+      sourceFile: 'build-plugins/shared/expiredArchiveOwner.ts',
+    })).toMatchObject({
+      importedBuilders: [],
+      calledBuilders: [],
+      directDeclarations: [],
+      hasBuilderImport: false,
+    });
   });
 
   it('is versioned and covers every locale prefix and public variant', () => {

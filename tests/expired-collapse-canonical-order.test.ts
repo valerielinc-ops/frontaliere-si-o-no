@@ -6,6 +6,7 @@ import {
 type TestEntry = {
   slug: string;
   companyKey: string;
+  canton: string;
   expiredAt: string;
   slugByLocale?: Record<string, string>;
   previousSlugsByLocale?: Record<string, string[]>;
@@ -16,6 +17,7 @@ const sameExpiry = '2026-09-01T00:00:00.000Z';
 const entry = (slug: string): TestEntry => ({
   slug,
   companyKey: 'acme',
+  canton: 'TI',
   expiredAt: sameExpiry,
   slugByLocale: { it: slug },
 });

@@ -18,6 +18,7 @@ import {
 } from '../scripts/lib/expired-jobs-archive.mjs';
 import { clear as clearJournal, replaceSlugRouteEverywhere, summarize } from '../scripts/lib/slug-history-journal.mjs';
 import { isValidJobSlug } from '../scripts/mine-all-job-slugs.mjs';
+import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 const HEX8 = /-[0-9a-f]{8}$/;
@@ -34,6 +35,8 @@ function expiredRecord(over: Record<string, unknown> = {}) {
     title: 'Verkäufer/in',
     company: 'Denner AG',
     companyKey: 'denner',
+    location: 'Horgen',
+    canton: 'ZH',
     expiredAt: '2026-11-01T00:00:00.000Z',
     sourceIdentity: 'url:https://jobs.example/denner/expired-a',
     // inherited flat history: served under EVERY locale
@@ -50,6 +53,8 @@ function activeOwners() {
     url: `https://jobs.example/denner/active-${i}`,
     company: 'Denner AG',
     companyKey: 'denner',
+    location: 'Horgen',
+    canton: 'ZH',
   }));
 }
 
@@ -62,6 +67,9 @@ const aliasesOf = (rows: any[]) => {
   }
   return out;
 };
+const routeFor = (locale: string, slug: string, canton = 'ZH') => jobDetailOwnershipPathsFor(
+  locale, slug, { slug, canton }, { expired: true },
+)?.paths[0];
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 
 beforeEach(() => clearJournal());
@@ -185,7 +193,11 @@ describe('the REAL sequence of passes of the pipeline, repeated', () => {
     url: 'https://jobs.example/denner/removed-job',
     title: 'Verkäufer/in', company: 'Denner AG', companyKey: 'denner',
     location: 'Horgen', addressLocality: 'Horgen',
+    canton: 'ZH',
   });
+  // Includes the emitted legacy-TI mirror of the Italian master slug in
+  // addition to the 6 stems across all four canonical locale paths.
+  const activeRouteOwnershipsPerCycle = stemsOf(6).length * LOCALES.length + 1;
   // the stem is now owned by another, still active, Denner posting
   const stillActive = () => activeOwners().map((job) => ({ ...job }));
 
@@ -209,8 +221,8 @@ describe('the REAL sequence of passes of the pipeline, repeated', () => {
   // locales back onto the aliases the record already holds: same moves, same bytes, every cycle.
   it.each([
     ['without activeJobs first, then with (assemble:1842 then crawler-template)', ['archive-without-active', 'archive-with-active'] as Step[], 0],
-    ['with activeJobs first, then without (reverse order)', ['archive-with-active', 'archive-without-active'] as Step[], stemsOf(6).length * LOCALES.length],
-    ['without activeJobs only (the ~25 update-*.mjs crawlers)', ['archive-without-active'] as Step[], stemsOf(6).length * LOCALES.length],
+    ['with activeJobs first, then without (reverse order)', ['archive-with-active', 'archive-without-active'] as Step[], activeRouteOwnershipsPerCycle],
+    ['without activeJobs only (the ~25 update-*.mjs crawlers)', ['archive-without-active'] as Step[], activeRouteOwnershipsPerCycle],
   ])('N=5 cycles, %s: after the first cycle zero new records, aliases or URLs', (_name, steps, repeatedMoves) => {
     const active = stillActive();
     const snapshots: string[] = [];
@@ -265,7 +277,7 @@ describe('the REAL sequence of passes of the pipeline, repeated', () => {
     expect(archiveRemovedJobsToSlice([other], 'denner', { dir, activeJobs: [] })).toBe(0);
     const rows = readExpiredSlice('denner', { dir }) as any[];
     expect(rows).toHaveLength(1);
-    expect(localeRouteKeys(rows[0]).has('it:a-route-only-the-new-job-had')).toBe(true);
+    expect(localeRouteKeys(rows[0]).has(routeFor('it', 'a-route-only-the-new-job-had'))).toBe(true);
     // and doing it again changes nothing
     const settled = clone(rows);
     expect(archiveRemovedJobsToSlice([other], 'denner', { dir, activeJobs: [] })).toBe(0);
@@ -279,6 +291,7 @@ describe('the REAL sequence of passes of the pipeline, repeated', () => {
       previousSlugs: [`${slug}-old`],
       url: 'https://jobs.example/denner/one-posting',
       title: 'Verkäufer/in', company: 'Denner AG', companyKey: 'denner',
+      location: 'Horgen', canton: 'ZH',
       ...extra,
     });
     const routesOf = (jobs: any[]) => new Set(jobs.flatMap((job) => [...localeRouteKeys(job)]));
@@ -311,9 +324,12 @@ describe('the REAL sequence of passes of the pipeline, repeated', () => {
 
     it('a same-slug replacement inside the call keeps the index coherent: its identity history is indexed', () => {
       archiveRemovedJobsToSlice([sameJob('slug-a')], 'denner', { dir });
-      // the replacement (same slug, newer payload, ANOTHER identity) inherits the old identity through
-      // mergeSourceIdentityHistory, so a later job of the same call with the OLD identity joins it
-      const replacement = sameJob('slug-a', { url: 'https://jobs.example/denner/replacement-posting' });
+      // The replacement carries explicit source history for the old posting, so a later job from
+      // that identity can join it. Same-slug alone is not sufficient ownership evidence.
+      const replacement = sameJob('slug-a', {
+        url: 'https://jobs.example/denner/replacement-posting',
+        sourceIdentityHistory: [{ sourceIdentity: 'url:https://jobs.example/denner/one-posting' }],
+      });
       const returning = sameJob('slug-z');
       expect(archiveRemovedJobsToSlice([replacement, returning], 'denner', { dir })).toBe(0);
       const rows = readExpiredSlice('denner', { dir }) as any[];
@@ -338,14 +354,14 @@ describe('the REAL sequence of passes of the pipeline, repeated', () => {
     const after = readExpiredSlice('denner', { dir }) as any[];
     expect(after).toHaveLength(2);
     const owner = after.find((r) => r.sourceIdentity !== stranger.sourceIdentity)!;
-    expect(localeRouteKeys(owner).has('it:brand-new-slug-of-the-same-job')).toBe(true); // its own route is kept
-    expect(localeRouteKeys(owner).has('it:route-only-the-stranger-serves')).toBe(false); // the stranger's is not copied
+    expect(localeRouteKeys(owner).has(routeFor('it', 'brand-new-slug-of-the-same-job'))).toBe(true); // its own route is kept
+    expect(localeRouteKeys(owner).has(routeFor('it', 'route-only-the-stranger-serves'))).toBe(false); // the stranger's is not copied
   });
 });
 
 describe('replaceSlugRouteEverywhere: cap and dedupe', () => {
   const recordWith = (lengths: Record<string, number>) => {
-    const job: any = { id: 'job-1', slug: 'x', previousSlugs: ['stem'], previousSlugsByLocale: {} };
+    const job: any = { id: 'job-1', slug: 'x', previousSlugs: ['stem'], previousSlugsByLocale: {}, canton: 'TI' };
     for (const [locale, n] of Object.entries(lengths)) {
       job.previousSlugsByLocale[locale] = Array.from({ length: n }, (_, i) => `${locale}-old-${i}`);
     }
@@ -386,22 +402,22 @@ describe('replaceSlugRouteEverywhere: cap and dedupe', () => {
   it('an alias the record already serves from the FLAT view stays served in every locale', () => {
     // A flat slug that also sits in one locale bucket is read as attributed to that bucket only
     // (getPreviousSlugsForLocale): copying the alias into `it` would drop it from en/de/fr.
-    const job: any = { id: 'job-3', slug: 'x', previousSlugs: ['stem', 'stem-aaaaaaaa'] };
+    const job: any = { id: 'job-3', slug: 'x', previousSlugs: ['stem', 'stem-aaaaaaaa'], canton: 'TI' };
     replaceSlugRouteEverywhere(job, 'stem', 'stem-aaaaaaaa', { locale: 'it', source: 'test' });
-    const served = localeRouteKeys(job);
-    for (const locale of LOCALES) expect(served.has(`${locale}:stem-aaaaaaaa`), locale).toBe(true);
-    expect(served.has('it:stem')).toBe(false); // moved away from the colliding locale
-    for (const locale of ['en', 'de', 'fr']) expect(served.has(`${locale}:stem`), locale).toBe(true); // still served elsewhere
+    const served = localeRouteKeys(job, { expired: true });
+    for (const locale of LOCALES) expect(served.has(routeFor(locale, 'stem-aaaaaaaa', 'TI')), locale).toBe(true);
+    expect(served.has(routeFor('it', 'stem', 'TI'))).toBe(false); // moved away from the colliding locale
+    for (const locale of ['en', 'de', 'fr']) expect(served.has(routeFor(locale, 'stem', 'TI')), locale).toBe(true); // still served elsewhere
     expect(job.previousSlugsByLocale.it).not.toContain('stem-aaaaaaaa');
   });
 
   it('the same holds when the stem sits in a locale bucket and the alias in the flat view', () => {
-    const job: any = { id: 'job-4', slug: 'x', previousSlugs: ['stem-aaaaaaaa'], previousSlugsByLocale: { it: ['stem'], en: ['stem'] } };
+    const job: any = { id: 'job-4', slug: 'x', previousSlugs: ['stem-aaaaaaaa'], previousSlugsByLocale: { it: ['stem'], en: ['stem'] }, canton: 'TI' };
     replaceSlugRouteEverywhere(job, 'stem', 'stem-aaaaaaaa', { locale: 'it', source: 'test' });
-    const served = localeRouteKeys(job);
-    for (const locale of LOCALES) expect(served.has(`${locale}:stem-aaaaaaaa`), locale).toBe(true);
-    expect(served.has('it:stem')).toBe(false);
-    expect(served.has('en:stem')).toBe(true);
+    const served = localeRouteKeys(job, { expired: true });
+    for (const locale of LOCALES) expect(served.has(routeFor(locale, 'stem-aaaaaaaa', 'TI')), locale).toBe(true);
+    expect(served.has(routeFor('it', 'stem', 'TI'))).toBe(false);
+    expect(served.has(routeFor('en', 'stem', 'TI'))).toBe(true);
   });
 
   it('renaming into a route the record already holds leaves it once, so a second application is a no-op', () => {

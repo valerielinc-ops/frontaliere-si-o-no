@@ -19,15 +19,30 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {
+  expiredArchiveRouteSweepTasks,
+  resolveArchiveRouteCanton,
+  resolveExpiredCanonicalRouteForEmission,
+} from '../../build-plugins/shared/expiredArchiveRoute';
+import {
+  ExpiredArchiveOwnerIndex,
+  ExpiredSliceOverflow,
+} from '../../build-plugins/shared/expiredSliceOverflow';
+import type { ExpiredArchiveRecordWithIdentity } from '../../build-plugins/shared/expiredArchiveOwner';
+import {
+  archiveFilteredJobsToSlices,
   archiveRemovedJobsToSlice,
   buildExpiredEntry,
+  localeRouteKeys,
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore — .mjs has no type declarations
 } from '../../scripts/lib/expired-jobs-archive.mjs';
+import { duplicateExpiredRouteKeys } from '../../scripts/backfill-expired-from-history.mjs';
 
 function makeTmpDir(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'expired-archive-'));
 }
+
+const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
 
 function readSlice(dir: string, crawlerKey: string): unknown[] {
   const p = path.join(dir, `${crawlerKey}.json`);
@@ -76,7 +91,143 @@ const removedUpdJob = {
   currency: 'CHF',
 };
 
+const removedCoopWilJob = {
+  id: 'company-lj8qh6',
+  slug: 'metzger-in-fleischfachfrau-fleischfachmann-coop-wil',
+  title: 'Metzger:in (Fleischfachfrau / Fleischfachmann)',
+  company: 'Coop Genossenschaft',
+  companyKey: 'coop-ticino',
+  location: 'Turgovia',
+  canton: 'TG',
+  slugByLocale: {
+    it: 'macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-turgovia',
+    en: 'butcher-meat-specialist-coop-wil-lj8qh6',
+    de: 'metzger-in-fleischfachfrau-fleischfachmann-coop-san-gallo',
+    fr: 'boucher-specialiste-de-la-viande-coop-wil-lj8qh6',
+  },
+  previousSlugs: [
+    'metzger-in-fleischfachfrau-fleischfachmann-coop-wil-lj8qh6',
+    'metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-turgovia',
+  ],
+  previousSlugsByLocale: {
+    it: ['metzger-in-fleischfachfrau-fleischfachmann-coop-wil-lj8qh6'],
+    en: ['metzger-in-fleischfachfrau-fleischfachmann-coop-wil-lj8qh6'],
+    de: [
+      'metzger-in-fleischfachfrau-fleischfachmann-coop-wil-lj8qh6',
+      'metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-turgovia',
+    ],
+    fr: ['metzger-in-fleischfachfrau-fleischfachmann-coop-wil-lj8qh6'],
+  },
+  url: 'https://jobs.coopjobs.ch/offene-stellen/metzger-in-fleischfachfrau-fleischfachmann/f71df465-0a75-4522-aaf6-290708653fb0',
+};
+
 describe('archiveRemovedJobsToSlice', () => {
+  it('keeps the exact Turgovia owner and legacy-TI mirror when archiving a Swiss-gate Coop Wil drop', () => {
+    const dir = makeTmpDir();
+    const result = archiveFilteredJobsToSlices([
+      { job: removedCoopWilJob, reason: 'unknown locality' },
+    ], { dir });
+
+    expect(result).toEqual({ added: 1, skipped: 0, byCrawler: { 'coop-ticino': 1 } });
+    const entries = readSlice(dir, 'coop-ticino') as Array<Record<string, unknown>>;
+    const entry = entries.find((candidate) => candidate.slug === removedCoopWilJob.slug);
+    expect(entry).toBeDefined();
+    expect(entry?.routeOwners).toEqual(expect.arrayContaining([
+      {
+        locale: 'it',
+        slug: removedCoopWilJob.slug,
+        path: '/cerca-lavoro-turgovia/metzger-in-fleischfachfrau-fleischfachmann-coop-wil',
+        canton: 'TG',
+      },
+      {
+        locale: 'it',
+        slug: removedCoopWilJob.slug,
+        path: '/cerca-lavoro-ticino/metzger-in-fleischfachfrau-fleischfachmann-coop-wil',
+        canton: 'TI',
+      },
+    ]));
+    const archived = entry as Record<string, unknown>;
+    const canonicalPath = '/cerca-lavoro-turgovia/metzger-in-fleischfachfrau-fleischfachmann-coop-wil/';
+    const mirrorPath = '/cerca-lavoro-ticino/metzger-in-fleischfachfrau-fleischfachmann-coop-wil/';
+    expect(resolveExpiredCanonicalRouteForEmission(archived, 'it', removedCoopWilJob.slug)).toEqual({
+      kind: 'resolved',
+      locale: 'it',
+      slug: removedCoopWilJob.slug,
+      path: canonicalPath,
+      canton: 'TG',
+    });
+    expect(resolveArchiveRouteCanton(archived, 'it', removedCoopWilJob.slug, canonicalPath)).toBe('TG');
+    expect(resolveArchiveRouteCanton(archived, 'it', removedCoopWilJob.slug, mirrorPath)).toBe('TI');
+    expect(duplicateExpiredRouteKeys([archived])).toEqual([]);
+
+    const samePathSlug = 'coop-wil-direct-canonical-route';
+    const samePath = `/cerca-lavoro-turgovia/${samePathSlug}`;
+    const samePathArchive = {
+      slug: samePathSlug,
+      slugByLocale: { it: samePathSlug },
+      title: 'Coop Wil direct canonical route',
+      location: 'Turgovia',
+      canton: 'TG',
+      routeOwners: [{ locale: 'it', slug: samePathSlug, path: samePath, canton: 'TG' }],
+    };
+    expect(resolveExpiredCanonicalRouteForEmission(samePathArchive, 'it', samePathSlug)).toEqual({
+      kind: 'resolved',
+      locale: 'it',
+      slug: samePathSlug,
+      path: `${samePath}/`,
+      canton: 'TG',
+    });
+    expect(duplicateExpiredRouteKeys([samePathArchive])).toEqual([]);
+
+    const ownerIndex = new ExpiredArchiveOwnerIndex<ExpiredArchiveRecordWithIdentity>(
+      new Map<string, ExpiredArchiveRecordWithIdentity>(),
+      new ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity>(),
+      (slug) => slug === removedCoopWilJob.slug,
+    );
+    ownerIndex.add([archived as unknown as ExpiredArchiveRecordWithIdentity], 10, () => 1);
+    const exactRoutes = ownerIndex.pathScopedRoutes(removedCoopWilJob.slug)
+      .filter((route) => route.locale === 'it');
+    expect(exactRoutes.map((route) => route.path)).toEqual(expect.arrayContaining([
+      canonicalPath.replace(/^\/+|\/+$/g, ''),
+      mirrorPath.replace(/^\/+|\/+$/g, ''),
+    ]));
+    expect(exactRoutes).toHaveLength(2);
+    const routeTasks = expiredArchiveRouteSweepTasks(removedCoopWilJob.slug, exactRoutes.map((claim) => ({
+      locale: claim.locale,
+      path: claim.path,
+      job: archived,
+    })));
+    expect(routeTasks).toHaveLength(2);
+    expect(routeTasks.map((task) => `${task.routePaths.it}/`)).toEqual(
+      expect.arrayContaining([canonicalPath, mirrorPath]),
+    );
+
+    const ambiguousArchive = {
+      ...archived,
+      routeOwners: [
+        ...(archived.routeOwners as Array<Record<string, unknown>>),
+        {
+          locale: 'it',
+          slug: removedCoopWilJob.slug,
+          path: canonicalPath.replace(/\/$/, ''),
+          canton: 'AG',
+        },
+      ],
+    };
+    expect(resolveExpiredCanonicalRouteForEmission(ambiguousArchive, 'it', removedCoopWilJob.slug))
+      .toEqual({ kind: 'unknown' });
+    expect(resolveArchiveRouteCanton(
+      archived,
+      'it',
+      removedCoopWilJob.slug,
+      '/cerca-lavoro-turgovia/different-posting/',
+    )).toBeUndefined();
+
+    const routes = localeRouteKeys(archived, { expired: true });
+    expect(routes.has(canonicalPath.replace(/\/$/, ''))).toBe(true);
+    expect(routes.has(mirrorPath.replace(/\/$/, ''))).toBe(true);
+  });
+
   it('writes a new slice file when no prior archive exists', () => {
     const dir = makeTmpDir();
     const added = archiveRemovedJobsToSlice([removedUpdJob], 'upd', { dir });
@@ -84,11 +235,16 @@ describe('archiveRemovedJobsToSlice', () => {
 
     const slice = readSlice(dir, 'upd') as Array<Record<string, unknown>>;
     expect(slice).toHaveLength(1);
-    expect(slice[0].slug).toBe(removedUpdJob.slug);
-    expect(slice[0].slugByLocale).toEqual(removedUpdJob.slugByLocale);
-    expect(slice[0].previousSlugs).toEqual(removedUpdJob.previousSlugs);
-    expect(slice[0].previousSlugsByLocale).toEqual(removedUpdJob.previousSlugsByLocale);
-    expect(typeof slice[0].expiredAt).toBe('string');
+    const [primary] = slice;
+    expect(primary.slug).toBe(removedUpdJob.slug);
+    expect(primary.slugByLocale).toEqual(removedUpdJob.slugByLocale);
+    expect(primary.previousSlugs).toEqual(removedUpdJob.previousSlugs);
+    expect(primary.previousSlugsByLocale).toEqual(removedUpdJob.previousSlugsByLocale);
+    expect(typeof primary.expiredAt).toBe('string');
+    const legacyTiMirror = `/cerca-lavoro-ticino/${removedUpdJob.slug}`;
+    expect(primary).toMatchObject({ canton: 'BE' });
+    expect(primary.routeOwners).toEqual([{ locale: 'it', slug: removedUpdJob.slug, path: legacyTiMirror, canton: 'TI' }]);
+    expect(localeRouteKeys(primary, { expired: true }).has(legacyTiMirror)).toBe(true);
   });
 
   it('merges with existing entries instead of overwriting', () => {
@@ -108,7 +264,7 @@ describe('archiveRemovedJobsToSlice', () => {
     expect(slice).toHaveLength(2);
     const slugs = slice.map((e) => e.slug).sort();
     expect(slugs).toContain('old-removed-job');
-    expect(slugs).toContain(removedUpdJob.slug);
+    expect(slugs.filter((slug) => slug === removedUpdJob.slug)).toHaveLength(1);
   });
 
   it('keeps the most-recently-expired entry when a slug is re-archived', () => {
@@ -126,7 +282,7 @@ describe('archiveRemovedJobsToSlice', () => {
     );
     const second = readSlice(dir, 'upd') as Array<Record<string, unknown>>;
     expect(second).toHaveLength(1);
-    expect((second[0].expiredAt as string) >= firstExpiredAt).toBe(true);
+    expect(Date.parse(second[0].expiredAt as string)).toBeGreaterThanOrEqual(Date.parse(firstExpiredAt));
   });
 
   it('skips jobs without a slug (no static page to land on)', () => {
@@ -171,13 +327,22 @@ describe('archiveRemovedJobsToSlice', () => {
     const dir = makeTmpDir();
     const older = {
       ...removedUpdJob,
-      slug: 'older-removed-job',
-      slugByLocale: { it: 'older-removed-job' },
+      id: 'upd-older-crawler-posting',
+      url: 'https://jobs.example.invalid/job/older-upd-posting',
+      sourceIdentity: 'url:https://jobs.example.invalid/job/older-upd-posting',
+      slug: 'older-complete-job',
+      slugByLocale: { it: 'older-complete-job' },
+      previousSlugs: [],
+      previousSlugsByLocale: {},
+      expiredAt: daysAgo(2),
     };
     fs.writeFileSync(
       path.join(dir, 'upd.json'),
       JSON.stringify(
-        [{ slug: 'older-removed-job', expiredAt: '2026-04-01T00:00:00.000Z' }],
+        [
+          { slug: 'older-removed-job', expiredAt: '2026-04-01T00:00:00.000Z' },
+          older,
+        ],
         null,
         2,
       ) + '\n',
@@ -185,7 +350,8 @@ describe('archiveRemovedJobsToSlice', () => {
     archiveRemovedJobsToSlice([removedUpdJob], 'upd', { dir });
     const slice = readSlice(dir, 'upd') as Array<Record<string, string>>;
     expect(slice[0].slug).toBe(removedUpdJob.slug); // newer first
-    expect(slice[1].slug).toBe('older-removed-job');
+    expect(slice.find((entry) => entry.slug === 'older-removed-job')).toBeTruthy();
+    expect(slice).toHaveLength(3);
   });
 });
 

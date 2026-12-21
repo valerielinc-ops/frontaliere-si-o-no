@@ -1,16 +1,16 @@
 {
   "key": "grand-hotel-kronenhof",
   "label": "kronenhof",
-  "generatedAt": "2026-12-20T09:08:29.727Z",
+  "generatedAt": "2026-12-21T09:02:19.434Z",
   "total": 1,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 1245,
-  "avgDurationMs": 1245,
+  "durationMs": 1235,
+  "avgDurationMs": 1235,
   "durationHistory": [
-    1245
+    1235
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,11 +38,11 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "jobStartDate": "2027-01-01T00:00:00.000000Z",
-      "validThrough": "2027-03-07T09:08:27.583Z",
+      "validThrough": "2027-03-07T09:02:17.694Z",
       "contract": "permanent",
       "employmentType": "full-time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-20T09:08:27.583Z",
+      "crawledAt": "2026-12-21T09:02:17.694Z",
       "id": "grand-hotel-kronenhof-06be0a2da9b8",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -82,5 +82,5 @@
       }
     }
   ],
-  "codeCommit": "bf159daf8854309f7a5638b5f0710bdeed67af69"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

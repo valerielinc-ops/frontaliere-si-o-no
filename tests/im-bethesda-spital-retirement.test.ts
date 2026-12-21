@@ -1,6 +1,8 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { archiveRemovedJobsToSlice, localeRouteKeys, readExpiredSlice } from '../scripts/lib/expired-jobs-archive.mjs';
 import { migrateRetiredImBethesdaJobs } from '../scripts/migrate-retired-im-bethesda-spital.mjs';
 
 const ROOT = process.cwd();
@@ -49,7 +51,7 @@ describe('retired duplicate crawler im-bethesda-spital', () => {
     }
   });
 
-  it('moves every retired route onto the canonical crawler without losing one', () => {
+  it('preserves canonical listings and archives exact routes the active twin cannot emit', () => {
     const PAGE = 'https://www.bethesda-spital.ch/de/ueber-uns/karriere/jobs.html';
     const canonical = [{
       id: 'bethesda-spital-f45b429950e8',
@@ -57,6 +59,7 @@ describe('retired duplicate crawler im-bethesda-spital', () => {
       title: 'Oberärztin / Oberarzt Klinik für Frauenmedizin (60 - 100%)',
       company: 'Bethesda Spital',
       companyKey: 'bethesda-spital',
+      canton: 'BS',
       companyDomain: 'bethesda-spital.ch',
       source: 'Bethesda Spital Dedicated Parser (Umantis listing tenant 2998)',
       slug: 'oberarztin-oberarzt-klinik-fur-frauenmedizin-60-100-bethesda-spital-basel',
@@ -69,6 +72,7 @@ describe('retired duplicate crawler im-bethesda-spital', () => {
         title: canonical[0].title,
         company: '& im Bethesda Spital',
         companyKey: 'im-bethesda-spital',
+        canton: 'BS',
         slug: 'oberarztin-oberarzt-klinik-per-frauenmedizin-60-100-im-bethesda-spital-basel',
         slugByLocale: { it: 'oberarztin-oberarzt-klinik-per-frauenmedizin-60-100-im-bethesda-spital-basel' },
       },
@@ -80,6 +84,7 @@ describe('retired duplicate crawler im-bethesda-spital', () => {
         title: 'Assistenzärztin/Assistenzarzt Klinik Rheumatologie und Schmerzmedizin 100%',
         company: '& im Bethesda Spital',
         companyKey: 'im-bethesda-spital',
+        canton: 'BS',
         slug: 'assistenzarztin-assistenzarzt-klinik-rheumatologie-e-schmerzmedizin-100-im-bethesda-spital-basel',
         slugByLocale: { it: 'assistenzarztin-assistenzarzt-klinik-rheumatologie-e-schmerzmedizin-100-im-bethesda-spital-basel' },
         // The retired crawler's JSON-LD teaser and its translations.
@@ -96,12 +101,23 @@ describe('retired duplicate crawler im-bethesda-spital', () => {
       detailFor: (vacancyId: string) => (vacancyId === '328' ? CANONICAL_BODY : ''),
     });
 
-    expect(result.collapsed).toBe(1);
+    expect(result.collapsed).toBe(0);
     expect(result.rehomed).toBe(1);
-    expect(result.archived).toHaveLength(0);
+    expect(result.archived.map((job: { slug: string }) => job.slug)).toEqual([retired[0].slug]);
     expect(result.routesAfter).toBe(result.routesBefore);
     expect(result.jobs).toHaveLength(2);
-    expect(result.jobs[0].previousSlugsByLocale?.it).toContain(retired[0].slugByLocale.it);
+    expect(result.jobs[0]).toEqual(canonical[0]);
+    const dir = mkdtempSync(resolve(tmpdir(), 'bethesda-route-retirement-'));
+    try {
+      archiveRemovedJobsToSlice(result.archived, 'bethesda-spital', { dir });
+      const archive = readExpiredSlice('bethesda-spital', { dir });
+      const served = new Set(archive.flatMap((job) => [...localeRouteKeys(job, { expired: true })]));
+      const retiredUrls = localeRouteKeys(retired[0], { expired: false });
+      expect(retiredUrls.size).toBeGreaterThan(1);
+      for (const url of retiredUrls) expect(served.has(url), url).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
     expect(result.jobs[1]).toMatchObject({
       companyKey: 'bethesda-spital',
       company: 'Bethesda Spital',
@@ -120,7 +136,7 @@ describe('retired duplicate crawler im-bethesda-spital', () => {
     const withoutBody = migrateRetiredImBethesdaJobs(canonical, retired, { detailFor: () => '' });
     expect(withoutBody.rehomed).toBe(0);
     expect(withoutBody.jobs).toHaveLength(1);
-    expect(withoutBody.archived.map((job: { slug: string }) => job.slug)).toEqual([retired[1].slug]);
+    expect(withoutBody.archived.map((job: { slug: string }) => job.slug)).toEqual([retired[1].slug, retired[0].slug]);
     expect(withoutBody.routesAfter).toBe(withoutBody.routesBefore);
     expect(() => migrateRetiredImBethesdaJobs(canonical, [{ ...retired[0], url: `${PAGE}#job-unknown` }]))
       .toThrow(/unknown retired record/);

@@ -30,6 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isSliceFile } from './crawler-slice-files.mjs';
 import { crawlerJobActivity } from './crawler-job-activity.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
 
 export { isSliceFile };
 
@@ -138,13 +139,13 @@ export function normalizeSourceHost(raw = '') {
  * @property {Map<string, Set<string>>} activeUrlsByKey crawler key -> URLs seen in
  *   the latest crawl (`crawlerMissStreak` absent/zero), excluding grace-period carry-over
  * @property {Map<string, number>} assembledAtByKey crawler key -> slice timestamp
- * @property {Map<string, Set<string>>} routeOwners     active/history slug -> crawler keys
+ * @property {Map<string, Set<string>>} routeOwners     emitted URL or unresolved locale/slug -> crawler keys
  */
 
 /**
  * @param {string} root  repo root
  * @param {{ urls?: boolean, routes?: boolean }} [opts]  `urls: true` also collects
- *   per-job-URL overlap and `routes: true` collects active/history slug ownership;
+ *   per-job-URL overlap and `routes: true` collects exact active/history route ownership;
  *   both are opt-in because most host callers do not need either full index.
  * @returns {SourceHostOwnership}
  */
@@ -230,16 +231,8 @@ export function loadSourceHostOwnership(root, opts = {}) {
         if (collectRoutes) {
           for (const job of parsedJobs) {
             if (isEmployerAttributionHeld(job)) continue;
-            const routes = [
-              job?.slug,
-              ...Object.values(job?.slugByLocale || {}),
-              ...(Array.isArray(job?.previousSlugs) ? job.previousSlugs : []),
-              ...Object.values(job?.previousSlugsByLocale || {})
-                .flatMap((slugs) => Array.isArray(slugs) ? slugs : []),
-            ];
-            for (const rawRoute of routes) {
-              const route = String(rawRoute ?? '').trim();
-              if (!route) continue;
+            for (const claim of jobDetailOwnershipRouteClaimsFor(job, { expired: false })) {
+              const route = claim.routeKey;
               let owners = routeOwners.get(route);
               if (!owners) routeOwners.set(route, (owners = new Set()));
               owners.add(key);

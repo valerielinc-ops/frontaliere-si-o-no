@@ -40,6 +40,7 @@ import {
   archiveRemovedJobsToSlice,
   collapseDuplicateRouteEntries,
 } from '../scripts/lib/expired-jobs-archive.mjs';
+import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { COMPANY_HQ } from '../scripts/lib/crawler-location-config.mjs';
 import { resolveBrandCanonical } from '../build-plugins/shared/brandCanonicalMap.mjs';
 import { SKIP_LIVE_DATA } from './helpers/live-data';
@@ -63,6 +64,7 @@ interface FixtureJob {
   companyDomain: string;
   url: string;
   slug: string;
+  canton: string;
   slugByLocale: Record<string, string>;
   previousSlugs: string[];
   previousSlugsByLocale: Record<string, string[]>;
@@ -76,11 +78,20 @@ function job(key: string, id: string, slug: string): FixtureJob {
     companyDomain: `${key}.ch`,
     url: `https://jobs.example/${id}/00000000-0000-4000-8000-${id.padStart(12, '0')}`,
     slug,
+    canton: 'TI',
     slugByLocale: { it: slug, de: `${slug}-de` },
     previousSlugs: [`${slug}-legacy`],
     previousSlugsByLocale: { de: [`${slug}-alt-de`] },
   };
 }
+
+const routeKey = (locale: string, slug: string, canton = 'TI') =>
+  jobDetailOwnershipPathsFor(locale, slug, {
+    slug,
+    slugByLocale: { [locale]: slug },
+    canton,
+    expiredAt: '2026-09-01T00:00:00.000Z',
+  }, { expired: true })?.paths[0];
 
 describe('issue #6759 reconciliation', () => {
   it('covers all 18 live duplicate pairs exactly once', () => {
@@ -169,6 +180,7 @@ describe('issue #6759 reconciliation', () => {
     const entry = (slug: string, expiredAt: string, previousSlugs: string[] = []) => ({
       slug,
       companyKey: 'acme',
+      canton: 'TI',
       expiredAt,
       slugByLocale: { it: slug, de: `${slug}-de` },
       previousSlugs,
@@ -187,9 +199,9 @@ describe('issue #6759 reconciliation', () => {
     expect(collapsed.entries[0].slug).toBe('fachfrau-gesundheit-80-100');
     // …and still serves the route of the record it absorbed.
     const served = new Set(collapsed.entries[0] ? [...localeRouteKeys(collapsed.entries[0])] : []);
-    expect(served.has('it:fachfrau-gesundheit-hoch')).toBe(true);
-    expect(served.has('de:fachfrau-gesundheit-hoch-de')).toBe(true);
-    expect(served.has('it:fachfrau-gesundheit-kssg-ch')).toBe(true);
+    expect(served.has(routeKey('it', 'fachfrau-gesundheit-hoch')!)).toBe(true);
+    expect(served.has(routeKey('de', 'fachfrau-gesundheit-hoch-de')!)).toBe(true);
+    expect(served.has(routeKey('it', 'fachfrau-gesundheit-kssg-ch')!)).toBe(true);
 
     // Distinct routes are never merged, and a different company is never
     // collapsed into this one even when the slug collides (issue #3734 class).
@@ -206,6 +218,7 @@ describe('issue #6759 reconciliation', () => {
     const sharedHistory = 'praktikum-zusatzmodul-a-hebamme-80-100-kssg-ch';
     const older = {
       companyKey: 'hoch-health',
+      canton: 'TI',
       slug: 'case-manager-in-gestione-del-paziente-centrale-80-100-hoch-health',
       expiredAt: '2026-09-04T00:00:00.000Z',
       slugByLocale: {
@@ -217,6 +230,7 @@ describe('issue #6759 reconciliation', () => {
     };
     const newer = {
       companyKey: 'hoch-health',
+      canton: 'TI',
       slug: 'case-manager-gestione-centrale-dei-pazienti-80-100-kssg-hoch-festanstellung',
       expiredAt: '2026-09-15T00:00:00.000Z',
       slugByLocale: {
@@ -232,14 +246,15 @@ describe('issue #6759 reconciliation', () => {
     expect(result.collapsed).toBe(1);
     expect(result.entries).toHaveLength(1);
     const routes = localeRouteKeys(result.entries[0]);
-    expect(routes.has(`it:${sharedHistory}`)).toBe(true);
-    expect(routes.has(`de:${sharedHistory}`)).toBe(true);
+    expect(routes.has(routeKey('it', sharedHistory)!)).toBe(true);
+    expect(routes.has(routeKey('de', sharedHistory)!)).toBe(true);
   });
 
   it('keeps distinct source postings separate when their history exceeds the merge cap', () => {
     const sharedHistory = 'fachfrau-fachmann-betriebsunterhalt-in-ausbildung-w-m-d-soh-solothurner-spitaeler';
     const newer = {
       companyKey: 'soh-solothurner-spitaeler',
+      canton: 'TI',
       sourceIdentity: 'url:https://jobs.example.test/soh/newer',
       url: 'https://jobs.example.test/soh/newer',
       slug: 'newer-posting',
@@ -250,6 +265,7 @@ describe('issue #6759 reconciliation', () => {
     };
     const older = {
       companyKey: 'soh-solothurner-spitaeler',
+      canton: 'TI',
       sourceIdentity: 'url:https://jobs.example.test/soh/older',
       url: 'https://jobs.example.test/soh/older',
       slug: 'older-posting',
@@ -268,7 +284,7 @@ describe('issue #6759 reconciliation', () => {
     expect(result.repairedRoutes).toBe(1);
     expect(result.repairDetails).toHaveLength(1);
     expect(result.repairDetails[0]).toMatch(
-      new RegExp(`^it:${sharedHistory} → it:${sharedHistory}-[0-9a-f]{8}$`),
+      new RegExp(`^/cerca-lavoro-ticino/${sharedHistory} → /cerca-lavoro-ticino/${sharedHistory}-[0-9a-f]{8}$`),
     );
     expect(result.capRefused).toBe(0);
     expect(result.finalCapRefused).toBe(0);
@@ -288,6 +304,7 @@ describe('issue #6759 reconciliation', () => {
       writeFileSync(file, JSON.stringify([
         {
           companyKey: 'soh',
+          canton: 'TI',
           sourceIdentity: 'url:https://jobs.example.test/soh/newer',
           url: 'https://jobs.example.test/soh/newer',
           slug: 'newer-posting',
@@ -297,6 +314,7 @@ describe('issue #6759 reconciliation', () => {
         },
         {
           companyKey: 'soh',
+          canton: 'TI',
           sourceIdentity: 'url:https://jobs.example.test/soh/older',
           url: 'https://jobs.example.test/soh/older',
           slug: 'older-posting',
@@ -316,12 +334,13 @@ describe('issue #6759 reconciliation', () => {
     }
   });
 
-  it('audits previous-route overlap across distinct slices, without cross-company false positives', () => {
-    const make = (companyKey: string, slug: string, file: string) => ({
+  it('audits exact emitted paths across slices and keeps different canton routes distinct', () => {
+    const make = (companyKey: string, slug: string, canton: string, file: string) => ({
       file,
       jobs: [{
         slug,
         companyKey,
+        canton,
         expiredAt: '2026-09-01T00:00:00.000Z',
         slugByLocale: { it: slug },
         previousSlugsByLocale: { de: ['shared-previous-route'] },
@@ -329,15 +348,40 @@ describe('issue #6759 reconciliation', () => {
     });
 
     const report = auditExpiredArchiveRouteOverlaps([
-      make('grouped-company', 'first', 'group-a.json'),
-      make('grouped-company', 'second', 'group-b.json'),
-      make('other-company', 'second', 'group-c.json'),
+      make('grouped-company', 'first', 'TI', 'group-a.json'),
+      make('grouped-company', 'second', 'ZH', 'group-b.json'),
+      make('other-company', 'third', 'TI', 'group-c.json'),
     ]);
 
     expect(report.crossSliceDuplicateRoutes).toHaveLength(1);
     expect(report.crossSliceDuplicateRoutes[0]).toMatchObject({
-      route: 'de:shared-previous-route',
-      files: ['group-a.json', 'group-b.json'],
+      route: '/de/jobs-im-tessin/shared-previous-route',
+      files: ['group-a.json', 'group-c.json'],
+    });
+  });
+
+  it('fails closed when an unknown canton can overlap a known emitted route', () => {
+    const make = (file: string, canton?: string) => ({
+      file,
+      jobs: [{
+        slug: `posting-${file}`,
+        companyKey: 'same-company',
+        ...(canton ? { canton } : {}),
+        expiredAt: '2026-09-01T00:00:00.000Z',
+        slugByLocale: { it: `posting-${file}` },
+        previousSlugsByLocale: { de: ['shared-route'] },
+      }],
+    });
+
+    const report = auditExpiredArchiveRouteOverlaps([
+      make('unknown.json'),
+      make('known.json', 'TI'),
+    ]);
+
+    expect(report.crossSliceDuplicateRoutes).toHaveLength(1);
+    expect(report.crossSliceDuplicateRoutes[0]).toMatchObject({
+      route: 'unresolved:["de","shared-route"]',
+      files: ['known.json', 'unknown.json'],
     });
   });
 
@@ -362,6 +406,7 @@ describe('issue #6759 reconciliation', () => {
     const first = {
       slug: 'older',
       companyKey: 'sweep-company',
+      canton: 'TI',
       expiredAt: '2026-08-01T00:00:00.000Z',
       slugByLocale: { it: 'older' },
       previousSlugsByLocale: { de: ['shared-route'] },
@@ -369,6 +414,7 @@ describe('issue #6759 reconciliation', () => {
     const second = {
       slug: 'newer',
       companyKey: 'sweep-company',
+      canton: 'TI',
       expiredAt: '2026-09-01T00:00:00.000Z',
       slugByLocale: { it: 'newer' },
       previousSlugsByLocale: { de: ['shared-route'] },
@@ -382,9 +428,9 @@ describe('issue #6759 reconciliation', () => {
       expect(written).toHaveLength(1);
       expect(written[0].slug).toBe('newer');
       expect([...localeRouteKeys(written[0])]).toEqual(expect.arrayContaining([
-        'it:older',
-        'it:newer',
-        'de:shared-route',
+        routeKey('it', 'older'),
+        routeKey('it', 'newer'),
+        routeKey('de', 'shared-route'),
       ]));
     } finally {
       rmSync(dir, { recursive: true, force: true });
@@ -396,6 +442,7 @@ describe('issue #6759 reconciliation', () => {
     const first = [{
       slug: 'first',
       companyKey: 'same-company',
+      canton: 'TI',
       expiredAt: '2026-09-01T00:00:00.000Z',
       slugByLocale: { it: 'first' },
       previousSlugsByLocale: { de: ['shared-route'] },
@@ -403,6 +450,7 @@ describe('issue #6759 reconciliation', () => {
     const second = [{
       slug: 'second',
       companyKey: 'same-company',
+      canton: 'TI',
       expiredAt: '2026-08-01T00:00:00.000Z',
       slugByLocale: { it: 'second' },
       previousSlugsByLocale: { de: ['shared-route'] },
@@ -434,9 +482,9 @@ describe('issue #6759 reconciliation', () => {
       expect(writtenFirst).toHaveLength(1);
       expect(writtenSecond).toEqual([]);
       expect([...localeRouteKeys(writtenFirst[0])]).toEqual(expect.arrayContaining([
-        'it:first',
-        'it:second',
-        'de:shared-route',
+        routeKey('it', 'first'),
+        routeKey('it', 'second'),
+        routeKey('de', 'shared-route'),
       ]));
     } finally {
       rmSync(dir, { recursive: true, force: true });
@@ -449,6 +497,7 @@ describe('issue #6759 reconciliation', () => {
     const entry = (companyKey: string, slug: string, expiredDaysAgo: number) => ({
       slug,
       companyKey,
+      canton: 'TI',
       expiredAt: daysAgo(expiredDaysAgo),
       slugByLocale: { it: slug },
       previousSlugsByLocale: { de: [`${companyKey}-shared-route`] },
@@ -493,6 +542,7 @@ describe('issue #6759 reconciliation', () => {
     const entry = (slug: string, expiredAt: string, previousSlugs: string[] = []) => ({
       slug,
       companyKey: 'acme',
+      canton: 'TI',
       expiredAt,
       slugByLocale: { it: slug },
       previousSlugs,
@@ -525,6 +575,7 @@ describe('issue #6759 reconciliation', () => {
     const deep = (slug: string, expiredAt: string, from: number) => ({
       slug,
       companyKey: 'acme',
+      canton: 'TI',
       expiredAt,
       slugByLocale: { it: slug },
       previousSlugs: ['shared-history-slug', ...Array.from({ length: 90 }, (_, i) => `legacy-${from + i}`)],
@@ -548,6 +599,7 @@ describe('issue #6759 reconciliation', () => {
     const capEntry = (slug: string, expiredDaysAgo: number) => ({
       slug,
       companyKey: 'acme',
+      canton: 'TI',
       sourceIdentity: capSourceIdentity,
       expiredAt: daysAgo(expiredDaysAgo),
       slugByLocale: { it: slug },
@@ -569,6 +621,7 @@ describe('issue #6759 reconciliation', () => {
     const heldNewest = {
       slug: 'held-newest',
       companyKey: 'acme',
+      canton: 'TI',
       sourceIdentity: sharedSourceIdentity,
       expiredAt: daysAgo(3),
       slugByLocale: { it: 'held-newest' },
@@ -581,6 +634,7 @@ describe('issue #6759 reconciliation', () => {
     const heldOlder = {
       slug: 'held-older',
       companyKey: 'acme',
+      canton: 'TI',
       sourceIdentity: sharedSourceIdentity,
       expiredAt: daysAgo(4),
       slugByLocale: { it: 'held-older' },
@@ -593,6 +647,7 @@ describe('issue #6759 reconciliation', () => {
     const thirdParty = {
       slug: 'third-party',
       companyKey: 'acme',
+      canton: 'TI',
       expiredAt: daysAgo(5),
       slugByLocale: { it: 'third-party', de: 'held-evicted-0' },
       previousSlugs: [],
@@ -620,7 +675,10 @@ describe('issue #6759 reconciliation', () => {
     for (const entry of [heldNewest, heldOlder]) {
       expect([...localeRouteKeys(entry)].sort()).toEqual(heldRoutesBefore.get(entry.slug));
     }
-    expect([...localeRouteKeys(thirdParty)].sort()).toEqual(['de:held-evicted-0', 'it:third-party']);
+    expect([...localeRouteKeys(thirdParty)].sort()).toEqual([
+      routeKey('de', 'held-evicted-0'),
+      routeKey('it', 'third-party'),
+    ].sort());
   });
 
   it('leaves a cap-refused sweep slice unchanged, including its order', () => {
@@ -629,6 +687,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'deep-a',
         companyKey: 'acme',
+        canton: 'TI',
         expiredAt: '2026-08-01T00:00:00.000Z',
         slugByLocale: { it: 'deep-a' },
         previousSlugs: ['shared-history-slug', ...Array.from({ length: 90 }, (_, i) => `legacy-a-${i}`)],
@@ -637,6 +696,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'deep-b',
         companyKey: 'acme',
+        canton: 'TI',
         expiredAt: '2026-09-01T00:00:00.000Z',
         slugByLocale: { it: 'deep-b' },
         previousSlugs: ['shared-history-slug', ...Array.from({ length: 90 }, (_, i) => `legacy-b-${i}`)],
@@ -666,6 +726,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'deep-a',
         companyKey: 'same-company',
+        canton: 'TI',
         expiredAt: '2026-09-01T00:00:00.000Z',
         slugByLocale: { it: 'deep-a' },
         previousSlugs: ['cap-route', ...Array.from({ length: 90 }, (_, i) => `legacy-a-${i}`)],
@@ -674,6 +735,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'deep-b',
         companyKey: 'same-company',
+        canton: 'TI',
         expiredAt: '2026-09-04T00:00:00.000Z',
         slugByLocale: { it: 'deep-b' },
         previousSlugs: ['cap-route', ...Array.from({ length: 90 }, (_, i) => `legacy-b-${i}`)],
@@ -684,6 +746,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'safe-a',
         companyKey: 'same-company',
+        canton: 'TI',
         expiredAt: '2026-09-03T00:00:00.000Z',
         slugByLocale: { it: 'safe-a' },
         previousSlugsByLocale: { de: ['safe-route'] },
@@ -691,6 +754,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'safe-b',
         companyKey: 'same-company',
+        canton: 'TI',
         expiredAt: '2026-09-02T00:00:00.000Z',
         slugByLocale: { it: 'safe-b' },
         previousSlugsByLocale: { de: ['safe-route'] },
@@ -737,6 +801,7 @@ describe('issue #6759 reconciliation', () => {
     // finiva degradato a `unmergeable` silenzioso.
     const job = {
       id: 'acme-deep-history',
+      canton: 'TI',
       slugByLocale: { it: 'active-route' },
       previousSlugs: Array.from({ length: LEGACY_PREV_SLUGS_CAP }, (_, i) => `legacy-${i}`),
       previousSlugsByLocale: {},
@@ -752,7 +817,7 @@ describe('issue #6759 reconciliation', () => {
     expect(isLegacyRouteCapRefusal(thrown)).toBe(true);
     // Il cap ha rifiutato: la voce non e' stata scritta oltre il limite.
     expect(job.previousSlugs).toHaveLength(LEGACY_PREV_SLUGS_CAP);
-    expect(localeRouteKeys(job).has('it:active-route')).toBe(true);
+    expect(localeRouteKeys(job, { expired: false }).has(routeKey('it', 'active-route')!)).toBe(true);
 
     // Un guasto qualunque con lo STESSO messaggio non e' un rifiuto del cap.
     const impostor = new Error((thrown as Error).message);
@@ -768,6 +833,7 @@ describe('issue #6759 reconciliation', () => {
     const entry = (slug: string, expiredAt: string) => ({
       slug,
       companyKey: 'acme',
+      canton: 'TI',
       expiredAt,
       slugByLocale: { it: slug },
       previousSlugs: ['shared-history-slug'],
@@ -807,6 +873,7 @@ describe('issue #6759 reconciliation', () => {
     const withFrHistory = (slug: string, expiredAt: string, fr: string[]) => ({
       slug,
       companyKey: 'acme',
+      canton: 'TI',
       expiredAt,
       slugByLocale: { it: slug } as Record<string, string>,
       previousSlugsByLocale: { fr, it: ['bridge'] } as Record<string, string[]>,
@@ -817,6 +884,7 @@ describe('issue #6759 reconciliation', () => {
       {
         slug: 'c-oldest',
         companyKey: 'acme',
+        canton: 'TI',
         expiredAt: '2026-09-01T00:00:00.000Z',
         slugByLocale: { it: 'c-oldest', de: 'fr-b-0' } as Record<string, string>,
         previousSlugsByLocale: {} as Record<string, string[]>,
@@ -829,7 +897,7 @@ describe('issue #6759 reconciliation', () => {
     expect(forward.unmergeable).toBe(1);
     expect(forward.collapsed).toBe(0);
     expect(forward.entries.map((e) => e.slug).sort()).toEqual(['a-middle', 'b-newest', 'c-oldest']);
-    const stolen = forward.entries.filter((e) => [...localeRouteKeys(e)].includes('de:fr-b-0'));
+    const stolen = forward.entries.filter((e) => [...localeRouteKeys(e)].includes(routeKey('de', 'fr-b-0')!));
     expect(stolen.map((e) => e.slug)).toEqual(['c-oldest']);
 
     // E l'esito non dipende da dove le voci stanno nell'input: l'insieme delle
@@ -963,6 +1031,7 @@ describe('issue #6759 reconciliation', () => {
     const deep = (companyKey: string, slug: string, expiredAt: string, prefix: string) => ({
       companyKey,
       slug,
+      canton: 'TI',
       expiredAt,
       slugByLocale: { it: slug },
       previousSlugs: [
@@ -994,6 +1063,7 @@ describe('issue #6759 reconciliation', () => {
     const deep = (slug: string, expiredDaysAgo: number) => ({
       companyKey: 'canonical',
       slug,
+      canton: 'TI',
       expiredAt: daysAgo(expiredDaysAgo),
       slugByLocale: { it: slug },
       previousSlugs: [
@@ -1036,6 +1106,7 @@ describe('issue #6759 reconciliation', () => {
     const row = (slug: string, expiredDaysAgo: number, extra: Record<string, unknown> = {}) => ({
       companyKey: 'canonical',
       slug,
+      canton: 'TI',
       expiredAt: daysAgo(expiredDaysAgo),
       slugByLocale: { it: slug },
       previousSlugs: [] as string[],
@@ -1094,18 +1165,116 @@ describe('issue #6759 reconciliation', () => {
     }
   });
 
-  it('does not collapse two jobs sharing a legacy slug when slugByLocale.it diverges', () => {
-    const jobA = { slug: 'legacy-slug', slugByLocale: { it: 'nuovo-slug-a' } };
-    const jobB = { slug: 'legacy-slug', slugByLocale: { it: 'nuovo-slug-b' } };
+  it('keeps same-locale slug owners in distinct cantons separate across reconciliation consumers', () => {
+    const ag = { ...job('canonical', 'same', 'shared-route'), canton: 'AG' };
+    const sg = { ...job('retired', 'same', 'shared-route'), canton: 'SG' };
+    ag.url = 'https://jobs.example/shared/one';
+    sg.url = ag.url;
+    ag.id = 'same-owner';
+    sg.id = 'same-owner';
 
-    const sharedRoutes = [...localeRouteKeys(jobA)].filter((route) => localeRouteKeys(jobB).has(route));
-    expect(sharedRoutes).toEqual([]);
+    const expectedPaths = [
+      jobDetailOwnershipPathsFor('it', 'shared-route', ag, { expired: true })?.paths[0],
+      jobDetailOwnershipPathsFor('it', 'shared-route', sg, { expired: true })?.paths[0],
+    ];
+    expect(expectedPaths[0]).not.toBe(expectedPaths[1]);
+
+    const retired = mergeRetiredCrawlerJobs([ag], [sg], 'canonical');
+    expect(retired.jobs).toHaveLength(2);
+    expect(retired.collapsed).toBe(0);
+    expect(retired.rehomed).toBe(1);
+    expect(retired.jobs.map((entry) => entry.canton)).toEqual(['AG', 'SG']);
+
+    const overlapping = transferOverlappingJobs([sg], [ag]);
+    expect(overlapping.sourceJobs).toEqual([sg]);
+    expect(overlapping.targetJobs).toHaveLength(1);
+    expect(overlapping.targetJobs[0].canton).toBe('AG');
+    expect(overlapping.moved).toBe(0);
+
+    const owned = transferOwnedJobs([sg], [ag], 'canonical', () => true);
+    expect(owned.sourceJobs).toEqual([sg]);
+    expect(owned.targetJobs).toHaveLength(1);
+    expect(owned.targetJobs[0].canton).toBe('AG');
+    expect(owned.moved).toBe(0);
+  });
+
+  it('keeps unresolved canton owners separate without aborting reconciliation consumers', () => {
+    const known = { ...job('canonical', 'same', 'shared-route'), canton: 'AG', location: 'Buchs' };
+    const unknown = { ...job('retired', 'same', 'shared-route'), canton: '??', location: 'Buchs' };
+    known.id = 'shared-posting';
+    unknown.id = 'shared-posting';
+    known.url = 'https://jobs.example/shared/one';
+    unknown.url = known.url;
+
+    const retired = mergeRetiredCrawlerJobs([known], [unknown], 'canonical');
+    expect(retired.jobs).toHaveLength(2);
+    expect(retired.collapsed).toBe(0);
+    expect(retired.rehomed).toBe(1);
+    expect(retired.jobs.map((entry) => entry.canton)).toEqual(['AG', '??']);
+    expect(localeRouteKeys(retired.jobs[0])).toContain(routeKey('it', 'shared-route', 'AG'));
+    expect(localeRouteKeys(retired.jobs[1])).toContain('unresolved:["it","shared-route"]');
+
+    const overlapping = transferOverlappingJobs([unknown], [known]);
+    expect(overlapping.sourceJobs).toEqual([unknown]);
+    expect(overlapping.targetJobs).toEqual([known]);
+    expect(overlapping.moved).toBe(0);
+
+    const owned = transferOwnedJobs([unknown], [known], 'canonical', () => true);
+    expect(owned.sourceJobs).toEqual([unknown]);
+    expect(owned.targetJobs).toEqual([known]);
+    expect(owned.moved).toBe(0);
+  });
+
+  it('keeps unresolved expired-route components separate and reports them apart from cap refusals', () => {
+    const first = { ...job('canonical', 'same', 'shared-route'), canton: '??', location: 'Buchs' };
+    const second = { ...job('retired', 'same', 'shared-route'), canton: 'XX', location: 'Buchs' };
+
+    const result = mergeRetiredCrawlerArchive([first], [second], 'canonical');
+    expect(result.jobs).toHaveLength(2);
+    expect(result.routeOwnershipRefused).toBe(1);
+    expect(result.capRefused).toBe(0);
+    expect(result.jobs.map((entry) => entry.canton)).toEqual(['??', 'XX']);
+    expect(result.jobs.every((entry) => [...localeRouteKeys(entry)].every((route) => route.startsWith('unresolved:')))).toBe(true);
+  });
+
+  it('keeps a retired archive component split when one locale slug has distinct canton paths', () => {
+    const ag = {
+      ...job('canonical', 'same', 'shared-route'),
+      canton: 'AG',
+      slugByLocale: { it: 'shared-route', de: 'shared-anchor' },
+    };
+    const sg = {
+      ...job('retired', 'same', 'shared-route'),
+      canton: 'SG',
+      slugByLocale: { it: 'shared-route', de: 'shared-anchor' },
+    };
+
+    const result = mergeRetiredCrawlerArchive([ag], [sg], 'canonical');
+    expect(result.jobs).toHaveLength(2);
+    expect(result.routeOwnershipRefused).toBe(1);
+    expect(result.capRefused).toBe(0);
+    expect(new Set(result.jobs.map((entry) => entry.canton))).toEqual(new Set(['AG', 'SG']));
+    expect(result.jobs.flatMap((entry) => [...localeRouteKeys(entry)])).toEqual(
+      expect.arrayContaining([
+        routeKey('it', 'shared-route', 'AG'),
+        routeKey('it', 'shared-route', 'SG'),
+      ]),
+    );
+  });
+
+  it('models the active renderer master mirror even when slugByLocale.it diverges', () => {
+    const jobA = { slug: 'legacy-slug', slugByLocale: { it: 'nuovo-slug-a' }, canton: 'ZH', url: 'https://jobs.example.test/a' };
+    const jobB = { slug: 'legacy-slug', slugByLocale: { it: 'nuovo-slug-b' }, canton: 'GE', url: 'https://jobs.example.test/b' };
+
+    const sharedRoutes = [...localeRouteKeys(jobA, { expired: false })]
+      .filter((route) => localeRouteKeys(jobB, { expired: false }).has(route));
+    expect(sharedRoutes).toEqual(['/cerca-lavoro-ticino/legacy-slug']);
   });
 
   it('still keeps the legacy slug as an it route when slugByLocale.it is absent', () => {
-    const legacyOnly = { slug: 'legacy-only-slug', slugByLocale: {} };
+    const legacyOnly = { slug: 'legacy-only-slug', slugByLocale: {}, canton: 'TI', url: 'https://jobs.example.test/legacy' };
 
-    expect(localeRouteKeys(legacyOnly).has('it:legacy-only-slug')).toBe(true);
+    expect(localeRouteKeys(legacyOnly, { expired: false }).has(routeKey('it', 'legacy-only-slug')!)).toBe(true);
   });
 
   it('keeps locale-route parity when a merged history exceeds a locale cap', () => {
@@ -1219,11 +1388,11 @@ describe('issue #6759 reconciliation', () => {
   });
 
   it('flags two distinct jobs left owning the same locale route after a RETIREMENTS merge', () => {
-    const a = { slug: 'shared-slug', slugByLocale: { it: 'shared-slug', de: 'shared-slug' } };
-    const b = { slug: 'other-slug', slugByLocale: { it: 'other-slug', de: 'shared-slug' } };
+    const a = { slug: 'shared-slug', slugByLocale: { it: 'shared-slug', de: 'shared-slug' }, canton: 'TI', url: 'https://jobs.example.test/a' };
+    const b = { slug: 'other-slug', slugByLocale: { it: 'other-slug', de: 'shared-slug' }, canton: 'TI', url: 'https://jobs.example.test/b' };
 
     expect(() => assertNoDuplicateRoutesWithin([a, b], 'canonical merge'))
-      .toThrow('canonical merge: route de:shared-slug is owned by more than one job');
+      .toThrow(`canonical merge: route ${routeKey('de', 'shared-slug')} is owned by more than one job`);
     expect(() => assertNoDuplicateRoutesWithin([a], 'canonical merge')).not.toThrow();
   });
 

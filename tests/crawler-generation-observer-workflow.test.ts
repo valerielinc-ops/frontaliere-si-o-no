@@ -89,7 +89,13 @@ describe('portable crawler generation observer workflow', () => {
     const doc = YAML.parse(fs.readFileSync(WORKFLOW_PATH, 'utf8'));
     const observerImportClosure = collectRelativeImportClosure(ROOT, 'scripts/crawler-generation-observer.mjs');
     expect(observerImportClosure).toContain('scripts/lib/crawler-slice-integrity.mjs');
-    const requiredPaths = [...observerImportClosure, 'scripts/ci/crawler-generation-roster.json'].sort();
+    const requiredPaths = [
+      ...observerImportClosure,
+      // Exact route ownership loads the shared resolver and canton data lazily.
+      'build-plugins/shared/cantonResolvers.mjs',
+      'data/canton-url-slugs.json',
+      'scripts/ci/crawler-generation-roster.json',
+    ].sort();
     for (const job of [doc.jobs.sentinel, doc.jobs.observe_event, doc.jobs.reconcile_scheduled]) {
       const checkout = job.steps.find((step: any) => step.uses === 'actions/checkout@v7');
       const sparsePaths = checkout.with['sparse-checkout']

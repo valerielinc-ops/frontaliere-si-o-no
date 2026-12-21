@@ -3220,7 +3220,7 @@ export function crossRepoCrawlerSparsePatterns({ bucketsPath = CHECKOUT_BUCKETS_
   ];
 }
 
-const SITE_RUNTIME_PATH_RE = /\b(?:scripts\/[A-Za-z0-9._/-]+\.(?:cjs|js|json|jsonc|mjs|sh|ts|yaml|yml)|functions\/src\/githubApiHeaders\.js)\b/g;
+const SITE_RUNTIME_PATH_RE = /\b(?:scripts\/[A-Za-z0-9._/-]+\.(?:cjs|js|json|jsonc|mjs|sh|ts|yaml|yml)|functions\/src\/githubApiHeaders\.js|build-plugins\/shared\/cantonResolvers\.mjs|data\/canton-url-slugs\.json)\b/g;
 const CORPUS_OBSERVER_RUNTIME_TARGETS = new Set(
   CORPUS_OBSERVER_FILES.map(({ target }) => target).filter((target) => target.startsWith('scripts/')),
 );
