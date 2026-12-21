@@ -28,6 +28,7 @@ import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { dropRepostedListings, enrichProspectiveJobsFromDetailPages } from './prospective-ch-job-parser-common.mjs';
 import { slugify, stripHtml, normalizeDescriptionBullets } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -216,6 +217,7 @@ export async function fetchAllSpitalUsterJobs() {
     return [];
   }
 
+  const locations = createVacancyLocationBatch('spital-uster');
   const jobs = [];
   for (const listing of listings) {
     const szas = listing?.szas || {};
@@ -226,7 +228,11 @@ export async function fetchAllSpitalUsterJobs() {
     const applyLink = normalizeSpace(szas.sza_apply_link || '');
     const publicUrl = directLink || applyLink || CAREER_URL;
     const location = pickLocation(listing);
-    const canton = inferSwissTargetCanton(location) || 'ZH';
+    const canton = locations.resolve(publicUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'ZH',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
     const descriptionText = buildDescription(listing);
     const department = Array.isArray(listing?.attributes?.['20']) ? listing.attributes['20'][0] : '';
 
@@ -287,5 +293,5 @@ export async function fetchAllSpitalUsterJobs() {
   const { pageDescribed } = await enrichProspectiveJobsFromDetailPages(jobs, { isTrustedDomain, label: SPITAL_USTER_COMPANY_NAME, includePostingDate: true });
   const unique = dropRepostedListings(jobs, SPITAL_USTER_COMPANY_NAME, { pageDescribed });
   console.log(`\n📋 Total ${SPITAL_USTER_COMPANY_NAME} jobs discovered: ${unique.length}`);
-  return unique;
+  return locations.finish(unique);
 }

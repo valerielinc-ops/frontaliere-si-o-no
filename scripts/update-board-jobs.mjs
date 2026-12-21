@@ -44,6 +44,7 @@ import {
 } from './lib/board-job-parser.mjs';
 import { evaluateAuthoritativeSnapshot, exitCrawlerOnError, fetchHtml } from './lib/crawler-template.mjs';
 import { hasAuthoritativeListingPageEvidence } from './lib/job-listing-evidence.mjs';
+import { createVacancyLocationBatch } from './lib/vacancy-canton.mjs';
 import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
@@ -269,11 +270,12 @@ function assertCompleteBoardSnapshot(jobs = []) {
   return true;
 }
 
-async function buildBoardJob(listing) {
+async function buildBoardJob(listing, locations) {
   const html = await fetchText(listing.href);
   const detail = parseBoardJobDetail(html);
   const location = detail.location || listing.location;
-  const canton = inferBoardCanton(`${location} ${detail.region || ''}`);
+  const canton = locations.resolve(listing.href, () => inferBoardCanton(`${location} ${detail.region || ''}`, location));
+  if (canton === undefined) return null;
   const localized = buildBoardLocalizedContent(detail, COMPANY_NAME);
   const sourceUrl = detail.canonicalUrl || listing.href;
   const title = detail.title || listing.title;
@@ -404,14 +406,17 @@ async function main() {
   console.log(`  Careers page: ${CAREERS_URL}\n`);
 
   const listings = await fetchBoardListings();
+  const locations = createVacancyLocationBatch(COMPANY_KEY);
   const jobs = [];
   for (const listing of listings) {
     try {
-      jobs.push(await buildBoardJob(listing));
+      const job = await buildBoardJob(listing, locations);
+      if (job) jobs.push(job);
     } catch (err) {
       console.warn(`⚠️ Skipping "${listing.title}" — detail fetch failed: ${err?.message || err}`);
     }
   }
+  locations.finish(jobs);
   if (jobs.length === 0 && listings.length > 0) {
     throw new Error(`All ${listings.length} Board job detail fetches failed — no jobs to process.`);
   }

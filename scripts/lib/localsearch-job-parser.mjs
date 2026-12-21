@@ -14,7 +14,7 @@ import { sourcePostingDateCandidatesFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
-import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { assertJsonListShapeMultiKey } from './assert-json-list-shape.mjs';
 import { extractJobPostingNodesFromJson } from './jobposting-jsonld.mjs';
 
@@ -212,6 +212,7 @@ export async function fetchAllLocalsearchJobs() {
   console.log(`  📋 Listings found: ${listings.length}`);
 
   // Step 2: For each job, fetch detail page for richer description
+  const locations = createVacancyLocationBatch('localsearch');
   const jobs = [];
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
@@ -241,7 +242,8 @@ export async function fetchAllLocalsearchJobs() {
     }
 
     const city = (listing.locations || [])[0] || listing.locations_text || 'Zürich';
-    const canton = inferAnyCanton(city) || 'ZH';
+    const canton = locations.resolve(detailUrl, () => resolveVacancyCanton(city, { fallbackCanton: 'ZH' }));
+    if (canton === undefined) continue;
     const sourceLang = mapJobylonLang(listing.language);
     const jobSlug = slugify(`${title} localsearch ch`);
     const publicUrl = detailUrl;
@@ -301,5 +303,5 @@ export async function fetchAllLocalsearchJobs() {
   }
 
   console.log(`\n📋 Total localsearch jobs discovered: ${deduped.length}`);
-  return deduped;
+  return locations.finish(deduped);
 }

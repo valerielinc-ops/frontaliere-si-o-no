@@ -46,6 +46,7 @@ import {
   detectHealthcareEmploymentType,
 } from './hospital-custom-html-helpers.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { selectProspectiveDetailDescription } from './prospective-ch-job-parser-common.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -264,6 +265,7 @@ export async function fetchAllPblJobs() {
   console.log(`  ✓ Parsed ${all.length} unique job rows from career list HTML`);
   if (!all.length) return [];
 
+  const locations = createVacancyLocationBatch('pbl');
   const jobs = [];
   let detailHits = 0;
   for (let i = 0; i < all.length; i += 1) {
@@ -279,7 +281,11 @@ export async function fetchAllPblJobs() {
       : [fallback, desc].filter(Boolean).join('\n\n');
 
     const city = pickCity(r.workplace);
-    const canton = inferSwissTargetCanton(city) || 'BL';
+    const canton = locations.resolve(r.uuid, () => resolveVacancyCanton(city, {
+      fallbackCanton: 'BL',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
     const sourceLang = detectLang(safeDescription || r.title, 'de');
     const jobSlug = slugify(`${r.title} ${PBL_KEY} ${city}`);
     const urlHash = createHash('sha1').update(r.detailUrl).digest('hex').slice(0, 12);
@@ -326,5 +332,5 @@ export async function fetchAllPblJobs() {
   }
 
   console.log(`📋 Total ${PBL_COMPANY_NAME} jobs discovered: ${jobs.length} (${detailHits}/${all.length} with rich detail content)`);
-  return jobs;
+  return locations.finish(jobs);
 }

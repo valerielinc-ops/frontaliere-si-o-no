@@ -15,6 +15,7 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchJson, fetchHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { extractJobPostingDescription, extractJobPostingField } from './jobposting-jsonld.mjs';
 import { coerceCountryField, CH_COUNTRY_RX } from './ch-country-guard.mjs';
@@ -239,6 +240,7 @@ export async function fetchAllDecathlonJobs() {
 
   console.log(`  📋 Listings found: ${listings.length}`);
 
+  const locations = createVacancyLocationBatch('decathlon');
   const jobs = [];
   const seen = new Set();
   for (const listing of listings) {
@@ -267,7 +269,11 @@ export async function fetchAllDecathlonJobs() {
     // Swiss-only domain: location is always a Swiss city. Canton via the city,
     // fall back to the HQ canton (Vernier / GE) for the rare unmatched city.
     const location = normalizeSpace(listing.location || 'Vernier');
-    const canton = inferSwissTargetCanton(location) || 'GE';
+    const canton = locations.resolve(publicUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'GE',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
     const postalCode = parsePostalFromSlug(slug);
 
     // The DigitalRecruiters listing API carries NO body — only metadata. Each
@@ -337,5 +343,5 @@ export async function fetchAllDecathlonJobs() {
   }
 
   console.log(`\n📋 Total Decathlon jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }
