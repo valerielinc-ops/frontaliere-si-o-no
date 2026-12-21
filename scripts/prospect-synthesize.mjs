@@ -33,6 +33,7 @@ import {
   startLedgerPhase,
   finishLedgerPhase,
   recordCandidateAttempt,
+  appendLedger,
   requeueLegacyNoVacancyCandidates,
   requeueRejectedPlatformCandidates,
   requeueMiskeyedCandidate,
@@ -73,16 +74,6 @@ const store = loadCandidates();
 const synthesisLimit = limit;
 const familyVersions = new Map(Object.entries(PLATFORM_FAMILY_ADAPTERS)
   .map(([platform, adapter]) => [platform, adapter.version]));
-const familyRecovery = onlyKey
-  ? []
-  : requeueRejectedPlatformCandidates(store, {
-    platforms: PLATFORM_FAMILY_DOMAINS,
-    versions: familyVersions,
-    limit: familyReopenLimit,
-    ledgerFile: dryRun ? null : undefined,
-  });
-const familyRecoveryKeys = new Set(familyRecovery.map((candidate) => candidate.key));
-
 // Ogni chiave crawler e' il nome di un file spec, e un parser in produzione
 // rilegge la SUA spec da quel file a ogni giro: chi la sovrascrive cambia il
 // datore che quel crawler pubblica. Le chiavi prese sono quindi quelle dei
@@ -139,7 +130,19 @@ for (const from of new Set(rekeyed.map((item) => item.from))) {
   if (dryRun || productionKeys.has(from) || keyOwners.has(from)) continue;
   fs.rmSync(path.join(SPEC_DIR, `${from}.json`), { force: true });
 }
-const legacyRecoveryLimit = onlyKey ? 0 : Math.min(synthesisLimit, Math.ceil(synthesisLimit * 0.25));
+const rekeyedQueue = rekeyed.map(({ candidate }) => store.candidates[candidate.key])
+  .filter(Boolean);
+const familyRecovery = onlyKey
+  ? []
+  : requeueRejectedPlatformCandidates(store, {
+    platforms: PLATFORM_FAMILY_DOMAINS,
+    versions: familyVersions,
+    limit: Math.min(familyReopenLimit, synthesisLimit - rekeyedQueue.length),
+    ledgerFile: dryRun ? null : undefined,
+  });
+const familyRecoveryKeys = new Set(familyRecovery.map((candidate) => candidate.key));
+
+const legacyRecoveryLimit = onlyKey ? 0 : Math.min(synthesisLimit - rekeyedQueue.length - familyRecovery.length, Math.ceil(synthesisLimit * 0.25));
 const legacyRecovery = legacyRecoveryLimit
   ? requeueLegacyNoVacancyCandidates(store, legacyRecoveryLimit)
   : [];
@@ -150,18 +153,12 @@ const tracedQueue = onlyKey
     && !legacyRecoveryKeys.has(candidate.key)
     && !familyRecoveryKeys.has(candidate.key)
     && !rekeyedKeys.has(candidate.key));
-const rekeyedQueue = rekeyed.map(({ candidate }) => store.candidates[candidate.key])
-  .filter(Boolean);
+const recoveryQueue = [...rekeyedQueue, ...familyRecovery, ...legacyRecovery];
 const queue = onlyKey
   ? [store.candidates[resolveCandidateKey(store, onlyKey)]].filter(Boolean)
   : [
-    ...rekeyedQueue,
-    ...familyRecovery,
-    ...legacyRecovery,
-    ...prioritizeSynthesisCandidates(
-      tracedQueue,
-      Math.max(0, synthesisLimit - rekeyedQueue.length - legacyRecovery.length),
-    ),
+    ...recoveryQueue,
+    ...prioritizeSynthesisCandidates(tracedQueue, synthesisLimit, Date.now(), recoveryQueue),
   ];
 
 console.log('═══ Prospector · SYNTHESIZE ═══');
@@ -194,6 +191,13 @@ function permanentApplicationPatch(synthesis, only = false) {
 }
 
 for (const c of queue) {
+  appendLedger({
+    eventType: 'synthesis_attempt_started',
+    key: c.key,
+    sources: Array.isArray(c.sources) ? [...new Set(c.sources)].sort() : [],
+    at: new Date().toISOString(),
+  });
+
   // Un datore rotto non deve affondare lo stadio. Il loop visita migliaia di
   // siti di sconosciuti e uno malformato ci sara' sempre: in produzione e'
   // bastato un `%E9` Latin-1 in un link perche' `URIError: URI malformed`

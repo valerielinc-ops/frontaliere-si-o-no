@@ -7,6 +7,9 @@ const state = vi.hoisted(() => ({
   root: '',
   prospectorDir: '',
   productionKeys: new Set<string>(),
+  appendLedger: vi.fn(),
+  familyRecovery: vi.fn(() => []),
+  legacyRecovery: vi.fn(() => []),
   store: { version: 1, candidates: {}, rejectedTombstones: {} } as any,
 }));
 
@@ -38,8 +41,9 @@ vi.mock('../scripts/lib/prospector/candidate-store.mjs', () => ({
   startLedgerPhase: vi.fn(),
   finishLedgerPhase: vi.fn(),
   recordCandidateAttempt: vi.fn(),
-  requeueLegacyNoVacancyCandidates: () => [],
-  requeueRejectedPlatformCandidates: () => [],
+  appendLedger: state.appendLedger,
+  requeueLegacyNoVacancyCandidates: state.legacyRecovery,
+  requeueRejectedPlatformCandidates: state.familyRecovery,
   requeueMiskeyedCandidate: (store, key) => {
     const candidate = store.candidates[key];
     if (!candidate) return null;
@@ -60,6 +64,7 @@ describe('prospect-synthesize crawler-key ownership', () => {
 
   beforeEach(() => {
     vi.resetModules();
+    vi.clearAllMocks();
     state.root = fs.mkdtempSync(path.join(os.tmpdir(), 'prospector-key-ownership-root-'));
     state.prospectorDir = path.join(state.root, 'data', 'prospector');
     state.productionKeys = new Set();
@@ -107,6 +112,19 @@ describe('prospect-synthesize crawler-key ownership', () => {
     expect(fs.existsSync(path.join(state.prospectorDir, 'crawlers', 'my.json'))).toBe(true);
     expect(state.store.candidates.deferred.crawlerKey).toBe('my');
     expect(state.store.candidates.selected.crawlerKey).toBeUndefined();
+  });
+
+  it('spends the only available slot on rekeying before family and legacy recovery', async () => {
+    state.store.candidates.selected.sources = ['seco', 'tenant:jobalino.ch', 'seco'];
+    await import('../scripts/prospect-synthesize.mjs');
+
+    expect(state.familyRecovery).toHaveBeenCalledWith(state.store, expect.objectContaining({ limit: 0 }));
+    expect(state.legacyRecovery).not.toHaveBeenCalled();
+    expect(state.appendLedger).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
+      eventType: 'synthesis_attempt_started',
+      key: 'selected',
+      sources: ['seco', 'tenant:jobalino.ch'],
+    }));
   });
 
   it('does not rekey a live candidate when its production spec is malformed', async () => {
