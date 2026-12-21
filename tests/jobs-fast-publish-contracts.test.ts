@@ -10,6 +10,7 @@ import {
   buildFastLaneExpectedPagePlan,
   buildFastLaneRequestHeaders,
   buildFastLaneHubVisibleJobIdsByLocale,
+  cacheFastShardHistory,
   canonicalPathsForFastLaneJob,
   extractFirstPartyAssetUrls,
   filterAssetDeferredOffers,
@@ -703,9 +704,46 @@ describe("jobs fast-publish HTML asset contract", () => {
     ]);
   });
 
-  it("schedules zero-page ownership losses for sitemap cleanup only", () => {
+  it("skips old offers on shards at the history cap and fills the page budget", async () => {
+    const blocked = Array.from({ length: 30 }, (_, i) => ({
+      id: `blocked-${i}`, job: { section: "vallese" },
+    }));
+    const free = Array.from({ length: 30 }, (_, i) => ({
+      id: `free-${i}`, job: { section: "ticino" },
+    }));
+    const readHistory = vi.fn(async ({ section }: { section: string }) => section === "vallese" ? 49 : 48);
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      const pagesPerOffer = 4;
+      const hubPages = Array.from({ length: 88 }, (_, i) => `hub-${i}`);
+      const selected = await selectBatch(
+        [...blocked, ...free],
+        () => pagesPerOffer,
+        () => hubPages,
+        {
+          cap: 50,
+          readHistory: cacheFastShardHistory(readHistory),
+          routesForCandidate: ({ job }: (typeof free)[number]) => [job.section],
+          scopeForRoute: (section: string) => ({ section, locale: "de" }),
+        },
+      );
+      expect(selected).toEqual(free.slice(0, 28));
+      expect(selected.length * pagesPerOffer + hubPages.length).toBe(200);
+      expect(readHistory.mock.calls).toEqual([
+        [{ section: "vallese", locale: "de" }],
+        [{ section: "ticino", locale: "de" }],
+      ]);
+      expect(log).toHaveBeenCalledWith(
+        "[jobs-fast] skipped-at-selection offers=30 reason=shard-history-cap shards=vallese-de",
+      );
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  it("schedules zero-page ownership losses for sitemap cleanup only", async () => {
     const stalePath = "/cerca-lavoro-ticino/previous-owner/";
-    const selected = selectBatch(
+    const selected = await selectBatch(
       [
         {
           id: "owner-loss",
