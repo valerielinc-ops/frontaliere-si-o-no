@@ -222,9 +222,27 @@ describe('stima esplicita della sola fonte ticinese', () => {
     expect(calculateTicinoWithholdingEstimate({
       ...input, profile: { residence: 'CH_DIMORANTE', subjectToSourceTax: false },
     })).toEqual({ status: 'outside-scope', year: 2027 });
+  });
+
+  it('usa le tabelle estero per un dipendente alla fonte privo dei requisiti dell’accordo', () => {
+    const profile = { residence: 'IT', subjectToSourceTax: true, eligibleCrossBorderStatus: false } as const;
+    expect(calculateTicinoWithholdingEstimate({ ...input, profile }))
+      .toMatchObject({ status: 'estimated', regime: 'FOREIGN_NON_AGREEMENT', code: 'W0', rate: 0.102 });
+    expect(calculateTicinoWithholdingEstimate({ ...input, profile, year: 2026 }))
+      .toMatchObject({ status: 'estimated', regime: 'FOREIGN_NON_AGREEMENT', code: 'A0', rate: 0.101 });
+    expect(calculateTicinoWithholdingEstimate({ ...input, profile: { ...profile, subjectToSourceTax: undefined } }))
+      .toEqual({ status: 'incomplete', year: 2027 });
+  });
+
+  it('riconosce il profilo fuori accordo quando comune o rientro sono determinanti', () => {
+    const profile = { residence: 'IT', subjectToSourceTax: true } as const;
+    for (const circumstance of [{ returnFrequency: 'WEEKLY' }, { domicileInList1: false }] as const) {
+      expect(calculateTicinoWithholdingEstimate({ ...input, profile: { ...profile, ...circumstance } }))
+        .toMatchObject({ status: 'estimated', regime: 'FOREIGN_NON_AGREEMENT', code: 'W0' });
+    }
     expect(calculateTicinoWithholdingEstimate({
-      ...input, profile: { ...input.profile, eligibleCrossBorderStatus: false },
-    })).toEqual({ status: 'outside-scope', year: 2027 });
+      ...input, profile: { ...input.profile, eligibleCrossBorderStatus: undefined },
+    })).toEqual({ status: 'incomplete', year: 2027 });
   });
 
   it('attende le informazioni mancanti senza restituire una cifra', () => {
@@ -255,15 +273,29 @@ describe('stima esplicita della sola fonte ticinese', () => {
       family: { kind: 'MARRIED_OR_REGISTERED', qualifyingChildren: 0, partnerHasQualifyingIncome: true },
     })).toMatchObject({ code: 'Y0', rate: 0.103 });
     expect(calculateTicinoWithholdingEstimate({
-      ...input, profile: foreignProfile, family: { ...cohabitant, earnsMoreThanPartner: true },
+      ...input, profile: foreignProfile, family: { ...cohabitant, childIncomeComparisons: ['HIGHER'] },
     })).toEqual({
       status: 'estimated', year: 2027, regime: 'FOREIGN_NON_AGREEMENT', code: 'Z1', rate: 0.049, annualWithholdingCHF: 3528,
     });
     expect(calculateTicinoWithholdingEstimate({
-      ...input, profile: foreignProfile, family: { ...cohabitant, earnsMoreThanPartner: false },
+      ...input, profile: foreignProfile, family: { ...cohabitant, childIncomeComparisons: ['LOWER'] },
     })).toMatchObject({ code: 'W0', rate: 0.102 });
     expect(calculateTicinoWithholdingEstimate({
       ...input, profile: foreignProfile, family: cohabitant,
+    })).toEqual({ status: 'incomplete', year: 2027 });
+  });
+
+  it('attribuisce i figli per cui il confronto con l’altro genitore è superato o non si applica', () => {
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: foreignProfile, family: { ...cohabitant, childIncomeComparisons: ['NOT_REQUIRED'] },
+    })).toMatchObject({ code: 'Z1' });
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: foreignProfile,
+      family: { ...cohabitant, qualifyingChildren: 3, childIncomeComparisons: ['NOT_REQUIRED', 'LOWER', 'HIGHER'] },
+    })).toMatchObject({ code: 'Z2' });
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: foreignProfile,
+      family: { ...cohabitant, qualifyingChildren: 2, childIncomeComparisons: ['NOT_REQUIRED', null] },
     })).toEqual({ status: 'incomplete', year: 2027 });
   });
 
@@ -271,7 +303,7 @@ describe('stima esplicita della sola fonte ticinese', () => {
     expect(calculateTicinoWithholdingEstimate({
       ...input, profile: foreignProfile, family: undefined, confirmedPayrollCode: ' z1n ',
     })).toMatchObject({ code: 'Z1', rate: 0.049 });
-    for (const confirmedPayrollCode of ['Z0', 'W6', 'W0Y', 'R0']) {
+    for (const confirmedPayrollCode of ['Z0', 'W6', 'W0Y', 'R0', 'N', ' ', '']) {
       expect(calculateTicinoWithholdingEstimate({ ...input, profile: foreignProfile, confirmedPayrollCode }))
         .toEqual({ status: 'invalid-code', year: 2027 });
     }
