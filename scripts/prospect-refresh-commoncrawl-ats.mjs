@@ -1,17 +1,18 @@
 import { execFile } from 'node:child_process';
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import {
-  MAX_CATALOG_MANIFEST_BYTES, MAX_DATA_RANGE_BYTES, MAX_METADATA_RANGE_BYTES, SAMPLE_ATS_DOMAINS,
-  readParquetMetadata, selectCommonCrawlShards, summarizeRowGroups,
+  MAX_CATALOG_MANIFEST_BYTES, MAX_DATA_RANGE_BYTES, MAX_PARQUET_REQUESTS, MAX_SHARDS_PER_CRAWL,
+  MAX_TOTAL_METADATA_BYTES, PROJECTED_COLUMNS, readParquetMetadata, registryCoverage, selectCommonCrawlShards, summarizeRowGroups,
 } from './lib/prospector/sources/commoncrawl-ats.mjs';
 
 const TIMEOUT_MS = 120_000;
 
-async function inspectFooter(file, signal) {
+async function inspectFooter(file, signal, providers) {
   const path = "'" + file.replaceAll("'", "''") + "'";
+  const projected = PROJECTED_COLUMNS.map(column => "'" + column + "'").join(", ");
   const sql = `
     SET autoinstall_known_extensions = false;
     SET autoload_known_extensions = false;
@@ -23,6 +24,11 @@ async function inspectFooter(file, signal) {
     ), groups AS (
       SELECT row_group_id,
         sum(total_compressed_size)::BIGINT AS compressed_bytes,
+        sum(total_compressed_size) FILTER (WHERE path_in_schema IN (${projected}))::BIGINT AS projected_bytes,
+        count(DISTINCT path_in_schema) FILTER (WHERE path_in_schema IN (${projected})
+          AND total_compressed_size > 0) AS projected_columns,
+        first(stats_min) FILTER (WHERE path_in_schema = 'url_surtkey') AS legacy_min,
+        first(stats_max) FILTER (WHERE path_in_schema = 'url_surtkey') AS legacy_max,
         first(stats_min_value) FILTER (WHERE path_in_schema = 'url_surtkey') AS min,
         first(stats_max_value) FILTER (WHERE path_in_schema = 'url_surtkey') AS max,
         first(min_is_exact) FILTER (WHERE path_in_schema = 'url_surtkey') AS min_exact,
@@ -35,7 +41,7 @@ async function inspectFooter(file, signal) {
   `;
   const stdout = await new Promise((resolve, reject) => {
     const child = execFile('duckdb', ['-batch', '-bail', '-init', '/dev/null', '-json'], {
-      signal, killSignal: 'SIGKILL', maxBuffer: 2 * MAX_METADATA_RANGE_BYTES,
+      signal, killSignal: 'SIGKILL', maxBuffer: MAX_TOTAL_METADATA_BYTES,
     }, (error, output) => {
       // Do not log SQL diagnostics that could include raw SURT values.
       if (error) reject(new Error('DuckDB non ha letto il footer: ' + (error.code ?? 'errore')));
@@ -53,7 +59,7 @@ async function inspectFooter(file, signal) {
   if (!Array.isArray(rows) || rows.length !== 1 || !Array.isArray(rows[0]?.schema)) {
     throw new Error('Risultato metadati DuckDB incompatibile');
   }
-  return summarizeRowGroups(rows[0].schema, rows[0].groups);
+  return summarizeRowGroups(rows[0].schema, rows[0].groups, providers);
 }
 
 async function main() {
@@ -62,27 +68,39 @@ async function main() {
   }
   const started = performance.now();
   const signal = AbortSignal.timeout(TIMEOUT_MS);
-  const { catalog, catalogManifestBytes, shards } = await selectCommonCrawlShards(signal);
+  const registryPath = new URL('../data/prospector/platforms.json', import.meta.url);
+  const registry = JSON.parse(await readFile(registryPath, { signal, encoding: 'utf8' }));
+  const providers = registryCoverage(registry);
+  if (!providers.some(provider => provider.intervals.length > 0)) throw new Error('Registro senza piattaforme misurabili');
+  const { catalog, catalogManifestBytes, collections } = await selectCommonCrawlShards(signal);
   const directory = await mkdtemp(join(tmpdir(), 'prospector-commoncrawl-ats-'));
   try {
     const footer = join(directory, 'footer.parquet');
-    const result = await readParquetMetadata(shards, {
-      signal,
+    const result = await readParquetMetadata(collections, {
+      signal, providers, limit: MAX_TOTAL_METADATA_BYTES - catalogManifestBytes,
       async inspect(bytes) {
         // The temporary file contains the magic header and footer, with no data pages.
         await writeFile(footer, bytes);
-        return inspectFooter(footer, signal);
+        return inspectFooter(footer, signal, providers);
       },
     });
     console.log(JSON.stringify({
       catalog, catalogManifestBytes, ...result,
-      selection: 'first warc shard per crawl in lexicographic manifest path order',
-      scope: 'two metadata samples; exclusion and compressed bytes estimated only for the sampled shards',
-      sampleAtsDomains: SAMPLE_ATS_DOMAINS,
+      selection: 'six quantiles per crawl by manifest path, then up to two gap probes',
+      scope: 'sampled shards only; overlap is a host-range estimate, with no proof of tenant, path or live job',
+      providerCoverage: {
+        registryVersion: registry.version, registryUpdatedAt: registry.updatedAt,
+        unlocatedFromPlan: ['Abacus'],
+        providers: providers.map(({ intervals, ...provider }) => ({ ...provider, measured: intervals.length > 0 })),
+      },
+      projectedColumns: PROJECTED_COLUMNS,
       durationMs: Math.round(performance.now() - started),
       caps: {
         catalogManifestBytes: MAX_CATALOG_MANIFEST_BYTES,
-        metadataRangeBytes: MAX_METADATA_RANGE_BYTES,
+        totalMetadataBytes: MAX_TOTAL_METADATA_BYTES,
+        parquetRequests: MAX_PARQUET_REQUESTS,
+        shardsPerCrawl: MAX_SHARDS_PER_CRAWL,
+        temporaryFileBytes: MAX_TOTAL_METADATA_BYTES,
         dataRangeBytes: MAX_DATA_RANGE_BYTES,
         durationMs: TIMEOUT_MS,
       },
