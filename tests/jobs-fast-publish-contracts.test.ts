@@ -5,6 +5,7 @@ import { dirname, join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   acquireFastLaneWritableBatch,
+  deferFastShardHistoryCap,
   assertFastJobSitemapTargets,
   buildFastLaneExpectedPagePlan,
   buildFastLaneRequestHeaders,
@@ -289,6 +290,17 @@ describe("jobs fast-publish writer admission", () => {
       { section: "ticino", locale: "fr" },
       { section: "__sitemaps__", locale: "it" },
     ]);
+  });
+
+  it.each([49, 50])("publishes only the eligible offer when one shard has %i commits", async (count) => {
+    const batch = await deferFastShardHistoryCap(receipt, scopeForRoute, {
+      cap: 50,
+      readHistory: async ({ section, locale }) => section === "zurigo" && locale === "fr" ? count : 10,
+    });
+    expect([...batch.deferredIds]).toEqual(["busy"]);
+    expect(batch.receipt.pages).toEqual(receipt.pages.slice(2));
+    expect(batch.receipt.sitemapEntries).toEqual([receipt.sitemapEntries[1]]);
+    expect(batch.receipt.hubUpdates).toEqual([receipt.hubUpdates[2]]);
   });
 
   it.each([[["zurigo:fr", "ticino:fr"]], [["__sitemaps__:it"]]])("retains writer-busy when the batch cannot make progress (%s)", async (busy) => {

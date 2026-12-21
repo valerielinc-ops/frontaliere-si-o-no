@@ -1787,6 +1787,60 @@ export async function readPropagatedFastBatch(receipt, timedOut, scopeForRoute, 
   };
 }
 
+async function readFastShardHistory({ section, locale }, request = fetch) {
+  // Job sections all use the owner verified by assertPublishPrerequisites.
+  const base = `https://api.github.com/repos/valerielinc-ops/frontaliere-${section}-${locale}`;
+  const headers = { Accept: "application/vnd.github+json" };
+  if (process.env.GITHUB_PAT) headers.Authorization = `Bearer ${process.env.GITHUB_PAT}`;
+  const read = async (endpoint) => {
+    const response = await request(base + endpoint, {
+      headers, redirect: "error", signal: AbortSignal.timeout(15_000),
+    });
+    if (!response.ok)
+      throw new Error(`[jobs-fast] shard history unavailable for ${section}-${locale}: HTTP ${response.status}`);
+    return response;
+  };
+  const commits = await read("/commits?sha=main&per_page=1");
+  const links = commits.headers.get("link") || "";
+  const last = links.match(/<([^>]+)>; rel="last"/u);
+  const count = last ? Number(new URL(last[1]).searchParams.get("page")) : 1;
+  const [head] = await commits.json();
+  if (!Number.isSafeInteger(count) || count < 1 || (!last && links) ||
+      !/^[a-f0-9]{40}$/u.test(head?.sha || ""))
+    throw new Error(`[jobs-fast] invalid shard history for ${section}-${locale}`);
+  // The push guard also checks the persisted deployment counter. Pin the
+  // marker to the same revision as the history count.
+  const marker = await read(`/contents/.shard-deploys?ref=${head.sha}`);
+  const value = (await marker.json()).content;
+  const counter = typeof value === "string" ? Buffer.from(value, "base64").toString().trim() : "";
+  if (!/^\d+$/u.test(counter) || !Number.isSafeInteger(Number(counter)))
+    throw new Error(`[jobs-fast] invalid shard deploy counter for ${section}-${locale}`);
+  return Math.max(count, Number(counter));
+}
+
+export async function deferFastShardHistoryCap(receipt, scopeForRoute, {
+  readHistory = readFastShardHistory,
+  cap = Number(process.env.SHARD_HISTORY_CAP || "50"),
+} = {}) {
+  if (!Number.isSafeInteger(cap) || cap < 1)
+    throw new Error("[jobs-fast] invalid SHARD_HISTORY_CAP");
+  const scopes = new Map();
+  for (const { path: route } of [...receipt.pages, ...(receipt.hubUpdates || [])]) {
+    const scope = scopeForRoute(route);
+    scopes.set(scopeKey(scope), scope);
+  }
+  const blocked = new Set();
+  for (const [key, scope] of scopes) {
+    if (await readHistory(scope) + 1 >= cap) blocked.add(key);
+  }
+  const plan = selectFastLaneWritableBatch(receipt, blocked, scopeForRoute);
+  if (blocked.size > 0) {
+    const shards = [...blocked].sort().map((key) => key.replace(":", "-"));
+    console.log(`[jobs-fast] deferred offers=${plan.deferredIds.size} reason=shard-history-cap shards=${shards.join(",")}`);
+  }
+  return plan;
+}
+
 export async function acquireFastLaneWritableBatch(receipt, scopeForRoute, {
   acquire = acquireShardWriterLeases,
   allowSitemapOnly = false,
@@ -2396,6 +2450,13 @@ export async function runJobsFastPublish({
       receipt = admission.receipt;
       outputPageCount = receipt.pages.length + receipt.hubUpdates.length;
       assertPublishPrerequisites(rootDir, leaseSet.locks);
+      const history = await deferFastShardHistoryCap(receipt, scopeForRoute);
+      heartbeat.assertHealthy();
+      retainSitemapPathsAndPruneLinks(history.receipt, history.deferredIds);
+      receipt = history.receipt;
+      outputPageCount = receipt.pages.length + receipt.hubUpdates.length;
+      if (!sitemapOnly && candidates.length === 0 && outputPageCount === 0)
+        return { outcome: "shard-history-deferred", offers: 0, pages: 0 };
       scopePlan = buildScopePlan(receipt, slugToSection, distDir, tempDir);
       const pagesById = new Map();
       for (const page of receipt.pages) {

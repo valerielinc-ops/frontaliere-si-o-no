@@ -599,6 +599,9 @@ push_section_shard() {
           shard_orphan_init "$stage"
           dcount=0
           prev_n=0
+        elif [ "${SHARD_FAST_OVERLAY_ONLY:-}" = 1 ] && [ "$((dcount + 1))" -ge "$SHARD_HISTORY_CAP" ]; then
+          echo "::error::$section-$loc shard: fast overlay reached history cap; refusing orphan flatten" >&2
+          exit 1
         elif [ "$dcount" -ge "$SHARD_HISTORY_CAP" ]; then
           if [ "${SHARD_FAST_OVERLAY_ONLY:-}" = 1 ]; then
             echo "::error::$section-$loc shard: fast overlay reached history cap; refusing orphan flatten" >&2
