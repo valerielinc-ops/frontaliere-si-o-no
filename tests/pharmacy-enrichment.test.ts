@@ -305,7 +305,7 @@ describe('pharmacy enrichment', () => {
     { name: 'same pharmacy name with another civic number', address: 'Via degli Esempi 88', expected: false },
     { name: 'page unavailable', unavailable: true, expected: false },
   ])('limits the separate-row phone fallback to a $name', async ({
-    expected, separator = '<br>', sourceType = 'pharmacy', extra = '', attributes = '',
+    expected, separator = '<br>\n', sourceType = 'pharmacy', extra = '', attributes = '',
     address = 'Via degli Esempi 8', unavailable = false,
   }) => {
     const branch = {
@@ -321,7 +321,7 @@ describe('pharmacy enrichment', () => {
       fetchDocument: async () => {
         if (unavailable) throw new Error('HTTP 404');
         return '<h1>Farmacia Esempio</h1><div>' + address + ', 00000 Esempi</div>'
-          + '<p>Contatti<br>tel <a href="tel:0000000001" ' + attributes + '>0000000001</a>'
+          + '<p>Contatti<br>\ntel <a href="tel:0000000001" ' + attributes + '>0000000001</a>'
           + separator + 'WhatsApp <a href="https://wa.me/0000000002">0000000002</a></p>' + extra
           + '<section><h2>Festivi</h2><p>25 dicembre: chiuso</p><p>Turni di guardia</p></section>';
       },
