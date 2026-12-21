@@ -42,6 +42,7 @@ import {
   resolveCandidateKey,
 } from './lib/prospector/candidate-store.mjs';
 import { reconcileEmployerRegistry, scheduleEmployerTraceRetry, shareEmployerResolver } from './lib/prospector/employer-registry.mjs';
+import { enrichRegisteredEmployers } from './lib/prospector/sources/registered-employers.mjs';
 import { resolveDomain } from './lib/prospector/domain-resolve.mjs';
 import { loadRegistry, saveRegistry, observePlatform } from './lib/prospector/platform-registry.mjs';
 import { registrableDomain } from './lib/prospector/registrable.mjs';
@@ -78,7 +79,6 @@ startLedgerPhase('trace', { dryRun });
 
 const store = loadCandidates();
 const registry = loadRegistry();
-const employerRegistry = reconcileEmployerRegistry(store, registry.platforms);
 const applicationHostOwners = indexApplicationHostOwners(Object.values(store.candidates));
 const knownDomainOwners = new Map();
 for (const candidate of Object.values(store.candidates)) {
@@ -105,13 +105,6 @@ function exactResolverScope(options) {
     || places.knownDomainOwners !== knownDomainOwners) return null;
   return ['trace', googlePlacesBudget.month, googlePlacesBudget.reason()];
 }
-const employerResolve = shareEmployerResolver(employerRegistry, resolveDomain, {
-  manual: Boolean(onlyKey),
-  queryScope: exactResolverScope,
-  observe: ({ exactQuery, ...event }) => appendLedger({
-    ...event, eventType: exactQuery ? 'employer_query' : 'employer_resolution', at: new Date().toISOString(),
-  }),
-});
 const resolverHealth = startDiscoveryHealthRun({ phase: 'trace' });
 
 const rechecked = onlyKey || onlySource || dryRun ? [] : reviveStaleNoCareersCandidates(store);
@@ -136,6 +129,19 @@ console.log('═══ Prospector · TRACE ═══');
 if (rechecked.length) console.log(`ricontrollo periodico: ${rechecked.length} siti senza pagina carriere (max ${NO_CAREERS_RECHECK_BATCH} per run)`);
 if (retriedDomains.length) console.log(`nuovo generatore di domini: ${retriedDomains.length} candidati rimessi in coda`);
 console.log(`in coda: ${queue.length} candidati (di ${byStatus(store, 'new').length} nuovi)\n`);
+
+if (!dryRun && !onlyKey && !onlySource) {
+  const counts = await enrichRegisteredEmployers(queue);
+  appendLedger({ eventType: 'employer_registration_prepass', at: new Date().toISOString(), ...counts });
+}
+const employerRegistry = reconcileEmployerRegistry(store, registry.platforms);
+const employerResolve = shareEmployerResolver(employerRegistry, resolveDomain, {
+  manual: Boolean(onlyKey),
+  queryScope: exactResolverScope,
+  observe: ({ exactQuery, ...event }) => appendLedger({
+    ...event, eventType: exactQuery ? 'employer_query' : 'employer_resolution', at: new Date().toISOString(),
+  }),
+});
 
 // A bounded prepass uses the EXPAND probe and the existing TRACE batch.
 const tenantPrepass = planApplicationTenantPrepass(queue, Object.values(store.candidates), registry, employerRegistry);
