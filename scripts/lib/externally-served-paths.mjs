@@ -38,7 +38,38 @@
 
 import path from 'node:path';
 
-import { SECTION_ROUTES } from '../../infra/cloudflare-worker/locale-router.js';
+import { EDGE_PUSHED_FILES, SECTION_ROUTES } from '../../infra/cloudflare-worker/locale-router.js';
+
+/**
+ * Sitemap files the corpus itself publishes (`producer: 'corpus'` in the
+ * Worker's EDGE_PUSHED_FILES), e.g. `sitemap-blog.xml`, `sitemap-blog-ch.xml`.
+ *
+ * The corpus PUTs them to R2 and the apex Worker answers their URL from R2,
+ * whatever this build's dist/ holds. Their <loc>s are the article pages this
+ * build does not serve, so the final dist-truth pass empties the local copy
+ * and deletes it — measured on build-locale(it) of deploy run 50744044286:
+ * 7371 article URLs removed, both files gone, and `sitemap.xml` regenerated
+ * with 167 children and neither of them. Absence from dist/ is therefore the
+ * expected state of these files, not evidence that the site stopped serving
+ * them: the sitemap index still lists them, and the audits that open index
+ * children locally skip them instead of calling the index unreadable.
+ *
+ * Derived from the Worker's table for the same reason as the prefixes below:
+ * a second hand-written list would drift from what the edge actually serves.
+ */
+export const EXTERNALLY_SERVED_SITEMAP_FILES = Object.freeze(
+  Object.entries(EDGE_PUSHED_FILES)
+    .filter(([pathname, entry]) => entry?.producer === 'corpus' && /^\/sitemap-[a-z0-9][a-z0-9-]*\.xml$/iu.test(pathname))
+    .map(([pathname]) => pathname.slice(1))
+    .sort(),
+);
+
+const EXTERNALLY_SERVED_SITEMAP_FILE_SET = new Set(EXTERNALLY_SERVED_SITEMAP_FILES);
+
+/** True when `name` (a bare file name such as `sitemap-blog.xml`) is one of the files above. */
+export function isExternallyServedSitemapFile(name) {
+  return typeof name === 'string' && EXTERNALLY_SERVED_SITEMAP_FILE_SET.has(name);
+}
 
 /** Sections whose pages are produced and served entirely outside this repo. */
 export const EXTERNALLY_SERVED_SECTIONS = new Set([

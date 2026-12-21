@@ -37,7 +37,6 @@ import {
 // Re-export so callers that previously imported from this module keep working.
 export { slugifyCrossingName, BORDER_CROSSINGS };
 
-const GOOGLE_DISTANCE_MATRIX_URL = 'https://maps.googleapis.com/maps/api/distancematrix/json';
 const TOMTOM_CALCULATE_ROUTE_URL = 'https://api.tomtom.com/routing/1/calculateRoute';
 const HERE_ROUTER_URL = 'https://router.hereapi.com/v8/routes';
 const TT_FLOW_URL = 'https://api.tomtom.com/traffic/services/4/flowSegmentData/relative0';
@@ -100,17 +99,13 @@ export function estimateWaitFromCongestion(congestionScore) {
  * TomTom is preferred over HERE (#2180): HERE has a smaller free allowance for
  * traffic-aware routing, while each provider is now guarded by its own atomic
  * Firestore quota ledger. The chain can therefore use TomTom first and rotate
- * to HERE, Google, or static routing only while each provider remains below its
- * configured safe cap. Google Maps is the last resort.
+ * to other providers while each one remains below its configured safe cap.
  *
- * @param {{hereApiKey?:string, tomtomApiKey?:string, googleApiKey?:string}} keys
- * @returns {'tomtom'|'here'|'google-maps'|null}
+ * @returns {string | null}
  */
 export function resolveTrafficProvider({
  hereApiKey,
  tomtomApiKey,
- googleApiKey,
- googleRoutesApiKey,
  mapboxAccessToken,
  geoapifyApiKey,
  graphhopperApiKey,
@@ -119,13 +114,11 @@ export function resolveTrafficProvider({
  }) {
  if (tomtomApiKey) return 'tomtom';
  if (hereApiKey) return 'here';
- if (googleRoutesApiKey) return 'google-routes';
  if (mapboxAccessToken) return 'mapbox';
  if (geoapifyApiKey) return 'geoapify';
  if (openrouteserviceApiKey) return 'openrouteservice';
  if (graphhopperApiKey) return 'graphhopper';
  if (stadiaApiKey) return 'stadia';
- if (googleApiKey) return 'google-maps';
  return null;
 }
 
@@ -142,48 +135,6 @@ export function resolveTrafficProvider({
  */
 export function isTomTomAccountExhausted(message = '') {
  return /InsufficientFunds/i.test(message);
-}
-
-/**
- * Calls the Google Maps Distance Matrix REST API for one origin→destination pair.
- * Returns normal duration (seconds) and with-traffic duration (seconds).
- *
- * @param {number} originLat
- * @param {number} originLng
- * @param {number} destLat
- * @param {number} destLng
- * @param {string} apiKey
- * @returns {Promise<{durationNormalSec: number, durationTrafficSec: number}>}
- */
-export async function getGoogleDistanceMatrix(originLat, originLng, destLat, destLng, apiKey, options = {}) {
- await reserveRequestIfNeeded(options, 'google-maps');
- const url = `${GOOGLE_DISTANCE_MATRIX_URL}` +
- `?origins=${originLat},${originLng}` +
- `&destinations=${destLat},${destLng}` +
- `&mode=driving` +
- `&departure_time=now` +
- `&traffic_model=best_guess` +
- `&key=${encodeURIComponent(apiKey)}`;
-
- const response = await fetch(url, { signal: AbortSignal.timeout(TRAFFIC_PROVIDER_TIMEOUT_MS) });
- if (!response.ok) {
- throw new Error(`Distance Matrix HTTP ${response.status}`);
- }
-
- const data = await response.json();
- if (data.status !== 'OK') {
- throw new Error(`Distance Matrix API: ${data.status} – ${data.error_message ?? ''}`);
- }
-
- const element = data.rows?.[0]?.elements?.[0];
- if (!element || element.status !== 'OK') {
- throw new Error(`Route element: ${element?.status ?? 'NO_DATA'}`);
- }
-
- return {
- durationNormalSec: element.duration.value,
- durationTrafficSec: element.duration_in_traffic?.value ?? element.duration.value,
- };
 }
 
 /**
@@ -308,10 +259,7 @@ async function getSegmentTravelTimes(originLat, originLng, destLat, destLng, opt
  if (provider === 'tomtom') {
  return getTomTomRouteTravelTimes(originLat, originLng, destLat, destLng, options.tomtomApiKey, options);
  }
- if (provider === 'google-maps') {
- return getGoogleDistanceMatrix(originLat, originLng, destLat, destLng, options.googleApiKey, options);
- }
- if (provider && provider !== 'tomtom' && provider !== 'here' && provider !== 'google-maps') {
+ if (provider) {
   return getTrafficSegmentTravelTimes(provider, originLat, originLng, destLat, destLng, options);
  }
  throw new Error('No live traffic provider configured');
@@ -912,10 +860,6 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
    // Same rule as the per-segment rotation: a transient reservation refusal
    // must not cost the provider the whole run before it has served anything.
    if (!isTransientProviderRefusal(error)) runtime.disabled.add(providerId);
-   // The class alone hid WHY a provider left the run: on 2026-09-30 (run
-   // 36768407121) google-routes logged only `(auth)` while google-maps, on the
-   // same key, said "legacy API … not enabled for your project". The adapter
-   // message is bounded (status + a short body slice) and carries no key.
    console.warn(`🛑 ${providerId} preflight failed (${classifyProviderError(error)}) — rotating provider: ${error?.message ?? error}`);
   }
  }
@@ -928,9 +872,7 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
   const onlyProvider = providerChain.length === 1 ? providerChain[0]?.id : null;
   const skipped = onlyProvider === 'here'
    ? 'here-budget'
-   : onlyProvider === 'google-maps'
-    ? 'google-maps-unavailable'
-    : 'traffic-provider-mesh-exhausted';
+   : 'traffic-provider-mesh-exhausted';
   return { collected: 0, errors: 0, skipped };
  }
 
