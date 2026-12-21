@@ -15,7 +15,7 @@ import { differentiateH1FromTitle, esc, H1_STYLE, H2_STYLE, LEDE_STYLE, LINK_ACC
 import { composePlaceTitle, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { adSlotHtml } from './lib/adSlotHtml';
-import { buildSitemapIndexXml, discoverSitemapFiles } from './sitemapAliasPlugin';
+import { buildSitemapIndexXml, discoverSitemapIndexEntries } from './sitemapAliasPlugin';
 import { cleanNamespaces } from './shared/distNamespaceCleanup';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
 import { SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.mjs';
@@ -603,7 +603,9 @@ export function plateAuctionsPagesPlugin(rootDir: string): Plugin {
     // sitemapAliasPlugin is a core post-hook and this emitter lives in the
     // later SEO list. Refresh the index here as well so the new shard is not
     // omitted when Rollup orders two post closeBundle hooks by declaration.
-    const discovered = await discoverSitemapFiles(distDir);
+    // Same entries as the alias plugin, corpus-published article sitemaps
+    // included, so whichever hook writes last produces the same index.
+    const discovered = await discoverSitemapIndexEntries(distDir);
     fs.writeFileSync(np.join(distDir, 'sitemap.xml'), buildSitemapIndexXml(discovered, BASE_URL), 'utf8');
     console.log(`[plate-auction-pages] Generated ${written} pages (${detailRows.filter(detailIndexable).length}/${detailRows.length} plate details indexable)`);
   } };

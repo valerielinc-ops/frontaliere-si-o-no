@@ -365,7 +365,7 @@ const RETRYABLE_TRACE_REASON_RX = /(?:sito|dominio|pagina|rete|host|dns|timeout|
 const STAGE_RETRY_DELAYS_DAYS = [1, 3, 7, 14, 30];
 const MAX_SYNTHESIS_RETRIES = 5;
 const DOMAIN_RETRY_FRESH_OBSERVATION_AFTER = 4;
-const SECO_SIGNAL_FIELDS = new Set(['adCount', 'sampleTitles', 'applyHosts']);
+const SECO_SIGNAL_FIELDS = new Set(['adCount', 'sampleTitles', 'applyHosts', 'applyTenantPaths']);
 const SECO_IDENTITY_FIELDS = new Set([
   'secoEmployerName',
   'secoEmployerClassification',
@@ -509,7 +509,7 @@ function hasFreshSecoEvidence(candidate, incoming) {
   const currentAdCount = Number(candidate?.adCount);
   if (!Number.isSafeInteger(currentAdCount) || currentAdCount !== incomingAdCount) return true;
 
-  return ['sampleTitles', 'applyHosts'].some((field) => {
+  return ['sampleTitles', 'applyHosts', 'applyTenantPaths'].some((field) => {
     if (!Array.isArray(incoming?.[field])) return false;
     const incomingSignals = normalizedSecoSignalList(incoming[field]);
     if (!incomingSignals.length) return false;
