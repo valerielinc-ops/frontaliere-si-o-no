@@ -77,13 +77,13 @@ export function indexApplicationTenants(candidates, registry) {
 export async function verifyApplicationTenant(candidate, tenant, registry, coverage, probe = probeTenant) {
   if (!tenant || candidate.status !== 'new'
     || isCovered(coverage, { ...candidate, sourceHost: tenant }).covered) return null;
-  const platform = registrableDomain(tenant);
+  const [host, path] = tenant.split('/');
+  const platform = registrableDomain(host);
   try {
     const report = await probe(tenant, { paths: listingPathHints(registry.platforms[platform]) });
     if (!report.live || !report.company || !report.vacancyCount) return null;
     if (checkEmployerIdentity({ company: report.company }, report.url, {}, candidate).status !== 'match') return null;
     const observed = new URL(report.url);
-    const [host, path] = tenant.split('/');
     if (!/^https?:$/.test(observed.protocol) || observed.username || observed.password
       || observed.port || normalizeHost(observed.hostname) !== host
       || (path && observed.pathname.split('/')[1] !== path)) return null;

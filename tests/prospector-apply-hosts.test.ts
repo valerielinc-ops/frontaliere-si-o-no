@@ -2,7 +2,9 @@ import { expect, it, vi } from 'vitest';
 import { resolveDomain } from '../scripts/lib/prospector/domain-resolve.mjs';
 import { applicationDomainHints, indexApplicationHostOwners, indexApplicationTenants, traceWithApplicationTenant } from '../scripts/lib/prospector/trace-candidate.mjs';
 
-const registry = { platforms: { 'refline.ch': { status: 'confirmed', tenantShape: 'shared' } } };
+const registry = { platforms: {
+  'refline.ch': { status: 'confirmed', tenantShape: 'shared', listingPaths: ['/jobs'] },
+} };
 const coverage = { keys: new Set(), domains: new Set(), names: new Set(), hosts: new Set() };
 const candidate = {
   key: 'sample', name: 'Alpine Widgets', status: 'new', sources: ['seco'],
@@ -37,19 +39,38 @@ it('requires a concrete path on Refline and deduplicates an occupied tenant', ()
 
 it('returns a verified tenant seed without calling the regular resolver', async () => {
   const resolveDomain = vi.fn();
+  const probeApplicationTenant = vi.fn(async () => ({
+    live: true, company: candidate.name, vacancyCount: 1,
+    url: 'https://apply.refline.ch/12345/jobs?session=drop#top',
+  }));
+  const result = await traceWithApplicationTenant(candidate, {
+    registry, coverage, applicationTenant: 'apply.refline.ch/12345', resolveDomain, probeApplicationTenant,
+  });
+  expect(probeApplicationTenant).toHaveBeenCalledExactlyOnceWith('apply.refline.ch/12345', { paths: ['/jobs'] });
+  expect(result).toMatchObject({
+    verdict: 'application_tenant',
+    tenantPatch: {
+      platform: 'refline.ch',
+      tenantHost: 'apply.refline.ch/12345',
+      careersUrl: 'https://apply.refline.ch/12345/jobs',
+      vacancyCount: 1,
+    },
+  });
+  expect(result.tenantPatch).not.toHaveProperty('domain');
+  expect(resolveDomain).not.toHaveBeenCalled();
+});
+
+it('falls back to ordinary tracing when a Refline tenant resolves to a different path', async () => {
+  const resolveDomain = vi.fn(async () => ({ domain: null, retryable: true }));
   const result = await traceWithApplicationTenant(candidate, {
     registry, coverage, applicationTenant: 'apply.refline.ch/12345', resolveDomain,
     probeApplicationTenant: async () => ({
       live: true, company: candidate.name, vacancyCount: 1,
-      url: 'https://apply.refline.ch/12345/jobs?session=drop#top',
+      url: 'https://apply.refline.ch/56789/jobs',
     }),
   });
-  expect(result).toMatchObject({
-    verdict: 'application_tenant',
-    tenantPatch: { tenantHost: 'apply.refline.ch/12345', careersUrl: 'https://apply.refline.ch/12345/jobs', vacancyCount: 1 },
-  });
-  expect(result.tenantPatch).not.toHaveProperty('domain');
-  expect(resolveDomain).not.toHaveBeenCalled();
+  expect(resolveDomain).toHaveBeenCalledOnce();
+  expect(result).toMatchObject({ verdict: 'retry' });
 });
 
 it('preserves ordinary retry when the tenant evidence is inconclusive', async () => {
