@@ -25,11 +25,14 @@ const TaxCreditCalculator = lazyRetry(() => import('@/components/fisco/TaxCredit
 export default function FiscoTabContent() {
  const { t } = useTranslation();
  const { fiscoSubTab } = useNavigation();
+ const withholdingYear = fiscoSubTab === 'withholding-rates-2027'
+ ? 2027
+ : fiscoSubTab === 'withholding-rates' ? 2026 : undefined;
  const { taxReturnCountry, setTaxReturnCountry, userProfile, authUser } = useTabContent();
 
  return (
  <div className="max-w-7xl mx-auto space-y-8">
- {fiscoSubTab !== 'new-frontier-tax-sim' && <div data-speakable>
+ {fiscoSubTab !== 'new-frontier-tax-sim' && withholdingYear !== 2027 && <div data-speakable>
  <h1 className="text-base sm:text-2xl font-bold font-display text-heading mb-2 sm:mb-4">{t('seoContent.fisco.title')}</h1>
  </div>}
  <DataFreshness dateKind="reviewed" source={t('freshness.source.cantonTicino')} sourceUrl="https://www4.ti.ch/dfe/dc/divisione" variant="badge" />
@@ -38,8 +41,8 @@ export default function FiscoTabContent() {
  </Suspense>
  {fiscoSubTab === 'tax-return' ? (
  <TaxReturnGuide initialCountry={taxReturnCountry} onCountryChange={setTaxReturnCountry} />
- ) : fiscoSubTab === 'withholding-rates' ? (
- <Suspense fallback={<SkeletonFisco />}><WithholdingRatesHub /></Suspense>
+ ) : withholdingYear ? (
+ <Suspense fallback={<SkeletonFisco />}><WithholdingRatesHub year={withholdingYear} /></Suspense>
  ) : fiscoSubTab === 'calendar' ? (
  <Suspense fallback={<SkeletonFisco />}><TaxCalendar /></Suspense>
  ) : fiscoSubTab === 'holidays' ? (

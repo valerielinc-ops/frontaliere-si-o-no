@@ -261,6 +261,19 @@ describe('a posting that closes behind the registration', () => {
   });
 
   it.each([
+    [403, '', '<h1>Forbidden</h1>', 'access_blocked'],
+    [503, '', '<h1>Scheduled maintenance</h1>', 'navigation_unavailable'],
+    [503, '60', '<h1>Scheduled maintenance</h1>', null],
+    [429, '', '<h1>Too many requests</h1>', null],
+    [200, '', '<form><label>Email<input type="email"></label></form>', null],
+  ])('keeps the HTTP %s cause on an Umantis application route', (status, retryAfter, html, reason) => {
+    const url = 'https://recruitingapp-9999.umantis.com/Vacancies/42/Application/New/1';
+    const bodyText = new JSDOM(html).window.document.body.textContent || '';
+    const liveness = classifyLiveness({ status, retryAfter, bodyText });
+    expect(initialPortalHandoffReason({ url, status, liveness })).toBe(reason);
+  });
+
+  it.each([
     '<label for="application">Application details</label><input id="application" name="application" type="text">',
     '<label for="password">Password</label><input id="password" name="password" type="password">',
     '<label for="attachment">Curriculum Vitae</label><input id="attachment" name="attachment" type="file">',

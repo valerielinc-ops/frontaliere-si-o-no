@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "gr-2231",
+      "sourceKey": "GR",
+      "sourceRecordId": "2231",
+      "canton": "Grigioni",
+      "platePrefix": "GR",
+      "plateNumber": "14611",
+      "normalizedPlate": "GR14611",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 1000,
+      "startingPriceChf": 500,
+      "bidCount": 9,
+      "minimumIncrementChf": 50,
+      "endsAt": "2026-09-13T18:00:00.000Z",
+      "closedAt": "2026-09-13T18:00:00.000Z",
+      "officialAuctionUrl": "https://eauktion.gr.ch/ecari-auction/ui/app/init?locale=de_CH",
+      "officialDetailUrl": "https://eauktion.gr.ch/ecari-auction/ui/app/init?locale=de_CH",
+      "sourceFetchedAt": "2026-09-13T17:40:26.501Z",
+      "lastVerifiedAt": "2026-09-13T17:40:26.501Z",
+      "firstSeenAt": "2026-09-13T17:40:26.501Z",
+      "lastSeenAt": "2026-09-13T17:40:26.501Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "d02657c9295b"
+    }
+  ]
+}

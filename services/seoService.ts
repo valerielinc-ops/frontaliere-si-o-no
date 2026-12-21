@@ -1590,6 +1590,11 @@ function buildBreadcrumbs(section: string, route: AppRoute, locale: Locale, blog
  carTransfer: { name: 'Trasferimento Auto', path: '/guida-frontaliere/trasferire-auto-svizzera', parent: 'guide' },
  quiz: { name: 'Quiz Fiscale', path: '/tasse-e-pensione/quiz-fiscale', parent: 'fisco' },
  taxCredit: { name: 'Credito d\'Imposta', path: '/tasse-e-pensione/credito-imposta', parent: 'fisco' },
+ withholdingRates2027: {
+ name: resolveFiscoLocaleSeo('withholdingRates2027', locale)?.title ?? 'Aliquote imposta alla fonte 2027',
+ path: '/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2027',
+ parent: 'fisco',
+ },
  withholdingRates: { name: 'Aliquote imposta alla fonte', path: '/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2026', parent: 'fisco' },
  newFrontierTaxSim: { name: 'Simulazione Tasse Nuovi Frontalieri', path: '/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri', parent: 'fisco' },
  stats: { name: 'Statistiche', path: '/statistiche' },

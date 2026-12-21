@@ -244,6 +244,10 @@ import {
  JOB_ALERT_PRIMARY_CLOUD_SCHEDULE,
  dispatchJobAlerts as dispatchJobAlertsWorkflow,
 } from './src/jobAlertCronDispatch.js';
+import {
+ APPLICATION_READINESS_CLOUD_SCHEDULE,
+ dispatchApplicationReadinessWorkflow,
+} from './src/applicationReadinessDispatch.js';
 import { GCP_COST_MONITOR_CLOUD_SCHEDULE, dispatchGcpCostMonitorWorkflow } from './src/gcpCostMonitorDispatch.js';
 import { LOOP_CLOCK_CLOUD_SCHEDULE, dispatchLoopClock as runLoopClock } from './src/loopClockDispatch.js';
 import { LOOP_CLOCK_GENERATION_PAUSED } from './src/loopClockCorpusPause.js';
@@ -4344,6 +4348,20 @@ export const dispatchJobAlerts = onSchedule(
  async (event) => {
   const result = await dispatchJobAlertsWorkflow({ scheduledAt: event.scheduleTime });
   console.log('[dispatchJobAlerts]', JSON.stringify(result));
+ },
+);
+
+export const dispatchApplicationReadiness = onSchedule(
+ {
+  region: 'europe-west6',
+  schedule: APPLICATION_READINESS_CLOUD_SCHEDULE,
+  timeZone: 'UTC',
+  retryCount: 2,
+  minBackoffSeconds: 60,
+ },
+ async (event) => {
+  const result = await dispatchApplicationReadinessWorkflow({ scheduledAt: event.scheduleTime });
+  console.log('[dispatchApplicationReadiness]', JSON.stringify(result));
  },
 );
 
