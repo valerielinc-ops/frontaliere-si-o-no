@@ -449,6 +449,26 @@ describe('fast publisher isolated renderer dist', () => {
         block: expect.stringContaining(`<loc>${germanLoc}</loc>`),
       }]);
 
+      const germanVariant = receipt.sitemapEntries[0].variants.find(
+        (variant: { locale: string }) => variant.locale === 'de',
+      );
+      const emptyJobsXml = '<?xml version="1.0"?><urlset></urlset>';
+      const deShard = `/sitemap-jobs-${germanVariant.cantonSlug}-de.xml`;
+      const sitemapIndex = `<?xml version="1.0"?><sitemapindex><sitemap><loc>https://frontaliereticino.ch/sitemap-jobs.xml</loc></sitemap><sitemap><loc>https://frontaliereticino.ch${deShard}</loc></sitemap></sitemapindex>`;
+      const preparedSitemaps = await prepareSitemapUpdates(
+        receipt,
+        path.join(root, 'test-publish-de-primary'),
+        [],
+        new Map(),
+        {},
+        fullBuildSitemapLocs,
+        new Set(),
+        emptyJobsXml,
+        async (url: string) => url.endsWith('/sitemap-index.xml') ? sitemapIndex : emptyJobsXml,
+      );
+      expect(preparedSitemaps.updates.has('/sitemap-jobs.xml')).toBe(false);
+      expect(preparedSitemaps.updates.get(deShard)).toContain(`<loc>${germanLoc}</loc>`);
+
       await expect(checkJobPageContracts(
         { ...receipt, pages: structuredClone(receipt.pages), sitemapEntries: [] },
         expectedPagePlan,
