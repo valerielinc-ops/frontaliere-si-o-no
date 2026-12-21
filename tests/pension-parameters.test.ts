@@ -17,6 +17,10 @@ import { describe, expect, it } from 'vitest';
 import latest from '../data/pension-parameters/latest.json';
 import { AC_SALARY_CAP_CHF, DEFAULT_TECH_PARAMS } from '@/constants';
 import * as pensionParameters from '@/services/pensionParameters';
+import itCore from '../services/locales/it-core';
+import enCore from '../services/locales/en-core';
+import deCore from '../services/locales/de-core';
+import frCore from '../services/locales/fr-core';
 import {
   CANTONAL_PUBLIC_PENSION_FUNDS,
   deriveOccupationalLimits,
@@ -170,6 +174,39 @@ describe('le costanti del sito leggono il dataset', () => {
     expect(AC_SALARY_CAP_CHF).toBe(f.unemployment.salaryCapCHF);
     expect(DEFAULT_TECH_PARAMS.avsRate).toBeCloseTo(f.contributions.employeePct / 100, 10);
     expect(DEFAULT_TECH_PARAMS.acRate).toBeCloseTo(f.unemployment.employeePct / 100, 10);
+  });
+});
+
+describe('tasso LPP della proiezione TFR', () => {
+  it('separa il minimo valido nel 2026 dal default di proiezione effettivo dal 2027 in tutte le lingue', () => {
+    expect(pensionParameters.PENSION_PARAMETERS_YEAR).toBe(2026);
+    expect(pensionParameters.LPP_MIN_INTEREST_RATE).toBe(0.02);
+    expect(pensionParameters.LPP_MIN_INTEREST_RATE_EFFECTIVE_YEAR).toBe(2027);
+
+    const locales = {
+      it: itCore,
+      en: enCore,
+      de: deCore,
+      fr: frCore,
+    };
+    const scalarProjectionCopy = {
+      it: 'ipotesi costante per tutti gli anni simulati',
+      en: 'one constant assumption for every simulated year',
+      de: 'gleichbleibende Annahme für jedes simulierte Jahr',
+      fr: 'hypothèse constante pour chaque année simulée',
+    };
+
+    for (const [locale, copy] of Object.entries(locales) as Array<[keyof typeof locales, typeof itCore]>) {
+      expect(copy['tfr.lppInterestRate']).toMatch(/projection|proiezione|projektion/iu);
+      for (const key of ['tfr.lppPoint2', 'tfr.lppInterestRateInfo', 'tfr.diffReturnLpp', 'tfr.disclaimer']) {
+        const text = copy[key];
+        expect(text).toContain('2026');
+        expect(text).toMatch(/1(?:,|\.)25/u);
+        expect(text).toContain('{rate}');
+        expect(text).toContain('{effectiveYear}');
+      }
+      expect(copy['tfr.lppInterestRateInfo']).toContain(scalarProjectionCopy[locale]);
+    }
   });
 });
 
