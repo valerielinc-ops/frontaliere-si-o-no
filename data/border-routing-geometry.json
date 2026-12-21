@@ -3486,14 +3486,234 @@
       }
     },
     "hilzingen-thayngen-schlattergasse": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 271083790 e 271083790; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "algorithmic",
+      "evidence": "Verifica algoritmica. Attraversamento OSM su way 271083790 v5 per entrambi i versi, membro di confine 70039687, a 1 m dall’ancora. Via Schlattergasse attestata dalla way 987350010 v4 in entrambe le catene (strada K 6141).",
+      "toSwitzerland": {
+        "origin": [
+          8.7013942,
+          47.7690896
+        ],
+        "border": [
+          8.7015234,
+          47.7604957
+        ],
+        "destination": [
+          8.7057873,
+          47.7521908
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 8056291,
+            "version": 25,
+            "orientation": 1
+          },
+          {
+            "id": 987350012,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 271083790,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 987350010,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1169662356,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 35821500,
+            "version": 22,
+            "orientation": 1
+          },
+          {
+            "id": 8056290,
+            "version": 17,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          70039687
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.7057873,
+          47.7521908
+        ],
+        "border": [
+          8.7015234,
+          47.7604957
+        ],
+        "destination": [
+          8.7013942,
+          47.7690896
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 8056290,
+            "version": 17,
+            "orientation": -1
+          },
+          {
+            "id": 35821500,
+            "version": 22,
+            "orientation": -1
+          },
+          {
+            "id": 1169662356,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 987350010,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 271083790,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 987350012,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 8056291,
+            "version": 25,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          70039687
+        ]
+      }
     },
     "hilzingen-thayngen-barzheimer-strasse": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 87215872 e 87215872; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "algorithmic",
+      "evidence": "Verifica algoritmica. Attraversamento OSM su way 87215872 v11 per entrambi i versi, membro di confine 70039687, a 1 m dall’ancora. Via Barzheimer Straße attestata dalla way 112569264 v4 in entrambe le catene (raccordo 87215873).",
+      "toSwitzerland": {
+        "origin": [
+          8.7019639,
+          47.7705855
+        ],
+        "border": [
+          8.7118048,
+          47.7647848
+        ],
+        "destination": [
+          8.7228681,
+          47.759933
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 112569194,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 1496601112,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 112569264,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 87215873,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 87215872,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 314896994,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 87215960,
+            "version": 7,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          70039687
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.7228681,
+          47.759933
+        ],
+        "border": [
+          8.7118048,
+          47.7647848
+        ],
+        "destination": [
+          8.7019639,
+          47.7705855
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 87215960,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 314896994,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 87215872,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 87215873,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 112569264,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1496601112,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 112569194,
+            "version": 6,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          70039687
+        ]
+      }
     },
     "dorflingen-gailingen-am-hochrhein-hinterdorf": {
       "status": "unavailable",

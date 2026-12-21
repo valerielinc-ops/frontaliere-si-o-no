@@ -1241,10 +1241,13 @@ function mergeUnservedRoutesIntoRecord(record, routeKeys, sourceRecord) {
     cap: DEFAULT_PREV_SLUG_CAP,
     keepMasterSlug: true,
   });
+  // Only `record` is written below (its route fields are the caller's clones),
+  // so the source's claims hold for every route: derive them once, not per route.
+  const sourceClaims = jobDetailOwnershipRouteClaimsFor(sourceRecord, { expired: true });
   for (const routeKey of routeKeys) {
     const locale = localeFromRouteKey(routeKey);
     const slug = rawRouteFromLocaleKey(routeKey);
-    const canton = resolveExpiredRouteCanton(sourceRecord, locale, slug);
+    const canton = resolveExpiredRouteCanton(sourceRecord, locale, slug, null, sourceClaims);
     if (canton) setExpiredRouteCanton(record, locale, slug, canton);
   }
   return true;

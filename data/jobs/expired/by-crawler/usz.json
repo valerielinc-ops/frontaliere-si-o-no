@@ -2965,14 +2965,16 @@
     "slugByLocale": {
       "de": "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-f3708d67",
       "it": "infermiere-a-per-la-clinica-di-cardiologia-50-100-universitatsspital-zurich-usz-zurich-a14d2b1675",
-      "en": "nurse-for-the-clinic-of-cardiology-50-100-universitatsspital-zurich-usz-zurich",
-      "fr": "infirmiere-de-la-clinique-de-cardiologie-50-100-universitatsspital-zurich-usz-zurich"
+      "en": "nurse-for-the-clinic-of-cardiology-50-100-universitatsspital-zurich-usz-zurich-7bf8c451",
+      "fr": "infirmiere-de-la-clinique-de-cardiologie-50-100-universitatsspital-zurich-usz-zurich-9cf0c4f0"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-04T09:25:20.988Z",
     "previousSlugs": [
       "infermiere-a-per-la-clinica-di-cardiologia-50-100-universitatsspital-zurich-usz-zurich",
-      "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch"
+      "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch",
+      "nurse-for-the-clinic-of-cardiology-50-100-universitatsspital-zurich-usz-zurich",
+      "infirmiere-de-la-clinique-de-cardiologie-50-100-universitatsspital-zurich-usz-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2981,13 +2983,17 @@
         "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch"
       ],
       "en": [
-        "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch"
+        "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-f3708d67",
+        "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch",
+        "nurse-for-the-clinic-of-cardiology-50-100-universitatsspital-zurich-usz-zurich"
       ],
       "de": [
         "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-f3708d67"
       ],
       "fr": [
-        "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch"
+        "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-f3708d67",
+        "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch",
+        "infirmiere-de-la-clinique-de-cardiologie-50-100-universitatsspital-zurich-usz-zurich"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2996,6 +3002,14 @@
         "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-f3708d67": "ZH"
       },
       "de": {
+        "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-f3708d67": "ZH"
+      },
+      "en": {
+        "nurse-for-the-clinic-of-cardiology-50-100-universitatsspital-zurich-usz-zurich-7bf8c451": "ZH",
+        "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-f3708d67": "ZH"
+      },
+      "fr": {
+        "infirmiere-de-la-clinique-de-cardiologie-50-100-universitatsspital-zurich-usz-zurich-9cf0c4f0": "ZH",
         "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-f3708d67": "ZH"
       }
     },
@@ -4313,23 +4327,23 @@
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-27T21:24:01.732Z",
-    "previousSlugs": [
-      "spezialpflege-pflegefachperson-aufwachraum-50-100-usz-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "spezialpflege-pflegefachperson-aufwachraum-50-100-usz-ch"
+        "spezialpflege-pflegefachperson-aufwachraum-50-100-usz-ch-8c166c50"
       ],
       "en": [
         "spezialpflege-pflegefachperson-aufwachraum-50-100-usz-ch"
       ],
       "fr": [
         "spezialpflege-pflegefachperson-aufwachraum-50-100-usz-ch"
+      ],
+      "de": [
+        "spezialpflege-pflegefachperson-aufwachraum-50-100-usz-ch"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "spezialpflege-pflegefachperson-aufwachraum-50-100-usz-ch": "ZH"
+        "spezialpflege-pflegefachperson-aufwachraum-50-100-usz-ch-8c166c50": "ZH"
       },
       "en": {
         "spezialpflege-pflegefachperson-aufwachraum-50-100-usz-ch": "ZH"
@@ -4345,7 +4359,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.usz.ch/offene-stellen/spezialpflege-pflegefachperson-aufwachraum/b55cff30-7f9e-4d63-89ed-1ebd05e9b65e",
-    "firstSeenAt": "2026-11-05T21:20:31.531Z"
+    "firstSeenAt": "2026-11-05T21:20:31.531Z",
+    "previousSlugs": [
+      "spezialpflege-pflegefachperson-aufwachraum-50-100-usz-ch-8c166c50"
+    ]
   },
   {
     "id": "usz-c53f3c28c3c8",
@@ -27937,7 +27954,9 @@
       "infermiere-a-per-la-clinica-di-cardiologia-50-100-universitatsspital-zurich-usz-zurich-451afd0355",
       "infermiere-a-per-la-clinica-di-cardiologia-50-100-universitatsspital-zurich-usz-zurich-9277256a",
       "nurse-for-the-clinic-of-cardiology-50-100-universitatsspital-zurich-usz-zurich-af946e0a",
-      "infirmiere-de-la-clinique-de-cardiologie-50-100-universitatsspital-zurich-usz-zurich-622b2498"
+      "infirmiere-de-la-clinique-de-cardiologie-50-100-universitatsspital-zurich-usz-zurich-622b2498",
+      "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch",
+      "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-f754fed5"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -28464,6 +28483,7 @@
         "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-4eb01799",
         "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-ee66cf1d",
         "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-5570846e",
+        "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-f754fed5",
         "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch"
       ]
     },
@@ -28504,7 +28524,8 @@
         "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-5570846e": "ZH"
       },
       "de": {
-        "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-5570846e": "ZH"
+        "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-5570846e": "ZH",
+        "pflegefachperson-fur-die-klinik-fur-kardiologie-50-100-usz-ch-f754fed5": "ZH"
       },
       "fr": {
         "infirmiere-de-la-clinique-de-cardiologie-50-100-universitatsspital-zurich-usz-zurich-622b2498": "ZH",

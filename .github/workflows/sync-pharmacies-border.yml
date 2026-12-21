@@ -155,6 +155,7 @@ jobs:
         run: exit 1
       - name: Import and finalize official border catalogue release
         env:
+          PHARMACY_GOOGLE_PLACES_RESERVATION_MONTH: ${{ steps.google_budget.outputs.reservation_month }}
           PHARMACY_DUTY_STAGE_DIR: ${{ runner.temp }}/pharmacy-duty-stage
         run: npm run pharmacies:import
       - name: Validate border catalogue

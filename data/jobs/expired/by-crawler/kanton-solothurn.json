@@ -815,16 +815,14 @@
     "slugByLocale": {
       "it": "responsabile-del-settore-autorita-di-vigilanza-apma-40-50-kanton-solothurn-solothurn",
       "en": "head-of-department-supervisory-authority-kesb-40-50-kanton-solothurn-solothurn",
-      "de": "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn",
+      "de": "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn-1030e7e4",
       "fr": "responsable-du-domaine-specialise-autorite-de-surveillance-apea-40-50-kanton-solothurn-solothurn"
     },
     "sector": "Amministrazione pubblica",
     "expiredAt": "2026-11-28T09:28:30.821Z",
-    "previousSlugs": [
-      "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn-1030e7e4",
         "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn"
       ],
       "en": [
@@ -832,17 +830,23 @@
       ],
       "fr": [
         "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn"
+      ],
+      "de": [
+        "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn-1030e7e4"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn": "SO"
+        "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn-1030e7e4": "SO"
       },
       "en": {
         "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn": "SO"
       },
       "fr": {
         "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn": "SO"
+      },
+      "de": {
+        "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn-1030e7e4": "SO"
       }
     },
     "postalCode": "4500",
@@ -852,7 +856,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://job.so.ch/offene-stellen/fachbereichsleiter-in-aufsichtsbehoerde-kesb/175f4537-89a6-4dec-b092-7d857bcc224a",
-    "firstSeenAt": "2026-10-27T09:40:13.569Z"
+    "firstSeenAt": "2026-10-27T09:40:13.569Z",
+    "previousSlugs": [
+      "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn"
+    ]
   },
   {
     "id": "kanton-solothurn-1833f6f47b36",

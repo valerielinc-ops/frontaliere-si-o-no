@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { scheduleTraceRetry } from './candidate-store.mjs';
 import {
-  corroboratedEmployerDomain, employerNameCanton, employerRegistration,
+  corroboratedEmployerDomain, employerNameCanton, employerRegistration, verifiedUidEvidence,
 } from './employer-identity.mjs';
 import { NON_PLATFORM_HOSTS } from './config.mjs';
 import { verifiedEmployerDomain } from './platform-registry.mjs';
@@ -12,15 +12,15 @@ function candidateIdentity(candidate, platforms) {
   const registration = employerRegistration(candidate);
   if (registration) return registration;
   const bucket = employerNameCanton(candidate);
-  if (!bucket) return '';
   const domain = corroboratedEmployerDomain(candidate, platforms);
-  if (domain && !NON_PLATFORM_HOSTS.has(domain)) return `domain:${bucket}:${domain}`;
+  if (bucket && domain && !NON_PLATFORM_HOSTS.has(domain)) return `domain:${bucket}:${domain}`;
   // P1 explicitly verifies this tenant against the source name. Retain the
   // complete tenant coordinate (including the path on shared hosts).
-  if (candidate.trailVia === 'seco_apply_tenant' && candidate.tenantHost) {
+  if (bucket && candidate.trailVia === 'seco_apply_tenant' && candidate.tenantHost) {
     return `tenant:${bucket}:${candidate.tenantHost}`;
   }
-  return '';
+  const proof = verifiedUidEvidence(candidate);
+  return proof ? `uid:${proof.uid}` : '';
 }
 
 function future(at, now) {

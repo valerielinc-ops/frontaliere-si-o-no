@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
+  'whatsNew.v31032.title': "Cambio franco-euro",
+  'whatsNew.v31032.exchange.title': "Confronta gli euro ricevuti",
+  'whatsNew.v31032.exchange.desc': "Un esempio mostra quanto cambia l’accredito se una commissione fissa viene trattenuta in CHF prima della conversione oppure in EUR dopo il cambio.",
   'whatsNew.v31031.title': "Imposta alla fonte in Ticino",
   'whatsNew.v31031.withholding.title': "Stima la ritenuta 2026 o 2027",
   'whatsNew.v31031.withholding.desc': "Scegli l’anno e inserisci l’imponibile mensile e i dati del tuo profilo per stimare la ritenuta ticinese su 12 mesi. Puoi anche stimare il netto per il solo reddito coperto dal regime transitorio dell’art. 9.",
