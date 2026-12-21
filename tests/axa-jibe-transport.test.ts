@@ -46,12 +46,16 @@ describe('AXA Jibe listing JSON transport', () => {
       relayImpl: relay as any,
     })).resolves.toEqual(LISTINGS);
 
-    expect(direct).toHaveBeenCalledWith(LISTING_URL, {
-      timeoutMs: 20_000,
-      method: 'GET',
-      headers: { Accept: 'application/json' },
-      returnResponse: true,
-    });
+    expect(direct).toHaveBeenCalledWith(
+      LISTING_URL,
+      expect.objectContaining({
+        timeoutMs: 20_000,
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        returnResponse: true,
+        fetchImpl: expect.any(Function),
+      }),
+    );
     expect(relay).not.toHaveBeenCalled();
   });
 
