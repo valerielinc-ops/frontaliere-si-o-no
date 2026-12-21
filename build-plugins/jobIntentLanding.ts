@@ -202,6 +202,10 @@ const WEEKEND_EXCLUDED_CONTEXT = /\b(?:non|nessun[oa]?|senza|mai|esclus[oaie]|fa
 const WEEKEND_SIGNAL_DISTANCE = 55;
 const WEEKEND_CONTEXT_DISTANCE = 80;
 const DAY_LIST_WORDS = /\b(?:lunedi|martedi|mercoledi|giovedi|venerdi|giorn[oi]|festivi|e|ed|o|compres[oi]|inclus[oi]|monday|tuesday|wednesday|thursday|friday|public holidays?|and|or|including|included|montag|dienstag|mittwoch|donnerstag|freitag|feiertage?|und|oder|einschlie(?:ss|ß)lich|lundi|mardi|mercredi|jeudi|vendredi|jours feries|et|ou|compris|inclus)\b/g;
+const CLOCK_TIME = String.raw`(?:[01]?\d|2[0-3])(?::[0-5]\d|\s*h(?:\s*[0-5]\d)?|\s*(?:am|pm|uhr))?`;
+const CLOCK_RANGE = new RegExp(`\\b(?:(?:dalle\\s+)?${CLOCK_TIME}\\s+alle\\s+${CLOCK_TIME}|(?:from\\s+)?${CLOCK_TIME}\\s+to\\s+${CLOCK_TIME}|(?:von\\s+)?${CLOCK_TIME}\\s+bis\\s+${CLOCK_TIME}|de\\s+${CLOCK_TIME}\\s+a\\s+${CLOCK_TIME}|${CLOCK_TIME}\\s*[–-]\\s*${CLOCK_TIME})\\b`, 'g');
+const SHIFT_DURATION = /\b(?:(?:di|of|von|de)\s+)?(?:\d{1,2}|otto|eight|acht|huit)\s+(?:ore|hours?|stunden?|heures?)\b/g;
+const SHIFT_REQUIREMENT = /\b(?:obbligatori[oaie]|richiest[oaie]|required|mandatory|erforderlich|verpflichtend|obligatoires?|requis(?:es?)?)\b/g;
 // A comma before a fresh affirmative requirement separates two propositions.
 // Ordinary commas remain in the clause, including lists of days and exclusions.
 const WEEKEND_REQUIREMENT_START = new RegExp(`,\\s*(?=(?:${
@@ -212,6 +216,10 @@ const WEEKEND_REQUIREMENT_START = new RegExp(`,\\s*(?=(?:${
     'disponibilite\\b[^,;]*\\b(?:exigee|requise)|(?:il faut|nous exigeons)',
   ].join('|')
 })\\b)`);
+
+function isDayList(text: string): boolean {
+  return DIRECT_TIME_LINK.test(text.replace(CLOCK_RANGE, ' ').replace(WEEKEND_DAYS, ' ').replace(DAY_LIST_WORDS, ' '));
+}
 
 function matchesWeekendClause(clause: string): boolean {
   // An experience waiver does not waive the weekend requirement. Preserve
@@ -232,14 +240,23 @@ function matchesWeekendClause(clause: string): boolean {
     const staysInSchedule = (signal: RegExpMatchArray, gap: string) => {
       const comma = gap.indexOf(',');
       if (comma < 0) return true;
-      if (signal.index > day.index) return false;
+      const signalEnd = signal.index + signal[0].length;
+      if (signal.index > day.index) {
+        const heading = text.slice(0, dayEnd + comma);
+        const followsCommaDirectly = gap.slice(comma + 1).trim() === '';
+        const nextComma = text.indexOf(',', signalEnd);
+        const shiftDetail = text.slice(signalEnd, nextComma < 0 ? text.length : nextComma);
+        return followsCommaDirectly && isDayList(heading)
+          && DIRECT_TIME_LINK.test(shiftDetail.replace(CLOCK_RANGE, ' ').replace(SHIFT_DURATION, ' ')
+            .replace(SHIFT_MODIFIERS, ' ').replace(SHIFT_REQUIREMENT, ' '));
+      }
       // A following comma can continue the schedule only with day-list items.
       // Inspect the end of the day's item too, so "Saturday has a market"
       // does not qualify as a scheduled day just because it starts with one.
-      const listStart = signal.index + signal[0].length + comma + 1;
+      const listStart = signalEnd + comma + 1;
       const nextComma = text.indexOf(',', dayEnd);
       const continuation = text.slice(listStart, nextComma < 0 ? text.length : nextComma);
-      return DIRECT_TIME_LINK.test(continuation.replace(WEEKEND_DAYS, ' ').replace(DAY_LIST_WORDS, ' '));
+      return isDayList(continuation);
     };
     // With a nearby amenity, a generic mention of work cannot qualify the day.
     // A work schedule can still use shift modifiers; standalone availability cannot.
@@ -256,6 +273,7 @@ function matchesWeekendClause(clause: string): boolean {
         && (!hasOtherAvailability || DIRECT_TIME_LINK.test(gap.replace(SHIFT_MODIFIERS, ' ')));
     }) || (!hasOtherAvailability && availabilitySignals.some((signal) => {
       const gap = gapToDay(signal);
+      if (signal.index > day.index && gap.includes(',')) return false;
       return gap.length <= WEEKEND_SIGNAL_DISTANCE && staysInSchedule(signal, gap) && DIRECT_TIME_LINK.test(gap);
     }));
   });

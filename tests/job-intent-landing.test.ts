@@ -220,6 +220,29 @@ describe('job intent landings', () => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
   });
 
+  it.each([
+    'Turni a rotazione, sabato e domenica dalle 10 alle 18.',
+    'Shifts rotate, Saturday and Sunday from 10 am to 6 pm.',
+    'Schichten im Wechsel, Samstag und Sonntag von 10 bis 18 Uhr.',
+    'Travail en rotation, samedi et dimanche de 10 h à 18 h.',
+    'Sabato e domenica, turni di otto ore.',
+    'Saturday and Sunday, shifts of eight hours.',
+    'Samstag und Sonntag, Schichten von acht Stunden.',
+    'Samedi et dimanche, travail obligatoire.',
+  ])('keeps explicit shift hours after a comma or a weekend heading: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
+  it.each([
+    'Lavoro dal lunedì al venerdì, sabato mercato dalle 10 alle 18.',
+    'Sabato e domenica, mercato vicino ai turni degli espositori.',
+    'Saturday and Sunday, brunch is held from 10 am to 6 pm before the weekday shift.',
+    'Samstag und Sonntag, Schichten sind nur werktags erforderlich.',
+    'Samedi et dimanche, disponibilité.',
+  ])('does not join a heading or a clock range to an unrelated occurrence: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
   it('uses the same five active, distinct Ticino jobs in its feed and related links', () => {
     const now = new Date();
     const dates = (days: number) => new Date(now.getTime() + days * 86_400_000).toISOString();
