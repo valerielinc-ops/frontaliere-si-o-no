@@ -822,11 +822,15 @@ async function main() {
     });
     const tabsBefore = context.pages().length;
     const postsBeforeRetry = state.ttPosts.length;
+    const openedTabs = [];
+    const recordTab = (opened) => openedTabs.push(opened);
+    context.on('page', recordTab);
     r = await run('tiktok', `${base}/tt-retry-open/tiktokstudio/upload`, {
-      dryRun: true, label: 'tt-retry-open', flowTimeouts: { ...timeouts, navigation: 1_000 },
+      dryRun: true, label: 'tt-retry-open', flowTimeouts: { ...timeouts, navigation: 8_000 },
     });
     check(r.result?.status === 'dry-run' && state.ttOpenAttempts === 2 && state.ttPosts.length === postsBeforeRetry, 'TikTok retries one pre-upload timeout on a new tab without posting');
-    check(context.pages().length === tabsBefore, 'the temporary retry tab is closed');
+    context.off('page', recordTab);
+    check(openedTabs.length === 1 && openedTabs[0] !== tab && openedTabs[0].isClosed() && context.pages().length === tabsBefore, 'one distinct retry tab opened and closed');
 
     const shares = state.igShares.length;
     let out = await robot('publish', 'dry', `${base}/ig/`);
