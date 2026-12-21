@@ -26,7 +26,17 @@ export const SOCIAL_PUBLISH_DAILY_CAPS = Object.freeze({
   telegram: 2,
 });
 
+export const SOCIAL_VIDEO_LEDGER_FILES = Object.freeze({
+  facebook: 'data/facebook-video-posted.json',
+  linkedinMember: 'data/linkedin-video-posted.json',
+  threads: 'data/threads-video-posted.json',
+  youtube: 'data/youtube-video-posted.json',
+});
+const VIDEO_DAILY_CAP = 1;
+
 const LEDGER_FILES = Object.freeze({
+  threads: Object.freeze([]),
+  youtube: Object.freeze([]),
   facebook: Object.freeze([
     ['data/fb-posted-jobs.json', 'job'],
     ['data/fb-posted-articles.json', 'article'],
@@ -110,6 +120,7 @@ function publishedIdentityDocId(platform, accountId, keyHash) {
 
 function defaultDailyCap(platform, capGroup) {
   if (platform === 'instagram' && capGroup === 'story') return SOCIAL_PUBLISH_DAILY_CAPS.instagramStory;
+  if (capGroup === 'video' && Object.hasOwn(SOCIAL_VIDEO_LEDGER_FILES, platform)) return VIDEO_DAILY_CAP;
   return SOCIAL_PUBLISH_DAILY_CAPS[platform];
 }
 
@@ -181,10 +192,11 @@ function ledgerRows(raw, relativePath) {
  * events are intentionally not counted as separate Page posts.
  */
 export function collectSocialPublishLedgerReservations({ platform, repoRoot, publishDays, ledgerData, capGroup = 'feed' } = {}) {
-  const files = LEDGER_FILES[platform];
+  const videoLedger = capGroup === 'video' ? SOCIAL_VIDEO_LEDGER_FILES[platform] : null;
+  const files = videoLedger ? [[videoLedger, 'video']] : LEDGER_FILES[platform];
   if (!files) throw new Error('unsupported social publishing platform');
   if (capGroup === 'story' && platform === 'instagram') return [];
-  if (capGroup !== 'feed') throw new Error('unsupported social publication cap group');
+  validateCapGroup(platform, capGroup);
   const root = path.resolve(repoRoot || process.cwd());
   const selectedDays = new Set(publishDays || []);
   const reservations = new Map();
@@ -192,7 +204,10 @@ export function collectSocialPublishLedgerReservations({ platform, repoRoot, pub
   for (const [relativePath, contentType] of files) {
     const file = path.join(root, relativePath);
     const suppliedLedger = ledgerData && Object.hasOwn(ledgerData, relativePath);
-    if (!suppliedLedger && !existsSync(file)) throw new Error(`Required social publish ledger is missing: ${relativePath}`);
+    if (!suppliedLedger && !existsSync(file)) {
+      if (videoLedger) continue;
+      throw new Error(`Required social publish ledger is missing: ${relativePath}`);
+    }
     const raw = suppliedLedger ? ledgerData[relativePath] : readFileSync(file, 'utf8');
     const rows = ledgerRows(raw, relativePath);
     for (const [index, row] of rows.entries()) {
@@ -209,7 +224,10 @@ export function collectSocialPublishLedgerReservations({ platform, repoRoot, pub
 
       let type = contentType;
       let contentId;
-      if (platform === 'instagram') {
+      if (videoLedger) {
+        contentId = row.sha256;
+        if (!/^[a-f0-9]{64}$/u.test(contentId ?? '')) throw new Error(`Invalid video digest in ledger: ${relativePath}#${index}`);
+      } else if (platform === 'instagram') {
         contentId = row.queueId || (row.kind && row.day ? `${row.kind}-${row.day}` : row.id);
         type = 'post';
       } else if (platform === 'linkedinMember') {
@@ -303,11 +321,16 @@ function validatePublishedIdentity(value, platform, accountHash, keyHash) {
   return value;
 }
 
+function validateCapGroup(platform, capGroup) {
+  if (capGroup === 'video' && Object.hasOwn(SOCIAL_VIDEO_LEDGER_FILES, platform)) return;
+  if (capGroup === 'story' && platform === 'instagram') return;
+  if (capGroup === 'feed' && Object.hasOwn(SOCIAL_PUBLISH_DAILY_CAPS, platform)) return;
+  throw new Error('unsupported social publication cap group');
+}
+
 function normalizeReservationScope({ platform, capGroup = 'feed', accountId } = {}) {
   if (!LEDGER_FILES[platform]) throw new Error('unsupported social publishing platform');
-  if (capGroup !== 'feed' && !(platform === 'instagram' && capGroup === 'story')) {
-    throw new Error('unsupported social publication cap group');
-  }
+  validateCapGroup(platform, capGroup);
   const account = String(accountId || '').trim();
   if (!account || account.length > 256 || /[\r\n\u0000]/u.test(account)) {
     throw new Error('valid social account id is required');
@@ -390,9 +413,7 @@ export async function reserveSocialPublishBatch({
   now = new Date(),
 } = {}) {
   if (!LEDGER_FILES[platform]) throw new Error('unsupported social publishing platform');
-  if (capGroup !== 'feed' && !(platform === 'instagram' && capGroup === 'story')) {
-    throw new Error('unsupported social publication cap group');
-  }
+  validateCapGroup(platform, capGroup);
   const account = String(accountId || '').trim();
   if (!account || account.length > 256 || /[\r\n\u0000]/u.test(account)) throw new Error('valid social account id is required');
   if (!Number.isSafeInteger(cap) || cap < 1 || cap > 10_000) throw new Error('social publish daily cap must be between 1 and 10000');
@@ -456,7 +477,7 @@ export async function reserveSocialPublishBatch({
     day: dayKey(item.publishAt),
   }));
   const historicalLedgerKeyHashes = new Set(historicalLedgerReservations
-    .filter((item) => platform !== 'linkedinMember'
+    .filter((item) => platform !== 'linkedinMember' || capGroup === 'video'
       || Date.parse(nowIso) - Date.parse(item.publishAt) <= SOCIAL_LINKEDIN_MEMBER_IDENTITY_TTL_MS)
     .map((item) => reservationKeyHash(platform, item.key)));
   const db = suppliedDb || await getFirestoreDb();
@@ -474,7 +495,7 @@ export async function reserveSocialPublishBatch({
       if (!identitySnapshot.exists) continue;
       const identity = validatePublishedIdentity(identitySnapshot.data(), platform, accountHash, normalized[index].keyHash);
       const identityAgeMs = Date.parse(nowIso) - Date.parse(identity.publishedAt);
-      if (platform !== 'linkedinMember' || identityAgeMs <= SOCIAL_LINKEDIN_MEMBER_IDENTITY_TTL_MS) {
+      if (platform !== 'linkedinMember' || capGroup === 'video' || identityAgeMs <= SOCIAL_LINKEDIN_MEMBER_IDENTITY_TTL_MS) {
         publishedIdentities.add(normalized[index].keyHash);
       }
     }
@@ -616,9 +637,7 @@ async function updateSocialPublishReservation({
   unpublishedConfirmed = false,
 } = {}) {
   if (!LEDGER_FILES[platform]) throw new Error('unsupported social publishing platform');
-  if (capGroup !== 'feed' && !(platform === 'instagram' && capGroup === 'story')) {
-    throw new Error('unsupported social publication cap group');
-  }
+  validateCapGroup(platform, capGroup);
   if (refresh && platform !== 'facebook') throw new Error('reservation refresh is supported only for Facebook schedules');
   const scope = normalizeReservationScope({ platform, capGroup, accountId });
   const account = scope.account;

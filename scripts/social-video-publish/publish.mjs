@@ -1,0 +1,93 @@
+import { videoCaption } from './manifest.mjs';
+import { VideoApiError } from './http.mjs';
+
+/**
+ * Una mutazione con esito incerto resta in Firestore. I passaggi successivi
+ * possono leggere la stessa entità nativa, o ripristinare il ledger da una
+ * ricevuta durevole. Non ripetono la mutazione.
+ */
+export async function publishVideo({
+  platform, mode, adapter, progress, previousDry, reservations, readLedger, appendLedger,
+  select, download, now, aiLabelMode,
+}) {
+  if (!['dry', 'live'].includes(mode)) return { outcome: 'off' };
+  let state = await progress.read();
+  const ledger = mode === 'live' ? await readLedger() : [];
+  const nowIso = now.toISOString();
+
+  async function complete(proof) {
+    await progress.update({ proof });
+    if (mode === 'dry') return { outcome: 'dry', evidence: proof.evidence, mediaId: state.mediaId };
+    await reservations.mark(state, proof.publishedAt);
+    const row = {
+      sha256: state.sha256,
+      kind: state.kind,
+      day: state.day,
+      mediaId: state.mediaId ?? null,
+      nativePostId: proof.nativePostId,
+      publishedAt: proof.publishedAt,
+      evidence: proof.evidence,
+    };
+    await appendLedger(ledger, row);
+    return { outcome: 'live', evidence: row.evidence, nativePostId: row.nativePostId };
+  }
+
+  if (state?.proof && mode === 'live') {
+    const persisted = ledger.find((row) => row.sha256 === state.sha256);
+    if (!persisted) return complete(state.proof);
+    if (persisted.nativePostId !== state.proof.nativePostId) throw new Error('Ricevuta e ledger hanno ID nativi diversi');
+    await progress.remove();
+    state = null;
+  }
+
+  if (state) {
+    if (mode === 'dry' && state.proof) {
+      return { outcome: 'dry-already-done', evidence: state.proof.evidence, mediaId: state.mediaId };
+    }
+    return complete(await adapter.reconcile(state));
+  }
+
+  const seen = new Set(ledger.map((row) => row.sha256));
+  if (mode === 'live') {
+    const dry = await previousDry.read();
+    if (dry && !dry.proof) throw new Error('Bozza video in attesa di riconciliazione');
+    if (dry) seen.add(dry.sha256);
+  }
+  const manifest = await select(seen);
+  if (!manifest) return { outcome: 'no-fresh-video' };
+  const caption = videoCaption(platform, manifest, aiLabelMode);
+  const bytes = await download(manifest.video);
+  const candidate = { mode, sha256: manifest.video.sha256, day: manifest.slotDay, kind: manifest.kind, startedAt: nowIso };
+
+  if (mode === 'live') {
+    const reservation = await reservations.claim(candidate);
+    if (!reservation.allowed) {
+      if (['already-reserved', 'pending-publish-reconciliation'].includes(reservation.reason)) {
+        throw new Error('Prenotazione video in attesa di riconciliazione');
+      }
+      return { outcome: reservation.reason };
+    }
+  }
+
+  // Conserva l'intento prima della prima chiamata nativa, anche quando il
+  // servizio non restituisce un ID dopo aver accettato la richiesta.
+  await progress.begin(candidate);
+  state = candidate;
+  let proof;
+  try {
+    proof = await adapter.create({
+      mode, bytes, caption, now,
+      checkpoint: async (fields) => {
+        await progress.update(fields);
+        state = { ...state, ...fields };
+      },
+    });
+  } catch (error) {
+    if (error instanceof VideoApiError && !error.ambiguous && !state.mediaId) {
+      if (mode === 'live') await reservations.release(state);
+      await progress.remove();
+    }
+    throw error;
+  }
+  return complete(proof);
+}

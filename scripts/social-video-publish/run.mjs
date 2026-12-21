@@ -1,0 +1,96 @@
+import { appendFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { getFirestoreDb } from '../lib/firestore-admin.mjs';
+import { getLinkedInMemberAccessToken } from '../lib/linkedin-member-access-token.mjs';
+import {
+  SOCIAL_VIDEO_LEDGER_FILES,
+  markSocialPublishReservationPublished,
+  releaseSocialPublishReservation,
+  reserveSocialPublishBatch,
+  socialPublishReservationKey,
+} from '../lib/social-publish-reservations.mjs';
+import { facebookReels } from './facebook.mjs';
+import { appendVideoLedger, readVideoLedger, videoProgress } from './ledger.mjs';
+import { linkedinMemberVideo, linkedinTokenStatus } from './linkedin.mjs';
+import { readVerifiedVideo, selectManifest, videoMode } from './manifest.mjs';
+import { publishVideo } from './publish.mjs';
+
+const platform = process.argv[2];
+const env = process.env;
+const project = process.cwd();
+const now = new Date();
+
+function output(name, value) {
+  if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `${name}=${value}\n`);
+}
+
+async function run() {
+  if (!['facebook', 'linkedinMember'].includes(platform)) throw new Error('Canale video non supportato');
+  const config = platform === 'facebook' ? 'SOCIAL_VIDEO_FACEBOOK_MODE' : 'SOCIAL_VIDEO_LINKEDIN_MODE';
+  const configured = videoMode(env[config]);
+  const mode = configured === 'dry' && env.SOCIAL_VIDEO_MANUAL !== 'true' ? 'off' : configured;
+  output('mode', mode);
+  if (mode === 'off') {
+    console.log(`${platform}: off`);
+    return;
+  }
+
+  let adapter;
+  if (platform === 'facebook') {
+    adapter = facebookReels({ accountId: env.FB_PAGE_ID, token: env.FB_PAGE_ACCESS_TOKEN });
+  } else {
+    const token = await getLinkedInMemberAccessToken({ env });
+    const status = await linkedinTokenStatus({
+      token, clientId: env.LINKEDIN_MEMBER_CLIENT_ID, clientSecret: env.LINKEDIN_MEMBER_CLIENT_SECRET, now,
+    });
+    output('token_status', status.expiring ? 'expiring' : 'valid');
+    output('token_days_left', status.daysLeft);
+    adapter = linkedinMemberVideo({ accountId: env.LINKEDIN_MEMBER_URN, token });
+  }
+
+  const db = await getFirestoreDb();
+  const daily = { db, platform, capGroup: 'video', accountId: adapter.accountId, now };
+  const keyFor = (state) => socialPublishReservationKey(platform, 'video', state.sha256);
+  const ledgerPath = join(project, SOCIAL_VIDEO_LEDGER_FILES[platform]);
+  const result = await publishVideo({
+    platform,
+    mode,
+    adapter,
+    progress: videoProgress(db, platform, adapter.accountId, mode),
+    previousDry: videoProgress(db, platform, adapter.accountId, 'dry'),
+    reservations: {
+      async claim(state) {
+        const [decision] = await reserveSocialPublishBatch({
+          ...daily, repoRoot: project, reservations: [{ key: keyFor(state), pendingGroup: 'video' }],
+        });
+        return decision;
+      },
+      mark: (state, publishedAt) => markSocialPublishReservationPublished({
+        ...daily, key: keyFor(state), publishAt: state.startedAt, publishedAt,
+      }),
+      release: (state) => releaseSocialPublishReservation({ ...daily, key: keyFor(state), publishAt: state.startedAt }),
+    },
+    readLedger: () => readVideoLedger(ledgerPath),
+    appendLedger: (rows, row) => appendVideoLedger(ledgerPath, rows, row),
+    select: (seen) => selectManifest(join(project, 'data/social-explainer'), now, adapter.limits, seen, env.SOCIAL_AI_LABEL_MODE),
+    download: readVerifiedVideo,
+    now,
+    aiLabelMode: env.SOCIAL_AI_LABEL_MODE,
+  });
+  output('outcome', result.outcome);
+  const receipt = result.nativePostId ?? result.mediaId;
+  if (receipt && /^(?:\d{5,32}|urn:li:(?:share|ugcPost|video):[-\w]+)$/u.test(receipt)) {
+    output('native_id', receipt);
+    console.log(`Ricevuta nativa: ${receipt}`);
+  }
+  console.log(`${platform}: ${result.outcome}${result.evidence ? ` (${result.evidence})` : ''}`);
+}
+
+try {
+  await run();
+} catch (error) {
+  // Le API di terzi e gli SDK possono includere URL firmate o credenziali
+  // nelle proprie eccezioni. Non inoltrare il body o lo stack del provider.
+  console.error(`${platform}: il giro video è fallito${Number.isInteger(error?.status) ? ` (HTTP ${error.status})` : ''}`);
+  process.exitCode = 1;
+}
