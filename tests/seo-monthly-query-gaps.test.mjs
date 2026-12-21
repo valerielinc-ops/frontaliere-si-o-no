@@ -310,7 +310,7 @@ test('a total transient crawl failure is retryable while mixed results and no el
 
   const timeout = await collectMonthlyQueryGaps({ token: 'fixture', createdAt,
     gscFetch: gscFixture(createdAt, () => rows.slice(0, 1)),
-    siteOptions: { budgetMs: 5, fetchImpl: async (_, { signal }) => {
+    siteOptions: { budgetMs: 5, now: () => 0, fetchImpl: async (_, { signal }) => {
       await delay(30);
       assert.equal(signal.aborted, true);
       throw signal.reason;
