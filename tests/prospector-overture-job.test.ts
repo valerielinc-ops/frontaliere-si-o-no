@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { mkdtemp, readFile, readdir, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -80,4 +81,51 @@ describe('Overture job preparation', () => {
     expect(workflow.match(/run: node scripts\/prospect-overture-job\.mjs\n/gu)).toHaveLength(1);
     expect(workflow).toMatch(/name: Install dependencies[\s\S]*id: overture[\s\S]*name: Discover[\s\S]*name: Trace[\s\S]*name: Clean up Overture index\n\s+if: always\(\)/u);
   });
+});
+
+describe('Overture Remote Config scope', () => {
+  const key = 'PROSPECTOR_OVERTURE_INDEX_ENABLED';
+
+  function loadFixture(args: string[], expectedServer: boolean, value: string | null, status = 200) {
+    const fixture = `
+      globalThis.fetch = async (url) => {
+        const prefix = 'https://firebaseremoteconfig.googleapis.com/v1/projects/fixture';
+        const expected = prefix + (${expectedServer} ? '/namespaces/firebase-server' : '') + '/remoteConfig';
+        if (String(url) !== expected) throw new Error('unexpected namespace ' + url);
+        console.log('fixture fetched');
+        const value = ${JSON.stringify(value)};
+        return Response.json(value === null ? {} : { parameters: {
+          ${key}: { defaultValue: { value } },
+        } }, { status: ${status} });
+      };
+    `;
+    return execFileSync(process.execPath, [
+      '--import', 'data:text/javascript,' + encodeURIComponent(fixture),
+      'scripts/load-rc-env.mjs', ...args,
+    ], {
+      env: { ...env, GITHUB_ACTIONS: 'true',
+        REMOTE_CONFIG_ACCESS_TOKEN: 'fixture', REMOTE_CONFIG_PROJECT_ID: 'fixture' },
+      encoding: 'utf8',
+    });
+  }
+
+  it('ignores the opt-in in the client template', async () => {
+    await writeFile(env.GITHUB_ENV, '');
+    expect(loadFixture([], false, 'true')).toContain('fixture fetched');
+    expect(await readFile(env.GITHUB_ENV, 'utf8')).toBe('');
+  });
+
+  it.each([
+    ['true', 200, 'true'],
+    ['false', 200, 'false'],
+    [null, 200, 'false'],
+    ['TRUE', 200, 'false'],
+    ['true\nINJECTED=yes', 200, 'false'],
+    ['true', 403, 'false'],
+  ] as const)('exports only the exact server opt-in, value %s and status %s',
+    async (value, status, expected) => {
+      expect(loadFixture([`--only-env=${key}`], true, value, status)).toContain('fixture fetched');
+      expect(await readFile(env.GITHUB_ENV, 'utf8')).toBe(`${key}=${expected}\n`);
+    },
+  );
 });

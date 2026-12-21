@@ -41,11 +41,14 @@ import { remoteConfigTemplateUrl } from './lib/remote-config-template-url.mjs';
 // Parameters owned by the site/callable surface, not by the article corpus.
 // Keep these in the site loader when an adapted twin is reconciled: the corpus
 // must not receive newsletter credentials or Eventfrog data/configuration.
+const OVERTURE_SERVER_RC_KEY = 'PROSPECTOR_OVERTURE_INDEX_ENABLED';
+
 export const SITE_ONLY_RC_KEYS = new Set([
   'ASTRA_ROAD_EVENTS_SHADOW_ENABLED',
   // Non-secret write-path switch; a missing parameter is treated as OFF by
   // the jobs fast-publish runner until the owner enables the lane.
   'JOBS_FAST_PUBLISH_ENABLED',
+  OVERTURE_SERVER_RC_KEY,
   'NEWSLETTER_SECRET',
   'NEWSLETTER_FROM',
   'NEWSLETTER_AC_SCHEME',
@@ -97,6 +100,7 @@ const PLACES_SERVER_RC_KEY = 'GOOGLE_PLACES_SERVER_API_KEY';
 
 export const RC_TO_ENV = {
   [PLACES_SERVER_RC_KEY]: [PLACES_SERVER_RC_KEY],
+  [OVERTURE_SERVER_RC_KEY]: [OVERTURE_SERVER_RC_KEY],
   WORKFLOW_API_KEY: ['WORKFLOW_API_KEY'],
   SOCIAL_AI_LABEL_MODE: ['SOCIAL_AI_LABEL_MODE'],
   SOCIAL_EXPLAINER_SEARCH_MODE: ['SOCIAL_EXPLAINER_SEARCH_MODE'],
@@ -985,11 +989,23 @@ function parseArgs(argv) {
   if (names.includes(PLACES_SERVER_RC_KEY) && raw !== PLACES_SERVER_RC_KEY) {
     throw new Error('Places Remote Config scope must be requested alone.');
   }
+  if (names.includes(OVERTURE_SERVER_RC_KEY) && raw !== OVERTURE_SERVER_RC_KEY) {
+    throw new Error('Overture Remote Config scope must be requested alone.');
+  }
   const mappedEnvKeys = new Set(Object.values(RC_TO_ENV).flat());
   if (!names.length || names.some((name) => !/^[A-Z][A-Z0-9_]*$/u.test(name) || !mappedEnvKeys.has(name))) {
     throw new Error('`--only-env` must list known uppercase environment keys');
   }
   return { onlyEnvKeys: new Set(names) };
+}
+
+async function fetchScopedServerTemplate() {
+  const accessToken = process.env.REMOTE_CONFIG_ACCESS_TOKEN;
+  const projectId = process.env.REMOTE_CONFIG_PROJECT_ID;
+  if (accessToken && !projectId) throw new Error('Missing Remote Config project ID.');
+  return accessToken
+    ? fetchRemoteConfigTemplate({ projectId, accessToken, namespace: 'firebase-server' })
+    : fetchTemplateViaRest('firebase-server');
 }
 
 async function loadPlacesServerKey() {
@@ -1001,12 +1017,7 @@ async function loadPlacesServerKey() {
   if (process.env[PLACES_SERVER_RC_KEY]) return;
 
   try {
-    const accessToken = process.env.REMOTE_CONFIG_ACCESS_TOKEN;
-    const projectId = process.env.REMOTE_CONFIG_PROJECT_ID;
-    if (accessToken && !projectId) throw new Error('Missing Remote Config project ID.');
-    const template = accessToken
-      ? await fetchRemoteConfigTemplate({ projectId, accessToken, namespace: 'firebase-server' })
-      : await fetchTemplateViaRest('firebase-server');
+    const template = await fetchScopedServerTemplate();
     const group = Object.values(template?.parameterGroups ?? {}).find(
       (entry) => Object.hasOwn(entry?.parameters ?? {}, PLACES_SERVER_RC_KEY),
     );
@@ -1023,7 +1034,26 @@ async function loadPlacesServerKey() {
   }
 }
 
+async function loadOvertureServerFlag() {
+  const envFile = process.env.GITHUB_ENV;
+  if (process.env.GITHUB_ACTIONS !== 'true' || !envFile) return;
+
+  let enabled = false;
+  try {
+    const template = await fetchScopedServerTemplate();
+    const group = Object.values(template?.parameterGroups ?? {}).find(
+      (entry) => Object.hasOwn(entry?.parameters ?? {}, OVERTURE_SERVER_RC_KEY),
+    );
+    enabled = (getRcValue(template, OVERTURE_SERVER_RC_KEY) ?? getRcValue(group, OVERTURE_SERVER_RC_KEY)) === 'true';
+  } catch {
+    console.warn('Overture flag could not be loaded from server Remote Config.');
+  }
+  const { appendFileSync } = await import('node:fs');
+  appendFileSync(envFile, `${OVERTURE_SERVER_RC_KEY}=${enabled}\n`);
+}
+
 async function main({ onlyEnvKeys = null } = {}) {
+  if (onlyEnvKeys?.has(OVERTURE_SERVER_RC_KEY)) return loadOvertureServerFlag();
   if (onlyEnvKeys?.has(PLACES_SERVER_RC_KEY)) return loadPlacesServerKey();
   const isCI = !!process.env.GITHUB_ENV;
   const federatedAccessToken = process.env.REMOTE_CONFIG_ACCESS_TOKEN;
@@ -1105,7 +1135,7 @@ async function main({ onlyEnvKeys = null } = {}) {
   const queuedEnvKeys = new Set();
 
   for (const [rcKey, mappedEnvKeys] of Object.entries(RC_TO_ENV)) {
-    if (rcKey === PLACES_SERVER_RC_KEY) continue;
+    if (rcKey === PLACES_SERVER_RC_KEY || rcKey === OVERTURE_SERVER_RC_KEY) continue;
     if (SOCIAL_SCOPED_RC_KEYS.has(rcKey) && !onlyEnvKeys?.has(rcKey)) continue;
     const envKeys = onlyEnvKeys
       ? mappedEnvKeys.filter((envKey) => onlyEnvKeys.has(envKey))
