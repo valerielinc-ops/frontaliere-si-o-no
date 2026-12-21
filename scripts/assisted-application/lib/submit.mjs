@@ -852,6 +852,7 @@ export async function submitApplication(ctx) {
         // `organization`: the employer as the posting's own data names it (posting-liveness.mjs), next to the order's name for it.
         job: portalJob,
         decisionRef: orderId,
+        decisionDb: ctx.decisionDb,
         decisionRound: Number(draft.round) || 1,
         skipPostingCheck: submitFlow.dispatch?.reason === 'owner_retry',
         language: draft.language,

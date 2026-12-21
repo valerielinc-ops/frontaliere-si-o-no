@@ -10,12 +10,14 @@
  */
 
 import type { SimulationResult } from '../types';
-import { SLUG_TABLES } from '../services/routeSlugs.data';
 import {
   getOfficialWithholdingTaxTableGroups,
   OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
+  WITHHOLDING_2027_COPY,
+  WITHHOLDING_2027_DIAGRAM_URL,
   WITHHOLDING_CODE_GUIDE_SLUGS,
   withholdingCodeGuideLink,
+  withholdingRatesPath,
 } from '../services/fisco/officialWithholdingTaxTables';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { BASE_URL } from './constants';
@@ -420,66 +422,63 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
     id: 'tabelle-imposta-fonte-ticino',
     slugs: WITHHOLDING_CODE_GUIDE_SLUGS,
     titles: {
-      it: 'Quale codice per l’imposta alla fonte in Ticino nel 2026?',
-      en: 'Which Ticino withholding tax code applies to my payslip?',
-      de: 'Welcher Quellensteuertarif gilt für mich im Tessin?',
-      fr: 'Quel code d’impôt à la source figure sur ma fiche de paie ?',
+      it: 'Quale codice per l’imposta alla fonte in Ticino nel 2027?',
+      en: 'Which Ticino withholding tax code applies in 2027?',
+      de: 'Welcher Quellensteuertarif gilt im Tessin 2027?',
+      fr: 'Quel code d’impôt à la source au Tessin en 2027 ?',
     },
     descriptions: {
-      it: 'Individua il codice del cedolino in base al regime fiscale e alla famiglia. Confronta A/B/C/H con R/S/T/U per i nuovi frontalieri.',
-      en: 'Identify your payslip code by tax regime and household. Compare A/B/C/H with R/S/T/U for new cross-border workers in Ticino.',
-      de: 'Bestimmen Sie Ihren Tarifcode nach Steuerstatus und Haushalt. Vergleichen Sie A/B/C/H mit R/S/T/U für neue Grenzgänger im Tessin.',
-      fr: 'Identifiez le code du barème selon votre régime fiscal et votre foyer. Comparez A/B/C/H avec R/S/T/U pour les nouveaux frontaliers au Tessin.',
+      it: 'Leggi il codice del cedolino in Ticino nel 2027: A/B/C/H, R/S/T/U e W/X/Y/Z. Verifica il regime e consulta anche l’archivio 2026.',
+      en: 'Read your Ticino payslip code for 2027: A/B/C/H, R/S/T/U and W/X/Y/Z. Check which group applies and find the 2026 archive.',
+      de: 'Lesen Sie Ihren Tessiner Tarifcode 2027: A/B/C/H, R/S/T/U und W/X/Y/Z. Prüfen Sie Ihre Tarifgruppe und finden Sie das Archiv 2026.',
+      fr: 'Lisez votre code d’impôt à la source au Tessin en 2027 : A/B/C/H, R/S/T/U et W/X/Y/Z. Vérifiez votre groupe et retrouvez les barèmes 2026.',
     },
     body: (locale) => {
       const copy = {
         it: {
-          intro: 'Leggi la lettera sul cedolino. Individua prima il tuo regime fiscale, poi verifica la situazione familiare nella relativa lista. Per esempio, se entrambi i coniugi lavorano, cerca C nel gruppo ordinario e T nel gruppo dei nuovi frontalieri fiscali.',
-          rates: 'Consulta le aliquote 2026 del Ticino nel PDF del tuo codice',
-          source: 'Come il Cantone Ticino assegna le tabelle',
+          intro: 'Dal 1° gennaio 2027 verifica prima il gruppo fiscale e poi la lettera sulla busta paga. Il Cantone usa W/X/Y/Z per i residenti all’estero fuori dai regimi dei vecchi e dei nuovi frontalieri fiscali. In Italia, ad esempio, il gruppo include chi abita fuori dall’elenco 1 dei comuni, oppure vi abita e rientra settimanalmente.',
+          source: 'Indice ufficiale delle tabelle del Cantone Ticino',
         },
         en: {
-          intro: 'Find the letter on your payslip. First identify your tax regime, then match your household to the corresponding list. For example, married couples with two working spouses use C in the ordinary group and T under the new cross-border worker regime.',
-          rates: 'Look up your 2026 Ticino rate in the PDF for your code',
-          source: 'How Canton Ticino assigns withholding tax tables',
+          intro: 'From 1 January 2027, check your tax group first and then the letter on your payslip. Ticino uses W/X/Y/Z for residents abroad outside the old and new cross-border tax regimes. In Italy, examples include people who live outside the List 1 municipalities or live in one of them and return home weekly.',
+          source: 'Canton Ticino’s official index of withholding tax tables',
         },
         de: {
-          intro: 'Suchen Sie den Buchstaben auf Ihrer Lohnabrechnung. Bestimmen Sie zuerst Ihren Steuerstatus und dann Ihre Familiensituation in der passenden Liste. Sind beide Ehepartner erwerbstätig, gilt im ordentlichen Tarif C und für neue Grenzgänger T.',
-          rates: 'Den Tessiner Steuersatz 2026 im PDF für Ihren Tarifcode nachschlagen',
-          source: 'Tarifzuordnung des Kantons Tessin',
+          intro: 'Prüfen Sie ab 1. Januar 2027 zuerst Ihre Tarifgruppe und dann den Buchstaben auf der Lohnabrechnung. Der Kanton Tessin verwendet W/X/Y/Z für im Ausland Ansässige ausserhalb der alten und neuen Grenzgänger-Steuerregelung. Dazu zählen in Italien etwa Personen ausserhalb der Gemeinden der Liste 1 und Personen in diesen Gemeinden, die wöchentlich heimkehren.',
+          source: 'Amtliches Verzeichnis der Quellensteuertabellen des Kantons Tessin',
         },
         fr: {
-          intro: 'Repérez la lettre sur votre fiche de paie. Identifiez d’abord votre régime fiscal, puis votre situation familiale dans la liste correspondante. Par exemple, pour deux conjoints qui travaillent, le code est C au barème ordinaire et T pour les nouveaux frontaliers fiscaux.',
-          rates: 'Consulter le taux tessinois 2026 dans le PDF correspondant à votre code',
-          source: 'Attribution des barèmes par le canton du Tessin',
+          intro: 'Dès le 1er janvier 2027, vérifiez d’abord votre groupe fiscal, puis la lettre sur votre fiche de salaire. Le Tessin applique W/X/Y/Z aux résidents à l’étranger hors des régimes des anciens et nouveaux frontaliers fiscaux. En Italie, ce groupe comprend notamment les personnes hors des communes de la liste 1 et celles qui y résident mais rentrent chaque semaine.',
+          source: 'Index officiel des barèmes du canton du Tessin',
         },
       }[locale];
-      const groups = getOfficialWithholdingTaxTableGroups(2026).map(group => {
+      const groups = getOfficialWithholdingTaxTableGroups(2027).map(group => {
         const profiles = group.tables.map(table =>
           `<li><strong>${table.code}</strong> — ${table.detail[locale]}</li>`,
         ).join('');
         return `<h2>${group.label[locale]}</h2><ul>${profiles}</ul>`;
       }).join('');
-      const { fisco, withholdingRates } = SLUG_TABLES[locale];
-      const ratesPath = `${locale === 'it' ? '' : '/' + locale}/${fisco}/${withholdingRates}/`;
-      return `<p>${copy.intro}</p>${groups}<p><a href="${ratesPath}">${copy.rates}</a></p><p><a href="${OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL}">${copy.source}</a></p>`;
+      const { diagramLabel, yearLink } = WITHHOLDING_2027_COPY[locale];
+      return `<p>${copy.intro}</p>${groups}
+        <p><a href="${withholdingRatesPath(2027, locale)}">${yearLink[2027]}</a> · <a href="${withholdingRatesPath(2026, locale)}">${yearLink[2026]}</a></p>
+        <p><a href="${WITHHOLDING_2027_DIAGRAM_URL}">${diagramLabel}</a> · <a href="${OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL}">${copy.source}</a></p>`;
     },
     faqItems: (locale) => [{
       it: {
         q: 'Come verifico il codice se il mio coniuge inizia a lavorare?',
-        a: 'Comunica il cambiamento al datore di lavoro e verifica il codice sul cedolino. Per i coniugati con entrambi i coniugi attivi il Cantone indica C nel gruppo ordinario e T per i nuovi frontalieri fiscali.',
+        a: 'Comunica il cambiamento al datore di lavoro e verifica il codice sul cedolino. Per i coniugati con entrambi i coniugi attivi il Cantone indica C nel gruppo ordinario, T per i nuovi frontalieri fiscali e Y dal 2027 per i residenti all’estero cui si applica W/X/Y/Z.',
       },
       en: {
         q: 'How do I check my code when my spouse starts work?',
-        a: 'Tell your employer about the change and check the code on your payslip. Canton Ticino lists C for married dual earners in the ordinary group and T for new cross-border workers.',
+        a: 'Tell your employer about the change and check the code on your payslip. Canton Ticino lists C for married dual earners in the ordinary group, T for new tax cross-border workers and, from 2027, Y for residents abroad in the W/X/Y/Z group.',
       },
       de: {
         q: 'Wie prüfe ich den Tarifcode, wenn mein Ehepartner eine Arbeit aufnimmt?',
-        a: 'Melden Sie die Änderung Ihrem Arbeitgeber und prüfen Sie den Code auf der Lohnabrechnung. Für Ehepaare mit zwei Erwerbseinkommen nennt der Kanton im ordentlichen Tarif C und für neue Grenzgänger T.',
+        a: 'Melden Sie die Änderung Ihrem Arbeitgeber und prüfen Sie den Code auf der Lohnabrechnung. Für Ehepaare mit zwei Erwerbseinkommen nennt der Kanton im ordentlichen Tarif C, für neue steuerliche Grenzgänger T und ab 2027 für im Ausland Ansässige in der Gruppe W/X/Y/Z den Tarif Y.',
       },
       fr: {
         q: 'Comment vérifier mon code si mon conjoint commence à travailler ?',
-        a: 'Informez votre employeur du changement et vérifiez le code sur votre fiche de paie. Le canton indique C pour les couples mariés à deux revenus au barème ordinaire et T pour les nouveaux frontaliers fiscaux.',
+        a: 'Informez votre employeur du changement et vérifiez le code sur votre fiche de paie. Le canton indique C pour les couples mariés à deux revenus au barème ordinaire, T pour les nouveaux frontaliers fiscaux et, dès 2027, Y pour les résidents à l’étranger du groupe W/X/Y/Z.',
       },
     }[locale]],
     relatedScenarioFilter: (s) => s.salary === 80_000 && s.frontierType === 'NEW',
@@ -1025,6 +1024,8 @@ export function generateArticleHtml(
   const h1Display = ARTICLE_H1_TITLES[article.id]?.[locale]
     ?? differentiateH1FromTitle(title, title, locale);
 
+  const isWithholdingCodeGuide = article.id === 'tabelle-imposta-fonte-ticino';
+
   // Methodology + scenario context block: pushes text/HTML ratio above the
   // 10 % Semrush threshold for these 8 evergreen articles × 4 locales.
   // Without it, generateArticleHtml's chrome (FAQ schema, breadcrumb schema,
@@ -1035,6 +1036,47 @@ export function generateArticleHtml(
   const methodologyBlock = (() => {
     const articleTitle = title;
     const calcUrl = `${LOCALE_CALC_PREFIX[locale]}/`;
+    if (isWithholdingCodeGuide) {
+      const copy = {
+        it: {
+          method: 'Metodologia degli esempi del 2026',
+          basis: 'Gli esempi confrontano stime del netto prodotte dal simulatore con le aliquote ticinesi 2026. Servono a leggere gli scenari storici e le trattenute da cui partivano. Per il cedolino 2027, usa le tabelle di quell’anno e il gruppo previsto dal Cantone.',
+          use: 'Come verificare il codice',
+          check: 'Parti dalla residenza e dalla frequenza del rientro, poi verifica lo stato familiare nella tabella del gruppo. In caso di cambiamento, comunica al datore di lavoro i dati aggiornati e controlla il codice sulla busta paga successiva.',
+          limits: 'Limiti delle stime',
+          estimate: 'Gli esempi dipendono da ipotesi su salari, contributi, cambio e situazione personale. La lettera del cedolino identifica una tabella svizzera. L’imposta dovuta in Italia, se applicabile, richiede una verifica separata.',
+        },
+        en: {
+          method: 'How the 2026 examples were calculated',
+          basis: 'The examples compare net pay estimates from the simulator using the 2026 Ticino rates. They help explain the historical scenarios and the deductions they start from. For a 2027 payslip, use that year’s tables and the group specified by the canton.',
+          use: 'How to check your code',
+          check: 'Start with your residence and how often you return home, then check your household circumstances in the table for your group. If anything changes, give your employer the updated details and check the code on your next payslip.',
+          limits: 'Limits of the estimates',
+          estimate: 'The examples depend on assumptions about pay, contributions, exchange rates and household circumstances. The letter on the payslip identifies a Swiss table. Any tax due in Italy requires a separate check.',
+        },
+        de: {
+          method: 'Berechnung der Beispiele für 2026',
+          basis: 'Die Beispiele vergleichen geschätzte Nettolöhne aus dem Rechner mit den Tessiner Tarifen 2026. Sie erläutern die früheren Szenarien und die zugrunde liegenden Abzüge. Für eine Lohnabrechnung von 2027 gelten die Tabellen dieses Jahres und die vom Kanton bestimmte Tarifgruppe.',
+          use: 'So prüfen Sie den Tarifcode',
+          check: 'Prüfen Sie zuerst den Wohnsitz und die Häufigkeit der Heimkehr, dann die familiäre Situation in der Tabelle Ihrer Tarifgruppe. Melden Sie Änderungen dem Arbeitgeber und kontrollieren Sie den Code auf der nächsten Lohnabrechnung.',
+          limits: 'Grenzen der Schätzungen',
+          estimate: 'Die Beispiele beruhen auf Annahmen zu Lohn, Beiträgen, Wechselkurs und persönlicher Situation. Der Buchstabe auf der Abrechnung bezeichnet eine Schweizer Tabelle. Eine allfällige Steuer in Italien ist gesondert zu prüfen.',
+        },
+        fr: {
+          method: 'Méthode des exemples de 2026',
+          basis: 'Les exemples comparent des estimations de salaire net calculées avec les barèmes tessinois de 2026. Ils éclairent les scénarios historiques et les retenues prises en compte. Pour une fiche de salaire de 2027, consultez les barèmes de cette année et le groupe indiqué par le canton.',
+          use: 'Comment vérifier votre code',
+          check: 'Commencez par le lieu de résidence et la fréquence des retours, puis vérifiez votre situation familiale dans le barème de votre groupe. Signalez tout changement à votre employeur et vérifiez le code de la prochaine fiche de salaire.',
+          limits: 'Limites des estimations',
+          estimate: 'Les exemples reposent sur des hypothèses de salaire, de cotisations, de taux de change et de situation personnelle. La lettre sur la fiche de salaire désigne un barème suisse. L’impôt éventuellement dû en Italie doit être vérifié séparément.',
+        },
+      }[locale];
+      return `<section class="methodology-block">
+        <h2>${copy.method}</h2><p>${copy.basis}</p>
+        <h2>${copy.use}</h2><p>${copy.check}</p>
+        <h2>${copy.limits}</h2><p>${copy.estimate}</p>
+      </section>`;
+    }
     if (locale === 'it') {
       return `<section class="methodology-block">
         <h2>Metodologia di calcolo</h2>
@@ -1083,11 +1125,10 @@ export function generateArticleHtml(
   };
   const sectionCopy = sectionLabels[locale];
   const scenarioSection = related.length && !isDistanceGuide
-    ? `<section class="guide-dossier-compare"><h2>${sectionCopy.scenarios}</h2>${scenarioGrid(related, locale)}</section>`
+    ? `<section class="guide-dossier-compare"><h2>${sectionCopy.scenarios}${isWithholdingCodeGuide ? ' · 2026' : ''}</h2>${scenarioGrid(related, locale)}</section>`
     : '';
-  const guideFirst = article.id === 'tabelle-imposta-fonte-ticino';
   const articleContent = `
-        ${guideFirst ? articleBodyHtml + scenarioSection : scenarioSection + articleBodyHtml}
+        ${isWithholdingCodeGuide ? articleBodyHtml + scenarioSection : scenarioSection + articleBodyHtml}
         ${methodologyBlock}
         <div class="ad-unit">${adSlotHtml('ARTICLE_INLINE_MOBILE')}</div>
         <div class="cta-box">

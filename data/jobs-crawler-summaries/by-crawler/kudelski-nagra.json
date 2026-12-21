@@ -1,7 +1,7 @@
 {
   "key": "kudelski-nagra",
   "label": "Kudelski NAGRA",
-  "generatedAt": "2026-12-20T22:55:35.960Z",
+  "generatedAt": "2026-12-21T09:26:23.986Z",
   "total": 2,
   "discovered": 6,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 8591,
-  "avgDurationMs": 8591,
+  "durationMs": 5746,
+  "avgDurationMs": 5746,
   "durationHistory": [
-    8591
+    5746
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://careers.nagra.com/?page=advertisement_display&id=15882",
       "source": "Kudelski NAGRA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:55:28.452Z",
+      "crawledAt": "2026-12-21T09:26:20.048Z",
       "addressLocality": "Cheseaux-sur-Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Place de la Palud 2",
@@ -61,7 +61,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T22:55:28.452Z",
+      "validThrough": "2027-02-08T09:26:20.048Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -83,7 +83,7 @@
       "url": "https://careers.nagra.com/?page=advertisement_display&id=15881",
       "source": "Kudelski NAGRA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:55:27.831Z",
+      "crawledAt": "2026-12-21T09:26:19.429Z",
       "addressLocality": "Cheseaux-sur-Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Place de la Palud 2",
@@ -106,7 +106,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T22:55:27.831Z",
+      "validThrough": "2027-02-08T09:26:19.429Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -117,5 +117,5 @@
       }
     }
   ],
-  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

@@ -5,12 +5,19 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { traceCandidate } from '../scripts/lib/prospector/trace-candidate.mjs';
 import {
   loadCandidates,
   MAX_REJECTED_TOMBSTONES,
   isSynthesisRetryDue,
   isTraceRetryDue,
+  reconcileDiscoveryNoise,
+  traceDiscoveryCandidate,
+  verifiedDiscoveryTenantKey,
+  traceQueueReason,
+  summarizeTraceQueue,
+  statusCounts,
   pruneTerminal,
   reopenRejectedCandidate,
   requeuePromotedCandidate,
@@ -37,6 +44,86 @@ const OLD = new Date(Date.now() - 91 * DAY_MS).toISOString();
 function storeWith(candidates: Record<string, any>, rejectedTombstones: Record<string, any> = {}) {
   return { version: 1, updatedAt: null, candidates, rejectedTombstones };
 }
+
+it('reconciles discovery noise idempotently without deleting candidates or blocking independent evidence', () => {
+  const parking = { key: 'parking.test', name: 'Parking', domain: 'parking.test',
+    status: 'new', sources: ['osm'], osmTags: { amenity: 'parking' } };
+  const cured = { ...parking, key: 'cured.test', domain: 'cured.test' };
+  const mature = { ...parking, key: 'mature.test', status: 'promoted' };
+  const mixed = { ...parking, key: 'mixed.test', sources: ['osm', 'seco'] };
+  const invalid = { key: 'invalid', status: 'new', name: 'Real Name', sources: ['osm'], domain: '192.0.2.1' };
+  const numeric = { key: 'numeric', status: 'new', name: '123', sources: ['seco'] };
+  const store = { ...storeWith({ parking, cured, mature, mixed, invalid, numeric }), candidateAliases: { old: 'parking' } };
+
+  expect(reconcileDiscoveryNoise(store)).toEqual({
+    osm_infrastructure: 2, invalid_employer_host: 1, seco_placeholder_name: 1,
+  });
+  const reconciled = structuredClone(store);
+  reconcileDiscoveryNoise(store);
+  expect(store).toEqual(reconciled);
+  expect([parking, invalid, numeric].every((candidate) => !isTraceRetryDue(candidate))).toBe(true);
+  expect(mature).not.toHaveProperty('discoveryNoise');
+  expect(mixed).not.toHaveProperty('discoveryNoise');
+
+  cured.osmTags = { amenity: 'cafe' };
+  expect(isTraceRetryDue(cured)).toBe(true);
+  expect(reconcileDiscoveryNoise(store).osm_infrastructure).toBe(1);
+  expect(cured).not.toHaveProperty('discoveryNoise');
+  expect(store.candidateAliases).toEqual({ old: 'parking' });
+});
+
+it('uses stable tenant keys for archive observations across collections', () => {
+  const store = storeWith({});
+  const refline = { platform: 'refline.ch', tenantHost: 'apply.refline.ch/1234' };
+  expect(verifiedDiscoveryTenantKey(refline, 'tenant:refline.ch')).toBe('tenant-1234@apply-refline-ch');
+  expect(verifiedDiscoveryTenantKey({ ...refline, tenantHost: 'apply.refline.ch' }, 'tenant:refline.ch')).toBe('');
+
+  const source = 'tenant:applytojob.com';
+  const tenant = { platform: 'applytojob.com', tenantHost: 'fincons.applytojob.com',
+    careersUrl: 'https://fincons.applytojob.com/' };
+  const key = verifiedDiscoveryTenantKey(tenant, source);
+  expect(key).toBe('fincons@applytojob.com');
+  expect(verifiedDiscoveryTenantKey({ ...tenant, tenantHost: 'unverified.applytojob.com' }, source)).toBe('');
+  const first = upsertCandidate(store, { ...tenant, key, commoncrawlCollection: 'first' }, source);
+  const second = upsertCandidate(store, { ...tenant, key, commoncrawlCollection: 'second' }, source);
+  expect(first).toEqual({ key, created: true });
+  expect(second).toEqual({ key, created: false });
+  expect(Object.keys(store.candidates)).toEqual([key]);
+});
+
+it('keeps legacy Common Crawl PDFs as signals while TRACE tries the employer site or another page', async () => {
+  const documentUrl = 'https://acme.test/jobs/brochure%2EPDF?download=1';
+  const website = 'https://acme.test/jobs/';
+  const candidate = { status: 'new', sources: ['web'], domain: 'acme.test',
+    careersUrl: documentUrl, careersUrls: [documentUrl] };
+  const store = storeWith({ 'acme.test': candidate });
+  const original = structuredClone(store);
+  expect(reconcileDiscoveryNoise(store)).toEqual({});
+  const traceInput = traceDiscoveryCandidate(candidate);
+  expect(traceInput.careersUrl).toBeUndefined();
+  expect(traceInput.discoveryDocumentUrl).toBe(documentUrl);
+  expect(traceDiscoveryCandidate(traceInput)).toBe(traceInput);
+  expect(traceDiscoveryCandidate(candidate)).toEqual(traceInput);
+  expect(store).toEqual(original);
+
+  const emptyTrail = { careersUrls: [], externalHosts: [], via: 'none' };
+  const traceCareers = vi.fn().mockResolvedValue(emptyTrail);
+  const traceFromCareersUrl = vi.fn().mockResolvedValue(emptyTrail);
+  await traceCandidate(traceInput, { traceCareers, traceFromCareersUrl });
+  expect(traceCareers).toHaveBeenCalledWith('acme.test');
+  expect(traceFromCareersUrl).not.toHaveBeenCalled();
+
+  const withAlternative = { ...candidate, careersUrls: [documentUrl, website] };
+  await traceCandidate(traceDiscoveryCandidate(withAlternative), { traceCareers, traceFromCareersUrl });
+  expect(traceFromCareersUrl).toHaveBeenCalledWith(website, 'acme.test');
+
+  const withPage = { ...candidate, careersUrl: website };
+  const multiSource = { ...candidate, sources: ['web', 'seco'] };
+  const mature = { ...candidate, status: 'promoted' };
+  expect(traceDiscoveryCandidate(withPage)).toBe(withPage);
+  expect(traceDiscoveryCandidate(multiSource)).toBe(multiSource);
+  expect(traceDiscoveryCandidate(mature)).toBe(mature);
+});
 
 beforeEach(() => startLedgerPhase('test', { runId: 'candidate-store-test', ledgerFile: null }));
 afterEach(() => finishLedgerPhase('test_cleanup'));
@@ -1813,4 +1900,40 @@ describe('prospector candidate store — retryable synthesis failures', () => {
     });
     expect(isSynthesisRetryDue(store.candidates[key])).toBe(true);
   });
+});
+
+
+it('classifies the TRACE queue consistently with retry eligibility', () => {
+  const now = Date.parse('2026-12-21T12:00:00Z');
+  const rows = [
+    {},
+    { traceAttempts: 1 },
+    { traceAttempts: 1, traceRetryAt: '2026-12-22T12:00:00Z' },
+    { traceAttempts: 4, reason: 'dominio non risolto' },
+    { traceAttempts: 4, reason: 'dominio non risolto', emailDomainHints: ['acme.test'] },
+  ];
+  expect(rows.map((row) => traceQueueReason(row, now))).toEqual(['maiTentato', 'inCoda', 'cooldown', 'esaurito', 'inCoda']);
+});
+
+it('reconciles the report with all new candidates and counts discovery noise separately', () => {
+  const now = Date.now();
+  const future = new Date(now + DAY_MS).toISOString();
+  const rows = {
+    fresh: { status: 'new', sources: ['osm'], osmTags: { amenity: 'cafe' }, discoveryNoise: 'osm_infrastructure' },
+    queued: { status: 'new', traceAttempts: 1 },
+    cooldown: { status: 'new', traceAttempts: 1, traceRetryAt: future },
+    exhausted: { status: 'new', traceAttempts: 4, reason: 'dominio non risolto' },
+    parking: { status: 'new', sources: ['osm'], osmTags: { amenity: 'parking' } },
+    numeric: { status: 'new', name: '123', sources: ['seco'], traceRetryAt: future },
+    malformed: { status: 'new', sources: ['osm'], domain: '192.0.2.1' },
+    promoted: { status: 'promoted', sources: ['osm'], osmTags: { amenity: 'parking' } },
+  };
+  const summary = summarizeTraceQueue(Object.values(rows), now);
+  expect(summary).toEqual({
+    retry: { maiTentato: 1, inCoda: 1, cooldown: 1, esaurito: 1 },
+    noise: { osm_infrastructure: 1, seco_placeholder_name: 1, invalid_employer_host: 1 },
+    excluded: 3,
+  });
+  expect(Object.values(summary.retry).reduce((total, count) => total + count, summary.excluded))
+    .toBe(statusCounts(storeWith(rows)).new);
 });

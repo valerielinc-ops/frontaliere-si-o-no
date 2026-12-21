@@ -3,8 +3,8 @@
  * structuredData literals) into a JSON string parseable by JSON.parse.
  *
  * Handles: unquoted keys, single-quoted strings (incl. Italian apostrophes
- * like l'imposta), template literals, trailing commas, and the two build-time
- * substitutions BUILD_DATE_ISO and BASE_URL.
+ * like l'imposta), template literals, trailing commas, and substitutions for supported SEO
+ * constants.
  *
  * Single source of truth: staticPagesPlugin's structuredData emit step and the
  * regression guard tests/static-pages-seo-entry-lookup.test.ts BOTH import this
@@ -18,6 +18,7 @@
  *   - baseUrl:      origin substituted for `${BASE_URL}` / bare `BASE_URL`
  *   - buildDateIso: ISO timestamp substituted for `BUILD_DATE_ISO`
  */
+import { FISCAL_PARAMS_UPDATED_AT } from '../../services/contentDates';
 import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from '../../services/seo/exchangeRateMeta';
 
 export const jsToJson = (
@@ -36,6 +37,7 @@ export const jsToJson = (
   // identically by construction.
   s = s.replace(/\bEXCHANGE_RATE_EUR\b/g, `"${EXCHANGE_RATE_EUR}"`);
   s = s.replace(/\bEXCHANGE_RATE_DATE\b/g, `"${EXCHANGE_RATE_DATE}"`);
+  s = s.replace(/\bFISCAL_PARAMS_UPDATED_AT\b/g, JSON.stringify(FISCAL_PARAMS_UPDATED_AT));
   // Replace ${BASE_URL} template literals AND bare BASE_URL variable references
   s = s.replace(/\$\{BASE_URL\}/g, baseUrl);
   s = s.replace(/\bBASE_URL\b/g, `"${baseUrl}"`);

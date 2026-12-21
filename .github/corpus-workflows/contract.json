@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "a6ad7d9b0ae04fef78e6f8e320dc35ad99b01c36",
+  "sourceCommit": "52be45ca9bf7ffedfb2e170b8fd5bfe1f26537b4",
   "sourceCommitVerified": true,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "a6ad7d9b0ae04fef78e6f8e320dc35ad99b01c36"
+    "sourceCommit": "52be45ca9bf7ffedfb2e170b8fd5bfe1f26537b4"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 762,
+  "crawlerCount": 763,
   "crawlerRosterCardinality": {
-    "sourceCommit": "a6ad7d9b0ae04fef78e6f8e320dc35ad99b01c36",
+    "sourceCommit": "52be45ca9bf7ffedfb2e170b8fd5bfe1f26537b4",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 762
+    "crawlerCount": 763
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:aff6d59d6588193b0ed8a76b6b4b75b84cd46821fa401f06bc5ad56d3edabe6b",
+    "rosterDigest": "sha256:b31e046ddb02f3f363dbb5d850cbdb97ceb6f99e55c5d1b9cefc1481e9767da7",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -750,6 +750,7 @@
     "scripts/update-zfv-unternehmungen-jobs.mjs",
     "scripts/update-zindel-united-swiss-jobs.mjs",
     "scripts/update-zkb-jobs.mjs",
+    "scripts/update-zuercherconsulting-ch-jobs.mjs",
     "scripts/update-zuger-kantonsspital-jobs.mjs",
     "scripts/update-zurzach-care-jobs.mjs",
     "scripts/validate-translation-completeness.mjs"
@@ -1294,8 +1295,8 @@
     {
       "file": "crawler-group-13.yml",
       "sourceLogic": "crawler-group-13-logic.yml",
-      "sourceSha256": "9665890956be3220741021cc8adc6689d74fdccdad07df2336edd9387bf1248d",
-      "artifactSha256": "507f32175f1be864f1220528da9c36fd902fa5592e54a9c6530ee6d8dddb6ddf",
+      "sourceSha256": "ee6c9554bf646e33d4fef34beb1b8ed7539fea9a7dbcbaabc5d98b4c2b6641d0",
+      "artifactSha256": "ba09445d0ac7d6a8346b38330a5c78dbdf7150329880900cd647f6295aa06d2a",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "pwc",
@@ -1330,7 +1331,8 @@
         "alfa-personal-ch",
         "fixit-ch",
         "bithawk-ch",
-        "digitam"
+        "digitam",
+        "zuercherconsulting-ch"
       ]
     },
     {

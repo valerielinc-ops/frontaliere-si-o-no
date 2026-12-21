@@ -1,3 +1,4 @@
+import { FISCAL_PARAMS_UPDATED_AT } from '@/services/contentDates';
 import { clampMetaDescription } from '../build-plugins/shared/titleSuffix';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { buildPath, getSeoSection, type AppRoute } from '@/services/router';
@@ -8,6 +9,17 @@ const { updateMetaTags } = await vi.importActual<typeof import('@/services/seoSe
 describe('SEO localization', () => {
   beforeEach(() => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
+  it('injects the fiscal data date once in the simulation JSON-LD on SPA navigation', async () => {
+    setLocale('it');
+    window.history.replaceState({}, '', '/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/');
+    await updateMetaTags('newFrontierTaxSim');
+
+    const scripts = document.head.querySelectorAll('script[type="application/ld+json"][data-dynamic-ld]');
+    const nodes = [...scripts].map((script) => JSON.parse(script.textContent ?? ''));
+    expect(nodes.map((node) => node['@type'])).toEqual(['CreativeWork', 'HowTo', 'FAQPage', 'BreadcrumbList']);
+    expect(nodes[0].dateModified).toBe(FISCAL_PARAMS_UPDATED_AT);
   });
 
   it('localizes title/meta/JSON-LD for DE stats page', async () => {
@@ -116,6 +128,29 @@ describe('SEO localization', () => {
 
     vi.unstubAllGlobals();
     globalThis.fetch = originalFetch;
+  });
+
+  it.each([
+    ['it', 'Aliquote imposta alla fonte 2027'],
+    ['en', 'Official Ticino Withholding Tax Tables 2027'],
+    ['de', 'Offizielle Quellensteuertabellen Tessin 2027'],
+    ['fr', 'Barèmes officiels impôt à la source Tessin 2027'],
+  ] as const)('uses the %s breadcrumb label and path for 2027 withholding tables', async (locale, name) => {
+    const route: AppRoute = { activeTab: 'fisco', fiscoSubTab: 'withholding-rates-2027' };
+    const path = buildPath(route, locale);
+
+    await loadAllLocaleChunks(locale);
+    setLocale(locale);
+    window.history.replaceState({}, '', path);
+    await updateMetaTags(getSeoSection(route));
+
+    const breadcrumb = Array.from(document.querySelectorAll('script[data-dynamic-ld]'))
+      .map((script) => JSON.parse(script.textContent || '{}'))
+      .find((schema) => schema['@type'] === 'BreadcrumbList');
+    expect(breadcrumb?.itemListElement.at(-1)).toMatchObject({
+      name,
+      item: `https://frontaliereticino.ch${path}`,
+    });
   });
 
   it('canton job-board pages reflect their OWN canton, not a hardcoded Ticino fallback', async () => {

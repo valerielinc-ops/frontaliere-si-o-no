@@ -7,6 +7,7 @@
 // BUILD PLUGINS: vite.config.ts staticPagesPlugin and llmsTxtPlugin regex-parse
 // this file at build time. Keep the same format as other seo-*.ts entries.
 
+import { FISCAL_PARAMS_UPDATED_AT } from '../contentDates';
 import type { SEOMetadata } from '../seoService';
 import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from './exchangeRateMeta';
 import { authorSeoPageEntries } from './authorProfileMetadata';
@@ -171,7 +172,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
   "sameAs": [
    "https://www.facebook.com/frontaliereticino/",
    "https://www.linkedin.com/company/frontaliere-ticino/",
-   "https://github.com/valerielinc-ops/frontaliere-si-o-no"
+   "https://www.instagram.com/frontaliereticino/",
+   "https://www.tiktok.com/@frontaliereticino",
+   "https://www.threads.com/@frontaliereticino",
+   "https://www.youtube.com/@frontaliereticino"
   ],
   "logo": {
    "@type": "ImageObject",
@@ -963,6 +967,16 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  ]
  },
 
+ withholdingRates2027: {
+ title: 'Tabelle ufficiali imposta alla fonte Ticino 2027',
+ h1: 'Aliquote alla fonte in Ticino dal 2027',
+ description: 'PDF ufficiali Ticino dal 1° gennaio 2027: A/B/C/H, R/S/T/U e nuove tabelle W/X/Y/Z per residenti all’estero fuori dall’accordo.',
+ keywords: 'tabelle imposta alla fonte ticino 2027, aliquote frontalieri ticino 2027, W X Y Z, tariffe R S T U',
+ ogTitle: 'Tabelle ufficiali imposta alla fonte Ticino 2027',
+ ogDescription: 'PDF ufficiali Ticino dal 1° gennaio 2027: A/B/C/H, R/S/T/U e nuove tabelle W/X/Y/Z per residenti all’estero fuori dall’accordo.',
+ canonicalPath: '/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2027/',
+ },
+
  withholdingRates: {
  title: 'Tabelle ufficiali imposta alla fonte Ticino 2026',
  h1: 'Tabelle ufficiali imposta alla fonte Ticino 2026',
@@ -1040,14 +1054,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  structuredData: [
  {
  "@context": "https://schema.org",
- "@type": "WebPage",
- "name": "Simulazione Tasse Nuovi Frontalieri 2026",
+ "@type": "CreativeWork",
+ "name": "Modello di stima fiscale per i nuovi frontalieri",
  "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/`,
- "description": "Simulatore gratuito per il calcolo delle tasse dei nuovi frontalieri secondo il nuovo accordo fiscale Italia-Svizzera: imposta alla fonte, IRPEF con franchigia €10.000, credito d'imposta.",
- "applicationCategory": "FinanceApplication",
- "operatingSystem": "Web",
- "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
- "dateModified": "2026-12-06T00:00:00+01:00",
+ "description": "Modello di stima del simulatore per i nuovi frontalieri, basato sui parametri dell’imposta alla fonte, dell’IRPEF e del credito d’imposta.",
+ "dateModified": FISCAL_PARAMS_UPDATED_AT,
  "provider": {
  "@type": "Organization",
  "name": "Frontaliere Ticino",
@@ -6567,7 +6578,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
   "sameAs": [
    "https://www.facebook.com/frontaliereticino/",
    "https://www.linkedin.com/company/frontaliere-ticino/",
-   "https://github.com/valerielinc-ops/frontaliere-si-o-no"
+   "https://www.instagram.com/frontaliereticino/",
+   "https://www.tiktok.com/@frontaliereticino",
+   "https://www.threads.com/@frontaliereticino",
+   "https://www.youtube.com/@frontaliereticino"
   ],
   "logo": {
    "@type": "ImageObject",
@@ -6722,7 +6736,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
   "sameAs": [
    "https://www.facebook.com/frontaliereticino/",
    "https://www.linkedin.com/company/frontaliere-ticino/",
-   "https://github.com/valerielinc-ops/frontaliere-si-o-no"
+   "https://www.instagram.com/frontaliereticino/",
+   "https://www.tiktok.com/@frontaliereticino",
+   "https://www.threads.com/@frontaliereticino",
+   "https://www.youtube.com/@frontaliereticino"
   ],
   "logo": {
    "@type": "ImageObject",

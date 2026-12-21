@@ -1,24 +1,24 @@
 {
-  "refreshedAt": "2026-12-14T22:24:35.928Z",
+  "refreshedAt": "2026-12-21T12:56:16.024Z",
   "lookbackDays": 90,
   "minImpressions": 1,
   "sources": {
     "gsc": {
       "ok": true,
-      "rowsScanned": 97739,
-      "clusterSeen": 957,
-      "kept": 957
+      "rowsScanned": 95308,
+      "clusterSeen": 874,
+      "kept": 874
     },
     "ga4": {
       "ok": true,
       "complete": true,
-      "rowsScanned": 81530,
-      "reportedRows": 81530,
-      "clusterSeen": 913,
-      "kept": 913
+      "rowsScanned": 78245,
+      "reportedRows": 78245,
+      "clusterSeen": 809,
+      "kept": 809
     }
   },
-  "indexedCount": 12915,
+  "indexedCount": 12922,
   "indexedPaths": [
     "/cerca-lavoro-argovia/ricerca-audioprotesista-f-m-d-aarau/",
     "/cerca-lavoro-argovia/ricerca-hochwertige-baden/",
@@ -426,6 +426,7 @@
     "/cerca-lavoro-ticino/ricerca-apprendistato-lugano-ticino/",
     "/cerca-lavoro-ticino/ricerca-apprendistato-mediamatico-a-afc/",
     "/cerca-lavoro-ticino/ricerca-apprendistato-schlieren/",
+    "/cerca-lavoro-ticino/ricerca-apprendistato-tecnologo-a-per-dispositivi-medici-100/",
     "/cerca-lavoro-ticino/ricerca-apprendiste-i-addette-i-del-settore-alberghiero-pregassona/",
     "/cerca-lavoro-ticino/ricerca-apprendiste-i-addette-i-del-settore-alberghiero/",
     "/cerca-lavoro-ticino/ricerca-apprendisti-m-f-d-mikron-group/",
@@ -1483,6 +1484,7 @@
     "/cerca-lavoro-ticino/ricerca-ingegneria-zurich-switzerland/",
     "/cerca-lavoro-ticino/ricerca-inizia-la-tua-carriera-nell-audit/",
     "/cerca-lavoro-ticino/ricerca-inizio-cham/",
+    "/cerca-lavoro-ticino/ricerca-inizio-locarno/",
     "/cerca-lavoro-ticino/ricerca-inizio-sorengo/",
     "/cerca-lavoro-ticino/ricerca-inoltrare-airolo/",
     "/cerca-lavoro-ticino/ricerca-insegnant-inglese-f-m-d-bellinzona/",
@@ -4995,6 +4997,7 @@
     "/de/jobs-im-tessin/suche-banker-zurich/",
     "/de/jobs-im-tessin/suche-bar-supervisor-long-term-marriott-international/",
     "/de/jobs-im-tessin/suche-basel-pwc-switzerland/",
+    "/de/jobs-im-tessin/suche-basel/",
     "/de/jobs-im-tessin/suche-bauhandwerker-pemsa/",
     "/de/jobs-im-tessin/suche-bauingenieur-fribourg/",
     "/de/jobs-im-tessin/suche-bauingenieur-requirements/",
@@ -6289,6 +6292,7 @@
     "/de/jobs-im-tessin/suche-schadenspezialist-w-m-d-generalagentur-baden-die-mobiliar/",
     "/de/jobs-im-tessin/suche-schaffhausen-neuhausen-am-rheinfall/",
     "/de/jobs-im-tessin/suche-schichten-bern/",
+    "/de/jobs-im-tessin/suche-schindler-bern/",
     "/de/jobs-im-tessin/suche-schmuckdesigner-cartier-manufacture/",
     "/de/jobs-im-tessin/suche-schnupperlehre-als-automatiker-in-w-m-d/",
     "/de/jobs-im-tessin/suche-schnupperlehre-als-informatiker-salary-switzerland/",
@@ -7672,6 +7676,7 @@
     "/en/find-jobs-obwalden/search-assistant-food-beverage-manager-engelberg/",
     "/en/find-jobs-obwalden/search-assistant-food-beverage-manager/",
     "/en/find-jobs-obwalden/search-cluster-sales-manager-m-w-kempinski-palace-engelberg/",
+    "/en/find-jobs-schaffhausen/search-medical-practical-staff-r-triage-emergency-centre-salary-switzerland/",
     "/en/find-jobs-schaffhausen/search-medical-schaffhausen/",
     "/en/find-jobs-schaffhausen/search-sales-geneva/",
     "/en/find-jobs-schaffhausen/search-senior-real-estate-agent-50-requirements/",
@@ -8611,6 +8616,7 @@
     "/en/find-jobs-ticino/search-food-salary-switzerland/",
     "/en/find-jobs-ticino/search-food-sales-assistant-coop-genossenschaft/",
     "/en/find-jobs-ticino/search-food-service-assistant-bellinzona/",
+    "/en/find-jobs-ticino/search-for-a-bagnino-a-at-the-bellinzona-sport-autonomous-body-citta-di-bellinzona-bellinzona/",
     "/en/find-jobs-ticino/search-for-a-manager-the-next-step-in-your-career-with-molino-pizzeria-ristorante-molino-crans-montana/",
     "/en/find-jobs-ticino/search-forensic-chur/",
     "/en/find-jobs-ticino/search-freedom-chiasso/",
@@ -10776,6 +10782,7 @@
     "/en/find-jobs-zurich/search-cluster-security-manager-80-zurich-switzerland/",
     "/en/find-jobs-zurich/search-commissioning-engineer-80/",
     "/en/find-jobs-zurich/search-communication-specialist-eth-zurich/",
+    "/en/find-jobs-zurich/search-compliance-zurich/",
     "/en/find-jobs-zurich/search-construction-manager-80-afry/",
     "/en/find-jobs-zurich/search-construction-manager-80-zurich/",
     "/en/find-jobs-zurich/search-consultant-cardiologist-80-requirements/",

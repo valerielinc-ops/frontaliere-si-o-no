@@ -1,0 +1,64 @@
+name: Agent Search Usage Check
+
+# Weekly cost guard of the agent search Worker (frontaliere-agent-search):
+# month-to-date requests and CPU, projected and priced at the Workers Paid
+# overage rates, plus the zone setting search_for_agents that must stay off
+# (owner rule 2026-12-21: no additional spend). One backlog issue per
+# condition, opened above budget and closed when back under it.
+on:
+  schedule:
+    - cron: '41 6 * * 1'
+  workflow_dispatch: {}
+
+concurrency:
+  group: agent-search-usage
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Prepare Firebase credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > /tmp/firebase-sa.json
+            echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
+          fi
+
+      - name: Load Remote Config secrets
+        run: node scripts/load-rc-env.mjs
+
+      - name: Require backlog write token
+        run: |
+          set -euo pipefail
+          if [ -z "${GITHUB_PAT:-}" ]; then
+            echo "::error::GITHUB_PAT missing from Remote Config — cannot create or reconcile backlog issues. The workflow token is intentionally not a fallback because it suppresses downstream issues.opened triage."
+            exit 1
+          fi
+          echo "GH_TOKEN=${GITHUB_PAT}" >> "$GITHUB_ENV"
+
+      - name: Measure usage and sync backlog
+        env:
+          GH_REPO: ${{ github.repository }}
+        run: node scripts/agent-search-usage-check.mjs

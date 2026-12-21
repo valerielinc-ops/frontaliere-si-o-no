@@ -27,9 +27,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { CANDIDATES_PATH, LEDGER_PATH } from './config.mjs';
-import { normalizeHost, registrableDomain, tenantLabel } from './registrable.mjs';
+import { isDiscoveryPdf, normalizeHost, parseDiscoveryWebsite, registrableDomain, tenantLabel } from './registrable.mjs';
 import { normalizeCompanyName } from './coverage.mjs';
 import { loadRegistry } from './platform-registry.mjs';
+import { isOsmInfrastructureOnly } from './sources/osm-overpass.mjs';
 
 /** @typedef {'new'|'resolved'|'traced'|'dead'|'synthesized'|'validated'|'promoted'|'promoting'|'awaiting_first_crawl'|'production'|'rejected'} CandidateStatus */
 
@@ -264,6 +265,16 @@ function pathTenantFallbackKey(candidate, source) {
   return '';
 }
 
+/** Reuse the normal tenant identity rules when the archive supplies no employer name. */
+export function verifiedDiscoveryTenantKey(candidate, source) {
+  const pathKey = pathTenantFallbackKey(candidate, source);
+  if (pathKey) return pathKey;
+  const label = tenantLabel(candidate.tenantHost);
+  const key = `${label}@${candidate.platform}`;
+  if (label && hasVerifiedSubdomainTenantKey(key, candidate, source)) return key;
+  return subdomainTenantFallbackKey(candidate, source);
+}
+
 function normalizeIdentityCity(value) {
   return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
@@ -365,7 +376,7 @@ const RETRYABLE_TRACE_REASON_RX = /(?:sito|dominio|pagina|rete|host|dns|timeout|
 const STAGE_RETRY_DELAYS_DAYS = [1, 3, 7, 14, 30];
 const MAX_SYNTHESIS_RETRIES = 5;
 const DOMAIN_RETRY_FRESH_OBSERVATION_AFTER = 4;
-const SECO_SIGNAL_FIELDS = new Set(['adCount', 'sampleTitles', 'applyHosts']);
+const SECO_SIGNAL_FIELDS = new Set(['adCount', 'sampleTitles', 'applyHosts', 'applyTenantPaths']);
 const SECO_IDENTITY_FIELDS = new Set([
   'secoEmployerName',
   'secoEmployerClassification',
@@ -509,7 +520,7 @@ function hasFreshSecoEvidence(candidate, incoming) {
   const currentAdCount = Number(candidate?.adCount);
   if (!Number.isSafeInteger(currentAdCount) || currentAdCount !== incomingAdCount) return true;
 
-  return ['sampleTitles', 'applyHosts'].some((field) => {
+  return ['sampleTitles', 'applyHosts', 'applyTenantPaths'].some((field) => {
     if (!Array.isArray(incoming?.[field])) return false;
     const incomingSignals = normalizedSecoSignalList(incoming[field]);
     if (!incomingSignals.length) return false;
@@ -597,7 +608,7 @@ function matchesTraceEvidenceSnapshot(candidate, snapshot) {
 }
 
 /** @param {Record<string, any>} candidate */
-function hasExhaustedDomainResolution(candidate) {
+export function hasExhaustedDomainResolution(candidate) {
   return Number(candidate?.traceAttempts) >= DOMAIN_RETRY_FRESH_OBSERVATION_AFTER
     && String(candidate?.reason || '') === 'dominio non risolto';
 }
@@ -871,6 +882,10 @@ export function isRetryableTraceReason(reason = '') {
  * @returns {boolean}
  */
 export function isTraceRetryDue(candidate, now = Date.now()) {
+  return !discoveryNoiseReason(candidate) && isEligibleTraceRetryDue(candidate, now);
+}
+
+function isEligibleTraceRetryDue(candidate, now) {
   if (hasUntriedEmailDomainHint(candidate)) return true;
   if (hasExhaustedDomainResolution(candidate)) {
     const lastEvidence = candidate?.traceLastEvidenceSnapshot;
@@ -883,6 +898,75 @@ export function isTraceRetryDue(candidate, now = Date.now()) {
   }
   const at = Date.parse(String(candidate?.traceRetryAt || ''));
   return !Number.isFinite(at) || at <= now;
+}
+
+/** Keep independent employer evidence and candidates that already advanced. */
+export function discoveryNoiseReason(candidate) {
+  if (candidate?.status !== 'new' || !Array.isArray(candidate.sources) || candidate.sources.length !== 1) return '';
+  if (candidate.zefixId || candidate.crawlerKey || candidate.tenantHost
+    || parseDiscoveryWebsite(candidate.careersUrl)
+    || (Array.isArray(candidate.careersUrls) && candidate.careersUrls.some((url) => parseDiscoveryWebsite(url)))) return '';
+  const [source] = candidate.sources;
+  if (source === 'osm' && isOsmInfrastructureOnly(candidate.osmTags)) return 'osm_infrastructure';
+  if (!['osm', 'seco'].includes(source)) return '';
+  if (candidate.domain && !parseDiscoveryWebsite(candidate.domain)) return 'invalid_employer_host';
+  if (source === 'seco' && !parseDiscoveryWebsite(candidate.domain)
+    && /^(?:\p{Decimal_Number}+)?$/u.test(String(candidate.name || '').trim())) return 'seco_placeholder_name';
+  return '';
+}
+
+/** Use the employer site or a non-document alternative for a legacy web seed. */
+export function traceDiscoveryCandidate(candidate) {
+  if (candidate.status !== 'new' || candidate.sources?.length !== 1
+    || candidate.sources[0] !== 'web' || !isDiscoveryPdf(candidate.careersUrl)) return candidate;
+  const alternative = Array.isArray(candidate.careersUrls)
+    ? candidate.careersUrls.find((url) => parseDiscoveryWebsite(url) && !isDiscoveryPdf(url)) : undefined;
+  return {
+    ...candidate,
+    careersUrl: alternative,
+    discoveryDocumentUrl: candidate.careersUrl,
+  };
+}
+
+/** Reconcile a reversible flag in DISCOVER without deleting rows or aliases. */
+export function reconcileDiscoveryNoise(store) {
+  const counts = {};
+  for (const candidate of Object.values(store.candidates)) {
+    if (candidate.status !== 'new') continue;
+    const reason = discoveryNoiseReason(candidate);
+    if (reason) {
+      candidate.discoveryNoise = reason;
+      counts[reason] = (counts[reason] || 0) + 1;
+    } else if (candidate.discoveryNoise) {
+      delete candidate.discoveryNoise;
+    }
+  }
+  return counts;
+}
+
+/** Classify the current TRACE queue using the same retry gate as TRACE. */
+export function traceQueueReason(candidate, now = Date.now()) {
+  const noise = discoveryNoiseReason(candidate);
+  if (noise) return noise;
+  if (isEligibleTraceRetryDue(candidate, now)) return Number(candidate?.traceAttempts) ? 'inCoda' : 'maiTentato';
+  return hasExhaustedDomainResolution(candidate) ? 'esaurito' : 'cooldown';
+}
+
+/** Partition every new candidate into one retry or discovery-noise class. */
+export function summarizeTraceQueue(candidates, now = Date.now()) {
+  const retry = { maiTentato: 0, inCoda: 0, cooldown: 0, esaurito: 0 };
+  const noise = {};
+  let excluded = 0;
+  for (const candidate of candidates) {
+    if (candidate.status !== 'new') continue;
+    const reason = traceQueueReason(candidate, now);
+    if (Object.hasOwn(retry, reason)) retry[reason]++;
+    else {
+      noise[reason] = (noise[reason] || 0) + 1;
+      excluded++;
+    }
+  }
+  return { retry, noise, excluded };
 }
 
 /**

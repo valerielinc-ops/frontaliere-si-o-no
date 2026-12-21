@@ -37,6 +37,24 @@ describe('Decathlon source language', () => {
     fetchHtml.mockReset();
   });
 
+  it('uses the postal code from the listing URL to disambiguate stores', async () => {
+    fetchJson.mockResolvedValueOnce({
+      count: 2,
+      items: [
+        { title: 'Vendeuse sportive', url: 'fixture-1425-onnens', location: 'Onnens' },
+        { title: 'Sportverkäufer', url: 'fixture-9532-rickenbach', location: 'Rickenbach' },
+      ],
+    });
+    fetchHtml.mockResolvedValue(detailHtml(FRENCH_BODY));
+
+    const jobs = await fetchAllDecathlonJobs();
+
+    expect(jobs.map(({ location, postalCode, canton }) => [location, postalCode, canton])).toEqual([
+      ['Onnens', '1425', 'VD'],
+      ['Rickenbach', '9532', 'TG'],
+    ]);
+  });
+
   it('files a French body under fr even when the title reads as English', async () => {
     fetchJson.mockResolvedValueOnce({
       count: 1,

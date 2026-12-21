@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, type MouseEvent, type CSSProperties } from 'react';
 import { Bell, X, Sparkles, Zap, Bug, ChevronRight, PartyPopper, Trophy, Flame, CheckCircle2 } from 'lucide-react';
-import { useTranslation, useLocale, useTranslationNamespace } from '@/services/i18n';
+import { useTranslation, useLocale, useTranslationNamespace, type Locale } from '@/services/i18n';
+import { calculatorIndexPath } from '@/services/calculatorIndexPath';
 import { useNavigationOptional } from '@/services/NavigationContext';
 import { buildPath, JOB_BOARD_CANTON_AGGREGATE, type AppRoute } from '@/services/router';
 import { buildPharmacyPath, parsePharmacyRoute } from '@/services/pharmacies/routePaths';
@@ -23,7 +24,7 @@ interface ReleaseItem {
  /** Localized in-app destination for the release item. */
  route?: AppRoute;
  /** Absolute path to a standalone static page outside the SPA tab system (e.g. /moduli/...). Mutually exclusive with `link`. */
- href?: string;
+ href?: string | ((locale: Locale) => string);
 }
 
 interface Release {
@@ -37,6 +38,19 @@ interface Release {
 // Add new releases at the TOP of this array (newest first).
 
 export const RELEASES: Release[] = [
+  {
+    version: '3.103.1',
+    date: '2026-12-21',
+    titleKey: 'whatsNew.v31031.title',
+    items: [
+      {
+        type: 'feature',
+        titleKey: 'whatsNew.v31031.withholding.title',
+        descKey: 'whatsNew.v31031.withholding.desc',
+        href: calculatorIndexPath,
+      },
+    ],
+  },
   {
     version: '3.103.0',
     date: '2026-12-18',
@@ -3397,8 +3411,9 @@ export default function WhatsNewModal({ open, onClose }: WhatsNewModalProps) {
  const cfg = TYPE_CONFIG[item.type];
  const Icon = cfg.icon;
  const route = item.link ? releaseLinkToRoute(item.link) : null;
- const pharmacyPath = item.href ? parsePharmacyRoute(item.href) : null;
- const href = pharmacyPath ? buildPharmacyPath(pharmacyPath, locale) : item.route ? buildPath(item.route, locale) : item.href ? item.href : route ? buildPath(route, locale as any) : '';
+ const staticHref = typeof item.href === 'function' ? item.href(locale) : item.href;
+ const pharmacyPath = staticHref ? parsePharmacyRoute(staticHref) : null;
+ const href = pharmacyPath ? buildPharmacyPath(pharmacyPath, locale) : item.route ? buildPath(item.route, locale) : staticHref ?? (route ? buildPath(route, locale) : '');
  const isClickable = !!item.link || !!item.href || !!item.route;
  const cardContent = (
  <>

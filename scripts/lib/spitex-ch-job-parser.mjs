@@ -205,6 +205,7 @@ export async function fetchAllSpitexChJobs() {
     const canton = locations.resolve(jobUrl, () => normalizeCantonCode(cantonGuess) || resolveVacancyCanton(city, {
       fallbackCanton: 'BE',
       inferCanton: inferSwissTargetCanton,
+      postalCode: addr.addressLocality ? addr.postalCode : undefined,
     }));
     if (canton === undefined) continue;
     const country = COUNTRY_TO_CC[addr.addressCountry] || 'CH';

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "stadt-bern",
-  "assembledAt": "2026-12-20T23:16:15.699Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T10:32:53.089Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "stadt-bern-9efca5d71f12",
@@ -78,7 +78,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-19T23:14:45.272Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T10:32:01.191Z"
     },
     {
       "id": "stadt-bern-8191ac2d0018",
@@ -157,7 +159,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-19T23:14:45.271Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T10:32:01.191Z"
     },
     {
       "id": "stadt-bern-0e9763db4b31",
@@ -191,7 +195,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/lehrstelle-recyclist-in/bbd72f61-aaa5-4057-ae57-e433e3a0f665",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.269Z",
+      "crawledAt": "2026-12-21T10:32:01.179Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -257,7 +261,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:14:45.269Z",
+      "validThrough": "2027-01-20T10:32:01.179Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -292,7 +296,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/controller-in-verwaltungsvermoegen/8a5c18a8-f34c-4140-863b-d42d9e2d6e99",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.268Z",
+      "crawledAt": "2026-12-21T10:32:01.178Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -341,7 +345,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T23:14:45.268Z",
+      "validThrough": "2027-02-21T10:32:01.178Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -376,7 +380,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/chauffeur-in-logistiker-in/4c8fbf75-fae9-4d61-a494-cbd0fe1d9992",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.266Z",
+      "crawledAt": "2026-12-21T10:32:01.176Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -427,7 +431,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T23:14:45.266Z",
+      "validThrough": "2027-03-03T10:32:01.176Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -462,7 +466,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/sachbearbeiter-in-baubewilligungs-verfahren/53ff786b-6015-4895-9629-0a8685b1cd8f",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.265Z",
+      "crawledAt": "2026-12-21T10:32:01.175Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -511,7 +515,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T23:14:45.265Z",
+      "validThrough": "2027-03-03T10:32:01.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -546,7 +550,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/fachleiter-in-waschsalon/ff65fc79-d07f-4c71-ac7b-39f85c4b040b",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.264Z",
+      "crawledAt": "2026-12-21T10:32:01.173Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -595,7 +599,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T23:14:45.264Z",
+      "validThrough": "2027-03-03T10:32:01.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -630,7 +634,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/sozialarbeiter-in-beratungsteam/0a8a4f29-b2a9-44bd-b823-c4c13969ee04",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.262Z",
+      "crawledAt": "2026-12-21T10:32:01.172Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -679,7 +683,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:14:45.262Z",
+      "validThrough": "2027-03-04T10:32:01.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -714,7 +718,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/sachbearbeiter-in-zentrale-abklaerungen/d75480eb-6335-4cc6-9e29-12573bf03066",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.261Z",
+      "crawledAt": "2026-12-21T10:32:01.170Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -770,7 +774,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:14:45.261Z",
+      "validThrough": "2027-03-15T10:32:01.170Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -805,7 +809,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/strassenbauer-in-maurer-in/c618373f-1600-44d0-b9f1-a1f4c06d1960",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.260Z",
+      "crawledAt": "2026-12-21T10:32:01.169Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -851,7 +855,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:14:45.260Z",
+      "validThrough": "2027-01-20T10:32:01.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -886,7 +890,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/fachspezialist-in-energie-und-gebaeude/96c23c5a-f22d-4046-b189-12b802d86ee2",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.258Z",
+      "crawledAt": "2026-12-21T10:32:01.167Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -937,7 +941,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:14:45.258Z",
+      "validThrough": "2027-03-04T10:32:01.167Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -972,7 +976,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/sozialpaedagog-in/809e1706-2d76-4fcd-93c2-23209d6c3068",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.256Z",
+      "crawledAt": "2026-12-21T10:32:01.164Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1033,7 +1037,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:14:45.256Z",
+      "validThrough": "2027-01-22T10:32:01.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1067,7 +1071,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/fachspezialist-in-fachstelle-gleichstellung-von-menschen-mit-behinderungen/12d2f12d-aea2-4560-807a-ee1cbc4d8b19",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.253Z",
+      "crawledAt": "2026-12-21T10:32:01.162Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1137,17 +1141,17 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:14:45.253Z",
+      "validThrough": "2027-03-15T10:32:01.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadt-bern-337bf892e3ca",
-      "slug": "gruppenleiter-in-leistungen-stadt-bern-bern",
+      "slug": "responsabile-di-gruppo-prestazioni-stadt-bern-bern",
       "slugByLocale": {
+        "it": "responsabile-di-gruppo-prestazioni-stadt-bern-bern",
+        "en": "group-leader-services-stadt-bern-bern",
         "de": "gruppenleiter-in-leistungen-stadt-bern-bern",
-        "it": "gruppenleiter-in-leistungen-stadt-bern-bern",
-        "en": "gruppenleiter-in-leistungen-stadt-bern-bern",
-        "fr": "gruppenleiter-in-leistungen-stadt-bern-bern"
+        "fr": "responsable-de-groupe-prestations-stadt-bern-bern"
       },
       "company": "Stadt Bern",
       "companyKey": "stadt-bern",
@@ -1161,17 +1165,17 @@
       },
       "description": "Die AHV-Zweigstelle Bern-Ostermundigen bewegt sich am Puls des Lebens und ist erste Anlaufstelle für Fragen rund um die Sozialversicherungen der 1. Säule.<br/>Du möchtest Verantwortung übernehmen, Menschen fördern und gemeinsam mit deinem Team etwas bewegen? Bei uns verbindest du deine Fachkompetenz im Bereich Sozialversicherungen mit deiner Leidenschaft für Führung. Du gestaltest die Zukunft des Bereichs Leistungen aktiv mit und leistest einen wertvollen Beitrag zu einem professionellen und kundenorientierten Service Public.<br/>\n\nAufgaben:\n• Personelle und fachliche Führung eines Teams im Bereich Krankheitskosten der Ergänzungsleistungen\n\n• Gezielte Förderung der Mitarbeitenden, Weiterentwicklung ihrer Kompetenzen und Begleitung bei anspruchsvollen fachlichen Fragestellungen\n\n• Vorausschauende Koordination der Aufgaben und Ressourcen mit Blick auf Effizienz und Qualität\n\n• Als Stellvertretung der Gesamtleitung Leistungen übernimmst du zusätzlich Verantwortung und wirkst bei der Steuerung des gesamten Bereichs mit\n\n• Aktive Mitgestaltung und Weiterentwicklung von Prozessen und Arbeitsabläufen\n\n• Operative Mitarbeit in den Bereichen Ergänzungsleistungen und Krankheitskosten\n\n• Kompetente Beratung von AHV- und IV-Bezüger*innen sowie Vernetzung und Zusammenarbeit mit internen und externen Fachstellen\n\nAnforderungen:\n• Abgeschlossene kaufmännische Grundausbildung oder gleichwertige Ausbildung sowie eidgenössischer Fachausweis im Bereich Sozialversicherungen\n\n• Mehrjährige Berufserfahrung im Bereich Sozialversicherungen\n\n• Führungserfahrung und Begeisterung dafür, Menschen zu fördern und gemeinsam Ziele zu erreichen\n\n• Hohes Verantwortungsbewusstsein, Belastbarkeit sowie eine selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Ausgeprägte Dienstleistungsorientierung und Freude am Umgang mit Menschen aus unterschiedlichen Lebenssituationen und Kulturen\n\n• Versierte IT-Kenntnisse und Offenheit gegenüber Veränderungen und digitalen Entwicklungen\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
       "descriptionByLocale": {
-        "de": "Die AHV-Zweigstelle Bern-Ostermundigen bewegt sich am Puls des Lebens und ist erste Anlaufstelle für Fragen rund um die Sozialversicherungen der 1. Säule.<br/>Du möchtest Verantwortung übernehmen, Menschen fördern und gemeinsam mit deinem Team etwas bewegen? Bei uns verbindest du deine Fachkompetenz im Bereich Sozialversicherungen mit deiner Leidenschaft für Führung. Du gestaltest die Zukunft des Bereichs Leistungen aktiv mit und leistest einen wertvollen Beitrag zu einem professionellen und kundenorientierten Service Public.<br/>\n\nAufgaben:\n• Personelle und fachliche Führung eines Teams im Bereich Krankheitskosten der Ergänzungsleistungen\n\n• Gezielte Förderung der Mitarbeitenden, Weiterentwicklung ihrer Kompetenzen und Begleitung bei anspruchsvollen fachlichen Fragestellungen\n\n• Vorausschauende Koordination der Aufgaben und Ressourcen mit Blick auf Effizienz und Qualität\n\n• Als Stellvertretung der Gesamtleitung Leistungen übernimmst du zusätzlich Verantwortung und wirkst bei der Steuerung des gesamten Bereichs mit\n\n• Aktive Mitgestaltung und Weiterentwicklung von Prozessen und Arbeitsabläufen\n\n• Operative Mitarbeit in den Bereichen Ergänzungsleistungen und Krankheitskosten\n\n• Kompetente Beratung von AHV- und IV-Bezüger*innen sowie Vernetzung und Zusammenarbeit mit internen und externen Fachstellen\n\nAnforderungen:\n• Abgeschlossene kaufmännische Grundausbildung oder gleichwertige Ausbildung sowie eidgenössischer Fachausweis im Bereich Sozialversicherungen\n\n• Mehrjährige Berufserfahrung im Bereich Sozialversicherungen\n\n• Führungserfahrung und Begeisterung dafür, Menschen zu fördern und gemeinsam Ziele zu erreichen\n\n• Hohes Verantwortungsbewusstsein, Belastbarkeit sowie eine selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Ausgeprägte Dienstleistungsorientierung und Freude am Umgang mit Menschen aus unterschiedlichen Lebenssituationen und Kulturen\n\n• Versierte IT-Kenntnisse und Offenheit gegenüber Veränderungen und digitalen Entwicklungen\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
-        "it": "Il ramo AHV Bern-Ostermundigen è sul polso della vita ed è il primo punto di contatto per domande circa l'assicurazione sociale del I secolo. Pillar. Vuoi assumerti la responsabilità, promuovere le persone e fare la differenza insieme alla tua squadra? Con noi, combina la tua esperienza nell'assicurazione sociale con la tua passione per la leadership. Formare attivamente il futuro del settore dei servizi e dare un prezioso contributo ad un servizio pubblico professionale e orientato al cliente.\n\nCompiti:\n• Personale e gestione tecnica di un team nel settore dei costi medici dei servizi complementari\n\n• Promozione mirata dei dipendenti, ulteriore sviluppo delle loro competenze e supporto in questioni tecniche difficili\n\n• Coordinamento predittivo delle attività e delle risorse in materia di efficienza e qualità\n\n• In qualità di deputato per la gestione generale, si assume responsabilità aggiuntiva e contribuisce alla gestione dell'intera area\n\n• Partecipazione attiva e ulteriore sviluppo di processi e flussi di lavoro\n\n• Cooperazione operativa nei settori dei servizi complementari e delle spese mediche\n\n• Consulenza competente per i destinatari AHV e IV, nonché networking e collaborazione con specialisti interni ed esterni\n\nRequisiti\n• Formazione commerciale completata o formazione equivalente e certificato specializzato federale nel settore dell'assicurazione sociale\n\n• Diversi anni di esperienza professionale nella sicurezza sociale\n\n• Esperienza di leadership e entusiasmo per promuovere le persone e raggiungere gli obiettivi insieme\n\n• Alto senso di responsabilità, resilienza e un metodo di lavoro indipendente, strutturato e orientato alla soluzione\n\n• Forte orientamento di servizio e piacere nel trattare con persone provenienti da diverse situazioni di vita e culture\n\n• Esperienza della conoscenza e apertura dell'IT ai cambiamenti e agli sviluppi digitali\n\nOffriamo:\nPer senso e vita della città\n Con noi cambi qualcosa. Aiutate a plasmare la vita della città, assumete la responsabilità e rendete Berna più vivibile.\n\nNella città di Berna, più di 4.500 persone lavorano insieme in cinque directory e più di 80 profili di lavoro. Ci impegniamo con passione e convinzione per le persone che vivono qui, che lavorano qui. Insieme formiamo la comunità e il futuro di questa città – visibile, tangibile, sostenibile. per la nostra città. Per Bern.",
-        "en": "The AHV branch Bern-Ostermundigen is on the pulse of life and is the first point of contact for questions about the social insurance of the 1st century. Pillar.<br/>You want to take responsibility, promote people and make a difference together with your team? With us, you combine your expertise in social insurance with your passion for leadership. You actively shape the future of the services sector and make a valuable contribution to a professional and customer-oriented public service.<br/>\n\nTasks:\n• Personnel and technical management of a team in the area of medical costs of supplementary services\n\n• Targeted promotion of employees, further development of their skills and support in challenging technical issues\n\n• Predictive coordination of tasks and resources with regard to efficiency and quality\n\n• As a deputy for the overall management, you take on additional responsibility and contribute to the management of the entire area\n\n• Active participation in and further development of processes and workflows\n\n• Operational cooperation in the areas of supplementary services and medical expenses\n\n• Competent advice for AHV and IV recipients as well as networking and cooperation with internal and external specialists\n\nRequirements\n• Completed basic commercial training or equivalent training and Federal specialised certificate in the field of social insurance\n\n• Several years of professional experience in social security\n\n• Leadership experience and enthusiasm for promoting people and achieving goals together\n\n• High sense of responsibility, resilience and an independent, structured and solution-oriented working method\n\n• Strong service orientation and pleasure in dealing with people from different life situations and cultures\n\n• Experienced IT knowledge and openness to changes and digital developments\n\nWe offer:\nFor sense and city life\n With us you change something. You help shape city life, carry responsibility and make Bern more liveable.\n\nIn the city of Bern, more than 4,500 people work together across five directorates and more than 80 job profiles. We are committed with passion and conviction to the people who live here, who work here. Together we shape the community and the future of this city – visible, tangible, sustainable. for our city. For Bern.",
-        "fr": "La branche AHV Bern-Ostermundige est sur le pouls de la vie et est le premier point de contact pour les questions sur l'assurance sociale du 1er siècle. Pilier.<br/> Vous voulez prendre des responsabilités, promouvoir les gens et faire une différence avec votre équipe? Avec nous, vous combinez votre expertise en assurance sociale avec votre passion pour le leadership. Vous façonnez activement l'avenir du secteur des services et apportez une contribution précieuse à un service public professionnel et axé sur la clientèle.<br/>\n\nTâches :\n• Personnel et gestion technique d'une équipe dans le domaine des frais médicaux des services complémentaires\n\n• Promotion ciblée des employés, perfectionnement de leurs compétences et soutien en matière de problèmes techniques\n\n• Coordination prévisionnelle des tâches et des ressources en matière d'efficacité et de qualité\n\n• En tant qu'adjoint de la direction générale, vous assumez des responsabilités supplémentaires et contribuez à la gestion de l'ensemble du secteur.\n\n• Participation active et développement des processus et des flux de travail\n\n• Coopération opérationnelle dans les domaines des services complémentaires et des dépenses médicales\n\n• Conseils compétents à l'intention des bénéficiaires de la VHA et de la IV ainsi que mise en réseau et coopération avec des spécialistes internes et externes\n\nExigences\n• Formation commerciale de base ou formation équivalente et certificat fédéral spécialisé dans le domaine de l'assurance sociale\n\n• Plusieurs années d'expérience professionnelle en sécurité sociale\n\n• Expérience de leadership et enthousiasme pour la promotion des gens et la réalisation des objectifs ensemble\n\n• Un haut sentiment de responsabilité, de résilience et une méthode de travail indépendante, structurée et orientée vers la solution\n\n• Orientation et plaisir forts en matière de services à l'égard des personnes de différentes situations et cultures\n\n• Connaissances informatiques acquises et ouverture aux changements et développements numériques\n\nNous offrons:\nPour le sens et la vie en ville\n Avec nous, tu changes quelque chose. Vous aidez à façonner la vie de la ville, à porter des responsabilités et à rendre Berne plus vivante.\n\nDans la ville de Berne, plus de 4 500 personnes travaillent ensemble dans cinq directions et plus de 80 profils d'emploi. Nous sommes engagés avec passion et conviction envers les gens qui vivent ici, qui travaillent ici. Ensemble, nous façonnons la communauté et l'avenir de cette ville – visible, tangible, durable. pour notre ville. Pour Bern."
+        "it": "Il ramo AHV Bern-Ostermundigen è sul polso della vita ed è il primo punto di contatto per domande circa l'assicurazione sociale del I secolo. Pillar. Vuoi assumerti la responsabilità, promuovere le persone e fare la differenza insieme alla tua squadra? Con noi, combina la tua esperienza nell'assicurazione sociale con la tua passione per la leadership. Formare attivamente il futuro del settore dei servizi e dare un prezioso contributo ad un servizio pubblico professionale e orientato al cliente.\n\nCompiti:\n• Personale e gestione tecnica di un team nel settore dei costi medici dei servizi complementari\n\n• Promozione mirata dei dipendenti, ulteriore sviluppo delle loro competenze e supporto in questioni tecniche difficili\n\n• Coordinamento predittivo delle attività e delle risorse in materia di efficienza e qualità\n\n• In qualità di deputato per la gestione generale, si assume responsabilità aggiuntiva e contribuisce alla gestione dell'intera area\n\n• Partecipazione attiva e ulteriore sviluppo di processi e flussi di lavoro\n\n• Cooperazione operativa nei settori dei servizi complementari e delle spese mediche\n\n• Consulenza competente per i destinatari AHV e IV, nonché networking e collaborazione con specialisti interni ed esterni\n\nRequisiti\n• Formazione commerciale completata o formazione equivalente e certificato specializzato federale nel settore dell'assicurazione sociale\n\n• Diversi anni di esperienza professionale nella sicurezza sociale\n\n• Esperienza di leadership e entusiasmo per promuovere le persone e raggiungere gli obiettivi insieme\n\n• Alto senso di responsabilità, resilienza e un metodo di lavoro indipendente, strutturato e orientato alla soluzione\n\n• Forte orientamento di servizio e piacere nel trattare con persone provenienti da diverse situazioni di vita e culture\n\n• Esperienza della conoscenza e apertura dell'IT ai cambiamenti e agli sviluppi digitali\n\nOffriamo:\nPer senso e vita della città\nCon noi cambi qualcosa. Aiutate a plasmare la vita della città, assumete la responsabilità e rendete Berna più vivibile.\n\nNella città di Berna, più di 4.500 persone lavorano insieme in cinque directory e più di 80 profili di lavoro. Ci impegniamo con passione e convinzione per le persone che vivono qui, che lavorano qui. Insieme formiamo la comunità e il futuro di questa città – visibile, tangibile, sostenibile. per la nostra città. Per Bern.",
+        "en": "The AHV branch Bern-Ostermundigen is on the pulse of life and is the first point of contact for questions about the social insurance of the 1st century. Pillar.<br/>You want to take responsibility, promote people and make a difference together with your team? With us, you combine your expertise in social insurance with your passion for leadership. You actively shape the future of the services sector and make a valuable contribution to a professional and customer-oriented public service.<br/>\n\nTasks:\n• Personnel and technical management of a team in the area of medical costs of supplementary services\n\n• Targeted promotion of employees, further development of their skills and support in challenging technical issues\n\n• Predictive coordination of tasks and resources with regard to efficiency and quality\n\n• As a deputy for the overall management, you take on additional responsibility and contribute to the management of the entire area\n\n• Active participation in and further development of processes and workflows\n\n• Operational cooperation in the areas of supplementary services and medical expenses\n\n• Competent advice for AHV and IV recipients as well as networking and cooperation with internal and external specialists\n\nRequirements\n• Completed basic commercial training or equivalent training and Federal specialised certificate in the field of social insurance\n\n• Several years of professional experience in social security\n\n• Leadership experience and enthusiasm for promoting people and achieving goals together\n\n• High sense of responsibility, resilience and an independent, structured and solution-oriented working method\n\n• Strong service orientation and pleasure in dealing with people from different life situations and cultures\n\n• Experienced IT knowledge and openness to changes and digital developments\n\nWe offer:\nFor sense and city life\nWith us you change something. You help shape city life, carry responsibility and make Bern more liveable.\n\nIn the city of Bern, more than 4,500 people work together across five directorates and more than 80 job profiles. We are committed with passion and conviction to the people who live here, who work here. Together we shape the community and the future of this city – visible, tangible, sustainable. for our city. For Bern.",
+        "de": "Die AHV-Zweigstelle Bern-Ostermundigen bewegt sich am Puls des Lebens und ist erste Anlaufstelle für Fragen rund um die Sozialversicherungen der 1. Säule.<br/>Du möchtest Verantwortung übernehmen, Menschen fördern und gemeinsam mit deinem Team etwas bewegen? Bei uns verbindest du deine Fachkompetenz im Bereich Sozialversicherungen mit deiner Leidenschaft für Führung. Du gestaltest die Zukunft des Bereichs Leistungen aktiv mit und leistest einen wertvollen Beitrag zu einem professionellen und kundenorientierten Service Public.<br/>\n\nAufgaben:\n• Personelle und fachliche Führung eines Teams im Bereich Krankheitskosten der Ergänzungsleistungen\n\n• Gezielte Förderung der Mitarbeitenden, Weiterentwicklung ihrer Kompetenzen und Begleitung bei anspruchsvollen fachlichen Fragestellungen\n\n• Vorausschauende Koordination der Aufgaben und Ressourcen mit Blick auf Effizienz und Qualität\n\n• Als Stellvertretung der Gesamtleitung Leistungen übernimmst du zusätzlich Verantwortung und wirkst bei der Steuerung des gesamten Bereichs mit\n\n• Aktive Mitgestaltung und Weiterentwicklung von Prozessen und Arbeitsabläufen\n\n• Operative Mitarbeit in den Bereichen Ergänzungsleistungen und Krankheitskosten\n\n• Kompetente Beratung von AHV- und IV-Bezüger*innen sowie Vernetzung und Zusammenarbeit mit internen und externen Fachstellen\n\nAnforderungen:\n• Abgeschlossene kaufmännische Grundausbildung oder gleichwertige Ausbildung sowie eidgenössischer Fachausweis im Bereich Sozialversicherungen\n\n• Mehrjährige Berufserfahrung im Bereich Sozialversicherungen\n\n• Führungserfahrung und Begeisterung dafür, Menschen zu fördern und gemeinsam Ziele zu erreichen\n\n• Hohes Verantwortungsbewusstsein, Belastbarkeit sowie eine selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Ausgeprägte Dienstleistungsorientierung und Freude am Umgang mit Menschen aus unterschiedlichen Lebenssituationen und Kulturen\n\n• Versierte IT-Kenntnisse und Offenheit gegenüber Veränderungen und digitalen Entwicklungen\n\nWir bieten:\nFür Sinn & Stadtleben\nBei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+        "fr": "La branche AHV Bern-Ostermundige est sur le pouls de la vie et est le premier point de contact pour les questions sur l'assurance sociale du 1er siècle. Pilier.<br/> Vous voulez prendre des responsabilités, promouvoir les gens et faire une différence avec votre équipe? Avec nous, vous combinez votre expertise en assurance sociale avec votre passion pour le leadership. Vous façonnez activement l'avenir du secteur des services et apportez une contribution précieuse à un service public professionnel et axé sur la clientèle.<br/>\n\nTâches :\n• Personnel et gestion technique d'une équipe dans le domaine des frais médicaux des services complémentaires\n\n• Promotion ciblée des employés, perfectionnement de leurs compétences et soutien en matière de problèmes techniques\n\n• Coordination prévisionnelle des tâches et des ressources en matière d'efficacité et de qualité\n\n• En tant qu'adjoint de la direction générale, vous assumez des responsabilités supplémentaires et contribuez à la gestion de l'ensemble du secteur.\n\n• Participation active et développement des processus et des flux de travail\n\n• Coopération opérationnelle dans les domaines des services complémentaires et des dépenses médicales\n\n• Conseils compétents à l'intention des bénéficiaires de la VHA et de la IV ainsi que mise en réseau et coopération avec des spécialistes internes et externes\n\nExigences\n• Formation commerciale de base ou formation équivalente et certificat fédéral spécialisé dans le domaine de l'assurance sociale\n\n• Plusieurs années d'expérience professionnelle en sécurité sociale\n\n• Expérience de leadership et enthousiasme pour la promotion des gens et la réalisation des objectifs ensemble\n\n• Un haut sentiment de responsabilité, de résilience et une méthode de travail indépendante, structurée et orientée vers la solution\n\n• Orientation et plaisir forts en matière de services à l'égard des personnes de différentes situations et cultures\n\n• Connaissances informatiques acquises et ouverture aux changements et développements numériques\n\nNous offrons:\nPour le sens et la vie en ville\nAvec nous, tu changes quelque chose. Vous aidez à façonner la vie de la ville, à porter des responsabilités et à rendre Berne plus vivante.\n\nDans la ville de Berne, plus de 4 500 personnes travaillent ensemble dans cinq directions et plus de 80 profils d'emploi. Nous sommes engagés avec passion et conviction envers les gens qui vivent ici, qui travaillent ici. Ensemble, nous façonnons la communauté et l'avenir de cette ville – visible, tangible, durable. pour notre ville. Pour Bern."
       },
       "location": "Bern",
       "canton": "BE",
       "url": "https://jobs.bern.ch/offene-stellen/gruppenleiter-in-leistungen/d2419603-d463-445c-83f9-41cd3e70826c",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.250Z",
+      "crawledAt": "2026-12-21T10:32:01.159Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1190,26 +1194,38 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.bern.ch/offene-stellen/gruppenleiter-in-leistungen/d2419603-d463-445c-83f9-41cd3e70826c",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 85000,
-      "salaryMax": 119000,
+      "requirementsByLocale": {},
+      "salaryMin": 115000,
+      "salaryMax": 160000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
+          "minValue": 115000,
+          "maxValue": 160000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-20T23:14:45.250Z",
+      "validThrough": "2027-03-21T10:32:01.159Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:14:45.250Z"
+      "firstSeenAt": "2026-12-20T23:14:45.250Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gruppenleiter-in-leistungen-stadt-bern-bern"
+        ],
+        "en": [
+          "gruppenleiter-in-leistungen-stadt-bern-bern"
+        ],
+        "fr": [
+          "gruppenleiter-in-leistungen-stadt-bern-bern"
+        ]
+      },
+      "previousSlugs": [
+        "gruppenleiter-in-leistungen-stadt-bern-bern"
+      ]
     },
     {
       "id": "stadt-bern-3dc059a98751",
@@ -1243,7 +1259,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/betreuungsfachperson-tertiaer/91c0156d-1fd8-49cd-a2bb-8653421f6768",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.247Z",
+      "crawledAt": "2026-12-21T10:32:01.148Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1298,7 +1314,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:14:45.247Z",
+      "validThrough": "2027-02-05T10:32:01.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1333,7 +1349,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/fachangestellte-r-fundbuero-stadt-bern/4bdec49a-01e8-4663-bcde-eab6654f7612",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.246Z",
+      "crawledAt": "2026-12-21T10:32:01.147Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1391,7 +1407,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:14:45.246Z",
+      "validThrough": "2027-03-15T10:32:01.147Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1426,7 +1442,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/messtechniker-in-analytiker-in-lufthygiene-und-chemische-analytik/20c60459-f403-425f-a7d4-93f7b682dbd7",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.244Z",
+      "crawledAt": "2026-12-21T10:32:01.145Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1477,7 +1493,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:14:45.244Z",
+      "validThrough": "2027-03-04T10:32:01.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1512,7 +1528,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/sachbearbeiter-in-inkasso-2/5a609b4e-af7f-499a-a8b5-40aa468181f7",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.238Z",
+      "crawledAt": "2026-12-21T10:32:01.143Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1566,7 +1582,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:14:45.238Z",
+      "validThrough": "2027-03-15T10:32:01.143Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1600,7 +1616,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/portfoliomanager-in/445b8ca2-426b-4bfb-af80-981334d86410",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.236Z",
+      "crawledAt": "2026-12-21T10:32:01.141Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1653,7 +1669,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:14:45.236Z",
+      "validThrough": "2027-03-15T10:32:01.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1688,7 +1704,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/projektleiter-in-koordination/488dc060-e531-4a2b-85fd-d6ce33c6d7ea",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.234Z",
+      "crawledAt": "2026-12-21T10:32:01.137Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1750,7 +1766,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:14:45.234Z",
+      "validThrough": "2027-03-15T10:32:01.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1785,7 +1801,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/fachangestellte-r-kundenmanagement-einwohnerdienste-stadt-bern/6518c703-7c75-467e-b887-c13f8fc3644d",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.232Z",
+      "crawledAt": "2026-12-21T10:32:01.135Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1836,7 +1852,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-20T23:14:45.232Z",
+      "validThrough": "2027-03-21T10:32:01.135Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1870,7 +1886,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/praktikum-content-creation-tierpark-bern/763012ee-7782-4059-b497-eb5ea226226e",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.230Z",
+      "crawledAt": "2026-12-21T10:32:01.133Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1916,7 +1932,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:14:45.230Z",
+      "validThrough": "2027-03-18T10:32:01.133Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1951,7 +1967,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/bereichsleiter-in-business-services-mitglied-der-geschaeftsleitung/eeef7f27-a3be-44c2-ac40-5e7d36cf059f",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.227Z",
+      "crawledAt": "2026-12-21T10:32:01.130Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2000,7 +2016,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:14:45.227Z",
+      "validThrough": "2027-03-18T10:32:01.130Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2035,7 +2051,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/projektleiter-in-erhaltungsmanagement-strasse/683dc1e7-c9fa-4f15-8a01-d9eace9b1064",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.224Z",
+      "crawledAt": "2026-12-21T10:32:01.127Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2088,15 +2104,15 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T23:14:45.224Z",
+      "validThrough": "2027-01-26T10:32:01.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadt-bern-85616e807aa7",
-      "slug": "apprendistato-koch-kochin-cfc-stadt-bern",
+      "slug": "posto-di-apprendistato-per-cuoco-a-afc-stadt-bern-bern",
       "slugByLocale": {
         "de": "lehrstelle-koch-kochin-efz-stadt-bern-bern",
-        "it": "apprendistato-koch-kochin-cfc-stadt-bern",
+        "it": "posto-di-apprendistato-per-cuoco-a-afc-stadt-bern-bern",
         "en": "lehrstelle-koch-kochin-efz-stadt-bern-bern",
         "fr": "lehrstelle-koch-kochin-efz-stadt-bern-bern"
       },
@@ -2112,17 +2128,17 @@
       },
       "description": "Die Quartierküche Wyleregg kocht für rund 1500 Kinder und Jugendliche pro Woche. Nach den Vorgaben von Fourchette Verte werden ausgewogene, nachhaltige und regionale Speisen zubereitet, welche besonders an die Bedürfnisse von Kindern und Jugendlichen angepasst sind. Die Küche versorgt die Filiale vor Ort sowie 17 weitere Standorte mit ihrem Essen.\n\nAufgaben:\n• Du durchläufst alle Posten in der Küche und besuchst während deiner Ausbildung verschiedene spannende Einsatzorte\n\n• Du erlernst verschiedene Gar- und Zubereitungstechniken\n\n• Du lernst alles über die Produkte, von der Anlieferung bis zum Servieren, wie sie gelagert und verarbeitet werden\n\n• Du erlernst, wie für Hygiene in der Küche gesorgt wird\n\nAnforderungen:\n• Du hast die Real- oder Sekundarschule abgeschlossen\n\n• Du interessierst dich für Lebensmittel und hast Freude am Kochen, hast einen guten Geruch- und Geschmackssinn\n\n• Du arbeitest gerne in einem Team und hast Freude am Umgang mit Kindern und Jugendlichen\n\n• Du hast es gerne sauber und ordentlich\n\n• Du bist fit und schaffst es gut, vorwiegend im Stehen zu arbeiten\n\nWir bieten:\nVielfältig & fair\n Bei uns erwarten dich über 20 spannende Lehrberufe – von handwerklich bis administrativ. Als vielseitiger Ausbildungsbetrieb schätzen wir die unterschiedlichen Rollenbilder und zahlen allen Lehrberufen den gleichen Lohn – und Lernenden ab 25 sogar etwas mehr.\n\nDie Stadt Bern engagiert sich für eine nachhaltige Berufsbildung und bietet dir vielfältige Chancen für deinen Berufseinstieg. Rund 200 Lernende absolvieren aktuell ihre Ausbildung in über 20 verschiedenen Berufen – begleitet von mehr als 300 erfahrenen Mitarbeitenden, die ihr Wissen und ihre Begeisterung weitergeben. Bei uns erlernst du nicht nur deinen Traumberuf, sondern gestaltest auch das Leben in unserer Stadt aktiv mit. Werde Teil eines Teams, das mit Freude, Verantwortung und Herz für Bern arbeitet.",
       "descriptionByLocale": {
-        "de": "Die Quartierküche Wyleregg kocht für rund 1500 Kinder und Jugendliche pro Woche. Nach den Vorgaben von Fourchette Verte werden ausgewogene, nachhaltige und regionale Speisen zubereitet, welche besonders an die Bedürfnisse von Kindern und Jugendlichen angepasst sind. Die Küche versorgt die Filiale vor Ort sowie 17 weitere Standorte mit ihrem Essen.\n\nAufgaben:\n• Du durchläufst alle Posten in der Küche und besuchst während deiner Ausbildung verschiedene spannende Einsatzorte\n\n• Du erlernst verschiedene Gar- und Zubereitungstechniken\n\n• Du lernst alles über die Produkte, von der Anlieferung bis zum Servieren, wie sie gelagert und verarbeitet werden\n\n• Du erlernst, wie für Hygiene in der Küche gesorgt wird\n\nAnforderungen:\n• Du hast die Real- oder Sekundarschule abgeschlossen\n\n• Du interessierst dich für Lebensmittel und hast Freude am Kochen, hast einen guten Geruch- und Geschmackssinn\n\n• Du arbeitest gerne in einem Team und hast Freude am Umgang mit Kindern und Jugendlichen\n\n• Du hast es gerne sauber und ordentlich\n\n• Du bist fit und schaffst es gut, vorwiegend im Stehen zu arbeiten\n\nWir bieten:\nVielfältig & fair\n Bei uns erwarten dich über 20 spannende Lehrberufe – von handwerklich bis administrativ. Als vielseitiger Ausbildungsbetrieb schätzen wir die unterschiedlichen Rollenbilder und zahlen allen Lehrberufen den gleichen Lohn – und Lernenden ab 25 sogar etwas mehr.\n\nDie Stadt Bern engagiert sich für eine nachhaltige Berufsbildung und bietet dir vielfältige Chancen für deinen Berufseinstieg. Rund 200 Lernende absolvieren aktuell ihre Ausbildung in über 20 verschiedenen Berufen – begleitet von mehr als 300 erfahrenen Mitarbeitenden, die ihr Wissen und ihre Begeisterung weitergeben. Bei uns erlernst du nicht nur deinen Traumberuf, sondern gestaltest auch das Leben in unserer Stadt aktiv mit. Werde Teil eines Teams, das mit Freude, Verantwortung und Herz für Bern arbeitet.",
-        "it": "La cucina di quartiere Wyleregg cucina per circa 1500 bambini e giovani a settimana. Secondo Fourchette Verte vengono preparati piatti equilibrati, sostenibili e regionali, particolarmente adatti alle esigenze dei bambini e dei giovani. La cucina fornisce il ramo locale e altre 17 posizioni con il loro cibo.\n\nCompiti:\n• Si passa attraverso tutti i post in cucina e visitare vari luoghi interessanti durante la vostra formazione\n\n• Imparerai diverse tecniche di cottura e preparazione\n\n• Si impara tutto sui prodotti, dalla consegna al servizio, come vengono memorizzati e trattati\n\n• Imparerai come garantire l'igiene in cucina\n\nRequisiti\n• Hai completato la scuola reale o secondaria\n\n• Sei interessato al cibo e goditi la cucina, hai un buon senso dell'odore e del gusto\n\n• Ti piace lavorare in una squadra e godere di avere a che fare con bambini e giovani\n\n• Ti piace avere pulito e ordinato\n\n• Siete in forma e riescono a lavorare principalmente mentre in piedi\n\nOffriamo:\nDiverso e giusto\n Più di 20 apprendisti vi aspettano con noi – dall’artigianato all’amministrazione. Come azienda di formazione versatile, valutiamo i diversi modelli di ruolo e paghiamo tutti gli apprendisti lo stesso salario – e gli studenti da 25 anche un po 'di più.\n\nLa città di Berna è impegnata nella formazione professionale sostenibile e vi offre una vasta gamma di opportunità per la vostra carriera. Circa 200 apprendisti stanno attualmente completando la loro formazione in oltre 20 professioni diverse – accompagnati da oltre 300 dipendenti esperti che trasmettono la loro conoscenza ed entusiasmo. Con noi non solo impari il tuo lavoro da sogno, ma anche forma attivamente la vita nella nostra città. Diventa parte di un team che lavora con gioia, responsabilità e cuore per Berna.",
-        "en": "The district kitchen Wyleregg cooks for around 1500 children and young people per week. According to Fourchette Verte, balanced, sustainable and regional dishes are prepared, which are especially adapted to the needs of children and young people. The kitchen supplies the local branch and 17 other locations with their food.\n\nTasks:\n• You run through all the posts in the kitchen and visit various exciting locations during your training\n\n• You will learn different cooking and preparation techniques\n\n• You learn everything about the products, from delivery to serving, how they are stored and processed\n\n• You will learn how to ensure hygiene in the kitchen\n\nRequirements\n• You have completed Real or Secondary School\n\n• You are interested in food and enjoy cooking, have a good sense of smell and taste\n\n• You enjoy working in a team and enjoy dealing with children and young people\n\n• You like to have it clean and tidy\n\n• You are fit and manage to work mainly while standing\n\nWe offer:\nDiverse and fair\n More than 20 exciting apprenticeships await you with us – from crafts to administrative. As a versatile training company, we value the different role models and pay all apprenticeships the same wage – and learners from 25 even a little more.\n\nThe city of Bern is committed to sustainable vocational training and offers you a wide range of opportunities for your career. Around 200 apprentices are currently completing their training in over 20 different professions – accompanied by more than 300 experienced employees who pass on their knowledge and enthusiasm. With us you not only learn your dream job, but also actively shape life in our city. Become part of a team that works with joy, responsibility and heart for Bern.",
-        "fr": "La cuisine de quartier Wyleregg cuisine environ 1500 enfants et jeunes par semaine. Selon Fourchette Verte, des plats équilibrés, durables et régionaux sont préparés, spécialement adaptés aux besoins des enfants et des jeunes. La cuisine fournit la branche locale et 17 autres endroits avec leur nourriture.\n\nTâches :\n• Vous passez par tous les postes de la cuisine et visitez divers endroits passionnants pendant votre formation\n\n• Vous apprendrez différentes techniques de cuisson et de préparation\n\n• Vous apprenez tout sur les produits, de la livraison au service, comment ils sont stockés et traités\n\n• Vous apprendrez à assurer l'hygiène dans la cuisine\n\nExigences\n• Vous avez terminé l'école réelle ou secondaire\n\n• Vous êtes intéressé par la nourriture et profiter de la cuisine, avoir un bon sens de l'odeur et le goût\n\n• Vous aimez travailler en équipe et vous occuper des enfants et des jeunes\n\n• Tu aimes la nettoyer et la ranger\n\n• Vous êtes en forme et réussissez à travailler principalement en position debout\n\nNous offrons:\nDivers et équitables\n Plus de 20 apprentissages passionnants vous attendent avec nous, de l'artisanat à l'administration. En tant qu'entreprise de formation polyvalente, nous valorisons les différents modèles et payons tous les apprentissages le même salaire – et les apprenants de 25 encore un peu plus.\n\nLa ville de Berne s'engage pour une formation professionnelle durable et vous offre un large éventail d'opportunités pour votre carrière. Environ 200 apprentis suivent actuellement leur formation dans plus de 20 professions différentes, accompagnés de plus de 300 employés expérimentés qui transmettent leurs connaissances et leur enthousiasme. Avec nous, vous apprenez non seulement votre travail de rêve, mais aussi façonner activement la vie dans notre ville. Devenez membre d'une équipe qui travaille avec joie, responsabilité et cœur pour Berne."
+        "it": "La cucina di quartiere Wyleregg cucina per circa 1500 bambini e giovani a settimana. Secondo Fourchette Verte vengono preparati piatti equilibrati, sostenibili e regionali, particolarmente adatti alle esigenze dei bambini e dei giovani. La cucina fornisce il ramo locale e altre 17 posizioni con il loro cibo.\n\nCompiti:\n• Si passa attraverso tutti i post in cucina e visitare vari luoghi interessanti durante la vostra formazione\n\n• Imparerai diverse tecniche di cottura e preparazione\n\n• Si impara tutto sui prodotti, dalla consegna al servizio, come vengono memorizzati e trattati\n\n• Imparerai come garantire l'igiene in cucina\n\nRequisiti\n• Hai completato la scuola reale o secondaria\n\n• Sei interessato al cibo e goditi la cucina, hai un buon senso dell'odore e del gusto\n\n• Ti piace lavorare in una squadra e godere di avere a che fare con bambini e giovani\n\n• Ti piace avere pulito e ordinato\n\n• Siete in forma e riescono a lavorare principalmente mentre in piedi\n\nOffriamo:\nDiverso e giusto\nPiù di 20 apprendisti vi aspettano con noi – dall’artigianato all’amministrazione. Come azienda di formazione versatile, valutiamo i diversi modelli di ruolo e paghiamo tutti gli apprendisti lo stesso salario – e gli studenti da 25 anche un po 'di più.\n\nLa città di Berna è impegnata nella formazione professionale sostenibile e vi offre una vasta gamma di opportunità per la vostra carriera. Circa 200 apprendisti stanno attualmente completando la loro formazione in oltre 20 professioni diverse – accompagnati da oltre 300 dipendenti esperti che trasmettono la loro conoscenza ed entusiasmo. Con noi non solo impari il tuo lavoro da sogno, ma anche forma attivamente la vita nella nostra città. Diventa parte di un team che lavora con gioia, responsabilità e cuore per Berna.",
+        "en": "The district kitchen Wyleregg cooks for around 1500 children and young people per week. According to Fourchette Verte, balanced, sustainable and regional dishes are prepared, which are especially adapted to the needs of children and young people. The kitchen supplies the local branch and 17 other locations with their food.\n\nTasks:\n• You run through all the posts in the kitchen and visit various exciting locations during your training\n\n• You will learn different cooking and preparation techniques\n\n• You learn everything about the products, from delivery to serving, how they are stored and processed\n\n• You will learn how to ensure hygiene in the kitchen\n\nRequirements\n• You have completed Real or Secondary School\n\n• You are interested in food and enjoy cooking, have a good sense of smell and taste\n\n• You enjoy working in a team and enjoy dealing with children and young people\n\n• You like to have it clean and tidy\n\n• You are fit and manage to work mainly while standing\n\nWe offer:\nDiverse and fair\nMore than 20 exciting apprenticeships await you with us – from crafts to administrative. As a versatile training company, we value the different role models and pay all apprenticeships the same wage – and learners from 25 even a little more.\n\nThe city of Bern is committed to sustainable vocational training and offers you a wide range of opportunities for your career. Around 200 apprentices are currently completing their training in over 20 different professions – accompanied by more than 300 experienced employees who pass on their knowledge and enthusiasm. With us you not only learn your dream job, but also actively shape life in our city. Become part of a team that works with joy, responsibility and heart for Bern.",
+        "de": "Die Quartierküche Wyleregg kocht für rund 1500 Kinder und Jugendliche pro Woche. Nach den Vorgaben von Fourchette Verte werden ausgewogene, nachhaltige und regionale Speisen zubereitet, welche besonders an die Bedürfnisse von Kindern und Jugendlichen angepasst sind. Die Küche versorgt die Filiale vor Ort sowie 17 weitere Standorte mit ihrem Essen.\n\nAufgaben:\n• Du durchläufst alle Posten in der Küche und besuchst während deiner Ausbildung verschiedene spannende Einsatzorte\n\n• Du erlernst verschiedene Gar- und Zubereitungstechniken\n\n• Du lernst alles über die Produkte, von der Anlieferung bis zum Servieren, wie sie gelagert und verarbeitet werden\n\n• Du erlernst, wie für Hygiene in der Küche gesorgt wird\n\nAnforderungen:\n• Du hast die Real- oder Sekundarschule abgeschlossen\n\n• Du interessierst dich für Lebensmittel und hast Freude am Kochen, hast einen guten Geruch- und Geschmackssinn\n\n• Du arbeitest gerne in einem Team und hast Freude am Umgang mit Kindern und Jugendlichen\n\n• Du hast es gerne sauber und ordentlich\n\n• Du bist fit und schaffst es gut, vorwiegend im Stehen zu arbeiten\n\nWir bieten:\nVielfältig & fair\nBei uns erwarten dich über 20 spannende Lehrberufe – von handwerklich bis administrativ. Als vielseitiger Ausbildungsbetrieb schätzen wir die unterschiedlichen Rollenbilder und zahlen allen Lehrberufen den gleichen Lohn – und Lernenden ab 25 sogar etwas mehr.\n\nDie Stadt Bern engagiert sich für eine nachhaltige Berufsbildung und bietet dir vielfältige Chancen für deinen Berufseinstieg. Rund 200 Lernende absolvieren aktuell ihre Ausbildung in über 20 verschiedenen Berufen – begleitet von mehr als 300 erfahrenen Mitarbeitenden, die ihr Wissen und ihre Begeisterung weitergeben. Bei uns erlernst du nicht nur deinen Traumberuf, sondern gestaltest auch das Leben in unserer Stadt aktiv mit. Werde Teil eines Teams, das mit Freude, Verantwortung und Herz für Bern arbeitet.",
+        "fr": "La cuisine de quartier Wyleregg cuisine environ 1500 enfants et jeunes par semaine. Selon Fourchette Verte, des plats équilibrés, durables et régionaux sont préparés, spécialement adaptés aux besoins des enfants et des jeunes. La cuisine fournit la branche locale et 17 autres endroits avec leur nourriture.\n\nTâches :\n• Vous passez par tous les postes de la cuisine et visitez divers endroits passionnants pendant votre formation\n\n• Vous apprendrez différentes techniques de cuisson et de préparation\n\n• Vous apprenez tout sur les produits, de la livraison au service, comment ils sont stockés et traités\n\n• Vous apprendrez à assurer l'hygiène dans la cuisine\n\nExigences\n• Vous avez terminé l'école réelle ou secondaire\n\n• Vous êtes intéressé par la nourriture et profiter de la cuisine, avoir un bon sens de l'odeur et le goût\n\n• Vous aimez travailler en équipe et vous occuper des enfants et des jeunes\n\n• Tu aimes la nettoyer et la ranger\n\n• Vous êtes en forme et réussissez à travailler principalement en position debout\n\nNous offrons:\nDivers et équitables\nPlus de 20 apprentissages passionnants vous attendent avec nous, de l'artisanat à l'administration. En tant qu'entreprise de formation polyvalente, nous valorisons les différents modèles et payons tous les apprentissages le même salaire – et les apprenants de 25 encore un peu plus.\n\nLa ville de Berne s'engage pour une formation professionnelle durable et vous offre un large éventail d'opportunités pour votre carrière. Environ 200 apprentis suivent actuellement leur formation dans plus de 20 professions différentes, accompagnés de plus de 300 employés expérimentés qui transmettent leurs connaissances et leur enthousiasme. Avec nous, vous apprenez non seulement votre travail de rêve, mais aussi façonner activement la vie dans notre ville. Devenez membre d'une équipe qui travaille avec joie, responsabilité et cœur pour Berne."
       },
       "location": "Bern",
       "canton": "BE",
       "url": "https://jobs.bern.ch/offene-stellen/lehrstelle-koch-koechin-efz/80a6a698-da7d-4f0f-88db-501a5ac51057",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.221Z",
+      "crawledAt": "2026-12-21T10:32:01.122Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2141,16 +2157,24 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.bern.ch/offene-stellen/lehrstelle-koch-koechin-efz/80a6a698-da7d-4f0f-88db-501a5ac51057",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "lehrstelle-koch-kochin-efz-stadt-bern-bern"
+          "lehrstelle-koch-kochin-efz-stadt-bern-bern",
+          "apprendistato-koch-kochin-cfc-stadt-bern"
+        ],
+        "en": [
+          "apprenticeship-koch-koch-efz-stadt-bern-bern"
+        ],
+        "fr": [
+          "apprentissage-koch-koch-efz-stadt-bern-bern"
         ]
       },
       "previousSlugs": [
-        "lehrstelle-koch-kochin-efz-stadt-bern-bern"
+        "lehrstelle-koch-kochin-efz-stadt-bern-bern",
+        "apprendistato-koch-kochin-cfc-stadt-bern",
+        "apprenticeship-koch-koch-efz-stadt-bern-bern",
+        "apprentissage-koch-koch-efz-stadt-bern-bern"
       ],
       "salaryMin": 54000,
       "salaryMax": 68000,
@@ -2166,7 +2190,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T23:14:45.221Z",
+      "validThrough": "2027-01-29T10:32:01.122Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-30T21:17:48.163Z"
     },
@@ -2174,9 +2198,9 @@
       "id": "stadt-bern-470249675841",
       "slug": "betreuungsfachperson-tertiar-stadt-bern-bern-2",
       "slugByLocale": {
-        "de": "betreuungsfachperson-tertiar-stadt-bern-bern",
         "it": "betreuungsfachperson-tertiar-stadt-bern-bern-2",
         "en": "betreuungsfachperson-tertiar-stadt-bern-bern-2",
+        "de": "betreuungsfachperson-tertiar-stadt-bern-bern",
         "fr": "betreuungsfachperson-tertiar-stadt-bern-bern-2"
       },
       "company": "Stadt Bern",
@@ -2184,24 +2208,25 @@
       "companyDomain": "bern.ch",
       "title": "Betreuungsfachperson tertiär",
       "titleByLocale": {
-        "de": "Betreuungsfachperson tertiär",
         "it": "Terziario professionale",
         "en": "Tertiary care professional",
+        "de": "Betreuungsfachperson tertiär",
         "fr": "Spécialiste des soins tertiaires"
       },
       "description": "Für diese Stelle verzichten wir bewusst auf ein Motivationsschreiben. Bitte reiche deinen aktuellen Lebenslauf sowie deine vollständigen Zeugnisse und Diplome ein.\n\nAufgaben:\n• Verantwortung für eine Kindergruppe im Alter von 6 bis 8 Jahren\n\n• Unterstützung der Kinder bei der Freizeitgestaltung, Achten auf ein wertschätzendes Klima in der Kindergruppe\n\n• Dialog mit Eltern und Erziehungsberechtigten und Adressaten der Schule pflegen\n\n• Zielorientiertes Planen der pädagogischen Arbeit und konstruktive Zusammenarbeit im Team, inklusive Teamkoordination\n\nAnforderungen:\n• Abschluss einer höheren Fachschule aus dem Bereich Pädagogik sowie mehrjährige Berufserfahrung mit Kindern\n\n• Konflikt- und durchsetzungsfähig\n\n• Lösungsorientiert, engagierte und empathische Persönlichkeit mit einem hohen Verantwortungsbewusstsein\n\n• Klare und wertschätzende Kommunikation\n\n• Professionelles Verständnis und Umgang mit Nähe und Distanz\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
       "descriptionByLocale": {
-        "de": "Für diese Stelle verzichten wir bewusst auf ein Motivationsschreiben. Bitte reiche deinen aktuellen Lebenslauf sowie deine vollständigen Zeugnisse und Diplome ein.\n\nAufgaben:\n• Verantwortung für eine Kindergruppe im Alter von 6 bis 8 Jahren\n\n• Unterstützung der Kinder bei der Freizeitgestaltung, Achten auf ein wertschätzendes Klima in der Kindergruppe\n\n• Dialog mit Eltern und Erziehungsberechtigten und Adressaten der Schule pflegen\n\n• Zielorientiertes Planen der pädagogischen Arbeit und konstruktive Zusammenarbeit im Team, inklusive Teamkoordination\n\nAnforderungen:\n• Abschluss einer höheren Fachschule aus dem Bereich Pädagogik sowie mehrjährige Berufserfahrung mit Kindern\n\n• Konflikt- und durchsetzungsfähig\n\n• Lösungsorientiert, engagierte und empathische Persönlichkeit mit einem hohen Verantwortungsbewusstsein\n\n• Klare und wertschätzende Kommunikation\n\n• Professionelles Verständnis und Umgang mit Nähe und Distanz\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
-        "it": "Per questa posizione rinunciamo deliberatamente a una lettera di motivazione. Si prega di inviare il CV corrente e certificati e diplomi completi.\n\nCompiti:\n• Responsabilità per un gruppo di bambini dai 6 agli 8 anni\n\n• Sostenere i bambini nelle attività ricreative, prestando attenzione ad un clima apprezzativo nel gruppo dei bambini\n\n• Mantenere il dialogo con genitori e tutori e destinatari della scuola\n\n• Progettazione mirata del lavoro pedagogico e della cooperazione costruttiva nel team, compreso il coordinamento del team\n\nRequisiti\n• Completamento di una scuola tecnica superiore nel campo della pedagogia e diversi anni di esperienza professionale con i bambini\n\n• Capace di conflitto e di applicazione\n\n• personalità orientata alla soluzione, impegnata ed empatica con un elevato senso di responsabilità\n\n• Comunicazione chiara e apprezzata\n\n• Comprensione professionale e gestione della vicinanza e della distanza\n\nOffriamo:\nPer senso e vita della città\n Con noi cambi qualcosa. Aiutate a plasmare la vita della città, assumete la responsabilità e rendete Berna più vivibile.\n\nNella città di Berna, più di 4.500 persone lavorano insieme in cinque directory e più di 80 profili di lavoro. Ci impegniamo con passione e convinzione per le persone che vivono qui, che lavorano qui. Insieme formiamo la comunità e il futuro di questa città – visibile, tangibile, sostenibile. per la nostra città. Per Bern.",
-        "en": "For this position we deliberately waive a letter of motivation. Please submit your current CV and complete certificates and diplomas.\n\nTasks:\n• Responsibility for a group of children aged 6 to 8 years\n\n• Supporting children in leisure activities, paying attention to an appreciative climate in the children’s group\n\n• Maintain dialogue with parents and guardians and addressees of the school\n\n• Target-oriented planning of pedagogical work and constructive cooperation in the team, including team coordination\n\nRequirements\n• Completion of a higher technical school in the field of pedagogy and several years of professional experience with children\n\n• Capable of conflict and enforcement\n\n• Solution-oriented, committed and empathetic personality with a high sense of responsibility\n\n• Clear and appreciative communication\n\n• Professional understanding and dealing with closeness and distance\n\nWe offer:\nFor sense and city life\n With us you change something. You help shape city life, carry responsibility and make Bern more liveable.\n\nIn the city of Bern, more than 4,500 people work together across five directorates and more than 80 job profiles. We are committed with passion and conviction to the people who live here, who work here. Together we shape the community and the future of this city – visible, tangible, sustainable. for our city. For Bern.",
-        "fr": "Pour cette position, nous abandonnons délibérément une lettre de motivation. Veuillez soumettre votre CV actuel et vos certificats et diplômes complets.\n\nTâches :\n• Responsabilité d ' un groupe d ' enfants âgés de 6 à 8 ans\n\n• Soutenir les enfants dans les activités de loisirs, en prêtant attention à un climat d'appréciation dans le groupe des enfants\n\n• Maintenir le dialogue avec les parents, les tuteurs et les destinataires de l ' école\n\n• Planification ciblée du travail pédagogique et coopération constructive au sein de l'équipe, y compris coordination de l'équipe\n\nExigences\n• Achèvement d ' une école technique supérieure dans le domaine de la pédagogie et de plusieurs années d ' expérience professionnelle auprès des enfants\n\n• Capable de conflit et d'exécution\n\n• Personnalité orientée vers la solution, engagée et empathique avec un haut sens des responsabilités\n\n• Communication claire et reconnaissante\n\n• Compréhension professionnelle et traitement de la proximité et de la distance\n\nNous offrons:\nPour le sens et la vie en ville\n Avec nous, tu changes quelque chose. Vous aidez à façonner la vie de la ville, à porter des responsabilités et à rendre Berne plus vivante.\n\nDans la ville de Berne, plus de 4 500 personnes travaillent ensemble dans cinq directions et plus de 80 profils d'emploi. Nous sommes engagés avec passion et conviction envers les gens qui vivent ici, qui travaillent ici. Ensemble, nous façonnons la communauté et l'avenir de cette ville – visible, tangible, durable. pour notre ville. Pour Bern."
+        "it": "Per questa posizione rinunciamo deliberatamente a una lettera di motivazione. Si prega di inviare il CV corrente e certificati e diplomi completi.\n\nCompiti:\n• Responsabilità per un gruppo di bambini dai 6 agli 8 anni\n\n• Sostenere i bambini nelle attività ricreative, prestando attenzione ad un clima apprezzativo nel gruppo dei bambini\n\n• Mantenere il dialogo con genitori e tutori e destinatari della scuola\n\n• Progettazione mirata del lavoro pedagogico e della cooperazione costruttiva nel team, compreso il coordinamento del team\n\nRequisiti\n• Completamento di una scuola tecnica superiore nel campo della pedagogia e diversi anni di esperienza professionale con i bambini\n\n• Capace di conflitto e di applicazione\n\n• personalità orientata alla soluzione, impegnata ed empatica con un elevato senso di responsabilità\n\n• Comunicazione chiara e apprezzata\n\n• Comprensione professionale e gestione della vicinanza e della distanza\n\nOffriamo:\nPer senso e vita della città\nCon noi cambi qualcosa. Aiutate a plasmare la vita della città, assumete la responsabilità e rendete Berna più vivibile.\n\nNella città di Berna, più di 4.500 persone lavorano insieme in cinque directory e più di 80 profili di lavoro. Ci impegniamo con passione e convinzione per le persone che vivono qui, che lavorano qui. Insieme formiamo la comunità e il futuro di questa città – visibile, tangibile, sostenibile. per la nostra città. Per Bern.",
+        "en": "For this position we deliberately waive a letter of motivation. Please submit your current CV and complete certificates and diplomas.\n\nTasks:\n• Responsibility for a group of children aged 6 to 8 years\n\n• Supporting children in leisure activities, paying attention to an appreciative climate in the children’s group\n\n• Maintain dialogue with parents and guardians and addressees of the school\n\n• Target-oriented planning of pedagogical work and constructive cooperation in the team, including team coordination\n\nRequirements\n• Completion of a higher technical school in the field of pedagogy and several years of professional experience with children\n\n• Capable of conflict and enforcement\n\n• Solution-oriented, committed and empathetic personality with a high sense of responsibility\n\n• Clear and appreciative communication\n\n• Professional understanding and dealing with closeness and distance\n\nWe offer:\nFor sense and city life\nWith us you change something. You help shape city life, carry responsibility and make Bern more liveable.\n\nIn the city of Bern, more than 4,500 people work together across five directorates and more than 80 job profiles. We are committed with passion and conviction to the people who live here, who work here. Together we shape the community and the future of this city – visible, tangible, sustainable. for our city. For Bern.",
+        "de": "Für diese Stelle verzichten wir bewusst auf ein Motivationsschreiben. Bitte reiche deinen aktuellen Lebenslauf sowie deine vollständigen Zeugnisse und Diplome ein.\n\nAufgaben:\n• Verantwortung für eine Kindergruppe im Alter von 6 bis 8 Jahren\n\n• Unterstützung der Kinder bei der Freizeitgestaltung, Achten auf ein wertschätzendes Klima in der Kindergruppe\n\n• Dialog mit Eltern und Erziehungsberechtigten und Adressaten der Schule pflegen\n\n• Zielorientiertes Planen der pädagogischen Arbeit und konstruktive Zusammenarbeit im Team, inklusive Teamkoordination\n\nAnforderungen:\n• Abschluss einer höheren Fachschule aus dem Bereich Pädagogik sowie mehrjährige Berufserfahrung mit Kindern\n\n• Konflikt- und durchsetzungsfähig\n\n• Lösungsorientiert, engagierte und empathische Persönlichkeit mit einem hohen Verantwortungsbewusstsein\n\n• Klare und wertschätzende Kommunikation\n\n• Professionelles Verständnis und Umgang mit Nähe und Distanz\n\nWir bieten:\nFür Sinn & Stadtleben\nBei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+        "fr": "Pour cette position, nous abandonnons délibérément une lettre de motivation. Veuillez soumettre votre CV actuel et vos certificats et diplômes complets.\n\nTâches :\n• Responsabilité d ' un groupe d ' enfants âgés de 6 à 8 ans\n\n• Soutenir les enfants dans les activités de loisirs, en prêtant attention à un climat d'appréciation dans le groupe des enfants\n\n• Maintenir le dialogue avec les parents, les tuteurs et les destinataires de l ' école\n\n• Planification ciblée du travail pédagogique et coopération constructive au sein de l'équipe, y compris coordination de l'équipe\n\nExigences\n• Achèvement d ' une école technique supérieure dans le domaine de la pédagogie et de plusieurs années d ' expérience professionnelle auprès des enfants\n\n• Capable de conflit et d'exécution\n\n• Personnalité orientée vers la solution, engagée et empathique avec un haut sens des responsabilités\n\n• Communication claire et reconnaissante\n\n• Compréhension professionnelle et traitement de la proximité et de la distance\n\nNous offrons:\nPour le sens et la vie en ville\nAvec nous, tu changes quelque chose. Vous aidez à façonner la vie de la ville, à porter des responsabilités et à rendre Berne plus vivante.\n\nDans la ville de Berne, plus de 4 500 personnes travaillent ensemble dans cinq directions et plus de 80 profils d'emploi. Nous sommes engagés avec passion et conviction envers les gens qui vivent ici, qui travaillent ici. Ensemble, nous façonnons la communauté et l'avenir de cette ville – visible, tangible, durable. pour notre ville. Pour Bern."
       },
+      "needsRetranslation": false,
       "location": "Bern",
       "canton": "BE",
       "url": "https://jobs.bern.ch/offene-stellen/betreuungsfachperson-tertiaer/cf36123c-0634-4069-a5fa-94cee4e1fe8b",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:14:45.207Z",
+      "crawledAt": "2026-12-21T10:32:01.120Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2220,9 +2245,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.bern.ch/offene-stellen/betreuungsfachperson-tertiaer/cf36123c-0634-4069-a5fa-94cee4e1fe8b",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-11-06T21:19:36.479Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -2237,9 +2261,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:14:45.207Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T21:19:36.479Z"
+      "validThrough": "2027-02-05T10:32:01.120Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadt-bern-002b898423bd",
@@ -2327,6 +2350,158 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-20T23:14:45.282Z"
+    },
+    {
+      "id": "stadt-bern-0fa05353275a",
+      "slug": "kinder-amp-jugendbetreuer-in-stadt-bern-bern",
+      "slugByLocale": {
+        "de": "kinder-amp-jugendbetreuer-in-stadt-bern-bern",
+        "it": "kinder-amp-jugendbetreuer-in-stadt-bern-bern",
+        "en": "kinder-amp-jugendbetreuer-in-stadt-bern-bern",
+        "fr": "kinder-amp-jugendbetreuer-in-stadt-bern-bern"
+      },
+      "company": "Stadt Bern",
+      "companyKey": "stadt-bern",
+      "companyDomain": "bern.ch",
+      "title": "Kinder- & Jugendbetreuer*in",
+      "titleByLocale": {
+        "de": "Kinder- & Jugendbetreuer*in",
+        "it": "Kinder- & Jugendbetreuer*in",
+        "en": "Kinder- & Jugendbetreuer*in",
+        "fr": "Kinder- & Jugendbetreuer*in"
+      },
+      "description": "In der Ganztagesbasisstufe (GTS) Kirchenfeld-Schosshalde findet Unterricht und Betreuung von zwei Basisstufenklassen unter einem Dach statt. Dich erwartet ein kleines Betreuungsteam, eine lebendige Kindergruppe und eine gute Zusammenarbeit mit den Lehrpersonen. Weitere Informationen zur GTS findest du hier: <a href=\"https://kirchenfeld-schosshalde.ch/schulkreis/informationengts\">Informationen GTS Kirchenfeld-Schosshalde</a><br/><br/>Dein Einsatz beschränkt sich auf die Schulzeit. Während den Schulferien geniesst du ebenfalls freie Tage. <br/><br/>Für diese Stelle verzichten wir bewusst auf ein Motivationsschreiben. Bitte reiche deinen aktuellen Lebenslauf sowie deine vollständigen Zeugnisse und Diplome ein. <br/><br/>Aufgrund der Teamkonstellation freuen wir uns besonders über Bewerbungen von Männern oder männlich gelesenen Personen.\n\nAufgaben:\n• Du hilfst mit, Kinder zwischen 4 und 8 Jahren in einer Ganztagesbasisstufe zu betreuen und unterstützt diese beim Entdecken der Welt\n\n• Du planst in einem kleinen Team Ausflüge und Nachmittagsaktivitäten für die betreute Kindergruppe und führst diese durch\n\n• Du unterstützt die Kinder dabei, das Leben in der Gruppe zu gestalten, Konflikte gewaltfrei zu lösen und wertschätzend miteinander umzugehen\n\n• Du arbeitest konstruktiv und wertschätzend im Betreuungsteam mit\n\nAnforderungen:\n• Du hast Freude an der Arbeit mit Kindern in einem lebhaften Umfeld und kannst schnell eine Beziehung zu ihnen aufbauen\n\n• Du bist zuverlässig, belastbar, und arbeitest gerne im Team\n\n• Du kommunizierst klar und wertschätzend\n\n• Du gehst mit Nähe und Distanz professionell um\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+      "descriptionByLocale": {
+        "de": "In der Ganztagesbasisstufe (GTS) Kirchenfeld-Schosshalde findet Unterricht und Betreuung von zwei Basisstufenklassen unter einem Dach statt. Dich erwartet ein kleines Betreuungsteam, eine lebendige Kindergruppe und eine gute Zusammenarbeit mit den Lehrpersonen. Weitere Informationen zur GTS findest du hier: <a href=\"https://kirchenfeld-schosshalde.ch/schulkreis/informationengts\">Informationen GTS Kirchenfeld-Schosshalde</a><br/><br/>Dein Einsatz beschränkt sich auf die Schulzeit. Während den Schulferien geniesst du ebenfalls freie Tage. <br/><br/>Für diese Stelle verzichten wir bewusst auf ein Motivationsschreiben. Bitte reiche deinen aktuellen Lebenslauf sowie deine vollständigen Zeugnisse und Diplome ein. <br/><br/>Aufgrund der Teamkonstellation freuen wir uns besonders über Bewerbungen von Männern oder männlich gelesenen Personen.\n\nAufgaben:\n• Du hilfst mit, Kinder zwischen 4 und 8 Jahren in einer Ganztagesbasisstufe zu betreuen und unterstützt diese beim Entdecken der Welt\n\n• Du planst in einem kleinen Team Ausflüge und Nachmittagsaktivitäten für die betreute Kindergruppe und führst diese durch\n\n• Du unterstützt die Kinder dabei, das Leben in der Gruppe zu gestalten, Konflikte gewaltfrei zu lösen und wertschätzend miteinander umzugehen\n\n• Du arbeitest konstruktiv und wertschätzend im Betreuungsteam mit\n\nAnforderungen:\n• Du hast Freude an der Arbeit mit Kindern in einem lebhaften Umfeld und kannst schnell eine Beziehung zu ihnen aufbauen\n\n• Du bist zuverlässig, belastbar, und arbeitest gerne im Team\n\n• Du kommunizierst klar und wertschätzend\n\n• Du gehst mit Nähe und Distanz professionell um\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+        "it": "In der Ganztagesbasisstufe (GTS) Kirchenfeld-Schosshalde findet Unterricht und Betreuung von zwei Basisstufenklassen unter einem Dach statt. Dich erwartet ein kleines Betreuungsteam, eine lebendige Kindergruppe und eine gute Zusammenarbeit mit den Lehrpersonen. Weitere Informationen zur GTS findest du hier: <a href=\"https://kirchenfeld-schosshalde.ch/schulkreis/informationengts\">Informationen GTS Kirchenfeld-Schosshalde</a><br/><br/>Dein Einsatz beschränkt sich auf die Schulzeit. Während den Schulferien geniesst du ebenfalls freie Tage. <br/><br/>Für diese Stelle verzichten wir bewusst auf ein Motivationsschreiben. Bitte reiche deinen aktuellen Lebenslauf sowie deine vollständigen Zeugnisse und Diplome ein. <br/><br/>Aufgrund der Teamkonstellation freuen wir uns besonders über Bewerbungen von Männern oder männlich gelesenen Personen.\n\nAufgaben:\n• Du hilfst mit, Kinder zwischen 4 und 8 Jahren in einer Ganztagesbasisstufe zu betreuen und unterstützt diese beim Entdecken der Welt\n\n• Du planst in einem kleinen Team Ausflüge und Nachmittagsaktivitäten für die betreute Kindergruppe und führst diese durch\n\n• Du unterstützt die Kinder dabei, das Leben in der Gruppe zu gestalten, Konflikte gewaltfrei zu lösen und wertschätzend miteinander umzugehen\n\n• Du arbeitest konstruktiv und wertschätzend im Betreuungsteam mit\n\nAnforderungen:\n• Du hast Freude an der Arbeit mit Kindern in einem lebhaften Umfeld und kannst schnell eine Beziehung zu ihnen aufbauen\n\n• Du bist zuverlässig, belastbar, und arbeitest gerne im Team\n\n• Du kommunizierst klar und wertschätzend\n\n• Du gehst mit Nähe und Distanz professionell um\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+        "en": "In der Ganztagesbasisstufe (GTS) Kirchenfeld-Schosshalde findet Unterricht und Betreuung von zwei Basisstufenklassen unter einem Dach statt. Dich erwartet ein kleines Betreuungsteam, eine lebendige Kindergruppe und eine gute Zusammenarbeit mit den Lehrpersonen. Weitere Informationen zur GTS findest du hier: <a href=\"https://kirchenfeld-schosshalde.ch/schulkreis/informationengts\">Informationen GTS Kirchenfeld-Schosshalde</a><br/><br/>Dein Einsatz beschränkt sich auf die Schulzeit. Während den Schulferien geniesst du ebenfalls freie Tage. <br/><br/>Für diese Stelle verzichten wir bewusst auf ein Motivationsschreiben. Bitte reiche deinen aktuellen Lebenslauf sowie deine vollständigen Zeugnisse und Diplome ein. <br/><br/>Aufgrund der Teamkonstellation freuen wir uns besonders über Bewerbungen von Männern oder männlich gelesenen Personen.\n\nAufgaben:\n• Du hilfst mit, Kinder zwischen 4 und 8 Jahren in einer Ganztagesbasisstufe zu betreuen und unterstützt diese beim Entdecken der Welt\n\n• Du planst in einem kleinen Team Ausflüge und Nachmittagsaktivitäten für die betreute Kindergruppe und führst diese durch\n\n• Du unterstützt die Kinder dabei, das Leben in der Gruppe zu gestalten, Konflikte gewaltfrei zu lösen und wertschätzend miteinander umzugehen\n\n• Du arbeitest konstruktiv und wertschätzend im Betreuungsteam mit\n\nAnforderungen:\n• Du hast Freude an der Arbeit mit Kindern in einem lebhaften Umfeld und kannst schnell eine Beziehung zu ihnen aufbauen\n\n• Du bist zuverlässig, belastbar, und arbeitest gerne im Team\n\n• Du kommunizierst klar und wertschätzend\n\n• Du gehst mit Nähe und Distanz professionell um\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+        "fr": "In der Ganztagesbasisstufe (GTS) Kirchenfeld-Schosshalde findet Unterricht und Betreuung von zwei Basisstufenklassen unter einem Dach statt. Dich erwartet ein kleines Betreuungsteam, eine lebendige Kindergruppe und eine gute Zusammenarbeit mit den Lehrpersonen. Weitere Informationen zur GTS findest du hier: <a href=\"https://kirchenfeld-schosshalde.ch/schulkreis/informationengts\">Informationen GTS Kirchenfeld-Schosshalde</a><br/><br/>Dein Einsatz beschränkt sich auf die Schulzeit. Während den Schulferien geniesst du ebenfalls freie Tage. <br/><br/>Für diese Stelle verzichten wir bewusst auf ein Motivationsschreiben. Bitte reiche deinen aktuellen Lebenslauf sowie deine vollständigen Zeugnisse und Diplome ein. <br/><br/>Aufgrund der Teamkonstellation freuen wir uns besonders über Bewerbungen von Männern oder männlich gelesenen Personen.\n\nAufgaben:\n• Du hilfst mit, Kinder zwischen 4 und 8 Jahren in einer Ganztagesbasisstufe zu betreuen und unterstützt diese beim Entdecken der Welt\n\n• Du planst in einem kleinen Team Ausflüge und Nachmittagsaktivitäten für die betreute Kindergruppe und führst diese durch\n\n• Du unterstützt die Kinder dabei, das Leben in der Gruppe zu gestalten, Konflikte gewaltfrei zu lösen und wertschätzend miteinander umzugehen\n\n• Du arbeitest konstruktiv und wertschätzend im Betreuungsteam mit\n\nAnforderungen:\n• Du hast Freude an der Arbeit mit Kindern in einem lebhaften Umfeld und kannst schnell eine Beziehung zu ihnen aufbauen\n\n• Du bist zuverlässig, belastbar, und arbeitest gerne im Team\n\n• Du kommunizierst klar und wertschätzend\n\n• Du gehst mit Nähe und Distanz professionell um\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern."
+      },
+      "needsRetranslation": true,
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://jobs.bern.ch/offene-stellen/kinder-jugendbetreuer-in/24e29ae7-95f1-4040-ac59-a8a71ec4feb6",
+      "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-21T10:32:01.114Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "streetAddress": "Mülinenstrasse 6",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Amministrazione Pubblica",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.bern.ch/offene-stellen/kinder-jugendbetreuer-in/24e29ae7-95f1-4040-ac59-a8a71ec4feb6",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 85000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-05T10:32:01.114Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-06T21:19:36.498Z"
+    },
+    {
+      "id": "stadt-bern-799a036dd5e8",
+      "slug": "projektleiter-in-verkehrsplanung-stadt-bern",
+      "slugByLocale": {
+        "de": "projektleiter-in-verkehrsplanung-stadt-bern-bern",
+        "it": "projektleiter-in-verkehrsplanung-stadt-bern",
+        "en": "projektleiter-in-verkehrsplanung-stadt-bern-bern",
+        "fr": "projektleiter-in-verkehrsplanung-stadt-bern-bern"
+      },
+      "company": "Stadt Bern",
+      "companyKey": "stadt-bern",
+      "companyDomain": "bern.ch",
+      "title": "Projektleiter*in Verkehrsplanung",
+      "titleByLocale": {
+        "de": "Projektleiter*in Verkehrsplanung",
+        "it": "Projektleiter*in Verkehrsplanung",
+        "en": "Projektleiter*in Verkehrsplanung",
+        "fr": "Projektleiter*in Verkehrsplanung"
+      },
+      "description": "Mit innovativen Ideen, durchdachten Verkehrskonzepten und dem Einbezug der Bevölkerung schaffen wir sichere und lebenswerte Strassenräume.<br/>Möchtest du deine Fachkompetenz einbringen und die Zukunft der Mobilität in Bern aktiv mitgestalten? Dann freuen wir uns auf deine Bewerbung bis zum 11. Januar 2027.\n\nAufgaben:\n• Leiten von Projekten zur Erarbeitung von Vorstudien im Strassenraum\n\n• Planen und Durchführen von Partizipationsanlässen mit der Bevölkerung\n\n• Entwickeln von Massnahmen zur Verbesserung der Verkehrssicherheit\n\n• Fachliches Begleiten von Projekten und Vertreten verkehrsplanerischer Anliegen\n\nAnforderungen:\n• Hochschulabschluss in Verkehrs- oder Raumplanung oder einer verwandten Fachrichtung\n\n• Fundierte Fachkenntnisse und mehrjährige Berufserfahrung in der Verkehrsplanung\n\n• Ausgewiesene Erfahrung in der Leitung und Steuerung komplexer Projekte\n\n• Hohe Belastbarkeit und Durchsetzungsvermögen\n\n• Kommunikations-, und Moderationsgeschick sowie Teamfähigkeit\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+      "descriptionByLocale": {
+        "de": "Mit innovativen Ideen, durchdachten Verkehrskonzepten und dem Einbezug der Bevölkerung schaffen wir sichere und lebenswerte Strassenräume.<br/>Möchtest du deine Fachkompetenz einbringen und die Zukunft der Mobilität in Bern aktiv mitgestalten? Dann freuen wir uns auf deine Bewerbung bis zum 11. Januar 2027.\n\nAufgaben:\n• Leiten von Projekten zur Erarbeitung von Vorstudien im Strassenraum\n\n• Planen und Durchführen von Partizipationsanlässen mit der Bevölkerung\n\n• Entwickeln von Massnahmen zur Verbesserung der Verkehrssicherheit\n\n• Fachliches Begleiten von Projekten und Vertreten verkehrsplanerischer Anliegen\n\nAnforderungen:\n• Hochschulabschluss in Verkehrs- oder Raumplanung oder einer verwandten Fachrichtung\n\n• Fundierte Fachkenntnisse und mehrjährige Berufserfahrung in der Verkehrsplanung\n\n• Ausgewiesene Erfahrung in der Leitung und Steuerung komplexer Projekte\n\n• Hohe Belastbarkeit und Durchsetzungsvermögen\n\n• Kommunikations-, und Moderationsgeschick sowie Teamfähigkeit\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+        "it": "Mit innovativen Ideen, durchdachten Verkehrskonzepten und dem Einbezug der Bevölkerung schaffen wir sichere und lebenswerte Strassenräume.<br/>Möchtest du deine Fachkompetenz einbringen und die Zukunft der Mobilität in Bern aktiv mitgestalten? Dann freuen wir uns auf deine Bewerbung bis zum 11. Januar 2027.\n\nAufgaben:\n• Leiten von Projekten zur Erarbeitung von Vorstudien im Strassenraum\n\n• Planen und Durchführen von Partizipationsanlässen mit der Bevölkerung\n\n• Entwickeln von Massnahmen zur Verbesserung der Verkehrssicherheit\n\n• Fachliches Begleiten von Projekten und Vertreten verkehrsplanerischer Anliegen\n\nAnforderungen:\n• Hochschulabschluss in Verkehrs- oder Raumplanung oder einer verwandten Fachrichtung\n\n• Fundierte Fachkenntnisse und mehrjährige Berufserfahrung in der Verkehrsplanung\n\n• Ausgewiesene Erfahrung in der Leitung und Steuerung komplexer Projekte\n\n• Hohe Belastbarkeit und Durchsetzungsvermögen\n\n• Kommunikations-, und Moderationsgeschick sowie Teamfähigkeit\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+        "en": "Mit innovativen Ideen, durchdachten Verkehrskonzepten und dem Einbezug der Bevölkerung schaffen wir sichere und lebenswerte Strassenräume.<br/>Möchtest du deine Fachkompetenz einbringen und die Zukunft der Mobilität in Bern aktiv mitgestalten? Dann freuen wir uns auf deine Bewerbung bis zum 11. Januar 2027.\n\nAufgaben:\n• Leiten von Projekten zur Erarbeitung von Vorstudien im Strassenraum\n\n• Planen und Durchführen von Partizipationsanlässen mit der Bevölkerung\n\n• Entwickeln von Massnahmen zur Verbesserung der Verkehrssicherheit\n\n• Fachliches Begleiten von Projekten und Vertreten verkehrsplanerischer Anliegen\n\nAnforderungen:\n• Hochschulabschluss in Verkehrs- oder Raumplanung oder einer verwandten Fachrichtung\n\n• Fundierte Fachkenntnisse und mehrjährige Berufserfahrung in der Verkehrsplanung\n\n• Ausgewiesene Erfahrung in der Leitung und Steuerung komplexer Projekte\n\n• Hohe Belastbarkeit und Durchsetzungsvermögen\n\n• Kommunikations-, und Moderationsgeschick sowie Teamfähigkeit\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+        "fr": "Mit innovativen Ideen, durchdachten Verkehrskonzepten und dem Einbezug der Bevölkerung schaffen wir sichere und lebenswerte Strassenräume.<br/>Möchtest du deine Fachkompetenz einbringen und die Zukunft der Mobilität in Bern aktiv mitgestalten? Dann freuen wir uns auf deine Bewerbung bis zum 11. Januar 2027.\n\nAufgaben:\n• Leiten von Projekten zur Erarbeitung von Vorstudien im Strassenraum\n\n• Planen und Durchführen von Partizipationsanlässen mit der Bevölkerung\n\n• Entwickeln von Massnahmen zur Verbesserung der Verkehrssicherheit\n\n• Fachliches Begleiten von Projekten und Vertreten verkehrsplanerischer Anliegen\n\nAnforderungen:\n• Hochschulabschluss in Verkehrs- oder Raumplanung oder einer verwandten Fachrichtung\n\n• Fundierte Fachkenntnisse und mehrjährige Berufserfahrung in der Verkehrsplanung\n\n• Ausgewiesene Erfahrung in der Leitung und Steuerung komplexer Projekte\n\n• Hohe Belastbarkeit und Durchsetzungsvermögen\n\n• Kommunikations-, und Moderationsgeschick sowie Teamfähigkeit\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern."
+      },
+      "needsRetranslation": true,
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://jobs.bern.ch/offene-stellen/projektleiter-in-verkehrsplanung/5ba96523-4a36-4e1d-b621-2d5d76755242",
+      "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-21T10:32:01.098Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "streetAddress": "Predigergasse 12",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Amministrazione Pubblica",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.bern.ch/offene-stellen/projektleiter-in-verkehrsplanung/5ba96523-4a36-4e1d-b621-2d5d76755242",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "projektleiter-in-verkehrsplanung-stadt-bern-bern"
+        ]
+      },
+      "previousSlugs": [
+        "projektleiter-in-verkehrsplanung-stadt-bern-bern"
+      ],
+      "salaryMin": 85000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-21T10:32:01.098Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-21T10:32:01.098Z"
     }
   ]
 }

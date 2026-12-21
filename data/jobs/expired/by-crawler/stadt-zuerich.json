@@ -83040,20 +83040,28 @@
         "health-professional-stadt-zurich-zurich",
         "fachperson-gesundheit-stadt-zuerich-zurigo-49740",
         "professionnels-de-la-sante-stadt-zurich-zurich",
-        "fachperson-gesundheit-standort-herzogenmuhle-stadt-zuerich-zurigo-51533"
+        "fachperson-gesundheit-standort-herzogenmuhle-stadt-zuerich-zurigo-51533",
+        "health-specialist-site-herzogenmuhle-stadt-zurich-zurich",
+        "specialiste-de-la-sante-site-herzogenmuhle-stadt-zurich-zurich"
       ],
       "en": [
         "health-specialist-doldertal-site-stadt-zurich-zurich",
         "fachperson-gesundheit-standort-herzogenmuhle-stadt-zuerich-zurigo-51533",
+        "health-specialist-site-herzogenmuhle-stadt-zurich-zurich-83fb1aee",
+        "specialiste-de-la-sante-site-herzogenmuhle-stadt-zurich-zurich",
         "health-specialist-site-herzogenmuhle-stadt-zurich-zurich"
       ],
       "de": [
         "fachperson-gesundheit-standort-doldertal-stadt-zuerich-zurigo-51001",
-        "fachperson-gesundheit-standort-herzogenmuhle-stadt-zurich-zurich"
+        "fachperson-gesundheit-standort-herzogenmuhle-stadt-zurich-zurich",
+        "health-specialist-site-herzogenmuhle-stadt-zurich-zurich",
+        "specialiste-de-la-sante-site-herzogenmuhle-stadt-zurich-zurich"
       ],
       "fr": [
         "specialiste-de-la-sante-site-doldertal-stadt-zurich-zurich",
         "fachperson-gesundheit-standort-herzogenmuhle-stadt-zuerich-zurigo-51533",
+        "specialiste-de-la-sante-site-herzogenmuhle-stadt-zurich-zurich-9682679b",
+        "health-specialist-site-herzogenmuhle-stadt-zurich-zurich",
         "specialiste-de-la-sante-site-herzogenmuhle-stadt-zurich-zurich"
       ]
     },
@@ -101934,16 +101942,23 @@
     "slugByLocale": {
       "it": "junior-immobilienbewirtschafter-in-con-verantwortung-per-einzelne-liegenschaften-stadt-zurich",
       "en": "junior-property-manager-with-responsibility-for-individual-properties-stadt-zurich-zurich",
-      "de": "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt",
+      "de": "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt-a77ec240",
       "fr": "directeur-de-propriete-junior-responsable-des-biens-individuels-stadt-zurich-zurich"
     },
     "sector": "Amministrazione Pubblica",
     "expiredAt": "2026-09-22T00:19:21.352Z",
-    "previousSlugs": [
-      "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt-a77ec240",
+        "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt"
+      ],
+      "en": [
+        "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt"
+      ],
+      "de": [
+        "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt-a77ec240"
+      ],
+      "fr": [
         "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt"
       ]
     },
@@ -101958,9 +101973,15 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt": "ZH"
+        "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt-a77ec240": "ZH"
+      },
+      "de": {
+        "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt-a77ec240": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt"
+    ]
   },
   {
     "slug": "leader-in-elettrici-e-meccanica-stadt-zurich-zurich",

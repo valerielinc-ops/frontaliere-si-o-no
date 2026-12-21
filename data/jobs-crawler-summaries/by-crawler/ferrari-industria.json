@@ -1,7 +1,7 @@
 {
   "key": "ferrari-industria",
   "label": "Ferrari Industria",
-  "generatedAt": "2026-12-20T22:59:29.350Z",
+  "generatedAt": "2026-12-21T09:56:42.849Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -13,16 +13,19 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
+  "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 21368,
-  "avgDurationMs": 21368,
+  "unchangedCount": 1,
+  "durationMs": 63044,
+  "avgDurationMs": 63044,
   "durationHistory": [
-    21368
+    63044
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "ferrari-industria-ec8c83a912c7fc8f",
       "slug": "venditore-consulente-commerciale-ferrari-industria-ticino",
@@ -39,12 +42,12 @@
       "applyUrl": "https://www.ferrari-industria.ch/it/lavora-con-noi/?jobid=5b5856345b093f9c#:~:text=Venditore%20%2F%20Consulente%20commerciale",
       "source": "ferrari-industria-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T22:59:19.575Z",
+      "crawledAt": "2026-12-21T09:55:50.667Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:59:19.575Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-21T09:55:50.667Z",
+      "firstSeenAt": "2026-12-20T22:59:19.575Z",
       "category": "sales",
       "experienceLevel": "junior",
       "salaryMin": 59000,
@@ -57,18 +60,14 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T22:59:19.575Z",
-      "_qualityScore": 84,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

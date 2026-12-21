@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-20T11:25:58.311Z",
+  "assembledAt": "2026-12-21T13:51:15.894Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -156839,7 +156839,6 @@
       },
       "startDate": "2027-03-18",
       "endDate": "2027-03-18",
-      "startTime": "20:00",
       "category": "Event",
       "venue": "Davos",
       "comune": "Davos",
@@ -156852,6 +156851,16 @@
         "lng": 9.8223277
       },
       "recurring": false,
+      "performer": [
+        {
+          "@type": "PerformingGroup",
+          "name": "Secondhand Orchestra"
+        },
+        {
+          "@type": "PerformingGroup",
+          "name": "Als Duo"
+        }
+      ],
       "sourceDescriptionHash": "b0b6a8c8a4777e137252d95bf988eb280f5ea41d07005786d586da1e92499ded"
     },
     {
@@ -269848,7 +269857,6 @@
       },
       "startDate": "2027-03-10",
       "endDate": "2027-03-10",
-      "startTime": "20:15",
       "category": "Event",
       "venue": "Chur",
       "comune": "Chur",
@@ -269861,15 +269869,6 @@
         "lng": 9.5338369
       },
       "recurring": false,
-      "organizer": {
-        "@type": "Organization",
-        "name": "MySwitzerland",
-        "url": "https://www.myswitzerland.com/en/"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Chur"
-      },
       "sourceDescriptionHash": "0bfe88811f74ed7d98fcc7a28198b7eeb6c471beb243f0969d5c45c4c7dacd48"
     },
     {
@@ -291312,6 +291311,484 @@
       },
       "recurring": true,
       "sourceDescriptionHash": "263a9a361803ea2aa6c4ab235030adec0a18e9a1f604daa5a0db78ba98081b8e"
+    },
+    {
+      "id": "myswitzerland:472fd9916b9b428ebaad52f6f34aefcd",
+      "title": "Yoga Flow & Relax",
+      "titleByLocale": {
+        "it": "Yoga Flow & Relax",
+        "en": "Yoga Flow & Relax",
+        "de": "Yoga Flow & Relax",
+        "fr": "Yoga Flow & Relax"
+      },
+      "startDate": "2026-12-10",
+      "endDate": "2027-04-29",
+      "category": "Event",
+      "venue": "Zermatt",
+      "comune": "Zermatt",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/yoga-flow-relax/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.01897,
+        "lng": 7.74648
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "73f347937adeb8c85c88578a2ef62dc67196d91b57a7e4dd2bab3b3a3d97a521"
+    },
+    {
+      "id": "myswitzerland:449f907aa4324a9b8d73f165e5182d35",
+      "title": "Sicily",
+      "titleByLocale": {
+        "it": "Sicily",
+        "en": "Sicily",
+        "de": "Sizilien",
+        "fr": "Sicilia"
+      },
+      "startDate": "2027-04-16",
+      "endDate": "2027-04-18",
+      "category": "Event",
+      "venue": "Sierre",
+      "comune": "Sierre",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/sicilia-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2856142,
+        "lng": 7.5296657
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "d1bc18d85c2415e2adc206989369f8d2e11300c3f6a913dbebc78cd59ac6290b"
+    },
+    {
+      "id": "myswitzerland:44296d5cd4254e879959357837a20ea6",
+      "title": "Winter Hollywood",
+      "titleByLocale": {
+        "it": "Winter Hollywood",
+        "en": "Winter Hollywood",
+        "de": "Winter Hollywood",
+        "fr": "Winter Hollywood"
+      },
+      "startDate": "2027-01-16",
+      "endDate": "2027-01-16",
+      "category": "Event",
+      "venue": "Zug",
+      "comune": "Zug",
+      "canton": "ZG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/winter-hollywood/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1822201,
+        "lng": 8.5207712
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4f1dabd92808445c4f4e2eda8dba6003cb310d9b48874ead384a3aedcedee3c7"
+    },
+    {
+      "id": "myswitzerland:433ac88b285c4b7e8c42888e93bcd588",
+      "title": "Hormon Balance Yoga",
+      "titleByLocale": {
+        "it": "Hormon Balance Yoga",
+        "en": "Hormon Balance Yoga",
+        "de": "Hormon Balance Yoga",
+        "fr": "Hormon Balance Yoga"
+      },
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-21",
+      "category": "Event",
+      "venue": "Zermatt",
+      "comune": "Zermatt",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/hormon-balance-yoga/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.01897,
+        "lng": 7.74648
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "589a84080645b466196b81fd1f76151c31056c086b64329a059dbcacbaa29250"
+    },
+    {
+      "id": "myswitzerland:42fd7b2c2dbd420da16f3d852cbe35b1",
+      "title": "Performance-Installation",
+      "titleByLocale": {
+        "it": "Performance-Installation",
+        "en": "Performance-Installation",
+        "de": "Performance-Installation",
+        "fr": "Performance-Installation"
+      },
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-26",
+      "category": "Event",
+      "venue": "Bellwald",
+      "comune": "Bellwald",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/performance-installation/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.423609,
+        "lng": 8.1603431
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8bee662a254f72c7380c50ac1a1e2bb9166ff69291548a3853dbc78fb269744d"
+    },
+    {
+      "id": "myswitzerland:42d326b1312d49738bf9f1d633eed5a1",
+      "title": "Sextuor Wanderer der Mailänder Scala",
+      "titleByLocale": {
+        "it": "Sextuor Wanderer der Mailänder Scala",
+        "en": "Sextuor Wanderer der Mailänder Scala",
+        "de": "Sextuor Wanderer der Mailänder Scala",
+        "fr": "Sextuor Wanderer de la Scala de Milan"
+      },
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "category": "Event",
+      "venue": "Biel",
+      "comune": "Biel/Bienne",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/sextuor-wanderer-der-mailaender-scala/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1402755,
+        "lng": 7.2418349
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Sextetts Wanderer"
+      },
+      "sourceDescriptionHash": "149f330fa830422bf2dc235df0f2ee9ba763bfb534fef0222c00bb6837797d6b"
+    },
+    {
+      "id": "myswitzerland:4275a3cdc45543a5a2f9001d40a81010",
+      "title": "Fröschäfriitig Niederurnen – Preismaskenball",
+      "titleByLocale": {
+        "it": "Fröschäfriitig Niederurnen – Preismaskenball",
+        "en": "Fröschäfriitig Niederurnen – Preismaskenball",
+        "de": "Fröschäfriitig Niederurnen – Preismaskenball",
+        "fr": "Fröschäfriitig Niederurnen – Preismaskenball"
+      },
+      "startDate": "2027-02-12",
+      "endDate": "2027-02-12",
+      "category": "Event",
+      "venue": "Niederurnen",
+      "comune": "Glarus Nord",
+      "canton": "GL",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/froeschaefriitig-niederurnen-preismaskenball/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1264569,
+        "lng": 9.0529063
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Guggen"
+        },
+        {
+          "name": "Foodstand"
+        }
+      ],
+      "sourceDescriptionHash": "b58c6a9cdaeabf5c943f70a4059e4c780a7944222e0ecd65aea6855992bd6037"
+    },
+    {
+      "id": "myswitzerland:425847ffb09e47d1ac7cb5a2f8acab59",
+      "title": "Thomas Scheytt - Piano Solo",
+      "titleByLocale": {
+        "it": "Thomas Scheytt - Piano Solo",
+        "en": "Thomas Scheytt - Piano Solo",
+        "de": "Thomas Scheytt - Piano Solo",
+        "fr": "Thomas Scheytt - Piano Solo"
+      },
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-26",
+      "category": "Event",
+      "venue": "Basel",
+      "comune": "Basel",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/thomas-scheytt-piano-solo/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5517281,
+        "lng": 7.578211
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Können"
+        },
+        {
+          "name": "Blues"
+        }
+      ],
+      "sourceDescriptionHash": "a24a5b4a0b9205edb502b71a438db99554e83f79a16bc5f21054e57398d0ac7f"
+    },
+    {
+      "id": "myswitzerland:41df2d9b9699440291bc673bc8445441",
+      "title": "Volkstümliche Unterhaltung und Demaskierung",
+      "titleByLocale": {
+        "it": "Volkstümliche Unterhaltung und Demaskierung",
+        "en": "Volkstümliche Unterhaltung und Demaskierung",
+        "de": "Volkstümliche Unterhaltung und Demaskierung",
+        "fr": "Volkstümliche Unterhaltung und Demaskierung"
+      },
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "category": "Event",
+      "venue": "Habkern",
+      "comune": "Habkern",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/volkstuemliche-unterhaltung-und-demaskierung/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.729035,
+        "lng": 7.863688
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ca27f05020b6804cf64908ebb7e304ea26dfab211bab034dd46f0f45cc580ddc"
+    },
+    {
+      "id": "myswitzerland:41afcac821c2486eba0c22556ae89be4",
+      "title": "Music Lottery Match in the Congress Hall",
+      "titleByLocale": {
+        "it": "Music Lottery Match in the Congress Hall",
+        "en": "Music Lottery Match in the Congress Hall",
+        "de": "Musig-Lottomatch im Kongress-Saal",
+        "fr": "Match de loto musical dans la salle des congrès"
+      },
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-23",
+      "category": "Event",
+      "venue": "Grindelwald",
+      "comune": "Grindelwald",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/music-lottery-match-in-the-congress-hall/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.6241092,
+        "lng": 8.0433477
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "bad75a0b2dbbb3f240d74bc8276aa880faf683477e7b8e04a94f47139774a638"
+    },
+    {
+      "id": "myswitzerland:408e7a79f66b4bc2891fb831a721bf72",
+      "title": "Das Hohelied - eine poetische Klangreise",
+      "titleByLocale": {
+        "it": "Das Hohelied - eine poetische Klangreise",
+        "en": "Das Hohelied - eine poetische Klangreise",
+        "de": "Das Hohelied - eine poetische Klangreise",
+        "fr": "Das Hohelied - eine poetische Klangreise"
+      },
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-09",
+      "category": "Event",
+      "venue": "Malans",
+      "comune": "Malans",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/das-hohelied-eine-poetische-klangreise/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.982434,
+        "lng": 9.576624
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "551a0498690227a0c4da19d5101c2fd0289ce8850a0167c1fe320d6eaec6b869"
+    },
+    {
+      "id": "myswitzerland:40647075e2ba45a484688473a0cc119a",
+      "title": "Happy Ribs Day in the Revier",
+      "titleByLocale": {
+        "it": "Happy Ribs Day in the Revier",
+        "en": "Happy Ribs Day in the Revier",
+        "de": "Happy Ribs Day im Revier",
+        "fr": "Happy Ribs Day in the Revier"
+      },
+      "startDate": "2026-12-09",
+      "endDate": "2027-04-05",
+      "category": "Event",
+      "venue": "Lenzerheide",
+      "comune": "Vaz/Obervaz",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/happy-ribs-day-in-the-revier/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7409706,
+        "lng": 9.555747
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "a8bbb14b1ab4b0b4a642ca3576c4dea17525e6cbfaa27e36725d901ed9f8c3ec"
+    },
+    {
+      "id": "myswitzerland:3fcc0fcadb6d4f6eaf3d1e56aec366bf",
+      "title": "Stand-up Comedy with 7 comedians",
+      "titleByLocale": {
+        "it": "Stand-up Comedy with 7 comedians",
+        "en": "Stand-up Comedy with 7 comedians",
+        "de": "Stand-up-Comedy mit 7 Comedians",
+        "fr": "Stand-up Comedy avec 7 humoristes"
+      },
+      "startDate": "2027-01-15",
+      "endDate": "2027-01-15",
+      "category": "Event",
+      "venue": "Vevey",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/stand-up-comedy-with-7-comedians/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4608913,
+        "lng": 6.8411715
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "34765a5282467c79e1b690bf293be756f22fb7b32f89c54dcd0ecc9f9d93f9ca"
+    },
+    {
+      "id": "myswitzerland:3f62ea62d90745118f5f54dabd617223",
+      "title": "Chessu XMAS",
+      "titleByLocale": {
+        "it": "Chessu XMAS",
+        "en": "Chessu XMAS",
+        "de": "Chessu XMAS",
+        "fr": "Coupole XMAS"
+      },
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
+      "startTime": "20:00",
+      "category": "Event",
+      "venue": "Biel",
+      "comune": "Biel/Bienne",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/chessu-xmas/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1359849,
+        "lng": 7.2499741
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "0120e3f3b912bf6b5b5f4cff236cbe95db4297dcef976de3fe3fb7e4f9be2507"
+    },
+    {
+      "id": "myswitzerland:3ec102907bc54916861c844cd150beac",
+      "title": "NGG: Verleihung der NGG-Förderpreise für die besten Maturaarbeiten",
+      "titleByLocale": {
+        "it": "NGG: Verleihung der NGG-Förderpreise für die besten Maturaarbeiten",
+        "en": "NGG: Verleihung der NGG-Förderpreise für die besten Maturaarbeiten",
+        "de": "NGG: Verleihung der NGG-Förderpreise für die besten Maturaarbeiten",
+        "fr": "NGG: Verleihung der NGG-Förderpreise für die besten Maturaarbeiten"
+      },
+      "startDate": "2027-03-17",
+      "endDate": "2027-03-17",
+      "category": "Event",
+      "venue": "Chur",
+      "comune": "Chur",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/ngg-verleihung-der-ngg-foerderpreise-fuer-die-besten-maturaarbeiten/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8540815,
+        "lng": 9.5338369
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Kurzpräsentationen der Maturandinnen"
+        },
+        {
+          "name": "Maturanden"
+        }
+      ],
+      "sourceDescriptionHash": "d553bcd8d5b36094f85a5b21f950f8f34c13ac0959017125b181baafc089a238"
+    },
+    {
+      "id": "myswitzerland:3e06b5cbcb5e4b138f13998503d353a7",
+      "title": "ZEUGHAUS-ABENDMARKT – Fest der Möglichkeiten",
+      "titleByLocale": {
+        "it": "ZEUGHAUS-ABENDMARKT – Fest der Möglichkeiten",
+        "en": "ZEUGHAUS-ABENDMARKT – Fest der Möglichkeiten",
+        "de": "ZEUGHAUS-ABENDMARKT – Fest der Möglichkeiten",
+        "fr": "ZEUGHAUS-ABENDMARKT – Fest der Möglichkeiten"
+      },
+      "startDate": "2027-06-19",
+      "endDate": "2027-06-19",
+      "category": "Event",
+      "venue": "Winterthur",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/zeughaus-abendmarkt-fest-der-moeglichkeiten/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.494223,
+        "lng": 8.734179
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c970cb55af61fb333acdac46849e50bfa0639bc5c12294e15fcadbce05e2d923"
+    },
+    {
+      "id": "myswitzerland:3df0cd2e125f435a9845810af83935c1",
+      "title": "Baroque Concert 4 | Hope",
+      "titleByLocale": {
+        "it": "Baroque Concert 4 | Hope",
+        "en": "Baroque Concert 4 | Hope",
+        "de": "Barockkonzert 4 | Hoffnung",
+        "fr": "Concert baroque n° 4 | L'espoir"
+      },
+      "startDate": "2027-07-27",
+      "endDate": "2027-07-27",
+      "category": "Event",
+      "venue": "Ernen",
+      "comune": "Ernen",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/baroque-concert-4-resilience-and-hope/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.3983342,
+        "lng": 8.1440891
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8c459e101e3920c556560164a23e18a665df0b82f5b1e19273b7a4822ddea141"
+    },
+    {
+      "id": "myswitzerland:3d976993adc24b4f9ef88340ed6472b2",
+      "title": "UNICO by Alte Taverne Fondue Stübli",
+      "titleByLocale": {
+        "it": "UNICO by Alte Taverne Fondue Stübli",
+        "en": "UNICO by Alte Taverne Fondue Stübli",
+        "de": "UNICO Fondue Stübli – Käsefondue in Adelboden",
+        "fr": "UNICO by Alte Taverne Fondue Stübli"
+      },
+      "startDate": "2026-12-14",
+      "endDate": "2027-03-31",
+      "category": "Event",
+      "venue": "Adelboden",
+      "comune": "Adelboden",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/unico-by-alte-taverne-fondue-stuebli/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4900722,
+        "lng": 7.5569071
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "8b63c77e077e2e8d66657e0e450b9d6f8620a7a7d31e0b00dc0b9a47598f15e8"
     }
   ]
 }

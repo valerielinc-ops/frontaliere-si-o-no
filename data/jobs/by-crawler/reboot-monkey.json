@@ -1,7 +1,7 @@
 {
   "crawlerKey": "reboot-monkey",
-  "assembledAt": "2026-12-20T21:39:06.855Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T10:13:00.937Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "reboot-monkey-3a9640da6a6f",
@@ -34,7 +34,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-rumlang-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:38:44.403Z",
+      "crawledAt": "2026-12-21T10:12:46.723Z",
       "addressLocality": "Rümlang",
       "addressCountry": "CH",
       "country": "CH",
@@ -134,7 +134,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Rümlang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:38:44.403Z",
+      "validThrough": "2027-01-20T10:12:46.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -168,7 +168,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-zurich-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:38:39.781Z",
+      "crawledAt": "2026-12-21T10:12:42.277Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -275,7 +275,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:38:39.781Z",
+      "validThrough": "2027-01-20T10:12:42.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +309,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-lupfig-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:38:35.772Z",
+      "crawledAt": "2026-12-21T10:12:41.676Z",
       "addressLocality": "Lupfig",
       "addressCountry": "CH",
       "country": "CH",
@@ -410,7 +410,7 @@
       "addressRegion": "AG",
       "streetAddress": "Lupfig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:38:35.772Z",
+      "validThrough": "2027-01-20T10:12:41.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -444,7 +444,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-meyrin-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:38:32.047Z",
+      "crawledAt": "2026-12-21T10:12:37.684Z",
       "addressLocality": "Meyrin",
       "addressCountry": "CH",
       "country": "CH",
@@ -547,7 +547,7 @@
       "addressRegion": "GE",
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:38:32.047Z",
+      "validThrough": "2027-01-20T10:12:37.684Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -581,7 +581,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-basel-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:38:31.277Z",
+      "crawledAt": "2026-12-21T10:12:33.783Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -684,7 +684,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:38:31.277Z",
+      "validThrough": "2027-01-20T10:12:33.783Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -718,7 +718,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-avenches-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:38:27.623Z",
+      "crawledAt": "2026-12-21T10:12:29.872Z",
       "addressLocality": "Avenches",
       "addressCountry": "CH",
       "country": "CH",
@@ -826,7 +826,7 @@
       "addressRegion": "VD",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:38:27.623Z",
+      "validThrough": "2027-01-20T10:12:29.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -860,7 +860,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-bielbienne-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:38:23.265Z",
+      "crawledAt": "2026-12-21T10:12:25.468Z",
       "addressLocality": "Biel/Bienne",
       "addressCountry": "CH",
       "country": "CH",
@@ -960,7 +960,7 @@
       "addressRegion": "BE",
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:38:23.265Z",
+      "validThrough": "2027-01-20T10:12:25.468Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -994,7 +994,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-chiasso-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:38:19.029Z",
+      "crawledAt": "2026-12-21T10:12:21.368Z",
       "addressLocality": "Chiasso",
       "addressCountry": "CH",
       "country": "CH",
@@ -1094,7 +1094,7 @@
       "addressRegion": "TI",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:38:19.029Z",
+      "validThrough": "2027-01-20T10:12:21.368Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1128,7 +1128,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-crissier-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:38:15.015Z",
+      "crawledAt": "2026-12-21T10:12:17.149Z",
       "addressLocality": "Crissier",
       "addressCountry": "CH",
       "country": "CH",
@@ -1229,7 +1229,7 @@
       "addressRegion": "VD",
       "streetAddress": "Crissier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:38:15.015Z",
+      "validThrough": "2027-01-20T10:12:17.149Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1263,7 +1263,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-dielsdorf-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:38:10.955Z",
+      "crawledAt": "2026-12-21T10:12:13.086Z",
       "addressLocality": "Dielsdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -1363,7 +1363,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Dielsdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:38:10.955Z",
+      "validThrough": "2027-01-20T10:12:13.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1397,7 +1397,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-dietikon-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:38:06.809Z",
+      "crawledAt": "2026-12-21T10:12:09.194Z",
       "addressLocality": "Dietikon",
       "addressCountry": "CH",
       "country": "CH",
@@ -1469,7 +1469,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Dietikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:38:06.809Z",
+      "validThrough": "2027-01-20T10:12:09.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1503,7 +1503,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-dietlikon-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:38:02.691Z",
+      "crawledAt": "2026-12-21T10:12:05.042Z",
       "addressLocality": "Dietlikon",
       "addressCountry": "CH",
       "country": "CH",
@@ -1606,7 +1606,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:38:02.691Z",
+      "validThrough": "2027-01-20T10:12:05.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1640,7 +1640,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-dudingen-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:58.623Z",
+      "crawledAt": "2026-12-21T10:12:00.954Z",
       "addressLocality": "Düdingen",
       "addressCountry": "CH",
       "country": "CH",
@@ -1730,7 +1730,7 @@
       "addressRegion": "FR",
       "streetAddress": "Düdingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:58.623Z",
+      "validThrough": "2027-01-20T10:12:00.954Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1764,7 +1764,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-emmen-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:54.449Z",
+      "crawledAt": "2026-12-21T10:11:56.969Z",
       "addressLocality": "Emmen",
       "addressCountry": "CH",
       "country": "CH",
@@ -1847,7 +1847,7 @@
       "addressRegion": "LU",
       "streetAddress": "Emmen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:54.449Z",
+      "validThrough": "2027-01-20T10:11:56.969Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1881,7 +1881,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-gais-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:49.806Z",
+      "crawledAt": "2026-12-21T10:11:52.842Z",
       "addressLocality": "Gais",
       "addressCountry": "CH",
       "country": "CH",
@@ -1947,7 +1947,7 @@
       "addressRegion": "AR",
       "streetAddress": "Gais",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:49.806Z",
+      "validThrough": "2027-01-20T10:11:52.842Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1981,7 +1981,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-gland-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:45.095Z",
+      "crawledAt": "2026-12-21T10:11:48.637Z",
       "addressLocality": "Gland",
       "addressCountry": "CH",
       "country": "CH",
@@ -2081,7 +2081,7 @@
       "addressRegion": "VD",
       "streetAddress": "Gland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:45.095Z",
+      "validThrough": "2027-01-20T10:11:48.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2115,7 +2115,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-gland-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:40.477Z",
+      "crawledAt": "2026-12-21T10:11:44.271Z",
       "addressLocality": "Gland",
       "addressCountry": "CH",
       "country": "CH",
@@ -2181,7 +2181,7 @@
       "addressRegion": "VD",
       "streetAddress": "Gland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:40.477Z",
+      "validThrough": "2027-01-20T10:11:44.271Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2215,7 +2215,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-hunenberg-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:36.298Z",
+      "crawledAt": "2026-12-21T10:11:40.383Z",
       "addressLocality": "Hünenberg",
       "addressCountry": "CH",
       "country": "CH",
@@ -2317,7 +2317,7 @@
       "addressRegion": "ZG",
       "streetAddress": "Hünenberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:36.298Z",
+      "validThrough": "2027-01-20T10:11:40.383Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2351,7 +2351,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-hunenberg-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:31.974Z",
+      "crawledAt": "2026-12-21T10:11:36.235Z",
       "addressLocality": "Hünenberg",
       "addressCountry": "CH",
       "country": "CH",
@@ -2414,7 +2414,7 @@
       "addressRegion": "ZG",
       "streetAddress": "Hünenberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:31.974Z",
+      "validThrough": "2027-01-20T10:11:36.235Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2448,7 +2448,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-la-chaux-de-fonds-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:27.332Z",
+      "crawledAt": "2026-12-21T10:11:31.722Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressCountry": "CH",
       "country": "CH",
@@ -2530,7 +2530,7 @@
       "addressRegion": "NE",
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:27.332Z",
+      "validThrough": "2027-01-20T10:11:31.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2564,7 +2564,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-la-chaux-de-fonds-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:23.145Z",
+      "crawledAt": "2026-12-21T10:11:27.553Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressCountry": "CH",
       "country": "CH",
@@ -2625,7 +2625,7 @@
       "addressRegion": "NE",
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:23.145Z",
+      "validThrough": "2027-01-20T10:11:27.553Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2659,7 +2659,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-lausanne-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:18.586Z",
+      "crawledAt": "2026-12-21T10:11:23.723Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2736,7 +2736,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:18.586Z",
+      "validThrough": "2027-01-20T10:11:23.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2770,7 +2770,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-lausanne-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:13.816Z",
+      "crawledAt": "2026-12-21T10:11:19.504Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2833,7 +2833,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:13.816Z",
+      "validThrough": "2027-01-20T10:11:19.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2867,7 +2867,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-les-acacias-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:09.165Z",
+      "crawledAt": "2026-12-21T10:11:18.756Z",
       "addressLocality": "Les Acacias",
       "addressCountry": "CH",
       "country": "CH",
@@ -2941,7 +2941,7 @@
       "addressRegion": "VS",
       "streetAddress": "Les Acacias",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:09.165Z",
+      "validThrough": "2027-01-20T10:11:18.756Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2975,7 +2975,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-linthal-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:04.736Z",
+      "crawledAt": "2026-12-21T10:11:14.637Z",
       "addressLocality": "Linthal",
       "addressCountry": "CH",
       "country": "CH",
@@ -3044,7 +3044,7 @@
       "addressRegion": "GL",
       "streetAddress": "Linthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:04.736Z",
+      "validThrough": "2027-01-20T10:11:14.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3078,7 +3078,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-luzern-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:37:00.235Z",
+      "crawledAt": "2026-12-21T10:11:10.615Z",
       "addressLocality": "Luzern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3149,7 +3149,7 @@
       "addressRegion": "LU",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:00.235Z",
+      "validThrough": "2027-01-20T10:11:10.615Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3183,7 +3183,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-manno-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:36:55.643Z",
+      "crawledAt": "2026-12-21T10:11:06.175Z",
       "addressLocality": "Manno",
       "addressCountry": "CH",
       "country": "CH",
@@ -3255,7 +3255,7 @@
       "addressRegion": "TI",
       "streetAddress": "Manno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:36:55.643Z",
+      "validThrough": "2027-01-20T10:11:06.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3289,7 +3289,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-manno-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:36:50.829Z",
+      "crawledAt": "2026-12-21T10:11:01.924Z",
       "addressLocality": "Manno",
       "addressCountry": "CH",
       "country": "CH",
@@ -3352,7 +3352,7 @@
       "addressRegion": "TI",
       "streetAddress": "Manno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:36:50.829Z",
+      "validThrough": "2027-01-20T10:11:01.924Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3386,7 +3386,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-melano-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:36:45.162Z",
+      "crawledAt": "2026-12-21T10:10:57.764Z",
       "addressLocality": "Melano",
       "addressCountry": "CH",
       "country": "CH",
@@ -3457,7 +3457,7 @@
       "addressRegion": "TI",
       "streetAddress": "Melano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:36:45.162Z",
+      "validThrough": "2027-01-20T10:10:57.764Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3491,7 +3491,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-muttenz-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:36:40.285Z",
+      "crawledAt": "2026-12-21T10:10:53.098Z",
       "addressLocality": "Muttenz",
       "addressCountry": "CH",
       "country": "CH",
@@ -3560,7 +3560,7 @@
       "addressRegion": "BL",
       "streetAddress": "Muttenz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:36:40.285Z",
+      "validThrough": "2027-01-20T10:10:53.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3594,7 +3594,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-munchenstein-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:36:38.756Z",
+      "crawledAt": "2026-12-21T10:10:48.577Z",
       "addressLocality": "Münchenstein",
       "addressCountry": "CH",
       "country": "CH",
@@ -3671,7 +3671,7 @@
       "addressRegion": "BL",
       "streetAddress": "Münchenstein",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:36:38.756Z",
+      "validThrough": "2027-01-20T10:10:48.577Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3705,7 +3705,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-olten-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:36:34.340Z",
+      "crawledAt": "2026-12-21T10:10:43.540Z",
       "addressLocality": "Olten",
       "addressCountry": "CH",
       "country": "CH",
@@ -3776,7 +3776,7 @@
       "addressRegion": "SO",
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:36:34.340Z",
+      "validThrough": "2027-01-20T10:10:43.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3810,7 +3810,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-olten-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:36:29.648Z",
+      "crawledAt": "2026-12-21T10:10:38.485Z",
       "addressLocality": "Olten",
       "addressCountry": "CH",
       "country": "CH",
@@ -3871,14 +3871,14 @@
       "addressRegion": "SO",
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:36:29.648Z",
+      "validThrough": "2027-01-20T10:10:38.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "reboot-monkey-45e2d3b3629a",
-      "slug": "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-ae2c144939",
+      "slug": "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates",
       "slugByLocale": {
-        "it": "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-ae2c144939",
+        "it": "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates",
         "en": "data-center-technician-switzerland-plan-les-ouates-on-site-reboot-monkey-plan-les-ouates",
         "de": "data-center-techniker-switzerland-plan-les-ouates-on-site-reboot-monkey-plan-les-ouates",
         "fr": "data-center-technicien-switzerland-plan-les-ouates-on-site-reboot-monkey-plan-les-ouates"
@@ -3905,7 +3905,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-plan-les-ouates-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:36:25.001Z",
+      "crawledAt": "2026-12-21T10:10:34.311Z",
       "addressLocality": "Plan-les-Ouates",
       "addressCountry": "CH",
       "country": "CH",
@@ -3944,7 +3944,8 @@
           "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-94889aa124",
           "data-center-technician-switzerland-plan-les-ouates-on-site-reboot-monkey-plan-les-ouates-337c422c70",
           "data-center-technician-freelance-levels-1-2-plan-les-ouates-switzerland-m-w-d-reboot",
-          "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates"
+          "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates",
+          "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-ae2c144939"
         ],
         "de": [
           "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates"
@@ -3960,7 +3961,8 @@
         "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-94889aa124",
         "data-center-technician-switzerland-plan-les-ouates-on-site-reboot-monkey-plan-les-ouates-337c422c70",
         "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates",
-        "data-center-technician-freelance-levels-1-2-plan-les-ouates-switzerland-m-w-d-reboot"
+        "data-center-technician-freelance-levels-1-2-plan-les-ouates-switzerland-m-w-d-reboot",
+        "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-ae2c144939"
       ],
       "firstSeenAt": "2026-08-13T10:28:16.254Z",
       "salaryMin": 71000,
@@ -3980,14 +3982,14 @@
       "addressRegion": "GE",
       "streetAddress": "Plan-les-Ouates",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:36:25.001Z",
+      "validThrough": "2027-01-20T10:10:34.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "reboot-monkey-e36672046620",
-      "slug": "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-94889aa124",
+      "slug": "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates",
       "slugByLocale": {
-        "it": "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates",
+        "it": "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-94889aa124",
         "en": "data-center-technician-switzerland-plan-les-ouates-on-site-reboot-monkey-plan-les-ouates",
         "de": "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates",
         "fr": "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates"
@@ -4014,7 +4016,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-plan-les-ouates-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:36:20.569Z",
+      "crawledAt": "2026-12-21T10:10:33.654Z",
       "addressLocality": "Plan-les-Ouates",
       "addressCountry": "CH",
       "country": "CH",
@@ -4054,7 +4056,9 @@
           "data-center-technician-switzerland-plan-les-ouates-on-site-reboot-monkey-plan-les-cm7y1g",
           "data-center-technician-switzerland-plan-les-ouates-on-site-reboot-monkey-plan-les-ouates-337c422c70",
           "data-center-technician-freelance-levels-3-4-plan-les-ouates-switzerland-m-w-d-reboot",
-          "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-cm7y1g"
+          "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-cm7y1g",
+          "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-94889aa124",
+          "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates"
         ],
         "de": [
           "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-94889aa124",
@@ -4071,7 +4075,8 @@
         "data-center-technician-switzerland-plan-les-ouates-on-site-reboot-monkey-plan-les-ouates-337c422c70",
         "data-center-technician-freelance-levels-3-4-plan-les-ouates-switzerland-m-w-d-reboot",
         "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-94889aa124",
-        "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-cm7y1g"
+        "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates-cm7y1g",
+        "data-center-technician-svizzera-plan-les-ouates-in-loco-reboot-monkey-plan-les-ouates"
       ],
       "firstSeenAt": "2026-08-13T10:28:16.254Z",
       "salaryMin": 71000,
@@ -4091,7 +4096,7 @@
       "addressRegion": "GE",
       "streetAddress": "Plan-les-Ouates",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:36:20.569Z",
+      "validThrough": "2027-01-20T10:10:33.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4125,7 +4130,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-pratteln-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:36:15.834Z",
+      "crawledAt": "2026-12-21T10:10:32.996Z",
       "addressLocality": "Pratteln",
       "addressCountry": "CH",
       "country": "CH",
@@ -4198,7 +4203,7 @@
       "addressRegion": "BL",
       "streetAddress": "Pratteln",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:36:15.834Z",
+      "validThrough": "2027-01-20T10:10:32.996Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4232,7 +4237,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-pratteln-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:36:11.036Z",
+      "crawledAt": "2026-12-21T10:10:32.358Z",
       "addressLocality": "Pratteln",
       "addressCountry": "CH",
       "country": "CH",
@@ -4295,7 +4300,7 @@
       "addressRegion": "BL",
       "streetAddress": "Pratteln",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:36:11.036Z",
+      "validThrough": "2027-01-20T10:10:32.358Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4329,7 +4334,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-rotkreuz-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:36:06.842Z",
+      "crawledAt": "2026-12-21T10:10:31.717Z",
       "addressLocality": "Rotkreuz",
       "addressCountry": "CH",
       "country": "CH",
@@ -4388,7 +4393,7 @@
       "addressRegion": "VS",
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:36:06.842Z",
+      "validThrough": "2027-01-20T10:10:31.717Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4422,7 +4427,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-ruswil-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:36:02.439Z",
+      "crawledAt": "2026-12-21T10:10:31.039Z",
       "addressLocality": "Ruswil",
       "addressCountry": "CH",
       "country": "CH",
@@ -4502,7 +4507,7 @@
       "addressRegion": "LU",
       "streetAddress": "Ruswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:36:02.439Z",
+      "validThrough": "2027-01-20T10:10:31.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4536,7 +4541,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-ruswil-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:57.910Z",
+      "crawledAt": "2026-12-21T10:10:30.281Z",
       "addressLocality": "Ruswil",
       "addressCountry": "CH",
       "country": "CH",
@@ -4599,7 +4604,7 @@
       "addressRegion": "LU",
       "streetAddress": "Ruswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:57.910Z",
+      "validThrough": "2027-01-20T10:10:30.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4633,7 +4638,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-schaffhausen-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:52.861Z",
+      "crawledAt": "2026-12-21T10:10:29.551Z",
       "addressLocality": "Schaffhausen",
       "addressCountry": "CH",
       "country": "CH",
@@ -4710,7 +4715,7 @@
       "addressRegion": "SH",
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:52.861Z",
+      "validThrough": "2027-01-20T10:10:29.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4744,7 +4749,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-schaffhausen-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:48.150Z",
+      "crawledAt": "2026-12-21T10:10:24.872Z",
       "addressLocality": "Schaffhausen",
       "addressCountry": "CH",
       "country": "CH",
@@ -4810,7 +4815,7 @@
       "addressRegion": "SH",
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:48.150Z",
+      "validThrough": "2027-01-20T10:10:24.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4844,7 +4849,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-schenkon-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:42.912Z",
+      "crawledAt": "2026-12-21T10:10:19.873Z",
       "addressLocality": "Schenkon",
       "addressCountry": "CH",
       "country": "CH",
@@ -4919,7 +4924,7 @@
       "addressRegion": "LU",
       "streetAddress": "Schenkon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:42.912Z",
+      "validThrough": "2027-01-20T10:10:19.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4953,7 +4958,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-schlieren-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:38.039Z",
+      "crawledAt": "2026-12-21T10:10:15.525Z",
       "addressLocality": "Schlieren",
       "addressCountry": "CH",
       "country": "CH",
@@ -5024,7 +5029,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:38.039Z",
+      "validThrough": "2027-01-20T10:10:15.525Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5058,7 +5063,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-schlieren-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:33.805Z",
+      "crawledAt": "2026-12-21T10:10:11.221Z",
       "addressLocality": "Schlieren",
       "addressCountry": "CH",
       "country": "CH",
@@ -5124,7 +5129,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:33.805Z",
+      "validThrough": "2027-01-20T10:10:11.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5158,7 +5163,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-geneva-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:32.656Z",
+      "crawledAt": "2026-12-21T10:10:07.051Z",
       "addressLocality": "Geneva",
       "addressCountry": "CH",
       "country": "CH",
@@ -5230,7 +5235,7 @@
       "addressRegion": "GE",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:32.656Z",
+      "validThrough": "2027-01-20T10:10:07.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5264,7 +5269,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-glattbrugg-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:28.099Z",
+      "crawledAt": "2026-12-21T10:10:02.795Z",
       "addressLocality": "Glattbrugg",
       "addressCountry": "CH",
       "country": "CH",
@@ -5334,7 +5339,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:28.099Z",
+      "validThrough": "2027-01-20T10:10:02.795Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5368,7 +5373,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-rumlang-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:24.269Z",
+      "crawledAt": "2026-12-21T10:09:58.805Z",
       "addressLocality": "Rümlang",
       "addressCountry": "CH",
       "country": "CH",
@@ -5431,7 +5436,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Rümlang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:24.269Z",
+      "validThrough": "2027-01-20T10:09:58.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5465,7 +5470,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-zurich-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:19.571Z",
+      "crawledAt": "2026-12-21T10:09:54.561Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -5527,7 +5532,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:19.571Z",
+      "validThrough": "2027-01-20T10:09:54.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5561,7 +5566,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-lupfig-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:15.380Z",
+      "crawledAt": "2026-12-21T10:09:50.448Z",
       "addressLocality": "Lupfig",
       "addressCountry": "CH",
       "country": "CH",
@@ -5624,7 +5629,7 @@
       "addressRegion": "AG",
       "streetAddress": "Lupfig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:15.380Z",
+      "validThrough": "2027-01-20T10:09:50.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5658,7 +5663,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-meyrin-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:10.730Z",
+      "crawledAt": "2026-12-21T10:09:46.282Z",
       "addressLocality": "Meyrin",
       "addressCountry": "CH",
       "country": "CH",
@@ -5721,7 +5726,7 @@
       "addressRegion": "GE",
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:10.730Z",
+      "validThrough": "2027-01-20T10:09:46.282Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5755,7 +5760,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-baar-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:06.693Z",
+      "crawledAt": "2026-12-21T10:09:42.301Z",
       "addressLocality": "Baar",
       "addressCountry": "CH",
       "country": "CH",
@@ -5820,7 +5825,7 @@
       "addressRegion": "ZG",
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:06.693Z",
+      "validThrough": "2027-01-20T10:09:42.301Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5854,7 +5859,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-solothurn-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:35:02.690Z",
+      "crawledAt": "2026-12-21T10:09:37.546Z",
       "addressLocality": "Solothurn",
       "addressCountry": "CH",
       "country": "CH",
@@ -5958,7 +5963,7 @@
       "addressRegion": "SO",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:02.690Z",
+      "validThrough": "2027-01-20T10:09:37.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5992,7 +5997,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-st-gallen-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:58.356Z",
+      "crawledAt": "2026-12-21T10:09:33.036Z",
       "addressLocality": "St. Gallen",
       "addressCountry": "CH",
       "country": "CH",
@@ -6067,7 +6072,7 @@
       "addressRegion": "SG",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:58.356Z",
+      "validThrough": "2027-01-20T10:09:33.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6101,7 +6106,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-st-gallen-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:53.884Z",
+      "crawledAt": "2026-12-21T10:09:28.801Z",
       "addressLocality": "St. Gallen",
       "addressCountry": "CH",
       "country": "CH",
@@ -6164,7 +6169,7 @@
       "addressRegion": "SG",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:53.884Z",
+      "validThrough": "2027-01-20T10:09:28.801Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6198,7 +6203,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-stabio-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:49.731Z",
+      "crawledAt": "2026-12-21T10:09:24.715Z",
       "addressLocality": "Stabio",
       "addressCountry": "CH",
       "country": "CH",
@@ -6267,7 +6272,7 @@
       "addressRegion": "TI",
       "streetAddress": "Stabio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:49.731Z",
+      "validThrough": "2027-01-20T10:09:24.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6301,7 +6306,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-steinhausen-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:44.871Z",
+      "crawledAt": "2026-12-21T10:09:20.659Z",
       "addressLocality": "Steinhausen",
       "addressCountry": "CH",
       "country": "CH",
@@ -6373,7 +6378,7 @@
       "addressRegion": "ZG",
       "streetAddress": "Steinhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:44.871Z",
+      "validThrough": "2027-01-20T10:09:20.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6407,7 +6412,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-urswil-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:40.565Z",
+      "crawledAt": "2026-12-21T10:09:16.400Z",
       "addressLocality": "Urswil",
       "addressCountry": "CH",
       "country": "CH",
@@ -6476,7 +6481,7 @@
       "addressRegion": "VS",
       "streetAddress": "Urswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:40.565Z",
+      "validThrough": "2027-01-20T10:09:16.400Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6510,7 +6515,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-urswil-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:36.259Z",
+      "crawledAt": "2026-12-21T10:09:11.992Z",
       "addressLocality": "Urswil",
       "addressCountry": "CH",
       "country": "CH",
@@ -6569,7 +6574,7 @@
       "addressRegion": "VS",
       "streetAddress": "Urswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:36.259Z",
+      "validThrough": "2027-01-20T10:09:11.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6603,7 +6608,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-villars-ste-croix-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:32.010Z",
+      "crawledAt": "2026-12-21T10:09:08.143Z",
       "addressLocality": "Villars-Ste-Croix",
       "addressCountry": "CH",
       "country": "CH",
@@ -6682,7 +6687,7 @@
       "addressRegion": "VD",
       "streetAddress": "Villars-Ste-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:32.010Z",
+      "validThrough": "2027-01-20T10:09:08.143Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6716,7 +6721,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-villars-ste-croix-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:27.972Z",
+      "crawledAt": "2026-12-21T10:09:04.115Z",
       "addressLocality": "Villars-Ste-Croix",
       "addressCountry": "CH",
       "country": "CH",
@@ -6779,7 +6784,7 @@
       "addressRegion": "VD",
       "streetAddress": "Villars-Ste-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:27.972Z",
+      "validThrough": "2027-01-20T10:09:04.115Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6813,7 +6818,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-widnau-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:26.835Z",
+      "crawledAt": "2026-12-21T10:09:00.043Z",
       "addressLocality": "Widnau",
       "addressCountry": "CH",
       "country": "CH",
@@ -6881,7 +6886,7 @@
       "addressRegion": "SG",
       "streetAddress": "Widnau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:26.835Z",
+      "validThrough": "2027-01-20T10:09:00.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6915,7 +6920,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-winterthur-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:22.451Z",
+      "crawledAt": "2026-12-21T10:08:55.914Z",
       "addressLocality": "Winterthur",
       "addressCountry": "CH",
       "country": "CH",
@@ -7005,7 +7010,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:22.451Z",
+      "validThrough": "2027-01-20T10:08:55.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7039,7 +7044,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-winterthur-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:17.455Z",
+      "crawledAt": "2026-12-21T10:08:55.332Z",
       "addressLocality": "Winterthur",
       "addressCountry": "CH",
       "country": "CH",
@@ -7116,7 +7121,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:17.455Z",
+      "validThrough": "2027-01-20T10:08:55.332Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7150,7 +7155,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-yverdon-les-bains-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:12.839Z",
+      "crawledAt": "2026-12-21T10:08:51.409Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressCountry": "CH",
       "country": "CH",
@@ -7222,7 +7227,7 @@
       "addressRegion": "VD",
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:12.839Z",
+      "validThrough": "2027-01-20T10:08:51.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7256,7 +7261,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-yverdon-les-bains-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:08.496Z",
+      "crawledAt": "2026-12-21T10:08:47.124Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressCountry": "CH",
       "country": "CH",
@@ -7314,7 +7319,7 @@
       "addressRegion": "VD",
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:08.496Z",
+      "validThrough": "2027-01-20T10:08:47.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7348,7 +7353,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-zuerich-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:34:04.074Z",
+      "crawledAt": "2026-12-21T10:08:43.025Z",
       "addressLocality": "Zuerich",
       "addressCountry": "CH",
       "country": "CH",
@@ -7406,7 +7411,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zuerich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:04.074Z",
+      "validThrough": "2027-01-20T10:08:43.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7440,7 +7445,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-zug-on-site",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:59.087Z",
+      "crawledAt": "2026-12-21T10:08:38.652Z",
       "addressLocality": "Zug",
       "addressCountry": "CH",
       "country": "CH",
@@ -7534,7 +7539,7 @@
       "addressRegion": "ZG",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:59.087Z",
+      "validThrough": "2027-01-20T10:08:38.652Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7568,7 +7573,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-ch-zug-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:54.831Z",
+      "crawledAt": "2026-12-21T10:08:34.310Z",
       "addressLocality": "Zug",
       "addressCountry": "CH",
       "country": "CH",
@@ -7644,7 +7649,7 @@
       "addressRegion": "ZG",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:54.831Z",
+      "validThrough": "2027-01-20T10:08:34.310Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7678,7 +7683,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-chiasso-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:53.506Z",
+      "crawledAt": "2026-12-21T10:08:30.031Z",
       "addressLocality": "Chiasso",
       "addressCountry": "CH",
       "country": "CH",
@@ -7741,7 +7746,7 @@
       "addressRegion": "TI",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:53.506Z",
+      "validThrough": "2027-01-20T10:08:30.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7775,7 +7780,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-crissier-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:52.368Z",
+      "crawledAt": "2026-12-21T10:08:29.424Z",
       "addressLocality": "Crissier",
       "addressCountry": "CH",
       "country": "CH",
@@ -7838,7 +7843,7 @@
       "addressRegion": "VD",
       "streetAddress": "Crissier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:52.368Z",
+      "validThrough": "2027-01-20T10:08:29.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7872,7 +7877,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-dielsdorf-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:47.742Z",
+      "crawledAt": "2026-12-21T10:08:28.697Z",
       "addressLocality": "Dielsdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -7935,7 +7940,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Dielsdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:47.742Z",
+      "validThrough": "2027-01-20T10:08:28.697Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7969,7 +7974,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-dietlikon-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:46.360Z",
+      "crawledAt": "2026-12-21T10:08:28.046Z",
       "addressLocality": "Dietlikon",
       "addressCountry": "CH",
       "country": "CH",
@@ -8032,7 +8037,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:46.360Z",
+      "validThrough": "2027-01-20T10:08:28.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8066,7 +8071,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-emmen-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:42.097Z",
+      "crawledAt": "2026-12-21T10:08:27.375Z",
       "addressLocality": "Emmen",
       "addressCountry": "CH",
       "country": "CH",
@@ -8127,7 +8132,7 @@
       "addressRegion": "LU",
       "streetAddress": "Emmen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:42.097Z",
+      "validThrough": "2027-01-20T10:08:27.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8161,7 +8166,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-frauenfeld-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:37.723Z",
+      "crawledAt": "2026-12-21T10:08:23.287Z",
       "addressLocality": "Frauenfeld",
       "addressCountry": "CH",
       "country": "CH",
@@ -8241,7 +8246,7 @@
       "addressRegion": "TG",
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:37.723Z",
+      "validThrough": "2027-01-20T10:08:23.287Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8275,7 +8280,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-geneva-on-site-2",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:33.464Z",
+      "crawledAt": "2026-12-21T10:08:22.742Z",
       "addressLocality": "Geneva",
       "addressCountry": "CH",
       "country": "CH",
@@ -8336,7 +8341,7 @@
       "addressRegion": "GE",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:33.464Z",
+      "validThrough": "2027-01-20T10:08:22.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8370,7 +8375,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-glattbrugg-on-site-2",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:29.125Z",
+      "crawledAt": "2026-12-21T10:08:22.139Z",
       "addressLocality": "Glattbrugg",
       "addressCountry": "CH",
       "country": "CH",
@@ -8433,7 +8438,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:29.125Z",
+      "validThrough": "2027-01-20T10:08:22.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8467,7 +8472,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-bern-on-site-2",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:24.480Z",
+      "crawledAt": "2026-12-21T10:08:17.567Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -8536,7 +8541,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:24.480Z",
+      "validThrough": "2027-01-20T10:08:17.567Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8570,7 +8575,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-jura-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:20.284Z",
+      "crawledAt": "2026-12-21T10:08:13.158Z",
       "addressLocality": "Jura",
       "addressCountry": "CH",
       "country": "CH",
@@ -8629,7 +8634,7 @@
       "addressRegion": "JU",
       "streetAddress": "Jura",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:20.284Z",
+      "validThrough": "2027-01-20T10:08:13.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8663,7 +8668,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-lucerne-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:16.042Z",
+      "crawledAt": "2026-12-21T10:08:09.009Z",
       "addressLocality": "Lucerne",
       "addressCountry": "CH",
       "country": "CH",
@@ -8735,7 +8740,7 @@
       "addressRegion": "LU",
       "streetAddress": "Lucerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:16.042Z",
+      "validThrough": "2027-01-20T10:08:09.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8769,7 +8774,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-sankt-gallen-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:11.660Z",
+      "crawledAt": "2026-12-21T10:08:04.388Z",
       "addressLocality": "Sankt Gallen",
       "addressCountry": "CH",
       "country": "CH",
@@ -8832,7 +8837,7 @@
       "addressRegion": "SG",
       "streetAddress": "Sankt Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:11.660Z",
+      "validThrough": "2027-01-20T10:08:04.388Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8866,7 +8871,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-neuchatel-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:10.081Z",
+      "crawledAt": "2026-12-21T10:08:03.751Z",
       "addressLocality": "Neuchatel",
       "addressCountry": "CH",
       "country": "CH",
@@ -8963,7 +8968,7 @@
       "addressRegion": "NE",
       "streetAddress": "Neuchatel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:10.081Z",
+      "validThrough": "2027-01-20T10:08:03.751Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8997,7 +9002,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-uri-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:05.778Z",
+      "crawledAt": "2026-12-21T10:07:59.038Z",
       "addressLocality": "Uri",
       "addressCountry": "CH",
       "country": "CH",
@@ -9056,7 +9061,7 @@
       "addressRegion": "UR",
       "streetAddress": "Uri",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:05.778Z",
+      "validThrough": "2027-01-20T10:07:59.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9090,7 +9095,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-leuk-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:33:01.037Z",
+      "crawledAt": "2026-12-21T10:07:54.461Z",
       "addressLocality": "Leuk",
       "addressCountry": "CH",
       "country": "CH",
@@ -9185,7 +9190,7 @@
       "addressRegion": "VS",
       "streetAddress": "Leuk",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:01.037Z",
+      "validThrough": "2027-01-20T10:07:54.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9219,7 +9224,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-glarus-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:32:56.018Z",
+      "crawledAt": "2026-12-21T10:07:50.002Z",
       "addressLocality": "Glarus",
       "addressCountry": "CH",
       "country": "CH",
@@ -9320,7 +9325,7 @@
       "addressRegion": "GL",
       "streetAddress": "Glarus",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:32:56.018Z",
+      "validThrough": "2027-01-20T10:07:50.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9354,7 +9359,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-sursee-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:32:51.586Z",
+      "crawledAt": "2026-12-21T10:07:45.573Z",
       "addressLocality": "Sursee",
       "addressCountry": "CH",
       "country": "CH",
@@ -9457,7 +9462,7 @@
       "addressRegion": "LU",
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:32:51.586Z",
+      "validThrough": "2027-01-20T10:07:45.573Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9491,7 +9496,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-chur-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:32:46.731Z",
+      "crawledAt": "2026-12-21T10:07:40.760Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -9596,7 +9601,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:32:46.731Z",
+      "validThrough": "2027-01-20T10:07:40.760Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9630,7 +9635,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-montreux-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:32:41.983Z",
+      "crawledAt": "2026-12-21T10:07:36.121Z",
       "addressLocality": "Montreux",
       "addressCountry": "CH",
       "country": "CH",
@@ -9730,7 +9735,7 @@
       "addressRegion": "VD",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:32:41.983Z",
+      "validThrough": "2027-01-20T10:07:36.121Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9764,7 +9769,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-bellinzona-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:32:37.402Z",
+      "crawledAt": "2026-12-21T10:07:30.608Z",
       "addressLocality": "Bellinzona",
       "addressCountry": "CH",
       "country": "CH",
@@ -9905,7 +9910,7 @@
       "addressRegion": "TI",
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:32:37.402Z",
+      "validThrough": "2027-01-20T10:07:30.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9939,7 +9944,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-aargau-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:32:26.348Z",
+      "crawledAt": "2026-12-21T10:07:21.623Z",
       "addressLocality": "Aargau",
       "addressCountry": "CH",
       "country": "CH",
@@ -10009,7 +10014,7 @@
       "addressRegion": "AG",
       "streetAddress": "Aargau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:32:26.348Z",
+      "validThrough": "2027-01-20T10:07:21.623Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10043,7 +10048,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-biel-on-site-1",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:32:25.053Z",
+      "crawledAt": "2026-12-21T10:07:16.520Z",
       "addressLocality": "Biel",
       "addressCountry": "CH",
       "country": "CH",
@@ -10105,7 +10110,7 @@
       "addressRegion": "BE",
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:32:25.053Z",
+      "validThrough": "2027-01-20T10:07:16.520Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10139,7 +10144,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-sion-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:32:19.972Z",
+      "crawledAt": "2026-12-21T10:07:12.372Z",
       "addressLocality": "Sion",
       "addressCountry": "CH",
       "country": "CH",
@@ -10205,7 +10210,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:32:19.972Z",
+      "validThrough": "2027-01-20T10:07:12.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10239,7 +10244,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-lugano-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:32:15.346Z",
+      "crawledAt": "2026-12-21T10:07:07.900Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "country": "CH",
@@ -10312,7 +10317,7 @@
       "addressRegion": "TI",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:32:15.346Z",
+      "validThrough": "2027-01-20T10:07:07.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10346,7 +10351,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-bern-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:32:09.915Z",
+      "crawledAt": "2026-12-21T10:07:02.882Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -10404,7 +10409,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:32:09.915Z",
+      "validThrough": "2027-01-20T10:07:02.882Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10438,7 +10443,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-lucerne-on-site-4",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:31:56.876Z",
+      "crawledAt": "2026-12-21T10:06:50.519Z",
       "addressLocality": "Lucerne",
       "addressCountry": "CH",
       "country": "CH",
@@ -10498,7 +10503,7 @@
       "addressRegion": "LU",
       "streetAddress": "Lucerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:31:56.876Z",
+      "validThrough": "2027-01-20T10:06:50.519Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10532,7 +10537,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-aargau-on-site-2",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:31:52.364Z",
+      "crawledAt": "2026-12-21T10:06:46.430Z",
       "addressLocality": "Aargau",
       "addressCountry": "CH",
       "country": "CH",
@@ -10592,7 +10597,7 @@
       "addressRegion": "AG",
       "streetAddress": "Aargau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:31:52.364Z",
+      "validThrough": "2027-01-20T10:06:46.430Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10626,7 +10631,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-neuchatel-on-site-4",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:31:48.104Z",
+      "crawledAt": "2026-12-21T10:06:42.364Z",
       "addressLocality": "Neuchatel",
       "addressCountry": "CH",
       "country": "CH",
@@ -10683,7 +10688,7 @@
       "addressRegion": "NE",
       "streetAddress": "Neuchatel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:31:48.104Z",
+      "validThrough": "2027-01-20T10:06:42.364Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10717,7 +10722,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-montreux-on-site-4",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:31:43.344Z",
+      "crawledAt": "2026-12-21T10:06:38.384Z",
       "addressLocality": "Montreux",
       "addressCountry": "CH",
       "country": "CH",
@@ -10777,7 +10782,7 @@
       "addressRegion": "VD",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:31:43.344Z",
+      "validThrough": "2027-01-20T10:06:38.384Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10811,7 +10816,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-lugano-on-site-4",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:31:39.216Z",
+      "crawledAt": "2026-12-21T10:06:34.388Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "country": "CH",
@@ -10871,7 +10876,7 @@
       "addressRegion": "TI",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:31:39.216Z",
+      "validThrough": "2027-01-20T10:06:34.388Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10905,7 +10910,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-biel-on-site-2",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:31:34.965Z",
+      "crawledAt": "2026-12-21T10:06:30.581Z",
       "addressLocality": "Biel",
       "addressCountry": "CH",
       "country": "CH",
@@ -10964,7 +10969,7 @@
       "addressRegion": "BE",
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:31:34.965Z",
+      "validThrough": "2027-01-20T10:06:30.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10998,7 +11003,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-sion-on-site-4",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:31:30.756Z",
+      "crawledAt": "2026-12-21T10:06:26.220Z",
       "addressLocality": "Sion",
       "addressCountry": "CH",
       "country": "CH",
@@ -11056,7 +11061,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:31:30.756Z",
+      "validThrough": "2027-01-20T10:06:26.220Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11090,7 +11095,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-basel-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:31:26.595Z",
+      "crawledAt": "2026-12-21T10:06:21.634Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -11150,7 +11155,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:31:26.595Z",
+      "validThrough": "2027-01-20T10:06:21.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11184,7 +11189,7 @@
       "url": "https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-solothurn-on-site-3",
       "source": "Reboot Monkey Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:31:17.131Z",
+      "crawledAt": "2026-12-21T10:06:16.787Z",
       "addressLocality": "Solothurn",
       "addressCountry": "CH",
       "country": "CH",
@@ -11244,7 +11249,7 @@
       "addressRegion": "SO",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:31:17.131Z",
+      "validThrough": "2027-01-20T10:06:16.787Z",
       "validThroughSource": "last-observed-window"
     }
   ]

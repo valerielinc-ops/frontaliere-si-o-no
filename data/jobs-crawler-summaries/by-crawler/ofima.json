@@ -1,7 +1,7 @@
 {
   "key": "ofima",
   "label": "Officine idroelettriche della Maggia (Ofima)",
-  "generatedAt": "2026-12-20T09:14:14.680Z",
+  "generatedAt": "2026-12-21T10:06:11.233Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -13,16 +13,19 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 3,
+  "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 44699,
-  "avgDurationMs": 44699,
+  "unchangedCount": 3,
+  "durationMs": 43008,
+  "avgDurationMs": 43008,
   "durationHistory": [
-    44699
+    43008
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "ofima-4cc481430dd96dc3",
       "slug": "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno",
@@ -39,12 +42,12 @@
       "applyUrl": "https://www.ofima.ch/wp-content/uploads/2026/12/meccatronico-IF-ccif2026-siti-e-linkedin-2.pdf",
       "source": "ofima-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:14:09.542Z",
+      "crawledAt": "2026-12-21T10:06:07.821Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:14:09.542Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-20T10:06:07.821Z",
+      "firstSeenAt": "2026-12-20T09:14:09.542Z",
       "category": "engineering",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -56,12 +59,11 @@
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:14:09.542Z",
-      "_qualityScore": 82,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     },
@@ -81,12 +83,12 @@
       "applyUrl": "https://www.ofima.ch/wp-content/uploads/2026/12/ing.-meccanico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofima-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:13:59.506Z",
+      "crawledAt": "2026-12-21T10:05:57.888Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:13:59.506Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-20T10:05:57.888Z",
+      "firstSeenAt": "2026-12-20T09:13:59.506Z",
       "category": "engineering",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -98,12 +100,11 @@
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:13:59.506Z",
-      "_qualityScore": 91,
+      "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     },
@@ -123,12 +124,12 @@
       "applyUrl": "https://www.ofima.ch/wp-content/uploads/2026/12/ing.-elettrotecnico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofima-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:13:51.320Z",
+      "crawledAt": "2026-12-21T10:05:47.947Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:13:51.320Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-20T10:05:47.947Z",
+      "firstSeenAt": "2026-12-20T09:13:51.320Z",
       "category": "engineering",
       "experienceLevel": "mid",
       "salaryMin": 58000,
@@ -141,18 +142,14 @@
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:13:51.320Z",
-      "_qualityScore": 91,
+      "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "bf159daf8854309f7a5638b5f0710bdeed67af69"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

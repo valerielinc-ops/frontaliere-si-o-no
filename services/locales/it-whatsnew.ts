@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
+  'whatsNew.v31031.title': "Imposta alla fonte in Ticino",
+  'whatsNew.v31031.withholding.title': "Stima la ritenuta 2026 o 2027",
+  'whatsNew.v31031.withholding.desc': "Scegli l’anno e inserisci l’imponibile mensile e i dati del tuo profilo per stimare la ritenuta ticinese su 12 mesi. Puoi anche stimare il netto per il solo reddito coperto dal regime transitorio dell’art. 9.",
   'whatsNew.v31030.title': "Candidature spontanee",
   'whatsNew.v31030.similarJobs.title': "Trova offerte simili",
   'whatsNew.v31030.similarJobs.desc': "Quando una ricerca per settore e cantone non ha offerte, puoi vedere annunci dello stesso settore nei cantoni confinanti o di settori affini nel cantone scelto.",

@@ -1,7 +1,7 @@
 {
   "key": "bachtelen",
   "label": "Stiftung Bachtelen",
-  "generatedAt": "2026-12-20T23:01:25.842Z",
+  "generatedAt": "2026-12-21T09:30:51.869Z",
   "total": 11,
   "discovered": null,
   "parsed": 11,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 10,
-  "durationMs": 8735,
-  "avgDurationMs": 8735,
+  "unchangedCount": 11,
+  "durationMs": 6059,
+  "avgDurationMs": 6059,
   "durationHistory": [
-    8735
+    6059
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "bachtelen-696d214df72c",
       "slug": "educatore-trice-sociale-sup-sss-80-stiftung-bachtelen-grenchen-1ae8c8ced1",
@@ -37,7 +39,7 @@
       "url": "https://www.bachtelen.ch/stelle/sozialpaedagoge-sozialpaedagogin-fh-hf-80/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.034Z",
+      "crawledAt": "2026-12-21T09:30:46.716Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -60,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.034Z",
+      "validThrough": "2027-01-20T09:30:46.716Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -69,10 +71,7 @@
         "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "bachtelen-4837e191cd07",
       "slug": "specialista-cura-del-bambino-educazione-sociale-40-60-stiftung-bachtelen-grenchen-0f33bda9fd",
@@ -86,7 +85,7 @@
       "url": "https://www.bachtelen.ch/stelle/fachangestellter-betreuung-kindheit-sozialpaedagogin-40-60/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.032Z",
+      "crawledAt": "2026-12-21T09:30:46.715Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -109,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.032Z",
+      "validThrough": "2027-01-20T09:30:46.715Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -131,7 +130,7 @@
       "url": "https://www.bachtelen.ch/stelle/heilpaedagogen-heilpaedagoginnen-resp-lehrpersonen-60-100/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.031Z",
+      "crawledAt": "2026-12-21T09:30:46.714Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -154,7 +153,7 @@
       "salarySource": "estimated",
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.031Z",
+      "validThrough": "2027-01-20T09:30:46.714Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -177,7 +176,7 @@
       "url": "https://www.bachtelen.ch/stelle/praktikantinnen-schulsozialpaedagogik-70/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.029Z",
+      "crawledAt": "2026-12-21T09:30:46.713Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -200,7 +199,7 @@
       "salarySource": "estimated",
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.029Z",
+      "validThrough": "2027-01-20T09:30:46.713Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -223,7 +222,7 @@
       "url": "https://www.bachtelen.ch/stelle/fruehlogopaedin-fruehlogopaede-50-70/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.028Z",
+      "crawledAt": "2026-12-21T09:30:46.712Z",
       "addressLocality": "Solothurn und Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -246,7 +245,7 @@
       "salarySource": "estimated",
       "streetAddress": "Solothurn und Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.028Z",
+      "validThrough": "2027-01-20T09:30:46.712Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -269,7 +268,7 @@
       "url": "https://www.bachtelen.ch/stelle/schulischer-heilpaedagogin-resp-lehrperson-einer-zyklusdurchmischten-klasse-zyklus-1-und-2/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.026Z",
+      "crawledAt": "2026-12-21T09:30:46.710Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -292,7 +291,7 @@
       "salarySource": "estimated",
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.026Z",
+      "validThrough": "2027-01-20T09:30:46.710Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -315,7 +314,7 @@
       "url": "https://www.bachtelen.ch/stelle/schulischer-heilpaedagogin-resp-lehrperson/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.024Z",
+      "crawledAt": "2026-12-21T09:30:46.708Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -338,7 +337,7 @@
       "salarySource": "estimated",
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:17.024Z",
+      "validThrough": "2027-01-20T09:30:46.708Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -360,7 +359,7 @@
       "url": "https://www.bachtelen.ch/stelle/paedagogische-fachperson-80-100/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.022Z",
+      "crawledAt": "2026-12-21T09:30:46.706Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -383,7 +382,7 @@
       "salarySource": "estimated",
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T23:01:17.022Z",
+      "validThrough": "2027-02-10T09:30:46.706Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -405,7 +404,7 @@
       "url": "https://www.bachtelen.ch/stelle/miterzieherin-und-verantwortlicher-schuelertransport-40/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:17.020Z",
+      "crawledAt": "2026-12-21T09:30:46.705Z",
       "addressLocality": "Lommiswil",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -428,7 +427,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lommiswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T23:01:17.020Z",
+      "validThrough": "2027-02-11T09:30:46.705Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -450,7 +449,7 @@
       "url": "https://www.bachtelen.ch/stelle/stellvertreterin-bereichsleiterin-schulen-50-80/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:16.979Z",
+      "crawledAt": "2026-12-21T09:30:46.684Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -473,7 +472,7 @@
       "salarySource": "estimated",
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:01:16.979Z",
+      "validThrough": "2027-02-16T09:30:46.684Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -495,7 +494,7 @@
       "url": "https://www.bachtelen.ch/stelle/lehrerin-2-4-lektionen/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:16.963Z",
+      "crawledAt": "2026-12-21T09:30:46.677Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -518,7 +517,7 @@
       "salarySource": "estimated",
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:01:16.963Z",
+      "validThrough": "2027-03-01T09:30:46.677Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -529,5 +528,5 @@
       }
     }
   ],
-  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

@@ -169,23 +169,23 @@ export function buildListingHubMeta({ locale, count }: ListingHubArgs): string {
   switch (locale) {
     case 'it':
       base = n > 0
-        ? `Scopri ${n} offerte di lavoro in Ticino aggiornate oggi: sanità, EOC, case anziani, banche, uffici.`
-        : `Scopri le offerte di lavoro in Ticino aggiornate ogni giorno: sanità, EOC, case anziani, banche, uffici.`;
+        ? `Scopri ${n} offerte di lavoro in Ticino e consulta sede, requisiti e modalità di candidatura.`
+        : `Scopri le offerte di lavoro in Ticino e consulta sede, requisiti e modalità di candidatura.`;
       break;
     case 'en':
       base = n > 0
-        ? `Discover ${n} jobs in Ticino, Switzerland updated today: healthcare, EOC, care homes, banks, offices.`
-        : `Discover jobs in Ticino, Switzerland updated daily: healthcare, EOC, care homes, banks, offices.`;
+        ? `Discover ${n} jobs in Ticino, Switzerland with locations, job requirements and application details.`
+        : `Discover jobs in Ticino, Switzerland with locations, job requirements and application details.`;
       break;
     case 'de':
       base = n > 0
-        ? `Entdecke ${n} Stellenangebote im Tessin, täglich aktualisiert: Pflege, EOC, Altersheime, Banken, Büros.`
-        : `Entdecke Stellenangebote im Tessin, täglich aktualisiert: Pflege, EOC, Altersheime, Banken, Büros.`;
+        ? `Entdecke ${n} Stellenangebote im Tessin mit Angaben zu Arbeitsort, Aufgaben und Bewerbung.`
+        : `Entdecke Stellenangebote im Tessin mit Angaben zu Arbeitsort, Aufgaben und Bewerbung.`;
       break;
     case 'fr':
       base = n > 0
-        ? `Découvrez ${n} offres d'emploi au Tessin mises à jour aujourd'hui : santé, EOC, EMS, banques, bureaux.`
-        : `Découvrez les offres d'emploi au Tessin mises à jour chaque jour : santé, EOC, EMS, banques, bureaux.`;
+        ? `Découvrez ${n} offres d'emploi au Tessin avec le lieu de travail et les critères du poste.`
+        : `Découvrez les offres d'emploi au Tessin avec le lieu de travail et les critères du poste.`;
       break;
   }
   return finalizeJobHubMeta(base, locale);

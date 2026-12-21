@@ -1176,3 +1176,148 @@ describe('transport failures in the shared crawler — HTTP 401 is a failed fetc
     expect(result.sourceFetchFailures).toBe(0);
   });
 });
+
+describe('web discovery search fallback', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const company = { name: 'Example', website: 'https://example.test/' };
+  const config = { webDiscoveryEnabled: true };
+  const rss = (links: string[]) => `<rss>${links.map((link) => `<item><link>${link}</link></item>`).join('')}</rss>`;
+  const html = (links: string[]) => links.map((link) => `<a class="result__a" href="${link}">result</a>`).join('');
+
+  it('uses DuckDuckGo when Bing returns only filtered URLs', async () => {
+    const calls: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
+      const url = String(input);
+      calls.push(url);
+      if (url.includes('bing.com')) return new Response(rss(['https://unrelated.test/jobs', 'https://example.test/jobs/file.pdf']));
+      if (url.includes('duckduckgo.com')) return new Response(html(['https://example.test/jobs/engineer', 'https://unrelated.test/jobs']));
+      throw new Error(`Unexpected fetch: ${url}`);
+    }));
+    const result = await __testables.discoverCareerUrlsFromWebSearch(company, config);
+    expect(result.urls).toEqual(['https://example.test/jobs/engineer']);
+    expect(result.hits).toBe(result.queries);
+    expect(calls.filter((url) => url.includes('duckduckgo.com'))).toHaveLength(result.queries);
+  });
+
+  it('keeps useful Bing results and honors its result cap', async () => {
+    const calls: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
+      const url = String(input);
+      calls.push(url);
+      if (!url.includes('bing.com')) throw new Error(`Unexpected fetch: ${url}`);
+      return new Response(rss(Array.from({ length: 15 }, (_, index) => `https://example.test/jobs/${index}`)));
+    }));
+    const result = await __testables.discoverCareerUrlsFromWebSearch(company, config);
+    expect(result.urls).toHaveLength(8);
+    expect(result.hits).toBe(result.queries * 8);
+    expect(calls).toHaveLength(result.queries);
+  });
+
+  it('uses DuckDuckGo after a Bing error', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.includes('bing.com')) return new Response('', { status: 503 });
+      if (url.includes('duckduckgo.com')) return new Response(html(['https://example.test/careers/role']));
+      throw new Error(`Unexpected fetch: ${url}`);
+    }));
+    const result = await __testables.discoverCareerUrlsFromWebSearch(company, config);
+    expect(result.urls).toEqual(['https://example.test/careers/role']);
+  });
+});
+
+describe('job location geocoding without Google', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    vi.useRealTimers();
+  });
+
+  it('resolves Swiss CAP and Italian border municipalities without a fetch', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubEnv('GOOGLE_MAPS_API_KEY', 'unused-legacy-key');
+
+    await expect(__testables.geocodeLocation('CH-6500 Bellinzona')).resolves.toMatchObject({ country: 'CH', source: 'local' });
+    await expect(__testables.geocodeLocation('Agra (VA), Italia')).resolves.toMatchObject({
+      country: 'IT', province: 'varese', source: 'local',
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('uses an exact Swiss GeoAdmin match and ignores fuzzy matches', async () => {
+    const fetchMock = vi.fn(async () => Response.json({
+      results: [
+        { attrs: { origin: 'gg25', label: '<b>Ein anderer Ort</b> (BE)' } },
+        { attrs: { origin: 'zipcode', label: '3986 <b>Testalpe</b> (VS)' } },
+      ],
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(__testables.geocodeLocation('3986 Testalpe, Svizzera')).resolves.toMatchObject({
+      country: 'CH', cantonShort: 'VS', source: 'geoadmin',
+    });
+    await __testables.geocodeLocation('3986 Testalpe, Svizzera');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url] = fetchMock.mock.calls[0] as unknown as [URL];
+    expect(url.hostname).toBe('api3.geo.admin.ch');
+    expect(url.searchParams.get('searchText')).toBe('3986 Testalpe');
+  });
+
+  it('keeps the public Nominatim endpoint out of unattended crawls', async () => {
+    vi.stubEnv('JOBS_NOMINATIM_SEARCH_URL', 'https://nominatim.openstreetmap.org/search');
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(__testables.geocodeLocation('Località Sconosciuta, Italia')).resolves.toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('uses the configured fallback from the batch filter', async () => {
+    vi.useFakeTimers();
+    vi.stubEnv('JOBS_NOMINATIM_SEARCH_URL', 'https://geocoder.example.test/search');
+    const fetchMock = vi.fn(async (url: URL) => {
+      expect(url.hostname).toBe('geocoder.example.test');
+      return Response.json([{
+        lat: '41.9', lon: '12.5', address: { country_code: 'it', state: 'Lazio', county: 'Roma' },
+      }]);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const result = __testables.filterJobsByGeolocation([{
+      title: 'Offer', company: 'Example', location: 'Roma, Italia',
+    }]);
+
+    await vi.advanceTimersByTimeAsync(1200);
+    await expect(result).resolves.toMatchObject({ filtered: [], removedCount: 1 });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('falls back to configured Nominatim after ambiguous GeoAdmin and rejects ambiguous geography', async () => {
+    vi.useFakeTimers();
+    vi.stubEnv('JOBS_NOMINATIM_SEARCH_URL', 'https://geocoder.example.test/search');
+    const row = (state: string) => ({
+      address: { country_code: 'ch', state }, lat: '47', lon: '8',
+    });
+    const fetchMock = vi.fn(async (url: URL) => {
+      if (url.hostname === 'api3.geo.admin.ch') return Response.json({
+        results: ['ZH', 'BE'].map((canton) => ({ attrs: { origin: 'gg25', label: `<b>Testweiler</b> (${canton})` } })),
+      });
+      if (url.hostname === 'geocoder.example.test') {
+        return Response.json(url.searchParams.get('q')?.includes('Testweiler')
+          ? [row('Zurich')] : [row('Zurich'), row('Bern')]);
+      }
+      throw new Error(`Unexpected provider ${url.hostname}`);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const fallback = __testables.geocodeLocation('Testweiler, Schweiz');
+    await vi.advanceTimersByTimeAsync(1200);
+    await expect(fallback).resolves.toMatchObject({ country: 'CH', canton: 'zurich', source: 'nominatim' });
+    const ambiguous = __testables.geocodeLocation('Testtal');
+    await vi.advanceTimersByTimeAsync(1200);
+    await expect(ambiguous).resolves.toBeNull();
+    expect(fetchMock.mock.calls.map(([url]) => url.hostname)).toEqual([
+      'api3.geo.admin.ch', 'geocoder.example.test', 'geocoder.example.test',
+    ]);
+  });
+});

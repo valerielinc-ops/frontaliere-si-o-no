@@ -15,8 +15,10 @@ import { readFileSync } from 'node:fs';
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import * as router from '../infra/cloudflare-worker/locale-router.js';
 import { useArticlesApiBaseInjectionOff } from './helpers/articlesApiBaseInjectionOff';
+import { useAgentSearchMetaOff } from './helpers/agentSearchMetaOff';
 
 useArticlesApiBaseInjectionOff();
+useAgentSearchMetaOff();
 
 const { FIRST_PARTY_ASSET_URL_RE, staleAssetIntegrityHandler, stripStaleAssetIntegrity } = router;
 

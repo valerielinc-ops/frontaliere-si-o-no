@@ -30,7 +30,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { politeFetch } from './../polite-fetch.mjs';
-import { normalizeHost, registrableDomain, safeDecodePath } from './../registrable.mjs';
+import { isDiscoveryPdf, parseDiscoveryWebsite, safeDecodePath } from './../registrable.mjs';
 import { PROSPECTOR_DIR, WEB_CHANNEL_HEALTH_PATH } from './../config.mjs';
 
 const INDEX_HOST = 'https://index.commoncrawl.org';
@@ -56,6 +56,35 @@ const CAREER_PATH_RX = new RegExp(
   + ')(?:\\.[a-z0-9]{1,8})?(?:/|$|\\?)',
   'i',
 );
+
+function careerObservation(raw, platforms) {
+  const website = parseDiscoveryWebsite(raw);
+  if (!website) return null;
+  const { url, host, domain } = website;
+  const pathname = safeDecodePath(url);
+  if (!CAREER_PATH_RX.test(pathname)) return undefined;
+  const platform = platforms?.[domain];
+  const reflineId = host === 'apply.refline.ch' && !url.port
+    ? url.pathname.match(/^\/(\d+)(?:\/|$)/)?.[1] : null;
+  const provenSubdomain = !url.port && host !== domain
+    && (platform?.tenantShape === 'subdomain' || (platform?.tenantShape === 'mixed'
+      && Array.isArray(platform.hostEmployers?.[host]) && platform.hostEmployers[host].length === 1));
+  const tenantHost = reflineId ? `${host}/${reflineId}` : provenSubdomain ? host : '';
+  // A platform's landing page does not identify an employer.
+  if (!tenantHost && (domain === 'refline.ch' || (platform && platform.status !== 'rejected'))) return undefined;
+  if (tenantHost && platform?.status === 'rejected') return undefined;
+  if (isDiscoveryPdf(url)) return { host: domain, tenantHost, documentUrl: `${url.origin}${url.pathname}` };
+  if (tenantHost) return { host: domain, tenantHost, url: `https://${tenantHost}/` };
+  return { host: domain, url: raw };
+}
+
+function collectCareerObservation(observations, current) {
+  const key = current.tenantHost || current.host;
+  const prior = observations.get(key);
+  if (!prior || (current.url && (!prior.url || current.url.length < prior.url.length))) {
+    observations.set(key, current);
+  }
+}
 
 /**
  * The newest collection the index offers.
@@ -134,26 +163,18 @@ export async function careerPagesOnIndexPage(collection, page, options = {}) {
   if (!String(res.body || '').trim()) {
     return { employers: [], outcome: 'malformed', errorCode: 'empty_index_page' };
   }
-  /** @type {Map<string, string>} */
   const byHost = new Map();
   let malformedRows = 0;
   for (const line of res.body.split('\n')) {
     if (!line.trim()) continue;
     let url;
     try { url = JSON.parse(line).url; } catch { malformedRows++; continue; }
-    let u;
-    try { u = new URL(url); } catch { malformedRows++; continue; }
-    const p = safeDecodePath(u);
-    if (!CAREER_PATH_RX.test(p)) continue;
-    const host = normalizeHost(u.hostname);
-    const domain = registrableDomain(host);
-    // One careers URL per employer is all a trace needs, and the shortest path
-    // is the likeliest to be the careers INDEX rather than one vacancy on it.
-    const prev = byHost.get(domain);
-    if (!prev || url.length < prev.length) byHost.set(domain, url);
+    const observation = careerObservation(url, options.platforms);
+    if (observation === null) malformedRows++;
+    else if (observation) collectCareerObservation(byHost, observation);
   }
   return {
-    employers: [...byHost].map(([host, url]) => ({ host, url })),
+    employers: [...byHost.values()],
     outcome: malformedRows ? (byHost.size ? 'partial' : 'malformed') : 'complete',
     errorCode: malformedRows ? 'malformed_rows' : null,
   };
@@ -446,13 +467,12 @@ export async function sweepSwissCareerPages(opts = {}) {
   const pages = plan.pages;
   const pendingPages = new Set(plan.pendingPages);
 
-  /** @type {Map<string, string>} */
   const employers = new Map();
   const pagesRead = [];
   const failedPages = [];
   for (const p of pages) {
     const result = await careerPagesOnIndexPage(collection, p, opts);
-    for (const f of result.employers) if (!employers.has(f.host)) employers.set(f.host, f.url);
+    for (const f of result.employers) collectCareerObservation(employers, f);
     if (result.outcome === 'complete') {
       pagesRead.push(p);
       seen.add(p);
@@ -487,7 +507,7 @@ export async function sweepSwissCareerPages(opts = {}) {
     }
   }
   return finish({
-    employers: [...employers].map(([host, url]) => ({ host, url })),
+    employers: [...employers.values()],
     pagesRead,
     failedPages,
     totalPages,

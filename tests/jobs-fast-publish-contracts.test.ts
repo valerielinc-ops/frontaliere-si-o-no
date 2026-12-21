@@ -1,9 +1,11 @@
+import { AGENT_SEARCH_HEAD_HTML, articlesApiBaseScriptTag, setAgentSearchMetaForTests } from "../infra/cloudflare-worker/locale-router.js";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   acquireFastLaneWritableBatch,
+  deferFastShardHistoryCap,
   assertFastJobSitemapTargets,
   buildFastLaneExpectedPagePlan,
   buildFastLaneRequestHeaders,
@@ -16,9 +18,11 @@ import {
   prepareFastJobAssets,
   prepareOffloadedPages,
   prepareSitemapUpdates,
+  publishPreparedFastBatch,
   previousJobSitemapEntriesToRemove,
   pruneAssetDeferredRelatedLinks,
   selectBatch,
+  renderFastBatchWithinCap,
   validateFirstPartyAssets,
   validateFullBuildActiveJobAlternates,
   writeDryRunParityDiff,
@@ -58,6 +62,19 @@ const renderedJobParityFixture = `<!doctype html>
 const employerLink = '<p class=cbl><a href="/aziende/endress-hauser/">Endress+Hauser: offerte di lavoro &rarr;</a></p>';
 
 describe("jobs fast-publish parity diagnostics", () => {
+  beforeEach(() => setAgentSearchMetaForTests(false));
+  afterEach(() => setAgentSearchMetaForTests());
+
+  it.each([true, false])("matches live agent search metadata only when enabled (%s)", (enabled) => {
+    setAgentSearchMetaForTests(enabled);
+    const rendered = "<html><head><meta charset=utf-8></head><body></body></html>";
+    const live = rendered
+      .replace("<head>", "<head>" + articlesApiBaseScriptTag())
+      .replace("</head>", AGENT_SEARCH_HEAD_HTML + "</head>");
+    const comparison = normalizeJobHtmlForParity(live, rendered, []);
+    expect(comparison.live === comparison.rendered).toBe(enabled);
+  });
+
   it("compares the real page shape after the edge bootstrap and ignores only related jobs and the edge challenge", () => {
     const expectedRelatedHrefs = ["/cerca-lavoro-basilea/esempio/", "/cerca-lavoro-basilea/altra-offerta/"];
     const fixedRender = renderedJobParityFixture.replace("<section", `${employerLink}\n<section`);
@@ -274,6 +291,36 @@ describe("jobs fast-publish writer admission", () => {
       { section: "ticino", locale: "fr" },
       { section: "__sitemaps__", locale: "it" },
     ]);
+  });
+
+  it.each([49, 50])("publishes only the eligible offer when one shard has %i commits", async (count) => {
+    const batch = await deferFastShardHistoryCap(receipt, scopeForRoute, {
+      cap: 50,
+      readHistory: async ({ section, locale }) => section === "zurigo" && locale === "fr" ? count : 10,
+    });
+    expect([...batch.deferredIds]).toEqual(["busy"]);
+    expect(batch.receipt.pages).toEqual(receipt.pages.slice(2));
+    expect(batch.receipt.sitemapEntries).toEqual([receipt.sitemapEntries[1]]);
+    expect(batch.receipt.hubUpdates).toEqual([receipt.hubUpdates[2]]);
+
+    const push = vi.fn(async (route: string) => {
+      if (route.includes("/zurigo/")) throw new Error("simulated shard history rejection");
+      return route;
+    });
+    const saveJobs = vi.fn();
+    await publishPreparedFastBatch({
+      assertWriterHealthy: vi.fn(),
+      queueHubs: vi.fn(),
+      writeShards: () => Promise.all(batch.receipt.pages.map(({ path }) => push(path))),
+      purgeShards: async (routes: string[]) => routes,
+      verifyDetails: async () => ({ hubUpdates: batch.receipt.hubUpdates }),
+      writeSitemaps: vi.fn(),
+      saveJobs,
+      verifyHub: vi.fn(),
+      acknowledgeHubs: vi.fn(),
+    });
+    expect(push.mock.calls).toEqual([["/ticino/offer/"], ["/fr/ticino/offer/"]]);
+    expect(saveJobs).toHaveBeenCalledOnce();
   });
 
   it.each([[["zurigo:fr", "ticino:fr"]], [["__sitemaps__:it"]]])("retains writer-busy when the batch cannot make progress (%s)", async (busy) => {
@@ -670,8 +717,8 @@ describe("jobs fast-publish HTML asset contract", () => {
           previousPaths: [],
         },
       ],
-      resolveFixtureJobCanton,
       () => 0,
+      () => [],
     );
 
     expect(selected.map((candidate: { id: string }) => candidate.id)).toEqual([
@@ -869,5 +916,32 @@ describe("jobs fast-publish HTML asset contract", () => {
     expect(renderer).toContain(
       "if (!options.fastLane && jobCanton !== 'TI' && !isCompanyHubNamespaceSlug(job.slug, locale))",
     );
+  });
+});
+
+describe("fast publisher output cap", () => {
+  it("passes only the oldest fitting render to publication", async () => {
+    const candidates = ["oldest", "middle", "newest"].map((id) => ({ id }));
+    const render = vi.fn(async (batch: typeof candidates) => ({
+      pages: batch.flatMap(({ id }) => Array.from({ length: 80 }, () => ({ id }))),
+      hubUpdates: [{}],
+    }));
+    const publish = vi.fn();
+    const { batch, receipt, pageCount } = await renderFastBatchWithinCap(candidates, render);
+    await publish(receipt, batch);
+
+    expect(render.mock.calls.map(([attempt]) => attempt.map(({ id }) => id))).toEqual([
+      ["oldest", "middle", "newest"], ["oldest"],
+    ]);
+    expect(pageCount).toBe(81);
+    expect(publish).toHaveBeenCalledExactlyOnceWith(receipt, [candidates[0]]);
+    expect(candidates.map(({ id }) => id)).toEqual(["oldest", "middle", "newest"]);
+  });
+
+  it("fails when the actual singleton still exceeds the cap", async () => {
+    const render = vi.fn(async () => ({ pages: Array(200), hubUpdates: [{}] }));
+    await expect(renderFastBatchWithinCap([{ id: "oldest" }], render))
+      .rejects.toThrow("output page cap exceeded (201 > 200)");
+    expect(render).toHaveBeenCalledOnce();
   });
 });

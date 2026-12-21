@@ -30,6 +30,7 @@ import {
   buildListingHubH1,
   buildListingHubTitle,
 } from '../services/seo/job-board-titles';
+import { buildListingHubMeta } from '../services/seo/meta-descriptions';
 import { buildJobBoardSeo } from '../build-plugins/jobBoardSeoPure';
 import { salaryStatsJobHubHref } from '../build-plugins/salaryStatsChCantonPages';
 
@@ -98,6 +99,39 @@ describe('renderTiHubLatestJobsBlock', () => {
     expect(html).toContain('[contain-intrinsic-size:auto_1800px]');
   });
 
+  it('shows one localized date for the newest source-reported posting among the rendered cards', () => {
+    const older = job(3, { postingDateSource: 'reported' });
+    const newest = job(2, { postingDateSource: 'reported' });
+    const fallback = job(1, { postingDateSource: 'first-seen', firstSeenAt: daysAgo(1) });
+    const outsideGrid = job(0, { postingDateSource: 'reported' });
+    const withoutOutside = [older, fallback, newest, ...Array.from({ length: 9 }, (_, i) => job(i + 5))];
+
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      for (const list of [withoutOutside, [...withoutOutside].reverse()]) {
+        const html = renderTiHubLatestJobsBlock({ ...base, locale, jobs: [...list, outsideGrid] });
+        const dates = [...html.matchAll(/<time data-ti-hub-latest-posting datetime="([^"]+)">([^<]+)<\/time>/g)];
+        expect(dates).toHaveLength(1);
+        expect(dates[0][1]).toBe(newest.job.datePosted);
+        expect(dates[0][2]).toBe(new Intl.DateTimeFormat(`${locale}-CH`, {
+          dateStyle: 'long',
+          timeZone: 'Europe/Zurich',
+        }).format(new Date(newest.job.datePosted)));
+        expect(html.indexOf('data-ti-hub-latest-posting')).toBeLessThan(html.indexOf('data-listing-grid'));
+      }
+    }
+  });
+
+  it('omits the date when linked jobs carry only unverified, invalid or future dates', () => {
+    const jobs = [
+      job(1),
+      job(2, { postingDateSource: 'reported', datePosted: 'invalid', firstSeenAt: daysAgo(2) }),
+      job(3, { postingDateSource: 'reported', datePosted: daysAgo(-1) }),
+    ];
+    const html = renderTiHubLatestJobsBlock({ ...base, locale: 'it', jobs });
+    expect(html).toContain('data-listing-grid');
+    expect(html).not.toContain('data-ti-hub-latest-posting');
+  });
+
   it('escapes crawler-sourced stat values', () => {
     const html = renderTiHubLatestJobsBlock({
       ...base,
@@ -159,6 +193,18 @@ describe('applyTiHubLatestJobsSlot / patchTiHubFile', () => {
     expect(fs.readFileSync(file, 'utf-8')).toContain('>ok<');
     expect(patchTiHubFile(path.join(dir, 'missing.html'), 'x')).toBe('missing-file');
     fs.rmSync(dir, { recursive: true, force: true });
+  });
+});
+
+describe('Ticino hub metadata', () => {
+  it('keeps the measured count without refresh promises or fixed sector lists in any locale', () => {
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      for (const count of [0, 2, 943]) {
+        const description = buildListingHubMeta({ locale, count });
+        expect(description).not.toMatch(/\b(?:oggi|today|heute|eoc|sanità|healthcare|pflege|santé)\b|ogni giorno|daily|täglich|aujourd'hui|chaque jour|à jour|actualisées/i);
+        if (count > 0) expect(description).toContain(String(count));
+      }
+    }
   });
 });
 

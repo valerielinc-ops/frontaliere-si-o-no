@@ -1,10 +1,10 @@
 /**
  * Tariffa ufficiale dell'imposta alla fonte del Cantone Ticino (AFC/ESTV),
- * anno 2026, variante «N» (senza imposta di culto).
+ * anni 2026 e 2027, variante «N» (senza imposta di culto).
  *
- * Il dato sta in `data/withholding-tax/ti-2026.json`, generato A MANO da
- * `scripts/update-ti-withholding-tariffs.mjs` dal file `tar26ti` pubblicato
- * dall'AFC (la CI non scarica nulla). Questo modulo e' l'unico lettore: tutto il
+ * I dati in `data/withholding-tax/ti-<anno>.json` sono generati da
+ * `scripts/update-ti-withholding-tariffs.mjs` dai file annuali dell'AFC
+ * (la CI non scarica nulla). Questo modulo e' l'unico lettore: tutto il
  * sito (motore, calcolatori, pagine scenario) deve passare da qui e non
  * ricostruire aliquote a mano, interpolate o ridotte con fattori propri.
  *
@@ -26,18 +26,25 @@
  * L'arrotondamento a 5 centesimi del prelievo mensile in busta paga non e'
  * modellato (scarto massimo 0,30 CHF/anno).
  */
-import { tariffs as RAW_TARIFFS, taxYear } from '../data/withholding-tax/ti-2026.json';
+import { tariffs as TARIFFS_2026 } from '../data/withholding-tax/ti-2026.json';
+import { tariffs as TARIFFS_2027 } from '../data/withholding-tax/ti-2027.json';
+
 import { SWISS_CHILD_ALLOWANCE_ANNUAL } from '../constants';
+
+export type TicinoWithholdingTaxYear = 2026 | 2027;
 
 export type TicinoTariffLetter = 'A' | 'B' | 'C' | 'H' | 'R' | 'S' | 'T' | 'U';
 export type TicinoMaritalStatus = 'SINGLE' | 'MARRIED' | 'DIVORCED' | 'WIDOWED';
 
-/** Anno della tariffa caricata. */
-export const TI_WITHHOLDING_TARIFF_YEAR: number = taxYear;
+/** Anno di riferimento per i chiamanti che non selezionano una tariffa. */
+export const TI_WITHHOLDING_TARIFF_YEAR: TicinoWithholdingTaxYear = 2026;
 /** Massimo numero di figli coperto dalla tariffa generata (oltre si usa l'ultimo). */
 export const TI_TARIFF_MAX_CHILDREN = 5;
 
-const TARIFFS = RAW_TARIFFS as unknown as Readonly<Record<string, readonly number[]>>;
+const TARIFFS: Readonly<Record<TicinoWithholdingTaxYear, Readonly<Record<string, readonly number[]>>>> = {
+  2026: TARIFFS_2026,
+  2027: TARIFFS_2027,
+};
 
 export interface TicinoTariffSelector {
   maritalStatus: TicinoMaritalStatus | string;
@@ -69,8 +76,8 @@ export function ticinoTariffCode(sel: TicinoTariffSelector): string {
  * reddito MENSILE `monthlyIncomeCHF`. Sotto il primo scaglione (1 CHF/mese)
  * l'imposta e' zero. Ricerca binaria sulle coppie [da, aliquota].
  */
-export function ticinoTariffRateForMonthly(code: string, monthlyIncomeCHF: number): number {
-  const flat = TARIFFS[code];
+export function ticinoTariffRateForMonthly(code: string, monthlyIncomeCHF: number, year: TicinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR): number {
+  const flat = TARIFFS[year][code];
   if (!flat) throw new Error(`withholdingTariffTi: codice tariffa sconosciuto "${code}"`);
   if (!Number.isFinite(monthlyIncomeCHF) || monthlyIncomeCHF < flat[0]) return 0;
   let lo = 0;
@@ -95,17 +102,22 @@ export function ticinoSourceTaxableIncomeCHF(annualGrossCHF: number, children: n
 }
 
 /** Aliquota per un reddito ANNUO soggetto (lordo + assegni familiari), letta sul mese medio. */
-export function ticinoTariffRate(code: string, annualTaxableIncomeCHF: number): number {
-  return ticinoTariffRateForMonthly(code, annualTaxableIncomeCHF / 12);
+export function ticinoTariffRate(code: string, annualTaxableIncomeCHF: number, year: TicinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR): number {
+  return ticinoTariffRateForMonthly(code, annualTaxableIncomeCHF / 12, year);
 }
 
 /** Imposta annua alla fonte (CHF) sul reddito annuo soggetto. */
-export function ticinoWithholdingTaxCHF(code: string, annualTaxableIncomeCHF: number): number {
+export function ticinoWithholdingTaxCHF(code: string, annualTaxableIncomeCHF: number, year: TicinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR): number {
   if (!(annualTaxableIncomeCHF > 0)) return 0;
-  return annualTaxableIncomeCHF * ticinoTariffRate(code, annualTaxableIncomeCHF);
+  return annualTaxableIncomeCHF * ticinoTariffRate(code, annualTaxableIncomeCHF, year);
+}
+
+/** Controlla che il codice, senza suffisso di culto, sia pubblicato per l'anno. */
+export function hasTicinoTariffCode(code: string, year: TicinoWithholdingTaxYear): boolean {
+  return Object.hasOwn(TARIFFS[year], code);
 }
 
 /** Codici presenti nel dato (per i test e per chi vuole enumerarli). */
-export function ticinoTariffCodes(): string[] {
-  return Object.keys(TARIFFS);
+export function ticinoTariffCodes(year: TicinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR): string[] {
+  return Object.keys(TARIFFS[year]);
 }

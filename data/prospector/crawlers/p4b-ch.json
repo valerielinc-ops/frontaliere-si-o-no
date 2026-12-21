@@ -1,0 +1,27 @@
+{
+  "companyKey": "p4b-ch",
+  "companyName": "p4b ag",
+  "companyHost": "p4b.ch",
+  "verifiedEmployerDomain": "p4b.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.p4b.ch/jobs"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 19,
+  "sampleTitles": [
+    "Teamleiter:in Finanz- und Rechnungswesen & Controlling 80-100%",
+    "Fachspezialist:in Finanzen & Rechnungswesen 80–100 %",
+    "Teamleiter:in Data & Digital Operations 80–100 %",
+    "Finanzspezialist:in mit Fokus ERP und Digitalisierung 80–100%",
+    "System Engineer 80–100% (w/m/d)"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-21T14:42:40.812Z",
+  "candidateKey": "p4b@liebefeld"
+}

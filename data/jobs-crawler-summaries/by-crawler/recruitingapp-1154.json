@@ -4,11 +4,11 @@
   "detailRejected": 3,
   "key": "recruitingapp-1154",
   "label": "SGKB Bewerbermanagement Stellen",
-  "generatedAt": "2026-12-20T22:16:57.843Z",
+  "generatedAt": "2026-12-21T10:47:09.361Z",
   "total": 0,
   "discovered": 14,
   "parsed": 0,
-  "lastFetchOutcome": "selector_miss",
+  "lastFetchOutcome": "source_extraction_failed",
   "fetchReceipt": {
     "specKey": "recruitingapp-1154",
     "seedUrls": [
@@ -98,5 +98,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

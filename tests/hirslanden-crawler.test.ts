@@ -362,6 +362,12 @@ describe('Hirslanden Klinik crawler parser', () => {
     });
   });
 
+  it('recognizes a known city qualified by its matching canton in the listing', () => {
+    expect(parseLocation('Münchenstein - Kt. Basel-Land')).toEqual({ city: 'Münchenstein', postalCode: '' });
+    expect(parseLocation('Münchenstein - Kt. Basel-Stadt').city).toBe('Münchenstein - Kt. Basel-Stadt');
+    expect(parseLocation('Corporate Office - Kt. Basel-Land').city).toBe('Corporate Office - Kt. Basel-Land');
+  });
+
   it('does not invent a Zürich locality when the listing source is empty', () => {
     expect(parseLocation('')).toEqual({ city: '', postalCode: '' });
   });

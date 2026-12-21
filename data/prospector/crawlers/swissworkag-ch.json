@@ -1,0 +1,27 @@
+{
+  "companyKey": "swissworkag-ch",
+  "companyName": "SWAG Swiss Work AG",
+  "companyHost": "swissworkag.ch",
+  "verifiedEmployerDomain": "swissworkag.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://swissworkag.ch/all-jobs/"
+  ],
+  "detailTemplate": "/job/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "Elektromonteur / -Installateur",
+    "CNC-Dreher / Polymechaniker (m/w/d) 100 %",
+    "Call Center Agent 80-100% (m/w/d)",
+    "Branch Manager / Filialleiter Stellenvermittlung",
+    "Verkaufsberater/in Telekommunikation"
+  ],
+  "canton": "TI",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-21T14:40:56.717Z",
+  "candidateKey": "swag-work@pazzallo"
+}

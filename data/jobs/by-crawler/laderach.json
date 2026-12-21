@@ -1,7 +1,7 @@
 {
   "crawlerKey": "laderach",
-  "assembledAt": "2026-12-20T21:36:43.132Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T09:56:10.435Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "laderach-3a5c73cc79a2",
@@ -46,7 +46,10 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69505342/Verk%C3%A4ufer-Chocolaterie-Thun-20-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:34.021Z",
+      "crawledAt": "2026-12-21T09:55:21.146Z",
+      "previousSlugs": [
+        "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun"
@@ -58,9 +61,6 @@
           "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun"
         ]
       },
-      "previousSlugs": [
-        "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun"
-      ],
       "firstSeenAt": "2026-12-19T22:49:28.946Z",
       "salaryMin": 14200,
       "salaryMax": 19100,
@@ -80,7 +80,7 @@
       "addressRegion": "BE",
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T21:34:34.021Z",
+      "validThrough": "2027-03-20T09:55:21.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -126,7 +126,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69418043/Learning-Development-Specialist-%E2%80%93-Young-Talent-Berufsbildung-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:33.612Z",
+      "crawledAt": "2026-12-21T09:55:20.859Z",
       "previousSlugs": [
         "learning-development-specialist-young-talent-berufsbildung-w-m-d-laderach-bilten"
       ],
@@ -160,7 +160,7 @@
       "addressRegion": "GL",
       "streetAddress": "Bilten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:34:33.612Z",
+      "validThrough": "2027-03-18T09:55:20.859Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69401683/Teamleiter-Figuren-Halbfabrikate-100-Ennenda-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:33.508Z",
+      "crawledAt": "2026-12-21T09:55:20.791Z",
       "previousSlugs": [
         "teamleiter-figuren-halbfabrikate-100-ennenda-w-m-d-laderach-ennenda"
       ],
@@ -254,7 +254,7 @@
       },
       "streetAddress": "Bleiche 14",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T21:34:33.508Z",
+      "validThrough": "2027-03-18T09:55:20.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -300,7 +300,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69400383/Stv-Filialleiter-Chocolaterie-Interlaken-80-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:33.411Z",
+      "crawledAt": "2026-12-21T09:55:20.721Z",
       "previousSlugs": [
         "stv-filialleiter-chocolaterie-interlaken-80-w-m-d-laderach-interlaken"
       ],
@@ -334,7 +334,7 @@
       "addressRegion": "BE",
       "streetAddress": "Interlaken",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:34:33.411Z",
+      "validThrough": "2027-03-18T09:55:20.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -380,7 +380,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69346027/Verk%C3%A4ufer-Chocolaterie-Solothurn-40-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:33.304Z",
+      "crawledAt": "2026-12-21T09:55:20.650Z",
       "previousSlugs": [
         "verkaufer-chocolaterie-solothurn-40-w-m-d-laderach-solothurn"
       ],
@@ -414,7 +414,7 @@
       "addressRegion": "SO",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:34:33.304Z",
+      "validThrough": "2027-03-15T09:55:20.650Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -460,7 +460,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69344487/Stundenaushilfe-40-60-Chocolaterie-St-Moritz-befristet-bis-M%C3%A4rz-2027-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:33.212Z",
+      "crawledAt": "2026-12-21T09:55:20.576Z",
       "previousSlugs": [
         "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-sankt-moritz",
         "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-schweiz-ag-sankt-moritz"
@@ -496,7 +496,7 @@
       "addressRegion": "GR",
       "streetAddress": "Sankt Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:34:33.212Z",
+      "validThrough": "2027-03-15T09:55:20.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -522,7 +522,7 @@
       "descriptionByLocale": {
         "it": "La ragione è il produttore svizzero di cioccolato Läderach. Fondata nel 1962, l'azienda a conduzione familiare impiega oltre 2.500 persone provenienti da più di 80 paesi del gruppo e attualmente sta crescendo. La sede centrale dell'azienda si trova nel cantone di Glarona. Di fronte al pittoresco paesaggio alpino, produciamo i nostri cioccolatini freschi e sviluppiamo nuove idee creative nei team dell'Alain.\n\nLa nostra divisione commerciale \"61 Funzioni\" ha una serie di attività. Oltre ai nostri finanziamenti e servizi IT, abbiamo anche marketing globale e gestione delle vendite, nonché capitale umano. Qui vengono create idee fresche, che conduciamo insieme al successo. Ci preoccupiamo della nostra responsabilità e del lavoro connesso. Vuoi partecipare a questo? Poi vieni da noi.\n\nEcco cosa ti aspetta.\n\n- Siete responsabili dello sviluppo e dell'implementazione di strumenti al dettaglio e materiali non alimentari per i nostri negozi in tutto il mondo, dai display e stand di prodotti alle soluzioni di confezionamento e presentazione ai materiali stagionali. Controllate i progetti dall'analisi della domanda e briefing ai campioni e alle approvazioni all'introduzione\n\n- Si pianificano esigenze stagionali e quantità di ordini in base ai dati di vendita, ordine e inventario, coordinare l'approvvigionamento e la disponibilità nei nostri mercati e sviluppare continuamente la pianificazione per ridurre le strozzature e le scorte eccessive\n\n- Gestisci progetti indipendentemente con i fornitori e con i tipi di: PUSA, Visual Merchandising, Product Management, Logistics e le nostre organizzazioni del paese. Tieni d'occhio la qualità, i costi, le date e le esigenze dei nostri negozi\n\n- Gestisce la gamma esistente di strumenti e materiali al dettaglio durante tutto il ciclo di vita, coordina le regolazioni e i rollouts e, insieme ai team competenti, assicura i dati corretti dell'articolo e dell'ordine\n\n- Analizza i processi e i dati, apporta miglioramenti concreti e sviluppa standard pratici e strumenti che supportano i nostri mercati internazionali nel business quotidiano\n\nPorta questo con te\n\n- Hai una laurea in amministrazione aziendale, marketing o campi correlati o una qualifica comparabile\n\n- Hai almeno 5 anni di esperienza nella gestione di prodotti o progetti, idealmente con prodotti fisici non alimentari, materiali al dettaglio o nel contesto internazionale della vendita al dettaglio\n\n- Lei controlla diversi progetti in modo indipendente e strutturato e può pesare in modo sicuro i requisiti, i costi, la qualità e le scadenze l'uno contro l'altro\n\n- Lavorate con Excel e Microsoft 365 in modo analitico e sicuro; l'esperienza con i sistemi ERP (idealmente Comarch) è un plus\n\n- Comunichi in tedesco e inglese e ti piace lavorare con dipartimenti interni, mercati internazionali e fornitori esterni\n\nTe lo concediamo.\n\n- Un ambiente di lavoro emozionante con colleghi motivati\n\n- Una posizione con un sacco di responsabilità personale\n\n- La possibilità di portare idee nuove\n\n- Una cultura di feedback aperta e rispettosa\n\n- Formazione interna ed esterna\n\n- Opportunità di carriera individuali\n\n- Sconti generosi sui nostri prodotti\n\n- Cioccolato sul posto di lavoro\n\n- Parcheggio gratuito\n\n- Sconti al Läderach Café e ristorante personale\n\nE' una buona idea.\n\nContatto\n\nAllora fai domanda a noi. Fabio Ferromasca, Partner di TantSiev, è a tua disposizione per domande.\n\nChiediamo che lei capisca che non prendiamo in considerazione le agenzie esterne del personale al momento di ricoprire questa posizione.",
         "en": "The Swiss chocolate manufacturer Läderach is the reason for this. Founded in 1962, the family-owned company employs more than 2,500 people from more than 80 countries across the group, and is currently growing. The company's headquarters are located in the canton of Glarus. In front of the picturesque alpine scenery, we produce our fresh chocolates here and develop new creative ideas in the teams of the Alain.\n\nOur business division \"61 Functions\" has a number of activities. In addition to our finance and IT-Services, we also have global marketing and sales management as well as human capital. Fresh ideas are created every day here, which we lead together to success. We care about our own responsibility and connected work. Do you want to participate in this? Then come to us.\n\nThat's what awaits you\n\n- You are responsible for the development and implementation of retail tools and non-food materials for our stores worldwide, from displays and product stands to packaging and presentation solutions to seasonal materials. You control projects from demand analysis and briefing to samples and approvals to introduction\n\n- You plan seasonal needs and order quantities based on sales, order and inventory data, coordinate timely procurement and availability in our markets and continuously develop planning to reduce bottlenecks and overstocks\n\n- You run projects independently with suppliers as well as with the likes of: PUSA, Visual Merchandising, Product Management, Logistics and our country organizations. You keep an eye on quality, costs, dates and the requirements of our stores\n\n- You manage the existing range of retail tools and materials throughout the life cycle, coordinate adjustments and rollouts and, together with the relevant teams, secure correct article and order data\n\n- You analyze processes and data, deliver concrete improvements and develop practical standards, and tools that support our international markets in day-to-day business\n\nYou bring this with you\n\n- You have a degree in business administration, marketing or related fields or a comparable qualification\n\n- You have at least 5 years of experience in product or project management, ideally with physical non-food products, retail materials or in the international retail environment\n\n- You control several projects independently and structured and can safely weigh requirements, costs, quality and deadlines against each other\n\n- You work with Excel and Microsoft 365 in an analytical and secure way; experience with ERP systems (ideally Comarch) is a plus\n\n- You communicate in German and English and like to work with internal departments, international markets and external suppliers\n\nWe'll give you that\n\n- An exciting working environment with motivated colleagues\n\n- A position with a lot of personal responsibility\n\n- The possibility of bringing fresh ideas\n\n- An open and respectful feedback culture\n\n- Internal and external training\n\n- Individual career opportunities\n\n- Generous discounts on our products\n\n- Chocolate at the workplace\n\n- Free parking\n\n- Discounts in the Läderach Café and staff restaurant\n\nIt's a good idea.\n\nContact\n\nThen apply to us. Fabio Ferromasca, TalentSiev Partner, is at your disposal for questions.\n\nWe ask for your understanding that we do not take external personnel agencies into account when filling this position.",
-        "de": "Hochwertige frische Schokolade – dafür steht die Schweizer Schokoladenmanufaktur Läderach. 1962 gegründet, beschäftigt das Familienunternehmen heute gruppenweit über 2500 Menschen aus mehr als 80 Ländern, Tendenz steigend. Der Hauptsitz des Unternehmens liegt im Kanton Glarus. Vor malerischer Alpenkulisse produzieren wir hier unsere frischen Schokoladen und entwickeln in agilen Teams ständig neue, kreative Ideen.\n\nIn unserem Unternehmensbereich «Corporate Functions» sind verschiedene Tätigkeiten gebündelt. Neben unseren Finance- und IT-Services sind in diesem Bereich auch das globale Marketing und Sales Management sowie Human Resources angesiedelt. Täglich entstehen hier frische Ideen, die wir gemeinsam zum Erfolg führen. Eigenverantwortung und vernetztes Arbeiten sind uns besonders wichtig. Willst auch du daran teilhaben? Dann komm zu uns.\n\nDas erwartet dich\n\n- Du verantwortest die Entwicklung und Umsetzung von Retail Tools und Non-Food-Materialien für unsere Stores weltweit, von Displays und Produktständern über Verpackungs- und Präsentationslösungen bis zu saisonalen Materialien. Du steuerst Projekte von der Bedarfsanalyse und dem Briefing über Muster und Freigaben bis zur Einführung\n\n- Du planst saisonale Bedarfe und Bestellmengen auf Basis von Absatz-, Bestell- und Bestandsdaten, koordinierst die rechtzeitige Beschaffung und Verfügbarkeit in unseren Märkten und entwickelst die Planung kontinuierlich weiter, um Engpässe und Überbestände zu reduzieren\n\n- Du führst Projekte eigenständig mit Lieferanten sowie Procurement, Visual Merchandising, Product Management, Logistik und unseren Länderorganisationen. Dabei behältst du Qualität, Kosten, Termine und die Anforderungen unserer Stores im Blick\n\n- Du betreust das bestehende Sortiment an Retail Tools und Materialien über den gesamten Lebenszyklus, koordinierst Anpassungen und Rollouts und stellst gemeinsam mit den zuständigen Teams korrekte Artikel- und Bestelldaten sicher\n\n- Du analysierst Prozesse und Daten, leitest konkrete Verbesserungen ab und entwickelst praxistaugliche Standards, Guidelines und Tools, die unsere internationalen Märkte im Tagesgeschäft unterstützen\n\nDas bringst du mit\n\n- Du hast ein abgeschlossenes Studium in Betriebswirtschaft, Marketing oder einem verwandten Bereich oder eine vergleichbare Qualifikation\n\n- Du bringst mindestens 5 Jahre Erfahrung im Produkt- oder Projektmanagement mit, idealerweise mit physischen Non-Food-Produkten, Retail-Materialien oder im internationalen Retail-Umfeld\n\n- Du steuerst mehrere Projekte selbstständig und strukturiert und kannst Anforderungen, Kosten, Qualität und Termine sicher gegeneinander abwägen\n\n- Du arbeitest analytisch und sicher mit Excel und Microsoft 365; Erfahrung mit ERP-Systemen (idealerweise Comarch) ist ein Plus\n\n- Du kommunizierst verhandlungssicher auf Deutsch und Englisch und arbeitest gerne mit internen Fachbereichen, internationalen Märkten und externen Lieferanten zusammen\n\nDas bieten wir dir\n\n- Ein spannendes Arbeitsumfeld mit motivierten Kolleginnen und Kollegen\n\n- Eine Position mit viel Eigenverantwortung\n\n- Die Möglichkeit, frische Ideen einzubringen\n\n- Eine offene und respektvolle Feedbackkultur\n\n- Interne und externe Weiterbildungen\n\n- Individuelle Karrieremöglichkeiten\n\n- Grosszügige Rabatte auf unsere Produkte\n\n- Schokolade am Arbeitsplatz\n\n- Kostenlose Parkplätze\n\n- Vergünstigungen im Läderach Café und Personalrestaurant\n\nOwn it. Grow it. Make it fresh.\n\nKontakt\n\nKlingt interessant? Dann bewirb dich bei uns. Fabio Ferramosca , Talent Acquisition Partner, steht dir bei Fragen gern zur Verfügung.\n\nWir bitten um Verständnis, dass wir bei der Besetzung dieser Position keine externen Personalvermittlungen berücksichtigen.",
+        "de": "Hochwertige frische Schokolade – dafür steht die Schweizer Schokoladenmanufaktur Läderach. 1962 gegründet, beschäftigt das Familienunternehmen heute gruppenweit über 2500 Menschen aus mehr als 80 Ländern, Tendenz steigend. Der Hauptsitz des Unternehmens liegt im Kanton Glarus. Vor malerischer Alpenkulisse produzieren wir hier unsere frischen Schokoladen und entwickeln in agilen Teams ständig neue, kreative Ideen.\nIn unserem Unternehmensbereich «Corporate Functions» sind verschiedene Tätigkeiten gebündelt. Neben unseren Finance- und IT-Services sind in diesem Bereich auch das globale Marketing und Sales Management sowie Human Resources angesiedelt. Täglich entstehen hier frische Ideen, die wir gemeinsam zum Erfolg führen. Eigenverantwortung und vernetztes Arbeiten sind uns besonders wichtig. Willst auch du daran teilhaben? Dann komm zu uns.\n\nDas erwartet dich\n\n• Du verantwortest die Entwicklung und Umsetzung von Retail Tools und Non-Food-Materialien für unsere Stores weltweit, von Displays und Produktständern über Verpackungs- und Präsentationslösungen bis zu saisonalen Materialien. Du steuerst Projekte von der Bedarfsanalyse und dem Briefing über Muster und Freigaben bis zur Einführung\n\n• Du planst saisonale Bedarfe und Bestellmengen auf Basis von Absatz-, Bestell- und Bestandsdaten, koordinierst die rechtzeitige Beschaffung und Verfügbarkeit in unseren Märkten und entwickelst die Planung kontinuierlich weiter, um Engpässe und Überbestände zu reduzieren\n\n• Du führst Projekte eigenständig mit Lieferanten sowie Procurement, Visual Merchandising, Product Management, Logistik und unseren Länderorganisationen. Dabei behältst du Qualität, Kosten, Termine und die Anforderungen unserer Stores im Blick\n\n• Du betreust das bestehende Sortiment an Retail Tools und Materialien über den gesamten Lebenszyklus, koordinierst Anpassungen und Rollouts und stellst gemeinsam mit den zuständigen Teams korrekte Artikel- und Bestelldaten sicher\n\n• Du analysierst Prozesse und Daten, leitest konkrete Verbesserungen ab und entwickelst praxistaugliche Standards, Guidelines und Tools, die unsere internationalen Märkte im Tagesgeschäft unterstützen\n\nDas bringst du mit\n\n• Du hast ein abgeschlossenes Studium in Betriebswirtschaft, Marketing oder einem verwandten Bereich oder eine vergleichbare Qualifikation\n\n• Du bringst mindestens 5 Jahre Erfahrung im Produkt- oder Projektmanagement mit, idealerweise mit physischen Non-Food-Produkten, Retail-Materialien oder im internationalen Retail-Umfeld\n\n• Du steuerst mehrere Projekte selbstständig und strukturiert und kannst Anforderungen, Kosten, Qualität und Termine sicher gegeneinander abwägen\n\n• Du arbeitest analytisch und sicher mit Excel und Microsoft 365; Erfahrung mit ERP-Systemen (idealerweise Comarch) ist ein Plus\n\n• Du kommunizierst verhandlungssicher auf Deutsch und Englisch und arbeitest gerne mit internen Fachbereichen, internationalen Märkten und externen Lieferanten zusammen\n\nDas bieten wir dir\n\n• Ein spannendes Arbeitsumfeld mit motivierten Kolleginnen und Kollegen\n\n• Eine Position mit viel Eigenverantwortung\n\n• Die Möglichkeit, frische Ideen einzubringen\n\n• Eine offene und respektvolle Feedbackkultur\n\n• Interne und externe Weiterbildungen\n\n• Individuelle Karrieremöglichkeiten\n\n• Grosszügige Rabatte auf unsere Produkte\n\n• Schokolade am Arbeitsplatz\n\n• Kostenlose Parkplätze\n\n• Vergünstigungen im Läderach Café und Personalrestaurant\n\nOwn it. Grow it. Make it fresh.\n\nKlingt interessant? Dann bewirb dich bei uns. Fabio Ferramosca , Talent Acquisition Partner, steht dir bei Fragen gern zur Verfügung.\n\nWir bitten um Verständnis, dass wir bei der Besetzung dieser Position keine externen Personalvermittlungen berücksichtigen.",
         "fr": "Fondée en 1962, la société familiale emploie plus de 2 500 personnes de plus de 80 pays et est en pleine expansion. Le siège social de la société est situé dans le canton de Glarus. Face au paysage alpin pittoresque, nous produisons nos chocolats frais et développons de nouvelles idées créatives dans les équipes d'Alain.\n\nNotre division d'affaires «61 Fonctions» a un certain nombre d'activités. En plus de nos services financiers et informatiques, nous avons aussi la gestion du marketing et des ventes mondiales ainsi que le capital humain. Des idées fraîches sont créées chaque jour ici, que nous menons ensemble à la réussite. Nous nous soucions de notre propre responsabilité et de travail connecté. Voulez-vous participer à cela? Venez donc à nous.\n\nC'est ce qui vous attend.\n\n- Vous êtes responsable du développement et de la mise en œuvre d'outils de vente au détail et de matériaux non alimentaires pour nos magasins dans le monde entier, des présentoirs et stands de produits aux solutions d'emballage et de présentation aux matériaux saisonniers.\n\n- Vous planifiez les besoins saisonniers et les quantités de commandes en fonction des données de vente, de commande et d'inventaire, coordonnez les achats et la disponibilité en temps opportun sur nos marchés et développez continuellement la planification pour réduire les goulets d'étranglement et les surstocks\n\n- Vous exécutez des projets indépendamment avec les fournisseurs ainsi que des similaires de: PUSA, Visual Merchandising, Product Management, Logistics et nos organisations de pays. Vous gardez un oeil sur la qualité, les coûts, les dates et les exigences de nos magasins\n\n- Vous gérez la gamme existante d'outils et de matériaux de vente tout au long du cycle de vie, coordonnez les réglages et les déploiements et, avec les équipes concernées, sécurisez les données d'article et de commande correctes\n\n- Vous analysez les processus et les données, vous apportez des améliorations concrètes et vous développez des normes pratiques et des outils qui soutiennent nos marchés internationaux dans nos activités quotidiennes\n\nApporte ça avec toi.\n\n- Vous avez un diplôme en administration des affaires, marketing ou domaines connexes ou une qualification comparable\n\n- Vous avez au moins 5 ans d'expérience dans la gestion de produits ou de projets, idéalement avec des produits physiques non alimentaires, des matériaux de vente au détail ou dans l'environnement de vente au détail international\n\n- Vous contrôlez plusieurs projets indépendamment et structurés et pouvez peser en toute sécurité les exigences, les coûts, la qualité et les délais entre eux\n\n- Vous travaillez avec Excel et Microsoft 365 de manière analytique et sécurisée; expérience avec les systèmes ERP (idéalement Comarch) est un plus\n\n- Vous communiquez en allemand et en anglais et aimez travailler avec les services internes, les marchés internationaux et les fournisseurs externes\n\nOn vous donne ça.\n\n- Un environnement de travail passionnant avec des collègues motivés\n\n- Un poste avec beaucoup de responsabilités personnelles\n\n- La possibilité d'apporter des idées nouvelles\n\n- Une culture ouverte et respectueuse de la rétroaction\n\n- Formation interne et externe\n\n- Possibilités de carrière individuelles\n\n- De généreuses réductions sur nos produits\n\n- Chocolat sur le lieu de travail\n\n- Parking gratuit\n\n- Réductions dans le Café Läderach et restaurant du personnel\n\nC'est une bonne idée.\n\nPersonne à contacter\n\nFabio Ferromasca, Talentsiev Partner, est à votre disposition pour les questions.\n\nNous demandons que vous compreniez que nous ne prenons pas en compte les agences externes de personnel pour combler ce poste."
       },
       "sourceLang": "de",
@@ -542,7 +542,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69260822/Global-Retail-Tools-Solutions-Manager-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:32.715Z",
+      "crawledAt": "2026-12-21T09:55:20.116Z",
       "previousSlugs": [
         "global-retail-tools-solutions-manager-laderach-bilten"
       ],
@@ -574,7 +574,7 @@
       "addressRegion": "GL",
       "streetAddress": "Bilten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:34:32.715Z",
+      "validThrough": "2027-03-15T09:55:20.116Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -620,7 +620,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68935506/Senior-Designer-Packaging-Project-Manager-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:32.068Z",
+      "crawledAt": "2026-12-21T09:55:19.754Z",
       "previousSlugs": [
         "senior-designer-packaging-project-manager-laderach-bilten"
       ],
@@ -648,7 +648,7 @@
       "addressRegion": "GL",
       "streetAddress": "Bilten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:34:32.068Z",
+      "validThrough": "2027-02-23T09:55:19.754Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -694,7 +694,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69117387/Filialleiter-Chocolaterie-Graub%C3%BCnden-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:31.964Z",
+      "crawledAt": "2026-12-21T09:55:19.675Z",
       "previousSlugs": [
         "filialleiter-chocolaterie-chur-w-m-d-laderach-chur",
         "filialleiter-chocolaterie-graubunden-w-m-d-laderach-chur"
@@ -730,7 +730,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:34:31.964Z",
+      "validThrough": "2027-03-03T09:55:19.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -776,7 +776,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68882526/Stv-Filialleiter-Chocolaterie-Bern-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:31.414Z",
+      "crawledAt": "2026-12-21T09:55:19.281Z",
       "previousSlugs": [
         "stv-filialleiter-chocolaterie-bern-w-m-d-laderach-bern"
       ],
@@ -810,7 +810,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:34:31.414Z",
+      "validThrough": "2027-02-20T09:55:19.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -836,7 +836,7 @@
       "descriptionByLocale": {
         "it": "Designazione delle merci\n\nLa ragione è il produttore svizzero di cioccolato Läderach. Fondata nel 1962, l'azienda a conduzione familiare impiega oltre 2.500 persone provenienti da più di 80 paesi del gruppo e attualmente sta crescendo. La sede centrale dell'azienda si trova nel cantone di Glarona. Di fronte al pittoresco paesaggio alpino, produciamo i nostri cioccolatini freschi e sviluppiamo nuove idee creative nei team dell'Alain.\n\nLa nostra divisione commerciale \"61 Funzioni\" ha una serie di attività. Oltre ai nostri finanziamenti e servizi IT, abbiamo anche marketing globale e gestione delle vendite, nonché capitale umano. Qui vengono create idee fresche, che conduciamo insieme al successo. Ci preoccupiamo della nostra responsabilità e del lavoro connesso. Vuoi partecipare a questo? Poi vieni da noi.\n\nEcco cosa ti aspetta.\n\n- Conducete progetti di infrastrutture globali e di lavoro impegnativi dalla pianificazione all'implementazione, tra cui segmentazione della rete, aggiornamenti dei data center, iniziative cloud e programmi di modernizzazione\n- Siete responsabili della portata, della pianificazione, del calendario e del bilancio del progetto e assicurate una comunicazione chiara con tutte le parti interessate\n- Controlli i team di progetto interni ed esterni in diversi dipartimenti e assicuri una cooperazione efficiente\n- Assicurate la disponibilità operativa con criteri di accettazione, documentazione e consegna chiari, nonché cataloghi di servizi coordinati e SOP\n- Controllate fornitori e partner esterni, controllate le offerte e la qualità delle consegne e assicurate il rispetto dei nostri standard IT, architettura, sicurezza, ciclo di vita e protezione dei dati\n\nPorta questo con te\n\n- Hai almeno quattro anni di esperienza nell'infrastruttura IT e hai già gestito con successo progetti tecnici di piccole e medie dimensioni in ambienti ibridi on-premises e cloud\n- Hai una conoscenza sana di almeno due aree: Rete, Servizi Cloud, Posto di lavoro o Data Center\n- Hai esperienza nel coordinamento di team interni e partner esterni e internazionali\n- Convincere con il progetto e la gestione degli stakeholder, una comunicazione chiara e un modo strutturato e orientato alla soluzione di lavoro\n- Hai una laurea in informatica o tecnologia dell'informazione o una qualifica pratica comparabile e comunicare in inglese e tedesco. Le certificazioni come PMP o ITIL Foundation sono vantaggiose\n\nTe lo concediamo.\n\n- Un ambiente di lavoro emozionante con colleghi motivati\n- Una posizione con un sacco di responsabilità personale\n- La possibilità di portare idee nuove\n- Una cultura di feedback aperta e rispettosa\n- Formazione interna ed esterna\n- Opportunità di carriera individuali\n- Sconti generosi sui nostri prodotti\n- Cioccolato sul posto di lavoro\n- Parcheggio gratuito\n- Sconti al Läderach Café e ristorante personale\n\nContatto\n\nAllora fai domanda a noi. Fabio Ferromasca, Partner di TantSiev, è a tua disposizione per domande.\n\nChiediamo che lei capisca che non prendiamo in considerazione le agenzie esterne del personale al momento di ricoprire questa posizione.",
         "en": "Description\n\nThe Swiss chocolate manufacturer Läderach is the reason for this. Founded in 1962, the family-owned company employs more than 2,500 people from more than 80 countries across the group, and is currently growing. The company's headquarters are located in the canton of Glarus. In front of the picturesque alpine scenery, we produce our fresh chocolates here and develop new creative ideas in the teams of the Alain.\n\nOur business division \"61 Functions\" has a number of activities. In addition to our finance and IT-Services, we also have global marketing and sales management as well as human capital. Fresh ideas are created every day here, which we lead together to success. We care about our own responsibility and connected work. Do you want to participate in this? Then come to us.\n\nThat's what awaits you\n\n- You lead challenging global infrastructure and workplace projects from planning to implementation, including network segmentation, data center upgrades, cloud initiatives and modernization programs\n- You are responsible for project scope, planning, schedule and budget and ensure clear communication with all relevant stakeholders\n- You control internal and external project teams across different departments and ensure efficient cooperation\n- You ensure the operational readiness by clear acceptance criteria, documentation and handovers as well as coordinated service catalogues and SOPs\n- You control external providers and partners, check offers and delivery quality and ensure compliance with our IT, architecture, security, lifecycle and data protection standards\n\nYou bring this with you\n\n- You have at least four years of experience in IT infrastructure and have already successfully managed small to medium-sized technical projects in hybrid on-premises and cloud environments\n- You have a sound knowledge of at least two areas: Network, Cloud Services, Workplace or Data Center\n- You have experience in coordinating internal teams as well as external and international partners\n- You convince with project and stakeholder management, clear communication and a structured and solution-oriented way of working\n- You have a degree in computer science or information technology or a comparable practical qualification and communicate in English and German. Certifications such as PMP or ITIL Foundation are advantageous\n\nWe'll give you that\n\n- An exciting working environment with motivated colleagues\n- A position with a lot of personal responsibility\n- The possibility of bringing fresh ideas\n- An open and respectful feedback culture\n- Internal and external training\n- Individual career opportunities\n- Generous discounts on our products\n- Chocolate at the workplace\n- Free parking\n- Discounts in the Läderach Café and staff restaurant\n\nContact\n\nThen apply to us. Fabio Ferromasca, TalentSiev Partner, is at your disposal for questions.\n\nWe ask for your understanding that we do not take external personnel agencies into account when filling this position.",
-        "de": "Beschreibung\n\nHochwertige frische Schokolade – dafür steht die Schweizer Schokoladenmanufaktur Läderach. 1962 gegründet, beschäftigt das Familienunternehmen heute gruppenweit über 2500 Menschen aus mehr als 80 Ländern, Tendenz steigend. Der Hauptsitz des Unternehmens liegt im Kanton Glarus. Vor malerischer Alpenkulisse produzieren wir hier unsere frischen Schokoladen und entwickeln in agilen Teams ständig neue, kreative Ideen.\n\nIn unserem Unternehmensbereich «Corporate Functions» sind verschiedene Tätigkeiten gebündelt. Neben unseren Finance- und IT-Services sind in diesem Bereich auch das globale Marketing und Sales Management sowie Human Resources angesiedelt. Täglich entstehen hier frische Ideen, die wir gemeinsam zum Erfolg führen. Eigenverantwortung und vernetztes Arbeiten sind uns besonders wichtig. Willst auch du daran teilhaben? Dann komm zu uns.\n\nDas erwartet dich\n\n- Du leitest anspruchsvolle globale Infrastruktur- und Workplace-Projekte von der Planung bis zur Umsetzung, darunter Netzwerksegmentierung, Rechenzentrums-Upgrades, Cloud-Initiativen und Modernisierungsprogramme\n- Du verantwortest Projektumfang, Planung, Zeitplan und Budget und stellst eine klare Kommunikation mit allen relevanten Stakeholdern sicher\n- Du steuerst interne und externe Projektteams über verschiedene Fachbereiche hinweg und sorgst für eine effiziente Zusammenarbeit\n- Du stellst die Betriebsbereitschaft durch klare Abnahmekriterien, Dokumentationen und Übergaben sowie abgestimmte Servicekataloge und SOPs sicher\n- Du steuerst externe Anbieter und Partner, prüfst Angebote sowie Lieferqualität und stellst die Einhaltung unserer IT-, Architektur-, Security-, Lifecycle- und Datenschutzstandards sicher\n\nDas bringst du mit\n\n- Du bringst mindestens vier Jahre Erfahrung in der IT-Infrastruktur mit und hast bereits kleine bis mittelgrosse technische Projekte in hybriden On-Premises- und Cloud-Umgebungen erfolgreich geleitet\n- Du verfügst über fundierte Kenntnisse in mindestens zwei Bereichen: Netzwerk, Cloud Services, Workplace oder Rechenzentrum\n- Du hast Erfahrung in der Koordination interner Teams sowie externer und internationaler Partner\n- Du überzeugst mit Projekt- und Stakeholder-Management, klarer Kommunikation sowie einer strukturierten und lösungsorientierten Arbeitsweise\n- Du verfügst über einen Abschluss in Informatik oder Informationstechnologie oder eine vergleichbare praktische Qualifikation und kommunizierst fliessend auf Deutsch und Englisch. Zertifizierungen wie PMP oder ITIL Foundation sind von Vorteil\n\nDas bieten wir dir\n\n- Ein spannendes Arbeitsumfeld mit motivierten Kolleginnen und Kollegen\n- Eine Position mit viel Eigenverantwortung\n- Die Möglichkeit, frische Ideen einzubringen\n- Eine offene und respektvolle Feedbackkultur\n- Interne und externe Weiterbildungen\n- Individuelle Karrieremöglichkeiten\n- Grosszügige Rabatte auf unsere Produkte\n- Schokolade am Arbeitsplatz\n- Kostenlose Parkplätze\n- Vergünstigungen im Läderach Café und Personalrestaurant\n\nKontakt\n\nKlingt interessant? Dann bewirb dich bei uns. Fabio Ferramosca , Talent Acquisition Partner, steht dir bei Fragen gern zur Verfügung.\n\nWir bitten um Verständnis, dass wir bei der Besetzung dieser Position keine externen Personalvermittlungen berücksichtigen.",
+        "de": "Hochwertige frische Schokolade – dafür steht die Schweizer Schokoladenmanufaktur Läderach. 1962 gegründet, beschäftigt das Familienunternehmen heute gruppenweit über 2500 Menschen aus mehr als 80 Ländern, Tendenz steigend. Der Hauptsitz des Unternehmens liegt im Kanton Glarus. Vor malerischer Alpenkulisse produzieren wir hier unsere frischen Schokoladen und entwickeln in agilen Teams ständig neue, kreative Ideen.\nIn unserem Unternehmensbereich «Corporate Functions» sind verschiedene Tätigkeiten gebündelt. Neben unseren Finance- und IT-Services sind in diesem Bereich auch das globale Marketing und Sales Management sowie Human Resources angesiedelt. Täglich entstehen hier frische Ideen, die wir gemeinsam zum Erfolg führen. Eigenverantwortung und vernetztes Arbeiten sind uns besonders wichtig. Willst auch du daran teilhaben? Dann komm zu uns.\n\nDas erwartet dich\n\n• Du leitest anspruchsvolle globale Infrastruktur- und Workplace-Projekte von der Planung bis zur Umsetzung, darunter Netzwerksegmentierung, Rechenzentrums-Upgrades, Cloud-Initiativen und Modernisierungsprogramme\n\n• Du verantwortest Projektumfang, Planung, Zeitplan und Budget und stellst eine klare Kommunikation mit allen relevanten Stakeholdern sicher\n\n• Du steuerst interne und externe Projektteams über verschiedene Fachbereiche hinweg und sorgst für eine effiziente Zusammenarbeit\n\n• Du stellst die Betriebsbereitschaft durch klare Abnahmekriterien, Dokumentationen und Übergaben sowie abgestimmte Servicekataloge und SOPs sicher\n\n• Du steuerst externe Anbieter und Partner, prüfst Angebote sowie Lieferqualität und stellst die Einhaltung unserer IT-, Architektur-, Security-, Lifecycle- und Datenschutzstandards sicher\n\nDas bringst du mit\n\n• Du bringst mindestens vier Jahre Erfahrung in der IT-Infrastruktur mit und hast bereits kleine bis mittelgrosse technische Projekte in hybriden On-Premises- und Cloud-Umgebungen erfolgreich geleitet\n\n• Du verfügst über fundierte Kenntnisse in mindestens zwei Bereichen: Netzwerk, Cloud Services, Workplace oder Rechenzentrum\n\n• Du hast Erfahrung in der Koordination interner Teams sowie externer und internationaler Partner\n\n• Du überzeugst mit Projekt- und Stakeholder-Management, klarer Kommunikation sowie einer strukturierten und lösungsorientierten Arbeitsweise\n\n• Du verfügst über einen Abschluss in Informatik oder Informationstechnologie oder eine vergleichbare praktische Qualifikation und kommunizierst fliessend auf Deutsch und Englisch. Zertifizierungen wie PMP oder ITIL Foundation sind von Vorteil\n\nDas bieten wir dir\n\n• Ein spannendes Arbeitsumfeld mit motivierten Kolleginnen und Kollegen\n\n• Eine Position mit viel Eigenverantwortung\n\n• Die Möglichkeit, frische Ideen einzubringen\n\n• Eine offene und respektvolle Feedbackkultur\n\n• Interne und externe Weiterbildungen\n\n• Individuelle Karrieremöglichkeiten\n\n• Grosszügige Rabatte auf unsere Produkte\n\n• Schokolade am Arbeitsplatz\n\n• Kostenlose Parkplätze\n\n• Vergünstigungen im Läderach Café und Personalrestaurant\n\nKlingt interessant? Dann bewirb dich bei uns. Fabio Ferramosca , Talent Acquisition Partner, steht dir bei Fragen gern zur Verfügung.\n\nWir bitten um Verständnis, dass wir bei der Besetzung dieser Position keine externen Personalvermittlungen berücksichtigen.",
         "fr": "Désignation des marchandises\n\nFondée en 1962, la société familiale emploie plus de 2 500 personnes de plus de 80 pays et est en pleine expansion. Le siège social de la société est situé dans le canton de Glarus. Face au paysage alpin pittoresque, nous produisons nos chocolats frais et développons de nouvelles idées créatives dans les équipes d'Alain.\n\nNotre division d'affaires «61 Fonctions» a un certain nombre d'activités. En plus de nos services financiers et informatiques, nous avons aussi la gestion du marketing et des ventes mondiales ainsi que le capital humain. Des idées fraîches sont créées chaque jour ici, que nous menons ensemble à la réussite. Nous nous soucions de notre propre responsabilité et de travail connecté. Voulez-vous participer à cela? Venez donc à nous.\n\nC'est ce qui vous attend.\n\n- Vous dirigez des projets d'infrastructure et de milieu de travail mondiaux exigeants, de la planification à la mise en oeuvre, y compris la segmentation du réseau, les mises à niveau des data centers, les initiatives en nuage et les programmes de modernisation\n- Vous êtes responsable de la portée du projet, de la planification, du calendrier et du budget et vous assurez une communication claire avec toutes les parties prenantes concernées.\n- Vous contrôlez les équipes de projets internes et externes dans différents départements et vous assurez une coopération efficace\n- Vous assurez la disponibilité opérationnelle par des critères d'acceptation clairs, la documentation et les transferts ainsi que des catalogues de services et des PON coordonnés\n- Vous contrôlez les fournisseurs et partenaires externes, vérifiez les offres et la qualité de livraison et assurez la conformité avec nos normes IT, architecture, sécurité, cycle de vie et protection des données\n\nApporte ça avec toi.\n\n- Vous avez au moins quatre ans d'expérience dans l'infrastructure informatique et avez déjà géré avec succès des projets techniques de petite ou moyenne taille dans des environnements hybrides sur-prémises et cloud\n- Vous avez une bonne connaissance d'au moins deux domaines : réseau, services Cloud, milieu de travail ou centre de données\n- Vous avez de l'expérience dans la coordination des équipes internes ainsi que des partenaires externes et internationaux\n- Vous convainquez avec la gestion de projet et d'intervenants, une communication claire et une façon de travailler structurée et orientée vers la solution\n- Vous avez un diplôme en informatique ou en technologie de l'information ou une qualification pratique comparable et communiquer en anglais et en allemand.\n\nOn vous donne ça.\n\n- Un environnement de travail passionnant avec des collègues motivés\n- Un poste avec beaucoup de responsabilités personnelles\n- La possibilité d'apporter des idées nouvelles\n- Une culture ouverte et respectueuse de la rétroaction\n- Formation interne et externe\n- Possibilités de carrière individuelles\n- De généreuses réductions sur nos produits\n- Chocolat sur le lieu de travail\n- Parking gratuit\n- Réductions dans le Café Läderach et restaurant du personnel\n\nPersonne à contacter\n\nFabio Ferromasca, Talentsiev Partner, est à votre disposition pour les questions.\n\nNous demandons que vous compreniez que nous ne prenons pas en compte les agences externes de personnel pour combler ce poste."
       },
       "sourceLang": "de",
@@ -856,7 +856,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68334638/IT-Infrastructure-Project-Manager-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:31.291Z",
+      "crawledAt": "2026-12-21T09:55:19.210Z",
       "previousSlugs": [
         "it-infrastructure-project-manager-laderach-bilten"
       ],
@@ -888,7 +888,7 @@
       "addressRegion": "GL",
       "streetAddress": "Bilten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:34:31.291Z",
+      "validThrough": "2027-02-09T09:55:19.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -934,7 +934,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68671398/Filialleiter-ad-interim-Chocolaterie-Basel-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:31.174Z",
+      "crawledAt": "2026-12-21T09:55:19.139Z",
       "previousSlugs": [
         "filialleiter-ad-interim-chocolaterie-basel-w-m-d-laderach-basel"
       ],
@@ -968,7 +968,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:34:31.174Z",
+      "validThrough": "2027-02-09T09:55:19.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1014,7 +1014,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68644478/Product-Developer-80-100-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:31.063Z",
+      "crawledAt": "2026-12-21T09:55:19.070Z",
       "previousSlugs": [
         "product-developer-80-100-w-m-d-laderach-ennenda"
       ],
@@ -1059,7 +1059,7 @@
       },
       "streetAddress": "Bleiche 14",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T21:34:31.063Z",
+      "validThrough": "2027-01-20T09:55:19.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1105,7 +1105,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68444882/Facharbeiter-Confiserie---Schokoladenproduktion-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:30.846Z",
+      "crawledAt": "2026-12-21T09:55:18.926Z",
       "previousSlugsByLocale": {
         "de": [
           "facharbeiter-confiserie-schokoladenproduktion-w-m-d-laderach-ennenda-glarus-schweiz",
@@ -1161,7 +1161,7 @@
       },
       "streetAddress": "Bleiche 14",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T21:34:30.846Z",
+      "validThrough": "2027-01-28T09:55:18.926Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1207,7 +1207,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68343123/Team-Lead-IT-Standard-Applications/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:30.761Z",
+      "crawledAt": "2026-12-21T09:55:18.855Z",
       "previousSlugs": [
         "team-lead-it-standard-applications-laderach-bilten",
         "team-lead-it-standard-applications-laderach-bilten-glarus-schweiz"
@@ -1243,7 +1243,7 @@
       "addressRegion": "GL",
       "streetAddress": "Bilten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:34:30.761Z",
+      "validThrough": "2027-01-26T09:55:18.855Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1269,7 +1269,7 @@
       "descriptionByLocale": {
         "it": "Designazione delle merci\n\nLa ragione è il produttore svizzero di cioccolato Läderach. Fondata nel 1962, l'azienda a conduzione familiare impiega oltre 2.500 persone provenienti da più di 80 paesi del gruppo e attualmente sta crescendo. La sede centrale dell'azienda si trova nel cantone di Glarona. Di fronte al pittoresco paesaggio alpino, produciamo i nostri cioccolatini freschi e sviluppiamo nuove idee creative nei team dell'Alain.\n\nLa nostra divisione commerciale \"61 Funzioni\" ha una serie di attività. Oltre ai nostri finanziamenti e servizi IT, abbiamo anche marketing globale e gestione delle vendite, nonché capitale umano. Qui vengono create idee fresche, che conduciamo insieme al successo. Ci preoccupiamo della nostra responsabilità e del lavoro connesso. Vuoi partecipare a questo? Poi vieni da noi.\n\nEcco cosa ti aspetta.\n\n- Definisci e sviluppi l'architettura di destinazione per la nostra infrastruttura IT globale nelle aree di rete, data center, cloud, lavoro, identità, monitoraggio, backup e disaster recovery\n- Traduci i requisiti operativi, di sicurezza e di business in principi architettonici, standard, progetti di riferimento e roadmap tecnologiche\n- Siete responsabili dei controlli architettonici e di progettazione e assicurate che le nostre soluzioni siano in linea con la strategia IT e i requisiti di sicurezza e funzionamento\n- Sviluppi soluzioni di infrastruttura ibrida sostenibile per i nostri ambienti locali, Microsoft Azure e le nostre sedi internazionali\n- Supporti team IT e project leader nella progettazione di soluzioni, selezione tecnologica, implementazione e trasferimento strutturato all'impresa\n- Valutate nuove tecnologie e soluzioni partner, controllate i rischi tecnici e avanzate standardizzazione, automazione, semplificazione ed efficienza dei costi\n\nPorta questo con te\n\n- Hai molti anni di esperienza nell'infrastruttura IT e hai una solida esperienza nell'infrastruttura o nell'architettura delle soluzioni\n- Hai esperienza nello sviluppo di soluzioni infrastrutturali sicure e altamente disponibili in ambienti ibridi on-premises e cloud\n- Conoscete bene la creazione di architetture di destinazione, standard, roadmap e documentazione tecnica\n- Conoscete la Sicurezza di Design, Zero Trust, Lifecycle Management, Resilience e IT Service Management e potete tradurre queste esigenze in soluzioni pratiche\n- Convinci con forti capacità analitiche e comunicative, la gestione sicura degli stakeholder e l'esperienza nella valutazione di tecnologie, soluzioni e partner esterni\n- Hai una laurea in informatica o informatica o una qualifica pratica comparabile e comunica in modo sicuro in tedesco e inglese; certificazioni pertinenti nei settori dell'architettura, cloud, rete, sicurezza o ITIL sono vantaggiose\n\nTe lo concediamo.\n\n- Un ambiente di lavoro emozionante con colleghi motivati\n- Una posizione con un sacco di responsabilità personale\n- La possibilità di portare idee nuove\n- Una cultura di feedback aperta e rispettosa\n- Formazione interna ed esterna\n- Opportunità di carriera individuali\n- Sconti generosi sui nostri prodotti\n- Cioccolato sul posto di lavoro\n- Parcheggio gratuito\n- Sconti al Läderach Café e ristorante personale\n\nE' una buona idea.\n\nContatto\n\nAllora fai domanda a noi. Fabio Ferromasca, Partner di TantSiev, è a tua disposizione per domande.\n\nChiediamo che lei capisca che non prendiamo in considerazione le agenzie esterne del personale al momento di ricoprire questa posizione.",
         "en": "Description\n\nThe Swiss chocolate manufacturer Läderach is the reason for this. Founded in 1962, the family-owned company employs more than 2,500 people from more than 80 countries across the group, and is currently growing. The company's headquarters are located in the canton of Glarus. In front of the picturesque alpine scenery, we produce our fresh chocolates here and develop new creative ideas in the teams of the Alain.\n\nOur business division \"61 Functions\" has a number of activities. In addition to our finance and IT-Services, we also have global marketing and sales management as well as human capital. Fresh ideas are created every day here, which we lead together to success. We care about our own responsibility and connected work. Do you want to participate in this? Then come to us.\n\nThat's what awaits you\n\n- You define and develop the target architecture for our global IT infrastructure in the areas of network, data center, cloud, workplace, identity, monitoring, backup and disaster recovery\n- You translate business, security and operational requirements into clear architectural principles, standards, reference designs and technology roadmaps\n- You are responsible for architectural and design checks and ensure that our solutions are in line with the IT strategy and the requirements for security and operation\n- You develop sustainable hybrid infrastructure solutions for our local environments, Microsoft Azure and our international locations\n- You support IT teams and project leaders in solution design, technology selection, implementation and structured transfer to the enterprise\n- You evaluate new technologies and partner solutions, control technical risks and advance standardization, automation, simplification and cost efficiency\n\nYou bring this with you\n\n- You have many years of experience in IT infrastructure and have a sound experience in infrastructure or solution architecture\n- You have experience in developing secure and highly available infrastructure solutions in hybrid on-premises and cloud environments\n- You have a sound knowledge of the creation of target architectures, standards, roadmaps and technical documentation\n- You know about Security by Design, Zero Trust, Lifecycle Management, Resilience and IT Service Management and can translate these requirements into practical solutions\n- You convince with strong analytical and communicative skills, secure stakeholder management and experience in the evaluation of technologies, solutions and external partners\n- You have a degree in computer science or information technology or a comparable practical qualification and communicate safely in German and English; relevant certifications in the fields of architecture, cloud, network, security or ITIL are advantageous\n\nWe'll give you that\n\n- An exciting working environment with motivated colleagues\n- A position with a lot of personal responsibility\n- The possibility of bringing fresh ideas\n- An open and respectful feedback culture\n- Internal and external training\n- Individual career opportunities\n- Generous discounts on our products\n- Chocolate at the workplace\n- Free parking\n- Discounts in the Läderach Café and staff restaurant\n\nIt's a good idea.\n\nContact\n\nThen apply to us. Fabio Ferromasca, TalentSiev Partner, is at your disposal for questions.\n\nWe ask for your understanding that we do not take external personnel agencies into account when filling this position.",
-        "de": "Beschreibung\n\nHochwertige frische Schokolade – dafür steht die Schweizer Schokoladenmanufaktur Läderach. 1962 gegründet, beschäftigt das Familienunternehmen heute gruppenweit über 2500 Menschen aus mehr als 80 Ländern, Tendenz steigend. Der Hauptsitz des Unternehmens liegt im Kanton Glarus. Vor malerischer Alpenkulisse produzieren wir hier unsere frischen Schokoladen und entwickeln in agilen Teams ständig neue, kreative Ideen.\n\nIn unserem Unternehmensbereich «Corporate Functions» sind verschiedene Tätigkeiten gebündelt. Neben unseren Finance- und IT-Services sind in diesem Bereich auch das globale Marketing und Sales Management sowie Human Resources angesiedelt. Täglich entstehen hier frische Ideen, die wir gemeinsam zum Erfolg führen. Eigenverantwortung und vernetztes Arbeiten sind uns besonders wichtig. Willst auch du daran teilhaben? Dann komm zu uns.\n\nDas erwartet dich\n\n- Du definierst und entwickelst die Zielarchitektur für unsere globale IT-Infrastruktur in den Bereichen Netzwerk, Rechenzentrum, Cloud, Workplace, Identity, Monitoring, Backup und Disaster Recovery\n- Du übersetzt geschäftliche, sicherheitsrelevante und operative Anforderungen in klare Architekturprinzipien, Standards, Referenzdesigns und Technologie-Roadmaps\n- Du verantwortest Architektur- und Designprüfungen und stellst sicher, dass unsere Lösungen mit der IT-Strategie sowie den Anforderungen an Sicherheit und Betrieb im Einklang stehen\n- Du entwickelst zukunftsfähige hybride Infrastrukturlösungen für unsere lokalen Umgebungen, Microsoft Azure und unsere internationalen Standorte\n- Du unterstützt IT-Teams und Projektleitende bei Lösungsdesign, Technologieauswahl, Implementierung und der strukturierten Übergabe in den Betrieb\n- Du bewertest neue Technologien und Partnerlösungen, steuerst technische Risiken und treibst Standardisierung, Automatisierung, Vereinfachung und Kosteneffizienz voran\n\nDas bringst du mit\n\n- Du bringst langjährige Erfahrung in der IT-Infrastruktur mit und verfügst über fundierte Erfahrung in der Infrastruktur- oder Lösungsarchitektur\n- Du hast Erfahrung in der Entwicklung sicherer und hochverfügbarer Infrastrukturlösungen in hybriden On-Premises- und Cloud-Umgebungen\n- Du verfügst über fundierte Kenntnisse in der Erstellung von Zielarchitekturen, Standards, Roadmaps und technischen Dokumentationen\n- Du kennst dich mit Security by Design, Zero Trust, Lifecycle Management, Resilienz sowie IT-Service-Management aus und kannst diese Anforderungen in praxistaugliche Lösungen übersetzen\n- Du überzeugst mit ausgeprägten analytischen und kommunikativen Fähigkeiten, einem sicheren Stakeholder-Management und Erfahrung in der Bewertung von Technologien, Lösungsansätzen und externen Partnern\n- Du verfügst über einen Abschluss in Informatik oder Informationstechnologie oder eine vergleichbare praktische Qualifikation und kommunizierst sicher auf Deutsch und Englisch; relevante Zertifizierungen in den Bereichen Architektur, Cloud, Netzwerk, Security oder ITIL sind von Vorteil\n\nDas bieten wir dir\n\n- Ein spannendes Arbeitsumfeld mit motivierten Kolleginnen und Kollegen\n- Eine Position mit viel Eigenverantwortung\n- Die Möglichkeit, frische Ideen einzubringen\n- Eine offene und respektvolle Feedbackkultur\n- Interne und externe Weiterbildungen\n- Individuelle Karrieremöglichkeiten\n- Grosszügige Rabatte auf unsere Produkte\n- Schokolade am Arbeitsplatz\n- Kostenlose Parkplätze\n- Vergünstigungen im Läderach Café und Personalrestaurant\n\nOwn it. Grow it. Make it fresh.\n\nKontakt\n\nKlingt interessant? Dann bewirb dich bei uns. Fabio Ferramosca , Talent Acquisition Partner, steht dir bei Fragen gern zur Verfügung.\n\nWir bitten um Verständnis, dass wir bei der Besetzung dieser Position keine externen Personalvermittlungen berücksichtigen.",
+        "de": "Hochwertige frische Schokolade – dafür steht die Schweizer Schokoladenmanufaktur Läderach. 1962 gegründet, beschäftigt das Familienunternehmen heute gruppenweit über 2500 Menschen aus mehr als 80 Ländern, Tendenz steigend. Der Hauptsitz des Unternehmens liegt im Kanton Glarus. Vor malerischer Alpenkulisse produzieren wir hier unsere frischen Schokoladen und entwickeln in agilen Teams ständig neue, kreative Ideen.\nIn unserem Unternehmensbereich «Corporate Functions» sind verschiedene Tätigkeiten gebündelt. Neben unseren Finance- und IT-Services sind in diesem Bereich auch das globale Marketing und Sales Management sowie Human Resources angesiedelt. Täglich entstehen hier frische Ideen, die wir gemeinsam zum Erfolg führen. Eigenverantwortung und vernetztes Arbeiten sind uns besonders wichtig. Willst auch du daran teilhaben? Dann komm zu uns.\n\nDas erwartet dich\n\n• Du definierst und entwickelst die Zielarchitektur für unsere globale IT-Infrastruktur in den Bereichen Netzwerk, Rechenzentrum, Cloud, Workplace, Identity, Monitoring, Backup und Disaster Recovery\n\n• Du übersetzt geschäftliche, sicherheitsrelevante und operative Anforderungen in klare Architekturprinzipien, Standards, Referenzdesigns und Technologie-Roadmaps\n\n• Du verantwortest Architektur- und Designprüfungen und stellst sicher, dass unsere Lösungen mit der IT-Strategie sowie den Anforderungen an Sicherheit und Betrieb im Einklang stehen\n\n• Du entwickelst zukunftsfähige hybride Infrastrukturlösungen für unsere lokalen Umgebungen, Microsoft Azure und unsere internationalen Standorte\n\n• Du unterstützt IT-Teams und Projektleitende bei Lösungsdesign, Technologieauswahl, Implementierung und der strukturierten Übergabe in den Betrieb\n\n• Du bewertest neue Technologien und Partnerlösungen, steuerst technische Risiken und treibst Standardisierung, Automatisierung, Vereinfachung und Kosteneffizienz voran\n\nDas bringst du mit\n\n• Du bringst langjährige Erfahrung in der IT-Infrastruktur mit und verfügst über fundierte Erfahrung in der Infrastruktur- oder Lösungsarchitektur\n\n• Du hast Erfahrung in der Entwicklung sicherer und hochverfügbarer Infrastrukturlösungen in hybriden On-Premises- und Cloud-Umgebungen\n\n• Du verfügst über fundierte Kenntnisse in der Erstellung von Zielarchitekturen, Standards, Roadmaps und technischen Dokumentationen\n\n• Du kennst dich mit Security by Design, Zero Trust, Lifecycle Management, Resilienz sowie IT-Service-Management aus und kannst diese Anforderungen in praxistaugliche Lösungen übersetzen\n\n• Du überzeugst mit ausgeprägten analytischen und kommunikativen Fähigkeiten, einem sicheren Stakeholder-Management und Erfahrung in der Bewertung von Technologien, Lösungsansätzen und externen Partnern\n\n• Du verfügst über einen Abschluss in Informatik oder Informationstechnologie oder eine vergleichbare praktische Qualifikation und kommunizierst sicher auf Deutsch und Englisch; relevante Zertifizierungen in den Bereichen Architektur, Cloud, Netzwerk, Security oder ITIL sind von Vorteil\n\nDas bieten wir dir\n\n• Ein spannendes Arbeitsumfeld mit motivierten Kolleginnen und Kollegen\n\n• Eine Position mit viel Eigenverantwortung\n\n• Die Möglichkeit, frische Ideen einzubringen\n\n• Eine offene und respektvolle Feedbackkultur\n\n• Interne und externe Weiterbildungen\n\n• Individuelle Karrieremöglichkeiten\n\n• Grosszügige Rabatte auf unsere Produkte\n\n• Schokolade am Arbeitsplatz\n\n• Kostenlose Parkplätze\n\n• Vergünstigungen im Läderach Café und Personalrestaurant\n\nOwn it. Grow it. Make it fresh.\n\nKlingt interessant? Dann bewirb dich bei uns. Fabio Ferramosca , Talent Acquisition Partner, steht dir bei Fragen gern zur Verfügung.\n\nWir bitten um Verständnis, dass wir bei der Besetzung dieser Position keine externen Personalvermittlungen berücksichtigen.",
         "fr": "Désignation des marchandises\n\nFondée en 1962, la société familiale emploie plus de 2 500 personnes de plus de 80 pays et est en pleine expansion. Le siège social de la société est situé dans le canton de Glarus. Face au paysage alpin pittoresque, nous produisons nos chocolats frais et développons de nouvelles idées créatives dans les équipes d'Alain.\n\nNotre division d'affaires «61 Fonctions» a un certain nombre d'activités. En plus de nos services financiers et informatiques, nous avons aussi la gestion du marketing et des ventes mondiales ainsi que le capital humain. Des idées fraîches sont créées chaque jour ici, que nous menons ensemble à la réussite. Nous nous soucions de notre propre responsabilité et de travail connecté. Voulez-vous participer à cela? Venez donc à nous.\n\nC'est ce qui vous attend.\n\n- Vous définissez et développez l'architecture cible de notre infrastructure informatique mondiale dans les domaines du réseau, du centre de données, du cloud, du lieu de travail, de l'identité, du suivi, de la sauvegarde et de la récupération après sinistre\n- Vous traduisez les exigences opérationnelles, de sécurité et commerciales en principes architecturaux clairs, en normes, en conceptions de références et en feuilles de route technologiques\n- Vous êtes responsable des contrôles architecturaux et de conception et vous assurez que nos solutions sont conformes à la stratégie informatique et aux exigences de sécurité et de fonctionnement\n- Vous développez des solutions d'infrastructure hybride durables pour nos environnements locaux, Microsoft Azure et nos sites internationaux\n- Vous accompagnez les équipes informatiques et les chefs de projet dans la conception de solutions, la sélection de technologies, la mise en œuvre et le transfert structuré vers l'entreprise\n- Vous évaluez les nouvelles technologies et les solutions partenaires, contrôlez les risques techniques et avancez la normalisation, l'automatisation, la simplification et l'efficacité des coûts\n\nApporte ça avec toi.\n\n- Vous avez de nombreuses années d'expérience dans l'infrastructure informatique et avez une solide expérience dans l'architecture d'infrastructure ou de solution\n- Vous avez de l'expérience dans le développement de solutions d'infrastructure sécurisées et très disponibles dans les environnements hybrides sur pré-mises et cloud\n- Vous avez une bonne connaissance de la création d'architectures cibles, de normes, de feuilles de route et de documentation technique\n- Vous connaissez la sécurité par design, Zero Trust, Lifecycle Management, Resilience et IT Service Management et pouvez traduire ces exigences en solutions pratiques\n- Vous convainquez avec de solides compétences analytiques et communicatives, sécurisez la gestion des parties prenantes et l'expérience dans l'évaluation des technologies, des solutions et des partenaires externes\n- Vous avez un diplôme en informatique ou en technologie de l'information ou une qualification pratique comparable et communiquez en toute sécurité en allemand et en anglais; les certifications pertinentes dans les domaines de l'architecture, du cloud, du réseau, de la sécurité ou de l'ITIL sont avantageuses\n\nOn vous donne ça.\n\n- Un environnement de travail passionnant avec des collègues motivés\n- Un poste avec beaucoup de responsabilités personnelles\n- La possibilité d'apporter des idées nouvelles\n- Une culture ouverte et respectueuse de la rétroaction\n- Formation interne et externe\n- Possibilités de carrière individuelles\n- De généreuses réductions sur nos produits\n- Chocolat sur le lieu de travail\n- Parking gratuit\n- Réductions dans le Café Läderach et restaurant du personnel\n\nC'est une bonne idée.\n\nPersonne à contacter\n\nFabio Ferromasca, Talentsiev Partner, est à votre disposition pour les questions.\n\nNous demandons que vous compreniez que nous ne prenons pas en compte les agences externes de personnel pour combler ce poste."
       },
       "sourceLang": "de",
@@ -1289,7 +1289,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68334738/IT-Infrastructure-Architect-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:30.652Z",
+      "crawledAt": "2026-12-21T09:55:18.786Z",
       "previousSlugs": [
         "it-infrastructure-architect-laderach-bilten",
         "it-infrastructure-architect-laderach-schweiz-ag-bilten",
@@ -1328,7 +1328,7 @@
       "addressRegion": "GL",
       "streetAddress": "Bilten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:34:30.652Z",
+      "validThrough": "2027-01-26T09:55:18.786Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1374,7 +1374,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/67413612/Stv-Filialleiter-Chocolaterie-Oerlikon-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:30.041Z",
+      "crawledAt": "2026-12-21T09:55:18.225Z",
       "previousSlugs": [
         "stv-filialleiter-chocolaterie-oerlikon-w-m-d-laderach-zurich",
         "stv-filialleiter-chocolaterie-oerlikon-w-m-d-laderach-zurich-zurich-schweiz",
@@ -1416,12 +1416,12 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:30.041Z",
+      "validThrough": "2027-01-20T09:55:18.225Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "laderach-d638f6ff59b7",
-      "slug": "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b",
+      "slug": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
       "slugByLocale": {
         "it": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
         "en": "apprenticeship-in-the-retail-trade-efz-2027-m-f-d-laderach-schweiz-ag-zurich",
@@ -1462,7 +1462,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/67232685/Lehrstelle-im-Detailhandel-EFZ-2027-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:29.757Z",
+      "crawledAt": "2026-12-21T09:55:17.994Z",
       "previousSlugs": [
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
         "lehrstelle-im-retail-efz-2027-w-m-d-laderach-schweiz-ag-zurich",
@@ -1478,7 +1478,8 @@
         "posto-di-apprendistato-nel-commercio-al-dettaglio-afc-2027-m-f-d-laderach-schweiz-ag-zurich-90a927428a",
         "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
         "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-a9f9bfbd21",
-        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich"
+        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
+        "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1494,7 +1495,8 @@
           "posto-di-apprendistato-nel-commercio-al-dettaglio-afc-2027-m-f-d-laderach-schweiz-ag-zurich-90a927428a",
           "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
           "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-a9f9bfbd21",
-          "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich"
+          "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
+          "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b"
         ],
         "en": [
           "lehrstelle-im-retail-efz-2027-w-m-d-laderach-schweiz-ag-zurich",
@@ -1529,12 +1531,12 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:29.757Z",
+      "validThrough": "2027-01-20T09:55:17.994Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "laderach-b632c366aa12",
-      "slug": "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df",
+      "slug": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
       "slugByLocale": {
         "de": "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
         "it": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
@@ -1560,9 +1562,7 @@
       },
       "sourceLang": "de",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "location": "Zürich",
       "canton": "ZH",
       "addressLocality": "Zürich",
@@ -1577,17 +1577,21 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/66510273/Lehrstelle-im-Detailhandel-EFZ-2027-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:29.634Z",
+      "crawledAt": "2026-12-21T09:55:17.912Z",
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
-          "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl"
+          "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl",
+          "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df",
+          "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich"
         ]
       },
       "previousSlugs": [
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
-        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl"
+        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl",
+        "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df",
+        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich"
       ],
       "salaryMin": 55000,
       "salaryMax": 74500,
@@ -1607,7 +1611,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:29.634Z",
+      "validThrough": "2027-01-20T09:55:17.912Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-05T12:44:43.974Z"
     },
@@ -1654,7 +1658,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/66510088/Lehrstelle-im-Detailhandel-EFZ-2027-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:29.496Z",
+      "crawledAt": "2026-12-21T09:55:17.833Z",
       "previousSlugs": [
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich-flughafen",
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich-flughafen-zurich-schweiz"
@@ -1693,16 +1697,16 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich-Flughafen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:29.496Z",
+      "validThrough": "2027-01-20T09:55:17.833Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "laderach-418e501d68ff",
       "slug": "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-9a9153f0f0",
       "slugByLocale": {
-        "de": "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
         "it": "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-9a9153f0f0",
         "en": "apprenticeship-in-retail-efz-2027-m-f-d-laderach-schweiz-ag-zurich",
+        "de": "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
         "fr": "place-d-apprentissage-dans-le-commerce-de-detail-cfc-2027-h-f-d-laderach-schweiz-ag-zurich"
       },
       "company": "Läderach (Schweiz) AG",
@@ -1710,23 +1714,21 @@
       "companyDomain": "laderach.com",
       "title": "Lehrstelle im Detailhandel EFZ 2027 (w/m/d)",
       "titleByLocale": {
-        "de": "Lehrstelle im Detailhandel EFZ 2027 (w/m/d)",
         "it": "Apprendistato im commercio al dettaglio CFC 2027 (w/m/d)",
         "en": "Lehrstelle im Retail EFZ 2027 (w/m/d)",
+        "de": "Lehrstelle im Detailhandel EFZ 2027 (w/m/d)",
         "fr": "Lehrstelle im commerce de détail EFZ 2027 (w/m/d)"
       },
       "description": "Hochwertige frische Schokolade – dafür steht die Schweizer Schokoladenmanufaktur Läderach. 1962 gegründet, beschäftigt das Familienunternehmen heute gruppenweit über 2500 Menschen aus mehr als 80 Ländern, Tendenz steigend. Der Hauptsitz des Unternehmens liegt im Kanton Glarus. Vor malerischer Alpenkulisse produzieren wir hier unsere frischen Schokoladen und entwickeln in agilen Teams ständig neue, kreative Ideen.\nDer Unternehmensbereich «Retail» umfasst über 230 Chocolaterien in über 25 Ländern. Hier bieten wir unsere Schokoladenspezialitäten an und laden Kundinnen und Kunden ein, frische Schokolade immer wieder neu zu erleben.\nDu erhältst die Chance, in einer unserer Schweizer Chocolaterien eine mehrjährige EFZ-Ausbildung für den Detailhandel zu absolvieren. Dort lernst du, wie du Kundinnen und Kunden kompetent berätst, Schaufenster und Regale dekorierst und verschiedene Arbeitsabläufe organisierst. Wir machen dich mit Hygienevorschriften und Lebensmittelgesetzen vertraut und führen dich ins Bestellwesen ein.\nHast du Lust, in die Berufswelt einzusteigen und Neues zu lernen? Dann komm zu uns.\n\nDas erwartet dich\n\n• Du wirst beim Schritt zwischen Schule und Berufswelt von uns unterstützt und begleitet\n\n• Du wirst individuell und persönlich durch unsere Filialleiterinnen betreut\n\n• Du erhältst eine vielfältige, praxisorientierte Ausbildung mit sehr guten Perspektiven\n\nDas bringst du mit\n\n• Du liebst Schoggi\n\n• Du hast einen Sekundarschulabchluss (A) oder einen guten Realschulabschluss (B)\n\n• Du besitzt eine rasche Auffassungsgabe und bevorzugst ein dynamisches Umfeld\n\n• Du magst den Kontakt zu Menschen und bist kommunikativ\n\n• Du schätzt eine sorgfältige Arbeitsweise und Zuverlässigkeit\n\nOwn it. Grow it. Make it fresh.\nKlingt interessant? Dann bewirb dich bei uns. Jessica Carvalho, Telefon +41 44 210 11 60, steht dir bei Fragen gern zur Verfügung.",
       "descriptionByLocale": {
-        "de": "Hochwertige frische Schokolade – dafür steht die Schweizer Schokoladenmanufaktur Läderach. 1962 gegründet, beschäftigt das Familienunternehmen heute gruppenweit über 2500 Menschen aus mehr als 80 Ländern, Tendenz steigend. Der Hauptsitz des Unternehmens liegt im Kanton Glarus. Vor malerischer Alpenkulisse produzieren wir hier unsere frischen Schokoladen und entwickeln in agilen Teams ständig neue, kreative Ideen.\nDer Unternehmensbereich «Retail» umfasst über 230 Chocolaterien in über 25 Ländern. Hier bieten wir unsere Schokoladenspezialitäten an und laden Kundinnen und Kunden ein, frische Schokolade immer wieder neu zu erleben.\nDu erhältst die Chance, in einer unserer Schweizer Chocolaterien eine mehrjährige EFZ-Ausbildung für den Detailhandel zu absolvieren. Dort lernst du, wie du Kundinnen und Kunden kompetent berätst, Schaufenster und Regale dekorierst und verschiedene Arbeitsabläufe organisierst. Wir machen dich mit Hygienevorschriften und Lebensmittelgesetzen vertraut und führen dich ins Bestellwesen ein.\nHast du Lust, in die Berufswelt einzusteigen und Neues zu lernen? Dann komm zu uns.\n\nDas erwartet dich\n\n• Du wirst beim Schritt zwischen Schule und Berufswelt von uns unterstützt und begleitet\n\n• Du wirst individuell und persönlich durch unsere Filialleiterinnen betreut\n\n• Du erhältst eine vielfältige, praxisorientierte Ausbildung mit sehr guten Perspektiven\n\nDas bringst du mit\n\n• Du liebst Schoggi\n\n• Du hast einen Sekundarschulabchluss (A) oder einen guten Realschulabschluss (B)\n\n• Du besitzt eine rasche Auffassungsgabe und bevorzugst ein dynamisches Umfeld\n\n• Du magst den Kontakt zu Menschen und bist kommunikativ\n\n• Du schätzt eine sorgfältige Arbeitsweise und Zuverlässigkeit\n\nOwn it. Grow it. Make it fresh.\nKlingt interessant? Dann bewirb dich bei uns. Jessica Carvalho, Telefon +41 44 210 11 60, steht dir bei Fragen gern zur Verfügung.",
         "it": "Cioccolata fresca di alta qualità – ecco cosa rappresenta il produttore svizzero di cioccolato Läderach. Fondata nel 1962, l'azienda familiare oggi impiega più di 2.500 persone provenienti da più di 80 paesi del Gruppo, e la tendenza è in aumento. La sede della società si trova nel Canton Glarus. Di fronte a un pittoresco scenario alpino, produciamo i nostri cioccolatini freschi qui e sviluppiamo costantemente nuove idee creative in team agili.\nLa divisione “Retail” comprende più di 230 cioccolatini in più di 25 paesi. Qui offriamo le nostre specialità di cioccolato e invitiamo i clienti a sperimentare il cioccolato fresco ancora e ancora.\nAvrete la possibilità di completare una formazione EFZ pluriennale per il commercio al dettaglio in una delle nostre cioccolaterie svizzere. Qui imparerai come consigliare competentemente i clienti, decorare vetrine e scaffali del negozio e organizzare diversi processi di lavoro. Vi familiarizziamo con le normative igieniche e le leggi alimentari e vi presentiamo l'ordine.\nVuoi entrare nel mondo professionale e imparare cose nuove? Allora vieni da noi.\n\nQuesto è ciò che vi aspetta\n\n• Sarete sostenuti e accompagnati da noi durante il passaggio tra scuola e mondo professionale\n\n• Sarete curati individualmente e personalmente dai nostri dirigenti\n\n• Riceverai una formazione diversificata e orientata alla pratica con ottime prospettive\n\nLo porti con te.\n\n• Tu ami Schoggi\n\n• Hai un diploma di scuola secondaria (A) o una buona scuola secondaria (B)\n\n• Hai una rapida comprensione e preferisci un ambiente dinamico\n\n• Ti piace il contatto con le persone e sono comunicativi\n\n• Apprezzi un attento metodo di lavoro e affidabilità\n\nDa solo. Crescete. Rendilo fresco.\nSembra interessante? Allora applicaci. Jessica Carvalho, telefono +41 44 210 11 60, è a vostra disposizione per qualsiasi domanda.",
         "en": "High-quality fresh chocolate – that is what the Swiss chocolate manufacturer Läderach stands for. Founded in 1962, the family business today employs more than 2,500 people from more than 80 countries across the Group, and the trend is rising. The company’s headquarters are located in the Canton of Glarus. In front of a picturesque Alpine backdrop, we produce our fresh chocolates here and constantly develop new, creative ideas in agile teams.\nThe “Retail” division comprises more than 230 chocolateries in more than 25 countries. Here we offer our chocolate specialties and invite customers to experience fresh chocolate again and again.\nYou will get the chance to complete a multi-year EFZ training for the retail trade in one of our Swiss chocolateries. There you will learn how to competently advise customers, decorate shop windows and shelves and organize different work processes. We familiarize you with hygiene regulations and food laws and introduce you to ordering.\nDo you want to enter the professional world and learn new things? Then come to us.\n\nThis is what awaits you\n\n• You will be supported and accompanied by us during the step between school and professional world\n\n• You will be looked after individually and personally by our branch managers\n\n• You will receive a diverse, practice-oriented education with very good prospects\n\nYou bring that with you\n\n• You love Schoggi\n\n• You have a secondary school degree (A) or a good secondary school degree (B)\n\n• You have a quick understanding and prefer a dynamic environment\n\n• You like contact with people and are communicative\n\n• You appreciate a careful working method and reliability\n\nOwn it. Grow it. Make it fresh.\nSounds interesting? Then apply to us. Jessica Carvalho, telephone +41 44 210 11 60, is at your disposal for any questions.",
+        "de": "Hochwertige frische Schokolade – dafür steht die Schweizer Schokoladenmanufaktur Läderach. 1962 gegründet, beschäftigt das Familienunternehmen heute gruppenweit über 2500 Menschen aus mehr als 80 Ländern, Tendenz steigend. Der Hauptsitz des Unternehmens liegt im Kanton Glarus. Vor malerischer Alpenkulisse produzieren wir hier unsere frischen Schokoladen und entwickeln in agilen Teams ständig neue, kreative Ideen.\nDer Unternehmensbereich «Retail» umfasst über 230 Chocolaterien in über 25 Ländern. Hier bieten wir unsere Schokoladenspezialitäten an und laden Kundinnen und Kunden ein, frische Schokolade immer wieder neu zu erleben.\nDu erhältst die Chance, in einer unserer Schweizer Chocolaterien eine mehrjährige EFZ-Ausbildung für den Detailhandel zu absolvieren. Dort lernst du, wie du Kundinnen und Kunden kompetent berätst, Schaufenster und Regale dekorierst und verschiedene Arbeitsabläufe organisierst. Wir machen dich mit Hygienevorschriften und Lebensmittelgesetzen vertraut und führen dich ins Bestellwesen ein.\nHast du Lust, in die Berufswelt einzusteigen und Neues zu lernen? Dann komm zu uns.\n\nDas erwartet dich\n\n• Du wirst beim Schritt zwischen Schule und Berufswelt von uns unterstützt und begleitet\n\n• Du wirst individuell und persönlich durch unsere Filialleiterinnen betreut\n\n• Du erhältst eine vielfältige, praxisorientierte Ausbildung mit sehr guten Perspektiven\n\nDas bringst du mit\n\n• Du liebst Schoggi\n\n• Du hast einen Sekundarschulabchluss (A) oder einen guten Realschulabschluss (B)\n\n• Du besitzt eine rasche Auffassungsgabe und bevorzugst ein dynamisches Umfeld\n\n• Du magst den Kontakt zu Menschen und bist kommunikativ\n\n• Du schätzt eine sorgfältige Arbeitsweise und Zuverlässigkeit\n\nOwn it. Grow it. Make it fresh.\nKlingt interessant? Dann bewirb dich bei uns. Jessica Carvalho, Telefon +41 44 210 11 60, steht dir bei Fragen gern zur Verfügung.",
         "fr": "Chocolat frais de haute qualité – c'est ce que représente le fabricant suisse de chocolat Läderach. Fondée en 1962, l'entreprise familiale emploie aujourd'hui plus de 2 500 personnes de plus de 80 pays dans l'ensemble du Groupe, et la tendance est à la hausse. Le siège de l'entreprise est situé dans le canton de Glarus. Devant un décor alpin pittoresque, nous produisons ici nos chocolats frais et développons constamment de nouvelles idées créatives dans des équipes agiles.\nLa division \"Retail\" comprend plus de 230 chocolateries dans plus de 25 pays. Ici, nous offrons nos spécialités de chocolat et invitons nos clients à découvrir le chocolat frais encore et encore.\nVous aurez la chance de compléter une formation EFZ pluriannuelle pour le commerce de détail dans une de nos chocolateries suisses. Vous y apprendrez comment conseiller les clients, décorer les vitrines et les étagères et organiser différents processus de travail. Nous vous familiarisons avec les règles d'hygiène et les lois alimentaires et vous introduisons à la commande.\nVoulez-vous entrer dans le monde professionnel et apprendre de nouvelles choses? Alors venez nous voir.\n\nC'est ce qui vous attend.\n\n• Vous serez soutenu et accompagné par nous pendant le pas entre l'école et le monde professionnel\n\n• Vous serez pris en charge individuellement et personnellement par nos directeurs de succursales\n\n• Vous recevrez une éducation diversifiée, axée sur la pratique, avec de très bonnes perspectives.\n\nApporte ça avec toi.\n\n• Tu aimes Schoggi\n\n• Vous avez un diplôme d'études secondaires (A) ou un bon diplôme d'études secondaires (B)\n\n• Vous avez une compréhension rapide et préférez un environnement dynamique\n\n• Vous aimez le contact avec les gens et êtes communicatif\n\n• Vous appréciez une méthode de travail prudente et la fiabilité\n\nPose-le. Fais-le pousser. Fais-le frais.\nÇa semble intéressant ? Alors appliquez-nous. Jessica Carvalho, téléphone +41 44 210 11 60, est à votre disposition pour toute question."
       },
       "sourceLang": "de",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "location": "Zürich",
       "canton": "ZH",
       "addressLocality": "Zürich",
@@ -1741,18 +1743,19 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/66510048/Lehrstelle-im-Detailhandel-EFZ-2027-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:29.381Z",
-      "needsRetranslation": true,
+      "crawledAt": "2026-12-21T09:55:17.759Z",
+      "previousSlugs": [
+        "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
+        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn89f"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn89f"
         ]
       },
-      "previousSlugs": [
-        "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
-        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn89f"
-      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-09-05T12:44:43.974Z",
       "salaryMin": 55000,
       "salaryMax": 74500,
       "salarySource": "estimated",
@@ -1771,9 +1774,8 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:29.381Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-05T12:44:43.974Z"
+      "validThrough": "2027-01-20T09:55:17.759Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "laderach-9eb36eb15ad5",
@@ -1818,7 +1820,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/66509728/Lehrstelle-im-Detailhandel-EFZ-2027-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-20T21:34:29.244Z",
+      "crawledAt": "2026-12-21T09:55:17.688Z",
       "previousSlugs": [
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-basel",
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-basel-basel-stadt-schweiz"
@@ -1857,7 +1859,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:34:29.244Z",
+      "validThrough": "2027-01-20T09:55:17.688Z",
       "validThroughSource": "last-observed-window"
     }
   ]

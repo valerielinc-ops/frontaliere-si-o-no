@@ -1,0 +1,86 @@
+name: Misure SEO del lunedì
+
+on:
+  schedule:
+    - cron: '12 7 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: seo-monday-measurements
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Misura Search Console in sola lettura
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          report_dir="$RUNNER_TEMP/seo-monday"
+          mkdir -p "$report_dir"
+          created_at="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
+          options=(--created-at "$created_at" --out "$report_dir/measurements.json")
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            options+=(--comment-out "$report_dir/comment.md" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
+          else
+            options+=(--dry-run)
+          fi
+          node scripts/seo-monday-measurements.mjs "${options[@]}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: seo-monday-measurements-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/seo-monday/measurements.json
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'schedule'
+        with:
+          name: seo-monday-comment-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/seo-monday/comment.md
+          if-no-files-found: error
+          retention-days: 35
+
+  deliver:
+    if: github.event_name == 'schedule'
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: seo-monday-comment-*
+          path: ${{ runner.temp }}/seo-monday-delivery
+      - name: Consegna una volta per settimana ISO
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          report_dir="$RUNNER_TEMP/seo-monday-delivery"
+          comment_path="$(find "$report_dir" -name comment.md | sort -Vr | head -1)"
+          test -n "$comment_path"
+          IFS= read -r marker < "$comment_path"
+          [[ "$marker" =~ ^'<!-- seo-monday:'[0-9]{4}'-W'[0-9]{2}' -->'$ ]]
+          existing="$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/22629/comments?per_page=100" |
+            jq -s --arg marker "$marker" '[.[][] | select(.user.login == "github-actions[bot]" and (.body | startswith($marker + "\n")))] | length')"
+          if [[ "$existing" == 0 ]]; then
+            gh issue comment 22629 --repo "$GITHUB_REPOSITORY" --body-file "$comment_path"
+          fi

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "epi-geneve",
-  "assembledAt": "2026-12-20T22:25:22.827Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T10:49:48.618Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "epi-geneve-fdd2d572d62f",
@@ -10,7 +10,7 @@
         "it": "specialista-di-reclutamento-hr-manager-80-100-etablissements-publics-pour-l-integration-geneve",
         "en": "a-recruitment-specialist-hr-manager-80-100-etablissements-publics-pour-l-integration-geneve",
         "de": "ein-rekrutierungsspezialist-hr-manager-80-100-etablissements-publics-pour-l-integration-geneve",
-        "fr": "un-e-specialiste-recrutement-responsable-rh-80-100-epi-geneve-geneve-ge-switzerland"
+        "fr": "un-e-specialiste-recrutement-responsable-rh-80-100-etablissements-publics-pour-l-integration-geneve"
       },
       "company": "Établissements publics pour l'intégration",
       "companyKey": "epi-geneve",
@@ -57,7 +57,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "un-e-specialiste-recrutement-responsable-rh-80-100-etablissements-publics-pour-l-integration-geneve"
+          "un-e-specialiste-recrutement-responsable-rh-80-100-epi-geneve-geneve-ge-switzerland"
         ],
         "it": [
           "un-e-specialiste-recrutement-responsable-rh-80-100-epi-geneve-geneve-ge-switzerland"
@@ -70,8 +70,7 @@
         ]
       },
       "previousSlugs": [
-        "un-e-specialiste-recrutement-responsable-rh-80-100-epi-geneve-geneve-ge-switzerland",
-        "un-e-specialiste-recrutement-responsable-rh-80-100-etablissements-publics-pour-l-integration-geneve"
+        "un-e-specialiste-recrutement-responsable-rh-80-100-epi-geneve-geneve-ge-switzerland"
       ],
       "firstSeenAt": "2026-11-26T09:19:37.525Z",
       "salaryMin": 83500,
@@ -89,7 +88,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T22:25:13.790Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T10:48:52.632Z"
     },
     {
       "id": "epi-geneve-f00267c203c6",
@@ -122,7 +123,7 @@
       "url": "https://jobs.smartrecruiters.com/EtablissementsPublicsPourLIntegration/744000163846589-chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi?oga=true",
       "source": "EPI Genève Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:25:13.787Z",
+      "crawledAt": "2026-12-21T10:48:52.616Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Route de Chêne 48",
@@ -168,7 +169,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T22:25:13.787Z",
+      "validThrough": "2027-02-24T10:48:52.616Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -178,7 +179,7 @@
         "it": "testa-di-settore-competenze-e-semplicita-thelia-100-etablissements-publics-pour-l-integration-plan-les-ouates",
         "en": "a-head-of-sector-skills-employability-thelia-100-etablissements-publics-pour-l-integration-plan-les-ouates",
         "de": "a-head-of-sector-skills-employability-thelia-100-etablissements-publics-pour-l-integration-plan-les-ouates",
-        "fr": "un-e-chef-fe-de-secteur-competences-employabilite-thelia-100-epi-geneve-plan-les-ouates-ge"
+        "fr": "un-e-chef-fe-de-secteur-competences-employabilite-thelia-100-etablissements-publics-pour-l-integration-plan-les-ouates"
       },
       "company": "Établissements publics pour l'intégration",
       "companyKey": "epi-geneve",
@@ -202,7 +203,7 @@
       "url": "https://jobs.smartrecruiters.com/EtablissementsPublicsPourLIntegration/744000165954810-un-e-chef-fe-de-secteur-competences-employabilite-thelia-100-?oga=true",
       "source": "EPI Genève Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:25:13.784Z",
+      "crawledAt": "2026-12-21T10:48:52.613Z",
       "addressLocality": "Plan-les-Ouates",
       "addressRegion": "GE",
       "streetAddress": "Chemin du Champ-des-Filles 4A",
@@ -224,9 +225,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
-        "fr": [
-          "un-e-chef-fe-de-secteur-competences-employabilite-thelia-100-etablissements-publics-pour-l-integration-plan-les-ouates"
-        ],
         "it": [
           "un-e-chef-fe-de-secteur-competences-employabilite-thelia-100-epi-geneve-plan-les-ouates-ge"
         ],
@@ -235,11 +233,13 @@
         ],
         "de": [
           "un-e-chef-fe-de-secteur-competences-employabilite-thelia-100-epi-geneve-plan-les-ouates-ge"
+        ],
+        "fr": [
+          "un-e-chef-fe-de-secteur-competences-employabilite-thelia-100-epi-geneve-plan-les-ouates-ge"
         ]
       },
       "previousSlugs": [
-        "un-e-chef-fe-de-secteur-competences-employabilite-thelia-100-epi-geneve-plan-les-ouates-ge",
-        "un-e-chef-fe-de-secteur-competences-employabilite-thelia-100-etablissements-publics-pour-l-integration-plan-les-ouates"
+        "un-e-chef-fe-de-secteur-competences-employabilite-thelia-100-epi-geneve-plan-les-ouates-ge"
       ],
       "firstSeenAt": "2026-12-08T21:15:34.206Z",
       "salaryMin": 83500,
@@ -256,7 +256,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T22:25:13.784Z",
+      "validThrough": "2027-03-09T10:48:52.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -266,7 +266,7 @@
         "it": "un-assistente-socio-educativo-esa-piscina-di-rinforzo-servizio-b-80-cdi-etablissements-publics-pour-l-integration-collonge-634405eac1",
         "en": "a-socio-educational-assistant-esa-pool-of-reinforcement-service-b-80-cdi-etablissements-publics-pour-l-integration",
         "de": "fachperson-betreuung-fabe-verstarkungspool-bereich-b-80-unbefristet-etablissements-publics-pour-l-integration-collonge",
-        "fr": "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve"
+        "fr": "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-etablissements-publics-pour-l-integration"
       },
       "company": "Établissements publics pour l'intégration",
       "companyKey": "epi-geneve",
@@ -290,7 +290,7 @@
       "url": "https://jobs.smartrecruiters.com/EtablissementsPublicsPourLIntegration/744000167490059-un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi?oga=true",
       "source": "EPI Genève Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:25:13.777Z",
+      "crawledAt": "2026-12-21T10:48:52.609Z",
       "addressLocality": "Collonge-Bellerive",
       "addressRegion": "GE",
       "streetAddress": "Route d'Hermance 63",
@@ -311,20 +311,19 @@
       "jobReqId": "744000167490059",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve",
+        "un-assistente-socio-educativo-esa-piscina-di-rinforzo-servizio-b-80-cdi-etablissements-publics-pour-l-integration"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-etablissements-publics-pour-l-integration"
-        ],
         "it": [
           "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve",
           "un-assistente-socio-educativo-esa-piscina-di-rinforzo-servizio-b-80-cdi-etablissements-publics-pour-l-integration"
+        ],
+        "fr": [
+          "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve"
         ]
       },
-      "previousSlugs": [
-        "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve",
-        "un-assistente-socio-educativo-esa-piscina-di-rinforzo-servizio-b-80-cdi-etablissements-publics-pour-l-integration",
-        "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-etablissements-publics-pour-l-integration"
-      ],
       "firstSeenAt": "2026-12-03T09:16:09.646Z",
       "salaryMin": 48400,
       "salaryMax": 73200,
@@ -340,7 +339,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:25:13.777Z",
+      "validThrough": "2027-03-17T10:48:52.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -374,7 +373,7 @@
       "url": "https://jobs.smartrecruiters.com/EtablissementsPublicsPourLIntegration/744000167497139-un-e-assistant-e-en-soins-et-sante-communautaire-assc-pool-de-renforcement-service-b-80-cdi?oga=true",
       "source": "EPI Genève Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:25:13.772Z",
+      "crawledAt": "2026-12-21T10:48:52.603Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Route de Chêne 48",
@@ -420,7 +419,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:25:13.772Z",
+      "validThrough": "2027-03-17T10:48:52.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -430,7 +429,7 @@
         "it": "un-a-maestro-a-di-laboratorio-falegnameria-spark-100-contratto-a-tempo-indeterminato-etablissements-publics-pour-l",
         "en": "a-workshop-master-carpentry-spark-100-cdi-etablissements-publics-pour-l-integration-plan-les-ouates",
         "de": "ein-werkstattmeister-schreinerei-spark-100-cdi-etablissements-publics-pour-l-integration-plan-les-ouates",
-        "fr": "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge"
+        "fr": "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-etablissements-publics-pour-l-integration-plan-les-ouates"
       },
       "company": "Établissements publics pour l'intégration",
       "companyKey": "epi-geneve",
@@ -454,7 +453,7 @@
       "url": "https://jobs.smartrecruiters.com/EtablissementsPublicsPourLIntegration/744000167122539-un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi?oga=true",
       "source": "EPI Genève Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:25:13.768Z",
+      "crawledAt": "2026-12-21T10:48:52.622Z",
       "addressLocality": "Plan-les-Ouates",
       "addressRegion": "GE",
       "streetAddress": "Chemin du Champ-des-Filles 4A",
@@ -483,18 +482,17 @@
           "Mastery of the French language."
         ]
       },
+      "previousSlugs": [
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-etablissements-publics-pour-l-integration-plan-les-ouates"
-        ],
         "it": [
+          "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge"
+        ],
+        "fr": [
           "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge"
         ]
       },
-      "previousSlugs": [
-        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge",
-        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-etablissements-publics-pour-l-integration-plan-les-ouates"
-      ],
       "firstSeenAt": "2026-10-20T21:12:19.127Z",
       "salaryMin": 68000,
       "salaryMax": 92000,
@@ -510,7 +508,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:25:13.768Z",
+      "validThrough": "2027-03-15T10:48:52.622Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -520,7 +518,7 @@
         "it": "un-a-assistente-socio-educativo-a-appartamento-jalouvre-80-contratto-a-durata-determinata-di-6-mesi-etablissements",
         "en": "social-and-educational-assistant-jalouvre-flat-80-6-month-fixed-term-contract-etablissements-publics-pour-l-integration",
         "de": "sozialpadagogischer-assistent-sozialpadagogische-assistentin-wohnung-jalouvre-80-befristeter-vertrag-6-monate",
-        "fr": "un-e-assistant-e-socio-educatif-tive-appartement-jalouvre-80-cdm-6-mois-epi-geneve-thonex"
+        "fr": "un-e-assistant-e-socio-educatif-tive-appartement-jalouvre-80-cdm-6-mois-etablissements-publics-pour-l-integration-thonex"
       },
       "company": "Établissements publics pour l'intégration",
       "companyKey": "epi-geneve",
@@ -544,7 +542,7 @@
       "url": "https://jobs.smartrecruiters.com/EtablissementsPublicsPourLIntegration/744000167871492--un-e-assistant-e-socio-educatif-tive-appartement-jalouvre-80-cdm-6-mois?oga=true",
       "source": "EPI Genève Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:25:13.746Z",
+      "crawledAt": "2026-12-21T10:48:52.592Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "streetAddress": "Avenue Adrien-Jeandin",
@@ -566,9 +564,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
-        "fr": [
-          "un-e-assistant-e-socio-educatif-tive-appartement-jalouvre-80-cdm-6-mois-etablissements-publics-pour-l-integration-thonex"
-        ],
         "it": [
           "un-e-assistant-e-socio-educatif-tive-appartement-jalouvre-80-cdm-6-mois-epi-geneve-thonex"
         ],
@@ -577,11 +572,13 @@
         ],
         "de": [
           "un-e-assistant-e-socio-educatif-tive-appartement-jalouvre-80-cdm-6-mois-epi-geneve-thonex"
+        ],
+        "fr": [
+          "un-e-assistant-e-socio-educatif-tive-appartement-jalouvre-80-cdm-6-mois-epi-geneve-thonex"
         ]
       },
       "previousSlugs": [
-        "un-e-assistant-e-socio-educatif-tive-appartement-jalouvre-80-cdm-6-mois-epi-geneve-thonex",
-        "un-e-assistant-e-socio-educatif-tive-appartement-jalouvre-80-cdm-6-mois-etablissements-publics-pour-l-integration-thonex"
+        "un-e-assistant-e-socio-educatif-tive-appartement-jalouvre-80-cdm-6-mois-epi-geneve-thonex"
       ],
       "firstSeenAt": "2026-12-19T01:32:57.126Z",
       "salaryMin": 48400,
@@ -598,7 +595,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:25:13.746Z",
+      "validThrough": "2027-03-19T10:48:52.592Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -608,7 +605,7 @@
         "it": "infermiere-di-una-laurea-piscina-di-rinforzo-servizio-b-80-cdi-etablissements-publics-pour-l-integration-geneve",
         "en": "one-one-graduate-nurse-pool-of-reinforcement-service-b-80-cdi-etablissements-publics-pour-l-integration-geneve",
         "de": "one-one-graduate-nurse-pool-of-reinforcement-service-b-80-cdi-etablissements-publics-pour-l-integration-geneve",
-        "fr": "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-epi-geneve-geneve-ge"
+        "fr": "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-etablissements-publics-pour-l-integration-geneve"
       },
       "company": "Établissements publics pour l'intégration",
       "companyKey": "epi-geneve",
@@ -632,7 +629,7 @@
       "url": "https://jobs.smartrecruiters.com/EtablissementsPublicsPourLIntegration/744000167496884-un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi?oga=true",
       "source": "EPI Genève Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:25:13.711Z",
+      "crawledAt": "2026-12-21T10:48:52.605Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Route de Chêne 48",
@@ -654,16 +651,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
-        "fr": [
-          "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-etablissements-publics-pour-l-integration-geneve"
-        ],
         "it": [
+          "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-epi-geneve-geneve-ge"
+        ],
+        "fr": [
           "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-epi-geneve-geneve-ge"
         ]
       },
       "previousSlugs": [
-        "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-epi-geneve-geneve-ge",
-        "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-etablissements-publics-pour-l-integration-geneve"
+        "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-epi-geneve-geneve-ge"
       ],
       "firstSeenAt": "2026-12-03T09:16:09.614Z",
       "salaryMin": 48400,
@@ -680,8 +676,251 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:25:13.711Z",
+      "validThrough": "2027-03-17T10:48:52.605Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "epi-geneve-de8c7ed6bd32",
+      "slug": "un-e-assistant-e-socio-educatif-tive-amethyste-70-cdi-epi-geneve-collonge-bellerive-ge",
+      "slugByLocale": {
+        "fr": "un-e-assistant-e-socio-educatif-tive-amethyste-70-cdi-etablissements-publics-pour-l-integration-collonge-bellerive",
+        "it": "un-e-assistant-e-socio-educatif-tive-amethyste-70-cdi-epi-geneve-collonge-bellerive-ge",
+        "en": "un-e-assistant-e-socio-educatif-tive-amethyste-70-cdi-epi-geneve-collonge-bellerive-ge",
+        "de": "un-e-assistant-e-socio-educatif-tive-amethyste-70-cdi-epi-geneve-collonge-bellerive-ge"
+      },
+      "company": "Établissements publics pour l'intégration",
+      "companyKey": "epi-geneve",
+      "companyDomain": "epi.ge.ch",
+      "title": "Un-e assistant-e socio-éducatif-tive, Améthyste, 70%, CDI",
+      "titleByLocale": {
+        "fr": "Un-e assistant-e socio-éducatif-tive, Améthyste, 70%, CDI",
+        "it": "Un-e assistant-e socio-éducatif-tive, Améthyste, 70%, CDI",
+        "en": "Un-e assistant-e socio-éducatif-tive, Améthyste, 70%, CDI",
+        "de": "Un-e Assistent-e socio-éducatif-tive, Améthyste, 70%, CDI"
+      },
+      "description": "• Intégrer les personnes concernées dans la vie de la cité en mettant en valeur leurs compétences et leurs ressources, tout en respectant leurs droits et leurs devoirs.\n\n• Assurer un accompagnement socio-éducatif personnalisé, s’inscrivant en cohérence avec la politique institutionnelle « Intégration et Accompagnement ».\n\n• Entretenir avec les personnes concernées des contacts positifs répondant aux valeurs socio-éducatives des EPI.\n\n• Accompagner les personnes dans leur quotidien et leur fournir un soutien adapté à leurs besoins et leurs ressources\n\n• Participer à la réalisation et à l’évaluation, au sein d’une équipe éducative pluridisciplinaire, des activités socio-éducatives.\n\n• Faciliter les activités de socialisation, culturelles, de loisirs et/ou de travail.\n\n• Savoir réagir de manière adéquate face à des situations difficiles et/ou complexes.\n\n• Assurer des contacts et des relations fonctionnelles directes avec l’ensemble des secteurs et les différents partenaires externes.\n\n• Accomplir les tâches administratives inhérentes au poste.\n\n• Un CFC d’assistant-e socio-éducatif-tive ou toute autre formation jugée équivalente, reconnaissance SEFRI obligatoire.\n\n• Un fort intérêt pour les domaines du handicap psychique et/ou de la déficience intellectuelle ainsi que la volonté de développer ses connaissances dans ces domaines.\n\n• Une expérience préalable dans un poste similaire et auprès de ce type de population est un atout.\n\n• De faire preuve d’esprit de service vis-vis de populations en situation de vulnérabilité.\n\n• De faire preuve d’un sens important des responsabilités et d’ouverture d’esprit.\n\n• De posséder un sens relationnel développé, de l’aisance dans la communication et un goût prononcé pour le travail en équipe.\n\n• D’avoir une flexibilité horaire.\n\n• De maitriser les outils bureautiques usuels (Word, Excel et Powerpoint) et des outils métier spécifiques à disposition au sein des Etablissements.\n\n• De maîtriser la langue française.\n\nLes EPI offrent:\n\n• Une fonction variée comportant des responsabilités au sein d’un Etablissement à but social poursuivant des objectifs ambitieux et novateurs.\n\n• Un cadre de travail motivant et dynamique permettant la prise d’initiative et le perfectionnement professionnel.\n\n• Un processus de formation continue diversifié\n\n• Les conditions de travail de la fonction publique.\n Délai de postulation : 15.01.2027\n Entrée en fonction : dès que possible\n Classe de fonction : 10\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch",
+      "descriptionByLocale": {
+        "fr": "• Intégrer les personnes concernées dans la vie de la cité en mettant en valeur leurs compétences et leurs ressources, tout en respectant leurs droits et leurs devoirs.\n\n• Assurer un accompagnement socio-éducatif personnalisé, s’inscrivant en cohérence avec la politique institutionnelle « Intégration et Accompagnement ».\n\n• Entretenir avec les personnes concernées des contacts positifs répondant aux valeurs socio-éducatives des EPI.\n\n• Accompagner les personnes dans leur quotidien et leur fournir un soutien adapté à leurs besoins et leurs ressources\n\n• Participer à la réalisation et à l’évaluation, au sein d’une équipe éducative pluridisciplinaire, des activités socio-éducatives.\n\n• Faciliter les activités de socialisation, culturelles, de loisirs et/ou de travail.\n\n• Savoir réagir de manière adéquate face à des situations difficiles et/ou complexes.\n\n• Assurer des contacts et des relations fonctionnelles directes avec l’ensemble des secteurs et les différents partenaires externes.\n\n• Accomplir les tâches administratives inhérentes au poste.\n\n• Un CFC d’assistant-e socio-éducatif-tive ou toute autre formation jugée équivalente, reconnaissance SEFRI obligatoire.\n\n• Un fort intérêt pour les domaines du handicap psychique et/ou de la déficience intellectuelle ainsi que la volonté de développer ses connaissances dans ces domaines.\n\n• Une expérience préalable dans un poste similaire et auprès de ce type de population est un atout.\n\n• De faire preuve d’esprit de service vis-vis de populations en situation de vulnérabilité.\n\n• De faire preuve d’un sens important des responsabilités et d’ouverture d’esprit.\n\n• De posséder un sens relationnel développé, de l’aisance dans la communication et un goût prononcé pour le travail en équipe.\n\n• D’avoir une flexibilité horaire.\n\n• De maitriser les outils bureautiques usuels (Word, Excel et Powerpoint) et des outils métier spécifiques à disposition au sein des Etablissements.\n\n• De maîtriser la langue française.\n\nLes EPI offrent:\n\n• Une fonction variée comportant des responsabilités au sein d’un Etablissement à but social poursuivant des objectifs ambitieux et novateurs.\n\n• Un cadre de travail motivant et dynamique permettant la prise d’initiative et le perfectionnement professionnel.\n\n• Un processus de formation continue diversifié\n\n• Les conditions de travail de la fonction publique.\n Délai de postulation : 15.01.2027\n Entrée en fonction : dès que possible\n Classe de fonction : 10\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch",
+        "it": "• Intégrer les personnes concernées dans la vie de la cité en mettant en valeur leurs compétences et leurs ressources, tout en respectant leurs droits et leurs devoirs.\n\n• Assurer un accompagnement socio-éducatif personnalisé, s’inscrivant en cohérence avec la politique institutionnelle « Intégration et Accompagnement ».\n\n• Entretenir avec les personnes concernées des contacts positifs répondant aux valeurs socio-éducatives des EPI.\n\n• Accompagner les personnes dans leur quotidien et leur fournir un soutien adapté à leurs besoins et leurs ressources\n\n• Participer à la réalisation et à l’évaluation, au sein d’une équipe éducative pluridisciplinaire, des activités socio-éducatives.\n\n• Faciliter les activités de socialisation, culturelles, de loisirs et/ou de travail.\n\n• Savoir réagir de manière adéquate face à des situations difficiles et/ou complexes.\n\n• Assurer des contacts et des relations fonctionnelles directes avec l’ensemble des secteurs et les différents partenaires externes.\n\n• Accomplir les tâches administratives inhérentes au poste.\n\n• Un CFC d’assistant-e socio-éducatif-tive ou toute autre formation jugée équivalente, reconnaissance SEFRI obligatoire.\n\n• Un fort intérêt pour les domaines du handicap psychique et/ou de la déficience intellectuelle ainsi que la volonté de développer ses connaissances dans ces domaines.\n\n• Une expérience préalable dans un poste similaire et auprès de ce type de population est un atout.\n\n• De faire preuve d’esprit de service vis-vis de populations en situation de vulnérabilité.\n\n• De faire preuve d’un sens important des responsabilités et d’ouverture d’esprit.\n\n• De posséder un sens relationnel développé, de l’aisance dans la communication et un goût prononcé pour le travail en équipe.\n\n• D’avoir une flexibilité horaire.\n\n• De maitriser les outils bureautiques usuels (Word, Excel et Powerpoint) et des outils métier spécifiques à disposition au sein des Etablissements.\n\n• De maîtriser la langue française.\n\nLes EPI offrent:\n\n• Une fonction variée comportant des responsabilités au sein d’un Etablissement à but social poursuivant des objectifs ambitieux et novateurs.\n\n• Un cadre de travail motivant et dynamique permettant la prise d’initiative et le perfectionnement professionnel.\n\n• Un processus de formation continue diversifié\n\n• Les conditions de travail de la fonction publique.\n Délai de postulation : 15.01.2027\n Entrée en fonction : dès que possible\n Classe de fonction : 10\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch",
+        "en": "• Intégrer les personnes concernées dans la vie de la cité en mettant en valeur leurs compétences et leurs ressources, tout en respectant leurs droits et leurs devoirs.\n\n• Assurer un accompagnement socio-éducatif personnalisé, s’inscrivant en cohérence avec la politique institutionnelle « Intégration et Accompagnement ».\n\n• Entretenir avec les personnes concernées des contacts positifs répondant aux valeurs socio-éducatives des EPI.\n\n• Accompagner les personnes dans leur quotidien et leur fournir un soutien adapté à leurs besoins et leurs ressources\n\n• Participer à la réalisation et à l’évaluation, au sein d’une équipe éducative pluridisciplinaire, des activités socio-éducatives.\n\n• Faciliter les activités de socialisation, culturelles, de loisirs et/ou de travail.\n\n• Savoir réagir de manière adéquate face à des situations difficiles et/ou complexes.\n\n• Assurer des contacts et des relations fonctionnelles directes avec l’ensemble des secteurs et les différents partenaires externes.\n\n• Accomplir les tâches administratives inhérentes au poste.\n\n• Un CFC d’assistant-e socio-éducatif-tive ou toute autre formation jugée équivalente, reconnaissance SEFRI obligatoire.\n\n• Un fort intérêt pour les domaines du handicap psychique et/ou de la déficience intellectuelle ainsi que la volonté de développer ses connaissances dans ces domaines.\n\n• Une expérience préalable dans un poste similaire et auprès de ce type de population est un atout.\n\n• De faire preuve d’esprit de service vis-vis de populations en situation de vulnérabilité.\n\n• De faire preuve d’un sens important des responsabilités et d’ouverture d’esprit.\n\n• De posséder un sens relationnel développé, de l’aisance dans la communication et un goût prononcé pour le travail en équipe.\n\n• D’avoir une flexibilité horaire.\n\n• De maitriser les outils bureautiques usuels (Word, Excel et Powerpoint) et des outils métier spécifiques à disposition au sein des Etablissements.\n\n• De maîtriser la langue française.\n\nLes EPI offrent:\n\n• Une fonction variée comportant des responsabilités au sein d’un Etablissement à but social poursuivant des objectifs ambitieux et novateurs.\n\n• Un cadre de travail motivant et dynamique permettant la prise d’initiative et le perfectionnement professionnel.\n\n• Un processus de formation continue diversifié\n\n• Les conditions de travail de la fonction publique.\n Délai de postulation : 15.01.2027\n Entrée en fonction : dès que possible\n Classe de fonction : 10\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch",
+        "de": "• Intégrer les personnes concernées dans la vie de la cité en mettant en valeur leurs compétences et leurs ressources, tout en respectant leurs droits et leurs devoirs.\n\n• Assurer un accompagnement socio-éducatif personnalisé, s’inscrivant en cohérence avec la politique institutionnelle « Intégration et Accompagnement ».\n\n• Entretenir avec les personnes concernées des contacts positifs répondant aux valeurs socio-éducatives des EPI.\n\n• Accompagner les personnes dans leur quotidien et leur fournir un soutien adapté à leurs besoins et leurs ressources\n\n• Participer à la réalisation et à l’évaluation, au sein d’une équipe éducative pluridisciplinaire, des activités socio-éducatives.\n\n• Faciliter les activités de socialisation, culturelles, de loisirs et/ou de travail.\n\n• Savoir réagir de manière adéquate face à des situations difficiles et/ou complexes.\n\n• Assurer des contacts et des relations fonctionnelles directes avec l’ensemble des secteurs et les différents partenaires externes.\n\n• Accomplir les tâches administratives inhérentes au poste.\n\n• Un CFC d’assistant-e socio-éducatif-tive ou toute autre formation jugée équivalente, reconnaissance SEFRI obligatoire.\n\n• Un fort intérêt pour les domaines du handicap psychique et/ou de la déficience intellectuelle ainsi que la volonté de développer ses connaissances dans ces domaines.\n\n• Une expérience préalable dans un poste similaire et auprès de ce type de population est un atout.\n\n• De faire preuve d’esprit de service vis-vis de populations en situation de vulnérabilité.\n\n• De faire preuve d’un sens important des responsabilités et d’ouverture d’esprit.\n\n• De posséder un sens relationnel développé, de l’aisance dans la communication et un goût prononcé pour le travail en équipe.\n\n• D’avoir une flexibilité horaire.\n\n• De maitriser les outils bureautiques usuels (Word, Excel et Powerpoint) et des outils métier spécifiques à disposition au sein des Etablissements.\n\n• De maîtriser la langue française.\n\nLes EPI offrent:\n\n• Une fonction variée comportant des responsabilités au sein d’un Etablissement à but social poursuivant des objectifs ambitieux et novateurs.\n\n• Un cadre de travail motivant et dynamique permettant la prise d’initiative et le perfectionnement professionnel.\n\n• Un processus de formation continue diversifié\n\n• Les conditions de travail de la fonction publique.\n Délai de postulation : 15.01.2027\n Entrée en fonction : dès que possible\n Classe de fonction : 10\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch"
+      },
+      "location": "Collonge-Bellerive, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/EtablissementsPublicsPourLIntegration/744000168188479--un-e-assistant-e-socio-educatif-tive-amethyste-70-cdi?oga=true",
+      "source": "EPI Genève Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-21T10:48:52.601Z",
+      "addressLocality": "Collonge-Bellerive",
+      "addressRegion": "GE",
+      "streetAddress": "Route d'Hermance 63",
+      "postalCode": "1245",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sociale / Socio-sanitario",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-21T09:21:26.574Z",
+      "postedDate": "2026-12-21T09:21:26.574Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/EtablissementsPublicsPourLIntegration/744000168188479--un-e-assistant-e-socio-educatif-tive-amethyste-70-cdi?oga=true",
+      "jobReqId": "744000168188479",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "fr": [
+          "un-e-assistant-e-socio-educatif-tive-amethyste-70-cdi-epi-geneve-collonge-bellerive-ge"
+        ]
+      },
+      "previousSlugs": [
+        "un-e-assistant-e-socio-educatif-tive-amethyste-70-cdi-epi-geneve-collonge-bellerive-ge"
+      ],
+      "salaryMin": 42400,
+      "salaryMax": 64000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 42400,
+          "maxValue": 64000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-21T10:48:52.601Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-26T21:15:26.711Z"
+    },
+    {
+      "id": "epi-geneve-7a9d54fc8f4b",
+      "slug": "socio-educateur-trice-residence-intera-80-cdi-epi-geneve-chene-bourg-ge-switzerland",
+      "slugByLocale": {
+        "fr": "socio-educateur-trice-residence-intera-80-cdi-etablissements-publics-pour-l-integration-chene-bourg",
+        "it": "socio-educateur-trice-residence-intera-80-cdi-epi-geneve-chene-bourg-ge-switzerland",
+        "en": "socio-educateur-trice-residence-intera-80-cdi-epi-geneve-chene-bourg-ge-switzerland",
+        "de": "socio-educateur-trice-residence-intera-80-cdi-epi-geneve-chene-bourg-ge-switzerland"
+      },
+      "company": "Établissements publics pour l'intégration",
+      "companyKey": "epi-geneve",
+      "companyDomain": "epi.ge.ch",
+      "title": "Socio-éducateur-trice, résidence Intera, 80%, CDI",
+      "titleByLocale": {
+        "fr": "Socio-éducateur-trice, résidence Intera, 80%, CDI",
+        "it": "Socio-éducateur-trice, résidence Intera, 80%, CDI",
+        "en": "Socio-éducateur-trice, résidence Intera, 80%, CDI",
+        "de": "Socio-éducateur-trice, résidence Intera, 80%, CDI"
+      },
+      "description": "• Accompagner des personnes présentant un TSA et des comportements défis dans leur quotidien, en mobilisant des approches adaptées et évolutives.\n\n• Co-construire et mettre en œuvre des projets d’accompagnement individualisé, en collaboration avec une équipe interdisciplinaire engagée.\n\n• Participer activement à l’expérimentation, l’évaluation et l’amélioration continue des pratiques : vous serez acteur-trice de l’innovation.\n\n• Favoriser la socialisation, les activités culturelles et les loisirs, en ouvrant les bénéficiaires vers la cité.\n\n• Apporter votre regard professionnel et créatif pour faire de ce projet une réussite collective et durable.\n\n• Diplôme suisse en travail social (HES/équivalent), si diplôme étranger reconnaissance SEFRI OBLIGATOIRE\n\n• Connaissance du TSA et/ou volonté affirmée de se former en profondeur.\n\n• Expérience dans l’accompagnement ou dans les soins de publics avec comportements défis et en situation complexe : un atout important.\n\n• Intérêt marqué pour les approches innovantes, la recherche et l’application des meilleures pratiques reconnues au niveau international.\n\n• Fort intérêt et/ou expérience pour le travail en interdisciplinarité\n\n• Grande capacité d’adaptation, esprit d’équipe et motivation pour contribuer à un projet d’envergure.\n\n• Maîtrise du français et des outils bureautiques usuels.\n\n• De maîtriser la langue française.\n\nLes EPI offrent:\n\n• La chance de participer dès le départ à un projet ambitieux, pensé pour devenir une référence en matière d’accompagnement TSA.\n\n• Des formations spécialisées continues, pour vous permettre d’évoluer et de développer vous-même une expertise reconnue.\n\n• Un environnement de travail stimulant et collaboratif.\n\n• Une institution qui valorise la créativité, la recherche et la mise en œuvre de solutions innovantes.\n\n• Des conditions de travail attractives, dans le cadre d’une mission porteuse de sens et tournée vers l’avenir, au sein de la fonction publique.\n Rejoignez ce projet et participez à une aventure pionnière. Construisons ensemble, un lieu qui fera école et marquera une nouvelle étape dans l’accompagnement des personnes avec TSA en situations complexes.\n Délai de postulation : 15.01.2027\n Entrée en fonction : 01.02.2027\n Classe de fonction : 15\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch",
+      "descriptionByLocale": {
+        "fr": "• Accompagner des personnes présentant un TSA et des comportements défis dans leur quotidien, en mobilisant des approches adaptées et évolutives.\n\n• Co-construire et mettre en œuvre des projets d’accompagnement individualisé, en collaboration avec une équipe interdisciplinaire engagée.\n\n• Participer activement à l’expérimentation, l’évaluation et l’amélioration continue des pratiques : vous serez acteur-trice de l’innovation.\n\n• Favoriser la socialisation, les activités culturelles et les loisirs, en ouvrant les bénéficiaires vers la cité.\n\n• Apporter votre regard professionnel et créatif pour faire de ce projet une réussite collective et durable.\n\n• Diplôme suisse en travail social (HES/équivalent), si diplôme étranger reconnaissance SEFRI OBLIGATOIRE\n\n• Connaissance du TSA et/ou volonté affirmée de se former en profondeur.\n\n• Expérience dans l’accompagnement ou dans les soins de publics avec comportements défis et en situation complexe : un atout important.\n\n• Intérêt marqué pour les approches innovantes, la recherche et l’application des meilleures pratiques reconnues au niveau international.\n\n• Fort intérêt et/ou expérience pour le travail en interdisciplinarité\n\n• Grande capacité d’adaptation, esprit d’équipe et motivation pour contribuer à un projet d’envergure.\n\n• Maîtrise du français et des outils bureautiques usuels.\n\n• De maîtriser la langue française.\n\nLes EPI offrent:\n\n• La chance de participer dès le départ à un projet ambitieux, pensé pour devenir une référence en matière d’accompagnement TSA.\n\n• Des formations spécialisées continues, pour vous permettre d’évoluer et de développer vous-même une expertise reconnue.\n\n• Un environnement de travail stimulant et collaboratif.\n\n• Une institution qui valorise la créativité, la recherche et la mise en œuvre de solutions innovantes.\n\n• Des conditions de travail attractives, dans le cadre d’une mission porteuse de sens et tournée vers l’avenir, au sein de la fonction publique.\n Rejoignez ce projet et participez à une aventure pionnière. Construisons ensemble, un lieu qui fera école et marquera une nouvelle étape dans l’accompagnement des personnes avec TSA en situations complexes.\n Délai de postulation : 15.01.2027\n Entrée en fonction : 01.02.2027\n Classe de fonction : 15\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch",
+        "it": "• Accompagner des personnes présentant un TSA et des comportements défis dans leur quotidien, en mobilisant des approches adaptées et évolutives.\n\n• Co-construire et mettre en œuvre des projets d’accompagnement individualisé, en collaboration avec une équipe interdisciplinaire engagée.\n\n• Participer activement à l’expérimentation, l’évaluation et l’amélioration continue des pratiques : vous serez acteur-trice de l’innovation.\n\n• Favoriser la socialisation, les activités culturelles et les loisirs, en ouvrant les bénéficiaires vers la cité.\n\n• Apporter votre regard professionnel et créatif pour faire de ce projet une réussite collective et durable.\n\n• Diplôme suisse en travail social (HES/équivalent), si diplôme étranger reconnaissance SEFRI OBLIGATOIRE\n\n• Connaissance du TSA et/ou volonté affirmée de se former en profondeur.\n\n• Expérience dans l’accompagnement ou dans les soins de publics avec comportements défis et en situation complexe : un atout important.\n\n• Intérêt marqué pour les approches innovantes, la recherche et l’application des meilleures pratiques reconnues au niveau international.\n\n• Fort intérêt et/ou expérience pour le travail en interdisciplinarité\n\n• Grande capacité d’adaptation, esprit d’équipe et motivation pour contribuer à un projet d’envergure.\n\n• Maîtrise du français et des outils bureautiques usuels.\n\n• De maîtriser la langue française.\n\nLes EPI offrent:\n\n• La chance de participer dès le départ à un projet ambitieux, pensé pour devenir une référence en matière d’accompagnement TSA.\n\n• Des formations spécialisées continues, pour vous permettre d’évoluer et de développer vous-même une expertise reconnue.\n\n• Un environnement de travail stimulant et collaboratif.\n\n• Une institution qui valorise la créativité, la recherche et la mise en œuvre de solutions innovantes.\n\n• Des conditions de travail attractives, dans le cadre d’une mission porteuse de sens et tournée vers l’avenir, au sein de la fonction publique.\n Rejoignez ce projet et participez à une aventure pionnière. Construisons ensemble, un lieu qui fera école et marquera une nouvelle étape dans l’accompagnement des personnes avec TSA en situations complexes.\n Délai de postulation : 15.01.2027\n Entrée en fonction : 01.02.2027\n Classe de fonction : 15\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch",
+        "en": "• Accompagner des personnes présentant un TSA et des comportements défis dans leur quotidien, en mobilisant des approches adaptées et évolutives.\n\n• Co-construire et mettre en œuvre des projets d’accompagnement individualisé, en collaboration avec une équipe interdisciplinaire engagée.\n\n• Participer activement à l’expérimentation, l’évaluation et l’amélioration continue des pratiques : vous serez acteur-trice de l’innovation.\n\n• Favoriser la socialisation, les activités culturelles et les loisirs, en ouvrant les bénéficiaires vers la cité.\n\n• Apporter votre regard professionnel et créatif pour faire de ce projet une réussite collective et durable.\n\n• Diplôme suisse en travail social (HES/équivalent), si diplôme étranger reconnaissance SEFRI OBLIGATOIRE\n\n• Connaissance du TSA et/ou volonté affirmée de se former en profondeur.\n\n• Expérience dans l’accompagnement ou dans les soins de publics avec comportements défis et en situation complexe : un atout important.\n\n• Intérêt marqué pour les approches innovantes, la recherche et l’application des meilleures pratiques reconnues au niveau international.\n\n• Fort intérêt et/ou expérience pour le travail en interdisciplinarité\n\n• Grande capacité d’adaptation, esprit d’équipe et motivation pour contribuer à un projet d’envergure.\n\n• Maîtrise du français et des outils bureautiques usuels.\n\n• De maîtriser la langue française.\n\nLes EPI offrent:\n\n• La chance de participer dès le départ à un projet ambitieux, pensé pour devenir une référence en matière d’accompagnement TSA.\n\n• Des formations spécialisées continues, pour vous permettre d’évoluer et de développer vous-même une expertise reconnue.\n\n• Un environnement de travail stimulant et collaboratif.\n\n• Une institution qui valorise la créativité, la recherche et la mise en œuvre de solutions innovantes.\n\n• Des conditions de travail attractives, dans le cadre d’une mission porteuse de sens et tournée vers l’avenir, au sein de la fonction publique.\n Rejoignez ce projet et participez à une aventure pionnière. Construisons ensemble, un lieu qui fera école et marquera une nouvelle étape dans l’accompagnement des personnes avec TSA en situations complexes.\n Délai de postulation : 15.01.2027\n Entrée en fonction : 01.02.2027\n Classe de fonction : 15\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch",
+        "de": "• Accompagner des personnes présentant un TSA et des comportements défis dans leur quotidien, en mobilisant des approches adaptées et évolutives.\n\n• Co-construire et mettre en œuvre des projets d’accompagnement individualisé, en collaboration avec une équipe interdisciplinaire engagée.\n\n• Participer activement à l’expérimentation, l’évaluation et l’amélioration continue des pratiques : vous serez acteur-trice de l’innovation.\n\n• Favoriser la socialisation, les activités culturelles et les loisirs, en ouvrant les bénéficiaires vers la cité.\n\n• Apporter votre regard professionnel et créatif pour faire de ce projet une réussite collective et durable.\n\n• Diplôme suisse en travail social (HES/équivalent), si diplôme étranger reconnaissance SEFRI OBLIGATOIRE\n\n• Connaissance du TSA et/ou volonté affirmée de se former en profondeur.\n\n• Expérience dans l’accompagnement ou dans les soins de publics avec comportements défis et en situation complexe : un atout important.\n\n• Intérêt marqué pour les approches innovantes, la recherche et l’application des meilleures pratiques reconnues au niveau international.\n\n• Fort intérêt et/ou expérience pour le travail en interdisciplinarité\n\n• Grande capacité d’adaptation, esprit d’équipe et motivation pour contribuer à un projet d’envergure.\n\n• Maîtrise du français et des outils bureautiques usuels.\n\n• De maîtriser la langue française.\n\nLes EPI offrent:\n\n• La chance de participer dès le départ à un projet ambitieux, pensé pour devenir une référence en matière d’accompagnement TSA.\n\n• Des formations spécialisées continues, pour vous permettre d’évoluer et de développer vous-même une expertise reconnue.\n\n• Un environnement de travail stimulant et collaboratif.\n\n• Une institution qui valorise la créativité, la recherche et la mise en œuvre de solutions innovantes.\n\n• Des conditions de travail attractives, dans le cadre d’une mission porteuse de sens et tournée vers l’avenir, au sein de la fonction publique.\n Rejoignez ce projet et participez à une aventure pionnière. Construisons ensemble, un lieu qui fera école et marquera une nouvelle étape dans l’accompagnement des personnes avec TSA en situations complexes.\n Délai de postulation : 15.01.2027\n Entrée en fonction : 01.02.2027\n Classe de fonction : 15\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch"
+      },
+      "location": "Chêne-Bourg, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/EtablissementsPublicsPourLIntegration/744000168190339-socio-educateur-trice-residence-intera-80-cdi?oga=true",
+      "source": "EPI Genève Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-21T10:48:52.597Z",
+      "addressLocality": "Chêne-Bourg",
+      "addressRegion": "GE",
+      "streetAddress": "Chemin du Petit-Bel-Air",
+      "postalCode": "1225",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "health",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sociale / Socio-sanitario",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-21T09:30:19.523Z",
+      "postedDate": "2026-12-21T09:30:19.523Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/EtablissementsPublicsPourLIntegration/744000168190339-socio-educateur-trice-residence-intera-80-cdi?oga=true",
+      "jobReqId": "744000168190339",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "fr": [
+          "socio-educateur-trice-residence-intera-80-cdi-epi-geneve-chene-bourg-ge-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "socio-educateur-trice-residence-intera-80-cdi-epi-geneve-chene-bourg-ge-switzerland"
+      ],
+      "salaryMin": 69200,
+      "salaryMax": 96400,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69200,
+          "maxValue": 96400,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-21T10:48:52.597Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-21T10:48:52.597Z"
+    },
+    {
+      "id": "epi-geneve-4d90571c7321",
+      "slug": "un-e-infirmier-ere-diplome-e-residence-intera-75-cdi-epi-geneve-chene-bourg-ge-switzerland",
+      "slugByLocale": {
+        "fr": "un-e-infirmier-ere-diplome-e-residence-intera-75-cdi-etablissements-publics-pour-l-integration-chene-bourg",
+        "it": "un-e-infirmier-ere-diplome-e-residence-intera-75-cdi-epi-geneve-chene-bourg-ge-switzerland",
+        "en": "un-e-infirmier-ere-diplome-e-residence-intera-75-cdi-epi-geneve-chene-bourg-ge-switzerland",
+        "de": "un-e-infirmier-ere-diplome-e-residence-intera-75-cdi-epi-geneve-chene-bourg-ge-switzerland"
+      },
+      "company": "Établissements publics pour l'intégration",
+      "companyKey": "epi-geneve",
+      "companyDomain": "epi.ge.ch",
+      "title": "Un-e infirmier-ère diplômé-e, résidence Intera, 75%, CDI",
+      "titleByLocale": {
+        "fr": "Un-e infirmier-ère diplômé-e, résidence Intera, 75%, CDI",
+        "it": "Un-e infirmier-ère diplômé-e, résidence Intera, 75%, CDI",
+        "en": "Un-e infirmier-ère diplômé-e, résidence Intera, 75%, CDI",
+        "de": "Un-e infirmier-ère diplômé-e, résidence Intera, 75%, CDI"
+      },
+      "description": "• Participer, au sein d’une équipe interdisciplinaire, à l’accompagnement global des usagers-ères.\n\n• Être le support professionnel déléguant la distribution des traitements médicamenteux et l’exécution de certains soins.\n\n• Participer aux tâches du pôle de référence soins.\n\n• Dispenser de manière autonome et/ou sur délégation médicale, des soins infirmiers personnalisés.\n\n• Evaluer dans leur globalité les situations cliniques des usagers-ères.\n\n• Rédiger des plans de soins individualisés et adaptés.\n\n• Documenter les problématiques des usagers-ères et les consigner dans le dossier de soins.\n\n• Assurer la transmission des informations concernant l’usager-ère aux personnes concernées.\n\n• Planifier et coordonner les activités de soins pour les usagers-ères.\n\n• Coordonner les prestations soignantes avec celles des intervenants socio-éducatifs.\n\n• Superviser les activités de soins délégués aux aides-soignant-e-s, aux stagiaires et au nouveau personnel.\n\n• Être au bénéfice d’un Bachelor en soins infirmiers, ou un titre équivalent, droit de pratique exigé.\n\n• Connaissance du TSA et/ou volonté affirmée de se former en profondeur.\n\n• Expérience dans l’accompagnement ou dans les soins de publics avec comportements défis et en situation complexe : un atout important.\n\n• Intérêt marqué pour les approches innovantes, la recherche et l’application des meilleures pratiques reconnues au niveau international .\n\n• Fort intérêt et/ou expérience pour le travail en interdisciplinarité\n\n• Grande capacité d’adaptation, esprit d’équipe et motivation pour contribuer à un projet d’envergure.\n\n• Maîtrise du français et des outils bureautiques usuels.\n\nLes EPI offrent:\n\n• Une fonction variée comportant des responsabilités au sein d’un Etablissement à but social poursuivant des objectifs ambitieux et novateurs.\n\n• Un cadre de travail motivant et dynamique permettant la prise d’initiative et le perfectionnement professionnel.\n\n• Un processus de formation continue diversifié.\n\n• Les conditions de travail de la fonction publique.\n Délai de postulation : 15.01.2027\n Entrée en fonction : dès que possible\n Classe de fonction maximale : 15\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch",
+      "descriptionByLocale": {
+        "fr": "• Participer, au sein d’une équipe interdisciplinaire, à l’accompagnement global des usagers-ères.\n\n• Être le support professionnel déléguant la distribution des traitements médicamenteux et l’exécution de certains soins.\n\n• Participer aux tâches du pôle de référence soins.\n\n• Dispenser de manière autonome et/ou sur délégation médicale, des soins infirmiers personnalisés.\n\n• Evaluer dans leur globalité les situations cliniques des usagers-ères.\n\n• Rédiger des plans de soins individualisés et adaptés.\n\n• Documenter les problématiques des usagers-ères et les consigner dans le dossier de soins.\n\n• Assurer la transmission des informations concernant l’usager-ère aux personnes concernées.\n\n• Planifier et coordonner les activités de soins pour les usagers-ères.\n\n• Coordonner les prestations soignantes avec celles des intervenants socio-éducatifs.\n\n• Superviser les activités de soins délégués aux aides-soignant-e-s, aux stagiaires et au nouveau personnel.\n\n• Être au bénéfice d’un Bachelor en soins infirmiers, ou un titre équivalent, droit de pratique exigé.\n\n• Connaissance du TSA et/ou volonté affirmée de se former en profondeur.\n\n• Expérience dans l’accompagnement ou dans les soins de publics avec comportements défis et en situation complexe : un atout important.\n\n• Intérêt marqué pour les approches innovantes, la recherche et l’application des meilleures pratiques reconnues au niveau international .\n\n• Fort intérêt et/ou expérience pour le travail en interdisciplinarité\n\n• Grande capacité d’adaptation, esprit d’équipe et motivation pour contribuer à un projet d’envergure.\n\n• Maîtrise du français et des outils bureautiques usuels.\n\nLes EPI offrent:\n\n• Une fonction variée comportant des responsabilités au sein d’un Etablissement à but social poursuivant des objectifs ambitieux et novateurs.\n\n• Un cadre de travail motivant et dynamique permettant la prise d’initiative et le perfectionnement professionnel.\n\n• Un processus de formation continue diversifié.\n\n• Les conditions de travail de la fonction publique.\n Délai de postulation : 15.01.2027\n Entrée en fonction : dès que possible\n Classe de fonction maximale : 15\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch",
+        "it": "• Participer, au sein d’une équipe interdisciplinaire, à l’accompagnement global des usagers-ères.\n\n• Être le support professionnel déléguant la distribution des traitements médicamenteux et l’exécution de certains soins.\n\n• Participer aux tâches du pôle de référence soins.\n\n• Dispenser de manière autonome et/ou sur délégation médicale, des soins infirmiers personnalisés.\n\n• Evaluer dans leur globalité les situations cliniques des usagers-ères.\n\n• Rédiger des plans de soins individualisés et adaptés.\n\n• Documenter les problématiques des usagers-ères et les consigner dans le dossier de soins.\n\n• Assurer la transmission des informations concernant l’usager-ère aux personnes concernées.\n\n• Planifier et coordonner les activités de soins pour les usagers-ères.\n\n• Coordonner les prestations soignantes avec celles des intervenants socio-éducatifs.\n\n• Superviser les activités de soins délégués aux aides-soignant-e-s, aux stagiaires et au nouveau personnel.\n\n• Être au bénéfice d’un Bachelor en soins infirmiers, ou un titre équivalent, droit de pratique exigé.\n\n• Connaissance du TSA et/ou volonté affirmée de se former en profondeur.\n\n• Expérience dans l’accompagnement ou dans les soins de publics avec comportements défis et en situation complexe : un atout important.\n\n• Intérêt marqué pour les approches innovantes, la recherche et l’application des meilleures pratiques reconnues au niveau international .\n\n• Fort intérêt et/ou expérience pour le travail en interdisciplinarité\n\n• Grande capacité d’adaptation, esprit d’équipe et motivation pour contribuer à un projet d’envergure.\n\n• Maîtrise du français et des outils bureautiques usuels.\n\nLes EPI offrent:\n\n• Une fonction variée comportant des responsabilités au sein d’un Etablissement à but social poursuivant des objectifs ambitieux et novateurs.\n\n• Un cadre de travail motivant et dynamique permettant la prise d’initiative et le perfectionnement professionnel.\n\n• Un processus de formation continue diversifié.\n\n• Les conditions de travail de la fonction publique.\n Délai de postulation : 15.01.2027\n Entrée en fonction : dès que possible\n Classe de fonction maximale : 15\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch",
+        "en": "• Participer, au sein d’une équipe interdisciplinaire, à l’accompagnement global des usagers-ères.\n\n• Être le support professionnel déléguant la distribution des traitements médicamenteux et l’exécution de certains soins.\n\n• Participer aux tâches du pôle de référence soins.\n\n• Dispenser de manière autonome et/ou sur délégation médicale, des soins infirmiers personnalisés.\n\n• Evaluer dans leur globalité les situations cliniques des usagers-ères.\n\n• Rédiger des plans de soins individualisés et adaptés.\n\n• Documenter les problématiques des usagers-ères et les consigner dans le dossier de soins.\n\n• Assurer la transmission des informations concernant l’usager-ère aux personnes concernées.\n\n• Planifier et coordonner les activités de soins pour les usagers-ères.\n\n• Coordonner les prestations soignantes avec celles des intervenants socio-éducatifs.\n\n• Superviser les activités de soins délégués aux aides-soignant-e-s, aux stagiaires et au nouveau personnel.\n\n• Être au bénéfice d’un Bachelor en soins infirmiers, ou un titre équivalent, droit de pratique exigé.\n\n• Connaissance du TSA et/ou volonté affirmée de se former en profondeur.\n\n• Expérience dans l’accompagnement ou dans les soins de publics avec comportements défis et en situation complexe : un atout important.\n\n• Intérêt marqué pour les approches innovantes, la recherche et l’application des meilleures pratiques reconnues au niveau international .\n\n• Fort intérêt et/ou expérience pour le travail en interdisciplinarité\n\n• Grande capacité d’adaptation, esprit d’équipe et motivation pour contribuer à un projet d’envergure.\n\n• Maîtrise du français et des outils bureautiques usuels.\n\nLes EPI offrent:\n\n• Une fonction variée comportant des responsabilités au sein d’un Etablissement à but social poursuivant des objectifs ambitieux et novateurs.\n\n• Un cadre de travail motivant et dynamique permettant la prise d’initiative et le perfectionnement professionnel.\n\n• Un processus de formation continue diversifié.\n\n• Les conditions de travail de la fonction publique.\n Délai de postulation : 15.01.2027\n Entrée en fonction : dès que possible\n Classe de fonction maximale : 15\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch",
+        "de": "• Participer, au sein d’une équipe interdisciplinaire, à l’accompagnement global des usagers-ères.\n\n• Être le support professionnel déléguant la distribution des traitements médicamenteux et l’exécution de certains soins.\n\n• Participer aux tâches du pôle de référence soins.\n\n• Dispenser de manière autonome et/ou sur délégation médicale, des soins infirmiers personnalisés.\n\n• Evaluer dans leur globalité les situations cliniques des usagers-ères.\n\n• Rédiger des plans de soins individualisés et adaptés.\n\n• Documenter les problématiques des usagers-ères et les consigner dans le dossier de soins.\n\n• Assurer la transmission des informations concernant l’usager-ère aux personnes concernées.\n\n• Planifier et coordonner les activités de soins pour les usagers-ères.\n\n• Coordonner les prestations soignantes avec celles des intervenants socio-éducatifs.\n\n• Superviser les activités de soins délégués aux aides-soignant-e-s, aux stagiaires et au nouveau personnel.\n\n• Être au bénéfice d’un Bachelor en soins infirmiers, ou un titre équivalent, droit de pratique exigé.\n\n• Connaissance du TSA et/ou volonté affirmée de se former en profondeur.\n\n• Expérience dans l’accompagnement ou dans les soins de publics avec comportements défis et en situation complexe : un atout important.\n\n• Intérêt marqué pour les approches innovantes, la recherche et l’application des meilleures pratiques reconnues au niveau international .\n\n• Fort intérêt et/ou expérience pour le travail en interdisciplinarité\n\n• Grande capacité d’adaptation, esprit d’équipe et motivation pour contribuer à un projet d’envergure.\n\n• Maîtrise du français et des outils bureautiques usuels.\n\nLes EPI offrent:\n\n• Une fonction variée comportant des responsabilités au sein d’un Etablissement à but social poursuivant des objectifs ambitieux et novateurs.\n\n• Un cadre de travail motivant et dynamique permettant la prise d’initiative et le perfectionnement professionnel.\n\n• Un processus de formation continue diversifié.\n\n• Les conditions de travail de la fonction publique.\n Délai de postulation : 15.01.2027\n Entrée en fonction : dès que possible\n Classe de fonction maximale : 15\n Les pièces usuelles de candidature seront demandées: CV, lettre de motivation, diplômes et l'ensemble des certificats de travail. Seuls les dossiers comportant tous les éléments demandés seront pris en considération.\n Candidat OCE / Externe:\n Un extrait de casier judiciaire vierge, ainsi qu’un extrait spécial du casier judiciaire seront systématiquement exigés en cas de recrutement.\n En vertu de la directive transversale « Procédure de recrutement au sein des institutions de droit public et des entités subventionnées - collaboration avec l’Office cantonal de l’emploi », la priorité sera donnée aux candidat-e-s domicilié-e-s sur le canton de Genève.\n En cas d'engagement, votre affectation et lieu de travail sont susceptibles d'être modifiés en cours de contrat pour des besoins d'organisation.\n Vous pouvez consulter notre site www.epi.ge.ch"
+      },
+      "location": "Chêne-Bourg, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/EtablissementsPublicsPourLIntegration/744000168189904-un-e-infirmier-ere-diplome-e-residence-intera-75-cdi?oga=true",
+      "source": "EPI Genève Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-21T10:48:52.564Z",
+      "addressLocality": "Chêne-Bourg",
+      "addressRegion": "GE",
+      "streetAddress": "Chemin du Petit-Bel-Air",
+      "postalCode": "1225",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanitario",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sociale / Socio-sanitario",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-21T09:31:47.803Z",
+      "postedDate": "2026-12-21T09:31:47.803Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/EtablissementsPublicsPourLIntegration/744000168189904-un-e-infirmier-ere-diplome-e-residence-intera-75-cdi?oga=true",
+      "jobReqId": "744000168189904",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "fr": [
+          "un-e-infirmier-ere-diplome-e-residence-intera-75-cdi-epi-geneve-chene-bourg-ge-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "un-e-infirmier-ere-diplome-e-residence-intera-75-cdi-epi-geneve-chene-bourg-ge-switzerland"
+      ],
+      "salaryMin": 45400,
+      "salaryMax": 68600,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 45400,
+          "maxValue": 68600,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-21T10:48:52.564Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-21T10:48:52.564Z"
     }
   ]
 }

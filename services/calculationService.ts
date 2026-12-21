@@ -2,12 +2,12 @@ import { estimateAnnualFrontierSsnEUR, normalizeFrontierSsnRate } from './fronti
 import { SimulationInputs, SimulationResult, TaxResult, TaxBreakdownItem, ExpenseItem } from '../types';
 import { AC_SALARY_CAP_CHF, FRANCHIGIA_NUOVI_FRONTALIERI, SWISS_CHILD_ALLOWANCE_ANNUAL, LINKS, LOMBARDIA_ADDIZIONALE_REGIONALE, DEFAULT_TECH_PARAMS } from '../constants';
 import { lppEmployeeContributionCHF, lppEmployeeRateForAge } from './pensionParameters';
-import { ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF } from './withholdingTariffTi';
+import { hasTicinoTariffCode, TI_TARIFF_MAX_CHILDREN, ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF, type TicinoWithholdingTaxYear } from './withholdingTariffTi';
 
-// --- Imposta alla fonte svizzera: tariffa ufficiale AFC (Ticino 2026) ---
+// --- Imposta alla fonte svizzera: tariffe ufficiali AFC (Ticino) ---
 // Le aliquote NON si calcolano piu' da punti interpolati: stanno nella tariffa
 // ufficiale (`services/withholdingTariffTi.ts`, dato in
-// `data/withholding-tax/ti-2026.json`). I nuovi frontalieri entro 20 km usano le
+// `data/withholding-tax/ti-<anno>.json`). I nuovi frontalieri entro 20 km usano le
 // tariffe R/S/T/U, che incorporano gia' il tetto dell'80% dell'Accordo 2020
 // art. 3 (non esiste piu' un fattore 0,8 da applicare in piu'); i figli sono
 // gia' nel codice tariffa (A0..A5, H1..H5, ...), quindi nessuna riduzione per
@@ -17,13 +17,145 @@ import { ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF } from
  * Aliquota di imposta alla fonte (frazione) e codice tariffa per un reddito
  * ANNUO soggetto (salario lordo + assegni familiari: l'aliquota si legge sul
  * mese medio, annuo / 12). `newFrontierWithin20km` seleziona R/S/T/U al posto di
- * A/B/C/H.
+ * A/B/C/H. `year` seleziona la tariffa annuale, con il 2026 come default.
  */
-export const getTicinoTaxRate = (income: number, marital: string, children: number, spouseWorks: boolean, newFrontierWithin20km: boolean = false): { rate: number, table: string, tableCode: string, code: string } => {
+export const getTicinoTaxRate = (income: number, marital: string, children: number, spouseWorks: boolean, newFrontierWithin20km: boolean = false, year?: TicinoWithholdingTaxYear): { rate: number, table: string, tableCode: string, code: string } => {
  const code = ticinoTariffCode({ maritalStatus: marital, children, spouseWorks, newFrontierWithin20km });
  const letter = code.charAt(0);
- return { rate: ticinoTariffRate(code, income), table: `calc.table${letter}`, tableCode: letter, code };
+ return { rate: ticinoTariffRate(code, income, year), table: `calc.table${letter}`, tableCode: letter, code };
 };
+
+/** Anno proposto dal calcolatore esplicito; il default dei chiamanti storici resta 2026. */
+export function defaultTicinoCalculatorTaxYear(now: Date = new Date()): TicinoWithholdingTaxYear {
+ const yearInTicino = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Zurich', year: 'numeric' }).format(now);
+ return Number(yearInTicino) >= 2027 ? 2027 : 2026;
+}
+
+type TicinoWithholdingProfile = {
+ subjectToSourceTax?: boolean;
+} & (
+ | { residence: 'CH_DIMORANTE' }
+ | {
+  residence: 'IT';
+  /** Permesso G, notifica di breve durata oppure cittadinanza svizzera. */
+  eligibleCrossBorderStatus?: boolean;
+  domicileInList1?: boolean;
+  returnFrequency?: 'DAILY' | 'WEEKLY';
+  /** Diritto transitorio confermato, inclusa la qualifica nel periodo previsto e l'elenco 1A. */
+  verifiedTransitionalRight?: boolean;
+ }
+);
+
+type TicinoWithholdingFamily = {
+ /** Figli riconosciuti ai fini della tariffa nella stessa economia domestica e a carico. */
+ qualifyingChildren?: number;
+} & (
+ | { kind: 'MARRIED_OR_REGISTERED'; partnerHasQualifyingIncome?: boolean }
+ | {
+  kind: 'UNMARRIED';
+  cohabitsWithPartner?: boolean;
+  /**
+   * Una voce per ogni figlio a carico del contribuente convivente: confronto
+   * non richiesto oppure reddito lordo verificato rispetto all'altro genitore.
+   * Si confrontano i redditi per minori con autorità parentale congiunta e
+   * maggiorenni in prima formazione. Usare null per parità o dati mancanti.
+   */
+  childIncomeComparisons?: readonly ('NOT_REQUIRED' | 'HIGHER' | 'LOWER' | null)[];
+ }
+);
+
+export interface TicinoWithholdingEstimateInput {
+ year: TicinoWithholdingTaxYear;
+ /** Imponibile CHF proiettato su 12 mesi a profilo costante, inclusi gli assegni imponibili. */
+ annualTaxableIncomeCHF?: number;
+ profile?: TicinoWithholdingProfile;
+ /** Per il partner rilevano lavoro, indennità sostitutive, rendite e pensioni. */
+ family?: TicinoWithholdingFamily;
+ /** Codice confermato sul cedolino per lo stesso anno e profilo, variante senza culto. */
+ confirmedPayrollCode?: string;
+}
+
+type TicinoWithholdingRegime = 'CH_DIMORANTE' | 'OLD_FRONTIER' | 'NEW_FRONTIER' | 'FOREIGN_NON_AGREEMENT';
+
+export type TicinoWithholdingEstimate =
+ | {
+  status: 'estimated';
+  year: TicinoWithholdingTaxYear;
+  regime: TicinoWithholdingRegime;
+  code: string;
+  rate: number;
+  /** Ritenuta CHF proiettata su 12 mesi a profilo costante. */
+  annualWithholdingCHF: number;
+ }
+ | {
+  status: 'incomplete' | 'outside-scope' | 'invalid-income' | 'unsupported-family' | 'invalid-code';
+  year: TicinoWithholdingTaxYear;
+ };
+
+function ticinoWithholdingRegime(profile: TicinoWithholdingProfile): TicinoWithholdingRegime | undefined {
+ if (profile.residence === 'CH_DIMORANTE') return 'CH_DIMORANTE';
+ if (profile.returnFrequency === 'WEEKLY' || profile.domicileInList1 === false || profile.eligibleCrossBorderStatus === false) {
+  return 'FOREIGN_NON_AGREEMENT';
+ }
+ if (profile.domicileInList1 !== true || profile.returnFrequency !== 'DAILY' || profile.eligibleCrossBorderStatus !== true) return;
+ if (profile.verifiedTransitionalRight === undefined) return;
+ return profile.verifiedTransitionalRight ? 'OLD_FRONTIER' : 'NEW_FRONTIER';
+}
+
+function ticinoFamilyTariffCode(family: TicinoWithholdingFamily, letters: string, qualifyingChildren: number): string | undefined {
+ const [unmarried, singleIncome, doubleIncome, supporting] = letters;
+ if (family.kind === 'MARRIED_OR_REGISTERED') {
+  if (family.partnerHasQualifyingIncome === undefined) return;
+  return `${family.partnerHasQualifyingIncome ? doubleIncome : singleIncome}${qualifyingChildren}`;
+ }
+ if (qualifyingChildren === 0) return `${unmarried}0`;
+ if (family.cohabitsWithPartner === undefined) return;
+ if (!family.cohabitsWithPartner) return `${supporting}${qualifyingChildren}`;
+
+ const comparisons = family.childIncomeComparisons;
+ if (!comparisons || comparisons.length !== qualifyingChildren) return;
+ let creditedChildren = 0;
+ for (const comparison of comparisons) {
+  if (comparison === 'LOWER') continue;
+  if (comparison !== 'NOT_REQUIRED' && comparison !== 'HIGHER') return;
+  creditedChildren += 1;
+ }
+ return creditedChildren > 0 ? `${supporting}${creditedChildren}` : `${unmarried}0`;
+}
+
+/**
+ * Proiezione della sola ritenuta ticinese su 12 mesi a profilo costante.
+ * Per periodi incompleti servono imponibile effettivo e reddito annualizzato
+ * distinti (direttiva DFE §2.4.2): questa API non tratta quella casistica.
+ * Non calcola il netto, l'IRPEF o gli altri regimi e non modifica la simulazione storica.
+ * Copre il lavoro dipendente dichiarato soggetto alla fonte, senza culto, fino a cinque figli.
+ */
+export function calculateTicinoWithholdingEstimate(input: TicinoWithholdingEstimateInput): TicinoWithholdingEstimate {
+ const { year, profile, family, confirmedPayrollCode, annualTaxableIncomeCHF } = input;
+ if (profile?.subjectToSourceTax === false) return { status: 'outside-scope', year };
+ if (!profile?.subjectToSourceTax) return { status: 'incomplete', year };
+ const regime = ticinoWithholdingRegime(profile);
+ if (!regime || annualTaxableIncomeCHF === undefined) return { status: 'incomplete', year };
+ if (!Number.isFinite(annualTaxableIncomeCHF) || annualTaxableIncomeCHF < 0 || annualTaxableIncomeCHF > 1_200_000) {
+  return { status: 'invalid-income', year };
+ }
+
+ const letters = regime === 'NEW_FRONTIER' ? 'RSTU' : regime === 'FOREIGN_NON_AGREEMENT' && year === 2027 ? 'WXYZ' : 'ABCH';
+ let code = confirmedPayrollCode?.trim().toUpperCase().replace(/N$/, '');
+ if (confirmedPayrollCode === undefined) {
+  const children = family?.qualifyingChildren;
+  if (!family || children === undefined) return { status: 'incomplete', year };
+  if (!Number.isInteger(children) || children < 0 || children > TI_TARIFF_MAX_CHILDREN) {
+   return { status: 'unsupported-family', year };
+  }
+  code = ticinoFamilyTariffCode(family, letters, children);
+  if (!code) return { status: 'incomplete', year };
+ }
+ if (!code || !letters.includes(code[0]) || !hasTicinoTariffCode(code, year)) return { status: 'invalid-code', year };
+
+ const rate = ticinoTariffRate(code, annualTaxableIncomeCHF, year);
+ return { status: 'estimated', year, regime, code, rate, annualWithholdingCHF: annualTaxableIncomeCHF * rate };
+}
 
 /**
  * Eta' dei figli a carico, una per figlio. Quelle non indicate (o non valide)
@@ -66,8 +198,38 @@ const calculateTicinoWealthTax = (netWealth: number): number => {
  return Math.round(tax);
 };
 
-export const calculateSimulation = (inputs: SimulationInputs): SimulationResult => {
- const { annualIncomeCHF, children, healthInsuranceCHF, frontierWorkerType, customExchangeRate, monthsBasis, distanceZone, age, maritalStatus, spouseWorks, avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itAddizionaleRate, itWorkDeduction, expensesCH, expensesIT, enableOldFrontierHealthTax, ssnHealthTaxPercentage, netWealthCHF, childrenAges, spouseAnnualIncomeEUR } = inputs;
+type SimulationTaxInputs = SimulationInputs & {
+ /** Anno della sola tariffa alla fonte ticinese. Se omesso, usa il 2026. */
+ ticinoWithholdingTaxYear?: TicinoWithholdingTaxYear;
+};
+
+export const calculateSimulation = (inputs: SimulationTaxInputs): SimulationResult => calculateSalaryComparison(inputs);
+
+/** Proiezione distinta dal confronto storico, solo per il reddito coperto dall’art. 9. */
+export function calculateTransitionalFrontierNet(
+ inputs: SimulationInputs,
+ withholding: TicinoWithholdingEstimate,
+ annualTaxableIncomeCHF: number | undefined,
+ confirmsCoveredEmployment: boolean,
+): { year: TicinoWithholdingTaxYear; comparison: SimulationResult } | undefined {
+ if (!confirmsCoveredEmployment || withholding.status !== 'estimated' || withholding.regime !== 'OLD_FRONTIER') return;
+ if (inputs.frontierWorkerType !== 'OLD' || inputs.distanceZone !== 'WITHIN_20KM') return;
+ if (!Number.isFinite(inputs.annualIncomeCHF) || inputs.annualIncomeCHF <= 0 ||
+     !Number.isFinite(inputs.customExchangeRate) || inputs.customExchangeRate <= 0 ||
+     !Number.isInteger(inputs.children) || inputs.children < 0 || inputs.children > TI_TARIFF_MAX_CHILDREN) return;
+ const modeledTaxableCHF = ticinoSourceTaxableIncomeCHF(inputs.annualIncomeCHF, inputs.children);
+ // Il pannello accetta un imponibile mensile con due decimali, annualizzato su 12 mesi.
+ if (annualTaxableIncomeCHF === undefined ||
+     Math.round((modeledTaxableCHF / 12) * 100) !== Math.round((annualTaxableIncomeCHF / 12) * 100) ||
+     withholding.annualWithholdingCHF !== annualTaxableIncomeCHF * withholding.rate ||
+     ticinoTariffCode(inputs) !== withholding.code) return;
+
+ const comparison = calculateSalaryComparison({ ...inputs, monthsBasis: 12, ticinoWithholdingTaxYear: undefined }, withholding.annualWithholdingCHF);
+ return { year: withholding.year, comparison };
+}
+
+function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWithholdingCHF?: number): SimulationResult {
+ const { annualIncomeCHF, children, healthInsuranceCHF, frontierWorkerType, customExchangeRate, monthsBasis, distanceZone, age, maritalStatus, spouseWorks, avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itAddizionaleRate, itWorkDeduction, expensesCH, expensesIT, enableOldFrontierHealthTax, ssnHealthTaxPercentage, netWealthCHF, childrenAges, spouseAnnualIncomeEUR, ticinoWithholdingTaxYear } = inputs;
  const EXCHANGE_RATE = customExchangeRate;
 
  const avsAmount = annualIncomeCHF * avsRate;
@@ -90,7 +252,7 @@ export const calculateSimulation = (inputs: SimulationInputs): SimulationResult 
  const annualFamilyAllowanceCHF = sourceTaxableIncomeCHF - annualIncomeCHF;
 
  // Tariffa ordinaria A/B/C/H (residente in Svizzera, vecchio frontaliere, nuovo frontaliere oltre 20 km).
- const { table: appliedTable, tableCode, rate: effectiveTaxRateCH, code: ordinaryTariffCode } = getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks);
+ const { table: appliedTable, tableCode, rate: effectiveTaxRateCH, code: ordinaryTariffCode } = getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks, false, ticinoWithholdingTaxYear);
  const totalTaxCH = sourceTaxableIncomeCHF * effectiveTaxRateCH;
  const healthAnnualCH = healthInsuranceCHF * inputs.familyMembers * 12;
  const expensesTotalCH = calcExpensesTotal(expensesCH);
@@ -119,9 +281,9 @@ export const calculateSimulation = (inputs: SimulationInputs): SimulationResult 
  // art. 3); tutti gli altri casi: tariffa ordinaria A/B/C/H al 100%.
  const newFrontierWithin20km = frontierWorkerType === 'NEW' && distanceZone === 'WITHIN_20KM';
  const withheldTariff = newFrontierWithin20km
- ? getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks, true)
+ ? getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks, true, ticinoWithholdingTaxYear)
  : { rate: effectiveTaxRateCH, code: ordinaryTariffCode };
- const taxWithheldInCH_CHF = sourceTaxableIncomeCHF * withheldTariff.rate;
+ const taxWithheldInCH_CHF = transitionalWithholdingCHF ?? sourceTaxableIncomeCHF * withheldTariff.rate;
  const expensesTotalIT = calcExpensesTotal(expensesIT);
  const expensesTotalIT_CHF = expensesTotalIT / EXCHANGE_RATE; // Convert EUR to CHF
 
@@ -299,7 +461,7 @@ export const calculateSimulation = (inputs: SimulationInputs): SimulationResult 
  exchangeRate: EXCHANGE_RATE,
  monthsBasis: monthsBasis
  };
-};
+}
 
 /**
  * Italian IRPEF brackets for tax year 2026 (art. 11 TUIR as amended by

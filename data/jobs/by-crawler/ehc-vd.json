@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ehc-vd",
-  "assembledAt": "2026-12-20T22:18:40.107Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T09:47:29.335Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "ehc-vd-442b64f7073a",
@@ -35,7 +35,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-centre-medicauxpermanences-3128",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.321Z",
+      "crawledAt": "2026-12-21T09:47:20.424Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -105,7 +105,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.321Z",
+      "validThrough": "2027-01-20T09:47:20.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -140,7 +140,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-bloc-operatoire-anesthesieambulances-3126",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.319Z",
+      "crawledAt": "2026-12-21T09:47:20.422Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -205,7 +205,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.319Z",
+      "validThrough": "2027-01-20T09:47:20.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -240,7 +240,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-soins-hospitaliers-3125",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.317Z",
+      "crawledAt": "2026-12-21T09:47:20.421Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -303,7 +303,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.317Z",
+      "validThrough": "2027-01-20T09:47:20.421Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -338,7 +338,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-techniqueinfrastructureachat-et-approit-3123",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.314Z",
+      "crawledAt": "2026-12-21T09:47:20.420Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -411,7 +411,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.314Z",
+      "validThrough": "2027-01-20T09:47:20.420Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -446,7 +446,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-intendancehotellerie-3121",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.312Z",
+      "crawledAt": "2026-12-21T09:47:20.418Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -509,7 +509,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.312Z",
+      "validThrough": "2027-01-20T09:47:20.418Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -544,7 +544,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-physiotherapieergotherapie-3120",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.309Z",
+      "crawledAt": "2026-12-21T09:47:20.417Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -616,7 +616,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.309Z",
+      "validThrough": "2027-01-20T09:47:20.417Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -651,7 +651,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-medecinmedecin-en-formation-3119",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.307Z",
+      "crawledAt": "2026-12-21T09:47:20.415Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -697,7 +697,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.307Z",
+      "validThrough": "2027-01-20T09:47:20.415Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -731,7 +731,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-pharmacie-3118",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.304Z",
+      "crawledAt": "2026-12-21T09:47:20.414Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -777,7 +777,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.304Z",
+      "validThrough": "2027-01-20T09:47:20.414Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -812,7 +812,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-soins-et-hebergement-ems-catanimation-3117",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.302Z",
+      "crawledAt": "2026-12-21T09:47:20.412Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -858,7 +858,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.302Z",
+      "validThrough": "2027-01-20T09:47:20.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -893,7 +893,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-administrationsecretariat-medical-3116",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.299Z",
+      "crawledAt": "2026-12-21T09:47:20.411Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -939,7 +939,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.299Z",
+      "validThrough": "2027-01-20T09:47:20.411Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -973,7 +973,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/pedopsychiatre-3473",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.297Z",
+      "crawledAt": "2026-12-21T09:47:20.410Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1042,7 +1042,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.297Z",
+      "validThrough": "2027-01-20T09:47:20.410Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1076,7 +1076,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-assistant-medecine-interne-fh-mai-2028-3603",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.295Z",
+      "crawledAt": "2026-12-21T09:47:20.409Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1119,7 +1119,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.295Z",
+      "validThrough": "2027-01-20T09:47:20.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1153,7 +1153,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/atsso-assistant-technique-specialise-en-salle-doperation-fh-3643",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.292Z",
+      "crawledAt": "2026-12-21T09:47:20.407Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1196,7 +1196,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.292Z",
+      "validThrough": "2027-01-20T09:47:20.407Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1231,7 +1231,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-specialiste-en-obesite-3646",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.289Z",
+      "crawledAt": "2026-12-21T09:47:20.405Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1299,7 +1299,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.289Z",
+      "validThrough": "2027-01-20T09:47:20.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1333,7 +1333,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-de-premier-recours-3647",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.287Z",
+      "crawledAt": "2026-12-21T09:47:20.404Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1398,7 +1398,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.287Z",
+      "validThrough": "2027-01-20T09:47:20.404Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1433,7 +1433,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-generaliste-3663",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.285Z",
+      "crawledAt": "2026-12-21T09:47:20.403Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1506,7 +1506,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.285Z",
+      "validThrough": "2027-01-20T09:47:20.403Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1541,7 +1541,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-chef-de-clinique-adjoint-en-medecine-interne-fh-3679",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.283Z",
+      "crawledAt": "2026-12-21T09:47:20.401Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1603,7 +1603,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.283Z",
+      "validThrough": "2027-01-20T09:47:20.401Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1638,7 +1638,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/stagiaire-mpc-fh-3784",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.280Z",
+      "crawledAt": "2026-12-21T09:47:20.400Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1691,7 +1691,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.280Z",
+      "validThrough": "2027-01-20T09:47:20.400Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1726,7 +1726,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-cuisinier-afp-ou-cfc-fh-3783",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.277Z",
+      "crawledAt": "2026-12-21T09:47:20.397Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1769,7 +1769,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.277Z",
+      "validThrough": "2027-01-20T09:47:20.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1804,7 +1804,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-employe-de-commerce-fh-3782",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.270Z",
+      "crawledAt": "2026-12-21T09:47:20.393Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1849,7 +1849,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.270Z",
+      "validThrough": "2027-01-20T09:47:20.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1884,7 +1884,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/secretaire-medicale-fh-centre-medical-nedol-3719",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.267Z",
+      "crawledAt": "2026-12-21T09:47:20.391Z",
       "addressLocality": "Renens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1927,7 +1927,7 @@
       },
       "streetAddress": "Renens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.267Z",
+      "validThrough": "2027-01-20T09:47:20.391Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1961,7 +1961,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/assistant-socio-educatif-fh-3728",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.263Z",
+      "crawledAt": "2026-12-21T09:47:20.389Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2029,7 +2029,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistant-socio-educatif-f-h-ehc-vd-morges-8d616922",
           "assistant-socio-educatif-f-h-ehc-vd-morges-3153e171",
           "assistente-socio-educativo-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
           "assistant-socio-educatif-f-h-ehc-vd-morges",
@@ -2048,7 +2047,8 @@
           "assistant-socio-educatif-f-h-ehc-vd-morges-df8e5f36",
           "assistant-socio-educatif-f-h-ehc-vd-morges-6746de26",
           "assistant-socio-educatif-f-h-ehc-vd-morges-c6dcbe87",
-          "assistant-socio-educatif-f-h-ehc-vd-morges-d69182ba"
+          "assistant-socio-educatif-f-h-ehc-vd-morges-d69182ba",
+          "assistant-socio-educatif-f-h-ehc-vd-morges-8d616922"
         ],
         "en": [
           "socio-educational-assistant-m-f-ensemble-hospitalier-de-la-cote-ehc-morges"
@@ -2073,7 +2073,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.263Z",
+      "validThrough": "2027-01-20T09:47:20.389Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2107,7 +2107,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/neuropsychologue-fsp-3673",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.260Z",
+      "crawledAt": "2026-12-21T09:47:20.387Z",
       "addressLocality": "Lavigny",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2169,7 +2169,7 @@
       },
       "streetAddress": "Lavigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.260Z",
+      "validThrough": "2027-01-20T09:47:20.387Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2203,7 +2203,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/auxiliaire-de-sante-en-psychiatrie-de-lage-avance-paa2-fh-3732",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.250Z",
+      "crawledAt": "2026-12-21T09:47:20.378Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2248,7 +2248,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.250Z",
+      "validThrough": "2027-01-20T09:47:20.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2282,7 +2282,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/psychiatre-3745",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.246Z",
+      "crawledAt": "2026-12-21T09:47:20.376Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2327,7 +2327,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.246Z",
+      "validThrough": "2027-01-20T09:47:20.376Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2362,7 +2362,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/dermatologue-3744",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.244Z",
+      "crawledAt": "2026-12-21T09:47:20.375Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2425,7 +2425,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.244Z",
+      "validThrough": "2027-01-20T09:47:20.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2459,7 +2459,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/technologue-en-dispositifs-medicaux-fh-3758",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.241Z",
+      "crawledAt": "2026-12-21T09:47:20.374Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2508,7 +2508,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.241Z",
+      "validThrough": "2027-01-20T09:47:20.374Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2543,7 +2543,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/chef-de-clinique-en-angiologie-fh-3762",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.238Z",
+      "crawledAt": "2026-12-21T09:47:20.371Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2586,7 +2586,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.238Z",
+      "validThrough": "2027-01-20T09:47:20.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2620,7 +2620,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-cadre-en-angiologie-fh-3761",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.236Z",
+      "crawledAt": "2026-12-21T09:47:20.370Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2667,7 +2667,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.236Z",
+      "validThrough": "2027-01-20T09:47:20.370Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2702,7 +2702,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/secretaire-de-direction-fh-3760",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.234Z",
+      "crawledAt": "2026-12-21T09:47:20.369Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2751,7 +2751,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:18:29.234Z",
+      "validThrough": "2027-03-18T09:47:20.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2785,7 +2785,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/assistant-soins-et-sante-communautaire-assc-chirurgie-fh-3774",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.230Z",
+      "crawledAt": "2026-12-21T09:47:20.367Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2828,7 +2828,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.230Z",
+      "validThrough": "2027-01-20T09:47:20.367Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2862,7 +2862,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-ase-assistant-socio-educatif-fh-3771",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.227Z",
+      "crawledAt": "2026-12-21T09:47:20.361Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2905,7 +2905,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.227Z",
+      "validThrough": "2027-01-20T09:47:20.361Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2940,7 +2940,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-asa-aide-en-soins-et-accompagnement-fh-3770",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.221Z",
+      "crawledAt": "2026-12-21T09:47:20.357Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2983,7 +2983,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.221Z",
+      "validThrough": "2027-01-20T09:47:20.357Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3017,7 +3017,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-assc-assistant-soins-et-sante-communautaire-fh-3769",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.214Z",
+      "crawledAt": "2026-12-21T09:47:20.353Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3060,7 +3060,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.214Z",
+      "validThrough": "2027-01-20T09:47:20.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3094,7 +3094,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-assistant-medical-fh-3755",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.204Z",
+      "crawledAt": "2026-12-21T09:47:20.348Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3144,7 +3144,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.204Z",
+      "validThrough": "2027-01-20T09:47:20.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3178,7 +3178,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/stagiaire-assistant-medical-fh-3754",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.201Z",
+      "crawledAt": "2026-12-21T09:47:20.346Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3225,7 +3225,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.201Z",
+      "validThrough": "2027-01-20T09:47:20.346Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3259,7 +3259,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-ghi-gestionnaire-en-hotellerie-intendance-fh-3747",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.198Z",
+      "crawledAt": "2026-12-21T09:47:20.344Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3314,7 +3314,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.198Z",
+      "validThrough": "2027-01-20T09:47:20.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3348,7 +3348,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-assc-assistant-soins-et-sante-communautaire-fh-3699",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.195Z",
+      "crawledAt": "2026-12-21T09:47:20.343Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3395,7 +3395,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.195Z",
+      "validThrough": "2027-01-20T09:47:20.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3429,7 +3429,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/assistant-soins-et-sante-communautaire-assc-medecine-fh-3778",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.191Z",
+      "crawledAt": "2026-12-21T09:47:20.341Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3472,7 +3472,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.191Z",
+      "validThrough": "2027-01-20T09:47:20.341Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3507,7 +3507,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/neuropsychologue-sous-supervision-fh-3788",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.188Z",
+      "crawledAt": "2026-12-21T09:47:20.339Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3570,7 +3570,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.188Z",
+      "validThrough": "2027-01-20T09:47:20.339Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3605,7 +3605,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-en-cardiologie-3787",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.181Z",
+      "crawledAt": "2026-12-21T09:47:20.335Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3654,7 +3654,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.181Z",
+      "validThrough": "2027-01-20T09:47:20.335Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3689,7 +3689,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-cadre-specialiste-en-medecine-durgence-fh-3793",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.179Z",
+      "crawledAt": "2026-12-21T09:47:20.334Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3738,7 +3738,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.179Z",
+      "validThrough": "2027-01-20T09:47:20.334Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3772,7 +3772,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-en-medecine-fh-3813",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.177Z",
+      "crawledAt": "2026-12-21T09:47:20.333Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3825,7 +3825,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.177Z",
+      "validThrough": "2027-01-20T09:47:20.333Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3860,7 +3860,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-specialiste-en-rhumatologie-fh-3810",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.173Z",
+      "crawledAt": "2026-12-21T09:47:20.328Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3918,7 +3918,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:18:29.173Z",
+      "validThrough": "2027-01-25T09:47:20.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3952,7 +3952,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-assistant-medecine-interne-fh-novembre-2028-3815",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.171Z",
+      "crawledAt": "2026-12-21T09:47:20.327Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4001,7 +4001,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:18:29.171Z",
+      "validThrough": "2027-01-29T09:47:20.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4036,7 +4036,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/aide-ou-assc-ctr-3820",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.168Z",
+      "crawledAt": "2026-12-21T09:47:20.325Z",
       "addressLocality": "Gilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4084,7 +4084,7 @@
       },
       "streetAddress": "Gilly",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:18:29.168Z",
+      "validThrough": "2027-02-01T09:47:20.325Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4119,7 +4119,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-specialise-en-soins-palliatifs-fh-3819",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.161Z",
+      "crawledAt": "2026-12-21T09:47:20.321Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4168,7 +4168,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:18:29.161Z",
+      "validThrough": "2027-02-01T09:47:20.321Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4203,7 +4203,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/ergotherapeute-ctr-fh-3824",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.152Z",
+      "crawledAt": "2026-12-21T09:47:20.313Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4252,7 +4252,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:18:29.152Z",
+      "validThrough": "2027-02-14T09:47:20.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4287,7 +4287,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/assc-ctr-3823",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.144Z",
+      "crawledAt": "2026-12-21T09:47:20.307Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4322,7 +4322,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:18:29.144Z",
+      "validThrough": "2027-02-04T09:47:20.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4357,7 +4357,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-de-famille-a-domicile-fh-3822",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.136Z",
+      "crawledAt": "2026-12-21T09:47:20.301Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4406,7 +4406,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:18:29.136Z",
+      "validThrough": "2027-02-01T09:47:20.301Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4441,7 +4441,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-specialiste-en-endocrinologie-fh-3827",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.134Z",
+      "crawledAt": "2026-12-21T09:47:20.297Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4512,7 +4512,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.134Z",
+      "validThrough": "2027-01-20T09:47:20.297Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4547,7 +4547,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-pediatre-avec-interet-pour-le-neurodeveloppement-fh-3826",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.131Z",
+      "crawledAt": "2026-12-21T09:47:20.295Z",
       "addressLocality": "Lavigny",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4596,7 +4596,7 @@
       },
       "streetAddress": "Lavigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.131Z",
+      "validThrough": "2027-01-20T09:47:20.295Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4631,7 +4631,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/aide-soignant-en-medecine-fh-3831",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.120Z",
+      "crawledAt": "2026-12-21T09:47:20.286Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4687,7 +4687,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "infirmier-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
           "infirmier-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges",
           "infirmier-specialise-soins-intensifs-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges",
           "aide-soignant-en-medecine-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges",
@@ -4706,7 +4705,8 @@
           "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
           "infirmier-specialise-soins-intensifs-f-h-ehc-vd-morges",
           "intensivpflegefachkraft-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges",
-          "nurse-f-m-ensemble-hospitalier-de-la-cote-ehc-morges"
+          "nurse-f-m-ensemble-hospitalier-de-la-cote-ehc-morges",
+          "infirmier-f-h-ensemble-hospitalier-de-la-cote-ehc-morges"
         ],
         "en": [
           "medical-caregiver-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
@@ -4736,7 +4736,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.120Z",
+      "validThrough": "2027-01-20T09:47:20.286Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4770,7 +4770,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/fellowship-en-antalgie-fh-3829",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.115Z",
+      "crawledAt": "2026-12-21T09:47:20.283Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4813,7 +4813,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:18:29.115Z",
+      "validThrough": "2027-02-14T09:47:20.283Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4848,7 +4848,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecins-de-permanence-fh-3834",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.110Z",
+      "crawledAt": "2026-12-21T09:47:20.277Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4897,7 +4897,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:18:29.110Z",
+      "validThrough": "2027-02-18T09:47:20.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4931,7 +4931,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-en-chirurgie-fh-3835",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.107Z",
+      "crawledAt": "2026-12-21T09:47:20.275Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4994,7 +4994,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.107Z",
+      "validThrough": "2027-01-20T09:47:20.275Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5028,7 +5028,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-fh-3836",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.103Z",
+      "crawledAt": "2026-12-21T09:47:20.273Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5075,7 +5075,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:18:29.103Z",
+      "validThrough": "2027-02-19T09:47:20.273Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5109,7 +5109,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/assistant-medical-fh-permanence-des-halles-3840",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.095Z",
+      "crawledAt": "2026-12-21T09:47:20.270Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5158,7 +5158,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:18:29.095Z",
+      "validThrough": "2027-02-26T09:47:20.270Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5193,7 +5193,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/electricien-fh-3839",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.090Z",
+      "crawledAt": "2026-12-21T09:47:20.268Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5244,7 +5244,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.090Z",
+      "validThrough": "2027-01-20T09:47:20.268Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5279,7 +5279,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/secretaire-medicale-fh-radiologie-hopital-de-morges-3838",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.085Z",
+      "crawledAt": "2026-12-21T09:47:20.265Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5328,7 +5328,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:18:29.085Z",
+      "validThrough": "2027-03-18T09:47:20.265Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5362,7 +5362,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/assistant-medical-fh-centre-medical-epfl-3842",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.080Z",
+      "crawledAt": "2026-12-21T09:47:20.262Z",
       "addressLocality": "Ecublens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5405,7 +5405,7 @@
       },
       "streetAddress": "Ecublens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:18:29.080Z",
+      "validThrough": "2027-03-18T09:47:20.262Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5439,7 +5439,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/secretaire-medicale-fh-3847",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.063Z",
+      "crawledAt": "2026-12-21T09:47:20.250Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5488,7 +5488,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:18:29.063Z",
+      "validThrough": "2027-03-18T09:47:20.250Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5523,7 +5523,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-fh-3848",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.058Z",
+      "crawledAt": "2026-12-21T09:47:20.246Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5572,7 +5572,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:18:29.058Z",
+      "validThrough": "2027-03-18T09:47:20.246Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5606,7 +5606,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/technicien-biomedical-fh-3852",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.010Z",
+      "crawledAt": "2026-12-21T09:47:20.212Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5649,7 +5649,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.010Z",
+      "validThrough": "2027-01-20T09:47:20.212Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5684,7 +5684,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-fh-en-ctr-3851",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:29.002Z",
+      "crawledAt": "2026-12-21T09:47:20.209Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5727,7 +5727,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:29.002Z",
+      "validThrough": "2027-01-20T09:47:20.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5762,7 +5762,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/receptionniste-3854",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:28.932Z",
+      "crawledAt": "2026-12-21T09:47:20.160Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5811,7 +5811,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:18:28.932Z",
+      "validThrough": "2027-03-19T09:47:20.160Z",
       "validThroughSource": "last-observed-window"
     }
   ]

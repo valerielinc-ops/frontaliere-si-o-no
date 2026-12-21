@@ -1,0 +1,117 @@
+name: Deploy agent search Worker
+
+# The site's own "Search for Agents" endpoint (/.well-known/search?q=…) runs
+# in its own Worker, frontaliere-agent-search (infra/cloudflare-agent-search).
+# Same credentials and pattern as deploy-worker.yml (the locale router, which
+# carries the agent:* meta tags that advertise this endpoint).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'infra/cloudflare-agent-search/**'
+      - 'scripts/cf-worker-observability-settings.mjs'
+      - '.github/workflows/deploy-agent-search-worker.yml'
+  workflow_dispatch: {}
+
+concurrency:
+  group: deploy-agent-search-worker
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          # No root package.json: wrangler-action then installs wrangler alone in
+          # the Worker directory instead of resolving the whole site's dependencies.
+          sparse-checkout: |
+            /infra/cloudflare-agent-search/
+            /scripts/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # Build the index from the live sources with the code about to ship, the
+      # way the Worker will: run 50816351127 deployed a Worker whose every build
+      # failed (its downloads sent no User-Agent and the site answers 403), and
+      # the live check below saw it only once the Worker was out.
+      - name: Build the index from the live sources (before deploying)
+        timeout-minutes: 4
+        run: node scripts/agent-search-build-check.mjs
+
+      - name: Install firebase-admin (for RC read)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/firebase-admin-deps" --no-save --ignore-scripts --no-fund --no-audit firebase-admin@14.5.0
+          ln -s "$RUNNER_TEMP/firebase-admin-deps/node_modules" node_modules
+
+      - name: Prepare Firebase credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > /tmp/firebase-sa.json
+            echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
+          else
+            echo "::error::FIREBASE_SERVICE_ACCOUNT_JSON not set — cannot read CF creds from Remote Config."
+            exit 1
+          fi
+
+      - name: Load Cloudflare creds from Remote Config
+        run: node scripts/load-rc-env.mjs
+
+      - name: Verify creds present
+        run: |
+          if [ -z "$CF_API_TOKEN" ] || [ -z "$CF_ACCOUNT_ID" ]; then
+            echo "::error::CF_API_TOKEN / CF_ACCOUNT_ID not hydrated from Remote Config."
+            exit 1
+          fi
+
+      - name: Deploy agent search Worker
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ env.CF_API_TOKEN }}
+          accountId: ${{ env.CF_ACCOUNT_ID }}
+          workingDirectory: infra/cloudflare-agent-search
+          command: deploy
+
+      # Query strings are what agents searched for: keep them out of Workers Logs.
+      - name: Assert query-string redaction in Workers Logs
+        continue-on-error: true
+        run: node scripts/cf-worker-observability-settings.mjs --worker frontaliere-agent-search
+
+      # The first request of a fresh isolate builds the index (~5 s): retry.
+      - name: Live check (search + OpenSearch)
+        run: |
+          set -uo pipefail
+          ua='frontaliere-deploy-check/1.0 (+https://frontaliereticino.ch)'
+          url="https://frontaliereticino.ch/.well-known/search?q=permesso+G&limit=3&dwcheck=${GITHUB_RUN_ID}"
+          ok=0
+          for attempt in 1 2 3 4 5 6; do
+            code=$(curl -sS -A "$ua" --max-time 60 -o /tmp/search.md -D /tmp/search.h -w '%{http_code}' "$url" || echo 000)
+            if [ "$code" = 200 ] && grep -qi '^content-type: text/markdown' /tmp/search.h && grep -q '^## 1\. ' /tmp/search.md \
+              && grep -q '^- URL: https://frontaliereticino.ch/' /tmp/search.md; then
+              ok=1; break
+            fi
+            echo "attempt $attempt: HTTP $code"; sleep 15
+          done
+          head -12 /tmp/search.md || true
+          if [ "$ok" != 1 ]; then
+            echo "::error::agent search endpoint did not answer with Markdown results after deploy"
+            exit 1
+          fi
+          os=$(curl -sS -A "$ua" --max-time 30 -o /tmp/os.xml -w '%{http_code}' https://frontaliereticino.ch/opensearch.xml || echo 000)
+          if [ "$os" != 200 ] || ! grep -q 'well-known/search?q={searchTerms}' /tmp/os.xml; then
+            echo "::error::/opensearch.xml not served by the agent search Worker (HTTP $os)"
+            exit 1
+          fi
+          echo "agent search live: results + OpenSearch OK"

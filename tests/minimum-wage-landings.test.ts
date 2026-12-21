@@ -116,7 +116,7 @@ describe('minimum-wage landings — render smoke', () => {
       for (const page of MINWAGE_PAGES) {
         const r = __renderMinWagePageForTest({ locale, page, dateStamp: '2026-07-19' });
         expect(r.wordCount, `${locale}/${page.kind} thin`).toBeGreaterThanOrEqual(MIN_INDEXABLE_WORDS);
-        expect(r.html).toContain('<h1');
+        expect(r.html).toMatch(/<h1[^>]*>[^<]*2027/);
         expectGenerationDateLabel(r.html, locale);
         expect(r.html).toContain(`https://frontaliereticino.ch${r.urlPath}`);
         expectIndexableWithLargePreview(r.html, `${locale}/${page.kind}`);
@@ -149,6 +149,56 @@ describe('minimum-wage landings — render smoke', () => {
     expect(r.html).toContain('CHF 20.00–20.50/h');
     expect(r.html).toContain('/salario-minimo/');
     expect(r.html).toContain('/salario-minimo/contratti-collettivi/');
+  });
+
+  it('labels the rates by effective date on both sides of the annual rollover', () => {
+    for (const dateStamp of ['2026-12-31', '2027-01-01']) {
+      for (const locale of MINWAGE_LOCALES) {
+        const hub = __renderMinWagePageForTest({ locale, page: { kind: 'hub' }, dateStamp });
+        expect(hub.html).toMatch(/<title[^>]*>[^<]*2027/);
+        expect(hub.html).toMatch(/datetime=["']?2027-01-01/);
+        expect(hub.html).toMatch(/datetime=["']?2024-07-01/);
+        expect(hub.html).toContain('2026 · CHF 20.00–20.50/h');
+        expect(hub.html).toContain('CHF 20.50–21.00/h');
+        const faqItems = Array.from(hub.html.matchAll(/<details[^>]*>([\s\S]*?)<\/details>/g));
+        expect(faqItems.filter((item) => item[1].includes('CHF 24.73/h'))).toHaveLength(1);
+        const ccl = __renderMinWagePageForTest({ locale, page: { kind: 'ccl' }, dateStamp });
+        expect(ccl.html).toContain('CHF 3’735/');
+        expect(ccl.html).toContain('2026 · CHF 3’713/');
+      }
+    }
+  });
+
+  it('explains the Ticino CCL and CNL transition on the hub, CCL and Ticino pages in all four locales', () => {
+    const wording = {
+      it: { low: 'Minimo ordinario più basso', effective: '1° gennaio 2027', cutoff: '1° gennaio 2026', deadline: '31 dicembre 2029' },
+      en: { low: 'Lowest ordinary rate', effective: '1 January 2027', cutoff: '1 January 2026', deadline: '31 December 2029' },
+      de: { low: 'Tiefster ordentlicher Ansatz', effective: '1. Januar 2027', cutoff: '1. Januar 2026', deadline: '31. Dezember 2029' },
+      fr: { low: 'Minimum ordinaire le plus bas', effective: '1er janvier 2027', cutoff: '1er janvier 2026', deadline: '31 décembre 2029' },
+    };
+    for (const locale of MINWAGE_LOCALES) {
+      const dateStamp = '2026-12-31';
+      const pages = [
+        { kind: 'hub' },
+        { kind: 'ccl' },
+        { kind: 'canton', canton: 'ti' },
+      ] as const;
+      for (const page of pages) {
+        const { html } = __renderMinWagePageForTest({ locale, page, dateStamp });
+        const copy = wording[locale];
+        expect(html).toContain(copy.effective);
+        expect(html).toContain(copy.cutoff);
+        expect(html).toContain(copy.deadline);
+        expect(html).toContain('8bis');
+        expect(html).toContain('360a');
+        expect(html).toContain('20261012_-_FAQ_salario_minimo.pdf');
+        expect(html).toContain('BU_022.pdf#page=2');
+        if (page.kind === 'hub') expect(html).toContain(copy.low);
+      }
+      const { html } = __renderMinWagePageForTest({ locale, page: { kind: 'canton', canton: 'ne' }, dateStamp });
+      expect(html).toContain('CHF 18.30/h');
+      expect(html).not.toContain('BU_022.pdf#page=2');
+    }
   });
 
   // Issue #5355 — audit:title-length regression. The `ccl` template's four

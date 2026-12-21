@@ -7,7 +7,11 @@ import {
 } from '../../build-plugins/salaryHubArticles';
 import { buildFullPath, type SalaryHubScenario } from '../../build-plugins/salaryHubScenarios';
 import type { SimulationResult } from '../../types';
-import { withholdingCodeGuideLink } from '../../services/fisco/officialWithholdingTaxTables';
+import {
+  OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
+  WITHHOLDING_2027_DIAGRAM_URL,
+  withholdingCodeGuideLink,
+} from '../../services/fisco/officialWithholdingTaxTables';
 import { SLUG_TABLES } from '../../services/routeSlugs.data';
 import { META_DESCRIPTION_MAX_CHARS } from '../../build-plugins/shared/titleSuffix';
 
@@ -117,23 +121,49 @@ describe('salary-hub evergreen guides — WebPage JSON-LD', () => {
     expect(title.length).toBeLessThanOrEqual(60);
   });
 
-  it.each(LOCALES)('connects the regime-specific guide to the rates in %s', (locale) => {
+  it.each(LOCALES)('renders the 2027 code guide and keeps the archive and examples in %s', (locale) => {
     const article = EVERGREEN_ARTICLES.find((candidate) => candidate.id === 'tabelle-imposta-fonte-ticino')!;
-    const html = generateArticleHtml(article, locale, EMPTY_DATA, NO_DIST);
-    const prefix = locale === 'it' ? '' : `/${locale}`;
-    const { fisco, withholdingRates } = SLUG_TABLES[locale];
-    expect(html).toContain(`href="${prefix}/${fisco}/${withholdingRates}/"`);
+    const example: SalaryHubScenario = {
+      salary: 80_000,
+      frontierType: 'NEW',
+      maritalStatus: 'SINGLE',
+      children: 0,
+      distanceZone: 'WITHIN_20KM',
+    };
+    const data = { ...EMPTY_DATA, scenarios: [example] };
+    const html = generateArticleHtml(article, locale, data, NO_DIST);
     const { document } = new JSDOM(html).window;
+    const prefix = locale === 'it' ? '' : `/${locale}`;
+    const { fisco, withholdingRates, withholdingRates2027 } = SLUG_TABLES[locale];
+
+    expect(document.title).toContain('2027');
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toMatch(/2027.*W\/X\/Y\/Z/);
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       `https://frontaliereticino.ch${withholdingCodeGuideLink(locale).href}`,
     );
-    for (const code of ['A', 'B', 'C', 'H', 'R', 'S', 'T', 'U']) {
+    for (const language of LOCALES) {
+      expect(document.querySelector(`link[rel="alternate"][hreflang="${language}"]`)?.getAttribute('href')).toBe(
+        `https://frontaliereticino.ch${withholdingCodeGuideLink(language).href}`,
+      );
+    }
+    for (const slug of [withholdingRates, withholdingRates2027]) {
+      expect(document.querySelector(`a[href="${prefix}/${fisco}/${slug}/"]`)).not.toBeNull();
+    }
+    for (const source of [OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL, WITHHOLDING_2027_DIAGRAM_URL]) {
+      expect(document.querySelector(`a[href="${source}"]`)).not.toBeNull();
+    }
+    for (const code of ['A', 'B', 'C', 'H', 'R', 'S', 'T', 'U', 'W', 'X', 'Y', 'Z']) {
       expect(html).toContain(`<strong>${code}</strong>`);
     }
-    const faq = article.faqItems(locale, EMPTY_DATA)[0];
-    expect(faq.a).toMatch(/\bC\b/);
-    expect(faq.a).toMatch(/\bT\b/);
+    const faq = article.faqItems(locale, data)[0];
+    expect(faq.a).toMatch(/\bC\b.*\bT\b.*\bY\b/);
     expect(html).toContain(faq.q);
+
+    const comparison = document.querySelector('.guide-dossier-compare');
+    expect(comparison?.querySelector('h2')?.textContent).toContain('2026');
+    expect(comparison?.querySelector('a')?.getAttribute('href')).toBe(buildFullPath(example, locale));
+    expect(document.querySelector('.methodology-block')?.textContent).toContain('2026');
+    expect(pageSchemaOf(html)).not.toHaveProperty('dateModified');
   });
 
   it('omits the description field instead of emitting "" for a blank locale entry', () => {

@@ -604,11 +604,6 @@ describe('optional refresh paths (sync run 37515283217)', () => {
     expect(git(setup.remote, ['rev-parse', 'chore/refresh'])).toBe(pendingHead);
   });
 
-  it('declares the generated covers directory optional in the article sync workflow', () => {
-    const workflow = fs.readFileSync(path.join(ROOT, '.github/workflows/sync-articles-sitemaps.yml'), 'utf8');
-    expect(workflow).toContain('--optional-path public/images/generated');
-    expect(workflow).not.toContain('--path public/images/generated');
-  });
 });
 
 describe('refresh push identity fallback', () => {

@@ -5511,12 +5511,16 @@ export function stripStaleAssetIntegrity(request, response) {
     const contentType = response.headers.get('Content-Type') || '';
     if (!/^text\/html\b/i.test(contentType)) return response;
     const rewriter = new Rewriter().on('script[integrity], link[integrity]', staleAssetIntegrityHandler);
-    if (!shouldInjectArticlesApiBase(request, response)) return rewriter.transform(response);
-    // Same single pass: one more selector on the same rewriter.
-    const rewritten = rewriter.on('head', createArticlesApiBaseHeadHandler()).transform(response);
+    const injectApiBase = shouldInjectArticlesApiBase(request, response);
+    // Same single pass: one more selector on the same rewriter per injection.
+    if (injectApiBase) rewriter.on('head', createArticlesApiBaseHeadHandler());
+    if (shouldInjectAgentSearchMeta(request, response)) rewriter.on('head', createAgentSearchHeadHandler());
+    const rewritten = rewriter.transform(response);
     // Only the article sections (whose pages the SPA empties without the
     // script) lose their validators; every other page keeps them as today.
-    if (!isArticleSectionPath(new URL(request.url).pathname)) return rewritten;
+    // The agent search tags need no such care: a 304 into a copy without
+    // them costs an agent nothing it cannot read from llms.txt.
+    if (!injectApiBase || !isArticleSectionPath(new URL(request.url).pathname)) return rewritten;
     const headers = new Headers(rewritten.headers);
     headers.delete('ETag');
     headers.delete('Last-Modified');
@@ -5576,14 +5580,62 @@ export function createArticlesApiBaseHeadHandler() {
 }
 
 /** Only a complete apex GET 200 HTML document: never 206/3xx/4xx/5xx or HEAD. */
-export function shouldInjectArticlesApiBase(request, response) {
-  if (!isArticlesApiBaseInjectionActive()) return false;
+function isApexGet200(request, response) {
   if (request.method !== 'GET' || response.status !== 200) return false;
   try {
     return new URL(request.url).hostname === ARTICLES_API_BASE_APEX_HOST;
   } catch {
     return false;
   }
+}
+
+export function shouldInjectArticlesApiBase(request, response) {
+  return isArticlesApiBaseInjectionActive() && isApexGet200(request, response);
+}
+
+// ── Agent search announcement (2026-12-21) ──────────────────────────────────
+// The tags Cloudflare's "Search for Agents" would inject, pointing at the
+// site's own endpoint (Worker frontaliere-agent-search, routes
+// /.well-known/search* and /opensearch.xml) instead of the paid AI Search
+// one: the owner's rule is no additional spend. Appended at the END of <head>
+// of every apex HTML page the rewriter already handles, so they never move
+// the articles-API script, which must stay first. Turn this off together
+// with AGENT_SEARCH_ENABLED in infra/cloudflare-agent-search/wrangler.toml.
+export const AGENT_SEARCH_META_ENABLED = true;
+export const AGENT_SEARCH_ENDPOINT_TEMPLATE = 'https://frontaliereticino.ch/.well-known/search?q={query}';
+export const AGENT_SEARCH_HEAD_HTML = [
+  '<meta name="agent:instructions" content="Search the articles, canton news, glossary and guides of this site (Swiss-Italian cross-border work, taxes, pensions, health insurance, permits) in Italian, English, German or French: GET agent:endpoint with {query} replaced by URL-encoded keywords, or send QUERY with a text/plain body. Results are Markdown with each page URL.">',
+  `<meta name="agent:endpoint" content="${AGENT_SEARCH_ENDPOINT_TEMPLATE}">`,
+  '<meta name="agent:method" content="GET">',
+  '<meta name="agent:documentation" content="https://frontaliereticino.ch/llms.txt">',
+  '<link rel="search" type="application/opensearchdescription+xml" title="Frontaliere Ticino" href="https://frontaliereticino.ch/opensearch.xml">',
+].join('');
+
+let agentSearchMetaForTests = AGENT_SEARCH_META_ENABLED;
+
+export function isAgentSearchMetaActive() {
+  return agentSearchMetaForTests;
+}
+
+/** Test seam: switch the tags; no argument restores the production value. */
+export function setAgentSearchMetaForTests(enabled = AGENT_SEARCH_META_ENABLED) {
+  agentSearchMetaForTests = Boolean(enabled);
+}
+
+/** One handler per response, first `head` only (see createArticlesApiBaseHeadHandler). */
+export function createAgentSearchHeadHandler() {
+  let injected = false;
+  return {
+    element(element) {
+      if (injected) return;
+      injected = true;
+      element.append(AGENT_SEARCH_HEAD_HTML, { html: true });
+    },
+  };
+}
+
+export function shouldInjectAgentSearchMeta(request, response) {
+  return isAgentSearchMetaActive() && isApexGet200(request, response);
 }
 
 /** Article sections: corpus cantons (R2) plus articolifrontaliere / articolisvizzera, root, hubs and articles, 4 locales. */

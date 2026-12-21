@@ -9,7 +9,8 @@ import { politeFetch } from './lib/prospector/polite-fetch.mjs';
 import { extractDetailFields } from './lib/prospector/extract.mjs';
 import { extractUmantisDetailFields } from './lib/prospector/umantis-detail.mjs';
 import { evaluateSourceBackedSwissGeography } from './lib/prospector/location-evidence.mjs';
-import { isKnownSwissMunicipalityInCanton } from './lib/target-swiss-locations.mjs';
+import { resolveVacancyCanton } from './lib/vacancy-canton.mjs';
+import { isKnownSwissMunicipalityInCanton, normalizeSwissCantonCode } from './lib/target-swiss-locations.mjs';
 import { settleVacancyLocations, VacancyLocationError } from './lib/vacancy-location-exclusion.mjs';
 
 const SCHAFFHAUSEN_SCHULEN_KEY = 'umantis-schaffhausen-schulen';
@@ -121,16 +122,43 @@ async function parseVacancy({ title, url, vacancyId, crawledAt, row }) {
   const place = (detailPlaces[0] || (!genericCandidates.length && schoolFromListing) || '')
     .replace(/^Stadt\s+/u, '');
   const candidates = place ? [{ location: place }] : genericCandidates;
-  const { geography, candidate, explicitlyForeign } = evaluateSourceBackedSwissGeography(candidates);
-  if (explicitlyForeign) return null;
-  if (generic.authoritativeLocationConflict || !geography?.location) {
+  if (generic.authoritativeLocationConflict) throw new VacancyLocationError(vacancyId, 'unverifiable');
+  const workplaces = new Map();
+  let hasForeignLocation = false;
+  for (const candidate of candidates) {
+    const { explicitlyForeign } = evaluateSourceBackedSwissGeography([candidate]);
+    if (explicitlyForeign) {
+      hasForeignLocation = true;
+      continue;
+    }
+    const rawLocality = (candidate.addressLocality || candidate.location || '').replace(/^Stadt\s+/u, '').trim();
+    const postalMatch = /^(\d{4})\s+(.+)$/.exec(rawLocality);
+    const locality = postalMatch?.[2] || rawLocality;
+    const postalCode = candidate.postalCode || postalMatch?.[1];
+    let resolved;
+    try {
+      resolved = resolveVacancyCanton(rawLocality, {
+        fallbackCanton: null,
+        inferCanton: () => null,
+        postalCode,
+      });
+    } catch (error) {
+      if (!(error instanceof VacancyLocationError) || error.code !== 'unverifiable') throw error;
+      continue;
+    }
+    if (!resolved) continue;
+    const declaredCanton = normalizeSwissCantonCode(candidate.addressRegion);
+    if (declaredCanton && declaredCanton !== resolved) throw new VacancyLocationError(vacancyId, 'unverifiable');
+    if (isKnownSwissMunicipalityInCanton(locality, resolved, { allowOfficialLocality: true })) {
+      workplaces.set(`${locality}|${resolved}`, { locality, resolved, candidate, postalCode });
+    }
+  }
+  if (hasForeignLocation && !workplaces.size) return null;
+  if (hasForeignLocation || workplaces.size !== 1) {
     throw new VacancyLocationError(vacancyId, candidates.length ? 'unverifiable' : 'missing');
   }
-  if (geography.canton !== canton) return null;
-  const addressLocality = (candidate.addressLocality || geography.location).replace(/^Stadt\s+/u, '');
-  if (!isKnownSwissMunicipalityInCanton(addressLocality, geography.canton)) {
-    throw new VacancyLocationError(vacancyId, 'unverifiable');
-  }
+  const [{ locality: addressLocality, resolved, candidate, postalCode }] = workplaces.values();
+  if (resolved !== canton) return null;
   if (!description) throw new Error(`Missing Umantis description for vacancy ${vacancyId}`);
   const sourceLang = detectLang(description, defaultSourceLang);
   const id = `${companyKey}-${vacancyId}`;
@@ -139,9 +167,9 @@ async function parseVacancy({ title, url, vacancyId, crawledAt, row }) {
     slug: slugify(`${title} ${company} ${vacancyId}`),
     title: decodeEntities(title), titleByLocale: { [sourceLang]: decodeEntities(title) },
     description, descriptionByLocale: { [sourceLang]: description },
-    canton, location: geography.location, addressLocality,
-    postalCode: candidate.postalCode, streetAddress: candidate.streetAddress,
-    addressCountry: 'CH', addressRegion: canton,
+    canton: resolved, location: candidate.location || addressLocality, addressLocality,
+    postalCode, streetAddress: candidate.streetAddress,
+    addressCountry: 'CH', addressRegion: resolved,
     employmentType: generic.employmentType || 'OTHER',
     postedDate: generic.postedDate, url, applyUrl: url,
   };

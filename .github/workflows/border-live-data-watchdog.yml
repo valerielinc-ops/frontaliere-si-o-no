@@ -56,6 +56,7 @@ jobs:
             /scripts/lib/fetch-with-ref-timeout.mjs
             /scripts/lib/remote-config-template-url.mjs
             /scripts/lib/configure-main-push-auth.sh
+            /scripts/lib/clear-checkout-git-credentials.sh
             /scripts/lib/git-fetch-target.mjs
             /scripts/lib/git-push-rejection.sh
             /scripts/lib/git-push-with-retry.sh
@@ -233,7 +234,7 @@ jobs:
           **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
           ### What to check
-          - Webcam BROKEN → the www4.ti.ch feed URL changed or is 403/down; update \`data/borderCrossings.ts\` \`webcams[].imageUrl\`.
+          - Webcam BROKEN → inspect the exact URL and reason in the health report above, then update its matching \`webcams[].imageUrl\` in \`data/borderCrossings.ts\`.
           - ALL-MOCK → the live routing provider (HERE) failed; check \`traffic-scheduler\` workflow + RC keys.
           - STALE (6h backstop) → the hourly \`traffic-data-freshness\` self-heal did not recover; investigate \`traffic-scheduler\`.
 

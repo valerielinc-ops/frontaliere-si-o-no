@@ -1,7 +1,7 @@
 {
   "crawlerKey": "endeso",
-  "assembledAt": "2026-12-20T21:37:47.365Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T10:41:04.776Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "endeso-f9cdea711a7b",
@@ -34,7 +34,7 @@
       "url": "https://endeso.ch/jobs/job-28491-haushaltshilfe-fuer-privathaushalte-flexible-teilzeit-in-der-region-zuerich-stadt/",
       "source": "endeso GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:35:39.262Z",
+      "crawledAt": "2026-12-21T10:40:05.714Z",
       "addressLocality": "Zürich Stadt",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -77,7 +77,7 @@
       },
       "firstSeenAt": "2026-12-02T15:00:29.468Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:35:39.262Z",
+      "validThrough": "2027-03-02T10:40:05.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -111,7 +111,7 @@
       "url": "https://endeso.ch/jobs/job-28492-webentwickler-in-backend-php/",
       "source": "endeso GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:35:39.259Z",
+      "crawledAt": "2026-12-21T10:40:05.712Z",
       "addressLocality": "Thurgau",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -188,7 +188,7 @@
       },
       "firstSeenAt": "2026-10-23T09:46:03.738Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:35:39.259Z",
+      "validThrough": "2027-01-20T10:40:05.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +222,7 @@
       "url": "https://endeso.ch/jobs/job-28493-personalberater-in-hr-funktionen/",
       "source": "endeso GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:35:39.255Z",
+      "crawledAt": "2026-12-21T10:40:05.710Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -288,7 +288,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T21:35:39.255Z",
+      "validThrough": "2027-01-20T10:40:05.710Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -297,7 +297,7 @@
       "slugByLocale": {
         "it": "operatore-regionale-lucerna-endeso-gmbh-luzern",
         "en": "regional-operator-lucerne-endeso-gmbh-luzern",
-        "de": "regionalbetreiber-luzern-luzern-endeso-ch",
+        "de": "regionalbetreiber-luzern-endeso-gmbh-luzern",
         "fr": "operateur-regional-lucerne-endeso-gmbh-luzern"
       },
       "company": "endeso GmbH",
@@ -322,7 +322,7 @@
       "url": "https://endeso.ch/jobs/job-28494-regionalbetreiber-luzern/",
       "source": "endeso GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:35:39.254Z",
+      "crawledAt": "2026-12-21T10:40:05.710Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -357,7 +357,7 @@
       "salarySource": "estimated",
       "previousSlugsByLocale": {
         "de": [
-          "regionalbetreiber-luzern-endeso-gmbh-luzern"
+          "regionalbetreiber-luzern-luzern-endeso-ch"
         ],
         "it": [
           "regionalbetreiber-luzern-endeso-gmbh-luzern",
@@ -376,7 +376,7 @@
       ],
       "firstSeenAt": "2026-10-23T09:46:03.737Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:35:39.254Z",
+      "validThrough": "2027-01-20T10:40:05.710Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -385,7 +385,7 @@
       "slugByLocale": {
         "it": "treno-operatore-regionale-endeso-gmbh-zug",
         "en": "regional-operator-train-endeso-gmbh-zug",
-        "de": "regionalbetreiber-zug-zug-endeso-ch",
+        "de": "regionalbetreiber-zug-endeso-gmbh-zug",
         "fr": "train-d-operateur-regional-endeso-gmbh-zug"
       },
       "company": "endeso GmbH",
@@ -410,7 +410,7 @@
       "url": "https://endeso.ch/jobs/job-28495-regionalbetreiber-zug/",
       "source": "endeso GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:35:39.252Z",
+      "crawledAt": "2026-12-21T10:40:05.709Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -445,19 +445,18 @@
       "salarySource": "estimated",
       "previousSlugsByLocale": {
         "de": [
-          "regionalbetreiber-zug-endeso-gmbh-zug"
+          "regionalbetreiber-zug-zug-endeso-ch"
         ],
         "it": [
           "regionalbetreiber-zug-zug-endeso-ch"
         ]
       },
       "previousSlugs": [
-        "regionalbetreiber-zug-zug-endeso-ch",
-        "regionalbetreiber-zug-endeso-gmbh-zug"
+        "regionalbetreiber-zug-zug-endeso-ch"
       ],
       "firstSeenAt": "2026-10-08T21:30:36.198Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:39.252Z",
+      "validThrough": "2027-01-20T10:40:05.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -491,7 +490,7 @@
       "url": "https://endeso.ch/jobs/job-28496-regionalbetreiber-bern/",
       "source": "endeso GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:35:39.250Z",
+      "crawledAt": "2026-12-21T10:40:05.707Z",
       "addressLocality": "Region Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -534,7 +533,7 @@
       },
       "firstSeenAt": "2026-09-19T23:00:29.195Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:39.250Z",
+      "validThrough": "2027-01-20T10:40:05.707Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -568,7 +567,7 @@
       "url": "https://endeso.ch/jobs/job-28497-haushaelterin-im-monatsgehalt-angestellt-privathaushalt/",
       "source": "endeso GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:35:39.228Z",
+      "crawledAt": "2026-12-21T10:40:05.698Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -611,7 +610,7 @@
       },
       "firstSeenAt": "2026-09-19T23:00:29.189Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:39.228Z",
+      "validThrough": "2027-01-20T10:40:05.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -645,7 +644,7 @@
       "url": "https://endeso.ch/jobs/job-28498-chefgaertner-in-fuer-die-parkanlage-eines-schlosses/",
       "source": "endeso GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:35:39.225Z",
+      "crawledAt": "2026-12-21T10:40:05.693Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -698,7 +697,7 @@
       },
       "firstSeenAt": "2026-09-19T23:00:29.183Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:39.225Z",
+      "validThrough": "2027-01-20T10:40:05.693Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -732,7 +731,7 @@
       "url": "https://endeso.ch/jobs/job-28499-projektleiter-in-elektroinstallation/",
       "source": "endeso GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:35:39.223Z",
+      "crawledAt": "2026-12-21T10:40:05.691Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -786,7 +785,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T21:35:39.223Z",
+      "validThrough": "2027-01-20T10:40:05.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -820,7 +819,7 @@
       "url": "https://endeso.ch/jobs/job-28500-regionale-repraesentantin-swissbutler/",
       "source": "endeso GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:35:39.220Z",
+      "crawledAt": "2026-12-21T10:40:05.687Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -863,7 +862,7 @@
       },
       "firstSeenAt": "2026-09-19T23:00:29.190Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:35:39.220Z",
+      "validThrough": "2027-01-20T10:40:05.687Z",
       "validThroughSource": "last-observed-window"
     }
   ]

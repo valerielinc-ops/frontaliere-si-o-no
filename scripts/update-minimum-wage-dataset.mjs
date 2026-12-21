@@ -36,14 +36,15 @@ import { fileURLToPath } from 'node:url';
 const __dirname = np.dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = np.resolve(__dirname, '..', 'data', 'seo', 'swiss-minimum-wage.json');
 
-const YEAR = 2026;
+const YEAR = 2027;
+const CCL_REFERENCE_YEAR = 2026;
 
 // Weekly hours used to derive the indicative gross monthly figure from the
 // hourly minimum: 42 h/week × 52 weeks / 12 months = 182.
 const MONTHLY_FACTOR = (42 * 52) / 12;
 
 /**
- * Cantonal statutory minimum wages (CHF/hour, gross), 2026.
+ * Cantonal statutory minimum wages (CHF/hour, gross).
  * Sorted highest → lowest is done at build time; order here is by introduction.
  * `hourlyMin`/`hourlyMax` are equal for a single-value canton and a real range
  * for Ticino (the LSM sets a band per economic branch).
@@ -53,8 +54,10 @@ const CANTONS = [
     id: 'ge',
     code: 'GE',
     name: { it: 'Ginevra', en: 'Geneva', de: 'Genf', fr: 'Genève' },
-    hourlyMin: 24.59,
-    hourlyMax: 24.59,
+    hourlyMin: 24.73,
+    hourlyMax: 24.73,
+    effectiveFrom: `${YEAR}-01-01`,
+    previous: { year: YEAR - 1, hourlyMin: 24.59, hourlyMax: 24.59 },
     since: 2020,
     law: {
       it: 'Legge sull’ispezione e le relazioni di lavoro (LIRT)',
@@ -63,7 +66,7 @@ const CANTONS = [
       fr: 'Loi sur l’inspection et les relations du travail (LIRT)',
     },
     source: 'République et canton de Genève — Office cantonal de l’inspection et des relations du travail (OCIRT)',
-    sourceUrl: 'https://www.ge.ch/salaire-minimum-geneve',
+    sourceUrl: 'https://www.ge.ch/document/exemples-application-du-salaire-minimum',
     note: {
       it: 'È il salario minimo legale più alto della Svizzera (e tra i più alti al mondo), indicizzato ogni anno al rincaro. Introdotto dopo il voto popolare del 2020.',
       en: 'The highest statutory minimum wage in Switzerland (and one of the highest in the world), indexed to inflation every year. Introduced after the 2020 popular vote.',
@@ -75,8 +78,10 @@ const CANTONS = [
     id: 'bs',
     code: 'BS',
     name: { it: 'Basilea Città', en: 'Basel-Stadt', de: 'Basel-Stadt', fr: 'Bâle-Ville' },
-    hourlyMin: 22.20,
-    hourlyMax: 22.20,
+    hourlyMin: 22.50,
+    hourlyMax: 22.50,
+    effectiveFrom: `${YEAR}-01-01`,
+    previous: { year: YEAR - 1, hourlyMin: 22.20, hourlyMax: 22.20 },
     since: 2022,
     law: {
       it: 'Legge sul salario minimo di Basilea Città',
@@ -85,7 +90,7 @@ const CANTONS = [
       fr: 'Loi sur le salaire minimum (Bâle-Ville)',
     },
     source: 'Kanton Basel-Stadt — Amt für Wirtschaft und Arbeit (AWA)',
-    sourceUrl: 'https://www.awa.bs.ch/arbeitsverhaeltnisse/mindestlohn.html',
+    sourceUrl: 'https://www.bs.ch/ls/node/28904',
     note: {
       it: 'In vigore dal 1° luglio 2022 dopo il voto popolare del 2021, con alcune eccezioni (agricoltura, tirocinio, apprendistato).',
       en: 'In force since 1 July 2022 following the 2021 popular vote, with a few exceptions (agriculture, internships, apprenticeships).',
@@ -99,6 +104,7 @@ const CANTONS = [
     name: { it: 'Giura', en: 'Jura', de: 'Jura', fr: 'Jura' },
     hourlyMin: 21.40,
     hourlyMax: 21.40,
+    effectiveFrom: '2024-07-01',
     since: 2018,
     law: {
       it: 'Legge sul salario minimo cantonale',
@@ -107,7 +113,7 @@ const CANTONS = [
       fr: 'Loi portant introduction d’un salaire minimum cantonal',
     },
     source: 'République et Canton du Jura — Service des arts et métiers et du travail',
-    sourceUrl: 'https://www.jura.ch/salaire-minimum',
+    sourceUrl: 'https://www.jura.ch/fr/Autorites/Administration/DES/Economie-et-Emploi-SEE/Conditions-de-travail/Conditions-de-travail/Salaires-minimaux.html',
     note: {
       it: 'Uno dei primi cantoni ad adottare un salario minimo legale, indicizzato annualmente.',
       en: 'One of the first cantons to adopt a statutory minimum wage, indexed annually.',
@@ -119,8 +125,10 @@ const CANTONS = [
     id: 'ne',
     code: 'NE',
     name: { it: 'Neuchâtel', en: 'Neuchâtel', de: 'Neuenburg', fr: 'Neuchâtel' },
-    hourlyMin: 21.35,
-    hourlyMax: 21.35,
+    hourlyMin: 21.52,
+    hourlyMax: 21.52,
+    effectiveFrom: `${YEAR}-01-01`,
+    previous: { year: YEAR - 1, hourlyMin: 21.35, hourlyMax: 21.35 },
     since: 2017,
     law: {
       it: 'Legge cantonale sull’occupazione (LEmpl)',
@@ -129,20 +137,22 @@ const CANTONS = [
       fr: 'Loi sur l’emploi et l’assurance-chômage (LEmpl)',
     },
     source: 'République et Canton de Neuchâtel — Service de l’emploi',
-    sourceUrl: 'https://www.ne.ch/salaire-minimum',
+    sourceUrl: 'https://www.ne.ch/communiques-de-presse/informations-breves-de-la-seance-du-conseil-detat-du-25-novembre-2026',
     note: {
-      it: 'Primo cantone svizzero a introdurre un salario minimo legale (2017), fissato appena sopra la soglia delle prestazioni complementari.',
-      en: 'The first Swiss canton to introduce a statutory minimum wage (2017), set just above the supplementary-benefits threshold.',
-      de: 'Erster Schweizer Kanton mit gesetzlichem Mindestlohn (2017), knapp über der Schwelle der Ergänzungsleistungen.',
-      fr: 'Premier canton suisse à instaurer un salaire minimum légal (2017), fixé juste au-dessus du seuil des prestations complémentaires.',
+      it: 'Primo cantone svizzero a introdurre un salario minimo legale (2017), fissato appena sopra la soglia delle prestazioni complementari. Dal 1° gennaio 2027 il minimo specifico per agricoltura, viticoltura e orticoltura è CHF 18.30/h.',
+      en: 'The first Swiss canton to introduce a statutory minimum wage (2017), set just above the supplementary-benefits threshold. The separate minimum for agriculture, viticulture and horticulture is CHF 18.30/h from 1 January 2027.',
+      de: 'Erster Schweizer Kanton mit gesetzlichem Mindestlohn (2017), knapp über der Schwelle der Ergänzungsleistungen. Für Landwirtschaft, Weinbau und Gartenbau gilt ab 1. Januar 2027 der gesonderte Mindestlohn von CHF 18.30/h.',
+      fr: 'Premier canton suisse à instaurer un salaire minimum légal (2017), fixé juste au-dessus du seuil des prestations complémentaires. Dès le 1er janvier 2027, le minimum propre à l’agriculture, à la viticulture et à l’horticulture est de CHF 18.30/h.',
     },
   },
   {
     id: 'ti',
     code: 'TI',
     name: { it: 'Ticino', en: 'Ticino', de: 'Tessin', fr: 'Tessin' },
-    hourlyMin: 20.00,
-    hourlyMax: 20.50,
+    hourlyMin: 20.50,
+    hourlyMax: 21.00,
+    effectiveFrom: `${YEAR}-01-01`,
+    previous: { year: YEAR - 1, hourlyMin: 20.00, hourlyMax: 20.50 },
     since: 2021,
     law: {
       it: 'Legge sul salario minimo cantonale (LSM)',
@@ -151,18 +161,18 @@ const CANTONS = [
       fr: 'Loi sur le salaire minimum cantonal (LSM)',
     },
     source: 'Repubblica e Cantone Ticino — Divisione dell’economia (Ufficio dell’ispettorato del lavoro)',
-    sourceUrl: 'https://www4.ti.ch/dfe/de/sqel/servizi/salario-minimo',
+    sourceUrl: 'https://www4.ti.ch/dfe/de/usml/salariominimo/salario-minimo-cantonale/',
     note: {
-      it: 'Applicato progressivamente dal dicembre 2021; è fissato in una fascia (a seconda del ramo economico) ed è il salario minimo legale più basso tra i cinque cantoni. Per i frontalieri è il riferimento più importante, dato che il Ticino concentra la maggior parte dei posti di frontiera.',
-      en: 'Phased in from December 2021; set as a band (depending on the economic sector) and the lowest statutory minimum among the five cantons. It is the key reference for cross-border workers, since Ticino concentrates most frontier jobs.',
-      de: 'Ab Dezember 2021 schrittweise eingeführt; als Bandbreite (je nach Branche) festgelegt und der niedrigste gesetzliche Mindestlohn der fünf Kantone. Für Grenzgänger die wichtigste Referenz, da das Tessin die meisten Grenzgängerstellen konzentriert.',
-      fr: 'Introduit progressivement dès décembre 2021 ; fixé sous forme de fourchette (selon la branche) et le plus bas salaire minimum légal des cinq cantons. C’est la référence principale pour les frontaliers, le Tessin concentrant la plupart des emplois frontaliers.',
+      it: 'Applicato progressivamente dal dicembre 2021; è fissato in una fascia (a seconda del ramo economico) ed è il minimo ordinario più basso tra i cinque cantoni. Per i frontalieri è il riferimento più importante, dato che il Ticino concentra la maggior parte dei posti di frontiera.',
+      en: 'Phased in from December 2021; set as a band (depending on the economic sector) and the lowest ordinary statutory minimum among the five cantons. It is the key reference for cross-border workers, since Ticino concentrates most frontier jobs.',
+      de: 'Ab Dezember 2021 schrittweise eingeführt; als Bandbreite (je nach Branche) festgelegt und der tiefste ordentliche Mindestlohn der fünf Kantone. Für Grenzgänger die wichtigste Referenz, da das Tessin die meisten Grenzgängerstellen konzentriert.',
+      fr: 'Introduit progressivement dès décembre 2021 ; fixé sous forme de fourchette (selon la branche) et le plus bas minimum légal ordinaire des cinq cantons. C’est la référence principale pour les frontaliers, le Tessin concentrant la plupart des emplois frontaliers.',
     },
   },
 ];
 
 /**
- * Main CCL / GAV sector minimum wages (2026). These are binding minimums
+ * Main CCL / GAV sector minimum wages (see each record’s reference year). These are binding minimums
  * (declared universally applicable or agreed by the social partners) that apply
  * across cantons — the practical floor for the sectors that employ the most
  * frontalieri. Amounts are the published minimums; `unit` distinguishes monthly
@@ -207,6 +217,8 @@ const CCLS = [
   },
   {
     id: 'ristorazione',
+    referenceYear: YEAR,
+    previousYear: CCL_REFERENCE_YEAR,
     sector: {
       it: 'Alberghi e ristorazione',
       en: 'Hotels and catering',
@@ -223,27 +235,30 @@ const CCLS = [
     rows: [
       {
         label: { it: 'Senza formazione', en: 'Without vocational training', de: 'Ohne Berufslehre', fr: 'Sans formation' },
-        amount: '3’713',
+        amount: '3’735',
+        previousAmount: '3’713',
         unit: 'month',
       },
       {
         label: { it: 'Con AFC (attestato di capacità)', en: 'With federal VET diploma (EFZ)', de: 'Mit EFZ', fr: 'Avec CFC' },
-        amount: '4’528',
+        amount: '4’555',
+        previousAmount: '4’528',
         unit: 'month',
       },
       {
         label: { it: 'Stage', en: 'Internship', de: 'Praktikum', fr: 'Stage' },
-        amount: '2’390',
+        amount: '2’404',
+        previousAmount: '2’390',
         unit: 'month',
       },
     ],
     source: 'L-GAV — Contratto collettivo nazionale di lavoro per il settore alberghiero e della ristorazione',
-    sourceUrl: 'https://www.l-gav.ch/it/',
+    sourceUrl: 'https://l-gav.ch/fileadmin/user_upload/261122_Einlageblatt_2027_I.pdf',
     note: {
-      it: 'Minimi lordi mensili validi dal 1° gennaio 2026 su 13 mensilità. Il settore impiega molti frontalieri nel Mendrisiotto e nel Luganese.',
-      en: 'Gross monthly minimums valid from 1 January 2026, on 13 salaries. The sector employs many cross-border workers in the Mendrisiotto and Lugano areas.',
-      de: 'Brutto-Monatsminima gültig ab 1. Januar 2026, auf 13 Monatslöhne. Die Branche beschäftigt viele Grenzgänger im Mendrisiotto und im Raum Lugano.',
-      fr: 'Minimums mensuels bruts valables dès le 1er janvier 2026, sur 13 salaires. La branche emploie beaucoup de frontaliers dans le Mendrisiotto et la région de Lugano.',
+      it: 'Minimi lordi mensili su 13 mensilità. I minimi dell’art. 10 valgono di regola dal 1° gennaio 2027. Se il lavoro stagionale in un’azienda stagionale inizia prima del 31 dicembre, si possono concordare i minimi precedenti fino alla stagione estiva 2027. Il minimo per i praticanti è riservato ai casi dell’art. 11.',
+      en: 'Gross monthly minimums based on 13 salary payments. Article 10 rates generally apply from 1 January 2027. For seasonal contracts at seasonal establishments with work starting before 31 December, the previous rates may be agreed until the 2027 summer season. The internship minimum applies to eligible interns under Article 11.',
+      de: 'Brutto-Monatsminima bei 13 Monatslöhnen. Die Ansätze nach Art. 10 gelten grundsätzlich ab 1. Januar 2027. Bei Saisonverträgen in Saisonbetrieben mit Arbeitsbeginn vor dem 31. Dezember können bis zur Sommersaison 2027 die bisherigen Ansätze vereinbart werden. Der Praktikantenlohn gilt nach den Voraussetzungen von Art. 11.',
+      fr: 'Minimums mensuels bruts sur 13 salaires. Les montants de l’art. 10 s’appliquent en principe dès le 1er janvier 2027. Pour les contrats saisonniers dans les établissements saisonniers avec prise d’activité avant le 31 décembre, les montants précédents peuvent être convenus jusqu’à la saison d’été 2027. Le minimum des stagiaires s’applique selon les conditions de l’art. 11.',
     },
   },
   {
@@ -276,10 +291,10 @@ const CCLS = [
     source: 'Contratto collettivo di lavoro per il settore della pulizia (Allpura / sindacati)',
     sourceUrl: 'https://www.allpura.ch/',
     note: {
-      it: 'Il minimo orario del personale non qualificato dipende dalla regione; nei cantoni con salario minimo legale (GE, NE, TI…) si applica il valore più alto tra i due.',
-      en: 'The unqualified hourly minimum depends on the region; in cantons with a statutory minimum wage (GE, NE, TI…) the higher of the two applies.',
-      de: 'Der Stundenmindestlohn für Ungelernte hängt von der Region ab; in Kantonen mit gesetzlichem Mindestlohn (GE, NE, TI…) gilt der höhere der beiden Werte.',
-      fr: 'Le minimum horaire du personnel non qualifié dépend de la région ; dans les cantons avec salaire minimum légal (GE, NE, TI…) c’est le plus élevé des deux qui s’applique.',
+      it: 'Il minimo orario del personale non qualificato dipende dalla regione. Dove esiste un minimo cantonale, verifica quale tariffa si applica e le eccezioni o norme transitorie locali.',
+      en: 'The unqualified hourly minimum depends on the region. Where there is a cantonal minimum, check the applicable rate and any local exceptions or transitional rules.',
+      de: 'Der Stundenmindestlohn für Ungelernte hängt von der Region ab. In Kantonen mit gesetzlichem Mindestlohn sind der anwendbare Ansatz und die örtlichen Ausnahmen oder Übergangsregeln zu prüfen.',
+      fr: 'Le minimum horaire du personnel non qualifié dépend de la région. En présence d’un minimum cantonal, il faut vérifier le taux applicable et les exceptions ou dispositions transitoires locales.',
     },
   },
   {
@@ -344,7 +359,7 @@ function build() {
       generatedAt: new Date().toISOString().slice(0, 10),
     },
     cantons,
-    ccls: CCLS,
+    ccls: CCLS.map((ccl) => ({ referenceYear: CCL_REFERENCE_YEAR, ...ccl })),
   };
 }
 

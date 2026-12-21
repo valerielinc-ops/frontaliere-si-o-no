@@ -1225,13 +1225,13 @@
       "radiology-specialist-radiology-specialist-hf-spital-sts-zweisimmen-f7d3b5ee",
       "specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-zweisimmen-4817374c",
       "dipl-nursing-specialist-hf-fh-oncology-spital-sts-thun-f4e3e74c",
-      "dipl-specialiste-de-radiologie-hf-spital-sts-thun",
       "dipl-specialiste-de-radiologie-hf-spital-sts-thun-3643fabe",
       "specialiste-en-radiologie-spital-sts-thun",
       "specialiste-en-radiologie-spital-sts-thun-cb77f585",
       "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun",
       "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun-c4b6b706",
-      "dipl-nursing-specialist-hf-fh-oncology-spital-sts-thun"
+      "dipl-nursing-specialist-hf-fh-oncology-spital-sts-thun",
+      "dipl-specialiste-de-radiologie-hf-spital-sts-thun"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1282,9 +1282,9 @@
         "specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-zweisimmen-4817374c",
         "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen-5c345a86",
         "dipl-nursing-specialist-hf-fh-oncology-spital-sts-thun-f4e3e74c",
-        "dipl-specialiste-de-radiologie-hf-spital-sts-thun",
         "specialiste-en-radiologie-spital-sts-thun",
-        "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun"
+        "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun",
+        "dipl-specialiste-de-radiologie-hf-spital-sts-thun"
       ],
       "de": [
         "dipl-radiologiefachfrau-radiologiefachmann-hf-spital-sts-thun-39ee819f",
@@ -4675,10 +4675,15 @@
       ],
       "en": [
         "medical-practice-assistant-medical-secretary-oncology-and-hematology-center-spital-sts-thun-und-spiez",
+        "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und-f4226b23",
         "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und"
       ],
       "fr": [
-        "assistant-e-medical-e-secretaire-medical-e-centre-d-oncologie-et-d-hematologie-spital-sts-thun-und-spiez"
+        "assistant-e-medical-e-secretaire-medical-e-centre-d-oncologie-et-d-hematologie-spital-sts-thun-und-spiez",
+        "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und-f4226b23"
+      ],
+      "de": [
+        "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und-f4226b23"
       ]
     },
     "postalCode": "3600",

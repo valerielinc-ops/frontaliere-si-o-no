@@ -16,7 +16,6 @@ import {
 import { getFirestore, Timestamp } from 'firebase-admin/firestore';
 import { HERE_MONTHLY_FREE_TIER_BUDGET } from './lib/hereBudget.js';
 
-const GOOGLE_ROUTES_URL = 'https://routes.googleapis.com/directions/v2:computeRoutes';
 const MAPBOX_DIRECTIONS_URL = 'https://api.mapbox.com/directions/v5/mapbox/driving-traffic';
 const GEOAPIFY_ROUTING_URL = 'https://api.geoapify.com/v1/routing';
 const GRAPHHOPPER_ROUTING_URL = 'https://graphhopper.com/api/1/route';
@@ -242,6 +241,7 @@ export const TRAFFIC_PROVIDER_SPECS = Object.freeze({
     id: 'tomtom',
     key: 'tomtomApiKey',
     budgetScope: 'tomtom',
+    legacyBudgetReadOnly: true,
     quotas: Object.freeze({
       route: quotaOperation({
         limits: [quotaLimit({
@@ -295,25 +295,6 @@ export const TRAFFIC_PROVIDER_SPECS = Object.freeze({
     }),
     batchSize: 4,
     batchDelayMs: 1000,
-    trafficAware: true,
-  }),
-  'google-routes': Object.freeze({
-    id: 'google-routes',
-    key: 'googleRoutesApiKey',
-    budgetScope: 'google',
-    quotas: Object.freeze({
-      route: quotaOperation({
-        limits: [quotaLimit({
-          period: 'month',
-          quotaScope: 'google',
-          budgetEnv: 'GOOGLE_MONTHLY_BUDGET',
-          defaultBudget: 4_500,
-          safeMaximum: 5_000,
-        })],
-      }),
-    }),
-    batchSize: 5,
-    batchDelayMs: 250,
     trafficAware: true,
   }),
   mapbox: Object.freeze({
@@ -414,25 +395,6 @@ export const TRAFFIC_PROVIDER_SPECS = Object.freeze({
     batchDelayMs: 250,
     trafficAware: false,
   }),
-  'google-maps': Object.freeze({
-    id: 'google-maps',
-    key: 'googleApiKey',
-    budgetScope: 'google',
-    quotas: Object.freeze({
-      route: quotaOperation({
-        limits: [quotaLimit({
-          period: 'month',
-          quotaScope: 'google',
-          budgetEnv: 'GOOGLE_MONTHLY_BUDGET',
-          defaultBudget: 4_500,
-          safeMaximum: 5_000,
-        })],
-      }),
-    }),
-    batchSize: 5,
-    batchDelayMs: 250,
-    trafficAware: true,
-  }),
   opentransportdata: Object.freeze({
     id: 'opentransportdata',
     key: 'opentransportdataApiKey',
@@ -456,13 +418,11 @@ export const TRAFFIC_PROVIDER_SPECS = Object.freeze({
 export const TRAFFIC_PROVIDER_ORDER = Object.freeze([
   'tomtom',
   'here',
-  'google-routes',
   'mapbox',
   'geoapify',
   'openrouteservice',
   'graphhopper',
   'stadia',
-  'google-maps',
 ]);
 
 function hasValue(value) {
@@ -601,12 +561,20 @@ export async function reserveTrafficProviderRequest(providerId, operation = 'rou
   return db.runTransaction(async (tx) => {
     const snapshots = [];
     for (const item of quotaRefs) snapshots.push({ ...item, snap: await tx.get(item.ref) });
-    const legacySnap = legacyIsSeparate ? await tx.get(legacyRef) : null;
+    // TomTom has separate allowances. The old combined total is only a
+    // conservative starting point for an operation without a current ledger.
+    const needsLegacySeed = snapshots.some(({ limit, snap }) => {
+      const data = snap.exists ? snap.data() : {};
+      return limit.period === legacyPeriodType && (data.period ?? data.month) !== periodKey(limit.period, now);
+    });
+    const legacySnap = legacyIsSeparate && (!spec.legacyBudgetReadOnly || needsLegacySeed)
+      ? await tx.get(legacyRef)
+      : null;
     const rateSnap = rateRef ? await tx.get(rateRef) : null;
     const legacyData = legacySnap?.exists ? legacySnap.data() : {};
     const legacyPeriod = providerPeriod(providerId, now);
     const legacyStoredPeriod = legacyData.period ?? legacyData.month;
-    const legacyDecision = legacyIsSeparate
+    const legacyDecision = legacyIsSeparate && !spec.legacyBudgetReadOnly
       ? computeProviderBudgetDecision({
         storedPeriod: legacyStoredPeriod,
         storedCount: legacyData.count,
@@ -635,7 +603,7 @@ export async function reserveTrafficProviderRequest(providerId, operation = 'rou
       // If the new document is current but malformed, computeProviderBudgetDecision
       // remains fail-closed instead of hiding corruption behind the fallback.
       const useLegacyState = !hasCurrentQuotaState
-        && legacyDecision
+        && legacySnap?.exists
         && legacyStoredPeriod === legacyPeriod
         && limit.period === legacyPeriodType;
       return {
@@ -857,30 +825,6 @@ function normaliseTimes(durationTrafficSec, durationNormalSec = durationTrafficS
   };
 }
 
-async function getGoogleRoutesTimes(originLat, originLng, destLat, destLng, apiKey, fetchImpl, options = {}) {
-  await reserveRequestIfNeeded(options, 'google-routes');
-  const data = await requestJson(GOOGLE_ROUTES_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Goog-Api-Key': apiKey,
-      'X-Goog-FieldMask': 'routes.duration,routes.staticDuration',
-    },
-    body: JSON.stringify({
-      origin: { location: { latLng: { latitude: originLat, longitude: originLng } } },
-      destination: { location: { latLng: { latitude: destLat, longitude: destLng } } },
-      travelMode: 'DRIVE',
-      routingPreference: 'TRAFFIC_AWARE',
-      departureTime: new Date().toISOString(),
-    }),
-  }, fetchImpl);
-  const route = data?.routes?.[0];
-  const traffic = durationSeconds(route?.duration);
-  const normal = durationSeconds(route?.staticDuration) ?? traffic;
-  if (traffic === null) throw new Error('Google Routes: NO_ROUTE');
-  return normaliseTimes(traffic, normal);
-}
-
 async function getMapboxTimes(originLat, originLng, destLat, destLng, token, fetchImpl, options = {}) {
   await reserveRequestIfNeeded(options, 'mapbox');
   const coordinates = `${originLng},${originLat};${destLng},${destLat}`;
@@ -982,8 +926,8 @@ async function getStadiaTimes(originLat, originLng, destLat, destLng, apiKey, fe
 }
 
 /**
- * Fetch one segment through a named non-legacy adapter. Legacy TomTom/HERE/
- * Distance Matrix adapters remain in trafficSchedulerCore.js for compatibility
+ * Fetch one segment through a named non-legacy adapter. TomTom and HERE
+ * adapters remain in trafficSchedulerCore.js for compatibility
  * with existing callers and migration tests.
  */
 export async function getTrafficSegmentTravelTimes(providerId, originLat, originLng, destLat, destLng, options = {}) {
@@ -991,8 +935,6 @@ export async function getTrafficSegmentTravelTimes(providerId, originLat, origin
   if (!hasValue(apiKey)) throw new Error(`${providerId}: provider not configured`);
   const fetchImpl = options.fetchImpl ?? globalThis.fetch;
   switch (providerId) {
-    case 'google-routes':
-      return getGoogleRoutesTimes(originLat, originLng, destLat, destLng, apiKey, fetchImpl, options);
     case 'mapbox':
       return getMapboxTimes(originLat, originLng, destLat, destLng, apiKey, fetchImpl, options);
     case 'geoapify':

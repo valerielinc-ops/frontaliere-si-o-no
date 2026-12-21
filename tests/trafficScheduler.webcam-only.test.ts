@@ -37,6 +37,7 @@ const { adminState, firestore, Timestamp } = vi.hoisted(() => {
     savedHistory: [] as Array<Record<string, unknown>>,
     // Controls reserveHereTransactionBudget: { month, count } stored doc.
     budgetDoc: undefined as { month?: string; count?: number } | undefined,
+    trafficBudgets: new Map<string, { month?: string; period?: string; count?: number | string }>(),
   };
   const Timestamp = { now: () => ({ __ts: Date.now() }) };
   const firestore = {
@@ -56,6 +57,7 @@ const { adminState, firestore, Timestamp } = vi.hoisted(() => {
       // saveTrafficToFirestore: db.collection('trafficCurrent'|'trafficHistory').
       collection: (name: string) => ({
         doc: (id: string) => ({
+          path: `${name}/${id}`,
           __collection: name,
           __id: id,
           // trafficHistory chains .collection('snapshots').doc(id)
@@ -64,13 +66,17 @@ const { adminState, firestore, Timestamp } = vi.hoisted(() => {
       }),
       runTransaction: async (fn: (tx: unknown) => Promise<unknown>) =>
         fn({
-          get: async (ref: { __id?: string }) => ({
-            exists: ref?.__id === 'hereTransactionBudget' && adminState.budgetDoc != null,
-            data: () => ref?.__id === 'hereTransactionBudget' ? (adminState.budgetDoc ?? {}) : {},
-          }),
-          set: (ref: { __id?: string }, data: { month?: string; count?: number }) => {
+          get: async (ref: { __id: string }) => {
+            const data = ref.__id === 'hereTransactionBudget'
+              ? adminState.budgetDoc
+              : adminState.trafficBudgets.get(ref.__id);
+            return { exists: data !== undefined, data: () => data };
+          },
+          set: (ref: { __id: string }, data: { month?: string; period?: string; count?: number }) => {
             if (ref?.__id === 'hereTransactionBudget') {
               adminState.budgetDoc = { month: data.month, count: data.count };
+            } else if (ref.__id.includes('tomtom')) {
+              adminState.trafficBudgets.set(ref.__id, data);
             }
           },
         }),
@@ -151,6 +157,7 @@ function resetState() {
   adminState.savedCurrent.length = 0;
   adminState.savedHistory.length = 0;
   adminState.budgetDoc = undefined;
+  adminState.trafficBudgets.clear();
   webcamBySlug.clear();
 }
 
@@ -510,7 +517,7 @@ describe('runTrafficCollection — routes to webcam-only fallback', () => {
       '../functions/src/trafficSchedulerCore.js'
     )) as CoreModule;
 
-    // No hereApiKey/tomtomApiKey/googleApiKey → provider is null.
+    // No routing credentials → provider is null.
     const result = await runTrafficCollection({ enableWebcam: true });
 
     expect(result.source).toBe('webcam-only');
@@ -589,7 +596,95 @@ describe('runTrafficCollection — routes to webcam-only fallback', () => {
 
 // ─── runTrafficCollection — TomTom account-exhaustion fallback (#4743) ────
 
+describe('TomTom operation budgets', () => {
+  const historicalRun = new Date(Date.UTC(2026, 11, 7));
+  const month = '2026-12';
+  const route = 'trafficProviderQuota-tomtom-routing';
+  const flow = 'trafficProviderQuota-tomtom-flow';
+  const legacy = 'trafficProviderBudget-tomtom';
+
+  beforeEach(() => {
+    vi.stubEnv('TOMTOM_ROUTING_MONTHLY_BUDGET', '18000');
+    vi.stubEnv('TOMTOM_FLOW_MONTHLY_BUDGET', '18000');
+  });
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('reserves both operation ledgers with the historical full legacy total', async () => {
+    adminState.trafficBudgets.set(route, { period: month, count: 12_048 });
+    adminState.trafficBudgets.set(flow, { period: month, count: 5_955 });
+    adminState.trafficBudgets.set(legacy, { month, count: 18_000 });
+    const { reserveTrafficProviderRequest } = await import('../functions/src/trafficProviderMesh.js');
+
+    const results = await Promise.all([
+      reserveTrafficProviderRequest('tomtom', 'route', 1, historicalRun),
+      reserveTrafficProviderRequest('tomtom', 'flow', 1, historicalRun),
+    ]);
+    expect(results.map(({ allowed }) => allowed)).toEqual([true, true]);
+    expect(adminState.trafficBudgets.get(route)?.count).toBe(12_049);
+    expect(adminState.trafficBudgets.get(flow)?.count).toBe(5_956);
+    expect(adminState.trafficBudgets.get(legacy)).toEqual({ month, count: 18_000 });
+  });
+
+  it('migrates a missing operation ledger conservatively and keeps the two caps independent', async () => {
+    adminState.trafficBudgets.set(legacy, { month, count: '17999' });
+    const { reserveTrafficProviderRequest } = await import('../functions/src/trafficProviderMesh.js');
+
+    await expect(reserveTrafficProviderRequest('tomtom', 'route', 1, historicalRun))
+      .resolves.toMatchObject({ allowed: true, periods: [{ count: 18_000 }] });
+    await expect(reserveTrafficProviderRequest('tomtom', 'route', 1, historicalRun))
+      .resolves.toMatchObject({ allowed: false, reason: 'quota', count: 18_000 });
+    await expect(reserveTrafficProviderRequest('tomtom', 'flow', 1, historicalRun))
+      .resolves.toMatchObject({ allowed: true, periods: [{ count: 18_000 }] });
+    expect(adminState.trafficBudgets.get(legacy)).toEqual({ month, count: '17999' });
+  });
+
+  it('fails closed on a malformed current ledger and resets the allowance next month', async () => {
+    adminState.trafficBudgets.set(legacy, { month, count: 18_000 });
+    adminState.trafficBudgets.set(route, { period: month, count: 'invalid' });
+    const { reserveTrafficProviderRequest } = await import('../functions/src/trafficProviderMesh.js');
+
+    await expect(reserveTrafficProviderRequest('tomtom', 'route', 1, historicalRun))
+      .resolves.toMatchObject({ allowed: false, reason: 'quota' });
+    expect(adminState.trafficBudgets.get(route)?.count).toBe('invalid');
+    const nextMonth = new Date(Date.UTC(2027, 0, 1));
+    await expect(reserveTrafficProviderRequest('tomtom', 'route', 1, nextMonth))
+      .resolves.toMatchObject({ allowed: true, periods: [{ period: '2027-01', count: 1 }] });
+  });
+});
+
 describe('runTrafficCollection — TomTom account exhaustion fallback', () => {
+  it('keeps collecting with TomTom routing after Flow reaches its own cap', async () => {
+    const now = new Date();
+    const period = now.toISOString().slice(0, 7);
+    adminState.trafficBudgets.set('trafficProviderQuota-tomtom-routing', { period, count: 12_048 });
+    adminState.trafficBudgets.set('trafficProviderQuota-tomtom-flow', { period, count: 18_000 });
+    adminState.trafficBudgets.set('trafficProviderBudget-tomtom', { period, count: 18_000 });
+    vi.stubEnv('TOMTOM_ROUTING_MONTHLY_BUDGET', '18000');
+    vi.stubEnv('TOMTOM_FLOW_MONTHLY_BUDGET', '18000');
+    const fetchMock = vi.fn(async (url: unknown) => {
+      expect(String(url)).toContain('calculateRoute');
+      return {
+        ok: true,
+        json: async () => ({ routes: [{ summary: { travelTimeInSeconds: 300, noTrafficTravelTimeInSeconds: 300 } }] }),
+      } as unknown as Response;
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const { runTrafficCollection, BORDER_CROSSINGS } = await import('../functions/src/trafficSchedulerCore.js');
+
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
+    try {
+      const resultPromise = runTrafficCollection({ tomtomApiKey: 'tt-key', enableWebcam: false });
+      await vi.runAllTimersAsync();
+      await expect(resultPromise).resolves.toMatchObject({ collected: BORDER_CROSSINGS.length, errors: 0, persisted: true });
+      expect(fetchMock.mock.calls.some(([url]) => String(url).includes('flowSegmentData'))).toBe(false);
+      expect(adminState.savedCurrent.every((crossing) => crossing.source === 'tomtom')).toBe(true);
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllEnvs();
+    }
+  });
+
   it('falls back to HERE when a preflight call reveals TomTom InsufficientFunds', async () => {
     const insufficientFundsBody = {
       detailedError: { code: 'InsufficientFunds', message: 'You do not have enough credits to perform this action' },
@@ -640,7 +735,7 @@ describe('runTrafficCollection — TomTom account exhaustion fallback', () => {
     expect(adminState.budgetDoc?.count).toBeGreaterThan(0);
   });
 
-  it('falls back to Google Maps when TomTom is exhausted AND the HERE monthly budget is also exhausted', async () => {
+  it('skips routing without using Google when TomTom and HERE are exhausted', async () => {
     const month = new Date()
       .toLocaleDateString('en-CA', {
         timeZone: 'Europe/Rome',
@@ -663,15 +758,6 @@ describe('runTrafficCollection — TomTom account exhaustion fallback', () => {
           text: async () => JSON.stringify(insufficientFundsBody),
         } as unknown as Response;
       }
-      if (u.includes('maps.googleapis.com')) {
-        return {
-          ok: true,
-          json: async () => ({
-            status: 'OK',
-            rows: [{ elements: [{ status: 'OK', duration: { value: 300 }, duration_in_traffic: { value: 600 } }] }],
-          }),
-        } as unknown as Response;
-      }
       return { ok: true, json: async () => ({}) } as unknown as Response;
     });
     vi.stubGlobal('fetch', fetchMock);
@@ -685,19 +771,17 @@ describe('runTrafficCollection — TomTom account exhaustion fallback', () => {
       tomtomApiKey: 'tt-key',
       hereApiKey: 'here-key',
       googleApiKey: 'google-key',
+      googleRoutesApiKey: 'routes-key',
       enableWebcam: false,
     });
     await vi.runAllTimersAsync();
     const result = await resultPromise;
     vi.useRealTimers();
 
-    expect(result.skipped).toBeUndefined();
-    expect(result.collected).toBeGreaterThan(0);
-    const saved = adminState.savedCurrent as Array<{ source?: string }>;
-    expect(saved.length).toBeGreaterThan(0);
-    expect(saved.every((s) => s.source === 'google-maps')).toBe(true);
-    // Never actually issued a HERE routing call for the (exhausted-budget) fallback.
-    expect(fetchMock.mock.calls.some((c) => String(c[0]).includes('router.hereapi.com'))).toBe(false);
+    expect(result).toEqual({ collected: 0, errors: 0, skipped: 'traffic-provider-mesh-exhausted' });
+    expect(adminState.savedCurrent).toHaveLength(0);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0][0])).toContain('calculateRoute');
   });
 
   it('keeps using TomTom when the preflight call succeeds', async () => {
@@ -734,10 +818,8 @@ describe('runTrafficCollection — TomTom account exhaustion fallback', () => {
   });
 });
 
-// ─── runTrafficCollection — Google Maps last-resort preflight (#4768) ─────
-
-describe('runTrafficCollection — Google Maps last-resort preflight', () => {
-  it('falls back to webcam-only when Google Maps is the resolved provider but its preflight call fails', async () => {
+describe('runTrafficCollection with former Google credentials', () => {
+  it.each([true, false])('makes zero routing requests, including in webcam mode %s', async (enableWebcam) => {
     const good = BORDER_CROSSINGS[0];
     webcamBySlug.set(slugifyCrossingName(good.name), {
       congestionScore: 0.7,
@@ -745,143 +827,48 @@ describe('runTrafficCollection — Google Maps last-resort preflight', () => {
       visibility: 'good',
       feeds: ['02.0N'],
     });
-
-    const fetchMock = vi.fn(async (url: unknown) => {
-      const u = String(url);
-      if (u.includes('maps.googleapis.com')) {
-        return {
-          ok: true,
-          json: async () => ({
-            status: 'REQUEST_DENIED',
-            error_message: 'You’re calling a legacy API, which is not enabled for your project.',
-          }),
-        } as unknown as Response;
-      }
-      return { ok: true, json: async () => ({}) } as unknown as Response;
-    });
+    const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
 
     const { runTrafficCollection } = (await import(
       '../functions/src/trafficSchedulerCore.js'
     )) as CoreModule;
-
-    const result = await runTrafficCollection({ googleApiKey: 'google-key', enableWebcam: true });
-
-    expect(result.source).toBe('webcam-only');
-    expect(result.collected).toBe(1);
-    // Only the preflight call hit Google Maps — the per-crossing loop never ran.
-    expect(fetchMock.mock.calls.filter((c) => String(c[0]).includes('maps.googleapis.com'))).toHaveLength(1);
-    const saved = adminState.savedCurrent as Array<{ source?: string }>;
-    expect(saved.every((s) => s.source === 'webcam')).toBe(true);
-  });
-
-  it('returns a clean skip (no per-crossing failures) when Google Maps preflight fails and webcam is disabled', async () => {
-    const fetchMock = vi.fn(async (url: unknown) => {
-      const u = String(url);
-      if (u.includes('maps.googleapis.com')) {
-        return {
-          ok: true,
-          json: async () => ({ status: 'REQUEST_DENIED', error_message: 'legacy API not enabled' }),
-        } as unknown as Response;
-      }
-      return { ok: true, json: async () => ({}) } as unknown as Response;
-    });
-    vi.stubGlobal('fetch', fetchMock);
-
-    const { runTrafficCollection } = (await import(
-      '../functions/src/trafficSchedulerCore.js'
-    )) as CoreModule;
-
-    const result = await runTrafficCollection({ googleApiKey: 'google-key', enableWebcam: false });
-
-    expect(result).toEqual({ collected: 0, errors: 0, skipped: 'google-maps-unavailable' });
-    expect(adminState.savedCurrent).toHaveLength(0);
-  });
-
-  it('proceeds with the normal per-crossing loop when the Google Maps preflight succeeds', async () => {
-    const fetchMock = vi.fn(async (url: unknown) => {
-      const u = String(url);
-      if (u.includes('maps.googleapis.com')) {
-        return {
-          ok: true,
-          json: async () => ({
-            status: 'OK',
-            rows: [{ elements: [{ status: 'OK', duration: { value: 300 }, duration_in_traffic: { value: 600 } }] }],
-          }),
-        } as unknown as Response;
-      }
-      return { ok: true, json: async () => ({}) } as unknown as Response;
-    });
-    vi.stubGlobal('fetch', fetchMock);
-
-    const { runTrafficCollection } = (await import(
-      '../functions/src/trafficSchedulerCore.js'
-    )) as CoreModule;
-
-    const result = await runTrafficCollection({ googleApiKey: 'google-key', enableWebcam: false });
-
-    expect(result.skipped).toBeUndefined();
-    expect(result.collected).toBeGreaterThan(0);
-    const saved = adminState.savedCurrent as Array<{ source?: string }>;
-    expect(saved.every((s) => s.source === 'google-maps')).toBe(true);
-    // Preflight call + one call per segment per crossing — never falls back to webcam.
-    expect(fetchMock.mock.calls.filter((c) => String(c[0]).includes('maps.googleapis.com')).length).toBeGreaterThan(1);
-  });
-
-  /**
-   * Run 36768407121 (2026-09-30): the preflight logged `google-routes preflight
-   * failed (auth)` and nothing else, so the log could not tell a Routes API
-   * that is not enabled on the key's project from a revoked key. The warning
-   * now carries the adapter message next to the class.
-   */
-  it('names the provider error, not only its class, when a preflight disables a provider', async () => {
-    const fetchMock = vi.fn(async (url: unknown) => {
-      const u = String(url);
-      if (u.includes('routes.googleapis.com')) {
-        return {
-          ok: false,
-          status: 403,
-          text: async () => JSON.stringify({
-            error: {
-              code: 403,
-              message: 'Routes API has not been used in project 123 before or it is disabled.',
-              status: 'PERMISSION_DENIED',
-            },
-          }),
-        } as unknown as Response;
-      }
-      if (u.includes('maps.googleapis.com')) {
-        return {
-          ok: true,
-          json: async () => ({
-            status: 'REQUEST_DENIED',
-            error_message: 'You’re calling a legacy API, which is not enabled for your project.',
-          }),
-        } as unknown as Response;
-      }
-      return { ok: true, json: async () => ({}) } as unknown as Response;
-    });
-    vi.stubGlobal('fetch', fetchMock);
-
-    const { runTrafficCollection } = (await import(
-      '../functions/src/trafficSchedulerCore.js'
-    )) as CoreModule;
-
     const result = await runTrafficCollection({
-      googleApiKey: 'google-key',
-      googleRoutesApiKey: 'google-key',
-      enableWebcam: false,
+      googleApiKey: 'legacy-key',
+      googleRoutesApiKey: 'routes-key',
+      enableWebcam,
+    });
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    if (enableWebcam) {
+      expect(result).toMatchObject({ collected: 1, source: 'webcam-only' });
+      expect(adminState.savedCurrent.every((crossing) => crossing.source === 'webcam')).toBe(true);
+    } else {
+      expect(result).toEqual({ collected: 0, errors: 0, skipped: 'no-provider' });
+      expect(adminState.savedCurrent).toHaveLength(0);
+    }
+  });
+
+  it('keeps the provider error and class in preflight warnings', async () => {
+    const fetchMock = vi.fn(async (_url: unknown) => new Response('Directions access disabled', { status: 403 }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const { runTrafficCollection } = (await import(
+      '../functions/src/trafficSchedulerCore.js'
+    )) as CoreModule;
+    const result = await runTrafficCollection({
+      mapboxAccessToken: 'mapbox-test-token',
+      googleApiKey: 'legacy-key',
+      googleRoutesApiKey: 'routes-key',
     });
 
     expect(result).toEqual({ collected: 0, errors: 0, skipped: 'traffic-provider-mesh-exhausted' });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('api.mapbox.com');
     const warnings = vi.mocked(console.warn).mock.calls.map((call) => String(call[0]));
-    const routes = warnings.find((line) => line.startsWith('🛑 google-routes preflight failed'));
-    const legacy = warnings.find((line) => line.startsWith('🛑 google-maps preflight failed'));
-    expect(routes).toContain('(auth)');
-    expect(routes).toContain('HTTP 403');
-    expect(routes).toContain('Routes API has not been used in project 123');
-    expect(legacy).toContain('(auth)');
-    expect(legacy).toContain('legacy API, which is not enabled for your project');
-    expect(warnings.join('\n')).not.toContain('google-key');
+    const warning = warnings.find((line) => line.startsWith('🛑 mapbox preflight failed'));
+    expect(warning).toContain('(auth)');
+    expect(warning).toContain('HTTP 403: Directions access disabled');
+    expect(warnings.join('\n')).not.toContain('mapbox-test-token');
   });
 });

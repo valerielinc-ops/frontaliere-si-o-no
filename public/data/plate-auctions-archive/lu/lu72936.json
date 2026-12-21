@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "lu-car-long-format-72936",
+      "sourceKey": "LU",
+      "sourceRecordId": "car-long-format-72936",
+      "canton": "Lucerna",
+      "platePrefix": "LU",
+      "plateNumber": "72936",
+      "normalizedPlate": "LU72936",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 450,
+      "closedAt": "2026-12-21T05:36:50.691Z",
+      "officialAuctionUrl": "https://strassenverkehrsamt.lu.ch/strassenverkehr/fahrzeug/kontrollschilderboerse_wunschkontrollschild",
+      "officialDetailUrl": "https://strassenverkehrsamt.lu.ch/downloads/strassenverkehrsamt/kontrollschilder/wunschschilder.pdf",
+      "sourceFetchedAt": "2026-12-21T05:36:50.691Z",
+      "lastVerifiedAt": "2026-12-21T05:36:50.691Z",
+      "firstSeenAt": "2026-12-16T17:14:32.719Z",
+      "lastSeenAt": "2026-12-21T05:36:50.691Z",
+      "sourceCategory": "fixed-price-long-format",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "831a0927a634"
+    }
+  ]
+}

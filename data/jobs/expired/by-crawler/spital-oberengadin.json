@@ -507,7 +507,7 @@
     "slugByLocale": {
       "it": "dipl-infermieristica-professionale-hf-fh-possibile-stagione-spital-oberengadin-samedan",
       "en": "dipl-nursing-professional-hf-fh-season-possible-spital-oberengadin-samedan",
-      "de": "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan",
+      "de": "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan-0c04332c",
       "fr": "dipl-professionnels-des-soins-infirmiers-hf-fh-saison-possible-spital-oberengadin-samedan"
     },
     "sector": "Sanità / Ospedali",
@@ -538,7 +538,8 @@
       "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-26e27667",
       "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-6c3d56fd",
       "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-b111b457",
-      "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan"
+      "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan",
+      "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -562,8 +563,9 @@
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-847b0b9a",
         "dipl-nursing-professional-hf-fh-season-possible-spital-oberengadin-samedan-b767851b",
         "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan-07eda4c9",
-        "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan",
+        "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan-0c04332c",
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-b111b457",
+        "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan",
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan"
       ],
       "en": [
@@ -622,7 +624,6 @@
     "canton": "GR",
     "previousSlugCantonByLocale": {
       "it": {
-        "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan": "GR",
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-e63101e6": "GR",
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-bbfc627c": "GR",
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-628d026c": "GR",
@@ -646,7 +647,8 @@
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-c499f0a9": "GR",
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-26e27667": "GR",
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-6c3d56fd": "GR",
-        "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-b111b457": "GR"
+        "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-b111b457": "GR",
+        "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan-0c04332c": "GR"
       },
       "en": {
         "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan": "GR",
@@ -662,7 +664,8 @@
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-c499f0a9": "GR",
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-26e27667": "GR",
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-6c3d56fd": "GR",
-        "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-b111b457": "GR"
+        "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-b111b457": "GR",
+        "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan-0c04332c": "GR"
       },
       "fr": {
         "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan": "GR",
@@ -842,6 +845,9 @@
       "fr": [
         "fachfrau-fachmann-operationstechnik-saison-spital-oberengadin-samedan-9ddd7dc8",
         "fachfrau-fachmann-operationstechnik-saison-spital-oberengadin-samedan"
+      ],
+      "de": [
+        "fachfrau-fachmann-operationstechnik-saison-spital-oberengadin-samedan-9ddd7dc8"
       ]
     },
     "postalCode": "7503",
@@ -902,20 +908,30 @@
     "previousSlugs": [
       "medica-capoclinica-medico-capoclinico-di-medicina-interna-oppure-medica-capoclinica-medico-capoclinico-di-medicina",
       "oberarztin-oberarzt-innere-medizin-o-oberarztin-oberarzt-innere-medizin-i-v-spital-oberengadin-samedan",
-      "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital"
+      "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital",
+      "oberarztin-oberarzt-innere-medizin-o-oberarztin-oberarzt-innere-medizin-i-v-spital-oberengadin-samedan-ab8009c2"
     ],
     "previousSlugsByLocale": {
       "it": [
         "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital-ed0f3bec",
         "medica-capoclinica-medico-capoclinico-di-medicina-interna-oppure-medica-capoclinica-medico-capoclinico-di-medicina",
+        "oberarztin-oberarzt-innere-medizin-o-oberarztin-oberarzt-innere-medizin-i-v-spital-oberengadin-samedan-ab8009c2",
         "oberarztin-oberarzt-innere-medizin-o-oberarztin-oberarzt-innere-medizin-i-v-spital-oberengadin-samedan",
         "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital"
       ],
       "en": [
+        "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital-ed0f3bec",
+        "oberarztin-oberarzt-innere-medizin-o-oberarztin-oberarzt-innere-medizin-i-v-spital-oberengadin-samedan",
         "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital"
       ],
       "fr": [
+        "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital-ed0f3bec",
+        "oberarztin-oberarzt-innere-medizin-o-oberarztin-oberarzt-innere-medizin-i-v-spital-oberengadin-samedan",
         "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital"
+      ],
+      "de": [
+        "oberarztin-oberarzt-innere-medizin-o-oberarztin-oberarzt-innere-medizin-i-v-spital-oberengadin-samedan",
+        "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital-ed0f3bec"
       ]
     },
     "postalCode": "7503",
@@ -941,14 +957,14 @@
     "previousSlugCantonByLocale": {
       "it": {
         "medica-capoclinica-medico-capoclinico-di-medicina-interna-oppure-medica-capoclinica-medico-capoclinico-di-medicina": "GR",
-        "oberarztin-oberarzt-innere-medizin-o-oberarztin-oberarzt-innere-medizin-i-v-spital-oberengadin-samedan": "GR",
-        "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital-ed0f3bec": "GR"
+        "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital-ed0f3bec": "GR",
+        "oberarztin-oberarzt-innere-medizin-o-oberarztin-oberarzt-innere-medizin-i-v-spital-oberengadin-samedan-ab8009c2": "GR"
       },
       "en": {
-        "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital": "GR"
+        "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital-ed0f3bec": "GR"
       },
       "fr": {
-        "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital": "GR"
+        "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital-ed0f3bec": "GR"
       },
       "de": {
         "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital-ed0f3bec": "GR"
@@ -1100,6 +1116,9 @@
       ],
       "fr": [
         "chefarztin-chefarzt-medizin-mitglied-der-geschaftsleitung-spital-oberengadin-samedan"
+      ],
+      "de": [
+        "chefarztin-chefarzt-medizin-mitglied-der-geschaftsleitung-spital-oberengadin-samedan-94b76b92"
       ]
     },
     "postalCode": "7503",
@@ -1179,6 +1198,9 @@
       ],
       "fr": [
         "wintersaison-dipl-expertin-experte-nds-notfallpflege-oder-dipl-pflegefachperson-mit"
+      ],
+      "de": [
+        "wintersaison-dipl-expertin-experte-nds-notfallpflege-oder-dipl-pflegefachperson-mit-cec72899"
       ]
     },
     "postalCode": "7503",
@@ -1246,7 +1268,14 @@
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-7136bdc0"
       ],
       "de": [
+        "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-7136bdc0",
         "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan"
+      ],
+      "en": [
+        "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-7136bdc0"
+      ],
+      "fr": [
+        "dipl-pflegefachfrau-mann-hf-fh-spital-oberengadin-samedan-7136bdc0"
       ]
     },
     "postalCode": "7503",

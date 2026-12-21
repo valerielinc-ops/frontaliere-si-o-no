@@ -656,6 +656,7 @@ describe('border-live-data-watchdog.yml — state carry outside git (issue #7376
       '/scripts/lib/fetch-with-ref-timeout.mjs',
       '/scripts/lib/remote-config-template-url.mjs',
       '/scripts/lib/configure-main-push-auth.sh',
+      '/scripts/lib/clear-checkout-git-credentials.sh',
       '/scripts/lib/git-fetch-target.mjs',
       '/scripts/lib/git-push-rejection.sh',
       '/scripts/lib/git-push-with-retry.sh',
@@ -671,5 +672,14 @@ describe('border-live-data-watchdog.yml — state carry outside git (issue #7376
       '/scripts/lib/tiChCookieJar.mjs',
       '/scripts/lib/transient-fetch.mjs',
     ]);
+  });
+
+  it('uses the failed webcam URL in issue guidance instead of naming a fixed host', () => {
+    const health = readFileSync(resolve(process.cwd(), 'scripts/check-border-data-health.mjs'), 'utf8');
+    expect(YML).toContain('${HEALTH_SUMMARY}');
+    expect(YML).toContain('inspect the exact URL and reason in the health report above');
+    expect(YML).toContain('update its matching \\`webcams[].imageUrl\\` in \\`data/borderCrossings.ts\\`');
+    expect(YML).not.toMatch(/www4\.ti\.ch/);
+    expect(health).toContain('lines.push(`❌ WEBCAM BROKEN: ${url} (${verdict.reason})');
   });
 });

@@ -1443,7 +1443,8 @@
       ],
       "fr": [
         "physiotherapeut-in-gesucht-5312-dottingen-physioswiss-ch"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -3367,10 +3368,12 @@
       ],
       "de": [
         "sport-physiotherapeut-in-50-100-in-hongg-physio-swiss-zurich-8722a32c",
+        "sport-physiotherapeut-in-50-100-in-hongg-8049-zurich-physioswiss-ch-ad9c4df7",
         "sport-physiotherapeut-in-50-100-in-hongg-physio-swiss-zurich"
       ],
       "fr": [
-        "sport-physiotherapeut-in-50-100-in-hongg-8049-zurich-physioswiss-ch"
+        "sport-physiotherapeut-in-50-100-in-hongg-8049-zurich-physioswiss-ch",
+        "sport-physiotherapeut-in-50-100-in-hongg-physio-swiss-zurich-8722a32c"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -7744,7 +7747,8 @@
       ],
       "de": [
         "dipl-physiotherapeut-in-40-100-angestellt-o-selbststandig-umsatzbeteiligung-physio-swiss-sins",
-        "physiotherapeute-diplome-e-40-100-salarie-e-ou-independant-e-participation-au-chiffre-d-affaires-physio-swiss-sins"
+        "physiotherapeute-diplome-e-40-100-salarie-e-ou-independant-e-participation-au-chiffre-d-affaires-physio-swiss-sins",
+        "dipl-physiotherapeut-in-40-100-angestellt-oder-selbststandig-umsatzbeteiligung-fadad396"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -10160,35 +10164,38 @@
     },
     "sector": "Altro",
     "expiredAt": "2026-11-26T10:03:39.022Z",
-    "previousSlugs": [
-      "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel",
-      "dipl-physiotherapeut-in-40-60-in-basel-4052-basel-physioswiss-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "dipl-physiotherapeut-in-40-60-in-basel-4052-basel-physioswiss-ch-76616d2c",
+        "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel-f8ca9e59",
         "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel",
         "dipl-physiotherapeut-in-40-60-in-basel-4052-basel-physioswiss-ch"
       ],
       "en": [
-        "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel",
-        "dipl-physiotherapeut-in-40-60-in-basel-4052-basel-physioswiss-ch"
+        "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel-f8ca9e59",
+        "dipl-physiotherapeut-in-40-60-in-basel-4052-basel-physioswiss-ch",
+        "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel"
       ],
       "fr": [
+        "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel-f8ca9e59",
+        "dipl-physiotherapeut-in-40-60-in-basel-4052-basel-physioswiss-ch",
+        "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel"
+      ],
+      "de": [
         "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel",
-        "dipl-physiotherapeut-in-40-60-in-basel-4052-basel-physioswiss-ch"
+        "dipl-physiotherapeut-in-40-60-in-basel-4052-basel-physioswiss-ch-76616d2c"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel": "BS",
-        "dipl-physiotherapeut-in-40-60-in-basel-4052-basel-physioswiss-ch-76616d2c": "BS"
+        "dipl-physiotherapeut-in-40-60-in-basel-4052-basel-physioswiss-ch-76616d2c": "BS",
+        "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel-f8ca9e59": "BS"
       },
       "en": {
-        "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel": "BS"
+        "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel-f8ca9e59": "BS"
       },
       "fr": {
-        "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel": "BS"
+        "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel-f8ca9e59": "BS"
       },
       "de": {
         "dipl-physiotherapeut-in-40-60-in-basel-4052-basel-physioswiss-ch-76616d2c": "BS"
@@ -10201,7 +10208,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://physioswiss.ch/stelleninserate/159322/dipl-physiotherapeutin-40-60-in-basel",
-    "firstSeenAt": "2026-10-29T14:41:46.543Z"
+    "firstSeenAt": "2026-10-29T14:41:46.543Z",
+    "previousSlugs": [
+      "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel",
+      "dipl-physiotherapeut-in-40-60-in-basel-4052-basel-physioswiss-ch",
+      "dipl-physiotherapeut-in-40-60-in-basel-physio-swiss-basel-f8ca9e59"
+    ]
   },
   {
     "id": "physioswiss-5b31d6244d09",
@@ -15185,28 +15197,36 @@
     "sector": "Altro",
     "expiredAt": "2026-11-18T09:57:34.190Z",
     "previousSlugs": [
-      "dipl-physiotherapeut-in-fh-hf-30-100-per-moderne-praxis-in-amriswil-gesucht-physio-swiss-amriswil",
       "fisioterapista-diplomato-sup-sup-30-100-per-ambulatorio-moderno-ad-amriswil-physio-swiss-amriswil",
       "dipl-physiotherapist-fh-hf-30-100-wanted-for-modern-practice-in-amriswil-physio-swiss-amriswil",
       "physiotherapeute-diplome-e-hes-hf-30-100-recherche-e-pour-un-cabinet-moderne-a-amriswil-physio-swiss-amriswil",
-      "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil"
+      "dipl-physiotherapeut-in-fh-hf-30-100-per-moderne-praxis-in-amriswil-gesucht-physio-swiss-amriswil",
+      "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil",
+      "dipl-physiotherapeut-in-fh-hf-30-100-per-moderne-praxis-in-amriswil-gesucht-physio-swiss-amriswil-a4d2e9f8"
     ],
     "previousSlugsByLocale": {
       "it": [
         "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil-d607d036",
-        "dipl-physiotherapeut-in-fh-hf-30-100-per-moderne-praxis-in-amriswil-gesucht-physio-swiss-amriswil",
+        "dipl-physiotherapeut-in-fh-hf-30-100-per-moderne-praxis-in-amriswil-gesucht-physio-swiss-amriswil-a4d2e9f8",
         "fisioterapista-diplomato-sup-sup-30-100-per-ambulatorio-moderno-ad-amriswil-physio-swiss-amriswil",
+        "dipl-physiotherapeut-in-fh-hf-30-100-per-moderne-praxis-in-amriswil-gesucht-physio-swiss-amriswil",
         "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil"
       ],
       "en": [
-        "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil",
-        "dipl-physiotherapist-fh-hf-30-100-wanted-for-modern-practice-in-amriswil-physio-swiss-amriswil"
+        "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil-d607d036",
+        "dipl-physiotherapist-fh-hf-30-100-wanted-for-modern-practice-in-amriswil-physio-swiss-amriswil",
+        "dipl-physiotherapeut-in-fh-hf-30-100-per-moderne-praxis-in-amriswil-gesucht-physio-swiss-amriswil",
+        "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil"
       ],
       "fr": [
-        "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil",
-        "physiotherapeute-diplome-e-hes-hf-30-100-recherche-e-pour-un-cabinet-moderne-a-amriswil-physio-swiss-amriswil"
+        "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil-d607d036",
+        "physiotherapeute-diplome-e-hes-hf-30-100-recherche-e-pour-un-cabinet-moderne-a-amriswil-physio-swiss-amriswil",
+        "dipl-physiotherapeut-in-fh-hf-30-100-per-moderne-praxis-in-amriswil-gesucht-physio-swiss-amriswil",
+        "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil"
       ],
       "de": [
+        "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil-d607d036",
+        "dipl-physiotherapeut-in-fh-hf-30-100-per-moderne-praxis-in-amriswil-gesucht-physio-swiss-amriswil",
         "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil"
       ]
     },
@@ -15233,20 +15253,20 @@
     "canton": "TG",
     "previousSlugCantonByLocale": {
       "it": {
-        "dipl-physiotherapeut-in-fh-hf-30-100-per-moderne-praxis-in-amriswil-gesucht-physio-swiss-amriswil": "TG",
         "fisioterapista-diplomato-sup-sup-30-100-per-ambulatorio-moderno-ad-amriswil-physio-swiss-amriswil": "TG",
-        "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil-d607d036": "TG"
+        "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil-d607d036": "TG",
+        "dipl-physiotherapeut-in-fh-hf-30-100-per-moderne-praxis-in-amriswil-gesucht-physio-swiss-amriswil-a4d2e9f8": "TG"
       },
       "en": {
-        "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil": "TG",
-        "dipl-physiotherapist-fh-hf-30-100-wanted-for-modern-practice-in-amriswil-physio-swiss-amriswil": "TG"
+        "dipl-physiotherapist-fh-hf-30-100-wanted-for-modern-practice-in-amriswil-physio-swiss-amriswil": "TG",
+        "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil-d607d036": "TG"
       },
       "de": {
         "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil-d607d036": "TG"
       },
       "fr": {
-        "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil": "TG",
-        "physiotherapeute-diplome-e-hes-hf-30-100-recherche-e-pour-un-cabinet-moderne-a-amriswil-physio-swiss-amriswil": "TG"
+        "physiotherapeute-diplome-e-hes-hf-30-100-recherche-e-pour-un-cabinet-moderne-a-amriswil-physio-swiss-amriswil": "TG",
+        "dipl-physiotherapeut-in-fh-hf-30-100-fur-moderne-praxis-in-amriswil-gesucht-8580-amriswil-d607d036": "TG"
       }
     }
   },

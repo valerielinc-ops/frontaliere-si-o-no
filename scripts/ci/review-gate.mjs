@@ -1381,6 +1381,21 @@ function bareCompanionIsReaderContext(finding, citation) {
   return mentions > 0;
 }
 
+function isDeletedDependencyContext(finding, citation, changedFiles, repositoryPaths) {
+  if (citation.line !== null || !citation.path.includes('/')) return false;
+  if (!changedFiles?.includes(citation.path) || !Array.isArray(repositoryPaths)) return false;
+  if (resolveCitedPath(citation, repositoryPaths).candidates.length !== 0) return false;
+
+  // A regression can be in a reference that survives the deletion of its
+  // dependency. The deleted path is context when the finding says so
+  // explicitly and cites no other occurrence of that path.
+  const parts = anchorText(finding.line).split('`' + citation.path + '`');
+  return parts.length === 2
+    && parts[0].search(IMPORTANT_MARKER_RE) !== -1
+    && /\bstill (?:names|references|imports)\s*$/iu.test(parts[0])
+    && /^, which (?:this|the) (?:PR|diff) (?:deletes|removes)\b/iu.test(parts[1]);
+}
+
 function findingConfirmed(
   finding,
   confirmations,
@@ -1536,6 +1551,13 @@ function findingConfirmed(
       && !changedContains(changedFiles, citation.path)
       && isIgnoredPath(citation.path);
     if (isIgnoredBareContext) return true;
+    if (approvingReview
+        && isDeletedDependencyContext(finding, citation, changedFiles, repositoryPaths)
+        && preciseCitations.length > 0
+        && preciseCitations.every((anchor) => repositoryPaths.includes(anchor.path)
+          && citationConfirmed(anchor, confirmations, finding, openFindings))) {
+      return true;
+    }
     if (isBareCompanion
         && preciseConfirmedByApprovingReview
         && resolveCitedPath(citation, repositoryPaths).status === 'resolved'

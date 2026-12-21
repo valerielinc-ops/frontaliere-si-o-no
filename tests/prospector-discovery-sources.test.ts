@@ -42,6 +42,49 @@ describe('Prospector discovery source outcomes', () => {
     expect(result).toMatchObject({ employers: [], outcome: 'unavailable', errorCode: 'http_400', pagesRead: 0 });
   });
 
+  it('drops numeric placeholders without a website and validates employer and application URLs', async () => {
+    const row = (id: string, name: string, website: string, externalUrl: string) => ({
+      id,
+      jobAdvertisement: { jobContent: { company: { name, website }, externalUrl } },
+    });
+    const result = await fetchSecoEmployers({
+      cantons: ['TI'],
+      fetchImpl: async (url) => response(String(url), 200, JSON.stringify([
+        row('a', '1234', 'http://192.0.2.1', 'https://apply.refline.ch/321/jobs'),
+        row('b', '5432', 'example.test', 'mailto:office@example.test'),
+        row('c', 'Example AG', 'https://localhost', 'https://apply.refline.ch/123/jobs?attempt=foo'),
+      ])),
+      lookupImpl,
+      sleepImpl,
+    });
+    expect(result.employers).toMatchObject([
+      { name: '5432', website: 'https://example.test/', applyHosts: [] },
+      { name: 'Example AG', applyHosts: ['apply.refline.ch'], applyTenantPaths: ['apply.refline.ch/123'] },
+    ]);
+    expect(result.employers[1].website).toBeUndefined();
+  });
+
+  it('separates canonical ATS tenants and classifies PDF-only evidence as a signal', async () => {
+    const result = await careerPagesOnIndexPage('test', 0, {
+      fetchImpl: async (url) => response(String(url), 200, [
+        'https://apply.refline.ch/123/jobs/opening?tracking=foo',
+        'https://apply.refline.ch/456/jobs/opening',
+        'https://apply.refline.ch/jobs/opening',
+        'https://directory.test/careers.pdf?tracking=foo',
+        'https://company.test/careers.pdf',
+        'https://company.test/careers/jobs',
+      ].map((value) => JSON.stringify({ url: value })).join('\n')),
+      lookupImpl,
+      sleepImpl,
+    });
+    expect(result.employers).toEqual([
+      { host: 'refline.ch', tenantHost: 'apply.refline.ch/123', url: 'https://apply.refline.ch/123/' },
+      { host: 'refline.ch', tenantHost: 'apply.refline.ch/456', url: 'https://apply.refline.ch/456/' },
+      { host: 'directory.test', tenantHost: '', documentUrl: 'https://directory.test/careers.pdf' },
+      { host: 'company.test', url: 'https://company.test/careers/jobs' },
+    ]);
+  });
+
   it('retains SECO results while marking a later page failure as partial', async () => {
     let pageCalls = 0;
     const row = {
@@ -334,6 +377,29 @@ describe('Prospector discovery source outcomes', () => {
     expect(result.businesses).toHaveLength(1);
   });
 
+  it('discovers all website tags, deduplicates domains and rejects directory URLs', async () => {
+    let requestBody = '';
+    const result = await fetchOsmBusinesses('TI', {
+      fetchImpl: async (url, init) => {
+        requestBody = decodeURIComponent(String(init?.body || ''));
+        return response(String(url), 200, JSON.stringify({ elements: [
+          { tags: { name: 'Alpha', website: 'https://alpha.ch', url: 'https://jobs.ch' } },
+          { tags: { name: 'Beta', 'contact:website': 'https://beta.ch' } },
+          { tags: { name: 'Gamma', url: 'https://gamma.ch' } },
+          { tags: { name: 'Duplicate', url: 'https://gamma.ch' } },
+          { tags: { name: 'Directory', url: 'https://jobs.ch' } },
+        ] }));
+      },
+      lookupImpl,
+      sleepImpl,
+    });
+    expect(requestBody).toContain('["website"]');
+    expect(requestBody).toContain('["contact:website"]');
+    expect(requestBody).toContain('["url"]');
+    expect(result.businesses.map((business) => business.domain)).toEqual(['alpha.ch', 'beta.ch', 'gamma.ch']);
+    expect(result.outcome).toBe('complete');
+  });
+
   it('does not query generic man_made features that include non-employers such as masts', async () => {
     let requestBody = '';
     await fetchOsmBusinesses('TI', {
@@ -346,6 +412,25 @@ describe('Prospector discovery source outcomes', () => {
     });
 
     expect(decodeURIComponent(requestBody)).not.toContain('man_made');
+  });
+
+  it('filters infrastructure before dedup and accepts a bare URL after blank primary tags', async () => {
+    const result = await fetchOsmBusinesses('TI', {
+      fetchImpl: async (url) => response(String(url), 200, JSON.stringify({ elements: [
+        { tags: { name: 'Parking', website: 'venue.ch', amenity: 'parking' } },
+        { tags: { name: 'Viewpoint', website: 'view.ch', tourism: 'viewpoint' } },
+        { tags: { name: 'Tower', website: 'tower.ch', man_made: 'communications_tower' } },
+        { tags: { name: 'Memorial', website: 'memorial.ch', historic: 'memorial' } },
+        { tags: { name: 'Museum', website: ' ', 'contact:website': ' ', url: 'venue.ch', historic: 'monument', tourism: 'museum' } },
+        { tags: { name: 'Cafe', website: 'cafe.ch', amenity: 'shelter;cafe' } },
+        { tags: { name: 'Email', url: 'mailto:office@example.test' } },
+        { tags: { name: 'IP', website: 'http://192.0.2.1' } },
+        { tags: { name: 'No suffix', website: 'https://localhost' } },
+      ] })),
+      lookupImpl,
+      sleepImpl,
+    });
+    expect(result.businesses.map((business) => business.domain)).toEqual(['venue.ch', 'cafe.ch']);
   });
 
   it('marks an Overpass response at its output cap as partial', async () => {

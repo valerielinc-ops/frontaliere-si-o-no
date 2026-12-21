@@ -646,6 +646,34 @@ const COMPANY_JOB_PAYLOAD_CAP = JOBLIST_AD_EVERY_N * JOBLIST_AD_MAX_PER_LIST + 1
 export const JOB_SEO_LOCALES = ACTIVE_JOB_PAGE_LOCALES;
 
 type JobSeoLocale = (typeof JOB_SEO_LOCALES)[number];
+const localePrefix: Record<'it' | 'en' | 'de' | 'fr', string> = {
+ it: '',
+ en: '/en',
+ de: '/de',
+ fr: '/fr',
+ };
+
+type FastLaneHub = { path: string; canton: string; locale: CantonLocale };
+
+export function planFastLaneHubUpdates(
+ jobs: readonly { canton?: string; location?: string }[],
+ retryHubs: readonly FastLaneHub[] = [],
+): FastLaneHub[] {
+ const affectedCantons = new Set(jobs.map((job) => sharedResolveJobCanton(job)));
+ if (jobs.length > 0) affectedCantons.add(CANTON_AGGREGATE_KEY);
+ const retryPaths = new Set(retryHubs.map(({ path }) => path));
+ const hubCantons = new Set([...affectedCantons, ...retryHubs.map(({ canton }) => canton)]);
+ const updates: FastLaneHub[] = [];
+ for (const canton of hubCantons) {
+  for (const locale of JOB_SEO_LOCALES) {
+   const section = sharedResolveCantonSection(locale, canton);
+   const path = `${localePrefix[locale]}/${section}/`;
+   if (affectedCantons.has(canton) || retryPaths.has(path)) updates.push({ canton, locale, path });
+  }
+ }
+ return updates;
+}
+
 type JobRouteTracking = Record<string, Partial<Record<JobSeoLocale, string>>>;
 type NormalizedListingRecord = JobInput & Record<string, unknown> & {
  id: string;
@@ -2417,7 +2445,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    return parsed as CantonSlugFile;
  })();
  const ALL_CANTON_CODES: readonly string[] = Object.freeze(Object.keys(cantonSlugFile.cantons).sort());
- const AGGREGATE_KEY = '_AGGREGATE_';
+ const AGGREGATE_KEY = CANTON_AGGREGATE_KEY;
 
  /** Canton URL groups eligible for the legacy sourced real-data section.
   * Regional guidance replaces that section for GR/GE/VD/NE. */
@@ -3096,12 +3124,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  function buildCantonAwareSection(locale: CantonLocale, cantonCode: string): string {
    return sharedResolveCantonSection(locale, cantonCode);
  }
- const localePrefix: Record<'it' | 'en' | 'de' | 'fr', string> = {
- it: '',
- en: '/en',
- de: '/de',
- fr: '/fr',
- };
  const localeOg: Record<'it' | 'en' | 'de' | 'fr', string> = {
  it: 'it_CH',
  en: 'en_US',
@@ -6105,45 +6127,33 @@ ${staticAnalyticsHtml}
    if (paths.size === 0 && newJobBlocks.length === 0) return [];
    return [{ id: stableJobId(job), ...(itUrl ? { loc: itUrl, urlEntry } : {}), cantonSlug, variants, newJobBlocks }];
   });
-  const affectedCantons = new Set<string>([
-   ...activeJobsToRender.map((job) => sharedResolveJobCanton(job as { canton?: string; location?: string })),
-   ...(activeJobsToRender.length > 0 ? [AGGREGATE_KEY] : []),
-  ]);
-  const retryHubs = options.fastLaneRetryHubs ?? [];
-  const retryPaths = new Set(retryHubs.map(({ path }) => path));
-  const hubCantons = new Set([...affectedCantons, ...retryHubs.map(({ canton }) => canton)]);
   const tiHubBlocks = getTiHubLatestJobsBlocks();
   const fastLaneHubUpdates: Array<Record<string, unknown>> = [];
-  for (const canton of hubCantons) {
-   for (const locale of localeList) {
-    const section = buildCantonAwareSection(locale, canton);
-    const path = withSlash(`${localePrefix[locale]}/${section}`.replace(/\/+/g, '/'));
-    if (!affectedCantons.has(canton) && !retryPaths.has(path)) continue;
-    if (canton === 'TI') {
-     const block = tiHubBlocks?.[locale];
-     if (typeof block !== 'string') throw new Error(`[jobs-seo-pages] missing Ticino hub block for ${locale}`);
-     fastLaneHubUpdates.push({ kind: 'ticino', canton, locale, path, block });
-     continue;
-    }
-    const display = getCantonDisplayLabel(canton, locale);
-    const cantonInventory = selectJobBoardInventory(validJobs, canton);
-    const visibleIds = fastLaneVisibleIdsByLocale?.get(locale);
-    const linkable = pickHubLatestJobs(
-     visibleIds
-      ? filterFastLaneHubInventory(cantonInventory, visibleIds)
-      : cantonInventory,
-     TI_HUB_LATEST_JOBS_LIMIT,
-     (job) => activeCanonicalJobHref(job, locale),
-    );
-    const grid = renderCantonJobListingGrid({
-     locale,
-     canton,
-     display,
-     jobs: linkable as Array<{ job: JobCardJob; href: string }>,
-     adExperimentActive: STATIC_INFEED_AD_EXPERIMENT_ACTIVE,
-    });
-    fastLaneHubUpdates.push({ kind: 'canton-list', canton, locale, path, grid });
+  for (const { canton, locale, path } of planFastLaneHubUpdates(activeJobsToRender, options.fastLaneRetryHubs)) {
+   if (canton === 'TI') {
+    const block = tiHubBlocks?.[locale];
+    if (typeof block !== 'string') throw new Error(`[jobs-seo-pages] missing Ticino hub block for ${locale}`);
+    fastLaneHubUpdates.push({ kind: 'ticino', canton, locale, path, block });
+    continue;
    }
+   const display = getCantonDisplayLabel(canton, locale);
+   const cantonInventory = selectJobBoardInventory(validJobs, canton);
+   const visibleIds = fastLaneVisibleIdsByLocale?.get(locale);
+   const linkable = pickHubLatestJobs(
+    visibleIds
+     ? filterFastLaneHubInventory(cantonInventory, visibleIds)
+     : cantonInventory,
+    TI_HUB_LATEST_JOBS_LIMIT,
+    (job) => activeCanonicalJobHref(job, locale),
+   );
+   const grid = renderCantonJobListingGrid({
+    locale,
+    canton,
+    display,
+    jobs: linkable as Array<{ job: JobCardJob; href: string }>,
+    adExperimentActive: STATIC_INFEED_AD_EXPERIMENT_ACTIVE,
+   });
+   fastLaneHubUpdates.push({ kind: 'canton-list', canton, locale, path, grid });
   }
   fs.writeFileSync(options.fastLaneResultFile, JSON.stringify({
    schema: 'jobs-fast-render/v1',
@@ -15869,12 +15879,13 @@ ${staticAnalyticsHtml}
  for (const slug of expiredSlugs) {
   const scopedRoutes = expiredArchiveOwners.pathScopedRoutes(slug);
   if (scopedRoutes.length === 0) {
-   const owner = expiredBySlug.get(slug) ?? archiveOverflow.get(slug);
+   // Keep overflow payloads on disk until their individual render slot.
+   const owner = expiredBySlug.get(slug);
    expiredSweepTasks.push({
     slug,
     owner,
     pathScoped: false,
-    blocked: !owner && expiredArchiveOwners.hasClaim(slug),
+    blocked: !owner && !archiveOverflow.has(slug) && expiredArchiveOwners.hasClaim(slug),
    });
    continue;
   }
@@ -16075,7 +16086,9 @@ ${staticAnalyticsHtml}
   await drainExpiredSweepSlot(expiredSlugIndex);
   continue;
  }
- const expiredRouteOwner = sweepTask.owner;
+ const expiredRouteOwner = sweepTask.owner ?? (sweepTask.pathScoped ? undefined : archiveOverflow.get(slug));
+ // The task queue has no further readers of this payload after dispatch.
+ sweepTask.owner = undefined;
  const trackedPaths = tracking[slug];
  const routeAwarePaths = sweepTask.routePaths ? { ...sweepTask.routePaths } : { ...trackedPaths };
  for (const locale of localeList) {

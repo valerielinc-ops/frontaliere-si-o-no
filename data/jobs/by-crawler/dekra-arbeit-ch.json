@@ -1,16 +1,16 @@
 {
   "crawlerKey": "dekra-arbeit-ch",
-  "assembledAt": "2026-12-20T23:04:46.170Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T09:32:24.664Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "dekra-arbeit-ch-b7ec4c4549c1",
-      "slug": "dachspengler-m-w-d-domat-ems-graubunden-dekra-arbeit-ch-ch",
+      "slug": "m-f-d-dekra-arbeit-schweiz-ag-domat-ems-graubunden",
       "slugByLocale": {
         "de": "dachspengler-m-w-d-domat-ems-graubunden-dekra-arbeit-ch-ch",
-        "it": "dachspengler-m-w-d-domat-ems-graubunden-dekra-arbeit-ch-ch",
-        "en": "dachspengler-m-w-d-domat-ems-graubunden-dekra-arbeit-ch-ch",
-        "fr": "dachspengler-m-w-d-domat-ems-graubunden-dekra-arbeit-ch-ch"
+        "it": "m-f-d-dekra-arbeit-schweiz-ag-domat-ems-graubunden",
+        "en": "m-f-d-dekra-arbeit-schweiz-ag-domat-ems",
+        "fr": "h-f-d-dekra-arbeit-schweiz-ag-domat-ems-graubunden"
       },
       "company": "DEKRA Arbeit Schweiz AG",
       "companyKey": "dekra-arbeit-ch",
@@ -34,7 +34,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/dachspengler-job-in-domat-ems/1972d39b-14cb-4aa2-8dcd-643bd8476ceb?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:03:35.801Z",
+      "crawledAt": "2026-12-21T09:31:42.648Z",
       "addressLocality": "Domat/Ems",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -53,9 +53,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/dachspengler-job-in-domat-ems/1972d39b-14cb-4aa2-8dcd-643bd8476ceb?origin=%2fstellenmarkt",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -70,18 +68,34 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:03:35.801Z",
+      "validThrough": "2027-03-09T09:31:42.648Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:03:35.801Z"
+      "firstSeenAt": "2026-12-20T23:03:35.801Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachspengler-m-w-d-domat-ems-graubunden-dekra-arbeit-ch-ch"
+        ],
+        "en": [
+          "dachspengler-m-w-d-domat-ems-graubunden-dekra-arbeit-ch-ch"
+        ],
+        "fr": [
+          "dachspengler-m-w-d-domat-ems-graubunden-dekra-arbeit-ch-ch",
+          "h-f-d-dekra-arbeit-schweiz-ag-domat-ems"
+        ]
+      },
+      "previousSlugs": [
+        "dachspengler-m-w-d-domat-ems-graubunden-dekra-arbeit-ch-ch",
+        "h-f-d-dekra-arbeit-schweiz-ag-domat-ems"
+      ]
     },
     {
       "id": "dekra-arbeit-ch-1de849852abe",
-      "slug": "mitarbeit-gartenunterhalt-m-w-d-dekra-arbeit-schweiz-ag-oberriet",
+      "slug": "cooperazione-con-la-manutenzione-del-giardino-m-f-d-dekra-arbeit-schweiz-ag-oberriet-sankt-gallen",
       "slugByLocale": {
         "de": "mitarbeit-gartenunterhalt-m-w-d-oberriet-sankt-gallen-dekra-arbeit-ch-ch",
-        "it": "mitarbeit-gartenunterhalt-m-w-d-dekra-arbeit-schweiz-ag-oberriet",
-        "en": "mitarbeit-gartenunterhalt-m-w-d-dekra-arbeit-schweiz-ag-oberriet",
-        "fr": "mitarbeit-gartenunterhalt-m-w-d-dekra-arbeit-schweiz-ag-oberriet"
+        "it": "cooperazione-con-la-manutenzione-del-giardino-m-f-d-dekra-arbeit-schweiz-ag-oberriet-sankt-gallen",
+        "en": "cooperation-with-garden-maintenance-m-f-d-dekra-arbeit-schweiz-ag-oberriet-sankt-gallen",
+        "fr": "cooperation-avec-l-entretien-du-jardin-h-f-d-dekra-arbeit-schweiz-ag-oberriet-sankt-gallen"
       },
       "company": "DEKRA Arbeit Schweiz AG",
       "companyKey": "dekra-arbeit-ch",
@@ -105,7 +119,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/mitarbeit-gartenunterhalt-job-in-oberriet/1662bd08-6ef0-46ed-9b40-8eeefad2f710?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:03:35.800Z",
+      "crawledAt": "2026-12-21T09:31:42.648Z",
       "addressLocality": "Oberriet",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -124,16 +138,22 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/mitarbeit-gartenunterhalt-job-in-oberriet/1662bd08-6ef0-46ed-9b40-8eeefad2f710?origin=%2fstellenmarkt",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeit-gartenunterhalt-m-w-d-oberriet-sankt-gallen-dekra-arbeit-ch-ch"
+          "mitarbeit-gartenunterhalt-m-w-d-oberriet-sankt-gallen-dekra-arbeit-ch-ch",
+          "mitarbeit-gartenunterhalt-m-w-d-dekra-arbeit-schweiz-ag-oberriet"
+        ],
+        "en": [
+          "mitarbeit-gartenunterhalt-m-w-d-dekra-arbeit-schweiz-ag-oberriet"
+        ],
+        "fr": [
+          "mitarbeit-gartenunterhalt-m-w-d-dekra-arbeit-schweiz-ag-oberriet"
         ]
       },
       "previousSlugs": [
-        "mitarbeit-gartenunterhalt-m-w-d-oberriet-sankt-gallen-dekra-arbeit-ch-ch"
+        "mitarbeit-gartenunterhalt-m-w-d-oberriet-sankt-gallen-dekra-arbeit-ch-ch",
+        "mitarbeit-gartenunterhalt-m-w-d-dekra-arbeit-schweiz-ag-oberriet"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -149,18 +169,18 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:03:35.800Z",
+      "validThrough": "2027-03-19T09:31:42.648Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-20T23:03:35.800Z"
     },
     {
       "id": "dekra-arbeit-ch-5b497ad2b51e",
-      "slug": "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-dekra-arbeit-schweiz-ag-grabs",
+      "slug": "installatore-di-impianti-di-riscaldamento-afc-impianti-sanitari-e-riscaldamento-100-m-f-d-dekra-arbeit-schweiz-ag-grabs",
       "slugByLocale": {
         "de": "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-grabs-sankt-gallen-dekra-arbeit-ch-ch",
-        "it": "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-dekra-arbeit-schweiz-ag-grabs",
-        "en": "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-dekra-arbeit-schweiz-ag-grabs",
-        "fr": "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-dekra-arbeit-schweiz-ag-grabs"
+        "it": "installatore-di-impianti-di-riscaldamento-afc-impianti-sanitari-e-riscaldamento-100-m-f-d-dekra-arbeit-schweiz-ag-grabs",
+        "en": "heating-installer-efz-sanitary-heating-100-m-f-d-dekra-arbeit-schweiz-ag-grabs-sankt-gallen",
+        "fr": "installation-de-chauffage-efz-sanitaire-et-chauffage-100-h-f-d-dekra-arbeit-schweiz-ag-grabs-sankt-gallen"
       },
       "company": "DEKRA Arbeit Schweiz AG",
       "companyKey": "dekra-arbeit-ch",
@@ -184,7 +204,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/heizungsinstallateur-efz-%e2%80%93-sanitaer-heizung-100-prozent--job-in-grabs/13e96cbc-1622-4d70-84b8-7532bd9daad3?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:03:35.798Z",
+      "crawledAt": "2026-12-21T09:31:42.646Z",
       "addressLocality": "Grabs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -203,16 +223,22 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/heizungsinstallateur-efz-%e2%80%93-sanitaer-heizung-100-prozent--job-in-grabs/13e96cbc-1622-4d70-84b8-7532bd9daad3?origin=%2fstellenmarkt",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-grabs-sankt-gallen-dekra-arbeit-ch-ch"
+          "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-grabs-sankt-gallen-dekra-arbeit-ch-ch",
+          "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-dekra-arbeit-schweiz-ag-grabs"
+        ],
+        "en": [
+          "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-dekra-arbeit-schweiz-ag-grabs"
+        ],
+        "fr": [
+          "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-dekra-arbeit-schweiz-ag-grabs"
         ]
       },
       "previousSlugs": [
-        "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-grabs-sankt-gallen-dekra-arbeit-ch-ch"
+        "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-grabs-sankt-gallen-dekra-arbeit-ch-ch",
+        "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-dekra-arbeit-schweiz-ag-grabs"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -228,18 +254,18 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:03:35.798Z",
+      "validThrough": "2027-03-08T09:31:42.646Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-20T23:03:35.798Z"
     },
     {
       "id": "dekra-arbeit-ch-462c9d1cfad5",
-      "slug": "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans",
+      "slug": "meccanico-operativo-m-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen",
       "slugByLocale": {
         "de": "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch",
-        "it": "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans",
-        "en": "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans",
-        "fr": "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans"
+        "it": "meccanico-operativo-m-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen",
+        "en": "operational-mechanic-m-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen",
+        "fr": "mecanicien-operationnel-h-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen"
       },
       "company": "DEKRA Arbeit Schweiz AG",
       "companyKey": "dekra-arbeit-ch",
@@ -263,7 +289,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/betriebsmechaniker100-prozent--job-in-sargans/0e2edffd-7c0b-4759-a229-98c8f7715bdd?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:03:35.796Z",
+      "crawledAt": "2026-12-21T09:31:42.645Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -282,16 +308,22 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/betriebsmechaniker100-prozent--job-in-sargans/0e2edffd-7c0b-4759-a229-98c8f7715bdd?origin=%2fstellenmarkt",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch"
+          "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch",
+          "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans"
+        ],
+        "en": [
+          "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans"
+        ],
+        "fr": [
+          "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans"
         ]
       },
       "previousSlugs": [
-        "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch"
+        "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch",
+        "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -307,18 +339,18 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T23:03:35.796Z",
+      "validThrough": "2027-03-06T09:31:42.645Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-20T23:03:35.796Z"
     },
     {
       "id": "dekra-arbeit-ch-363d92deaba0",
-      "slug": "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen",
+      "slug": "installatore-sanitario-m-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen",
       "slugByLocale": {
         "de": "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch",
-        "it": "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen",
-        "en": "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen",
-        "fr": "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen"
+        "it": "installatore-sanitario-m-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen",
+        "en": "sanitary-installer-m-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen",
+        "fr": "installateur-sanitaire-h-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen"
       },
       "company": "DEKRA Arbeit Schweiz AG",
       "companyKey": "dekra-arbeit-ch",
@@ -342,7 +374,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/sanitaerinstallateur-job-in-sevelen/0c75cd6d-b5ef-4da3-8bb9-2b50e0896dfe?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:03:35.794Z",
+      "crawledAt": "2026-12-21T09:31:42.644Z",
       "addressLocality": "Sevelen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -361,16 +393,22 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/sanitaerinstallateur-job-in-sevelen/0c75cd6d-b5ef-4da3-8bb9-2b50e0896dfe?origin=%2fstellenmarkt",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch"
+          "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch",
+          "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen"
+        ],
+        "en": [
+          "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen"
+        ],
+        "fr": [
+          "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch"
+        "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch",
+        "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -386,18 +424,18 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T23:03:35.794Z",
+      "validThrough": "2027-03-21T09:31:42.644Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-20T23:03:35.794Z"
     },
     {
       "id": "dekra-arbeit-ch-b1f5acbf18a8",
-      "slug": "installatore-trice-elettrico-a-come-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf",
+      "slug": "elettricista-installatore-come-tecnico-di-assistenza-m-f-d-dekra-arbeit-schweiz-ag-dubendorf-zurich",
       "slugByLocale": {
         "de": "elektroinstallateur-als-servicetechniker-m-w-d-dubendorf-zurich-dekra-arbeit-ch-ch",
-        "it": "installatore-trice-elettrico-a-come-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf",
-        "en": "elektroinstallateur-als-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf",
-        "fr": "elektroinstallateur-als-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf"
+        "it": "elettricista-installatore-come-tecnico-di-assistenza-m-f-d-dekra-arbeit-schweiz-ag-dubendorf-zurich",
+        "en": "electrical-installer-as-service-technician-m-f-d-dekra-arbeit-schweiz-ag-dubendorf-zurich",
+        "fr": "installation-electrique-en-tant-que-technicien-de-service-h-f-d-dekra-arbeit-schweiz-ag-dubendorf-zurich"
       },
       "company": "DEKRA Arbeit Schweiz AG",
       "companyKey": "dekra-arbeit-ch",
@@ -421,7 +459,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/elektroinstallateur-als-servicetechniker-job-in-duebendorf/0548f298-3153-48ad-91a4-4e6dddabb689?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:03:35.793Z",
+      "crawledAt": "2026-12-21T09:31:42.643Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -440,16 +478,23 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/elektroinstallateur-als-servicetechniker-job-in-duebendorf/0548f298-3153-48ad-91a4-4e6dddabb689?origin=%2fstellenmarkt",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-als-servicetechniker-m-w-d-dubendorf-zurich-dekra-arbeit-ch-ch"
+          "elektroinstallateur-als-servicetechniker-m-w-d-dubendorf-zurich-dekra-arbeit-ch-ch",
+          "installatore-trice-elettrico-a-come-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf"
+        ],
+        "en": [
+          "elektroinstallateur-als-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf"
+        ],
+        "fr": [
+          "elektroinstallateur-als-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-als-servicetechniker-m-w-d-dubendorf-zurich-dekra-arbeit-ch-ch"
+        "elektroinstallateur-als-servicetechniker-m-w-d-dubendorf-zurich-dekra-arbeit-ch-ch",
+        "installatore-trice-elettrico-a-come-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf",
+        "elektroinstallateur-als-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -465,18 +510,18 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:03:35.793Z",
+      "validThrough": "2027-03-08T09:31:42.643Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-20T23:03:35.793Z"
     },
     {
       "id": "dekra-arbeit-ch-7a28b91b8a9e",
-      "slug": "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch",
+      "slug": "zimmermann-m-f-d-dekra-arbeit-schweiz-ag-munchenstein",
       "slugByLocale": {
+        "it": "zimmermann-m-f-d-dekra-arbeit-schweiz-ag-munchenstein",
+        "en": "zimmermann-m-f-d-dekra-arbeit-schweiz-ag-munchenstein",
         "de": "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch",
-        "it": "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch",
-        "en": "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch",
-        "fr": "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
+        "fr": "zimmermann-h-f-d-dekra-arbeit-schweiz-ag-munchenstein"
       },
       "company": "DEKRA Arbeit Schweiz AG",
       "companyKey": "dekra-arbeit-ch",
@@ -500,7 +545,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/zimmermann-job-in-muenchenstein/046a4981-8c75-48a7-a0e4-403848348658?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:03:35.791Z",
+      "crawledAt": "2026-12-21T09:31:42.642Z",
       "addressLocality": "Münchenstein",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -519,9 +564,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/zimmermann-job-in-muenchenstein/046a4981-8c75-48a7-a0e4-403848348658?origin=%2fstellenmarkt",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -536,18 +579,32 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-13T23:03:35.791Z",
+      "validThrough": "2027-03-13T09:31:42.642Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:03:35.791Z"
+      "firstSeenAt": "2026-12-20T23:03:35.791Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
+        ],
+        "en": [
+          "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
+        ],
+        "fr": [
+          "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
+      ]
     },
     {
       "id": "dekra-arbeit-ch-adf19603f53d",
-      "slug": "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
+      "slug": "specialista-per-la-commissione-e-l-assemblea-ingegneria-meccanica-m-f-d-dekra-arbeit-schweiz-ag-buchs-sankt-gallen",
       "slugByLocale": {
         "de": "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
-        "it": "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
-        "en": "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
-        "fr": "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch"
+        "it": "specialista-per-la-commissione-e-l-assemblea-ingegneria-meccanica-m-f-d-dekra-arbeit-schweiz-ag-buchs-sankt-gallen",
+        "en": "commissioning-assembly-specialist-mechanical-engineering-m-f-d-dekra-arbeit-schweiz-ag-buchs-sankt-gallen",
+        "fr": "specialiste-de-la-mise-en-service-et-de-l-assemblage-genie-mecanique-h-f-d-dekra-arbeit-schweiz-ag-buchs-sankt-gallen"
       },
       "company": "DEKRA Arbeit Schweiz AG",
       "companyKey": "dekra-arbeit-ch",
@@ -571,7 +628,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/inbetriebnahme-montage-spezialist-maschinenbau-job-in-buchs/02f71f51-a5e8-4e81-bfa4-b370120f15c8?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:03:35.787Z",
+      "crawledAt": "2026-12-21T09:31:42.639Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -590,9 +647,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/inbetriebnahme-montage-spezialist-maschinenbau-job-in-buchs/02f71f51-a5e8-4e81-bfa4-b370120f15c8?origin=%2fstellenmarkt",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -607,9 +662,29 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T23:03:35.787Z",
+      "validThrough": "2027-03-12T09:31:42.639Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:03:35.787Z"
+      "firstSeenAt": "2026-12-20T23:03:35.787Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
+          "specialista-per-la-commissione-e-l-assemblea-ingegneria-meccanica-m-f-d-dekra-arbeit-schweiz-ag-buchs"
+        ],
+        "en": [
+          "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
+          "commissioning-assembly-specialist-mechanical-engineering-m-f-d-dekra-arbeit-schweiz-ag-buchs"
+        ],
+        "fr": [
+          "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
+          "specialiste-de-la-mise-en-service-et-de-l-assemblage-genie-mecanique-h-f-d-dekra-arbeit-schweiz-ag-buchs"
+        ]
+      },
+      "previousSlugs": [
+        "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
+        "specialista-per-la-commissione-e-l-assemblea-ingegneria-meccanica-m-f-d-dekra-arbeit-schweiz-ag-buchs",
+        "commissioning-assembly-specialist-mechanical-engineering-m-f-d-dekra-arbeit-schweiz-ag-buchs",
+        "specialiste-de-la-mise-en-service-et-de-l-assemblage-genie-mecanique-h-f-d-dekra-arbeit-schweiz-ag-buchs"
+      ]
     }
   ]
 }

@@ -27,6 +27,28 @@ describe('resolveVacancyCanton', () => {
     expect(resolve).toThrow(expect.objectContaining({ code: 'unverifiable' }));
   });
 
+  it.each([
+    ['Couvet', undefined, 'NE'],
+    ['2108 Couvet', undefined, 'NE'],
+    ['Couvet, Switzerland', undefined, 'NE'],
+    ['Couvet, VD', 2108, 'VD'],
+    ['Onnens', 1425, 'VD'],
+    ['Rickenbach', '9532', 'TG'],
+  ])('resolves %s with postal code %s to %s', (location, postalCode, expected) => {
+    expect(resolveVacancyCanton(location, { fallbackCanton: null, postalCode })).toBe(expected);
+  });
+
+  it.each([
+    ['Onnens', undefined],
+    ['Onnens', '2108'],
+    ['1425 Onnens', '1756'],
+    ['Barmelweid', '5017'],
+    ['Barmelweid', undefined],
+  ])('rejects %s with insufficient or conflicting evidence from postal code %s', (location, postalCode) => {
+    expect(() => resolveVacancyCanton(location, { fallbackCanton: null, postalCode }))
+      .toThrow(expect.objectContaining({ code: 'unverifiable' }));
+  });
+
   it('counts resolved vacancies even when all are filtered before publication', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     const batch = createVacancyLocationBatch('fixture');

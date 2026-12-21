@@ -100,7 +100,7 @@ import { dataControllerFooterLine } from '../functions/src/lib/dataControllerIde
 import {
   APPLICATION_INTENT_CONSENT_VERSION,
   APPLICATION_INTENTS_COLLECTION,
-} from '../functions/src/applicationIntentCore.js';
+} from '../functions/src/applicationIntentConstants.js';
 import {
   canUseApplicationIntentForRanking,
   isApplicationIntentAccountDeleted,

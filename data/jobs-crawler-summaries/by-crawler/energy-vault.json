@@ -1,7 +1,7 @@
 {
   "key": "energy-vault",
   "label": "Energy Vault",
-  "generatedAt": "2026-12-20T22:02:19.016Z",
+  "generatedAt": "2026-12-21T10:05:25.310Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 21773,
-  "avgDurationMs": 21773,
+  "unchangedCount": 2,
+  "durationMs": 5352,
+  "avgDurationMs": 5352,
   "durationHistory": [
-    21773
+    5352
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "energy-vault-681962a21b6a9332",
       "slug": "project-manager-sistemi-di-accumulo-a-batteria-energy-vault-switzerland-remote",
@@ -40,11 +42,11 @@
       "applyUrl": "https://jobs.lever.co/EnergyVault/c9ddb64a-da54-4fc0-a9ac-c33f8815bb1f",
       "source": "energy-vault-dedicated-crawler",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:02:07.919Z",
+      "crawledAt": "2026-12-21T10:05:20.855Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:02:07.919Z",
+      "validThrough": "2027-03-20T10:05:20.855Z",
       "firstSeenAt": "2026-12-19T22:03:22.658Z",
       "category": "engineering",
       "experienceLevel": "senior",
@@ -64,10 +66,7 @@
         "translation": 25,
         "completeness": 20
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "energy-vault-74c8bc093e0073eb",
       "slug": "project-engineer-bess-energy-vault-lugano",
@@ -84,11 +83,11 @@
       "applyUrl": "https://jobs.lever.co/EnergyVault/f218122f-1146-4ce9-b240-2b24760dbc20",
       "source": "energy-vault-dedicated-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T22:02:07.907Z",
+      "crawledAt": "2026-12-21T10:05:20.854Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:02:07.907Z",
+      "validThrough": "2027-03-20T10:05:20.854Z",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-19T22:03:22.653Z",
       "category": "engineering",
@@ -112,5 +111,5 @@
       }
     }
   ],
-  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

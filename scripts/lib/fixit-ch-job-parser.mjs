@@ -288,9 +288,10 @@ function sourcePageLocs(urlset, locale, sourceOrigin, context) {
       || url.username || url.password || !inLocale) {
       throw fixitListingFailure(`source pages partition contains a URL outside ${locale}: ${context}`, 'pages_partition', 'out_of_route');
     }
-    if (seen.has(url.href)) throw fixitListingFailure(`source pages partition duplicates a URL: ${context}`, 'pages_partition', 'duplicate_entry');
-    seen.add(url.href);
-    urls.push(url.href);
+    if (!seen.has(url.href)) {
+      seen.add(url.href);
+      urls.push(url.href);
+    }
   }
   return urls;
 }

@@ -1,11 +1,11 @@
 {
   "key": "pantr-ch",
   "label": "Pantr GmbH",
-  "generatedAt": "2026-12-20T22:05:05.589Z",
+  "generatedAt": "2026-12-21T09:11:55.381Z",
   "total": 0,
   "discovered": 60,
   "parsed": 0,
-  "lastFetchOutcome": "selector_miss",
+  "lastFetchOutcome": "source_extraction_failed",
   "fetchReceipt": {
     "specKey": "pantr-ch",
     "seedUrls": [
@@ -79,5 +79,7 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
+  "failureStage": "unknown",
+  "failureKind": "unknown",
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

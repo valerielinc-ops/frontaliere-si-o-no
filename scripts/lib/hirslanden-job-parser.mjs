@@ -31,7 +31,7 @@ import { JSDOM } from 'jsdom';
 import { slugify, stripHtml, normalizeSpace, normalizeDescriptionSpace } from './crawler-template.mjs';
 import { rescueHtmlIfChallenged, fetchHtmlViaJinaWithRetry } from './jina-proxy.mjs';
 import { isConnectionLevelFetchError, WAF_IP_BLOCK_STATUS } from './transient-fetch.mjs';
-import { inferSwissTargetCanton, isKnownSwissCity } from './target-swiss-locations.mjs';
+import { inferSwissTargetCanton, isKnownSwissCity, normalizeSwissCantonCode } from './target-swiss-locations.mjs';
 import { markLocationDerivedFromVacancyText } from './crawler-location-config.mjs';
 import { sourceLangOfBody } from './source-locale-slots.mjs';
 import { stripContactPII } from './strip-contact-pii.mjs';
@@ -121,10 +121,16 @@ export function parseLocation(raw = '') {
   if (!text) return { city: '', postalCode: '' };
   const m = text.match(/^([^,]+)(?:,\s*CH)?(?:,\s*(\d{4}))?/i);
   if (!m) return { city: text, postalCode: '' };
-  return {
-    city: normalizeSpace(m[1]),
-    postalCode: m[2] || '',
-  };
+  const rawCity = normalizeSpace(m[1]);
+  const qualifiedCity = rawCity.match(/^(.+?)\s+-\s+Kt\.\s+(.+)$/iu);
+  if (qualifiedCity) {
+    const [, locality, cantonLabel] = qualifiedCity;
+    const canton = normalizeSwissCantonCode(cantonLabel.replace(/^Basel-Land$/i, 'Basel-Landschaft'));
+    if (canton && isKnownSwissCity(locality) && inferSwissTargetCanton(locality) === canton) {
+      return { city: locality, postalCode: m[2] || '' };
+    }
+  }
+  return { city: rawCity, postalCode: m[2] || '' };
 }
 
 /** Normalize the SuccessFactors `datePosted` microdata value without using

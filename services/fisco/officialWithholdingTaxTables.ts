@@ -1,7 +1,7 @@
 import { SLUG_TABLES } from '../routeSlugs.data';
 
 export type WithholdingTableLocale = 'it' | 'en' | 'de' | 'fr';
-type WithholdingTableCode = 'A' | 'B' | 'C' | 'H' | 'R' | 'S' | 'T' | 'U';
+type WithholdingTableCode = 'A' | 'B' | 'C' | 'H' | 'R' | 'S' | 'T' | 'U' | 'W' | 'X' | 'Y' | 'Z';
 type LocalizedText = Readonly<Record<WithholdingTableLocale, string>>;
 
 type OfficialWithholdingTaxTable = {
@@ -65,18 +65,68 @@ const TAXPAYER_PROFILES = {
   },
 } satisfies Record<string, LocalizedText>;
 
-function officialTable2026(
+export type WithholdingTableYear = 2026 | 2027;
+
+export function withholdingRatesPath(year: WithholdingTableYear, locale: WithholdingTableLocale): string {
+  const slugs = SLUG_TABLES[locale];
+  const slug = year === 2027 ? slugs.withholdingRates2027 : slugs.withholdingRates;
+  return `${locale === 'it' ? '' : '/' + locale}/${slugs.fisco}/${slug}/`;
+}
+
+export const WITHHOLDING_2027_COPY = {
+  it: {
+    title: 'Tabelle ufficiali imposta alla fonte Ticino 2027',
+    description: 'PDF ufficiali Ticino dal 1° gennaio 2027: A/B/C/H, R/S/T/U e nuove tabelle W/X/Y/Z per residenti all’estero fuori dall’accordo.',
+    intro: 'I prospetti cantonali si applicano dal 1° gennaio 2027. Verifica il codice sul cedolino e consulta il diagramma del Cantone per il tuo gruppo. Tra i residenti in Italia fuori dall’accordo rientrano anche i lavoratori con rientro settimanale.',
+    diagramLabel: 'Prospetto cantonale dei regimi fiscali dal 2027',
+    yearLink: { 2026: 'Tabelle imposta alla fonte 2026', 2027: 'Tabelle imposta alla fonte 2027' },
+  },
+  en: {
+    title: 'Official Ticino Withholding Tax Tables 2027',
+    description: 'Official Ticino PDFs effective 1 January 2027: A/B/C/H, R/S/T/U and new W/X/Y/Z tables for foreign residents outside the agreement.',
+    intro: 'The cantonal tables apply from 1 January 2027. Check the code on your payslip and consult the canton’s chart for your group. Workers who return to Italy weekly also fall outside the agreement.',
+    diagramLabel: 'Cantonal chart of tax regimes from 2027',
+    yearLink: { 2026: '2026 withholding tax tables', 2027: '2027 withholding tax tables' },
+  },
+  de: {
+    title: 'Offizielle Quellensteuertabellen Tessin 2027',
+    description: 'Amtliche Tessiner PDFs ab 1. Januar 2027: A/B/C/H, R/S/T/U und neue Tabellen W/X/Y/Z für im Ausland Ansässige ausserhalb des Abkommens.',
+    intro: 'Die kantonalen Tabellen gelten ab 1. Januar 2027. Prüfen Sie den Code auf Ihrer Lohnabrechnung und sehen Sie das kantonale Schema für Ihre Gruppe ein. Auch Beschäftigte, die wöchentlich nach Italien zurückkehren, fallen ausserhalb des Abkommens.',
+    diagramLabel: 'Kantonales Schema der Steuerregelungen ab 2027',
+    yearLink: { 2026: 'Quellensteuertabellen 2026', 2027: 'Quellensteuertabellen 2027' },
+  },
+  fr: {
+    title: 'Barèmes officiels impôt à la source Tessin 2027',
+    description: 'PDF officiels du Tessin dès le 1er janvier 2027 : A/B/C/H, R/S/T/U et nouveaux barèmes W/X/Y/Z pour les résidents à l’étranger hors accord.',
+    intro: 'Les barèmes cantonaux s’appliquent dès le 1er janvier 2027. Vérifiez le code sur votre fiche de salaire et consultez le schéma cantonal de votre groupe. Les personnes qui rentrent en Italie chaque semaine relèvent aussi du régime hors accord.',
+    diagramLabel: 'Schéma cantonal des régimes fiscaux dès 2027',
+    yearLink: { 2026: 'Barèmes de l’impôt à la source 2026', 2027: 'Barèmes de l’impôt à la source 2027' },
+  },
+} as const;
+
+export const WITHHOLDING_2027_DIAGRAM_URL =
+  'https://www4.ti.ch/fileadmin/DFE/DC/DOC-IF/nuovo_accordo/Tipologia_di_lavoratore_frontalieri_ai_sensi_accordo_CH_ITA_01012027.pdf';
+
+export function withholdingOtherYearLink(year: WithholdingTableYear, locale: WithholdingTableLocale) {
+  const otherYear = year === 2026 ? 2027 : 2026;
+  return { href: withholdingRatesPath(otherYear, locale), label: WITHHOLDING_2027_COPY[locale].yearLink[otherYear] };
+}
+
+function officialTable(
+  year: WithholdingTableYear,
   code: WithholdingTableCode,
   detail: LocalizedText,
 ): OfficialWithholdingTaxTable {
   return {
     code,
-    url: `https://www4.ti.ch/fileadmin/DFE/DC/DOC-IF/Aliquote_2026/Ticino_tabella_${code}_2026.pdf`,
+    url: year === 2026
+      ? `https://www4.ti.ch/fileadmin/DFE/DC/DOC-IF/Aliquote_2026/Ticino_tabella_${code}_2026.pdf`
+      : `https://www4.ti.ch/fileadmin/DFE/DC/DOC-IF/Aliquote_2027/Tabella_${code}_2027.pdf`,
     label: {
-      it: `Tabella ${code} 2026 · PDF ufficiale`,
-      en: `Table ${code} 2026 · official PDF`,
-      de: `Tabelle ${code} 2026 · offizielles PDF`,
-      fr: `Barème ${code} 2026 · PDF officiel`,
+      it: `Tabella ${code} ${year} · PDF ufficiale`,
+      en: `Table ${code} ${year} · official PDF`,
+      de: `Tabelle ${code} ${year} · offizielles PDF`,
+      fr: `Barème ${code} ${year} · PDF officiel`,
     },
     detail,
   };
@@ -84,8 +134,7 @@ function officialTable2026(
 
 // Published employee tariffs verified against the cantonal index.
 // Keep regime assignments with the PDFs so both renderers share the same labels.
-const OFFICIAL_WITHHOLDING_TAX_GROUPS_BY_YEAR = {
-  2026: [
+const OFFICIAL_WITHHOLDING_TAX_GROUPS_2026 = [
     {
       id: 'ordinary',
       label: {
@@ -95,10 +144,10 @@ const OFFICIAL_WITHHOLDING_TAX_GROUPS_BY_YEAR = {
         fr: 'Titulaires d’une autorisation de séjour, résidents fiscaux à l’étranger (y compris les frontaliers à retour hebdomadaire) et anciens frontaliers fiscaux',
       },
       tables: [
-        officialTable2026('A', TAXPAYER_PROFILES.withoutHouseholdDependants),
-        officialTable2026('B', TAXPAYER_PROFILES.nonWorkingSpouse),
-        officialTable2026('C', TAXPAYER_PROFILES.workingSpouse),
-        officialTable2026('H', TAXPAYER_PROFILES.supportingHouseholdDependants),
+        officialTable(2026, 'A', TAXPAYER_PROFILES.withoutHouseholdDependants),
+        officialTable(2026, 'B', TAXPAYER_PROFILES.nonWorkingSpouse),
+        officialTable(2026, 'C', TAXPAYER_PROFILES.workingSpouse),
+        officialTable(2026, 'H', TAXPAYER_PROFILES.supportingHouseholdDependants),
       ],
     },
     {
@@ -110,14 +159,59 @@ const OFFICIAL_WITHHOLDING_TAX_GROUPS_BY_YEAR = {
         fr: 'Nouveaux frontaliers fiscaux selon l’accord Suisse–Italie',
       },
       tables: [
-        officialTable2026('R', TAXPAYER_PROFILES.withoutHouseholdDependants),
-        officialTable2026('S', TAXPAYER_PROFILES.nonWorkingSpouse),
-        officialTable2026('T', TAXPAYER_PROFILES.workingSpouse),
-        officialTable2026('U', TAXPAYER_PROFILES.supportingHouseholdDependants),
+        officialTable(2026, 'R', TAXPAYER_PROFILES.withoutHouseholdDependants),
+        officialTable(2026, 'S', TAXPAYER_PROFILES.nonWorkingSpouse),
+        officialTable(2026, 'T', TAXPAYER_PROFILES.workingSpouse),
+        officialTable(2026, 'U', TAXPAYER_PROFILES.supportingHouseholdDependants),
+      ],
+    },
+ ] as const satisfies readonly OfficialWithholdingTaxTableGroup[];
+
+const OFFICIAL_WITHHOLDING_TAX_GROUPS_BY_YEAR = {
+  2026: OFFICIAL_WITHHOLDING_TAX_GROUPS_2026,
+  2027: [
+    {
+      id: 'ordinary',
+      label: {
+        it: 'Dimoranti soggetti alla fonte e vecchi frontalieri fiscali',
+        en: 'Residents subject to withholding tax and cross-border workers under the old tax regime',
+        de: 'Quellensteuerpflichtige Aufenthalter und Grenzgänger im alten Steuerregime',
+        fr: 'Séjournants imposés à la source et anciens frontaliers fiscaux',
+      },
+      tables: [
+        officialTable(2027, 'A', TAXPAYER_PROFILES.withoutHouseholdDependants),
+        officialTable(2027, 'B', TAXPAYER_PROFILES.nonWorkingSpouse),
+        officialTable(2027, 'C', TAXPAYER_PROFILES.workingSpouse),
+        officialTable(2027, 'H', TAXPAYER_PROFILES.supportingHouseholdDependants),
+      ],
+    },
+    {
+      id: 'new-cross-border',
+      label: OFFICIAL_WITHHOLDING_TAX_GROUPS_2026[1].label,
+      tables: [
+        officialTable(2027, 'R', TAXPAYER_PROFILES.withoutHouseholdDependants),
+        officialTable(2027, 'S', TAXPAYER_PROFILES.nonWorkingSpouse),
+        officialTable(2027, 'T', TAXPAYER_PROFILES.workingSpouse),
+        officialTable(2027, 'U', TAXPAYER_PROFILES.supportingHouseholdDependants),
+      ],
+    },
+    {
+      id: 'foreign-residents',
+      label: {
+        it: 'Residenti all’estero fuori dai regimi dei vecchi e nuovi frontalieri fiscali',
+        en: 'Residents abroad outside the old and new cross-border tax regimes',
+        de: 'Im Ausland Ansässige ausserhalb der alten und neuen Grenzgänger-Steuerregelung',
+        fr: 'Résidents à l’étranger hors des régimes des anciens et nouveaux frontaliers fiscaux',
+      },
+      tables: [
+        officialTable(2027, 'W', TAXPAYER_PROFILES.withoutHouseholdDependants),
+        officialTable(2027, 'X', TAXPAYER_PROFILES.nonWorkingSpouse),
+        officialTable(2027, 'Y', TAXPAYER_PROFILES.workingSpouse),
+        officialTable(2027, 'Z', TAXPAYER_PROFILES.supportingHouseholdDependants),
       ],
     },
   ],
-} as const satisfies Record<number, readonly OfficialWithholdingTaxTableGroup[]>;
+} as const satisfies Record<WithholdingTableYear, readonly OfficialWithholdingTaxTableGroup[]>;
 
 export function getOfficialWithholdingTaxTableGroups(year: number): readonly OfficialWithholdingTaxTableGroup[] {
   return OFFICIAL_WITHHOLDING_TAX_GROUPS_BY_YEAR[
