@@ -58,12 +58,15 @@ describe('per-canton non-TI sector hub is content-first (propagated from PR #111
 
   it('promotes the "view all" link to a primary CTA button above the listings', () => {
     expect(block).toContain('${CTA_PRIMARY_CLASS}');
-    // CTA + stat grid must precede the listing <ul> in the composed bodyHtml
+    // CTA and stats precede both the own listings and the similar-offers fallback.
     const bodyIdx = block.indexOf('const bodyHtml =');
     const composed = block.slice(bodyIdx, block.indexOf('buildSeoPageHtml({', bodyIdx));
     const ctaPos = composed.indexOf('${ctaHtml}');
     const statPos = composed.indexOf('${statGridHtml}');
-    const listPos = composed.indexOf('<ul class="s-0WjlyL">');
+    const listPos = composed.indexOf('${sectorListingsHtml}');
+    expect(block).toContain(
+      `const sectorListingsHtml = listHtml ? '<ul class="s-0WjlyL">' + listHtml + '</ul>' : similarHtml;`,
+    );
     expect(statPos).toBeGreaterThan(-1);
     expect(ctaPos).toBeGreaterThan(-1);
     expect(listPos).toBeGreaterThan(ctaPos);
@@ -78,7 +81,10 @@ describe('per-canton non-TI sector hub is content-first (propagated from PR #111
   it('emits the same sector matrix for the Switzerland aggregate', () => {
     expect(block).toContain('const aggregateSectorBuckets');
     expect(block).toContain('[...SHARED_ALL_CANTON_CODES, AGGREGATE_KEY]');
-    expect(block).toContain('isAggregate ? aggregateSectorBuckets.get(sector)');
+    expect(block).toContain('const sJobsByLocale = aggregateSectorBuckets.get(sector);');
+    expect(block).toContain(
+      'const sJobs = isAggregate ? sJobsByLocale?.get(locale) ?? [] : ownCantonSectorJobs(canton, sector, locale);',
+    );
     expect(block).toContain('const sectionSlug = sharedResolveCantonSection(locale, canton);');
     expect(block).toContain('const itemListItems = mapCantonJobsToListItems(cappedJobs, locale)');
     expect(listItemHelper).toContain(

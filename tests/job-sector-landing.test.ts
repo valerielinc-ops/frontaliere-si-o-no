@@ -680,6 +680,7 @@ describe('jobSectorLanding — sector match regex', () => {
       expect(jobMatchesSector({ title: 'Serveur-web' }, sector)).toBe(false);
       expect(jobMatchesSector({ title: 'Spécialiste des systèmes TIC Senior Serveurs et stockage' }, sector)).toBe(false);
       expect(jobMatchesSector({ title: 'Serveuse en salle' }, sector)).toBe(true);
+      expect(jobMatchesSector({ title: 'Systèmes', tags: ['Serveur en salle'] }, sector)).toBe(true);
     }
   });
 
