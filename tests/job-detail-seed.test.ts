@@ -59,6 +59,25 @@ describe('Per-job detail seed (window.__JOB_SEED__)', () => {
       expect(seed.slug).toBe('s');
     });
 
+    it.each([
+      ['en', undefined], ['de', undefined], ['fr', undefined],
+      ['en', '  '], ['de', '  '], ['fr', '  '],
+    ] as const)('%s detail and slim seed use master for missing/blank locale slug', (locale, localizedSlug) => {
+      const source = {
+        id: 'master-route-fallback',
+        slug: 'master-job-route',
+        slugByLocale: {
+          it: 'italian-canonical-route',
+          ...(localizedSlug === undefined ? {} : { [locale]: localizedSlug }),
+        },
+        title: 'Master fallback role',
+        company: 'Example SA',
+      };
+
+      expect(buildLocaleJob(source, locale).slug).toBe('master-job-route');
+      expect(buildSlimSeed(source, locale).slug).toBe('master-job-route');
+    });
+
     it('keeps only SLIM_INDEX_FIELDS — never detail-only payload', () => {
       const seed = buildSlimSeed(sampleJob, 'it');
       for (const key of Object.keys(seed)) {
