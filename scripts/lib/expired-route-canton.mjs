@@ -1,4 +1,8 @@
-import { jobDetailOwnershipPathsFor, jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+  normalizeServedPath,
+} from './published-slug-stability.mjs';
 
 /**
  * Resolve the canton that owned one archived route.
