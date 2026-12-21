@@ -23,6 +23,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import geometryDataset from '../data/border-routing-geometry.json';
 
 // ─── firebase-admin v14 modular mocks ─────────────────────────────
 // Captures every saveTrafficToFirestore write (trafficCurrent + trafficHistory)
@@ -683,6 +684,64 @@ describe('runTrafficCollection — TomTom account exhaustion fallback', () => {
     } finally {
       vi.useRealTimers();
       vi.unstubAllEnvs();
+    }
+  });
+
+  it.each([
+    ['2026-12-21T05:00:00Z', 'toSwitzerland'],
+    ['2026-12-21T11:59:59Z', 'toSwitzerland'],
+    ['2026-12-21T12:00:00Z', 'fromSwitzerland'],
+    ['2026-12-21T14:00:00Z', 'fromSwitzerland'],
+    ['2026-12-26T10:00:00Z', 'toSwitzerland'],
+    ['2026-12-27T18:00:00Z', 'fromSwitzerland'],
+  ] as const)('uses the V4 direction for preflight and collection at %s', async (measuredAt, direction) => {
+    const fetchMock = vi.fn(async (url: unknown) => ({
+      ok: true,
+      json: async () => String(url).includes('flowSegmentData')
+        ? { flowSegmentData: { currentSpeed: 60, freeFlowSpeed: 60, confidence: 1 } }
+        : { routes: [{ summary: { travelTimeInSeconds: 300, trafficDelayInSeconds: 0 } }] },
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const { runTrafficCollection } = await import('../functions/src/trafficSchedulerCore.js');
+    const routingGeometries = new Map(Object.entries(geometryDataset.records));
+    const chiasso = geometryDataset.records['chiasso-centro'][direction];
+    const providerPoint = ([lon, lat]: number[]) => `${lat},${lon}`;
+    const crossing = `${providerPoint(chiasso.border)}:${providerPoint(chiasso.destination)}`;
+    const approach = `${providerPoint(chiasso.origin)}:${providerPoint(chiasso.border)}`;
+
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
+    try {
+      const result = runTrafficCollection({
+        tomtomApiKey: 'tt-key',
+        routingGeometries,
+        routingMeasurementAt: new Date(measuredAt),
+      });
+      await vi.runAllTimersAsync();
+      await expect(result).resolves.toMatchObject({ collected: 141, errors: 0, persisted: true });
+      const requests = fetchMock.mock.calls.map(([url]) => new URL(String(url)));
+      const routes = requests.filter(({ pathname }) => pathname.includes('calculateRoute'));
+      const flows = requests.filter(({ pathname }) => pathname.includes('flowSegmentData'));
+      expect(routes[0].pathname).toContain(`/${crossing}/json`);
+      expect(routes.filter(({ pathname }) => pathname.includes(`/${crossing}/json`))).toHaveLength(2);
+      expect(routes.filter(({ pathname }) => pathname.includes(`/${approach}/json`))).toHaveLength(1);
+      expect(flows.map(({ searchParams }) => searchParams.get('point'))).toContain(providerPoint(chiasso.border));
+      expect(routes).toHaveLength(1 + 2 * 141);
+      expect(flows).toHaveLength(141);
+      const provisional = BORDER_CROSSINGS.find((entry) =>
+        (routingGeometries.get(slugifyCrossingName(entry.name))?.status ?? '') === 'candidate');
+      expect(provisional).toBeDefined();
+      const { lat, lng } = provisional!;
+      expect(routes.some(({ pathname }) => pathname.includes(`/${lat},${lng}:${lat + 0.01},${lng}/json`))).toBe(true);
+      const line = log.mock.calls.find(([tag]) => String(tag).includes('Traffic request geometry:'));
+      expect(JSON.parse(String(line?.[1]))).toMatchObject({
+        direction, preflight: 'verified', crossings: { verified: 16, provisionalOffset: 125 },
+      });
+      expect(adminState.savedCurrent[0]).toMatchObject({ waitTimeMinutes: 0, waitQuality: 'live' });
+      expect(adminState.savedCurrent[0]).not.toHaveProperty('routingGeometries');
+    } finally {
+      vi.useRealTimers();
+      log.mockRestore();
     }
   });
 

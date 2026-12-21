@@ -413,6 +413,11 @@ function normalizeTikTokHashtag(value) {
   return clean ? `#${clean}` : null;
 }
 
+export function explainerDiscoveryHashtags(kind, hashtags) {
+  const valid = Array.isArray(hashtags) ? hashtags.filter((tag) => typeof tag === 'string' && /^#?[\p{L}\p{N}_]{2,40}$/u.test(tag)) : [];
+  return tiktokHashtags(kind, ['frontalieri', ...valid]).slice(0, 4);
+}
+
 export function tiktokHashtags(kind, hashtags) {
   const source = Array.isArray(hashtags) ? hashtags : TIKTOK_HASHTAGS[kind] || TIKTOK_HASHTAGS.article;
   return [...new Set(source.map(normalizeTikTokHashtag).filter(Boolean))].slice(0, 6);

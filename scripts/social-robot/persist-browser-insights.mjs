@@ -1,8 +1,6 @@
 #!/usr/bin/env node
 /** Persist the Mac browser's Instagram Insights snapshots to private Firestore. */
 import { existsSync, readFileSync, unlinkSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
 
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import { getFirestoreDb } from '../lib/firestore-admin.mjs';
@@ -10,21 +8,24 @@ import { configureSocialRobotRuntime } from './lib/runtime.mjs';
 import {
   loadPrivateSocialNativeInsights,
   mergePrivateSocialInsightPosts,
+  mergePrivateTikTokStudioSnapshots,
   normalizeInstagramPrivateSnapshots,
   updatePrivateSocialNativeInsights,
 } from '../lib/social-native-insights-store.mjs';
 import { withSingleFlightLockAsync } from '../lib/single-flight-lock.mjs';
 
-function readSnapshot(file) {
-  if (!file || !existsSync(file)) throw new Error('Instagram browser snapshot is missing');
+function readSnapshot(file, platform = 'instagram') {
+  const rowsKey = platform === 'tiktok' ? 'snapshots' : 'posts';
+  const source = platform === 'tiktok' ? 'TikTok Studio' : 'Instagram';
+  if (!file || !existsSync(file)) throw new Error(`${source} browser snapshot is missing`);
   let parsed;
   try {
     parsed = JSON.parse(readFileSync(file, 'utf8'));
   } catch {
-    throw new Error('Instagram browser snapshot is invalid JSON');
+    throw new Error(`${source} browser snapshot is invalid JSON`);
   }
-  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.posts)) {
-    throw new Error('Instagram browser snapshot must contain a posts array');
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed[rowsKey])) {
+    throw new Error(`${source} browser snapshot must contain a ${rowsKey} array`);
   }
   return parsed;
 }
@@ -42,6 +43,7 @@ function parseArgs(argv) {
     const arg = argv[index];
     if (arg === '--snapshot') options.snapshot = argv[++index];
     else if (arg.startsWith('--snapshot=')) options.snapshot = arg.slice('--snapshot='.length);
+    else if (arg === '--platform=tiktok') options.platform = 'tiktok';
     else if (arg === '--dry-run') options.dryRun = true;
     else if (arg === '--keep-local') options.keepLocal = true;
     else if (arg === '--help' || arg === '-h') options.help = true;
@@ -49,6 +51,49 @@ function parseArgs(argv) {
   }
   if (!options.help && !options.snapshot) throw new Error('--snapshot is required');
   return options;
+}
+
+export async function persistTikTokStudioInsights({
+  snapshot,
+  dryRun = false,
+  keepLocal = false,
+  db = null,
+  now = new Date(),
+} = {}) {
+  const { snapshots } = readSnapshot(snapshot, 'tiktok');
+  const additions = mergePrivateTikTokStudioSnapshots([], snapshots, { asOf: now });
+  if (!additions.length) return { status: 'no-current-snapshots', imported: 0 };
+  if (!db) configureSocialRobotRuntime();
+  const firestore = db || await getFirestoreDb();
+  if (dryRun) {
+    const existing = await loadPrivateSocialNativeInsights(firestore, { asOf: now });
+    const rows = mergePrivateTikTokStudioSnapshots(existing.tiktokStudioSnapshots, additions, { asOf: now });
+    return { status: 'ready', imported: additions.length, snapshots: rows.length };
+  }
+  const nowIso = new Date(now).toISOString();
+  await updatePrivateSocialNativeInsights(firestore, (current) => ({
+    ...current,
+    schemaVersion: 1,
+    generatedAt: nowIso,
+    sources: {
+      ...current.sources,
+      tiktokStudioInsights: {
+        ...current.sources?.tiktokStudioInsights,
+        status: 'available',
+        lastSuccessAt: nowIso,
+        lastAttemptAt: nowIso,
+        latestSnapshotAt: latestIso(
+          current.sources?.tiktokStudioInsights?.latestSnapshotAt,
+          ...additions.map((row) => row.snapshotAt),
+        ),
+      },
+    },
+    tiktokStudioSnapshots: mergePrivateTikTokStudioSnapshots(
+      current.tiktokStudioSnapshots, additions, { asOf: now },
+    ),
+  }), { updatedAt: now });
+  if (!keepLocal) unlinkSync(snapshot);
+  return { status: 'persisted', imported: additions.length };
 }
 
 /** Merge validated Instagram rows into the private cross-channel document. */
@@ -126,7 +171,7 @@ export async function persistBrowserInsights({
 }
 
 function usage() {
-  return 'node scripts/social-robot/persist-browser-insights.mjs --snapshot STATE_FILE [--dry-run] [--keep-local]';
+  return 'node scripts/social-robot/persist-browser-insights.mjs --snapshot STATE_FILE [--platform=tiktok] [--dry-run] [--keep-local]';
 }
 
 if (isInvokedDirectly(import.meta.url)) {
@@ -135,7 +180,8 @@ if (isInvokedDirectly(import.meta.url)) {
     process.stdout.write(`${usage()}\n`);
   } else {
     const lockPath = `${options.snapshot}.persist.lock`;
-    const locked = await withSingleFlightLockAsync(lockPath, () => persistBrowserInsights(options));
+    const persist = options.platform === 'tiktok' ? persistTikTokStudioInsights : persistBrowserInsights;
+    const locked = await withSingleFlightLockAsync(lockPath, () => persist(options));
     if (!locked.acquired) process.stdout.write('{"status":"busy"}\n');
     else process.stdout.write(`${JSON.stringify(locked.value)}\n`);
   }

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -191,14 +192,39 @@ describe('social-explainer-video.yml', () => {
     expect(job.env.ONLY).toContain("github.event.schedule == '5 7 * * 1' && 'border'");
   });
 
-  it('a manual dispatch is a dry run by default and exposes the dry voice override alongside the existing inputs', () => {
+  it('a manual dispatch is a dry run by default and exposes both dry overrides', () => {
     const inputs = doc.on.workflow_dispatch.inputs;
-    expect(Object.keys(inputs)).toEqual(['only', 'date', 'dry_run', 'dry_voice_provider', 'loop_clock']);
+    expect(Object.keys(inputs)).toEqual(['dry_search_mode', 'only', 'date', 'dry_run', 'dry_voice_provider', 'loop_clock']);
+    expect(inputs.dry_search_mode).toMatchObject({ default: 'remote-config', options: ['remote-config', 'on'] });
     expect(inputs.dry_run.default).toBe('true');
     expect(inputs.dry_voice_provider.default).toBe('remote-config');
     expect(inputs.dry_voice_provider.options).toEqual(['remote-config', 'openai-realtime']);
     // Set only by the Cloud Scheduler loop clock: empty on a hand-started run.
     expect(inputs.loop_clock).toMatchObject({ required: false, default: '' });
+  });
+
+  it('allows search override only in a manually requested dry without loop clock', () => {
+    const override = step('social-explainer-video.yml', /Select search discovery/);
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'search-dispatch-'));
+    try {
+      const output = path.join(tmp, 'env');
+      const env = {
+        PATH: process.env.PATH, GITHUB_ENV: output, GITHUB_EVENT_NAME: 'workflow_dispatch',
+        LOOP_CLOCK: '', DISPATCH_DRY_RUN: 'true', SOCIAL_EXPLAINER_LIVE: 'false', DRY_SEARCH_MODE: 'on',
+      };
+      for (const forbidden of [
+        { GITHUB_EVENT_NAME: 'schedule' }, { LOOP_CLOCK: 'clock' }, { DISPATCH_DRY_RUN: 'false' },
+        { SOCIAL_EXPLAINER_LIVE: 'true' }, { DRY_SEARCH_MODE: 'invalid' },
+      ]) {
+        const result = spawnSync('bash', ['-c', override.run!], { env: { ...env, ...forbidden } });
+        expect(result.status).toBe(1);
+        expect(fs.existsSync(output)).toBe(false);
+      }
+      expect(spawnSync('bash', ['-c', override.run!], { env }).status).toBe(0);
+      expect(fs.readFileSync(output, 'utf8')).toBe('SOCIAL_EXPLAINER_SEARCH_MODE=on\n');
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
   });
 
   it('serialises runs, runs on main only, has permission to commit and enough time', () => {
@@ -372,10 +398,10 @@ describe('the AI label of the robot', () => {
   });
 
   it('the owner knob overrides the per-platform default', () => {
-    expect(aiLabelOptions({})).toEqual({});
-    expect(aiLabelOptions({ SOCIAL_ROBOT_AI_LABEL_REQUIRED: 'false' })).toEqual({ aiLabelRequired: false });
-    expect(aiLabelOptions({ SOCIAL_ROBOT_AI_LABEL_REQUIRED: 'TRUE' })).toEqual({ aiLabelRequired: true });
-    expect(aiLabelOptions({ SOCIAL_ROBOT_AI_LABEL_REQUIRED: 'boh' })).toEqual({});
+    expect(aiLabelOptions({})).toEqual({ aiLabelMode: 'on' });
+    expect(aiLabelOptions({ SOCIAL_ROBOT_AI_LABEL_REQUIRED: 'false' })).toEqual({ aiLabelMode: 'on', aiLabelRequired: false });
+    expect(aiLabelOptions({ SOCIAL_ROBOT_AI_LABEL_REQUIRED: 'TRUE' })).toEqual({ aiLabelMode: 'on', aiLabelRequired: true });
+    expect(aiLabelOptions({ SOCIAL_ROBOT_AI_LABEL_REQUIRED: 'boh' })).toEqual({ aiLabelMode: 'on' });
   });
 
   it.each([
