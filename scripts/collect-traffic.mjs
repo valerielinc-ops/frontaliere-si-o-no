@@ -16,6 +16,7 @@
  *   TOMTOM_API_KEY=… node scripts/collect-traffic.mjs
  */
 
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { applicationDefault, getApps, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
@@ -25,7 +26,7 @@ import {
   runTrafficCollection,
 } from '../functions/src/trafficSchedulerCore.js';
 import { collectOfficialTrafficSignals } from './lib/official-traffic-sources.mjs';
-import { snapshotBorderWaitFiles } from './snapshot-border-wait-history.mjs';
+import { ordinaryTrafficRun, snapshotBorderWaitFiles } from './snapshot-border-wait-history.mjs';
 
 const hereApiKey = process.env.HERE_API_KEY;
 const tomtomApiKey = process.env.TOMTOM_API_KEY;
@@ -44,6 +45,17 @@ if (!hereApiKey && !tomtomApiKey && !mapboxAccessToken
 }
 
 const routingMeasurementAt = new Date();
+let ordinaryRun = null;
+try {
+  ordinaryRun = ordinaryTrafficRun(process.env, routingMeasurementAt, () =>
+    execFileSync('git', ['rev-parse', '--verify', 'HEAD'], {
+      encoding: 'utf8',
+      cwd: new URL('../', import.meta.url),
+    }).trim());
+} catch {
+  console.warn('⚠️ Could not resolve the traffic collection checkout');
+}
+let committedBatch;
 const geometryDataset = JSON.parse(readFileSync(
   new URL('../data/border-routing-geometry.json', import.meta.url), 'utf8',
 ));
@@ -76,6 +88,7 @@ const { collected, errors, skipped } = await runTrafficCollection({
   routingMeasurementAt,
   routingGeometryDatasetAt: geometryDataset.source.timestamp,
   enableWebcam,
+  onBatchCommitted: ordinaryRun ? (batch) => { committedBatch = batch; } : undefined,
 });
 
 // Zero collected is a failure however it is reported. `skipped` covers the
@@ -123,7 +136,11 @@ if (errors > 0) {
 try {
   if (!getApps().length) initializeApp({ credential: applicationDefault() });
   const db = getFirestore();
-  const { slugs, dayFile, currentPath } = await snapshotBorderWaitFiles(db);
+  const observation = ordinaryRun && committedBatch
+    ? { run: ordinaryRun, batch: committedBatch, collected }
+    : undefined;
+  const { slugs, dayFile, currentPath, collectionRun } = await snapshotBorderWaitFiles(db, { observation });
+  if (collectionRun) console.log('Traffic collection slot:', JSON.stringify(collectionRun));
   console.log(`✅ Mirrored ${slugs.length} crossings → ${currentPath}`);
   console.log(`✅ Mirrored ${slugs.length} crossings × 24h → ${dayFile}`);
 } catch (err) {

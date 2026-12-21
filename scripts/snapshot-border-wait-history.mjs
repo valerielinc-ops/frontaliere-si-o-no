@@ -38,6 +38,7 @@ import {
   OFFICIAL_BORDER_TRAFFIC_FIELDS,
   publicBorderWaitFields,
 } from '../functions/src/borderWaitQuality.js';
+import { isTrafficCollectionSlot } from '../functions/src/lib/trafficCollectionCalendar.js';
 import { FieldPath } from 'firebase-admin/firestore';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -89,11 +90,27 @@ export function aggregateByHour(snapshots) {
   });
 }
 
-async function fetchTrafficCurrent(db) {
+export function ordinaryTrafficRun(env, measurementStartedAt, readSourceSha) {
+  const slotUtc = env.TRAFFIC_COLLECTION_SLOT_UTC;
+  if (!slotUtc || !/^\d{4}-\d{2}-\d{2}T\d{2}:00:00\.000Z$/.test(slotUtc)) return null;
+  const slot = new Date(slotUtc);
+  if (!Number.isFinite(slot.getTime()) || slot.toISOString() !== slotUtc
+    || slot > measurementStartedAt || !isTrafficCollectionSlot(slot)) return null;
+
+  const { GITHUB_RUN_ID: runId, GITHUB_RUN_ATTEMPT: runAttempt } = env;
+  if (!/^[1-9]\d*$/.test(runId ?? '') || !/^[1-9]\d*$/.test(runAttempt ?? '')) return null;
+  const sourceSha = readSourceSha();
+  if (!/^[a-f0-9]{40}$/.test(sourceSha)) return null;
+  return { slotUtc, runId, runAttempt, sourceSha, measurementStartedAt: measurementStartedAt.toISOString() };
+}
+
+async function fetchTrafficCurrent(db, observation) {
   const snap = await db.collection('trafficCurrent').get();
   /** @type {Record<string, any>} */
   const perCrossing = {};
   let latestUpdate = null;
+  let batchCrossings = 0;
+  const batch = observation?.batch;
   snap.forEach((doc) => {
     const data = doc.data();
     const lu = data.lastUpdate?.toDate ? data.lastUpdate.toDate().toISOString() : null;
@@ -109,8 +126,16 @@ async function fetchTrafficCurrent(db) {
       lastUpdate: lu,
     };
     if (lu && (!latestUpdate || lu > latestUpdate)) latestUpdate = lu;
+    const expectedWrite = batch?.writeTimes.get(doc.id);
+    if (expectedWrite && doc.updateTime && expectedWrite.isEqual(doc.updateTime) && lu === batch.lastUpdate) {
+      batchCrossings += 1;
+    }
   });
-  return { updatedAt: latestUpdate, perCrossing };
+  const collectionRun = batch && latestUpdate === batch.lastUpdate
+    && batchCrossings === batch.writeTimes.size && batchCrossings === observation.collected
+    ? { ...observation.run, batchLastUpdate: batch.lastUpdate }
+    : null;
+  return { updatedAt: latestUpdate, perCrossing, ...(collectionRun ? { collectionRun } : {}) };
 }
 
 async function fetchTrafficHistoryForDay(db, slug, dayKey) {
@@ -159,12 +184,12 @@ function pruneOldHistory(historyDir, days = 90) {
  * frequently — every write is idempotent for the current UTC day.
  *
  * @param {FirebaseFirestore.Firestore} db    Initialized Firestore client.
- * @param {{ repoRoot?: string, prune?: boolean | number, today?: string }} [opts]
+ * @param {{ repoRoot?: string, prune?: boolean | number, today?: string, observation?: object }} [opts]
  *   - `repoRoot` (default: project root inferred from this file's location)
  *   - `prune` (default: `true`, meaning 90 days). Pass `false` to skip, or a
  *     positive integer to override the retention window.
  *   - `today` (default: current UTC date `YYYY-MM-DD`) — overridable for tests.
- * @returns {Promise<{ slugs: string[], dayFile: string, currentPath: string, publicCurrentPath: string }>}
+ * @returns {Promise<{ slugs: string[], dayFile: string, currentPath: string, publicCurrentPath: string, collectionRun?: object }>}
  */
 export async function snapshotBorderWaitFiles(db, opts = {}) {
   const repoRoot = opts.repoRoot ?? DEFAULT_REPO_ROOT;
@@ -181,7 +206,7 @@ export async function snapshotBorderWaitFiles(db, opts = {}) {
   // browser-servable copy fetched at runtime by
   // services/borderWaitCurrentService.ts) from the same `current` object so
   // the two can never independently drift out of sync.
-  const current = await fetchTrafficCurrent(db);
+  const current = await fetchTrafficCurrent(db, opts.observation);
   const currentJson = JSON.stringify(current, null, 2) + '\n';
   fs.writeFileSync(currentPath, currentJson, 'utf-8');
   fs.writeFileSync(publicCurrentPath, currentJson, 'utf-8');
@@ -213,7 +238,7 @@ export async function snapshotBorderWaitFiles(db, opts = {}) {
     pruneOldHistory(historyDir, days);
   }
 
-  return { slugs, dayFile, currentPath, publicCurrentPath };
+  return { slugs, dayFile, currentPath, publicCurrentPath, collectionRun: current.collectionRun };
 }
 
 async function main() {
