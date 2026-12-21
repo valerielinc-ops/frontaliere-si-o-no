@@ -1824,6 +1824,12 @@ export function transferSlugHistory(
     }
     return activeJobEmittedRouteSlugsForLocale(record, locale).map(({ slug }) => slug);
   };
+  const exactRouteClaimsForTransfer = (record, locale, slug) => {
+    const expired = preserveAllExpiredRoutes
+      || (record && typeof record === 'object' && Object.hasOwn(record, 'expiredAt'));
+    return jobDetailOwnershipRouteClaimsFor(record, { expired })
+      .filter((claim) => claim.locale === locale && claim.slug === slug);
+  };
   let transferred = 0;
   const requiredRoutes = new Map();
   const requiredRouteCantons = new Map();
@@ -1843,7 +1849,33 @@ export function transferSlugHistory(
   }
   const add = (locale, slug, routeCanton = routeCantonForTransfer(locale, slug)) => {
     const activeRouteSlugs = new Set(currentRouteSlugsForTransfer(survivor, locale));
-    if (!slug || activeRouteSlugs.has(slug)) return;
+    if (!slug) return;
+    if (activeRouteSlugs.has(slug)) {
+      const sourceClaims = exactRouteClaimsForTransfer(removed, locale, slug);
+      if (sourceClaims.length === 0) return;
+      const survivorClaims = exactRouteClaimsForTransfer(survivor, locale, slug);
+      const unresolvedClaim = [...sourceClaims, ...survivorClaims]
+        .find((claim) => !claim.resolved || !claim.path);
+      if (unresolvedClaim) {
+        const error = new Error(
+          `${source}: ${locale}:${slug} has unresolved exact route ownership`,
+        );
+        error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+        throw error;
+      }
+      const survivorPaths = new Set(survivorClaims.map((claim) => claim.path));
+      const missingPaths = sourceClaims
+        .map((claim) => claim.path)
+        .filter((routePath) => !survivorPaths.has(routePath));
+      if (missingPaths.length === 0) return;
+      if (!preserveAllExpiredRoutes && !allowDistinctRouteOwnership) {
+        const error = new Error(
+          `${source}: ${locale}:${slug} has exact route paths the survivor does not own: ${missingPaths.join(', ')}`,
+        );
+        error.code = DISTINCT_ROUTE_OWNERSHIP_CODE;
+        throw error;
+      }
+    }
     if (preserveAllExpiredRoutes) {
       const flatLegacy = Array.isArray(survivor.previousSlugs)
         && survivor.previousSlugs.includes(slug);

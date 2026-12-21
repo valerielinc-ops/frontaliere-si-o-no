@@ -937,6 +937,7 @@ describe('issue #6759 reconciliation', () => {
   it('refuses the ambiguous SOH stale-writer route without changing the archive', () => {
     const file = 'data/jobs/expired/by-crawler/soh-solothurner-spitaeler.json';
     const alias = 'informatica-informatica-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn';
+    const fixtureOnlySentinel = 'soh-fixture-only-ambiguous-it-route';
     const before = readFileSync(file, 'utf8');
     const jobs = JSON.parse(before) as FixtureJob[];
     const aliasOwners = jobs.filter((entry) => entry.previousSlugs?.includes(alias)
@@ -976,7 +977,7 @@ describe('issue #6759 reconciliation', () => {
       canton: 'SO',
       slugByLocale: { it: 'soh-active-master', en: 'soh-active-en' },
       previousSlugs: [],
-      previousSlugsByLocale: {},
+      previousSlugsByLocale: { it: [fixtureOnlySentinel] },
     };
     const retiredActive = {
       ...canonicalActive,
@@ -1005,7 +1006,12 @@ describe('issue #6759 reconciliation', () => {
       expiredAt: daysAgo(4),
       slugByLocale: { it: 'informatico-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn-5e02c396' },
       previousSlugs: [alias],
-      previousSlugsByLocale: { en: [alias], de: [alias], fr: [alias] },
+      previousSlugsByLocale: {
+        it: [fixtureOnlySentinel],
+        en: [alias],
+        de: [alias],
+        fr: [alias],
+      },
     };
     const retiredArchive = {
       company: 'SOH',
@@ -1031,8 +1037,16 @@ describe('issue #6759 reconciliation', () => {
     for (const [file, bytes] of targets) writeFileSync(file, bytes);
 
     try {
+      const aliasClaims = [ambiguousCookingArchive, ambiguousInformaticsArchive]
+        .flatMap((entry) => jobDetailOwnershipRouteClaimsFor(entry, { expired: true }))
+        .filter((claim) => claim.locale === 'en' && claim.slug === alias);
+      expect(aliasClaims).toHaveLength(2);
+      expect(aliasClaims.every((claim) => claim.resolved === false)).toBe(true);
+
+      // This unique conflict proves the error came from the injected archive
+      // files; the tracked corpus also has the SOH alias, but cannot claim this slug.
       expect(() => run({ apply: true, slicesDir: activeDir, expiredSlicesDir: expiredDir }))
-        .toThrow(`solothurner-spitaeler->soh-solothurner-spitaeler archive merge: route unresolved:${JSON.stringify(['en', alias])} is owned by more than one job`);
+        .toThrow(`solothurner-spitaeler->soh-solothurner-spitaeler archive merge: route unresolved:${JSON.stringify(['it', fixtureOnlySentinel])} is owned by more than one job`);
 
       for (const [file, bytes] of targets) expect(readFileSync(file, 'utf8')).toBe(bytes);
       const restoredActiveOwner = JSON.parse(readFileSync(canonicalActiveFile, 'utf8'))[0];

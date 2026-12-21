@@ -5,7 +5,11 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { filterSliceJobs, inheritPrunedRoutes, pruneDedupFromSlices } from '../scripts/prune-dedup-from-slices.mjs';
-import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+} from '../scripts/lib/published-slug-stability.mjs';
+import { transferSlugHistory } from '../scripts/lib/expired-jobs-archive.mjs';
 
 function job(url: string, slug: string, title = 'Engineer') {
   return {
@@ -175,6 +179,75 @@ describe('prune-dedup-from-slices route inheritance', () => {
     expect(agPath).not.toBe(sgPath);
     expect(inheritPrunedRoutes(survivor, pruned)).toBe(false);
     expect(survivor).toEqual(before);
+  });
+
+  it('refuses a cross-canton active master bridge even when its slug string matches', () => {
+    const master = 'shared-master-bridge-buchs';
+    const pruned = {
+      ...denner('https://jobs.denner.ch/12345', {
+        it: 'source-it-buchs',
+        en: 'source-en-buchs',
+        de: 'source-de-buchs',
+        fr: 'source-fr-buchs',
+      }, { canton: 'AG' }),
+      slug: master,
+    };
+    const survivor = {
+      ...denner('https://www.jobs.ch/en/vacancies/detail/abc/', {
+        it: 'survivor-it-buchs',
+        en: 'survivor-en-buchs',
+        de: 'survivor-de-buchs',
+        fr: 'survivor-fr-buchs',
+      }, { canton: 'SG' }),
+      slug: master,
+    };
+    const prunedBridge = jobDetailOwnershipPathsFor('en', master, pruned, { expired: false })?.paths[0];
+    const survivorBridge = jobDetailOwnershipPathsFor('en', master, survivor, { expired: false })?.paths[0];
+    expect(prunedBridge).toBeTruthy();
+    expect(survivorBridge).toBeTruthy();
+    expect(prunedBridge).not.toBe(survivorBridge);
+
+    expect(() => transferSlugHistory(structuredClone(survivor), pruned, 'cross-canton-master-bridge'))
+      .toThrow(/en:shared-master-bridge-buchs has exact route paths the survivor does not own/);
+
+    const before = structuredClone(survivor);
+    expect(inheritPrunedRoutes(survivor, pruned)).toBe(false);
+    expect(survivor).toEqual(before);
+  });
+
+  it('archives the pruned record when a cross-canton master bridge cannot transfer', () => {
+    const master = 'cross-canton-master-bridge-buchs';
+    const pruned = {
+      ...denner('https://jobs.denner.ch/12345', {
+        it: 'source-it-buchs',
+        en: 'source-en-buchs',
+        de: 'source-de-buchs',
+        fr: 'source-fr-buchs',
+      }, { canton: 'AG' }),
+      slug: master,
+    };
+    const survivor = {
+      ...denner('https://www.jobs.ch/en/vacancies/detail/abc/', {
+        it: 'survivor-it-buchs',
+        en: 'survivor-en-buchs',
+        de: 'survivor-de-buchs',
+        fr: 'survivor-fr-buchs',
+      }, { canton: 'SG' }),
+      slug: master,
+    };
+    const prunedBridge = jobDetailOwnershipPathsFor('en', master, pruned, { expired: false })?.paths[0];
+    const { root, read, readExpired } = setup({ denner: [pruned], 'jobs-ch': [survivor] }, [survivor]);
+    try {
+      expect(pruneDedupFromSlices(root)).toMatchObject({ totalPruned: 1, inherited: 0, archived: 1 });
+      expect(read('denner')).toEqual([]);
+      expect(read('jobs-ch')).toEqual([survivor]);
+      const [expired] = readExpired('denner');
+      const preservedBridge = jobDetailOwnershipRouteClaimsFor(expired, { expired: true })
+        .find((claim) => claim.locale === 'en' && claim.slug === master);
+      expect(preservedBridge).toMatchObject({ resolved: true, path: prunedBridge, routeOwner: true });
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it('refuses an unknown canton transfer without changing the survivor', () => {
