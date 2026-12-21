@@ -211,6 +211,16 @@ jobs:
           retention-days: 3
           if-no-files-found: ignore
 
+      - name: Queue full deploy for Pages sitemap update
+        if: steps.fast-publish.outputs.outcome == 'pages-sitemap-requires-full-deploy'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/ci/deploy-rearm-request.mjs \
+            --reason pages-sitemap-requires-full-deploy \
+            --source-run-id "$GITHUB_RUN_ID" \
+            --source-sha "$GITHUB_SHA"
+
       - name: Queue full deploy for section tree layout preflight
         if: always() && steps.fast-publish.outcome == 'failure'
         env:
