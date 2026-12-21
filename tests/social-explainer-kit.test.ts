@@ -267,6 +267,22 @@ describe('composizione: copione → HTML + piano', () => {
     expect(c.html).not.toContain('bellinzona.jpeg');
   });
 
+  it('porta in primo piano le clausole delle scene di lavoro conservando le parole e i cue', () => {
+    const script = normalizeScript(example('job-classifica-15-dicembre'));
+    const aligned = fakeAligned(script);
+    const portrait = composeExplainer(script, aligned);
+    const landscape = composeExplainer(script, aligned, { format: 'landscape' });
+    const sceneTypes = new Set(['ranking', 'document', 'follow']);
+    expect(portrait.plan.captions.some((group) => group.prominent)).toBe(true);
+    expect(portrait.plan.captions).toHaveLength(landscape.plan.captions.length);
+    expect([...portrait.html.matchAll(/class="cw" id="w(\d+)"/gu)].map((match) => Number(match[1])))
+      .toEqual(aligned.words.map((_, i) => i));
+    portrait.plan.captions.forEach(({ prominent, ...group }, index) => {
+      expect(Boolean(prominent)).toBe(sceneTypes.has(script.scenes[aligned.words[group.words[0].i].scene].type));
+      expect(group).toEqual(landscape.plan.captions[index]);
+    });
+  });
+
   it('è deterministica: stesso input, stessi byte', () => {
     const s = normalizeScript(example('job-classifica-15-dicembre'));
     const al = fakeAligned(s);
