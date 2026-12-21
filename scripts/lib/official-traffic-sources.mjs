@@ -224,23 +224,15 @@ export function parseAutostradeA9Json(payload, crossings = BORDER_CROSSINGS) {
   const output = new Map();
   walkObjects(payload, (record) => {
     const label = normaliseText(record.t_des ?? record.description ?? record.name);
-    if (!label || !/(chiasso|como centro|lago di como)/i.test(label)) return;
+    if (!label || !/^como centro\s*[-–→]\s*(?:chiasso|brogeda)$/i.test(label)) return;
     const blocked = parseBoolean(record.ftrafficoBloccato ?? record.trafficBlocked);
     const closed = parseBoolean(record.fchiusura ?? record.closed);
-    const approachMinutes = extractNumberByKeys(record, [
-      't_tempoPercorrenza', 'tempoPercorrenza', 'travelTimeMinutes', 'delayMinutes', 'ritardoMinuti',
-    ]);
-    const target = crossings.find((crossing) => /chiasso/i.test(crossing.name))
-      ?? crossings.find((crossing) => /como/i.test(crossing.name));
+    const target = crossings.find((crossing) => slugifyCrossingName(crossing.name) === 'chiasso-brogeda');
     if (!target) return;
     const slug = slugifyCrossingName(target.name);
     const signal = {
       sourceIds: ['it-autostrade-a9'],
       incident: blocked || closed,
-      ...(approachMinutes === null ? {} : { approachMinutes }),
-      // A motorway explicitly marked blocked is a hard signal, unlike a generic
-      // works record. The cap keeps it conservative and visible in the UI.
-      ...(blocked ? { queueMinutes: 30 } : {}),
     };
     output.set(slug, mergeSignal(output.get(slug), signal));
   });

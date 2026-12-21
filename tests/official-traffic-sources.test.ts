@@ -50,11 +50,15 @@ describe('official traffic source parsers', () => {
       ftrafficoBloccato: 'true',
       tratte: [{ t_des: 'Como Centro - Chiasso', ftrafficoBloccato: 'true' }],
     }, [{ name: 'Chiasso-Brogeda', lat: 45.84, lng: 9.04 }]);
-    expect(signals.get('chiasso-brogeda')).toMatchObject({
-      incident: true,
-      queueMinutes: 30,
-      sourceIds: ['it-autostrade-a9'],
-    });
+    expect(signals.get('chiasso-brogeda')).toEqual({ incident: true, sourceIds: ['it-autostrade-a9'] });
+    const blocked = parseAutostradeA9Json({ t_des: 'Como Centro - Chiasso', trafficBlocked: true, travelTimeMinutes: 45 }, [{ name: 'Chiasso Centro' }, { name: 'Chiasso-Brogeda' }]);
+    expect(blocked.get('chiasso-brogeda')).toEqual({ incident: true, sourceIds: ['it-autostrade-a9'] });
+    expect(blocked.has('chiasso-centro')).toBe(false);
+    expect(parseAutostradeA9Json({ t_des: 'Como Centro - Chiasso', closed: true }, [{ name: 'Chiasso-Brogeda' }]).get('chiasso-brogeda')?.incident).toBe(true);
+    expect(parseAutostradeA9Json({ t_des: 'Como Centro - Chiasso', description: 'lavori' }, [{ name: 'Chiasso-Brogeda' }]).get('chiasso-brogeda')).not.toHaveProperty('queueMinutes');
+    expect(parseAutostradeA9Json({ t_des: 'A9 Chiasso' }, [{ name: 'Chiasso-Brogeda' }]).size).toBe(0);
+    expect(parseAutostradeA9Json({ t_des: 'Como Centro - Chiasso Centro', closed: true }, [{ name: 'Chiasso-Brogeda' }]).size).toBe(0);
+    expect(parseAutostradeA9Json({ t_des: 'Como Centro - Chiasso', description: 'lavori' }, [{ name: 'Chiasso-Brogeda' }]).get('chiasso-brogeda')?.sourceIds).toContain('it-autostrade-a9');
   });
 
   it('maps a CCISS A9 bulletin to provenance without inventing a duration', () => {
