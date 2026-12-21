@@ -528,11 +528,11 @@ describe('the recovery workflow', () => {
       return run.includes('reconcile-review-questions.mjs') && run.includes('--apply');
     });
     expect(apply).toHaveLength(1);
-    expect(apply[0].if).toBe("${{ github.event_name == 'schedule' || steps.application_recovery.outputs.apply == 'true' }}");
-    // The daily readiness report writes switches, but only on the daily clock.
+    expect(apply[0].if).toBe("${{ inputs.trigger_source == 'cloud-scheduler' || steps.daily_fallback.outputs.apply == 'true' || steps.application_recovery.outputs.apply == 'true' }}");
+    // The daily readiness report writes switches, on the daily clock or on explicit manual recovery.
     const switches = steps.filter((step: any) => String(step.run || '').includes('--apply-switches'));
     expect(switches.length).toBeGreaterThan(0);
-    for (const step of switches) expect(step.if).toBe("github.event_name == 'schedule'");
+    for (const step of switches) expect(step.if).toBe("inputs.trigger_source == 'cloud-scheduler' || steps.daily_fallback.outputs.apply == 'true' || inputs.run_readiness == true");
     expect(steps.find((step: any) => step.id === 'application_recovery')?.run).toContain('resolve-application-recovery-marker.mjs');
   });
 });

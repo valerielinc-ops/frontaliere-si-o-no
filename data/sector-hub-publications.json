@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T00:40:51.003Z",
-  "sourceWeek": "2026-W51",
+  "generatedAt": "2026-12-21T15:06:23.896Z",
+  "sourceWeek": "2026-W52",
   "hubs": [
     {
       "slug": "admin",
@@ -37,7 +37,7 @@
         "Amministrazione pubblica"
       ],
       "firstPublishedAt": "2026-11-23T17:40:12.470Z",
-      "status": "cooling-off"
+      "status": "retired"
     },
     {
       "slug": "finance",
@@ -75,7 +75,7 @@
         "public-admin"
       ],
       "firstPublishedAt": "2026-11-02T14:50:23.976Z",
-      "status": "active"
+      "status": "retired"
     },
     {
       "slug": "sanita-ospedali",
