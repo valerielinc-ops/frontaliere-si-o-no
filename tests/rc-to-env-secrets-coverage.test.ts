@@ -195,6 +195,7 @@ describe('RC_TO_ENV keeps site-only Remote Config parameters on the site side', 
     expect([...SITE_ONLY_RC_KEYS]).toEqual([
       'ASTRA_ROAD_EVENTS_SHADOW_ENABLED',
       'JOBS_FAST_PUBLISH_ENABLED',
+      'PROSPECTOR_OVERTURE_INDEX_ENABLED',
       'NEWSLETTER_SECRET',
       'NEWSLETTER_FROM',
       'NEWSLETTER_AC_SCHEME',
@@ -220,11 +221,13 @@ describe('RC_TO_ENV keeps site-only Remote Config parameters on the site side', 
     }
   });
 
-  it('treats the site-only ASTRA shadow values as non-secret booleans', () => {
-    const key = 'ASTRA_ROAD_EVENTS_SHADOW_ENABLED';
-    expect(SITE_ONLY_RC_KEYS.has(key)).toBe(true);
-    expect(RC_TO_ENV[key]).toEqual([key]);
-    expect(shouldMaskRcValue('true', key)).toBe(false);
-    expect(shouldMaskRcValue('false', key)).toBe(false);
-  });
+  it.each(['ASTRA_ROAD_EVENTS_SHADOW_ENABLED', 'PROSPECTOR_OVERTURE_INDEX_ENABLED'])(
+    'treats %s as a non-secret site-only boolean',
+    (key) => {
+      expect(SITE_ONLY_RC_KEYS.has(key)).toBe(true);
+      expect(RC_TO_ENV[key]).toEqual([key]);
+      expect(shouldMaskRcValue('true', key)).toBe(false);
+      expect(shouldMaskRcValue('false', key)).toBe(false);
+    },
+  );
 });
