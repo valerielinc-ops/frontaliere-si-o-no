@@ -54,7 +54,11 @@ function rehearsedSocket(outcomes: Array<string | number>) {
           return;
         }
         if (this.outcome === 'close') {
-          this.emit('close');
+          this.emit('message', JSON.stringify({
+            type: 'response.output_audio.delta',
+            delta: Buffer.alloc(2_400, 1).toString('base64'),
+          }));
+          this.emit('close', 1006);
           return;
         }
         for (const event of [
@@ -107,9 +111,14 @@ describe('voce Cedar via Realtime', () => {
       deps: { WebSocket: socket.FakeSocket, sleep },
     });
     expect(socket.connections).toHaveLength(2);
+    expect(socket.requests.filter(({ type }) => type === 'response.create')).toHaveLength(2);
     expect(sleep.mock.calls).toEqual([[1000]]);
-    expect(result.diagnostics).toMatchObject({ attempts: 2, fidelity: 1 });
+    expect(result.diagnostics).toMatchObject({
+      attempts: 2, fidelity: 1, usage: { inputText: 100, outputAudio: 2 }, estimatedUsd: null,
+    });
     expect(wavInfo(result.wavPath)).toMatchObject({ channels: 1, sampleRate: 24000, durationSec: 0.1 });
+    // Il PCM non nullo del primo tentativo non deve contaminare la seconda risposta.
+    expect(fs.readFileSync(result.wavPath).subarray(44).equals(Buffer.from(pcm, 'base64'))).toBe(true);
   });
 
   it.each([401, 403])('ferma HTTP %s al primo tentativo', async (status) => {
