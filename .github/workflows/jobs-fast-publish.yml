@@ -220,21 +220,21 @@ jobs:
           set -euo pipefail
           section_marker="$RUNNER_TEMP/section-tree-layout-preflight-required"
           history_cap_marker="$RUNNER_TEMP/jobs-fast-history-cap-required"
-          reason=''
           if [ -f "$history_cap_marker" ]; then
-            reason='jobs-fast-history-cap-recovery'
+            echo '[jobs-fast] queuing full deploy recovery: jobs-fast-history-cap-recovery'
+            node scripts/ci/deploy-rearm-request.mjs \
+              --reason jobs-fast-history-cap-recovery \
+              --source-run-id "$GITHUB_RUN_ID" \
+              --source-sha "$GITHUB_SHA"
           elif [ -f "$section_marker" ]; then
-            reason='section-tree-layout-preflight-required'
-          fi
-          if [ -z "$reason" ]; then
+            echo '[jobs-fast] queuing full deploy recovery: section-tree-layout-preflight-required'
+            node scripts/ci/deploy-rearm-request.mjs \
+              --reason section-tree-layout-preflight-required \
+              --source-run-id "$GITHUB_RUN_ID" \
+              --source-sha "$GITHUB_SHA"
+          else
             echo '[jobs-fast] publish failed without a full-deploy recovery request.'
-            exit 0
           fi
-          echo "[jobs-fast] queuing full deploy recovery: $reason"
-          node scripts/ci/deploy-rearm-request.mjs \
-            --reason "$reason" \
-            --source-run-id "$GITHUB_RUN_ID" \
-            --source-sha "$GITHUB_SHA"
 
       - name: Fast publish first-party asset validation failed
         if: always() && steps.fast-publish.outcome == 'failure' && steps.fast-publish.outputs.failure_code == 'first-party-asset-unavailable'
