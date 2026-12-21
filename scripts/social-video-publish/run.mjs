@@ -13,7 +13,8 @@ import { facebookReels } from './facebook.mjs';
 import { appendVideoLedger, readVideoLedger, videoProgress } from './ledger.mjs';
 import { linkedinMemberVideo, linkedinTokenStatus } from './linkedin.mjs';
 import { readVerifiedVideo, selectManifest, videoMode } from './manifest.mjs';
-import { publishVideo } from './publish.mjs';
+import { publishVideo, recoverDryVideo } from './publish.mjs';
+import { VideoApiError } from './http.mjs';
 import { youtubeAccessToken } from './youtube-oauth.mjs';
 import { youtubeShorts } from './youtube.mjs';
 
@@ -37,6 +38,14 @@ async function run() {
   const config = MODE_KEYS[platform];
   const configured = videoMode(env[config]);
   const mode = configured === 'dry' && env.SOCIAL_VIDEO_MANUAL !== 'true' ? 'off' : configured;
+  const recovery = [env.SOCIAL_VIDEO_RECOVERY_ACCOUNT, env.SOCIAL_VIDEO_RECOVERY_SHA, env.SOCIAL_VIDEO_RECOVERY_FINGERPRINT];
+  const recover = recovery.some(Boolean);
+  const isK = ['facebook', 'linkedinMember'].includes(platform);
+  if (recover && (env.SOCIAL_VIDEO_MANUAL !== 'true' || mode !== 'dry' || !isK
+      || recovery[0] !== (platform === 'facebook' ? env.FB_PAGE_ID : env.LINKEDIN_MEMBER_URN)
+      || !recovery.slice(1).every((value) => /^[a-f0-9]{64}$/u.test(value ?? '')))) {
+    throw new Error('Recupero dry non autorizzato');
+  }
   output('mode', mode);
   if (mode === 'off') {
     console.log(`${platform}: off`);
@@ -53,16 +62,25 @@ async function run() {
       checkpointKey: env.SERVER_YOUTUBE_UPLOAD_CHECKPOINT_KEY,
     });
   } else {
-    const token = await getLinkedInMemberAccessToken({ env });
-    const status = await linkedinTokenStatus({
-      token, clientId: env.LINKEDIN_MEMBER_CLIENT_ID, clientSecret: env.LINKEDIN_MEMBER_CLIENT_SECRET, now,
-    });
-    output('token_status', status.expiring ? 'expiring' : 'valid');
-    output('token_days_left', status.daysLeft);
+    const token = recover ? env.LINKEDIN_MEMBER_ACCESS_TOKEN : await getLinkedInMemberAccessToken({ env });
+    if (!recover) {
+      const status = await linkedinTokenStatus({
+        token, clientId: env.LINKEDIN_MEMBER_CLIENT_ID, clientSecret: env.LINKEDIN_MEMBER_CLIENT_SECRET, now,
+      });
+      output('token_status', status.expiring ? 'expiring' : 'valid');
+      output('token_days_left', status.daysLeft);
+    }
     adapter = linkedinMemberVideo({ accountId: env.LINKEDIN_MEMBER_URN, token });
   }
 
   const db = await getFirestoreDb();
+  const progress = videoProgress(db, platform, adapter.accountId, mode);
+  if (recover) {
+    const result = await recoverDryVideo({ adapter, progress, sha256: recovery[1], fingerprint: recovery[2] });
+    output('outcome', result.outcome);
+    console.log(`${platform}: ${result.outcome}`);
+    return;
+  }
   const daily = { db, platform, capGroup: 'video', accountId: adapter.accountId, now };
   const keyFor = (state) => socialPublishReservationKey(platform, 'video', state.sha256);
   const ledgerPath = join(project, SOCIAL_VIDEO_LEDGER_FILES[platform]);
@@ -70,7 +88,8 @@ async function run() {
     platform,
     mode,
     adapter,
-    progress: videoProgress(db, platform, adapter.accountId, mode),
+    progress,
+    requireDryProof: isK,
     previousDry: videoProgress(db, platform, adapter.accountId, 'dry'),
     reservations: {
       async claim(state) {
@@ -105,6 +124,7 @@ try {
 } catch (error) {
   // Le API di terzi e gli SDK possono includere URL firmate o credenziali
   // nelle proprie eccezioni. Non inoltrare il body o lo stack del provider.
-  console.error(`${platform}: il giro video è fallito${Number.isInteger(error?.status) ? ` (HTTP ${error.status})` : ''}`);
+  const phase = error instanceof VideoApiError && error.phase ? ` (${error.phase}/${error.reason})` : '';
+  console.error(`${platform}: il giro video è fallito${phase}${Number.isInteger(error?.status) ? ` (HTTP ${error.status})` : ''}`);
   process.exitCode = 1;
 }

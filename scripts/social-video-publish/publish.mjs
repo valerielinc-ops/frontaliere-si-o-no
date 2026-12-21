@@ -1,5 +1,27 @@
 import { videoCaption } from './manifest.mjs';
 import { VideoApiError } from './http.mjs';
+import { dryCanArchive, dryFingerprint } from './ledger.mjs';
+
+export async function recoverDryVideo({ adapter, progress, sha256, fingerprint }) {
+  if (!/^[a-f0-9]{64}$/u.test(sha256 ?? '') || !/^[a-f0-9]{64}$/u.test(fingerprint ?? '')) {
+    throw new Error('Identità del recupero dry non valida');
+  }
+  const key = { sha256, fingerprint };
+  if (await progress.archived(key)) return { outcome: 'dry-already-archived' };
+  const state = await progress.read();
+  if ((!state || state.sha256 !== sha256) && await progress.archived(key)) return { outcome: 'dry-already-archived' };
+  if (!dryCanArchive(state, sha256) || dryFingerprint(state) !== fingerprint) {
+    throw new Error('Checkpoint dry cambiato o non archiviabile');
+  }
+  const result = await adapter.inspectDryRecovery(state);
+  if (result.proof) {
+    await progress.update({ proof: result.proof }, state);
+    return { outcome: 'dry-reconciled' };
+  }
+  if (result.archivable !== true) throw new Error('Media dry non archiviabile');
+  await progress.archive(key);
+  return { outcome: 'dry-archived' };
+}
 
 /**
  * Una mutazione con esito incerto resta in Firestore. I passaggi successivi
@@ -9,7 +31,7 @@ import { VideoApiError } from './http.mjs';
  */
 export async function publishVideo({
   platform, mode, adapter, progress, previousDry, reservations, readLedger, appendLedger,
-  select, download, now, aiLabelMode,
+  select, download, now, aiLabelMode, requireDryProof = false,
 }) {
   if (!['dry', 'live'].includes(mode)) return { outcome: 'off' };
   let state = await progress.read();
@@ -22,7 +44,7 @@ export async function publishVideo({
   }
 
   async function complete(proof) {
-    await progress.update({ proof });
+    await progress.update({ proof }, mode === 'dry' ? { sha256: state.sha256 } : undefined);
     if (mode === 'dry') return { outcome: 'dry', evidence: proof.evidence, mediaId: state.mediaId };
     await reservations.mark(state, proof.publishedAt);
     const row = {
@@ -68,14 +90,14 @@ export async function publishVideo({
     return complete(proof);
   }
 
-  const seen = new Set(ledger.map((row) => row.sha256));
+  const seen = new Set([...(await progress.excluded?.() ?? []), ...ledger.map((row) => row.sha256)]);
   if (mode === 'live') {
     const dry = await previousDry.read();
-    if (dry && !dry.proof) throw new Error('Bozza video in attesa di riconciliazione');
+    if ((requireDryProof || dry) && !dry?.proof) throw new Error('Bozza video in attesa di riconciliazione');
     if (dry) seen.add(dry.sha256);
   }
   const manifest = await select(seen);
-  if (!manifest) return { outcome: 'no-fresh-video' };
+  if (!manifest || seen.has(manifest.video.sha256)) return { outcome: 'no-fresh-video' };
   const caption = adapter.caption ? adapter.caption(manifest, aiLabelMode) : videoCaption(platform, manifest, aiLabelMode);
   const bytes = await download(manifest.video);
   const candidate = { mode, sha256: manifest.video.sha256, day: manifest.slotDay, kind: manifest.kind, startedAt: nowIso };

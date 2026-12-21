@@ -76,6 +76,10 @@ export function facebookReels({ accountId, token, fetchImpl = fetch, wait = slee
     accountId,
     limits: { min: 3000, max: 90_000 },
     reconcile,
+    async inspectDryRecovery(state) {
+      if (state.mediaId === undefined) return { archivable: true };
+      return { proof: await reconcile(state) };
+    },
     async resumeMediaPreparation({ mediaId, pendingVideo, pendingCaption, uploadConfirmed, checkpoint, download }) {
       if (!FACEBOOK_ID.test(mediaId ?? '') || !pendingVideo || typeof pendingCaption !== 'string') {
         throw new Error('Checkpoint Reel Facebook incompleto');
@@ -94,10 +98,14 @@ export function facebookReels({ accountId, token, fetchImpl = fetch, wait = slee
       const mediaId = start.video_id;
       if (!FACEBOOK_ID.test(mediaId ?? '')) throw new VideoApiError('ID Reel Facebook mancante');
       const uploadUrl = `https://rupload.facebook.com/video-upload/${GRAPH_API_VERSION}/${mediaId}`;
-      if (start.upload_url !== uploadUrl) throw new Error('Endpoint di upload Reel Facebook inatteso');
-      await checkpoint(mode === 'live'
-        ? { mediaId, stage: 'media-preparation', pendingCaption: caption, pendingVideo: video }
-        : { mediaId });
+      await checkpoint({ mediaId });
+      if (start.upload_url !== uploadUrl) throw new VideoApiError('Endpoint di upload Reel Facebook inatteso');
+      if (mode === 'live') {
+        await checkpoint(
+          { stage: 'media-preparation', pendingCaption: caption, pendingVideo: video },
+          { mediaId },
+        );
+      }
       await uploadMedia(mediaId, bytes);
       if (mode === 'live') await checkpoint({ uploadConfirmed: true }, { stage: 'media-preparation', mediaId });
       return finish({ mode, mediaId, caption, checkpoint });
