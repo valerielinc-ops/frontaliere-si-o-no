@@ -439,9 +439,9 @@ describe('fast publisher isolated renderer dist', () => {
       expect(italianHtml).toMatch(indexRobotsMeta);
       expect(fullBuildSitemapLocs?.has(`https://frontaliereticino.ch${italianPage.path}`)).toBe(false);
       expect(receipt.sitemapEntries).toMatchObject([{
+        loc: `https://frontaliereticino.ch${germanPage.path}`,
         variants: [{ locale: 'de', loc: `https://frontaliereticino.ch${germanPage.path}`, alternates: [], changefreq: 'daily' }],
       }]);
-      expect(receipt.sitemapEntries[0]).not.toHaveProperty('loc');
       const germanLoc = `https://frontaliereticino.ch${germanPage.path}`;
       expect(receipt.pendingNewJobLocs).toEqual([germanLoc]);
       expect(receipt.sitemapEntries[0].newJobBlocks).toEqual([{
@@ -454,6 +454,28 @@ describe('fast publisher isolated renderer dist', () => {
         expectedPagePlan,
         fullBuildSitemapLocs,
       )).rejects.toThrow(`sitemap-eligible offer page is missing from the jobs sitemap receipt: ${germanPage.path}`);
+
+      const receiptWithoutPrimaryLoc = {
+        ...receipt,
+        sitemapEntries: receipt.sitemapEntries.map((entry: Record<string, unknown>) => {
+          const { loc: _loc, ...withoutLoc } = entry;
+          return withoutLoc;
+        }),
+      };
+      await expect(checkJobPageContracts(
+        receiptWithoutPrimaryLoc,
+        expectedPagePlan,
+        fullBuildSitemapLocs,
+      )).rejects.toThrow('[jobs-fast] sitemap receipt contains an invalid canonical URL');
+
+      await expect(checkJobPageContracts(
+        {
+          ...receipt,
+          sitemapEntries: receipt.sitemapEntries.map((entry: Record<string, unknown>) => ({ ...entry, loc: ' ' })),
+        },
+        expectedPagePlan,
+        fullBuildSitemapLocs,
+      )).rejects.toThrow('[jobs-fast] sitemap receipt contains an invalid canonical URL');
 
       const italianLoc = `https://frontaliereticino.ch${italianPage.path}`;
       const receiptWithUnallowlistedItalianRoute = {

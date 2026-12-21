@@ -6104,6 +6104,9 @@ ${staticAnalyticsHtml}
    const source = pendingTranslationSourceLocale(job);
    const itPath = paths.get('it');
    const itUrl = itPath && `${BASE_URL}${itPath}`;
+   const primaryRoute = [...paths.entries(), ...pendingPaths.entries()][0];
+   if (!primaryRoute) return [];
+   const primaryUrl = `${BASE_URL}${primaryRoute[1]}`;
    const alternates = activeJobSitemapAlternates(paths, source, BASE_URL);
    const alternateLinks = alternates.map(({ hreflang, href }) =>
     ` <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`).join('\n');
@@ -6122,7 +6125,7 @@ ${staticAnalyticsHtml}
    }));
    const { rows: newJobBlocks } = buildNewJobSitemapRows(job, paths, pendingPaths, BASE_URL, newJobsSitemapNowMs);
    if (paths.size === 0 && newJobBlocks.length === 0) return [];
-   return [{ id: stableJobId(job), ...(itUrl ? { loc: itUrl, urlEntry } : {}), cantonSlug, variants, newJobBlocks }];
+   return [{ id: stableJobId(job), loc: itUrl || primaryUrl, ...(itUrl ? { urlEntry } : {}), cantonSlug, variants, newJobBlocks }];
   });
   const tiHubBlocks = getTiHubLatestJobsBlocks();
   const fastLaneHubUpdates: Array<Record<string, unknown>> = [];

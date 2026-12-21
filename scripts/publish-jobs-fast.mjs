@@ -569,11 +569,14 @@ export async function checkJobPageContracts(receipt, expectedPagePlan, fullBuild
     if (!entry || typeof entry !== "object") {
       throw new Error("[jobs-fast] sitemap receipt contains an invalid entry");
     }
-    if (entry.loc !== undefined) {
-      if (typeof entry.loc !== "string")
-        throw new Error("[jobs-fast] sitemap receipt contains an invalid canonical URL");
-      sitemapLocs.add(entry.loc);
+    if (
+      typeof entry.loc !== "string" ||
+      entry.loc.trim() === "" ||
+      entry.loc !== entry.loc.trim()
+    ) {
+      throw new Error("[jobs-fast] sitemap receipt contains an invalid canonical URL");
     }
+    sitemapLocs.add(entry.loc);
     const variants = entry.variants ?? [];
     if (!Array.isArray(variants))
       throw new Error("[jobs-fast] sitemap receipt contains invalid locale variants");
@@ -1192,7 +1195,9 @@ export async function prepareSitemapUpdates(
   );
   for (const loc of stalePublishedRemovals.get("/sitemap-jobs.xml") || [])
     rootRemovals.add(loc);
-  const italianCandidates = entries.filter((entry) => entry.loc);
+  const italianCandidates = entries.filter(
+    (entry) => entry.loc && localeForRoute(new URL(entry.loc).pathname) === "it",
+  );
   const legacyLocs = new Set();
   if (italianCandidates.length > 0) {
     for (const filename of legacyPagesFiles) {

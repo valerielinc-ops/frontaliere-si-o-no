@@ -245,7 +245,7 @@ jobs:
       - name: Preserve fast publish failure
         if: always() && steps.fast-publish.outcome == 'failure' && steps.fast-publish.outputs.failure_code != 'first-party-asset-unavailable'
         run: |
-          echo '::error::The fast publisher failed. Any section tree preflight request was queued for the full cross-locale deploy.'
+          echo '::error::The fast publisher failed. Any section-tree preflight or history-cap recovery request was queued for the full cross-locale deploy.'
           exit 1
 
       - name: Confirm live offer publication
