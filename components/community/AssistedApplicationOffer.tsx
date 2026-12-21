@@ -45,6 +45,8 @@ export interface AssistedApplicationOfferProps {
   /** Price message arm; the charged amount stays fixed across all four arms. */
   priceVariant?: AssistedApplicationPriceVariant;
   priceExperimentActive?: boolean;
+  /** Wait until Remote Config resolves so the exposure is attributed to the visible arm. */
+  priceExperimentReady?: boolean;
   /** Put the payment form on the promoted offer surface. */
   unifiedCheckout?: boolean;
   paymentWidget?: ReactNode;
@@ -81,6 +83,7 @@ export default function AssistedApplicationOffer({
   layoutExperimentActive = false,
   priceVariant = 'control',
   priceExperimentActive = false,
+  priceExperimentReady = true,
   unifiedCheckout = false,
   paymentWidget = null,
   paymentOptions,
@@ -104,7 +107,9 @@ export default function AssistedApplicationOffer({
   const [locale] = useLocale();
   const paymentPrices = useAssistedApplicationPaymentPrices(priceVariant, priceExperimentActive);
   const { priceLocale, displayedPriceVariant, formatPrice, currentPrice, laterPrice, todayZero, promotion, discountMessage } = paymentPrices;
-  const attributedPriceVariant = displayedPriceVariant !== 'control' ? displayedPriceVariant : null;
+  const attributedPriceVariant = priceExperimentActive && displayedPriceVariant === priceVariant
+    ? priceVariant
+    : null;
   const handleBackdropClick = useApplicationOfferBackdropDismiss(onClose);
   const copyKey = (part: 'title' | 'body') => `jobBoard.assisted.copy.handled_for_you.${part}`;
   const hiringText = t('jobBoard.assisted.benefit.hiringText');
@@ -128,6 +133,7 @@ export default function AssistedApplicationOffer({
   const conciergeHref = getApplicationConciergePath(locale);
 
   useEffect(() => {
+    if (!priceExperimentReady) return;
     if (viewedOfferJobsRef.current.has(jobId)) return;
     viewedOfferJobsRef.current.add(jobId);
     trackAssistedApplicationEvent('assisted_application_offer_viewed', {
@@ -144,7 +150,7 @@ export default function AssistedApplicationOffer({
     });
     // Viewed once per job; the trigger is the one it opened with.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [attributedPriceVariant, companyId, copyVariant, jobId, layoutExperimentActive, layoutVariant, variant]);
+  }, [attributedPriceVariant, companyId, copyVariant, jobId, layoutExperimentActive, layoutVariant, priceExperimentReady, variant]);
 
   const optionEventContext = (option: AssistedApplicationPaymentOption) => ({
     variant,
@@ -160,12 +166,13 @@ export default function AssistedApplicationOffer({
 
   // The choice on screen: once per job, with the option that is preselected.
   useEffect(() => {
+    if (!priceExperimentReady) return;
     if (!twoOptions || shownOptionsJobsRef.current.has(jobId)) return;
     shownOptionsJobsRef.current.add(jobId);
     trackAssistedApplicationEvent('assisted_application_payment_options_shown', optionEventContext(selectedOption));
     // Shown once per job with the option it opened on.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [twoOptions, jobId]);
+  }, [priceExperimentReady, twoOptions, jobId]);
 
   const handleSelectOption = (option: AssistedApplicationPaymentOption) => {
     if (!paymentOptions || option === selectedOption) return;
