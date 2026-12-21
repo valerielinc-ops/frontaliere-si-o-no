@@ -72,7 +72,7 @@ import {
   inferArticleLocation,
   resolveJobCompany,
   resolveJobDescription,
-  resolveJobLocation,
+  resolveMemberJobGeography,
   resolveMemberSocialCopy,
   resolveOrganizationUrn,
 } from './lib/linkedin-member-copy.mjs';
@@ -266,9 +266,9 @@ async function main() {
     const title = job
       ? [jobTitle, company].filter(Boolean).join(' — ')
       : pick.title || pick.slug.replace(/-/g, ' ');
-    const location = job
-      ? resolveJobLocation(job)
-      : inferArticleLocation({ title, path: pick.path });
+    const { location, canton, country } = job
+      ? resolveMemberJobGeography(job)
+      : { location: inferArticleLocation({ title, path: pick.path }), canton: '', country: '' };
 
     // Live page OG: excerpt for the body + og:image for the card thumbnail.
     // Posts API does not scrape OG; without a thumbnail URN the card is text-only.
@@ -285,9 +285,6 @@ async function main() {
       allowExperimentExposure: !dryRun,
       dryRun,
     });
-    const address = job?.jobLocation?.address;
-    const country = address?.addressCountry || '';
-    const canton = job?.canton || address?.addressRegion || '';
     const socialCopy = resolveMemberSocialCopy(selectedCopy, { kind: slot.kind, location, canton, country, title, excerpt });
     if (socialCopy !== selectedCopy) {
       await releaseUnpublishedSocialCopyAssignmentBestEffort(selectedCopy, {

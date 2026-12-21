@@ -60,6 +60,7 @@ import {
   resolveJobDescription,
   resolveJobLocation,
   resolveMemberSocialCopy,
+  resolveMemberJobGeography,
   resolveOrganizationUrn,
   stripViewCounts,
 } from '../scripts/lib/linkedin-member-copy.mjs';
@@ -481,7 +482,7 @@ describe('the two LinkedIn surfaces stay separate', () => {
   });
 
   it('passes the structured country to both geography validation and commentary', () => {
-    expect(memberCode).toContain("const country = address?.addressCountry || '';");
+    expect(memberCode).toMatch(/const \{ location, canton, country \} = job\s+\? resolveMemberJobGeography\(job\)/);
     expect(memberCode).toContain('resolveMemberSocialCopy(selectedCopy, { kind: slot.kind, location, canton, country, title, excerpt })');
     expect(memberCode).toMatch(/canton,\s+country,\s+socialCopy,/);
     expect(memberCode).toContain('releaseUnpublishedSocialCopyAssignmentBestEffort(selectedCopy,');
@@ -685,6 +686,40 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     expect(text.replaceAll(JOB_FIXTURE.url, '')).not.toMatch(/Ticino/i);
   });
 
+  it('requires evidence for aggregate regions without inventing a half-canton', () => {
+    const basel = { copyMode: 'codex', hook: 'Lavoro a Basilea', cta: 'Apri l’offerta' };
+    expect(resolveMemberSocialCopy(basel)).toBeNull();
+    expect(resolveMemberSocialCopy(basel, { canton: 'ZH', location: 'Zurigo' })).toBeNull();
+    expect(resolveMemberSocialCopy(basel, { country: 'CH' })).toBeNull();
+    for (const canton of ['BS', 'BL', 'BASILEA']) {
+      expect(resolveMemberSocialCopy(basel, { canton })).toBe(basel);
+    }
+    const baselCity = { ...basel, hook: 'Lavoro nel cantone Basilea Città' };
+    expect(resolveMemberSocialCopy(baselCity, { location: 'Basilea' })).toBeNull();
+    expect(resolveMemberSocialCopy(baselCity, { canton: 'BS' })).toBe(baselCity);
+    const appenzell = { ...basel, hook: 'Lavoro in Appenzello' };
+    expect(resolveMemberSocialCopy(appenzell, { canton: 'AI' })).toBe(appenzell);
+    expect(resolveMemberSocialCopy(appenzell, { canton: 'AR' })).toBe(appenzell);
+    expect(resolveMemberSocialCopy(appenzell, { canton: 'ZH' })).toBeNull();
+  });
+
+  it('removes a conflicting canton before validating copy or rendering location', () => {
+    const record = { canton: 'TI', jobLocation: { address: { addressLocality: 'Varese', addressCountry: 'IT' } } };
+    const geo = resolveMemberJobGeography(record);
+    expect(geo).toEqual({ canton: '', country: 'IT', location: 'Varese' });
+    expect(resolveJobLocation(record)).toBe('Varese');
+    const socialCopy = { copyMode: 'codex', hook: 'Lavoro in Ticino', cta: 'Apri l’offerta' };
+    expect(resolveMemberSocialCopy(socialCopy, geo)).toBeNull();
+    for (const location of [geo.location, 'Varese, Canton Ticino']) {
+      const text = buildMemberCommentary({
+        ...geo, location, canton: 'TI', kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url, socialCopy,
+      });
+      expect(text.split('\n')[0]).toBe('Offerte di lavoro · Tecnico · Varese');
+      expect(text.replaceAll(JOB_FIXTURE.url, '')).not.toMatch(/Ticino|Svizzera/i);
+      expect(text).toContain(JOB_FIXTURE.url);
+    }
+  });
+
   it('missing company or location never blocks the post', () => {
     const text = buildMemberCommentary({
       kind: 'job',
@@ -827,6 +862,10 @@ describe('company mention + job field resolvers', () => {
     expect(inferArticleLocation({ path: '/articoli-svizzera/guida-al-canton-uri/' })).toBe('Uri');
     expect(inferArticleLocation({ path: '/articoli-svizzera/guida-a-san-gallo/' })).toBe('San Gallo');
     expect(inferArticleLocation({ title: 'Ticino e Zurigo a confronto' })).toBe('');
+    expect(inferArticleLocation({ title: 'Lavoro a Basilea' })).toBe('Basilea');
+    expect(inferArticleLocation({ path: '/articoli-svizzera/lavorare-in-appenzello/' })).toBe('Appenzello');
+    expect(inferArticleLocation({ title: 'Lavoro a Basilea Città' })).toBe('Basilea Città');
+    expect(inferArticleLocation({ title: 'Un confronto appenzellese' })).toBe('');
   });
 
   it('reads company, location and description off a real job-shaped record', () => {

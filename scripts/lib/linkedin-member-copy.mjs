@@ -19,6 +19,7 @@ import {
   stripLeadingSectionLabel,
   truncateBody,
 } from './social-post-utils.mjs';
+import { resolveCantonGroup } from './canton-url-slugs.mjs';
 import { isGeneratedSocialCopyMode } from './social-copy-pack.mjs';
 import {
   normalizeSwissCantonCode,
@@ -197,21 +198,25 @@ export function resolveOrganizationUrn(job) {
   );
 }
 
-export function resolveJobLocation(job) {
-  if (!job || typeof job !== 'object') return '';
-  const city = String(
-    job.jobLocation?.address?.addressLocality || job.location || '',
-  ).trim();
-  const cantonCode = String(
-    job.canton || job.jobLocation?.address?.addressRegion || '',
-  ).trim();
-  const cantonName = CANTON_NAME_BY_CODE[cantonCode] || '';
-  if (city && cantonName && !city.toLowerCase().includes(cantonName.toLowerCase())) {
-    return `${city}, Canton ${cantonName}`;
+export function resolveMemberJobGeography(job) {
+  const address = job?.jobLocation?.address;
+  const country = String(address?.addressCountry || '').trim();
+  const foreign = country && !isSwissCountry(country);
+  const canton = foreign ? '' : normalizeMemberRegion(job?.canton || address?.addressRegion);
+  const rawLocality = String(address?.addressLocality || job?.location || '').trim();
+  const locality = foreign ? withoutSwissRegions(rawLocality) : rawLocality;
+  const cantonName = CANTON_NAME_BY_CODE[canton];
+  if (!cantonName || [...mentionedCantons(locality)].some(region => regionSupports(region, canton))) {
+    return { location: locality, canton, country };
   }
-  if (city) return city;
-  if (cantonName) return `Canton ${cantonName}`;
-  return '';
+  const regionLabel = canton === 'BASILEA' || canton === 'APPENZELLO'
+    ? cantonName
+    : `Canton ${cantonName}`;
+  return { location: [locality, regionLabel].filter(Boolean).join(', '), canton, country };
+}
+
+export function resolveJobLocation(job) {
+  return resolveMemberJobGeography(job).location;
 }
 
 export function resolveJobDescription(job) {
@@ -285,9 +290,11 @@ export function buildMemberCommentary(opts = {}) {
   const title = stripViewCounts(String(opts.title || '').trim());
   const url = String(opts.url || '').trim();
   const day = String(opts.day || '');
-  const location = String(opts.location || '').trim();
-  const country = opts.country || '';
-  const canton = country && !isSwissCountry(country) ? '' : normalizeSwissCantonCode(opts.canton);
+  const country = String(opts.country || '').trim();
+  const foreign = kind === 'job' && country && !isSwissCountry(country);
+  const rawLocation = String(opts.location || '').trim();
+  const location = foreign ? withoutSwissRegions(rawLocation) : rawLocation;
+  const canton = foreign ? '' : normalizeMemberRegion(opts.canton);
   const company = String(opts.company || '').trim();
   const companyMention = formatCompanyMention(company, opts.organizationUrn);
   const cantonName = Object.hasOwn(CANTON_NAME_BY_CODE, canton) ? CANTON_NAME_BY_CODE[canton] : '';
@@ -447,8 +454,29 @@ function isSwissCountry(country) {
 function hasSwissLocation(canton, location, country = '') {
   if (country) return isSwissCountry(country);
   const parts = String(location || '').split(',').map(part => part.trim().replace(/^canton\s+/i, ''));
-  return Boolean(normalizeSwissCantonCode(canton)) ||
-    parts.some(part => isSwissCountry(part) || (part.length > 2 && normalizeSwissCantonCode(part)));
+  return Boolean(normalizeMemberRegion(canton)) ||
+    parts.some(part => isSwissCountry(part) || (part.length > 2 && normalizeMemberRegion(part)));
+}
+
+const CANTON_GROUP_ALIASES = new Map([
+  ['basilea', 'BASILEA'], ['basel', 'BASILEA'], ['bale', 'BASILEA'],
+  ['appenzello', 'APPENZELLO'], ['appenzell', 'APPENZELLO'],
+]);
+
+function normalizeMemberRegion(value) {
+  return CANTON_GROUP_ALIASES.get(normalizeSwissTargetLocationText(value)) ||
+    normalizeSwissCantonCode(value);
+}
+
+function regionSupports(proven, claimed) {
+  return proven === claimed || resolveCantonGroup(proven) === claimed;
+}
+
+function withoutSwissRegions(location) {
+  return location.split(',')
+    .map(part => part.trim())
+    .filter(part => part && !normalizeMemberRegion(part.replace(/^canton\s+/i, '')) && !isSwissCountry(part))
+    .join(', ');
 }
 
 function mentionedCantons(text) {
@@ -458,7 +486,7 @@ function mentionedCantons(text) {
     for (let count = Math.min(4, words.length - start); count >= 1; count--) {
       const phrase = words.slice(start, start + count).join(' ');
       if (phrase.length <= 2) continue;
-      const canton = normalizeSwissCantonCode(phrase);
+      const canton = normalizeMemberRegion(phrase);
       if (!canton) continue;
       cantons.add(canton);
       start += count - 1;
@@ -476,7 +504,7 @@ export function resolveMemberSocialCopy(copy, {
   if (!isGeneratedSocialCopyMode(copy?.copyMode)) return copy;
   const evidence = kind === 'article' ? `${title} ${excerpt} ${location}` : location;
   const provenCantons = mentionedCantons(evidence);
-  const cantonCode = normalizeSwissCantonCode(canton);
+  const cantonCode = normalizeMemberRegion(canton);
   if (cantonCode) provenCantons.add(cantonCode);
   const evidenceText = normalizeSwissTargetLocationText(evidence);
 
@@ -487,13 +515,14 @@ export function resolveMemberSocialCopy(copy, {
       !(swiss || (kind === 'article' && /\bsvizzer[aoe]\b/.test(evidenceText)))) return null;
     if (Object.entries(COUNTRY_MENTIONS).some(([code, pattern]) =>
       pattern.test(folded) && String(country).trim().toUpperCase() !== code && !pattern.test(evidenceText))) return null;
-    if ([...mentionedCantons(text)].some(code =>
-      (kind === 'job' && country && !isSwissCountry(country)) || !provenCantons.has(code))) return null;
+    if ([...mentionedCantons(text)].some(claimed =>
+      (kind === 'job' && country && !isSwissCountry(country)) ||
+      ![...provenCantons].some(proven => regionSupports(proven, claimed)))) return null;
 
     const locality = rescueSwissCityFromText(text, { foreignContext: true });
     const normalizedLocality = normalizeSwissTargetLocationText(locality);
     if (normalizedLocality && kind === 'job' && country && !isSwissCountry(country)) return null;
-    if (normalizedLocality && !normalizeSwissCantonCode(locality) &&
+    if (normalizedLocality && !normalizeMemberRegion(locality) &&
       !(` ${evidenceText} `).includes(` ${normalizedLocality} `) &&
       !(location && sameSwissLocalityLabel(location, locality, cantonCode))) return null;
   }
