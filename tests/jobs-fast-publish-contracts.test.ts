@@ -22,6 +22,7 @@ import {
   previousJobSitemapEntriesToRemove,
   pruneAssetDeferredRelatedLinks,
   selectBatch,
+  selectFastLaneRetryHubs,
   renderFastBatchWithinCap,
   validateFirstPartyAssets,
   validateFullBuildActiveJobAlternates,
@@ -38,6 +39,8 @@ import {
 } from "../build-plugins/shared/activeJobPageSelection";
 import { buildCanonicalJobDetailPath } from "../build-plugins/shared/jobDetailPath";
 import { buildActiveJobBridgePathPlan } from "../build-plugins/shared/jobCanonBridgePaths";
+import { planFastLaneHubUpdates } from "../build-plugins/jobsSeoPagesPlugin";
+import { ALL_CANTON_CODES } from "../build-plugins/shared/cantonSection";
 
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
 
@@ -729,6 +732,70 @@ describe("jobs fast-publish HTML asset contract", () => {
         ({ route }: { route: string }) => route,
       ),
     ).toEqual([stalePath]);
+  });
+
+  it("admits pending hub retries inside the same 200-page budget as active jobs", () => {
+    const retryCantons = ALL_CANTON_CODES.filter((canton) => canton !== "TI").slice(0, 12);
+    const retryHubs = retryCantons
+      .flatMap((canton) =>
+        planFastLaneHubUpdates([{ canton }]).filter((hub) => hub.canton === canton),
+      )
+      .slice(0, 47);
+    const candidates = Array.from({ length: 50 }, (_, index) => ({
+      id: `job-${index}`,
+      job: { canton: "TI" },
+      previousPaths: [],
+    }));
+
+    const selected = selectBatch(
+      candidates,
+      () => 4,
+      (jobs) => planFastLaneHubUpdates(jobs, retryHubs),
+    );
+
+    expect(selected).toHaveLength(36);
+    expect(selected.length * 4 + 8 + retryHubs.length).toBe(199);
+  });
+
+  it("drains a pending-hub backlog in bounded runs without dropping queued routes", () => {
+    const pending = Array.from({ length: 205 }, (_, index) => ({
+      path: `/retry-${index}/`,
+      canton: "ZH",
+      locale: "it",
+    }));
+
+    const batch = selectFastLaneRetryHubs(pending);
+
+    expect(batch).toHaveLength(200);
+    expect(pending).toHaveLength(205);
+    expect(batch[0]).toBe(pending[0]);
+    expect(batch.at(-1)).toBe(pending[199]);
+  });
+
+  it("does not charge retry paths twice when their canton is already in the batch", () => {
+    const sameCantonRetries = planFastLaneHubUpdates([{ canton: "TI" }])
+      .filter((hub) => hub.canton === "TI");
+    const selected = selectBatch(
+      Array.from({ length: 50 }, (_, index) => ({
+        id: `job-${index}`,
+        job: { canton: "TI" },
+        previousPaths: [],
+      })),
+      () => 4,
+      (jobs) => planFastLaneHubUpdates(jobs, sameCantonRetries),
+    );
+
+    expect(selected).toHaveLength(48);
+  });
+
+  it("does not admit the first active job when fixed hub retries exceed the page cap", () => {
+    const selected = selectBatch(
+      [{ id: "active", job: { canton: "TI" }, previousPaths: [] }],
+      () => 4,
+      () => Array.from({ length: 197 }, (_, index) => ({ path: `/retry-${index}/` })),
+    );
+
+    expect(selected).toEqual([]);
   });
 
   it("identifies public requests so Cloudflare accepts the Node publisher", () => {

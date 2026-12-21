@@ -227,7 +227,7 @@ async function prepareKind({ kind, day, todayIso, live, deps, now, log }) {
 }
 
 async function buildKindVideo({ ctx, outRoot }) {
-  const { base, kind, slotDay, built, deps, log } = ctx;
+  const { base, kind, slotDay, built, deps, live, log } = ctx;
   const outDir = path.join(outRoot, `${kind}-${slotDay}`);
   let video;
   try {
@@ -242,9 +242,8 @@ async function buildKindVideo({ ctx, outRoot }) {
     log(`✖ ${kind}-${slotDay}: video non costruito: ${error.message}`);
     return stop({ ...base, status: 'failed', reason: `video: ${error.message}`, errors: [error.message] });
   }
-  // Level 2: whatever the kit returned, a video with a fixture voice, no passed re-transcription or no AI disclosure
-  // in the picture is never uploaded nor queued
-  const refused = videoProblems(video, { allowFixture: deps.voice?.allowFixture === true });
+  // Level 2: validate the actual provider, re-transcription and disclosure before any upload.
+  const refused = videoProblems(video, { allowFixture: deps.voice?.allowFixture === true, env: deps.env });
   if (refused.length) {
     const reason = `video senza voce verificata: ${refused.join('; ')}`;
     log(`✖ ${kind}-${slotDay}: ${reason}`);
@@ -260,12 +259,15 @@ async function buildKindVideo({ ctx, outRoot }) {
     await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning });
     return stop({ ...base, status: 'failed', reason, errors: [reason] });
   }
-  await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning });
+  const captions = Object.fromEntries(CHANNELS.map((channel) => [channel, buildExplainerCaption({
+    channel, script: built.script, lines: built.lines, aiDisclosureInVideo: video.aiDisclosureInVideo,
+  })]));
+  await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning, ...(!live ? { captions } : {}) });
   log(`🎬 ${kind}-${slotDay}: ${video.durationMs} ms, ${video.bytes} byte, voce ${video.voice?.id ?? video.voice ?? '?'}`);
-  return { video, outDir };
+  return { video, outDir, captions };
 }
 
-async function deliverKind({ ctx, video, outDir, now }) {
+async function deliverKind({ ctx, video, outDir, captions, now }) {
   const { base, kind, slotDay, built, missing, deps, live, log } = ctx;
   const storyMode = deps.storyMode ?? 'off';
   if (!live) return { ...base, status: 'built', outDir, video, script: built.script };
@@ -300,12 +302,11 @@ async function deliverKind({ ctx, video, outDir, now }) {
       record.urls[channel] = { video: videoUrl, cover: coverUrl };
       deps.manifest?.save?.(record);
       const ledgerEntries = buildExplainerLedgerEntries({ channel, kind, day: slotDay, items: built.ledgerItems, trace });
-      const caption = buildExplainerCaption({ channel, script: built.script, lines: built.lines });
       const entry = buildExplainerQueueEntry({
         channel,
         kind,
         day: slotDay,
-        caption,
+        caption: captions[channel],
         coverUrl,
         video: {
           url: videoUrl, bytes: video.bytes, sha256: video.sha256, durationMs: video.durationMs, width: video.width, height: video.height,
@@ -342,7 +343,7 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
   if (prepared.reuse) return reuseVideo(prepared.reuse);
   const built = await buildKindVideo({ ctx: prepared.ctx, outRoot });
   if (built.stop) return built.stop;
-  return deliverKind({ ctx: prepared.ctx, video: built.video, outDir: built.outDir, now });
+  return deliverKind({ ctx: prepared.ctx, video: built.video, outDir: built.outDir, captions: built.captions, now });
 }
 
 /** Fill the platforms that miss a slot from the video the slot already has. */
@@ -355,7 +356,9 @@ async function reuseVideo({ base, kind, slotDay, manifest, reusable, missing, de
         channel,
         kind,
         day: slotDay,
-        caption: buildExplainerCaption({ channel, script: manifest.script, lines: manifest.lines }),
+        caption: buildExplainerCaption({
+          channel, script: manifest.script, lines: manifest.lines, aiDisclosureInVideo: manifest.trace?.aiDisclosureInVideo,
+        }),
         coverUrl: urls.cover,
         video: { url: urls.video, ...manifest.video },
         ledgerEntries: buildExplainerLedgerEntries({ channel, kind, day: slotDay, items: manifest.ledgerItems, trace: manifest.trace ?? null }),
@@ -420,7 +423,7 @@ export async function runExplainer({ mode, dryRun = false, only = null, day, tod
     if (stage.stop) { results.push(stage.stop); continue; }
     try {
       // eslint-disable-next-line no-await-in-loop
-      results.push(stage.reuse ? await reuseVideo(stage.reuse) : await deliverKind({ ctx: stage.ctx, video: stage.video, outDir: stage.outDir, now }));
+      results.push(stage.reuse ? await reuseVideo(stage.reuse) : await deliverKind({ ctx: stage.ctx, video: stage.video, outDir: stage.outDir, captions: stage.captions, now }));
     } catch (error) {
       results.push(unexpected(kinds[index], slotOf(kinds[index]), error, log));
     }

@@ -59,6 +59,8 @@ import {
   resolveJobCompany,
   resolveJobDescription,
   resolveJobLocation,
+  resolveMemberSocialCopy,
+  resolveMemberJobGeography,
   resolveOrganizationUrn,
   stripViewCounts,
 } from '../scripts/lib/linkedin-member-copy.mjs';
@@ -479,6 +481,13 @@ describe('the two LinkedIn surfaces stay separate', () => {
     expect(memberCode).toContain('process.exitCode = 1');
   });
 
+  it('passes the structured country to both geography validation and commentary', () => {
+    expect(memberCode).toMatch(/const \{ location, canton, country \} = job\s+\? resolveMemberJobGeography\(job\)/);
+    expect(memberCode).toContain('resolveMemberSocialCopy(selectedCopy, { kind: slot.kind, location, canton, country, title, excerpt })');
+    expect(memberCode).toMatch(/canton,\s+country,\s+socialCopy,/);
+    expect(memberCode).toContain('releaseUnpublishedSocialCopyAssignmentBestEffort(selectedCopy,');
+  });
+
   it('the member poster delegates copy and the article card to the shared builders', () => {
     expect(memberCode).toContain('buildMemberCommentary');
     expect(memberCode).toContain('buildArticleContent');
@@ -534,7 +543,7 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     const a = commentaryOf(ARTICLE_FIXTURE, ARTICLE_FIXTURE.dayA);
     const b = commentaryOf(ARTICLE_FIXTURE, ARTICLE_FIXTURE.dayB);
     expect(a).not.toBe(b);
-    expect(a.split('\n')[0]).not.toBe(b.split('\n')[0]);
+    expect(a.split('\n')[0]).toBe(ARTICLE_FIXTURE.title);
   });
 
   it('the same job on two calendar days yields different Italian copy', () => {
@@ -586,6 +595,209 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     expect(withoutUrn).not.toMatch(/@\[EOC\]\(urn:li:organization:/);
   });
 
+  it('preserves the title inside the excerpt and tracked URL for every job template', () => {
+    for (let index = 0; index < 7; index++) {
+      const text = buildMemberCommentary({
+        kind: 'job', title: 'infermiere', location: 'Zurigo', canton: 'ZH',
+        company: 'Esempio', excerpt: 'Cerchiamo infermiere con esperienza.',
+        url: 'https://example.test/infermiere/?utm_source=linkedin',
+        day: `2026-12-${21 + index}`,
+      });
+      expect(text).toContain('Cerchiamo infermiere con esperienza.');
+      expect(text).toContain('https://example.test/infermiere/?utm_source=linkedin');
+      expect(text.split('\n')[0]).toContain('Zurigo');
+      expect(text).not.toContain('#Ticino');
+    }
+  });
+
+  it('does not invent Ticino for an offer without a location', () => {
+    const text = buildMemberCommentary({ kind: 'job', title: 'Tecnico', url: 'https://example.test/' });
+    expect(text).not.toContain('#Ticino');
+  });
+
+  it('keeps the entire UTM URL and CTA after shortening a long article', () => {
+    const title = 'Imposta alla fonte 2027';
+    const url = ARTICLE_FIXTURE.url + '&utm_medium=social&utm_campaign=daily';
+    const socialCopy = { copyMode: 'codex', hook: title, cta: 'Apri la guida' };
+    const text = commentaryOf(ARTICLE_FIXTURE, ARTICLE_FIXTURE.dayA, {
+      title, url, socialCopy, excerpt: 'Un approfondimento. '.repeat(132).slice(0, 2510),
+    });
+    expect(text.split('\n')[0]).toBe(title);
+    expect(text.split('\n\n').filter(block => block === title)).toHaveLength(1);
+    expect(text).toContain(socialCopy.cta + '\n' + url);
+    expect(text.length).toBeLessThanOrEqual(2900);
+  });
+
+  it('keeps the factual job excerpt once when it repeats the title and company', () => {
+    const excerpt = 'Infermiere presso Esempio';
+    const text = commentaryOf(JOB_FIXTURE, JOB_FIXTURE.dayA, {
+      title: 'Infermiere', company: 'Esempio', organizationUrn: '', excerpt,
+    });
+    expect(text.split('\n\n').filter(block => block === excerpt)).toHaveLength(1);
+  });
+
+  it('uses documented job geography in every template and fallback', () => {
+    const generatedCopy = { copyMode: 'codex', hook: 'La posizione è aperta', cta: 'Apri la scheda' };
+    for (let index = 0; index < 7; index++) {
+      const day = `2026-12-${21 + index}`;
+      for (const socialCopy of [undefined, generatedCopy]) {
+        const job = { kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url, day, socialCopy };
+        const unknown = buildMemberCommentary(job);
+        expect(unknown.split('\n')[0]).toBe('Offerte di lavoro · Tecnico');
+        expect(unknown.replaceAll(job.url, '')).not.toMatch(/Svizzera|Ticino|Italia/i);
+        expect(unknown).toContain(job.url);
+
+        const known = buildMemberCommentary({ ...job, canton: 'ZH', location: 'Zurigo' });
+        expect(known.split('\n')[0]).toContain('Offerte di lavoro in Zurigo');
+        expect(known).toMatch(/lavoro in Svizzera/i);
+        expect(known.replaceAll(job.url, '')).not.toMatch(/Ticino/i);
+      }
+    }
+  });
+
+  it('falls back on the active pack job hook when Ticino is unsupported', () => {
+    // Literal observed in active pack 044a27e7adb3725e, not a mutable pack fixture.
+    const socialCopy = {
+      id: 'li-job-contesto', copyMode: 'codex',
+      hook: 'Per un ruolo in Ticino, leggi le mansioni insieme alla sede indicata.',
+      cta: 'Apri la descrizione della posizione.',
+    };
+    const job = { kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url, day: JOB_FIXTURE.dayA };
+    for (const geo of [{}, { location: 'Zurigo', canton: 'ZH' }, { country: 'CH' }]) {
+      expect(resolveMemberSocialCopy(socialCopy, geo)).toBeNull();
+      expect(buildMemberCommentary({ ...job, ...geo, socialCopy }))
+        .toBe(buildMemberCommentary({ ...job, ...geo }));
+    }
+    expect(buildMemberCommentary({ ...job, canton: 'TI', socialCopy })).toContain(socialCopy.hook);
+    const ctaOnly = { ...socialCopy, hook: 'Un ruolo da valutare', cta: 'Apri l’offerta in Ticino' };
+    expect(resolveMemberSocialCopy(ctaOnly, { canton: 'ZH', country: 'CH' })).toBeNull();
+    const neutral = { ...ctaOnly, cta: 'Apri l’offerta' };
+    expect(buildMemberCommentary({ ...job, socialCopy: neutral })).toContain(neutral.hook);
+  });
+
+  it('uses CH from the structured address without inventing a canton', () => {
+    const job = { jobLocation: { address: { addressCountry: 'CH' } } };
+    const text = buildMemberCommentary({
+      kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url,
+      location: resolveJobLocation(job), country: job.jobLocation.address.addressCountry,
+    });
+    expect(text.split('\n')[0]).toBe('Offerte di lavoro · Tecnico');
+    expect(text).toMatch(/lavoro in Svizzera/i);
+    expect(text.replaceAll(JOB_FIXTURE.url, '')).not.toMatch(/Ticino/i);
+  });
+
+  it('requires evidence for aggregate regions without inventing a half-canton', () => {
+    const basel = { copyMode: 'codex', hook: 'Lavoro a Basilea', cta: 'Apri l’offerta' };
+    expect(resolveMemberSocialCopy(basel)).toBeNull();
+    expect(resolveMemberSocialCopy(basel, { canton: 'ZH', location: 'Zurigo' })).toBeNull();
+    expect(resolveMemberSocialCopy(basel, { country: 'CH' })).toBeNull();
+    for (const canton of ['BS', 'BL', 'BASILEA']) {
+      expect(resolveMemberSocialCopy(basel, { canton })).toBe(basel);
+    }
+    const baselCity = { ...basel, hook: 'Lavoro nel cantone Basilea Città' };
+    expect(resolveMemberSocialCopy(baselCity, { location: 'Basilea' })).toBeNull();
+    expect(resolveMemberSocialCopy(baselCity, { canton: 'BS' })).toBe(baselCity);
+    const appenzell = { ...basel, hook: 'Lavoro in Appenzello' };
+    expect(resolveMemberSocialCopy(appenzell, { canton: 'AI' })).toBe(appenzell);
+    expect(resolveMemberSocialCopy(appenzell, { canton: 'AR' })).toBe(appenzell);
+    expect(resolveMemberSocialCopy(appenzell, { canton: 'ZH' })).toBeNull();
+  });
+
+  it('removes a conflicting canton before validating copy or rendering location', () => {
+    const record = { canton: 'TI', jobLocation: { address: { addressLocality: 'Varese', addressCountry: 'IT' } } };
+    const geo = resolveMemberJobGeography(record);
+    expect(geo).toEqual({ canton: '', country: 'IT', location: 'Varese' });
+    expect(resolveJobLocation(record)).toBe('Varese');
+    const socialCopy = { copyMode: 'codex', hook: 'Lavoro in Ticino', cta: 'Apri l’offerta' };
+    expect(resolveMemberSocialCopy(socialCopy, geo)).toBeNull();
+    for (const location of [geo.location, 'Varese, Canton Ticino']) {
+      const text = buildMemberCommentary({
+        ...geo, location, canton: 'TI', kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url, socialCopy,
+      });
+      expect(text.split('\n')[0]).toBe('Offerte di lavoro · Tecnico · Varese');
+      expect(text.replaceAll(JOB_FIXTURE.url, '')).not.toMatch(/Ticino|Svizzera/i);
+      expect(text).toContain(JOB_FIXTURE.url);
+    }
+  });
+
+  it('uses the flat address from the assembled job dataset before the display label', () => {
+    const cases = [
+      [{ addressCountry: 'IT', addressLocality: 'Varese', location: 'Varese (TI)', canton: 'TI' },
+        { country: 'IT', location: 'Varese', canton: '' }],
+      [{ addressCountry: 'IT', addressLocality: 'Varese (TI)', canton: 'TI' },
+        { country: 'IT', location: 'Varese', canton: '' }],
+      [{ addressCountry: 'CH', addressLocality: 'Lugano' },
+        { country: 'CH', location: 'Lugano', canton: '' }],
+      [{ addressCountry: 'IT', addressLocality: 'Uri' },
+        { country: 'IT', location: 'Uri', canton: '' }],
+      [{ country: 'CH', addressRegion: 'ZH', addressLocality: 'Winterthur', location: 'Display precedente' },
+        { country: 'CH', location: 'Winterthur', canton: 'ZH' }],
+      [{ addressCountry: 'CH', addressLocality: 'Lugano', canton: 'TI',
+        jobLocation: { address: { addressCountry: 'IT', addressLocality: 'Varese' } } },
+        { country: 'IT', location: 'Varese', canton: '' }],
+    ];
+    for (const [record, expected] of cases) {
+      const geo = resolveMemberJobGeography(record);
+      expect(geo).toEqual(expected);
+      const text = buildMemberCommentary({ ...geo, kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url });
+      expect(text.split('\n')[0]).toContain(expected.location);
+      expect(text.replaceAll(JOB_FIXTURE.url, '')).not.toMatch(/Ticino/i);
+      expect(text).toContain(JOB_FIXTURE.url);
+      if (expected.country === 'CH') expect(text).toMatch(/lavoro in Svizzera/i);
+      else expect(text).not.toMatch(/lavoro in Svizzera/i);
+    }
+  });
+
+  it('uses the canonical job canton before a conflicting address region', () => {
+    const job = { addressCountry: 'CH', addressLocality: 'Berna', canton: 'BE', addressRegion: 'NW' };
+    const geo = resolveMemberJobGeography(job);
+    expect(geo).toEqual({ country: 'CH', location: 'Berna', canton: 'BE' });
+    const text = buildMemberCommentary({ ...geo, kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url });
+    expect(text.split('\n')[0]).toContain('Offerte di lavoro in Berna');
+    expect(text).not.toMatch(/Nidvaldo/i);
+    expect(text).toContain(JOB_FIXTURE.url);
+  });
+
+  it('normalizes Swiss suffixes before choosing a hook or rendering the location', () => {
+    const vaud = { copyMode: 'codex', hook: 'Lavoro nel Canton Vaud', cta: 'Apri l’offerta' };
+    const ticino = { ...vaud, hook: 'Lavoro in Ticino' };
+    const geo = { country: 'CH', canton: 'TI', location: 'Locarno, Canton Vaud' };
+    const job = { kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url, day: JOB_FIXTURE.dayA };
+    expect(resolveMemberSocialCopy(vaud, geo)).toBeNull();
+    expect(resolveMemberSocialCopy(ticino, geo)).toBe(ticino);
+    expect(resolveMemberJobGeography({
+      addressCountry: 'CH', canton: 'TI', addressRegion: 'VD', addressLocality: geo.location,
+    })).toEqual({ country: 'CH', canton: 'TI', location: 'Locarno' });
+    for (const location of [geo.location, 'Locarno (TI)', 'Locarno, TI', 'Locarno, Tessin']) {
+      const text = buildMemberCommentary({ ...job, ...geo, location, socialCopy: vaud });
+      expect(text.split('\n')[0]).toBe('Offerte di lavoro in Ticino · Tecnico · Locarno');
+      expect(text).not.toMatch(/Vaud|Tessin|\(TI\)|, TI\b/);
+      expect(text).toContain(JOB_FIXTURE.url);
+    }
+    expect(resolveMemberJobGeography({
+      addressCountry: 'CH', canton: 'TI', addressRegion: 'VD', addressLocality: 'Locarno, Vaud',
+    }).location).toBe('Locarno');
+    for (const location of ['Locarno, Lugano', 'Locarno, Uri']) {
+      expect(resolveMemberJobGeography({ addressCountry: 'CH', canton: 'TI', addressLocality: location }).location).toBe(location);
+    }
+    expect(resolveMemberSocialCopy({ ...vaud, hook: 'Lavoro nel Canton Uri' }, {
+      ...geo, location: 'Locarno, Uri',
+    })).toBeNull();
+    expect(resolveJobLocation({
+      addressCountry: 'CH', canton: 'TI', addressLocality: 'Locarno (TI)',
+    })).toBe('Locarno, Canton Ticino');
+  });
+
+  it('only drops explicit or confirmed Swiss suffixes from a foreign location', () => {
+    const geography = (location: string, canton?: string) =>
+      resolveMemberJobGeography({ addressCountry: 'IT', location, canton });
+    expect(geography('Varese (TI)', 'TI').location).toBe('Varese');
+    expect(geography('Varese, CantON Ticino').location).toBe('Varese');
+    expect(geography('Varese, Ticino').location).toBe('Varese, Ticino');
+    expect(geography('Uri').location).toBe('Uri');
+    expect(geography('Uri, Sardegna').location).toBe('Uri, Sardegna');
+  });
+
   it('missing company or location never blocks the post', () => {
     const text = buildMemberCommentary({
       kind: 'job',
@@ -606,8 +818,8 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     };
     const text = commentaryOf(ARTICLE_FIXTURE, ARTICLE_FIXTURE.dayA, { socialCopy: copy });
     const deterministicLead = commentaryOf(ARTICLE_FIXTURE, ARTICLE_FIXTURE.dayA).split('\n\n')[0];
-    expect(text.startsWith(copy.hook + '\n\n')).toBe(true);
-    expect(text).not.toContain(deterministicLead);
+    expect(text.startsWith(ARTICLE_FIXTURE.title + '\n\n' + copy.hook)).toBe(true);
+    expect(deterministicLead).toBe(ARTICLE_FIXTURE.title);
     expect(text).toContain(ARTICLE_FIXTURE.title);
     expect(text).toContain(copy.cta + '\n' + ARTICLE_FIXTURE.url);
     expect(text).not.toContain('\\n');
@@ -645,9 +857,7 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     const allTemplateDays = Array.from({ length: 7 }, (_, index) =>
       new Date(startDay + index * 86400000).toISOString().slice(0, 10),
     );
-    const locationTemplateDay = allTemplateDays.find((day) =>
-      commentaryOf(JOB_FIXTURE, day).includes('Cerchi lavoro in Svizzera come'),
-    );
+    const locationTemplateDay = allTemplateDays[0];
     const linkCtaTemplateDay = allTemplateDays.find((day) =>
       commentaryOf(JOB_FIXTURE, day).includes('apri la scheda: è il testo'),
     );
@@ -662,7 +872,7 @@ describe('member commentary — daily rotation, no views, search keywords', () =
       locationTemplateDay!,
       { socialCopy: copy },
     );
-    expect(generatedWithoutLocation).toContain(`Annuncio per ${JOB_FIXTURE.title}.`);
+    expect(generatedWithoutLocation.split('\n')[0]).toContain(JOB_FIXTURE.title);
     expect(generatedWithoutLocation).not.toContain('Canton Ticino');
   });
 });
@@ -720,6 +930,20 @@ describe('company mention + job field resolvers', () => {
     );
     expect(formatCompanyMention('EOC', '')).toBe('EOC');
     expect(formatCompanyMention('', 'urn:li:organization:1')).toBe('');
+  });
+
+  it('resolves article canton names only on complete normalized tokens', () => {
+    expect(inferArticleLocation({
+      title: 'Curiosità sulle professioni', path: '/articoli-frontaliere/curiosita-professioni/',
+    })).toBe('');
+    expect(inferArticleLocation({ title: 'Lavorare a Zürich' })).toBe('Zurigo');
+    expect(inferArticleLocation({ path: '/articoli-svizzera/guida-al-canton-uri/' })).toBe('Uri');
+    expect(inferArticleLocation({ path: '/articoli-svizzera/guida-a-san-gallo/' })).toBe('San Gallo');
+    expect(inferArticleLocation({ title: 'Ticino e Zurigo a confronto' })).toBe('');
+    expect(inferArticleLocation({ title: 'Lavoro a Basilea' })).toBe('Basilea');
+    expect(inferArticleLocation({ path: '/articoli-svizzera/lavorare-in-appenzello/' })).toBe('Appenzello');
+    expect(inferArticleLocation({ title: 'Lavoro a Basilea Città' })).toBe('Basilea Città');
+    expect(inferArticleLocation({ title: 'Un confronto appenzellese' })).toBe('');
   });
 
   it('reads company, location and description off a real job-shaped record', () => {
