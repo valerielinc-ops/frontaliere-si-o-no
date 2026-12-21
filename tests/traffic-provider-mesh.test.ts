@@ -114,8 +114,8 @@ describe('traffic provider mesh', () => {
 
     expect(chain.map((provider) => provider.id)).toEqual(TRAFFIC_PROVIDER_ORDER);
     expect(JSON.stringify(chain)).not.toContain('tt');
-    expect(chain.find((provider) => provider.id === 'google-routes')?.budgetScope).toBe('google');
-    expect(chain.find((provider) => provider.id === 'google-maps')?.budgetScope).toBe('google');
+    expect(chain.map((provider) => provider.id)).not.toContain('google-routes');
+    expect(chain.map((provider) => provider.id)).not.toContain('google-maps');
   });
 
   it('rejects unsafe budget syntax and accepts strict decimal integers', () => {
@@ -193,25 +193,16 @@ describe('traffic provider mesh', () => {
     }
   });
 
-  it('calls Google Routes with a traffic-aware field mask and parses durations', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({ routes: [{ duration: '480s', staticDuration: '180s' }] }),
-    });
+  it.each(['google-routes', 'google-maps'])('rejects the retired %s adapter without fetching', async (provider) => {
+    const fetchMock = vi.fn();
 
-    await expect(getTrafficSegmentTravelTimes(
-      'google-routes',
-      45.8,
-      9.0,
-      45.81,
-      9.01,
-      { googleRoutesApiKey: 'google-key', fetchImpl: fetchMock },
-    )).resolves.toEqual({ durationNormalSec: 180, durationTrafficSec: 480 });
+    await expect(getTrafficSegmentTravelTimes(provider, 45.8, 9.0, 45.81, 9.01, {
+      googleRoutesApiKey: 'google-key',
+      googleApiKey: 'legacy-key',
+      fetchImpl: fetchMock,
+    })).rejects.toThrow('provider not configured');
 
-    const [url, init] = fetchMock.mock.calls[0];
-    expect(url).toContain('routes.googleapis.com/directions/v2:computeRoutes');
-    expect(init.headers['X-Goog-FieldMask']).toContain('routes.staticDuration');
-    expect(init.body).toContain('TRAFFIC_AWARE');
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('uses the Mapbox traffic profile and preserves typical duration as baseline', async () => {

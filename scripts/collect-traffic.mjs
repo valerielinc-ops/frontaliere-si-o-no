@@ -5,7 +5,6 @@
  * Designed to run inside the traffic-scheduler.yml GitHub Actions workflow,
  * dispatched on schedule by Cloud Scheduler. Uses GOOGLE_APPLICATION_CREDENTIALS
  * for Firebase auth and prefers TOMTOM_API_KEY for the live routing provider.
- * GOOGLE_MAPS_API_KEY remains supported as a temporary fallback during migration.
  *
  * After every successful Firestore write the script also mirrors the
  * just-collected state into the on-disk JSON files consumed by the static
@@ -29,8 +28,6 @@ import { snapshotBorderWaitFiles } from './snapshot-border-wait-history.mjs';
 
 const hereApiKey = process.env.HERE_API_KEY;
 const tomtomApiKey = process.env.TOMTOM_API_KEY;
-const googleApiKey = process.env.GOOGLE_MAPS_API_KEY;
-const googleRoutesApiKey = process.env.GOOGLE_ROUTES_API_KEY || googleApiKey;
 const mapboxSecretToken = process.env.MAPBOX_SECRET_TOKEN;
 const mapboxAccessToken = mapboxSecretToken || process.env.MAPBOX_PUBLIC_TOKEN;
 const geoapifyApiKey = process.env.GEOAPIFY_API_KEY;
@@ -39,9 +36,9 @@ const openrouteserviceApiKey = process.env.OPENROUTESERVICE_API_KEY;
 const stadiaApiKey = process.env.STADIA_API_KEY;
 const enableWebcam = process.env.ENABLE_WEBCAM_ANALYSIS === '1';
 
-if (!hereApiKey && !tomtomApiKey && !googleApiKey && !googleRoutesApiKey && !mapboxAccessToken
+if (!hereApiKey && !tomtomApiKey && !mapboxAccessToken
   && !geoapifyApiKey && !graphhopperApiKey && !openrouteserviceApiKey && !stadiaApiKey) {
-  console.error('❌ No routing API key set (HERE/TomTom/Google/Mapbox/Geoapify/GraphHopper/ORS/Stadia)');
+  console.error('❌ No routing API key set (HERE/TomTom/Mapbox/Geoapify/GraphHopper/ORS/Stadia)');
   process.exit(1);
 }
 
@@ -61,8 +58,6 @@ try {
 const { collected, errors, skipped } = await runTrafficCollection({
   hereApiKey,
   tomtomApiKey,
-  googleApiKey,
-  googleRoutesApiKey,
   mapboxAccessToken,
   mapboxSecretToken,
   geoapifyApiKey,
