@@ -339,7 +339,11 @@ function buildJobFromApi(listing) {
   // City-first: resolve the specific city before the broader state, so it wins
   // over inferAnyCanton's TARGET_CANTONS array-order sensitivity (a combined
   // "city + state" string could let the state's canton override the city).
-  const canton = normalizeSwissCantonCode(stateAbbr) || resolveVacancyCanton(city, { fallbackCanton: 'VS', inferCanton: value => inferAnyCanton(value) || inferAnyCanton(state) });
+  const canton = normalizeSwissCantonCode(stateAbbr) || resolveVacancyCanton(city, {
+    fallbackCanton: 'VS',
+    inferCanton: (value) => inferAnyCanton(value) || inferAnyCanton(state),
+    postalCode: apiZipCode,
+  });
   const postalCode = inferPostalCode(city, apiZipCode);
   const location = city || state || 'Verbier';
 

@@ -303,7 +303,10 @@ export async function fetchAllEtatDeFribourgJobs() {
     await new Promise((resolve) => setTimeout(resolve, delayMs));
 
     const city = row.city || detail?.city || 'Fribourg';
-    const canton = locations.resolve(detailUrl, () => resolveVacancyCanton(city, { fallbackCanton: 'FR' }));
+    const canton = locations.resolve(detailUrl, () => resolveVacancyCanton(city, {
+      fallbackCanton: 'FR',
+      postalCode: detail?.city === city ? detail.postalCode : undefined,
+    }));
     if (canton === undefined) continue;
     const postalCode = detail?.postalCode || inferPostalCode(city);
     const urlHash = createHash('sha1').update(detailUrl).digest('hex').slice(0, 12);

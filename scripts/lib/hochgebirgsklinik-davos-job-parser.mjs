@@ -515,9 +515,13 @@ export async function fetchAllHochgebirgsklinikDavosJobs() {
     // Location: from location array or location_objects
     const locationArr = doc.location || [];
     const location = locationArr[0] || 'Davos';
+    const fullAddress = (doc.full_address || [])[0] || '';
+    const sourcePostalCode = fullAddress.match(/\b(7\d{3})\b/)?.[1];
+    const postalCode = sourcePostalCode || '7270';
     const publicUrl = buildPublicUrl(doc);
     const canton = locations.resolve(publicUrl, () => resolveVacancyCanton(location, {
       fallbackCanton: 'GR',
+      postalCode: locationArr[0] ? sourcePostalCode : undefined,
     }));
     if (canton === undefined) continue;
 
@@ -560,11 +564,6 @@ export async function fetchAllHochgebirgsklinikDavosJobs() {
     } catch {
       // Preserve the API's genuine body/application URL when publication is unavailable.
     }
-
-    // Postal code from full_address
-    const fullAddress = (doc.full_address || [])[0] || '';
-    const postalMatch = fullAddress.match(/\b(7\d{3})\b/);
-    const postalCode = postalMatch ? postalMatch[1] : '7270';
 
     // Street address from full_address
     const streetMatch = fullAddress.match(/^(.+?),\s*\d{4}/);

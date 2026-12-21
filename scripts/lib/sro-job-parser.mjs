@@ -264,6 +264,7 @@ export async function fetchAllSroJobs() {
     const canton = locations.resolve(detailUrl, () => resolveVacancyCanton(location, {
       fallbackCanton: 'BE',
       inferCanton: inferSwissTargetCanton,
+      postalCode: locality ? address.postalCode : undefined,
     }));
     if (canton === undefined) continue;
 
