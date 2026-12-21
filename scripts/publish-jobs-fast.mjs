@@ -1196,7 +1196,10 @@ export async function prepareSitemapUpdates(
   for (const loc of stalePublishedRemovals.get("/sitemap-jobs.xml") || [])
     rootRemovals.add(loc);
   const italianCandidates = entries.filter(
-    (entry) => entry.loc && localeForRoute(new URL(entry.loc).pathname) === "it",
+    (entry) =>
+      typeof entry?.loc === "string" &&
+      entry.loc.startsWith(`${BASE_URL}/`) &&
+      localeForRoute(entry.loc.slice(BASE_URL.length)) === "it",
   );
   const legacyLocs = new Set();
   if (italianCandidates.length > 0) {
