@@ -9,8 +9,10 @@
  *     error, in `live` and in the workflow's `dry` runs alike. The fixture voice exists only in tests and behind the
  *     explicit `--allow-fixture-voice` option, which is refused when `SOCIAL_EXPLAINER_LIVE=true`.
  *  2. BEFORE the upload and the queue (`videoProblems`): the result must come from a real voice provider, its checks
- *     must contain a PASSED (not skipped) re-transcription, and it must carry `aiDisclosureInVideo: true`.
+ *     must contain a PASSED (not skipped) re-transcription and the expected disclosure proof.
  */
+
+import { requiresExplainerAiDisclosure } from '../social-video/lib/ai-disclosure.mjs';
 
 export const FIXTURE_PROVIDER = 'fixture';
 
@@ -37,10 +39,10 @@ function providerOf(video) {
  * What a built video must prove before it is uploaded or queued.
  *
  * @param {object} video the result of the kit's buildExplainer
- * @param {{ allowFixture?: boolean }} [opts] a proof run with the explicit fixture option skips the voice checks only
+ * @param {{ allowFixture?: boolean, env?: NodeJS.ProcessEnv }} [opts] a proof run with the explicit fixture option skips the voice checks only
  * @returns {string[]} problems, empty when the video may go on
  */
-export function videoProblems(video, { allowFixture = false } = {}) {
+export function videoProblems(video, { allowFixture = false, env = process.env } = {}) {
   if (allowFixture) return [];
   const problems = [];
   const provider = providerOf(video);
@@ -54,6 +56,9 @@ export function videoProblems(video, { allowFixture = false } = {}) {
   else if (transcription.skipped || transcription.ok !== true) problems.push(`la ritrascrizione non è superata (${transcription.skipped ? 'saltata' : 'fallita'}): ${transcription.detail ?? 'senza dettaglio'}`);
   if (video?.checksSummary && video.checksSummary.ok === false) problems.push(`controlli bloccanti falliti: ${(video.checksSummary.blockingFailed ?? []).join(', ') || 'senza nome'}`);
 
-  if (video?.aiDisclosureInVideo !== true) problems.push('manca aiDisclosureInVideo: true (la dichiarazione IA nel video non è dimostrata)');
+  const expectedDisclosure = requiresExplainerAiDisclosure(provider, env);
+  if (video?.aiDisclosureInVideo !== expectedDisclosure) {
+    problems.push(`manca aiDisclosureInVideo: ${expectedDisclosure} (lo stato atteso della dichiarazione IA nel video non è dimostrato)`);
+  }
   return problems;
 }

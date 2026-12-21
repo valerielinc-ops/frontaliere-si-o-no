@@ -35,6 +35,8 @@ import { JOBS_WIN_SETTLE, motifSchedule, motifMarkup } from '../scripts/social-v
 // @ts-expect-error moduli .mjs senza tipi
 import { fmtNum, decimalsOf, hookCoverTime, HOOK_OPTION_IN, HOOK_WORD_IN, waitPulse, WAIT_PULSE } from '../scripts/social-video/lib/scenes.mjs';
 // @ts-expect-error moduli .mjs senza tipi
+import { requiresExplainerAiDisclosure } from '../scripts/social-video/lib/ai-disclosure.mjs';
+// @ts-expect-error moduli .mjs senza tipi
 import { compareFinals, checkCoverTitle, checkStorySafe, checkAiDisclosure, GRID_CROP } from '../scripts/social-video/lib/dom-qa.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { CONFIG, validateExplainerConfig, loadExplainerConfig, kitVersion, canonicalJson } from '../scripts/social-video/lib/config.mjs';
@@ -786,7 +788,7 @@ describe('v2.2: storie (max 60 s, zona sicura)', () => {
 describe('v2.3: dichiarazione «Voce generata con IA» dentro il video', () => {
   const txt = CONFIG.disclosure.aiVoiceText;
   const ok = (t: number) => ({ t, text: txt, opacity: 1, top: 1258, bottom: 1302, left: 300, right: 700 });
-  it('il testo sta nella configurazione e nomina l’IA; non è disattivabile', () => {
+  it('il testo è validato nella configurazione del kit', () => {
     expect(txt).toBe('Voce generata con IA');
     const c = JSON.parse(JSON.stringify(CONFIG));
     c.disclosure.aiVoiceText = 'Video del sito';
@@ -805,6 +807,25 @@ describe('v2.3: dichiarazione «Voce generata con IA» dentro il video', () => {
     const top = Number(/#aidisc\{[^}]*top:(\d+)px/u.exec(css)?.[1]);
     expect(top).toBeGreaterThanOrEqual(CONFIG.checks.storySafeTopPx);
     expect(top + 50).toBeLessThanOrEqual(1920 - CONFIG.checks.storySafeBottomPx);
+  });
+  it.each([
+    ['openai-realtime', 'off', false],
+    ['supertonic', 'off', true],
+    ['openai-realtime', 'on', true],
+    ['openai-realtime', undefined, true],
+    ['openai-realtime', 'invalid', true],
+  ] as const)('composizione con provider %s e modalità %s', (provider, mode, expected) => {
+    const s = normalizeScript(example(EXAMPLES[0]));
+    const includeAiDisclosure = requiresExplainerAiDisclosure(provider, { SOCIAL_AI_LABEL_MODE: mode });
+    const comp = composeExplainer(s, fakeAligned(s), { includeAiDisclosure });
+    expect(includeAiDisclosure).toBe(expected);
+    expect(comp.html.includes('id="aidisc"')).toBe(expected);
+  });
+  it('controllo DOM in off: tutti i campioni devono essere privi del nodo', () => {
+    const absent = { t: 0, missing: true };
+    expect(checkAiDisclosure([absent, { ...absent, t: 1 }], null).ok).toBe(true);
+    expect(checkAiDisclosure([absent, ok(1)], null).ok).toBe(false);
+    expect(checkAiDisclosure([], null).ok).toBe(false);
   });
   it('controllo DOM: assente, diversa, trasparente o fuori zona → bloccante', () => {
     const lim = { topPx: 250, bottomPx: 340 };

@@ -213,6 +213,8 @@ ripieghi: modello mancante o con hash sbagliato, errore del runtime o dell'ASR =
 
 ## Licenze
 
+`SOCIAL_AI_LABEL_MODE=off` omette la dichiarazione per provider come Cedar. Il default locale è `on`. Supertonic conserva sempre la riga richiesta dalla licenza. Il QA controlla l’assenza del nodo in modalità off per Cedar e testo, opacità e posizione quando la riga è richiesta.
+
 Font Space Grotesk e Inter: OFL (testi in `assets/fonts/`). GSAP 3.15.0: licenza
 standard «no charge» (`assets/vendor/GSAP-LICENSE.txt`). Effetti sonori: originali,
 generati da `tools/make-sfx.mjs`. Nessuna musica inclusa.

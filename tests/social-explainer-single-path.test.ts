@@ -114,10 +114,17 @@ describe('traceability of an explainer video', () => {
 
   it('reads what buildExplainer returned and says null for what it did not', () => {
     const full = explainerTrace({ video: { kitVersion: '1.4.0', voice: { provider: 'supertonic', id: 'M1', direction: 'regia-2' }, hookType: 'myth', qa }, script });
-    expect(full).toEqual({ kitVersion: '1.4.0', voiceId: 'M1', voiceDirection: 'regia-2', hookMotif: 'queue', hookType: 'myth', qaOutcome: 'ok · 2/2 bloccanti · 1 avvisi', aiDisclosureInVideo: null });
+    expect(full).toEqual({ kitVersion: '1.4.0', voiceId: 'M1', voiceDirection: 'regia-2', hookMotif: 'queue', hookType: 'myth', qaOutcome: 'ok · 2/2 bloccanti · 1 avvisi', aiDisclosureInVideo: null, voiceProvider: 'supertonic' });
     const bare = explainerTrace({ video: {}, script: { scenes: [{ type: 'hook', show: {} }] } });
     expect(bare).toEqual({ kitVersion: null, voiceId: null, voiceDirection: null, hookMotif: null, hookType: null, qaOutcome: null, aiDisclosureInVideo: null });
     expect(Object.keys(bare)).toEqual([...EXPLAINER_TRACE_KEYS]);
+  });
+
+  it('keeps the legacy trace shape for a voice ID without provider evidence', () => {
+    const legacy = explainerTrace({ video: { voice: 'M1' } });
+    expect(legacy.voiceId).toBe('M1');
+    expect(Object.keys(legacy)).toEqual([...EXPLAINER_TRACE_KEYS]);
+    expect(explainerTrace({ video: { voice: 'M1', qa: { provider: ' Supertonic ' } } }).voiceProvider).toBe('supertonic');
   });
 
   it('summarises the checks: a failed blocking check is «non ok»', () => {

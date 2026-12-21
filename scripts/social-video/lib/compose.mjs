@@ -142,6 +142,7 @@ function captionMarkup(words, groups, scenes) {
  */
 export function composeExplainer(script, aligned, opts = {}) {
   const format = opts.format ?? 'portrait';
+  const includeAiDisclosure = opts.includeAiDisclosure ?? true;
   const { width, height, cardRect, safe } = explainerLayout(format);
   const scenes = script.scenes;
   const N = scenes.length;
@@ -317,7 +318,7 @@ ${markups.join('\n')}</div>
 </div>
 <div id="outro" class="clip" data-start="${r3(Math.max(0, oStart - 0.2))}" data-duration="${r3(duration - Math.max(0, oStart - 0.2))}" data-track-index="2"><div id="confetti"></div>${outroMarkup(outro, { wide: Boolean(safe) })}</div>
 <div id="src" class="clip" data-start="0" data-duration="${r3(oStart - 0.2)}" data-track-index="3">${srcHtml}</div>
-<div id="aidisc" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="5"><span>${esc(voiceDisclosure(script.language, format))}</span></div>
+${includeAiDisclosure ? `<div id="aidisc" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="5"><span>${esc(voiceDisclosure(script.language, format))}</span></div>` : ''}
 <div id="caps" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="4" data-track-kind="captions">${caps.html}</div>
 </div>`;
 
