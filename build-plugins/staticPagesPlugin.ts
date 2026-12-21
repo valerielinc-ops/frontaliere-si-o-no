@@ -160,10 +160,16 @@ const WITHHOLDING_TABLES_STATIC_COPY: Record<WithholdingTableLocale, {
  },
 };
 
-function renderOfficialWithholdingTaxTables(locale: WithholdingTableLocale): string {
+export function renderOfficialWithholdingTaxTables(locale: WithholdingTableLocale, year: WithholdingTableYear): string {
  const copy = WITHHOLDING_TABLES_STATIC_COPY[locale];
- const guide = withholdingCodeGuideLink(locale);
- const tableGroups = getOfficialWithholdingTaxTableGroups(2026).map((group) => {
+ const annualCopy = WITHHOLDING_2027_COPY[locale];
+ const heading = year === 2026 ? copy.heading : annualCopy.yearLink[2027];
+ const intro = year === 2026 ? copy.intro : annualCopy.intro;
+ const yearLink = withholdingOtherYearLink(year, locale);
+ const guide = year === 2026
+  ? withholdingCodeGuideLink(locale)
+  : { href: WITHHOLDING_2027_DIAGRAM_URL, label: annualCopy.diagramLabel };
+ const tableGroups = getOfficialWithholdingTaxTableGroups(year).map((group) => {
   const titleId = `official-withholding-tables-${group.id}`;
   const tableLinks = group.tables.map((table) =>
    `<li class="s-wP4Jn1"><a class="s-OsohZU" href="${esc(table.url)}" target="_blank" rel="noopener noreferrer">${esc(table.label[locale])}</a><p class="s-F2hp6o">${esc(table.detail[locale])}</p></li>`,
@@ -171,7 +177,7 @@ function renderOfficialWithholdingTaxTables(locale: WithholdingTableLocale): str
   return `<h3 id="${titleId}" class="mt-4 text-base font-semibold text-heading">${esc(group.label[locale])}</h3><ul aria-labelledby="${titleId}" class="s-2u1Hmp">${tableLinks}</ul>`;
  }).join('');
 
- return `<section class="s-Zua2Uq" aria-labelledby="official-withholding-tables-title"><h2 id="official-withholding-tables-title" class="s-pIiivc">${esc(copy.heading)}</h2><p class="s-F2hp6o">${esc(copy.intro)}</p><p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(guide.href)}">${esc(guide.label)}</a></p>${tableGroups}<p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL)}" target="_blank" rel="noopener noreferrer">${esc(copy.overviewLabel)}</a></p></section>`;
+ return `<section class="s-Zua2Uq" aria-labelledby="official-withholding-tables-title"><h2 id="official-withholding-tables-title" class="s-pIiivc">${esc(heading)}</h2><p class="s-F2hp6o">${esc(intro)}</p><p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(yearLink.href)}">${esc(yearLink.label)}</a></p><p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(guide.href)}">${esc(guide.label)}</a></p>${tableGroups}<p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL)}" target="_blank" rel="noopener noreferrer">${esc(copy.overviewLabel)}</a></p></section>`;
 }
 
 // FAQ-hub path builder — the ONE source of the four hub slugs (router-safe
@@ -251,6 +257,11 @@ import { resolveFiscoLocaleSeoByPath } from './shared/fiscoLocaleSeo';
 import {
  getOfficialWithholdingTaxTableGroups,
  withholdingCodeGuideLink,
+ withholdingOtherYearLink,
+ withholdingRatesPath,
+ WITHHOLDING_2027_COPY,
+ WITHHOLDING_2027_DIAGRAM_URL,
+ type WithholdingTableYear,
  OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
  type WithholdingTableLocale,
 } from '../services/fisco/officialWithholdingTaxTables';
@@ -5975,9 +5986,9 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const editorialSourcesHtml = (isGlossaryDetailPage || fiscoSlugs.includes(firstSeg))
  ? renderAuthoritativeSourcesHtml(localeKey, undefined, { section: 's-Zua2Uq', heading: 's-fd95FC', list: 's-2u1Hmp', item: 's-wP4Jn1' })
  : '';
- const staticOfficialWithholdingTables = sourcePathForContent.replace(/\/+$/, '') === '/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2026'
- ? renderOfficialWithholdingTaxTables(localeKey)
- : '';
+ const withholdingSourcePath = `${sourcePathForContent.replace(/\/+$/, '')}/`;
+ const withholdingYear = ([2026, 2027] as const).find(year => withholdingRatesPath(year, 'it') === withholdingSourcePath);
+ const staticOfficialWithholdingTables = withholdingYear ? renderOfficialWithholdingTaxTables(localeKey, withholdingYear) : '';
  const blogSourcesHtml = isBlogDetailPage
  ? renderAuthoritativeSourcesHtml(localeKey, undefined, { section: 's-Zua2Uq', heading: 's-pIiivc', list: 's-2u1Hmp', item: 's-wP4Jn1' })
  : '';
