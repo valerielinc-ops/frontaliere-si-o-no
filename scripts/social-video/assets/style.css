@@ -229,3 +229,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#4aa8f0}
 [data-theme="collage"] .reading-mark{
   background-image:linear-gradient(105deg,transparent 8%,#f2cb73 33%,#f5e0a7 53%,transparent 74%);
 }
+
+/* Le clausole dell'articolo occupano una fascia dedicata sotto la scheda. */
+.grp.clause{
+  top:1040px;bottom:auto;height:154px;align-items:center;overflow:hidden;
+  color:#fff;background:#211849;border-radius:22px;
+}
+.clause .gbox{padding:0 8px}
+.clause .cw{padding:0 5px;line-height:1;border-radius:8px;-webkit-text-stroke:0;text-shadow:none}
+[data-theme="collage"] .grp.clause{background:#53201a}

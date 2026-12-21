@@ -983,6 +983,18 @@
   /* ───────────── sottotitoli cinetici: ingresso per parola, parola attiva in pillola ───────────── */
   PLAN.captions.forEach(function (g) {
     var el = E(g.id);
+    if (g.prominent) {
+      // La clausola usa lo spazio sotto la scheda; testo e accento seguono gli stessi tempi della voce.
+      ft(el, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: SNAP, ease: 'power3.out' }, g.start);
+      g.words.forEach(function (w) {
+        var word = E(w.id);
+        ft(word, { opacity: 0, y: 35, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: SNAP, ease: 'power3.out' }, w.start);
+        st(word, { backgroundColor: w.key ? '#fbbf24' : '#fff', color: '#171236' }, w.start);
+        st(word, { backgroundColor: 'transparent', color: '#fff' }, Math.max(w.start + SNAP, Math.min(w.end, g.end)));
+      });
+      st(el, { opacity: 0 }, g.end);
+      return;
+    }
     ft(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, g.start);
     g.words.forEach(function (w, k) {
       var wel = E(w.id), on = w.key ? '#fbbf24' : '#533afd', fg = w.key ? '#1b1b3a' : '#ffffff';

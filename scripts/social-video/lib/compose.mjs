@@ -127,24 +127,29 @@ export function captionGroups(words) {
   return groups;
 }
 
-function captionMarkup(words, groups, scenes) {
+const ARTICLE_CLAUSE_SCENES = new Set(['date', 'document', 'percent', 'compare', 'steps', 'recap']);
+
+function captionMarkup(words, groups, scenes, prominentArticle) {
   const plan = [];
   const html = groups.map((idxs, g) => {
     const text = idxs.map((k) => words[k].text).join(' ');
-    const f = fitText(text, { font: FONTS.display700, maxWidth: 612, maxLines: 2, maxSize: 58, minSize: 44 });
+    const scene = scenes[words[idxs[0]].scene];
+    const prominent = prominentArticle && ARTICLE_CLAUSE_SCENES.has(scene.type);
+    const f = fitText(text, { font: FONTS.display700, maxWidth: prominent ? 626 : 612, maxLines: 2, maxSize: prominent ? 72 : 58, minSize: 44 });
     // righe come le ha calcolate la misura: niente a-capo del browser
     let pos = 0;
     const lineIdx = f.lines.map((l) => { const n = l.split(' ').length; const r = idxs.slice(pos, pos + n); pos += n; return r; });
-    const emph = scenes[words[idxs[0]].scene].emphasis ?? [];
+    const emph = scene.emphasis ?? [];
     const first = words[idxs[0]], last = words[idxs[idxs.length - 1]];
     const nextFirst = groups[g + 1] ? words[groups[g + 1][0]].start : Infinity;
     const start = Math.max(0.05, first.start - 0.05);
     const end = Math.min(last.end + 0.2, nextFirst - 0.07);
     plan.push({
       id: `g${g}`, start: r3(start), end: r3(Math.max(end, start + 0.2)),
+      ...(prominent ? { prominent } : {}),
       words: idxs.map((k) => ({ id: `w${k}`, i: k, start: r3(words[k].start), end: r3(words[k].end), key: isKeyWord(words[k], emph) })),
     });
-    return `<div class="grp" id="g${g}" style="font-size:${f.size}px"><div class="gbox">${lineIdx.map((r) => `<div class="gl">${r.map((k) => `<span class="cw" id="w${k}" style="font-size:${f.size}px">${esc(words[k].text)}</span>`).join('')}</div>`).join('')}</div></div>`;
+    return `<div class="grp${prominent ? ' clause' : ''}" id="g${g}" style="font-size:${f.size}px"><div class="gbox">${lineIdx.map((r) => `<div class="gl">${r.map((k) => `<span class="cw" id="w${k}" style="font-size:${f.size}px">${esc(words[k].text)}</span>`).join('')}</div>`).join('')}</div></div>`;
   }).join('\n');
   return { html, plan };
 }
@@ -307,7 +312,7 @@ export function composeExplainer(script, aligned, opts = {}) {
 
   // ── didascalie ───────────────────────────────────────────────────────────
   const groups = captionGroups(words);
-  const caps = captionMarkup(words, groups, scenes);
+  const caps = captionMarkup(words, groups, scenes, script.kind === 'article' && format === 'portrait');
 
   // ── scenario ─────────────────────────────────────────────────────────────
   const QPERIOD = 4.5;
