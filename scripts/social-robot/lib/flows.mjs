@@ -27,10 +27,10 @@ export const INSTAGRAM_HOME = 'https://www.instagram.com/';
 export const TIKTOK_UPLOAD = 'https://www.tiktok.com/tiktokstudio/upload';
 export const TIKTOK_CONTENT = 'https://www.tiktok.com/tiktokstudio/content';
 export const TIKTOK_CONTENT_LOOKUP_MS = 30_000;
-const TIKTOK_POST_LIST_API = /\/tiktok\/creator\/manage\/item_list\//;
+export const TIKTOK_POST_LIST_API = /\/tiktok\/creator\/manage\/item_list\//;
 // Values read from Studio on 2026-10-31, on every published public post.
-const TIKTOK_POST_STATUS_PUBLISHED = 102;
-const TIKTOK_POST_VISIBILITY_PUBLIC = 1;
+export const TIKTOK_POST_STATUS_PUBLISHED = 102;
+export const TIKTOK_POST_VISIBILITY_PUBLIC = 1;
 // A literal, not an import: the launchd snapshot copies only scripts/social-robot.
 const TIKTOK_SPOKEN_CREATIVES = new Set(['answer-voice-v1', 'explainer-v1']);
 // Creatives whose voice and images are synthetic: the platform's «AI-generated

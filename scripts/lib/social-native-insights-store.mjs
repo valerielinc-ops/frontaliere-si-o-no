@@ -1,3 +1,9 @@
+import {
+  TIKTOK_STUDIO_MAX_ROWS,
+  TIKTOK_STUDIO_RETENTION_DAYS,
+  tiktokStudioSnapshotKey,
+  validateTikTokStudioSnapshots,
+} from './tiktok-studio-contract.mjs';
 import { validateSocialNativeInsightsDocument } from './social-native-insights-schema.mjs';
 import { socialCopyRevisionId } from './social-copy-revision.mjs';
 import {
@@ -288,6 +294,25 @@ export function mergePrivateInstagramStoryState(existing, {
   };
 }
 
+/** Keep the latest cumulative observation in each per-video age bucket. */
+export function mergePrivateTikTokStudioSnapshots(existing = [], additions = [], { asOf = new Date() } = {}) {
+  const asOfMs = new Date(asOf).getTime();
+  if (!Number.isFinite(asOfMs)) throw new TypeError('TikTok Studio asOf must be valid');
+  validateTikTokStudioSnapshots(existing, asOfMs);
+  validateTikTokStudioSnapshots(additions, asOfMs);
+  const cutoff = asOfMs - TIKTOK_STUDIO_RETENTION_DAYS * 86_400_000;
+  const byWindow = new Map();
+  for (const row of [...existing, ...additions]) {
+    if (Date.parse(row.snapshotAt) < cutoff) continue;
+    const key = tiktokStudioSnapshotKey(row);
+    const previous = byWindow.get(key);
+    if (!previous || row.snapshotAt >= previous.snapshotAt) byWindow.set(key, row);
+  }
+  return [...byWindow.values()]
+    .sort((left, right) => left.snapshotAt.localeCompare(right.snapshotAt) || left.videoId.localeCompare(right.videoId))
+    .slice(-TIKTOK_STUDIO_MAX_ROWS);
+}
+
 /** Merge one channel's new observations without replacing other private channels. */
 export function mergePrivateSocialInsightPosts(existingPosts, additions) {
   const byKey = new Map();
@@ -447,7 +472,11 @@ export async function updatePrivateSocialNativeInsights(db, updateDocument, { up
     const snapshot = await transaction.get(reference);
     const current = snapshot.exists ? normalizePersistedSocialNativeInsights(snapshot.data()) : EMPTY_DOCUMENT;
     validateSocialNativeInsightsDocument(current, { asOf: updatedAt });
-    const next = await updateDocument(current);
+    const update = await updateDocument(current);
+    // Older channel-specific writers replace the document without this field.
+    const next = current.tiktokStudioSnapshots && !Object.hasOwn(update, 'tiktokStudioSnapshots')
+      ? { ...update, tiktokStudioSnapshots: current.tiktokStudioSnapshots }
+      : update;
     validateSocialNativeInsightsDocument(next, { asOf: updatedAt });
     if (JSON.stringify(next) === JSON.stringify(current)) {
       return { bytes: Buffer.byteLength(JSON.stringify(current), 'utf8'), changed: false };

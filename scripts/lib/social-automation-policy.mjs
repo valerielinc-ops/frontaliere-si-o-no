@@ -29,6 +29,10 @@ export function isTikTokBrowserPublishingApproved(env = process.env) {
   return env.SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED === 'true';
 }
 
+export function isTikTokStudioBrowserInsightsApproved(env = process.env) {
+  return env.TIKTOK_STUDIO_BROWSER_INSIGHTS_APPROVED === 'true';
+}
+
 export function isInstagramBrowserInsightsApproved(env = process.env) {
   return env.META_INSTAGRAM_BROWSER_INSIGHTS_APPROVED === 'true';
 }
