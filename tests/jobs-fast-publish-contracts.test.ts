@@ -772,7 +772,7 @@ describe("jobs fast-publish HTML asset contract", () => {
     ).toEqual([stalePath]);
   });
 
-  it("admits pending hub retries inside the same 200-page budget as active jobs", () => {
+  it("admits pending hub retries inside the same 200-page budget as active jobs", async () => {
     const retryCantons = ALL_CANTON_CODES.filter((canton) => canton !== "TI").slice(0, 12);
     const retryHubs = retryCantons
       .flatMap((canton) =>
@@ -785,7 +785,7 @@ describe("jobs fast-publish HTML asset contract", () => {
       previousPaths: [],
     }));
 
-    const selected = selectBatch(
+    const selected = await selectBatch(
       candidates,
       () => 4,
       (jobs) => planFastLaneHubUpdates(jobs, retryHubs),
@@ -810,10 +810,10 @@ describe("jobs fast-publish HTML asset contract", () => {
     expect(batch.at(-1)).toBe(pending[199]);
   });
 
-  it("does not charge retry paths twice when their canton is already in the batch", () => {
+  it("does not charge retry paths twice when their canton is already in the batch", async () => {
     const sameCantonRetries = planFastLaneHubUpdates([{ canton: "TI" }])
       .filter((hub) => hub.canton === "TI");
-    const selected = selectBatch(
+    const selected = await selectBatch(
       Array.from({ length: 50 }, (_, index) => ({
         id: `job-${index}`,
         job: { canton: "TI" },
@@ -826,8 +826,8 @@ describe("jobs fast-publish HTML asset contract", () => {
     expect(selected).toHaveLength(48);
   });
 
-  it("does not admit the first active job when fixed hub retries exceed the page cap", () => {
-    const selected = selectBatch(
+  it("does not admit the first active job when fixed hub retries exceed the page cap", async () => {
+    const selected = await selectBatch(
       [{ id: "active", job: { canton: "TI" }, previousPaths: [] }],
       () => 4,
       () => Array.from({ length: 197 }, (_, index) => ({ path: `/retry-${index}/` })),
