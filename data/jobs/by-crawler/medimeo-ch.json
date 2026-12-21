@@ -1,7 +1,7 @@
 {
   "crawlerKey": "medimeo-ch",
-  "assembledAt": "2026-12-21T09:13:38.382Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-21T22:05:37.505Z",
+  "runId": "179788682629964780",
   "jobs": [
     {
       "id": "medimeo-ch-fb088acc5bb8",
@@ -83,7 +83,9 @@
         "fr": [
           "allgemeinmedizinerin-hausarzt-allgemeine-innere-medizin-50-90-familiare-praxis-attraktiver"
         ]
-      }
+      },
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T22:04:29.005Z"
     },
     {
       "id": "medimeo-ch-4d070589a53b",
@@ -165,7 +167,9 @@
         "fr": [
           "hausarzt-hausarztin-40-80-moderne-praxis-region-zurich-medimeo-ch-ch"
         ]
-      }
+      },
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T22:04:29.005Z"
     }
   ]
 }
