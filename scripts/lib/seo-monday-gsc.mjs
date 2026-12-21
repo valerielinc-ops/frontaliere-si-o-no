@@ -149,7 +149,7 @@ async function sitemapSummary(token) {
 
 export function recentHubLinks(html, hub) {
   const links = new Set();
-  for (const match of html.matchAll(/\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)) {
+  for (const match of html.matchAll(/<a\b[^>]*?\shref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)) {
     const url = URL.parse(match[1] ?? match[2] ?? match[3], hub);
     if (!url || url.origin !== GSC_SITE_URL || url.search || url.hash ||
         !/^[a-z0-9-]{30,}\/$/.test(url.pathname.split('/').slice(-2).join('/')) ||

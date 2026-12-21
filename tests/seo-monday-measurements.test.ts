@@ -28,6 +28,8 @@ describe('misure SEO del lunedì', () => {
       `<a href=${job}>Annuncio</a>`, `<a href="${root}${job}">Duplicato</a>`,
       `<a href='${job}?source=feed'>Variante</a>`, `<a href="https://example.org${job}">Esterno</a>`,
       '<a href="/cerca-lavoro-ticino/da-ieri/">Hub</a>',
+      '<link href="/cerca-lavoro-ticino/annuncio-non-collegato-alla-pagina-abcd1234/">',
+      '<a data-href="/cerca-lavoro-ticino/annuncio-non-collegato-alla-pagina-abcd1234/">Attributo dati</a>',
     ].join('');
     expect([...recentHubLinks(html, hub)]).toEqual([root + job]);
   });
