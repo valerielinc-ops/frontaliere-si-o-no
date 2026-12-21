@@ -118,6 +118,12 @@ export interface CantonMinWage {
   readonly monthlyMin: number;
   readonly monthlyMax: number;
   readonly since: number;
+  readonly effectiveFrom?: string;
+  readonly previous?: {
+    readonly year: number;
+    readonly hourlyMin: number;
+    readonly hourlyMax: number;
+  };
   readonly year: number;
   readonly law: Record<MinWageLocale, string>;
   readonly source: string;
@@ -129,10 +135,13 @@ export interface CclMinWage {
   readonly id: string;
   readonly sector: Record<MinWageLocale, string>;
   readonly cclName: string;
+  readonly referenceYear?: number;
+  readonly previousYear?: number;
   readonly scope: Record<MinWageLocale, string>;
   readonly rows: ReadonlyArray<{
     readonly label: Record<MinWageLocale, string>;
     readonly amount: string;
+    readonly previousAmount?: string;
     readonly unit: CclUnit;
   }>;
   readonly source: string;

@@ -116,7 +116,7 @@ describe('minimum-wage landings — render smoke', () => {
       for (const page of MINWAGE_PAGES) {
         const r = __renderMinWagePageForTest({ locale, page, dateStamp: '2026-07-19' });
         expect(r.wordCount, `${locale}/${page.kind} thin`).toBeGreaterThanOrEqual(MIN_INDEXABLE_WORDS);
-        expect(r.html).toContain('<h1');
+        expect(r.html).toMatch(/<h1[^>]*>[^<]*2027/);
         expectGenerationDateLabel(r.html, locale);
         expect(r.html).toContain(`https://frontaliereticino.ch${r.urlPath}`);
         expectIndexableWithLargePreview(r.html, `${locale}/${page.kind}`);
@@ -149,6 +149,24 @@ describe('minimum-wage landings — render smoke', () => {
     expect(r.html).toContain('CHF 20.00–20.50/h');
     expect(r.html).toContain('/salario-minimo/');
     expect(r.html).toContain('/salario-minimo/contratti-collettivi/');
+  });
+
+  it('labels the rates by effective date on both sides of the annual rollover', () => {
+    for (const dateStamp of ['2026-12-31', '2027-01-01']) {
+      for (const locale of MINWAGE_LOCALES) {
+        const hub = __renderMinWagePageForTest({ locale, page: { kind: 'hub' }, dateStamp });
+        expect(hub.html).toMatch(/<title[^>]*>[^<]*2027/);
+        expect(hub.html).toMatch(/datetime=["']?2027-01-01/);
+        expect(hub.html).toMatch(/datetime=["']?2024-07-01/);
+        expect(hub.html).toContain('2026 · CHF 20.00–20.50/h');
+        expect(hub.html).toContain('CHF 20.50–21.00/h');
+        const faqItems = Array.from(hub.html.matchAll(/<details[^>]*>([\s\S]*?)<\/details>/g));
+        expect(faqItems.filter((item) => item[1].includes('CHF 24.73/h'))).toHaveLength(1);
+        const ccl = __renderMinWagePageForTest({ locale, page: { kind: 'ccl' }, dateStamp });
+        expect(ccl.html).toContain('CHF 3’735/');
+        expect(ccl.html).toContain('2026 · CHF 3’713/');
+      }
+    }
   });
 
   // Issue #5355 — audit:title-length regression. The `ccl` template's four

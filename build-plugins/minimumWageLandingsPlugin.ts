@@ -38,6 +38,7 @@ import {
 import { buildLocaleAlternateBlock } from './shared/localeAlternateBlock';
 import { CALC_HREF } from './shared/calcHref';
 import { COMPLETE_WORK_GUIDE_HREF } from './shared/pillarGuideHrefs';
+import { formatUpdatedDate } from './shared/humanDate';
 import { formatPageGenerationDate } from './shared/pageGenerationDate';
 import { WriteCollector } from './batchWrite';
 import { imageObjectLd } from '../services/seo/imageObjectLd';
@@ -114,7 +115,7 @@ function chfMonthly(n: number): string {
 }
 
 /** `CHF 24.59/h` or `CHF 20.00–20.50/h` for a canton. */
-function fmtHourly(c: CantonMinWage): string {
+function fmtHourly(c: Pick<CantonMinWage, 'hourlyMin' | 'hourlyMax'>): string {
   const fmt = (v: number) => v.toFixed(2);
   return c.hourlyMin === c.hourlyMax
     ? `CHF ${fmt(c.hourlyMin)}/h`
@@ -149,6 +150,8 @@ interface MinWageCopy {
   readonly tableHourly: string;
   readonly tableMonthly: string;
   readonly sinceLabel: string;
+  readonly effectiveLabel: string;
+  readonly referenceYearLabel: string;
   readonly hub: {
     readonly title: (y: number) => string;
     readonly description: (y: number) => string;
@@ -189,7 +192,7 @@ interface MinWageCopy {
     readonly statSectorsLabel: string;
     readonly faqs: ReadonlyArray<{ q: string; a: string }>;
   };
-  readonly hubFaqs: ReadonlyArray<{ q: string; a: string }>;
+  readonly hubFaqs: (top: string, hourly: string, y: number) => ReadonlyArray<{ q: string; a: string }>;
   readonly faqTitle: string;
 }
 
@@ -203,10 +206,12 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
     relatedLabel: 'Approfondisci',
     sourceLabel: 'Fonte',
     tableCanton: 'Cantone',
-    tableLaw: 'In vigore dal',
+    tableLaw: 'Introdotto nel',
     tableHourly: 'Salario minimo orario',
     tableMonthly: 'Stima mensile',
     sinceLabel: 'In vigore dal',
+    effectiveLabel: 'Tariffa dal',
+    referenceYearLabel: 'Anno di riferimento',
     faqTitle: 'Domande frequenti',
     hub: {
       title: (y) => `Salario minimo in Svizzera ${y}: cantoni e CCL`,
@@ -237,11 +242,11 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         `Nel ${y} il salario minimo legale del Canton ${name} è di ${hourly} lordi: ecco l’importo mensile stimato, la base giuridica e cosa comporta per i frontalieri.`,
       statHourlyLabel: 'Salario minimo orario',
       statMonthlyLabel: 'Stima mensile lorda',
-      statSinceLabel: 'In vigore dal',
+      statSinceLabel: 'Introdotto nel',
       lawTitle: 'Base giuridica e come funziona',
       compareTitle: 'Come si colloca rispetto agli altri cantoni',
       compareIntro:
-        'Solo cinque cantoni svizzeri hanno un salario minimo legale. Ecco il confronto orario per l’anno in corso:',
+        'Solo cinque cantoni svizzeri hanno un salario minimo legale. Ecco il confronto orario per gli importi indicati:',
       faqs: (name, hourly, y) => [
         {
           q: `Qual è il salario minimo in ${name} nel ${y}?`,
@@ -260,7 +265,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
     ccl: {
       title: (y) => `Salari minimi dei CCL ${y}: edilizia, ristorazione, pulizie`,
       description: (y) =>
-        `Salari minimi ${y} dei principali contratti collettivi svizzeri (CCL/GAV): edilizia, alberghi e ristorazione, pulizie e personale interinale. Valori vincolanti per i frontalieri.`,
+        `Guida ${y} ai principali contratti collettivi svizzeri (CCL/GAV): edilizia, alberghi e ristorazione, pulizie e personale interinale. Valori vincolanti per i frontalieri.`,
       eyebrow: 'Contratti collettivi',
       h1: (y) => `Salari minimi dei contratti collettivi ${y}`,
       lede:
@@ -284,14 +289,14 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         },
       ],
     },
-    hubFaqs: [
+    hubFaqs: (top, hourly, y) => [
       {
         q: 'Esiste un salario minimo nazionale in Svizzera?',
         a: 'No. La Svizzera non ha un salario minimo legale federale. Solo cinque cantoni — Ginevra, Basilea Città, Giura, Neuchâtel e Ticino — hanno introdotto un salario minimo cantonale; altrove il minimo deriva dai contratti collettivi di settore.',
       },
       {
         q: 'Qual è il salario minimo più alto della Svizzera?',
-        a: 'Ginevra, con CHF 24.59 lordi all’ora nel 2026, ha il salario minimo legale più alto della Svizzera e uno dei più alti al mondo.',
+        a: `${top}, con ${hourly} lordi nel ${y}, ha il salario minimo legale più alto della Svizzera.`,
       },
       {
         q: 'Il salario minimo vale anche per i frontalieri?',
@@ -308,10 +313,12 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
     relatedLabel: 'Read more',
     sourceLabel: 'Source',
     tableCanton: 'Canton',
-    tableLaw: 'In force since',
+    tableLaw: 'Introduced in',
     tableHourly: 'Hourly minimum wage',
     tableMonthly: 'Monthly estimate',
     sinceLabel: 'In force since',
+    effectiveLabel: 'Rate from',
+    referenceYearLabel: 'Reference year',
     faqTitle: 'Frequently asked questions',
     hub: {
       title: (y) => `Minimum wage in Switzerland ${y}: cantons & collective agreements`,
@@ -342,11 +349,11 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         `In ${y} the statutory minimum wage in the canton of ${name} is ${hourly} gross: here is the estimated monthly amount, the legal basis and what it means for cross-border workers.`,
       statHourlyLabel: 'Hourly minimum wage',
       statMonthlyLabel: 'Estimated gross monthly',
-      statSinceLabel: 'In force since',
+      statSinceLabel: 'Introduced in',
       lawTitle: 'Legal basis and how it works',
       compareTitle: 'How it compares with the other cantons',
       compareIntro:
-        'Only five Swiss cantons have a statutory minimum wage. Here is the hourly comparison for the current year:',
+        'Only five Swiss cantons have a statutory minimum wage. Here is the hourly comparison for the rates shown:',
       faqs: (name, hourly, y) => [
         {
           q: `What is the minimum wage in ${name} in ${y}?`,
@@ -365,7 +372,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
     ccl: {
       title: (y) => `Sector minimum wages ${y}: construction, catering, cleaning`,
       description: (y) =>
-        `${y} minimum wages of the main Swiss collective agreements (CCL/GAV): construction, hotels and catering, cleaning and temporary agency work. Binding figures for cross-border workers.`,
+        `Guide ${y} to minimum wages under the main Swiss collective agreements (CCL/GAV): construction, hotels and catering, cleaning and temporary agency work. Binding figures for cross-border workers.`,
       eyebrow: 'Collective agreements',
       h1: (y) => `Collective-agreement minimum wages ${y}`,
       lede:
@@ -389,14 +396,14 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         },
       ],
     },
-    hubFaqs: [
+    hubFaqs: (top, hourly, y) => [
       {
         q: 'Is there a national minimum wage in Switzerland?',
         a: 'No. Switzerland has no federal statutory minimum wage. Only five cantons — Geneva, Basel-Stadt, Jura, Neuchâtel and Ticino — have introduced a cantonal minimum wage; elsewhere the floor comes from sector collective agreements.',
       },
       {
         q: 'What is the highest minimum wage in Switzerland?',
-        a: 'Geneva, at CHF 24.59 gross per hour in 2026, has the highest statutory minimum wage in Switzerland and one of the highest in the world.',
+        a: `${top}, at ${hourly} gross in ${y}, has the highest statutory minimum wage in Switzerland.`,
       },
       {
         q: 'Does the minimum wage also apply to cross-border workers?',
@@ -413,10 +420,12 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
     relatedLabel: 'Mehr erfahren',
     sourceLabel: 'Quelle',
     tableCanton: 'Kanton',
-    tableLaw: 'In Kraft seit',
+    tableLaw: 'Eingeführt',
     tableHourly: 'Mindestlohn pro Stunde',
     tableMonthly: 'Monatliche Schätzung',
     sinceLabel: 'In Kraft seit',
+    effectiveLabel: 'Ansatz ab',
+    referenceYearLabel: 'Bezugsjahr',
     faqTitle: 'Häufige Fragen',
     hub: {
       title: (y) => `Mindestlohn in der Schweiz ${y}: Kantone und GAV`,
@@ -447,11 +456,11 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         `${y} beträgt der gesetzliche Mindestlohn im Kanton ${name} ${hourly} brutto: hier der geschätzte Monatsbetrag, die Rechtsgrundlage und was das für Grenzgänger bedeutet.`,
       statHourlyLabel: 'Mindestlohn pro Stunde',
       statMonthlyLabel: 'Geschätzt brutto/Monat',
-      statSinceLabel: 'In Kraft seit',
+      statSinceLabel: 'Eingeführt',
       lawTitle: 'Rechtsgrundlage und Funktionsweise',
       compareTitle: 'Im Vergleich zu den anderen Kantonen',
       compareIntro:
-        'Nur fünf Schweizer Kantone haben einen gesetzlichen Mindestlohn. Hier der Stundenvergleich für das laufende Jahr:',
+        'Nur fünf Schweizer Kantone haben einen gesetzlichen Mindestlohn. Hier der Stundenvergleich für die ausgewiesenen Ansätze:',
       faqs: (name, hourly, y) => [
         {
           q: `Wie hoch ist der Mindestlohn in ${name} ${y}?`,
@@ -470,7 +479,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
     ccl: {
       title: (y) => `GAV-Mindestlöhne ${y}: Bau, Gastgewerbe, Reinigung, Temporärarbeit`,
       description: (y) =>
-        `Mindestlöhne ${y} der wichtigsten Schweizer Gesamtarbeitsverträge (GAV): Bauhauptgewerbe, Gastgewerbe, Reinigung und Personalverleih. Verbindliche Werte für Grenzgänger.`,
+        `Leitfaden ${y} zu Mindestlöhnen der Schweizer Gesamtarbeitsverträge (GAV): Bauhauptgewerbe, Gastgewerbe, Reinigung und Personalverleih. Verbindliche Werte für Grenzgänger.`,
       eyebrow: 'Gesamtarbeitsverträge',
       h1: (y) => `Mindestlöhne der Gesamtarbeitsverträge ${y}`,
       lede:
@@ -494,14 +503,14 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         },
       ],
     },
-    hubFaqs: [
+    hubFaqs: (top, hourly, y) => [
       {
         q: 'Gibt es einen nationalen Mindestlohn in der Schweiz?',
         a: 'Nein. Die Schweiz hat keinen bundesweiten gesetzlichen Mindestlohn. Nur fünf Kantone — Genf, Basel-Stadt, Jura, Neuenburg und Tessin — haben einen kantonalen Mindestlohn eingeführt; sonst stammt der Sockel aus den Branchen-GAV.',
       },
       {
         q: 'Wie hoch ist der höchste Mindestlohn der Schweiz?',
-        a: 'Genf hat mit CHF 24.59 brutto pro Stunde im Jahr 2026 den höchsten gesetzlichen Mindestlohn der Schweiz und einen der höchsten weltweit.',
+        a: `${top} hat mit ${hourly} brutto im Jahr ${y} den höchsten gesetzlichen Mindestlohn der Schweiz.`,
       },
       {
         q: 'Gilt der Mindestlohn auch für Grenzgänger?',
@@ -518,10 +527,12 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
     relatedLabel: 'Pour aller plus loin',
     sourceLabel: 'Source',
     tableCanton: 'Canton',
-    tableLaw: 'En vigueur depuis',
+    tableLaw: 'Instauré en',
     tableHourly: 'Salaire minimum horaire',
     tableMonthly: 'Estimation mensuelle',
     sinceLabel: 'En vigueur depuis',
+    effectiveLabel: 'Taux dès',
+    referenceYearLabel: 'Année de référence',
     faqTitle: 'Questions fréquentes',
     hub: {
       title: (y) => `Salaire minimum en Suisse ${y} : cantons et CCT`,
@@ -552,11 +563,11 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         `En ${y}, le salaire minimum légal du canton de ${name} est de ${hourly} brut : voici le montant mensuel estimé, la base légale et ce que cela implique pour les frontaliers.`,
       statHourlyLabel: 'Salaire minimum horaire',
       statMonthlyLabel: 'Estimation brute/mois',
-      statSinceLabel: 'En vigueur depuis',
+      statSinceLabel: 'Instauré en',
       lawTitle: 'Base légale et fonctionnement',
       compareTitle: 'Comparaison avec les autres cantons',
       compareIntro:
-        'Seuls cinq cantons suisses ont un salaire minimum légal. Voici la comparaison horaire pour l’année en cours :',
+        'Seuls cinq cantons suisses ont un salaire minimum légal. Voici la comparaison horaire pour les taux indiqués :',
       faqs: (name, hourly, y) => [
         {
           q: `Quel est le salaire minimum à ${name} en ${y} ?`,
@@ -575,7 +586,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
     ccl: {
       title: (y) => `Salaires minimums CCT ${y} : construction, restauration, nettoyage`,
       description: (y) =>
-        `Salaires minimums ${y} des principales conventions collectives suisses (CCT/GAV) : construction, hôtellerie-restauration, nettoyage et travail temporaire. Valeurs contraignantes pour les frontaliers.`,
+        `Guide ${y} des salaires minimums des conventions collectives suisses (CCT/GAV) : construction, hôtellerie-restauration, nettoyage et travail temporaire. Valeurs contraignantes pour les frontaliers.`,
       eyebrow: 'Conventions collectives',
       h1: (y) => `Salaires minimums des conventions collectives ${y}`,
       lede:
@@ -599,14 +610,14 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         },
       ],
     },
-    hubFaqs: [
+    hubFaqs: (top, hourly, y) => [
       {
         q: 'Existe-t-il un salaire minimum national en Suisse ?',
         a: 'Non. La Suisse n’a pas de salaire minimum légal fédéral. Seuls cinq cantons — Genève, Bâle-Ville, Jura, Neuchâtel et Tessin — ont introduit un salaire minimum cantonal ; ailleurs le plancher vient des conventions collectives de branche.',
       },
       {
         q: 'Quel est le salaire minimum le plus élevé de Suisse ?',
-        a: 'Genève, avec CHF 24.59 brut de l’heure en 2026, a le salaire minimum légal le plus élevé de Suisse et l’un des plus élevés au monde.',
+        a: `${top}, avec ${hourly} brut en ${y}, a le salaire minimum légal le plus élevé de Suisse.`,
       },
       {
         q: 'Le salaire minimum s’applique-t-il aussi aux frontaliers ?',
@@ -674,6 +685,14 @@ function renderPage(opts: {
   // Shared style block (table + FAQ).
   const styleBlock = `<style>.mwd{${TABLE_HEAD_STYLE}}.mwc{${TABLE_CELL_STYLE}}.mwf{margin:0 0 10px;padding:14px 16px;background:var(--color-surface-alt);border:1px solid var(--color-edge);border-radius:12px}.mwfs{font-weight:700;cursor:pointer;color:var(--color-heading);line-height:1.45}.mwfa{margin:10px 0 0;color:var(--color-body);line-height:1.65}.mwsrc{font-size:13px;color:var(--color-body);opacity:.85;margin:6px 0 0}</style>`;
 
+  function rateDates(c: CantonMinWage): string {
+    const effective = c.effectiveFrom
+      ? `${esc(L.effectiveLabel)} <time datetime="${esc(c.effectiveFrom)}">${esc(formatUpdatedDate(c.effectiveFrom, locale))}</time>`
+      : '';
+    const previous = c.previous ? `${c.previous.year} · ${esc(fmtHourly(c.previous))}` : '';
+    return [effective, previous].filter(Boolean).map((line) => `<p class="mwsrc">${line}</p>`).join('');
+  }
+
   // Cantonal comparison table (used by hub + canton pages).
   function cantonTable(highlight?: CantonId): string {
     const rows = cantons
@@ -684,7 +703,7 @@ function renderPage(opts: {
           c.id === highlight
             ? esc(c.name[locale])
             : `<a href="${esc(cantonUrl)}" style="${LINK_ACCENT_STYLE}">${esc(c.name[locale])}</a>`;
-        return `<tr${hl}><td class="mwc">${nameCell}</td><td class="mwc">${esc(c.since)}</td><td class="mwc" style="text-align:right;white-space:nowrap">${esc(fmtHourly(c))}</td><td class="mwc" style="text-align:right;white-space:nowrap">${esc(fmtMonthly(c))}</td></tr>`;
+        return `<tr${hl}><td class="mwc">${nameCell}</td><td class="mwc">${esc(c.since)}</td><td class="mwc" style="text-align:right;white-space:nowrap">${esc(fmtHourly(c))}${rateDates(c)}</td><td class="mwc" style="text-align:right;white-space:nowrap">${esc(fmtMonthly(c))}</td></tr>`;
       })
       .join('');
     return `<div class="s-card" style="overflow-x:auto;padding:0;border-radius:14px"><table style="width:100%;border-collapse:collapse"><thead><tr><th class="mwd">${esc(L.tableCanton)}</th><th class="mwd">${esc(L.tableLaw)}</th><th class="mwd" style="text-align:right">${esc(L.tableHourly)}</th><th class="mwd" style="text-align:right">${esc(L.tableMonthly)}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -716,6 +735,7 @@ function renderPage(opts: {
   let mainSections: string;
   let faqs: ReadonlyArray<{ q: string; a: string }>;
   let statTilesHtml: string;
+  let ratePeriodHtml = '';
   const isHub = page.kind === 'hub';
 
   if (page.kind === 'hub') {
@@ -724,7 +744,7 @@ function renderPage(opts: {
     eyebrow = L.hub.eyebrow;
     h1 = L.hub.h1(year);
     lede = L.hub.lede(fmtHourly(ge), year);
-    faqs = L.hubFaqs;
+    faqs = L.hubFaqs(ge.name[locale], fmtHourly(ge), year);
     statTilesHtml = renderStatGrid([
       { label: L.hub.statHighestLabel, value: fmtHourly(ge), tone: 'accent' },
       { label: L.hub.statLowestLabel, value: fmtHourly(ti), tone: 'success' },
@@ -765,12 +785,13 @@ function renderPage(opts: {
         const rows = ccl.rows
           .map(
             (r) =>
-              `<tr><td class="mwc">${esc(r.label[locale])}</td><td class="mwc" style="text-align:right;white-space:nowrap">${esc(fmtCclRow(r.amount, r.unit, locale))}</td></tr>`,
+              `<tr><td class="mwc">${esc(r.label[locale])}</td><td class="mwc" style="text-align:right;white-space:nowrap">${esc(fmtCclRow(r.amount, r.unit, locale))}${r.previousAmount && ccl.previousYear ? `<p class="mwsrc">${ccl.previousYear} · ${esc(fmtCclRow(r.previousAmount, r.unit, locale))}</p>` : ''}</td></tr>`,
           )
           .join('');
         return `<section class="s-card" style="padding:16px 18px;margin:0 0 14px">
           <h3 style="${H3_STYLE};margin-top:0">${esc(ccl.sector[locale])}</h3>
           <p style="${BODY_STYLE};margin:0 0 6px"><strong>${esc(ccl.cclName)}</strong></p>
+          ${ccl.referenceYear ? `<p class="mwsrc">${esc(L.referenceYearLabel)} ${ccl.referenceYear}</p>` : ''}
           <p style="${BODY_STYLE};margin:0 0 10px;font-size:14px">${esc(L.ccl.scopeLabel)}: ${esc(ccl.scope[locale])}</p>
           <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">${rows}</table></div>
           <p class="mwfa" style="font-size:14px">${esc(ccl.note[locale])}</p>
@@ -790,6 +811,7 @@ function renderPage(opts: {
     eyebrow = L.canton.eyebrow;
     h1 = L.canton.h1(name, year);
     lede = L.canton.lede(name, hourly, year);
+    ratePeriodHtml = rateDates(c);
     faqs = L.canton.faqs(name, hourly, year);
     statTilesHtml = renderStatGrid([
       { label: L.canton.statHourlyLabel, value: hourly, tone: 'accent' },
@@ -882,6 +904,7 @@ function renderPage(opts: {
       <p style="${HERO_EYEBROW_STYLE}">${esc(eyebrow)}</p>
       <h1 style="${H1_STYLE}">${esc(h1)}</h1>
       <p style="${LEDE_STYLE}">${esc(lede)}</p>
+      ${ratePeriodHtml}
     </header>
     ${renderSeoHeroImage(hero)}
     ${updatedLine}
