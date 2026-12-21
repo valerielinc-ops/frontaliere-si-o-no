@@ -825,9 +825,12 @@ async function persistIfPublishable(results, errors, label) {
 
 function createProviderMeshRuntime(providerChain) {
  const disabled = new Set();
+ let tomTomFlowQuotaExhausted = false;
  const RATE_LIMIT_WAIT_BUDGET_MS = 45_000;
  const reserveRequest = async (providerId, operation = 'route') => {
   if (disabled.has(providerId)) return { allowed: false, reason: 'disabled' };
+  const isTomTomFlow = providerId === 'tomtom' && operation === 'flow';
+  if (isTomTomFlow && tomTomFlowQuotaExhausted) return { allowed: false, reason: 'quota' };
   const rateWaitStartedAt = Date.now();
   while (true) {
    try {
@@ -843,7 +846,12 @@ function createProviderMeshRuntime(providerChain) {
        continue;
       }
      }
-     // A spent allowance is account-wide; a minimum-interval refusal is not.
+     // TomTom Flow is supplementary and has its own allowance. Its quota
+     // must not disable otherwise usable TomTom routing.
+     if (isTomTomFlow && reason === 'quota') {
+      tomTomFlowQuotaExhausted = true;
+      return reservation;
+     }
      if (!TRANSIENT_RESERVATION_REASONS.includes(reason)) disabled.add(providerId);
      console.warn(
       `🛑 ${providerId}/${operation} quota guard blocked the request (${reason}) — rotating provider`,
