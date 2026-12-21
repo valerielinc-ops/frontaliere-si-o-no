@@ -96,10 +96,10 @@ export function readCrawlerGenerationLedger(cwd, requestedPath = CRAWLER_GENERAT
   return entries;
 }
 
-export function appendCrawlerGenerationLedger(cwd, manifest, requestedPath = CRAWLER_GENERATION_LEDGER_PATH) {
+export function appendCrawlerGenerationLedger(cwd, manifest, requestedPath = CRAWLER_GENERATION_LEDGER_PATH, memberCrawlOutcomes) {
   const target = safeLedgerPath(cwd, requestedPath);
   readCrawlerGenerationLedger(cwd, requestedPath);
-  const entry = createCrawlerGenerationLedgerEntry(manifest);
+  const entry = createCrawlerGenerationLedgerEntry(manifest, memberCrawlOutcomes);
   const validation = validateCrawlerGenerationLedgerEntry(entry);
   if (!validation.valid) throw new TypeError(`Cannot append invalid crawler generation ledger record: ${validation.errors.join(', ')}`);
   fs.appendFileSync(target, `${JSON.stringify(entry)}\n`, { encoding: 'utf8', flag: 'a' });
@@ -371,6 +371,9 @@ function loadReceipts(receiptsDir, expectedCrawlerIds, generationToken, reasons)
 export function finalizeCrawlerGroup(input) {
   const expectedCrawlers = Array.isArray(input.expectedCrawlers) ? [...input.expectedCrawlers] : [];
   const expectedCrawlerIds = expectedCrawlers.map((entry) => entry?.crawlerId);
+  const memberCrawlOutcomes = input.runnerTemp && isCrawlerGroupId(input.group)
+    ? readMemberCrawlOutcomes(memberCrawlStateDir(input.runnerTemp, input.group), expectedCrawlerIds)
+    : {};
   const expectedPrimarySlices = Object.fromEntries(expectedCrawlers.flatMap((entry) => (
     typeof entry?.crawlerId === 'string' && typeof entry?.primarySlice === 'string'
       ? [[entry.crawlerId, entry.primarySlice]] : []
@@ -424,7 +427,7 @@ export function finalizeCrawlerGroup(input) {
       receipts,
       remoteSliceOids,
       additionalReasons,
-      memberCrawlOutcomes: input.memberCrawlOutcomes,
+      memberCrawlOutcomes,
     });
   } catch {
     manifest = createGroupTerminalManifest({
@@ -446,7 +449,7 @@ export function finalizeCrawlerGroup(input) {
     });
   }
   try {
-    appendCrawlerGenerationLedger(input.cwd, manifest, input.ledgerPath ?? CRAWLER_GENERATION_LEDGER_PATH);
+    appendCrawlerGenerationLedger(input.cwd, manifest, input.ledgerPath, memberCrawlOutcomes);
   } catch (error) {
     // A corrupt durable history must block readiness, but it must not prevent
     // the terminal manifest from being written and uploaded for diagnosis.
@@ -478,12 +481,6 @@ export function runCrawlerGroupGenerationFinalizerCli() {
       : path.resolve(runnerTemp, receiptDirectory),
     path.join('crawler-generation', 'receipts'),
   );
-  const memberCrawlOutcomes = isCrawlerGroupId(group)
-    ? readMemberCrawlOutcomes(
-      memberCrawlStateDir(runnerTemp, group),
-      Array.isArray(expectedCrawlers) ? expectedCrawlers.map((entry) => entry?.crawlerId) : [],
-    )
-    : {};
   const manifest = finalizeCrawlerGroup({
     cwd: process.cwd(),
     group,
@@ -498,7 +495,7 @@ export function runCrawlerGroupGenerationFinalizerCli() {
     remoteRef: SITE_MAIN_REF,
     expectedCrawlers,
     receiptsDir,
-    memberCrawlOutcomes,
+    runnerTemp,
     ledgerPath: process.env.CRAWLER_GENERATION_LEDGER_PATH || CRAWLER_GENERATION_LEDGER_PATH,
   });
   writeJsonAtomic(outputPath, manifest, { compact: true });

@@ -58,6 +58,9 @@ startLedgerPhase('expand', { dryRun });
 const registry = loadRegistry();
 const store = loadCandidates();
 const coverage = loadCoverage();
+const applicationTenants = new Set(Object.values(store.candidates)
+  .filter((candidate) => candidate.trailVia === 'seco_apply_tenant' && candidate.tenantHost)
+  .map((candidate) => candidate.tenantHost));
 
 const targets = onlyPlatform
   ? [registry.platforms[registrableDomain(onlyPlatform)]].filter(Boolean)
@@ -114,6 +117,9 @@ for (const platform of targets) {
   console.log(`${platform.domain}: ${res.discovered.length} host candidati (${JSON.stringify(res.byMethod)}) → ${live.length} tenant VIVI; esito=${res.outcome}, fonti=${JSON.stringify(res.sourceOutcomes)}`);
 
   for (const t of live) {
+    // TRACE has already verified and filed these exact ATS tenants against
+    // their SECO employer. Enumeration may independently rediscover them.
+    if (applicationTenants.has(t.host)) { covered++; continue; }
     const label = tenantLabel(t.host);
     const cand = {
       name: t.company || label,

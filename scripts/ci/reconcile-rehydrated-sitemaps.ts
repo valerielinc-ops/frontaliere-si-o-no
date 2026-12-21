@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { BASE_URL } from '../../build-plugins/constants';
 import {
   buildSitemapIndexXml,
-  discoverSitemapFiles,
+  discoverSitemapIndexEntries,
   reconcileFinalSitemapsWithDist,
 } from '../../build-plugins/sitemapAliasPlugin';
 
@@ -41,8 +41,9 @@ async function main(): Promise<void> {
   await reconcileFinalSitemapsWithDist(distDir, [], REHYDRATED_SITEMAP_OPTIONS);
 
   // The reconciler can remove an emptied shard. Keep sitemap.xml in sync with
-  // the files that remain in the assembled dist before any consumer reads it.
-  const discovered = await discoverSitemapFiles(distDir);
+  // the files that remain in the assembled dist before any consumer reads it,
+  // plus the corpus-published article sitemaps the Worker serves from R2.
+  const discovered = await discoverSitemapIndexEntries(distDir);
   fs.writeFileSync(
     path.join(distDir, 'sitemap.xml'),
     buildSitemapIndexXml(discovered, BASE_URL),

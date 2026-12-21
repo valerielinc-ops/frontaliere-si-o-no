@@ -153,14 +153,34 @@ export function parseFederalAmountsNotice(text, year) {
 /** Il tasso UFAS dipende dal periodo che comprende l'anno del dataset. */
 export function parseMinimumInterestPage(html, year) {
   const t = normalizeText(stripTags(html)).replace(/\s+/g, ' ');
-  const m = /Zinses von mindestens (\d+(?:[,.]\d+)?)\s*% ab (\d{4})\s*gebildet(?:\s*\(([^)]+)\))?/.exec(t);
-  if (!m) throw new Error("pagina UFAS LPP: tasso d'interesse minimo non trovato");
-  const since = Number(m[2]);
-  if (Number.isInteger(year) && year >= since) return { ratePct: parsePercent(m[1]), since };
-  const matches = [...(m[3] ?? '').matchAll(/(\d{4})\s*[-–]\s*(\d{4}):\s*(\d+(?:[,.]\d+)?)\s*%/g)]
+  if (!Number.isInteger(year)) throw new Error('pagina UFAS LPP: anno di riferimento non valido');
+  const clauses = [...t.matchAll(/\bZinses von mindestens\s+(\d+(?:[,.]\d+)?)\s*%\s+ab\s+(\d{4})\s+gebildet(?:\s*\(([^)]+)\))?/gu)];
+  if (clauses.length === 0) {
+    throw new Error('pagina UFAS LPP: tasso d\'interesse minimo non trovato');
+  }
+  if (clauses.length !== 1) {
+    throw new Error(`pagina UFAS LPP: clausola del tasso minimo ambigua (${clauses.length} occorrenze)`);
+  }
+
+  const [, currentRateRaw, currentSinceRaw, historyText] = clauses[0];
+  const currentRatePct = parsePercent(currentRateRaw);
+  const currentSince = Number(currentSinceRaw);
+  if (!Number.isFinite(currentRatePct) || currentRatePct <= 0 || !Number.isInteger(currentSince)) {
+    throw new Error('pagina UFAS LPP: tasso d\'interesse minimo non valido');
+  }
+  if (year >= currentSince) return { ratePct: currentRatePct, since: currentSince };
+
+  const historicalRates = [...(historyText ?? '').matchAll(/(\d{4})\s*[-–]\s*(\d{4}):\s*(\d+(?:[,.]\d+)?)\s*%/gu)]
     .filter(([, from, to]) => Number(from) <= year && year <= Number(to));
-  if (matches.length !== 1) throw new Error('pagina UFAS LPP: periodo del ' + year + ' non trovato o ambiguo');
-  return { ratePct: parsePercent(matches[0][3]), since: Number(matches[0][1]) };
+  if (historicalRates.length !== 1) {
+    throw new Error(`pagina UFAS LPP: periodo del ${year} non trovato o ambiguo`);
+  }
+  const since = Number(historicalRates[0][1]);
+  const ratePct = parsePercent(historicalRates[0][3]);
+  if (!Number.isInteger(since) || !Number.isFinite(ratePct) || ratePct <= 0) {
+    throw new Error('pagina UFAS LPP: tasso d\'interesse minimo non valido');
+  }
+  return { ratePct, since };
 }
 
 /**

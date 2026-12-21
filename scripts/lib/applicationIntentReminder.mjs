@@ -13,8 +13,6 @@ import { locationTokenVariants, normalizeLocToken } from '../../services/locToke
 import {
   APPLICATION_INTENT_CONSENT_VERSION,
   APPLICATION_INTENT_RETENTION_DAYS,
-} from '../../functions/src/applicationIntentCore.js';
-import {
   APPLICATION_INTENT_REMINDER_DELAY_MS,
   APPLICATION_INTENT_REMINDER_WRITE_SKEW_MS,
 } from '../../functions/src/applicationIntentConstants.js';

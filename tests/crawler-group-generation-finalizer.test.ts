@@ -598,7 +598,10 @@ describe('member crawl outcomes', () => {
       { crawlerId: 'beta', primarySlice: 'data/jobs/by-crawler/beta.json' },
       { crawlerId: 'gamma', primarySlice: 'data/jobs/by-crawler/gamma.json' },
     ];
-    const input = { ...baseInput(fixture), waitOutcome: 'failure', expectedCrawlers };
+    const runnerTemp = path.join(fixture.root, 'runner-temp');
+    const input = { ...baseInput(fixture), waitOutcome: 'failure', expectedCrawlers, runnerTemp };
+    const dir = memberCrawlStateDir(runnerTemp, input.group);
+    fs.mkdirSync(dir, { recursive: true });
     const gammaReceipt = () => {
       const file = path.join(fixture.work, 'data/jobs/by-crawler/gamma.json');
       fs.writeFileSync(file, '{"jobs":[]}\n');
@@ -614,23 +617,28 @@ describe('member crawl outcomes', () => {
     };
     gammaReceipt();
 
-    const today = finalizeCrawlerGroup(input);
-    expect(today.reasons).toEqual(['receipt_missing', 'wait_failed']);
+    // No exit file means no attested member failure.
+    expect(finalizeCrawlerGroup(input).reasons).toEqual(['receipt_missing', 'wait_failed']);
+    expect(readCrawlerGenerationLedger(fixture.work).at(-1)).toMatchObject({ schemaVersion: 2 });
+    expect(readCrawlerGenerationLedger(fixture.work).at(-1)).not.toHaveProperty('failedCrawlerIds');
 
-    const dir = stateDir({ 'acme.crawl-exit': '0\n', 'beta.crawl-exit': '1\n', 'gamma.crawl-exit': '0\n' });
-    const manifest = finalizeCrawlerGroup({
-      ...input, memberCrawlOutcomes: readMemberCrawlOutcomes(dir, expectedCrawlers.map((entry) => entry.crawlerId)),
-    });
+    // The finalizer selects only roster members and disregards a successful exit.
+    fs.writeFileSync(path.join(dir, 'acme.crawl-exit'), '0\n');
+    fs.writeFileSync(path.join(dir, 'beta.crawl-exit'), '1\n');
+    fs.writeFileSync(path.join(dir, 'off-roster.crawl-exit'), '1\n');
+    const manifest = finalizeCrawlerGroup(input);
     expect(manifest.reasons).toEqual(['wait_failed']);
     expect(validateGroupTerminalManifest(manifest)).toEqual({ valid: true, errors: [] });
     const ledger = readCrawlerGenerationLedger(fixture.work);
-    expect(ledger.at(-1)).toMatchObject({ valid: false, reasons: ['wait_failed'] });
+    expect(ledger.at(-1)).toMatchObject({
+      schemaVersion: 3, failedCrawlerIds: ['beta'], valid: false, reasons: ['wait_failed'],
+    });
     expect(validateCrawlerGenerationLedgerEntry(ledger.at(-1))).toEqual({ valid: true, errors: [] });
 
     // A succeeded crawl without receipt stays a delivery loss.
-    const lost = stateDir({ 'acme.crawl-exit': '0\n', 'beta.crawl-exit': '0\n', 'gamma.crawl-exit': '0\n' });
-    expect(finalizeCrawlerGroup({
-      ...input, memberCrawlOutcomes: readMemberCrawlOutcomes(lost, expectedCrawlers.map((entry) => entry.crawlerId)),
-    }).reasons).toEqual(['receipt_missing', 'wait_failed']);
+    fs.writeFileSync(path.join(dir, 'beta.crawl-exit'), '0\n');
+    expect(finalizeCrawlerGroup(input).reasons).toEqual(['receipt_missing', 'wait_failed']);
+    expect(readCrawlerGenerationLedger(fixture.work).at(-1)).toMatchObject({ schemaVersion: 2 });
+    expect(readCrawlerGenerationLedger(fixture.work).at(-1)).not.toHaveProperty('failedCrawlerIds');
   });
 });
