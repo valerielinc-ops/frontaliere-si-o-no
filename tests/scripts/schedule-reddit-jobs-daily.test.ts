@@ -516,6 +516,14 @@ describe('re-exported helpers', () => {
     );
   });
 
+  it('buildJobUrl falls back to the master slug for missing or whitespace-only Italian slugs', () => {
+    for (const slugByLocale of [{}, { it: '   ' }]) {
+      expect(buildJobUrl({ id: 'x', slug: 'master-social-route', slugByLocale })).toBe(
+        'https://frontaliereticino.ch/cerca-lavoro-ticino/master-social-route/',
+      );
+    }
+  });
+
   it('loadSubreddits reads the controlled config from a temp repoRoot', () => {
     const tmp = setupTmp({ jobs: [] });
     const cfg = loadSubreddits(tmp);

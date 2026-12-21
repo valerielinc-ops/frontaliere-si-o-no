@@ -510,6 +510,14 @@ describe('buildJobUrl', () => {
     );
   });
 
+  it('uses the master slug when the persisted Italian slug is missing or whitespace-only', () => {
+    for (const slugByLocale of [{}, { it: '   ' }]) {
+      expect(buildJobUrl({ id: 'x', slug: 'master-social-route', slugByLocale })).toBe(
+        'https://frontaliereticino.ch/cerca-lavoro-ticino/master-social-route/',
+      );
+    }
+  });
+
   it('falls back to slug', () => {
     const u = buildJobUrl({ id: 'x', slug: 'foo-bar' });
     expect(u).toBe('https://frontaliereticino.ch/cerca-lavoro-ticino/foo-bar/');
