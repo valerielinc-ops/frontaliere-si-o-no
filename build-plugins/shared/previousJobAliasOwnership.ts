@@ -1,6 +1,7 @@
 import {
   hasSinglePostingToken, ownPostingIdentities, postingIdentityRouteKey,
 } from '../../scripts/lib/single-posting-identity.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 import { localizedActiveJobSlug } from './activeJobPageSelection';
 import { verifiedExpiredArchiveRoute, type ExpiredArchiveRecord } from './expiredArchiveOwner';
 import { archiveOwnedRoutePath, type ExpiredArchiveRouteSource } from './expiredArchiveRoute';
@@ -27,10 +28,22 @@ export function createPreviousJobAliasOwnership(
 ) {
   const archives = new Map<string, string | null>();
   const archiveWorkerOwners = new Map<string, string | null>();
+  const archiveWorkerPaths = new Map<string, string | null>();
   const crossLocaleTargetOwners = new Map<string, string | null>();
   const recordOwner = (index: Map<string, string | null>, key: string, owner: string | null): void => {
     if (!index.has(key)) index.set(key, owner);
     else if (index.get(key) !== owner) index.set(key, null);
+  };
+  const recordArchiveWorkerOwner = (locale: string, slug: string, path: string, owner: string | null): void => {
+    const key = workerKey(locale, slug);
+    const priorPath = archiveWorkerPaths.get(key);
+    if (priorPath === undefined) archiveWorkerPaths.set(key, path);
+    else if (priorPath !== path) archiveWorkerPaths.set(key, null);
+    if (archiveWorkerPaths.get(key) === null) {
+      archiveWorkerOwners.set(key, null);
+      rejectedWorkerKeys.add(key);
+    }
+    else recordOwner(archiveWorkerOwners, key, owner);
   };
   const archiveLeaves = new Set<string>();
   const admitted = new Map<string, Set<string>>();
@@ -51,16 +64,42 @@ export function createPreviousJobAliasOwnership(
         || (Array.isArray(history) && history.includes(slug));
       if (!hasLocalizedClaim && record.slug !== slug) continue;
       if (!verifiedExpiredArchiveRoute(record, slug, locale)) continue;
-      const path = archiveOwnedRoutePath({ locale, slug, archive: record, identityRecorded: true });
-      // The master slug can serve this locale under the stock archive rules.
-      // Without localized history, require the registry to name that exact route.
-      if (!path || (!hasLocalizedClaim && registryPath(locale, slug) !== path)) continue;
       const owner = primaryPosting(record);
-      if (previousCandidate) {
-        archiveLeaves.add(slug);
-        recordOwner(archives, path, owner);
+      const claims = jobDetailOwnershipRouteClaimsFor(record, { expired: true })
+        .filter((claim) => claim.locale === locale && claim.slug === slug);
+      const observedClaims = [...claims];
+      if (!hasLocalizedClaim && record.slug === slug && observedClaims.length === 0) {
+        const path = archiveOwnedRoutePath({ locale, slug, archive: record, identityRecorded: true });
+        const registeredPath = registryPath(locale, slug);
+        if (path && registeredPath && normalizedTarget(path) === normalizedTarget(registeredPath)) {
+          // The registry is the only path evidence for a legacy unlocalized
+          // master slug. Admit exactly that canonical path; never infer a
+          // second canton from a slug-only record.
+          observedClaims.push({ locale, slug, path, routeKey: path, canton: record.canton || null, resolved: true });
+        }
       }
-      recordOwner(archiveWorkerOwners, workerKey(locale, slug), owner);
+      for (const claim of observedClaims) {
+        if (!claim.resolved || !claim.path) continue;
+        // Explicit routeOwners are already validated against their canonical
+        // canton path. Keep their exact emitted path, including the legacy TI
+        // mirror that the generic archive-owned Worker redirect intentionally
+        // excludes.
+        const path = claim.routeOwner === true
+          ? claim.path
+          : archiveOwnedRoutePath({
+            locale, slug, path: claim.path, archive: record, identityRecorded: true,
+          });
+        // A compatibility route owner is itself exact emitted-path evidence.
+        // The unlocalized master route still needs the registry to name its
+        // path, so a slug-only lookup cannot claim a second canton by chance.
+        if (!path || (!hasLocalizedClaim && claim.routeOwner !== true
+          && registryPath(locale, slug) !== path)) continue;
+        if (previousCandidate) {
+          archiveLeaves.add(slug);
+          recordOwner(archives, path, owner);
+        }
+        recordArchiveWorkerOwner(locale, slug, path, owner);
+      }
     }
   };
 

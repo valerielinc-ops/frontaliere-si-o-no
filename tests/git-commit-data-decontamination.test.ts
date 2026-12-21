@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { filterNewForeignClaims } from '../scripts/lib/crawler-commit-ownership.mjs';
 import { loadSourceHostOwnership } from '../scripts/lib/crawler-source-hosts.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const SCRIPT_PATH = resolve(ROOT, 'scripts/lib/git-commit-data.sh');
@@ -52,11 +53,11 @@ describe('git-commit-data.sh cross-job decontamination preservation', () => {
       const transferredRoute = 'legacy-role-owner-hash';
       writeFileSync(join(sliceDir, 'owner.json'), JSON.stringify({
         crawlerKey: 'owner',
-        jobs: [{ url: 'https://jobs.example.test/owner', slug: 'owner-route', previousSlugs: [transferredRoute] }],
+        jobs: [{ url: 'https://jobs.example.test/owner', canton: 'TI', slug: 'owner-route', previousSlugs: [transferredRoute] }],
       }));
       writeFileSync(join(sliceDir, 'claimant.json'), JSON.stringify({
         crawlerKey: 'claimant',
-        jobs: [{ url: 'https://jobs.example.test/claimant', slug: 'claimant-route', previousSlugs: [] }],
+        jobs: [{ url: 'https://jobs.example.test/claimant', canton: 'TI', slug: 'claimant-route', previousSlugs: [] }],
       }));
 
       const ownership = loadSourceHostOwnership(root, { urls: true, routes: true });
@@ -64,6 +65,7 @@ describe('git-commit-data.sh cross-job decontamination preservation', () => {
         crawlerKey: 'claimant',
         jobs: [{
           url: 'https://jobs.example.test/claimant',
+          canton: 'TI',
           slug: 'claimant-route',
           previousSlugs: [transferredRoute],
           previousSlugsByLocale: { it: [transferredRoute] },
@@ -71,14 +73,14 @@ describe('git-commit-data.sh cross-job decontamination preservation', () => {
       };
       const remote = {
         crawlerKey: 'claimant',
-        jobs: [{ url: 'https://jobs.example.test/claimant', slug: 'claimant-route', previousSlugs: [] }],
+        jobs: [{ url: 'https://jobs.example.test/claimant', canton: 'TI', slug: 'claimant-route', previousSlugs: [] }],
       };
       const result = filterNewForeignClaims('claimant', stale, stale, ownership, remote);
 
       expect(result.droppedHistorical).toEqual([{ slug: transferredRoute, owner: 'owner' }]);
       expect(result.payload).toEqual({
         crawlerKey: 'claimant',
-        jobs: [{ url: 'https://jobs.example.test/claimant', slug: 'claimant-route' }],
+        jobs: [{ url: 'https://jobs.example.test/claimant', canton: 'TI', slug: 'claimant-route' }],
       });
     } finally {
       rmSync(root, { recursive: true, force: true });
@@ -93,11 +95,13 @@ describe('git-commit-data.sh cross-job decontamination preservation', () => {
       const transferredRoute = 'legacy-role-owner-hash';
       writeSlice(repoDir, 'owner', [{
         url: 'https://jobs.example.test/owner',
+        canton: 'TI',
         slug: 'owner-current-route',
         previousSlugs: [transferredRoute],
       }]);
       writeSlice(repoDir, 'claimant', [{
         url: 'https://jobs.example.test/claimant',
+        canton: 'TI',
         slug: 'claimant-current-route',
         previousSlugs: [transferredRoute],
         previousSlugsByLocale: { it: [transferredRoute] },
@@ -159,6 +163,95 @@ describe('git-commit-data.sh cross-job decontamination preservation', () => {
       rmSync(originDir, { recursive: true, force: true });
       rmSync(repoDir, { recursive: true, force: true });
       rmSync(otherDir, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps same locale and slug history when the other owner emits a different canton URL', () => {
+    const root = mkdtempSync(join(tmpdir(), 'gcd-decontam-cross-canton-'));
+    try {
+      const sliceDir = join(root, 'data/jobs/by-crawler');
+      mkdirSync(sliceDir, { recursive: true });
+      const sharedSlug = 'same-locale-slug';
+      writeFileSync(join(sliceDir, 'zurich-owner.json'), JSON.stringify({
+        jobs: [{
+          url: 'https://jobs.example.test/zurich',
+          canton: 'ZH',
+          slug: 'zurich-current-route',
+          previousSlugsByLocale: { it: [sharedSlug] },
+        }],
+      }));
+
+      const ownership = loadSourceHostOwnership(root, { routes: true });
+      const ownerRoute = jobDetailOwnershipRouteClaimsFor({
+        canton: 'ZH',
+        slug: 'zurich-current-route',
+        previousSlugsByLocale: { it: [sharedSlug] },
+      }, { expired: false }).find((claim) => claim.locale === 'it' && claim.slug === sharedSlug);
+      const claimantRoute = jobDetailOwnershipRouteClaimsFor({
+        canton: 'TI',
+        slug: 'ticino-current-route',
+        previousSlugsByLocale: { it: [sharedSlug] },
+      }, { expired: false }).find((claim) => claim.locale === 'it' && claim.slug === sharedSlug);
+      expect(ownerRoute?.routeKey).not.toBe(claimantRoute?.routeKey);
+      expect(ownership.routeOwners.get(ownerRoute?.routeKey || '')).toEqual(new Set(['zurich-owner']));
+      expect(ownership.routeOwners.has(claimantRoute?.routeKey || '')).toBe(false);
+      const stale = {
+        jobs: [{
+          url: 'https://jobs.example.test/ticino',
+          canton: 'TI',
+          slug: 'ticino-current-route',
+          previousSlugsByLocale: { it: [sharedSlug] },
+        }],
+      };
+      const remote = {
+        jobs: [{
+          url: 'https://jobs.example.test/ticino',
+          canton: 'TI',
+          slug: 'ticino-current-route',
+        }],
+      };
+
+      const result = filterNewForeignClaims('ticino-owner', stale, stale, ownership, remote);
+
+      expect(result.droppedHistorical).toEqual([]);
+      expect(result.payload.jobs[0].previousSlugsByLocale).toEqual({ it: [sharedSlug] });
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps history when the apparent foreign owner has no explicit canton', () => {
+    const root = mkdtempSync(join(tmpdir(), 'gcd-decontam-unknown-canton-'));
+    try {
+      const sliceDir = join(root, 'data/jobs/by-crawler');
+      mkdirSync(sliceDir, { recursive: true });
+      const transferredRoute = 'uncertain-route';
+      writeFileSync(join(sliceDir, 'owner.json'), JSON.stringify({
+        jobs: [{
+          url: 'https://jobs.example.test/owner',
+          slug: 'owner-current-route',
+          previousSlugsByLocale: { it: [transferredRoute] },
+        }],
+      }));
+      const ownership = loadSourceHostOwnership(root, { routes: true });
+      const stale = {
+        jobs: [{
+          url: 'https://jobs.example.test/claimant',
+          canton: 'TI',
+          slug: 'claimant-current-route',
+          previousSlugsByLocale: { it: [transferredRoute] },
+        }],
+      };
+      const remote = {
+        jobs: [{ url: 'https://jobs.example.test/claimant', canton: 'TI', slug: 'claimant-current-route' }],
+      };
+
+      const result = filterNewForeignClaims('claimant', stale, stale, ownership, remote);
+
+      expect(result.droppedHistorical).toEqual([]);
+      expect(result.payload.jobs[0].previousSlugsByLocale).toEqual({ it: [transferredRoute] });
+    } finally {
+      rmSync(root, { recursive: true, force: true });
     }
   });
 });

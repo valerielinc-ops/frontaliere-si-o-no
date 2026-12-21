@@ -38,7 +38,7 @@ import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
-import { inferAnyCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { parseCsbDetailPage } from './successfactors-shared-job-parser-common.mjs';
 import { decodeEntities } from './hospital-custom-html-helpers.mjs';
 import { isSuccessFactorsWidgetText } from './successfactors-jobs2web-widget-guard.mjs';
@@ -283,6 +283,7 @@ export async function fetchAllEtatDeFribourgJobs() {
   console.log(`\n  📋 Total unique listings: ${uniqueRows.length}`);
 
   // Fetch detail pages and build jobs
+  const locations = createVacancyLocationBatch('etat-de-fribourg');
   const jobs = [];
   let withoutBody = 0;
   const delayMs = Number(process.env.JOBS_CRAWLER_DELAY_MS) || 500;
@@ -302,7 +303,8 @@ export async function fetchAllEtatDeFribourgJobs() {
     await new Promise((resolve) => setTimeout(resolve, delayMs));
 
     const city = row.city || detail?.city || 'Fribourg';
-    const canton = inferAnyCanton(city) || 'FR';
+    const canton = locations.resolve(detailUrl, () => resolveVacancyCanton(city, { fallbackCanton: 'FR' }));
+    if (canton === undefined) continue;
     const postalCode = detail?.postalCode || inferPostalCode(city);
     const urlHash = createHash('sha1').update(detailUrl).digest('hex').slice(0, 12);
     const jobSlug = slugify(`${title} etat-de-fribourg ch`);
@@ -392,5 +394,5 @@ export async function fetchAllEtatDeFribourgJobs() {
     console.log(`  ⏭️ ${withoutBody} listing(s) without vacancy text on the detail page — not published.`);
   }
   console.log(`\n📋 Total Etat de Fribourg jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

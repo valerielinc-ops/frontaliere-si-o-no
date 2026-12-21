@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 759,
+  "crawlerCount": 762,
   "groups": {
     "10": [
       "atec-personal",
@@ -153,6 +153,7 @@
       "city-pop",
       "clinique-de-genolier",
       "croce-rossa-sottoceneri",
+      "daetwyler",
       "daler-hopital",
       "delvitech-sa",
       "duferco",
@@ -337,6 +338,7 @@
       "mikron",
       "okjob",
       "proplaning-ag",
+      "prospective-kanton-zug",
       "rapelli",
       "rsbj",
       "spitaeler-schaffhausen",
@@ -376,6 +378,7 @@
       "ottos",
       "privatklinik-meiringen",
       "proman-fleurier",
+      "prospective-kanton-schwyz",
       "rfsm-fribourg",
       "strabag",
       "stryker",
@@ -997,6 +1000,7 @@
     "css-versicherung": "data/jobs/by-crawler/css-versicherung.json",
     "csvm-mustair": "data/jobs/by-crawler/csvm-mustair.json",
     "csvp-poschiavo": "data/jobs/by-crawler/csvp-poschiavo.json",
+    "daetwyler": "data/jobs/by-crawler/daetwyler.json",
     "daler-hopital": "data/jobs/by-crawler/daler-hopital.json",
     "damiani-group": "data/jobs/by-crawler/damiani-group.json",
     "data-unit-ag": "data/jobs/by-crawler/data-unit-ag.json",
@@ -1356,6 +1360,8 @@
     "proman-fleurier": "data/jobs/by-crawler/proman-fleurier.json",
     "proplaning-ag": "data/jobs/by-crawler/proplaning-ag.json",
     "prosenectute-ti": "data/jobs/by-crawler/prosenectute-ti.json",
+    "prospective-kanton-schwyz": "data/jobs/by-crawler/prospective-kanton-schwyz.json",
+    "prospective-kanton-zug": "data/jobs/by-crawler/prospective-kanton-zug.json",
     "protectas": "data/jobs/by-crawler/protectas.json",
     "proton": "data/jobs/by-crawler/proton.json",
     "provia-jobs": "data/jobs/by-crawler/provia-jobs.json",
@@ -1574,5 +1580,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:dcd17ee5a3be431fbbb3584fd14ab51fe2540b6fff656d889322a65a9ca394ae"
+  "digest": "sha256:aff6d59d6588193b0ed8a76b6b4b75b84cd46821fa401f06bc5ad56d3edabe6b"
 }

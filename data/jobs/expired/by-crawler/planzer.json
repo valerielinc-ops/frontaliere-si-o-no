@@ -3900,21 +3900,27 @@
     "slugByLocale": {
       "it": "it-requirement-ingegnere-business-analista-logistiksystem-m-w-d-planzer-dietikon",
       "en": "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon",
-      "de": "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon",
+      "de": "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon-9d1b6da4",
       "fr": "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon"
     },
     "sector": "Trasporti / Logistica",
     "expiredAt": "2026-11-25T09:24:25.575Z",
     "previousSlugs": [
-      "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon",
       "it-requirement-ingenieur-business-analyste-logistiksystem-m-w-d-planzer-dietikon"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon"
+        "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon-9d1b6da4"
       ],
       "fr": [
-        "it-requirement-ingenieur-business-analyste-logistiksystem-m-w-d-planzer-dietikon"
+        "it-requirement-ingenieur-business-analyste-logistiksystem-m-w-d-planzer-dietikon",
+        "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon"
+      ],
+      "en": [
+        "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon"
+      ],
+      "de": [
+        "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon-9d1b6da4"
       ]
     },
     "postalCode": "8953",
@@ -3945,10 +3951,13 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon": "ZH"
+        "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon-9d1b6da4": "ZH"
       },
       "fr": {
         "it-requirement-ingenieur-business-analyste-logistiksystem-m-w-d-planzer-dietikon": "ZH"
+      },
+      "de": {
+        "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon-9d1b6da4": "ZH"
       }
     }
   },

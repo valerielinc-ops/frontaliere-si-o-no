@@ -1,7 +1,7 @@
 {
   "key": "villa-castagnola",
   "label": "Grand Hotel Villa Castagnola",
-  "generatedAt": "2026-12-20T09:17:39.158Z",
+  "generatedAt": "2026-12-21T09:49:09.072Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -13,16 +13,19 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
+  "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 6091,
-  "avgDurationMs": 6091,
+  "unchangedCount": 1,
+  "durationMs": 5754,
+  "avgDurationMs": 5754,
   "durationHistory": [
-    6091
+    5754
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "villa-castagnola-9c099a1ceac5602e",
       "slug": "concierge-notturno-night-auditor-50-villa-castagnola-lugano",
@@ -39,12 +42,12 @@
       "applyUrl": "https://www.villacastagnola.com/lavora-con-noi?jobid=cc822222db47349f#:~:text=Concierge%20notturno%20%2F%20Night%20Auditor%2050%25",
       "source": "villa-castagnola-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:17:33.695Z",
+      "crawledAt": "2026-12-21T09:49:04.004Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:17:33.695Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-20T09:49:04.004Z",
+      "firstSeenAt": "2026-12-20T09:17:33.695Z",
       "category": "hospitality",
       "experienceLevel": "junior",
       "salaryMin": 26800,
@@ -57,18 +60,14 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:17:33.695Z",
-      "_qualityScore": 84,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "bf159daf8854309f7a5638b5f0710bdeed67af69"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

@@ -3,8 +3,10 @@ import fs, { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildArchivedJobPosting, resolveArchivedEmployer } from '../build-plugins/shared/archivedJobPosting';
+import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow } from '../build-plugins/shared/expiredSliceOverflow';
 import { assembleExpiredJobs, normalizeParsedJobsForSlice } from '../scripts/assemble-jobs-dataset.mjs';
 import { carryReplacedExpiredEntry, localeRouteKeys, writeSliceWithArchiveProjection } from '../scripts/lib/expired-jobs-archive.mjs';
+import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { isHeldFromPublication, publishedOnNextDeploy } from '../scripts/lib/translation-publication-hold.mjs';
 import { fetchAllChJobs, reconcileTalentEmployerEvidence } from '../scripts/lib/ch-job-parser.mjs';
 import { clearPoliteFetchStateForTests } from '../scripts/lib/prospector/polite-fetch.mjs';
@@ -120,9 +122,10 @@ describe('Global Sana Talent.com detail identity', () => {
 
 const date = (daysAgo: number) => new Date(Date.now() - daysAgo * 86_400_000).toISOString();
 const stored = (id: string) => ({
-  id: `ch-${id}`, title: 'Archived vacancy', slug: `vault-${id}`,
-  previousSlugsByLocale: { it: [`historic-${id}`] },
+  id: `ch-${id}`, title: 'Archived vacancy', slug: `archived-vacancy-zuerich-${id}`,
+  previousSlugsByLocale: { it: [`historic-vacancy-zuerich-${id}`] },
   company: 'Global Sana', companyKey: 'ch', url: relatedUrl(id), location: 'Zürich',
+  canton: 'ZH',
 });
 const archive = (job: ReturnType<typeof stored>) => ({
   ...job, sourceIdentity: `url:${job.url}`, expiredAt: date(20),
@@ -238,12 +241,40 @@ describe('Talent.com employer reconciliation', () => {
     ]);
     const migratedBytes = readFileSync(archiveFile, 'utf8');
     const rows = JSON.parse(migratedBytes);
-    const corrected = rows.find((row: typeof existing) => row.id === foreign.id);
+    type ArchiveFixtureRow = typeof existing & {
+      routeOwners?: Array<{ locale: string; slug: string; path: string; canton: string }>;
+    };
+    const correctedRows = rows.filter((row: ArchiveFixtureRow) => row.id === foreign.id);
+    expect(correctedRows).toHaveLength(1);
+    const corrected = correctedRows[0];
     expect(corrected).toMatchObject({
       id: existing.id, expiredAt: existing.expiredAt, sourceIdentity: existing.sourceIdentity,
       company: 'Adecco', companyKey: '', employerAttribution: 'verified',
     });
-    expect(localeRouteKeys(corrected)).toEqual(new Set([...localeRouteKeys(foreign), ...localeRouteKeys(existing)]));
+    const correctedRoutes = new Set(correctedRows.flatMap((row: typeof existing) => [...localeRouteKeys(row)]));
+    expect(correctedRoutes).toEqual(new Set([
+      ...localeRouteKeys(foreign, { expired: false }),
+      ...localeRouteKeys(existing, { expired: true }),
+    ]));
+    const legacyTiMirror = [...localeRouteKeys(foreign, { expired: false })]
+      .find((route) => route.includes('/cerca-lavoro-ticino/'));
+    expect(legacyTiMirror).toBeTruthy();
+    expect(correctedRows.filter((row: typeof existing) => localeRouteKeys(row, { expired: true }).has(legacyTiMirror!)))
+      .toHaveLength(1);
+    expect(corrected).toMatchObject({
+      canton: 'ZH', location: 'Zürich',
+      routeOwners: [{ locale: 'it', slug: foreign.slug, path: legacyTiMirror, canton: 'TI' }],
+    });
+    const overflow = new ExpiredSliceOverflow();
+    try {
+      const owners = new ExpiredArchiveOwnerIndex(new Map<string, ArchiveFixtureRow>(), overflow, (slug) => slug === foreign.slug);
+      owners.add(correctedRows, Infinity, (row: ArchiveFixtureRow) => Date.parse(row.expiredAt));
+      expect(owners.pathScopedRoutes(foreign.slug).map(({ path }) => path).sort()).toEqual([
+        'cerca-lavoro-ticino/archived-vacancy-zuerich-2',
+        'cerca-lavoro-zurigo/archived-vacancy-zuerich-2',
+      ]);
+      expect(new Set(owners.pathScopedRoutes(foreign.slug).map(({ job }) => job)).size).toBe(1);
+    } finally { overflow.close(); }
     expect(rows.find((row: typeof existing) => row.id === unknown.id)).toMatchObject({
       company: '', companyKey: '', employerAttribution: 'unverified',
     });
@@ -304,7 +335,9 @@ describe('Talent.com employer reconciliation', () => {
     writeFileSync(aggregatePath, JSON.stringify([{ ...historical, previousSlugsByLocale: { it: ['extra-cached-route'] } }]));
     const rows = assembleExpiredJobs({ sliceDir: expiredDir, aggregatePath });
     expect(rows).toHaveLength(1);
-    expect(localeRouteKeys(rows?.[0])).toContain('it:extra-cached-route');
+    expect(localeRouteKeys(rows?.[0])).toContain(
+      jobDetailOwnershipPathsFor('it', 'extra-cached-route', rows?.[0], { expired: true })?.paths[0],
+    );
     const employer = resolveArchivedEmployer(rows?.[0], historical);
     expect(employer).toEqual({ company: '', companyKey: '' });
     expect(buildArchivedJobPosting(rows?.[0], 'Closed vacancy', {

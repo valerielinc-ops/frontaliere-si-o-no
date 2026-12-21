@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { buildCanonicalJobDetailPath, type CanonicalJobDetailLocale } from '../build-plugins/shared/jobDetailPath.ts';
 import { getPreviousSlugsForLocale, LOCALES } from '../scripts/lib/dedicated-crawler-common.mjs';
 import {
   collapseDuplicateRouteEntries,
@@ -58,6 +59,7 @@ const PROFILES: Record<string, { maxPasses: number; maxSurvivors: number; maxCap
 
 interface ArchiveEntry {
   companyKey?: string;
+  canton?: string;
   slug?: string;
   expiredAt?: string;
   slugByLocale?: Record<string, string>;
@@ -125,8 +127,11 @@ function iterateToFixedPoint(input: ArchiveEntry[]): FixedPointProbe {
 
 describe('collapseDuplicateRouteEntries fixed point', () => {
   const fixtures: Array<[string, ArchiveEntry[]]> = [
-    ['cap refusal (roche)', capRefusedFixture as ArchiveEntry[]],
-    ['cascade (coop-ticino-locale-cache)', multipassFixture as ArchiveEntry[]],
+    // The minimised fixtures only model collision shape. Give every row the
+    // same explicit canton so the old cap and cascade cases retain that shape
+    // when the collapse keys the served path.
+    ['cap refusal (roche)', capRefusedFixture.map((entry) => ({ ...entry, canton: 'TI' })) as ArchiveEntry[]],
+    ['cascade (coop-ticino-locale-cache)', multipassFixture.map((entry) => ({ ...entry, canton: 'TI' })) as ArchiveEntry[]],
   ];
 
   it.each(fixtures)('reaches a fixed point on %s, and never cycles', (name, fixture) => {
@@ -189,21 +194,11 @@ describe('collapseDuplicateRouteEntries fixed point', () => {
 });
 
 /**
- * Prova differenziale della velocita' del collasso (assemblaggio a freddo: ~370 s
- * sugli scaduti, quasi tutti spesi a ricalcolare chiavi e firme).
- *
- * Il collasso e' un invariante SEO: una rotta persa e' un 404 su un URL
- * indicizzato. Le ottimizzazioni (chiavi di rotta calcolate una volta per
- * record, nessuna firma ne' seconda passata quando il giro non ha formato
- * componenti ne' riparato nulla) devono quindi lasciare IDENTICO tutto cio'
- * che un chiamante puo' osservare: risultato completo, ordine, ordine delle
- * chiavi, contatori, eccezioni (non convergenza inclusa), mutazioni in place e
- * gli eventi del journal degli slug.
- *
- * I digest sotto sono stati calcolati con l'implementazione di origin/main
- * PRIMA dell'ottimizzazione, su archivi sintetici inventati (nessun dato
- * reale) generati da un PRNG con seme fisso. Se cambiano, l'uscita del
- * collasso e' cambiata: non rigenerarli senza capire perche'.
+ * Observable baseline for the canton-aware archive collapse. Pin the result,
+ * mutation order, exceptions and journal across the same synthetic archive
+ * seeds in both input orders. Cases without canton evidence stay unresolved.
+ * The fixture and renderer comparisons above and below verify concrete route
+ * outcomes independently of this byte-level regression.
  */
 type Loose = Record<string, any>;
 
@@ -219,7 +214,7 @@ function mulberry32(seed: number): () => number {
 }
 
 /** Archivio sintetico: poche slug e alias, cosi' le rotte si scontrano davvero. */
-function generateArchive(seed: number): Loose[] {
+function generateArchive(seed: number, { proveCanton = false } = {}): Loose[] {
   const random = mulberry32(seed);
   const pick = <T,>(items: T[]): T => items[Math.floor(random() * items.length)];
   // I semi multipli di 4 producono storie quasi al tetto del bucket legacy
@@ -286,7 +281,7 @@ function generateArchive(seed: number): Loose[] {
     if (identity) entry.sourceIdentity = identity;
     if (random() < 0.15) entry.sourceIdentityHistory = [{ sourceIdentity: pick(identities.filter(Boolean)) }];
     if (random() < 0.2) entry.url = `https://x.example/${Math.floor(random() * 4)}`;
-    if (random() < 0.2) entry.canton = 'TI';
+    if (random() < 0.2 || proveCanton) entry.canton = 'TI';
     // Due record che condividono lo stesso array: una mutazione dell'uno cambia
     // anche le chiavi dell'altro, quindi nessuna chiave puo' sopravvivere a una riparazione.
     if (index > 0 && random() < 0.08) entry.previousSlugs = out[index - 1].previousSlugs;
@@ -327,12 +322,12 @@ const OPTION_SETS: Record<string, Loose> = {
 
 const DIFFERENTIAL_SEEDS = Array.from({ length: 96 }, (_, index) => index + 1);
 
-describe('collapseDuplicateRouteEntries — identical to the pre-optimisation behaviour', () => {
+describe('collapseDuplicateRouteEntries — canton-aware byte-level regression', () => {
   it.each([
-    ['production', '55eb603a1be2bbb894625918b2bb27764c6f819bf272d60d40af7a98f027cd25'],
-    ['default', '37f5091218dc0b37ad359553de449fcbad8fbf36b4c7373bd46c46520ba00deb'],
-    ['sharedIdentity', 'a266648bf8026ae04b6c2836c2818e14e4c115d4409b83a8254f13997ad8e6d1'],
-    ['sourceIdentityOnly', '209ceb5c336a3b71faf0f37d5a05e930e5c1107e16c77258974131ce129cc051'],
+    ['production', '1cc9ae3594a0bedb3f5a8dd522c4ee0c1a2afd6fb015eb462310e8336812f0a2'],
+    ['default', '8d630283cf55051f4cb7f030d1326f6b5eddceb5f1fd63e6cc9d5bdc084783bf'],
+    ['sharedIdentity', 'cfabc0161bff4fc0d50e98eb7d6c9804021337d390bde02cc0a5aa496fadc038'],
+    ['sourceIdentityOnly', '1b49cf828ed2baad1b5d82d0514a66868f79834d2ce8b6f3ca58170a161181c4'],
   ])('keeps results, mutations, exceptions and journal events byte-identical (%s)', (name, golden) => {
     const hash = createHash('sha256');
     for (const seed of DIFFERENTIAL_SEEDS) {
@@ -355,7 +350,7 @@ describe('collapseDuplicateRouteEntries — identical to the pre-optimisation be
       // per identita'); `default` le lascia al collasso, che le conta.
       for (const name of ['production', 'default']) {
         try {
-          const result = collapseDuplicateRouteEntries(generateArchive(seed), OPTION_SETS[name]);
+          const result = collapseDuplicateRouteEntries(generateArchive(seed, { proveCanton: true }), OPTION_SETS[name]);
           seen.merged += result.collapsed;
           seen.repaired += result.repairedRoutes;
           seen.capRefused += result.capRefused;
@@ -371,18 +366,18 @@ describe('collapseDuplicateRouteEntries — identical to the pre-optimisation be
 });
 
 describe('localeRouteKeys — one attribution pass per record', () => {
-  /** La formula storica: una chiamata a getPreviousSlugsForLocale per lingua. */
+  /** Reference: enumerate historical aliases per locale, then ask the renderer for each path. */
   function referenceRouteKeys(job: Loose): string[] {
     const routes = new Set<string>();
-    for (const locale of LOCALES) {
-      const localeSlug = job.slugByLocale?.[locale];
-      const current = localeSlug || (locale === 'it' ? job.slug : '');
-      if (current) routes.add(`${locale}:${current}`);
-      if (locale === 'it' && job.slug && (!localeSlug || localeSlug === job.slug)) {
-        routes.add(`${locale}:${job.slug}`);
-      }
-      for (const slug of getPreviousSlugsForLocale(job, locale)) {
-        if (slug) routes.add(`${locale}:${slug}`);
+    for (const locale of LOCALES as readonly CanonicalJobDetailLocale[]) {
+      const current = job.slugByLocale?.[locale] || (locale === 'it' ? job.slug : '');
+      for (const slug of [current, ...getPreviousSlugsForLocale(job, locale)]) {
+        if (!slug) continue;
+        const canton = job.previousSlugCantonByLocale?.[locale]?.[slug] ?? job.canton;
+        const key = canton
+          ? buildCanonicalJobDetailPath(locale, canton, slug).replace(/\/$/, '')
+          : `unresolved:${JSON.stringify([locale, slug])}`;
+        routes.add(key);
       }
     }
     return [...routes];
@@ -407,13 +402,13 @@ describe('localeRouteKeys — one attribution pass per record', () => {
   ];
 
   it.each(shapes)('matches the per-locale formula, in the same insertion order: %s', (_name, job) => {
-    expect(JSON.stringify([...archiveLocaleRouteKeys(job)])).toBe(JSON.stringify(referenceRouteKeys(job)));
+    expect(JSON.stringify([...archiveLocaleRouteKeys(job, { expired: true })])).toBe(JSON.stringify(referenceRouteKeys(job)));
   });
 
   it('matches the per-locale formula on every synthetic record', () => {
     for (const seed of DIFFERENTIAL_SEEDS) {
       for (const job of generateArchive(seed)) {
-        expect(JSON.stringify([...archiveLocaleRouteKeys(job)])).toBe(JSON.stringify(referenceRouteKeys(job)));
+        expect(JSON.stringify([...archiveLocaleRouteKeys(job, { expired: true })])).toBe(JSON.stringify(referenceRouteKeys(job)));
       }
     }
   });
@@ -424,6 +419,7 @@ describe('collapseDuplicateRouteEntries — what the shortcuts must not skip', (
   const named = (slug: string, extra: Loose = {}): Loose => ({
     slug,
     companyKey: 'acme',
+    canton: 'TI',
     expiredAt: at,
     slugByLocale: { it: slug },
     sourceIdentity: `url:https://jobs.example/${slug}`,
@@ -447,7 +443,7 @@ describe('collapseDuplicateRouteEntries — what the shortcuts must not skip', (
     // la rotta del secondo su un alias, lingua per lingua. Le chiavi lette prima
     // della mutazione lascerebbero il record titolare della rotta vecchia.
     const shared = 'shared-history-route';
-    const unnamed = { slug: 'u', companyKey: 'acme', expiredAt: at, slugByLocale: { it: 'u' }, previousSlugs: [shared] };
+    const unnamed = { slug: 'u', companyKey: 'acme', canton: 'TI', expiredAt: at, slugByLocale: { it: 'u' }, previousSlugs: [shared] };
     const input = [named('a', { previousSlugs: [shared] }), unnamed];
     const first = collapseDuplicateRouteEntries(structuredClone(input), { repairUnprovenCollisions: true });
     const owners = new Map<string, number>();
@@ -463,7 +459,7 @@ describe('collapseDuplicateRouteEntries — what the shortcuts must not skip', (
   });
 
   it('keeps a mixed-identity route apart and reports the refusal', () => {
-    const unnamed = { slug: 'u', companyKey: 'acme', expiredAt: at, slugByLocale: { it: 'u' }, previousSlugs: ['a'] };
+    const unnamed = { slug: 'u', companyKey: 'acme', canton: 'TI', expiredAt: at, slugByLocale: { it: 'u' }, previousSlugs: ['a'] };
     const result = collapseDuplicateRouteEntries([named('a'), unnamed]);
     expect(result.entries).toHaveLength(2);
     expect(result.collapsed).toBe(0);
@@ -485,21 +481,21 @@ describe('collapseDuplicateRouteEntries — what the shortcuts must not skip', (
     expect(result.entries).toHaveLength(1);
     expect(result.entries[0].slug).toBe('a');
     const served = archiveLocaleRouteKeys(result.entries[0]);
-    for (const route of ['it:a', 'it:b', 'en:shared-en']) expect(served.has(route), route).toBe(true);
+    for (const route of ['/cerca-lavoro-ticino/a', '/cerca-lavoro-ticino/b', '/en/find-jobs-ticino/shared-en']) expect(served.has(route), route).toBe(true);
   });
 
   it('still throws when the collapse does not converge', () => {
     // Al punto di non convergenza (8 passate) l'eccezione e' parte del contratto.
     const seed = DIFFERENTIAL_SEEDS.find((candidate) => {
       try {
-        collapseDuplicateRouteEntries(generateArchive(candidate), OPTION_SETS.production);
+        collapseDuplicateRouteEntries(generateArchive(candidate, { proveCanton: true }), OPTION_SETS.production);
         return false;
       } catch (error) {
         return /did not converge/.test((error as Error).message);
       }
     });
     expect(seed, 'the generator no longer produces a non-converging archive').toBeDefined();
-    expect(() => collapseDuplicateRouteEntries(generateArchive(seed as number), OPTION_SETS.production))
+    expect(() => collapseDuplicateRouteEntries(generateArchive(seed as number, { proveCanton: true }), OPTION_SETS.production))
       .toThrow(/did not converge after 8 passes/);
   });
 });

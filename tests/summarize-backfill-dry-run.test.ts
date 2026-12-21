@@ -1,0 +1,251 @@
+import { describe, expect, it } from 'vitest';
+import { parseRouteEvidenceJsonl, summarizeBackfillDryRun } from '../scripts/ci/summarize-backfill-dry-run.mjs';
+
+const routes = (owner = 'id:coop-1', canton = 'TI') => [{
+  routeKey: '/cerca-lavoro-ticino/contabile-lugano',
+  locale: 'it',
+  slug: 'contabile-lugano',
+  resolved: true,
+  owners: [owner],
+  ownerGroups: [{
+    identities: owner === 'unknown' ? [] : [owner],
+    proven: owner === 'unknown' ? [] : [owner],
+    declared: [],
+  }],
+  cantons: [canton],
+}];
+
+function report(overrides: Record<string, unknown> = {}) {
+  return {
+    schemaVersion: 1,
+    historySince: '2026-11-15T00:00:00Z',
+    maxCommits: 0,
+    requestedKeys: ['coop-ticino'],
+    processedKeys: ['coop-ticino'],
+    missing: [],
+    complete: true,
+    elapsedSeconds: 4_800,
+    totals: { lost: 0, ownerChanged: 0, unresolvedRoutes: 0, historyCommits: 672, scannedCommits: 672 },
+    reports: [{
+      crawlerKey: 'coop-ticino',
+      historyComplete: true,
+      historyCommitCount: 672,
+      scannedCommits: 672,
+      historyBlobCount: 40,
+      historyBlobParseCount: 40,
+      lost: 0,
+      ownerChanged: 0,
+      cantonLost: 0,
+      unresolvedRoutes: 0,
+      ambiguousRoutes: 0,
+      refusedRoutes: 0,
+      ownershipConflicts: [],
+      routesBefore: routes(),
+      routesAfter: routes(),
+    }],
+    ...overrides,
+  };
+}
+
+describe('backfill dry-run summary gate', () => {
+  it('accepts a complete same-cutoff route-equivalence report at the elapsed budget', async () => {
+    const summary = await summarizeBackfillDryRun(report(), {
+      expectedKeys: ['coop-ticino'],
+      expectedCommitsByKey: { 'coop-ticino': 672 },
+      expectedHistorySince: '2026-11-15T00:00:00Z',
+    });
+    expect(summary.complete).toBe(true);
+    expect(summary.missing).toEqual([]);
+    expect(summary.lost).toBe(0);
+    expect(summary.ownerChanged).toBe(0);
+    expect(summary.cantonLost).toBe(0);
+    expect(summary.historyCommits).toBe(672);
+    expect(summary.historySince).toBe('2026-11-15T00:00:00Z');
+    expect(summary.historyBlobCount).toBe(summary.historyBlobParseCount);
+  });
+
+  it('reads streamed route evidence and uses the full measured workflow duration', async () => {
+    const input = report({
+      elapsedSeconds: 2,
+      reports: [{
+        ...report().reports[0],
+        routesBefore: undefined,
+        routesAfter: undefined,
+      }],
+      routeEvidenceRecords: 1,
+    });
+    const routeEvidence = parseRouteEvidenceJsonl(JSON.stringify({
+      crawlerKey: 'coop-ticino',
+      routesBefore: routes(),
+      routesAfter: routes(),
+    }));
+    const summary = await summarizeBackfillDryRun(input, {
+      routeEvidence,
+      measuredElapsedSeconds: 4_800,
+    });
+    expect(summary.complete).toBe(true);
+    expect(summary.elapsedSeconds).toBe(4_800);
+  });
+
+  it('rejects a missing requested crawler even when the runner says complete', async () => {
+    const summary = await summarizeBackfillDryRun(report({ reports: [], processedKeys: [] }), {
+      expectedKeys: ['coop-ticino', 'missing-crawler'],
+    });
+    expect(summary.complete).toBe(false);
+    expect(summary.missing).toEqual(['coop-ticino', 'missing-crawler']);
+  });
+
+  it('rejects evidence collected with a different resolved history cutoff', async () => {
+    const summary = await summarizeBackfillDryRun(report(), {
+      expectedHistorySince: '2026-11-16T00:00:00Z',
+    });
+    expect(summary.complete).toBe(false);
+    expect(summary.errors.join('\n')).toMatch(/does not match/);
+  });
+
+  it('rejects expected commit counts for crawler keys outside the dry-run workset', async () => {
+    const summary = await summarizeBackfillDryRun(report(), {
+      expectedCommitsByKey: { 'coop-ticnio': 672 },
+    });
+    expect(summary.complete).toBe(false);
+    expect(summary.errors.join('\n')).toMatch(/outside the workset: coop-ticnio/);
+  });
+
+  it('rejects a capped or partially scanned history', async () => {
+    const partial = report({ reports: [{
+      ...report().reports[0],
+      historyComplete: false,
+      scannedCommits: 200,
+    }] });
+    const summary = await summarizeBackfillDryRun(partial);
+    expect(summary.complete).toBe(false);
+    expect(summary.errors.join('\n')).toMatch(/history walk is incomplete/);
+    expect(summary.errors.join('\n')).toMatch(/do not cover the complete discovered history/);
+  });
+
+  it('rejects lost, reassigned, or canton-stripped route evidence', async () => {
+    const before = routes('id:coop-1', 'TI');
+    const after = routes('id:coop-2', 'ZH');
+    const summary = await summarizeBackfillDryRun(report({
+      reports: [{
+        ...report().reports[0],
+        routesBefore: [...before, {
+          routeKey: '/de/jobs-im-tessin/buchhalter-lugano',
+          locale: 'de',
+          slug: 'buchhalter-lugano',
+          resolved: true,
+          owners: ['id:coop-1'],
+          ownerGroups: [{ identities: ['id:coop-1'], proven: ['id:coop-1'], declared: [] }],
+          cantons: ['TI'],
+        }],
+        routesAfter: after,
+        lost: 1,
+        ownerChanged: 1,
+        cantonLost: 2,
+      }],
+    }));
+    expect(summary.complete).toBe(false);
+    expect(summary.lost).toBe(1);
+    expect(summary.ownerChanged).toBe(1);
+    expect(summary.cantonLost).toBe(2);
+  });
+
+  it('keeps the same locale and slug distinct when their emitted canton paths differ', async () => {
+    const routesForTwoCantons = [
+      { ...routes('id:posting-ti', 'TI')[0] },
+      {
+        ...routes('id:posting-zh', 'ZH')[0],
+        routeKey: '/cerca-lavoro-zurigo/contabile-lugano',
+      },
+    ];
+    const summary = await summarizeBackfillDryRun(report({
+      reports: [{
+        ...report().reports[0],
+        routesBefore: routesForTwoCantons,
+        routesAfter: routesForTwoCantons,
+      }],
+    }));
+    expect(summary.complete).toBe(true);
+    expect(summary.lost).toBe(0);
+    expect(summary.ownerChanged).toBe(0);
+  });
+
+  it('rejects unresolved explicit or alias canton ownership', async () => {
+    const unresolved = {
+      ...routes()[0],
+      routeKey: 'unresolved:["it","contabile-lugano"]',
+      resolved: false,
+      cantons: [],
+    };
+    const summary = await summarizeBackfillDryRun(report({
+      reports: [{
+        ...report().reports[0],
+        routesAfter: [unresolved],
+        unresolvedRoutes: 1,
+        refusedRoutes: 1,
+      }],
+    }));
+    expect(summary.complete).toBe(false);
+    expect(summary.errors.join('\n')).toMatch(/route ownership is unresolved/);
+  });
+
+  it('rejects known-to-unknown ownership and ambiguous shared URL overlap', async () => {
+    const before = routes('id:posting-a');
+    const ownerLost = routes('unknown');
+    const summary = await summarizeBackfillDryRun(report({
+      reports: [{
+        ...report().reports[0],
+        routesBefore: before,
+        routesAfter: ownerLost,
+        ownerChanged: 1,
+      }],
+    }));
+    expect(summary.complete).toBe(false);
+    expect(summary.ownerChanged).toBe(1);
+
+    const sharedUrl = 'url:https://jobs.example/listing';
+    const sharedUrlOnlyAfter = [{
+      ...routes(sharedUrl)[0],
+      owners: [sharedUrl, 'id:posting-b'],
+      ownerGroups: [{
+        identities: [sharedUrl, 'id:posting-b'],
+        proven: ['id:posting-b'],
+        declared: [],
+      }],
+    }];
+    const changedPosting = await summarizeBackfillDryRun(report({
+      reports: [{
+        ...report().reports[0],
+        routesBefore: [{
+          ...routes(sharedUrl)[0],
+          owners: [sharedUrl, 'id:posting-a'],
+          ownerGroups: [{
+            identities: [sharedUrl, 'id:posting-a'],
+            proven: ['id:posting-a'],
+            declared: [],
+          }],
+        }],
+        routesAfter: sharedUrlOnlyAfter,
+        ownerChanged: 1,
+      }],
+    }));
+    expect(changedPosting.complete).toBe(false);
+    expect(changedPosting.ownerChanged).toBe(1);
+  });
+
+  it('rejects duplicate blob parsing and elapsed time beyond the budget', async () => {
+    const summary = await summarizeBackfillDryRun(report({
+      elapsedSeconds: 4_801,
+      reports: [{ ...report().reports[0], historyBlobParseCount: 41 }],
+    }));
+    expect(summary.complete).toBe(false);
+    expect(summary.errors.join('\n')).toMatch(/exceeds 4800/);
+    expect(summary.errors.join('\n')).toMatch(/parsed more than once/);
+  });
+
+  it('rejects route evidence that is missing for an expected crawler', async () => {
+    const summary = await summarizeBackfillDryRun(report(), { routeEvidence: [] });
+    expect(summary.complete).toBe(false);
+    expect(summary.errors.join('\n')).toMatch(/route evidence is missing/);
+  });
+});

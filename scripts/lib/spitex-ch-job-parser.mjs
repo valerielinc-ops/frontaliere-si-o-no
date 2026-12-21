@@ -39,6 +39,7 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton, normalizeCantonCode } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import {
   fetchHtml,
   decodeEntities,
@@ -177,6 +178,7 @@ export async function fetchAllSpitexChJobs() {
   console.log(`  📋 Total unique job URLs: ${seenUrls.size}\n`);
 
   // Step 2 — fetch detail pages
+  const locations = createVacancyLocationBatch('spitex-ch');
   const jobs = [];
   for (const jobUrl of seenUrls) {
     let posting = null;
@@ -200,7 +202,11 @@ export async function fetchAllSpitexChJobs() {
     // Validate against the real canton registry — a well-formed-but-wrong
     // 2-letter code must not be trusted verbatim (AGENTS.md #6 sibling class
     // shared with ghol/holcim/stadler-rail/breitling).
-    const canton = normalizeCantonCode(cantonGuess) || inferSwissTargetCanton(city) || 'BE';
+    const canton = locations.resolve(jobUrl, () => normalizeCantonCode(cantonGuess) || resolveVacancyCanton(city, {
+      fallbackCanton: 'BE',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
     const country = COUNTRY_TO_CC[addr.addressCountry] || 'CH';
 
     const description = buildSpitexChDescription(posting.description || '', employerHtml);
@@ -275,7 +281,7 @@ export async function fetchAllSpitexChJobs() {
     deduped.push(job);
   }
   console.log(`\n📋 Total unique ${SPITEX_CH_COMPANY_NAME} jobs: ${deduped.length}`);
-  return deduped;
+  return locations.finish(deduped);
 }
 
 export function isSpitexChJob(job) {

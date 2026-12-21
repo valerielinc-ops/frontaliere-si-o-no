@@ -46,6 +46,7 @@ function activeSibling() {
     title: 'Unterassistent/in Medizin (a)',
     company: 'Example Hospital',
     location: 'Liestal',
+    canton: 'TI',
     url: ACTIVE_URL,
     slug: 'medicina-subassista-a-example-hospital-liestal',
     slugByLocale: {
@@ -63,6 +64,7 @@ function archivedDuplicate(overrides = {}) {
     title: 'Unterassistent/in Medizin (a)',
     company: 'Example Hospital',
     location: 'Liestal',
+    canton: 'TI',
     slug: 'medicina-subassista-a-example-hospital-liestal-s9bict',
     slugByLocale: {
       // Generic locale slug both postings derive from the same title.
@@ -197,11 +199,12 @@ describe('reconcileGhostExpired — source identity guard (#11596)', () => {
     )).toBe(true);
   });
 
-  it('reorders stale hash-tailed bridges after ghost merge and converges on rerun', () => {
+  it('reorders stale hash-tailed bridges and refuses a replay with a different route owner', () => {
     const active = activeSibling();
     const foreignOwner = {
       id: 'example-hospital-foreign-owner',
       url: 'https://careers.example-hospital.test/jobs/foreign-owner',
+      canton: 'TI',
       slug: 'foreign-owner-live',
       previousSlugs: [],
     };
@@ -215,13 +218,15 @@ describe('reconcileGhostExpired — source identity guard (#11596)', () => {
     const first = reconcileGhostExpired([active, foreignOwner], expired, { sliceDir });
 
     expect(first.ghostCount).toBe(1);
+    expect(first.cleanedExpired).toEqual([]);
     expect(active.previousSlugs).not.toContain(foreignBridge);
     expect(active.previousSlugsByLocale?.it || []).not.toContain(foreignBridge);
     expect(foreignOwner.previousSlugs).toContain(foreignBridge);
 
     const beforeRerun = JSON.stringify([active, foreignOwner]);
     const second = reconcileGhostExpired([active, foreignOwner], expired, { sliceDir });
-    expect(second.ghostCount).toBe(1);
+    expect(second.ghostCount).toBe(0);
+    expect(second.cleanedExpired).toEqual(expired);
     expect(JSON.stringify([active, foreignOwner])).toBe(beforeRerun);
   });
 });

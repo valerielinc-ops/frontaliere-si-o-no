@@ -32,6 +32,7 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton, inferAnyCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -350,6 +351,7 @@ export async function fetchAllMscCargoJobs() {
     return [];
   }
 
+  const locations = createVacancyLocationBatch('msc-cargo');
   const jobs = [];
   for (const raw of swissJobs) {
     const title = normalizeSpace(raw?.title || '');
@@ -357,10 +359,15 @@ export async function fetchAllMscCargoJobs() {
 
     const locationText = pickSwissLocation(raw) || raw?.city || 'Geneva';
     const city = normalizeSpace(String(locationText).split(',')[0] || 'Geneva');
-    const canton = inferSwissTargetCanton(locationText) || inferAnyCanton(locationText) || 'GE';
+    const applyUrl = buildApplyUrl(raw);
+    const canton = locations.resolve(applyUrl, () => resolveVacancyCanton(locationText, {
+      fallbackCanton: 'GE',
+      inferCanton: value => inferSwissTargetCanton(value) || inferAnyCanton(value),
+      locality: city,
+    }));
+    if (canton === undefined) continue;
 
     const teaser = normalizeSpace(raw?.descriptionTeaser || '');
-    const applyUrl = buildApplyUrl(raw);
 
     // Fetch the detail page and pull the full JobPosting description with
     // <li> bullets preserved. The listing JSON only ships a one-paragraph
@@ -428,5 +435,5 @@ export async function fetchAllMscCargoJobs() {
   }
 
   console.log(`\n📋 Total MSC Group jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

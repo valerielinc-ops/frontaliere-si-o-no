@@ -1,7 +1,7 @@
 {
   "key": "ingene",
   "label": "IngEne",
-  "generatedAt": "2026-12-20T09:14:17.288Z",
+  "generatedAt": "2026-12-21T09:53:00.371Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -13,16 +13,17 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 7605,
-  "avgDurationMs": 7605,
+  "durationMs": 6942,
+  "avgDurationMs": 6942,
   "durationHistory": [
-    7605
+    6942
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "ingene-1ab16d8d5a391489",
       "slug": "capo-progetto-ingene-cadenazzo",
@@ -39,15 +40,15 @@
       "applyUrl": "https://ingene.ch/wp/wp-content/uploads/Annuncio_di_lavoro_Capo_Progetto.pdf",
       "source": "ingene-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:14:11.813Z",
+      "crawledAt": "2026-12-21T09:52:56.818Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:14:11.813Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-20T09:52:56.818Z",
+      "firstSeenAt": "2026-12-20T09:14:11.813Z",
       "category": "engineering",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 79500,
+      "salaryMax": 120500,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -56,18 +57,16 @@
       "streetAddress": "Cadenazzo",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:14:11.813Z",
-      "_qualityScore": 84,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "bf159daf8854309f7a5638b5f0710bdeed67af69"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

@@ -18,6 +18,10 @@ import {
 } from './dedicated-crawler-common.mjs';
 import { localeRouteKeys } from './expired-jobs-archive.mjs';
 import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+} from './published-slug-stability.mjs';
+import {
   hasSinglePostingToken, ownPostingIdentities, postingIdentityRouteKey,
 } from './single-posting-identity.mjs';
 
@@ -113,8 +117,20 @@ function transferUnattributedSlugs(match, ghost, added) {
   for (const slug of unattributed) {
     // Already attributed to a locale on the match: do not widen or narrow it.
     if (isInSomeBucket(match, slug)) continue;
-    const served = localeRouteKeys(match);
-    if (LOCALES.every((locale) => served.has(`${locale}:${slug}`))) continue;
+    const routeTransferable = LOCALES.every((locale) => {
+      const archivedOwnership = jobDetailOwnershipPathsFor(locale, slug, ghost, { expired: true });
+      const activeOwnership = jobDetailOwnershipPathsFor(locale, slug, match, { expired: false });
+      return Boolean(archivedOwnership && activeOwnership)
+        && archivedOwnership.paths.every((route) => activeOwnership.paths.includes(route));
+    });
+    if (!routeTransferable) continue;
+    const served = localeRouteKeys(match, { expired: false });
+    const emittedEverywhere = LOCALES.every((locale) => {
+      const ownership = jobDetailOwnershipPathsFor(locale, slug, match, { expired: false });
+      return Boolean(ownership?.paths.length)
+        && ownership.paths.every((route) => served.has(route));
+    });
+    if (emittedEverywhere) continue;
     if (flatUnion(match, slug).size > LEGACY_PREV_SLUGS_CAP) continue;
     promotePreviousSlugToLegacy(match, slug, LEGACY_PREV_SLUGS_CAP, SOURCE);
     added.add(slug);
@@ -144,10 +160,24 @@ function historyRoutes(ghost) {
 export function mergeGhostRoutes(match, ghost, { proven = false } = {}) {
   const added = new Set();
   transferUnattributedSlugs(match, ghost, added);
+  const heldRoutes = new Set(jobDetailOwnershipRouteClaimsFor(match, { expired: false })
+    .filter((claim) => claim.resolved && claim.path)
+    .map((claim) => claim.path));
   const routes = proven ? [...currentRoutes(ghost), ...historyRoutes(ghost)] : currentRoutes(ghost);
   for (const [locale, slug] of routes) {
-    if (!slug || localeRouteKeys(match).has(`${locale}:${slug}`)) continue;
-    if (addGhostSlugWithoutEviction(match, locale, slug)) added.add(slug);
+    if (!slug) continue;
+    const archivedOwnership = jobDetailOwnershipPathsFor(locale, slug, ghost, { expired: true });
+    const ownership = jobDetailOwnershipPathsFor(locale, slug, match, { expired: false });
+    if (
+      !archivedOwnership
+      || !ownership
+      || archivedOwnership.paths.some((route) => !ownership.paths.includes(route))
+      || ownership.paths.some((route) => heldRoutes.has(route))
+    ) continue;
+    if (addGhostSlugWithoutEviction(match, locale, slug)) {
+      added.add(slug);
+      for (const route of ownership.paths) heldRoutes.add(route);
+    }
   }
   return added.size;
 }
@@ -159,8 +189,15 @@ export function mergeGhostRoutes(match, ghost, { proven = false } = {}) {
  */
 export function holdsEveryRoute(match, record, activeRoutes) {
   if (!match) return false;
-  const held = localeRouteKeys(match);
-  const missing = [...localeRouteKeys(record)].filter((route) => !held.has(route));
+  const recordClaims = jobDetailOwnershipRouteClaimsFor(record, { expired: true });
+  const matchClaims = jobDetailOwnershipRouteClaimsFor(match, { expired: false });
+  if (
+    recordClaims.length === 0
+    || recordClaims.some((claim) => !claim.resolved || !claim.path)
+    || matchClaims.some((claim) => !claim.resolved || !claim.path)
+  ) return false;
+  const held = new Set(matchClaims.map((claim) => claim.path));
+  const missing = recordClaims.map((claim) => claim.path).filter((route) => !held.has(route));
   if (missing.length === 0) return true;
   const everywhere = activeRoutes();
   return missing.every((route) => everywhere.has(route));

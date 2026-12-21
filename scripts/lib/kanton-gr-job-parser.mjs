@@ -22,7 +22,7 @@ import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { fetchHtml, slugify, stripHtml, normalizeDescriptionBullets, stripScriptsAndStyles } from './crawler-template.mjs';
-import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* -- Constants ------------------------------------------------- */
@@ -347,6 +347,7 @@ export async function fetchAllKantonGrJobs() {
   console.log(`\n  📋 Total unique listings: ${uniqueRows.length}`);
 
   // Step 2: Fetch detail pages and build jobs
+  const locations = createVacancyLocationBatch('kanton-gr');
   const jobs = [];
   let withoutBody = 0;
   const delayMs = Number(process.env.JOBS_CRAWLER_DELAY_MS) || 500;
@@ -378,7 +379,10 @@ export async function fetchAllKantonGrJobs() {
     }
 
     const location = row.workplace || 'Chur';
-    const canton = inferAnyCanton(location) || 'GR';
+    const canton = locations.resolve(row.detailUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'GR',
+    }));
+    if (canton === undefined) continue;
     const publicUrl = row.detailUrl || LISTING_URLS[0];
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
     const jobSlug = slugify(`${title} kanton-gr ch`);
@@ -477,5 +481,5 @@ export async function fetchAllKantonGrJobs() {
     console.log(`  ⏭️ ${withoutBody} listing(s) without vacancy text on the detail page — not published.`);
   }
   console.log(`\n📋 Total Kantonale Verwaltung Graubünden jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

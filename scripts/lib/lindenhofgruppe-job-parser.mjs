@@ -29,6 +29,7 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { dropRepostedListings, enrichProspectiveJobsFromDetailPages } from './prospective-ch-job-parser-common.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -209,6 +210,7 @@ export async function fetchAllLindenhofgruppeJobs() {
     return [];
   }
 
+  const locations = createVacancyLocationBatch('lindenhofgruppe');
   const jobs = [];
   for (const listing of listings) {
     const szas = listing?.szas || {};
@@ -219,7 +221,11 @@ export async function fetchAllLindenhofgruppeJobs() {
     const applyLink = normalizeSpace(szas.sza_apply_link || '');
     const publicUrl = directLink || applyLink || CAREER_URL;
     const location = pickLocation(listing);
-    const canton = inferSwissTargetCanton(location) || 'BE';
+    const canton = locations.resolve(publicUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'BE',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
     const descriptionText = buildDescription(listing);
 
     const sourceLang = detectLang(descriptionText || title, 'de');
@@ -280,5 +286,5 @@ export async function fetchAllLindenhofgruppeJobs() {
   });
   const unique = dropRepostedListings(jobs, LINDENHOFGRUPPE_COMPANY_NAME, { pageDescribed });
   console.log(`\n📋 Total ${LINDENHOFGRUPPE_COMPANY_NAME} jobs discovered: ${unique.length}`);
-  return unique;
+  return locations.finish(unique);
 }

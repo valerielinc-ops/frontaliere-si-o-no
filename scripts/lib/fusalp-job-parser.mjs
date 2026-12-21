@@ -15,7 +15,7 @@ import { extractJobPostingLd } from './jsonld-jobposting.mjs';
 import { sourcePostingDateFields, withLegacyPostingDay } from './source-posting-date.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, normalizeDescriptionSpace } from './crawler-template.mjs';
-import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -328,6 +328,7 @@ export async function fetchAllFusalpJobs() {
   console.log(`  📋 Listings found: ${listings.length}`);
 
   // Step 2: Fetch each detail page for JSON-LD
+  const locations = createVacancyLocationBatch('fusalp');
   const jobs = [];
   // Every card node must be parsed, its detail fetched and its country
   // recognised as non-Swiss before an empty result may claim `filtered_empty`.
@@ -355,7 +356,10 @@ export async function fetchAllFusalpJobs() {
       const countryClass = classifyFusalpCountry(addressCountry);
       const country = countryClass === 'CH' ? 'CH' : '';
 
-      const canton = country === 'CH' ? (inferAnyCanton(city) || 'VS') : '';
+      const canton = locations.resolve(detailUrl, () => country === 'CH' ? resolveVacancyCanton(city, {
+        fallbackCanton: 'VS',
+      }) : '');
+      if (canton === undefined) continue;
 
       // Skip non-Swiss jobs — this is a Swiss frontaliere board
       if (country !== 'CH') {
@@ -437,7 +441,7 @@ export async function fetchAllFusalpJobs() {
   const allFiltered = jobs.length === 0
     && cardCount === listings.length
     && nonSwissObserved === listings.length;
-  return attachFetchMetadata(jobs, {
+  return attachFetchMetadata(locations.finish(jobs), {
     discoveredCount: listings.length,
     ...(allFiltered ? { fetchOutcome: 'filtered_empty' } : {}),
   });

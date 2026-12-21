@@ -1735,7 +1735,7 @@
         "it": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch-2",
         "en": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch-2",
         "de": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch-2",
-        "fr": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch"
+        "fr": "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch-s2tbwv"
       },
       "company": "H2R SA",
       "companyKey": "h2r-ch",
@@ -1795,7 +1795,15 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.080Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugs": [
+        "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "fr": [
+          "menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-1c42fb315fc3",
@@ -1804,7 +1812,7 @@
         "it": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch-2",
         "en": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch-2",
         "de": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch-2",
-        "fr": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch"
+        "fr": "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch-s2tbxi"
       },
       "company": "H2R SA",
       "companyKey": "h2r-ch",
@@ -1864,7 +1872,15 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T23:01:43.079Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugs": [
+        "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "fr": [
+          "carrossier-peintre-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      }
     },
     {
       "id": "h2r-ch-6bb403a6731c",

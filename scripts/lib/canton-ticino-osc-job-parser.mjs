@@ -45,6 +45,7 @@ import {
   detectHealthcareEmploymentType,
 } from './hospital-custom-html-helpers.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { isCantonTicinoOscPosting } from './crawler-company-ownership.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import {
@@ -368,6 +369,7 @@ export async function fetchAllCantonTicinoOscJobs() {
   console.log(`  📋 Found ${candidates.length} active concorsi on index\n`);
   if (candidates.length === 0) return [];
 
+  const locations = createVacancyLocationBatch('canton-ticino-osc');
   const jobs = [];
 
   for (const cand of candidates) {
@@ -421,6 +423,12 @@ export async function fetchAllCantonTicinoOscJobs() {
     const urlHash = createHash('sha1').update(`${detailUrl}|${cand.yid}`).digest('hex').slice(0, 12);
     const employmentType = detectHealthcareEmploymentType(haystack);
 
+    const canton = locations.resolve(cand.yid, () => resolveVacancyCanton(loc.city, {
+      fallbackCanton: 'TI',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
+
     jobs.push({
       id: `${CANTON_TICINO_OSC_KEY}-${cand.yid}-${urlHash}`,
       slug: jobSlug,
@@ -434,7 +442,7 @@ export async function fetchAllCantonTicinoOscJobs() {
       descriptionByLocale: { [sourceLang]: description },
       needsRetranslation: true,
       location: loc.city,
-      canton: inferSwissTargetCanton(loc.city) || 'TI',
+      canton,
       url: detailUrl,
       source: 'Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)',
       sourceLang,
@@ -479,5 +487,5 @@ export async function fetchAllCantonTicinoOscJobs() {
   }
 
   console.log(`\n📋 Total ${CANTON_TICINO_OSC_COMPANY_NAME} jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

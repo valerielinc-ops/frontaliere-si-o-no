@@ -44,11 +44,14 @@ import { readJsonFile } from './lib/read-large-json.mjs';
 // callers (tests included) import them from it.
 import {
   collapseDuplicateRouteEntries,
+  isDistinctRouteOwnershipRefusal,
+  isUnresolvedRouteOwnershipRefusal,
   localeRouteKeys,
   normalizeExpiredAtEntries,
   repairExpiredRoutesWithinArchive,
   transferSlugHistory,
 } from './lib/expired-jobs-archive.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from './lib/published-slug-stability.mjs';
 
 export { localeRouteKeys, transferSlugHistory };
 
@@ -230,6 +233,7 @@ export function mergeRetiredCrawlerArchive(canonicalJobs, retiredJobs, canonical
   });
   let repairedRoutes = routeRepair.repairedRoutes;
   let capRefused = 0;
+  let routeOwnershipRefused = 0;
 
   const rebuildRouteOwners = () => {
     routeOwners = new Map();
@@ -271,9 +275,16 @@ export function mergeRetiredCrawlerArchive(canonicalJobs, retiredJobs, canonical
         transferred += transferSlugHistory(survivor, removed);
       }
     } catch (error) {
-      if (!isLegacyRouteCapRefusal(error)) throw error;
+      if (isDistinctRouteOwnershipRefusal(error)) {
+        routeOwnershipRefused += 1;
+      } else if (isUnresolvedRouteOwnershipRefusal(error)) {
+        routeOwnershipRefused += 1;
+      } else if (isLegacyRouteCapRefusal(error)) {
+        capRefused += 1;
+      } else {
+        throw error;
+      }
       merged = false;
-      capRefused += 1;
     }
     if (!merged) {
       // Keep the ambiguous component separate. A final route-repair pass below
@@ -327,6 +338,7 @@ export function mergeRetiredCrawlerArchive(canonicalJobs, retiredJobs, canonical
     slugsTransferred,
     repairedRoutes,
     capRefused,
+    routeOwnershipRefused,
     routesBefore,
   };
 }
@@ -364,7 +376,7 @@ function ownershipIdentity(job = {}) {
 }
 
 /** Merge one retired company slice into its canonical survivor. */
-export function mergeRetiredCrawlerJobs(canonicalJobs, retiredJobs, canonicalKey) {
+export function mergeRetiredCrawlerJobs(canonicalJobs, retiredJobs, canonicalKey, { onUnmergeable } = {}) {
   const out = canonicalJobs.map((job) => ({ ...job }));
   const byIdentity = new Map(out.map((job) => [ownershipIdentity(job), job]));
   const canonicalTemplate = out[0] || {};
@@ -376,8 +388,24 @@ export function mergeRetiredCrawlerJobs(canonicalJobs, retiredJobs, canonicalKey
     const identity = ownershipIdentity(retired);
     const survivor = identity ? byIdentity.get(identity) : null;
     if (survivor) {
-      slugsTransferred += transferSlugHistory(survivor, retired);
-      collapsed += 1;
+      try {
+        slugsTransferred += transferSlugHistory(survivor, retired, undefined, { preserveActivePaths: true });
+        collapsed += 1;
+      } catch (error) {
+        if (!isDistinctRouteOwnershipRefusal(error) && !isUnresolvedRouteOwnershipRefusal(error)) throw error;
+        if (onUnmergeable) {
+          onUnmergeable(retired, error);
+          continue;
+        }
+        out.push({
+          ...retired,
+          company: canonicalTemplate.company || retired.company,
+          companyKey: canonicalKey,
+          companyDomain: canonicalTemplate.companyDomain || retired.companyDomain,
+          source: canonicalTemplate.source || retired.source,
+        });
+        rehomed += 1;
+      }
       continue;
     }
 
@@ -411,8 +439,13 @@ export function transferOverlappingJobs(sourceJobs, targetJobs, predicate = () =
       kept.push(source);
       continue;
     }
-    slugsTransferred += transferSlugHistory(target, source);
-    moved += 1;
+    try {
+      slugsTransferred += transferSlugHistory(target, source, undefined, { preserveActivePaths: true });
+      moved += 1;
+    } catch (error) {
+      if (!isDistinctRouteOwnershipRefusal(error) && !isUnresolvedRouteOwnershipRefusal(error)) throw error;
+      kept.push(source);
+    }
   }
   return { sourceJobs: kept, targetJobs: targets, moved, slugsTransferred };
 }
@@ -435,7 +468,13 @@ export function transferOwnedJobs(sourceJobs, targetJobs, targetKey, predicate) 
     const identity = ownershipIdentity(source);
     const target = identity ? byIdentity.get(identity) : null;
     if (target) {
-      slugsTransferred += transferSlugHistory(target, source);
+      try {
+        slugsTransferred += transferSlugHistory(target, source, undefined, { preserveActivePaths: true });
+      } catch (error) {
+        if (!isDistinctRouteOwnershipRefusal(error) && !isUnresolvedRouteOwnershipRefusal(error)) throw error;
+        kept.push(source);
+        continue;
+      }
     } else {
       const rehomedJob = {
         ...source,
@@ -508,25 +547,42 @@ export function assertNoDuplicateRoutesWithin(jobs, label) {
  * is one of the explicit RETIREMENTS inputs.
  */
 export function auditExpiredArchiveRouteOverlaps(slices) {
-  const owners = new Map();
+  const ownersByPath = new Map();
+  const ownersByLocaleSlug = new Map();
   const crossSliceDuplicateRoutes = [];
+  const overlapKeys = new Set();
+  const addOverlap = (route, previous, current) => {
+    if (!previous || previous.file === current.file) return;
+    const files = [previous.file, current.file].sort();
+    const key = `${route}\u0000${files.join('\u0000')}`;
+    if (overlapKeys.has(key)) return;
+    overlapKeys.add(key);
+    crossSliceDuplicateRoutes.push({
+      companyKey: previous.companyKey === current.companyKey ? previous.companyKey : undefined,
+      route,
+      files,
+      slugs: [previous.slug, current.slug],
+    });
+  };
   for (const slice of slices || []) {
     const file = path.basename(String(slice?.file || slice?.key || '(unknown)'));
     for (const job of slice?.jobs || []) {
-      if (!job?.companyKey) continue;
-      for (const route of localeRouteKeys(job)) {
-        const key = `${job.companyKey}::${route}`;
-        const previous = owners.get(key);
-        if (!previous) {
-          owners.set(key, { file, slug: job.slug });
-        } else if (previous.file !== file) {
-          crossSliceDuplicateRoutes.push({
-            companyKey: job.companyKey,
-            route,
-            files: [previous.file, file],
-            slugs: [previous.slug, job.slug],
-          });
+      for (const claim of jobDetailOwnershipRouteClaimsFor(job, { expired: true })) {
+        const owner = { file, slug: job.slug, companyKey: job.companyKey, claim };
+        const localeSlugKey = `${claim.locale}:${claim.slug}`;
+        const coarseOwners = ownersByLocaleSlug.get(localeSlugKey) || [];
+        if (!claim.resolved) {
+          const other = coarseOwners.find((previous) => previous.file !== file);
+          if (other) addOverlap(claim.routeKey, other, owner);
+        } else {
+          const unknown = coarseOwners.find((previous) => !previous.claim.resolved && previous.file !== file);
+          if (unknown) addOverlap(unknown.claim.routeKey, unknown, owner);
+          const previous = ownersByPath.get(claim.path);
+          if (previous) addOverlap(claim.path, previous, owner);
+          else ownersByPath.set(claim.path, owner);
         }
+        coarseOwners.push(owner);
+        ownersByLocaleSlug.set(localeSlugKey, coarseOwners);
       }
     }
   }
