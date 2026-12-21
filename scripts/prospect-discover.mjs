@@ -35,6 +35,8 @@ import { loadCoverage, isCovered } from './lib/prospector/coverage.mjs';
 import {
   loadCandidates,
   saveCandidates,
+  reconcileDiscoveryNoise,
+  verifiedDiscoveryTenantKey,
   upsertCandidate,
   candidateKey,
   reconcileCandidateDuplicates,
@@ -314,7 +316,7 @@ if (sources.includes('web')) {
     // DISCOVER --dry-run promises that no persistent state changes. Common
     // Crawl owns its cursor and channel-health files, so suppress those writes
     // at the source boundary too.
-    sweep = await sweepSwissCareerPages({ pages, persist: !dryRun });
+    sweep = await sweepSwissCareerPages({ pages, persist: !dryRun, platforms: registry.platforms });
   } catch (err) {
     recordSourceOutcome('web', { outcome: 'unavailable', errorCode: 'source_exception' });
     sweep.outcome = null;
@@ -325,9 +327,20 @@ if (sources.includes('web')) {
   for (const e of sweep.employers) {
     // The careers URL is already known, so these skip domain resolution
     // entirely — the most expensive and most failure-prone step in TRACE.
-    file({ name: e.host.split('.')[0], domain: e.host, careersUrl: e.url, country: 'CH' }, 'web', {
+    const hints = {
       commoncrawlCollection: sweep.collection,
-    });
+      ...(e.documentUrl ? { discoveryDocumentUrl: e.documentUrl } : {}),
+    };
+    if (e.tenantHost) {
+      // The archive identifies a tenant, not its employer or current jobs.
+      // Leave the candidate unverified and do not present the vendor as a site.
+      const source = `tenant:${e.host}`;
+      const tenant = { tenantHost: e.tenantHost, platform: e.host, careersUrl: e.url };
+      const key = verifiedDiscoveryTenantKey(tenant, source);
+      if (key) file({ ...tenant, key }, source, hints);
+    } else {
+      file({ name: e.host.split('.')[0], domain: e.host, careersUrl: e.url, country: 'CH' }, 'web', hints);
+    }
   }
   if (sweep.outcome) recordSourceOutcome('web', {
     outcome: sweep.outcome,
@@ -396,6 +409,8 @@ console.log(`piattaforme note: ${Object.keys(registry.platforms).length}  di cui
 if (confirmed.length) {
   console.log('  ' + confirmed.slice(0, 12).map((p) => `${p.domain}(${p.seenOn.length})`).join('  '));
 }
+const discoveryNoise = reconcileDiscoveryNoise(store);
+console.log(`esclusi dal TRACE per rumore di discovery: ${JSON.stringify(discoveryNoise)}`);
 console.log(`\ncoda: ${JSON.stringify(statusCounts(store))}`);
 
 const pruned = pruneTerminal(store, Number(arg('prune-days', 90)));
