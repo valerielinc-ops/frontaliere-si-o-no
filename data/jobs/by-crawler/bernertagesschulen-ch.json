@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bernertagesschulen-ch",
-  "assembledAt": "2026-12-20T22:26:15.786Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T22:04:43.842Z",
+  "runId": "179788682629964780",
   "jobs": [
     {
       "id": "bernertagesschulen-ch-0b4a106e7af3",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "anstellung-come-leiterin-leiter-stadtische-kitas-bozingen-soleil-verein-berner-tagesschulen-bienne",
         "en": "employment-as-manager-manager-of-municipal-daycare-centers-bozingen-soleil-verein-berner-tagesschulen-biel-bienne",
-        "de": "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-soleil-verein-berner-tagesschulen-bienne",
+        "de": "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne",
         "fr": "emploi-en-tant-que-gerant-gestionnaire-de-creches-communales-bozingen-soleil-verein-berner-tagesschulen-biel-bienne"
       },
       "company": "Verein Berner Tagesschulen",
@@ -34,7 +34,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/leiterin-leiter-staedtische-kitas-boezingen-soleil-1151",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:26:07.968Z",
+      "crawledAt": "2026-12-21T22:04:34.866Z",
       "addressLocality": "Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -76,7 +76,7 @@
       },
       "previousSlugsByLocale": {
         "de": [
-          "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne"
+          "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-soleil-verein-berner-tagesschulen-bienne"
         ],
         "it": [
           "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne"
@@ -89,7 +89,8 @@
         ]
       },
       "previousSlugs": [
-        "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne"
+        "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne",
+        "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-soleil-verein-berner-tagesschulen-bienne"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-07T21:46:54.872Z",
@@ -107,7 +108,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:26:07.968Z",
+      "validThrough": "2027-03-07T22:04:34.866Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +117,7 @@
       "slugByLocale": {
         "it": "assunzione-come-professionista-dell-assistenza-all-infanzia-fabek-verein-berner-tagesschulen-spiez",
         "en": "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez",
-        "de": "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez",
+        "de": "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch",
         "fr": "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
       },
       "company": "Verein Berner Tagesschulen",
@@ -141,7 +142,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/fachperson-betreuung-kind-fabek-1152",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:26:07.966Z",
+      "crawledAt": "2026-12-21T22:04:34.863Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -163,7 +164,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch"
+          "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
         ],
         "it": [
           "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch",
@@ -172,7 +173,8 @@
       },
       "previousSlugs": [
         "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch",
-        "anstellung-come-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
+        "anstellung-come-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez",
+        "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
       ],
       "firstSeenAt": "2026-12-07T21:46:54.871Z",
       "salaryMin": 85000,
@@ -189,7 +191,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:26:07.966Z",
+      "validThrough": "2027-03-07T22:04:34.863Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -198,7 +200,7 @@
       "slugByLocale": {
         "it": "assunzione-come-coach-dell-apprendimento-verein-berner-tagesschulen-thun",
         "en": "learning-coach-position-verein-berner-tagesschulen-thun",
-        "de": "anstellung-als-lerncoach-verein-berner-tagesschulen-thun",
+        "de": "anstellung-als-lerncoach-thun-bernertagesschulen-ch-ch",
         "fr": "poste-de-coach-de-l-apprentissage-verein-berner-tagesschulen-thun"
       },
       "company": "Verein Berner Tagesschulen",
@@ -223,7 +225,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/lerncoach-1154",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:26:07.964Z",
+      "crawledAt": "2026-12-21T22:04:34.861Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -267,14 +269,15 @@
       },
       "previousSlugsByLocale": {
         "de": [
-          "anstellung-als-lerncoach-thun-bernertagesschulen-ch-ch"
+          "anstellung-als-lerncoach-verein-berner-tagesschulen-thun"
         ],
         "it": [
           "anstellung-als-lerncoach-thun-bernertagesschulen-ch-ch"
         ]
       },
       "previousSlugs": [
-        "anstellung-als-lerncoach-thun-bernertagesschulen-ch-ch"
+        "anstellung-als-lerncoach-thun-bernertagesschulen-ch-ch",
+        "anstellung-als-lerncoach-verein-berner-tagesschulen-thun"
       ],
       "firstSeenAt": "2026-12-15T15:40:35.880Z",
       "salaryMin": 68500,
@@ -291,7 +294,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:26:07.964Z",
+      "validThrough": "2027-03-15T22:04:34.861Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -325,7 +328,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/eine-einen-mitarbeiterin-mitarbeiter-mit-paedagogischer-ausbildung-1155",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:26:07.961Z",
+      "crawledAt": "2026-12-21T22:04:34.859Z",
       "addressLocality": "Grossaffoltern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -368,7 +371,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:26:07.961Z",
+      "validThrough": "2027-03-15T22:04:34.859Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -402,7 +405,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/fachperson-fruehe-kindheit-m-f-d-1156",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:26:07.958Z",
+      "crawledAt": "2026-12-21T22:04:34.856Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -432,18 +435,18 @@
           "You have high organizational skills, you think and act in a networked manner and you are mobile."
         ]
       },
-      "previousSlugsByLocale": {
-        "de": [
-          "anstellung-als-fachperson-fruhe-kindheit-m-f-d-verein-berner-tagesschulen-bern"
-        ],
-        "it": [
-          "anstellung-als-fachperson-fruhe-kindheit-m-f-d-bern-bernertagesschulen-ch-ch"
-        ]
-      },
       "previousSlugs": [
         "anstellung-als-fachperson-fruhe-kindheit-m-f-d-bern-bernertagesschulen-ch-ch",
         "anstellung-als-fachperson-fruhe-kindheit-m-f-d-verein-berner-tagesschulen-bern"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "anstellung-als-fachperson-fruhe-kindheit-m-f-d-bern-bernertagesschulen-ch-ch"
+        ],
+        "de": [
+          "anstellung-als-fachperson-fruhe-kindheit-m-f-d-verein-berner-tagesschulen-bern"
+        ]
+      },
       "firstSeenAt": "2026-12-15T15:40:35.876Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -459,7 +462,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:26:07.958Z",
+      "validThrough": "2027-03-15T22:04:34.856Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -468,7 +471,7 @@
       "slugByLocale": {
         "it": "impiego-come-vice-responsabile-di-sede-verein-berner-tagesschulen-koniz",
         "en": "employment-as-deputy-site-manager-verein-berner-tagesschulen-koniz",
-        "de": "anstellung-als-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz",
+        "de": "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch",
         "fr": "poste-de-responsable-adjoint-e-de-site-verein-berner-tagesschulen-koniz"
       },
       "company": "Verein Berner Tagesschulen",
@@ -493,7 +496,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/stellvertretende-standortleitung-1157",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:26:07.953Z",
+      "crawledAt": "2026-12-21T22:04:34.851Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -515,7 +518,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch"
+          "anstellung-als-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz"
         ],
         "it": [
           "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch",
@@ -548,92 +551,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:26:07.953Z",
+      "validThrough": "2027-03-19T22:04:34.851Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bernertagesschulen-ch-77bd5396bbc8",
-      "slug": "impiego-come-educatrice-dell-infanzia-afc-m-f-d-verein-berner-tagesschulen-bern",
-      "slugByLocale": {
-        "it": "impiego-come-educatrice-dell-infanzia-afc-m-f-d-verein-berner-tagesschulen-bern",
-        "en": "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-verein-berner-tagesschulen-bern",
-        "de": "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-verein-berner-tagesschulen-bern",
-        "fr": "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-verein-berner-tagesschulen-bern"
-      },
-      "company": "Verein Berner Tagesschulen",
-      "companyKey": "bernertagesschulen-ch",
-      "companyDomain": "oda-soziales-bern.ch",
-      "title": "Anstellung als Fachfrau Betreuung Kind EFZ (w/m/d)",
-      "titleByLocale": {
-        "it": "Impiego come educatrice dell’infanzia AFC (m/f/d)",
-        "en": "Employment as a specialist child care EFZ (m/f/d)",
-        "de": "Anstellung als Fachfrau Betreuung Kind EFZ (w/m/d)",
-        "fr": "Emploi en tant que service spécialisé de garde d'enfants EFZ (h/f/d)"
-      },
-      "description": "Zurück zur Übersicht\nAnstellung als Fachfrau Betreuung Kind EFZ (w/m/d)\nFunktion: Gruppenleitung\nQualifikation: Abgeschlossene Ausbildung als Fachfrau/ Fachmann Betreuung Kind\nBeschäftigungsgrad: 80%\nArbeitgeber: Kita mikado Schweizerische Mobiliar Versicherungsgesellschaft AG\nStelle ab: 1. März 2027\nArbeitsort: 3007 Bern\nWer wir sind:\nWir sind die Kita der schweizerischen Mobiliar Versicherungsgesellschaft AG. In unserem Haus am Sulgenauweg in Bern, bieten wir drei altersdurchmischte Gruppen von je maximal zehn Kindern und damit insgesamt 30 Tagesplätzen an.\nWir bieten:\n- eine vielseitige und lebendige Tätigkeit in einem motivierten Team\n- attraktive Anstellungsbedingungen\nIhre Aufgaben:\n- Im Rahmen des pädagogischen Konzepts der Kita mikado betreuen und fördern sie die Kinder auf einer altersdurchmischten Gruppe.\n- Sie planen und organisieren den Tagesablauf und führen Projekte, Aktivitäten und Rituale durch.\n- Sie begleiten eine Fachfrau/Fachmann Betreuung Kind in Ausbildung.\n- An Sitzungen und Teambesprechungen nehmen sie regelmässig teil. Sie unterstützen das Betreuungsteam bei anfallenden Haushaltarbeiten.\nAuskünfte:\nHaben wir ihre Neugier geweckt? Dann freuen wir uns, sie kennenzulernen. Gerne erwarten wir ihre online Bewerbung.\nBei Fragen stehen ihnen Frau Bettina Boss, Coleiterin mikado oder Frau Katja Furrer, Coleiterin mikado, Tel. 079 471 00 58 gerne zur Verfügung.\nWir erwarten:\n- Die Ausbildung als Fachfrau/Fachmann Betreuung Kind sowie als Berufsbildner/in haben sie erfolgreich abgeschlossen.\n- Freude und Kreativität im Umgang mit Kindern bringen sie mit.\n- Sie verfügen über ein hohes Mass an Verantwortungsbewusstsein und Zuverlässigkeit und schätzen die Arbeit im Team.",
-      "descriptionByLocale": {
-        "it": "Torna alla panoramica\nOccupazione come cura per bambini specializzata EFZ (m/f/d)\nFunzione: Gestione del gruppo\nQualificazione: Formazione completa come professionista per la cura dei bambini\nLivello di occupazione: 80%\nDatore di lavoro: Kita mikado Schweizer Mobiliar Versicherungsgesellschaft AG\nPubblicato: 1 marzo 2027\nUbicazione: 3007 Berna\nChi siamo:\nSiamo la Kita della Swiss Mobiliar Versicherungsgesellschaft AG. Nella nostra casa sul Sulgenauweg di Berna, offriamo tre gruppi maturi di età di un massimo di dieci bambini e quindi un totale di 30 giorni posti.\nOffriamo:\n- un'attività versatile e vivace in un team motivato\n- Condizioni di lavoro attraenti\nI loro compiti:\n- Come parte del concetto pedagogico del Kita mikado, si prendono cura e sostengono i bambini in un gruppo di età-mixed.\n- Pianificano e organizzano la routine quotidiana e realizzano progetti, attività e rituali.\n- Essi accompagnano un'assistenza all'infanzia specializzata nell'istruzione.\n- Partecipano regolarmente a riunioni e riunioni di squadra. Sostengono il team di assistenza in caso di lavoro domestico.\nInformazioni:\nAbbiamo suscitato la loro curiosità? Allora non vediamo l'ora di incontrarli. Attendiamo con ansia la vostra applicazione online.\nSe avete domande, troverete la signora Bettina Boss, Coleiterin mikado o la signora Katja Furrer, Coleiterin mikado, Tel. 079 471 00 58 è disponibile.\nCi aspettiamo:\n- Essi hanno completato con successo la loro formazione come fornitore specializzato di assistenza all'infanzia e come formatore professionale.\n- Portano gioia e creatività nel trattare con i bambini.\n- Hanno un alto grado di responsabilità e affidabilità e apprezzare il lavoro nel team.",
-        "en": "Back to overview\nEmployment as a specialist child care EFZ (m/f/d)\nFunction: Group management\nQualification: Completed training as a professional child care professional\nEmployment level: 80%\nEmployer: Kita mikado Schweizer Mobiliar Versicherungsgesellschaft AG\nPosted: 1 March 2027\nLocation: 3007 Bern\nWho we are:\nWe are the Kita of the Swiss Mobiliar Versicherungsgesellschaft AG. In our house on the Sulgenauweg in Bern, we offer three age-mixed groups of a maximum of ten children and thus a total of 30 day places.\nWe offer:\n- a versatile and lively activity in a motivated team\n- Attractive employment conditions\nTheir tasks:\n- As part of the pedagogical concept of the Kita mikado, they look after and support the children in an age-mixed group.\n- They plan and organize the daily routine and carry out projects, activities and rituals.\n- They accompany a specialist child care in education.\n- They regularly participate in meetings and team meetings. They support the care team in the case of household work.\nInformation:\nDid we arouse their curiosity? Then we look forward to meeting them. We look forward to your online application.\nIf you have any questions, you will find Mrs. Bettina Boss, Coleiterin mikado or Mrs. Katja Furrer, Coleiterin mikado, Tel. 079 471 00 58 is available.\nWe expect:\n- They have successfully completed their training as a specialist childcare provider and as a vocational trainer.\n- They bring joy and creativity in dealing with children.\n- They have a high degree of responsibility and reliability and appreciate the work in the team.",
-        "de": "Zurück zur Übersicht\nAnstellung als Fachfrau Betreuung Kind EFZ (w/m/d)\nFunktion: Gruppenleitung\nQualifikation: Abgeschlossene Ausbildung als Fachfrau/ Fachmann Betreuung Kind\nBeschäftigungsgrad: 80%\nArbeitgeber: Kita mikado Schweizerische Mobiliar Versicherungsgesellschaft AG\nStelle ab: 1. März 2027\nArbeitsort: 3007 Bern\nWer wir sind:\nWir sind die Kita der schweizerischen Mobiliar Versicherungsgesellschaft AG. In unserem Haus am Sulgenauweg in Bern, bieten wir drei altersdurchmischte Gruppen von je maximal zehn Kindern und damit insgesamt 30 Tagesplätzen an.\nWir bieten:\n- eine vielseitige und lebendige Tätigkeit in einem motivierten Team\n- attraktive Anstellungsbedingungen\nIhre Aufgaben:\n- Im Rahmen des pädagogischen Konzepts der Kita mikado betreuen und fördern sie die Kinder auf einer altersdurchmischten Gruppe.\n- Sie planen und organisieren den Tagesablauf und führen Projekte, Aktivitäten und Rituale durch.\n- Sie begleiten eine Fachfrau/Fachmann Betreuung Kind in Ausbildung.\n- An Sitzungen und Teambesprechungen nehmen sie regelmässig teil. Sie unterstützen das Betreuungsteam bei anfallenden Haushaltarbeiten.\nAuskünfte:\nHaben wir ihre Neugier geweckt? Dann freuen wir uns, sie kennenzulernen. Gerne erwarten wir ihre online Bewerbung.\nBei Fragen stehen ihnen Frau Bettina Boss, Coleiterin mikado oder Frau Katja Furrer, Coleiterin mikado, Tel. 079 471 00 58 gerne zur Verfügung.\nWir erwarten:\n- Die Ausbildung als Fachfrau/Fachmann Betreuung Kind sowie als Berufsbildner/in haben sie erfolgreich abgeschlossen.\n- Freude und Kreativität im Umgang mit Kindern bringen sie mit.\n- Sie verfügen über ein hohes Mass an Verantwortungsbewusstsein und Zuverlässigkeit und schätzen die Arbeit im Team.",
-        "fr": "Retour à l'aperçu\nEmploi en tant que service spécialisé de garde d'enfants EFZ (h/f/d)\nFonction: Gestion de groupe\nQualification: Formation complète en tant que professionnel de la garde d'enfants\nNiveau d'emploi: 80%\nEmployeur: Kita mikado Schweizer Mobiliar Versicherungsgesellschaft AG\nPosté le: 1 mars 2027\nLieu: 3007 Berne\nQui nous sommes:\nNous sommes la Kita de la Mobiliar Versicherungsgesellschaft AG. Dans notre maison sur le Sulgenauweg à Berne, nous offrons trois groupes mixtes d'âge d'un maximum de dix enfants et donc un total de 30 places de jour.\nNous offrons:\n- une activité polyvalente et animée dans une équipe motivée\n- Conditions d'emploi attrayantes\nLeurs tâches:\n- Dans le cadre du concept pédagogique du Kita mikado, ils s'occupent et soutiennent les enfants d'un groupe mixte d'âge.\n- Ils planifient et organisent la routine quotidienne et réalisent des projets, des activités et des rituels.\n- Ils accompagnent une garderie spécialisée dans l'éducation.\n- Ils participent régulièrement aux réunions et réunions d'équipe. Ils soutiennent l'équipe de soins dans le cas du travail domestique.\nRenseignements:\nAvons - nous suscité leur curiosité? Ensuite, nous nous réjouissons de les rencontrer. Nous attendons avec impatience votre candidature en ligne.\nSi vous avez des questions, vous trouverez Mme Bettina Boss, Coleiterin mikado ou Mme Katja Furrer, Coleiterin mikado, tél. 079 471 00 58 est disponible.\nNous espérons:\n- Ils ont suivi avec succès leur formation en tant que prestataire spécialisé de services de garde d'enfants et formateur professionnel.\n- Ils apportent joie et créativité dans le traitement des enfants.\n- Ils ont un haut degré de responsabilité et de fiabilité et apprécient le travail de l'équipe."
-      },
-      "location": "3007 Bern",
-      "canton": "BE",
-      "url": "https://oda-soziales-bern.ch/stellenportal/detail/fachfrau-betreuung-kind-efz-w-m-d-1150",
-      "source": "Verein Berner Tagesschulen Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:22:17.571Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Bern",
-      "category": "health",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://oda-soziales-bern.ch/stellenportal/detail/fachfrau-betreuung-kind-efz-w-m-d-1150",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-3007-bern-bernertagesschulen-ch-ch",
-        "anstellung-come-fachfrau-betreuung-kind-cfc-m-w-d-verein-berner-tagesschulen-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-3007-bern-bernertagesschulen-ch-ch",
-          "anstellung-come-fachfrau-betreuung-kind-cfc-m-w-d-verein-berner-tagesschulen-bern"
-        ],
-        "de": [
-          "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-3007-bern-bernertagesschulen-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:46:54.873Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:22:17.571Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T22:26:07.979Z"
     }
   ]
 }

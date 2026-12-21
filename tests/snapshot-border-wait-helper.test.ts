@@ -10,11 +10,12 @@
  * the on-disk shape is exactly what the static SEO build expects.
  */
 
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { snapshotBorderWaitFiles } from '../scripts/snapshot-border-wait-history.mjs';
+import { Timestamp } from 'firebase-admin/firestore';
+import { ordinaryTrafficRun, snapshotBorderWaitFiles } from '../scripts/snapshot-border-wait-history.mjs';
 
 interface CurrentDocData {
   waitTimeMinutes: number;
@@ -47,14 +48,15 @@ interface HistorySnapshotData {
 function buildMockDb(opts: {
   current: Record<string, CurrentDocData>;
   history: Record<string, Record<string, HistorySnapshotData>>;
+  writeTimes?: Record<string, Timestamp>;
 }): any {
   const collection = (name: string) => {
     if (name === 'trafficCurrent') {
       return {
         get: async () => ({
-          forEach: (cb: (doc: { id: string; data: () => CurrentDocData }) => void) => {
+          forEach: (cb: (doc: { id: string; data: () => CurrentDocData; updateTime?: Timestamp }) => void) => {
             for (const [id, data] of Object.entries(opts.current)) {
-              cb({ id, data: () => data });
+              cb({ id, data: () => data, updateTime: opts.writeTimes?.[id] });
             }
           },
         }),
@@ -89,6 +91,45 @@ function buildMockDb(opts: {
   return { collection };
 }
 
+// Pick the Tuesday of the current UTC week, independent of the machine date.
+const slot = new Date();
+slot.setUTCDate(slot.getUTCDate() - ((slot.getUTCDay() + 5) % 7));
+slot.setUTCHours(5, 0, 0, 0);
+const measurementStartedAt = new Date(slot.getTime() + 60_000);
+const runEnv = {
+  TRAFFIC_COLLECTION_SLOT_UTC: slot.toISOString(),
+  GITHUB_RUN_ID: '123',
+  GITHUB_RUN_ATTEMPT: '1',
+  GITHUB_SHA: 'b'.repeat(40),
+};
+
+describe('ordinaryTrafficRun', () => {
+  it('uses the actual checkout and distinguishes workflow reruns', () => {
+    const first = ordinaryTrafficRun(runEnv, measurementStartedAt, () => 'a'.repeat(40));
+    const retry = ordinaryTrafficRun({ ...runEnv, GITHUB_RUN_ATTEMPT: '2' }, measurementStartedAt, () => 'c'.repeat(40));
+    expect(first).toEqual({
+      slotUtc: slot.toISOString(),
+      runId: '123',
+      runAttempt: '1',
+      sourceSha: 'a'.repeat(40),
+      measurementStartedAt: measurementStartedAt.toISOString(),
+    });
+    expect(retry).toEqual({ ...first, runAttempt: '2', sourceSha: 'c'.repeat(40) });
+  });
+
+  it.each([
+    '',
+    slot.toISOString().replace('.000Z', 'Z'),
+    new Date(slot.getTime() + 500).toISOString(),
+    new Date(slot.getTime() - 60 * 60_000).toISOString(),
+    new Date(slot.getTime() + 60 * 60_000).toISOString(),
+  ])('omits absent, invalid or future slots (%s) without reading Git', (input) => {
+    const readHead = vi.fn();
+    expect(ordinaryTrafficRun({ ...runEnv, TRAFFIC_COLLECTION_SLOT_UTC: input }, measurementStartedAt, readHead)).toBeNull();
+    expect(readHead).not.toHaveBeenCalled();
+  });
+});
+
 describe('snapshotBorderWaitFiles', () => {
   let tmpRoot: string;
 
@@ -99,6 +140,53 @@ describe('snapshotBorderWaitFiles', () => {
   afterEach(() => {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   });
+
+  it.each(['matching', 'other write', 'missing crossing', 'manual'] as const)(
+    'attributes the same batch in both mirrors only when proven (%s)',
+    async (scenario) => {
+      const lastUpdate = measurementStartedAt.toISOString();
+      const expectedWrite = new Timestamp(Math.floor(measurementStartedAt.getTime() / 1000), 1);
+      const otherWrite = new Timestamp(expectedWrite.seconds, 2);
+      const slug = 'chiasso-brogeda';
+      const db = buildMockDb({
+        current: {
+          [slug]: {
+            waitTimeMinutes: 0,
+            approachMinutes: null,
+            totalCrossingMinutes: null,
+            status: 'green',
+            source: 'tomtom',
+            crossingProvider: 'tomtom',
+            waitQuality: 'live',
+            lastUpdate: { toDate: () => measurementStartedAt },
+          },
+        },
+        writeTimes: { [slug]: scenario === 'other write' ? otherWrite : expectedWrite },
+        history: {},
+      });
+      const writeTimes = new Map([[slug, expectedWrite]]);
+      if (scenario === 'missing crossing') writeTimes.set('gaggiolo', expectedWrite);
+      const run = ordinaryTrafficRun(runEnv, measurementStartedAt, () => 'a'.repeat(40));
+      const result = await snapshotBorderWaitFiles(db, {
+        repoRoot: tmpRoot,
+        prune: false,
+        observation: scenario === 'manual' ? undefined : {
+          batch: { lastUpdate, writeTimes },
+          collected: writeTimes.size,
+          run,
+        },
+      });
+      const source = fs.readFileSync(result.currentPath, 'utf-8');
+      expect(source).toBe(fs.readFileSync(result.publicCurrentPath, 'utf-8'));
+      const snapshot = JSON.parse(source);
+      expect(snapshot.perCrossing[slug].lastUpdate).toBe(lastUpdate);
+      if (scenario === 'matching') {
+        expect(snapshot.collectionRun).toEqual({ ...run, batchLastUpdate: lastUpdate });
+      } else {
+        expect(snapshot).not.toHaveProperty('collectionRun');
+      }
+    },
+  );
 
   it('writes border-wait-current.json with the documented shape', async () => {
     const lastUpdate = new Date('2026-04-29T07:00:00.000Z');

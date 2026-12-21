@@ -4,11 +4,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import {
+  FULL_MAX_METADATA_BYTES, FULL_MAX_RANGE_REQUESTS, FULL_MAX_REQUESTS, FULL_MAX_SHARDS, FULL_MIN_REQUEST_INTERVAL_MS,
   MAX_CATALOG_MANIFEST_BYTES, MAX_DATA_RANGE_BYTES, MAX_PARQUET_REQUESTS, MAX_SHARDS_PER_CRAWL,
-  MAX_TOTAL_METADATA_BYTES, PROJECTED_COLUMNS, readParquetMetadata, registryCoverage, selectCommonCrawlShards, summarizeRowGroups,
+  MAX_TOTAL_METADATA_BYTES, PROJECTED_COLUMNS, readParquetMetadata, registryCoverage, runFullMetadata, selectCommonCrawlShards, summarizeRowGroups,
 } from './lib/prospector/sources/commoncrawl-ats.mjs';
 
 const TIMEOUT_MS = 120_000;
+const FULL_TIMEOUT_MS = 25 * 60_000;
 
 async function inspectFooter(file, signal, providers) {
   const path = "'" + file.replaceAll("'", "''") + "'";
@@ -63,26 +65,45 @@ async function inspectFooter(file, signal, providers) {
 }
 
 async function main() {
-  if (process.argv.length !== 3 || process.argv[2] !== '--dry-run') {
-    throw new Error('Uso: node scripts/prospect-refresh-commoncrawl-ats.mjs --dry-run');
+  const mode = process.argv[2];
+  if (process.argv.length !== 3 || !['--dry-run', '--full-metadata'].includes(mode)) {
+    throw new Error('Uso: node scripts/prospect-refresh-commoncrawl-ats.mjs --dry-run|--full-metadata');
   }
+  const full = mode === '--full-metadata';
   const started = performance.now();
-  const signal = AbortSignal.timeout(TIMEOUT_MS);
+  const signal = AbortSignal.timeout(full ? FULL_TIMEOUT_MS : TIMEOUT_MS);
   const registryPath = new URL('../data/prospector/platforms.json', import.meta.url);
   const registry = JSON.parse(await readFile(registryPath, { signal, encoding: 'utf8' }));
   const providers = registryCoverage(registry);
   if (!providers.some(provider => provider.intervals.length > 0)) throw new Error('Registro senza piattaforme misurabili');
-  const { catalog, catalogManifestBytes, collections } = await selectCommonCrawlShards(signal);
   const directory = await mkdtemp(join(tmpdir(), 'prospector-commoncrawl-ats-'));
   try {
     const footer = join(directory, 'footer.parquet');
+    async function inspect(bytes) {
+      // The temporary file contains the magic header and footer, with no data pages.
+      await writeFile(footer, bytes, { signal });
+      return inspectFooter(footer, signal, providers);
+    }
+    if (full) {
+      const result = await runFullMetadata({ signal, inspect });
+      console.log(JSON.stringify({
+        mode: 'full-metadata', ...result, durationMs: Math.round(performance.now() - started),
+        scope: 'estimated from footer statistics; no verification of tenants, paths or live jobs',
+        projectedColumns: PROJECTED_COLUMNS,
+        providers: providers.map(({ intervals, ...provider }) => ({ ...provider, measured: intervals.length > 0 })),
+        providerCoverage: { registryVersion: registry.version, registryUpdatedAt: registry.updatedAt,
+          unlocatedFromPlan: ['Abacus'] },
+        caps: { shards: FULL_MAX_SHARDS, rangeRequests: FULL_MAX_RANGE_REQUESTS, totalRequests: FULL_MAX_REQUESTS,
+          totalMetadataBytes: FULL_MAX_METADATA_BYTES, dataRangeBytes: MAX_DATA_RANGE_BYTES, durationMs: FULL_TIMEOUT_MS,
+          minRequestIntervalMs: FULL_MIN_REQUEST_INTERVAL_MS },
+      }));
+      if (result.coverage === 'partial') process.exitCode = 1;
+      return;
+    }
+
+    const { catalog, catalogManifestBytes, collections } = await selectCommonCrawlShards(signal);
     const result = await readParquetMetadata(collections, {
-      signal, providers, limit: MAX_TOTAL_METADATA_BYTES - catalogManifestBytes,
-      async inspect(bytes) {
-        // The temporary file contains the magic header and footer, with no data pages.
-        await writeFile(footer, bytes);
-        return inspectFooter(footer, signal, providers);
-      },
+      signal, providers, limit: MAX_TOTAL_METADATA_BYTES - catalogManifestBytes, inspect,
     });
     console.log(JSON.stringify({
       catalog, catalogManifestBytes, ...result,

@@ -1,6 +1,14 @@
 name: Prospector Common Crawl ATS metadata
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Metadata coverage
+        type: choice
+        default: sample
+        options:
+          - sample
+          - full-metadata
 
 permissions:
   contents: read
@@ -13,7 +21,7 @@ jobs:
   inspect-metadata:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: ${{ inputs.mode == 'full-metadata' && 30 || 5 }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,5 +44,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/commoncrawl-duckdb"
           unzip -q "$archive" -d "$RUNNER_TEMP/commoncrawl-duckdb"
           printf '%s\n' "$RUNNER_TEMP/commoncrawl-duckdb" >> "$GITHUB_PATH"
-      - name: Inspect two Common Crawl Parquet footers
-        run: node scripts/prospect-refresh-commoncrawl-ats.mjs --dry-run
+      - name: Inspect Common Crawl Parquet footers
+        env:
+          METADATA_MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          option=--dry-run
+          if [ "$METADATA_MODE" = full-metadata ]; then option=--full-metadata; fi
+          node scripts/prospect-refresh-commoncrawl-ats.mjs "$option"

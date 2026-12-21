@@ -473,10 +473,11 @@ export async function updatePrivateSocialNativeInsights(db, updateDocument, { up
     const current = snapshot.exists ? normalizePersistedSocialNativeInsights(snapshot.data()) : EMPTY_DOCUMENT;
     validateSocialNativeInsightsDocument(current, { asOf: updatedAt });
     const update = await updateDocument(current);
-    // Older channel-specific writers replace the document without this field.
-    const next = current.tiktokStudioSnapshots && !Object.hasOwn(update, 'tiktokStudioSnapshots')
-      ? { ...update, tiktokStudioSnapshots: current.tiktokStudioSnapshots }
-      : update;
+    // Preserve additive collector fields omitted by older channel writers.
+    const retained = Object.fromEntries(['tiktokStudioSnapshots', 'tiktokPublicCounters']
+      .filter((key) => Object.hasOwn(current, key) && !Object.hasOwn(update, key))
+      .map((key) => [key, current[key]]));
+    const next = { ...update, ...retained };
     validateSocialNativeInsightsDocument(next, { asOf: updatedAt });
     if (JSON.stringify(next) === JSON.stringify(current)) {
       return { bytes: Buffer.byteLength(JSON.stringify(current), 'utf8'), changed: false };

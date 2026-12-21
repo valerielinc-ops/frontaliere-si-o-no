@@ -5,6 +5,11 @@ on:
     # Keeps exact-age post windows and daily audience snapshots; TikTok remains policy-gated.
     - cron: '15 */6 * * *'
   workflow_dispatch:
+    inputs:
+      tiktok_public_counters_dry:
+        description: Prova in sola lettura dei contatori pubblici TikTok
+        type: boolean
+        default: false
 
 concurrency:
   group: social-native-insights-collection
@@ -79,6 +84,7 @@ jobs:
 
       - name: Collect private social post and audience metrics
         id: collect
+        if: ${{ !inputs.tiktok_public_counters_dry }}
         env:
           TIKTOK_DISPLAY_ANALYTICS_APPROVED: ${{ vars.TIKTOK_DISPLAY_ANALYTICS_APPROVED }}
           LINKEDIN_MEMBER_POST_ANALYTICS_STORAGE_APPROVED: ${{ vars.LINKEDIN_MEMBER_POST_ANALYTICS_STORAGE_APPROVED }}
@@ -119,6 +125,23 @@ jobs:
             node scripts/social-site-outcomes.mjs
           fi
 
+      - name: Collect public TikTok counters
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.tiktok_public_counters_dry) || (always() && github.event_name == 'schedule' && steps.collect.outcome != 'skipped') }}
+        env:
+          TIKTOK_PUBLIC_COUNTERS_DRY: ${{ inputs.tiktok_public_counters_dry }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            if [ "$TIKTOK_PUBLIC_COUNTERS_DRY" = true ]; then
+              node scripts/tiktok-public-counters.mjs --dry-run
+            fi
+          elif [ "$(date -u +%H)" = 00 ]; then
+            rc_exports="$(env -u GITHUB_ENV node scripts/load-rc-env.mjs --only-env=TIKTOK_PUBLIC_COUNTERS_APPROVED)"
+            eval "$rc_exports"
+            node scripts/tiktok-public-counters.mjs
+          fi
+
       - name: Append weekly deterministic growth and freshness scorecard
         if: ${{ always() && github.event_name == 'schedule' && steps.collect.outcome != 'skipped' }}
         env:
@@ -127,6 +150,8 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$(date -u +%u)" = 1 ] && [ "$(date -u +%H)" = 00 ]; then
+            rc_exports="$(env -u GITHUB_ENV node scripts/load-rc-env.mjs --only-env=TIKTOK_PUBLIC_COUNTERS_APPROVED)"
+            eval "$rc_exports"
             node scripts/social-growth-scorecard.mjs --summary --persist-health
           fi
 
