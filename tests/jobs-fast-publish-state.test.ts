@@ -3,6 +3,8 @@ import {
   discoverFastPublishJobs,
   fastPublishJobFingerprint,
   markFastPublishJobsPublished,
+  readFastPublishPendingHubs,
+  updateFastPublishPendingHubs,
 } from "../scripts/lib/jobs-fast-publish-state.mjs";
 
 class FakeSnapshot {
@@ -73,6 +75,19 @@ function job(id, daysAgo, overrides = {}) {
 }
 
 describe("jobs-fast durable state", () => {
+  it("persists hub retries separately and acknowledges only verified routes", async () => {
+    const db = new FakeFirestore();
+    const hubs = [
+      { path: "/cerca-lavoro-vallese/", canton: "VS", locale: "it" },
+      { path: "/en/find-jobs-valais/", canton: "VS", locale: "en" },
+    ];
+    expect(await readFastPublishPendingHubs({ db })).toEqual([]);
+    await updateFastPublishPendingHubs({ add: hubs }, { db });
+    await updateFastPublishPendingHubs({ add: [hubs[0]] }, { db });
+    await updateFastPublishPendingHubs({ remove: [hubs[1].path] }, { db });
+    expect(await readFastPublishPendingHubs({ db })).toEqual([hubs[0]]);
+  });
+
   it("reads without writes and bootstraps only recent unseen offers", async () => {
     const db = new FakeFirestore();
     const crawledAt = "2026-11-11T11:30:00.000Z";

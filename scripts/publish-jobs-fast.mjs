@@ -12,6 +12,8 @@ import { dedupeListingInventoryById } from "./lib/listing-inventory-identity.mjs
 import {
   discoverFastPublishJobs,
   markFastPublishJobsPublished,
+  readFastPublishPendingHubs,
+  updateFastPublishPendingHubs,
 } from "./lib/jobs-fast-publish-state.mjs";
 import {
   mergeFastJobVariantShard,
@@ -410,6 +412,18 @@ export function validateFullBuildActiveJobAlternates(
   }
 }
 
+function hasAdSenseRuntime(html, ADSENSE_LOADER_FILENAME) {
+  return [...html.matchAll(/<script\b[^>]*>/giu)].some((match) => {
+    const src = extractAttr(match[0], "src");
+    try {
+      const asset = new URL(src, BASE_URL);
+      return [BASE_URL, CDN_ASSET_ORIGIN].includes(asset.origin) && asset.pathname === `/assets/${ADSENSE_LOADER_FILENAME}`;
+    } catch {
+      return false;
+    }
+  });
+}
+
 export async function checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs) {
   const { ADSENSE_LOADER_FILENAME } = await import("../build-plugins/constants.ts");
   if (
@@ -529,16 +543,7 @@ export async function checkJobPageContracts(receipt, expectedPagePlan, fullBuild
         `[jobs-fast] robots directives are missing for ${page.locale} offer page`,
       );
     }
-    const hasAdSenseLoader = [...html.matchAll(/<script\b[^>]*>/giu)].some((match) => {
-      const src = extractAttr(match[0], "src");
-      try {
-        const asset = new URL(src, BASE_URL);
-        return [BASE_URL, CDN_ASSET_ORIGIN].includes(asset.origin) && asset.pathname === `/assets/${ADSENSE_LOADER_FILENAME}`;
-      } catch {
-        return false;
-      }
-    });
-    if (!hasAdSenseLoader || !hasGoogleAnalyticsRuntime(html)) {
+    if (!hasAdSenseRuntime(html, ADSENSE_LOADER_FILENAME) || !hasGoogleAnalyticsRuntime(html)) {
       throw new Error(
         `[jobs-fast] AdSense or Google Analytics runtime is missing for ${page.locale} offer page`,
       );
@@ -1334,12 +1339,67 @@ export function buildFastLaneHubVisibleJobIdsByLocale(
   return visibleByLocale;
 }
 
-async function verifyPublishedPagesAndSitemaps(
+function hubCardHrefs(block) {
+  return scanMarkupStartTags(block, "a")
+    .filter(({ raw }) => readAttr(raw, "class").split(/\s+/u).includes("jc-link"))
+    .map(({ raw }) => readAttr(raw, "href"));
+}
+
+export async function assertHubUpdateSelection(update, html) {
+  let startMarker;
+  let endMarker;
+  if (update.kind === "ticino") {
+    const { TI_HUB_LATEST_JOBS_MARKER } = await import("../build-plugins/shared/tiHubLatestJobs.ts");
+    startMarker = `<section ${TI_HUB_LATEST_JOBS_MARKER}>`;
+    endMarker = "</section>";
+  } else if (update.kind === "canton-list") {
+    const { CANTON_LISTING_GRID_START, CANTON_LISTING_GRID_END } =
+      await import("../build-plugins/shared/cantonJobListingGrid.ts");
+    startMarker = CANTON_LISTING_GRID_START;
+    endMarker = CANTON_LISTING_GRID_END;
+  } else {
+    throw new Error(`[jobs-fast] unknown hub update kind ${update.kind}`);
+  }
+  const expected = update.kind === "ticino" ? update.block : update.grid;
+  const start = html.indexOf(startMarker);
+  const end = html.indexOf(endMarker, start + startMarker.length);
+  if (!expected || start < 0 || html.indexOf(startMarker, start + 1) >= 0 || end < 0 ||
+    JSON.stringify(hubCardHrefs(html.slice(start, end))) !== JSON.stringify(hubCardHrefs(expected))) {
+    throw new Error(`[jobs-fast] hub/list selection differs for ${update.path}`);
+  }
+}
+
+export async function publishPreparedFastBatch({
+  queueHubs, writeShards, purgeShards, writeSitemaps, verifyDetails, saveJobs,
+  verifyHub, acknowledgeHubs, hubUpdates,
+}) {
+  await queueHubs();
+  await writeShards();
+  await purgeShards();
+  await writeSitemaps();
+  const result = await verifyDetails();
+  await saveJobs();
+  const verifiedHubs = [];
+  for (const update of hubUpdates) {
+    try {
+      await verifyHub(update);
+      verifiedHubs.push(update.path);
+    } catch (error) {
+      console.warn(`[jobs-fast] hub pending retry path=${update.path}: ${error.message}`);
+    }
+  }
+  await acknowledgeHubs(verifiedHubs);
+  return { ...result, verifiedHubs };
+}
+
+export async function verifyPublishedPagesAndSitemaps(
   receipt,
   sitemapUpdates,
   sourceDist,
   removalsByPath = new Map(),
+  fetchText = fetchLiveTextWithRetry,
 ) {
+  const { ADSENSE_LOADER_FILENAME } = await import("../build-plugins/constants.ts");
   const pagesById = new Map();
   for (const page of receipt.pages || []) {
     if (!pagesById.has(page.id)) pagesById.set(page.id, []);
@@ -1349,7 +1409,7 @@ async function verifyPublishedPagesAndSitemaps(
   // URLs sitemap-new-jobs.xml may list from this run.
   const liveIndexablePaths = new Set();
   for (const page of receipt.pages || []) {
-    const html = await fetchLiveTextWithRetry(`${BASE_URL}${page.path}`);
+    const html = await fetchText(`${BASE_URL}${page.path}`);
     const posting = extractJobPosting(html);
     const sourceHtml = fs.readFileSync(
       routeToDistFile(sourceDist, page.path),
@@ -1375,7 +1435,7 @@ async function verifyPublishedPagesAndSitemaps(
       );
     }
     if (
-      !html.includes("adsbygoogle") ||
+      !hasAdSenseRuntime(html, ADSENSE_LOADER_FILENAME) ||
       !hasGoogleAnalyticsRuntime(html)
     ) {
       throw new Error(
@@ -1403,23 +1463,8 @@ async function verifyPublishedPagesAndSitemaps(
       liveIndexablePaths.add(page.path);
   }
 
-  for (const update of receipt.hubUpdates || []) {
-    const expectedBlock = String(
-      update.kind === "ticino" ? update.block || "" : update.grid || "",
-    );
-    if (!expectedBlock)
-      throw new Error(
-        `[jobs-fast] rendered hub update is empty for ${update.path}`,
-      );
-    const html = await fetchLiveTextWithRetry(`${BASE_URL}${update.path}`);
-    if (!html.includes(expectedBlock))
-      throw new Error(
-        `[jobs-fast] live hub/list update is missing for ${update.path}`,
-      );
-  }
-
   for (const [pathname, expectedXml] of sitemapUpdates) {
-    const liveXml = await fetchLiveTextWithRetry(`${BASE_URL}${pathname}`);
+    const liveXml = await fetchText(`${BASE_URL}${pathname}`);
     const expectedLocs = extractXmlLocs(expectedXml);
     const liveLocs = extractXmlLocs(liveXml);
     for (const loc of expectedLocs) {
@@ -1863,6 +1908,7 @@ export async function runJobsFastPublish({
       "[jobs-fast] JOBS_SEO_SAMPLE must be unset for production rendering",
     );
 
+  const retryHubs = await readFastPublishPendingHubs();
   const buildId = await getLiveBuildId();
   process.env.ASSET_CDN = CDN_ASSET_ORIGIN;
   process.env.DEPLOY_BUILD_ID = buildId;
@@ -2042,7 +2088,7 @@ export async function runJobsFastPublish({
   }
   if (sitemapOnly) {
     console.log(
-      `[jobs-fast] no pending active offers; candidates=${discoveredCount} — running sitemap-only maintenance`,
+      `[jobs-fast] no pending active offers; candidates=${discoveredCount} hub_retries=${retryHubs.length} — running maintenance`,
     );
   }
 
@@ -2117,7 +2163,8 @@ export async function runJobsFastPublish({
       fastLaneVisibleJobIdsByLocale,
       fastLaneDistDir: distDir,
       fastLane: true,
-      fastLaneSitemapOnly: sitemapOnly,
+      fastLaneSitemapOnly: sitemapOnly && retryHubs.length === 0,
+      fastLaneRetryHubs: retryHubs,
       fastLaneResultFile: receiptFile,
     }).closeBundle();
 
@@ -2215,6 +2262,7 @@ export async function runJobsFastPublish({
           throw new Error(`[jobs-fast] unknown hub update kind ${update.kind}`);
         const target = scopePlan.register(update.path, false);
         fs.writeFileSync(target, patched, "utf8");
+        await assertHubUpdateSelection(update, fs.readFileSync(target, "utf8"));
       }
     };
 
@@ -2312,40 +2360,6 @@ export async function runJobsFastPublish({
       heartbeat.assertHealthy();
       const runnerTemp = path.join(tempDir, "runner-temp");
       fs.mkdirSync(runnerTemp, { recursive: true });
-      await publishSectionPayloads(scopePlan.sections, heartbeat, runnerTemp, fallbackFile);
-      await purgePublishedShardPages(
-        rootDir,
-        receipt,
-        slugToSection,
-        heartbeat,
-      );
-      if (sitemapPayload.updates.size > 0) {
-        const only = [...sitemapPayload.updates.keys()].join(",");
-        const result = await runChild(
-          process.execPath,
-          [
-            path.join(rootDir, "scripts/publish-edge-files.mjs"),
-            `--only=${only}`,
-            `--from-dir=${sitemapPayload.sitemapDir}`,
-            "--strict",
-          ],
-          (running) => heartbeat.setChild(running),
-        );
-        heartbeat.setChild(null);
-        heartbeat.assertHealthy();
-        if (result.error) throw result.error;
-        if (result.code !== 0)
-          throw new Error(
-            `[jobs-fast] edge sitemap publish failed (exit ${result.code})`,
-          );
-      }
-      const { liveIndexablePaths } = await verifyPublishedPagesAndSitemaps(
-        receipt,
-        sitemapPayload.updates,
-        offloadedDist,
-        sitemapPayload.removalsByPath,
-      );
-      const verifiedAtMs = Date.now();
       const stateRecords = candidates
         .filter((candidate) => discoveredIds.has(candidate.id))
         .map((candidate) => ({
@@ -2353,6 +2367,44 @@ export async function runJobsFastPublish({
           hash: candidate.hash,
           paths: [...new Set(pagesById.get(candidate.id) || [])],
         }));
+      const { liveIndexablePaths, verifiedHubs } = await publishPreparedFastBatch({
+        hubUpdates: receipt.hubUpdates || [],
+        queueHubs: () => updateFastPublishPendingHubs({ add: receipt.hubUpdates || [] }),
+        writeShards: () => publishSectionPayloads(scopePlan.sections, heartbeat, runnerTemp, fallbackFile),
+        purgeShards: () => purgePublishedShardPages(rootDir, receipt, slugToSection, heartbeat),
+        writeSitemaps: async () => {
+          if (sitemapPayload.updates.size > 0) {
+            const only = [...sitemapPayload.updates.keys()].join(",");
+            const result = await runChild(
+              process.execPath,
+              [
+                path.join(rootDir, "scripts/publish-edge-files.mjs"),
+                `--only=${only}`,
+                `--from-dir=${sitemapPayload.sitemapDir}`,
+                "--strict",
+              ],
+              (running) => heartbeat.setChild(running),
+            );
+            heartbeat.setChild(null);
+            heartbeat.assertHealthy();
+            if (result.error) throw result.error;
+            if (result.code !== 0)
+              throw new Error(
+                `[jobs-fast] edge sitemap publish failed (exit ${result.code})`,
+              );
+          }
+        },
+        verifyDetails: () => verifyPublishedPagesAndSitemaps(
+          receipt, sitemapPayload.updates, offloadedDist, sitemapPayload.removalsByPath,
+        ),
+        saveJobs: () => markFastPublishJobsPublished(stateRecords),
+        verifyHub: async (update) => {
+          heartbeat.assertHealthy();
+          await assertHubUpdateSelection(update, await fetchLiveTextWithRetry(`${BASE_URL}${update.path}`));
+        },
+        acknowledgeHubs: (paths) => updateFastPublishPendingHubs({ remove: paths }),
+      });
+      const verifiedAtMs = Date.now();
       if (process.env.JOBS_FAST_PRIORITY_FILE) {
         const priorityUrls = (receipt.sitemapEntries || [])
           .flatMap((entry) => [
@@ -2368,7 +2420,6 @@ export async function runJobsFastPublish({
           `${JSON.stringify({ urls: [...new Set(priorityUrls)] })}\n`,
         );
       }
-      await markFastPublishJobsPublished(stateRecords);
       await publishNewJobsSitemap({
         receipt,
         liveIndexablePaths,
@@ -2395,7 +2446,7 @@ export async function runJobsFastPublish({
         ? Math.max(...crawlToLiveSamples)
         : "unknown";
       console.log(
-        `[jobs-fast] published offers=${stateRecords.length} detail_pages=${receipt.pages.length} updated_hubs=${(receipt.hubUpdates || []).length} sitemap_files=${sitemapPayload.updates.size} total_pages=${outputPageCount} crawl_to_live_avg_ms=${averageCrawlToLiveMs} crawl_to_live_max_ms=${maxCrawlToLiveMs} crawl_timestamps=${crawlToLiveSamples.length}/${stateRecords.length} latency_ms=${Date.now() - startedAt}`,
+        `[jobs-fast] published offers=${stateRecords.length} detail_pages=${receipt.pages.length} updated_hubs=${verifiedHubs.length} pending_hubs=${(receipt.hubUpdates || []).length - verifiedHubs.length} sitemap_files=${sitemapPayload.updates.size} total_pages=${outputPageCount} crawl_to_live_avg_ms=${averageCrawlToLiveMs} crawl_to_live_max_ms=${maxCrawlToLiveMs} crawl_timestamps=${crawlToLiveSamples.length}/${stateRecords.length} latency_ms=${Date.now() - startedAt}`,
       );
       return {
         outcome: "published",

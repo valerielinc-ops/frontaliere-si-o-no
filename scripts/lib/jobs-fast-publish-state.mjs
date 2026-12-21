@@ -421,6 +421,28 @@ export async function markFastPublishJobsPublished(records, { db } = {}) {
   }
 }
 
+const HUB_RETRY_DOC = "pending-hubs";
+
+export async function readFastPublishPendingHubs({ db } = {}) {
+  const firestore = db || (await getFirestoreDb());
+  const snapshot = await firestore.collection(COLLECTION).doc(HUB_RETRY_DOC).get();
+  return snapshot.exists ? (snapshot.data()?.hubs || []) : [];
+}
+
+/** The sitemap writer lease serializes hub queue changes with publication. */
+export async function updateFastPublishPendingHubs({ add = [], remove = [] }, { db } = {}) {
+  if (add.length === 0 && remove.length === 0) return;
+  const firestore = db || (await getFirestoreDb());
+  const ref = firestore.collection(COLLECTION).doc(HUB_RETRY_DOC);
+  await firestore.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(ref);
+    const hubs = new Map((snapshot.data()?.hubs || []).map((hub) => [hub.path, hub]));
+    for (const { path, canton, locale } of add) hubs.set(path, { path, canton, locale });
+    for (const path of remove) hubs.delete(path);
+    transaction.set(ref, { hubs: [...hubs.values()] });
+  });
+}
+
 export const JOBS_FAST_PUBLISH_STATE_DEFAULTS = Object.freeze({
   bootstrapDays: DEFAULT_BOOTSTRAP_DAYS,
   buckets: BUCKET_COUNT,
