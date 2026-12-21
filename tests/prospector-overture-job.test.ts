@@ -103,7 +103,7 @@ describe('Overture Remote Config scope', () => {
       '--import', 'data:text/javascript,' + encodeURIComponent(fixture),
       'scripts/load-rc-env.mjs', ...args,
     ], {
-      env: { ...env, GITHUB_ACTIONS: 'true',
+      env: { ...env, GITHUB_ACTIONS: 'true', PROSPECTOR_OVERTURE_INDEX_ENABLED: '',
         REMOTE_CONFIG_ACCESS_TOKEN: 'fixture', REMOTE_CONFIG_PROJECT_ID: 'fixture' },
       encoding: 'utf8',
     });
