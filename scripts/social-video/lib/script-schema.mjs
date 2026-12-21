@@ -29,7 +29,7 @@ export function defaultMotif(kind, show = {}) {
 
 /** Lunghezze massime (caratteri). Scelte perché l'auto-fit regga a ≥ 34 px. */
 export const LIMITS = Object.freeze({
-  words: { min: 110, max: 145 },
+  words: { min: 110, max: 135 },
   scenes: { min: 6, max: 10 },
   say: { minWords: 3, maxWords: 48, rankingMaxWords: 80, rankingMaxChars: 640 },
   id: 64,
