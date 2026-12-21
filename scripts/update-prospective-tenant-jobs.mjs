@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { runStandardCrawlerPipeline, slugify } from './lib/crawler-template.mjs';
 import { extractProspectiveDetailText } from './lib/prospective-ch-job-parser-common.mjs';
 import { extractLinks } from './lib/prospector/careers-trail.mjs';
@@ -124,7 +125,7 @@ export async function fetchProspectiveTenantJobs(companyKey, { fetchImpl } = {})
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isInvokedDirectly(import.meta.url)) {
   const companyKey = process.argv[2];
   const tenant = tenants.get(companyKey);
   if (!tenant) throw new Error('Specify a registered Prospective tenant');
