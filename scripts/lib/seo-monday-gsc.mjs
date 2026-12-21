@@ -3,6 +3,7 @@ import { gscCalendarDay, shiftGscDay } from './gsc-final-window.mjs';
 import { GSC_SITE_PROPERTY, GSC_SITE_URL } from './gsc-property.mjs';
 import { fetchGscSearchAnalyticsRows, selectGscRecoveryWindows } from './gsc-recovery-source.mjs';
 import { isJobBoardCategoryHubPath, isJobBoardDetailPath } from './job-board-detail-path.mjs';
+import { hasJobPostingRichResult, isIndexedUrlInspection } from './job-rich-result-guard.mjs';
 import { collectScorecard } from '../seo-recovery-scorecard.mjs';
 
 const JOB_HUB = GSC_SITE_URL + '/cerca-lavoro-ticino/';
@@ -179,7 +180,7 @@ async function recentJobs(token) {
       const verdict = inspectionResult?.indexStatusResult?.verdict;
       if (!verdict) return absent('inspection_verdict_missing');
       return ok({ verdict: ['PASS', 'FAIL', 'NEUTRAL', 'PARTIAL'].includes(verdict) ? verdict : 'UNKNOWN',
-        rich: inspectionResult?.richResultsResult?.detectedItems?.some(item => /^job postings?$/i.test(item.richResultType)) ?? false });
+        rich: hasJobPostingRichResult(inspectionResult?.richResultsResult) });
     }))));
   }
   const observed = scanned.filter(item => item.status === 'ok');
@@ -189,7 +190,7 @@ async function recentJobs(token) {
   }
   return { status: observed.length === sample.length ? 'ok' : observed.length ? 'partial' : 'error',
     value: { linkedOnHubs: links.length, sampled: sample.length, inspected: observed.length,
-      indexed: observed.length ? observed.filter(item => item.value.verdict === 'PASS').length : null,
+      indexed: observed.length ? observed.filter(item => isIndexedUrlInspection(item.value)).length : null,
       withJobPostingRich: observed.length ? observed.filter(item => item.value.rich).length : null, failures } };
 }
 
