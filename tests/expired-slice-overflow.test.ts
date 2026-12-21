@@ -532,12 +532,16 @@ describe('expired slice overflow', () => {
       const owners = new ExpiredArchiveOwnerIndex(new Map<string, typeof exact>(), overflow, (candidate) => candidate === slug);
       try {
         owners.add(jobs, 1, () => 1);
-        expect(owners.pathScopedRoutes(slug)).toEqual([]);
+        const routes = owners.pathScopedRoutes(slug);
+        expect(routes.map(({ path }) => path).sort()).toEqual(
+          (['en', 'de', 'fr'] as const).map((locale) => canonicalRoutePath(locale, 'AG', slug)).sort(),
+        );
         expect(owners.hasRouteClaim(agPath)).toBe(true);
         expect(owners.hasRouteClaim(tiPath)).toBe(true);
         expect(owners.matchesRoute(exact, agPath)).toBe(false);
         expect(owners.matchesRoute(exact, tiPath)).toBe(false);
-        expect(owners.exactClaimStats()).toEqual({ claims: 5, resolved: 0, payloadMissing: 0, ambiguous: 5, unverified: 0 });
+        expect(routes.every(({ job, path }) => job === exact && owners.matchesRoute(exact, path))).toBe(true);
+        expect(owners.exactClaimStats()).toEqual({ claims: 6, resolved: 3, payloadMissing: 0, ambiguous: 2, unverified: 1 });
       } finally { overflow.close(); }
     }
   });
