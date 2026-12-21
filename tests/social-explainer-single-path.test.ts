@@ -185,7 +185,7 @@ describe('the story field is ignored by what reads the queue today', () => {
 describe('the length of a video lives in one file', () => {
   it('the limits file is the only place with the numbers: the validator, the prompt and the job and border modules read it', () => {
     const limits = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/lib/social-explainer-limits.json'), 'utf8'));
-    expect(limits.spokenWords.max).toBe(145);
+    expect(limits.spokenWords.max).toBe(135);
     expect(limits.storyMaxSeconds).toBe(58);
     const prompt = fs.readFileSync(path.join(ROOT, 'scripts/lib/social-explainer-article-prompt.md'), 'utf8');
     expect(prompt).toMatch(/\{\{MAX_WORDS\}\}/);

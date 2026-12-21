@@ -672,7 +672,7 @@ describe('job script', () => {
     }
   });
 
-  it('every day of the rotation stays inside the story limit (at most 145 spoken words, one config file)', () => {
+  it('every day of the rotation stays inside the story limit (at most 135 spoken words, one config file)', () => {
     for (const viewsSource of ['ga4-yesterday', 'popularity']) {
       for (let d = 1; d <= 30; d += 1) {
         const day = `2026-11-${String(d).padStart(2, '0')}`;

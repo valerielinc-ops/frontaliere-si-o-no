@@ -768,8 +768,8 @@ describe('v2.2: storie (max 60 s, zona sicura)', () => {
     c.checks.durationSec.max = 75;
     expect(() => loadExplainerConfig(c)).toThrow(/limiti/);
   });
-  it('i copioni sono limitati a 145 parole (≈ 59 s)', () => {
-    expect(LIMITS.words.max).toBe(145);
+  it('i copioni sono limitati a 135 parole', () => {
+    expect(LIMITS.words.max).toBe(135);
     for (const n of EXAMPLES) expect(validateExplainerScript(example(n)).ok).toBe(true);
   });
   it('zona sicura: niente testo nei primi 250 px e negli ultimi 340 px', () => {

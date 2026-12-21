@@ -76,8 +76,9 @@ export class ExplainerScriptError extends Error {
 
 /** The outro question is at most this many words (checkArticleEditorial) — one constant for the check and the prompt. */
 export const OUTRO_QUESTION_MAX_WORDS = 9;
-const DRAFT_WORD_TARGET = '125-138';
-const CORRECTION_WORD_TARGET = { min: 130, max: 140 };
+const TARGET_MAX = ARTICLE_WORDS.max - 3;
+const DRAFT_WORD_TARGET = `125-${TARGET_MAX}`;
+const CORRECTION_WORD_TARGET = { min: 128, max: TARGET_MAX };
 
 /**
  * Everything the validator applies that the writer must know from the first call, as {{PLACEHOLDER}} values: each is
