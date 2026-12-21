@@ -194,7 +194,8 @@ export async function auditQueryRows(rows, {
           attemptedPages += 1;
           result = await inspectPage(page.url, fetchImpl, Math.ceil(Math.min(remaining, limits.fetchTimeoutMs)));
           if (result.reason === 'fetch_error' || result.reason === 'fetch_timeout' ||
-              (result.reason === 'http_error' && result.httpStatus >= 500)) failedReads += 1;
+              (result.reason === 'http_error' &&
+                (result.httpStatus === 408 || result.httpStatus === 429 || result.httpStatus >= 500))) failedReads += 1;
         }
       }
     }

@@ -225,11 +225,12 @@ test('keeps detailed canaries private, publishes aggregates only and retries aft
 test('an inconclusive scheduled report never occupies the monthly delivery slot', async t => {
   const base = await mkdtemp(join(tmpdir(), 'seo-monthly-incomplete-test-'));
   t.after(() => rm(base, { recursive: true, force: true }));
-  const createdAt = new Date().toISOString();
-  const month = createdAt.slice(0, 7);
   const status = await runMonthly({
-    directory: join(base, 'private'), createdAt, scheduled: true,
-    collect: async () => ({ status: 'inconcludente', month }),
+    directory: join(base, 'private'), scheduled: true,
+    collect: async timestamp => {
+      assert.match(timestamp, /^\d{4}-\d{2}-25T07:41:00\.000Z$/);
+      return { status: 'inconcludente', month: timestamp.slice(0, 7) };
+    },
     publish: assert.fail,
   });
   assert.equal(status, 'incomplete');
@@ -264,14 +265,14 @@ test('automatic attempts use the nominal 25th and preserve the first final windo
     },
     siteOptions: { fetchImpl: assert.fail },
   });
-  const attempt = day => runMonthly({
-    directory, createdAt: nominalMonthlyDate(day), collect, scheduled: true,
+  const attempt = createdAt => runMonthly({
+    directory, createdAt, collect, scheduled: true,
     publish: async report => { assert.equal(report.month, '2026-12'); return '42'; },
   });
-  assert.equal(await attempt(days[0]), 'incomplete');
+  assert.equal(await attempt('2026-12-23T17:00:00.000Z'), 'incomplete');
   assert.ok(!(await readdir(directory)).includes('2026-12.json'));
-  assert.equal(await attempt(days[1]), 'scheduled');
-  assert.equal(await attempt(days[2]), 'scheduled');
+  assert.equal(await attempt(nominalMonthlyDate(days[1])), 'scheduled');
+  assert.equal(await attempt(nominalMonthlyDate(days[2])), 'scheduled');
   assert.equal(dateProbes, 2);
   assert.equal(queryRequests, 2);
 });
@@ -308,6 +309,15 @@ test('a total transient crawl failure is retryable while mixed results and no el
   assert.equal(partial.failedReads, 1);
   assert.equal(partial.reasons.fetch_error, 1);
 
+  for (const httpStatus of [408, 429]) {
+    const rateLimited = await collectMonthlyQueryGaps({ token: 'fixture', createdAt,
+      gscFetch: gscFixture(createdAt, () => rows), siteOptions: { ...siteOptions,
+        fetchImpl: async () => new Response('', { status: httpStatus }) } });
+    assert.equal(rateLimited.reason, 'site_reads_unavailable');
+    assert.equal(rateLimited.failedReads, 2);
+    assert.equal(rateLimited.reasons.http_error, 2);
+  }
+
   const timeout = await collectMonthlyQueryGaps({ token: 'fixture', createdAt,
     gscFetch: gscFixture(createdAt, () => rows.slice(0, 1)),
     siteOptions: { budgetMs: 5, now: () => 0, fetchImpl: async (_, { signal }) => {
@@ -325,7 +335,7 @@ test('a total transient crawl failure is retryable while mixed results and no el
   assert.equal(empty.attemptedPages, 0);
 });
 
-test('the local launcher records a sanitized fetch failure and exits 75 on lock contention', async t => {
+test('the local launcher skips network work for a complete month, sanitizes failures and honors the lock', async t => {
   const base = await mkdtemp(join(tmpdir(), 'seo-monthly-launcher-test-'));
   t.after(() => rm(base, { recursive: true, force: true }));
   const state = join(base, '.config', 'frontaliere', 'seo-monthly-query-gaps');
@@ -334,7 +344,8 @@ test('the local launcher records a sanitized fetch failure and exits 75 on lock 
   await mkdir(scripts, { recursive: true });
   await writeFile(join(scripts, 'git'), "#!/bin/sh\necho 'PRIVATE CANARY' >&2\nexit 4\n", { mode: 0o700 });
   const shell = fileURLToPath(new URL('../scripts/seo-monthly-query-gaps-local.sh', import.meta.url));
-  const run = () => promisify(execFile)('/bin/bash', [shell, base, '--automatic', '2026-12-26'], { env: { ...process.env, HOME: base } });
+  const run = (...options) => promisify(execFile)('/bin/bash', [shell, base,
+    ...(options.length ? options : ['--automatic', '2026-12-26'])], { env: { ...process.env, HOME: base } });
   await assert.rejects(run(), error => error.code === 4 && !error.stdout && !error.stderr);
   assert.match(await readFile(join(state, 'status-scheduled.txt'), 'utf8'), /^retryable_runner \d{4}-\d{2}-\d{2}T[0-9:]+Z\n$/);
 
@@ -349,4 +360,19 @@ test('the local launcher records a sanitized fetch failure and exits 75 on lock 
     lock.stdin.end();
     await closed;
   }
+  const month = '2026-12';
+  const timestamp = nominalMonthlyDate(month + '-25');
+  const statusPath = join(state, 'status-scheduled.txt');
+  const complete = 'complete 2026-12-25T08:00:00Z\n';
+  await writeFile(statusPath, complete);
+  await writeFile(join(state, month + '.json'), JSON.stringify({ month, status: 'ok', runCreatedAt: timestamp }), { mode: 0o600 });
+  const receiptPath = join(state, month + '-ricevuta.json');
+  await writeFile(receiptPath, JSON.stringify({ month, timestamp, commentId: '42' }), { mode: 0o600 });
+  await run();
+  await run('--scheduled', '2026-12-29');
+  assert.equal(await readFile(statusPath, 'utf8'), complete);
+  await assert.rejects(run('--dry-run', '2026-12-26'), error => error.code === 4 && !error.stdout && !error.stderr);
+  assert.equal(await readFile(statusPath, 'utf8'), complete);
+  await chmod(receiptPath, 0o644);
+  await assert.rejects(run(), error => error.code === 4 && !error.stdout && !error.stderr);
 });

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Install a reviewed copy outside the checkout and give launchd its absolute path.
-# The third argument is optional and allows replay using the original UTC instant.
+# In scheduled mode the optional third argument selects the report month.
 set +x
 set -euo pipefail
 umask 077
@@ -26,7 +26,9 @@ state="$HOME/.config/frontaliere/seo-monthly-query-gaps"
 if [[ ${4:-} != --locked ]]; then
   exec python3 - "$state" "$0" "$workspace" "$mode" "$created_at" <<'PY'
 import fcntl
+import json
 import os
+import re
 import stat
 import sys
 import tempfile
@@ -54,6 +56,30 @@ except BlockingIOError:
     except OSError:
         pass
     sys.exit(75)
+
+def read_private_json(name):
+    handle = os.open(os.path.join(directory, name), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(handle, encoding='utf-8') as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o600:
+            return {}
+        value = json.load(stream)
+        return value if isinstance(value, dict) else {}
+
+if mode != '--dry-run':
+    month = created_at[:7]
+    try:
+        receipt = read_private_json(month + '-ricevuta.json')
+        report = read_private_json(month + '.json')
+        timestamp = report.get('runCreatedAt')
+        comment_id = receipt.get('commentId')
+        if (report.get('status') == 'ok' and report.get('month') == receipt.get('month') == month
+                and isinstance(timestamp, str) and timestamp.startswith(month + '-')
+                and receipt.get('timestamp') == timestamp and isinstance(comment_id, str)
+                and re.fullmatch(r'[1-9][0-9]*', comment_id)):
+            sys.exit(0)
+    except (OSError, ValueError):
+        pass
 os.set_inheritable(fd, True)
 os.execv('/bin/bash', ['/bin/bash', runner, workspace, mode, created_at, '--locked'])
 PY

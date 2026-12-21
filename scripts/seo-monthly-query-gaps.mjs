@@ -119,7 +119,8 @@ export function nominalMonthlyDate(day) {
 }
 
 export async function runMonthly({ directory, createdAt, scheduled = false, collect, publish }) {
-  const timestamp = new Date(createdAt).toISOString();
+  const instant = new Date(createdAt ?? (scheduled ? Date.now() : NaN)).toISOString();
+  const timestamp = scheduled ? nominalMonthlyDate(instant.slice(0, 7) + '-25') : instant;
   const month = timestamp.slice(0, 7);
   await privateDirectory(directory);
   const monthly = join(directory, `${month}.json`);
@@ -169,7 +170,8 @@ async function main() {
   const { values } = parseArgs({ options: {
     directory: { type: 'string' }, 'created-at': { type: 'string' }, scheduled: { type: 'boolean' }, automatic: { type: 'boolean' }, gh: { type: 'string' },
   } });
-  if (!values.directory || !values['created-at'] || (values.automatic && !values.scheduled) || (values.scheduled && !values.gh?.endsWith('/bin/gh-frontaliere'))) {
+  if (!values.directory || ((!values.scheduled || values.automatic) && !values['created-at']) ||
+      (values.automatic && !values.scheduled) || (values.scheduled && !values.gh?.endsWith('/bin/gh-frontaliere'))) {
     throw new Error('Opzioni del runner non valide.');
   }
   const status = await runMonthly({
