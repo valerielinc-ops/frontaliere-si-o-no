@@ -1,7 +1,7 @@
 {
   "key": "accor",
   "label": "Ibis Budget",
-  "generatedAt": "2026-12-20T23:02:15.223Z",
+  "generatedAt": "2026-12-21T10:15:58.350Z",
   "total": 40,
   "discovered": 40,
   "parsed": 40,
@@ -91,15 +91,19 @@
       },
       {
         "status": 200,
-        "url": "https://careers.accor.com/fr/fr/job/assistent-front-office-manager-in-ibis-styles-zurich-city-center-zuerich-switzerland-jid-107635"
-      },
-      {
-        "status": 200,
         "url": "https://careers.accor.com/fr/fr/job/prepose-a-l-office-plongeur-stewarding-cdd-h-f-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120406"
       },
       {
         "status": 200,
+        "url": "https://careers.accor.com/fr/fr/job/assistent-front-office-manager-in-ibis-styles-zurich-city-center-zuerich-switzerland-jid-107635"
+      },
+      {
+        "status": 200,
         "url": "https://careers.accor.com/fr/fr/job/fr-receptionniste-h-f-x-80-in-ibis-lausanne-centre-lausanne-switzerland-jid-120203"
+      },
+      {
+        "status": 200,
+        "url": "https://careers.accor.com/fr/fr/job/en-reception-agent-in-ibis-styles-zurich-city-center-zuerich-switzerland-jid-120076"
       },
       {
         "status": 200,
@@ -111,7 +115,7 @@
       },
       {
         "status": 200,
-        "url": "https://careers.accor.com/fr/fr/job/en-reception-agent-in-ibis-styles-zurich-city-center-zuerich-switzerland-jid-120076"
+        "url": "https://careers.accor.com/fr/fr/job/femme-de-chambre-sur-appel-cdd-h-f-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-119590"
       },
       {
         "status": 200,
@@ -119,11 +123,15 @@
       },
       {
         "status": 200,
-        "url": "https://careers.accor.com/fr/fr/job/femme-de-chambre-sur-appel-cdd-h-f-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-119590"
+        "url": "https://careers.accor.com/fr/fr/job/temporary-evening-service-staff-ribelli-f-m-d-in-25hours-hotel-zurich-west-zuerich-switzerland-jid-58413"
       },
       {
         "status": 200,
-        "url": "https://careers.accor.com/fr/fr/job/temporary-evening-service-staff-ribelli-f-m-d-in-25hours-hotel-zurich-west-zuerich-switzerland-jid-58413"
+        "url": "https://careers.accor.com/fr/fr/job/commis-de-cuisine-extra-h-f-x-in-rotary-hotel-geneva-mgallery-collection-geneva-swi-jid-118705"
+      },
+      {
+        "status": 200,
+        "url": "https://careers.accor.com/fr/fr/job/stagiaire-en-hebergement-h-f-x-in-rotary-hotel-geneva-mgallery-collection-geneva-swi-jid-118602"
       },
       {
         "status": 200,
@@ -135,11 +143,7 @@
       },
       {
         "status": 200,
-        "url": "https://careers.accor.com/fr/fr/job/stagiaire-en-hebergement-h-f-x-in-rotary-hotel-geneva-mgallery-collection-geneva-swi-jid-118602"
-      },
-      {
-        "status": 200,
-        "url": "https://careers.accor.com/fr/fr/job/commis-de-cuisine-extra-h-f-x-in-rotary-hotel-geneva-mgallery-collection-geneva-swi-jid-118705"
+        "url": "https://careers.accor.com/fr/fr/job/assistant-manager-montreux-jazz-cafe-and-funky-claude-s-bar-cdi-h-f-in-fairmont-le-montreux-palace-montreux-switzerland-jid-117117"
       },
       {
         "status": 200,
@@ -147,23 +151,19 @@
       },
       {
         "status": 200,
-        "url": "https://careers.accor.com/fr/fr/job/senior-bartender-f-m-d-in-25hours-hotel-zurich-langstrasse-zuerich-switzerla-jid-36066"
-      },
-      {
-        "status": 200,
-        "url": "https://careers.accor.com/fr/fr/job/assistant-manager-montreux-jazz-cafe-and-funky-claude-s-bar-cdi-h-f-in-fairmont-le-montreux-palace-montreux-switzerland-jid-117117"
-      },
-      {
-        "status": 200,
-        "url": "https://careers.accor.com/fr/fr/job/stagiaire-receptionniste-f-h-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-112450"
-      },
-      {
-        "status": 200,
         "url": "https://careers.accor.com/fr/fr/job/trainee-front-office-zuerich-west-f-m-d-in-25hours-hotel-zurich-west-zuerich-switzerland-jid-30472"
       },
       {
         "status": 200,
+        "url": "https://careers.accor.com/fr/fr/job/senior-bartender-f-m-d-in-25hours-hotel-zurich-langstrasse-zuerich-switzerla-jid-36066"
+      },
+      {
+        "status": 200,
         "url": "https://careers.accor.com/fr/fr/job/stagiaire-sustainability-achats-f-h-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-112449"
+      },
+      {
+        "status": 200,
+        "url": "https://careers.accor.com/fr/fr/job/stagiaire-receptionniste-f-h-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-112450"
       },
       {
         "status": 200,
@@ -213,10 +213,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 40,
-  "durationMs": 73999,
-  "avgDurationMs": 73999,
+  "durationMs": 59717,
+  "avgDurationMs": 59717,
   "durationHistory": [
-    73999
+    59717
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -235,7 +235,7 @@
       "url": "https://careers.accor.com/fr/fr/job/therapeute-estheticienne-h-f-x-cdi-sur-appel-2026-in-fairmont-le-montreux-palace-montreux-switzerland-jid-111289",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:55.048Z",
+      "crawledAt": "2026-12-21T10:15:51.486Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -258,7 +258,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:55.048Z",
+      "validThrough": "2027-01-20T10:15:51.486Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -281,7 +281,7 @@
       "url": "https://careers.accor.com/fr/fr/job/fr-receptionniste-h-f-x-in-mercure-fribourg-centre-remparts-fribourg-switzerl-jid-88660",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:55.044Z",
+      "crawledAt": "2026-12-21T10:15:51.483Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -304,7 +304,7 @@
       "postalCode": "1700",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:55.044Z",
+      "validThrough": "2027-01-20T10:15:51.483Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -327,7 +327,7 @@
       "url": "https://careers.accor.com/fr/fr/job/stagiaire-aux-banquets-petit-dejeuner-la-palmeraie-h-f-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-112443",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:55.041Z",
+      "crawledAt": "2026-12-21T10:15:51.481Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -350,7 +350,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:55.041Z",
+      "validThrough": "2027-01-20T10:15:51.481Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -373,7 +373,7 @@
       "url": "https://careers.accor.com/fr/fr/job/stagiaire-cuisine-h-f-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-112444",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:55.036Z",
+      "crawledAt": "2026-12-21T10:15:51.478Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -396,7 +396,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:55.036Z",
+      "validThrough": "2027-01-20T10:15:51.478Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -419,7 +419,7 @@
       "url": "https://careers.accor.com/fr/fr/job/banquet-superviseur-h-f-100-in-moevenpick-hotel-lausanne-lausanne-switzerland-jid-112470",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:55.032Z",
+      "crawledAt": "2026-12-21T10:15:51.475Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -442,7 +442,7 @@
       "postalCode": "1003",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:55.032Z",
+      "validThrough": "2027-01-20T10:15:51.475Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -465,7 +465,7 @@
       "url": "https://careers.accor.com/fr/fr/job/chef-de-rang-banquet-et-restaurant-in-geneva-switzerland-jid-112384",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:55.029Z",
+      "crawledAt": "2026-12-21T10:15:51.473Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -488,7 +488,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:55.029Z",
+      "validThrough": "2027-01-20T10:15:51.473Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -511,7 +511,7 @@
       "url": "https://careers.accor.com/fr/fr/job/stagiaire-in-room-dining-pureaty-h-f-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-112447",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:55.026Z",
+      "crawledAt": "2026-12-21T10:15:51.472Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -534,7 +534,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:55.026Z",
+      "validThrough": "2027-01-20T10:15:51.472Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -557,7 +557,7 @@
       "url": "https://careers.accor.com/fr/fr/job/stagiaire-receptionniste-f-h-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-112450",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:55.021Z",
+      "crawledAt": "2026-12-21T10:15:51.469Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -580,7 +580,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:55.021Z",
+      "validThrough": "2027-01-20T10:15:51.469Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -603,7 +603,7 @@
       "url": "https://careers.accor.com/fr/fr/job/stagiaire-sustainability-achats-f-h-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-112449",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:55.016Z",
+      "crawledAt": "2026-12-21T10:15:51.466Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -626,7 +626,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:55.016Z",
+      "validThrough": "2027-01-20T10:15:51.466Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -649,7 +649,7 @@
       "url": "https://careers.accor.com/fr/fr/job/senior-bartender-f-m-d-in-25hours-hotel-zurich-langstrasse-zuerich-switzerla-jid-36066",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:01:55.010Z",
+      "crawledAt": "2026-12-21T10:15:51.462Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -672,7 +672,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:55.010Z",
+      "validThrough": "2027-01-20T10:15:51.462Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -695,7 +695,7 @@
       "url": "https://careers.accor.com/fr/fr/job/trainee-front-office-zuerich-west-f-m-d-in-25hours-hotel-zurich-west-zuerich-switzerland-jid-30472",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:01:55.007Z",
+      "crawledAt": "2026-12-21T10:15:51.460Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -718,7 +718,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T23:01:55.007Z",
+      "validThrough": "2027-01-26T10:15:51.460Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -741,7 +741,7 @@
       "url": "https://careers.accor.com/fr/fr/job/sous-chef-banquet-in-geneva-switzerland-jid-116420",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:55.005Z",
+      "crawledAt": "2026-12-21T10:15:51.459Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -764,7 +764,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T23:01:55.005Z",
+      "validThrough": "2027-02-03T10:15:51.459Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -787,7 +787,7 @@
       "url": "https://careers.accor.com/fr/fr/job/assistant-manager-montreux-jazz-cafe-and-funky-claude-s-bar-cdi-h-f-in-fairmont-le-montreux-palace-montreux-switzerland-jid-117117",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:55.002Z",
+      "crawledAt": "2026-12-21T10:15:51.457Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -814,7 +814,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T23:01:55.002Z",
+      "validThrough": "2027-02-09T10:15:51.457Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -837,7 +837,7 @@
       "url": "https://careers.accor.com/fr/fr/job/sales-manager-h-f-x-in-rotary-hotel-geneva-mgallery-collection-geneva-swi-jid-118422",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.998Z",
+      "crawledAt": "2026-12-21T10:15:51.454Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -860,7 +860,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:01:54.998Z",
+      "validThrough": "2027-02-22T10:15:51.454Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -883,7 +883,7 @@
       "url": "https://careers.accor.com/fr/fr/job/stagiaire-en-hebergement-h-f-x-in-rotary-hotel-geneva-mgallery-collection-geneva-swi-jid-118602",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.983Z",
+      "crawledAt": "2026-12-21T10:15:51.451Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -906,7 +906,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:01:54.983Z",
+      "validThrough": "2027-02-23T10:15:51.451Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -929,7 +929,7 @@
       "url": "https://careers.accor.com/fr/fr/job/stagiaire-en-restauration-h-f-x-in-rotary-hotel-geneva-mgallery-collection-geneva-swi-jid-118604",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.967Z",
+      "crawledAt": "2026-12-21T10:15:51.449Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -952,7 +952,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:01:54.967Z",
+      "validThrough": "2027-02-24T10:15:51.449Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -975,7 +975,7 @@
       "url": "https://careers.accor.com/fr/fr/job/commis-de-cuisine-extra-h-f-x-in-rotary-hotel-geneva-mgallery-collection-geneva-swi-jid-118705",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.958Z",
+      "crawledAt": "2026-12-21T10:15:51.446Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -998,7 +998,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:01:54.958Z",
+      "validThrough": "2027-02-24T10:15:51.446Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -1021,7 +1021,7 @@
       "url": "https://careers.accor.com/fr/fr/job/temporary-evening-service-staff-ribelli-f-m-d-in-25hours-hotel-zurich-west-zuerich-switzerland-jid-58413",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:01:54.954Z",
+      "crawledAt": "2026-12-21T10:15:51.442Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1044,7 +1044,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:01:54.954Z",
+      "validThrough": "2027-03-04T10:15:51.442Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -1067,7 +1067,7 @@
       "url": "https://careers.accor.com/fr/fr/job/portier-d-etages-h-f-x-cdd-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-119593",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.948Z",
+      "crawledAt": "2026-12-21T10:15:51.440Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1090,7 +1090,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:01:54.948Z",
+      "validThrough": "2027-03-04T10:15:51.440Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1113,7 +1113,7 @@
       "url": "https://careers.accor.com/fr/fr/job/femme-de-chambre-sur-appel-cdd-h-f-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-119590",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.940Z",
+      "crawledAt": "2026-12-21T10:15:51.437Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1136,7 +1136,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:01:54.940Z",
+      "validThrough": "2027-03-04T10:15:51.437Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1159,7 +1159,7 @@
       "url": "https://careers.accor.com/fr/fr/job/receptionniste-tournant-h-f-x-in-moevenpick-hotel-lausanne-lausanne-switzerland-jid-119721",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.935Z",
+      "crawledAt": "2026-12-21T10:15:51.434Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1182,7 +1182,7 @@
       "postalCode": "1003",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:01:54.935Z",
+      "validThrough": "2027-03-05T10:15:51.434Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -1205,7 +1205,7 @@
       "url": "https://careers.accor.com/fr/fr/job/commis-de-cuisine-demi-chef-de-partie-chef-de-partie-h-f-x-banquets-petit-dejeuner-montreux-jazz-caf-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120020",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.931Z",
+      "crawledAt": "2026-12-21T10:15:51.432Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1228,7 +1228,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:01:54.931Z",
+      "validThrough": "2027-03-08T10:15:51.432Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1251,7 +1251,7 @@
       "url": "https://careers.accor.com/fr/fr/job/en-reception-agent-in-ibis-styles-zurich-city-center-zuerich-switzerland-jid-120076",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:01:54.926Z",
+      "crawledAt": "2026-12-21T10:15:51.429Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1274,7 +1274,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:01:54.926Z",
+      "validThrough": "2027-03-09T10:15:51.429Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1297,7 +1297,7 @@
       "url": "https://careers.accor.com/fr/fr/job/fr-receptionniste-h-f-x-80-in-ibis-lausanne-centre-lausanne-switzerland-jid-120203",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.922Z",
+      "crawledAt": "2026-12-21T10:15:51.427Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1320,7 +1320,7 @@
       "postalCode": "1003",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T23:01:54.922Z",
+      "validThrough": "2027-03-10T10:15:51.427Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -1343,7 +1343,7 @@
       "url": "https://careers.accor.com/fr/fr/job/assistent-front-office-manager-in-ibis-styles-zurich-city-center-zuerich-switzerland-jid-107635",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:01:54.918Z",
+      "crawledAt": "2026-12-21T10:15:51.426Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1366,7 +1366,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T23:01:54.918Z",
+      "validThrough": "2027-03-10T10:15:51.426Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -1389,7 +1389,7 @@
       "url": "https://careers.accor.com/fr/fr/job/prepose-a-l-office-plongeur-stewarding-cdd-h-f-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120406",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.914Z",
+      "crawledAt": "2026-12-21T10:15:51.425Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1412,7 +1412,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:01:54.914Z",
+      "validThrough": "2027-03-11T10:15:51.425Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1435,7 +1435,7 @@
       "url": "https://careers.accor.com/fr/fr/job/serveur-h-f-x-cdd-au-funky-claude-s-bar-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120408",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.910Z",
+      "crawledAt": "2026-12-21T10:15:51.423Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1458,7 +1458,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:01:54.910Z",
+      "validThrough": "2027-03-11T10:15:51.423Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1481,7 +1481,7 @@
       "url": "https://careers.accor.com/fr/fr/job/serveur-banquets-petit-dejeuner-f-h-x-cdd-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120409",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.905Z",
+      "crawledAt": "2026-12-21T10:15:51.422Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1504,7 +1504,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:01:54.905Z",
+      "validThrough": "2027-03-11T10:15:51.422Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1527,7 +1527,7 @@
       "url": "https://careers.accor.com/fr/fr/job/commis-patisserie-h-f-x-cdd-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120410",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.899Z",
+      "crawledAt": "2026-12-21T10:15:51.420Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1550,7 +1550,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:01:54.899Z",
+      "validThrough": "2027-03-11T10:15:51.420Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1573,7 +1573,7 @@
       "url": "https://careers.accor.com/fr/fr/job/preposee-au-minibar-in-room-dining-cdd-h-f-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120407",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:54.895Z",
+      "crawledAt": "2026-12-21T10:15:51.418Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1596,7 +1596,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:01:54.895Z",
+      "validThrough": "2027-03-11T10:15:51.418Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1607,5 +1607,5 @@
       }
     }
   ],
-  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }
