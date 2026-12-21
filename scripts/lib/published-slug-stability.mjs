@@ -444,10 +444,10 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
         } else if (prior?.routeOwner === true) {
           // Repeated explicit evidence for the same exact route is idempotent.
         } else if (prior) {
-          // Keep the canonical claim intact. The explicit owner is separate
-          // proof for the exact path and must not replace the one claim that
-          // canonical-route resolution uses to select this posting's page.
-          claims.set(`${key}\u0000route-owner`, { ...prior, routeOwner: true });
+          // Keep one claim per exact URL. The explicit owner upgrades this
+          // exact canonical route's proof; canonical-route resolution accepts
+          // it only when the path also matches the record-derived route.
+          claims.set(key, { ...prior, routeOwner: true });
         } else {
           claims.set(key, {
             locale,

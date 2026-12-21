@@ -579,7 +579,7 @@ export function collapseBackfillArchiveCandidates(records) {
   return output.sort((a, b) => compareExpiredAt(b.expiredAt, a.expiredAt));
 }
 
-function duplicateExpiredRouteKeys(records) {
+export function duplicateExpiredRouteKeys(records) {
   const holdersByPath = new Map();
   for (const record of records) {
     for (const claim of jobDetailOwnershipRouteClaimsFor(record, { expired: true })) {

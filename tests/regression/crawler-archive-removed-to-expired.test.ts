@@ -36,6 +36,7 @@ import {
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore — .mjs has no type declarations
 } from '../../scripts/lib/expired-jobs-archive.mjs';
+import { duplicateExpiredRouteKeys } from '../../scripts/backfill-expired-from-history.mjs';
 
 function makeTmpDir(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'expired-archive-'));
@@ -157,6 +158,26 @@ describe('archiveRemovedJobsToSlice', () => {
     });
     expect(resolveArchiveRouteCanton(archived, 'it', removedCoopWilJob.slug, canonicalPath)).toBe('TG');
     expect(resolveArchiveRouteCanton(archived, 'it', removedCoopWilJob.slug, mirrorPath)).toBe('TI');
+    expect(duplicateExpiredRouteKeys([archived])).toEqual([]);
+
+    const samePathSlug = 'coop-wil-direct-canonical-route';
+    const samePath = `/cerca-lavoro-turgovia/${samePathSlug}`;
+    const samePathArchive = {
+      slug: samePathSlug,
+      slugByLocale: { it: samePathSlug },
+      title: 'Coop Wil direct canonical route',
+      location: 'Turgovia',
+      canton: 'TG',
+      routeOwners: [{ locale: 'it', slug: samePathSlug, path: samePath, canton: 'TG' }],
+    };
+    expect(resolveExpiredCanonicalRouteForEmission(samePathArchive, 'it', samePathSlug)).toEqual({
+      kind: 'resolved',
+      locale: 'it',
+      slug: samePathSlug,
+      path: `${samePath}/`,
+      canton: 'TG',
+    });
+    expect(duplicateExpiredRouteKeys([samePathArchive])).toEqual([]);
 
     const ownerIndex = new ExpiredArchiveOwnerIndex<ExpiredArchiveRecordWithIdentity>(
       new Map<string, ExpiredArchiveRecordWithIdentity>(),
