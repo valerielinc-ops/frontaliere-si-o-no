@@ -21,6 +21,7 @@ import {
   mergeRetiredCrawlerArchive,
   reconcileExpiredArchive,
   RETIREMENTS,
+  run,
   SHARED_BOARD_TRANSFERS,
   sweepExpiredArchiveSlices,
   transferSlugHistory,
@@ -958,6 +959,88 @@ describe('issue #6759 reconciliation', () => {
       `route unresolved:${JSON.stringify(['en', alias])} is owned by more than one job`,
     );
     expect(readFileSync(file, 'utf8')).toBe(before);
+  });
+
+  it('rolls back the SOH active merge when its expired alias is ambiguous', () => {
+    const root = mkdtempSync(join(tmpdir(), 'soh-ambiguous-route-apply-'));
+    const activeDir = join(root, 'active');
+    const expiredDir = join(root, 'expired');
+    mkdirSync(activeDir, { recursive: true });
+    mkdirSync(expiredDir, { recursive: true });
+    const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+
+    const canonicalActive = {
+      ...job('soh-solothurner-spitaeler', 'shared-owner', 'soh-active-master'),
+      id: 'soh-active-owner',
+      url: '',
+      canton: 'SO',
+      slugByLocale: { it: 'soh-active-master', en: 'soh-active-en' },
+    };
+    const retiredActive = {
+      ...canonicalActive,
+      slug: 'retired-active-master',
+      slugByLocale: { it: 'retired-active-master', en: 'retired-active-en' },
+    };
+    const alias = 'informatica-informatica-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn';
+    const ambiguousCookingArchive = {
+      company: 'SOH',
+      companyKey: 'soh-solothurner-spitaeler',
+      slug: 'kochin-koch-efz-in-ausbildung-w-m-d-soh-ch-2-b8288da8',
+      title: 'Köchin / Koch in Ausbildung (w/m/d)',
+      expiredAt: daysAgo(3),
+      slugByLocale: { it: 'kochin-koch-efz-in-ausbildung-w-m-d-soh-ch-2-b8288da8' },
+      previousSlugs: [alias],
+      previousSlugsByLocale: { it: [alias] },
+      sourceIdentity: 'url:https://jobs.so-h.ch/offene-stellen/koechin-koch-in-ausbildung-w-m-d/f7f54bde-b2c2-43a7-a455-f1901531e2f7',
+    };
+    const ambiguousInformaticsArchive = {
+      company: 'SOH',
+      companyKey: 'soh-solothurner-spitaeler',
+      slug: 'informatico-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn-5e02c396',
+      title: 'Informatikerin / Informatiker in Ausbildung (w/m/d)',
+      expiredAt: daysAgo(4),
+      slugByLocale: { it: 'informatico-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn-5e02c396' },
+      previousSlugs: [alias],
+      previousSlugsByLocale: { en: [alias], de: [alias], fr: [alias] },
+    };
+    const retiredArchive = {
+      company: 'SOH',
+      companyKey: 'solothurner-spitaeler',
+      slug: 'retired-soh-archive-record',
+      title: 'Distinct retired SOH posting',
+      expiredAt: daysAgo(5),
+      slugByLocale: { it: 'retired-soh-archive-record' },
+      previousSlugs: [],
+      previousSlugsByLocale: {},
+    };
+
+    const canonicalActiveFile = join(activeDir, 'soh-solothurner-spitaeler.json');
+    const retiredActiveFile = join(activeDir, 'solothurner-spitaeler.json');
+    const canonicalExpiredFile = join(expiredDir, 'soh-solothurner-spitaeler.json');
+    const retiredExpiredFile = join(expiredDir, 'solothurner-spitaeler.json');
+    const targets = new Map([
+      [canonicalActiveFile, JSON.stringify([canonicalActive])],
+      [retiredActiveFile, JSON.stringify([retiredActive])],
+      [canonicalExpiredFile, JSON.stringify([ambiguousCookingArchive, ambiguousInformaticsArchive])],
+      [retiredExpiredFile, JSON.stringify([retiredArchive])],
+    ]);
+    for (const [file, bytes] of targets) writeFileSync(file, bytes);
+
+    try {
+      expect(() => run({ apply: true, slicesDir: activeDir, expiredSlicesDir: expiredDir }))
+        .toThrow(`solothurner-spitaeler->soh-solothurner-spitaeler archive merge: route unresolved:${JSON.stringify(['en', alias])} is owned by more than one job`);
+
+      for (const [file, bytes] of targets) expect(readFileSync(file, 'utf8')).toBe(bytes);
+      const restoredActiveOwner = JSON.parse(readFileSync(canonicalActiveFile, 'utf8'))[0];
+      const expectedOwnerRoute = jobDetailOwnershipRouteClaimsFor(canonicalActive, { expired: false })
+        .find((claim) => claim.locale === 'de' && claim.slug === 'soh-active-master');
+      const restoredOwnerRoute = jobDetailOwnershipRouteClaimsFor(restoredActiveOwner, { expired: false })
+        .find((claim) => claim.locale === 'de' && claim.slug === 'soh-active-master');
+      expect(expectedOwnerRoute).toMatchObject({ resolved: true });
+      expect(restoredOwnerRoute).toEqual(expectedOwnerRoute);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it('merges expired aliases by locale route without losing soft landings', () => {
