@@ -108,7 +108,7 @@ export async function traceWithApplicationTenant(candidate, deps = {}) {
   return traceCandidate(candidate, deps);
 }
 
-function employerIdentity(candidate, applyDomainHints) {
+export function employerDomainLookupInput(candidate, applyDomainHints) {
   const tried = new Set(candidate.emailDomainHintsTried || []);
   const hints = candidate.emailDomainHints || [];
   const identity = { name: candidate.name, city: candidate.city, zip: candidate.zip };
@@ -147,7 +147,7 @@ export async function traceCandidate(candidate, deps = {}) {
   let domain = candidate.domain ? registrableDomain(candidate.domain) : null;
   let resolution = null;
   if (!domain && !candidate.careersUrl) {
-    const identity = employerIdentity(candidate, deps.applyDomainHints);
+    const identity = employerDomainLookupInput(candidate, deps.applyDomainHints);
     const resolverOptions = domainResolverOptions(deps);
     resolution = resolverOptions ? await resolve(identity, resolverOptions) : await resolve(identity);
     domain = resolution.domain;
@@ -207,7 +207,7 @@ export async function traceCandidate(candidate, deps = {}) {
   // the employer independently before allowing the candidate into SYNTHESIZE
   // or attributing any outbound host to it.
   if (!domain && candidate.careersUrl) {
-    const identity = employerIdentity(candidate, deps.applyDomainHints);
+    const identity = employerDomainLookupInput(candidate, deps.applyDomainHints);
     const resolverOptions = domainResolverOptions(deps);
     resolution = resolverOptions ? await resolve(identity, resolverOptions) : await resolve(identity);
     domain = resolution?.domain ? registrableDomain(resolution.domain) : null;

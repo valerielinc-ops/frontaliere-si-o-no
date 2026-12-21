@@ -159,3 +159,27 @@ export function checkEmployerIdentity(detail = {}, observedUrl = '', spec = {}, 
 
   return { status: 'unknown', evidence: 'identity_unavailable', expectedName, observedName, observedHost };
 }
+
+/** Established identity evidence. A name/canton bucket is diagnostic only. */
+export function employerRegistration(candidate) {
+  const sources = candidate?.sources;
+  if (Array.isArray(sources) && sources.includes('zefix')
+    && Number.isSafeInteger(candidate.zefixId) && candidate.zefixId > 0) {
+    return `zefix:ehra:${candidate.zefixId}`;
+  }
+  return '';
+}
+
+export function employerNameCanton(candidate) {
+  const name = normalizeCompanyName(candidate?.name || '');
+  const canton = String(candidate?.canton || '').trim().toUpperCase();
+  return name && /^[A-Z]{2}$/.test(canton) ? `${name}@${canton}` : '';
+}
+
+export function corroboratedEmployerDomain(candidate, platforms) {
+  const domain = verifiedEmployerDomain(candidate?.domain);
+  const namesEmployer = Array.isArray(candidate?.domainEvidence)
+    && candidate.domainEvidence.some((item) => typeof item === 'string'
+      && (item === 'all-tokens' || item === 'title' || item.startsWith('tokens:')));
+  return domain && namesEmployer && !platforms?.[domain] ? domain : '';
+}

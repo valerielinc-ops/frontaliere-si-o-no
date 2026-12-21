@@ -73,7 +73,39 @@ export const SITE_ONLY_RC_KEYS = new Set([
 // bridges into process.env" — instead of only exercising this map at runtime
 // against a live Remote Config template, where a missing key surfaces as
 // nothing worse than a silently `undefined` env var (see #5737).
+export const SOCIAL_SERVER_RC_KEYS = new Set([
+  'THREADS_APP_ID',
+  'SERVER_THREADS_APP_SECRET',
+  'SERVER_THREADS_ACCESS_TOKEN',
+  'YOUTUBE_CLIENT_ID',
+  'SERVER_YOUTUBE_CLIENT_SECRET',
+  'SERVER_YOUTUBE_REFRESH_TOKEN',
+]);
+
+export const SOCIAL_SCOPED_RC_KEYS = new Set([
+  'WORKFLOW_API_KEY',
+  ...SOCIAL_SERVER_RC_KEYS,
+]);
+
 export const RC_TO_ENV = {
+  WORKFLOW_API_KEY: ['WORKFLOW_API_KEY'],
+  SOCIAL_AI_LABEL_MODE: ['SOCIAL_AI_LABEL_MODE'],
+  SOCIAL_EXPLAINER_THEME: ['SOCIAL_EXPLAINER_THEME'],
+  SOCIAL_LONG_CUT_WEEKDAY: ['SOCIAL_LONG_CUT_WEEKDAY'],
+  SOCIAL_TOPIC_FEED_WEIGHT: ['SOCIAL_TOPIC_FEED_WEIGHT'],
+  TIKTOK_STUDIO_BROWSER_INSIGHTS_APPROVED: ['TIKTOK_STUDIO_BROWSER_INSIGHTS_APPROVED'],
+  SOCIAL_VIDEO_FACEBOOK_MODE: ['SOCIAL_VIDEO_FACEBOOK_MODE'],
+  SOCIAL_VIDEO_LINKEDIN_MODE: ['SOCIAL_VIDEO_LINKEDIN_MODE'],
+  SOCIAL_VIDEO_THREADS_MODE: ['SOCIAL_VIDEO_THREADS_MODE'],
+  SOCIAL_VIDEO_YOUTUBE_MODE: ['SOCIAL_VIDEO_YOUTUBE_MODE'],
+  SOCIAL_TOKEN_REAUTH_MODE: ['SOCIAL_TOKEN_REAUTH_MODE'],
+  THREADS_APP_ID: ['THREADS_APP_ID'],
+  SERVER_THREADS_APP_SECRET: ['SERVER_THREADS_APP_SECRET'],
+  SERVER_THREADS_ACCESS_TOKEN: ['SERVER_THREADS_ACCESS_TOKEN'],
+  YOUTUBE_CLIENT_ID: ['YOUTUBE_CLIENT_ID'],
+  SERVER_YOUTUBE_CLIENT_SECRET: ['SERVER_YOUTUBE_CLIENT_SECRET'],
+  SERVER_YOUTUBE_REFRESH_TOKEN: ['SERVER_YOUTUBE_REFRESH_TOKEN'],
+
   HOUSE_AD_CREATIVE_VARIANT: ['HOUSE_AD_CREATIVE_VARIANT'],
   // Client-visible keys
   // Non-secret feature flag consumed by the static deploy: absent/false keeps
@@ -736,6 +768,16 @@ export function isTrivialSecret(value) {
  * can ever hold a credential stays out of this set.
  */
 export const PLAIN_WORD_RC_KEYS = new Set([
+  'SOCIAL_AI_LABEL_MODE',
+  'SOCIAL_EXPLAINER_THEME',
+  'SOCIAL_LONG_CUT_WEEKDAY',
+  'SOCIAL_TOPIC_FEED_WEIGHT',
+  'TIKTOK_STUDIO_BROWSER_INSIGHTS_APPROVED',
+  'SOCIAL_VIDEO_FACEBOOK_MODE',
+  'SOCIAL_VIDEO_LINKEDIN_MODE',
+  'SOCIAL_VIDEO_THREADS_MODE',
+  'SOCIAL_VIDEO_YOUTUBE_MODE',
+  'SOCIAL_TOKEN_REAUTH_MODE',
   'ASSISTED_APPLICATION_PDF_RENDERER',
   'ASSISTED_APPLICATION_DOSSIER_MODE',
   'ASSISTED_APPLICATION_DOCX_INPLACE',
@@ -903,7 +945,7 @@ export async function fetchRemoteConfigTemplate({
  * getRcValue() works unchanged. Returns null on any failure — callers fall
  * back to plain env vars, exactly as before.
  */
-async function fetchTemplateViaRest() {
+async function fetchTemplateViaRest(namespace = 'firebase') {
   const { readFileSync } = await import('node:fs');
   const { getServiceAccountAccessToken } = await import('./lib/google-service-account-token.mjs');
 
@@ -914,7 +956,7 @@ async function fetchTemplateViaRest() {
     creds,
     'https://www.googleapis.com/auth/firebase.remoteconfig',
   );
-  return fetchRemoteConfigTemplate({ projectId: creds.project_id, accessToken });
+  return fetchRemoteConfigTemplate({ projectId: creds.project_id, accessToken, namespace });
 }
 
 // ─── Main ────────────────────────────────────────────────────────────────
@@ -991,6 +1033,17 @@ async function main({ onlyEnvKeys = null } = {}) {
     }
   }
 
+  let serverTemplate = null;
+  if (onlyEnvKeys && [...SOCIAL_SERVER_RC_KEYS].some((key) => onlyEnvKeys.has(key))) {
+    try {
+      serverTemplate = federatedAccessToken
+        ? await fetchRemoteConfigTemplate({ projectId: federatedProjectId, accessToken: federatedAccessToken, namespace: 'firebase-server' })
+        : await fetchTemplateViaRest('firebase-server');
+    } catch (err) {
+      console.warn(`⚠️  Failed to fetch server Remote Config: ${err.message}`);
+    }
+  }
+
   const paramCount = Object.keys(template.parameters || {}).length;
   const statusLog = isCI ? console.log : console.error;
   statusLog(`📦 Remote Config: ${paramCount} params available`);
@@ -1003,11 +1056,12 @@ async function main({ onlyEnvKeys = null } = {}) {
   const queuedEnvKeys = new Set();
 
   for (const [rcKey, mappedEnvKeys] of Object.entries(RC_TO_ENV)) {
+    if (SOCIAL_SCOPED_RC_KEYS.has(rcKey) && !onlyEnvKeys?.has(rcKey)) continue;
     const envKeys = onlyEnvKeys
       ? mappedEnvKeys.filter((envKey) => onlyEnvKeys.has(envKey))
       : mappedEnvKeys;
     if (!envKeys.length) continue;
-    const value = getRcValue(template, rcKey);
+    const value = getRcValue(SOCIAL_SERVER_RC_KEYS.has(rcKey) ? serverTemplate : template, rcKey);
 
     // See shouldExportRcValue: getRcValue() already distinguishes "absent" (null)
     // from "present but empty" (''), and collapsing the two hid an RC key whose

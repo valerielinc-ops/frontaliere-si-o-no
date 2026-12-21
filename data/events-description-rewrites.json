@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-21T16:25:26.499Z",
+  "generatedAt": "2026-12-21T17:34:59.682Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -6319,6 +6319,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-26T13:16:28.553Z"
+    },
+    "ge-agenda:cafe-mortel-1::f55f081ae190a6493208800a09074a6fc7f4d207b724fac9b10f0a9b5fbf5b22": {
+      "id": "ge-agenda:cafe-mortel-1",
+      "sourceDescriptionHash": "f55f081ae190a6493208800a09074a6fc7f4d207b724fac9b10f0a9b5fbf5b22",
+      "description": "Café mortel è un incontro dedicato al confronto sul tema della morte. L’evento è classificato come conferenza-incontro a Ginevra.",
+      "descriptionByLocale": {
+        "it": "Café mortel è un incontro dedicato al confronto sul tema della morte. L’evento è classificato come conferenza-incontro a Ginevra.",
+        "en": "Café mortel is a gathering focused on discussion of death. The event is categorized as a conference and discussion in Geneva.",
+        "de": "Café mortel ist eine Begegnung, bei der Gespräche über den Tod im Mittelpunkt stehen. Die Veranstaltung ist in Genf als Konferenz und Begegnung eingeordnet.",
+        "fr": "Café mortel est une rencontre consacrée aux échanges sur le thème de la mort. L’événement est classé dans la catégorie conférence-rencontre à Genève."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T17:20:31.499Z"
     },
     "ge-agenda:cafe-mortel-2::f55f081ae190a6493208800a09074a6fc7f4d207b724fac9b10f0a9b5fbf5b22": {
       "id": "ge-agenda:cafe-mortel-2",
@@ -25696,6 +25710,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-19T14:10:57.079Z"
     },
+    "ge-agenda:spectacle-patinage-contemporain-bastions::b8f99f01c464c42a6f23551d2173493b270091c1027bdce493c2348ece0caa42": {
+      "id": "ge-agenda:spectacle-patinage-contemporain-bastions",
+      "sourceDescriptionHash": "b8f99f01c464c42a6f23551d2173493b270091c1027bdce493c2348ece0caa42",
+      "description": "La pista dei Bastioni ospita una proposta scenica legata al pattinaggio contemporaneo. La interpreta il Collectif de patinage contemporain, composto da pattinatrici.",
+      "descriptionByLocale": {
+        "it": "La pista dei Bastioni ospita una proposta scenica legata al pattinaggio contemporaneo. La interpreta il Collectif de patinage contemporain, composto da pattinatrici.",
+        "en": "The Bastions ice rink is the setting for a performance drawing on contemporary skating. It features the Collectif de patinage contemporain, a group of women skaters.",
+        "de": "Auf der Eisbahn bei den Bastions wird eine zeitgenössische Eislaufvorstellung gezeigt. Mitwirkende sind die Eiskunstläuferinnen des Collectif de patinage contemporain.",
+        "fr": "La glace des Bastions accueille un spectacle qui explore le patinage sous une forme contemporaine. Le Collectif de patinage contemporain assure la performance avec des patineuses."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T17:21:57.986Z"
+    },
     "ge-agenda:speed-meeting-benevolat-2026::ec9b8e353fd3c17e0ce1ebef9e080275495dc274d1fc51b55e4e9b6606836386": {
       "id": "ge-agenda:speed-meeting-benevolat-2026",
       "sourceDescriptionHash": "ec9b8e353fd3c17e0ce1ebef9e080275495dc274d1fc51b55e4e9b6606836386",
@@ -26690,6 +26718,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-26T08:16:55.792Z"
     },
+    "ge-agenda:tour-monde::174f801a3d41da9d6fd18c3e8f676aa205b81b2710030ae5f4e0ccaee8d3fc36": {
+      "id": "ge-agenda:tour-monde",
+      "sourceDescriptionHash": "174f801a3d41da9d6fd18c3e8f676aa205b81b2710030ae5f4e0ccaee8d3fc36",
+      "description": "L’atelier « Le tour du monde » se tient à Genève. La programmation familiale comprend des ateliers et des spectacles autour du partage de la musique.",
+      "descriptionByLocale": {
+        "it": "L’atelier « Le tour du monde » se tient à Genève. La programmation familiale comprend des ateliers et des spectacles autour du partage de la musique.",
+        "en": "The “Around the World” workshop takes place in Geneva. The family programme includes workshops and performances centred on sharing music.",
+        "de": "Der Workshop „Rund um die Welt“ findet in Genf statt. Das Familienprogramm umfasst Workshops und Aufführungen rund um das gemeinsame Erleben von Musik.",
+        "fr": "L’atelier « Le tour du monde » se tient à Genève. La programmation familiale comprend des ateliers et des spectacles autour du partage de la musique."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T17:21:31.529Z"
+    },
     "ge-agenda:toutes-femmes-aliens::e6956d20331c1611befba1cf537165c5947713694bc757c56379c8c5c556c922": {
       "id": "ge-agenda:toutes-femmes-aliens",
       "sourceDescriptionHash": "e6956d20331c1611befba1cf537165c5947713694bc757c56379c8c5c556c922",
@@ -27571,6 +27613,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T18:15:26.550Z"
+    },
+    "ge-agenda:visite-commissaires-exposition-0::62ebe14393829b99d5fde59617790d3b56158d5f828f167627d24cbeb24cf79c": {
+      "id": "ge-agenda:visite-commissaires-exposition-0",
+      "sourceDescriptionHash": "62ebe14393829b99d5fde59617790d3b56158d5f828f167627d24cbeb24cf79c",
+      "description": "L’evento è una visita guidata a una mostra a Ginevra. I curatori della mostra partecipano alla visita.",
+      "descriptionByLocale": {
+        "it": "L’evento è una visita guidata a una mostra a Ginevra. I curatori della mostra partecipano alla visita.",
+        "en": "The event is a guided visit to an exhibition in Geneva. Exhibition curators take part in the visit.",
+        "de": "Die Veranstaltung ist eine Führung durch eine Ausstellung in Genf. Kuratorinnen und Kuratoren der Ausstellung nehmen an der Führung teil.",
+        "fr": "Il s’agit d’une visite commentée d’une exposition à Genève. Des commissaires de l’exposition participent à la visite."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T17:20:35.595Z"
     },
     "ge-agenda:visite-commissaires-exposition-1::d7e8ce76293d720f188e9a47c72149122c4acf2111d8f1cea752192eabf265ea": {
       "id": "ge-agenda:visite-commissaires-exposition-1",
@@ -63229,6 +63285,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-18T03:16:04.519Z"
+    },
+    "guidle:AjLDY1P::8eb89aa644796ebfe16318aca9244cf0f465e7fea615f6aabc1ef2953d9a798b": {
+      "id": "guidle:AjLDY1P",
+      "sourceDescriptionHash": "8eb89aa644796ebfe16318aca9244cf0f465e7fea615f6aabc1ef2953d9a798b",
+      "description": "L’appuntamento è dedicato ai suoni new wave e dark wave. Si svolge all’OYA Bar.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è dedicato ai suoni new wave e dark wave. Si svolge all’OYA Bar.",
+        "en": "The event focuses on New Wave and Dark Wave music. It takes place at OYA Bar.",
+        "de": "Die Veranstaltung widmet sich Klängen aus New Wave und Dark Wave. Sie findet in der OYA Bar statt.",
+        "fr": "Le rendez-vous est consacré aux sonorités new wave et dark wave. Il se déroule à l’OYA Bar."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-21T17:18:51.876Z"
     },
     "guidle:AJm9TFP::8ee7ece306c61f672056d23cdd2259d45c552d0d8f663565fa2cf9846942474a": {
       "id": "guidle:AJm9TFP",
@@ -240476,15 +240546,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:cafe-mortel-1::f55f081ae190a6493208800a09074a6fc7f4d207b724fac9b10f0a9b5fbf5b22": {
-      "id": "ge-agenda:cafe-mortel-1",
-      "sourceDescriptionHash": "f55f081ae190a6493208800a09074a6fc7f4d207b724fac9b10f0a9b5fbf5b22",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:27:15.730Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:cafe-police-municipale-charmilles-echanger-autour-cafe-coeur-quartiers::5024803d415b5beb15defa88500652b7e475aa58ddd9e503e27b83954df39db7": {
       "id": "ge-agenda:cafe-police-municipale-charmilles-echanger-autour-cafe-coeur-quartiers",
       "sourceDescriptionHash": "5024803d415b5beb15defa88500652b7e475aa58ddd9e503e27b83954df39db7",
@@ -240516,8 +240577,8 @@
       "id": "ge-agenda:cafes-jubilants",
       "sourceDescriptionHash": "40348bba0593aaad2113f0d4953eceef800169d40dd63cab621cb6bebe1dca7f",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:30:00.989Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:20:25.567Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240786,8 +240847,8 @@
       "id": "ge-agenda:lecture-resonance-3-christian-bobin",
       "sourceDescriptionHash": "4a145ac677983c21488b630f25c57064f5327775178cd1044bf71585060f50a2",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:29:13.008Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:19:25.214Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241007,15 +241068,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:spectacle-patinage-contemporain-bastions::b8f99f01c464c42a6f23551d2173493b270091c1027bdce493c2348ece0caa42": {
-      "id": "ge-agenda:spectacle-patinage-contemporain-bastions",
-      "sourceDescriptionHash": "b8f99f01c464c42a6f23551d2173493b270091c1027bdce493c2348ece0caa42",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:19:35.765Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:stage-autodefense-feministe-peux-55::c5a2bc173d2880dddaff138d7c67af0a578e1db34b32e00a1484c27dec3626da": {
       "id": "ge-agenda:stage-autodefense-feministe-peux-55",
       "sourceDescriptionHash": "c5a2bc173d2880dddaff138d7c67af0a578e1db34b32e00a1484c27dec3626da",
@@ -241061,15 +241113,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:tour-monde::174f801a3d41da9d6fd18c3e8f676aa205b81b2710030ae5f4e0ccaee8d3fc36": {
-      "id": "ge-agenda:tour-monde",
-      "sourceDescriptionHash": "174f801a3d41da9d6fd18c3e8f676aa205b81b2710030ae5f4e0ccaee8d3fc36",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:23:59.036Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:travail-enfants-amerique-latine::f64d3769b638f56d0425791b8c5be23f52abff232cb65982232b37149170fb31": {
       "id": "ge-agenda:travail-enfants-amerique-latine",
       "sourceDescriptionHash": "f64d3769b638f56d0425791b8c5be23f52abff232cb65982232b37149170fb31",
@@ -241085,15 +241128,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-15T21:50:16.928Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "ge-agenda:visite-commissaires-exposition-0::62ebe14393829b99d5fde59617790d3b56158d5f828f167627d24cbeb24cf79c": {
-      "id": "ge-agenda:visite-commissaires-exposition-0",
-      "sourceDescriptionHash": "62ebe14393829b99d5fde59617790d3b56158d5f828f167627d24cbeb24cf79c",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:23:55.861Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241137,8 +241171,8 @@
       "id": "ge-agenda:wall-performed-friends-floyd",
       "sourceDescriptionHash": "b74f64824b39d03825b6cece9bef7caa0968284bf6967366f6f5dc34598d5939",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:23:16.421Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:19:53.071Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241262,9 +241296,9 @@
     "guidle:A2Xb5iM::119a0695cdb9b8f3cb5c580310c7a1e397278718590099f2f94d40517d468994": {
       "id": "guidle:A2Xb5iM",
       "sourceDescriptionHash": "119a0695cdb9b8f3cb5c580310c7a1e397278718590099f2f94d40517d468994",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:26:25.397Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:21:48.588Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241290,8 +241324,8 @@
       "id": "guidle:A3JrMQg",
       "sourceDescriptionHash": "e05daae4cf69696a34dc2cb6e603d36015fa42acf13c2356e2da05bb9775986b",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:26:33.519Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:28:38.716Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242028,8 +242062,8 @@
       "id": "guidle:ADCigS3",
       "sourceDescriptionHash": "dcbcd30f3709d22aafc1cc64af48cad1ee2ddc52d36823705d0341822f8f6a3f",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:21:07.103Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:23:20.484Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242559,8 +242593,8 @@
       "id": "guidle:AHWGXS6",
       "sourceDescriptionHash": "93abec6e2e9147eef20810382580928e6caf909477f65a0155edc49249053d3d",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:26:56.635Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:27:08.580Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242658,8 +242692,8 @@
       "id": "guidle:Aj8JADQ",
       "sourceDescriptionHash": "4c9105b86a4bc9b6f5504554cff737cbd262404fb37dc7f26813f92538aec221",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:36:37.357Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:29:29.588Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242717,15 +242751,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AjLDY1P::8eb89aa644796ebfe16318aca9244cf0f465e7fea615f6aabc1ef2953d9a798b": {
-      "id": "guidle:AjLDY1P",
-      "sourceDescriptionHash": "8eb89aa644796ebfe16318aca9244cf0f465e7fea615f6aabc1ef2953d9a798b",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:27:39.766Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:Ajn6JXV::84aaa0327203803cdf3ab9ff6f7b5a56448257f74477f726103366b8a24af1f8": {
       "id": "guidle:Ajn6JXV",
       "sourceDescriptionHash": "84aaa0327203803cdf3ab9ff6f7b5a56448257f74477f726103366b8a24af1f8",
@@ -242765,9 +242790,9 @@
     "guidle:AJXKtJ7::c76c39de1916b719eab71b6322fa9e0c721362a07a0166874cf7d80f30dd63a7": {
       "id": "guidle:AJXKtJ7",
       "sourceDescriptionHash": "c76c39de1916b719eab71b6322fa9e0c721362a07a0166874cf7d80f30dd63a7",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:40:39.069Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:26:02.604Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243396,8 +243421,8 @@
       "id": "guidle:APGb3Cq",
       "sourceDescriptionHash": "813875ddb9e76e663bb6d04fc53b935e00602fc993f77d64d77ba5b3e0b9d1a4",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:43:18.028Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:30:08.586Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243458,9 +243483,9 @@
     "guidle:ApqhYAs::f15c0c860e6739701efa2a3b2f967b5d057f84d56c11e6f41bec37df4cbb773d": {
       "id": "guidle:ApqhYAs",
       "sourceDescriptionHash": "f15c0c860e6739701efa2a3b2f967b5d057f84d56c11e6f41bec37df4cbb773d",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:39:43.456Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:31:00.740Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243621,8 +243646,8 @@
       "id": "guidle:AR72dAa",
       "sourceDescriptionHash": "008f554865385b38bd9de434741428d48879670a794b6040dc2bd8ba91702b1e",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:37:44.749Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:24:11.528Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243738,8 +243763,8 @@
       "id": "guidle:As4Aa2c",
       "sourceDescriptionHash": "8da2b63ac6ef79acd89d597ebc6dd0f8701e8a142ccf96c7c988e2ed3f15ffcc",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:36:17.572Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:24:21.301Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243873,8 +243898,8 @@
       "id": "guidle:At32Thb",
       "sourceDescriptionHash": "a23294b145c8fefa1560d9f098b895482ed30178251f80bfd43c4c24f664ff39",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:36:05.899Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:26:56.498Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243999,8 +244024,8 @@
       "id": "guidle:ATthPee",
       "sourceDescriptionHash": "1c08c06133e46704cf96f9a485955309bad997e55e87164da5fc29b60867178e",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:40:36.026Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:28:47.716Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -244205,9 +244230,9 @@
     "guidle:AVCY62W::7887250279db4d1faf45848582706f92581443231865d9f2ec336982bdb5ba4e": {
       "id": "guidle:AVCY62W",
       "sourceDescriptionHash": "7887250279db4d1faf45848582706f92581443231865d9f2ec336982bdb5ba4e",
-      "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:31:09.613Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:26:00.802Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245970,17 +245995,17 @@
       "id": "myswitzerland:3f62ea62d90745118f5f54dabd617223",
       "sourceDescriptionHash": "0120e3f3b912bf6b5b5f4cff236cbe95db4297dcef976de3fe3fb7e4f9be2507",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:17:51.911Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:21:59.333Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:3fcc0fcadb6d4f6eaf3d1e56aec366bf::34765a5282467c79e1b690bf293be756f22fb7b32f89c54dcd0ecc9f9d93f9ca": {
       "id": "myswitzerland:3fcc0fcadb6d4f6eaf3d1e56aec366bf",
       "sourceDescriptionHash": "34765a5282467c79e1b690bf293be756f22fb7b32f89c54dcd0ecc9f9d93f9ca",
-      "code": "source-ngram-8",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:30:35.051Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:27:43.711Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246015,8 +246040,8 @@
       "id": "myswitzerland:4275a3cdc45543a5a2f9001d40a81010",
       "sourceDescriptionHash": "b58c6a9cdaeabf5c943f70a4059e4c780a7944222e0ecd65aea6855992bd6037",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:33:37.549Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:25:12.221Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250200,8 +250225,8 @@
       "id": "tio-agenda:65502",
       "sourceDescriptionHash": "07e95ab8f98e06df4a942b60eb6f3a57413eaf80b5163e1a12ce22d6e888f1dc",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-21T15:20:52.592Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-21T17:22:34.148Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
