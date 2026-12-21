@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
+  'whatsNew.v31032.title': "Change franc-euro",
+  'whatsNew.v31032.exchange.title': "Comparez les euros reçus",
+  'whatsNew.v31032.exchange.desc': "Un exemple montre comment le montant reçu change si les frais fixes sont déduits en CHF avant la conversion ou en EUR après le change.",
   'whatsNew.v31031.title': "Impôt à la source au Tessin",
   'whatsNew.v31031.withholding.title': "Estimez la retenue pour 2026 ou 2027",
   'whatsNew.v31031.withholding.desc': "Choisissez l’année, puis indiquez votre revenu mensuel imposable et votre situation pour estimer la retenue tessinoise sur 12 mois. Vous pouvez aussi estimer le revenu net pour les seuls revenus couverts par le régime transitoire de l’art. 9.",
