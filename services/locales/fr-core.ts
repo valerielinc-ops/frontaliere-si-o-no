@@ -940,7 +940,7 @@ const frCore: Record<string, string> = {
  'jobBoard.assisted.payNow.title': 'Tout de suite',
  'jobBoard.assisted.payNow.hint': 'Paiement unique, sans abonnement',
  'jobBoard.assisted.payLater.title': 'Seulement une fois la candidature envoyée',
- 'jobBoard.assisted.payLater.hint': 'Si elle ne part pas, vous ne payez rien. Si le prélèvement échoue et que vous ne réglez pas dans les 14 jours suivant l’envoi, nous pouvons retirer votre candidature auprès de l’employeur.',
+ 'jobBoard.assisted.payLater.hint': 'Si elle ne part pas, tu ne paies rien. Si le prélèvement échoue, nous t’envoyons un rappel chaque jour. Après trois rappels sans paiement, nous pouvons retirer ta candidature auprès de l’employeur. Tu peux payer depuis la page de commande, même avec une autre carte.',
  'jobBoard.assisted.payLater.today': 'aujourd’hui {amount}',
  'jobBoard.assisted.payLater.limit': 'Tu as déjà deux candidatures en attente d’envoi avec ce mode de paiement. Dès que l’une part ou se termine, tu pourras le choisir à nouveau.',
  'jobBoard.assisted.bar.today': 'Aujourd’hui tu paies',

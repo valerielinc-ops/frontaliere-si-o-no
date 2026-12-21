@@ -54,6 +54,22 @@ export const PAY_LATER_COPY = {
       preheader: 'Candidatura ritirata',
       lead: 'La tua candidatura per {job} presso {company} è stata ritirata il {date} perché la quota di {price} non è stata saldata entro il {deadline}. Per qualsiasi domanda rispondi a questa e-mail.',
     },
+    dailyDunning: [
+      {
+        detail: 'La carta ha rifiutato l’addebito di {price}. Ti scriveremo ogni giorno finché la quota non sarà saldata.',
+        closing: 'Dopo il terzo avviso, se la quota è ancora aperta, il {deadline} ritireremo la candidatura presso {company}.',
+      },
+      {
+        subject: 'Secondo avviso per il pagamento di {price}',
+        hero: 'Secondo avviso per il pagamento di {price}',
+        detail: 'Questo è il secondo avviso. La quota di {price} è ancora da saldare.',
+        closing: 'Se non saldi entro il {deadline}, ritireremo la candidatura presso {company}.',
+      },
+      {
+        detail: 'Questo è l’ultimo avviso per il pagamento di {price}.',
+        closing: 'Se non saldi entro domani, il {deadline}, ritireremo la candidatura presso {company}.',
+      },
+    ],
     chargeDeclined1: {
       subject: "Candidatura inviata: non siamo riusciti ad addebitare {price}",
       hero: "Candidatura inviata: non siamo riusciti ad addebitare {price}",
@@ -160,6 +176,22 @@ export const PAY_LATER_COPY = {
       preheader: 'Application withdrawn',
       lead: 'Your application for {job} at {company} was withdrawn on {date} because the {price} fee was not settled by {deadline}. If you have any questions, reply to this email.',
     },
+    dailyDunning: [
+      {
+        detail: 'Your card declined the charge of {price}. We’ll email you each day until the fee is paid.',
+        closing: 'After the third notice, if the fee is still unpaid, we’ll withdraw your application with {company} on {deadline}.',
+      },
+      {
+        subject: 'Second notice to pay {price}',
+        hero: 'Second notice to pay {price}',
+        detail: 'This is your second notice. The fee of {price} is still unpaid.',
+        closing: 'If you don’t pay by {deadline}, we’ll withdraw your application with {company}.',
+      },
+      {
+        detail: 'This is your final notice to pay {price}.',
+        closing: 'If you don’t pay by tomorrow, {deadline}, we’ll withdraw your application with {company}.',
+      },
+    ],
     chargeDeclined1: {
       subject: "Application sent: we couldn’t charge {price}",
       hero: "Application sent: we couldn’t charge {price}",
@@ -265,6 +297,22 @@ export const PAY_LATER_COPY = {
       preheader: 'Bewerbung zurückgezogen',
       lead: 'Deine Bewerbung als {job} bei {company} wurde am {date} zurückgezogen, weil die Gebühr von {price} bis zum {deadline} offen blieb. Bei Fragen antworte auf diese E-Mail.',
     },
+    dailyDunning: [
+      {
+        detail: 'Deine Karte hat die Belastung von {price} abgelehnt. Wir schreiben dir jeden Tag, bis der Betrag bezahlt ist.',
+        closing: 'Wenn der Betrag nach dem dritten Hinweis noch offen ist, ziehen wir deine Bewerbung bei {company} am {deadline} zurück.',
+      },
+      {
+        subject: 'Zweiter Hinweis zur Zahlung von {price}',
+        hero: 'Zweiter Hinweis zur Zahlung von {price}',
+        detail: 'Das ist der zweite Hinweis. Der Betrag von {price} ist noch offen.',
+        closing: 'Wenn du bis zum {deadline} nicht bezahlst, ziehen wir deine Bewerbung bei {company} zurück.',
+      },
+      {
+        detail: 'Das ist der letzte Hinweis zur Zahlung von {price}.',
+        closing: 'Wenn du bis morgen, den {deadline}, nicht bezahlst, ziehen wir deine Bewerbung bei {company} zurück.',
+      },
+    ],
     chargeDeclined1: {
       subject: "Bewerbung versendet: Wir konnten {price} nicht belasten",
       hero: "Bewerbung versendet: Wir konnten {price} nicht belasten",
@@ -370,6 +418,22 @@ export const PAY_LATER_COPY = {
       preheader: 'Candidature retirée',
       lead: 'Votre candidature au poste de {job} chez {company} a été retirée le {date}, car les frais de {price} n’ont pas été réglés avant le {deadline}. Pour toute question, répondez à cet e-mail.',
     },
+    dailyDunning: [
+      {
+        detail: 'Ta carte a refusé le prélèvement de {price}. Nous t’écrirons chaque jour jusqu’au règlement.',
+        closing: 'Si les frais restent impayés après le troisième rappel, nous retirerons ta candidature auprès de {company} le {deadline}.',
+      },
+      {
+        subject: 'Deuxième rappel pour régler {price}',
+        hero: 'Deuxième rappel pour régler {price}',
+        detail: 'C’est ton deuxième rappel. Les frais de {price} restent à régler.',
+        closing: 'Si tu ne règles pas avant le {deadline}, nous retirerons ta candidature auprès de {company}.',
+      },
+      {
+        detail: 'C’est ton dernier rappel pour régler {price}.',
+        closing: 'Si tu ne règles pas d’ici demain, le {deadline}, nous retirerons ta candidature auprès de {company}.',
+      },
+    ],
     chargeDeclined1: {
       subject: "Candidature envoyée : nous n’avons pas pu débiter {price}",
       hero: "Candidature envoyée : nous n’avons pas pu débiter {price}",

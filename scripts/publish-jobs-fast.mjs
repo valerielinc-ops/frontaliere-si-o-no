@@ -4,6 +4,13 @@ import fs, { realpathSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import {
+  fetchFastPageGeneration,
+  propagateFastShards,
+  stampFastShardPages,
+  stripFastPageGeneration,
+} from "./lib/jobs-fast-pages-propagation.mjs";
+import { sectionTreePhysicalPath } from "./lib/ticino-tree-fanout.mjs";
 import { purgeCdnAssets } from "./lib/cdn-shell-assets.mjs";
 import { readJsonFile } from "./lib/read-large-json.mjs";
 import { isFixtureJob } from "./lib/fixture-data-filter.mjs";
@@ -953,7 +960,7 @@ export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) 
   const relatedMatchesPlan = Array.isArray(expectedRelatedHrefs) &&
     JSON.stringify(renderedRelatedHrefs) === JSON.stringify(expectedRelatedHrefs);
   return {
-    live: liveWithoutChallenge.replace(RELATED_JOB_SECTION, ""),
+    live: stripFastPageGeneration(liveWithoutChallenge).replace(RELATED_JOB_SECTION, ""),
     rendered: relatedMatchesPlan ? edgeRendered.replace(RELATED_JOB_SECTION, "") : edgeRendered,
     relatedMatchesPlan,
   };
@@ -1232,22 +1239,12 @@ function writeSitemapPayloads(updates, sitemapDir) {
   return { updates, sitemapDir };
 }
 
-function shardPurgeBatches(receipt, slugToSection) {
+function shardPurgeBatches(originUrls) {
   const urls = new Set();
-  const routes = [
-    ...(receipt.pages || []).map((page) => page.path),
-    ...(receipt.hubUpdates || []).map((update) => update.path),
-  ];
-  for (const route of routes) {
-    const section = sectionForRoute(route, slugToSection);
-    const locale = localeForRoute(route);
-    const origin = SECTION_ORIGIN[section]?.[locale];
-    if (!origin)
-      throw new Error(
-        `[jobs-fast] no Worker origin for ${section}/${locale} (${route})`,
-      );
+  for (const [route, originUrl] of originUrls) {
     urls.add(`https://${APEX_HOST}${route}`);
-    urls.add(`https://${origin}${route}`);
+    urls.add(originUrl);
+    urls.add(new URL(route, originUrl).href);
   }
   const values = [...urls];
   const batches = [];
@@ -1259,15 +1256,14 @@ function shardPurgeBatches(receipt, slugToSection) {
 
 async function purgePublishedShardPages(
   rootDir,
-  receipt,
-  slugToSection,
+  originUrls,
   heartbeat,
 ) {
   if (!process.env.CF_API_TOKEN)
     throw new Error(
       "[jobs-fast] CF_API_TOKEN is required to purge updated shard pages",
     );
-  const batches = shardPurgeBatches(receipt, slugToSection);
+  const batches = shardPurgeBatches(originUrls);
   for (const urls of batches) {
     heartbeat.assertHealthy();
     const result = await runChild(
@@ -1371,18 +1367,18 @@ export async function assertHubUpdateSelection(update, html) {
 
 export async function publishPreparedFastBatch({
   queueHubs, writeShards, purgeShards, writeSitemaps, verifyDetails, saveJobs,
-  verifyHub, acknowledgeHubs, hubUpdates, assertWriterHealthy,
+  verifyHub, acknowledgeHubs, assertWriterHealthy,
 }) {
   assertWriterHealthy();
   await queueHubs();
-  await writeShards();
-  await purgeShards();
+  const pushes = await writeShards();
+  const readyScopes = await purgeShards(pushes);
+  const result = await verifyDetails(readyScopes);
   await writeSitemaps();
-  const result = await verifyDetails();
   assertWriterHealthy();
   await saveJobs();
   const verifiedHubs = [];
-  for (const update of hubUpdates) {
+  for (const update of result.hubUpdates) {
     assertWriterHealthy();
     try {
       await verifyHub(update);
@@ -1396,12 +1392,10 @@ export async function publishPreparedFastBatch({
   return { ...result, verifiedHubs };
 }
 
-export async function verifyPublishedPagesAndSitemaps(
+export async function verifyPublishedDetails(
   receipt,
-  sitemapUpdates,
   sourceDist,
-  removalsByPath = new Map(),
-  fetchText = fetchLiveTextWithRetry,
+  fetchText,
 ) {
   const { ADSENSE_LOADER_FILENAME } = await import("../build-plugins/constants.ts");
   const pagesById = new Map();
@@ -1467,7 +1461,12 @@ export async function verifyPublishedPagesAndSitemaps(
       liveIndexablePaths.add(page.path);
   }
 
-  for (const [pathname, expectedXml] of sitemapUpdates) {
+  console.log(`[jobs-fast] live detail verification=passed pages=${receipt.pages.length}`);
+  return { liveIndexablePaths };
+}
+
+export async function verifyPublishedSitemaps({ updates, removalsByPath }, fetchText = fetchLiveTextWithRetry) {
+  for (const [pathname, expectedXml] of updates) {
     const liveXml = await fetchText(`${BASE_URL}${pathname}`);
     const expectedLocs = extractXmlLocs(expectedXml);
     const liveLocs = extractXmlLocs(liveXml);
@@ -1485,9 +1484,8 @@ export async function verifyPublishedPagesAndSitemaps(
     }
   }
   console.log(
-    `[jobs-fast] live verification=passed detail_pages=${(receipt.pages || []).length} sitemap_files=${sitemapUpdates.size}`,
+    `[jobs-fast] live sitemap verification=passed files=${updates.size}`,
   );
-  return { liveIndexablePaths };
 }
 
 /**
@@ -1703,10 +1701,11 @@ function logFullBuildPageSelection(pagePlan) {
 const SITEMAP_WRITER_SCOPE = { section: "__sitemaps__", locale: "it" };
 const scopeKey = ({ section, locale }) => `${section}:${locale}`;
 
-export function selectFastLaneWritableBatch(receipt, busy, scopeForRoute) {
+export function selectFastLaneWritableBatch(receipt, busy, scopeForRoute, additionalDeferredIds = []) {
   const deferredIds = new Set(receipt.pages
     .filter(({ path: route }) => busy.has(scopeKey(scopeForRoute(route))))
     .map(({ id }) => id));
+  for (const id of additionalDeferredIds) deferredIds.add(id);
   const deferredPaths = new Set(receipt.pages
     .filter(({ id }) => deferredIds.has(id))
     .map(({ path: route }) => route));
@@ -1725,6 +1724,36 @@ export function selectFastLaneWritableBatch(receipt, busy, scopeForRoute) {
         });
       }),
     },
+  };
+}
+
+export function buildFastPublishStateRecords(candidates, discoveredIds, receipt, deferredIds) {
+  const pathsById = new Map();
+  for (const { id, path: route } of receipt.pages) {
+    if (!pathsById.has(id)) pathsById.set(id, new Set());
+    pathsById.get(id).add(route);
+  }
+  return candidates
+    .filter(({ id }) => discoveredIds.has(id) && !deferredIds.has(id))
+    .map(({ id, hash }) => ({ id, hash, paths: [...(pathsById.get(id) || [])] }));
+}
+
+export async function readPropagatedFastBatch(receipt, timedOut, scopeForRoute, fetchGeneration) {
+  const ready = selectFastLaneWritableBatch(receipt, timedOut, scopeForRoute);
+  const staleIds = new Set();
+  const liveHtml = new Map();
+  for (let offset = 0; offset < ready.receipt.pages.length; offset += 12) {
+    await Promise.all(ready.receipt.pages.slice(offset, offset + 12).map(async (page) => {
+      const url = `${BASE_URL}${page.path}`;
+      const html = await fetchGeneration(url);
+      if (html === null) staleIds.add(page.id);
+      else liveHtml.set(url, html);
+    }));
+  }
+  return {
+    ...selectFastLaneWritableBatch(receipt, timedOut, scopeForRoute, staleIds),
+    staleIds,
+    liveHtml,
   };
 }
 
@@ -1858,8 +1887,18 @@ function startLeaseHeartbeat(leaseSet) {
   };
 }
 
-async function publishSectionPayloads(sections, heartbeat, runnerTemp, fallbackFile) {
-  for (const { section, locale, distDir } of sections.values()) {
+export function fastShardOriginUrl(section, locale, route, layout) {
+  const sectionRoute = /^\/(?:en\/|de\/|fr\/)?[^/]+\//u.exec(route)[0];
+  const relativeFile = route.slice(sectionRoute.length) + "index.html";
+  const physical = layout === "canonical"
+    ? relativeFile
+    : sectionTreePhysicalPath(section, relativeFile, new Set([section]));
+  return `https://${SECTION_ORIGIN[section][locale]}${sectionRoute}${physical.slice(0, -"index.html".length)}`;
+}
+
+async function publishSectionPayloads(sections, markers, heartbeat, runnerTemp, fallbackFile) {
+  const pushes = [];
+  for (const [key, { section, locale, distDir, routes }] of sections) {
     heartbeat.assertHealthy();
     const env = {
       ...process.env,
@@ -1885,7 +1924,21 @@ async function publishSectionPayloads(sections, heartbeat, runnerTemp, fallbackF
       throw new Error(
         `[jobs-fast] section push failed for ${section}-${locale} (exit ${result.code})`,
       );
+    const pushedAt = Date.now();
+    const layout = fs.readFileSync(path.join(runnerTemp, `shard-tree-layout-${section}-${locale}`), "utf8");
+    if (layout !== "canonical" && layout !== `${section}-hash-v1`)
+      throw new Error(`[jobs-fast] unknown pushed layout for ${key}: ${layout}`);
+    const originUrls = new Map([...routes].map((route) => [
+      route, fastShardOriginUrl(section, locale, route, layout),
+    ]));
+    const [first, second] = [...routes].sort((a, b) => a.length - b.length);
+    const sentinels = (second ? [first, second] : [first]).map((route) => ({
+      url: originUrls.get(route),
+      marker: markers.get(route),
+    }));
+    pushes.push({ key, pushedAt, originUrls, sentinels });
   }
+  return pushes;
 }
 
 function parseJobInput(data) {
@@ -2193,7 +2246,7 @@ export async function runJobsFastPublish({
     const { offloadedDist, fallbackFile, deferredIds } =
       await prepareFastJobAssets(rootDir, receipt, candidates, distDir, tempDir, dryRun);
     let sitemapLocsForPublish = fullBuildSitemapLocs;
-    const retainSitemapPathsAndPruneLinks = (nextReceipt, skippedIds) => {
+    const retainSitemapPathsAndPruneLinks = (nextReceipt, skippedIds, { prune = true } = {}) => {
       if (skippedIds.size === 0) return;
       const deferredLocs = new Set(receipt.pages
         .filter(({ id }) => skippedIds.has(id))
@@ -2204,7 +2257,7 @@ export async function runJobsFastPublish({
         for (const route of candidate.previousPaths || []) protectedLocs.add(`${BASE_URL}${route}`);
       }
       sitemapLocsForPublish = protectedLocs;
-      for (const page of nextReceipt.pages) {
+      for (const page of prune ? nextReceipt.pages : []) {
         if (!page.relatedHrefs?.some((href) => deferredLocs.has(href))) continue;
         page.relatedHrefs = page.relatedHrefs.filter((href) => !deferredLocs.has(href));
         for (const dir of [distDir, offloadedDist]) {
@@ -2270,10 +2323,33 @@ export async function runJobsFastPublish({
       }
     };
 
+    const stampScopePages = () => {
+      const markers = new Map();
+      const detailPaths = new Set(receipt.pages.map(({ path: route }) => route));
+      for (const { distDir: scopeDist, routes } of scopePlan.sections.values()) {
+        const pages = [...routes].sort().map((route) => {
+          const target = routeToDistFile(scopeDist, route);
+          const html = fs.readFileSync(target, "utf8");
+          const servedHtml = detailPaths.has(route)
+            ? fs.readFileSync(routeToDistFile(offloadedDist, route), "utf8")
+            : html;
+          return { route, target, html, servedHtml };
+        });
+        const stampedPages = stampFastShardPages(pages);
+        for (const [index, { route, target }] of pages.entries()) {
+          const { html, marker } = stampedPages[index];
+          fs.writeFileSync(target, html, "utf8");
+          markers.set(route, marker);
+        }
+      }
+      return markers;
+    };
+
     if (dryRun) {
       await prepareSitemaps(liveJobsSitemapBeforeRender);
       scopePlan = buildScopePlan(receipt, slugToSection, distDir, tempDir);
       await prepareHubUpdates();
+      stampScopePages();
       await verifyDryRunParity(receipt, actualBatchIds, paritySample, offloadedDist, tempDir);
       console.log(
         `[jobs-fast] dry_run=true delta_candidates=${discoveredCount} selected_offers=${actualBatchIds.filter((id) => !deferredIds.has(id)).length} parity_sample=${paritySample ? 1 : 0} pages=${outputPageCount} published=0 state_written=0 flag=${flagEnabled ? "on" : "off"}`,
@@ -2330,7 +2406,7 @@ export async function runJobsFastPublish({
                   routeToDistFile(offloadedDist, page.path),
                   "utf8",
                 );
-                if (live !== rendered) {
+                if (stripFastPageGeneration(live) !== rendered) {
                   throw new Error(
                     `[jobs-fast] canonical route changed and full deploy has not published ${page.path}; deferring this batch`,
                   );
@@ -2359,25 +2435,45 @@ export async function runJobsFastPublish({
       }
       await prepareHubUpdates(heartbeat);
       heartbeat.assertHealthy();
-      const sitemapPayload = await prepareSitemaps(liveJobsSitemap);
-      fullBuildActiveJobDetailLocs.clear();
-      heartbeat.assertHealthy();
+      const markers = stampScopePages();
       const runnerTemp = path.join(tempDir, "runner-temp");
       fs.mkdirSync(runnerTemp, { recursive: true });
-      const stateRecords = candidates
-        .filter((candidate) => discoveredIds.has(candidate.id))
-        .map((candidate) => ({
-          id: candidate.id,
-          hash: candidate.hash,
-          paths: [...new Set(pagesById.get(candidate.id) || [])],
-        }));
+      let stateRecords;
+      let sitemapPayload = await prepareSitemaps(liveJobsSitemap);
+      const allHubUpdates = receipt.hubUpdates;
+      const fetchGeneration = (url) => fetchFastPageGeneration(url, markers.get(new URL(url).pathname), {
+        assertHealthy: () => heartbeat.assertHealthy(),
+        fetchText: (target) => fetchLiveText(target, { allowMissing: true }),
+      });
       const { liveIndexablePaths, verifiedHubs } = await publishPreparedFastBatch({
-        hubUpdates: receipt.hubUpdates || [],
         assertWriterHealthy: () => heartbeat.assertHealthy(),
-        queueHubs: () => updateFastPublishPendingHubs({ add: receipt.hubUpdates || [] }),
-        writeShards: () => publishSectionPayloads(scopePlan.sections, heartbeat, runnerTemp, fallbackFile),
-        purgeShards: () => purgePublishedShardPages(rootDir, receipt, slugToSection, heartbeat),
+        queueHubs: () => updateFastPublishPendingHubs({ add: allHubUpdates }),
+        writeShards: () => publishSectionPayloads(scopePlan.sections, markers, heartbeat, runnerTemp, fallbackFile),
+        purgeShards: (pushes) => propagateFastShards(pushes, {
+          assertHealthy: () => heartbeat.assertHealthy(),
+          purge: ({ originUrls }) => purgePublishedShardPages(rootDir, originUrls, heartbeat),
+        }),
+        verifyDetails: async (readyScopes) => {
+          const timedOut = new Set([...scopePlan.sections.keys()].filter((key) => !readyScopes.has(key)));
+          const verified = await readPropagatedFastBatch(receipt, timedOut, scopeForRoute, fetchGeneration);
+          if (timedOut.size > 0 || verified.staleIds.size > 0)
+            console.log(`[jobs-fast] deferred pages-propagation offers=${verified.deferredIds.size} scopes=${[...timedOut].join(",")} stale_live_offers=${verified.staleIds.size}`);
+          if (verified.deferredIds.size > 0) sitemapPayload = null;
+          stateRecords = buildFastPublishStateRecords(
+            candidates, discoveredIds, verified.receipt, verified.deferredIds,
+          );
+          retainSitemapPathsAndPruneLinks(verified.receipt, verified.deferredIds, { prune: false });
+          receipt = verified.receipt;
+          outputPageCount = receipt.pages.length + receipt.hubUpdates.length;
+          return {
+            ...await verifyPublishedDetails(receipt, offloadedDist, (url) => verified.liveHtml.get(url)),
+            hubUpdates: receipt.hubUpdates,
+          };
+        },
         writeSitemaps: async () => {
+          sitemapPayload ??= await prepareSitemaps(liveJobsSitemap);
+          fullBuildActiveJobDetailLocs.clear();
+          heartbeat.assertHealthy();
           if (sitemapPayload.updates.size > 0) {
             const only = [...sitemapPayload.updates.keys()].join(",");
             const result = await runChild(
@@ -2398,14 +2494,14 @@ export async function runJobsFastPublish({
                 `[jobs-fast] edge sitemap publish failed (exit ${result.code})`,
               );
           }
+          await verifyPublishedSitemaps(sitemapPayload);
         },
-        verifyDetails: () => verifyPublishedPagesAndSitemaps(
-          receipt, sitemapPayload.updates, offloadedDist, sitemapPayload.removalsByPath,
-        ),
         saveJobs: () => markFastPublishJobsPublished(stateRecords),
-        verifyHub: async (update) => assertHubUpdateSelection(
-          update, await fetchLiveTextWithRetry(`${BASE_URL}${update.path}`),
-        ),
+        verifyHub: async (update) => {
+          const html = await fetchGeneration(`${BASE_URL}${update.path}`);
+          if (html === null) throw new Error("live hub generation has not propagated");
+          await assertHubUpdateSelection(update, html);
+        },
         acknowledgeHubs: (paths) => updateFastPublishPendingHubs({ remove: paths }),
       });
       const verifiedAtMs = Date.now();
@@ -2450,7 +2546,7 @@ export async function runJobsFastPublish({
         ? Math.max(...crawlToLiveSamples)
         : "unknown";
       console.log(
-        `[jobs-fast] published offers=${stateRecords.length} detail_pages=${receipt.pages.length} updated_hubs=${verifiedHubs.length} pending_hubs=${(receipt.hubUpdates || []).length - verifiedHubs.length} sitemap_files=${sitemapPayload.updates.size} total_pages=${outputPageCount} crawl_to_live_avg_ms=${averageCrawlToLiveMs} crawl_to_live_max_ms=${maxCrawlToLiveMs} crawl_timestamps=${crawlToLiveSamples.length}/${stateRecords.length} latency_ms=${Date.now() - startedAt}`,
+        `[jobs-fast] published offers=${stateRecords.length} detail_pages=${receipt.pages.length} updated_hubs=${verifiedHubs.length} pending_hubs=${allHubUpdates.length - verifiedHubs.length} sitemap_files=${sitemapPayload.updates.size} total_pages=${outputPageCount} crawl_to_live_avg_ms=${averageCrawlToLiveMs} crawl_to_live_max_ms=${maxCrawlToLiveMs} crawl_timestamps=${crawlToLiveSamples.length}/${stateRecords.length} latency_ms=${Date.now() - startedAt}`,
       );
       return {
         outcome: "published",

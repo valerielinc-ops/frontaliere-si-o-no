@@ -203,6 +203,10 @@ function NextStepBadge({ step }: { step: NextStep }) {
 }
 
 // An ISO string, or epoch milliseconds (the renderer's self-check).
+const dunningTime = new Intl.DateTimeFormat('it-CH', {
+  timeZone: 'Europe/Zurich', dateStyle: 'medium', timeStyle: 'short',
+});
+
 function formatDate(value: string | number | null): string {
   if (!value) return '—';
   const date = new Date(value);
@@ -662,7 +666,7 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
             return (
               <article key={order.orderId} className="min-w-0 space-y-2 rounded-stripe border border-edge bg-surface p-3 text-sm">
                 <h4 className="break-words font-semibold text-heading">{order.companyName} · {order.jobTitle}</h4>
-                <p>Invio {order.submittedAt ? new Date(order.submittedAt).toLocaleDateString('it-IT') : '—'} · Scadenza {deadline ? new Date(deadline).toLocaleDateString('it-IT') : '—'} · Tentativi {order.submissionCharge?.attempt ?? 0}</p>
+                <p>Invio {order.submittedAt ? new Date(order.submittedAt).toLocaleDateString('it-IT') : '—'} · Scadenza {deadline ? dunningTime.format(deadline) : '—'} · Tentativi {order.submissionCharge?.attempt ?? 0}</p>
                 {entry.paymentBeforeWithdrawalConfirmedAt && <p role="status">Ritiro via e-mail confermato per una candidatura pagata. Controlla l’esito con il datore.</p>}
                 {entry.paymentInVerification && <p role="status">Pagamento in verifica.</p>}
                 {entry.paidAfterIntentAt && !entry.paymentInVerification && !entry.paymentAfterWithdrawalAt && <p role="status">Pagamento ricevuto dopo la presa in carico dell’invio del ritiro.</p>}
@@ -783,10 +787,13 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
                   <DataRow label="Email al candidato" className="sm:col-span-2 lg:col-span-4">
                     {order.submissionCharge?.deadlineAt && (
                       <p className="mb-3 text-sm text-body">
-                        Scadenza del sollecito il {new Date(order.submissionCharge.deadlineAt).toLocaleDateString('it-CH', { timeZone: 'Europe/Zurich' })}
+                        Calendario {order.submissionCharge.dunningSchedule === 'daily3' ? 'daily3' : 'di 14 giorni'}
+                        {' · '}Avvisi inviati {order.submissionCharge.sentNotices ?? 0}
+                        {' · '}Scadenza {dunningTime.format(order.submissionCharge.deadlineAt)}
                         {' · '}{order.submissionCharge.dunningClosedAt ? 'Sollecito chiuso'
-                          : order.submissionCharge.deadlineAt <= Date.now() ? 'Scadenza passata'
-                          : `Giorni rimasti: ${Math.ceil((order.submissionCharge.deadlineAt - Date.now()) / 86_400_000)}`}
+                          : order.submissionCharge.nextNoticeAt
+                            ? `Prossimo avviso previsto il ${dunningTime.format(order.submissionCharge.nextNoticeAt)}`
+                            : 'Nessun avviso in programma'}
                       </p>
                     )}
                     <CandidateEmails emails={order.candidateEmails || []} />
