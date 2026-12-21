@@ -219,3 +219,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#4aa8f0}
   content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;
   transform:translate(-50%,-50%);border-radius:50%;background:#533afd;border:5px solid #fff;
 }
+
+/* Evidenzia il contenuto corrente prima del successivo attacco del parlato. */
+.reading-mark{
+  position:absolute;left:0;top:0;display:block;opacity:0;pointer-events:none;border-radius:20px;z-index:3;mix-blend-mode:multiply;
+  background:linear-gradient(105deg,transparent 8%,#c4b5fd 33%,#ddd0ff 53%,transparent 74%) no-repeat;
+  background-size:190% 100%;
+}
+[data-theme="collage"] .reading-mark{
+  background-image:linear-gradient(105deg,transparent 8%,#f2cb73 33%,#f5e0a7 53%,transparent 74%);
+}
