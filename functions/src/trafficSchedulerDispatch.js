@@ -1,7 +1,7 @@
 import { GITHUB_API, getRepoConfig } from './githubProxy.js';
 import { githubApiHeaders } from './githubApiHeaders.js';
 import { readTrafficShadowConfig, trafficShadowSlot } from './lib/trafficShadowConfig.js';
-import { isTrafficCollectionSlot, toValidDate } from './lib/trafficCollectionCalendar.js';
+import { isTrafficCollectionSlot, latestTrafficCollectionSlotAtOrBefore, toValidDate } from './lib/trafficCollectionCalendar.js';
 
 export const TRAFFIC_SCHEDULER_WORKFLOW = 'traffic-scheduler.yml';
 const DISPATCH_TIMEOUT_MS = 20_000;
@@ -27,7 +27,11 @@ export async function dispatchTrafficScheduler({
   if (!pat) throw new Error('github_pat_not_configured');
 
   const payload = { ref: 'main' };
-  const shadowSlot = trafficShadowSlot(scheduledAt, now());
+  const dispatchTime = now();
+  const nominal = scheduledAt != null && slot.getTime() <= dispatchTime
+    ? latestTrafficCollectionSlotAtOrBefore(slot)
+    : null;
+  const shadowSlot = trafficShadowSlot(nominal?.toISOString(), dispatchTime);
   if (shadowSlot) {
     const shadow = await Promise.resolve().then(readShadowConfig).catch(() => null);
     if (shadow?.enabled === true && shadow.tileCap > 0 && trafficShadowSlot(shadowSlot, now())) {
