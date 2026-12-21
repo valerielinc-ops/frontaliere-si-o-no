@@ -1,7 +1,7 @@
 {
   "crawlerKey": "formacomm-ch",
-  "assembledAt": "2026-12-19T22:49:24.017Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-21T10:52:22.506Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "formacomm-ch-2bd323f83c95",
@@ -34,7 +34,7 @@
       "url": "https://formacomm.ch/emplois/formateur-en-comptabilite",
       "source": "formacomm Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T22:49:16.567Z",
+      "crawledAt": "2026-12-21T10:52:18.015Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -54,6 +54,9 @@
       "applyUrl": "https://formacomm.ch/emplois/formateur-en-comptabilite",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "formateur-en-comptabilite-lausanne-vd-formacomm-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "formateur-en-comptabilite-lausanne-vd-formacomm-ch-ch"
@@ -65,9 +68,6 @@
           "formateur-en-comptabilite-lausanne-vd-formacomm-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "formateur-en-comptabilite-lausanne-vd-formacomm-ch-ch"
-      ],
       "firstSeenAt": "2026-12-19T01:46:04.521Z",
       "salaryMin": 104500,
       "salaryMax": 183500,
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:49:16.567Z",
+      "validThrough": "2027-03-08T10:52:18.015Z",
       "validThroughSource": "last-observed-window"
     }
   ]

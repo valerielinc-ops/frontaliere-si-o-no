@@ -1,7 +1,7 @@
 {
   "key": "therapiezentrum-meggen",
   "label": "Therapiezentrum Meggen",
-  "generatedAt": "2026-12-20T21:34:06.860Z",
+  "generatedAt": "2026-12-21T10:25:27.370Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 10829,
-  "avgDurationMs": 10829,
+  "durationMs": 5435,
+  "avgDurationMs": 5435,
   "durationHistory": [
-    10829
+    5435
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -40,7 +40,7 @@
       "applyUrl": "https://www.tzm.ch/offene-stellen/",
       "source": "Therapiezentrum Meggen Dedicated Parser (Jimdo HTML + PDF)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:33:56.497Z",
+      "crawledAt": "2026-12-21T10:25:22.177Z",
       "addressLocality": "Meggen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Meggen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:56.497Z",
+      "validThrough": "2027-01-20T10:25:22.177Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "applyUrl": "https://www.tzm.ch/offene-stellen/",
       "source": "Therapiezentrum Meggen Dedicated Parser (Jimdo HTML + PDF)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:33:56.314Z",
+      "crawledAt": "2026-12-21T10:25:22.062Z",
       "addressLocality": "Meggen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Meggen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:33:56.314Z",
+      "validThrough": "2027-03-19T10:25:22.062Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -119,5 +119,5 @@
       }
     }
   ],
-  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

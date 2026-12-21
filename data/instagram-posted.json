@@ -8497,6 +8497,35 @@
       "via": "playwright-robot",
       "instagramStoryImageUrl": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-19-0.jpg",
       "robotEvidence": "Reel condiviso; crop=original; ai-label=on"
+    },
+    {
+      "id": "2026-12-14",
+      "kind": "border",
+      "url": "https://frontaliereticino.ch/traffico-dogane/gaggiolo/oggi/?utm_source=instagram&utm_medium=social&utm_campaign=instagram_weekly_border&utm_content=explainer-v1--2026-12-14",
+      "day": "2026-12-14",
+      "creativeId": "explainer-v1",
+      "creativeBaseId": "explainer",
+      "creativeVariant": "explainer-v1",
+      "creativeLabel": "Video explainer con voce",
+      "kitVersion": "2.0.0+d7354c92",
+      "voiceId": "supertonic-3/M4/molto-espressiva",
+      "voiceDirection": "supertonic-direction-2/molto-espressiva",
+      "hookMotif": "queue",
+      "hookType": "titolo",
+      "qaOutcome": "ok · 16/16 superati",
+      "aiDisclosureInVideo": true,
+      "creativeObjective": "follow",
+      "primaryMetric": "follows",
+      "engagementMechanic": "profile-follow",
+      "attentionMechanic": "animated-explainer",
+      "engagementLoop": "follow-then-comment",
+      "followUpFormat": "none",
+      "creativeFormat": "reel",
+      "ts": "2026-12-21T10:48:52.575Z",
+      "queueId": "border-2026-12-14",
+      "via": "playwright-robot",
+      "instagramStoryImageUrl": "https://cdn.frontaliereticino.ch/images/social/instagram/border-2026-12-14-0.jpg",
+      "robotEvidence": "Reel condiviso; crop=original; ai-label=on"
     }
   ]
 }

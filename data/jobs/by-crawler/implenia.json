@@ -1,7 +1,7 @@
 {
   "crawlerKey": "implenia",
-  "assembledAt": "2026-12-20T21:48:21.682Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T10:45:46.268Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "implenia-97bd43b55aa1",
@@ -34,7 +34,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Kalkulation-Zentralschweiz-%28wmd%29%2C-80-100/12911-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:05.688Z",
+      "crawledAt": "2026-12-21T10:45:34.772Z",
       "addressLocality": "Aarau",
       "postalCode": "5000",
       "streetAddress": "Aarau",
@@ -79,7 +79,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:48:05.688Z",
+      "validThrough": "2027-01-20T10:45:34.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -113,7 +113,7 @@
       "url": "https://jobs.implenia.com/job/Vertragsmanager-%28wmd%29-80-100/11477-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:05.506Z",
+      "crawledAt": "2026-12-21T10:45:34.390Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -164,7 +164,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:48:05.506Z",
+      "validThrough": "2027-03-19T10:45:34.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -198,7 +198,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Innenausbau-%C2%ABThe-Alpinist%C2%BB%2C-100%2C-Andermatt/14324-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:05.448Z",
+      "crawledAt": "2026-12-21T10:45:34.461Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -249,7 +249,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:48:05.448Z",
+      "validThrough": "2027-03-18T10:45:34.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Bewirtschaftungsspezialist-%28mwd%29%2C-Regionaleinsatz%2C-80/14225-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:05.289Z",
+      "crawledAt": "2026-12-21T10:45:34.569Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Grosspeteranlage 5+7",
@@ -345,7 +345,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T21:48:05.289Z",
+      "validThrough": "2027-03-17T10:45:34.569Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -379,7 +379,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Umbau-Region-ZH-%28wmd%29/14256-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:05.084Z",
+      "crawledAt": "2026-12-21T10:45:34.331Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -428,7 +428,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:48:05.084Z",
+      "validThrough": "2027-03-18T10:45:34.331Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -462,7 +462,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbuchhalter-%28mwd%29%2C-Olten-und-Bern%2C-80/13663-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:04.867Z",
+      "crawledAt": "2026-12-21T10:45:33.381Z",
       "addressLocality": "Aarauerstrasse 11 Postfach-4601 Olten",
       "postalCode": "4600",
       "streetAddress": "Aarauerstrasse 11 Postfach-4601 Olten",
@@ -508,7 +508,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:48:04.867Z",
+      "validThrough": "2027-03-17T10:45:33.381Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -542,7 +542,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Ingenieurbau-Betonbau/14294-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:04.736Z",
+      "crawledAt": "2026-12-21T10:45:34.158Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -593,7 +593,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:48:04.736Z",
+      "validThrough": "2027-03-18T10:45:34.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -627,7 +627,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Verkehrswegebau-Tiefbau/14295-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:04.598Z",
+      "crawledAt": "2026-12-21T10:45:33.863Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -678,7 +678,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:48:04.598Z",
+      "validThrough": "2027-03-18T10:45:33.863Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -712,7 +712,7 @@
       "url": "https://jobs.implenia.com/job/%28Junior%29-Immobilienbewirtschafter-%28mwd%29%2C-Basel-Grosspeteranlage%2C-70/14288-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:04.376Z",
+      "crawledAt": "2026-12-21T10:45:33.740Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Grosspeteranlage 5+7",
@@ -761,7 +761,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:48:04.376Z",
+      "validThrough": "2027-03-18T10:45:33.740Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -795,7 +795,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Angebotsentwicklung-Modernisierung-%28wmd%29%2C-80-100%2C-Opfikon/14135-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:04.272Z",
+      "crawledAt": "2026-12-21T10:45:33.625Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -838,7 +838,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T21:48:04.272Z",
+      "validThrough": "2027-02-18T10:45:33.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -872,7 +872,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-HLKS-f%C3%BCr-Datacenter-%28wmd%29-100%2C-Opfikon/13777-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:04.195Z",
+      "crawledAt": "2026-12-21T10:45:33.279Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -918,7 +918,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:48:04.195Z",
+      "validThrough": "2027-03-18T10:45:33.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -952,7 +952,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Br%C3%BCckenbau-Betonbau-100-%28mwd%29/12524-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:04.121Z",
+      "crawledAt": "2026-12-21T10:45:32.856Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
@@ -994,7 +994,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T21:48:04.121Z",
+      "validThrough": "2027-03-21T10:45:32.856Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1028,7 +1028,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Ausf%C3%BChrung-Instandsetzung-%28wmd%29/13602-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:04.062Z",
+      "crawledAt": "2026-12-21T10:45:32.660Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -1071,7 +1071,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:48:04.062Z",
+      "validThrough": "2027-01-20T10:45:32.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1105,7 +1105,7 @@
       "url": "https://jobs.implenia.com/job/Vorarbeiter-Schadstoffsanierung-%28wmd%29/14246-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:03.992Z",
+      "crawledAt": "2026-12-21T10:45:32.582Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1156,7 +1156,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:48:03.992Z",
+      "validThrough": "2027-03-18T10:45:32.582Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1190,7 +1190,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Penth%C3%A4user-%28wmd%29%2C-100%2C-Andermatt/14155-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:03.924Z",
+      "crawledAt": "2026-12-21T10:45:32.380Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -1242,7 +1242,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:48:03.924Z",
+      "validThrough": "2027-03-18T10:45:32.380Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1276,7 +1276,7 @@
       "url": "https://jobs.implenia.com/job/Teamleitung-HLKSE-%28mwd%29-80-100%2COpfikon/13574-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:03.765Z",
+      "crawledAt": "2026-12-21T10:45:32.225Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1330,33 +1330,33 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T21:48:03.765Z",
+      "validThrough": "2027-03-17T10:45:32.225Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-9dff3905c177",
       "slug": "senior-expert-logistica-sales-m-w-d-opfikon-80-100-implenia-glattpark-opfikon",
       "slugByLocale": {
-        "de": "senior-expert-logistics-sales-m-w-d-opfikon-80-100-implenia-ch",
         "it": "senior-expert-logistica-sales-m-w-d-opfikon-80-100-implenia-glattpark-opfikon",
-        "fr": "senior-expert-logistique-sales-m-w-d-opfikon-80-100-implenia-glattpark-opfikon",
-        "en": "senior-expert-logistica-sales-m-w-d-opfikon-80-100-implenia-glattpark-opfikon"
+        "en": "senior-expert-logistica-sales-m-w-d-opfikon-80-100-implenia-glattpark-opfikon",
+        "de": "senior-expert-logistics-sales-m-w-d-opfikon-80-100-implenia-ch",
+        "fr": "senior-expert-logistique-sales-m-w-d-opfikon-80-100-implenia-glattpark-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
       "companyDomain": "implenia.com",
       "title": "Senior Expert Logistics & Sales (m/w/d), Opfikon, 80-100%",
       "titleByLocale": {
-        "de": "Senior Expert Logistics & Sales (m/w/d), Opfikon, 80-100%",
         "it": "Senior Expert Logistica & Sales (m/w/d), Opfikon, 80-100%",
         "en": "Senior Expert Logistics & Sales (m/f/d), Opfikon, 80-100 %",
+        "de": "Senior Expert Logistics & Sales (m/w/d), Opfikon, 80-100%",
         "fr": "Senior Expert Logistique & Sales (m/w/d), Opfikon, 80-100%"
       },
       "description": "Du möchtest die SAP- und Applikationslandschaft eines führenden Bau- und Immobiliendienstleisters aktiv mitgestalten? Für unsere Group IT suchen wir eine erfahrene Persönlichkeit, die die fachlich-technische Verantwortung für die Applikationen und Prozesse in den Bereichen Logistics & Sales inklusive Procurement übernimmt. Der Schwerpunkt liegt auf SAP SD und SAP MM sowie deren Integration mit angrenzenden SAP-Modulen und branchenspezifischen Anwendungen. Dabei arbeitest du eng mit den Fachbereichen, internen IT-Teams und externen Partnern zusammen und gestaltest die Weiterentwicklung stabiler und zukunftsfähiger Lösungen aktiv mit.\n\nDein Arbeitsort ist unser Hauptsitz im Ambassador House in Opfikon bei Zürich. Teilweises Arbeiten im Homeoffice ist möglich.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Senior Expert Logistics & Sales (m/w/d), Opfikon, 80-100%?\n\n• Du übernimmst die fachlich-technische Lead-Verantwortung für die Applikations- und Prozesslandschaft Logistics & Sales inklusive Procurement mit Schwerpunkt auf SAP SD und SAP MM, ohne disziplinarische Führungsverantwortung.\n\n• Du stellst gemeinsam mit internen Spezialisten und externen Partnern den stabilen Betrieb, die Weiterentwicklung und das Lifecycle Management der verantworteten Anwendungen sicher, einschliesslich SAP S/4HANA und relevanter Bestandssysteme.\n\n• Du analysierst Anforderungen aus Sales, Logistik und Einkauf, entwickelst nachhaltige Lösungskonzepte und optimierst End-to-End-Prozesse von der Kundenauftragserfassung und Fakturierung bis zur Beschaffung und Rechnungsprüfung.\n\n• Du verantwortest die technische Abstimmung und Integration mit angrenzenden SAP-Modulen, insbesondere FI/CO, sowie branchenspezifischen Anwendungen wie RIB und weiteren Bauapplikationen.\n\n• Du erstellst und prüfst Spezifikationen, koordinierst Customizing, Implementierungen und Tests, begleitest Releases und Changes und stellst die nachhaltige Bearbeitung komplexer Incidents sowie die Dokumentation sicher.\n\n• Du bringst deine Expertise in Projekte, Architektur- und Roadmap-Themen sowie die Harmonisierung von Prozessen und Systemen ein und fungierst als zentrale technische Ansprechperson für interne und externe Stakeholder.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Senior Expert Logistics & Sales (m/w/d), Opfikon, 80-100%?\n\n• Du verfügst über ein abgeschlossenes Studium in (Wirtschafts-)Informatik, Betriebswirtschaft mit IT-Schwerpunkt oder eine vergleichbare Qualifikation. Ergänzend bringst du mehrjährige Berufserfahrung als Senior SAP Consultant, Solution Expert oder Application Manager mit.\n\n• Du verfügst über sehr gute Kenntnisse in SAP SD oder SAP MM und bringst fundierte Praxiserfahrung im jeweils anderen Modul mit. Idealerweise bist du bereits mit SAP S/4HANA vertraut und verfügst über ein umfassendes Verständnis der End-to-End-Prozesse Order-to-Cash und Procure-to-Pay.\n\n• Du bringst fundierte Erfahrung im SAP Customizing, in der funktionalen Lösungsarchitektur sowie in der Integration angrenzender SAP-Module, insbesondere FI/CO, mit. Auch Anforderungsanalysen, Spezifikationen, Testing und Release-Prozesse sind dir bestens vertraut.\n\n• Du hast Erfahrung im Applikationsbetrieb sowie in der Koordination von Incidents, Changes und externen Dienstleistern. Kenntnisse branchenspezifischer Anwendungen und Prozesse im Bauumfeld, insbesondere RIB/iTWO oder vergleichbarer Lösungen, sind von Vorteil.\n\n• Du überzeugst durch ausgeprägte analytische und konzeptionelle Fähigkeiten, eine pragmatische und lösungsorientierte Arbeitsweise sowie die Fähigkeit, komplexe technische Themen eigenständig zu strukturieren und fachliche Verantwortung ohne disziplinarische Führungsfunktion zu übernehmen.\n\n• Du verfügst über ausgeprägte Kommunikations- und Stakeholder-Management-Fähigkeiten und arbeitest gerne mit Fachbereichen, IT-Spezialisten und externen Partnern zusammen.\n\n• Dabei kommunizierst du sehr gut auf Deutsch und Englisch, sowohl mündlich als auch schriftlich.\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
       "descriptionByLocale": {
-        "de": "Du möchtest die SAP- und Applikationslandschaft eines führenden Bau- und Immobiliendienstleisters aktiv mitgestalten? Für unsere Group IT suchen wir eine erfahrene Persönlichkeit, die die fachlich-technische Verantwortung für die Applikationen und Prozesse in den Bereichen Logistics & Sales inklusive Procurement übernimmt. Der Schwerpunkt liegt auf SAP SD und SAP MM sowie deren Integration mit angrenzenden SAP-Modulen und branchenspezifischen Anwendungen. Dabei arbeitest du eng mit den Fachbereichen, internen IT-Teams und externen Partnern zusammen und gestaltest die Weiterentwicklung stabiler und zukunftsfähiger Lösungen aktiv mit.\n\nDein Arbeitsort ist unser Hauptsitz im Ambassador House in Opfikon bei Zürich. Teilweises Arbeiten im Homeoffice ist möglich.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Senior Expert Logistics & Sales (m/w/d), Opfikon, 80-100%?\n\n• Du übernimmst die fachlich-technische Lead-Verantwortung für die Applikations- und Prozesslandschaft Logistics & Sales inklusive Procurement mit Schwerpunkt auf SAP SD und SAP MM, ohne disziplinarische Führungsverantwortung.\n\n• Du stellst gemeinsam mit internen Spezialisten und externen Partnern den stabilen Betrieb, die Weiterentwicklung und das Lifecycle Management der verantworteten Anwendungen sicher, einschliesslich SAP S/4HANA und relevanter Bestandssysteme.\n\n• Du analysierst Anforderungen aus Sales, Logistik und Einkauf, entwickelst nachhaltige Lösungskonzepte und optimierst End-to-End-Prozesse von der Kundenauftragserfassung und Fakturierung bis zur Beschaffung und Rechnungsprüfung.\n\n• Du verantwortest die technische Abstimmung und Integration mit angrenzenden SAP-Modulen, insbesondere FI/CO, sowie branchenspezifischen Anwendungen wie RIB und weiteren Bauapplikationen.\n\n• Du erstellst und prüfst Spezifikationen, koordinierst Customizing, Implementierungen und Tests, begleitest Releases und Changes und stellst die nachhaltige Bearbeitung komplexer Incidents sowie die Dokumentation sicher.\n\n• Du bringst deine Expertise in Projekte, Architektur- und Roadmap-Themen sowie die Harmonisierung von Prozessen und Systemen ein und fungierst als zentrale technische Ansprechperson für interne und externe Stakeholder.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Senior Expert Logistics & Sales (m/w/d), Opfikon, 80-100%?\n\n• Du verfügst über ein abgeschlossenes Studium in (Wirtschafts-)Informatik, Betriebswirtschaft mit IT-Schwerpunkt oder eine vergleichbare Qualifikation. Ergänzend bringst du mehrjährige Berufserfahrung als Senior SAP Consultant, Solution Expert oder Application Manager mit.\n\n• Du verfügst über sehr gute Kenntnisse in SAP SD oder SAP MM und bringst fundierte Praxiserfahrung im jeweils anderen Modul mit. Idealerweise bist du bereits mit SAP S/4HANA vertraut und verfügst über ein umfassendes Verständnis der End-to-End-Prozesse Order-to-Cash und Procure-to-Pay.\n\n• Du bringst fundierte Erfahrung im SAP Customizing, in der funktionalen Lösungsarchitektur sowie in der Integration angrenzender SAP-Module, insbesondere FI/CO, mit. Auch Anforderungsanalysen, Spezifikationen, Testing und Release-Prozesse sind dir bestens vertraut.\n\n• Du hast Erfahrung im Applikationsbetrieb sowie in der Koordination von Incidents, Changes und externen Dienstleistern. Kenntnisse branchenspezifischer Anwendungen und Prozesse im Bauumfeld, insbesondere RIB/iTWO oder vergleichbarer Lösungen, sind von Vorteil.\n\n• Du überzeugst durch ausgeprägte analytische und konzeptionelle Fähigkeiten, eine pragmatische und lösungsorientierte Arbeitsweise sowie die Fähigkeit, komplexe technische Themen eigenständig zu strukturieren und fachliche Verantwortung ohne disziplinarische Führungsfunktion zu übernehmen.\n\n• Du verfügst über ausgeprägte Kommunikations- und Stakeholder-Management-Fähigkeiten und arbeitest gerne mit Fachbereichen, IT-Spezialisten und externen Partnern zusammen.\n\n• Dabei kommunizierst du sehr gut auf Deutsch und Englisch, sowohl mündlich als auch schriftlich.\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
         "it": "Vuoi plasmare attivamente il paesaggio SAP e l'applicazione di un fornitore leader di servizi di costruzione e immobiliare? Per il nostro Gruppo IT, stiamo cercando una personalità esperta che si assume la responsabilità tecnica per le applicazioni e i processi nei settori della Logistica & Vendite, compresi gli appalti. Il focus è su SAP SD e SAP MM e la loro integrazione con i moduli SAP adiacenti e le applicazioni specifiche per il settore. Lavorate a stretto contatto con i dipartimenti, i team IT interni e i partner esterni e partecipate attivamente allo sviluppo di soluzioni stabili e sostenibili.\n\nIl vostro posto di lavoro è la nostra sede presso la Ambasciatrice House di Opfikon vicino a Zurigo. Il lavoro parziale nell'ufficio di casa è possibile.\n\n## Compiti\n\nQuali compiti vi attendono come Senior Expert Logistics & Sales (m/f/d), Opfikon, 80-100%?\n\n• L'utente si assume la responsabilità di leader tecnico per l'applicazione e il processo landscape Logistics & Sales, inclusi gli appalti con un focus su SAP SD e SAP MM, senza responsabilità di gestione disciplinare.\n\n• Insieme a specialisti interni e partner esterni, garantisci un funzionamento stabile, un ulteriore sviluppo e una gestione del ciclo di vita delle applicazioni responsabili, tra cui SAP S/4HANA e i relativi sistemi esistenti.\n\n• Analizzerai i requisiti delle vendite, della logistica e dell'acquisto, svilupperai concetti di soluzioni sostenibili e ottimizza i processi end-to-end dall'entrata dell'ordine del cliente e dalla fatturazione all'approvvigionamento e alla fatturazione.\n\n• Sarete responsabili del coordinamento tecnico e dell'integrazione con i moduli SAP adiacenti, in particolare FI/CO, nonché delle applicazioni specifiche per il settore, come RIB e altre applicazioni per l'edilizia.\n\n• Creare e testare specifiche, coordinare la personalizzazione, implementazioni e test, accompagnare release e modifiche e garantire la gestione sostenibile di incidenti complessi e documentazione.\n\n• Porti la tua esperienza a progetti, architetture e roadmap, nonché all'armonizzazione dei processi e dei sistemi e agisci come il contatto tecnico centrale per gli stakeholder interni ed esterni.\n\n## Requisiti\n\nQuali requisiti porti come Senior Expert Logistics & Sales (m/f/d), Opfikon, 80-100%?\n\n• Hai completato gli studi in informatica (economica), amministrazione aziendale con un focus IT o una qualifica paragonabile. Inoltre, si porterà diversi anni di esperienza professionale come consulente senior SAP, esperto di soluzioni o Application Manager.\n\n• Hai una buona conoscenza di SAP SD o SAP MM e fai un'esperienza pratica approfondita nell'altro modulo. Idealmente, hai già familiarità con SAP S/4HANA e hai una comprensione completa dei processi end-to-end Order-to-Cash e Procure-to-Pay.\n\n• Porterai un'esperienza approfondita nella personalizzazione di SAP, nell'architettura delle soluzioni funzionali e nell'integrazione dei moduli SAP adiacenti, in particolare FI/CO. Hai anche familiarità con i requisiti di analisi, specifiche, test e processi di rilascio.\n\n• Hai esperienza nelle operazioni di applicazione e nel coordinamento di incidenti, cambiamenti e fornitori di servizi esterni. La conoscenza delle applicazioni e dei processi specifici del settore nell'ambiente edilizio, in particolare RIB/iTWO o soluzioni comparabili, è un vantaggio.\n\n• Convinci con forti capacità analitiche e concettuali, un metodo di lavoro pragmatico e orientato alla soluzione, nonché la capacità di strutturare in modo indipendente argomenti tecnici complessi e assumere responsabilità professionale senza una funzione di leadership disciplinare.\n\n• Hai forti capacità di comunicazione e di gestione degli stakeholder e di lavorare con aree specialistiche, specialisti IT e partner esterni.\n\n• Si comunica molto bene in tedesco e inglese, sia verbalmente che per iscritto.\n\n## Vantaggi\n\n• Un ambiente di lavoro multiculturale con la possibilità di plasmare un futuro degno di vivere\n\n• Tecnologie all'avanguardia e un luogo di lavoro contemporaneo in un'azienda sostenibile\n\n• Una società che promuove il talento e la formazione dei propri dipendenti\n\n• La sicurezza di un gruppo finanziariamente sano e a larga base con radici forti in Svizzera\n\n• Modelli di lavoro flessibili con fino al 40% ufficio domestico\n\n• Eccellente assicurazione di viaggio per voi e coloro che vivono nella stessa famiglia\n\n• Una selezione emozionante di vantaggi:\n\n• 5 settimane di vacanza (6 settimane dall'età 50) e 9 giorni di ponte pagati\n\n• un fondo pensione interno con una copertura molto buona e 3 livelli di contributo\n\n• numerosi sconti sui noti fornitori di prodotti e servizi\n\nPerché i nostri dipendenti amano lavorare per noi, si raccontano nel seguente video: https://youtu.be/wtuhlIfjJq8.\n\n## Qual è il processo di applicazione a Implenia?\n\nA Implenia, puoi aspettarti un processo di applicazione semplice e trasparente:\n\n• Applicazione online con CV\n\n• Chiamata iniziale personale per telefono, digitalmente o sul sito\n\n• Seconda riunione e fase di offerta\n\n## Che altro è importante per noi\n\nA Implenia, apprezziamo e viviamo la diversità. Il nostro processo di reclutamento si concentra quindi sulla promozione della diversità, dell'uguaglianza e dell'inclusione.\n\n## Informazioni su Implenia\n\nIn qualità di fornitore leader di servizi edili e immobiliari svizzeri, Implenia sviluppa, realizza e gestisce spazi abitativi, ambienti di lavoro e infrastrutture per le generazioni future in Svizzera e Germania. Implenia offre anche progetti di tunnelling e infrastrutture correlate in altri mercati. L'azienda combina il know-how di unità di consulenza, sviluppo, pianificazione e esecuzione altamente qualificate sotto un tetto in un fornitore di servizi di costruzione e immobiliare integrato e multinazionale. Con sede a Opfikon nei pressi di Zurigo, Implenia impiega oltre 8.000 persone (FTE) in tutta Europa e raggiunge un fatturato di 3,5 miliardi di franchi nel 2025. Maggiori informazioni su implenia.com.\n\n*Chiediamo ai reclutatori di non presentare CV non richiesti. Tutte le conclusioni non sono considerate e non costituiscono un obbligo.",
         "en": "Do you want to actively shape the SAP and application landscape of a leading construction and real estate service provider? For our Group IT, we are looking for an experienced personality who assumes technical responsibility for the applications and processes in the areas of Logistics & Sales including procurement. The focus is on SAP SD and SAP MM as well as their integration with adjacent SAP modules and industry-specific applications. You work closely with the departments, internal IT teams and external partners and actively participate in the further development of stable and sustainable solutions.\n\nYour place of work is our headquarters at Ambassador House in Opfikon near Zurich. Partial work in the home office is possible.\n\n## Tasks\n\nWhat tasks await you as Senior Expert Logistics & Sales (m/f/d), Opfikon, 80-100%?\n\n• You assume technical lead responsibility for the application and process landscape Logistics & Sales including procurement with a focus on SAP SD and SAP MM, without disciplinary management responsibility.\n\n• Together with internal specialists and external partners, you ensure the stable operation, further development and lifecycle management of the responsible applications, including SAP S/4HANA and relevant existing systems.\n\n• You will analyze requirements from sales, logistics and purchasing, develop sustainable solution concepts and optimize end-to-end processes from customer order entry and billing to procurement and invoicing.\n\n• You will be responsible for technical coordination and integration with adjacent SAP modules, in particular FI/CO, as well as industry-specific applications such as RIB and other building applications.\n\n• You create and test specifications, coordinate customization, implementations and tests, accompany releases and changes and ensure the sustainable handling of complex incidents and documentation.\n\n• You bring your expertise to projects, architecture and roadmap topics as well as the harmonization of processes and systems and act as the central technical contact for internal and external stakeholders.\n\n## Requirements\n\nWhat requirements do you bring as Senior Expert Logistics & Sales (m/f/d), Opfikon, 80-100%?\n\n• You have completed studies in (economic) computer science, business administration with an IT focus or a comparable qualification. In addition, you will bring several years of professional experience as a Senior SAP Consultant, Solution Expert or Application Manager.\n\n• You have very good knowledge of SAP SD or SAP MM and bring in-depth practical experience in the other module. Ideally, you are already familiar with SAP S/4HANA and have a comprehensive understanding of the end-to-end processes Order-to-Cash and Procure-to-Pay.\n\n• You will bring in-depth experience in SAP customizing, functional solution architecture and the integration of adjacent SAP modules, especially FI/CO. You are also familiar with requirements analysis, specifications, testing and release processes.\n\n• You have experience in application operations and in the coordination of incidents, changes and external service providers. Knowledge of industry-specific applications and processes in the building environment, in particular RIB/iTWO or comparable solutions, is an advantage.\n\n• You convince with strong analytical and conceptual skills, a pragmatic and solution-oriented working method as well as the ability to independently structure complex technical topics and assume professional responsibility without a disciplinary leadership function.\n\n• You have strong communication and stakeholder management skills and enjoy working with specialist areas, IT specialists and external partners.\n\n• You communicate very well in German and English, both verbally and in writing.\n\n## Benefits\n\n• A multicultural working environment with the chance to shape a future worth living in\n\n• State-of-the-art technologies and a contemporary workplace at a sustainable company\n\n• A company that promotes talent and the training of its employees\n\n• The security of a financially healthy, broad-based group with strong roots in Switzerland\n\n• Flexible working models with up to 40% home office\n\n• Excellent travel insurance for you and those living in the same household\n\n• An exciting selection of benefits:\n\n• 5 weeks of vacation (6 weeks from age 50) and 9 paid bridge days\n\n• an in-house pension fund with very good coverage and 3 contribution levels\n\n• numerous discounts on well-known suppliers of products and services\n\nWhy our employees like to work for us, they tell you themselves in the following video: https://youtu.be/wtuhlIfjJq8.\n\n## What is the application process at Implenia?\n\nAt Implenia, you can expect a simple and transparent application process:\n\n• Online application with CV\n\n• Personal initial call by telephone, digitally or on site\n\n• Second meeting and offer phase\n\n## What else is important to us\n\nAt Implenia, we value and live diversity. Our recruitment process is therefore focused on promoting diversity, equality and inclusion.\n\n## About Implenia\n\nAs a leading Swiss construction and real estate service provider, Implenia develops, realizes and manages living spaces, working environments and infrastructure for future generations in Switzerland and Germany. Implenia also offers tunnelling and related infrastructure projects in other markets. The company combines the know-how of highly qualified consulting, development, planning and execution units under one roof into an integrated, multinationally leading construction and real estate service provider. Headquartered in Opfikon near Zurich, Implenia employs more than 8,000 people (FTE) across Europe and achieved a turnover of CHF 3.5 billion in 2025. More information at implenia.com.\n\n*We ask recruiters not to submit unsolicited CVs. All submissions are not considered and do not constitute an obligation.",
+        "de": "Du möchtest die SAP- und Applikationslandschaft eines führenden Bau- und Immobiliendienstleisters aktiv mitgestalten? Für unsere Group IT suchen wir eine erfahrene Persönlichkeit, die die fachlich-technische Verantwortung für die Applikationen und Prozesse in den Bereichen Logistics & Sales inklusive Procurement übernimmt. Der Schwerpunkt liegt auf SAP SD und SAP MM sowie deren Integration mit angrenzenden SAP-Modulen und branchenspezifischen Anwendungen. Dabei arbeitest du eng mit den Fachbereichen, internen IT-Teams und externen Partnern zusammen und gestaltest die Weiterentwicklung stabiler und zukunftsfähiger Lösungen aktiv mit.\n\nDein Arbeitsort ist unser Hauptsitz im Ambassador House in Opfikon bei Zürich. Teilweises Arbeiten im Homeoffice ist möglich.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Senior Expert Logistics & Sales (m/w/d), Opfikon, 80-100%?\n\n• Du übernimmst die fachlich-technische Lead-Verantwortung für die Applikations- und Prozesslandschaft Logistics & Sales inklusive Procurement mit Schwerpunkt auf SAP SD und SAP MM, ohne disziplinarische Führungsverantwortung.\n\n• Du stellst gemeinsam mit internen Spezialisten und externen Partnern den stabilen Betrieb, die Weiterentwicklung und das Lifecycle Management der verantworteten Anwendungen sicher, einschliesslich SAP S/4HANA und relevanter Bestandssysteme.\n\n• Du analysierst Anforderungen aus Sales, Logistik und Einkauf, entwickelst nachhaltige Lösungskonzepte und optimierst End-to-End-Prozesse von der Kundenauftragserfassung und Fakturierung bis zur Beschaffung und Rechnungsprüfung.\n\n• Du verantwortest die technische Abstimmung und Integration mit angrenzenden SAP-Modulen, insbesondere FI/CO, sowie branchenspezifischen Anwendungen wie RIB und weiteren Bauapplikationen.\n\n• Du erstellst und prüfst Spezifikationen, koordinierst Customizing, Implementierungen und Tests, begleitest Releases und Changes und stellst die nachhaltige Bearbeitung komplexer Incidents sowie die Dokumentation sicher.\n\n• Du bringst deine Expertise in Projekte, Architektur- und Roadmap-Themen sowie die Harmonisierung von Prozessen und Systemen ein und fungierst als zentrale technische Ansprechperson für interne und externe Stakeholder.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Senior Expert Logistics & Sales (m/w/d), Opfikon, 80-100%?\n\n• Du verfügst über ein abgeschlossenes Studium in (Wirtschafts-)Informatik, Betriebswirtschaft mit IT-Schwerpunkt oder eine vergleichbare Qualifikation. Ergänzend bringst du mehrjährige Berufserfahrung als Senior SAP Consultant, Solution Expert oder Application Manager mit.\n\n• Du verfügst über sehr gute Kenntnisse in SAP SD oder SAP MM und bringst fundierte Praxiserfahrung im jeweils anderen Modul mit. Idealerweise bist du bereits mit SAP S/4HANA vertraut und verfügst über ein umfassendes Verständnis der End-to-End-Prozesse Order-to-Cash und Procure-to-Pay.\n\n• Du bringst fundierte Erfahrung im SAP Customizing, in der funktionalen Lösungsarchitektur sowie in der Integration angrenzender SAP-Module, insbesondere FI/CO, mit. Auch Anforderungsanalysen, Spezifikationen, Testing und Release-Prozesse sind dir bestens vertraut.\n\n• Du hast Erfahrung im Applikationsbetrieb sowie in der Koordination von Incidents, Changes und externen Dienstleistern. Kenntnisse branchenspezifischer Anwendungen und Prozesse im Bauumfeld, insbesondere RIB/iTWO oder vergleichbarer Lösungen, sind von Vorteil.\n\n• Du überzeugst durch ausgeprägte analytische und konzeptionelle Fähigkeiten, eine pragmatische und lösungsorientierte Arbeitsweise sowie die Fähigkeit, komplexe technische Themen eigenständig zu strukturieren und fachliche Verantwortung ohne disziplinarische Führungsfunktion zu übernehmen.\n\n• Du verfügst über ausgeprägte Kommunikations- und Stakeholder-Management-Fähigkeiten und arbeitest gerne mit Fachbereichen, IT-Spezialisten und externen Partnern zusammen.\n\n• Dabei kommunizierst du sehr gut auf Deutsch und Englisch, sowohl mündlich als auch schriftlich.\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
         "fr": "Voulez-vous façonner activement le SAP et le paysage d'application d'un fournisseur de services immobiliers et de construction leader? Pour notre groupe IT, nous recherchons une personnalité expérimentée qui assume la responsabilité technique des applications et des processus dans les domaines de la logistique et des ventes, y compris l'approvisionnement. L'accent est mis sur SAP SD et SAP MM ainsi que sur leur intégration avec les modules SAP adjacents et les applications spécifiques à l'industrie. Vous travaillez en étroite collaboration avec les départements, les équipes informatiques internes et les partenaires externes et participez activement au développement de solutions stables et durables.\n\nVotre lieu de travail est notre siège à Ambassador House à Opfikon près de Zurich. Un travail partiel dans le bureau à domicile est possible.\n\n## Tâches\n\nQuelles tâches vous attendent en tant que Senior Expert Logistics & Sales (h/f/d), Opfikon, 80-100%?\n\n• Vous assumez la responsabilité technique du paysage des applications et des processus Logistique & Ventes, y compris l'approvisionnement, en mettant l'accent sur SAP SD et SAP MM, sans responsabilité disciplinaire de gestion.\n\n• Avec des spécialistes internes et des partenaires externes, vous veillez à la stabilité du fonctionnement, au développement et à la gestion du cycle de vie des applications responsables, y compris SAP S/4HANA et des systèmes existants.\n\n• Vous analyserez les exigences de vente, de logistique et d'achat, développerez des concepts de solutions durables et optimiserez les processus de bout en bout de l'entrée des commandes et de la facturation des clients à l'approvisionnement et la facturation.\n\n• Vous serez responsable de la coordination technique et de l'intégration avec les modules SAP adjacents, en particulier FI/CO, ainsi que des applications spécifiques à l'industrie telles que RIB et d'autres applications de construction.\n\n• Vous créez et testez des spécifications, coordonnez la personnalisation, les implémentations et les tests, accompagnez les rejets et les changements et assurez la gestion durable des incidents complexes et de la documentation.\n\n• Vous apportez votre expertise aux projets, à l'architecture et aux thèmes de la feuille de route, ainsi qu'à l'harmonisation des processus et des systèmes et faites office de contact technique central pour les intervenants internes et externes.\n\n## Exigences\n\nQuelles exigences apportez-vous en tant que Senior Expert Logistics & Sales (h/f/d), Opfikon, 80-100%?\n\n• Vous avez terminé des études en informatique (économique), en administration des affaires avec un objectif informatique ou une qualification comparable. De plus, vous apporterez plusieurs années d'expérience professionnelle en tant que consultant principal SAP, expert en solutions ou gestionnaire d'applications.\n\n• Vous avez une très bonne connaissance de SAP SD ou SAP MM et apportez une expérience pratique approfondie dans l'autre module. Idéalement, vous connaissez déjà SAP S/4HANA et vous avez une compréhension complète des processus de bout en bout Ordre en caisse et Procure-to-Pay.\n\n• Vous apporteraz une expérience approfondie dans la personnalisation SAP, l'architecture de solutions fonctionnelles et l'intégration de modules SAP adjacents, en particulier FI/CO. Vous connaissez aussi l'analyse des exigences, les spécifications, les tests et les processus de libération.\n\n• Vous avez de l'expérience dans les opérations d'application et dans la coordination des incidents, des changements et des fournisseurs de services externes. La connaissance des applications et des processus propres à l'industrie dans l'environnement du bâtiment, en particulier les solutions RIB/iTWO ou les solutions comparables, est un avantage.\n\n• Vous convainquez avec de solides compétences analytiques et conceptuelles, une méthode de travail pragmatique et orientée vers la solution ainsi que la capacité de structurer indépendamment des sujets techniques complexes et d'assumer la responsabilité professionnelle sans une fonction de leadership disciplinaire.\n\n• Vous avez de solides compétences en communication et gestion des intervenants et aimez travailler avec des domaines spécialisés, des spécialistes en TI et des partenaires externes.\n\n• Vous communiquez très bien en allemand et en anglais, tant verbalement que par écrit.\n\n## Avantages\n\n• Un environnement de travail multiculturel avec la possibilité de façonner un futur qui mérite d'être vécu\n\n• Technologies de pointe et lieu de travail contemporain dans une entreprise durable\n\n• Une entreprise qui promeut le talent et la formation de ses employés\n\n• La sécurité d'un groupe en bonne santé financière et à base large ayant de solides racines en Suisse\n\n• Modèles de travail flexibles avec jusqu'à 40% de bureau à domicile\n\n• Excellente assurance voyage pour vous et ceux qui vivent dans le même ménage\n\n• Une sélection passionnante de bénéfices:\n\n• 5 semaines de vacances (6 semaines à partir de 50 ans) et 9 jours de pont payés\n\n• un fonds de pension interne avec une très bonne couverture et 3 niveaux de cotisation\n\n• de nombreux rabais sur les fournisseurs connus de produits et services\n\nPourquoi nos employés aiment travailler pour nous, ils vous disent eux-mêmes dans la vidéo suivante: https://youtu.be/wtuhlIfjJq8.\n\n## Quel est le processus de demande à Implenia?\n\nÀ Implenia, vous pouvez vous attendre à un processus de demande simple et transparent:\n\n• Demande en ligne avec CV\n\n• Appel personnel initial par téléphone, numériquement ou sur place\n\n• Deuxième réunion et phase d ' offre\n\n## Ce qui est important pour nous\n\nChez Implenia, nous apprécions et vivons la diversité. Notre processus de recrutement est donc axé sur la promotion de la diversité, de l'égalité et de l'inclusion.\n\n## À propos d'Implenia\n\nEn tant que premier fournisseur suisse de services immobiliers et de construction, Implenia développe, réalise et gère des espaces de vie, des environnements de travail et des infrastructures pour les générations futures en Suisse et en Allemagne. Implenia propose également des projets de tunnel et d'infrastructures connexes sur d'autres marchés. La société combine le savoir-faire d'unités hautement qualifiées de conseil, de développement, de planification et d'exécution sous un même toit en un fournisseur intégré de services de construction et d'immobilier de premier plan. Basée à Opfikon près de Zurich, Implenia emploie plus de 8 000 personnes (ETP) en Europe et a réalisé un chiffre d'affaires de 3,5 milliards de CHF en 2025. Plus d'informations sur implenia.com.\n\n*Nous demandons aux recruteurs de ne pas soumettre de CV non sollicités. Toutes les présentations ne sont pas considérées et ne constituent pas une obligation."
       },
       "location": "Glattpark (Opfikon)",
@@ -1364,7 +1364,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Expert-Logistics-&-Sales-%28mwd%29%2C-Opfikon%2C-80-100/14278-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:03.695Z",
+      "crawledAt": "2026-12-21T10:45:32.084Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1383,18 +1383,17 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.implenia.com/job/Senior-Expert-Logistics-&-Sales-%28mwd%29%2C-Opfikon%2C-80-100/14278-de_DE",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "needsRetranslation": true,
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-expert-logistics-sales-m-w-d-opfikon-80-100-implenia-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "senior-expert-logistics-sales-m-w-d-opfikon-80-100-implenia-ch"
         ]
       },
-      "previousSlugs": [
-        "senior-expert-logistics-sales-m-w-d-opfikon-80-100-implenia-ch"
-      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-16T23:11:40.922Z",
       "salaryMin": 117000,
       "salaryMax": 180000,
       "salarySource": "estimated",
@@ -1409,9 +1408,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T21:48:03.695Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:40.922Z"
+      "validThrough": "2027-03-17T10:45:32.084Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-7803783c62eb",
@@ -1444,7 +1442,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Technischer-Leiterin-%28mwd%29%2C-Z%C3%BCrich%2C-80/14078-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:03.472Z",
+      "crawledAt": "2026-12-21T10:45:31.901Z",
       "addressLocality": "Zürich (Masch",
       "postalCode": "8005",
       "streetAddress": "Maschinenstrasse 11",
@@ -1487,7 +1485,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:48:03.472Z",
+      "validThrough": "2027-02-11T10:45:31.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1521,7 +1519,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Immobilienbewirtschaftung-%28mwd%29%2C-Zug%2C-70-100/13437-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:03.322Z",
+      "crawledAt": "2026-12-21T10:45:31.739Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "streetAddress": "Feldpark 3",
@@ -1567,7 +1565,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T21:48:03.322Z",
+      "validThrough": "2027-02-15T10:45:31.739Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1601,7 +1599,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Contact-Center-Transformation-%28mwd%29%2C-Winterthur%2C-80-100/14165-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:03.184Z",
+      "crawledAt": "2026-12-21T10:45:31.580Z",
       "addressLocality": "Winterthur (Roter Turm)",
       "postalCode": "8400",
       "streetAddress": "Theaterstrasse 17",
@@ -1654,7 +1652,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:48:03.184Z",
+      "validThrough": "2027-02-22T10:45:31.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1688,7 +1686,7 @@
       "url": "https://jobs.implenia.com/job/Customer-Consultant-Bewirtschaftung-%28mwd%29%2C-Winterthur%2C-60-100/12689-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:02.926Z",
+      "crawledAt": "2026-12-21T10:45:31.414Z",
       "addressLocality": "Winterthur (Roter Turm)",
       "postalCode": "8400",
       "streetAddress": "Theaterstrasse 17",
@@ -1731,7 +1729,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:48:02.926Z",
+      "validThrough": "2027-01-20T10:45:31.414Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1765,7 +1763,7 @@
       "url": "https://jobs.implenia.com/job/Head-BIM-Digital-Construction-ICE-%28wmd%29/14126-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:02.809Z",
+      "crawledAt": "2026-12-21T10:45:31.137Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1808,7 +1806,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T21:48:02.809Z",
+      "validThrough": "2027-03-17T10:45:31.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1842,7 +1840,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Baumanagement-%28mwd%29%2C-Basel%2C-80-100/14100-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:02.645Z",
+      "crawledAt": "2026-12-21T10:45:31.250Z",
       "addressLocality": "Olten",
       "postalCode": "4600",
       "streetAddress": "Olten",
@@ -1891,7 +1889,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:48:02.645Z",
+      "validThrough": "2027-02-19T10:45:31.250Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1925,7 +1923,7 @@
       "url": "https://jobs.implenia.com/job/Standortleiter-Wohnimmobilien-%28mwd%29%2C-Luzern%2C-80-100/14254-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:02.500Z",
+      "crawledAt": "2026-12-21T10:45:30.870Z",
       "addressLocality": "Zihlmattweg 46 Postfach-6002 Luzern",
       "postalCode": "6003",
       "streetAddress": "Zihlmattweg 46 Postfach-6002 Luzern",
@@ -1974,7 +1972,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:48:02.500Z",
+      "validThrough": "2027-03-17T10:45:30.870Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2008,7 +2006,7 @@
       "url": "https://jobs.implenia.com/job/Real-Estate-Site-Manager-%28mwd%29%2C-Zentralschweiz%2C-80-100/14038-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:02.337Z",
+      "crawledAt": "2026-12-21T10:45:30.706Z",
       "addressLocality": "Lucerna",
       "postalCode": "6010",
       "streetAddress": "Lucerna",
@@ -2051,7 +2049,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:48:02.337Z",
+      "validThrough": "2027-02-17T10:45:30.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2085,7 +2083,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Geologe-%28wmd%29/14257-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:02.220Z",
+      "crawledAt": "2026-12-21T10:45:30.182Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -2134,7 +2132,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T21:48:02.220Z",
+      "validThrough": "2027-03-17T10:45:30.182Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2168,7 +2166,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Rohbau%2C-Ausbau-und-Architektur-Data-Center/13774-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:02.063Z",
+      "crawledAt": "2026-12-21T10:45:30.594Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -2211,7 +2209,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:48:02.063Z",
+      "validThrough": "2027-01-20T10:45:30.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2297,7 +2295,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:48:01.988Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T10:45:34.802Z"
     },
     {
       "id": "implenia-7c216af37dd1",
@@ -2330,7 +2330,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Immobilienbewirtschaftung-mit-Vermietungsaufgaben-%28mwd%29%2C-Baden%2C-50/14060-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:01.753Z",
+      "crawledAt": "2026-12-21T10:45:29.991Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Badstrasse 4",
@@ -2379,7 +2379,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-12T21:48:01.753Z",
+      "validThrough": "2027-02-12T10:45:29.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2413,7 +2413,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-CMSM-%28mwd%29%2C-Bern%2C-80-100/14202-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:01.498Z",
+      "crawledAt": "2026-12-21T10:45:29.685Z",
       "addressLocality": "Laupenstrasse 19 Postfach-3001 Bern",
       "postalCode": "3004",
       "streetAddress": "Laupenstrasse 19 Postfach-3001 Bern",
@@ -2462,7 +2462,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:48:01.498Z",
+      "validThrough": "2027-03-03T10:45:29.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2496,7 +2496,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbewirtschafter-%28mwd%29%2C-Wallisellen%2C-80-100/14169-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:01.253Z",
+      "crawledAt": "2026-12-21T10:45:29.531Z",
       "addressLocality": "Wallisellen",
       "postalCode": "8304",
       "streetAddress": "Industriestrasse 43",
@@ -2545,7 +2545,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T21:48:01.253Z",
+      "validThrough": "2027-02-23T10:45:29.531Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2579,7 +2579,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbewirtschafter-%28mwd%29%2C-Baden%2C-80-100/14066-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:01.007Z",
+      "crawledAt": "2026-12-21T10:45:29.236Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Badstrasse 4",
@@ -2622,7 +2622,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-12T21:48:01.007Z",
+      "validThrough": "2027-02-12T10:45:29.236Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2718,7 +2718,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:48:00.766Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T10:45:34.802Z"
     },
     {
       "id": "implenia-69a8937f3d84",
@@ -2795,7 +2797,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:48:00.633Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T10:45:34.802Z"
     },
     {
       "id": "implenia-369fb23a9876",
@@ -2828,7 +2832,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Projektleiterin-Spezialtiefbau%2C-80-100/11845-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:00.555Z",
+      "crawledAt": "2026-12-21T10:45:29.050Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2890,7 +2894,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:48:00.555Z",
+      "validThrough": "2027-01-20T10:45:29.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2924,7 +2928,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Umbau%2C-Opfikon/10421-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:00.375Z",
+      "crawledAt": "2026-12-21T10:45:28.979Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2970,7 +2974,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:48:00.375Z",
+      "validThrough": "2027-03-03T10:45:28.979Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3004,7 +3008,7 @@
       "url": "https://jobs.implenia.com/job/Juniorprojektleiter-Elektro-%28mwd%29%2C-Gisikon%2C-80-100/13043-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:00.293Z",
+      "crawledAt": "2026-12-21T10:45:28.901Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "An der Reuss 5",
@@ -3052,7 +3056,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:48:00.293Z",
+      "validThrough": "2027-01-20T10:45:28.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3086,7 +3090,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Elektroplanung-%28mwd%29%2C-Gisikon-Opfikon-Bern%29/13041-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:00.142Z",
+      "crawledAt": "2026-12-21T10:45:28.740Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3137,7 +3141,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:48:00.142Z",
+      "validThrough": "2027-01-20T10:45:28.740Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3171,7 +3175,7 @@
       "url": "https://jobs.implenia.com/job/Sicherheitsw%C3%A4rter-Sicherheitschef/12496-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:48:00.085Z",
+      "crawledAt": "2026-12-21T10:45:28.673Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -3222,7 +3226,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:48:00.085Z",
+      "validThrough": "2027-01-20T10:45:28.673Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3256,7 +3260,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Project-Manager-Data-Center-%28mfd%29%2C-Opfikon%2C-80-100/14180-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:48:00.014Z",
+      "crawledAt": "2026-12-21T10:45:28.443Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3305,7 +3309,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:48:00.014Z",
+      "validThrough": "2027-03-03T10:45:28.443Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3339,7 +3343,7 @@
       "url": "https://jobs.implenia.com/job/HSE-Specialist-%28wmd%29-100%2C-Opfikon-St_-Gallen/14227-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:59.926Z",
+      "crawledAt": "2026-12-21T10:45:27.873Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3385,7 +3389,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T21:47:59.926Z",
+      "validThrough": "2027-03-17T10:45:27.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3419,7 +3423,7 @@
       "url": "https://jobs.implenia.com/job/IT-Business-Partner-%28mwd%29%2C-Opfikon%2C-80-100/13797-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:59.847Z",
+      "crawledAt": "2026-12-21T10:45:28.377Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3462,7 +3466,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:47:59.847Z",
+      "validThrough": "2027-01-28T10:45:28.377Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3496,7 +3500,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-im-Infrastrukturbereich-%28wmd%29/12818-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:59.698Z",
+      "crawledAt": "2026-12-21T10:45:28.609Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3539,7 +3543,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:47:59.698Z",
+      "validThrough": "2027-03-17T10:45:28.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3573,7 +3577,7 @@
       "url": "https://jobs.implenia.com/job/Payroll-Generalist-%28mwd%29-60%2C-Opfikon/14199-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:59.619Z",
+      "crawledAt": "2026-12-21T10:45:28.305Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3616,7 +3620,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T21:47:59.619Z",
+      "validThrough": "2027-03-17T10:45:28.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3650,7 +3654,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Elektrotechnik-%28wmd%29/13245-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:59.476Z",
+      "crawledAt": "2026-12-21T10:45:27.954Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3693,7 +3697,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:47:59.476Z",
+      "validThrough": "2027-01-20T10:45:27.954Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3727,7 +3731,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Angebotsentwicklung-GUTU-%28wmd%29%2C-80-100%2C-Luzern/14191-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:59.394Z",
+      "crawledAt": "2026-12-21T10:45:28.156Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3778,7 +3782,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:47:59.394Z",
+      "validThrough": "2027-03-08T10:45:28.156Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3812,7 +3816,7 @@
       "url": "https://jobs.implenia.com/job/BaukostenplanerBau%C3%B6konom-%28wmd%29%2C-Umbau%2C-80-100%2C-Opfikon/14144-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:59.229Z",
+      "crawledAt": "2026-12-21T10:45:23.865Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3861,7 +3865,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:47:59.229Z",
+      "validThrough": "2027-03-04T10:45:23.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3895,7 +3899,7 @@
       "url": "https://jobs.implenia.com/job/G%C3%A9rant-d'immeubles-commerciaux-%28hfx%29%2C-Gen%C3%A8ve%2C-80-100/13849-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T21:47:59.068Z",
+      "crawledAt": "2026-12-21T10:45:25.629Z",
       "addressLocality": "Genève",
       "postalCode": "1201",
       "streetAddress": "Avenue Louis-Aubert 20",
@@ -3950,7 +3954,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:47:59.068Z",
+      "validThrough": "2027-01-20T10:45:25.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3984,7 +3988,7 @@
       "url": "https://jobs.implenia.com/job/Zimmermann-EFZ%2C-Feinarbeiten-Montage-Service%2C-80-100/12022-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:58.773Z",
+      "crawledAt": "2026-12-21T10:45:27.590Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -4027,7 +4031,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:47:58.773Z",
+      "validThrough": "2027-01-20T10:45:27.590Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4061,7 +4065,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-%28mwd%29%2C-Gisikon%2C-80-100/12487-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:58.704Z",
+      "crawledAt": "2026-12-21T10:45:27.525Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -4104,7 +4108,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:47:58.704Z",
+      "validThrough": "2027-01-20T10:45:27.525Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4138,7 +4142,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Neubau-GUTU%2C-Gisikon/12703-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:58.547Z",
+      "crawledAt": "2026-12-21T10:45:27.372Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -4186,7 +4190,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:47:58.547Z",
+      "validThrough": "2027-03-04T10:45:27.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4220,7 +4224,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Neubau-GUTU%2C-Gisikon/12695-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:58.476Z",
+      "crawledAt": "2026-12-21T10:45:27.217Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -4270,7 +4274,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:47:58.476Z",
+      "validThrough": "2027-03-03T10:45:27.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4304,7 +4308,7 @@
       "url": "https://jobs.implenia.com/job/Vorarbeiter-Holzbau-%28mwd%29%2C-80-100/12920-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:58.324Z",
+      "crawledAt": "2026-12-21T10:45:27.037Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -4361,7 +4365,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:47:58.324Z",
+      "validThrough": "2027-01-20T10:45:27.037Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4395,7 +4399,7 @@
       "url": "https://jobs.implenia.com/job/Polier-Holzbau-%28mwd%29%2C-80-100/12918-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:58.169Z",
+      "crawledAt": "2026-12-21T10:45:26.875Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -4438,7 +4442,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:47:58.169Z",
+      "validThrough": "2027-01-20T10:45:26.875Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4472,7 +4476,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Neubau-Gisikon-%28wmd%29/13684-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:58.087Z",
+      "crawledAt": "2026-12-21T10:45:26.724Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -4515,7 +4519,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:47:58.087Z",
+      "validThrough": "2027-01-20T10:45:26.724Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4549,7 +4553,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Heizung-%28mwd%29%2C-Gisikon%2C-80-100/10333-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:58.010Z",
+      "crawledAt": "2026-12-21T10:45:26.528Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "An der Reuss 5",
@@ -4594,7 +4598,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:47:58.010Z",
+      "validThrough": "2027-01-20T10:45:26.528Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4628,7 +4632,7 @@
       "url": "https://jobs.implenia.com/job/Kalkulator-Holzbau%2C-%28mwd%29%2C-80-100/12872-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:57.843Z",
+      "crawledAt": "2026-12-21T10:45:26.454Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -4675,7 +4679,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:47:57.843Z",
+      "validThrough": "2027-01-20T10:45:26.454Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4709,7 +4713,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Baumeister-Luzern-%28wmd%29/12839-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:57.770Z",
+      "crawledAt": "2026-12-21T10:45:26.278Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -4754,7 +4758,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:47:57.770Z",
+      "validThrough": "2027-01-20T10:45:26.278Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4788,7 +4792,7 @@
       "url": "https://jobs.implenia.com/job/Projektassistenz-GUTU-%28wmd%29%2C-Gisikon%2C-80-100/14101-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:57.613Z",
+      "crawledAt": "2026-12-21T10:45:26.128Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -4831,7 +4835,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T21:47:57.613Z",
+      "validThrough": "2027-02-12T10:45:26.128Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4865,7 +4869,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Holzbau%2C-%28mwd%29%2C-80-100/10512-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:57.448Z",
+      "crawledAt": "2026-12-21T10:45:26.063Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -4912,7 +4916,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:47:57.448Z",
+      "validThrough": "2027-01-20T10:45:26.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4946,7 +4950,7 @@
       "url": "https://jobs.implenia.com/job/Zimmermann-EFZ-%28mwd%29%2C-80-100/13057-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:47:57.247Z",
+      "crawledAt": "2026-12-21T10:45:25.921Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -4996,7 +5000,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:47:57.247Z",
+      "validThrough": "2027-01-20T10:45:25.921Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5030,7 +5034,7 @@
       "url": "https://jobs.implenia.com/job/Maschineningenieur-%28wmd%29/13248-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:25.431Z",
+      "crawledAt": "2026-12-21T10:45:33.137Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5073,10 +5077,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:58:25.431Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T21:48:05.742Z"
+      "validThrough": "2027-03-17T10:45:33.137Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-bb465b15a6c8",
@@ -5109,7 +5111,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Fachspezialist-Bauphysik-&-Akustik-%28mwd%29%2C-Opfikon%2C-80-100/12967-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:25.226Z",
+      "crawledAt": "2026-12-21T10:45:32.923Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5158,10 +5160,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:58:25.226Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T21:48:05.742Z"
+      "validThrough": "2027-01-20T10:45:32.923Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-4d41ff39ddbd",
@@ -5358,7 +5358,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Kommerzielle-Immobilien-%28mwd%29%2C-Basel-%28St%C3%BCcki-Park%29%2C-60/14151-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:23.203Z",
+      "crawledAt": "2026-12-21T10:45:30.376Z",
       "addressLocality": "Basilea Città",
       "postalCode": "4057",
       "streetAddress": "Basilea Città",
@@ -5388,24 +5388,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-03T09:24:03.529Z",
-      "salaryMin": 37200,
-      "salaryMax": 56400,
-      "salarySource": "reported",
+      "salaryMin": 51300,
+      "salaryMax": 77700,
+      "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 37200,
-          "maxValue": 56400,
+          "minValue": 51300,
+          "maxValue": 77700,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:58:23.203Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T21:48:05.742Z"
+      "validThrough": "2027-03-03T10:45:30.376Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-e7040dc80a10",
@@ -5438,7 +5436,7 @@
       "url": "https://jobs.implenia.com/job/Health-and-Safety-Manager-Data-Center-%28mwd%29%2C-Opfikon%2C-100/14064-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T22:58:20.849Z",
+      "crawledAt": "2026-12-21T10:45:25.000Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5484,10 +5482,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:58:20.849Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T21:48:05.742Z"
+      "validThrough": "2027-03-03T10:45:25.000Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-0837b16de240",
@@ -5520,7 +5516,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Sanit%C3%A4r-%28mwd%29%2C-Opfikon%2C-100/13680-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:20.785Z",
+      "crawledAt": "2026-12-21T10:45:24.832Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5565,10 +5561,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T22:58:20.785Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T21:48:05.742Z"
+      "validThrough": "2027-01-20T10:45:24.832Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-6b906ce1c464",
@@ -5601,7 +5595,7 @@
       "url": "https://jobs.implenia.com/job/Polier-im-Lehrger%C3%BCst-und-Br%C3%BCckenbau-100-%28wm%29/12585-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:20.717Z",
+      "crawledAt": "2026-12-21T10:45:24.770Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5658,10 +5652,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T22:58:20.717Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T21:48:05.742Z"
+      "validThrough": "2027-01-20T10:45:24.770Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-244cbaab6797",
@@ -5694,7 +5686,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Bauphysik-&-Nachhaltigkeit-%28mwd%29/13800-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:20.567Z",
+      "crawledAt": "2026-12-21T10:45:24.590Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5739,10 +5731,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T22:58:20.567Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T21:48:05.742Z"
+      "validThrough": "2027-01-20T10:45:24.590Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-6f24131d849a",
@@ -5775,7 +5765,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Cost-Manager-Data-Center-%28mwd%29%2C-Opfikon%2C-80-100/13859-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:20.430Z",
+      "crawledAt": "2026-12-21T10:45:24.504Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5832,10 +5822,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T22:58:20.430Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T21:48:05.742Z"
+      "validThrough": "2027-01-20T10:45:24.504Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-29af41f9fd97",
@@ -5868,7 +5856,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Project-Risk-&-Value-Manager-Hochbau-%28mwd%29%2C-Opfikon%2C-80-100/13794-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:19.522Z",
+      "crawledAt": "2026-12-21T10:45:24.444Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5922,10 +5910,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:58:19.522Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T21:48:05.742Z"
+      "validThrough": "2027-03-05T10:45:24.444Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-9c044da1068d",
@@ -5958,7 +5944,7 @@
       "url": "https://jobs.implenia.com/job/%28Senior%29-Legal-Counsel-%28mwd%29%2C-Opfikon%2C-80-100/13724-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:19.377Z",
+      "crawledAt": "2026-12-21T10:45:24.336Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -6009,10 +5995,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:58:19.377Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T21:48:05.742Z"
+      "validThrough": "2027-01-29T10:45:24.336Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-63806d318f4f",
@@ -6045,7 +6029,7 @@
       "url": "https://jobs.implenia.com/job/Polier-Schadstoffsanierung-%28wmd%29/12756-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:19.237Z",
+      "crawledAt": "2026-12-21T10:45:24.258Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -6125,10 +6109,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T22:58:19.237Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T21:48:05.742Z"
+      "validThrough": "2027-01-20T10:45:24.258Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-51c0319ddba8",
@@ -6161,7 +6143,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Baumeister%2C-Opfikon/13901-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:19.106Z",
+      "crawledAt": "2026-12-21T10:45:24.182Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -6213,10 +6195,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:58:19.106Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T21:48:05.742Z"
+      "validThrough": "2027-03-03T10:45:24.182Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-6585a21897b2",
@@ -6249,7 +6229,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-%28wmd%29-Neubau%2C-Opfikon/13900-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:58:19.039Z",
+      "crawledAt": "2026-12-21T10:45:24.018Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -6297,10 +6277,334 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:58:19.039Z",
+      "validThrough": "2027-03-03T10:45:24.018Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "implenia-8c30bab3763b",
+      "slug": "bauleiter-umbau-m-w-d-zurich-implenia-glattpark-opfikon",
+      "slugByLocale": {
+        "de": "bauleiter-umbau-w-m-d-zurich-implenia-ch",
+        "it": "bauleiter-umbau-m-w-d-zurich-implenia-glattpark-opfikon",
+        "en": "construction-manager-conversion-m-f-d-zurich-implenia-glattpark-opfikon",
+        "fr": "directeur-de-construction-conversion-h-f-d-zurich-implenia-glattpark-opfikon"
+      },
+      "company": "Implenia",
+      "companyKey": "implenia",
+      "companyDomain": "implenia.com",
+      "title": "Bauleiter (w/m/d) Umbau, Opfikon",
+      "titleByLocale": {
+        "de": "Bauleiter (w/m/d) Umbau, Opfikon",
+        "it": "Bauleiter (w/m/d) Umbau, Opfikon",
+        "en": "Bauleiter (w/m/d) Umbau, Opfikon",
+        "fr": "Bauleiter (w/m/d) Umbau, Opfikon"
+      },
+      "description": "Für unsere Abteilung Modernisierung in der Region Zürich suchen wir dich als engagierten Bauleiter (w/m/d). Dein Einsatzort wird die Region Zürich sein.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Bauleiter (w/m/d) Umbau, Opfikon?\n\n• Du führst und koordinierst Umbauprojekte von der Ausschreibung bis zur Inbetriebnahme unter Berücksichtigung von Sicherheits-, Termin-, Qualitäts- und Kostenvorgaben\n\n• Du bist die Drehscheibe vor Ort und erste Ansprechperson für Subunternehmer, Lieferanten, Planer und Behörden\n\n• Du nimmst die Rolle als Ansprechperson für Bauherren, Geschäftspartner und Mieter wahr\n\n• Du pflegst eine offene und respektvolle Kommunikationskultur\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Bauleiter (w/m/d) Umbau, Opfikon?\n\n• Abgeschlossene Ausbildung im Bauhauptgewerbe mit Weiterbildung zum/zur Bauleiter/in, Techniker/in TS oder einer vergleichbaren Qualifikation\n\n• Mehrjährige Erfahrung in der Bauleitung von Umbauprojekten, idealerweise im Umgang mit denkmalgeschützten oder schützenswerten Objekten\n\n• Fundierte Baufachkenntnisse sowie sichere Anwendung von Terminplanungssoftware, vorzugsweise Elcosoft Powerproject\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift sowie ausgeprägte Kommunikations- und Sozialkompetenz\n\n• Unternehmerische, zielorientierte und durchsetzungsstarke Persönlichkeit mit hoher Eigeninitiative, Belastbarkeit und Freude an der Zusammenarbeit in interdisziplinären Teams\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+      "descriptionByLocale": {
+        "de": "Für unsere Abteilung Modernisierung in der Region Zürich suchen wir dich als engagierten Bauleiter (w/m/d). Dein Einsatzort wird die Region Zürich sein.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Bauleiter (w/m/d) Umbau, Opfikon?\n\n• Du führst und koordinierst Umbauprojekte von der Ausschreibung bis zur Inbetriebnahme unter Berücksichtigung von Sicherheits-, Termin-, Qualitäts- und Kostenvorgaben\n\n• Du bist die Drehscheibe vor Ort und erste Ansprechperson für Subunternehmer, Lieferanten, Planer und Behörden\n\n• Du nimmst die Rolle als Ansprechperson für Bauherren, Geschäftspartner und Mieter wahr\n\n• Du pflegst eine offene und respektvolle Kommunikationskultur\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Bauleiter (w/m/d) Umbau, Opfikon?\n\n• Abgeschlossene Ausbildung im Bauhauptgewerbe mit Weiterbildung zum/zur Bauleiter/in, Techniker/in TS oder einer vergleichbaren Qualifikation\n\n• Mehrjährige Erfahrung in der Bauleitung von Umbauprojekten, idealerweise im Umgang mit denkmalgeschützten oder schützenswerten Objekten\n\n• Fundierte Baufachkenntnisse sowie sichere Anwendung von Terminplanungssoftware, vorzugsweise Elcosoft Powerproject\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift sowie ausgeprägte Kommunikations- und Sozialkompetenz\n\n• Unternehmerische, zielorientierte und durchsetzungsstarke Persönlichkeit mit hoher Eigeninitiative, Belastbarkeit und Freude an der Zusammenarbeit in interdisziplinären Teams\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "it": "Für unsere Abteilung Modernisierung in der Region Zürich suchen wir dich als engagierten Bauleiter (w/m/d). Dein Einsatzort wird die Region Zürich sein.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Bauleiter (w/m/d) Umbau, Opfikon?\n\n• Du führst und koordinierst Umbauprojekte von der Ausschreibung bis zur Inbetriebnahme unter Berücksichtigung von Sicherheits-, Termin-, Qualitäts- und Kostenvorgaben\n\n• Du bist die Drehscheibe vor Ort und erste Ansprechperson für Subunternehmer, Lieferanten, Planer und Behörden\n\n• Du nimmst die Rolle als Ansprechperson für Bauherren, Geschäftspartner und Mieter wahr\n\n• Du pflegst eine offene und respektvolle Kommunikationskultur\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Bauleiter (w/m/d) Umbau, Opfikon?\n\n• Abgeschlossene Ausbildung im Bauhauptgewerbe mit Weiterbildung zum/zur Bauleiter/in, Techniker/in TS oder einer vergleichbaren Qualifikation\n\n• Mehrjährige Erfahrung in der Bauleitung von Umbauprojekten, idealerweise im Umgang mit denkmalgeschützten oder schützenswerten Objekten\n\n• Fundierte Baufachkenntnisse sowie sichere Anwendung von Terminplanungssoftware, vorzugsweise Elcosoft Powerproject\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift sowie ausgeprägte Kommunikations- und Sozialkompetenz\n\n• Unternehmerische, zielorientierte und durchsetzungsstarke Persönlichkeit mit hoher Eigeninitiative, Belastbarkeit und Freude an der Zusammenarbeit in interdisziplinären Teams\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "en": "Für unsere Abteilung Modernisierung in der Region Zürich suchen wir dich als engagierten Bauleiter (w/m/d). Dein Einsatzort wird die Region Zürich sein.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Bauleiter (w/m/d) Umbau, Opfikon?\n\n• Du führst und koordinierst Umbauprojekte von der Ausschreibung bis zur Inbetriebnahme unter Berücksichtigung von Sicherheits-, Termin-, Qualitäts- und Kostenvorgaben\n\n• Du bist die Drehscheibe vor Ort und erste Ansprechperson für Subunternehmer, Lieferanten, Planer und Behörden\n\n• Du nimmst die Rolle als Ansprechperson für Bauherren, Geschäftspartner und Mieter wahr\n\n• Du pflegst eine offene und respektvolle Kommunikationskultur\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Bauleiter (w/m/d) Umbau, Opfikon?\n\n• Abgeschlossene Ausbildung im Bauhauptgewerbe mit Weiterbildung zum/zur Bauleiter/in, Techniker/in TS oder einer vergleichbaren Qualifikation\n\n• Mehrjährige Erfahrung in der Bauleitung von Umbauprojekten, idealerweise im Umgang mit denkmalgeschützten oder schützenswerten Objekten\n\n• Fundierte Baufachkenntnisse sowie sichere Anwendung von Terminplanungssoftware, vorzugsweise Elcosoft Powerproject\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift sowie ausgeprägte Kommunikations- und Sozialkompetenz\n\n• Unternehmerische, zielorientierte und durchsetzungsstarke Persönlichkeit mit hoher Eigeninitiative, Belastbarkeit und Freude an der Zusammenarbeit in interdisziplinären Teams\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "fr": "Für unsere Abteilung Modernisierung in der Region Zürich suchen wir dich als engagierten Bauleiter (w/m/d). Dein Einsatzort wird die Region Zürich sein.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Bauleiter (w/m/d) Umbau, Opfikon?\n\n• Du führst und koordinierst Umbauprojekte von der Ausschreibung bis zur Inbetriebnahme unter Berücksichtigung von Sicherheits-, Termin-, Qualitäts- und Kostenvorgaben\n\n• Du bist die Drehscheibe vor Ort und erste Ansprechperson für Subunternehmer, Lieferanten, Planer und Behörden\n\n• Du nimmst die Rolle als Ansprechperson für Bauherren, Geschäftspartner und Mieter wahr\n\n• Du pflegst eine offene und respektvolle Kommunikationskultur\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Bauleiter (w/m/d) Umbau, Opfikon?\n\n• Abgeschlossene Ausbildung im Bauhauptgewerbe mit Weiterbildung zum/zur Bauleiter/in, Techniker/in TS oder einer vergleichbaren Qualifikation\n\n• Mehrjährige Erfahrung in der Bauleitung von Umbauprojekten, idealerweise im Umgang mit denkmalgeschützten oder schützenswerten Objekten\n\n• Fundierte Baufachkenntnisse sowie sichere Anwendung von Terminplanungssoftware, vorzugsweise Elcosoft Powerproject\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift sowie ausgeprägte Kommunikations- und Sozialkompetenz\n\n• Unternehmerische, zielorientierte und durchsetzungsstarke Persönlichkeit mit hoher Eigeninitiative, Belastbarkeit und Freude an der Zusammenarbeit in interdisziplinären Teams\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar."
+      },
+      "location": "Glattpark (Opfikon)",
+      "canton": "ZH",
+      "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Umbau%2C-Opfikon/13438-de_DE",
+      "source": "Implenia Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-21T10:45:25.515Z",
+      "addressLocality": "Glattpark (Opfikon)",
+      "postalCode": "8152",
+      "streetAddress": "Thurgauerstrasse 101A",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Construction & Construction Services (civil engineering, building construction, real estate)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Umbau%2C-Opfikon/13438-de_DE",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "bauleiter-w-m-d-umbau-opfikon-implenia-ch"
+        ],
+        "de": [
+          "bauleiter-w-m-d-umbau-opfikon-implenia-ch"
+        ]
+      },
+      "previousSlugs": [
+        "bauleiter-w-m-d-umbau-opfikon-implenia-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-03T10:45:25.515Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T21:48:05.742Z"
+      "firstSeenAt": "2026-12-03T09:24:01.014Z"
+    },
+    {
+      "id": "implenia-d32edd3dd16c",
+      "slug": "studente-di-lavoro-compliance-fiscale-m-f-d-opfikon-60-implenia-glattpark-opfikon",
+      "slugByLocale": {
+        "de": "werkstudent-tax-compliance-m-w-d-opfikon-60-implenia-ch",
+        "it": "studente-di-lavoro-compliance-fiscale-m-f-d-opfikon-60-implenia-glattpark-opfikon",
+        "en": "working-student-tax-compliance-m-f-d-opfikon-60-implenia-glattpark-opfikon",
+        "fr": "etudiant-en-formation-conformite-fiscale-h-f-d-opfikon-60-implenia-glattpark-opfikon"
+      },
+      "company": "Implenia",
+      "companyKey": "implenia",
+      "companyDomain": "implenia.com",
+      "title": "Werkstudent Tax Compliance (m/w/d), Opfikon, 60%",
+      "titleByLocale": {
+        "de": "Werkstudent Tax Compliance (m/w/d), Opfikon, 60%",
+        "it": "Werkstudent Tax Compliance (m/w/d), Opfikon, 60%",
+        "en": "Werkstudent Tax Compliance (m/w/d), Opfikon, 60%",
+        "fr": "Werkstudent Tax Compliance (m/w/d), Opfikon, 60%"
+      },
+      "description": "Für unser Tax Team in Opfikon Zürich in suchen wir per 1. Januar 2027 einen engagierten Werkstudenten (w/m/d) im Bereich Tax Compliance 60%. Möchtest du während deines Studiums wertvolle Praxiserfahrung sammeln und Einblicke in spannende steuerliche Fragestellungen erhalten? In unserem dynamischen Team übernimmst du früh Verantwortung, arbeitest eng mit erfahrenen Fachpersonen zusammen und unterstützt uns aktiv im Tagesgeschäft sowie in abwechslungsreichen Projekten.\n\n## Aufgaben\n\nBearbeitung des Workflows\n\n• Prüfen von Veranlagungen und Steuerrechnungen inkl. Kontierung\n\n• Fristenverwaltung\n\n• Unterstützung bei Korrespondenz mit Steuerämtern und internen Ansprechpartner\n\nSteuerklärungen und Jahresabschluss\n\n• Mitarbeit / Vorbereitung von Steuererklärungen (für Gewinn- und Kapitalsteuer, Grundstückgewinnsteuer etc.)\n\n• Unterstützung bei steuerlichen Arbeiten im Rahmen des Jahresabschlusses\n\n## Anforderungen\n\nQualifikationen\n\n• Immatrikulierter Student im Bereich Wirtschaft, Finanzen oder einem vergleichbaren Studiengang\n\n• Interesse am Bereich Steuern\n\n• Fibu- und SAP-Kenntnisse oder Bereitschaft, diese zu erlernen\n\n• Französischkenntnisse von Vorteil\n\nPersönliche Fähigkeiten\n\n• Z uverlässige, strukturierte und eigenständige Arbeitsweise\n\n• Rasche Auffassungsgabe\n\n• Gute Kommunikationsfähigkeiten und Teamgeist\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n...\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+      "descriptionByLocale": {
+        "de": "Für unser Tax Team in Opfikon Zürich in suchen wir per 1. Januar 2027 einen engagierten Werkstudenten (w/m/d) im Bereich Tax Compliance 60%. Möchtest du während deines Studiums wertvolle Praxiserfahrung sammeln und Einblicke in spannende steuerliche Fragestellungen erhalten? In unserem dynamischen Team übernimmst du früh Verantwortung, arbeitest eng mit erfahrenen Fachpersonen zusammen und unterstützt uns aktiv im Tagesgeschäft sowie in abwechslungsreichen Projekten.\n\n## Aufgaben\n\nBearbeitung des Workflows\n\n• Prüfen von Veranlagungen und Steuerrechnungen inkl. Kontierung\n\n• Fristenverwaltung\n\n• Unterstützung bei Korrespondenz mit Steuerämtern und internen Ansprechpartner\n\nSteuerklärungen und Jahresabschluss\n\n• Mitarbeit / Vorbereitung von Steuererklärungen (für Gewinn- und Kapitalsteuer, Grundstückgewinnsteuer etc.)\n\n• Unterstützung bei steuerlichen Arbeiten im Rahmen des Jahresabschlusses\n\n## Anforderungen\n\nQualifikationen\n\n• Immatrikulierter Student im Bereich Wirtschaft, Finanzen oder einem vergleichbaren Studiengang\n\n• Interesse am Bereich Steuern\n\n• Fibu- und SAP-Kenntnisse oder Bereitschaft, diese zu erlernen\n\n• Französischkenntnisse von Vorteil\n\nPersönliche Fähigkeiten\n\n• Z uverlässige, strukturierte und eigenständige Arbeitsweise\n\n• Rasche Auffassungsgabe\n\n• Gute Kommunikationsfähigkeiten und Teamgeist\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n...\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "it": "Für unser Tax Team in Opfikon Zürich in suchen wir per 1. Januar 2027 einen engagierten Werkstudenten (w/m/d) im Bereich Tax Compliance 60%. Möchtest du während deines Studiums wertvolle Praxiserfahrung sammeln und Einblicke in spannende steuerliche Fragestellungen erhalten? In unserem dynamischen Team übernimmst du früh Verantwortung, arbeitest eng mit erfahrenen Fachpersonen zusammen und unterstützt uns aktiv im Tagesgeschäft sowie in abwechslungsreichen Projekten.\n\n## Aufgaben\n\nBearbeitung des Workflows\n\n• Prüfen von Veranlagungen und Steuerrechnungen inkl. Kontierung\n\n• Fristenverwaltung\n\n• Unterstützung bei Korrespondenz mit Steuerämtern und internen Ansprechpartner\n\nSteuerklärungen und Jahresabschluss\n\n• Mitarbeit / Vorbereitung von Steuererklärungen (für Gewinn- und Kapitalsteuer, Grundstückgewinnsteuer etc.)\n\n• Unterstützung bei steuerlichen Arbeiten im Rahmen des Jahresabschlusses\n\n## Anforderungen\n\nQualifikationen\n\n• Immatrikulierter Student im Bereich Wirtschaft, Finanzen oder einem vergleichbaren Studiengang\n\n• Interesse am Bereich Steuern\n\n• Fibu- und SAP-Kenntnisse oder Bereitschaft, diese zu erlernen\n\n• Französischkenntnisse von Vorteil\n\nPersönliche Fähigkeiten\n\n• Z uverlässige, strukturierte und eigenständige Arbeitsweise\n\n• Rasche Auffassungsgabe\n\n• Gute Kommunikationsfähigkeiten und Teamgeist\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n...\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "en": "Für unser Tax Team in Opfikon Zürich in suchen wir per 1. Januar 2027 einen engagierten Werkstudenten (w/m/d) im Bereich Tax Compliance 60%. Möchtest du während deines Studiums wertvolle Praxiserfahrung sammeln und Einblicke in spannende steuerliche Fragestellungen erhalten? In unserem dynamischen Team übernimmst du früh Verantwortung, arbeitest eng mit erfahrenen Fachpersonen zusammen und unterstützt uns aktiv im Tagesgeschäft sowie in abwechslungsreichen Projekten.\n\n## Aufgaben\n\nBearbeitung des Workflows\n\n• Prüfen von Veranlagungen und Steuerrechnungen inkl. Kontierung\n\n• Fristenverwaltung\n\n• Unterstützung bei Korrespondenz mit Steuerämtern und internen Ansprechpartner\n\nSteuerklärungen und Jahresabschluss\n\n• Mitarbeit / Vorbereitung von Steuererklärungen (für Gewinn- und Kapitalsteuer, Grundstückgewinnsteuer etc.)\n\n• Unterstützung bei steuerlichen Arbeiten im Rahmen des Jahresabschlusses\n\n## Anforderungen\n\nQualifikationen\n\n• Immatrikulierter Student im Bereich Wirtschaft, Finanzen oder einem vergleichbaren Studiengang\n\n• Interesse am Bereich Steuern\n\n• Fibu- und SAP-Kenntnisse oder Bereitschaft, diese zu erlernen\n\n• Französischkenntnisse von Vorteil\n\nPersönliche Fähigkeiten\n\n• Z uverlässige, strukturierte und eigenständige Arbeitsweise\n\n• Rasche Auffassungsgabe\n\n• Gute Kommunikationsfähigkeiten und Teamgeist\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n...\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "fr": "Für unser Tax Team in Opfikon Zürich in suchen wir per 1. Januar 2027 einen engagierten Werkstudenten (w/m/d) im Bereich Tax Compliance 60%. Möchtest du während deines Studiums wertvolle Praxiserfahrung sammeln und Einblicke in spannende steuerliche Fragestellungen erhalten? In unserem dynamischen Team übernimmst du früh Verantwortung, arbeitest eng mit erfahrenen Fachpersonen zusammen und unterstützt uns aktiv im Tagesgeschäft sowie in abwechslungsreichen Projekten.\n\n## Aufgaben\n\nBearbeitung des Workflows\n\n• Prüfen von Veranlagungen und Steuerrechnungen inkl. Kontierung\n\n• Fristenverwaltung\n\n• Unterstützung bei Korrespondenz mit Steuerämtern und internen Ansprechpartner\n\nSteuerklärungen und Jahresabschluss\n\n• Mitarbeit / Vorbereitung von Steuererklärungen (für Gewinn- und Kapitalsteuer, Grundstückgewinnsteuer etc.)\n\n• Unterstützung bei steuerlichen Arbeiten im Rahmen des Jahresabschlusses\n\n## Anforderungen\n\nQualifikationen\n\n• Immatrikulierter Student im Bereich Wirtschaft, Finanzen oder einem vergleichbaren Studiengang\n\n• Interesse am Bereich Steuern\n\n• Fibu- und SAP-Kenntnisse oder Bereitschaft, diese zu erlernen\n\n• Französischkenntnisse von Vorteil\n\nPersönliche Fähigkeiten\n\n• Z uverlässige, strukturierte und eigenständige Arbeitsweise\n\n• Rasche Auffassungsgabe\n\n• Gute Kommunikationsfähigkeiten und Teamgeist\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n...\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar."
+      },
+      "location": "Glattpark (Opfikon)",
+      "canton": "ZH",
+      "url": "https://jobs.implenia.com/job/Werkstudent-Tax-Compliance-%28mwd%29%2C-Opfikon%2C-60/14013-de_DE",
+      "source": "Implenia Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-21T10:45:25.435Z",
+      "addressLocality": "Glattpark (Opfikon)",
+      "postalCode": "8152",
+      "streetAddress": "Thurgauerstrasse 101A",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Finanza",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Construction & Construction Services (civil engineering, building construction, real estate)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.implenia.com/job/Werkstudent-Tax-Compliance-%28mwd%29%2C-Opfikon%2C-60/14013-de_DE",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "werkstudent-tax-compliance-m-w-d-opfikon-60-implenia-ch"
+        ]
+      },
+      "previousSlugs": [
+        "werkstudent-tax-compliance-m-w-d-opfikon-60-implenia-ch"
+      ],
+      "salaryMin": 67800,
+      "salaryMax": 119100,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 67800,
+          "maxValue": 119100,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-28T10:45:25.435Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-30T09:49:13.715Z"
+    },
+    {
+      "id": "implenia-cd4f44579927",
+      "slug": "project-manager-gu-tu-progetti-speciali-m-f-d-implenia-glattpark-opfikon",
+      "slugByLocale": {
+        "de": "projekleiter-gu-tu-spezialprojekte-w-m-d-implenia-ch",
+        "it": "project-manager-gu-tu-progetti-speciali-m-f-d-implenia-glattpark-opfikon",
+        "en": "project-manager-gu-tu-special-projects-m-f-d-implenia-glattpark-opfikon",
+        "fr": "gestionnaire-de-projet-gu-tu-projets-speciaux-h-f-d-implenia-glattpark-opfikon"
+      },
+      "company": "Implenia",
+      "companyKey": "implenia",
+      "companyDomain": "implenia.com",
+      "title": "Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon",
+      "titleByLocale": {
+        "de": "Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon",
+        "it": "Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon",
+        "en": "Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon",
+        "fr": "Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon"
+      },
+      "description": "Für unsere Region Zürich, der Einheit «Neubau - Spezialprojekte» innerhalb Division «Buildings» suchen wir Verstärkung in der Projektleitung . Dein Arbeitsort wird unser Hauptsitz «Connect» in Opfikon sein.\n\nIn unserer Einheit Neubau Spezialprojekte realisieren wir anspruchsvolle Industrie- und Grossbauprojekte in der Region Zürich. Die Projekte bewegen sich in einem komplexen Umfeld mit hohen technischen Anforderungen, anspruchsvollen Bewilligungsverfahren und vielfältigen Schnittstellen zu Behörden, Planern und Bauherrschaften.\n\nBringst du Erfahrung in der Leitung von Neubauprojekten mit und begeisterst dich für anspruchsvolle Industrie- und Spezialbauprojekte? Dann freuen wir uns auf deine Bewerbung.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon?\n\n• Verantwortung für die wirtschaftliche Zielerreichung von Neubauprojekten in der Region Zürich – vom Start der Ausführung bis zur schlüsselfertigen Übergabe – unter Einhaltung von Qualität, Terminen und Kosten\n\n• Eigenverantwortliche operative Projektführung unter Berücksichtigung aller sicherheitstechnischen, terminlichen und qualitativen Vorgaben\n\n• Aktive Führung von Subunternehmern, Lieferanten und Fachplanern\n\n• Führung des Ausführungsteams, zusammengesetzt aus Bauleitern und weiteren Spezialisten\n\n• Hauptansprechpartner für Bauherren, Geschäftspartner und Behörden inkl. Sicherstellung einer transparenten Kommunikation und lückenlosen Dokumentation\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon?\n\n• Abgeschlossene technische Grundausbildung mit Weiterbildung im Bau- oder Projektmanagement (z. B. Techniker:in HF, Bauleiter:in, Projektleiter:in) oder abgeschlossenes Studium in Architektur, Bauingenieurwesen oder einer vergleichbaren Fachrichtung (FH/ETH/Universität)\n\n• Fundierte Praxiserfahrung in der Bauleitung sowie 2 bis 5 Jahre Erfahrung in der Führung und Steuerung anspruchsvoller Neubauprojekte im TU-/GU- oder Baumanagementumfeld\n\n• Unternehmerisches Denken, Durchsetzungsstärke und ausgeprägte Sozialkompetenz\n\n• Erfahrung als Generalunternehmer, vorzugsweise in internationalem Umfeld\n\n• Sehr gute Deutsch- und Englischkenntnisse in Wort und Schrift\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+      "descriptionByLocale": {
+        "de": "Für unsere Region Zürich, der Einheit «Neubau - Spezialprojekte» innerhalb Division «Buildings» suchen wir Verstärkung in der Projektleitung . Dein Arbeitsort wird unser Hauptsitz «Connect» in Opfikon sein.\n\nIn unserer Einheit Neubau Spezialprojekte realisieren wir anspruchsvolle Industrie- und Grossbauprojekte in der Region Zürich. Die Projekte bewegen sich in einem komplexen Umfeld mit hohen technischen Anforderungen, anspruchsvollen Bewilligungsverfahren und vielfältigen Schnittstellen zu Behörden, Planern und Bauherrschaften.\n\nBringst du Erfahrung in der Leitung von Neubauprojekten mit und begeisterst dich für anspruchsvolle Industrie- und Spezialbauprojekte? Dann freuen wir uns auf deine Bewerbung.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon?\n\n• Verantwortung für die wirtschaftliche Zielerreichung von Neubauprojekten in der Region Zürich – vom Start der Ausführung bis zur schlüsselfertigen Übergabe – unter Einhaltung von Qualität, Terminen und Kosten\n\n• Eigenverantwortliche operative Projektführung unter Berücksichtigung aller sicherheitstechnischen, terminlichen und qualitativen Vorgaben\n\n• Aktive Führung von Subunternehmern, Lieferanten und Fachplanern\n\n• Führung des Ausführungsteams, zusammengesetzt aus Bauleitern und weiteren Spezialisten\n\n• Hauptansprechpartner für Bauherren, Geschäftspartner und Behörden inkl. Sicherstellung einer transparenten Kommunikation und lückenlosen Dokumentation\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon?\n\n• Abgeschlossene technische Grundausbildung mit Weiterbildung im Bau- oder Projektmanagement (z. B. Techniker:in HF, Bauleiter:in, Projektleiter:in) oder abgeschlossenes Studium in Architektur, Bauingenieurwesen oder einer vergleichbaren Fachrichtung (FH/ETH/Universität)\n\n• Fundierte Praxiserfahrung in der Bauleitung sowie 2 bis 5 Jahre Erfahrung in der Führung und Steuerung anspruchsvoller Neubauprojekte im TU-/GU- oder Baumanagementumfeld\n\n• Unternehmerisches Denken, Durchsetzungsstärke und ausgeprägte Sozialkompetenz\n\n• Erfahrung als Generalunternehmer, vorzugsweise in internationalem Umfeld\n\n• Sehr gute Deutsch- und Englischkenntnisse in Wort und Schrift\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "it": "Für unsere Region Zürich, der Einheit «Neubau - Spezialprojekte» innerhalb Division «Buildings» suchen wir Verstärkung in der Projektleitung . Dein Arbeitsort wird unser Hauptsitz «Connect» in Opfikon sein.\n\nIn unserer Einheit Neubau Spezialprojekte realisieren wir anspruchsvolle Industrie- und Grossbauprojekte in der Region Zürich. Die Projekte bewegen sich in einem komplexen Umfeld mit hohen technischen Anforderungen, anspruchsvollen Bewilligungsverfahren und vielfältigen Schnittstellen zu Behörden, Planern und Bauherrschaften.\n\nBringst du Erfahrung in der Leitung von Neubauprojekten mit und begeisterst dich für anspruchsvolle Industrie- und Spezialbauprojekte? Dann freuen wir uns auf deine Bewerbung.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon?\n\n• Verantwortung für die wirtschaftliche Zielerreichung von Neubauprojekten in der Region Zürich – vom Start der Ausführung bis zur schlüsselfertigen Übergabe – unter Einhaltung von Qualität, Terminen und Kosten\n\n• Eigenverantwortliche operative Projektführung unter Berücksichtigung aller sicherheitstechnischen, terminlichen und qualitativen Vorgaben\n\n• Aktive Führung von Subunternehmern, Lieferanten und Fachplanern\n\n• Führung des Ausführungsteams, zusammengesetzt aus Bauleitern und weiteren Spezialisten\n\n• Hauptansprechpartner für Bauherren, Geschäftspartner und Behörden inkl. Sicherstellung einer transparenten Kommunikation und lückenlosen Dokumentation\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon?\n\n• Abgeschlossene technische Grundausbildung mit Weiterbildung im Bau- oder Projektmanagement (z. B. Techniker:in HF, Bauleiter:in, Projektleiter:in) oder abgeschlossenes Studium in Architektur, Bauingenieurwesen oder einer vergleichbaren Fachrichtung (FH/ETH/Universität)\n\n• Fundierte Praxiserfahrung in der Bauleitung sowie 2 bis 5 Jahre Erfahrung in der Führung und Steuerung anspruchsvoller Neubauprojekte im TU-/GU- oder Baumanagementumfeld\n\n• Unternehmerisches Denken, Durchsetzungsstärke und ausgeprägte Sozialkompetenz\n\n• Erfahrung als Generalunternehmer, vorzugsweise in internationalem Umfeld\n\n• Sehr gute Deutsch- und Englischkenntnisse in Wort und Schrift\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "en": "Für unsere Region Zürich, der Einheit «Neubau - Spezialprojekte» innerhalb Division «Buildings» suchen wir Verstärkung in der Projektleitung . Dein Arbeitsort wird unser Hauptsitz «Connect» in Opfikon sein.\n\nIn unserer Einheit Neubau Spezialprojekte realisieren wir anspruchsvolle Industrie- und Grossbauprojekte in der Region Zürich. Die Projekte bewegen sich in einem komplexen Umfeld mit hohen technischen Anforderungen, anspruchsvollen Bewilligungsverfahren und vielfältigen Schnittstellen zu Behörden, Planern und Bauherrschaften.\n\nBringst du Erfahrung in der Leitung von Neubauprojekten mit und begeisterst dich für anspruchsvolle Industrie- und Spezialbauprojekte? Dann freuen wir uns auf deine Bewerbung.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon?\n\n• Verantwortung für die wirtschaftliche Zielerreichung von Neubauprojekten in der Region Zürich – vom Start der Ausführung bis zur schlüsselfertigen Übergabe – unter Einhaltung von Qualität, Terminen und Kosten\n\n• Eigenverantwortliche operative Projektführung unter Berücksichtigung aller sicherheitstechnischen, terminlichen und qualitativen Vorgaben\n\n• Aktive Führung von Subunternehmern, Lieferanten und Fachplanern\n\n• Führung des Ausführungsteams, zusammengesetzt aus Bauleitern und weiteren Spezialisten\n\n• Hauptansprechpartner für Bauherren, Geschäftspartner und Behörden inkl. Sicherstellung einer transparenten Kommunikation und lückenlosen Dokumentation\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon?\n\n• Abgeschlossene technische Grundausbildung mit Weiterbildung im Bau- oder Projektmanagement (z. B. Techniker:in HF, Bauleiter:in, Projektleiter:in) oder abgeschlossenes Studium in Architektur, Bauingenieurwesen oder einer vergleichbaren Fachrichtung (FH/ETH/Universität)\n\n• Fundierte Praxiserfahrung in der Bauleitung sowie 2 bis 5 Jahre Erfahrung in der Führung und Steuerung anspruchsvoller Neubauprojekte im TU-/GU- oder Baumanagementumfeld\n\n• Unternehmerisches Denken, Durchsetzungsstärke und ausgeprägte Sozialkompetenz\n\n• Erfahrung als Generalunternehmer, vorzugsweise in internationalem Umfeld\n\n• Sehr gute Deutsch- und Englischkenntnisse in Wort und Schrift\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "fr": "Für unsere Region Zürich, der Einheit «Neubau - Spezialprojekte» innerhalb Division «Buildings» suchen wir Verstärkung in der Projektleitung . Dein Arbeitsort wird unser Hauptsitz «Connect» in Opfikon sein.\n\nIn unserer Einheit Neubau Spezialprojekte realisieren wir anspruchsvolle Industrie- und Grossbauprojekte in der Region Zürich. Die Projekte bewegen sich in einem komplexen Umfeld mit hohen technischen Anforderungen, anspruchsvollen Bewilligungsverfahren und vielfältigen Schnittstellen zu Behörden, Planern und Bauherrschaften.\n\nBringst du Erfahrung in der Leitung von Neubauprojekten mit und begeisterst dich für anspruchsvolle Industrie- und Spezialbauprojekte? Dann freuen wir uns auf deine Bewerbung.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon?\n\n• Verantwortung für die wirtschaftliche Zielerreichung von Neubauprojekten in der Region Zürich – vom Start der Ausführung bis zur schlüsselfertigen Übergabe – unter Einhaltung von Qualität, Terminen und Kosten\n\n• Eigenverantwortliche operative Projektführung unter Berücksichtigung aller sicherheitstechnischen, terminlichen und qualitativen Vorgaben\n\n• Aktive Führung von Subunternehmern, Lieferanten und Fachplanern\n\n• Führung des Ausführungsteams, zusammengesetzt aus Bauleitern und weiteren Spezialisten\n\n• Hauptansprechpartner für Bauherren, Geschäftspartner und Behörden inkl. Sicherstellung einer transparenten Kommunikation und lückenlosen Dokumentation\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Projektleiter (w/m/d) GU/TU Spezialprojekte, Opfikon?\n\n• Abgeschlossene technische Grundausbildung mit Weiterbildung im Bau- oder Projektmanagement (z. B. Techniker:in HF, Bauleiter:in, Projektleiter:in) oder abgeschlossenes Studium in Architektur, Bauingenieurwesen oder einer vergleichbaren Fachrichtung (FH/ETH/Universität)\n\n• Fundierte Praxiserfahrung in der Bauleitung sowie 2 bis 5 Jahre Erfahrung in der Führung und Steuerung anspruchsvoller Neubauprojekte im TU-/GU- oder Baumanagementumfeld\n\n• Unternehmerisches Denken, Durchsetzungsstärke und ausgeprägte Sozialkompetenz\n\n• Erfahrung als Generalunternehmer, vorzugsweise in internationalem Umfeld\n\n• Sehr gute Deutsch- und Englischkenntnisse in Wort und Schrift\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar."
+      },
+      "location": "Glattpark (Opfikon)",
+      "canton": "ZH",
+      "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-GUTU-Spezialprojekte%2C-Opfikon/13876-de_DE",
+      "source": "Implenia Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-21T10:45:25.288Z",
+      "addressLocality": "Glattpark (Opfikon)",
+      "postalCode": "8152",
+      "streetAddress": "Thurgauerstrasse 101A",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Construction & Construction Services (civil engineering, building construction, real estate)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-GUTU-Spezialprojekte%2C-Opfikon/13876-de_DE",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "projektleiter-w-m-d-gu-tu-spezialprojekte-opfikon-implenia-ch"
+        ],
+        "de": [
+          "projektleiter-w-m-d-gu-tu-spezialprojekte-opfikon-implenia-ch"
+        ]
+      },
+      "previousSlugs": [
+        "projektleiter-w-m-d-gu-tu-spezialprojekte-opfikon-implenia-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-03T10:45:25.288Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-03T09:23:59.083Z"
+    },
+    {
+      "id": "implenia-8e19b606e044",
+      "slug": "responsabile-di-progetto-lehrgerustbau-e-bruckenbau-80-100-implenia-glattpark-opfikon",
+      "slugByLocale": {
+        "de": "projektleiter-in-lehrgerustbau-und-bruckenbau-80-100-implenia-ch",
+        "it": "responsabile-di-progetto-lehrgerustbau-e-bruckenbau-80-100-implenia-glattpark-opfikon",
+        "en": "project-manager-lehrgerustbau-und-bruckenbau-80-100-implenia-glattpark-opfikon",
+        "fr": "chef-de-projet-lehrgerustbau-und-bruckenbau-80-100-implenia-glattpark-opfikon"
+      },
+      "company": "Implenia",
+      "companyKey": "implenia",
+      "companyDomain": "implenia.com",
+      "title": "Projektleiter:in Lehrgerüstbau und Brückenbau, 80% - 100%",
+      "titleByLocale": {
+        "de": "Projektleiter:in Lehrgerüstbau und Brückenbau, 80% - 100%",
+        "it": "Responsabile di progetto Lehrgerüstbau e Brückenbau, 80% - 100%",
+        "en": "Project Manager Lehrgerüstbau und Brückenbau, 80% - 100%",
+        "fr": "Chef de projet Lehrgerüstbau und Brückenbau, 80% - 100%"
+      },
+      "description": "Als führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen und beschäftigt europaweit rund 9‘000 Mitarbeitende. Weitere Informationen unter implenia.com .\n\nFür unseren Brückenbau im Special Competence Team suchen wir einen engagierten Projektleiter Lehrgerüstbau und Brückenbau (m/w/d). Ihr Anstellungsort ist unser Hauptsitz in Opfikon.\n\n## Das bewegst du\n\n• Selbstständige Offertbearbeitung von Lehrgerüstofferten und Akquisition von Lehrgerüstaufträgen\n\n• Projektleitung in der Arbeitsvorbereitung und Ausführung von Lehrgerüstarbeiten oder Hilfsbrücken\n\n• Schnittstellenplanung und Koordination verschiedener Gewerken, Subunternehmern und Projektbeteiligten\n\n• Durchsetzung Arbeitssicherheit und Qualitätsmanagement\n\n• Verantwortung für Profit + Lost der eigenen Projekte\n\n• Ressourcen- und Einsatzplanung mit Sicherstellung der Termine\n\n• Personalführung (Bauführer, Poliere & GWP) auf Projekten\n\n• Zusammenarbeit mit den lokalen Partnern, Subunternehmern, Lieferanten, Planern und Behörden\n\n• Kompetenter Ansprechpartner für Bauherren und Geschäftspartner und Mitarbeiter\n\n• Nachtragsmanagement, selbstständige Ausarbeitung und Durchsetzung von Nachtragsofferten\n\n• Überwachung des Vertragsmanagements\n\n• Finanzielles und technisches Projektcontrolling\n\n## Deshalb gelingt es dir\n\n• Abgeschlossene bautechnische Ausbildung (Bauingenieur, Baumeister, Bauführer)\n\n• Erfahrung in der Planung und Ausführung im Lehrgerüstbau\n\n• Grundverständnis in Statik und Stahlbau\n\n• Umfassende Kenntnisse im Bauhauptgewerbe als Projektleiter / Bauführer\n\n• Grossprojekterfahrung und Referenzen im Infrastrukturbau\n\n• Führungserfahrung und ausgeprägte Sozialkompetenz\n\n• Verhandlungsgeschick mit kommerziellem Fokus\n\n• Teamspirit\n\n• Kundennähe und kundenorientiertes Denken mit starkem Praxisbezug\n\n• Analytische und kommunikative Fähigkeiten, Zahlenflair und vernetztes Denken und Handeln\n\n• Hohes Verantwortungsbewusstsein, selbstständige Arbeitsweise und Belastbarkeit\n\n• Sehr gute Kenntnisse in MS Office, MS Project, Thilos von Vorteil, Branchensoftware wie Ababau / Baubit / SORBA / SAP\n\n## Das bieten wir dir\n\n• Modernes, innovatives, nachhaltiges und junges Arbeitsumfeld\n\n• Einsatz von modernen Technologien\n\n• Unterstützung der Mitarbeiterentwicklung, Förderung von Weiterbildungen\n\n• Flexible Arbeitszeiten\n\n• Implenia-Benefits , darunter (um nur einige zu nennen):\n\n• Implenia Vorsorge : Eine unternehmenseigene Pensionskasse mit sehr gutem Deckungsgrad und drei wählbaren Beitragsstufen\n\n• 5 Wochen Ferien plus vorgeholte Brückentage\n\n• zahlreiche Benefits und Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8\n\nKönnte dich diese Stelle interessieren? Wenn ja, bewirb dich noch heute über dieses Inserat! Wir freuen uns darauf, dich kennenzulernen.\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+      "descriptionByLocale": {
+        "de": "Als führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen und beschäftigt europaweit rund 9‘000 Mitarbeitende. Weitere Informationen unter implenia.com .\n\nFür unseren Brückenbau im Special Competence Team suchen wir einen engagierten Projektleiter Lehrgerüstbau und Brückenbau (m/w/d). Ihr Anstellungsort ist unser Hauptsitz in Opfikon.\n\n## Das bewegst du\n\n• Selbstständige Offertbearbeitung von Lehrgerüstofferten und Akquisition von Lehrgerüstaufträgen\n\n• Projektleitung in der Arbeitsvorbereitung und Ausführung von Lehrgerüstarbeiten oder Hilfsbrücken\n\n• Schnittstellenplanung und Koordination verschiedener Gewerken, Subunternehmern und Projektbeteiligten\n\n• Durchsetzung Arbeitssicherheit und Qualitätsmanagement\n\n• Verantwortung für Profit + Lost der eigenen Projekte\n\n• Ressourcen- und Einsatzplanung mit Sicherstellung der Termine\n\n• Personalführung (Bauführer, Poliere & GWP) auf Projekten\n\n• Zusammenarbeit mit den lokalen Partnern, Subunternehmern, Lieferanten, Planern und Behörden\n\n• Kompetenter Ansprechpartner für Bauherren und Geschäftspartner und Mitarbeiter\n\n• Nachtragsmanagement, selbstständige Ausarbeitung und Durchsetzung von Nachtragsofferten\n\n• Überwachung des Vertragsmanagements\n\n• Finanzielles und technisches Projektcontrolling\n\n## Deshalb gelingt es dir\n\n• Abgeschlossene bautechnische Ausbildung (Bauingenieur, Baumeister, Bauführer)\n\n• Erfahrung in der Planung und Ausführung im Lehrgerüstbau\n\n• Grundverständnis in Statik und Stahlbau\n\n• Umfassende Kenntnisse im Bauhauptgewerbe als Projektleiter / Bauführer\n\n• Grossprojekterfahrung und Referenzen im Infrastrukturbau\n\n• Führungserfahrung und ausgeprägte Sozialkompetenz\n\n• Verhandlungsgeschick mit kommerziellem Fokus\n\n• Teamspirit\n\n• Kundennähe und kundenorientiertes Denken mit starkem Praxisbezug\n\n• Analytische und kommunikative Fähigkeiten, Zahlenflair und vernetztes Denken und Handeln\n\n• Hohes Verantwortungsbewusstsein, selbstständige Arbeitsweise und Belastbarkeit\n\n• Sehr gute Kenntnisse in MS Office, MS Project, Thilos von Vorteil, Branchensoftware wie Ababau / Baubit / SORBA / SAP\n\n## Das bieten wir dir\n\n• Modernes, innovatives, nachhaltiges und junges Arbeitsumfeld\n\n• Einsatz von modernen Technologien\n\n• Unterstützung der Mitarbeiterentwicklung, Förderung von Weiterbildungen\n\n• Flexible Arbeitszeiten\n\n• Implenia-Benefits , darunter (um nur einige zu nennen):\n\n• Implenia Vorsorge : Eine unternehmenseigene Pensionskasse mit sehr gutem Deckungsgrad und drei wählbaren Beitragsstufen\n\n• 5 Wochen Ferien plus vorgeholte Brückentage\n\n• zahlreiche Benefits und Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8\n\nKönnte dich diese Stelle interessieren? Wenn ja, bewirb dich noch heute über dieses Inserat! Wir freuen uns darauf, dich kennenzulernen.\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "it": "Als führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen und beschäftigt europaweit rund 9‘000 Mitarbeitende. Weitere Informationen unter implenia.com .\n\nFür unseren Brückenbau im Special Competence Team suchen wir einen engagierten Projektleiter Lehrgerüstbau und Brückenbau (m/w/d). Ihr Anstellungsort ist unser Hauptsitz in Opfikon.\n\n## Das bewegst du\n\n• Selbstständige Offertbearbeitung von Lehrgerüstofferten und Akquisition von Lehrgerüstaufträgen\n\n• Projektleitung in der Arbeitsvorbereitung und Ausführung von Lehrgerüstarbeiten oder Hilfsbrücken\n\n• Schnittstellenplanung und Koordination verschiedener Gewerken, Subunternehmern und Projektbeteiligten\n\n• Durchsetzung Arbeitssicherheit und Qualitätsmanagement\n\n• Verantwortung für Profit + Lost der eigenen Projekte\n\n• Ressourcen- und Einsatzplanung mit Sicherstellung der Termine\n\n• Personalführung (Bauführer, Poliere & GWP) auf Projekten\n\n• Zusammenarbeit mit den lokalen Partnern, Subunternehmern, Lieferanten, Planern und Behörden\n\n• Kompetenter Ansprechpartner für Bauherren und Geschäftspartner und Mitarbeiter\n\n• Nachtragsmanagement, selbstständige Ausarbeitung und Durchsetzung von Nachtragsofferten\n\n• Überwachung des Vertragsmanagements\n\n• Finanzielles und technisches Projektcontrolling\n\n## Deshalb gelingt es dir\n\n• Abgeschlossene bautechnische Ausbildung (Bauingenieur, Baumeister, Bauführer)\n\n• Erfahrung in der Planung und Ausführung im Lehrgerüstbau\n\n• Grundverständnis in Statik und Stahlbau\n\n• Umfassende Kenntnisse im Bauhauptgewerbe als Projektleiter / Bauführer\n\n• Grossprojekterfahrung und Referenzen im Infrastrukturbau\n\n• Führungserfahrung und ausgeprägte Sozialkompetenz\n\n• Verhandlungsgeschick mit kommerziellem Fokus\n\n• Teamspirit\n\n• Kundennähe und kundenorientiertes Denken mit starkem Praxisbezug\n\n• Analytische und kommunikative Fähigkeiten, Zahlenflair und vernetztes Denken und Handeln\n\n• Hohes Verantwortungsbewusstsein, selbstständige Arbeitsweise und Belastbarkeit\n\n• Sehr gute Kenntnisse in MS Office, MS Project, Thilos von Vorteil, Branchensoftware wie Ababau / Baubit / SORBA / SAP\n\n## Das bieten wir dir\n\n• Modernes, innovatives, nachhaltiges und junges Arbeitsumfeld\n\n• Einsatz von modernen Technologien\n\n• Unterstützung der Mitarbeiterentwicklung, Förderung von Weiterbildungen\n\n• Flexible Arbeitszeiten\n\n• Implenia-Benefits , darunter (um nur einige zu nennen):\n\n• Implenia Vorsorge : Eine unternehmenseigene Pensionskasse mit sehr gutem Deckungsgrad und drei wählbaren Beitragsstufen\n\n• 5 Wochen Ferien plus vorgeholte Brückentage\n\n• zahlreiche Benefits und Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8\n\nKönnte dich diese Stelle interessieren? Wenn ja, bewirb dich noch heute über dieses Inserat! Wir freuen uns darauf, dich kennenzulernen.\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "en": "Als führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen und beschäftigt europaweit rund 9‘000 Mitarbeitende. Weitere Informationen unter implenia.com .\n\nFür unseren Brückenbau im Special Competence Team suchen wir einen engagierten Projektleiter Lehrgerüstbau und Brückenbau (m/w/d). Ihr Anstellungsort ist unser Hauptsitz in Opfikon.\n\n## Das bewegst du\n\n• Selbstständige Offertbearbeitung von Lehrgerüstofferten und Akquisition von Lehrgerüstaufträgen\n\n• Projektleitung in der Arbeitsvorbereitung und Ausführung von Lehrgerüstarbeiten oder Hilfsbrücken\n\n• Schnittstellenplanung und Koordination verschiedener Gewerken, Subunternehmern und Projektbeteiligten\n\n• Durchsetzung Arbeitssicherheit und Qualitätsmanagement\n\n• Verantwortung für Profit + Lost der eigenen Projekte\n\n• Ressourcen- und Einsatzplanung mit Sicherstellung der Termine\n\n• Personalführung (Bauführer, Poliere & GWP) auf Projekten\n\n• Zusammenarbeit mit den lokalen Partnern, Subunternehmern, Lieferanten, Planern und Behörden\n\n• Kompetenter Ansprechpartner für Bauherren und Geschäftspartner und Mitarbeiter\n\n• Nachtragsmanagement, selbstständige Ausarbeitung und Durchsetzung von Nachtragsofferten\n\n• Überwachung des Vertragsmanagements\n\n• Finanzielles und technisches Projektcontrolling\n\n## Deshalb gelingt es dir\n\n• Abgeschlossene bautechnische Ausbildung (Bauingenieur, Baumeister, Bauführer)\n\n• Erfahrung in der Planung und Ausführung im Lehrgerüstbau\n\n• Grundverständnis in Statik und Stahlbau\n\n• Umfassende Kenntnisse im Bauhauptgewerbe als Projektleiter / Bauführer\n\n• Grossprojekterfahrung und Referenzen im Infrastrukturbau\n\n• Führungserfahrung und ausgeprägte Sozialkompetenz\n\n• Verhandlungsgeschick mit kommerziellem Fokus\n\n• Teamspirit\n\n• Kundennähe und kundenorientiertes Denken mit starkem Praxisbezug\n\n• Analytische und kommunikative Fähigkeiten, Zahlenflair und vernetztes Denken und Handeln\n\n• Hohes Verantwortungsbewusstsein, selbstständige Arbeitsweise und Belastbarkeit\n\n• Sehr gute Kenntnisse in MS Office, MS Project, Thilos von Vorteil, Branchensoftware wie Ababau / Baubit / SORBA / SAP\n\n## Das bieten wir dir\n\n• Modernes, innovatives, nachhaltiges und junges Arbeitsumfeld\n\n• Einsatz von modernen Technologien\n\n• Unterstützung der Mitarbeiterentwicklung, Förderung von Weiterbildungen\n\n• Flexible Arbeitszeiten\n\n• Implenia-Benefits , darunter (um nur einige zu nennen):\n\n• Implenia Vorsorge : Eine unternehmenseigene Pensionskasse mit sehr gutem Deckungsgrad und drei wählbaren Beitragsstufen\n\n• 5 Wochen Ferien plus vorgeholte Brückentage\n\n• zahlreiche Benefits und Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8\n\nKönnte dich diese Stelle interessieren? Wenn ja, bewirb dich noch heute über dieses Inserat! Wir freuen uns darauf, dich kennenzulernen.\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "fr": "Als führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen und beschäftigt europaweit rund 9‘000 Mitarbeitende. Weitere Informationen unter implenia.com .\n\nFür unseren Brückenbau im Special Competence Team suchen wir einen engagierten Projektleiter Lehrgerüstbau und Brückenbau (m/w/d). Ihr Anstellungsort ist unser Hauptsitz in Opfikon.\n\n## Das bewegst du\n\n• Selbstständige Offertbearbeitung von Lehrgerüstofferten und Akquisition von Lehrgerüstaufträgen\n\n• Projektleitung in der Arbeitsvorbereitung und Ausführung von Lehrgerüstarbeiten oder Hilfsbrücken\n\n• Schnittstellenplanung und Koordination verschiedener Gewerken, Subunternehmern und Projektbeteiligten\n\n• Durchsetzung Arbeitssicherheit und Qualitätsmanagement\n\n• Verantwortung für Profit + Lost der eigenen Projekte\n\n• Ressourcen- und Einsatzplanung mit Sicherstellung der Termine\n\n• Personalführung (Bauführer, Poliere & GWP) auf Projekten\n\n• Zusammenarbeit mit den lokalen Partnern, Subunternehmern, Lieferanten, Planern und Behörden\n\n• Kompetenter Ansprechpartner für Bauherren und Geschäftspartner und Mitarbeiter\n\n• Nachtragsmanagement, selbstständige Ausarbeitung und Durchsetzung von Nachtragsofferten\n\n• Überwachung des Vertragsmanagements\n\n• Finanzielles und technisches Projektcontrolling\n\n## Deshalb gelingt es dir\n\n• Abgeschlossene bautechnische Ausbildung (Bauingenieur, Baumeister, Bauführer)\n\n• Erfahrung in der Planung und Ausführung im Lehrgerüstbau\n\n• Grundverständnis in Statik und Stahlbau\n\n• Umfassende Kenntnisse im Bauhauptgewerbe als Projektleiter / Bauführer\n\n• Grossprojekterfahrung und Referenzen im Infrastrukturbau\n\n• Führungserfahrung und ausgeprägte Sozialkompetenz\n\n• Verhandlungsgeschick mit kommerziellem Fokus\n\n• Teamspirit\n\n• Kundennähe und kundenorientiertes Denken mit starkem Praxisbezug\n\n• Analytische und kommunikative Fähigkeiten, Zahlenflair und vernetztes Denken und Handeln\n\n• Hohes Verantwortungsbewusstsein, selbstständige Arbeitsweise und Belastbarkeit\n\n• Sehr gute Kenntnisse in MS Office, MS Project, Thilos von Vorteil, Branchensoftware wie Ababau / Baubit / SORBA / SAP\n\n## Das bieten wir dir\n\n• Modernes, innovatives, nachhaltiges und junges Arbeitsumfeld\n\n• Einsatz von modernen Technologien\n\n• Unterstützung der Mitarbeiterentwicklung, Förderung von Weiterbildungen\n\n• Flexible Arbeitszeiten\n\n• Implenia-Benefits , darunter (um nur einige zu nennen):\n\n• Implenia Vorsorge : Eine unternehmenseigene Pensionskasse mit sehr gutem Deckungsgrad und drei wählbaren Beitragsstufen\n\n• 5 Wochen Ferien plus vorgeholte Brückentage\n\n• zahlreiche Benefits und Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8\n\nKönnte dich diese Stelle interessieren? Wenn ja, bewirb dich noch heute über dieses Inserat! Wir freuen uns darauf, dich kennenzulernen.\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar."
+      },
+      "location": "Glattpark (Opfikon)",
+      "canton": "ZH",
+      "url": "https://jobs.implenia.com/job/Projektleiterin-Lehrger%C3%BCstbau-und-Br%C3%BCckenbau%2C-80-100/12594-de_DE",
+      "source": "Implenia Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-21T10:45:25.141Z",
+      "addressLocality": "Glattpark (Opfikon)",
+      "postalCode": "8152",
+      "streetAddress": "Thurgauerstrasse 101A",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Construction & Construction Services (civil engineering, building construction, real estate)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.implenia.com/job/Projektleiterin-Lehrger%C3%BCstbau-und-Br%C3%BCckenbau%2C-80-100/12594-de_DE",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "projektleiter-in-lehrgerustbau-und-bruckenbau-80-100-implenia-ch"
+        ]
+      },
+      "previousSlugs": [
+        "projektleiter-in-lehrgerustbau-und-bruckenbau-80-100-implenia-ch"
+      ],
+      "salaryMin": 113500,
+      "salaryMax": 172000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 113500,
+          "maxValue": 172000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-20T10:45:25.141Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-02T11:29:53.224Z"
     }
   ]
 }

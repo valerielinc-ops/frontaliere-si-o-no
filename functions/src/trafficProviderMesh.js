@@ -242,6 +242,7 @@ export const TRAFFIC_PROVIDER_SPECS = Object.freeze({
     id: 'tomtom',
     key: 'tomtomApiKey',
     budgetScope: 'tomtom',
+    legacyBudgetReadOnly: true,
     quotas: Object.freeze({
       route: quotaOperation({
         limits: [quotaLimit({
@@ -601,12 +602,20 @@ export async function reserveTrafficProviderRequest(providerId, operation = 'rou
   return db.runTransaction(async (tx) => {
     const snapshots = [];
     for (const item of quotaRefs) snapshots.push({ ...item, snap: await tx.get(item.ref) });
-    const legacySnap = legacyIsSeparate ? await tx.get(legacyRef) : null;
+    // TomTom has separate allowances. The old combined total is only a
+    // conservative starting point for an operation without a current ledger.
+    const needsLegacySeed = snapshots.some(({ limit, snap }) => {
+      const data = snap.exists ? snap.data() : {};
+      return limit.period === legacyPeriodType && (data.period ?? data.month) !== periodKey(limit.period, now);
+    });
+    const legacySnap = legacyIsSeparate && (!spec.legacyBudgetReadOnly || needsLegacySeed)
+      ? await tx.get(legacyRef)
+      : null;
     const rateSnap = rateRef ? await tx.get(rateRef) : null;
     const legacyData = legacySnap?.exists ? legacySnap.data() : {};
     const legacyPeriod = providerPeriod(providerId, now);
     const legacyStoredPeriod = legacyData.period ?? legacyData.month;
-    const legacyDecision = legacyIsSeparate
+    const legacyDecision = legacyIsSeparate && !spec.legacyBudgetReadOnly
       ? computeProviderBudgetDecision({
         storedPeriod: legacyStoredPeriod,
         storedCount: legacyData.count,
@@ -635,7 +644,7 @@ export async function reserveTrafficProviderRequest(providerId, operation = 'rou
       // If the new document is current but malformed, computeProviderBudgetDecision
       // remains fail-closed instead of hiding corruption behind the fallback.
       const useLegacyState = !hasCurrentQuotaState
-        && legacyDecision
+        && legacySnap?.exists
         && legacyStoredPeriod === legacyPeriod
         && limit.period === legacyPeriodType;
       return {

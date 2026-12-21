@@ -1,25 +1,30 @@
 {
   "key": "hofweissbad",
   "label": "Resort Hof Weissbad",
-  "generatedAt": "2026-12-20T23:04:05.479Z",
+  "generatedAt": "2026-12-21T10:53:27.338Z",
   "total": 0,
-  "discovered": null,
-  "parsed": null,
-  "lastFetchOutcome": "exhausted_retry",
+  "discovered": 0,
+  "parsed": 0,
+  "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "retryable-http-response",
   "written": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
+  "durationMs": 977,
+  "avgDurationMs": 977,
+  "durationHistory": [
+    977
+  ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "earlyExit": true,
-  "exitCode": 0,
-  "codeCommit": "6a6f880b047f68b859830c616b9727783105c042"
+  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
 }

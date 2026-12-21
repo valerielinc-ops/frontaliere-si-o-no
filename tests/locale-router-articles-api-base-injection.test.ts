@@ -12,6 +12,7 @@ import { DEFAULT_ARTICLES_API_BASE } from '../scripts/lib/articles-api-default-b
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import * as router from '../infra/cloudflare-worker/locale-router.js';
+import { useAgentSearchMetaOff } from './helpers/agentSearchMetaOff';
 
 const {
   ARTICLES_API_BASE_INJECTION_ENABLED,
@@ -43,6 +44,8 @@ const html = (init: ResponseInit = {}) =>
     ...init,
   });
 const APEX = 'https://frontaliereticino.ch/articoli-ticino/x/';
+
+useAgentSearchMetaOff();
 
 afterEach(() => {
   calls.length = 0;

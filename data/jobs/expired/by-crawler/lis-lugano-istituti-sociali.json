@@ -30,7 +30,11 @@
     "expiredAt": "2026-12-20T09:25:07.721Z",
     "previousSlugs": [
       "capireparto",
-      "capo-reparto-lis-lugano-istituti-sociali-pregassona"
+      "capo-reparto-lis-lugano-istituti-sociali-pregassona",
+      "capireparto-lis-lugano-istituti-sociali-pregassona-845mpk",
+      "chapter-lis-lugano-istituti-sociali-pregassona",
+      "kapitel-lis-lugano-istituti-sociali-pregassona",
+      "capireparto-lis-lugano-istituti-sociali-lugano"
     ],
     "previousSlugsByLocale": {
       "en": [
@@ -245,7 +249,11 @@
       "kindergartner-lis-lugano-istituti-sociali-pregassona",
       "collaboratori-sanitari-lis-lugano-istituti-sociali-lugano",
       "healthcare-assistants-lis-lugano-istituti-sociali-pregassona",
-      "collaboratori-sanitari"
+      "collaboratori-sanitari",
+      "pflegehelfer-lis-lugano-istituti-sociali-pregassona",
+      "aides-soignants-lis-lugano-istituti-sociali-pregassona",
+      "pflegehelfer-lis-lugano-istituti-sociali-pregassona-d8181dc5",
+      "aides-soignants-lis-lugano-istituti-sociali-pregassona-9c093346"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -918,6 +926,44 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://lavoraconnoi.lugano-lis.ch/job/view-job.php?id=51-caposezione-risorse-umane-pregassona&language=it",
-    "firstSeenAt": "2026-11-27T09:23:15.074Z"
+    "firstSeenAt": "2026-11-27T09:23:15.074Z",
+    "previousSlugsByLocale": {
+      "it": [
+        "caposezione-risorse-umane-lis-lugano-istituti-sociali-pregassona"
+      ],
+      "en": [
+        "caposezione-risorse-umane-lis-lugano-istituti-sociali-pregassona-p5wmpu",
+        "caposezione-risorse-umane"
+      ],
+      "de": [
+        "caposezione-risorse-umane-lis-lugano-istituti-sociali-pregassona-p5wmpu",
+        "caposezione-risorse-umane"
+      ],
+      "fr": [
+        "caposezione-risorse-umane-lis-lugano-istituti-sociali-pregassona-p5wmpu",
+        "caposezione-risorse-umane"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "caposezione-risorse-umane-lis-lugano-istituti-sociali-pregassona": "TI"
+      },
+      "en": {
+        "caposezione-risorse-umane-lis-lugano-istituti-sociali-pregassona-p5wmpu": "TI",
+        "caposezione-risorse-umane": "TI"
+      },
+      "de": {
+        "caposezione-risorse-umane-lis-lugano-istituti-sociali-pregassona-p5wmpu": "TI",
+        "caposezione-risorse-umane": "TI"
+      },
+      "fr": {
+        "caposezione-risorse-umane-lis-lugano-istituti-sociali-pregassona-p5wmpu": "TI",
+        "caposezione-risorse-umane": "TI"
+      }
+    },
+    "previousSlugs": [
+      "caposezione-risorse-umane-lis-lugano-istituti-sociali-pregassona",
+      "caposezione-risorse-umane-lis-lugano-istituti-sociali-pregassona-p5wmpu"
+    ]
   }
 ]

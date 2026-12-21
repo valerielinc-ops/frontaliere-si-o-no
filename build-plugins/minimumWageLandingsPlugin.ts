@@ -196,6 +196,32 @@ interface MinWageCopy {
   readonly faqTitle: string;
 }
 
+const MINIMUM_WAGE_RULE: Record<MinWageLocale, string> = {
+  it: 'Di regola si applica il minimo più favorevole tra quelli applicabili. Verifica le eccezioni e le norme transitorie del cantone.',
+  en: 'As a rule, the more favourable applicable minimum governs. Check the canton’s exceptions and transitional rules.',
+  de: 'In der Regel gilt der günstigere der anwendbaren Mindestlöhne. Beachte die kantonalen Ausnahmen und Übergangsregeln.',
+  fr: 'En règle générale, le minimum applicable le plus favorable prévaut. Vérifie les exceptions et les dispositions transitoires du canton.',
+};
+
+const TICINO_TRANSITION: Record<MinWageLocale, { heading: string; text: string }> = {
+  it: {
+    heading: 'Ticino: CCL e CNL dal 1° gennaio 2027',
+    text: 'Con la modifica della LSM in vigore dal 1° gennaio 2027, il minimo legale ticinese prevale di regola sui minimi inferiori di CCL e CNL. Le tariffe inferiori dei CCL stipulati prima del 1° gennaio 2026 devono raggiungere il minimo legale entro il 31 dicembre 2029, fatte salve le deroghe concesse ai sensi dell’art. 8bis. I minimi dei CNL ex art. 360a CO già in vigore il 1° gennaio 2026 prevalgono fino alla scadenza della loro durata determinata.',
+  },
+  en: {
+    heading: 'Ticino: collective and standard employment contracts from 1 January 2027',
+    text: 'Under the amendment to the Ticino minimum wage law effective 1 January 2027, the statutory minimum generally takes precedence over lower rates in collective and standard employment contracts. Lower rates in collective agreements concluded before 1 January 2026 must reach the statutory minimum by 31 December 2029, subject to exemptions granted under Article 8bis. Minimums in standard employment contracts under Article 360a of the Swiss Code of Obligations that were in force on 1 January 2026 take precedence until the end of their fixed term.',
+  },
+  de: {
+    heading: 'Tessin: GAV und NAV ab 1. Januar 2027',
+    text: 'Mit der Gesetzesänderung ab 1. Januar 2027 geht der gesetzliche Tessiner Mindestlohn tieferen Ansätzen in Gesamt- und Normalarbeitsverträgen grundsätzlich vor. Tiefere Löhne in vor dem 1. Januar 2026 abgeschlossenen GAV müssen bis 31. Dezember 2029 den gesetzlichen Mindestlohn erreichen. Bewilligte Ausnahmen nach Art. 8bis bleiben vorbehalten. Mindestlöhne in NAV nach Art. 360a OR, die am 1. Januar 2026 in Kraft waren, gehen bis zum Ablauf ihrer befristeten Geltungsdauer vor.',
+  },
+  fr: {
+    heading: 'Tessin : CCT et CTT dès le 1er janvier 2027',
+    text: 'Dès l’entrée en vigueur de la modification de la loi le 1er janvier 2027, le minimum légal tessinois prévaut en principe sur les montants inférieurs des CCT et des CTT. Les minima inférieurs prévus par les CCT conclues avant le 1er janvier 2026 doivent atteindre le minimum légal d’ici au 31 décembre 2029, sous réserve des dérogations accordées au titre de l’art. 8bis. Les minima des CTT selon l’art. 360a CO en vigueur le 1er janvier 2026 prévalent jusqu’à la fin de leur durée déterminée.',
+  },
+};
+
 const COPY: Record<MinWageLocale, MinWageCopy> = {
   it: {
     breadcrumbHome: 'Home',
@@ -222,14 +248,14 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       lede: (top, y) =>
         `La Svizzera non ha un salario minimo nazionale: solo cinque cantoni lo prevedono per legge (il più alto è ${top}) e per il resto vale il minimo dei contratti collettivi. Ecco il quadro completo ${y} per i frontalieri.`,
       intro:
-        'A differenza dell’Italia e di molti Paesi europei, la Svizzera non ha un salario minimo legale federale. Il tema è regolato a due livelli: alcuni cantoni hanno introdotto per legge un salario minimo cantonale (dopo votazioni popolari), mentre in tutto il resto del Paese il minimo salariale deriva dai contratti collettivi di lavoro (CCL/GAV) di settore, spesso dichiarati di obbligatorietà generale. Per un frontaliere conta il valore in vigore nel luogo di lavoro: quando esistono sia un minimo cantonale sia un minimo da CCL, si applica quello più favorevole al lavoratore.',
-      tableTitle: (y) => `Salari minimi legali cantonali ${y}`,
+        `A differenza dell’Italia e di molti Paesi europei, la Svizzera non ha un salario minimo legale federale. Il tema è regolato a due livelli: alcuni cantoni hanno introdotto per legge un salario minimo cantonale (dopo votazioni popolari), mentre in tutto il resto del Paese il minimo salariale deriva dai contratti collettivi di lavoro (CCL/GAV) di settore, spesso dichiarati di obbligatorietà generale. ${MINIMUM_WAGE_RULE.it}`,
+      tableTitle: (y) => `Minimi legali cantonali ordinari ${y}`,
       cclTitle: 'Salari minimi dei contratti collettivi (CCL)',
       cclIntro:
         'Nei settori senza salario minimo cantonale — o dove il CCL fissa un minimo più alto — il riferimento sono i contratti collettivi. Questi sono i quattro settori che impiegano più frontalieri, con salari minimi vincolanti:',
       cclLinkLabel: 'Vedi tutti i minimi dei CCL principali',
       statHighestLabel: 'Più alto (Ginevra)',
-      statLowestLabel: 'Più basso (Ticino)',
+      statLowestLabel: 'Minimo ordinario più basso (Ticino)',
       statCountLabel: 'Cantoni con salario minimo',
     },
     canton: {
@@ -258,7 +284,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         },
         {
           q: 'Un contratto collettivo può prevedere un minimo più alto?',
-          a: 'Sì. Se il CCL di settore fissa un salario minimo superiore a quello cantonale, si applica il valore più favorevole al lavoratore.',
+          a: 'Sì. ' + MINIMUM_WAGE_RULE.it,
         },
       ],
     },
@@ -271,7 +297,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       lede:
         'Dove non c’è un salario minimo legale cantonale, il minimo lo fissano i contratti collettivi (CCL/GAV) di settore, spesso di obbligatorietà generale. Ecco i quattro settori che impiegano più frontalieri.',
       intro:
-        'Un contratto collettivo di lavoro (CCL, in tedesco GAV) è un accordo tra le associazioni dei datori di lavoro e i sindacati che fissa condizioni minime — tra cui i salari minimi — per un intero settore. Quando è dichiarato di obbligatorietà generale, vale per tutte le aziende del ramo, comprese quelle che impiegano frontalieri. Questi minimi sono vincolanti: un’azienda non può pagare meno, e se convivono con un salario minimo cantonale si applica il valore più alto.',
+        `Un contratto collettivo di lavoro (CCL, in tedesco GAV) è un accordo tra le associazioni dei datori di lavoro e i sindacati che fissa condizioni minime — tra cui i salari minimi — per un intero settore. Quando è dichiarato di obbligatorietà generale, vale per tutte le aziende del ramo, comprese quelle che impiegano frontalieri. ${MINIMUM_WAGE_RULE.it}`,
       scopeLabel: 'Ambito',
       statSectorsLabel: 'Settori principali',
       faqs: [
@@ -285,7 +311,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         },
         {
           q: 'Cosa succede se il cantone ha già un salario minimo legale?',
-          a: 'Si applica il valore più favorevole al lavoratore. Se il salario minimo cantonale è più alto del minimo del CCL, prevale quello cantonale, e viceversa.',
+          a: MINIMUM_WAGE_RULE.it,
         },
       ],
     },
@@ -329,14 +355,14 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       lede: (top, y) =>
         `Switzerland has no national minimum wage: only five cantons legislate one (the highest is ${top}) and elsewhere the floor comes from collective agreements. Here is the full ${y} picture for cross-border workers.`,
       intro:
-        'Unlike Italy and most European countries, Switzerland has no federal statutory minimum wage. The matter is regulated on two levels: some cantons introduced a statutory cantonal minimum wage (after popular votes), while everywhere else the wage floor comes from sector collective labour agreements (CCL/GAV), often declared universally applicable. What matters to a cross-border worker is the figure in force at the workplace: where both a cantonal minimum and a collective-agreement minimum exist, the one more favourable to the employee applies.',
-      tableTitle: (y) => `Statutory cantonal minimum wages ${y}`,
+        `Unlike Italy and most European countries, Switzerland has no federal statutory minimum wage. The matter is regulated on two levels: some cantons introduced a statutory cantonal minimum wage (after popular votes), while everywhere else the wage floor comes from sector collective labour agreements (CCL/GAV), often declared universally applicable. ${MINIMUM_WAGE_RULE.en}`,
+      tableTitle: (y) => `Ordinary statutory cantonal rates ${y}`,
       cclTitle: 'Collective-agreement (CCL) minimum wages',
       cclIntro:
         'In sectors without a cantonal minimum wage — or where the collective agreement sets a higher floor — the reference is the collective agreements. These are the four sectors that employ the most cross-border workers, with binding minimum wages:',
       cclLinkLabel: 'See all the main collective-agreement minimums',
       statHighestLabel: 'Highest (Geneva)',
-      statLowestLabel: 'Lowest (Ticino)',
+      statLowestLabel: 'Lowest ordinary rate (Ticino)',
       statCountLabel: 'Cantons with a minimum wage',
     },
     canton: {
@@ -365,7 +391,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         },
         {
           q: 'Can a collective agreement set a higher minimum?',
-          a: 'Yes. If the sector collective agreement sets a minimum wage above the cantonal one, the figure more favourable to the employee applies.',
+          a: 'Yes. ' + MINIMUM_WAGE_RULE.en,
         },
       ],
     },
@@ -378,7 +404,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       lede:
         'Where there is no statutory cantonal minimum wage, the floor is set by sector collective agreements (CCL/GAV), often universally applicable. These are the four sectors that employ the most cross-border workers.',
       intro:
-        'A collective labour agreement (CCL, in German GAV) is a deal between employer associations and trade unions that sets minimum conditions — including minimum wages — for a whole sector. When it is declared universally applicable, it covers every company in the branch, including those that employ cross-border workers. These minimums are binding: a company cannot pay less, and where they coexist with a cantonal minimum wage the higher figure applies.',
+        `A collective labour agreement (CCL, in German GAV) is a deal between employer associations and trade unions that sets minimum conditions — including minimum wages — for a whole sector. When it is declared universally applicable, it covers every company in the branch, including those that employ cross-border workers. ${MINIMUM_WAGE_RULE.en}`,
       scopeLabel: 'Scope',
       statSectorsLabel: 'Main sectors',
       faqs: [
@@ -392,7 +418,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         },
         {
           q: 'What if the canton already has a statutory minimum wage?',
-          a: 'The figure more favourable to the employee applies. If the cantonal minimum wage is higher than the collective-agreement minimum, the cantonal one prevails, and vice versa.',
+          a: MINIMUM_WAGE_RULE.en,
         },
       ],
     },
@@ -436,14 +462,14 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       lede: (top, y) =>
         `Die Schweiz hat keinen nationalen Mindestlohn: Nur fünf Kantone kennen einen gesetzlichen (der höchste ist ${top}), sonst gilt der Mindestlohn aus den Gesamtarbeitsverträgen. Hier das vollständige Bild ${y} für Grenzgänger.`,
       intro:
-        'Anders als Italien und die meisten europäischen Länder hat die Schweiz keinen bundesweiten gesetzlichen Mindestlohn. Das Thema ist auf zwei Ebenen geregelt: Einige Kantone haben (nach Volksabstimmungen) einen gesetzlichen kantonalen Mindestlohn eingeführt, während im Rest des Landes der Lohnsockel aus den branchenbezogenen Gesamtarbeitsverträgen (GAV) stammt, oft allgemeinverbindlich erklärt. Für einen Grenzgänger zählt der am Arbeitsort geltende Wert: Bestehen sowohl ein kantonaler als auch ein GAV-Mindestlohn, gilt der für den Arbeitnehmer günstigere.',
-      tableTitle: (y) => `Gesetzliche kantonale Mindestlöhne ${y}`,
+        `Anders als Italien und die meisten europäischen Länder hat die Schweiz keinen bundesweiten gesetzlichen Mindestlohn. Das Thema ist auf zwei Ebenen geregelt: Einige Kantone haben (nach Volksabstimmungen) einen gesetzlichen kantonalen Mindestlohn eingeführt, während im Rest des Landes der Lohnsockel aus den branchenbezogenen Gesamtarbeitsverträgen (GAV) stammt, oft allgemeinverbindlich erklärt. ${MINIMUM_WAGE_RULE.de}`,
+      tableTitle: (y) => `Ordentliche kantonale Mindestlöhne ${y}`,
       cclTitle: 'Mindestlöhne der Gesamtarbeitsverträge (GAV)',
       cclIntro:
         'In Branchen ohne kantonalen Mindestlohn — oder wo der GAV einen höheren Sockel setzt — sind die Gesamtarbeitsverträge massgebend. Dies sind die vier Branchen mit den meisten Grenzgängern, mit verbindlichen Mindestlöhnen:',
       cclLinkLabel: 'Alle Mindestlöhne der wichtigsten GAV ansehen',
       statHighestLabel: 'Höchster (Genf)',
-      statLowestLabel: 'Niedrigster (Tessin)',
+      statLowestLabel: 'Tiefster ordentlicher Ansatz (Tessin)',
       statCountLabel: 'Kantone mit Mindestlohn',
     },
     canton: {
@@ -472,7 +498,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         },
         {
           q: 'Kann ein GAV einen höheren Mindestlohn vorsehen?',
-          a: 'Ja. Setzt der Branchen-GAV einen höheren Mindestlohn als der kantonale, gilt der für den Arbeitnehmer günstigere Wert.',
+          a: 'Ja. ' + MINIMUM_WAGE_RULE.de,
         },
       ],
     },
@@ -485,7 +511,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       lede:
         'Wo es keinen gesetzlichen kantonalen Mindestlohn gibt, setzen die branchenbezogenen Gesamtarbeitsverträge (GAV) den Sockel, oft allgemeinverbindlich. Dies sind die vier Branchen mit den meisten Grenzgängern.',
       intro:
-        'Ein Gesamtarbeitsvertrag (GAV, italienisch CCL) ist eine Vereinbarung zwischen Arbeitgeberverbänden und Gewerkschaften, die Mindestbedingungen — darunter Mindestlöhne — für eine ganze Branche festlegt. Ist er allgemeinverbindlich erklärt, gilt er für alle Betriebe der Branche, auch für solche mit Grenzgängern. Diese Mindestlöhne sind verbindlich: Ein Betrieb darf nicht weniger zahlen, und bestehen sie neben einem kantonalen Mindestlohn, gilt der höhere Wert.',
+        `Ein Gesamtarbeitsvertrag (GAV, italienisch CCL) ist eine Vereinbarung zwischen Arbeitgeberverbänden und Gewerkschaften, die Mindestbedingungen — darunter Mindestlöhne — für eine ganze Branche festlegt. Ist er allgemeinverbindlich erklärt, gilt er für alle Betriebe der Branche, auch für solche mit Grenzgängern. ${MINIMUM_WAGE_RULE.de}`,
       scopeLabel: 'Geltungsbereich',
       statSectorsLabel: 'Wichtigste Branchen',
       faqs: [
@@ -499,7 +525,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         },
         {
           q: 'Was, wenn der Kanton bereits einen gesetzlichen Mindestlohn hat?',
-          a: 'Es gilt der für den Arbeitnehmer günstigere Wert. Ist der kantonale Mindestlohn höher als der GAV-Mindestlohn, gilt der kantonale, und umgekehrt.',
+          a: MINIMUM_WAGE_RULE.de,
         },
       ],
     },
@@ -543,14 +569,14 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       lede: (top, y) =>
         `La Suisse n’a pas de salaire minimum national : seuls cinq cantons en prévoient un par la loi (le plus élevé est ${top}) et ailleurs le plancher vient des conventions collectives. Voici le panorama complet ${y} pour les frontaliers.`,
       intro:
-        'Contrairement à l’Italie et à la plupart des pays européens, la Suisse n’a pas de salaire minimum légal fédéral. Le sujet est réglé à deux niveaux : certains cantons ont introduit (après votations populaires) un salaire minimum cantonal légal, tandis que dans le reste du pays le plancher salarial provient des conventions collectives de travail (CCT/GAV) de branche, souvent déclarées de force obligatoire. Ce qui compte pour un frontalier, c’est la valeur en vigueur au lieu de travail : lorsqu’il existe à la fois un minimum cantonal et un minimum de CCT, c’est le plus favorable au salarié qui s’applique.',
-      tableTitle: (y) => `Salaires minimums cantonaux légaux ${y}`,
+        `Contrairement à l’Italie et à la plupart des pays européens, la Suisse n’a pas de salaire minimum légal fédéral. Le sujet est réglé à deux niveaux : certains cantons ont introduit (après votations populaires) un salaire minimum cantonal légal, tandis que dans le reste du pays le plancher salarial provient des conventions collectives de travail (CCT/GAV) de branche, souvent déclarées de force obligatoire. ${MINIMUM_WAGE_RULE.fr}`,
+      tableTitle: (y) => `Minimums cantonaux légaux ordinaires ${y}`,
       cclTitle: 'Salaires minimums des conventions collectives (CCT)',
       cclIntro:
         'Dans les branches sans salaire minimum cantonal — ou lorsque la CCT fixe un plancher plus élevé — la référence est la convention collective. Voici les quatre branches qui emploient le plus de frontaliers, avec des salaires minimums contraignants :',
       cclLinkLabel: 'Voir tous les minimums des principales CCT',
       statHighestLabel: 'Le plus élevé (Genève)',
-      statLowestLabel: 'Le plus bas (Tessin)',
+      statLowestLabel: 'Minimum ordinaire le plus bas (Tessin)',
       statCountLabel: 'Cantons avec salaire minimum',
     },
     canton: {
@@ -579,7 +605,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         },
         {
           q: 'Une convention collective peut-elle prévoir un minimum plus élevé ?',
-          a: 'Oui. Si la CCT de branche fixe un salaire minimum supérieur au minimum cantonal, c’est la valeur la plus favorable au salarié qui s’applique.',
+          a: 'Oui. ' + MINIMUM_WAGE_RULE.fr,
         },
       ],
     },
@@ -592,7 +618,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       lede:
         'Là où il n’y a pas de salaire minimum cantonal légal, le plancher est fixé par les conventions collectives (CCT/GAV) de branche, souvent de force obligatoire. Voici les quatre branches qui emploient le plus de frontaliers.',
       intro:
-        'Une convention collective de travail (CCT, en allemand GAV) est un accord entre les associations patronales et les syndicats qui fixe des conditions minimales — dont les salaires minimums — pour toute une branche. Lorsqu’elle est déclarée de force obligatoire, elle s’applique à toutes les entreprises de la branche, y compris celles qui emploient des frontaliers. Ces minimums sont contraignants : une entreprise ne peut pas payer moins, et lorsqu’ils coexistent avec un salaire minimum cantonal, c’est la valeur la plus élevée qui s’applique.',
+        `Une convention collective de travail (CCT, en allemand GAV) est un accord entre les associations patronales et les syndicats qui fixe des conditions minimales — dont les salaires minimums — pour toute une branche. Lorsqu’elle est déclarée de force obligatoire, elle s’applique à toutes les entreprises de la branche, y compris celles qui emploient des frontaliers. ${MINIMUM_WAGE_RULE.fr}`,
       scopeLabel: 'Champ d’application',
       statSectorsLabel: 'Branches principales',
       faqs: [
@@ -606,7 +632,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         },
         {
           q: 'Que se passe-t-il si le canton a déjà un salaire minimum légal ?',
-          a: 'C’est la valeur la plus favorable au salarié qui s’applique. Si le salaire minimum cantonal est plus élevé que le minimum de la CCT, c’est le cantonal qui prévaut, et inversement.',
+          a: MINIMUM_WAGE_RULE.fr,
         },
       ],
     },
@@ -709,6 +735,17 @@ function renderPage(opts: {
     return `<div class="s-card" style="overflow-x:auto;padding:0;border-radius:14px"><table style="width:100%;border-collapse:collapse"><thead><tr><th class="mwd">${esc(L.tableCanton)}</th><th class="mwd">${esc(L.tableLaw)}</th><th class="mwd" style="text-align:right">${esc(L.tableHourly)}</th><th class="mwd" style="text-align:right">${esc(L.tableMonthly)}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
+  const transition = TICINO_TRANSITION[locale];
+  const transitionSection = page.kind !== 'canton' || page.canton === 'ti'
+    ? `<section class="s-KZc0LQ">
+        <h2 style="${H2_STYLE}">${esc(transition.heading)}</h2>
+        <p style="${BODY_STYLE}">${esc(transition.text)}</p>
+        <p class="mwsrc">${esc(L.sourceLabel)}:
+          <a href="https://www4.ti.ch/fileadmin/DFE/DE-USML/salario_minimo/20261012_-_FAQ_salario_minimo.pdf" rel="noopener" style="${LINK_ACCENT_STYLE}">DFE · FAQ</a> ·
+          <a href="https://www3.ti.ch/CAN/fu/2026/BU_022.pdf#page=2" rel="noopener" style="${LINK_ACCENT_STYLE}">BU 22/2026 · LSM</a>
+        </p>
+      </section>`
+    : '';
   const faqTitle = L.faqTitle;
   const updatedLine = `<p class="text-sm font-medium text-accent mt-1">${esc(formatPageGenerationDate(dateStamp, locale))}</p>`;
   const ctaBlock = `<div class="s-KZc0LQ"><a href="${esc(calcUrl)}" class="s-cta">${esc(L.ctaCalc)}</a></div>`;
@@ -911,6 +948,7 @@ function renderPage(opts: {
     ${statTilesHtml}
     ${ctaBlock}
     ${mainSections}
+    ${transitionSection}
     ${faqSection(faqs)}
     ${relatedSection(relatedLinks)}`;
 

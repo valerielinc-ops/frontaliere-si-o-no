@@ -267,9 +267,33 @@ function renderPage(opts: {
   const urlPath = buildSchoolCalendarPath(locale, startYear);
   const canonicalUrl = `${BASE_URL}${urlPath}`;
   const homeUrl = locale === 'it' ? `${BASE_URL}/` : `${BASE_URL}/${locale}/`;
-  const title = L.title(label);
-  const h1 = L.h1(label);
-  const description = L.description(label, cal);
+  const previous = schoolCalendarFor(startYear - 1);
+  const calendarTitles: Record<SchoolLocale, string> = {
+    it: `Vacanze scolastiche Ticino ${startYear}`,
+    en: `Ticino school holidays ${startYear}`,
+    de: `Schulferien Tessin ${startYear}`,
+    fr: `Vacances scolaires Tessin ${startYear}`,
+  };
+  const calendarTitleSuffix: Record<SchoolLocale, string> = {
+    it: 'date e calendario DECS',
+    en: 'dates and DECS calendar',
+    de: 'Daten und DECS-Kalender',
+    fr: 'dates et calendrier DECS',
+  };
+  const annualLede: Record<SchoolLocale, string> = {
+    it: `Vacanze del ${startYear}, seguite dal calendario scolastico ${label}.`,
+    en: `Holidays in ${startYear}, followed by the ${label} school calendar.`,
+    de: `Ferien im Jahr ${startYear}, gefolgt vom Schulkalender ${label}.`,
+    fr: `Vacances de ${startYear}, suivies du calendrier scolaire ${label}.`,
+  };
+  const title = previous ? `${calendarTitles[locale]}${locale === 'fr' ? ' ' : ''}: ${calendarTitleSuffix[locale]}` : L.title(label);
+  const h1 = previous ? calendarTitles[locale] : L.h1(label);
+  const compactDate = new Intl.DateTimeFormat(`${locale}-CH`, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const compactRange = ({ from, to }: SchoolDateRange): string =>
+    `${compactDate.format(isoDate(from))}–${compactDate.format(isoDate(to))}`;
+  const description = previous
+    ? `${calendarTitles[locale]}. ${L.rows.carnival} ${compactRange(previous.carnival)}, ${L.rows.easter} ${compactRange(previous.easter)}.`
+    : L.description(label, cal);
 
   const breaks = [cal.autumn, cal.christmas, cal.carnival, cal.easter];
   const breakDays = breaks.reduce((n, r) => n + rangeDays(r), 0);
@@ -321,6 +345,33 @@ function renderPage(opts: {
 
   const styleBlock = `<style>.sh{${TABLE_HEAD_STYLE}}.sc{${TABLE_CELL_STYLE}}.sf{margin:0 0 10px;padding:14px 16px;background:var(--color-surface-alt);border:1px solid var(--color-edge);border-radius:12px}.sfs{font-weight:700;cursor:pointer;color:var(--color-heading);line-height:1.45}.sfa{margin:10px 0 0;color:var(--color-body);line-height:1.65}</style>`;
 
+  const calendarYear = previous ? `
+    <section class="s-KZc0LQ" id="calendar-year">
+      <h2 style="${H2_STYLE}">${esc(L.tableTitle(String(startYear)))}</h2>
+      <ul style="margin:8px 0 0;padding-left:20px;line-height:1.7">
+        ${[
+          [previous.christmas.from, L.rows.christmas, rangeText(previous.christmas, locale)],
+          [previous.carnival.from, L.rows.carnival, rangeText(previous.carnival, locale)],
+          [previous.easter.from, L.rows.easter, rangeText(previous.easter, locale)],
+          [previous.lastDay, L.rows.last, longDate(previous.lastDay, locale)],
+          [addDays(previous.lastDay, 1), L.rows.summer, L.summerUntil(longDate(addDays(previous.lastDay, 1), locale), longDate(addDays(cal.firstDay, -1), locale))],
+          [cal.firstDay, L.rows.first, longDate(cal.firstDay, locale)],
+          [cal.autumn.from, L.rows.autumn, rangeText(cal.autumn, locale)],
+          [cal.christmas.from, L.rows.christmas, rangeText(cal.christmas, locale)],
+          ...[...previous.extraDaysOff, ...cal.extraDaysOff]
+            .filter((date) => date.startsWith(`${startYear}-`))
+            .map((date) => [date, L.extraDayOff, longDate(date, locale)]),
+        ]
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([, name, dates]) => `<li>${esc(name)}: ${esc(dates)}</li>`).join('')}
+      </ul>
+      <p style="${BODY_STYLE}">${esc(L.exceptions)}</p>
+      <p class="text-sm text-muted">
+        <a href="${esc(previous.sourcePdf)}" style="${LINK_ACCENT_STYLE}">${esc(L.source(schoolYearLabel(previous.startYear)))}</a> ·
+        <a href="${esc(cal.sourcePdf)}" style="${LINK_ACCENT_STYLE}">${esc(L.source(label))}</a>
+      </p>
+    </section>` : '';
+
   const body = `
     ${styleBlock}
     <nav class="s-bcr">
@@ -329,10 +380,11 @@ function renderPage(opts: {
       <span>${esc(h1)}</span>
     </nav>
     <header>
-      <p style="${HERO_EYEBROW_STYLE}">${esc(L.eyebrow)} · ${esc(L.status[status])}</p>
+      <p style="${HERO_EYEBROW_STYLE}">${esc(L.eyebrow)}${previous ? ` ${esc(label)}` : ''} · ${esc(L.status[status])}</p>
       <h1 style="${H1_STYLE}">${esc(h1)}</h1>
-      <p style="${LEDE_STYLE}">${esc(L.lede(label))}</p>
+      <p style="${LEDE_STYLE}">${esc(previous ? annualLede[locale] : L.lede(label))}</p>
     </header>
+    ${calendarYear}
     <p class="text-sm font-medium text-accent mt-1">${esc(formatPageGenerationDate(dateStamp, locale))}</p>
     ${renderStatGrid([
       { label: L.tiles.first, value: shortDate(cal.firstDay, locale), tone: 'accent' },
@@ -379,7 +431,7 @@ function renderPage(opts: {
     description: guardArticleJsonLdDescription(description),
     inLanguage: locale,
     url: canonicalUrl,
-    isBasedOn: cal.sourcePdf,
+    isBasedOn: previous ? [previous.sourcePdf, cal.sourcePdf] : cal.sourcePdf,
     publisher: { '@type': 'Organization', '@id': `${BASE_URL}/#organization`, name: 'Frontaliere Ticino', url: `${BASE_URL}/` },
   };
   const faqLd = {
