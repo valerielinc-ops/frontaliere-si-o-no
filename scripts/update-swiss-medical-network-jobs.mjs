@@ -278,7 +278,7 @@ async function main() {
   const skippedDedicated = census.cards.length - postings.length;
   console.log(`  📋 Public board: ${postings.length} / ${census.total} cards for the umbrella (skipped ${skippedDedicated} exact clinic-owned labels)`);
 
-  const { values, locationExclusions, vacancyExclusions, excludedVacancyUrls } = await fetchSwissMedicalNetworkPublicDetails(postings, COMPANY_KEY);
+  const { values, locationExclusions, excludedVacancyUrls } = await fetchSwissMedicalNetworkPublicDetails(postings, COMPANY_KEY);
   const discoveredJobs = values.map(buildJobFromPublicDetail);
   console.log(`  📋 Swiss Medical Network details extracted: ${discoveredJobs.length}`);
 
@@ -311,7 +311,7 @@ async function main() {
 
   const _durationMs = getCrawlerElapsedMs();
   writeJobsCrawlerSlice(COMPANY_KEY, companyJobs);
-  writeSummaryCrawlerSlice({ key: COMPANY_KEY, label: 'Swiss Medical Network', generatedAt: new Date().toISOString(), total: companyJobs.length, newCount: diff.newJobs.length, updatedCount: diff.updatedJobs.length, removedCount: diff.removedJobs.length, unchangedCount: diff.unchangedCount, ...(locationExclusions?.count ? { locationExclusions } : {}), ...(vacancyExclusions?.count ? { vacancyExclusions } : {}), parsed: discoveredJobs.length, durationMs: _durationMs, avgDurationMs: _durationMs, durationHistory: [_durationMs], newJobs: diff.newJobs.slice(0, 30), updatedJobs: diff.updatedJobs.slice(0, 30), removedJobs: diff.removedJobs.slice(0, 30), unchangedJobs: (diff.unchangedJobs || []).slice(0, 30) });
+  writeSummaryCrawlerSlice({ key: COMPANY_KEY, label: 'Swiss Medical Network', generatedAt: new Date().toISOString(), total: companyJobs.length, newCount: diff.newJobs.length, updatedCount: diff.updatedJobs.length, removedCount: diff.removedJobs.length, unchangedCount: diff.unchangedCount, ...(locationExclusions?.count ? { locationExclusions } : {}), parsed: discoveredJobs.length, durationMs: _durationMs, avgDurationMs: _durationMs, durationHistory: [_durationMs], newJobs: diff.newJobs.slice(0, 30), updatedJobs: diff.updatedJobs.slice(0, 30), removedJobs: diff.removedJobs.slice(0, 30), unchangedJobs: (diff.unchangedJobs || []).slice(0, 30) });
   await assembleJobsDataset();
 }
 

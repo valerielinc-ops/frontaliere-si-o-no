@@ -9,20 +9,11 @@ export class VacancyLocationError extends Error {
   }
 }
 
-export class VacancyEmploymentTypeError extends Error {
-  constructor(vacancyId) {
-    super(`Ambiguous employment type for vacancy ${vacancyId}`);
-    this.vacancyId = vacancyId;
-  }
-}
-
 /** A fulfilled null represents a vacancy already ruled out by the source. */
 export function settleVacancyLocations(crawler, settled) {
   const values = [];
   const reasons = {};
-  const locationReasons = {};
   const excludedVacancyUrls = [];
-  let locationCount = 0;
   let count = 0;
   let valid = 0;
   for (const result of settled) {
@@ -32,16 +23,9 @@ export function settleVacancyLocations(crawler, settled) {
       continue;
     }
     const error = result.reason;
-    let reason;
-    if (error instanceof VacancyLocationError && ['missing', 'unverifiable'].includes(error.code)) {
-      reason = `location-${error.code}`;
-      locationReasons[reason] = (locationReasons[reason] || 0) + 1;
-      locationCount++;
-    } else if (error instanceof VacancyEmploymentTypeError) {
-      reason = 'employment-type-ambiguous';
-    } else {
-      throw error;
-    }
+    if (!(error instanceof VacancyLocationError)
+        || (error.code !== 'missing' && error.code !== 'unverifiable')) throw error;
+    const reason = `location-${error.code}`;
     const location = error.sourceLocation ? ` location=${JSON.stringify(error.sourceLocation)}` : '';
     console.warn(`CRAWLER_VACANCY_EXCLUDED crawler=${crawler} vacancy=${error.vacancyId} reason=${reason}${location}`);
     reasons[reason] = (reasons[reason] || 0) + 1;
@@ -53,9 +37,9 @@ export function settleVacancyLocations(crawler, settled) {
   if (!settled.length || (count > 0
       && (valid === 0 || count * 100 > settled.length * MAX_LOCATION_EXCLUSION_PERCENT))) {
     throw new Error(
-      `${crawler}: ${count === locationCount ? 'location' : 'vacancy'} exclusion limit (threshold ${MAX_LOCATION_EXCLUSION_PERCENT}%, at least one valid vacancy required): `
+      `${crawler}: location exclusion limit (threshold ${MAX_LOCATION_EXCLUSION_PERCENT}%, at least one valid vacancy required): `
       + `excluded=${count}/${settled.length}, valid=${valid}`,
     );
   }
-  return { values, locationExclusions: { count: locationCount, reasons: locationReasons }, vacancyExclusions: { count, reasons }, excludedVacancyUrls };
+  return { values, locationExclusions: { count, reasons }, excludedVacancyUrls };
 }

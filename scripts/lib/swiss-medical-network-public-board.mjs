@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto';
 import { parse as parseHtml } from 'parse5';
 import { fetchHtml, normalizeSpace } from './crawler-template.mjs';
 import { resolveVacancyCanton } from './vacancy-canton.mjs';
-import { settleVacancyLocations, VacancyEmploymentTypeError, VacancyLocationError } from './vacancy-location-exclusion.mjs';
+import { settleVacancyLocations, VacancyLocationError } from './vacancy-location-exclusion.mjs';
 import { officialLocalityPostalCode, resolveSwissLocalityCanton, resolveSwissPostalCodePlace } from './swiss-locality-directory.mjs';
 import { normalizeSwissCantonCode } from './target-swiss-locations.mjs';
 export const SWISS_MEDICAL_NETWORK_BOARD_ORIGIN = 'https://www.swissmedical.net';
@@ -452,15 +452,12 @@ export class SwissMedicalNetworkPublicDetailError extends Error {
 
 export function normalizeSwissMedicalNetworkEmploymentType(value = '') {
   const text = normalizeIdentity(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  if (/part[\s_-]?time|teilzeit|temps\s+partiel|tempo\s+parziale|a\s+tempo\s+parziale/.test(text)) {
-    return 'PART_TIME';
-  }
-  if (/full[\s_-]?time|vollzeit|temps\s+(?:plein|complet)|tempo\s+pieno|a\s+tempo\s+pieno/.test(text)) {
-    return 'FULL_TIME';
-  }
+  const partTime = /part[\s_-]?time|teilzeit|temps\s+partiel|tempo\s+parziale|a\s+tempo\s+parziale/.test(text);
+  const fullTime = /full[\s_-]?time|vollzeit|temps\s+(?:plein|complet)|tempo\s+pieno|a\s+tempo\s+pieno/.test(text);
+  if (partTime !== fullTime) return partTime ? 'PART_TIME' : 'FULL_TIME';
   if (text === 'stage') return 'INTERN';
   if (text === 'werkvertrag') return 'CONTRACTOR';
-  return '';
+  return 'OTHER';
 }
 
 /**
@@ -557,7 +554,7 @@ export function parseSwissMedicalNetworkPublicPostingDetail(html, card) {
   const employmentNodes = itempropNodes(root, 'employmentType');
   const employmentType = employmentNodes.length === 1
     ? normalizeSwissMedicalNetworkEmploymentType(propertyValue(employmentNodes[0]))
-    : '';
+    : 'OTHER';
   const location = exactlyOneDetailNode(itempropNodes(root, 'jobLocation'), 'jobLocation');
   const address = exactlyOneDetailNode(itempropNodes(location, 'address'), 'jobLocation.address');
   const addressValue = (name) => {
@@ -627,7 +624,6 @@ export function parseSwissMedicalNetworkPublicPostingDetail(html, card) {
     resolvedCanton = canton;
     postalCode ||= officialLocalityPostalCode(addressLocality, canton);
   }
-  if (!employmentType) throw new VacancyEmploymentTypeError(card.id);
 
   return {
     ...card,
@@ -677,7 +673,7 @@ export async function fetchSwissMedicalNetworkPublicDetails(cards, crawler) {
       const value = await fetchSwissMedicalNetworkPublicPostingDetail(card);
       settled.push({ status: 'fulfilled', value });
     } catch (reason) {
-      if (!(reason instanceof VacancyLocationError) && !(reason instanceof VacancyEmploymentTypeError)) throw reason;
+      if (!(reason instanceof VacancyLocationError)) throw reason;
       settled.push({ status: 'rejected', reason, url: card.publicUrl });
     }
     if (settled.length < cards.length) await new Promise((resolve) => setTimeout(resolve, 150));

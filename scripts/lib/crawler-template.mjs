@@ -1753,7 +1753,6 @@ export async function runStandardCrawlerPipeline(config) {
     sourceBodyFailureCount: counts.sourceBodyFailures.length,
     sourceBodyFailures: counts.sourceBodyFailures,
     written: sliceJobs.length,
-    ...(fetchMetadata.vacancyExclusions?.count > 0 ? { vacancyExclusions: fetchMetadata.vacancyExclusions } : {}),
     ...(fetchMetadata.locationExclusions?.count > 0 ? { locationExclusions: fetchMetadata.locationExclusions } : {}),
     ...detailDropSummaryFields(counts.detailDrop),
     ...flapSummaryFields(flap),

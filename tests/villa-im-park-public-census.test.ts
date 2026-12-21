@@ -273,7 +273,16 @@ describe('Villa im Park official board census', () => {
   it('recognizes stated internships and contractor work without guessing a generic contract type', () => {
     expect(normalizeSwissMedicalNetworkEmploymentType('Stage')).toBe('INTERN');
     expect(normalizeSwissMedicalNetworkEmploymentType('Werkvertrag')).toBe('CONTRACTOR');
-    expect(normalizeSwissMedicalNetworkEmploymentType('Contrat')).toBe('');
+    expect(normalizeSwissMedicalNetworkEmploymentType('Contrat')).toBe('OTHER');
+    expect(normalizeSwissMedicalNetworkEmploymentType('Full-time / Part-time')).toBe('OTHER');
+  });
+
+  it('keeps a posting whose employment type is missing or ambiguous', () => {
+    const card = { id: '1001', location: 'Rothrist', title: 'Dipl. Pflegefachperson' };
+    const html = detailHtml();
+    const tag = '<meta itemprop="employmentType" content="FULL_TIME">';
+    expect(parseSwissMedicalNetworkPublicPostingDetail(html.replace(tag, ''), card).employmentType).toBe('OTHER');
+    expect(parseSwissMedicalNetworkPublicPostingDetail(html.replace(tag, tag.repeat(2)), card).employmentType).toBe('OTHER');
   });
 
   it('uses the exact locality and official postcode when the detail omits its CAP', () => {
@@ -283,7 +292,7 @@ describe('Villa im Park official board census', () => {
     })).toMatchObject({ addressLocality: 'Rothrist', resolvedCanton: 'AG', postalCode: '4852' });
   });
 
-  it.each([false, true])('accounts for employment and location defects together (second exclusion: %s)', async (mixed) => {
+  it.each([false, true])('counts only location exclusions (missing locality: %s)', async (mixed) => {
     const cards = Array.from({ length: 5 }, (_, index) => {
       const id = String(1001 + index);
       return {
@@ -300,15 +309,12 @@ describe('Villa im Park official board census', () => {
       return [new URL(publicUrl).pathname, html];
     }));
     installCensuses(new Map(), undefined, details);
-    const result = fetchSwissMedicalNetworkPublicDetails(cards, 'synthetic-clinic');
-    if (mixed) {
-      await expect(result).rejects.toThrow(/vacancy exclusion limit.*excluded=2\/5/);
-    } else {
-      const { values, locationExclusions, vacancyExclusions } = await result;
-      expect(values).toHaveLength(4);
-      expect(locationExclusions.count).toBe(0);
-      expect(vacancyExclusions).toEqual({ count: 1, reasons: { 'employment-type-ambiguous': 1 } });
-    }
+    const { values, locationExclusions } = await fetchSwissMedicalNetworkPublicDetails(cards, 'synthetic-clinic');
+    expect(values).toHaveLength(mixed ? 4 : 5);
+    expect(values[0]).toMatchObject({ employmentType: 'OTHER' });
+    expect(locationExclusions).toEqual(mixed
+      ? { count: 1, reasons: { 'location-unverifiable': 1 } }
+      : { count: 0, reasons: {} });
   });
 
   it('normalizes embedded line breaks in official card and JobPosting titles before comparing them', async () => {

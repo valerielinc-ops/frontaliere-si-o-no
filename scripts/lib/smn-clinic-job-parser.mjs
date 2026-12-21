@@ -344,7 +344,7 @@ export function createSmnClinicParser(config) {
     scannedPostings = census.cards.length;
     console.log(`  📋 Complete board: ${census.total} cards / ${census.pageCount} pages; ${matchedCards.length} exact ${companyName} hospital-label match(es)`);
 
-    const { values, locationExclusions, vacancyExclusions, excludedVacancyUrls } = await fetchSwissMedicalNetworkPublicDetails(matchedCards, companyKey);
+    const { values, locationExclusions, excludedVacancyUrls } = await fetchSwissMedicalNetworkPublicDetails(matchedCards, companyKey);
     for (const detail of values) {
       const publication = sourcePostingDateFields(detail.datePosted);
       if (publication.postingDateSource !== 'reported') {
@@ -416,7 +416,7 @@ export function createSmnClinicParser(config) {
     // Keep the verdict outside the array: a consumer can filter/map/spread
     // `result.jobs` without losing the value that reaches the summary slice.
     const result = buildSmnClinicFetchResult(jobs, fetchOutcome);
-    return vacancyExclusions?.count ? { ...result, locationExclusions, vacancyExclusions, excludedVacancyUrls } : result;
+    return locationExclusions?.count ? { ...result, locationExclusions, excludedVacancyUrls } : result;
   }
 
   return { fetchAllJobs, isCompanyJob, isTrustedDomain, LISTING_URL, matchesClinicPosting };

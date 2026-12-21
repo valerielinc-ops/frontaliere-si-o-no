@@ -114,7 +114,7 @@ export async function fetchAllVillaImParkJobs() {
   }
 
   const jobs = [];
-  const { values, locationExclusions, vacancyExclusions, excludedVacancyUrls } = await fetchSwissMedicalNetworkPublicDetails(villaCards, VILLA_IM_PARK_KEY);
+  const { values, locationExclusions, excludedVacancyUrls } = await fetchSwissMedicalNetworkPublicDetails(villaCards, VILLA_IM_PARK_KEY);
   for (const detail of values) {
     if (normalizeSwissMedicalNetworkIdentity(detail.hospital) !== TARGET_HOSPITAL_LABEL) {
       throw new SwissMedicalNetworkPublicDetailError(
@@ -124,5 +124,5 @@ export async function fetchAllVillaImParkJobs() {
     }
     jobs.push(buildVillaImParkJob(detail));
   }
-  return vacancyExclusions?.count ? Object.assign(jobs, { locationExclusions, vacancyExclusions, excludedVacancyUrls }) : jobs;
+  return locationExclusions?.count ? Object.assign(jobs, { locationExclusions, excludedVacancyUrls }) : jobs;
 }
