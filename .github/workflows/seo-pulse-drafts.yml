@@ -1,0 +1,26 @@
+name: Fixture bozze Pulse
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/seo-pulse-drafts*'
+      - 'tests/seo-pulse-drafts.test.mjs'
+      - '.github/workflows/seo-pulse-drafts.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/seo-pulse-drafts.test.mjs
