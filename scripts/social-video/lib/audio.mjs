@@ -2,7 +2,7 @@
 // agli eventi + musica opzionale con ducking, poi loudnorm a due passaggi.
 // L'audio NON passa dal renderer (che alzerebbe il livello di ~3 dB): si renderizza
 // il video muto e si fa il mux con ffmpeg; il livello si misura sull'MP4 finale.
-import { readFileSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ffmpeg, measureLoudness } from './media.mjs';
@@ -95,6 +95,18 @@ async function loudnormMeasure(input, filterPre, target) {
   return JSON.parse(r.stderr.slice(a, b + 1));
 }
 
+function peakLimitedGain(gainDb, ceilingDb) {
+  const limit = (10 ** (ceilingDb / 20)).toFixed(5);
+  // Il sovracampionamento intercetta i picchi fra campioni. Il lookahead non sposta il parlato.
+  return `volume=${gainDb.toFixed(3)}dB,aresample=192000,alimiter=limit=${limit}:attack=5:release=35:level=disabled:latency=1,aresample=48000`;
+}
+
+function loudnessPenalty(loudness, targetLufs) {
+  if (!Number.isFinite(loudness.integratedLufs) || !Number.isFinite(loudness.truePeakDb)) return Infinity;
+  return Math.max(0, Math.abs(loudness.integratedLufs - targetLufs) - CONFIG.checks.lufs.tolerance)
+    + Math.max(0, loudness.truePeakDb - CONFIG.checks.truePeakMaxDb);
+}
+
 /**
  * Colonna sonora finale in AAC dentro l'MP4 (video ricodificato < 12 MB, faststart).
  * @param {{videoPath:string, voicePadded:string, sfxEvents:object[], durationSec:number, outPath:string, workDir:string, music?:string|null, targetLufs?:number}} o
@@ -123,18 +135,44 @@ export async function muxAudio({ videoPath, voicePadded, sfxEvents, durationSec,
   // il video si ricodifica UNA volta (peso < 12 MB); poi le prove di loudness copiano il flusso già pronto
   const enc = await encodeVideo({ videoPath, outPath: path.join(workDir, 'video-enc.mp4'), durationSec, maxBytes });
   videoPath = path.join(workDir, 'video-enc.mp4');
-  let attempt = 0; let target = { I: targetLufs, TP: -2 }; let last = null;
-  while (attempt < 3) {
-    attempt++;
-    const m = await loudnormMeasure(['-i', mixWav], '', target);
-    const af = `loudnorm=I=${target.I}:TP=${target.TP}:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
-    await ffmpeg(['-y', '-i', videoPath, '-i', mixWav, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-af', af, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '1', '-movflags', '+faststart', '-shortest', outPath]);
-    last = await measureLoudness(outPath);
-    const dI = last.integratedLufs - targetLufs;
-    if (Math.abs(dI) <= 0.5 && last.truePeakDb <= -1.2) break;
-    target = { I: target.I - dI, TP: Math.min(target.TP, -1.5) - (last.truePeakDb > -1.2 ? 0.8 : 0) };
+  const target = { I: targetLufs, TP: -2 };
+  const m = await loudnormMeasure(['-i', mixWav], '', target);
+  const normal = `loudnorm=I=${target.I}:TP=${target.TP}:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+  let gainDb = targetLufs - Number(m.input_i);
+  let ceilingDb = target.TP;
+  let attempts = 0;
+  let best = null;
+  let bestPenalty = Infinity;
+  const retryPath = path.join(workDir, 'loudness-retry.mp4');
+  try {
+    while (attempts < 3) {
+      const retry = attempts > 0;
+      if (retry && !Number.isFinite(gainDb)) break;
+      const candidate = retry ? retryPath : outPath;
+      const af = retry ? peakLimitedGain(gainDb, ceilingDb) : normal;
+      attempts++;
+      await ffmpeg(['-y', '-i', videoPath, '-i', mixWav, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-af', af, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '1', '-movflags', '+faststart', '-shortest', candidate]);
+      const loudness = await measureLoudness(candidate);
+      const penalty = loudnessPenalty(loudness, targetLufs);
+      if (!retry || penalty < bestPenalty) {
+        if (retry) copyFileSync(candidate, outPath);
+        best = loudness;
+        bestPenalty = penalty;
+      }
+      if (penalty === 0) break;
+
+      if (retry) {
+        // L'AAC può rialzare i picchi. Correggi guadagno e ceiling separatamente.
+        const delta = targetLufs - loudness.integratedLufs;
+        gainDb += Math.max(-2, Math.min(2, delta));
+        const peakExcess = loudness.truePeakDb - CONFIG.checks.truePeakMaxDb;
+        if (peakExcess > 0) ceilingDb -= Math.min(2, peakExcess + 0.3);
+      }
+    }
+  } finally {
+    rmSync(retryPath, { force: true });
   }
-  return { loudness: last, attempts: attempt, sfxPlaced: sfx.placed, music: Boolean(music), video: enc };
+  return { loudness: best, attempts, sfxPlaced: sfx.placed, music: Boolean(music), video: enc };
 }
 
 export { writeFileSync };
