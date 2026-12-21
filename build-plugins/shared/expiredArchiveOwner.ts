@@ -28,8 +28,8 @@ export type ExpiredArchiveRecordWithIdentity = ExpiredArchiveRecord & Partial<Jo
   sourceIdentity?: string;
   currency?: string | null;
   employerAttribution?: 'verified' | 'unverified';
-  requirements?: unknown[] | null;
-  requirementsByLocale?: Record<string, unknown> | null;
+  requirements?: string[] | null;
+  requirementsByLocale?: Record<string, string[]> | null;
   baseSalary?: {
     currency?: string | null;
     value?: { minValue?: number | null; maxValue?: number | null; currency?: string | null } | null;

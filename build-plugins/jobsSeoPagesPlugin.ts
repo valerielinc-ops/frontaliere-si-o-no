@@ -14774,7 +14774,7 @@ ${staticAnalyticsHtml}
   }
  }
  bridgeSlugSet.clear();
- const recordOffensiveAliasTarget = (path: string, slug: string, archive: ExpiredArchiveRecord | undefined): void => {
+ const recordOffensiveAliasTarget = (path: string, slug: string, archive: ExpiredArchiveRecordWithIdentity | undefined): void => {
   const fullPath = withSlash(path);
   const awaiting = offensiveAliasesAwaitingTarget.get(fullPath);
   if (!awaiting || !archive || !expiredArchiveOwners.matches(archive, slug) || demandRouteSlug(fullPath) !== slug) return;
