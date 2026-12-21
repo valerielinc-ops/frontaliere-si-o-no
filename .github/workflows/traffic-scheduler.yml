@@ -7,6 +7,11 @@ on:
   # keep using the same workflow_dispatch entrypoint.
   workflow_dispatch:
     inputs:
+      collection_slot_utc:
+        type: string
+        description: Nominal UTC slot from the ordinary collection dispatcher
+        required: false
+        default: ''
       shadow_slot_utc:
         type: string
         description: Nominal UTC slot supplied by the traffic collection dispatcher
@@ -38,6 +43,8 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    env:
+      TRAFFIC_COLLECTION_SLOT_UTC: ${{ inputs.collection_slot_utc }}
     # Run 36519627705 completed collection at 10m09s but was killed while
     # committing because the old 10-minute cap left no tail for the mirror and
     # push. Run 40546382599 then spent 13m52s in checkout and hit the 15-minute
