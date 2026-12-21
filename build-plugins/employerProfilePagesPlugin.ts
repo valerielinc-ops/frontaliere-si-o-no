@@ -87,7 +87,7 @@ import {
   resolveEmployerProfilesFlushed,
   type EmittedEmployerProfile,
 } from './shared/buildSignals';
-import { composePlaceTitle, TITLE_MAX_CHARS } from './shared/titleSuffix';
+import { composePlaceTitle, normalizeShellTitle, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { JOBLIST_AD_EVERY_N, JOBLIST_AD_MAX_PER_LIST } from '../services/adsenseSlots';
 import {
   EMPLOYER_PROFILE_MID_AD_EOC_VARIANT,
@@ -281,6 +281,62 @@ export function employerTitleCandidates(locale: Locale, name: string, hasReporte
     ? [`${jobsTitle} ${AND_WORD[locale]} ${PAY_PHRASE[locale]}`, jobsTitle]
     : [jobsTitle];
 }
+
+const EOC_COMPANY_KEY = 'eoc-ente-ospedaliero-cantonale';
+const EOC_NETWORK_URL = 'https://www.eoc.ch/ospedali-e-istituti.html';
+const EOC_CAREERS_URL = 'https://www.eoc.ch/lavorare-in-eoc/offerte-lavoro.html';
+
+const EOC_PROFILE_COPY = {
+  it: {
+    title: 'Ente Ospedaliero Cantonale (EOC): rete e carriere',
+    heading: 'EOC – Ente Ospedaliero Cantonale',
+    lede: 'L’EOC riunisce gli ospedali pubblici del Ticino in una rete con più sedi.',
+    description: 'Scopri l’Ente Ospedaliero Cantonale (EOC), la rete ospedaliera pubblica del Ticino, le sue sedi e il percorso per candidarti.',
+    network: 'La rete comprende gli ospedali regionali di Bellinzona, Locarno, Lugano e Mendrisio.',
+    sitesWithJobs: 'Sedi con annunci',
+    networkLink: 'Ospedali e istituti EOC',
+    careersLink: 'Portale ufficiale per le candidature EOC',
+  },
+  en: {
+    title: 'Ente Ospedaliero Cantonale (EOC): network and careers',
+    heading: 'EOC – Ticino’s public hospital network',
+    lede: 'The Ente Ospedaliero Cantonale brings together Ticino’s public hospitals across multiple sites.',
+    description: 'Explore the Ente Ospedaliero Cantonale (EOC), Ticino’s public hospital network, its sites and how to apply.',
+    network: 'The network includes the regional hospitals of Bellinzona, Locarno, Lugano and Mendrisio.',
+    sitesWithJobs: 'Sites with active listings',
+    networkLink: 'EOC hospitals and institutes',
+    careersLink: 'Official EOC careers portal',
+  },
+  de: {
+    title: 'Ente Ospedaliero Cantonale (EOC): Spitäler und Karriere',
+    heading: 'EOC – Öffentliches Spitalnetz im Tessin',
+    lede: 'Das Ente Ospedaliero Cantonale verbindet die öffentlichen Spitäler des Tessins an mehreren Standorten.',
+    description: 'Lernen Sie das öffentliche Spitalnetz des Tessins kennen: Standorte und Bewerbung beim Ente Ospedaliero Cantonale (EOC).',
+    network: 'Zum Netz gehören die Regionalspitäler in Bellinzona, Locarno, Lugano und Mendrisio.',
+    sitesWithJobs: 'Standorte mit offenen Stellen',
+    networkLink: 'Spitäler und Institute des EOC',
+    careersLink: 'Offizielles Bewerbungsportal des EOC',
+  },
+  fr: {
+    title: 'Ente Ospedaliero Cantonale (EOC) : réseau et carrières',
+    heading: 'EOC – Réseau hospitalier public du Tessin',
+    lede: 'L’Ente Ospedaliero Cantonale réunit les hôpitaux publics du Tessin sur plusieurs sites.',
+    description: 'Découvrez le réseau hospitalier public du Tessin, ses établissements et les démarches pour postuler à l’Ente Ospedaliero Cantonale (EOC).',
+    network: 'Le réseau comprend les hôpitaux régionaux de Bellinzone, Locarno, Lugano et Mendrisio.',
+    sitesWithJobs: 'Sites avec des annonces actives',
+    networkLink: 'Hôpitaux et instituts de l’EOC',
+    careersLink: 'Portail officiel de recrutement de l’EOC',
+  },
+} satisfies Record<Locale, {
+  title: string;
+  heading: string;
+  lede: string;
+  description: string;
+  network: string;
+  sitesWithJobs: string;
+  networkLink: string;
+  careersLink: string;
+}>;
 
 const OPEN_ROLES_LABEL: Record<Locale, string> = {
   it: 'Posizioni aperte', en: 'Open positions', de: 'Offene Stellen', fr: 'Postes ouverts',
@@ -685,6 +741,7 @@ ${items}
 }
 
 interface ProfileRenderOptions {
+  eocCopy?: (typeof EOC_PROFILE_COPY)[Locale];
   /** Keep the indexability probe free of manual ad markup. */
   interleaveInfeedAds?: boolean;
   /** Add the opt-in EOC mid-page test unit only to an indexable final render. */
@@ -707,7 +764,9 @@ function renderProfileBody(
 ): string {
   const name = profile.name;
   const profileIntroParts = introProseParts(profile, allActiveJobs, locale);
-  const profileLede = profileIntroParts[0] ?? '';
+  const eocCopy = options.eocCopy;
+  const profileLede = eocCopy?.lede ?? profileIntroParts[0] ?? '';
+  const networkHtml = eocCopy ? `<p class="my-2.5 leading-relaxed text-body">${esc(eocCopy.network)} <a class="underline" href="${EOC_NETWORK_URL}">${esc(eocCopy.networkLink)}</a> · <a class="underline" href="${EOC_CAREERS_URL}">${esc(eocCopy.careersLink)}</a></p>` : '';
   // The lede already states the employer and live total. Keep the full facts
   // below the opening list, but do not repeat that first sentence or the CTA
   // outro a second time.
@@ -716,7 +775,7 @@ function renderProfileBody(
   const tiles = [
     statTile(OPEN_ROLES_LABEL[locale], String(profile.activeJobs)),
     salarySummary.medianChf ? statTile(MEDIAN_SALARY_LABEL[locale], fmtChf(salarySummary.medianChf)) : '',
-    statTile(LOCATIONS_LABEL[locale], esc(locationsSummary(profile)) || String(profile.cantons.length)),
+    statTile(eocCopy?.sitesWithJobs ?? LOCATIONS_LABEL[locale], esc(locationsSummary(profile)) || String(profile.cantons.length)),
     profile.sector ? statTile(SECTOR_LABEL[locale], esc(profile.sector)) : '',
     profile.trend?.added ? statTile(`${NEW_ROLES_LABEL[locale]} (${profile.trend.windowDays}g)`, `+${profile.trend.added}`) : '',
   ].filter(Boolean).join('');
@@ -768,7 +827,7 @@ ${breadcrumbHtml(locale, name)}
 <div class="company-profile-identity">
 ${employerProfileLogoHtml(profile, allActiveJobs)}
 <div class="company-profile-identity-copy">
-<h1 class="company-profile-title">${esc(employerHeadline(locale, name))}</h1>
+<h1 class="company-profile-title">${esc(eocCopy?.heading ?? employerHeadline(locale, name))}</h1>
 <p class="company-profile-lede">${esc(profileLede)}</p>
 </div>
 </div>
@@ -776,6 +835,7 @@ ${employerProfileLogoHtml(profile, allActiveJobs)}
 </div>
 <div class="company-profile-stats">${tiles}</div>
 ${reportedSalaryNote(locale, salarySummary)}
+${networkHtml}
 </header>
 ${employerProfileMidAdHtml}
 <section id="company-openings" class="company-profile-openings mb-2" aria-labelledby="company-openings-title">
@@ -836,13 +896,13 @@ function hreflangFor(slug: string, locales: readonly Locale[] = LOCALES): string
   return lines.join('\n');
 }
 
-function breadcrumbLd(locale: Locale, slug: string, name: string): string {
+function breadcrumbLd(locale: Locale, slug: string, headline: string): string {
   return inlineScriptJson({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: HOME_LABEL[locale], item: `${BASE_URL}${localePrefix(locale)}/` },
-      { '@type': 'ListItem', position: 2, name: employerHeadline(locale, name), item: `${BASE_URL}${profilePath(locale, slug)}` },
+      { '@type': 'ListItem', position: 2, name: headline, item: `${BASE_URL}${profilePath(locale, slug)}` },
     ],
   });
 }
@@ -1114,6 +1174,11 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             salarySummary: reportedSalarySummary,
             trend: profile.trend ?? null,
           });
+          const eocCopy = liveProfile.companyKey === EOC_COMPANY_KEY
+            && localeGroup.some((job) => job.companyKey === EOC_COMPANY_KEY
+              && ['eoc.ch', 'www.eoc.ch'].includes(job.companyDomain?.trim().toLowerCase() ?? ''))
+            ? EOC_PROFILE_COPY[locale]
+            : undefined;
           const salary = reportedSalarySummary(localeGroup);
           const hasReportedPay = salary.sampleCount > 0
             && (salary.medianChf !== null || reportedSalaryRange(localeGroup) !== null);
@@ -1123,12 +1188,14 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           // their control unit; the opt-in EOC test is added only to the
           // indexable final render below.
           const bodyHtml = renderProfileBody(liveProfile, listed, locale, localeGroup, {
+            eocCopy,
             interleaveInfeedAds: false,
           });
           const meetsFloor = liveActive >= MIN_ACTIVE_JOBS || demandHold;
           const indexable = meetsFloor && countHtmlBodyWords(bodyHtml) >= MIN_INDEXABLE_WORDS;
           const renderedBodyHtml = indexable
             ? renderProfileBody(liveProfile, listed, locale, localeGroup, {
+                eocCopy,
                 interleaveInfeedAds: false,
                 includeEmployerProfileMidAd: true,
                 employerProfileMidAdVariant,
@@ -1139,6 +1206,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             bodyHtml: renderedBodyHtml,
             indexable,
             liveProfile,
+            eocCopy,
             listed,
             liveActive,
             hasReportedPay,
@@ -1155,7 +1223,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           ...(indexableLocales.includes('it') ? [`x-default|${BASE_URL}${profilePath('it', slug)}`] : []),
         ];
 
-        for (const { locale, bodyHtml, indexable, liveProfile, listed, liveActive, hasReportedPay } of rendered) {
+        for (const { locale, bodyHtml, indexable, liveProfile, eocCopy, listed, liveActive, hasReportedPay } of rendered) {
           const urlPath = profilePath(locale, slug);
           const canonicalUrl = `${BASE_URL}${urlPath}`;
 
@@ -1185,7 +1253,8 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             fallbackUrl: `${BASE_URL}${profilePath('it', slug)}`,
             knownSlugs: knownEmployerProfileSlugs,
           });
-          const jsonLdScripts = [breadcrumbLd(locale, slug, liveProfile.name), inlineScriptJson({
+          const headline = eocCopy?.heading ?? employerHeadline(locale, liveProfile.name);
+          const jsonLdScripts = [breadcrumbLd(locale, slug, headline), inlineScriptJson({
             '@context': 'https://schema.org',
             ...organization,
           })];
@@ -1193,7 +1262,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             jsonLdScripts.push(inlineScriptJson({
               '@context': 'https://schema.org',
               '@type': 'ItemList',
-              name: employerHeadline(locale, liveProfile.name),
+              name: headline,
               numberOfItems: itemListElements.length,
               itemListElement: itemListElements,
             }));
@@ -1212,12 +1281,14 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           // numbers behind the wording and for why <title> is brand-first
           // while <h1> is phrase-first.
           const titleCandidates = employerTitleCandidates(locale, liveProfile.name, hasReportedPay);
-          const title = composePlaceTitle(titleCandidates, TITLE_MAX_CHARS, (s) => esc(s).length);
+          const title = eocCopy
+            ? normalizeShellTitle(eocCopy.title)
+            : composePlaceTitle(titleCandidates, TITLE_MAX_CHARS, (s) => esc(s).length);
           if (!metadataOnlySlugs) {
             const html = buildSeoPageHtml({
               locale,
               title,
-              description: employerProfileMetaDescription(liveProfile, locale, hasReportedPay),
+              description: eocCopy?.description ?? employerProfileMetaDescription(liveProfile, locale, hasReportedPay),
               canonicalUrl,
               robots: indexable ? 'index,follow' : 'noindex,follow',
               ogType: 'website',
@@ -1361,7 +1432,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             ogType: 'website',
             ogLocale: OG_LOCALE[locale],
             hreflangHtml,
-            jsonLdScripts: [breadcrumbLd(locale, slug, localeRecord.name)],
+            jsonLdScripts: [breadcrumbLd(locale, slug, employerHeadline(locale, localeRecord.name))],
             bodyHtml,
             distDir,
             skipMainWrap: true,
