@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-21T15:39:15.543Z",
+  "updatedAt": "2026-12-21T15:39:55.294Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -1846772,12 +1846772,12 @@
     },
     "zurcher-consulting@luzern": {
       "key": "zurcher-consulting@luzern",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:26:03.360Z",
-      "updatedAt": "2026-12-21T15:07:05.207Z",
+      "updatedAt": "2026-12-21T15:39:55.240Z",
       "name": "ZÜRCHER Consulting",
       "city": "Luzern",
       "zip": "6004",
@@ -1847549,7 +1847549,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "22727",
+      "promotionBranch": "prospector/promote-2026-12-21"
     },
     "zurcher-eingliederung": {
       "key": "zurcher-eingliederung",

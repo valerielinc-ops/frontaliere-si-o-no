@@ -102346,3 +102346,4 @@
 {"eventType":"candidate_attempt","key":"dekra-arbeit@holstein","status":"awaiting_first_crawl","outcome":"updated","at":"2026-12-21T15:39:15.457Z","runId":"50783076776","runAttempt":1,"phase":"promote","eventId":"c4fd9c9dbf959f71eb7d928f"}
 {"eventType":"candidate_attempt","key":"dekra-arbeit@reinach-bl","status":"awaiting_first_crawl","outcome":"updated","at":"2026-12-21T15:39:15.457Z","runId":"50783076776","runAttempt":1,"phase":"promote","eventId":"219954fa3657a610bfcdde18"}
 {"eventType":"candidate_attempt","key":"dekra-arbeit@oberwil-bl","status":"awaiting_first_crawl","outcome":"updated","at":"2026-12-21T15:39:15.457Z","runId":"50783076776","runAttempt":1,"phase":"promote","eventId":"42c17792f35cded5c475fb29"}
+{"eventType":"candidate_transition","key":"zurcher-consulting@luzern","from":"promoted","to":"promoting","at":"2026-12-21T15:39:55.240Z","runId":"50783076776","runAttempt":1,"phase":"promote","eventId":"ce155d9b0fab026f763dcf5e"}
