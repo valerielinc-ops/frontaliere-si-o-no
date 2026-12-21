@@ -88,6 +88,76 @@ describe('pharmacy enrichment', () => {
     });
   });
 
+  it('accepts a published fact only with its own verified provenance', () => {
+    const verifiedAt = new Date().toISOString();
+    const source = { url: 'https://pharmacy.example/', sourceType: 'official', checkedAt: verifiedAt };
+    const record = {
+      checkedAt: verifiedAt,
+      phone: '+41 00 000 00 00',
+      openingHours: [
+        { dayOfWeek: 'monday', opens: '22:00', closes: '02:00' },
+        { dayOfWeek: 'tuesday', opens: '', closes: '', isClosed: true },
+      ],
+      googlePlaceId: 'test-place-id',
+      fieldSources: { phone: source, openingHours: source },
+    };
+    const validate = (candidate: Record<string, unknown>) => validateDependencyFreeSnapshot({
+      schemaVersion: 1,
+      generatedAt: verifiedAt,
+      records: { synthetic: candidate },
+    });
+    expect(validate(record)).toEqual([]);
+    expect(validate({ ...record, fieldSources: { openingHours: source } })).toContain('synthetic.phone: field source is required');
+    expect(validate({
+      ...record,
+      fieldSources: { phone: { ...source, checkedAt: 'invalid' }, openingHours: source },
+    })).toContain('synthetic.phone: field source is invalid');
+  });
+
+  it.each([
+    ['reviews', { reviews: [] }],
+    ['photos', { photos: [] }],
+    ['nested aggregateRating', { nested: { aggregateRating: {} } }],
+    ['rating', { rating: 5 }],
+    ['userRatingCount', { userRatingCount: 1 }],
+    ['photos in a fact', { services: [{ photos: [] }] }],
+    ['invalid fieldSources container', { fieldSources: [] }],
+    ['invalid externalSources container', { externalSources: {} }],
+    ['invalid openingHours container', { openingHours: {} }],
+    ['invalid hour', { openingHours: [{ dayOfWeek: 'monday', opens: '24:30', closes: '02:00' }] }],
+  ] as const)('rejects unsupported or malformed snapshot data: %s', (_label, value) => {
+    const verifiedAt = new Date().toISOString();
+    const source = { url: 'https://pharmacy.example/', sourceType: 'official', checkedAt: verifiedAt };
+    const fields = {
+      ...('openingHours' in value ? { openingHours: source } : {}),
+      ...('services' in value ? { services: source } : {}),
+    };
+    expect(validateDependencyFreeSnapshot({
+      schemaVersion: 1,
+      generatedAt: verifiedAt,
+      records: { synthetic: { checkedAt: verifiedAt, fieldSources: fields, ...value } },
+    }).length).toBeGreaterThan(0);
+  });
+
+  it('rejects a forbidden field inside otherwise valid source metadata', () => {
+    const verifiedAt = new Date().toISOString();
+    const source = {
+      url: 'https://pharmacy.example/',
+      sourceType: 'google_business_profile',
+      checkedAt: verifiedAt,
+      label: 'Example pharmacy',
+      fields: [],
+      placeId: 'test-place-id',
+    };
+    const validate = (externalSource: Record<string, unknown>) => validateDependencyFreeSnapshot({
+      schemaVersion: 1,
+      generatedAt: verifiedAt,
+      records: { synthetic: { checkedAt: verifiedAt, externalSources: [externalSource] } },
+    });
+    expect(validate(source)).toEqual([]);
+    expect(validate({ ...source, reviews: [] })).toContain('synthetic: externalSources contains unsupported properties or invalid sources');
+  });
+
   it('parses the official municipal page with field-level provenance', async () => {
     expect(parseItalianHours('Orario continuato da lunedì a sabato: 8.30-20.00; domenica chiuso')).toEqual(expect.arrayContaining([
       { dayOfWeek: 'monday', opens: '08:30', closes: '20:00' },
