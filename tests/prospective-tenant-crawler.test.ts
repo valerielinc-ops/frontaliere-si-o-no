@@ -2,10 +2,11 @@
 import { expect, it, vi } from 'vitest';
 import { fetchProspectiveTenantJobs } from '../scripts/update-prospective-tenant-jobs.mjs';
 
-it('crawls each listed vacancy once and excludes a detail without a municipality', async () => {
+it('resolves an official locality and excludes ambiguous or missing workplaces', async () => {
   const listing = 'https://sz.prospective.ch';
   const details = 'https://jobs.sz.ch';
-  const paths = Array.from({ length: 6 }, (_, i) =>
+  const localities = ['Ibach', ...Array(7).fill('Freienbach'), 'Colombier', null];
+  const paths = localities.map((_, i) =>
     `/offene-stellen/offerta-${i}/12345678-1234-1234-1234-${String(i).padStart(12, '0')}`);
   const request = vi.fn(async (input: string) => {
     const url = new URL(input);
@@ -26,20 +27,21 @@ it('crawls each listed vacancy once and excludes a detail without a municipality
       url: url.href,
       title,
       description,
-      ...(index === 5 ? {} : {
+      ...(localities[index] === null ? {} : {
         jobLocation: {
           '@type': 'Place',
-          address: { '@type': 'PostalAddress', addressLocality: 'Freienbach', addressRegion: 'Region Zentralschweiz', addressCountry: 'Schweiz' },
+          address: { '@type': 'PostalAddress', addressLocality: localities[index], addressRegion: 'Region Zentralschweiz', addressCountry: 'Schweiz' },
         },
       }),
     };
     return new Response(`<main><h1>${title}</h1><p>${description}</p></main><script type="application/ld+json">${JSON.stringify(posting)}</script>`);
   });
   const jobs = await fetchProspectiveTenantJobs('prospective-kanton-schwyz', { fetchImpl: request });
-  expect(jobs).toHaveLength(5);
-  expect(jobs.locationExclusions).toEqual({ count: 1, reasons: { 'location-missing': 1 } });
-  expect(jobs.map((job: { addressLocality: string }) => job.addressLocality)).toEqual(Array(5).fill('Freienbach'));
+  expect(jobs).toHaveLength(8);
+  expect(jobs.locationExclusions).toEqual({ count: 2, reasons: { 'location-unverifiable': 1, 'location-missing': 1 } });
+  expect(jobs.map((job: { addressLocality: string }) => job.addressLocality)).toEqual(['Ibach', ...Array(7).fill('Freienbach')]);
+  expect(jobs[0].canton).toBe('SZ');
   for (const path of paths) {
     expect(request.mock.calls.filter(([url]) => url === details + path)).toHaveLength(1);
   }
-}, 20_000);
+}, 25_000);

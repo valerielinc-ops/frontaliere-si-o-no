@@ -9,7 +9,8 @@ import { evaluateSourceBackedSwissGeography } from './lib/prospector/location-ev
 import { politeFetch } from './lib/prospector/polite-fetch.mjs';
 import { createSpecUrlPolicy } from './lib/prospector/public-fetch-policy.mjs';
 import { sourcePostingDateFields } from './lib/source-posting-date.mjs';
-import { isKnownSwissMunicipalityInCanton } from './lib/target-swiss-locations.mjs';
+import { resolveVacancyCanton } from './lib/vacancy-canton.mjs';
+import { swissMunicipalityCantons } from './lib/target-swiss-locations.mjs';
 import { settleVacancyLocations, VacancyLocationError } from './lib/vacancy-location-exclusion.mjs';
 
 const ZUG_KEY = 'prospective-kanton-zug';
@@ -51,27 +52,31 @@ async function parseVacancy({ id, url, text, tenant, companyKey, urlPolicy, fetc
   const fields = extractDetailFields(detail.body, detail.url, { recordUrl: detail.url });
   const candidates = fields.locationCandidates || [];
   if (fields.authoritativeLocationConflict) throw new VacancyLocationError(id, 'unverifiable');
-  const decisions = candidates.map((candidate) => {
-    if (candidate.addressCountry === 'Schweiz' && candidate.addressRegion === 'Region Zentralschweiz'
-      && candidate.addressLocality) {
-      // This source label names an area spanning several cantons. Resolve
-      // from the advertised municipality and postal code instead.
-      return evaluateSourceBackedSwissGeography([{
-        ...candidate, addressRegion: '', location: candidate.addressLocality,
-      }]);
+  const workplaces = new Map();
+  let hasForeignLocation = false;
+  for (const candidate of candidates) {
+    // This source region spans several cantons and provides no canton evidence.
+    const broadRegion = candidate.addressCountry === 'Schweiz' && candidate.addressRegion === 'Region Zentralschweiz';
+    const source = broadRegion
+      ? { ...candidate, addressRegion: '', location: candidate.addressLocality }
+      : candidate;
+    const { explicitlyForeign } = evaluateSourceBackedSwissGeography([source]);
+    if (explicitlyForeign) {
+      hasForeignLocation = true;
+      continue;
     }
-    return evaluateSourceBackedSwissGeography([candidate]);
-  });
-  const municipal = decisions.filter(({ candidate, geography }) =>
-    geography && isKnownSwissMunicipalityInCanton(candidate.addressLocality || geography.location, geography.canton));
-  if (!municipal.length && decisions.some(({ explicitlyForeign }) => explicitlyForeign)) return null;
-  const localities = new Set(municipal.map(({ candidate, geography }) =>
-    `${geography.canton}:${candidate.addressLocality || geography.location}`));
-  if (localities.size !== 1 || decisions.some(({ explicitlyForeign }) => explicitlyForeign)) {
+    const locality = (source.addressLocality || source.location || '').trim();
+    const matches = swissMunicipalityCantons(locality, { includeOfficialLocalities: true });
+    if (matches.length !== 1) continue;
+    const resolved = resolveVacancyCanton(locality, { fallbackCanton: null });
+    if (resolved === matches[0]) workplaces.set(locality, { locality, resolved, source });
+  }
+  if (hasForeignLocation && !workplaces.size) return null;
+  if (hasForeignLocation || workplaces.size !== 1) {
     throw new VacancyLocationError(id, candidates.length ? 'unverifiable' : 'missing');
   }
-  const { geography, candidate } = municipal[0];
-  if (geography.canton !== canton) return null;
+  const [{ locality, resolved, source }] = workplaces.values();
+  if (resolved !== canton) return null;
   const title = fields.title || text;
   const description = extractProspectiveDetailText(detail.body, { title: text }) || fields.description;
   if (!title || !description) throw new Error(`Invalid Prospective vacancy content: ${id}`);
@@ -80,10 +85,10 @@ async function parseVacancy({ id, url, text, tenant, companyKey, urlPolicy, fetc
     company, companyKey, companyDomain: new URL(detailOrigin).hostname, source: company,
     title, titleByLocale: { de: title }, description, descriptionByLocale: { de: description },
     sourceLang: 'de', crawledAt, url: detail.url, applyUrl: detail.url,
-    location: geography.location, canton: geography.canton,
-    addressLocality: candidate.addressLocality || geography.location,
-    addressCountry: 'CH', addressRegion: geography.canton,
-    postalCode: candidate.postalCode, streetAddress: candidate.streetAddress,
+    location: source.location || locality, canton: resolved,
+    addressLocality: locality,
+    addressCountry: 'CH', addressRegion: resolved,
+    postalCode: source.postalCode, streetAddress: source.streetAddress,
     employmentType: fields.employmentType || 'OTHER',
     ...sourcePostingDateFields(fields.datePosted || fields.postedDate),
   };
