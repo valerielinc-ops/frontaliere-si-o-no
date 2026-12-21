@@ -28,6 +28,7 @@ import {
 } from '../build-plugins/shared/expiredArchiveRoute';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
+import type { ExpiredArchiveRecordWithIdentity } from '../build-plugins/shared/expiredArchiveOwner';
 
 const emittedRoutePath = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string) => (
   buildCanonicalJobDetailPath(locale, canton, slug).replace(/\/+$/, '')
@@ -226,8 +227,8 @@ describe('expired route evidence', () => {
       slug,
       slugByLocale: { it: slug },
     };
-    const survivor: Record<string, any> = { ...identity, canton: 'AG' };
-    const historical: Record<string, any> = { ...identity, canton: 'SG' };
+    const survivor: ExpiredArchiveRecordWithIdentity = { ...identity, canton: 'AG' };
+    const historical: ExpiredArchiveRecordWithIdentity = { ...identity, canton: 'SG' };
     const agPath = emittedRoutePath('it', 'AG', slug);
     const sgPath = emittedRoutePath('it', 'SG', slug);
 

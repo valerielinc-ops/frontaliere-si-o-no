@@ -12,6 +12,7 @@ import { decontaminateEntries, decontaminateJobs } from '../scripts/decontaminat
 import { localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
 import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { snapshotSlugCorpus } from '../scripts/lib/slug-regeneration-proof.mjs';
+import type { ExpiredArchiveRecordWithIdentity } from '../build-plugins/shared/expiredArchiveOwner';
 
 // A flat `previousSlugs` entry with no locale bucket is served under all four
 // locales. Being the ACTIVE slug of one locale makes it a self-redirect there
@@ -34,7 +35,7 @@ const job = (extra: Record<string, unknown> = {}): any => ({
   ...extra,
 });
 
-const routeFor = (record: any, locale: string, slug: string): string | undefined =>
+const routeFor = (record: ExpiredArchiveRecordWithIdentity & { expiredAt?: unknown }, locale: string, slug: string): string | undefined =>
   jobDetailOwnershipPathsFor(locale, slug, record, { expired: record.expiredAt !== undefined })?.paths[0];
 
 const lost = (before: Set<string>, after: Set<string>): string[] =>
