@@ -439,9 +439,9 @@ describe('fast publisher isolated renderer dist', () => {
       expect(italianHtml).toMatch(indexRobotsMeta);
       expect(fullBuildSitemapLocs?.has(`https://frontaliereticino.ch${italianPage.path}`)).toBe(false);
       expect(receipt.sitemapEntries).toMatchObject([{
+        loc: `https://frontaliereticino.ch${germanPage.path}`,
         variants: [{ locale: 'de', loc: `https://frontaliereticino.ch${germanPage.path}`, alternates: [], changefreq: 'daily' }],
       }]);
-      expect(receipt.sitemapEntries[0]).not.toHaveProperty('loc');
       const germanLoc = `https://frontaliereticino.ch${germanPage.path}`;
       expect(receipt.pendingNewJobLocs).toEqual([germanLoc]);
       expect(receipt.sitemapEntries[0].newJobBlocks).toEqual([{
@@ -449,11 +449,67 @@ describe('fast publisher isolated renderer dist', () => {
         block: expect.stringContaining(`<loc>${germanLoc}</loc>`),
       }]);
 
+      const germanVariant = receipt.sitemapEntries[0].variants.find(
+        (variant: { locale: string }) => variant.locale === 'de',
+      );
+      const emptyJobsXml = '<?xml version="1.0"?><urlset></urlset>';
+      const deShard = `/sitemap-jobs-${germanVariant.cantonSlug}-de.xml`;
+      const sitemapIndex = `<?xml version="1.0"?><sitemapindex><sitemap><loc>https://frontaliereticino.ch/sitemap-jobs.xml</loc></sitemap><sitemap><loc>https://frontaliereticino.ch${deShard}</loc></sitemap></sitemapindex>`;
+      const preparedSitemaps = await prepareSitemapUpdates(
+        receipt,
+        path.join(root, 'test-publish-de-primary'),
+        [],
+        new Map(),
+        {},
+        fullBuildSitemapLocs,
+        new Set(),
+        emptyJobsXml,
+        async (url: string) => url.endsWith('/sitemap-index.xml') ? sitemapIndex : emptyJobsXml,
+      );
+      expect(preparedSitemaps.updates.has('/sitemap-jobs.xml')).toBe(false);
+      expect(preparedSitemaps.updates.get(deShard)).toContain(`<loc>${germanLoc}</loc>`);
+
       await expect(checkJobPageContracts(
         { ...receipt, pages: structuredClone(receipt.pages), sitemapEntries: [] },
         expectedPagePlan,
         fullBuildSitemapLocs,
       )).rejects.toThrow(`sitemap-eligible offer page is missing from the jobs sitemap receipt: ${germanPage.path}`);
+
+      const receiptWithoutPrimaryLoc = {
+        ...receipt,
+        sitemapEntries: receipt.sitemapEntries.map((entry: Record<string, unknown>) => {
+          const { loc: _loc, ...withoutLoc } = entry;
+          return withoutLoc;
+        }),
+      };
+      await expect(checkJobPageContracts(
+        receiptWithoutPrimaryLoc,
+        expectedPagePlan,
+        fullBuildSitemapLocs,
+      )).rejects.toThrow('[jobs-fast] sitemap receipt contains an invalid canonical URL');
+
+      await expect(checkJobPageContracts(
+        {
+          ...receipt,
+          sitemapEntries: receipt.sitemapEntries.map((entry: Record<string, unknown>) => ({ ...entry, loc: ' ' })),
+        },
+        expectedPagePlan,
+        fullBuildSitemapLocs,
+      )).rejects.toThrow('[jobs-fast] sitemap receipt contains an invalid canonical URL');
+
+      const italianLoc = `https://frontaliereticino.ch${italianPage.path}`;
+      const receiptWithUnallowlistedItalianRoute = {
+        ...receipt,
+        sitemapEntries: [{
+          loc: italianLoc,
+          variants: [{ locale: 'de', loc: germanLoc }],
+        }],
+      };
+      await expect(checkJobPageContracts(
+        receiptWithUnallowlistedItalianRoute,
+        expectedPagePlan,
+        fullBuildSitemapLocs,
+      )).rejects.toThrow(`sitemap receipt route is outside the full-build locale allowlist: ${italianLoc}`);
 
       const germanFile = path.join(distDir, germanPage.path.slice(1), 'index.html');
       const germanHtml = fs.readFileSync(germanFile, 'utf8');
