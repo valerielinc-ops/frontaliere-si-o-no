@@ -68,6 +68,23 @@ test('asset nodes in the content tree cannot contribute citations or retrieved l
   assert.equal(valid.shortVideos, true);
 });
 
+test('MIME asset types are excluded while textual responses retain their destinations', () => {
+  const ours = 'https://frontaliereticino.ch/guide/';
+  const cited = 'https://example.ch/textual-citation/';
+  const retrieved = 'https://example.ch/textual-retrieval/';
+  const report = inspectExport(JSON.stringify({ content: { content_type: 'text/plain', parts: [
+    { content_type: 'video/mp4', metadata: { sources: [{ url: ours }] } },
+    { type: 'Audio/MPEG', metadata: { citations: [{ url: ours }] } },
+    { content_type: 'text/html', metadata: {
+      citations: [{ type: 'image/png', url: ours }, { type: 'text/html', url: cited }],
+      sources: [{ type: 'text/plain', url: retrieved }],
+    } },
+  ] } }));
+  assert.equal(report.status, 'osservato_senza_riscontro');
+  assert.deepEqual(report.cited, [cited]);
+  assert.deepEqual(report.retrieved, [retrieved, cited]);
+});
+
 test('short video visibility is independent of the citation observation', () => {
   const fanout = [
     { id: '01', ...inspectExport(JSON.stringify({ short_videos: [{ url: 'https://example.ch/video/' }] })) },

@@ -35,7 +35,7 @@ const RETRIEVED = /^(search_result_groups|search_results|results|entries|retriev
 const DESTINATION = /^(url|link|source_url|uri)$/i;
 const LINK_CHILDREN = /^(items|links|references|sources|entries|results|search_results|search_result_groups|search_display_results)$/i;
 const ASSET = /(?:favicon|thumbnail|icon|image|logo|asset|attachment)/i;
-const ASSET_TYPE = /(?:^|[_-])(?:asset|media|image|thumbnail|favicon|icon|logo|attachment|audio|video)(?:$|[_-])/i;
+const ASSET_TYPE = /^(?:image|audio|video)\/|(?:^|[_-])(?:asset|media|image|thumbnail|favicon|icon|logo|attachment|audio|video)(?:$|[_-])/i;
 const QUERY = /^(q|query|queries|search_query|search_queries|search_model_queries|fanout_queries)$/i;
 const VIDEO = /^(short_videos|video_shorts|short_video_results|video_brevi)$/i;
 
