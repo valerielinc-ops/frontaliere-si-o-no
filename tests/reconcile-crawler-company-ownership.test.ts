@@ -933,25 +933,22 @@ describe('issue #6759 reconciliation', () => {
     expect(reversed.unmergeable).toBe(forward.unmergeable);
   });
 
-  // Dato vivo: il dry run gira sulle slice attive e scadute reali del checkout, riscritte dai cron.
-  it.skipIf(SKIP_LIVE_DATA)('observes a zero-change dry run after repairing the SOH stale-writer resurrection', () => {
-    const dryRun = JSON.parse(execFileSync(
-      process.execPath,
-      ['scripts/reconcile-crawler-company-ownership.mjs'],
-      { encoding: 'utf8' },
-    ));
-    const soh = dryRun.report.find(
-      (entry: { retired?: string }) => entry.retired === 'solothurner-spitaeler',
+  it('refuses the ambiguous SOH stale-writer route without changing the archive', () => {
+    const file = 'data/jobs/expired/by-crawler/soh-solothurner-spitaeler.json';
+    const alias = 'informatica-informatica-in-formazione-f-m-d-solothurner-spitaler-ag-soh-solothurn';
+    const before = readFileSync(file);
+    let failure: unknown;
+    try {
+      execFileSync(process.execPath, ['scripts/reconcile-crawler-company-ownership.mjs'], { encoding: 'utf8' });
+    } catch (error) {
+      failure = error;
+    }
+    expect(failure).toBeInstanceOf(Error);
+    const stderr = String((failure as NodeJS.ErrnoException & { stderr?: Buffer }).stderr || '');
+    expect(stderr).toContain(
+      `route unresolved:${JSON.stringify(['en', alias])} is owned by more than one job`,
     );
-
-    expect(dryRun.mode).toBe('dry-run');
-    expect(soh).toMatchObject({
-      canonical: 'soh-solothurner-spitaeler',
-      active: { skipped: 'retired active slice already absent' },
-      archive: {
-        skipped: 'retired expired slice already absent; canonical archive already deduplicated',
-      },
-    });
+    expect(readFileSync(file)).toEqual(before);
   });
 
   it('merges expired aliases by locale route without losing soft landings', () => {
