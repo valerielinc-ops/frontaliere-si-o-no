@@ -217,6 +217,27 @@ describe('proiezione esplicita del netto transitorio', () => {
   expect(b.savingsEUR).toBeCloseTo(b.savingsCHF * oldInputs.customExchangeRate);
  });
 
+ it.each([[70_000, 5833.33], [80_000, 6666.67]])(
+  'accetta il mensile al centesimo per CHF %i annui e conserva la ritenuta stimata',
+  (annualIncomeCHF, matchingMonthlyCHF) => {
+   const inputs = { ...oldInputs, annualIncomeCHF };
+   const project = (monthlyCHF: number) => {
+    const annualTaxableIncomeCHF = monthlyCHF * 12;
+    const estimate = calculateTicinoWithholdingEstimate({
+     year: 2027, annualTaxableIncomeCHF, profile: oldProfile, confirmedPayrollCode: 'A0',
+    });
+    if (estimate.status !== 'estimated') throw new Error('Ritenuta attesa per A0');
+    return { estimate, projection: calculateTransitionalFrontierNet(inputs, estimate, annualTaxableIncomeCHF, true) };
+   };
+
+   const { estimate, projection } = project(matchingMonthlyCHF);
+   expect(projection?.comparison.itResident.taxes).toBe(estimate.annualWithholdingCHF);
+   expect(project(matchingMonthlyCHF - 0.01).projection).toBeUndefined();
+   expect(project(matchingMonthlyCHF + 0.01).projection).toBeUndefined();
+   expect(project(matchingMonthlyCHF + 1).projection).toBeUndefined();
+  },
+ );
+
  it('include gli assegni imponibili nella base e separa la quota sanitaria', () => {
   const inputs = { ...oldInputs, maritalStatus: 'MARRIED' as const, children: 1, enableOldFrontierHealthTax: true };
   const withholding = calculateTicinoWithholdingEstimate({

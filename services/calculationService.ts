@@ -218,8 +218,9 @@ export function calculateTransitionalFrontierNet(
      !Number.isFinite(inputs.customExchangeRate) || inputs.customExchangeRate <= 0 ||
      !Number.isInteger(inputs.children) || inputs.children < 0 || inputs.children > TI_TARIFF_MAX_CHILDREN) return;
  const modeledTaxableCHF = ticinoSourceTaxableIncomeCHF(inputs.annualIncomeCHF, inputs.children);
+ // Il pannello accetta un imponibile mensile con due decimali, annualizzato su 12 mesi.
  if (annualTaxableIncomeCHF === undefined ||
-     Math.round(modeledTaxableCHF * 100) !== Math.round(annualTaxableIncomeCHF * 100) ||
+     Math.round((modeledTaxableCHF / 12) * 100) !== Math.round((annualTaxableIncomeCHF / 12) * 100) ||
      withholding.annualWithholdingCHF !== annualTaxableIncomeCHF * withholding.rate ||
      ticinoTariffCode(inputs) !== withholding.code) return;
 
