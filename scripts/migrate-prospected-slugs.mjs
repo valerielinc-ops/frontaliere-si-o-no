@@ -23,6 +23,7 @@ import {
 } from './lib/dedicated-crawler-common.mjs';
 import { listSliceFileNames } from './lib/crawler-slice-files.mjs';
 import { buildSlug } from './lib/regenerate-slugs-helpers.mjs';
+import { jobDetailOwnershipPathsFor } from './lib/published-slug-stability.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SLICES_DIR = path.join(ROOT, 'data', 'jobs', 'by-crawler');
@@ -168,10 +169,22 @@ function activeSlugsByLocale(job, locale) {
     .filter(Boolean);
 }
 
+function unresolvedActiveRouteKey(locale, slug) {
+  return `unresolved:${JSON.stringify([locale, slug])}`;
+}
+
+function activeRouteKeysForSlug(job, locale, slug) {
+  const ownership = jobDetailOwnershipPathsFor(locale, slug, job, { expired: false });
+  if (!ownership || ownership.paths.length === 0) return [unresolvedActiveRouteKey(locale, slug)];
+  return ownership.paths;
+}
+
 /**
- * Build the active `(locale, slug) -> owner` map used by the migration
- * preflight. Keeping this pure makes the cross-slice collision rule directly
- * testable without writing cron data.
+ * Build the active emitted-URL -> owner map used by the migration preflight.
+ * The locale and slug identify a URL only after the renderer's canton section
+ * is known. Missing/invalid canton evidence remains an unresolved claim for
+ * the same coarse locale/slug, so it blocks a planned write without making
+ * two known canton paths collide.
  */
 export function buildProspectedSlugOwnerMap(records) {
   const owners = new Map();
@@ -180,7 +193,9 @@ export function buildProspectedSlugOwnerMap(records) {
     const owner = record.owner || activeJobOwner(job, record.fallbackOwner || 'active:<unknown>');
     for (const locale of LOCALES) {
       for (const slug of activeSlugsByLocale(job, locale)) {
-        addSlugOwner(owners, locale + ':' + slug, owner);
+        for (const routeKey of activeRouteKeysForSlug(job, locale, slug)) {
+          addSlugOwner(owners, routeKey, owner);
+        }
       }
     }
   }
@@ -212,12 +227,15 @@ function readActiveSlugOwners() {
     const slugByLocale = entry.slugByLocale && typeof entry.slugByLocale === 'object'
       ? entry.slugByLocale
       : {};
+    const routeOwner = { ...entry, slug: String(entry.canonicalSlug || '').trim(), slugByLocale };
     for (const locale of LOCALES) {
       const slugs = locale === 'it'
         ? [slugByLocale.it, entry.canonicalSlug]
         : [slugByLocale[locale]];
       for (const slug of slugs.map((value) => String(value || '').trim()).filter(Boolean)) {
-        addSlugOwner(owners, locale + ':' + slug, owner);
+        for (const routeKey of activeRouteKeysForSlug(routeOwner, locale, slug)) {
+          addSlugOwner(owners, routeKey, owner);
+        }
       }
     }
   }
@@ -239,18 +257,33 @@ export function validateProspectedSlugPlans(entries, activeSlugOwners = new Map(
   const seen = cloneSlugOwnerMap(activeSlugOwners);
   for (const entry of entries) {
     const owners = entryOwners(entry);
+    const plannedJob = {
+      ...entry.job,
+      slug: entry.plan.nextSlugByLocale.it,
+      slugByLocale: { ...(entry.job.slugByLocale || {}), ...entry.plan.nextSlugByLocale },
+    };
     for (const locale of LOCALES) {
       const slug = entry.plan.nextSlugByLocale[locale];
-      const key = locale + ':' + slug;
-      const previousOwners = seen.get(key) || new Set();
-      const previousOwner = [...previousOwners].find((owner) => !owners.has(owner));
-      if (previousOwner) {
-        throw new Error(
-          'Refusing prospected slug migration: ' + key + ' is claimed by '
-          + previousOwner + ' and ' + [...owners].find((owner) => owner !== previousOwner),
-        );
+      const unresolvedKey = unresolvedActiveRouteKey(locale, slug);
+      // Model the row after this plan is applied so a newly assigned Italian
+      // master slug reserves the legacy-TI mirror the active renderer emits.
+      const routeKeys = activeRouteKeysForSlug(plannedJob, locale, slug);
+      if (routeKeys.length === 1 && routeKeys[0] === unresolvedKey) {
+        throw new Error(`Refusing prospected slug migration: ${locale}:${slug} has unresolved canton ownership`);
       }
-      addSlugOwner(seen, key, [...owners][0]);
+      for (const key of routeKeys) {
+        for (const claimKey of [key, unresolvedKey]) {
+          const previousOwners = seen.get(claimKey) || new Set();
+          const previousOwner = [...previousOwners].find((owner) => !owners.has(owner));
+          if (previousOwner) {
+            throw new Error(
+              `Refusing prospected slug migration: ${locale}:${slug} (${key}) is claimed by `
+              + previousOwner + ' and ' + [...owners].find((owner) => owner !== previousOwner),
+            );
+          }
+        }
+        addSlugOwner(seen, key, [...owners][0]);
+      }
     }
   }
   return entries;

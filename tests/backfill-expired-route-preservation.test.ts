@@ -9,8 +9,12 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { processSlice } from '../scripts/backfill-expired-from-history.mjs';
+import { collapseBackfillArchiveCandidates, processSlice } from '../scripts/backfill-expired-from-history.mjs';
 import { carryReplacedExpiredEntry, localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+} from '../scripts/lib/published-slug-stability.mjs';
 
 type Row = Record<string, any>;
 
@@ -58,9 +62,15 @@ function commit({ active, expired }: { active?: Row[]; expired?: Row[] }) {
  */
 const unrelatedDrop = () => activeJob('acme-unrelated', 'custode-airolo', 999);
 
-const run = () => processSlice(FILE, { rootDir: root });
+const run = () => processSlice(FILE, { rootDir: root, includeRouteSnapshots: true });
 
 const routesOf = (rows: Row[]) => new Set(rows.flatMap((row) => [...localeRouteKeys(row)]));
+const routePath = (locale: string, slug: string, canton = 'TI') => jobDetailOwnershipPathsFor(
+  locale,
+  slug,
+  { slug, slugByLocale: { [locale]: slug }, canton, expiredAt: '2026-01-01T00:00:00.000Z' },
+  { expired: true },
+)?.paths[0];
 const missing = (before: Set<string>, rows: Row[]) => {
   const after = routesOf(rows);
   return [...before].filter((key) => !after.has(key)).sort();
@@ -77,6 +87,7 @@ function record(slug: string, source: number, extra: Row = {}): Row {
     company: 'Acme',
     companyKey: 'acme',
     location: 'Chiasso',
+    canton: 'TI',
     slugByLocale: { it: slug },
     descriptionByLocale: {},
     expiredAt: daysAgo(30),
@@ -93,6 +104,7 @@ function activeJob(id: string, slug: string, source: number, extra: Row = {}): R
     company: 'Acme',
     companyKey: 'acme',
     location: 'Chiasso',
+    canton: 'TI',
     slugByLocale: { it: slug },
     url: sourceUrl(source),
     crawledAt: daysAgo(5),
@@ -115,7 +127,7 @@ afterEach(() => {
 });
 
 describe('history backfill: served expired routes', () => {
-  it('keeps every route when a newer lost job reuses the slug under another source identity', () => {
+  it('refuses to overwrite a different expired owner when a lost job reuses its emitted route', () => {
     const archived = record('magazziniere-chiasso', 1, {
       slugByLocale: { it: 'magazziniere-chiasso', de: 'lagerist-chiasso' },
       previousSlugsByLocale: { it: ['addetto-magazzino-chiasso'], fr: ['magasinier-chiasso'] },
@@ -129,31 +141,31 @@ describe('history backfill: served expired routes', () => {
     commit({ active: [lost, unrelatedDrop()], expired: [archived] });
     commit({ active: [] });
     const before = routesOf([archived]);
+    const expiredBytes = readFileSync(expiredPath());
 
-    run();
+    const result = run();
 
     const rows = readArchive();
     expect(missing(before, rows)).toEqual([]);
-    expect(routesOf(rows).has('de:logistiker-chiasso')).toBe(true);
-    expect(rows.map((row) => row.slug).sort()).toEqual(['custode-airolo', 'magazziniere-chiasso']);
-    expect(rows.find((row) => row.slug === 'magazziniere-chiasso')?.sourceIdentity)
-      .toBe(`url:${sourceUrl(2)}`);
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
 
-  it('keeps the routes of an older lost job that it does not let replace the record', () => {
+  it('refuses an older lost job that collides with a different expired route owner', () => {
     const lost = activeJob('acme-2', 'autista-lugano', 2, {
       slugByLocale: { it: 'autista-lugano', en: 'driver-lugano' },
       crawledAt: daysAgo(60),
     });
     commit({ active: [lost] });
     commit({ active: [], expired: [record('autista-lugano', 1, { expiredAt: daysAgo(10) })] });
+    const expiredBytes = readFileSync(expiredPath());
 
-    run();
+    const result = run();
 
-    const rows = readArchive();
-    expect(routesOf(rows).has('en:driver-lugano')).toBe(true);
-    expect(rows).toHaveLength(1);
-    expect(rows[0].sourceIdentity).toBe(`url:${sourceUrl(1)}`);
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
 
   it.each([
@@ -209,7 +221,7 @@ describe('history backfill: served expired routes', () => {
 
     run();
 
-    expect(routesOf(readArchive()).has('it:portiere-davos')).toBe(true);
+    expect(routesOf(readArchive()).has(routePath('it', 'portiere-davos'))).toBe(true);
   });
 
   it('merges an unserved historical slug into the record of the same posting', () => {
@@ -220,8 +232,8 @@ describe('history backfill: served expired routes', () => {
 
     const rows = readArchive();
     expect(rows.map((row) => row.slug)).toEqual(['chef-locarno']);
-    expect(routesOf(rows).has('it:cuoco-locarno')).toBe(true);
-    expect(routesOf(rows).has('de:koch-locarno')).toBe(true);
+    expect(routesOf(rows).has(routePath('it', 'cuoco-locarno'))).toBe(true);
+    expect(routesOf(rows).has(routePath('de', 'koch-locarno'))).toBe(true);
   });
 
   it('keeps separate records for postings that only share a listing-page identity', () => {
@@ -317,7 +329,7 @@ describe('history backfill: served expired routes', () => {
     run();
 
     expect(missing(before, first)).toEqual([]);
-    expect(routesOf(first).has('de:mitarbeiter-umschlag-dintikon')).toBe(true);
+    expect(routesOf(first).has(routePath('de', 'mitarbeiter-umschlag-dintikon'))).toBe(true);
     expect(missing(before, readArchive())).toEqual([]);
   });
 });
@@ -351,8 +363,8 @@ describe('history backfill: one listing URL for successive postings', () => {
     const { first, second } = runTwice();
 
     expect(routesBySlug(first)).toEqual({
-      old: ['de:alt', 'it:old'],
-      new: ['de:neu', 'it:new'],
+      old: [routePath('de', 'alt'), routePath('it', 'old')].sort(),
+      new: [routePath('de', 'neu'), routePath('it', 'new')].sort(),
     });
     expect(second).toEqual(first);
   });
@@ -363,7 +375,7 @@ describe('history backfill: one listing URL for successive postings', () => {
 
     const { first, second } = runTwice();
 
-    expect(routesBySlug(first)).toEqual({ old: ['it:old'] });
+    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')] });
     expect(second).toEqual(first);
   });
 
@@ -373,7 +385,7 @@ describe('history backfill: one listing URL for successive postings', () => {
 
     const { first, second } = runTwice();
 
-    expect(routesBySlug(first)).toEqual({ old: ['it:old'], new: ['it:new'] });
+    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')], new: [routePath('it', 'new')] });
     expect(second).toEqual(first);
   });
 
@@ -397,12 +409,12 @@ describe('history backfill: one listing URL for successive postings', () => {
     expect(first).toHaveLength(2);
     const routes = routesBySlug(first);
     expect(routes['archive-current']).toEqual(expect.arrayContaining([
-      'it:archive-current', 'it:archive-historical',
-      'de:archive-historical', 'en:archive-historical', 'fr:archive-historical',
+      routePath('it', 'archive-current'), routePath('it', 'archive-historical'),
+      routePath('de', 'archive-historical'), routePath('en', 'archive-historical'), routePath('fr', 'archive-historical'),
     ]));
     expect(routes['recovered-current']).toEqual(expect.arrayContaining([
-      'it:recovered-current', 'it:recovered-historical',
-      'de:recovered-historical', 'en:recovered-historical', 'fr:recovered-historical',
+      routePath('it', 'recovered-current'), routePath('it', 'recovered-historical'),
+      routePath('de', 'recovered-historical'), routePath('en', 'recovered-historical'), routePath('fr', 'recovered-historical'),
     ]));
     expect(second).toEqual(first);
   });
@@ -425,7 +437,7 @@ describe('history backfill: one listing URL for successive postings', () => {
     commit({});
     run();
 
-    expect(routesBySlug(first)).toEqual({ old: ['it:old'], new: ['it:new'] });
+    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')], new: [routePath('it', 'new')] });
     expect(routesBySlug(second)).toEqual(routesBySlug(first));
     // The second run only completes `a`'s identity history with its own primary
     // identity (the existing same-slug merge); from there nothing moves.
@@ -439,7 +451,7 @@ describe('history backfill: one listing URL for successive postings', () => {
     const { first, second } = runTwice();
 
     expect(first.map((row) => row.slug)).toEqual(['lattoniere-esperto-faido']);
-    expect(routesOf(first).has('it:lattoniere-faido')).toBe(true);
+    expect(routesOf(first).has(routePath('it', 'lattoniere-faido'))).toBe(true);
     expect(hex8Routes(first)).toEqual([]);
     expect(second).toEqual(first);
   });
@@ -467,7 +479,7 @@ describe('history backfill: one listing URL for successive postings', () => {
     expect(Object.keys(routesBySlug(first)).sort())
       .toEqual(['gessatore-faido', 'lattoniere-esperto-faido']);
     expect(routesBySlug(first)['lattoniere-esperto-faido'])
-      .toEqual(['it:lattoniere-esperto-faido', 'it:lattoniere-faido']);
+      .toEqual([routePath('it', 'lattoniere-esperto-faido'), routePath('it', 'lattoniere-faido')]);
     expect(second).toEqual(first);
   });
 
@@ -479,7 +491,7 @@ describe('history backfill: one listing URL for successive postings', () => {
     const { first, second } = runTwice();
 
     expect(first.map((row) => row.slug)).toEqual(['selciatore-esperto-olivone']);
-    expect(routesOf(first).has('it:selciatore-olivone')).toBe(true);
+    expect(routesOf(first).has(routePath('it', 'selciatore-olivone'))).toBe(true);
     expect(hex8Routes(first)).toEqual([]);
     expect(second).toEqual(first);
   });
@@ -503,5 +515,301 @@ describe('replacing an archived record with a newer payload (cleanup-jobs)', () 
 
   it('accepts a payload that replaces nothing', () => {
     expect(carryReplacedExpiredEntry(record('barista-ascona', 3), undefined, 'test')).toBe(true);
+  });
+});
+
+describe('history backfill complete ownership and evidence gates', () => {
+  it('refuses an active/expired owner collision before changing either target file', () => {
+    const historicalActive = activeJob('acme-active', 'shared-route', 31, { firstSeenAt: daysAgo(70) });
+    const currentActive = activeJob('acme-active', 'shared-route', 31);
+    const conflictingExpired = record('shared-route', 32);
+    commit({ active: [historicalActive] });
+    commit({ active: [currentActive], expired: [conflictingExpired] });
+    const activeBytes = readFileSync(activePath());
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.activeEnriched).toBe(1);
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(activePath())).toEqual(activeBytes);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
+  it('refuses an active route that collides with an expired record alias before writing', () => {
+    const active = activeJob('acme-active', 'shared-route', 31);
+    const expiredAlias = record('retired-route', 32, {
+      previousSlugsByLocale: { it: ['shared-route'] },
+      previousSlugCantonByLocale: { it: { 'shared-route': 'TI' } },
+    });
+    commit({ active: [active], expired: [expiredAlias] });
+    const activeBytes = readFileSync(activePath());
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(activePath())).toEqual(activeBytes);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
+  it('keeps equal locale slugs when their emitted canton paths differ', () => {
+    const current = activeJob('acme-active', 'shared-route', 31, { canton: 'TI' });
+    const expiredOtherCanton = record('shared-route', 32, { canton: 'ZH' });
+    commit({ active: [current], expired: [expiredOtherCanton] });
+
+    const result = run();
+
+    expect(result?.refusedRoutes).toBe(0);
+    expect(result?.ambiguousRoutes).toBe(0);
+    const routeOwners = (result?.routesAfter || []).filter(
+      (route) => route.locale === 'it' && route.slug === 'shared-route',
+    );
+    expect(routeOwners.map((route) => route.cantons).flat().sort()).toEqual(['TI', 'ZH']);
+    expect(new Set(routeOwners.map((route) => route.routeKey)).size).toBe(2);
+    expect(readArchive()).toHaveLength(1);
+    expect(readArchive()[0].canton).toBe('ZH');
+  });
+
+  it('preserves the exact master canton route and legacy-TI mirror when backfill archives a lost active job', () => {
+    const masterSlug = 'sachbearbeiter-acme-zurich-master';
+    const lost = activeJob('acme-master-route', masterSlug, 39, {
+      canton: 'ZH',
+      slugByLocale: {
+        it: 'sachbearbeiter-acme-zurich',
+        en: 'clerk-acme-zurich',
+        de: 'sachbearbeiter-acme-zurich',
+        fr: 'assistant-acme-zurich',
+      },
+    });
+    commit({ active: [lost] });
+    commit({ active: [] });
+
+    const result = run();
+
+    const archived = readArchive().find((entry) => entry.sourceIdentity === `url:${sourceUrl(39)}`);
+    expect(archived).toBeDefined();
+    if (!archived) throw new Error('backfill did not persist the identified posting');
+    expect(result?.refusedRoutes).toBe(0);
+    const expectedMasterPaths = new Set(jobDetailOwnershipRouteClaimsFor(lost, { expired: false })
+      .filter((claim) => claim.locale === 'it' && claim.slug === masterSlug && claim.resolved)
+      .flatMap((claim) => (claim.path ? [claim.path] : [])));
+    const archiveMasterClaims = jobDetailOwnershipRouteClaimsFor(archived, { expired: true })
+      .filter((claim) => claim.locale === 'it' && claim.slug === masterSlug);
+    expect(new Set(archiveMasterClaims.filter((claim) => claim.resolved && claim.path)
+      .flatMap((claim) => (claim.path ? [claim.path] : [])))).toEqual(expectedMasterPaths);
+    expect(archiveMasterClaims.every((claim) => claim.resolved && claim.routeOwner === true)).toBe(true);
+    expect(archived?.routeOwners).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        locale: 'it', slug: masterSlug, canton: 'ZH',
+        path: jobDetailOwnershipPathsFor('it', masterSlug, lost, { expired: false })?.paths[0],
+      }),
+      expect.objectContaining({
+        locale: 'it', slug: masterSlug, canton: 'TI',
+        path: jobDetailOwnershipPathsFor('it', masterSlug, { ...lost, canton: 'TI' }, { expired: true })?.paths[0],
+      }),
+    ]));
+  });
+
+  it('recovers historical expired entries with one slug from distinct canton paths', () => {
+    const expiredTi = record('shared-history-route', 41, { canton: 'TI' });
+    const expiredZurich = record('shared-history-route', 42, { canton: 'ZH' });
+    commit({ active: [], expired: [expiredTi, expiredZurich] });
+    commit({ active: [], expired: [] });
+
+    const result = run();
+
+    expect(result?.refusedRoutes).toBe(0);
+    expect(readArchive().map((entry) => entry.canton).sort()).toEqual(['TI', 'ZH']);
+    const routeOwners = (result?.routesAfter || []).filter(
+      (route) => route.locale === 'it' && route.slug === 'shared-history-route',
+    );
+    expect(routeOwners.map((route) => route.cantons).flat().sort()).toEqual(['TI', 'ZH']);
+    expect(new Set(routeOwners.map((route) => route.routeKey)).size).toBe(2);
+  });
+
+  it('refuses two historical owners of the same emitted path without writing either', () => {
+    const firstOwner = record('shared-historical-owner-route', 47, { canton: 'TI' });
+    const secondOwner = record('shared-historical-owner-route', 48, { canton: 'TI' });
+    commit({ active: [], expired: [firstOwner, secondOwner] });
+    commit({ active: [], expired: [] });
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
+  it('collapses exact emitted-path duplicates beside a distinct canton path', () => {
+    const current = record('shared-component-route', 43, { canton: 'TI' });
+    const aliasOwner = record('renamed-component-route', 43, {
+      canton: 'TI',
+      previousSlugsByLocale: { it: ['shared-component-route'] },
+      previousSlugCantonByLocale: { it: { 'shared-component-route': 'TI' } },
+    });
+    const otherCanton = record('shared-component-route', 44, { canton: 'ZH' });
+
+    const collapsed = collapseBackfillArchiveCandidates([current, aliasOwner, otherCanton]);
+
+    expect(collapsed).toHaveLength(2);
+    expect(collapsed.map((entry) => entry.canton).sort()).toEqual(['TI', 'ZH']);
+  });
+
+  it('refuses a newly recovered route with an invalid explicit canton before writing', () => {
+    const lost = activeJob('acme-invalid-canton', 'invalid-route', 33, {
+      firstSeenAt: daysAgo(70),
+      canton: 'ZZ',
+      location: 'Lugano',
+    });
+    commit({ active: [lost], expired: [] });
+    commit({ active: [], expired: [] });
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.unresolvedRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
+  it('refuses an expired alias with an invalid mapped canton instead of using its row canton', () => {
+    const invalidAlias = record('current-route', 34, {
+      canton: 'TI',
+      previousSlugsByLocale: { it: ['invalid-alias'] },
+      previousSlugCantonByLocale: { it: { 'invalid-alias': 'ZZ' } },
+    });
+    commit({ active: [], expired: [invalidAlias] });
+    commit({ active: [], expired: [] });
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.unresolvedRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
+  it('refuses a known route when an unresolved owner already claims the same locale and slug', () => {
+    const unresolved = record('shared-unknown-route', 45, {
+      canton: 'ZZ',
+      location: 'Lugano',
+    });
+    const known = record('shared-unknown-route', 46, { canton: 'TI' });
+    commit({ active: [], expired: [unresolved] });
+    commit({ active: [], expired: [unresolved, known] });
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
+  it('refuses same-route expired owners when one owner has no posting identity', () => {
+    const unknownExpired = record('shared-route', 71);
+    delete unknownExpired.sourceIdentity;
+    const knownExpired = record('shared-route', 72);
+    commit({ active: [], expired: [unknownExpired, knownExpired] });
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
+  it('deduplicates repeated blob OIDs without changing recovered records or canton route evidence', () => {
+    const lost = activeJob('acme-lost', 'caporeparto-lugano', 41, {
+      firstSeenAt: daysAgo(50),
+      canton: 'TI',
+      slugByLocale: {
+        it: 'caporeparto-lugano',
+        de: 'teamleiter-lugano',
+        en: 'team-lead-lugano',
+        fr: 'chef-equipe-lugano',
+      },
+      previousSlugsByLocale: {
+        it: ['capo-lugano'],
+        de: ['leiter-lugano'],
+      },
+      previousSlugCantonByLocale: {
+        it: { 'capo-lugano': 'TI' },
+        de: { 'leiter-lugano': 'TI' },
+      },
+    });
+    commit({ active: [lost] });
+    commit({ active: [] });
+    commit({ active: [lost] }); // same blob OID as the first commit
+    commit({ active: [] });
+
+    const controlParent = mkdtempSync(path.join(tmpdir(), 'backfill-expired-no-dedup-'));
+    const controlRoot = path.join(controlParent, 'repo');
+    // A Git clone copies the committed object graph as Git objects and avoids
+    // racing Vitest workers while recursively copying a live `.git/objects`
+    // directory in parallel tests.
+    git(['clone', '--quiet', '--no-hardlinks', root, controlRoot]);
+    const optimized = run();
+    const reference = processSlice(FILE, {
+      rootDir: controlRoot,
+      byCrawlerDir: path.join(controlRoot, 'data', 'jobs', 'by-crawler'),
+      expiredDir: path.join(controlRoot, 'data', 'jobs', 'expired', 'by-crawler'),
+      deduplicateHistoryBlobs: false,
+      includeRouteSnapshots: true,
+    });
+    const optimizedArchive = readArchive();
+    const referenceArchive = JSON.parse(readFileSync(
+      path.join(controlRoot, 'data', 'jobs', 'expired', 'by-crawler', FILE),
+      'utf8',
+    ));
+
+    expect(optimized?.lostJobs).toBeGreaterThan(0);
+    expect(optimized?.added).toBeGreaterThan(0);
+    expect(optimized?.historyBlobParseCount).toBe(optimized?.historyBlobCount);
+    expect(reference?.historyBlobParseCount).toBeGreaterThan(reference?.historyBlobCount || 0);
+    expect(optimizedArchive).toEqual(referenceArchive);
+    expect(optimizedArchive[0].previousSlugCantonByLocale).toEqual({
+      it: { 'capo-lugano': 'TI' },
+      de: { 'leiter-lugano': 'TI' },
+    });
+    for (const [locale, slug] of [
+      ['it', 'caporeparto-lugano'], ['de', 'teamleiter-lugano'], ['en', 'team-lead-lugano'],
+      ['fr', 'chef-equipe-lugano'], ['it', 'capo-lugano'], ['de', 'leiter-lugano'],
+    ]) {
+      expect(optimized?.routesAfter).toEqual(expect.arrayContaining([
+        expect.objectContaining({ locale, slug, resolved: true }),
+      ]));
+    }
+    expect(optimized?.routesAfter.find((route) => route.locale === 'it' && route.slug === 'capo-lugano')?.cantons)
+      .toContain('TI');
+    rmSync(controlParent, { recursive: true, force: true });
+  });
+
+  it('discovers a renamed slice predecessor and recovers its historical posting', () => {
+    const oldPath = path.join(root, 'data', 'jobs', 'by-crawler', 'acme-legacy.json');
+    const previous = activeJob('acme-renamed', 'impiegato-mendrisio', 51, { firstSeenAt: daysAgo(60) });
+    writeFileSync(oldPath, `${JSON.stringify([previous], null, 2)}\n`);
+    const commitWithDate = (message: string) => {
+      clock += 60;
+      const date = `${clock} +0000`;
+      git(['add', '-A']);
+      git(['commit', '-qm', message], { GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date });
+    };
+    commitWithDate('legacy crawler path');
+    git(['mv', oldPath, activePath()]);
+    commitWithDate('rename crawler path');
+    writeFileSync(activePath(), '[]\n');
+    commitWithDate('posting disappeared');
+
+    const result = run();
+
+    expect(result?.historyComplete).toBe(true);
+    expect(result?.historyBlobParseCount).toBe(result?.historyBlobCount);
+    expect(readArchive().some((row) => row.slug === 'impiegato-mendrisio')).toBe(true);
   });
 });

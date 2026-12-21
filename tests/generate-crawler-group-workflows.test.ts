@@ -2610,7 +2610,7 @@ describe('cross-repo crawler execution artifacts', () => {
         .map((observer: any) => fs.readFileSync(path.join(outDir, observer.source), 'utf8')),
     ];
     const citedRuntimePaths = [...new Set(contents.flatMap((content: string) =>
-      [...content.matchAll(/\b(?:scripts\/[A-Za-z0-9._/-]+\.(?:cjs|js|json|jsonc|mjs|sh|ts|yaml|yml)|functions\/src\/githubApiHeaders\.js)\b/g)]
+      [...content.matchAll(/\b(?:scripts\/[A-Za-z0-9._/-]+\.(?:cjs|js|json|jsonc|mjs|sh|ts|yaml|yml)|functions\/src\/githubApiHeaders\.js|build-plugins\/shared\/cantonResolvers\.mjs|data\/canton-url-slugs\.json)\b/g)]
         .map((match) => match[0]),
     ))].filter((runtimePath) => !CORPUS_OBSERVER_FILES.some(
       ({ target }) => target === runtimePath,
@@ -2638,7 +2638,12 @@ describe('cross-repo crawler execution artifacts', () => {
     );
     expect(importClosure).toContain('scripts/lib/job-identity.mjs');
     expect(importClosure).toContain('scripts/lib/stable-stringify.mjs');
-    const requiredPaths = [...importClosure, 'scripts/ci/crawler-generation-roster.json'].sort();
+    const requiredPaths = [
+      ...importClosure,
+      'build-plugins/shared/cantonResolvers.mjs',
+      'data/canton-url-slugs.json',
+      'scripts/ci/crawler-generation-roster.json',
+    ].sort();
 
     for (const jobId of ['sentinel', 'observe_event', 'reconcile_scheduled']) {
       const checkout = doc.jobs[jobId].steps.find(

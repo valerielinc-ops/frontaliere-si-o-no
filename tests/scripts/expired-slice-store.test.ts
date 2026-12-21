@@ -59,6 +59,7 @@ const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString
 const entry = (n: number, description = 'Descrizione breve.') => ({
   slug: `addetto-vendita-${n}-coop-lugano`,
   slugByLocale: { it: `addetto-vendita-${n}-coop-lugano` },
+  canton: 'TI',
   title: `Addetto vendita ${n}`,
   company: 'Coop',
   companyKey: 'coop-ticino',
@@ -383,6 +384,8 @@ describe('route collapse across shards (collapseDuplicateRouteEntries on every f
   const holder = (slug: string, extra: Record<string, unknown> = {}) => ({
     slug,
     slugByLocale: { it: slug },
+    location: 'Lugano',
+    canton: 'TI',
     previousSlugs: ['shared-route-coop-lugano'],
     previousSlugsByLocale: { it: ['shared-route-coop-lugano'] },
     title: `Titolo ${slug}`,

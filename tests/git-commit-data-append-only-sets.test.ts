@@ -257,6 +257,7 @@ describe('git-commit-data.sh 3-way merge — append-only slug/path registries (#
     const expiredSlice = 'data/jobs/expired/by-crawler/fachkraft.json';
     const expiredEntry = (slug: string, expiredAt: string) => ({
       companyKey: 'fachkraft',
+      canton: 'TI',
       slug,
       slugByLocale: { it: slug, de: `${slug}-de` },
       previousSlugs: ['shared-fachkraft-route'],
@@ -297,6 +298,7 @@ describe('git-commit-data.sh 3-way merge — append-only slug/path registries (#
     const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
     const expiredEntry = (slug: string, expiredAt: string) => ({
       companyKey: 'fachkraft',
+      canton: 'TI',
       slug,
       slugByLocale: { it: slug, de: `${slug}-de` },
       previousSlugs: ['shared-fachkraft-route'],
@@ -324,10 +326,10 @@ describe('git-commit-data.sh 3-way merge — append-only slug/path registries (#
       expect(published[0].slug).toBe('fachkraft-newer');
       const routes = [...localeRouteKeys(published[0])];
       expect(new Set(routes).size).toBe(routes.length);
-      expect(routes).toContain('it:fachkraft-older');
-      expect(routes).toContain('de:fachkraft-older-de');
-      expect(routes).toContain('it:shared-fachkraft-route');
-      expect(routes).toContain('de:shared-fachkraft-route');
+      expect(routes).toContain('/cerca-lavoro-ticino/fachkraft-older');
+      expect(routes).toContain('/de/jobs-im-tessin/fachkraft-older-de');
+      expect(routes).toContain('/cerca-lavoro-ticino/shared-fachkraft-route');
+      expect(routes).toContain('/de/jobs-im-tessin/shared-fachkraft-route');
     } finally {
       cleanup(h);
     }
@@ -882,7 +884,7 @@ describe('git-commit-data.sh preserved slugs never narrow a flat-only route', ()
       const published = publishedJob(h);
       // `it:<ACTIVE_OTHER>` is skipped by the older "active in any locale" rule,
       // with or without the flat-only check.
-      expect(missing(localeRouteKeys(withBuckets()), localeRouteKeys(published))).toEqual([`it:${ACTIVE_OTHER}`]);
+      expect(missing(localeRouteKeys(withBuckets()), localeRouteKeys(published))).toEqual([`unresolved:${JSON.stringify(['it', ACTIVE_OTHER])}`]);
       expect(published.previousSlugsByLocale.it).toEqual([OLD_IT]);
       expect(published.previousSlugsByLocale.en).toEqual([OLD_EN]);
       expect(published.previousSlugsByLocale.fr).toEqual([OLD_FR]);

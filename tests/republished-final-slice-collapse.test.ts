@@ -21,6 +21,7 @@ const row = (uuid: string, extra: Record<string, unknown> = {}) => ({
   company: 'Coop Genossenschaft',
   title: 'Verkäufer:in Beispiel',
   location: 'Musterdorf',
+  canton: 'BE',
   addressLocality: 'Musterdorf',
   postalCode: '3999',
   streetAddress: 'Beispielgasse 12',

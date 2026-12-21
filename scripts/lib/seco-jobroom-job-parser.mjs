@@ -48,7 +48,13 @@ import { normalizeJobUrl } from './crawler-source-hosts.mjs';
 import { detectLanguageWithConfidence } from './detect-language.mjs';
 import { PART_TIME_MAX_WORKLOAD } from './employment-workload.mjs';
 import { assertExtractionComplete } from './extraction-completeness.mjs';
-import { transferSlugHistory } from './expired-jobs-archive.mjs';
+import {
+  isDistinctRouteOwnershipRefusal,
+  isUnresolvedRouteOwnershipRefusal,
+  transferSlugHistory,
+} from './expired-jobs-archive.mjs';
+import { setExpiredRouteCanton } from './expired-route-canton.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
 import { identicalAdvertisementKey } from './identical-posting-dedupe.mjs';
 import { absoluteJobUrl } from './job-url-host.mjs';
 import { isKnownAggregatorDomain } from './known-aggregator-domains.mjs';
@@ -652,7 +658,7 @@ async function reconcileSecoOmissions(jobs, existingJobs, options) {
   return { reconciliation, retiredSourceProof };
 }
 
-function restoreSecoRecoveryRoutes(job, previous, archived) {
+export function restoreSecoRecoveryRoutes(job, previous, archived) {
   // The archive or historical route seed must name this exact advertisement.
   // Keep the new source payload, including geography and publication dates.
   if (previous.companyKey !== SECO_JOBROOM_KEY || previous.url !== job.url || previous.id !== job.id) return null;
@@ -666,13 +672,35 @@ function restoreSecoRecoveryRoutes(job, previous, archived) {
   const [restored] = restoreExistingSlugIdentity([
     { ...previous, slugDisambiguator: job.slugDisambiguator },
   ], [job], { source: 'seco-jobroom-verified-recovery' }).jobs;
+  for (const [locale, bySlug] of Object.entries(previous.previousSlugCantonByLocale || {})) {
+    if (!bySlug || typeof bySlug !== 'object' || Array.isArray(bySlug)) continue;
+    for (const [slug, canton] of Object.entries(bySlug)) {
+      if (!restored.previousSlugsByLocale?.[locale]?.includes(slug)) continue;
+      const current = restored.previousSlugCantonByLocale?.[locale]?.[slug];
+      if (current && String(current).toUpperCase() !== String(canton).toUpperCase()) return null;
+      setExpiredRouteCanton(restored, locale, slug, canton);
+    }
+  }
   const historyOptions = { preserveAllExpiredRoutes: true, skipSelfCanonical: true };
-  transferSlugHistory(restored, previous, 'seco-jobroom-verified-recovery', historyOptions);
-  if (archived?.slug && !archived.canton) {
-    // Canton evidence for the original route comes from both the historical
-    // slice and the archive map, not the current publication date or address.
-    const archiveRoutes = archivedRouteCanton ? { ...archived, canton: archivedRouteCanton } : archived;
-    transferSlugHistory(restored, archiveRoutes, 'seco-jobroom-verified-recovery', historyOptions);
+  const sameResolvedRouteClaims = (left, right) => {
+    const key = (claim) => `${claim.locale}\u0000${claim.slug}\u0000${claim.path}`;
+    const leftClaims = jobDetailOwnershipRouteClaimsFor(left, { expired: true });
+    const rightClaims = jobDetailOwnershipRouteClaimsFor(right, { expired: true });
+    if (leftClaims.some((claim) => !claim.resolved) || rightClaims.some((claim) => !claim.resolved)) return false;
+    const leftKeys = new Set(leftClaims.map(key));
+    const rightKeys = new Set(rightClaims.map(key));
+    return leftKeys.size === rightKeys.size && [...leftKeys].every((route) => rightKeys.has(route));
+  };
+  try {
+    transferSlugHistory(restored, previous, 'seco-jobroom-verified-recovery', historyOptions);
+    if (archived?.slug && !sameResolvedRouteClaims(previous, archived)) {
+      // Canton evidence for the original route comes from both the historical
+      // slice and the archive map, not the current publication date or address.
+      transferSlugHistory(restored, archived, 'seco-jobroom-verified-recovery', historyOptions);
+    }
+  } catch (error) {
+    if (isDistinctRouteOwnershipRefusal(error) || isUnresolvedRouteOwnershipRefusal(error)) return null;
+    throw error;
   }
   const sourceLang = job.sourceLang;
   if (archived?.titleByLocale?.[sourceLang] === job.title && job.title) {

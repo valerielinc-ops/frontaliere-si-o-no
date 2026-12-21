@@ -28,9 +28,15 @@ import {
 } from '../scripts/lib/crawler-slice-integrity.mjs';
 import { CRAWLER_GRACE_PERIOD_MAX_MISSES } from '../scripts/lib/crawler-grace-policy.mjs';
 import { writeJsonAtomic } from '../scripts/lib/atomic-write-json.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 function sha256(raw: string) {
   return createHash('sha256').update(raw, 'utf8').digest('hex');
+}
+
+function emittedRouteKey(job: Record<string, unknown>, slug: string, expired: boolean) {
+  return jobDetailOwnershipRouteClaimsFor(job, { expired })
+    .find((claim) => claim.slug === slug && claim.resolved)?.routeKey ?? null;
 }
 
 describe('conflict-marker recovery proof', () => {
@@ -455,6 +461,7 @@ describe('crawler slice integrity guard', () => {
       title: 'Stockiste',
       company: 'Rituals Cosmetics Switzerland',
       location: 'Aarau',
+      canton: 'TI',
       slugByLocale: { it: 'stockiste-aarau', en: 'stockiste-aarau' },
       previousSlugs: ['stockiste-legacy'],
     };
@@ -463,6 +470,7 @@ describe('crawler slice integrity guard', () => {
       title: active.title,
       company: active.company,
       location: active.location,
+      canton: 'TI',
       slugByLocale: { it: 'stockiste-legacy', en: 'stockiste-legacy-en' },
       description: 'x'.repeat(1_400_000),
     };
@@ -921,6 +929,7 @@ describe('crawler slice integrity guard', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics',
       location: 'Zürich',
+      canton: 'TI',
       slugByLocale: { it: 'store-manager-zurich' },
       previousSlugs: ['store-manager-zurich-old'],
     };
@@ -930,6 +939,7 @@ describe('crawler slice integrity guard', () => {
       title: activeMatch.title,
       company: activeMatch.company,
       location: activeMatch.location,
+      canton: 'TI',
       slugByLocale: { it: 'store-manager-zurich-old' },
       description: 'x'.repeat(1_400_000),
     };
@@ -952,7 +962,7 @@ describe('crawler slice integrity guard', () => {
       entries: [{
         expired: removed,
         match: activeMatch,
-        overlapSlug: 'store-manager-zurich-old',
+        overlapRouteKey: emittedRouteKey(removed, 'store-manager-zurich-old', true),
         overlapJob: activeMatch,
       }],
     };
@@ -971,7 +981,7 @@ describe('crawler slice integrity guard', () => {
       filePath,
       previous,
       next,
-      { ...proof, entries: [{ ...proof.entries[0], overlapSlug: 'unrelated-slug' }] },
+      { ...proof, entries: [{ ...proof.entries[0], overlapRouteKey: '/unrelated-route/' }] },
     )).toBe(false);
 
     const root = mkdtempSync(join(tmpdir(), 'crawler-slice-ghost-'));
@@ -997,12 +1007,14 @@ describe('crawler slice integrity guard', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics',
       location: 'Zürich',
+      canton: 'TI',
     };
     const removed = {
       slug: activeMatch.slug,
       title: activeMatch.title,
       company: activeMatch.company,
       location: activeMatch.location,
+      canton: 'TI',
       description: 'x'.repeat(1_400_000),
     };
     const retained = {
@@ -1024,7 +1036,7 @@ describe('crawler slice integrity guard', () => {
       entries: [{
         expired: removed,
         match: activeMatch,
-        overlapSlug: activeMatch.slug,
+        overlapRouteKey: emittedRouteKey(removed, activeMatch.slug, true),
         overlapJob: activeMatch,
       }],
     };
@@ -1035,18 +1047,66 @@ describe('crawler slice integrity guard', () => {
     }).reason).toBe('proven-ghost-expired-reconciliation');
   });
 
+  it('rejects ghost proof when TI and ZH emit distinct paths for the same locale slug', () => {
+    const prettyJson = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
+    const activeMatch = {
+      url: 'https://example.test/jobs/greenhouse-keeper',
+      title: 'Greenhouse Keeper',
+      company: 'Example Garden',
+      location: 'Exampletown',
+      canton: 'TI',
+      slugByLocale: { it: 'greenhouse-keeper-example-garden-exampletown' },
+    };
+    const removed = {
+      url: activeMatch.url,
+      sourceIdentity: `url:${activeMatch.url}`,
+      title: activeMatch.title,
+      company: activeMatch.company,
+      location: activeMatch.location,
+      canton: 'ZH',
+      slugByLocale: { it: 'greenhouse-keeper-example-garden-exampletown' },
+      description: 'x'.repeat(1_400_000),
+    };
+    const retained = { slug: 'other-route', title: 'Other', company: 'Example Garden', location: 'Elsewhere' };
+    const previous = prettyJson([removed, retained]);
+    const next = prettyJson([retained]);
+    const filePath = 'data/jobs/expired/by-crawler/example-garden.json';
+    const proof = {
+      schemaVersion: 1,
+      type: 'ghost-expired-reconciliation',
+      path: filePath,
+      baseRaw: previous,
+      candidateRaw: next,
+      entries: [{
+        expired: removed,
+        match: activeMatch,
+        overlapRouteKey: emittedRouteKey(removed, 'greenhouse-keeper-example-garden-exampletown', true),
+        overlapJob: activeMatch,
+      }],
+    };
+
+    expect(emittedRouteKey(activeMatch, 'greenhouse-keeper-example-garden-exampletown', false))
+      .not.toBe(proof.entries[0].overlapRouteKey);
+    expect(isProvenGhostExpiredReconciliation(filePath, previous, next, proof)).toBe(false);
+    expect(() => assertCrawlerSliceWriteSafe(filePath, previous, next, {
+      housekeepingProof: proof,
+    })).toThrow(/catastrophic truncation avoided/);
+  });
+
   it('keeps the legacy ghost-prune proof aligned with top-level slugs', () => {
     const active = {
       slug: 'store-manager-zurich',
       title: 'Store Manager',
       company: 'Rituals Cosmetics',
       location: 'Zürich',
+      canton: 'TI',
     };
     const removed = {
       slug: active.slug,
       title: active.title,
       company: active.company,
       location: active.location,
+      canton: 'TI',
       description: 'x'.repeat(1_400_000),
     };
     const retained = {
@@ -1076,15 +1136,16 @@ describe('crawler slice integrity guard', () => {
     };
     const legacyRoute = 'store-manager-zurich-old';
     const activeJobs = [
-      { ...shared, slugByLocale: { it: 'store-manager-zurich-a' }, previousSlugs: [legacyRoute] },
-      { ...shared, slugByLocale: { it: 'store-manager-zurich-b' } },
-      { ...shared, slugByLocale: { it: 'store-manager-zurich-c' } },
+      { ...shared, canton: 'TI', slugByLocale: { it: 'store-manager-zurich-a' }, previousSlugs: [legacyRoute] },
+      { ...shared, canton: 'TI', slugByLocale: { it: 'store-manager-zurich-b' } },
+      { ...shared, canton: 'TI', slugByLocale: { it: 'store-manager-zurich-c' } },
     ];
     const removed = {
       slug: legacyRoute,
       title: shared.title,
       company: shared.company,
       location: shared.location,
+      canton: 'TI',
       slugByLocale: { it: legacyRoute },
       description: 'x'.repeat(1_400_000),
     };
@@ -1112,8 +1173,8 @@ describe('crawler slice integrity guard', () => {
     const postingUrl = 'https://careers.example.test/jobs/store-manager/one';
     const sharedRoute = 'store-manager-zurich-transferred';
     const activeJobs = [
-      { ...shared, url: postingUrl, slugByLocale: { it: 'store-manager-zurich-a' }, previousSlugs: [sharedRoute] },
-      { ...shared, url: 'https://careers.example.test/jobs/store-manager/two', slugByLocale: { it: 'store-manager-zurich-b' }, previousSlugs: [sharedRoute] },
+      { ...shared, canton: 'TI', url: postingUrl, slugByLocale: { it: 'store-manager-zurich-a' }, previousSlugs: [sharedRoute] },
+      { ...shared, canton: 'TI', url: 'https://careers.example.test/jobs/store-manager/two', slugByLocale: { it: 'store-manager-zurich-b' }, previousSlugs: [sharedRoute] },
     ];
     const removed = {
       slug: sharedRoute,
@@ -1121,6 +1182,7 @@ describe('crawler slice integrity guard', () => {
       title: shared.title,
       company: shared.company,
       location: shared.location,
+      canton: 'TI',
       slugByLocale: { it: sharedRoute },
       description: 'x'.repeat(1_400_000),
     };
@@ -1145,9 +1207,11 @@ describe('crawler slice integrity guard', () => {
       title: 'Other role',
       company: 'Rituals Cosmetics',
       location: 'Lugano',
+      canton: 'TI',
     };
     const activeMatch = {
       slug: 'other-it',
+      canton: 'TI',
       slugByLocale: { it: 'other-it' },
       title: 'Store Manager',
       company: 'Rituals Cosmetics',
@@ -1159,6 +1223,7 @@ describe('crawler slice integrity guard', () => {
       title: activeMatch.title,
       company: activeMatch.company,
       location: activeMatch.location,
+      canton: 'TI',
       description: 'x'.repeat(1_400_000),
     };
     const retained = {
@@ -1189,6 +1254,7 @@ describe('crawler slice integrity guard', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics',
       location: 'Zürich',
+      canton: 'TI',
       slugByLocale: { it: 'store-manager-zurich-a' },
     };
     const unrelatedOwner = {
@@ -1196,6 +1262,7 @@ describe('crawler slice integrity guard', () => {
       title: 'Different title',
       company: 'Different company',
       location: 'Lugano',
+      canton: 'TI',
       slugByLocale: { it: 'shared-slug' },
     };
     const removed = {
@@ -1204,6 +1271,7 @@ describe('crawler slice integrity guard', () => {
       title: activeMatch.title,
       company: activeMatch.company,
       location: activeMatch.location,
+      canton: 'TI',
       slugByLocale: { it: 'shared-slug' },
       description: 'x'.repeat(1_400_000),
     };
@@ -1226,7 +1294,7 @@ describe('crawler slice integrity guard', () => {
       entries: [{
         expired: removed,
         match: activeMatch,
-        overlapSlug: 'shared-slug',
+        overlapRouteKey: emittedRouteKey(removed, 'shared-slug', true),
         overlapJob: unrelatedOwner,
       }],
     };
@@ -1243,6 +1311,7 @@ describe('crawler slice integrity guard', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics',
       location: 'Zürich',
+      canton: 'TI',
       slugByLocale: {
         de: 'store-manager-zurich-new',
         en: 'store-manager-zurich-canonical',
@@ -1254,6 +1323,7 @@ describe('crawler slice integrity guard', () => {
       title: activeMatch.title,
       company: activeMatch.company,
       location: activeMatch.location,
+      canton: 'TI',
       slugByLocale: {
         de: 'store-manager-zurich-old',
         en: 'store-manager-zurich-canonical',
@@ -1280,7 +1350,7 @@ describe('crawler slice integrity guard', () => {
       entries: [{
         expired: removed,
         match: activeMatch,
-        overlapSlug: 'store-manager-zurich-canonical',
+        overlapRouteKey: emittedRouteKey(removed, 'store-manager-zurich-canonical', true),
         overlapJob: activeMatch,
       }],
     };
@@ -1292,6 +1362,7 @@ describe('crawler slice integrity guard', () => {
       title: 'Different title',
       company: 'Different company',
       location: 'Lugano',
+      canton: 'TI',
       slugByLocale: { de: 'foreign-owner-slug' },
     };
     const foreignRemoved = {
@@ -1307,7 +1378,7 @@ describe('crawler slice integrity guard', () => {
       entries: [{
         ...validProof.entries[0],
         expired: foreignRemoved,
-        overlapSlug: 'foreign-owner-slug',
+        overlapRouteKey: emittedRouteKey(foreignRemoved, 'foreign-owner-slug', true),
         overlapJob: foreignOwner,
       }],
     };
@@ -1330,7 +1401,7 @@ describe('crawler slice integrity guard', () => {
       entries: [{
         expired: nonStringRemoved,
         match: nonStringMatch,
-        overlapSlug: null,
+        overlapRouteKey: null,
         overlapJob: null,
       }],
     };
@@ -1353,12 +1424,14 @@ describe('crawler slice integrity guard', () => {
       title: 'Stockist (h/f)',
       company: 'Rituals Cosmetics Switzerland',
       location: 'Carouge',
+      canton: 'TI',
       slugByLocale: { it: 'legacy-stockist-route' },
       description: 'x'.repeat(1_100_000),
     };
     const duplicateA = {
       companyKey: 'rituals-cosmetics',
       slug: 'current-stockist-route',
+      canton: 'TI',
       slugByLocale: { it: 'current-stockist-route' },
       previousSlugsByLocale: { it: ['shared-stockist-route'] },
       expiredAt: '2026-09-28T10:00:00.000Z',
@@ -1367,6 +1440,7 @@ describe('crawler slice integrity guard', () => {
     const duplicateB = {
       companyKey: 'rituals-cosmetics',
       slug: 'legacy-stockist-route-2',
+      canton: 'TI',
       slugByLocale: { it: 'legacy-stockist-route-2' },
       previousSlugsByLocale: { it: ['shared-stockist-route'] },
       expiredAt: '2026-09-27T10:00:00.000Z',
@@ -1378,6 +1452,7 @@ describe('crawler slice integrity guard', () => {
       title: ghost.title,
       company: ghost.company,
       location: ghost.location,
+      canton: 'TI',
       slugByLocale: { it: 'current-stockist-route' },
       previousSlugs: [ghost.slug],
     }];
@@ -1390,7 +1465,7 @@ describe('crawler slice integrity guard', () => {
       entries: [{
         expired: ghost,
         match: activeJobs[0],
-        overlapSlug: ghost.slug,
+        overlapRouteKey: emittedRouteKey(ghost, ghost.slug, true),
         overlapJob: activeJobs[0],
       }],
     };
