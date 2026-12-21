@@ -14,6 +14,14 @@ import { appendVideoLedger, readVideoLedger, videoProgress } from './ledger.mjs'
 import { linkedinMemberVideo, linkedinTokenStatus } from './linkedin.mjs';
 import { readVerifiedVideo, selectManifest, videoMode } from './manifest.mjs';
 import { publishVideo } from './publish.mjs';
+import { youtubeAccessToken } from './youtube-oauth.mjs';
+import { youtubeShorts } from './youtube.mjs';
+
+const MODE_KEYS = Object.freeze({
+  facebook: 'SOCIAL_VIDEO_FACEBOOK_MODE',
+  linkedinMember: 'SOCIAL_VIDEO_LINKEDIN_MODE',
+  youtube: 'SOCIAL_VIDEO_YOUTUBE_MODE',
+});
 
 const platform = process.argv[2];
 const env = process.env;
@@ -25,8 +33,8 @@ function output(name, value) {
 }
 
 async function run() {
-  if (!['facebook', 'linkedinMember'].includes(platform)) throw new Error('Canale video non supportato');
-  const config = platform === 'facebook' ? 'SOCIAL_VIDEO_FACEBOOK_MODE' : 'SOCIAL_VIDEO_LINKEDIN_MODE';
+  if (!Object.hasOwn(MODE_KEYS, platform)) throw new Error('Canale video non supportato');
+  const config = MODE_KEYS[platform];
   const configured = videoMode(env[config]);
   const mode = configured === 'dry' && env.SOCIAL_VIDEO_MANUAL !== 'true' ? 'off' : configured;
   output('mode', mode);
@@ -38,6 +46,8 @@ async function run() {
   let adapter;
   if (platform === 'facebook') {
     adapter = facebookReels({ accountId: env.FB_PAGE_ID, token: env.FB_PAGE_ACCESS_TOKEN });
+  } else if (platform === 'youtube') {
+    adapter = youtubeShorts({ token: mode === 'live' ? await youtubeAccessToken(env) : undefined });
   } else {
     const token = await getLinkedInMemberAccessToken({ env });
     const status = await linkedinTokenStatus({
@@ -79,7 +89,7 @@ async function run() {
   });
   output('outcome', result.outcome);
   const receipt = result.nativePostId ?? result.mediaId;
-  if (receipt && /^(?:\d{5,32}|urn:li:(?:share|ugcPost|video):[-\w]+)$/u.test(receipt)) {
+  if (receipt && (platform === 'youtube' ? /^[-\w]{11}$/u.test(receipt) : /^(?:\d{5,32}|urn:li:(?:share|ugcPost|video):[-\w]+)$/u.test(receipt))) {
     output('native_id', receipt);
     console.log(`Ricevuta nativa: ${receipt}`);
   }

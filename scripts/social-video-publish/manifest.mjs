@@ -42,7 +42,8 @@ export function freshManifest(name, record, now, limits, aiLabelMode) {
   if (!Number.isSafeInteger(video?.bytes) || video.bytes <= 0 || video.bytes > MAX_BYTES
       || !/^[a-f0-9]{64}$/u.test(video.sha256) || !Number.isSafeInteger(video.durationMs)
       || video.durationMs < limits.min || video.durationMs > limits.max
-      || video.width !== 1080 || video.height !== 1920) return null;
+      || !(limits.dimensions ? limits.dimensions(video) : video.width === 1080 && video.height === 1920)
+      || (limits.eligibility && !limits.eligibility(record))) return null;
 
   for (const channel of ['instagram', 'tiktok']) {
     const url = record.urls?.[channel]?.video;
