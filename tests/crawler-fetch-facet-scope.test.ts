@@ -88,7 +88,7 @@ describe('Swiss Medical Network — public board and linked details', () => {
     expect(normalizeSwissMedicalNetworkEmploymentType('PART_TIME')).toBe('PART_TIME');
     expect(normalizeSwissMedicalNetworkEmploymentType('FULL_TIME')).toBe('FULL_TIME');
     expect(normalizeSwissMedicalNetworkEmploymentType('Temps plein')).toBe('FULL_TIME');
-    expect(normalizeSwissMedicalNetworkEmploymentType('contract')).toBe('');
+    expect(normalizeSwissMedicalNetworkEmploymentType('contract')).toBe('OTHER');
   });
 });
 

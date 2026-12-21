@@ -13,6 +13,10 @@ import { getTicinoTaxRate } from '@/services/calculationService';
 import {
  getOfficialWithholdingTaxTableGroups,
  withholdingCodeGuideLink,
+ withholdingOtherYearLink,
+ WITHHOLDING_2027_COPY,
+ WITHHOLDING_2027_DIAGRAM_URL,
+ type WithholdingTableYear,
  OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
 } from '@/services/fisco/officialWithholdingTaxTables';
 import { buildPath } from '@/services/router';
@@ -521,13 +525,23 @@ function computeRate(code: TableCode, income: number): number {
  return getTicinoTaxRate(income, scenario.state, scenario.children, scenario.spouseWorks).rate;
 }
 
-export default function WithholdingRatesHub() {
+export default function WithholdingRatesHub({ year = 2026 }: { year?: WithholdingTableYear }) {
  const [locale] = useLocale();
  const copy = COPY_BY_LOCALE[locale];
- const guide = withholdingCodeGuideLink(locale);
+ const annualCopy = WITHHOLDING_2027_COPY[locale];
+ const yearLink = withholdingOtherYearLink(year, locale);
+ const guide = year === 2027
+ ? { href: WITHHOLDING_2027_DIAGRAM_URL, label: annualCopy.diagramLabel }
+ : withholdingCodeGuideLink(locale);
 
  return (
  <div className="space-y-6">
+ {year === 2027 ? (
+ <header>
+ <h1 className="text-3xl font-bold font-display text-heading">{annualCopy.title}</h1>
+ <p className="mt-3 max-w-4xl text-sm leading-7 text-body">{annualCopy.intro}</p>
+ </header>
+ ) : (
  <section className="rounded-2xl bg-gradient-to-br from-success-strong via-success-strong-hover to-info-strong p-4 sm:p-6 text-on-accent shadow-xl shadow-success-strong/20">
  <div className="inline-flex items-center gap-2 rounded-full bg-on-accent/15 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em]">
  <Coins className="h-4 w-4" />
@@ -551,15 +565,17 @@ export default function WithholdingRatesHub() {
  ))}
  </div>
  </section>
+ )}
+ <a href={yearLink.href} className="inline-block font-semibold text-link underline">{yearLink.label}</a>
 
  <section className="rounded-2xl border border-success-border bg-success-subtle p-4 sm:p-6 shadow-sm">
  <div className="flex items-center gap-3">
  <ExternalLink className="h-5 w-5 text-success" />
- <h2 className="text-2xl font-bold font-display text-heading">{copy.officialSourcesTitle}</h2>
+ <h2 className="text-2xl font-bold font-display text-heading">{year === 2027 ? annualCopy.yearLink[2027] : copy.officialSourcesTitle}</h2>
  </div>
- <p className="mt-3 max-w-4xl text-sm leading-7 text-body">{copy.officialSourcesIntro}</p>
+ {year === 2026 && <p className="mt-3 max-w-4xl text-sm leading-7 text-body">{copy.officialSourcesIntro}</p>}
  <a href={guide.href} className="mt-2 inline-block font-semibold text-link underline">{guide.label}</a>
- {getOfficialWithholdingTaxTableGroups(2026).map((group) => {
+ {getOfficialWithholdingTaxTableGroups(year).map((group) => {
  const titleId = `withholding-table-group-${group.id}`;
  return (
  <div key={group.id} className="mt-5">
@@ -602,6 +618,7 @@ export default function WithholdingRatesHub() {
  </div>
  </section>
 
+ {year === 2026 && <>
  <section className="space-y-4">
  <div>
  <h2 className="text-2xl font-bold font-display text-heading">{copy.cardsTitle}</h2>
@@ -737,6 +754,7 @@ export default function WithholdingRatesHub() {
  ))}
  </div>
  </section>
+ </>}
  </div>
  );
 }

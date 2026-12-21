@@ -8,6 +8,8 @@
  * leaf module shared by the SSG and the SPA so the two heads cannot drift.
  */
 
+import { WITHHOLDING_2027_COPY } from '../../services/fisco/officialWithholdingTaxTables';
+
 export type FiscoSeoLocale = 'en' | 'de' | 'fr';
 
 export type FiscoSeoSection =
@@ -23,6 +25,7 @@ export type FiscoSeoSection =
   | 'quiz'
   | 'taxCredit'
   | 'withholdingRates'
+  | 'withholdingRates2027'
   | 'newFrontierTaxSim';
 
 export interface FiscoLocaleSeo {
@@ -33,6 +36,7 @@ export interface FiscoLocaleSeo {
 
 const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLocaleSeo>> = {
   en: {
+    withholdingRates2027: WITHHOLDING_2027_COPY.en,
     fisco: {
       title: 'Taxes & Pension for Cross-Border Workers',
       description: 'Tax section for cross-border workers: withholding tax, IRPEF, 2026 new agreement, tax simulator and pension planning.',
@@ -87,6 +91,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
   },
   de: {
+    withholdingRates2027: WITHHOLDING_2027_COPY.de,
     fisco: {
       title: 'Steuern & Vorsorge für Grenzgänger',
       description: 'Steuerbereich für Grenzgänger: Quellensteuer, IRPEF, neues Abkommen 2026, Steuerrechner und Vorsorgeplanung.',
@@ -141,6 +146,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
   },
   fr: {
+    withholdingRates2027: WITHHOLDING_2027_COPY.fr,
     fisco: {
       title: 'Impôts & Prévoyance pour Frontaliers',
       description: 'Section fiscale pour frontaliers : impôt à la source, IRPEF, nouvel accord 2026, simulateur fiscal et planification retraite.',
@@ -208,6 +214,7 @@ const FISCO_SOURCE_PATH_TO_SECTION: Record<string, FiscoSeoSection> = {
   '/tasse-e-pensione/simula-terzo-pilastro/': 'pillar3',
   '/tasse-e-pensione/quiz-fiscale/': 'quiz',
   '/tasse-e-pensione/credito-imposta/': 'taxCredit',
+  '/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2027/': 'withholdingRates2027',
   '/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2026/': 'withholdingRates',
   '/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/': 'newFrontierTaxSim',
 };

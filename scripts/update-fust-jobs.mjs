@@ -35,6 +35,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { execFileSync } from 'node:child_process';
+import { createRequestPacer } from './lib/cloudflare-challenge.mjs';
+import { resolveProspectorFetch } from './lib/prospector/public-fetch-policy.mjs';
 import { exitCrawlerOnError, slugify } from './lib/crawler-template.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
 import { fileURLToPath } from 'node:url';
@@ -406,6 +408,35 @@ export function isCanonicalFustDetailUrl(rawUrl = '') {
   return Boolean(canonicalizeFustDetailUrl(rawUrl));
 }
 
+// Both the discovery and Undici detail refresh share the same host queue.
+export function createFustPacedFetch(fetchImpl = resolveProspectorFetch()) {
+  const hosts = new Map();
+  return async (url, options) => {
+    const host = new URL(url).hostname;
+    if (!hosts.has(host)) {
+      hosts.set(host, { queue: Promise.resolve(), stopped: false, pacer: createRequestPacer({ maxRequests: Infinity }) });
+    }
+    const state = hosts.get(host);
+    const request = state.queue.then(async () => {
+      const rateLimitError = () => Object.assign(new Error(`Fust HTTP 429: requests to ${host} stopped for this run`), {
+        code: 'FUST_HOST_RATE_LIMITED',
+      });
+      if (state.stopped) throw rateLimitError();
+      await state.pacer.take();
+      options?.signal?.throwIfAborted();
+      const response = await fetchImpl(url, { redirect: 'error', ...options });
+      if (response.status === 429) {
+        state.stopped = true;
+        await response.body?.cancel().catch(() => {});
+        throw rateLimitError();
+      }
+      return response;
+    });
+    state.queue = request.catch(() => {});
+    return request;
+  };
+}
+
 async function fetchFustWorkplace(rawUrl, { fetchImpl, timeoutMs }) {
   const attempts = [];
   for (let attempt = 1; attempt <= FUST_DETAIL_FETCH_ATTEMPTS; attempt += 1) {
@@ -476,7 +507,8 @@ async function fetchFustWorkplace(rawUrl, { fetchImpl, timeoutMs }) {
       };
       attempts.push(diagnostic);
       if (result.workplace) return { workplace: result.workplace, attempts };
-    } catch {
+    } catch (error) {
+      if (error?.code === 'FUST_HOST_RATE_LIMITED') throw error;
       // Keep transport diagnostics categorical; raw network errors can include
       // source URLs or response data and must never reach crawler logs.
       attempts.push({
@@ -1110,12 +1142,13 @@ function readScratchJobs() {
 // (`refreshSource: false`) reads a scratch that no longer contains them.
 const fustCollapsedUrls = new Set();
 
-async function writeReconciledFustScratch(discovery, priorJobs, { refreshSource = true } = {}) {
+async function writeReconciledFustScratch(discovery, priorJobs, { refreshSource = true, fetchImpl } = {}) {
   const scratchJobs = readScratchJobs();
   const goneUrls = [...fustCollapsedUrls];
   const sourceBackedJobs = refreshSource && scratchJobs.length > 0
     ? await enrichCoopSourceBackedJobs(scratchJobs, {
         allowedHosts: ['jobs.fust.ch'],
+        fetchImpl,
         concurrency: 4,
         dropBudgetDenominator: discovery.urls.length,
         onDropSummary: (drop) => { fustSummaryCounts.detailDrop = drop; },
@@ -1469,7 +1502,8 @@ async function main() {
   retagFustJobs();
 
   // Step 1: Discover Fust job URLs from the Prospective.ch API
-  const discovery = await fetchFustJobUrls();
+  const fetchImpl = createFustPacedFetch();
+  const discovery = await fetchFustJobUrls({ fetchImpl });
   const detailUrls = discovery.urls;
 
   // Step 2: Update the adapter with discovered seed URLs
@@ -1503,7 +1537,7 @@ async function main() {
 
   // Step 4: Re-tag any newly crawled Fust jobs
   retagFustJobs();
-  await writeReconciledFustScratch(discovery, _priorJobs);
+  await writeReconciledFustScratch(discovery, _priorJobs, { fetchImpl });
 
   // Step 5: Translate missing locales
   await translateMissingJobLocales({

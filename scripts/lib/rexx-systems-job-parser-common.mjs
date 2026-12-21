@@ -369,6 +369,7 @@ function detectEmploymentType(title = '') {
  * @param {string} config.defaultPostalCode
  * @param {string} [config.publicCareerUrl]    Corporate career landing URL.
  * @param {string} [config.defaultSourceLang='de']
+ * @param {(description: string) => string} [config.readWorkplaceLocality] Extract an explicit locality from this tenant's vacancy text.
  */
 export function createRexxSystemsParser(config) {
   const {
@@ -382,6 +383,7 @@ export function createRexxSystemsParser(config) {
     defaultPostalCode,
     publicCareerUrl,
     defaultSourceLang = 'de',
+    readWorkplaceLocality,
   } = config;
 
   if (!companyKey || !companyName || !atsHost || !defaultCanton) {
@@ -406,7 +408,9 @@ export function createRexxSystemsParser(config) {
   function resolveRexxWorkplace(detail) {
     const unresolved = { workplace: null, provenExclusion: false };
     const excluded = { workplace: null, provenExclusion: true };
-    const candidates = Array.isArray(detail?.sourceAddresses) ? detail.sourceAddresses : [];
+    const candidates = [...detail.sourceAddresses];
+    const textLocality = candidates.length ? '' : readWorkplaceLocality?.(detail.description);
+    if (textLocality) candidates.push({ addressLocality: textLocality });
     const isEmployerLabel = (candidate) => {
       const locality = normalizeSpace(candidate?.addressLocality || candidate?.location || '');
       const localityKey = normalizeKey(locality);

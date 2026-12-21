@@ -31,9 +31,11 @@ import {
   enumerablePathTenantPlatforms,
   recordExpansionAttempt,
   recordExpansionResult,
+  seedCuratedTenants,
+  probeCuratedCandidates,
 } from './lib/prospector/platform-registry.mjs';
 import { loadCandidates, saveCandidates, upsertCandidate, setStatus, statusCounts, startLedgerPhase, finishLedgerPhase } from './lib/prospector/candidate-store.mjs';
-import { enumerateTenants } from './lib/prospector/tenant-enum.mjs';
+import { enumerateTenants, probeTenant } from './lib/prospector/tenant-enum.mjs';
 import { loadCoverage, isCovered } from './lib/prospector/coverage.mjs';
 import { registrableDomain, tenantLabel } from './lib/prospector/registrable.mjs';
 import { assertKnownFlags } from './lib/prospector/cli-flags.mjs';
@@ -56,11 +58,18 @@ const dryRun = flag('dry-run');
 startLedgerPhase('expand', { dryRun });
 
 const registry = loadRegistry();
+seedCuratedTenants(registry);
 const store = loadCandidates();
 const coverage = loadCoverage();
 const applicationTenants = new Set(Object.values(store.candidates)
   .filter((candidate) => candidate.trailVia === 'seco_apply_tenant' && candidate.tenantHost)
   .map((candidate) => candidate.tenantHost));
+
+// Probe the curated candidate once and reuse its result in this pass. Normal
+// enumeration takes over in subsequent passes after a positive observation.
+const curatedProbes = await probeCuratedCandidates(registry, {
+  onlyPlatform, maxPlatforms, maxProbe, probe: probeTenant,
+});
 
 const targets = onlyPlatform
   ? [registry.platforms[registrableDomain(onlyPlatform)]].filter(Boolean)
@@ -72,6 +81,7 @@ const targets = onlyPlatform
 if (!targets.length) {
   console.log('Nessuna piattaforma confermata da espandere. Serve prima uno stadio TRACE.');
   finishLedgerPhase(dryRun ? 'dry_run' : 'no_targets', { inputCount: 0, successCount: 0 });
+  if (!dryRun) saveRegistry(registry);
   process.exit(0);
 }
 
@@ -100,7 +110,11 @@ for (const platform of targets) {
   recordExpansionAttempt(platform, expansionAt);
   let res;
   try {
-    res = await enumerateTenants(platform, {
+    const curated = curatedProbes.get(platform.domain);
+    res = curated?.live && curated.vacancyCount > 0 ? {
+      discovered: [curated.host], live: [curated],
+      byMethod: { curated: 1 }, outcome: 'complete',
+    } : await enumerateTenants(platform, {
       nameSeeds: seeds,
       maxProbe,
       probeOffset: platform.expansionProbeOffset || 0,

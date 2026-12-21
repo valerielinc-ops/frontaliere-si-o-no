@@ -18,7 +18,7 @@ import { slugify } from './swiss-medical-network-job-parser.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import {
   fetchCompleteSwissMedicalNetworkBoardCensus,
-  fetchSwissMedicalNetworkPublicPostingDetail,
+  fetchSwissMedicalNetworkPublicDetails,
   normalizeSwissMedicalNetworkIdentity,
   SWISS_MEDICAL_NETWORK_BOARD_URL,
   SwissMedicalNetworkPublicDetailError,
@@ -344,11 +344,8 @@ export function createSmnClinicParser(config) {
     scannedPostings = census.cards.length;
     console.log(`  📋 Complete board: ${census.total} cards / ${census.pageCount} pages; ${matchedCards.length} exact ${companyName} hospital-label match(es)`);
 
-    for (const card of matchedCards) {
-      // If any linked page is malformed or incomplete, this function rejects
-      // before the caller receives a partial array or reaches a slice write.
-      // eslint-disable-next-line no-await-in-loop
-      const detail = await fetchSwissMedicalNetworkPublicPostingDetail(card);
+    const { values, locationExclusions, excludedVacancyUrls } = await fetchSwissMedicalNetworkPublicDetails(matchedCards, companyKey);
+    for (const detail of values) {
       const publication = sourcePostingDateFields(detail.datePosted);
       if (publication.postingDateSource !== 'reported') {
         throw new SwissMedicalNetworkPublicDetailError(
@@ -358,7 +355,7 @@ export function createSmnClinicParser(config) {
       }
       const title = detail.title;
       const city = detail.addressLocality;
-      const canton = normalizeAnyCantonCode(detail.addressRegion)
+      const canton = detail.resolvedCanton || normalizeAnyCantonCode(detail.addressRegion)
         || (normalizeClinicLabel(city) === homeCity ? normalizeAnyCantonCode(defaultCanton) : '')
         || inferAnyCanton(city)
         || '';
@@ -418,7 +415,8 @@ export function createSmnClinicParser(config) {
     console.log(`\n📋 Total ${companyName} jobs discovered: ${jobs.length} (${detailHits}/${jobs.length} with rich detail content)`);
     // Keep the verdict outside the array: a consumer can filter/map/spread
     // `result.jobs` without losing the value that reaches the summary slice.
-    return buildSmnClinicFetchResult(jobs, fetchOutcome);
+    const result = buildSmnClinicFetchResult(jobs, fetchOutcome);
+    return locationExclusions?.count ? { ...result, locationExclusions, excludedVacancyUrls } : result;
   }
 
   return { fetchAllJobs, isCompanyJob, isTrustedDomain, LISTING_URL, matchesClinicPosting };

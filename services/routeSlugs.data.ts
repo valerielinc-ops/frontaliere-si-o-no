@@ -89,6 +89,7 @@ export interface SlugTable {
  quiz: string;
  taxCredit: string;
  withholdingRates: string;
+ withholdingRates2027: string;
  newFrontierTaxSim: string;
  // guida sub-tab slugs
  firstDay: string;
@@ -236,6 +237,7 @@ export const SLUG_TABLES: Record<Locale, SlugTable> = {
  quiz: 'quiz-fiscale',
  taxCredit: 'credito-imposta',
  withholdingRates: 'aliquote-imposta-alla-fonte-ticino-2026',
+ withholdingRates2027: 'aliquote-imposta-alla-fonte-ticino-2027',
  newFrontierTaxSim: 'simulazione-tasse-nuovi-frontalieri',
  firstDay: 'primo-giorno-lavoro',
  permits: 'permessi-di-lavoro',
@@ -349,6 +351,7 @@ export const SLUG_TABLES: Record<Locale, SlugTable> = {
  quiz: 'tax-quiz',
  taxCredit: 'tax-credit',
  withholdingRates: 'ticino-withholding-tax-rates-2026',
+ withholdingRates2027: 'ticino-withholding-tax-rates-2027',
  newFrontierTaxSim: 'tax-simulation-new-cross-border-workers',
  firstDay: 'first-day-at-work',
  permits: 'work-permits-guide',
@@ -462,6 +465,7 @@ export const SLUG_TABLES: Record<Locale, SlugTable> = {
  quiz: 'steuer-quiz',
  taxCredit: 'steuergutschrift',
  withholdingRates: 'quellensteuer-tessin-2026',
+ withholdingRates2027: 'quellensteuer-tessin-2027',
  newFrontierTaxSim: 'steuerberechnung-neue-grenzgaenger',
  firstDay: 'erster-arbeitstag',
  permits: 'arbeitsbewilligungen',
@@ -575,6 +579,7 @@ export const SLUG_TABLES: Record<Locale, SlugTable> = {
  quiz: 'quiz-fiscal',
  taxCredit: 'credit-impot',
  withholdingRates: 'baremes-impot-a-la-source-tessin-2026',
+ withholdingRates2027: 'baremes-impot-a-la-source-tessin-2027',
  newFrontierTaxSim: 'simulation-impots-nouveaux-frontaliers',
  firstDay: 'premier-jour-travail',
  permits: 'permis-de-travail',
