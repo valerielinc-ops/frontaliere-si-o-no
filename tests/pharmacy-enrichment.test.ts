@@ -930,6 +930,7 @@ describe('pharmacy enrichment', () => {
       },
     }), {
       checkedAt,
+      now: () => Date.parse(checkedAt),
       googleApiKey: 'test-google-key',
       fetchJson: async (url: string, init: Record<string, any>) => {
         request = { url, init };
@@ -973,6 +974,56 @@ describe('pharmacy enrichment', () => {
     ))).toEqual([]);
   });
 
+  it.each(['', 'invalid', '2026-12'])('skips a missing, invalid or stale reservation (%s) after the reset', async (googleReservationMonth) => {
+    const checkedAt = '2027-01-01T08:00:00Z';
+    let calls = 0;
+    const result = await enrichPharmacyRecords([pharmacy], localConfig({
+      providers: {
+        googlePlaces: { enabled: true, pharmacyIds: [pharmacy.id] },
+        facebook: { enabled: false, pharmacyIds: [] },
+      },
+    }), {
+      checkedAt,
+      googleReservationMonth,
+      now: () => Date.parse(checkedAt),
+      googleApiKey: 'test-google-key',
+      fetchJson: async () => { calls++; return { places: [] }; },
+    });
+    expect(calls).toBe(0);
+    expect(result.warnings).toEqual([expect.stringContaining('current Pacific billing month')]);
+  });
+
+  it('stops a batch at midnight Pacific and never overwrites a future usage ledger', async () => {
+    const checkedAt = '2027-01-01T07:59:59Z';
+    let now = Date.parse(checkedAt);
+    let calls = 0;
+    const second = { ...pharmacy, id: 'it-test-next' };
+    const config = localConfig({
+      providers: {
+        googlePlaces: { enabled: true, pharmacyIds: [pharmacy.id, second.id] },
+        facebook: { enabled: false, pharmacyIds: [] },
+      },
+    });
+    const options = {
+      checkedAt,
+      googleReservationMonth: '2026-12',
+      now: () => now,
+      googleApiKey: 'test-google-key',
+      fetchJson: async () => { calls++; now += 1000; return { places: [] }; },
+    };
+    const providerUsage = { month: '2027-01', googlePlaces: { requests: 4 } };
+    const future = await enrichPharmacyRecords([pharmacy, second], config, {
+      ...options, previous: { records: {}, providerUsage },
+    });
+    expect(calls).toBe(0);
+    expect(future.providerUsage).toEqual(providerUsage);
+
+    const crossed = await enrichPharmacyRecords([pharmacy, second], config, options);
+    expect(calls).toBe(1);
+    expect(crossed.providerUsage).toEqual({ month: '2026-12', googlePlaces: { requests: 1 } });
+    expect(crossed.warnings).toContainEqual(expect.stringContaining('current Pacific billing month'));
+  });
+
   it('stops the Google lane after a credential/project 403 instead of burning the free quota', async () => {
     const secondPharmacy = { ...pharmacy, id: 'it-msal-3908', name: 'Farmacia seconda' };
     let requestCount = 0;
@@ -983,6 +1034,7 @@ describe('pharmacy enrichment', () => {
       },
     }), {
       checkedAt,
+      now: () => Date.parse(checkedAt),
       googleApiKey: 'owner-kept-key',
       fetchJson: async () => {
         requestCount += 1;
@@ -1007,6 +1059,7 @@ describe('pharmacy enrichment', () => {
       },
     }), {
       checkedAt,
+      now: () => Date.parse(checkedAt),
       googleApiKey: 'owner-kept-key',
       fetchJson: async () => {
         requestCount += 1;
@@ -1030,6 +1083,7 @@ describe('pharmacy enrichment', () => {
       },
     }), {
       checkedAt,
+      now: () => Date.parse(checkedAt),
       googleApiKey: 'test-google-key',
       fetchJson: async () => ({
         places: [{
@@ -1058,6 +1112,7 @@ describe('pharmacy enrichment', () => {
     };
     const first = await enrichPharmacyRecords([pharmacy], config, {
       checkedAt,
+      now: () => Date.parse(checkedAt),
       googleApiKey: 'test-google-key',
       fetchJson,
     });
@@ -1068,6 +1123,7 @@ describe('pharmacy enrichment', () => {
     const second = await enrichPharmacyRecords([pharmacy], config, {
       previous: { records: first.records, providerUsage: first.providerUsage },
       checkedAt,
+      now: () => Date.parse(checkedAt),
       googleApiKey: 'test-google-key',
       fetchJson,
     });
@@ -1096,6 +1152,7 @@ describe('pharmacy enrichment', () => {
         providerUsage: { month: '2026-10', googlePlaces: { requests: 101 } },
       },
       checkedAt,
+      now: () => Date.parse(checkedAt),
       googleApiKey: 'test-google-key',
       fetchJson: async () => {
         requestCount += 1;

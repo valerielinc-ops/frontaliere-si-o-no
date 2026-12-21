@@ -115,6 +115,9 @@ export function planGooglePlacesReservation({
 
   if (!provider?.enabled) return { ...base, reason: 'provider_disabled' };
   if (!apiKeyConfigured) return { ...base, reason: 'api_key_missing' };
+  if (snapshot?.providerUsage?.month > month || reservation?.month > month) {
+    return { ...base, reason: 'future_ledger' };
+  }
   if (remoteReservedRequests !== null && remoteReservedRequests > mainRequests) {
     return { ...base, reason: 'pending_reservation' };
   }

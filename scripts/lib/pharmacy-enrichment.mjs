@@ -18,6 +18,7 @@ import {
   validatePharmacyEnrichmentSnapshot,
 } from './pharmacy-enrichment-validation.mjs';
 import {
+  googlePlacesMonthKey,
   googlePlacesProviderUsage,
   googlePlacesMonthlyLimit,
   isGooglePlacesStopStatus,
@@ -785,7 +786,9 @@ async function enrichPdfSource(record, pharmacy, source, checkedAt, fetchPdfText
   }
 }
 
-async function enrichGoogleProvider(records, pharmacies, provider, checkedAt, fetchJson, apiKey, warnings, providerUsage) {
+async function enrichGoogleProvider(records, pharmacies, provider, {
+  checkedAt, fetchJson, apiKey, warnings, providerUsage, googleReservationMonth, now,
+}) {
   const ids = idsForProvider(provider, new Set(pharmacies.map((pharmacy) => pharmacy.id)));
   if (!ids.length) return;
   if (!apiKey) {
@@ -797,8 +800,13 @@ async function enrichGoogleProvider(records, pharmacies, provider, checkedAt, fe
   // are requested transiently only to prove the match before storing the ID.
   const fieldMask = 'places.id,places.displayName,places.formattedAddress';
   const monthlyLimit = googleMonthlyLimit(provider);
+  const month = googlePlacesMonthKey(checkedAt);
   for (const pharmacy of pharmacies.filter((candidate) => ids.includes(candidate.id))) {
     if (providerSourceIsFresh(records[pharmacy.id], 'google_business_profile', checkedAt, provider.maxAgeDays)) continue;
+    if (providerUsage.month !== month || googleReservationMonth !== month || googlePlacesMonthKey(now()) !== month) {
+      warnings.push('googlePlaces: reservation does not match the current Pacific billing month; remaining pharmacies were skipped');
+      return;
+    }
     if (!reserveGooglePlacesRequest(providerUsage, monthlyLimit)) {
       warnings.push(`googlePlaces: monthly request limit reached (${monthlyLimit}); remaining pharmacies were skipped`);
       return;
@@ -943,6 +951,8 @@ export async function enrichPharmacyRecords(
     fetchPdfText,
     fetchJson,
     googleApiKey,
+    googleReservationMonth = googlePlacesMonthKey(checkedAt),
+    now = Date.now,
     facebookPageId,
     facebookAccessToken,
     facebookPublicDiscovery,
@@ -984,7 +994,9 @@ export async function enrichPharmacyRecords(
     }
   }
   if (config?.providers?.googlePlaces?.enabled && typeof fetchJson === 'function') {
-    await enrichGoogleProvider(records, pharmacies, config.providers.googlePlaces, checkedAt, fetchJson, googleApiKey, warnings, providerUsage);
+    await enrichGoogleProvider(records, pharmacies, config.providers.googlePlaces, {
+      checkedAt, fetchJson, apiKey: googleApiKey, warnings, providerUsage, googleReservationMonth, now,
+    });
   }
   if (config?.providers?.facebook?.enabled && typeof fetchJson === 'function') {
     await enrichFacebookProvider(records, pharmacies, config.providers.facebook, checkedAt, fetchJson, facebookPageId, facebookAccessToken, warnings);

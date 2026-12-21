@@ -10,7 +10,7 @@ vi.mock('../scripts/lib/prospector/polite-fetch.mjs', async (importOriginal) => 
   politeFetch,
 }));
 
-import { createPersistentGooglePlacesBudget } from '../scripts/lib/google-places-budget.mjs';
+import { createPersistentGooglePlacesBudget, googlePlacesMonthKey } from '../scripts/lib/google-places-budget.mjs';
 import { resolveDomain, verifyOwnership } from '../scripts/lib/prospector/domain-resolve.mjs';
 
 const dnsMissing = () => Object.assign(new Error('not found'), { code: 'ENOTFOUND' });
@@ -44,6 +44,56 @@ describe('Google Places domain resolver', () => {
   afterEach(() => {
     if (dir) fs.rmSync(dir, { recursive: true, force: true });
     dir = '';
+  });
+
+  it.each([
+    ['2027-01-01T07:59:59Z', '2026-12'],
+    ['2027-01-01T08:00:00Z', '2027-01'],
+    ['2027-07-01T06:59:59Z', '2027-06'],
+    ['2027-07-01T07:00:00Z', '2027-07'],
+  ])('uses the Pacific billing month for %s', (checkedAt, month) => {
+    expect(googlePlacesMonthKey(checkedAt)).toBe(month);
+  });
+
+  it('keeps December exhausted until the Pacific reset and preserves a future ledger', () => {
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'prospector-google-places-'));
+    const file = path.join(dir, 'usage.json');
+    let now = Date.parse('2027-01-01T07:59:59Z');
+    const budget = () => createPersistentGooglePlacesBudget({
+      file, checkedAt: new Date(now).toISOString(), now: () => now, monthlyLimit: 800,
+    });
+    const ledger = (month: string, requests: number) => JSON.stringify({
+      schemaVersion: 1, month, googlePlaces: { requests },
+    });
+    const december = ledger('2026-12', 800);
+    fs.writeFileSync(file, december);
+    expect(budget().reserve()).toBe(false);
+    expect(fs.readFileSync(file, 'utf8')).toBe(december);
+    const january = ledger('2027-01', 3);
+    fs.writeFileSync(file, january);
+    const blocked = budget();
+    expect(blocked.reserve()).toBe(false);
+    expect(blocked.reason()).toBe('future_ledger');
+    expect(fs.readFileSync(file, 'utf8')).toBe(january);
+    now += 1000;
+    const current = budget();
+    expect(current.requests).toBe(3);
+    expect(current.reserve()).toBe(true);
+    expect(budget().requests).toBe(4);
+    fs.writeFileSync(file, december);
+    expect(budget().requests).toBe(0);
+  });
+
+  it('closes an already started TRACE budget after midnight Pacific', () => {
+    let now = Date.parse('2027-01-01T07:59:59Z');
+    const budget = createPersistentGooglePlacesBudget({
+      checkedAt: new Date(now).toISOString(), now: () => now, monthlyLimit: 800,
+    });
+    expect(budget.reserve()).toBe(true);
+    now += 1000;
+    expect(budget.reserve()).toBe(false);
+    expect(budget.reason()).toBe('billing_boundary');
+    expect(budget.requests).toBe(1);
   });
 
   it('requests only the declared fields, reserves before the call, and keeps websiteUri transient', async () => {

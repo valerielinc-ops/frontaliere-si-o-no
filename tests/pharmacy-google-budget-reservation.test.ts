@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { planGooglePlacesReservation } from '../scripts/ci/reserve-pharmacy-google-budget.mjs';
 import { enrichPharmacyRecords } from '../scripts/lib/pharmacy-enrichment.mjs';
 
-const checkedAt = new Date(Date.now() - 60_000).toISOString();
-const currentMonth = checkedAt.slice(0, 7);
-const previousMonth = new Date(Date.parse(checkedAt) - 31 * 86_400_000).toISOString().slice(0, 7);
+const checkedAt = '2027-01-01T07:59:59Z';
+const currentMonth = '2026-12';
+const previousMonth = '2026-11';
 const pharmacyIds = Array.from({ length: 11 }, (_, index) => `it-msal-${3907 + index}`);
 const config = {
   providers: {
@@ -51,6 +51,8 @@ describe('serialized Google Places budget reservation', () => {
       },
       {
         checkedAt,
+        now: () => Date.parse(checkedAt),
+        googleReservationMonth: first.month,
         googleApiKey: 'test-google-key',
         previous: { records: {}, providerUsage: baseSnapshot.providerUsage },
         fetchJson: async () => {
@@ -102,6 +104,27 @@ describe('serialized Google Places budget reservation', () => {
       checkedAt,
     });
     expect(exhausted).toMatchObject({ allowGoogle: false, reason: 'budget_exhausted' });
+  });
+
+  it('retains December reservations before the reset and opens January only afterwards', () => {
+    const snapshot = { providerUsage: { month: '2026-12', googlePlaces: { requests: 95 } } };
+    const reservation = { month: '2026-12', googlePlaces: { requests: 99 } };
+    const inputs = { catalogues, config, snapshot, reservation };
+    expect(planGooglePlacesReservation({ ...inputs, checkedAt })).toMatchObject({
+      month: '2026-12', allowGoogle: false, reason: 'pending_reservation', reservedRequests: 99,
+    });
+    expect(planGooglePlacesReservation({ ...inputs, checkedAt: '2027-01-01T08:00:00Z' })).toMatchObject({
+      month: '2027-01', allowGoogle: true, requestCount: 11,
+    });
+  });
+
+  it.each(['snapshot', 'reservation'])('blocks a future %s without authorizing a write', (source) => {
+    const future = { month: '2027-01', googlePlaces: { requests: 5 } };
+    const result = planGooglePlacesReservation({
+      catalogues, config, checkedAt,
+      ...(source === 'snapshot' ? { snapshot: { providerUsage: future } } : { reservation: future }),
+    });
+    expect(result).toMatchObject({ allowGoogle: false, reason: 'future_ledger', requestCount: 0 });
   });
 
   it('fails closed when the reservation or current ledger is malformed', () => {
