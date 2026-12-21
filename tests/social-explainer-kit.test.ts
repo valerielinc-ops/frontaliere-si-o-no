@@ -12,7 +12,7 @@ import { validateExplainerScript, normalizeScript, countWords, LIMITS, MOTIFS, d
 // @ts-expect-error moduli .mjs senza tipi
 import { alignWords, scriptWords, normToken, italianNumber, sceneBounds, speechSegments, transcriptCoverage } from '../scripts/social-video/lib/align.mjs';
 // @ts-expect-error moduli .mjs senza tipi
-import { composeExplainer, transitionVariants, WIPE_SWAP } from '../scripts/social-video/lib/compose.mjs';
+import { composeExplainer, resolveExplainerTheme, transitionVariants, WIPE_SWAP } from '../scripts/social-video/lib/compose.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { fitText, measureText, esc, FONTS, MIN_FONT_PX, glueUnits, NBSP } from '../scripts/social-video/lib/text-fit.mjs';
 // @ts-expect-error moduli .mjs senza tipi
@@ -215,7 +215,7 @@ describe('composizione: copione → HTML + piano', () => {
     expect(c.html).toContain('class="card on" id="c0" data-type="hook"');
   });
 
-  it('mostra al fotogramma zero il titolo con keyword e preserva gli ingressi legacy', () => {
+  it('mostra al fotogramma zero sia il titolo con keyword sia il titolo legacy', () => {
     const script = normalizeScript(example('article-vecchio-o-nuovo'));
     const legacy = composeExplainer(script, fakeAligned(script));
     const enriched = { ...script, searchKeyword: script.scenes[0].show.title };
@@ -225,7 +225,7 @@ describe('composizione: copione → HTML + piano', () => {
     expect(beats.titleIn).toBe(0);
     expect(beats.words.length).toBeGreaterThan(0);
     expect(beats.words.every((t: number) => t === 0)).toBe(true);
-    expect(legacy.plan.scenes[0].beats.words.every((t: number) => t > 0)).toBe(true);
+    expect(legacy.plan.scenes[0].beats.words.every((t: number) => t === 0)).toBe(true);
 
     const runtime = readFileSync(new URL('assets/runtime.js', KIT), 'utf8');
     const hook = runtime.slice(runtime.indexOf('B.hook = function'), runtime.indexOf('// onda sul titolo completo'));
@@ -235,7 +235,36 @@ describe('composizione: copione → HTML + piano', () => {
     (env.B as any).hook(rendered.plan.scenes[0]);
     expect(hidden).toEqual([]);
     (env.B as any).hook(legacy.plan.scenes[0]);
-    expect(hidden).toEqual([1]);
+    expect(hidden).toEqual([]);
+  });
+
+  it('assegna la variante AB stabilmente e con distribuzione vicina al 50% per ogni tipo', () => {
+    for (const kind of ['article', 'job', 'border']) {
+      const ids = Array.from({ length: 1000 }, (_, i) => `${kind}-${i}`);
+      const variants = ids.map((id) => resolveExplainerTheme(id, 'ab'));
+      expect(ids.map((id) => resolveExplainerTheme(id, 'ab'))).toEqual(variants);
+      const collage = variants.filter((variant) => variant === 'collage').length;
+      expect(collage).toBeGreaterThan(450);
+      expect(collage).toBeLessThan(550);
+    }
+  });
+
+  it.each(EXAMPLES)('%s: indice persistente, invito a metà e un whoosh a −0,28 s per transizione', (name) => {
+    const s = normalizeScript(example(name));
+    const c = composeExplainer(s, fakeAligned(s));
+    expect(c.plan.theme).toBe('attuale');
+    expect(c.plan.progress).toHaveLength(s.scenes.length);
+    expect(c.plan.progress[0]).toBe(0);
+    expect(c.plan.progress.at(-1)).toBe(c.plan.outro.start);
+    expect(c.plan.save.start).toBeCloseTo(c.plan.duration / 2, 2);
+    for (const transition of c.plan.progress.slice(1)) {
+      expect(c.sfx.filter(({ t, name }) => name === 'whoosh' && t >= transition - 0.3 && t <= transition - 0.2)).toHaveLength(1);
+    }
+    const collage = composeExplainer(s, fakeAligned(s), { theme: 'collage' });
+    expect(collage.plan.theme).toBe('collage');
+    expect(collage.html).toContain('assets/maps/bellinzona.jpeg');
+    expect(collage.html).toContain('© swisstopo');
+    expect(c.html).not.toContain('bellinzona.jpeg');
   });
 
   it('è deterministica: stesso input, stessi byte', () => {
@@ -336,6 +365,14 @@ describe('QA: calcoli', () => {
     expect(qa.checkLoudness({ integratedLufs: -14.4, truePeakDb: -1.8 }).ok).toBe(true);
     expect(qa.checkLoudness({ integratedLufs: -12.9, truePeakDb: -1.8 }).ok).toBe(false);
     expect(qa.checkLoudness({ integratedLufs: -14, truePeakDb: -0.5 }).ok).toBe(false);
+  });
+
+  it('ritmo sul fotogramma intero: esige meno del 20% fermo e al massimo 0,8 s per intervallo', () => {
+    const check = (duration: number, seconds: number[]) => qa.checkScreenRhythm({ duration, holds: seconds.map((s) => ({ seconds: s })) });
+    expect(check(10, [0.8, 0.6, 0.5])).toMatchObject({ ok: true, holdFraction: 0.19, maxHoldSec: 0.8 });
+    expect(check(10, [0.8, 0.7, 0.5]).ok).toBe(false);
+    expect(check(10, [0.81]).ok).toBe(false);
+    expect(check(0, []).ok).toBe(false);
   });
 
   it('staticità: misura il massimo intervallo senza variazione visibile', () => {
@@ -457,16 +494,16 @@ describe('v2: gancio cinetico', () => {
     }
   });
 
-  it('il titolo entra parola per parola, nell’ordine e senza buchi lunghi; nessuno shine', () => {
+  it('il titolo del gancio col motivo è intero al fotogramma zero, senza shine', () => {
     const s = normalizeScript(example('border-attese-settimana'));
     const c = composeExplainer(s, fakeAligned(s));
     const hook = c.plan.scenes[0];
     const w = hook.beats.words as number[];
     expect(w.length).toBe(s.scenes[0].show.title.split(/\s+/u).length);
-    for (let i = 1; i < w.length; i++) { expect(w[i]).toBeGreaterThan(w[i - 1]); expect(w[i] - w[i - 1]).toBeLessThanOrEqual(1.31); }
+    expect(w.every((t) => t === 0)).toBe(true);
     expect(c.html).not.toMatch(/class="[^"]*\bshine/u);
     expect(hook.data.motif).toBe('queue');
-    expect(c.events.filter((e: any) => e.major && e.t < 6).length).toBeGreaterThanOrEqual(6);
+    expect(c.events.some((e: any) => e.major && e.kind === 'motif-queue' && e.t < 1)).toBe(true);
   });
 
   it('QA: nei primi 6 s la card non resta ferma oltre 1,0 s (finestra sul fotogramma)', () => {

@@ -165,12 +165,13 @@ export async function runDomChecks(projectDir, { plan, script, coverT, coverPath
     const SAFE = CONFIG.checks;
     const times = new Map();
     const add = (t, tag) => { const k = Math.round(t * 1000) / 1000; (times.get(k) ?? times.set(k, new Set()).get(k)).add(tag); };
+    add(0, 'title-start');
     add(coverT, 'cover');
     for (const sc of plan.scenes) add(Math.max(sc.start + 0.2, sc.end - 0.12), `end:${sc.i}`);
     for (let t = 0.5; t < plan.duration - 0.1; t += 0.5) add(t, 'safe');
     const aiSamples = [];
     let horizontalProblem = null;
-    let coverCheck = null; const items = []; const safe = { minTop: Infinity, maxBottom: -Infinity, topAt: null, bottomAt: null, topWhat: null, bottomWhat: null };
+    let coverCheck = null; let titleStartCheck = null; const items = []; const safe = { minTop: Infinity, maxBottom: -Infinity, topAt: null, bottomAt: null, topWhat: null, bottomWhat: null };
     for (const t of [...times.keys()].sort((x, y) => x - y)) {
       await seek(t);
       const tags = times.get(t);
@@ -181,6 +182,10 @@ export async function runDomChecks(projectDir, { plan, script, coverT, coverPath
         const take = (sel, what, minOp = 0.9) => document.querySelectorAll(sel).forEach((e) => { const r = e.getBoundingClientRect(); if (r.width > 1 && r.height > 1 && vis(e) >= minOp) out.push({ what, top: r.top, bottom: r.bottom, left: r.left, right: r.right }); });
         take('#pill .in', 'pill');
         cards.forEach((i) => take(`#c${i}`, `card ${i}`));
+        take('#scene-index', 'indice scene');
+        take('#save-prompt', 'invito a salvare');
+        take('.feature-value', 'dato in evidenza');
+        take('.map-paper figcaption', 'credito della carta');
         take('#caps .cw', 'sottotitolo'); take('#src .src span', 'fonte');
         take('#o-logo', 'outro logo'); take('#o-q', 'outro domanda'); take('#o-btn .o-btn-in', 'outro invito'); take('.o-chip', 'outro chip');
         const disclosure = document.querySelector('#aidisc');
@@ -199,17 +204,24 @@ export async function runDomChecks(projectDir, { plan, script, coverT, coverPath
         if (r.top < safe.minTop) { safe.minTop = r.top; safe.topAt = t; safe.topWhat = r.what; }
         if (r.bottom > safe.maxBottom) { safe.maxBottom = r.bottom; safe.bottomAt = t; safe.bottomWhat = r.what; }
       }
-      if (tags.has('cover')) {
+      if (tags.has('cover') || tags.has('title-start')) {
         const cover = await page.evaluate(() => {
           const card = document.getElementById('c0').getBoundingClientRect();
           const words = [...document.querySelectorAll('#s0-title .wd')].map((e) => {
-            let o = 1; for (let n = e; n && n !== document.body; n = n.parentElement) o *= Number(getComputedStyle(n).opacity);
+            let o = 1; for (let n = e; n && n !== document.body; n = n.parentElement) {
+              const style = getComputedStyle(n);
+              if (style.visibility === 'hidden' || style.display === 'none') return { text: e.textContent.trim(), opacity: 0, rect: { x: 0, y: 0, w: 0, h: 0 } };
+              o *= Number(style.opacity);
+            }
             const r = e.getBoundingClientRect();
             return { text: e.textContent.trim(), opacity: o, rect: { x: r.x, y: r.y, w: r.width, h: r.height } };
           });
           return { card: { x: card.x, y: card.y, w: card.width, h: card.height }, words };
         });
-        coverCheck = { ...checkCoverTitle({ expected: script.scenes[0].show.title, words: cover.words, card: cover.card }, frameSafe ? { crop: frameSafe, cropLabel: 'area sicura' } : undefined), coverT };
+        const titleCheck = checkCoverTitle({ expected: script.scenes[0].show.title, words: cover.words, card: cover.card }, frameSafe ? { crop: frameSafe, cropLabel: 'area sicura' } : undefined);
+        if (tags.has('title-start')) titleStartCheck = { ...titleCheck, name: 'fotogramma zero: titolo intero e visibile (DOM)' };
+        if (!tags.has('cover')) continue;
+        coverCheck = { ...titleCheck, coverT };
         await page.evaluate(() => { for (const id of ['caps', 'src']) document.getElementById(id).style.display = 'none'; });
         for (let quality = 92; quality >= 32; quality -= 10) {
           await page.screenshot({ path: coverPath, type: 'jpeg', quality, clip: { x: 0, y: 0, width, height } });
@@ -234,7 +246,7 @@ export async function runDomChecks(projectDir, { plan, script, coverT, coverPath
       : { topPx: SAFE.storySafeTopPx, bottomPx: SAFE.storySafeBottomPx };
     const storySafe = checkStorySafe(safe, bounds);
     const ai = checkAiDisclosure(aiSamples, includeAiDisclosure ? voiceDisclosure(script.language, format) : null, bounds);
-    const checks = [numbers, coverCheck, storySafe, ai];
+    const checks = [numbers, coverCheck, titleStartCheck, storySafe, ai];
     if (frameSafe) {
       const bytes = statSync(coverPath).size;
       checks.push({ name: 'larghezza area sicura', ok: !horizontalProblem, detail: horizontalProblem ?? 'testo entro il 90% della larghezza' });

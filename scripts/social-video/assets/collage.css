@@ -1,0 +1,34 @@
+/* Carta, etichette e segni originali. La carta topografica ha il credito nel suo riquadro. */
+[data-theme="collage"] #bg{filter:sepia(.66) saturate(.52) contrast(.84)}
+[data-theme="collage"] .card{
+  border-radius:19px 24px 17px 28px;
+  background:repeating-linear-gradient(0deg,transparent 0 31px,#e8dfcb 32px 33px),#fff9e9;
+  box-shadow:0 3px 0 #d2bf9b,0 20px 46px #4b291965;
+}
+[data-theme="collage"] #gh1{background:#e9d7b2}
+[data-theme="collage"] #gh2{background:#fae8c9}
+[data-theme="collage"] #pill .in,[data-theme="collage"] #scene-index{
+  background:#fff4da;color:#792926;border-radius:5px;box-shadow:3px 3px 0 #d2bf9b;
+}
+[data-theme="collage"] .kick{
+  display:inline-block;background:#f6e0a5;color:#792926;
+  padding-inline:8px;border-radius:3px;box-shadow:2px 2px 0 #dcbf85;
+}
+[data-theme="collage"] .title::after{
+  content:"";display:block;width:124px;height:9px;margin-top:2px;
+  border-radius:90% 45% 65% 35%;background:#a72c28;transform:rotate(-3deg);
+}
+[data-theme="collage"] #scene-index .index-fill{background:#a72c28}
+[data-theme="collage"] .save-prompt,[data-theme="collage"] .feature-value{background:#792926;color:#fff4da}
+.map-paper{
+  position:absolute;z-index:1;left:660px;top:1304px;width:216px;
+  margin:0;padding:8px 8px 4px;background:#fff4da;color:#441e12;
+  box-shadow:3px 5px 0 #4b29194f;transform:rotate(4deg);
+}
+.map-paper img{width:200px;height:200px;display:block}
+.map-paper figcaption{font:700 28px/1.2 var(--sg);text-align:center;white-space:nowrap}
+.map-mark{
+  position:absolute;top:79px;left:79px;width:76px;height:57px;
+  border:6px solid #a72c28;border-radius:57% 44% 62% 41%;transform:rotate(-14deg);
+}
+[data-resolution="landscape"] .map-paper{left:1535px;top:300px}

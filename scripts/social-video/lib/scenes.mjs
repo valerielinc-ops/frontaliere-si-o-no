@@ -31,8 +31,8 @@ export function hookCoverTime({ end, words = [], optIn = [], motif = null }) {
 }
 
 /** Durata dell'entrata di una parola del titolo e di un'opzione del quiz (assets/runtime.js, B.hook). */
-export const HOOK_WORD_IN = 0.34;
-export const HOOK_OPTION_IN = 0.5;
+export const HOOK_WORD_IN = 0.17;
+export const HOOK_OPTION_IN = 0.17;
 /** Dopo lo scatto della copertina la pulsazione riparte con questo stacco: nello scatto tutto è fermo. */
 const COVER_REST = 0.05;
 
@@ -192,7 +192,9 @@ ${note ? `<div class="nb-note" id="${id}-note" style="font-size:${note.size}px;l
       ctx.ev(t0, 'count-start', true); ctx.ev(t1, 'count-land', true);
       const noteT = show.note ? t1 + 0.35 : null;
       if (noteT) { ctx.ev(noteT, 'note-in', true); ctx.sfx(noteT, 'pop', 0.5); }
-      return { data: { value: isText ? null : show.value, text: isText, decimals: dec, final: isText ? show.value : fmtNum(show.value, dec) }, beats: { count: [t0, t1], note: noteT } };
+      return { data: { value: isText ? null : show.value, text: isText, decimals: dec, final: isText ? show.value : fmtNum(show.value, dec) }, beats: { count: [t0, t1], note: noteT },
+        highlight: { at: t1, label: [isText ? show.value : fmtNum(show.value, dec), show.unit].filter(Boolean).join(' ') },
+      };
     },
   },
 
@@ -212,10 +214,12 @@ ${note ? `<div class="nb-note" id="${id}-note" style="font-size:${note.size}px;l
         const vt = fmtNum(o.value, decimalsOf(o.value));
         const vsize = (() => { let s = 64; while (s > MIN_FONT_PX && measureText(vt, D7, s) + 10 + measureText(o.unit, D7, s * 0.5) > 296 / 1.045) s--; return s; })();
         return `<div class="cmp-col" id="${id}-col${i}" style="left:${x}px;width:300px">
+${i === 1 ? '<div class="cmp-reveal">' : ''}
 <div class="cmp-val" id="${id}-val${i}" style="top:${BASE - h - 68}px;font-size:${vsize}px"><span class="cv" data-qa-final="${esc(vt)}">${esc(vt)}</span><span class="cu" style="font-size:${Math.round(vsize * 0.5)}px">${esc(o.unit)}</span></div>
 <div class="cmp-bar ${i ? 'b-r' : 'b-l'}" id="${id}-bar${i}" style="top:${BASE - h}px;height:${h}px;width:${sameUnit ? 200 : 240}px;left:${sameUnit ? 50 : 30}px"></div>
 <div class="cmp-lbl" id="${id}-lbl${i}" style="top:${BASE + 14}px;font-size:${lf.size}px;line-height:1.08">${lines(lf.lines)}</div>
 ${nf ? `<div class="cmp-note" id="${id}-note${i}" style="top:${BASE + 14 + lf.height + 8}px;font-size:${nf.size}px;line-height:1.08">${lines(nf.lines)}</div>` : ''}
+${i === 1 ? '</div><div class="cmp-handle" aria-hidden="true"></div>' : ''}
 </div>`;
       }).join('');
       const winner = L.value === R.value ? -1 : L.value > R.value ? 0 : 1;
@@ -242,6 +246,9 @@ ${diff ? `<div class="cmp-diff-w" style="left:${PAD + winner * 360}px;top:${BASE
       return {
         data: { sameUnit, winner, values: [L.value, R.value], decimals: [decimalsOf(L.value), decimalsOf(R.value)], texts: [fmtNum(L.value, decimalsOf(L.value)), fmtNum(R.value, decimalsOf(R.value))] },
         beats: { left: tl, right: tr, badge: tBadge, dur: 1.1 },
+        highlight: sameUnit && Math.min(L.value, R.value) > 0 && winner >= 0
+          ? { at: tBadge, label: `+${Math.round((max / Math.min(L.value, R.value) - 1) * 100)}%` }
+          : null,
       };
     },
   },
@@ -273,7 +280,9 @@ ${rest ? `<div class="pc-rest" id="${id}-rest" style="font-size:${rest.size}px">
       const restT = show.restLabel ? t0 + dur + 0.3 : null;
       if (restT) { ctx.ev(restT, 'rest-in', true); ctx.sfx(restT, 'pop', 0.5); }
       ctx.chart({ kind: 'arc', values: [show.value], sizes: [Math.round(C * frac * 100) / 100], total: Math.round(C * 100) / 100, max: 100 });
-      return { data: { value: show.value, decimals: decimalsOf(show.value), dashOffset: Math.round(C * (1 - frac) * 100) / 100, C: Math.round(C * 100) / 100 }, beats: { draw: [t0, t0 + dur], rest: restT } };
+      return { data: { value: show.value, decimals: decimalsOf(show.value), dashOffset: Math.round(C * (1 - frac) * 100) / 100, C: Math.round(C * 100) / 100 }, beats: { draw: [t0, t0 + dur], rest: restT },
+        highlight: { at: t0 + dur, label: `${fmtNum(show.value, decimalsOf(show.value))}%` },
+      };
     },
   },
 

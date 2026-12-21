@@ -4,6 +4,7 @@
 // stessa uscita byte per byte. Restituisce l'HTML e il «piano» (istanti assoluti,
 // effetti sonori, eventi visivi, grafici con le loro proporzioni) che serve anche
 // a audio.mjs (SFX) e qa.mjs (cadenza degli eventi, proporzioni dal dato).
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { sceneBounds, normToken } from './align.mjs';
@@ -17,6 +18,19 @@ import { CONFIG } from './config.mjs';
 
 const ASSETS = fileURLToPath(new URL('../assets/', import.meta.url));
 const read = (f) => readFileSync(`${ASSETS}${f}`, 'utf8');
+
+const RHYTHM_TEXT = {
+  it: { index: 'In questo video', save: 'Salvalo' },
+  en: { index: 'In this video', save: 'Save it' },
+  de: { index: 'In diesem Video', save: 'Speichern' },
+  fr: { index: 'Dans cette vidéo', save: 'Enregistrer' },
+};
+
+export function resolveExplainerTheme(id, choice = 'attuale') {
+  if (choice === 'ab') return createHash('sha256').update(id).digest()[0] < 128 ? 'attuale' : 'collage';
+  if (choice === 'attuale' || choice === 'collage' || choice === '') return choice || 'attuale';
+  throw new Error(`tema explainer non valido: «${choice}» (attuale, collage o ab)`);
+}
 
 export const FPS = 30;
 export const WIDTH = 1080;
@@ -138,10 +152,12 @@ function captionMarkup(words, groups, scenes) {
 /**
  * @param {object} script  copione già normalizzato (normalizeScript)
  * @param {{ words: object[], duration: number, voiceEnd?: number }} aligned  parole con tempo (allineate) e durata totale del video
- * @param {{ format?: "portrait"|"landscape" }} [opts]
+ * @param {{ format?: "portrait"|"landscape", theme?: "attuale"|"collage"|"ab" }} [opts]
  */
 export function composeExplainer(script, aligned, opts = {}) {
   const format = opts.format ?? 'portrait';
+  const theme = resolveExplainerTheme(script.id, opts.theme);
+  const rhythmText = RHYTHM_TEXT[script.language ?? 'it'];
   const includeAiDisclosure = opts.includeAiDisclosure ?? true;
   const { width, height, cardRect, safe } = explainerLayout(format);
   const scenes = script.scenes;
@@ -167,7 +183,7 @@ export function composeExplainer(script, aligned, opts = {}) {
     if (v === 'train') t.wipeStart = r3(c - WIPE_SWAP);
     tr[i] = t;
     ev(v === 'train' ? t.wipeStart : c - 0.3, `transition-${v}`, true);
-    sfx(v === 'train' ? t.wipeStart : c - 0.28, v === 'train' ? 'train' : 'whoosh', v === 'train' ? 1 : 0.7);
+    sfx(c - 0.28, 'whoosh', 0.7);
   }
   const outroTr = tr[N - 1];
 
@@ -175,6 +191,7 @@ export function composeExplainer(script, aligned, opts = {}) {
   const outroIdx = N - 1;
   const planScenes = [];
   const markups = [];
+  const highlights = [];
   // classifica raccontata in più scene consecutive: ogni scena sa cosa è già stato svelato
   const rankGroupOf = {};
   for (const g of rankingGroups(scenes)) {
@@ -194,7 +211,7 @@ export function composeExplainer(script, aligned, opts = {}) {
       sfx, ev, chart: (c) => charts.push({ scene: i, ...c }),
       at: (f) => ready + f * Math.max(0.4, Math.max(leave, ready + 1.2) - 0.3 - ready),
       motif: sc.type === 'hook' ? (sc.show.motif ?? defaultMotif(script.kind, sc.show)) : null,
-      frameZeroTitle: i === 0 && sc.type === 'hook' && Boolean(script.searchKeyword),
+      frameZeroTitle: i === 0 && sc.type === 'hook',
       group: rankGroupOf[i] ?? null,
       /** prima parola della scena (dal tempo `after`) che combacia, o null: serve ad agganciare un elemento alla voce */
       find(match, after = -Infinity) { const fn = matcher(match); return sw.find((w) => w.start >= after && fn(w)) ?? null; },
@@ -208,6 +225,11 @@ export function composeExplainer(script, aligned, opts = {}) {
     };
     const def = SCENES[sc.type];
     const plan = def.plan(sc.show, ctx);
+    if (plan.highlight && plan.highlight.at + 0.45 < leave) {
+      const f = fitText(plan.highlight.label, { font: FONTS.display700, maxWidth: 528, maxLines: 1, maxSize: 88, minSize: 34 });
+      if (!f.truncated) highlights.push({ i, at: r3(plan.highlight.at), until: r3(leave), label: f.lines[0], size: f.size });
+    }
+
     markups.push(`<div class="card${i === 0 ? ' on' : ''}" id="c${i}" data-type="${sc.type}"><div class="pbar"><i></i></div>${def.markup(sc.show, { id: ctx.id, motif: ctx.motif, group: ctx.group })}</div>`);
     planScenes.push({ i, id: ctx.id, type: sc.type, start: r3(b.start), ready, end: ctx.end, tr: tr[i] ?? null, beats: plan.beats, data: plan.data, accents: [] });
   }
@@ -227,7 +249,11 @@ export function composeExplainer(script, aligned, opts = {}) {
     },
   };
   const oPlan = outroPlan(outro, octx);
-  sfx(oStart - 0.2, 'whoosh', 0.5);
+  const progress = [0, ...tr.slice(1).map((t) => t.c)];
+  const saveStart = Math.min(duration / 2, oStart - 1.5);
+  const save = { start: r3(Math.max(0.4, saveStart)), end: r3(Math.min(oStart - 0.2, saveStart + 1.25)) };
+  ev(save.start, 'save-prompt', true);
+  highlights.forEach(({ at }) => ev(at, 'feature-value', true));
 
   // ── ore del giorno: alba → giorno → tramonto → notte ─────────────────────
   const duskIdx = Math.max(3, N - 3);
@@ -303,13 +329,14 @@ export function composeExplainer(script, aligned, opts = {}) {
     queue: { period: QPERIOD, cycles, count: carCount, t0: 2.2 },
     scenes: planScenes, outro: { start: oStart, beats: oPlan.beats, data: oPlan.data, zone: outroLayout(outro, { wide: Boolean(safe) }).zone }, outroTr: { c: oStart, variant: 'night' },
     captions: caps.plan, sources: srcClean, punches, confetti,
+    theme, progress, save, highlights: highlights.map(({ i, at, until }) => ({ i, at, until })),
     coverTime: r3(Math.min(lastCard.start > 0 ? Math.min(planScenes[0].end - 0.2, 2.2) : 1.4, duration - 0.5)),
   };
 
   const wipeSvg = wipeTrain();
   let scenery = scenerySvg({ seed: script.id, kind: script.kind, carCount, env });
   if (safe) scenery = scenery.replace('viewBox="0 0 1080 1920"', 'viewBox="0 590 1080 1220" preserveAspectRatio="none"');
-  const body = `<div id="root" data-composition-id="main" data-start="0" data-duration="${r3(duration)}" data-width="${width}" data-height="${height}">
+  const body = `<div id="root" data-composition-id="main" data-theme="${theme}" data-start="0" data-duration="${r3(duration)}" data-width="${width}" data-height="${height}">
 ${scenery.replace('<svg id="bg" class="clip" data-start="0"', `<svg id="bg" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="0"`)}
 <div id="stage" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="1">
 <div id="pill"><div class="in"><span class="dot"></span>frontaliereticino.ch</div></div>
@@ -319,6 +346,12 @@ ${markups.join('\n')}</div>
 </div>
 <div id="outro" class="clip" data-start="${r3(Math.max(0, oStart - 0.2))}" data-duration="${r3(duration - Math.max(0, oStart - 0.2))}" data-track-index="2"><div id="confetti"></div>${outroMarkup(outro, { wide: Boolean(safe) })}</div>
 <div id="src" class="clip" data-start="0" data-duration="${r3(oStart - 0.2)}" data-track-index="3">${srcHtml}</div>
+<div id="rhythm" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="6">
+<div id="scene-index"><span>${rhythmText.index} · </span><span class="index-count">${progress.map((_, i) => `<span>${i + 1}/${N}</span>`).join('')}</span><div class="index-line" aria-hidden="true"><div class="index-fill" style="width:${100 / N}%"></div></div></div>
+<div id="save-prompt" class="save-prompt">${rhythmText.save}</div>
+${highlights.map(({ i, label, size }) => `<div class="feature-value" id="feature-${i}" style="font-size:${size}px">${esc(label)}</div>`).join('')}
+${theme === 'collage' ? '<figure class="map-paper"><img src="assets/maps/bellinzona.jpeg" alt="" width="200" height="200"><i class="map-mark" aria-hidden="true"></i><figcaption>© swisstopo</figcaption></figure>' : ''}
+</div>
 ${includeAiDisclosure ? `<div id="aidisc" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="5"><span>${esc(voiceDisclosure(script.language, format))}</span></div>` : ''}
 <div id="caps" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="4" data-track-kind="captions">${caps.html}</div>
 </div>`;
@@ -332,7 +365,7 @@ ${includeAiDisclosure ? `<div id="aidisc" class="clip" data-start="0" data-durat
 <title>${esc(script.id)}</title>
 <script src="assets/vendor/gsap.min.js"></script>
 <style>
-${read('style.css')}${safe ? read('landscape.css') : ''}
+${read('style.css')}${safe ? read('landscape.css') : ''}${theme === 'collage' ? read('collage.css') : ''}
 </style>
 </head>
 <body>
