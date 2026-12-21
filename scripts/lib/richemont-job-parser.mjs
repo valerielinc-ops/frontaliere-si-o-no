@@ -1,22 +1,10 @@
 #!/usr/bin/env node
 /**
- * Richemont job parser — Playwright DOM scraper of the public careers
- * portal (Cloudflare-protected, JS-rendered SPA).
+ * Richemont job parser for the public, server-rendered careers portal.
  *
- * Source: https://careers.richemont.com/en/jobs/?country=Switzerland&pagesize=50
- *
- * The portal sits behind Cloudflare's JS challenge: plain HTTP fetches
- * return 403 regardless of UA. A real Chromium with a browser-grade UA
- * passes the challenge automatically and renders the listing as
- * `.card.card-job[data-id="jrXXXX"]` rows containing title, maison,
- * department, and location. Pagination is `?page=N` with `pagesize=50`
- * (server caps to 50 even when larger values are requested); the page
- * also exposes a `Displaying N to M of TOTAL matching jobs` summary
- * which lets us stop without overshooting.
- *
- * Backed by the shared `playwright-runtime.mjs` helper. The runtime's
- * default UA is a bot string ("FrontaliereTicino-Bot/1.0") which
- * Cloudflare blocks; we override it via `createPoliteContext`.
+ * Read documents sequentially and render their HTML offline with Playwright.
+ * Navigating to the original page would also request scripts and other
+ * resources, which can exhaust the host's rate limit during detail enrichment.
  *
  * Exports the 4 required functions for the crawler template:
  *   - fetchAllRichemontJobs()  — Fetch and parse all jobs
@@ -31,14 +19,9 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, normalizeDescriptionSpace, normalizeDescriptionBullets } from './crawler-template.mjs';
 import { inferSwissTargetCanton, inferAnyCanton } from './target-swiss-locations.mjs';
 import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
-import {
-  createBrowser,
-  createPoliteContext,
-  fetchWithRateLimit,
-  closeAll,
-  AntiBotBlockError,
-  NavigationTimeout,
-} from './ats-clients/playwright-runtime.mjs';
+import { createBrowser, closeAll } from './ats-clients/playwright-runtime.mjs';
+import { evaluateRobots } from './antibot-fetch.mjs';
+import { VacancyLocationError } from './vacancy-location-exclusion.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -50,31 +33,22 @@ export const RICHEMONT_COMPANY_DOMAIN = 'richemont.com';
 const CAREER_BASE = 'https://careers.richemont.com/en/jobs/';
 const LISTING_URL = `${CAREER_BASE}?country=Switzerland&pagesize=50`;
 
-// Cloudflare doesn't honour the default playwright-runtime bot UA.
-const BROWSER_UA =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 ' +
-  '(KHTML, like Gecko) Version/17.0 Safari/605.1.15';
-
+const ORIGIN = new URL(CAREER_BASE).origin;
+const BOT_TOKEN = 'FrontaliereTicino-Bot';
+const USER_AGENT = `${BOT_TOKEN}/1.0 (+https://frontaliereticino.ch/bot)`;
 const PAGE_SIZE = 50;
-// Safety cap: at 50 jobs/page, 20 pages = 1000 listings, well above the
-// 166 currently visible and the historical peak (~250). The loop exits
-// early as soon as a page returns no new IDs or fewer than PAGE_SIZE rows.
 const MAX_PAGES = 20;
-const PER_PAGE_DELAY_MS = 4000;
-// Detail-page enrichment: visit each job URL with the same BrowserContext
-// that already cleared Cloudflare on the listing pass. The CF clearance
-// cookie carries over, so no re-challenge fires.
-const PER_DETAIL_DELAY_MS = 3000;
-const DETAIL_NAV_TIMEOUT_MS = 30_000;
-const DETAIL_WAIT_SELECTOR_MS = 15_000;
+const MIN_REQUEST_INTERVAL_MS = 2_000;
+const RATE_LIMIT_COOLDOWN_MS = 600_000;
+const HTTP_TIMEOUT_MS = 30_000;
 const MIN_DETAIL_DESCRIPTION_LEN = 200;
 // `.job-detail .cms-content` is the vacancy article. `.job-detail` itself
 // also wraps the "Similar Jobs" sidebar (`aside.sidebar` / `.related-jobs`):
 // reading it whole published other postings' titles, "Save" buttons and
 // locations at the end of 170/174 descriptions (audit run 36528331656).
-// The wider selectors stay as fallbacks if the markup shifts; the sidebar
-// is removed from whichever element is read.
-const DETAIL_SELECTORS = ['.job-detail .cms-content', '.job-detail article', '.job-detail', 'article', 'main'];
+// The article fallback is still scoped to the detail wrapper. A whole
+// layout container can contain enough unrelated text to pass the body floor.
+const DETAIL_SELECTORS = ['.job-detail .cms-content', '.job-detail article'];
 
 /* ── Helpers ───────────────────────────────────────────────── */
 
@@ -178,8 +152,62 @@ function detectEmploymentType(title = '', department = '') {
 
 /* ── Playwright DOM extraction ─────────────────────────────── */
 
-async function safeClose(page) {
-  try { await page.close(); } catch { /* no-op */ }
+function createDocumentReader(context) {
+  let nextRequestAt = 0;
+  let requests = 0;
+  let robots;
+  let usedCooldown = false;
+
+  async function requestDocument(url, interval) {
+    const wait = nextRequestAt - Date.now();
+    if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
+    nextRequestAt = Date.now() + interval;
+    requests++;
+    const response = await context.request.get(url, {
+      maxRedirects: 0,
+      maxRetries: 0,
+      timeout: HTTP_TIMEOUT_MS,
+    });
+    try {
+      const status = response.status();
+      if (status === 429 && !usedCooldown) {
+        usedCooldown = true;
+        nextRequestAt = Date.now() + RATE_LIMIT_COOLDOWN_MS;
+        console.warn('   Richemont HTTP 429: pausing requests for 10 minutes.');
+        return null;
+      }
+      return { status, html: status === 200 ? await response.text() : '' };
+    } finally {
+      await response.dispose();
+    }
+  }
+
+  async function read(url, interval = MIN_REQUEST_INTERVAL_MS) {
+    const response = await requestDocument(url, interval) ?? await requestDocument(url, interval);
+    if (response.status === 429) {
+      const error = new Error('Richemont HTTP 429 after cooldown; stopping the crawl');
+      error.rateLimited = true;
+      throw error;
+    }
+    return response;
+  }
+
+  return {
+    async read(url) {
+      const target = new URL(url, ORIGIN);
+      if (target.origin !== ORIGIN || target.username || target.password) return { reason: 'foreign_origin' };
+      if (robots === undefined) {
+        const response = await read(`${ORIGIN}/robots.txt`);
+        if (response.status !== 200) throw new Error(`Richemont robots.txt HTTP ${response.status}`);
+        robots = response.html;
+      }
+      const { allowed, crawlDelayMs } = evaluateRobots(robots, target.pathname + target.search, BOT_TOKEN);
+      if (!allowed) return { reason: 'robots_disallowed' };
+      const { status, html } = await read(target.href, Math.max(MIN_REQUEST_INTERVAL_MS, crawlDelayMs));
+      return status === 200 ? { html } : { reason: `http_${status}` };
+    },
+    get requests() { return requests; },
+  };
 }
 
 /**
@@ -210,43 +238,12 @@ function detailSnapshotFailure(candidates, dropped) {
   return error;
 }
 
-/**
- * Render one listing page and return the rows visible there.
- *
- * @param {import('playwright').BrowserContext} context
- * @param {number} page                          — 1-indexed
- * @returns {Promise<{ rows: Array<object>, total: number | null, failed?: boolean }>}
- */
-async function fetchListingPage(context, page) {
-  const url = page === 1
-    ? LISTING_URL
-    : `${LISTING_URL}&page=${page}`;
-  let renderedPage;
-  try {
-    // Bypass the per-context rate-limiter — pagination already includes
-    // an explicit delay below (PER_PAGE_DELAY_MS) and we want the first
-    // request to fire immediately.
-    renderedPage = await fetchWithRateLimit(context, url, { minDelayMs: 0 });
-  } catch (err) {
-    if (err instanceof AntiBotBlockError) {
-      console.warn(`⚠️ Cloudflare anti-bot on Richemont page ${page}: ${err.message}`);
-      return { rows: [], total: null, failed: true };
-    }
-    if (err instanceof NavigationTimeout) {
-      console.warn(`⚠️ Richemont page ${page} navigation timeout: ${err.message}`);
-      return { rows: [], total: null, failed: true };
-    }
-    throw err;
-  }
-
-  try {
-    await renderedPage.waitForSelector('div.card.card-job', { timeout: 30_000, state: 'attached' });
-  } catch {
-    console.warn(`   Page ${page}: no .card.card-job rendered within 30s`);
-    await safeClose(renderedPage);
-    return { rows: [], total: null, failed: true };
-  }
-
+/** Read one page of the filtered listing. */
+async function fetchListingPage(reader, renderedPage, page) {
+  const url = page === 1 ? LISTING_URL : `${LISTING_URL}&page=${page}`;
+  const { html, reason } = await reader.read(url);
+  if (!html) return { rows: [], total: null, failed: reason || 'empty_document' };
+  await renderedPage.setContent(html);
   const data = await renderedPage.evaluate(() => {
     const cards = [...document.querySelectorAll('div.card.card-job')];
     const rows = cards.map((card) => {
@@ -270,33 +267,16 @@ async function fetchListingPage(context, page) {
     return { rows, total: summary ? Number(summary) : null };
   });
 
-  await safeClose(renderedPage);
+  if (!data.rows.length && data.total === null) data.failed = 'listing_selector_missing';
   return data;
 }
 
-/**
- * Open one detail page and extract the rich job-body text.
- *
- * Reuses the BrowserContext passed in, which already cleared Cloudflare
- * on the listing pass — the clearance cookie travels with the context,
- * so detail navigations don't refire the JS challenge.
- *
- * Returns empty description with unknown publication on failure: anti-bot, timeout,
- * missing source data, or text shorter than `MIN_DETAIL_DESCRIPTION_LEN`. The
- * caller then does not publish the row. The exact JobPosting JSON-LD body is a
- * source-backed fallback when the rendered CMS node is unavailable; it is safe
- * only after the title and URL identity checks above, and never synthesizes a
- * description from listing-card fields.
- */
-async function fetchRichDetailFields(context, url, expectedTitle) {
-  let page;
+/** Read only the vacancy's rendered article or its exact JobPosting body. */
+async function fetchRichDetailFields(reader, page, url, expectedTitle) {
   try {
-    page = await fetchWithRateLimit(context, url, { minDelayMs: PER_DETAIL_DELAY_MS });
-    await page.waitForSelector(DETAIL_SELECTORS[0], {
-      timeout: DETAIL_WAIT_SELECTOR_MS,
-      state: 'attached',
-    }).catch(() => { /* fall through to selector evaluation */ });
-    const html = await page.content();
+    const { html, reason } = await reader.read(url);
+    if (!html) return { reason: reason || 'empty_document' };
+    await page.setContent(html);
     const records = extractJsonLd(html, url);
     const matched = records.find(record => {
       if (normalizeSpace(record.title || '').toLowerCase() !== normalizeSpace(expectedTitle).toLowerCase()) return false;
@@ -333,21 +313,17 @@ async function fetchRichDetailFields(context, url, expectedTitle) {
     }
     const renderedDescription = normalizeDescriptionSpace(String(renderedText).replace(/\u00a0/g, ' '));
     const structuredDescription = normalizeDescriptionSpace(String(matched?.description || '').replace(/\u00a0/g, ' '));
-    const description = renderedDescription.length >= MIN_DETAIL_DESCRIPTION_LEN
-      ? renderedDescription
-      : structuredDescription;
-    return { description, ...mergeSourcePostingDates({}, matched) };
-  } catch (err) {
-    if (err instanceof AntiBotBlockError) {
-      console.warn(`   ⚠️ CF block on detail ${url}: ${err.message}`);
-    } else if (err instanceof NavigationTimeout) {
-      console.warn(`   ⚠️ Detail navigation timeout: ${url}`);
-    } else {
-      console.warn(`   ⚠️ Detail fetch error on ${url}: ${err?.message || err}`);
+    if (renderedDescription.length >= MIN_DETAIL_DESCRIPTION_LEN && meetsSourceBodyFloor(renderedDescription)) {
+      return { description: renderedDescription, ...mergeSourcePostingDates({}, matched) };
     }
-    return { description: '', ...mergeSourcePostingDates() };
-  } finally {
-    if (page) await safeClose(page);
+    if (meetsSourceBodyFloor(structuredDescription)) {
+      return { description: structuredDescription, ...mergeSourcePostingDates({}, matched) };
+    }
+    return { reason: renderedDescription || structuredDescription ? 'body_below_floor' : 'vacancy_body_missing' };
+  } catch (err) {
+    if (err.rateLimited) throw err;
+    console.warn(`   ⚠️ Detail fetch error on ${url}: ${err?.message || err}`);
+    return { reason: 'detail_read_error' };
   }
 }
 
@@ -357,30 +333,27 @@ async function fetchRichDetailFields(context, url, expectedTitle) {
  *
  * Mutates rows in place: sets `row.detailText` (string, may be empty).
  */
-async function enrichRowsWithDetail(context, rows) {
-  console.log(`\n   Enriching ${rows.length} detail pages (≈${Math.round(rows.length * PER_DETAIL_DELAY_MS / 60_000)} min)`);
-  let ok = 0;
-  let fallback = 0;
-  for (let i = 0; i < rows.length; i++) {
-    const row = rows[i];
-    const detailUrl = row.href.startsWith('http')
-      ? row.href
-      : `https://careers.richemont.com${row.href.startsWith('/') ? '' : '/'}${row.href}`;
-    const detail = await fetchRichDetailFields(context, detailUrl, row.title);
-    const text = detail.description;
-    row.detailText = text;
-    Object.assign(row, mergeSourcePostingDates({}, detail));
-    if (meetsSourceBodyFloor(text)) {
-      ok++;
+async function enrichRowsWithDetail(reader, page, rows) {
+  const reasons = {};
+  const sites = new Map();
+  let dropped = 0;
+  for (const row of rows) {
+    const site = sites.get(row.location) || { withBody: 0, rejected: 0 };
+    sites.set(row.location, site);
+    const detail = await fetchRichDetailFields(reader, page, row.url, row.title);
+    if (detail.reason) {
+      dropped++;
+      site.rejected++;
+      reasons[detail.reason] = (reasons[detail.reason] || 0) + 1;
     } else {
-      fallback++; // no readable body: the row is not published
-    }
-    if ((i + 1) % 25 === 0) {
-      console.log(`     progress: ${i + 1}/${rows.length} (${ok} rich, ${fallback} without body)`);
+      site.withBody++;
+      row.detailText = detail.description;
+      Object.assign(row, mergeSourcePostingDates({}, detail));
     }
   }
-  console.log(`   Detail enrichment: ${ok} rich, ${fallback} without a readable body`);
-  return { candidates: rows.length, rich: ok, dropped: fallback };
+  console.log(`   Richemont detail rejections: ${JSON.stringify(reasons)}`);
+  console.log(`   Richemont details by site: ${JSON.stringify(Object.fromEntries(sites))}`);
+  return { candidates: rows.length, dropped };
 }
 
 /**
@@ -421,32 +394,34 @@ export function detectRichemontSourceLang({ detailText = '', title = '' } = {}) 
 }
 
 /**
- * Walk paginated Richemont listings and return the full deduplicated
- * row set. Stops on empty page, duplicate-only page, or MAX_PAGES.
- * Each row is then enriched with its detail-page description in a
- * second pass over the same BrowserContext.
+ * Prove complete coverage of the Swiss listing before reading its details.
  */
 async function discoverAllRows() {
   let browser;
+  let reader;
   try {
-    browser = await createBrowser({ userAgent: BROWSER_UA });
-    const context = await createPoliteContext(browser, { userAgent: BROWSER_UA });
+    browser = await createBrowser();
+    const context = await browser.newContext({ userAgent: USER_AGENT, javaScriptEnabled: false, serviceWorkers: 'block' });
+    // Document HTTP uses context.request. Rendering its HTML must issue zero network requests.
+    await context.route('**/*', route => route.abort());
+    const renderedPage = await context.newPage();
+    reader = createDocumentReader(context);
     const seenIds = new Set();
     const rows = [];
     let totalLabel = null;
     let paginationComplete = false;
 
     for (let page = 1; page <= MAX_PAGES; page++) {
-      let { rows: pageRows, total, failed } = await fetchListingPage(context, page);
-      if (failed) {
-        // Transient fail-soft (anti-bot block, nav timeout, missing selector)
-        // looks identical to genuine end-of-pagination — retry once before
-        // deciding, so a single hiccup doesn't truncate the crawl and make
-        // still-open jobs on this page look "removed" downstream.
-        console.warn(`   Page ${page}: retrying once after transient failure`);
-        await new Promise((r) => setTimeout(r, PER_PAGE_DELAY_MS));
-        ({ rows: pageRows, total, failed } = await fetchListingPage(context, page));
+      let listing;
+      try {
+        listing = await fetchListingPage(reader, renderedPage, page);
+        if (/^http_5\d\d$/.test(listing.failed || '')) {
+          listing = await fetchListingPage(reader, renderedPage, page);
+        }
+      } catch (error) {
+        throw listingSnapshotFailure(error.message, rows.length);
       }
+      const { rows: pageRows, total, failed } = listing;
       if (total !== null && totalLabel === null) {
         totalLabel = total;
         console.log(`   Richemont reports ${total} matching jobs`);
@@ -457,11 +432,9 @@ async function discoverAllRows() {
         );
       }
       if (failed) {
-        // Still failing after retry — this page is not evidence of the end of
-        // results. Never publish the prefix collected before it: a partial
-        // listing is exactly the input that previously retired live jobs.
+        // A failed response cannot prove the end of the listing.
         throw listingSnapshotFailure(
-          `Richemont listing page ${page} failed after retry; refusing partial publication`,
+          `Richemont listing page ${page} failed (${failed}); refusing partial publication`,
           rows.length,
         );
       }
@@ -482,6 +455,12 @@ async function discoverAllRows() {
         break;
       }
 
+      // The origin can return the worldwide listing when the country filter
+      // is ignored. Its total cannot prove coverage of the Swiss snapshot.
+      if (pageRows.some(row => !/,\s*CH$/i.test(row.location))) {
+        throw listingSnapshotFailure(`Richemont listing page ${page} did not honour the Switzerland filter`, rows.length);
+      }
+
       let added = 0;
       let invalidRows = 0;
       for (const r of pageRows) {
@@ -493,7 +472,8 @@ async function discoverAllRows() {
         }
         if (seenIds.has(id)) continue;
         seenIds.add(id);
-        rows.push({ ...r, id });
+        const url = href.startsWith('http') ? href : `${ORIGIN}${href.startsWith('/') ? '' : '/'}${href}`;
+        rows.push({ ...r, id, url });
         added++;
       }
       if (invalidRows > 0) {
@@ -533,8 +513,6 @@ async function discoverAllRows() {
         paginationComplete = true;
         break;
       }
-
-      await new Promise((r) => setTimeout(r, PER_PAGE_DELAY_MS));
     }
 
     if (!paginationComplete) {
@@ -544,10 +522,14 @@ async function discoverAllRows() {
       );
     }
 
-    // Second pass: visit each detail page in the same context so the
-    // Cloudflare clearance cookie carries over. Mutates rows in place.
+    // Enrich the proven Swiss snapshot in the same sequential request stream.
     if (rows.length) {
-      const detail = await enrichRowsWithDetail(context, rows);
+      let detail;
+      try {
+        detail = await enrichRowsWithDetail(reader, renderedPage, rows);
+      } catch (error) {
+        throw listingSnapshotFailure(error.message, rows.length);
+      }
       if (detail.dropped > 0) {
         throw detailSnapshotFailure(detail.candidates, detail.dropped);
       }
@@ -555,6 +537,7 @@ async function discoverAllRows() {
 
     return rows;
   } finally {
+    if (reader) console.log(`   Richemont HTTP requests (${new URL(ORIGIN).hostname}): ${reader.requests}`);
     await closeAll(browser);
   }
 }
@@ -570,7 +553,7 @@ async function discoverAllRows() {
  * by the AI localization step and translate-pending pipeline.
  */
 export async function fetchAllRichemontJobs() {
-  console.log(`🔍 Fetching Richemont jobs via Playwright (Cloudflare-gated)`);
+  console.log(`🔍 Fetching Richemont jobs via server-rendered HTML`);
   console.log(`   Source: ${LISTING_URL}\n`);
 
   let rows;
@@ -599,16 +582,17 @@ export async function fetchAllRichemontJobs() {
     const department = normalizeSpace(row.department || '');
     const locationText = normalizeSpace(row.location || '');
     // Location format observed: "Le Sentier, CH" or "Genève, CH"
-    const city = (locationText.split(',')[0] || '').trim() || 'Geneva';
-    const canton = locations.resolve(row.id || row.href, () => resolveVacancyCanton(city, {
-      fallbackCanton: 'GE',
-      inferCanton: value => inferSwissTargetCanton(value) || inferAnyCanton(value),
-    }));
+    const city = (locationText.split(',')[0] || '').trim();
+    const canton = locations.resolve(row.id || row.href, () => {
+      const resolved = resolveVacancyCanton(city, {
+        inferCanton: value => inferSwissTargetCanton(value) || inferAnyCanton(value),
+      });
+      if (!resolved) throw new VacancyLocationError(row.id, 'unverifiable', { sourceLocation: locationText });
+      return resolved;
+    });
     if (canton === undefined) continue;
 
-    const path = row.href.startsWith('http')
-      ? row.href
-      : `https://careers.richemont.com${row.href.startsWith('/') ? '' : '/'}${row.href}`;
+    const path = row.url;
     const description = buildJobDescription({
       detailText: row.detailText || '',
       title,

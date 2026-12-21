@@ -1,94 +1,142 @@
+import { JSDOM } from 'jsdom';
 import { afterEach, describe, it, expect, vi } from 'vitest';
 
 const runtimeState = vi.hoisted(() => {
-  class StubAntiBotBlockError extends Error {}
-  class StubNavigationTimeout extends Error {}
   return {
-    scenario: 'none' as 'none' | 'partial-listing' | 'listing-failure' | 'detail-failure' | 'structured-detail' | 'over-total-empty' | 'discovery-error',
+    scenario: 'none' as 'none' | 'partial-listing' | 'listing-failure' | 'detail-failure' | 'structured-detail' | 'over-total-empty' | 'discovery-error' | 'foreign-listing' | 'rate-limited' | 'native-markup',
     calls: 0,
-    StubAntiBotBlockError,
-    StubNavigationTimeout,
+    requests: [] as { url: string, at: number }[],
   };
 });
 
 vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
-  const page = (result: unknown) => ({
-    waitForSelector: async () => {},
-    evaluate: async () => result,
-    content: async () => '<html></html>',
-    close: async () => {},
-  });
-  return {
-    createBrowser: vi.fn(async () => ({})),
-    createPoliteContext: vi.fn(async () => ({})),
-    closeAll: vi.fn(async () => {}),
-    AntiBotBlockError: runtimeState.StubAntiBotBlockError,
-    NavigationTimeout: runtimeState.StubNavigationTimeout,
-    fetchWithRateLimit: vi.fn(async () => {
-      runtimeState.calls += 1;
-      if (runtimeState.scenario === 'listing-failure') {
-        throw new runtimeState.StubNavigationTimeout('listing timeout');
-      }
-      if (runtimeState.scenario === 'partial-listing') {
-        return page({
+  const evaluate = async () => {
+    if (runtimeState.scenario === 'foreign-listing') {
+      return { rows: [{ id: 'jr1', location: 'Paris, FR' }], total: 1284 };
+    }
+    if (runtimeState.scenario === 'rate-limited') return { rows: [], total: 0 };
+    if (runtimeState.scenario === 'partial-listing') {
+      return {
+        rows: [{ id: 'jr1', title: 'Role', href: '/en/jobs/jr1/', maison: 'Cartier', department: 'IT', location: 'Geneva, CH' }],
+        total: 3,
+      };
+    }
+    if (runtimeState.scenario === 'detail-failure') {
+      if (runtimeState.calls === 1) {
+        return {
           rows: [{ id: 'jr1', title: 'Role', href: '/en/jobs/jr1/', maison: 'Cartier', department: 'IT', location: 'Geneva, CH' }],
-          total: 3,
-        });
+          total: 1,
+        };
       }
-      if (runtimeState.scenario === 'detail-failure') {
-        if (runtimeState.calls === 1) {
-          return page({
-            rows: [{ id: 'jr1', title: 'Role', href: '/en/jobs/jr1/', maison: 'Cartier', department: 'IT', location: 'Geneva, CH' }],
-            total: 1,
+      return '';
+    }
+    if (runtimeState.scenario === 'structured-detail') {
+      if (runtimeState.calls === 1) {
+        return {
+          rows: [{ id: 'jr1', title: 'Role', href: '/en/jobs/jr1/', maison: 'Cartier', department: 'IT', location: 'Le Brassus, CH' }],
+          total: 1,
+        };
+      }
+      return '';
+    }
+    if (runtimeState.scenario === 'over-total-empty') {
+      if (runtimeState.calls === 1) {
+        return {
+          rows: Array.from({ length: 50 }, (_, index) => ({
+            id: `jr${index + 1}`,
+            title: `Role ${index + 1}`,
+            href: `/en/jobs/jr${index + 1}/`,
+            maison: 'Cartier',
+            department: 'IT',
+            location: 'Geneva, CH',
+          })),
+          total: null,
+        };
+      }
+      return { rows: [], total: 10 };
+    }
+    if (runtimeState.scenario === 'discovery-error') {
+      if (runtimeState.calls === 1) {
+        return {
+          rows: Array.from({ length: 50 }, (_, index) => ({
+            id: `jr${index + 1}`,
+            title: `Role ${index + 1}`,
+            href: `/en/jobs/jr${index + 1}/`,
+            maison: 'Cartier',
+            department: 'IT',
+            location: 'Geneva, CH',
+          })),
+          total: null,
+        };
+      }
+      throw new Error('evaluate failed');
+    }
+    throw new Error('unexpected Richemont runtime call');
+  };
+  const context = {
+    route: vi.fn(),
+    newPage: async () => {
+      let dom: JSDOM;
+      return {
+        setContent: async (html: string) => {
+          if (runtimeState.scenario !== 'native-markup') return;
+          dom?.window.close();
+          dom = new JSDOM(html, { runScripts: 'outside-only' });
+          Object.defineProperty(dom.window.HTMLElement.prototype, 'innerText', {
+            get() { return this.textContent; },
           });
-        }
-        return page('');
-      }
-      if (runtimeState.scenario === 'structured-detail') {
-        if (runtimeState.calls === 1) {
-          return page({
-            rows: [{ id: 'jr1', title: 'Role', href: '/en/jobs/jr1/', maison: 'Cartier', department: 'IT', location: 'Le Brassus, CH' }],
-            total: 1,
-          });
-        }
-        return page('');
-      }
-      if (runtimeState.scenario === 'over-total-empty') {
-        if (runtimeState.calls === 1) {
-          return page({
-            rows: Array.from({ length: 50 }, (_, index) => ({
-              id: `jr${index + 1}`,
-              title: `Role ${index + 1}`,
-              href: `/en/jobs/jr${index + 1}/`,
-              maison: 'Cartier',
-              department: 'IT',
-              location: 'Geneva, CH',
-            })),
-            total: null,
-          });
-        }
-        return page({ rows: [], total: 10 });
-      }
-      if (runtimeState.scenario === 'discovery-error') {
-        if (runtimeState.calls === 1) {
-          return page({
-            rows: Array.from({ length: 50 }, (_, index) => ({
-              id: `jr${index + 1}`,
-              title: `Role ${index + 1}`,
-              href: `/en/jobs/jr${index + 1}/`,
-              maison: 'Cartier',
-              department: 'IT',
-              location: 'Geneva, CH',
-            })),
-            total: null,
-          });
-        }
-        throw new Error('evaluate failed');
-      }
-      throw new Error('unexpected Richemont runtime call');
-    }),
+        },
+        evaluate: async (fn: (...args: never[]) => unknown, arg?: unknown) => {
+          if (runtimeState.scenario !== 'native-markup') return evaluate();
+          return dom.window.eval(`(${fn.toString()})(${JSON.stringify(arg)})`);
+        },
+      };
+    },
+    request: {
+      get: async (url: string) => {
+        runtimeState.requests.push({ url, at: Date.now() });
+        const robots = url.endsWith('/robots.txt');
+        if (!robots) runtimeState.calls++;
+        let status = 200;
+        if (!robots && runtimeState.scenario === 'listing-failure') status = 503;
+        if (!robots && runtimeState.scenario === 'rate-limited') status = 429;
+        return {
+          status: () => status,
+          text: async () => {
+            if (robots) return 'User-agent: *\nAllow: /';
+            if (runtimeState.scenario !== 'native-markup') return '<html></html>';
+            if (url.includes('?')) {
+              const cards = ['Le Brassus', 'Le Sentier', 'Glovelier', 'Buttes', 'Geneva'].map((site, i) => `
+                <div class="card card-job" data-id="jr${i}">
+                  <h3 class="card-title"><a href="/en/jobs/jr${i}/synthetic-role/">Synthetic role</a></h3>
+                  <ul class="job-meta"><li>Maison example</li><li>Workshop</li><li>${site}, CH</li></ul>
+                </div>`);
+              return `${cards.join('')}<p>Displaying <strong>1</strong> to <strong>5</strong> of <strong>5</strong> matching jobs</p>`;
+            }
+            const paragraph = 'Assemble the sample components and document any variation in the fictional workshop. ';
+            return `<main><div class="job-detail">
+              <article class="cms-content">
+                <p>${paragraph.repeat(5)}</p><ul><li>Record each measurement in the sample register.</li></ul>
+              </article>
+              <aside class="related-jobs">Unrelated posting</aside>
+            </div></main>`;
+          },
+          dispose: vi.fn(),
+        };
+      },
+    },
+  };
+  return {
+    createBrowser: async () => ({ newContext: async () => context }),
+    closeAll: vi.fn(),
   };
 });
+
+const fetchWithFakeTime = () => {
+  vi.useFakeTimers();
+  const result = fetchAllRichemontJobs();
+  return { result, advance: () => vi.runAllTimersAsync() };
+};
 
 // The parser tests exercise the Playwright/listing contract and pure job
 // helpers. The structured-detail scenario returns one controlled exact
@@ -135,6 +183,7 @@ import { slugify } from '../scripts/lib/slugify.mjs';
 afterEach(() => {
   runtimeState.scenario = 'none';
   runtimeState.calls = 0;
+  runtimeState.requests.length = 0;
   vi.useRealTimers();
 });
 
@@ -142,27 +191,35 @@ describe('Richemont crawler parser', () => {
   it('fails closed when pagination ends before the declared listing total', async () => {
     runtimeState.scenario = 'partial-listing';
 
-    await expect(fetchAllRichemontJobs()).rejects.toMatchObject({
+    const { result, advance } = fetchWithFakeTime();
+    const rejection = expect(result).rejects.toMatchObject({
       specListingFailure: true,
       specDiscoveredCount: 1,
     });
+    await advance();
+    await rejection;
     expect(runtimeState.calls).toBe(1);
   });
 
   it('fails closed when any listed detail page has no readable vacancy body', async () => {
     runtimeState.scenario = 'detail-failure';
 
-    await expect(fetchAllRichemontJobs()).rejects.toMatchObject({
+    const { result, advance } = fetchWithFakeTime();
+    const rejection = expect(result).rejects.toMatchObject({
       specDiscoveredCount: 1,
       specDetailDrop: { candidates: 1, gone: 0, rejected: 1 },
     });
+    await advance();
+    await rejection;
     expect(runtimeState.calls).toBe(2);
   });
 
   it('uses an exact JobPosting body when the rendered detail markup is unavailable', async () => {
     runtimeState.scenario = 'structured-detail';
 
-    const jobs = await fetchAllRichemontJobs();
+    const { result, advance } = fetchWithFakeTime();
+    await advance();
+    const jobs = await result;
 
     expect(jobs).toHaveLength(1);
     expect(jobs[0].description).toContain('source-backed vacancy description');
@@ -170,7 +227,21 @@ describe('Richemont crawler parser', () => {
     expect(runtimeState.calls).toBe(2);
   });
 
-  it('fails closed after a listing page fails on both attempts', async () => {
+  it('extracts the native vacancy article and resolves each canton from its listed locality', async () => {
+    runtimeState.scenario = 'native-markup';
+    const { result, advance } = fetchWithFakeTime();
+    await advance();
+    const jobs = await result;
+    expect(jobs.map(({ location, canton }) => [location, canton])).toEqual([
+      ['Le Brassus', 'VD'], ['Le Sentier', 'VD'], ['Glovelier', 'JU'], ['Buttes', 'NE'], ['Geneva', 'GE'],
+    ]);
+    expect(jobs[0].description).toContain('• Record each measurement');
+    expect(jobs[0].description).not.toContain('Unrelated posting');
+    const times = runtimeState.requests.map(({ at }) => at);
+    expect(times.slice(1).every((at, i) => at - times[i] >= 2_000)).toBe(true);
+  });
+
+  it('fails closed when the listing returns a server error twice', async () => {
     runtimeState.scenario = 'listing-failure';
     vi.useFakeTimers();
     const rejection = expect(fetchAllRichemontJobs()).rejects.toMatchObject({
@@ -181,6 +252,28 @@ describe('Richemont crawler parser', () => {
 
     await rejection;
     expect(runtimeState.calls).toBe(2);
+  });
+
+  it('fails closed when the portal returns a worldwide listing', async () => {
+    runtimeState.scenario = 'foreign-listing';
+    const { result, advance } = fetchWithFakeTime();
+    const rejection = expect(result).rejects.toThrow('did not honour the Switzerland filter');
+    await advance();
+    await rejection;
+    expect(runtimeState.calls).toBe(1);
+  });
+
+  it('waits ten minutes after HTTP 429 and stops after a second rejection', async () => {
+    runtimeState.scenario = 'rate-limited';
+    const { result, advance } = fetchWithFakeTime();
+    const rejection = expect(result).rejects.toThrow('HTTP 429 after cooldown');
+    await advance();
+    await rejection;
+    expect(runtimeState.requests).toHaveLength(3);
+    const [robots, listing, retry] = runtimeState.requests;
+    expect(robots.url).toMatch(/robots\.txt$/);
+    expect(listing.at - robots.at).toBe(2_000);
+    expect(retry.at - listing.at).toBe(600_000);
   });
 
   it('fails closed when an empty page reveals a lower declared listing total', async () => {
