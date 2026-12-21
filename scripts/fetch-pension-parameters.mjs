@@ -23,8 +23,8 @@ import { realpathSync } from 'node:fs';
  *
  * L'anno del dataset è quello dichiarato dalla fonte AVS. Dal 1° gennaio 2027
  * la scheda annuale UFAS documenta il passaggio anche se il 3.01 non è ancora
- * ristampato. Il validatore fa fallire il workflow se
- * dopo gennaio l'anno corrente non e' coperto.
+ * ristampato. Se a gennaio 2028 il 3.01 indica ancora il 2027, la stessa scheda
+ * verifica i massimali 3a del 2027 durante la tolleranza del validatore.
  *
  * Uso:
  *   node scripts/fetch-pension-parameters.mjs
@@ -312,8 +312,14 @@ function writeIfChanged(filePath, dataset) {
   return true;
 }
 
-export function federalAmountsNoticeUrl(now) {
-  return now.getUTCFullYear() === 2027 ? BSV_FEDERAL_AMOUNTS_2027_URL : null;
+export function selectFederalAmountsNotice(now, leafletYear) {
+  const noticeYear = 2027;
+  const calendarYear = now.getUTCFullYear();
+  const stillCoveredInJanuary = calendarYear === noticeYear + 1 &&
+    now.getUTCMonth() === 0 && leafletYear === noticeYear;
+  return calendarYear === noticeYear || stillCoveredInJanuary
+    ? { year: noticeYear, url: BSV_FEDERAL_AMOUNTS_2027_URL }
+    : null;
 }
 
 export async function main({ now = new Date() } = {}) {
@@ -324,12 +330,14 @@ export async function main({ now = new Date() } = {}) {
   ]);
   const leaflet = parseOldAgePensionLeaflet(pensionsText);
   if (!leaflet.standYear) throw new Error('promemoria 3.01: anno di validità («Stand am») non trovato');
-  const calendarYear = now.getUTCFullYear();
-  const noticeUrl = federalAmountsNoticeUrl(now);
-  const notice = noticeUrl
-    ? parseFederalAmountsNotice(await leafletText(noticeUrl, 'scheda UFAS 2027'), calendarYear)
+  const noticeSource = selectFederalAmountsNotice(now, leaflet.standYear);
+  const notice = noticeSource
+    ? parseFederalAmountsNotice(
+      await leafletText(noticeSource.url, `scheda UFAS ${noticeSource.year}`),
+      noticeSource.year,
+    )
     : null;
-  if (notice && leaflet.standYear === calendarYear &&
+  if (notice && leaflet.standYear === notice.pensions.standYear &&
       (leaflet.minMonthly !== notice.pensions.minMonthly || leaflet.maxMonthly !== notice.pensions.maxMonthly)) {
     throw new Error('promemoria 3.01 e scheda UFAS: rendite AVS incoerenti');
   }
@@ -341,8 +349,8 @@ export async function main({ now = new Date() } = {}) {
     unemployment: parseUnemploymentLeaflet(unemploymentText),
     pillar3aPage: notice?.pillar3aPage ?? parsePillar3aPage(await (await fetchOk(BSV_PILLAR_3A_URL, 'UFAS 3a')).text()),
     minimumInterest: parseMinimumInterestPage(await (await fetchOk(BSV_OCCUPATIONAL_PENSION_URL, 'UFAS LPP')).text(), year),
-    pensionsSource: noticeUrl ?? AHV_IV_LEAFLETS.oldAgePensions,
-    pillar3aSource: noticeUrl ?? BSV_PILLAR_3A_URL,
+    pensionsSource: noticeSource?.url ?? AHV_IV_LEAFLETS.oldAgePensions,
+    pillar3aSource: noticeSource?.url ?? BSV_PILLAR_3A_URL,
   });
   console.log(`✅ parametri federali ${year}: AVS ${federal.avs.minMonthlyCHF}-${federal.avs.maxMonthlyCHF}, LPP soglia ${federal.lpp.entryThresholdCHF}, 3a ${federal.pillar3a.maxWithLppCHF}`);
 

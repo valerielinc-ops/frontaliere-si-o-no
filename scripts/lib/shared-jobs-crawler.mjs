@@ -352,8 +352,6 @@ const FETCH_RETRY_BASE_MS = clampNum(process.env.JOBS_CRAWLER_FETCH_RETRY_BASE_M
 const RETRYABLE_HTTP_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
 // AI availability is checked via centralized isAnyModelAvailable() from ai-models.mjs
 // (covers the approved text providers: Codex, GitHub Models, Groq, OpenRouter)
-const GOOGLE_CSE_API_KEY = normalizeSpace(process.env.GOOGLE_CSE_API_KEY || process.env.GOOGLE_API_KEY || '');
-const GOOGLE_CSE_CX = normalizeSpace(process.env.GOOGLE_CSE_CX || '');
 const GOOGLE_MAPS_API_KEY = normalizeSpace(process.env.GOOGLE_MAPS_API_KEY || '');
 const WEB_DISCOVERY_RESULTS_PER_QUERY = clampNum(process.env.JOBS_WEB_DISCOVERY_RESULTS_PER_QUERY, 3, 10, 8);
 const WEB_DISCOVERY_MAX_QUERIES_PER_COMPANY = clampNum(process.env.JOBS_WEB_DISCOVERY_MAX_QUERIES_PER_COMPANY, 1, 16, 6);
@@ -3236,23 +3234,6 @@ function parseDuckDuckGoHtmlLinks(html) {
   return out;
 }
 
-async function searchGoogleCse(query, limit = 8) {
-  if (!GOOGLE_CSE_API_KEY || !GOOGLE_CSE_CX) return [];
-  try {
-    const url = `https://www.googleapis.com/customsearch/v1?key=${encodeURIComponent(GOOGLE_CSE_API_KEY)}&cx=${encodeURIComponent(GOOGLE_CSE_CX)}&q=${encodeURIComponent(query)}&num=${Math.min(10, Math.max(1, limit))}`;
-    const res = await fetchWithTimeout(url, { headers: { Accept: 'application/json' } });
-    if (!res.ok) return [];
-    const data = await res.json();
-    const items = assertJsonListShape(data, { key: 'items', source: 'shared-jobs-crawler:google-cse' });
-    return items
-      .map((x) => tryUrl(x?.link || ''))
-      .filter(Boolean);
-  } catch {
-    // fetch-failure-empty-ok: multi-company aggregator: one source of one company must not abort the shared run; search engines are discovery hints, not listings
-    return [];
-  }
-}
-
 async function searchDuckDuckGo(query, limit = 8) {
   try {
     const url = `https://duckduckgo.com/html/?q=${encodeURIComponent(query)}`;
@@ -3296,12 +3277,12 @@ async function searchBingRss(query, limit = 8) {
   }
 }
 
-async function searchWeb(query, limit = 8) {
-  const google = await searchGoogleCse(query, limit);
-  if (google.length > 0) return { provider: 'google-cse', urls: google.slice(0, limit) };
-  const bing = await searchBingRss(query, limit);
+async function searchWeb(query, limit = 8, companyDomain = null) {
+  const bing = (await searchBingRss(query, limit))
+    .filter((url) => isSearchResultUsefulForJobs(url, companyDomain));
   if (bing.length > 0) return { provider: 'bing-rss', urls: bing.slice(0, limit) };
-  const ddg = await searchDuckDuckGo(query, limit);
+  const ddg = (await searchDuckDuckGo(query, limit))
+    .filter((url) => isSearchResultUsefulForJobs(url, companyDomain));
   return { provider: 'duckduckgo', urls: ddg.slice(0, limit) };
 }
 
@@ -3353,7 +3334,7 @@ async function discoverCareerUrlsFromWebSearch(company, crawlerConfig) {
   for (const query of buildWebDiscoveryQueries(company)) {
     queries += 1;
     // eslint-disable-next-line no-await-in-loop
-    const { provider, urls } = await searchWeb(query, WEB_DISCOVERY_RESULTS_PER_QUERY);
+    const { provider, urls } = await searchWeb(query, WEB_DISCOVERY_RESULTS_PER_QUERY, domain);
     providers.add(provider);
     for (const url of urls) {
       if (!isSearchResultUsefulForJobs(url, domain)) continue;
@@ -7152,6 +7133,7 @@ export const __testables = {
   pruneStaleCrawlerJobs,
   getCompanyAdapter,
   discoverCareerUrlsWithBrowserFallback,
+  discoverCareerUrlsFromWebSearch,
   absoluteLinks,
   absoluteSameHostLinks,
   // Canton mis-tagging guard: the JSON-LD → job mapper and the

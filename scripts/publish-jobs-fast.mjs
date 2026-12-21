@@ -68,7 +68,9 @@ import { validateMandatoryJobPostingFields } from "./lib/jobposting-mandatory-fi
 import { APEX_HOST } from "./lib/cf-worker-routes.mjs";
 import { MAX_TARGETED_FILES } from "./lib/cf-purge-limits.mjs";
 import {
+  AGENT_SEARCH_HEAD_HTML,
   articlesApiBaseScriptTag,
+  isAgentSearchMetaActive,
   isArticlesApiBaseInjectionActive,
   resolveEdgePushedFileEntry,
   SECTION_ORIGIN,
@@ -969,6 +971,16 @@ export function pruneAssetDeferredRelatedLinks(html, deferredLocs) {
   });
 }
 
+function renderJobHtmlWithEdgeHead(rendered) {
+  const head = scanMarkupStartTags(rendered, "head")[0];
+  const withArticlesApi = head && isArticlesApiBaseInjectionActive()
+    ? rendered.slice(0, head.end) + articlesApiBaseScriptTag() + rendered.slice(head.end)
+    : rendered;
+  return head && isAgentSearchMetaActive()
+    ? withArticlesApi.replace(/<\/head\s*>/iu, (closingHead) => AGENT_SEARCH_HEAD_HTML + closingHead)
+    : withArticlesApi;
+}
+
 export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) {
   // Retain every byte outside the renderer-owned related lists and edge additions.
   const liveWithoutChallenge = live.replace(/<script>([\s\S]*?)<\/script>/giu, (script, body, offset) => {
@@ -980,10 +992,7 @@ export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) 
       ? ""
       : script;
   });
-  const head = scanMarkupStartTags(rendered, "head")[0];
-  const edgeRendered = head && isArticlesApiBaseInjectionActive()
-    ? rendered.slice(0, head.end) + articlesApiBaseScriptTag() + rendered.slice(head.end)
-    : rendered;
+  const edgeRendered = renderJobHtmlWithEdgeHead(rendered);
   const renderedRelated = edgeRendered.match(RELATED_JOB_SECTION)?.[0] || "";
   const renderedRelatedHrefs = scanMarkupStartTags(renderedRelated, "a")
     .filter(({ raw }) => readAttr(raw, "class") === "rja")
@@ -2460,7 +2469,7 @@ export async function runJobsFastPublish({
                   routeToDistFile(offloadedDist, page.path),
                   "utf8",
                 );
-                if (stripFastPageGeneration(live) !== rendered) {
+                if (stripFastPageGeneration(live) !== renderJobHtmlWithEdgeHead(rendered)) {
                   throw new Error(
                     `[jobs-fast] canonical route changed and full deploy has not published ${page.path}; deferring this batch`,
                   );

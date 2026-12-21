@@ -27,6 +27,15 @@ export const AGENT_SEARCH_WORKER = 'frontaliere-agent-search';
 /** Workers Paid overage (Standard usage model), USD. */
 export const USD_PER_MILLION_REQUESTS = 0.3;
 export const USD_PER_MILLION_CPU_MS = 0.02;
+/**
+ * Every index source is a page or file of this zone, fetched through the
+ * front door (`global_fetch_strictly_public`) and so answered by the zone's
+ * own Workers: each subrequest is one more billed request there, at about the
+ * locale router's measured CPU per request (December 2026: 2.6 ms). One index
+ * rebuild reads ~220 sources (article sitemaps and meta, 24 canton sitemaps,
+ * ~170 glossary and guide pages), so rebuilds, not searches, can dominate.
+ */
+export const ZONE_WORKER_CPU_MS_PER_SUBREQUEST = 2.6;
 /** Alarm thresholds on the projected month: about 3M requests, or a CPU runaway. */
 export const MONTHLY_USD_ALERT = 1;
 export const MONTHLY_REQUESTS_ALERT = 1_000_000;
@@ -74,8 +83,9 @@ export function summarizeUsage(rows, window) {
   }
   byDay.sort((a, b) => a.date.localeCompare(b.date));
   const factor = window.monthDays / window.elapsedDays;
-  const projected = { requests: total.requests * factor, cpuMs: total.cpuMs * factor };
-  const usd = (u) => (u.requests / 1e6) * USD_PER_MILLION_REQUESTS + (u.cpuMs / 1e6) * USD_PER_MILLION_CPU_MS;
+  const projected = { requests: total.requests * factor, cpuMs: total.cpuMs * factor, subrequests: total.subrequests * factor };
+  const usd = (u) => ((u.requests + u.subrequests) / 1e6) * USD_PER_MILLION_REQUESTS
+    + ((u.cpuMs + u.subrequests * ZONE_WORKER_CPU_MS_PER_SUBREQUEST) / 1e6) * USD_PER_MILLION_CPU_MS;
   return {
     window,
     total,
@@ -98,11 +108,12 @@ export function renderReport(usage, zoneSetting) {
     `| Requests | ${fmt(usage.total.requests)} | ${fmt(usage.projected.requests)} |`,
     `| CPU ms | ${fmt(usage.total.cpuMs)} | ${fmt(usage.projected.cpuMs)} |`,
     `| Errors | ${fmt(usage.total.errors)} | |`,
-    `| Subrequests (index rebuilds × 11) | ${fmt(usage.total.subrequests)} | |`,
+    `| Subrequests (index sources, each a request to this zone's Workers) | ${fmt(usage.total.subrequests)} | ${fmt(usage.projected.subrequests)} |`,
     `| Marginal cost (USD) | ${fmt(usage.usdToDate, 4)} | ${fmt(usage.usdProjected, 4)} |`,
     '',
     `Budget: alarm above ${fmt(MONTHLY_USD_ALERT, 2)} USD or ${fmt(MONTHLY_REQUESTS_ALERT)} requests projected per month` +
-      ` (overage rates ${USD_PER_MILLION_REQUESTS} USD/M requests, ${USD_PER_MILLION_CPU_MS} USD/M CPU-ms).` +
+      ` (overage rates ${USD_PER_MILLION_REQUESTS} USD/M requests, ${USD_PER_MILLION_CPU_MS} USD/M CPU-ms;` +
+      ` each subrequest priced as one zone Worker request of ${ZONE_WORKER_CPU_MS_PER_SUBREQUEST} ms CPU).` +
       ` Zone setting search_for_agents: **${zoneSetting ?? 'unknown'}** (must stay off).`,
   ];
   return `${lines.join('\n')}\n`;
