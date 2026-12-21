@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, isApplicationRegionUnsupported, isDesignatedGenericApplicationForm, isApplicationRouteBound, portalJobKey, workdayApplicationStepProof, workdayStepControlIntent } from '../scripts/assisted-application/lib/portal/stages.mjs';
+import { applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, isApplicationRegionUnsupported, isDesignatedGenericApplicationForm, isApplicationRouteBound, portalJobKey, workdayApplicationStepProof, workdayRouteContinuityKey, workdayStepControlIntent } from '../scripts/assisted-application/lib/portal/stages.mjs';
 import { applicationEntryControls, hasApplicationSurface, isVerifiedPostingEntry, openVerifiedPasswordResetNavigation, pageControls, urlConfirms, workdayRestoreNeedsManualNavigation } from '../scripts/assisted-application/lib/portal/portal.mjs';
 
 const origin = 'https://careers.example';
@@ -545,6 +545,50 @@ describe('application stage ownership', () => {
     expect(workdayStepControlIntent({ text: 'Choose department', labelName: 'Continue' })).toBe('ambiguous');
     expect(workdayStepControlIntent({ text: 'Continue', labelName: 'Continue', title: 'Continue' })).toBe('next');
     expect(workdayStepControlIntent({ text: 'Choose department', title: 'Submit application' })).toBe('ambiguous');
+  });
+
+  it('verifies a single-page Workday form reached after sign-in before exposing its final control', () => {
+    const postingUrl = 'https://acme.wd3.myworkdayjobs.com/en-US/Careers/job/City/Role_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const url = `${applyUrl}/applyManually`;
+    const owner = { formId: 'application', frame: 0 };
+    const submit = { ...owner, text: 'Bewerbung absenden' };
+    const snapshot = {
+      url,
+      fields: [
+        { ...owner, label: 'Vorname *', inputType: 'text' },
+        { ...owner, label: 'E-Mail *', inputType: 'email' },
+      ],
+      buttons: [submit],
+    };
+    const context = { applyUrl, postingUrl };
+
+    const afterSignIn = { ...snapshot, url: `${url}?view=form` };
+    expect(workdayRouteContinuityKey(afterSignIn.url)).toBe(workdayRouteContinuityKey(url));
+    const proof = workdayApplicationStepProof(afterSignIn, context);
+    expect(proof).toMatchObject({ formKey: '0\u0000application' });
+    expect(pageControls(afterSignIn.buttons, known, afterSignIn.url, {
+      ...context, snapshot: afterSignIn, workdayStepContinuity: proof,
+    })).toMatchObject({
+      submit,
+      next: null,
+      stage: { kind: 'form', workdayStepFinalSubmission: true },
+    });
+
+    expect(workdayApplicationStepProof({ ...snapshot, buttons: [{ ...submit, formId: '' }] }, context)).toBeNull();
+    expect(workdayApplicationStepProof({ ...snapshot, buttons: [{ ...submit, formId: 'other' }] }, context)).toBeNull();
+
+    const otherJob = { ...afterSignIn, url: afterSignIn.url.replace('R-12345', 'R-99999') };
+    expect(workdayRouteContinuityKey(otherJob.url)).not.toBe(workdayRouteContinuityKey(url));
+    expect(workdayApplicationStepProof(otherJob, context)).toBeNull();
+    const otherOrigin = url.replace('acme.wd3', 'other.wd3');
+    expect(workdayRouteContinuityKey(otherOrigin)).not.toBe(workdayRouteContinuityKey(url));
+
+    const ambiguous = { ...snapshot, buttons: [submit, { ...owner, text: 'Save and Continue' }] };
+    expect(workdayApplicationStepProof(ambiguous, context)).toBeNull();
+    expect(applicationStage(ambiguous, context)).toMatchObject({
+      kind: 'unknown_apply', workdayAmbiguousStepControl: true,
+    });
   });
 
   it('fails closed when the selected posting proof changes while the current Workday route stays the same', () => {
