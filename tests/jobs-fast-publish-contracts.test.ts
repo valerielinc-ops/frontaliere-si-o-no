@@ -36,6 +36,8 @@ import {
 } from "../build-plugins/shared/activeJobPageSelection";
 import { buildCanonicalJobDetailPath } from "../build-plugins/shared/jobDetailPath";
 import { buildActiveJobBridgePathPlan } from "../build-plugins/shared/jobCanonBridgePaths";
+import { planFastLaneHubUpdates } from "../build-plugins/jobsSeoPagesPlugin";
+import { ALL_CANTON_CODES } from "../build-plugins/shared/cantonSection";
 
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
 
@@ -687,13 +689,11 @@ describe("jobs fast-publish HTML asset contract", () => {
   });
 
   it("admits pending hub retries inside the same 200-page budget as active jobs", () => {
-    const retryCantons = ["AG", "BE", "BL", "BS", "FR", "GE", "GL", "GR", "JU", "LU", "NE", "NW"];
+    const retryCantons = ALL_CANTON_CODES.filter((canton) => canton !== "TI").slice(0, 12);
     const retryHubs = retryCantons
-      .flatMap((canton) => ["it", "en", "de", "fr"].map((locale) => ({
-        path: `/${locale}/jobs-in-${canton.toLowerCase()}/`,
-        canton,
-        locale,
-      })))
+      .flatMap((canton) =>
+        planFastLaneHubUpdates([{ canton }]).filter((hub) => hub.canton === canton),
+      )
       .slice(0, 47);
     const candidates = Array.from({ length: 50 }, (_, index) => ({
       id: `job-${index}`,
@@ -703,9 +703,8 @@ describe("jobs fast-publish HTML asset contract", () => {
 
     const selected = selectBatch(
       candidates,
-      resolveFixtureJobCanton,
       () => 4,
-      retryHubs,
+      (jobs) => planFastLaneHubUpdates(jobs, retryHubs),
     );
 
     expect(selected).toHaveLength(36);
@@ -728,21 +727,16 @@ describe("jobs fast-publish HTML asset contract", () => {
   });
 
   it("does not charge retry paths twice when their canton is already in the batch", () => {
-    const sameCantonRetries = [
-      { path: "/cerca-lavoro-ticino/", canton: "TI", locale: "it" },
-      { path: "/en/find-jobs-ticino/", canton: "TI", locale: "en" },
-      { path: "/de/jobs-im-tessin/", canton: "TI", locale: "de" },
-      { path: "/fr/emplois-au-tessin/", canton: "TI", locale: "fr" },
-    ];
+    const sameCantonRetries = planFastLaneHubUpdates([{ canton: "TI" }])
+      .filter((hub) => hub.canton === "TI");
     const selected = selectBatch(
       Array.from({ length: 50 }, (_, index) => ({
         id: `job-${index}`,
         job: { canton: "TI" },
         previousPaths: [],
       })),
-      resolveFixtureJobCanton,
       () => 4,
-      sameCantonRetries,
+      (jobs) => planFastLaneHubUpdates(jobs, sameCantonRetries),
     );
 
     expect(selected).toHaveLength(48);
