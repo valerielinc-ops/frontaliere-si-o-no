@@ -105,6 +105,7 @@ function exactResolverScope(options) {
   return ['trace', googlePlacesBudget.month, googlePlacesBudget.reason()];
 }
 const employerResolve = shareEmployerResolver(employerRegistry, resolveDomain, {
+  manual: Boolean(onlyKey),
   queryScope: exactResolverScope,
   observe: ({ exactQuery, ...event }) => appendLedger({
     ...event, eventType: exactQuery ? 'employer_query' : 'employer_resolution', at: new Date().toISOString(),

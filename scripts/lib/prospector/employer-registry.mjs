@@ -88,7 +88,7 @@ export function reconcileEmployerRegistry(store, platforms, now = Date.now()) {
  * expires with the initiating candidate's existing retry policy.
  */
 export function shareEmployerResolver(registry, resolve, {
-  now = Date.now, observe = () => {},
+  now = Date.now, observe = () => {}, manual = false,
   queryScope = (options) => Object.keys(options || {}).length ? null : [],
 } = {}) {
   const inFlight = new Map();
@@ -114,6 +114,7 @@ export function shareEmployerResolver(registry, resolve, {
   };
 
   return async (candidate, input, options) => {
+    if (manual) return resolve(input, options);
     const scope = queryScope(options);
     if (scope === null) return resolve(input, options);
     const identity = registry.byCandidate.get(candidate.key);

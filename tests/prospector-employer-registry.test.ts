@@ -169,3 +169,22 @@ it('non condivide i lookup con opzioni non supportate, anche per lo stesso EHRA'
   await share(b, { name: a.name }, { minScore: 5 });
   expect(resolve).toHaveBeenCalledTimes(2);
 });
+
+it('il giro manuale per chiave riprova una volta mentre il giro ordinario riusa il negativo', async () => {
+  const now = Date.now();
+  const a = seat('a', 120);
+  const store = state({ a });
+  const input = { name: a.name };
+  const resolve = vi.fn(async () => ({ domain: null, retryable: true }));
+  const initial = shareEmployerResolver(reconcileEmployerRegistry(store, {}, now), resolve, { now: () => now });
+  await initial(a, input, {});
+  resolve.mockClear();
+  const persisted = JSON.parse(JSON.stringify(store));
+  const registry = reconcileEmployerRegistry(persisted, {}, now);
+  const scheduled = shareEmployerResolver(registry, resolve, { now: () => now });
+  expect((await scheduled(a, input, {})).employerRetryAt).toBeDefined();
+  expect(resolve).not.toHaveBeenCalled();
+  const manual = shareEmployerResolver(registry, resolve, { manual: true, now: () => now });
+  await manual(a, input, {});
+  expect(resolve).toHaveBeenCalledTimes(1);
+});
