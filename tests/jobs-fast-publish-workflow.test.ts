@@ -34,6 +34,25 @@ describe("active jobs fast-publish workflow", () => {
     expect(runner).toContain('policy: "skip"');
   });
 
+  it("queues the full deploy when a fast shard refuses a history-cap flatten", () => {
+    const render = workflow.jobs.publish.steps.find(
+      (step: { id?: string }) => step.id === "fast-publish",
+    );
+    const recovery = workflow.jobs.publish.steps.find(
+      (step: { name?: string }) => step.name === "Queue full deploy for section tree layout preflight",
+    );
+    const shardWriter = read("scripts/lib/push-section-shard.sh");
+
+    expect(render.env.JOBS_FAST_HISTORY_CAP_MARKER).toBe(
+      "${{ runner.temp }}/jobs-fast-history-cap-required",
+    );
+    expect(shardWriter).toContain("JOBS_FAST_HISTORY_CAP_MARKER");
+    expect(recovery.run).toContain("jobs-fast-history-cap-required");
+    expect(recovery.run).toContain("jobs-fast-history-cap-recovery");
+    expect(recovery.run).toContain("scripts/ci/deploy-rearm-request.mjs");
+    expect(recovery.if).toContain("steps.fast-publish.outcome == 'failure'");
+  });
+
   it("renders dry-run and publish HTML with the deploy CDN and static build ID policy", () => {
     const deployEnv = parse(read(".github/workflows/deploy.yml")).jobs["build-locale"].env;
     const renderSteps = workflow.jobs.publish.steps.filter(

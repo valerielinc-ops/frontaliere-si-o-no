@@ -601,6 +601,10 @@ push_section_shard() {
           prev_n=0
         elif [ "$dcount" -ge "$SHARD_HISTORY_CAP" ]; then
           if [ "${SHARD_FAST_OVERLAY_ONLY:-}" = 1 ]; then
+            if [ -n "${JOBS_FAST_HISTORY_CAP_MARKER:-}" ]; then
+              mkdir -p "$(dirname "$JOBS_FAST_HISTORY_CAP_MARKER")"
+              : > "$JOBS_FAST_HISTORY_CAP_MARKER"
+            fi
             echo "::error::$section-$loc shard: fast overlay reached history cap; refusing orphan flatten" >&2
             exit 1
           fi

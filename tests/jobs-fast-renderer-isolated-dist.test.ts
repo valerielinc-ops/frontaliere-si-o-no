@@ -438,6 +438,20 @@ describe('fast publisher isolated renderer dist', () => {
         fullBuildSitemapLocs,
       )).rejects.toThrow(`sitemap-eligible offer page is missing from the jobs sitemap receipt: ${germanPage.path}`);
 
+      const italianLoc = `https://frontaliereticino.ch${italianPage.path}`;
+      const receiptWithUnallowlistedItalianRoute = {
+        ...receipt,
+        sitemapEntries: [{
+          loc: italianLoc,
+          variants: [{ locale: 'de', loc: germanLoc }],
+        }],
+      };
+      await expect(checkJobPageContracts(
+        receiptWithUnallowlistedItalianRoute,
+        expectedPagePlan,
+        fullBuildSitemapLocs,
+      )).rejects.toThrow(`sitemap receipt route is outside the full-build locale allowlist: ${italianLoc}`);
+
       const germanFile = path.join(distDir, germanPage.path.slice(1), 'index.html');
       const germanHtml = fs.readFileSync(germanFile, 'utf8');
       expect(germanHtml).toMatch(indexRobotsMeta);

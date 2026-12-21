@@ -19,6 +19,7 @@ import {
   previousJobSitemapEntriesToRemove,
   pruneAssetDeferredRelatedLinks,
   selectBatch,
+  selectFastLaneRetryHubs,
   validateFirstPartyAssets,
   validateFullBuildActiveJobAlternates,
   writeDryRunParityDiff,
@@ -682,6 +683,68 @@ describe("jobs fast-publish HTML asset contract", () => {
         ({ route }: { route: string }) => route,
       ),
     ).toEqual([stalePath]);
+  });
+
+  it("admits pending hub retries inside the same 200-page budget as active jobs", () => {
+    const retryCantons = ["AG", "BE", "BL", "BS", "FR", "GE", "GL", "GR", "JU", "LU", "NE", "NW"];
+    const retryHubs = retryCantons
+      .flatMap((canton) => ["it", "en", "de", "fr"].map((locale) => ({
+        path: `/${locale}/jobs-in-${canton.toLowerCase()}/`,
+        canton,
+        locale,
+      })))
+      .slice(0, 47);
+    const candidates = Array.from({ length: 50 }, (_, index) => ({
+      id: `job-${index}`,
+      job: { canton: "TI" },
+      previousPaths: [],
+    }));
+
+    const selected = selectBatch(
+      candidates,
+      resolveFixtureJobCanton,
+      () => 4,
+      retryHubs,
+    );
+
+    expect(selected).toHaveLength(36);
+    expect(selected.length * 4 + 8 + retryHubs.length).toBe(199);
+  });
+
+  it("drains a pending-hub backlog in bounded runs without dropping queued routes", () => {
+    const pending = Array.from({ length: 205 }, (_, index) => ({
+      path: `/retry-${index}/`,
+      canton: "ZH",
+      locale: "it",
+    }));
+
+    const batch = selectFastLaneRetryHubs(pending);
+
+    expect(batch).toHaveLength(200);
+    expect(pending).toHaveLength(205);
+    expect(batch[0]).toBe(pending[0]);
+    expect(batch.at(-1)).toBe(pending[199]);
+  });
+
+  it("does not charge retry paths twice when their canton is already in the batch", () => {
+    const sameCantonRetries = [
+      { path: "/cerca-lavoro-ticino/", canton: "TI", locale: "it" },
+      { path: "/en/find-jobs-ticino/", canton: "TI", locale: "en" },
+      { path: "/de/jobs-im-tessin/", canton: "TI", locale: "de" },
+      { path: "/fr/emplois-au-tessin/", canton: "TI", locale: "fr" },
+    ];
+    const selected = selectBatch(
+      Array.from({ length: 50 }, (_, index) => ({
+        id: `job-${index}`,
+        job: { canton: "TI" },
+        previousPaths: [],
+      })),
+      resolveFixtureJobCanton,
+      () => 4,
+      sameCantonRetries,
+    );
+
+    expect(selected).toHaveLength(48);
   });
 
   it("identifies public requests so Cloudflare accepts the Node publisher", () => {

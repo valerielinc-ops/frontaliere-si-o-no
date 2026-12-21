@@ -716,6 +716,44 @@ describe('delta push degli shard', () => {
     }
   });
 
+  it('segnala al full deploy quando il fast overlay rifiuta il flatten al history cap', () => {
+    const scenario = createScenario('fast-overlay-history-cap');
+    const marker = join(scenario.root, 'jobs-fast-history-cap-required');
+    const sectionTarget = {
+      script: PUSH_SECTION,
+      args: (current: Scenario) => ['ticino', 'en', current.dist],
+      deployKey: 'SHARD_TICINO_EN_DEPLOY_KEY',
+      label: 'section',
+    };
+    try {
+      writeSectionPayload(scenario, { 'pages/a': '<html>A</html>' });
+      writeManifest(scenario, ['pages/a'], 'v1', 'en/find-jobs-ticino');
+      expect(runPush(scenario, 'full', {}, sectionTarget).status).toBe(0);
+      const before = git(['-C', scenario.remote, 'rev-parse', 'main']);
+
+      writeSectionPayload(scenario, { 'pages/a': '<html>A v2</html>' });
+      writeManifest(scenario, ['pages/a'], 'v2', 'en/find-jobs-ticino');
+      const result = runPush(
+        scenario,
+        'fast-overlay',
+        {
+          SHARD_FAST_OVERLAY_ONLY: '1',
+          SHARD_HISTORY_CAP: '1',
+          JOBS_FAST_HISTORY_CAP_MARKER: marker,
+        },
+        sectionTarget,
+      );
+
+      expect(result.status).toBe(1);
+      expect(result.output).toContain('fast overlay reached history cap');
+      expect(existsSync(marker)).toBe(true);
+      expect(git(['-C', scenario.remote, 'rev-parse', 'main'])).toBe(before);
+      expect(git(['-C', scenario.remote, 'rev-list', '--count', 'main'])).toBe('1');
+    } finally {
+      rmSync(scenario.root, { recursive: true, force: true });
+    }
+  });
+
   it('rifiuta uno shrink non riconosciuto e lascia il remote invariato', () => {
     const scenario = createScenario('shrink-guard');
     try {
