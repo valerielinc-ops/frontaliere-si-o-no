@@ -182,7 +182,7 @@ function pickLocation(job = {}) {
 function pickPostalCode(job = {}) {
   const cityRaw = String(job?.szas?.['sza_location.city'] || '').trim();
   const m = cityRaw.match(/\b(\d{4})\s+/);
-  return m ? m[1] : '4031';
+  return m ? m[1] : '';
 }
 
 function buildDescription(job = {}) {
@@ -238,6 +238,7 @@ export async function fetchAllUnispitalBaselJobs() {
     const canton = locations.resolve(publicUrl, () => resolveVacancyCanton(location, {
       fallbackCanton: 'BS',
       inferCanton: inferSwissTargetCanton,
+      postalCode: pickPostalCode(listing),
     }));
     if (canton === undefined) continue;
     const descriptionText = buildDescription(listing);
@@ -272,7 +273,7 @@ export async function fetchAllUnispitalBaselJobs() {
       addressRegion: canton,
       addressCountry: 'CH',
       country: 'CH',
-      postalCode: pickPostalCode(listing),
+      postalCode: pickPostalCode(listing) || '4031',
       category: detectCategory(title),
       contract: 'full-time',
       employmentType: pickEmploymentType(listing),

@@ -8,7 +8,7 @@
  * swisstopo together with Swiss Post ("Amtliches Ortschaftenverzeichnis mit
  * Postleitzahl und Perimeter", open data). Download the CSV release and pass it:
  *
- *   curl -L -o "$TMPDIR/amtovz.zip" \
+ *   curl -fL -A 'frontaliere-postal-data/1.0' -o "$TMPDIR/amtovz.zip" \
  *     https://data.geo.admin.ch/ch.swisstopo-vd.ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz_2056.csv.zip
  *   unzip -p "$TMPDIR/amtovz.zip" '*.csv' > "$TMPDIR/amtovz.csv"
  *   node scripts/generate-swiss-locality-postal-codes.mjs --csv "$TMPDIR/amtovz.csv" --version 2026-08-28
@@ -102,7 +102,7 @@ function highestShare(rows) {
 function parseCsv(text) {
   const lines = text.replace(/^﻿/, '').split(/\r?\n/).filter((line) => line.trim());
   const header = lines[0].split(';');
-  for (const column of ['Ortschaftsname', 'PLZ4', 'Gemeindename', 'Kantonskürzel', 'Adressenanteil']) {
+  for (const column of ['Ortschaftsname', 'PLZ4', 'Gemeindename', 'Kantonskürzel', 'Adressenanteil', 'ZIP_ID']) {
     if (!header.includes(column)) throw new Error(`CSV column missing: ${column}`);
   }
   return lines.slice(1).map((line) => {
@@ -198,6 +198,46 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
+// Keep every CAP for cross-canton names. Address shares are comparable only
+// within one ZIP_ID (one official postal locality), never across homonyms.
+const minimumDominantShare = 90;
+const postalLocalities = new Map();
+for (const row of rows) {
+  const name = matchKey(stripLocalityCanton(row.Ortschaftsname, cantonCodes));
+  // Include the unqualified form of Swiss Post's geographic qualifier
+  // (Rickenbach b. Wil), keeping every row of the same official locality.
+  const unqualified = /^(.+) b .+$/.exec(name)?.[1];
+  for (const key of [name, unqualified].filter(Boolean)) {
+    if (!postalLocalities.has(key)) postalLocalities.set(key, []);
+    postalLocalities.get(key).push(row);
+  }
+}
+
+const crossCantonLocalities = {};
+for (const [name, localityRows] of [...postalLocalities].sort(([a], [b]) => a.localeCompare(b, 'de'))) {
+  if (new Set(localityRows.map((row) => row['Kantonskürzel'])).size < 2) continue;
+  const byPostalCode = {};
+  for (const postalCode of new Set(localityRows.map((row) => row.PLZ4))) {
+    const postalRows = localityRows.filter((row) => row.PLZ4 === postalCode);
+    const shares = new Map();
+    for (const row of postalRows) {
+      const canton = row['Kantonskürzel'];
+      shares.set(canton, (shares.get(canton) || 0) + share(row));
+    }
+    const [firstCanton] = shares.entries().next().value;
+    if (shares.size === 1) {
+      byPostalCode[postalCode] = { canton: firstCanton };
+    } else if (new Set(postalRows.map((row) => row.ZIP_ID)).size === 1 && postalRows[0].ZIP_ID) {
+      const [canton, addressShare] = [...shares].sort((a, b) => b[1] - a[1])[0];
+      byPostalCode[postalCode] = { canton, addressShare: Number(addressShare.toFixed(6)) };
+    } else {
+      byPostalCode[postalCode] = null;
+    }
+  }
+  const singlePostalLocality = new Set(localityRows.map((row) => row.ZIP_ID)).size === 1;
+  crossCantonLocalities[name] = { byPostalCode, ...(singlePostalLocality && { singlePostalLocality }) };
+}
+
 const output = {
   generatedAt: new Date().toISOString().split('T')[0],
   source: 'swisstopo with Swiss Post — Amtliches Ortschaftenverzeichnis mit Postleitzahl und Perimeter (official directory of localities with postcodes, open data)',
@@ -208,6 +248,8 @@ const output = {
   selection: 'One CAP per canton-scoped name. Municipality (BFS name): the lowest CAP of the locality bearing its name; else, by highest address share then lowest CAP, a locality whose name contains or is contained in it, else any of its localities. Other official localities: their highest-share CAP; names with conflicting CAPs across municipalities are omitted.',
   totalMunicipalities: Object.values(tierCounts).reduce((sum, count) => sum + count, 0),
   cantons,
+  minimumDominantShare,
+  crossCantonLocalities,
 };
 
 writeFileSync(OUTPUT_FILE, `${JSON.stringify(output, null, 2)}\n`, 'utf8');

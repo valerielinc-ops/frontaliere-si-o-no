@@ -206,7 +206,10 @@ function buildJob(campaign) {
     country === 'ch' ||
     /^vd|vs|ge|fr|ne|ju|be|so|ti|gr|zh|bs|bl|ag|sg|sh|sz|nw|ow|ur|zg|tg|gl|ar|ai|li$/i.test(state);
   if (!isCH) return null;
-  const canton = normalizeCantonCode(state) || resolveVacancyCanton(city, { fallbackCanton: 'VD' });
+  const canton = normalizeCantonCode(state) || resolveVacancyCanton(city, {
+    fallbackCanton: 'VD',
+    postalCode: cityRaw ? location.zip : undefined,
+  });
 
   const postalCode = normalizeSpace(location.zip || '') || '1260';
   const inviteKey = normalizeSpace(campaign.inviteKey || '');
