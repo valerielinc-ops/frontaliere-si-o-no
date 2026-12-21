@@ -41,8 +41,6 @@ const OTD_PLANS = Object.freeze([
 const PROVIDER_CREDENTIALS = Object.freeze([
   { id: 'tomtom', env: 'TOMTOM_API_KEY' },
   { id: 'here', env: 'HERE_API_KEY' },
-  { id: 'google-routes', env: 'GOOGLE_ROUTES_API_KEY', fallbackEnv: 'GOOGLE_MAPS_API_KEY' },
-  { id: 'google-maps', env: 'GOOGLE_MAPS_API_KEY' },
   { id: 'mapbox', env: 'MAPBOX_SECRET_TOKEN', fallbackEnv: 'MAPBOX_PUBLIC_TOKEN' },
   { id: 'geoapify', env: 'GEOAPIFY_API_KEY' },
   { id: 'openrouteservice', env: 'OPENROUTESERVICE_API_KEY' },
@@ -92,13 +90,11 @@ function configuredProviderReport() {
   return buildTrafficProviderChain({
     tomtomApiKey: process.env.TOMTOM_API_KEY,
     hereApiKey: process.env.HERE_API_KEY,
-    googleRoutesApiKey: process.env.GOOGLE_ROUTES_API_KEY || process.env.GOOGLE_MAPS_API_KEY,
     mapboxAccessToken: process.env.MAPBOX_SECRET_TOKEN || process.env.MAPBOX_PUBLIC_TOKEN,
     geoapifyApiKey: process.env.GEOAPIFY_API_KEY,
     openrouteserviceApiKey: process.env.OPENROUTESERVICE_API_KEY,
     graphhopperApiKey: process.env.GRAPHHOPPER_API_KEY,
     stadiaApiKey: process.env.STADIA_API_KEY,
-    googleApiKey: process.env.GOOGLE_MAPS_API_KEY,
   }).map((spec) => providerReport(spec.id));
 }
 

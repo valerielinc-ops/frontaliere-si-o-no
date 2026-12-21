@@ -22,12 +22,12 @@ import {
   canWriteApplicationIntentForAccount,
 } from './applicationIntentPrivacy.js';
 import {
+  APPLICATION_INTENT_CONSENT_VERSION,
   APPLICATION_INTENTS_COLLECTION,
   APPLICATION_INTENT_RETENTION_DAYS,
   APPLICATION_INTENT_REMINDER_DELAY_MS,
 } from './applicationIntentConstants.js';
 
-export const APPLICATION_INTENT_CONSENT_VERSION = 'application-intent-v1';
 export const APPLICATION_INTENT_STATUS = 'redirect_only';
 export const APPLICATION_INTENT_APPLICATION_MODES = Object.freeze([
   'external',
@@ -35,6 +35,7 @@ export const APPLICATION_INTENT_APPLICATION_MODES = Object.freeze([
   'forward_email',
 ]);
 export {
+  APPLICATION_INTENT_CONSENT_VERSION,
   APPLICATION_INTENTS_COLLECTION,
   APPLICATION_INTENT_RETENTION_DAYS,
   APPLICATION_INTENT_REMINDER_DELAY_MS,

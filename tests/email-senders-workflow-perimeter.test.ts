@@ -81,8 +81,6 @@ const SENDERS: SenderPerimeter[] = [
     workflow: 'send-saved-jobs-digest.yml',
     jobId: 'send-digest',
     entryPoints: ['scripts/assemble-jobs-dataset.mjs', 'scripts/send-saved-jobs-digest.mjs'],
-    // Il gestore del webhook Resend e importato in transito ma non viene mai eseguito dal job.
-    extraKeysNotNeededFrom: ['functions/src/newsletterResendWebhookCore.js'],
     mustList: ['NEWSLETTER_SECRET', 'MAILEROO_API_KEY', 'RESEND_API_KEY'],
     mustNotList: [...UNRELATED, 'GEMINI_API_KEY', 'GROQ_API_KEY', 'RESEND_WEBHOOK_SECRET'],
   },
@@ -221,6 +219,14 @@ function loadWorkflow(file: string) {
   const text = fs.readFileSync(path.join(ROOT, '.github/workflows', file), 'utf8');
   return { text, doc: YAML.parse(text, { logLevel: 'silent' }) as any };
 }
+
+it('il digest dei lavori salvati non importa il writer del consenso o il webhook Resend', () => {
+  const closure = closureOf(['scripts/send-saved-jobs-digest.mjs']);
+  expect(closure.missing).toEqual([]);
+  expect(closure.files.has('functions/src/applicationIntentConstants.js')).toBe(true);
+  expect(closure.files.has('functions/src/applicationIntentCore.js')).toBe(false);
+  expect(closure.files.has('functions/src/newsletterResendWebhookCore.js')).toBe(false);
+}, SLOW);
 
 describe.each(SENDERS)('$name — perimetro del workflow', (sender) => {
   const { doc } = loadWorkflow(sender.workflow);

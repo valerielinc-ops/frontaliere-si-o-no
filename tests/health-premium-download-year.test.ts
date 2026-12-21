@@ -34,16 +34,18 @@ describe('BAG publication-year rollover', () => {
     const downloaded = await fetchPremiumsCsv(year, territory);
     expect(downloaded.csvText).toBe(csv(territory, year));
     expect(downloaded.sourceUrl).toContain(`#Prämien_${territory}.csv`);
-    expect(downloaded.regionsUrl).toContain(`praemienregionen_${year}.xlsx`);
+    const separator = territory === 'CH' && year >= 2027 ? '-' : '_';
+    expect(downloaded.regionsUrl).toBe(`https://www.priminfo.admin.ch/downloads/praemienregionen${separator}${year}.xlsx`);
     expect(httpFetchWithRetry).toHaveBeenCalledTimes(2);
   });
 
   it('retains the direct CH source when its actual year matches', async () => {
-    vi.mocked(httpFetchWithRetry).mockResolvedValueOnce(new Response(csv('CH', year)));
-    const downloaded = await fetchPremiumsCsv(year);
-    expect(downloaded.csvText).toBe(csv('CH', year));
+    const publicationYear = Math.max(year, 2027);
+    vi.mocked(httpFetchWithRetry).mockResolvedValueOnce(new Response(csv('CH', publicationYear)));
+    const downloaded = await fetchPremiumsCsv(publicationYear);
+    expect(downloaded.csvText).toBe(csv('CH', publicationYear));
     expect(downloaded.sourceUrl).not.toContain('#');
-    expect(downloaded.regionsUrl).toBe('https://www.priminfo.admin.ch/downloads/praemienregionen.xlsx');
+    expect(downloaded.regionsUrl).toBe(`https://www.priminfo.admin.ch/downloads/praemienregionen-${publicationYear}.xlsx`);
     expect(httpFetchWithRetry).toHaveBeenCalledTimes(1);
   });
 });

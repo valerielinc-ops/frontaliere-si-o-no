@@ -4,7 +4,10 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { BASE_URL } from '../build-plugins/constants';
+import { renderStaticSeoStructuredData } from '../build-plugins/staticPagesPlugin';
+import { editorialModifiedDate } from '../build-plugins/shared/editorialDates';
 import { jsToJson } from '../build-plugins/shared/jsToJson';
+import { FISCAL_PARAMS_UPDATED_AT } from '../services/contentDates';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 
 /**
@@ -382,6 +385,19 @@ describe('seo source files parse contract (real files)', () => {
       if (m) offenders.push(`${cp}: spreads ${m[0]} — this file is regex-parsed, not imported`);
     }
     expect(offenders, offenders.join('\n')).toEqual([]);
+  });
+
+  it('emits the fiscal data date once in the simulation JSON-LD without an editorial date', () => {
+    const src = readFileSync(path.resolve(ROOT, 'services', 'seo', 'seo-pages.ts'), 'utf-8');
+    const canonicalPath = '/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/';
+    const source = parseEntries(src).get(canonicalPath)?.sd ?? '';
+    const separator = '</script>\n <script type="application/ld+json">';
+    const serialized = renderStaticSeoStructuredData(source, '2026-01-01T00:00:00.000Z');
+    const nodes = serialized.split(separator).map((block) => JSON.parse(block));
+
+    expect(nodes.map((node) => node['@type'])).toEqual(['CreativeWork', 'HowTo', 'FAQPage']);
+    expect(nodes[0].dateModified).toBe(FISCAL_PARAMS_UPDATED_AT);
+    expect(editorialModifiedDate(serialized, separator)).toBeUndefined();
   });
 
   it('/supporto/ and /metodologia/ structuredData parse to their declared @type', () => {

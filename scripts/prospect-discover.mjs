@@ -227,6 +227,7 @@ if (sources.includes('seco')) {
         adCount: e.adCount,
         sampleTitles: e.titles,
         applyHosts: e.applyHosts,
+        applyTenantPaths: e.applyTenantPaths,
         emailDomainHints: emailDomainHints.get(e.name) || [],
       }, 'seco');
     }
