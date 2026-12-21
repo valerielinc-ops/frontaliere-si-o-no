@@ -10,13 +10,19 @@ const mentionsTicino = /\b(?:ticino|tessin|lugano|mendrisio|chiasso|locarno|bell
 const euCitizenship = /^(?:(?:i am|i['’]m) an? (?:eu|efta) (?:citizen|national)|sono cittadin[oa] (?:ue|aels|italian[oa]))$/i;
 const italyResidence = /^(?:i (?:live|reside) in italy|(?:vivo|risiedo) in italia)$/i;
 const ticinoEmployment = /^(?:i work in (?:ticino|lugano|mendrisio|chiasso|locarno|bellinzona)|lavoro (?:in ticino|a (?:lugano|mendrisio|chiasso|locarno|bellinzona)))$/i;
-const firstPersonClaim = /\b(?:i\b.{0,45}\b(?:live|reside|work|commute|citizen|national|citizenship|passport)|i['’]m.{0,45}\b(?:citizen|national)|(?:sono|ho).{0,45}\b(?:cittadin\w*|passaporto)|vivo|risiedo|lavoro)\b/i;
+const speaker = /\b(?:i|my|mine|io|mio|mia|miei|mie)\b/i;
+const eligibilityAxis = /\b(?:citizens?|citizenship|national|nationality|passport|residence|resident|live|reside|home|address|domicile|work|working|workplace|job|employ(?:ed|er|ment)|commute|cittadin\w*|nazionalita|passaporto|residenza|domicilio|abitazione|indirizzo|lavoro|lavora|impiego|datore|contratto|sede)\b|\bnazionalità/i;
+const selfDescription = /\b(?:i am|i['’]m|sono|vivo|abito|risiedo|lavoro (?:in|a|per))\b/i;
 const maxDescriptionLength = 3000;
 const outsideEuEfta = /\b(?:non[\s-]*(?:eu|efta|ue|aels)|(?:third|non-eu)[ -]country (?:citizen|national)|extra[ -]?ue)\b/i;
 
+function mentionsEligibilityClaim(statement) {
+  return outsideEuEfta.test(statement) || selfDescription.test(statement) ||
+    (speaker.test(statement) && eligibilityAxis.test(statement));
+}
+
 function hasExplicitEligibility(title, text) {
-  if (outsideEuEfta.test(title + ' ' + text)) return false;
-  if (/\b(?:i|sono|ho|vivo|risiedo|lavoro)\b/i.test(title) && firstPersonClaim.test(title)) return false;
+  if (mentionsEligibilityClaim(title)) return false;
 
   // Accept simple, affirmative first-person claims. Questions, conditions and
   // additional residence, work or nationality claims require a human check.
@@ -29,7 +35,7 @@ function hasExplicitEligibility(title, text) {
   const required = [euCitizenship, italyResidence, ticinoEmployment];
   return required.every((claim) => statements.some((statement) => claim.test(statement))) &&
     statements.every((statement) =>
-      required.some((claim) => claim.test(statement)) || !firstPersonClaim.test(statement));
+      required.some((claim) => claim.test(statement)) || !mentionsEligibilityClaim(statement));
 }
 
 export function forumDraft(title, description) {
@@ -45,7 +51,7 @@ export function forumDraft(title, description) {
       ? { status: 'research', reason: 'topic_requires_source_review' }
       : null;
   }
-  if (description.length > maxDescriptionLength || /<blockquote\b/i.test(description) ||
+  if (description.length > maxDescriptionLength || /<(?:blockquote|q)\b/i.test(description) ||
       !hasExplicitEligibility(title, text)) return { status: 'research', reason: 'eligibility_unconfirmed' };
 
   const italianTitle = /\b(?:permesso|lavoro|rientro|residenza)\b/i.test(title);

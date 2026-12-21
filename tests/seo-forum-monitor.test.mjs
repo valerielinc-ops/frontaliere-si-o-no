@@ -85,6 +85,25 @@ test('keeps ineligible, conflicting and incomplete permit G cases in research', 
   }
 });
 
+test('keeps contradictory residence, citizenship and work claims in research, including possessives', async () => {
+  const eligible = 'I am an EU citizen. I live in Italy and work in Ticino.';
+  const italianEligible = 'Sono cittadina UE. Vivo in Italia e lavoro in Ticino.';
+  const cases = [
+    ['G permit in Ticino', eligible + ' My primary residence is in Switzerland.'],
+    ['G permit in Ticino', eligible + ' My only citizenship is British.'],
+    ['G permit in Ticino', eligible + ' My employer is in Italy.'],
+    ['Permesso G: la mia residenza principale è in Svizzera', italianEligible],
+    ['Permesso G in Ticino', italianEligible + ' La mia unica cittadinanza è britannica.'],
+    ['G permit in Ticino', '<q>' + eligible + '</q>'],
+  ];
+  for (const [title, description] of cases) {
+    const report = await read(rss(item({ title, description })));
+    assert.equal(report.counts.draft, 0, description);
+    assert.equal(report.queue[0].reason, 'eligibility_unconfirmed', description);
+    assert.equal(report.queue[0].response, undefined);
+  }
+});
+
 test('keeps the Italian draft for explicitly eligible first-person statements', async () => {
   const report = await read(rss(item({
     title: 'Permesso G in Ticino',
