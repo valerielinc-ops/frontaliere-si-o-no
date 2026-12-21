@@ -62,6 +62,48 @@ describe('readPharmacyBorderRegistry', () => {
 });
 
 describe('buildTicinoCompleteRecords', () => {
+  it.each(['26', '26A', '26 A'])('keeps the correct ID across an abbreviated street at civic %s', (civic) => {
+    const locality = { city: 'Città Esempio', postalCode: '6900' };
+    const prior = {
+      ...locality, id: 'ti-eden', name: 'Farmacia Eden', slug: 'eden', address: `Via Fittizia ${civic}`,
+    };
+    const otherSite = {
+      ...locality, id: 'ti-stazione', name: 'Stazione', slug: 'stazione', address: 'Via Ada Fittizia 2',
+    };
+    const [record] = buildTicinoCompleteRecords(
+      [{ ...locality, name: 'Eden', address: `Via Ada Fittizia ${civic}` }],
+      { previous: [otherSite, prior], fetchedAt: new Date().toISOString() },
+    );
+    expect(record.id).toBe(prior.id);
+  });
+
+  it('does not pick the first previous ID when distinct addresses tie', () => {
+    const locality = { city: 'Città Esempio', postalCode: '6900' };
+    const [record] = buildTicinoCompleteRecords(
+      [{ ...locality, name: 'Eden', address: '' }],
+      {
+        previous: [
+          { ...locality, id: 'ti-eden-uno', name: 'Eden', slug: 'eden-uno', address: 'Via Uno 2' },
+          { ...locality, id: 'ti-eden-due', name: 'Eden', slug: 'eden-due', address: 'Via Due 2' },
+        ],
+        fetchedAt: new Date().toISOString(),
+      },
+    );
+    expect(record.id).toBe('ti-ofct-6900-eden-citta-esempio');
+  });
+
+  it('does not inherit an unrelated name from a street match without a civic', () => {
+    const locality = { city: 'Città Esempio', postalCode: '6900' };
+    const [record] = buildTicinoCompleteRecords(
+      [{ ...locality, name: 'Eden', address: 'Via Ada Fittizia' }],
+      {
+        previous: [{ ...locality, id: 'ti-stazione', name: 'Stazione', slug: 'stazione', address: 'Via Ada Fittizia 2' }],
+        fetchedAt: new Date().toISOString(),
+      },
+    );
+    expect(record.id).toBe('ti-ofct-6900-eden-citta-esempio');
+  });
+
   it('reconciles an exact pharmacy identity across locality labels and retains its old detail URL', () => {
     // The two previous records and the PDF row mirror the live Castagnola/Lugano
     // collision reported by the 2026-10-10 pharmacy health run.
