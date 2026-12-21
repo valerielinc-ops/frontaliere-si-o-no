@@ -14,12 +14,10 @@ import {
   markFastPublishJobsPublished,
 } from "./lib/jobs-fast-publish-state.mjs";
 import {
-  mergeFastJobSitemapIndex,
   mergeFastJobVariantShard,
   mergeFastJobsSitemap,
   listActiveJobSitemapFilenames,
   listJobVariantShardFilenames,
-  nextJobVariantShardFilename,
   routeActiveJobSitemapRemovals,
   selectJobVariantShardFilename,
   stalePublishedActiveJobDetailLocs,
@@ -31,13 +29,13 @@ import {
   mergeNewJobsSitemap,
 } from "./lib/new-jobs-sitemap.mjs";
 import { notifyFastNewJobs } from "./lib/new-jobs-search-notify.mjs";
-import { isAuthoritativeJobSitemapShardFilename } from "./lib/sitemap-shard.mjs";
 import {
   acquireShardWriterLeases,
   releaseShardWriterLeases,
   renewShardWriterLeases,
   SHARD_WRITER_LOCK_DEFAULTS,
 } from "./lib/shard-writer-lease.mjs";
+import { isAuthoritativeJobSitemapShardFilename } from "./lib/sitemap-shard.mjs";
 import { stableJobId } from "../build-plugins/shared/stableJobId.mjs";
 import { JOB_OG_DEFERRED_FALLBACKS } from "../build-plugins/shared/jobOgRenderBudget.mjs";
 import { CDN_ASSET_ORIGIN } from "../build-plugins/shared/cdnAssetOffloadRx.mjs";
@@ -62,6 +60,7 @@ import { MAX_TARGETED_FILES } from "./lib/cf-purge-limits.mjs";
 import {
   articlesApiBaseScriptTag,
   isArticlesApiBaseInjectionActive,
+  resolveEdgePushedFileEntry,
   SECTION_ORIGIN,
 } from "../infra/cloudflare-worker/locale-router.js";
 import { readAttr, scanMarkupStartTags } from "./lib/html-attr.mjs";
@@ -989,7 +988,15 @@ async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offload
   );
 }
 
-async function prepareSitemapUpdates(
+export function assertFastJobSitemapTargets(paths) {
+  for (const pathname of paths) {
+    if (resolveEdgePushedFileEntry(pathname)?.producer !== "jobs-fast") {
+      throw new Error(`[jobs-fast] sitemap ${pathname} belongs to the full Pages deploy or has no jobs-fast Worker route`);
+    }
+  }
+}
+
+export async function prepareSitemapUpdates(
   receipt,
   tempDir,
   previousPaths,
@@ -998,6 +1005,7 @@ async function prepareSitemapUpdates(
   fullBuildSitemapLocs,
   fullBuildActiveJobDetailLocs,
   liveJobsSitemapXml,
+  fetchText = fetchLiveText,
 ) {
   const sitemapDir = path.join(tempDir, "sitemap-payload");
   fs.mkdirSync(sitemapDir, { recursive: true });
@@ -1042,7 +1050,6 @@ async function prepareSitemapUpdates(
   const itRemovals = allRemovals
     .filter((item) => item.locale === "it")
     .map((item) => item.loc);
-  const unresolvedItRemovals = new Set(itRemovals);
   const variants = new Map();
   for (const entry of entries) {
     for (const variant of entry.variants || []) {
@@ -1063,21 +1070,18 @@ async function prepareSitemapUpdates(
     variants.get(key).removals.push(old.loc);
   }
 
-  let indexXml = await fetchLiveText(`${BASE_URL}/sitemap-index.xml`);
-  let indexChanged = false;
-  const createdFiles = new Set();
+  const indexXml = await fetchText(`${BASE_URL}/sitemap-index.xml`);
   const liveFiles = new Map();
   const jobsXml =
     liveJobsSitemapXml ??
-    (await fetchLiveText(`${BASE_URL}/sitemap-jobs.xml`));
+    (await fetchText(`${BASE_URL}/sitemap-jobs.xml`));
   liveFiles.set("sitemap-jobs.xml", jobsXml);
   const loadFile = async (filename) => {
     if (liveFiles.has(filename)) return liveFiles.get(filename);
-    if (createdFiles.has(filename)) return "";
     const published = indexXml.includes(
       `https://frontaliereticino.ch/${filename}`,
     );
-    const xml = published ? await fetchLiveText(`${BASE_URL}/${filename}`) : "";
+    const xml = published ? await fetchText(`${BASE_URL}/${filename}`) : "";
     liveFiles.set(filename, xml);
     return xml;
   };
@@ -1089,9 +1093,18 @@ async function prepareSitemapUpdates(
   };
 
   const activeSitemapSources = new Map([["/sitemap-jobs.xml", jobsXml]]);
+  const legacyPagesFiles = [];
   for (const filename of listActiveJobSitemapFilenames(indexXml)) {
     if (filename === "sitemap-jobs.xml") continue;
+    if (isAuthoritativeJobSitemapShardFilename(filename)) {
+      legacyPagesFiles.push(filename);
+      continue;
+    }
+    assertFastJobSitemapTargets([`/${filename}`]);
     activeSitemapSources.set(`/${filename}`, await loadFile(filename));
+  }
+  if (legacyPagesFiles.length > 0) {
+    console.log(`[jobs-fast] full Pages deploy owns sitemap files=${legacyPagesFiles.join(",")}`);
   }
   const stalePublishedRemovals = stalePublishedActiveJobDetailLocs(
     activeSitemapSources,
@@ -1125,7 +1138,14 @@ async function prepareSitemapUpdates(
   );
   for (const loc of stalePublishedRemovals.get("/sitemap-jobs.xml") || [])
     rootRemovals.add(loc);
-  const italianEntries = entries.filter((entry) => entry.loc);
+  const italianCandidates = entries.filter((entry) => entry.loc);
+  const legacyLocs = new Set();
+  if (italianCandidates.length > 0) {
+    for (const filename of legacyPagesFiles) {
+      for (const loc of extractXmlLocs(await loadFile(filename))) legacyLocs.add(loc);
+    }
+  }
+  const italianEntries = italianCandidates.filter((entry) => !legacyLocs.has(entry.loc));
   if (italianEntries.length > 0 || rootRemovals.size > 0) {
     updates.set(
       "/sitemap-jobs.xml",
@@ -1134,35 +1154,7 @@ async function prepareSitemapUpdates(
       }),
     );
   }
-  for (const loc of rootRemovals) {
-    unresolvedItRemovals.delete(loc);
-    recordRemoval("/sitemap-jobs.xml", loc);
-  }
-
-  if (unresolvedItRemovals.size > 0) {
-    const legacyFilenames = [
-      ...new Set(
-        [...String(indexXml).matchAll(/<loc>\s*https:\/\/frontaliereticino\.ch\/([^<]+?)\s*<\/loc>/gu)]
-          .map((match) => match[1].trim())
-          .filter(isAuthoritativeJobSitemapShardFilename),
-      ),
-    ].sort();
-    const legacySources = new Map();
-    for (const filename of legacyFilenames) {
-      legacySources.set(`/${filename}`, await loadFile(filename));
-    }
-    const legacyRemovalPlan = routeActiveJobSitemapRemovals(
-      unresolvedItRemovals,
-      legacySources,
-    );
-    for (const [pathname, locs] of legacyRemovalPlan) {
-      const filename = pathname.slice(1);
-      for (const loc of locs) {
-        mutation(filename).removals.add(loc);
-        recordRemoval(pathname, loc);
-      }
-    }
-  }
+  for (const loc of rootRemovals) recordRemoval("/sitemap-jobs.xml", loc);
 
   for (const [key, shardChanges] of variants) {
     const [cantonSlug, locale] = key.split(":");
@@ -1188,14 +1180,12 @@ async function prepareSitemapUpdates(
     }
 
     if (shardChanges.entries.length > 0) {
-      let filename = selectJobVariantShardFilename(
-        indexXml,
-        cantonSlug,
-        locale,
-      );
-      const wasPublished = indexXml.includes(
-        `https://frontaliereticino.ch/${filename}`,
-      );
+      const filename = selectJobVariantShardFilename(indexXml, cantonSlug, locale);
+      if (!filenames.includes(filename)) {
+        console.log(`[jobs-fast] full Pages deploy must index sitemap shard=${filename}`);
+        continue;
+      }
+      assertFastJobSitemapTargets([`/${filename}`]);
       const existing = await loadFile(filename);
       try {
         mergeFastJobVariantShard(existing, shardChanges.entries, {
@@ -1204,19 +1194,8 @@ async function prepareSitemapUpdates(
       } catch (error) {
         if (!String(error?.message || error).includes(`would exceed ${SITEMAP_SHARD_CAP} URLs`))
           throw error;
-        filename = nextJobVariantShardFilename(indexXml, cantonSlug, locale);
-        indexXml = mergeFastJobSitemapIndex(indexXml, [filename]);
-        indexChanged = true;
-        createdFiles.add(filename);
-      }
-      if (
-        filename ===
-          selectJobVariantShardFilename(indexXml, cantonSlug, locale) &&
-        !wasPublished
-      ) {
-        indexXml = mergeFastJobSitemapIndex(indexXml, [filename]);
-        indexChanged = true;
-        createdFiles.add(filename);
+        console.log(`[jobs-fast] full Pages deploy must expand sitemap shard=${filename}`);
+        continue;
       }
       mutation(filename).entries.push(...shardChanges.entries);
     }
@@ -1224,16 +1203,13 @@ async function prepareSitemapUpdates(
 
   for (const [filename, changes] of mutations) {
     const liveXml = await loadFile(filename);
-    const xml = isAuthoritativeJobSitemapShardFilename(filename)
-      ? mergeFastJobsSitemap(liveXml, [], {
-          removeLocs: [...changes.removals],
-        })
-      : mergeFastJobVariantShard(liveXml, changes.entries, {
-          removeLocs: [...changes.removals],
-        });
+    if (!changes.entries.length && !changes.removals.size) continue;
+    const xml = mergeFastJobVariantShard(liveXml, changes.entries, {
+      removeLocs: [...changes.removals],
+    });
     updates.set(`/${filename}`, xml);
   }
-  if (indexChanged) updates.set("/sitemap-index.xml", indexXml);
+  assertFastJobSitemapTargets(updates.keys());
   return { ...writeSitemapPayloads(updates, sitemapDir), removalsByPath };
 }
 
@@ -1675,18 +1651,66 @@ function logFullBuildPageSelection(pagePlan) {
   }
 }
 
-async function acquireFastLaneLeases(scopes) {
-  const leaseSet = await acquireShardWriterLeases(scopes, {
-    policy: "skip",
-    owner: `jobs-fast:${process.env.GITHUB_RUN_ID || "local"}:${process.env.GITHUB_RUN_ATTEMPT || "1"}`,
-  });
-  if (!leaseSet.acquired) {
-    console.log(
-      `[jobs-fast] skipped busy writer scopes=${leaseSet.busy.join(",")}`,
-    );
-    return null;
+const SITEMAP_WRITER_SCOPE = { section: "__sitemaps__", locale: "it" };
+const scopeKey = ({ section, locale }) => `${section}:${locale}`;
+
+export function selectFastLaneWritableBatch(receipt, busy, scopeForRoute) {
+  const deferredIds = new Set(receipt.pages
+    .filter(({ path: route }) => busy.has(scopeKey(scopeForRoute(route))))
+    .map(({ id }) => id));
+  const deferredPaths = new Set(receipt.pages
+    .filter(({ id }) => deferredIds.has(id))
+    .map(({ path: route }) => route));
+  const writable = filterAssetDeferredOffers(receipt, deferredIds);
+  return {
+    deferredIds,
+    receipt: {
+      ...writable,
+      hubUpdates: (receipt.hubUpdates || []).filter((update) => {
+        if (busy.has(scopeKey(scopeForRoute(update.path)))) return false;
+        const html = update.kind === "ticino" ? update.block : update.grid;
+        return !scanMarkupStartTags(html || "", "a").some(({ raw }) => {
+          const href = readAttr(raw, "href");
+          const route = href.startsWith(BASE_URL + "/") ? href.slice(BASE_URL.length) : href;
+          return deferredPaths.has(route);
+        });
+      }),
+    },
+  };
+}
+
+export async function acquireFastLaneWritableBatch(receipt, scopeForRoute, {
+  acquire = acquireShardWriterLeases,
+  allowSitemapOnly = false,
+} = {}) {
+  const busy = new Set();
+  while (true) {
+    const plan = selectFastLaneWritableBatch(receipt, busy, scopeForRoute);
+    if (busy.has(scopeKey(SITEMAP_WRITER_SCOPE)) ||
+      (!allowSitemapOnly && receipt.pages.length > 0 && plan.receipt.pages.length === 0)) {
+      return {
+        ...plan,
+        leaseSet: null,
+        busy,
+        deferredIds: new Set(receipt.pages.map(({ id }) => id)),
+      };
+    }
+    const scopes = [
+      ...new Map([...plan.receipt.pages, ...plan.receipt.hubUpdates].map(({ path: route }) => {
+        const scope = scopeForRoute(route);
+        return [scopeKey(scope), scope];
+      })).values(),
+      SITEMAP_WRITER_SCOPE,
+    ];
+    const leaseSet = await acquire(scopes, {
+      policy: "skip",
+      owner: `jobs-fast:${process.env.GITHUB_RUN_ID || "local"}:${process.env.GITHUB_RUN_ATTEMPT || "1"}`,
+    });
+    if (leaseSet.acquired) return { ...plan, leaseSet, busy };
+    const previousCount = busy.size;
+    for (const key of leaseSet.busy) busy.add(key);
+    if (busy.size === previousCount) throw new Error("[jobs-fast] writer lease retry made no progress");
   }
-  return leaseSet;
 }
 
 function assertPublishPrerequisites(rootDir, scopes) {
@@ -2118,18 +2142,18 @@ export async function runJobsFastPublish({
     const { offloadedDist, fallbackFile, deferredIds } =
       await prepareFastJobAssets(rootDir, receipt, candidates, distDir, tempDir, dryRun);
     let sitemapLocsForPublish = fullBuildSitemapLocs;
-    if (deferredIds.size > 0) {
+    const retainSitemapPathsAndPruneLinks = (nextReceipt, skippedIds) => {
+      if (skippedIds.size === 0) return;
       const deferredLocs = new Set(receipt.pages
-        .filter(({ id }) => deferredIds.has(id))
+        .filter(({ id }) => skippedIds.has(id))
         .map(({ path: route }) => `${BASE_URL}${route}`));
-      const protectedLocs = new Set([...fullBuildSitemapLocs, ...deferredLocs]);
+      const protectedLocs = new Set([...sitemapLocsForPublish, ...deferredLocs]);
       for (const candidate of candidates) {
-        if (!deferredIds.has(candidate.id)) continue;
+        if (!skippedIds.has(candidate.id)) continue;
         for (const route of candidate.previousPaths || []) protectedLocs.add(`${BASE_URL}${route}`);
       }
       sitemapLocsForPublish = protectedLocs;
-      receipt = filterAssetDeferredOffers(receipt, deferredIds);
-      for (const page of receipt.pages) {
+      for (const page of nextReceipt.pages) {
         if (!page.relatedHrefs?.some((href) => deferredLocs.has(href))) continue;
         page.relatedHrefs = page.relatedHrefs.filter((href) => !deferredLocs.has(href));
         for (const dir of [distDir, offloadedDist]) {
@@ -2138,9 +2162,12 @@ export async function runJobsFastPublish({
           fs.writeFileSync(file, pruneAssetDeferredRelatedLinks(html, deferredLocs));
         }
       }
-    }
-    candidates = candidates.filter(({ id }) => !deferredIds.has(id));
-    const outputPageCount = receipt.pages.length + (receipt.hubUpdates || []).length;
+      candidates = candidates.filter(({ id }) => !skippedIds.has(id));
+    };
+    const assetReceipt = filterAssetDeferredOffers(receipt, deferredIds);
+    retainSitemapPathsAndPruneLinks(assetReceipt, deferredIds);
+    receipt = assetReceipt;
+    let outputPageCount = receipt.pages.length + (receipt.hubUpdates || []).length;
     if (!dryRun && !sitemapOnly && candidates.length === 0)
       return { outcome: "assets-deferred", offers: 0, pages: 0 };
 
@@ -2156,9 +2183,11 @@ export async function runJobsFastPublish({
       for (const slug of Object.values(locales))
         slugToSection.set(slug, section);
     }
-    const scopePlan = buildScopePlan(receipt, slugToSection, distDir, tempDir);
-    for (const update of receipt.hubUpdates || [])
-      scopePlan.register(update.path, false);
+    let scopePlan;
+    const prepareSitemaps = (liveXml) => prepareSitemapUpdates(
+      receipt, tempDir, candidates.flatMap((candidate) => candidate.previousPaths || []),
+      slugToSection, sectionSlugs, sitemapLocsForPublish, fullBuildActiveJobDetailLocs, liveXml,
+    );
     const prepareHubUpdates = async (heartbeat = null) => {
       for (const update of receipt.hubUpdates || []) {
         heartbeat?.assertHealthy();
@@ -2190,6 +2219,8 @@ export async function runJobsFastPublish({
     };
 
     if (dryRun) {
+      await prepareSitemaps(liveJobsSitemapBeforeRender);
+      scopePlan = buildScopePlan(receipt, slugToSection, distDir, tempDir);
       await prepareHubUpdates();
       await verifyDryRunParity(receipt, actualBatchIds, paritySample, offloadedDist, tempDir);
       console.log(
@@ -2206,57 +2237,65 @@ export async function runJobsFastPublish({
       throw new Error(
         "[jobs-fast] flag changed after command admission; refusing to publish",
       );
-    const pagesById = new Map();
-    for (const page of receipt.pages) {
-      if (!pagesById.has(page.id)) pagesById.set(page.id, []);
-      pagesById.get(page.id).push(page.path);
+    const scopeForRoute = (route) => ({
+      section: sectionForRoute(route, slugToSection),
+      locale: localeForRoute(route),
+    });
+    const admission = await acquireFastLaneWritableBatch(receipt, scopeForRoute, {
+      allowSitemapOnly: candidates.some(({ id, ownershipChangePending }) =>
+        ownershipChangePending && !receipt.pages.some((page) => page.id === id)),
+    });
+    if (admission.busy.size > 0) {
+      console.log(`[jobs-fast] deferred busy-scope offers=${admission.deferredIds.size} scopes=${[...admission.busy].sort().join(",")}`);
     }
-    for (const candidate of candidates) {
-      if (candidate.previousPaths.length > 0) {
-        const currentPaths = [...(pagesById.get(candidate.id) || [])].sort();
-        if (
-          JSON.stringify([...candidate.previousPaths].sort()) !==
-          JSON.stringify(currentPaths)
-        ) {
-          if (currentPaths.length > 0) {
-            for (const page of receipt.pages.filter(
-              (row) => row.id === candidate.id,
-            )) {
-              const live = await fetchLiveText(`${BASE_URL}${page.path}`);
-              const rendered = fs.readFileSync(
-                routeToDistFile(offloadedDist, page.path),
-                "utf8",
-              );
-              if (live !== rendered) {
-                throw new Error(
-                  `[jobs-fast] canonical route changed and full deploy has not published ${page.path}; deferring this batch`,
+    if (!admission.leaseSet) return { outcome: "writer-busy", offers: 0, pages: 0 };
+    const leaseSet = admission.leaseSet;
+    const heartbeat = startLeaseHeartbeat(leaseSet);
+    try {
+      retainSitemapPathsAndPruneLinks(admission.receipt, admission.deferredIds);
+      receipt = admission.receipt;
+      outputPageCount = receipt.pages.length + receipt.hubUpdates.length;
+      assertPublishPrerequisites(rootDir, leaseSet.locks);
+      scopePlan = buildScopePlan(receipt, slugToSection, distDir, tempDir);
+      const pagesById = new Map();
+      for (const page of receipt.pages) {
+        if (!pagesById.has(page.id)) pagesById.set(page.id, []);
+        pagesById.get(page.id).push(page.path);
+      }
+      for (const candidate of candidates) {
+        if (candidate.previousPaths.length > 0) {
+          const currentPaths = [...(pagesById.get(candidate.id) || [])].sort();
+          if (
+            JSON.stringify([...candidate.previousPaths].sort()) !==
+            JSON.stringify(currentPaths)
+          ) {
+            if (currentPaths.length > 0) {
+              for (const page of receipt.pages.filter(
+                (row) => row.id === candidate.id,
+              )) {
+                const live = await fetchLiveText(`${BASE_URL}${page.path}`);
+                const rendered = fs.readFileSync(
+                  routeToDistFile(offloadedDist, page.path),
+                  "utf8",
                 );
+                if (live !== rendered) {
+                  throw new Error(
+                    `[jobs-fast] canonical route changed and full deploy has not published ${page.path}; deferring this batch`,
+                  );
+                }
               }
+              console.log(
+                `[jobs-fast] canonical route already converged by full deploy id=${candidate.id}; reconciling sitemap and durable state`,
+              );
+            } else {
+              console.log(
+                `[jobs-fast] sitemap-only ownership cleanup id=${candidate.id} previous_paths=${candidate.previousPaths.length}; full-build sitemap entries remain protected`,
+              );
             }
-            console.log(
-              `[jobs-fast] canonical route already converged by full deploy id=${candidate.id}; reconciling sitemap and durable state`,
-            );
-          } else {
-            console.log(
-              `[jobs-fast] sitemap-only ownership cleanup id=${candidate.id} previous_paths=${candidate.previousPaths.length}; full-build sitemap entries remain protected`,
-            );
           }
         }
       }
-    }
 
-    const scopes = [
-      ...[...scopePlan.sections.values()].map(({ section, locale }) => ({
-        section,
-        locale,
-      })),
-      { section: "__sitemaps__", locale: "it" },
-    ];
-    assertPublishPrerequisites(rootDir, scopes);
-    const leaseSet = await acquireFastLaneLeases(scopes);
-    if (!leaseSet) return { outcome: "writer-busy", offers: 0, pages: 0 };
-    const heartbeat = startLeaseHeartbeat(leaseSet);
-    try {
       const liveJobsSitemap = await fetchLiveText(
         `${BASE_URL}/sitemap-jobs.xml`,
       );
@@ -2268,16 +2307,7 @@ export async function runJobsFastPublish({
       }
       await prepareHubUpdates(heartbeat);
       heartbeat.assertHealthy();
-      const sitemapPayload = await prepareSitemapUpdates(
-        receipt,
-        tempDir,
-        candidates.flatMap((candidate) => candidate.previousPaths || []),
-        slugToSection,
-        sectionSlugs,
-        sitemapLocsForPublish,
-        fullBuildActiveJobDetailLocs,
-        liveJobsSitemap,
-      );
+      const sitemapPayload = await prepareSitemaps(liveJobsSitemap);
       fullBuildActiveJobDetailLocs.clear();
       heartbeat.assertHealthy();
       const runnerTemp = path.join(tempDir, "runner-temp");
