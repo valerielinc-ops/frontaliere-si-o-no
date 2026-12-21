@@ -4,9 +4,8 @@
  * di routing derivano esclusivamente dal tracciato e dalla relazione CH 51701.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const EARTH_RADIUS_METERS = 6_371_008.8;
 const RADIANS = Math.PI / 180;
@@ -291,6 +290,6 @@ async function main(args) {
   console.log(`${verified} geometrie verificate, ${catalogue.length - verified} eccezioni su ${catalogue.length} valichi`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (isInvokedDirectly(import.meta.url)) {
   await main(process.argv.slice(2));
 }
