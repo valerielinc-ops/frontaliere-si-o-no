@@ -69,6 +69,7 @@ import {
   explicitExpiredRouteOwnersFor,
   jobDetailOwnershipPathsFor,
   jobDetailOwnershipRouteClaimsFor,
+  preserveActiveRouteOwnersInExpiredEntry,
 } from './lib/published-slug-stability.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -188,6 +189,7 @@ function buildExpiredEntry(job) {
   if (job.firstSeenAt) entry.firstSeenAt = job.firstSeenAt;
   if (!entry.sourceIdentityHistory) delete entry.sourceIdentityHistory;
   if (!entry.routeOwners) delete entry.routeOwners;
+  preserveActiveRouteOwnersInExpiredEntry(entry, job);
   return entry;
 }
 

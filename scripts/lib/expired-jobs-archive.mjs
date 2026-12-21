@@ -58,6 +58,7 @@ import {
   jobDetailRouteClaimsOverlap,
   jobDetailOwnershipPathsFor,
   jobDetailOwnershipRouteClaimsFor,
+  preserveActiveRouteOwnersInExpiredEntry,
 } from './published-slug-stability.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -1673,53 +1674,7 @@ export function archiveFilteredJobsToSlices(droppedRows, opts = {}) {
  */
 function expiredEntriesForRemovedJob(job) {
   const entry = buildExpiredEntry(job);
-  const expiredPaths = new Set(jobDetailOwnershipRouteClaimsFor(entry, { expired: true })
-    .filter((claim) => claim.resolved)
-    .map((claim) => claim.path));
-  const emitted = jobDetailOwnershipRouteClaimsFor(job, { expired: false })
-    .filter((claim) => claim.resolved && !expiredPaths.has(claim.path));
-  const addedPaths = new Set();
-  for (const claim of emitted) {
-    if (addedPaths.has(claim.path)) continue;
-    // A non-TI active Italian master also has the compatibility URL under the
-    // legacy TI section. Prove that the exact URL is the TI route before
-    // materializing it; no location fallback or slug-only inference is used.
-    const isLegacyTiMirror = claim.locale === 'it'
-      && claim.slug === job.slug
-      && claim.canton !== 'TI';
-    const candidates = [claim.canton];
-    if (isLegacyTiMirror) candidates.push('TI');
-    const routeEntry = candidates.map((routeCanton) => {
-      if (typeof routeCanton !== 'string' || !routeCanton.trim()) return null;
-      const routeOwner = {
-        locale: claim.locale,
-        slug: claim.slug,
-        path: claim.path,
-        canton: routeCanton,
-      };
-      return buildExpiredEntry({
-        ...job,
-        slug: claim.slug,
-        slugByLocale: {},
-        previousSlugs: undefined,
-        previousSlugsByLocale: undefined,
-        previousSlugCantonByLocale: undefined,
-        routeOwners: [...(job.routeOwners || []), routeOwner],
-      });
-    }).filter(Boolean);
-    const routeProof = routeEntry.find((candidate) => jobDetailOwnershipRouteClaimsFor(candidate, { expired: true })
-      .some((mirrorClaim) => mirrorClaim.resolved && mirrorClaim.routeOwner === true && mirrorClaim.path === claim.path));
-    if (!routeProof) {
-      throw new Error(`archive-removed-jobs-to-slice: emitted route ${claim.path} has no exact expired owner`);
-    }
-    addedPaths.add(claim.path);
-    if (!Array.isArray(entry.routeOwners)) entry.routeOwners = [];
-    if (!entry.routeOwners.some((owner) => owner.locale === claim.locale
-      && owner.slug === claim.slug && owner.path === claim.path)) {
-      entry.routeOwners.push(routeProof.routeOwners.find((owner) => owner.locale === claim.locale
-        && owner.slug === claim.slug && owner.path === claim.path));
-    }
-  }
+  preserveActiveRouteOwnersInExpiredEntry(entry, job);
   return [entry];
 }
 

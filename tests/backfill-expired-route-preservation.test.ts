@@ -11,7 +11,10 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { collapseBackfillArchiveCandidates, processSlice } from '../scripts/backfill-expired-from-history.mjs';
 import { carryReplacedExpiredEntry, localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
-import { jobDetailOwnershipPathsFor } from '../scripts/lib/published-slug-stability.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+} from '../scripts/lib/published-slug-stability.mjs';
 
 type Row = Record<string, any>;
 
@@ -568,6 +571,46 @@ describe('history backfill complete ownership and evidence gates', () => {
     expect(new Set(routeOwners.map((route) => route.routeKey)).size).toBe(2);
     expect(readArchive()).toHaveLength(1);
     expect(readArchive()[0].canton).toBe('ZH');
+  });
+
+  it('preserves the exact master canton route and legacy-TI mirror when backfill archives a lost active job', () => {
+    const masterSlug = 'sachbearbeiter-acme-zurich-master';
+    const lost = activeJob('acme-master-route', masterSlug, 39, {
+      canton: 'ZH',
+      slugByLocale: {
+        it: 'sachbearbeiter-acme-zurich',
+        en: 'clerk-acme-zurich',
+        de: 'sachbearbeiter-acme-zurich',
+        fr: 'assistant-acme-zurich',
+      },
+    });
+    commit({ active: [lost] });
+    commit({ active: [] });
+
+    const result = run();
+
+    const archived = readArchive().find((entry) => entry.sourceIdentity === `url:${sourceUrl(39)}`);
+    expect(archived).toBeDefined();
+    if (!archived) throw new Error('backfill did not persist the identified posting');
+    expect(result?.refusedRoutes).toBe(0);
+    const expectedMasterPaths = new Set(jobDetailOwnershipRouteClaimsFor(lost, { expired: false })
+      .filter((claim) => claim.locale === 'it' && claim.slug === masterSlug && claim.resolved)
+      .flatMap((claim) => (claim.path ? [claim.path] : [])));
+    const archiveMasterClaims = jobDetailOwnershipRouteClaimsFor(archived, { expired: true })
+      .filter((claim) => claim.locale === 'it' && claim.slug === masterSlug);
+    expect(new Set(archiveMasterClaims.filter((claim) => claim.resolved && claim.path)
+      .flatMap((claim) => (claim.path ? [claim.path] : [])))).toEqual(expectedMasterPaths);
+    expect(archiveMasterClaims.every((claim) => claim.resolved && claim.routeOwner === true)).toBe(true);
+    expect(archived?.routeOwners).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        locale: 'it', slug: masterSlug, canton: 'ZH',
+        path: jobDetailOwnershipPathsFor('it', masterSlug, lost, { expired: false })?.paths[0],
+      }),
+      expect.objectContaining({
+        locale: 'it', slug: masterSlug, canton: 'TI',
+        path: jobDetailOwnershipPathsFor('it', masterSlug, { ...lost, canton: 'TI' }, { expired: true })?.paths[0],
+      }),
+    ]));
   });
 
   it('recovers historical expired entries with one slug from distinct canton paths', () => {
