@@ -13,13 +13,15 @@
  * isolato nel chunk `withholding-tariff-ti` (vite.config.ts, manualChunks) e
  * si scarica quando serve un calcolo, non con la pagina.
  *
- * Codici (lettera + numero di figli, 0-5):
+ * Codici selezionati dal percorso legacy (lettera + numero di figli, 0-5):
  *   A  persona sola, nessun figlio               R  come A, nuovo frontaliere entro 20 km
  *   H  persona sola con figli (H1-H5)            U  come H, nuovo frontaliere entro 20 km
  *   B  coniugato, un solo reddito                S  come B, nuovo frontaliere entro 20 km
  *   C  coniugato, due redditi                    T  come C, nuovo frontaliere entro 20 km
  * Le tariffe R, S, T, U incorporano gia' il tetto dell'80% dell'Accordo 2020
  * (art. 3): non si applica nessun ulteriore fattore.
+ * Le tabelle 2027 includono anche W/X/Y/Z. La selezione per qualifica fiscale
+ * 2027 è in frontierWithholdingTi2027.ts.
  *
  * Base di calcolo: reddito mensile soggetto = (salario lordo annuo + assegni
  * familiari) / 12; imposta annua = reddito annuo soggetto x aliquota della riga.
