@@ -9,6 +9,8 @@ const runtimeState = vi.hoisted(() => {
     navigation: [] as string[],
     allowedResources: [] as string[],
     blockedResources: [] as string[],
+    browserAgents: [] as string[],
+    documentAgents: [] as string[],
   };
 });
 
@@ -169,14 +171,20 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
       };
     },
     request: {
-      get: async (url: string) => {
+      get: async (url: string, options: { headers: Record<string, string> }) => {
+        runtimeState.documentAgents.push(options.headers['User-Agent']);
         const status = statusFor(url);
         return { status: () => status, text: async () => contentFor(url), dispose: vi.fn() };
       },
     },
   };
   return {
-    createBrowser: async () => ({ newContext: async () => context }),
+    createBrowser: async () => ({
+      newContext: async ({ userAgent }: { userAgent?: string }) => {
+        if (userAgent) runtimeState.browserAgents.push(userAgent);
+        return context;
+      },
+    }),
     closeAll: vi.fn(),
   };
 });
@@ -236,6 +244,8 @@ afterEach(() => {
   runtimeState.navigation.length = 0;
   runtimeState.allowedResources.length = 0;
   runtimeState.blockedResources.length = 0;
+  runtimeState.browserAgents.length = 0;
+  runtimeState.documentAgents.length = 0;
   vi.useRealTimers();
 });
 
@@ -290,6 +300,12 @@ describe('Richemont crawler parser', () => {
     expect(jobs[0].description).toContain('• Record each measurement');
     expect(jobs[0].description).not.toContain('Unrelated posting');
     expect(runtimeState.navigation).toHaveLength(1);
+    expect(runtimeState.browserAgents).toEqual([
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15',
+    ]);
+    expect(new Set(runtimeState.documentAgents)).toEqual(
+      new Set(['FrontaliereTicino-Bot/1.0 (+https://frontaliereticino.ch/bot)']),
+    );
     expect(runtimeState.allowedResources).toEqual(['https://careers.richemont.com/a.js', 'https://careers.richemont.com/data']);
     expect(runtimeState.blockedResources).toEqual(['https://careers.richemont.com/logo.png', 'https://analytics.example.com/tag.js']);
     const times = runtimeState.requests.map(({ at }) => at);

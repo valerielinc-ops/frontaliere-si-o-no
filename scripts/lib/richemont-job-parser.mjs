@@ -33,8 +33,10 @@ const LISTING_URL = `${CAREER_BASE}?country=Switzerland&pagesize=50`;
 const ORIGIN = new URL(CAREER_BASE).origin;
 const BOT_TOKEN = 'FrontaliereTicino-Bot';
 const USER_AGENT = `${BOT_TOKEN}/1.0 (+https://frontaliereticino.ch/bot)`;
+// The listing's country and page filters require the browser profile used by
+// the original crawler. Keep the descriptive agent on document GETs.
 const BROWSER_USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 '
-  + `(KHTML, like Gecko) Version/17.0 Safari/605.1.15 ${USER_AGENT}`;
+  + '(KHTML, like Gecko) Version/17.0 Safari/605.1.15';
 const PAGE_SIZE = 50;
 const MAX_PAGES = 20;
 const MIN_REQUEST_INTERVAL_MS = 2_000;
