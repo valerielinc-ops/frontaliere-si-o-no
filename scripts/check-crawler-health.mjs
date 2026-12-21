@@ -883,8 +883,15 @@ function mergeMissingObservationDiagnostics(winner, loser) {
   // A `summary-missing` observation is null on purpose: the diagnostics of an
   // older published summary describe a different run.
   if (winner?.summaryMissing) return winner;
+  // A failure diagnostic describes the run that produced its outcome. If the
+  // winner published an outcome, carrying the loser's diagnostic across would
+  // attach two different runs' evidence and can turn a current selector miss
+  // into a stale census/HTTP failure.
+  const winnerHasFetchOutcome = winner?.lastFetchOutcome !== null
+    && winner?.lastFetchOutcome !== undefined;
   let merged = winner;
   for (const field of OBSERVATION_DIAGNOSTIC_FIELDS) {
+    if (field === 'failureDiagnostic' && winnerHasFetchOutcome) continue;
     if (merged?.[field] !== null && merged?.[field] !== undefined) continue;
     const fallback = loser?.[field];
     if (fallback === null || fallback === undefined) continue;

@@ -1970,6 +1970,32 @@ describe('codice che ha prodotto l osservazione (`codeCommit`)', () => {
     expect(winner.codeCommit).toBeNull();
   });
 
+  it('does not attach an older failure diagnostic to a newer explicit fetch outcome', () => {
+    const older = new Date(NOW_MS - 2 * DAY_MS).toISOString();
+    const site = {
+      ...obs(older, 0),
+      lastFetchOutcome: 'source_extraction_failed',
+      failureDiagnostic: {
+        failureStage: 'jobs_partition_fetch',
+        failureKind: 'http_error',
+        failureStatus: 503,
+      },
+    };
+    const corpus = {
+      ...obs(fresh, 0),
+      lastFetchOutcome: 'selector_miss',
+    };
+
+    const winner = selectNewestCrawlerObservation(site, corpus, NOW_MS);
+    const { reason } = nextCrawlerState(undefined, winner, NOW_ISO, NOW_MS);
+
+    expect(winner.freshnessAt).toBe(fresh);
+    expect(winner.lastFetchOutcome).toBe('selector_miss');
+    expect(winner.failureDiagnostic).toBeUndefined();
+    expect(reason).toContain('parser config');
+    expect(reason).not.toContain('HTTP listing response failure');
+  });
+
   it('scrive il commit osservato nella scheda della issue, e dichiara quando manca', () => {
     const issue = { slug: 'acme', status: 'broken', reason: 'run returned 0 jobs' };
     const withCommit = buildHealthScheda({ ...issue, codeCommit: COMMIT });
