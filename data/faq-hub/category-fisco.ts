@@ -38,6 +38,21 @@ export const FAQ_fisco: ReadonlyArray<FaqHubEntry> = [
     relatedLinks: [
       {
         href: {
+          it: '/domande-frequenti-frontalieri/fisco-imposta-fonte-ticino-2027/',
+          en: '/en/frequently-asked-questions/fisco-imposta-fonte-ticino-2027/',
+          de: '/de/haeufige-fragen/fisco-imposta-fonte-ticino-2027/',
+          fr: '/fr/questions-frequentes/fisco-imposta-fonte-ticino-2027/',
+        },
+        label: {
+          it: 'Novità imposta alla fonte 2027',
+          en: 'Withholding tax changes in 2027',
+          de: 'Änderungen der Quellensteuer 2027',
+          fr: 'Nouveautés de l’impôt à la source 2027',
+        },
+      },
+
+      {
+        href: {
           it: '/guida-frontaliere/',
           en: '/en/cross-border-guide/',
           de: '/de/grenzgaenger-ratgeber/',
@@ -69,6 +84,48 @@ export const FAQ_fisco: ReadonlyArray<FaqHubEntry> = [
       'https://www.fedlex.admin.ch/eli/oc/2023/410/it',
       'https://www.agenziaentrate.gov.it/portale/documents/20143/5984217/1_TU_Redditi.pdf',
       'https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/tabelle-di-calcolo-dellimposta-alla-fonte/',
+    ],
+  },
+  {
+    id: 'fisco-imposta-fonte-ticino-2027',
+    category: 'fisco',
+    question: {
+      it: "Cosa cambia per l'imposta alla fonte in Ticino nel 2027?",
+      en: 'What changes for Ticino withholding tax in 2027?',
+      de: 'Was ändert sich bei der Tessiner Quellensteuer 2027?',
+      fr: "Quels changements pour l’impôt à la source au Tessin en 2027 ?",
+    },
+    titleShort: {
+      it: 'Imposta alla fonte Ticino 2027: novità',
+      en: 'Ticino withholding tax changes in 2027',
+      de: 'Tessiner Quellensteuer 2027: Änderungen',
+      fr: 'Impôt à la source au Tessin : nouveautés 2027',
+    },
+    answer: {
+      it: 'Dal 1° gennaio 2027 il Cantone distingue le tabelle A/B/C/H per dimoranti soggetti alla fonte e vecchi frontalieri, R/S/T/U per nuovi frontalieri fiscali e W/X/Y/Z per residenti esteri fuori da questi regimi. Anche il rientro settimanale può collocare un lavoratore fuori dal campo dell’accordo. Il codice dipende dalla situazione personale e familiare: consulta le tabelle e i diagrammi ufficiali del DFE.',
+      en: 'From 1 January 2027 Ticino distinguishes A/B/C/H tables for residents subject to withholding and old cross-border workers, R/S/T/U for new cross-border workers and W/X/Y/Z for foreign residents outside these regimes. Weekly return can place a worker outside the agreement. The code depends on personal and family circumstances; consult the official DFE tables and diagrams.',
+      de: 'Ab 1. Januar 2027 unterscheidet das Tessin die Tabellen A/B/C/H für quellensteuerpflichtige Aufenthalter und alte Grenzgänger, R/S/T/U für neue Grenzgänger und W/X/Y/Z für im Ausland Ansässige ausserhalb dieser Regelungen. Auch wöchentliche Rückkehr kann ausserhalb des Abkommens liegen. Der Code hängt von der persönlichen und familiären Situation ab; konsultieren Sie die amtlichen DFE-Tabellen und Diagramme.',
+      fr: 'Dès le 1er janvier 2027, le Tessin distingue les barèmes A/B/C/H pour les résidents imposés à la source et les anciens frontaliers, R/S/T/U pour les nouveaux frontaliers et W/X/Y/Z pour les résidents étrangers hors de ces régimes. Un retour hebdomadaire peut aussi placer un travailleur hors de l’accord. Le code dépend de la situation personnelle et familiale : consultez les tableaux et schémas officiels du DFE.',
+    },
+    relatedLinks: [
+      {
+        href: {
+          it: '/domande-frequenti-frontalieri/fisco-imposta-fonte-ticino-2026/',
+          en: '/en/frequently-asked-questions/fisco-imposta-fonte-ticino-2026/',
+          de: '/de/haeufige-fragen/fisco-imposta-fonte-ticino-2026/',
+          fr: '/fr/questions-frequentes/fisco-imposta-fonte-ticino-2026/',
+        },
+        label: {
+          it: 'Imposta alla fonte 2026',
+          en: 'Withholding tax in 2026',
+          de: 'Quellensteuer 2026',
+          fr: 'Impôt à la source en 2026',
+        },
+      },
+    ],
+    sources: [
+      'https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/tabelle-di-calcolo-dellimposta-alla-fonte/',
+      'https://www4.ti.ch/fileadmin/DFE/DC/DOC-IF/nuovo_accordo/Tipologia_di_lavoratore_frontalieri_ai_sensi_accordo_CH_ITA_01012027.pdf',
     ],
   },
   {
@@ -271,23 +328,22 @@ export const FAQ_fisco: ReadonlyArray<FaqHubEntry> = [
     id: 'fisco-imposta-fonte-aliquote-ticino',
     category: 'fisco',
     question: {
-      it: 'Quali sono le aliquote dell\'imposta alla fonte in Ticino nel 2026?',
-      en: 'What are the 2026 withholding tax rates in Ticino?',
-      de: 'Wie hoch sind die Quellensteuersätze im Tessin 2026?',
-      fr: 'Quels sont les taux de l\'impôt à la source au Tessin en 2026 ?',
+      it: 'Come scegliere le aliquote dell’imposta alla fonte in Ticino?',
+      en: 'How do you choose the withholding tax tables in Ticino?',
+      de: 'Wie wählt man die Tessiner Quellensteuertabellen?',
+      fr: 'Comment choisir les barèmes de l’impôt à la source au Tessin ?',
     },
     titleShort: {
-      it: 'Aliquote imposta fonte Ticino 2026',
+      it: 'Aliquote alla fonte Ticino: come scegliere la tabella',
+      en: 'Ticino withholding tax: choosing a table',
+      de: 'Tessiner Quellensteuer: Tabelle auswählen',
+      fr: 'Impôt à la source au Tessin : choisir son barème',
     },
     answer: {
-      it:
-        "Il Canton Ticino pubblica ogni anno le tabelle dell'imposta alla fonte per celibi/nubili (A), coniugati monoreddito (B), coniugati bireddito (C), famiglia monoparentale (H) e per minorenni con più datori (L) [fonte: AFC Ticino, Direttive imposta alla fonte 2026]. Le aliquote sono progressive e includono imposta cantonale, comunale e federale diretta (IFD). Esempio 2026 per un celibe senza figli residente in Italia (codice A0N) con reddito mensile lordo di 6.500 CHF: circa 11,9% effettivo. Le aliquote sono ridotte automaticamente nel 2026 per la revisione cantonale del 15 marzo 2024 che ha eliminato lo scaglione intermedio al 15%. Il datore di lavoro svizzero applica la tabella in base al certificato di residenza italiano trasmesso al servizio imposte Ticino.",
-      en:
-        "Canton Ticino publishes yearly withholding-tax tables for singles (A), married single-earner (B), married dual-earner (C), single-parent (H) and minors with multiple employers (L) [source: AFC Ticino, Withholding-tax directives 2026]. Rates are progressive and include cantonal, municipal and federal direct tax (IFD). Example 2026 for a single without children residing in Italy (code A0N) earning CHF 6,500/month gross: about 11.9% effective. Rates were reduced in 2026 after the 15 March 2024 cantonal reform removed the intermediate 15% bracket. The Swiss employer applies the table based on the Italian residence certificate filed with Ticino tax service.",
-      de:
-        "Der Kanton Tessin veröffentlicht jährlich Quellensteuertabellen für Ledige (A), verheiratet Einverdiener (B), verheiratet Zweiverdiener (C), Alleinerziehende (H) und Minderjährige mit mehreren Arbeitgebern (L) [Quelle: AFC Tessin, Weisungen Quellensteuer 2026]. Progressive Sätze inkl. Kanton, Gemeinde und direkte Bundessteuer (DBST). Beispiel 2026 Lediger ohne Kinder wohnhaft Italien (Code A0N) mit Bruttolohn 6'500 CHF/Monat: ca. 11,9 % effektiv. Senkung 2026 nach kantonaler Reform vom 15.03.2024 (Wegfall der Zwischenstufe 15 %). Der Schweizer Arbeitgeber wendet die Tabelle gemäss italienischem Wohnsitzzeugnis an.",
-      fr:
-        "Le canton du Tessin publie chaque année les barèmes d'impôt à la source pour célibataires (A), mariés mono-revenu (B), bi-revenu (C), familles monoparentales (H) et mineurs multi-employeurs (L) [source : AFC Tessin, Directives impôt à la source 2026]. Taux progressifs incluant cantonal, communal et IFD. Exemple 2026 pour célibataire sans enfants résidant en Italie (code A0N), revenu mensuel brut CHF 6 500 : ~11,9 % effectif. Baisse 2026 suite à la réforme cantonale du 15/03/2024 (suppression du palier 15 %). L'employeur suisse applique le barème selon le certificat de résidence italien.",
+      it: 'Consulta le tabelle e i diagrammi ufficiali del Cantone per individuare il codice applicabile alla tua situazione. Dal 2027 A/B/C/H riguardano dimoranti soggetti alla fonte e vecchi frontalieri, R/S/T/U i nuovi frontalieri fiscali e W/X/Y/Z i residenti esteri fuori da questi regimi. Nel 2026 i residenti esteri erano compresi nelle tabelle A/B/C/H, salvo i nuovi frontalieri con R/S/T/U.',
+      en: 'Consult the canton’s official tables and diagrams to find the code for your circumstances. From 2027 A/B/C/H cover residents subject to withholding and old cross-border workers, R/S/T/U new cross-border workers and W/X/Y/Z foreign residents outside these regimes. In 2026 foreign residents were covered by A/B/C/H, except new cross-border workers using R/S/T/U.',
+      de: 'Konsultieren Sie die amtlichen kantonalen Tabellen und Diagramme für den passenden Code. Ab 2027 gelten A/B/C/H für quellensteuerpflichtige Aufenthalter und alte Grenzgänger, R/S/T/U für neue Grenzgänger und W/X/Y/Z für im Ausland Ansässige ausserhalb dieser Regelungen. 2026 gehörten ausländische Ansässige zu A/B/C/H, ausser neue Grenzgänger mit R/S/T/U.',
+      fr: 'Consultez les tableaux et schémas officiels du canton pour trouver le code adapté. Dès 2027, A/B/C/H concernent les résidents imposés à la source et les anciens frontaliers, R/S/T/U les nouveaux frontaliers et W/X/Y/Z les résidents étrangers hors de ces régimes. En 2026, les résidents étrangers relevaient de A/B/C/H, sauf les nouveaux frontaliers soumis à R/S/T/U.',
     },
     sources: [
       'https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/tabelle-di-calcolo-dellimposta-alla-fonte/',
