@@ -1477,8 +1477,13 @@ export async function runStandardCrawlerPipeline(config) {
     ...(projectsAttribution ? selectRetiredSourceProof(companyExisting, sourceProof).proof : []),
   ].map(({ job }) => job.url));
   const heldUrls = new Set(attributionHolds.map((job) => job.url));
+  // A detail explicitly rejected in this crawl must not survive as a
+  // missing vacancy under the ordinary miss grace.
+  const rejectedVacancyKeys = new Set((fetchMetadata.excludedVacancyUrls || [])
+    .map((url) => sourceBodyMatchKey({ url })).filter(Boolean));
   const mergeBaseline = mergeExistingForSourceBodies.filter(
-    (job) => !confirmedOmissions.has(job.url) && !heldUrls.has(job.url),
+    (job) => !confirmedOmissions.has(job.url) && !heldUrls.has(job.url)
+      && !rejectedVacancyKeys.has(sourceBodyMatchKey(job)),
   );
   const merged = mergePreserveLocaleData(mergeBaseline, sourceBodyJobs, mergeOpts);
   const slugStableMergeWithSpontaneous = preserveExistingSlugs

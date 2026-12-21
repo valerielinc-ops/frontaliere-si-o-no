@@ -13,6 +13,7 @@ export class VacancyLocationError extends Error {
 export function settleVacancyLocations(crawler, settled) {
   const values = [];
   const reasons = {};
+  const excludedVacancyUrls = [];
   let count = 0;
   let valid = 0;
   for (const result of settled) {
@@ -28,6 +29,7 @@ export function settleVacancyLocations(crawler, settled) {
     const location = error.sourceLocation ? ` location=${JSON.stringify(error.sourceLocation)}` : '';
     console.warn(`CRAWLER_VACANCY_EXCLUDED crawler=${crawler} vacancy=${error.vacancyId} reason=${reason}${location}`);
     reasons[reason] = (reasons[reason] || 0) + 1;
+    if (result.url) excludedVacancyUrls.push(result.url);
     count++;
   }
 
@@ -39,5 +41,5 @@ export function settleVacancyLocations(crawler, settled) {
       + `excluded=${count}/${settled.length}, valid=${valid}`,
     );
   }
-  return { values, locationExclusions: { count, reasons } };
+  return { values, locationExclusions: { count, reasons }, excludedVacancyUrls };
 }
