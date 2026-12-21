@@ -1019,6 +1019,44 @@ function canonicalGermanRoutePath(locale: JobSeoLocale, path: string): string {
  return legacy ? normalizedRoutePath(legacy.canonicalPath) : path;
 }
 
+type ExpiredSweepTask = {
+ slug: string;
+ owner: ExpiredArchiveRecordWithIdentity | undefined;
+ routePaths?: Partial<Record<JobSeoLocale, string>>;
+ pathScoped: boolean;
+ blocked?: boolean;
+};
+
+export function planExpiredSweepTasks(
+ slugs: readonly string[],
+ expiredBySlug: ReadonlyMap<string, ExpiredArchiveRecordWithIdentity>,
+ archiveOverflow: ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity>,
+ expiredArchiveOwners: ExpiredArchiveOwnerIndex<ExpiredArchiveRecordWithIdentity>,
+): ExpiredSweepTask[] {
+ // Ordinary spill entries need only their slug until the renderer consumes
+ // them. Keep object identity for resident rows and the exact-route owners.
+ const expiredSweepTasks: ExpiredSweepTask[] = [];
+ for (const slug of slugs) {
+  const scopedRoutes = expiredArchiveOwners.pathScopedRoutes(slug);
+  if (scopedRoutes.length === 0) {
+   const owner = expiredBySlug.get(slug);
+   expiredSweepTasks.push({
+    slug,
+    owner,
+    pathScoped: false,
+    blocked: !owner && expiredArchiveOwners.hasClaim(slug) && !archiveOverflow.has(slug),
+   });
+   continue;
+  }
+  // One posting may own distinct canonical URLs with the same locale+slug
+  // (for example its canton route and the emitted legacy-TI mirror). Keep one
+  // exact route per sweep task so neither path is reconstructed from the
+  // record's single factual canton.
+  expiredSweepTasks.push(...expiredArchiveRouteSweepTasks(slug, scopedRoutes));
+ }
+ return expiredSweepTasks;
+}
+
 // Only localized history can prove that a term was introduced by translation.
 // The flat history is also indexed across locales and cannot make that claim.
 export function expiredOffensiveAliasTarget(
@@ -15862,35 +15900,7 @@ ${staticAnalyticsHtml}
  return a.localeCompare(b);
  });
 
- // Most registry slugs have one archive owner and keep the compact slug-keyed
- // path. When the same leaf names distinct canton routes, carry each selected
- // payload forward with its canonical route instead of looking it up by leaf.
- type ExpiredSweepTask = {
-  slug: string;
-  owner: ExpiredArchiveRecordWithIdentity | undefined;
-  routePaths?: Partial<Record<JobSeoLocale, string>>;
-  pathScoped: boolean;
-  blocked?: boolean;
- };
- const expiredSweepTasks: ExpiredSweepTask[] = [];
- for (const slug of expiredSlugs) {
-  const scopedRoutes = expiredArchiveOwners.pathScopedRoutes(slug);
-  if (scopedRoutes.length === 0) {
-   const owner = expiredBySlug.get(slug) ?? archiveOverflow.get(slug);
-   expiredSweepTasks.push({
-    slug,
-    owner,
-    pathScoped: false,
-    blocked: !owner && expiredArchiveOwners.hasClaim(slug),
-   });
-   continue;
-  }
-  // One posting may own distinct canonical URLs with the same locale+slug
-  // (for example its canton route and the emitted legacy-TI mirror). Keep one
-  // exact route per sweep task so neither path is reconstructed from the
-  // record's single factual canton.
-  expiredSweepTasks.push(...expiredArchiveRouteSweepTasks(slug, scopedRoutes));
- }
+ const expiredSweepTasks = planExpiredSweepTasks(expiredSlugs, expiredBySlug, archiveOverflow, expiredArchiveOwners);
 
  // Retain payloads only for verified registry routes that the expired pass
  // leaves for a later emitter. The path key shares an overflow offset when
@@ -15976,8 +15986,11 @@ ${staticAnalyticsHtml}
  const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number, owner: ExpiredArchiveRecordWithIdentity | undefined, task: ExpiredSweepTask): void => {
   retainUnclaimedArchiveRoutes(slug, owner, task.routePaths);
   if (!task.pathScoped) archiveOverflow.delete(slug);
+  // Only resident and exact-route rows participate in the reader counts.
+  // A consumed task need not keep either kind of row alive.
+  const archiveRow = task.owner;
+  task.owner = undefined;
   if (!progressiveExpiredReleaseEnabled) return;
-  const archiveRow = task.pathScoped ? owner : expiredBySlug.get(slug);
   if (archiveRow && progressiveExpiredAliasesByRow && progressiveExpiredReadersByRow) {
    const remainingReaders = (progressiveExpiredReadersByRow.get(archiveRow) ?? 1) - 1;
    if (remainingReaders <= 0) releaseExpiredSweepArchiveRow(archiveRow);
@@ -16082,7 +16095,7 @@ ${staticAnalyticsHtml}
   await drainExpiredSweepSlot(expiredSlugIndex);
   continue;
  }
- const expiredRouteOwner = sweepTask.owner;
+ const expiredRouteOwner = sweepTask.owner ?? archiveOverflow.get(slug);
  const trackedPaths = tracking[slug];
  const routeAwarePaths = sweepTask.routePaths ? { ...sweepTask.routePaths } : { ...trackedPaths };
  for (const locale of localeList) {

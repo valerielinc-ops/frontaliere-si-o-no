@@ -7,6 +7,7 @@ import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloa
 import type { ExpiredArchiveRecordWithIdentity } from '../build-plugins/shared/expiredArchiveOwner';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { expiredArchiveRouteSweepTasks } from '../build-plugins/shared/expiredArchiveRoute';
+import { planExpiredSweepTasks } from '../build-plugins/jobsSeoPagesPlugin';
 
 describe('expired slice overflow', () => {
   it('streams each crawler slice instead of materializing its JSON array', () => {
@@ -30,11 +31,11 @@ describe('expired slice overflow', () => {
     expect(source).toContain('new Set(expiredArchiveOwners.keys())');
     expect(source).toContain('expiredArchiveOwners.pathScopedRoutes(slug)');
     expect(source).toContain('expiredArchiveRouteSweepTasks(slug,');
-    expect(source).toContain('const expiredRouteOwner = sweepTask.owner;');
+    const consumer = source.slice(source.indexOf('const sweepTask = expiredSweepTasks[expiredSlugIndex];'));
+    expect(consumer).toContain('const expiredRouteOwner = sweepTask.owner ?? archiveOverflow.get(slug);');
     expect(source).toContain('const routeAwarePaths = sweepTask.routePaths ? { ...sweepTask.routePaths } : { ...trackedPaths };');
     expect(source).toContain('const ejData = expiredRouteOwner;');
     expect(source).toContain('const relPath = paths[locale];');
-    expect(source).toContain('blocked: !owner && expiredArchiveOwners.hasClaim(slug)');
     expect(source).toContain('if (expiredArchiveOwners.hasRouteClaim(path)) return expiredArchiveOwners.matchesRoute(job, path);');
     expect(source).toContain('&& !expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, archiveRoute)');
     expect(source).toContain('archiveOwnedRoutePath({ locale: routeLocale, slug, path: routePath, archive: ejData');
@@ -47,6 +48,63 @@ describe('expired slice overflow', () => {
     expect(source).toMatch(/finally\s*\{\s*try\s*\{\s*\/\/[^\n]*\n\s*expiredSliceOverflow\?\.close\(\);/);
     expect(source).not.toContain('sliceAugmentCapped');
   });
+  it('plans ordinary archive tasks without reading spilled payloads', () => {
+    const resident = {
+      slug: 'resident-lugano', title: 'Resident role', location: 'Lugano', canton: 'TI',
+      previousSlugsByLocale: { it: ['resident-legacy-lugano'] },
+    };
+    const spilled = {
+      slug: 'spilled-lugano', title: 'Long-tail role', location: 'Lugano', canton: 'TI',
+      previousSlugsByLocale: { it: ['spilled-legacy-lugano'] },
+      description: 'Original long-tail vacancy.',
+    };
+    const second = { slug: 'second-lugano', title: 'Second long-tail role', location: 'Lugano', canton: 'TI' };
+    const exactSlug = 'role-example-buchs';
+    const exact = {
+      slug: exactSlug, title: 'Role in Buchs', location: 'Buchs', canton: 'AG',
+      routeOwners: [{ locale: 'it', slug: exactSlug, path: buildCanonicalJobDetailPath('it', 'TI', exactSlug), canton: 'TI' }],
+    };
+    const blocked = 'unverified-lugano';
+    const orphan = 'orphan-lugano';
+    const orderedSlugs = [spilled.slug, resident.slug, exactSlug, second.slug, 'spilled-legacy-lugano', 'resident-legacy-lugano', blocked, orphan];
+    const primary = new Map<string, ExpiredArchiveRecordWithIdentity>();
+    const overflow = new ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity>();
+    const owners = new ExpiredArchiveOwnerIndex(primary, overflow, () => true);
+    try {
+      owners.add([resident, exact], Infinity, () => 1);
+      owners.add([spilled, second, { slug: blocked }], 0, () => 2);
+      const read = vi.spyOn(fs, 'readSync');
+      const tasks = planExpiredSweepTasks(orderedSlugs, primary, overflow, owners);
+      expect(read).not.toHaveBeenCalled();
+      expect(tasks.map(({ slug }) => slug)).toEqual([
+        spilled.slug, resident.slug, exactSlug, exactSlug, second.slug,
+        'spilled-legacy-lugano', 'resident-legacy-lugano', blocked, orphan,
+      ]);
+      expect(tasks[1].owner).toBe(resident);
+      expect(tasks[6].owner).toBe(resident);
+      const exactTasks = tasks.filter(({ pathScoped }) => pathScoped);
+      for (const { owner, routePaths } of exactTasks) {
+        expect(owner).toBe(exact);
+        expect(owners.matchesRoute(exact, routePaths?.it ?? '')).toBe(true);
+      }
+      expect(exactTasks.map(({ routePaths }) => routePaths?.it).sort()).toEqual(
+        ['AG', 'TI'].map((canton) => buildCanonicalJobDetailPath('it', canton, exactSlug).replace(/\/+$/, '')).sort(),
+      );
+      expect(tasks.find(({ slug }) => slug === blocked)?.blocked).toBe(true);
+      expect(tasks.find(({ slug }) => slug === orphan)?.blocked).toBe(false);
+      for (const [slug, payload] of [[spilled.slug, spilled], [second.slug, second], ['spilled-legacy-lugano', spilled]] as const) {
+        const task = tasks.find((candidate) => candidate.slug === slug);
+        expect(task).toMatchObject({ owner: undefined, pathScoped: false, blocked: false });
+        const loaded = overflow.get(slug);
+        expect(loaded).toEqual(payload);
+        expect(loaded && owners.matches(loaded, slug)).toBe(true);
+        overflow.delete(slug);
+      }
+      expect(read).toHaveBeenCalledTimes(3);
+      expect(overflow.size).toBe(0);
+    } finally { vi.restoreAllMocks(); overflow.close(); }
+  });
+
   it('releases in-memory and slice-backed aliases after their last tracked reader', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
     const aliasesByRow = source.indexOf('const progressiveExpiredAliasesByRow =');
@@ -68,6 +126,11 @@ describe('expired slice overflow', () => {
     expect(aliasesByRow).toBeGreaterThan(-1);
     expect(readersByRow).toBeGreaterThan(aliasesByRow);
     expect(source).toContain('expiredBySlug.delete(alias)');
+    expect(source).toContain('const row = task.owner;');
+    const release = source.slice(source.indexOf('const releaseExpiredSweepSlug ='), lastReaderRelease);
+    expect(release).toContain('const archiveRow = task.owner;\n  task.owner = undefined;');
+    expect(release.indexOf('retainUnclaimedArchiveRoutes(slug, owner, task.routePaths)'))
+      .toBeLessThan(release.indexOf('archiveOverflow.delete(slug)'));
     expect(lastReaderRelease).toBeGreaterThan(readersByRow);
     expect(edgeSkipRelease).toBeGreaterThan(lastReaderRelease);
     expect(normalRelease).toBeGreaterThan(edgeSkipRelease);

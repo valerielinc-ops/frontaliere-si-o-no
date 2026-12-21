@@ -380,7 +380,7 @@ describe('jobsSeoPages disk-backed HTML retention', () => {
     expect(bridgeLoop).not.toContain('bridgeFlatHtml');
     expect(bridgeLoop).toContain('bridgeIndexHtml = cachedHtml;');
     expect(bridgeLoop).toContain('const previousSlugBridge: JobCanonBridgePath = {');
-    expect(bridgeLoop).toContain('if (isRetainedActiveBridgePath(previousSlugBridge)) {');
+    expect(bridgeLoop).toContain('if (isNativeWinner && isRetainedActiveBridgePath(previousSlugBridge)) {');
     expect(bridgeLoop).toContain('ensureRetainedActiveBridgeMetadata(');
     expect(bridgeLoop).toContain('const PREVIOUS_SLUG_BRIDGE_YIELD_INTERVAL = 32;');
     expect(bridgeLoop.match(/if \(shouldYieldPreviousSlugBridgeWrites\(\)\) await yieldPreviousSlugBridgeWrites\(\);/g)).toHaveLength(2);
