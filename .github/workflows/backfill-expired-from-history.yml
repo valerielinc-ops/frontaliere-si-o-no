@@ -156,7 +156,7 @@ jobs:
 
       - name: Upload dry-run route-equivalence evidence
         if: always() && github.event_name == 'workflow_dispatch' && (inputs.dry_run == true || inputs.dry_run == 'true')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: backfill-expired-route-equivalence-${{ github.run_id }}
           path: |
