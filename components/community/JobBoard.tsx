@@ -3158,6 +3158,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   checkoutId: string;
   orderId: string;
   successUrl: string;
+  unifiedCheckoutStart: boolean;
   eventContext: ReturnType<typeof buildAssistedApplicationJobContext>;
  } | null>(null);
  const [assistedCheckoutRedirect, setAssistedCheckoutRedirect] = useState<{ jobId: string; url: string } | null>(null);
@@ -8714,6 +8715,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
      checkoutId: result.checkoutId,
      orderId: result.orderId,
      successUrl: currentPath,
+     unifiedCheckoutStart: isUnifiedCheckoutStart,
      eventContext: checkoutEventContext,
     });
     return;
@@ -9689,7 +9691,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     onSubmitStart={() => {
      setAssistedCheckoutError(null);
      if (sheetPaymentOptionsContext || boardSingleScreen) setSumUpPaymentBusy(true);
-     if (activeSumUpPayment && isUnifiedCheckoutStartTrigger(activeSumUpPayment.eventContext.trigger)) {
+     if (activeSumUpPayment?.unifiedCheckoutStart) {
       trackAssistedApplicationEvent('assisted_application_choose_paid', {
        ...activeSumUpPayment.eventContext,
        payment_provider: 'sumup',
