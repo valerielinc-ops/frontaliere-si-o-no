@@ -3607,12 +3607,12 @@
     },
     {
       "id": "siemens-7f3f82bc889b",
-      "slug": "fachspezialist-in-ot-systeme-e-diagnose-digitale-bahnsicherungssysteme-siemens-wallisellen",
+      "slug": "specialista-in-sistemi-ot-e-diagnostica-dei-sistemi-digitali-di-sicurezza-ferroviaria-siemens-wallisellen",
       "slugByLocale": {
         "de": "fachspezialist-in-ot-systeme-und-diagnose-digitale-bahnsicherungssysteme-siemens",
-        "it": "fachspezialist-in-ot-systeme-e-diagnose-digitale-bahnsicherungssysteme-siemens-wallisellen",
-        "en": "fachspezialist-in-ot-systeme-und-diagnose-digitale-bahnsicherungssysteme-siemens",
-        "fr": "fachspezialist-in-ot-systeme-und-diagnose-digitale-bahnsicherungssysteme-siemens"
+        "it": "specialista-in-sistemi-ot-e-diagnostica-dei-sistemi-digitali-di-sicurezza-ferroviaria-siemens-wallisellen",
+        "en": "specialist-in-ot-systems-and-diagnostics-of-digital-railway-safety-systems-siemens-wallisellen",
+        "fr": "specialiste-des-systemes-ot-et-du-diagnostic-des-systemes-numeriques-de-securite-ferroviaire-siemens-wallisellen"
       },
       "company": "Siemens",
       "companyKey": "siemens",
@@ -3662,11 +3662,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachspezialist-in-ot-systeme-und-diagnose-digitale-bahnsicherungssysteme-siemens",
+          "fachspezialist-in-ot-systeme-e-diagnose-digitale-bahnsicherungssysteme-siemens-wallisellen"
+        ],
+        "en": [
+          "fachspezialist-in-ot-systeme-und-diagnose-digitale-bahnsicherungssysteme-siemens"
+        ],
+        "fr": [
           "fachspezialist-in-ot-systeme-und-diagnose-digitale-bahnsicherungssysteme-siemens"
         ]
       },
       "previousSlugs": [
-        "fachspezialist-in-ot-systeme-und-diagnose-digitale-bahnsicherungssysteme-siemens"
+        "fachspezialist-in-ot-systeme-und-diagnose-digitale-bahnsicherungssysteme-siemens",
+        "fachspezialist-in-ot-systeme-e-diagnose-digitale-bahnsicherungssysteme-siemens-wallisellen"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,

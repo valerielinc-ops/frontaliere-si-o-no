@@ -2752,12 +2752,12 @@
     },
     {
       "id": "swissquote-93165ea9c8be",
-      "slug": "senior-program-manager-software-engineering-client-identity-access-swissquote-gland",
+      "slug": "responsabile-senior-di-programma-ingegneria-del-software-identita-e-accesso-dei-clienti-swissquote-gland",
       "slugByLocale": {
         "en": "senior-program-manager-software-engineering-client-identity-access-swissquote-gland",
-        "it": "senior-program-manager-software-engineering-client-identity-access-swissquote-gland",
-        "de": "senior-program-manager-software-engineering-client-identity-access-swissquote-gland",
-        "fr": "senior-program-manager-software-engineering-client-identity-access-swissquote-gland"
+        "it": "responsabile-senior-di-programma-ingegneria-del-software-identita-e-accesso-dei-clienti-swissquote-gland",
+        "de": "leitender-programmmanager-softwareentwicklung-kundenidentitat-und-zugriff-swissquote-gland",
+        "fr": "gestionnaire-principal-de-programme-genie-logiciel-identite-des-clients-et-acces-swissquote-gland"
       },
       "company": "Swissquote",
       "companyKey": "swissquote",
@@ -2820,16 +2820,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T09:03:08.579Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:03:08.579Z"
+      "firstSeenAt": "2026-12-21T09:03:08.579Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-program-manager-software-engineering-client-identity-access-swissquote-gland"
+        ],
+        "de": [
+          "senior-program-manager-software-engineering-client-identity-access-swissquote-gland"
+        ],
+        "fr": [
+          "senior-program-manager-software-engineering-client-identity-access-swissquote-gland"
+        ]
+      }
     },
     {
       "id": "swissquote-6e54069a7e18",
-      "slug": "hnwi-client-lifecycle-associate-swissquote-gland",
+      "slug": "associato-al-ciclo-di-vita-dei-clienti-hnwi-swissquote-gland",
       "slugByLocale": {
         "en": "hnwi-client-lifecycle-associate-swissquote-gland",
-        "it": "hnwi-client-lifecycle-associate-swissquote-gland",
-        "de": "hnwi-client-lifecycle-associate-swissquote-gland",
-        "fr": "hnwi-client-lifecycle-associate-swissquote-gland"
+        "it": "associato-al-ciclo-di-vita-dei-clienti-hnwi-swissquote-gland",
+        "de": "associate-fur-den-kundenlebenszyklus-von-hnwi-kunden-swissquote-gland",
+        "fr": "associee-du-cycle-de-vie-des-clients-de-l-initiative-swissquote-gland"
       },
       "company": "Swissquote",
       "companyKey": "swissquote",
@@ -2892,7 +2903,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T09:03:08.557Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:03:08.557Z"
+      "firstSeenAt": "2026-12-21T09:03:08.557Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hnwi-client-lifecycle-associate-swissquote-gland"
+        ],
+        "de": [
+          "hnwi-client-lifecycle-associate-swissquote-gland"
+        ],
+        "fr": [
+          "hnwi-client-lifecycle-associate-swissquote-gland"
+        ]
+      }
     },
     {
       "id": "swissquote-1273040065b3",

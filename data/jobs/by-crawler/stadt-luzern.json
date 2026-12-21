@@ -2593,12 +2593,12 @@
     },
     {
       "id": "stadt-luzern-a10e400debbb",
-      "slug": "praktikant-in-umweltschutz-80-stadt-luzern-luzern",
+      "slug": "tirocinante-in-tutela-ambientale-80-stadt-luzern-luzern",
       "slugByLocale": {
         "de": "praktikant-in-umweltschutz-80-stadt-luzern-luzern",
-        "it": "praktikant-in-umweltschutz-80-stadt-luzern-luzern",
-        "en": "praktikant-in-umweltschutz-80-stadt-luzern-luzern",
-        "fr": "praktikant-in-umweltschutz-80-stadt-luzern-luzern"
+        "it": "tirocinante-in-tutela-ambientale-80-stadt-luzern-luzern",
+        "en": "environmental-protection-intern-80-stadt-luzern-luzern",
+        "fr": "stagiaire-en-protection-de-l-environnement-80-stadt-luzern-luzern"
       },
       "company": "Stadt Luzern",
       "companyKey": "stadt-luzern",
@@ -2660,7 +2660,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:32:58.040Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:32:58.040Z"
+      "firstSeenAt": "2026-12-21T10:32:58.040Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-umweltschutz-80-stadt-luzern-luzern"
+        ],
+        "en": [
+          "praktikant-in-umweltschutz-80-stadt-luzern-luzern"
+        ],
+        "fr": [
+          "praktikant-in-umweltschutz-80-stadt-luzern-luzern"
+        ]
+      }
     }
   ]
 }

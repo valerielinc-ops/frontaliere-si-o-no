@@ -4895,12 +4895,12 @@
     },
     {
       "id": "unibe-10d0b4527d30",
-      "slug": "devops-engineer-unibe-bern",
+      "slug": "devops-ingegnere-universitat-bern-bern",
       "slugByLocale": {
         "de": "devops-engineer-unibe-bern",
-        "it": "devops-engineer-unibe-bern",
+        "it": "devops-ingegnere-universitat-bern-bern",
         "en": "devops-engineer-unibe-bern",
-        "fr": "devops-engineer-unibe-bern"
+        "fr": "devops-ingenieur-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -4963,15 +4963,23 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T12:45:33.081Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T12:45:33.081Z"
+      "firstSeenAt": "2026-12-21T12:45:33.081Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "devops-engineer-unibe-bern"
+        ],
+        "fr": [
+          "devops-engineer-unibe-bern"
+        ]
+      }
     },
     {
       "id": "unibe-24647256c75d",
-      "slug": "ingenieur-e-devops-unibe-bern",
+      "slug": "ingegnere-devops-universitat-bern-bern",
       "slugByLocale": {
         "fr": "ingenieur-e-devops-unibe-bern",
-        "it": "ingenieur-e-devops-unibe-bern",
-        "en": "ingenieur-e-devops-unibe-bern",
+        "it": "ingegnere-devops-universitat-bern-bern",
+        "en": "devops-engineer-universitat-bern-bern",
         "de": "ingenieur-e-devops-unibe-bern"
       },
       "company": "Universität Bern",
@@ -5034,7 +5042,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T12:45:33.073Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T12:45:33.073Z"
+      "firstSeenAt": "2026-12-21T12:45:33.073Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieur-e-devops-unibe-bern"
+        ],
+        "en": [
+          "ingenieur-e-devops-unibe-bern"
+        ]
+      }
     },
     {
       "id": "unibe-d4c50183341b",

@@ -3868,10 +3868,10 @@
     },
     {
       "id": "kispi-e44124fea750",
-      "slug": "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich",
+      "slug": "servizio-in-camera-dei-dipendenti-m-f-d-20-40-lavoro-serale-dalle-16-50-alle-20-00-universitats-kinderspital-zurich",
       "slugByLocale": {
         "de": "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich",
-        "it": "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich",
+        "it": "servizio-in-camera-dei-dipendenti-m-f-d-20-40-lavoro-serale-dalle-16-50-alle-20-00-universitats-kinderspital-zurich",
         "en": "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich",
         "fr": "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich"
       },
@@ -3921,7 +3921,8 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich"
+          "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich",
+          "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich"
         ]
       },
       "previousSlugs": [
@@ -3951,8 +3952,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-room-service-m-w-d-40-70-arbeitszeiten-06-50-14-30-und-16-20-20-30-keine",
         "it": "mitarbeiterin-room-service-m-w-d-40-70-arbeitszeiten-06-50-14-30-e-16-20-30-keine-zimmerstunden-universitats-kinderspital-zurich",
-        "en": "mitarbeiterin-room-service-m-w-d-40-70-arbeitszeiten-06-50-14-30-und-16-20-20-30-keine",
-        "fr": "mitarbeiterin-room-service-m-w-d-40-70-arbeitszeiten-06-50-14-30-und-16-20-20-30-keine"
+        "en": "employee-room-service-m-f-d-40-70-working-hours-06-50-14-30-and-16-20-20-30-no-room-hours-universitats-kinderspital",
+        "fr": "service-en-chambre-des-employes-h-f-d-40-70-heures-de-travail-06-50-14-30-et-16-20-20-30-pas-d-heures-de-chambre"
       },
       "company": "Universitäts-Kinderspital Zürich",
       "companyKey": "kispi",
@@ -4000,6 +4001,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-room-service-m-w-d-40-70-arbeitszeiten-06-50-14-30-und-16-20-20-30-keine"
+        ],
+        "en": [
+          "mitarbeiterin-room-service-m-w-d-40-70-arbeitszeiten-06-50-14-30-und-16-20-20-30-keine"
+        ],
+        "fr": [
           "mitarbeiterin-room-service-m-w-d-40-70-arbeitszeiten-06-50-14-30-und-16-20-20-30-keine"
         ]
       },

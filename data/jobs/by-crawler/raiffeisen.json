@@ -10940,12 +10940,12 @@
     },
     {
       "id": "raiffeisen-960642c909af",
-      "slug": "stv-leiter-kundenberatung-m-w-d-raiffeisen-oberentfelden",
+      "slug": "vice-responsabile-consulenza-clienti-m-f-d-raiffeisen-oberentfelden",
       "slugByLocale": {
         "de": "stv-leiter-kundenberatung-w-m-d-raiffeisen-oberentfelden",
-        "it": "stv-leiter-kundenberatung-m-w-d-raiffeisen-oberentfelden",
-        "en": "stv-leiter-kundenberatung-w-m-d-raiffeisen-oberentfelden",
-        "fr": "stv-leiter-kundenberatung-w-m-d-raiffeisen-oberentfelden"
+        "it": "vice-responsabile-consulenza-clienti-m-f-d-raiffeisen-oberentfelden",
+        "en": "deputy-head-of-customer-advisory-m-f-d-raiffeisen-oberentfelden",
+        "fr": "responsable-adjoint-e-du-conseil-a-la-clientele-h-f-d-raiffeisen-oberentfelden"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10993,11 +10993,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "stv-leiter-kundenberatung-w-m-d-raiffeisen-oberentfelden",
+          "stv-leiter-kundenberatung-m-w-d-raiffeisen-oberentfelden"
+        ],
+        "en": [
+          "stv-leiter-kundenberatung-w-m-d-raiffeisen-oberentfelden"
+        ],
+        "fr": [
           "stv-leiter-kundenberatung-w-m-d-raiffeisen-oberentfelden"
         ]
       },
       "previousSlugs": [
-        "stv-leiter-kundenberatung-w-m-d-raiffeisen-oberentfelden"
+        "stv-leiter-kundenberatung-w-m-d-raiffeisen-oberentfelden",
+        "stv-leiter-kundenberatung-m-w-d-raiffeisen-oberentfelden"
       ],
       "salaryMin": 119000,
       "salaryMax": 166000,
@@ -11019,12 +11027,12 @@
     },
     {
       "id": "raiffeisen-e22040eda6bb",
-      "slug": "senior-auditor-quantitatives-risikomanagement-w-m-d-raiffeisen-zurich",
+      "slug": "auditore-senior-gestione-del-rischio-quantitativa-m-f-d-raiffeisen-zurich",
       "slugByLocale": {
         "de": "senior-auditor-quantitatives-risikomanagement-w-m-d-raiffeisen-zurich",
-        "it": "senior-auditor-quantitatives-risikomanagement-w-m-d-raiffeisen-zurich",
-        "en": "senior-auditor-quantitatives-risikomanagement-w-m-d-raiffeisen-zurich",
-        "fr": "senior-auditor-quantitatives-risikomanagement-w-m-d-raiffeisen-zurich"
+        "it": "auditore-senior-gestione-del-rischio-quantitativa-m-f-d-raiffeisen-zurich",
+        "en": "senior-auditor-quantitative-risk-management-m-f-d-raiffeisen-zurich",
+        "fr": "auditeur-principal-gestion-quantitative-des-risques-h-f-d-raiffeisen-zurich"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11086,7 +11094,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:29:28.018Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:29:28.018Z"
+      "firstSeenAt": "2026-12-21T10:29:28.018Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-auditor-quantitatives-risikomanagement-w-m-d-raiffeisen-zurich"
+        ],
+        "en": [
+          "senior-auditor-quantitatives-risikomanagement-w-m-d-raiffeisen-zurich"
+        ],
+        "fr": [
+          "senior-auditor-quantitatives-risikomanagement-w-m-d-raiffeisen-zurich"
+        ]
+      }
     }
   ]
 }

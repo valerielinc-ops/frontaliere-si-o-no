@@ -739,10 +739,10 @@
     },
     {
       "id": "planzer-d7160eccdc8f",
-      "slug": "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon",
+      "slug": "it-requirement-ingegnere-business-analista-logistiksystem-m-w-d-planzer-dietikon",
       "slugByLocale": {
         "de": "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon",
-        "it": "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon",
+        "it": "it-requirement-ingegnere-business-analista-logistiksystem-m-w-d-planzer-dietikon",
         "en": "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon",
         "fr": "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon"
       },
@@ -807,7 +807,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-20T09:48:01.670Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-22T00:06:53.528Z"
+      "firstSeenAt": "2026-09-22T00:06:53.528Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-requirement-engineer-business-analyst-logistiksystem-m-w-d-planzer-dietikon"
+        ]
+      }
     },
     {
       "id": "planzer-fa89b410aea1",

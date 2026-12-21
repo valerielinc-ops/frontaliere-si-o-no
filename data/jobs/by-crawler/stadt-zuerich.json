@@ -29901,12 +29901,12 @@
     },
     {
       "id": "stadt-zuerich-1fb7e7b12a6d",
-      "slug": "spezialist-in-gis-80-100-stadt-zuerich-zurigo-52579",
+      "slug": "specialista-gis-80-100-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "spezialist-in-gis-80-100-stadt-zuerich-zurigo-52579",
-        "it": "spezialist-in-gis-80-100-stadt-zuerich-zurigo-52579",
-        "en": "spezialist-in-gis-80-100-stadt-zuerich-zurigo-52579",
-        "fr": "spezialist-in-gis-80-100-stadt-zuerich-zurigo-52579"
+        "it": "specialista-gis-80-100-stadt-zurich-zurich",
+        "en": "gis-specialist-80-100-stadt-zurich-zurich",
+        "fr": "specialiste-sig-80-100-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -29971,16 +29971,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T09:36:31.171Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:36:31.171Z"
+      "firstSeenAt": "2026-12-21T09:36:31.171Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-in-gis-80-100-stadt-zuerich-zurigo-52579"
+        ],
+        "en": [
+          "spezialist-in-gis-80-100-stadt-zuerich-zurigo-52579"
+        ],
+        "fr": [
+          "spezialist-in-gis-80-100-stadt-zuerich-zurigo-52579"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-614604fae7b3",
-      "slug": "mechaniker-in-mechatroniker-in-stadt-zuerich-zurigo-52576",
+      "slug": "meccanico-a-meccatronico-a-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "mechaniker-in-mechatroniker-in-stadt-zuerich-zurigo-52576",
-        "it": "mechaniker-in-mechatroniker-in-stadt-zuerich-zurigo-52576",
-        "en": "mechaniker-in-mechatroniker-in-stadt-zuerich-zurigo-52576",
-        "fr": "mechaniker-in-mechatroniker-in-stadt-zuerich-zurigo-52576"
+        "it": "meccanico-a-meccatronico-a-stadt-zurich-zurich",
+        "en": "mechanic-mechatronics-technician-stadt-zurich-zurich",
+        "fr": "mecanicien-ne-mecatronicien-ne-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -30045,16 +30056,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T09:36:31.171Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:36:31.171Z"
+      "firstSeenAt": "2026-12-21T09:36:31.171Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mechaniker-in-mechatroniker-in-stadt-zuerich-zurigo-52576"
+        ],
+        "en": [
+          "mechaniker-in-mechatroniker-in-stadt-zuerich-zurigo-52576"
+        ],
+        "fr": [
+          "mechaniker-in-mechatroniker-in-stadt-zuerich-zurigo-52576"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-cf99df13b150",
-      "slug": "portfoliomanager-in-baurechte-stadt-zurich-zurich",
+      "slug": "responsabile-di-portafoglio-dei-diritti-edificatori-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "portfoliomanager-in-baurechte-stadt-zuerich-zurigo-52619",
-        "it": "portfoliomanager-in-baurechte-stadt-zurich-zurich",
-        "en": "portfoliomanager-in-baurechte-stadt-zurich-zurich",
-        "fr": "portfoliomanager-in-baurechte-stadt-zurich-zurich"
+        "it": "responsabile-di-portafoglio-dei-diritti-edificatori-stadt-zurich-zurich",
+        "en": "portfolio-manager-building-rights-stadt-zurich-zurich",
+        "fr": "gestionnaire-de-portefeuille-de-droits-de-superficie-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -30105,11 +30127,19 @@
       "referenceNumber": "52619",
       "previousSlugsByLocale": {
         "it": [
-          "portfoliomanager-in-baurechte-stadt-zuerich-zurigo-52619"
+          "portfoliomanager-in-baurechte-stadt-zuerich-zurigo-52619",
+          "portfoliomanager-in-baurechte-stadt-zurich-zurich"
+        ],
+        "en": [
+          "portfoliomanager-in-baurechte-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "portfoliomanager-in-baurechte-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "portfoliomanager-in-baurechte-stadt-zuerich-zurigo-52619"
+        "portfoliomanager-in-baurechte-stadt-zuerich-zurigo-52619",
+        "portfoliomanager-in-baurechte-stadt-zurich-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -30135,8 +30165,8 @@
       "slugByLocale": {
         "de": "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt",
         "it": "junior-immobilienbewirtschafter-in-con-verantwortung-per-einzelne-liegenschaften-stadt-zurich",
-        "en": "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt",
-        "fr": "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt"
+        "en": "junior-property-manager-with-responsibility-for-individual-properties-stadt-zurich-zurich",
+        "fr": "gestionnaire-immobilier-ere-junior-avec-responsabilite-pour-certains-immeubles-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -30188,6 +30218,12 @@
       "previousSlugsByLocale": {
         "it": [
           "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt"
+        ],
+        "en": [
+          "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt"
+        ],
+        "fr": [
+          "junior-immobilienbewirtschafter-in-mit-verantwortung-fur-einzelne-liegenschaften-stadt"
         ]
       },
       "previousSlugs": [
@@ -30213,12 +30249,12 @@
     },
     {
       "id": "stadt-zuerich-02e622facf6a",
-      "slug": "reinigungsmitarbeiter-in-schule-letten-stadt-zurich-zurich",
+      "slug": "addetto-a-alle-pulizie-scuola-letten-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "reinigungsmitarbeiter-in-schule-letten-stadt-zuerich-zurigo-52670",
-        "it": "reinigungsmitarbeiter-in-schule-letten-stadt-zurich-zurich",
-        "en": "reinigungsmitarbeiter-in-schule-letten-stadt-zurich-zurich",
-        "fr": "reinigungsmitarbeiter-in-schule-letten-stadt-zurich-zurich"
+        "it": "addetto-a-alle-pulizie-scuola-letten-stadt-zurich-zurich",
+        "en": "cleaning-staff-member-letten-school-stadt-zurich-zurich",
+        "fr": "agent-de-nettoyage-ecole-letten-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -30269,11 +30305,19 @@
       "referenceNumber": "52670",
       "previousSlugsByLocale": {
         "it": [
-          "reinigungsmitarbeiter-in-schule-letten-stadt-zuerich-zurigo-52670"
+          "reinigungsmitarbeiter-in-schule-letten-stadt-zuerich-zurigo-52670",
+          "reinigungsmitarbeiter-in-schule-letten-stadt-zurich-zurich"
+        ],
+        "en": [
+          "reinigungsmitarbeiter-in-schule-letten-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "reinigungsmitarbeiter-in-schule-letten-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "reinigungsmitarbeiter-in-schule-letten-stadt-zuerich-zurigo-52670"
+        "reinigungsmitarbeiter-in-schule-letten-stadt-zuerich-zurigo-52670",
+        "reinigungsmitarbeiter-in-schule-letten-stadt-zurich-zurich"
       ],
       "salaryMin": 63000,
       "salaryMax": 116500,
@@ -30295,12 +30339,12 @@
     },
     {
       "id": "stadt-zuerich-da13e3d15fc5",
-      "slug": "projektleiter-in-entwasserungsplanung-80-stadt-zurich",
+      "slug": "responsabile-di-progetto-per-la-pianificazione-del-drenaggio-80-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "projektleiter-in-entwasserungsplanung-80-stadt-zuerich-zurigo-52673",
-        "it": "projektleiter-in-entwasserungsplanung-80-stadt-zurich",
-        "en": "projektleiter-in-entwasserungsplanung-80-stadt-zurich-zurich",
-        "fr": "projektleiter-in-entwasserungsplanung-80-stadt-zurich-zurich"
+        "it": "responsabile-di-progetto-per-la-pianificazione-del-drenaggio-80-stadt-zurich-zurich",
+        "en": "project-manager-drainage-planning-80-stadt-zurich-zurich",
+        "fr": "responsable-de-projet-en-planification-de-l-evacuation-des-eaux-80-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -30351,11 +30395,20 @@
       "referenceNumber": "52673",
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-entwasserungsplanung-80-stadt-zuerich-zurigo-52673"
+          "projektleiter-in-entwasserungsplanung-80-stadt-zuerich-zurigo-52673",
+          "projektleiter-in-entwasserungsplanung-80-stadt-zurich"
+        ],
+        "en": [
+          "projektleiter-in-entwasserungsplanung-80-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "projektleiter-in-entwasserungsplanung-80-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-entwasserungsplanung-80-stadt-zuerich-zurigo-52673"
+        "projektleiter-in-entwasserungsplanung-80-stadt-zuerich-zurigo-52673",
+        "projektleiter-in-entwasserungsplanung-80-stadt-zurich",
+        "projektleiter-in-entwasserungsplanung-80-stadt-zurich-zurich"
       ],
       "salaryMin": 66400,
       "salaryMax": 100800,
@@ -30377,12 +30430,12 @@
     },
     {
       "id": "stadt-zuerich-5bd1096776aa",
-      "slug": "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zurich",
+      "slug": "responsabile-di-progetto-per-la-riduzione-dell-inquinamento-atmosferico-contratto-a-tempo-determinato-di-1-anno-stadt",
       "slugByLocale": {
         "de": "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zuerich-zurigo-52668",
-        "it": "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zurich",
-        "en": "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zurich-zurich",
-        "fr": "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zurich-zurich"
+        "it": "responsabile-di-progetto-per-la-riduzione-dell-inquinamento-atmosferico-contratto-a-tempo-determinato-di-1-anno-stadt",
+        "en": "project-manager-air-pollution-control-fixed-term-for-1-year-stadt-zurich-zurich",
+        "fr": "responsable-de-projet-en-protection-de-l-air-poste-a-duree-determinee-d-un-an-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -30433,11 +30486,20 @@
       "referenceNumber": "52668",
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zuerich-zurigo-52668"
+          "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zuerich-zurigo-52668",
+          "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zurich"
+        ],
+        "en": [
+          "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zuerich-zurigo-52668"
+        "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zuerich-zurigo-52668",
+        "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zurich",
+        "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zurich-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,

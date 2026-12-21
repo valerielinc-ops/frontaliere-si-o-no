@@ -586,10 +586,10 @@
     },
     {
       "id": "svar-spitalverbund-ar-de7bdf599db1",
-      "slug": "teamleitung-intensivstation-m-w-d-svar-spitalverbund-ar-herisau",
+      "slug": "team-management-intensiva-unita-di-cura-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "teamleitung-intensivstation-m-w-d-svar-spitalverbund-ar-herisau",
-        "it": "teamleitung-intensivstation-m-w-d-svar-spitalverbund-ar-herisau",
+        "it": "team-management-intensiva-unita-di-cura-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "teamleitung-intensivstation-m-w-d-svar-spitalverbund-ar-herisau",
         "fr": "teamleitung-intensivstation-m-w-d-svar-spitalverbund-ar-herisau"
       },
@@ -654,16 +654,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:24:01.716Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:24:01.716Z"
+      "firstSeenAt": "2026-12-21T10:24:01.716Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-intensivstation-m-w-d-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-25baa45fc9fb",
-      "slug": "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau",
+      "slug": "esperto-a-diplomato-a-nds-in-cure-intensive-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau",
-        "it": "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau",
+        "it": "esperto-a-diplomato-a-nds-in-cure-intensive-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau",
-        "fr": "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau"
+        "fr": "expert-e-diplome-e-en-soins-intensifs-nds-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -726,16 +731,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:24:01.240Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:24:01.240Z"
+      "firstSeenAt": "2026-12-21T10:24:01.240Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau"
+        ],
+        "fr": [
+          "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-bf212da4d7b1",
-      "slug": "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar",
+      "slug": "esperto-a-diplomato-a-in-cure-d-emergenza-nds-con-funzione-aggiuntiva-nella-formazione-professionale-m-f-d-spitalverbund",
       "slugByLocale": {
         "de": "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar",
-        "it": "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar",
-        "en": "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar",
-        "fr": "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar"
+        "it": "esperto-a-diplomato-a-in-cure-d-emergenza-nds-con-funzione-aggiuntiva-nella-formazione-professionale-m-f-d-spitalverbund",
+        "en": "dipl-expert-expert-emergency-care-nds-with-additional-function-vocational-training-m-f-d-spitalverbund-appenzell",
+        "fr": "dipl-expert-expert-emergency-care-nds-avec-fonction-supplementaire-formation-professionnelle-h-f-d-spitalverbund"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -798,7 +811,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:24:00.818Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:24:00.818Z"
+      "firstSeenAt": "2026-12-21T10:24:00.818Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar"
+        ],
+        "en": [
+          "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar"
+        ],
+        "fr": [
+          "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-b4844a5f15fe",

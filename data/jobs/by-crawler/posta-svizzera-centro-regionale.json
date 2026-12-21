@@ -4025,7 +4025,8 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post"
+          "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a"
         ]
       },
       "previousSlugs": [
@@ -15909,12 +15910,12 @@
         "en": "Product Owner Digital Building",
         "fr": "Propriétaire du produit Bâtiment numérique"
       },
-      "slug": "product-owner-digital-building-post",
+      "slug": "proprietario-del-prodotto-digital-building-die-schweizerische-post-bern",
       "slugByLocale": {
         "de": "product-owner-digital-building-post",
-        "it": "product-owner-digital-building-post",
+        "it": "proprietario-del-prodotto-digital-building-die-schweizerische-post-bern",
         "en": "product-owner-digital-building-post",
-        "fr": "product-owner-digital-building-post"
+        "fr": "proprietaire-du-produit-batiment-numerique-die-schweizerische-post-bern"
       },
       "sourceLang": "de",
       "department": "",
@@ -15953,7 +15954,15 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T09:05:36.103Z"
+      "firstSeenAt": "2026-12-21T09:05:36.103Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-owner-digital-building-post"
+        ],
+        "fr": [
+          "product-owner-digital-building-post"
+        ]
+      }
     },
     {
       "url": "https://job.post.ch/default/job/Servicetechnikerin-Geb%C3%A4udetechnik/75327-de_DE",

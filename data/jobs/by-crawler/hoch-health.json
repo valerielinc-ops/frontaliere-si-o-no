@@ -16236,12 +16236,12 @@
     },
     {
       "id": "hoch-health-8ac399960b06",
-      "slug": "gruppenleiter-in-80-100-hoch-health-st-gallen",
+      "slug": "responsabile-di-gruppo-80-100-hoch-health-ostschweiz-st-gallen",
       "slugByLocale": {
         "de": "gruppenleiter-in-80-100-hoch-health-st-gallen",
-        "it": "gruppenleiter-in-80-100-hoch-health-st-gallen",
-        "en": "gruppenleiter-in-80-100-hoch-health-st-gallen",
-        "fr": "gruppenleiter-in-80-100-hoch-health-st-gallen"
+        "it": "responsabile-di-gruppo-80-100-hoch-health-ostschweiz-st-gallen",
+        "en": "group-leader-80-100-hoch-health-ostschweiz-st-gallen",
+        "fr": "responsable-de-groupe-80-100-hoch-health-ostschweiz-st-gallen"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -16303,7 +16303,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:09:44.663Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:09:44.663Z"
+      "firstSeenAt": "2026-12-21T09:09:44.663Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gruppenleiter-in-80-100-hoch-health-st-gallen"
+        ],
+        "en": [
+          "gruppenleiter-in-80-100-hoch-health-st-gallen"
+        ],
+        "fr": [
+          "gruppenleiter-in-80-100-hoch-health-st-gallen"
+        ]
+      }
     },
     {
       "id": "hoch-health-2e52350b6e7a",
@@ -16311,8 +16322,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-eintrittsmanagement-80-100-hoch-health-uznach",
         "it": "collaboratore-trice-eintrittsmanagement-80-100-hoch-health-ostschweiz-uznach",
-        "en": "mitarbeiter-in-eintrittsmanagement-80-100-hoch-health-uznach",
-        "fr": "mitarbeiter-in-eintrittsmanagement-80-100-hoch-health-uznach"
+        "en": "admissions-management-employee-80-100-hoch-health-ostschweiz-uznach",
+        "fr": "collaborateur-trice-a-la-gestion-des-admissions-80-100-hoch-health-ostschweiz-uznach"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -16359,6 +16370,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-eintrittsmanagement-80-100-hoch-health-uznach"
+        ],
+        "en": [
+          "mitarbeiter-in-eintrittsmanagement-80-100-hoch-health-uznach"
+        ],
+        "fr": [
           "mitarbeiter-in-eintrittsmanagement-80-100-hoch-health-uznach"
         ]
       },

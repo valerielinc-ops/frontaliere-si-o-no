@@ -91,10 +91,10 @@
     },
     {
       "id": "patek-philippe-2daf4ab828fd",
-      "slug": "charge-d-industrialisation-vie-serie-h-f-patek-philippe-saint-imier",
+      "slug": "responsabile-per-industrializzazione-life-series-m-f-patek-philippe-saint-imier",
       "slugByLocale": {
         "fr": "charge-d-industrialisation-vie-serie-h-f-patek-philippe-saint-imier",
-        "it": "charge-d-industrialisation-vie-serie-h-f-patek-philippe-saint-imier",
+        "it": "responsabile-per-industrializzazione-life-series-m-f-patek-philippe-saint-imier",
         "en": "charge-d-industrialisation-vie-serie-h-f-patek-philippe-saint-imier",
         "de": "charge-d-industrialisation-vie-serie-h-f-patek-philippe-saint-imier"
       },
@@ -159,14 +159,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T09:45:13.911Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-26T21:45:29.549Z"
+      "firstSeenAt": "2026-10-26T21:45:29.549Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-d-industrialisation-vie-serie-h-f-patek-philippe-saint-imier"
+        ]
+      }
     },
     {
       "id": "patek-philippe-d8db92b70b86",
-      "slug": "charge-de-process-vie-serie-h-f-patek-philippe-saint-imier",
+      "slug": "gestione-della-vita-di-processo-m-f-series-patek-philippe-saint-imier",
       "slugByLocale": {
         "fr": "charge-de-process-vie-serie-h-f-patek-philippe-saint-imier",
-        "it": "charge-de-process-vie-serie-h-f-patek-philippe-saint-imier",
+        "it": "gestione-della-vita-di-processo-m-f-series-patek-philippe-saint-imier",
         "en": "charge-de-process-vie-serie-h-f-patek-philippe-saint-imier",
         "de": "charge-de-process-vie-serie-h-f-patek-philippe-saint-imier"
       },
@@ -231,7 +236,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T09:45:13.547Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-26T21:45:30.096Z"
+      "firstSeenAt": "2026-10-26T21:45:30.096Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-de-process-vie-serie-h-f-patek-philippe-saint-imier"
+        ]
+      }
     },
     {
       "id": "patek-philippe-130a850567bf",
@@ -835,10 +845,10 @@
     },
     {
       "id": "patek-philippe-e877682411f0",
-      "slug": "horloger-complications-h-f-patek-philippe-plan-les-ouates",
+      "slug": "complicazioni-di-orologio-m-f-patek-philippe-plan-les-ouates",
       "slugByLocale": {
         "fr": "horloger-complications-h-f-patek-philippe-plan-les-ouates",
-        "it": "horloger-complications-h-f-patek-philippe-plan-les-ouates",
+        "it": "complicazioni-di-orologio-m-f-patek-philippe-plan-les-ouates",
         "en": "horloger-complications-h-f-patek-philippe-plan-les-ouates",
         "de": "horloger-complications-h-f-patek-philippe-plan-les-ouates"
       },
@@ -903,7 +913,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T09:45:10.604Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-11T21:16:35.928Z"
+      "firstSeenAt": "2026-11-11T21:16:35.928Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "horloger-complications-h-f-patek-philippe-plan-les-ouates"
+        ]
+      }
     },
     {
       "id": "patek-philippe-89ee1f77d199",

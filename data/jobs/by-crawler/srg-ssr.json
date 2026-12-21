@@ -4066,12 +4066,12 @@
     },
     {
       "id": "srg-ssr-7d1b3cff7112",
-      "slug": "praktikant-in-channelmanagement-video-srf-srg-ssr-zurich",
+      "slug": "stagista-in-gestione-dei-canali-video-srf-srg-ssr-zurich",
       "slugByLocale": {
         "de": "praktikant-in-channelmanagement-video-srf-srg-ssr-zurich",
-        "it": "praktikant-in-channelmanagement-video-srf-srg-ssr-zurich",
-        "en": "praktikant-in-channelmanagement-video-srf-srg-ssr-zurich",
-        "fr": "praktikant-in-channelmanagement-video-srf-srg-ssr-zurich"
+        "it": "stagista-in-gestione-dei-canali-video-srf-srg-ssr-zurich",
+        "en": "intern-channel-management-video-srf-srg-ssr-zurich",
+        "fr": "stagiaire-en-gestion-de-chaine-video-srf-srg-ssr-zurich"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -4150,7 +4150,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T09:45:22.549Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:45:22.549Z"
+      "firstSeenAt": "2026-12-21T09:45:22.549Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-channelmanagement-video-srf-srg-ssr-zurich"
+        ],
+        "en": [
+          "praktikant-in-channelmanagement-video-srf-srg-ssr-zurich"
+        ],
+        "fr": [
+          "praktikant-in-channelmanagement-video-srf-srg-ssr-zurich"
+        ]
+      }
     },
     {
       "id": "srg-ssr-78bed7e9618e",

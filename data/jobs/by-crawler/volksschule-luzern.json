@@ -2912,12 +2912,12 @@
     },
     {
       "id": "volksschule-luzern-0eb4441203dc",
-      "slug": "forderlehrperson-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern-luzern",
+      "slug": "istruttore-di-sviluppo-ciclo-2-scuola-fluhmuhle-volksschule-stadt-luzern-luzern",
       "slugByLocale": {
         "de": "forderlehrperson-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern-luzern",
-        "it": "forderlehrperson-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern-luzern",
-        "en": "forderlehrperson-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern-luzern",
-        "fr": "forderlehrperson-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern-luzern"
+        "it": "istruttore-di-sviluppo-ciclo-2-scuola-fluhmuhle-volksschule-stadt-luzern-luzern",
+        "en": "development-instructor-cycle-2-schoolhouse-fluhmuhle-volksschule-stadt-luzern-luzern",
+        "fr": "instructeur-de-developpement-cycle-2-ecole-fluhmuhle-volksschule-stadt-luzern-luzern"
       },
       "company": "Volksschule Stadt Luzern",
       "companyKey": "volksschule-luzern",
@@ -2980,16 +2980,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:04:40.299Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:04:40.299Z"
+      "firstSeenAt": "2026-12-21T10:04:40.299Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "forderlehrperson-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern-luzern"
+        ],
+        "en": [
+          "forderlehrperson-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern-luzern"
+        ],
+        "fr": [
+          "forderlehrperson-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern-luzern"
+        ]
+      }
     },
     {
       "id": "volksschule-luzern-17d44b4b29ba",
-      "slug": "unterrichtsleitung-erweiterte-schulleitung-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern",
+      "slug": "gestione-didattica-gestione-scolastica-estesa-ciclo-2-scuola-fluhmuhle-volksschule-stadt-luzern-luzern",
       "slugByLocale": {
         "de": "unterrichtsleitung-erweiterte-schulleitung-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern",
-        "it": "unterrichtsleitung-erweiterte-schulleitung-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern",
-        "en": "unterrichtsleitung-erweiterte-schulleitung-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern",
-        "fr": "unterrichtsleitung-erweiterte-schulleitung-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern"
+        "it": "gestione-didattica-gestione-scolastica-estesa-ciclo-2-scuola-fluhmuhle-volksschule-stadt-luzern-luzern",
+        "en": "teaching-management-extended-school-management-cycle-2-schoolhouse-fluhmuhle-volksschule-stadt-luzern-luzern",
+        "fr": "gestion-de-l-enseignement-gestion-de-l-ecole-elargie-cycle-2-ecole-fluhmuhle-volksschule-stadt-luzern-luzern"
       },
       "company": "Volksschule Stadt Luzern",
       "companyKey": "volksschule-luzern",
@@ -3052,7 +3063,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:04:40.282Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:04:40.282Z"
+      "firstSeenAt": "2026-12-21T10:04:40.282Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "unterrichtsleitung-erweiterte-schulleitung-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern"
+        ],
+        "en": [
+          "unterrichtsleitung-erweiterte-schulleitung-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern"
+        ],
+        "fr": [
+          "unterrichtsleitung-erweiterte-schulleitung-zyklus-2-schulhaus-fluhmuhle-volksschule-luzern"
+        ]
+      }
     },
     {
       "id": "volksschule-luzern-97b6fce7f407",

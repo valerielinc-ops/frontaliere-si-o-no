@@ -377,12 +377,12 @@
     },
     {
       "id": "adullam-543a542e8086",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-hf-fh-im-nachtdienst-adullam-stiftung-basel-und-riehen",
+      "slug": "dipl-specialista-infermieristica-specialista-in-allattamento-hf-fh-in-servizio-notturno-adullam-stiftung-basel-und",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-hf-fh-im-nachtdienst-adullam-basel-und-riehen",
-        "it": "dipl-pflegefachfrau-pflegefachmann-hf-fh-im-nachtdienst-adullam-stiftung-basel-und-riehen",
-        "en": "dipl-pflegefachfrau-pflegefachmann-hf-fh-im-nachtdienst-adullam-basel-und-riehen",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-hf-fh-im-nachtdienst-adullam-basel-und-riehen"
+        "it": "dipl-specialista-infermieristica-specialista-in-allattamento-hf-fh-in-servizio-notturno-adullam-stiftung-basel-und",
+        "en": "dipl-nursing-specialist-nursing-specialist-hf-fh-on-night-duty-adullam-stiftung-basel-und-riehen",
+        "fr": "dipl-specialiste-des-soins-infirmiers-specialiste-des-soins-infirmiers-hf-fh-en-service-de-nuit-adullam-stiftung-basel"
       },
       "company": "Adullam-Stiftung",
       "companyKey": "adullam",
@@ -434,11 +434,19 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-im-nachtdienst-adullam-basel-und-riehen",
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-im-nachtdienst-adullam-stiftung-basel-und-riehen"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-im-nachtdienst-adullam-basel-und-riehen"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-pflegefachmann-hf-fh-im-nachtdienst-adullam-basel-und-riehen"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-hf-fh-im-nachtdienst-adullam-basel-und-riehen"
+        "dipl-pflegefachfrau-pflegefachmann-hf-fh-im-nachtdienst-adullam-basel-und-riehen",
+        "dipl-pflegefachfrau-pflegefachmann-hf-fh-im-nachtdienst-adullam-stiftung-basel-und-riehen"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,

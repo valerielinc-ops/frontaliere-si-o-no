@@ -2353,10 +2353,10 @@
     },
     {
       "id": "stadt-bern-0fa05353275a",
-      "slug": "kinder-amp-jugendbetreuer-in-stadt-bern-bern",
+      "slug": "educatore-educatrice-per-bambini-e-giovani-stadt-bern-bern",
       "slugByLocale": {
         "de": "kinder-amp-jugendbetreuer-in-stadt-bern-bern",
-        "it": "kinder-amp-jugendbetreuer-in-stadt-bern-bern",
+        "it": "educatore-educatrice-per-bambini-e-giovani-stadt-bern-bern",
         "en": "kinder-amp-jugendbetreuer-in-stadt-bern-bern",
         "fr": "kinder-amp-jugendbetreuer-in-stadt-bern-bern"
       },
@@ -2420,16 +2420,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-05T10:32:01.114Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T21:19:36.498Z"
+      "firstSeenAt": "2026-11-06T21:19:36.498Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kinder-amp-jugendbetreuer-in-stadt-bern-bern"
+        ]
+      }
     },
     {
       "id": "stadt-bern-799a036dd5e8",
-      "slug": "projektleiter-in-verkehrsplanung-stadt-bern",
+      "slug": "responsabile-di-progetto-pianificazione-dei-trasporti-stadt-bern-bern",
       "slugByLocale": {
         "de": "projektleiter-in-verkehrsplanung-stadt-bern-bern",
-        "it": "projektleiter-in-verkehrsplanung-stadt-bern",
-        "en": "projektleiter-in-verkehrsplanung-stadt-bern-bern",
-        "fr": "projektleiter-in-verkehrsplanung-stadt-bern-bern"
+        "it": "responsabile-di-progetto-pianificazione-dei-trasporti-stadt-bern-bern",
+        "en": "project-manager-transport-planning-stadt-bern-bern",
+        "fr": "chef-fe-de-projet-en-planification-des-transports-stadt-bern-bern"
       },
       "company": "Stadt Bern",
       "companyKey": "stadt-bern",
@@ -2477,11 +2482,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-verkehrsplanung-stadt-bern-bern",
+          "projektleiter-in-verkehrsplanung-stadt-bern"
+        ],
+        "en": [
+          "projektleiter-in-verkehrsplanung-stadt-bern-bern"
+        ],
+        "fr": [
           "projektleiter-in-verkehrsplanung-stadt-bern-bern"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-verkehrsplanung-stadt-bern-bern"
+        "projektleiter-in-verkehrsplanung-stadt-bern-bern",
+        "projektleiter-in-verkehrsplanung-stadt-bern"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
