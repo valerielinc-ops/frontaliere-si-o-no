@@ -8,6 +8,7 @@ import {
   buildFastLaneHubVisibleJobIdsByLocale,
   buildFastPublishStateRecords,
   checkJobPageContracts,
+  estimateFastBatchPages,
   fastShardOriginUrl,
   prepareSitemapUpdates,
   previousJobSitemapEntriesToRemove,
@@ -129,6 +130,7 @@ describe('fast publisher isolated renderer dist', () => {
       company: 'Fast Publisher Runtime Example AG',
       companyKey: 'fast-publisher-runtime-example',
       canton: 'ZH',
+      category: 'admin',
       location: 'Zürich',
       addressLocality: 'Zürich',
       postalCode: '8001',
@@ -225,8 +227,10 @@ describe('fast publisher isolated renderer dist', () => {
       return readFileSync(filePath, options as BufferEncoding);
     });
 
+    const retryHubs = [{ path: '/cerca-lavoro-ticino/', canton: 'TI', locale: 'it' }] as const;
     const renderer = jobRenderer.jobsSeoPagesPlugin(root, {
       activeJobIds: batchIds,
+      fastLaneRetryHubs: retryHubs,
       fastLaneVisibleJobIdsByLocale,
       fastLaneDistDir: distDir,
       fastLane: true,
@@ -242,6 +246,19 @@ describe('fast publisher isolated renderer dist', () => {
     expect(fullBuildSitemapLocs).not.toBeNull();
     const receipt = JSON.parse(fs.readFileSync(receiptFile, 'utf8'));
     await checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs);
+    const estimatedPages = estimateFastBatchPages(
+      [{ id: job.id, job }],
+      (id: string) => expectedPagePlan.pagesById.get(id).length,
+      (jobs: (typeof job)[]) => jobRenderer.planFastLaneHubUpdates(jobs, retryHubs),
+    );
+    expect(estimatedPages).toBe(receipt.pages.length + receipt.hubUpdates.length);
+    expect(receipt.hubUpdates).toContainEqual(expect.objectContaining(retryHubs[0]));
+    if (!pendingGerman) {
+      expect(signals.getEmittedJobCategoryHubLocs()).toContain(
+        'https://frontaliereticino.ch/cerca-lavoro-zurigo/categoria-amministrazione/',
+      );
+    }
+
 
     if (!pendingGerman) {
       // Feed the rendered dry-run sample through the production publishing order.

@@ -26,6 +26,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import type { Plugin } from 'vite';
+import { countHtmlBodyWords, MIN_INDEXABLE_WORDS } from '../../build-plugins/constants';
 import { faqHubPlugin, __renderFaqEntryPageForTest } from '../../build-plugins/faqHubPlugin';
 import {
   ALL_FAQ_HUB,
@@ -201,13 +202,24 @@ describe('FAQ hub (AE-5) — new fisco entries link internally per-locale (#3653
   });
 });
 
+describe('FAQ fiscal annual coverage', () => {
+  it('keeps both 2027 tax answers eligible in all four locales', () => {
+    for (const id of ['fisco-imposta-fonte-ticino-2027', 'fisco-imposta-fonte-aliquote-ticino']) {
+      const entry = ALL_FAQ_HUB.find((candidate) => candidate.id === id)!;
+      for (const locale of FAQ_HUB_LOCALES) {
+        expect(countHtmlBodyWords(entry.answer[locale]), `${id} ${locale}`).toBeGreaterThanOrEqual(MIN_INDEXABLE_WORDS);
+      }
+    }
+  });
+});
+
 describe('FAQ hub — audit title lengths', () => {
   it('keeps the reported Italian FAQ titles concise without changing their questions', () => {
     const targets = [
       ['diritti-cassa-integrazione-rht', 'RHT e frontalieri: cassa integrazione'],
       ['diritti-disoccupazione-naspi-frontaliere', 'NASpI per frontalieri licenziati'],
       ['fisco-credito-imposta-80-percento', 'Credito d’imposta: tasse svizzere'],
-      ['fisco-imposta-fonte-aliquote-ticino', 'Aliquote imposta fonte Ticino 2026'],
+      ['fisco-imposta-fonte-aliquote-ticino', 'Aliquote alla fonte Ticino: come scegliere la tabella'],
       ['permessi-residenza-aire-italia', 'Permesso G e iscrizione AIRE'],
       ['vita-quotidiana-parcheggio-multa-circolazione', 'Multe svizzere: pagare dall’Italia'],
     ] as const;

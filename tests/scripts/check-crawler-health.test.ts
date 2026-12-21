@@ -2006,3 +2006,49 @@ describe('codice che ha prodotto l osservazione (`codeCommit`)', () => {
     expect(without).not.toMatch(/[0-9a-f]{40}/);
   });
 });
+
+describe('consecutive zero-job extraction failures', () => {
+  const failure = {
+    slug: 'fixture-crawler',
+    freshnessAt: new Date(NOW_MS - 60_000).toISOString(),
+    jobCount: 0,
+    parsed: 0,
+    earlyExit: true,
+    abortKind: 'source-extraction-failed',
+  };
+  const evaluate = (previous: Parameters<typeof nextCrawlerState>[0], observation: object) =>
+    nextCrawlerState(previous, { ...failure, ...observation }, NOW_ISO, NOW_MS);
+
+  it('counts distinct runs, including an early exit with no reported abort kind', () => {
+    const first = evaluate(undefined, {});
+    expect(first.status).toBe('warming_up');
+    const duplicate = evaluate(first.state, {});
+    expect(duplicate.state.consecutiveExtractionFailures).toBe(1);
+    expect(duplicate.status).not.toBe('broken');
+
+    const next = evaluate(duplicate.state, { freshnessAt: NOW_ISO, abortKind: null });
+    expect(next.status).toBe('broken');
+    expect(next.reason).toContain('extraction-failed-consecutive');
+  });
+
+  it('uses a predecessor published between monitor ticks', () => {
+    const next = evaluate(undefined, { previousSummaryExtractionFailed: true });
+    expect(next.status).toBe('broken');
+    expect(next.state.consecutiveExtractionFailures).toBe(2);
+  });
+
+  it('resets on a declared empty source and requires two more failures', () => {
+    const first = evaluate(undefined, {});
+    const empty = evaluate(first.state, {
+      freshnessAt: NOW_ISO,
+      earlyExit: false,
+      abortKind: null,
+      authoritativeEmpty: true,
+    });
+    expect(empty.status).toBe('healthy');
+    expect(empty.state.consecutiveExtractionFailures).toBeUndefined();
+    const next = evaluate(empty.state, { freshnessAt: new Date(NOW_MS + 1000).toISOString() });
+    expect(next.state.consecutiveExtractionFailures).toBe(1);
+    expect(next.status).not.toBe('broken');
+  });
+});

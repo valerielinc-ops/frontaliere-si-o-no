@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { expect, it, vi } from 'vitest';
+import { prospectivePlatformFetch } from '../scripts/lib/prospective-platform-fetch.mjs';
 import { fetchProspectiveTenantJobs } from '../scripts/update-prospective-tenant-jobs.mjs';
 
 it('resolves an official locality and excludes ambiguous or missing workplaces', async () => {
@@ -36,7 +37,8 @@ it('resolves an official locality and excludes ambiguous or missing workplaces',
     };
     return new Response(`<main><h1>${title}</h1><p>${description}</p></main><script type="application/ld+json">${JSON.stringify(posting)}</script>`);
   });
-  const jobs = await fetchProspectiveTenantJobs('prospective-kanton-schwyz', { fetchImpl: request });
+  let now = Date.now();
+  const jobs = await fetchProspectiveTenantJobs('prospective-kanton-schwyz', { transport: prospectivePlatformFetch(request, { now: () => now, wait: async (ms) => { now += ms; } }) });
   expect(jobs).toHaveLength(12);
   expect(jobs.locationExclusions).toEqual({ count: 3, reasons: { 'location-unverifiable': 2, 'location-missing': 1 } });
   expect(jobs.map((job: { addressLocality: string }) => job.addressLocality)).toEqual(['Ibach', ...Array(11).fill('Freienbach')]);

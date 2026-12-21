@@ -2,7 +2,7 @@
  * The consistency pin that makes `tests/blog-slugs-sitemap-sync.test.ts` a gate
  * on real divergence instead of a race detector (issue #5298).
  *
- * That gate compares the slug registry against the committed sitemaps. Both are
+ * That gate compares the slug registry against the committed sitemaps. Both were
  * written by ONE run of `sync-articles-sitemaps.yml`, but from two sources with
  * different freshness — `pull-articles-corpus.mjs` cloned the corpus repo's
  * branch tip, `pull-articles-api.mjs` fetches the API built from an earlier
@@ -12,7 +12,7 @@
  * had been withdrawn upstream but was still in the published surface.
  *
  * The invariant this file defends: the two artifacts describe the SAME corpus
- * commit, or neither is written. Three properties, tested at the level each one
+ * commit, or neither is written. Two properties, tested at the level each one
  * actually lives at:
  *
  *   1. the decision itself (`pinVerdict`) — pure, so tested as a unit;
@@ -20,9 +20,6 @@
  *      SKIPPING when it cannot — tested by running the real script against a
  *      throwaway git remote, because "which commit got checked out" is not a
  *      value the script returns, it is what it did;
- *   3. the workflow refusing to commit either half after a skip — tested by
- *      reading the YAML, since a dropped `if:` is exactly the edit that would
- *      silently restore the half-committed state.
  *
  * Not covered here, deliberately: the happy path all the way to a mirrored tree.
  * It needs a fixture above `MIN_BODY_FILES` (5000) plus parseable registries and
@@ -36,7 +33,6 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse as parseYaml } from 'yaml';
 
 import {
   COMMIT_RE,
@@ -49,7 +45,6 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CORPUS_SCRIPT = path.join(ROOT, 'scripts', 'pull-articles-corpus.mjs');
 const CHUNKER_SCRIPT = path.join(ROOT, 'scripts', 'lib', 'blog-article-registry-chunker.mjs');
 const API_SCRIPT = path.join(ROOT, 'scripts', 'pull-articles-api.mjs');
-const WORKFLOW = path.join(ROOT, '.github', 'workflows', 'sync-articles-sitemaps.yml');
 
 const SHA_A = 'a'.repeat(40);
 const SHA_B = 'b'.repeat(40);
@@ -466,150 +461,3 @@ describe('pull-articles-api: refuses to write sitemaps the registry will not mat
 // ─────────────────────────────────────────────────────────────────────────────
 // 3. The workflow, which is where a half-commit would actually happen
 // ─────────────────────────────────────────────────────────────────────────────
-
-describe('sync-articles-sitemaps.yml: a skip stops the whole run, not just one step', () => {
-  const steps = (() => {
-    const doc = parseYaml(fs.readFileSync(WORKFLOW, 'utf-8')) as {
-      permissions: Record<string, string>;
-      jobs: { sync: { steps: Array<{ name?: string; id?: string; if?: string; run?: string }> } };
-    };
-    return doc;
-  })();
-
-  const byName = (fragment: string) =>
-    steps.jobs.sync.steps.find((s) => s.name?.includes(fragment));
-
-  it('bounds every generated article registry after the mirror and snapshot replay', () => {
-    const script = fs.readFileSync(CORPUS_SCRIPT, 'utf-8');
-    const chunker = fs.readFileSync(CHUNKER_SCRIPT, 'utf-8');
-    expect(script).toContain(
-      "ARTICLE_REGISTRY_CHUNK_CONFIGS,\n  chunkArticleRegistry,\n} from './lib/blog-article-registry-chunker.mjs';",
-    );
-    expect(script).toContain('ARTICLE_REGISTRY_CHUNK_CONFIGS.map((config) =>');
-    expect(chunker).toContain("declarationName: 'RAW_ARTICLES'");
-    expect(chunker).toContain("declarationName: 'RAW_SWISS_ARTICLES'");
-    const mirrorIndex = script.indexOf('mirrorTree(src, DEST');
-    const chunkIndex = script.indexOf('for (const { file, chunkCount } of splitArticleRegistries())');
-    const publishIndex = script.indexOf("publishPin(TARGET, { tag: 'pull-articles-corpus' });");
-    expect(mirrorIndex).toBeGreaterThanOrEqual(0);
-    expect(chunkIndex).toBeGreaterThan(mirrorIndex);
-    expect(publishIndex).toBeGreaterThan(chunkIndex);
-  });
-
-  it('treats only corpus-generated image-credit files as count-only churn', () => {
-    const script = fs.readFileSync(CORPUS_SCRIPT, 'utf-8');
-    expect(script).toContain('isPreservedTreePath,');
-    const countIndex = script.indexOf('const churnOnlyDestinationFiles = destinationOnlyPaths');
-    const shrinkIndex = script.indexOf('if (comparableDstN > 0 && srcN < comparableDstN)');
-    const mirrorIndex = script.indexOf('mirrorTree(src, DEST');
-    expect(countIndex).toBeGreaterThanOrEqual(0);
-    expect(shrinkIndex).toBeGreaterThan(countIndex);
-    expect(mirrorIndex).toBeGreaterThan(shrinkIndex);
-    // The allowlist itself lives in the tested corpus helper; keeping the
-    // consumer dependent on that helper prevents a broad file-count exemption.
-    expect(fs.readFileSync(
-      path.join(ROOT, 'scripts', 'lib', 'corpus-local-preserve.mjs'),
-      'utf-8',
-    )).toContain("'image-credits/'");
-    expect(script).toContain('preserve: (rel) => isPreservedTreePath(rel, churnOnlyDestinationFiles)');
-  });
-
-  it('runs both pinned pulls through the bounded whole-pair retry wrapper', () => {
-    const surface = byName('Pull the article corpus and published HTTP surface');
-    expect(surface?.id).toBe('pull-article-surface');
-    expect(surface?.run).toBe('node scripts/ci/pull-articles-surface.mjs');
-    const wrapper = fs.readFileSync(path.join(ROOT, 'scripts', 'ci', 'pull-articles-surface.mjs'), 'utf-8');
-    expect(wrapper).toContain("runPull('pull-articles-corpus.mjs'");
-    expect(wrapper).toContain("runPull('pull-articles-api.mjs'");
-    expect(wrapper).toContain("retryableSnapshot: outputs['retryable-snapshot'] === 'true'");
-    expect(wrapper).toContain("reason: outputs['retry-reason'] || outputs['skip-reason']");
-    expect(wrapper).toContain('retryArticleSyncPair');
-    expect(fs.readFileSync(path.join(ROOT, 'scripts', 'lib', 'articles-sync-retry.mjs'), 'utf-8'))
-      .toContain('MAX_ARTICLE_SYNC_ATTEMPTS = 3');
-  });
-
-  it('gates every writing step on the same decision', () => {
-    // The commit is the half-state; the convergence check would then report a
-    // divergence the run itself created. Both must stand down together.
-    for (const name of ['Commit if changed', 'Verify registry ↔ sitemap convergence']) {
-      expect(byName(name)?.if, `${name} must be gated`).toContain(
-        "steps.gate.outputs.skipped != 'true'",
-      );
-    }
-  });
-
-  it('escalates a run of skips instead of trusting a green log', () => {
-    const escalate = byName('Escalate a sync that keeps being skipped');
-    expect(escalate?.if).toContain("steps.gate.outputs.skipped == 'true'");
-    // The threshold is the whole point of the step: one skip self-heals, three
-    // in a row means the mirror is stuck. Pinned here so it cannot drift to the
-    // library default without someone re-reading why 3 was chosen.
-    expect(escalate?.run).toContain('--consecutive-gate 3');
-    expect(escalate?.run).toContain('--gate-window-hours 36');
-    // Opening it needs the scope; `contents: write` alone fails silently.
-    expect(steps.permissions.issues).toBe('write');
-  });
-
-  it('closes the escalation when a sync succeeds, so "consecutive" means consecutive', () => {
-    const resolve = byName('Clear the skip escalation');
-    expect(resolve?.if).toContain("steps.gate.outputs.skipped != 'true'");
-    expect(resolve?.run).toContain('--resolve');
-    // Same stable title on both sides or the counter never resets and the issue
-    // never closes.
-    const title = 'Article sync skipped: corpus mirror behind the published API';
-    expect(byName('Escalate a sync that keeps being skipped')?.run).toContain(title);
-    expect(resolve?.run).toContain(title);
-  });
-
-  it('never delivers one half of the sync without the other', () => {
-    // #5298: the sitemaps must be built against the registry that travels with
-    // them. The corpus pull and the API pull are two halves of one snapshot;
-    // whichever path publishes them must carry both.
-    //
-    // This used to pin the exact text of a `--regenerate-cmd` flag. #10721
-    // replaced the direct push (and its rebase-and-regenerate retry) with a PR
-    // on a stable branch, the flag disappeared, and the pin went red for a
-    // change that kept the invariant. So the invariant is asserted on the
-    // structure of the step, for either delivery path:
-    const run = byName('Commit if changed')?.run ?? '';
-    expect(run, 'the commit step must exist and run a script').not.toBe('');
-
-    //  - a retry that regenerates after a rebase conflict discards the corpus
-    //    half too (the helper hard-resets to origin/main), so it replays BOTH
-    //    pulls, corpus first;
-    const regenerate = [...run.matchAll(/--regenerate-cmd\s+"([^"]*)"/g)].map((m) => m[1]);
-    for (const cmd of regenerate) {
-      const corpus = cmd.indexOf('scripts/pull-articles-corpus.mjs');
-      const api = cmd.indexOf('scripts/pull-articles-api.mjs');
-      expect(corpus, `regenerate without the corpus pull: ${cmd}`).toBeGreaterThanOrEqual(0);
-      expect(api, `regenerate without the API pull: ${cmd}`).toBeGreaterThan(corpus);
-    }
-
-    //  - a PR delivery publishes the working tree of this run, where both
-    //    pulls already ran, so one publisher call carries both halves.
-    //    Shell comments are not calls: a comment naming the script must not
-    //    count as a second publisher.
-    const publisherCalls = run
-      .split('\n')
-      .filter((line) => !line.trim().startsWith('#') && line.includes('scripts/lib/open-data-refresh-pr.sh'));
-    expect(
-      regenerate.length + publisherCalls.length,
-      'the commit step has no delivery path at all',
-    ).toBeGreaterThan(0);
-    if (publisherCalls.length > 0) {
-      expect(publisherCalls, 'the two halves must not be split across publisher calls').toHaveLength(1);
-      const published = [...run.matchAll(/--path\s+(\S+)/g)].map((m) => m[1]);
-      expect(published).toContain('packages/articles/content');
-      expect(published).toContain('public/sitemap-blog.xml');
-      expect(published).toContain('public/sitemap-blog-ch.xml');
-    }
-
-    // One wrapper runs the corpus and API pulls as a coherent pair before the
-    // commit step; its bounded replay owns both halves together.
-    const names = steps.jobs.sync.steps.map((s) => s.name ?? '');
-    const surfaceStep = names.findIndex((n) => n.includes('Pull the article corpus and published HTTP surface'));
-    const commitStep = names.findIndex((n) => n.includes('Commit if changed'));
-    expect(surfaceStep).toBeGreaterThanOrEqual(0);
-    expect(commitStep).toBeGreaterThan(surfaceStep);
-  });
-});

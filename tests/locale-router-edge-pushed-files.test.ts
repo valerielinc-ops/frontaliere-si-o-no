@@ -25,7 +25,7 @@ import worker, {
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS script module, no type declarations.
 import { selectedEntries } from '../scripts/publish-edge-files.mjs';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -274,6 +274,33 @@ describe('locale-router serves the frontaliere article sitemap from the edge ori
  * misses the table, and falls through to the same passthrough as today — the
  * behaviour the first describe block above pins.
  */
+it('keeps the retired article sitemap publisher out of GitHub Actions', () => {
+  const root = path.resolve(__dirname, '..');
+  const retired = 'sync-articles-sitemaps.yml';
+  const title = 'Sync article sitemaps, feeds and ticker from the articles API';
+  expect(existsSync(path.join(root, '.github/workflows', retired))).toBe(false);
+
+  const references = ['.github/workflows', 'scripts'].flatMap((directory) => {
+    const files = readdirSync(path.join(root, directory), { recursive: true, withFileTypes: true });
+    return files.flatMap((file) => {
+      if (!file.isFile() || !/\.(?:ya?ml|[cm]?js|[cm]?ts|sh|py)$/u.test(file.name)) return [];
+      const filename = path.join(file.parentPath, file.name);
+      const isHistoricalReporter = /^report-synced-article-(?:factuality|fabrication)\.mjs$/u.test(file.name)
+        && path.dirname(filename) === path.join(root, 'scripts/ci');
+      const referencesPublisher = readFileSync(filename, 'utf8').split('\n').some((line) => {
+        const code = line.trimStart();
+        if (/^(?:#|\/\/|\/\*|\*)/u.test(code)) return false;
+        // These two reporters retain the old identity in historical issue text.
+        if (isHistoricalReporter && /^(?:\+\s*['`]|(?:const )?workflow[: =])/u.test(code)) return false;
+        return code.includes(retired) || code.includes(title);
+      });
+      return referencesPublisher ? [path.relative(root, filename)] : [];
+    });
+  });
+
+  expect(references).toEqual([]);
+});
+
 describe('every EDGE_PUSHED_FILES route is query-string-proof', () => {
   const toml = readFileSync(
     path.resolve(__dirname, '..', 'infra', 'cloudflare-worker', 'wrangler.toml'),
@@ -442,37 +469,13 @@ describe('every EDGE_PUSHED_FILES path has an automatically-triggered publisher'
     '/rss-svizzera-fr.xml',
   ];
 
-  /**
-   * The feeds need a publisher that is NOT deploy.yml, and the block above
-   * cannot express that.
-   *
-   * `deploy.yml` invokes publish-edge-files.mjs BARE (no `--only`, line ~1146)
-   * on a `push` trigger, so coveredPaths() credits it with EVERY key in the
-   * table — including any key added later. The guard above would therefore stay
-   * green for these ten paths even if the sync workflow's publish step were
-   * deleted, because it cannot tell a publisher that runs within minutes of an
-   * article landing from one that runs at the end of a deploy chain measured at
-   * over two hours, and self-cancelling on churn (48 of 60 runs `cancelled`).
-   *
-   * That distinction is the entire point of registering them: before this,
-   * /rss.xml on the apex was 2h57m behind the corpus with 5 of 50 items
-   * missing, while /edge/rss.xml answered 404.
-   */
-  it.each(RSS_FEEDS)('%s has a publisher other than deploy.yml', (pathname) => {
-    const covering = publishers
-      .filter(
-        ({ file, source }) =>
-          file !== 'deploy.yml' && hasAutomaticTrigger(source) && coveredPaths(source).has(pathname),
-      )
-      .map(({ file }) => file);
-
+  // corpus-work publishes the RSS files directly to R2 on each corpus publish.
+  // A site workflow must not overwrite that output with a checkout copy.
+  it.each(RSS_FEEDS)('%s is served from the corpus edge object', (pathname) => {
+    expect(resolveEdgePushedFileEntry(pathname)?.cdnKey).toBe(`/edge${pathname}`);
     expect(
-      covering,
-      `${pathname} is only published by deploy.yml, whose chain takes >2h and cancels on ` +
-        `churn. A feed is a subscription surface: whoever reads it does not come back to ` +
-        `check whether it moved. It needs a publisher on the article-publication path ` +
-        `(sync-articles-sitemaps.yml), not on the deploy path.`,
-    ).not.toHaveLength(0);
+      publishers.filter(({ source }) => coveredPaths(source).has(pathname)).map(({ file }) => file),
+    ).toEqual([]);
   });
 
   it('keeps all ten RSS feeds registered, each with a wildcarded route', () => {
@@ -493,17 +496,10 @@ describe('every EDGE_PUSHED_FILES path has an automatically-triggered publisher'
     }
   });
 
-  // Scoped to producer 'build' / 'sync' (issue #5458): these are the two
-  // classes this repo's OWN workflow set can actually attest to by scanning
-  // `.github/workflows/*.yml` for a literal `--only=`/`--producer=` match.
-  // 'corpus' (published cross-repo, by nanakokyobashi-rgb/frontaliere-articles'
-  // publish-api.yml) and 'hub-render' (rerender-article-hubs.yml, but its
-  // `--only="/$REL"` is a runtime shell variable, never a literal string in
-  // this source) are checked below by mechanism instead — a bare `Object.keys`
-  // scan here would have reported them "covered" for the wrong reason (deploy.yml's
-  // now-removed bare invocation), which is exactly the vacuous gate #5458 found.
+  // The site workflows can attest to their build paths. corpus-work and
+  // rerender-article-hubs publish through separate mechanisms.
   const inRepoCheckablePaths = Object.entries(EDGE_PUSHED_FILES)
-    .filter(([, entry]) => entry.producer === 'build' || entry.producer === 'sync')
+    .filter(([, entry]) => entry.producer === 'build')
     .map(([pathname]) => pathname);
 
   it('accounts for every registered path across the five known producer classes', () => {
@@ -531,11 +527,17 @@ describe('every EDGE_PUSHED_FILES path has an automatically-triggered publisher'
     expect(Object.values(EDGE_PUSHED_FILES).filter((entry) => entry.producer === 'jobs-fast').length).toBeGreaterThan(1);
   });
 
+  const deploySource = readFileSync(path.join(WORKFLOWS_DIR, 'deploy.yml'), 'utf-8');
+  const deployDispatchesPublisher = hasAutomaticTrigger(deploySource)
+    && /^\s*gh workflow run deploy-publish\.yml\s/m.test(deploySource);
+
   it.each(inRepoCheckablePaths)(
     '%s is published by a workflow that fires without a manual dispatch',
     (pathname) => {
       const covering = publishers
-        .filter(({ source }) => hasAutomaticTrigger(source) && coveredPaths(source).has(pathname))
+        .filter(({ file, source }) =>
+          (hasAutomaticTrigger(source) || (file === 'deploy-publish.yml' && deployDispatchesPublisher))
+          && coveredPaths(source).has(pathname))
         .map(({ file }) => file);
 
       expect(
@@ -644,7 +646,7 @@ describe('deploy.yml only publishes the EDGE_PUSHED_FILES entries it actually pr
       `the deploy publisher runs "${line.trim()}" with neither --only= nor --producer= — this re-publishes ` +
           `the WHOLE EDGE_PUSHED_FILES table from deploy.yml's own checkout, which can be 2h30m+ ` +
           `stale by the time this step runs, clobbering fresher R2 copies written by the corpus ` +
-          `repo's publish-api.yml, sync-articles-sitemaps.yml and rerender-article-hubs.yml (#5458).`,
+          `publisher and rerender-article-hubs.yml (#5458).`,
       ).toMatch(/--only=|--producer=/);
     }
   });

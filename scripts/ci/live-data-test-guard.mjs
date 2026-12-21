@@ -724,7 +724,7 @@ export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
   // sul disco. Tutti verdi, zero accessi (nemmeno `existsSync`) a una radice
   // viva: un test che passa senza il dato e non lo cerca non puo' dipenderne.
   ...[
-    ['tests/articles-sync-pin.test.ts', ['packages/articles/content/'], 'packages/articles/content e` creato dentro due cartelle mkdtemp (il finto mirror e il finto checkout del sito); dal checkout si leggono i due script di pull e il workflow sync-articles-sitemaps.yml'],
+    ['tests/articles-sync-pin.test.ts', ['packages/articles/content/'], 'packages/articles/content e` creato dentro due cartelle mkdtemp (il finto mirror e il finto checkout del sito); dal checkout si leggono i due script di pull'],
     ['tests/dist-hash-manifest-deploy-perimeter.test.ts', ['data/jobs.json'], 'data/jobs.json e` un file sintetico scritto in una cartella mkdtemp e un nome atteso nel perimetro; nessuna lettura dal checkout'],
     ['tests/git-commit-data-append-only-sets.test.ts', ['data/jobs/', 'data/seo-404-compat/'], 'ogni slice vive in repository git creati sotto os.tmpdir(); dal checkout si legge solo lo script sotto test'],
     ['tests/compat-manifest-lag.test.ts', ['data/seo-404-compat/'], 'ogni percorso data/seo-404-compat/ vive in un repository git creato con mkdtemp sotto os.tmpdir() (cartella compat-lag-*); dal checkout non si legge nessun dato vivo'],
@@ -905,11 +905,6 @@ export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
     file: 'tests/seo/blog-meta-it-shard-coverage.test.ts',
     roots: ['packages/articles/'],
     reason: 'the test verifies the synchronized live article metadata and SEO shards; those files are rewritten by the corpus sync pipeline and are intentionally the subject of the assertion',
-  },
-  {
-    file: 'tests/sync-articles-sitemaps-parse-gate.test.ts',
-    roots: ['packages/articles/content/'],
-    reason: 'packages/articles/content/ appears as text the workflow steps must contain and as a made-up changed path handed to a stubbed git; the test runs the real step script in a temporary directory with git and npx replaced by recording stubs and reads no synced file',
   },
   {
     file: 'tests/dist-history-accumulators.test.ts',
