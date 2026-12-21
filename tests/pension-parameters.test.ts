@@ -33,7 +33,7 @@ import {
   parseSalaryContributionsLeaflet,
   parseUnemploymentLeaflet,
 } from '../scripts/lib/swiss-pension-sources.mjs';
-import { assertPensionParametersDataset, buildFederalParameters, buildPensionParametersDataset, federalAmountsNoticeUrl } from '../scripts/fetch-pension-parameters.mjs';
+import { assertPensionParametersDataset, buildFederalParameters, buildPensionParametersDataset, selectFederalAmountsNotice } from '../scripts/fetch-pension-parameters.mjs';
 import { validatePensionParameters } from '../scripts/validate-pension-parameters.mjs';
 import { SWISS_CANTON_CODES } from '../scripts/lib/estv-tax-statistics.mjs';
 
@@ -112,18 +112,31 @@ describe('parser delle fonti ufficiali', () => {
     expect(() => parseMinimumInterestPage(BSV_LPP_ROLLOVER_HTML, 2016)).toThrow(/periodo del 2016/);
   });
 
-  it('usa la scheda annuale UFAS da gennaio 2027 e verifica la sua decorrenza', () => {
-    expect(federalAmountsNoticeUrl(new Date('2026-12-31T23:59:59Z'))).toBeNull();
-    expect(federalAmountsNoticeUrl(new Date('2027-01-01T00:00:00Z'))).toBe(BSV_FEDERAL_AMOUNTS_2027_URL);
-    expect(federalAmountsNoticeUrl(new Date('2028-01-01T00:00:00Z'))).toBeNull();
+  it.each([
+    ['2026-12-31T23:59:59Z', 2026],
+    ['2028-01-01T00:00:00Z', 2028],
+    ['2028-02-01T00:00:00Z', 2027],
+    ['2029-01-01T00:00:00Z', 2027],
+  ])('esclude la scheda UFAS 2027 al %s con 3.01 del %i', (date, leafletYear) => {
+    expect(selectFederalAmountsNotice(new Date(date), leafletYear)).toBeNull();
+  });
+
+  it.each([
+    ['2027-01-01T00:00:00Z', 2026],
+    ['2028-01-01T00:00:00Z', 2027],
+    ['2028-01-31T23:59:59Z', 2027],
+  ])('usa la scheda annuale UFAS 2027 al %s con 3.01 del %i', (date, leafletYear) => {
+    const notice = selectFederalAmountsNotice(new Date(date), leafletYear);
+    expect(notice).toEqual({ year: 2027, url: BSV_FEDERAL_AMOUNTS_2027_URL });
+    if (!notice) throw new Error('Scheda UFAS 2027 assente');
     expect(() => parseFederalAmountsNotice(BSV_AMOUNTS_NOTICE, 2026)).toThrow(/decorrenza/);
     const federal = buildFederalParameters({
-      ...parseFederalAmountsNotice(BSV_AMOUNTS_NOTICE, 2027),
+      ...parseFederalAmountsNotice(BSV_AMOUNTS_NOTICE, notice.year),
       contributions: parseSalaryContributionsLeaflet(LEAFLET_201),
       unemployment: parseUnemploymentLeaflet(LEAFLET_208),
       minimumInterest: parseMinimumInterestPage(BSV_LPP_ROLLOVER_HTML, 2027),
-      pensionsSource: BSV_FEDERAL_AMOUNTS_2027_URL,
-      pillar3aSource: BSV_FEDERAL_AMOUNTS_2027_URL,
+      pensionsSource: notice.url,
+      pillar3aSource: notice.url,
     });
     expect(federal.avs).toMatchObject({ asOf: 2027, minMonthlyCHF: 1280, maxMonthlyCHF: 2560, source: BSV_FEDERAL_AMOUNTS_2027_URL });
     expect(federal.lpp).toMatchObject({ entryThresholdCHF: 23040, coordinationDeductionCHF: 26880, minInterestRatePct: 2 });

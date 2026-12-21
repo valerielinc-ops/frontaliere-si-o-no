@@ -1176,3 +1176,52 @@ describe('transport failures in the shared crawler — HTTP 401 is a failed fetc
     expect(result.sourceFetchFailures).toBe(0);
   });
 });
+
+describe('web discovery search fallback', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const company = { name: 'Example', website: 'https://example.test/' };
+  const config = { webDiscoveryEnabled: true };
+  const rss = (links: string[]) => `<rss>${links.map((link) => `<item><link>${link}</link></item>`).join('')}</rss>`;
+  const html = (links: string[]) => links.map((link) => `<a class="result__a" href="${link}">result</a>`).join('');
+
+  it('uses DuckDuckGo when Bing returns only filtered URLs', async () => {
+    const calls: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
+      const url = String(input);
+      calls.push(url);
+      if (url.includes('bing.com')) return new Response(rss(['https://unrelated.test/jobs', 'https://example.test/jobs/file.pdf']));
+      if (url.includes('duckduckgo.com')) return new Response(html(['https://example.test/jobs/engineer', 'https://unrelated.test/jobs']));
+      throw new Error(`Unexpected fetch: ${url}`);
+    }));
+    const result = await __testables.discoverCareerUrlsFromWebSearch(company, config);
+    expect(result.urls).toEqual(['https://example.test/jobs/engineer']);
+    expect(result.hits).toBe(result.queries);
+    expect(calls.filter((url) => url.includes('duckduckgo.com'))).toHaveLength(result.queries);
+  });
+
+  it('keeps useful Bing results and honors its result cap', async () => {
+    const calls: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
+      const url = String(input);
+      calls.push(url);
+      if (!url.includes('bing.com')) throw new Error(`Unexpected fetch: ${url}`);
+      return new Response(rss(Array.from({ length: 15 }, (_, index) => `https://example.test/jobs/${index}`)));
+    }));
+    const result = await __testables.discoverCareerUrlsFromWebSearch(company, config);
+    expect(result.urls).toHaveLength(8);
+    expect(result.hits).toBe(result.queries * 8);
+    expect(calls).toHaveLength(result.queries);
+  });
+
+  it('uses DuckDuckGo after a Bing error', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.includes('bing.com')) return new Response('', { status: 503 });
+      if (url.includes('duckduckgo.com')) return new Response(html(['https://example.test/careers/role']));
+      throw new Error(`Unexpected fetch: ${url}`);
+    }));
+    const result = await __testables.discoverCareerUrlsFromWebSearch(company, config);
+    expect(result.urls).toEqual(['https://example.test/careers/role']);
+  });
+});

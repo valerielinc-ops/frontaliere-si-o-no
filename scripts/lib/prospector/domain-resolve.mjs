@@ -636,7 +636,7 @@ async function resolveViaGooglePlaces(employer, minScore, budget, google, http) 
 }
 
 /**
- * @param {{ name: string, city?: string, zip?: string, domainHints?: string[] }} employer
+ * @param {{ name: string, city?: string, zip?: string, domainHints?: string[], applyDomainHints?: string[] }} employer
  * @param {{ minScore?: number, lookupImpl?: typeof dnsLookup, googlePlaces?: { apiKey?: string, budget?: { reserve?: () => boolean, stop?: (status: number) => void, reason?: () => string, }, fetchJson?: Function, fetchImpl?: typeof fetch, knownDomainOwners?: Map<string, Set<string>> } }} [opts]
  * @returns {Promise<{ domain: string|null, score: number, evidence: string[], tried: number, retryable: boolean, failureStatuses: number[], dnsAbsent: number, source?: string|null, placeId?: string, googlePlaces?: object }>}
  */
@@ -652,6 +652,7 @@ export async function resolveDomain(employer, opts = {}) {
   const triedHints = [];
   const budget = httpBudget(opts);
   const vouched = [
+    ...(employer.applyDomainHints || []).map((domain) => ({ domain, proof: 'seco-apply-host' })),
     ...(employer.domainHints || []).map((domain) => ({ domain, proof: 'email-domain' })),
     ...embeddedDomains(employer.name).map((domain) => ({ domain, proof: 'name-domain' })),
   ];
@@ -673,6 +674,7 @@ export async function resolveDomain(employer, opts = {}) {
         domain: registrableDomain(new URL(res.url).hostname),
         score: v.score,
         evidence: [...v.evidence, proof],
+        ...(proof === 'seco-apply-host' ? { source: 'seco_apply_host' } : {}),
         triedHints,
       };
     }

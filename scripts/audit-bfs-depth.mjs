@@ -57,6 +57,7 @@ import https from 'node:https';
 import { writeAuditReport, relBaseline } from './lib/auditReport.mjs';
 import { extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
 import { flatString } from './lib/flat-string.mjs';
+import { isExternallyServedSitemapFile } from './lib/externally-served-paths.mjs';
 import {
   carryForwardReasons,
   evaluateBaselineJustification,
@@ -282,6 +283,13 @@ async function fetchAllSitemaps() {
       try {
         xml = await readFile(join(DIST, name), 'utf-8');
       } catch (e) {
+        // Exception: a corpus-published article sitemap is served by the Worker
+        // from R2 and lists pages this dist never holds, so its absence here is
+        // the expected state; its URLs are not this build's to measure.
+        if (e.code === 'ENOENT' && isExternallyServedSitemapFile(name)) {
+          process.stderr.write(`[audit-bfs-depth]   ${name}: served by the edge from R2 for the corpus, absent from dist by design, skipped\n`);
+          continue;
+        }
         problems.push({ name, cause: `listed in the index but not readable in local dist (${e.code ?? e.message})` });
         continue;
       }
