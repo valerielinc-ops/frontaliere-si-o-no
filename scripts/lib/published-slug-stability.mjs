@@ -441,12 +441,13 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
         const prior = claims.get(key);
         if (prior && prior.canton !== canton) {
           addUnresolvedRouteOwner(owner);
+        } else if (prior?.routeOwner === true) {
+          // Repeated explicit evidence for the same exact route is idempotent.
         } else if (prior) {
-          // The exact route may already be present as a canonical claim from
-          // the archived job itself. The explicit owner proves that this same
-          // path and canton own the expired route; preserve the claim while
-          // promoting its ownership evidence for the archive verifier.
-          claims.set(key, { ...prior, routeOwner: true });
+          // Keep the canonical claim intact. The explicit owner is separate
+          // proof for the exact path and must not replace the one claim that
+          // canonical-route resolution uses to select this posting's page.
+          claims.set(`${key}\u0000route-owner`, { ...prior, routeOwner: true });
         } else {
           claims.set(key, {
             locale,

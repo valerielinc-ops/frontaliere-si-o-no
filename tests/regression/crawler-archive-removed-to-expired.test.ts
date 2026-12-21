@@ -19,6 +19,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {
+  expiredArchiveRouteSweepTasks,
+  resolveArchiveRouteCanton,
+  resolveExpiredCanonicalRouteForEmission,
+} from '../../build-plugins/shared/expiredArchiveRoute';
+import {
   archiveFilteredJobsToSlices,
   archiveRemovedJobsToSlice,
   buildExpiredEntry,
@@ -26,6 +31,9 @@ import {
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore — .mjs has no type declarations
 } from '../../scripts/lib/expired-jobs-archive.mjs';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore — .mjs has no type declarations
+import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 
 function makeTmpDir(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'expired-archive-'));
@@ -135,9 +143,61 @@ describe('archiveRemovedJobsToSlice', () => {
         canton: 'TI',
       },
     ]));
-    const routes = localeRouteKeys(entry as Record<string, unknown>, { expired: true });
-    expect(routes.has('/cerca-lavoro-turgovia/metzger-in-fleischfachfrau-fleischfachmann-coop-wil')).toBe(true);
-    expect(routes.has('/cerca-lavoro-ticino/metzger-in-fleischfachfrau-fleischfachmann-coop-wil')).toBe(true);
+    const archived = entry as Record<string, unknown>;
+    const canonicalPath = '/cerca-lavoro-turgovia/metzger-in-fleischfachfrau-fleischfachmann-coop-wil/';
+    const mirrorPath = '/cerca-lavoro-ticino/metzger-in-fleischfachfrau-fleischfachmann-coop-wil/';
+    expect(resolveExpiredCanonicalRouteForEmission(archived, 'it', removedCoopWilJob.slug)).toEqual({
+      kind: 'resolved',
+      locale: 'it',
+      slug: removedCoopWilJob.slug,
+      path: canonicalPath,
+      canton: 'TG',
+    });
+    expect(resolveArchiveRouteCanton(archived, 'it', removedCoopWilJob.slug, canonicalPath)).toBe('TG');
+    expect(resolveArchiveRouteCanton(archived, 'it', removedCoopWilJob.slug, mirrorPath)).toBe('TI');
+
+    const routeClaims = jobDetailOwnershipRouteClaimsFor(archived, { expired: true }) as Array<{
+      locale: string;
+      slug: string;
+      path: string | null;
+      resolved: boolean;
+    }>;
+    const exactRoutes = routeClaims.filter((claim) => claim.locale === 'it'
+      && claim.slug === removedCoopWilJob.slug && claim.resolved && claim.path);
+    const uniqueRoutes = [...new Map(exactRoutes.map((claim) => [claim.path, claim])).values()];
+    const routeTasks = expiredArchiveRouteSweepTasks(removedCoopWilJob.slug, uniqueRoutes.map((claim) => ({
+      locale: claim.locale,
+      path: claim.path as string,
+      job: archived,
+    })));
+    expect(routeTasks.map((task) => `${task.routePaths.it}/`)).toEqual(
+      expect.arrayContaining([canonicalPath, mirrorPath]),
+    );
+
+    const ambiguousArchive = {
+      ...archived,
+      routeOwners: [
+        ...(archived.routeOwners as Array<Record<string, unknown>>),
+        {
+          locale: 'it',
+          slug: removedCoopWilJob.slug,
+          path: canonicalPath.replace(/\/$/, ''),
+          canton: 'AG',
+        },
+      ],
+    };
+    expect(resolveExpiredCanonicalRouteForEmission(ambiguousArchive, 'it', removedCoopWilJob.slug))
+      .toEqual({ kind: 'unknown' });
+    expect(resolveArchiveRouteCanton(
+      archived,
+      'it',
+      removedCoopWilJob.slug,
+      '/cerca-lavoro-turgovia/different-posting/',
+    )).toBeUndefined();
+
+    const routes = localeRouteKeys(archived, { expired: true });
+    expect(routes.has(canonicalPath.replace(/\/$/, ''))).toBe(true);
+    expect(routes.has(mirrorPath.replace(/\/$/, ''))).toBe(true);
   });
 
   it('writes a new slice file when no prior archive exists', () => {
