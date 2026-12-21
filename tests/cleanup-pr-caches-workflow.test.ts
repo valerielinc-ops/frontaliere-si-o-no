@@ -145,7 +145,7 @@ describe('PR caches are saved only on main', () => {
   it('deploy.yml reports the pool occupancy per key family at the end of build-locale', () => {
     const step = block('Cache pool occupancy (per key family)', deployYml);
     expect(step).toContain('continue-on-error: true');
-    expect(step).toContain('actions/cache/usage');
+    expect(step).not.toContain('actions/cache/usage');
     expect(step).toContain('GITHUB_STEP_SUMMARY');
   });
 });
