@@ -15,7 +15,7 @@ import { realpathSync } from 'node:fs';
  * defect, so nothing could report it.
  *
  * This script is that missing measurement. It applies
- * `titleLooksUntranslated()` (scripts/lib/job-locale-utils.mjs) to EVERY
+ * `titleRepairDetectorVerdict()` (scripts/lib/untranslated-title-repair.mjs) to EVERY
  * non-source locale title slot in the dataset and emits both a human summary
  * and a machine-readable report. `.github/workflows/job-title-locale-audit.yml`
  * turns that report into a speaking GitHub issue.
@@ -52,7 +52,7 @@ import { realpathSync } from 'node:fs';
  *   `flagged`/`untranslated` above: a title can be a genuinely correct
  *   translation and still carry a raw, un-localized DACH gender code — e.g. a
  *   German "(m/w/d)" copied verbatim into an otherwise-correct Italian title,
- *   which should read "(m/f/d)". `titleLooksUntranslated()` deliberately does
+ *   which should read "(m/f/d)". `titleRepairDetectorVerdict()` deliberately does
  *   NOT fold that into `untranslated` (see its own doc comment: a gender-code
  *   mismatch is "a locale inconsistency, not a wrong-language title"), so
  *   nothing was counting it even though the masking infrastructure to FIX it
@@ -75,8 +75,8 @@ import { realpathSync } from 'node:fs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { titleLooksUntranslated, DEFAULT_JOB_LOCALES } from './lib/job-locale-utils.mjs';
-import { titleRepairSourceLang, titleRepairSourceTitle } from './lib/untranslated-title-repair.mjs';
+import { DEFAULT_JOB_LOCALES } from './lib/job-locale-utils.mjs';
+import { titleRepairDetectorVerdict, titleRepairSourceLang, titleRepairSourceTitle } from './lib/untranslated-title-repair.mjs';
 import { localizeGenderTrigraphs } from './lib/translation-glossary.mjs';
 import { listSliceFileNames } from './lib/crawler-slice-files.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
@@ -159,7 +159,6 @@ export function auditJobTitles(jobs, { top = 15, samples = 20, limit, urlFor } =
 
     const sourceLang = titleRepairSourceLang(job);
     const titles = job.titleByLocale && typeof job.titleByLocale === 'object' ? job.titleByLocale : {};
-    const sourceTitle = titleRepairSourceTitle(job);
     let jobHasFlag = false;
     let jobHasActionableFlag = false;
 
@@ -186,14 +185,7 @@ export function auditJobTitles(jobs, { top = 15, samples = 20, limit, urlFor } =
         bump(byGenderTrigraphLocale, locale, 'flagged');
       }
 
-      const verdict = titleLooksUntranslated({
-        title,
-        sourceTitle,
-        sourceLang,
-        targetLocale: locale,
-        company: job.company || '',
-        location: job.location || '',
-      });
+      const verdict = titleRepairDetectorVerdict({ job, locale, title });
       if (!verdict.untranslated) continue;
 
       flagged += 1;
@@ -219,7 +211,7 @@ export function auditJobTitles(jobs, { top = 15, samples = 20, limit, urlFor } =
           targetLocale: locale,
           sourceLang,
           title,
-          sourceTitle,
+          sourceTitle: titleRepairSourceTitle(job),
           reason: verdict.reason,
           markers: verdict.markers,
           evidence: verdict.evidence,

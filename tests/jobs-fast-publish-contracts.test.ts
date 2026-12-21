@@ -90,6 +90,21 @@ describe("jobs fast-publish parity diagnostics", () => {
     }
   });
 
+  it("ignores refreshes of the marked article list while comparing adjacent content", () => {
+    const article = '<section class="related s-Duf2at" data-relevant-articles=1><h2 class=s-F8Mkz3>Articoli per frontalieri</h2><ul class=s-QkRjp8><li><a href="/articoli/primo/">Primo</a></li></ul></section>';
+    const adjacent = '<section><h2>Condizioni del lavoro</h2></section>';
+    const live = liveJobParityFixture.replace('<section', article + adjacent + '<section');
+    const rendered = renderedJobParityFixture.replace('<section', employerLink + '\n' + article.replace('primo', 'secondo').replace('Primo', 'Secondo') + adjacent + '<section');
+    const expected = ["/cerca-lavoro-basilea/esempio/", "/cerca-lavoro-basilea/altra-offerta/"];
+    const comparison = normalizeJobHtmlForParity(live, rendered, expected);
+    expect(comparison.live).toBe(comparison.rendered);
+    expect(comparison.live).toContain(adjacent);
+    const changed = normalizeJobHtmlForParity(live, rendered.replace('Condizioni', 'Dettagli'), expected);
+    expect(changed.live).not.toBe(changed.rendered);
+    const unmarked = normalizeJobHtmlForParity(live, rendered.replace(' data-relevant-articles=1', ''), expected);
+    expect(unmarked.live).not.toBe(unmarked.rendered);
+  });
+
   it("reports the first UTF-8 byte, contextual snippets and changed blocks, and saves both versions", () => {
     const directory = mkdtempSync(join(tmpdir(), "jobs-fast-diff-"));
     const prefix = "à".repeat(450);

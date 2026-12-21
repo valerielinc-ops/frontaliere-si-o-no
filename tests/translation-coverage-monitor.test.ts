@@ -237,7 +237,7 @@ describe('incomplete-predicate-version — impronta del predicato', () => {
   });
 
   it('l\'audit vede un helper nuovo non coperto', () => {
-    const predicate = isIncomplete.toString().replace('return false;\n}', 'return sortByPriority(job);\n}');
+    const predicate = isIncomplete.toString().replace('{', '{\n  if (sortByPriority(job)) return true;');
     const entryWithHelper = `${entrySource}\nfunction sortByPriority() { return false; }\n`;
     const audit = auditPredicateCoverage({ predicateSource: predicate, entrySource: entryWithHelper, readFile });
     expect(audit.uncovered.some((name: string) => name.startsWith('sortByPriority'))).toBe(true);
@@ -259,7 +259,7 @@ describe('incomplete-predicate-version — impronta del predicato', () => {
   });
 
   it('cambia quando cambia il corpo di isIncomplete', () => {
-    const stricter = isIncomplete.toString().replace('return false;\n}', 'return true;\n}');
+    const stricter = isIncomplete.toString().replace('{', '{\n  if (!job) return true;');
     expect(stricter).not.toBe(isIncomplete.toString());
     expect(versionWith({}, stricter)).not.toBe(versionWith());
   });

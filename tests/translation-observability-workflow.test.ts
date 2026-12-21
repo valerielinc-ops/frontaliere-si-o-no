@@ -126,8 +126,8 @@ describe('translation observability workflow', () => {
     expect(titleFixScript).toContain('writeJson(path.join(byCrawlerDir, file), sliceCache.get(file));');
     expect(titleFixScript).toContain('const result = await runTitleFixCandidatePool({');
     expect(titleFixScript).toContain('isTitleRepairQueueVerdict');
-    expect(titleFixScript).toContain('const currentVerdict = titleLooksUntranslated({');
-    expect(titleFixScript).toContain('const translatedVerdict = titleLooksUntranslated({');
+    expect(titleFixScript).toContain('const currentVerdict = titleRepairDetectorVerdict({');
+    expect(titleFixScript).toContain('const translatedVerdict = titleRepairDetectorVerdict({');
     expect(titleFixScript).toContain('if (translatedVerdict.untranslated)');
     expect(descriptionFixScript).toContain('BY_CRAWLER_DIR');
     expect(descriptionFixScript).toContain('writeJson(state.slicePath, state.sliceData)');

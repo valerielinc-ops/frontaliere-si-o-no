@@ -2760,10 +2760,10 @@ function hasUntranslatedLocaleTitles(job = {}) {
   return _hasUntranslatedLocaleTitlesDCC(job, _buildLocalizationCtx());
 }
 
-async function enrichJobLocalesWithRetry(job, crawlerConfig, maxAttempts = 3, observation = null) {
+async function enrichJobLocalesWithRetry(job, crawlerConfig, maxAttempts = 3, observation = null, retranslationLocales) {
   const startedAtMs = performance.now();
   try {
-    return await _enrichJobLocalesWithRetryDCC(job, crawlerConfig, _buildLocalizationCtx(observation), maxAttempts);
+    return await _enrichJobLocalesWithRetryDCC(job, crawlerConfig, { ..._buildLocalizationCtx(observation), retranslationLocales }, maxAttempts);
   } finally {
     observation?.recordJob?.({
       companyKey: job?.companyKey || job?.company || 'unknown',
@@ -6606,6 +6606,7 @@ async function main(runtimeOptions = {}) {
       6,
       (localizeExistingOnly || hasForcedLocalizationMerged) ? 2 : 1
     );
+    const cascadeLocales = new WeakMap();
     const queue = merged.filter((job) => {
       if (!isLocalizationAllowedForJob(job)) return false;
       // In localize-existing-only mode with scoped company keys, only translate
@@ -6617,6 +6618,13 @@ async function main(runtimeOptions = {}) {
       // Respect JOBS_AI_LOCALIZATION_ENABLED=0 for non-forced companies only.
       if (!crawlerConfig.aiLocalizationEnabled && !forceLocalization) return false;
       if (!canUseAi && !forceLocalization) return false;
+      if (localizeExistingOnly && runtimeOptions.retranslationLocalesFor) {
+        const pending = job.needsRetranslationLocales ?? runtimeOptions.retranslationLocalesFor(job);
+        if (Array.isArray(pending)) {
+          cascadeLocales.set(job, pending);
+          return pending.length > 0;
+        }
+      }
       const missingDesc = localeTextCoverage(job?.descriptionByLocale || {}, 120) < LOCALES.length;
       const missingTitle = localeTextCoverage(job?.titleByLocale || {}, 3) < LOCALES.length;
       const reqByLocale = (job?.requirementsByLocale && typeof job.requirementsByLocale === 'object')
@@ -6759,7 +6767,7 @@ async function main(runtimeOptions = {}) {
             // is the only path that calls captureLostSlugs.
             const _preAiSlug = job.slug;
             const _preAiSlugByLocale = job.slugByLocale ? { ...job.slugByLocale } : {};
-            const enriched = await enrichJobLocalesWithRetry(job, crawlerConfig, 3, localizationObservability);
+            const enriched = await enrichJobLocalesWithRetry(job, crawlerConfig, 3, localizationObservability, cascadeLocales.get(job));
             if (enriched && (enriched.slug !== _preAiSlug || _slugByLocaleDiffer(enriched.slugByLocale, _preAiSlugByLocale))) {
               captureLostSlugs(enriched, _preAiSlugByLocale, _preAiSlug);
             }

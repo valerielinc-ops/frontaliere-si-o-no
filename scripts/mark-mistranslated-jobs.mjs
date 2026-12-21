@@ -13,7 +13,7 @@ import { realpathSync } from 'node:fs';
  *     `detectLanguageWithConfidence` verdict differs from the slot at >= 0.65
  *     confidence, minimum 120 characters.
  *   - TITLES (2026-08-10): `titleByLocale[locale]` flagged by
- *     `titleLooksUntranslated()` (scripts/lib/job-locale-utils.mjs).
+ *     `titleRepairDetectorVerdict()` (scripts/lib/untranslated-title-repair.mjs).
  *   - GENDER FORMS (one-shot, opt-in): German source titles changed by
  *     `masculineGermanTitle()` before Argos sees them.
  *
@@ -24,8 +24,8 @@ import { realpathSync } from 'node:fs';
  * contamination cases") while structurally unable to see them. The statistical
  * detector used for descriptions cannot be reused: measured on 300 live titles
  * it false-alarms on 32.7% of correct Italian and misses 55.0% of broken ones,
- * because titles are too short for trigram profiles. `titleLooksUntranslated()`
- * is exact-lexical instead — no threshold, no confidence.
+ * because titles are too short for trigram profiles. `titleRepairDetectorVerdict()`
+ * uses lexical and source-title evidence instead.
  *
  * IDEMPOTENCE — this is the part that has bitten this repo before, so it is
  * enforced in four independent ways:
@@ -58,7 +58,7 @@ import { realpathSync } from 'node:fs';
  *   - Phase 2a/2c, `local-mt-mopup.mjs` — free, unlimited, 6000 jobs/run. Its
  *     `missingSlots()` rebuilds a title slot that is MISSING, under 3
  *     characters, an exact lowercase copy of the source title, OR flagged by
- *     `titleLooksUntranslated()` with the SAME arguments `titleOffence()`
+ *     `titleRepairDetectorVerdict()` with the SAME arguments `titleOffence()`
  *     below passes it (2026-08-24, issue #6354) — so a partially translated
  *     title ("Apprendistato 2027 come Fachfrau / Fachmann Gesundheit CFC") now
  *     reaches the free path too, across every family this file's title
@@ -92,11 +92,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { detectLanguageWithConfidence } from './lib/detect-language.mjs';
 import {
-  titleLooksUntranslated,
   DEFAULT_JOB_LOCALES,
   normalizeJobLocale,
 } from './lib/job-locale-utils.mjs';
-import { titleRepairSourceLang, titleRepairSourceTitle } from './lib/untranslated-title-repair.mjs';
+import { titleRepairDetectorVerdict, titleRepairSourceLang, titleRepairSourceTitle } from './lib/untranslated-title-repair.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { applyMarks, persistMarksToSlices } from './lib/job-mark-persistence.mjs';
 import { masculineGermanTitle } from './local-mt-mopup.mjs';
@@ -152,19 +151,11 @@ export function descriptionOffence(job) {
 export function titleOffence(job) {
   const sourceLang = titleRepairSourceLang(job);
   const titles = job.titleByLocale && typeof job.titleByLocale === 'object' ? job.titleByLocale : {};
-  const sourceTitle = titleRepairSourceTitle(job);
   for (const locale of LOCALES) {
     if (locale === sourceLang) continue;
     const title = String(titles[locale] || '').trim();
     if (!title) continue; // empty slot = a completeness defect, handled elsewhere
-    const verdict = titleLooksUntranslated({
-      title,
-      sourceTitle,
-      sourceLang,
-      targetLocale: locale,
-      company: job.company || '',
-      location: job.location || '',
-    });
+    const verdict = titleRepairDetectorVerdict({ job, locale, title });
     if (verdict.untranslated) {
       return { locale, detail: `title ${locale} => ${verdict.reason} (${verdict.evidence})` };
     }

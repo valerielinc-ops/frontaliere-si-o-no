@@ -37,11 +37,12 @@ import { fileURLToPath } from 'node:url';
 import { freeTranslateWithRetry, getCascadeStats, getCodexTierStats as getCodexTierStatsDefault, logCascadeSummary } from './lib/free-translate.mjs';
 import { installCodexReserveReport } from './lib/codex-reserve-report.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
-import { isTitleSourceCopy, titleContainsLlmReasoning, titleLooksUntranslated } from './lib/job-locale-utils.mjs';
+import { isTitleSourceCopy, titleContainsLlmReasoning } from './lib/job-locale-utils.mjs';
 import { fillUnsupportedSourceTitleSlots } from './lib/dedicated-crawler-common.mjs';
 import { repairJobTitleSemanticsInPlace } from './lib/job-title-semantic-repair.mjs';
 import {
   isTitleRepairQueueVerdict,
+  titleRepairDetectorVerdict,
   titleRepairQueueLocales,
   titleRepairSourceLang,
   titleRepairSourceTitle,
@@ -183,17 +184,6 @@ function codexCanAcceptMoreWork(getCodexStats) {
   return true;
 }
 
-function titleFixCandidateContext(job, sourceTitle, locale) {
-  return {
-    sourceTitle,
-    sourceLang: titleRepairSourceLang(job),
-    targetLang: locale,
-    targetLocale: locale,
-    company: job.company || '',
-    location: job.addressLocality || job.location || '',
-  };
-}
-
 function normalizeTitleMemoPart(value) {
   return String(value || '')
     .normalize('NFKC')
@@ -284,10 +274,7 @@ export function runTitleFixCandidatePool({
     const existing = String(table[candidate.locale] || '').trim();
     if (!sourceTitle || !existing) return;
 
-    const currentVerdict = titleLooksUntranslated({
-      ...titleFixCandidateContext(job, sourceTitle, candidate.locale),
-      title: existing,
-    });
+    const currentVerdict = titleRepairDetectorVerdict({ job, locale: candidate.locale, title: existing });
     if (!isTitleRepairQueueVerdict(currentVerdict)) return;
 
     let translation = { text: '', rung: 'unattributed' };
@@ -332,10 +319,7 @@ export function runTitleFixCandidatePool({
       totalFailed++;
       return;
     }
-    const translatedVerdict = titleLooksUntranslated({
-      ...titleFixCandidateContext(job, sourceTitle, candidate.locale),
-      title: translated,
-    });
+    const translatedVerdict = titleRepairDetectorVerdict({ job, locale: candidate.locale, title: translated });
     if (translatedVerdict.untranslated) {
       totalFailed++;
       return;

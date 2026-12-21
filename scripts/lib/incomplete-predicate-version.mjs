@@ -72,7 +72,7 @@ export const PREDICATE_ENTRY_CONSTANTS = Object.freeze(['LOCALES', 'MIN_DESC_CHA
  * nell'impronta tramite `PREDICATE_MODULES`; l'elenco serve all'audit per non
  * classificarle come binding non coperti.
  */
-export const PREDICATE_ENTRY_LOCAL_BINDINGS = Object.freeze(['containsMojibake']);
+export const PREDICATE_ENTRY_LOCAL_BINDINGS = Object.freeze(['containsMojibake', 'incompleteLocales']);
 
 const IDENT = '[A-Za-z_$][\\w$]*';
 

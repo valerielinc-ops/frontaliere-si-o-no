@@ -156,6 +156,7 @@ describe('fast publisher isolated renderer dist', () => {
       Object.assign(job, {
         needsRetranslation: true,
         sourceLang: 'de',
+        firstSeenAt: daysAgo(2),
         title: job.titleByLocale.de,
         description,
         descriptionByLocale: { ...job.descriptionByLocale, it: description, de: description },
@@ -424,6 +425,12 @@ describe('fast publisher isolated renderer dist', () => {
         variants: [{ locale: 'de', loc: `https://frontaliereticino.ch${germanPage.path}`, alternates: [], changefreq: 'daily' }],
       }]);
       expect(receipt.sitemapEntries[0]).not.toHaveProperty('loc');
+      const germanLoc = `https://frontaliereticino.ch${germanPage.path}`;
+      expect(receipt.pendingNewJobLocs).toEqual([germanLoc]);
+      expect(receipt.sitemapEntries[0].newJobBlocks).toEqual([{
+        loc: germanLoc,
+        block: expect.stringContaining(`<loc>${germanLoc}</loc>`),
+      }]);
 
       await expect(checkJobPageContracts(
         { ...receipt, pages: structuredClone(receipt.pages), sitemapEntries: [] },
@@ -547,6 +554,7 @@ describe('fast publisher isolated renderer dist', () => {
       requestedIds: [],
       pages: [],
       sitemapEntries: [],
+      pendingNewJobLocs: [],
       hubUpdates: retryHub ? [expect.objectContaining(wantedHub)] : [],
     });
   });

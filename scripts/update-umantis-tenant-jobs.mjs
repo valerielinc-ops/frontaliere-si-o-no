@@ -9,6 +9,7 @@ import { politeFetch } from './lib/prospector/polite-fetch.mjs';
 import { extractDetailFields } from './lib/prospector/extract.mjs';
 import { extractUmantisDetailFields } from './lib/prospector/umantis-detail.mjs';
 import { evaluateSourceBackedSwissGeography } from './lib/prospector/location-evidence.mjs';
+import { isKnownSwissMunicipalityInCanton } from './lib/target-swiss-locations.mjs';
 import { settleVacancyLocations, VacancyLocationError } from './lib/vacancy-location-exclusion.mjs';
 
 const SCHAFFHAUSEN_SCHULEN_KEY = 'umantis-schaffhausen-schulen';
@@ -77,26 +78,59 @@ async function fetchJobs() {
   return Object.assign(jobs, { locationExclusions, discoveredCount: listings.size });
 }
 
+function workplaceLabels(html) {
+  const plain = (text) => decodeEntities(text.replace(/<[^>]*>/gu, ' ')).replace(/\s+/gu, ' ').trim();
+  const workplaces = new Set();
+  for (const [, row] of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/giu)) {
+    const cells = [...row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/giu)].map((cell) => plain(cell[1]));
+    const label = cells.findIndex((cell) => /^(?:Arbeitsort|Dienstort|Lieu de travail)\s*:?$/iu.test(cell));
+    if (label >= 0 && cells[label + 1]) workplaces.add(cells[label + 1]);
+  }
+  for (const [, item] of html.matchAll(/<li\b[^>]*>((?:(?!<\/li>)[\s\S])*)<\/li>/giu)) {
+    const location = /^(?:Arbeitsort|Dienstort|Lieu de travail)\s*:\s*(.+)$/iu.exec(plain(item))?.[1];
+    if (location) workplaces.add(location);
+  }
+  return [...workplaces].filter(Boolean);
+}
+
+function schoolRecruitmentLocality(description) {
+  // The placement is in the recruitment paragraph, ahead of the job duties.
+  // The introductory department name describes the employer, not the workplace.
+  const intro = description.split(/\n\s*Ihre Aufgaben\b/u, 1)[0];
+  const placement = /\bWir suchen\b[^\n]*?\bfür die (?:Schule(?:inheit)?|Primarschule und den Kindergarten)\b([^\n]+)/u.exec(intro)?.[1] || '';
+  return /\bin (?:der Stadt )?([\p{Lu}][\p{L} -]*?)(?=\s*(?:\(|\beine(?:\/einen)?\b|$))/u.exec(placement)?.[1]?.trim()
+    || /^\s+([\p{Lu}][\p{L} -]*?)\s+im Schulhaus\b/u.exec(placement)?.[1]?.trim()
+    || '';
+}
+
 async function parseVacancy({ title, url, vacancyId, crawledAt, row }) {
   url = decodeEntities(url);
   const { body: html } = await fetchPage(url);
   const generic = extractDetailFields(html, url);
   const detail = extractUmantisDetailFields(html, { vacancyId });
-  const description = generic.description || detail.description || extractUmantisDetailContent(html);
-  const candidates = [...(generic.locationCandidates || []), ...(detail.locationCandidates || [])];
-  if (!candidates.length) {
-    const workplaceCell = html.match(/<td\b[^>]*>\s*(?:Lieu de travail|Arbeitsort|Dienstort)\s*:?\s*<\/td>\s*<td\b[^>]*>([^<]+)<\/td>/iu)?.[1];
-    const schoolLocality = companyKey === SCHAFFHAUSEN_SCHULEN_KEY
-      ? /^Schule\s+(.+)$/u.exec(row?.companyValue || '')?.[1] : '';
-    const locality = decodeEntities(workplaceCell || schoolLocality || '').trim();
-    if (locality) candidates.push({ addressLocality: locality, addressRegion: canton });
-  }
+  const tenantBody = extractUmantisDetailContent(html);
+  const description = generic.description || detail.description || tenantBody;
+  const explicitWorkplaces = workplaceLabels(html);
+  const schoolWorkplace = companyKey === SCHAFFHAUSEN_SCHULEN_KEY
+    ? schoolRecruitmentLocality(tenantBody) : '';
+  const detailPlaces = explicitWorkplaces.length ? explicitWorkplaces : [schoolWorkplace].filter(Boolean);
+  if (detailPlaces.length > 1) throw new VacancyLocationError(vacancyId, 'unverifiable');
+  const schoolFromListing = companyKey === SCHAFFHAUSEN_SCHULEN_KEY
+    ? /^Schule\s+(.+)$/u.exec(row?.companyValue || '')?.[1] : '';
+  const genericCandidates = [...(generic.locationCandidates || []), ...(detail.locationCandidates || [])];
+  const place = (detailPlaces[0] || (!genericCandidates.length && schoolFromListing) || '')
+    .replace(/^Stadt\s+/u, '');
+  const candidates = place ? [{ location: place }] : genericCandidates;
   const { geography, candidate, explicitlyForeign } = evaluateSourceBackedSwissGeography(candidates);
   if (explicitlyForeign) return null;
   if (generic.authoritativeLocationConflict || !geography?.location) {
     throw new VacancyLocationError(vacancyId, candidates.length ? 'unverifiable' : 'missing');
   }
   if (geography.canton !== canton) return null;
+  const addressLocality = (candidate.addressLocality || geography.location).replace(/^Stadt\s+/u, '');
+  if (!isKnownSwissMunicipalityInCanton(addressLocality, geography.canton)) {
+    throw new VacancyLocationError(vacancyId, 'unverifiable');
+  }
   if (!description) throw new Error(`Missing Umantis description for vacancy ${vacancyId}`);
   const sourceLang = detectLang(description, defaultSourceLang);
   const id = `${companyKey}-${vacancyId}`;
@@ -105,7 +139,7 @@ async function parseVacancy({ title, url, vacancyId, crawledAt, row }) {
     slug: slugify(`${title} ${company} ${vacancyId}`),
     title: decodeEntities(title), titleByLocale: { [sourceLang]: decodeEntities(title) },
     description, descriptionByLocale: { [sourceLang]: description },
-    canton, location: geography.location, addressLocality: candidate.addressLocality || geography.location,
+    canton, location: geography.location, addressLocality,
     postalCode: candidate.postalCode, streetAddress: candidate.streetAddress,
     addressCountry: 'CH', addressRegion: canton,
     employmentType: generic.employmentType || 'OTHER',

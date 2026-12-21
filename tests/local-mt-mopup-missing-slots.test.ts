@@ -39,6 +39,16 @@ describe('local-mt-mopup missingSlots()', () => {
     expect(slots).not.toContainEqual({ locale: 'fr', field: 'title' });
   });
 
+  it('keeps classified work in the selected locales', () => {
+    const job = {
+      sourceLang: 'de',
+      titleByLocale: { de: 'Metzger 60-100%', it: 'Metzger 60-100%', fr: 'Metzger 60-100%' },
+      needsRetranslationLocales: ['it'],
+    };
+    expect(missingSlots(job)).toEqual([{ locale: 'it', field: 'title' }]);
+    expect(missingSlots({ ...job, needsRetranslationLocales: [] })).toEqual([]);
+  });
+
   it('still flags an exact source-copy title (pre-existing behaviour, unchanged)', () => {
     const job = {
       sourceLang: 'de',
