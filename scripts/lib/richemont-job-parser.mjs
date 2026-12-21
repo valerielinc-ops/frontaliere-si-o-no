@@ -156,7 +156,8 @@ function createDocumentReader(context) {
   const requests = {};
   const blocked = {};
   const uselessResources = new Set(['image', 'font', 'media']);
-  let nextRequestAt = 0;
+  let lastRequestAt = -Infinity;
+  let requestSlots = Promise.resolve();
   let rateLimits = 0;
   let robots;
 
@@ -170,21 +171,31 @@ function createDocumentReader(context) {
     rateLimits++;
   }
 
-  async function run(operation, interval = MIN_REQUEST_INTERVAL_MS) {
-    for (let wait = nextRequestAt - Date.now(); wait > 0; wait = nextRequestAt - Date.now()) {
-      await new Promise(resolve => setTimeout(resolve, wait));
-    }
-    nextRequestAt = Date.now() + interval;
-    const result = await operation();
-    if (rateLimits > 0) {
-      const error = new Error('Richemont HTTP 429; stopping the crawl');
-      error.rateLimited = true;
-      throw error;
-    }
-    return result;
+  function reserveRequestSlot(interval, isOpen = () => true) {
+    // Serialize starts without holding the slot for the full HTTP response.
+    const reserved = requestSlots.then(async () => {
+      while (isOpen() && rateLimits === 0) {
+        const wait = lastRequestAt + interval - performance.now();
+        if (wait <= 0) {
+          lastRequestAt = performance.now();
+          return true;
+        }
+        await new Promise(resolve => setTimeout(resolve, Math.ceil(wait)));
+      }
+      return false;
+    });
+    requestSlots = reserved.then(() => {});
+    return reserved;
   }
 
-  async function get(url) {
+  function rateLimitFailure() {
+    const error = new Error('Richemont HTTP 429; stopping the crawl');
+    error.rateLimited = true;
+    return error;
+  }
+
+  async function get(url, interval = MIN_REQUEST_INTERVAL_MS) {
+    if (!await reserveRequestSlot(interval)) throw rateLimitFailure();
     count(requests, url);
     const response = await context.request.get(url, {
       headers: { 'User-Agent': USER_AGENT },
@@ -195,6 +206,7 @@ function createDocumentReader(context) {
     try {
       const status = response.status();
       recordRateLimit(status);
+      if (rateLimits > 0) throw rateLimitFailure();
       return status === 200 ? { html: await response.text() } : { reason: `http_${status}` };
     } finally {
       await response.dispose();
@@ -205,7 +217,7 @@ function createDocumentReader(context) {
     const target = new URL(url, ORIGIN);
     if (target.origin !== ORIGIN || target.username || target.password) return { reason: 'foreign_origin' };
     if (robots === undefined) {
-      const { html, reason } = await run(() => get(`${ORIGIN}/robots.txt`));
+      const { html, reason } = await get(`${ORIGIN}/robots.txt`);
       if (html === undefined) throw new Error(`Richemont robots.txt ${reason}`);
       robots = html;
     }
@@ -217,43 +229,42 @@ function createDocumentReader(context) {
   return {
     async read(url) {
       const { reason, target, interval } = await policy(url);
-      return reason ? { reason } : run(() => get(target.href), interval);
+      return reason ? { reason } : get(target.href, interval);
     },
 
     async render(url, extract) {
       const { reason, target, interval } = await policy(url);
       if (reason) return { reason };
-      return run(async () => {
-        const page = await context.newPage();
-        const before = rateLimits;
-        try {
-          page.on('response', response => {
-            if (new URL(response.url()).origin === ORIGIN) recordRateLimit(response.status());
-          });
-          await page.route('**/*', route => {
-            const request = route.request();
-            const resource = new URL(request.url());
-            if (resource.origin !== ORIGIN || uselessResources.has(request.resourceType())
-              || rateLimits > before || !evaluateRobots(robots, resource.pathname + resource.search, BOT_TOKEN).allowed) {
-              count(blocked, request.url());
-              return route.abort();
-            }
-            if (request.resourceType() === 'document') nextRequestAt = Date.now() + interval;
-            count(requests, request.url());
-            return route.continue();
-          });
-          const response = await page.goto(target.href, { waitUntil: 'domcontentloaded', timeout: HTTP_TIMEOUT_MS });
-          const status = response?.status();
-          if (rateLimits > before) return { reason: 'http_429' };
-          if (status !== 200) return { reason: `http_${status ?? 'unknown'}` };
-          return { data: await extract(page) };
-        } catch (error) {
-          if (rateLimits > before) return { reason: 'http_429' };
-          throw error;
-        } finally {
-          await page.close();
-        }
-      }, interval);
+      const page = await context.newPage();
+      let pageOpen = true;
+      try {
+        page.on('response', response => {
+          if (new URL(response.url()).origin === ORIGIN) recordRateLimit(response.status());
+        });
+        await page.route('**/*', async route => {
+          const request = route.request();
+          const resource = new URL(request.url());
+          if (resource.origin !== ORIGIN || uselessResources.has(request.resourceType())
+            || !evaluateRobots(robots, resource.pathname + resource.search, BOT_TOKEN).allowed
+            || !await reserveRequestSlot(interval, () => pageOpen)) {
+            count(blocked, request.url());
+            if (pageOpen) await route.abort();
+            return;
+          }
+          if (!pageOpen) return;
+          count(requests, request.url());
+          await route.continue();
+        });
+        const response = await page.goto(target.href, { waitUntil: 'domcontentloaded', timeout: HTTP_TIMEOUT_MS });
+        const status = response?.status();
+        if (rateLimits > 0) throw rateLimitFailure();
+        if (status !== 200) return { reason: `http_${status ?? 'unknown'}` };
+        return { data: await extract(page) };
+      } finally {
+        pageOpen = false;
+        await page.close();
+        if (rateLimits > 0) throw rateLimitFailure();
+      }
     },
 
     summary() {

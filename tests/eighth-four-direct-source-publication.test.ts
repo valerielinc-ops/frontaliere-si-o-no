@@ -62,7 +62,7 @@ const providers = [
   { name: 'Ricola', run: fetchAllRicolaJobs, calls: 3, response: (url: string, raw: string, other = false) => url === ricolaUrl ? `${ld(raw, other ? ricolaUrl + '-other' : ricolaUrl)}<h1>${title}</h1><p>${body}</p>` : `<table><tr class="tableaslist_contentrow1"><td><a href="/Vacancies/12345/Description/2">${title}</a> | Laufen</td></tr></table>` },
   { name: 'Rieter', run: fetchAllRieterJobs, calls: 2, response: (url: string, raw: string, other = false) => url === rieterUrl ? `${ld(raw, other ? rieterUrl + '-other' : rieterUrl)}<div class="text">${body}</div>` : `<div class="job"><div class="job-title"><a href="${rieterUrl}">${title}</a></div><div class="job-location">Winterthur</div><div class="job-country">Switzerland</div></div>` },
 ];
-beforeEach(() => { vi.useFakeTimers({ toFake: ['Date', 'setTimeout'] }); vi.spyOn(console, 'log').mockImplementation(() => {}); browserTransport.calls = []; browserTransport.closes = 0; });
+beforeEach(() => { vi.useFakeTimers({ toFake: ['Date', 'performance', 'setTimeout'] }); vi.spyOn(console, 'log').mockImplementation(() => {}); browserTransport.calls = []; browserTransport.closes = 0; });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 for (const provider of providers) {
   describe(`${provider.name} actual producer publication`, () => {

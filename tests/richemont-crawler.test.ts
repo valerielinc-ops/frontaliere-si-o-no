@@ -12,6 +12,8 @@ const runtimeState = vi.hoisted(() => {
     browserAgents: [] as string[],
     documentAgents: [] as string[],
     rateLimitBrowserDetail: false,
+    rateLimitScript: false,
+    robotsDelaySeconds: 0,
   };
 });
 
@@ -79,7 +81,7 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
   const useMarkup = () => ['native-markup', 'global-markup', 'repeated-page', 'missing-country', 'browser-detail', 'browser-shell', 'detail-rate-limited', 'paginated'].includes(runtimeState.scenario);
   const contentFor = (url: string, browser = false) => {
     const robots = url.endsWith('/robots.txt');
-    if (robots) return 'User-agent: *\nAllow: /';
+    if (robots) return `User-agent: *\nAllow: /\nCrawl-delay: ${runtimeState.robotsDelaySeconds}`;
     if (!useMarkup()) return '<html></html>';
     if (url.includes('?')) {
       const switzerland = ['Le Brassus, CH', 'Le Sentier, CH', 'Glovelier, CH', 'Buttes, CH', 'Geneva, CH'];
@@ -129,7 +131,7 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
     newPage: async () => {
       let dom: JSDOM;
       let html = '';
-      let handleRoute: (route: Route) => void;
+      let handleRoute: (route: Route) => void | Promise<void>;
       let onResponse: (response: Response) => void;
       function setContent(value: string) {
         html = value;
@@ -139,25 +141,33 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
         Object.defineProperty(dom.window.HTMLElement.prototype, 'innerText', { get() { return this.textContent; } });
       }
       return {
-        route: async (_glob: string, handler: (route: Route) => void) => { handleRoute = handler; },
+        route: async (_glob: string, handler: (route: Route) => void | Promise<void>) => { handleRoute = handler; },
         on: (_event: string, handler: (response: Response) => void) => { onResponse = handler; },
         goto: async (url: string) => {
           runtimeState.navigation.push(url);
-          const status = statusFor(url, true);
+          let status = 0;
           const respond = () => ({ url: () => url, status: () => status });
-          handleRoute({ request: () => ({ url: () => url, resourceType: () => 'document' }),
-            abort: vi.fn(), continue: () => onResponse(respond()) });
+          await handleRoute({ request: () => ({ url: () => url, resourceType: () => 'document' }),
+            abort: vi.fn(),
+            continue: () => {
+              status = statusFor(url, true);
+              onResponse(respond());
+            } });
           if (runtimeState.scenario === 'native-markup') {
-            for (const [resource, type] of [
+            const resources = [
               ['https://careers.richemont.com/a.js', 'script'],
               ['https://careers.richemont.com/data', 'xhr'],
               ['https://careers.richemont.com/logo.png', 'image'],
               ['https://analytics.example.com/tag.js', 'script'],
-            ]) {
+            ];
+            await Promise.all(resources.map(([resource, type]) =>
               handleRoute({ request: () => ({ url: () => resource, resourceType: () => type }),
                 abort: () => runtimeState.blockedResources.push(resource),
-                continue: () => runtimeState.allowedResources.push(resource) });
-            }
+                continue: () => {
+                  runtimeState.allowedResources.push(resource);
+                  const resourceStatus = statusFor(resource, true);
+                  onResponse({ url: () => resource, status: () => runtimeState.rateLimitScript && type === 'script' ? 429 : resourceStatus });
+                } })));
           }
           setContent(contentFor(url, true));
           return respond();
@@ -250,6 +260,8 @@ afterEach(() => {
   runtimeState.browserAgents.length = 0;
   runtimeState.documentAgents.length = 0;
   runtimeState.rateLimitBrowserDetail = false;
+  runtimeState.rateLimitScript = false;
+  runtimeState.robotsDelaySeconds = 0;
   vi.useRealTimers();
 });
 
@@ -314,6 +326,30 @@ describe('Richemont crawler parser', () => {
     expect(runtimeState.blockedResources).toEqual(['https://careers.richemont.com/logo.png', 'https://analytics.example.com/tag.js']);
     const times = runtimeState.requests.map(({ at }) => at);
     expect(times.slice(1).every((at, i) => at - times[i] >= 2_000)).toBe(true);
+  });
+
+  it.each([0, 3])('spaces concurrent same-origin script and XHR with robots delay %s seconds', async (delay) => {
+    runtimeState.scenario = 'native-markup';
+    runtimeState.robotsDelaySeconds = delay;
+    const { result, advance } = fetchWithFakeTime();
+    await Promise.all([expect(result).resolves.toHaveLength(5), advance()]);
+    const [, document, script, xhr, detail] = runtimeState.requests;
+    const interval = Math.max(2_000, delay * 1_000);
+    expect(new URL(script.url).pathname).toBe('/a.js');
+    expect(new URL(xhr.url).pathname).toBe('/data');
+    expect(script.at - document.at).toBeGreaterThanOrEqual(interval);
+    expect(xhr.at - script.at).toBeGreaterThanOrEqual(interval);
+    expect(detail.at - xhr.at).toBeGreaterThanOrEqual(interval);
+  });
+
+  it('cancels a queued same-origin XHR when a script returns HTTP 429', async () => {
+    runtimeState.scenario = 'native-markup';
+    runtimeState.rateLimitScript = true;
+    const { result, advance } = fetchWithFakeTime();
+    await Promise.all([expect(result).rejects.toThrow('HTTP 429; stopping the crawl'), advance()]);
+    expect(runtimeState.allowedResources).toEqual(['https://careers.richemont.com/a.js']);
+    expect(runtimeState.blockedResources).toContain('https://careers.richemont.com/data');
+    expect(runtimeState.requests).toHaveLength(3);
   });
 
   it('fails closed when the listing returns a server error twice', async () => {
