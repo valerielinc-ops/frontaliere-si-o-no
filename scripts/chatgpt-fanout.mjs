@@ -35,6 +35,7 @@ const RETRIEVED = /^(search_result_groups|search_results|results|entries|retriev
 const DESTINATION = /^(url|link|source_url|uri)$/i;
 const LINK_CHILDREN = /^(items|links|references|sources|entries|results|search_results|search_result_groups|search_display_results)$/i;
 const ASSET = /(?:favicon|thumbnail|icon|image|logo|asset|attachment)/i;
+const ASSET_TYPE = /(?:^|[_-])(?:asset|media|image|thumbnail|favicon|icon|logo|attachment|audio|video)(?:$|[_-])/i;
 const QUERY = /^(q|query|queries|search_query|search_queries|search_model_queries|fanout_queries)$/i;
 const VIDEO = /^(short_videos|video_shorts|short_video_results|video_brevi)$/i;
 
@@ -111,6 +112,10 @@ function responseContents(roots) {
   return roots.map(content => ({ content, tool: false }));
 }
 
+function isAssetNode(node) {
+  return [node.type, node.content_type].some(value => typeof value === 'string' && ASSET_TYPE.test(value));
+}
+
 function inspectRoots(roots) {
   const cited = new Set();
   const retrieved = new Set();
@@ -130,7 +135,7 @@ function inspectRoots(roots) {
     } else if (Array.isArray(node)) {
       for (const child of node) collectLinks(child, output);
     } else if (node && typeof node === 'object') {
-      if (typeof node.type === 'string' && ASSET.test(node.type)) return;
+      if (isAssetNode(node)) return;
       for (const [key, value] of Object.entries(node)) {
         if ((DESTINATION.test(key) && typeof value === 'string') || LINK_CHILDREN.test(key)) collectLinks(value, output);
       }
@@ -141,6 +146,7 @@ function inspectRoots(roots) {
     if (typeof node === 'string' && node.trim() && !/^https?:\/\//i.test(node)) queries.add(node.trim());
     else if (Array.isArray(node)) for (const child of node) collectQueries(child);
     else if (node && typeof node === 'object') {
+      if (isAssetNode(node)) return;
       for (const [key, value] of Object.entries(node)) {
         if (QUERY.test(key)) collectQueries(value);
       }
@@ -151,6 +157,7 @@ function inspectRoots(roots) {
     if (Array.isArray(node)) {
       for (const child of node) walk(child, tool);
     } else if (node && typeof node === 'object') {
+      if (isAssetNode(node)) return;
       for (const [key, value] of Object.entries(node)) {
         if (ASSET.test(key)) continue;
         if (CITED.test(key) || RETRIEVED.test(key)) {
@@ -255,10 +262,10 @@ export function summarizePanel(fanout, observed = []) {
     for (const [id] of PANEL_PROMPTS) {
       const answer = engine === 'chatgpt' ? fanout.find(row => row.id === id) : null;
       const observed = observations.get(id + '/' + engine);
-      const extracted = (answer && !['input_assente', 'non_osservabile'].includes(answer.status) ?
-          { cited: answer.status === 'citato', shortVideos: answer.shortVideos } : null);
-      const cited = observed?.cited ?? extracted?.cited;
-      const shortVideos = observed?.shortVideos ?? extracted?.shortVideos;
+      const extractedCitation = answer && !['input_assente', 'non_osservabile'].includes(answer.status) ?
+        answer.status === 'citato' : undefined;
+      const cited = observed?.cited ?? extractedCitation;
+      const shortVideos = observed?.shortVideos ?? answer?.shortVideos;
       if (typeof cited === 'boolean') counts.osservati++;
       if (cited === true) counts.citati++;
       if (typeof shortVideos === 'boolean') counts.videoBreviOsservabili++;

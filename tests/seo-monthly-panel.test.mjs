@@ -46,6 +46,48 @@ test('citations ignore assets and preserve supported retrieval destinations', ()
   assert.equal(inspectExport(JSON.stringify({ citations: [{ link: own }] })).status, 'citato');
 });
 
+test('asset nodes in the content tree cannot contribute citations or retrieved links', () => {
+  const ours = 'https://frontaliereticino.ch/';
+  const external = 'https://example.ch/article/';
+  const assets = [
+    { content_type: 'image_asset_pointer', metadata: { citations: [{ url: ours }] } },
+    { type: 'thumbnail', metadata: { search_results: [{ url: ours }] } },
+  ];
+  const inspect = parts => inspectExport(JSON.stringify({ message: { author: { role: 'assistant' },
+    content: { content_type: 'multimodal_text', parts } } }));
+  const unavailable = inspect(assets);
+  assert.equal(unavailable.status, 'non_osservabile');
+  assert.deepEqual(unavailable.cited, []);
+  assert.deepEqual(unavailable.retrieved, []);
+  const valid = inspect([...assets, { type: 'text', metadata: {
+    sources: [{ url: external }], short_videos: [{ type: 'thumbnail' }],
+  } }]);
+  assert.equal(valid.status, 'osservato_senza_riscontro');
+  assert.deepEqual(valid.retrieved, [external]);
+  assert.deepEqual(valid.cited, []);
+  assert.equal(valid.shortVideos, true);
+});
+
+test('short video visibility is independent of the citation observation', () => {
+  const fanout = [
+    { id: '01', ...inspectExport(JSON.stringify({ short_videos: [{ url: 'https://example.ch/video/' }] })) },
+    { id: '02', ...inspectExport(JSON.stringify({ short_videos: [] })) },
+    { id: '03', ...inspectExport(JSON.stringify({})) },
+  ];
+  assert.deepEqual(fanout.map(row => row.shortVideos), [true, false, null]);
+  assert.ok(fanout.every(row => row.status === 'non_osservabile'));
+  assert.deepEqual(summarizePanel(fanout).chatgpt, {
+    attesi: 20, osservati: 0, citati: 0, videoBreviOsservabili: 2, videoBreviPresenti: 1,
+  });
+  const manual = [
+    { id: '01', engine: 'chatgpt', shortVideos: false },
+    { id: '03', engine: 'chatgpt', cited: true, shortVideos: true },
+  ];
+  assert.deepEqual(summarizePanel(fanout, manual).chatgpt, {
+    attesi: 20, osservati: 1, citati: 1, videoBreviOsservabili: 3, videoBreviPresenti: 1,
+  });
+});
+
 test('the active conversation branch and its latest visible response determine the observation', () => {
   const node = (parent, role, metadata) => ({ parent, message: { author: { role }, metadata } });
   const own = 'https://frontaliereticino.ch/';
