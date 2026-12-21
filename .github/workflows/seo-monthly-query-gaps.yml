@@ -1,0 +1,28 @@
+name: Audit SEO mensile query-pagina
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/seo-monthly-query-gaps.yml'
+      - 'scripts/*seo-monthly-query-gaps*'
+      - 'scripts/lib/seo-monthly-query-gaps.mjs'
+      - 'tests/seo-monthly-query-gaps.test.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/seo-monthly-query-gaps.test.mjs
