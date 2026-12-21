@@ -86,15 +86,29 @@ export function parseRouteEvidenceJsonl(content) {
   return records;
 }
 
-export async function summarizeBackfillDryRun(report, {
-  expectedKeys,
-  maxElapsedSeconds = 4_800,
-  expectedCommitsByKey = new Map(),
-  expectedHistorySince,
-  routeEvidence = null,
-  measuredElapsedSeconds,
-  workflowStartedAtEpochSeconds,
-} = {}) {
+/**
+ * @param {{
+ *  expectedKeys?: string[] | null,
+ *  maxElapsedSeconds?: number,
+ *  expectedCommitsByKey?: Map<string, number> | Record<string, number>,
+ *  expectedHistorySince?: string,
+ *  routeEvidence?: Iterable<{ crawlerKey?: unknown; routesBefore?: unknown; routesAfter?: unknown }>
+ *    | AsyncIterable<{ crawlerKey?: unknown; routesBefore?: unknown; routesAfter?: unknown }>
+ *    | null,
+ *  measuredElapsedSeconds?: number,
+ *  workflowStartedAtEpochSeconds?: number,
+ * }} [options]
+ */
+export async function summarizeBackfillDryRun(report, options = {}) {
+  const {
+    expectedKeys,
+    maxElapsedSeconds = 4_800,
+    expectedCommitsByKey = new Map(),
+    expectedHistorySince,
+    routeEvidence = null,
+    measuredElapsedSeconds,
+    workflowStartedAtEpochSeconds,
+  } = options;
   const errors = [];
   const requestedExpectedKeys = Array.isArray(expectedKeys) && expectedKeys.length > 0
     ? expectedKeys

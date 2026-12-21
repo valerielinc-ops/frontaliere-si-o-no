@@ -400,7 +400,17 @@ describe('expired route evidence', () => {
   });
 
   it('converts a complete legacy scalar owner to the canonical path-keyed list at archive normalization', () => {
-    const legacy = {
+    const legacy: {
+      slug: string;
+      canton: string;
+      location: string;
+      expiredAt: string;
+      routeOwnerLocale: string;
+      routeOwnerSlug: string;
+      routeOwnerPath: string;
+      routeOwnerCanton: string;
+      routeOwners?: Array<{ locale: string; slug: string; path: string; canton: string }>;
+    } = {
       slug: 'role-lugano',
       canton: 'ZH',
       location: 'Zürich',
@@ -440,7 +450,7 @@ describe('expired route evidence', () => {
     mergeExpiredRouteEvidence(survivor, historical);
 
     const mergedRoutes = localeRouteKeys(survivor, { expired: true });
-    for (const locale of ['it', 'en', 'de', 'fr']) {
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
       expect(mergedRoutes.has(emittedRoutePath(locale, 'ZH', 'shared-flat-route'))).toBe(true);
     }
     expect([...expectedRoutes].filter((route) => !mergedRoutes.has(route))).toEqual([]);
@@ -490,7 +500,7 @@ describe('transferSlugHistory flat-only attribution', () => {
     }, 'unsupported-locale-test', { preserveAllExpiredRoutes });
 
     const routes = localeRouteKeys(survivor, { expired: true });
-    for (const locale of ['it', 'en', 'de', 'fr']) {
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
       expect(routes.has(emittedRoutePath(locale, 'TI', 'ruolo-storico'))).toBe(true);
     }
   });

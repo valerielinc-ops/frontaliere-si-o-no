@@ -325,7 +325,7 @@ describe('expired slice overflow', () => {
       title: `Role for ${id}`,
       location: 'Buchs',
       canton: 'AG',
-      ...(routeOwners ? { routeOwners } : {}),
+      routeOwners: routeOwners ?? [],
     });
     const prior = makeRecord('distinct-ag-posting');
     const incoming = makeRecord('distinct-ag-ti-posting', [{ locale: 'it', slug, path: `/${tiPath}`, canton: 'TI' }]);
@@ -362,6 +362,7 @@ describe('expired slice overflow', () => {
       title: 'Previous AG posting',
       location: 'Buchs',
       canton: 'AG',
+      routeOwners: [],
     };
     const incoming = {
       id: 'exact-ag-ti-posting',

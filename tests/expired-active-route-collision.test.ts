@@ -358,7 +358,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
         aggregatePath: join(root, 'expired-jobs.json'),
       });
       expect(capped).toHaveLength(5000);
-      expect(capped?.some((job: Job) => job.slug === COLLIDING_ROUTE)).toBe(false);
+      expect(capped?.some((job: { slug?: string }) => job.slug === COLLIDING_ROUTE)).toBe(false);
 
       const result = repairExpiredArchiveSlicesAgainstActive([active], { sliceDir });
       const persisted = JSON.parse(
@@ -368,7 +368,7 @@ describe('repairExpiredRoutesAgainstActive', () => {
       expect(result.ghostCount).toBe(1);
       expect(result.mergedSlugs).toBeGreaterThan(0);
       expect(persisted).toHaveLength(5000);
-      expect(persisted.some((job: Job) => job.slug === COLLIDING_ROUTE)).toBe(false);
+      expect(persisted.some((job: { slug?: string }) => job.slug === COLLIDING_ROUTE)).toBe(false);
       expect(active.previousSlugs).toContain('expired-old');
     } finally {
       rmSync(root, { recursive: true, force: true });
