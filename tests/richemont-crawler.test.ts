@@ -3,9 +3,12 @@ import { afterEach, describe, it, expect, vi } from 'vitest';
 
 const runtimeState = vi.hoisted(() => {
   return {
-    scenario: 'none' as 'none' | 'partial-listing' | 'listing-failure' | 'detail-failure' | 'structured-detail' | 'over-total-empty' | 'discovery-error' | 'rate-limited' | 'native-markup' | 'global-markup' | 'repeated-page' | 'missing-country',
+    scenario: 'none' as 'none' | 'partial-listing' | 'listing-failure' | 'detail-failure' | 'structured-detail' | 'over-total-empty' | 'discovery-error' | 'rate-limited' | 'native-markup' | 'global-markup' | 'repeated-page' | 'missing-country' | 'browser-detail' | 'detail-rate-limited' | 'paginated',
     calls: 0,
     requests: [] as { url: string, at: number }[],
+    navigation: [] as string[],
+    allowedResources: [] as string[],
+    blockedResources: [] as string[],
   };
 });
 
@@ -48,7 +51,6 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
             location: 'Geneva, CH',
           })),
           total: null,
-          nextHref: '/en/jobs/?page=2',
         };
       }
       return { rows: [], total: 10 };
@@ -65,27 +67,101 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
             location: 'Geneva, CH',
           })),
           total: null,
-          nextHref: '/en/jobs/?page=2',
         };
       }
       throw new Error('evaluate failed');
     }
     throw new Error('unexpected Richemont runtime call');
   };
-  const useMarkup = () => ['native-markup', 'global-markup', 'repeated-page', 'missing-country'].includes(runtimeState.scenario);
+  const useMarkup = () => ['native-markup', 'global-markup', 'repeated-page', 'missing-country', 'browser-detail', 'detail-rate-limited', 'paginated'].includes(runtimeState.scenario);
+  const contentFor = (url: string, browser = false) => {
+    const robots = url.endsWith('/robots.txt');
+    if (robots) return 'User-agent: *\nAllow: /';
+    if (!useMarkup()) return '<html></html>';
+    if (url.includes('?')) {
+      const switzerland = ['Le Brassus, CH', 'Le Sentier, CH', 'Glovelier, CH', 'Buttes, CH', 'Geneva, CH'];
+      const native = ['native-markup', 'browser-detail', 'detail-rate-limited'].includes(runtimeState.scenario);
+      const paginated = ['repeated-page', 'paginated'].includes(runtimeState.scenario);
+      const second = runtimeState.scenario === 'paginated' && new URL(url).searchParams.has('page');
+      const locations = native ? switzerland : paginated ? Array.from({ length: second ? 1 : 50 }, () => 'Geneva, CH')
+        : [runtimeState.scenario === 'missing-country' ? 'Unknown' : 'Paris, FR', ...switzerland.slice(0, 2)];
+      const start = second ? 51 : 1;
+      const end = start + locations.length - 1;
+      const total = paginated ? 51 : locations.length;
+      const cards = locations.map((location, i) => `
+        <div class="card card-job" data-id="jr${start + i}">
+          <h3 class="card-title"><a href="/en/jobs/jr${start + i}/synthetic-role/">Synthetic role</a></h3>
+          <ul class="job-meta"><li>Maison example</li><li>Workshop</li><li>${location}</li></ul>
+        </div>`);
+      return `<div id="js-job-search-results" data-results="${total}">${cards.join('')}</div>
+        <p>Displaying <strong>${start}</strong> to <strong>${end}</strong> of <strong>${total}</strong> matching jobs</p>`;
+    }
+    if (!browser && runtimeState.scenario === 'browser-detail') return '<main>Loading</main>';
+    const paragraph = 'Assemble the sample components and document any variation in the fictional workshop. ';
+    return `<main><div class="job-detail">
+      <article class="cms-content">
+        <p>${paragraph.repeat(5)}</p><ul><li>Record each measurement in the sample register.</li></ul>
+      </article>
+      <aside class="related-jobs">Unrelated posting</aside>
+    </div></main>`;
+  };
+  const statusFor = (url: string) => {
+    runtimeState.requests.push({ url, at: Date.now() });
+    if (url.endsWith('/robots.txt')) return 200;
+    runtimeState.calls++;
+    if (runtimeState.scenario === 'listing-failure') return 503;
+    if (runtimeState.scenario === 'rate-limited' || (runtimeState.scenario === 'detail-rate-limited' && !url.includes('?'))) return 429;
+    if (runtimeState.scenario === 'detail-failure' && !url.includes('?')) return 404;
+    return 200;
+  };
+  type Route = {
+    request: () => { url: () => string; resourceType: () => string };
+    abort: () => void;
+    continue: () => void;
+  };
+  type Response = { url: () => string; status: () => number };
   const context = {
-    route: vi.fn(),
     newPage: async () => {
       let dom: JSDOM;
+      let html = '';
+      let handleRoute: (route: Route) => void;
+      let onResponse: (response: Response) => void;
+      function setContent(value: string) {
+        html = value;
+        if (!useMarkup()) return;
+        dom?.window.close();
+        dom = new JSDOM(html, { runScripts: 'outside-only' });
+        Object.defineProperty(dom.window.HTMLElement.prototype, 'innerText', { get() { return this.textContent; } });
+      }
       return {
-        setContent: async (html: string) => {
-          if (!useMarkup()) return;
-          dom?.window.close();
-          dom = new JSDOM(html, { runScripts: 'outside-only' });
-          Object.defineProperty(dom.window.HTMLElement.prototype, 'innerText', {
-            get() { return this.textContent; },
-          });
+        route: async (_glob: string, handler: (route: Route) => void) => { handleRoute = handler; },
+        on: (_event: string, handler: (response: Response) => void) => { onResponse = handler; },
+        goto: async (url: string) => {
+          runtimeState.navigation.push(url);
+          const status = statusFor(url);
+          const respond = () => ({ url: () => url, status: () => status });
+          handleRoute({ request: () => ({ url: () => url, resourceType: () => 'document' }),
+            abort: vi.fn(), continue: () => onResponse(respond()) });
+          if (runtimeState.scenario === 'native-markup') {
+            for (const [resource, type] of [
+              ['https://careers.richemont.com/a.js', 'script'],
+              ['https://careers.richemont.com/data', 'xhr'],
+              ['https://careers.richemont.com/logo.png', 'image'],
+              ['https://analytics.example.com/tag.js', 'script'],
+            ]) {
+              handleRoute({ request: () => ({ url: () => resource, resourceType: () => type }),
+                abort: () => runtimeState.blockedResources.push(resource),
+                continue: () => runtimeState.allowedResources.push(resource) });
+            }
+          }
+          setContent(contentFor(url, true));
+          return respond();
         },
+        setContent: async (value: string) => setContent(value),
+        content: async () => html,
+        waitForSelector: async () => {},
+        waitForFunction: async () => {},
+        close: async () => dom?.window.close(),
         evaluate: async (fn: (...args: never[]) => unknown, arg?: unknown) => {
           if (!useMarkup()) return evaluate();
           return dom.window.eval(`(${fn.toString()})(${JSON.stringify(arg)})`);
@@ -94,46 +170,8 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
     },
     request: {
       get: async (url: string) => {
-        runtimeState.requests.push({ url, at: Date.now() });
-        const robots = url.endsWith('/robots.txt');
-        if (!robots) runtimeState.calls++;
-        let status = 200;
-        if (!robots && runtimeState.scenario === 'listing-failure') status = 503;
-        if (!robots && runtimeState.scenario === 'rate-limited') status = 429;
-        return {
-          status: () => status,
-          text: async () => {
-            if (robots) return 'User-agent: *\nAllow: /';
-            if (!useMarkup()) return '<html></html>';
-            if (url.includes('?')) {
-              const switzerland = ['Le Brassus, CH', 'Le Sentier, CH', 'Glovelier, CH', 'Buttes, CH', 'Geneva, CH'];
-              const native = runtimeState.scenario === 'native-markup';
-              const second = new URL(url).searchParams.get('page') === '2' && runtimeState.scenario !== 'repeated-page';
-              const locations = native ? switzerland : second ? [...switzerland.slice(2), 'Berlin, DE']
-                : [...switzerland.slice(0, 2), runtimeState.scenario === 'missing-country' ? 'Unknown' : 'Paris, FR'];
-              const start = second ? 4 : 1;
-              const end = start + locations.length - 1;
-              const total = native ? locations.length : 7;
-              const cards = locations.map((location, i) => `
-                <div class="card card-job" data-id="jr${start + i}">
-                  <h3 class="card-title"><a href="/en/jobs/jr${start + i}/synthetic-role/">Synthetic role</a></h3>
-                  <ul class="job-meta"><li>Maison example</li><li>Workshop</li><li>${location}</li></ul>
-                </div>`);
-              const next = native || second ? '' : '<a rel="next nofollow" href="/en/jobs/?page=2&amp;country=Switzerland&amp;pagesize=50#results">Next</a>';
-              return `<div id="js-job-search-results" data-results="${total}">${cards.join('')}</div>
-                <p>Displaying <strong>${start}</strong> to <strong>${end}</strong> of <strong>${total}</strong> matching jobs</p>
-                <nav class="pagination"><a aria-current="page">${second ? 2 : 1}</a>${next}</nav>`;
-            }
-            const paragraph = 'Assemble the sample components and document any variation in the fictional workshop. ';
-            return `<main><div class="job-detail">
-              <article class="cms-content">
-                <p>${paragraph.repeat(5)}</p><ul><li>Record each measurement in the sample register.</li></ul>
-              </article>
-              <aside class="related-jobs">Unrelated posting</aside>
-            </div></main>`;
-          },
-          dispose: vi.fn(),
-        };
+        const status = statusFor(url);
+        return { status: () => status, text: async () => contentFor(url), dispose: vi.fn() };
       },
     },
   };
@@ -195,6 +233,9 @@ afterEach(() => {
   runtimeState.scenario = 'none';
   runtimeState.calls = 0;
   runtimeState.requests.length = 0;
+  runtimeState.navigation.length = 0;
+  runtimeState.allowedResources.length = 0;
+  runtimeState.blockedResources.length = 0;
   vi.useRealTimers();
 });
 
@@ -248,6 +289,9 @@ describe('Richemont crawler parser', () => {
     ]);
     expect(jobs[0].description).toContain('• Record each measurement');
     expect(jobs[0].description).not.toContain('Unrelated posting');
+    expect(runtimeState.navigation).toHaveLength(1);
+    expect(runtimeState.allowedResources).toEqual(['https://careers.richemont.com/a.js', 'https://careers.richemont.com/data']);
+    expect(runtimeState.blockedResources).toEqual(['https://careers.richemont.com/logo.png', 'https://analytics.example.com/tag.js']);
     const times = runtimeState.requests.map(({ at }) => at);
     expect(times.slice(1).every((at, i) => at - times[i] >= 2_000)).toBe(true);
   });
@@ -265,18 +309,31 @@ describe('Richemont crawler parser', () => {
     expect(runtimeState.calls).toBe(2);
   });
 
-  it('counts the whole worldwide listing and only fetches Swiss details', async () => {
+  it('rejects a rendered worldwide listing before requesting details', async () => {
     runtimeState.scenario = 'global-markup';
     const { result, advance } = fetchWithFakeTime();
+    const rejected = expect(result).rejects.toThrow('did not honour the Switzerland filter');
     await advance();
-    const jobs = await result;
-    expect(jobs.map(({ location }) => location)).toEqual(['Le Brassus', 'Le Sentier', 'Glovelier', 'Buttes', 'Geneva']);
-    expect(runtimeState.requests.map(({ url }) => new URL(url).pathname)).toEqual([
-      '/robots.txt', '/en/jobs/', '/en/jobs/', '/en/jobs/jr1/synthetic-role/',
-      '/en/jobs/jr2/synthetic-role/', '/en/jobs/jr4/synthetic-role/', '/en/jobs/jr5/synthetic-role/',
-      '/en/jobs/jr6/synthetic-role/',
-    ]);
-    expect(runtimeState.requests[2].url).toContain('?page=2&country=Switzerland&pagesize=50');
+    await rejected;
+    expect(runtimeState.requests).toHaveLength(2);
+  });
+
+  it('uses browser navigation for details when a GET has no body', async () => {
+    runtimeState.scenario = 'browser-detail';
+    const { result, advance } = fetchWithFakeTime();
+    await advance();
+    expect(await result).toHaveLength(5);
+    expect(runtimeState.navigation).toHaveLength(6);
+    expect(runtimeState.requests).toHaveLength(12);
+  });
+
+  it('navigates both listing pages before fetching any details', async () => {
+    runtimeState.scenario = 'paginated';
+    const { result, advance } = fetchWithFakeTime();
+    await advance();
+    expect(await result).toHaveLength(51);
+    expect(runtimeState.navigation.map(url => new URL(url).searchParams.get('page'))).toEqual([null, '2']);
+    expect(runtimeState.requests[3].url).toContain('/jr1/');
   });
 
   it('fails closed before enrichment when the server repeats page one', async () => {
@@ -284,7 +341,7 @@ describe('Richemont crawler parser', () => {
     const { result, advance } = fetchWithFakeTime();
     const rejection = expect(result).rejects.toMatchObject({
       specListingFailure: true,
-      specDiscoveredCount: 2,
+      specDiscoveredCount: 50,
       message: expect.stringContaining('did not advance'),
     });
     await advance();
@@ -312,6 +369,18 @@ describe('Richemont crawler parser', () => {
     expect(robots.url).toMatch(/robots\.txt$/);
     expect(listing.at - robots.at).toBe(2_000);
     expect(retry.at - listing.at).toBe(600_000);
+  });
+
+  it('shares the ten-minute cooldown with the detail GET and stops the remaining details', async () => {
+    runtimeState.scenario = 'detail-rate-limited';
+    const { result, advance } = fetchWithFakeTime();
+    const rejected = expect(result).rejects.toThrow('HTTP 429 after cooldown');
+    await advance();
+    await rejected;
+    expect(runtimeState.requests).toHaveLength(4);
+    const [, , first, retry] = runtimeState.requests;
+    expect(first.url).toBe(retry.url);
+    expect(retry.at - first.at).toBe(600_000);
   });
 
   it('fails closed when an empty page reveals a lower declared listing total', async () => {

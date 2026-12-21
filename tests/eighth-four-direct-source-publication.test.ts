@@ -18,6 +18,16 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => ({
       newPage: async () => {
         let html = '';
         return {
+          route: async () => {},
+          on: () => {},
+          goto: async (url: string) => {
+            browserTransport.calls.push(url);
+            html = browserTransport.html(url);
+            return { status: () => 200 };
+          },
+          waitForSelector: async () => {},
+          waitForFunction: async () => {},
+          close: async () => {},
           setContent: async (value: string) => { html = value; },
           evaluate: async (fn: (arg?: unknown) => unknown, arg?: unknown) => {
             const dom = new JSDOM(html);
@@ -62,7 +72,7 @@ for (const provider of providers) {
       vi.stubGlobal('fetch', transport);
       const pending = provider.run(); await vi.runAllTimersAsync(); const jobs = await pending;
       expect(jobs).toHaveLength(1);
-      if (provider.name === 'Richemont') { expect(transport).not.toHaveBeenCalled(); expect(browserTransport.calls).toHaveLength(provider.calls); expect(browserTransport.closes).toBe(provider.calls); }
+      if (provider.name === 'Richemont') { expect(transport).not.toHaveBeenCalled(); expect(browserTransport.calls).toHaveLength(provider.calls); expect(browserTransport.closes).toBe(2); }
       else expect(transport).toHaveBeenCalledTimes(provider.calls);
       const tuple = { postedDate: expected, datePosted: expected, postingDateSource: expected ? 'reported' : 'unknown' };
       expect(jobs[0]).toMatchObject(tuple); expect(Number.isFinite(Date.parse(jobs[0].crawledAt))).toBe(true);
