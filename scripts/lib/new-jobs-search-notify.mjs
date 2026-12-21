@@ -38,10 +38,9 @@ export function logNewJobsIndexNowResults({ results, remaining }) {
 }
 
 export async function notifyFastNewJobs(urls) {
-  if (urls.length === 0) return;
   await Promise.all([
     submitNewJobsSitemap(),
-    submitIndexNowUrlsStreaming(urls, {
+    urls.length > 0 && submitIndexNowUrlsStreaming(urls, {
       batchSize: 500,
       delayMs: 500,
       deadlineMs: Date.now() + 60_000,

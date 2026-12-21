@@ -771,9 +771,13 @@ describe('tiered post-deploy IndexNow submission', () => {
     vi.stubEnv('GITHUB_STEP_SUMMARY', summaryFile);
     vi.stubEnv('INDEXNOW_BUDGET_MS', '100');
     vi.stubEnv('BING_API_KEY', '');
+    const startedAt = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(startedAt);
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       if (String(input) === KEY_LOCATION) return new Response(INDEXNOW_KEY, { status: 200 });
-      return fetchPendingUntilAbort(input, init);
+      return fetchPendingUntilAbort(input, init).finally(() => {
+        clock.mockReturnValue(startedAt + 100);
+      });
     });
     vi.stubGlobal('fetch', fetchMock);
     const logs = vi.spyOn(console, 'log').mockImplementation(() => {});
