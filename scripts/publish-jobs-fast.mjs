@@ -34,6 +34,7 @@ import {
 } from "./lib/jobs-fast-sitemap.mjs";
 import { SITEMAP_SHARD_CAP } from "./lib/sitemap-limits.mjs";
 import {
+  NEW_JOBS_SITEMAP_EMPTY,
   NEW_JOBS_SITEMAP_PATH,
   mergeNewJobsSitemap,
 } from "./lib/new-jobs-sitemap.mjs";
@@ -920,6 +921,9 @@ export function writeDryRunParityDiff(live, rendered, directory) {
 }
 
 const RELATED_JOB_SECTION = /<section class=(?:"related"|related)><h2>[^<]*<\/h2><ul class=(?:"rul"|rul)>[\s\S]*?<\/ul><\/section>/u;
+// Match the job renderer's marked article list, including HTML-minified attributes.
+const RELATED_ARTICLE_SECTION = /<section class="related s-Duf2at" data-relevant-articles=(?:"1"|1)><h2 class=(?:"s-F8Mkz3"|s-F8Mkz3)>[^<]*<\/h2><ul class=(?:"s-QkRjp8"|s-QkRjp8)>(?:(?!<\/?section\b)[\s\S])*?<\/ul><\/section>/u;
+
 
 export function pruneAssetDeferredRelatedLinks(html, deferredLocs) {
   return html.replace(RELATED_JOB_SECTION, (section) => {
@@ -937,7 +941,7 @@ export function pruneAssetDeferredRelatedLinks(html, deferredLocs) {
 }
 
 export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) {
-  // Retain every byte outside the renderer-owned list of related vacancies.
+  // Retain every byte outside the renderer-owned related lists and edge additions.
   const liveWithoutChallenge = live.replace(/<script>([\s\S]*?)<\/script>/giu, (script, body, offset) => {
     const rest = live.slice(offset + script.length);
     return /^\s*<\/body>/iu.test(rest) &&
@@ -960,8 +964,8 @@ export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) 
   const relatedMatchesPlan = Array.isArray(expectedRelatedHrefs) &&
     JSON.stringify(renderedRelatedHrefs) === JSON.stringify(expectedRelatedHrefs);
   return {
-    live: stripFastPageGeneration(liveWithoutChallenge).replace(RELATED_JOB_SECTION, ""),
-    rendered: relatedMatchesPlan ? edgeRendered.replace(RELATED_JOB_SECTION, "") : edgeRendered,
+    live: stripFastPageGeneration(liveWithoutChallenge).replace(RELATED_JOB_SECTION, "").replace(RELATED_ARTICLE_SECTION, ""),
+    rendered: (relatedMatchesPlan ? edgeRendered.replace(RELATED_JOB_SECTION, "") : edgeRendered).replace(RELATED_ARTICLE_SECTION, ""),
     relatedMatchesPlan,
   };
 }
@@ -1532,9 +1536,13 @@ async function publishNewJobsSitemap({
   heartbeat,
 }) {
   const blocks = newJobsSitemapBlocksForRun(receipt, liveIndexablePaths);
+  // Regular sitemap removals do not disqualify the pending-translation URLs
+  // that the full build still admits to the separate 72-hour sitemap.
+  const pendingLocs = new Set(receipt.pendingNewJobLocs || []);
   const removeLocs = new Set();
   for (const locs of removalsByPath.values())
-    for (const loc of locs) removeLocs.add(loc);
+    for (const loc of locs)
+      if (!pendingLocs.has(loc)) removeLocs.add(loc);
   try {
     const liveXml =
       (await fetchLiveText(`${BASE_URL}${NEW_JOBS_SITEMAP_PATH}`, {
@@ -1542,18 +1550,12 @@ async function publishNewJobsSitemap({
       })) ?? "";
     const merged = mergeNewJobsSitemap(liveXml, blocks, {
       removeLocs: [...removeLocs],
-    });
-    const mergedForCompare = merged || "";
-    if (mergedForCompare === liveXml) {
-      console.log("[jobs-fast] new-jobs sitemap unchanged");
+    }) || NEW_JOBS_SITEMAP_EMPTY;
+    if (merged === (liveXml || NEW_JOBS_SITEMAP_EMPTY)) {
+      console.log(`[jobs-fast] new-jobs sitemap unchanged live_eligible_rows=${blocks.length}`);
       return;
     }
-    // Nothing left in the window: the Worker serves an empty urlset when its
-    // R2 copy has no row inside 72 hours, so there is nothing to upload.
-    if (!merged) {
-      console.log("[jobs-fast] new-jobs sitemap has no row inside the window; not uploaded");
-      return;
-    }
+    heartbeat.assertHealthy();
     const dir = path.join(tempDir, "new-jobs-sitemap-payload");
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, NEW_JOBS_SITEMAP_PATH.slice(1)), merged);
@@ -1568,19 +1570,18 @@ async function publishNewJobsSitemap({
       (running) => heartbeat.setChild(running),
     );
     heartbeat.setChild(null);
+    heartbeat.assertHealthy();
     if (result.error) throw result.error;
     if (result.code !== 0)
       throw new Error(`edge publish failed (exit ${result.code})`);
-    const liveAfter = await fetchLiveTextWithRetry(
-      `${BASE_URL}${NEW_JOBS_SITEMAP_PATH}`,
-    );
-    const liveLocs = extractXmlLocs(liveAfter);
-    for (const loc of extractXmlLocs(merged))
-      if (!liveLocs.has(loc)) throw new Error(`live file is missing ${loc}`);
-    console.log(
-      `[jobs-fast] new-jobs sitemap published urls=${extractXmlLocs(merged).size} added=${blocks.length}`,
-    );
-    await notifyFastNewJobs(newlyListedJobUrls(blocks, liveXml, liveLocs));
+    await verifyPublishedSitemaps({
+      updates: new Map([[NEW_JOBS_SITEMAP_PATH, merged]]),
+      removalsByPath: new Map([[NEW_JOBS_SITEMAP_PATH, removeLocs]]),
+    });
+    const liveLocs = extractXmlLocs(merged);
+    const added = newlyListedJobUrls(blocks, liveXml, liveLocs);
+    console.log(`[jobs-fast] new-jobs sitemap published urls=${liveLocs.size} added=${added.length}`);
+    await notifyFastNewJobs(added);
   } catch (error) {
     heartbeat.setChild(null);
     console.error(

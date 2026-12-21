@@ -1,3 +1,4 @@
+import { buildNewJobSitemapRows, type ActiveJobSitemapLocale } from '../build-plugins/shared/activeJobSitemapEligibility';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EDGE_PUSHED_FILES, resolveEdgePushedFileEntry } from '../infra/cloudflare-worker/locale-router.js';
 import { selectedEntries } from '../scripts/publish-edge-files.mjs';
@@ -23,6 +24,21 @@ const receipt = {
     { loc: `${BASE}/nofield/` },
   ],
 };
+
+describe('shared new-job rows', () => {
+  it('admits a recent pending non-Italian source without a regular Italian row', () => {
+    const now = Date.now();
+    const firstSeenAt = new Date(now - 3_600_000).toISOString();
+    const job = { firstSeenAt, needsRetranslation: true, sourceLang: 'de' };
+    const pending = new Map<ActiveJobSitemapLocale, string>([['de', '/de/angebot/']]);
+    const rows = buildNewJobSitemapRows(job, new Map(), pending, BASE, now).rows;
+    expect(rows.map(({ loc }) => loc)).toEqual([`${BASE}/de/angebot/`]);
+    expect(rows[0].block).toContain(`<lastmod>${firstSeenAt}</lastmod>`);
+    expect(rows[0].block).not.toContain('hreflang');
+    expect(newJobsSitemapBlocksForRun({ sitemapEntries: [{ newJobBlocks: rows }] }, new Set(['/de/angebot/']))).toEqual([rows[0].block]);
+    expect(buildNewJobSitemapRows(job, new Map(), pending, BASE, now + 72 * 3_600_000).rows).toEqual([]);
+  });
+});
 
 describe('sitemap-new-jobs.xml edge registration', () => {
   it('is served from R2 by the Worker and refreshed by the fast lane and the full publish', () => {

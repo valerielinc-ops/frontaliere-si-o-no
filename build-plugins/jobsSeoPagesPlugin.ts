@@ -13,7 +13,7 @@ import { buildArchivedJobPosting, resolveArchivedEmployer, type ArchivedEmployer
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../scripts/lib/job-posting-date.mjs';
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
-import { NEW_JOBS_SITEMAP_FILE, NEW_JOBS_WINDOW_HOURS, createNewJobsCoverage, formatNewJobsCoverageLog, newJobFirstSeenIso, renderNewJobsSitemap, renderNewJobsSitemapEntry } from '../scripts/lib/new-jobs-sitemap.mjs';
+import { NEW_JOBS_SITEMAP_FILE, NEW_JOBS_WINDOW_HOURS, createNewJobsCoverage, formatNewJobsCoverageLog, newJobFirstSeenIso, renderNewJobsSitemap } from '../scripts/lib/new-jobs-sitemap.mjs';
 import { inferOrphanSlugAliases } from '../scripts/lib/orphan-slug-fuzzy-match.mjs';
 import { resolveRolloutPostingDate, resolveRolloutSchemaPostingDate } from '../scripts/lib/job-posting-date-rollout.mjs';
 import { createActiveJobPostingCoverage } from '../scripts/lib/active-jobposting-coverage.mjs';
@@ -223,7 +223,7 @@ import { registerKeywordLandingPaths } from './shared/keywordLandingPlan';
 import {
  isActiveJobLocaleIndexable,
  isActiveJobLocaleSitemapEligible,
- isActiveJobSitemapEligible,
+ buildNewJobSitemapRows,
  isActiveJobSitemapGroupCandidate,
  activeJobSitemapAlternates,
  isNewJobLocaleSitemapEligible,
@@ -4346,6 +4346,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    requestedIds: [],
    pages: [],
    sitemapEntries: [],
+   pendingNewJobLocs: [...pendingNewJobLocOwner.keys()],
    hubUpdates: [],
   }), 'utf8');
   jobsSeoReuse?.release();
@@ -6084,17 +6085,20 @@ ${staticAnalyticsHtml}
   fs.writeFileSync(process.env.JOBPOSTING_COVERAGE_OUT, JSON.stringify(activeJobPostingCoverage.sidecar()));
  }
  activeJobPostingCoverage.assertComplete('jobposting-coverage');
+ const newJobsSitemapNowMs = Date.now();
  if (options.fastLaneResultFile) {
   fs.mkdirSync(np.dirname(options.fastLaneResultFile), { recursive: true });
   const fastLaneSitemapEntries = activeJobsToRender.flatMap((job) => {
    const canton = sharedResolveJobCanton(job as { canton?: string; location?: string });
    const paths = new Map<typeof localeList[number], string>();
+   const pendingPaths = new Map<typeof localeList[number], string>();
    for (const locale of localeList) {
     const slug = localizedSlug(job, locale);
     const path = buildCanonicalJobDetailPath(locale, job, slug, canton);
     if (jobSitemapLocOwner.get(`${BASE_URL}${path}`) === job) paths.set(locale, path);
+    if (pendingNewJobLocOwner.get(`${BASE_URL}${path}`) === job) pendingPaths.set(locale, path);
    }
-   if (paths.size === 0) return [];
+   if (paths.size === 0 && pendingPaths.size === 0) return [];
    const source = pendingTranslationSourceLocale(job);
    const itPath = paths.get('it');
    const itUrl = itPath && `${BASE_URL}${itPath}`;
@@ -6114,18 +6118,8 @@ ${staticAnalyticsHtml}
     changefreq: itUrl ? 'weekly' : NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ,
     priority: 0.6,
    }));
-   // Keep the existing fast-lane admission for the separate 72-hour sitemap.
-   // Its rows use first seen as lastmod.
-   const newJobFirstSeen = itUrl && isActiveJobSitemapEligible(job)
-    ? newJobFirstSeenIso(job, Date.now())
-    : undefined;
-   const newJobAlternates = newJobFirstSeen ? activeJobSitemapAlternates(paths, null, BASE_URL) : [];
-   const newJobBlocks = newJobFirstSeen
-    ? [...paths.values()].map((path) => {
-     const loc = `${BASE_URL}${path}`;
-     return { loc, block: renderNewJobsSitemapEntry({ loc, alternates: newJobAlternates, lastmod: newJobFirstSeen }) };
-    })
-    : [];
+   const { rows: newJobBlocks } = buildNewJobSitemapRows(job, paths, pendingPaths, BASE_URL, newJobsSitemapNowMs);
+   if (paths.size === 0 && newJobBlocks.length === 0) return [];
    return [{ id: stableJobId(job), ...(itUrl ? { loc: itUrl, urlEntry } : {}), cantonSlug, variants, newJobBlocks }];
   });
   const affectedCantons = new Set<string>([
@@ -6173,6 +6167,7 @@ ${staticAnalyticsHtml}
    requestedIds: [...(activeJobIds ?? [])].sort(),
    pages: fastLaneRenderedPages,
    sitemapEntries: fastLaneSitemapEntries,
+   pendingNewJobLocs: [...pendingNewJobLocOwner.keys()],
    hubUpdates: fastLaneHubUpdates,
   }), 'utf8');
  }
@@ -12451,7 +12446,6 @@ ${staticAnalyticsHtml}
  // sitemap-new-jobs.xml: active jobs first seen in the last 72 h, every owned
  // indexable language, rendered by the same loop as the regular job entries.
  const newJobsSitemapBlocks: string[] = [];
- const newJobsSitemapNowMs = Date.now();
  // Measure for the `[new-jobs-sitemap]` log line: jobs first seen in the window,
  // how many got at least one URL, how many only through their source language.
  const newJobsCoverage = createNewJobsCoverage();
@@ -12506,18 +12500,13 @@ ${staticAnalyticsHtml}
  }
  const hasItalian = sitemapLocalePaths.has('it');
  const hasGroup = source === null ? hasItalian : sitemapLocalePaths.size > 0;
- const newJobFirstSeen = newJobFirstSeenIso(job, newJobsSitemapNowMs);
+ const { lastmod: newJobFirstSeen, sourceLocaleOnly, rows } = buildNewJobSitemapRows(
+  job, sitemapLocalePaths, pendingNewJobPaths, BASE_URL, newJobsSitemapNowMs,
+ );
  if (newJobFirstSeen) {
-  const paths = job.needsRetranslation === true ? pendingNewJobPaths : sitemapLocalePaths;
-  const sourceLocaleOnly = source !== null && source !== 'it';
-  const listed = sourceLocaleOnly ? paths.size > 0 : paths.has('it');
+  const listed = rows.length > 0;
   const hadNewJobGroup = isNewJobLocaleSitemapEligible(job, source ?? 'it');
-  if (listed) {
-   const alternates = sourceLocaleOnly ? [] : activeJobSitemapAlternates(paths, null, BASE_URL);
-   for (const p of paths.values()) {
-    newJobsSitemapBlocks.push(renderNewJobsSitemapEntry({ loc: `${BASE_URL}${p}`, alternates, lastmod: newJobFirstSeen }));
-   }
-  }
+  for (const { block } of rows) newJobsSitemapBlocks.push(block);
   newJobsCoverage.record({
    listed, sourceLocaleOnly, reason: hadNewJobGroup ? 'noIndexableOwnedUrl' : 'thinDescription',
    pendingLocales: source !== null && hasGroup ? [...sitemapLocalePaths.keys()] : [],

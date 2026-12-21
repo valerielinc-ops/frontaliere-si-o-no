@@ -1,3 +1,4 @@
+import { newJobFirstSeenIso, renderNewJobsSitemapEntry } from '../../scripts/lib/new-jobs-sitemap.mjs';
 import {
   detectJobTitleLocaleDetails,
   detectTextLocale,
@@ -127,6 +128,26 @@ export function activeJobSitemapAlternates(
   const defaultPath = localePaths.get('it') ?? (source && localePaths.get(source));
   if (defaultPath) alternates.push({ hreflang: 'x-default', href: baseUrl + defaultPath });
   return alternates;
+}
+
+export function buildNewJobSitemapRows(
+  job: ActiveJobSitemapCandidate & { firstSeenAt?: unknown },
+  regularPaths: ReadonlyMap<ActiveJobSitemapLocale, string>,
+  pendingPaths: ReadonlyMap<ActiveJobSitemapLocale, string>,
+  baseUrl: string,
+  nowMs: number,
+) {
+  const lastmod = newJobFirstSeenIso(job, nowMs);
+  const source = pendingTranslationSourceLocale(job);
+  const sourceLocaleOnly = source !== null && source !== 'it';
+  const paths = job.needsRetranslation === true ? pendingPaths : regularPaths;
+  const listed = lastmod !== null && (sourceLocaleOnly ? paths.size > 0 : paths.has('it'));
+  const alternates = listed && !sourceLocaleOnly ? activeJobSitemapAlternates(paths, null, baseUrl) : [];
+  const rows = listed ? [...paths.values()].map((path) => {
+    const loc = baseUrl + path;
+    return { loc, block: renderNewJobsSitemapEntry({ loc, alternates, lastmod }) };
+  }) : [];
+  return { lastmod, sourceLocaleOnly, rows };
 }
 
 /** Marker for locale shards whose group has no Italian entry in the legacy sitemap. */

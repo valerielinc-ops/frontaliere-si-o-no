@@ -250,11 +250,11 @@ describe('sitemap-jobs.xml eligibility filter', () => {
 
   it('does not treat a keywords-only canonical record as prepass source evidence', () => {
     const source = readFileSync(
-      new URL('../build-plugins/jobsSeoPagesPlugin.ts', import.meta.url),
+      new URL('../build-plugins/shared/activeJobLocaleIndexabilityEvidence.ts', import.meta.url),
       'utf8',
     );
-    const start = source.indexOf('const resolveSourceBackedLocaleIndexabilitySignals =');
-    const end = source.indexOf('const canonicalFallbackKeyForJobLocale =', start);
+    const start = source.indexOf('export function resolveSourceBackedLocaleIndexabilitySignals(');
+    const end = source.indexOf('export function isActiveJobLocaleAdmitted(', start);
     const resolver = source.slice(start, end);
 
     expect(start).toBeGreaterThan(-1);
@@ -508,10 +508,11 @@ describe('pending translation: sitemap eligibility per locale', () => {
     expect(source).toContain('formatNewJobsCoverageLog(newJobsCoverage.summary(), NEW_JOBS_WINDOW_HOURS)');
     const fastLaneEntries = source.slice(
       source.indexOf('const fastLaneSitemapEntries = activeJobsToRender.flatMap'),
-      source.indexOf('const newJobAlternates = newJobFirstSeen'),
+      source.indexOf('const affectedCantons =', source.indexOf('const fastLaneSitemapEntries =')),
     );
     expect(fastLaneEntries).toContain('if (jobSitemapLocOwner.get(`${BASE_URL}${path}`) === job) paths.set(locale, path);');
-    expect(fastLaneEntries).toContain('if (paths.size === 0) return [];');
-    expect(fastLaneEntries).toContain('const newJobFirstSeen = itUrl && isActiveJobSitemapEligible(job)');
+    expect(fastLaneEntries).toContain('if (pendingNewJobLocOwner.get(`${BASE_URL}${path}`) === job) pendingPaths.set(locale, path);');
+    expect(fastLaneEntries).toContain('buildNewJobSitemapRows(job, paths, pendingPaths, BASE_URL, newJobsSitemapNowMs)');
+    expect(source).toContain('job, sitemapLocalePaths, pendingNewJobPaths, BASE_URL, newJobsSitemapNowMs,');
   });
 });
