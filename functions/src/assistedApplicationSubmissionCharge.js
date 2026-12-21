@@ -30,6 +30,9 @@ import {
   hasUnpaidSubmissionDecline,
   unpaidWithdrawalBlocksPayment,
   PAY_LATER_DUNNING_DEADLINE_MS,
+  DAILY_DUNNING_SCHEDULE,
+  DAILY_DUNNING_OFFSETS_MS,
+  startDailyDunning,
 } from './assistedApplicationConstants.js';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplicationSubmissionGuard.js';
@@ -578,9 +581,7 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
     }
 
     if (outcome.kind === 'declined') {
-      const startedAt = charge.dunning?.startedAt || (attempt > 1 && Number(charge.firstAttemptAt)) || nowMs;
-      const dunning = charge.dunning || { startedAt, deadlineAt: startedAt + PAY_LATER_DUNNING_DEADLINE_MS };
-      const firstAttemptAt = Number(charge.firstAttemptAt) || nowMs;
+      const dunning = charge.dunning || startDailyDunning(nowMs);
       const lastError = boundedCode(outcome.code);
       if (attempt >= CHARGE_MAX_ATTEMPTS) {
         // chargePending stays true until the 5.99 € checkout of the order page exists (ensureFallbackPaymentCheckout).
@@ -595,7 +596,10 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
         eventWrite(transaction, orderRef, 'charge-failed', 'charge_failed', { actorEmail: 'automation', attempt, lastError });
         return { recorded: true, status: 'failed' };
       }
-      const dueAt = Math.max(nowMs, firstAttemptAt + CHARGE_ATTEMPT_OFFSETS_MS[attempt]);
+      const daily = dunning.schedule === DAILY_DUNNING_SCHEDULE;
+      const offsets = daily ? DAILY_DUNNING_OFFSETS_MS : CHARGE_ATTEMPT_OFFSETS_MS;
+      const firstAttemptAt = daily ? dunning.startedAt : Number(charge.firstAttemptAt) || nowMs;
+      const dueAt = Math.max(nowMs, firstAttemptAt + offsets[attempt]);
       transaction.set(orderRef, {
         submissionCharge: { status: 'retry_wait', dunning, attempt, nextAttempt: attempt + 1, dueAt, lastError, unknownSince: null },
         updatedAt: ts,
@@ -791,11 +795,13 @@ export async function ensureFallbackPaymentCheckout({ db, orderId, sumup = defau
     await db.runTransaction(async (transaction) => {
       const current = (await transaction.get(orderRef)).data();
       if (!hasUnpaidSubmissionDecline(current) || current.submissionCharge?.dunning) return;
-      const startedAt = Number(current.submissionCharge?.firstAttemptAt) || Number(current.submissionCharge?.failedAt) || nowMs;
+      const charge = current.submissionCharge;
+      const offset = DAILY_DUNNING_OFFSETS_MS[charge?.attempt];
       transaction.set(orderRef, {
-        submissionCharge: { dunning: { startedAt, deadlineAt: startedAt + PAY_LATER_DUNNING_DEADLINE_MS,
-          ...(current.submissionCharge?.status === 'retry_wait' ? { legacyAttempt: current.submissionCharge.attempt } : {}),
-        } },
+        submissionCharge: {
+          dunning: startDailyDunning(nowMs),
+          ...(charge?.status === 'retry_wait' && offset > 0 ? { dueAt: nowMs + offset } : {}),
+        },
       }, { merge: true });
     });
   }
@@ -961,7 +967,7 @@ export async function runSubmissionChargeCycle({ db, sumup = defaultSumUpClient,
       } else {
         if (hasUnpaidSubmissionDecline(order)) {
           await followUp({ db, orderId: doc.id, sumup, nowMs, summary });
-          // Give the order-write trigger a cycle to claim the first notice for a pre-existing decline.
+          // Refresh the retry time after starting dunning for a pre-existing decline.
           if (order.submissionCharge?.status === 'retry_wait' && !order.submissionCharge.dunning) continue;
         }
         const result = await chargeOne({ db, orderId: doc.id, sumup, nowMs, summary });

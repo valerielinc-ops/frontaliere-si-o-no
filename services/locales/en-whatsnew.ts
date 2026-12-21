@@ -15,7 +15,7 @@ const enWhatsnew: Record<string, string> = {
   'whatsNew.v31030.answerMemory.desc': "When the same question comes up in a later assisted application, we prefill it with the free-text answer you confirmed. You can always edit it.",
   'whatsNew.v31029.title': "Pay on submission or apply with a link",
   'whatsNew.v31029.payOnSubmit.title': "Pay only once your application is sent",
-  'whatsNew.v31029.payOnSubmit.desc': "Save your card for €0 and pay €5.99 only when the application has been sent. If you prefer, pay €2.99 right away.",
+  'whatsNew.v31029.payOnSubmit.desc': "Save your card for €0 and pay €5.99 only when the application has been sent. If you prefer, pay €2.99 right away. If the charge fails, we’ll email you each day. You can pay from the order page with another card. After three notices without payment, we may withdraw the application.",
   'whatsNew.v31029.pasteLink.title': "Apply with a link found elsewhere",
   'whatsNew.v31029.pasteLink.desc': "Found a job posting on another site? Paste the link and we prepare the application for €2.99 per link.",
   'whatsNew.v31028.title': "Net salary calculator",

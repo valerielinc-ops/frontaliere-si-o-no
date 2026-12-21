@@ -1,4 +1,3 @@
-import { hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
 /**
  * Email concierge for the one-off assisted-application service (2,99 €).
  *
@@ -37,6 +36,11 @@ import {
   ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES,
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
   hasNoRefundAfterStartConsent,
+  hasUnpaidSubmissionDecline,
+  DAILY_DUNNING_SCHEDULE,
+  DAILY_DUNNING_DAY_MS,
+  DAILY_DUNNING_OFFSETS_MS,
+  DAILY_DUNNING_NOTICE_KEYS,
   isAssistedApplicationOrderActive,
 } from './assistedApplicationConstants.js';
 import { checkAssistedApplicationCv } from './assistedApplicationCvCheck.js';
@@ -1101,8 +1105,16 @@ export function buildCustomerEmail(kind, order, orderId, {
     htmlParts.push(paragraph(fillHtml(section.closing, vars)));
     textParts.push(fill(section.lead, vars), job.text, rows.map(([label, value]) => `${label}: ${value}`).join('\n'), fill(section.closing, vars));
   } else if (DUNNING_COPY_KEYS[kind]) {
-    section = pl[kind === 'charge_declined_1' && order.submissionCharge?.nextAttempt === 3
-      ? 'chargeDeclined2' : DUNNING_COPY_KEYS[kind]];
+    const notice = DAILY_DUNNING_NOTICE_KEYS.indexOf(PAY_LATER_EMAILS[kind].key);
+    const dailyCopy = order.submissionCharge?.dunning?.schedule === DAILY_DUNNING_SCHEDULE && pl.dailyDunning[notice];
+    const legacy = pl[DUNNING_COPY_KEYS[kind]];
+    section = dailyCopy
+      ? { ...legacy, ...dailyCopy }
+      : pl[kind === 'charge_declined_1' && order.submissionCharge?.nextAttempt === 3 ? 'chargeDeclined2' : DUNNING_COPY_KEYS[kind]];
+    if (dailyCopy && kind === 'charge_final_notice'
+      && zurichDay.format(nowMs) === zurichDay.format(order.submissionCharge.dunning.deadlineAt)) {
+      section.closing = legacy.closing;
+    }
     htmlParts.push(paragraph(fillHtml(section.lead, vars)), job.html, paragraph(fillHtml(section.detail, vars)),
       paragraph(fillHtml(section.pay, vars)), brandButton(pageUrl, fill(section.cta, vars)), paragraph(fillHtml(section.closing, vars)));
     textParts.push(fill(section.lead, vars), job.text, fill(section.detail, vars), fill(section.pay, vars),
@@ -1482,7 +1494,7 @@ async function ensureEmailProviders() {
  * @param {{kind:'application-concierge', id:string}} [args.trackingTarget] alternate event ledger for a parent service
  * @param {(order:object, transaction:object)=>Promise<boolean>|boolean} [args.eligible] rechecks lifecycle eligibility inside the claim transaction
  */
-export async function sendOrderNotification({ db, orderId, key, build, recipientOverride = '', meta = {}, audience = null, nowMs = Date.now(), recordRef = null, trackingTarget = null, eligible = null }) {
+export async function sendOrderNotification({ db, orderId, key, build, recipientOverride = '', meta = {}, audience = null, nowMs = Date.now(), recordRef = null, trackingTarget = null, eligible = null, ambiguousStaleSend = Boolean(recordRef) }) {
   const orderRef = recordRef || orderRefFor(db, orderId);
   const testMode = Boolean(recipientOverride);
 
@@ -1496,7 +1508,7 @@ export async function sendOrderNotification({ db, orderId, key, build, recipient
     const claim = await claimNotification(db, orderRef, key, nowMs, {
       eligible,
       audience,
-      ambiguousStaleSend: Boolean(recordRef),
+      ambiguousStaleSend,
     });
     if (!claim.ok) return { ok: false, key, skipped: true, reason: claim.reason };
     ({ order, misdelivered } = claim);
@@ -1702,12 +1714,46 @@ const DUNNING_COPY_KEYS = Object.freeze({
   charge_failed: 'chargeFailed',
   charge_final_notice: 'chargeFinalNotice',
 });
-const DUNNING_FINAL_NOTICE_MS = 2 * 24 * 60 * 60 * 1000;
+const DUNNING_FINAL_NOTICE_MS = 2 * DAILY_DUNNING_DAY_MS;
+// The hourly sweep has a full hour to pick up a still-unresolved attempt.
+const DAILY_DUNNING_WAIT_MS = 60 * 60 * 1000;
+const zurichDay = new Intl.DateTimeFormat('it-CH', { timeZone: 'Europe/Zurich', dateStyle: 'short' });
 
 function dunningDue(order, key, nowMs) {
   const deadline = timestampMillis(order.submissionCharge?.dunning?.deadlineAt);
   return hasUnpaidSubmissionDecline(order) && order.submissionStatus === 'submitted'
     && deadline > nowMs && (order.notifications?.[key]?.status !== 'sent' || wasSentToOwner(order, key));
+}
+
+function dailyNoticeDue(order, key, nowMs) {
+  if (order.unpaidWithdrawal || !dunningDue(order, key, nowMs)) return false;
+  const charge = order.submissionCharge;
+  const notice = DAILY_DUNNING_NOTICE_KEYS.indexOf(key);
+  const startedAt = timestampMillis(charge.dunning.startedAt);
+  const plannedAt = startedAt + DAILY_DUNNING_OFFSETS_MS[notice];
+  if (!startedAt || nowMs < plannedAt || nowMs >= plannedAt + DAILY_DUNNING_DAY_MS) return false;
+
+  const day = zurichDay.format(nowMs);
+  if (DAILY_DUNNING_NOTICE_KEYS.slice(0, notice).some(otherKey => {
+    const entry = order.notifications?.[otherKey];
+    const claimedAt = timestampMillis(entry?.claimedAt);
+    if (entry?.status === 'sending' && claimedAt && nowMs - claimedAt < CLAIM_TTL_MS) return true;
+    const sentAt = timestampMillis(entry?.sentAt) ?? claimedAt;
+    return ['sending', 'sent', 'ambiguous'].includes(entry?.status) && sentAt && zurichDay.format(sentAt) === day;
+  })) return false;
+
+  const declined = charge.status === 'failed' || (charge.status === 'retry_wait'
+    && charge.attempt >= notice + 1 && charge.nextAttempt === charge.attempt + 1);
+  return notice === 0 || declined || nowMs >= plannedAt + DAILY_DUNNING_WAIT_MS;
+}
+
+function dailyOrLegacy(spec) {
+  return {
+    ...spec,
+    due: (order, nowMs) => order.submissionCharge?.dunning?.schedule === DAILY_DUNNING_SCHEDULE
+      ? dailyNoticeDue(order, spec.key, nowMs)
+      : spec.due(order, nowMs),
+  };
 }
 
 function declinedEmail(attempt, key) {
@@ -1734,21 +1780,22 @@ const PAY_LATER_EMAILS = Object.freeze({
       && order.submissionCharge?.status === 'succeeded' && !order.submissionCharge?.duplicate && order.unpaidWithdrawal?.status !== 'sent',
     at: (order) => timestampMillis(order.submissionCharge?.chargedAt),
   },
-  charge_declined_1: declinedEmail(1, NOTIFICATION_KEYS.customerChargeDeclined1),
-  charge_declined_2: declinedEmail(2, NOTIFICATION_KEYS.customerChargeDeclined2),
+  charge_declined_1: dailyOrLegacy(declinedEmail(1, NOTIFICATION_KEYS.customerChargeDeclined1)),
+  charge_declined_2: dailyOrLegacy(declinedEmail(2, NOTIFICATION_KEYS.customerChargeDeclined2)),
   charge_failed: {
     key: NOTIFICATION_KEYS.customerChargeFailed,
-    due: (order, nowMs) => !order.unpaidWithdrawal && dunningDue(order, NOTIFICATION_KEYS.customerChargeFailed, nowMs)
+    due: (order, nowMs) => order.submissionCharge?.dunning?.schedule !== DAILY_DUNNING_SCHEDULE
+      && !order.unpaidWithdrawal && dunningDue(order, NOTIFICATION_KEYS.customerChargeFailed, nowMs)
       && order.paymentStatus === 'charge_failed' && order.submissionCharge?.status === 'failed',
     at: (order) => timestampMillis(order.submissionCharge?.failedAt),
   },
-  charge_final_notice: {
+  charge_final_notice: dailyOrLegacy({
     key: NOTIFICATION_KEYS.customerChargeFinalNotice,
     due: (order, nowMs) => !order.unpaidWithdrawal && dunningDue(order, NOTIFICATION_KEYS.customerChargeFinalNotice, nowMs)
       && order.paymentStatus === 'charge_failed' && order.submissionCharge?.status === 'failed'
       && timestampMillis(order.submissionCharge?.dunning?.deadlineAt) - nowMs <= DUNNING_FINAL_NOTICE_MS,
     at: (order) => timestampMillis(order.submissionCharge?.dunning?.startedAt),
-  },
+  }),
   not_charged: {
     key: NOTIFICATION_KEYS.customerNotCharged,
     due: (order) => isPayLater(order) && order.paymentStatus === 'authorized' && order.submissionStatus === 'refunded',
@@ -1773,12 +1820,14 @@ function receiptAlreadyInSubmittedEmail(order, nowMs) {
   return entry?.status === 'sending' && nowMs - (timestampMillis(entry.claimedAt) || 0) < CLAIM_TTL_MS;
 }
 
-async function sendPayLaterEmail({ db, orderId, kind, nowMs }) {
+async function sendPayLaterEmail({ db, orderId, order, kind, nowMs }) {
   const spec = PAY_LATER_EMAILS[kind];
   return sendOrderNotification({
     db,
     orderId,
     key: spec.key,
+    ambiguousStaleSend: order.submissionCharge?.dunning?.schedule === DAILY_DUNNING_SCHEDULE
+      && DAILY_DUNNING_NOTICE_KEYS.includes(spec.key),
     eligible: (order) => spec.due(order, nowMs) && (kind !== 'charged' || !receiptAlreadyInSubmittedEmail(order, nowMs)),
     build: (order, { autologin } = {}) => buildCustomerEmail(kind, order, orderId, { nowMs, autologin }),
     nowMs,
@@ -1927,7 +1976,7 @@ export async function handleAssistedApplicationOrderWritten(
   // «Paga dopo»: the charge went through, was refused, or the order closed without going out.
   for (const kind of payLaterEmailTransitions(before, after, nowMs)) {
     if (!conciergeChild || kind === 'application_withdrawn_unpaid') {
-      results.push(await sendPayLaterEmail({ db, orderId, kind, nowMs }));
+      results.push(await sendPayLaterEmail({ db, orderId, order: after, kind, nowMs }));
     }
   }
 
@@ -1967,7 +2016,7 @@ export async function runAssistedApplicationNotificationSweep({ db, nowMs = Date
       const settledAt = spec.at(order);
       if (!settledAt || nowMs - settledAt > PAY_LATER_EMAIL_WINDOW_MS) continue;
       if (!notificationNeedsRetry(notifications[spec.key], nowMs) && !wasSentToOwner(order, spec.key)) continue;
-      const result = await sendPayLaterEmail({ db, orderId: doc.id, kind, nowMs });
+      const result = await sendPayLaterEmail({ db, orderId: doc.id, order, kind, nowMs });
       if (result.ok) summary.payLater = (summary.payLater || 0) + 1;
       else if (!result.skipped) summary.failed += 1;
     }

@@ -15,7 +15,7 @@ const frWhatsnew: Record<string, string> = {
   'whatsNew.v31030.answerMemory.desc': "Si la même question revient dans une candidature assistée, nous la préremplissons avec la réponse en texte libre que tu as confirmée. Tu peux toujours la modifier.",
   'whatsNew.v31029.title': "Paie à l’envoi ou postule avec un lien",
   'whatsNew.v31029.payOnSubmit.title': "Tu paies seulement quand la candidature est envoyée",
-  'whatsNew.v31029.payOnSubmit.desc': "Tu enregistres ta carte pour 0 € et tu paies 5,99 € seulement quand la candidature est envoyée. Si tu préfères, tu paies 2,99 € tout de suite.",
+  'whatsNew.v31029.payOnSubmit.desc': "Tu enregistres ta carte pour 0 € et tu paies 5,99 € seulement quand la candidature est envoyée. Si tu préfères, tu paies 2,99 € tout de suite. Si le prélèvement échoue, nous t’envoyons un rappel chaque jour. Tu peux payer sur la page de commande avec une autre carte. Après trois rappels sans paiement, nous pouvons retirer ta candidature.",
   'whatsNew.v31029.pasteLink.title': "Postule avec un lien trouvé ailleurs",
   'whatsNew.v31029.pasteLink.desc': "Tu as trouvé une offre sur un autre site ? Colle le lien et nous préparons la candidature pour 2,99 € par lien.",
   'whatsNew.v31028.title': "Calculateur de salaire net",
