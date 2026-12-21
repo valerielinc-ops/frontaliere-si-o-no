@@ -624,6 +624,29 @@ function selectPublicPhone(telLinks, currentPhone) {
   return undefined;
 }
 
+// A first-party contact paragraph can use plain text and <br> as row
+// boundaries. Only recover a labelled phone followed by a separate WhatsApp row.
+function hasSeparatePharmacyPhoneLine(link) {
+  const paragraph = link.parentElement;
+  if (paragraph?.tagName !== 'P' || link.hasAttribute('aria-label') || link.hasAttribute('aria-labelledby')
+    || link.closest('li,dd,td,th')
+    || [...paragraph.children].some((child) => !['A', 'BR'].includes(child.tagName))) return false;
+
+  const phoneLabel = link.previousSibling;
+  const separator = link.nextSibling;
+  const whatsappLabel = separator?.nextSibling;
+  const whatsappLink = whatsappLabel?.nextSibling;
+  return phoneLabel?.nodeType === 3
+    && /^(?:tel\.?|telefono)\s*:?$/i.test(text(phoneLabel.textContent))
+    && (!phoneLabel.previousSibling || phoneLabel.previousSibling.nodeName === 'BR')
+    && separator?.nodeName === 'BR'
+    && whatsappLabel?.nodeType === 3 && /^whatsapp\s*:?$/i.test(text(whatsappLabel.textContent))
+    && whatsappLink?.nodeName === 'A'
+    && /^https:\/\/wa\.me\/\d+\/?$/i.test(whatsappLink.getAttribute('href') || '')
+    && (!whatsappLink.nextSibling || (whatsappLink.nextSibling.nodeType === 3
+      && !text(whatsappLink.nextSibling.textContent) && !whatsappLink.nextSibling.nextSibling));
+}
+
 function extractHtmlFacts(html, pharmacy, source) {
   const dom = new JSDOM(String(html || ''));
   const document = dom.window.document;
@@ -632,16 +655,19 @@ function extractHtmlFacts(html, pharmacy, source) {
 
   const wanted = new Set(source.fields || []);
   const facts = {};
-  const telLinks = [...document.querySelectorAll('a[href^="tel:"]')]
+  const phoneLinks = [...document.querySelectorAll('a[href^="tel:"]')];
+  const telLinks = phoneLinks
     .map((link) => {
       const label = text(link.textContent);
       const contactText = text((link.closest('li') || link.parentElement)?.textContent)
         .replace(label, ' ');
       const contactKind = phoneContactKindForLink(link);
+      const separatePhoneLine = source.sourceType === 'pharmacy' && wanted.has('phone')
+        && phoneLinks.length === 1 && contactKind === 'ambiguous' && hasSeparatePharmacyPhoneLine(link);
       return {
         value: link.getAttribute('href')?.replace(/^tel:/i, '').trim(),
         label,
-        contactKind: contactKind === 'unknown' ? phoneContactKind(contactText) : contactKind,
+        contactKind: separatePhoneLine ? 'primary' : contactKind === 'unknown' ? phoneContactKind(contactText) : contactKind,
       };
     })
     .filter((entry) => digits(entry.value).length >= 8);
