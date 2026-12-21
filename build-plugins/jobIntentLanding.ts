@@ -186,12 +186,14 @@ const INTENT_COPY: Record<JobIntentKey, Record<JobLandingLocale, IntentCopy>> = 
 // Work signals must qualify the days in the same clause. Check each field
 // separately so a title or a general requirement cannot qualify opening hours.
 const WEEKEND_DAYS = /\b(?:week[ -]?ends?|fine settimana|sabat[oi]|domenic(?:a|he|ale|ali)|saturdays?|sundays?|wochenend(?:e[ns]?)?|samstag(?:s|en)?|sonntag(?:s|en)?|samedis?|dimanches?)\b/g;
-const WEEKEND_WORK = /\b(?:lavor(?:o|are|ando)|turn[oi]|work(?:ing)?|shifts?|arbeit(?:en)?|schicht(?:en)?|einsatz(?:e)?|travail(?:ler)?)\b/g;
+const WEEKEND_WORK = /\b(?:lavor(?:o|are|ando)|turn[oi]|work(?:ing)?|shifts?|arbeit(?:en)?|schicht(?:en)?|einsatz(?:e)?|travail(?:ler)?|service en salle)\b/g;
 const WEEKEND_COMPOUND_WORK = /\bwochenend(?:arbeit|dienst(?:e)?|schicht(?:en)?|einsatz)\b/;
 const WEEKEND_AVAILABILITY = /\b(?:disponibilita|availability|available|bereitschaft|disponibilite|disponible)\b/g;
 const DIRECT_TIME_LINK = /^(?:[\s:,-]|\b(?:anche|il|i|la|le|nel|nei|nelle|al|ai|alla|alle|durante|in|per|richiest[oaie]|on|at|over|during|for|required|am|an|zum|fur|auch|erforderlich|les|du|en|pour|pendant|de|demandee|requise|exigee)\b)*$/;
 const AVAILABILITY_OTHER_OBJECT = /\b(?:parcheggi[oa]|parking|car parks?|parkplatze?|taxis?|navett[ae]|shuttles?|navettes?|services?|servizi[oa]|dienstleistungen?)\b/;
 const RECRUITMENT_CONTEXT = /\b(?:colloqui[oi]|selezion[ei]|interviews?|entretiens?|selection|vorstellungs(?:gesprach|gesprache)|bewerbungs(?:gesprach|gesprache))\b/;
+const RECRUITMENT_DETAILS = /\b(?:dettagli (?:al|in sede di) colloquio|details? (?:at|during) (?:the )?interview|details? (?:im|beim) vorstellungsgesprach|details? (?:a|lors de) l['’]entretien)\b/g;
+const SHIFT_MODIFIERS = /\b(?:seral[ei]|notturn[oi]|diurn[oi]|mattutin[oi]|a rotazione|alternat[oi]|evening|night|daytime|rotating|early|late|abwechselnd|wechselnd|sp[ae]t|nachts?|de jour|de nuit|en soiree|tournants?)\b/g;
 const EXPERIENCE_EXCEPTION = /\b(?:senza (?:alcuna )?esperienza|(?:without (?:any )?|no )experience|ohne (?:jegliche )?(?:berufs)?erfahrung|sans (?:aucune )?experience)\b/g;
 const WEEKEND_EXCLUDED_CONTEXT = /\b(?:non|nessun[oa]?|senza|mai|esclus[oaie]|facoltativ[oaie]|liber[oi]|riposo|tempo libero|chius[oi]|apert[oi]|apertura|event[oi]|no|not|never|without|off|free|leisure|excluded|optional|closed|opening|open hours|events?|festival|kein(?:e[nsrm]?)?|nicht|nie|ohne|ausgeschlossen|ausgenommen|freiwillig|frei(?:e[nsrm]?)?|freizeit|geschlossen|geoffnet|offnungszeiten|veranstaltung(?:en)?|pas|jamais|sans|exclu(?:e|s|es)?|facultati(?:f|ve)s?|repos|temps libre|libres?|ferme(?:e|s|es)?|ouvert(?:e|s|es)?|ouverture|evenement(?:s)?)\b/;
 const WEEKEND_SIGNAL_DISTANCE = 55;
@@ -210,7 +212,7 @@ const WEEKEND_REQUIREMENT_START = new RegExp(`,\\s*(?=(?:${
 function matchesWeekendClause(clause: string): boolean {
   // An experience waiver does not waive the weekend requirement. Preserve
   // other exclusions and check them once per day, before considering signals.
-  const text = clause.replace(EXPERIENCE_EXCEPTION, ' ');
+  const text = clause.replace(EXPERIENCE_EXCEPTION, ' ').replace(RECRUITMENT_DETAILS, ' ');
   const workSignals = [...text.matchAll(WEEKEND_WORK)];
   const availabilitySignals = [...text.matchAll(WEEKEND_AVAILABILITY)];
   if (WEEKEND_COMPOUND_WORK.test(text) && !WEEKEND_EXCLUDED_CONTEXT.test(text) && !RECRUITMENT_CONTEXT.test(text)) return true;
@@ -219,15 +221,20 @@ function matchesWeekendClause(clause: string): boolean {
     const context = text.slice(Math.max(0, day.index - WEEKEND_CONTEXT_DISTANCE), dayEnd + WEEKEND_CONTEXT_DISTANCE);
     if (WEEKEND_EXCLUDED_CONTEXT.test(context) || RECRUITMENT_CONTEXT.test(context)) return false;
     const hasOtherAvailability = AVAILABILITY_OTHER_OBJECT.test(context);
-    const linksToDay = (signal: RegExpMatchArray, direct: boolean) => {
+    const gapToDay = (signal: RegExpMatchArray) => {
       const signalEnd = signal.index + signal[0].length;
-      const gap = signal.index < day.index ? text.slice(signalEnd, day.index) : text.slice(dayEnd, signal.index);
-      return gap.length <= WEEKEND_SIGNAL_DISTANCE && (!direct || DIRECT_TIME_LINK.test(gap));
+      return signal.index < day.index ? text.slice(signalEnd, day.index) : text.slice(dayEnd, signal.index);
     };
     // With a nearby amenity, a generic mention of work cannot qualify the day.
-    // Standalone availability must always link the candidate directly to time.
-    return workSignals.some((signal) => linksToDay(signal, hasOtherAvailability))
-      || (!hasOtherAvailability && availabilitySignals.some((signal) => linksToDay(signal, true)));
+    // A work schedule can still use shift modifiers; standalone availability cannot.
+    return workSignals.some((signal) => {
+      const gap = gapToDay(signal);
+      return gap.length <= WEEKEND_SIGNAL_DISTANCE
+        && (!hasOtherAvailability || DIRECT_TIME_LINK.test(gap.replace(SHIFT_MODIFIERS, ' ')));
+    }) || (!hasOtherAvailability && availabilitySignals.some((signal) => {
+      const gap = gapToDay(signal);
+      return gap.length <= WEEKEND_SIGNAL_DISTANCE && DIRECT_TIME_LINK.test(gap);
+    }));
   });
 }
 

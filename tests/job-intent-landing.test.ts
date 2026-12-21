@@ -172,6 +172,24 @@ describe('job intent landings', () => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
   });
 
+  it.each([
+    'Turni il sabato e la domenica (dettagli al colloquio).',
+    'Addetto al parcheggio con turni serali il sabato.',
+    'Addetto al parcheggio, turni a rotazione il sabato.',
+    'Evening shifts on Saturday (details during the interview).',
+    'Horaires de travail : service en salle le dimanche.',
+  ])('keeps a stated weekend duty with shift details or a recruitment note: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
+  it.each([
+    'Turni facoltativi il sabato (dettagli al colloquio).',
+    'Addetto al parcheggio con turni a rotazione, sabato escluso.',
+    'Festival le dimanche : service en salle pour les visiteurs.',
+  ])('keeps optional or unrelated work out of the weekend feed: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
   it('uses the same five active, distinct Ticino jobs in its feed and related links', () => {
     const now = new Date();
     const dates = (days: number) => new Date(now.getTime() + days * 86_400_000).toISOString();
