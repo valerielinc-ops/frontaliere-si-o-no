@@ -1,7 +1,7 @@
 {
   "key": "4-b-ch",
   "label": "4B AG",
-  "generatedAt": "2026-12-21T09:31:22.620Z",
+  "generatedAt": "2026-12-21T21:19:11.800Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4323,
-  "avgDurationMs": 4323,
+  "durationMs": 5456,
+  "avgDurationMs": 5456,
   "durationHistory": [
-    4323
+    5456
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://jobs.4-b.ch/fachspezialist-payroll-mwd-40-im-job-sharing-de-j736.html",
       "source": "4B AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:31:19.086Z",
+      "crawledAt": "2026-12-21T21:19:06.602Z",
       "addressLocality": "Hochdorf",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 42400,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T09:31:19.086Z",
+      "validThrough": "2027-02-11T21:19:06.602Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
+  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
 }
