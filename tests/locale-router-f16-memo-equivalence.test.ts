@@ -280,3 +280,49 @@ describe('F16 request profile log (phase 0)', () => {
     )).toBe('scaduto');
   });
 });
+
+describe('F16 phase 2 recovery', () => {
+  it('rereads the marker at 30 seconds and retries failures', async () => {
+    const session = openSession(live, {});
+    sessions.push(session);
+    const realNow = Date.now;
+    const start = realNow();
+    const markerReads = (calls: string[]) => calls.filter((call) => call.endsWith('/cdn-build-id.txt')).length;
+    try {
+      Date.now = () => start;
+      expect(markerReads((await session.send('/en/find-jobs-zurich/missing-one/')).fetches)).toBe(1);
+      session.network.state.marker = 'unavailable';
+      Date.now = () => start + 29_999;
+      expect(markerReads((await session.send('/en/find-jobs-zurich/missing-two/')).fetches)).toBe(0);
+      Date.now = () => start + 30_000;
+      expect(markerReads((await session.send('/en/find-jobs-zurich/missing-three/')).fetches)).toBe(1);
+      session.network.state.marker = 'ok';
+      expect(markerReads((await session.send('/en/find-jobs-zurich/missing-four/')).fetches)).toBe(1);
+    } finally {
+      Date.now = realNow;
+    }
+  });
+
+  it('stops redirecting to a removed canton root when the five-minute memo expires', async () => {
+    const session = openSession(live, {});
+    sessions.push(session);
+    const realNow = Date.now;
+    const start = realNow();
+    const path = '/en/find-jobs-zurich/expired-engineer/';
+    try {
+      Date.now = () => start;
+      expect((await session.send(path)).observed.status).toBe(301);
+      session.network.state.root = 'missing';
+      Date.now = () => start + 299_999;
+      const warm = await session.send(path);
+      expect(warm.observed.status).toBe(301);
+      expect(warm.fetches.some((call: string) => call.endsWith('/en/find-jobs-zurich/'))).toBe(false);
+      Date.now = () => start + 300_000;
+      const expired = await session.send(path);
+      expect(expired.observed.status).toBe(404);
+      expect(expired.fetches.some((call: string) => call.endsWith('/en/find-jobs-zurich/'))).toBe(true);
+    } finally {
+      Date.now = realNow;
+    }
+  });
+});

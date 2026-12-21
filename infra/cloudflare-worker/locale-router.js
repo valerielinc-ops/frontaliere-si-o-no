@@ -80,8 +80,9 @@ import {
   sectionTreeBucket,
   sectionUsesHashFanout,
 } from './ticino-tree-bucket.js';
-import { createSectionTreeLayoutReader } from './section-tree-layout.js';
+import { createSectionTreeLayoutReader, SECTION_TREE_LAYOUT_CACHE_TTL_MS } from './section-tree-layout.js';
 import {
+  parseSectionTreeLayoutRegistry,
   SECTION_TREE_LAYOUT_CDN_BASE,
   SECTION_TREE_LAYOUT_REGISTRY_URL,
 } from './section-tree-layout-schema.js';
@@ -1080,6 +1081,33 @@ async function redirectTargetIsLive(pathname, origin) {
   return (await redirectTargetAvailability(pathname, origin)) === 'live';
 }
 
+const CANTON_ROOT_MEMO_TTL_MS = 5 * 60_000;
+const CANTON_ROOT_MEMO_LIMIT = 128;
+const cantonRootMemo = new Map();
+
+async function cantonRootIsLive(pathname, origin) {
+  const route = matchSection(pathname);
+  if (!route || pathname !== `${route.prefix}/` || EDITORIAL_SECTIONS.has(route.section)) {
+    return redirectTargetIsLive(pathname, origin);
+  }
+  const upstream = new URL(pathname, `https://${origin}`);
+  const key = upstream.href;
+  const checkedAt = Date.now();
+  if ((cantonRootMemo.get(key) ?? 0) > checkedAt) return true;
+  cantonRootMemo.delete(key);
+  // A cached upstream 200 would restart the five-minute window after removal.
+  const availability = await probeAvailability(upstream, {
+    headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' },
+    cf: { cacheEverything: false, cacheTtl: 0 },
+  });
+  if (availability !== 'live') return false;
+  if (cantonRootMemo.size >= CANTON_ROOT_MEMO_LIMIT) {
+    cantonRootMemo.delete(cantonRootMemo.keys().next().value);
+  }
+  cantonRootMemo.set(key, checkedAt + CANTON_ROOT_MEMO_TTL_MS);
+  return true;
+}
+
 // Why a verification fetch or its JSON parse threw. Only the error class is
 // logged: the message could quote the requested URL.
 function verificationFailure(error, signal) {
@@ -1162,6 +1190,24 @@ async function fetchJobCanonBuildId(outerSignal) {
     clearTimeout(timer);
   }
 }
+const JOB_RECOVERY_MARKER_TTL_MS = 30_000;
+let jobRecoveryMarkerMemo;
+
+async function fetchJobRecoveryMarker() {
+  const startedAt = Date.now();
+  if (jobRecoveryMarkerMemo?.expiresAt > startedAt) return jobRecoveryMarkerMemo.marker;
+  const marker = await fetchJobCanonBuildId();
+  if (marker.kind === 'available' && !(jobRecoveryMarkerMemo?.checkedAt > startedAt)) {
+    jobRecoveryMarkerMemo = { marker, checkedAt: startedAt, expiresAt: startedAt + JOB_RECOVERY_MARKER_TTL_MS };
+  }
+  return marker;
+}
+
+export function resetJobRecoveryMemosForTests() {
+  jobRecoveryMarkerMemo = undefined;
+  cantonRootMemo.clear();
+}
+
 // CDN-offloaded (see comment above recoverCantonDriftOrphan). MIRRORS the
 // literal in public/404.html — duplicated, not imported, same reason as
 // JOB_DETAIL_RE above (standalone Worker runtime, not part of the Vite bundle).
@@ -1176,16 +1222,43 @@ async function fetchJobCanonBuildId(outerSignal) {
 // copy of this domain — single source of truth for both the read (this
 // Worker) and write (that script) sides of the same key family.
 export const CDN_BASE = SECTION_TREE_LAYOUT_CDN_BASE;
+let validatedSectionLayout;
+let sectionLayoutReadSequence = 0;
+
 export const sectionTreeLayoutReader = createSectionTreeLayoutReader({
   url: SECTION_TREE_LAYOUT_REGISTRY_URL,
   // Through the counting wrapper below, so the registry read is a counted
   // subrequest like every other one.
-  fetchImpl: (...args) => fetch(...args),
+  async fetchImpl(...args) {
+    const sequence = ++sectionLayoutReadSequence;
+    const checkedAt = Date.now();
+    validatedSectionLayout = undefined;
+    const response = await fetch(...args);
+    if (response.ok) {
+      try {
+        const body = await response.clone().text();
+        if (body.length <= 64 * 1024) {
+          const registry = parseSectionTreeLayoutRegistry(JSON.parse(body));
+          if (sequence === sectionLayoutReadSequence) {
+            validatedSectionLayout = {
+              expiresAt: checkedAt + SECTION_TREE_LAYOUT_CACHE_TTL_MS,
+              sections: new Set([...STATIC_SECTION_TREE_FANOUT, ...Object.keys(registry.sections)]),
+            };
+          }
+        }
+      } catch {
+        // The reader owns normal routing and fallbacks for invalid registries.
+      }
+    }
+    return response;
+  },
 });
 
 // Test harnesses reset the isolate-local registry cache between mocked R2
 // responses. Production keeps the same reader for the lifetime of the isolate.
 export function resetSectionTreeLayoutCacheForTests() {
+  sectionLayoutReadSequence += 1;
+  validatedSectionLayout = undefined;
   sectionTreeLayoutReader.reset();
 }
 
@@ -3741,7 +3814,7 @@ async function recoverPrunedCompanyHub(url, locale, origin) {
   // deterministic same-resource swap, not a guess) by recoverCrossLocaleCompanyPrefix above.
   if (lastSeg !== `${correct}-${pm[1]}`) return null;
   const sectionRoot = `${routePrefix}/`;
-  if (!(await redirectTargetIsLive(sectionRoot, origin))) return null; // unverified → soft 404
+  if (!(await cantonRootIsLive(sectionRoot, origin))) return null; // unverified → soft 404
   const location = sectionRoot + url.search + url.hash;
   return new Response(null, {
     status: 301,
@@ -3850,7 +3923,7 @@ async function recoverMissingJobToCantonRoot(url, origin, buildId, requestMap = 
   const slugState = await jobCanonSlugState(lowerSegment(m[1]), buildId, probe, requestMap, matchSection(url.pathname)?.locale, sectionRoot);
   if (slugState === 'unavailable') return aliasVerificationUnavailable(url, 'expired-job-slug', probe);
   if (slugState !== 'known' && slugState !== 'active') return null; // unknown slug → real 404, not a soft one
-  if (!(await redirectTargetIsLive(sectionRoot, origin))) return null; // unverified → 404
+  if (!(await cantonRootIsLive(sectionRoot, origin))) return null; // unverified → 404
   const location = sectionRoot + url.search + url.hash;
   return new Response(null, {
     status: slugState === 'active' ? 302 : 301,
@@ -5064,6 +5137,16 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   }
 
   const storagePaths = sectionShardPhysicalPaths(url.pathname, sectionRoute, fannedSections);
+  const section = sectionRoute?.section;
+  const jobDetail = JOB_DETAIL_RE.exec(url.pathname);
+  if ((request.method === 'GET' || request.method === 'HEAD')
+    && (section === 'zurigo' || section === 'berna' || section === 'lucerna')
+    && fannedSections.has(section) && validatedSectionLayout?.sections.has(section)
+    && Date.now() < validatedSectionLayout.expiresAt
+    && jobDetail && !COMPANY_PREFIX_RE.test(jobDetail[1]) && storagePaths.length > 1) {
+    // The published section roots contain only index.html and the hash tree.
+    storagePaths.pop();
+  }
   const upstream = new URL(request.url);
   upstream.hostname = origin; // rewrite Host only; path + query preserved
   // An editorial section has no origin host: every request for it, whatever
@@ -5294,7 +5377,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
     // marker is distinct from a valid map miss: skip job-alias cache/map and
     // registry heuristics, then keep the localized 404 uncacheable.
     const jobCanonMarker = JOB_DETAIL_RE.test(url.pathname)
-      ? await fetchJobCanonBuildId()
+      ? await fetchJobRecoveryMarker()
       : null;
     const jobCanonBuildId = jobCanonMarker?.kind === 'available' ? jobCanonMarker.buildId : null;
     if (jobCanonMarker?.kind === 'unavailable') {
