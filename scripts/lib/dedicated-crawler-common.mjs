@@ -3438,9 +3438,8 @@ export async function enrichJobLocalesDCC(job, crawlerConfig, ctx = {}) {
   const canUseAi = hasLiveTranslationModel(ctx);
   const localizationEnabled = Boolean(crawlerConfig?.aiLocalizationEnabled) || forceLocalization;
 
-  const hasDescriptionTargets = repairLocales.some((locale) => locale !== sourceLang);
   const shouldRunDescriptionLocalization =
-    hasDescriptionTargets && localizationEnabled && hasBudget && (coverage < locales.length || forceLocalization) &&
+    localizationEnabled && hasBudget && (coverage < locales.length || forceLocalization) &&
     resolvedSourceDescription.length >= Math.max(localeDescFloor, 80) && (canUseAi || forceLocalization);
 
   const shouldRunTitleLocalization =
