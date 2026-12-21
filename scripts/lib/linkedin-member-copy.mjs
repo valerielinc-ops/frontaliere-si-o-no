@@ -306,23 +306,33 @@ export function buildMemberCommentary(opts = {}) {
       ? JOB_TEMPLATES[editorialIndex(day, JOB_ANGLES)](ctx)
       : ARTICLE_TEMPLATES[editorialIndex(day, ARTICLE_ANGLES)](ctx);
 
-  if (!generatedCopy) return withHashtags(body, hashtags);
+  const firstLine = kind === 'job'
+    ? [`Offerte di lavoro${CANTON_NAME_BY_CODE[canton] ? ` in ${CANTON_NAME_BY_CODE[canton]}` : ''}`, title, location].filter(Boolean).join(' · ')
+    : title;
   const blocks = body.split(/\n\n/);
-  if (blocks.length > 0) {
-    if (kind === 'article') {
-      // The first article block is a deterministic editorial hook; replace it
-      // instead of stacking a second hook at the top of the post.
-      blocks[0] = generatedCopy.hook;
-    } else {
-      // Job openers carry employer/title facts, so keep them and place the
-      // generated hook after that factual lead.
-      blocks.splice(1, 0, generatedCopy.hook);
+  if (kind === 'job') {
+    blocks.shift();
+    for (let i = 0; i < blocks.length; i++) {
+      if (title && blocks[i].includes(title)) {
+        blocks[i] = companyMention && blocks[i].includes(companyMention)
+          ? `Azienda: ${companyMention}` : '';
+      }
     }
+    if (companyMention && !blocks.some((block) => block.includes(companyMention))) {
+      blocks.unshift(`Azienda: ${companyMention}`);
+    }
+  } else {
+    blocks.shift();
+    const titleIndex = blocks.indexOf(title);
+    if (titleIndex >= 0) blocks.splice(titleIndex, 1);
   }
-  const lastBlock = blocks.at(-1) || '';
-  const linkedUrl = url && lastBlock.includes(url) ? url : '';
-  blocks[blocks.length - 1] = linkedUrl ? generatedCopy.cta + '\n' + linkedUrl : generatedCopy.cta;
-  return withHashtags(blocks.join('\n\n'), hashtags);
+  if (generatedCopy) {
+    blocks.unshift(generatedCopy.hook);
+    const lastBlock = blocks.at(-1) || '';
+    const linkedUrl = url && lastBlock.includes(url) ? url : '';
+    blocks[blocks.length - 1] = linkedUrl ? generatedCopy.cta + '\n' + linkedUrl : generatedCopy.cta;
+  }
+  return withHashtags([firstLine, ...blocks].filter(Boolean).join('\n\n'), hashtags);
 }
 
 /**

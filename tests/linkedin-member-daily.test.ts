@@ -534,7 +534,7 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     const a = commentaryOf(ARTICLE_FIXTURE, ARTICLE_FIXTURE.dayA);
     const b = commentaryOf(ARTICLE_FIXTURE, ARTICLE_FIXTURE.dayB);
     expect(a).not.toBe(b);
-    expect(a.split('\n')[0]).not.toBe(b.split('\n')[0]);
+    expect(a.split('\n')[0]).toBe(ARTICLE_FIXTURE.title);
   });
 
   it('the same job on two calendar days yields different Italian copy', () => {
@@ -606,8 +606,8 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     };
     const text = commentaryOf(ARTICLE_FIXTURE, ARTICLE_FIXTURE.dayA, { socialCopy: copy });
     const deterministicLead = commentaryOf(ARTICLE_FIXTURE, ARTICLE_FIXTURE.dayA).split('\n\n')[0];
-    expect(text.startsWith(copy.hook + '\n\n')).toBe(true);
-    expect(text).not.toContain(deterministicLead);
+    expect(text.startsWith(ARTICLE_FIXTURE.title + '\n\n' + copy.hook)).toBe(true);
+    expect(deterministicLead).toBe(ARTICLE_FIXTURE.title);
     expect(text).toContain(ARTICLE_FIXTURE.title);
     expect(text).toContain(copy.cta + '\n' + ARTICLE_FIXTURE.url);
     expect(text).not.toContain('\\n');
@@ -645,9 +645,7 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     const allTemplateDays = Array.from({ length: 7 }, (_, index) =>
       new Date(startDay + index * 86400000).toISOString().slice(0, 10),
     );
-    const locationTemplateDay = allTemplateDays.find((day) =>
-      commentaryOf(JOB_FIXTURE, day).includes('Cerchi lavoro in Svizzera come'),
-    );
+    const locationTemplateDay = allTemplateDays[0];
     const linkCtaTemplateDay = allTemplateDays.find((day) =>
       commentaryOf(JOB_FIXTURE, day).includes('apri la scheda: è il testo'),
     );
@@ -662,7 +660,7 @@ describe('member commentary — daily rotation, no views, search keywords', () =
       locationTemplateDay!,
       { socialCopy: copy },
     );
-    expect(generatedWithoutLocation).toContain(`Annuncio per ${JOB_FIXTURE.title}.`);
+    expect(generatedWithoutLocation.split('\n')[0]).toContain(JOB_FIXTURE.title);
     expect(generatedWithoutLocation).not.toContain('Canton Ticino');
   });
 });
