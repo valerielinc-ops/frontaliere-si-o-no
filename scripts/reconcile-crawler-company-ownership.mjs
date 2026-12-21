@@ -376,7 +376,7 @@ function ownershipIdentity(job = {}) {
 }
 
 /** Merge one retired company slice into its canonical survivor. */
-export function mergeRetiredCrawlerJobs(canonicalJobs, retiredJobs, canonicalKey) {
+export function mergeRetiredCrawlerJobs(canonicalJobs, retiredJobs, canonicalKey, { onUnmergeable } = {}) {
   const out = canonicalJobs.map((job) => ({ ...job }));
   const byIdentity = new Map(out.map((job) => [ownershipIdentity(job), job]));
   const canonicalTemplate = out[0] || {};
@@ -393,6 +393,10 @@ export function mergeRetiredCrawlerJobs(canonicalJobs, retiredJobs, canonicalKey
         collapsed += 1;
       } catch (error) {
         if (!isDistinctRouteOwnershipRefusal(error) && !isUnresolvedRouteOwnershipRefusal(error)) throw error;
+        if (onUnmergeable) {
+          onUnmergeable(retired, error);
+          continue;
+        }
         out.push({
           ...retired,
           company: canonicalTemplate.company || retired.company,
