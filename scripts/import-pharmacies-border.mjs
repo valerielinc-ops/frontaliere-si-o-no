@@ -58,6 +58,7 @@ import {
   parseTicinoPdfText,
   rebuildUrlAliasesAfterSlugChange,
   slugifyPharmacy,
+  ticinoCivic,
   uniqueSlug,
 } from './lib/pharmacy-border-parser.mjs';
 import { OFCT_REGIONS, parsePharmacyListTable } from './lib/pharmacy-ticino-parser.mjs';
@@ -929,6 +930,95 @@ function ofctIdentityKey({ name, postalCode, city }) {
 }
 
 /**
+ * Repair a persisted ID borrowed from another pharmacy. The current record and
+ * both legacy identities must be corroborated by two distinct addresses on the
+ * same official regional catalogue. Every other conflict reaches the finalizer.
+ */
+export function repairTicinoCatalogueIdentityCollisions(previous, legacy, regionalRows, fetchedAt) {
+  const previousById = new Map(previous.pharmacies.map((record) => [record.id, record]));
+  const regionalByIdentity = new Map();
+  for (const row of regionalRows) {
+    const key = ofctIdentityKey(row);
+    const address = slugifyPharmacy(row.address);
+    if (!key || !address || !TICINO_SECONDARY_SOURCE_URLS.includes(row.sourceUrl)) continue;
+    const rows = regionalByIdentity.get(key) || [];
+    if (!rows.some((other) => other.sourceUrl === row.sourceUrl && slugifyPharmacy(other.address) === address)) {
+      rows.push(row);
+    }
+    regionalByIdentity.set(key, rows);
+  }
+
+  const officialMatch = (record) => {
+    if (record.sourceType !== 'official') return null;
+    const rows = regionalByIdentity.get(ofctIdentityKey(record));
+    if (rows?.length !== 1) return null;
+    const [row] = rows;
+    return record.sourceUrl === row.sourceUrl && slugifyPharmacy(record.address) === slugifyPharmacy(row.address) ? row : null;
+  };
+  const legacyById = new Map();
+  const legacyByOfficialRow = new Map();
+  for (const record of legacy.pharmacies) {
+    const row = officialMatch(record);
+    if (!row) continue;
+    legacyById.set(record.id, row);
+    const owners = legacyByOfficialRow.get(row) || [];
+    owners.push(record);
+    legacyByOfficialRow.set(row, owners);
+  }
+
+  const currentOwnerMatches = (owner, observed) => {
+    if (!owner || owner.sourceType !== 'official') return false;
+    if (officialMatch(owner) === observed) return true;
+    if (!isTicinoPharmacyPdfUrl(owner.sourceUrl)) return false;
+
+    // The canton PDF may spell out "Farmacia" and omit a street's given name.
+    // Require the civic and official phone as independent corroboration.
+    const name = (value) => slugifyPharmacy(value).replace(/^farmacia-/, '');
+    const phone = (value) => (value || '').replace(/\D/g, '');
+    const street = (value) => slugifyPharmacy(value).replace(/-\d+(?:-?[a-z])?$/, '');
+    const civic = ticinoCivic(owner.address);
+    const ownerStreet = street(owner.address);
+    const [streetType, ...streetName] = ownerStreet.split('-');
+    const ownerPhone = phone(owner.phone);
+    if (!civic || !streetName.length || !ownerPhone) return false;
+
+    const matches = [...regionalByIdentity.values()].flat().filter((row) => {
+      const regionalStreet = street(row.address);
+      return owner.postalCode === row.postalCode
+        && slugifyPharmacy(owner.city) === slugifyPharmacy(row.city)
+        && name(owner.name) === name(row.name)
+        && civic === ticinoCivic(row.address)
+        && ownerPhone === phone(row.phone)
+        && (ownerStreet === regionalStreet
+          || (regionalStreet.startsWith(`${streetType}-`) && regionalStreet.endsWith(`-${streetName.join('-')}`)));
+    });
+    return matches.length === 1 && matches[0] === observed;
+  };
+
+  const pharmacies = previous.pharmacies.map((record) => {
+    const observed = officialMatch(record);
+    const expected = legacyById.get(record.id);
+    if (!observed || !expected || observed.sourceUrl !== expected.sourceUrl
+      || observed.postalCode !== expected.postalCode
+      || slugifyPharmacy(observed.city) !== slugifyPharmacy(expected.city)
+      || slugifyPharmacy(observed.address) === slugifyPharmacy(expected.address)) return record;
+    const owners = legacyByOfficialRow.get(observed);
+    const expectedOwners = legacyByOfficialRow.get(expected);
+    if (owners?.length !== 1 || expectedOwners?.length !== 1
+      || !currentOwnerMatches(previousById.get(owners[0].id), observed)) return record;
+
+    // Rebuild from the corroborated site. The wrong site's enrichment must
+    // not survive the repair, but the stable ID and canonical slug still do.
+    const [restored] = buildTicinoCompleteRecords([expected], {
+      previous: [{ ...expectedOwners[0], slug: record.slug }],
+      fetchedAt,
+    });
+    return restored;
+  });
+  return { ...previous, pharmacies };
+}
+
+/**
  * Pure reconciliation entry point used by the importer and its supplemental
  * slug-collision regression tests; it does not read or write snapshot files.
  */
@@ -1067,9 +1157,16 @@ async function main() {
         sourceError ||= `Ticino PDF parse produced only ${ticinoParsed.rows.length} records and OFCT recovery failed: ${message}`;
       }
     }
+    const regionalRows = [...secondaryRows, ...(dutiesSnapshot._regionalCatalogueRows || [])];
+    const legacy = regionalRows.length > 0
+      ? await readPreviousSnapshot(TICINO_CURRENT_PATH, 'Ticino legacy')
+      : null;
+    const previousTicino = legacy
+      ? repairTicinoCatalogueIdentityCollisions(previous, legacy, regionalRows, fetchedAt)
+      : previous;
     ticinoOutput = buildTicinoCatalogueSnapshot({
       parsed: ticinoParsed,
-      previous,
+      previous: previousTicino,
       fetchedAt,
       osmElements: osm.elements,
       requiredIds: dutyPharmacyIds,

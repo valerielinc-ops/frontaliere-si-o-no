@@ -819,6 +819,11 @@ export function buildItalianBorderRecords(rawRecords, { fetchedAt, asOf, osmElem
   return records.sort((a, b) => `${a.city} ${a.name}`.localeCompare(`${b.city} ${b.name}`, 'it'));
 }
 
+export function ticinoCivic(address) {
+  const civic = text(address).match(/(?:^|\s)(\d+)\s*([a-z])?$/i);
+  return civic ? (civic[1] + (civic[2] || '')).toLowerCase() : '';
+}
+
 function matchPreviousTicino(row, previous) {
   const exactIdentity = previous.filter((candidate) => sameTicinoIdentity(row, candidate));
   if (exactIdentity.length === 1) return exactIdentity[0];
@@ -829,15 +834,24 @@ function matchPreviousTicino(row, previous) {
     const candidateAddress = normalizeText(candidate.address);
     const name = normalizeText(row.name);
     const candidateName = normalizeText(candidate.name);
-    if (address && candidateAddress && (address.includes(candidateAddress) || candidateAddress.includes(address))) score += 12;
-    if (streetCore(row.address) && streetCore(row.address) === streetCore(candidate.address)) score += 8;
-    if (name && candidateName && (name.includes(candidateName) || candidateName.includes(name))) score += 8;
-    if (streetNumber(row.address) && streetNumber(row.address) === streetNumber(candidate.address)) score += 4;
+    const civic = ticinoCivic(row.address);
+    const candidateCivic = ticinoCivic(candidate.address);
+    // The normalized address at number 2 is a prefix of the address at 26.
+    // A known contradictory civic cannot transfer the previous site's ID.
+    if (civic && candidateCivic && civic !== candidateCivic) return 0;
+    const sameCivic = Boolean(civic && civic === candidateCivic);
+    const exactAddress = Boolean(address && address === candidateAddress);
+    if (exactAddress || (sameCivic && (address.includes(candidateAddress) || candidateAddress.includes(address)))) score += 12;
+    if (sameCivic && streetCore(row.address) && streetCore(row.address) === streetCore(candidate.address)) score += 8;
+    if (name && candidateName && (name === candidateName || (sameCivic && (name.includes(candidateName) || candidateName.includes(name))))) score += 8;
+    if (sameCivic) score += 4;
     return score;
   };
   const sameCity = previous.filter((candidate) => text(candidate.postalCode) === row.postalCode && normalizeText(candidate.city) === normalizeText(row.city));
   const scored = sameCity.map((candidate) => ({ candidate, score: scoreCandidate(candidate) })).sort((a, b) => b.score - a.score);
-  if (scored[0]?.score >= 8) return scored[0].candidate;
+  if (scored[0]?.score >= 8) {
+    return scored[0].score !== scored[1]?.score ? scored[0].candidate : undefined;
+  }
 
   // Locality names can change in the cantonal feed (e.g. Giubiasco versus
   // Bellinzona) while the same postal address remains the stable identity.
@@ -847,7 +861,9 @@ function matchPreviousTicino(row, previous) {
     .filter((candidate) => text(candidate.postalCode) === row.postalCode && sameTicinoLocation(row, candidate))
     .map((candidate) => ({ candidate, score: scoreCandidate(candidate) }))
     .sort((a, b) => b.score - a.score);
-  if (sameAddress[0]?.score >= 12) return sameAddress[0].candidate;
+  if (sameAddress[0]?.score >= 12) {
+    return sameAddress[0].score !== sameAddress[1]?.score ? sameAddress[0].candidate : undefined;
+  }
 
   // A canton can correct a CAP without moving the physical site (the current
   // PDF lists Via Trevano 1 as 6904 while the duty feed still references the
@@ -857,7 +873,9 @@ function matchPreviousTicino(row, previous) {
     .filter((candidate) => sameTicinoStreetLocation(row, candidate))
     .map((candidate) => ({ candidate, score: scoreCandidate(candidate) }))
     .sort((a, b) => b.score - a.score);
-  return sameStreet[0]?.score >= 12 ? sameStreet[0].candidate : undefined;
+  return sameStreet[0]?.score >= 12 && sameStreet[0].score !== sameStreet[1]?.score
+    ? sameStreet[0].candidate
+    : undefined;
 }
 
 /**
