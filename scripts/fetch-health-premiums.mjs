@@ -83,6 +83,11 @@ function buildHistoricalArchiveUrl(year) {
   return `https://opendata.bagnet.ch/?r=/download&path=${b64}`;
 }
 const REGIONS_XLSX_URL = 'https://www.priminfo.admin.ch/downloads/praemienregionen.xlsx';
+function swissRegionsWorkbookUrl(year) {
+  // Priminfo's 2027 publication uses a hyphen. Older archives use an underscore.
+  const separator = year >= 2027 ? '-' : '_';
+  return `https://www.priminfo.admin.ch/downloads/praemienregionen${separator}${year}.xlsx`;
+}
 
 // ── Insurer ID → name/website mapping (from BAG official list 2026) ──
 export const INSURER_DIRECTORY = {
@@ -287,7 +292,13 @@ export async function fetchPremiumsCsv(targetYear = CURRENT_YEAR, territory = 'C
     const res = await download(currentUrl, `Prämien_${territory}.csv`);
     const csvText = await res.text();
     const years = premiumCsvYears(csvText, requiredHeaders);
-    if (years.length === 1 && years[0] === targetYear) return { csvText, sourceUrl: currentUrl, regionsUrl: REGIONS_XLSX_URL };
+    if (years.length === 1 && years[0] === targetYear) {
+      return {
+        csvText,
+        sourceUrl: currentUrl,
+        regionsUrl: territory === 'CH' ? swissRegionsWorkbookUrl(targetYear) : REGIONS_XLSX_URL,
+      };
+    }
   }
   // Historical year → Archiv_Praemien_{year}.zip → extract Prämien_CH.csv.
   // Retry transient blips (network/timeout/429/5xx) via the shared helper;
@@ -370,7 +381,9 @@ export async function fetchPremiumsCsv(targetYear = CURRENT_YEAR, territory = 'C
   return {
     csvText,
     sourceUrl: `${archiveUrl}#${csvEntry.entryName}`,
-    regionsUrl: `https://www.priminfo.admin.ch/downloads/praemienregionen_${targetYear}.xlsx`,
+    regionsUrl: territory === 'CH'
+      ? swissRegionsWorkbookUrl(targetYear)
+      : `https://www.priminfo.admin.ch/downloads/praemienregionen_${targetYear}.xlsx`,
   };
 }
 

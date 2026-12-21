@@ -223,7 +223,10 @@ export function organizationLdIds(): typeof ORGANIZATION_LD_IDS {
 export const ORGANIZATION_SAME_AS = [
   'https://www.facebook.com/frontaliereticino/',
   'https://www.linkedin.com/company/frontaliere-ticino/',
-  'https://github.com/valerielinc-ops/frontaliere-si-o-no',
+  'https://www.instagram.com/frontaliereticino/',
+  'https://www.tiktok.com/@frontaliereticino',
+  'https://www.threads.com/@frontaliereticino',
+  'https://www.youtube.com/@frontaliereticino',
 ] as const;
 
 /**

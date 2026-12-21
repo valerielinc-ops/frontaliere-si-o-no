@@ -2096,6 +2096,59 @@ const STATIC_ONLY_PATHS = new Set([
  '/privacy-policy', '/privacy-policy/',
 ]);
 
+/** Parse, filter, normalize and serialize structured data from a static SEO entry. */
+export function renderStaticSeoStructuredData(
+ source: string,
+ buildDateIso: string,
+ derivedItemCount?: number,
+): string {
+ let parsed = JSON.parse(sharedJsToJson(source, { baseUrl: BASE_URL, buildDateIso }));
+ // Filter out redundant WebPage schemas when more specific types exist
+ // in the same array. Bing flags "conflicting markups" when WebPage
+ // coexists with FAQPage, WebApplication, Dataset, etc. on the same page.
+ if (Array.isArray(parsed) && parsed.length > 1) {
+ const SPECIFIC_TYPES = new Set(['FAQPage', 'WebApplication', 'Dataset', 'ItemList', 'Organization', 'Article', 'NewsArticle', 'BlogPosting', 'Event', 'HowTo', 'Product', 'SoftwareApplication', 'CollectionPage']);
+ const hasSpecificType = parsed.some((item: Record<string, unknown>) => SPECIFIC_TYPES.has(String(item['@type'] || '')));
+ if (hasSpecificType) {
+ parsed = parsed.filter((item: Record<string, unknown>) => String(item['@type'] || '') !== 'WebPage');
+ }
+ }
+ parsed = normalizeArticleStructuredData(normalizeStructuredData(parsed));
+ // Cap oversized ItemLists. The auto-generated blog ItemList
+ // (services/seo/seo-pages.ts:blog) grows by ~1 entry per published
+ // article and now exceeds 900 items. Google only needs the first
+ // ~100 items for ItemList signal; truncate to that and keep
+ // `numberOfItems` accurate (reflects total list size).
+ const ITEM_LIST_CAP = 100;
+ // On an article index, numberOfItems is derived from the corpus instead of
+ // being trusted from source. create-article maintained it by hand — one of
+ // the writes keeping the generator tied to this repo (#4974 item 3) — and it
+ // had drifted: the committed value read 3640 while the corpus held 3047.
+ // Deriving it removes the need for that write and corrects the number at once.
+ // Scoped to the two index paths, because seo-pages.ts carries 16 ItemLists and
+ // only these two describe the article collections.
+ const capItemList = (item: Record<string, unknown>): Record<string, unknown> => {
+ if (derivedItemCount !== undefined && item?.['@type'] === 'ItemList' && typeof item.numberOfItems === 'number') {
+ item = { ...item, numberOfItems: derivedItemCount };
+ }
+ if (item?.['@type'] === 'ItemList' && Array.isArray(item.itemListElement) && item.itemListElement.length > ITEM_LIST_CAP) {
+ return { ...item, itemListElement: (item.itemListElement as unknown[]).slice(0, ITEM_LIST_CAP) };
+ }
+ return item;
+ };
+ parsed = Array.isArray(parsed)
+ ? parsed.map((item: Record<string, unknown>) => capItemList(item))
+ : capItemList(parsed as Record<string, unknown>);
+ // Serialize as compact JSON for injection into HTML. Each block is
+ // escaped (`<`→`<`) so a literal `</script` in arbitrary content
+ // can't break out of the inline tag; the `</script>` SEPARATOR between
+ // blocks is intentional markup and stays raw (escape per-block, not the
+ // joined string). See #1515.
+ return Array.isArray(parsed)
+ ? parsed.map((item: Record<string, unknown>) => inlineScriptJson(item)).join(JSON_LD_SCRIPT_SEPARATOR)
+ : inlineScriptJson(parsed);
+}
+
 export function staticPagesPlugin(rootDir: string): Plugin {
   const plugin = buildStaticPagesPlugin(rootDir);
   const inner = plugin.closeBundle as (this: unknown, ...args: unknown[]) => unknown;
@@ -3203,12 +3256,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // Dynamic build date for dateModified freshness signals
  const BUILD_DATE_ISO = new Date().toISOString();
 
- // Thin closure binding the build-time substitution values; the actual
- // conversion lives in ./shared/jsToJson (single source of truth shared with
- // the regression guard tests/static-pages-seo-entry-lookup.test.ts, #2256).
- const jsToJson = (js: string): string =>
- sharedJsToJson(js, { baseUrl: BASE_URL, buildDateIso: BUILD_DATE_ISO });
-
  // ── Resolve top-level const references in structuredData arrays ──
  // Some entries use e.g. `SALARY_LANDING_FAQ_SCHEMA` variable references
  // instead of inline objects. We extract const definitions here and
@@ -3308,58 +3355,13 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  resolvedSd = resolvedSd.replace(new RegExp(`(?<=[\\[,\\s])${name}(?=[\\],\\s,;])`, 'g'), value);
  }
  try {
- const jsonStr = jsToJson(resolvedSd);
- let parsed = JSON.parse(jsonStr);
- // Filter out redundant WebPage schemas when more specific types exist
- // in the same array. Bing flags "conflicting markups" when WebPage
- // coexists with FAQPage, WebApplication, Dataset, etc. on the same page.
- if (Array.isArray(parsed) && parsed.length > 1) {
- const SPECIFIC_TYPES = new Set(['FAQPage', 'WebApplication', 'Dataset', 'ItemList', 'Organization', 'Article', 'NewsArticle', 'BlogPosting', 'Event', 'HowTo', 'Product', 'SoftwareApplication', 'CollectionPage']);
- const hasSpecificType = parsed.some((item: Record<string, unknown>) => SPECIFIC_TYPES.has(String(item['@type'] || '')));
- if (hasSpecificType) {
- parsed = parsed.filter((item: Record<string, unknown>) => String(item['@type'] || '') !== 'WebPage');
- }
- }
- parsed = normalizeArticleStructuredData(normalizeStructuredData(parsed));
- // Cap oversized ItemLists. The auto-generated blog ItemList
- // (services/seo/seo-pages.ts:blog) grows by ~1 entry per published
- // article and now exceeds 900 items. Google only needs the first
- // ~100 items for ItemList signal; truncate to that and keep
- // `numberOfItems` accurate (reflects total list size).
- const ITEM_LIST_CAP = 100;
- // On an article index, numberOfItems is derived from the corpus instead of
- // being trusted from source. create-article maintained it by hand — one of
- // the writes keeping the generator tied to this repo (#4974 item 3) — and it
- // had drifted: the committed value read 3640 while the corpus held 3047.
- // Deriving it removes the need for that write and corrects the number at once.
- // Scoped to the two index paths, because seo-pages.ts carries 16 ItemLists and
- // only these two describe the article collections.
  const _idxCp = (cp || '').replace(/\/+$/, '');
  const _derivedCount = _idxCp === '/articoli-frontaliere'
  ? sectionArticleCounts.frontaliere
  : _idxCp === '/articoli-svizzera'
  ? sectionArticleCounts.svizzera
  : undefined;
- const capItemList = (item: Record<string, unknown>): Record<string, unknown> => {
- if (_derivedCount !== undefined && item?.['@type'] === 'ItemList' && typeof item.numberOfItems === 'number') {
- item = { ...item, numberOfItems: _derivedCount };
- }
- if (item?.['@type'] === 'ItemList' && Array.isArray(item.itemListElement) && item.itemListElement.length > ITEM_LIST_CAP) {
- return { ...item, itemListElement: (item.itemListElement as unknown[]).slice(0, ITEM_LIST_CAP) };
- }
- return item;
- };
- parsed = Array.isArray(parsed)
- ? parsed.map((item: Record<string, unknown>) => capItemList(item))
- : capItemList(parsed as Record<string, unknown>);
- // Serialize as compact JSON for injection into HTML. Each block is
- // escaped (`<`→`<`) so a literal `</script` in arbitrary content
- // can't break out of the inline tag; the `</script>` SEPARATOR between
- // blocks is intentional markup and stays raw (escape per-block, not the
- // joined string). See #1515.
- sd = Array.isArray(parsed)
- ? parsed.map((item: Record<string, unknown>) => inlineScriptJson(item)).join('</script>\n <script type="application/ld+json">')
- : inlineScriptJson(parsed);
+ sd = renderStaticSeoStructuredData(resolvedSd, BUILD_DATE_ISO, _derivedCount);
  } catch { /* structured data parse failed — skip SD for this entry */ }
  }
  }

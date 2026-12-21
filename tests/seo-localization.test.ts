@@ -1,3 +1,4 @@
+import { FISCAL_PARAMS_UPDATED_AT } from '@/services/contentDates';
 import { clampMetaDescription } from '../build-plugins/shared/titleSuffix';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { buildPath, getSeoSection, type AppRoute } from '@/services/router';
@@ -8,6 +9,17 @@ const { updateMetaTags } = await vi.importActual<typeof import('@/services/seoSe
 describe('SEO localization', () => {
   beforeEach(() => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
+  it('injects the fiscal data date once in the simulation JSON-LD on SPA navigation', async () => {
+    setLocale('it');
+    window.history.replaceState({}, '', '/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/');
+    await updateMetaTags('newFrontierTaxSim');
+
+    const scripts = document.head.querySelectorAll('script[type="application/ld+json"][data-dynamic-ld]');
+    const nodes = [...scripts].map((script) => JSON.parse(script.textContent ?? ''));
+    expect(nodes.map((node) => node['@type'])).toEqual(['CreativeWork', 'HowTo', 'FAQPage', 'BreadcrumbList']);
+    expect(nodes[0].dateModified).toBe(FISCAL_PARAMS_UPDATED_AT);
   });
 
   it('localizes title/meta/JSON-LD for DE stats page', async () => {

@@ -193,7 +193,14 @@ describe('the canonical #organization entity', () => {
     // sameAs is how a graph decides two nodes are the same real organization.
     // It used to exist only in index.html, so every static page and every
     // article's publisher referenced an entity with no external anchor.
-    expect(ORGANIZATION_LD.sameAs.length).toBeGreaterThanOrEqual(3);
+    expect(ORGANIZATION_LD.sameAs).toEqual([
+      'https://www.facebook.com/frontaliereticino/',
+      'https://www.linkedin.com/company/frontaliere-ticino/',
+      'https://www.instagram.com/frontaliereticino/',
+      'https://www.tiktok.com/@frontaliereticino',
+      'https://www.threads.com/@frontaliereticino',
+      'https://www.youtube.com/@frontaliereticino',
+    ]);
     expect(ORGANIZATION_LD.sameAs).toEqual([...ORGANIZATION_SAME_AS]);
   });
 
@@ -403,6 +410,16 @@ describe('no two definitions of #organization disagree', () => {
     expect(org['@type']).toBe(ORGANIZATION_LD['@type']);
     expect(org.sameAs).toEqual([...ORGANIZATION_SAME_AS]);
     expect(org.foundingDate).toBe(ORGANIZATION_FOUNDING_DATE);
+  });
+
+  it('the homepage head links to the public Facebook Page', () => {
+    const head = INDEX_HTML.split('</head>', 1)[0];
+    const facebookPage = ORGANIZATION_SAME_AS[0];
+    expect(head).toContain(`<link rel="me" href="${facebookPage}"`);
+    for (const property of ['article:publisher', 'article:author', 'og:see_also']) {
+      expect(head).toContain(`<meta property="${property}" content="${facebookPage}"`);
+    }
+    expect(head).not.toContain('facebook.com/profile.php');
   });
 
   it('the homepage block carries the transparency properties too', () => {
