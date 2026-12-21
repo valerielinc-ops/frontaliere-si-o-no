@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath.ts';
+import { buildCanonicalJobDetailPath, type CanonicalJobDetailLocale } from '../build-plugins/shared/jobDetailPath.ts';
 import { hardenJobLocaleFields } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { ensureLocaleFields } from '../scripts/lib/shared-jobs-crawler.mjs';
 import {
@@ -91,7 +91,7 @@ afterEach(() => {
   else process.env.URL_FIRST_SEEN_PATH_OVERRIDE = previousLedgerOverride;
 });
 
-function canonicalPath(locale: string, job: object, slug: string): string {
+function canonicalPath(locale: CanonicalJobDetailLocale, job: object, slug: string): string {
   return buildCanonicalJobDetailPath(locale, job, slug).replace(/\/$/, '');
 }
 
