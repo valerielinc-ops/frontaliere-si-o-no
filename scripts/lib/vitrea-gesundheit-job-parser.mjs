@@ -27,7 +27,7 @@ import {
   detectHealthcareEmploymentType,
 } from './hospital-custom-html-helpers.mjs';
 import { parseOnlyfyListing, onlyfyFullAdUrl, extractOnlyfyJobAdText, isOnlyfyJobAdText } from './onlyfy-listing-common.mjs';
-import { inferAnyCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 
 export const VITREA_GESUNDHEIT_KEY = 'vitrea-gesundheit';
 export const VITREA_GESUNDHEIT_COMPANY_NAME = 'Vitrea Gesundheit';
@@ -77,12 +77,10 @@ async function fetchDetailContent(url) {
 
 function inferCantonFromLocation(loc) {
   // "Seewis" (Vitrea HQ Rehaklinik) isn't a BFS-registered municipality alias
-  // inferAnyCanton recognizes, so it's kept as an explicit signal ahead of
-  // the shared BFS-backed resolver (all 26 cantons, fuzzy-tolerant) — see
-  // AGENTS.md #6 sibling class shared with pallas-kliniken/sodexo/mcdonalds.
+  // the legacy inference recognizes. Keep the employer’s established alias.
   const l = String(loc).toLowerCase();
   if (/seewis/.test(l)) return 'GR';
-  return inferAnyCanton(l) || 'GR'; // Vitrea HQ Rehaklinik Seewis is GR
+  return resolveVacancyCanton(l, { fallbackCanton: 'GR' });
 }
 
 export async function fetchAllVitreaGesundheitJobs() {
@@ -94,6 +92,7 @@ export async function fetchAllVitreaGesundheitJobs() {
   if (!items.length) return [];
   console.log(`  📄 Fetching detail pages for rich descriptions...`);
 
+  const locations = createVacancyLocationBatch('vitrea-gesundheit');
   const jobs = [];
   let detailHits = 0;
   for (const it of items) {
@@ -120,7 +119,8 @@ export async function fetchAllVitreaGesundheitJobs() {
       ].filter(Boolean).join('\n\n')
       : '';
 
-    const canton = inferCantonFromLocation(it.location);
+    const canton = locations.resolve(it.url, () => inferCantonFromLocation(it.location));
+    if (canton === undefined) continue;
     const sourceLang = detectLang(description || it.title, 'de');
     const jobSlug = slugify(`${it.title} ${VITREA_GESUNDHEIT_KEY} ${it.location}`);
     const urlHash = createHash('sha1').update(it.url).digest('hex').slice(0, 12);
@@ -165,7 +165,7 @@ export async function fetchAllVitreaGesundheitJobs() {
     });
   }
   console.log(`📋 Total ${VITREA_GESUNDHEIT_COMPANY_NAME} jobs discovered: ${jobs.length} (${detailHits}/${items.length} with rich detail content)`);
-  return jobs;
+  return locations.finish(jobs);
 }
 
 /**

@@ -32,6 +32,7 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { slugify, stripHtml, normalizeSpace } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { meetsSourceBodyFloor, sourceBodyWordCount } from './source-body-floor.mjs';
 import { htmlToText } from './hospital-custom-html-helpers.mjs';
 import { readClosedElement } from './html-balanced-element.mjs';
@@ -287,6 +288,7 @@ export async function fetchAllChuvJobs() {
   }
   console.log(`  📋 Listings found: ${listings.length}`);
 
+  const locations = createVacancyLocationBatch('chuv');
   const jobs = [];
   let withoutBody = 0;
   for (const listing of listings) {
@@ -307,7 +309,11 @@ export async function fetchAllChuvJobs() {
     // Resolve location: prefer Hireserve location array → fallback to "Lieu" classification
     const apiLocation = (listing?.locations || []).find((l) => l?.city)?.city || '';
     const location = normalizeSpace(apiLocation || lieu || 'Lausanne');
-    const canton = inferSwissTargetCanton(location) || 'VD';
+    const canton = locations.resolve(listing.id || listing.weblink, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'VD',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
     const postalCode = postalCodeFor(location);
 
     const publicUrl = listing?.weblink && /^https?:\/\//.test(listing.weblink)
@@ -390,7 +396,7 @@ export async function fetchAllChuvJobs() {
 
   console.log(`\n📋 Total CHUV jobs discovered: ${jobs.length}`);
   if (withoutBody > 0) console.log(`   Without a source body: ${withoutBody}/${listings.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }
 
 // Re-export for runner ergonomics

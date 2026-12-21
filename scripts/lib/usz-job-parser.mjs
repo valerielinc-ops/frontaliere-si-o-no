@@ -29,6 +29,7 @@ import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { dropRepostedListings, enrichProspectiveJobsFromDetailPages } from './prospective-ch-job-parser-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -242,6 +243,7 @@ export async function fetchAllUszJobs() {
     return [];
   }
 
+  const locations = createVacancyLocationBatch('usz');
   const jobs = [];
   for (const listing of listings) {
     const szas = listing?.szas || {};
@@ -252,7 +254,11 @@ export async function fetchAllUszJobs() {
     const applyLink = normalizeSpaceLocal(szas.sza_apply_link || '');
     const publicUrl = directLink || applyLink || CAREER_URL;
     const location = resolveUszLocation(listing);
-    const canton = inferSwissTargetCanton(location) || 'ZH';
+    const canton = locations.resolve(publicUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'ZH',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
     const descriptionText = buildDescription(listing);
 
     const sourceLang = detectLang(descriptionText || title, 'de');
@@ -308,5 +314,5 @@ export async function fetchAllUszJobs() {
   const { pageDescribed } = await enrichProspectiveJobsFromDetailPages(jobs, { isTrustedDomain, label: USZ_COMPANY_NAME, includePostingDate: true });
   const unique = dropRepostedListings(jobs, USZ_COMPANY_NAME, { pageDescribed });
   console.log(`\n📋 Total ${USZ_COMPANY_NAME} jobs discovered: ${unique.length}`);
-  return unique;
+  return locations.finish(unique);
 }

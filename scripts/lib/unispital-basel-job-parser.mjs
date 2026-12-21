@@ -25,6 +25,7 @@ import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { dropRepostedListings, enrichProspectiveJobsFromDetailPages } from './prospective-ch-job-parser-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -223,6 +224,7 @@ export async function fetchAllUnispitalBaselJobs() {
     return [];
   }
 
+  const locations = createVacancyLocationBatch('unispital-basel');
   const jobs = [];
   for (const listing of listings) {
     const szas = listing?.szas || {};
@@ -233,7 +235,11 @@ export async function fetchAllUnispitalBaselJobs() {
     const applyLink = normalizeSpace(szas.sza_apply_link || '');
     const publicUrl = directLink || applyLink || CAREER_URL;
     const location = pickLocation(listing);
-    const canton = inferSwissTargetCanton(location) || 'BS';
+    const canton = locations.resolve(publicUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'BS',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
     const descriptionText = buildDescription(listing);
 
     const sourceLang = detectLang(descriptionText || title, 'de');
@@ -289,5 +295,5 @@ export async function fetchAllUnispitalBaselJobs() {
   const { pageDescribed } = await enrichProspectiveJobsFromDetailPages(jobs, { isTrustedDomain, label: UNISPITAL_BASEL_COMPANY_NAME });
   const unique = dropRepostedListings(jobs, UNISPITAL_BASEL_COMPANY_NAME, { pageDescribed });
   console.log(`\n📋 Total ${UNISPITAL_BASEL_COMPANY_NAME} jobs discovered: ${unique.length}`);
-  return unique;
+  return locations.finish(unique);
 }

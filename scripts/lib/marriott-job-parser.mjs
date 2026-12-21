@@ -25,7 +25,8 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { slugify, stripHtml, normalizeSpace, normalizeDescriptionBullets } from './crawler-template.mjs';
-import {  inferSwissTargetCanton, inferAnyCanton, normalizeSwissCantonCode  } from './target-swiss-locations.mjs';
+import { inferAnyCanton, normalizeSwissCantonCode } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -338,7 +339,7 @@ function buildJobFromApi(listing) {
   // City-first: resolve the specific city before the broader state, so it wins
   // over inferAnyCanton's TARGET_CANTONS array-order sensitivity (a combined
   // "city + state" string could let the state's canton override the city).
-  const canton = normalizeSwissCantonCode(stateAbbr) || inferAnyCanton(city) || inferAnyCanton(state) || 'VS';
+  const canton = normalizeSwissCantonCode(stateAbbr) || resolveVacancyCanton(city, { fallbackCanton: 'VS', inferCanton: value => inferAnyCanton(value) || inferAnyCanton(state) });
   const postalCode = inferPostalCode(city, apiZipCode);
   const location = city || state || 'Verbier';
 
@@ -446,9 +447,11 @@ export async function fetchAllMarriottJobs() {
 
   console.log(`\n  📋 Raw listings fetched: ${listings.length}\n`);
 
+  const locations = createVacancyLocationBatch('marriott');
   const jobs = [];
   for (const listing of listings) {
-    const job = buildJobFromApi(listing);
+    const job = locations.resolve(listing.uniqueID || listing.originalURL, () => buildJobFromApi(listing));
+    if (job === undefined) continue;
     if (!job) {
       console.warn(`  ⚠️ Skipping listing — title too short or missing, or no vacancy text: ${normalizeSpace(listing.title || '') || '(no title)'}`);
       continue;
@@ -468,5 +471,5 @@ export async function fetchAllMarriottJobs() {
   }
 
   console.log(`\n📋 Total unique Marriott Switzerland jobs: ${deduped.length}`);
-  return deduped;
+  return locations.finish(deduped);
 }

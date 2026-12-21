@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "1f1e42efc9c19eb0b59d7f3d67804454215b4a8f",
+  "sourceCommit": "9b8795df56ee5bf4c9ef54ea284723313e097821",
   "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "1f1e42efc9c19eb0b59d7f3d67804454215b4a8f"
+    "sourceCommit": "9b8795df56ee5bf4c9ef54ea284723313e097821"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 759,
+  "crawlerCount": 761,
   "crawlerRosterCardinality": {
-    "sourceCommit": "1f1e42efc9c19eb0b59d7f3d67804454215b4a8f",
+    "sourceCommit": "9b8795df56ee5bf4c9ef54ea284723313e097821",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 759
+    "crawlerCount": 761
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:dcd17ee5a3be431fbbb3584fd14ab51fe2540b6fff656d889322a65a9ca394ae",
+    "rosterDigest": "sha256:d24ab7fc0dc01cd23ba56d7cc762220530f3b325a62d8356841262273e3189f7",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -557,6 +557,7 @@
     "scripts/update-proman-fleurier-jobs.mjs",
     "scripts/update-proplaning-ag-jobs.mjs",
     "scripts/update-prosenectute-ti-jobs.mjs",
+    "scripts/update-prospective-tenant-jobs.mjs",
     "scripts/update-protectas-jobs.mjs",
     "scripts/update-proton-jobs.mjs",
     "scripts/update-provia-jobs-jobs.mjs",
@@ -1540,8 +1541,8 @@
     {
       "file": "crawler-group-19.yml",
       "sourceLogic": "crawler-group-19-logic.yml",
-      "sourceSha256": "4aab8b8fd2047dc722060289d1755db6b868d65222263aa4448da35f6bb8bd58",
-      "artifactSha256": "25ffee908b38f563e28fb6cc6b4b86f9b41c6c5d48785952350363639198ac24",
+      "sourceSha256": "9a1affdc151e21e36716fca33f0cac6f6747e0d7673b20f6c9f0339453adfebd",
+      "artifactSha256": "a1f2a67be8174a57060d13b70b9981b20b529aeb39d7a24994b1103cbe8fe97f",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "migros",
@@ -1576,14 +1577,15 @@
         "hanseisenring",
         "proplaning-ag",
         "corealis-consulting-ag",
-        "lifetech"
+        "lifetech",
+        "prospective-kanton-zug"
       ]
     },
     {
       "file": "crawler-group-20.yml",
       "sourceLogic": "crawler-group-20-logic.yml",
-      "sourceSha256": "7a66df8ae82ae4d2a90ab05d367cf6e677ec2b4cb1932471fb5bf516baaa2af2",
-      "artifactSha256": "5b99c3414706ae497a3261d356b6f3d58f16b96b100cc9c89592a2b3d87abcf2",
+      "sourceSha256": "b213eaf4c0a8688b8984f81b8065c7eeee12686e60b033cae21a4b3ae8550b8d",
+      "artifactSha256": "798e45277332bf1bf76e1accc2fe12b948082726a657a074e001dd4b47694cdf",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "ottos",
@@ -1618,7 +1620,8 @@
         "csem",
         "absolut-liv-ch",
         "climeco-ch",
-        "isotech-ticino"
+        "isotech-ticino",
+        "prospective-kanton-schwyz"
       ]
     },
     {

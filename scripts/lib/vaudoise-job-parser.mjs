@@ -25,6 +25,7 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -437,6 +438,7 @@ export async function fetchAllVaudoiseJobs(options = {}) {
 
   const detailFetcher = options._detailFetcher || defaultDetailFetcher;
 
+  const locations = createVacancyLocationBatch('vaudoise');
   const jobs = [];
   let detailFilled = 0;
   for (const listing of listings) {
@@ -444,7 +446,11 @@ export async function fetchAllVaudoiseJobs(options = {}) {
     if (!title || title.length < 3) continue;
 
     const location = listing.location || 'Lausanne'; // HQ: Lausanne (VD)
-    const canton = inferSwissTargetCanton(location) || 'VD';
+    const canton = locations.resolve(listing.id || listing.url, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'VD',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
     const publicUrl = listing.url || SOFTGARDEN_LISTING_URL;
 
     // Softgarden listing rows do NOT include the long description — only
@@ -519,7 +525,7 @@ export async function fetchAllVaudoiseJobs(options = {}) {
     `\n📋 Total Vaudoise Assurances jobs discovered: ${jobs.length} ` +
       `(${detailFilled} with real detail-page descriptions).`,
   );
-  return jobs;
+  return locations.finish(jobs);
 }
 
 // Re-export CAREER_URL for the workflow runner banner.

@@ -30,7 +30,7 @@ import {
   slugify,
   stripHtml,
 } from './crawler-template.mjs';
-import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -325,6 +325,7 @@ export async function fetchAllKulmHotelJobs() {
 
   // Step 2: Fetch detail pages for rich descriptions
   const delayMs = Number(process.env.JOBS_CRAWLER_DELAY_MS) || 800;
+  const locations = createVacancyLocationBatch('kulm-hotel');
   const jobs = [];
 
   for (let i = 0; i < vacancies.length; i++) {
@@ -352,7 +353,8 @@ export async function fetchAllKulmHotelJobs() {
     const locationLabel = vac.location || 'Kulm Hotel';
     const city = mapLocationToCity(locationLabel);
     const postalCode = mapLocationToPostalCode(locationLabel);
-    const canton = inferAnyCanton(city) || 'GR';
+    const canton = locations.resolve(vac.id, () => resolveVacancyCanton(city, { fallbackCanton: 'GR' }));
+    if (canton === undefined) continue;
 
     // Build URL hash for stable ID
     const urlHash = createHash('sha1').update(detailUrl).digest('hex').slice(0, 12);
@@ -451,5 +453,5 @@ export async function fetchAllKulmHotelJobs() {
   }
 
   console.log(`\n📋 Total Kulm Hotel St. Moritz jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

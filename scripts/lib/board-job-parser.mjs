@@ -1,6 +1,7 @@
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 import { JSDOM } from 'jsdom';
-import {  inferSwissTargetCanton, inferAnyCanton, isTargetSwissLocation  } from './target-swiss-locations.mjs';
+import { isTargetSwissLocation } from './target-swiss-locations.mjs';
+import { resolveVacancyCanton } from './vacancy-canton.mjs';
 import { isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
 import { hasExplicitEmptyJobListing } from './job-listing-evidence.mjs';
 import { sourceLangOfBody } from './source-locale-slots.mjs';
@@ -188,8 +189,8 @@ export function isBoardTargetLocation(raw = '') {
     && isTargetSwissLocation(value, { includeGrigioni: true });
 }
 
-export function inferBoardCanton(raw = '') {
-  return inferAnyCanton(raw) || 'TI';
+export function inferBoardCanton(raw = '', locality = raw) {
+  return resolveVacancyCanton(raw, { fallbackCanton: 'TI', locality });
 }
 
 export function parseBoardJobDetail(html = '') {

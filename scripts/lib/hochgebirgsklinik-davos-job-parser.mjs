@@ -36,7 +36,7 @@ import {
   stripHtml,
   warnIfListingAtCap,
 } from './crawler-template.mjs';
-import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -503,6 +503,7 @@ export async function fetchAllHochgebirgsklinikDavosJobs() {
 
   console.log(`  📋 Documents to process: ${documents.length}\n`);
 
+  const locations = createVacancyLocationBatch('hochgebirgsklinik-davos');
   const jobs = [];
   for (const doc of documents) {
     const title = normalizeSpace(doc.title || '');
@@ -514,7 +515,11 @@ export async function fetchAllHochgebirgsklinikDavosJobs() {
     // Location: from location array or location_objects
     const locationArr = doc.location || [];
     const location = locationArr[0] || 'Davos';
-    const canton = inferAnyCanton(location) || 'GR';
+    const publicUrl = buildPublicUrl(doc);
+    const canton = locations.resolve(publicUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'GR',
+    }));
+    if (canton === undefined) continue;
 
     // Build full description
     const descriptionText = buildDescription(doc);
@@ -523,8 +528,7 @@ export async function fetchAllHochgebirgsklinikDavosJobs() {
     // gives no description (the shared pipeline's thin-source path).
     const description = meetsSourceBodyFloor(descriptionText) ? descriptionText : '';
 
-    // Public URL and apply URL
-    const publicUrl = buildPublicUrl(doc);
+    // Apply URL
     const applyUrl = doc.application_url || publicUrl;
 
     // Generate stable ID from offer UUID
@@ -633,5 +637,5 @@ export async function fetchAllHochgebirgsklinikDavosJobs() {
   }
 
   console.log(`\n📋 Total Hochgebirgsklinik Davos jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

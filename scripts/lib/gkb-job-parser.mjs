@@ -41,7 +41,7 @@ import {
   normalizeSpace,
   stripScriptsAndStyles,
 } from './crawler-template.mjs';
-import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { mergeUmantisListing } from './umantis-listing-merge.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -461,6 +461,7 @@ export async function fetchAllGkbJobs(runtime = {}) {
   console.log(`  📋 Listings found: ${listings.length}\n`);
 
   // Step 2: Fetch detail pages and build jobs
+  const locations = createVacancyLocationBatch('gkb');
   const jobs = [];
   for (const listing of listings) {
     const detailUrl = listing.fetchUrl || listing.detailUrl;
@@ -478,7 +479,8 @@ export async function fetchAllGkbJobs(runtime = {}) {
 
     const title = detailTitle;
     const location = listing.location || 'Chur';
-    const canton = inferAnyCanton(location) || 'GR';
+    const canton = locations.resolve(detailUrl, () => resolveVacancyCanton(location, { fallbackCanton: 'GR' }));
+    if (canton === undefined) continue;
 
     const sourceLang = 'de';
     const jobSlug = slugify(`${title} gkb ch`);
@@ -549,5 +551,5 @@ export async function fetchAllGkbJobs(runtime = {}) {
   }
 
   console.log(`\n📋 Total GKB jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

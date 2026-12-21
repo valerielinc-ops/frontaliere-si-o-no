@@ -32,7 +32,7 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { slugify, stripHtml, normalizeSpace, stripScriptsAndStyles } from './crawler-template.mjs';
-import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -397,6 +397,7 @@ export async function fetchAllFhgrJobs() {
   console.log(`  📋 Listings found: ${listings.length}\n`);
 
   // Step 2: Fetch detail pages and build jobs
+  const locations = createVacancyLocationBatch('fhgr');
   const jobs = [];
   for (const listing of listings) {
     let descriptionText = '';
@@ -422,7 +423,10 @@ export async function fetchAllFhgrJobs() {
 
     const title = detailTitle;
     const location = listing.location || 'Chur';
-    const canton = inferAnyCanton(location) || 'GR';
+    const canton = locations.resolve(listing.detailUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'GR',
+    }));
+    if (canton === undefined) continue;
 
     // Only the posting's own text (issue 5253): no "<title> — Fachhochschule Graubünden, <place>"
     // line in place of a missing body. A body under the common 50-word floor
@@ -500,5 +504,5 @@ export async function fetchAllFhgrJobs() {
   }
 
   console.log(`\n📋 Total FHGR jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

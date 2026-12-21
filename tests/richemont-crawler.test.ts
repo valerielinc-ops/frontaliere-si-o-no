@@ -47,7 +47,7 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => {
       if (runtimeState.scenario === 'structured-detail') {
         if (runtimeState.calls === 1) {
           return page({
-            rows: [{ id: 'jr1', title: 'Role', href: '/en/jobs/jr1/', maison: 'Cartier', department: 'IT', location: 'Geneva, CH' }],
+            rows: [{ id: 'jr1', title: 'Role', href: '/en/jobs/jr1/', maison: 'Cartier', department: 'IT', location: 'Le Brassus, CH' }],
             total: 1,
           });
         }
@@ -166,6 +166,7 @@ describe('Richemont crawler parser', () => {
 
     expect(jobs).toHaveLength(1);
     expect(jobs[0].description).toContain('source-backed vacancy description');
+    expect(jobs[0]).toMatchObject({ location: 'Le Brassus', canton: 'VD', addressRegion: 'VD' });
     expect(runtimeState.calls).toBe(2);
   });
 

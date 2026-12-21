@@ -33,6 +33,7 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { isSuccessFactorsWidgetText, sanitizeSuccessFactorsField } from './successfactors-jobs2web-widget-guard.mjs';
 import { meetsSourceBodyFloor, sourceBodyWordCount } from './source-body-floor.mjs';
 
@@ -319,6 +320,7 @@ export async function fetchAllEpflJobs() {
 
   console.log(`  📋 Listings found: ${listings.length}`);
 
+  const locations = createVacancyLocationBatch('epfl');
   const jobs = [];
   let withoutBody = 0;
   for (const listing of listings) {
@@ -326,7 +328,11 @@ export async function fetchAllEpflJobs() {
     if (!title || title.length < 3) continue;
 
     const location = listing.location || 'Lausanne';
-    const canton = inferSwissTargetCanton(location) || 'VD';
+    const canton = locations.resolve(listing.jobUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'VD',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
     const publicUrl = listing.jobUrl;
 
     // The description is the EPFL SuccessFactors detail page, rate-limited so
@@ -403,5 +409,5 @@ export async function fetchAllEpflJobs() {
 
   console.log(`\n📋 Total EPFL jobs discovered: ${jobs.length}`);
   if (withoutBody > 0) console.log(`   Without a source body: ${withoutBody}/${listings.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

@@ -23,7 +23,7 @@ import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { fetchHtml, slugify, stripHtml } from './crawler-template.mjs';
 import { buildPdfBackedDescription, extractPdfJobContentFromUrl } from './pdf-job-content.mjs';
-import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -320,6 +320,7 @@ export async function fetchAllFluryStiftungJobs({
 
   console.log(`  📋 PDF listings found: ${listings.length}`);
 
+  const locations = createVacancyLocationBatch('flury-stiftung');
   const jobs = [];
 
   for (const [index, listing] of listings.entries()) {
@@ -329,7 +330,8 @@ export async function fetchAllFluryStiftungJobs({
 
     const locationInfo = inferLocation(section, title);
     const location = locationInfo.city;
-    const canton = inferAnyCanton(location) || 'GR';
+    const canton = locations.resolve(pdfUrl, () => resolveVacancyCanton(location, { fallbackCanton: 'GR' }));
+    if (canton === undefined) continue;
     const postalCode = locationInfo.postalCode;
 
     const urlHash = createHash('sha1').update(pdfUrl).digest('hex').slice(0, 12);
@@ -404,5 +406,5 @@ export async function fetchAllFluryStiftungJobs({
   }
 
   console.log(`\n📋 Total Flury Stiftung jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

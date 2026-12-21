@@ -36,6 +36,7 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { fetchHtml as fetchHtmlResilient, slugify, stripHtml, normalizeSpace } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { dropRepostedListings, selectProspectiveDetailDescription } from './prospective-ch-job-parser-common.mjs';
 import { extractJobPostingNodesFromJson } from './jobposting-jsonld.mjs';
 
@@ -221,6 +222,7 @@ export async function fetchAllSroJobs() {
   console.log(`  ✓ ${tiles.length} job tiles parsed from SRO listing`);
   if (!tiles.length) return [];
 
+  const locations = createVacancyLocationBatch('sro');
   const jobs = [];
   const pageDescribed = new Set();
   let detailHits = 0;
@@ -259,7 +261,11 @@ export async function fetchAllSroJobs() {
         : /niederbipp/i.test(location) ? '4704'
         : '4900');
 
-    const canton = inferSwissTargetCanton(location) || 'BE';
+    const canton = locations.resolve(detailUrl, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'BE',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
 
     // The JSON-LD body flattens its lists and is 30-55 % of the rendered
     // vacancy (audit 2026-09-29): "Ihre Vorteile" (training, staff rooms,
@@ -336,5 +342,5 @@ export async function fetchAllSroJobs() {
 
   const unique = dropRepostedListings(jobs, SRO_COMPANY_NAME, { pageDescribed });
   console.log(`\n📋 Total ${SRO_COMPANY_NAME} jobs discovered: ${unique.length} (${detailHits}/${tiles.length} enriched via JSON-LD)`);
-  return unique;
+  return locations.finish(unique);
 }

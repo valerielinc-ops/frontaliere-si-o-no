@@ -25,11 +25,11 @@ const LISTING = `<ul class="jobs-list">${[
   card("class='jobs-list-item'", '/jobs/role-c_zermatt', 'Role C', 'CDI', 'Zermatt'),
 ].join('\n')}</ul>`;
 
-const detail = (country: string) => `<html><head><script type="application/ld+json">${JSON.stringify({
+const detail = (country: string, locality = 'Somewhere') => `<html><head><script type="application/ld+json">${JSON.stringify({
   '@type': 'JobPosting',
   title: 'Role',
   description: '<p>Invented description</p>',
-  jobLocation: { address: { addressLocality: 'Somewhere', addressCountry: country } },
+  jobLocation: { address: { addressLocality: locality, addressCountry: country } },
 })}</script></head><body></body></html>`;
 
 function stubFetch(pages: Record<string, string>) {
@@ -54,6 +54,25 @@ describe('Fusalp listing markup', () => {
   it('returns no cards for a page without a jobs list', () => {
     expect(parseListingPage('<html><body><p>No openings</p></body></html>')).toEqual([]);
   });
+
+  it('preserves location exclusions when adding fetch metadata', async () => {
+    const pages: Record<string, string> = {};
+    const cards = Array.from({ length: 5 }, (_, index) => {
+      const path = `/jobs/fixture-${index}`;
+      const locality = index === 0 ? 'Rickenbach' : 'Zermatt';
+      pages[path] = detail('CH', locality);
+      return card('class="jobs-list-item"', path, `Role ${index}`, 'CDI', locality);
+    });
+    stubFetch({ ...pages, '/': `<ul class="jobs-list">${cards.join('')}</ul>` });
+
+    const jobs = await fetchAllFusalpJobs();
+    expect(jobs).toHaveLength(4);
+    expect(jobs).toHaveProperty('discoveredCount', 5);
+    expect(jobs).toHaveProperty('locationExclusions', {
+      count: 1,
+      reasons: { 'location-unverifiable': 1 },
+    });
+  }, 15000);
 
   it('reports filtered_empty when every observed card is outside Switzerland', async () => {
     stubFetch({

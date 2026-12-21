@@ -33,6 +33,7 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { fetchHtml, slugify, stripHtml, normalizeSpace, normalizeDescriptionSpace, stripScriptsAndStyles } from './crawler-template.mjs';
 import { extractReflineDetailTitle, preferRicherReflineBody } from './refline-common.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-canton.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -242,6 +243,7 @@ export async function fetchAllSpitalLimmattalJobs() {
     return [];
   }
 
+  const locations = createVacancyLocationBatch('spital-limmattal');
   const jobs = [];
   for (const listing of listings) {
     let detail = { title: '', description: '' };
@@ -254,7 +256,11 @@ export async function fetchAllSpitalLimmattalJobs() {
 
     const title = detail.title || listing.title;
     const location = 'Schlieren';
-    const canton = inferSwissTargetCanton(location) || 'ZH';
+    const canton = locations.resolve(listing.url, () => resolveVacancyCanton(location, {
+      fallbackCanton: 'ZH',
+      inferCanton: inferSwissTargetCanton,
+    }));
+    if (canton === undefined) continue;
     const postalCode = '8952';
 
     // Only the posting's own text (issue 5253): a detail body under the common
@@ -321,5 +327,5 @@ export async function fetchAllSpitalLimmattalJobs() {
   }
 
   console.log(`\n📋 Total ${SPITAL_LIMMATTAL_COMPANY_NAME} jobs discovered: ${jobs.length}`);
-  return jobs;
+  return locations.finish(jobs);
 }

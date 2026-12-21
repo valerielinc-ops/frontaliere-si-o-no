@@ -1,10 +1,11 @@
 const MAX_LOCATION_EXCLUSION_PERCENT = 20;
 
 export class VacancyLocationError extends Error {
-  constructor(vacancyId, code) {
+  constructor(vacancyId, code, { sourceLocation = '' } = {}) {
     super(`Detail location is ${code} for vacancy ${vacancyId}`);
     this.vacancyId = vacancyId;
     this.code = code;
+    if (sourceLocation) this.sourceLocation = String(sourceLocation);
   }
 }
 
@@ -24,7 +25,8 @@ export function settleVacancyLocations(crawler, settled) {
     if (!(error instanceof VacancyLocationError)
         || (error.code !== 'missing' && error.code !== 'unverifiable')) throw error;
     const reason = `location-${error.code}`;
-    console.warn(`CRAWLER_VACANCY_EXCLUDED crawler=${crawler} vacancy=${error.vacancyId} reason=${reason}`);
+    const location = error.sourceLocation ? ` location=${JSON.stringify(error.sourceLocation)}` : '';
+    console.warn(`CRAWLER_VACANCY_EXCLUDED crawler=${crawler} vacancy=${error.vacancyId} reason=${reason}${location}`);
     reasons[reason] = (reasons[reason] || 0) + 1;
     count++;
   }

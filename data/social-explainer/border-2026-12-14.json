@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "kind": "border",
+  "slotDay": "2026-12-14",
+  "builtAt": "2026-12-21T08:33:27.805Z",
+  "script": {
+    "version": 1,
+    "id": "border-2026-12-14",
+    "kind": "border",
+    "day": "2026-12-14",
+    "sourceUrl": "https://frontaliereticino.ch/traffico-dogane/gaggiolo/oggi/",
+    "sourceLabel": "frontaliereticino.ch · attese in dogana",
+    "scenes": [
+      {
+        "type": "hook",
+        "say": "Quando conviene evitare la dogana di Gaggiolo? Ecco gli orari da segnarsi.",
+        "show": {
+          "kicker": "DOGANE DEL TICINO",
+          "title": "Quando evitare Gaggiolo?"
+        }
+      },
+      {
+        "type": "map",
+        "say": "Sulla mappa, in arancione i valichi con più coda.",
+        "show": {
+          "title": "Ora di punta, giorni feriali",
+          "pins": [
+            {
+              "place": "Gaggiolo",
+              "value": "5 min",
+              "tone": "warn"
+            },
+            {
+              "place": "San Pietro",
+              "value": "5 min",
+              "tone": "warn"
+            },
+            {
+              "place": "Chiasso-Brogeda",
+              "value": "3 min",
+              "tone": "warn"
+            },
+            {
+              "place": "Chiasso",
+              "value": "2 min",
+              "tone": "ok"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ranking",
+        "say": "Dal quinto al primo. Quinto: Chiasso Centro, alle 16, 2 minuti. Quarto: Campione d'Italia Bissone, alle 16, 2 minuti. Terzo: Chiasso Brogeda, alle 8, 3 minuti. Secondo: San Pietro, alle 15, 5 minuti. Primo: Gaggiolo, alle 15, 5 minuti.",
+        "show": {
+          "title": "I 5 peggiori all'ora di punta",
+          "items": [
+            {
+              "rank": 1,
+              "title": "Gaggiolo",
+              "subtitle": "alle 15:00",
+              "value": "5 min"
+            },
+            {
+              "rank": 2,
+              "title": "San Pietro",
+              "subtitle": "alle 15:00",
+              "value": "5 min"
+            },
+            {
+              "rank": 3,
+              "title": "Chiasso Brogeda",
+              "subtitle": "alle 08:00",
+              "value": "3 min"
+            },
+            {
+              "rank": 4,
+              "title": "Campione d'Italia Bissone",
+              "subtitle": "alle 16:00",
+              "value": "2 min"
+            },
+            {
+              "rank": 5,
+              "title": "Chiasso Centro",
+              "subtitle": "alle 16:00",
+              "value": "2 min"
+            }
+          ]
+        }
+      },
+      {
+        "type": "compare",
+        "say": "Stesso valico, due orari. A Gaggiolo, alle 15, si aspettano 5 minuti. Alle 12, invece, 2 minuti.",
+        "show": {
+          "title": "Gaggiolo",
+          "left": {
+            "label": "Alle 15:00",
+            "value": 5,
+            "unit": "min"
+          },
+          "right": {
+            "label": "Alle 12:00",
+            "value": 2,
+            "unit": "min"
+          }
+        }
+      },
+      {
+        "type": "steps",
+        "say": "Il consiglio. Evita le 15 a Gaggiolo: alle 12 si aspettano 2 minuti. Prima di partire, guarda l'attesa in diretta.",
+        "show": {
+          "title": "Cosa fare",
+          "items": [
+            "Evita le 15:00 a Gaggiolo",
+            "Meglio alle 12:00: 2 min",
+            "Controlla l'attesa in diretta sul sito"
+          ]
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Segui il profilo e perdi meno tempo in coda: ogni lunedì gli orari peggiori.",
+        "show": {
+          "text": "Ogni lunedì: gli orari da evitare"
+        }
+      },
+      {
+        "type": "outro",
+        "say": "A che ora parti tu di solito? Dimmelo nei commenti.",
+        "show": {
+          "question": "A che ora parti tu di solito?",
+          "cta": "Attese di oggi: link in bio"
+        }
+      }
+    ],
+    "summary": "L'ora peggiore ai valichi del Ticino dal 14 dicembre al 20 dicembre: Gaggiolo alle 15, 5 minuti in media."
+  },
+  "ledgerItems": [
+    {
+      "id": "2026-12-14",
+      "url": "https://frontaliereticino.ch/traffico-dogane/gaggiolo/oggi/"
+    }
+  ],
+  "lines": [
+    "1. Gaggiolo — 15:00, 5 min",
+    "2. San Pietro — 15:00, 5 min",
+    "3. Chiasso Brogeda — 08:00, 3 min",
+    "4. Campione d'Italia Bissone — 16:00, 2 min",
+    "5. Chiasso Centro — 16:00, 2 min"
+  ],
+  "video": {
+    "bytes": 11689592,
+    "sha256": "b7327a45de9942960eedb774715360333ded680e24cacd47b01e25468dd13476",
+    "durationMs": 46600,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+d7354c92",
+    "voiceId": "supertonic-3/M4/molto-espressiva",
+    "voiceDirection": "supertonic-direction-2/molto-espressiva",
+    "hookMotif": "queue",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 16/16 superati",
+    "aiDisclosureInVideo": true
+  },
+  "story": true,
+  "aiDisclosureInVideo": true,
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/border-2026-12-14.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/border-2026-12-14-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-12-14.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-12-14-0.jpg"
+    }
+  }
+}
