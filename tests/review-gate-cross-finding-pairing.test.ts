@@ -486,3 +486,45 @@ describe('review gate: file citato senza riga fuori dal diff dopo un LGTM (#1235
     expect(openAfter([twoFiles, approving(['Fix di `a.yml:L9`: ok.', 'Fix di `b.yml:L7`: ok.'])], options)).toHaveLength(0);
   });
 });
+
+describe('review gate: dependent reference after workflow deletion (#22621)', () => {
+  const publisher = 'scripts/lib/article-chunk-publish-freshness.mjs';
+  const workflow = '.github/workflows/sync-articles-sitemaps.yml';
+  const marker = '🔴 Important: [regression]';
+  const report = `${publisher}:L14: ${marker} ARTICLE_PUBLISHER_WORKFLOW_PATH still names \`${workflow}\`, which this diff deletes, leaving the freshness contract bound to a nonexistent producer. Reconcile the helper with the active GCP source.`;
+  const approval = ['## Findings (Important: 0, Nit: 0)', `Fix di \`${publisher}:L14\`: ok.`, '## LGTM'];
+  const evidence = {
+    changedFiles: [publisher, workflow],
+    repositoryPaths: [publisher],
+    repositoryPathsFromFallback: true,
+  };
+
+  const remaining = (
+    finding: string,
+    verdict = approval,
+    options: Partial<typeof evidence> = {},
+  ) => historicalImportantFindings([
+    bot(['## Findings (Important: 1, Nit: 0)', finding], SHA.first),
+    bot(verdict, SHA.second),
+  ], { includeLatest: true, ...evidence, ...options });
+
+  it('closes the confirmed source anchor without demanding a line in the deleted dependency', () => {
+    expect(remaining(report)).toHaveLength(0);
+  });
+
+  it('keeps the finding open without confirmation of the surviving reference', () => {
+    expect(remaining(report, ['## Findings (Important: 0, Nit: 0)', '## LGTM'])).toHaveLength(1);
+    expect(remaining(report, approval.slice(0, -1))).toHaveLength(1);
+  });
+
+  it('requires the changed path to be absent from the complete HEAD tree', () => {
+    expect(remaining(report, approval, { repositoryPaths: [publisher, workflow] })).toHaveLength(1);
+    expect(remaining(report, approval, { changedFiles: [publisher] })).toHaveLength(1);
+    expect(remaining(report, approval, { repositoryPaths: [] })).toHaveLength(1);
+  });
+
+  it('still requires a confirmation when the deleted workflow is an explicit edit target', () => {
+    expect(remaining(`${report} Restore \`${workflow}\` as a compatibility shim.`)).toHaveLength(1);
+    expect(remaining(`${publisher}:L14: ${marker} Restore \`${workflow}\` as a compatibility shim.`)).toHaveLength(1);
+  });
+});
