@@ -27,14 +27,20 @@ const segments = [
 const spoken = 'Mancano sette giorni. Controlla la scadenza.';
 const pcm = Buffer.alloc(4_800).toString('base64');
 
-function rehearsedSocket(outcomes: Array<string | number>) {
+function rehearsedSocket(outcomes: Array<string | number>, usageByConnection: Array<Record<string, any>> = []) {
   const connections: Array<{ model: string | null; authorization: string }> = [];
   const requests: Array<Record<string, any>> = [];
   class FakeSocket extends EventEmitter {
     outcome: string | number;
+    usage: Record<string, any>;
     constructor(url: URL, { headers }: { headers: { Authorization: string } }) {
       super();
-      this.outcome = outcomes[connections.length];
+      const index = connections.length;
+      this.outcome = outcomes[index];
+      this.usage = usageByConnection[index] ?? {
+        input_token_details: { text_tokens: 100 },
+        output_token_details: { audio_tokens: 2, text_tokens: 0 },
+      };
       connections.push({ model: url.searchParams.get('model'), authorization: headers.Authorization });
       queueMicrotask(() => {
         if (typeof this.outcome === 'number') {
@@ -62,7 +68,7 @@ function rehearsedSocket(outcomes: Array<string | number>) {
           { type: 'response.output_audio_transcript.delta', delta: this.outcome },
           { type: 'response.done', response: {
             status: 'completed',
-            usage: { input_token_details: { text_tokens: 100 }, output_token_details: { audio_tokens: 2, text_tokens: 0 } },
+            usage: this.usage,
           } },
         ]) this.emit('message', JSON.stringify(event));
       });
@@ -110,6 +116,19 @@ describe('voce Cedar via Realtime', () => {
     expect(sleep.mock.calls).toEqual([[1000]]);
     expect(result.diagnostics).toMatchObject({ attempts: 2, fidelity: 1 });
     expect(wavInfo(result.wavPath)).toMatchObject({ channels: 1, sampleRate: 24000, durationSec: 0.1 });
+  });
+
+  it('non stima il costo se manca il dettaglio dei token testo audio', async () => {
+    const socket = rehearsedSocket([spoken], [{
+      input_token_details: { text_tokens: 100 },
+      output_token_details: { audio_tokens: 2 },
+    }]);
+    const result = await synthesize(segments, {
+      outDir: tmp(), config: CONFIG, env: { WORKFLOW_API_KEY: 'synthetic-workflow-key' },
+      deps: { WebSocket: socket.FakeSocket },
+    });
+    expect(result.diagnostics.usage).toMatchObject({ inputText: 100, outputText: 0, outputAudio: 2 });
+    expect(result.diagnostics.estimatedUsd).toBeNull();
   });
 
   it.each([401, 403])('ferma HTTP %s al primo tentativo', async (status) => {

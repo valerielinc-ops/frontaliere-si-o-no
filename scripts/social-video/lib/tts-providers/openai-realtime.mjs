@@ -133,7 +133,9 @@ export default async function synthesize(segments, {
       const result = await requestAudio({ Socket: deps.WebSocket ?? WebSocket, key, config: voice, spoken });
       const input = result.usage?.input_token_details;
       const output = result.usage?.output_token_details;
-      usageComplete &&= input != null && output != null && Number.isSafeInteger(output.audio_tokens);
+      usageComplete &&= input != null && output != null
+        && Number.isSafeInteger(output.text_tokens)
+        && Number.isSafeInteger(output.audio_tokens);
       const inputText = count(input?.text_tokens ?? result.usage?.input_tokens);
       const cachedText = Math.min(inputText, count(input?.cached_tokens_details?.text_tokens));
       usage.inputText += inputText - cachedText;
