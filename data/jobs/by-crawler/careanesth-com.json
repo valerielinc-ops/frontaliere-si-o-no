@@ -1,7 +1,7 @@
 {
   "crawlerKey": "careanesth-com",
-  "assembledAt": "2026-12-15T06:30:44.227Z",
-  "runId": "179731289732883116",
+  "assembledAt": "2026-12-21T10:30:25.732Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "careanesth-com-575415aca928",
@@ -34,14 +34,14 @@
       "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/temporaer-als-mpa-arbeiten-das-geht-ja-entdecke-die-zahlreichen-vorteile-des-sva-pools-958368",
       "source": "Careanesth AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T06:30:41.465Z",
+      "crawledAt": "2026-12-21T10:30:20.005Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8001",
       "streetAddress": "Bahnhofstrasse 73",
-      "category": "Altro",
+      "category": "health",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -71,21 +71,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:23:42.442Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 91500,
+      "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 91500,
+          "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T06:30:41.465Z",
+      "validThrough": "2027-02-14T10:30:20.005Z",
       "validThroughSource": "last-observed-window"
     }
   ]

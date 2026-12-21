@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-oberengadin",
-  "assembledAt": "2026-12-20T22:01:45.922Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T10:28:20.189Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "spital-oberengadin-69bcfc100a7f",
@@ -106,7 +106,9 @@
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T21:58:37.980Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T10:27:20.830Z"
     },
     {
       "id": "spital-oberengadin-9bb5ad63e486",
@@ -140,7 +142,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4110427",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:58:37.553Z",
+      "crawledAt": "2026-12-21T10:27:20.822Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -207,7 +209,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T21:58:37.553Z",
+      "validThrough": "2027-03-02T10:27:20.822Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -241,7 +243,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4111716",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:58:37.101Z",
+      "crawledAt": "2026-12-21T10:27:20.375Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -308,7 +310,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:58:37.101Z",
+      "validThrough": "2027-03-03T10:27:20.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -343,7 +345,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4115408",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:58:36.693Z",
+      "crawledAt": "2026-12-21T10:27:19.944Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -404,7 +406,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-11T21:58:36.693Z",
+      "validThrough": "2027-03-11T10:27:19.944Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -439,7 +441,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4115390",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:58:35.823Z",
+      "crawledAt": "2026-12-21T10:27:19.157Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -508,7 +510,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-11T21:58:35.823Z",
+      "validThrough": "2027-03-11T10:27:19.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -543,7 +545,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4114361",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:58:35.377Z",
+      "crawledAt": "2026-12-21T10:27:18.497Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -615,7 +617,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T21:58:35.377Z",
+      "validThrough": "2027-03-09T10:27:18.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -650,7 +652,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4119637",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:58:34.932Z",
+      "crawledAt": "2026-12-21T10:27:17.985Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -711,7 +713,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T21:58:34.932Z",
+      "validThrough": "2027-03-18T10:27:17.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -740,12 +742,13 @@
         "en": "The Spital Oberengadin AG in Samedan, a company of the KSGR Group, is responsible for basic medical care as well as emergency care for the population and guests. Due to regular fluctuation, we are looking for an\n\nTheir tasks\n\n• responsible co-care of hospitalized and outpatient patients\n• Participation in the services of the medical clinic\n• Supervision and teaching of assistant doctors and students\n\nYour profile\n\n• Specialist General Internal Medicine or specialist title recognised in Switzerland (MEBEKO recognition) or with training as a specialist\n• good communication skills in word and writing in German and English, basic Italian skills would be desirable\n\nPensum: 60-80 %",
         "fr": "La Spital Oberengadin AG de Samedan, une société du groupe KSGR, est responsable des soins médicaux de base ainsi que des soins d'urgence pour la population et les clients. En raison des fluctuations régulières, nous cherchons\n\nLeurs tâches\n\n• co-soins responsables des patients hospitalisés et externes\n• Participation aux services de la clinique médicale\n• Supervision et enseignement des médecins adjoints et des étudiants\n\nVotre profil\n\n• Spécialiste Général Médecine Interne ou titre de spécialiste reconnu en Suisse (reconnaissance MEBEKO) ou avec formation en tant que spécialiste\n• de bonnes compétences en communication verbale et écrite en allemand et en anglais, des compétences italiennes de base seraient souhaitables\n\nPensum: 60-80 %"
       },
+      "needsRetranslation": false,
       "location": "Samedan",
       "canton": "GR",
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4116867",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:58:34.400Z",
+      "crawledAt": "2026-12-21T10:27:17.564Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -763,9 +766,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4116867",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "4116867",
       "pensumMin": 60,
       "pensumMax": 80,
@@ -784,16 +785,16 @@
       "previousSlugs": [
         "oberarztin-oberarzt-innere-medizin-oder-oberarztin-oberarzt-innere-medizin-i-v-spital"
       ],
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 110500,
+      "salaryMax": 154000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 110500,
+          "maxValue": 154000,
           "unitText": "YEAR"
         }
       },
@@ -813,7 +814,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T21:58:34.400Z",
+      "validThrough": "2027-03-15T10:27:17.564Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-21T21:35:13.143Z"
     },
@@ -918,6 +919,96 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-20T21:58:38.040Z"
+    },
+    {
+      "id": "spital-oberengadin-f1cb2af9916a",
+      "slug": "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan",
+      "slugByLocale": {
+        "de": "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan",
+        "it": "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan",
+        "en": "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan",
+        "fr": "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan"
+      },
+      "company": "Spital Oberengadin",
+      "companyKey": "spital-oberengadin",
+      "companyDomain": "spital-oberengadin.ch",
+      "title": "Dipl. Pflegefachfrau / -mann HF/FH (Saison möglich)",
+      "titleByLocale": {
+        "de": "Dipl. Pflegefachfrau / -mann HF/FH (Saison möglich)",
+        "it": "Dipl. Pflegefachfrau / -mann HF/FH (Saison möglich)",
+        "en": "Dipl. Pflegefachfrau / -mann HF/FH (Saison möglich)",
+        "fr": "Dipl. Pflegefachfrau / -mann HF/FH (Saison möglich)"
+      },
+      "description": "Die Spital Oberengadin AG, ein Betrieb der KSGR Gruppe, ist in Samedan mit dem grössten Spital Südbündens für die medizinische Grundversorgung sowie der Notfallversorgung der Bevölkerung und der Gäste verantwortlich. Für die Akutabteilung suchen wir per sofort oder nach Vereinbarung - für eine Saison oder auch in Festanstellung - eine/n\n\nIhre Aufgaben\n\n• kompetente Pflege und Betreuung von Patienten der Disziplinen Medizin, Chirurgie, ORL, Urologie, Orthopädie\n• Betreuung als Tagesbezugsperson unserer Auszubildenden (HF, FAGE)\n• interprofessionelle und interdisziplinäre Zusammenarbeit\n\nIhr Profil\n\n• Abschluss in Pflege HF/FH oder entsprechendes Diplom mit SRK-Anerkennung\n• belastbare, flexible, verantwortungsbewusste Persönlichkeit mit hohem Qualitätsbewusstsein\n• Teamfähigkeit und Flexibilität sowie Arbeitsbereitschaft in allen Schichten\n• Deutsch in Wort und Schrift, Italienisch und weitere Sprachen von Vorteil\n• wertschätzende Grundhaltung gegenüber Patientinnen und Patienten, Angehörigen und Mitarbeitenden\n\nPensum: 40-100%",
+      "descriptionByLocale": {
+        "de": "Die Spital Oberengadin AG, ein Betrieb der KSGR Gruppe, ist in Samedan mit dem grössten Spital Südbündens für die medizinische Grundversorgung sowie der Notfallversorgung der Bevölkerung und der Gäste verantwortlich. Für die Akutabteilung suchen wir per sofort oder nach Vereinbarung - für eine Saison oder auch in Festanstellung - eine/n\n\nIhre Aufgaben\n\n• kompetente Pflege und Betreuung von Patienten der Disziplinen Medizin, Chirurgie, ORL, Urologie, Orthopädie\n• Betreuung als Tagesbezugsperson unserer Auszubildenden (HF, FAGE)\n• interprofessionelle und interdisziplinäre Zusammenarbeit\n\nIhr Profil\n\n• Abschluss in Pflege HF/FH oder entsprechendes Diplom mit SRK-Anerkennung\n• belastbare, flexible, verantwortungsbewusste Persönlichkeit mit hohem Qualitätsbewusstsein\n• Teamfähigkeit und Flexibilität sowie Arbeitsbereitschaft in allen Schichten\n• Deutsch in Wort und Schrift, Italienisch und weitere Sprachen von Vorteil\n• wertschätzende Grundhaltung gegenüber Patientinnen und Patienten, Angehörigen und Mitarbeitenden\n\nPensum: 40-100%",
+        "it": "Die Spital Oberengadin AG, ein Betrieb der KSGR Gruppe, ist in Samedan mit dem grössten Spital Südbündens für die medizinische Grundversorgung sowie der Notfallversorgung der Bevölkerung und der Gäste verantwortlich. Für die Akutabteilung suchen wir per sofort oder nach Vereinbarung - für eine Saison oder auch in Festanstellung - eine/n\n\nIhre Aufgaben\n\n• kompetente Pflege und Betreuung von Patienten der Disziplinen Medizin, Chirurgie, ORL, Urologie, Orthopädie\n• Betreuung als Tagesbezugsperson unserer Auszubildenden (HF, FAGE)\n• interprofessionelle und interdisziplinäre Zusammenarbeit\n\nIhr Profil\n\n• Abschluss in Pflege HF/FH oder entsprechendes Diplom mit SRK-Anerkennung\n• belastbare, flexible, verantwortungsbewusste Persönlichkeit mit hohem Qualitätsbewusstsein\n• Teamfähigkeit und Flexibilität sowie Arbeitsbereitschaft in allen Schichten\n• Deutsch in Wort und Schrift, Italienisch und weitere Sprachen von Vorteil\n• wertschätzende Grundhaltung gegenüber Patientinnen und Patienten, Angehörigen und Mitarbeitenden\n\nPensum: 40-100%",
+        "en": "Die Spital Oberengadin AG, ein Betrieb der KSGR Gruppe, ist in Samedan mit dem grössten Spital Südbündens für die medizinische Grundversorgung sowie der Notfallversorgung der Bevölkerung und der Gäste verantwortlich. Für die Akutabteilung suchen wir per sofort oder nach Vereinbarung - für eine Saison oder auch in Festanstellung - eine/n\n\nIhre Aufgaben\n\n• kompetente Pflege und Betreuung von Patienten der Disziplinen Medizin, Chirurgie, ORL, Urologie, Orthopädie\n• Betreuung als Tagesbezugsperson unserer Auszubildenden (HF, FAGE)\n• interprofessionelle und interdisziplinäre Zusammenarbeit\n\nIhr Profil\n\n• Abschluss in Pflege HF/FH oder entsprechendes Diplom mit SRK-Anerkennung\n• belastbare, flexible, verantwortungsbewusste Persönlichkeit mit hohem Qualitätsbewusstsein\n• Teamfähigkeit und Flexibilität sowie Arbeitsbereitschaft in allen Schichten\n• Deutsch in Wort und Schrift, Italienisch und weitere Sprachen von Vorteil\n• wertschätzende Grundhaltung gegenüber Patientinnen und Patienten, Angehörigen und Mitarbeitenden\n\nPensum: 40-100%",
+        "fr": "Die Spital Oberengadin AG, ein Betrieb der KSGR Gruppe, ist in Samedan mit dem grössten Spital Südbündens für die medizinische Grundversorgung sowie der Notfallversorgung der Bevölkerung und der Gäste verantwortlich. Für die Akutabteilung suchen wir per sofort oder nach Vereinbarung - für eine Saison oder auch in Festanstellung - eine/n\n\nIhre Aufgaben\n\n• kompetente Pflege und Betreuung von Patienten der Disziplinen Medizin, Chirurgie, ORL, Urologie, Orthopädie\n• Betreuung als Tagesbezugsperson unserer Auszubildenden (HF, FAGE)\n• interprofessionelle und interdisziplinäre Zusammenarbeit\n\nIhr Profil\n\n• Abschluss in Pflege HF/FH oder entsprechendes Diplom mit SRK-Anerkennung\n• belastbare, flexible, verantwortungsbewusste Persönlichkeit mit hohem Qualitätsbewusstsein\n• Teamfähigkeit und Flexibilität sowie Arbeitsbereitschaft in allen Schichten\n• Deutsch in Wort und Schrift, Italienisch und weitere Sprachen von Vorteil\n• wertschätzende Grundhaltung gegenüber Patientinnen und Patienten, Angehörigen und Mitarbeitenden\n\nPensum: 40-100%"
+      },
+      "needsRetranslation": true,
+      "location": "Samedan",
+      "canton": "GR",
+      "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4117463",
+      "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-21T10:27:17.138Z",
+      "addressLocality": "Samedan",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7503",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-16",
+      "postedDate": "2026-12-16",
+      "postingDateSource": "reported",
+      "applyUrl": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4117463",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "externalId": "4117463",
+      "pensumMin": 40,
+      "pensumMax": 100,
+      "pensum": "40 - 100%",
+      "salaryMin": 81500,
+      "salaryMax": 114000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81500,
+          "maxValue": 114000,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Spital Oberengadin",
+        "streetAddress": "Via Nouva 3",
+        "postalCode": "7503",
+        "registeredName": "Spital Oberengadin AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "7503",
+        "addressLocality": "Samedan",
+        "addressRegion": "GR",
+        "checkedAt": "2026-11-09T15:43:47.942Z"
+      },
+      "streetAddress": "Via Nouva 3",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-16T10:27:17.138Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-08-23T09:35:41.919Z"
     }
   ]
 }
