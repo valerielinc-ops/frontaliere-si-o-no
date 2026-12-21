@@ -2828,6 +2828,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
    assistedApplicationPriceExperimentActive,
   )
  );
+ const assistedApplicationPriceEventContext = assistedApplicationPriceExperimentActive
+  ? { price_variant: assistedApplicationPriceVariant }
+  : {};
  const assistedApplicationJobDetails = (job: JobListing): AssistedApplicationJobDetails => ({
   location: String(job.location || '').trim()
    ? (isMultiLocation(job.location) ? t('jobBoard.location.multiLocation') : formatJobLocation(job.location, job.canton))
@@ -9694,6 +9697,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
      if (activeSumUpPayment?.unifiedCheckoutStart) {
       trackAssistedApplicationEvent('assisted_application_choose_paid', {
        ...activeSumUpPayment.eventContext,
+       ...assistedApplicationPriceEventContext,
        payment_provider: 'sumup',
        payment_option: assistedPayOption,
        price_eur_cents: assistedPayOption === 'now'
@@ -9715,6 +9719,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const checkoutContinueJob = assistedApplicationJob || rewardedApplicationJob;
  const checkoutContinueEventContext = checkoutContinueJob ? {
   ...assistedApplicationJobContext(checkoutContinueJob, assistedApplicationVariant),
+  ...assistedApplicationPriceEventContext,
   ...(isSpontaneousJob(checkoutContinueJob) ? { source: 'spontaneous' } : {}),
   payment_option: assistedPayOption,
   price_eur_cents: assistedPayOption === 'now'
