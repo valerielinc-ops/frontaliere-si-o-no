@@ -1,4 +1,8 @@
 import {
+  CRAWLER_GENERATION_OBSERVER_RUNTIME_PATHS,
+  CRAWLER_GENERATION_RUNTIME_PATHS,
+} from '../lib/crawler-generation-runtime-paths.mjs';
+import {
   CORPUS_OBSERVER_FILES,
   CRAWLER_WORKFLOW_FILES,
 } from './prepare-crawler-workflow-corpus-sync.mjs';
@@ -30,7 +34,7 @@ const crawlerGeneratedOutputDirectories = [...new Set(
 
 const sourceRelayConfigPath = 'functions/src/sourceRelayConfig.js';
 
-const crawlerGeneratorWorktreePaths = [
+const crawlerGeneratorWorktreePaths = [...new Set([
   `/${sourceRelayConfigPath}`,
   '/data/canton-municipalities.json',
   '/data/swiss-locality-postal-codes.json',
@@ -38,8 +42,11 @@ const crawlerGeneratorWorktreePaths = [
   '/data/crawler-workflow-duration-baseline.json',
   '/data/crawler-group-assignments.json',
   '/data/crawler-quarantine.json',
+  // Il generatore valida anche il runtime dichiarato per gruppi e observer.
+  ...CRAWLER_GENERATION_RUNTIME_PATHS.map((path) => `/${path}`),
+  ...CRAWLER_GENERATION_OBSERVER_RUNTIME_PATHS.map((path) => `/${path}`),
   ...crawlerGeneratedOutputDirectories,
-];
+])];
 
 /**
  * File scritti a mano che il generatore LEGGE: se uno di questi e' in conflitto,
