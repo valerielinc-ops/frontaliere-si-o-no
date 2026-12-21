@@ -647,6 +647,7 @@ export async function withOvertureObservation(path, run) {
     state: 'index_unavailable', proposed: 0, confirmed: 0,
     missing_identity: 0, no_match: 0, ambiguous: 0, saturated: 0,
     incompatible_domain: 0, query_error: 0,
+    without_category: { no_match: 0, single: 0, ambiguous: 0, saturated: 0, query_error: 0 },
   };
   let index;
   try {
@@ -659,25 +660,28 @@ export async function withOvertureObservation(path, run) {
   metrics.state = 'ready';
   const generation = /^\d{1,30}$/u.test(index.source.generation) ? index.source.generation : null;
   const observe = ({ name, city, zip, country, category }) => {
-    // Callers may supply a category only from an independent source. An
-    // absent category cannot become an unrestricted query or a POI inference.
     const postcode = typeof zip === 'string' ? zip.trim() : '';
     const postalFormat = country === 'CH' ? /^\d{4}$/u : /^\d{5}$/u;
-    if (!['CH', 'IT'].includes(country) || ![name, city, category].every(value => typeof value === 'string' && value.trim())
-      || !postalFormat.test(postcode)) {
+    if (!['CH', 'IT'].includes(country) || ![name, city].every(value => typeof value === 'string' && value.trim())
+      || !postalFormat.test(postcode) || (category != null && typeof category !== 'string')) {
       metrics.missing_identity++;
       return;
     }
+    const categoryKey = category?.trim() ?? '';
+    // Without an attested category, count cardinality only. This branch
+    // consumes no domain and cannot contribute to proposals or attribution.
+    const counts = categoryKey ? metrics : metrics.without_category;
     let rows;
     try {
-      rows = index.findByIdentity({ name, locality: city, postcode, country, category });
+      rows = index.findByIdentity({ name, locality: city, postcode, country, category: categoryKey });
     } catch {
-      metrics.query_error++;
+      counts.query_error++;
       return;
     }
-    if (rows.length >= 21) metrics.saturated++;
-    else if (rows.length > 1) metrics.ambiguous++;
-    else if (!rows.length) metrics.no_match++;
+    if (rows.length >= 21) counts.saturated++;
+    else if (rows.length > 1) counts.ambiguous++;
+    else if (!rows.length) counts.no_match++;
+    else if (!categoryKey) metrics.without_category.single++;
     else {
       const { domain } = rows[0];
       const hint = parseDiscoveryWebsite(domain);
