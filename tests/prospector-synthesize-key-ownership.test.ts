@@ -127,11 +127,22 @@ describe('prospect-synthesize crawler-key ownership', () => {
     expect(state.familyRecovery).toHaveBeenCalledWith(state.store, expect.objectContaining({ limit: 0 }));
     expect(state.legacyRecovery).not.toHaveBeenCalled();
     const events = fs.readFileSync(state.ledgerFile, 'utf8').trim().split('\n').map((row) => JSON.parse(row));
-    expect(events).toEqual([expect.objectContaining({
+    expect(events).toHaveLength(2);
+    expect(events[0]).toMatchObject({
       eventType: 'synthesis_attempt_started',
       key: 'selected',
       sources: ['seco', 'tenant:jobalino.ch'],
-    })]);
+      attemptId: expect.any(String),
+    });
+    expect(events[1]).toMatchObject({
+      eventType: 'p9_attempt_finished',
+      phase: 'synthesize',
+      attemptId: events[0].attemptId,
+    });
+    expect(Object.keys(events[1]).sort()).toEqual([
+      'at', 'attemptId', 'browserMs', 'category', 'durationMs', 'eventType', 'httpStatus',
+      'networkMs', 'phase', 'politeFetchCount', 'politeFetchMs', 'waitMs',
+    ]);
   });
 
   it('simulates synthesis without adding an attempt to the ledger', async () => {
