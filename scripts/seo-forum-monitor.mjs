@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { forumDraft } from './lib/seo-forum-drafts.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const source = 'https://swissforum.co.uk/latest.rss';
 const origin = new URL(source).origin;
@@ -105,7 +105,7 @@ export async function monitorForum({ now = new Date(), fetchFeed = fetch } = {})
   return { ...common, status: 'ok', counts, queue };
 }
 
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+if (isInvokedDirectly(import.meta.url)) {
   const report = await monitorForum();
   const json = JSON.stringify(report, null, 2) + '\n';
   if (process.argv[2]) await writeFile(process.argv[2], json);
