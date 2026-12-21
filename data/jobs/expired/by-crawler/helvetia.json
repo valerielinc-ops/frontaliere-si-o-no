@@ -2889,6 +2889,9 @@
       "de": [
         "conseiller-clients-tous-genres-region-la-broye-temps-plein-ou-partiel-helvetia-payerne-3b5f754f",
         "conseiller-clients-tous-genres-region-la-broye-temps-plein-ou-partiel-helvetia-payerne"
+      ],
+      "fr": [
+        "conseiller-clients-tous-genres-region-la-broye-temps-plein-ou-partiel-helvetia-payerne-3b5f754f"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -3191,16 +3194,14 @@
     "slugByLocale": {
       "it": "studente-di-lavoro-m-f-d-customer-experience-management-part-time-helvetia-versicherungen-basel",
       "en": "working-student-m-f-d-customer-experience-management-part-time-helvetia-versicherungen-basel",
-      "de": "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel",
+      "de": "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel-6c961b38",
       "fr": "etudiant-au-travail-h-f-d-customer-experience-management-temps-partiel-helvetia-versicherungen-basel"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-04T21:17:41.663Z",
-    "previousSlugs": [
-      "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel-6c961b38",
         "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel"
       ],
       "en": [
@@ -3208,17 +3209,23 @@
       ],
       "fr": [
         "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel"
+      ],
+      "de": [
+        "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel-6c961b38"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel": "BS"
+        "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel-6c961b38": "BS"
       },
       "en": {
         "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel": "BS"
       },
       "fr": {
         "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel": "BS"
+      },
+      "de": {
+        "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel-6c961b38": "BS"
       }
     },
     "postalCode": "4001",
@@ -3228,7 +3235,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.helvetia.com/offene-stellen/werkstudent-w-m-d-customer-experience-management-teilzeit/452234f8-9e6b-4452-9ccd-9bebe0c33c05",
-    "firstSeenAt": "2026-11-26T21:15:04.878Z"
+    "firstSeenAt": "2026-11-26T21:15:04.878Z",
+    "previousSlugs": [
+      "werkstudent-w-m-d-customer-experience-management-teilzeit-helvetia-basel"
+    ]
   },
   {
     "id": "helvetia-ea06e096f04e",
