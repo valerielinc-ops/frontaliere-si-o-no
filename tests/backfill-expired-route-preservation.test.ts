@@ -71,6 +71,9 @@ const routePath = (locale: string, slug: string, canton = 'TI') => jobDetailOwne
   { slug, slugByLocale: { [locale]: slug }, canton, expiredAt: '2026-01-01T00:00:00.000Z' },
   { expired: true },
 )?.paths[0];
+const fallbackLocaleRoutes = (slug: string) => ['it', 'en', 'de', 'fr']
+  .map((locale) => routePath(locale, slug)!)
+  .sort();
 const missing = (before: Set<string>, rows: Row[]) => {
   const after = routesOf(rows);
   return [...before].filter((key) => !after.has(key)).sort();
@@ -363,8 +366,8 @@ describe('history backfill: one listing URL for successive postings', () => {
     const { first, second } = runTwice();
 
     expect(routesBySlug(first)).toEqual({
-      old: [routePath('de', 'alt'), routePath('it', 'old')].sort(),
-      new: [routePath('de', 'neu'), routePath('it', 'new')].sort(),
+      old: [routePath('de', 'alt'), routePath('de', 'old'), routePath('it', 'old'), routePath('en', 'old'), routePath('fr', 'old')].sort(),
+      new: [routePath('de', 'neu'), routePath('de', 'new'), routePath('it', 'new'), routePath('en', 'new'), routePath('fr', 'new')].sort(),
     });
     expect(second).toEqual(first);
   });
@@ -375,7 +378,7 @@ describe('history backfill: one listing URL for successive postings', () => {
 
     const { first, second } = runTwice();
 
-    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')] });
+    expect(routesBySlug(first)).toEqual({ old: fallbackLocaleRoutes('old') });
     expect(second).toEqual(first);
   });
 
@@ -385,7 +388,7 @@ describe('history backfill: one listing URL for successive postings', () => {
 
     const { first, second } = runTwice();
 
-    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')], new: [routePath('it', 'new')] });
+    expect(routesBySlug(first)).toEqual({ old: fallbackLocaleRoutes('old'), new: fallbackLocaleRoutes('new') });
     expect(second).toEqual(first);
   });
 
@@ -437,7 +440,7 @@ describe('history backfill: one listing URL for successive postings', () => {
     commit({});
     run();
 
-    expect(routesBySlug(first)).toEqual({ old: [routePath('it', 'old')], new: [routePath('it', 'new')] });
+    expect(routesBySlug(first)).toEqual({ old: fallbackLocaleRoutes('old'), new: fallbackLocaleRoutes('new') });
     expect(routesBySlug(second)).toEqual(routesBySlug(first));
     // The second run only completes `a`'s identity history with its own primary
     // identity (the existing same-slug merge); from there nothing moves.
@@ -479,7 +482,10 @@ describe('history backfill: one listing URL for successive postings', () => {
     expect(Object.keys(routesBySlug(first)).sort())
       .toEqual(['gessatore-faido', 'lattoniere-esperto-faido']);
     expect(routesBySlug(first)['lattoniere-esperto-faido'])
-      .toEqual([routePath('it', 'lattoniere-esperto-faido'), routePath('it', 'lattoniere-faido')]);
+      .toEqual([
+        routePath('it', 'lattoniere-esperto-faido'),
+        ...fallbackLocaleRoutes('lattoniere-faido'),
+      ].sort());
     expect(second).toEqual(first);
   });
 

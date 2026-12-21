@@ -94,6 +94,10 @@ it('writes the admitted exact bridge and the exact restored archive in the stock
     const previousHtml = read(old);
     expect(previousHtml).toContain(`href="https://frontaliereticino.ch${route(owner.slug)}"`);
     expect(previousHtml).not.toContain(rival.title);
+    const masterBridgeHtml = read(owner.slug);
+    expect(masterBridgeHtml).toContain(owner.title);
+    expect(masterBridgeHtml).toMatch(/<meta\s+name=["']robots["']\s+content=["']noindex,follow["']/i);
+    expect(masterBridgeHtml).toContain(`window.__BRIDGE_TARGET_SLUG__="${owner.slugByLocale.de}"`);
     const archiveHtml = read(archived.slug);
     expect(archiveHtml).toContain(`href="https://frontaliereticino.ch${route(archived.slug)}"`);
     expect(archiveHtml).toContain(archived.title);

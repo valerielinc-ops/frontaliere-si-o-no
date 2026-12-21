@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath.ts';
 import {
   archiveRemovedJobsToSlice,
   buildExpiredEntry,
@@ -142,14 +143,23 @@ describe('absorb: record and payload share a master slug that is not their Itali
     sourceIdentity: 'url:https://jobs.example/musterfirma/posting-a',
   });
 
-  it('adds the Italian master route once', () => {
+  it('adds the Italian master route and each emitted non-Italian master bridge once', () => {
     const record: ArchiveEntry = sharedMaster();
     const masterPaths = activePathsForSlug(record, MASTER);
-    expect(masterPaths).toHaveLength(2);
+    const expectedPaths = [
+      buildCanonicalJobDetailPath('it', record, MASTER).replace(/\/$/, ''),
+      buildCanonicalJobDetailPath('it', 'TI', MASTER).replace(/\/$/, ''),
+      ...(['en', 'de', 'fr'] as const).map((locale) => (
+        buildCanonicalJobDetailPath(locale, record, MASTER).replace(/\/$/, '')
+      )),
+    ].sort();
+    expect(masterPaths.sort()).toEqual(expectedPaths);
     expect(masterPaths.every((routePath) => !localeRouteKeys(record, { expired: true }).has(routePath))).toBe(true);
     const index = createSameIdentityArchiveIndex([record]);
     expect(index.absorb(expiredEntryForActiveJob(sharedMaster()))).toEqual({ record, changed: true });
     expect(masterPaths.every((routePath) => localeRouteKeys(record, { expired: true }).has(routePath))).toBe(true);
+    expect(record.routeOwners?.filter((owner) => owner.slug === MASTER).map((owner) => owner.path).sort())
+      .toEqual(masterPaths);
     const settled = JSON.stringify(record);
     expect(index.absorb(expiredEntryForActiveJob(sharedMaster()))).toEqual({ record, changed: false });
     expect(JSON.stringify(record)).toBe(settled);

@@ -30,7 +30,7 @@ function activeJob() {
     id: 'active-1',
     url: ACTIVE_URL,
     slug: COLLIDING_ROUTE,
-    slugByLocale: { it: COLLIDING_ROUTE, de: COLLIDING_ROUTE, en: 'active-en' },
+    slugByLocale: { it: COLLIDING_ROUTE, de: COLLIDING_ROUTE, en: 'active-en', fr: 'active-fr' },
     previousSlugs: ['active-old'],
     location: 'Lugano',
     canton: 'TI',
@@ -91,22 +91,37 @@ describe('repairExpiredRoutesAgainstActive', () => {
   });
 
   it('repairs only the locale whose route collides with the active posting', () => {
-    const active = { ...activeJob(), slugByLocale: { it: COLLIDING_ROUTE } };
+    const active = {
+      ...activeJob(),
+      slugByLocale: {
+        it: 'active-it-only',
+        de: 'active-de-only',
+        en: 'active-en-only',
+        fr: 'active-fr-only',
+      },
+    };
     const expired = {
       ...expiredJob(`url:${EXPIRED_URL}`),
-      slugByLocale: { it: COLLIDING_ROUTE, de: COLLIDING_ROUTE },
+      slug: 'expired-master',
+      slugByLocale: {
+        it: 'expired-it-only',
+        de: 'expired-de-only',
+        en: COLLIDING_ROUTE,
+        fr: 'expired-fr-only',
+      },
       previousSlugs: [],
-      previousSlugsByLocale: { it: [COLLIDING_ROUTE], de: [COLLIDING_ROUTE] },
+      previousSlugsByLocale: {},
     };
 
     const result = repairExpiredRoutesAgainstActive([expired], [active]);
 
     expect(result.repairedRoutes).toBe(1);
-    expect(expired.slugByLocale.it).not.toBe(COLLIDING_ROUTE);
-    expect(expired.slugByLocale.de).toBe(COLLIDING_ROUTE);
+    expect(expired.slugByLocale.it).toBe('expired-it-only');
+    expect(expired.slugByLocale.de).toBe('expired-de-only');
+    expect(expired.slugByLocale.en).not.toBe(COLLIDING_ROUTE);
+    expect(expired.slugByLocale.fr).toBe('expired-fr-only');
     expect(expired.previousSlugsByLocale).toEqual({
-      it: [expired.slug],
-      de: [COLLIDING_ROUTE],
+      en: [COLLIDING_ROUTE],
     });
   });
 

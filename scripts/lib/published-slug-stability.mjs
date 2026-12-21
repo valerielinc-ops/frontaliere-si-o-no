@@ -49,6 +49,10 @@ import { fileURLToPath } from 'node:url';
 import { readJsonFile } from './read-large-json.mjs';
 import { JOB_BOARD_COMPANY_HUB_PATH_RX } from './jobBoardCompanyHubPath.mjs';
 import { slugify, slugTokenSet } from './regenerate-slugs-helpers.mjs';
+import {
+  activeJobMasterSlugBridgeForLocale,
+  activeJobPersistedSlugForLocale,
+} from './active-job-route-slug.mjs';
 import { introducesOffensiveTerm, jobOffensiveSourceTitle } from './offensive-term-guard.mjs';
 import { loadFirstSeen, urlFirstSeenStorePaths } from './url-first-seen-store.mjs';
 import {
@@ -355,14 +359,19 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
 
   const claims = new Map();
   for (const locale of locales) {
-    const current = job.slugByLocale?.[locale] || (locale === 'it' ? job.slug : '');
+    const current = isExpired === false
+      ? activeJobPersistedSlugForLocale(job, locale)
+      : job.slugByLocale?.[locale] || (locale === 'it' ? job.slug : '');
     const slugs = new Set();
     if (typeof current === 'string' && current.trim()) slugs.add(current);
-    // A live renderer emits a localized job's old Italian master as a bridge
-    // at its canton route (and the legacy-TI mirror for non-TI jobs). Expired
-    // rows have no such implicit bridge: the master is served only when the
-    // archive stores it as an Italian history alias, added by the alias loops
-    // below.
+    // The active renderer emits a master-slug bridge in non-Italian locales
+    // when the localized canonical slug differs. The Italian master bridge
+    // and legacy-TI mirror remain separate. Expired rows have no implicit
+    // bridge; archive routes must be explicit aliases or routeOwners.
+    const masterLocaleBridge = isExpired === false
+      ? activeJobMasterSlugBridgeForLocale(job, locale)
+      : null;
+    if (masterLocaleBridge) slugs.add(masterLocaleBridge);
     if (isExpired === false && locale === 'it' && typeof job.slug === 'string'
       && job.slug.trim() && current !== job.slug) {
       slugs.add(job.slug);
