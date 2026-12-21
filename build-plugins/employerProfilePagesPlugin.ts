@@ -1260,7 +1260,9 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           const organization = buildCompanyOrganization({
             company: eocIdentity?.company ?? liveProfile.name,
             companyKey: eocIdentity?.companyKey ?? liveProfile.companyKey,
-            companyDomain: hasEocConflict ? undefined : (eocIdentity ?? representativeJob)?.companyDomain,
+            // The EOC slug is an attribution boundary, not proof of ownership.
+            companyDomain: eocIdentity?.companyDomain
+              ?? (slug === EOC_COMPANY_KEY || hasEocConflict ? undefined : representativeJob?.companyDomain),
           }, {
             locale,
             baseUrl: BASE_URL,

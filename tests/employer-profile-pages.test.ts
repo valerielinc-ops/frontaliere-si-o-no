@@ -542,6 +542,10 @@ describe('employerProfilePagesPlugin', () => {
     const namesake = read('aziende/eoc-services/index.html');
     expect(namesake).toContain('Offerte di lavoro EOC Services');
     expect(namesake).not.toContain('www.eoc.ch/ospedali-e-istituti.html');
+    const namesakeOrganization = [...namesake.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((node) => node['@type'] === 'Organization');
+    expect(namesakeOrganization?.sameAs).toBe('https://eoc.ch.example');
   });
 
   it.each([
@@ -550,6 +554,8 @@ describe('employerProfilePagesPlugin', () => {
     { label: 'a different domain alone', companyKey: undefined, companyDomain: 'unrelated.example' },
     { label: 'an incomplete but compatible identity', companyKey: undefined, companyDomain: 'www.eoc.ch', attested: true },
     { label: 'no attested identity', companyKey: 'eoc-ente-ospedaliero-cantonale', companyDomain: undefined, noEvidence: true },
+    { label: 'only the official domain', companyKey: undefined, companyDomain: 'eoc.ch', noEvidence: true },
+    { label: 'only the official key', companyKey: 'eoc-ente-ospedaliero-cantonale', companyDomain: 'different.example', noEvidence: true },
   ])('handles $label in the same-name EOC bucket', async (row) => {
     const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'emp-eoc-identity-'));
     const slug = 'eoc-ente-ospedaliero-cantonale';
@@ -557,7 +563,8 @@ describe('employerProfilePagesPlugin', () => {
     const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
     const older = [1, 2, 3].map((i) => ({
       ...eocJob(i),
-      companyDomain: row.noEvidence ? undefined : 'eoc.ch',
+      companyKey: row.noEvidence ? row.companyKey : slug,
+      companyDomain: row.noEvidence ? row.companyDomain : 'eoc.ch',
       datePosted: daysAgo(i + 2),
     }));
     const latest = {
