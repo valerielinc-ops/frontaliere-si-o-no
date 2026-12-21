@@ -2,6 +2,7 @@ import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { DEFAULT_INPUTS } from '@/constants';
+import { itReady, t } from '@/services/i18n';
 import CalcolatoreTabContent from '@/components/tabs/CalcolatoreTabContent';
 import CalculatorAboveFold from '@/components/tabs/CalculatorAboveFold';
 
@@ -23,10 +24,12 @@ afterEach(() => { cleanup(); vi.clearAllMocks(); history.replaceState(null, '', 
 
 describe('calculator responsive mounting', () => {
  it.each([false, true])('shows the salary controls before the job link on the dedicated index (desktop=%s)', async desktop => {
+  await itReady;
   history.replaceState(null, '', '/calcola-stipendio/');
   viewport.desktop = desktop;
   const { container } = render(<CalcolatoreTabContent />);
   const controls = await screen.findByTestId(desktop ? 'desktop-input' : 'mobile-calculator');
+  expect(screen.getAllByText(t('calc.ticinoWithholding.title'))).toHaveLength(1);
   const jobs = container.querySelector('a[href="/cerca-lavoro-ticino/"]')!;
   expect(controls.compareDocumentPosition(jobs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   await waitFor(() => expect(viewport.setInputs).toHaveBeenCalled());
