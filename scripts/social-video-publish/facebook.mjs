@@ -27,50 +27,80 @@ export function facebookReels({ accountId, token, fetchImpl = fetch, wait = slee
     return { evidence: 'draft' };
   }
 
+  async function uploadMedia(mediaId, bytes) {
+    const url = `https://rupload.facebook.com/video-upload/${GRAPH_API_VERSION}/${mediaId}`;
+    const upload = await apiJson(fetchImpl, 'Carica Reel Facebook', url, {
+      method: 'POST',
+      headers: {
+        Authorization: `OAuth ${token}`,
+        offset: '0',
+        file_size: String(bytes.length),
+        'Content-Type': 'application/octet-stream',
+      },
+      body: bytes,
+    });
+    if (upload.success !== true) throw new VideoApiError('Upload Reel Facebook non confermato');
+  }
+
+  async function finish({ mode, mediaId, caption, checkpoint }) {
+    if (mode === 'live') {
+      await checkpoint(
+        { stage: 'publication-started', pendingCaption: null, pendingVideo: null },
+        { stage: 'media-preparation', mediaId },
+      );
+    }
+    const finished = await apiJson(fetchImpl, 'Completa Reel Facebook', reels, {
+      method: 'POST',
+      headers: auth,
+      body: new URLSearchParams({
+        upload_phase: 'finish',
+        video_id: mediaId,
+        video_state: mode === 'dry' ? 'DRAFT' : 'PUBLISHED',
+        description: caption,
+      }),
+    });
+    if (finished.success !== true) throw new VideoApiError('Completamento Reel Facebook non confermato');
+    let last;
+    for (let attempt = 0; attempt < 6; attempt++) {
+      if (attempt > 0) await wait(5000);
+      try {
+        return await reconcile({ mode, mediaId });
+      } catch (error) {
+        last = error;
+      }
+    }
+    throw last;
+  }
+
   return {
     accountId,
     limits: { min: 3000, max: 90_000 },
     reconcile,
-    async create({ mode, bytes, caption, checkpoint }) {
+    async resume({ mediaId, pendingVideo, pendingCaption, uploadConfirmed, checkpoint, download }) {
+      if (!FACEBOOK_ID.test(mediaId ?? '') || !pendingVideo || typeof pendingCaption !== 'string') {
+        throw new Error('Checkpoint Reel Facebook incompleto');
+      }
+      if (!uploadConfirmed) {
+        const status = await apiJson(fetchImpl, 'Leggi upload Reel Facebook', `${GRAPH_API}/${mediaId}?fields=status`, { headers: auth });
+        if (status.status?.uploading_phase?.status !== 'complete') await uploadMedia(mediaId, await download(pendingVideo));
+        await checkpoint({ uploadConfirmed: true }, { stage: 'media-preparation', mediaId });
+      }
+      return finish({ mode: 'live', mediaId, caption: pendingCaption, checkpoint });
+    },
+    async create({ mode, bytes, caption, checkpoint, video }) {
       const start = await apiJson(fetchImpl, 'Apri sessione Reel Facebook', reels, {
         method: 'POST', headers: auth, body: new URLSearchParams({ upload_phase: 'start' }),
       });
-      if (!FACEBOOK_ID.test(start.video_id ?? '')) throw new VideoApiError('ID Reel Facebook mancante');
-      await checkpoint({ mediaId: start.video_id });
-      const uploadUrl = `https://rupload.facebook.com/video-upload/${GRAPH_API_VERSION}/${start.video_id}`;
+      const mediaId = start.video_id;
+      if (!FACEBOOK_ID.test(mediaId ?? '')) throw new VideoApiError('ID Reel Facebook mancante');
+      const uploadUrl = `https://rupload.facebook.com/video-upload/${GRAPH_API_VERSION}/${mediaId}`;
       if (start.upload_url !== uploadUrl) throw new Error('Endpoint di upload Reel Facebook inatteso');
-      const upload = await apiJson(fetchImpl, 'Carica Reel Facebook', uploadUrl, {
-        method: 'POST',
-        headers: {
-          Authorization: `OAuth ${token}`,
-          offset: '0',
-          file_size: String(bytes.length),
-          'Content-Type': 'application/octet-stream',
-        },
-        body: bytes,
-      });
-      if (upload.success !== true) throw new VideoApiError('Upload Reel Facebook non confermato');
-      const finished = await apiJson(fetchImpl, 'Completa Reel Facebook', reels, {
-        method: 'POST',
-        headers: auth,
-        body: new URLSearchParams({
-          upload_phase: 'finish',
-          video_id: start.video_id,
-          video_state: mode === 'dry' ? 'DRAFT' : 'PUBLISHED',
-          description: caption,
-        }),
-      });
-      if (finished.success !== true) throw new VideoApiError('Completamento Reel Facebook non confermato');
-      let last;
-      for (let attempt = 0; attempt < 6; attempt++) {
-        if (attempt > 0) await wait(5000);
-        try {
-          return await reconcile({ mode, mediaId: start.video_id });
-        } catch (error) {
-          last = error;
-        }
-      }
-      throw last;
+      await checkpoint(mode === 'live'
+        ? { mediaId, stage: 'media-preparation', pendingCaption: caption, pendingVideo: video }
+        : { mediaId });
+      await uploadMedia(mediaId, bytes);
+      if (mode === 'live') await checkpoint({ uploadConfirmed: true }, { stage: 'media-preparation', mediaId });
+      return finish({ mode, mediaId, caption, checkpoint });
     },
   };
 }

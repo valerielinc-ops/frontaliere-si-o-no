@@ -14,8 +14,15 @@ export function videoProgress(db, platform, accountId, mode) {
     async begin(value) {
       await ref.create(value);
     },
-    async update(fields) {
-      await ref.update(fields);
+    async update(fields, expected) {
+      if (!expected) return ref.update(fields);
+      return db.runTransaction(async (transaction) => {
+        const current = (await transaction.get(ref)).data();
+        if (!current || Object.entries(expected).some(([key, value]) => current[key] !== value)) {
+          throw new Error('Il checkpoint di pubblicazione video è già cambiato');
+        }
+        transaction.update(ref, fields);
+      });
     },
     async remove() {
       await ref.delete();

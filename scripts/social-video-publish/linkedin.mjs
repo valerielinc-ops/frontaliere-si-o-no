@@ -82,10 +82,53 @@ export function linkedinMemberVideo({ accountId, token, fetchImpl = fetch, wait 
     }
   }
 
+  // I ticket prefirmati restano in memoria. Un 503 durante il solo
+  // upload o finalize può essere ritentato sullo stesso media qui;
+  // questa funzione non viene mai usata per il POST pubblico.
+  async function prepareMedia(mode, operation) {
+    try {
+      return await operation();
+    } catch (error) {
+      if (mode !== 'live' || error?.status !== 503) throw error;
+      await wait(1000);
+      return operation();
+    }
+  }
+
+  async function publishPost({ mediaId, caption, checkpoint, now }) {
+    await checkpoint(
+      { stage: 'publication-started', pendingCaption: null },
+      { stage: 'media-preparation', mediaId },
+    );
+    const posted = await apiRequest(fetchImpl, 'Pubblica post video LinkedIn', `${REST}/posts`, {
+      method: 'POST', headers: json, body: JSON.stringify({
+        author: accountId,
+        commentary: caption,
+        visibility: 'PUBLIC',
+        distribution: { feedDistribution: 'MAIN_FEED', targetEntities: [], thirdPartyDistributionChannels: [] },
+        content: { media: { id: mediaId } },
+        lifecycleState: 'PUBLISHED',
+        isReshareDisabledByAuthor: false,
+      }),
+    });
+    const nativePostId = posted.headers.get('x-restli-id');
+    if (!POST.test(nativePostId ?? '')) throw new VideoApiError('ID del post LinkedIn mancante', posted);
+    const createdAt = posted.status === 201 ? now.toISOString() : null;
+    await checkpoint({ nativePostId, createdAt });
+    return reconcile({ mediaId, nativePostId, mode: 'live', createdAt });
+  }
+
   return {
     accountId,
     limits: { min: 3000, max: 90_000 },
     reconcile,
+    async resume({ mediaId, pendingCaption, checkpoint, now }) {
+      if (!VIDEO.test(mediaId ?? '') || typeof pendingCaption !== 'string') {
+        throw new Error('Checkpoint video LinkedIn incompleto');
+      }
+      if (!await requireAvailable(mediaId)) throw new Error('Video LinkedIn non disponibile');
+      return publishPost({ mediaId, caption: pendingCaption, checkpoint, now });
+    },
     async create({ mode, bytes, caption, checkpoint, now }) {
       const initialized = await apiJson(fetchImpl, 'Apri sessione video LinkedIn', `${REST}/videos?action=initializeUpload`, {
         method: 'POST', headers: json, body: JSON.stringify({
@@ -94,25 +137,27 @@ export function linkedinMemberVideo({ accountId, token, fetchImpl = fetch, wait 
       });
       const upload = initialized.value;
       if (!VIDEO.test(upload?.video ?? '')) throw new VideoApiError('URN video LinkedIn mancante');
-      await checkpoint({ mediaId: upload.video });
+      await checkpoint(mode === 'live'
+        ? { mediaId: upload.video, stage: 'media-preparation', pendingCaption: caption }
+        : { mediaId: upload.video });
       const parts = linkedinUploadParts(upload.uploadInstructions, bytes.length);
       const uploadedPartIds = [];
       for (const part of parts) {
         // La URL è prefirmata da LinkedIn. Il bearer resta sulle API REST.
-        const response = await apiRequest(fetchImpl, 'Carica parte video LinkedIn', part.url, {
+        const response = await prepareMedia(mode, () => apiRequest(fetchImpl, 'Carica parte video LinkedIn', part.url, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/octet-stream' },
           body: bytes.subarray(part.start, part.end),
-        });
+        }));
         const etag = response.headers.get('etag')?.trim().replace(/^"|"$/gu, '');
         if (!etag) throw new VideoApiError('ETag della parte LinkedIn mancante');
         uploadedPartIds.push(etag);
       }
-      await apiRequest(fetchImpl, 'Completa upload LinkedIn', `${REST}/videos?action=finalizeUpload`, {
+      await prepareMedia(mode, () => apiRequest(fetchImpl, 'Completa upload LinkedIn', `${REST}/videos?action=finalizeUpload`, {
         method: 'POST', headers: json, body: JSON.stringify({
           finalizeUploadRequest: { video: upload.video, uploadToken: upload.uploadToken ?? '', uploadedPartIds },
         }),
-      });
+      }));
       let available = false;
       for (let attempt = 0; attempt < 6 && !available; attempt++) {
         if (attempt > 0) await wait(5000);
@@ -121,22 +166,7 @@ export function linkedinMemberVideo({ accountId, token, fetchImpl = fetch, wait 
       if (!available) throw new Error('LinkedIn non ha confermato il completamento del media');
       if (mode === 'dry') return { evidence: 'available' };
 
-      const posted = await apiRequest(fetchImpl, 'Pubblica post video LinkedIn', `${REST}/posts`, {
-        method: 'POST', headers: json, body: JSON.stringify({
-          author: accountId,
-          commentary: caption,
-          visibility: 'PUBLIC',
-          distribution: { feedDistribution: 'MAIN_FEED', targetEntities: [], thirdPartyDistributionChannels: [] },
-          content: { media: { id: upload.video } },
-          lifecycleState: 'PUBLISHED',
-          isReshareDisabledByAuthor: false,
-        }),
-      });
-      const nativePostId = posted.headers.get('x-restli-id');
-      if (!POST.test(nativePostId ?? '')) throw new VideoApiError('ID del post LinkedIn mancante', posted);
-      const createdAt = posted.status === 201 ? now.toISOString() : null;
-      await checkpoint({ nativePostId, createdAt });
-      return reconcile({ mediaId: upload.video, nativePostId, mode, createdAt });
+      return publishPost({ mediaId: upload.video, caption, checkpoint, now });
     },
   };
 }

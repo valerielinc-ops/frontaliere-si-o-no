@@ -4,7 +4,8 @@ import { VideoApiError } from './http.mjs';
 /**
  * Una mutazione con esito incerto resta in Firestore. I passaggi successivi
  * possono leggere la stessa entità nativa, o ripristinare il ledger da una
- * ricevuta durevole. Non ripetono la mutazione.
+ * ricevuta durevole. Solo un checkpoint pre-pubblicazione consente di
+ * riprendere il media e tentare la prima creazione del post.
  */
 export async function publishVideo({
   platform, mode, adapter, progress, previousDry, reservations, readLedger, appendLedger,
@@ -14,6 +15,11 @@ export async function publishVideo({
   let state = await progress.read();
   const ledger = mode === 'live' ? await readLedger() : [];
   const nowIso = now.toISOString();
+
+  async function checkpoint(fields, expected) {
+    await progress.update(fields, expected ? { ...expected, sha256: state.sha256 } : undefined);
+    state = { ...state, ...fields };
+  }
 
   async function complete(proof) {
     await progress.update({ proof });
@@ -43,6 +49,9 @@ export async function publishVideo({
   if (state) {
     if (mode === 'dry' && state.proof) {
       return { outcome: 'dry-already-done', evidence: state.proof.evidence, mediaId: state.mediaId };
+    }
+    if (mode === 'live' && state.stage === 'media-preparation' && !state.nativePostId && adapter.resume) {
+      return complete(await adapter.resume({ ...state, checkpoint, download, now }));
     }
     return complete(await adapter.reconcile(state));
   }
@@ -76,11 +85,7 @@ export async function publishVideo({
   let proof;
   try {
     proof = await adapter.create({
-      mode, bytes, caption, now,
-      checkpoint: async (fields) => {
-        await progress.update(fields);
-        state = { ...state, ...fields };
-      },
+      mode, bytes, caption, now, checkpoint, video: manifest.video,
     });
   } catch (error) {
     if (error instanceof VideoApiError && !error.ambiguous && !state.mediaId) {

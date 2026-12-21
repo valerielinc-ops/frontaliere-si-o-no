@@ -61,7 +61,10 @@ function publisher(mode: string) {
   const progress = {
     read: vi.fn(async () => state),
     begin: vi.fn(async (value: Record<string, unknown>) => { state = value; }),
-    update: vi.fn(async (value: Record<string, unknown>) => { state = { ...state, ...value }; }),
+    update: vi.fn(async (value: Record<string, unknown>, expected?: Record<string, unknown>) => {
+      if (expected && Object.entries(expected).some(([key, value]) => state?.[key] !== value)) throw new Error('Checkpoint cambiato');
+      state = { ...state, ...value };
+    }),
     remove: vi.fn(async () => { state = null; }),
   };
   return {
@@ -290,6 +293,100 @@ describe('API video social', () => {
     });
     expect(checkpoint).toHaveBeenLastCalledWith({ nativePostId: liPost, createdAt: now.toISOString() });
     await expect(adapter.reconcile({ mediaId: liMedia, nativePostId: liPost, mode: 'live', createdAt: null })).rejects.toMatchObject({ status: 403 });
+  });
+
+  it('riprende un Reel Facebook con lo stesso ID dopo un 503 in upload e chiude la prenotazione', async () => {
+    const fetchImpl = request(
+      Response.json({ video_id: fbId, upload_url: `https://rupload.facebook.com/video-upload/${GRAPH_API_VERSION}/${fbId}` }),
+      new Response(null, { status: 503 }),
+      Response.json({ status: { uploading_phase: { status: 'not_started' } } }),
+      Response.json({ success: true }),
+      Response.json({ success: true }),
+      Response.json({
+        id: fbId, from: { id: fbPage }, created_time: now.toISOString(), published: true, description: 'Fixture',
+        status: { publishing_phase: { status: 'complete' } },
+      }),
+    );
+    const { options, rows } = publisher('live');
+    const adapter = facebookReels({ accountId: fbPage, token: 'synthetic', fetchImpl });
+    const input = { ...options, adapter };
+    await expect(publishVideo(input)).rejects.toMatchObject({ status: 503 });
+    expect(await options.progress.read()).toMatchObject({ mediaId: fbId, stage: 'media-preparation' });
+    await expect(publishVideo(input)).resolves.toMatchObject({ outcome: 'live', nativePostId: fbId });
+    const finishes = fetchImpl.mock.calls.filter(([, init]) => (init?.body as URLSearchParams)?.get?.('upload_phase') === 'finish');
+    expect(finishes).toHaveLength(1);
+    expect((finishes[0][1]?.body as URLSearchParams).get('video_id')).toBe(fbId);
+    expect(options.reservations.claim).toHaveBeenCalledTimes(1);
+    expect(options.reservations.mark).toHaveBeenCalledTimes(1);
+    expect(rows).toHaveLength(1);
+  });
+
+  it('dopo un finish ambiguo, Facebook legge lo stesso ID e non esegue un nuovo finish', async () => {
+    const fetchImpl = request(
+      Response.json({ video_id: fbId, upload_url: `https://rupload.facebook.com/video-upload/${GRAPH_API_VERSION}/${fbId}` }),
+      Response.json({ success: true }),
+      new Response(null, { status: 503 }),
+      Response.json({
+        id: fbId, from: { id: fbPage }, created_time: now.toISOString(), published: true, description: 'Fixture',
+        status: { publishing_phase: { status: 'complete' } },
+      }),
+    );
+    const { options } = publisher('live');
+    const input = { ...options, adapter: facebookReels({ accountId: fbPage, token: 'synthetic', fetchImpl }) };
+    await expect(publishVideo(input)).rejects.toMatchObject({ status: 503, ambiguous: true });
+    expect(await options.progress.read()).toMatchObject({ mediaId: fbId, stage: 'publication-started' });
+    await expect(publishVideo(input)).resolves.toMatchObject({ outcome: 'live', nativePostId: fbId });
+    expect(fetchImpl.mock.calls.filter(([, init]) => (init?.body as URLSearchParams)?.get?.('upload_phase') === 'finish')).toHaveLength(1);
+    expect(options.reservations.mark).toHaveBeenCalledTimes(1);
+  });
+
+  it('dopo un 503 pre-pubblicazione riusa il media LinkedIn e crea un solo post', async () => {
+    const fetchImpl = request(
+      Response.json({ value: { video: liMedia, uploadInstructions: [{ firstByte: 0, lastByte: bytes.length - 1, uploadUrl }] } }),
+      new Response(null, { headers: { ETag: 'part' } }),
+      new Response(null, { status: 204 }),
+      new Response(null, { status: 503 }),
+      Response.json({ id: liMedia, owner: liMember, status: 'AVAILABLE' }),
+      new Response(null, { status: 201, headers: { 'x-restli-id': liPost } }),
+      Response.json({ error: 'Forbidden' }, { status: 403 }),
+    );
+    const { options, rows } = publisher('live');
+    const adapter = linkedinMemberVideo({ accountId: liMember, token: 'synthetic', fetchImpl });
+    const input = { ...options, platform: 'linkedinMember', adapter };
+    await expect(publishVideo(input)).rejects.toMatchObject({ status: 503 });
+    expect(await options.progress.read()).toMatchObject({ mediaId: liMedia, stage: 'media-preparation' });
+    await expect(publishVideo(input)).resolves.toMatchObject({ outcome: 'live', nativePostId: liPost });
+    const posts = fetchImpl.mock.calls.filter(([url, init]) => String(url).endsWith('/posts') && init?.method === 'POST');
+    expect(posts).toHaveLength(1);
+    expect(JSON.parse(String(posts[0][1]?.body)).content.media.id).toBe(liMedia);
+    expect(options.reservations.claim).toHaveBeenCalledTimes(1);
+    expect(options.reservations.mark).toHaveBeenCalledTimes(1);
+    expect(rows).toHaveLength(1);
+  });
+
+  it('non replica il POST LinkedIn dopo la perdita della risposta e non sblocca i record legacy', async () => {
+    const fetchImpl = request();
+    const { options } = publisher('live');
+    let checkpointAtSend: unknown;
+    fetchImpl.mockImplementationOnce(async () => Response.json({ value: {
+      video: liMedia, uploadInstructions: [{ firstByte: 0, lastByte: bytes.length - 1, uploadUrl }],
+    } })).mockImplementationOnce(async () => new Response(null, { headers: { ETag: 'part' } }))
+      .mockImplementationOnce(async () => new Response(null, { status: 204 }))
+      .mockImplementationOnce(async () => Response.json({ id: liMedia, owner: liMember, status: 'AVAILABLE' }))
+      .mockImplementationOnce(async () => {
+        checkpointAtSend = await options.progress.read();
+        throw new Error('Risposta persa dopo l’invio');
+      });
+    const adapter = linkedinMemberVideo({ accountId: liMember, token: 'synthetic', fetchImpl });
+    const input = { ...options, platform: 'linkedinMember', adapter };
+    await expect(publishVideo(input)).rejects.toMatchObject({ ambiguous: true });
+    expect(checkpointAtSend).toMatchObject({ mediaId: liMedia, stage: 'publication-started' });
+    await expect(publishVideo(input)).rejects.toThrow('ID del post');
+    await options.progress.begin({ mode: 'live', mediaId: liMedia, sha256 });
+    await expect(publishVideo(input)).rejects.toThrow('ID del post');
+    expect(fetchImpl.mock.calls.filter(([url, init]) => String(url).endsWith('/posts') && init?.method === 'POST')).toHaveLength(1);
+    expect(options.reservations.mark).not.toHaveBeenCalled();
+    expect(options.reservations.release).not.toHaveBeenCalled();
   });
 
   it('avvisa nei 14 giorni precedenti la scadenza del token LinkedIn', async () => {
