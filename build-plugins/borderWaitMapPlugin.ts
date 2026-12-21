@@ -1,3 +1,4 @@
+import { attestedWaitMinutes, borderWaitSample, borderWaitStatus } from '../functions/src/borderWaitQuality.js';
 /**
  * Border Wait Live Map — Vite build plugin (Workstream E.1c).
  *
@@ -464,6 +465,10 @@ const TICINO_MAP_REGION_COUNT = new Set(
 
 interface MapSnapshotRow {
   waitTimeMinutes?: number;
+  waitQuality?: string;
+  crossingProvider?: string;
+  approachProvider?: string;
+  approachMinutes?: number;
   totalCrossingMinutes?: number;
   status?: 'green' | 'yellow' | 'red';
   source?: string;
@@ -582,22 +587,6 @@ function readCurrentSnapshot(rootDir: string): BorderWaitMapSnapshot {
   }
 }
 
-function crossingMinutes(row: MapSnapshotRow | undefined): number | null {
-  const value = row?.totalCrossingMinutes ?? row?.waitTimeMinutes;
-  return typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.round(value)) : null;
-}
-
-function crossingStatus(
-  row: MapSnapshotRow | undefined,
-  minutes: number | null,
-): 'green' | 'yellow' | 'red' | null {
-  if (row?.status === 'green' || row?.status === 'yellow' || row?.status === 'red') {
-    return row.status;
-  }
-  if (minutes === null) return null;
-  return minutes < 5 ? 'green' : minutes < 15 ? 'yellow' : 'red';
-}
-
 function buildHubUrl(locale: BorderWaitLocale): string {
   const prefix = BORDER_WAIT_LOCALE_PREFIX[locale];
   const section = BORDER_WAIT_SECTION[locale];
@@ -630,11 +619,11 @@ function renderCrossingsList(
     const liveUrl = buildCrossingLiveUrl(slug, locale);
     const snapshot = current.perCrossing[slug];
     const observedAt = sourceDateIso(snapshot?.lastUpdate, today);
-    const minutes = observedAt ? crossingMinutes(snapshot) : null;
-    const status = observedAt ? crossingStatus(snapshot, minutes) : null;
+    const minutes = attestedWaitMinutes(snapshot, today.getTime());
+    const status = borderWaitStatus(minutes);
     const source = snapshot?.source ? sourceLabels[snapshot.source] ?? snapshot.source : '—';
     const updated = formatSourceDate(snapshot?.lastUpdate, locale, today) ?? copy.missingDateLabel;
-    const state = minutes === null ? 'unavailable' : borderReadingState(snapshot?.lastUpdate, today);
+    const state = borderWaitSample(snapshot) ? borderReadingState(snapshot?.lastUpdate, today) : 'unavailable';
     return `<li class="bw-crossing" data-bw-crossing="${esc(slug)}" data-bw-data-state="${state}" data-bw-observed-at="${observedAt ? Date.parse(observedAt) : ''}">
       <div class="bw-crossing-main">
         <div class="bw-crossing-title">

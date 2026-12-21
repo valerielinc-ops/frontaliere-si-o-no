@@ -38,12 +38,16 @@ const FIXTURE_CURRENT: BorderWaitCurrent = {
     'chiasso-brogeda': {
       waitTimeMinutes: 21,
       source: 'tomtom',
+      crossingProvider: 'tomtom',
+      waitQuality: 'live',
       lastUpdate: '2026-04-29T06:00:00.000Z',
       status: 'red',
     },
     gaggiolo: {
       waitTimeMinutes: 7,
       source: 'tomtom',
+      crossingProvider: 'tomtom',
+      waitQuality: 'live',
       lastUpdate: '2026-04-29T06:00:00.000Z',
       status: 'yellow',
     },
@@ -110,7 +114,7 @@ describe('border-wait hydration IIFE — payload integrity', () => {
 });
 
 describe('border-wait pages — hydration injection', () => {
-  const pages = generateBorderWaitPages({ current: FIXTURE_CURRENT });
+  const pages = generateBorderWaitPages({ current: FIXTURE_CURRENT, today: new Date(FIXTURE_CURRENT.updatedAt!) });
 
   it('injects the external hydration <script src> on per-crossing leaf pages', () => {
     const path = buildOggiPath('it', 'chiasso-brogeda');

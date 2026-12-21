@@ -47,7 +47,18 @@ import {
 /** Structural subset of `BorderWaitHistoryDay` (kept local: no import cycle with the plugin). */
 export interface ArchiveHistoryDay {
   date: string;
-  perCrossing: Partial<Record<string, Array<null | { avg: number; max?: number }>>>;
+  perCrossing: Partial<Record<string, Array<ArchiveHistoryCell | null>>>;
+}
+
+interface ArchiveHistoryCell {
+  avg: number;
+  samples?: number;
+  waitQuality?: string;
+}
+
+export function isAttestedArchiveCell(cell: ArchiveHistoryCell | null): cell is ArchiveHistoryCell & { samples: number } {
+  return cell?.waitQuality === 'live' && Number.isFinite(cell.avg) && cell.avg >= 0
+    && typeof cell.samples === 'number' && Number.isSafeInteger(cell.samples) && cell.samples > 0;
 }
 
 interface DayStat {
@@ -55,7 +66,7 @@ interface DayStat {
   /** 0 = Monday … 6 = Sunday. */
   weekday: number;
   mean: number;
-  /** Sum and count of the hourly averages, so a month can be pooled exactly like the page's own mean. */
+  /** Total minutes and number of verified samples, matching the archive tiles. */
   sum: number;
   count: number;
   peak: number;
@@ -99,9 +110,9 @@ export function dayStatsForMonth(
     let peak = -1;
     let peakHour = -1;
     series.forEach((cell, hour) => {
-      if (!cell || !Number.isFinite(cell.avg)) return;
-      sum += cell.avg;
-      count += 1;
+      if (hour >= 24 || !isAttestedArchiveCell(cell)) return;
+      sum += cell.avg * cell.samples;
+      count += cell.samples;
       if (cell.avg > peak) {
         peak = cell.avg;
         peakHour = hour;
@@ -114,7 +125,7 @@ export function dayStatsForMonth(
 }
 
 /**
- * The month pooled over every hourly cell, rounded to the minute — the SAME
+ * The month pooled over every verified sample, rounded to the minute — the SAME
  * definition and rounding as the archive page's own «media mensile» tile
  * (`overallAvg` in `renderArchivePage`), so the page never shows two different
  * monthly means for the same crossing.
@@ -220,10 +231,10 @@ const COPY = {
   // In `de` the module wants the dative plural (see PeerComparisonLabels.peerNoun).
   peerNoun: { it: 'valichi', en: 'crossings', de: 'Übergängen', fr: 'passages' },
   peerSource: {
-    it: 'Medie calcolate sugli stessi file giornalieri TomTom di questo archivio.',
-    en: 'Averages computed from the same daily TomTom files as this archive.',
-    de: 'Mittelwerte aus denselben täglichen TomTom-Dateien wie dieses Archiv.',
-    fr: 'Moyennes calculées sur les mêmes fichiers quotidiens TomTom que cette archive.',
+    it: 'Medie mensili calcolate sui campioni verificati disponibili per ciascun valico.',
+    en: 'Monthly averages use the verified samples available for each crossing.',
+    de: 'Die Monatsmittel beruhen auf den geprüften Messungen je Übergang.',
+    fr: 'Les moyennes mensuelles utilisent les mesures vérifiées disponibles pour chaque passage.',
   },
 } as const;
 

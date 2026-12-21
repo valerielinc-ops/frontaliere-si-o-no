@@ -308,6 +308,7 @@ async function main() {
     };
     try {
       const robotStartedAt = new Date();
+      const labelOptions = aiLabelOptions(process.env);
       const robotResult = await runRobot({
         cliMode: opts.mode,
         rcMode: publishingMode,
@@ -327,6 +328,7 @@ async function main() {
         repeatDryRun: !opts.jitter,
         // Off by default: the Instagram Story through Business Suite is switched on only by Remote Config (SOCIAL_STORY_MODE).
         storyMode: resolveStoryMode(),
+        aiLabelMode: labelOptions.aiLabelMode,
         diagnosticsFor: (channel, entry, at) => path.join(diagnosticsDir(stateDir), `${stamp(at)}-${channel}-${entry?.id || 'none'}`),
         publishWith: async (channel, entry, files, { dryRun, human, diagnosticsDir: dir }) => {
           const p = await page();
@@ -342,6 +344,7 @@ async function main() {
                 human,
                 snap,
                 step,
+                aiLabelMode: labelOptions.aiLabelMode,
               });
             }
             return await FLOWS[channel]({
@@ -354,7 +357,7 @@ async function main() {
               snap,
               step,
               musicVariant: channel === 'tiktok' ? resolveTikTokMusicVariant({ queueId: entry.id }) : undefined,
-              ...aiLabelOptions(process.env),
+              ...labelOptions,
               targetUsername: channel === 'tiktok' ? (process.env.TIKTOK_USERNAME || DEFAULT_TIKTOK_USERNAME) : undefined,
             });
           } catch (err) {

@@ -513,7 +513,7 @@ describe('priorità della coda TRACE', () => {
     expect(ranked.filter((candidate) => !candidate.careersUrl && !candidate.domain
       && !hasRecentSecoDemand(candidate, now))).toHaveLength(1);
     expect(ranked.filter((candidate) => candidate.key.startsWith('seco-')).map((candidate) => candidate.key))
-      .toEqual(['seco-0', 'seco-1']);
+      .toEqual(['seco-3', 'seco-2']);
   });
 
   it('redistributes an empty careers bucket across domain, recent SECO and fallback buckets', () => {

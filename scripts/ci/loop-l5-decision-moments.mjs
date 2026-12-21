@@ -200,12 +200,19 @@ function validateBorder(border, { now, maxAgeHours, issues, candidates }) {
   let future = Boolean(freshness?.future);
   for (const [key, entry] of Object.entries(crossings)) {
     const prefix = `border.perCrossing.${key}`;
-    if (!integer(entry?.waitTimeMinutes) || !integer(entry?.approachMinutes) || !integer(entry?.totalCrossingMinutes)) {
-      issues.push(`${prefix}: crossing minutes are missing or invalid`);
-      continue;
+    const unavailable = entry?.waitQuality === 'unavailable'
+      && entry.waitTimeMinutes === null && entry.approachMinutes === null
+      && entry.totalCrossingMinutes === null && entry.status === null;
+    const crossingOnly = entry?.waitQuality === 'live' && integer(entry.waitTimeMinutes)
+      && entry.approachMinutes === null && entry.totalCrossingMinutes === null;
+    if (!unavailable && !crossingOnly) {
+      if (!integer(entry?.waitTimeMinutes) || !integer(entry?.approachMinutes) || !integer(entry?.totalCrossingMinutes)) {
+        issues.push(`${prefix}: crossing minutes are missing or invalid`);
+        continue;
+      }
+      if (entry.totalCrossingMinutes !== entry.waitTimeMinutes + entry.approachMinutes) issues.push(`${prefix}: total minutes do not reconcile with wait plus approach`);
     }
-    if (entry.totalCrossingMinutes !== entry.waitTimeMinutes + entry.approachMinutes) issues.push(`${prefix}: total minutes do not reconcile with wait plus approach`);
-    if (!statuses.has(entry.status)) issues.push(`${prefix}: status is invalid`);
+    if (!unavailable && !statuses.has(entry.status)) issues.push(`${prefix}: status is invalid`);
     if (!text(entry.source)) issues.push(`${prefix}: source is missing`);
     const crossingFreshness = checkFreshness(entry.lastUpdate, `${prefix}.lastUpdate`, { now, maxAgeHours, issues });
     stale ||= Boolean(crossingFreshness?.stale);

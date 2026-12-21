@@ -6,7 +6,7 @@
  * that the monitor does not pull the optional HTML parser into its closure.
  */
 
-import { PHARMACY_GOOGLE_PLACES_MONTHLY_LIMIT } from './google-places-budget.mjs';
+import { PHARMACY_GOOGLE_PLACES_MONTHLY_LIMIT, validGooglePlacesMonth } from './google-places-budget.mjs';
 
 export const SOURCE_TYPES = new Set([
   'official',
@@ -64,37 +64,127 @@ export function validatePharmacyEnrichmentConfig(config) {
   return errors;
 }
 
+const SNAPSHOT_KEYS = new Set(['schemaVersion', 'generatedAt', 'records', 'warnings', 'providerUsage']);
+const RECORD_KEYS = new Set([...FIELDS, 'checkedAt', 'fieldSources', 'externalSources', 'googlePlaceId']);
+const FIELD_SOURCE_KEYS = new Set(['url', 'sourceType', 'checkedAt', 'license']);
+const EXTERNAL_SOURCE_KEYS = new Set([...FIELD_SOURCE_KEYS, 'label', 'fields', 'placeId', 'status', 'sourceUpdatedAt']);
+const HOURS_KEYS = new Set(['dayOfWeek', 'opens', 'closes', 'isClosed']);
+const DAYS = new Set(['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']);
+const TIME = /^(?:(?:[01]\d|2[0-3]):[0-5]\d|24:00)$/;
+const PLACE_ID = /^[A-Za-z0-9_-]+$/;
+const USAGE_KEYS = new Set(['month', 'googlePlaces']);
+const GOOGLE_USAGE_KEYS = new Set(['requests']);
+const EXTERNAL_SOURCE_STATUSES = new Set(['verified', 'unavailable', 'not_found']);
+
+function isObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function hasOnlyKeys(value, keys) {
+  return isObject(value) && Object.keys(value).every((key) => keys.has(key));
+}
+
+function nonEmptyString(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function validDate(value) {
+  return typeof value === 'string' && Number.isFinite(Date.parse(value));
+}
+
+function validPlaceId(value) {
+  return typeof value === 'string' && PLACE_ID.test(value);
+}
+
+function validFieldSource(source) {
+  return isObject(source)
+    && Boolean(safeHttpsUrl(source.url))
+    && SOURCE_TYPES.has(source.sourceType)
+    && validDate(source.checkedAt)
+    && (source.license === undefined || nonEmptyString(source.license));
+}
+
+function validExternalSource(source) {
+  return hasOnlyKeys(source, EXTERNAL_SOURCE_KEYS)
+    && validFieldSource(source)
+    && nonEmptyString(source.label)
+    && Array.isArray(source.fields)
+    && source.fields.every((field) => FIELDS.has(field))
+    && (source.fields.length > 0 || source.sourceType === 'google_business_profile')
+    && (source.sourceType !== 'google_business_profile' || validPlaceId(source.placeId))
+    && (source.placeId === undefined || validPlaceId(source.placeId))
+    && (source.status === undefined || EXTERNAL_SOURCE_STATUSES.has(source.status))
+    && (source.sourceUpdatedAt === undefined || validDate(source.sourceUpdatedAt));
+}
+
+function validHours(hour) {
+  if (!hasOnlyKeys(hour, HOURS_KEYS) || !DAYS.has(hour.dayOfWeek)) return false;
+  if (hour.isClosed === true) return hour.opens === '' && hour.closes === '';
+  return (hour.isClosed === undefined || hour.isClosed === false)
+    && typeof hour.opens === 'string' && TIME.test(hour.opens)
+    && typeof hour.closes === 'string' && TIME.test(hour.closes);
+}
+
+function validFact(field, value) {
+  if (field === 'openingHours') return Array.isArray(value) && value.length > 0 && value.every(validHours);
+  if (field === 'services') return Array.isArray(value) && value.length > 0 && value.every(nonEmptyString);
+  if (field === 'website') return Boolean(safeHttpsUrl(value));
+  if (field === 'vatNumber') return typeof value === 'string' && /^\d{11}$/.test(value);
+  return nonEmptyString(value);
+}
+
 export function validatePharmacyEnrichmentSnapshot(snapshot) {
+  if (!hasOnlyKeys(snapshot, SNAPSHOT_KEYS)) return ['enrichment snapshot has unsupported properties or shape'];
+
   const errors = [];
-  if (snapshot?.schemaVersion !== 1) errors.push('enrichment snapshot schemaVersion must be 1');
-  if (!snapshot?.generatedAt || !Number.isFinite(Date.parse(snapshot.generatedAt))) errors.push('enrichment snapshot generatedAt is invalid');
-  if (!snapshot?.records || typeof snapshot.records !== 'object' || Array.isArray(snapshot.records)) errors.push('enrichment snapshot records must be an object');
-  if (snapshot?.providerUsage !== undefined) {
+  if (snapshot.schemaVersion !== 1) errors.push('enrichment snapshot schemaVersion must be 1');
+  if (!validDate(snapshot.generatedAt)) errors.push('enrichment snapshot generatedAt is invalid');
+  if (snapshot.warnings !== undefined && (!Array.isArray(snapshot.warnings) || !snapshot.warnings.every(nonEmptyString))) {
+    errors.push('enrichment snapshot warnings must be strings');
+  }
+  if (snapshot.providerUsage !== undefined) {
     const usage = snapshot.providerUsage;
-    if (!/^\d{4}-(?:0[1-9]|1[0-2])$/.test(String(usage?.month || ''))) {
-      errors.push('enrichment snapshot providerUsage month is invalid');
+    if (!hasOnlyKeys(usage, USAGE_KEYS) || !validGooglePlacesMonth(usage.month)) {
+      errors.push('enrichment snapshot providerUsage is invalid');
     }
     const googleRequests = usage?.googlePlaces?.requests;
-    if (!Number.isInteger(googleRequests) || googleRequests < 0 || googleRequests > MAX_GOOGLE_PLACES_MONTHLY_REQUESTS) {
-      errors.push(`enrichment snapshot googlePlaces requests must be an integer between 0 and ${MAX_GOOGLE_PLACES_MONTHLY_REQUESTS}`);
+    if (!hasOnlyKeys(usage?.googlePlaces, GOOGLE_USAGE_KEYS)
+      || !Number.isInteger(googleRequests) || googleRequests < 0 || googleRequests > MAX_GOOGLE_PLACES_MONTHLY_REQUESTS) {
+      errors.push('enrichment snapshot Google Places usage must contain a valid request count');
     }
   }
-  for (const [id, record] of Object.entries(snapshot?.records || {})) {
-    if (!record?.checkedAt || !Number.isFinite(Date.parse(record.checkedAt))) errors.push(`${id}: checkedAt is invalid`);
-    if (record?.googlePlaceId !== undefined && !/^[A-Za-z0-9_-]+$/.test(String(record.googlePlaceId))) errors.push(`${id}: googlePlaceId is invalid`);
-    if (record?.vatNumber !== undefined && !/^\d{11}$/.test(String(record.vatNumber))) errors.push(`${id}: vatNumber is invalid`);
-    for (const [field, source] of Object.entries(record?.fieldSources || {})) {
-      if (!FIELDS.has(field)) errors.push(`${id}: invalid field ${field}`);
-      if (!safeHttpsUrl(source?.url)) errors.push(`${id}.${field}: source URL must be HTTPS`);
-      if (!SOURCE_TYPES.has(source?.sourceType)) errors.push(`${id}.${field}: invalid sourceType`);
-      if (!source?.checkedAt || !Number.isFinite(Date.parse(source.checkedAt))) errors.push(`${id}.${field}: checkedAt is invalid`);
+  if (!isObject(snapshot.records)) {
+    errors.push('enrichment snapshot records must be an object');
+    return errors;
+  }
+
+  for (const [id, record] of Object.entries(snapshot.records)) {
+    if (!hasOnlyKeys(record, RECORD_KEYS)) {
+      errors.push(id + ': unsupported enrichment record properties or shape');
+      continue;
     }
-    for (const source of record?.externalSources || []) {
-      if (!safeHttpsUrl(source?.url)) errors.push(`${id}: external source URL must be HTTPS`);
-      if (!source?.label || !SOURCE_TYPES.has(source?.sourceType)) errors.push(`${id}: invalid external source identity`);
-      if (!Array.isArray(source?.fields) || source.fields.some((field) => !FIELDS.has(field)) || (!source.fields.length && source.sourceType !== 'google_business_profile')) errors.push(`${id}: invalid external source fields`);
-      if (source?.sourceType === 'google_business_profile' && (typeof source.placeId !== 'string' || !/^[A-Za-z0-9_-]+$/.test(source.placeId))) errors.push(`${id}: Google external source is missing a valid placeId`);
-      if (!source?.checkedAt || !Number.isFinite(Date.parse(source.checkedAt))) errors.push(`${id}: external source checkedAt is invalid`);
+    if (!validDate(record.checkedAt)) errors.push(id + ': checkedAt is invalid');
+    if (record.googlePlaceId !== undefined && !validPlaceId(record.googlePlaceId)) {
+      errors.push(id + ': googlePlaceId is invalid');
+    }
+    if (record.fieldSources !== undefined && !hasOnlyKeys(record.fieldSources, FIELDS)) {
+      errors.push(id + ': fieldSources has unsupported properties or shape');
+    }
+    for (const [field, source] of Object.entries(isObject(record.fieldSources) ? record.fieldSources : {})) {
+      if (!hasOnlyKeys(source, FIELD_SOURCE_KEYS) || !validFieldSource(source)) {
+        errors.push(id + '.' + field + ': field source is invalid');
+      }
+    }
+    for (const field of FIELDS) {
+      if (!Object.hasOwn(record, field)) continue;
+      if (!validFact(field, record[field])) errors.push(id + '.' + field + ': field value is invalid');
+      if (!isObject(record.fieldSources) || !Object.hasOwn(record.fieldSources, field)) {
+        errors.push(id + '.' + field + ': field source is required');
+      }
+    }
+    if (record.externalSources !== undefined
+      && (!Array.isArray(record.externalSources) || !record.externalSources.every(validExternalSource))) {
+      errors.push(id + ': externalSources contains unsupported properties or invalid sources');
     }
   }
   return errors;

@@ -6,7 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const state = vi.hoisted(() => ({
   root: '',
   prospectorDir: '',
+  ledgerFile: '',
   productionKeys: new Set<string>(),
+  appendLedger: vi.fn(),
+  familyRecovery: vi.fn(() => []),
+  legacyRecovery: vi.fn(() => []),
   store: { version: 1, candidates: {}, rejectedTombstones: {} } as any,
 }));
 
@@ -38,8 +42,9 @@ vi.mock('../scripts/lib/prospector/candidate-store.mjs', () => ({
   startLedgerPhase: vi.fn(),
   finishLedgerPhase: vi.fn(),
   recordCandidateAttempt: vi.fn(),
-  requeueLegacyNoVacancyCandidates: () => [],
-  requeueRejectedPlatformCandidates: () => [],
+  appendLedger: state.appendLedger,
+  requeueLegacyNoVacancyCandidates: state.legacyRecovery,
+  requeueRejectedPlatformCandidates: state.familyRecovery,
   requeueMiskeyedCandidate: (store, key) => {
     const candidate = store.candidates[key];
     if (!candidate) return null;
@@ -60,8 +65,14 @@ describe('prospect-synthesize crawler-key ownership', () => {
 
   beforeEach(() => {
     vi.resetModules();
+    vi.clearAllMocks();
     state.root = fs.mkdtempSync(path.join(os.tmpdir(), 'prospector-key-ownership-root-'));
     state.prospectorDir = path.join(state.root, 'data', 'prospector');
+    state.ledgerFile = path.join(state.root, 'ledger.jsonl');
+    fs.writeFileSync(state.ledgerFile, '');
+    state.appendLedger.mockImplementation((event) => {
+      fs.appendFileSync(state.ledgerFile, JSON.stringify(event) + '\n');
+    });
     state.productionKeys = new Set();
     fs.mkdirSync(path.join(state.prospectorDir, 'crawlers'), { recursive: true });
     fs.writeFileSync(
@@ -107,6 +118,30 @@ describe('prospect-synthesize crawler-key ownership', () => {
     expect(fs.existsSync(path.join(state.prospectorDir, 'crawlers', 'my.json'))).toBe(true);
     expect(state.store.candidates.deferred.crawlerKey).toBe('my');
     expect(state.store.candidates.selected.crawlerKey).toBeUndefined();
+  });
+
+  it('spends the only available slot on rekeying before family and legacy recovery', async () => {
+    state.store.candidates.selected.sources = ['seco', 'tenant:jobalino.ch', 'seco'];
+    await import('../scripts/prospect-synthesize.mjs');
+
+    expect(state.familyRecovery).toHaveBeenCalledWith(state.store, expect.objectContaining({ limit: 0 }));
+    expect(state.legacyRecovery).not.toHaveBeenCalled();
+    const events = fs.readFileSync(state.ledgerFile, 'utf8').trim().split('\n').map((row) => JSON.parse(row));
+    expect(events).toEqual([expect.objectContaining({
+      eventType: 'synthesis_attempt_started',
+      key: 'selected',
+      sources: ['seco', 'tenant:jobalino.ch'],
+    })]);
+  });
+
+  it('simulates synthesis without adding an attempt to the ledger', async () => {
+    process.argv.push('--dry-run');
+    const { synthesizeSpec } = await import('../scripts/lib/prospector/synthesize.mjs');
+    await import('../scripts/prospect-synthesize.mjs');
+
+    expect(synthesizeSpec).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ key: 'selected' }));
+    expect(state.appendLedger).not.toHaveBeenCalled();
+    expect(fs.readFileSync(state.ledgerFile, 'utf8')).toBe('');
   });
 
   it('does not rekey a live candidate when its production spec is malformed', async () => {

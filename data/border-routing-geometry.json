@@ -1,0 +1,3919 @@
+{
+  "source": {
+    "attribution": "© OpenStreetMap contributors",
+    "licence": "ODbL-1.0",
+    "attributionUrl": "https://www.openstreetmap.org/copyright",
+    "extractUrl": "https://planet.osm.ch/switzerland-padded.osm.pbf",
+    "timestamp": "2026-12-21T16:02:17Z",
+    "sha256": "f261516450c68fa688d88f3880a91d83a6059b0688050fca67a1bfa65851862a",
+    "boundaryRelation": {
+      "id": 51701,
+      "version": 683
+    }
+  },
+  "records": {
+    "chiasso-centro": {
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Carreggiate della strada 2 su 27840570 verso CH e 32882465 verso IT, membro 123006611. Lato IT Via Bellinzona via 40956406; lato CH strada 2/Via Como attraverso 379457852 e rotatoria successiva. Verso CH ultimo arco 40247423 fra i nodi 2369555530 e 282556724, poi 1088398767. Scartati rientro nella rotatoria e deviazione 397.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          9.0452365,
+          45.8276639
+        ],
+        "border": [
+          9.0344759,
+          45.8321425
+        ],
+        "destination": [
+          9.0323006,
+          45.8385588
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 93544425,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 1463100795,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1463100794,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 192907134,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 192907089,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 642879969,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 1463436789,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 24675175,
+            "version": 29,
+            "orientation": -1
+          },
+          {
+            "id": 40956406,
+            "version": 15,
+            "orientation": 1,
+            "entryNode": 256020139,
+            "exitNode": 498909622
+          },
+          {
+            "id": 102320768,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 1463436787,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 27840570,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 173137942,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 173137941,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 1547933929,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 93544424,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 1463436786,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1548127402,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1548127298,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 28465088,
+            "version": 26,
+            "orientation": 1
+          },
+          {
+            "id": 1548127751,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1548127760,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1421698052,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 308359735,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 1548124400,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1548124403,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1548124402,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1548124401,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1548124393,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1548124392,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 894952178,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1463436785,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 104383429,
+            "version": 19,
+            "orientation": 1
+          },
+          {
+            "id": 1548129863,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1548129864,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 379457852,
+            "version": 14,
+            "orientation": 1,
+            "entryNode": 3059891966,
+            "exitNode": 3827565409
+          },
+          {
+            "id": 1463436783,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 379457853,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 1221348189,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 971668492,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 1120071075,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 184486780,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 33070971,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 40247423,
+            "version": 13,
+            "orientation": 1,
+            "entryNode": 2369555530,
+            "exitNode": 282556724
+          },
+          {
+            "id": 1088398767,
+            "version": 3,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          123006611
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          9.0327231,
+          45.8383898
+        ],
+        "border": [
+          9.0344097,
+          45.8320609
+        ],
+        "destination": [
+          9.0452862,
+          45.8276607
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 40247424,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 1211559434,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1211559433,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 971668492,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 1221348189,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 379457853,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 1463436784,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 379457852,
+            "version": 14,
+            "orientation": 1,
+            "entryNode": 3827565391,
+            "exitNode": 3059891966
+          },
+          {
+            "id": 1548129864,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1548129863,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 104383429,
+            "version": 19,
+            "orientation": -1
+          },
+          {
+            "id": 1463436785,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 894952178,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 1548124392,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1548124393,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1548124401,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1548124402,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1548124403,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1548124400,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 308359735,
+            "version": 14,
+            "orientation": -1
+          },
+          {
+            "id": 1421698052,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1548127760,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1548127751,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 28465088,
+            "version": 26,
+            "orientation": -1
+          },
+          {
+            "id": 1548127298,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1548127402,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1463436786,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 308362386,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 308362382,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 308362385,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 37445873,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 32882465,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 289381268,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 40956406,
+            "version": 15,
+            "orientation": 1,
+            "entryNode": 498909615,
+            "exitNode": 256020139
+          },
+          {
+            "id": 24675175,
+            "version": 29,
+            "orientation": 1
+          },
+          {
+            "id": 1463436789,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 642879969,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 192907089,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 192907134,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 1463100794,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1463100795,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 93544425,
+            "version": 8,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123006611
+        ]
+      }
+    },
+    "chiasso-brogeda": {
+      "status": "verified",
+      "method": "manual",
+      "evidence": "A9–A2, tutte le way sulle carreggiate autostradali. Way 160588255 verso CH e 1082538245 verso IT, membro 123006611. Scartata 40247427, rampa più vicina all'ancora (234 m), e mantenute le carreggiate A2 a 242/254 m. Due catene a 1 km per lato.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          9.0450182,
+          45.8388238
+        ],
+        "border": [
+          9.0353656,
+          45.8393687
+        ],
+        "destination": [
+          9.022707,
+          45.8395133
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 23444788,
+            "version": 28,
+            "orientation": 1
+          },
+          {
+            "id": 33183994,
+            "version": 20,
+            "orientation": 1
+          },
+          {
+            "id": 369903435,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 479963187,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 369903441,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 1222258086,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1222258087,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 369903444,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 369903447,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 228287334,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 615875272,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 1482264445,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 615875271,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 228287333,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 73093372,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 160588255,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 73093365,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 551930428,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 551930427,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 551930425,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 551931918,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 186453095,
+            "version": 16,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123006611
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          9.0226636,
+          45.8394159
+        ],
+        "border": [
+          9.0353399,
+          45.8392274
+        ],
+        "destination": [
+          9.0443673,
+          45.8381852
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 186453340,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 54539479,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 1502737663,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 54539481,
+            "version": 19,
+            "orientation": 1
+          },
+          {
+            "id": 1082538245,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 520369344,
+            "version": 15,
+            "orientation": 1
+          },
+          {
+            "id": 73093381,
+            "version": 24,
+            "orientation": 1
+          },
+          {
+            "id": 1548321269,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 615875275,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 304624474,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 615875273,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 1222258085,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 304626065,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 304626064,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 1460733562,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 172652981,
+            "version": 16,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123006611
+        ]
+      }
+    },
+    "chiasso-strada": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati più vicini 1206353098 e 479963189 (167/168 m) sono way di servizio senza continuità. Le way 27840570 e 32882465 sulla strada 2 appartengono invece al vicino Ponte Chiasso. Nessun abbinamento carrabile riproducibile per questo slug.",
+      "manualReview": true
+    },
+    "maslianico-pizzamiglio": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Via Mulino Nuovo, way 229383581 e 1460758503, entrambe one-way, a 17/21 m. Le catene sui due versi si fermano prima di 1 km su un lato. Scartata come altra infrastruttura la rampa di Brogeda 40247427, a oltre 500 m.",
+      "manualReview": true
+    },
+    "maslianico-roggiana": {
+      "status": "unavailable",
+      "reason": "chiuso",
+      "evidence": "Catalogo chiuso. Le way 229383581 e 1460758503 sono le carreggiate di Pizzamiglio, oltre 600 m. Esclusione preservata.",
+      "manualReview": true
+    },
+    "bizzarone-novazzano": {
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Way 300072009, Via Milano/SP23, confermata bidirezionale verso la cantonale 396.1 e Via Cios. Membro 123316143, 28 m dall'ancora. I punti italiani di origine/destinazione divergono di circa 11 m sui raccordi locali, con stesso attraversamento.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.9498085,
+          45.8348508
+        ],
+        "border": [
+          8.9595269,
+          45.840297
+        ],
+        "destination": [
+          8.9635882,
+          45.8481135
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 438296410,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 536586646,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 536586645,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 438296415,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1442566539,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1442566540,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 234911932,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 234912376,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 234912381,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 300072009,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 18685142,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 299753844,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1442566541,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 299753843,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 1442566543,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1442566542,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1442566545,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1442566544,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 386598031,
+            "version": 8,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123316143
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.9635882,
+          45.8481135
+        ],
+        "border": [
+          8.9595269,
+          45.840297
+        ],
+        "destination": [
+          8.949736,
+          45.8349413
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 386598031,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 1442566544,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1442566545,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1442566542,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1442566543,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 299753843,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 1442566541,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 299753844,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 18685142,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 300072009,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 87236261,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 234912374,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 234912371,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 1442566540,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1442566539,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 438296415,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1117106349,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 262609813,
+            "version": 7,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123316143
+        ]
+      }
+    },
+    "ronago-novazzano": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Way 172820479 della 396 a 26 m corrisponde all'attraversamento candidato. Le continuazioni sui due versi sono ambigue e non attestano un corridoio univoco a 1 km.",
+      "manualReview": true
+    },
+    "crociale-dei-mulini": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Way 1568649727, Via Mulini, a 171 m. In entrambi i versi il tracciato candidato non raggiunge 1 km su un lato.",
+      "manualReview": true
+    },
+    "drezzo-pedrinate": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Via Tinelle, way 65000676, a 43 m, bidirezionale. Le biforcazioni del raccordo non hanno permesso di attestare i due checkpoint lungo una catena unica.",
+      "manualReview": true
+    },
+    "lanzo-d-intelvi-arogno": {
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Way 68543216, SP13 Valmara e Stráda da Valmára, a 4 m dall'ancora. Membro 123007336. Un'unica carreggiata in entrambi i versi e stessi due checkpoint a lati invertiti.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          9.0190312,
+          45.9665628
+        ],
+        "border": [
+          9.0091557,
+          45.9624013
+        ],
+        "destination": [
+          9.0028449,
+          45.9597376
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 195214308,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 83893828,
+            "version": 13,
+            "orientation": -1
+          },
+          {
+            "id": 68543215,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 68543216,
+            "version": 18,
+            "orientation": 1
+          },
+          {
+            "id": 194573240,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 196510853,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1171977735,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1171977736,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 196510858,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 196510859,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 196510857,
+            "version": 10,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123007336
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          9.0028449,
+          45.9597376
+        ],
+        "border": [
+          9.0091557,
+          45.9624013
+        ],
+        "destination": [
+          9.0190312,
+          45.9665628
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 196510857,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 196510859,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 196510858,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 1171977736,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1171977735,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 196510853,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 194573240,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 68543216,
+            "version": 18,
+            "orientation": -1
+          },
+          {
+            "id": 68543215,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 83893828,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 195214308,
+            "version": 6,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123007336
+        ]
+      }
+    },
+    "campione-d-italia-bissone": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Viale Marco da Campione, way 835533635 e 1360345932 a 13 m, danno catene troppo corte. La way 973260764 (Corso Italia, 15 m) ha prodotto un solo verso candidato. La frontiera dell'enclave non giustifica inferire l'altro.",
+      "manualReview": true
+    },
+    "oria-gandria": {
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Way 34223855, SS340 Regina continua sulla cantonale 399 e Strada di Gandria. Membro 123007305, 17 m dall'ancora, punto di confine comune nei due versi.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          9.032176,
+          46.0226149
+        ],
+        "border": [
+          9.0225014,
+          46.0168715
+        ],
+        "destination": [
+          9.0123492,
+          46.0113753
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 206015636,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 206015637,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 35340805,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 256635077,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 947420752,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 206015638,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 947420751,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 35318497,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 34223855,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 35318392,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 151100328,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 151100332,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 34223850,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 1160269073,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 1160269074,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1160269078,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1160269079,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1160269081,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1160269082,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1160269085,
+            "version": 2,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          123007305
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          9.0123492,
+          46.0113753
+        ],
+        "border": [
+          9.0225014,
+          46.0168715
+        ],
+        "destination": [
+          9.0322576,
+          46.0226726
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 1160269085,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1160269082,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1160269081,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1160269079,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1160269078,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1160269074,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1160269073,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 34223850,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 151100332,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 151100328,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 35318392,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 34223855,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 35318421,
+            "version": 17,
+            "orientation": 1
+          },
+          {
+            "id": 256635071,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 947420750,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 206015637,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 206015636,
+            "version": 10,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123007305
+        ]
+      }
+    },
+    "gaggiolo": {
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Carreggiate 284855958 verso CH e 102141883 verso IT sul corridoio SP3 Via Lugano–394 Via Gaggiolo, membro 123316137. Attraversati i soli archi legali di 121558484, 1235495268 e 1167774427 con ingressi e uscite registrati. Confermata la prosecuzione SP3 via 110721217.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.9035429,
+          45.8368297
+        ],
+        "border": [
+          8.9138368,
+          45.8411158
+        ],
+        "destination": [
+          8.9252213,
+          45.8448578
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 110721217,
+            "version": 18,
+            "orientation": 1
+          },
+          {
+            "id": 1167774427,
+            "version": 6,
+            "orientation": 1,
+            "entryNode": 1834582570,
+            "exitNode": 4485295042
+          },
+          {
+            "id": 172567540,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 1027564701,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 121558484,
+            "version": 15,
+            "orientation": 1,
+            "entryNode": 1360595851,
+            "exitNode": 1360595913
+          },
+          {
+            "id": 1085182716,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 102141895,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 135694764,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 135694768,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 8067812,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 284855957,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 928738117,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 284855958,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 325785204,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 102141888,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 1524924829,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 325785202,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 1235495011,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1085170880,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1235494433,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1027564690,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 1207759819,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 186487259,
+            "version": 25,
+            "orientation": 1
+          },
+          {
+            "id": 1207759817,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1207759818,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1207759826,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1311347041,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1235495268,
+            "version": 6,
+            "orientation": 1,
+            "entryNode": 2863106748,
+            "exitNode": 1829830513
+          },
+          {
+            "id": 282398280,
+            "version": 22,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123316137
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.9255433,
+          45.8448849
+        ],
+        "border": [
+          8.9139045,
+          45.841307
+        ],
+        "destination": [
+          8.9039613,
+          45.8368833
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 282398280,
+            "version": 22,
+            "orientation": -1
+          },
+          {
+            "id": 1235495268,
+            "version": 6,
+            "orientation": 1,
+            "entryNode": 1829830513,
+            "exitNode": 2863106748
+          },
+          {
+            "id": 1311347041,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 1207759826,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 1207759818,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 1207759817,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 186487259,
+            "version": 25,
+            "orientation": -1
+          },
+          {
+            "id": 1311347042,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1085170881,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1085170880,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 31025286,
+            "version": 15,
+            "orientation": 1
+          },
+          {
+            "id": 1524924828,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1235495006,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 102141883,
+            "version": 15,
+            "orientation": 1
+          },
+          {
+            "id": 928738116,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 292582708,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 292582703,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 135694768,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 135694764,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 102141895,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 1027564700,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 121558484,
+            "version": 15,
+            "orientation": 1,
+            "entryNode": 1360595854,
+            "exitNode": 1360595935
+          },
+          {
+            "id": 1172772173,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 172567540,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 1167774427,
+            "version": 6,
+            "orientation": 1,
+            "entryNode": 4485295042,
+            "exitNode": 1834582570
+          },
+          {
+            "id": 110721217,
+            "version": 18,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          123316137
+        ]
+      }
+    },
+    "san-pietro": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Unico attraversamento candidato Via Dogana, 102141891, 407 m dall'ancora e vicino anche a Clivio-Ligornetto. Catene corte in entrambi i versi. Nessuna assegnazione sicura allo slug.",
+      "manualReview": true
+    },
+    "clivio-ligornetto": {
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Way 53408517, Via Cantinetta, 27 m, collega SP3 Via Como e Via Lorenzo Vela. Membro 123316138. Nei due sensi si invertono gli stessi punti. Scartate Via Dogana e Via al Federale, oltre 380 m.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.9281033,
+          45.8662035
+        ],
+        "border": [
+          8.9391725,
+          45.8637155
+        ],
+        "destination": [
+          8.9503018,
+          45.8635667
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 169532015,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 169532019,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 275316821,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 275323676,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 102141889,
+            "version": 21,
+            "orientation": -1
+          },
+          {
+            "id": 275289798,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 53408517,
+            "version": 18,
+            "orientation": -1
+          },
+          {
+            "id": 277476797,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 221307802,
+            "version": 5,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          123316138
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.9503018,
+          45.8635667
+        ],
+        "border": [
+          8.9391725,
+          45.8637155
+        ],
+        "destination": [
+          8.9281033,
+          45.8662035
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 221307802,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 277476797,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 53408517,
+            "version": 18,
+            "orientation": 1
+          },
+          {
+            "id": 275289798,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 102141889,
+            "version": 21,
+            "orientation": 1
+          },
+          {
+            "id": 275323676,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 275316821,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 169532019,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 169532015,
+            "version": 7,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123316138
+        ]
+      }
+    },
+    "rodero-stabio": {
+      "status": "unavailable",
+      "reason": "chiuso",
+      "evidence": "Catalogo chiuso. Nessuna intersezione carrabile nel raggio esplorato, quindi nessun punto proposto. Esclusione conservata.",
+      "manualReview": true
+    },
+    "saltrio-arzo": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Way 1085182714, strada 393, a 9 m. Le due catene candidate si interrompono prima di 1 km su un lato.",
+      "manualReview": true
+    },
+    "ponte-tresa": {
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Ponte comune SS233/Via Lungolago: way 1526196913 e 1526196898, nodo di confine 13910383265, membro 123325494. Via Luigi Colombo 1126702022 e circolazione della rotatoria verso CH; Viale Ungheria SS344 dir verso IT. Catene di 31 e 28 way verificate.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.8560209,
+          45.9624941
+        ],
+        "border": [
+          8.8590732,
+          45.9670774
+        ],
+        "destination": [
+          8.8680514,
+          45.9726733
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 1126702022,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1120506505,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 508214529,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 983705314,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 437558745,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 43993516,
+            "version": 29,
+            "orientation": 1
+          },
+          {
+            "id": 1126701042,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 1526196910,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1526196907,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1526196917,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1526196918,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 1526196912,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1571398730,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1571398731,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1526196913,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1526196898,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1571398734,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 27776180,
+            "version": 26,
+            "orientation": 1
+          },
+          {
+            "id": 1571398737,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1122245526,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 364982341,
+            "version": 14,
+            "orientation": -1
+          },
+          {
+            "id": 515886620,
+            "version": 13,
+            "orientation": -1
+          },
+          {
+            "id": 1163960189,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 1104791878,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 1122245529,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 515884710,
+            "version": 15,
+            "orientation": -1
+          },
+          {
+            "id": 1163960185,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1163960186,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 276404500,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 1098945410,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 276404504,
+            "version": 20,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123325494
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.8680514,
+          45.9726733
+        ],
+        "border": [
+          8.8590732,
+          45.9670774
+        ],
+        "destination": [
+          8.8630541,
+          45.9597306
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 276404504,
+            "version": 20,
+            "orientation": -1
+          },
+          {
+            "id": 1098945410,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 276404500,
+            "version": 13,
+            "orientation": -1
+          },
+          {
+            "id": 1163960186,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1163960185,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 515884710,
+            "version": 15,
+            "orientation": 1
+          },
+          {
+            "id": 1122245529,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 1104791878,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 1163960189,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 515886620,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 364982341,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 1122245526,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 1571398737,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 27776180,
+            "version": 26,
+            "orientation": -1
+          },
+          {
+            "id": 1571398734,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1526196898,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1526196913,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 1571398732,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1571398733,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1526196914,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1526196918,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1526196919,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1526196911,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 484017966,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 484017992,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 913869006,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 913869005,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 109270045,
+            "version": 30,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          123325494
+        ]
+      }
+    },
+    "porto-ceresio-brusino": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessuna intersezione carrabile entro 650 m dal centro catalogato nella fascia estratta. Nessuna proiezione del centro sul lungolago e nessuna inferenza su disponibilità di altre strade.",
+      "manualReview": true
+    },
+    "cremenaga-ponte-cremenaga": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Way 101210151 (secondary), a 17 m. Il ponte è candidato, ma le continuazioni ambigue in entrambi i versi non permettono ancora di fissare i checkpoint.",
+      "manualReview": true
+    },
+    "luino-fornasette": {
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Way 1001398951, SP6dir verso la 398 e Via Cantonale. Membro 123325509, 4 m dall'ancora. Unico attraversamento rispettato con gli stessi due punti nei versi opposti.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.7780264,
+          45.9975541
+        ],
+        "border": [
+          8.7877817,
+          45.9930616
+        ],
+        "destination": [
+          8.797094,
+          45.9928938
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 7991343,
+            "version": 16,
+            "orientation": -1
+          },
+          {
+            "id": 1001398952,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 1001398951,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 1001398950,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 1001396257,
+            "version": 11,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          123325509
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.797094,
+          45.9928938
+        ],
+        "border": [
+          8.7877817,
+          45.9930616
+        ],
+        "destination": [
+          8.7780264,
+          45.9975541
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 1001396257,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 1001398950,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1001398951,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1001398952,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 7991343,
+            "version": 16,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123325509
+        ]
+      }
+    },
+    "zenna-dirinella": {
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Way 1027524406 verso CH e 959830995 verso IT, membro 123007622. SS394 Via Europa, Piazza Dogana e cantonale 405. Punti di confine a 103/106 m dal centro e circa 7 m fra loro. Entrambe le catene raggiungono 1 km su ogni lato.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.7440069,
+          46.1032523
+        ],
+        "border": [
+          8.7565687,
+          46.1040249
+        ],
+        "destination": [
+          8.76635,
+          46.1095644
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 87922595,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 899523279,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1363571205,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 899523273,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 87922581,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 87922564,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 409320541,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 959833008,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 959830997,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 959833009,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 87922611,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 1027524406,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 959833013,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 959833012,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 723583958,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1514007548,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1363576067,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1467816608,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 73050753,
+            "version": 15,
+            "orientation": 1
+          },
+          {
+            "id": 1345182962,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1467816607,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 8003708,
+            "version": 27,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123007622
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.7663375,
+          46.1095589
+        ],
+        "border": [
+          8.756531,
+          46.1040812
+        ],
+        "destination": [
+          8.7440175,
+          46.1032515
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 8003708,
+            "version": 27,
+            "orientation": -1
+          },
+          {
+            "id": 1467816607,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1345182962,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 73050753,
+            "version": 15,
+            "orientation": -1
+          },
+          {
+            "id": 1467816608,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1363576067,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 1514007548,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 959830998,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1027524405,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 959830995,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 959833010,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 959833011,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 959830996,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 409320541,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 87922564,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 87922581,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 899523273,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1363571205,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 899523279,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 87922595,
+            "version": 11,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          123007622
+        ]
+      }
+    },
+    "biegno-indemini": {
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Way 103537173, 17 m dall'ancora, collega SP5 Via Provinciale alla Via Cantonale. Membro 123329210; stessa geometria attraversata nei due versi con estremi a lati invertiti.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.8186951,
+          46.0884465
+        ],
+        "border": [
+          8.8161817,
+          46.0954836
+        ],
+        "destination": [
+          8.8264693,
+          46.0955806
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 165513511,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 103537176,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 103537174,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 103537175,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 103537173,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 311904147,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 311904144,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 311904140,
+            "version": 20,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123329210
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.8264693,
+          46.0955806
+        ],
+        "border": [
+          8.8161817,
+          46.0954836
+        ],
+        "destination": [
+          8.8186951,
+          46.0884465
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 311904140,
+            "version": 20,
+            "orientation": -1
+          },
+          {
+            "id": 311904144,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 311904147,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 103537173,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 103537175,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 103537174,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 103537176,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 165513511,
+            "version": 12,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          123329210
+        ]
+      }
+    },
+    "dumenza-cassinone": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Way 456678629, Via Cassinone, 9 m. Le catene candidate non raggiungono 1 km su un lato in nessun verso.",
+      "manualReview": true
+    },
+    "piaggio-valmara": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessuna intersezione carrabile entro 650 m dall'ancora nella fascia estratta. Non associata per vicinanza a Zenna/Dirinella: sono slug distinti e mancano way a sostegno.",
+      "manualReview": true
+    },
+    "camedo": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessuna intersezione carrabile entro 650 m dall'ancora del catalogo nel ritaglio. L'esito segnala un possibile disallineamento di posizione o copertura; nessun punto stimato.",
+      "manualReview": true
+    },
+    "sempione": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "passo-dello-spluga": {
+      "status": "unavailable",
+      "reason": "accesso-o-restrizione-controversi",
+      "evidence": "Candidati OSM riesaminabili: 993918859 25 SS36/secondary/yes Senso o accesso auto senza prova sulla way 1021706231; 641186810 27 SS36/secondary/yes Senso o accesso auto senza prova sulla way 429361962."
+    },
+    "forcola-di-livigno": {
+      "status": "unavailable",
+      "reason": "accesso-o-restrizione-controversi",
+      "evidence": "Candidati OSM riesaminabili: 1525882327 11 secondary Senso o accesso auto senza prova sulla way 452096987/Senso o accesso auto senza prova sulla way 390620481."
+    },
+    "tunnel-munt-la-schera": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "giogo-di-santa-maria": {
+      "status": "unavailable",
+      "reason": "accesso-o-restrizione-controversi",
+      "evidence": "Candidati OSM riesaminabili: 506786373 3 SS38 dir/B/secondary/no Senso o accesso auto senza prova sulla way 238798015/Senso o accesso auto senza prova sulla way 239362770."
+    },
+    "campocologno-tirano": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 1179786326 382 Via Cantonale/29/primary/no toSwitzerland/fromSwitzerland."
+    },
+    "castasegna-villa-di-chiavenna": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 222974707 192 Strada Cantonale/3/primary/yes Meno di 1 km di strada verificata su un lato; 1083829667 195 Strada Cantonale/3/primary/yes Meno di 1 km di strada verificata su un lato."
+    },
+    "traforo-del-gran-san-bernardo": {
+      "status": "verified",
+      "method": "algorithmic",
+      "evidence": "Verifica algoritmica. Attraversamento OSM su 33363072 / 33363072, con scarti dall’ancora 8 / 8 m e 0 m fra versi. Identità corroborata dal nome OSM coincidente con il nome del valico o con la via esplicitata nel catalogo.",
+      "toSwitzerland": {
+        "origin": [
+          7.1661896,
+          45.8567523
+        ],
+        "border": [
+          7.1728737,
+          45.864447
+        ],
+        "destination": [
+          7.1794991,
+          45.8721668
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 33363072,
+            "version": 32,
+            "orientation": 1
+          },
+          {
+            "id": 205120723,
+            "version": 30,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          124641708
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          7.1794991,
+          45.8721668
+        ],
+        "border": [
+          7.1728737,
+          45.864447
+        ],
+        "destination": [
+          7.1661896,
+          45.8567523
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 205120723,
+            "version": 30,
+            "orientation": -1
+          },
+          {
+            "id": 33363072,
+            "version": 32,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          124641708
+        ]
+      }
+    },
+    "rheineck-gai-au": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 456145943 379 Hauptstraße/secondary toSwitzerland/fromSwitzerland."
+    },
+    "st-margrethen-hochst": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 930713806 370 service Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "au-lustenau": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 33097441 79 Zollstrasse/435/secondary Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "widnau-lustenau": {
+      "status": "unavailable",
+      "reason": "accesso-o-restrizione-controversi",
+      "evidence": "Candidati OSM riesaminabili: 41215860 75 Wiesenrainbrücke/tertiary/no Senso o accesso auto senza prova sulla way 28792716/Senso o accesso auto senza prova sulla way 41215860."
+    },
+    "widnau-lustenau-schmitterbrucke": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 47026929 1 Schmitterbrücke/L45/secondary continuazione ambigua/Meno di 1 km di strada verificata su un lato."
+    },
+    "diepoldsau-hohenems": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "kriessern-mader": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "montlingen-koblach": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 31482555 439 Montlinger Straße/L59/tertiary toSwitzerland/fromSwitzerland."
+    },
+    "ruthi-meiningen": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "trubbach-balzers": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 160532475 605 Gagoz/primary Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "sevelen-vaduz": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "buchs-schaan": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "haag-bendern": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 122575882 40 Rheinbrücke Haag-Bendern/primary/no Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "salez-ruggell": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "st-luzisteig": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "martina-nauders": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 276328845 e 276328845; manca conferma indipendente del nome del valico."
+    },
+    "samnaun-spiss": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "basel-weil-am-rhein-hiltalingerstrasse": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 771385492 7 Zollstraße/B 317/secondary/yes continuazione ambigua; 184205805 7 Zollstraße/B 317/secondary/yes continuazione ambigua; 701085330 14 service/yes Meno di 1 km di strada verificata su un lato."
+    },
+    "basel-weil-am-rhein-autostrada-a2-a5": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 185415892 2 A2/motorway/yes continuazione ambigua; 137361916 8 A2/motorway/yes toSwitzerland."
+    },
+    "basel-weil-am-rhein-freiburgerstrasse": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 670079217 3 Freiburgerstrasse/3;7;18/primary/yes continuazione ambigua; 772010575 12 B 3/primary/yes continuazione ambigua; 941100768 126 service Attraversamenti frontiera trovati 2, atteso uno/Attraversamenti frontiera trovati 2, atteso uno."
+    },
+    "riehen-weil-am-rhein": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 219955571 e 219955571; manca conferma indipendente del nome del valico."
+    },
+    "riehen-lorrach-stetten": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 26808387 3 Basler Straße/secondary/yes Meno di 1 km di strada verificata su un lato; 773647501 4 Basler Straße/secondary/yes Meno di 1 km di strada verificata su un lato; 200610839 447 B 317/primary Attraversamenti frontiera trovati 2, atteso uno/Attraversamenti frontiera trovati 2, atteso uno."
+    },
+    "inzlingen-riehen": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 155642675 e 684145682; manca conferma indipendente del nome del valico."
+    },
+    "grenzach-wyhlen-riehen": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 569686576 e 569686576; manca conferma indipendente del nome del valico."
+    },
+    "rheinfelden-rheinfelden-ag-autostrada-a861-a3": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 4433174 5 A 861/motorway/yes continuazione ambigua; 41713788 8 A 861/motorway/yes continuazione ambigua."
+    },
+    "rheinfelden-rheinfelden-ag-alte-rheinbrucke": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "bad-sackingen-stein-ag": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 28495792 2 Fridolinsbrücke/B 518/primary toSwitzerland/continuazione ambigua."
+    },
+    "laufenburg-laufenburg-ag": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 36876045 5 Hochrheinbrücke/L 151A/secondary Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "waldshut-tiengen-koblenz-ag": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 319339826 5 primary/no Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "kussaberg-bad-zurzach-ag": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 284902151 4 295.4/secondary continuazione ambigua/continuazione ambigua."
+    },
+    "hohentengen-am-hochrhein-kaiserstuhl-ag": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 25631051 2 Rheinbrücke Kaiserstuhl–Hohentengen/tertiary Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "hohentengen-am-hochrhein-wasterkingen": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 1317669443 e 1317669443; manca conferma indipendente del nome del valico."
+    },
+    "klettgau-wil-zh": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 623414697 e 623414697; manca conferma indipendente del nome del valico."
+    },
+    "dettighofen-wil-zh": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 38356538 2 Buchenloo/residential continuazione ambigua/continuazione ambigua."
+    },
+    "dettighofen-rafz": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 1484037628 e 1484037628; manca conferma indipendente del nome del valico."
+    },
+    "lottstetten-rafz-landstrasse": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 602162676 2 K 6580/tertiary Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno; 39985367 66 Hauptstraße/K 6580/tertiary Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno; 39985367 81 Hauptstraße/K 6580/tertiary Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno."
+    },
+    "lottstetten-rafz-schaffhausener-strasse": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 11687573 e 11687573; manca conferma indipendente del nome del valico."
+    },
+    "lottstetten-nack": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 732651589 1 Nackemerwäg/unclassified Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "jestetten-rheinau": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 35292231 e 35292231; manca conferma indipendente del nome del valico."
+    },
+    "jestetten-laufen-uhwiesen-dorfstrasse": {
+      "status": "verified",
+      "method": "algorithmic",
+      "evidence": "Verifica algoritmica. Attraversamento OSM su 1170011009 / 1170011009, con scarti dall’ancora 2 / 2 m e 0 m fra versi. Identità corroborata dal nome OSM coincidente con il nome del valico o con la via esplicitata nel catalogo.",
+      "toSwitzerland": {
+        "origin": [
+          8.5999315,
+          47.6584685
+        ],
+        "border": [
+          8.6074573,
+          47.6652974
+        ],
+        "destination": [
+          8.608392,
+          47.6739488
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 27840978,
+            "version": 21,
+            "orientation": 1
+          },
+          {
+            "id": 35292248,
+            "version": 21,
+            "orientation": 1
+          },
+          {
+            "id": 221958787,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 105748817,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 684463098,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 1170011009,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1411965609,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 290473939,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 4702979,
+            "version": 16,
+            "orientation": 1
+          },
+          {
+            "id": 4580424,
+            "version": 17,
+            "orientation": 1
+          },
+          {
+            "id": 290561936,
+            "version": 7,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123623657
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.608392,
+          47.6739488
+        ],
+        "border": [
+          8.6074573,
+          47.6652974
+        ],
+        "destination": [
+          8.5999315,
+          47.6584685
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 290561936,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 4580424,
+            "version": 17,
+            "orientation": -1
+          },
+          {
+            "id": 4702979,
+            "version": 16,
+            "orientation": -1
+          },
+          {
+            "id": 290473939,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 1411965609,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1170011009,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 684463098,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 105748817,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 221958787,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 35292248,
+            "version": 21,
+            "orientation": -1
+          },
+          {
+            "id": 27840978,
+            "version": 21,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          123623657
+        ]
+      }
+    },
+    "jestetten-laufen-uhwiesen-grenzstrasse": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 30978175 84 Neuhauser Straße/unclassified Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno; 30978175 174 Neuhauser Straße/unclassified Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno; 1170011009 388 Dorfstrasse/tertiary toSwitzerland/fromSwitzerland."
+    },
+    "jestetten-neuhausen-am-rheinfall-zollstrasse": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 426662891 e 426662891; manca conferma indipendente del nome del valico."
+    },
+    "jestetten-wilchingen": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 432903056 e 432903056; manca conferma indipendente del nome del valico."
+    },
+    "klettgau-trasadingen": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 319487610 e 8100308; manca conferma indipendente del nome del valico."
+    },
+    "stuhlingen-schleitheim": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 115492682 1 14/primary fromSwitzerland/I lati del confine non corrispondono al verso."
+    },
+    "blumberg-beggingen": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 71439373 e 71439373; manca conferma indipendente del nome del valico."
+    },
+    "blumberg-bargen-sh-autostrasse-h4": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "tengen-thayngen-l188": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 1050517881 2 Hauptstrasse/331/secondary/no Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "gottmadingen-thayngen-ebringerstrasse": {
+      "status": "verified",
+      "method": "algorithmic",
+      "evidence": "Verifica algoritmica. Attraversamento OSM su 316078359 / 316078359, con scarti dall’ancora 0 / 0 m e 0 m fra versi. Identità corroborata dal nome OSM coincidente con il nome del valico o con la via esplicitata nel catalogo.",
+      "toSwitzerland": {
+        "origin": [
+          8.752491,
+          47.751194
+        ],
+        "border": [
+          8.7407889,
+          47.7495397
+        ],
+        "destination": [
+          8.729202,
+          47.7463071
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 132809208,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 153788553,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 316078359,
+            "version": 6,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          1473483062
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.729202,
+          47.7463071
+        ],
+        "border": [
+          8.7407889,
+          47.7495397
+        ],
+        "destination": [
+          8.752491,
+          47.751194
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 316078359,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 153788553,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 132809208,
+            "version": 11,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          1473483062
+        ]
+      }
+    },
+    "gottmadingen-thayngen-autostrada-a81-a4": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "dorflingen-gottmadingen-randegg": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 27566117 e 27566117; manca conferma indipendente del nome del valico."
+    },
+    "ramsen-moskau-rielasingen-worblingen": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 787116715 e 787116715; manca conferma indipendente del nome del valico."
+    },
+    "ohningen-stein-am-rhein": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 656289971 e 656289971; manca conferma indipendente del nome del valico."
+    },
+    "gailingen-am-hochrhein-dorflingen": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 107138253 1 L 202/secondary Attraversamenti frontiera trovati 2, atteso uno/Attraversamenti frontiera trovati 2, atteso uno."
+    },
+    "lottstetten-rudlingen": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 34067779 Rüdlinger Straße/L 165a/tertiary Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "jestetten-neuhausen-am-rheinfall-buchweg": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 4580396 1 Buchweg/unclassified Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno; 30978175 473 Neuhauser Straße/unclassified Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno; 30978175 562 Neuhauser Straße/unclassified Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno."
+    },
+    "klettgau-wilchingen": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 193797104 e 193797104; manca conferma indipendente del nome del valico."
+    },
+    "eggingen-hallau": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 60137833 e 60137833; manca conferma indipendente del nome del valico."
+    },
+    "stuhlingen-hallau": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 78560274 1 unclassified Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "blumberg-bargen-sh-alte-bargener-strasse": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "bargen-sh-tengen": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 76734143 1 K 6138/primary Attraversamenti frontiera trovati 2, atteso uno/Attraversamenti frontiera trovati 2, atteso uno."
+    },
+    "merishausen-tengen": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 35960729 1 Hauptstrasse/4/primary Attraversamenti frontiera trovati 2, atteso uno/Attraversamenti frontiera trovati 2, atteso uno; 658012830 49 service Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato; 658012828 54 service Attraversamenti frontiera trovati 2, atteso uno/Attraversamenti frontiera trovati 2, atteso uno."
+    },
+    "opfertshofen-tengen": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 293046184 613 Wiechserstrasse/tertiary fromSwitzerland/toSwitzerland."
+    },
+    "tengen-thayngen-wiechserstrasse": {
+      "status": "verified",
+      "method": "algorithmic",
+      "evidence": "Verifica algoritmica. Attraversamento OSM su 293046184 / 293046184, con scarti dall’ancora 2 / 2 m e 0 m fra versi. Identità corroborata dal nome OSM coincidente con il nome del valico o con la via esplicitata nel catalogo.",
+      "toSwitzerland": {
+        "origin": [
+          8.6396999,
+          47.7820965
+        ],
+        "border": [
+          8.6499091,
+          47.7825101
+        ],
+        "destination": [
+          8.6613283,
+          47.7842477
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 410951302,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 410947844,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 87213059,
+            "version": 14,
+            "orientation": -1
+          },
+          {
+            "id": 293046184,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 87213058,
+            "version": 14,
+            "orientation": -1
+          },
+          {
+            "id": 1496585896,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 87213057,
+            "version": 15,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          70138728
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.6613283,
+          47.7842477
+        ],
+        "border": [
+          8.6499091,
+          47.7825101
+        ],
+        "destination": [
+          8.6396999,
+          47.7820965
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 87213057,
+            "version": 15,
+            "orientation": -1
+          },
+          {
+            "id": 1496585896,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 87213058,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 293046184,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 87213059,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 410947844,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 410951302,
+            "version": 4,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          70138728
+        ]
+      }
+    },
+    "hilzingen-thayngen-schlattergasse": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 271083790 e 271083790; manca conferma indipendente del nome del valico."
+    },
+    "hilzingen-thayngen-barzheimer-strasse": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 87215872 e 87215872; manca conferma indipendente del nome del valico."
+    },
+    "dorflingen-gailingen-am-hochrhein-hinterdorf": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 49589899 2 K 6152/unclassified continuazione ambigua/continuazione ambigua."
+    },
+    "busingen-am-hochrhein-dorflingen-l202": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 49589908 71 Judenstraße/L 202/secondary Attraversamenti frontiera trovati 2, atteso uno/Attraversamenti frontiera trovati 2, atteso uno; 27510761 98 service Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "busingen-am-hochrhein-dorflingen-busingerstrasse": {
+      "status": "verified",
+      "method": "algorithmic",
+      "evidence": "Verifica algoritmica. Attraversamento OSM su 29084706 / 29084706, con scarti dall’ancora 7 / 7 m e 0 m fra versi. Identità corroborata dal nome OSM coincidente con il nome del valico o con la via esplicitata nel catalogo.",
+      "toSwitzerland": {
+        "origin": [
+          8.7006422,
+          47.6969997
+        ],
+        "border": [
+          8.7102058,
+          47.7031408
+        ],
+        "destination": [
+          8.7202106,
+          47.708424
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 209730026,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 684836979,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 29084706,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 1249820999,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 259169853,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 1249820998,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 8055886,
+            "version": 32,
+            "orientation": 1
+          },
+          {
+            "id": 1249820997,
+            "version": 2,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          124997906
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.7202106,
+          47.708424
+        ],
+        "border": [
+          8.7102058,
+          47.7031408
+        ],
+        "destination": [
+          8.7006422,
+          47.6969997
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 1249820997,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 8055886,
+            "version": 32,
+            "orientation": -1
+          },
+          {
+            "id": 1249820998,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 259169853,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 1249820999,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 29084706,
+            "version": 14,
+            "orientation": -1
+          },
+          {
+            "id": 684836979,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 209730026,
+            "version": 9,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          124997906
+        ]
+      }
+    },
+    "busingen-am-hochrhein-dorflingen-siedlerstrasse": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 33996738 10 Siedlerstraße/unclassified Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "busingen-am-hochrhein-schaffhausen-gennersbrunnerstrasse": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 49589895 15 K 6154/tertiary Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "busingen-am-hochrhein-schaffhausen-stemmer": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 28233903 e 28233903; manca conferma indipendente del nome del valico."
+    },
+    "busingen-am-hochrhein-schaffhausen-felsgasse": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 25814418 e 25814418; manca conferma indipendente del nome del valico."
+    },
+    "busingen-am-hochrhein-schaffhausen-vogelingasschen": {
+      "status": "unavailable",
+      "reason": "doppio-slug-stessa-way",
+      "evidence": "La way OSM 4587779 coincide anche con l’altro slug di Büsingen. Abbinamento sospeso."
+    },
+    "busingen-am-hochrhein-schaffhausen-rheinhaldenstrasse": {
+      "status": "unavailable",
+      "reason": "doppio-slug-stessa-way",
+      "evidence": "La way OSM 4587779 coincide anche con l’altro slug di Büsingen. Abbinamento sospeso."
+    },
+    "gailingen-am-hochrhein-ramsen-sh": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 41416307 e 41416307; manca conferma indipendente del nome del valico."
+    },
+    "gottmadingen-buch-sh": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 40168338 e 40168338; manca conferma indipendente del nome del valico."
+    },
+    "gottmadingen-buch-blindenhausen-sh": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 7978425 e 7978425; manca conferma indipendente del nome del valico."
+    },
+    "gottmadingen-ramsen-hofenacker": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "rielasingen-worblingen-ramsen-hofenacker": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "diessenhofen-gailingen-am-hochrhein": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 34067834 3 Rheinhalde/tertiary continuazione ambigua/continuazione ambigua."
+    },
+    "konstanz-tagerwilen-gottlieber-strasse": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 179716855 Konstanzerstrasse/tertiary continuazione ambigua/toSwitzerland; 56924103 213 motorway_link/yes Meno di 1 km di strada verificata su un lato; 56924105 235 service continuazione ambigua/Meno di 1 km di strada verificata su un lato."
+    },
+    "konstanz-tagerwilen-autostrada-b33n-a7": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 63904479 9 A7/motorway/yes Meno di 1 km di strada verificata su un lato; 27158313 10 A7/motorway/yes Meno di 1 km di strada verificata su un lato; 56924103 37 motorway_link/yes Meno di 1 km di strada verificata su un lato."
+    },
+    "konstanz-kreuzlingen": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 385768602 1 Emmishofer Straße/secondary Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "bardonnex": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 221552447 110 motorway_link/yes fromSwitzerland; 413450040 117 motorway_link/yes continuazione ambigua; 413450041 135 motorway_link/yes continuazione ambigua."
+    },
+    "ferney-voltaire-grand-saconnex": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 103085214 194 Route Douanière/tertiary Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato; 434988655 194 D 1005/primary/no continuazione ambigua/continuazione ambigua."
+    },
+    "meyrin-cern": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 1207009007 44 Route de Meyrin/101/primary continuazione ambigua/continuazione ambigua; 77083442 396 service/yes Meno di 1 km di strada verificata su un lato; 27232436 429 service Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "thonex-vallard": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "moillesulaz": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 690869631 24 Rue de Genève/102/secondary/yes continuazione ambigua; 755709798 45 Rue de Genève/D 1205/secondary/yes Meno di 1 km di strada verificata su un lato; 136131130 476 service Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "perly": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 263481184 103 Route de Saint-Julien/primary/yes continuazione ambigua; 390543693 112 Route de Saint-Julien/D 1201/primary/yes continuazione ambigua; 29281129 526 service/yes Attraversamenti frontiera trovati 2, atteso uno."
+    },
+    "anieres": {
+      "status": "unavailable",
+      "reason": "attraversamento-trovato-catena-corta",
+      "evidence": "Candidati OSM riesaminabili: 23898260 593 Pont Neuf/105;D 1005/primary Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
+    },
+    "sauverny": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 29181358 43 Route de Sauverny/tertiary continuazione ambigua/continuazione ambigua."
+    },
+    "hermance": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 81973377 e 81973377; manca conferma indipendente del nome del valico."
+    },
+    "landecy": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 96114819 406 Route d'Annecy/tertiary continuazione ambigua/continuazione ambigua."
+    },
+    "vallorbe-jougne": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "la-cure-les-rousses": {
+      "status": "unavailable",
+      "reason": "ambiguità",
+      "evidence": "Candidati OSM riesaminabili: 1476695091 503 secondary fromSwitzerland/continuazione ambigua."
+    },
+    "l-auberson-les-fourgs": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "le-brassus-bois-d-amont": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "crassier-divonne": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "chavannes-de-bogis-divonne": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "les-verrieres": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "col-des-roches": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "biaufond": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "boncourt-delle": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "fahy-abbevillers": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "goumois": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 25335147 e 25335147; manca conferma indipendente del nome del valico."
+    },
+    "le-chatelard-vallorcine": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "saint-gingolph": {
+      "status": "candidate",
+      "reason": "identità-del-valico-da-verificare",
+      "evidence": "Catene percorribili in entrambi i versi: way 264563388 e 264563388; manca conferma indipendente del nome del valico."
+    },
+    "morgins-chatel": {
+      "status": "unavailable",
+      "reason": "tracciato-non-trovato",
+      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+    },
+    "biel-benken-leymen": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "neuwiller-benken": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "neuwiller-allschwil": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "neuwiller-schonenbuch": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "allschwil-hegenheim": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "battwil-leymen": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "rodersdorf-leymen": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "rodersdorf-biederthal": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "kleinlutzel-kiffis": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "basel-saint-louis-a35": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "basel-bourgfelden-burgfelderstrasse": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "basel-saint-louis-elsasserstrasse": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "basel-saint-louis-flughafenstrasse": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "basel-huningue-kohlenstrasse": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "lucelle": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "miecourt-courtavon": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    },
+    "mustair-taufers": {
+      "status": "unavailable",
+      "reason": "wait-source-none",
+      "evidence": "Catalogo con waitSource none. Il valico è fuori dalla raccolta."
+    }
+  }
+}

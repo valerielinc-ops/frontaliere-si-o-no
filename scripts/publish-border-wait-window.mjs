@@ -49,6 +49,7 @@ import {
   DEFAULT_WINDOW_DAYS,
   aggregateCrossingStats,
   computeWeekWindow,
+  windowFileNames,
 } from './lib/border-wait-ranking.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -101,20 +102,32 @@ function isoDayOffset(iso, delta) {
 
 const previousTodayIso = isoDayOffset(todayIso, -days);
 
+const precedingDays = [...windowFileNames(todayIso, days), ...windowFileNames(previousTodayIso, days)];
+let currentDocuments = 0;
+for (const [index, file] of precedingDays.entries()) {
+  const pathToFile = path.join(HISTORY_DIR, file);
+  if (!fs.existsSync(pathToFile)) continue;
+  try {
+    const day = JSON.parse(fs.readFileSync(pathToFile, 'utf-8'));
+    if (day?.date !== file.slice(0, 10) || !day.perCrossing || typeof day.perCrossing !== 'object'
+        || Array.isArray(day.perCrossing) || Object.values(day.perCrossing).some(hours => !Array.isArray(hours) || hours.length !== 24)) {
+      throw new Error('invalid daily snapshot');
+    }
+  } catch (error) {
+    fail(`${file}: ${error.message}`);
+  }
+  if (index < days) currentDocuments += 1;
+}
+if (currentDocuments === 0) fail(`no daily snapshots in the ${days}-day window ending ${todayIso}`);
+
 const current = aggregateCrossingStats(HISTORY_DIR, todayIso, days);
 const previous = aggregateCrossingStats(HISTORY_DIR, previousTodayIso, days);
-
-// An empty current window means the snapshot job has not landed anything for a
-// week. Publishing it would hand the generator a document that looks valid and
-// produces an article with no ranking in it, so refuse instead — the consumer's
-// own guard would catch it, but failing at the source names the real cause.
-if (Object.keys(current).length === 0) {
-  fail(`no crossings in the current ${days}-day window ending ${todayIso} — refusing to publish`);
-}
+const waitQuality = Object.keys(current).length > 0 ? 'live' : 'unavailable';
 
 const payload = {
   generatedFor: todayIso,
   windowDays: days,
+  waitQuality,
   current: { ...computeWeekWindow(todayIso, days), perCrossing: withCanton(current) },
   previous: { ...computeWeekWindow(previousTodayIso, days), perCrossing: withCanton(previous) },
 };

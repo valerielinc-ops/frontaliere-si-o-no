@@ -32,6 +32,8 @@ function makeItem(source: TrafficData['source']): TrafficData {
     totalCrossingMinutes: 5,
     status: 'green',
     source,
+    waitQuality: source === 'firestore' || source === 'tomtom' ? 'live' : 'unavailable',
+    crossingProvider: 'tomtom',
     lastUpdate: new Date(),
   };
 }
@@ -47,8 +49,8 @@ describe('hasLiveTrafficData', () => {
     expect(hasLiveTrafficData([makeItem('tomtom')])).toBe(true);
   });
 
-  it('returns true for google-maps source', () => {
-    expect(hasLiveTrafficData([makeItem('google-maps')])).toBe(true);
+  it('a legacy Google Maps source does not prove a current wait', () => {
+    expect(hasLiveTrafficData([makeItem('google-maps')])).toBe(false);
   });
 
   it('returns false for mock source', () => {
@@ -112,29 +114,26 @@ beforeEach(() => {
 });
 
 describe('trafficService mock fallback', () => {
-  it('keeps total and queue minutes distinct and does not fabricate a status', () => {
-    const totalOnly = buildFallbackTrafficData(
-      'Total-only crossing',
-      { totalCrossingMinutes: 17, approachMinutes: 4 },
-      '2026-09-11T06:00:00.000Z',
+  it('uses an attested queue and combines it only with an attested approach', () => {
+    const now = new Date();
+    const noProvenance = buildFallbackTrafficData(
+      'Legacy crossing',
+      { totalCrossingMinutes: 17, approachMinutes: 4, waitTimeMinutes: 13 },
+      now.toISOString(),
     );
-
-    expect(totalOnly).toMatchObject({
-      crossingName: 'Total-only crossing',
-      totalCrossingMinutes: 17,
-      approachMinutes: 4,
-      source: 'mock',
-    });
-    expect(totalOnly).not.toHaveProperty('waitTimeMinutes');
-    expect(totalOnly).not.toHaveProperty('status');
-    expect(effectiveTrafficWaitMinutes(totalOnly)).toBe(17);
+    expect(noProvenance?.status).toBeUndefined();
+    expect(effectiveTrafficWaitMinutes(noProvenance)).toBeNull();
 
     const split = buildFallbackTrafficData('Split crossing', {
       waitTimeMinutes: 9,
+      approachMinutes: 8,
       totalCrossingMinutes: 17,
-      status: 'yellow',
+      waitQuality: 'live',
+      crossingProvider: 'tomtom',
+      approachProvider: 'here',
+      lastUpdate: now.toISOString(),
     });
-    expect(split).toMatchObject({ waitTimeMinutes: 9, totalCrossingMinutes: 17, status: 'yellow' });
+    expect(split).toMatchObject({ waitTimeMinutes: 9, totalCrossingMinutes: 17, status: 'red' });
     expect(effectiveTrafficWaitMinutes(split)).toBe(17);
   });
 
@@ -156,7 +155,7 @@ describe('trafficService mock fallback', () => {
     expect(hasLiveTrafficData(data)).toBe(false);
   });
 
-  it('returns source === "mock" when public data is stale (>2 h old)', async () => {
+  it('keeps notices but withholds stale public readings', async () => {
     const threeHoursAgo = new Date(Date.now() - 3 * 60 * 60 * 1000);
     const staleDocs = [
       {
@@ -164,6 +163,9 @@ describe('trafficService mock fallback', () => {
         data: () => ({
           crossingName: 'Chiasso Centro (Ponte Chiasso)',
           waitTimeMinutes: 5,
+          waitQuality: 'live',
+          crossingProvider: 'tomtom',
+          officialSources: 'ch-fedro-datex',
           status: 'green',
           direction: 'Entrambi',
           lastUpdate: { toDate: () => threeHoursAgo },
@@ -178,9 +180,8 @@ describe('trafficService mock fallback', () => {
 
     const data = await trafficService.getTrafficData();
     expect(data.length).toBeGreaterThan(0);
-    for (const item of data) {
-      expect(item.source).toBe('mock');
-    }
+    expect(data[0]).toMatchObject({ source: 'firestore', waitQuality: 'unavailable', officialSources: 'ch-fedro-datex' });
+    expect(effectiveTrafficWaitMinutes(data[0])).toBeNull();
     expect(hasLiveTrafficData(data)).toBe(false);
   });
 });
@@ -197,8 +198,8 @@ describe('trafficService mock fallback', () => {
 
 describe('TrafficData source type coverage', () => {
   it('all currently defined sources are handled by hasLiveTrafficData', () => {
-    const liveSources: Array<TrafficData['source']> = ['firestore', 'tomtom', 'google-maps'];
-    const deadSources: Array<TrafficData['source']> = ['mock'];
+    const liveSources: Array<TrafficData['source']> = ['firestore', 'tomtom'];
+    const deadSources: Array<TrafficData['source']> = ['mock', 'google-maps'];
 
     for (const src of liveSources) {
       expect(hasLiveTrafficData([makeItem(src)])).toBe(true);

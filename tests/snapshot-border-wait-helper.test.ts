@@ -20,7 +20,10 @@ interface CurrentDocData {
   waitTimeMinutes: number;
   approachMinutes: number | null;
   totalCrossingMinutes: number | null;
-  status: 'green' | 'amber' | 'red' | null;
+  status: 'green' | 'yellow' | 'red' | null;
+  crossingProvider?: string;
+  approachProvider?: string;
+  waitQuality?: string;
   source: string;
   direction?: 'IT → CH' | 'CH → IT' | 'Entrambi' | null;
   lastUpdate: { toDate: () => Date };
@@ -28,6 +31,10 @@ interface CurrentDocData {
 
 interface HistorySnapshotData {
   hour: number;
+  crossingProvider?: string;
+  approachProvider?: string;
+  approachMinutes?: number;
+  waitQuality?: string;
   waitTimeMinutes: number;
 }
 
@@ -101,7 +108,10 @@ describe('snapshotBorderWaitFiles', () => {
           waitTimeMinutes: 12,
           approachMinutes: 3,
           totalCrossingMinutes: 15,
-          status: 'amber',
+          status: 'red',
+          crossingProvider: 'tomtom',
+          approachProvider: 'here',
+          waitQuality: 'live',
           source: 'tomtom',
           // Legacy Firestore documents may still carry the former derived
           // field; the mirror must not preserve or expose it.
@@ -127,7 +137,8 @@ describe('snapshotBorderWaitFiles', () => {
       waitTimeMinutes: 12,
       approachMinutes: 3,
       totalCrossingMinutes: 15,
-      status: 'amber',
+      status: 'red',
+      waitQuality: 'live',
       source: 'tomtom',
       lastUpdate: lastUpdate.toISOString(),
     });
@@ -149,9 +160,11 @@ describe('snapshotBorderWaitFiles', () => {
       history: {
         'chiasso-brogeda': {
           // Two samples in hour 7 → avg should be 30
-          '1': { hour: 7, waitTimeMinutes: 20 },
-          '2': { hour: 7, waitTimeMinutes: 40 },
-          '3': { hour: 9, waitTimeMinutes: 10 },
+          '1': { hour: 7, waitTimeMinutes: 20, crossingProvider: 'tomtom', approachProvider: 'here', approachMinutes: 0, waitQuality: 'live' },
+          '2': { hour: 7, waitTimeMinutes: 40, crossingProvider: 'tomtom', approachProvider: 'here', approachMinutes: 0, waitQuality: 'live' },
+          '4': { hour: 7, waitTimeMinutes: 999 },
+          '5': { hour: 7, waitTimeMinutes: 0, crossingProvider: 'tomtom', waitQuality: 'live' },
+          '3': { hour: 9, waitTimeMinutes: 10, crossingProvider: 'tomtom', approachProvider: 'here', approachMinutes: 0, waitQuality: 'live' },
         },
       },
     });
@@ -171,8 +184,14 @@ describe('snapshotBorderWaitFiles', () => {
     const buckets = day.perCrossing['chiasso-brogeda'];
     expect(Array.isArray(buckets)).toBe(true);
     expect(buckets).toHaveLength(24);
-    expect(buckets[7]).toEqual({ min: 20, avg: 30, max: 40, samples: 2 });
-    expect(buckets[9]).toEqual({ min: 10, avg: 10, max: 10, samples: 1 });
+    expect(buckets[7]).toEqual({
+      min: 20, avg: 30, max: 40, samples: 2, waitQuality: 'live',
+      providerSamples: { tomtom: 2 }, approachProviderSamples: { here: 2 },
+    });
+    expect(buckets[9]).toEqual({
+      min: 10, avg: 10, max: 10, samples: 1, waitQuality: 'live',
+      providerSamples: { tomtom: 1 }, approachProviderSamples: { here: 1 },
+    });
     expect(buckets[0]).toBeNull();
     expect(buckets[23]).toBeNull();
   });

@@ -73,11 +73,11 @@
   <p class="brand"><b>Frontaliere Ticino</b> · <span id="widgetTitle">attese dogane live</span></p>
   <p class="sub" id="asOf">fallback snapshot</p>
   <ul class="rows" id="rows" aria-label="Attese ai valichi principali">
-    <li class="row"><span class="name">Chiasso Brogeda</span><span class="wait"><span class="dot green"></span>0 min</span></li>
-    <li class="row"><span class="name">Chiasso Centro</span><span class="wait"><span class="dot green"></span>0 min</span></li>
-    <li class="row"><span class="name">Gaggiolo</span><span class="wait"><span class="dot green"></span>0 min</span></li>
-    <li class="row"><span class="name">Oria Gandria</span><span class="wait"><span class="dot green"></span>0 min</span></li>
-    <li class="row"><span class="name">Ponte Tresa</span><span class="wait"><span class="dot green"></span>1 min</span></li>
+    <li class="row"><span class="name">Chiasso Brogeda</span><span class="wait"><span class="dot unknown"></span>—</span></li>
+    <li class="row"><span class="name">Chiasso Centro</span><span class="wait"><span class="dot unknown"></span>—</span></li>
+    <li class="row"><span class="name">Gaggiolo</span><span class="wait"><span class="dot unknown"></span>—</span></li>
+    <li class="row"><span class="name">Oria Gandria</span><span class="wait"><span class="dot unknown"></span>—</span></li>
+    <li class="row"><span class="name">Ponte Tresa</span><span class="wait"><span class="dot unknown"></span>—</span></li>
   </ul>
   <a class="cta"
      href="https://frontaliereticino.ch/traffico-dogane/?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=border-wait"
@@ -116,10 +116,10 @@
             if (rows) {
               rows.innerHTML = data.crossings
                 .map(function (c) {
-                  var status = STATUS_LABEL[c.status] ? c.status : 'unknown';
-                  var waitText = c.waitMinutes === null || c.waitMinutes === undefined
-                    ? '—'
-                    : c.waitMinutes + ' min';
+                  var isCurrent = Number.isFinite(c.expiresAt) && Date.now() <= c.expiresAt
+                    && Number.isFinite(c.waitMinutes) && c.waitMinutes >= 0;
+                  var status = isCurrent && STATUS_LABEL[c.status] ? c.status : 'unknown';
+                  var waitText = isCurrent ? c.waitMinutes + ' min' : '—';
                   return (
                     '<li class="row"><span class="name">' + escapeHtml(c.name) +
                     '</span><span class="wait"><span class="dot ' + status + '" title="' +

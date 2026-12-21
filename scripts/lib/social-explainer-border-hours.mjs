@@ -20,7 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { windowFileNames } from './border-wait-ranking.mjs';
+import { isAttestedWaitCell, windowFileNames } from './border-wait-ranking.mjs';
 
 export const BORDER_TIME_ZONE = 'Europe/Zurich';
 /** A cell is told only when enough readings stand behind it, on enough working days. */
@@ -62,7 +62,7 @@ export function readWeekdayCells(historyDir, todayIso, { days = 7 } = {}) {
     for (const [slug, cells] of Object.entries(doc?.perCrossing ?? {})) {
       if (!Array.isArray(cells)) continue;
       cells.forEach((cell, utcHour) => {
-        if (!cell || typeof cell.avg !== 'number' || typeof cell.samples !== 'number' || cell.samples <= 0) return;
+        if (!isAttestedWaitCell(cell)) return;
         const local = zurichHour(dayIso, utcHour);
         if (local.weekday > 5) return;
         const hours = bySlug.get(slug) ?? new Map();
@@ -136,5 +136,5 @@ export function buildHourlyRanking({ historyDir, todayIso, include = () => true,
 
 /** True when the busiest hour of the whole week is still short: nothing to avoid. */
 export function isCalmWeek(ranking) {
-  return !ranking.length || ranking[0].worst.avg < CALM_BELOW_MINUTES;
+  return ranking.length > 0 && ranking[0].worst.avg < CALM_BELOW_MINUTES;
 }

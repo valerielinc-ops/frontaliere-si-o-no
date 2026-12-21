@@ -8,6 +8,15 @@ solo da fonti esplicitamente registrate in
 La stessa regola vale per gli identificativi legali pubblici, come la Partita
 IVA: un valore entra nella scheda solo quando la fonte è identity-matched.
 
+## Contratto dello snapshot
+
+Lo snapshot separato ammette solo i fatti e i metadati elencati dal validatore.
+Ogni fatto richiede la propria fonte HTTPS, il tipo di fonte e il momento di
+verifica (`checkedAt`). Il Place ID resta un riferimento di identità. I campi
+sconosciuti, le recensioni, le foto e le valutazioni sono esclusi anche nei nodi
+annidati. Le pagine rendono la provenienza dei fatti ammessi e il JSON-LD non
+contiene `aggregateRating`.
+
 ## Fonti supportate
 
 - Pagine HTML ufficiali allow-listate, come la scheda del Comune di Casciago.
@@ -25,15 +34,13 @@ IVA: un valore entra nella scheda solo quando la fonte è identity-matched.
   testo delle recensioni né telefono/orari/sito restituiti da Places. Usa
   provvisoriamente nome e indirizzo della risposta per verificare la sede e
   conserva soltanto il `place_id` stabile, da cui costruisce il link Maps.
-  Questo rispetta l'eccezione di caching documentata da Google; per mostrare
-  altri contenuti Places servirebbero recupero live e attribuzione Google Maps.
   Anche quando Places non è disponibile, la scheda può offrire un link di
   navigazione Google Maps costruito dall'identità già verificata nel catalogo:
   è solo un collegamento di ricerca e non rappresenta dati, coordinate,
   recensioni o rating restituiti da Google.
 - Il workflow conserva nello snapshot un contatore mensile delle richieste
   Google e lo riserva prima di ogni chiamata. `monthlyRequestLimit` è limitato
-  hard-coded a 10.000 per Google Places; una risposta fallita conta comunque,
+  dal limite operativo di 100 per Google Places; una risposta fallita conta comunque,
   così un retry non può superare il tetto nello stesso mese. Il registro si
   azzera sul mese UTC successivo e `maxAgeDays: 30` evita richieste ripetute per
   una sede già verificata.
@@ -98,3 +105,24 @@ npm run pharmacies:check
 
 Il workflow giornaliero esegue gli stessi passaggi e propone i cambiamenti in
 una PR, così la provenienza resta revisionabile.
+
+## Arricchimento previsto dal piano D1–D5
+
+Le schede 1a e 1b prevedono l'uso di Places dopo le fonti gratuite per i campi
+ancora mancanti. Orari ordinari o festivi, telefono, sito e dotazioni quali
+accessibilità, pagamenti e parcheggio sono fatti candidati da verificare
+campo per campo. Per gli ospedali la scheda 1b copre anche indirizzo, coordinate
+e orari ambulatoriali. L'identità e la sede devono corrispondere univocamente.
+Prevalgono le fonti ufficiali, le associazioni e il sito della struttura.
+La provenienza di ogni valore e il suo `checkedAt` seguono il valore anche in
+pubblicazione. Un orario non attesta un turno o lo stato «aperta ora».
+
+Il writer attuale conserva soltanto il Place ID. Le schede 1a e 1b gestiranno
+la configurazione di attivazione, la persistenza e la pubblicazione dei fatti
+candidati. Foto, testi e autori delle recensioni sono esclusi. Il riepilogo
+testuale della valutazione resta spento e le valutazioni sono escluse dal
+contratto corrente e dal JSON-LD.
+
+Separatamente, la documentazione Places prevede eccezioni definite al divieto
+di caching dei contenuti, tra cui l'ID, e requisiti di attribuzione quando si
+mostrano risultati Places. [Norme Places](https://developers.google.com/maps/documentation/places/web-service/policies)

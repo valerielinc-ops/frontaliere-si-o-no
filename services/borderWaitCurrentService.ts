@@ -3,6 +3,7 @@
 // scripts/snapshot-border-wait-history.mjs). Mirrors borderWaitRankingService.ts:
 // cdnDataUrl() resolution, try/catch/null-safe, never throws (issue #4892).
 
+import { attestedWaitMinutes } from '../functions/src/borderWaitQuality.js';
 import { cdnDataUrl } from './cdnDataBase';
 
 export interface BorderWaitCurrentEntry {
@@ -11,9 +12,16 @@ export interface BorderWaitCurrentEntry {
   totalCrossingMinutes?: number;
   status?: string;
   source?: string;
+  waitQuality?: string;
+  crossingProvider?: string;
+  approachProvider?: string;
   officialSources?: string;
   officialLastUpdate?: string;
   officialQueueKm?: number;
+  officialQueueMinutes?: number;
+  officialApproachMinutes?: number;
+  officialIncident?: boolean;
+  officialBulletin?: string;
   dataQuality?: string;
   lastUpdate?: string;
 }
@@ -43,6 +51,5 @@ export async function fetchBorderWaitCurrent(): Promise<BorderWaitCurrentSnapsho
  * when the entry itself is missing/empty.
  */
 export function effectiveWaitMinutes(entry: BorderWaitCurrentEntry | undefined): number | null {
-  if (!entry) return null;
-  return entry.totalCrossingMinutes ?? entry.waitTimeMinutes ?? null;
+  return attestedWaitMinutes(entry, Date.now());
 }

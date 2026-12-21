@@ -837,9 +837,13 @@ async function getMapboxTimes(originLat, originLng, destLat, destLng, token, fet
   const data = await requestJson(`${MAPBOX_DIRECTIONS_URL}/${coordinates}?${params}`, {}, fetchImpl);
   const route = data?.routes?.[0];
   const traffic = durationSeconds(route?.duration);
-  const normal = durationSeconds(route?.duration_typical) ?? traffic;
+  const typical = durationSeconds(route?.duration_typical);
   if (traffic === null) throw new Error('Mapbox Directions: NO_ROUTE');
-  return normaliseTimes(traffic, normal);
+  // Mapbox may use typical conditions when live traffic is unavailable.
+  return {
+    ...normaliseTimes(traffic, typical ?? traffic),
+    hasTrafficEvidence: typical !== null && traffic !== typical,
+  };
 }
 
 async function getGeoapifyTimes(originLat, originLng, destLat, destLng, apiKey, fetchImpl, options = {}) {

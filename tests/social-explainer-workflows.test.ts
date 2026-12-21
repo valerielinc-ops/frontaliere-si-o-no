@@ -192,11 +192,13 @@ describe('social-explainer-video.yml', () => {
     expect(job.env.ONLY).toContain("github.event.schedule == '5 7 * * 1' && 'border'");
   });
 
-  it('a manual dispatch is a dry run by default and exposes the dry search override alongside the existing inputs', () => {
+  it('a manual dispatch is a dry run by default and exposes both dry overrides', () => {
     const inputs = doc.on.workflow_dispatch.inputs;
-    expect(Object.keys(inputs)).toEqual(['dry_search_mode', 'only', 'date', 'dry_run', 'loop_clock']);
+    expect(Object.keys(inputs)).toEqual(['dry_search_mode', 'only', 'date', 'dry_run', 'dry_voice_provider', 'loop_clock']);
     expect(inputs.dry_search_mode).toMatchObject({ default: 'remote-config', options: ['remote-config', 'on'] });
     expect(inputs.dry_run.default).toBe('true');
+    expect(inputs.dry_voice_provider.default).toBe('remote-config');
+    expect(inputs.dry_voice_provider.options).toEqual(['remote-config', 'openai-realtime']);
     // Set only by the Cloud Scheduler loop clock: empty on a hand-started run.
     expect(inputs.loop_clock).toMatchObject({ required: false, default: '' });
   });
@@ -396,10 +398,10 @@ describe('the AI label of the robot', () => {
   });
 
   it('the owner knob overrides the per-platform default', () => {
-    expect(aiLabelOptions({})).toEqual({});
-    expect(aiLabelOptions({ SOCIAL_ROBOT_AI_LABEL_REQUIRED: 'false' })).toEqual({ aiLabelRequired: false });
-    expect(aiLabelOptions({ SOCIAL_ROBOT_AI_LABEL_REQUIRED: 'TRUE' })).toEqual({ aiLabelRequired: true });
-    expect(aiLabelOptions({ SOCIAL_ROBOT_AI_LABEL_REQUIRED: 'boh' })).toEqual({});
+    expect(aiLabelOptions({})).toEqual({ aiLabelMode: 'on' });
+    expect(aiLabelOptions({ SOCIAL_ROBOT_AI_LABEL_REQUIRED: 'false' })).toEqual({ aiLabelMode: 'on', aiLabelRequired: false });
+    expect(aiLabelOptions({ SOCIAL_ROBOT_AI_LABEL_REQUIRED: 'TRUE' })).toEqual({ aiLabelMode: 'on', aiLabelRequired: true });
+    expect(aiLabelOptions({ SOCIAL_ROBOT_AI_LABEL_REQUIRED: 'boh' })).toEqual({ aiLabelMode: 'on' });
   });
 
   it.each([

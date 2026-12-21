@@ -2107,7 +2107,7 @@
       "slugByLocale": {
         "fr": "responsable-de-groupe-h-f-rolex-ch",
         "it": "gestione-gruppo-m-f-rolex-bienne",
-        "en": "group-manager-m-f-rolex-bienne",
+        "en": "group-manager-m-f-rolex-bienne-6b2o45",
         "de": "gruppenleiter-m-w-rolex-bienne-39bb90"
       },
       "company": "Rolex",
@@ -2170,8 +2170,8 @@
       "firstSeenAt": "2026-09-26T13:57:59.272Z",
       "previousSlugsByLocale": {
         "en": [
-          "group-manager-m-f-rolex-bienne-6b2o45",
-          "responsable-de-groupe-h-f-rolex-ch-2"
+          "responsable-de-groupe-h-f-rolex-ch-2",
+          "group-manager-m-f-rolex-bienne"
         ],
         "it": [
           "responsable-de-groupe-h-f-rolex-ch-2"
@@ -2181,8 +2181,8 @@
         ]
       },
       "previousSlugs": [
-        "group-manager-m-f-rolex-bienne-6b2o45",
-        "responsable-de-groupe-h-f-rolex-ch-2"
+        "responsable-de-groupe-h-f-rolex-ch-2",
+        "group-manager-m-f-rolex-bienne"
       ]
     },
     {
@@ -3077,7 +3077,6 @@
         ]
       },
       "firstSeenAt": "2026-08-03T12:33:56.644Z",
-      "needsRetranslation": true,
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",

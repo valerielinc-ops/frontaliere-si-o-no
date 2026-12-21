@@ -22,7 +22,7 @@ function nDaysAgo(days: number): string {
 }
 
 function bucket(avg: number) {
-  return { min: avg, avg, max: avg, samples: 1 };
+  return { min: avg, avg, max: avg, samples: 1, waitQuality: 'live' };
 }
 
 describe('compute-border-wait-averages', () => {
@@ -31,10 +31,14 @@ describe('compute-border-wait-averages', () => {
   beforeEach(() => {
     tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bw-averages-'));
     fs.mkdirSync(path.join(tmp, 'data', 'border-wait-history'), { recursive: true });
-    fs.mkdirSync(path.join(tmp, 'scripts'), { recursive: true });
+    fs.mkdirSync(path.join(tmp, 'scripts', 'lib'), { recursive: true });
     // The script resolves repo root via `__dirname/..`, so when copied into
     // `<tmp>/scripts/` it will treat `<tmp>` as the repo root.
     fs.copyFileSync(SCRIPT, path.join(tmp, 'scripts', 'compute-border-wait-averages.mjs'));
+    fs.copyFileSync(
+      new URL('../scripts/lib/border-wait-ranking.mjs', import.meta.url),
+      path.join(tmp, 'scripts', 'lib', 'border-wait-ranking.mjs'),
+    );
   });
 
   afterEach(() => {
@@ -74,6 +78,8 @@ describe('compute-border-wait-averages', () => {
 
     expect(out['chiasso-strada']).toBeDefined();
     expect(out['chiasso-strada'].morning).toMatch(/\b\d+-\d+ min\b/);
+    expect(out['chiasso-strada'].morningSamples).toBe(4);
+    expect(out['chiasso-strada'].eveningSamples).toBe(4);
     expect(out['chiasso-strada'].evening).toMatch(/\b\d+-\d+ min\b/);
 
     // Degenerate (high < 2) → filtered out, editorial fallback wins.

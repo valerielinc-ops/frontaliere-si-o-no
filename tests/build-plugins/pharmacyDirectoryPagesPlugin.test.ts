@@ -161,6 +161,10 @@ describe('pharmacy directory page matrix', () => {
     expect(page.html).toContain('data-pharmacy-facts');
     expect(page.html).toMatch(/https:\/\/www\.google\.com\/maps\/search\/\?api=1(?:&amp;|&)query=/);
     expect(page.html).toContain('>Google Maps</a>');
+    const schemas = [...page.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]));
+    expect(schemas).toEqual(expect.arrayContaining([expect.objectContaining({ '@type': 'Pharmacy' })]));
+    expect(JSON.stringify(schemas)).not.toMatch(/"(?:review|reviews|photos|rating|userRatingCount|aggregateRating)"\s*:/);
   });
 
   it('keeps the directory H1 distinct from the emitted title', () => {

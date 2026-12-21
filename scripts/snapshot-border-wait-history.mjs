@@ -33,6 +33,11 @@ import { realpathSync } from 'node:fs';
  * Optionally prunes history files older than 90 days to keep the repo lean.
  */
 
+import {
+  borderWaitSample,
+  OFFICIAL_BORDER_TRAFFIC_FIELDS,
+  publicBorderWaitFields,
+} from '../functions/src/borderWaitQuality.js';
 import { FieldPath } from 'firebase-admin/firestore';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -54,40 +59,32 @@ function toEpochMs(docId) {
   return n;
 }
 
-/**
- * Aggregate a list of snapshots for a single crossing into 24 hour buckets.
- * Each bucket: { min, avg, max, samples }.
- *
- * Buckets capture `totalCrossingMinutes` (approach delay + checkpoint queue)
- * with `waitTimeMinutes` as legacy fallback for snapshots that predate the
- * `totalCrossingMinutes` field. Keeps hourly charts, weekly heatmap, archive
- * stats and computed averages on the same metric as the live "Ora" card.
- */
-function aggregateByHour(snapshots) {
-  /** @type {Array<number[]>} */
+/** Aggregate total delays only when both segments have been attested. */
+export function aggregateByHour(snapshots) {
   const hours = Array.from({ length: 24 }, () => []);
-  for (const s of snapshots) {
-    const hour = typeof s.hour === 'number'
-      ? s.hour
-      : new Date(s._epochMs).getUTCHours();
-    if (hour < 0 || hour > 23) continue;
-    const minutes =
-      typeof s.totalCrossingMinutes === 'number'
-        ? s.totalCrossingMinutes
-        : typeof s.waitTimeMinutes === 'number'
-          ? s.waitTimeMinutes
-          : null;
-    if (minutes === null) continue;
-    hours[hour].push(minutes);
+  for (const sample of snapshots) {
+    const hour = sample.hour ?? new Date(sample._epochMs).getUTCHours();
+    const minutes = borderWaitSample(sample)?.total ?? null;
+    if (!Number.isInteger(hour) || hour < 0 || hour > 23 || minutes === null) continue;
+    hours[hour].push({ minutes, crossingProvider: sample.crossingProvider, approachProvider: sample.approachProvider });
   }
   return hours.map((samples) => {
     if (samples.length === 0) return null;
-    const sum = samples.reduce((a, b) => a + b, 0);
+    const minutes = samples.map((sample) => sample.minutes);
+    const providerSamples = {};
+    const approachProviderSamples = {};
+    for (const { crossingProvider, approachProvider } of samples) {
+      providerSamples[crossingProvider] = (providerSamples[crossingProvider] ?? 0) + 1;
+      approachProviderSamples[approachProvider] = (approachProviderSamples[approachProvider] ?? 0) + 1;
+    }
     return {
-      min: Math.min(...samples),
-      avg: Math.round(sum / samples.length),
-      max: Math.max(...samples),
+      min: Math.min(...minutes),
+      avg: Math.round(minutes.reduce((a, b) => a + b, 0) / samples.length),
+      max: Math.max(...minutes),
       samples: samples.length,
+      waitQuality: 'live',
+      providerSamples,
+      approachProviderSamples,
     };
   });
 }
@@ -101,14 +98,13 @@ async function fetchTrafficCurrent(db) {
     const data = doc.data();
     const lu = data.lastUpdate?.toDate ? data.lastUpdate.toDate().toISOString() : null;
     perCrossing[doc.id] = {
-      waitTimeMinutes: typeof data.waitTimeMinutes === 'number' ? data.waitTimeMinutes : null,
-      approachMinutes: data.approachMinutes ?? null,
-      totalCrossingMinutes: data.totalCrossingMinutes ?? null,
-      status: data.status ?? null,
+      ...publicBorderWaitFields(data),
       ...(typeof data.source === 'string' ? { source: data.source } : {}),
-      ...(typeof data.officialSources === 'string' ? { officialSources: data.officialSources } : {}),
-      ...(typeof data.officialLastUpdate === 'string' ? { officialLastUpdate: data.officialLastUpdate } : {}),
-      ...(typeof data.officialQueueKm === 'number' ? { officialQueueKm: data.officialQueueKm } : {}),
+      ...(typeof data.crossingProvider === 'string' ? { crossingProvider: data.crossingProvider } : {}),
+      ...(typeof data.approachProvider === 'string' ? { approachProvider: data.approachProvider } : {}),
+      ...Object.fromEntries(OFFICIAL_BORDER_TRAFFIC_FIELDS
+        .filter((key) => ['string', 'number', 'boolean'].includes(typeof data[key]))
+        .map((key) => [key, data[key]])),
       ...(typeof data.dataQuality === 'string' ? { dataQuality: data.dataQuality } : {}),
       lastUpdate: lu,
     };

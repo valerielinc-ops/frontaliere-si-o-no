@@ -1,16 +1,10 @@
-/**
- * Traffic Service
- *
- * The browser reads the latest border-crossing snapshot from a cached public
- * read model. The server reads Firestore, so page visits do not each create a
- * billed client read. When no fresh snapshot is available, it falls back to the last-known
- * committed snapshot (data/border-wait-current.json) — the SAME real values the
- * static /traffico-dogane/<crossing>/oggi/ pages render — instead of calling a
- * paid routing API or fabricating random numbers on the client. The latter used
- * to make pages disagree (issue #2997): the guide page showed an invented
- * "5 min" while /traffico-dogane/.../oggi/ correctly showed "0 min".
- */
-
+/** Current border waits from the public read model and the committed snapshot. */
+import {
+ attestedWaitMinutes,
+ OFFICIAL_BORDER_TRAFFIC_FIELDS,
+ publicBorderWaitFields,
+} from '../functions/src/borderWaitQuality.js';
+import type { BorderWaitCurrentEntry } from './borderWaitCurrentService';
 import { reportCaughtError } from '@/services/errorReporter';
 import { borderCrossings as centralizedCrossings } from '../data/borderCrossings';
 import borderWaitCurrent from '../data/border-wait-current.json';
@@ -18,7 +12,7 @@ import { slugifyCrossingName } from './borderCrossingSlug';
 import { PUBLIC_TRAFFIC_CURRENT_URL } from './publicTrafficEndpoints';
 
 const IS_TEST_ENV = typeof process !== 'undefined' && (process.env.NODE_ENV === 'test' || !!process.env.VITEST);
-const TRAFFIC_LS_KEY = 'traffic_current_cache';
+const TRAFFIC_LS_KEY = 'traffic_current_attested_cache';
 const TRAFFIC_LS_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
 interface BorderCrossingCoordinates {
@@ -35,41 +29,29 @@ export interface TrafficData {
  approachMinutes?: number;
  /** Total estimated crossing time: approach delay + border queue (set by scheduled function) */
  totalCrossingMinutes?: number;
+ waitQuality?: string;
+ crossingProvider?: string;
+ approachProvider?: string;
  officialSources?: string;
  officialLastUpdate?: string;
  officialQueueKm?: number;
+ officialQueueMinutes?: number;
+ officialApproachMinutes?: number;
+ officialIncident?: boolean;
+ officialBulletin?: string;
  dataQuality?: string;
 }
 
 export type TrafficStatus = 'green' | 'yellow' | 'red';
 
 /** Shape of the committed snapshot consumed as the non-live fallback. */
-interface BorderWaitSnapshotEntry {
- waitTimeMinutes?: number;
- approachMinutes?: number;
- totalCrossingMinutes?: number;
- status?: string;
- source?: string;
- lastUpdate?: string;
-}
+type BorderWaitSnapshotEntry = BorderWaitCurrentEntry;
 interface BorderWaitSnapshot {
  updatedAt?: string;
  perCrossing?: Record<string, BorderWaitSnapshotEntry>;
 }
 
 const BORDER_WAIT_SNAPSHOT = borderWaitCurrent as BorderWaitSnapshot;
-
-const TRAFFIC_STATUSES: readonly TrafficStatus[] = ['green', 'yellow', 'red'];
-
-function finiteNumber(value: unknown): number | undefined {
- return typeof value === 'number' && Number.isFinite(value) ? value : undefined;
-}
-
-function normalizedTrafficStatus(value: unknown): TrafficStatus | undefined {
- return typeof value === 'string' && TRAFFIC_STATUSES.includes(value as TrafficStatus)
-  ? value as TrafficStatus
-  : undefined;
-}
 
 type PublicFirestoreValue = {
  stringValue?: string;
@@ -98,86 +80,62 @@ function decodePublicFirestoreValue(value: unknown): unknown {
  return undefined;
 }
 
-/** Parse the allowlisted public read model without trusting malformed rows. */
+function toTrafficData(
+ crossingName: string,
+ entry: BorderWaitSnapshotEntry,
+ lastUpdate: Date,
+ source: TrafficData['source'],
+ nowMs: number,
+): TrafficData {
+ const sanitized = publicBorderWaitFields({ ...entry, lastUpdate }, nowMs);
+ const { status } = sanitized;
+ return {
+  crossingName,
+  lastUpdate,
+  source,
+  waitQuality: sanitized.waitQuality,
+  crossingProvider: entry.crossingProvider,
+  approachProvider: entry.approachProvider,
+  waitTimeMinutes: sanitized.waitTimeMinutes ?? undefined,
+  approachMinutes: sanitized.approachMinutes ?? undefined,
+  totalCrossingMinutes: sanitized.totalCrossingMinutes ?? undefined,
+  status: status === 'green' || status === 'yellow' || status === 'red' ? status : undefined,
+  ...Object.fromEntries(OFFICIAL_BORDER_TRAFFIC_FIELDS.map(key => [key, entry[key as keyof BorderWaitSnapshotEntry]])),
+ };
+}
+
+/** Parse the allowlisted read model with the same quality rules as the mirror. */
 export function parsePublicTrafficCurrent(payload: unknown, nowMs = Date.now()): TrafficData[] {
  const documents = (payload as { documents?: unknown[] } | null)?.documents;
  if (!Array.isArray(documents)) throw new Error('invalid trafficCurrent response');
 
- const results: TrafficData[] = [];
- const staleThresholdMs = 2 * 60 * 60 * 1000;
- for (const document of documents) {
-  const fields = (document as { fields?: Record<string, unknown> } | null)?.fields;
-  const crossingName = decodePublicFirestoreValue(fields?.crossingName);
-  const lastUpdate = decodePublicFirestoreValue(fields?.lastUpdate);
-  const waitTimeMinutes = finiteNumber(decodePublicFirestoreValue(fields?.waitTimeMinutes));
-  const totalCrossingMinutes = finiteNumber(decodePublicFirestoreValue(fields?.totalCrossingMinutes));
-
-  if (
-   typeof crossingName !== 'string'
-   || !(lastUpdate instanceof Date)
-   || Number.isNaN(lastUpdate.getTime())
-   || (waitTimeMinutes === undefined && totalCrossingMinutes === undefined)
-  ) {
-   console.warn('[trafficService] Incomplete public traffic reading');
-   continue;
-  }
-
-  const status = normalizedTrafficStatus(decodePublicFirestoreValue(fields?.status));
-  results.push({
-   crossingName,
-   ...(waitTimeMinutes === undefined ? {} : { waitTimeMinutes }),
-   ...(status === undefined ? {} : { status }),
-   lastUpdate,
-   source: 'firestore',
-   approachMinutes: finiteNumber(decodePublicFirestoreValue(fields?.approachMinutes)),
-   ...(totalCrossingMinutes === undefined ? {} : { totalCrossingMinutes }),
-  });
- }
-
- const freshResults = results.filter(result => nowMs - result.lastUpdate.getTime() <= staleThresholdMs);
- if (results.length > 0 && freshResults.length === 0) {
-  console.warn('[trafficService] Public traffic data is stale (>2 h) — using committed snapshot fallback');
-  return [];
- }
-
- if (freshResults.length < results.length) {
-  console.warn('[trafficService] Ignoring stale public traffic readings while keeping fresh crossings');
- }
-
- return freshResults;
+ return documents.flatMap(document => {
+  const fields = (document as { fields?: Record<string, unknown> } | null)?.fields ?? {};
+  const decoded = Object.fromEntries(
+   Object.entries(fields).map(([key, value]) => [key, decodePublicFirestoreValue(value)]),
+  );
+  const lastUpdate = decoded.lastUpdate instanceof Date
+   ? decoded.lastUpdate
+   : new Date(typeof decoded.lastUpdate === 'string' ? decoded.lastUpdate : NaN);
+  if (typeof decoded.crossingName !== 'string' || !Number.isFinite(lastUpdate.getTime())) return [];
+  return [toTrafficData(decoded.crossingName, decoded as BorderWaitSnapshotEntry, lastUpdate, 'firestore', nowMs)];
+ });
 }
 
-/** Total crossing time wins, while preserving a missing reading as missing. */
-export function effectiveTrafficWaitMinutes(
- data: Pick<TrafficData, 'waitTimeMinutes' | 'totalCrossingMinutes'> | null | undefined,
-): number | null {
- for (const value of [data?.totalCrossingMinutes, data?.waitTimeMinutes]) {
-  const minutes = finiteNumber(value);
-  if (minutes !== undefined) return minutes;
- }
- return null;
+export function effectiveTrafficWaitMinutes(data: TrafficData | null | undefined, nowMs = Date.now()): number | null {
+ return attestedWaitMinutes(data, nowMs);
 }
 
-/** Build one honest snapshot fallback without inventing status or collapsing fields. */
 export function buildFallbackTrafficData(
  crossingName: string,
  entry: BorderWaitSnapshotEntry | undefined,
  snapshotUpdate?: string,
+ nowMs = Date.now(),
 ): TrafficData | null {
- const waitTimeMinutes = finiteNumber(entry?.waitTimeMinutes);
- const totalCrossingMinutes = finiteNumber(entry?.totalCrossingMinutes);
- if (waitTimeMinutes === undefined && totalCrossingMinutes === undefined) return null;
-
- const status = normalizedTrafficStatus(entry?.status);
- return {
-  crossingName,
-  ...(waitTimeMinutes === undefined ? {} : { waitTimeMinutes }),
-  ...(status === undefined ? {} : { status }),
-  lastUpdate: new Date(entry?.lastUpdate ?? snapshotUpdate ?? Date.now()),
-  source: 'mock',
-  approachMinutes: entry?.approachMinutes,
-  ...(totalCrossingMinutes === undefined ? {} : { totalCrossingMinutes }),
- };
+ if (!entry) return null;
+ const lastUpdate = new Date(entry.lastUpdate ?? snapshotUpdate ?? NaN);
+ const reading = entry.lastUpdate ? entry : { ...entry, waitQuality: 'unavailable' };
+ return toTrafficData(crossingName, reading, lastUpdate, 'mock', nowMs);
 }
 
 // trafficLevel undefined just means "no historical trafficLevel label
@@ -190,7 +148,7 @@ const BORDER_CROSSINGS: BorderCrossingCoordinates[] = centralizedCrossings
  .map(c => ({ name: c.name }));
 
 export function hasLiveTrafficData(data: TrafficData[]): boolean {
- return data.some(item => item.source !== 'mock');
+ return data.some(item => effectiveTrafficWaitMinutes(item) !== null);
 }
 
 class TrafficService {
@@ -202,18 +160,9 @@ class TrafficService {
  const parsed = JSON.parse(raw);
  if (!Array.isArray(parsed?.data) || typeof parsed.timestamp !== 'number') return null;
  if ((Date.now() - parsed.timestamp) >= TRAFFIC_LS_TTL_MS) return null;
- return (parsed.data as Array<{
- crossingName: string; waitTimeMinutes?: number; status?: string;
- lastUpdateMs: number; source: string; approachMinutes?: number; totalCrossingMinutes?: number;
- }>).map(d => ({
- crossingName: d.crossingName,
- waitTimeMinutes: d.waitTimeMinutes,
- status: d.status as TrafficStatus | undefined,
- lastUpdate: new Date(d.lastUpdateMs),
- source: d.source as TrafficData['source'],
- approachMinutes: d.approachMinutes,
- totalCrossingMinutes: d.totalCrossingMinutes,
- }));
+ return (parsed.data as Array<TrafficData & { lastUpdateMs: number }>).map(d =>
+  toTrafficData(d.crossingName, { ...d, lastUpdate: undefined }, new Date(d.lastUpdateMs), d.source, Date.now()),
+ );
  } catch { return null; }
  }
 
@@ -221,15 +170,7 @@ class TrafficService {
  if (IS_TEST_ENV) return;
  try {
  localStorage.setItem(TRAFFIC_LS_KEY, JSON.stringify({
- data: data.map(d => ({
- crossingName: d.crossingName,
- waitTimeMinutes: d.waitTimeMinutes,
- status: d.status,
- lastUpdateMs: d.lastUpdate.getTime(),
- source: d.source,
- approachMinutes: d.approachMinutes,
- totalCrossingMinutes: d.totalCrossingMinutes,
- })),
+ data: data.map(({ lastUpdate, ...entry }) => ({ ...entry, lastUpdateMs: lastUpdate.getTime() })),
  timestamp: Date.now(),
  }));
  } catch { /* ignore */ }
@@ -267,7 +208,7 @@ class TrafficService {
  async hasFreshTrafficSnapshot(): Promise<boolean> {
  try {
  const publicData = await this.getTrafficDataFromPublicEndpoint();
- return publicData.length > 0;
+ return hasLiveTrafficData(publicData);
  } catch (error) {
  reportCaughtError(error, 'traffic.snapshotStatus');
  return false;
@@ -286,16 +227,7 @@ class TrafficService {
  }
 
  /**
- * Non-live fallback: the last-known committed snapshot
- * (data/border-wait-current.json), keyed by `slugifyCrossingName`. These are
- * REAL recorded values (the same the static /traffico-dogane/.../oggi/ pages
- * show), not fabricated — so the guide page and the oggi page agree (#2997).
- *
- * Entries are tagged `source: 'mock'` so `hasLiveTrafficData()` still treats
- * the UI as "not live" (we cannot confirm current conditions without a live
- * feed); the displayed minutes are the real last-known figure, never random.
- * A crossing missing from the snapshot is omitted; absence stays absence until
- * the UI decides how to represent it.
+ * Try the committed mirror with the same evidence and age gate.
  */
  private getFallbackTrafficData(): TrafficData[] {
  const perCrossing = BORDER_WAIT_SNAPSHOT.perCrossing ?? {};

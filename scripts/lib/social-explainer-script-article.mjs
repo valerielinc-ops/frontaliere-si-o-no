@@ -21,7 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { stripCodeFences } from './llm-json-repair.mjs';
-import { countWords, stripThousandsSeparators } from './social-explainer-speech.mjs';
+import { countWords, fitWords, stripThousandsSeparators } from './social-explainer-speech.mjs';
 import { foldText, validateScriptFacts } from './social-explainer-facts.mjs';
 import {
   buildMeaningMessages,
@@ -77,8 +77,9 @@ export class ExplainerScriptError extends Error {
 
 /** The outro question is at most this many words (checkArticleEditorial) — one constant for the check and the prompt. */
 export const OUTRO_QUESTION_MAX_WORDS = 9;
-const DRAFT_WORD_TARGET = '125-138';
-const CORRECTION_WORD_TARGET = { min: 130, max: 140 };
+const TARGET_MAX = ARTICLE_WORDS.max - 3;
+const DRAFT_WORD_TARGET = `125-${TARGET_MAX}`;
+const CORRECTION_WORD_TARGET = { min: 128, max: TARGET_MAX };
 
 /**
  * Everything the validator applies that the writer must know from the first call, as {{PLACEHOLDER}} values: each is
@@ -402,10 +403,16 @@ export function tidyForDisplay(show) {
 }
 
 function shortLabel(title) {
+  const site = 'frontaliereticino.ch';
   const t = String(title ?? '').replace(/\s+/g, ' ').trim();
-  if (!t) return 'frontaliereticino.ch';
-  const cut = t.length > 70 ? `${t.slice(0, 70).replace(/\s+\S*$/, '')}…` : t;
-  return `frontaliereticino.ch · ${cut}`;
+  if (!t) return site;
+  const prefix = `${site} · `;
+  const chars = [...t];
+  const maxTitleChars = 80 - [...prefix].length; // Il kit conta i punti di codice dell'intera etichetta.
+  if (chars.length <= maxTitleChars) return prefix + t;
+  const budget = maxTitleChars - 1; // Riserva un punto di codice per l'ellissi.
+  const cut = fitWords(t, budget) || chars.slice(0, budget).join('');
+  return `${prefix}${cut}…`;
 }
 
 const normalizeSentence = (text) => foldText(String(text ?? '')).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();

@@ -1,3 +1,4 @@
+import { attestedWaitMinutes } from '../functions/src/borderWaitQuality.js';
 /**
  * Static pages for Italian border municipalities near Ticino.
  *
@@ -41,6 +42,9 @@ type WaitSnapshot = {
   updatedAt?: string;
   perCrossing?: Record<string, {
     waitTimeMinutes?: number;
+    waitQuality?: string;
+    crossingProvider?: string;
+    approachProvider?: string;
     approachMinutes?: number;
     totalCrossingMinutes?: number;
     status?: 'green' | 'yellow' | 'red' | string;
@@ -756,10 +760,8 @@ function formatDecimal(n: number, locale: Locale): string {
 }
 
 function waitLabel(snapshot: WaitSnapshot, slug: string): string {
-  const current = snapshot.perCrossing?.[slug];
-  if (!current) return 'n.d.';
-  const total = current.totalCrossingMinutes ?? current.waitTimeMinutes;
-  return typeof total === 'number' ? `${Math.max(0, Math.round(total))} min` : 'n.d.';
+  const total = currentWaitMinutes(snapshot, slug);
+  return total === null ? 'n.d.' : `${total} min`;
 }
 
 function waitMinutesFromLabel(label: string): number | null {
@@ -770,7 +772,7 @@ function waitMinutesFromLabel(label: string): number | null {
 
 function currentWaitMinutes(snapshot: WaitSnapshot, slug: string): number | null {
   const current = snapshot.perCrossing?.[slug];
-  const total = current?.totalCrossingMinutes ?? current?.waitTimeMinutes;
+  const total = attestedWaitMinutes(current, Date.now());
   return typeof total === 'number' ? Math.max(0, Math.round(total)) : null;
 }
 
@@ -797,7 +799,7 @@ function estimateCommute(municipality: Municipality, crossingDistanceKm: number,
   locarno: number;
   costMonthly: number;
 } {
-  const current = snapshot.perCrossing?.[slug]?.totalCrossingMinutes;
+  const current = currentWaitMinutes(snapshot, slug);
   const wait = typeof current === 'number' ? current : Number.parseInt(crossing.avgWaitMorning, 10) || 8;
   const toCrossing = crossingDistanceKm * 1.7;
   const base = destinationBaseMinutes(crossing);

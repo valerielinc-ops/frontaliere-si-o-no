@@ -2828,7 +2828,6 @@
           "koch-kochin-efz-chez-jeannot-w-m-d-100-roche-ch"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-11-10T09:14:39.259Z",
       "salaryMin": 67500,
       "salaryMax": 84500,
@@ -2848,8 +2847,7 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T23:16:28.514Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "roche-e642460606c2",
@@ -7055,8 +7053,7 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T23:16:01.857Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "roche-00211804b590",
