@@ -86,15 +86,36 @@ export async function publishMonthlySummary(report, gh, directory, run = promisi
   const { stdout } = await run(gh, [
     'api', '--paginate', `repos/${repo}/issues/${issue}/comments?per_page=100`, '--jq', selector,
   ], { timeout: 60_000 });
-  if (!stdout.trim()) {
-    const bodyFile = join(directory, `comment-${randomUUID()}.md`);
-    await writeFile(bodyFile, comment, { flag: 'wx', mode: 0o600 });
-    try {
-      await run(gh, ['issue', 'comment', issue, '--repo', repo, '--body-file', bodyFile], { timeout: 60_000 });
-    } finally {
-      await unlink(bodyFile);
-    }
+  const existing = stdout.trim();
+  if (existing) {
+    const ids = existing.split(/\s+/);
+    if (!ids.every(id => /^[1-9][0-9]*$/.test(id))) throw new Error('Riscontro consegna non valido.');
+    return ids[0];
   }
+  const bodyFile = join(directory, `comment-${randomUUID()}.md`);
+  await writeFile(bodyFile, comment, { flag: 'wx', mode: 0o600 });
+  try {
+    const response = await run(gh, ['issue', 'comment', issue, '--repo', repo, '--body-file', bodyFile], { timeout: 60_000 });
+    const prefix = `https://github.com/${repo}/issues/${issue}#issuecomment-`;
+    const url = response.stdout.trim();
+    const id = url.slice(prefix.length);
+    if (!url.startsWith(prefix) || !/^[1-9][0-9]*$/.test(id)) throw new Error('Riscontro consegna non valido.');
+    return id;
+  } finally {
+    await unlink(bodyFile);
+  }
+}
+
+async function readOptional(path) {
+  try { return await readReport(path); } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return null;
+  }
+}
+
+export function nominalMonthlyDate(day) {
+  if (!/^\d{4}-(?:0[1-9]|1[0-2])-2[5-8]$/.test(day)) throw new Error('Giorno automatico non valido.');
+  return `${day.slice(0, 7)}-25T07:41:00.000Z`;
 }
 
 export async function runMonthly({ directory, createdAt, scheduled = false, collect, publish }) {
@@ -102,14 +123,16 @@ export async function runMonthly({ directory, createdAt, scheduled = false, coll
   const month = timestamp.slice(0, 7);
   await privateDirectory(directory);
   const monthly = join(directory, `${month}.json`);
-  let report;
-  if (scheduled) {
-    try { report = await readReport(monthly); } catch (error) {
-      if (error.code !== 'ENOENT') throw error;
-    }
-  }
+  const receiptPath = join(directory, `${month}-ricevuta.json`);
+  let report = scheduled ? await readOptional(monthly) : null;
   if (!report) {
-    report = await collect(timestamp);
+    const windowPath = join(directory, `${month}-finestra.json`);
+    const anchor = scheduled ? await readOptional(windowPath) : null;
+    if (anchor && anchor.timestamp !== timestamp) throw new Error('Data della finestra non valida.');
+    report = await collect(timestamp, {
+      frozenWindow: anchor?.window,
+      saveWindow: scheduled ? window => writeReport(windowPath, { timestamp, window }) : undefined,
+    });
     if (report.month !== month) throw new Error('Mese della raccolta non valido.');
     if (!scheduled || report.status !== 'ok') {
       await writeReport(join(directory, `${month}-${scheduled ? 'diagnosi' : 'dry'}-${randomUUID()}.json`), report);
@@ -121,27 +144,45 @@ export async function runMonthly({ directory, createdAt, scheduled = false, coll
     }
   }
   if (report.month !== month) throw new Error('Mese della coda non valido.');
-  if (scheduled && report.status === 'ok') await publish(report);
-  return report.status === 'ok' ? (scheduled ? 'scheduled' : 'dry') : 'incomplete';
+  if (report.status !== 'ok') return 'incomplete';
+  if (!scheduled) return 'dry';
+  if (typeof report.runCreatedAt !== 'string' || !report.runCreatedAt.startsWith(month + '-')) {
+    throw new Error('Data della coda non valida.');
+  }
+  const receipt = await readOptional(receiptPath);
+  if (receipt) {
+    if (receipt.month !== month || receipt.timestamp !== report.runCreatedAt ||
+        typeof receipt.commentId !== 'string' || !/^[1-9][0-9]*$/.test(receipt.commentId)) {
+      throw new Error('Ricevuta mensile non valida.');
+    }
+    return 'scheduled';
+  }
+  let commentId;
+  try { commentId = await publish(report); } catch { return 'receipt_pending'; }
+  if (typeof commentId !== 'string' || !/^[1-9][0-9]*$/.test(commentId)) return 'receipt_pending';
+  await writeReport(receiptPath, { month, timestamp: report.runCreatedAt, commentId });
+  return 'scheduled';
 }
 
 async function main() {
   process.umask(0o077);
   const { values } = parseArgs({ options: {
-    directory: { type: 'string' }, 'created-at': { type: 'string' }, scheduled: { type: 'boolean' }, gh: { type: 'string' },
+    directory: { type: 'string' }, 'created-at': { type: 'string' }, scheduled: { type: 'boolean' }, automatic: { type: 'boolean' }, gh: { type: 'string' },
   } });
-  if (!values.directory || !values['created-at'] || (values.scheduled && !values.gh?.endsWith('/bin/gh-frontaliere'))) {
+  if (!values.directory || !values['created-at'] || (values.automatic && !values.scheduled) || (values.scheduled && !values.gh?.endsWith('/bin/gh-frontaliere'))) {
     throw new Error('Opzioni del runner non valide.');
   }
   const status = await runMonthly({
-    directory: values.directory, createdAt: values['created-at'], scheduled: values.scheduled,
-    collect: async createdAt => {
+    directory: values.directory, createdAt: values.automatic ? nominalMonthlyDate(values['created-at']) : values['created-at'],
+    scheduled: values.scheduled,
+    collect: async (createdAt, windowOptions) => {
       const token = await getServiceAccountToken([GSC_READONLY_SCOPE], { logInfo() {}, logError() {} });
-      return collectMonthlyQueryGaps({ token, createdAt });
+      return collectMonthlyQueryGaps({ token, createdAt, ...windowOptions });
     },
     publish: report => publishMonthlySummary(report, values.gh, values.directory),
   });
   if (status === 'incomplete') process.exitCode = 2;
+  if (status === 'receipt_pending') process.exitCode = 3;
 }
 
 if (isInvokedDirectly(import.meta.url)) {

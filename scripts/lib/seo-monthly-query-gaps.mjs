@@ -1,6 +1,6 @@
 import { parse } from 'parse5';
 import { setTimeout as delay } from 'node:timers/promises';
-import { gscCalendarDay } from './gsc-final-window.mjs';
+import { gscCalendarDay, shiftGscDay } from './gsc-final-window.mjs';
 import { GSC_SITE_PROPERTY, GSC_SITE_URL } from './gsc-property.mjs';
 import { GSC_QUERY_ROW_LIMIT, fetchGscSearchAnalyticsRows, selectGscRecoveryWindows } from './gsc-recovery-source.mjs';
 
@@ -176,6 +176,8 @@ export async function auditQueryRows(rows, {
   const deadline = now() + budgetMs;
   let lastStart = -Infinity;
   let attemptedPages = 0;
+  let failedReads = 0;
+  let budgetExhaustedPages = 0;
   const pages = [];
   for (const page of grouped.ordered) {
     const url = canonicalSiteUrl(page.url);
@@ -191,9 +193,12 @@ export async function auditQueryRows(rows, {
           lastStart = now();
           attemptedPages += 1;
           result = await inspectPage(page.url, fetchImpl, Math.ceil(Math.min(remaining, limits.fetchTimeoutMs)));
+          if (result.reason === 'fetch_error' || result.reason === 'fetch_timeout' ||
+              (result.reason === 'http_error' && result.httpStatus >= 500)) failedReads += 1;
         }
       }
     }
+    if (result.reason === 'crawl_budget_exhausted') budgetExhaustedPages += 1;
     const words = result.text ? new Set(result.text.split(' ')) : null;
     pages.push({
       url: page.url,
@@ -213,10 +218,10 @@ export async function auditQueryRows(rows, {
     }
   }
   return { thresholdRows: grouped.thresholdRows, malformedRows: grouped.malformedRows,
-    thresholdPages: pages.length, attemptedPages, outcomes, reasons, pages };
+    thresholdPages: pages.length, attemptedPages, failedReads, budgetExhaustedPages, outcomes, reasons, pages };
 }
 
-export async function collectMonthlyQueryGaps({ token, createdAt, gscFetch, siteOptions }) {
+export async function collectMonthlyQueryGaps({ token, createdAt, gscFetch, siteOptions, frozenWindow, saveWindow }) {
   const timestamp = new Date(createdAt).toISOString();
   const base = {
     schemaVersion: 1,
@@ -230,18 +235,26 @@ export async function collectMonthlyQueryGaps({ token, createdAt, gscFetch, site
   const unavailable = (reason, window = null) => ({ ...base, window, status: 'inconcludente', reason });
   if (!token) return unavailable('gsc_auth_unavailable');
   const fetchImpl = gscFetch ?? ((url, options) => fetch(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(30_000) }));
-  let selection;
-  try {
-    selection = await selectGscRecoveryWindows(token, {
-      today: gscCalendarDay(new Date(timestamp)), days: 28, lookbackDays: 56, fetchImpl,
-    });
-  } catch {
-    return unavailable('gsc_window_request_error');
+  let window = frozenWindow;
+  if (!window) {
+    let selection;
+    try {
+      selection = await selectGscRecoveryWindows(token, {
+        today: gscCalendarDay(new Date(timestamp)), days: 28, lookbackDays: 56, fetchImpl,
+      });
+    } catch {
+      return unavailable('gsc_window_request_error');
+    }
+    if (selection.status !== 'measurable' || !selection.complete || !selection.window) {
+      return unavailable('gsc_final_window_incomplete');
+    }
+    window = selection.window;
+    if (saveWindow) await saveWindow(window);
   }
-  if (selection.status !== 'measurable' || !selection.complete || !selection.window) {
-    return unavailable('gsc_final_window_incomplete');
+  if (![window.start, window.end].every(day => typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day)) ||
+      window.start !== shiftGscDay(window.end, -27)) {
+    throw new Error('Finestra mensile non valida.');
   }
-  const window = selection.window;
   let result;
   try {
     result = await fetchGscSearchAnalyticsRows(token, {
@@ -254,6 +267,10 @@ export async function collectMonthlyQueryGaps({ token, createdAt, gscFetch, site
   }
   if (!result.complete) return unavailable('gsc_query_rows_incomplete', window);
   const audit = await auditQueryRows(result.rows, siteOptions);
-  return { ...base, window, status: audit.malformedRows ? 'inconcludente' : 'ok',
-    reason: audit.malformedRows ? 'gsc_query_rows_malformed' : null, returnedRows: result.returnedRows, ...audit };
+  let reason = null;
+  if (audit.malformedRows) reason = 'gsc_query_rows_malformed';
+  else if (audit.attemptedPages > 0 && audit.failedReads === audit.attemptedPages) reason = 'site_reads_unavailable';
+  else if (!audit.attemptedPages && audit.budgetExhaustedPages) reason = 'site_reads_budget_exhausted';
+  return { ...base, window, status: reason ? 'inconcludente' : 'ok', reason,
+    returnedRows: result.returnedRows, ...audit };
 }

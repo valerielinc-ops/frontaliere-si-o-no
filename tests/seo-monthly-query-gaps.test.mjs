@@ -1,10 +1,15 @@
 import assert from 'node:assert/strict';
-import { chmod, lstat, mkdtemp, readFile, readdir, rm, symlink } from 'node:fs/promises';
+import { execFile, spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import { setTimeout as delay } from 'node:timers/promises';
+import { chmod, mkdir, lstat, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { auditQueryRows, collectMonthlyQueryGaps, extractCentralText, groupQueryRows } from '../scripts/lib/seo-monthly-query-gaps.mjs';
-import { formatMonthlyComment, publishMonthlySummary, runMonthly } from '../scripts/seo-monthly-query-gaps.mjs';
+import { formatMonthlyComment, nominalMonthlyDate, publishMonthlySummary, runMonthly } from '../scripts/seo-monthly-query-gaps.mjs';
 import { GSC_QUERY_ROW_LIMIT } from '../scripts/lib/gsc-recovery-source.mjs';
 import { gscCalendarDay, shiftGscDay } from '../scripts/lib/gsc-final-window.mjs';
 
@@ -166,7 +171,7 @@ test('keeps detailed canaries private, publishes aggregates only and retries aft
   const sensitive = { url: 'https://example.invalid/PRIVATE-CANARY/', query: 'GSC PRIVATE CANARY',
     excerpt: 'PRIVATE EXCERPT', chat: 'PRIVATE CHAT' };
   const report = {
-    month, status: 'ok', window: { start: day, end: day }, returnedRows: 1,
+    month, runCreatedAt: createdAt, status: 'ok', window: { start: day, end: day }, returnedRows: 1,
     thresholdRows: 1, thresholdPages: 1, attemptedPages: 1,
     outcomes: { presente: 0, candidato_assente: 1, inconcludente: 0 }, pages: [sensitive],
   };
@@ -195,16 +200,19 @@ test('keeps detailed canaries private, publishes aggregates only and retries aft
   assert.equal(await runMonthly(input), 'dry');
   assert.equal(posts, 0);
   assert.equal((await lstat(directory)).mode & 0o777, 0o700);
-  await assert.rejects(runMonthly({ ...input, scheduled: true }), /Risposta persa/);
+  assert.equal(await runMonthly({ ...input, scheduled: true }), 'receipt_pending');
   assert.equal(await runMonthly({ ...input, scheduled: true }), 'scheduled');
+  assert.equal(await runMonthly({ ...input, scheduled: true, collect: assert.fail, publish: assert.fail }), 'scheduled');
   assert.equal(reads, 2);
   assert.equal(posts, 1);
   const files = await readdir(directory);
-  assert.equal(files.length, 2);
+  assert.equal(files.length, 3);
+  const receipt = JSON.parse(await readFile(join(directory, `${month}-ricevuta.json`), 'utf8'));
+  assert.deepEqual(receipt, { month, timestamp: createdAt, commentId: '123' });
   for (const name of files) {
     const path = join(directory, name);
     assert.equal((await lstat(path)).mode & 0o777, 0o600);
-    assert.deepEqual(JSON.parse(await readFile(path, 'utf8')).pages, [sensitive]);
+    if (!name.endsWith('-ricevuta.json')) assert.deepEqual(JSON.parse(await readFile(path, 'utf8')).pages, [sensitive]);
   }
 
   const alias = join(base, 'alias');
@@ -228,4 +236,117 @@ test('an inconclusive scheduled report never occupies the monthly delivery slot'
   const files = await readdir(join(base, 'private'));
   assert.equal(files.length, 1);
   assert.match(files[0], /-diagnosi-/);
+});
+
+test('automatic attempts use the nominal 25th and preserve the first final window after a query failure', async t => {
+  const base = await mkdtemp(join(tmpdir(), 'seo-monthly-window-test-'));
+  t.after(() => rm(base, { recursive: true, force: true }));
+  const directory = join(base, 'private');
+  const days = [25, 26, 27, 28].map(day => '2026-12-' + day);
+  const nominal = nominalMonthlyDate(days[0]);
+  assert.deepEqual(days.map(nominalMonthlyDate), Array(4).fill(nominal));
+  assert.throws(() => nominalMonthlyDate('2026-12-29'));
+  const plist = await readFile(new URL('../scripts/seo-monthly-query-gaps.launchd.plist', import.meta.url), 'utf8');
+  assert.deepEqual([...plist.matchAll(/<key>Day<\/key><integer>(\d+)<\/integer>/g)].map(match => +match[1]), [25, 26, 27, 28]);
+  let dateProbes = 0;
+  let queryRequests = 0;
+  const fixture = gscFixture(nominal, request => {
+    queryRequests += 1;
+    if (queryRequests === 1) throw new Error('Request failed');
+    assert.equal(request.endDate, '2026-12-24');
+    return [];
+  });
+  const collect = (createdAt, options) => collectMonthlyQueryGaps({
+    token: 'fixture', createdAt, ...options,
+    gscFetch: async (url, options) => {
+      if (JSON.parse(options.body).dimensions[0] === 'date') dateProbes += 1;
+      return fixture(url, options);
+    },
+    siteOptions: { fetchImpl: assert.fail },
+  });
+  const attempt = day => runMonthly({
+    directory, createdAt: nominalMonthlyDate(day), collect, scheduled: true,
+    publish: async report => { assert.equal(report.month, '2026-12'); return '42'; },
+  });
+  assert.equal(await attempt(days[0]), 'incomplete');
+  assert.ok(!(await readdir(directory)).includes('2026-12.json'));
+  assert.equal(await attempt(days[1]), 'scheduled');
+  assert.equal(await attempt(days[2]), 'scheduled');
+  assert.equal(dateProbes, 2);
+  assert.equal(queryRequests, 2);
+});
+
+test('a total transient crawl failure is retryable while mixed results and no eligible URLs can finish', async t => {
+  const base = await mkdtemp(join(tmpdir(), 'seo-monthly-crawl-test-'));
+  t.after(() => rm(base, { recursive: true, force: true }));
+  const directory = join(base, 'private');
+  const createdAt = new Date().toISOString();
+  const rows = [row(page, 'salary'), row(other, 'monthly wage')];
+  let attemptTime = 0;
+  async function failedFetch(url) {
+    if (url === page) throw new Error('Network unavailable');
+    return new Response('', { status: 503 });
+  }
+  const siteOptions = { fetchImpl: failedFetch, now: () => attemptTime, pause: async ms => { attemptTime += ms; } };
+  let report;
+  const status = await runMonthly({
+    directory, createdAt, scheduled: true, publish: assert.fail,
+    collect: async (createdAt, options) => {
+      report = await collectMonthlyQueryGaps({ token: 'fixture', createdAt, ...options,
+        gscFetch: gscFixture(createdAt, () => rows), siteOptions });
+      return report;
+    },
+  });
+  assert.equal(status, 'incomplete');
+  assert.equal(report.reason, 'site_reads_unavailable');
+  assert.equal(report.failedReads, 2);
+  assert.equal((await readdir(directory)).filter(name => /^\d{4}-\d{2}\.json$/.test(name)).length, 0);
+  const partial = await collectMonthlyQueryGaps({ token: 'fixture', createdAt,
+    gscFetch: gscFixture(createdAt, () => rows), siteOptions: { ...siteOptions,
+      fetchImpl: url => url === page ? failedFetch(url) : htmlResponse(url) } });
+  assert.equal(partial.status, 'ok');
+  assert.equal(partial.failedReads, 1);
+  assert.equal(partial.reasons.fetch_error, 1);
+
+  const timeout = await collectMonthlyQueryGaps({ token: 'fixture', createdAt,
+    gscFetch: gscFixture(createdAt, () => rows.slice(0, 1)),
+    siteOptions: { budgetMs: 5, fetchImpl: async (_, { signal }) => {
+      await delay(30);
+      assert.equal(signal.aborted, true);
+      throw signal.reason;
+    } },
+  });
+  assert.equal(timeout.reason, 'site_reads_unavailable');
+  assert.equal(timeout.reasons.fetch_timeout, 1);
+
+  const empty = await collectMonthlyQueryGaps({ token: 'fixture', createdAt,
+    gscFetch: gscFixture(createdAt, () => []), siteOptions: { fetchImpl: assert.fail } });
+  assert.equal(empty.status, 'ok');
+  assert.equal(empty.attemptedPages, 0);
+});
+
+test('the local launcher records a sanitized fetch failure and exits 75 on lock contention', async t => {
+  const base = await mkdtemp(join(tmpdir(), 'seo-monthly-launcher-test-'));
+  t.after(() => rm(base, { recursive: true, force: true }));
+  const state = join(base, '.config', 'frontaliere', 'seo-monthly-query-gaps');
+  const scripts = join(base, '.local', 'bin');
+  await mkdir(state, { recursive: true, mode: 0o700 });
+  await mkdir(scripts, { recursive: true });
+  await writeFile(join(scripts, 'git'), "#!/bin/sh\necho 'PRIVATE CANARY' >&2\nexit 4\n", { mode: 0o700 });
+  const shell = fileURLToPath(new URL('../scripts/seo-monthly-query-gaps-local.sh', import.meta.url));
+  const run = () => promisify(execFile)('/bin/bash', [shell, base, '--automatic', '2026-12-26'], { env: { ...process.env, HOME: base } });
+  await assert.rejects(run(), error => error.code === 4 && !error.stdout && !error.stderr);
+  assert.match(await readFile(join(state, 'status-scheduled.txt'), 'utf8'), /^retryable_runner \d{4}-\d{2}-\d{2}T[0-9:]+Z\n$/);
+
+  const lock = spawn('python3', ['-u', '-c', "import fcntl,sys; f=open(sys.argv[1]); fcntl.flock(f,fcntl.LOCK_EX); print('locked'); sys.stdin.read()", join(state, '.lock')]);
+  const closed = once(lock, 'close');
+  try {
+    const ready = await Promise.race([once(lock.stdout, 'data'), closed]);
+    assert.match(String(ready[0]), /locked/);
+    await assert.rejects(run(), error => error.code === 75 && !error.stdout && !error.stderr);
+    assert.match(await readFile(join(state, 'lock-status.txt'), 'utf8'), /^lock_busy \d{4}-\d{2}-\d{2}T[0-9:]+Z\n$/);
+  } finally {
+    lock.stdin.end();
+    await closed;
+  }
 });

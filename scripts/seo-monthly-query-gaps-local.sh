@@ -8,8 +8,19 @@ exec >/dev/null 2>&1
 
 workspace=${1:?workspace assoluto}
 mode=${2:---dry-run}
-created_at=${3:-$(date -u '+%Y-%m-%dT%H:%M:%SZ')}
-[[ "$workspace" == /* && ( "$mode" == --dry-run || "$mode" == --scheduled ) ]]
+[[ "$workspace" == /* ]]
+case "$mode" in
+  --automatic)
+    created_at=${3:-$(date '+%Y-%m-%d')}
+    [[ "$created_at" =~ ^[0-9]{4}-(0[1-9]|1[0-2])-2[5-8]$ ]] || exit 0
+    ;;
+  --dry-run|--scheduled)
+    created_at=${3:-$(date -u '+%Y-%m-%dT%H:%M:%SZ')}
+    [[ "$created_at" =~ ^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{3})?Z)?$ ]]
+    ;;
+  *) exit 1 ;;
+esac
+month=${created_at:0:7}
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 state="$HOME/.config/frontaliere/seo-monthly-query-gaps"
 if [[ ${4:-} != --locked ]]; then
@@ -18,6 +29,8 @@ import fcntl
 import os
 import stat
 import sys
+import tempfile
+import time
 
 directory, runner, workspace, mode, created_at = sys.argv[1:]
 try:
@@ -34,17 +47,40 @@ if not stat.S_ISREG(metadata.st_mode) or metadata.st_uid != os.getuid() or stat.
 try:
     fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
 except BlockingIOError:
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', dir=directory, delete=False) as note:
+            note.write('lock_busy ' + time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()) + '\n')
+        os.replace(note.name, os.path.join(directory, 'lock-status.txt'))
+    except OSError:
+        pass
     sys.exit(75)
 os.set_inheritable(fd, True)
 os.execv('/bin/bash', ['/bin/bash', runner, workspace, mode, created_at, '--locked'])
 PY
 fi
 
+runtime=''
+finish() {
+  local exit_code=$? status status_file mode_name
+  if [[ -n "$runtime" ]]; then rm -rf -- "$runtime" || true; fi
+  case "$exit_code" in
+    0) status=complete ;;
+    2) status=retryable_collection ;;
+    3) status=receipt_pending ;;
+    *) status=retryable_runner ;;
+  esac
+  mode_name=scheduled
+  if [[ "$mode" == --dry-run ]]; then mode_name=dry; fi
+  status_file="$(mktemp "$state/status.XXXXXXXX")"
+  printf '%s %s\n' "$status" "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "$status_file"
+  mv -f -- "$status_file" "$state/status-$mode_name.txt"
+}
+trap finish EXIT
+
 repo="$workspace/frontaliere-si-o-no"
 git -C "$repo" fetch --no-tags --no-write-fetch-head origin refs/heads/main:refs/seo-monthly/main
 revision="$(git -C "$repo" rev-parse 'refs/seo-monthly/main^{commit}')"
 runtime="$(mktemp -d "$state/runtime.XXXXXXXX")"
-trap 'rm -rf -- "$runtime"' EXIT
 # Export only the runtime dependencies from the merged ref. The shared index and checkout stay untouched.
 git -C "$repo" archive "$revision" scripts/seo-monthly-query-gaps.mjs scripts/lib build-plugins/shared \
   packages/articles/engine/shared data/canton-url-slugs.json data/canton-municipalities.json \
@@ -52,12 +88,16 @@ git -C "$repo" archive "$revision" scripts/seo-monthly-query-gaps.mjs scripts/li
 ln -s "$repo/node_modules" "$runtime/node_modules"
 
 export WORKSPACE="$workspace"
-node "$workspace/bin/rc-loader-closure.mjs" "$workspace/frontaliere-articles/generator/scripts/load-rc-env.mjs" --check
-if ! . "$workspace/bin/rc-env.sh" >/dev/null 2>&1; then
-  exit 1
+# A durable report only needs the GitHub receipt. Remote Config must not gate recovery.
+if [[ "$mode" == --dry-run || ! -e "$state/$month.json" ]]; then
+  node "$workspace/bin/rc-loader-closure.mjs" "$workspace/frontaliere-articles/generator/scripts/load-rc-env.mjs" --check
+  if ! . "$workspace/bin/rc-env.sh" >/dev/null 2>&1; then
+    exit 1
+  fi
 fi
 options=(--directory "$state" --created-at "$created_at")
-if [[ "$mode" == --scheduled ]]; then
+if [[ "$mode" != --dry-run ]]; then
   options+=(--scheduled --gh "$workspace/bin/gh-frontaliere")
 fi
+if [[ "$mode" == --automatic ]]; then options+=(--automatic); fi
 node "$runtime/scripts/seo-monthly-query-gaps.mjs" "${options[@]}"
