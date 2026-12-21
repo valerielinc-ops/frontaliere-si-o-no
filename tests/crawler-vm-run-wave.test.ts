@@ -103,8 +103,14 @@ describe('decisione al boot (avvio, retry, prove a mano)', () => {
     expect(decideWave({ now: at('2026-12-15T21:20:00Z'), current, currentState: state('2026-12-15T21:00:00Z', true), config }).action).toBe('idle');
   });
 
-  it("un'ondata incompleta troppo vecchia non si riprende fuori finestra", () => {
-    expect(decideWave({ now: at('2026-12-16T09:00:00Z'), current, currentState: state('2026-12-15T21:00:00Z', false), config }).action).toBe('idle');
+  it.each([
+    ['2026-12-16T09:00:00Z', '2026-12-15T21:29:33Z', true, 'new'],
+    ['2026-12-16T13:00:00Z', '2026-12-16T09:05:00Z', true, 'idle'],
+    ['2026-12-16T13:00:00Z', '2026-12-16T09:05:00Z', false, 'resume'],
+    ['2026-12-16T07:00:00Z', '2026-12-15T21:00:00Z', false, 'idle'],
+    ['2026-12-16T09:00:00Z', '2026-12-15T23:00:00Z', true, 'idle'],
+  ])('al boot %s con onda del %s (completa=%s) decide %s', (now, createdAt, complete, action) => {
+    expect(decideWave({ now: at(now), current, currentState: state(createdAt, complete), config }).action).toBe(action);
   });
 
   it("gli override manuali aprono un'ondata manuale o riprendono un id esplicito", () => {
@@ -387,7 +393,7 @@ describe('ondata manuale completa e lease occupata', () => {
     };
     const code = await main({
       env: { STATE_DIR: stateDir, HOST_STATE: stateDir, WORK_ROOT: path.join(stateDir, 'work'), HOST_WORK: path.join(stateDir, 'work') },
-      deps: { gcs, docker, fileConfig: { image: IMAGE, mode: 'commit' }, overridesText: JSON.stringify(overrides), sleep: async () => {}, backoffMs: 0, noSignals: true, now: at('2026-12-16T09:00:00Z') },
+      deps: { gcs, docker, fileConfig: { image: IMAGE, mode: 'commit' }, overridesText: JSON.stringify(overrides), sleep: async () => {}, backoffMs: 0, noSignals: true, now: at('2026-12-16T09:05:00Z') },
     });
     const wave = [...objects.entries()].filter(([k]) => /^vm\/waves\/crawler-wave-[a-z0-9]{5}\.json$/u.test(k)).map(([, v]) => JSON.parse(v))[0];
     return { code, objects, wave };
@@ -401,12 +407,11 @@ describe('ondata manuale completa e lease occupata', () => {
     expect(objects.has('vm/current.json')).toBe(false);
   });
 
-  it("registerCurrent:true rende visibile l'ondata manuale a decideWave (current.json)", async () => {
+  it("la manuale delle 09:05 registra current.json e lascia partire quella delle 21:00", async () => {
     const { objects, wave } = await run({ forceNew: true, registerCurrent: true });
     expect(JSON.parse(objects.get('vm/current.json'))).toEqual({ waveId: wave.waveId, createdAt: wave.createdAt });
-    // 12 h dopo l'avvio manuale lo start delle 21:00 non apre una seconda ondata
-    const decision = decideWave({ now: at('2026-12-16T20:30:00Z'), current: { waveId: wave.waveId }, currentState: wave, config });
-    expect(decision.action).toBe('idle');
+    const decision = decideWave({ now: at('2026-12-16T21:00:00Z'), current: { waveId: wave.waveId }, currentState: wave, config });
+    expect(decision.action).toBe('new');
   });
 
   it("un gruppo con lease occupata non fa fallire ne' segnalare: ondata incompleta, gruppo deferred, stats intatte", async () => {
@@ -474,6 +479,7 @@ describe('traccia su GCS di ogni boot (vm/boots/)', () => {
     { overrides: { groups: ['01'] }, reason: 'gruppi-incompleti' },
     { overrides: { groups: ['01', '03'] }, reason: 'gruppi-incompleti' },
     { overrides: { mode: 'shadow' }, reason: 'modo-diverso' },
+    { overrides: { forceNew: true }, reason: 'fuori-finestra' },
   ])('ignora registerCurrent con override $overrides e ne registra il motivo', async ({ overrides, reason }) => {
     const { code, records, puts } = await boot({
       overrides: JSON.stringify({ ...overrides, registerCurrent: true }),
@@ -487,6 +493,7 @@ describe('traccia su GCS di ogni boot (vm/boots/)', () => {
   it('registra una manuale con tutti i gruppi configurati in un ordine diverso e lo stesso modo', async () => {
     const { code, objects, records } = await boot({
       overrides: JSON.stringify({ groups: '2,1,01', mode: 'commit', registerCurrent: true }),
+      now: at('2026-12-16T09:05:00Z'),
       fileConfig: { image: IMAGE, mode: 'commit', groups: ['01', '02'] },
     });
     expect(code).toBe(0);
