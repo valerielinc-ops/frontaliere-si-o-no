@@ -392,6 +392,85 @@ describe('expired slice overflow', () => {
     }
   });
 
+  it('keeps rank-2 route owners when a lower-rank alias has an unresolved canton', () => {
+    const slug = 'role-example-buchs';
+    const agPath = buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, '');
+    const tiPath = buildCanonicalJobDetailPath('it', 'TI', slug).replace(/^\/+|\/+$/g, '');
+    const exact = {
+      id: 'exact-ag-ti-owner',
+      url: 'https://example.test/jobs/exact-ag-ti-owner',
+      slug,
+      slugByLocale: { it: slug },
+      title: 'Exact role in Buchs',
+      location: 'Buchs',
+      canton: 'AG',
+      routeOwners: [{ locale: 'it', slug, path: '/' + tiPath, canton: 'TI' }],
+    };
+    const unresolvedAlias = {
+      id: 'unresolved-historical-owner',
+      url: 'https://example.test/jobs/unresolved-historical-owner',
+      slug: 'other-current-role-buchs',
+      slugByLocale: { it: 'other-current-role-buchs' },
+      previousSlugsByLocale: { it: [slug] },
+      previousSlugCantonByLocale: { it: { [slug]: 'ZZ' } },
+      title: 'Historical role in Buchs',
+      location: 'Buchs',
+      canton: 'SG',
+      routeOwners: [],
+    };
+
+    for (const jobs of [[exact, unresolvedAlias], [unresolvedAlias, exact]]) {
+      const overflow = new ExpiredSliceOverflow<typeof exact>();
+      const owners = new ExpiredArchiveOwnerIndex(new Map<string, typeof exact>(), overflow, (candidate) => candidate === slug);
+      try {
+        owners.add(jobs, 1, () => 1);
+        const routes = owners.pathScopedRoutes(slug);
+        expect(routes.map(({ path }) => path).sort()).toEqual([agPath, tiPath].sort());
+        expect(routes.every(({ job, path }) => job === exact && owners.matchesRoute(exact, path))).toBe(true);
+      } finally { overflow.close(); }
+    }
+  });
+
+  it('keeps same-rank unresolved canton claims fail-closed against exact path owners', () => {
+    const slug = 'role-example-buchs';
+    const agPath = buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, '');
+    const tiPath = buildCanonicalJobDetailPath('it', 'TI', slug).replace(/^\/+|\/+$/g, '');
+    const exact = {
+      id: 'exact-ag-ti-owner',
+      url: 'https://example.test/jobs/exact-ag-ti-owner',
+      slug,
+      slugByLocale: { it: slug },
+      title: 'Exact role in Buchs',
+      location: 'Buchs',
+      canton: 'AG',
+      routeOwners: [{ locale: 'it', slug, path: '/' + tiPath, canton: 'TI' }],
+    };
+    const unresolvedExact = {
+      id: 'unresolved-exact-owner',
+      url: 'https://example.test/jobs/unresolved-exact-owner',
+      slug,
+      slugByLocale: { it: slug },
+      title: 'Unresolved exact role in Buchs',
+      location: 'Buchs',
+      canton: 'ZZ',
+      routeOwners: [],
+    };
+
+    for (const jobs of [[exact, unresolvedExact], [unresolvedExact, exact]]) {
+      const overflow = new ExpiredSliceOverflow<typeof exact>();
+      const owners = new ExpiredArchiveOwnerIndex(new Map<string, typeof exact>(), overflow, (candidate) => candidate === slug);
+      try {
+        owners.add(jobs, 1, () => 1);
+        expect(owners.pathScopedRoutes(slug)).toEqual([]);
+        expect(owners.hasRouteClaim(agPath)).toBe(true);
+        expect(owners.hasRouteClaim(tiPath)).toBe(true);
+        expect(owners.matchesRoute(exact, agPath)).toBe(false);
+        expect(owners.matchesRoute(exact, tiPath)).toBe(false);
+        expect(owners.exactClaimStats()).toEqual({ claims: 2, resolved: 0, payloadMissing: 0, ambiguous: 2, unverified: 0 });
+      } finally { overflow.close(); }
+    }
+  });
+
   it('does not admit a route whose explicit owner canton is unknown', () => {
     const slug = 'role-example-buchs';
     const record = {
