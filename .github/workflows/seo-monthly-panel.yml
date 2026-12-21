@@ -1,0 +1,125 @@
+name: Pannello SEO mensile
+
+on:
+  schedule:
+    - cron: '41 6 8-10 * *'
+  workflow_dispatch:
+    inputs:
+      month:
+        description: 'Mese assestato YYYY-MM per la prova in sola lettura'
+        required: true
+        type: string
+  pull_request:
+    paths:
+      - '.github/workflows/seo-monthly-panel.yml'
+      - 'scripts/seo-monthly-panel.mjs'
+      - 'scripts/chatgpt-fanout.mjs'
+      - 'tests/seo-monthly-panel.test.mjs'
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: seo-monthly-panel-${{ github.event_name == 'schedule' && 'scheduled' || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      created-at: ${{ steps.run-date.outputs.value }}
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/seo-monthly-panel.test.mjs
+      - name: Leggi la data immutabile del giro
+        if: github.event_name == 'schedule'
+        id: run-date
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          date="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
+          [[ "$date" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]]
+          printf 'value=%s\n' "$date" >> "$GITHUB_OUTPUT"
+      - name: Rileva le misure aggregate in sola lettura
+        if: github.event_name != 'pull_request'
+        env:
+          CREATED_AT: ${{ steps.run-date.outputs.value }}
+          PANEL_MONTH: ${{ inputs.month }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            args=(--created-at "$CREATED_AT")
+          else
+            args=(--dry-run --month "$PANEL_MONTH")
+          fi
+          node scripts/seo-monthly-panel.mjs "${args[@]}" --out "$RUNNER_TEMP/seo-monthly-panel.json"
+      - uses: actions/upload-artifact@v7
+        if: github.event_name != 'pull_request'
+        with:
+          name: seo-monthly-panel
+          path: ${{ runner.temp }}/seo-monthly-panel.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+
+  reminder:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Apri o riconcilia il promemoria
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          created_at="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
+          node scripts/seo-monthly-panel.mjs --created-at "$created_at" --remind
+
+  delivery:
+    if: github.event_name == 'schedule'
+    needs: [panel, reminder]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v7
+        with:
+          name: seo-monthly-panel
+          path: ${{ runner.temp }}/seo-monthly-panel-delivery
+      - name: Aggiorna la issue mensile
+        env:
+          CREATED_AT: ${{ needs.panel.outputs.created-at }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/seo-monthly-panel.mjs --created-at "$CREATED_AT" --deliver --report "$RUNNER_TEMP/seo-monthly-panel-delivery/seo-monthly-panel.json"

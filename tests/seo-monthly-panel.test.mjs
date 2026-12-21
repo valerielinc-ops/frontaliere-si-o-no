@@ -1,0 +1,139 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
+import test from 'node:test';
+import { extractPanel, inspectExport, isOwnUrl, PANEL_PROMPTS, readGridObservations, summarizePanel } from '../scripts/chatgpt-fanout.mjs';
+import { collectMonth, issueBody, monthPeriod, scheduledPeriod, syncIssue } from '../scripts/seo-monthly-panel.mjs';
+import { shiftGscDay } from '../scripts/lib/gsc-final-window.mjs';
+
+const period = monthPeriod('2026-12');
+const now = new Date('2027-01-08T06:41:00Z');
+const observed = { citations: [{ url: 'https://example.fr/' }], search_results: [{ url: 'https://cdn.frontaliereticino.ch/' }] };
+
+test('the three triggers and retries share a single complete calendar month', () => {
+  for (const day of ['08', '09', '10']) assert.deepEqual(scheduledPeriod('2027-01-' + day + 'T06:41:00Z'), period);
+  assert.equal(monthPeriod('2028-02').end, '2028-02-29');
+  assert.throws(() => monthPeriod('2026-13'));
+  assert.throws(() => scheduledPeriod('2027-01-11T06:41:00Z'));
+});
+
+test('only exact hosts and real subdomains count, and citations differ from retrieval', () => {
+  assert.equal(isOwnUrl('https://frontaliereticino.ch/'), true);
+  assert.equal(isOwnUrl('https://www.frontaliereticino.ch/'), true);
+  assert.equal(isOwnUrl('https://fakefrontaliereticino.ch/'), false);
+  assert.equal(isOwnUrl('https://frontaliereticino.ch.attacker.example/'), false);
+  assert.equal(inspectExport(JSON.stringify(observed)).status, 'recuperato');
+  assert.equal(inspectExport(JSON.stringify({ citations: [], short_videos: [] })).status, 'osservato_senza_riscontro');
+  assert.equal(inspectExport(JSON.stringify({ citations: null })).status, 'non_osservabile');
+  assert.equal(inspectExport(JSON.stringify([{ file: '01.json', citations: observed.citations }])).status, 'non_osservabile');
+});
+
+test('twenty named exports and sixty human observations produce all 80 cells', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'e5-test-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  await writeFile(join(directory, 'aggregato.json'), '[{"cited":["https://frontaliereticino.ch/"]}]');
+  for (const [id] of PANEL_PROMPTS) {
+    const response = JSON.stringify({ citations: [{ url: 'https://frontaliereticino.ch/' + id + '/' }],
+      short_videos: id === '20' ? ['example'] : [] });
+    const file = id === '20' ? [id + '.sse', 'data: ' + response + '\n\ndata: [DONE]\n'] : [id + '.json', response];
+    await writeFile(join(directory, file[0]), file[1]);
+  }
+  const fanout = await extractPanel(directory);
+  assert.equal(fanout.length, 20);
+  const cells = PANEL_PROMPTS.flatMap(([id, language, prompt]) => ['chatgpt', 'gemini_ai_mode', 'perplexity', 'google_forum_tab'].map(engine =>
+    [id, language, '"' + prompt.replaceAll('"', '""') + '"', engine, engine === 'chatgpt' ? '' : 'n', id === '20' ? 's' : 'n'].join(',')));
+  const griglia = ['n,lingua,prompt,motore,ci_cita(s/n),video_brevi(s/n)', ...cells].join('\n');
+  const totals = summarizePanel(fanout, await readGridObservations(griglia));
+  assert.equal(Object.values(totals).reduce((sum, m) => sum + m.osservati, 0), 80);
+  assert.equal(totals.chatgpt.citati, 20);
+  assert.equal(totals.chatgpt.videoBreviPresenti, 1);
+  await writeFile(join(directory, '02.json'), JSON.stringify(JSON.parse(await readFile(join(directory, '01.json'), 'utf8')), null, 2));
+  await writeFile(join(directory, '19.sse'), 'data: {}');
+  await rm(join(directory, '03.json'));
+  const partial = await extractPanel(directory);
+  assert.equal(partial[1].reason, 'export_duplicato');
+  assert.equal(partial[2].status, 'input_assente');
+  assert.equal(partial[18].reason, 'due_export_per_id');
+  assert.equal(summarizePanel(partial).chatgpt.osservati, 17);
+});
+
+const rows = [];
+for (let day = period.start; day <= period.end; day = shiftGscDay(day, 1)) rows.push({ keys: [day] });
+const search = async (token, body) => {
+  assert.equal(token, 'fixture-token');
+  assert.equal(body.startDate, period.start);
+  return { complete: true, rows: body.dimensions.length ? rows :
+    [{ clicks: 2, impressions: 30, position: 11, raw: 'PRIVATE_GSC' }] };
+};
+const gaFetch = async (url, options) => {
+  assert.match(url, /properties\/524485296:batchRunReports$/);
+  const { requests } = JSON.parse(options.body);
+  assert.ok(requests.length <= 5);
+  for (const req of requests) assert.deepEqual(req.dateRanges, [{ startDate: period.start, endDate: period.end }]);
+  return { ok: true, json: async () => ({ reports: requests.map(req => ({
+    metricHeaders: [{ name: 'sessions' }], rowCount: 1, rows: [{ metricValues: [{ value: req.dimensionFilter ? '2' : '88' }], raw: 'PRIVATE_GA4' }],
+  })) }) };
+};
+const auth = async () => 'fixture-token';
+
+test('collection exposes only validated aggregate metrics and scopes the calendar and property', async () => {
+  const report = await collectMonth(period, { now, auth, search, gaFetch });
+  assert.equal(report.gsc.status, 'ok');
+  assert.equal(report.ga4.status, 'ok');
+  assert.equal(report.gsc.value.property.clicks, 2);
+  assert.equal(report.ga4.value.total, 88);
+  assert.doesNotMatch(JSON.stringify(report), /PRIVATE|fixture-token/);
+  assert.equal(report.ga4.timezone, 'Europe/Zurich');
+  assert.equal(report.gsc.timezone, 'America/Los_Angeles');
+});
+
+test('missing GSC days and failed GA4 are unavailable, not zero', async () => {
+  const report = await collectMonth(period, { now, auth,
+    search: async () => ({ complete: true, rows: rows.slice(1) }),
+    gaFetch: async () => ({ ok: false }), });
+  assert.equal(report.gsc.status, 'unavailable');
+  assert.equal(report.ga4.status, 'unavailable');
+  assert.doesNotMatch(JSON.stringify(report), /"value"/);
+  assert.equal(summarizePanel([]).chatgpt.osservati, 0);
+});
+
+test('a single dedicated issue survives missing sources, complementary retries and replays', async () => {
+  const issues = [];
+  const gh = {
+    list: async () => issues,
+    create: async (title, body) => issues.push({ number: 10, title, body, user: { login: 'github-actions[bot]' } }),
+    update: async (number, body) => { assert.equal(number, 10); issues[0].body = body; },
+  };
+  assert.equal(await syncIssue(period, null, gh), 'created');
+  assert.equal(await syncIssue(period, null, gh), 'unchanged');
+  assert.equal(issues[0].body.split('\n').filter(line => /^- \d{2} \(/.test(line)).length, 20);
+  assert.match(issues[0].body, /scripts\/chatgpt-fanout\.mjs --dir/);
+  const report = await collectMonth(period, { now, auth, search, gaFetch });
+  const onlyGsc = { ...report, ga4: { status: 'unavailable', timezone: report.ga4.timezone } };
+  const onlyGa4 = { ...report, gsc: { status: 'unavailable', timezone: report.gsc.timezone } };
+  assert.equal(await syncIssue(period, onlyGsc, gh), 'updated');
+  assert.match(issues[0].body, /GA4 non disponibile/);
+  assert.equal(await syncIssue(period, onlyGa4, gh), 'updated');
+  assert.match(issues[0].body, /seo-e5:complete/);
+  assert.equal(await syncIssue(period, onlyGsc, gh), 'complete');
+  assert.equal(issues.length, 1);
+  assert.throws(() => issueBody(period, { ...report, month: '2026-11' }));
+  assert.doesNotMatch(issues[0].body, /PRIVATE|fixture-token/);
+});
+
+test('manual dry can run without credentials and cannot enter scheduled write mode', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'e5-dry-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const out = join(directory, 'report.json');
+  const env = { PATH: directory, GITHUB_EVENT_NAME: 'workflow_dispatch',
+    GITHUB_REPOSITORY: 'valerielinc-ops/frontaliere-si-o-no' };
+  const run = (...args) => execFileSync(process.execPath, ['scripts/seo-monthly-panel.mjs', ...args], { env, stdio: 'pipe' });
+  run('--dry-run', '--month', period.month, '--out', out);
+  const report = JSON.parse(await readFile(out, 'utf8'));
+  assert.equal(report.gsc.status, 'unavailable');
+  assert.equal(report.ga4.status, 'unavailable');
+  assert.throws(() => run('--dry-run', '--month', period.month, '--remind'));
+  assert.throws(() => run('--created-at', now.toISOString(), '--deliver', '--report', out));
+});
