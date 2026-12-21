@@ -43,7 +43,7 @@ import {
 } from './lib/prospector/candidate-store.mjs';
 import { reconcileEmployerRegistry, scheduleEmployerTraceRetry, shareEmployerResolver } from './lib/prospector/employer-registry.mjs';
 import { enrichRegisteredEmployers } from './lib/prospector/sources/registered-employers.mjs';
-import { resolveDomain } from './lib/prospector/domain-resolve.mjs';
+import { resolveDomain, withOvertureObservation } from './lib/prospector/domain-resolve.mjs';
 import { loadRegistry, saveRegistry, observePlatform } from './lib/prospector/platform-registry.mjs';
 import { registrableDomain } from './lib/prospector/registrable.mjs';
 import { loadCoverage } from './lib/prospector/coverage.mjs';
@@ -135,31 +135,42 @@ if (!dryRun && !onlyKey && !onlySource) {
   appendLedger({ eventType: 'employer_registration_prepass', at: new Date().toISOString(), ...counts });
 }
 const employerRegistry = reconcileEmployerRegistry(store, registry.platforms);
-const employerResolve = shareEmployerResolver(employerRegistry, resolveDomain, {
-  manual: Boolean(onlyKey),
-  queryScope: exactResolverScope,
-  observe: ({ exactQuery, ...event }) => appendLedger({
-    ...event, eventType: exactQuery ? 'employer_query' : 'employer_resolution', at: new Date().toISOString(),
-  }),
-});
-
 // A bounded prepass uses the EXPAND probe and the existing TRACE batch.
 const tenantPrepass = planApplicationTenantPrepass(queue, Object.values(store.candidates), registry, employerRegistry);
 const coverage = tenantPrepass.selected.size ? loadCoverage() : null;
 const observeTrace = createAttemptObserver('trace', appendLedger, { dryRun });
-const results = await mapPool(queue, CONCURRENCY, (c) => observeTrace(() => traceWithApplicationTenant(c, {
-  resolveDomain: (input, options) => employerResolve(c, input, options),
-  applicationTenant: tenantPrepass.selected.get(c.key)?.tenant,
-  inheritedApplicationTenant: tenantPrepass.selected.get(c.key)?.inherited,
-  registry,
-  coverage,
-  googlePlaces: {
-    apiKey: process.env.GOOGLE_MAPS_API_KEY,
-    budget: googlePlacesBudget,
+const { result: results, metrics: overtureMetrics } = await withOvertureObservation(
+  process.env.PROSPECTOR_OVERTURE_INDEX_PATH,
+  async (observeOverture) => {
+    const resolve = observeOverture
+      ? (employer, options) => resolveDomain(employer, { ...options, observeOverture })
+      : resolveDomain;
+    const employerResolve = shareEmployerResolver(employerRegistry, resolve, {
+      manual: Boolean(onlyKey),
+      queryScope: exactResolverScope,
+      observe: ({ exactQuery, ...event }) => appendLedger({
+        ...event, eventType: exactQuery ? 'employer_query' : 'employer_resolution', at: new Date().toISOString(),
+      }),
+    });
+    return mapPool(queue, CONCURRENCY, (c) => observeTrace(() => traceWithApplicationTenant(c, {
+      resolveDomain: (input, options) => employerResolve(c, observeOverture ? { ...input, country: c.country } : input, options),
+      applicationTenant: tenantPrepass.selected.get(c.key)?.tenant,
+      inheritedApplicationTenant: tenantPrepass.selected.get(c.key)?.inherited,
+      registry,
+      coverage,
+      googlePlaces: {
+        apiKey: process.env.GOOGLE_MAPS_API_KEY,
+        budget: googlePlacesBudget,
+      },
+      knownDomainOwners,
+      applyDomainHints: applicationDomainHints(c, applicationHostOwners, registry),
+    }), traceAttemptOutcome));
   },
-  knownDomainOwners,
-  applyDomainHints: applicationDomainHints(c, applicationHostOwners, registry),
-}), traceAttemptOutcome));
+);
+if (overtureMetrics) {
+  console.log(`Indice Overture TRACE: ${JSON.stringify(overtureMetrics)}`);
+  if (!dryRun) appendLedger({ eventType: 'overture_trace', at: new Date().toISOString(), ...overtureMetrics });
+}
 
 let traced = 0;
 let applicationDomainsVerified = 0;
