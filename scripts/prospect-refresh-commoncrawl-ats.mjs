@@ -15,8 +15,8 @@ async function inspectFooter(file, signal) {
   const sql = `
     SET autoinstall_known_extensions = false;
     SET autoload_known_extensions = false;
-    SET enable_external_access = false;
     SET allowed_paths = [${path}];
+    SET enable_external_access = false;
     WITH schema_columns AS (
       SELECT name, type, duckdb_type
       FROM parquet_schema(${path}) WHERE type IS NOT NULL
@@ -44,12 +44,20 @@ async function inspectFooter(file, signal) {
     child.stdin.on('error', () => reject(new Error('DuckDB ha chiuso lo standard input')));
     child.stdin.end(sql);
   });
-  const [{ schema, groups }] = JSON.parse(stdout);
-  return summarizeRowGroups(schema, groups);
+  let rows;
+  try {
+    rows = JSON.parse(stdout);
+  } catch {
+    throw new Error('DuckDB ha restituito metadati non validi');
+  }
+  if (!Array.isArray(rows) || rows.length !== 1 || !Array.isArray(rows[0]?.schema)) {
+    throw new Error('Risultato metadati DuckDB incompatibile');
+  }
+  return summarizeRowGroups(rows[0].schema, rows[0].groups);
 }
 
 async function main() {
-  if (process.argv.slice(2).join(' ') !== '--dry-run') {
+  if (process.argv.length !== 3 || process.argv[2] !== '--dry-run') {
     throw new Error('Uso: node scripts/prospect-refresh-commoncrawl-ats.mjs --dry-run');
   }
   const started = performance.now();

@@ -27,7 +27,8 @@ describe('Common Crawl ATS metadata', () => {
 
   it('selects exactly one shard from each of the two actual manifest responses', async () => {
     const fetched: string[] = [];
-    const selected = await selectCommonCrawlShards(AbortSignal.timeout(5000), async (url: string) => {
+    const selected = await selectCommonCrawlShards(AbortSignal.timeout(5000), async (resource: string | URL | Request) => {
+      const url = String(resource);
       fetched.push(url);
       if (url.endsWith('/collinfo.json')) return new Response(JSON.stringify(catalog));
       const crawl = url.includes(recent) ? recent : prior;
@@ -52,12 +53,11 @@ describe('Common Crawl ATS metadata', () => {
   const file = Buffer.concat([header, payload, metadata, trailer]);
   const urls = [{ url: 'https://example.test/first' }, { url: 'https://example.test/second' }];
   const ranges = ['bytes=0-3', 'bytes=73-80', 'bytes=68-72'];
-  const signal = AbortSignal.timeout;
   function rangeFixture(mode: 'ok' | 'wrong-total' | 'truncated' = 'ok') {
     const calls: string[] = [];
-    const fetcher = async (_url: string, request: RequestInit) => {
-      if (request.method === 'HEAD') return new Response(null, { headers: { 'content-length': String(file.length) } });
-      const range = new Headers(request.headers).get('range') ?? '';
+    const fetcher = async (_url: string | URL | Request, request?: RequestInit) => {
+      if (request?.method === 'HEAD') return new Response(null, { headers: { 'content-length': String(file.length) } });
+      const range = new Headers(request?.headers).get('range') ?? '';
       calls.push(range);
       if (!ranges.includes(range)) throw new Error('fixture received request for a data page');
       const [start, end] = range.slice(6).split('-').map(Number);
@@ -79,7 +79,7 @@ describe('Common Crawl ATS metadata', () => {
       expect(bytes).toEqual(Buffer.concat([header, metadata, trailer]));
       return {};
     };
-    const result = await readParquetMetadata(urls, { signal: signal(5000), fetcher, inspect, limit: 34 });
+    const result = await readParquetMetadata(urls, { signal: AbortSignal.timeout(5000), fetcher, inspect, limit: 34 });
     expect(calls).toEqual([...ranges, ...ranges]);
     expect(result.metadataRange).toEqual({ requestedBytes: 34, requests: 8 });
     expect(result.observedDataRangeBytes).toBe(0);
@@ -87,14 +87,14 @@ describe('Common Crawl ATS metadata', () => {
 
   it('stops at the cumulative metadata limit before getting the second footer', async () => {
     const { fetcher, calls } = rangeFixture();
-    await expect(readParquetMetadata(urls, { signal: signal(5000), fetcher, limit: 33, inspect: async () => ({}) }))
+    await expect(readParquetMetadata(urls, { signal: AbortSignal.timeout(5000), fetcher, limit: 33, inspect: async () => ({}) }))
       .rejects.toThrow('oltre budget');
     expect(calls).toEqual([...ranges, ...ranges.slice(0, 2)]);
   });
 
   it.each(['wrong-total', 'truncated'] as const)('rejects an incomplete Range response (%s)', async (mode) => {
     const { fetcher } = rangeFixture(mode);
-    await expect(readParquetMetadata(urls, { signal: signal(5000), fetcher, inspect: async () => ({}) }))
+    await expect(readParquetMetadata(urls, { signal: AbortSignal.timeout(5000), fetcher, inspect: async () => ({}) }))
       .rejects.toThrow('Range');
   });
 
