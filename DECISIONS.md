@@ -2,10 +2,12 @@
 
 |Data|Decisione|Fonte|
 |---|---|---|
+| 2026-11-11 | Candidature assistite (supera #18085): nazionalità dal CV (liceo, più segnali); casellario ed esecuzioni senza risposta all'upload: «no»; concierge accettato dopo 12 h, posto liberato se il datore ritira; nessun rimborso dopo l'avvio (Termini 6.5) | istruzione diretta, 11-11 |
+| 2026-11-10 | Candidature assistite: ripristinata la decisione originale del 09-11 (le domande stabili le risponde la piattaforma, regole in `functions/src/assistedApplicationPlatformDefaults.js`; permesso, passaporto e nazionalità all'upload); supera la riga 09-11 riscritta da #17844 senza istruzione | istruzione diretta, sessione 10-11 |
 | 2026-10-05 | Traduzioni lavori: Codex Luna Max di riserva se falliscono le chiavi, tetto per run (H7); copie sorgente marcate tenute (I2) | 05-10 |
 | 2026-09-23 | Per ogni uso AI, inclusi workflow remoti, usare Codex Luna Max (secret: vedi riga 2026-09-24) | istruzione diretta, sessione 23-09 |
 | 2026-10-05 | Item bloccato solo dalla guardia locale: done con CI required verde (I4); prezzi eventi senza fonte nascosti (H5); dato senza fonte ammessa: chiuso non ottenibile (#8705) | 05-10 |
-| 2026-12-21 | Video social: voce OpenAI cedar naturale, massimo 135 parole; etichetta IA disattivabile con SOCIAL_AI_LABEL_MODE, obbligatoria nel video con Supertonic; Facebook Reels, LinkedIn personale, Threads e YouTube; lettura TikTok Studio dal robot; taglio lungo domenicale 80–88 s; keyword dalla prima query GSC | istruzione diretta, 21-12 |
+| 2026-12-21 | Video social: Cedar OpenAI naturale, ≤135 parole; etichetta IA off via SOCIAL_AI_LABEL_MODE (riga Supertonic obbligatoria); Reels FB, LinkedIn personale, Threads, Shorts; robot legge TikTok Studio; domenica 80–88 s; keyword prima query GSC | istruzione diretta, 21-12 |
 | 2026-11-12 | Candidature: passaporto CH/UE-AELS/altro da nazionalità; upload prevale, ignoto resta. Riuso solo per domanda/semantica compatibile. `match` esperienza non è requisito portale; Big Four da cronologia CV verificata; se no `unknown`, non blocca se non richiesto | owner, 12-11 |
 | 2026-11-12|email:app>Auth>customer>alias;∅|owner|
 | 2026-11-10 | Candidature assistite, permesso e idoneità: nessun permesso dichiarato, città del CV in IT o paese confinante e impiego svizzero attuale o finito da ≤12 mesi → permesso G dedotto; il dichiarato vince. Idoneità/interesse per la funzione: sempre sì (mai sanitaria o legale) | istruzione diretta, 10-11 (LIS) |
@@ -39,7 +41,6 @@
 | 2026-08-12 | Re-permission consensi: NON si fa, per ora | #5681 (commento 12-08) |
 | 2026-08-13 | Avvisi di lavoro: cadenza a decadenza + soffitto 7 giorni; non spegnere in blocco | #5705 (commento 13-08 07:12) |
 | 2026-08-20 | Eccezione delimitata: i gate sul corpus RIASSEMBLATO misurano il tasso, non la perfezione storica | AGENTS.md #1 |
-| 2026-08-24 | **Uso dei secret dal ciclo autonomo: AUTORIZZATO in modo permanente.** Non va più chiesto caso per caso. `blocked-secrets` non è un limite di capacità: è un verdetto da usare solo quando la variabile è davvero vuota, e allora è un difetto della mappa `RC_TO_ENV` | istruzione diretta, sessione 24-08 |
 | 2026-08-24 | **«Sempre umano» RIMOSSA in blocco**: LPD, denaro, invii massivi, ritiro editoriale, espansione di scope, infrastruttura irreversibile non richiedono più un'approvazione prima di procedere. Resta il gate `## LGTM` del reviewer su ogni PR | istruzione diretta, sessione 24-08 |
 | 2026-08-24 | #6280 (candidatura assistita 0,99€, A/B 60/40): **SÌ, procedi** | istruzione diretta, sessione 24-08 |
 | 2026-08-24 | #4854 (verticale aste targhe cantonali): **SÌ, procedi** | istruzione diretta, sessione 24-08 |
