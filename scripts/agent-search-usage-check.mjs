@@ -36,7 +36,7 @@ const WORKFLOW = 'Agent Search Usage Check';
 const COMMAND = 'source bin/rc-env.sh && node frontaliere-si-o-no/scripts/agent-search-usage-check.mjs --dry-run';
 
 export const USAGE_QUERY = `
-query AgentSearchUsage($accountTag: string!, $scriptName: string!, $start: Time!, $end: Time!) {
+query AgentSearchUsage($accountTag: String!, $scriptName: String!, $start: Time!, $end: Time!) {
   viewer {
     accounts(filter: { accountTag: $accountTag }) {
       workersInvocationsAdaptive(
