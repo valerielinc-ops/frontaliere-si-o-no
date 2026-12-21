@@ -28,6 +28,9 @@ export const GOOGLE_PLACES_SHARED_OPERATIONAL_LIMIT =
 
 export const GOOGLE_PLACES_STOP_STATUSES = Object.freeze(new Set([401, 403, 429]));
 
+const billingMonthFormat = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit',
+});
 const MONTH_RE = /^\d{4}-(?:0[1-9]|1[0-2])$/u;
 
 export function validGooglePlacesMonth(value) {
@@ -37,7 +40,10 @@ export function validGooglePlacesMonth(value) {
 export function googlePlacesMonthKey(value) {
   const date = new Date(value);
   if (!Number.isFinite(date.getTime())) throw new Error(`Invalid Google Places checkedAt: ${value}`);
-  return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}`;
+  const parts = billingMonthFormat.formatToParts(date);
+  const year = parts.find(part => part.type === 'year').value;
+  const month = parts.find(part => part.type === 'month').value;
+  return `${year}-${month}`;
 }
 
 /**
@@ -69,6 +75,7 @@ export function assertGooglePlacesMonthlyLimit(value, maximum, label = 'googlePl
 export function googlePlacesProviderUsage(previous, checkedAt, maximum) {
   const month = googlePlacesMonthKey(checkedAt);
   const previousUsage = previous?.providerUsage;
+  if (validGooglePlacesMonth(previousUsage?.month) && previousUsage.month > month) return previousUsage;
   const previousRequests = previousUsage?.month === month
     ? Number(previousUsage?.googlePlaces?.requests)
     : 0;
@@ -113,6 +120,7 @@ function readPersistentLedger(file, month, maximum) {
     || (parsed.month === month && (!Number.isInteger(requests) || requests < 0 || requests > maximum))) {
     return { month, requests: maximum, malformed: true };
   }
+  if (parsed.month > month) return { month, requests: maximum, malformed: false, future: true };
   return { month, requests, malformed: false };
 }
 
@@ -142,6 +150,7 @@ export function createPersistentGooglePlacesBudget({
   checkedAt = new Date().toISOString(),
   monthlyLimit,
   enabled = true,
+  now = Date.now,
 } = {}) {
   if (!Number.isInteger(monthlyLimit) || monthlyLimit <= 0) {
     throw new Error('Google Places monthlyLimit must be a positive integer');
@@ -149,6 +158,7 @@ export function createPersistentGooglePlacesBudget({
   const month = googlePlacesMonthKey(checkedAt);
   const state = readPersistentLedger(file, month, monthlyLimit);
   let stoppedStatus = null;
+  let crossedBillingMonth = false;
 
   const budget = {
     get month() { return state.month; },
@@ -158,10 +168,14 @@ export function createPersistentGooglePlacesBudget({
     get malformed() { return state.malformed; },
     get exhausted() { return state.requests >= monthlyLimit; },
     reserve() {
-      if (!enabled || stoppedStatus || state.malformed || state.requests >= monthlyLimit) return false;
+      if (!enabled || stoppedStatus || state.malformed || state.future
+        || crossedBillingMonth || state.requests >= monthlyLimit) return false;
+      crossedBillingMonth = googlePlacesMonthKey(now()) !== month;
+      if (crossedBillingMonth) return false;
       state.requests += 1;
       writePersistentLedger(file, state);
-      return true;
+      crossedBillingMonth = googlePlacesMonthKey(now()) !== month;
+      return !crossedBillingMonth;
     },
     stop(status) {
       const normalized = googlePlacesStatus(status);
@@ -176,6 +190,8 @@ export function createPersistentGooglePlacesBudget({
     reason() {
       if (!enabled) return 'disabled';
       if (state.malformed) return 'malformed_ledger';
+      if (state.future) return 'future_ledger';
+      if (crossedBillingMonth) return 'billing_boundary';
       if (stoppedStatus) return `http_${stoppedStatus}`;
       if (state.requests >= monthlyLimit) return 'budget_exhausted';
       return null;
