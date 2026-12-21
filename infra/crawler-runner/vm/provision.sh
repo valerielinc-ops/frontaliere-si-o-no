@@ -53,7 +53,7 @@ fi
 gcloud compute instances add-iam-policy-binding $VM --zone=$Z --project=$P \
   --member="serviceAccount:$STARTER_SA" --role="projects/$P/roles/$ROLE" >/dev/null
 
-# 4. Scheduler (IN PAUSA): `start` (21:00 UTC) accende la VM, `retry` (01:00 UTC) la riaccende se l'ondata e' incompleta
+# 4. Scheduler (IN PAUSA): `start` (09:00 e 21:00 UTC) accende la VM, `retry` (01:00 e 13:00 UTC) la riaccende se l'ondata e' incompleta
 #    (spot interrotto). Il retry e' innocuo a ondata completa: la VM parte, lo vede e si spegne.
 #    Gli orari stanno in UN solo file, schedule.json: lo legge anche il piano dei Mac residenziali
 #    (scripts/lib/workday-wave-store.mjs) per sapere a che ora parte la prossima ondata.

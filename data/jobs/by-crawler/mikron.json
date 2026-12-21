@@ -1,7 +1,7 @@
 {
   "crawlerKey": "mikron",
-  "assembledAt": "2026-12-18T23:01:08.410Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-20T23:19:44.923Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "url": "https://www.mikron.com/en/service-technician-mfd",
@@ -39,7 +39,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T22:59:36.798Z",
+      "crawledAt": "2026-12-20T23:18:06.190Z",
       "source": "mikron-html-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -48,6 +48,9 @@
         "canton": "TI",
         "location": "Agno"
       },
+      "previousSlugs": [
+        "service-technician-m-f-d-mikron"
+      ],
       "previousSlugsByLocale": {
         "de": [
           "service-technician-m-f-d-mikron"
@@ -56,14 +59,11 @@
           "service-technician-m-f-d-mikron"
         ]
       },
-      "previousSlugs": [
-        "service-technician-m-f-d-mikron"
-      ],
       "firstSeenAt": "2026-12-15T10:56:35.499Z",
       "addressLocality": "Agno",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:59:36.798Z",
+      "validThrough": "2027-03-15T23:18:06.190Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -112,7 +112,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T22:59:37.749Z",
+      "crawledAt": "2026-12-20T23:18:07.089Z",
       "source": "mikron-html-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -134,7 +134,7 @@
       "addressLocality": "Boudry",
       "addressRegion": "NE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T22:59:37.749Z",
+      "validThrough": "2027-02-23T23:18:07.089Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 63000,
       "salaryMax": 107500,
@@ -187,7 +187,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T22:59:41.414Z",
+      "crawledAt": "2026-12-20T23:18:10.799Z",
       "source": "mikron-html-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -208,7 +208,7 @@
       "addressLocality": "Boudry",
       "addressRegion": "NE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T22:59:41.414Z",
+      "validThrough": "2027-02-18T23:18:10.799Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 97000,
       "salaryMax": 165000,
@@ -256,7 +256,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T22:59:42.289Z",
+      "crawledAt": "2026-12-20T23:18:11.710Z",
       "source": "mikron-html-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -270,7 +270,7 @@
       "addressLocality": "Boudry",
       "addressRegion": "NE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T22:59:42.289Z",
+      "validThrough": "2027-02-16T23:18:11.710Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -323,7 +323,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T22:59:44.078Z",
+      "crawledAt": "2026-12-20T23:18:13.653Z",
       "source": "mikron-html-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -336,7 +336,7 @@
       "addressLocality": "Agno",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T22:59:44.078Z",
+      "validThrough": "2027-01-27T23:18:13.653Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 51500,
       "salaryMax": 88000,
@@ -389,7 +389,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T22:59:44.935Z",
+      "crawledAt": "2026-12-20T23:18:14.584Z",
       "source": "mikron-html-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -402,7 +402,7 @@
       "addressLocality": "Agno",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T22:59:44.935Z",
+      "validThrough": "2027-01-19T23:18:14.584Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 58000,
       "salaryMax": 88000,

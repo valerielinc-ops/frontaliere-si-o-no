@@ -96,6 +96,11 @@ import { isHeldFromPublication } from '../scripts/lib/translation-publication-ho
 import { intFromEnv } from '../scripts/lib/int-from-env.mjs';
 import { buildOrphanQueryAliases } from '../scripts/lib/orphan-query-aliases.mjs';
 import {
+  isActiveJobDetailLocaleRouteOwner,
+  selectActiveJobDetailInventoryWithRouteOwners,
+} from './shared/activeJobDetailInventory.mjs';
+import { resolveJobCanton } from './shared/cantonSection';
+import {
   resolveNursingOrphanQueryTarget,
   type NursingOrphanQueryTarget,
 } from './nursingLandingsData';
@@ -178,22 +183,39 @@ export function renderOrphanLandingHubHreflang(
   return lines.join('\n');
 }
 
-/** Load and merge all jobs from main jobs.json + per-crawler slices. */
-function loadAllJobs(rootDir: string): OrphanCountableJob[] {
+/**
+ * Select active-detail winners before locale-specific matching or page facts.
+ * Route ownership is built from the complete national input, then each locale
+ * receives only its canonical `(canton, locale, slug)` owner.
+ */
+export function selectOrphanLandingInventoryByLocale(
+  jobs: readonly OrphanCountableJob[],
+): Map<OrphanLandingLocale, OrphanCountableJob[]> {
+  const resolveCanton = (job: OrphanCountableJob): string => resolveJobCanton({
+    canton: job.canton,
+    location: job.location,
+  });
+  const { jobs: activeWinners, routeOwners } =
+    selectActiveJobDetailInventoryWithRouteOwners(jobs, resolveCanton);
+  return new Map(ORPHAN_LANDING_LOCALES.map((locale) => [
+    locale,
+    activeWinners.filter((job) => (
+      isActiveJobDetailLocaleRouteOwner(job, locale, resolveCanton, routeOwners)
+    )),
+  ]));
+}
+
+/** Load, merge, and select all jobs from jobs.json + per-crawler slices. */
+export function loadAllJobs(rootDir: string): Map<OrphanLandingLocale, OrphanCountableJob[]> {
   const dataDir = path.join(rootDir, 'data');
   const out: OrphanCountableJob[] = [];
-  const seen = new Set<string>();
 
   const mainPath = path.join(dataDir, 'jobs.json');
   if (fs.existsSync(mainPath)) {
     try {
       for (const value of iterateJsonArrayFile(mainPath)) {
         const j = value as OrphanCountableJob;
-        const key = String(j?.slug || (j as { id?: string })?.id || '');
-        if (key && !seen.has(key)) {
-          seen.add(key);
-          out.push(j);
-        }
+        out.push(j);
       }
     } catch (err) {
       // Fail closed: 0 jobs would emit no per-canton orphan landings and look healthy.
@@ -213,11 +235,7 @@ function loadAllJobs(rootDir: string): OrphanCountableJob[] {
           // Held out of publication for translation (agency admission
           // threshold): not on the site, so not in its counts either.
           if (isHeldFromPublication(j)) continue;
-          const key = String(j?.slug || (j as { id?: string })?.id || '');
-          if (key && !seen.has(key)) {
-            seen.add(key);
-            out.push(j);
-          }
+          out.push(j);
         }
       } catch (err) {
         throw new DatasetReadError('orphan-query-landings', path.join(sliceDir, file), err);
@@ -225,7 +243,7 @@ function loadAllJobs(rootDir: string): OrphanCountableJob[] {
     }
   }
 
-  return out;
+  return selectOrphanLandingInventoryByLocale(out);
 }
 
 /** Pick a role-family editorial block (tech/healthcare/retail/hospitality/office/logistics/generic). */
@@ -955,8 +973,13 @@ export function orphanQueryLandingPlugin(rootDir: string): Plugin {
         throw new Error(`[orphan-query-landings] ${parsed.clusters.length} known URLs exceed the ${maxLandings} safety ceiling; refusing to silently drop published pages`);
       }
 
-      const jobs = loadAllJobs(rootDir);
-      console.log(`\x1b[36m[orphan-query-landings]\x1b[0m loaded ${jobs.length} jobs, ${parsed.clusters.length} clusters (cap ${maxLandings})`);
+      const jobsByLocale = loadAllJobs(rootDir);
+      const activeJobIds = new Set(
+        ORPHAN_LANDING_LOCALES.flatMap((locale) => (
+          jobsByLocale.get(locale)?.map((job) => String(job.id || job.slug || '')) ?? []
+        )),
+      );
+      console.log(`\x1b[36m[orphan-query-landings]\x1b[0m loaded ${activeJobIds.size} live unique jobs, ${parsed.clusters.length} clusters (cap ${maxLandings})`);
       const demand = getTrafficEvidenceFilter(rootDir).gscDemand();
 
       const clusters = parsed.clusters.slice(0, maxLandings);
@@ -1004,7 +1027,8 @@ export function orphanQueryLandingPlugin(rootDir: string): Plugin {
       // emitted → 404 (funnel-critical: SEO). Deriving both from this one
       // helper makes that drift impossible by construction.
       const renderClusterPage = (cluster: OrphanQueryCluster): RenderedPageResult => {
-        const selected = selectOrphanLandingJobs(jobs, cluster, 15, MIN_MATCHING_JOBS);
+        const localeJobs = jobsByLocale.get(cluster.locale) ?? [];
+        const selected = selectOrphanLandingJobs(localeJobs, cluster, 15, MIN_MATCHING_JOBS);
         const demandProtected = demand.active && demand.hasImpressions([
           buildOrphanLandingPath(cluster.locale, cluster.canonicalSlug),
         ]);

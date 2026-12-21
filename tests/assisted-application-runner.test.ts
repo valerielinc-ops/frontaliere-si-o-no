@@ -21,7 +21,7 @@ import { submissionGuard } from '../functions/src/assistedApplicationSubmissionG
 import { evaluateRedFlags, factCheckAcknowledged, isTransientRunError, transition } from '../functions/src/assistedApplicationFlow.js';
 import { createMemoryFirestore as createRawMemoryFirestore } from './helpers/memoryFirestore';
 import { PNG_1X1, pdfPaintsImage } from './helpers/pdfImages';
-import { safeErrorCode, takeFactCheck, writeDraft } from '../scripts/assisted-application/agent.mjs';
+import { applicationRunErrorCode, safeErrorCode, takeFactCheck, writeDraft } from '../scripts/assisted-application/agent.mjs';
 import { permitOptions } from '../functions/src/lib/permitStatus.js';
 
 type JobRoomPrereadContext = Record<string, unknown> & {
@@ -273,6 +273,39 @@ describe('draft mode', () => {
     expect(draft.channel).toMatchObject({ type: 'successfactors', applyUrl: successFactorsUrl, postingUrl, via: 'successfactors' });
     expect(calls).toContain(`GET ${postingUrl}`);
     expect(calls).not.toContain(`GET ${applyUrl}`);
+  });
+
+  it.each(['html', 'pdf'])('uses the verified application route for a posting served as %s', async (format) => {
+    const jobId = 'example-0123456789ab';
+    const pdf = 'https://cdn.example.ch/bando.pdf';
+    const postingUrl = format === 'html' ? 'https://jobs.example.ch/annuncio/' : pdf;
+    const module = 'https://career2.successfactors.eu/careers?career_ns=job_application&company=ExampleP1&career_job_req_id=4723&lang=fr_FR';
+    const detailUrl = `${JOB_DETAIL_BASE}/${encodeURIComponent(jobId)}.json`;
+    const fetchImpl = vi.fn(async (url: string, init: any = {}) => {
+      if (url === detailUrl) return new Response(JSON.stringify({ description: POSTING, url: postingUrl, applyUrl: pdf }));
+      if (init.method === 'HEAD' && url === postingUrl) return new Response(null);
+      if (url === pdf) return new Response('%PDF-1.4', { headers: { 'content-type': 'application/pdf' } });
+      if (url === postingUrl) {
+        return new Response(`<main><p>${POSTING}</p><a href="${module.replace(/&/g, '&amp;')}">Postuler maintenant</a></main>`,
+          { headers: { 'content-type': 'text/html' } });
+      }
+      return new Response('', { status: 404 });
+    });
+    const readPortalRequirements = vi.fn(async () => ({ questions: [], documents: [] }));
+    const draft = await buildDraft({
+      order: { ...order, jobId, jobUrl: postingUrl }, orderId: ORDER_ID,
+      flow: { round: 1, answers: {} }, previousDraft: null, cvBuffer: cvPdf(), cvType: 'pdf',
+      codex: fakeCodex(), bucket: fakeBucket(), runKey: KEY, resolve: publicDns,
+      fetchImpl, readPortalRequirements, log: quiet,
+    });
+
+    if (format === 'html') {
+      expect(draft.channel).toMatchObject({ type: 'successfactors', applyUrl: module, via: 'successfactors' });
+    } else {
+      expect(draft.channel).toMatchObject({ type: 'unknown', document: true, applyUrl: '' });
+      expect(draft.channel).not.toHaveProperty('via');
+      expect(readPortalRequirements).not.toHaveBeenCalled();
+    }
   });
 
   it('pre-reads Umantis requirements against the verified ATS vacancy route', async () => {
@@ -1286,6 +1319,54 @@ describe('submit mode', () => {
     expect(calls.some((call) => call.includes('successfactors'))).toBe(false);
   });
 
+  it('stops a legacy employer-site document before claiming or opening a portal', async () => {
+    const pdf = 'https://cdn.example.ch/bando.pdf';
+    const portalRunner = vi.fn();
+    const claim = vi.fn();
+    const fetchImpl = vi.fn(async (url: string) => url === pdf
+      ? new Response('%PDF-1.4', { headers: { 'content-type': 'application/pdf' } })
+      : new Response('', { status: 404 }));
+    const result = await submitApplication({
+      order: { ...order, jobUrl: pdf },
+      orderId: ORDER_ID,
+      draft: {
+        ...baseDraft,
+        channel: { type: 'employer_site', applyUrl: pdf },
+        job: { postingUrl: pdf, applyUrl: pdf },
+      },
+      flow: { answers: { salary_expectation: 'CHF 80k' } },
+      cvBuffer: cvPdf(), cvType: 'pdf', bucket: fakeBucket(), runKey: KEY, sendCascade: vi.fn(),
+      resolve: publicDns, fetchImpl, log: quiet, codex: vi.fn(), portalRunner, submissionGuard: { claim },
+    });
+    expect(result).toEqual({ type: 'submit_failed', error: 'apply_url_is_document' });
+    expect(claim).not.toHaveBeenCalled();
+    expect(portalRunner).not.toHaveBeenCalled();
+  });
+
+  it('stops a classifier-marked document channel before claiming or opening a portal', async () => {
+    const pdf = 'https://employer.example/bando.pdf';
+    const portalRunner = vi.fn();
+    const claim = vi.fn();
+    const fetchImpl = vi.fn(async (url: string) => url === pdf
+      ? new Response('%PDF-1.4', { headers: { 'content-type': 'application/pdf' } })
+      : new Response('', { status: 404 }));
+    const result = await submitApplication({
+      order: { ...order, jobUrl: pdf },
+      orderId: ORDER_ID,
+      draft: {
+        ...baseDraft,
+        channel: { type: 'unknown', document: true },
+        job: { applyUrl: pdf },
+      },
+      flow: { answers: { salary_expectation: 'CHF 80k' } },
+      cvBuffer: cvPdf(), cvType: 'pdf', bucket: fakeBucket(), runKey: KEY, sendCascade: vi.fn(),
+      resolve: publicDns, fetchImpl, log: quiet, codex: vi.fn(), portalRunner, submissionGuard: { claim },
+    });
+    expect(result).toEqual({ type: 'submit_failed', error: 'apply_url_is_document' });
+    expect(claim).not.toHaveBeenCalled();
+    expect(portalRunner).not.toHaveBeenCalled();
+  });
+
   // ECAM, CVRDEqJ3 2026-11-11: the posting is a PDF notice, its data names the career page for applications.
   it('keeps the apply page of a posting published as a document instead of opening the document', async () => {
     const jobId = 'ecam-0123456789ab';
@@ -1302,7 +1383,7 @@ describe('submit mode', () => {
     const bucket = fakeBucket();
     await bucket.file(baseDraft.coverLetterPdfKey).save(Buffer.from('%PDF-1.4 letter'));
     const runner = vi.fn(async () => ({ event: { type: 'submit_handoff', reason: 'captcha' }, evidence: { steps: [] } }));
-    await submitApplication({
+    const result = await submitApplication({
       order: { ...order, jobId, jobUrl: pdf, jobTitle: 'Concorso generale permanente 2026', companyName: 'Ente Esempio (EE)' },
       orderId: ORDER_ID,
       draft: { ...baseDraft, channel: { type: 'employer_site', applyUrl: career, host: 'www.example-ente.ch', requiresAccount: false }, job: { postingUrl: pdf, applyUrl: career } },
@@ -1311,6 +1392,7 @@ describe('submit mode', () => {
       fetchImpl, log: quiet, codex: vi.fn(), portalRunner: runner,
     });
     expect(runner).toHaveBeenCalledTimes(1);
+    expect(result).toMatchObject({ type: 'submit_handoff', reason: 'captcha' });
     // The career page is where the application starts; the document stays the posting the runner reads.
     expect((runner.mock.calls as any)[0][0]).toMatchObject({ applyUrl: career, postingUrl: pdf, channelType: 'employer_site' });
   });
@@ -2128,6 +2210,11 @@ describe('personal data in a public run', () => {
     expect(decryptJson(envelope, KEY)).toEqual({ secret: 'CV' });
     expect(() => decryptJson({ ...envelope, data: Buffer.from('tampered').toString('base64') }, KEY)).toThrow();
     expect(() => decryptJson(envelope, Buffer.alloc(32, 1))).toThrow();
+  });
+
+  it('reports an unexpected download with the stable document stop', () => {
+    expect(applicationRunErrorCode(new Error('page.goto: Download is starting'))).toBe('apply_url_is_document');
+    expect(applicationRunErrorCode(new Error('page.goto: net::ERR_FAILED'))).toBe('page.goto: net::ERR_FAILED');
   });
 
   it('keeps addresses and phone numbers out of error codes', () => {

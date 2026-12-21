@@ -70,8 +70,9 @@
  *
  * Fetch outcome (issue #7897): a summary slice MAY report `lastFetchOutcome`,
  * the run's own verdict on WHY it ended up empty — `ok`, `anti_bot_block`,
- * `selector_miss`, `filtered_empty`, `connection_error`, `exhausted_retry`,
- * `robots_disallowed` or `feed_endpoint_unavailable`. It answers on the FIRST
+ * `selector_miss`, `source_extraction_failed`, `filtered_empty`,
+ * `connection_error`, `exhausted_retry`, `robots_disallowed` or
+ * `feed_endpoint_unavailable`. It answers on the FIRST
  * observation the
  * question the empty-streak gate can only guess at after three days, and even
  * then only as "0 jobs, cause unknown": a source that refused the fetch, a
@@ -96,6 +97,9 @@
  * report it today (via `runStandardCrawlerPipeline`); instrumenting the rest of
  * the fleet is incremental, per-crawler work (each has its own fetch/parse
  * boundary).
+ * `source_extraction_failed` is distinct from `selector_miss`: a listing or
+ * detail census did not prove completeness. Its sanitized stage, kind, and
+ * optional HTTP status name that boundary without claiming selector drift.
  *
  * Early-exit cause (issue #7784): a guard slice MAY report `abortKind` as
  * `no-jobs-parsed`, `connection-level-fetch`, `retryable-http-response` or `crash`. `exitCode: 0` alone
@@ -118,6 +122,7 @@ import { CORPUS_ACCOUNT_PAUSED } from './ci/lib/corpus-account-pause.mjs';
 import { isGitHubRemote } from './lib/corpus-identity.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { isSliceFile } from './lib/crawler-slice-files.mjs';
+import { normalizeCrawlerFailureDiagnostic } from './lib/crawler-failure-diagnostic.mjs';
 import { isCrawlerCallerRepository, validateCrawlerGenerationLedgerEntry } from './lib/crawler-generation-ledger.mjs';
 import { buildScheda } from './lib/monitor-scheda.mjs';
 import {
@@ -316,6 +321,15 @@ function observedCodeCommit(summary) {
   return typeof value === 'string' && /^[0-9a-f]{40}$/.test(value) ? value : null;
 }
 
+/**
+ * @param {unknown} summary
+ * @returns {{failureStage?: string, failureKind?: string, failureStatus?: number}|null}
+ */
+function observedCrawlerFailureDiagnostic(summary) {
+  const diagnostic = normalizeCrawlerFailureDiagnostic(summary);
+  return diagnostic.failureStage ? diagnostic : null;
+}
+
 async function inspectCrawler(slug) {
   const sliceFilePath = path.join(BY_CRAWLER_DIR, `${slug}.json`);
   const data = await readJsonSafe(sliceFilePath);
@@ -388,6 +402,7 @@ async function inspectCrawler(slug) {
       ? Number(summary.parsed)
       : null;
   const detailDrop = detailDropFromSummary(summary);
+  const failureDiagnostic = observedCrawlerFailureDiagnostic(summary);
   // Jobs back within days of being expired: a crawler flap.
   const flap = flapFromSummary(summary);
   // Source-proven empty state (crawler-template `evaluateAuthoritativeSnapshot`):
@@ -454,6 +469,7 @@ async function inspectCrawler(slug) {
     written,
     parsed,
     detailDrop,
+    failureDiagnostic,
     flap,
     authoritativeEmpty,
     lastFetchOutcome,
@@ -542,6 +558,7 @@ function corpusObservationFromPayloads(slug, data, summary) {
       ? summary.parsed
       : null;
   const detailDrop = detailDropFromSummary(summary);
+  const failureDiagnostic = observedCrawlerFailureDiagnostic(summary);
   // Jobs back within days of being expired: a crawler flap.
   const flap = flapFromSummary(summary);
   const authoritativeEmpty = summaryHasAuthoritativeEmpty(slug, summary);
@@ -579,6 +596,7 @@ function corpusObservationFromPayloads(slug, data, summary) {
     written,
     parsed,
     detailDrop,
+    failureDiagnostic,
     flap,
     authoritativeEmpty,
     lastFetchOutcome,
@@ -852,6 +870,7 @@ const OBSERVATION_DIAGNOSTIC_FIELDS = [
   'earlyExit',
   'exitCode',
   'detailDrop',
+  'failureDiagnostic',
 ];
 
 /**
@@ -864,8 +883,15 @@ function mergeMissingObservationDiagnostics(winner, loser) {
   // A `summary-missing` observation is null on purpose: the diagnostics of an
   // older published summary describe a different run.
   if (winner?.summaryMissing) return winner;
+  // A failure diagnostic describes the run that produced its outcome. If the
+  // winner published an outcome, carrying the loser's diagnostic across would
+  // attach two different runs' evidence and can turn a current selector miss
+  // into a stale census/HTTP failure.
+  const winnerHasFetchOutcome = winner?.lastFetchOutcome !== null
+    && winner?.lastFetchOutcome !== undefined;
   let merged = winner;
   for (const field of OBSERVATION_DIAGNOSTIC_FIELDS) {
+    if (field === 'failureDiagnostic' && winnerHasFetchOutcome) continue;
     if (merged?.[field] !== null && merged?.[field] !== undefined) continue;
     const fallback = loser?.[field];
     if (fallback === null || fallback === undefined) continue;
@@ -953,6 +979,25 @@ function selectNewestCrawlerObservation(
 export const TRANSPORT_ABORT_STALE_FLOOR_DAYS = 10;
 export const TRANSPORT_ABORT_STALE_FLOOR_MS = TRANSPORT_ABORT_STALE_FLOOR_DAYS * 24 * 60 * 60 * 1000;
 
+/**
+ * @param {{failureStage?: string, failureKind?: string, failureStatus?: number}} diagnostic
+ * @returns {string}
+ */
+function describeSourceExtractionFailure(diagnostic) {
+  const stage = diagnostic.failureStage ?? 'unknown';
+  const kind = diagnostic.failureKind ?? 'unknown';
+  const status = diagnostic.failureStatus;
+  if (kind === 'http_error') {
+    return `HTTP listing response failure at ${stage}${status ? ` (status ${status})` : ''}`;
+  }
+  if (kind === 'no_response') return `no HTTP response while reading ${stage}`;
+  if (kind === 'policy_blocked') {
+    return `source policy blocked ${stage}${status ? ` (status ${status})` : ''}`;
+  }
+  if (kind === 'runtime_error') return `runtime census error at ${stage}`;
+  return `incomplete source census at ${stage} (kind ${kind})`;
+}
+
 function nextCrawlerState(prev, observation, nowIso, nowMs) {
   const previous = prev && typeof prev === 'object' ? prev : {};
   const hadPriorState = Boolean(prev);
@@ -1013,6 +1058,14 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   // `null` → every branch below behaves exactly as it did before the field
   // existed, which is what keeps historical slices readable without a backfill.
   const reportedFetchOutcome = normalizeFetchOutcome(observation.lastFetchOutcome);
+  const failureDiagnostic = normalizeCrawlerFailureDiagnostic(observation.failureDiagnostic);
+  const selectorDriftProven = failureDiagnostic.failureStage === 'parser_output'
+    && failureDiagnostic.failureKind === 'selector_miss';
+  const diagnosedFetchOutcome = reportedFetchOutcome === 'selector_miss'
+    && failureDiagnostic.failureStage
+    && !selectorDriftProven
+    ? 'source_extraction_failed'
+    : reportedFetchOutcome;
   // `summary-missing` is derived by this monitor (applyGenerationSummaryAbsence),
   // never written by a crawler, so it does not go through the producer's
   // closed vocabulary.
@@ -1034,7 +1087,7 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
     ((observation.abortKind === WORKDAY_COOLDOWN_ABORT_KIND && reportedFetchOutcome === null) ||
       (observation.abortKind === 'retryable-http-response' &&
         (reportedFetchOutcome === null || reportedFetchOutcome === 'exhausted_retry')));
-  const fetchOutcome = skippedByCooldown ? null : reportedFetchOutcome;
+  const fetchOutcome = skippedByCooldown ? null : diagnosedFetchOutcome;
   const abortKind = summaryMissing
     ? SUMMARY_MISSING_ABORT_KIND
     : skippedByCooldown
@@ -1081,12 +1134,11 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   // Same evidence as the #5945 filtered-empty counts, stated directly instead
   // of derived: the run fetched and parsed fine, its own filter kept nothing.
   const filteredEmptyOutcome = fetchOutcome === 'filtered_empty' && lastObservedJobs === 0;
-  // A non-fetch-boundary early exit never observed a publishable source result. The
-  // crawler template keeps the historical `selector_miss` outcome on this
-  // receipt for compatibility, but that label is not evidence of a fetch-
-  // boundary selector miss. Keep the receipt on the corroborated abort path;
-  // otherwise one fail-closed detail/listing extraction abort immediately
-  // marks a healthy crawler broken while its previous slice is still valid.
+  // A non-fetch-boundary early exit never observed a publishable source result.
+  // Keep it on the corroborated abort path; the diagnostic must name the
+  // extraction boundary without turning it into selector drift. Otherwise one
+  // fail-closed detail/listing extraction abort immediately marks a healthy
+  // crawler broken while its previous slice is still valid.
   const unobservedNonFetchBoundaryAbort =
     abortedRun && !isFetchBoundaryAbortKind(abortKind);
   // A PROVEN break, on the run's own report. Waiting three days to say "0 jobs"
@@ -1301,6 +1353,8 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
       reason = `run reported ${responseEvidence} with 0 jobs — the source returned retryable HTTP responses until the response retry budget was exhausted; look at the source response/retry behavior, not at crawler egress or selectors`;
     } else if (fetchOutcome === 'robots_disallowed') {
       reason = 'run reported lastFetchOutcome=robots_disallowed with 0 jobs — the configured listing path is disallowed by the source robots policy, so no request was made and no empty snapshot was observed; keep the previous slice and provide an authorized source contract';
+    } else if (fetchOutcome === 'source_extraction_failed') {
+      reason = `run reported lastFetchOutcome=source_extraction_failed with 0 jobs — ${describeSourceExtractionFailure(failureDiagnostic)}; the complete source inventory was not established, so selector drift is not proven`;
     } else if (fetchOutcome === 'anti_bot_block') {
       reason = 'run reported lastFetchOutcome=anti_bot_block with 0 jobs — the source refused the fetch (WAF/anti-bot/IP reputation) and the selectors were never exercised; look at the fetch transport, not at the parser';
     } else if (fetchOutcome === 'selector_miss') {
@@ -1335,6 +1389,8 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
       abortKindDiagnosis = 'retries and proxy fallback never observed the source; look at crawler egress/transport, not at selectors';
     } else if (fetchOutcome === 'exhausted_retry') {
       abortKindDiagnosis = 'the source answered with retryable HTTP responses until the response retry budget was exhausted';
+    } else if (fetchOutcome === 'source_extraction_failed') {
+      abortKindDiagnosis = `${describeSourceExtractionFailure(failureDiagnostic)}; selector drift is not proven`;
     } else if (fetchOutcome === 'feed_endpoint_unavailable') {
       abortKindDiagnosis = 'the expected feed host answered with a redirect or HTML document; look at the vendor endpoint, not at XML selectors';
     } else if (abortKind === 'no-jobs-parsed') {

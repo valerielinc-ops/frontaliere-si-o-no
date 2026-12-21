@@ -7,6 +7,8 @@
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const enWhatsnew: Record<string, string> = {
   'whatsNew.v31030.title': "Spontaneous applications",
+  'whatsNew.v31030.similarJobs.title': "Find similar jobs",
+  'whatsNew.v31030.similarJobs.desc': "When a sector and canton page has no openings, you can see jobs in the same sector in neighboring cantons or in related sectors in your chosen canton.",
   'whatsNew.v31030.spontaneous.title': "Apply without a job posting",
   'whatsNew.v31030.spontaneous.desc': "Turn on the “Spontaneous applications” filter in your job search. In the company’s “Spontaneous application” card, enter the role you want and, optionally, the area you’re interested in. The company accepts spontaneous applications without hiring for a specific role. We prepare and send your application. Pay €2.99 upfront, or save your card for €0 and pay €5.99 only once your application has been sent. A reply from the company isn’t guaranteed.",
   'whatsNew.v31030.answerMemory.title': "Reuse your answers",

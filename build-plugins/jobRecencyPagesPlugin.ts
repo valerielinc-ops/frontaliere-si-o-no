@@ -66,7 +66,13 @@ import {
 import { renderRecencyHubProse } from './shared/jobListingProse';
 import { renderJobBoardCommuterContext } from './shared/jobBoardCommuterContext';
 import { windowDaysForVariant } from './jobRecencyLanding';
-import { SECTION_LEGACY_TI } from './shared/cantonSection';
+import { resolveJobCanton, SECTION_LEGACY_TI } from './shared/cantonSection';
+import {
+  isActiveJobDetailLocaleRouteOwner,
+  selectActiveJobDetailInventoryWithRouteOwners,
+} from './shared/activeJobDetailInventory.mjs';
+import { localizedActiveJobSlug } from './shared/activeJobPageSelection';
+import { isListingInventoryJob, type ListingInventoryJob } from '../services/jobBoardInventory';
 import { getSafeDistPageTargets } from './shared/distPathSafety';
 import {
   claim,
@@ -81,6 +87,19 @@ import {
 const LOCALES: ReadonlyArray<JobLandingLocale> = ['it', 'en', 'de', 'fr'];
 
 const SECTION_BY_LOCALE: Record<JobLandingLocale, string> = SECTION_LEGACY_TI;
+
+type RecencyCorpusJob = Record<string, unknown> & ListingInventoryJob;
+
+function isRecencyCorpusJob(job: Record<string, unknown>): job is RecencyCorpusJob {
+  return isListingInventoryJob(job);
+}
+
+function resolveRecencyJobCanton(job: ListingInventoryJob): string {
+  return resolveJobCanton({
+    canton: typeof job.canton === 'string' ? job.canton : undefined,
+    location: typeof job.location === 'string' ? job.location : undefined,
+  });
+}
 
 const LOCALE_PREFIX: Record<JobLandingLocale, string> = {
   it: '',
@@ -113,27 +132,6 @@ function esc(s: unknown): string {
 
 function withSlash(s: string): string {
   return s.endsWith('/') ? s : `${s}/`;
-}
-
-function slugify(input: unknown): string {
-  return String(input || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 200);
-}
-
-function localizedJobSlug(job: Record<string, unknown>, locale: JobLandingLocale): string {
-  const slugByLocale = job.slugByLocale as Record<string, string> | undefined;
-  const explicit = String(slugByLocale?.[locale] || '').trim();
-  if (explicit) return explicit;
-  const canonical = String(job.slug || '').trim();
-  if (canonical) return canonical;
-  const titleByLocale = job.titleByLocale as Record<string, string> | undefined;
-  const localizedTitle = String(titleByLocale?.[locale] || job.title || '');
-  return slugify(`${localizedTitle}-${job.company || ''}-${job.location || ''}`) || slugify(localizedTitle);
 }
 
 const VARIANTS: ReadonlyArray<JobRecencyVariant> = ['last-3-days', 'since-yesterday'];
@@ -289,22 +287,24 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
         throw new DatasetReadError('job-recency-pages', jobsPath, err);
       }
 
-      // Filter to valid, non-expired jobs. needsRetranslation is checked
-      // per-locale below (once per locale is known) — a job flagged
-      // needsRetranslation=true still belongs on its own source-locale
-      // page; the flag only means OTHER-locale translations are stale (#4715).
-      const validJobsBase = jobs.filter((j) => {
-        if (!j || typeof j !== 'object') return false;
-        if ((j as { expired?: boolean }).expired) return false;
-        return !!(j.title && j.company && j.location);
-      });
+      // Match active-detail inventory before deriving any locale window or
+      // page cardinality: retired/expired/non-listing rows and duplicate
+      // stable IDs must not leak into cards, copy, metadata, or ItemList.
+      // Preserve the legacy `expired` flag while applying the shared detailed
+      // predicate and stable winner ordering used by the active renderer.
+      const listingJobs = jobs.filter(isRecencyCorpusJob).filter((job) => !job.expired);
+      const { jobs: activeJobs, routeOwners } = selectActiveJobDetailInventoryWithRouteOwners(
+        listingJobs,
+        resolveRecencyJobCanton,
+      );
+      const validJobsBase = activeJobs.filter((j) => !!(j.title && j.company && j.location));
       const validJobsForLocale = (locale: JobLandingLocale): Array<Record<string, unknown>> =>
         validJobsBase.filter((j) => {
           const nr = (j as { needsRetranslation?: unknown }).needsRetranslation;
           const sourceLang = (j as { sourceLang?: string }).sourceLang || 'it';
           if (nr === true && locale !== sourceLang) return false;
           if (nr && typeof nr === 'object' && (nr as Record<string, boolean>)[locale]) return false;
-          return true;
+          return isActiveJobDetailLocaleRouteOwner(j, locale, resolveRecencyJobCanton, routeOwners);
         });
 
       // Race-free SPA bundle hash extraction. See spaBundleResolver.ts.
@@ -328,10 +328,11 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
       for (const variant of VARIANTS) {
         for (const locale of LOCALES) {
           const validJobs = validJobsForLocale(locale);
-          // The registry only lists the locales this build renders (#14380):
-          // for any other locale (BUILD_LOCALE builds) the main window keeps
-          // its old unfiltered behaviour, but the "recently added" list needs
-          // the gate and stays empty (fail closed).
+          // The active detail registry proves which canonical URLs are
+          // actually emitted for this locale. Apply it before model counts,
+          // title/description, cards, compact links, and ItemList are derived.
+          // The registry only lists locales this build renders (#14380), so a
+          // non-rendered locale keeps the route-owner-only test above.
           const isLinkable = activeJobLocs && shouldEmitLocale(locale)
             ? (_job: Record<string, unknown>, href: string) => activeJobLocs.has(href)
             : undefined;
@@ -340,7 +341,7 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
             locale,
             variant,
             now: buildNow,
-            localizedSlug: localizedJobSlug,
+            localizedSlug: localizedActiveJobSlug,
             baseUrl: BASE_URL,
             sectionSlug: SECTION_BY_LOCALE[locale],
             localePrefix: LOCALE_PREFIX[locale],

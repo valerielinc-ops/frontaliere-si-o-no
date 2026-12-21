@@ -1,7 +1,7 @@
 {
   "crawlerKey": "suchtfachstelle-zuerich",
-  "assembledAt": "2026-12-20T11:20:53.042Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T23:19:58.669Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "suchtfachstelle-zuerich-2bdba83adb5a",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "specialista-in-psicoterapia-e-consulenza-per-le-dipendenze-80-suchtfachstelle-zurich-zurich",
         "en": "specialist-in-psychotherapy-and-addiction-counselling-80-suchtfachstelle-zurich-zurich",
-        "de": "fachperson-fur-psychotherapie-und-suchtberatung-80-suchtfachstelle-zurich-zurich",
+        "de": "fachperson-fur-psychotherapie-und-suchtberatung-80-suchtfachstelle-zuerich",
         "fr": "specialiste-en-psychotherapie-et-conseil-en-addictologie-80-suchtfachstelle-zurich-zurich"
       },
       "company": "Suchtfachstelle Zürich",
@@ -35,7 +35,7 @@
       "url": "https://www.suchtfachstelle.zuerich/stellenausschreibung-fachperson-fuer-psychosoziale-suchtberatung-80",
       "source": "Suchtfachstelle Zürich Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:22:42.737Z",
+      "crawledAt": "2026-12-20T23:19:50.102Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -85,17 +85,18 @@
           "Formation universitaire achevée en psychologie"
         ]
       },
-      "previousSlugs": [
-        "fachperson-fur-psychotherapie-und-suchtberatung-80-suchtfachstelle-zuerich"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "fachperson-fur-psychotherapie-und-suchtberatung-80-suchtfachstelle-zuerich"
-        ],
         "de": [
+          "fachperson-fur-psychotherapie-und-suchtberatung-80-suchtfachstelle-zurich-zurich"
+        ],
+        "it": [
           "fachperson-fur-psychotherapie-und-suchtberatung-80-suchtfachstelle-zuerich"
         ]
       },
+      "previousSlugs": [
+        "fachperson-fur-psychotherapie-und-suchtberatung-80-suchtfachstelle-zuerich",
+        "fachperson-fur-psychotherapie-und-suchtberatung-80-suchtfachstelle-zurich-zurich"
+      ],
       "firstSeenAt": "2026-12-15T10:57:48.190Z",
       "salaryMin": 63200,
       "salaryMax": 107600,
@@ -112,7 +113,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:22:42.737Z",
+      "validThrough": "2027-03-15T23:19:50.102Z",
       "validThroughSource": "last-observed-window"
     }
   ]

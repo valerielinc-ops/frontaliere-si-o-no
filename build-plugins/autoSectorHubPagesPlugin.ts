@@ -372,11 +372,11 @@ export function autoSectorHubPagesPlugin(rootDir: string): Plugin {
         // They may be auto-promoted into the sector index, but their HTML and
         // sitemap entries remain owned by jobsSeoPagesPlugin.
         if (autoSectorHubPathOwner(publication.routeKind) !== 'autoSectorHubPagesPlugin') continue;
-        const jobs = jobsBySlug.get(publication.slug) || [];
-        const employers = countAutoSectorHubEmployers(jobs);
         for (const locale of LOCALES) {
           if (!shouldEmitLocale(locale)) continue;
           if (!publication.labelByLocale[locale]) continue;
+          const jobs = jobsBySlug.get(publication.slug)?.get(locale) || [];
+          const employers = countAutoSectorHubEmployers(jobs);
           const page = buildAutoSectorHubPage(distDir, locale, publication, jobs);
           const pagePath = buildAutoSectorHubPath(locale, publication.slug, publication.routeKind);
           const file = np.join(distDir, pagePath.slice(1), 'index.html');

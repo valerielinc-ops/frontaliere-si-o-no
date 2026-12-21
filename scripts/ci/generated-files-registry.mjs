@@ -28,7 +28,10 @@ const crawlerGeneratedOutputDirectories = [...new Set(
     .map((path) => `/${path.split('/').slice(0, 2).join('/')}/`),
 )];
 
+const sourceRelayConfigPath = 'functions/src/sourceRelayConfig.js';
+
 const crawlerGeneratorWorktreePaths = [
+  `/${sourceRelayConfigPath}`,
   '/data/canton-municipalities.json',
   '/data/swiss-locality-postal-codes.json',
   '/data/crawler-manifest.json',
@@ -49,6 +52,7 @@ const crawlerGeneratorWorktreePaths = [
  */
 const crawlerGeneratorInputPatterns = [
   exactPathPattern([
+    sourceRelayConfigPath,
     'scripts/generate-crawler-group-workflows.mjs',
     'scripts/crawler-group-generation-finalizer.mjs',
     'scripts/ci/prepare-crawler-workflow-corpus-sync.mjs',

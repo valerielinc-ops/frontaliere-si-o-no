@@ -1047,10 +1047,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
+        "de": "verkaufer-in-denner-gi99o1",
         "it": "addetto-a-alle-vendite-denner-langenthal",
-        "en": "addetto-a-alle-vendite-denner-langenthal",
-        "de": "addetto-a-alle-vendite-denner-langenthal",
-        "fr": "addetto-a-alle-vendite-denner-langenthal"
+        "en": "verkaufer-in-denner-langenthal",
+        "fr": "verkaufer-in-denner-langenthal"
       },
       "localePaths": {
         "it": "/cerca-lavoro-ticino/addetto-a-alle-vendite-denner-langenthal",
@@ -1064,6 +1064,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -33968,10 +33969,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "gartner-in-garten-und-landschaftsbau-fur-anspruchsvolle-bepflanzungen-stellenpartner-ag-laufenburg",
-        "en": "gartner-in-garten-und-landschaftsbau-fur-anspruchsvolle-bepflanzungen-stellenpartner-ag-laufenburg",
+        "it": "giardiniere-a-giardinaggio-e-paesaggistica-per-piantagioni-impegnative-stellenpartner-ag-laufenburg-aargau",
+        "en": "gardener-gardening-and-landscaping-for-demanding-plantings-stellenpartner-ag-laufenburg-aargau",
         "de": "gartner-in-garten-und-landschaftsbau-fur-anspruchsvolle-bepflanzungen-stellenpartner-ag-laufenburg",
-        "fr": "gartner-in-garten-und-landschaftsbau-fur-anspruchsvolle-bepflanzungen-stellenpartner-ag-laufenburg"
+        "fr": "jardinier-ere-jardinage-et-amenagement-paysager-pour-des-plantations-exigeantes-stellenpartner-ag-laufenburg-aargau"
       },
       "localePaths": {
         "it": "/cerca-lavoro-argovia/gartner-in-garten-und-landschaftsbau-fur-anspruchsvolle-bepflanzungen-stellenpartner-ag-laufenburg",
@@ -33979,12 +33980,13 @@
         "de": "/de/jobs-im-luzern/gartner-in-garten-und-landschaftsbau-fur-anspruchsvolle-bepflanzungen-stellenpartner-ag-laufenburg",
         "fr": "/fr/trouver-emploi-argovie/gartner-in-garten-und-landschaftsbau-fur-anspruchsvolle-bepflanzungen-stellenpartner-ag-laufenburg"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.stellenpartner.ch/stellen/gaertner-in-garten-und-landschaftsbau-laufenburg-dauerstelle-109393",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },
@@ -34281,12 +34283,17 @@
           "impressions": 1
         },
         {
+          "query": "ristorazione",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
           "query": "versicherungsagentur pregassona",
           "clicks": 0,
           "impressions": 1
         }
       ],
-      "totalImpressions": 80,
+      "totalImpressions": 81,
       "totalClicks": 0,
       "topQuery": "gastronom jobs lugano",
       "title": "Gastronomie",
@@ -43202,6 +43209,63 @@
         "en": "/en/find-jobs-ticino/kochin-koch-m-w-d-coop-genossenschaft-kriens",
         "de": "/de/jobs-im-tessin/kochin-koch-m-w-d-coop-genossenschaft-kriens",
         "fr": "/fr/trouver-emploi-tessin/kochin-koch-m-w-d-coop-genossenschaft-kriens"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "kochin-koch-zfv-unternehmungen-zurich-aya5ff",
+      "locale": "de",
+      "path": "/de/jobs-in-zurich/kochin-koch-zfv-unternehmungen-zurich-aya5ff/",
+      "observedPaths": {
+        "de": "/de/jobs-in-zurich/kochin-koch-zfv-unternehmungen-zurich-aya5ff/"
+      },
+      "queries": [
+        {
+          "query": "zfv koch lohn",
+          "clicks": 0,
+          "impressions": 3
+        }
+      ],
+      "totalImpressions": 3,
+      "totalClicks": 0,
+      "topQuery": "zfv koch lohn",
+      "title": "Kochin koch zfv unternehmungen zurich aya5ff",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "kochin-koch-zfv-unternehmungen-zurich-aya5ff",
+        "en": "kochin-koch-zfv-unternehmungen-zurich-aya5ff",
+        "de": "kochin-koch-zfv-unternehmungen-zurich-aya5ff",
+        "fr": "kochin-koch-zfv-unternehmungen-zurich-aya5ff"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/kochin-koch-zfv-unternehmungen-zurich-aya5ff",
+        "en": "/en/find-jobs-zurich/kochin-koch-zfv-unternehmungen-zurich-aya5ff",
+        "de": "/de/jobs-im-zurich/kochin-koch-zfv-unternehmungen-zurich-aya5ff",
+        "fr": "/fr/trouver-emploi-zurich/kochin-koch-zfv-unternehmungen-zurich-aya5ff"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -57518,7 +57582,7 @@
         {
           "query": "nursing jobs",
           "clicks": 0,
-          "impressions": 1071
+          "impressions": 1072
         },
         {
           "query": "kantonsspital aarau ksa",
@@ -57551,14 +57615,14 @@
           "impressions": 21
         },
         {
+          "query": "nurse jobs",
+          "clicks": 0,
+          "impressions": 19
+        },
+        {
           "query": "nursing jobs in switzerland",
           "clicks": 0,
           "impressions": 17
-        },
-        {
-          "query": "nurse jobs",
-          "clicks": 0,
-          "impressions": 16
         },
         {
           "query": "can you find nursing jobs in switzerland",
@@ -57616,7 +57680,7 @@
           "impressions": 6
         }
       ],
-      "totalImpressions": 1672,
+      "totalImpressions": 1677,
       "totalClicks": 4,
       "topQuery": "nursing jobs",
       "title": "Nurses",
@@ -77394,6 +77458,64 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "senior-hardware-pcb-design-ingegnere-ch-delvitech-sa-mendrisio",
+      "locale": "it",
+      "path": "/cerca-lavoro-ticino/senior-hardware-pcb-design-ingegnere-ch-delvitech-sa-mendrisio/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-ticino/senior-hardware-pcb-design-ingegnere-ch-delvitech-sa-mendrisio/"
+      },
+      "queries": [
+        {
+          "query": "svizzera italiana",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "svizzera italiana",
+      "title": "Senior hardware pcb design ingegnere ch",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "Delvitech SA",
+      "companyKey": "delvitech-sa",
+      "location": "Mendrisio",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "senior-hardware-pcb-design-ingegnere-ch-delvitech-sa-mendrisio",
+        "en": "senior-hardware-pcb-design-ingegnere-ch-delvitech-sa-mendrisio",
+        "de": "senior-hardware-pcb-design-ingegnere-ch-delvitech-sa-mendrisio",
+        "fr": "senior-hardware-pcb-design-ingegnere-ch-delvitech-sa-mendrisio"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/senior-hardware-pcb-design-ingegnere-ch-delvitech-sa-mendrisio",
+        "en": "/en/find-jobs-ticino/senior-hardware-pcb-design-ingegnere-ch-delvitech-sa-mendrisio",
+        "de": "/de/jobs-im-tessin/senior-hardware-pcb-design-ingegnere-ch-delvitech-sa-mendrisio",
+        "fr": "/fr/trouver-emploi-tessin/senior-hardware-pcb-design-ingegnere-ch-delvitech-sa-mendrisio"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {

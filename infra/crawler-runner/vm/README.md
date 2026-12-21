@@ -11,12 +11,12 @@ Spot E2: core 0,011114/h, RAM 0,001487/GiB·h, e2-standard-4 = 0,0683/h; disco b
 Cloud Run Jobs a 2 vCPU / 8Gi: 0,187/h. A parita' di risorse la VM costa circa 5,5 volte meno.
 
 ## Come gira
-1. Cloud Scheduler `crawler-vm-start` (`0 21 * * *` UTC) chiama `compute.instances.start` su `crawler-vm`.
+1. Cloud Scheduler `crawler-vm-start` (`0 9,21 * * *` UTC) chiama `compute.instances.start` su `crawler-vm`.
 2. Il metadata `startup-script` (`startup-script.sh`) scarica `boot.sh` dal bucket e lo lancia come unita'
    systemd `crawler-wave.service`. `boot.sh` scarica da `gs://frontaliere-ticino-crawler/vm/` `config.json`,
    `run-wave.mjs`, `report-fault.{sh,mjs}`, fa il pull dell'immagine (per digest) e lancia l'orchestratore
    DENTRO l'immagine, col socket di docker (Engine API, nessun CLI).
-3. `run-wave.mjs` decide (`decideWave`): nuova ondata (finestra 20-23 UTC, nessuna ondata negli ultimi 12 h),
+3. `run-wave.mjs` decide (`decideWave`): nuova ondata (finestre 09:00–09:59 e 21:00–21:59 UTC, gap minimo 11 h),
    ripresa di un'ondata incompleta piu' giovane di 8 h (retry), oppure niente. Poi lancia i gruppi con
    concorrenza K (`groupConcurrency`, 5 in `config.json`), piu' lunghi per primi (durate dell'ultima ondata in
    `vm/stats.json`), ciascuno `--memory` (9g da `config.json`, senza swap), timeout 21000 s, parallelismo dei membri 6
@@ -42,7 +42,7 @@ non si rilancia mai nella stessa ondata. Un gruppo `running` trovato al boot e' 
 con lo STESSO `WAVE_ID` (stesso SHA, stesso token, la lease `ci_leases/crawler-group-live-NN` e' dello stesso
 proprietario e si rinnova); dopo `maxAttemptsPerGroup` (2) interruzioni e' `failed`. Un gruppo `failed` non si
 rilancia da solo (`retryFailedGroups: false`): le guardie sono fail-closed e un secondo giro non le allenta.
-Lo Scheduler `crawler-vm-retry` (`0 1 * * *`) riaccende la VM; a ondata completa la VM parte, lo vede e si spegne.
+Lo Scheduler `crawler-vm-retry` (`0 1,13 * * *`) riaccende la VM; a ondata completa la VM parte, lo vede e si spegne.
 Lo stato e' in GCS e non in `crawler_waves`: quel documento lo crea il primo task con una precondizione
 `exists:false` e non va toccato da un secondo scrittore.
 
@@ -103,12 +103,14 @@ circa 0,43 CHF al giorno, 18,3 CHF al mese con il disco; con le fasce erano 14,6
   (SOLO `compute.instances.start`), legato alla policy **dell'istanza** `crawler-vm`. Si e' scelto un ruolo
   custom e non `roles/compute.instanceAdmin.v1` perche' quest'ultimo darebbe anche stop, delete, setMetadata e
   setServiceAccount: chi lo avesse potrebbe eseguire codice con i ruoli del SA della VM.
-- Scheduler `crawler-vm-start` (`0 21 * * *`) e `crawler-vm-retry` (`0 1 * * *`), **in pausa**.
+- Scheduler `crawler-vm-start` (`0 9,21 * * *`) e `crawler-vm-retry` (`0 1,13 * * *`), **in pausa**.
 
 ## Configurazione e accensione
 Stato: `config.json` ha `"mode": "commit"` e il digest del job `crawler-wave` (`62fe8772`, 15-12). La VM e gli
 Scheduler `crawler-vm-start`/`crawler-vm-retry` restano spenti/in pausa finche' il proprietario non li accende; lo
-Scheduler `crawler-wave-daily` (Cloud Run) deve restare in pausa: due ondate al giorno sono vietate.
+Scheduler `crawler-wave-daily` (Cloud Run) resta in pausa. Il 20 dicembre 2026 il proprietario ha approvato
+due ondate al giorno sulla sola VM spot, alle 09:00 e alle 21:00 UTC, con retry rispettivamente alle 13:00 e alle 01:00 UTC.
+Gli orari dei job sono in `schedule.json`. Per i job esistenti si aggiornano i cron dopo aver pubblicato la configurazione della VM.
 `config.json` (digest, `mode` `shadow|commit`, `groupConcurrency`, `memory`, limiti) si pubblica con `deploy.sh` e la VM
 lo rilegge a ogni boot. Cambiare digest o modo = PR su questo file + `deploy.sh`.
 Prima del deploy su una VM di tipo diverso, `provision.sh` la migra a `e2-highmem-8` solo da `TERMINATED` ed esce con errore negli altri stati.
@@ -129,12 +131,12 @@ Tutti i comandi con `CLOUDSDK_CONFIG` dedicata e il SA attivato; zona `europe-we
    `gcloud compute instances add-metadata crawler-vm --zone europe-west6-a --metadata-from-file wave-overrides=/tmp/wo.json`
    poi `gcloud compute instances start crawler-vm --zone europe-west6-a`.
    - Senza `groups` partono tutti i gruppi configurati (25 per default). `mode` e `image` vengono da `config.json`.
-     `siteCodeCommit` omesso = lo SHA di `origin/main` fissato dal primo task. `forceNew` ignora finestra e gap di 12 h.
+     `siteCodeCommit` omesso = lo SHA di `origin/main` fissato dal primo task. `forceNew` ignora finestra e gap di 11 h.
      `registerCurrent` scrive `vm/current.json` solo se l'ondata copre tutti i gruppi configurati e usa la stessa modalita'
      di `config.json` (vedi punto 5).
    - **Togliere subito l'override**: appena nei log compare l'evento `piano` (Cloud Logging o `vm/waves/<WAVE_ID>.json`), eseguire
      `gcloud compute instances remove-metadata crawler-vm --zone europe-west6-a --keys wave-overrides`. L'attributo e' letto solo
-     all'avvio; se resta, OGNI avvio successivo (anche lo Scheduler delle 21:00 o il retry) aprirebbe un'altra ondata `forceNew`.
+     all'avvio; se resta, OGNI avvio successivo (anche gli avvii delle 09:00 e delle 21:00 o il retry) aprirebbe un'altra ondata `forceNew`.
    - Spot interrotto: la VM resta `TERMINATED`; riprendere con `{"resumeWaveId":"<WAVE_ID>"}` come override (o, avendo usato
      `registerCurrent`, basta il retry/uno `start` entro 8 h: `decideWave` la vede incompleta e la riprende).
 3. **Osservare senza SSH**: `<WAVE_ID>` e' in `vm/current.json` (ondata completa con `registerCurrent`) o `gcloud storage ls gs://.../vm/waves/`.
@@ -167,15 +169,11 @@ Tutti i comandi con `CLOUDSDK_CONFIG` dedicata e il SA attivato; zona `europe-we
    alle 21:00Z). Il regime e' la media dei `vmSeconds` di almeno 3 ondate pianificate consecutive con tutti i membri dovuti (escluse
    le manuali di prova) x 30 x 0,1841/3600 + 5,4. Soglia del proprietario: 45 CHF/mese.
 5. **Interazione con gli Scheduler**. Per registrare un'ondata manuale in `vm/current.json` servono `registerCurrent:true`,
-   tutti i gruppi configurati e la stessa modalita' di `config.json`. Se mancano gruppi o cambia la modalita', l'ondata
-   resta fuori dalla pianificazione e la VM registra il motivo nell'evento `registerCurrent-ignorato` e in
-   `vm/boots/` (`registerCurrentIgnoredReason`). Per un'ondata manuale completa registrata, lo Scheduler
-   delle 21:00 vede `createdAt` < 12 h (`minWaveGapHours`) e non fa niente (`ondata-recente-gia-presente`); se
-   e' piu' vecchia di 12 h apre la nuova ondata del giorno (ammesso: sono solo i membri dovuti). Se l'ondata manuale e' incompleta
-   (spot, gruppi `deferred`) e ha meno di 8 h, il retry delle 01:00 la riprende; piu' vecchia: resta incompleta e la riprende solo
-   `resumeWaveId`. Per non avere due ondate nello stesso giorno ne' un giorno saltato: avviare l'ondata manuale completa con `registerCurrent:true` tra le 09:01 e le 20:59
-   UTC (cosi' le 21:00 dello stesso giorno distano meno di 12 h e restano `idle`) e riprendere gli Scheduler anche subito: la prima
-   ondata pianificata sara' quella delle 21:00 del giorno dopo. Avviata prima delle 09:00 UTC, le 21:00 ne aprirebbero una seconda.
+   tutti i gruppi configurati, la stessa modalità di `config.json` e un avvio nella finestra delle 09:00 o delle 21:00 UTC.
+   Negli altri casi il motivo è visibile in `vm/boots/` (`registerCurrentIgnoredReason`). Un recupero delle 09:05 può
+   occupare lo slot del mattino e lascia quello delle 21:00 disponibile dopo 11 h e 55 min. Se resta incompleto,
+   il retry delle 13:00 può riprenderlo entro 8 h. Lo stesso vale per il retry delle 01:00 dopo l'ondata serale.
+   Per recuperare più tardi un'ondata incompleta, indicare il suo ID con `resumeWaveId`.
 6. **Lease dei gruppi** (`ci_leases/crawler-group-live-NN`, TTL 6 h, proprietario `cloud-run:crawler-wave:<WAVE_ID>:<NN>`): `acquire`
    non aspetta (`waitMs` 0). Se la lease e' viva e di un altro proprietario (p.es. un'esecuzione Cloud Run), l'entry esce 3
    (`gia' protetto da una lease viva (exit 3)`) prima di crawlare. L'orchestratore classifica questa uscita `deferred`: nessuna

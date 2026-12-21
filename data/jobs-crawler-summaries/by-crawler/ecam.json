@@ -1,7 +1,7 @@
 {
   "key": "ecam",
   "label": "Ente Case Anziani Mendrisiotto (ECAM)",
-  "generatedAt": "2026-12-19T22:32:39.148Z",
+  "generatedAt": "2026-12-20T21:58:42.894Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 93477,
-  "avgDurationMs": 93477,
+  "durationMs": 155843,
+  "avgDurationMs": 155843,
   "durationHistory": [
-    93477
+    155843
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.ecam.swiss/wp-content/uploads/2026/01/Concorso-generale-sito-ECAM-2026.pdf",
       "source": "ECAM Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-19T22:31:03.953Z",
+      "crawledAt": "2026-12-20T21:56:05.733Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "url": "https://www.ecam.swiss/wp-content/uploads/2026/11/2026_Concorso-Capostruttura-S.-Lucia-100_.pdf",
       "source": "ECAM Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-19T22:31:03.740Z",
+      "crawledAt": "2026-12-20T21:56:05.397Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -117,5 +117,5 @@
       }
     }
   ],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }

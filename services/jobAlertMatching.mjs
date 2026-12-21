@@ -699,14 +699,15 @@ export function buildAlertProfile(alert, subscriber = null, extras = {}) {
   ]);
   const cityToCanton = ex.cityToCanton && typeof ex.cityToCanton === 'object' ? ex.cityToCanton : {};
   const lookupCanton = (loc) => {
-    const t = String(loc || '').toLowerCase();
+    const t = String(loc || '').trim().toLowerCase();
     if (!t) return '';
     // A raw 2-letter canton code (from a source/clicked job's geography) resolves
     // to itself; a city is mapped through the jobs-derived city→canton index.
     if (t.length === 2 && SWISS_CANTONS.has(t)) return t;
     for (const candidate of [t, ...locationTokenVariants(t)]) {
       const mapped = cityToCanton instanceof Map ? cityToCanton.get(candidate) : cityToCanton[candidate];
-      if (mapped) return String(mapped).toLowerCase();
+      const mappedCode = String(mapped ?? '').trim().toLowerCase();
+      if (SWISS_CANTONS.has(mappedCode)) return mappedCode;
     }
     return '';
   };
@@ -741,11 +742,12 @@ export function buildAlertProfile(alert, subscriber = null, extras = {}) {
 
 /** Job-side values of {@link partitionByGeoPreference}, derived from the job itself. */
 export function defaultPartitionCanton(job) {
-  return String(job?.canton || '').toLowerCase();
+  const canton = String(job?.canton || '').trim().toLowerCase();
+  return SWISS_CANTONS.has(canton) ? canton : '';
 }
 
 export function defaultPartitionPaddedLoc(job) {
-  return paddedLocHaystack(`${job?.location || ''} ${job?.addressLocality || ''} ${job?.addressRegion || ''} ${job?.canton || ''}`);
+  return paddedLocHaystack(`${job?.location || ''} ${job?.addressLocality || ''} ${job?.addressRegion || ''} ${defaultPartitionCanton(job)}`);
 }
 
 /**
@@ -811,9 +813,10 @@ export function partitionByGeoPreference(jobs, profile, {
 
 /** Small locale-independent values retained between alert batches. */
 function jobMatchBaseFeatures(job, geo = null) {
+  const canton = defaultPartitionCanton(job);
   const location = geo || {
-    jobLoc: `${job.location || ''} ${job.addressLocality || ''} ${job.addressRegion || ''} ${job.canton || ''}`.toLowerCase(),
-    jobCanton: String(job.canton || '').toLowerCase(),
+    jobLoc: `${job.location || ''} ${job.addressLocality || ''} ${job.addressRegion || ''} ${canton}`.toLowerCase(),
+    jobCanton: canton,
   };
   return {
     // Descriptions are identical across recipient locales. Keep the normalized
@@ -1179,9 +1182,10 @@ export function createJobFeatureStore() {
   const geo = (job) => {
     let found = geoByJob.get(job);
     if (!found) {
+      const canton = defaultPartitionCanton(job);
       found = {
-        jobLoc: `${job.location || ''} ${job.addressLocality || ''} ${job.addressRegion || ''} ${job.canton || ''}`.toLowerCase(),
-        jobCanton: String(job.canton || '').toLowerCase(),
+        jobLoc: `${job.location || ''} ${job.addressLocality || ''} ${job.addressRegion || ''} ${canton}`.toLowerCase(),
+        jobCanton: canton,
       };
       geoByJob.set(job, found);
     }

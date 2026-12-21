@@ -160,6 +160,25 @@ describe('«paga dopo»: the charge after the application was sent', () => {
     expect(orderOf(memory).paymentStatus).toBe('authorized');
   });
 
+  it('holds a late saved-card capture until withdrawal delivery is resolved', async () => {
+    const { memory, db } = seed();
+    const sumup = fakeSumUp('paid');
+    const providerCharge = sumup.client.chargeWithSavedCard.getMockImplementation()!;
+    sumup.client.chargeWithSavedCard.mockImplementationOnce(async (...args) => {
+      const checkout = await providerCharge(...args);
+      await db.collection('assisted_applications').doc('order-1').set({
+        unpaidWithdrawal: { status: 'sending' },
+      }, { merge: true });
+      return checkout;
+    });
+    await cycle(db, sumup.client);
+    expect(orderOf(memory)).toMatchObject({
+      paymentStatus: 'authorized',
+      unpaidWithdrawal: { heldPayment: { paymentStatus: 'paid', sumupTransactionId: 'txn-chk-1', amountTotal: 599 } },
+    });
+    expect(orderOf(memory).paidAt).toBeUndefined();
+  });
+
   it('charges once even with two concurrent cycles', async () => {
     const { memory, db } = seed();
     const sumup = fakeSumUp('paid');

@@ -56,12 +56,12 @@ export const DEFAULT_CONFIG = Object.freeze({
   reportIssues: true,
   bucket: 'frontaliere-ticino-crawler',
   project: 'frontaliere-ticino',
-  // Il VM parte alle 21:00 UTC; una nuova ondata si apre solo in questa finestra (ore UTC, estremi inclusi).
-  newWaveWindowUtc: { startHour: 20, endHour: 23 },
+  // Ore UTC intere, estremi inclusi. Ogni avvio ha quasi un’ora di margine per il boot.
+  newWaveWindowsUtc: [{ startHour: 9, endHour: 9 }, { startHour: 21, endHour: 21 }],
   // Un'ondata incompleta si riprende (retry dopo uno spot) solo se piu' giovane di cosi'.
   resumeWithinHours: 8,
   // Dopo un'ondata pianificata nessun'altra parte prima di queste ore (doppio avvio, retry a ondata completa).
-  minWaveGapHours: 12,
+  minWaveGapHours: 11,
   // Cartella del disco della VM con il binario di CloakBrowser (214 MB), montata in ogni gruppo: si scarica una volta per
   // versione invece che a ogni container (misurato: da 60 s a 2417 s per lo stesso file, vedi containerSpec).
   cloakBrowserCache: true,
@@ -143,11 +143,11 @@ export function decideWave({ now, current = null, currentState = null, overrides
   if (current && currentState && !currentState.complete && hoursBetween(now, currentState.createdAt) < config.resumeWithinHours) {
     return { action: 'resume', reason: 'ondata-incompleta', waveId: current.waveId };
   }
-  if (!inWindow(now, config.newWaveWindowUtc)) return { action: 'idle', reason: 'fuori-finestra-e-niente-da-riprendere' };
+  if (!config.newWaveWindowsUtc.some((window) => inWindow(now, window))) return { action: 'idle', reason: 'fuori-finestra-e-niente-da-riprendere' };
   if (currentState && hoursBetween(now, currentState.createdAt) < config.minWaveGapHours) {
     return { action: 'idle', reason: 'ondata-recente-gia-presente' };
   }
-  return { action: 'new', reason: 'finestra-giornaliera' };
+  return { action: 'new', reason: 'finestra-pianificata' };
 }
 
 export function newWaveState({ waveId, config, now, manual = false }) {
@@ -625,6 +625,8 @@ async function runBoot({ env, deps, recorder, startedMs }) {
       registerCurrentIgnoredReason = 'modo-diverso';
     } else if (normalizeGroups(groups).some((group) => !config.groups.includes(group))) {
       registerCurrentIgnoredReason = 'gruppi-incompleti';
+    } else if (!config.newWaveWindowsUtc.some((window) => inWindow(now, window))) {
+      registerCurrentIgnoredReason = 'fuori-finestra';
     }
     if (registerCurrentIgnoredReason) log('registerCurrent-ignorato', { reason: registerCurrentIgnoredReason });
   }

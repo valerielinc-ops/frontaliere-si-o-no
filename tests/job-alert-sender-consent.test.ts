@@ -219,7 +219,8 @@ describe('job-alert sender base-relationship and suppression boundary', () => {
       consent_allowed: true,
       consent_basis: item.meta.consentProof.basis,
       consent_checked_at: item.meta.consentProof.checkedAt,
-      outcome_contract_version: 1,
+      outcome_contract_version: 2,
+      provider_attempt_started_at: sentAt,
     }, sentAt)).toMatchObject({ status: 'valid', basis: 'explicit-alert' });
 
     const freshItem = {
@@ -296,14 +297,16 @@ describe('job-alert sender base-relationship and suppression boundary', () => {
     expect(source).toMatch(/const consentCheckedAt = consentProof\?\.checkedAt \|\| null/);
     expect(source).not.toMatch(/consentProof \? sentAt\.toISOString\(\)/);
     expect(source).toMatch(/consent_checked_at:\s*consentCheckedAt/);
-    expect(source).toMatch(/outcome_contract_version:\s*1/);
+    expect(source).toMatch(/outcome_contract_version:\s*L4_DELIVERY_CONTRACT_VERSION/);
+    expect(source).toMatch(/provider_attempt_started_at:\s*providerAttemptStartedAt/);
     expect(source).toMatch(/consentProof:\s*e\.consentProof/);
   });
 
   it('retains a delayed audience proof at the persisted send boundary', async () => {
     const { db, sets } = createDeliveryFakeDb();
     __setFirestoreAdminForTest(db);
-    const checkedAt = new Date(Date.now() - 60_000).toISOString();
+    const providerAttemptStartedAt = new Date();
+    const checkedAt = new Date(providerAttemptStartedAt.getTime() - 60_000).toISOString();
 
     await persistJobAlertDelivery({
       recipient: { email: 'seeker@example.test' },
@@ -315,7 +318,7 @@ describe('job-alert sender base-relationship and suppression boundary', () => {
           checkedAt,
         },
       },
-    }, { provider: 'maileroo', messageId: 'ref-delayed' });
+    }, { provider: 'maileroo', messageId: 'ref-delayed', providerAttemptStartedAt });
 
     const written = sets[0].data;
     expect(written.consent_checked_at).toBe(checkedAt);
@@ -332,6 +335,8 @@ describe('job-alert sender base-relationship and suppression boundary', () => {
     { proofAgeMs: null, expectedStatus: 'missing' },
   ])('keeps acceptance time before delayed discovery finalization (proof age: $proofAgeMs)', async ({ proofAgeMs, expectedStatus }) => {
     const acceptedAt = Date.now();
+    const attemptAt = acceptedAt - 500;
+    const watermarkRef = {};
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(acceptedAt);
     const { db, sets } = createDeliveryFakeDb();
@@ -344,18 +349,20 @@ describe('job-alert sender base-relationship and suppression boundary', () => {
     });
     __setFirestoreAdminForTest({
       ...db,
+      doc: () => watermarkRef,
       runTransaction: async (run: (tx: object) => unknown) => run({
         get: async (ref: object) => ({
-          exists: true,
+          exists: ref !== watermarkRef,
           data: () => ref === deliveryRef
             ? { deliveryLedger: { [jobDedupKey(job)]: { state: 'ambiguous', claimId: attemptId, at: acceptedAt } } }
             : { discovery: { state: 'pending', attemptId } },
         }),
         set: finalizeDiscovery,
+        create: () => {},
         update: () => {},
       }),
     });
-    const checkedAt = proofAgeMs === null ? null : new Date(acceptedAt - proofAgeMs).toISOString();
+    const checkedAt = proofAgeMs === null ? null : new Date(attemptAt - proofAgeMs).toISOString();
 
     await onSentComposed({
       recipient: { email: 'seeker@example.test' },
@@ -367,12 +374,13 @@ describe('job-alert sender base-relationship and suppression boundary', () => {
         rankingJobs: [job],
         consentProof: checkedAt && { allowed: true, basis: 'subscription', checkedAt },
       },
-    }, { provider: 'maileroo', messageId: 'ref-delayed', ack: 'identified' }, new Date(acceptedAt));
+    }, { provider: 'maileroo', messageId: 'ref-delayed', ack: 'identified', providerAttemptStartedAt: new Date(attemptAt) }, new Date(acceptedAt));
 
     expect(finalizeDiscovery).toHaveBeenCalledOnce();
     expect(sets).toHaveLength(1);
     const written = sets[0].data;
     expect(written.sent_at).toEqual(new Date(acceptedAt));
+    expect(written.provider_attempt_started_at).toEqual(new Date(attemptAt));
     expect(written.consent_checked_at).toBe(checkedAt);
     expect(readDeliveryConsentEvidence(written, written.sent_at)).toMatchObject({ status: expectedStatus });
   });

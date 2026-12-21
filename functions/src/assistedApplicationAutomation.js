@@ -42,7 +42,7 @@ import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { isAssistedApplicationCvKey } from './assistedApplicationCvCheck.js';
 import { photoFilesOf, requiredDocumentsFor } from './assistedApplicationExtraDocuments.js';
 import { postalPacketReadiness } from './assistedApplicationPostalPacket.js';
-import { CANDIDATE_REMINDER_STATES, CANDIDATE_STALE_ARCHIVE_AFTER_MS, TERMINAL_STATES, candidateRequestTelemetryOf, employerWithdrawalPending, needsFactRepair, transition } from './assistedApplicationFlow.js';
+import { CANDIDATE_REMINDER_STATES, CANDIDATE_STALE_ARCHIVE_AFTER_MS, TERMINAL_STATES, candidateRequestTelemetryOf, employerWithdrawalPending, needsFactRepair, paperOnlyWithoutPostal, transition } from './assistedApplicationFlow.js';
 import {
   EMPLOYER_WITHDRAWAL_REASON,
   EMPLOYER_WITHDRAWAL_SLOT_RELEASE,
@@ -472,6 +472,7 @@ export async function claimWatchdogDispatch({ db, orderId, nowMs }) {
     const attempts = Number(flow.dispatch?.attempts) || 1;
     if (!dueAt || dueAt > nowMs || attempts >= MAX_DISPATCH_ATTEMPTS) return null;
     const mode = flow.dispatch?.mode || (flow.state === 'submitting' ? 'submit' : 'draft');
+    if (mode === 'submit' && paperOnlyWithoutPostal((await transaction.get(draftRefFor(db, orderId))).data(), flow)) return null;
     const dispatch = pendingDispatchRecord({ ...flow.dispatch, mode, round: flow.round || 1, requestedAt: nowMs, attempts: attempts + 1 }, nowMs);
     const nextFlow = { ...flow, dispatch, dispatchRecoveryAt: null, updatedAt: nowMs };
     transaction.set(flowRef, { dispatch, dispatchRecoveryAt: null, updatedAt: nowMs }, { merge: true });
@@ -1374,6 +1375,11 @@ export async function runAutomationSweep({ db, runEffect, nowMs = Date.now(), po
         const sendWaitAt = sendWaitDueAt(flow);
         if (sendWaitAt) {
           if (sendWaitAt <= nowMs) {
+            const draft = (await draftRefFor(db, doc.id).get()).data();
+            if (paperOnlyWithoutPostal(draft, flow)) {
+              summary.ignored += 1;
+              continue;
+            }
             const resumed = await runEffect({ db, orderId: doc.id, effect: { type: 'dispatch', mode: 'submit', reason: 'send_limit_resume' }, flow, nowMs });
             await settleQuietly({ db, orderId: doc.id, requestedAt: nowMs, nowMs, confirmed: resumed?.ok !== false });
             if (resumed?.deferred) summary.sendLimitWaits = (summary.sendLimitWaits || 0) + 1;

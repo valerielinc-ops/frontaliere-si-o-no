@@ -7,6 +7,8 @@
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const deWhatsnew: Record<string, string> = {
   'whatsNew.v31030.title': "Initiativbewerbungen",
+  'whatsNew.v31030.similarJobs.title': "Ähnliche Stellen finden",
+  'whatsNew.v31030.similarJobs.desc': "Wenn es für eine Branche im gewählten Kanton keine Stellen gibt, findest du Stellen derselben Branche in Nachbarkantonen oder verwandter Branchen im gewählten Kanton.",
   'whatsNew.v31030.spontaneous.title': "Bewirb dich auch ohne Stellenanzeige",
   'whatsNew.v31030.spontaneous.desc': "Aktiviere in der Stellensuche den Filter «Initiativbewerbungen». Gib auf der Unternehmensseite unter «Initiativbewerbung» deine Wunschposition und optional deinen Wunschbereich an. Das Unternehmen nimmt Initiativbewerbungen an, ohne eine bestimmte Stelle zu besetzen. Wir bereiten deine Bewerbung vor und versenden sie. Zahle sofort 2,99 € oder hinterlege deine Karte für 0 € und zahle 5,99 € erst nach dem Versand. Eine Antwort des Unternehmens ist nicht garantiert.",
   'whatsNew.v31030.answerMemory.title': "Verwende deine Antworten erneut",

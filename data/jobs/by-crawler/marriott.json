@@ -1,7 +1,7 @@
 {
   "crawlerKey": "marriott",
-  "assembledAt": "2026-12-18T23:54:18.860Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-20T22:17:59.056Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "marriott-516f0da0d8e3",
@@ -34,7 +34,7 @@
       "url": "https://careers.marriott.com/stagiaire-superviseur-housekeeping/job/P1-7351596-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.403Z",
+      "crawledAt": "2026-12-20T22:16:36.369Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -86,7 +86,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:54:12.403Z",
+      "validThrough": "2027-01-19T22:16:36.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://careers.marriott.com/stagiaire-restaurant/job/P1-7351608-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.400Z",
+      "crawledAt": "2026-12-20T22:16:36.364Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -181,7 +181,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:54:12.400Z",
+      "validThrough": "2027-01-19T22:16:36.364Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -189,7 +189,7 @@
       "slug": "trainee-bar-marriott-international-geneva",
       "slugByLocale": {
         "it": "trainee-bar-marriott-international-geneva",
-        "en": "trainee-bar-marriott-international-geneva",
+        "en": "stagiaire-bar-marriott-geneva",
         "de": "trainee-bar-marriott-international-geneva",
         "fr": "stagiaire-bar-marriott-geneva"
       },
@@ -215,7 +215,7 @@
       "url": "https://careers.marriott.com/stagiaire-bar/job/P1-7351573-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.397Z",
+      "crawledAt": "2026-12-20T22:16:36.359Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -245,17 +245,18 @@
       },
       "previousSlugsByLocale": {
         "en": [
+          "trainee-bar-marriott-international-geneva"
+        ],
+        "it": [
           "stagiaire-bar-marriott-geneva"
         ],
         "de": [
           "stagiaire-bar-marriott-geneva"
-        ],
-        "it": [
-          "stagiaire-bar-marriott-geneva"
         ]
       },
       "previousSlugs": [
-        "stagiaire-bar-marriott-geneva"
+        "stagiaire-bar-marriott-geneva",
+        "trainee-bar-marriott-international-geneva"
       ],
       "firstSeenAt": "2026-10-13T21:35:52.514Z",
       "salaryMin": 52500,
@@ -273,7 +274,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:54:12.397Z",
+      "validThrough": "2027-01-19T22:16:36.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -307,7 +308,7 @@
       "url": "https://careers.marriott.com/security-agent-50-w-verbier/job/P1-7757440-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.394Z",
+      "crawledAt": "2026-12-20T22:16:36.354Z",
       "addressLocality": "Verbier",
       "streetAddress": "Rue de Medran 70",
       "postalCode": "1936",
@@ -365,7 +366,7 @@
       },
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T23:54:12.394Z",
+      "validThrough": "2027-02-22T22:16:36.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -399,7 +400,7 @@
       "url": "https://careers.marriott.com/sales-manager-senior/job/P1-7807309-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.392Z",
+      "crawledAt": "2026-12-20T22:16:36.350Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -457,7 +458,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T23:54:12.392Z",
+      "validThrough": "2027-03-02T22:16:36.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -491,7 +492,7 @@
       "url": "https://careers.marriott.com/sales-executive/job/P1-7735748-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.388Z",
+      "crawledAt": "2026-12-20T22:16:36.344Z",
       "addressLocality": "Zurich",
       "streetAddress": "Neumuehlequai 42",
       "postalCode": "8001",
@@ -551,7 +552,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T23:54:12.388Z",
+      "validThrough": "2027-02-17T22:16:36.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -585,7 +586,7 @@
       "url": "https://careers.marriott.com/groups-events-executive/job/P1-7757389-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.387Z",
+      "crawledAt": "2026-12-20T22:16:36.341Z",
       "addressLocality": "Zurich",
       "streetAddress": "Neumuehlequai 42",
       "postalCode": "8001",
@@ -643,7 +644,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T23:54:12.387Z",
+      "validThrough": "2027-02-22T22:16:36.341Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -677,7 +678,7 @@
       "url": "https://careers.marriott.com/f-b-supervisor-cdd-3-mois/job/P1-7767919-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.385Z",
+      "crawledAt": "2026-12-20T22:16:36.339Z",
       "addressLocality": "Geneva",
       "streetAddress": "Quai du Mont-Blanc 11",
       "postalCode": "1201",
@@ -736,7 +737,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T23:54:12.385Z",
+      "validThrough": "2027-02-23T22:16:36.339Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -770,7 +771,7 @@
       "url": "https://careers.marriott.com/equipier-polyvalent-lieux-publics/job/P1-7922817-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.382Z",
+      "crawledAt": "2026-12-20T22:16:36.334Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -827,7 +828,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:54:12.382Z",
+      "validThrough": "2027-03-15T22:16:36.334Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -861,7 +862,7 @@
       "url": "https://careers.marriott.com/demi-chef-de-partie-banquets/job/P1-7815652-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.379Z",
+      "crawledAt": "2026-12-20T22:16:36.329Z",
       "addressLocality": "Zurich",
       "streetAddress": "Neumuehlequai 42",
       "postalCode": "8001",
@@ -919,7 +920,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:54:12.379Z",
+      "validThrough": "2027-03-03T22:16:36.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -953,7 +954,7 @@
       "url": "https://careers.marriott.com/demi-chef-de-partie/job/P1-7922880-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.377Z",
+      "crawledAt": "2026-12-20T22:16:36.327Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -1005,7 +1006,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:54:12.377Z",
+      "validThrough": "2027-03-15T22:16:36.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1039,7 +1040,7 @@
       "url": "https://careers.marriott.com/commis-de-cuisine-grill-w-verbier/job/P1-7895455-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.375Z",
+      "crawledAt": "2026-12-20T22:16:36.322Z",
       "addressLocality": "Verbier",
       "streetAddress": "Rue de Medran 70",
       "postalCode": "1936",
@@ -1097,7 +1098,7 @@
       },
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T23:54:12.375Z",
+      "validThrough": "2027-03-08T22:16:36.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1131,7 +1132,7 @@
       "url": "https://careers.marriott.com/commis-de-salle/job/P1-7798395-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.373Z",
+      "crawledAt": "2026-12-20T22:16:36.319Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -1189,7 +1190,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:54:12.373Z",
+      "validThrough": "2027-01-19T22:16:36.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1223,7 +1224,7 @@
       "url": "https://careers.marriott.com/commis-de-cuisine-cdd-3-mois/job/P1-7959705-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.371Z",
+      "crawledAt": "2026-12-20T22:16:36.315Z",
       "addressLocality": "Geneva",
       "streetAddress": "Quai du Mont-Blanc 11",
       "postalCode": "1201",
@@ -1251,6 +1252,9 @@
         "accountName": "",
         "publishEndDate": ""
       },
+      "previousSlugs": [
+        "commis-de-cuisine-cdd-3-mois-marriott-geneva"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "commis-de-cuisine-cdd-3-mois-marriott-geneva"
@@ -1259,9 +1263,6 @@
           "commis-de-cuisine-cdd-3-mois-marriott-geneva"
         ]
       },
-      "previousSlugs": [
-        "commis-de-cuisine-cdd-3-mois-marriott-geneva"
-      ],
       "firstSeenAt": "2026-12-17T22:44:02.565Z",
       "salaryMin": 65500,
       "salaryMax": 82500,
@@ -1278,7 +1279,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:54:12.371Z",
+      "validThrough": "2027-03-18T22:16:36.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1312,7 +1313,7 @@
       "url": "https://careers.marriott.com/commis-patissier-e/job/P1-7976210-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.368Z",
+      "crawledAt": "2026-12-20T22:16:36.310Z",
       "addressLocality": "Zurich",
       "streetAddress": "Neumuehlequai 42",
       "postalCode": "8001",
@@ -1340,6 +1341,9 @@
         "accountName": "",
         "publishEndDate": ""
       },
+      "previousSlugs": [
+        "commis-patissier-e-marriott-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "commis-patissier-e-marriott-zurich"
@@ -1348,9 +1352,6 @@
           "commis-patissier-e-marriott-zurich"
         ]
       },
-      "previousSlugs": [
-        "commis-patissier-e-marriott-zurich"
-      ],
       "firstSeenAt": "2026-12-17T22:44:02.551Z",
       "salaryMin": 73000,
       "salaryMax": 91500,
@@ -1367,7 +1368,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:54:12.368Z",
+      "validThrough": "2027-03-18T22:16:36.310Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1401,7 +1402,7 @@
       "url": "https://careers.marriott.com/chef-de-rang-w-verbier/job/P1-7902276-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.366Z",
+      "crawledAt": "2026-12-20T22:16:36.307Z",
       "addressLocality": "Verbier",
       "streetAddress": "Rue de Medran 70",
       "postalCode": "1936",
@@ -1455,7 +1456,7 @@
       },
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:54:12.366Z",
+      "validThrough": "2027-03-15T22:16:36.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1489,7 +1490,7 @@
       "url": "https://careers.marriott.com/chef-de-rang/job/P1-7798363-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.363Z",
+      "crawledAt": "2026-12-20T22:16:36.302Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -1544,7 +1545,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T23:54:12.363Z",
+      "validThrough": "2027-03-02T22:16:36.302Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1578,7 +1579,7 @@
       "url": "https://careers.marriott.com/barman-maid/job/P1-7807360-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.360Z",
+      "crawledAt": "2026-12-20T22:16:36.296Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -1636,7 +1637,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T23:54:12.360Z",
+      "validThrough": "2027-03-02T22:16:36.296Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1670,7 +1671,7 @@
       "url": "https://careers.marriott.com/apprenti-spécialiste-en-restauration-cfc/job/P1-7955194-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:54:12.351Z",
+      "crawledAt": "2026-12-20T22:16:36.279Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -1698,6 +1699,9 @@
         "accountName": "",
         "publishEndDate": ""
       },
+      "previousSlugs": [
+        "apprenti-specialiste-en-restauration-cfc-marriott-geneva"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "apprenti-specialiste-en-restauration-cfc-marriott-geneva"
@@ -1706,9 +1710,6 @@
           "apprenti-specialiste-en-restauration-cfc-marriott-geneva"
         ]
       },
-      "previousSlugs": [
-        "apprenti-specialiste-en-restauration-cfc-marriott-geneva"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:44:02.498Z",
       "salaryMin": 52500,
@@ -1726,7 +1727,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:54:12.351Z",
+      "validThrough": "2027-03-18T22:16:36.279Z",
       "validThroughSource": "last-observed-window"
     }
   ]

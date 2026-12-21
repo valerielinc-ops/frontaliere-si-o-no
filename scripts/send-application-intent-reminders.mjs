@@ -52,6 +52,8 @@ import {
   inspectLiveJobs,
 } from './lib/job-pages-live-checker.mjs';
 import { getFirestoreDb } from './lib/firestore-admin.mjs';
+import { isOpenJobAlertJob } from './lib/job-alert-newness.mjs';
+import { selectLiveListingInventoryInSourceOrder } from './lib/active-job-liveness.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -122,9 +124,12 @@ async function loadLiveLinkChecker(allJobs, datasetAtMs) {
   });
 }
 
-function loadJobsById() {
+function loadJobsById(nowMs = Date.now()) {
   const jobs = _jobsForTest || readJsonFile(JOBS_PATH);
-  return new Map(jobs.map((job) => [job.id, job]));
+  const liveJobs = selectLiveListingInventoryInSourceOrder(
+    (Array.isArray(jobs) ? jobs : []).filter((job) => isOpenJobAlertJob(job, nowMs)),
+  );
+  return new Map(liveJobs.map((job) => [job.id, job]));
 }
 
 function snapshotExists(snapshot) {

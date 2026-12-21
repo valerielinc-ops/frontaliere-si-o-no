@@ -2165,8 +2165,8 @@
       "de": {
         "maschinenfuhrer-in-milchabfullung-emmi-ch-bc74efd2": "TG",
         "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2": "TG",
-        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell": "TG",
-        "maschinenfuhrer-in-milchabfullung-emmi-ch-717f3396": "TG"
+        "maschinenfuhrer-in-milchabfullung-emmi-ch-717f3396": "TG",
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-76875cbf": "TG"
       },
       "fr": {
         "conducteur-trice-de-machines-pour-le-remplissage-du-lait-emmi-bischofszell-thurgau-22f4d2c8": "TG",
@@ -3411,7 +3411,7 @@
     "slugByLocale": {
       "it": "operatore-operatrice-di-impianto-confezionamento-secondario-emmi-suhr-aargau",
       "en": "secondary-packaging-line-operator-emmi-suhr-aargau",
-      "de": "anlagenfuhrer-in-weiterverpackung-emmi-suhr",
+      "de": "anlagenfuhrer-in-weiterverpackung-emmi-suhr-bd2e720b",
       "fr": "operateur-operatrice-de-ligne-de-reconditionnement-emmi-suhr-aargau"
     },
     "sector": "Food & Beverage (dairy)",
@@ -3428,7 +3428,8 @@
       ],
       "de": [
         "anlagenfuhrer-in-weiterverpackung-emmi-ch-c2a8014c",
-        "anlagenfuhrer-in-weiterverpackung-emmi-ch"
+        "anlagenfuhrer-in-weiterverpackung-emmi-ch",
+        "anlagenfuhrer-in-weiterverpackung-emmi-suhr"
       ],
       "fr": [
         "anlagenfuhrer-in-weiterverpackung-emmi-suhr-bd2e720b",
@@ -3453,7 +3454,8 @@
         "anlagenfuhrer-in-weiterverpackung-emmi-suhr-bd2e720b": "AG"
       },
       "de": {
-        "anlagenfuhrer-in-weiterverpackung-emmi-ch-c2a8014c": "AG"
+        "anlagenfuhrer-in-weiterverpackung-emmi-ch-c2a8014c": "AG",
+        "anlagenfuhrer-in-weiterverpackung-emmi-suhr-bd2e720b": "AG"
       },
       "fr": {
         "anlagenfuhrer-in-weiterverpackung-emmi-suhr-bd2e720b": "AG"
@@ -3462,7 +3464,8 @@
     "previousSlugs": [
       "anlagenfuhrer-in-weiterverpackung-emmi-ch-c2a8014c",
       "anlagenfuhrer-in-weiterverpackung-emmi-suhr-bd2e720b",
-      "anlagenfuhrer-in-weiterverpackung-emmi-ch"
+      "anlagenfuhrer-in-weiterverpackung-emmi-ch",
+      "anlagenfuhrer-in-weiterverpackung-emmi-suhr"
     ]
   },
   {
@@ -3859,6 +3862,9 @@
       "fr": [
         "anlagenfuhrer-in-portionen-emmi-ch-3a4a612a",
         "anlagenfuhrer-in-portionen-emmi-ch"
+      ],
+      "de": [
+        "anlagenfuhrer-in-portionen-emmi-ch-3a4a612a"
       ]
     },
     "postalCode": "3422",
@@ -6800,6 +6806,7 @@
         "techniker-in-automation-emmi-dagmersellen-7a202808",
         "automation-technician-emmi-dagmersellen",
         "technicien-ne-en-automatisation-emmi-dagmersellen",
+        "techniker-in-automation-emmi-dagmersellen-e1c0fa5e",
         "techniker-in-automation-emmi-dagmersellen",
         "techniker-in-automation-emmi-ch"
       ],
@@ -8984,6 +8991,9 @@
         "planificateur-de-production-emmi-kirchberg-bern",
         "produktionsplaner-in-emmi-kirchberg",
         "produktionsplaner-in-emmi-ch"
+      ],
+      "de": [
+        "produktionsplaner-in-emmi-ch-83cb4b96"
       ]
     },
     "postalCode": "3072",
@@ -9193,8 +9203,8 @@
         "operatore-di-sistema-nella-preparazione-del-formaggio-emmi-emmen-luzern",
         "system-operator-in-cheese-preparation-emmi-emmen-luzern",
         "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen",
-        "maschinenfuhrer-in-emmi-emmen",
         "maschinenfuhrer-in-emmi-ch-58fde093",
+        "maschinenfuhrer-in-emmi-emmen",
         "anlagenfuhrer-in-100-emmi-ch",
         "anlagenfuhrer-in-100-emmi-frenkendorf",
         "anlagenfuhrer-in-emmi-ch",
@@ -9347,8 +9357,8 @@
         "plant-operator-emmi-frenkendorf-basel-landschaft": "BE",
         "operateur-trice-d-installation-emmi-frenkendorf-basel-landschaft": "BE",
         "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen": "BE",
-        "maschinenfuhrer-in-emmi-emmen": "BE",
-        "maschinenfuhrer-in-emmi-ch-58fde093": "LU"
+        "maschinenfuhrer-in-emmi-ch-58fde093": "LU",
+        "maschinenfuhrer-in-emmi-emmen-1c17ea4f": "BE"
       },
       "fr": {
         "operatore-di-impianto-mixmatic-emmi-ostermundigen-bern": "BE",
@@ -9464,6 +9474,7 @@
         "maschinenfuhrer-in-emmi-emmen-15307bb1"
       ],
       "de": [
+        "maschinenfuhrer-in-emmi-ch-af109c0b",
         "maschinenfuhrer-in-emmi-emmen"
       ]
     },
@@ -9509,8 +9520,8 @@
         "maschinenfuhrer-in-emmi-emmen-15307bb1": "BE"
       },
       "de": {
-        "maschinenfuhrer-in-emmi-emmen": "BE",
-        "maschinenfuhrer-in-emmi-ch-af109c0b": "BE"
+        "maschinenfuhrer-in-emmi-ch-af109c0b": "BE",
+        "maschinenfuhrer-in-emmi-emmen-15307bb1": "BE"
       }
     }
   },
@@ -16810,8 +16821,8 @@
       ],
       "de": [
         "anlagenfuhrer-in-emmi-ch-70ee8ed5",
-        "maschinenfuhrer-in-emmi-emmen",
         "maschinenfuhrer-in-emmi-ch-a9d6d3fc",
+        "maschinenfuhrer-in-emmi-emmen",
         "anlagenfuhrer-in-emmi-ch"
       ],
       "fr": [
@@ -39705,6 +39716,9 @@
       "fr": [
         "laborant-in-emmi-ch-4ab2a189",
         "laborant-in-emmi-ch"
+      ],
+      "de": [
+        "laborant-in-emmi-ch-4ab2a189"
       ]
     },
     "postalCode": "6252",
@@ -48187,6 +48201,9 @@
       "fr": [
         "anlagenfuhrer-in-kasereiberei-emmi-ch-e4afa4a6",
         "anlagenfuhrer-in-kasereiberei-emmi-ch"
+      ],
+      "de": [
+        "anlagenfuhrer-in-kasereiberei-emmi-ch-e4afa4a6"
       ]
     },
     "postalCode": "6252",
@@ -48881,6 +48898,9 @@
       "fr": [
         "anlagenfuhrer-in-trocknung-emmi-ch-370df9d1",
         "anlagenfuhrer-in-trocknung-emmi-ch"
+      ],
+      "de": [
+        "anlagenfuhrer-in-trocknung-emmi-ch-370df9d1"
       ]
     },
     "postalCode": "6252",

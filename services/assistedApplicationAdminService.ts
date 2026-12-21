@@ -196,6 +196,20 @@ export interface AssistedApplicationAutomationView {
     job: { source: string; title: string; applyUrl: string } | null;
     liveness: { result: string | null; code: string | null; datasetGone: boolean } | null;
     channel: { type: string; label: string; email: string; applyUrl: string; requiresAccount: boolean } | null;
+    submissionMethod?: {
+      method: 'online' | 'email' | 'postal' | 'in_person' | 'unknown';
+      quote: string;
+      emailExcludedQuote: string;
+      recipient: string;
+      address: string;
+      deadline: string;
+      envelopeMarking: string;
+      photoQuote: string;
+    } | null;
+    postalSubmissionProposal?: Pick<PostalSubmissionView, 'recipient' | 'address' | 'deadline' | 'envelopeMarking' | 'instructions'> & {
+      photoRequested: boolean;
+    } | null;
+    uploadedDocumentIds?: string[];
     portalContract?: AutomationPortalContractView | null;
     verdict: 'strong' | 'good' | 'weak' | 'poor' | null;
     summaryIt: string;
@@ -274,7 +288,7 @@ export interface AssistedApplicationAdminOrder {
   copyVariant?: string;
   layoutVariant?: string;
   paymentStatus: string;
-  unpaidWithdrawal?: { status: string; channel: string; preview: string; paymentAfterWithdrawalAt: number | null; paidAfterIntentAt: number | null; paymentBeforeWithdrawalConfirmedAt: number | null } | null;
+  unpaidWithdrawal?: { status: string; channel: string; preview: string; paymentAfterWithdrawalAt: number | null; paidAfterIntentAt: number | null; paymentInVerification: boolean; paymentBeforeWithdrawalConfirmedAt: number | null } | null;
   /** `on_submission` = card registered, charged after the send; absent = paid at checkout. */
   paymentOption?: string | null;
   /** The charge of a send-then-pay order: `status` `held`, `unknown` and `failed` need the owner; `reason` says why it is held. */

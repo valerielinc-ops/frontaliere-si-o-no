@@ -17391,16 +17391,14 @@
     "slugByLocale": {
       "it": "infermiera-hf-fh-60-100-spitex-rechtes-limmattal-weiningen-zh",
       "en": "dipl-nurse-hf-fh-60-100-spitex-rechtes-limmattal-weiningen-zh",
-      "de": "dipl-pflegefachperson-hf-fh-60-100-spitex-ch-weiningen-zh",
+      "de": "dipl-pflegefachperson-hf-fh-60-100-spitex-ch-weiningen-zh-af04285e",
       "fr": "infirmiere-diplomee-hf-fh-60-100-spitex-rechtes-limmattal-weiningen-zh"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-26T09:31:47.659Z",
-    "previousSlugs": [
-      "dipl-pflegefachperson-hf-fh-60-100-spitex-ch-weiningen-zh"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "dipl-pflegefachperson-hf-fh-60-100-spitex-ch-weiningen-zh-af04285e",
         "dipl-pflegefachperson-hf-fh-60-100-spitex-ch-weiningen-zh"
       ],
       "en": [
@@ -17408,6 +17406,9 @@
       ],
       "fr": [
         "dipl-pflegefachperson-hf-fh-60-100-spitex-ch-weiningen-zh"
+      ],
+      "de": [
+        "dipl-pflegefachperson-hf-fh-60-100-spitex-ch-weiningen-zh-af04285e"
       ]
     },
     "postalCode": "8104",
@@ -17420,15 +17421,21 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "dipl-pflegefachperson-hf-fh-60-100-spitex-ch-weiningen-zh": "ZH"
+        "dipl-pflegefachperson-hf-fh-60-100-spitex-ch-weiningen-zh-af04285e": "ZH"
       },
       "en": {
         "dipl-pflegefachperson-hf-fh-60-100-spitex-ch-weiningen-zh": "ZH"
       },
       "fr": {
         "dipl-pflegefachperson-hf-fh-60-100-spitex-ch-weiningen-zh": "ZH"
+      },
+      "de": {
+        "dipl-pflegefachperson-hf-fh-60-100-spitex-ch-weiningen-zh-af04285e": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "dipl-pflegefachperson-hf-fh-60-100-spitex-ch-weiningen-zh"
+    ]
   },
   {
     "slug": "infermiere-diplomato-sss-sup-con-gestione-dei-casi-80-100-spitex-spitex-rechtes-limmattal-weiningen-zh",
@@ -17452,16 +17459,23 @@
     "slugByLocale": {
       "it": "infermiere-diplomato-sss-sup-con-gestione-dei-casi-80-100-spitex-spitex-rechtes-limmattal-weiningen-zh",
       "en": "dipl-nurse-hf-fh-with-case-management-80-100-spitex-spitex-rechtes-limmattal-weiningen-zh",
-      "de": "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh",
+      "de": "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh-88672ebb",
       "fr": "dipl-infirmiere-hf-fh-avec-gestion-de-cas-80-100-spitex-rechtes-limmattal-weiningen-zh"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-26T09:31:47.659Z",
-    "previousSlugs": [
-      "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh-88672ebb",
+        "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh"
+      ],
+      "en": [
+        "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh"
+      ],
+      "de": [
+        "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh-88672ebb"
+      ],
+      "fr": [
         "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh"
       ]
     },
@@ -17475,9 +17489,15 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh": "ZH"
+        "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh-88672ebb": "ZH"
+      },
+      "de": {
+        "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh-88672ebb": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh"
+    ]
   },
   {
     "slug": "ausiliario-a-di-cura-crs-con-attestato-di-capacita-50-spitex-greifensee-zentrum-im-hof-greifensee",

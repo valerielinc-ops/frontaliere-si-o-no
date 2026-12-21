@@ -1,6 +1,7 @@
 import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { readJobsArrayStrict } from './shared/readJobsDatasetStrict';
+import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 /**
  * Build-time aggregator for the profession landings (AE-3 template B).
  *
@@ -41,6 +42,14 @@ import { jobMatchesCity, type CityHubKey } from './cityJobsHub';
 import { PROFESSION_CITY_DEFS } from './professionCityData';
 import { SECTION_LEGACY_TI_ROOT } from './shared/cantonSection';
 import { ARCHITECT_TECH_QUALIFIER_RE } from './shared/architectTechQualifier';
+import {
+  FRENCH_WAIT_STAFF,
+  SERVICE_STAFF_TITLE,
+  DRIVER_TITLE_ADDITIONS,
+  ACCOUNTING_TITLE_ADDITIONS,
+  EDUCATOR_TITLE_ADDITIONS,
+  HEALTHCARE_ASSISTANT_TITLE_ADDITIONS,
+} from './shared/jobRoleTitleSignals';
 import { CULINARY_ROLE_TITLE } from '../scripts/lib/culinary-role.mjs';
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -49,6 +58,9 @@ import { CULINARY_ROLE_TITLE } from '../scripts/lib/culinary-role.mjs';
 interface JobRecord {
   id?: string;
   slug?: string;
+  expiredAt?: string;
+  sourceUrl?: string;
+  sourceIdentity?: string;
   slugByLocale?: Partial<Record<ProfessionLocale, string>>;
   title?: string;
   titleByLocale?: Partial<Record<ProfessionLocale, string>>;
@@ -204,12 +216,12 @@ const PROFESSION_MATCHERS: Record<ProfessionId, ProfessionMatcher> = {
     title: /\b(?:(ingegner[eia]\b|ing[ée]nieur(?!bau)|ingenieur(?!bau))|(engineer|engineering specialist)\b)/i,
   },
   educatore: {
-    title: /\b(educator|educatore|educatrice|erzieher|éducateur|educateur|sozialp[äa]dagog|fachperson betreuung|operatore socio-?educativ|asilo nido|nido d'?infanzia)/i,
+    title: new RegExp(/\b(educator|educatore|educatrice|erzieher|éducateur|educateur|sozialp[äa]dagog|fachperson betreuung|operatore socio-?educativ|asilo nido|nido d'?infanzia)/i.source + '|' + EDUCATOR_TITLE_ADDITIONS.source, 'i'),
   },
   autista: {
     // Stem-only alternation — the trailing `\b` voided `autist` against the
     // only forms that actually occur ("Autista", "Autisti", "Chauffeure").
-    title: /\b(autist|chauffeur|conducente|camionist|berufsfahrer|lkw-?fahrer|truck driver|delivery driver)/i,
+    title: new RegExp(/\b(autist|chauffeur|conducente|camionist|berufsfahrer|lkw-?fahrer|truck driver|delivery driver)/i.source + '|' + DRIVER_TITLE_ADDITIONS.source, 'i'),
   },
   muratore: {
     title: /\b(murator|maurer|mason|maçon|macon|carpentier|carpentiere|bauarbeiter|construction worker|capomastr|casserator)/i,
@@ -220,10 +232,8 @@ const PROFESSION_MATCHERS: Record<ProfessionId, ProfessionMatcher> = {
     // ristorazione` alternative catches the official Swiss job-title forms
     // EOC uses ("Impiegato/a della ristorazione", "Collaboratore/trice di
     // ristorazione") that carry no camerier/kellner/waiter stem at all (#5413).
-    // Keep WOKIN's German forms narrow: bare `Servicemitarbeiter` is also used
-    // for customer-service jobs, while these source titles carry either the
-    // published workload range or an explicit restaurant qualifier.
-    title: /\b(camerier|kellner|waiter|waitress|serveur|serveuse|servicemitarbeiter(?:\/in)?\s+\d{1,3}\s*[–-]\s*\d{1,3}\s*%|servicehilfskraft\s+(?:rastaurant|restaurant)|restaurantangestellt|chef de rang|commis de salle|barista|barkeeper|(?:impiegat|collaborat)\S*\s+(?:di|della)\s+ristorazione)/i,
+    // The shared additions cover Swiss service titles and civil-service/IT lookalikes.
+    title: new RegExp(/\b(camerier|kellner|waiter|waitress|servicemitarbeiter(?:\/in)?\s+\d{1,3}\s*[–-]\s*\d{1,3}\s*%|servicehilfskraft\s+(?:rastaurant|restaurant)|restaurantangestellt|chef de rang|commis de salle|barista|barkeeper|(?:impiegat|collaborat)\S*\s+(?:di|della)\s+ristorazione)/i.source + '|' + FRENCH_WAIT_STAFF.source + '|' + SERVICE_STAFF_TITLE.source, 'i'),
   },
   elettricista: {
     title: /\b(elettricist|elektriker|electrician|électricien|electricien|elektromonteur|elektroinstallat)/i,
@@ -260,7 +270,7 @@ const PROFESSION_MATCHERS: Record<ProfessionId, ProfessionMatcher> = {
     // ("Operatori Sociosanitari"). Note `socio` stays open-ended, as before,
     // so socio-assistenziale keeps resolving here — consistent with
     // SECTOR_MATCHERS.oss, which already lists `operatore socio assistenz`.
-    title: /(\boss\b|operat(?:ore|rice|ori|rici)(?:\/\w+)?\s+socio|socio-?sanitari|sociosanitari|fachfrau gesundheit|fachmann gesundheit|\bfage\b|assistant en soins|aide-?soignant)/i,
+    title: new RegExp(/(\boss\b|operat(?:ore|rice|ori|rici)(?:\/\w+)?\s+socio|socio-?sanitari|sociosanitari|fachfrau gesundheit|fachmann gesundheit|\bfage\b|assistant en soins|aide-?soignant)/i.source + '|' + HEALTHCARE_ASSISTANT_TITLE_ADDITIONS.source, 'i'),
   },
   'ottico-optometrista': {
     // No leading `\b` on the DE/FR stems: the role noun is the tail of a
@@ -273,7 +283,7 @@ const PROFESSION_MATCHERS: Record<ProfessionId, ProfessionMatcher> = {
     exclude: /(ottica adattiva|fibra ottic|sensore ottic|microscopio ottic|lettore ottic|cavo ottic|disco ottic|amplificatore ottic|ricercator|postdoc|dottorato|fisica|physics|laser)/i,
   },
   contabile: {
-    title: /\b(contabil|buchhalt|comptab|accountant|accounting)/i,
+    title: new RegExp(/\b(contabil|buchhalt|comptab|accountant|accounting)/i.source + '|' + ACCOUNTING_TITLE_ADDITIONS.source, 'i'),
   },
   'assistente-sociale': {
     // `assistente sociale` was singular-only and missed the plural/feminine
@@ -502,7 +512,8 @@ export function aggregateProfessionJobs(
   if (_snapshotCache && _cacheRootDir === rootDir) return _snapshotCache;
 
   const allJobs = loadJobs(rootDir);
-  const jobs = allJobs.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI');
+  const liveInventory = selectLiveListingInventory(allJobs);
+  const jobs = liveInventory.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI');
   const out = {} as Record<ProfessionId, ProfessionJobsSnapshot>;
   for (const id of PROFESSION_IDS) {
     out[id] = buildSnapshotForProfession(jobs, PROFESSION_MATCHERS[id], now, true);
@@ -604,7 +615,7 @@ export function aggregateProfessionJobsByCanton(
 ): Record<string, Record<AnyProfessionId, ProfessionJobsSnapshot>> {
   if (_cantonSnapshotCache && _cantonCacheRootDir === rootDir) return _cantonSnapshotCache;
 
-  const allJobs = loadJobs(rootDir);
+  const allJobs = selectLiveListingInventory(loadJobs(rootDir));
   const byCanton = new Map<string, JobRecord[]>();
   for (const job of allJobs) {
     const key = jobCantonUrlKey(job);
@@ -677,15 +688,15 @@ export function aggregateProfessionJobsByCity(
   if (_citySnapshotCache && _cityCacheRootDir === rootDir) return _citySnapshotCache;
 
   const allJobs = loadJobs(rootDir);
+  const liveInventory = selectLiveListingInventory(allJobs);
 
   const out = {} as Record<CityHubKey, Record<ProfessionId, ProfessionJobsSnapshot>>;
   for (const def of PROFESSION_CITY_DEFS) {
-    const cantonJobs = allJobs.filter(
-      (job) => resolveJobCanton(job as { canton?: string; location?: string }) === def.cantonUrlKey,
-    );
-    const cityJobs = def.isTi
-      ? cantonJobs.filter((job) => jobMatchesCity(job, def.key))
-      : cantonJobs.filter((job) => jobMatchesChCity(job, def.display));
+    const cityJobs = liveInventory.filter((job) =>
+      resolveJobCanton(job as { canton?: string; location?: string }) === def.cantonUrlKey
+      && (def.isTi
+        ? jobMatchesCity(job, def.key)
+        : jobMatchesChCity(job, def.display)));
     const perProfession = {} as Record<ProfessionId, ProfessionJobsSnapshot>;
     for (const id of PROFESSION_IDS) {
       // `includeAllJobs`: the city landing names its real offers

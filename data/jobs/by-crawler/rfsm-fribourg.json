@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rfsm-fribourg",
-  "assembledAt": "2026-12-19T21:40:25.954Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T23:01:21.310Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "rfsm-fribourg-8c1a6f1a97d0",
@@ -35,7 +35,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Direktionssekret%C3%A4rin%2C-%C3%84rztliche-Direktion-Sektor-II-Erwachsenen%2C-FNPG-Marsens-und-VsG-Grey/1377975557/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:39:14.279Z",
+      "crawledAt": "2026-12-20T22:59:56.550Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -90,7 +90,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:39:14.279Z",
+      "validThrough": "2027-02-18T22:59:56.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Oberarzt-%C3%A4rztin-FNPG-Bereich-Erwachsenenpsychiatrie-und-psychotherapie-Grey/1350362257/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:39:13.611Z",
+      "crawledAt": "2026-12-20T22:59:55.894Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -179,7 +179,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:39:13.611Z",
+      "validThrough": "2027-01-19T22:59:55.894Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -188,7 +188,7 @@
       "slugByLocale": {
         "it": "salute-professionale-fnpg-stazione-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens",
         "en": "professional-health-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens",
-        "de": "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens",
+        "de": "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens",
         "fr": "sante-professionnelle-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens"
       },
       "company": "RFSM - Réseau fribourgeois santé mentale",
@@ -214,7 +214,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-FachfrauFachmann-Gesundheit%2C-FNPG%2C-Station-Merkur-Grey/1377986657/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:39:12.934Z",
+      "crawledAt": "2026-12-20T22:59:55.217Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -235,7 +235,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens"
+          "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens"
         ],
         "it": [
           "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens"
@@ -248,7 +248,8 @@
         ]
       },
       "previousSlugs": [
-        "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens"
+        "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens",
+        "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens"
       ],
       "firstSeenAt": "2026-11-20T09:46:38.412Z",
       "salaryMin": 85000,
@@ -266,7 +267,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:39:12.934Z",
+      "validThrough": "2027-02-18T22:59:55.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -300,7 +301,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Assistenzarzt-%C3%A4rztin-FNPG-Bereich-Erwachsenenpsychiatrie-und-psychotherapie-Grey/1350361957/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:39:12.268Z",
+      "crawledAt": "2026-12-20T22:59:54.547Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -365,7 +366,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:39:12.268Z",
+      "validThrough": "2027-01-19T22:59:54.547Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -400,7 +401,7 @@
       "url": "https://jobs.fr.ch/job/Givisiez%2C-CH-Psychologue-psychoth%C3%A9rapeute%2C-RFSM-Givisiez-CPP-Clinique-de-jour-Sari/1374701757/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:39:10.877Z",
+      "crawledAt": "2026-12-20T22:59:53.199Z",
       "addressLocality": "Givisiez",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -459,7 +460,7 @@
       },
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:39:10.877Z",
+      "validThrough": "2027-01-19T22:59:53.199Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -494,7 +495,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Chef-fe-de-clinique%2C-RFSM-Secteur-psychiatrie-et-psychoth%C3%A9rapie-adulte-Gruy/1350362157/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:39:10.196Z",
+      "crawledAt": "2026-12-20T22:59:52.527Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -555,7 +556,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:39:10.196Z",
+      "validThrough": "2027-01-19T22:59:52.527Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -589,7 +590,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-M%C3%A9decin-assistant-e%2C-RFSM-Secteur-psychiatrie-et-psychoth%C3%A9rapie-adulte-Gruy/1350361857/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:39:09.508Z",
+      "crawledAt": "2026-12-20T22:59:51.869Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -668,7 +669,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:39:09.508Z",
+      "validThrough": "2027-01-19T22:59:51.869Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -702,7 +703,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Assistant-e-en-soins-et-sant%C3%A9-communautaire%2C-RFSM-Villars-sur-Gl%C3%A2ne-Unit%C3%A9-Merkur-Gruy/1377986557/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:39:08.841Z",
+      "crawledAt": "2026-12-20T22:59:51.176Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -753,7 +754,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:39:08.841Z",
+      "validThrough": "2027-02-18T22:59:51.176Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -788,7 +789,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Infirmier-%C3%A8re%2C-RFSM-Marsens-et-Villars-sur-Gl%C3%A2ne-pour-les-candidatures-spontan%C3%A9es-Gruy/1349950757/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:39:08.129Z",
+      "crawledAt": "2026-12-20T22:59:50.480Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -848,7 +849,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:39:08.129Z",
+      "validThrough": "2027-01-19T22:59:50.480Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -883,7 +884,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Secr%C3%A9taire-de-direction%2C-Direction-m%C3%A9dicale-Secteur-II-Adultes%2C-RFSM-Marsens-et-Villars-sur-Gl%C3%A2ne-Gruy/1377975457/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:39:07.445Z",
+      "crawledAt": "2026-12-20T22:59:49.803Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -932,7 +933,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:39:07.445Z",
+      "validThrough": "2027-02-18T22:59:49.803Z",
       "validThroughSource": "last-observed-window"
     }
   ]

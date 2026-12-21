@@ -32,6 +32,8 @@
  * the real planAlertMatch and tests can break it on purpose.
  */
 
+import { ALL_CANTON_CODES } from './crawler-location-config.mjs';
+
 /** Upper bound on probes per run, declared in the log and in the report. */
 export const MATCHER_HEALTH_MAX_PROBES = 200;
 
@@ -47,6 +49,7 @@ export const MATCHER_HEALTH_PROBE_KINDS = {
 };
 
 const MIN_TITLE_TOKEN_LENGTH = 4;
+const SWISS_CANTON_CODES = new Set(ALL_CANTON_CODES.map((code) => code.toLowerCase()));
 
 /** Grouping key only — the matcher never sees this value. */
 function professionGroupKey(value) {
@@ -59,13 +62,13 @@ function professionGroupKey(value) {
 }
 
 /**
- * The canton exactly as the matcher derives it (`jobMatchFeatures.jobCanton`
- * and the cantonFilter normalisation in services/jobAlertMatching.mjs:
- * lowercased, NOT trimmed). A trimmed probe canton would fail on a healthy
- * matcher for a row stored as 'TI ', blaming the matcher for a data defect.
+ * A canonical canton code in the same normalized form used by the matcher.
+ * Invalid source strings stay unresolved instead of generating a synthetic
+ * cantonFilter for a value the domain does not recognize.
  */
 function jobCanton(job) {
-  return String(job?.canton || '').toLowerCase();
+  const canton = String(job?.canton || '').trim().toLowerCase();
+  return SWISS_CANTON_CODES.has(canton) ? canton : '';
 }
 
 function jobCategoryLabel(job) {
@@ -97,7 +100,7 @@ function canSeedProbe(job, probeLocale = MATCHER_HEALTH_PROBE_LOCALE) {
   return Boolean(job)
     && job.canary !== true
     && (job.needsRetranslation !== true || probeLocale === (job.sourceLang || 'it'))
-    && jobCanton(job).trim() !== ''
+    && jobCanton(job) !== ''
     && titleProfessionToken(job.title) !== '';
 }
 

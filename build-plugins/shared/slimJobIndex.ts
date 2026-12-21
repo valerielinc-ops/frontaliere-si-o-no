@@ -14,6 +14,10 @@
 // across the two plugins would let them drift (AGENTS.md §6).
 
 import { localizedJobDisplayTitle } from '../../scripts/lib/job-title-identity.mjs';
+import {
+  copyListingIdentityProof,
+  hasReliableListingIdentity,
+} from '../../scripts/lib/listing-inventory-identity.mjs';
 import { jobDescriptionPreview } from '../../services/jobs/descriptionPreview';
 
 /** Fields included in the slim index file (listing + filtering + routing + the
@@ -38,6 +42,9 @@ import { jobDescriptionPreview } from '../../services/jobs/descriptionPreview';
  * for the end-to-end proof (alias slug → shard → canonical slug + id + canton). */
 export const SLIM_INDEX_FIELDS: ReadonlySet<string> = new Set([
   'id', 'slug',
+  // Identity proof survives the JSON boundary. A generated fallback id/slug
+  // cannot turn an originally ambiguous source row into a dedupe key.
+  'listingIdentityReliable',
   'title',
   'descriptionPreview',
   'company', 'companyKey', 'companyLogoKey', 'companyDomain', 'url', 'applyUrl',
@@ -72,6 +79,7 @@ export function firstPageIndexFileName(locale: string): string {
 
 export interface JobEntry {
   id?: string;
+  listingIdentityReliable?: boolean;
   title?: string;
   description?: string;
   descriptionPreview?: string;
@@ -107,7 +115,7 @@ export function buildLocaleJob(job: JobEntry, locale: string): Record<string, un
 
   const description = descriptionByLocale?.[locale] || job.description || '';
 
-  return {
+  const localeJob = {
     ...rest,
     // The locale's translated title, the employer's original only when the
     // locale has no usable translation (scripts/lib/job-title-identity.mjs).
@@ -118,12 +126,17 @@ export function buildLocaleJob(job: JobEntry, locale: string): Record<string, un
     slug: slugByLocale?.[locale] || job.slug || '',
     ...(strippedCanonical ? { canonicalContent: strippedCanonical } : {}),
   };
+  return copyListingIdentityProof(job, localeJob);
 }
 
 /** Keep only SLIM_INDEX_FIELDS from a (locale-flattened) job record. */
 export function buildLocaleJobSlim(localeJob: Record<string, unknown>): Record<string, unknown> {
   const slim: Record<string, unknown> = {};
   for (const key of SLIM_INDEX_FIELDS) {
+    if (key === 'listingIdentityReliable') {
+      slim[key] = hasReliableListingIdentity(localeJob);
+      continue;
+    }
     // Concierge consumes this index. Only source deadlines establish urgency
     // or expiry for a proposal. Synthetic JobPosting windows stay in detail data.
     if ((key === 'validThrough' || key === 'validThroughSource')

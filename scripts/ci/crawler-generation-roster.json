@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 755,
+  "crawlerCount": 758,
   "groups": {
     "10": [
       "atec-personal",
@@ -270,6 +270,7 @@
       "proton",
       "recruitingapp-1123",
       "relewant",
+      "rero-ag",
       "siemens-healthineers",
       "spital-zofingen",
       "sygnum",
@@ -288,6 +289,7 @@
       "etat-de-fribourg",
       "etat-de-vaud",
       "etavis",
+      "h2r-ch",
       "hofweissbad",
       "huber-suhner",
       "jobmatchpro-ch",
@@ -425,6 +427,7 @@
       "bossard",
       "clinica-holistica-engiadina",
       "corner-banca",
+      "dekra-arbeit-ch",
       "eth-zurich",
       "ferring",
       "giardino",
@@ -1000,6 +1003,7 @@
     "debiopharm": "data/jobs/by-crawler/debiopharm.json",
     "decathlon": "data/jobs/by-crawler/decathlon.json",
     "deillon-delley-architectes": "data/jobs/by-crawler/deillon-delley-architectes.json",
+    "dekra-arbeit-ch": "data/jobs/by-crawler/dekra-arbeit-ch.json",
     "delea-angelo": "data/jobs/by-crawler/delea-angelo.json",
     "deloitte": "data/jobs/by-crawler/deloitte.json",
     "delvitech-sa": "data/jobs/by-crawler/delvitech-sa.json",
@@ -1110,6 +1114,7 @@
     "gz-dielsdorf": "data/jobs/by-crawler/gz-dielsdorf.json",
     "gzo-wetzikon": "data/jobs/by-crawler/gzo-wetzikon.json",
     "h-ju-hopital-du-jura": "data/jobs/by-crawler/h-ju-hopital-du-jura.json",
+    "h2r-ch": "data/jobs/by-crawler/h2r-ch.json",
     "hamilton-bonaduz-ag": "data/jobs/by-crawler/hamilton-bonaduz-ag.json",
     "hanseisenring": "data/jobs/by-crawler/hanseisenring.json",
     "has-healthcare": "data/jobs/by-crawler/has-healthcare.json",
@@ -1372,6 +1377,7 @@
     "rehaklinik-seewis": "data/jobs/by-crawler/rehaklinik-seewis.json",
     "relewant": "data/jobs/by-crawler/relewant.json",
     "rennbahnklinik": "data/jobs/by-crawler/rennbahnklinik.json",
+    "rero-ag": "data/jobs/by-crawler/rero-ag.json",
     "rfsm-fribourg": "data/jobs/by-crawler/rfsm-fribourg.json",
     "rh-expert-ch": "data/jobs/by-crawler/rh-expert-ch.json",
     "rheinmetall-air-defence": "data/jobs/by-crawler/rheinmetall-air-defence.json",
@@ -1566,5 +1572,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:a9e3367e8e8ff0a8fe9e88a6b296b31fd6b444f34b82e475d6a104132e9a7b1d"
+  "digest": "sha256:c27f9b14ddc2cecc96b026f84f4f71204bfb1a982b17b59a2286cca29ce5428b"
 }

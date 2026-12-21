@@ -232,11 +232,11 @@ function stripeEventObject(session, orderId, order) {
 }
 
 async function reconcileStripePaid({ db, orderId, order, session, applyStripe = handleAssistedApplicationWebhookEvent }) {
-  await applyStripe({
+  const handled = await applyStripe({
     type: 'checkout.session.completed',
     data: { object: stripeEventObject(session, orderId, order) },
-  }, { db: () => db, ts: FieldValue.serverTimestamp() });
-  return { status: 'paid' };
+  }, { db: () => db, ts: FieldValue.serverTimestamp(), fromPaymentRecovery: true });
+  return { status: handled === false ? 'withdrawal_in_progress' : 'paid' };
 }
 
 async function reserveCheckoutRenewal({ db, orderId, order, nowMs }) {
@@ -400,6 +400,8 @@ export async function inspectPendingAssistedApplicationPayment({
   applySumUp = applyAssistedApplicationSumUpCheckout,
   applyStripe = handleAssistedApplicationWebhookEvent,
 } = {}) {
+  const current = (await db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId).get()).data();
+  if (unpaidWithdrawalBlocksPayment(current || order)) return { status: 'withdrawal_in_progress' };
   const provider = paymentProviderFor(order);
   if (!provider) return { status: 'error', reason: 'payment_provider_missing' };
   const checkoutId = checkoutIdFor(order);
@@ -412,7 +414,8 @@ export async function inspectPendingAssistedApplicationPayment({
     }
     const status = String(checkout?.status || '').toUpperCase();
     if (status === 'PAID') {
-      const result = await applySumUp(checkout, { db: () => db, ts: FieldValue.serverTimestamp() });
+      const result = await applySumUp(checkout, { db: () => db, ts: FieldValue.serverTimestamp(), fromPaymentRecovery: true });
+      if (result?.reason === 'withdrawal_in_progress') return { status: 'withdrawal_in_progress' };
       return result?.paymentStatus === 'paid' ? { status: 'paid' } : { status: 'error', reason: 'sumup_paid_amount_mismatch' };
     }
     if (status === 'PENDING' || status === 'OPEN') return { status: 'open' };
@@ -423,6 +426,7 @@ export async function inspectPendingAssistedApplicationPayment({
       return db.runTransaction(async (transaction) => {
         const snapshot = await transaction.get(ref);
         const current = snapshot.exists ? snapshot.data() || {} : {};
+        if (unpaidWithdrawalBlocksPayment(current)) return { status: 'withdrawal_in_progress' };
         if (current.paymentStatus === 'paid') return { status: 'paid' };
         if (current.paymentProvider !== SUMUP_PAYMENT_PROVIDER || current.sumupCheckoutId !== checkoutId
           || current.paymentStatus === 'refunded' || current.checkoutSessionStatus === 'creating') return { status: 'in_progress' };
@@ -737,7 +741,7 @@ export async function handleResumeAssistedApplicationPayment(
     return { status: 200, body: { ok: true, status: 'paid', orderId, url: buildOrderPageUrl(order, orderId) } };
   }
   if (unpaidWithdrawalBlocksPayment(order)) {
-    return { status: 409, body: { ok: false, error: 'payment_not_resumable' } };
+    return { status: 409, body: { ok: false, error: 'withdrawal_in_progress' } };
   }
   const failedCharge = isFailedChargeOrder(order) && Boolean(order.sumupCheckoutId);
   if (!failedCharge && !isPendingPaymentOrder(order) && !VALID_PAYMENT_FAILURES.has(String(order.paymentFailureReason || ''))) {
@@ -766,6 +770,7 @@ export async function handleResumeAssistedApplicationPayment(
     }
     if (result.session?.url) return { status: 200, body: { ok: true, status: 'open', paymentProvider: 'stripe', url: result.session.url, orderId } };
   }
+  if (result.status === 'withdrawal_in_progress') return { status: 409, body: { ok: false, error: 'withdrawal_in_progress' } };
   if (result.status === 'in_progress') return { status: 409, body: { ok: false, error: 'payment_session_in_progress' } };
   if (result.status === 'waiting_provider') return { status: 409, body: { ok: false, error: 'payment_processing' } };
   return { status: 502, body: { ok: false, error: result.reason || 'payment_session_unavailable' } };

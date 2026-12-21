@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
+import cantonSlugFile from '../data/canton-url-slugs.json' with { type: 'json' };
+import municipalitiesFile from '../data/canton-municipalities.json' with { type: 'json' };
 /**
  * build-employer-profiles.mjs — generate data/employer-profiles.json, the
  * FACTUAL evergreen dataset behind the /aziende/<slug>/ employer-profile pages
@@ -38,6 +40,7 @@ import { reportedSalarySummary } from '../build-plugins/shared/realSalaryMedian.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonicalCompanyProfileSlug } from '../build-plugins/shared/companyProfileSlug.mjs';
+import { selectEmployerProfileInventory } from '../build-plugins/shared/activeJobDetailInventory.mjs';
 import { MIN_ACTIVE_JOBS, BRIDGE_FLOOR, MAX_PROFILES } from '../build-plugins/shared/employerProfileConfig.mjs';
 import {
   buildEmployerProfileRecord,
@@ -45,6 +48,7 @@ import {
   groupJobsByEmployerSlug,
 } from '../build-plugins/shared/employerProfileRecords.mjs';
 import { readJobsStatsHistory } from './lib/job-stats-history-store.mjs';
+import { createCantonResolvers } from '../build-plugins/shared/cantonResolvers.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_PATH = path.join(ROOT, 'data', 'employer-profiles.json');
@@ -57,6 +61,7 @@ export { MIN_ACTIVE_JOBS, BRIDGE_FLOOR, MAX_PROFILES };
 export const TREND_WINDOW_DAYS = 28;
 
 const SCHEMA_VERSION = 1;
+const resolveJobCanton = createCantonResolvers({ cantonSlugFile, municipalitiesFile }).resolveJobCanton;
 
 // Grouping, the reserved-slug guard and the per-employer aggregates (dominant
 // sector/name, cantons, cities, salary median) live in
@@ -121,7 +126,12 @@ function buildTrendMap(hist) {
 }
 
 function build() {
-  const jobs = loadJobs();
+  let rawJobs = loadJobs();
+  // This is the raw input-corpus size. Per-profile `activeJobs` counts are
+  // derived later from the live, stable-ID-deduplicated inventory.
+  const sourceJobCount = rawJobs.length;
+  const jobs = selectEmployerProfileInventory(rawJobs, resolveJobCanton);
+  rawJobs = null;
   const trendMap = buildTrendMap(readJobsStatsHistory(ROOT));
   const groups = groupJobsByEmployerSlug(jobs);
 
@@ -158,7 +168,7 @@ function build() {
       floor: MIN_ACTIVE_JOBS,
       bridgeFloor: BRIDGE_FLOOR,
       trendWindowDays: TREND_WINDOW_DAYS,
-      sourceJobs: jobs.length,
+      sourceJobs: sourceJobCount,
       aboveFloorCount: capped.length,
       belowFloorCount: belowFloor.length,
     },
@@ -186,7 +196,7 @@ function main() {
   if (argv.includes('--stats')) {
     console.log(
       `[employer-profiles] ${meta.aboveFloorCount} above-floor (>=${meta.floor}) profiles, ` +
-        `${meta.belowFloorCount} below-floor bridges, from ${meta.sourceJobs} active jobs.`,
+        `${meta.belowFloorCount} below-floor bridges, from ${meta.sourceJobs} source rows before live inventory filtering/deduplication.`,
     );
     return;
   }
@@ -214,7 +224,7 @@ function main() {
   console.log(
     `[employer-profiles] wrote ${path.relative(ROOT, OUT_PATH)} — ` +
       `${meta.aboveFloorCount} profiles + ${meta.belowFloorCount} bridges ` +
-      `(floor ${meta.floor}, ${meta.sourceJobs} active jobs).`,
+      `(floor ${meta.floor}, ${meta.sourceJobs} source rows before live inventory filtering/deduplication).`,
   );
 }
 

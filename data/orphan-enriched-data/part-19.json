@@ -44485,7 +44485,7 @@
           "impressions": 8
         }
       ],
-      "totalImpressions": 527,
+      "totalImpressions": 528,
       "totalClicks": 10,
       "topQuery": "frontaliere ticino offerte di lavoro",
       "title": "Ingegneri",
@@ -55065,12 +55065,12 @@
       },
       "queries": [
         {
-          "query": "emploi logisticien vaud",
+          "query": "offre d'emploi logistique zurich",
           "clicks": 0,
-          "impressions": 9
+          "impressions": 10
         },
         {
-          "query": "offre d'emploi logistique zurich",
+          "query": "emploi logisticien vaud",
           "clicks": 0,
           "impressions": 9
         },
@@ -55155,19 +55155,19 @@
           "impressions": 1
         },
         {
-          "query": "logistique en suisse",
+          "query": "je veux un poste dans la logistique en suisse orientale",
           "clicks": 0,
           "impressions": 1
         },
         {
-          "query": "vous utilisez quoi comme plateforme pour des postes en logistique en suisse",
+          "query": "logistique en suisse",
           "clicks": 0,
           "impressions": 1
         }
       ],
-      "totalImpressions": 49,
+      "totalImpressions": 51,
       "totalClicks": 0,
-      "topQuery": "emploi logisticien vaud",
+      "topQuery": "offre d'emploi logistique zurich",
       "title": "Logistique",
       "titleByLocale": {
         "it": "",
@@ -67505,10 +67505,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "polymechanic-for-production-systems-sta-personal-ag-schaffhausen",
+        "de": "polymechaniker-in-fur-produktionsanlagen-schaffhausen-schaffhausen-sta-ch",
+        "it": "polimeccanico-a-per-gli-impianti-di-produzione-sta-personal-ag-schaffhausen",
         "en": "polymechanic-for-production-systems-sta-personal-ag-schaffhausen",
-        "de": "polymechanic-for-production-systems-sta-personal-ag-schaffhausen",
-        "fr": "polymechanic-for-production-systems-sta-personal-ag-schaffhausen"
+        "fr": "polymecanicien-ne-pour-les-installations-de-production-sta-personal-ag-schaffhausen"
       },
       "localePaths": {
         "it": "/cerca-lavoro-sciaffusa/polymechanic-for-production-systems-sta-personal-ag-schaffhausen",
@@ -67516,12 +67516,13 @@
         "de": "/de/jobs-im-schaffhausen/polymechanic-for-production-systems-sta-personal-ag-schaffhausen",
         "fr": "/fr/trouver-emploi-schaffhouse/polymechanic-for-production-systems-sta-personal-ag-schaffhausen"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.sta.jobs/stellen/polymechaniker-in-schaffhausen-dauerstelle-120892",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -105787,10 +105788,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "zimmermann-efz-m-f-d-80-100-implenia-rumlang",
+        "de": "zimmermann-efz-m-w-d-80-100-implenia-ch",
+        "it": "zimmermann-cfc-m-w-d-80-100-implenia-rumlang",
         "en": "zimmermann-efz-m-f-d-80-100-implenia-rumlang",
-        "de": "zimmermann-efz-m-f-d-80-100-implenia-rumlang",
-        "fr": "zimmermann-efz-m-f-d-80-100-implenia-rumlang"
+        "fr": "zimmermann-efz-h-f-d-80-100-implenia-rumlang"
       },
       "localePaths": {
         "it": "/cerca-lavoro-zurigo/zimmermann-efz-m-f-d-80-100-implenia-rumlang",
@@ -105804,6 +105805,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },

@@ -14,9 +14,12 @@ import {
 // graph, where alias VALUE imports fail at config load time.
 import { buildJobSlugShards, type SlugMapJobEntry } from '../services/jobSlugShards';
 import { ACTIVE_JOB_IDS_FILE_NAME, buildActiveJobIdIndex } from '../functions/src/assistedApplicationActiveJobIndex.js';
-import { isListingInventoryJob, normalizeListingIdentity } from '../services/jobBoardInventory';
+import { normalizeListingIdentity } from '../services/jobBoardInventory';
 import { localizedActiveJobSlug } from './shared/activeJobPageSelection';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
+import { activeJobDetailInventoryExclusionReason } from './shared/activeJobDetailInventory.mjs';
+import { compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
+import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
 import { serializeJobCanonOrderingFields, setJobCanonOrderingFields } from './shared/jobCanonInputs';
 import {
  registerLocaleJobsSplitProducer,
@@ -32,12 +35,6 @@ import {
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 
-// Fixture-data guard — mirror of scripts/lib/fixture-data-filter.mjs.
-// Inlined so this plugin has no .mjs dependency at TypeScript compile time.
-const FIXTURE_SLUG_RE = /^fixture-|-fixture-corp-|-fixture-canonical-/i;
-const FIXTURE_ID_RE = /^fixture-/i;
-const FIXTURE_COMPANY_KEY_RE = /^fixture(?:-|$)/i;
-const FIXTURE_COMPANY_NAMES = new Set(['fixture corp sa', 'fixture corp']);
 const ATS_FORM_SNAPSHOTS_FILE = 'ats-application-forms.json';
 const ATS_FORM_MAX_AGE_MS = 45 * 24 * 60 * 60 * 1000;
 
@@ -47,25 +44,6 @@ interface StoredATSFormSnapshot {
  jobSlug?: string;
  jobUrl?: string;
  snapshot: Record<string, unknown>;
-}
-
-function isFixtureJobEntry(j: Record<string, unknown>): boolean {
- if (!j || typeof j !== 'object') return false;
- const id = j.id;
- if (typeof id === 'string' && FIXTURE_ID_RE.test(id)) return true;
- const ck = j.companyKey;
- if (typeof ck === 'string' && FIXTURE_COMPANY_KEY_RE.test(ck)) return true;
- const co = j.company;
- if (typeof co === 'string' && FIXTURE_COMPANY_NAMES.has(co.trim().toLowerCase())) return true;
- const slug = j.slug;
- if (typeof slug === 'string' && FIXTURE_SLUG_RE.test(slug)) return true;
- const sbl = j.slugByLocale;
- if (sbl && typeof sbl === 'object') {
- for (const v of Object.values(sbl as Record<string, unknown>)) {
- if (typeof v === 'string' && FIXTURE_SLUG_RE.test(v)) return true;
- }
- }
- return false;
 }
 
 function atsUrlKey(raw: unknown): string {
@@ -196,7 +174,7 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
  // leak into dist/data/jobs-*.json or dist/data/job-detail/*.json.
  // Keep only the normalized records needed by the downstream projections:
  // the source array itself is never retained alongside this build state.
- const jobs: JobEntry[] = [];
+ const activeCandidates: JobEntry[] = [];
  let dropped = 0;
  for (const value of iterateJsonArrayFile(dataJobsPath)) {
    if (!value || typeof value !== 'object') {
@@ -204,12 +182,23 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
      continue;
    }
    const job = value as JobEntry;
-   if (isFixtureJobEntry(job) || !isListingInventoryJob(job)) {
+   if (activeJobDetailInventoryExclusionReason(job) !== null) {
      dropped += 1;
      continue;
    }
-   applyATSFormSnapshot(job as Record<string, unknown>, atsFormSnapshots);
-   jobs.push(normalizeListingIdentity(job));
+   const normalized = normalizeListingIdentity(job);
+   if (!normalized.id) {
+     dropped += 1;
+     continue;
+   }
+   activeCandidates.push(normalized);
+ }
+ const jobs = dedupeListingInventoryById(
+  activeCandidates.sort(compareActiveJobsByStableOrder),
+ );
+ dropped += activeCandidates.length - jobs.length;
+ for (const job of jobs) {
+  applyATSFormSnapshot(job as Record<string, unknown>, atsFormSnapshots);
  }
  // Keep only the stable sort fields job-canon needs; they stay out of the
  // public slug map and cross the staged-build process boundary in a private file.
@@ -220,7 +209,7 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
   fs.writeFileSync(orderingHandoffPath, serializeJobCanonOrderingFields(), 'utf-8');
  }
  if (dropped > 0) {
- console.log(`[locale-jobs-split] Filtered ${dropped} fixture or ineligible listing job(s) before locale split`);
+ console.log(`[locale-jobs-split] Filtered ${dropped} retired, expired, fixture, ineligible or duplicate listing job(s) before locale split`);
  }
 
  const dataDir = path.resolve(outDir, 'data');

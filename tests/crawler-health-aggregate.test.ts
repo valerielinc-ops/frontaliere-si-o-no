@@ -194,10 +194,18 @@ describe('cablaggio del workflow', () => {
   });
 
   it('rilegge l indice delle issue con attese brevi prima di dichiarare l aggregata assente', () => {
-    expect(workflow).toContain('for attempt in 1 2 3 4 5 6; do');
-    expect(workflow).toMatch(/\[ -n "\$agg_number" \] && break\n\s+sleep 5/);
-    expect(workflow.indexOf('for attempt in 1 2 3 4 5 6; do'))
-      .toBeLessThan(workflow.indexOf('not found after create'));
+    const retryLoop = /for \(\(attempt = 1; attempt <= 6; attempt\+\+\)\); do([\s\S]*?)\n\s+done/u.exec(workflow);
+    expect(retryLoop, 'the lookup must be bounded to six attempts').not.toBeNull();
+
+    const retryBody = retryLoop?.[1] ?? '';
+    expect(retryBody).toContain('gh issue list');
+    expect(retryBody).toContain('sleep 5');
+    expect(retryBody).toMatch(/\[ -n "\$agg_number" \] && break/u);
+    expect(retryBody.indexOf('[ -n "$agg_number" ] && break'))
+      .toBeLessThan(retryBody.indexOf('sleep 5'));
+
+    const missingCheck = workflow.indexOf('not found after create');
+    expect(missingCheck).toBeGreaterThan(retryLoop!.index + retryLoop![0].length);
   });
 
   it('chiude l aggregata solo se il giro non la riemette, mai su un crash del monitor', () => {

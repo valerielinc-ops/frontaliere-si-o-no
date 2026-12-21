@@ -14,12 +14,13 @@ const ISO = (hoursAgo: number) => new Date(Date.now() - hoursAgo * 3600 * 1000).
 
 describe('finestra del gate = 3 x intervallo della fascia, minimo 96 h', () => {
   it('specchia le fasce del piano d\'ondata', () => {
-    for (const def of plan.TIER_DEFINITIONS) expect(gw.TIER_INTERVAL_HOURS[def.tier]).toBe(def.intervalHours);
-    expect(Object.keys(gw.TIER_INTERVAL_HOURS).map(Number).sort()).toEqual(plan.TIER_DEFINITIONS.map((d) => d.tier).sort());
+    for (const { tier, intervalHours } of plan.TIER_DEFINITIONS) {
+      expect(gw.gateWindowHoursForTier(tier)).toBe(Math.max(gw.MIN_GATE_WINDOW_HOURS, gw.GATE_OCCURRENCES * intervalHours));
+    }
     expect(gw.DEFAULT_TIER).toBe(plan.DEFAULT_TIER);
     expect(plan.DEFAULT_TIER).toBe(1);
   });
-  it('giornaliera 96 h (3x24=72 sale al minimo), 2 giorni 144 h, 4 giorni 288 h', () => {
+  it('fascia 1 al minimo di 96 h, 2 giorni 144 h, 4 giorni 288 h', () => {
     expect(gw.gateWindowHoursForTier(1)).toBe(96);
     expect(gw.gateWindowHoursForTier(2)).toBe(144);
     expect(gw.gateWindowHoursForTier(4)).toBe(288);

@@ -266,6 +266,7 @@ function serializeOrder(doc, cvUrl) {
       status: data.unpaidWithdrawal.status,
       channel: data.unpaidWithdrawal.channel,
       paymentBeforeWithdrawalConfirmedAt: data.unpaidWithdrawal.paymentBeforeWithdrawalConfirmedAt || null,
+      paymentInVerification: Boolean(data.unpaidWithdrawal.heldPayment),
       paidAfterIntentAt: data.unpaidWithdrawal.paidAfterIntentAt || null,
       paymentAfterWithdrawalAt: data.unpaidWithdrawal.paymentAfterWithdrawalAt || null,
       preview: data.unpaidWithdrawal.preview || '',

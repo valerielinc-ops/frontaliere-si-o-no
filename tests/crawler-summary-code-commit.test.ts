@@ -90,6 +90,9 @@ describe('summary slice dei crawler', () => {
     vi.stubEnv('GITHUB_STEP_SUMMARY', '');
 
     registerCrawlerSummaryGuard('code-commit-guard-fixture', 'Fixture', {
+      failureStage: 'jobs_partition_fetch',
+      failureKind: 'http_error',
+      failureStatus: 503,
       fetchReceipt: {
         specKey: 'code-commit-guard-fixture',
         seedUrls: ['https://example.com/jobs/'],
@@ -111,6 +114,9 @@ describe('summary slice dei crawler', () => {
       key: 'code-commit-guard-fixture',
       earlyExit: true,
       codeCommit: HEAD,
+      failureStage: 'jobs_partition_fetch',
+      failureKind: 'http_error',
+      failureStatus: 503,
       fetchReceipt: {
         specKey: 'code-commit-guard-fixture',
         phase: 'listing',
@@ -132,5 +138,25 @@ describe('summary slice dei crawler', () => {
 
     expect(written).toHaveLength(1);
     expect(written[0].value.codeCommit).toBe(HEAD);
+  });
+
+  it('sostituisce stage e kind arbitrari con unknown e scarta status non valido', () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+
+    writeSummaryCrawlerSlice({
+      key: 'unsafe-failure-diagnostic-fixture',
+      generatedAt: new Date().toISOString(),
+      total: 0,
+      failureStage: 'jobs_partition_fetch https://example.invalid/private',
+      failureKind: 'http_error with raw source message',
+      failureStatus: 999,
+    });
+
+    expect(written).toHaveLength(1);
+    expect(written[0].value).toMatchObject({
+      failureStage: 'unknown',
+      failureKind: 'unknown',
+    });
+    expect(written[0].value).not.toHaveProperty('failureStatus');
   });
 });

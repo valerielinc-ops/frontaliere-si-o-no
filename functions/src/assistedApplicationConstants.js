@@ -139,6 +139,7 @@ export const ASSISTED_APPLICATION_EVENT_TYPES = Object.freeze([
   'unpaid_withdrawal_due',
   'payment_after_unpaid_withdrawal',
   'payment_after_withdrawal_intent',
+  'held_withdrawal_payment_applied',
   'unpaid_withdrawal_deactivation_failed',
   'payment_before_withdrawal_confirmed',
   // The owner's two decisions on a held charge and her refund of a double payment (the panel).

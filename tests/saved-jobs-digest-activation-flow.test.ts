@@ -39,6 +39,8 @@ import {
   __setJobsForTest,
   assertUnsubscribeSecret,
   ensureSavedJobsDigestAnchor,
+  jobPageUrl,
+  loadJobsById,
   markSavedJobsDigestRecord,
   main,
 } from '../scripts/send-saved-jobs-digest.mjs';
@@ -206,6 +208,49 @@ describe('saved-jobs digest — activated by a save, stopped by its own link', (
     });
     return store;
   }
+
+  it('indexes the newest open route once and leaves expired or retired jobs out of saved and recommended cards', () => {
+    const now = Date.now();
+    const olderDuplicate = {
+      ...listing,
+      slug: 'saved-job-older-route',
+      slugByLocale: { it: 'saved-job-older-route' },
+      firstSeenAt: new Date(now - 2 * 86400000).toISOString(),
+    };
+    const newestDuplicate = {
+      ...listing,
+      slug: 'saved-job-current-route',
+      slugByLocale: { it: 'saved-job-current-route' },
+      firstSeenAt: new Date(now - 86400000).toISOString(),
+    };
+    const expiredDuplicate = {
+      ...listing,
+      slug: 'saved-job-expired-route',
+      slugByLocale: { it: 'saved-job-expired-route' },
+      firstSeenAt: new Date(now).toISOString(),
+      expiredAt: new Date(now - 86400000).toISOString(),
+    };
+    const expiredOnly = {
+      ...listing,
+      id: 'expired-only-job',
+      slug: 'saved-job-expired-only-route',
+      expiredAt: new Date(now - 86400000).toISOString(),
+    };
+    const retired = {
+      ...listing,
+      id: 'retired-job',
+      slug: 'retired-job-route',
+      sourceUrl: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
+    };
+    __setJobsForTest([olderDuplicate, expiredDuplicate, newestDuplicate, retired, expiredOnly]);
+
+    const jobs = loadJobsById(now);
+    const selected = jobs.get(listing.id);
+    expect(selected?.slug).toBe('saved-job-current-route');
+    expect(jobPageUrl(selected, 'it')).toContain('/saved-job-current-route/');
+    expect(jobs.has('retired-job')).toBe(false);
+    expect(jobs.has('expired-only-job')).toBe(false);
+  });
 
   it('a saved-job document alone is not an activation (no backfill)', async () => {
     const { db, docs } = seededFirestore();

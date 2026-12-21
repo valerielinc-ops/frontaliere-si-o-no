@@ -518,10 +518,10 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
     const clearLease = { charge: { leaseUntil: 0 } };
 
     if (outcome.kind === 'succeeded') {
-      coordinateUnpaidWithdrawalPayment(transaction, orderRef, order, nowMs);
       // The money moved. If the order is no longer `authorized` (the 2.99 € checkout was paid meanwhile) the
       // order is left as it is and the double payment is flagged for the owner instead.
-      if (order.paymentStatus !== 'authorized') {
+      if (order.paymentStatus !== 'authorized' && order.unpaidWithdrawal?.status !== 'sending') {
+        coordinateUnpaidWithdrawalPayment(transaction, orderRef, order, nowMs, null);
         transaction.set(orderRef, {
           sumupChargeCheckoutId: outcome.checkoutId || null,
           chargePending: false,
@@ -540,7 +540,7 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
         });
         return { recorded: true, status: 'succeeded', duplicate: true };
       }
-      transaction.set(orderRef, {
+      const payment = {
         paymentStatus: 'paid',
         paidAt: ts,
         amountTotal: outcome.amountCents,
@@ -555,12 +555,14 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
         submissionCharge: { status: 'succeeded', attempt, chargedAt: nowMs, dueAt: null, nextAttempt: null, lastError: null,
           ...(charge.dunning && order.unpaidWithdrawal?.status !== 'sent' ? { dunning: { closedAt: nowMs, closeReason: 'automatic_payment' } } : {}) },
         updatedAt: ts,
-      }, { merge: true });
+      };
+      const { held } = coordinateUnpaidWithdrawalPayment(transaction, orderRef, order, nowMs, payment);
+      if (!held) transaction.set(orderRef, payment, { merge: true });
       transaction.set(secretsRef, { charge: { phase: 'done', leaseUntil: 0 } }, { merge: true });
       eventWrite(transaction, orderRef, `charge-succeeded-${attempt}`, 'charge_succeeded', {
         actorEmail: 'automation', attempt, amountCents: outcome.amountCents,
       });
-      return { recorded: true, status: 'succeeded' };
+      return { recorded: true, status: held ? 'held' : 'succeeded' };
     }
 
     if (order.paymentStatus !== 'authorized' && order.chargePending === true && sameAttempt) {

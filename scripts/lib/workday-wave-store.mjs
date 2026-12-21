@@ -17,41 +17,21 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { loadWaveSchedule, SITE_ROOT } from './crawler-wave-schedule.mjs';
 import { RESIDENTIAL_DEFAULT_MAX_AGE_MS } from './residential-snapshot.mjs';
 import { readResidentialPointer } from './residential-page-store.mjs';
 import { GATED_FAMILIES, loadResidentialRegistry } from '../residential/members.mjs';
 
 export const WORKDAY_FAMILY = 'workday';
-/**
- * L'orario della prossima ondata ha UNA sola fonte: `infra/crawler-runner/vm/schedule.json`, la stessa che
- * `provision.sh` passa a Cloud Scheduler (`crawler-vm-start`). Nessuna variabile d'ambiente puo' farlo divergere.
- */
-export const SCHEDULE_RELATIVE = 'infra/crawler-runner/vm/schedule.json';
-const SITE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-
-/**
- * Legge `schedule.json` e ne ricava ora e minuto UTC dell'avvio. Ammette solo la forma `M H * * *` (ogni giorno,
- * un orario) in UTC: qualunque altra forma lancia, e `decideWaveDue` rende allora il membro dovuto per prudenza.
- * @returns {{ timeZone: string, start: string, retry: string, startHourUtc: number, startMinuteUtc: number }}
- */
-export function loadWaveSchedule({ root = SITE_ROOT, file = path.join(root, SCHEDULE_RELATIVE) } = {}) {
-  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-  if (data?.timeZone !== 'UTC') throw new Error(`${file}: timeZone "${data?.timeZone}" non supportato (solo UTC)`);
-  const match = /^(\d{1,2}) (\d{1,2}) \* \* \*$/u.exec(String(data.start ?? ''));
-  const minute = match ? Number(match[1]) : NaN;
-  const hour = match ? Number(match[2]) : NaN;
-  if (!match || !(minute >= 0 && minute < 60) || !(hour >= 0 && hour < 24)) {
-    throw new Error(`${file}: start "${data?.start}" non e' nella forma "M H * * *"`);
-  }
-  return { ...data, startHourUtc: hour, startMinuteUtc: minute };
-}
+export { SCHEDULE_RELATIVE, loadWaveSchedule } from './crawler-wave-schedule.mjs';
 
 /** Prossima ondata strettamente dopo `now`, dall'orario `start` di schedule.json (stesso giorno se non e' ancora passato). */
 export function nextWaveTime(now, schedule) {
-  const wave = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), schedule.startHourUtc, schedule.startMinuteUtc, 0, 0));
-  if (wave.getTime() <= now.getTime()) wave.setUTCDate(wave.getUTCDate() + 1);
-  return wave;
+  const hour = schedule.startHoursUtc.find((candidate) =>
+    candidate > now.getUTCHours() || (candidate === now.getUTCHours() && schedule.startMinuteUtc > now.getUTCMinutes()),
+  );
+  const day = now.getUTCDate() + (hour === undefined ? 1 : 0);
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), day, hour ?? schedule.startHoursUtc[0], schedule.startMinuteUtc));
 }
 
 /** Le chiavi di salute dei membri registrati con un gradino lato VM, di qualunque famiglia. */
@@ -136,7 +116,7 @@ export async function decideWaveDue({
   try {
     const planModule = await import('../ci/crawler-wave-plan.mjs');
     const launcher = await import('../ci/crawler-group-launcher.mjs');
-    const root = repoRoot || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+    const root = repoRoot || SITE_ROOT;
     const health = JSON.parse(fs.readFileSync(healthPath || path.join(root, 'data', 'crawler-health.json'), 'utf8'));
     const tiersFile = tiersPath || planModule.TIERS_PATH;
     const tiersDoc = fs.existsSync(tiersFile) ? JSON.parse(fs.readFileSync(tiersFile, 'utf8')) : null;

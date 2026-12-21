@@ -1,7 +1,7 @@
 {
   "crawlerKey": "omega",
-  "assembledAt": "2026-12-19T00:21:51.483Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-20T22:42:52.704Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "omega-34846",
@@ -34,7 +34,7 @@
       "url": "https://www.swatchgroup.com/fr/job/34846",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:20:53.506Z",
+      "crawledAt": "2026-12-20T22:42:46.036Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T00:20:53.506Z",
+      "validThrough": "2027-02-24T22:42:46.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -140,7 +140,7 @@
       "url": "https://www.swatchgroup.com/de/job/34856",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:19:22.860Z",
+      "crawledAt": "2026-12-20T22:41:15.938Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -225,7 +225,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T00:19:22.860Z",
+      "validThrough": "2027-02-24T22:41:15.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -259,7 +259,7 @@
       "url": "https://www.swatchgroup.com/fr/job/35481",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:17:52.824Z",
+      "crawledAt": "2026-12-20T22:39:46.167Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -356,16 +356,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T00:17:52.824Z",
+      "validThrough": "2027-03-09T22:39:46.167Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "omega-35936",
       "slug": "addetto-alle-vendite-m-f-80-boutique-omega-berna-omega-sa-berne",
       "slugByLocale": {
-        "de": "sales-representative-m-w-80-omega-boutique-bern-omega-berne",
         "it": "addetto-alle-vendite-m-f-80-boutique-omega-berna-omega-sa-berne",
         "en": "sales-representative-m-w-80-omega-boutique-bern-omega-berne",
+        "de": "sales-representative-m-w-80-omega-boutique-bern-omega-berne",
         "fr": "sales-representative-m-w-80-omega-boutique-bern-omega-berne"
       },
       "company": "OMEGA SA",
@@ -390,7 +390,7 @@
       "url": "https://www.swatchgroup.com/de/job/35936",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:16:21.254Z",
+      "crawledAt": "2026-12-20T22:38:15.398Z",
       "addressLocality": "Berne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -450,14 +450,16 @@
           "Très bonnes connaissances en allemand ou en français et en anglais (d'autres langues sont un atout)"
         ]
       },
+      "previousSlugs": [
+        "sales-representative-m-w-80-omega-boutique-bern-omega-berne"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sales-representative-m-w-80-omega-boutique-bern-omega-berne"
         ]
       },
-      "previousSlugs": [
-        "sales-representative-m-w-80-omega-boutique-bern-omega-berne"
-      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-09-19T23:17:22.823Z",
       "salaryMin": 62000,
       "salaryMax": 94800,
       "salarySource": "estimated",
@@ -472,10 +474,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T00:16:21.254Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-09-19T23:17:22.823Z"
+      "validThrough": "2027-03-18T22:38:15.398Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

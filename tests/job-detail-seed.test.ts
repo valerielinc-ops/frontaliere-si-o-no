@@ -85,6 +85,10 @@ describe('Per-job detail seed (window.__JOB_SEED__)', () => {
       const full = buildLocaleJob(sampleJob, 'it');
       const seed = buildSlimSeed(sampleJob, 'it');
       for (const key of Object.keys(seed)) {
+        if (key === 'listingIdentityReliable') {
+          expect(seed[key]).toBe(true);
+          continue;
+        }
         expect(seed[key]).toEqual(full[key]);
       }
     });

@@ -1954,13 +1954,18 @@ it('keeps Italian EOC country and nationality catalogues without the localizatio
     ],
   })]);
 
+  // An option the catalogue does not know asks the provider once; when it is down the question stays native
+  // (localizationStatus fallback) instead of being half translated.
   const unknownCodex = vi.fn().mockRejectedValue(new Error('translation unavailable'));
-  await expect(portalRequirementsForCandidate({ documents: [], questions: [{
+  const unknownOptions = ['Bitte wählen', 'Schweiz', 'Italien', 'Deutschland', 'Atlantide'];
+  const unknown = await portalRequirementsForCandidate({ documents: [], questions: [{
     ...questions[1],
-    options: ['Bitte wählen', 'Schweiz', 'Italien', 'Deutschland', 'Atlantide'],
-    applicationOptions: ['Bitte wählen', 'Schweiz', 'Italien', 'Deutschland', 'Atlantide'],
-  }] }, { candidateLocale: 'it', applicationLocale: 'it', codex: unknownCodex }))
-    .rejects.toMatchObject({ code: 'portal_question_localization_unavailable' });
+    options: unknownOptions,
+    applicationOptions: unknownOptions,
+  }] }, { candidateLocale: 'it', applicationLocale: 'it', codex: unknownCodex });
+  expect(unknown.questions).toEqual([expect.objectContaining({
+    id: 'nationality', localizationStatus: 'fallback', applicationOptions: unknownOptions,
+  })]);
   expect(unknownCodex).toHaveBeenCalledOnce();
 });
 

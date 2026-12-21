@@ -7,6 +7,8 @@
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
   'whatsNew.v31030.title': "Candidatures spontanées",
+  'whatsNew.v31030.similarJobs.title': "Trouve des offres similaires",
+  'whatsNew.v31030.similarJobs.desc': "Quand une page secteur et canton ne propose aucune offre, tu peux voir des offres du même secteur dans les cantons voisins ou de secteurs proches dans le canton choisi.",
   'whatsNew.v31030.spontaneous.title': "Postule même sans offre d’emploi",
   'whatsNew.v31030.spontaneous.desc': "Active le filtre « Candidatures spontanées » dans la recherche d’emploi. Dans l’encadré « Candidature spontanée » sur la page de l’entreprise, indique le poste qui t’intéresse et, si tu veux, le domaine. L’entreprise accepte les candidatures spontanées sans chercher de profil précis. Nous préparons et envoyons ta candidature. Paie 2,99 € tout de suite ou enregistre ta carte à 0 € et paie 5,99 € seulement une fois ta candidature envoyée. Une réponse de l’entreprise n’est pas garantie.",
   'whatsNew.v31030.answerMemory.title': "Retrouve tes réponses",

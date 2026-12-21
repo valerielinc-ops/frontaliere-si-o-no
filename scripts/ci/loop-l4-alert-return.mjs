@@ -426,7 +426,7 @@ function writeActions(reportDir, verdict, now, candidatePolicy) {
 
 function aggregateConsentReasons(value) {
   const keys = ['checkOrAllowNotTrue', 'invalidVersion', 'missingBasis',
-    'invalidCheckedAt', 'invalidSentAt', 'outsideWindow', 'other'];
+    'invalidCheckedAt', 'invalidSentAt', 'invalidProviderAttemptAt', 'outsideWindow', 'other'];
   if (!value || typeof value !== 'object' || Array.isArray(value)
     || !keys.every((key) => integer(value[key]))) return null;
   return Object.fromEntries(keys.map((key) => [key, value[key]]));

@@ -1094,7 +1094,7 @@ export async function handleCheckAssistedApplicationFit(req, { preflight = prefl
  * only for this product's payment/refund events, so publisher/reader handlers
  * never see or reinterpret the event.
  */
-export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, ts }) {
+export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, ts, fromPaymentRecovery = false }) {
   const obj = event.data?.object || {};
   const isCompleted = event.type === 'checkout.session.completed';
   const isAsyncSucceeded = event.type === 'checkout.session.async_payment_succeeded';
@@ -1185,9 +1185,10 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
     };
   const checkoutCustomerEmail = boundedString(obj.customer_details?.email || obj.customer_email, 320);
   const orderRef = firestore.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
-  await firestore.runTransaction(async (transaction) => {
+  const recoveryBlocked = await firestore.runTransaction(async (transaction) => {
     const currentSnapshot = await transaction.get(orderRef);
     const currentOrder = currentSnapshot.exists ? currentSnapshot.data() || {} : null;
+    if (fromPaymentRecovery && unpaidWithdrawalBlocksPayment(currentOrder)) return true;
     const amountValid = obj.amount_total === assistedApplicationExpectedAmountCents(currentOrder);
     const amountMismatch = !amountValid;
     const currencyMismatch = !currencyValid;
@@ -1248,9 +1249,9 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
     };
     if (!notPaid) {
       if (currentOrder?.unpaidWithdrawal?.status === 'sent') delete update.submissionCharge;
-      coordinateUnpaidWithdrawalPayment(transaction, orderRef, currentOrder, Date.now());
+      if (coordinateUnpaidWithdrawalPayment(transaction, orderRef, currentOrder, Date.now(), update).held) return;
     }
     transaction.set(orderRef, update, { merge: true });
   });
-  return true;
+  return !recoveryBlocked;
 }

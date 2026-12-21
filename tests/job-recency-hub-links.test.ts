@@ -45,6 +45,10 @@ function job(slug: string, postedHoursAgo: number, extra: Record<string, unknown
   };
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
 const modelOptions = (jobs: Array<Record<string, unknown>>, locale: (typeof LOCALES)[number], extra = {}) => ({
   jobs,
   locale,
@@ -359,6 +363,104 @@ describe('static rendering of the recency hubs', () => {
     expect(html.indexOf('/attivo-0/')).toBeLessThan(html.indexOf('/attivo-39/'));
   });
 
+  it('derives title, counts, cards and ItemList from live stable-ID route owners', async () => {
+    const staleDuplicate = job('expired-stale-route', 1, {
+      id: 'expired-shared-id',
+      title: 'Expired stale title',
+      expiredAt: hoursAgo(2),
+    });
+    const liveSurvivor = job('expired-live-survivor', 4, {
+      id: 'expired-shared-id',
+      title: 'Live survivor title',
+    });
+    const retiredDuplicate = job('retired-stale-route', 1, {
+      id: 'retired-shared-id',
+      title: 'Retired stale title',
+      url: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
+    });
+    const retiredSurvivor = job('retired-live-survivor', 4, {
+      id: 'retired-shared-id',
+      title: 'Retired live survivor title',
+    });
+    const olderLiveDuplicate = job('duplicate-older-route', 20, {
+      id: 'active-shared-id',
+      title: 'Older duplicate title',
+    });
+    const newerLiveWinner = job('duplicate-newer-route', 2, {
+      id: 'active-shared-id',
+      title: 'Newer winner title',
+    });
+    const collisionDate = hoursAgo(2);
+    const canonicalRouteOwner = job('canonical-route-collision', 2, {
+      id: 'a-route-owner',
+      title: 'Z route owner title',
+      datePosted: collisionDate,
+    });
+    const canonicalRouteLoser = job('canonical-route-collision', 2, {
+      id: 'z-route-loser',
+      title: 'A route loser title',
+      datePosted: collisionDate,
+    });
+    const legacyExpired = job('legacy-expired-route', 3, {
+      id: 'legacy-expired-id',
+      title: 'Legacy expired title',
+      expired: true,
+    });
+    const uniqueLive = job('unique-live-route', 5, {
+      id: 'unique-live-id',
+      title: 'Unique live title',
+    });
+    const candidates = [
+      staleDuplicate,
+      liveSurvivor,
+      retiredDuplicate,
+      retiredSurvivor,
+      olderLiveDuplicate,
+      newerLiveWinner,
+      canonicalRouteOwner,
+      canonicalRouteLoser,
+      legacyExpired,
+      uniqueLive,
+    ];
+    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify(candidates));
+    setActiveJobSitemapLocs(new Set(candidates.map((candidate) =>
+      `${BASE}/cerca-lavoro-ticino/${candidate.slug}/`)));
+
+    await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+
+    const html = read('it', 'ultimi-3-giorni');
+    expect(/<title>([^<]*)<\/title>/.exec(html)?.[1]).toContain('5 nuove');
+    expect(/<meta name="description" content="([^"]+)"/.exec(html)?.[1]).toContain('5 nuove offerte');
+    expect(html).toContain('Offerte di lavoro in Ticino negli ultimi 3 giorni (5)');
+    expect(html).toContain('>5</div>');
+    expect(html).toContain('Live survivor title');
+    expect(html).toContain('Retired live survivor title');
+    expect(html).toContain('Newer winner title');
+    expect(html).toContain('Z route owner title');
+    expect(html).toContain('Unique live title');
+    expect(html).not.toContain('Expired stale title');
+    expect(html).not.toContain('Retired stale title');
+    expect(html).not.toContain('Older duplicate title');
+    expect(html).not.toContain('A route loser title');
+    expect(html).not.toContain('Legacy expired title');
+    expect(html).not.toContain('/expired-stale-route/');
+    expect(html).not.toContain('/retired-stale-route/');
+    expect(html).not.toContain('/duplicate-older-route/');
+    expect(html).not.toContain('/legacy-expired-route/');
+
+    const itemListJson = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match): unknown => JSON.parse(match[1]!))
+      .find((entry): entry is Record<string, unknown> => isRecord(entry) && entry['@type'] === 'ItemList');
+    expect(itemListJson?.numberOfItems).toBe(5);
+    expect(itemListJson?.itemListElement).toEqual(expect.arrayContaining([
+      expect.objectContaining({ url: `${BASE}/cerca-lavoro-ticino/duplicate-newer-route/` }),
+      expect.objectContaining({ url: `${BASE}/cerca-lavoro-ticino/canonical-route-collision/` }),
+      expect.objectContaining({ url: `${BASE}/cerca-lavoro-ticino/expired-live-survivor/` }),
+      expect.objectContaining({ url: `${BASE}/cerca-lavoro-ticino/retired-live-survivor/` }),
+      expect.objectContaining({ url: `${BASE}/cerca-lavoro-ticino/unique-live-route/` }),
+    ]));
+  });
+
   it.each(LOCALES)('%s: the hub renders a separate "added to the site" section, gated, deduplicated and kept out of JSON-LD', async (locale) => {
     const reported = Array.from({ length: 3 }, (_, i) => job(`riportato-${i}`, i + 1, { firstSeenAt: hoursAgo(i + 1) }));
     const seen = [observed('visto-ok', 2), observed('visto-noindex', 3), observed('visto-vecchio', 100)];
@@ -436,7 +538,7 @@ describe('static rendering of the recency hubs', () => {
     expect(read('it', 'ultimi-3-giorni')).not.toContain('data-recency-added-jobs');
   });
 
-  it('with no registry (FAST_BUILD / no jobs producer) the window is unfiltered, as before', async () => {
+  it('with no registry (FAST_BUILD / no jobs producer) the live route-owner window remains available', async () => {
     fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([job('uno', 1), job('due', 2)]));
     setActiveJobSitemapLocs(null);
     await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});

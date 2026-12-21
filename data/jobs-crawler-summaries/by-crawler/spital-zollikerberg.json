@@ -1,7 +1,7 @@
 {
   "key": "spital-zollikerberg",
   "label": "Spital Zollikerberg",
-  "generatedAt": "2026-12-19T21:26:43.693Z",
+  "generatedAt": "2026-12-20T23:13:56.146Z",
   "total": 6,
   "discovered": null,
   "parsed": 6,
@@ -15,64 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 37450,
-  "avgDurationMs": 37450,
+  "durationMs": 37666,
+  "avgDurationMs": 37666,
   "durationHistory": [
-    37450
+    37666
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "spital-zollikerberg-834f26518360",
-      "slug": "assistente-medico-assistente-medico-clinica-femminile-unita-medica-spital-zollikerberg-zollikerberg",
-      "company": "Spital Zollikerberg",
-      "companyKey": "spital-zollikerberg",
-      "companyDomain": "spitalzollikerberg.ch",
-      "title": "Assistenzärztin / Assistenzarzt Frauenklinik Arztbereich",
-      "location": "Zollikerberg",
-      "canton": "ZH",
-      "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=fe97e614-d85f-48d5-bd07-5c9d415909d3,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
-      "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-15T05:37:08.966Z",
-      "addressLocality": "Zollikerberg",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8125",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=fe97e614-d85f-48d5-bd07-5c9d415909d3,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
-      "firstSeenAt": "2026-12-04T21:12:36.689Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "streetAddress": "Zollikerberg",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T05:37:08.966Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T00:57:37.888Z",
-      "_qualityScore": 91,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "spital-zollikerberg-c8446f9b7abd",
@@ -87,7 +39,7 @@
       "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=81a8aa69-13ce-46d8-b18a-2a454b475057,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:26:35.088Z",
+      "crawledAt": "2026-12-20T23:13:47.095Z",
       "addressLocality": "Zollikerberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -110,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:26:35.088Z",
+      "validThrough": "2027-03-07T23:13:47.095Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -133,7 +85,7 @@
       "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=ef54b26c-a67e-46b5-b7fa-2c57488b9fa6,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:26:35.086Z",
+      "crawledAt": "2026-12-20T23:13:47.093Z",
       "addressLocality": "Zollikerberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -156,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:26:35.086Z",
+      "validThrough": "2027-03-07T23:13:47.093Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -179,7 +131,7 @@
       "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=29c05354-8861-4a59-b969-91051054ff23,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:26:35.084Z",
+      "crawledAt": "2026-12-20T23:13:47.091Z",
       "addressLocality": "Zollikerberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -202,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:26:35.084Z",
+      "validThrough": "2027-03-15T23:13:47.091Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -224,7 +176,7 @@
       "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=91fcc71f-3dfe-496c-805e-f92e6281c646,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:26:35.078Z",
+      "crawledAt": "2026-12-20T23:13:47.088Z",
       "addressLocality": "Zollikerberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -247,7 +199,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:26:35.078Z",
+      "validThrough": "2027-01-19T23:13:47.088Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -270,7 +222,7 @@
       "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=1abb3549-eadc-4a7a-b656-39f2f44f36c3,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:26:35.075Z",
+      "crawledAt": "2026-12-20T23:13:47.085Z",
       "addressLocality": "Zollikerberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -293,7 +245,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:26:35.075Z",
+      "validThrough": "2027-03-15T23:13:47.085Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -316,7 +268,7 @@
       "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=6812dab9-501e-4f49-802e-928095d23352,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:26:35.070Z",
+      "crawledAt": "2026-12-20T23:13:47.080Z",
       "addressLocality": "Zollikerberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -339,7 +291,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:26:35.070Z",
+      "validThrough": "2027-03-02T23:13:47.080Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -350,5 +302,5 @@
       }
     }
   ],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }

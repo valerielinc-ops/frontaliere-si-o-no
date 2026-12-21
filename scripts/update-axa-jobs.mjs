@@ -61,6 +61,7 @@ import {
 } from './lib/axa-job-parser.mjs';
 import { exitCrawlerOnError, fetchHtml } from './lib/crawler-template.mjs';
 import { assertSourceRelayReady } from './lib/source-relay-fetch.mjs';
+import { withResidentialStore } from './lib/residential-store-gate.mjs';
 import { fetchAxaJibeListingJson } from './lib/axa-jibe-transport.mjs';
 import { inferAnyCanton, rescueSwissCityFromText } from './lib/target-swiss-locations.mjs';
 import { jobUrlHost } from './lib/job-url-host.mjs';
@@ -140,6 +141,7 @@ async function fetchDetailText(url, retries = 2) {
   void retries;
   return fetchHtml(url, {
     timeoutMs: TIMEOUT_MS,
+    fetchImpl: withResidentialStore(globalThis.fetch),
     headers: {
       'User-Agent':
         'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
@@ -524,6 +526,16 @@ async function main() {
     unchangedJobs: (diff.unchangedJobs || []).slice(0, 30),
   });
   await assembleJobsDataset();
+}
+
+/**
+ * Network-only half of the AXA crawler for the residential page-store.
+ * It repeats the same public listing and detail requests as main(), without
+ * writing job data; the VM replays these responses before attempting egress.
+ */
+export async function crawlAxaForResidentialStore() {
+  const listings = await fetchAllListings();
+  return enrichWithDetails(listings);
 }
 
 // Only run main() when invoked as a script, not when imported by tests.

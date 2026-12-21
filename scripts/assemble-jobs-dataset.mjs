@@ -57,6 +57,8 @@ import path from 'node:path';
 import { listSliceFilePaths } from './lib/crawler-slice-files.mjs';
 import { normalizeAbortKind, normalizeFetchOutcome } from './lib/crawler-fetch-outcome.mjs';
 import { normalizeCrawlerFetchReceipt } from './lib/crawler-fetch-receipt.mjs';
+import { normalizeCrawlerFailureDiagnostic } from './lib/crawler-failure-diagnostic.mjs';
+export { normalizeCrawlerFailureDiagnostic } from './lib/crawler-failure-diagnostic.mjs';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { GH_EXEC_MAX_BUFFER } from './lib/gh-exec-buffer.mjs';
@@ -347,7 +349,7 @@ function hydrateWorkdayCooldownFromSummary(key) {
  *
  * @param {string} key   - Crawler key (same as COMPANY_KEY)
  * @param {string} label - Human-readable label (company name)
- * @param {{discovered?: number|null, parsed?: number|null, lastFetchOutcome?: string|null, abortKind?: string|null, fetchReceipt?: object|null, sourceBodyFailures?: object[]}|null} [counts] - Optional mutable
+ * @param {{discovered?: number|null, parsed?: number|null, lastFetchOutcome?: string|null, abortKind?: string|null, fetchReceipt?: object|null, sourceBodyFailures?: object[], failureStage?: string|null, failureKind?: string|null, failureStatus?: number|null}|null} [counts] - Optional mutable
  *   counter the crawler updates as it discovers candidates (issue #5945):
  *   `counts.discovered` set right after the pre-filter fetch lets an early
  *   return (e.g. "0 Swiss jobs after filtering") report a non-zero
@@ -390,6 +392,7 @@ export function registerCrawlerSummaryGuard(key, label, counts = null) {
         parsed,
         lastFetchOutcome,
         fetchReceipt,
+        ...normalizeCrawlerFailureDiagnostic(counts),
         sourceBodyFailureCount: sourceBodyFailures.length,
         sourceBodyFailures,
         abortKind,
@@ -4000,7 +4003,13 @@ export function writeSummaryCrawlerSlice(summaryEntry, options = {}) {
       console.log(`  🧮 Summary partition aligned with the published slice of ${summaryEntry.key}: ${aligned.changed.join(', ')}`);
     }
   }
-  const stripped = stampCodeCommit(entryForSlice);
+  const failureDiagnostic = normalizeCrawlerFailureDiagnostic(entryForSlice);
+  const safeEntryForSlice = { ...entryForSlice };
+  delete safeEntryForSlice.failureStage;
+  delete safeEntryForSlice.failureKind;
+  delete safeEntryForSlice.failureStatus;
+  Object.assign(safeEntryForSlice, failureDiagnostic);
+  const stripped = stampCodeCommit(safeEntryForSlice);
   // Cross-run Workday cooldown (#20279): absent unless the run closed (or was
   // skipped) in 429, so the first successful run clears it by omission.
   const workdayRateLimit = workdayCooldownSummaryField();

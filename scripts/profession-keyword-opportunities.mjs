@@ -62,6 +62,7 @@ import {
 import { professionPageIdForJob } from './lib/keyword-page-match.mjs';
 import { extractTsStringArray } from './lib/ts-array-extract.mjs';
 import { checkGa4Liveness, declareNotMeasurable } from './lib/source-liveness.mjs';
+import { selectLiveListingInventory } from './lib/active-job-liveness.mjs';
 import {
   fetchGa4SearchTerms,
   GA4_READONLY_SCOPE,
@@ -282,7 +283,7 @@ async function buildCoverage() {
 // ── Main ─────────────────────────────────────────────────────────────────
 
 const onsiteTerms = await fetchOnsiteSearchTerms();
-const jobs = loadJobs();
+const jobs = selectLiveListingInventory(loadJobs());
 const gscByProfession = loadGscByProfession();
 const covered = await buildCoverage();
 

@@ -122,6 +122,7 @@
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import { redactWorkflowPaths } from './report-validate-dist-failure.mjs';
 import { createdSinceFilter } from './lib/run-listing-window.mjs';
 
@@ -532,5 +533,4 @@ function writeOutput({ verdict, summary = '', streak = 0 }) {
   fs.appendFileSync(out, `verdict=${verdict}\nsummary=${summary}\nstreak=${streak}\n`, 'utf8');
 }
 
-const invokedDirectly = process.argv[1] && /report-deploy-run-failure\.mjs$/.test(process.argv[1]);
-if (invokedDirectly) main();
+if (isInvokedDirectly(import.meta.url)) main();

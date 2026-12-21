@@ -275,7 +275,7 @@ describe('jobSectorLanding — sector match regex', () => {
     // Come per Security Guard, un token IT in un campo distinto non qualifica
     // il ruolo fisico: il veto intra-field non attraversa il joiner ` \n `.
     for (const job of [
-      { title: 'Supporto IT', category: 'Agente di sicurezza' },
+      { title: 'Supporto IT', tags: ['Agente di sicurezza'] },
       { title: 'IT', tags: ['Agente della sicurezza'] },
     ]) {
       expect(jobMatchesSector(job, 'sicurezza'), `fisica cross-field: ${JSON.stringify(job)}`).toBe(true);
@@ -398,16 +398,16 @@ describe('jobSectorLanding — sector match regex', () => {
   //
   // Terza dimensione della stessa divergenza: il SEPARATORE. L'alternativa
   // positiva di `cybersecurity` usava `SEC_SEP`, che matcha per intero il
-  // joiner ` \n ` con cui `jobMatchesSectorCanonical` unisce title+category+
+  // joiner ` \n ` con cui `jobMatchesSectorCanonical` unisce title+
   // tags; il veto di `sicurezza` usa `INTRA_FIELD_SEP`, che il joiner non lo
-  // attraversa. Quindi un `IT` a fine titolo e `Security Officer` in category
+  // attraversa. Quindi un `IT` a fine titolo e `Security Officer` nei tag
   // matchavano il lessico cyber senza far scattare il veto fisico: doppio
   // landing, come per il lessico (#7553) e per l'ancoraggio (round 2).
   it('non scavalca il confine di campo col qualificatore cyber (#7553)', () => {
     for (const job of [
-      { title: 'Junior IT', category: 'Security Officer' },
-      { title: 'Cloud', category: 'Security Guard' },
-      { title: 'Network', category: 'Security Officer' },
+      { title: 'Junior IT', tags: ['Security Officer'] },
+      { title: 'Cloud', tags: ['Security Guard'] },
+      { title: 'Network', tags: ['Security Officer'] },
       { title: 'Security Guard', tags: ['cyber'] },
     ]) {
       const label = JSON.stringify(job);
@@ -425,7 +425,7 @@ describe('jobSectorLanding — sector match regex', () => {
     }
     // Il salto di campo che NON dipende dal qualificatore condiviso resta
     // vivo: `Security` + suffisso di ruolo cyber attraversa il joiner.
-    expect(jobMatchesSector({ title: 'Security', category: 'Engineer' }, 'cybersecurity')).toBe(true);
+    expect(jobMatchesSector({ title: 'Security', tags: ['Engineer'] }, 'cybersecurity')).toBe(true);
   });
 
   // ── Cross-campo cyber FUORI dalla forma vetata: una landing, non zero ──────
@@ -433,20 +433,19 @@ describe('jobSectorLanding — sector match regex', () => {
   // Restringere il positivo a `INTRA_FIELD_SEP` chiudeva il doppio-landing ma
   // toglieva il salto di campo a TUTTO il cyber cross-campo, anche dove nessun
   // doppio-landing era possibile: `sicurezza` vuole `security (guard|officer)`,
-  // quindi un `Security Manager` in category dopo un `IT` nel titolo non e'
+  // quindi un `Security Manager` nei tag dopo un `IT` nel titolo non e'
   // fisico — e senza ramo cross-campo non era piu' nemmeno cyber, cioe' ZERO
   // landing indicizzate. Il ramo cross-campo esclude col lookahead la sola
   // forma che il veto presidia.
   it('tiene su cybersecurity il cyber cross-campo che nessun veto reclama (#7553)', () => {
     for (const job of [
-      { title: 'IT', category: 'Security Manager' },
-      { title: 'IT', category: 'Security Lead' },
-      { title: 'Cloud', category: 'Security Responsabile' },
-      // Il qualificatore deve PRECEDERE il sostantivo, e i campi si
-      // concatenano nell'ordine title → category → tags: `cyber` in un tag
-      // dopo `Security Manager` nel titolo non e' mai stato un match.
       { title: 'IT', tags: ['Security Manager'] },
-      { title: 'Information', category: 'Security Specialist' },
+      { title: 'IT', tags: ['Security Lead'] },
+      { title: 'Cloud', tags: ['Security Responsabile'] },
+      // Il qualificatore deve PRECEDERE il sostantivo, e i campi si
+      // concatenano nell'ordine title → tags: `cyber` in un tag
+      // dopo `Security Manager` nel titolo non e' mai stato un match.
+      { title: 'Information', tags: ['Security Specialist'] },
     ]) {
       const label = JSON.stringify(job);
       expect(jobMatchesSector(job, 'cybersecurity'), `cyber: ${label}`).toBe(true);
@@ -455,8 +454,8 @@ describe('jobSectorLanding — sector match regex', () => {
     // Il ramo cross-campo non riapre la collisione: la forma vetata resta
     // fuori dal positivo e su una sola landing, quella fisica.
     for (const job of [
-      { title: 'Junior IT', category: 'Security Officer' },
-      { title: 'Cloud', category: 'Security Guard' },
+      { title: 'Junior IT', tags: ['Security Officer'] },
+      { title: 'Cloud', tags: ['Security Guard'] },
     ]) {
       const label = JSON.stringify(job);
       expect(jobMatchesSector(job, 'cybersecurity'), `non cyber: ${label}`).toBe(false);
@@ -482,15 +481,15 @@ describe('jobSectorLanding — sector match regex', () => {
       expect(both, `doppio landing su ${JSON.stringify(title)}`).toBe(false);
     }
     // Su titolo singolo l'invariante non vede la divergenza di SEPARATORE: il
-    // pattern gira su title+category+tags uniti da ` \n `, e il doppio landing
+    // pattern gira su title+tags uniti da ` \n `, e il doppio landing
     // si apre proprio a cavallo del joiner. Quindi la si esercita anche su
     // annunci multi-campo.
     for (const job of [
-      { title: 'Junior IT', category: 'Security Officer' },
-      { title: 'Cloud', category: 'Security Guard' },
-      { title: 'Network', category: 'Security Officer' },
-      { title: 'Information', category: 'Security Officer', tags: ['ticino'] },
-      { title: 'Cyber', category: 'Security Guard' },
+      { title: 'Junior IT', tags: ['Security Officer'] },
+      { title: 'Cloud', tags: ['Security Guard'] },
+      { title: 'Network', tags: ['Security Officer'] },
+      { title: 'Information', tags: ['Security Officer', 'ticino'] },
+      { title: 'Cyber', tags: ['Security Guard'] },
       { title: 'Security Guard', tags: ['cyber'] },
       { title: 'Security Officer', category: 'Sorveglianza', tags: ['it'] },
     ]) {
@@ -601,7 +600,7 @@ describe('jobSectorLanding — sector match regex', () => {
   // joiner e scartare una guardia vera per un token in un campo adiacente.
   it('non scarta una guardia vera per un qualificatore cyber in un altro campo (#7547)', () => {
     expect(jobMatchesSector(
-      { title: 'Supporto IT', category: 'Security Guard' },
+      { title: 'Supporto IT', tags: ['Security Guard'] },
       'sicurezza',
     )).toBe(true);
     expect(jobMatchesSector({ title: 'Security Officer' }, 'sicurezza')).toBe(true);
@@ -651,9 +650,43 @@ describe('jobSectorLanding — sector match regex', () => {
     expect(jobMatchesSector({ title: 'Truck driver' }, 'educatori')).toBe(false);
   });
 
-  it('scans tags and category fields', () => {
-    expect(jobMatchesSector({ title: 'Staff', tags: ['infermiere'], description: '' }, 'infermieri')).toBe(true);
-    expect(jobMatchesSector({ title: 'Staff', category: 'Educatori sociali', description: '' }, 'educatori')).toBe(true);
+  it('scans tags and accepts only complete category labels', () => {
+    expect(jobMatchesSector({ title: 'Staff', tags: ['infermiere'] }, 'infermieri')).toBe(true);
+    expect(jobMatchesSector({ title: 'Staff', category: ' Educatori sociali ' }, 'educatori')).toBe(true);
+    expect(jobMatchesSector({ title: 'Staff', category: 'Agenzia / Educatori sociali' }, 'educatori')).toBe(false);
+    expect(jobMatchesSector({ title: 'Falegname', category: 'engineering' }, 'ingegneri')).toBe(false);
+    expect(jobMatchesSector({ title: 'Falegname', category: 'Risorse Umane' }, 'risorse-umane')).toBe(false);
+    expect(jobMatchesSector({ title: 'Consulente previdenziale', category: 'marketing' }, 'marketing')).toBe(false);
+    expect(jobMatchesSector({ title: 'Supporto IT', category: 'Security Engineer' }, 'cybersecurity')).toBe(false);
+  });
+
+  it('keeps pharmacy assistants and IT specialists out of unrelated hubs', () => {
+    const pharmacy = { title: 'Pharma-Assistent/in EFZ', titleByLocale: { en: 'Pharmaceutical assistant' } };
+    expect(jobMatchesSector(pharmacy, 'farmacisti')).toBe(true);
+    expect(jobMatchesSector(pharmacy, 'farmaceutica', 'en')).toBe(false);
+    expect(jobMatchesSector({ title: 'Responsabile produzione Pharma' }, 'farmaceutica')).toBe(true);
+    for (const title of ['Pharma‑Assistentin', 'Pharma\u00a0Assistent', 'Pharma\u202fAssistent']) {
+      const job = { title, titleByLocale: { en: 'Pharmaceutical assistant' } };
+      expect(jobMatchesSector(job, 'farmaceutica', 'en')).toBe(false);
+      expect(jobMatchesSector(job, 'farmacisti')).toBe(true);
+    }
+
+    const architect = { title: 'Architekt für verteilte IT-Systeme', titleByLocale: { it: 'Architetto' } };
+    expect(jobMatchesSector(architect, 'architetti', 'it')).toBe(false);
+    expect(jobMatchesSector({ title: 'Dessinateur en génie civil' }, 'architetti')).toBe(true);
+    expect(jobMatchesSector({ title: 'Architetto con attestato' }, 'architetti')).toBe(true);
+    expect(jobMatchesSector({ title: 'Architecte des systèmes distribués' }, 'architetti')).toBe(false);
+    expect(jobMatchesSector({ title: 'Jardinier en architecture du paysage' }, 'architetti')).toBe(false);
+
+    for (const sector of ['camerieri', 'ristorazione'] as const) {
+      expect(jobMatchesSector({ title: 'Administrateur de serveurs' }, sector)).toBe(false);
+      expect(jobMatchesSector({ title: 'Ingénieur systèmes serveurs' }, sector)).toBe(false);
+      expect(jobMatchesSector({ title: 'Ingénieur systèmes et réseaux serveurs' }, sector)).toBe(false);
+      expect(jobMatchesSector({ title: 'Serveur-web' }, sector)).toBe(false);
+      expect(jobMatchesSector({ title: 'Spécialiste des systèmes TIC Senior Serveurs et stockage' }, sector)).toBe(false);
+      expect(jobMatchesSector({ title: 'Serveuse en salle' }, sector)).toBe(true);
+      expect(jobMatchesSector({ title: 'Systèmes', tags: ['Serveur en salle'] }, sector)).toBe(true);
+    }
   });
 
   it('matches engineer keywords across locales', () => {
@@ -1125,5 +1158,76 @@ describe('assertSectorHubTablesComplete / findMissingSectorHubEntries — follow
     expect(missing.sort()).toEqual(
       ['SECTOR_HUB_DISPLAY.de.infermieri', 'SECTOR_HUB_SLUG.de.infermieri'].sort(),
     );
+  });
+});
+
+describe('Swiss job titles from the sector audit', () => {
+  const cases = [
+    ['de', 'edilizia', 'Maler/in für Tapezierarbeiten', true],
+    ['de', 'edilizia', 'Anlagen- und Apparatebauer/in', false],
+    ['de', 'meccanici', 'Polymechaniker/in für CNC-Fräsen', true],
+    ['de', 'meccanici', 'Montage-Elektriker', false],
+    ['de', 'commercio', 'Detailhandelsfachfrau:mann', true],
+    ['fr', 'commercio', 'Spécialiste de la vente au détail', true],
+    ['fr', 'commercio', 'Policier·ère de la police des transports', false],
+    ['de', 'idraulici', 'Mitarbeiter*in Unterhalt Lüftungsanlagen', true],
+    ['fr', 'idraulici', 'Installateur sanitaire', true],
+    ['fr', 'idraulici', 'Technicien en radiologie', false],
+    ['fr', 'oss', 'CTR ASSC', true],
+    ['de', 'oss', 'Fachfrau Gesundheit EFZ', true],
+    ['de', 'oss', 'Fachfrau Betriebsunterhalt EFZ', false],
+    ['de', 'educatori', 'Fachfrau Betreuung', true],
+    ['de', 'educatori', 'Fachfrau Gesundheit EFZ', false],
+    ['de', 'case-anziani', 'Pflegeassistent im Alterszentrum', true],
+    ['fr', 'case-anziani', 'Infirmier en EMS', true],
+    ['fr', 'case-anziani', 'Laborantin chez EMS-Chemie', false],
+    ['fr', 'case-anziani', 'Responsable des systèmes', false],
+    ['de', 'camerieri', 'Servicefachperson', true],
+    ['de', 'camerieri', 'Service-Mitarbeiter:in', true],
+    ['de', 'camerieri', 'Systemgastronomiefachfrau:mann EFZ', true],
+    ['de', 'camerieri', 'Koch / Köchin in der Systemgastronomie', false],
+    ['de', 'camerieri', 'Mitarbeiter im Service Desk', false],
+    ['de', 'camerieri', 'Servicemitarbeiter Kundenservice', false],
+    ['fr', 'camerieri', 'Employée de restaurant', true],
+    ['fr', 'camerieri', 'Employé de service civil', false],
+    ['fr', 'camerieri', 'Serveurs et stockage', false],
+    ['fr', 'camerieri', 'Serveurs et réseaux', false],
+    ['fr', 'camerieri', 'Serveurs et networking', false],
+    ['fr', 'camerieri', "Serveur d'applications", false],
+    ['fr', 'camerieri', 'Serveur d’application', false],
+    ['fr', 'ristorazione', 'Serveurs et stockage', false],
+    ['fr', 'ristorazione', 'Serveurs et réseaux', false],
+    ['fr', 'ristorazione', 'Serveurs et networking', false],
+    ['fr', 'ristorazione', "Serveur d'applications", false],
+    ['fr', 'ristorazione', 'Serveur d’application', false],
+    ['it', 'camerieri', 'Addetta alla sala', true],
+    ['it', 'camerieri', 'Addetta alla reception', false],
+    ['de', 'contabili', 'Sachbearbeiter Finanzbuchhaltung', true],
+    ['fr', 'contabili', 'Spécialiste en comptabilité', true],
+    ['de', 'contabili', 'Sachbearbeiter Kundendienst', false],
+    ['de', 'autisti', 'Lastwagenführer', true],
+    ['fr', 'autisti', 'Chauffeuse', true],
+    ['de', 'autisti', 'Polizist:in Transportpolizei', false],
+    ['de', 'informatica', 'Applikationsbetreuer', true],
+    ['en', 'informatica', 'Data Centre Technician', true],
+    ['en', 'informatica', 'Department Manager', false],
+    ['en', 'orologeria', 'Watch Services Specialist', true],
+    ['en', 'orologeria', 'Night Watch', false],
+    ['fr', 'farmacisti', 'Assistante en pharmacie', true],
+    ['de', 'farmacisti', 'Fachfrau Gesundheit EFZ', false],
+    ['de', 'media', 'Unternehmenskommunikation', true],
+    ['de', 'media', 'Türkommunikationssysteme', false],
+  ] as const;
+
+  it.each(cases)('%s / %s / %s → %s', (locale, sector, title, expected) => {
+    expect(jobMatchesSector({ title }, sector, locale)).toBe(expected);
+    expect(jobMatchesSector({ titleByLocale: { [locale]: title } }, sector, locale)).toBe(expected);
+  });
+
+  it('scopes the new signals to titles and elderly-care organisations', () => {
+    expect(jobMatchesSector({ category: 'Servicefachperson' }, 'camerieri', 'de')).toBe(false);
+    expect(jobMatchesSector({ titleByLocale: { de: 'Servicefachperson' } }, 'camerieri', 'fr')).toBe(false);
+    expect(jobMatchesSector({ company: 'EMS du Parc' }, 'case-anziani', 'fr')).toBe(true);
+    expect(jobMatchesSector({ company: 'EMS-Chemie' }, 'case-anziani', 'fr')).toBe(false);
   });
 });

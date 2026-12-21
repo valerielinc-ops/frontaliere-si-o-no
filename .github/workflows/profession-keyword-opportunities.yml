@@ -54,6 +54,7 @@ jobs:
             /.gitattributes
             /.githooks/
             /build-plugins/professionLandingsData.ts
+            /build-plugins/shared/activeJobOrder.mjs
             /build-plugins/shared/cantonResolvers.mjs
             /data/gsc-orphan-queries.json
             /data/jobs.json

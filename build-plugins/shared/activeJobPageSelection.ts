@@ -1,3 +1,5 @@
+import { hasReliableListingIdentity } from '../../scripts/lib/listing-inventory-identity.mjs';
+
 export const ACTIVE_JOB_PAGE_LOCALES = ["it", "en", "de", "fr"] as const;
 
 export type ActiveJobPageLocale = (typeof ACTIVE_JOB_PAGE_LOCALES)[number];
@@ -49,15 +51,17 @@ export function activeJobPathOwnerKey(
 
 /**
  * Assign each active route to the first job in the full renderer's durable
- * order. Callers must pass the same sorted, fully validated job population.
+ * order. A collision involving a row without proven identity is unresolved;
+ * keep its candidates in the inventory and mark the route unknown instead of
+ * letting array order choose a public owner.
  */
 export function buildActiveJobPathOwners<Job>(
   jobs: readonly Job[],
   locales: readonly string[],
   resolveCanton: (job: Job) => string,
   resolveSlug: (job: Job, locale: string) => string,
-): Map<string, Job> {
-  const owners = new Map<string, Job>();
+): Map<string, Job | null> {
+  const owners = new Map<string, Job | null>();
   for (const job of jobs) {
     const canton = resolveCanton(job);
     for (const locale of locales) {
@@ -66,7 +70,16 @@ export function buildActiveJobPathOwners<Job>(
         locale,
         resolveSlug(job, locale),
       );
-      if (!owners.has(key)) owners.set(key, job);
+      if (!owners.has(key)) {
+        owners.set(key, job);
+        continue;
+      }
+      const current = owners.get(key);
+      if (current === null) continue;
+      if (current === job) continue;
+      if (!hasReliableListingIdentity(current) || !hasReliableListingIdentity(job)) {
+        owners.set(key, null);
+      }
     }
   }
   return owners;

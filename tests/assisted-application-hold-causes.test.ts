@@ -118,6 +118,13 @@ describe('every motive an order can be held for has a label', () => {
     expect(holdCause('document:passport_photo').key).toBe('candidate_documents');
   });
 
+  it('labels a document stop with the instructions for the owner', () => {
+    expect(holdCause('apply_url_is_document')).toMatchObject({
+      known: true,
+      label: "L'indirizzo di candidatura è un documento (PDF), non un modulo: verificare nel bando come candidarsi",
+    });
+  });
+
   it('never leaves an unknown motive empty', () => {
     const unknown = holdCause('portal:brand_new_stop');
     expect(unknown).toMatchObject({ known: false, label: 'Causa non riconosciuta: portal:brand_new_stop', key: 'unknown:portal:brand_new_stop' });

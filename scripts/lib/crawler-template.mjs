@@ -159,6 +159,7 @@ import {
 import { isAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { normalizeDetailDrop, detailDropSummaryFields } from './crawler-detail-drop.mjs';
 import { normalizeCrawlerFetchReceipt } from './crawler-fetch-receipt.mjs';
+import { normalizeCrawlerFailureDiagnostic } from './crawler-failure-diagnostic.mjs';
 import { buildSpontaneousHousekeepingProof, divertSpontaneousJobs } from './spontaneous-channels.mjs';
 import {
   writeJobsCrawlerSlice,
@@ -351,7 +352,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
  * Jina always returns HTML, which would corrupt every retry of a JSON
  * response too, so a plain same-URL retry is the only safe rescue here.
  * @param {string} url
- * @param {Object} [options] — { method, headers, body, timeoutMs, returnResponse }
+ * @param {Object} [options] — { method, headers, body, timeoutMs, returnResponse, fetchImpl }
  *   When `returnResponse` is true, resolve with `{ data, response }` so a
  *   caller can inspect response headers without changing the default JSON-only
  *   contract. If JSON parsing fails, the thrown error carries the same
@@ -361,6 +362,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export async function fetchJson(url, options = {}) {
   const timeoutMs = options.timeoutMs || Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   const headers = { 'User-Agent': DEFAULT_UA, Accept: 'application/json', ...options.headers };
+  const fetchImpl = options.fetchImpl || fetch;
   let { body } = options;
   if (body != null && typeof body === 'object' && !(body instanceof ArrayBuffer) && !(body instanceof ReadableStream)) {
     body = JSON.stringify(body);
@@ -371,7 +373,7 @@ export async function fetchJson(url, options = {}) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const res = await fetch(url, {
+      const res = await fetchImpl(url, {
         method: options.method || (body ? 'POST' : 'GET'),
         headers,
         body,
@@ -1026,8 +1028,9 @@ export async function runStandardCrawlerPipeline(config) {
   // `written === 0`) and check-crawler-health calls a broken crawler healthy.
   // `counts.lastFetchOutcome` (issue #7897) is the run's own verdict on WHY it
   // ended up empty, when its parser can tell: `ok`, `anti_bot_block`,
-  // `selector_miss`, `filtered_empty`, `connection_error`, `exhausted_retry`,
-  // `robots_disallowed` or `feed_endpoint_unavailable`. `discovered`/`parsed`
+  // `selector_miss`, `source_extraction_failed`, `filtered_empty`,
+  // `connection_error`, `exhausted_retry`, `robots_disallowed` or
+  // `feed_endpoint_unavailable`. `discovered`/`parsed`
   // let the monitor INFER a cause by comparing counts; this reports one observed
   // at the fetch/parse boundary, which is the only place an anti-bot block and a dead
   // selector are distinguishable at all. It rides the same `counts` object so
@@ -1181,7 +1184,7 @@ export async function runStandardCrawlerPipeline(config) {
     if (err?.specDetailDrop && Number.isInteger(err?.specDiscoveredCount)) {
       counts.discovered = err.specDiscoveredCount;
       counts.parsed = 0;
-      counts.lastFetchOutcome = 'selector_miss';
+      counts.lastFetchOutcome = 'source_extraction_failed';
       counts.detailDrop = normalizeDetailDrop(err.specDetailDrop);
       console.warn(
         `\n⚠️ ${companyLabel}: spec detail snapshot incomplete; keeping existing jobs `
@@ -1199,8 +1202,13 @@ export async function runStandardCrawlerPipeline(config) {
       if (Number.isInteger(err?.specDiscoveredCount)) {
         counts.discovered = err.specDiscoveredCount;
       }
+      Object.assign(
+        counts,
+        { failureStage: 'unknown', failureKind: 'unknown' },
+        normalizeCrawlerFailureDiagnostic(err),
+      );
       counts.parsed = 0;
-      counts.lastFetchOutcome = 'selector_miss';
+      counts.lastFetchOutcome = 'source_extraction_failed';
       console.warn(
         `\n⚠️ ${companyLabel}: spec listing snapshot incomplete; keeping existing jobs `
         + `(${err?.message || 'listing extraction failed'}).`,
@@ -1343,6 +1351,7 @@ export async function runStandardCrawlerPipeline(config) {
       parsed: counts.parsed,
       lastFetchOutcome: 'filtered_empty',
       fetchReceipt: counts.fetchReceipt,
+      ...normalizeCrawlerFailureDiagnostic(counts),
       authoritativeEmptySnapshot: false,
       sourceBodyFailureCount: counts.sourceBodyFailures.length,
       sourceBodyFailures: counts.sourceBodyFailures,
@@ -1735,6 +1744,7 @@ export async function runStandardCrawlerPipeline(config) {
     parsed: counts.parsed,
     lastFetchOutcome: counts.lastFetchOutcome,
     fetchReceipt: counts.fetchReceipt,
+    ...normalizeCrawlerFailureDiagnostic(counts),
     sourceBodyFailureCount: counts.sourceBodyFailures.length,
     sourceBodyFailures: counts.sourceBodyFailures,
     written: sliceJobs.length,

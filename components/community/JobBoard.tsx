@@ -26,7 +26,13 @@ import {
   shouldWaitForJobBoardLcp,
   waitForInitialPaintOpportunity,
 } from '@/services/initialPaintBootstrap';
-import { isForeignLocation, isListingInventoryJob, normalizeListingIdentity } from '@/services/jobBoardInventory';
+import {
+ copyListingIdentityProof,
+ hasReliableListingIdentity,
+ isForeignLocation,
+ isListingInventoryJob,
+ normalizeListingIdentity,
+} from '@/services/jobBoardInventory';
 import React, { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, Suspense } from 'react';
 import { useSyncExternalStore } from 'react';
 import { lazyRetry } from '@/services/lazyRetry';
@@ -549,6 +555,8 @@ type DateRange = 'all' | '24h' | '3d' | '7d' | '30d' | '90d';
 
 export interface JobListing {
  id: string;
+ /** Source identity confidence persisted in the slim index across JSON reloads. */
+ listingIdentityReliable?: boolean;
  slug?: string;
  slugByLocale?: Partial<Record<Locale, string>>;
  company: string;
@@ -1010,9 +1018,10 @@ export function normalizeIncomingJob(raw: any): JobListing {
  const rawApplyUrl = String(raw?.applyUrl || '').trim();
  const displayPostingDate = resolveRolloutPostingDate(raw || {}, () => '') || '';
 
- return {
+ const identity = normalizeListingIdentity(raw ?? {});
+ const normalized: JobListing = {
  ...raw,
- ...normalizeListingIdentity(raw ?? {}),
+ ...identity,
  company,
  companyKey,
  title,
@@ -1044,6 +1053,7 @@ export function normalizeIncomingJob(raw: any): JobListing {
  applyUrl: rawApplyUrl || undefined,
  sector: String(raw?.sector || '').trim() || undefined,
  };
+ return copyListingIdentityProof(identity, normalized);
 }
 
 /** Yield large pool normalization so a search box remains responsive. */
@@ -2284,17 +2294,24 @@ function scoreListingJob(job: JobListing): number {
 }
 
 export function dedupeJobsForListing(jobs: JobListing[]): JobListing[] {
- const byKey = new Map<string, JobListing>();
- for (const job of jobs) {
+ const byKey = new Map<string, { firstIndex: number; job: JobListing }>();
+ const candidates: Array<{ firstIndex: number; job: JobListing }> = [];
+ for (const [firstIndex, job] of jobs.entries()) {
+ if (!hasReliableListingIdentity(job)) {
+ candidates.push({ firstIndex, job });
+ continue;
+ }
  const key = buildListingDedupKey(job);
  const existing = byKey.get(key);
  if (!existing) {
- byKey.set(key, job);
+ const candidate = { firstIndex, job };
+ byKey.set(key, candidate);
+ candidates.push(candidate);
  continue;
  }
- byKey.set(key, scoreListingJob(job) > scoreListingJob(existing) ? job : existing);
+ if (scoreListingJob(job) > scoreListingJob(existing.job)) existing.job = job;
  }
- return Array.from(byKey.values());
+ return candidates.sort((a, b) => a.firstIndex - b.firstIndex).map(({ job }) => job);
 }
 
 /** Why a job was surfaced as "similar" to the currently-viewed job, in priority order. */
@@ -2597,6 +2614,37 @@ function isExternalApplicationJob(job: JobListing): boolean {
 interface InterruptibleDerivation<T> {
  value: T;
  pending: boolean;
+}
+
+type FeaturedFirstJobAccumulator = {
+ featured: JobListing[];
+ remaining: JobListing[];
+ seenIds: Set<string> | null;
+};
+
+function createFeaturedFirstJobAccumulator(deduplicate: boolean): FeaturedFirstJobAccumulator {
+ return {
+  featured: [],
+  remaining: [],
+  seenIds: deduplicate ? new Set<string>() : null,
+ };
+}
+
+function addFeaturedFirstJob(accumulator: FeaturedFirstJobAccumulator, job: JobListing): void {
+ if (accumulator.seenIds) {
+  if (accumulator.seenIds.has(job.id)) return;
+  accumulator.seenIds.add(job.id);
+ }
+ (job.featured ? accumulator.featured : accumulator.remaining).push(job);
+}
+
+function finishFeaturedFirstJobs(accumulator: FeaturedFirstJobAccumulator): JobListing[] {
+ return accumulator.featured.concat(accumulator.remaining);
+}
+
+function orderFeaturedFirstJobs(jobs: JobListing[]): JobListing[] {
+ if (!jobs.some((job) => job.featured)) return jobs;
+ return [...jobs.filter((job) => job.featured), ...jobs.filter((job) => !job.featured)];
 }
 
 /**
@@ -5667,6 +5715,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   cutoff: number;
   strict: JobListing[];
   fallback: RankedCandidate<JobListing>[];
+  ordered: FeaturedFirstJobAccumulator;
   queryMatches: JobListing[];
   autocomplete: string[];
   autocompleteSeen: Set<string>;
@@ -5674,11 +5723,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
  type InCantonResult = {
   strict: JobListing[];
   fallback: JobListing[];
+  ordered: JobListing[];
   queryMatches: JobListing[];
   autocomplete: string[];
  };
  const emptyInCantonResult = useMemo<InCantonResult>(() => ({
-  strict: [], fallback: [], queryMatches: [], autocomplete: [],
+  strict: [], fallback: [], ordered: [], queryMatches: [], autocomplete: [],
  }), []);
  const createInCantonAccumulator = useCallback((): InCantonAccumulator => {
   const now = Date.now();
@@ -5687,6 +5737,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    cutoff: deferredSelectedDateRange === 'all' ? 0 : now - DATE_RANGE_MS[deferredSelectedDateRange],
    strict: [],
    fallback: [],
+   ordered: createFeaturedFirstJobAccumulator(true),
    queryMatches: [],
    autocomplete: [],
    autocompleteSeen: new Set(),
@@ -5710,6 +5761,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (!passingNonSearchFilters(job, accumulator.now, accumulator.cutoff)) return;
   if (queryMatches) {
    accumulator.strict.push(job);
+   addFeaturedFirstJob(accumulator.ordered, job);
    return;
   }
   if (orFallbackTokens.length < 2) return;
@@ -5721,16 +5773,21 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (score < orFallbackMinScore) return;
   offerBoundedRankedCandidate(accumulator.fallback, { value: job, score, sourceIndex }, MAX_FALLBACK_RESULTS);
  }, [deferredSearchQuery, indexedQueryMatch, locale, passingNonSearchFilters, orFallbackTokens, searchIndex, orFallbackMinScore]);
- const finishInCantonDerivation = useCallback((accumulator: InCantonAccumulator): InCantonResult => ({
-  strict: accumulator.strict,
-  fallback: deferredSearchQuery.trim()
+ const finishInCantonDerivation = useCallback((accumulator: InCantonAccumulator): InCantonResult => {
+  const fallback = deferredSearchQuery.trim()
    && accumulator.strict.length < BROADEN_BELOW
    && orFallbackTokens.length >= 2
    ? rankedCandidateValues(accumulator.fallback)
-   : [],
-  queryMatches: accumulator.queryMatches,
-  autocomplete: accumulator.autocomplete.slice(0, 5),
- }), [deferredSearchQuery, orFallbackTokens.length]);
+   : [];
+  for (const job of fallback) addFeaturedFirstJob(accumulator.ordered, job);
+  return {
+   strict: accumulator.strict,
+   fallback,
+   ordered: finishFeaturedFirstJobs(accumulator.ordered),
+   queryMatches: accumulator.queryMatches,
+   autocomplete: accumulator.autocomplete.slice(0, 5),
+  };
+ }, [deferredSearchQuery, orFallbackTokens.length]);
  const inCantonDerivation = useInterruptibleDerivation({
   items: sortedJobs,
   enabled: unseededSearchPipelineEnabled && !searchIndexPending,
@@ -5786,10 +5843,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
   }
   offerBoundedRankedCandidate(accumulator.ranked, { value: job, score, sourceIndex }, MAX_FALLBACK_RESULTS);
  }, [searchIndex, passingNonSearchFilters, fallbackSearchIndex, orFallbackTokens, orFallbackMinScore, crossCantonCityTokens]);
- const finishRankedFallback = useCallback(
-  (accumulator: RankedFallbackAccumulator) => rankedCandidateValues(accumulator.ranked),
-  [],
- );
+ const finishRankedFallback = useCallback((accumulator: RankedFallbackAccumulator) => {
+  const ordered = createFeaturedFirstJobAccumulator(false);
+  for (const job of rankedCandidateValues(accumulator.ranked)) addFeaturedFirstJob(ordered, job);
+  return finishFeaturedFirstJobs(ordered);
+ }, []);
  const inCantonCount = strictFilteredJobs.length + orFallbackInCantonJobs.length;
  const crossCantonDerivation = useInterruptibleDerivation({
   items: unscopedJobs,
@@ -6074,7 +6132,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
   return accumulator.matches.length < MAX_FALLBACK_RESULTS;
  }, [searchIndex, passingNonSearchFilters]);
  const finishOrderedFallback = useCallback(
-  (accumulator: OrderedFallbackAccumulator) => accumulator.matches,
+  (accumulator: OrderedFallbackAccumulator) => {
+   const ordered = createFeaturedFirstJobAccumulator(false);
+   for (const job of accumulator.matches) addFeaturedFirstJob(ordered, job);
+   return finishFeaturedFirstJobs(ordered);
+  },
   [],
  );
  const companyFallbackDerivation = useInterruptibleDerivation({
@@ -6093,10 +6155,45 @@ const JobBoard: React.FC<JobBoardProps> = ({
   finish: finishOrderedFallback,
  });
  const companyBroadeningFallbackJobs = companyFallbackDerivation.value;
+
+ // Only the thin in-canton + cross-canton case needs a final merge. Its two
+ // inputs are bounded by BROADEN_BELOW and MAX_FALLBACK_RESULTS, and the merge
+ // runs off-render so featured ranking and ID de-duplication stay atomic.
+ const emptyMergedCantonFallback = useMemo<JobListing[]>(() => [], []);
+ const mergedCantonFallbackItems = useMemo(() => (
+  inCantonCount > 0 && crossCantonFallbackJobs.length > 0
+   ? inCantonDerivation.value.ordered.concat(crossCantonFallbackJobs)
+   : emptyMergedCantonFallback
+ ), [inCantonCount, inCantonDerivation.value.ordered, crossCantonFallbackJobs, emptyMergedCantonFallback]);
+ const createMergedCantonFallbackAccumulator = useCallback(
+  () => createFeaturedFirstJobAccumulator(true),
+  [],
+ );
+ const visitMergedCantonFallbackJob = useCallback(
+  (accumulator: FeaturedFirstJobAccumulator, job: JobListing) => addFeaturedFirstJob(accumulator, job),
+  [],
+ );
+ const finishMergedCantonFallback = useCallback(
+  (accumulator: FeaturedFirstJobAccumulator) => finishFeaturedFirstJobs(accumulator),
+  [],
+ );
+ const mergedCantonFallbackDerivation = useInterruptibleDerivation({
+  items: mergedCantonFallbackItems,
+  enabled: !clusterSeedApplies
+   && !inCantonDerivation.pending
+   && !crossCantonDerivation.pending
+   && inCantonCount > 0
+   && crossCantonFallbackJobs.length > 0,
+  emptyValue: emptyMergedCantonFallback,
+  createAccumulator: createMergedCantonFallbackAccumulator,
+  visit: visitMergedCantonFallbackJob,
+  finish: finishMergedCantonFallback,
+ });
  const resultDerivationPending = inCantonDerivation.pending
   || crossCantonDerivation.pending
   || crossLocaleDerivation.pending
-  || companyFallbackDerivation.pending;
+  || companyFallbackDerivation.pending
+  || mergedCantonFallbackDerivation.pending;
 
  // filteredJobs: the tiered search result.
  //   1. strictFilteredJobs (AND across all tokens, in-canton)
@@ -6110,14 +6207,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // deduped by id. crossCantonFallbackJobs is itself empty once in-canton fills
  // (>= BROADEN_BELOW), so the merge is a no-op on healthy pages.
  const preReturnVisitFilteredJobs = useMemo<JobListing[]>(() => {
- // Sponsored ads matching the query surface above organic results, even when
- // they arrive via a fallback tier (e.g. a sponsored ad from another canton
- // appended after in-canton matches). Stable partition — relative order
- // within each group is untouched, and featured is capped at 6/canton.
- const featuredFirst = (list: JobListing[]): JobListing[] => {
- if (!list.some((j) => j.featured)) return list;
- return [...list.filter((j) => j.featured), ...list.filter((j) => !j.featured)];
- };
  // Tier 0 — the answer the BUILD computed for this exact page. It is not a
  // faster route to the same set: it is a set this board cannot reach, because
  // the emitter matched against job descriptions and the slim index carries
@@ -6131,32 +6220,28 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // again for that keystroke. Facet filters still apply, so picking a canton or
  // a contract narrows the seeded set instead of discarding it.
  if (clusterSeedApplies) {
+ // The build seed is capped at 30 records. Keep this exact bounded path
+ // synchronous so the static cluster answer is present on the first render.
  const now = Date.now();
  const cutoff = deferredSelectedDateRange === 'all'
- ? 0
- : now - DATE_RANGE_MS[deferredSelectedDateRange];
- return featuredFirst(clusterSeedJobs.filter((job) => passingNonSearchFilters(job, now, cutoff)));
+  ? 0
+  : now - DATE_RANGE_MS[deferredSelectedDateRange];
+ return orderFeaturedFirstJobs(
+  clusterSeedJobs.filter((job) => passingNonSearchFilters(job, now, cutoff)),
+ );
  }
- // Merge the strict AND matches (first) with the in-canton OR-fill tail
- // (already excludes strict ids) so a thin strict tier is topped up to the
- // static cluster page's job set instead of collapsing to a single result.
- const seenInCanton = new Set<string>();
- const inCanton: JobListing[] = [];
- for (const j of strictFilteredJobs) { if (!seenInCanton.has(j.id)) { seenInCanton.add(j.id); inCanton.push(j); } }
- for (const j of orFallbackInCantonJobs) { if (!seenInCanton.has(j.id)) { seenInCanton.add(j.id); inCanton.push(j); } }
- if (inCanton.length > 0) {
- if (crossCantonFallbackJobs.length === 0) return featuredFirst(inCanton);
- const seen = new Set<string>();
- const merged: JobListing[] = [];
- for (const j of inCanton) { if (!seen.has(j.id)) { seen.add(j.id); merged.push(j); } }
- for (const j of crossCantonFallbackJobs) { if (!seen.has(j.id)) { seen.add(j.id); merged.push(j); } }
- return featuredFirst(merged);
+ if (inCantonCount > 0) {
+ if (crossCantonDerivation.pending) return emptyMergedCantonFallback;
+ if (crossCantonFallbackJobs.length === 0) return inCantonDerivation.value.ordered;
+ return mergedCantonFallbackDerivation.value;
  }
- if (crossCantonFallbackJobs.length > 0) return featuredFirst(crossCantonFallbackJobs);
- if (companyBroadeningFallbackJobs.length > 0) return featuredFirst(companyBroadeningFallbackJobs);
- return featuredFirst(crossLocaleFallbackJobs);
+ if (crossCantonFallbackJobs.length > 0) return crossCantonFallbackJobs;
+ if (companyBroadeningFallbackJobs.length > 0) return companyBroadeningFallbackJobs;
+ return crossLocaleFallbackJobs;
  }, [clusterSeedApplies, clusterSeedJobs, deferredSelectedDateRange, passingNonSearchFilters,
- strictFilteredJobs, orFallbackInCantonJobs, crossCantonFallbackJobs, companyBroadeningFallbackJobs, crossLocaleFallbackJobs]);
+ inCantonCount, inCantonDerivation.value.ordered,
+ crossCantonDerivation.pending, crossCantonFallbackJobs, companyBroadeningFallbackJobs, crossLocaleFallbackJobs,
+ mergedCantonFallbackDerivation.value, emptyMergedCantonFallback]);
 
  // INP: this corpus can contain the full loaded board. A synchronous filter
  // here runs again for every render (including a card/detail transition), so

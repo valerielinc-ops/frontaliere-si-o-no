@@ -1,12 +1,15 @@
+import { handleAssistedApplicationWebhookEvent } from '../functions/src/assistedApplicationCheckout.js';
 import { describe, expect, it, vi } from 'vitest';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
 import {
-  actOnUnpaidWithdrawal as act, employerWithdrawalText, markUnpaidWithdrawalDue,
+  actOnUnpaidWithdrawal as act, expireUnpaidWithdrawalSend, employerWithdrawalText, markUnpaidWithdrawalDue,
 } from '../functions/src/assistedApplicationUnpaidWithdrawal.js';
 import { DAILY_DUNNING_DAY_MS, startDailyDunning } from '../functions/src/assistedApplicationConstants.js';
 import { followupRefFor } from '../functions/src/assistedApplicationFollowup.js';
 
-import { handleAssistedApplicationWebhookEvent } from '../functions/src/assistedApplicationCheckout.js';
+import { applyAssistedApplicationSumUpCheckout } from '../functions/src/assistedApplicationSumupWebhook.js';
+import { inspectPendingAssistedApplicationPayment } from '../functions/src/assistedApplicationPaymentRecovery.js';
+import { runSubmissionChargeCycle } from '../functions/src/assistedApplicationSubmissionCharge.js';
 import { payOnSubmissionStanding } from '../functions/src/assistedApplicationCardSetup.js';
 import { buildCustomerEmail, payLaterEmailTransitions } from '../functions/src/assistedApplicationNotifications.js';
 
@@ -48,13 +51,10 @@ function actOnUnpaidWithdrawal(args: Omit<Parameters<typeof act>[0], 'sumup'> & 
   });
 }
 
-function payCheckout(db: ReturnType<typeof createMemoryFirestore>['db']) {
-  return handleAssistedApplicationWebhookEvent({
-    type: 'checkout.session.completed', data: { object: {
-      id: 'checkout-test', payment_status: 'paid', amount_total: 599, currency: 'eur',
-      metadata: { product: 'assisted_application', paymentProvider: 'sumup', orderId },
-    } },
-  }, { db: () => db, ts: nowMs });
+function payCheckout(db: ReturnType<typeof createMemoryFirestore>['db'], fromPaymentRecovery = false) {
+  return applyAssistedApplicationSumUpCheckout({
+    id: 'checkout-test', status: 'PAID', amount: 5.99, currency: 'EUR', checkout_reference: orderId,
+  }, { db: () => db, ts: nowMs, fromPaymentRecovery });
 }
 
 describe('unpaid application withdrawal', () => {
@@ -145,8 +145,12 @@ describe('unpaid application withdrawal', () => {
     });
   });
 
-  it.each(['claimed', 'intent', 'final_read'])('coordinates payment at %s with the withdrawal', async phase => {
-    const { db, ref, setup } = fixture();
+  async function verifyPaymentRace(phase: 'claimed' | 'intent' | 'dispatch' | 'after_dispatch' | 'final_read') {
+    const { db, ref, setup } = fixture(phase === 'final_read' ? { paymentStatus: 'authorized' } : {});
+    const originalOrder = (await ref.get()).data();
+    const chargeWithSavedCard = vi.fn();
+    const createChargeCheckout = vi.fn();
+    const retrieveSumUp = vi.fn();
     await setup();
     await markUnpaidWithdrawalDue({ db, orderId, nowMs });
     let checkoutStatus = 'PENDING';
@@ -159,9 +163,31 @@ describe('unpaid application withdrawal', () => {
     db.runTransaction = async (callback: Parameters<typeof runTransaction>[0]) => {
       const result = await runTransaction(callback);
       if (!paid && (phase === 'claimed' ? result?.status === 'claimed'
-        : phase === 'intent' ? Boolean(result?.sendIntentId) : result === null)) {
+        : phase === 'intent' ? Boolean(result?.sendIntentId)
+          : phase === 'dispatch' ? result === null
+            : phase === 'after_dispatch' ? result?.status === 'dispatch_started' && Boolean(result?.sendIntentId)
+              : result === null)) {
         paid = true;
-        if (phase !== 'final_read' || checkoutStatus !== 'EXPIRED') await payCheckout(db);
+        if (phase === 'intent' || phase === 'dispatch' || phase === 'after_dispatch') {
+          expect(await payCheckout(db, true)).toMatchObject({ handled: false, reason: 'withdrawal_in_progress' });
+          expect((await ref.get()).data()?.paymentStatus).toBe('charge_failed');
+        }
+        if (phase !== 'final_read' || checkoutStatus !== 'EXPIRED') {
+          const payment = await payCheckout(db);
+          if (phase === 'intent') {
+            expect(payment.paymentStatus).toBe('held');
+            const order = (await ref.get()).data();
+            expect(order.paymentStatus).toBe('charge_failed');
+            expect(order.paidAt).toBeUndefined();
+            expect(order.unpaidWithdrawal.heldPayment).toMatchObject({ paymentStatus: 'paid', amountTotal: 599 });
+          }
+        }
+        else {
+          expect(await inspectPendingAssistedApplicationPayment({
+            db, orderId, order: originalOrder, retrieveSumUp,
+          })).toEqual({ status: 'withdrawal_in_progress' });
+          await runSubmissionChargeCycle({ db, nowMs, sumup: { chargeWithSavedCard, createChargeCheckout } });
+        }
       }
       return result;
     };
@@ -173,11 +199,15 @@ describe('unpaid application withdrawal', () => {
     expect(sendCascade).toHaveBeenCalledTimes(sends ? 1 : 0);
     const order = (await ref.get()).data();
     expect(order).toMatchObject({
-      paymentStatus: sends ? 'charge_failed' : 'paid', submissionStatus: sends ? 'withdrawn' : 'submitted',
+      paymentStatus: sends ? 'authorized' : 'paid', submissionStatus: sends ? 'withdrawn' : 'submitted',
       unpaidWithdrawal: { status: sends ? 'sent' : 'paid_before_withdrawal' },
     });
+    expect(order.unpaidWithdrawal.dispatchStartedAt).toBe(sends ? nowMs : undefined);
     const event = (await ref.collection('events').doc('payment-after-withdrawal-intent').get()).data();
     if (phase === 'final_read') {
+      expect(retrieveSumUp).not.toHaveBeenCalled();
+      expect(createChargeCheckout).not.toHaveBeenCalled();
+      expect(chargeWithSavedCard).not.toHaveBeenCalled();
       expect(event).toBeUndefined();
     } else if (phase === 'claimed') {
       expect(order.unpaidWithdrawal.sendIntentId).toBeUndefined();
@@ -188,6 +218,87 @@ describe('unpaid application withdrawal', () => {
       expect(event?.eventType).toBe('payment_after_withdrawal_intent');
     }
     expect(order.refundStatus).toBeUndefined();
+  }
+
+  it('closes a claimed withdrawal when payment is recorded before the intent', () => verifyPaymentRace('claimed'));
+  it('if paymentStatus becomes paid after the intent transaction commits and before sendCascade, sendCascade is not called and withdrawal status becomes paid_before_withdrawal', () => verifyPaymentRace('intent'));
+  it('if payment arrives after the final cancellation read but before dispatch, sendCascade is not called and withdrawal status becomes paid_before_withdrawal', () => verifyPaymentRace('dispatch'));
+  it('if payment arrives after the dispatch transaction but before sendCascade, sendCascade is not called and withdrawal status becomes paid_before_withdrawal', () => verifyPaymentRace('after_dispatch'));
+  it('blocks checkout recovery and saved-card attempts after the final read', () => verifyPaymentRace('final_read'));
+
+  it('holds a Stripe checkout confirmation in the shared payment transaction', async () => {
+    const { db, ref } = fixture();
+    await ref.set({
+      paymentProvider: 'stripe', stripeCheckoutSessionId: 'stripe-test',
+      unpaidWithdrawal: { status: 'sending' },
+    }, { merge: true });
+    await handleAssistedApplicationWebhookEvent({
+      type: 'checkout.session.completed',
+      data: { object: { id: 'stripe-test', amount_total: 599, currency: 'eur', payment_status: 'paid',
+        payment_intent: 'intent-test', metadata: { product: 'assisted_application', orderId } } },
+    }, { db: () => db, ts: nowMs });
+    expect((await ref.get()).data()).toMatchObject({
+      paymentStatus: 'charge_failed',
+      unpaidWithdrawal: { heldPayment: { paymentStatus: 'paid', paymentProvider: 'stripe', stripePaymentIntentId: 'intent-test' } },
+    });
+  });
+
+  it.each(['sent', 'unknown', 'definite_failure', 'expired'])('releases a payment received during delivery (%s)', async outcome => {
+    const { db, ref, setup } = fixture();
+    await setup();
+    await markUnpaidWithdrawalDue({ db, orderId, nowMs });
+    let captured = false;
+    const sendCascade = vi.fn(async () => {
+      const payment = await payCheckout(db);
+      const pendingOrder = (await ref.get()).data();
+      captured = payment.paymentStatus === 'held' && pendingOrder.paymentStatus === 'charge_failed'
+        && !pendingOrder.paidAt && Boolean(pendingOrder.unpaidWithdrawal.heldPayment);
+      if (outcome === 'expired') {
+        await expireUnpaidWithdrawalSend({ db, orderId, nowMs: nowMs + 31 * 60 * 1000 });
+        expect((await ref.get()).data()).toMatchObject({ paymentStatus: 'paid', unpaidWithdrawal: { status: 'unknown' } });
+      }
+      return outcome === 'sent' ? { sent: [{}], failed: [] }
+        : { sent: [], failed: [{ ambiguousDelivery: outcome !== 'definite_failure' }] };
+    });
+    const expected = outcome === 'sent' ? 'sent' : outcome === 'definite_failure' ? 'paid_before_withdrawal' : 'unknown';
+    expect(await actOnUnpaidWithdrawal({ db, orderId, actor, nowMs, sendCascade, action: 'email' })).toEqual({ status: expected });
+    expect(captured).toBe(true);
+    const order = (await ref.get()).data();
+    expect(order).toMatchObject({ paymentStatus: 'paid', amountTotal: 599,
+      unpaidWithdrawal: { status: expected, heldPaymentAppliedAt: outcome === 'expired' ? nowMs + 31 * 60 * 1000 : nowMs },
+    });
+    expect(order.unpaidWithdrawal.heldPayment).toBeUndefined();
+    expect(order.refundStatus).toBeUndefined();
+    expect((await ref.collection('events').doc('held-withdrawal-payment-applied').get()).data()?.outcome).toBe(expected);
+    if (outcome === 'sent') {
+      expect(order.submissionStatus).toBe('withdrawn');
+      expect(order.unpaidWithdrawal.paymentAfterWithdrawalAt).toBe(nowMs);
+    } else {
+      expect(order.submissionStatus).toBe('submitted');
+    }
+  });
+
+  it('blocks the provider attempt when a payment is held after the send preflight', async () => {
+    const { db, ref, setup } = fixture();
+    await setup();
+    await markUnpaidWithdrawalDue({ db, orderId, nowMs });
+    let providerAllowed = true;
+    const sendCascade = vi.fn(async (items: any[], options: any) => {
+      expect(await payCheckout(db)).toMatchObject({ paymentStatus: 'held' });
+      const preflight = await options.beforeProviderAttempt(items[0], 'resend');
+      providerAllowed = preflight.allowed;
+      return { sent: [], failed: [], skipped: [{ reason: preflight.reason }] };
+    });
+
+    expect(await actOnUnpaidWithdrawal({ db, orderId, actor, nowMs, sendCascade, action: 'email' }))
+      .toEqual({ status: 'paid_before_withdrawal' });
+    expect(sendCascade).toHaveBeenCalledTimes(1);
+    expect(providerAllowed).toBe(false);
+    expect((await ref.get()).data()).toMatchObject({
+      paymentStatus: 'paid',
+      submissionStatus: 'submitted',
+      unpaidWithdrawal: { status: 'paid_before_withdrawal' },
+    });
   });
 
   it.each(['expired', 'paid', 'failed', 'charge_in_flight'])('checks the native payment source before sending (%s)', async outcome => {

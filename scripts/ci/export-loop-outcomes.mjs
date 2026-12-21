@@ -21,7 +21,7 @@ import {
 import {
   L4_DELIVERY_CONTRACT_VERSION,
   L4_DELIVERY_CONSENT_WINDOW_MS,
-  L4_DELIVERY_CONTRACT_EFFECTIVE_AT,
+  L4_DELIVERY_WATERMARK_PATH,
 } from '../lib/l4-alert-delivery-contract.mjs';
 
 export {
@@ -301,6 +301,14 @@ export class GoogleDataClient {
     return parseRunQueryResponse(raw)
       .filter((row) => row?.document)
       .map((row) => firestoreRow(row.document));
+  }
+
+  async readDocument(documentPath) {
+    const project = encodeURIComponent(this.serviceAccount.project_id);
+    const path = documentPath.split('/').map(encodeURIComponent).join('/');
+    return firestoreRow(await this.request(
+      `https://firestore.googleapis.com/v1/projects/${project}/databases/(default)/documents/${path}`,
+    ));
   }
 
   async remoteConfig() {
@@ -1138,46 +1146,43 @@ function currentCrossChannelStopGroups(newsletter, isOptOutBinding, globalOptOut
 }
 
 /**
- * A current stop may post-date a provider-accepted delivery, but a filter
- * proof cannot cover a stop that arrived before acceptance. Reclassify only
- * when each currently active cross-channel stop has append-only evidence
- * strictly after sentAt and there is no stop event from the consent check
- * through provider acceptance. Missing, ambiguous, or other denial evidence
- * stays fail-closed.
+ * A current stop can post-date a request. Reclassify only when each
+ * active stop has append-only evidence strictly after the attempt and there
+ * is no stop from the consent check through that boundary.
  */
-function currentStopIsAfterAcceptedDelivery({
+function currentStopIsAfterProviderAttempt({
   newsletter,
   events,
   checkedAtMs,
-  sentAtMs,
+  attemptAtMs,
   isOptOutBinding,
   globalOptOutFields,
 }) {
-  if (checkedAtMs == null || sentAtMs == null || checkedAtMs > sentAtMs) return false;
+  if (checkedAtMs == null || attemptAtMs == null || checkedAtMs > attemptAtMs) return false;
   const stopGroups = currentCrossChannelStopGroups(newsletter, isOptOutBinding, globalOptOutFields);
   if (stopGroups.length === 0) return false;
   const subscriberEvents = events || [];
-  if (subscriberEvents.some((event) => event.at >= checkedAtMs && event.at <= sentAtMs)) return false;
+  if (subscriberEvents.some((event) => event.at >= checkedAtMs && event.at <= attemptAtMs)) return false;
   return stopGroups.every((group) => {
     if (group.requireRootTimes
-      && !group.ledgerRootTimes.every((time) => time != null && time > sentAtMs)) return false;
-    return subscriberEvents.some((event) => event.at > sentAtMs && group.events.has(event.type));
+      && !group.ledgerRootTimes.every((time) => time != null && time > attemptAtMs)) return false;
+    return subscriberEvents.some((event) => event.at > attemptAtMs && group.events.has(event.type));
   });
 }
 
 function classifyIncompleteStopEvents({
   newsletter,
   events,
-  sentAtMs,
+  attemptAtMs,
   isOptOutBinding,
   globalOptOutFields,
 }) {
   const promoted = [];
   const stopGroups = currentCrossChannelStopGroups(newsletter, isOptOutBinding, globalOptOutFields);
   for (const event of events || []) {
-    // Missing server time, or a server time no later than provider acceptance,
+    // Missing server time, or a server time no later than the provider attempt,
     // can never be upgraded by a later event or a mutable root snapshot.
-    if (event.recordedAtMs == null || event.recordedAtMs <= sentAtMs) {
+    if (event.recordedAtMs == null || event.recordedAtMs <= attemptAtMs) {
       return { blocked: true, promoted: [] };
     }
     const matched = stopGroups.some((group) => (
@@ -1185,7 +1190,7 @@ function classifyIncompleteStopEvents({
       && group.ledgerRootTimes.length > 0
       && group.ledgerRootTimes.every((time) => (
         time != null
-        && time > sentAtMs
+        && time > attemptAtMs
         && Math.abs(time - event.recordedAtMs) <= 5 * 60_000
       ))
     ));
@@ -1259,39 +1264,31 @@ export function readDeliveryConsentEvidence(data, sentAt) {
   // consentProof at all. Only a recorded check that explicitly denied consent
   // is a refusal; everything else without a valid allow proof is missing.
   if (checked === true && allowed === false) return { status: 'refused' };
-  const checkedAt = toMillis(first(data, ['consent_checked_at', 'consentCheckedAt']));
-  const sentAtMs = toMillis(sentAt);
-  const version = Number(first(data, ['outcome_contract_version', 'outcomeContractVersion']));
-  const basis = first(data, ['consent_basis', 'consentBasis']);
-  if (
-    checked === true
-    && allowed === true
-    && version === L4_DELIVERY_CONTRACT_VERSION
-    && checkedAt != null
-    && sentAtMs != null
-    && checkedAt >= sentAtMs - L4_DELIVERY_CONSENT_WINDOW_MS
-    && checkedAt <= sentAtMs + L4_DELIVERY_CONSENT_WINDOW_MS
-    && text(basis)
-  ) return { status: 'valid', checkedAt, basis: String(basis).trim() };
+  const verdict = classifyDeliveryConsentProof(data, sentAt);
+  if (!verdict.reason) return verdict;
   return { status: 'missing' };
 }
 
 // One aggregate reason per missing proof, in validation order. No field value
 // or recipient identifier is exported with these diagnostics.
-function missingDeliveryConsentReason(data, sentAt) {
+function classifyDeliveryConsentProof(data, sentAt) {
   const checked = first(data, ['consent_checked', 'consentChecked']);
   const allowed = first(data, ['consent_allowed', 'consentAllowed']);
-  if (checked !== true || allowed !== true) return 'checkOrAllowNotTrue';
+  if (checked !== true || allowed !== true) return { reason: 'checkOrAllowNotTrue' };
   const version = Number(first(data, ['outcome_contract_version', 'outcomeContractVersion']));
-  if (version !== L4_DELIVERY_CONTRACT_VERSION) return 'invalidVersion';
-  if (!text(first(data, ['consent_basis', 'consentBasis']))) return 'missingBasis';
+  if (version !== L4_DELIVERY_CONTRACT_VERSION) return { reason: 'invalidVersion' };
+  const basis = first(data, ['consent_basis', 'consentBasis']);
+  if (!text(basis)) return { reason: 'missingBasis' };
   const checkedAt = toMillis(first(data, ['consent_checked_at', 'consentCheckedAt']));
-  if (checkedAt == null) return 'invalidCheckedAt';
+  if (!Number.isFinite(checkedAt)) return { reason: 'invalidCheckedAt' };
   const sentAtMs = toMillis(sentAt);
-  if (sentAtMs == null) return 'invalidSentAt';
-  if (checkedAt < sentAtMs - L4_DELIVERY_CONSENT_WINDOW_MS
-    || checkedAt > sentAtMs + L4_DELIVERY_CONSENT_WINDOW_MS) return 'outsideWindow';
-  return 'other';
+  if (!Number.isFinite(sentAtMs)) return { reason: 'invalidSentAt' };
+  const attemptAt = toMillis(first(data, ['provider_attempt_started_at', 'providerAttemptStartedAt']));
+  if (!Number.isFinite(attemptAt) || attemptAt > sentAtMs) return { reason: 'invalidProviderAttemptAt' };
+  if (checkedAt > attemptAt || checkedAt < attemptAt - L4_DELIVERY_CONSENT_WINDOW_MS) {
+    return { reason: 'outsideWindow' };
+  }
+  return { status: 'valid', checkedAt, attemptAt, basis: String(basis).trim() };
 }
 
 /**
@@ -1333,6 +1330,20 @@ function buildL4ReturnCohort(attributed, delivered, now) {
   };
 }
 
+async function readL4DeliveryWatermark(firestore, now) {
+  try {
+    const { data } = await firestore.readDocument(L4_DELIVERY_WATERMARK_PATH);
+    const attemptAt = toMillis(data.provider_attempt_started_at);
+    if (data.outcome_contract_version !== L4_DELIVERY_CONTRACT_VERSION
+      || !Number.isFinite(attemptAt) || attemptAt <= 0 || attemptAt > now.getTime()) {
+      return { attemptAt: null, reason: 'current-contract-watermark-invalid' };
+    }
+    return { attemptAt, reason: null };
+  } catch {
+    return { attemptAt: null, reason: 'current-contract-watermark-unavailable' };
+  }
+}
+
 /**
  * Build an L4 ledger from already-read rows. All predicates are injected so
  * the aggregation can be tested without a Firebase connection; production
@@ -1349,7 +1360,7 @@ export function buildL4OutcomeLedger({
   window = rollingWindow(now, DEFAULT_L4_WINDOW_HOURS),
   predicates = {},
   ga4ReturnUsers7d = null,
-  deliveryContractEffectiveAt = L4_DELIVERY_CONTRACT_EFFECTIVE_AT,
+  deliveryWatermark = null,
 } = {}) {
   const evaluateConsent = predicates.evaluateJobAlertConsent
     || (({ alert }) => ({ allowed: alert?.backfilled_from ? false : true, reason: 'fallback' }));
@@ -1428,7 +1439,7 @@ export function buildL4OutcomeLedger({
   };
   const missingConsentEvidenceReasons = {
     checkOrAllowNotTrue: 0, invalidVersion: 0, missingBasis: 0,
-    invalidCheckedAt: 0, invalidSentAt: 0, outsideWindow: 0, other: 0,
+    invalidCheckedAt: 0, invalidSentAt: 0, invalidProviderAttemptAt: 0, outsideWindow: 0, other: 0,
   };
   // Diagnostic split for rows whose alert id cannot be proven against the
   // consent/delivery ledger. It never attributes a row.
@@ -1440,8 +1451,9 @@ export function buildL4OutcomeLedger({
   };
   let quietHoursEvidenceComplete = true;
   let deliveryRowCount = 0;
-  const contractEffectiveAtMs = toMillis(deliveryContractEffectiveAt);
-  const contractBoundaryActive = contractEffectiveAtMs != null && now.getTime() >= contractEffectiveAtMs;
+  const contractEffectiveAtMs = deliveryWatermark?.attemptAt ?? null;
+  const contractBoundaryActive = Number.isFinite(contractEffectiveAtMs)
+    && contractEffectiveAtMs > 0 && contractEffectiveAtMs <= now.getTime();
   let measuredDeliveryRows = 0;
   let legacyDeliveryRows = 0;
   let legacyDeliveryRowsExcluded = 0;
@@ -1492,21 +1504,22 @@ export function buildL4OutcomeLedger({
     const email = child.parentId.toLowerCase();
     const alertId = String(first(data, ['campaign_id', 'campaignId']) || '').trim();
     const sentAt = toMillis(first(data, ['sent_at', 'sentAt']));
+    const rawVersion = first(data, ['outcome_contract_version', 'outcomeContractVersion']);
+    const version = Number(rawVersion);
     const beforeContractBoundary = contractBoundaryActive
-      && sentAt != null
+      && Number.isFinite(sentAt)
       && sentAt < contractEffectiveAtMs;
-    if (beforeContractBoundary) legacyDeliveryRows += 1;
+    const unversionedLegacy = beforeContractBoundary && rawVersion == null;
+    const v1Legacy = beforeContractBoundary && version === 1;
+    if (unversionedLegacy || v1Legacy) legacyDeliveryRows += 1;
     const senderEvidence = readJobAlertSenderEvidence(data);
     let consentEvidence = sentAt == null ? { status: 'missing' } : readDeliveryConsentEvidence(data, sentAt);
 
-    // A pre-rollout row with an incomplete immutable proof is retained for
-    // diagnostics but is not evidence for the current cohort. Inferring its
-    // consent from mutable alert/subscriber state would turn unknown history
-    // into a false positive. Keep its recipient window reserved so engagement
-    // cannot be reused by a newer row.
-    const legacyProofIncomplete = beforeContractBoundary
+    // Old rows cannot prove the request boundary. Reserve their engagement
+    // window so a newer delivery cannot claim their events by recipient.
+    const incompleteUnversionedProof = unversionedLegacy
       && (!alertId || senderEvidence.status !== 'valid' || consentEvidence.status === 'missing');
-    if (legacyProofIncomplete) {
+    if (v1Legacy || incompleteUnversionedProof) {
       legacyDeliveryRowsExcluded += 1;
       if (!legacyDeliverySentAtByEmail.has(email)) legacyDeliverySentAtByEmail.set(email, []);
       legacyDeliverySentAtByEmail.get(email).push(sentAt);
@@ -1525,7 +1538,7 @@ export function buildL4OutcomeLedger({
       const incompleteVerdict = classifyIncompleteStopEvents({
         newsletter: currentNewsletter,
         events: incompleteSubscriberStopEvents,
-        sentAtMs: sentAt,
+        attemptAtMs: consentEvidence.attemptAt,
         isOptOutBinding,
         globalOptOutFields,
       });
@@ -1538,7 +1551,7 @@ export function buildL4OutcomeLedger({
       }
     }
     if (consentEvidence.status === 'valid' && subscriberStopEvents.some(
-      (event) => event.at >= consentEvidence.checkedAt && event.at <= sentAt,
+      (event) => event.at >= consentEvidence.checkedAt && event.at <= consentEvidence.attemptAt,
     )) {
       preAcceptanceStopEvents += 1;
       consentEvidence = { status: 'refused' };
@@ -1546,31 +1559,28 @@ export function buildL4OutcomeLedger({
     // Every canonical stop writer also stamps the subscriber root in the same
     // write. This server-side ledger remains queryable even when a malformed
     // append-only event has no `timestamp` and is therefore absent from the
-    // bounded collection-group query. A root stop inside the filter-to-send
-    // interval is an explicit refusal; a post-send root still needs a complete
+    // bounded collection-group query. A root stop between the check and the
+    // provider attempt is an explicit refusal. A later root stop needs a complete
     // matching event below before it can preserve the earlier delivery.
     if (consentEvidence.status === 'valid' && rootStopTimes(currentNewsletter).some(
-      (time) => time >= consentEvidence.checkedAt && time <= sentAt,
+      (time) => time >= consentEvidence.checkedAt && time <= consentEvidence.attemptAt,
     )) {
       preAcceptanceRootStops += 1;
       consentEvidence = { status: 'refused' };
     }
     const currentStopAfterDelivery = consentEvidence.status === 'valid'
       && (crossChannelStop(currentNewsletter) || currentConsent?.reason === 'cross-channel-stop')
-      && currentStopIsAfterAcceptedDelivery({
+      && currentStopIsAfterProviderAttempt({
         newsletter: currentNewsletter,
         events: subscriberStopEvents,
         checkedAtMs: consentEvidence.checkedAt,
-        sentAtMs: sentAt,
+        attemptAtMs: consentEvidence.attemptAt,
         isOptOutBinding,
         globalOptOutFields,
       });
     if (currentStopAfterDelivery) postSendCrossChannelStopsProven += 1;
-    // The sender deliberately does not re-read per recipient at provider
-    // time. A current cross-channel stop invalidates the filter proof only
-    // when its append-only event falls before provider acceptance; a stop
-    // after sentAt must not erase an already accepted, consented delivery.
-    // Other current denials and incomplete event history stay fail-closed.
+    // A stop after the provider request does not invalidate its proof. Other
+    // current denials and incomplete event history stay fail-closed.
     if (consentEvidence.status === 'valid' && knownAlert && currentConsent?.state === 'denied') {
       const historicalDeliveryStillValid = currentConsent.reason === 'cross-channel-stop'
         && currentStopAfterDelivery;
@@ -1634,7 +1644,7 @@ export function buildL4OutcomeLedger({
         noConsentedAlertCauses.consentNotAllowed += 1;
       } else {
         unattributedDeliveryReasons.missingConsentEvidence += 1;
-        missingConsentEvidenceReasons[missingDeliveryConsentReason(data, sentAt)] += 1;
+        missingConsentEvidenceReasons[classifyDeliveryConsentProof(data, sentAt).reason || 'other'] += 1;
         noConsentedAlertCauses.missingConsentEvidence += 1;
       }
       continue;
@@ -1698,7 +1708,7 @@ export function buildL4OutcomeLedger({
     ? null
     : nonNegativeCount(ga4ReturnUsers7d, 'returningUsers7d');
   const deduplicationChecked = deduplicationLedgerComplete && duplicateSends === 0;
-  const consentEvidenceComplete = consentChecked && unattributedDeliveries === 0;
+  const consentEvidenceComplete = contractBoundaryActive && consentChecked && unattributedDeliveries === 0;
   const returnMeasurement = measuredReturningUsers == null
     ? {
       status: 'insufficient',
@@ -1761,9 +1771,12 @@ export function buildL4OutcomeLedger({
       legacyDeliveryRows,
       legacyDeliveryRowsExcluded,
       measurementBoundary: {
-        effectiveAt: contractEffectiveAtMs == null ? null : new Date(contractEffectiveAtMs).toISOString(),
+        effectiveAt: contractBoundaryActive ? new Date(contractEffectiveAtMs).toISOString() : null,
         active: contractBoundaryActive,
-        policy: 'pre-contract rows without complete immutable proof remain diagnostic and are excluded from the consented measurement cohort',
+        source: L4_DELIVERY_WATERMARK_PATH,
+        status: contractBoundaryActive ? 'observed' : 'awaiting-current-contract-delivery',
+        reason: deliveryWatermark?.reason ?? null,
+        policy: 'v1 deliveries and incomplete unversioned deliveries before the recorded v2 provider attempt are diagnostic; later old-version deliveries and invalid v2 deliveries remain in the measured cohort',
       },
       senderEvidence: 'ranking_delivery_id matches jer_job_alert_<24 hex>',
       senderProvenDeliveries,
@@ -1800,7 +1813,6 @@ export async function exportL4({
   analyticsClient = null,
   propertyId = null,
   predicates = null,
-  deliveryContractEffectiveAt = L4_DELIVERY_CONTRACT_EFFECTIVE_AT,
 } = {}) {
   const firestore = client || new GoogleDataClient();
   const window = rollingWindow(now, DEFAULT_L4_WINDOW_HOURS);
@@ -1816,7 +1828,7 @@ export async function exportL4({
     'all_email_opted_out_at', 'global_email_opt_out_at',
     'resubscribed_at', 'resubscribedAt',
   ];
-  const [alerts, jobs, newsletters, deliveries, events] = await Promise.all([
+  const [alerts, jobs, newsletters, deliveries, events, deliveryWatermark] = await Promise.all([
     firestore.runQuery({ collectionId: 'alerts', allDescendants: true, fieldPaths: fields }),
     firestore.runQuery({ collectionId: 'job_alert_subscribers', fieldPaths: fields }),
     firestore.runQuery({ collectionId: 'newsletter_subscribers', fieldPaths: fields }),
@@ -1825,7 +1837,7 @@ export async function exportL4({
       allDescendants: true,
       pathPrefix: 'job_alert_subscribers',
       where: firestoreTimestampFilter('sent_at', window.start),
-      fieldPaths: ['campaign_id', 'campaignId', 'ranking_delivery_id', 'rankingDeliveryId', 'message_id', 'messageId', 'is_operator_verification', 'isOperatorVerification', 'sent_at', 'sentAt', 'scheduled_for', 'scheduledFor', 'send_time_source', 'sendTimeSource', 'consent_checked', 'consentChecked', 'consent_allowed', 'consentAllowed', 'consent_basis', 'consentBasis', 'consent_checked_at', 'consentCheckedAt', 'outcome_contract_version', 'outcomeContractVersion', 'delivered_at', 'deliveredAt', 'opened_at', 'openedAt', 'clicked_at', 'clickedAt', 'clicked_links', 'clickedLinks', 'provider'],
+      fieldPaths: ['campaign_id', 'campaignId', 'ranking_delivery_id', 'rankingDeliveryId', 'message_id', 'messageId', 'is_operator_verification', 'isOperatorVerification', 'sent_at', 'sentAt', 'scheduled_for', 'scheduledFor', 'send_time_source', 'sendTimeSource', 'consent_checked', 'consentChecked', 'consent_allowed', 'consentAllowed', 'consent_basis', 'consentBasis', 'consent_checked_at', 'consentCheckedAt', 'provider_attempt_started_at', 'providerAttemptStartedAt', 'outcome_contract_version', 'outcomeContractVersion', 'delivered_at', 'deliveredAt', 'opened_at', 'openedAt', 'clicked_at', 'clickedAt', 'clicked_links', 'clickedLinks', 'provider'],
     }),
     firestore.runQuery({
       collectionId: 'events',
@@ -1833,6 +1845,7 @@ export async function exportL4({
       where: firestoreTimestampFilter('timestamp', consentEventWindowStart),
       fieldPaths: ['event_type', 'eventType', 'message_id', 'messageId', 'timestamp', 'occurred_at', 'occurredAt', 'provider'],
     }),
+    readL4DeliveryWatermark(firestore, now),
   ]);
   const consent = predicates || await Promise.all([
     import('../../functions/src/jobAlertBackfillCore.js'),
@@ -1858,7 +1871,7 @@ export async function exportL4({
     now,
     window,
     predicates: consent,
-    deliveryContractEffectiveAt,
+    deliveryWatermark,
   });
   outcome.export.stopEvidenceContract = {
     eventWindow: `timestamp >= ${consentEventWindowStart}`,

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hfr-hopital-fribourgeois",
-  "assembledAt": "2026-12-20T10:56:46.151Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T23:25:11.008Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "hfr-hopital-fribourgeois-533bf9597390",
@@ -34,7 +34,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1538",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:54.749Z",
+      "crawledAt": "2026-12-20T23:23:48.939Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -82,7 +82,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:26:54.749Z",
+      "validThrough": "2027-01-27T23:23:48.939Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1508",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:54.343Z",
+      "crawledAt": "2026-12-20T23:23:48.499Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:26:54.343Z",
+      "validThrough": "2027-01-27T23:23:48.499Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1511",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:53.942Z",
+      "crawledAt": "2026-12-20T23:23:48.074Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -276,7 +276,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:26:53.942Z",
+      "validThrough": "2027-01-27T23:23:48.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -311,7 +311,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1421",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:53.543Z",
+      "crawledAt": "2026-12-20T23:23:47.666Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -366,7 +366,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:26:53.543Z",
+      "validThrough": "2027-01-27T23:23:47.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -401,7 +401,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1397",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:53.131Z",
+      "crawledAt": "2026-12-20T23:23:47.252Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -483,7 +483,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:26:53.131Z",
+      "validThrough": "2027-01-27T23:23:47.252Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -517,7 +517,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1605",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:52.732Z",
+      "crawledAt": "2026-12-20T23:23:46.854Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -565,7 +565,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:26:52.732Z",
+      "validThrough": "2027-02-02T23:23:46.854Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -599,7 +599,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1604",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:52.309Z",
+      "crawledAt": "2026-12-20T23:23:46.446Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -650,7 +650,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:26:52.309Z",
+      "validThrough": "2027-02-02T23:23:46.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -685,7 +685,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1601",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:51.905Z",
+      "crawledAt": "2026-12-20T23:23:46.012Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -736,7 +736,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:26:51.905Z",
+      "validThrough": "2027-02-02T23:23:46.012Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -770,7 +770,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1599",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:51.477Z",
+      "crawledAt": "2026-12-20T23:23:45.606Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -818,7 +818,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:26:51.477Z",
+      "validThrough": "2027-02-02T23:23:45.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -853,7 +853,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1537",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:51.084Z",
+      "crawledAt": "2026-12-20T23:23:45.187Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -904,7 +904,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:26:51.084Z",
+      "validThrough": "2027-02-03T23:23:45.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -938,7 +938,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:50.637Z",
+      "crawledAt": "2026-12-20T23:23:44.766Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -989,7 +989,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:26:50.637Z",
+      "validThrough": "2027-02-03T23:23:44.766Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1024,7 +1024,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1476",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:50.249Z",
+      "crawledAt": "2026-12-20T23:23:44.347Z",
       "addressLocality": "Meyriez",
       "addressRegion": "FR",
       "streetAddress": "Meyriez",
@@ -1075,7 +1075,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:26:50.249Z",
+      "validThrough": "2027-02-08T23:23:44.347Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1109,7 +1109,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1627",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:49.832Z",
+      "crawledAt": "2026-12-20T23:23:43.945Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1168,20 +1168,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:26:49.832Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "medico-assistente-hopital-fribourgeois-hfr-riaz": "FR",
-          "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2": "FR"
-        },
-        "en": {
-          "assistant-doctor-hopital-fribourgeois-hfr-riaz": "FR"
-        },
-        "de": {
-          "assistenzarzt-in-hopital-fribourgeois-hfr-riaz": "FR"
-        }
-      }
+      "validThrough": "2027-02-11T23:23:43.945Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-a9ab7bb1278a",
@@ -1215,7 +1203,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1480",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:49.399Z",
+      "crawledAt": "2026-12-20T23:23:43.528Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1280,20 +1268,82 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:26:49.399Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "medico-capo-di-clinica-hopital-fribourgeois-hfr-riaz": "FR",
-          "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2": "FR"
-        },
-        "en": {
-          "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2": "FR"
-        },
-        "de": {
-          "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2": "FR"
+      "validThrough": "2027-02-11T23:23:43.528Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hfr-hopital-fribourgeois-b15f20fbf03b",
+      "slug": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
+      "slugByLocale": {
+        "fr": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz",
+        "it": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
+        "en": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
+        "de": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2"
+      },
+      "company": "Hôpital fribourgeois (HFR)",
+      "companyKey": "hfr-hopital-fribourgeois",
+      "companyDomain": "h-fr.ch",
+      "title": "Chef-fe de clinique",
+      "titleByLocale": {
+        "fr": "Chef-fe de clinique",
+        "it": "Chef-fe de clinique",
+        "en": "Chef-fe de clinique",
+        "de": "Chef-fe de clinique"
+      },
+      "description": "Afin de compléter son équipe, la direction médicale recherche pour l’unité de la Permanence médicale de l ’HFR Riaz , un-e\n\n• Garantir une prise en charge de qualité des patients-es.\n\n• Participer à la formation et superviser étroitement les médecins-assistant-e-s et étudiant-e-s en médecine.\n\n• Contribuer au développement et à l'amélioration continue de la permanence.\n\n• Diplôme fédéral de médecin ou équivalent.\n\n• Titulaire d'un titre de spécialiste en médecine interne générale (ou en voie de l’obtenir) ou équivalent avec un intérêt marqué pour la médecine de premier recours.\n\n• Personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• Idéalement plusieurs années d’expérience en médecine interne générale\ndans une clinique A.\n\n• Maîtrise du français.",
+      "descriptionByLocale": {
+        "fr": "Afin de compléter son équipe, la direction médicale recherche pour l’unité de la Permanence médicale de l ’HFR Riaz , un-e\n\n• Garantir une prise en charge de qualité des patients-es.\n\n• Participer à la formation et superviser étroitement les médecins-assistant-e-s et étudiant-e-s en médecine.\n\n• Contribuer au développement et à l'amélioration continue de la permanence.\n\n• Diplôme fédéral de médecin ou équivalent.\n\n• Titulaire d'un titre de spécialiste en médecine interne générale (ou en voie de l’obtenir) ou équivalent avec un intérêt marqué pour la médecine de premier recours.\n\n• Personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• Idéalement plusieurs années d’expérience en médecine interne générale\ndans une clinique A.\n\n• Maîtrise du français.",
+        "it": "Afin de compléter son équipe, la direction médicale recherche pour l’unité de la Permanence médicale de l ’HFR Riaz , un-e\n\n• Garantir une prise en charge de qualité des patients-es.\n\n• Participer à la formation et superviser étroitement les médecins-assistant-e-s et étudiant-e-s en médecine.\n\n• Contribuer au développement et à l'amélioration continue de la permanence.\n\n• Diplôme fédéral de médecin ou équivalent.\n\n• Titulaire d'un titre de spécialiste en médecine interne générale (ou en voie de l’obtenir) ou équivalent avec un intérêt marqué pour la médecine de premier recours.\n\n• Personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• Idéalement plusieurs années d’expérience en médecine interne générale\ndans une clinique A.\n\n• Maîtrise du français.",
+        "en": "Afin de compléter son équipe, la direction médicale recherche pour l’unité de la Permanence médicale de l ’HFR Riaz , un-e\n\n• Garantir une prise en charge de qualité des patients-es.\n\n• Participer à la formation et superviser étroitement les médecins-assistant-e-s et étudiant-e-s en médecine.\n\n• Contribuer au développement et à l'amélioration continue de la permanence.\n\n• Diplôme fédéral de médecin ou équivalent.\n\n• Titulaire d'un titre de spécialiste en médecine interne générale (ou en voie de l’obtenir) ou équivalent avec un intérêt marqué pour la médecine de premier recours.\n\n• Personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• Idéalement plusieurs années d’expérience en médecine interne générale\ndans une clinique A.\n\n• Maîtrise du français.",
+        "de": "Afin de compléter son équipe, la direction médicale recherche pour l’unité de la Permanence médicale de l ’HFR Riaz , un-e\n\n• Garantir une prise en charge de qualité des patients-es.\n\n• Participer à la formation et superviser étroitement les médecins-assistant-e-s et étudiant-e-s en médecine.\n\n• Contribuer au développement et à l'amélioration continue de la permanence.\n\n• Diplôme fédéral de médecin ou équivalent.\n\n• Titulaire d'un titre de spécialiste en médecine interne générale (ou en voie de l’obtenir) ou équivalent avec un intérêt marqué pour la médecine de premier recours.\n\n• Personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• Idéalement plusieurs années d’expérience en médecine interne générale\ndans une clinique A.\n\n• Maîtrise du français."
+      },
+      "needsRetranslation": true,
+      "location": "Riaz, Switzerland",
+      "canton": "FR",
+      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
+      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-20T23:23:43.098Z",
+      "addressLocality": "Riaz",
+      "addressRegion": "FR",
+      "streetAddress": "Riaz",
+      "postalCode": "1632",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-17T14:15:54+00:00",
+      "postedDate": "2026-11-17T14:15:54+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
+      "jobReqId": "1646",
+      "externalId": "1646",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "salaryMin": 85000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
         }
-      }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-15T23:23:43.098Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-13T21:42:58.586Z"
     },
     {
       "id": "hfr-hopital-fribourgeois-1e6bbcb48efb",
@@ -1326,7 +1376,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1086",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:48.592Z",
+      "crawledAt": "2026-12-20T23:23:42.654Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1384,7 +1434,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:26:48.592Z",
+      "validThrough": "2027-02-21T23:23:42.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1419,7 +1469,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1676",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:48.185Z",
+      "crawledAt": "2026-12-20T23:23:42.206Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1470,7 +1520,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:26:48.185Z",
+      "validThrough": "2027-02-28T23:23:42.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1504,7 +1554,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1606",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:47.797Z",
+      "crawledAt": "2026-12-20T23:23:41.803Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1555,7 +1605,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:26:47.797Z",
+      "validThrough": "2027-02-28T23:23:41.803Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1590,7 +1640,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1494",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:47.402Z",
+      "crawledAt": "2026-12-20T23:23:41.387Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1641,7 +1691,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:26:47.402Z",
+      "validThrough": "2027-03-01T23:23:41.387Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1676,7 +1726,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1678",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:46.976Z",
+      "crawledAt": "2026-12-20T23:23:40.963Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1713,7 +1763,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:26:46.976Z",
+      "validThrough": "2027-03-02T23:23:40.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1748,7 +1798,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1622",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:46.588Z",
+      "crawledAt": "2026-12-20T23:23:40.566Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1801,7 +1851,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:26:46.588Z",
+      "validThrough": "2027-03-02T23:23:40.566Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1836,7 +1886,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1624",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:46.149Z",
+      "crawledAt": "2026-12-20T23:23:40.123Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1887,7 +1937,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:26:46.149Z",
+      "validThrough": "2027-03-03T23:23:40.123Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1921,7 +1971,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1487",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:45.748Z",
+      "crawledAt": "2026-12-20T23:23:39.634Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1974,7 +2024,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T21:26:45.748Z",
+      "validThrough": "2027-03-05T23:23:39.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2008,7 +2058,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1688",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:45.333Z",
+      "crawledAt": "2026-12-20T23:23:39.211Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2061,7 +2111,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:26:45.333Z",
+      "validThrough": "2027-03-07T23:23:39.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2095,7 +2145,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1668",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:44.943Z",
+      "crawledAt": "2026-12-20T23:23:38.798Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2177,15 +2227,156 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:26:44.943Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "ergoterapista-hopital-fribourgeois-hfr-riaz-31b63f50e9": "FR",
-          "ergotherapeute-hfr-hopital-fribourgeois-riaz-2": "FR",
-          "ergoterapista-hopital-fribourgeois-hfr-riaz": "FR"
+      "validThrough": "2027-03-09T23:23:38.798Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hfr-hopital-fribourgeois-2f05d1b37c22",
+      "slug": "ergotherapeute-hfr-hopital-fribourgeois-riaz-2",
+      "slugByLocale": {
+        "fr": "ergotherapeute-hfr-hopital-fribourgeois-riaz",
+        "it": "ergotherapeute-hfr-hopital-fribourgeois-riaz-2",
+        "en": "ergotherapeute-hfr-hopital-fribourgeois-riaz-2",
+        "de": "ergotherapeute-hfr-hopital-fribourgeois-riaz-2"
+      },
+      "company": "Hôpital fribourgeois (HFR)",
+      "companyKey": "hfr-hopital-fribourgeois",
+      "companyDomain": "h-fr.ch",
+      "title": "Ergothérapeute",
+      "titleByLocale": {
+        "fr": "Ergothérapeute",
+        "it": "Ergothérapeute",
+        "en": "Ergothérapeute",
+        "de": "Ergothérapeute"
+      },
+      "description": "• Garantir des prestations thérapeutiques de qualité dans le cadre de l’activité hospitalière, en médecine gériatrique aigue et et en réadaptation gériatrique.\n\n• Prises en charge ambulatoire pédiatrique\n\n• Participer aux projets du service d'ergothérapie / physiothérapie HFR.\n\n• Rechercher et appliquer les guides de bonnes pratiques.\n\n• Développer et pérenniser le travail interdisciplinaire.\n\n• Favoriser la qualité des prestations à travers le duo ergothérapeute - physiothérapeute.\n\n• Contribuer aux changements en proposant des améliorations.\n\n• Contribuer à la promotion de la profession.\n\n• diplôme d'ergothérapeute reconnu au niveau suisse (reconnaissance Croix-Rouge)\n\n• expérience en milieu hospitalier et en réadaptation un atout\n\n• expérience en pédiatrie (troubles de l’apprentissage, troubles neurodévelopementaux)\n\n• maîtrise de la langue française, connaissances de la langue allemande un atout\n\n• facilité acec les outils informatiques\n\n• autonomie et capacité d'organisation\n\n• sens des responsabilités\n\n• qualités relationnelles et sens de la communication\n\n• flexibilité et dynamisme",
+      "descriptionByLocale": {
+        "fr": "• Garantir des prestations thérapeutiques de qualité dans le cadre de l’activité hospitalière, en médecine gériatrique aigue et et en réadaptation gériatrique.\n\n• Prises en charge ambulatoire pédiatrique\n\n• Participer aux projets du service d'ergothérapie / physiothérapie HFR.\n\n• Rechercher et appliquer les guides de bonnes pratiques.\n\n• Développer et pérenniser le travail interdisciplinaire.\n\n• Favoriser la qualité des prestations à travers le duo ergothérapeute - physiothérapeute.\n\n• Contribuer aux changements en proposant des améliorations.\n\n• Contribuer à la promotion de la profession.\n\n• diplôme d'ergothérapeute reconnu au niveau suisse (reconnaissance Croix-Rouge)\n\n• expérience en milieu hospitalier et en réadaptation un atout\n\n• expérience en pédiatrie (troubles de l’apprentissage, troubles neurodévelopementaux)\n\n• maîtrise de la langue française, connaissances de la langue allemande un atout\n\n• facilité acec les outils informatiques\n\n• autonomie et capacité d'organisation\n\n• sens des responsabilités\n\n• qualités relationnelles et sens de la communication\n\n• flexibilité et dynamisme",
+        "it": "• Garantir des prestations thérapeutiques de qualité dans le cadre de l’activité hospitalière, en médecine gériatrique aigue et et en réadaptation gériatrique.\n\n• Prises en charge ambulatoire pédiatrique\n\n• Participer aux projets du service d'ergothérapie / physiothérapie HFR.\n\n• Rechercher et appliquer les guides de bonnes pratiques.\n\n• Développer et pérenniser le travail interdisciplinaire.\n\n• Favoriser la qualité des prestations à travers le duo ergothérapeute - physiothérapeute.\n\n• Contribuer aux changements en proposant des améliorations.\n\n• Contribuer à la promotion de la profession.\n\n• diplôme d'ergothérapeute reconnu au niveau suisse (reconnaissance Croix-Rouge)\n\n• expérience en milieu hospitalier et en réadaptation un atout\n\n• expérience en pédiatrie (troubles de l’apprentissage, troubles neurodévelopementaux)\n\n• maîtrise de la langue française, connaissances de la langue allemande un atout\n\n• facilité acec les outils informatiques\n\n• autonomie et capacité d'organisation\n\n• sens des responsabilités\n\n• qualités relationnelles et sens de la communication\n\n• flexibilité et dynamisme",
+        "en": "• Garantir des prestations thérapeutiques de qualité dans le cadre de l’activité hospitalière, en médecine gériatrique aigue et et en réadaptation gériatrique.\n\n• Prises en charge ambulatoire pédiatrique\n\n• Participer aux projets du service d'ergothérapie / physiothérapie HFR.\n\n• Rechercher et appliquer les guides de bonnes pratiques.\n\n• Développer et pérenniser le travail interdisciplinaire.\n\n• Favoriser la qualité des prestations à travers le duo ergothérapeute - physiothérapeute.\n\n• Contribuer aux changements en proposant des améliorations.\n\n• Contribuer à la promotion de la profession.\n\n• diplôme d'ergothérapeute reconnu au niveau suisse (reconnaissance Croix-Rouge)\n\n• expérience en milieu hospitalier et en réadaptation un atout\n\n• expérience en pédiatrie (troubles de l’apprentissage, troubles neurodévelopementaux)\n\n• maîtrise de la langue française, connaissances de la langue allemande un atout\n\n• facilité acec les outils informatiques\n\n• autonomie et capacité d'organisation\n\n• sens des responsabilités\n\n• qualités relationnelles et sens de la communication\n\n• flexibilité et dynamisme",
+        "de": "• Garantir des prestations thérapeutiques de qualité dans le cadre de l’activité hospitalière, en médecine gériatrique aigue et et en réadaptation gériatrique.\n\n• Prises en charge ambulatoire pédiatrique\n\n• Participer aux projets du service d'ergothérapie / physiothérapie HFR.\n\n• Rechercher et appliquer les guides de bonnes pratiques.\n\n• Développer et pérenniser le travail interdisciplinaire.\n\n• Favoriser la qualité des prestations à travers le duo ergothérapeute - physiothérapeute.\n\n• Contribuer aux changements en proposant des améliorations.\n\n• Contribuer à la promotion de la profession.\n\n• diplôme d'ergothérapeute reconnu au niveau suisse (reconnaissance Croix-Rouge)\n\n• expérience en milieu hospitalier et en réadaptation un atout\n\n• expérience en pédiatrie (troubles de l’apprentissage, troubles neurodévelopementaux)\n\n• maîtrise de la langue française, connaissances de la langue allemande un atout\n\n• facilité acec les outils informatiques\n\n• autonomie et capacité d'organisation\n\n• sens des responsabilités\n\n• qualités relationnelles et sens de la communication\n\n• flexibilité et dynamisme"
+      },
+      "needsRetranslation": true,
+      "location": "Riaz, Switzerland",
+      "canton": "FR",
+      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1657",
+      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-20T23:23:38.366Z",
+      "addressLocality": "Riaz",
+      "addressRegion": "FR",
+      "streetAddress": "Riaz",
+      "postalCode": "1632",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-09T15:51:55+00:00",
+      "postedDate": "2026-12-09T15:51:55+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1657",
+      "jobReqId": "1657",
+      "externalId": "1657",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "salaryMin": 85000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
         }
-      }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-09T23:23:38.366Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T13:44:34.949Z"
+    },
+    {
+      "id": "hfr-hopital-fribourgeois-11c13387f7f8",
+      "slug": "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2",
+      "slugByLocale": {
+        "fr": "medecin-assistant-e-hfr-hopital-fribourgeois-riaz",
+        "it": "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2",
+        "en": "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2",
+        "de": "medecin-assistant-e-hfr-hopital-fribourgeois-riaz-2"
+      },
+      "company": "Hôpital fribourgeois (HFR)",
+      "companyKey": "hfr-hopital-fribourgeois",
+      "companyDomain": "h-fr.ch",
+      "title": "Médecin-assistant-e",
+      "titleByLocale": {
+        "fr": "Médecin-assistant-e",
+        "it": "Médecin-assistant-e",
+        "en": "Médecin-assistant-e",
+        "de": "Médecin-Assistent-e"
+      },
+      "description": "Afin de compléter son équipe, la Direction médicale recherche au sein de la permanence de l'HFR à Riaz un-e\n\n• assurer une prise en charge de qualité des patients de permanence selon les normes professionnelles en vigueur sous la supervision d’un chef de clinique ou d’un médecin-cadre.\n\n• collaborer au sein d'une équipe expérimentée et motivée, composée de médecins et de soignants.\n\n• diplôme fédéral de médecin ou équivalent.\n\n• volonté de se former ou en voie de spécialisation\n\n• personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• maîtrise du français.",
+      "descriptionByLocale": {
+        "fr": "Afin de compléter son équipe, la Direction médicale recherche au sein de la permanence de l'HFR à Riaz un-e\n\n• assurer une prise en charge de qualité des patients de permanence selon les normes professionnelles en vigueur sous la supervision d’un chef de clinique ou d’un médecin-cadre.\n\n• collaborer au sein d'une équipe expérimentée et motivée, composée de médecins et de soignants.\n\n• diplôme fédéral de médecin ou équivalent.\n\n• volonté de se former ou en voie de spécialisation\n\n• personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• maîtrise du français.",
+        "it": "Afin de compléter son équipe, la Direction médicale recherche au sein de la permanence de l'HFR à Riaz un-e\n\n• assurer une prise en charge de qualité des patients de permanence selon les normes professionnelles en vigueur sous la supervision d’un chef de clinique ou d’un médecin-cadre.\n\n• collaborer au sein d'une équipe expérimentée et motivée, composée de médecins et de soignants.\n\n• diplôme fédéral de médecin ou équivalent.\n\n• volonté de se former ou en voie de spécialisation\n\n• personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• maîtrise du français.",
+        "en": "Afin de compléter son équipe, la Direction médicale recherche au sein de la permanence de l'HFR à Riaz un-e\n\n• assurer une prise en charge de qualité des patients de permanence selon les normes professionnelles en vigueur sous la supervision d’un chef de clinique ou d’un médecin-cadre.\n\n• collaborer au sein d'une équipe expérimentée et motivée, composée de médecins et de soignants.\n\n• diplôme fédéral de médecin ou équivalent.\n\n• volonté de se former ou en voie de spécialisation\n\n• personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• maîtrise du français.",
+        "de": "Afin de compléter son équipe, la Direction médicale recherche au sein de la permanence de l'HFR à Riaz un-e\n\n• assurer une prise en charge de qualité des patients de permanence selon les normes professionnelles en vigueur sous la supervision d’un chef de clinique ou d’un médecin-cadre.\n\n• collaborer au sein d'une équipe expérimentée et motivée, composée de médecins et de soignants.\n\n• diplôme fédéral de médecin ou équivalent.\n\n• volonté de se former ou en voie de spécialisation\n\n• personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• maîtrise du français."
+      },
+      "needsRetranslation": true,
+      "location": "Riaz, Switzerland",
+      "canton": "FR",
+      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1714",
+      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-20T23:23:37.922Z",
+      "addressLocality": "Riaz",
+      "addressRegion": "FR",
+      "streetAddress": "Riaz",
+      "postalCode": "1632",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "junior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-11T09:07:40+00:00",
+      "postedDate": "2026-12-11T09:07:40+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1714",
+      "jobReqId": "1714",
+      "externalId": "1714",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "salaryMin": 85000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-11T23:23:37.922Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-13T21:42:59.573Z"
     },
     {
       "id": "hfr-hopital-fribourgeois-a2b3c53c0f0c",
@@ -2218,7 +2409,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1694",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:43.678Z",
+      "crawledAt": "2026-12-20T23:23:37.462Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2296,7 +2487,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:26:43.678Z",
+      "validThrough": "2027-03-11T23:23:37.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2330,7 +2521,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1679",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:43.256Z",
+      "crawledAt": "2026-12-20T23:23:37.018Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2410,7 +2601,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:26:43.256Z",
+      "validThrough": "2027-03-11T23:23:37.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2444,7 +2635,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1693",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:42.841Z",
+      "crawledAt": "2026-12-20T23:23:36.563Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2524,7 +2715,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:26:42.841Z",
+      "validThrough": "2027-03-14T23:23:36.563Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2558,7 +2749,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1672",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:42.425Z",
+      "crawledAt": "2026-12-20T23:23:36.128Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2644,20 +2835,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:26:42.425Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "segretario-a-medico-a-hopital-fribourgeois-hfr-fribourg-switzerland": "FR",
-          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2": "FR"
-        },
-        "en": {
-          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2": "FR"
-        },
-        "de": {
-          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2": "FR"
-        }
-      }
+      "validThrough": "2027-03-15T23:23:36.128Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-b3b6f0820c15",
@@ -2690,7 +2869,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1685",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:41.990Z",
+      "crawledAt": "2026-12-20T23:23:35.696Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2741,7 +2920,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:26:41.990Z",
+      "validThrough": "2027-03-16T23:23:35.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2750,7 +2929,7 @@
       "slugByLocale": {
         "it": "collaboratore-amministrativo-amp-hopital-fribourgeois-hfr-fribourg-switzerland",
         "en": "amp-administrative-collaborator-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "de": "collaborateur-trice-administratif-ve-amp-hfr-hopital-fribourgeois-fribourg",
+        "de": "amp-administrative-collaborator-hopital-fribourgeois-hfr-fribourg",
         "fr": "collaborateur-trice-administratif-ve-amp-hfr-hopital-fribourgeois-fribourg"
       },
       "company": "Hôpital fribourgeois (HFR)",
@@ -2775,7 +2954,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1677",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:41.553Z",
+      "crawledAt": "2026-12-20T23:23:35.239Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2806,6 +2985,9 @@
         ],
         "en": [
           "collaborateur-trice-administratif-ve-amp-hfr-hopital-fribourgeois-fribourg"
+        ],
+        "de": [
+          "collaborateur-trice-administratif-ve-amp-hfr-hopital-fribourgeois-fribourg"
         ]
       },
       "firstSeenAt": "2026-12-17T21:58:12.946Z",
@@ -2823,7 +3005,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:26:41.553Z",
+      "validThrough": "2027-03-16T23:23:35.239Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2852,12 +3034,13 @@
         "de": "Der Rehabilitationsdienst, der der Geriatrie- und Rehabilitationsabteilung angeschlossen ist, arbeitet hauptsächlich auf dem Gelände des HFR Meyriez für die Verwaltung von hospitalisierten Patienten (54 Betten) und durch ambulante Konsultationen. Es bietet auch fachkundige Beratung für alle HFR-Dienste. Der Service ist von ISFM als Ausbildungseinrichtung B für Muskel-Skelett-Rehabilitation, D1 für neurologische Rehabilitation und C für allgemeine Innere Medizin akkreditiert.\nIn Erwartung der Pensionierung des derzeitigen Amtsinhabers sucht die medizinische Direktion des Krankenhauses Frebourgeois eine\n\n• Durchführung und Entwicklung des Rehabilitationsdienstes\n\n• Beitrag zur Funktionsweise und Entwicklung der Abteilung, an die der Dienst angeschlossen ist\n\n• Zusammenarbeit mit den ambulanten und stationären Diensten der HFR\nRehabilitation\n\n• Beaufsichtigen und beteiligen Sie sich an der Ausbildung von Chefärzten von Kliniken, Assistenzärzten in der Ausbildung, einschließlich derer in der Rotation innerhalb der Abteilung, und Kandidatenärzten\n\n• Teilnahme an der Lehre von Medizinstudenten (Bachelor und Master) der Universität Freiburg und anderen Lehrmissionen\n\n• Seien Sie im Besitz eines ISFM-Spezialisten für physikalische Medizin und Rehabilitation (oder gleichwertig, mit Mebeko-Anerkennung) mit Erfahrung in Neurologie, orthopädischer Chirurgie oder Innerer Medizin\n\n• Der Besitz eines ISFM-Spezialisten für Neurologie, orthopädische Chirurgie oder Innere Medizin ist von Vorteil\n\n• Profitieren Sie von einer breiten klinischen Erfahrung, die alle Aspekte der Rehabilitation abdeckt\n\n• Ein Universitätsabschluss (Privat-doc oder Fakultät) oder in der Lage zu sein, ihn schnell zu erhalten, ist von Vorteil\n\n• Eine nachgewiesene Erfahrung in Management, Management und Fahren als Oberarzt in einer wichtigen Universität oder einem regionalen Krankenhaus wäre ein Plus.\n\n• Haben Sie eine solide Lehrerfahrung auf der Pre- und Post-Graduate-Ebene\n\n• Hervorragende Kommunikation, Integration und Zusammenarbeit mit einem interprofessionellen Team sowie mit anderen HFR-Profis\n\n• Kommunikative und engagierte Persönlichkeit\n\n• Beherrschung der französischen oder deutschen Sprache mit guten Kenntnissen der anderen Sprache (Mindestniveau B2)",
         "fr": "Le Service de réadaptation, rattaché au Département de gériatrie et réadaptation, déploie son activité essentiellement sur le site de l’HFR Meyriez pour la prise en charge des patients hospitalisés (54 lits) et via des consultations ambulatoires. Il fournit aussi des avis spécialisés pour tous les services de l’HFR. Le Service est accrédité par l’ISFM comme établissement de formation B pour la réadaptation musculo-squelettique, D1 pour la réadaptation neurologique et C pour le médecine interne générale\nEn prévision du départ à la retraite de l’actuel titulaire du poste, la Direction médicale de l’hôpital fribourgeois recherche un-e\n\n• Assurer la conduite et le développement du Service de réadaptation\n\n• Contribuer au fonctionnement et au développement du Département auquel est rattaché le service\n\n• Collaborer avec les services ambulatoires et stationnaires de l’HFR pourvoyeurs de patients en\nréadaptation\n\n• Superviser et participer à la formation des chef-fe-s de clinique, médecins assistant-e-s en formation y compris ceux en tournus au sein du Département, et candidat-e-s-médecins\n\n• Participer à l'enseignement des étudiants en médecine (Bachelor et Master) de l'Université de Fribourg et autres missions d’enseignement\n\n• Être en possession d’un titre de spécialiste ISFM en médecine physique et réadaptation (ou équivalent, avec reconnaissance Mebeko) avec expérience en neurologie, chirurgie orthopédique ou médecine interne\n\n• Être en possession d’un titre de spécialiste ISFM en neurologie, chirurgie orthopédique ou médecine interne est un avantage\n\n• Etre au bénéfice d’une large expérience clinique couvrant tous les aspects de la réadaptation\n\n• Être au bénéfice d’un titre universitaire (Privat-docent ou professoral) ou en capacité de l’obtenir rapidement est un avantage\n\n• Avoir une expérience confirmée de direction, de gestion et de conduite en tant que médecin cadre en hôpital universitaire ou régional d’importance, une formation en management serait un plus.\n\n• Avoir une solide expérience d’enseignement au niveau pré- et postgradué\n\n• Excellentes capacités de communication, d’intégration et de collaboration avec une équipe interprofessionnelle, ainsi qu’avec d’autres professionnels de l’HFR\n\n• Personnalité communicative et engagée\n\n• Maîtrise de la langue française ou allemande avec de bonnes connaissances de l'autre langue (niveau B2 minimum)"
       },
+      "needsRetranslation": false,
       "location": "Fribourg, Switzerland",
       "canton": "FR",
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1722",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:26:41.137Z",
+      "crawledAt": "2026-12-20T23:23:33.512Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2908,8 +3091,82 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:26:41.137Z",
+      "validThrough": "2027-03-17T23:23:33.512Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hfr-hopital-fribourgeois-6c3646dd485c",
+      "slug": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
+      "slugByLocale": {
+        "fr": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg",
+        "it": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
+        "en": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
+        "de": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
+      },
+      "company": "Hôpital fribourgeois (HFR)",
+      "companyKey": "hfr-hopital-fribourgeois",
+      "companyDomain": "h-fr.ch",
+      "title": "Secrétaire médical-e",
+      "titleByLocale": {
+        "fr": "Secrétaire médical-e",
+        "it": "Secrétaire médical-e",
+        "en": "Secrétaire médical-e",
+        "de": "Secrétaire médical-e"
+      },
+      "description": "• Gestion administrative de la consultation d’endométriose\n\n• Prise des appels téléphoniques et des rendez-vous\n\n• Correction des rapports médicaux\n\n• Rédaction de courriers et travaux administratifs inhérent à la bonne marche du secrétariat\n\n• Etroite collaboration avec les médecins et l’infirmière spécialisée en endométriose\n\n• Titulaire d’un CFC ou diplôme de secrétaire médicale ou d’assistante médicale\n\n• Expérience dans un poste similaire serait un atout\n\n• Esprit d’équipe, entregent, résistance au stress et flexibilité\n\n• Sens des responsabilités et précision\n\n• Excellente connaissance des outils informatiques Word, Excel et Outlook\n\n• Excellente maitrise du français avec de bonnes connaissances de la langue allemande",
+      "descriptionByLocale": {
+        "fr": "• Gestion administrative de la consultation d’endométriose\n\n• Prise des appels téléphoniques et des rendez-vous\n\n• Correction des rapports médicaux\n\n• Rédaction de courriers et travaux administratifs inhérent à la bonne marche du secrétariat\n\n• Etroite collaboration avec les médecins et l’infirmière spécialisée en endométriose\n\n• Titulaire d’un CFC ou diplôme de secrétaire médicale ou d’assistante médicale\n\n• Expérience dans un poste similaire serait un atout\n\n• Esprit d’équipe, entregent, résistance au stress et flexibilité\n\n• Sens des responsabilités et précision\n\n• Excellente connaissance des outils informatiques Word, Excel et Outlook\n\n• Excellente maitrise du français avec de bonnes connaissances de la langue allemande",
+        "it": "• Gestion administrative de la consultation d’endométriose\n\n• Prise des appels téléphoniques et des rendez-vous\n\n• Correction des rapports médicaux\n\n• Rédaction de courriers et travaux administratifs inhérent à la bonne marche du secrétariat\n\n• Etroite collaboration avec les médecins et l’infirmière spécialisée en endométriose\n\n• Titulaire d’un CFC ou diplôme de secrétaire médicale ou d’assistante médicale\n\n• Expérience dans un poste similaire serait un atout\n\n• Esprit d’équipe, entregent, résistance au stress et flexibilité\n\n• Sens des responsabilités et précision\n\n• Excellente connaissance des outils informatiques Word, Excel et Outlook\n\n• Excellente maitrise du français avec de bonnes connaissances de la langue allemande",
+        "en": "• Gestion administrative de la consultation d’endométriose\n\n• Prise des appels téléphoniques et des rendez-vous\n\n• Correction des rapports médicaux\n\n• Rédaction de courriers et travaux administratifs inhérent à la bonne marche du secrétariat\n\n• Etroite collaboration avec les médecins et l’infirmière spécialisée en endométriose\n\n• Titulaire d’un CFC ou diplôme de secrétaire médicale ou d’assistante médicale\n\n• Expérience dans un poste similaire serait un atout\n\n• Esprit d’équipe, entregent, résistance au stress et flexibilité\n\n• Sens des responsabilités et précision\n\n• Excellente connaissance des outils informatiques Word, Excel et Outlook\n\n• Excellente maitrise du français avec de bonnes connaissances de la langue allemande",
+        "de": "• Gestion administrative de la consultation d’endométriose\n\n• Prise des appels téléphoniques et des rendez-vous\n\n• Correction des rapports médicaux\n\n• Rédaction de courriers et travaux administratifs inhérent à la bonne marche du secrétariat\n\n• Etroite collaboration avec les médecins et l’infirmière spécialisée en endométriose\n\n• Titulaire d’un CFC ou diplôme de secrétaire médicale ou d’assistante médicale\n\n• Expérience dans un poste similaire serait un atout\n\n• Esprit d’équipe, entregent, résistance au stress et flexibilité\n\n• Sens des responsabilités et précision\n\n• Excellente connaissance des outils informatiques Word, Excel et Outlook\n\n• Excellente maitrise du français avec de bonnes connaissances de la langue allemande"
+      },
+      "needsRetranslation": true,
+      "location": "Fribourg, Switzerland",
+      "canton": "FR",
+      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1470",
+      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-20T23:23:33.024Z",
+      "addressLocality": "Fribourg",
+      "addressRegion": "FR",
+      "streetAddress": "Fribourg",
+      "postalCode": "1700",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T10:38:55+00:00",
+      "postedDate": "2026-12-18T10:38:55+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1470",
+      "jobReqId": "1470",
+      "externalId": "1470",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "salaryMin": 85000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T23:23:33.024Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-12T09:58:00.862Z"
     }
   ]
 }

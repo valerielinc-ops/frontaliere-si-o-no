@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vicollective-ag",
-  "assembledAt": "2026-12-19T21:58:36.265Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T22:53:15.597Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "vicollective-ag-3ca6fa99ff62",
@@ -34,7 +34,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2923875",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:56:31.104Z",
+      "crawledAt": "2026-12-20T22:53:10.605Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -54,6 +54,9 @@
       "applyUrl": "https://vicollective.jobs.personio.com/job/2923875",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "backer-in-80-100-zurich-zurich-vicollective-ag-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "backer-in-80-100-zurich-zurich-vicollective-ag-ch"
@@ -65,9 +68,6 @@
           "backer-in-80-100-zurich-zurich-vicollective-ag-ch"
         ]
       },
-      "previousSlugs": [
-        "backer-in-80-100-zurich-zurich-vicollective-ag-ch"
-      ],
       "firstSeenAt": "2026-12-18T23:17:21.252Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:56:31.104Z",
+      "validThrough": "2027-03-07T22:53:10.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2900296",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:56:31.099Z",
+      "crawledAt": "2026-12-20T22:53:10.602Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -137,20 +137,20 @@
       "applyUrl": "https://vicollective.jobs.personio.com/job/2900296",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "location-lead-vicafe-rosterei-kaffeebar-in-altstetten-80-100-zurich-zurich-vicollective-ag"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "location-lead-vicafe-rosterei-kaffeebar-in-altstetten-80-100-zurich-zurich-vicollective-ag"
-        ],
         "it": [
           "location-lead-vicafe-rosterei-kaffeebar-in-altstetten-80-100-zurich-zurich-vicollective-ag"
         ],
         "en": [
           "location-lead-vicafe-rosterei-kaffeebar-in-altstetten-80-100-zurich-zurich-vicollective-ag"
+        ],
+        "fr": [
+          "location-lead-vicafe-rosterei-kaffeebar-in-altstetten-80-100-zurich-zurich-vicollective-ag"
         ]
       },
-      "previousSlugs": [
-        "location-lead-vicafe-rosterei-kaffeebar-in-altstetten-80-100-zurich-zurich-vicollective-ag"
-      ],
       "firstSeenAt": "2026-12-18T23:17:21.247Z",
       "salaryMin": 97500,
       "salaryMax": 122500,
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:56:31.099Z",
+      "validThrough": "2027-03-02T22:53:10.602Z",
       "validThroughSource": "last-observed-window"
     }
   ]
