@@ -30,11 +30,9 @@ describe('expired slice overflow', () => {
     expect(source).toContain('new Set(expiredArchiveOwners.keys())');
     expect(source).toContain('expiredArchiveOwners.pathScopedRoutes(slug)');
     expect(source).toContain('expiredArchiveRouteSweepTasks(slug,');
-    expect(source).toContain('const expiredRouteOwner = sweepTask.owner;');
     expect(source).toContain('const routeAwarePaths = sweepTask.routePaths ? { ...sweepTask.routePaths } : { ...trackedPaths };');
     expect(source).toContain('const ejData = expiredRouteOwner;');
     expect(source).toContain('const relPath = paths[locale];');
-    expect(source).toContain('blocked: !owner && expiredArchiveOwners.hasClaim(slug)');
     expect(source).toContain('if (expiredArchiveOwners.hasRouteClaim(path)) return expiredArchiveOwners.matchesRoute(job, path);');
     expect(source).toContain('&& !expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, archiveRoute)');
     expect(source).toContain('archiveOwnedRoutePath({ locale: routeLocale, slug, path: routePath, archive: ejData');
@@ -46,6 +44,17 @@ describe('expired slice overflow', () => {
     expect(recency).not.toContain('expiredSliceOverflow.get(');
     expect(source).toMatch(/finally\s*\{\s*try\s*\{\s*\/\/[^\n]*\n\s*expiredSliceOverflow\?\.close\(\);/);
     expect(source).not.toContain('sliceAugmentCapped');
+  });
+  it('plans the sweep without loading disk-backed payloads', () => {
+    const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
+    const planning = source.slice(source.indexOf('const expiredSweepTasks:'), source.indexOf('const historicalArchivePayloads'));
+    expect(planning).toContain('const owner = expiredBySlug.get(slug);');
+    expect(planning).toContain('blocked: !owner && !archiveOverflow.has(slug) && expiredArchiveOwners.hasClaim(slug)');
+    expect(planning).not.toContain('archiveOverflow.get(');
+
+    const dispatch = source.slice(source.indexOf('const sweepTask = expiredSweepTasks[expiredSlugIndex];'));
+    expect(dispatch).toContain('const expiredRouteOwner = sweepTask.owner ?? (sweepTask.pathScoped ? undefined : archiveOverflow.get(slug));');
+    expect(dispatch).toContain('sweepTask.owner = undefined;');
   });
   it('releases in-memory and slice-backed aliases after their last tracked reader', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
