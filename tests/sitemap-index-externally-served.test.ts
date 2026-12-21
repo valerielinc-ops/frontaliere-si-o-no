@@ -182,9 +182,21 @@ describe('audits that open index children in a local dist', () => {
       cwd: REPO_ROOT,
       encoding: 'utf8',
       timeout: 60_000,
+      // The audits always write a report, by default to <repo>/dist/audit-reports.
+      // A dist/ created there makes the dist-scanning SEO gates (which skip
+      // when dist/ is absent) run against an empty tree and fail.
+      env: { ...process.env, AUDIT_REPORTS_DIR: path.join(dist, '.audit-reports') },
     });
     return { status: result.status, log: `${result.stdout}\n${result.stderr}` };
   }
+
+  it('leaves no dist/ behind in the repository', () => {
+    const repoDist = path.join(REPO_ROOT, 'dist');
+    const existedBefore = fs.existsSync(repoDist);
+    seedDist('sitemap-blog.xml');
+    for (const audit of AUDITS) run(audit.script, audit.out(dist));
+    expect(fs.existsSync(repoDist)).toBe(existedBefore);
+  });
 
   for (const audit of AUDITS) {
     it(`${audit.script} skips an absent corpus sitemap`, () => {
