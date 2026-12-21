@@ -306,7 +306,10 @@ describe('stima esplicita della sola fonte ticinese', () => {
     expect(calculateTicinoWithholdingEstimate({
       ...input, profile: foreignProfile, family: undefined, confirmedPayrollCode: ' z1n ',
     })).toMatchObject({ code: 'Z1', rate: 0.049 });
-    for (const confirmedPayrollCode of ['Z0', 'W6', 'W0Y', 'R0', 'N', ' ', '']) {
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: foreignProfile, confirmedPayrollCode: 'W6',
+    })).toMatchObject({ code: 'W6', rate: 0.102 });
+    for (const confirmedPayrollCode of ['Z0', 'W0Y', 'R0', 'N', ' ', '']) {
       expect(calculateTicinoWithholdingEstimate({ ...input, profile: foreignProfile, confirmedPayrollCode }))
         .toEqual({ status: 'invalid-code', year: 2027 });
     }
