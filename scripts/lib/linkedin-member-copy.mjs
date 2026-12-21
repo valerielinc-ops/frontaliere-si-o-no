@@ -201,13 +201,14 @@ export function resolveOrganizationUrn(job) {
 export function resolveMemberJobGeography(job) {
   const address = job?.jobLocation?.address;
   const country = firstAddressValue(address?.addressCountry, job?.addressCountry, job?.country);
-  const declaredRegion = firstAddressValue(address?.addressRegion, job?.addressRegion, job?.canton);
+  // Match the site's known-canton resolver: an explicit job canton wins over address fallback.
+  const declaredRegion = firstAddressValue(job?.canton, address?.addressRegion, job?.addressRegion);
   const reportedCanton = normalizeMemberRegion(declaredRegion.replace(/^canton\s+/i, ''));
   const foreign = country && !isSwissCountry(country);
   const canton = foreign ? '' : reportedCanton;
-  const explicitLocality = firstAddressValue(address?.addressLocality, job?.addressLocality);
-  const displayLocation = firstAddressValue(job?.location);
-  const locality = explicitLocality || (foreign ? withoutSwissDisplaySuffix(displayLocation, reportedCanton) : displayLocation);
+  const sourceLocality = firstAddressValue(address?.addressLocality, job?.addressLocality, job?.location);
+  // Assembled records can carry a display suffix in addressLocality as well.
+  const locality = foreign ? withoutSwissDisplaySuffix(sourceLocality, reportedCanton) : sourceLocality;
   const cantonName = CANTON_NAME_BY_CODE[canton];
   if (!cantonName || [...mentionedCantons(locality)].some(region => regionSupports(region, canton))) {
     return { location: locality, canton, country };

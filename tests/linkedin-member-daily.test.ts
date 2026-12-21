@@ -724,6 +724,8 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     const cases = [
       [{ addressCountry: 'IT', addressLocality: 'Varese', location: 'Varese (TI)', canton: 'TI' },
         { country: 'IT', location: 'Varese', canton: '' }],
+      [{ addressCountry: 'IT', addressLocality: 'Varese (TI)', canton: 'TI' },
+        { country: 'IT', location: 'Varese', canton: '' }],
       [{ addressCountry: 'CH', addressLocality: 'Lugano' },
         { country: 'CH', location: 'Lugano', canton: '' }],
       [{ addressCountry: 'IT', addressLocality: 'Uri' },
@@ -746,7 +748,17 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     }
   });
 
-  it('only drops explicit or confirmed Swiss suffixes from a foreign display location', () => {
+  it('uses the canonical job canton before a conflicting address region', () => {
+    const job = { addressCountry: 'CH', addressLocality: 'Berna', canton: 'BE', addressRegion: 'NW' };
+    const geo = resolveMemberJobGeography(job);
+    expect(geo).toEqual({ country: 'CH', location: 'Berna', canton: 'BE' });
+    const text = buildMemberCommentary({ ...geo, kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url });
+    expect(text.split('\n')[0]).toContain('Offerte di lavoro in Berna');
+    expect(text).not.toMatch(/Nidvaldo/i);
+    expect(text).toContain(JOB_FIXTURE.url);
+  });
+
+  it('only drops explicit or confirmed Swiss suffixes from a foreign location', () => {
     const geography = (location: string, canton?: string) =>
       resolveMemberJobGeography({ addressCountry: 'IT', location, canton });
     expect(geography('Varese (TI)', 'TI').location).toBe('Varese');
