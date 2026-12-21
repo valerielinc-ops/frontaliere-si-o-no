@@ -104,7 +104,7 @@ it('writes the admitted exact bridge and the exact restored archive in the stock
   }
 }, 300_000);
 
-it('emits an archived translation repair from a slice outside the bounded archive', async () => {
+it('emits an archived translation repair when the registry points the clean slug to another canton', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-offensive-render-'));
   const data = path.join(root, 'data');
   const dist = path.join(root, 'dist');
@@ -137,7 +137,10 @@ it('emits an archived translation repair from a slice outside the bounded archiv
     const { repairOffensiveJobsInPlace } = await import('../../scripts/lib/dedicated-crawler-common.mjs');
     expect(repairOffensiveJobsInPlace([archived], { preferSourceSlug: true }).slugs).toBe(1);
     fs.writeFileSync(slice, JSON.stringify([archived]));
-    writeAllKnownJobSlugs({ [old]: { fr: from } }, root);
+    writeAllKnownJobSlugs({
+      [old]: { fr: from },
+      [clean]: { fr: buildCanonicalJobDetailPath('fr', 'VS', clean) },
+    }, root);
     vi.resetModules();
     vi.stubEnv('BUILD_LOCALE', 'fr');
     vi.stubEnv('EXPIRED_SLICE_AUGMENT_CAP', '0');

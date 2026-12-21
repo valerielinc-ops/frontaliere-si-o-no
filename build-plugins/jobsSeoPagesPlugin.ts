@@ -14593,15 +14593,18 @@ ${staticAnalyticsHtml}
     bridgeSlugSet.has(slug) || isCurrentSlugForLocale(slug, locale));
    if (!target) continue;
    const targetSlug = demandRouteSlug(target);
-   const targetRoutes = expiredArchiveOwners.pathScopedRoutes(targetSlug)
-    .filter((route) => route.job === archive && route.locale === locale && normalizedRoutePath(route.path) === target);
-   const targetOwned = expiredArchiveOwners.hasRouteClaim(target)
-    ? targetRoutes.length === 1 && expiredArchiveOwners.matchesRoute(archive, target)
-    : expiredArchiveOwners.matches(archive, targetSlug);
-   if (RESERVED_HUB_SLUGS.has(targetSlug) || !targetOwned) continue;
-   if (expiredArchiveOwners.hasRouteClaim(target)
-       ? targetRoutes.length !== 1
-       : normalizedRoutePath(tracking[targetSlug]?.[locale] ?? '') !== target) continue;
+   if (RESERVED_HUB_SLUGS.has(targetSlug)) continue;
+   if (expiredArchiveOwners.hasRouteClaim(target)) {
+    const targetRoutes = expiredArchiveOwners.pathScopedRoutes(targetSlug)
+     .filter((route) => route.job === archive && route.locale === locale && normalizedRoutePath(route.path) === target);
+    if (targetRoutes.length !== 1 || !expiredArchiveOwners.matchesRoute(archive, target)) continue;
+   } else {
+    if (!expiredArchiveOwners.matches(archive, targetSlug)) continue;
+    // The archive can publish the clean slug in its verified canton while
+    // tracking still points at the previous canton.
+    if (canonicalGermanRoutePath(locale, normalizedRoutePath(tracking[targetSlug]?.[locale] ?? '')) !== target
+        && !expiredArchiveRouteReplacesRegistry(locale, targetSlug, target, tracking, nativeJobPrefixByLocaleAndSlug, target)) continue;
+   }
    const awaiting = offensiveAliasesAwaitingTarget.get(target) ?? [];
    awaiting.push(expiredRouteLedgerKey(locale, oldSlug));
    offensiveAliasesAwaitingTarget.set(target, awaiting);
