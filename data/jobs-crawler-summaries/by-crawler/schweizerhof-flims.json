@@ -1,7 +1,7 @@
 {
   "key": "schweizerhof-flims",
   "label": "Schweizerhof",
-  "generatedAt": "2026-12-21T10:06:09.762Z",
+  "generatedAt": "2026-12-21T23:02:55.677Z",
   "total": 1,
   "discovered": 28,
   "parsed": 1,
@@ -17,6 +17,14 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/?l=de"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/7223"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/8085"
       },
       {
         "status": 200,
@@ -121,14 +129,6 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/6592"
-      },
-      {
-        "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/4468"
-      },
-      {
-        "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/7223"
       }
     ],
     "listingTerminalStatus": 200,
@@ -150,10 +150,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 79830,
-  "avgDurationMs": 79830,
+  "durationMs": 93673,
+  "avgDurationMs": 93673,
   "durationHistory": [
-    79830
+    93673
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -171,7 +171,7 @@
       "url": "https://romantikhotels.hcm4all.de/list/18877",
       "source": "Schweizerhof Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:05:21.431Z",
+      "crawledAt": "2026-12-21T23:01:52.970Z",
       "addressLocality": "Flims",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -194,7 +194,7 @@
       "salaryMax": 78000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T10:05:21.431Z",
+      "validThrough": "2027-01-20T23:01:52.970Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -205,5 +205,5 @@
       }
     }
   ],
-  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
+  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
 }
