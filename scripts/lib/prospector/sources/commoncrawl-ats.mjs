@@ -16,6 +16,10 @@ export const FULL_MAX_RANGE_REQUESTS = FULL_MAX_SHARDS * 3;
 export const FULL_MAX_REQUESTS = 2_000;
 export const FULL_MAX_METADATA_BYTES = 32 * 1024 ** 2;
 export const FULL_MIN_REQUEST_INTERVAL_MS = 500;
+export const LOCATOR_CRAWL = 'CC-MAIN-2026-51';
+export const LOCATOR_SHARDS = 300;
+export const LOCATOR_MAX_BYTES = 16 * 1024 ** 2;
+export const LOCATOR_EXPECTED_BYTES = Object.freeze({ 'personio.com': 20_767_527, 'refline.ch': 20_407_691 });
 const FULL_USER_AGENT = 'FrontalieriTicino-Prospector-Metadata/1 (https://frontaliereticino.ch/)';
 
 const PROVIDERS = [
@@ -78,7 +82,7 @@ export function warcShards(manifest, crawl) {
 }
 
 export async function selectCommonCrawlShards(signal, fetcher = fetch, {
-  onBytes = () => {}, limit = MAX_CATALOG_MANIFEST_BYTES,
+  onBytes = () => {}, limit = MAX_CATALOG_MANIFEST_BYTES, pinnedCrawl = null,
 } = {}) {
   let catalogManifestBytes = 0;
   async function load(url) {
@@ -93,9 +97,9 @@ export async function selectCommonCrawlShards(signal, fetcher = fetch, {
     return bytes;
   }
 
-  const catalog = JSON.parse(await load(CATALOG));
+  const crawls = pinnedCrawl ? [pinnedCrawl] : latestCrawls(JSON.parse(await load(CATALOG)));
   const collections = [];
-  for (const crawl of latestCrawls(catalog)) {
+  for (const crawl of crawls) {
     const manifest = ARCHIVE + '/crawl-data/' + crawl + '/cc-index-table.paths.gz';
     const lines = gunzipSync(await load(manifest), { maxOutputLength: MAX_CATALOG_MANIFEST_BYTES });
     const paths = warcShards(lines.toString('utf8'), crawl);
@@ -230,7 +234,7 @@ function bounds(min, max) {
   return lower.compare(upper) <= 0 ? { lower, upper } : null;
 }
 
-export function summarizeRowGroups(schema, groups, providers) {
+export function summarizeRowGroups(schema, groups, providers, locate = false) {
   const compatible = schema.some(column => column.name === 'url_surtkey'
     && column.type === 'BYTE_ARRAY' && column.duckdb_type === 'VARCHAR');
   if (!compatible || !Array.isArray(groups) || !groups.length) throw new Error('Schema o gruppi Common Crawl incompatibili');
@@ -245,7 +249,9 @@ export function summarizeRowGroups(schema, groups, providers) {
     compressedBytes: { sampledAllColumns: 0, sampledProjectedColumns: 0, retainedAllColumns: 0, retainedProjectedColumns: 0 },
   };
   const usable = [];
-  for (const group of groups) {
+  const matches = [];
+  for (const [ordinal, group] of groups.entries()) {
+    if (locate && group.row_group_id !== ordinal) throw new Error('Ordinale Parquet incompatibile');
     const { min, max, min_exact, max_exact, legacy_min, legacy_max,
       compressed_bytes: all, projected_bytes: projected, projected_columns: projectedColumns } = group;
     if (!Number.isSafeInteger(all) || all <= 0) throw new Error('Dimensione compressa del gruppo incompatibile');
@@ -272,6 +278,11 @@ export function summarizeRowGroups(schema, groups, providers) {
     for (const provider of providers) {
       if (!provider.intervals.length || (bound && !intersects(provider.intervals, bound.lower, bound.upper))) continue;
       const estimate = providerEstimates[provider.domain];
+      if (locate && bound) matches.push({
+        provider: provider.domain, rowGroup: ordinal, projectedCompressedBytes: projectedEstimate,
+        allColumnsCompressedBytes: all,
+        exactness: min_exact === true && max_exact === true ? 'reported-exact' : 'flags-missing-estimate',
+      });
       estimate[bound ? 'overlapping' : 'unknown']++;
       estimate.retainedAllColumns += all;
       estimate.retainedProjectedColumns += projectedEstimate;
@@ -293,7 +304,7 @@ export function summarizeRowGroups(schema, groups, providers) {
   const rowGroupOrder = compareSampleOrder(usable);
   const envelope = summary.unknown === 0 && rowGroupOrder.overlapOrReverse === 0
     ? { lower: usable[0].lower, upper: usable.at(-1).upper } : null;
-  return { report: { schema, ...summary, statistics, rowGroupOrder, overlapByProvider, providerEstimates }, envelope };
+  return { report: { schema, ...summary, statistics, rowGroupOrder, overlapByProvider, providerEstimates }, envelope, ...(locate && { matches }) };
 }
 
 
@@ -350,7 +361,7 @@ async function fullFooter(url, requestRange, availableBytes) {
   if (!header.body.equals(MAGIC)) throw new MetadataStop('header-invalid');
   const start = total - 8 - footerBytes;
   const footer = await get('bytes=' + start + '-' + (total - 9), footerBytes, { etag, total, start });
-  return Buffer.concat([header.body, footer.body, trailer.body]);
+  return { bytes: Buffer.concat([header.body, footer.body, trailer.body]), etag, fileBytes: total };
 }
 
 function addCounters(destination, input) {
@@ -368,8 +379,13 @@ function aggregateFullShard(aggregate, report) {
 
 export async function runFullMetadata({
   signal, inspect, fetcher = fetch, intervalMs = FULL_MIN_REQUEST_INTERVAL_MS,
-  byteLimit = FULL_MAX_METADATA_BYTES,
+  locator = false, byteLimit = locator ? LOCATOR_MAX_BYTES : FULL_MAX_METADATA_BYTES,
 }) {
+  const shardLimit = locator ? LOCATOR_SHARDS : FULL_MAX_SHARDS;
+  const rangeRequestLimit = locator ? LOCATOR_SHARDS * 3 : FULL_MAX_RANGE_REQUESTS;
+  const requestLimit = locator ? rangeRequestLimit + 1 : FULL_MAX_REQUESTS;
+  const exactByteLimit = Math.min(byteLimit, locator ? LOCATOR_MAX_BYTES : FULL_MAX_METADATA_BYTES);
+  const matches = new Map();
   const summaries = [];
   let plannedShards = null;
   let validatedShards = 0;
@@ -380,10 +396,10 @@ export async function runFullMetadata({
   let validatedMetadataRangeBytes = 0;
   let lastRequest = -Infinity;
   let stopReason = null;
-  const availableBytes = () => byteLimit - catalogManifestBytes - requestedRangeBytes;
+  const availableBytes = () => exactByteLimit - catalogManifestBytes - requestedRangeBytes;
 
   async function request(url, options, bytes = 0) {
-    if (requests >= FULL_MAX_REQUESTS || (bytes > 0 && rangeRequests >= FULL_MAX_RANGE_REQUESTS)) {
+    if (requests >= requestLimit || (bytes > 0 && rangeRequests >= rangeRequestLimit)) {
       throw new MetadataStop('metadata-request-cap');
     }
     if (bytes > availableBytes()) throw new MetadataStop('metadata-byte-cap');
@@ -406,7 +422,9 @@ export async function runFullMetadata({
 
   try {
     const inventory = await selectCommonCrawlShards(signal, request, {
-      onBytes: bytes => { catalogManifestBytes += bytes; }, limit: Math.min(byteLimit, MAX_CATALOG_MANIFEST_BYTES),
+      onBytes: bytes => { catalogManifestBytes += bytes; },
+      limit: Math.min(exactByteLimit, MAX_CATALOG_MANIFEST_BYTES),
+      pinnedCrawl: locator ? LOCATOR_CRAWL : null,
     });
     plannedShards = inventory.collections.reduce((total, collection) => total + collection.paths.length, 0);
     for (const { crawl, manifest, paths } of inventory.collections) {
@@ -414,19 +432,26 @@ export async function runFullMetadata({
         groups: 0, excluded: 0, overlapping: 0, unknown: 0, projectionUnknown: 0,
         compressedBytes: {}, statistics: {}, byProvider: {} });
     }
-    if (plannedShards > FULL_MAX_SHARDS) throw new MetadataStop('manifest-shard-cap');
+    if (plannedShards > shardLimit) throw new MetadataStop('manifest-shard-cap');
+    if (locator && plannedShards !== LOCATOR_SHARDS) throw new MetadataStop('locator-manifest-count-mismatch');
     for (const [index, { paths }] of inventory.collections.entries()) {
       for (const path of paths) {
-        const bytes = await fullFooter(ARCHIVE + '/' + path, (url, range, count, etag) => request(url, {
+        const { bytes, etag, fileBytes } = await fullFooter(ARCHIVE + '/' + path, (url, range, count, etag) => request(url, {
           headers: { range, 'accept-encoding': 'identity', ...(etag && { 'if-match': etag }) },
         }, count), availableBytes);
-        let report;
+        let inspection;
         try {
-          ({ report } = await inspect(bytes));
+          inspection = await inspect(bytes);
         } catch {
           throw new MetadataStop('duckdb-footer-decode');
         }
-        aggregateFullShard(summaries[index], report);
+        if (locator) {
+          for (const match of inspection.matches) {
+            // Keep at most the first locator per provider. The aggregate detects duplicates.
+            if (!matches.has(match.provider)) matches.set(match.provider, { ...match, manifestEntry: path, etag, fileBytes });
+          }
+        }
+        aggregateFullShard(summaries[index], inspection.report);
         validatedMetadataRangeBytes += bytes.length;
         summaries[index].validatedShards++;
         validatedShards++;
@@ -436,7 +461,22 @@ export async function runFullMetadata({
     stopReason = signal.aborted ? 'duration-cap' : error instanceof MetadataStop ? error.message : 'catalog-or-source-error';
   }
 
-  return { catalog: CATALOG, catalogManifestBytes, plannedShards, validatedShards, collections: summaries,
+  const locatorResult = locator && Object.fromEntries(Object.entries(LOCATOR_EXPECTED_BYTES).map(([domain, expectedBytes]) => {
+    const counts = summaries[0]?.byProvider[domain];
+    const match = matches.get(domain);
+    const verified = stopReason === null && counts?.overlapping === 1 && counts.unknown === 0
+      && match?.projectedCompressedBytes === expectedBytes;
+    return [domain, {
+      expectedOverlap: 1, expectedProjectedCompressedBytes: expectedBytes,
+      observedOverlap: counts?.overlapping ?? 0, observedUnknown: counts?.unknown ?? 0,
+      observedProjectedCompressedBytes: counts?.retainedProjectedColumns ?? 0,
+      comparison: stopReason ? 'partial' : verified ? 'matches-reference' : 'discordant',
+      locator: verified ? match : null,
+    }];
+  }));
+
+  return { catalog: locator ? null : CATALOG, catalogManifestBytes, plannedShards, validatedShards, collections: summaries,
+    ...(locator && { locatorsByProvider: locatorResult }),
     coverage: stopReason === null ? 'complete' : 'partial', stopReason,
     metadataRange: { requests: rangeRequests, requestedBytes: requestedRangeBytes, validatedBytes: validatedMetadataRangeBytes },
     totalRequests: requests, observedDataRangeBytes: 0 };

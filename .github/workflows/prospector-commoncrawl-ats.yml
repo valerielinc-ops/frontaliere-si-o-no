@@ -9,6 +9,7 @@ on:
         options:
           - sample
           - full-metadata
+          - locator
 
 permissions:
   contents: read
@@ -21,7 +22,7 @@ jobs:
   inspect-metadata:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.mode == 'full-metadata' && 30 || 5 }}
+    timeout-minutes: ${{ inputs.mode == 'full-metadata' && 30 || inputs.mode == 'locator' && 15 || 5 }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -50,5 +51,8 @@ jobs:
         run: |
           set -euo pipefail
           option=--dry-run
-          if [ "$METADATA_MODE" = full-metadata ]; then option=--full-metadata; fi
+          case "$METADATA_MODE" in
+            full-metadata) option=--full-metadata ;;
+            locator) option=--locator ;;
+          esac
           node scripts/prospect-refresh-commoncrawl-ats.mjs "$option"

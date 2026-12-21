@@ -1,7 +1,7 @@
 import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import {
-  compareSampleOrder, latestCrawls, nextSamplePosition, readParquetMetadata, registryCoverage,
+  LOCATOR_EXPECTED_BYTES, compareSampleOrder, latestCrawls, nextSamplePosition, readParquetMetadata, registryCoverage,
   runFullMetadata, selectCommonCrawlShards, stratifiedPositions, summarizeRowGroups, warcShards,
 } from '../scripts/lib/prospector/sources/commoncrawl-ats.mjs';
 
@@ -230,6 +230,84 @@ describe('Common Crawl ATS metadata', () => {
     const bounded = await runFullMetadata({ ...short.options, byteLimit: full.catalogManifestBytes + 16 });
     expect(bounded).toMatchObject({ coverage: 'partial', stopReason: 'metadata-byte-cap', plannedShards: 2,
       validatedShards: 0, metadataRange: { requests: 1, requestedBytes: 8 } });
+  });
+
+  function locatorFixture(mode = 'ok') {
+    const shardCount = mode === 'short-manifest' ? 299 : 300;
+    const manifest = Array.from({ length: shardCount }, (_, n) =>
+      path(recent, 'warc', String(n).padStart(5, '0'))).join('\n');
+    const source = 'https://data.commoncrawl.org/crawl-data/' + recent + '/cc-index-table.paths.gz';
+    const fetcher = async (resource: string | URL | Request, request?: RequestInit) => {
+      const url = String(resource);
+      if (url === source) return new Response(gzipSync(manifest));
+      expect(url).toContain('crawl=' + recent + '/subset=warc/');
+      const headers = new Headers(request?.headers);
+      const range = headers.get('range');
+      expect(fullRanges).toContain(range);
+      const [start, end] = range === 'bytes=-8' ? [73, 80] : range!.slice(6).split('-').map(Number);
+      const etag = mode === 'changed-etag' && range === 'bytes=0-3' ? '"changed"' : '"pinned"';
+      if (range !== 'bytes=-8') expect(headers.get('if-match')).toBe('"pinned"');
+      return new Response(file.subarray(start, end + 1), {
+        status: 206,
+        headers: { 'content-range': `bytes ${start}-${end}/81`, 'content-length': String(end - start + 1), etag },
+      });
+    };
+
+    const locatorProviders = registryCoverage({ version: 1, platforms: {
+      'personio.com': { status: 'confirmed', tenantShape: 'subdomain' },
+      'refline.ch': { status: 'confirmed', tenantShape: 'shared', hostSamples: ['apply.refline.ch'] },
+    } }).filter(({ domain }: { domain: string }) => Object.hasOwn(LOCATOR_EXPECTED_BYTES, domain));
+    const schema = [{ name: 'url_surtkey', type: 'BYTE_ARRAY', duckdb_type: 'VARCHAR' }];
+    let shard = 0;
+    const inspect = async (bytes: Buffer) => {
+      expect(bytes).toEqual(Buffer.concat([header, metadata, trailer]));
+      const first = shard++ === 0;
+      const group = (row_group_id: number, bound: string, projected_bytes: number) => ({
+        row_group_id, min: bound, max: bound, projected_bytes, projected_columns: 3, compressed_bytes: 30_000_000,
+      });
+      const personio = group(0, 'com,personio,tenant)/suppressed', LOCATOR_EXPECTED_BYTES['personio.com']);
+      const refline = group(mode === 'invalid-ordinal' ? 4 : 1, 'ch,refline,apply)/3142', LOCATOR_EXPECTED_BYTES['refline.ch']);
+      const groups = first ? [personio, refline] : [group(0, 'aa,a)/', 10)];
+      if (first && mode === 'discordant') groups.push({ ...personio, row_group_id: 2 });
+      return summarizeRowGroups(schema, groups, locatorProviders, true);
+    };
+    return { locator: true, signal: AbortSignal.timeout(5000), fetcher, inspect, intervalMs: 0 };
+  }
+
+  it('locates both pinned-reference groups across exactly 300 shards and exports no raw bounds', async () => {
+    const result = await runFullMetadata(locatorFixture());
+    expect(result).toMatchObject({
+      coverage: 'complete', plannedShards: 300, validatedShards: 300, totalRequests: 901,
+      metadataRange: { requests: 900 }, observedDataRangeBytes: 0,
+      locatorsByProvider: {
+        'personio.com': { comparison: 'matches-reference', locator: { rowGroup: 0, etag: '"pinned"',
+          manifestEntry: path(recent), fileBytes: 81, exactness: 'flags-missing-estimate',
+          projectedCompressedBytes: LOCATOR_EXPECTED_BYTES['personio.com'] } },
+        'refline.ch': { comparison: 'matches-reference', locator: { rowGroup: 1, etag: '"pinned"',
+          manifestEntry: path(recent), projectedCompressedBytes: LOCATOR_EXPECTED_BYTES['refline.ch'] } },
+      },
+    });
+    expect(JSON.stringify(result)).not.toMatch(/suppressed|3142|com,personio/u);
+  });
+
+  it('reports a discordant count without exporting a locator for that provider', async () => {
+    const result = await runFullMetadata(locatorFixture('discordant'));
+    expect(result).toMatchObject({ coverage: 'complete', locatorsByProvider: {
+      'personio.com': { comparison: 'discordant', observedOverlap: 2, locator: null },
+      'refline.ch': { comparison: 'matches-reference' },
+    } });
+  });
+
+  it.each([
+    ['short-manifest', 'locator-manifest-count-mismatch', 0],
+    ['changed-etag', 'etag-missing-or-changed', 2],
+    ['invalid-ordinal', 'duckdb-footer-decode', 3],
+  ] as const)('withholds locators for incomplete inventory (%s)', async (mode, stopReason, requests) => {
+    expect(await runFullMetadata(locatorFixture(mode))).toMatchObject({
+      coverage: 'partial', stopReason, validatedShards: 0, metadataRange: { requests },
+      locatorsByProvider: { 'personio.com': { comparison: 'partial', locator: null },
+        'refline.ch': { comparison: 'partial', locator: null } },
+    });
   });
 
 });
