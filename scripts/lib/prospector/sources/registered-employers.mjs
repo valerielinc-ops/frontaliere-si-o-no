@@ -14,6 +14,8 @@ const escapeXml = (value) => String(value).replace(/[<>&"']/g, (char) => ({
 })[char]);
 
 function searchEnvelope({ name, zip, city }) {
+  // Lo XSD distribuito dichiara Search/config, mentre il PDF UST lo chiama searchSettings.
+  // https://www.uid-wse.admin.ch/V5.0/PublicServices.svc?xsd=xsd0
   return `<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:u="http://www.uid.admin.ch/xmlns/uid-wse" xmlns:p="http://www.uid.admin.ch/xmlns/uid-wse/5" xmlns:c="http://www.uid.admin.ch/xmlns/uid-wse-shared/2">
 <s:Body><u:Search><u:searchParameters><p:uidEntitySearchParameters>
 <p:organisationName>${escapeXml(name)}</p:organisationName><p:address><p:town>${escapeXml(city)}</p:town><p:swissZipCode>${String(zip).trim()}</p:swissZipCode><p:countryIdISO2>CH</p:countryIdISO2></p:address>
