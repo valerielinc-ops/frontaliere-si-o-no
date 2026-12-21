@@ -66,6 +66,7 @@ def _read_range(request, budget, etag, start, stop, *, total=None, metadata=Fals
             or last >= size
             or response.headers.get("Content-Encoding", "identity").lower() != "identity"
             or response.headers.get("Content-Length") != str(length)
+            or response.headers.get("Transfer-Encoding") is not None
         ):
             raise SliceError("range headers do not match requested bytes")
         data = bytearray()
@@ -153,11 +154,13 @@ def _column_ranges(metadata, ordinal, footer_start):
     return [selected[name] for name in COLUMNS]
 
 
-def read_projected_group(request, etag, ordinal, budget):
+def read_projected_group(request, etag, ordinal, budget, *, expected_size=None, expected_chunks=None):
     """Return the fixture-compatible table and exact decoder intervals."""
     if not isinstance(etag, str) or not STRONG_ETAG.fullmatch(etag):
         raise SliceError("a pinned strong ETag is required")
     trailer, size = _read_range(request, budget, etag, -8, 0, metadata=True)
+    if expected_size is not None and size != expected_size:
+        raise SliceError("Parquet size differs from locator")
     footer_length = int.from_bytes(trailer[:4], "little")
     footer_start = size - 8 - footer_length
     if trailer[4:] != b"PAR1" or not 0 < footer_length <= MAX_FOOTER or footer_start < 4:
@@ -169,6 +172,8 @@ def read_projected_group(request, etag, ordinal, budget):
     metadata = pq.read_metadata(pa.BufferReader(header + footer + trailer))
     ranges = _column_ranges(metadata, ordinal, footer_start)
     total_chunks = sum(stop - start for start, stop in ranges)
+    if expected_chunks is not None and total_chunks != expected_chunks:
+        raise SliceError("projected size differs from locator")
     if (
         total_chunks > budget.max_bytes - budget.reserved
         or len(ranges) > budget.max_requests - budget.requests

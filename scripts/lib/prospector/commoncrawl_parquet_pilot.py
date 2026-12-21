@@ -1,0 +1,180 @@
+"""Operator-only, aggregate ATS probe of the two pinned 2026-51 row groups."""
+
+import argparse
+from contextlib import contextmanager
+from dataclasses import dataclass
+import gzip
+import http.client
+import io
+import json
+import time
+
+import duckdb
+
+from commoncrawl_parquet_slice import MAX_BYTES, RangeBudget, SliceError, read_projected_group
+
+
+HOST = "data.commoncrawl.org"
+CRAWL = "CC-MAIN-2026-51"
+LOCATOR_RUN = "50923451028"
+MANIFEST_PATH = f"/crawl-data/{CRAWL}/cc-index-table.paths.gz"
+PARQUET_PREFIX = f"/cc-index/table/cc-main/warc/crawl={CRAWL}/subset=warc/"
+MANIFEST_CAP = 128 * 1024
+MANIFEST_UNPACKED_CAP = 512 * 1024
+PERSONIO_HOST = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.jobs\.personio\.com"
+REFLINE_HOST = "apply.refline.ch"
+
+
+@dataclass(frozen=True)
+class Locator:
+    provider: str
+    filename: str
+    etag: str
+    size: int
+    chunk_bytes: int
+    ordinal: int = 0
+
+    @property
+    def path(self):
+        return PARQUET_PREFIX + self.filename
+
+
+# Provenance: https://github.com/valerielinc-ops/frontaliere-si-o-no/actions/runs/50923451028
+LOCATORS = (
+    Locator("personio.com", "part-00210-21a7ccff-78c4-47c1-a545-17d7848861ed.c000.zstd.parquet",
+            '"d9ccaab92a3369407d05490102070576-10"', 653585939, 20767527),
+    Locator("refline.ch", "part-00175-21a7ccff-78c4-47c1-a545-17d7848861ed.c000.zstd.parquet",
+            '"2507941e0c39f54270a75bd11f776317-10"', 666459794, 20407691),
+)
+ALLOWED_PATHS = {MANIFEST_PATH, *(locator.path for locator in LOCATORS)}
+
+
+@contextmanager
+def get_official(path, headers, connect=http.client.HTTPSConnection):
+    if path not in ALLOWED_PATHS:
+        raise SliceError("path outside pilot selection")
+    connection = connect(HOST, timeout=20)
+    try:
+        connection.request("GET", path, headers={
+            "User-Agent": "FrontalieriTicino-Prospector/P11",
+            "Accept-Encoding": "identity",
+            **headers,
+        })
+        with connection.getresponse() as response:
+            for name in ("Content-Range", "Content-Length", "ETag", "Content-Encoding"):
+                if len(response.headers.get_all(name, [])) > 1:
+                    raise SliceError("duplicate response header")
+            yield response
+    finally:
+        connection.close()
+
+
+def read_manifest(request, locators):
+    with request(MANIFEST_PATH, {}) as response:
+        length = response.headers.get("Content-Length", "")
+        if (
+            response.status != 200
+            or not length.isascii() or not length.isdecimal() or len(length) > 6
+            or not 0 < int(length) <= MANIFEST_CAP
+            or response.headers.get("Transfer-Encoding") is not None
+            or response.headers.get("Content-Encoding", "identity").lower() != "identity"
+        ):
+            raise SliceError("invalid manifest response")
+        archive = response.read(int(length))
+        if len(archive) != int(length):
+            raise SliceError("manifest body length mismatch")
+    with gzip.GzipFile(fileobj=io.BytesIO(archive)) as stream:
+        contents = stream.read(MANIFEST_UNPACKED_CAP + 1)
+    if len(contents) > MANIFEST_UNPACKED_CAP:
+        raise SliceError("manifest expansion exceeds cap")
+    entries = contents.decode("ascii").splitlines()
+    paths = ["/" + entry for entry in entries if entry.startswith(PARQUET_PREFIX[1:])]
+    if len(paths) != 300 or len(set(paths)) != 300 or any(loc.path not in paths for loc in locators):
+        raise SliceError("locator absent from fixed 300-shard manifest")
+    return len(archive)
+
+
+def counts(connection, table, provider):
+    with connection.cursor() as cursor:
+        cursor.register("captures", table)
+        if provider == "personio.com":
+            result = cursor.execute(
+                r"""SELECT count(*), count(DISTINCT lower(url_host_name))
+                    FROM captures WHERE fetch_status = 200
+                    AND regexp_full_match(lower(url_host_name), ?)
+                    AND lower(regexp_extract(url, '^https?://([^/?#]+)(?:[/?#]|$)', 1))
+                        = lower(url_host_name)""",
+                [PERSONIO_HOST],
+            )
+        elif provider == "refline.ch":
+            result = cursor.execute(
+                r"""WITH matches AS (
+                       SELECT regexp_extract(url, '^https?://apply\.refline\.ch/([0-9]+)(?:[/?#]|$)', 1)
+                           AS tenant
+                       FROM captures WHERE fetch_status = 200 AND lower(url_host_name) = ?
+                    )
+                    SELECT count(*), count(DISTINCT tenant) FROM matches WHERE tenant <> ''""",
+                [REFLINE_HOST],
+            )
+        else:
+            raise SliceError("unknown ATS selector")
+        matching, tenants = result.fetchone()
+    return {"rows": table.num_rows, "matching_http_200": matching, "historical_tenants": tenants}
+
+
+def paced_requests(request, *, clock=time.monotonic, wait=time.sleep):
+    last_start = None
+
+    def paced(path, headers):
+        nonlocal last_start
+        if last_start is not None:
+            while (remaining := last_start + 0.5 - clock()) > 0:
+                wait(remaining)
+        last_start = clock()
+        return request(path, headers)
+
+    return paced
+
+
+def run_pilot(locator_run, request=None):
+    if locator_run != LOCATOR_RUN:
+        raise SliceError("unknown locator run")
+    if request is None:
+        request = paced_requests(get_official)
+    manifest_bytes = read_manifest(request, LOCATORS)
+    budget = RangeBudget(max_bytes=MAX_BYTES - manifest_bytes)
+    report = {}
+    with duckdb.connect(config={"enable_external_access": "false", "threads": 1}) as connection:
+        for loc in LOCATORS:
+            table, _ = read_projected_group(
+                lambda headers: request(loc.path, headers), loc.etag, loc.ordinal, budget,
+                expected_size=loc.size, expected_chunks=loc.chunk_bytes,
+            )
+            report[loc.provider] = counts(connection, table, loc.provider)
+    return {
+        "locator_run": LOCATOR_RUN,
+        "crawl": CRAWL,
+        "groups": len(report),
+        "requests": budget.requests + 1,
+        "manifest_bytes": manifest_bytes,
+        "metadata_range_bytes": budget.metadata_bytes,
+        "chunk_bytes": budget.chunk_bytes,
+        "total_http_body_bytes": manifest_bytes + budget.metadata_bytes + budget.chunk_bytes,
+        "providers": report,
+        "live_verified": 0,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--locator-run", required=True, choices=[LOCATOR_RUN])
+    args = parser.parse_args()
+    try:
+        print(json.dumps(run_pilot(args.locator_run), sort_keys=True))
+    except Exception as error:
+        # HTTP errors and parser exceptions can carry raw response or captured URL text.
+        parser.exit(1, f"P11 pilot failed ({type(error).__name__})\n")
+
+
+if __name__ == "__main__":
+    main()

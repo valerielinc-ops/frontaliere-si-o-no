@@ -48,20 +48,24 @@ class FixtureTransport:
         return response
 
 
+def parquet_fixture():
+    sink = pa.BufferOutputStream()
+    pq.write_table(
+        pa.table({
+            "url": ["https://example.invalid/a", "https://example.invalid/b"] * 4,
+            "url_host_name": ["example.invalid"] * 8,
+            "fetch_status": [200, 404] * 4,
+            "sentinella": ["non leggere"] * 8,
+        }),
+        sink, row_group_size=4, use_dictionary=True,
+    )
+    return sink.getvalue().to_pybytes()
+
+
 class ProjectedSliceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        sink = pa.BufferOutputStream()
-        pq.write_table(
-            pa.table({
-                "url": ["https://example.invalid/a", "https://example.invalid/b"] * 4,
-                "url_host_name": ["example.invalid"] * 8,
-                "fetch_status": [200, 404] * 4,
-                "sentinella": ["non leggere"] * 8,
-            }),
-            sink, row_group_size=4, use_dictionary=True,
-        )
-        cls.content = sink.getvalue().to_pybytes()
+        cls.content = parquet_fixture()
 
     def test_decodes_two_groups_under_shared_cap(self):
         full = pq.ParquetFile(pa.BufferReader(self.content))
@@ -137,3 +141,152 @@ class ProjectedSliceTest(unittest.TestCase):
         with self.assertRaisesRegex(SliceError, "ordinal"):
             read_projected_group(transport, ETAG, 2, RangeBudget())
         self.assertEqual(len(transport.requests), 3)
+
+
+class PilotTest(unittest.TestCase):
+    def test_duckdb_projects_candidate_counts(self):
+        import duckdb
+        from commoncrawl_parquet_pilot import counts
+
+        records = [
+            ("https://alpha.jobs.personio.com/job/1", "alpha.jobs.personio.com", 200),
+            ("https://alpha.jobs.personio.com/job/2", "alpha.jobs.personio.com", 200),
+            ("https://beta.jobs.personio.com/job/3", "beta.jobs.personio.com", 404),
+            ("https://fake.jobs.personio.com.invalid/job/4", "fake.jobs.personio.com.invalid", 200),
+            ("https://example.invalid/", "alpha.jobs.personio.com", 200),
+            ("https://apply.refline.ch/12/offer", "apply.refline.ch", 200),
+            ("https://apply.refline.ch/12/other", "apply.refline.ch", 200),
+            ("https://apply.refline.ch/no-id/offer", "apply.refline.ch", 200),
+            ("https://apply.refline.ch/34", "apply.refline.ch", 404),
+            ("https://other.refline.ch/56", "other.refline.ch", 200),
+        ]
+        table = pa.Table.from_pylist([dict(zip(COLUMNS, row)) for row in records])
+        with duckdb.connect(config={"enable_external_access": "false"}) as connection:
+            for provider in ("personio.com", "refline.ch"):
+                with self.subTest(provider=provider):
+                    self.assertEqual(counts(connection, table, provider),
+                                     {"rows": 10, "matching_http_200": 2, "historical_tenants": 1})
+
+    def test_adapter_does_not_follow_redirect_and_only_constructs_the_pinned_host(self):
+        from email.message import Message
+        from unittest.mock import MagicMock
+
+        from commoncrawl_parquet_pilot import HOST, LOCATORS, get_official
+
+        response = MagicMock(status=302)
+        response.headers = Message()
+        response.headers["Location"] = "https://example.invalid/redirect"
+        connection = MagicMock()
+        connection.getresponse.return_value.__enter__.return_value = response
+        connect = MagicMock(return_value=connection)
+        with self.assertRaisesRegex(SliceError, "path outside"):
+            with get_official("/unlisted", {}, connect=connect):
+                self.fail("unlisted path reached transport")
+        connect.assert_not_called()
+
+        def request(headers):
+            return get_official(LOCATORS[0].path, headers, connect=connect)
+
+        with self.assertRaisesRegex(SliceError, "status"):
+            read_projected_group(request, LOCATORS[0].etag, 0, RangeBudget())
+        connect.assert_called_once_with(HOST, timeout=20)
+        connection.request.assert_called_once()
+        connection.close.assert_called_once()
+        response.read.assert_not_called()
+
+    def test_full_pilot_with_manifest_and_both_projected_groups(self):
+        from contextlib import contextmanager
+        from dataclasses import replace
+        import gzip
+        from unittest.mock import patch
+
+        import commoncrawl_parquet_pilot as pilot
+
+        sink = pa.BufferOutputStream()
+        pq.write_table(pa.table({
+            "url": ["https://alpha.jobs.personio.com/job/1", "https://apply.refline.ch/12/offer"],
+            "url_host_name": ["alpha.jobs.personio.com", "apply.refline.ch"],
+            "fetch_status": [200, 200],
+            "sentinella": ["A", "B"],
+        }), sink, row_group_size=1, use_dictionary=True)
+        content = sink.getvalue().to_pybytes()
+        metadata = pq.read_metadata(pa.BufferReader(content))
+        locators = tuple(replace(locator, etag=ETAG, size=len(content), ordinal=i,
+                                 chunk_bytes=sum(metadata.row_group(i).column(c).total_compressed_size
+                                                 for c in range(3)))
+                         for i, locator in enumerate(pilot.LOCATORS))
+        paths = [loc.path[1:] for loc in locators]
+        paths.extend(pilot.PARQUET_PREFIX[1:] + f"fixture-{n:03d}.parquet" for n in range(298))
+        archive = gzip.compress(("\n".join(paths) + "\n").encode("ascii"))
+        transport = FixtureTransport(content)
+        reads = []
+
+        @contextmanager
+        def request(path, headers):
+            reads.append(path)
+            if path == pilot.MANIFEST_PATH:
+                with FakeResponse(archive) as body:
+                    body.status = 200
+                    body.headers = {"Content-Length": str(len(archive))}
+                    body.counts = []
+                    yield body
+            else:
+                with transport(headers) as body:
+                    yield body
+
+        with patch.object(pilot, "LOCATORS", locators):
+            with self.assertRaisesRegex(SliceError, "unknown locator"):
+                pilot.run_pilot("other", request)
+            self.assertEqual(reads, [])
+            report = pilot.run_pilot(pilot.LOCATOR_RUN, request)
+            self.assertEqual(reads.count(pilot.MANIFEST_PATH), 1)
+            self.assertEqual(report["requests"], 13)
+            self.assertEqual(report["groups"], 2)
+            self.assertEqual(report["live_verified"], 0)
+            self.assertEqual(report["manifest_bytes"], len(archive))
+            self.assertEqual(report["chunk_bytes"], sum(loc.chunk_bytes for loc in locators))
+            self.assertEqual(report["total_http_body_bytes"], sum(hi - lo for lo, hi in
+                                                                  transport.requests) + len(archive))
+            self.assertEqual([entry["historical_tenants"] for entry in report["providers"].values()],
+                             [1, 1])
+            self.assertNotIn("alpha", repr(report))
+            reads.clear()
+            paths[0] = pilot.PARQUET_PREFIX[1:] + "fixture-missing.parquet"
+            archive = gzip.compress(("\n".join(paths) + "\n").encode("ascii"))
+            with self.assertRaisesRegex(SliceError, "locator absent"):
+                pilot.run_pilot(pilot.LOCATOR_RUN, request)
+            self.assertEqual(reads, [pilot.MANIFEST_PATH])
+            print(f'Fixture pilot: {report["requests"]} GET, {report["total_http_body_bytes"]} B, '
+                  '2 candidati storici, 0 verifiche live')
+
+    def test_locator_mismatch_stops_before_chunk_reads(self):
+        content = parquet_fixture()
+        transport = FixtureTransport(content)
+        with self.assertRaisesRegex(SliceError, "size differs"):
+            read_projected_group(transport, ETAG, 0, RangeBudget(),
+                                 expected_size=len(transport.content) + 1)
+        self.assertEqual(len(transport.requests), 1)
+        content = parquet_fixture()
+        transport = FixtureTransport(content)
+        with self.assertRaisesRegex(SliceError, "projected size differs"):
+            read_projected_group(transport, ETAG, 0, RangeBudget(), expected_chunks=1)
+        self.assertEqual(len(transport.requests), 3)
+
+    def test_pacing_includes_manifest_before_first_range(self):
+        from commoncrawl_parquet_pilot import MANIFEST_PATH, LOCATORS, paced_requests
+
+        now = 0
+        starts = []
+
+        def wait(delay):
+            nonlocal now
+            now += delay
+
+        def request(path, headers):
+            starts.append((path, now))
+
+        paced = paced_requests(request, clock=lambda: now, wait=wait)
+        paced(MANIFEST_PATH, {})
+        paced(LOCATORS[0].path, {"Range": "bytes=-8"})
+        paced(LOCATORS[1].path, {"Range": "bytes=-8"})
+        self.assertEqual([stamp for _, stamp in starts], [0, 0.5, 1])
