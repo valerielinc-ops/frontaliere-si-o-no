@@ -119,10 +119,15 @@ describe('cantiere 2 — SEO metadata quick wins', () => {
         expect(head).toContain(`<meta property="og:description" content="${copy.description}">`);
         expect(head).toContain(`<link rel="canonical" href="${canonical}">`);
         expect(copy.description).toMatch(descriptions[locale]);
-        const schema = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        // The static shell emits JSON-LD immediately inside the body.
+        const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
           .map(([, json]) => JSON.parse(json))
           .find(node => node['@type'] === 'Article');
-        expect(schema).toMatchObject({ description: copy.description, inLanguage: locale, mainEntityOfPage: canonical });
+        expect(schema, `${locale} Article JSON-LD`).toMatchObject({
+          description: copy.description,
+          inLanguage: locale,
+          mainEntityOfPage: canonical,
+        });
       }
     } finally {
       rmSync(root, { recursive: true, force: true });
