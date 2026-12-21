@@ -17,6 +17,7 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { politeFetch } from './prospector/polite-fetch.mjs';
+import { isConnectionLevelFetchError, isRetryBudgetExhausted } from './transient-fetch.mjs';
 import {
   copySpecFetchMetadata,
   loadSpec,
@@ -54,6 +55,14 @@ function normalizeSpace(s = '') {
 }
 
 /**
+ * @param {unknown} value
+ * @returns {value is Record<string, unknown>}
+ */
+function isErrorRecord(value) {
+  return value !== null && typeof value === 'object';
+}
+
+/**
  * @param {string} message Internal log message; never copied into the summary.
  * @param {string} failureStage Closed stage label selected at the call site.
  * @param {string} failureKind Closed kind label selected at the call site.
@@ -71,6 +80,44 @@ function fixitListingFailure(message, failureStage, failureKind, discoveredCount
     Object.assign(failure, { failureStatus });
   }
   return failure;
+}
+
+/**
+ * Runtime errors already classified by the shared crawler must reach its
+ * classifier unchanged. Wrapping them as a census miss would erase transport,
+ * retry, anti-bot, or detail-drop evidence and could report a healthy source
+ * as a selector failure.
+ *
+ * @param {unknown} error
+ * @returns {boolean}
+ */
+function isClassifiedSpecRuntimeError(error) {
+  if (!isErrorRecord(error)) return false;
+  if (error.specListingFailure === true || error.specDetailDrop) return true;
+  if (error.fetchOutcome === 'robots_disallowed'
+    || error.feedEndpointUnavailable === true
+    || error.antiBotExhausted === true) return true;
+  if (isConnectionLevelFetchError(error) || isRetryBudgetExhausted(error)) return true;
+  // Preserve a real response status and caller retry verdict for the downstream
+  // classifier even if this error has not yet acquired an exhausted-retry tag.
+  return (Number.isSafeInteger(error.status) && error.status >= 100 && error.status <= 599)
+    || typeof error.retryable === 'boolean';
+}
+
+/**
+ * Keep the bounded receipt attached while the shared crawler performs its
+ * canonical summary normalization. Do not copy the source message or any other
+ * arbitrary error fields into the summary boundary.
+ *
+ * @param {Error} target
+ * @param {unknown} source
+ */
+function preserveSpecFetchReceipt(target, source) {
+  if (!isErrorRecord(source)) return;
+  const receipt = source.specFetchReceipt;
+  if (receipt && typeof receipt === 'object' && !Array.isArray(receipt)) {
+    Object.assign(target, { specFetchReceipt: receipt });
+  }
 }
 
 function assertFetchSucceeded(result, url, failureStage) {
@@ -430,12 +477,15 @@ async function fetchJobListings() {
   try {
     listings = await runSpecInProduction({ ...spec, seedUrls: snapshot.urls });
   } catch (error) {
-    throw fixitListingFailure(
+    if (isClassifiedSpecRuntimeError(error)) throw error;
+    const failure = fixitListingFailure(
       `runtime detail census failed: ${String(error?.message || error)}`,
       'runtime_census',
       'runtime_error',
       snapshot.urls.length,
     );
+    preserveSpecFetchReceipt(failure, error);
+    throw failure;
   }
   assertExactUrlSet(snapshot.urls, listings, 'runtime_census');
   return { listings, expectedUrls: snapshot.urls };
