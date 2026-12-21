@@ -1,4 +1,5 @@
 import { CANTONS } from './config.mjs';
+import { vacancyValue } from './value-priority.mjs';
 import {
   classifyStaffingEmployer,
   loadStaffingRegistry,
@@ -100,6 +101,29 @@ export function compareCoveragePriority(a, b, now = Date.now(), baseCompare = ()
   return baseCompare(a, b);
 }
 
+export function candidateValue(candidate, now = Date.now()) {
+  const index = FRONTIER_CANTONS.indexOf(candidateCanton(candidate));
+  const weight = index < 0 ? 1 : index === 0 ? 5 : (400 - 18 * (index - 1)) / 100;
+  return vacancyValue(candidate, weight, now);
+}
+
+export function compareCandidateValue(a, b, now = Date.now()) {
+  return candidateValue(b, now).score - candidateValue(a, now).score;
+}
+
+/** Direct recent SECO remains its own priority tier. Use the shared score
+ * inside it and use existing coverage evidence to resolve ties.
+ */
+export function compareValuePriority(a, b, now = Date.now(), tieBreak = () => 0) {
+  const directRecent = Number(isDirectRecentSeco(b, now)) - Number(isDirectRecentSeco(a, now));
+  if (directRecent) return directRecent;
+  const value = compareCandidateValue(a, b, now);
+  if (value) return value;
+  const canton = compareCantons(a, b);
+  if (canton && (isFrontierCanton(a) || isFrontierCanton(b))) return canton;
+  return tieBreak(a, b);
+}
+
 export function restQuotaSlots(limit, restCount) {
   const max = Math.max(0, Math.floor(Number(limit) || 0));
   if (!max || !restCount) return 0;
@@ -114,16 +138,19 @@ export function restQuotaSlots(limit, restCount) {
 export function selectWithRestCantonQuota(items, limit, {
   compare = () => 0,
   cantonFor = candidateCanton,
+  reserved = [],
   selectPool = (pool, budget) => [...pool].sort(compare).slice(0, budget),
 } = {}) {
-  const max = Math.max(0, Math.floor(Number(limit) || 0));
+  const total = Math.max(0, Math.floor(Number(limit) || 0));
+  const max = Math.max(0, total - reserved.length);
   if (!max) return [];
   const frontier = items.filter((item) => FRONTIER_CANTONS.includes(cantonFor(item)));
   const rest = items.filter((item) => !FRONTIER_CANTONS.includes(cantonFor(item)));
   if (!frontier.length || !rest.length) return selectPool(items, max).slice(0, max);
 
-  const restSlots = restQuotaSlots(max, rest.length);
-  const selectedFrontier = selectPool(frontier, Math.min(frontier.length, max - restSlots));
+  const alreadyRest = reserved.filter((item) => !FRONTIER_CANTONS.includes(cantonFor(item))).length;
+  const restSlots = Math.max(0, restQuotaSlots(total, rest.length + alreadyRest) - alreadyRest);
+  const selectedFrontier = selectPool(frontier, Math.min(frontier.length, Math.max(0, max - restSlots)));
   const selectedRest = selectPool(rest, Math.min(rest.length, max - selectedFrontier.length));
   const selected = [...selectedFrontier, ...selectedRest];
   if (selected.length >= max) return selected.slice(0, max);
