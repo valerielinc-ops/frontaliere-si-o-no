@@ -20,6 +20,13 @@ export type ExpiredArchiveRecord = ExpiredJobSlugs & {
   routeOwners?: Array<{ locale: string; slug: string; path: string; canton: string }>;
 };
 
+/** Payload shape carried by the archive owner index and exact-route sweep. */
+export type ExpiredArchiveRecordWithIdentity = ExpiredArchiveRecord & {
+  id?: string;
+  url?: string;
+  sourceIdentity?: string;
+};
+
 export function expiredSlugRank(job: ExpiredJobSlugs, slug: string, locale?: string): number {
   if (job.slug === slug || (locale ? job.slugByLocale?.[locale] === slug : Object.values(job.slugByLocale || {}).includes(slug))) return 2;
   if (Array.isArray(job.routeOwners) && job.routeOwners.some((owner) => (

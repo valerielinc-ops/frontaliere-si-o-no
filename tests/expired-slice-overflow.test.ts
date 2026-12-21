@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloads } from '../build-plugins/shared/expiredSliceOverflow';
+import type { ExpiredArchiveRecordWithIdentity } from '../build-plugins/shared/expiredArchiveOwner';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { expiredArchiveRouteSweepTasks } from '../build-plugins/shared/expiredArchiveRoute';
 
@@ -337,7 +338,8 @@ describe('expired slice overflow', () => {
         owners.add(jobs, 1, () => 1);
         const routes = owners.pathScopedRoutes(slug);
         expect(routes.map(({ path }) => path)).toEqual([tiPath]);
-        expect(routes[0].job).toBe(incoming);
+        const typedOwner: ExpiredArchiveRecordWithIdentity = routes[0].job;
+        expect(typedOwner).toBe(incoming);
         expect(owners.hasRouteClaim(agPath)).toBe(true);
         expect(owners.matchesRoute(prior, agPath)).toBe(false);
         expect(owners.matchesRoute(incoming, agPath)).toBe(false);

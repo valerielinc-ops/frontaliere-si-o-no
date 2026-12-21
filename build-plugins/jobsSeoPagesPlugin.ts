@@ -132,7 +132,11 @@ import {
  isPaginationSitemapEligible,
  pushPaginationSitemapEntry,
 } from './shared/paginationIndexPolicy';
-import { verifiedExpiredArchiveRoute, type ExpiredArchiveRecord } from './shared/expiredArchiveOwner';
+import {
+ verifiedExpiredArchiveRoute,
+ type ExpiredArchiveRecord,
+ type ExpiredArchiveRecordWithIdentity,
+} from './shared/expiredArchiveOwner';
 import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle } from '../scripts/lib/offensive-term-guard.mjs';
 import { hasRecordedJobIdentity, unverifiedJobCopy } from './shared/jobArchiveEvidence';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
@@ -2209,7 +2213,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   registerJobsSeoPagesProducer({ activePageManifest: ownsActivePageManifest() });
  },
  async closeBundle() {
- let expiredSliceOverflow: ExpiredSliceOverflow<any> | undefined;
+ let expiredSliceOverflow: ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity> | undefined;
  // A previous generation's ledger must never reach the job-canon map.
  setExpiredRoutePrefixes(null);
  setExpiredOffensiveAliases(null);
@@ -14471,11 +14475,11 @@ ${staticAnalyticsHtml}
  if (ta !== tb) return tb - ta;
  return String(a.id || a.slug || '').localeCompare(String(b.id || b.slug || ''));
  });
- const expiredBySlug = new Map<string, any>();
+ const expiredBySlug = new Map<string, ExpiredArchiveRecordWithIdentity>();
  jobsSeoMemContext.expiredBySlug = expiredBySlug;
  const isTrackedSlug = (slug: string): boolean => Object.prototype.hasOwnProperty.call(tracking, slug);
  const expiredSlicesDir = np.resolve(rootDir, 'data/jobs/expired/by-crawler');
- const archiveOverflow = new ExpiredSliceOverflow<any>();
+ const archiveOverflow = new ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity>();
  expiredSliceOverflow = archiveOverflow;
  const expiredArchiveOwners = new ExpiredArchiveOwnerIndex(expiredBySlug, archiveOverflow, isTrackedSlug);
  const previousAliasLeaves = collectActivePreviousJobSlugLeaves(validJobs);
@@ -14732,7 +14736,7 @@ ${staticAnalyticsHtml}
  for (const oldSlug of expiredSlugs) {
   if (!hasOffensiveTerm(oldSlug)) continue;
   const scopedRoutes = expiredArchiveOwners.pathScopedRoutes(oldSlug);
-  const scopedOwners = new Map<any, Array<{ locale: string; path: string }>>();
+  const scopedOwners = new Map<ExpiredArchiveRecordWithIdentity, Array<{ locale: string; path: string }>>();
   for (const route of scopedRoutes) {
    const ownerRoutes = scopedOwners.get(route.job) ?? [];
    ownerRoutes.push({ locale: route.locale, path: route.path });
@@ -16021,7 +16025,7 @@ ${staticAnalyticsHtml}
  // payload forward with its canonical route instead of looking it up by leaf.
  type ExpiredSweepTask = {
   slug: string;
-  owner: any;
+  owner: ExpiredArchiveRecordWithIdentity | undefined;
   routePaths?: Partial<Record<JobSeoLocale, string>>;
   pathScoped: boolean;
   blocked?: boolean;

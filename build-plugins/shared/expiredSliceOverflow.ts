@@ -6,6 +6,7 @@ import {
   archiveLocationMatchesSlug,
   expiredSlugRank,
   hasExplicitExpiredRouteOwner,
+  type ExpiredArchiveRecordWithIdentity,
   type ExpiredArchiveRecord,
 } from './expiredArchiveOwner';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
@@ -99,7 +100,7 @@ export class ExpiredSliceOverflow<T> {
   }
 }
 
-type ArchiveRecord = ExpiredArchiveRecord & { id?: string; url?: string; sourceIdentity?: string };
+type ArchiveRecord = ExpiredArchiveRecordWithIdentity;
 type ArchiveClaim = { rank: number; identity: string; ambiguous: boolean; verified: boolean };
 type PathScopedArchiveOwner<T> = {
   job: T;
