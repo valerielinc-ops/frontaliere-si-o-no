@@ -172,7 +172,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
   "sameAs": [
    "https://www.facebook.com/frontaliereticino/",
    "https://www.linkedin.com/company/frontaliere-ticino/",
-   "https://github.com/valerielinc-ops/frontaliere-si-o-no"
+   "https://www.instagram.com/frontaliereticino/",
+   "https://www.tiktok.com/@frontaliereticino",
+   "https://www.threads.com/@frontaliereticino",
+   "https://www.youtube.com/@frontaliereticino"
   ],
   "logo": {
    "@type": "ImageObject",
@@ -6565,7 +6568,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
   "sameAs": [
    "https://www.facebook.com/frontaliereticino/",
    "https://www.linkedin.com/company/frontaliere-ticino/",
-   "https://github.com/valerielinc-ops/frontaliere-si-o-no"
+   "https://www.instagram.com/frontaliereticino/",
+   "https://www.tiktok.com/@frontaliereticino",
+   "https://www.threads.com/@frontaliereticino",
+   "https://www.youtube.com/@frontaliereticino"
   ],
   "logo": {
    "@type": "ImageObject",
@@ -6720,7 +6726,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
   "sameAs": [
    "https://www.facebook.com/frontaliereticino/",
    "https://www.linkedin.com/company/frontaliere-ticino/",
-   "https://github.com/valerielinc-ops/frontaliere-si-o-no"
+   "https://www.instagram.com/frontaliereticino/",
+   "https://www.tiktok.com/@frontaliereticino",
+   "https://www.threads.com/@frontaliereticino",
+   "https://www.youtube.com/@frontaliereticino"
   ],
   "logo": {
    "@type": "ImageObject",
