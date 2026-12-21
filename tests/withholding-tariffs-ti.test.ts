@@ -16,6 +16,7 @@ import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { calculateSimulation, calculateTicinoWithholdingEstimate, defaultTicinoCalculatorTaxYear, getTicinoTaxRate, type TicinoWithholdingEstimateInput } from '@/services/calculationService';
 import { ticinoTariffCode, ticinoTariffCodes, ticinoTariffRate, ticinoWithholdingTaxCHF } from '@/services/withholdingTariffTi';
+import { calculateTicinoFrontierWithholding2027, type TicinoFrontierProfile2027 } from '@/services/frontierWithholdingTi2027';
 import { DEFAULT_INPUTS, SWISS_CHILD_ALLOWANCE_ANNUAL } from '@/constants';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -152,12 +153,14 @@ describe('il motore applica la riga ufficiale', () => {
 });
 
 describe('selezione esplicita della tariffa AFC 2027', () => {
-  it('estende i 46 codici storici con 23 codici WXYZ fino a cinque figli', () => {
-    const foreignCodes = ['W', 'X', 'Y', 'Z'].flatMap((letter) =>
-      Array.from({ length: 6 }, (_, children) => `${letter}${children}`).filter((code) => code !== 'Z0'),
-    );
-    expect(foreignCodes).toHaveLength(23);
-    expect(ticinoTariffCodes(2027).sort()).toEqual([...CODES.map(({ code }) => code), ...foreignCodes].sort());
+  it('copre tutti i 113 codici AFC 2027 con i limiti ufficiali per i figli', () => {
+    const expected = [...'ABCHRSTUWXYZ'].flatMap(letter => {
+      const first = 'HUZ'.includes(letter) ? 1 : 0;
+      const last = 'WXYZ'.includes(letter) ? 8 : 9;
+      return Array.from({ length: last - first + 1 }, (_, i) => `${letter}${i + first}`);
+    });
+    expect(expected).toHaveLength(113);
+    expect(ticinoTariffCodes(2027).sort()).toEqual(expected.sort());
   });
 
   // Record 06 AFC per CHF 6.000 imponibili/mese: prima cifra della stima 2027 fuori accordo.
@@ -303,7 +306,10 @@ describe('stima esplicita della sola fonte ticinese', () => {
     expect(calculateTicinoWithholdingEstimate({
       ...input, profile: foreignProfile, family: undefined, confirmedPayrollCode: ' z1n ',
     })).toMatchObject({ code: 'Z1', rate: 0.049 });
-    for (const confirmedPayrollCode of ['Z0', 'W6', 'W0Y', 'R0', 'N', ' ', '']) {
+    expect(calculateTicinoWithholdingEstimate({
+      ...input, profile: foreignProfile, confirmedPayrollCode: 'W6',
+    })).toMatchObject({ code: 'W6', rate: 0.102 });
+    for (const confirmedPayrollCode of ['Z0', 'W0Y', 'R0', 'N', ' ', '']) {
       expect(calculateTicinoWithholdingEstimate({ ...input, profile: foreignProfile, confirmedPayrollCode }))
         .toEqual({ status: 'invalid-code', year: 2027 });
     }
@@ -319,5 +325,74 @@ describe('stima esplicita della sola fonte ticinese', () => {
   it('propone il 2027 dalla mezzanotte di Zurigo', () => {
     expect(defaultTicinoCalculatorTaxYear(new Date('2026-12-31T22:59:59.999Z'))).toBe(2026);
     expect(defaultTicinoCalculatorTaxYear(new Date('2026-12-31T23:00:00Z'))).toBe(2027);
+  });
+});
+
+
+describe('classificazione e ritenuta ticinese 2027', () => {
+  // Como, voce 65 dell'Elenco 1 DFE, è anche nell'Elenco 1A.
+  // Milano è assente dall'Elenco 1. Le appartenenze sono riscontri sugli elenchi,
+  // passati come input al calcolo insieme con lo storico verificato.
+  const como: TicinoFrontierProfile2027 = {
+    currentDomicile: { municipality: 'Como', elenco1: 'LISTED' },
+    currentReturn: 'DAILY',
+    currentTitle: 'PERMIT_G',
+    history: { status: 'NONE' },
+    specialCase: 'NONE',
+  };
+  const salary = {
+    annualGrossCHF: 60000, maritalStatus: 'SINGLE', children: 0, spouseWorks: false,
+  } as const;
+
+  // Tabelle DFE 2027 A, R e W, riga CHF 59.401–60.000.
+  it.each<{ name: string; profile: TicinoFrontierProfile2027; classification: string; code: string; rate: number; tax: number }>([
+    {
+      name: 'Como vecchio con rientro giornaliero',
+      profile: { ...como, history: {
+        status: 'TRANSITION_PERIOD', municipality: 'Como', elenco1A: 'LISTED',
+        returnPattern: 'DAILY', qualifyingTitle: 'VERIFIED', employmentCanton: 'TI',
+      } },
+      classification: 'OLD_FRONTIER', code: 'A0', rate: 0.085, tax: 5100,
+    },
+    { name: 'Como nuovo giornaliero', profile: como, classification: 'NEW_FRONTIER', code: 'R0', rate: 0.068, tax: 4080 },
+    {
+      name: 'Como settimanale', profile: { ...como, currentReturn: 'WEEKLY' },
+      classification: 'FOREIGN_RESIDENT', code: 'W0', rate: 0.085, tax: 5100,
+    },
+    {
+      name: 'Milano giornaliero', profile: { ...como, currentDomicile: { municipality: 'Milano', elenco1: 'NOT_LISTED' } },
+      classification: 'FOREIGN_RESIDENT', code: 'W0', rate: 0.085, tax: 5100,
+    },
+  ])('$name restituisce $code e CHF $tax', ({ profile, classification, code, rate, tax }) => {
+    expect(calculateTicinoFrontierWithholding2027(profile, salary)).toEqual({
+      status: 'CALCULATED', year: 2027, classification, code,
+      annualTaxableIncomeCHF: 60000, rate, annualWithholdingCHF: tax,
+    });
+  });
+
+  it.each<Partial<TicinoFrontierProfile2027>>([
+    { currentDomicile: { municipality: 'Como', elenco1: 'UNKNOWN' } },
+    { currentTitle: 'UNKNOWN' },
+    { history: { status: 'UNKNOWN' } },
+    { currentReturn: 'UNKNOWN' },
+    { specialCase: 'OMNIBUS' },
+    { specialCase: 'EXCEPTION' },
+    { history: {
+      status: 'TRANSITION_PERIOD', municipality: 'Varese', elenco1A: 'LISTED',
+      returnPattern: 'DAILY', qualifyingTitle: 'VERIFIED', employmentCanton: 'TI',
+    } },
+  ])('richiede una verifica manuale per %j', overrides => {
+    expect(calculateTicinoFrontierWithholding2027({ ...como, ...overrides }, salary))
+      .toMatchObject({ status: 'MANUAL_REVIEW', year: 2027 });
+  });
+
+  it('sceglie X, Y e Z per le rispettive situazioni familiari', () => {
+    const weekly = { ...como, currentReturn: 'WEEKLY' } as const;
+    expect(calculateTicinoFrontierWithholding2027(weekly, { ...salary, maritalStatus: 'MARRIED' }))
+      .toMatchObject({ code: 'X0' });
+    expect(calculateTicinoFrontierWithholding2027(weekly, { ...salary, maritalStatus: 'MARRIED', spouseWorks: true }))
+      .toMatchObject({ code: 'Y0' });
+    expect(calculateTicinoFrontierWithholding2027(weekly, { ...salary, children: 1 }))
+      .toMatchObject({ code: 'Z1', annualTaxableIncomeCHF: 60000 + SWISS_CHILD_ALLOWANCE_ANNUAL });
   });
 });
