@@ -176,6 +176,20 @@ const closedUnsent = (extra: Doc = {}) => payLaterOrder({
   submissionCharge: { status: 'not_due', reason: 'refund_requested' }, ...extra,
 });
 
+function dailyOrder(charge: Doc = {}, overrides: Doc = {}) {
+  return payLaterOrder({
+    companyName: 'Alpenblick Hotels',
+    submissionStatus: 'submitted',
+    notifications: { customer_intro: { status: 'sent' }, owner_new_order: { status: 'sent' } },
+    submissionCharge: {
+      status: 'retry_wait', attempt: 1, nextAttempt: 2,
+      dunning: { schedule: 'daily3', startedAt: NOW, deadlineAt: NOW + 3 * DAY },
+      ...charge,
+    },
+    ...overrides,
+  });
+}
+
 function orderIn(locale: string, order: Doc) {
   return { ...order, locale, orderPageUrl: `https://frontaliereticino.ch${PAGES[locale]}?assisted_application_order_id=order-1` };
 }
@@ -391,6 +405,41 @@ describe('the three messages about the charge', () => {
     }
   });
 
+  it.each(LOCALES)('sends localized daily3 notices to the customer with autologin in %s', async locale => {
+    const order = orderIn(locale, dailyOrder());
+    const accountEmail = 'account@example.test';
+    store['order-1'] = order;
+    const kinds = ['charge_declined_1', 'charge_declined_2', 'charge_final_notice'];
+    const keys = [
+      NOTIFICATION_KEYS.customerChargeDeclined1,
+      NOTIFICATION_KEYS.customerChargeDeclined2,
+      NOTIFICATION_KEYS.customerChargeFinalNotice,
+    ];
+    for (const [index, kind] of kinds.entries()) {
+      const key = keys[index];
+      const nowMs = NOW + index * DAY;
+      expect(key).toMatch(/^customer_/);
+      auth.getUser.mockResolvedValueOnce({ uid: 'user-1', email: accountEmail });
+      vi.mocked(getNewsletterSecrets).mockResolvedValueOnce({ newsletterSecret: loginSecret } as any);
+      expect(await sendOrderNotification({
+        db, orderId: 'order-1', key, nowMs,
+        build: (current, { autologin } = {}) => buildCustomerEmail(kind, current, 'order-1', { nowMs, autologin }),
+      })).toMatchObject({ ok: true });
+      const email = sendEmailCascade.mock.calls[index][0][0].payload;
+      expect(email.to).toEqual([accountEmail]);
+      expect(email.text).toContain('Alpenblick Hotels');
+      expect(email.text).toMatch(/5[,.]99/);
+      expect(email.text).toContain(new Intl.DateTimeFormat(locale === 'en' ? 'en-IE' : locale, { dateStyle: 'long', timeZone: 'Europe/Zurich' }).format(NOW + 3 * DAY));
+      const url = new URL(email.text.match(/https:\/\/\S*assisted_application_order_id=\S+/)![0]);
+      expect(url.searchParams.get('assisted_application_order_id')).toBe('order-1');
+      expect(url.searchParams.get('ne')).toBe(accountEmail);
+      expect(url.searchParams.get('ac')).toBeTruthy();
+      expect(email.html).toContain(url.href.replaceAll('&', '&amp;'));
+      expect([email.subject, email.text, email.html].join(' ')).not.toMatch(/\{[a-zA-Z][a-zA-Z0-9_]*\}/);
+      expect(email.text).not.toMatch(PAID_OR_REFUND[locale]);
+    }
+  });
+
   it.each(LOCALES)('the closure says nothing was charged, in %s', (locale) => {
     const email = buildCustomerEmail('not_charged', orderIn(locale, closedUnsent()), 'order-1', { nowMs: NOW });
     expect(email.text).not.toMatch(PAID_OR_REFUND[locale]);
@@ -482,6 +531,70 @@ describe('who gets which message, once', () => {
     }
     expect(payLaterEmailTransitions({}, failed, deadline - 48 * HOUR - 1)).not.toContain('charge_final_notice');
     expect(payLaterEmailTransitions({}, failed, deadline)).toEqual([]);
+  });
+
+  it('sends one daily3 notice per slot, after each definitive result, without the failed-charge email', async () => {
+    const first = dailyOrder();
+    await write(payLaterOrder({ submissionStatus: 'submitted' }), first);
+    expect(sentKeys()).toEqual([NOTIFICATION_KEYS.customerChargeDeclined1]);
+
+    const second = dailyOrder({ attempt: 2, nextAttempt: 3 }, { notifications: store['order-1'].notifications });
+    expect(payLaterEmailTransitions(first, second, NOW + DAY - 1)).toEqual([]);
+    expect(payLaterEmailTransitions(first, second, NOW + DAY)).toEqual(['charge_declined_2']);
+    store['order-1'] = second;
+    await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + DAY });
+    await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + DAY + HOUR });
+    expect(sentKeys()).toEqual([NOTIFICATION_KEYS.customerChargeDeclined1, NOTIFICATION_KEYS.customerChargeDeclined2]);
+
+    const third = dailyOrder({ status: 'failed', attempt: 3 }, {
+      paymentStatus: 'charge_failed', notifications: store['order-1'].notifications,
+    });
+    expect(payLaterEmailTransitions(second, third, NOW + 2 * DAY)).toEqual(['charge_final_notice']);
+    store['order-1'] = third;
+    await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + 2 * DAY });
+    await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + 3 * DAY });
+    expect(sentKeys()).toEqual([
+      NOTIFICATION_KEYS.customerChargeDeclined1, NOTIFICATION_KEYS.customerChargeDeclined2, NOTIFICATION_KEYS.customerChargeFinalNotice,
+    ]);
+  });
+
+  it('does not recover an expired first daily notice under its old key', async () => {
+    const { key, entry } = seedMisdelivery('owner');
+    store['order-1'] = dailyOrder({ attempt: 2, nextAttempt: 3 }, {
+      notifications: store['order-1'].notifications,
+    });
+    await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + DAY });
+    expect(sentKeys()).toEqual([NOTIFICATION_KEYS.customerChargeDeclined2]);
+    expect(store['order-1'].notifications[key]).toEqual(entry);
+  });
+
+  it.each(['unknown', 'retry_wait'])('uses the hourly backstop while the attempt is %s', async status => {
+    const order = dailyOrder({ status, attempt: status === 'unknown' ? 2 : 1, nextAttempt: 2 });
+    store['order-1'] = order;
+    await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + DAY + HOUR - 1 });
+    expect(sentKeys()).toEqual([]);
+    await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + DAY + 2 * HOUR - 1 });
+    expect(sentKeys()).toEqual([NOTIFICATION_KEYS.customerChargeDeclined2]);
+    expect(sendEmailCascade.mock.calls[0][0][0].payload.text).not.toMatch(/rifiutato|riprovato/i);
+  });
+
+  it('does not send a daily3 notice again after an interrupted send with unknown delivery', async () => {
+    store['order-1'] = dailyOrder({}, { notifications: {
+      customer_charge_declined_1: { status: 'sending', claimedAt: new Date(NOW) },
+    } });
+    await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + HOUR });
+    expect(sentKeys().filter(key => key.startsWith('customer_charge_'))).toEqual([]);
+    expect(store['order-1'].notifications.customer_charge_declined_1.status).toBe('ambiguous');
+  });
+
+  it('skips a second notice on the same Zurich date and stops all reminders once paid', async () => {
+    const order = dailyOrder({ attempt: 2, nextAttempt: 3 }, {
+      notifications: { customer_charge_declined_1: { status: 'sent', sentAt: new Date(NOW + DAY - HOUR) } },
+    });
+    expect(payLaterEmailTransitions({}, order, NOW + DAY)).toEqual([]);
+    store['order-1'] = { ...order, paymentStatus: 'paid' };
+    await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + 2 * DAY + HOUR });
+    expect(sentKeys().filter(key => key.startsWith('customer_charge_'))).toEqual([]);
   });
 
   it('sends the receipt once, however many times the order is written afterwards', async () => {

@@ -196,6 +196,32 @@ describe('handleAssistedApplicationAdmin', () => {
     expect(mocks.resolveCvLink).toHaveBeenCalledWith('assisted-application-uploads/ready/cv.pdf');
   });
 
+  it('lists the dunning schedule, sent notices and next planned notice for both calendars', async () => {
+    const day = 24 * 60 * 60 * 1000;
+    const startedAt = Date.now() - 60 * 60 * 1000;
+    const order = {
+      paymentOption: 'on_submission', paymentStatus: 'authorized', submissionStatus: 'submitted',
+      companyName: 'Alpenblick Hotels', notifications: { customer_charge_declined_1: { status: 'sent' } },
+    };
+    const charge = { status: 'retry_wait', attempt: 1, nextAttempt: 2, firstAttemptAt: startedAt };
+    const database = makeDb({
+      daily: { ...order, submissionCharge: { ...charge, dunning: { schedule: 'daily3', startedAt, deadlineAt: startedAt + 3 * day } } },
+      legacy: { ...order, submissionCharge: { ...charge, dunning: { startedAt, deadlineAt: startedAt + 14 * day } } },
+    });
+    mocks.getAdminDb.mockReturnValue(database.db);
+
+    const result = await handleAssistedApplicationAdmin(request());
+    expect(result.status).toBe(200);
+    expect(result.body.orders).toEqual(expect.arrayContaining([
+      expect.objectContaining({ orderId: 'daily', submissionCharge: expect.objectContaining({
+        dunningSchedule: 'daily3', sentNotices: 1, nextNoticeAt: startedAt + day, deadlineAt: startedAt + 3 * day,
+      }) }),
+      expect.objectContaining({ orderId: 'legacy', submissionCharge: expect.objectContaining({
+        dunningSchedule: 'legacy', sentNotices: 1, nextNoticeAt: startedAt + 2 * day, deadlineAt: startedAt + 14 * day,
+      }) }),
+    ]));
+  });
+
   it('returns the read-only order page state shown to the candidate', async () => {
     const database = makeDb({
       paid: {
