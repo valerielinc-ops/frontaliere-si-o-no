@@ -17,6 +17,7 @@
  */
 import { politeFetch } from './../polite-fetch.mjs';
 import { normalizeHost, registrableDomain } from './../registrable.mjs';
+import { NON_PLATFORM_HOSTS } from './../config.mjs';
 
 const ENDPOINT = 'https://overpass-api.de/api/interpreter';
 
@@ -43,6 +44,11 @@ const FILTER_PARTITIONS = [
   ['nwr["name"]["website"]["tourism"](area.a);'],
   ['nwr["name"]["website"]["amenity"](area.a);'],
 ];
+for (const partition of FILTER_PARTITIONS) {
+  const expanded = partition.flatMap((filter) => ['website', 'contact:website', 'url']
+    .map((key) => filter.replace('["website"]', `["${key}"]`)));
+  partition.splice(0, partition.length, ...expanded);
+}
 const DEFAULT_FILTERS = FILTER_PARTITIONS.flat();
 
 function queryFor(canton, filters, limit, timeoutSec, nameFilter = null) {
@@ -101,7 +107,8 @@ function collectBusinesses(elements, canton, seen) {
     }
     const t = el.tags;
     const name = String(t.name || '').trim();
-    const website = String(t.website || t['contact:website'] || '').trim();
+    const primaryWebsite = t.website || t['contact:website'];
+    const website = String(primaryWebsite || t.url || '').trim();
     if (!name || !website) { malformedRows++; continue; }
     let domain;
     try { domain = registrableDomain(normalizeHost(new URL(website.startsWith('http') ? website : `https://${website}`).hostname)); } catch {
@@ -109,6 +116,7 @@ function collectBusinesses(elements, canton, seen) {
       continue;
     }
     if (!domain) { malformedRows++; continue; }
+    if (!primaryWebsite && NON_PLATFORM_HOSTS.has(domain)) continue;
     if (seen.has(domain)) continue;
     seen.add(domain);
     businesses.push({
