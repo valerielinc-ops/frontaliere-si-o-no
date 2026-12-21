@@ -3676,9 +3676,9 @@ jobs:
               prefix: `tsc-incremental-${process.env.RUNNER_OS || 'Linux'}-`,
               currentKey: process.env.CURRENT_TSC_KEY,
             });
-            await pruner.pruneCachesByPrefix({
+            await pruner.pruneVitestCaches({
               github, context, core,
-              prefix: `vitest-transform-${process.env.RUNNER_OS || 'Linux'}-`,
+              runnerOs: process.env.RUNNER_OS || 'Linux',
               currentKey: process.env.CURRENT_VITEST_KEY,
             });
 

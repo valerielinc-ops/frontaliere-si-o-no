@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   pruneAssembleTestSnapshots,
   selectCachesToPrune,
+  selectVitestCachesToPrune,
   SNAPSHOT_CACHE_PREFIX,
 } from '../../scripts/ci/prune-assemble-test-snapshots.mjs';
 
@@ -75,4 +76,19 @@ describe('pruneAssembleTestSnapshots', () => {
     expect(deleted).toEqual([2]);
     expect((github.paginate.mock.calls[0] as any[])[1]).toMatchObject({ ref: 'refs/heads/main', key: P });
   });
+});
+
+it('caps main Vitest generations while protecting the current and active keys', () => {
+  const prefix = 'vitest-transform-Linux-config-';
+  const sha = (n: number) => n.toString(16).padStart(40, '0');
+  const caches = Array.from({ length: 9 }, (_, n) => ({
+    ...entry(n, prefix + sha(n), n, n), ref: 'refs/heads/main',
+  }));
+  caches.push(
+    { ...entry(9, 'jobs-seo-pair-v1-it-' + sha(9), 9, 9), ref: 'refs/heads/main' },
+    { ...entry(10, prefix + sha(10), 10, 10), ref: 'refs/pull/1/merge' },
+  );
+  expect(ids(selectVitestCachesToPrune({
+    caches, prefix, currentKey: prefix + sha(6), activeShas: new Set([sha(7)]),
+  }))).toEqual([8]);
 });
