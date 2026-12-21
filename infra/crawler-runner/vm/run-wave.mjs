@@ -296,6 +296,7 @@ export function taskEnv({ group, waveId, config }) {
     CRAWLER_BUCKET: config.bucket,
     // Le issue aperte dal launcher (crawler-wave-report.mjs, github-issue-creator.mjs) linkano la VM e i log dell'ondata, non la console Cloud Run.
     CRAWLER_WAVE_RUNTIME: 'vm',
+    PROSPECTIVE_THROTTLE_DIR: '/prospective-throttle',
     CRAWLER_VM_INSTANCE: 'crawler-vm',
     CRAWLER_VM_ZONE: 'europe-west6-a',
   };
@@ -306,7 +307,8 @@ export function taskEnv({ group, waveId, config }) {
 /** Corpo di `POST /containers/create` per un gruppo. `Binds` usa il percorso dell'HOST. */
 export function containerSpec({ group, waveId, config, hostWorkDir, hostCloakCache = '' }) {
   const limit = memoryBytes(config.memory);
-  const binds = [`${hostWorkDir}:/work`];
+  const throttleDir = path.posix.join(path.posix.dirname(hostWorkDir), '.prospective-throttle');
+  const binds = [`${hostWorkDir}:/work`, `${throttleDir}:/prospective-throttle`];
   // CloakBrowser scarica il suo Chromium (214 MB, da cloakbrowser.dev) al primo uso in un container senza cache: un
   // container per gruppo, quindi a ogni ondata. Misurato sul membro locarno-film-festival, 15 s di crawl: 85 s (16-12
   // 21:00Z), 777 s (hu2ba) e 2417 s (hu3f0) per lo stesso file; il resto del tempo e' tutto download. La cartella sta sul

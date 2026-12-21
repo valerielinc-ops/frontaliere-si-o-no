@@ -53,6 +53,7 @@ const LEDGER_V1_KEYS = [
 ];
 
 const LEDGER_V2_KEYS = [...LEDGER_V1_KEYS, 'expectedCrawlerIds'];
+const LEDGER_V3_KEYS = [...LEDGER_V2_KEYS, 'failedCrawlerIds'];
 
 function exactKeys(value, keys) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -61,9 +62,12 @@ function exactKeys(value, keys) {
   return actual.length === expected.length && actual.every((key, index) => key === expected[index]);
 }
 
-function ledgerPayload(manifest) {
+function ledgerPayload(manifest, memberCrawlOutcomes) {
+  const failedCrawlerIds = manifest.expectedCrawlerIds.filter(
+    (id) => memberCrawlOutcomes?.[id] === 'crawl_failed',
+  );
   return {
-    schemaVersion: 2,
+    schemaVersion: failedCrawlerIds.length === 0 ? 2 : 3,
     group: manifest.group,
     generationToken: manifest.generationToken,
     callerRepository: manifest.callerRepository,
@@ -77,30 +81,40 @@ function ledgerPayload(manifest) {
     // The finalizer manifest carries the members selected for this run.
     // The Cloud Run launcher narrows its roster before invoking the finalizer.
     expectedCrawlerIds: [...manifest.expectedCrawlerIds],
+    ...(failedCrawlerIds.length > 0 ? { failedCrawlerIds } : {}),
   };
 }
 
-export function createCrawlerGenerationLedgerEntry(manifest) {
-  const payload = ledgerPayload(manifest);
+export function createCrawlerGenerationLedgerEntry(manifest, memberCrawlOutcomes) {
+  const payload = ledgerPayload(manifest, memberCrawlOutcomes);
   return { ...payload, digest: digestDocument(payload) };
 }
 
 export function validateCrawlerGenerationLedgerEntry(entry) {
   const version = entry?.schemaVersion;
-  if (version !== 1 && version !== 2) {
+  if (version !== 1 && version !== 2 && version !== 3) {
     return { valid: false, errors: ['unsupported_schema_version'] };
   }
-  if (!exactKeys(entry, version === 1 ? LEDGER_V1_KEYS : LEDGER_V2_KEYS)) {
+  if (!exactKeys(entry, version === 1 ? LEDGER_V1_KEYS : version === 2 ? LEDGER_V2_KEYS : LEDGER_V3_KEYS)) {
     return { valid: false, errors: ['unsupported_schema'] };
   }
   const errors = [];
-  if (version === 2) {
+  if (version >= 2) {
     const ids = entry.expectedCrawlerIds;
     if (!Array.isArray(ids)
         || ids.some((id) => typeof id !== 'string' || !LEDGER_CRAWLER_ID_RE.test(id))
         || new Set(ids).size !== ids.length
         || (entry.valid === true && ids.length === 0)) {
       errors.push('invalid_expected_crawler_ids');
+    }
+  }
+  if (version === 3) {
+    const { failedCrawlerIds, expectedCrawlerIds } = entry;
+    if (!Array.isArray(failedCrawlerIds) || failedCrawlerIds.length === 0
+        || !Array.isArray(expectedCrawlerIds)
+        || failedCrawlerIds.some((id) => !expectedCrawlerIds.includes(id))
+        || new Set(failedCrawlerIds).size !== failedCrawlerIds.length) {
+      errors.push('invalid_failed_crawler_ids');
     }
   }
   if (!isCrawlerGroupId(entry.group)) errors.push('invalid_group');

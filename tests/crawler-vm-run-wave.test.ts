@@ -238,17 +238,17 @@ describe('contratto con crawler-entry.sh', () => {
 
   it('limita la memoria senza swap e monta un lavoro per gruppo', () => {
     const spec = containerSpec({ group: '07', waveId: 'crawler-wave-aaaaa', config, hostWorkDir: '/var/lib/docker/crawler-work/07' });
-    expect(spec.HostConfig).toMatchObject({ Binds: ['/var/lib/docker/crawler-work/07:/work'], Memory: 5 * 1024 ** 3, MemorySwap: 5 * 1024 ** 3, Init: true });
+    expect(spec.HostConfig).toMatchObject({ Binds: ['/var/lib/docker/crawler-work/07:/work', '/var/lib/docker/crawler-work/.prospective-throttle:/prospective-throttle'], Memory: 5 * 1024 ** 3, MemorySwap: 5 * 1024 ** 3, Init: true });
     expect(spec.Image).toBe(IMAGE);
   });
 
   it('monta la cache di CloakBrowser del disco della VM in ogni gruppo, dietro un interruttore', () => {
     const base = { group: '07', waveId: 'crawler-wave-aaaaa', hostWorkDir: '/var/lib/docker/crawler-work/07', hostCloakCache: '/var/lib/docker/cloakbrowser-cache' };
     const on = containerSpec({ ...base, config });
-    expect(on.HostConfig.Binds).toEqual(['/var/lib/docker/crawler-work/07:/work', '/var/lib/docker/cloakbrowser-cache:/root/.cloakbrowser']);
+    expect(on.HostConfig.Binds).toEqual(['/var/lib/docker/crawler-work/07:/work', '/var/lib/docker/crawler-work/.prospective-throttle:/prospective-throttle', '/var/lib/docker/cloakbrowser-cache:/root/.cloakbrowser']);
     // l'interruttore e il percorso assente riportano il comportamento di prima
-    expect(containerSpec({ ...base, config: { ...config, cloakBrowserCache: false } }).HostConfig.Binds).toEqual(['/var/lib/docker/crawler-work/07:/work']);
-    expect(containerSpec({ ...base, hostCloakCache: '', config }).HostConfig.Binds).toEqual(['/var/lib/docker/crawler-work/07:/work']);
+    expect(containerSpec({ ...base, config: { ...config, cloakBrowserCache: false } }).HostConfig.Binds).toEqual(['/var/lib/docker/crawler-work/07:/work', '/var/lib/docker/crawler-work/.prospective-throttle:/prospective-throttle']);
+    expect(containerSpec({ ...base, hostCloakCache: '', config }).HostConfig.Binds).toEqual(['/var/lib/docker/crawler-work/07:/work', '/var/lib/docker/crawler-work/.prospective-throttle:/prospective-throttle']);
     // la cache sta fuori dalla cartella che boot.sh svuota a ogni avvio
     expect('/var/lib/docker/cloakbrowser-cache'.startsWith('/var/lib/docker/crawler-work')).toBe(false);
   });
