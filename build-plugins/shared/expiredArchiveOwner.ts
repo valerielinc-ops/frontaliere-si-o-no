@@ -58,18 +58,17 @@ export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: stri
   const endsWith = (value: string, suffix: string): boolean => Boolean(suffix) && (value === suffix || value.endsWith(`-${suffix}`));
   const locations = new Set([locality, normalizeCitySlug(city), normalizeCitySlug(raw)]);
   const company = normalizeCitySlug(job.companyKey || job.company || '');
-  const beforeCompany = endsWith(leaf, company) ? leaf.slice(0, -(company.length + 1)) : '';
+  const hasCompanySuffix = endsWith(leaf, company);
+  const beforeCompany = hasCompanySuffix ? leaf.slice(0, -(company.length + 1)) : '';
   if ([...locations].some((candidate) => endsWith(leaf, candidate) || endsWith(beforeCompany, candidate))) return true;
   // Legacy employer/numeric leaves often contain no locality. A recognizable
   // but different municipality in the leaf still makes the claim unsafe.
-  return [beforeCompany, leaf].every((value) => {
-    const segments = value.split('-');
-    for (let size = 1; size <= Math.min(4, segments.length); size++) {
-      const suffix = segments.slice(-size).join(' ');
-      if (swissMunicipalityCantons(suffix, { includeOfficialLocalities: true }).length > 0) return false;
-    }
-    return true;
-  });
+  const segments = (hasCompanySuffix ? beforeCompany : leaf).split('-');
+  for (let size = 1; size <= Math.min(4, segments.length); size++) {
+    const suffix = segments.slice(-size).join(' ');
+    if (swissMunicipalityCantons(suffix, { includeOfficialLocalities: true }).length > 0) return false;
+  }
+  return true;
 }
 
 /** Check the actual locale path before either renderer can use the payload. */

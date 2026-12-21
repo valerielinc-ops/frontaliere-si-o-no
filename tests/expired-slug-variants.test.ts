@@ -126,4 +126,11 @@ describe('archived routes with legacy employer leaves', () => {
   it('keeps a legacy registry URL without a verified archive record ineligible', () => {
     expect(verifiedExpiredArchiveRoute(undefined, 'store-supervisor-employer-1', 'it')).toBe(false);
   });
+
+  it('excludes a known employer suffix from conflicting locality evidence', () => {
+    const slug = 'senior-engineer-zurich';
+    const job = { slug, title: 'Senior engineer', location: 'Basel', canton: 'BS', companyKey: 'zurich' };
+    expect(verifiedExpiredArchiveRoute(job, slug, 'it')).toBe(true);
+    expect(verifiedExpiredArchiveRoute({ ...job, companyKey: 'example' }, slug, 'it')).toBe(false);
+  });
 });
