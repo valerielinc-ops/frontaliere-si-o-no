@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sulzer",
-  "assembledAt": "2026-12-19T21:24:37.689Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-21T09:03:22.149Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "sulzer-c1a75473bb11",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "supporto-ict-sulzer-winterthur",
         "en": "ict-support-specialist-sulzer-winterthur",
-        "de": "ict-supporter-sulzer-winterthur",
+        "de": "ict-supporter-sulzer-ch",
         "fr": "soutien-aux-tic-sulzer-winterthur"
       },
       "company": "Sulzer",
@@ -35,7 +35,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/ICT-Supporter_JR105348",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:23:32.682Z",
+      "crawledAt": "2026-12-21T09:03:17.052Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -56,7 +56,7 @@
       "jobReqId": "JR105348",
       "previousSlugsByLocale": {
         "de": [
-          "ict-supporter-sulzer-ch"
+          "ict-supporter-sulzer-winterthur"
         ],
         "it": [
           "ict-supporter-sulzer-ch"
@@ -69,7 +69,8 @@
         ]
       },
       "previousSlugs": [
-        "ict-supporter-sulzer-ch"
+        "ict-supporter-sulzer-ch",
+        "ict-supporter-sulzer-winterthur"
       ],
       "firstSeenAt": "2026-10-26T21:57:24.270Z",
       "salaryMin": 79000,
@@ -88,7 +89,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:23:32.682Z",
+      "validThrough": "2027-01-24T09:03:17.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +123,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Portfolio-Strategy---Transformation-Lead_JR105742",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:23:31.912Z",
+      "crawledAt": "2026-12-21T09:03:15.479Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -172,7 +173,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:23:31.912Z",
+      "validThrough": "2027-02-15T09:03:15.479Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +207,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Global-Licensing-Dir-Sustainable-Fuels_JR105716-1",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:22:29.131Z",
+      "crawledAt": "2026-12-21T09:02:12.928Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -256,7 +257,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:22:29.131Z",
+      "validThrough": "2027-02-22T09:02:12.928Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -291,7 +292,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Development-Engineer-Mechanical-Integrity---Structural-Simulation_JR105988",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:22:28.423Z",
+      "crawledAt": "2026-12-21T09:02:12.301Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -366,7 +367,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:22:28.423Z",
+      "validThrough": "2027-03-11T09:02:12.301Z",
       "validThroughSource": "last-observed-window"
     }
   ]
