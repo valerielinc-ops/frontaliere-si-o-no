@@ -74,6 +74,23 @@ export function seedCuratedTenants(registry) {
   }
 }
 
+export async function probeCuratedCandidates(registry, { onlyPlatform, maxPlatforms, maxProbe, probe }) {
+  const results = new Map();
+  for (const [domain, host] of [['breezy.hr', 'microhabitat.breezy.hr'], ['softgarden.io', 'lifefitness.softgarden.io']]) {
+    const platform = registry.platforms[domain];
+    if ((onlyPlatform && registrableDomain(onlyPlatform) !== domain) || platform?.status !== 'candidate'
+      || results.size >= maxPlatforms || results.size >= maxProbe) continue;
+    try {
+      const result = await probe(host);
+      results.set(domain, result);
+      if (result?.live && result.vacancyCount > 0) platform.status = 'confirmed';
+    } catch {
+      results.set(domain, null);
+    }
+  }
+  return results;
+}
+
 /**
  * @param {string} [file]
  * @returns {{ version: number, updatedAt: string|null, platforms: Record<string, Platform> }}

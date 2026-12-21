@@ -15,9 +15,33 @@ import { registrableDomain, tenantLabel, sameOrg, normalizeHost, safeDecodePath,
 import { clearPoliteFetchStateForTests, parseRobots, robotsAllows } from '../scripts/lib/prospector/polite-fetch.mjs';
 import {
   loadRegistry, observePlatform, isPlatformEligible, enumerablePlatforms, enumerablePathTenantPlatforms,
-  sharedHostPlatforms, listingPathHints, recordExpansionAttempt, recordExpansionResult, seedCuratedTenants,
+  sharedHostPlatforms, listingPathHints, recordExpansionAttempt, recordExpansionResult, seedCuratedTenants, probeCuratedCandidates,
 } from '../scripts/lib/prospector/platform-registry.mjs';
 import { resolveDetailOrListingSwissGeography } from '../scripts/lib/prospector/location-evidence.mjs';
+
+it('probes both curated candidates from an empty registry within budget', async () => {
+  const registry = { version: 1, updatedAt: null, platforms: {} };
+  seedCuratedTenants(registry);
+  const probe = vi.fn(async (host) => ({ host, live: true, vacancyCount: 1 }));
+  const results = await probeCuratedCandidates(registry, { onlyPlatform: '', maxPlatforms: 3, maxProbe: 250, probe });
+  expect(probe).toHaveBeenCalledTimes(2);
+  expect(enumerablePlatforms(registry).map((platform) => platform.domain)).toEqual(['breezy.hr', 'softgarden.io']);
+  expect([...results.values()].map((result) => result.host)).toEqual(['microhabitat.breezy.hr', 'lifefitness.softgarden.io']);
+  seedCuratedTenants(registry);
+  await probeCuratedCandidates(registry, { onlyPlatform: '', maxPlatforms: 3, maxProbe: 250, probe });
+  expect(probe).toHaveBeenCalledTimes(2);
+});
+
+it('retains an inconclusive seed and respects target and probe budget', async () => {
+  const registry = { version: 1, updatedAt: null, platforms: {} };
+  seedCuratedTenants(registry);
+  const probe = vi.fn(async (host) => ({ host, live: false, vacancyCount: 0 }));
+  await probeCuratedCandidates(registry, { onlyPlatform: 'softgarden.io', maxPlatforms: 3, maxProbe: 1, probe });
+  expect(probe).toHaveBeenCalledOnce();
+  expect(probe).toHaveBeenCalledWith('lifefitness.softgarden.io');
+  expect(registry.platforms['softgarden.io'].status).toBe('candidate');
+  expect(registry.platforms['breezy.hr'].status).toBe('candidate');
+});
 
 it('seeds curated ATS tenants idempotently without changing learned evidence', () => {
   const registry = { version: 1, updatedAt: null, platforms: {

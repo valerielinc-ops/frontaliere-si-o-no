@@ -32,6 +32,7 @@ import {
   recordExpansionAttempt,
   recordExpansionResult,
   seedCuratedTenants,
+  probeCuratedCandidates,
 } from './lib/prospector/platform-registry.mjs';
 import { loadCandidates, saveCandidates, upsertCandidate, setStatus, statusCounts, startLedgerPhase, finishLedgerPhase } from './lib/prospector/candidate-store.mjs';
 import { enumerateTenants, probeTenant } from './lib/prospector/tenant-enum.mjs';
@@ -66,17 +67,9 @@ const applicationTenants = new Set(Object.values(store.candidates)
 
 // Probe the curated candidate once and reuse its result in this pass. Normal
 // enumeration takes over in subsequent passes after a positive observation.
-const breezy = registry.platforms['breezy.hr'];
-let breezyProbe = null;
-if ((!onlyPlatform || onlyPlatform === 'breezy.hr') && maxPlatforms > 0 && maxProbe > 0
-  && breezy?.status === 'candidate') {
-  try {
-    breezyProbe = await probeTenant('microhabitat.breezy.hr');
-    if (breezyProbe.live && breezyProbe.vacancyCount > 0) breezy.status = 'confirmed';
-  } catch (error) {
-    console.warn(`Breezy seed probe unavailable: ${String(error?.message || error).slice(0, 100)}`);
-  }
-}
+const curatedProbes = await probeCuratedCandidates(registry, {
+  onlyPlatform, maxPlatforms, maxProbe, probe: probeTenant,
+});
 
 const targets = onlyPlatform
   ? [registry.platforms[registrableDomain(onlyPlatform)]].filter(Boolean)
@@ -117,8 +110,9 @@ for (const platform of targets) {
   recordExpansionAttempt(platform, expansionAt);
   let res;
   try {
-    res = platform === breezy && breezyProbe?.live ? {
-      discovered: [breezyProbe.host], live: [breezyProbe],
+    const curated = curatedProbes.get(platform.domain);
+    res = curated?.live && curated.vacancyCount > 0 ? {
+      discovered: [curated.host], live: [curated],
       byMethod: { curated: 1 }, outcome: 'complete',
     } : await enumerateTenants(platform, {
       nameSeeds: seeds,
