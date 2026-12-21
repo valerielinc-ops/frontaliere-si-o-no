@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import {
   existsSync,
   mkdirSync,
@@ -1035,6 +1036,21 @@ describe('issue #6759 reconciliation', () => {
       [retiredExpiredFile, JSON.stringify([retiredArchive])],
     ]);
     for (const [file, bytes] of targets) writeFileSync(file, bytes);
+    const activeMutations: Array<{ operation: 'write' | 'delete'; file: string }> = [];
+    const originalRenameSync = fs.renameSync;
+    const originalRmSync = fs.rmSync;
+    const renameSpy = vi.spyOn(fs, 'renameSync').mockImplementation((source, destination) => {
+      if (String(destination) === canonicalActiveFile) {
+        activeMutations.push({ operation: 'write', file: String(destination) });
+      }
+      return originalRenameSync(source, destination);
+    });
+    const removeSpy = vi.spyOn(fs, 'rmSync').mockImplementation((file, options) => {
+      if (String(file) === retiredActiveFile) {
+        activeMutations.push({ operation: 'delete', file: String(file) });
+      }
+      return originalRmSync(file, options);
+    });
 
     try {
       const aliasClaims = [ambiguousCookingArchive, ambiguousInformaticsArchive]
@@ -1048,6 +1064,10 @@ describe('issue #6759 reconciliation', () => {
       expect(() => run({ apply: true, slicesDir: activeDir, expiredSlicesDir: expiredDir }))
         .toThrow(`solothurner-spitaeler->soh-solothurner-spitaeler archive merge: route unresolved:${JSON.stringify(['it', fixtureOnlySentinel])} is owned by more than one job`);
 
+      expect(activeMutations).toEqual([
+        { operation: 'write', file: canonicalActiveFile },
+        { operation: 'delete', file: retiredActiveFile },
+      ]);
       for (const [file, bytes] of targets) expect(readFileSync(file, 'utf8')).toBe(bytes);
       const restoredActiveOwner = JSON.parse(readFileSync(canonicalActiveFile, 'utf8'))[0];
       const expectedOwnerRoute = jobDetailOwnershipRouteClaimsFor(canonicalActive, { expired: false })
@@ -1057,6 +1077,8 @@ describe('issue #6759 reconciliation', () => {
       expect(expectedOwnerRoute).toMatchObject({ resolved: true });
       expect(restoredOwnerRoute).toEqual(expectedOwnerRoute);
     } finally {
+      renameSpy.mockRestore();
+      removeSpy.mockRestore();
       rmSync(root, { recursive: true, force: true });
     }
   });
