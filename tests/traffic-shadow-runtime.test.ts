@@ -71,19 +71,23 @@ describe('V5 shadow dispatch and quota', () => {
   });
 
   it.each([
-    { enabled: false, tileCap: 10, input: false },
-    { enabled: true, tileCap: 0, input: false },
-    { enabled: true, tileCap: 10, input: true },
-  ])('dispatches a shadow slot only on active measured budget %j', async ({ enabled, tileCap, input }) => {
+    { enabled: false, tileCap: 10, delayMs: 5_000, shadowInput: false },
+    { enabled: true, tileCap: 0, delayMs: 5_000, shadowInput: false },
+    { enabled: true, tileCap: 10, delayMs: 5_000, shadowInput: true },
+    { enabled: true, tileCap: 10, delayMs: 21 * 60_000, shadowInput: false },
+  ])('dispatches the ordinary slot and gates shadow by budget and age %j', async ({ enabled, tileCap, delayMs, shadowInput }) => {
     const fetchImpl = vi.fn(async (_url: string, _init: RequestInit) => new Response(null, { status: 204 }));
     await dispatchTrafficScheduler({
-      scheduledAt: slot, now: () => slotAt + 5_000,
+      scheduledAt: slot, now: () => slotAt + delayMs,
       getRepoConfigImpl: async () => ({ pat: 'fixture', owner: 'example', repo: 'fixture' }),
       readShadowConfig: async () => ({ enabled, tileCap }), fetchImpl,
     });
     expect(JSON.parse(String(fetchImpl.mock.calls[0][1].body))).toEqual({
       ref: 'main',
-      ...(input ? { inputs: { shadow_slot_utc: slot } } : {}),
+      inputs: {
+        collection_slot_utc: slot,
+        ...(shadowInput ? { shadow_slot_utc: slot } : {}),
+      },
     });
   });
 

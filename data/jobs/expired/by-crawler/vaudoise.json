@@ -3821,15 +3821,13 @@
       "it": "trainee-3-1-main-division-products-abbonamento-vaudoise-assurances-lausanne",
       "en": "trainee-3-1-main-division-products-subscription-vaudoise-assurances-lausanne",
       "de": "trainee-3-1-hauptabteilung-produkte-abonnement-vaudoise-assurances-lausanne",
-      "fr": "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch"
+      "fr": "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch-6c8776e9"
     },
     "sector": "Assicurazioni",
     "expiredAt": "2026-11-10T09:24:12.329Z",
-    "previousSlugs": [
-      "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch-6c8776e9",
         "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch"
       ],
       "en": [
@@ -3837,6 +3835,9 @@
       ],
       "de": [
         "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch"
+      ],
+      "fr": [
+        "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch-6c8776e9"
       ]
     },
     "postalCode": "1003",
@@ -3862,15 +3863,21 @@
     "canton": "VD",
     "previousSlugCantonByLocale": {
       "it": {
-        "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch": "VD"
+        "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch-6c8776e9": "VD"
       },
       "en": {
         "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch": "VD"
       },
       "de": {
         "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch": "VD"
+      },
+      "fr": {
+        "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch-6c8776e9": "VD"
       }
-    }
+    },
+    "previousSlugs": [
+      "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch"
+    ]
   },
   {
     "slug": "treno-3-1-contabilita-vaudoise-assurances-lausanne",

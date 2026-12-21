@@ -15,7 +15,7 @@
  */
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { politeFetch } from './polite-fetch.mjs';
-import { registrableDomain } from './registrable.mjs';
+import { parseDiscoveryWebsite, registrableDomain } from './registrable.mjs';
 import { decodeEntities } from './entities.mjs';
 import { jsonLdBlocks, textOf } from './extract.mjs';
 import { readAttr, scanMarkupStartTags } from '../html-attr.mjs';
@@ -636,8 +636,72 @@ async function resolveViaGooglePlaces(employer, minScore, budget, google, http) 
 }
 
 /**
- * @param {{ name: string, city?: string, zip?: string, domainHints?: string[], applyDomainHints?: string[] }} employer
- * @param {{ minScore?: number, lookupImpl?: typeof dnsLookup, googlePlaces?: { apiKey?: string, budget?: { reserve?: () => boolean, stop?: (status: number) => void, reason?: () => string, }, fetchJson?: Function, fetchImpl?: typeof fetch, knownDomainOwners?: Map<string, Set<string>> } }} [opts]
+ * Open the optional prepared index for a single resolver batch. Overture
+ * supplies a candidate only: verifyOwnership merges names and addresses from
+ * unrelated page entities, so it cannot attest the employer's local seat.
+ */
+export async function withOvertureObservation(path, run) {
+  if (!path) return { result: await run(undefined), metrics: null };
+
+  const metrics = {
+    state: 'index_unavailable', proposed: 0, confirmed: 0,
+    missing_identity: 0, no_match: 0, ambiguous: 0, saturated: 0,
+    incompatible_domain: 0, query_error: 0,
+    without_category: { no_match: 0, single: 0, ambiguous: 0, saturated: 0, query_error: 0 },
+  };
+  let index;
+  try {
+    const { openOvertureIndex } = await import('./sources/overture-index.mjs');
+    index = openOvertureIndex(path);
+  } catch {
+    return { result: await run(undefined), metrics };
+  }
+
+  metrics.state = 'ready';
+  const generation = /^\d{1,30}$/u.test(index.source.generation) ? index.source.generation : null;
+  const observe = ({ name, city, zip, country, category }) => {
+    const postcode = typeof zip === 'string' ? zip.trim() : '';
+    const postalFormat = country === 'CH' ? /^\d{4}$/u : /^\d{5}$/u;
+    if (!['CH', 'IT'].includes(country) || ![name, city].every(value => typeof value === 'string' && value.trim())
+      || !postalFormat.test(postcode) || (category != null && typeof category !== 'string')) {
+      metrics.missing_identity++;
+      return;
+    }
+    const categoryKey = category?.trim() ?? '';
+    // Without an attested category, count cardinality only. This branch
+    // consumes no domain and cannot contribute to proposals or attribution.
+    const counts = categoryKey ? metrics : metrics.without_category;
+    let rows;
+    try {
+      rows = index.findByIdentity({ name, locality: city, postcode, country, category: categoryKey });
+    } catch {
+      counts.query_error++;
+      return;
+    }
+    if (rows.length >= 21) counts.saturated++;
+    else if (rows.length > 1) counts.ambiguous++;
+    else if (!rows.length) counts.no_match++;
+    else if (!categoryKey) metrics.without_category.single++;
+    else {
+      const { domain } = rows[0];
+      const hint = parseDiscoveryWebsite(domain);
+      if (!hint || hint.domain !== domain || NON_PLATFORM_HOSTS.has(domain) || SHARED_OR_AGENCY_DOMAINS.has(domain)) {
+        metrics.incompatible_domain++;
+      } else {
+        metrics.proposed++;
+      }
+    }
+  };
+  try {
+    return { result: await run(observe), metrics: { ...metrics, generation } };
+  } finally {
+    index.close();
+  }
+}
+
+/**
+ * @param {{ name: string, city?: string, zip?: string, country?: string, category?: string, domainHints?: string[], applyDomainHints?: string[] }} employer
+ * @param {{ minScore?: number, observeOverture?: (employer: { name: string, city?: string, zip?: string, country?: string, category?: string }) => void, lookupImpl?: typeof dnsLookup, googlePlaces?: { apiKey?: string, budget?: { reserve?: () => boolean, stop?: (status: number) => void, reason?: () => string, }, fetchJson?: Function, fetchImpl?: typeof fetch, knownDomainOwners?: Map<string, Set<string>> } }} [opts]
  * @returns {Promise<{ domain: string|null, score: number, evidence: string[], tried: number, retryable: boolean, failureStatuses: number[], dnsAbsent: number, source?: string|null, placeId?: string, googlePlaces?: object }>}
  */
 export async function resolveDomain(employer, opts = {}) {
@@ -708,6 +772,8 @@ export async function resolveDomain(employer, opts = {}) {
   // domains, and the DNS-filtered generator above remain useful when the
   // Places allocation is exhausted or the key is unavailable.
   if (best.score >= minScore) return { ...best, triedHints };
+
+  opts.observeOverture?.(employer);
 
   if (opts.googlePlaces) {
     const google = await resolveViaGooglePlaces(employer, minScore, opts.googlePlaces.budget, opts.googlePlaces, budget);

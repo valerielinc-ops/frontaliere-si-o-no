@@ -5,14 +5,16 @@ import { join } from 'node:path';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import {
   FULL_MAX_METADATA_BYTES, FULL_MAX_RANGE_REQUESTS, FULL_MAX_REQUESTS, FULL_MAX_SHARDS, FULL_MIN_REQUEST_INTERVAL_MS,
+  LOCATOR_CRAWL, LOCATOR_EXPECTED_BYTES, LOCATOR_MAX_BYTES, LOCATOR_SHARDS,
   MAX_CATALOG_MANIFEST_BYTES, MAX_DATA_RANGE_BYTES, MAX_PARQUET_REQUESTS, MAX_SHARDS_PER_CRAWL,
   MAX_TOTAL_METADATA_BYTES, PROJECTED_COLUMNS, readParquetMetadata, registryCoverage, runFullMetadata, selectCommonCrawlShards, summarizeRowGroups,
 } from './lib/prospector/sources/commoncrawl-ats.mjs';
 
 const TIMEOUT_MS = 120_000;
 const FULL_TIMEOUT_MS = 25 * 60_000;
+const LOCATOR_TIMEOUT_MS = 12 * 60_000;
 
-async function inspectFooter(file, signal, providers) {
+async function inspectFooter(file, signal, providers, locate) {
   const path = "'" + file.replaceAll("'", "''") + "'";
   const projected = PROJECTED_COLUMNS.map(column => "'" + column + "'").join(", ");
   const sql = `
@@ -61,29 +63,50 @@ async function inspectFooter(file, signal, providers) {
   if (!Array.isArray(rows) || rows.length !== 1 || !Array.isArray(rows[0]?.schema)) {
     throw new Error('Risultato metadati DuckDB incompatibile');
   }
-  return summarizeRowGroups(rows[0].schema, rows[0].groups, providers);
+  return summarizeRowGroups(rows[0].schema, rows[0].groups, providers, locate);
 }
 
 async function main() {
   const mode = process.argv[2];
-  if (process.argv.length !== 3 || !['--dry-run', '--full-metadata'].includes(mode)) {
-    throw new Error('Uso: node scripts/prospect-refresh-commoncrawl-ats.mjs --dry-run|--full-metadata');
+  if (process.argv.length !== 3 || !['--dry-run', '--full-metadata', '--locator'].includes(mode)) {
+    throw new Error('Uso: node scripts/prospect-refresh-commoncrawl-ats.mjs --dry-run|--full-metadata|--locator');
   }
   const full = mode === '--full-metadata';
+  const locator = mode === '--locator';
   const started = performance.now();
-  const signal = AbortSignal.timeout(full ? FULL_TIMEOUT_MS : TIMEOUT_MS);
+  const signal = AbortSignal.timeout(locator ? LOCATOR_TIMEOUT_MS : full ? FULL_TIMEOUT_MS : TIMEOUT_MS);
   const registryPath = new URL('../data/prospector/platforms.json', import.meta.url);
   const registry = JSON.parse(await readFile(registryPath, { signal, encoding: 'utf8' }));
-  const providers = registryCoverage(registry);
-  if (!providers.some(provider => provider.intervals.length > 0)) throw new Error('Registro senza piattaforme misurabili');
+  const coverage = registryCoverage(registry);
+  const providers = locator ? coverage.filter(({ domain }) => Object.hasOwn(LOCATOR_EXPECTED_BYTES, domain)) : coverage;
+  const measurable = providers.filter(provider => provider.intervals.length > 0);
+  if (!measurable.length || (locator && measurable.length !== Object.keys(LOCATOR_EXPECTED_BYTES).length)) {
+    throw new Error('Registro senza piattaforme misurabili per il modo richiesto');
+  }
   const directory = await mkdtemp(join(tmpdir(), 'prospector-commoncrawl-ats-'));
   try {
     const footer = join(directory, 'footer.parquet');
     async function inspect(bytes) {
       // The temporary file contains the magic header and footer, with no data pages.
       await writeFile(footer, bytes, { signal });
-      return inspectFooter(footer, signal, providers);
+      return inspectFooter(footer, signal, providers, locator);
     }
+    if (locator) {
+      const result = await runFullMetadata({ signal, inspect, locator });
+      const matchesReference = Object.values(result.locatorsByProvider)
+        .every(provider => provider.comparison === 'matches-reference');
+      console.log(JSON.stringify({
+        mode: 'locator', ...result, crawl: LOCATOR_CRAWL, matchesReference,
+        durationMs: Math.round(performance.now() - started), projectedColumns: PROJECTED_COLUMNS,
+        scope: 'footer estimates only; locator does not prove ATS paths, tenants or jobs',
+        caps: { shards: LOCATOR_SHARDS, rangeRequests: LOCATOR_SHARDS * 3, totalRequests: LOCATOR_SHARDS * 3 + 1,
+          totalMetadataBytes: LOCATOR_MAX_BYTES, dataRangeBytes: MAX_DATA_RANGE_BYTES,
+          durationMs: LOCATOR_TIMEOUT_MS, minRequestIntervalMs: FULL_MIN_REQUEST_INTERVAL_MS },
+      }));
+      if (!matchesReference) process.exitCode = 1;
+      return;
+    }
+
     if (full) {
       const result = await runFullMetadata({ signal, inspect });
       console.log(JSON.stringify({

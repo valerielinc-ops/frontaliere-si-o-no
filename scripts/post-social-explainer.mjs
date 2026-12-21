@@ -47,6 +47,27 @@ export const KIT_DIR = path.join(ROOT, 'scripts', 'social-video');
 const USER_AGENT = 'frontaliereticino-social-explainer/1.0 (+https://frontaliereticino.ch)';
 const WORKFLOW_NAME = 'Social Explainer Video';
 
+// Preserve GA4's ordering exactly when the experiment is disabled.
+export function rankSocialTopics(candidates, topics, configuredWeight) {
+  const weight = Number(configuredWeight);
+  if (!Number.isFinite(weight) || weight <= 0 || !Array.isArray(topics) || !topics.length) return candidates;
+  const tokens = (text) => new Set(String(text ?? '').toLocaleLowerCase('it')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]{4,}/g) ?? []);
+  const signals = topics.map((topic) => ({
+    words: tokens(topic.argomento),
+    performance: Math.max(0, Math.min(100, Number(topic.punteggioPerformance) || 0)) / 100,
+  }));
+  const maxViews = Math.max(...candidates.map((candidate) => candidate.views), 1);
+  return candidates.map((candidate, index) => {
+    const words = tokens(`${candidate.title} ${candidate.slug.replace(/-/g, ' ')}`);
+    const social = Math.max(0, ...signals.map(({ words: topicWords, performance }) => {
+      const overlap = [...topicWords].filter((word) => words.has(word)).length;
+      return topicWords.size ? (overlap / topicWords.size) * performance : 0;
+    }));
+    return { candidate, index, score: candidate.views / maxViews + Math.min(weight, 1) * social };
+  }).sort((a, b) => b.score - a.score || a.index - b.index).map(({ candidate }) => candidate);
+}
+
 /** Parse `--flag` and `--flag=value`. */
 export function parseArgs(argv) {
   const get = (name) => argv.find((a) => a.startsWith(`--${name}=`))?.split('=').slice(1).join('=') ?? null;
@@ -203,7 +224,17 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
       prompt: loadArticlePrompt(),
       candidates: async (reportDay) => {
         const report = await rows(reportDay);
-        return report ? rankCandidates(report).articles : [];
+        if (!report) return [];
+        const candidates = rankCandidates(report).articles;
+        const weight = Number(env.SOCIAL_TOPIC_FEED_WEIGHT);
+        if (!Number.isFinite(weight) || weight <= 0) return candidates;
+        try {
+          const topics = JSON.parse(readFileSync(path.join(root, 'data/social-reference-topics/feed.json'), 'utf8'));
+          return rankSocialTopics(candidates, topics, weight);
+        } catch {
+          log('Feed argomenti social non disponibile, conservato ordine GA4');
+          return candidates;
+        }
       },
       fetchSource: fetchArticleSource,
       superseded: (todayIso) => readSupersededArticles(supersededFile, todayIso, log).map(([slug]) => slug),

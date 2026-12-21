@@ -1,16 +1,16 @@
 {
   "key": "casale",
   "label": "Casale SA",
-  "generatedAt": "2026-12-21T10:04:08.539Z",
+  "generatedAt": "2026-12-21T23:00:02.444Z",
   "total": 2,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 44736,
-  "avgDurationMs": 44736,
+  "durationMs": 89868,
+  "avgDurationMs": 89868,
   "durationHistory": [
-    44736
+    89868
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -45,10 +45,10 @@
         "location": "Lugano"
       },
       "firstSeenAt": "2026-11-11T21:15:11.220Z",
-      "crawledAt": "2026-12-21T10:04:08.111Z",
+      "crawledAt": "2026-12-21T23:00:01.688Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T10:04:08.111Z",
+      "validThrough": "2027-02-09T23:00:01.688Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -91,10 +91,10 @@
         "location": "Lugano"
       },
       "firstSeenAt": "2026-10-09T09:16:20.980Z",
-      "crawledAt": "2026-12-21T10:04:08.111Z",
+      "crawledAt": "2026-12-21T23:00:01.688Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T10:04:08.111Z",
+      "validThrough": "2027-01-20T23:00:01.688Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 79500,
       "salaryMax": 120500,
@@ -109,5 +109,5 @@
       }
     }
   ],
-  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
+  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
 }

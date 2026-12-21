@@ -56,7 +56,8 @@ describe('traffic scheduler Cloud dispatch', () => {
   it('dispatches the existing workflow on a due slot', async () => {
     const fetchImpl = vi.fn(async () => new Response(null, { status: 204 }));
     const result = await dispatchTrafficScheduler({
-      scheduledAt: '2026-09-22T14:00:00Z',
+      scheduledAt: nominalSlot,
+      now: () => nominalTime + 21 * 60_000,
       fetchImpl,
       getRepoConfigImpl: async () => ({ pat: 'test-token', owner: 'owner', repo: 'repo' }),
     });
@@ -66,7 +67,7 @@ describe('traffic scheduler Cloud dispatch', () => {
       `https://api.github.com/repos/owner/repo/actions/workflows/${TRAFFIC_SCHEDULER_WORKFLOW}/dispatches`,
       expect.objectContaining({
         method: 'POST',
-        body: JSON.stringify({ ref: 'main' }),
+        body: JSON.stringify({ ref: 'main', inputs: { collection_slot_utc: nominalSlot.toISOString() } }),
         signal: expect.any(AbortSignal),
       }),
     );
@@ -76,7 +77,7 @@ describe('traffic scheduler Cloud dispatch', () => {
     { input: 'Date', scheduledAt: nominalSlot },
     { input: 'epoch', scheduledAt: nominalTime },
     { input: 'ISO with seconds', scheduledAt: new Date(nominalTime + 12_345).toISOString() },
-  ])('uses the same canonical nominal shadow slot for $input', async ({ scheduledAt }) => {
+  ])('uses the same canonical nominal slot for collection and shadow for $input', async ({ scheduledAt }) => {
     const fetchImpl = vi.fn(async (_url: string, _init: RequestInit) => new Response(null, { status: 204 }));
     const readShadowConfig = vi.fn(async () => ({ enabled: true, tileCap: 10 }));
 
@@ -88,7 +89,11 @@ describe('traffic scheduler Cloud dispatch', () => {
 
     expect(readShadowConfig).toHaveBeenCalledTimes(1);
     expect(JSON.parse(String(fetchImpl.mock.calls[0][1].body))).toEqual({
-      ref: 'main', inputs: { shadow_slot_utc: nominalSlot.toISOString() },
+      ref: 'main',
+      inputs: {
+        collection_slot_utc: nominalSlot.toISOString(),
+        shadow_slot_utc: nominalSlot.toISOString(),
+      },
     });
   });
 
@@ -96,8 +101,7 @@ describe('traffic scheduler Cloud dispatch', () => {
     { reason: 'missing event time', scheduledAt: undefined, current: nominalTime },
     { reason: 'future slot', scheduledAt: nominalSlot, current: nominalTime - 1 },
     { reason: 'future event within the nominal minute', scheduledAt: nominalTime + 1_000, current: nominalTime },
-    { reason: 'expired nominal slot', scheduledAt: nominalTime + 10_000, current: nominalTime + 20 * 60_000 },
-  ])('dispatches only the public collector for $reason', async ({ scheduledAt, current }) => {
+  ])('dispatches without slot inputs for $reason', async ({ scheduledAt, current }) => {
     const fetchImpl = vi.fn(async (_url: string, _init: RequestInit) => new Response(null, { status: 204 }));
     const readShadowConfig = vi.fn(async () => ({ enabled: true, tileCap: 10 }));
 
@@ -109,6 +113,28 @@ describe('traffic scheduler Cloud dispatch', () => {
 
     expect(readShadowConfig).not.toHaveBeenCalled();
     expect(JSON.parse(String(fetchImpl.mock.calls[0][1].body))).toEqual({ ref: 'main' });
+  });
+
+  it.each([
+    { reason: 'shadow disabled', current: nominalTime + 15_000, shadow: { enabled: false, tileCap: 10 }, reads: 1 },
+    { reason: 'shadow quota zero', current: nominalTime + 15_000, shadow: { enabled: true, tileCap: 0 }, reads: 1 },
+    { reason: 'shadow window expired', current: nominalTime + 21 * 60_000, shadow: { enabled: true, tileCap: 10 }, reads: 0 },
+  ])('still supplies the ordinary slot when $reason', async ({ current, shadow, reads }) => {
+    const fetchImpl = vi.fn(async (_url: string, _init: RequestInit) => new Response(null, { status: 204 }));
+    const readShadowConfig = vi.fn(async () => shadow);
+
+    await dispatchTrafficScheduler({
+      scheduledAt: nominalTime + 12_345,
+      now: () => current,
+      fetchImpl, readShadowConfig,
+      getRepoConfigImpl: async () => ({ pat: 'test-token', owner: 'owner', repo: 'repo' }),
+    });
+
+    expect(readShadowConfig).toHaveBeenCalledTimes(reads);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(String(fetchImpl.mock.calls[0][1].body))).toEqual({
+      ref: 'main', inputs: { collection_slot_utc: nominalSlot.toISOString() },
+    });
   });
 
   it('does not read credentials or dispatch outside a collection slot', async () => {

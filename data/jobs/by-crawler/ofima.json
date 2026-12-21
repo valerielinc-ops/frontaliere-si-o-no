@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ofima",
-  "assembledAt": "2026-12-20T11:09:15.884Z",
-  "runId": "179775762529962627",
+  "assembledAt": "2026-12-21T23:02:59.226Z",
+  "runId": "179788682629964780",
   "jobs": [
     {
       "id": "ofima-4cc481430dd96dc3",
@@ -38,11 +38,23 @@
       "applyUrl": "https://www.ofima.ch/wp-content/uploads/2026/12/meccatronico-IF-ccif2026-siti-e-linkedin-2.pdf",
       "source": "ofima-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:14:09.542Z",
+      "crawledAt": "2026-12-21T23:02:53.222Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:14:09.542Z",
+      "validThrough": "2027-03-20T23:02:53.222Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno"
+        ],
+        "de": [
+          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno"
+        ],
+        "fr": [
+          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T09:14:09.542Z",
       "category": "engineering",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -63,19 +75,7 @@
       "addressLocality": "Locarno",
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:14:09.542Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno"
-        ],
-        "de": [
-          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno"
-        ],
-        "fr": [
-          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno"
-        ]
-      }
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ofima-bcd118d5a5f99069",
@@ -112,11 +112,26 @@
       "applyUrl": "https://www.ofima.ch/wp-content/uploads/2026/12/ing.-meccanico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofima-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:13:59.506Z",
+      "crawledAt": "2026-12-21T23:02:43.389Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:13:59.506Z",
+      "validThrough": "2027-03-20T23:02:43.389Z",
+      "previousSlugs": [
+        "ingegnere-meccanico-ofima-locarno"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "ingegnere-meccanico-ofima-locarno"
+        ],
+        "de": [
+          "ingegnere-meccanico-ofima-locarno"
+        ],
+        "fr": [
+          "ingegnere-meccanico-ofima-locarno"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T09:13:59.506Z",
       "category": "engineering",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -137,22 +152,7 @@
       "addressLocality": "Locarno",
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:13:59.506Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "ingegnere-meccanico-ofima-locarno"
-        ],
-        "de": [
-          "ingegnere-meccanico-ofima-locarno"
-        ],
-        "fr": [
-          "ingegnere-meccanico-ofima-locarno"
-        ]
-      },
-      "previousSlugs": [
-        "ingegnere-meccanico-ofima-locarno"
-      ]
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ofima-94a1df066c16583d",
@@ -189,11 +189,26 @@
       "applyUrl": "https://www.ofima.ch/wp-content/uploads/2026/12/ing.-elettrotecnico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofima-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:13:51.320Z",
+      "crawledAt": "2026-12-21T23:02:33.439Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:13:51.320Z",
+      "validThrough": "2027-03-20T23:02:33.439Z",
+      "previousSlugs": [
+        "ingegnere-elettrotecnico-ofima-locarno"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "ingegnere-elettrotecnico-ofima-locarno"
+        ],
+        "de": [
+          "ingegnere-elettrotecnico-ofima-locarno"
+        ],
+        "fr": [
+          "ingegnere-elettrotecnico-ofima-locarno"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T09:13:51.320Z",
       "category": "engineering",
       "experienceLevel": "mid",
       "salaryMin": 58000,
@@ -215,22 +230,7 @@
       "addressLocality": "Locarno",
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:13:51.320Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "ingegnere-elettrotecnico-ofima-locarno"
-        ],
-        "de": [
-          "ingegnere-elettrotecnico-ofima-locarno"
-        ],
-        "fr": [
-          "ingegnere-elettrotecnico-ofima-locarno"
-        ]
-      },
-      "previousSlugs": [
-        "ingegnere-elettrotecnico-ofima-locarno"
-      ]
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
