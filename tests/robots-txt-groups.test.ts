@@ -42,6 +42,9 @@ const MUST_ALLOW = [
   '/llms-full.txt',
   '/llms-index.txt',
   '/.well-known/llms.txt',
+  // The agent search endpoint takes `?q=`: its Allow must outrank `/*?q=*`.
+  '/.well-known/search',
+  '/.well-known/search?q=permesso+G',
   '/data/fuel-prices.json',
   '/data/health-premiums.json',
   '/data/jobs-stats.json',
@@ -152,5 +155,10 @@ describe('public/robots.txt group semantics (RFC 9309)', () => {
     expect(raw).toMatch(/^Sitemap: https:\/\/frontaliereticino\.ch\/sitemap\.xml$/m);
     expect(raw).toMatch(/^Sitemap: https:\/\/frontaliereticino\.ch\/sitemap-news\.xml$/m);
     expect(raw).toMatch(/^Sitemap: https:\/\/frontaliereticino\.ch\/sitemap-cantons\.xml$/m);
+  });
+
+  it('declares the corpus article sitemaps the live sitemap.xml index does not carry', () => {
+    expect(raw).toMatch(/^Sitemap: https:\/\/frontaliereticino\.ch\/sitemap-blog\.xml$/m);
+    expect(raw).toMatch(/^Sitemap: https:\/\/frontaliereticino\.ch\/sitemap-blog-ch\.xml$/m);
   });
 });
