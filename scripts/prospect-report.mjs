@@ -12,7 +12,7 @@
  *   node scripts/prospect-report.mjs --markdown   # for a workflow summary
  */
 import fs from 'node:fs';
-import { loadCandidates, statusCounts, traceQueueReason } from './lib/prospector/candidate-store.mjs';
+import { loadCandidates, statusCounts, summarizeTraceQueue } from './lib/prospector/candidate-store.mjs';
 import { loadRegistry, enumerablePlatforms, sharedHostPlatforms } from './lib/prospector/platform-registry.mjs';
 import { loadCoverage } from './lib/prospector/coverage.mjs';
 import { CANTONS, VALIDATION_PATH, LEDGER_PATH } from './lib/prospector/config.mjs';
@@ -58,11 +58,10 @@ for (const status of ['new', 'traced', 'synthesized', 'validated', 'promoting', 
 const traceLimit = process.env.TRACE_LIMIT || '1000';
 const promoteLimit = process.env.PROMOTE_MAX || '15 (default)';
 out.push(row('capacità TRACE / sintesi / validazione / promozione', `${traceLimit} / 120 / 60 / ${promoteLimit}`));
-const newReasons = { maiTentato: 0, inCoda: 0, cooldown: 0, esaurito: 0 };
-for (const candidate of all.filter((item) => item.status === 'new')) {
-  newReasons[traceQueueReason(candidate)]++;
-}
-out.push(row('mai tentati / in coda / cooldown / esauriti', Object.values(newReasons).join(' / ')));
+const traceQueue = summarizeTraceQueue(all);
+out.push(row('mai tentati / in coda / cooldown / esauriti', Object.values(traceQueue.retry).join(' / ')));
+out.push(row('esclusi da TRACE per rumore di discovery', traceQueue.excluded));
+out.push(row('esclusi per ragione', JSON.stringify(traceQueue.noise)));
 try {
   const since = Date.now() - 7 * 86_400_000;
   const events = fs.readFileSync(LEDGER_PATH, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));

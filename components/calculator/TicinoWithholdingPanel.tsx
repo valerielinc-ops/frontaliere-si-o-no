@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import {
  calculateTicinoWithholdingEstimate,
+ calculateTransitionalFrontierNet,
  defaultTicinoCalculatorTaxYear,
  type TicinoWithholdingEstimateInput,
 } from '@/services/calculationService';
 import { TI_TARIFF_MAX_CHILDREN } from '@/services/withholdingTariffTi';
 import { useTranslation } from '@/services/i18n';
 import { REPLAY_PRIVATE_ATTRS, REPLAY_PRIVATE_CLASS } from '@/services/replayPrivacy';
+
+import type { SimulationInputs } from '@/types';
 
 const prefix = 'calc.ticinoWithholding.';
 const inputClass = 'w-full rounded-lg border border-edge bg-surface px-3 py-2 text-body';
@@ -45,7 +48,7 @@ const comparisons: Readonly<Record<string, ChildComparison>> = {
  unknown: null,
 };
 
-export default function TicinoWithholdingPanel() {
+export default function TicinoWithholdingPanel({ comparisonInputs }: { comparisonInputs?: SimulationInputs }) {
  const { t, locale } = useTranslation();
  const [year, setYear] = useState(defaultTicinoCalculatorTaxYear);
  const [subject, setSubject] = useState('');
@@ -56,6 +59,7 @@ export default function TicinoWithholdingPanel() {
  const [returnFrequency, setReturnFrequency] = useState('');
  const [eligible, setEligible] = useState('');
  const [transitional, setTransitional] = useState('');
+ const [confirmsCoveredEmployment, setConfirmsCoveredEmployment] = useState(false);
  const [monthlyTaxable, setMonthlyTaxable] = useState('');
  const [codeMethod, setCodeMethod] = useState('');
  const [payrollCode, setPayrollCode] = useState('');
@@ -71,7 +75,7 @@ export default function TicinoWithholdingPanel() {
  const profileComplete = residence === 'ch' || (residence === 'it' && internationalProfileComplete);
  const inScope = subject === 'yes' && stableYear === 'yes' && noChurchTax === 'yes';
  const qualifyingChildren = children === '' ? undefined : Number(children);
- const monthly = monthlyTaxable.trim() === '' ? undefined : Number(monthlyTaxable);
+ const annualTaxableIncomeCHF = monthlyTaxable.trim() === '' ? undefined : Number(monthlyTaxable) * 12;
  const confirmedPayrollCode = payrollCode.trim() || undefined;
 
  const profile: TicinoWithholdingEstimateInput['profile'] = residence === 'ch'
@@ -98,10 +102,14 @@ export default function TicinoWithholdingPanel() {
   ? calculateTicinoWithholdingEstimate({
     year,
     profile,
-    annualTaxableIncomeCHF: monthly === undefined ? undefined : monthly * 12,
+    annualTaxableIncomeCHF,
     family: codeMethod === 'family' ? family : undefined,
     confirmedPayrollCode: codeMethod === 'payroll' ? confirmedPayrollCode : undefined,
    })
+  : undefined;
+ const showTransitionalNet = comparisonInputs && estimate?.status === 'estimated' && estimate.regime === 'OLD_FRONTIER';
+ const projection = showTransitionalNet
+  ? calculateTransitionalFrontierNet(comparisonInputs, estimate, annualTaxableIncomeCHF, confirmsCoveredEmployment)
   : undefined;
  const outsideScope = subject === 'no' || stableYear === 'no' || noChurchTax === 'no' || residence === 'other';
  const showPersonalData = inScope && profileComplete;
@@ -109,11 +117,13 @@ export default function TicinoWithholdingPanel() {
  const showCohabitation = showChildren && familyKind === 'unmarried' && (qualifyingChildren ?? 0) > 0;
  const showChildComparisons = showCohabitation && cohabits === 'yes';
  const money = new Intl.NumberFormat(locale + '-CH', { style: 'currency', currency: 'CHF' });
+ const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
 
  function updateProfileField(setter: (value: string) => void, value: string) {
   if (setter === setDomicile || setter === setReturnFrequency || setter === setEligible) setTransitional('');
   setter(value);
   setPayrollCode('');
+  setConfirmsCoveredEmployment(false);
  }
 
  return (
@@ -237,7 +247,63 @@ export default function TicinoWithholdingPanel() {
       )
       : <p>{t(prefix + (outsideScope ? 'outside-scope' : estimate?.status ?? 'incomplete'))}</p>}
     </div>
+    {showTransitionalNet && (
+     <section className="space-y-3 border-t border-edge pt-4">
+      <h3 className="font-semibold">{t(prefix + 'netTitle')}</h3>
+      <p>{t(prefix + 'netEligibility')}</p>
+      <label className="flex items-start gap-2">
+       <input type="checkbox" className="mt-1" checked={confirmsCoveredEmployment}
+        onChange={event => setConfirmsCoveredEmployment(event.target.checked)} />
+       {t(prefix + 'netConfirm')}
+      </label>
+      {confirmsCoveredEmployment && (projection
+       ? <TransitionalNet projection={projection} formatCHF={money.format} formatEUR={euro.format} />
+       : <p aria-live="polite">{t(prefix + 'netMismatch')}</p>)}
+     </section>
+    )}
    </div>
   </details>
+ );
+}
+
+function TransitionalNet({ projection, formatCHF, formatEUR }: {
+ projection: NonNullable<ReturnType<typeof calculateTransitionalFrontierNet>>;
+ formatCHF: (amount: number) => string;
+ formatEUR: (amount: number) => string;
+}) {
+ const { t } = useTranslation();
+ const { year, comparison: { itResident, chResident, exchangeRate } } = projection;
+ const projections = [
+  { label: t(prefix + 'netItaly', { year }), annual: itResident.netIncomeAnnual, monthly: itResident.netIncomeMonthly },
+  { label: t(prefix + 'netSwiss'), annual: chResident.netIncomeAnnual, monthly: chResident.netIncomeMonthly },
+ ];
+ const min = Math.min(0, ...projections.map(row => row.annual));
+ const max = Math.max(1, ...projections.map(row => row.annual));
+ const amounts = (chf: number) => `${formatCHF(chf)} / ${formatEUR(chf * exchangeRate)}`;
+
+ return (
+  <div className="space-y-3" aria-live="polite">
+   <p>{t(prefix + 'netQualification')}</p>
+   <ul className="space-y-2">
+    {projections.map(({ label, annual, monthly }) => (
+     <li key={label}>
+      <p className="font-medium">{label}</p>
+      <p>{t(prefix + 'netAmounts', { annual: amounts(annual), monthly: amounts(monthly) })}</p>
+      <meter className="w-full" min={min} max={max} value={annual} aria-hidden="true" />
+     </li>
+    ))}
+   </ul>
+   <details>
+    <summary className="cursor-pointer">{t(prefix + 'netBreakdown')}</summary>
+    <dl className="mt-2 space-y-1">
+     {itResident.breakdown.filter(row => row.label !== 'calc.netAnnualIncome').map(row => (
+      <div key={row.label} className="flex flex-wrap justify-between gap-x-4">
+       <dt>{row.label === 'calc.ssnHealthTax' ? t(prefix + 'netHealthEstimate') : t(row.label)}</dt>
+       <dd>{amounts(row.amount)}</dd>
+      </div>
+     ))}
+    </dl>
+   </details>
+  </div>
  );
 }

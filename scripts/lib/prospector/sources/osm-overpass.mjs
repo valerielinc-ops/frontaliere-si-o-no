@@ -16,10 +16,30 @@
  * a census that changes over months, not a feed that needs polling.
  */
 import { politeFetch } from './../polite-fetch.mjs';
-import { normalizeHost, registrableDomain } from './../registrable.mjs';
+import { parseDiscoveryWebsite } from './../registrable.mjs';
 import { NON_PLATFORM_HOSTS } from './../config.mjs';
 
 const ENDPOINT = 'https://overpass-api.de/api/interpreter';
+const INFRASTRUCTURE_TAGS = {
+  man_made: new Set(['mast', 'tower', 'communications_tower', 'water_tower', 'survey_point']),
+  tourism: new Set(['viewpoint']),
+  historic: new Set(['memorial', 'monument']),
+  amenity: new Set(['bench', 'fountain', 'drinking_water', 'parking', 'parking_entrance', 'bicycle_parking',
+    'toilets', 'shelter', 'waste_basket', 'post_box']),
+};
+const ACTIVITY_TAGS = ['office', 'craft', 'industrial', 'healthcare', 'shop', 'tourism', 'amenity'];
+const INACTIVE_TAG_VALUES = new Set(['no', 'vacant', 'disused', 'abandoned', 'demolished']);
+
+function tagValues(tags, key) {
+  return String(tags?.[key] || '').toLowerCase().split(';').map((value) => value.trim()).filter(Boolean);
+}
+
+export function isOsmInfrastructureOnly(tags) {
+  const infrastructure = Object.entries(INFRASTRUCTURE_TAGS)
+    .some(([key, values]) => tagValues(tags, key).some((value) => values.has(value)));
+  return infrastructure && !ACTIVITY_TAGS.some((key) => tagValues(tags, key)
+    .some((value) => !INFRASTRUCTURE_TAGS[key]?.has(value) && !INACTIVE_TAG_VALUES.has(value)));
+}
 
 /**
  * Tag families that denote an employing business.
@@ -106,15 +126,12 @@ function collectBusinesses(elements, canton, seen) {
       continue;
     }
     const t = el.tags;
+    if (isOsmInfrastructureOnly(t)) continue;
     const name = String(t.name || '').trim();
-    const primaryWebsite = t.website || t['contact:website'];
+    const primaryWebsite = String(t.website || '').trim() || String(t['contact:website'] || '').trim();
     const website = String(primaryWebsite || t.url || '').trim();
     if (!name || !website) { malformedRows++; continue; }
-    let domain;
-    try { domain = registrableDomain(normalizeHost(new URL(website.startsWith('http') ? website : `https://${website}`).hostname)); } catch {
-      malformedRows++;
-      continue;
-    }
+    const domain = parseDiscoveryWebsite(website)?.domain;
     if (!domain) { malformedRows++; continue; }
     if (!primaryWebsite && NON_PLATFORM_HOSTS.has(domain)) continue;
     if (seen.has(domain)) continue;
@@ -125,7 +142,7 @@ function collectBusinesses(elements, canton, seen) {
       website,
       city: String(t['addr:city'] || '').trim(),
       canton,
-      tags: Object.fromEntries(Object.entries(t).filter(([k]) => /^(office|craft|industrial|healthcare|shop|tourism|amenity|landuse|building)$/.test(k))),
+      tags: Object.fromEntries(Object.entries(t).filter(([k]) => /^(office|craft|industrial|healthcare|shop|tourism|amenity|landuse|building|man_made|historic)$/.test(k))),
     });
   }
   return { businesses, malformedRows };

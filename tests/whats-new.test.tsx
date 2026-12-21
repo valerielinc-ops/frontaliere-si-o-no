@@ -91,16 +91,17 @@ describe('WhatsNewModal', () => {
   });
 
   it.each([
-    ['it', '/calcola-stipendio/'],
-    ['en', '/en/calculate-salary/'],
-    ['de', '/de/gehalt-berechnen/'],
-    ['fr', '/fr/calculer-salaire/'],
-  ] as const)('links the withholding note to the dedicated calculator in %s', async (locale, href) => {
+    ['it', '/calcola-stipendio/', 'il solo reddito coperto dal regime transitorio dell’art. 9'],
+    ['en', '/en/calculate-salary/', 'income covered by the Article 9 transitional rules only'],
+    ['de', '/de/gehalt-berechnen/', 'Einkommen schätzen, das unter die Übergangsregelung nach Art. 9 fällt'],
+    ['fr', '/fr/calculer-salaire/', 'les seuls revenus couverts par le régime transitoire de l’art. 9'],
+  ] as const)('links the withholding note to the dedicated calculator in %s', async (locale, href, coverage) => {
     await ensureLocaleLoaded(locale);
     setLocale(locale);
     await loadNamespaceTranslations('whatsnew');
     const { container } = render(<WhatsNewModal open={true} onClose={vi.fn()} />);
     expect(container.querySelector(`a[href="${href}"]`)).toBeInTheDocument();
+    expect(screen.getByText(content => content.includes(coverage))).toBeInTheDocument();
   });
 
   it('renders nothing when open=false', () => {

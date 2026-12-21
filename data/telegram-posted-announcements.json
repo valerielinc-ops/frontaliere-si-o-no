@@ -124,6 +124,27 @@
       "copyAngleIntent": "both",
       "copyHook": "Un aggiornamento sulla mobilità: individua la tratta citata.",
       "copyCta": "Consulta la fonte dell’aggiornamento."
+    },
+    {
+      "id": "border-ranking:2026-12-14",
+      "ts": "2026-12-21T16:35:03.088Z",
+      "weekStart": "2026-12-14",
+      "weekEnd": "2026-12-20",
+      "socialReservationType": "border-digest",
+      "socialReservationId": "2026-12-14",
+      "telegramDeliveryId": "b5af0289-4565-4c15-8ac6-66a637f87a20",
+      "telegramMessageId": 180,
+      "copyMode": "codex",
+      "copySlot": "border",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "044a27e7adb3725e",
+      "copyTemplateId": "tg-border-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Collegamenti ferroviari: verifica il contesto prima di condividere.",
+      "copyCta": "Leggi il dettaglio del collegamento."
     }
   ]
 }
