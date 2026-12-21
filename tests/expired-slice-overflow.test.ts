@@ -4,7 +4,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloads } from '../build-plugins/shared/expiredSliceOverflow';
-import type { ExpiredArchiveRecordWithIdentity } from '../build-plugins/shared/expiredArchiveOwner';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { expiredArchiveRouteSweepTasks } from '../build-plugins/shared/expiredArchiveRoute';
 import { buildExpiredEntry } from '../scripts/lib/expired-jobs-archive.mjs';
@@ -195,7 +194,11 @@ describe('expired slice overflow', () => {
       ].sort());
       expect(routes.every(({ job, path }) => owners.matchesRoute(job, path))).toBe(true);
       expect(owners.matchesRoute(ag, 'cerca-lavoro-san-gallo/role-example-buchs')).toBe(false);
-      expect(owners.exactClaimStats()).toEqual({ claims: 8, resolved: 8, payloadMissing: 0, ambiguous: 0, unverified: 0 });
+      const legacyTiPath = canonicalRoutePath('it', 'TI', slug);
+      expect(owners.hasRouteClaim(legacyTiPath)).toBe(true);
+      expect(owners.matchesRoute(ag, legacyTiPath)).toBe(false);
+      expect(owners.matchesRoute(sg, legacyTiPath)).toBe(false);
+      expect(owners.exactClaimStats()).toEqual({ claims: 9, resolved: 8, payloadMissing: 0, ambiguous: 1, unverified: 0 });
     } finally { overflow.close(); }
   });
 
@@ -256,6 +259,7 @@ describe('expired slice overflow', () => {
     };
     const expected = [
       ...allLocaleRoutePaths('AG', slug),
+      canonicalRoutePath('it', 'TI', slug),
       canonicalRoutePath('it', 'SG', slug),
     ].sort();
 
@@ -268,18 +272,19 @@ describe('expired slice overflow', () => {
         const routes = owners.pathScopedRoutes(slug);
         expect(routes.map(({ path }) => path).sort()).toEqual(expected);
         expect(routes.map(({ job }) => job.id).sort()).toEqual([
-          ...Array<string>(4).fill('buchs-ag-posting'),
+          ...Array<string>(5).fill('buchs-ag-posting'),
           'buchs-sg-posting',
         ].sort());
         expect(routes.every(({ job, path }) => owners.matchesRoute(job, path))).toBe(true);
         expect(owners.matches(ag, slug)).toBe(false);
         expect(owners.matches(sg, slug)).toBe(false);
         const sweepTasks = expiredArchiveRouteSweepTasks(slug, routes);
-        expect(sweepTasks).toHaveLength(5);
+        expect(sweepTasks).toHaveLength(6);
         const ownerByPath = new Map(sweepTasks.map((task) => [task.routePaths.it, task.owner]));
         const agPath = buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, '');
         const sgPath = buildCanonicalJobDetailPath('it', 'SG', slug).replace(/^\/+|\/+$/g, '');
         expect(ownerByPath.get(`/${agPath}`)).toBe(ag);
+        expect(ownerByPath.get(`/${canonicalRoutePath('it', 'TI', slug)}`)).toBe(ag);
         expect(ownerByPath.get(`/${sgPath}`)).toBe(sg);
       } finally { overflow.close(); }
     }
@@ -395,14 +400,13 @@ describe('expired slice overflow', () => {
       try {
         owners.add(jobs, 1, () => 1);
         const routes = owners.pathScopedRoutes(slug);
-        expect(routes.map(({ path }) => path)).toEqual([tiPath]);
-        const typedOwner: ExpiredArchiveRecordWithIdentity = routes[0].job;
-        expect(typedOwner).toBe(incoming);
+        expect(routes).toEqual([]);
         expect(owners.hasRouteClaim(agPath)).toBe(true);
+        expect(owners.hasRouteClaim(tiPath)).toBe(true);
         expect(owners.matchesRoute(prior, agPath)).toBe(false);
         expect(owners.matchesRoute(incoming, agPath)).toBe(false);
-        expect(owners.matchesRoute(incoming, tiPath)).toBe(true);
-        expect(owners.exactClaimStats()).toEqual({ claims: 5, resolved: 1, payloadMissing: 0, ambiguous: 4, unverified: 0 });
+        expect(owners.matchesRoute(incoming, tiPath)).toBe(false);
+        expect(owners.exactClaimStats()).toEqual({ claims: 10, resolved: 0, payloadMissing: 0, ambiguous: 10, unverified: 0 });
       } finally { overflow.close(); }
     }
   });
@@ -485,9 +489,13 @@ describe('expired slice overflow', () => {
       try {
         owners.add(jobs, 1, () => 1);
         const routes = owners.pathScopedRoutes(slug);
-        expect(routes.map(({ path }) => path).sort()).toEqual([
-          ...allLocaleRoutePaths('AG', slug), tiPath,
-        ].sort());
+        expect(routes.map(({ path }) => path).sort()).toEqual(
+          (['en', 'de', 'fr'] as const).map((locale) => canonicalRoutePath(locale, 'AG', slug)).sort(),
+        );
+        expect(owners.hasRouteClaim(agPath)).toBe(true);
+        expect(owners.hasRouteClaim(tiPath)).toBe(true);
+        expect(owners.matchesRoute(exact, agPath)).toBe(false);
+        expect(owners.matchesRoute(exact, tiPath)).toBe(false);
         expect(routes.every(({ job, path }) => job === exact && owners.matchesRoute(exact, path))).toBe(true);
       } finally { overflow.close(); }
     }
@@ -572,12 +580,18 @@ describe('expired slice overflow', () => {
     const owners = new ExpiredArchiveOwnerIndex(new Map<string, typeof initial>(), overflow, (candidate) => candidate === slug);
     try {
       owners.add([initial, unresolved, later], 1, () => 1);
-      expect(owners.pathScopedRoutes(slug)).toEqual([]);
+      const routes = owners.pathScopedRoutes(slug);
+      expect(routes.map(({ path }) => path).sort()).toEqual(
+        (['en', 'de', 'fr'] as const).flatMap((locale) => [
+          canonicalRoutePath(locale, 'AG', slug),
+          canonicalRoutePath(locale, 'SG', slug),
+        ]).sort(),
+      );
       expect(owners.hasRouteClaim(agPath)).toBe(true);
       expect(owners.hasRouteClaim(tiPath)).toBe(true);
       expect(owners.hasRouteClaim(sgPath)).toBe(true);
       expect(owners.matchesRoute(later, sgPath)).toBe(false);
-      expect(owners.exactClaimStats()).toEqual({ claims: 9, resolved: 0, payloadMissing: 0, ambiguous: 9, unverified: 0 });
+      expect(owners.matchesRoute(later, canonicalRoutePath('en', 'SG', slug))).toBe(true);
     } finally { overflow.close(); }
   });
 
@@ -630,6 +644,10 @@ describe('expired slice overflow', () => {
         ...allLocaleRoutePaths('AG', slug),
         ...allLocaleRoutePaths('SG', slug),
       ].sort());
+      const legacyTiPath = canonicalRoutePath('it', 'TI', slug);
+      expect(owners.hasRouteClaim(legacyTiPath)).toBe(true);
+      expect(owners.matchesRoute(ag, legacyTiPath)).toBe(false);
+      expect(owners.matchesRoute(sg, legacyTiPath)).toBe(false);
       expect(routes.every(({ job, path }) => owners.matchesRoute(job, path))).toBe(true);
       expect(owners.matchesRoute(ag, 'cerca-lavoro-san-gallo/role-example-buchs')).toBe(false);
     } finally { overflow.close(); }
