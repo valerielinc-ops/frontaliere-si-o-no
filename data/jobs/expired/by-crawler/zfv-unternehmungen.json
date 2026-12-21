@@ -577,7 +577,7 @@
     },
     "slugByLocale": {
       "it": "sous-chef-zfv-unternehmungen-zurich-6c9246eb96",
-      "en": "sous-chef-in-zfv-unternehmungen-zurich",
+      "en": "sous-chef-in-zfv-unternehmungen-zurich-3c847743",
       "de": "sous-chef-in-zfv-unternehmungen-zurich-3c847743",
       "fr": "sous-chef-in-zfv-unternehmungen-zurich-3c847743"
     },
@@ -587,7 +587,8 @@
       "capo-di-sous-zfv-unternehmungen-zurich-e39335",
       "sous-chef-in-zfv-unternehmungen-zurich-2",
       "head-of-sous-zfv-unternehmungen-zurich-e39335",
-      "head-of-sous-zfv-unternehmungen-zurich-e39335-c39ecc0b"
+      "head-of-sous-zfv-unternehmungen-zurich-e39335-c39ecc0b",
+      "sous-chef-in-zfv-unternehmungen-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -597,7 +598,8 @@
         "head-of-sous-zfv-unternehmungen-zurich-e39335"
       ],
       "en": [
-        "head-of-sous-zfv-unternehmungen-zurich-e39335-c39ecc0b"
+        "head-of-sous-zfv-unternehmungen-zurich-e39335-c39ecc0b",
+        "sous-chef-in-zfv-unternehmungen-zurich"
       ],
       "fr": [
         "capo-di-sous-zfv-unternehmungen-zurich-e39335",
@@ -615,7 +617,8 @@
         "head-of-sous-zfv-unternehmungen-zurich-e39335": "ZH"
       },
       "en": {
-        "head-of-sous-zfv-unternehmungen-zurich-e39335-c39ecc0b": "ZH"
+        "head-of-sous-zfv-unternehmungen-zurich-e39335-c39ecc0b": "ZH",
+        "sous-chef-in-zfv-unternehmungen-zurich-3c847743": "ZH"
       },
       "de": {
         "sous-chef-in-zfv-unternehmungen-zurich-3c847743": "ZH",
@@ -6344,13 +6347,15 @@
     "sector": "Ospitalità / Ristorazione",
     "expiredAt": "2026-11-02T13:17:37.910Z",
     "previousSlugs": [
+      "sous-chef-zfv-unternehmungen-ecublens",
       "sous-chef-zfv-unternehmungen-lausanne-ecublens",
-      "sous-chef-zfv-unternehmungen-ecublens"
+      "sous-chef-zfv-unternehmungen-lausanne-ecublens-7affd80d"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "sous-chef-zfv-unternehmungen-lausanne-ecublens",
-        "sous-chef-zfv-unternehmungen-ecublens"
+        "sous-chef-zfv-unternehmungen-lausanne-ecublens-7affd80d",
+        "sous-chef-zfv-unternehmungen-ecublens",
+        "sous-chef-zfv-unternehmungen-lausanne-ecublens"
       ],
       "en": [
         "sous-chef-zfv-unternehmungen-lausanne-ecublens"
@@ -6359,6 +6364,7 @@
         "sous-chef-zfv-unternehmungen-lausanne-ecublens"
       ],
       "fr": [
+        "sous-chef-zfv-unternehmungen-lausanne-ecublens-7affd80d",
         "sous-chef-zfv-unternehmungen-lausanne-ecublens"
       ]
     },
@@ -6385,8 +6391,8 @@
     "canton": "VD",
     "previousSlugCantonByLocale": {
       "it": {
-        "sous-chef-zfv-unternehmungen-lausanne-ecublens": "VD",
-        "sous-chef-zfv-unternehmungen-ecublens": "VD"
+        "sous-chef-zfv-unternehmungen-ecublens": "VD",
+        "sous-chef-zfv-unternehmungen-lausanne-ecublens-7affd80d": "VD"
       },
       "en": {
         "sous-chef-zfv-unternehmungen-lausanne-ecublens": "VD"
@@ -6395,7 +6401,7 @@
         "sous-chef-zfv-unternehmungen-lausanne-ecublens": "VD"
       },
       "fr": {
-        "sous-chef-zfv-unternehmungen-lausanne-ecublens": "VD"
+        "sous-chef-zfv-unternehmungen-lausanne-ecublens-7affd80d": "VD"
       }
     }
   },
@@ -6555,8 +6561,10 @@
         "capo-di-sous-zfv-unternehmungen-zurich-2077e6cc",
         "sous-chef-in-zfv-unternehmungen-zurich-0a33bb1f",
         "capo-di-sous-zfv-unternehmungen-zurich-3e7168da",
-        "sous-chef-zfv-unternehmungen-zurich-6f1c4b874a",
-        "sous-chef-in-zfv-unternehmungen-zurich"
+        "sous-chef-zfv-unternehmungen-zurich-6f1c4b874a-fe6e1c57",
+        "sous-chef-in-zfv-unternehmungen-zurich",
+        "head-of-sous-zfv-unternehmungen-zurich-e39335-3e757813",
+        "sous-chef-zfv-unternehmungen-zurich-6f1c4b874a"
       ],
       "en": [
         "sous-chef-in-zfv-unternehmungen-zurich-a63da269",
@@ -6571,6 +6579,8 @@
         "head-of-sous-zfv-unternehmungen-zurich-f5403551",
         "sous-chef-in-zfv-unternehmungen-zurich-0a33bb1f",
         "head-of-sous-zfv-unternehmungen-zurich-433787ce",
+        "head-of-sous-zfv-unternehmungen-zurich-e39335-3e757813",
+        "sous-chef-zfv-unternehmungen-zurich-6f1c4b874a",
         "head-of-sous-zfv-unternehmungen-zurich-e39335"
       ],
       "de": [
@@ -6580,7 +6590,9 @@
         "head-of-sous-zfv-unternehmungen-zurich",
         "sous-chef-in-zfv-unternehmungen-zurich-13057982",
         "sous-chef-in-zfv-unternehmungen-zurich-0a33bb1f",
-        "sous-chef-in-zfv-unternehmungen-zurich"
+        "sous-chef-in-zfv-unternehmungen-zurich",
+        "sous-chef-zfv-unternehmungen-zurich-6f1c4b874a",
+        "head-of-sous-zfv-unternehmungen-zurich-e39335-3e757813"
       ],
       "fr": [
         "sous-chef-in-zfv-unternehmungen-zurich-a63da269",
@@ -6592,6 +6604,8 @@
         "sous-chef-in-zfv-unternehmungen-zurich-13057982",
         "sous-chef-in-zfv-unternehmungen-zurich-0a33bb1f",
         "capo-di-sous-zfv-unternehmungen-zurich-e39335-7ce12098",
+        "sous-chef-zfv-unternehmungen-zurich-6f1c4b874a",
+        "head-of-sous-zfv-unternehmungen-zurich-e39335-3e757813",
         "sous-chef-in-zfv-unternehmungen-zurich"
       ]
     },
@@ -6643,29 +6657,31 @@
       "head-of-sous-zfv-unternehmungen-zurich-433787ce",
       "sous-chef-zfv-unternehmungen-zurich-6f1c4b874a",
       "sous-chef-in-zfv-unternehmungen-zurich",
-      "head-of-sous-zfv-unternehmungen-zurich-e39335"
+      "head-of-sous-zfv-unternehmungen-zurich-e39335",
+      "sous-chef-zfv-unternehmungen-zurich-6f1c4b874a-fe6e1c57"
     ],
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
         "sous-chef-in-zfv-unternehmungen-zurich-a63da269": "ZH",
         "capo-di-sous-zfv-unternehmungen-zurich-e39335-7ce12098": "ZH",
-        "sous-chef-zfv-unternehmungen-zurich-6f1c4b874a": "ZH",
-        "sous-chef-in-zfv-unternehmungen-zurich": "ZH"
+        "sous-chef-in-zfv-unternehmungen-zurich": "ZH",
+        "sous-chef-zfv-unternehmungen-zurich-6f1c4b874a-fe6e1c57": "ZH",
+        "head-of-sous-zfv-unternehmungen-zurich-e39335-3e757813": "ZH"
       },
       "de": {
         "sous-chef-in-zfv-unternehmungen-zurich-a63da269": "ZH",
-        "sous-chef-in-zfv-unternehmungen-zurich": "ZH"
+        "sous-chef-in-zfv-unternehmungen-zurich": "ZH",
+        "head-of-sous-zfv-unternehmungen-zurich-e39335-3e757813": "ZH"
       },
       "en": {
         "sous-chef-in-zfv-unternehmungen-zurich-a63da269": "ZH",
-        "head-of-sous-zfv-unternehmungen-zurich-e39335-3e757813": "ZH",
-        "head-of-sous-zfv-unternehmungen-zurich-e39335": "ZH"
+        "head-of-sous-zfv-unternehmungen-zurich-e39335-3e757813": "ZH"
       },
       "fr": {
         "sous-chef-in-zfv-unternehmungen-zurich-a63da269": "ZH",
         "capo-di-sous-zfv-unternehmungen-zurich-e39335-7ce12098": "ZH",
-        "sous-chef-in-zfv-unternehmungen-zurich": "ZH"
+        "head-of-sous-zfv-unternehmungen-zurich-e39335-3e757813": "ZH"
       }
     }
   },
