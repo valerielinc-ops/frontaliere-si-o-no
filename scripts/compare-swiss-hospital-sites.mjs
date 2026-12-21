@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 function parseCsv(text) {
   const records = [];
@@ -49,7 +49,7 @@ export function compareHospitalSites(csv, inventory) {
       [status, results.filter((entry) => entry.status === status).length])), promoted: 0, results };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isInvokedDirectly(import.meta.url)) {
   try {
     if (process.argv.length !== 4) throw new Error('Uso: node compare-swiss-hospital-sites.mjs CSV INVENTARIO');
     console.log(JSON.stringify(compareHospitalSites(readFileSync(process.argv[2], 'utf8'), JSON.parse(readFileSync(process.argv[3], 'utf8'))), null, 2));
