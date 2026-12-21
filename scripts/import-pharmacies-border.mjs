@@ -967,6 +967,10 @@ export function repairTicinoCatalogueIdentityCollisions(previous, legacy, region
     owners.push(record);
     legacyByOfficialRow.set(row, owners);
   }
+  const fullyCorroboratedIdentityGroup = (record) => {
+    const rows = regionalByIdentity.get(ofctIdentityKey(record)) || [];
+    return rows.length > 0 && rows.every((row) => legacyByOfficialRow.get(row)?.length === 1);
+  };
 
   const currentOwnerMatches = (owner, observed) => {
     if (!owner || owner.sourceType !== 'official') return false;
@@ -1003,7 +1007,9 @@ export function repairTicinoCatalogueIdentityCollisions(previous, legacy, region
     if (!observed || !expected || observed.sourceUrl !== expected.sourceUrl
       || observed.postalCode !== expected.postalCode
       || slugifyPharmacy(observed.city) !== slugifyPharmacy(expected.city)
-      || slugifyPharmacy(observed.address) === slugifyPharmacy(expected.address)) return record;
+      || slugifyPharmacy(observed.address) === slugifyPharmacy(expected.address)
+      || !fullyCorroboratedIdentityGroup(record)
+      || !fullyCorroboratedIdentityGroup(expected)) return record;
     const owners = legacyByOfficialRow.get(observed);
     const expectedOwners = legacyByOfficialRow.get(expected);
     if (owners?.length !== 1 || expectedOwners?.length !== 1
