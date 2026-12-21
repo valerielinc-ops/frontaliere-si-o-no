@@ -283,6 +283,8 @@ export function classifyCrossJobDecontamination(removal, beforeJobs, afterJobs) 
   const safeCrossJobDecontaminations = [];
   const claimantBefore = (Array.isArray(beforeJobs) ? beforeJobs : [])
     .find((job) => resolveJobDiffKey(job) === removal?.jobKey);
+  // Every locale × alias route of the claimant: derived once, not per lost slug.
+  let claimantRouteClaims;
 
   for (const slug of removal?.lost || []) {
     if (!historical.has(slug)) {
@@ -292,8 +294,8 @@ export function classifyCrossJobDecontamination(removal, beforeJobs, afterJobs) 
     const tail = HASH_TAIL_RE.exec(String(slug))?.[1];
     const prior = [...(beforeCanonicalOwners.get(tail) || [])].filter((key) => key !== removal.jobKey);
     const nextCanonical = [...(afterCanonicalOwners.get(tail) || [])].filter((key) => key !== removal.jobKey);
-    const claimantClaims = jobDetailOwnershipRouteClaimsFor(claimantBefore)
-      .filter((claim) => claim.slug === slug);
+    claimantRouteClaims ??= jobDetailOwnershipRouteClaimsFor(claimantBefore);
+    const claimantClaims = claimantRouteClaims.filter((claim) => claim.slug === slug);
     const allClaimsResolved = claimantClaims.length > 0
       && claimantClaims.every((claim) => claim.resolved && claim.path);
     const claimantOwnedBefore = allClaimsResolved && claimantClaims.every((claim) => (

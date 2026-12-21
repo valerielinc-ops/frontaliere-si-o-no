@@ -102,6 +102,10 @@ export class ExpiredSliceOverflow<T> {
 
 type ArchiveRecord = ExpiredArchiveRecordWithIdentity;
 type ArchiveClaim = { rank: number; identity: string; ambiguous: boolean; verified: boolean };
+type RouteClaim = ReturnType<typeof jobDetailOwnershipRouteClaimsFor>[number];
+const NO_ROUTE_CLAIMS: readonly RouteClaim[] = Object.freeze([]);
+// The current row and, on a collision, the prior owner it is compared with.
+const ROUTE_CLAIM_MEMO_SIZE = 2;
 type PathScopedArchiveOwner<T> = {
   job: T;
   identity: string;
@@ -130,9 +134,22 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   // ordinary aliases retain the compact slug index above.
   private pathScopedSlugs = new Set<string>();
   private pathScopedOwners = new Map<string, PathScopedArchiveOwner<T>>();
+  // Secondary index of pathScopedOwners: the routes each slug currently owns,
+  // and every route's first-insertion rank (the Map's iteration order). The
+  // per-slug lookups below used to scan every owner: with ~10% of archive slugs
+  // path-scoped, that was quadratic in the archive size.
+  private pathScopedPathsBySlug = new Map<string, Set<string>>();
+  private pathScopedOrder = new Map<string, number>();
   private unresolvedPathClaims = new Map<string, Map<string, number>>();
   private identities = new WeakMap<T, string>();
   private redirectClaims = new Map<string, T | null>();
+  // jobDetailOwnershipRouteClaimsFor() derives every locale × alias route of a
+  // record; add() needs the claims of one slug several times per variant. Group
+  // them once per record. Only the last records are kept, and only for the
+  // duration of add(), so no archive row stays reachable through the memo and a
+  // record compacted after add() is never read from a stale entry (#22589 made
+  // the per-crawler sweep take 1.5-2.5 h instead of 3 min, deploy 50827401263).
+  private routeClaimMemo: Array<{ job: T; bySlug: Map<string, RouteClaim[]> }> = [];
 
   constructor(
     private primary: Map<string, T>, private overflow: ExpiredSliceOverflow<T>,
@@ -141,7 +158,18 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
 
   add(
     jobs: Iterable<T>, memoryLimit: number, recency: (job: T) => number, include = this.includes,
-    observe?: (job: T, slug: string) => void,
+    observe?: (job: T, slug: string, slugClaims: readonly RouteClaim[]) => void,
+  ): number {
+    try {
+      return this.addRecords(jobs, memoryLimit, recency, include, observe);
+    } finally {
+      this.routeClaimMemo = [];
+    }
+  }
+
+  private addRecords(
+    jobs: Iterable<T>, memoryLimit: number, recency: (job: T) => number, include: (slug: string) => boolean,
+    observe?: (job: T, slug: string, slugClaims: readonly RouteClaim[]) => void,
   ): number {
     let retained = 0;
     for (const job of jobs) {
@@ -149,7 +177,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       const spill: string[] = [];
       for (const slug of expiredJobSlugVariants(job)) {
         if (!include(slug)) continue;
-        observe?.(job, slug);
+        observe?.(job, slug, this.verifiedRouteClaims(job, slug));
         const rank = expiredSlugRank(job, slug);
         const prior = this.claims.get(slug);
         identity ??= this.identityOf(job);
@@ -249,17 +277,52 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     return Boolean(claim?.verified && claim.identity === this.identityOf(job));
   }
 
-  private verifiedRouteClaims(job: T, slug: string) {
-    return jobDetailOwnershipRouteClaimsFor(job, { expired: true })
-      .filter((claim) => claim.slug === slug);
+  private verifiedRouteClaims(job: T, slug: string): readonly RouteClaim[] {
+    return this.routeClaimsBySlug(job).get(slug) ?? NO_ROUTE_CLAIMS;
+  }
+
+  private routeClaimsBySlug(job: T): Map<string, RouteClaim[]> {
+    for (const entry of this.routeClaimMemo) if (entry.job === job) return entry.bySlug;
+    // Same claims, same per-slug order as filtering the full list each time.
+    const bySlug = new Map<string, RouteClaim[]>();
+    for (const claim of jobDetailOwnershipRouteClaimsFor(job, { expired: true })) {
+      const claims = bySlug.get(claim.slug);
+      if (claims) claims.push(claim);
+      else bySlug.set(claim.slug, [claim]);
+    }
+    this.routeClaimMemo.unshift({ job, bySlug });
+    if (this.routeClaimMemo.length > ROUTE_CLAIM_MEMO_SIZE) this.routeClaimMemo.length = ROUTE_CLAIM_MEMO_SIZE;
+    return bySlug;
+  }
+
+  private setPathScopedOwner(routePath: string, owner: PathScopedArchiveOwner<T>): void {
+    const prior = this.pathScopedOwners.get(routePath);
+    if (prior && prior.slug !== owner.slug) this.pathScopedPathsBySlug.get(prior.slug)?.delete(routePath);
+    // Map#set keeps an existing key in place: its rank is the first insertion.
+    if (!this.pathScopedOrder.has(routePath)) this.pathScopedOrder.set(routePath, this.pathScopedOrder.size);
+    this.pathScopedOwners.set(routePath, owner);
+    let paths = this.pathScopedPathsBySlug.get(owner.slug);
+    if (!paths) {
+      paths = new Set<string>();
+      this.pathScopedPathsBySlug.set(owner.slug, paths);
+    }
+    paths.add(routePath);
+  }
+
+  /** The routes `slug` owns, in pathScopedOwners iteration order. */
+  private pathScopedPathsOf(slug: string): string[] {
+    const paths = this.pathScopedPathsBySlug.get(slug);
+    if (!paths || paths.size === 0) return [];
+    return [...paths].sort((a, b) => (this.pathScopedOrder.get(a) ?? 0) - (this.pathScopedOrder.get(b) ?? 0));
   }
 
   private locationVerified(job: T, slug: string): boolean {
-    if (this.verifiedRouteClaims(job, slug).some((claim) => !claim.resolved)) return false;
+    const claims = this.verifiedRouteClaims(job, slug);
+    if (claims.some((claim) => !claim.resolved)) return false;
     return archiveLocationMatchesSlug(job, slug)
       || (Array.isArray(job.routeOwners)
         && job.routeOwners.some((owner) => Boolean(owner?.locale)
-          && hasExplicitExpiredRouteOwner(job, slug, owner.locale)));
+          && hasExplicitExpiredRouteOwner(job, slug, owner.locale, claims)));
   }
 
   private haveDistinctVerifiedRoutes(left: T, right: T, slug: string): boolean {
@@ -278,8 +341,11 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   }
 
   private addPathScopedRecord(job: T, slug: string, identity: string, rank: number): void {
+    let located: boolean | undefined;
     for (const claim of this.verifiedRouteClaims(job, slug)) {
-      if (!claim.resolved || !claim.path || !this.locationVerified(job, slug)) continue;
+      if (!claim.resolved || !claim.path) continue;
+      located ??= this.locationVerified(job, slug);
+      if (!located) continue;
       const routePath = String(claim.path).replace(/^\/+|\/+$/g, '');
       const prior = this.pathScopedOwners.get(routePath);
       if (prior) {
@@ -287,12 +353,12 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
         if (prior.rank === rank) {
           if (prior.ambiguous) continue;
           if (prior.identity !== identity) {
-            this.pathScopedOwners.set(routePath, { ...prior, ambiguous: true });
+            this.setPathScopedOwner(routePath, { ...prior, ambiguous: true });
           }
           continue;
         }
       }
-      this.pathScopedOwners.set(routePath, {
+      this.setPathScopedOwner(routePath, {
         job,
         identity,
         locale: claim.locale,
@@ -324,10 +390,12 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   private applyUnresolvedPathClaims(slug: string): void {
     const unresolvedByLocale = this.unresolvedPathClaims.get(slug);
     if (!unresolvedByLocale) return;
-    for (const [path, prior] of this.pathScopedOwners) {
-      const unresolvedRank = prior.slug === slug ? unresolvedByLocale.get(prior.locale) : undefined;
+    for (const path of this.pathScopedPathsBySlug.get(slug) ?? []) {
+      const prior = this.pathScopedOwners.get(path);
+      if (!prior) continue;
+      const unresolvedRank = unresolvedByLocale.get(prior.locale);
       if (unresolvedRank !== undefined && unresolvedRank >= prior.rank && !prior.ambiguous) {
-        this.pathScopedOwners.set(path, { ...prior, ambiguous: true });
+        this.setPathScopedOwner(path, { ...prior, ambiguous: true });
       }
     }
   }
@@ -336,8 +404,9 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   pathScopedRoutes(slug: string): Array<{ locale: string; slug: string; path: string; job: T }> {
     if (!this.pathScopedSlugs.has(slug)) return [];
     const routes: Array<{ locale: string; slug: string; path: string; job: T }> = [];
-    for (const route of this.pathScopedOwners.values()) {
-      if (route.slug === slug && !route.ambiguous) {
+    for (const path of this.pathScopedPathsOf(slug)) {
+      const route = this.pathScopedOwners.get(path);
+      if (route && !route.ambiguous) {
         routes.push({ locale: route.locale, slug: route.slug, path: route.path, job: route.job });
       }
     }
@@ -400,6 +469,9 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     this.claims.clear();
     this.pathScopedSlugs.clear();
     this.pathScopedOwners.clear();
+    this.pathScopedPathsBySlug.clear();
+    this.pathScopedOrder.clear();
+    this.routeClaimMemo = [];
     this.unresolvedPathClaims.clear();
     this.redirectClaims.clear();
     this.identities = new WeakMap();

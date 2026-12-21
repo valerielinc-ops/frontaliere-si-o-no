@@ -6,6 +6,7 @@ import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { companyDisplayIdentityKeys } from './companyProfileSlug.mjs';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
 import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
+import type { ExpiredArchiveRouteClaims } from './expiredArchiveRoute';
 import type { ExpiredJobSlugs } from './expiredSlugVariants';
 import type { JobInput } from './jobPostingSchema';
 
@@ -104,12 +105,17 @@ export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: stri
   return true;
 }
 
-/** Exact route-specific evidence for an emitted compatibility mirror. */
+/**
+ * Exact route-specific evidence for an emitted compatibility mirror.
+ * `routeClaims`: the job's expired route claims (all, or every claim of
+ * `slug`) when the caller already derived them; deriving costs every
+ * locale × alias route of the job.
+ */
 export function hasExplicitExpiredRouteOwner(
-  job: ExpiredArchiveRecord | undefined, slug: string, locale: string,
+  job: ExpiredArchiveRecord | undefined, slug: string, locale: string, routeClaims?: ExpiredArchiveRouteClaims,
 ): boolean {
   if (!job) return false;
-  return jobDetailOwnershipRouteClaimsFor(job, { expired: true }).some((claim) => (
+  return (routeClaims ?? jobDetailOwnershipRouteClaimsFor(job, { expired: true })).some((claim) => (
     claim.resolved && claim.routeOwner === true
     && claim.locale === locale && claim.slug === slug
   ));
@@ -118,8 +124,9 @@ export function hasExplicitExpiredRouteOwner(
 /** Check the actual locale path before either renderer can use the payload. */
 export function verifiedExpiredArchiveRoute(
   job: ExpiredArchiveRecord | undefined, slug: string, locale: string, exactOnly = false,
+  routeClaims?: ExpiredArchiveRouteClaims,
 ): boolean {
   return Boolean(job && hasRecordedJobIdentity(job)
     && expiredSlugRank(job, slug, locale) >= (exactOnly ? 2 : 1)
-    && (archiveLocationMatchesSlug(job, slug) || hasExplicitExpiredRouteOwner(job, slug, locale)));
+    && (archiveLocationMatchesSlug(job, slug) || hasExplicitExpiredRouteOwner(job, slug, locale, routeClaims)));
 }
