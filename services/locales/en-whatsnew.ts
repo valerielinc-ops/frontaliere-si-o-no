@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const enWhatsnew: Record<string, string> = {
+  'whatsNew.v31040.title': 'Weekend jobs in Ticino',
+  'whatsNew.v31040.weekend.title': 'Find jobs with weekend shifts',
+  'whatsNew.v31040.weekend.desc': 'The page groups listings that mention weekend shifts or weekend availability. It is available when at least five jobs are active in Ticino.',
   'whatsNew.v31031.title': "Ticino withholding tax",
   'whatsNew.v31031.withholding.title': "Estimate your 2026 or 2027 withholding",
   'whatsNew.v31031.withholding.desc': "Choose the year and enter monthly taxable pay and your circumstances to estimate Ticino withholding over 12 months. You can also estimate take-home pay for income covered by the Article 9 transitional rules only.",

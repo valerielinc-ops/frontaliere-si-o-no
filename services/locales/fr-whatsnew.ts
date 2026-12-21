@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
+  'whatsNew.v31040.title': 'Emplois le week-end au Tessin',
+  'whatsNew.v31040.weekend.title': 'Des offres avec des horaires le week-end',
+  'whatsNew.v31040.weekend.desc': 'La page rassemble les annonces qui mentionnent des horaires ou une disponibilité le week-end. Elle est disponible dès que cinq offres au moins sont actives au Tessin.',
   'whatsNew.v31031.title': "Impôt à la source au Tessin",
   'whatsNew.v31031.withholding.title': "Estimez la retenue pour 2026 ou 2027",
   'whatsNew.v31031.withholding.desc': "Choisissez l’année, puis indiquez votre revenu mensuel imposable et votre situation pour estimer la retenue tessinoise sur 12 mois. Vous pouvez aussi estimer le revenu net pour les seuls revenus couverts par le régime transitoire de l’art. 9.",
