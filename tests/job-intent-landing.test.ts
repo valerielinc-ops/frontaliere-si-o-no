@@ -181,6 +181,8 @@ describe('job intent landings', () => {
     'Le candidat assure ses missions de service en salle le samedi.',
     'Vous assurez le service en salle le dimanche.',
     'Aucun diplôme exigé. Missions du poste : service en salle le dimanche.',
+    'Vos missions principales : service en salle le dimanche.',
+    'Missions principales : service en salle le samedi et le dimanche.',
   ])('keeps a stated weekend duty with shift details or a recruitment note: %s', (description) => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
   });
@@ -193,6 +195,8 @@ describe('job intent landings', () => {
     'Aucun service en salle le dimanche dans les missions du poste.',
     'Missions du poste : aucune prestation de service en salle le dimanche.',
     'Pour les clients, le restaurant peut assurer un service en salle le dimanche.',
+    'Le restaurant présente ses missions principales et propose un service en salle le dimanche.',
+    'Vos missions principales : aucun service en salle le dimanche.',
   ])('keeps optional or unrelated work out of the weekend feed: %s', (description) => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
   });
