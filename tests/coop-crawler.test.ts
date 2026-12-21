@@ -2331,10 +2331,17 @@ describe('Coop reposts without a street address (parser-quality audit #5253)', (
       canton: 'SG',
       description: '- Arbeitsort: Coop, Industriestrasse 109, 9200 Gossau\n- Pensum: 100 %\n\n## Aufgaben\n- Touren planen',
     };
-    const keeper = {
+    const keeper: typeof base & {
+      url: string;
+      firstSeenAt: string;
+      slug: string;
+      slugByLocale: Record<string, string>;
+      previousSlugsByLocale: Record<string, string[]>;
+    } = {
       ...base, url: 'https://jobs.coopjobs.ch/offene-stellen/transportdisponent-in/a',
       firstSeenAt: new Date(Date.now() - 30 * 86400000).toISOString(),
       slug: 'transportdisponent-in-coop-gossau', slugByLocale: { it: 'transportdisponent-in-coop-gossau', de: 'transportdisponent-in-gossau' },
+      previousSlugsByLocale: {},
     };
     const repost = {
       ...base, url: 'https://jobs.coopjobs.ch/offene-stellen/transportdisponent-in/b',
