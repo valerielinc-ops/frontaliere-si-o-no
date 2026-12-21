@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { buildExplainerCaption, SYNTHETIC_VOICE_NOTE } from '../lib/social-explainer-publish.mjs';
 import { facebookUrl } from '../lib/facebook-links.mjs';
 import { linkedinUrl } from '../lib/linkedin-links.mjs';
+import { requiresExplainerAiDisclosure } from '../social-video/lib/ai-disclosure.mjs';
 import { socialPublishLocalDay } from '../lib/social-publish-reservations.mjs';
 
 const MAX_BYTES = 100 * 1024 * 1024;
@@ -14,14 +15,22 @@ export function videoMode(value) {
   return ['off', 'dry', 'live'].includes(value) ? value : 'off';
 }
 
-export function freshManifest(name, record, now, limits, aiLabelMode = 'off') {
+function manifestDisclosure(record, mode) {
+  const provider = typeof record.trace?.voiceProvider === 'string' ? record.trace.voiceProvider.trim().toLowerCase() : '';
+  const env = { SOCIAL_AI_LABEL_MODE: String(mode ?? '').trim().toLowerCase() };
+  // I manifest precedenti a B non attestano il provider. Accettiamo
+  // soltanto la disclosure positiva verificabile, anche con RC off.
+  return requiresExplainerAiDisclosure(provider, env);
+}
+
+export function freshManifest(name, record, now, limits, aiLabelMode) {
   const slot = SLOT.exec(name);
   const video = record?.video;
   if (!slot || record?.version !== 1 || record.kind !== slot[1] || record.slotDay !== slot[2]
       || record.script?.kind !== record.kind || !Array.isArray(record.script.scenes)
       || !record.script.scenes.length || !Array.isArray(record.lines)
       || !record.lines.every((line) => typeof line === 'string') || !record.ledgerItems?.length
-      || record.aiDisclosureInVideo !== (aiLabelMode === 'on')) return null;
+      || record.aiDisclosureInVideo !== manifestDisclosure(record, aiLabelMode)) return null;
   const builtAt = Date.parse(record.builtAt);
   const age = now.getTime() - builtAt;
   const today = socialPublishLocalDay(now);
@@ -77,7 +86,7 @@ export async function readVerifiedVideo(video, fetchImpl = fetch) {
   return output;
 }
 
-export function videoCaption(platform, manifest, aiLabelMode) {
+export function videoCaption(platform, manifest) {
   const link = new URL(manifest.ledgerItems[0].url);
   if (link.origin !== 'https://frontaliereticino.ch' || link.username || link.password) {
     throw new Error('Link editoriale fuori dal sito');
@@ -86,10 +95,13 @@ export function videoCaption(platform, manifest, aiLabelMode) {
   const target = tag(link.href, `${platform === 'facebook' ? 'facebook' : 'linkedin_member'}_video_${manifest.kind}`,
     `${manifest.kind}-${manifest.slotDay}`);
   const bio = '🔎 Per dettagli e fonti: link in bio.';
-  const caption = buildExplainerCaption({ channel: 'instagram', script: manifest.script, lines: manifest.lines });
+  const caption = buildExplainerCaption({
+    channel: 'instagram', script: manifest.script, lines: manifest.lines,
+    aiDisclosureInVideo: manifest.aiDisclosureInVideo,
+  });
   return caption.split('\n').flatMap((line) => {
     if (line === bio) return [`🔎 Per dettagli e fonti: ${target}`];
-    if (line === SYNTHETIC_VOICE_NOTE) return aiLabelMode === 'on' ? [SYNTHETIC_VOICE_NOTE] : [];
+    if (line === SYNTHETIC_VOICE_NOTE) return manifest.aiDisclosureInVideo ? [SYNTHETIC_VOICE_NOTE] : [];
     return [line];
   }).join('\n');
 }

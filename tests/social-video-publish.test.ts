@@ -9,7 +9,7 @@ import { facebookReels } from '../scripts/social-video-publish/facebook.mjs';
 import { VideoApiError } from '../scripts/social-video-publish/http.mjs';
 import { appendVideoLedger, readVideoLedger } from '../scripts/social-video-publish/ledger.mjs';
 import { linkedinMemberVideo, linkedinTokenStatus, linkedinUploadParts } from '../scripts/social-video-publish/linkedin.mjs';
-import { freshManifest, readVerifiedVideo, videoMode } from '../scripts/social-video-publish/manifest.mjs';
+import { freshManifest, readVerifiedVideo, videoCaption, videoMode } from '../scripts/social-video-publish/manifest.mjs';
 import { publishVideo } from '../scripts/social-video-publish/publish.mjs';
 import { GRAPH_API_VERSION } from '../scripts/lib/instagram-graph-constants.mjs';
 
@@ -23,7 +23,7 @@ const rawManifest = {
   kind: 'article',
   slotDay: '2026-12-20',
   builtAt: '2026-12-21T13:55:00Z',
-  aiDisclosureInVideo: false,
+  aiDisclosureInVideo: true,
   video: { bytes: bytes.length, sha256, durationMs: 60_000, width: 1080, height: 1920 },
   urls: { instagram: { video: videoPath } },
   script: { kind: 'article', summary: 'Sommario.', scenes: [{ say: 'Prima frase.' }] },
@@ -137,12 +137,27 @@ describe('gate del tentativo upstream', () => {
   });
 });
 
+describe('disclosure coerente con la voce renderizzata', () => {
+  it.each([
+    ['supertonic', 'on', true], ['supertonic', 'off', true], ['supertonic', undefined, true],
+    ['openai', 'on', true], ['openai', 'off', false], ['openai', undefined, true],
+    [undefined, 'on', true], [undefined, 'off', true], [undefined, undefined, true],
+  ])('verifica il manifest %s con RC %s e mantiene la nota del render', (provider, mode, expected) => {
+    const record = { ...rawManifest, trace: { voiceProvider: provider }, aiDisclosureInVideo: expected };
+    const accepted = freshManifest(file, record, now, limits, mode);
+    expect(accepted).not.toBeNull();
+    expect(videoCaption('facebook', accepted).includes('Voce sintetica.')).toBe(expected);
+    expect(freshManifest(file, { ...record, aiDisclosureInVideo: !expected }, now, limits, mode)).toBeNull();
+    expect(freshManifest(file, { ...record, aiDisclosureInVideo: undefined }, now, limits, mode)).toBeNull();
+  });
+});
+
 describe('API video social', () => {
   it('usa solo manifest nuovi e URL CDN esatti, verifica dimensione e impronta', async () => {
     expect(videoMode(undefined)).toBe('off');
     expect(videoMode('true')).toBe('off');
     expect(freshManifest(file, rawManifest, now, limits)?.video.url).toBe(videoPath);
-    expect(freshManifest(file, { ...rawManifest, aiDisclosureInVideo: true }, now, limits)).toBeNull();
+    expect(freshManifest(file, { ...rawManifest, aiDisclosureInVideo: false }, now, limits)).toBeNull();
     expect(freshManifest(file, { ...rawManifest, builtAt: '2026-12-20T14:01:00Z' }, now, limits)).toBeNull();
     expect(freshManifest(file, { ...rawManifest, urls: { instagram: { video: `${videoPath}?other` } } }, now, limits)).toBeNull();
     expect(freshManifest(file, rawManifest, now, { min: 1000, max: 50_000 })).toBeNull();
