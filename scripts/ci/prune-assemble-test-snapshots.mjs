@@ -23,7 +23,7 @@ export function selectCachesToPrune({
 }
 
 export async function pruneCachesByPrefix({
-  github, context, core, prefix, currentKey = '', now = Date.now(), minAgeMs = PRUNE_MIN_AGE_MS,
+  github, context, core, prefix, currentKey = '', now = Date.now(), minAgeMs = PRUNE_MIN_AGE_MS, select = selectCachesToPrune,
 }) {
   const caches = await github.paginate(
     github.rest.actions.getActionsCacheList,
@@ -36,7 +36,7 @@ export async function pruneCachesByPrefix({
     },
     (response) => response.data.actions_caches,
   );
-  const doomed = selectCachesToPrune({ caches, currentKey, now, prefix, minAgeMs });
+  const doomed = select({ caches, currentKey, now, prefix, minAgeMs });
   for (const cache of doomed) {
     await github.rest.actions.deleteActionsCacheById({
       owner: context.repo.owner,
@@ -57,5 +57,37 @@ export async function pruneAssembleTestSnapshots({ github, context, core, curren
     currentKey,
     now,
     minAgeMs: PRUNE_MIN_AGE_MS,
+  });
+}
+
+export function selectVitestCachesToPrune({ caches, prefix, currentKey, activeShas }) {
+  const generations = caches.filter((cache) =>
+    cache.ref === 'refs/heads/main'
+    && cache.key.startsWith(prefix)
+    && /-[0-9a-f]{40}$/.test(cache.key));
+  const ordered = generations.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+  // An unknown creation date makes the six newest generations ambiguous.
+  if (ordered.some((cache) => !Number.isFinite(Date.parse(cache.created_at)))) return [];
+  return ordered.slice(6).filter((cache) =>
+    cache.key !== currentKey && !activeShas.has(cache.key.slice(-40)));
+}
+
+export async function pruneVitestCaches({ github, context, core, currentKey, runnerOs }) {
+  const prefix = `vitest-transform-${runnerOs}-`;
+  const activeShas = new Set();
+  for (const status of ['requested', 'waiting', 'pending', 'queued', 'in_progress']) {
+    const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
+      owner: context.repo.owner,
+      repo: context.repo.repo,
+      workflow_id: 'tests.yml',
+      branch: 'main',
+      status,
+      per_page: 100,
+    }, (response) => response.data.workflow_runs);
+    for (const run of runs) activeShas.add(run.head_sha);
+  }
+  return pruneCachesByPrefix({
+    github, context, core, prefix, currentKey,
+    select: (options) => selectVitestCachesToPrune({ ...options, activeShas }),
   });
 }
