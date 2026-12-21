@@ -40,24 +40,29 @@ async function fetchPage(url) {
     await policy.dispatcher.close();
   }
   if (!result.ok) throw new Error(`Umantis fetch failed (${result.status}): ${url} ${result.error || ''}`);
-  return result.body;
+  return result;
 }
 
 async function fetchJobs() {
   const listings = new Map();
-  const pages = new Set();
+  const requestedPages = new Set();
+  const visitedPages = new Set();
   let next = origin + listingPath;
   while (next) {
-    if (pages.has(next) || pages.size >= 30) throw new Error('Incomplete Umantis pagination');
-    pages.add(next);
-    const html = await fetchPage(next);
-    const { jobs } = adapter.parseListingPage(html, next);
-    if (jobs.length && jobs.every((job) => listings.has(job.vacancyId))) break;
+    if (requestedPages.has(next) || requestedPages.size >= 30) throw new Error('Incomplete Umantis pagination');
+    requestedPages.add(next);
+    const { body: html, url } = await fetchPage(next);
+    const query = extractUmantisNextPageQuery(html);
+    const nextPage = query ? origin + listingPath + (listingPath.includes('?') ? '&' : '?') + query : '';
+    // Beyond the last page Umantis redirects to page one, sometimes with an
+    // explicit p1 cursor absent from the initial URL.
+    if (url !== next && (visitedPages.has(url) || requestedPages.has(nextPage))) break;
+    visitedPages.add(url);
+    const { jobs } = adapter.parseListingPage(html, url);
     if (!jobs.length) throw new Error('Empty Umantis listing page');
     const rows = new Map(parseUmantisListing(html).entries.map((row) => [row.id, row]));
     for (const job of jobs) listings.set(job.vacancyId, { ...job, row: rows.get(job.vacancyId) });
-    const query = extractUmantisNextPageQuery(html);
-    next = query ? origin + listingPath + (listingPath.includes('?') ? '&' : '?') + query : '';
+    next = nextPage;
   }
 
   const crawledAt = new Date().toISOString();
@@ -74,7 +79,7 @@ async function fetchJobs() {
 
 async function parseVacancy({ title, url, vacancyId, crawledAt, row }) {
   url = decodeEntities(url);
-  const html = await fetchPage(url);
+  const { body: html } = await fetchPage(url);
   const generic = extractDetailFields(html, url);
   const detail = extractUmantisDetailFields(html, { vacancyId });
   const description = generic.description || detail.description || extractUmantisDetailContent(html);
