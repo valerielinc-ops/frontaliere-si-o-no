@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const enWhatsnew: Record<string, string> = {
+  'whatsNew.v31033.title': "EOC profile",
+  'whatsNew.v31033.eoc.title': "Explore the EOC hospital network",
+  'whatsNew.v31033.eoc.desc': "The Ente Ospedaliero Cantonale profile distinguishes hospital sites from locations with active listings and links to the official careers portal.",
   'whatsNew.v31032.title': "CHF to EUR exchange",
   'whatsNew.v31032.exchange.title': "Compare how many euros arrive",
   'whatsNew.v31032.exchange.desc': "An example shows how the amount received changes when a fixed fee is deducted in CHF before conversion or in EUR afterwards.",
