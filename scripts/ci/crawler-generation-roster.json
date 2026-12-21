@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 759,
+  "crawlerCount": 761,
   "groups": {
     "10": [
       "atec-personal",
@@ -337,6 +337,7 @@
       "mikron",
       "okjob",
       "proplaning-ag",
+      "prospective-kanton-zug",
       "rapelli",
       "rsbj",
       "spitaeler-schaffhausen",
@@ -376,6 +377,7 @@
       "ottos",
       "privatklinik-meiringen",
       "proman-fleurier",
+      "prospective-kanton-schwyz",
       "rfsm-fribourg",
       "strabag",
       "stryker",
@@ -1356,6 +1358,8 @@
     "proman-fleurier": "data/jobs/by-crawler/proman-fleurier.json",
     "proplaning-ag": "data/jobs/by-crawler/proplaning-ag.json",
     "prosenectute-ti": "data/jobs/by-crawler/prosenectute-ti.json",
+    "prospective-kanton-schwyz": "data/jobs/by-crawler/prospective-kanton-schwyz.json",
+    "prospective-kanton-zug": "data/jobs/by-crawler/prospective-kanton-zug.json",
     "protectas": "data/jobs/by-crawler/protectas.json",
     "proton": "data/jobs/by-crawler/proton.json",
     "provia-jobs": "data/jobs/by-crawler/provia-jobs.json",
@@ -1574,5 +1578,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:dcd17ee5a3be431fbbb3584fd14ab51fe2540b6fff656d889322a65a9ca394ae"
+  "digest": "sha256:d24ab7fc0dc01cd23ba56d7cc762220530f3b325a62d8356841262273e3189f7"
 }
