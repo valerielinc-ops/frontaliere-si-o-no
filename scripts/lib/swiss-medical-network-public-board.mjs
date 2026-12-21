@@ -11,7 +11,9 @@
 import { createHash } from 'node:crypto';
 import { parse as parseHtml } from 'parse5';
 import { fetchHtml, normalizeSpace } from './crawler-template.mjs';
-import { resolveSwissPostalCodePlace } from './swiss-locality-directory.mjs';
+import { resolveVacancyCanton } from './vacancy-canton.mjs';
+import { settleVacancyLocations, VacancyEmploymentTypeError, VacancyLocationError } from './vacancy-location-exclusion.mjs';
+import { officialLocalityPostalCode, resolveSwissLocalityCanton, resolveSwissPostalCodePlace } from './swiss-locality-directory.mjs';
 import { normalizeSwissCantonCode } from './target-swiss-locations.mjs';
 export const SWISS_MEDICAL_NETWORK_BOARD_ORIGIN = 'https://www.swissmedical.net';
 export const SWISS_MEDICAL_NETWORK_BOARD_PATH = '/de/karriere/stellenangebote';
@@ -552,8 +554,10 @@ export function parseSwissMedicalNetworkPublicPostingDetail(html, card) {
     itempropNodes(hiringOrganization, 'name'),
     'hiringOrganization.name',
   ));
-  const employmentTypeText = propertyValue(one('employmentType', 'employmentType'));
-  const employmentType = normalizeSwissMedicalNetworkEmploymentType(employmentTypeText);
+  const employmentNodes = itempropNodes(root, 'employmentType');
+  const employmentType = employmentNodes.length === 1
+    ? normalizeSwissMedicalNetworkEmploymentType(propertyValue(employmentNodes[0]))
+    : '';
   const location = exactlyOneDetailNode(itempropNodes(root, 'jobLocation'), 'jobLocation');
   const address = exactlyOneDetailNode(itempropNodes(location, 'address'), 'jobLocation.address');
   const addressValue = (name) => {
@@ -589,10 +593,7 @@ export function parseSwissMedicalNetworkPublicPostingDetail(html, card) {
   const missingFields = [
     ['title', title],
     ['datePosted', datePosted],
-    ['employmentType', employmentType],
     ['hiringOrganization.name', hiringOrganizationName],
-    ['addressLocality', addressLocality],
-    ['postalCode', postalCode],
     ['streetAddress', streetAddress],
   ].filter(([, value]) => !value).map(([field]) => field);
   if (missingFields.length > 0) {
@@ -601,7 +602,7 @@ export function parseSwissMedicalNetworkPublicPostingDetail(html, card) {
       `Public detail ${card.id} omits required JobPosting field(s): ${missingFields.join(', ')}`,
     );
   }
-  if (!/^\d{4}$/.test(postalCode) || !streetAddress) {
+  if (postalCode && !/^\d{4}$/.test(postalCode)) {
     throw detailFailure('malformed-address', `Public detail ${card.id} has an incomplete PostalAddress`);
   }
   if (normalizeIdentity(title) !== normalizeIdentity(card.title)) {
@@ -614,8 +615,23 @@ export function parseSwissMedicalNetworkPublicPostingDetail(html, card) {
     throw detailFailure('non-swiss-location', `Public detail ${card.id} does not declare a Swiss job location`);
   }
 
+  let resolvedCanton;
+  if (!postalCode || !addressLocality) {
+    let canton;
+    try {
+      canton = resolveVacancyCanton(addressLocality, { fallbackCanton: null, inferCanton: resolveSwissLocalityCanton });
+    } catch (error) {
+      if (!(error instanceof VacancyLocationError)) throw error;
+    }
+    if (!canton) throw new VacancyLocationError(card.id, 'unverifiable', { sourceLocation: addressLocality });
+    resolvedCanton = canton;
+    postalCode ||= officialLocalityPostalCode(addressLocality, canton);
+  }
+  if (!employmentType) throw new VacancyEmploymentTypeError(card.id);
+
   return {
     ...card,
+    ...(resolvedCanton ? { resolvedCanton } : {}),
     title,
     description,
     datePosted,
@@ -651,4 +667,21 @@ export async function fetchSwissMedicalNetworkPublicPostingDetail(card) {
     throw detailFailure('detail-redirect-unverified', `Official public detail ${card.id} did not pass its redirect validator`);
   }
   return parseSwissMedicalNetworkPublicPostingDetail(html, card);
+}
+
+/** Keep source-wide failures atomic and apply the exclusion budget only to known vacancy defects. */
+export async function fetchSwissMedicalNetworkPublicDetails(cards, crawler) {
+  const settled = [];
+  for (const card of cards) {
+    try {
+      const value = await fetchSwissMedicalNetworkPublicPostingDetail(card);
+      settled.push({ status: 'fulfilled', value });
+    } catch (reason) {
+      if (!(reason instanceof VacancyLocationError) && !(reason instanceof VacancyEmploymentTypeError)) throw reason;
+      settled.push({ status: 'rejected', reason, url: card.publicUrl });
+    }
+    if (settled.length < cards.length) await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+  if (settled.length === 0) return { values: [] };
+  return settleVacancyLocations(crawler, settled);
 }

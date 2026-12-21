@@ -43,7 +43,8 @@ import { decode as decodeXmlEntities } from 'html-entities';
 import SWISS_LOCALITY_POSTAL_CODES from '../../data/swiss-locality-postal-codes.json' with { type: 'json' };
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripScriptsAndStyles } from './crawler-template.mjs';
-import { resolveSwissPostalCodePlace } from './swiss-locality-directory.mjs';
+import { resolveVacancyCanton } from './vacancy-canton.mjs';
+import { officialLocalityPostalCode, resolveSwissLocalityCanton, resolveSwissPostalCodePlace } from './swiss-locality-directory.mjs';
 import { readAllAttr, readAttr, readMetaContent, readTagByAttr } from './html-attr.mjs';
 import {
   fetchHtml,
@@ -349,17 +350,30 @@ export async function fetchAllTertianumJobs() {
     if (!match) {
       throw new Error(`Tertianum detail title/locality could not be reconciled for job ${listing.jobId}`);
     }
-    if (!canonicalRouteCity(match.city)) {
+    const locality = canonicalRouteCity(match.city);
+    let urlMeta = resolveTertianumAddress(match.city, match.routeRegion, match.postalCode, detail?.descriptionText);
+    if (!urlMeta && locality) {
+      let canton;
+      try {
+        canton = resolveVacancyCanton(locality.city, { fallbackCanton: null, inferCanton: resolveSwissLocalityCanton });
+      } catch (error) {
+        if (!(error instanceof VacancyLocationError)) throw error;
+      }
+      const region = routeCantonForLabel(match.routeRegion);
+      if (canton && region.recognized && (!region.canton || region.canton === canton)) {
+        const postalCode = officialLocalityPostalCode(locality.city, canton);
+        console.warn(`CRAWLER_VACANCY_POSTAL_INCONSISTENT crawler=${TERTIANUM_KEY} vacancy=${listing.jobId} location=${JSON.stringify(locality.city)} sourcePostalCode=${match.postalCode}`);
+        urlMeta = { city: locality.city, canton, postalCode };
+      }
+    }
+    if (!urlMeta) {
       settled.push({
         status: 'rejected',
-        reason: new VacancyLocationError(listing.jobId, 'unverifiable'),
+        url: listing.url,
+        reason: new VacancyLocationError(listing.jobId, 'unverifiable', { sourceLocation: match.city }),
       });
       await new Promise((resolve) => setTimeout(resolve, DETAIL_DELAY_MS));
       continue;
-    }
-    const urlMeta = resolveTertianumAddress(match.city, match.routeRegion, match.postalCode, detail?.descriptionText);
-    if (!urlMeta) {
-      throw new Error(`Tertianum detail locality/postal evidence could not be reconciled for job ${listing.jobId}`);
     }
     const city = urlMeta.city;
     const postalCode = urlMeta.postalCode;
@@ -425,7 +439,7 @@ export async function fetchAllTertianumJobs() {
 
   const seen = new Set();
   const deduped = [];
-  const { values, locationExclusions } = settleVacancyLocations(TERTIANUM_KEY, settled);
+  const { values, locationExclusions, excludedVacancyUrls } = settleVacancyLocations(TERTIANUM_KEY, settled);
   for (const job of values) {
     const k = job.url.toLowerCase();
     if (seen.has(k)) continue;
@@ -433,7 +447,7 @@ export async function fetchAllTertianumJobs() {
     deduped.push(job);
   }
   console.log(`\n📋 Total unique ${TERTIANUM_COMPANY_NAME} jobs: ${deduped.length}`);
-  return locationExclusions.count ? Object.assign(deduped, { locationExclusions }) : deduped;
+  return locationExclusions.count ? Object.assign(deduped, { locationExclusions, excludedVacancyUrls }) : deduped;
 }
 
 export function isTertianumJob(job) {

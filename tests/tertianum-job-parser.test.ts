@@ -139,7 +139,7 @@ describe('Tertianum route locality stays bound to the detail title and official 
         addressLocality: 'Aproz (Nendaz)', canton: 'VS', postalCode: '1994',
       }]);
     } else {
-      await expect(fetchAllTertianumJobs()).rejects.toThrow(/locality\/postal evidence/);
+      await expect(fetchAllTertianumJobs()).resolves.toMatchObject([{ addressLocality: 'Nendaz', canton: 'VS' }]);
     }
   });
 
@@ -240,6 +240,9 @@ describe('Tertianum snapshot publication', () => {
     const sitemap = `<urlset>${Object.keys(details).map((url) => `<url><loc>${url}</loc></url>`).join('')}</urlset>`;
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, details)));
 
+    mocks.readExisting.mockImplementation(() => [{
+      url: Object.keys(details)[0], id: 'previously-valid', companyKey: 'tertianum', slug: 'previously-valid',
+    }]);
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tertianum-location-exclusion-'));
     try {
       const result = runStandardCrawlerPipeline({
@@ -261,6 +264,7 @@ describe('Tertianum snapshot publication', () => {
           expect.anything(),
         );
         expect(mocks.writeSlice.mock.calls[0][1]).toHaveLength(4);
+        expect(mocks.writeSlice.mock.calls[0][1].some(({ id }) => id === 'previously-valid')).toBe(false);
         expect(mocks.writeSummary).toHaveBeenCalledWith(expect.objectContaining({
           locationExclusions: { count: 1, reasons: { 'location-unverifiable': 1 } },
         }));
@@ -270,13 +274,30 @@ describe('Tertianum snapshot publication', () => {
     }
   });
 
+  it('keeps the verified locality and records a contradictory source postal code', async () => {
+    const url = 'https://jobs.tertianum.ch/job/Bern-Engineer-BE-8013/1234600/';
+    const sitemap = `<urlset><url><loc>${url}</loc></url></urlset>`;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, {
+      [url]: detailHtml('Engineer'),
+    })));
+    const warn = vi.spyOn(console, 'warn');
+    try {
+      const [job] = await fetchAllTertianumJobs();
+      expect(job).toMatchObject({ addressLocality: 'Bern', canton: 'BE' });
+      expect(job.postalCode).not.toBe('8013');
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('sourcePostalCode=8013'));
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
   it('rejects a known locality with contradictory canton evidence', async () => {
     const url = 'https://jobs.tertianum.ch/job/Horgen-Engineer-BE-8810/1234600/';
     const sitemap = `<urlset><url><loc>${url}</loc></url></urlset>`;
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, {
       [url]: detailHtml('Engineer'),
     })));
-    await expect(fetchAllTertianumJobs()).rejects.toThrow(/locality\/postal evidence could not be reconciled/);
+    await expect(fetchAllTertianumJobs()).rejects.toThrow(/location exclusion limit.*excluded=1\/1/);
   });
 
   it('rejects a mixed snapshot at a mismatched detail title and leaves the previous slice untouched', async () => {

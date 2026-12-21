@@ -25,7 +25,7 @@ import {
   matchesVillaImParkPosting,
 } from '../scripts/lib/villa-im-park-job-parser.mjs';
 import { createSmnClinicParser } from '../scripts/lib/smn-clinic-job-parser.mjs';
-import { fetchCompleteSwissMedicalNetworkBoardCensus, normalizeSwissMedicalNetworkEmploymentType, parseSwissMedicalNetworkPublicPostingDetail } from '../scripts/lib/swiss-medical-network-public-board.mjs';
+import { fetchCompleteSwissMedicalNetworkBoardCensus, fetchSwissMedicalNetworkPublicDetails, normalizeSwissMedicalNetworkEmploymentType, parseSwissMedicalNetworkPublicPostingDetail } from '../scripts/lib/swiss-medical-network-public-board.mjs';
 import { isDedicatedClinicOwnedPosting } from '../scripts/update-swiss-medical-network-jobs.mjs';
 import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 
@@ -274,6 +274,41 @@ describe('Villa im Park official board census', () => {
     expect(normalizeSwissMedicalNetworkEmploymentType('Stage')).toBe('INTERN');
     expect(normalizeSwissMedicalNetworkEmploymentType('Werkvertrag')).toBe('CONTRACTOR');
     expect(normalizeSwissMedicalNetworkEmploymentType('Contrat')).toBe('');
+  });
+
+  it('uses the exact locality and official postcode when the detail omits its CAP', () => {
+    const html = detailHtml().replace('<span itemprop="postalCode">4852</span>', '');
+    expect(parseSwissMedicalNetworkPublicPostingDetail(html, {
+      id: '1001', location: 'Rothrist', title: 'Dipl. Pflegefachperson',
+    })).toMatchObject({ addressLocality: 'Rothrist', resolvedCanton: 'AG', postalCode: '4852' });
+  });
+
+  it.each([false, true])('accounts for employment and location defects together (second exclusion: %s)', async (mixed) => {
+    const cards = Array.from({ length: 5 }, (_, index) => {
+      const id = String(1001 + index);
+      return {
+        id, location: 'Rothrist', title: 'Dipl. Pflegefachperson',
+        publicUrl: `https://jobs.smartrecruiters.com/SwissMedicalNetwork1/${id}-nurse`,
+      };
+    });
+    const details = new Map(cards.map(({ publicUrl }, index) => {
+      let html = detailHtml();
+      if (index === 0) html = html.replace('FULL_TIME', 'Contrat');
+      if (index === 1 && mixed) {
+        html = html.replace('<span itemprop="postalCode">4852</span>', '').replace('>Rothrist<', '>Unknownville<');
+      }
+      return [new URL(publicUrl).pathname, html];
+    }));
+    installCensuses(new Map(), undefined, details);
+    const result = fetchSwissMedicalNetworkPublicDetails(cards, 'synthetic-clinic');
+    if (mixed) {
+      await expect(result).rejects.toThrow(/vacancy exclusion limit.*excluded=2\/5/);
+    } else {
+      const { values, locationExclusions, vacancyExclusions } = await result;
+      expect(values).toHaveLength(4);
+      expect(locationExclusions.count).toBe(0);
+      expect(vacancyExclusions).toEqual({ count: 1, reasons: { 'employment-type-ambiguous': 1 } });
+    }
   });
 
   it('normalizes embedded line breaks in official card and JobPosting titles before comparing them', async () => {

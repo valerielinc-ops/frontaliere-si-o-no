@@ -14,7 +14,7 @@ import { normalizeAnyCantonCode } from './crawler-location-config.mjs';
 import { inferAnyCanton } from './target-swiss-locations.mjs';
 import {
   fetchCompleteSwissMedicalNetworkBoardCensus,
-  fetchSwissMedicalNetworkPublicPostingDetail,
+  fetchSwissMedicalNetworkPublicDetails,
   normalizeSwissMedicalNetworkIdentity,
   SwissMedicalNetworkPublicDetailError,
   SWISS_MEDICAL_NETWORK_BOARD_URL,
@@ -65,7 +65,7 @@ function buildVillaImParkJob(detail) {
     );
   }
   const { description, descriptionByLocale, sourceLang } = sourceLocaleDescription(detail.description);
-  const canton = normalizeAnyCantonCode(detail.addressRegion)
+  const canton = detail.resolvedCanton || normalizeAnyCantonCode(detail.addressRegion)
     || inferAnyCanton(detail.addressLocality)
     || '';
 
@@ -114,18 +114,15 @@ export async function fetchAllVillaImParkJobs() {
   }
 
   const jobs = [];
-  for (const card of villaCards) {
-    // The public board card is the only clinic-ownership evidence. The linked
-    // detail must then independently supply every required JobPosting field.
-    // eslint-disable-next-line no-await-in-loop
-    const detail = await fetchSwissMedicalNetworkPublicPostingDetail(card);
+  const { values, locationExclusions, vacancyExclusions, excludedVacancyUrls } = await fetchSwissMedicalNetworkPublicDetails(villaCards, VILLA_IM_PARK_KEY);
+  for (const detail of values) {
     if (normalizeSwissMedicalNetworkIdentity(detail.hospital) !== TARGET_HOSPITAL_LABEL) {
       throw new SwissMedicalNetworkPublicDetailError(
         'clinic-identity-drift',
-        `Official public detail ${card.id} lost Villa im Park board ownership`,
+        `Official public detail ${detail.id} lost Villa im Park board ownership`,
       );
     }
     jobs.push(buildVillaImParkJob(detail));
   }
-  return jobs;
+  return vacancyExclusions?.count ? Object.assign(jobs, { locationExclusions, vacancyExclusions, excludedVacancyUrls }) : jobs;
 }

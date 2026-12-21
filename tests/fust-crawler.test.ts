@@ -13,6 +13,7 @@ import {
   assertFustAdapterParity,
   buildFustAdapterConfig,
   buildFustPublishPlan,
+  createFustPacedFetch,
   deriveFustWorkplaceCanton,
   ensureUniqueFustSlugs,
   ensureAdapterSeedUrls,
@@ -1161,5 +1162,35 @@ describe('Fust post-crawl reconciliation', () => {
     expect(calls.summary!.total).toBe(1);
     expect(calls.assembled).toBe(true);
     expect(result).toEqual({ total: 1, archived: 0 });
+  });
+});
+
+describe('Fust paced discovery and detail transport', () => {
+  it('paces both passes and stops queued requests on the first HTTP 429', async () => {
+    vi.useFakeTimers();
+    try {
+      const starts: number[] = [];
+      const raw = vi.fn(async () => {
+        starts.push(Date.now());
+        return new Response(null, { status: starts.length === 1 ? 200 : 429 });
+      });
+      const fetch = createFustPacedFetch(raw);
+      const first = await fetch('https://jobs.fust.ch/first/');
+      expect(first.status).toBe(200);
+      const refreshes = Promise.allSettled([
+        fetch('https://jobs.fust.ch/second/'),
+        fetch('https://jobs.fust.ch/third/'),
+      ]);
+      await vi.advanceTimersByTimeAsync(1100);
+      const results = await refreshes;
+      expect(starts[1] - starts[0]).toBeGreaterThanOrEqual(1000);
+      expect(raw).toHaveBeenCalledTimes(2);
+      expect(results).toHaveLength(2);
+      for (const result of results) {
+        expect(result).toMatchObject({ status: 'rejected', reason: { code: 'FUST_HOST_RATE_LIMITED' } });
+      }
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

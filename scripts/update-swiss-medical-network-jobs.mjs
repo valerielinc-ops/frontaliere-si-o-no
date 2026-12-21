@@ -43,7 +43,7 @@ import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import {
   fetchCompleteSwissMedicalNetworkBoardCensus,
-  fetchSwissMedicalNetworkPublicPostingDetail,
+  fetchSwissMedicalNetworkPublicDetails,
   SwissMedicalNetworkPublicDetailError,
   SWISS_MEDICAL_NETWORK_BOARD_URL,
 } from './lib/swiss-medical-network-public-board.mjs';
@@ -140,7 +140,7 @@ export function isDedicatedClinicOwnedPosting(card, _legacySliceIds = null) {
 export function buildJobFromPublicDetail(detail) {
   const slug = slugify(detail.title, 'swiss-medical-network');
   const city = detail.addressLocality;
-  const canton = normalizeAnyCantonCode(detail.addressRegion) || inferAnyCanton(city) || '';
+  const canton = detail.resolvedCanton || normalizeAnyCantonCode(detail.addressRegion) || inferAnyCanton(city) || '';
   const publication = sourcePostingDateFields(detail.datePosted);
   if (publication.postingDateSource !== 'reported') {
     throw new SwissMedicalNetworkPublicDetailError(
@@ -188,20 +188,21 @@ export function buildJobFromPublicDetail(detail) {
  * one successful miss under the existing grace, so one zero cannot retire the
  * slice immediately.
  */
-export function mergeSwissMedicalNetworkCompanyJobs(existingCompanyJobs, discoveredJobs, census) {
+export function mergeSwissMedicalNetworkCompanyJobs(existingCompanyJobs, discoveredJobs, census, excludedVacancyUrls = []) {
   const authoritativeGlobalZero = census?.total === 0
     && census?.pageCount === 1
     && Array.isArray(census?.cards)
     && census.cards.length === 0
     && discoveredJobs.length === 0;
+  const rejectedKeys = new Set(excludedVacancyUrls.map(extractStableJobId));
   return mergePreserveLocaleData(
-    existingCompanyJobs,
+    existingCompanyJobs.filter((job) => !rejectedKeys.has(extractStableJobId(job.url))),
     discoveredJobs,
     authoritativeGlobalZero ? { sourceProvenEmptySnapshot: true } : {},
   );
 }
 
-async function mergeJobs(discoveredJobs, census) {
+async function mergeJobs(discoveredJobs, census, excludedVacancyUrls) {
   const existing = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS);
   const allJobs = Array.isArray(existing) ? [...existing] : [];
   const nonCompanyJobs = allJobs.filter((j) => !isSwissMedicalJob(j));
@@ -219,7 +220,7 @@ async function mergeJobs(discoveredJobs, census) {
   // token is found), so a SmartRecruiters title/slug rewrite no longer
   // orphans the job's previousSlugs/previousSlugsByLocale/firstSeenAt
   // history the way the previous exact-URL-keyed merge did (issue #3699).
-  const merged = mergeSwissMedicalNetworkCompanyJobs(existingCompanyJobs, discoveredJobs, census).map((job) => ({
+  const merged = mergeSwissMedicalNetworkCompanyJobs(existingCompanyJobs, discoveredJobs, census, excludedVacancyUrls).map((job) => ({
     ...job,
     company: COMPANY_NAME,
     companyKey: COMPANY_KEY,
@@ -277,22 +278,12 @@ async function main() {
   const skippedDedicated = census.cards.length - postings.length;
   console.log(`  📋 Public board: ${postings.length} / ${census.total} cards for the umbrella (skipped ${skippedDedicated} exact clinic-owned labels)`);
 
-  // Build the complete detail set before any write. A single linked detail
-  // failure leaves the previous snapshot intact instead of publishing a
-  // partial board.
-  const discoveredJobs = [];
-  for (const card of postings) {
-    // eslint-disable-next-line no-await-in-loop
-    const detail = await fetchSwissMedicalNetworkPublicPostingDetail(card);
-    const job = buildJobFromPublicDetail(detail);
-    console.log(`    ✅ ${job.title} → ${job.location || '?'} (${job.canton || '?'})`);
-    discoveredJobs.push(job);
-    // Small delay to be respectful to the public posting host.
-    await new Promise((r) => setTimeout(r, 150));
-  }
+  const { values, locationExclusions, vacancyExclusions, excludedVacancyUrls } = await fetchSwissMedicalNetworkPublicDetails(postings, COMPANY_KEY);
+  const discoveredJobs = values.map(buildJobFromPublicDetail);
+  console.log(`  📋 Swiss Medical Network details extracted: ${discoveredJobs.length}`);
 
   updateAdapterConfig();
-  await mergeJobs(discoveredJobs, census);
+  await mergeJobs(discoveredJobs, census, excludedVacancyUrls);
   // The base crawler seeds the per-crawler slice from the fresh data/jobs.json
   // before localizing (see runDedicatedBaseCrawler), so the stale committed
   // slice no longer collapses the freshly-expanded crawl.
@@ -320,7 +311,7 @@ async function main() {
 
   const _durationMs = getCrawlerElapsedMs();
   writeJobsCrawlerSlice(COMPANY_KEY, companyJobs);
-  writeSummaryCrawlerSlice({ key: COMPANY_KEY, label: 'Swiss Medical Network', generatedAt: new Date().toISOString(), total: companyJobs.length, newCount: diff.newJobs.length, updatedCount: diff.updatedJobs.length, removedCount: diff.removedJobs.length, unchangedCount: diff.unchangedCount, durationMs: _durationMs, avgDurationMs: _durationMs, durationHistory: [_durationMs], newJobs: diff.newJobs.slice(0, 30), updatedJobs: diff.updatedJobs.slice(0, 30), removedJobs: diff.removedJobs.slice(0, 30), unchangedJobs: (diff.unchangedJobs || []).slice(0, 30) });
+  writeSummaryCrawlerSlice({ key: COMPANY_KEY, label: 'Swiss Medical Network', generatedAt: new Date().toISOString(), total: companyJobs.length, newCount: diff.newJobs.length, updatedCount: diff.updatedJobs.length, removedCount: diff.removedJobs.length, unchangedCount: diff.unchangedCount, ...(locationExclusions?.count ? { locationExclusions } : {}), ...(vacancyExclusions?.count ? { vacancyExclusions } : {}), parsed: discoveredJobs.length, durationMs: _durationMs, avgDurationMs: _durationMs, durationHistory: [_durationMs], newJobs: diff.newJobs.slice(0, 30), updatedJobs: diff.updatedJobs.slice(0, 30), removedJobs: diff.removedJobs.slice(0, 30), unchangedJobs: (diff.unchangedJobs || []).slice(0, 30) });
   await assembleJobsDataset();
 }
 
