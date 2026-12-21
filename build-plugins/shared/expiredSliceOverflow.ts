@@ -310,6 +310,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       return;
     }
     this.addPathScopedRecord(job, slug, identity, rank);
+    this.applyUnresolvedPathClaims(slug);
   }
 
   private rememberUnresolvedPathClaims(job: T, slug: string, rank: number): void {

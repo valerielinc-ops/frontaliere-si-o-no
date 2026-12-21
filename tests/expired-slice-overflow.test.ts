@@ -471,6 +471,54 @@ describe('expired slice overflow', () => {
     }
   });
 
+  it('keeps later exact owners fail-closed after a same-rank unresolved claim', () => {
+    const slug = 'role-example-buchs';
+    const agPath = buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, '');
+    const tiPath = buildCanonicalJobDetailPath('it', 'TI', slug).replace(/^\/+|\/+$/g, '');
+    const sgPath = buildCanonicalJobDetailPath('it', 'SG', slug).replace(/^\/+|\/+$/g, '');
+    const initial = {
+      id: 'initial-ag-ti-owner',
+      url: 'https://example.test/jobs/initial-ag-ti-owner',
+      slug,
+      slugByLocale: { it: slug },
+      title: 'Initial role in Buchs',
+      location: 'Buchs',
+      canton: 'AG',
+      routeOwners: [{ locale: 'it', slug, path: '/' + tiPath, canton: 'TI' }],
+    };
+    const unresolved = {
+      id: 'unresolved-exact-owner',
+      url: 'https://example.test/jobs/unresolved-exact-owner',
+      slug,
+      slugByLocale: { it: slug },
+      title: 'Unresolved exact role in Buchs',
+      location: 'Buchs',
+      canton: 'ZZ',
+      routeOwners: [],
+    };
+    const later = {
+      id: 'later-sg-owner',
+      url: 'https://example.test/jobs/later-sg-owner',
+      slug,
+      slugByLocale: { it: slug },
+      title: 'Later role in Buchs SG',
+      location: 'Buchs',
+      canton: 'SG',
+      routeOwners: [],
+    };
+    const overflow = new ExpiredSliceOverflow<typeof initial>();
+    const owners = new ExpiredArchiveOwnerIndex(new Map<string, typeof initial>(), overflow, (candidate) => candidate === slug);
+    try {
+      owners.add([initial, unresolved, later], 1, () => 1);
+      expect(owners.pathScopedRoutes(slug)).toEqual([]);
+      expect(owners.hasRouteClaim(agPath)).toBe(true);
+      expect(owners.hasRouteClaim(tiPath)).toBe(true);
+      expect(owners.hasRouteClaim(sgPath)).toBe(true);
+      expect(owners.matchesRoute(later, sgPath)).toBe(false);
+      expect(owners.exactClaimStats()).toEqual({ claims: 3, resolved: 0, payloadMissing: 0, ambiguous: 3, unverified: 0 });
+    } finally { overflow.close(); }
+  });
+
   it('does not admit a route whose explicit owner canton is unknown', () => {
     const slug = 'role-example-buchs';
     const record = {
