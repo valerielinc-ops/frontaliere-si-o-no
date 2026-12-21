@@ -99,7 +99,17 @@ describe('load-rc-env shouldMaskRcValue', () => {
       'DECISION_USE_PORTAL_PAGE',
       'JOB_ALERT_CANDIDATE_INDEX_MODE',
       'JOB_EMAIL_RANKING_IMPRESSIONS_MODE',
+      'SOCIAL_AI_LABEL_MODE',
+      'SOCIAL_EXPLAINER_THEME',
       'SOCIAL_EXPLAINER_VOICE_PROVIDER',
+      'SOCIAL_LONG_CUT_WEEKDAY',
+      'SOCIAL_TOKEN_REAUTH_MODE',
+      'SOCIAL_TOPIC_FEED_WEIGHT',
+      'SOCIAL_VIDEO_FACEBOOK_MODE',
+      'SOCIAL_VIDEO_LINKEDIN_MODE',
+      'SOCIAL_VIDEO_THREADS_MODE',
+      'SOCIAL_VIDEO_YOUTUBE_MODE',
+      'TIKTOK_STUDIO_BROWSER_INSIGHTS_APPROVED',
       'TIKTOK_VIDEO_CREATIVE_MODE',
     ]);
   });
@@ -163,6 +173,41 @@ globalThis.fetch = async (url) => {
         'NEWSLETTER_AC_SCHEME=legacy',
         `RESEND_API_KEY=${SECRET}`,
       ]);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('social credentials scoped by namespace', () => {
+  const ROOT = path.resolve(__dirname, '..');
+  it('loads explicitly requested server values without client fallback or conditional values', () => {
+    const dir = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'social-rc-scope-'));
+    try {
+      const githubEnv = path.join(dir, 'github-env');
+      const preload = path.join(dir, 'fake-fetch.mjs');
+      fs.writeFileSync(preload, `
+        globalThis.fetch = async (url) => {
+          const server = String(url).includes('namespaces/firebase-server');
+          const parameters = server
+            ? { SERVER_THREADS_APP_SECRET: { defaultValue: { value: 'server-only-value' } }, SERVER_YOUTUBE_REFRESH_TOKEN: { conditionalValues: { hidden: { value: 'conditional-value' } } } }
+            : { WORKFLOW_API_KEY: { defaultValue: { value: 'workflow-test-value' } }, SERVER_THREADS_APP_SECRET: { defaultValue: { value: 'client-wrong-value' } }, SERVER_YOUTUBE_REFRESH_TOKEN: { defaultValue: { value: 'client-wrong-token' } } };
+          return new Response(JSON.stringify({ parameters }), { status: 200 });
+        };
+      `);
+      const run = (args: string[]) => spawnSync(process.execPath, ['--import', pathToFileURL(preload).href, path.join(ROOT, 'scripts/load-rc-env.mjs'), ...args], {
+        encoding: 'utf8', timeout: 60_000,
+        env: { PATH: `${path.dirname(process.execPath)}:/usr/bin:/bin`, GITHUB_ENV: githubEnv, REMOTE_CONFIG_ACCESS_TOKEN: 'synthetic-token', REMOTE_CONFIG_PROJECT_ID: 'test-project' },
+      });
+      expect(run([]).status).toBe(0);
+      expect(fs.existsSync(githubEnv)).toBe(false);
+      const result = run(['--only-env=WORKFLOW_API_KEY,SERVER_THREADS_APP_SECRET,SERVER_YOUTUBE_REFRESH_TOKEN']);
+      expect(result.status, result.stderr).toBe(0);
+      const content = fs.readFileSync(githubEnv, 'utf8');
+      expect(content).toContain('WORKFLOW_API_KEY=workflow-test-value');
+      expect(content).toContain('SERVER_THREADS_APP_SECRET=server-only-value');
+      expect(content).not.toContain('client-wrong');
+      expect(content).not.toContain('conditional-value');
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
