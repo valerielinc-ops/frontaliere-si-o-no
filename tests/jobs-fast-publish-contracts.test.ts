@@ -1,7 +1,8 @@
+import { AGENT_SEARCH_HEAD_HTML, articlesApiBaseScriptTag, setAgentSearchMetaForTests } from "../infra/cloudflare-worker/locale-router.js";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   acquireFastLaneWritableBatch,
   assertFastJobSitemapTargets,
@@ -59,6 +60,19 @@ const renderedJobParityFixture = `<!doctype html>
 const employerLink = '<p class=cbl><a href="/aziende/endress-hauser/">Endress+Hauser: offerte di lavoro &rarr;</a></p>';
 
 describe("jobs fast-publish parity diagnostics", () => {
+  beforeEach(() => setAgentSearchMetaForTests(false));
+  afterEach(() => setAgentSearchMetaForTests());
+
+  it.each([true, false])("matches live agent search metadata only when enabled (%s)", (enabled) => {
+    setAgentSearchMetaForTests(enabled);
+    const rendered = "<html><head><meta charset=utf-8></head><body></body></html>";
+    const live = rendered
+      .replace("<head>", "<head>" + articlesApiBaseScriptTag())
+      .replace("</head>", AGENT_SEARCH_HEAD_HTML + "</head>");
+    const comparison = normalizeJobHtmlForParity(live, rendered, []);
+    expect(comparison.live === comparison.rendered).toBe(enabled);
+  });
+
   it("compares the real page shape after the edge bootstrap and ignores only related jobs and the edge challenge", () => {
     const expectedRelatedHrefs = ["/cerca-lavoro-basilea/esempio/", "/cerca-lavoro-basilea/altra-offerta/"];
     const fixedRender = renderedJobParityFixture.replace("<section", `${employerLink}\n<section`);
