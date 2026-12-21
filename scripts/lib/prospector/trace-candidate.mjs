@@ -1,11 +1,118 @@
+import { isIP } from 'node:net';
 import { resolveDomain as defaultResolveDomain } from './domain-resolve.mjs';
 import { isRetryableTraceStatus, traceCareers as defaultTraceCareers, traceFromCareersUrl as defaultTraceFromCareersUrl } from './careers-trail.mjs';
-import { registrableDomain } from './registrable.mjs';
+import { isCovered, normalizeCompanyName } from './coverage.mjs';
+import { checkEmployerIdentity } from './employer-identity.mjs';
+import { probeTenant } from './tenant-enum.mjs';
+import { listingPathHints } from './platform-registry.mjs';
+import { NON_PLATFORM_HOSTS } from './config.mjs';
+import { normalizeHost, registrableDomain } from './registrable.mjs';
 
-function employerIdentity(candidate) {
+export function applicationHostDomain(host) {
+  if (typeof host !== 'string' || !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])$/i.test(host)
+    || isIP(host)) return '';
+  return registrableDomain(host);
+}
+
+export function indexApplicationHostOwners(candidates) {
+  const owners = new Map();
+  for (const candidate of candidates) {
+    const name = normalizeCompanyName(candidate.name || '');
+    for (const host of [...(candidate.applyHosts || []), candidate.domain]) {
+      const domain = applicationHostDomain(host);
+      if (!domain) continue;
+      if (!owners.has(domain)) owners.set(domain, new Set());
+      owners.get(domain).add(name || null);
+    }
+  }
+  return owners;
+}
+
+export function applicationDomainHints(candidate, owners, registry) {
+  if (!candidate.sources?.includes('seco')) return [];
+  const name = normalizeCompanyName(candidate.name || '');
+  return [...new Set((candidate.applyHosts || []).map(applicationHostDomain).filter((domain) => {
+    if (!domain || !name || NON_PLATFORM_HOSTS.has(domain) || domain === 'jobcloud.ch'
+      || registry?.platforms?.[domain]) return false;
+    const claimants = owners.get(domain);
+    return claimants?.size === 1 && claimants.has(name);
+  }))];
+}
+
+function applicationTenants(candidate, registry) {
+  if (!candidate.sources?.includes('seco') || candidate.domain) return [];
+  const hosts = (candidate.applyHosts || []).filter((host) => {
+    const domain = applicationHostDomain(host);
+    const platform = registry?.platforms?.[domain];
+    if (!platform || platform.status !== 'confirmed' || domain === 'refline.ch'
+      || NON_PLATFORM_HOSTS.has(domain) || normalizeHost(host) === domain) return false;
+    if (platform.tenantShape === 'subdomain') return true;
+    return platform.tenantShape === 'mixed' && platform.hostSamples?.includes(host);
+  });
+  const paths = registry?.platforms?.['refline.ch']?.status === 'confirmed'
+    ? (candidate.applyTenantPaths || []).filter((value) => /^apply\.refline\.ch\/\d+$/.test(value))
+    : [];
+  return [...new Set([...hosts, ...paths])];
+}
+
+export function indexApplicationTenants(candidates, registry) {
+  const claims = new Map();
+  const occupied = new Set(candidates.map((candidate) => candidate.tenantHost?.toLowerCase()).filter(Boolean));
+  for (const candidate of candidates) {
+    for (const tenant of applicationTenants(candidate, registry)) {
+      if (occupied.has(tenant)) continue;
+      if (!claims.has(tenant)) claims.set(tenant, []);
+      claims.get(tenant).push(candidate.key);
+    }
+  }
+  const byCandidate = new Map();
+  for (const [tenant, keys] of claims) {
+    if (keys.length !== 1) continue;
+    const [key] = keys;
+    if (!byCandidate.has(key)) byCandidate.set(key, tenant);
+  }
+  return byCandidate;
+}
+
+export async function verifyApplicationTenant(candidate, tenant, registry, coverage, probe = probeTenant) {
+  if (!tenant || candidate.status !== 'new'
+    || isCovered(coverage, { ...candidate, sourceHost: tenant }).covered) return null;
+  const [host, path] = tenant.split('/');
+  const platform = registrableDomain(host);
+  try {
+    const report = await probe(tenant, { paths: listingPathHints(registry.platforms[platform]) });
+    if (!report.live || !report.company || !report.vacancyCount) return null;
+    if (checkEmployerIdentity({ company: report.company }, report.url, {}, candidate).status !== 'match') return null;
+    const observed = new URL(report.url);
+    if (!/^https?:$/.test(observed.protocol) || observed.username || observed.password
+      || observed.port || normalizeHost(observed.hostname) !== host
+      || (path && observed.pathname.split('/')[1] !== path)) return null;
+    return {
+      platform,
+      tenantHost: tenant,
+      careersUrl: `${observed.origin}${observed.pathname}`,
+      vacancyCount: report.vacancyCount,
+      vacancySignals: report.signals,
+      trailVia: 'seco_apply_tenant',
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function traceWithApplicationTenant(candidate, deps = {}) {
+  const tenantPatch = await verifyApplicationTenant(
+    candidate, deps.applicationTenant, deps.registry, deps.coverage, deps.probeApplicationTenant,
+  );
+  if (tenantPatch) return { c: candidate, verdict: 'application_tenant', tenantPatch };
+  return traceCandidate(candidate, deps);
+}
+
+function employerIdentity(candidate, applyDomainHints) {
   const tried = new Set(candidate.emailDomainHintsTried || []);
   const hints = candidate.emailDomainHints || [];
   const identity = { name: candidate.name, city: candidate.city, zip: candidate.zip };
+  if (applyDomainHints?.length) identity.applyDomainHints = applyDomainHints;
   if (!hints.length) return identity;
   // A hint can pass as the owner and then prove unusable: untried ones go first.
   return { ...identity, domainHints: [...hints.filter((d) => !tried.has(d)), ...hints.filter((d) => tried.has(d))] };
@@ -40,7 +147,7 @@ export async function traceCandidate(candidate, deps = {}) {
   let domain = candidate.domain ? registrableDomain(candidate.domain) : null;
   let resolution = null;
   if (!domain && !candidate.careersUrl) {
-    const identity = employerIdentity(candidate);
+    const identity = employerIdentity(candidate, deps.applyDomainHints);
     const resolverOptions = domainResolverOptions(deps);
     resolution = resolverOptions ? await resolve(identity, resolverOptions) : await resolve(identity);
     domain = resolution.domain;
@@ -100,7 +207,7 @@ export async function traceCandidate(candidate, deps = {}) {
   // the employer independently before allowing the candidate into SYNTHESIZE
   // or attributing any outbound host to it.
   if (!domain && candidate.careersUrl) {
-    const identity = employerIdentity(candidate);
+    const identity = employerIdentity(candidate, deps.applyDomainHints);
     const resolverOptions = domainResolverOptions(deps);
     resolution = resolverOptions ? await resolve(identity, resolverOptions) : await resolve(identity);
     domain = resolution?.domain ? registrableDomain(resolution.domain) : null;
