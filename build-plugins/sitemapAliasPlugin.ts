@@ -267,8 +267,9 @@ export async function reconcileRemainingSitemapsWithDist(
  * A copy still present in dist/ keeps its content-derived lastmod; an absent
  * one is listed undated, because this build holds nothing that dates it.
  *
- * Both writers of the index call this: the plugin's closeBundle and
- * scripts/ci/reconcile-rehydrated-sitemaps.ts.
+ * Every writer of the index calls this: the plugin's closeBundle,
+ * plateAuctionsPagesPlugin's closeBundle (it rewrites the index after adding
+ * its shards) and scripts/ci/reconcile-rehydrated-sitemaps.ts.
  */
 export async function discoverSitemapIndexEntries(
   distDir: string,

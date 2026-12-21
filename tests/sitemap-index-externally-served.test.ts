@@ -141,11 +141,21 @@ describe('discoverSitemapIndexEntries', () => {
     expect(xml).toContain(`<loc>${BASE}/sitemap-pages.xml</loc>`);
   });
 
-  it('is what both index writers call', () => {
-    const plugin = fs.readFileSync(path.join(REPO_ROOT, 'build-plugins/sitemapAliasPlugin.ts'), 'latin1');
-    const rehydrated = fs.readFileSync(path.join(REPO_ROOT, 'scripts/ci/reconcile-rehydrated-sitemaps.ts'), 'utf8');
-    expect(plugin).toContain('const discovered = await discoverSitemapIndexEntries(distDir);');
-    expect(rehydrated).toContain('const discovered = await discoverSitemapIndexEntries(distDir);');
+  it('is what every index writer calls', () => {
+    const writers = [
+      'build-plugins/sitemapAliasPlugin.ts',
+      'build-plugins/plateAuctionsPagesPlugin.ts',
+      'scripts/ci/reconcile-rehydrated-sitemaps.ts',
+    ];
+    for (const writer of writers) {
+      const source = fs.readFileSync(path.join(REPO_ROOT, writer), 'latin1');
+      expect(source, writer).toContain('const discovered = await discoverSitemapIndexEntries(distDir);');
+      // The alias plugin defines discoverSitemapIndexEntries on top of
+      // discoverSitemapFiles; every other writer must not bypass it.
+      if (writer !== 'build-plugins/sitemapAliasPlugin.ts') {
+        expect(source, writer).not.toContain('discoverSitemapFiles(');
+      }
+    }
   });
 });
 
