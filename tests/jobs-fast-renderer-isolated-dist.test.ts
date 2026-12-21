@@ -7,11 +7,14 @@ import {
   buildFastLaneExpectedPagePlan,
   buildFastLaneHubVisibleJobIdsByLocale,
   checkJobPageContracts,
+  fastShardOriginUrl,
   prepareSitemapUpdates,
   previousJobSitemapEntriesToRemove,
   publishPreparedFastBatch,
   validateFirstPartyAssets,
-  verifyPublishedPagesAndSitemaps,
+  readPropagatedFastBatch,
+  verifyPublishedDetails,
+  verifyPublishedSitemaps,
 } from '../scripts/publish-jobs-fast.mjs';
 import {
   ACTIVE_JOB_PAGE_LOCALES,
@@ -19,6 +22,13 @@ import {
   localizedActiveJobSlug,
 } from '../build-plugins/shared/activeJobPageSelection';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+
+import {
+  fetchFastPageGeneration,
+  probeFastPagesOrigin,
+  propagateFastShards,
+  stampFastShardPages,
+} from '../scripts/lib/jobs-fast-pages-propagation.mjs';
 
 const roots: string[] = [];
 const controlledEnvNames = [
@@ -240,7 +250,7 @@ describe('fast publisher isolated renderer dist', () => {
         update.kind === "canton-list" && update.canton === "ZH");
       expect(hub.grid).toContain('class="jc-link"');
       hub.grid = hub.grid.replace('</section>', '<img src="/images/brands/example.png"></section>');
-      const stagedHub = `<html><body>${hub.grid}</body></html>`;
+      const stagedHub = `<html><head></head><body>${hub.grid}</body></html>`;
       await assertHubUpdateSelection(hub, stagedHub);
       const full = { ...receipt, hubUpdates: [hub] };
       expect(await validateFirstPartyAssets(full, distDir, async () => new Response(null))).toEqual([]);
@@ -250,8 +260,8 @@ describe('fast publisher isolated renderer dist', () => {
         .flatMap((entry: { variants: { cantonSlug: string; locale: string }[] }) => entry.variants)
         .map(({ cantonSlug, locale }: { cantonSlug: string; locale: string }) =>
           `<sitemap><loc>${apex}/sitemap-jobs-${cantonSlug}-${locale}.xml</loc></sitemap>`).join('') + '</sitemapindex>';
-      const sitemapPayload = await prepareSitemapUpdates(
-        full, path.join(root, 'test-publish'), [], new Map(), {}, fullBuildSitemapLocs,
+      const planSitemaps = (selected: typeof full) => prepareSitemapUpdates(
+        selected, path.join(root, 'test-publish'), [], new Map(), {}, fullBuildSitemapLocs,
         new Set(), empty, async (url: string) => url.endsWith('/sitemap-index.xml') ? index : empty,
       );
       const pendingHubs = new Set<string>();
@@ -261,47 +271,117 @@ describe('fast publisher isolated renderer dist', () => {
         if (html === undefined) throw new Error(`Fixture not published: ${url}`);
         return html;
       };
-      const simulate = (failHub: boolean, retry = false, loseLease = false) => publishPreparedFastBatch({
-        hubUpdates: loseLease ? [hub, { ...hub, path: '/second-hub/' }] : [hub],
-        assertWriterHealthy: () => {
-          if (loseLease && calls.includes('verify-hub')) throw new Error('writer lease lost');
-        },
-        queueHubs: async () => { calls.push('queue'); pendingHubs.add(hub.path); },
-        writeShards: async () => {
-          calls.push('shards');
-          if (!retry) for (const page of receipt.pages) {
-            serve.set(page.path, fs.readFileSync(path.join(distDir, page.path.slice(1), 'index.html'), 'utf8'));
-          }
-          // The shard's CDN pass changes asset URLs while preserving the ordered cards.
-          const withCdn = stagedHub.replace('src="/images/brands/', 'src="https://cdn.frontaliereticino.ch/images/brands/');
-          serve.set(hub.path, failHub ? withCdn.replaceAll('class="jc-link"', 'class="other"') : withCdn);
-        },
-        purgeShards: async () => { calls.push('purge'); },
-        writeSitemaps: async () => {
-          calls.push('sitemaps');
-          if (!retry) for (const [pathname, xml] of sitemapPayload.updates) serve.set(pathname, xml);
-        },
-        verifyDetails: async () => {
-          calls.push('verify-details');
-          return verifyPublishedPagesAndSitemaps(
-            retry ? { pages: [] } : full, retry ? new Map() : sitemapPayload.updates,
-            distDir, sitemapPayload.removalsByPath, fetchPublished,
-          );
-        },
-        saveJobs: async () => { calls.push('state'); if (!retry) savedJobs.add(job.id); },
-        verifyHub: async (update: typeof hub) => {
-          calls.push('verify-hub');
-          await assertHubUpdateSelection(update, await fetchPublished(apex + update.path));
-        },
-        acknowledgeHubs: async (paths: string[]) => {
-          calls.push('ack'); for (const route of paths) pendingHubs.delete(route);
-        },
+      const timedOutPage = { id: 'pending-second-offer', path: '/waiting/offer/', locale: 'it' };
+      const scopeForRoute = (route: string) => ({
+        section: route.startsWith('/waiting/') ? 'waiting' : 'zurigo', locale: 'it',
       });
+      const oldPosting = '<head></head><body>older deployment</body>';
+      const simulate = (failHub: boolean, retry = false, loseLease = false, corrupt = false) => {
+        const hubUpdates = loseLease ? [hub, { ...hub, path: '/second-hub/' }] : [hub];
+        const plan = { ...full, pages: retry ? [] : [...full.pages, timedOutPage], hubUpdates };
+        const staged = new Map<string, ReturnType<typeof stampFastShardPages>[number]>();
+        const withCdn = stagedHub.replace('src="/images/brands/', 'src="https://cdn.frontaliereticino.ch/images/brands/');
+        const hubHtml = failHub ? withCdn.replaceAll('class="jc-link"', 'class="other"') : withCdn;
+        let now = 0;
+        let oldOriginResponses = 0;
+        let oldPublicResponses = 0;
+        let selected = plan;
+        const verified = (url: string) => fetchFastPageGeneration(url, staged.get(new URL(url).pathname)!.marker, {
+          assertHealthy: () => {},
+          wait: async () => {},
+          fetchText: async (url: string) => {
+            if (oldPublicResponses++ === 0) return oldPosting;
+            return fetchPublished(url);
+          },
+        });
+        return publishPreparedFastBatch({
+          assertWriterHealthy: () => {
+            if (loseLease && calls.includes('verify-hub')) throw new Error('writer lease lost');
+          },
+          queueHubs: async () => { calls.push('queue'); pendingHubs.add(hub.path); },
+          writeShards: async () => {
+            calls.push('shards');
+            const pages = [{ route: hub.path, html: hubHtml }];
+            if (!retry) for (const page of receipt.pages) {
+              const html = fs.readFileSync(path.join(distDir, page.path.slice(1), 'index.html'), 'utf8');
+              pages.push({ route: page.path, html });
+            }
+            const stamped = stampFastShardPages(pages);
+            const alreadyStamped = pages.map(({ route }, index) => ({ route, html: stamped[index].html }));
+            expect(stampFastShardPages(alreadyStamped)).toEqual(stamped);
+            if (pages.length > 1) {
+              const changed = [...pages.slice(0, -1), { ...pages.at(-1)!, html: pages.at(-1)!.html + ' ' }];
+              expect(stampFastShardPages(changed)[0].marker).not.toBe(stamped[0].marker);
+            }
+            pages.forEach(({ route }, index) => {
+              const page = stamped[index];
+              staged.set(route, corrupt ? { ...page, html: page.html.replaceAll('JobPosting', 'BrokenPosting') } : page);
+            });
+            const origin = fastShardOriginUrl('zurigo', 'it', hub.path, 'zurigo-hash-v1');
+            return [
+              { key: 'zurigo:it', pushedAt: 0, sentinels: [{ url: origin, marker: staged.get(hub.path)!.marker }] },
+              ...(retry ? [] : [{ key: 'waiting:it', pushedAt: 0, sentinels: [{ url: new URL(timedOutPage.path, origin).href, marker: 'never-ready' }] }]),
+            ];
+          },
+          purgeShards: (pushes) => propagateFastShards(pushes, {
+            assertHealthy: () => {},
+            now: () => now,
+            wait: async (ms: number) => { now += ms; if (ms === 30_000) calls.push('settled'); },
+            timeoutMs: 100,
+            pollMs: 10,
+            probe: (url: string, marker: string, timeout: number) => probeFastPagesOrigin(url, marker, timeout, async (target: URL) => {
+              expect(target.searchParams.get('_jobs_fast')).toBeTruthy();
+              const page = staged.get(target.pathname);
+              const old = !page || oldOriginResponses++ < 2;
+              const cached = page && oldOriginResponses === 3;
+              return new Response(old ? oldPosting : page!.html, {
+                headers: { 'x-cache': cached ? 'HIT' : 'MISS', age: cached ? '7' : '0' },
+              });
+            }),
+            purge: async ({ key }: { key: string }) => {
+              expect(oldOriginResponses).toBe(4);
+              expect(key).toBe('zurigo:it');
+              calls.push('purge');
+              for (const [route, { html }] of staged) serve.set(route, html);
+            },
+          }),
+          verifyDetails: async (readyScopes: Set<string>) => {
+            calls.push('verify-details');
+            const timedOut = new Set(readyScopes.has('waiting:it') ? [] : ['waiting:it']);
+            const ready = await readPropagatedFastBatch(plan, timedOut, scopeForRoute, verified);
+            selected = ready.receipt;
+            if (!retry) expect(ready.deferredIds).toEqual(new Set([timedOutPage.id]));
+            return {
+              ...await verifyPublishedDetails(selected, distDir, (url: string) => ready.liveHtml.get(url)),
+              hubUpdates: selected.hubUpdates,
+            };
+          },
+          writeSitemaps: async () => {
+            calls.push('sitemaps');
+            if (retry) return;
+            const sitemapPayload = await planSitemaps(selected);
+            expect(sitemapPayload.updates.size).toBeGreaterThan(0);
+            for (const [pathname, xml] of sitemapPayload.updates) serve.set(pathname, xml);
+            await verifyPublishedSitemaps(sitemapPayload, fetchPublished);
+          },
+          saveJobs: async () => {
+            calls.push('state');
+            for (const page of selected.pages) savedJobs.add(page.id);
+          },
+          verifyHub: async (update: typeof hub) => {
+            calls.push('verify-hub');
+            await assertHubUpdateSelection(update, await fetchPublished(apex + update.path));
+          },
+          acknowledgeHubs: async (paths: string[]) => {
+            calls.push('ack'); for (const route of paths) pendingHubs.delete(route);
+          },
+        });
+      };
       const first = await simulate(true);
       expect(first.verifiedHubs).toEqual([]);
       expect(savedJobs).toEqual(new Set([job.id]));
       expect(pendingHubs).toEqual(new Set([hub.path]));
-      expect(calls).toEqual(['queue', 'shards', 'purge', 'sitemaps', 'verify-details', 'state', 'verify-hub']);
+      expect(calls).toEqual(['queue', 'shards', 'purge', 'settled', 'verify-details', 'sitemaps', 'state', 'verify-hub']);
 
       const retried = await simulate(false, true);
       expect(retried.verifiedHubs).toEqual([hub.path]);
@@ -312,6 +392,11 @@ describe('fast publisher isolated renderer dist', () => {
       expect(calls.filter(call => call === 'verify-hub')).toHaveLength(1);
       expect(calls).not.toContain('ack');
       expect(pendingHubs).toEqual(new Set([hub.path]));
+
+      calls.length = 0;
+      await expect(simulate(false, false, false, true)).rejects.toThrow('live JobPosting contract failed');
+      expect(calls).not.toContain('sitemaps');
+      expect(calls).not.toContain('state');
     }
 
     if (!pendingGerman) {
