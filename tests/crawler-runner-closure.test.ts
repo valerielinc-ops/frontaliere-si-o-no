@@ -259,6 +259,8 @@ describe('chiusura di import del runner: sul repository', () => {
     for (const required of ['scripts/ci/crawler-group-launcher.mjs', 'scripts/lib/git-commit-data.sh', '.github/workflows/crawler-group-24.yml', 'scripts/update-seco-jobroom-jobs.mjs', 'package.json']) {
       expect(paths.has(required), required).toBe(true);
     }
+    expect(paths.has('infra/crawler-runner/vm/schedule.json')).toBe(true);
+    expect(paths.has('scripts/lib/crawler-wave-schedule.mjs')).toBe(true);
     // i membri di un altro gruppo non ci sono
     const other = groupClosure({ group: '01', treeList: tracked, root: REPO });
     const foreign = other.memberKeys.find((key: string) => !result.memberKeys.includes(key) && trackedSet.has(`scripts/update-${key}-jobs.mjs`));
