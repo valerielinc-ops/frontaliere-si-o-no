@@ -2,6 +2,7 @@
 
 |Data|Decisione|Fonte|
 |---|---|---|
+| 2026-12-21 | Video social: voce OpenAI cedar naturale, massimo 135 parole; etichetta IA disattivabile con SOCIAL_AI_LABEL_MODE, obbligatoria nel video con Supertonic; Facebook Reels, LinkedIn personale, Threads e YouTube; lettura TikTok Studio dal robot; taglio lungo domenicale 80–88 s; keyword dalla prima query GSC | istruzione diretta, 21-12 |
 | 2026-11-12 | Candidature: passaporto CH/UE-AELS/altro da nazionalità; upload prevale, ignoto resta. Riuso solo per domanda/semantica compatibile. `match` esperienza non è requisito portale; Big Four da cronologia CV verificata; se no `unknown`, non blocca se non richiesto | owner, 12-11 |
 | 2026-11-11 | Candidature assistite (supera #18085): nazionalità dal CV (liceo, più segnali); casellario ed esecuzioni senza risposta all'upload: «no»; concierge accettato dopo 12 h, posto liberato se il datore ritira; nessun rimborso dopo l'avvio (Termini 6.5) | istruzione diretta, 11-11 |
 | 2026-11-12|email:app>Auth>customer>alias;∅|owner|
@@ -12,9 +13,7 @@
 | 2026-11-10 | Candidature autonome: ogni domanda la risponde la piattaforma (regole, CV, deduzione plausibile; no marketing); tecniche solo con citazione; mai fatti assenti dal CV. Modificabili, non bloccanti; al candidato solo documenti | istruzione diretta, 10-11 |
 | 2026-11-10 | Offerte attive: JobPosting `directApply` true (candidatura assistita); titolo/H1/JSON-LD nella lingua della pagina, originale se manca la traduzione; supera #15094 | istruzione diretta, sessione 10-11 |
 | 2026-10-05 | Eventi: MySwitzerland: UA da browser autorizzato SOLO per i dettagli (eccezione alla regola dello UA identificativo dei crawler; 1 req/s, stop a 403/429/challenge) (D1); fonti a consenso tenute (D2); classicAscona solo fatti e prezzi H5 da OpenAgenda gratuit, Eventfrog lowestTicketPrice, classicAscona offers (D3/D4); Eventfrog con pagine effimere, testi non tradotti, dati fuori dai repo pubblici (D5) | 05-10 |
-| 2026-10-05 | Traduzioni lavori: Codex Luna Max di riserva se falliscono le chiavi, tetto per run (H7); copie sorgente marcate tenute (I2) | 05-10 |
 | 2026-10-05 | Monitor: GA4 invece di PostHog (H9); CTR senza query promo/operatori, soglia invariata (I5); argomenti harvester solo nel report (I3); GA4 non si archivia (H4) | 05-10 |
-| 2026-10-05 | Item bloccato solo dalla guardia locale: done con CI required verde (I4); prezzi eventi senza fonte nascosti (H5); dato senza fonte ammessa: chiuso non ottenibile (#8705) | 05-10 |
 | 2026-10-04 | Gate CLS post-deploy: regressione → issue, nessun blocco del deploy | sessione 04-10 |
 | 2026-09-29, conferma 2026-10-04 | #6408 antivirus dei CV: **NO, nessuna scansione**. CV in coda admin col badge «non scansionato»; restano magic bytes (`cvFileCheck`) e `storage.rules`. Motivo: nessun provider AV approvato e integrarlo manda CV reali a un terzo (secret, egress, retention). #6408 chiusa `not planned` | sessione 29-09 (PR #10287), conferma 04-10 |
 | 2026-09-24 | **Nessun veto sul ciclo autonomo**: F1/F7, control-plane, path/categorie ignoti e `needs-human` sono evidenza, mai deny (policy f1-f7-v4). Supersede il veto del contratto VISION | istruzione diretta, sessione 24-09 |
@@ -31,7 +30,6 @@
 | 2026-09-23 | Quando una PR è `MERGED` e il run post-fix è verde, è autorizzata la chiusura manuale dell'issue anche se la riapertura punta soltanto a un run storico; la verifica deve restare nel ledger | istruzione diretta, sessione 23-09 |
 | 2026-09-23 | Un crawler apparentemente morto non si ritira per prima cosa: si triangolano sorgente ufficiale, fonti secondarie, raggiungibilità, selettori e recenza. Ritiro solo dopo evidenza, decisa dall'agente con l'evidenza nella PR (2026-09-24) | istruzione diretta, sessione 23-09 |
 | 2026-09-23 | CI: ottimizzare parallelismo, budget temporali e retry è autorizzato solo mantenendo tutti i gate fail-closed; retry limitati a errori transitori/idempotenti con backoff bounded, mentre timeout, classificazione o telemetria non leggibili restano failure | istruzione diretta, sessione 23-09 |
-| 2026-09-23 | Per ogni uso AI, inclusi workflow remoti, usare Codex Luna Max (secret: vedi riga 2026-09-24) | istruzione diretta, sessione 23-09 |
 | 2026-09-23 | `fachkraft`: se il totale dichiarato varia tra le pagine, si tollera il drift, si percorre tutta la paginazione e si pubblica il massimo snapshot osservato quando l'accounting dei dettagli è completo; cicli, pagine non leggibili e mismatch stabile restano fail-closed | istruzione diretta, sessione 23-09 |
 | 2026-09-23 | `hugo-boss`: dopo retry bounded su una pagina duplicata, il contratto è pubblicare il massimo snapshot deduplicato osservato, marcandolo `coverage: max-observed`; DDO invalido, identità mancanti e letture vuote non provate restano failure | istruzione diretta, sessione 23-09 |
 | 2026-09-23 → raffinata 2026-09-24 | `tsmg`: record con paese non-CH scartati, il crawler continua; paese assente o località CH non risolvibile: quarantena loggata solo se non può essere target né è già pubblicato, altrimenti failure; valori paese sconosciuti e snapshot degradati restano failure | istruzione diretta, sessioni 23-09 e 24-09 |
