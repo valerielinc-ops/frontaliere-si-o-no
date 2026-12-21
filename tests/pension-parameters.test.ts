@@ -205,6 +205,7 @@ describe('tasso LPP della proiezione TFR', () => {
         expect(text).toContain('{rate}');
         expect(text).toContain('{effectiveYear}');
       }
+      expect(copy['tfr.diffReturnLpp']).toContain('{minimumRate}');
       expect(copy['tfr.lppInterestRateInfo']).toContain(scalarProjectionCopy[locale]);
     }
   });

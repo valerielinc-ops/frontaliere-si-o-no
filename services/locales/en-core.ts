@@ -2871,7 +2871,7 @@ Rules:
  'tfr.diffTaxLpp': 'For cross-border workers returning to Italy: reduced Swiss withholding tax on capital, then Italian taxation at 5% (annuity) or separate (lump sum).',
  'tfr.diffReturnTitle': 'Returns',
  'tfr.diffReturnTfr': 'Fixed revaluation: 1.5% + 75% ISTAT inflation. Low real return in low-inflation periods.',
- 'tfr.diffReturnLpp': 'The projection applies one constant annual rate of {rate}%, the legal minimum from {effectiveYear}; the 2026 minimum is 1.25%. Best pension funds apply up to 3-4%. Capital is invested in financial markets.',
+ 'tfr.diffReturnLpp': 'The projection applies your selected constant annual rate of {rate}%. The legal minimum is 1.25% in 2026 and {minimumRate}% from {effectiveYear}. Best pension funds apply up to 3-4%. Capital is invested in financial markets.',
  'tfr.diffFrontaliereTitle': 'What happens for cross-border workers',
  'tfr.diffFrontaliereText1': 'Cross-border workers with Permit G accumulate Swiss LPP (2nd pillar). When permanently leaving Switzerland, they can claim the mandatory portion capital (vested benefits). The extra-mandatory portion goes to a vested benefits policy.',
  'tfr.diffFrontaliereText2': 'You don\'t lose "TFR" because TFR doesn\'t exist in Switzerland — the 2nd pillar is the equivalent mechanism, often with amounts exceeding Italian TFR.',

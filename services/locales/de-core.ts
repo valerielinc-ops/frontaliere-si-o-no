@@ -2874,7 +2874,7 @@ Regeln:
  'tfr.diffTaxLpp': 'Für Grenzgänger mit Rückkehr nach Italien: reduzierte Schweizer Quellensteuer auf Kapital, dann italienische Besteuerung mit 5% (Rente) oder separat (Kapital).',
  'tfr.diffReturnTitle': 'Rendite',
  'tfr.diffReturnTfr': 'Feste Aufwertung: 1,5% + 75% ISTAT-Inflation. Geringe Realrendite bei niedriger Inflation.',
- 'tfr.diffReturnLpp': 'Die Projektion verwendet einen konstanten Jahreszins von {rate}%, gesetzliches Minimum ab {effectiveYear}; 2026 lag das Minimum bei 1,25%. Beste Pensionskassen wenden bis zu 3-4% an. Das Kapital wird an den Finanzmärkten investiert.',
+ 'tfr.diffReturnLpp': 'Die Projektion verwendet den gewählten konstanten Jahreszins von {rate}%. Der gesetzliche Mindestzins beträgt 2026 1,25% und ab {effectiveYear} {minimumRate}%. Beste Pensionskassen wenden bis zu 3-4% an. Das Kapital wird an den Finanzmärkten investiert.',
  'tfr.diffFrontaliereTitle': 'Was passiert für Grenzgänger',
  'tfr.diffFrontaliereText1': 'Grenzgänger mit Ausweis G sammeln Schweizer BVG (2. Säule) an. Beim endgültigen Verlassen der Schweiz können sie das Kapital des obligatorischen Teils beanspruchen (Freizügigkeitsleistung). Der überobligatorische Teil geht auf ein Freizügigkeitskonto.',
  'tfr.diffFrontaliereText2': 'Sie verlieren kein "TFR", weil TFR in der Schweiz nicht existiert — die 2. Säule ist der äquivalente Mechanismus, oft mit höheren Beträgen als das italienische TFR.',

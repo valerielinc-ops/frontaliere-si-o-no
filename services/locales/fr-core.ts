@@ -2848,7 +2848,7 @@ Règles :
  'tfr.diffTaxLpp': 'Pour les frontaliers rentrant en Italie : impôt à la source suisse réduit sur le capital, puis imposition italienne à 5% (rente) ou séparée (capital).',
  'tfr.diffReturnTitle': 'Rendement',
  'tfr.diffReturnTfr': 'Revalorisation fixe : 1,5% + 75% inflation ISTAT. Faible rendement réel en période de faible inflation.',
- 'tfr.diffReturnLpp': 'La projection applique un taux annuel constant de {rate} %, minimum légal dès {effectiveYear} ; le minimum 2026 est de 1,25 %. Les meilleures caisses appliquent jusqu\'à 3-4 %. Le capital est investi sur les marchés financiers.',
+ 'tfr.diffReturnLpp': 'La projection applique le taux annuel constant choisi de {rate} %. Le minimum légal est de 1,25 % en 2026 et de {minimumRate} % dès {effectiveYear}. Les meilleures caisses appliquent jusqu\'à 3-4 %. Le capital est investi sur les marchés financiers.',
  'tfr.diffFrontaliereTitle': 'Ce qui se passe pour les frontaliers',
  'tfr.diffFrontaliereText1': 'Les frontaliers avec permis G accumulent de la LPP suisse (2e pilier). En quittant définitivement la Suisse, ils peuvent réclamer le capital de la partie obligatoire (prestation de libre passage). La partie surobligatoire est transférée sur un compte de libre passage.',
  'tfr.diffFrontaliereText2': 'Vous ne perdez pas le "TFR" car le TFR n\'existe pas en Suisse — le 2e pilier est le mécanisme équivalent, souvent avec des montants supérieurs au TFR italien.',

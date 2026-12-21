@@ -10,6 +10,7 @@ import {
  LPP_MIN_INTEREST_RATE,
  LPP_MIN_INTEREST_RATE_EFFECTIVE_YEAR,
 } from '@/services/pensionParameters';
+import { formatLppProjectionRateCopyParams } from '@/services/lppProjectionCopy';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
 import {
@@ -147,6 +148,8 @@ const TfrCalculator: React.FC = () => {
  lppInterestRate: LPP_PROJECTION_DEFAULT_RATE_PERCENT,
  compareFiscalImpact: true,
  });
+
+ const selectedLppRateCopyParams = formatLppProjectionRateCopyParams(inputs.lppInterestRate, locale);
 
  const [showTable, setShowTable] = useState(false);
  const [copied, setCopied] = useState(false);
@@ -583,7 +586,7 @@ const TfrCalculator: React.FC = () => {
  </h3>
  <div className="space-y-1">
  <p className="text-xs text-body"><span className="font-medium text-danger">🇮🇹 TFR:</span> {t('tfr.diffReturnTfr')}</p>
- <p className="text-xs text-body"><span className="font-medium text-link">🇨🇭 LPP:</span> {t('tfr.diffReturnLpp', lppRateCopyParams)}</p>
+ <p className="text-xs text-body"><span className="font-medium text-link">🇨🇭 LPP:</span> {t('tfr.diffReturnLpp', selectedLppRateCopyParams)}</p>
  </div>
  </div>
 

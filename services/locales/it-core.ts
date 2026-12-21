@@ -2960,7 +2960,7 @@ Regole:
  'tfr.diffTaxLpp': 'Per frontalieri che rientrano in Italia: imposta alla fonte svizzera ridotta sul capitale, poi tassazione italiana al 5% (rendita) o separata (capitale).',
  'tfr.diffReturnTitle': 'Rendimento',
  'tfr.diffReturnTfr': 'Rivalutazione fissa: 1,5% + 75% inflazione ISTAT. Rendimento reale basso in periodi di bassa inflazione.',
- 'tfr.diffReturnLpp': 'La proiezione applica un tasso costante di {rate}% all’anno, minimo legale dal {effectiveYear}; nel 2026 il minimo è 1,25%. Le casse pensioni migliori applicano fino al 3-4%. Il capitale è investito sui mercati finanziari.',
+ 'tfr.diffReturnLpp': 'La proiezione applica il tasso annuo costante scelto di {rate}%. Il minimo legale è 1,25% nel 2026 e {minimumRate}% dal {effectiveYear}. Le casse pensioni migliori applicano fino al 3-4%. Il capitale è investito sui mercati finanziari.',
  'tfr.diffFrontaliereTitle': 'Cosa succede al frontaliere',
  'tfr.diffFrontaliereText1': 'Il frontaliere con Permesso G accumula LPP svizzero (2° pilastro). Quando lascia definitivamente la Svizzera, può richiedere il capitale della parte obbligatoria (prestazione di libero passaggio). La parte sovraobbligatoria va sulla polizza di libero passaggio.',
  'tfr.diffFrontaliereText2': 'Non perde il "TFR" perché il TFR non esiste in Svizzera — il 2° pilastro è il meccanismo equivalente, spesso con importi anche superiori al TFR italiano.',
