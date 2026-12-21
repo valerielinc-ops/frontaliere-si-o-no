@@ -227,7 +227,7 @@ async function prepareKind({ kind, day, todayIso, live, deps, now, log }) {
 }
 
 async function buildKindVideo({ ctx, outRoot }) {
-  const { base, kind, slotDay, built, deps, log } = ctx;
+  const { base, kind, slotDay, built, deps, live, log } = ctx;
   const outDir = path.join(outRoot, `${kind}-${slotDay}`);
   let video;
   try {

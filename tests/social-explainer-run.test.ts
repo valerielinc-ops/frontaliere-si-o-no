@@ -482,6 +482,7 @@ describe('a live run queues one video on both platforms', () => {
       expect(Object.keys(world.saved[0].captions).sort()).toEqual(['instagram', 'tiktok']);
       for (const caption of Object.values(world.saved[0].captions)) expect(caption).not.toContain('Voce sintetica.');
       expect((await run(world)).ok).toBe(true);
+      expect(world.saved.at(-1)).not.toHaveProperty('captions');
       expect(world.manifests.get('job-2026-12-16').trace.voiceProvider).toBe('openai-realtime');
       for (const channel of ['instagram', 'tiktok']) {
         const entry = loadQueue(world.files[channel]).pending[0];

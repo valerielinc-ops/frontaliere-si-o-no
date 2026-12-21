@@ -101,7 +101,7 @@ export function explainerTrace({ video = {}, script = null } = {}) {
     qaOutcome: text(video?.qaOutcome ?? summarizeChecksSummary(video?.checksSummary) ?? summarizeChecks(video?.qa)),
     aiDisclosureInVideo: typeof video?.aiDisclosureInVideo === 'boolean' ? video.aiDisclosureInVideo : null,
   };
-  const voiceProvider = text((typeof voice === 'object' ? voice?.provider : voice) ?? video?.qa?.provider);
+  const voiceProvider = (typeof voice === 'object' ? text(voice?.provider) : null) ?? text(video?.qa?.provider);
   return Object.fromEntries([
     ...EXPLAINER_TRACE_KEYS.map((key) => [key, trace[key] ?? null]),
     ...(voiceProvider ? [['voiceProvider', voiceProvider.toLowerCase()]] : []),
