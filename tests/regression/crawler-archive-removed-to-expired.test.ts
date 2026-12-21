@@ -24,6 +24,11 @@ import {
   resolveExpiredCanonicalRouteForEmission,
 } from '../../build-plugins/shared/expiredArchiveRoute';
 import {
+  ExpiredArchiveOwnerIndex,
+  ExpiredSliceOverflow,
+} from '../../build-plugins/shared/expiredSliceOverflow';
+import type { ExpiredArchiveRecordWithIdentity } from '../../build-plugins/shared/expiredArchiveOwner';
+import {
   archiveFilteredJobsToSlices,
   archiveRemovedJobsToSlice,
   buildExpiredEntry,
@@ -31,9 +36,6 @@ import {
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore — .mjs has no type declarations
 } from '../../scripts/lib/expired-jobs-archive.mjs';
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore — .mjs has no type declarations
-import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 
 function makeTmpDir(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'expired-archive-'));
@@ -156,20 +158,25 @@ describe('archiveRemovedJobsToSlice', () => {
     expect(resolveArchiveRouteCanton(archived, 'it', removedCoopWilJob.slug, canonicalPath)).toBe('TG');
     expect(resolveArchiveRouteCanton(archived, 'it', removedCoopWilJob.slug, mirrorPath)).toBe('TI');
 
-    const routeClaims = jobDetailOwnershipRouteClaimsFor(archived, { expired: true }) as Array<{
-      locale: string;
-      slug: string;
-      path: string | null;
-      resolved: boolean;
-    }>;
-    const exactRoutes = routeClaims.filter((claim) => claim.locale === 'it'
-      && claim.slug === removedCoopWilJob.slug && claim.resolved && claim.path);
-    const uniqueRoutes = [...new Map(exactRoutes.map((claim) => [claim.path, claim])).values()];
-    const routeTasks = expiredArchiveRouteSweepTasks(removedCoopWilJob.slug, uniqueRoutes.map((claim) => ({
+    const ownerIndex = new ExpiredArchiveOwnerIndex<ExpiredArchiveRecordWithIdentity>(
+      new Map<string, ExpiredArchiveRecordWithIdentity>(),
+      new ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity>(),
+      (slug) => slug === removedCoopWilJob.slug,
+    );
+    ownerIndex.add([archived as unknown as ExpiredArchiveRecordWithIdentity], 10, () => 1);
+    const exactRoutes = ownerIndex.pathScopedRoutes(removedCoopWilJob.slug)
+      .filter((route) => route.locale === 'it');
+    expect(exactRoutes.map((route) => route.path)).toEqual(expect.arrayContaining([
+      canonicalPath.replace(/^\/+|\/+$/g, ''),
+      mirrorPath.replace(/^\/+|\/+$/g, ''),
+    ]));
+    expect(exactRoutes).toHaveLength(2);
+    const routeTasks = expiredArchiveRouteSweepTasks(removedCoopWilJob.slug, exactRoutes.map((claim) => ({
       locale: claim.locale,
-      path: claim.path as string,
+      path: claim.path,
       job: archived,
     })));
+    expect(routeTasks).toHaveLength(2);
     expect(routeTasks.map((task) => `${task.routePaths.it}/`)).toEqual(
       expect.arrayContaining([canonicalPath, mirrorPath]),
     );

@@ -55,8 +55,26 @@ export function resolveExpiredCanonicalRouteClaim(entry, locale, slug) {
   if (claims.length === 0) return { kind: 'missing' };
   if (claims.some((claim) => !claim.resolved)) return { kind: 'unknown' };
   const canonicalClaims = claims.filter((claim) => claim.routeOwner !== true);
-  if (canonicalClaims.length !== 1) return { kind: 'unknown' };
-  const [claim] = canonicalClaims;
+  if (canonicalClaims.length > 1) return { kind: 'unknown' };
+  let claim = canonicalClaims[0];
+  if (!claim) {
+    // Some active Italian master slugs are emitted only through explicit
+    // routeOwners after archival: the localized slug remains the record's
+    // ordinary claim, while the master slug has a canton path and a legacy-TI
+    // mirror. An explicit claim can serve as the canonical claim only when it
+    // exactly matches the one path derived from this record's own canton
+    // evidence. Other explicit routes remain additional paths, and ambiguity
+    // or missing canton evidence stays unknown.
+    const standard = jobDetailOwnershipPathsFor(locale, slug, entry, { expired: true });
+    if (!standard || standard.paths.length !== 1) return { kind: 'unknown' };
+    const normalizedPath = normalizeServedPath(standard.paths[0]);
+    const exactOwners = claims.filter((candidate) => candidate.routeOwner === true
+      && candidate.resolved
+      && normalizeServedPath(candidate.path) === normalizedPath
+      && candidate.canton === standard.canton);
+    if (exactOwners.length !== 1) return { kind: 'unknown' };
+    [claim] = exactOwners;
+  }
   if (!claim.path || !claim.canton) return { kind: 'unknown' };
   return { kind: 'resolved', locale, slug, path: claim.path, canton: claim.canton };
 }
