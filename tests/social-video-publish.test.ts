@@ -1,3 +1,5 @@
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -80,6 +82,50 @@ function publisher(mode: string) {
     },
   };
 }
+
+describe('gate del tentativo upstream', () => {
+  const workflow = readFileSync(new URL('../.github/workflows/social-video-publish.yml', import.meta.url), 'utf8');
+  const block = /id: queue[\s\S]*?run: \|\n([\s\S]*?)\n\n  publish:/u.exec(workflow)?.[1];
+  const gate = block?.replace(/^ {10}/gmu, '');
+  const queue = (conclusion: string) => ({ name: 'Commit the queue entries', status: 'completed', conclusion });
+  const stub = `gh() {
+    [ "$*" = "api --method GET --paginate --slurp repos/example/site/actions/runs/123/attempts/2/jobs?per_page=100" ] || return 2
+    [ "$API_FAIL" = "false" ] || return 1
+    printf '%s' "$API_PAGES"
+  }`;
+  function evaluate(pages: unknown, apiFail = false) {
+    if (!gate) throw new Error('Gate upstream assente');
+    return spawnSync('bash', ['-c', `${stub}\n${gate}`], {
+      encoding: 'utf8',
+      env: {
+        PATH: process.env.PATH, GH_REPO: 'example/site', UPSTREAM_RUN_ID: '123', UPSTREAM_ATTEMPT: '2',
+        GITHUB_OUTPUT: '/dev/stdout', API_PAGES: JSON.stringify(pages), API_FAIL: String(apiFail),
+        SOCIAL_VIDEO_FACEBOOK_MODE: 'live',
+      },
+    });
+  }
+
+  it.each([
+    ['dry con RC live', [{ jobs: [{ steps: [queue('skipped')] }] }], false],
+    ['passo assente', [{ jobs: [{ steps: [] }] }], false],
+    ['cron live', [{ jobs: [{ steps: [queue('success')] }] }], true],
+    ['loop-clock live sulla seconda pagina', [{ jobs: [] }, { jobs: [{ steps: [queue('success')] }] }], true],
+  ])('decide sul passo del tentativo esatto per %s', (_name, pages, live) => {
+    const result = evaluate(pages);
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toContain(`live=${live}\n`);
+  });
+
+  it('distingue errori API e payload illeggibili da un tentativo dry', () => {
+    for (const result of [evaluate([{ jobs: [] }], true), evaluate([{ malformed: true }])]) {
+      expect(result.status).toBe(1);
+      expect(result.stdout).toContain('::error::');
+      expect(result.stdout).not.toContain('live=');
+    }
+    expect(workflow).toContain("github.event_name == 'workflow_run' && needs.upstream.result == 'success' && needs.upstream.outputs.live == 'true'");
+    expect(workflow).toContain("github.event_name == 'workflow_dispatch' && inputs.execute == true");
+  });
+});
 
 describe('API video social', () => {
   it('usa solo manifest nuovi e URL CDN esatti, verifica dimensione e impronta', async () => {

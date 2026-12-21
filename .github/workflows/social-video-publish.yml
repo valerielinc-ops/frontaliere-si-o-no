@@ -21,16 +21,56 @@ concurrency:
   group: social-video-publish
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  issues: write
+permissions: {}
 
 jobs:
+  upstream:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    permissions:
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      live: ${{ steps.queue.outputs.live }}
+    steps:
+      - name: Verify the live queue step of the upstream run attempt
+        id: queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id }}
+          UPSTREAM_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$UPSTREAM_RUN_ID" =~ ^[1-9][0-9]*$ || ! "$UPSTREAM_ATTEMPT" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Identità del tentativo upstream assente o non valida"
+            exit 1
+          fi
+          if ! live=$(gh api --method GET --paginate --slurp \
+            "repos/$GH_REPO/actions/runs/$UPSTREAM_RUN_ID/attempts/$UPSTREAM_ATTEMPT/jobs?per_page=100" |
+            jq -er '
+              if type != "array" or length == 0 or any(.[]; (.jobs | type) != "array")
+              then error("Risposta GitHub Jobs API non valida")
+              else any(.[].jobs[] | .steps[]?;
+                .name == "Commit the queue entries" and .status == "completed" and .conclusion == "success")
+              end | tostring'); then
+            echo "::error::Impossibile verificare il passo live del tentativo upstream"
+            exit 1
+          fi
+          printf 'live=%s\n' "$live" >> "$GITHUB_OUTPUT"
+          if [ "$live" != "true" ]; then
+            echo "Il tentativo upstream non ha completato il passo live della coda"
+          fi
+
   publish:
+    needs: upstream
     if: >-
-      github.ref == 'refs/heads/main' &&
-      ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_run' && needs.upstream.result == 'success' && needs.upstream.outputs.live == 'true') ||
       (github.event_name == 'workflow_dispatch' && inputs.execute == true))
+    permissions:
+      contents: write
+      issues: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
