@@ -54,7 +54,8 @@ import {
 } from './lib/prospector/config.mjs';
 import { assertKnownFlags } from './lib/prospector/cli-flags.mjs';
 import { parseTraceLimit, prioritizeTraceCandidates } from './lib/prospector/trace-priority.mjs';
-import { applicationDomainHints, attributableTraceHosts, indexApplicationHostOwners, indexApplicationTenants, traceWithApplicationTenant } from './lib/prospector/trace-candidate.mjs';
+import { createAttemptObserver, traceAttemptOutcome } from './lib/prospector/attempt-telemetry.mjs';
+import { applicationDomainHints, attributableTraceHosts, indexApplicationHostOwners, planApplicationTenantPrepass, traceWithApplicationTenant } from './lib/prospector/trace-candidate.mjs';
 import { createPersistentGooglePlacesBudget } from './lib/google-places-budget.mjs';
 import {
   appendDiscoveryHealth,
@@ -137,12 +138,13 @@ if (retriedDomains.length) console.log(`nuovo generatore di domini: ${retriedDom
 console.log(`in coda: ${queue.length} candidati (di ${byStatus(store, 'new').length} nuovi)\n`);
 
 // A bounded prepass uses the EXPAND probe and the existing TRACE batch.
-const indexedTenants = indexApplicationTenants(Object.values(store.candidates), registry);
-const applicationTenantKeys = new Set(queue.filter((c) => indexedTenants.has(c.key)).slice(0, 20).map((c) => c.key));
-const coverage = applicationTenantKeys.size ? loadCoverage() : null;
-const results = await mapPool(queue, CONCURRENCY, (c) => traceWithApplicationTenant(c, {
+const tenantPrepass = planApplicationTenantPrepass(queue, Object.values(store.candidates), registry, employerRegistry);
+const coverage = tenantPrepass.selected.size ? loadCoverage() : null;
+const observeTrace = createAttemptObserver('trace', appendLedger, { dryRun });
+const results = await mapPool(queue, CONCURRENCY, (c) => observeTrace(() => traceWithApplicationTenant(c, {
   resolveDomain: (input, options) => employerResolve(c, input, options),
-  applicationTenant: applicationTenantKeys.has(c.key) ? indexedTenants.get(c.key) : undefined,
+  applicationTenant: tenantPrepass.selected.get(c.key)?.tenant,
+  inheritedApplicationTenant: tenantPrepass.selected.get(c.key)?.inherited,
   registry,
   coverage,
   googlePlaces: {
@@ -151,11 +153,12 @@ const results = await mapPool(queue, CONCURRENCY, (c) => traceWithApplicationTen
   },
   knownDomainOwners,
   applyDomainHints: applicationDomainHints(c, applicationHostOwners, registry),
-}));
+}), traceAttemptOutcome));
 
 let traced = 0;
 let applicationDomainsVerified = 0;
 let applicationTenantsVerified = 0;
+let inheritedTenantsVerified = 0;
 let dead = 0;
 let deferred = 0;
 let platformHits = 0;
@@ -176,7 +179,8 @@ for (const r of results) {
       traceRetryAt: null,
     });
     traced++;
-    applicationTenantsVerified++;
+    if (r.tenantPatch.employerTenantInherited) inheritedTenantsVerified++;
+    else applicationTenantsVerified++;
     continue;
   }
   if (r.resolution?.source === 'seco_apply_host') applicationDomainsVerified++;
@@ -245,7 +249,15 @@ for (const r of results) {
 
 console.log(`\ntracciati: ${traced}   rimandati: ${deferred}   esauriti: ${dead}   sightings piattaforma: ${platformHits}`);
 console.log(`Domini verificati da host SECO: ${applicationDomainsVerified}`);
-console.log(`Tenant verificati da host SECO: ${applicationTenantsVerified}/${applicationTenantKeys.size} candidati selezionati`);
+console.log(`Tenant verificati da host SECO: ${applicationTenantsVerified}/${tenantPrepass.selected.size - tenantPrepass.inheritedSelected} candidati selezionati`);
+const tenantMetrics = {
+  proposed: tenantPrepass.inheritedProposed,
+  verified: inheritedTenantsVerified,
+  rejected: tenantPrepass.inheritedSelected - inheritedTenantsVerified,
+  saturated: tenantPrepass.inheritedProposed - tenantPrepass.inheritedSelected,
+};
+console.log(`Tenant ATS da registro datori: ${JSON.stringify(tenantMetrics)}`);
+if (!dryRun) appendLedger({ eventType: 'employer_tenant_prepass', at: new Date().toISOString(), ...tenantMetrics });
 console.log(`Google Places: ${googlePlacesBudget.requests}/${googlePlacesBudget.monthlyLimit} richieste riservate${googlePlacesBudget.reason() ? ` · ${googlePlacesBudget.reason()}` : ''}`);
 if (promoted.length) console.log(`PIATTAFORME PROMOSSE a confirmed: ${[...new Set(promoted)].join(', ')}`);
 const conf = Object.values(registry.platforms).filter((p) => p.status !== 'candidate' && p.status !== 'rejected');

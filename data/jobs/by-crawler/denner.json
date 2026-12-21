@@ -11489,7 +11489,6 @@
       "crawledAt": "2026-12-21T09:50:41.007Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
           "stv-filialleiter-in-denner"
@@ -24870,7 +24869,7 @@
       "slugByLocale": {
         "it": "vice-responsabile-di-filiale-denner-nidau",
         "en": "deputy-branch-manager-denner-nidau",
-        "de": "stv-filialleiter-in-denner-nidau",
+        "de": "stv-filialleiter-in-denner",
         "fr": "responsable-adjoint-e-de-filiale-denner-nidau"
       },
       "company": "Denner",
@@ -24926,9 +24925,8 @@
       "postingDateSource": "unknown",
       "previousSlugsByLocale": {
         "de": [
-          "stv-filialleiter-in-denner-nidau",
-          "stv-filialleiter-in-denner",
-          "stv-filialleiter-in-denner-ci8hvj"
+          "stv-filialleiter-in-denner-ci8hvj",
+          "stv-filialleiter-in-denner-nidau"
         ],
         "it": [
           "stv-filialleiter-in-denner",
@@ -28060,7 +28058,6 @@
       "crawledAt": "2026-12-21T09:50:36.962Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "controller-in-denner"
@@ -28089,7 +28086,7 @@
     },
     {
       "id": "denner-a956ae47095e",
-      "slug": "etudiant-e-denner",
+      "slug": "studente-denner-vernier",
       "titleByLocale": {
         "fr": "Etudiant*e",
         "it": "Studente",
@@ -28098,8 +28095,8 @@
       },
       "slugByLocale": {
         "fr": "etudiant-e-denner",
-        "it": "etudiant-e-denner",
-        "en": "etudiant-e-denner",
+        "it": "studente-denner-vernier",
+        "en": "student-denner-vernier",
         "de": "etudiant-e-denner"
       },
       "company": "Denner",
@@ -28168,7 +28165,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-20T09:50:36.907Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-20T21:40:16.369Z"
+      "firstSeenAt": "2026-08-20T21:40:16.369Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "etudiant-e-denner"
+        ],
+        "en": [
+          "etudiant-e-denner"
+        ]
+      }
     }
   ]
 }

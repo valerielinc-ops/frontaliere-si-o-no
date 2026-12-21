@@ -13,6 +13,76 @@ describe('traffic provider rotation at crossing level', () => {
     webcamVerdict.mockReset();
   });
 
+  it('keeps an attested zero when the approach rotates to a static router', async () => {
+    let tomTomCalls = 0;
+    const fetchMock = vi.fn(async (url: unknown) => {
+      if (String(url).includes('api.tomtom.com')) {
+        tomTomCalls += 1;
+        return tomTomCalls === 1
+          ? { ok: true, json: async () => ({ routes: [{ summary: { travelTimeInSeconds: 120, trafficDelayInSeconds: 0 } }] }) }
+          : { ok: false, status: 503, text: async () => 'approach unavailable' };
+      }
+      return { ok: true, json: async () => ({ paths: [{ time: 240_000 }] }) };
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const keys = { tomtomApiKey: 'tomtom-key', graphhopperApiKey: 'graphhopper-key' };
+
+    const result = await fetchCrossingTraffic(
+      { name: 'Chiasso-Brogeda', lat: 45.8409, lng: 9.0376 },
+      { ...keys, providerChain: buildTrafficProviderChain(keys), enableWebcam: false },
+    );
+
+    expect(result).toMatchObject({
+      waitQuality: 'live', waitTimeMinutes: 0, status: 'green',
+      crossingProvider: 'tomtom', approachProvider: 'graphhopper',
+      approachMinutes: null, totalCrossingMinutes: null,
+    });
+  });
+
+  it('keeps the measured routing delay when Flow and the webcam suggest a queue', async () => {
+    const routing = { routes: [{ summary: { travelTimeInSeconds: 120, trafficDelayInSeconds: 0 } }] };
+    const flow = { flowSegmentData: { currentSpeed: 10, freeFlowSpeed: 100, confidence: 0.8 } };
+    const fetchMock = vi.fn(async (url: unknown) => ({
+      ok: true,
+      json: async () => String(url).includes('/traffic/services/') ? flow : routing,
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+    webcamVerdict.mockResolvedValue({ congestionScore: 0.85, queueDetected: true, visibility: 'good' });
+
+    const result = await fetchCrossingTraffic(
+      { name: 'Chiasso-Brogeda', lat: 45.8409, lng: 9.0376 },
+      { tomtomApiKey: 'tomtom-key', enableWebcam: true },
+    );
+
+    expect(result).toMatchObject({
+      waitTimeMinutes: 0, approachMinutes: 0, totalCrossingMinutes: 0, waitQuality: 'live',
+      flowDiagnostic: { ratio: 0.1, confidence: 0.8 },
+      webcamDiagnostic: { estimateMinutes: 8, queueDetected: true },
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('keeps a measured approach in the raw sample when the crossing is unknown', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: false, status: 503, text: async () => 'crossing unavailable' })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ routes: [{ summary: { travelTimeInSeconds: 180, trafficDelayInSeconds: 120 } }] }),
+      });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const result = await fetchCrossingTraffic(
+      { name: 'Chiasso-Brogeda', lat: 45.8409, lng: 9.0376 },
+      { tomtomApiKey: 'tomtom-key' },
+    );
+
+    expect(result).toMatchObject({
+      waitTimeMinutes: null, approachMinutes: 2, approachProvider: 'tomtom',
+      totalCrossingMinutes: null, waitQuality: 'unavailable', status: null,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it('uses one route request for a static provider because it cannot measure approach delay', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
@@ -30,8 +100,8 @@ describe('traffic provider rotation at crossing level', () => {
     );
 
     expect(result.source).toBe('graphhopper');
-    expect(result.waitTimeMinutes).toBe(0);
-    expect(result.approachMinutes).toBe(0);
+    expect(result.waitTimeMinutes).toBeNull();
+    expect(result.approachMinutes).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
@@ -58,7 +128,7 @@ describe('traffic provider rotation at crossing level', () => {
     );
 
     expect(result.source).toBe('openrouteservice');
-    expect(result.waitTimeMinutes).toBe(0);
+    expect(result.waitTimeMinutes).toBeNull();
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('mapbox.com'))).toHaveLength(1);
   });
 
@@ -95,7 +165,7 @@ describe('traffic provider rotation at crossing level', () => {
     );
 
     expect(result.source).toBe('graphhopper');
-    expect(result.approachMinutes).toBe(0);
+    expect(result.approachMinutes).toBeNull();
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('mapbox.com'))).toHaveLength(1);
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('graphhopper.com'))).toHaveLength(1);
   });
@@ -142,14 +212,14 @@ describe('traffic provider rotation at crossing level', () => {
     );
 
     expect(result.source).toBe('graphhopper');
-    expect(result.approachMinutes).toBe(0);
+    expect(result.approachMinutes).toBeNull();
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('graphhopper.com'))).toHaveLength(2);
   });
 
-  it('keeps an explicit official queue as a lower bound over a clear route', async () => {
+  it('keeps an official queue separate from an attested zero', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => ({ routes: [{ summary: { travelTimeInSeconds: 120, noTrafficTravelTimeInSeconds: 120 } }] }),
+      json: async () => ({ routes: [{ summary: { travelTimeInSeconds: 120, trafficDelayInSeconds: 0, noTrafficTravelTimeInSeconds: 120 } }] }),
     });
     vi.stubGlobal('fetch', fetchMock);
 
@@ -164,7 +234,8 @@ describe('traffic provider rotation at crossing level', () => {
       },
     );
 
-    expect(result.waitTimeMinutes).toBe(12);
+    expect(result.waitTimeMinutes).toBe(0);
+    expect(result.officialQueueMinutes).toBe(12);
     expect(result.source).toBe('tomtom');
     expect(result.officialSources).toBe('fr-atmb-bulletin');
     expect(result.officialQueueKm).toBe(3);
@@ -174,7 +245,7 @@ describe('traffic provider rotation at crossing level', () => {
   it('normalizes numeric-string official queue, approach, and distance values', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => ({ routes: [{ summary: { travelTimeInSeconds: 120, noTrafficTravelTimeInSeconds: 120 } }] }),
+      json: async () => ({ routes: [{ summary: { travelTimeInSeconds: 120, trafficDelayInSeconds: 0, noTrafficTravelTimeInSeconds: 120 } }] }),
     });
     vi.stubGlobal('fetch', fetchMock);
 
@@ -189,16 +260,18 @@ describe('traffic provider rotation at crossing level', () => {
       },
     );
 
-    expect(result.waitTimeMinutes).toBe(12);
-    expect(result.approachMinutes).toBe(4);
-    expect(result.totalCrossingMinutes).toBe(16);
+    expect(result.waitTimeMinutes).toBe(0);
+    expect(result.officialQueueMinutes).toBe(12);
+    expect(result.approachMinutes).toBe(0);
+    expect(result.totalCrossingMinutes).toBe(0);
+    expect(result.officialApproachMinutes).toBe(4);
     expect(result.officialQueueKm).toBe(3.5);
   });
 
   it('records per-feed shadow pairs with the raw provider wait before webcam sanity', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => ({ routes: [{ sections: [{ summary: { baseDuration: 60, duration: 240 } }] }] }),
+      json: async () => ({ routes: [{ sections: [{ summary: { baseDuration: 60, typicalDuration: 180, duration: 240 } }] }] }),
     });
     vi.stubGlobal('fetch', fetchMock);
     webcamVerdict.mockResolvedValue({
@@ -237,7 +310,7 @@ describe('traffic provider rotation at crossing level', () => {
   it('drops shadow pairs with null or non-numeric feed measurements', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => ({ routes: [{ summary: { travelTimeInSeconds: 120, noTrafficTravelTimeInSeconds: 120 } }] }),
+      json: async () => ({ routes: [{ summary: { travelTimeInSeconds: 120, trafficDelayInSeconds: 0, noTrafficTravelTimeInSeconds: 120 } }] }),
     });
     vi.stubGlobal('fetch', fetchMock);
     webcamVerdict.mockResolvedValue({

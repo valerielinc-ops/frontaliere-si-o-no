@@ -28,8 +28,8 @@ const SNAPSHOT_AT = new Date(Date.now() - 60_000).toISOString();
 const FIXTURE_CURRENT: BorderWaitCurrent = {
   updatedAt: SNAPSHOT_AT,
   perCrossing: {
-    'chiasso-brogeda': { waitTimeMinutes: 21, source: 'tomtom', lastUpdate: SNAPSHOT_AT, status: 'red' },
-    gaggiolo: { waitTimeMinutes: 7, source: 'tomtom', lastUpdate: SNAPSHOT_AT, status: 'yellow' },
+    'chiasso-brogeda': { waitTimeMinutes: 21, source: 'tomtom', crossingProvider: 'tomtom', waitQuality: 'live', lastUpdate: SNAPSHOT_AT, status: 'red' },
+    gaggiolo: { waitTimeMinutes: 7, source: 'tomtom', crossingProvider: 'tomtom', waitQuality: 'live', lastUpdate: SNAPSHOT_AT, status: 'yellow' },
   },
 };
 
@@ -39,6 +39,8 @@ function liveDoc(slug: string, minutes: number) {
   return {
     name: `projects/frontaliere-ticino/databases/(default)/documents/trafficCurrent/${slug}`,
     fields: {
+      waitQuality: { stringValue: 'live' },
+      crossingProvider: { stringValue: 'tomtom' },
       waitTimeMinutes: { integerValue: String(minutes) },
       totalCrossingMinutes: { integerValue: String(minutes) },
       status: { stringValue: 'green' },
@@ -151,6 +153,21 @@ describe('border-wait hydration — container classes stay untouched', () => {
  * readings, and a live 20 min stayed in the green pill painted for 0 min.
  */
 describe('border-wait hydration — present-tense blocks follow the live readings', () => {
+  it('withholds a fresh static zero while keeping a separate official notice', async () => {
+    const path = buildOggiPath('it', 'chiasso-brogeda');
+    const stale = liveDoc('chiasso-brogeda', 0);
+    stale.fields.crossingProvider.stringValue = 'geoapify';
+    const documentWithNotice = {
+      ...stale,
+      fields: { ...stale.fields, officialBulletin: { stringValue: 'Avviso federale' } },
+    };
+    await hydrate(pages[path], [documentWithNotice]);
+
+    const tile = document.querySelector('[data-bw-crossing="chiasso-brogeda"]');
+    expect(tile?.getAttribute('data-bw-data-state')).toBe('unavailable');
+    expect(tile?.querySelector('[data-bw-field="totalCrossingMinutes"]')?.textContent).toBe('non disponibile');
+    expect(tile?.querySelector('[data-bw-field="officialNotice"]')?.textContent).toContain('Avviso federale');
+  });
   it('keeps an expired observation visible without using it as the fastest current crossing', async () => {
     const stale = liveDoc('chiasso-brogeda', 1);
     stale.fields.lastUpdate.timestampValue = new Date(Date.now() - BORDER_READING_MAX_AGE_MS - 60_000).toISOString();
@@ -158,7 +175,7 @@ describe('border-wait hydration — present-tense blocks follow the live reading
 
     const row = document.querySelector('[data-bw-crossing="chiasso-brogeda"]');
     expect(row?.getAttribute('data-bw-data-state')).toBe('stale');
-    expect(row?.querySelector('[data-bw-field="totalCrossingMinutes"]')?.textContent).toBe('1 min');
+    expect(row?.querySelector('[data-bw-field="totalCrossingMinutes"]')?.textContent).toBe('non disponibile');
     expect(row?.querySelector('[data-bw-field="lastUpdate"]')?.textContent).toContain('Dato scaduto');
     expect(row?.querySelector('[data-bw-tone-bg]')?.getAttribute('style')).toContain('var(--color-surface-alt)');
     expect(slotText('hub', 'minutes')).toBe('4 min');
@@ -179,7 +196,7 @@ describe('border-wait hydration — present-tense blocks follow the live reading
     expect(swapHost(kind)?.getAttribute('data-bw-swap-state')).toBe('unavailable');
     const row = document.querySelector('[data-bw-crossing="chiasso-brogeda"]');
     expect(row?.getAttribute('data-bw-data-state')).toBe('stale');
-    expect(row?.querySelector('[data-bw-field="totalCrossingMinutes"]')?.textContent).toBe('3 min');
+    expect(row?.querySelector('[data-bw-field="totalCrossingMinutes"]')?.textContent).toBe('non disponibile');
     expect(row?.querySelector('[data-bw-tone-bg]')?.getAttribute('style')).toContain('var(--color-surface-alt)');
   });
 

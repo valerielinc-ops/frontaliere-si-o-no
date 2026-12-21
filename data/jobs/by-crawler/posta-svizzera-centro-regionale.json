@@ -3102,13 +3102,11 @@
       "previousSlugsByLocale": {
         "it": [
           "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
           "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e"
         ]
       },
       "previousSlugs": [
         "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
         "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e"
       ],
       "id": "posta-svizzera-centro-regionale-5fe62367bba2",
@@ -4003,7 +4001,7 @@
       },
       "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
       "slugByLocale": {
-        "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
+        "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a",
         "en": "teaching-as-a-logistician-mixed-delivery-letters-and-packages-in-efz-distribution-die-schweizerische-post-solothurn",
         "de": "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
         "fr": "enseignement-en-tant-que-logisticien-livraison-mixte-lettres-et-colis-dans-efz-distribution-die-schweizerische-4e738e"
@@ -4028,14 +4026,11 @@
       "previousSlugsByLocale": {
         "it": [
           "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
           "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a"
         ]
       },
       "previousSlugs": [
-        "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
-        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a"
+        "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post"
       ],
       "id": "posta-svizzera-centro-regionale-a580e7f121f8",
       "salaryMin": 57500,
@@ -15451,7 +15446,6 @@
       "previousSlugs": [
         "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post"
       ],
-      "needsRetranslation": true,
       "id": "posta-svizzera-centro-regionale-331bc29dd973",
       "salaryMin": 58500,
       "salaryMax": 89000,
@@ -15866,7 +15860,6 @@
       "previousSlugs": [
         "lehre-als-logistiker-in-efz-distribution-paketzustellung-post"
       ],
-      "needsRetranslation": true,
       "id": "posta-svizzera-centro-regionale-9371c781658b",
       "salaryMin": 58500,
       "salaryMax": 89000,
@@ -15917,12 +15910,12 @@
         "en": "Product Owner Digital Building",
         "fr": "Propriétaire du produit Bâtiment numérique"
       },
-      "slug": "product-owner-digital-building-post",
+      "slug": "proprietario-del-prodotto-digital-building-die-schweizerische-post-bern",
       "slugByLocale": {
         "de": "product-owner-digital-building-post",
-        "it": "product-owner-digital-building-post",
+        "it": "proprietario-del-prodotto-digital-building-die-schweizerische-post-bern",
         "en": "product-owner-digital-building-post",
-        "fr": "product-owner-digital-building-post"
+        "fr": "proprietaire-du-produit-batiment-numerique-die-schweizerische-post-bern"
       },
       "sourceLang": "de",
       "department": "",
@@ -15961,7 +15954,15 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T09:05:36.103Z"
+      "firstSeenAt": "2026-12-21T09:05:36.103Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-owner-digital-building-post"
+        ],
+        "fr": [
+          "product-owner-digital-building-post"
+        ]
+      }
     },
     {
       "url": "https://job.post.ch/default/job/Servicetechnikerin-Geb%C3%A4udetechnik/75327-de_DE",
@@ -16019,7 +16020,6 @@
       "previousSlugs": [
         "servicetechniker-in-gebaudetechnik-post"
       ],
-      "needsRetranslation": true,
       "id": "posta-svizzera-centro-regionale-621239b5124e",
       "salaryMin": 69500,
       "salaryMax": 106000,

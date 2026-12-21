@@ -3257,12 +3257,12 @@
     },
     {
       "id": "hopital-du-valais-81a133cf1988",
-      "slug": "assistant-e-medical-e-a-60-pour-le-secretariat-polyvalent-de-sierre-hopital-du-valais",
+      "slug": "60-assistente-medico-per-la-segreteria-multipurpose-sierre-hopital-du-valais-sierre",
       "slugByLocale": {
         "fr": "assistant-e-medical-e-a-60-pour-le-secretariat-polyvalent-de-sierre-hopital-du-valais",
-        "it": "assistant-e-medical-e-a-60-pour-le-secretariat-polyvalent-de-sierre-hopital-du-valais",
+        "it": "60-assistente-medico-per-la-segreteria-multipurpose-sierre-hopital-du-valais-sierre",
         "en": "assistant-e-medical-e-a-60-pour-le-secretariat-polyvalent-de-sierre-hopital-du-valais",
-        "de": "assistant-e-medical-e-a-60-pour-le-secretariat-polyvalent-de-sierre-hopital-du-valais"
+        "de": "medizinische-r-praxisassistent-in-zu-60-fur-das-polyvalente-sekretariat-in-siders-hopital-du-valais-sierre"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3307,7 +3307,6 @@
         "famille": "Administratif, Soins",
         "site": "SIERRE"
       },
-      "needsRetranslation": true,
       "experienceLevel": "mid",
       "salaryMin": 51900,
       "salaryMax": 72300,
@@ -3328,16 +3327,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:50:05.813Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:50:05.813Z"
+      "firstSeenAt": "2026-12-21T09:50:05.813Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-medical-e-a-60-pour-le-secretariat-polyvalent-de-sierre-hopital-du-valais"
+        ],
+        "de": [
+          "assistant-e-medical-e-a-60-pour-le-secretariat-polyvalent-de-sierre-hopital-du-valais"
+        ]
+      }
     },
     {
       "id": "hopital-du-valais-ef1421befeb4",
-      "slug": "assistant-e-medical-e-a-50-pour-le-secretariat-de-consultations-dermatologiques-de-l",
+      "slug": "50-assistente-medico-per-la-segreteria-di-consultazioni-dermatologiche-dell-ospedale-di-sierre-hopital-du-valais-sierre",
       "slugByLocale": {
         "fr": "assistant-e-medical-e-a-50-pour-le-secretariat-de-consultations-dermatologiques-de-l",
-        "it": "assistant-e-medical-e-a-50-pour-le-secretariat-de-consultations-dermatologiques-de-l",
+        "it": "50-assistente-medico-per-la-segreteria-di-consultazioni-dermatologiche-dell-ospedale-di-sierre-hopital-du-valais-sierre",
         "en": "assistant-e-medical-e-a-50-pour-le-secretariat-de-consultations-dermatologiques-de-l",
-        "de": "assistant-e-medical-e-a-50-pour-le-secretariat-de-consultations-dermatologiques-de-l"
+        "de": "medizinische-r-praxisassistent-in-zu-50-fur-das-sekretariat-der-dermatologischen-sprechstunden-des-spitals-siders"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3382,7 +3389,6 @@
         "famille": "Administratif, Soins",
         "site": "SIERRE"
       },
-      "needsRetranslation": true,
       "experienceLevel": "mid",
       "salaryMin": 43300,
       "salaryMax": 60300,
@@ -3403,7 +3409,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:50:05.562Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:50:05.562Z"
+      "firstSeenAt": "2026-12-21T09:50:05.562Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-medical-e-a-50-pour-le-secretariat-de-consultations-dermatologiques-de-l"
+        ],
+        "de": [
+          "assistant-e-medical-e-a-50-pour-le-secretariat-de-consultations-dermatologiques-de-l"
+        ]
+      }
     },
     {
       "id": "hopital-du-valais-0c728d50d598",

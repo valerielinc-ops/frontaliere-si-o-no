@@ -466,6 +466,9 @@ export async function synthesizeSpec(candidate, runtime = {}) {
   let freeTextFailure = null;
   let freeTextPermanentApplications = [];
   let suppliedSeedsAttempted = 0;
+  const fetchPage = runtime.attempt
+    ? (seed, options) => runtime.attempt.measureFetch(() => politeFetch(seed, options))
+    : politeFetch;
   while ((pendingPriority.length || pendingInitial.length || pendingDiscovered.length)
     && attempted.size < MAX_SYNTHESIS_FETCHES) {
     let seed;
@@ -489,7 +492,7 @@ export async function synthesizeSpec(candidate, runtime = {}) {
     attempted.add(seed);
     let response;
     try {
-      response = await politeFetch(seed, {
+      response = await fetchPage(seed, {
         fetchImpl: runtime.fetchImpl,
         lookupImpl: runtime.lookupImpl,
         sleepImpl: runtime.sleepImpl,
@@ -500,6 +503,7 @@ export async function synthesizeSpec(candidate, runtime = {}) {
         status: 0,
         url: seed,
         transportError: error instanceof Error ? error.message : 'fetch_failed',
+        unobservedFailure: true,
       });
       continue;
     }
@@ -631,6 +635,7 @@ export async function synthesizeSpec(candidate, runtime = {}) {
     const retryableFailures = failures.filter(isRetryableFetchFailure);
     const failure = retryableFailures.at(-1) || failures.at(-1) || {};
     const blocked = failure.blockedByRobots || failure.policyBlocked;
+    runtime.attempt?.observeFailure(failure);
     return {
       spec: null,
       reason: `seed irraggiungibile (${failure.status || 0})`,
@@ -730,6 +735,7 @@ export async function synthesizeSpec(candidate, runtime = {}) {
     sourceLang: detectPageLang(res.body),
     learnedAt: new Date().toISOString(),
   };
+  runtime.attempt?.observeSuccess(res);
   return {
     spec,
     vacancies,

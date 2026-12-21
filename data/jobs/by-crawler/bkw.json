@@ -27121,12 +27121,12 @@
     },
     {
       "id": "bkw-bb642250f20a",
-      "slug": "projektingenieur-schutz-leittechnik-bkw-ch",
+      "slug": "protezione-e-tecnologia-di-controllo-dell-ingegnere-del-progetto-bkw-bern",
       "slugByLocale": {
         "de": "projektingenieur-schutz-leittechnik-bkw-ch",
-        "it": "projektingenieur-schutz-leittechnik-bkw-ch",
-        "en": "projektingenieur-schutz-leittechnik-bkw-ch",
-        "fr": "projektingenieur-schutz-leittechnik-bkw-ch"
+        "it": "protezione-e-tecnologia-di-controllo-dell-ingegnere-del-progetto-bkw-bern",
+        "en": "project-engineer-protection-and-control-technology-bkw-bern",
+        "fr": "technologie-de-protection-et-de-controle-de-l-ingenieur-de-projet-bkw-bern"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27188,16 +27188,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:35:56.397Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:35:56.397Z"
+      "firstSeenAt": "2026-12-21T10:35:56.397Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projektingenieur-schutz-leittechnik-bkw-ch"
+        ],
+        "en": [
+          "projektingenieur-schutz-leittechnik-bkw-ch"
+        ],
+        "fr": [
+          "projektingenieur-schutz-leittechnik-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-73d4ba12e916",
-      "slug": "installateur-electricien-cfc-tous-genres-swisspro-bulle-bkw-ch",
+      "slug": "cfc-installatore-elettrico-tutti-i-tipi-swisspro-bulle-bkw-bulle",
       "slugByLocale": {
         "fr": "installateur-electricien-cfc-tous-genres-swisspro-bulle-bkw-ch",
-        "it": "installateur-electricien-cfc-tous-genres-swisspro-bulle-bkw-ch",
-        "en": "installateur-electricien-cfc-tous-genres-swisspro-bulle-bkw-ch",
-        "de": "installateur-electricien-cfc-tous-genres-swisspro-bulle-bkw-ch"
+        "it": "cfc-installatore-elettrico-tutti-i-tipi-swisspro-bulle-bkw-bulle",
+        "en": "cfc-electrical-installer-all-types-swisspro-bulle-bkw-bulle",
+        "de": "cfc-elektroinstallateur-alle-typen-swisspro-bulle-bkw-bulle"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27259,7 +27270,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:35:56.395Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:35:56.395Z"
+      "firstSeenAt": "2026-12-21T10:35:56.395Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "installateur-electricien-cfc-tous-genres-swisspro-bulle-bkw-ch"
+        ],
+        "en": [
+          "installateur-electricien-cfc-tous-genres-swisspro-bulle-bkw-ch"
+        ],
+        "de": [
+          "installateur-electricien-cfc-tous-genres-swisspro-bulle-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-bf57e0eb37b5",
@@ -27405,12 +27427,12 @@
     },
     {
       "id": "bkw-1a548dd633dc",
-      "slug": "fachexpert-in-netzbetrieb-asset-service-management-alle-bkw-ch",
+      "slug": "esperto-a-specializzato-a-nell-esercizio-della-rete-asset-service-management-tutti-bkw-ostermundigen",
       "slugByLocale": {
         "de": "fachexpert-in-netzbetrieb-asset-service-management-alle-bkw-ch",
-        "it": "fachexpert-in-netzbetrieb-asset-service-management-alle-bkw-ch",
-        "en": "fachexpert-in-netzbetrieb-asset-service-management-alle-bkw-ch",
-        "fr": "fachexpert-in-netzbetrieb-asset-service-management-alle-bkw-ch"
+        "it": "esperto-a-specializzato-a-nell-esercizio-della-rete-asset-service-management-tutti-bkw-ostermundigen",
+        "en": "subject-matter-expert-network-operations-asset-service-management-all-genders-bkw-ostermundigen",
+        "fr": "expert-e-specialise-e-en-exploitation-du-reseau-asset-service-management-tous-bkw-ostermundigen"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27456,7 +27478,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -27473,7 +27494,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T10:35:56.385Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:35:56.385Z"
+      "firstSeenAt": "2026-12-21T10:35:56.385Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachexpert-in-netzbetrieb-asset-service-management-alle-bkw-ch"
+        ],
+        "en": [
+          "fachexpert-in-netzbetrieb-asset-service-management-alle-bkw-ch"
+        ],
+        "fr": [
+          "fachexpert-in-netzbetrieb-asset-service-management-alle-bkw-ch"
+        ]
+      }
     }
   ]
 }

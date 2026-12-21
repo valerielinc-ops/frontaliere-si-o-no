@@ -52,6 +52,12 @@ on:
         default: 'true'
         type: choice
         options: ['true', 'false']
+      dry_voice_provider:
+        description: 'Voice override for a manual dry run'
+        required: false
+        default: 'remote-config'
+        type: choice
+        options: ['remote-config', 'openai-realtime']
       loop_clock:
         description: 'Set only by the Cloud Scheduler loop clock (entry id @ slot)'
         required: false
@@ -82,6 +88,7 @@ jobs:
       REPORT_DATE: ${{ github.event.inputs.date || '' }}
       DISPATCH_DRY_RUN: ${{ github.event.inputs.dry_run || '' }}
       LOOP_CLOCK: ${{ github.event.inputs.loop_clock || '' }}
+      DRY_VOICE_PROVIDER: ${{ github.event.inputs.dry_voice_provider || 'remote-config' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -107,6 +114,20 @@ jobs:
       - name: Load secrets from Remote Config
         if: env.SOCIAL_EXPLAINER_RUN == 'true'
         run: node scripts/load-rc-env.mjs
+
+      - name: Select the voice for this dry run
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.DRY_VOICE_PROVIDER != 'remote-config'
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != 'workflow_dispatch' || -n "$LOOP_CLOCK" || "$DISPATCH_DRY_RUN" != 'true' || "$SOCIAL_EXPLAINER_LIVE" != 'false' || "$DRY_VOICE_PROVIDER" != 'openai-realtime' ]]; then
+            echo '::error::Voice override requires a manual dispatch with dry_run=true.'
+            exit 1
+          fi
+          echo 'SOCIAL_EXPLAINER_VOICE_PROVIDER=openai-realtime' >> "$GITHUB_ENV"
+
+      - name: Load the OpenAI voice credential
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_VOICE_PROVIDER == 'openai-realtime'
+        run: node scripts/load-rc-env.mjs --only-env=WORKFLOW_API_KEY
 
       # ── Kit dependencies (scripts/social-video, its own lockfile) ─────────
       - name: Install video kit dependencies

@@ -3336,12 +3336,12 @@
     },
     {
       "id": "decathlon-88d997c9ed6a",
-      "slug": "verkaufsberater-efz-m-w-d-80-decathlon-schaffhausen-decathlon-ch",
+      "slug": "consulente-alle-vendite-efz-m-f-d-80-decathlon-schaffhausen-decathlon-schaffhausen",
       "slugByLocale": {
         "de": "verkaufsberater-efz-m-w-d-80-decathlon-schaffhausen-decathlon-ch",
-        "it": "verkaufsberater-efz-m-w-d-80-decathlon-schaffhausen-decathlon-ch",
-        "en": "verkaufsberater-efz-m-w-d-80-decathlon-schaffhausen-decathlon-ch",
-        "fr": "verkaufsberater-efz-m-w-d-80-decathlon-schaffhausen-decathlon-ch"
+        "it": "consulente-alle-vendite-efz-m-f-d-80-decathlon-schaffhausen-decathlon-schaffhausen",
+        "en": "sales-consultant-efz-m-f-d-80-decathlon-schaffhausen-decathlon-schaffhausen",
+        "fr": "consultant-en-ventes-efz-h-f-d-80-decathlon-schaffhausen-decathlon-schaffhausen"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3385,7 +3385,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 54800,
       "salaryMax": 84000,
       "salarySource": "estimated",
@@ -3403,16 +3402,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:46:43.235Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:46:43.235Z"
+      "firstSeenAt": "2026-12-21T10:46:43.235Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-efz-m-w-d-80-decathlon-schaffhausen-decathlon-ch"
+        ],
+        "en": [
+          "verkaufsberater-efz-m-w-d-80-decathlon-schaffhausen-decathlon-ch"
+        ],
+        "fr": [
+          "verkaufsberater-efz-m-w-d-80-decathlon-schaffhausen-decathlon-ch"
+        ]
+      }
     },
     {
       "id": "decathlon-5cd5a4faa5cd",
-      "slug": "velo-e-werkstattmechaniker-in-80-unbefristet-decathlon-schaffhausen",
+      "slug": "meccanico-a-di-biciclette-e-d-officina-80-a-tempo-indeterminato-decathlon-schaffhausen-decathlon-schaffhausen",
       "slugByLocale": {
         "de": "velo-und-werkstattmechaniker-in-80-unbefristet-decathlon-schaffhausen-decathlon-ch",
-        "it": "velo-e-werkstattmechaniker-in-80-unbefristet-decathlon-schaffhausen",
-        "en": "velo-und-werkstattmechaniker-in-80-unbefristet-decathlon-schaffhausen-decathlon-ch",
-        "fr": "velo-und-werkstattmechaniker-in-80-unbefristet-decathlon-schaffhausen-decathlon-ch"
+        "it": "meccanico-a-di-biciclette-e-d-officina-80-a-tempo-indeterminato-decathlon-schaffhausen-decathlon-schaffhausen",
+        "en": "bicycle-and-workshop-mechanic-80-permanent-position-decathlon-schaffhausen-decathlon-schaffhausen",
+        "fr": "mecanicien-ne-velo-et-atelier-80-cdi-decathlon-schaffhausen-decathlon-schaffhausen"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3459,11 +3469,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "velo-und-werkstattmechaniker-in-80-unbefristet-decathlon-schaffhausen-decathlon-ch",
+          "velo-e-werkstattmechaniker-in-80-unbefristet-decathlon-schaffhausen"
+        ],
+        "en": [
+          "velo-und-werkstattmechaniker-in-80-unbefristet-decathlon-schaffhausen-decathlon-ch"
+        ],
+        "fr": [
           "velo-und-werkstattmechaniker-in-80-unbefristet-decathlon-schaffhausen-decathlon-ch"
         ]
       },
       "previousSlugs": [
-        "velo-und-werkstattmechaniker-in-80-unbefristet-decathlon-schaffhausen-decathlon-ch"
+        "velo-und-werkstattmechaniker-in-80-unbefristet-decathlon-schaffhausen-decathlon-ch",
+        "velo-e-werkstattmechaniker-in-80-unbefristet-decathlon-schaffhausen"
       ],
       "salaryMin": 46000,
       "salaryMax": 69600,

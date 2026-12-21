@@ -22,14 +22,17 @@ export function resetPublicTrafficHistoryCache() {
  * Returning the aggregate, rather than the raw 3,000-document sample, keeps
  * the public endpoint small and lets all browser consumers share one cache.
  */
-export async function readPublicTrafficHistory(db) {
+export async function readPublicTrafficHistory(db, sampleCounts) {
   const entries = await Promise.all(PUBLIC_TRAFFIC_HISTORY_TARGETS.map(async ({ name, slug }) => {
     try {
       const snapshot = await db.collection('trafficHistory', slug, 'snapshots')
         .orderBy('lastUpdate', 'desc')
         .limit(PUBLIC_TRAFFIC_HISTORY_PAGE_SIZE)
         .get();
-      return [name, aggregateTrafficHistoryDocuments(snapshot?.docs || [])];
+      const counts = {};
+      const history = aggregateTrafficHistoryDocuments(snapshot?.docs || [], undefined, counts);
+      if (history && sampleCounts) sampleCounts[name] = counts;
+      return [name, history];
     } catch (error) {
       console.warn(`[publicTrafficHistory] failed to read ${slug}:`, error instanceof Error ? error.message : String(error));
       return [name, null];
@@ -48,8 +51,9 @@ export async function getPublicTrafficHistory({ db: injectedDb, nowMs = Date.now
 
   const load = async () => {
     const db = injectedDb || (await import('./newsletterResendWebhookCore.js')).getAdminDb();
-    const history = await readPublicTrafficHistory(db);
-    const result = { history };
+    const sampleCounts = {};
+    const history = await readPublicTrafficHistory(db, sampleCounts);
+    const result = { history, sampleCounts };
     if (!injectedDb) {
       cachedSnapshot = result;
       cachedAtMs = nowMs;

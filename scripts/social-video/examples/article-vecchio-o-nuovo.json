@@ -8,7 +8,7 @@
   "scenes": [
     {
       "type": "hook",
-      "say": "Lavori in Ticino e vivi in Italia? Allora sei un frontaliere. Ma vecchio o nuovo? Tutto dipende da una data.",
+      "say": "Lavori in Ticino e vivi in Italia? Ma vecchio o nuovo? Tutto dipende da una data.",
       "show": {
         "kicker": "FRONTALIERI",
         "title": "Vecchio o nuovo frontaliere?",
@@ -107,7 +107,7 @@
     },
     {
       "type": "recap",
-      "say": "Vecchio: solo Svizzera. Nuovo: tutti e due. Più semplice di così non si può.",
+      "say": "Vecchio: solo Svizzera. Nuovo: tutti e due.",
       "show": {
         "title": "In breve",
         "rows": [

@@ -195,6 +195,22 @@ la corrispondenza non è certa, il campo secondario non viene pubblicato. Non si
 usano endpoint privati, credenziali o dati non visibili pubblicamente come
 fallback documentale.
 
+### Places nel piano di arricchimento
+
+Le schede 1a e 1b del piano D1–D5 prevedono Places come fonte per i fatti
+mancanti dopo le fonti gratuite. Per le farmacie i candidati includono
+telefono, sito, orari e dotazioni verificate. La fonte ufficiale conserva
+la precedenza, il match richiede identità e sede univoche e i fatti portano
+la propria fonte e data di verifica. Le fonti abilitate per i turni restano
+quelle del registro. Le regole e la configurazione oggi in uso, che
+conservano il solo Place ID, sono descritte nella
+[guida all'arricchimento](pharmacy-enrichment.md).
+
+Lo snapshot ammette soltanto i campi del suo contratto esplicito, corredati
+da provenienza verificata. Recensioni, foto, valutazioni e relativi conteggi
+sono esclusi dallo snapshot. Il JSON-LD esclude recensioni e
+aggregateRating.
+
 ## Campi disponibili e limiti dichiarati
 
 | Campo | Fonte ministeriale italiana | OpenStreetMap | Regola pubblica |

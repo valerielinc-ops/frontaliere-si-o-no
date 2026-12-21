@@ -178,6 +178,7 @@ function tiktokPage({
   music = false,
   // '' (no control) | 'visible' | 'show-more' | 'confirm' | 'already-on' | 'stuck' (switch never turns on)
   aiLabel = '',
+  autoCaptions = false,
 } = {}) {
   const aiRow = '<div id="ai-row"><span>Contenuti generati dall\'IA</span><input id="ai-switch" type="checkbox" role="switch" aria-label="Contenuti generati dall\'IA" aria-checked="' + (aiLabel === 'already-on' ? 'true' : 'false') + '"></div>';
   const aiMarkup = !aiLabel ? '' : aiLabel === 'show-more'
@@ -235,6 +236,7 @@ function tiktokPage({
     <div data-e2e="video_visibility_container"><span>Who can view this post</span><button id="visibility" type="button" role="combobox"><span id="visibility-value">${visibility}</span></button><div id="visibility-options" role="listbox" hidden><div role="option">Tutti</div><div role="option">Amici</div><div role="option">Solo io</div></div></div>
     ${music ? '<button data-button-name="sounds" id="sounds" type="button">Suoni</button><span id="selected-sound"></span><span role="listitem" data-item-id="unrelated-sound"><button type="button">Decoy</button></span><div id="music-panel" hidden><input id="sound-search" placeholder="Cerca suoni"><div role="tab">Per te</div><div role="listitem" data-item-id="5000000001364709436"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><span>Trend sound Ticino</span><span>00:15 · Artist</span><button id="music-add" type="button" aria-label="Aggiungi suono">+</button></div><button id="music-save" type="button">Salva</button></div>' : ''}
     ${aiMarkup}
+    ${autoCaptions ? '<label><input type="checkbox">Sottotitoli automatici</label>' : ''}
     <button data-e2e="post_video_button" id="post" disabled>Post</button>
   </div>
   <script id="__Creator_Center_Context__" type="application/json">${JSON.stringify({ user: { uniqueId: username } })}</script>
@@ -418,7 +420,7 @@ function fakePlatforms() {
         }
         return send(200, tiktokPage());
       }
-      case '/tt-ai-visible/tiktokstudio/upload': return send(200, tiktokPage({ aiLabel: 'visible' }));
+      case '/tt-ai-visible/tiktokstudio/upload': return send(200, tiktokPage({ aiLabel: 'visible', autoCaptions: true }));
       case '/tt-ai-show-more/tiktokstudio/upload': return send(200, tiktokPage({ aiLabel: 'show-more' }));
       case '/tt-ai-confirm/tiktokstudio/upload': return send(200, tiktokPage({ aiLabel: 'confirm' }));
       case '/tt-ai-already-on/tiktokstudio/upload': return send(200, tiktokPage({ aiLabel: 'already-on' }));
@@ -480,12 +482,12 @@ async function main() {
   // navigation has its own bounded budget so the local fixture is not flaky.
   tab.setDefaultNavigationTimeout(30_000);
 
-  const run = async (channel, startUrl, { dryRun, label, reel = false, musicVariant = 'control', flowTimeouts = timeouts, creativeVariant, aiLabelRequired }) => {
+  const run = async (channel, startUrl, { dryRun, label, reel = false, musicVariant = 'control', flowTimeouts = timeouts, creativeVariant, aiLabelRequired, aiLabelMode }) => {
     const dir = path.join(work, 'diagnostics', label);
     const step = stepTracker();
     const snap = (name) => captureDiagnostics(tab, dir, name, { channel, step: step.get() });
     try {
-      return { result: await FLOWS[channel]({ page: tab, files: channel === 'tiktok' || reel ? videoFiles : files, caption: CAPTION, dryRun, human, snap, startUrl, musicVariant, timeouts: flowTimeouts, video: channel === 'tiktok' || reel ? { bytes: 8, durationMs: 7_750, ...(creativeVariant ? { creativeVariant } : {}) } : undefined, ...(aiLabelRequired === undefined ? {} : { aiLabelRequired }), step }), dir };
+      return { result: await FLOWS[channel]({ page: tab, files: channel === 'tiktok' || reel ? videoFiles : files, caption: CAPTION, dryRun, human, snap, startUrl, musicVariant, timeouts: flowTimeouts, video: channel === 'tiktok' || reel ? { bytes: 8, durationMs: 7_750, ...(creativeVariant ? { creativeVariant } : {}) } : undefined, ...(aiLabelRequired === undefined ? {} : { aiLabelRequired }), aiLabelMode, step }), dir };
     } catch (err) {
       return { error: err, dir };
     }
@@ -728,7 +730,7 @@ async function main() {
     check(!/native-sound=(?!control)/.test(r.result.evidence), 'a spoken explainer never gets a trending sound');
 
     r = await run('tiktok', `${base}/tt-ai-show-more/tiktokstudio/upload`, { dryRun: false, label: 'tt-ai-show-more', creativeVariant: 'explainer-v1' });
-    check(r.result?.status === 'published' && state.ttPosts.at(-1).aiLabel === 'on', `the label behind «Mostra altro» is found and switched on (${r.result?.evidence || r.error?.message})`);
+    check(r.result?.status === 'published' && r.result.captions === 'absent' && state.ttPosts.at(-1).aiLabel === 'on', `the label behind «Mostra altro» is found and switched on (${r.result?.evidence || r.error?.message})`);
 
     r = await run('tiktok', `${base}/tt-ai-confirm/tiktokstudio/upload`, { dryRun: false, label: 'tt-ai-confirm', creativeVariant: 'explainer-v1' });
     check(r.result?.status === 'published' && r.result.aiLabel === 'on' && state.ttPosts.at(-1).aiLabel === 'on', `the TikTok «Attiva» confirmation of the label is accepted (${r.result?.evidence || r.error?.message})`);
@@ -737,7 +739,10 @@ async function main() {
     check(r.result?.status === 'published' && r.result.aiLabel === 'already-on' && state.ttPosts.at(-1).aiLabel === 'on', 'a label that is already on is left on, not toggled off');
 
     r = await run('tiktok', `${base}/tt-ai-visible/tiktokstudio/upload`, { dryRun: true, label: 'tt-ai-dry', creativeVariant: 'explainer-v1' });
-    check(r.result?.status === 'dry-run' && r.result.aiLabel === 'on', 'a dry run already exercises the label');
+    check(r.result?.status === 'dry-run' && r.result.aiLabel === 'on' && r.result.captions === 'on', 'a dry run exercises both the AI label and automatic captions');
+
+    r = await run('tiktok', `${base}/tt-ai-visible/tiktokstudio/upload`, { dryRun: false, label: 'tt-ai-mode-off', creativeVariant: 'explainer-v1', aiLabelMode: 'off' });
+    check(r.result?.status === 'published' && r.result.aiLabel === 'not-required' && state.ttPosts.at(-1).aiLabel === 'off', 'TikTok mode off leaves the AI switch untouched');
 
     const beforeNoLabelVideo = state.ttPosts.length;
     r = await run('tiktok', `${base}/tt-ai-visible/tiktokstudio/upload`, { dryRun: false, label: 'tt-ai-not-explainer', creativeVariant: 'answer-voice-v1' });
@@ -763,6 +768,9 @@ async function main() {
 
     r = await run('instagram', `${base}/ig-reel/`, { dryRun: false, label: 'ig-reel-no-ai-required', reel: true, creativeVariant: 'explainer-v1', aiLabelRequired: true, flowTimeouts: { ...timeouts, optional: 150, ui: 1_500 } });
     check(r.error?.errorClass === 'ai-label-missing', 'with the knob set to required, Instagram stops too');
+
+    r = await run('instagram', `${base}/ig-reel-ai/`, { dryRun: false, label: 'ig-ai-mode-off', reel: true, creativeVariant: 'explainer-v1', aiLabelMode: 'off' });
+    check(r.result?.status === 'published' && r.result.aiLabel === 'not-required' && state.igReels.at(-1).aiLabel === 'false', 'Instagram mode off leaves the AI switch untouched');
 
     console.log('runRobot, persistent profile');
     const entry = buildQueueEntry({

@@ -2732,6 +2732,12 @@ function buildAssistedApplicationJobContext(
  };
 }
 
+function isUnifiedCheckoutStartTrigger(value: unknown): boolean {
+ return value === OFFERWALL_FIRST_UNIFIED_TRIGGER
+  || value === 'unified_checkout_open'
+  || value === 'unified_checkout_retry';
+}
+
 const JobBoard: React.FC<JobBoardProps> = ({
  onInitialContentReady,
  onPostJob,
@@ -2822,6 +2828,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
    assistedApplicationPriceExperimentActive,
   )
  );
+ const assistedApplicationPriceEventContext = assistedApplicationPriceExperimentActive
+  ? { price_variant: assistedApplicationPriceVariant }
+  : {};
  const assistedApplicationJobDetails = (job: JobListing): AssistedApplicationJobDetails => ({
   location: String(job.location || '').trim()
    ? (isMultiLocation(job.location) ? t('jobBoard.location.multiLocation') : formatJobLocation(job.location, job.canton))
@@ -3152,6 +3161,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   checkoutId: string;
   orderId: string;
   successUrl: string;
+  unifiedCheckoutStart: boolean;
   eventContext: ReturnType<typeof buildAssistedApplicationJobContext>;
  } | null>(null);
  const [assistedCheckoutRedirect, setAssistedCheckoutRedirect] = useState<{ jobId: string; url: string } | null>(null);
@@ -8583,7 +8593,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   const trigger = typeof extra.trigger === 'string' ? extra.trigger : '';
   const isSheetRetry = trigger === 'offerwall_first_retry';
   const isBoardCheckout = trigger === OFFERWALL_FIRST_UNIFIED_TRIGGER;
-  const isUnifiedCheckoutStart = isBoardCheckout || trigger === 'unified_checkout_open' || trigger === 'unified_checkout_retry';
+  const isUnifiedCheckoutStart = isUnifiedCheckoutStartTrigger(trigger);
   const checkoutEventContext = {
    ...assistedApplicationJobContext(job, assistedApplicationVariant),
    ...extra,
@@ -8708,6 +8718,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
      checkoutId: result.checkoutId,
      orderId: result.orderId,
      successUrl: currentPath,
+     unifiedCheckoutStart: isUnifiedCheckoutStart,
      eventContext: checkoutEventContext,
     });
     return;
@@ -9683,6 +9694,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
     onSubmitStart={() => {
      setAssistedCheckoutError(null);
      if (sheetPaymentOptionsContext || boardSingleScreen) setSumUpPaymentBusy(true);
+     if (activeSumUpPayment?.unifiedCheckoutStart) {
+      trackAssistedApplicationEvent('assisted_application_choose_paid', {
+       ...activeSumUpPayment.eventContext,
+       ...assistedApplicationPriceEventContext,
+       payment_provider: 'sumup',
+       payment_option: assistedPayOption,
+       price_eur_cents: assistedPayOption === 'now'
+        ? ASSISTED_APPLICATION_PRICE_EUR_CENTS
+        : ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+      });
+     }
     }}
     onClose={closeSumUpPayment}
     onRetry={assistedPayOption === 'on_submission' ? retryCardSetup : retryUnifiedCheckout}
@@ -9694,10 +9716,25 @@ const JobBoard: React.FC<JobBoardProps> = ({
   </Suspense>
  );
 
+ const checkoutContinueJob = assistedApplicationJob || rewardedApplicationJob;
+ const checkoutContinueEventContext = checkoutContinueJob ? {
+  ...assistedApplicationJobContext(checkoutContinueJob, assistedApplicationVariant),
+  ...assistedApplicationPriceEventContext,
+  ...(isSpontaneousJob(checkoutContinueJob) ? { source: 'spontaneous' } : {}),
+  payment_option: assistedPayOption,
+  price_eur_cents: assistedPayOption === 'now'
+   ? ASSISTED_APPLICATION_PRICE_EUR_CENTS
+   : ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+ } : null;
  const assistedCheckoutContinueJsx = activeCheckoutRedirect ? (
   <div role="status" aria-live="polite" className="w-full">
    <a
     href={activeCheckoutRedirect.url}
+    onClick={() => {
+     if (checkoutContinueEventContext) {
+      trackAssistedApplicationEvent('assisted_application_choose_paid', checkoutContinueEventContext);
+     }
+    }}
     className="inline-flex min-h-12 w-full items-center justify-center rounded-stripe bg-accent px-4 py-3 text-center text-sm font-semibold text-on-accent shadow-stripe-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
     data-testid="assisted-application-checkout-continue"
    >
@@ -9756,6 +9793,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     layoutExperimentActive={!boardFallbackSingleScreen && assistedApplicationLayoutExperimentActive}
     priceVariant={assistedApplicationPriceVariant}
     priceExperimentActive={assistedApplicationPriceExperimentActive}
+    priceExperimentReady={assistedApplicationPriceVariantReady}
     unifiedCheckout={unifiedAssistedCheckout || boardFallbackSingleScreen}
     trigger={spontaneousOfferOpen ? 'spontaneous' : boardFallbackSingleScreen ? OFFERWALL_FIRST_UNIFIED_TRIGGER : undefined}
     paymentOptions={boardFallbackSingleScreen ? boardCheckoutPaymentProps.paymentOptions : unifiedAssistedCheckout ? unifiedPaymentOptions : undefined}
@@ -9806,6 +9844,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     layoutExperimentActive={assistedApplicationLayoutExperimentActive}
     priceVariant={assistedApplicationPriceVariant}
     priceExperimentActive={assistedApplicationPriceExperimentActive}
+    priceExperimentReady={assistedApplicationPriceVariantReady}
     jobDetails={assistedApplicationJobDetails(rewardedApplicationJob)}
     onContinue={handleRewardedApplicationContinue}
     onUnavailable={handleRewardedApplicationUnavailable}

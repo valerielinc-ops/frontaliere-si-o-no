@@ -245,6 +245,13 @@ describe('story after the post', () => {
 });
 
 describe('the AI disclosure written in the video', () => {
+  it('permits the story and reserves its cap when the disclosure mode is explicitly off', async () => {
+    const h = harness({ queue: { pending: [explainer({ aiDisclosureInVideo: false })] } });
+    const out = await runRobot(h.deps({ aiLabelMode: 'off' }));
+    expect(out.storyResults).toEqual([expect.objectContaining({ outcome: 'published' })]);
+    expect(h.calls.reservations.filter((r) => r.capGroup === 'story')).toHaveLength(1);
+  });
+
   it.each([
     ['missing', 'omit'],
     ['false', false],

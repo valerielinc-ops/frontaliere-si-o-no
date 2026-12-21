@@ -15,6 +15,11 @@ export function socialAutomatedDeliveryPolicy(channel, {
     : { allowed: true, reason: null };
 }
 
+/** A missing or unknown value preserves the published disclosure contract. */
+export function resolveSocialAiLabelMode(env = process.env) {
+  return String(env?.SOCIAL_AI_LABEL_MODE ?? '').trim().toLowerCase() === 'off' ? 'off' : 'on';
+}
+
 export function isInstagramBrowserPublishingApproved(env = process.env) {
   return env.SOCIAL_ROBOT_INSTAGRAM_BROWSER_PUBLISHING_OWNER_APPROVED === 'true'
     || env.META_INSTAGRAM_BROWSER_PUBLISHING_APPROVED === 'true';

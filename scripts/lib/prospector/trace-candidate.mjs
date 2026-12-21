@@ -5,6 +5,8 @@ import { isCovered, normalizeCompanyName } from './coverage.mjs';
 import { checkEmployerIdentity } from './employer-identity.mjs';
 import { probeTenant } from './tenant-enum.mjs';
 import { listingPathHints } from './platform-registry.mjs';
+import { evaluateSourceBackedSwissGeography, isExplicitlyForeign, locationEvidenceCandidates } from './location-evidence.mjs';
+import { isKnownSwissMunicipalityInCanton, normalizeSwissCantonCode, normalizeSwissTargetLocationText } from '../target-swiss-locations.mjs';
 import { NON_PLATFORM_HOSTS } from './config.mjs';
 import { normalizeHost, registrableDomain } from './registrable.mjs';
 
@@ -39,20 +41,26 @@ export function applicationDomainHints(candidate, owners, registry) {
   }))];
 }
 
+function isApplicationTenantCoordinate(coordinate, registry) {
+  if (/^apply\.refline\.ch\/\d+$/.test(coordinate)) {
+    return registry?.platforms?.['refline.ch']?.status === 'confirmed';
+  }
+  const domain = applicationHostDomain(coordinate);
+  const platform = registry?.platforms?.[domain];
+  if (!platform || platform.status !== 'confirmed' || domain === 'refline.ch'
+    || NON_PLATFORM_HOSTS.has(domain) || normalizeHost(coordinate) === domain) return false;
+  return platform.tenantShape === 'subdomain'
+    || (platform.tenantShape === 'mixed' && platform.hostSamples?.includes(coordinate));
+}
+
+function applicationTenantCoordinates(candidate, registry) {
+  return [...new Set([...(candidate.applyHosts || []), ...(candidate.applyTenantPaths || [])]
+    .filter(coordinate => isApplicationTenantCoordinate(coordinate, registry)))];
+}
+
 function applicationTenants(candidate, registry) {
   if (!candidate.sources?.includes('seco') || candidate.domain) return [];
-  const hosts = (candidate.applyHosts || []).filter((host) => {
-    const domain = applicationHostDomain(host);
-    const platform = registry?.platforms?.[domain];
-    if (!platform || platform.status !== 'confirmed' || domain === 'refline.ch'
-      || NON_PLATFORM_HOSTS.has(domain) || normalizeHost(host) === domain) return false;
-    if (platform.tenantShape === 'subdomain') return true;
-    return platform.tenantShape === 'mixed' && platform.hostSamples?.includes(host);
-  });
-  const paths = registry?.platforms?.['refline.ch']?.status === 'confirmed'
-    ? (candidate.applyTenantPaths || []).filter((value) => /^apply\.refline\.ch\/\d+$/.test(value))
-    : [];
-  return [...new Set([...hosts, ...paths])];
+  return applicationTenantCoordinates(candidate, registry);
 }
 
 export function indexApplicationTenants(candidates, registry) {
@@ -74,26 +82,113 @@ export function indexApplicationTenants(candidates, registry) {
   return byCandidate;
 }
 
-export async function verifyApplicationTenant(candidate, tenant, registry, coverage, probe = probeTenant) {
+function isShareableApplicationTenant(coordinate, registry) {
+  if (!isApplicationTenantCoordinate(coordinate, registry)) return false;
+  if (coordinate.includes('/')) return true; // P1 validates the exact Refline path.
+  const platform = registry.platforms[applicationHostDomain(coordinate)];
+  return platform.tenantShape === 'subdomain'
+    && new Set(platform.hostEmployers?.[coordinate] || []).size <= 1;
+}
+
+/** Allocate the same P1 probe pool, giving independent application hints precedence. */
+export function planApplicationTenantPrepass(queue, candidates, registry, employers) {
+  const cap = 20;
+  const direct = indexApplicationTenants(candidates, registry);
+  const selected = new Map();
+  for (const candidate of queue) {
+    if (selected.size === cap) break;
+    if (direct.has(candidate.key)) selected.set(candidate.key, { tenant: direct.get(candidate.key), inherited: false });
+  }
+
+  const donorCoordinates = new Map();
+  const owners = new Map();
+  for (const candidate of candidates) {
+    const identity = employers.byCandidate.get(candidate.key);
+    const tenant = candidate.tenantHost;
+    if (!tenant) continue;
+    const coordinate = tenant.toLowerCase();
+    if (!owners.has(coordinate)) owners.set(coordinate, new Set());
+    owners.get(coordinate).add(identity);
+    if (!identity || candidate.trailVia !== 'seco_apply_tenant' || candidate.employerTenantInherited === true
+      || !isShareableApplicationTenant(tenant, registry)) continue;
+    if (!donorCoordinates.has(identity)) donorCoordinates.set(identity, new Set());
+    donorCoordinates.get(identity).add(tenant);
+  }
+
+  let inheritedProposed = 0;
+  let inheritedSelected = 0;
+  for (const candidate of queue) {
+    if (direct.has(candidate.key) || candidate.status !== 'new' || candidate.tenantHost || candidate.careersUrl
+      || isExplicitlyForeign('', candidate.country) || !normalizeSwissCantonCode(candidate.canton)
+      || !(candidate.city || /^\d{4}$/.test(String(candidate.zip || '')))) continue;
+    const identity = employers.byCandidate.get(candidate.key);
+    const coordinates = donorCoordinates.get(identity);
+    if (coordinates?.size !== 1) continue;
+    const [tenant] = coordinates;
+    if (owners.get(tenant.toLowerCase())?.size !== 1
+      || applicationTenantCoordinates(candidate, registry).some(coordinate => coordinate !== tenant)) continue;
+    inheritedProposed++;
+    if (selected.size === cap) continue;
+    selected.set(candidate.key, { tenant, inherited: true });
+    inheritedSelected++;
+  }
+  return { selected, inheritedProposed, inheritedSelected };
+}
+
+function tenantSurfaceUrl(value, host, path) {
+  const url = new URL(value);
+  if (!/^https?:$/.test(url.protocol) || url.username || url.password || url.port
+    || normalizeHost(url.hostname) !== host || (path && url.pathname.split('/')[1] !== path)) return null;
+  return url;
+}
+
+function vacancyMatchesApplicationSeat(vacancy, candidate, host, path) {
+  if (!['jsonld', 'microdata'].includes(vacancy.via) || vacancy.authoritativeLocationConflict
+    || !vacancy.url || !tenantSurfaceUrl(vacancy.url, host, path)) return false;
+  if (vacancy.company && checkEmployerIdentity({ company: vacancy.company }, vacancy.url, {}, candidate).status !== 'match') return false;
+  const canton = normalizeSwissCantonCode(candidate.canton);
+  const city = normalizeSwissTargetLocationText(candidate.city || '');
+  const zip = String(candidate.zip || '').trim();
+  const locations = locationEvidenceCandidates(vacancy)
+    .map(evidence => evaluateSourceBackedSwissGeography([evidence]));
+  if (locations.some(location => location.explicitlyForeign)) return false;
+  return locations.some(({ candidate: evidence, geography }) => {
+    if (geography?.canton !== canton) return false;
+    const locality = normalizeSwissTargetLocationText(evidence.addressLocality || '');
+    const code = String(evidence.postalCode || '').trim();
+    if ((city && locality && locality !== city) || (zip && code && code !== zip)) return false;
+    return Boolean((/^\d{4}$/.test(zip) && code === zip)
+      || (city && locality === city && isKnownSwissMunicipalityInCanton(city, canton, { allowOfficialLocality: true })));
+  });
+}
+
+export async function verifyApplicationTenant(candidate, tenant, registry, coverage, probe = probeTenant, { inherited = false } = {}) {
   if (!tenant || candidate.status !== 'new'
+    || (inherited && isExplicitlyForeign('', candidate.country))
     || isCovered(coverage, { ...candidate, sourceHost: tenant }).covered) return null;
   const [host, path] = tenant.split('/');
   const platform = registrableDomain(host);
   try {
-    const report = await probe(tenant, { paths: listingPathHints(registry.platforms[platform]) });
+    const report = await probe(tenant, {
+      paths: listingPathHints(registry.platforms[platform]),
+      ...(inherited ? { includeVacancies: true } : {}),
+    });
     if (!report.live || !report.company || !report.vacancyCount) return null;
     if (checkEmployerIdentity({ company: report.company }, report.url, {}, candidate).status !== 'match') return null;
-    const observed = new URL(report.url);
-    if (!/^https?:$/.test(observed.protocol) || observed.username || observed.password
-      || observed.port || normalizeHost(observed.hostname) !== host
-      || (path && observed.pathname.split('/')[1] !== path)) return null;
+    const observed = tenantSurfaceUrl(report.url, host, path);
+    if (!observed) return null;
+    const vacancyCount = inherited
+      ? (report.vacancies || []).filter(vacancy => vacancyMatchesApplicationSeat(vacancy, candidate, host, path)).length
+      : report.vacancyCount;
+    if (!vacancyCount) return null;
     return {
       platform,
       tenantHost: tenant,
       careersUrl: `${observed.origin}${observed.pathname}`,
-      vacancyCount: report.vacancyCount,
+      vacancyCount,
       vacancySignals: report.signals,
       trailVia: 'seco_apply_tenant',
+      ...(inherited ? { employerTenantInherited: true } : {}),
     };
   } catch {
     return null;
@@ -103,6 +198,7 @@ export async function verifyApplicationTenant(candidate, tenant, registry, cover
 export async function traceWithApplicationTenant(candidate, deps = {}) {
   const tenantPatch = await verifyApplicationTenant(
     candidate, deps.applicationTenant, deps.registry, deps.coverage, deps.probeApplicationTenant,
+    { inherited: deps.inheritedApplicationTenant },
   );
   if (tenantPatch) return { c: candidate, verdict: 'application_tenant', tenantPatch };
   return traceCandidate(candidate, deps);

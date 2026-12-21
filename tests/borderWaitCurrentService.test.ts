@@ -70,12 +70,14 @@ describe('fetchBorderWaitCurrent', () => {
 });
 
 describe('effectiveWaitMinutes', () => {
+  const live = { waitQuality: 'live', crossingProvider: 'here', lastUpdate: new Date().toISOString() };
+
   it('prefers totalCrossingMinutes over waitTimeMinutes', () => {
-    expect(effectiveWaitMinutes({ waitTimeMinutes: 3, totalCrossingMinutes: 12 })).toBe(12);
+    expect(effectiveWaitMinutes({ ...live, waitTimeMinutes: 3, approachProvider: 'tomtom', approachMinutes: 9, totalCrossingMinutes: 12 })).toBe(12);
   });
 
   it('falls back to waitTimeMinutes when totalCrossingMinutes is absent', () => {
-    expect(effectiveWaitMinutes({ waitTimeMinutes: 3 })).toBe(3);
+    expect(effectiveWaitMinutes({ ...live, waitTimeMinutes: 3 })).toBe(3);
   });
 
   it('returns null for an undefined entry (crossing missing from the snapshot)', () => {

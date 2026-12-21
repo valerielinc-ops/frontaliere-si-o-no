@@ -922,10 +922,10 @@
     },
     {
       "id": "spital-oberengadin-f1cb2af9916a",
-      "slug": "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan",
+      "slug": "dipl-infermieristica-professionale-hf-fh-stagione-possibile-spital-oberengadin-samedan",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan",
-        "it": "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan",
+        "it": "dipl-infermieristica-professionale-hf-fh-stagione-possibile-spital-oberengadin-samedan",
         "en": "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan",
         "fr": "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan"
       },
@@ -1007,7 +1007,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T10:27:17.138Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-23T09:35:41.919Z"
+      "firstSeenAt": "2026-08-23T09:35:41.919Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-mann-hf-fh-saison-moglich-spital-oberengadin-samedan"
+        ]
+      }
     }
   ]
 }

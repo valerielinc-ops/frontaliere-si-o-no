@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>ch.frontaliere.seo-monthly-query-gaps</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>@@RUNNER@@</string>
+    <string>@@WORKSPACE@@</string>
+    <string>--automatic</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Day</key><integer>25</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>41</integer></dict>
+    <dict><key>Day</key><integer>26</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>41</integer></dict>
+    <dict><key>Day</key><integer>27</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>41</integer></dict>
+    <dict><key>Day</key><integer>28</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>41</integer></dict>
+  </array>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>StandardOutPath</key><string>/dev/null</string>
+  <key>StandardErrorPath</key><string>/dev/null</string>
+</dict>
+</plist>

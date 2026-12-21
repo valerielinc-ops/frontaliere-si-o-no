@@ -75,7 +75,7 @@ const PEAK_HOURS = new Set([5, 6, 7, 8, 9, 17, 18, 19, 20, 21]);
 /* ─── localStorage cache for aggregated history ─── */
 
 const IS_TEST_ENV = typeof process !== 'undefined' && (process.env.NODE_ENV === 'test' || !!process.env.VITEST);
-const HISTORY_LS_KEY = 'traffic_history_aggregated_cache';
+const HISTORY_LS_KEY = 'traffic_history_attested_cache';
 const HISTORY_LS_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours — historical aggregates change slowly
 
 function getHistoryCache(): Record<string, AggregatedTraffic> | null {

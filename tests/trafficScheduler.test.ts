@@ -165,8 +165,11 @@ describe('trafficService.getTrafficData – public endpoint path', () => {
           status: 'yellow',
           direction: 'IT → CH',
           lastUpdate: fakeTimestamp,
-          approachMinutes: 3,
-          totalCrossingMinutes: 15,
+          approachMinutes: 2,
+          totalCrossingMinutes: 14,
+          approachProvider: 'tomtom',
+          crossingProvider: 'tomtom',
+          waitQuality: 'live',
           source: 'tomtom',
         }),
       },
@@ -180,13 +183,13 @@ describe('trafficService.getTrafficData – public endpoint path', () => {
     expect(data[0].waitTimeMinutes).toBe(12);
     expect(data[0].status).toBe('yellow');
     expect(data[0].source).toBe('firestore');
-    expect(data[0].approachMinutes).toBe(3);
-    expect(data[0].totalCrossingMinutes).toBe(15);
+    expect(data[0].approachMinutes).toBe(2);
+    expect(data[0].totalCrossingMinutes).toBe(14);
     expect(data[0].lastUpdate).toBeInstanceOf(Date);
     expect(data[0]).not.toHaveProperty('direction');
   });
 
-  it('keeps a fresh total-only reading without inventing queue or status', async () => {
+  it('drops an unattested total-only reading without inventing queue or status', async () => {
     const fakeDocs = [
       {
         id: 'total-only-crossing',
@@ -205,12 +208,13 @@ describe('trafficService.getTrafficData – public endpoint path', () => {
     expect(data).toHaveLength(1);
     expect(data[0]).toMatchObject({
       crossingName: 'Total-only crossing',
-      totalCrossingMinutes: 0,
-      approachMinutes: 4,
+      waitQuality: 'unavailable',
       source: 'firestore',
     });
-    expect(data[0]).not.toHaveProperty('waitTimeMinutes');
-    expect(data[0]).not.toHaveProperty('status');
+    expect(data[0].waitTimeMinutes).toBeUndefined();
+    expect(data[0].approachMinutes).toBeUndefined();
+    expect(data[0].totalCrossingMinutes).toBeUndefined();
+    expect(data[0].status).toBeUndefined();
   });
 
   it('does not turn a public reading without a timestamp into a current reading', async () => {
@@ -250,7 +254,7 @@ describe('trafficService.getTrafficData – public endpoint path', () => {
     expect(data.length).toBeGreaterThan(0);
   });
 
-  it('falls back to mock when public data is stale (>2 hours old)', async () => {
+  it('keeps the observation time but drops an expired attested wait', async () => {
     const threeHoursAgo = new Date(Date.now() - 3 * 60 * 60 * 1000);
     const staleDocs = [
       {
@@ -264,6 +268,9 @@ describe('trafficService.getTrafficData – public endpoint path', () => {
           approachMinutes: 0,
           totalCrossingMinutes: 5,
           source: 'tomtom',
+          crossingProvider: 'tomtom',
+          approachProvider: 'tomtom',
+          waitQuality: 'live',
         }),
       },
     ];
@@ -271,10 +278,9 @@ describe('trafficService.getTrafficData – public endpoint path', () => {
     mockFetch.mockResolvedValueOnce(publicTrafficResponse(staleDocs));
 
     const data = await trafficService.getTrafficData();
-    // Should have fallen back to mock (stale public data discarded)
-    expect(data.length).toBeGreaterThan(0);
-    for (const d of data) {
-      expect(d.source).toBe('mock');
-    }
+    expect(data).toHaveLength(1);
+    expect(data[0]).toMatchObject({ source: 'firestore', waitQuality: 'unavailable', lastUpdate: threeHoursAgo });
+    expect(data[0].waitTimeMinutes).toBeUndefined();
+    expect(data[0].status).toBeUndefined();
   });
 });

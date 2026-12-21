@@ -586,10 +586,10 @@
     },
     {
       "id": "svar-spitalverbund-ar-de7bdf599db1",
-      "slug": "teamleitung-intensivstation-m-w-d-svar-spitalverbund-ar-herisau",
+      "slug": "team-management-intensiva-unita-di-cura-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "teamleitung-intensivstation-m-w-d-svar-spitalverbund-ar-herisau",
-        "it": "teamleitung-intensivstation-m-w-d-svar-spitalverbund-ar-herisau",
+        "it": "team-management-intensiva-unita-di-cura-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "teamleitung-intensivstation-m-w-d-svar-spitalverbund-ar-herisau",
         "fr": "teamleitung-intensivstation-m-w-d-svar-spitalverbund-ar-herisau"
       },
@@ -654,16 +654,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:24:01.716Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:24:01.716Z"
+      "firstSeenAt": "2026-12-21T10:24:01.716Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-intensivstation-m-w-d-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-25baa45fc9fb",
-      "slug": "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau",
+      "slug": "esperto-a-diplomato-a-nds-in-cure-intensive-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau",
-        "it": "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau",
+        "it": "esperto-a-diplomato-a-nds-in-cure-intensive-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau",
-        "fr": "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau"
+        "fr": "expert-e-diplome-e-en-soins-intensifs-nds-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -682,7 +687,6 @@
         "en": "Their tasks\n• Responsibility for patients in need of intensive care with different complex health restrictions taking into account the care and treatment concept\n• Nursing specialist responsibility for the intensive care unit with six nursing beds, including two ventilation stations\n• Competent cooperation with doctors from different disciplines\n• Administration and provision of drugs, infusions and devices and their safe use on the patient\n• Maintenance documentation and other administrative work\n• Collaboration in working and project groups in consultation with the team management intensive care unit\n\nYour profile\n• Completed training as a Dipl. Expert NDS Intensive Care or you have a foreign degree as a health and nurse, as a health and nurse with further training in intensive care and anesthesia care\n• Professional experience in a similar function desirable\n• Very good knowledge of German in word and writing\n• You live a pronounced team ability and maintain a patient-oriented working method\n• They show a high level of commitment and are responsible for the welfare of patients\n• Working in a small, dedicated, reliable and motivated team brings you joy\n\nIn addition, you benefit from\n\nEntrance: 24. June 2026",
         "fr": "Leurs tâches\n• Responsabilité des patients ayant besoin de soins intensifs avec différentes restrictions de santé complexes en tenant compte du concept de soins et de traitement\n• Responsable de l'unité de soins intensifs avec six lits de soins infirmiers, dont deux postes de ventilation\n• Coopération compétente avec des médecins de différentes disciplines\n• Administration et fourniture de médicaments, de perfusions et de dispositifs et leur utilisation sûre sur le patient\n• Documentation d'entretien et autres travaux administratifs\n• Collaboration dans les groupes de travail et de projet en consultation avec l'unité de soins intensifs de gestion d'équipe\n\nVotre profil\n• La formation terminée en tant que dipl. Expert NDS Intensive Care ou vous avez un diplôme étranger en santé et en infirmière, en santé et en infirmière avec une formation continue en soins intensifs et en anesthésie\n• Expérience professionnelle dans une fonction similaire souhaitable\n• Très bonne connaissance de l'allemand en paroles et en écriture\n• Vous vivez une capacité d'équipe prononcée et maintenez une méthode de travail axée sur le patient\n• Ils montrent un haut niveau d'engagement et sont responsables du bien-être des patients\n• Travailler dans une petite équipe dévouée, fiable et motivée vous apporte la joie\n\nEn outre, vous bénéficiez\n\nEntrée : 24. juin 2026"
       },
-      "needsRetranslation": true,
       "location": "Herisau",
       "canton": "AR",
       "url": "https://live.solique.ch/svar/job/details/4071363",
@@ -727,16 +731,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:24:01.240Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:24:01.240Z"
+      "firstSeenAt": "2026-12-21T10:24:01.240Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau"
+        ],
+        "fr": [
+          "dipl-experte-in-nds-intensivpflege-m-w-d-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-bf212da4d7b1",
-      "slug": "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar",
+      "slug": "esperto-a-diplomato-a-in-cure-d-emergenza-nds-con-funzione-aggiuntiva-nella-formazione-professionale-m-f-d-spitalverbund",
       "slugByLocale": {
         "de": "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar",
-        "it": "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar",
-        "en": "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar",
-        "fr": "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar"
+        "it": "esperto-a-diplomato-a-in-cure-d-emergenza-nds-con-funzione-aggiuntiva-nella-formazione-professionale-m-f-d-spitalverbund",
+        "en": "dipl-expert-expert-emergency-care-nds-with-additional-function-vocational-training-m-f-d-spitalverbund-appenzell",
+        "fr": "dipl-expert-expert-emergency-care-nds-avec-fonction-supplementaire-formation-professionnelle-h-f-d-spitalverbund"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -755,7 +767,6 @@
         "en": "Their tasks\n• They are jointly responsible for patient triage in terms of risk management\n• They independently and in delegation of the medical service ensure the initial assessment, admission, diagnosis, therapy, as well as the care and care of emergency patients for simple and complex admission and care situations.\n• Active participation in the further development of our interdisciplinary emergency unit\n• Cooperation in working groups on quality assurance and promotion\n• They act as vocational trainers in the emergency department and are responsible for the training of students\n\nYour profile\n• Completed training as a Dipl. Expert Emergency Care NDS, as Dipl. Expert Emergency Care NDS or as a health and nurse, as a health and nurse\n• Alternatively, they have specialist training in intensive care and anesthesia care\n• Ideally, you already have experience in vocational training, but this is not mandatory\n• You are a flexible, positioned and motivated personality\n• Team-capable and patient-oriented basic attitude\n• Very good knowledge of German in word and writing\n\nIn addition, you benefit from\n\nEntrance: 24. June 2026",
         "fr": "Leurs tâches\n• Ils sont conjointement responsables du triage des patients en termes de gestion des risques\n• Ils assurent, indépendamment et en délégation du service médical, l'évaluation initiale, l'admission, le diagnostic, la thérapie, ainsi que les soins et les soins des patients d'urgence pour des situations d'admission et de soins simples et complexes.\n• Participation active au développement de notre unité interdisciplinaire d'urgence\n• Coopération au sein des groupes de travail sur l ' assurance et la promotion de la qualité\n• Ils agissent comme formateurs professionnels dans le service d'urgence et sont responsables de la formation des étudiants\n\nVotre profil\n• La formation terminée en tant que dipl. Expert en soins d'urgence NDS, en tant que Dipl. Expert en soins d'urgence NDS ou en tant que santé et infirmière, en tant que santé et infirmière\n• Ils ont également une formation spécialisée en soins intensifs et anesthésie\n• Idéalement, vous avez déjà de l'expérience en formation professionnelle, mais ce n'est pas obligatoire.\n• Vous êtes une personnalité flexible, positionnée et motivée\n• Une attitude de base adaptée aux équipes et axée sur le patient\n• Très bonne connaissance de l'allemand en paroles et en écriture\n\nEn outre, vous bénéficiez\n\nEntrée : 24. juin 2026"
       },
-      "needsRetranslation": true,
       "location": "Herisau",
       "canton": "AR",
       "url": "https://live.solique.ch/svar/job/details/4071326",
@@ -800,7 +811,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:24:00.818Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:24:00.818Z"
+      "firstSeenAt": "2026-12-21T10:24:00.818Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar"
+        ],
+        "en": [
+          "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar"
+        ],
+        "fr": [
+          "dipl-experte-expertin-notfallpflege-nds-mit-zusatzfunktion-berufsbildung-m-w-d-svar"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-b4844a5f15fe",

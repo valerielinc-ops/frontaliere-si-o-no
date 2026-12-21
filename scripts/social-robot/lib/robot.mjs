@@ -90,7 +90,7 @@ const NEXT_STEP = {
   'selector-missing': 'Confrontare screenshot e HTML della diagnosi con i selettori di `scripts/social-robot/lib/flows.mjs`, aggiornarli e coprirli in `scripts/social-robot/robot-e2e.mjs`.',
   'crop-not-original': 'Confrontare screenshot «reel-crop» e HTML della diagnosi con il menu «Ritaglia» e le dimensioni dell’anteprima in `ensureInstagramReelOriginalCrop`. Il robot si ferma prima di Avanti e ritenta al giro successivo.',
   'ai-label-missing': 'Il video explainer ha voce sintetica e la piattaforma non mostra (o non attiva) l\'etichetta «contenuto generato con IA»: il robot non pubblica senza e ritenta al giro successivo, finché la voce in coda scade (36 h). Confrontare screenshot e HTML della diagnosi con `ensureAiLabel` in `scripts/social-robot/lib/flows.mjs`. Per pubblicare comunque senza etichetta, a decisione del proprietario: `SOCIAL_ROBOT_AI_LABEL_REQUIRED=false` nell\'ambiente del robot.',
-  'ai-disclosure-missing': 'La storia Instagram di Business Suite non ha un controllo per l\'etichetta IA: la dichiarazione sta scritta nel video e la voce di coda deve avere `aiDisclosureInVideo: true` (la riempie la traccia del kit). Il robot non pubblica la storia di un video senza quella dichiarazione (il post non è toccato). Correggere il kit/il record del video; non c\'è un interruttore per aggirare il controllo.',
+  'ai-disclosure-missing': 'La storia Instagram di Business Suite non ha un controllo per l\'etichetta IA: la dichiarazione sta scritta nel video e la voce di coda deve avere `aiDisclosureInVideo: true` (la riempie la traccia del kit). Il robot non pubblica la storia di un video senza quella dichiarazione (il post non è toccato). In modalità on correggere il kit o il record del video.',
   'story-too-long': 'Una storia dura al massimo 60 secondi: il video della coda è più lungo (o Business Suite lo rifiuta come «too long»). Accorciare il copione, mai la storia. Il post non è toccato; la storia non viene ritentata.',
   'story-rejected': 'Business Suite ha rifiutato il file della storia (formato o caricamento). Il post non è toccato. Confrontare screenshot e HTML della diagnosi.',
   'story-selection': 'Il compositore della storia non permette di lasciare selezionato solo l\'account Instagram (la Pagina Facebook resta spuntata, o lo stato letto non è quello atteso): il robot non preme Share. Confrontare screenshot e HTML con `ensureInstagramOnly` in `scripts/social-robot/lib/instagram-story.mjs`.',
@@ -333,6 +333,7 @@ export function storyPlanVideo(video) {
  *   issue stayed open for days after the platform had recovered (#11755, #11754).
  * @param {(channel: string, entry: object|null, at: number) => string} deps.diagnosticsFor
  * @param {boolean} [deps.repeatDryRun]  false for an unattended run: one dry run per queue entry
+ * @param {'on'|'off'} [deps.aiLabelMode] whether live stories require in-video disclosure
  * @param {'off'|'dry'|'live'} [deps.storyMode] SOCIAL_STORY_MODE: Instagram Story of each video through Business Suite (default off)
  * @param {Pick<Console, 'log'|'warn'|'error'>} [deps.log]
  * @param {string} [deps.socialPublishAccountId] Instagram professional account ID used by the shared account-wide cap
@@ -360,6 +361,7 @@ export async function runRobot(deps) {
     diagnosticsFor,
     repeatDryRun = true,
     storyMode = 'off',
+    aiLabelMode = 'on',
     log = console,
     socialPublishAccountId,
     socialPublishRepoRoot,
@@ -528,7 +530,7 @@ export async function runRobot(deps) {
     const diagnostics = diagnosticsFor(STORY_CHANNEL, entry, at);
     try {
       // Declared before any download or browser step: a live story of a video that does not say it is AI-voiced never starts, and takes no slot of the shared cap.
-      if (!storyDry && !declaresAiDisclosureInVideo(video)) {
+      if (!storyDry && aiLabelMode !== 'off' && !declaresAiDisclosureInVideo(video)) {
         throw new RobotError('ai-disclosure-missing', 'the queue entry does not declare aiDisclosureInVideo: true', { step: 'story-precheck' });
       }
       if (!storyDry) {
@@ -816,6 +818,7 @@ export async function runRobot(deps) {
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
             ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
+            ...(res.captions ? { captions: res.captions } : {}),
             // What a later window needs to post the story: the queue entry leaves the queue once the post is confirmed.
             ...(storyEnabled && storyMode === 'live' && channel === 'instagram' && entry.video && entry.story === true
               ? { storyPlan: { video: storyPlanVideo(storyVideoOf(entry)) } }
@@ -866,6 +869,7 @@ export async function runRobot(deps) {
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
             ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
+            ...(res.captions ? { captions: res.captions } : {}),
           });
           if (channel === 'instagram' && entry.video) {
             await attemptStory({ queueId: entry.id, video: storyVideoOf(entry), story: entry.story === true, explainer: isExplainerEntry(entry), files, source: 'post' });
@@ -880,6 +884,7 @@ export async function runRobot(deps) {
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
             ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
+            ...(res.captions ? { captions: res.captions } : {}),
           });
           journalStore.save(journal);
           log.log(`🧪 ${channel}: ${entry.id} ready at the publish button (not pressed) — screenshot in ${displayPath(diagnostics)}`);
@@ -890,6 +895,7 @@ export async function runRobot(deps) {
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
             ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
+            ...(res.captions ? { captions: res.captions } : {}),
           });
           if (channel === 'instagram' && entry.video) {
             await attemptStory({ queueId: entry.id, video: storyVideoOf(entry), story: entry.story === true, explainer: isExplainerEntry(entry), files, source: 'post' });

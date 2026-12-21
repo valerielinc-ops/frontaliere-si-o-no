@@ -1305,12 +1305,12 @@
     },
     {
       "id": "dormakaba-12830",
-      "slug": "product-hub-lead-discovery-m-f-d-dormakaba-ch",
+      "slug": "mozzo-prodotto-piombo-discovery-m-f-d-dormakaba-rumlang",
       "slugByLocale": {
         "en": "product-hub-lead-discovery-m-f-d-dormakaba-ch",
-        "it": "product-hub-lead-discovery-m-f-d-dormakaba-ch",
+        "it": "mozzo-prodotto-piombo-discovery-m-f-d-dormakaba-rumlang",
         "de": "product-hub-lead-discovery-m-f-d-dormakaba-ch",
-        "fr": "product-hub-lead-discovery-m-f-d-dormakaba-ch"
+        "fr": "produit-hub-plomb-decouverte-h-f-d-dormakaba-rumlang"
       },
       "company": "dormakaba",
       "companyKey": "dormakaba",
@@ -1373,7 +1373,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T09:02:04.354Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:02:04.354Z"
+      "firstSeenAt": "2026-12-21T09:02:04.354Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-hub-lead-discovery-m-f-d-dormakaba-ch"
+        ],
+        "fr": [
+          "product-hub-lead-discovery-m-f-d-dormakaba-ch"
+        ]
+      }
     },
     {
       "id": "dormakaba-12587",

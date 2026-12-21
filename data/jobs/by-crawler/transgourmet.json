@@ -2587,8 +2587,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-verkauf-fruchte-amp-gemuse-transgourmet-dietikon",
         "it": "mitarbeiterin-addetto-a-alle-vendite-fruchte-gemuse-transgourmet-dietikon",
-        "en": "mitarbeiterin-mitarbeiter-verkauf-fruchte-amp-gemuse-transgourmet-dietikon",
-        "fr": "mitarbeiterin-mitarbeiter-verkauf-fruchte-amp-gemuse-transgourmet-dietikon"
+        "en": "sales-associate-fruit-vegetables-transgourmet-dietikon",
+        "fr": "collaboratrice-collaborateur-de-vente-fruits-legumes-transgourmet-dietikon"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -2649,9 +2649,14 @@
           "• Von Vorteil hast du bereits die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert"
         ]
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-verkauf-fruchte-amp-gemuse-transgourmet-dietikon"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-verkauf-fruchte-amp-gemuse-transgourmet-dietikon"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-verkauf-fruchte-amp-gemuse-transgourmet-dietikon"
         ]
       },
