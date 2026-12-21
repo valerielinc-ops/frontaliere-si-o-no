@@ -24,7 +24,7 @@ const NOW = new Date('2026-12-15T21:00:00Z');
 const hoursAgo = (h: number) => new Date(NOW.getTime() - h * 3_600_000).toISOString();
 
 describe('fasce delle ondate crawler', () => {
-  it('tutti i membri sono giornalieri, qualunque sia il rango; le fasce 2 e 4 esistono solo per override', () => {
+  it('tutti i membri sono in fascia 1, qualunque sia il rango; le fasce 2 e 4 esistono solo per override', () => {
     const keys = Array.from({ length: 721 }, (_, i) => `k${String(i).padStart(3, '0')}`);
     const crawlers = Object.fromEntries(keys.map((key, i) => [key, { _lastObservedJobs: 1000 - i }]));
     const tiers = computeTiers({ crawlers }, keys);
@@ -32,7 +32,7 @@ describe('fasce delle ondate crawler', () => {
     expect(Object.keys(tiers)).toHaveLength(721);
     // anche un membro senza annunci osservati e uno senza voce nel health
     expect(Object.values(computeTiers({ crawlers: {} }, ['a', 'b']))).toEqual([1, 1]);
-    expect([1, 2, 4].map(intervalHoursForTier)).toEqual([24, 48, 96]);
+    expect([1, 2, 4].map(intervalHoursForTier)).toEqual([12, 48, 96]);
     expect(() => intervalHoursForTier(3)).toThrow();
     expect(DEFAULT_TIER).toBe(1);
     expect(DUE_SLACK_HOURS).toBe(8);
@@ -77,7 +77,7 @@ describe('membri dovuti di un gruppo', () => {
 
   it('e\' dovuto da (intervallo - DUE_SLACK_HOURS) in poi', () => {
     const [a, b] = keys;
-    const result = planGroup({ group: '02', plan, health: health({ [a]: 24 - DUE_SLACK_HOURS, [b]: 24 - DUE_SLACK_HOURS - 1 }), tiersDoc, now: NOW });
+    const result = planGroup({ group: '02', plan, health: health({ [a]: 12 - DUE_SLACK_HOURS, [b]: 12 - DUE_SLACK_HOURS - 1 }), tiersDoc, now: NOW });
     expect(result.due).toContain(plan.members[0].slug);
     expect(result.due).not.toContain(plan.members[1].slug);
     expect(result.forced).toBeNull();
@@ -110,10 +110,10 @@ describe('membri dovuti di un gruppo', () => {
 
   it('un membro assente dal file delle fasce e\' pianificato con la fascia di default, senza errori', () => {
     const emptyDoc = { tiers: {}, overrides: {} };
-    const fresh = { crawlers: Object.fromEntries(keys.map((key) => [key, { _lastObservedFreshnessAt: hoursAgo(10) }])) };
+    const fresh = { crawlers: Object.fromEntries(keys.map((key) => [key, { _lastObservedFreshnessAt: hoursAgo(3) }])) };
     // senza voci nel file la fascia viene dal rango (oggi sempre la 1) e, per una chiave fuori dal rango, dal default
-    // giornaliero: nessun errore e solo fasce valide. Con 10 ore di freschezza non e' dovuto nessun membro
-    // (24 h meno 8 di margine = 16 h): il gruppo ne forza uno.
+    // giornaliero: nessun errore e solo fasce valide. Con 3 ore di freschezza non e' dovuto nessun membro
+    // (12 h meno 8 di margine = 4 h): il gruppo ne forza uno.
     const result = planGroup({ group: '02', plan, health: fresh, tiersDoc: emptyDoc, now: NOW });
     expect(result.due).toHaveLength(1);
     expect(result.skipped.length).toBe(plan.members.length - 1);
@@ -261,7 +261,7 @@ describe('freshness delle osservazioni generation-ledger summary-missing', () =>
     const backoff = planGroup({
       group: '02', plan,
       health: makeHealth(plan, {
-        [targetKey]: { ...summaryMissing(hoursAgo(72)), status: 'broken', consecutiveEmptyRuns: 10 },
+        [targetKey]: { ...summaryMissing(hoursAgo(36)), status: 'broken', consecutiveEmptyRuns: 10 },
         [witnessKey]: { _lastObservedFreshnessAt: hoursAgo(120), _lastObservedGeneratedAt: hoursAgo(120) },
       }),
       tiersDoc: tiersFor(plan), now: NOW,
@@ -273,8 +273,7 @@ describe('freshness delle osservazioni generation-ledger summary-missing', () =>
   });
 });
 
-describe('cadenza giornaliera: la freschezza e\' l\'ora di chiusura del gruppo, non l\'avvio dell\'ondata', () => {
-  const WAVE_START = new Date('2026-12-17T21:00:00Z');
+describe('due avvii: la freschezza parte dalla chiusura del gruppo', () => {
   const NEXT_WAVE = new Date('2026-12-18T21:00:00Z');
   const at = (iso: string) => new Date(iso).toISOString();
   const plan = loadGroupPlan('02');
@@ -283,64 +282,34 @@ describe('cadenza giornaliera: la freschezza e\' l\'ora di chiusura del gruppo, 
   const healthAt = (fresh: Record<string, string>, extra: Record<string, object> = {}) => ({
     crawlers: Object.fromEntries(keys.map((key) => [key, { _lastObservedJobs: 1, _lastObservedFreshnessAt: fresh[key], ...(extra[key] ?? {}) }])),
   });
-  const dueAt = (now: Date, fresh: Record<string, string>, extra: Record<string, object> = {}) => planGroup({ group: '02', plan, health: healthAt(fresh, extra), tiersDoc: daily, now });
+  const dueAt = (now: Date, fresh: Record<string, string>, extra: Record<string, object> = {}) =>
+    planGroup({ group: '02', plan, health: healthAt(fresh, extra), tiersDoc: daily, now });
 
-  it('un gruppo che chiude fino alle 05:00Z (8 h dopo l\'avvio) e\' di nuovo dovuto alle 21:00Z; oltre non ancora', () => {
-    for (const closed of ['2026-12-17T21:40:00Z', '2026-12-17T23:59:00Z', '2026-12-18T01:30:00Z', '2026-12-18T03:00:00Z', '2026-12-18T04:59:00Z', '2026-12-18T05:00:00Z']) {
-      const result = dueAt(NEXT_WAVE, Object.fromEntries(keys.map((key) => [key, at(closed)])));
-      expect(result.due, `chiuso alle ${closed}`).toHaveLength(plan.members.length);
-      expect(result.forced).toBeNull();
-    }
-    // oltre la soglia (16 h) il membro non e' dovuto: la slack deve restare >= alla durata dell'ondata
-    const late = dueAt(NEXT_WAVE, Object.fromEntries(keys.map((key) => [key, at('2026-12-18T05:30:00Z')])));
-    expect(late.due).toHaveLength(1);
-    expect(late.forced).toBe(late.due[0]);
-    expect(DUE_SLACK_HOURS).toBe(8);
-    expect(24 - DUE_SLACK_HOURS).toBe(16);
-  });
-
-  it('la regola di prima (slack 4 h, soglia 20 h) avrebbe saltato un gruppo chiuso dopo le 01:00Z: ora e\' dovuto', () => {
-    const fresh = Object.fromEntries(keys.map((key) => [key, at('2026-12-18T02:40:00Z')])); // 18 h 20 min alle 21:00Z
-    const result = dueAt(NEXT_WAVE, fresh);
-    expect(24 - 4).toBeGreaterThan(18.33); // con la soglia di 20 h non lo era
+  it.each([
+    ['2026-12-18T02:00:00Z', '2026-12-18T09:00:00Z'],
+    ['2026-12-18T14:00:00Z', '2026-12-18T21:00:00Z'],
+  ])('un gruppo chiuso alle %s è di nuovo dovuto alle %s', (closed, slot) => {
+    const fresh = Object.fromEntries(keys.map((key) => [key, at(closed)]));
+    const result = dueAt(new Date(slot), fresh);
     expect(result.due).toHaveLength(plan.members.length);
+    expect(result.forced).toBeNull();
   });
 
-  it('tutti i 728 membri del roster sono dovuti alle 21:00Z se il loro gruppo ha chiuso entro le 05:00Z del giorno prima', () => {
-    const members = allRosterMembers();
-    const freshness = at('2026-12-18T04:30:00Z');
-    const health = { crawlers: Object.fromEntries(members.map((member) => [healthKeyOf(member), { _lastObservedJobs: 1, _lastObservedFreshnessAt: freshness }])) };
-    const tiers = JSON.parse(fs.readFileSync(TIERS_PATH, 'utf8'));
-    let due = 0;
-    for (const group of [...new Set(members.map((member) => member.group))]) {
-      const result = planGroup({ group, health, tiersDoc: tiers, now: NEXT_WAVE });
-      due += result.due.length;
-    }
-    expect(due).toBe(members.length);
-    expect(members.length).toBeGreaterThanOrEqual(728);
+  it('cinque esecuzioni vuote raddoppiano a 24 h: soglia a 16 h con lo slack invariato', () => {
+    const [target] = keys;
+    const broken = { [target]: { status: 'broken', consecutiveEmptyRuns: 5 } };
+    const fresh = Object.fromEntries(keys.map((key) => [key, at('2026-12-18T05:01:00Z')]));
+    expect(dueAt(NEXT_WAVE, fresh, broken).skipped).toContainEqual(expect.objectContaining({
+      slug: plan.members[0].slug, reason: 'backoff',
+    }));
+    fresh[target] = at('2026-12-18T05:00:00Z');
+    expect(dueAt(NEXT_WAVE, fresh, broken).due).toContain(plan.members[0].slug);
   });
 
-  it('il retry della stessa notte (01:00Z, 03:00Z, 05:00Z) non rilancia i membri gia\' fatti, solo quelli del giorno prima', () => {
-    const [a, b, c] = keys;
-    // a e b sono stati fatti alle 22:10Z da questa ondata; c e' rimasto indietro (ultimo giro: 26 h fa)
-    const fresh = Object.fromEntries(keys.map((key) => [key, at('2026-12-16T19:00:00Z')]));
-    fresh[a] = at('2026-12-17T22:10:00Z');
-    fresh[b] = at('2026-12-17T22:10:00Z');
-    for (const retry of ['2026-12-18T01:00:00Z', '2026-12-18T03:00:00Z', '2026-12-18T05:00:00Z']) {
-      const result = dueAt(new Date(retry), fresh);
-      expect(result.due, retry).not.toContain(plan.members[0].slug);
-      expect(result.due, retry).not.toContain(plan.members[1].slug);
-      expect(result.due, retry).toContain(plan.members[2].slug);
-      expect(result.skipped.filter((item: { slug: string }) => [plan.members[0].slug, plan.members[1].slug].includes(item.slug)).every((item: { reason: string }) => item.reason === 'not-due')).toBe(true);
-    }
-    expect(WAVE_START.getTime()).toBeLessThan(new Date('2026-12-18T01:00:00Z').getTime());
-    expect(c).toBeTruthy();
-  });
-
-  it('il backoff dei broken e la deroga dello store non cambiano: solo la soglia della fascia scende a 16 h', () => {
+  it('lo store fresco applica la fascia senza backoff', () => {
     const [a, b] = keys;
     const fresh = Object.fromEntries(keys.map((key) => [key, at('2026-12-18T01:00:00Z')]));
-    // broken x4 (10 esecuzioni vuote): 96 h - 8 = 88 h; a 20 h di freschezza non e' dovuto, con lo store si'
+    // broken x4 (10 esecuzioni vuote): 48 h - 8 = 40 h; a 20 h di freschezza non e' dovuto, con lo store si'
     const blocked = { status: 'broken', consecutiveEmptyRuns: 10 };
     const without = dueAt(NEXT_WAVE, fresh, { [a]: blocked });
     expect(without.due).not.toContain(plan.members[0].slug);
@@ -409,14 +378,14 @@ describe('backoff dei membri rotti', () => {
       crawlers: Object.fromEntries(keys.map((key) => [key, { _lastObservedJobs: 1, _lastObservedFreshnessAt: hoursAgo(ages[key] ?? 0), ...(broken[key] ?? {}) }])),
     });
 
-    it('un membro con 10 esecuzioni vuote (x4) non e\' dovuto a 24 h ma lo e\' dopo 96 h, e il motivo e\' backoff', () => {
+    it('un membro con 10 esecuzioni vuote (x4) non e\' dovuto a 30 h ma lo e\' alla soglia di 40 h, e il motivo e\' backoff', () => {
       const [a, b] = keys;
       const blocked = { status: 'broken', consecutiveEmptyRuns: 10 };
       const early = planGroup({ group: '02', plan, tiersDoc: tiersDoc(), now: NOW, health: health({ [a]: blocked }, { [a]: 30, [b]: 30 }) });
       expect(early.due).not.toContain(plan.members[0].slug);
       expect(early.due).toContain(plan.members[1].slug);
       expect(early.skipped.find((item: { slug: string }) => item.slug === plan.members[0].slug)?.reason).toBe('backoff');
-      const later = planGroup({ group: '02', plan, tiersDoc: tiersDoc(), now: NOW, health: health({ [a]: blocked }, { [a]: 24 * 4 - DUE_SLACK_HOURS, [b]: 30 }) });
+      const later = planGroup({ group: '02', plan, tiersDoc: tiersDoc(), now: NOW, health: health({ [a]: blocked }, { [a]: 12 * 4 - DUE_SLACK_HOURS, [b]: 30 }) });
       expect(later.due).toContain(plan.members[0].slug);
     });
 
