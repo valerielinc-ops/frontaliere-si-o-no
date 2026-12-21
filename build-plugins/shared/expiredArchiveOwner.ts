@@ -1,6 +1,7 @@
 import { isSlashSeparatedMultiLocation, splitJobLocation } from '../../scripts/lib/job-location-display.mjs';
 import { canonicalSwissCityName, swissMunicipalityCantons } from '../../scripts/lib/target-swiss-locations.mjs';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
+import { companyDisplayIdentityKeys } from './companyProfileSlug.mjs';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
 import type { ExpiredJobSlugs } from './expiredSlugVariants';
 
@@ -38,9 +39,18 @@ export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: stri
   const leaf = slug.replace(/-(?:[0-9a-f]{6,12}|\d{1,5})$/i, '');
   const endsWith = (value: string, suffix: string): boolean => Boolean(suffix) && (value === suffix || value.endsWith(`-${suffix}`));
   const locations = new Set([locality, normalizeCitySlug(city), normalizeCitySlug(raw)]);
-  const company = normalizeCitySlug(job.companyKey || job.company || '');
-  const beforeCompany = endsWith(leaf, company) ? leaf.slice(0, -(company.length + 1)) : '';
-  return [...locations].some((candidate) => endsWith(leaf, candidate) || endsWith(beforeCompany, candidate));
+  if ([...locations].some((candidate) => endsWith(leaf, candidate))) return true;
+  const companySlugs = new Set([
+    normalizeCitySlug(job.companyKey || ''),
+    normalizeCitySlug(job.company || ''),
+    ...companyDisplayIdentityKeys(job.company || ''),
+  ]);
+  for (const companySlug of companySlugs) {
+    if (!endsWith(leaf, companySlug)) continue;
+    const beforeCompany = leaf.slice(0, -(companySlug.length + 1));
+    if ([...locations].some((candidate) => endsWith(beforeCompany, candidate))) return true;
+  }
+  return false;
 }
 
 /** Check the actual locale path before either renderer can use the payload. */
