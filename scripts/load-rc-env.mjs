@@ -115,7 +115,6 @@ export const RC_TO_ENV = {
   // Google Routes is the current API surface. Keep the legacy Distance Matrix
   // key separately available so the mesh can fall back when Routes is disabled
   // in the project; the value itself is never exposed to the client here.
-  GOOGLE_ROUTES_API_KEY:          ['GOOGLE_ROUTES_API_KEY'],
   TOMTOM_API_KEY:             ['TOMTOM_API_KEY'],
   HERE_API_KEY:               ['HERE_API_KEY'],
   MAPBOX_PUBLIC_TOKEN:         ['MAPBOX_PUBLIC_TOKEN'],
@@ -144,8 +143,6 @@ export const RC_TO_ENV = {
   TOMTOM_FLOW_MONTHLY_BUDGET:  ['TOMTOM_FLOW_MONTHLY_BUDGET'],
   HERE_DAILY_BUDGET:           ['HERE_DAILY_BUDGET'],
   HERE_MONTHLY_BUDGET:         ['HERE_MONTHLY_BUDGET'],
-  GOOGLE_MONTHLY_BUDGET:       ['GOOGLE_MONTHLY_BUDGET'],
-  GOOGLE_ROUTES_MONTHLY_BUDGET: ['GOOGLE_ROUTES_MONTHLY_BUDGET'],
   GOOGLE_MAPS_MONTHLY_BUDGET:  ['GOOGLE_MAPS_MONTHLY_BUDGET'],
   MAPBOX_MONTHLY_BUDGET:       ['MAPBOX_MONTHLY_BUDGET'],
   GEOAPIFY_DAILY_BUDGET:       ['GEOAPIFY_DAILY_BUDGET'],

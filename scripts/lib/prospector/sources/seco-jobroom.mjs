@@ -20,7 +20,7 @@
  * anyone naming a vendor.
  */
 import { politeFetch } from './../polite-fetch.mjs';
-import { normalizeHost, registrableDomain } from './../registrable.mjs';
+import { parseDiscoveryWebsite, registrableDomain } from './../registrable.mjs';
 import { NON_PLATFORM_HOSTS } from './../config.mjs';
 
 const API = 'https://www.job-room.ch/jobadservice/api/jobAdvertisements/_search';
@@ -586,6 +586,8 @@ export async function fetchSecoEmployers(opts = {}) {
     const c = jc.company || {};
     const name = String(c.name || '').trim();
     if (!name) { malformedRows++; return { ok: true, id }; }
+    const companyWebsite = parseDiscoveryWebsite(c.website);
+    if (/^\p{Decimal_Number}+$/u.test(name) && !companyWebsite) return { ok: true, id };
     const key = name.toLowerCase();
     if (!employers.has(key)) {
       employers.set(key, {
@@ -593,7 +595,7 @@ export async function fetchSecoEmployers(opts = {}) {
         city: String(c.city || '').trim(),
         zip: String(c.postalCode || '').trim(),
         canton: cantons.length === 1 ? cantons[0] : '',
-        website: c.website || undefined,
+        website: companyWebsite?.url.href,
         applyHosts: [],
         applyTenantPaths: [],
         emailDomains: [],
@@ -607,23 +609,17 @@ export async function fetchSecoEmployers(opts = {}) {
     if (title && e.titles.length < 5) e.titles.push(String(title).slice(0, 120));
     const emailDomain = employerEmailDomain(jc.applyChannel?.emailAddress);
     if (emailDomain && !e.emailDomains.includes(emailDomain)) e.emailDomains.push(emailDomain);
-    const url = jc.externalUrl || jc.applyChannel?.formUrl || null;
-    if (url) {
-      try {
-        const parsed = new URL(url);
-        const host = normalizeHost(parsed.hostname);
-        const tenant = host === 'apply.refline.ch' && /^https?:$/.test(parsed.protocol)
-          && !parsed.username && !parsed.password && !parsed.port
-          ? parsed.pathname.match(/^\/(\d+)(?:\/|$)/)?.[1] : null;
-        if (tenant) {
-          const path = `${host}/${tenant}`;
-          if (!e.applyTenantPaths.includes(path)) e.applyTenantPaths.push(path);
-        }
-        if (host) {
-          if (!e.applyHosts.includes(host)) e.applyHosts.push(host);
-          hostHistogram[host] = (hostHistogram[host] || 0) + 1;
-        }
-      } catch { /* malformed apply URL */ }
+    const application = parseDiscoveryWebsite(jc.externalUrl) || parseDiscoveryWebsite(jc.applyChannel?.formUrl);
+    if (application) {
+      const { url, host } = application;
+      const tenant = host === 'apply.refline.ch' && !url.port
+        ? url.pathname.match(/^\/(\d+)(?:\/|$)/)?.[1] : null;
+      if (tenant) {
+        const path = `${host}/${tenant}`;
+        if (!e.applyTenantPaths.includes(path)) e.applyTenantPaths.push(path);
+      }
+      if (!e.applyHosts.includes(host)) e.applyHosts.push(host);
+      hostHistogram[host] = (hostHistogram[host] || 0) + 1;
     }
     return { ok: true, id };
   }

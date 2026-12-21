@@ -54,6 +54,8 @@ type CensusOptions = {
   deJobs?: string[];
   dePageUrls?: string[];
   frJobs?: string[];
+  enPageUrls?: string[];
+  itPageUrls?: string[];
   extraIndexChildren?: Record<string, string[]>;
   omitPages?: string[];
   emptyIndex?: string[];
@@ -107,7 +109,11 @@ function makeCensus(options: CensusOptions = {}) {
         if (options.omitPages?.includes(locale)) continue;
         const pageUrls = locale === 'de'
           ? options.dePageUrls || [`${ORIGIN}/`]
-          : [`${ORIGIN}/${locale}/`];
+          : locale === 'en'
+            ? options.enPageUrls || [`${ORIGIN}/en/`]
+            : locale === 'it'
+              ? options.itPageUrls || [`${ORIGIN}/it/`]
+              : [`${ORIGIN}/fr/`];
         responses.set(childUrl, { ok: true, status: 200, body: xmlLocs('urlset', pageUrls) });
       } else if (partition === 'fixitjobs') {
         const urls = expectedUrls[locale as 'de' | 'fr'];
@@ -211,6 +217,39 @@ describe('Fixit source-owned sitemap census', () => {
     expect(snapshot.localeCounts).toEqual({ de: 2, fr: 2, en: 0, it: 0 });
     expect(mocks.politeFetch.mock.calls.some(([url]) => String(url).includes('cHash=00000000000000000000000000000002')))
       .toBe(true);
+  });
+
+  it('deduplicates document pages in EN and IT without dropping unique DE and FR job URLs', async () => {
+    const deJob = `${ORIGIN}/karriere/jobs/position/lagermitarbeiter`;
+    const frJobs = [
+      `${ORIGIN}/fr/carriere/postes-vacants/position/electricien`,
+      `${ORIGIN}/fr/carriere/postes-vacants/position/conseil-commercial`,
+      `${ORIGIN}/fr/carriere/postes-vacants/position/chef-de-projet`,
+    ];
+    const enPage = `${ORIGIN}/en/company/about`;
+    const itPage = `${ORIGIN}/it/azienda/contatti`;
+    const fixture = installCensus({
+      deJobs: [deJob],
+      frJobs,
+      enPageUrls: [enPage, enPage],
+      itPageUrls: [itPage, itPage],
+    });
+
+    const snapshot = await discoverFixitChSitemapSnapshot();
+
+    expect(snapshot.urls).toEqual([deJob, ...frJobs]);
+    expect(snapshot.localeCounts).toEqual({ de: 1, fr: 3, en: 0, it: 0 });
+    expect(fixture.responses.get(`${ROOTS.en}?sitemap=pages&cHash=${'0'.repeat(31)}1`)?.body)
+      .toBe(xmlLocs('urlset', [enPage, enPage]));
+    expect(fixture.responses.get(`${ROOTS.it}?sitemap=pages&cHash=${'0'.repeat(31)}1`)?.body)
+      .toBe(xmlLocs('urlset', [itPage, itPage]));
+  });
+
+  it('still rejects duplicate job URLs in the Fixit jobs partition', async () => {
+    const duplicateJob = `${ORIGIN}/karriere/jobs/position/lagermitarbeiter`;
+    installCensus({ deJobs: [duplicateJob, duplicateJob] });
+
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'jobs_partition', 'duplicate_entry');
   });
 
   it('rejects an empty locale index before treating the missing jobs partition as an empty census', async () => {

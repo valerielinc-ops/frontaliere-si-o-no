@@ -26,6 +26,10 @@ const parser = createRexxSystemsParser({
   defaultPostalCode: '6340',
   publicCareerUrl: 'https://www.zugerkantonsspital.ch/karriere/offene-stellen/',
   defaultSourceLang: 'de',
+  // The ATS can omit jobLocation while describing the workplace near Baar station.
+  readWorkplaceLocality: (description) => /\bArbeitsumfeld an zentraler Lage, in unmittelbarer Nähe des Bahnhofs Baar\b/i.test(description)
+    ? 'Baar'
+    : '',
 });
 
 export const fetchAllZugerKantonsspitalJobs = parser.fetchAllJobs;

@@ -4,6 +4,13 @@ import { mayReplacePublishedSlug } from './published-slug-stability.mjs';
 import { sourceCompactOffsetPostingDateFields, sourcePostingDateFields, mergeSourcePostingDates } from './source-posting-date.mjs';
 import { successFactorsPostingDateFields } from './ats-clients/successfactors-client.mjs';
 import { WORKDAY_HOST_RE } from './job-url-key.mjs';
+import MUNICIPALITY_COORDINATES from '../../data/municipalities-geocoded.json' with { type: 'json' };
+import SWISS_POSTAL_CODES from '../../data/swiss-postal-codes.json' with { type: 'json' };
+import {
+  hasOfficialSwissLocality,
+  resolveSwissLocalityCanton,
+  resolveSwissPostalCodePlace,
+} from './swiss-locality-directory.mjs';
 /**
  * Ticino Company Careers Crawler
  *
@@ -352,7 +359,6 @@ const FETCH_RETRY_BASE_MS = clampNum(process.env.JOBS_CRAWLER_FETCH_RETRY_BASE_M
 const RETRYABLE_HTTP_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
 // AI availability is checked via centralized isAnyModelAvailable() from ai-models.mjs
 // (covers the approved text providers: Codex, GitHub Models, Groq, OpenRouter)
-const GOOGLE_MAPS_API_KEY = normalizeSpace(process.env.GOOGLE_MAPS_API_KEY || '');
 const WEB_DISCOVERY_RESULTS_PER_QUERY = clampNum(process.env.JOBS_WEB_DISCOVERY_RESULTS_PER_QUERY, 3, 10, 8);
 const WEB_DISCOVERY_MAX_QUERIES_PER_COMPANY = clampNum(process.env.JOBS_WEB_DISCOVERY_MAX_QUERIES_PER_COMPANY, 1, 16, 6);
 const SITEMAP_MAX_URLS_PER_FILE = clampNum(process.env.JOBS_SITEMAP_MAX_URLS_PER_FILE, 50, 4000, 1200);
@@ -1068,109 +1074,152 @@ function getAdapterSeedMetaForUrl(adapter, rawUrl) {
   return null;
 }
 
-// ─── Google Maps Geocoding — Centralized Ticino Location Verification ────────
-// Verifies job locations via Google Maps Geocoding API (Nominatim fallback).
-// Called AFTER text-based filters on the final merged job list, so ALL crawler
-// types benefit from it. Only geocodes ambiguous locations that text filters
-// couldn't resolve. Cached to avoid redundant API calls.
-
+// ─── Geocoding for locations left unresolved by the text filters ──────────
 const _geocodeCache = new Map();
 let _geocodeApiCalls = 0;
 const GEOCODE_MAX_API_CALLS = clampNum(process.env.JOBS_GEOCODE_MAX_CALLS, 5, 200, 80);
-const GEOCODE_RATE_LIMIT_MS = 250; // 4 req/sec — well within Google's 50/sec
+const SWISS_GEOCODE_SUFFIX = /(?:,\s*|\s+)(?:ch|switzerland|svizzera|schweiz|suisse|svizra)$/i;
+const ITALIAN_GEOCODE_SUFFIX = /(?:,\s*|\s+)(?:it|italy|italia|italie|italien)$/i;
+const ITALIAN_PROVINCES = { CO: 'como', VA: 'varese', LC: 'lecco', SO: 'sondrio', VB: 'verbano-cusio-ossola', NO: 'novara' };
 
-// Relevant area: all of Switzerland (nationwide crawl), plus northern Italian
-// border provinces close enough for cross-border commuting.
 const BORDER_PROVINCES_IT = new Set([
   'varese', 'como', 'lecco', 'sondrio',
   'verbano-cusio-ossola', 'verbania', 'novara',
 ]);
 
-/**
- * Geocode a location string using Google Maps Geocoding API.
- * Falls back to Nominatim (OpenStreetMap) if no API key available.
- * Returns { lat, lng, country, canton, province, formattedAddress } or null.
- */
+function geocodeLocalityKey(value) {
+  return normalizeSpace(value).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
+
+function geocodeLocationParts(location) {
+  const swissPrefix = /^CH[\s-]+(?=\d{4}\b)/i;
+  const country = SWISS_GEOCODE_SUFFIX.test(location) || swissPrefix.test(location) ? 'CH'
+    : ITALIAN_GEOCODE_SUFFIX.test(location) ? 'IT' : '';
+  const cleaned = location.replace(SWISS_GEOCODE_SUFFIX, '').replace(ITALIAN_GEOCODE_SUFFIX, '').replace(swissPrefix, '').trim();
+  const region = cleaned.match(/(?:\s*\(([A-Z]{2})\)|,\s*([A-Z]{2}))$/);
+  const nameAndPostal = region ? cleaned.slice(0, region.index).trim() : cleaned;
+  const postal = nameAndPostal.match(/^(\d{4,5})(?:[\s,]+(.*))?$/);
+  return {
+    country,
+    locality: postal ? postal[2] || '' : nameAndPostal,
+    postalCode: postal?.[1] || '',
+    region: region?.[1] || region?.[2] || '',
+  };
+}
+
+function findLocalJobGeography({ country, locality, postalCode, region }) {
+  const key = geocodeLocalityKey(locality);
+  const italian = country === 'CH' ? [] : Object.entries(MUNICIPALITY_COORDINATES).filter(([value]) => {
+    const [name, code] = value.split('|');
+    return !postalCode && geocodeLocalityKey(name) === key && (!region || region === code);
+  });
+  const knownSwiss = country !== 'IT' && hasOfficialSwissLocality(locality);
+  const legacyPostal = Object.entries(SWISS_POSTAL_CODES).find(([name]) => geocodeLocalityKey(name) === key)?.[1];
+  const byPostal = resolveSwissPostalCodePlace(postalCode);
+  const canton = country === 'IT' ? '' : locality
+    ? resolveSwissLocalityCanton(locality, { postalCode, exactPostalCode: Boolean(postalCode), cantons: region ? [region] : null })
+    : country === 'CH' && byPostal && (!region || region === byPostal.canton) ? byPostal.canton : '';
+  const corroboratedCanton = country === 'CH' && !knownSwiss && postalCode && postalCode === String(legacyPostal)
+    && byPostal && geocodeLocalityKey(byPostal.locality) === key && (!region || region === byPostal.canton)
+    ? byPostal.canton : '';
+  if ((canton || corroboratedCanton) && !italian.length) {
+    return { country: 'CH', cantonShort: canton || corroboratedCanton, formattedAddress: locality || byPostal.locality, source: 'local' };
+  }
+  if (italian.length === 1 && !knownSwiss) {
+    const [[id, coordinates]] = italian;
+    const [name, code] = id.split('|');
+    return { ...coordinates, country: 'IT', province: ITALIAN_PROVINCES[code] || '', formattedAddress: name, source: 'local' };
+  }
+  return null;
+}
+
+async function fetchJobGeocoding(url) {
+  if (_geocodeApiCalls >= GEOCODE_MAX_API_CALLS) return null;
+  _geocodeApiCalls += 1;
+  try {
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      headers: { 'User-Agent': 'FrontaliereTicinoCrawler/1.0 (+https://frontaliereticino.ch/)', Accept: 'application/json' },
+    });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+async function geocodeWithGeoAdmin({ country, locality, postalCode, region }) {
+  if (country !== 'CH' || !locality || locality.split(/\s+/).length > 8) return null;
+  const url = new URL('https://api3.geo.admin.ch/rest/services/ech/SearchServer');
+  url.search = new URLSearchParams({
+    type: 'locations', origins: 'gg25,zipcode', returnGeometry: 'false',
+    searchText: [postalCode, locality, region].filter(Boolean).join(' '),
+  }).toString();
+  const data = await fetchJobGeocoding(url);
+  if (!Array.isArray(data?.results)) return null;
+
+  const matches = new Map();
+  for (const { attrs } of data.results) {
+    if (!attrs || !['gg25', 'zipcode'].includes(attrs.origin) || typeof attrs.label !== 'string') continue;
+    const label = attrs.label.replace(/<[^>]*>/g, '').trim();
+    const qualified = label.match(/^(?:(\d{4})\s+)?(.+?)\s+\(([A-Z]{2})\)$/);
+    if (!qualified) continue;
+    const [, resultPostal, resultLocality, canton] = qualified;
+    if (geocodeLocalityKey(resultLocality) !== geocodeLocalityKey(locality)) continue;
+    if ((postalCode && postalCode !== resultPostal) || (region && region !== canton)) continue;
+    matches.set(canton, { country: 'CH', cantonShort: canton, formattedAddress: label, source: 'geoadmin' });
+  }
+  return matches.size === 1 ? matches.values().next().value : null;
+}
+
+async function geocodeWithNominatim(location, country) {
+  // The public OSMF endpoint does not allow distributed periodic batches.
+  const endpoint = process.env.JOBS_NOMINATIM_SEARCH_URL;
+  if (!endpoint || _geocodeApiCalls >= GEOCODE_MAX_API_CALLS) return null;
+  let url;
+  try {
+    url = new URL(endpoint);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' || url.username || url.password
+    || url.hostname === 'nominatim.openstreetmap.org') return null;
+  url.search = new URLSearchParams({
+    format: 'json', q: location, limit: '3', addressdetails: '1',
+    'accept-language': 'en', countrycodes: country.toLowerCase() || 'ch,it',
+  }).toString();
+  const data = await fetchJobGeocoding(url);
+  await new Promise((resolve) => setTimeout(resolve, 1100));
+  if (!Array.isArray(data)) return null;
+  const candidates = data.flatMap((row) => {
+    const addr = row?.address || {};
+    const resultCountry = String(addr.country_code || '').toUpperCase();
+    const lat = parseFloat(row?.lat);
+    const lng = parseFloat(row?.lon);
+    if (!['CH', 'IT'].includes(resultCountry) || (country && country !== resultCountry)
+      || !Number.isFinite(lat) || !Number.isFinite(lng)) return [];
+    return [{
+      lat, lng, country: resultCountry,
+      canton: String(addr.state || '').toLowerCase(),
+      province: String(addr.county || addr.state_district || '').toLowerCase(),
+      formattedAddress: row.display_name || '',
+      source: 'nominatim',
+    }];
+  });
+  const first = candidates[0];
+  return first && candidates.every(
+    (candidate) => candidate.country === first.country && candidate.canton === first.canton && candidate.province === first.province,
+  ) ? first : null;
+}
+
 async function geocodeLocation(locationStr) {
-  const key = normalizeSpace(locationStr).toLowerCase();
-  if (!key || key.length < 2) return null;
+  const location = normalizeSpace(locationStr);
+  const key = location.toLowerCase();
+  if (key.length < 2) return null;
   if (_geocodeCache.has(key)) return _geocodeCache.get(key);
 
-  let result = null;
-
-  // ── Google Maps Geocoding (primary) ────────────
-  if (GOOGLE_MAPS_API_KEY && _geocodeApiCalls < GEOCODE_MAX_API_CALLS) {
-    try {
-      // Bias towards Switzerland (region=ch) to resolve ambiguous place names
-      // like "S.Antonino" (exists in both TI/Switzerland and Treviso/Italy).
-      // This only biases, it doesn't restrict — Italian cities still resolve correctly.
-      const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(locationStr)}&language=en&region=ch&key=${GOOGLE_MAPS_API_KEY}`;
-      const res = await fetchWithTimeout(url, { headers: { Accept: 'application/json' } });
-      _geocodeApiCalls += 1;
-      if (res.ok) {
-        const data = await res.json();
-        if (data.status === 'OK' && data.results?.length > 0) {
-          const r = data.results[0];
-          const comps = r.address_components || [];
-          const getComp = (type) => comps.find((c) => c.types?.includes(type));
-          const country = getComp('country');
-          const admin1 = getComp('administrative_area_level_1');
-          const admin2 = getComp('administrative_area_level_2');
-          result = {
-            lat: r.geometry?.location?.lat,
-            lng: r.geometry?.location?.lng,
-            country: (country?.short_name || '').toUpperCase(),
-            countryLong: (country?.long_name || '').toLowerCase(),
-            canton: (admin1?.long_name || '').toLowerCase(),
-            cantonShort: (admin1?.short_name || '').toUpperCase(),
-            province: (admin2?.long_name || '').toLowerCase(),
-            formattedAddress: r.formatted_address || '',
-            source: 'google',
-          };
-        }
-      }
-      await new Promise((r) => setTimeout(r, GEOCODE_RATE_LIMIT_MS));
-    } catch {
-      // Fall through to Nominatim
-    }
-  }
-
-  // ── Nominatim fallback ─────────────────────────
-  if (!result) {
-    try {
-      // Bias towards Switzerland + Italy border area with viewbox & bounded=0
-      const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(locationStr)}&limit=1&addressdetails=1&accept-language=en&countrycodes=ch,it`;
-      const res = await fetchWithTimeout(url, {
-        headers: {
-          'User-Agent': 'FrontaliereTicinoCrawler/1.0',
-          Accept: 'application/json',
-        },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data?.length > 0) {
-          const r = data[0];
-          const addr = r.address || {};
-          result = {
-            lat: parseFloat(r.lat),
-            lng: parseFloat(r.lon),
-            country: (addr.country_code || '').toUpperCase(),
-            countryLong: (addr.country || '').toLowerCase(),
-            canton: (addr.state || '').toLowerCase(),
-            cantonShort: '',
-            province: (addr.county || addr.state_district || '').toLowerCase(),
-            formattedAddress: r.display_name || '',
-            source: 'nominatim',
-          };
-        }
-      }
-      // Nominatim rate limit: max 1 req/sec
-      await new Promise((r) => setTimeout(r, 1100));
-    } catch {
-      // Geocoding failed — will return null (fail open)
-    }
-  }
-
+  const parts = geocodeLocationParts(location);
+  const result = findLocalJobGeography(parts) ?? await geocodeWithGeoAdmin(parts)
+    ?? await geocodeWithNominatim(location, parts.country);
   _geocodeCache.set(key, result);
   return result;
 }
@@ -7132,6 +7181,8 @@ export const __testables = {
   readExistingJobsFromSlices,
   pruneStaleCrawlerJobs,
   getCompanyAdapter,
+  geocodeLocation,
+  filterJobsByGeolocation,
   discoverCareerUrlsWithBrowserFallback,
   discoverCareerUrlsFromWebSearch,
   absoluteLinks,

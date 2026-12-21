@@ -1,0 +1,26 @@
+{
+  "companyKey": "biaggini-com",
+  "companyName": "E. Biaggini SA",
+  "companyHost": "biaggini.com",
+  "verifiedEmployerDomain": "biaggini.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.biaggini.com/chi-siamo-azienda-refrigerazione-industriale/lavora-con-noi/"
+  ],
+  "detailTemplate": "/chi-siamo-azienda-refrigerazione-industriale/lavora-con-noi/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Lavora con noi",
+    "Conosci meglio il team",
+    "Scopri le posizioni aperte",
+    "Approfondisci la formazione"
+  ],
+  "canton": "TI",
+  "sourceLang": "it",
+  "learnedAt": "2026-12-21T14:38:55.051Z",
+  "candidateKey": "e-biaggini@cadenazzo"
+}

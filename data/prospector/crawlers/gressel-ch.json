@@ -1,0 +1,24 @@
+{
+  "companyKey": "gressel-ch",
+  "companyName": "Gressel AG",
+  "companyHost": "gressel.ch",
+  "verifiedEmployerDomain": "gressel.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.gressel.ch/jobs/"
+  ],
+  "detailTemplate": "/gressel_jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Teamleiter*in Spedition/Logistik (100%)",
+    "Teamleiter*in AVOR und Stellvertretung Betriebsleitung (100%)"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-21T14:30:15.343Z",
+  "candidateKey": "gressel@aadorf"
+}

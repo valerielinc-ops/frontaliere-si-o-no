@@ -6,9 +6,10 @@ import { join } from 'node:path';
 import {
   readPreviousTicinoSnapshots,
   reconcileTicinoDutyReferences,
+  repairTicinoCatalogueIdentityCollisions,
   TICINO_SECONDARY_SOURCE_URLS,
 } from '../scripts/import-pharmacies-border.mjs';
-import { slugifyPharmacy } from '../scripts/lib/pharmacy-border-parser.mjs';
+import { slugifyPharmacy, TICINO_PHARMACY_PDF_URL } from '../scripts/lib/pharmacy-border-parser.mjs';
 
 describe('Ticino previous snapshot merge', () => {
   it('keeps legacy identities while disambiguating a slug already owned by the complete snapshot', async () => {
@@ -41,6 +42,45 @@ describe('Ticino previous snapshot merge', () => {
     } finally {
       await rm(root, { recursive: true, force: true });
     }
+  });
+
+  it('restores both historical duty references using two corroborated regional addresses', () => {
+    const sourceUrl = TICINO_SECONDARY_SOURCE_URLS[0];
+    const locality = { city: 'Città Esempio', postalCode: '6900', sourceUrl, sourceType: 'official' };
+    const eden = { ...locality, name: 'Eden', address: 'Via Ada Fittizia 26', phone: '+41 00 000 00 01' };
+    const station = { ...locality, name: 'Stazione', address: 'Via Ada Fittizia 2' };
+    const legacyEden = { ...eden, id: 'ti-eden', slug: 'eden' };
+    const legacyStation = { ...station, id: 'ti-stazione', slug: 'stazione' };
+    const legacy = { pharmacies: [legacyEden, legacyStation] };
+    const corruptStation = { ...legacyStation, ...eden, latitude: 46, longitude: 8 };
+    const cantonEden = {
+      ...legacyEden, name: 'Farmacia Eden', address: 'Via Fittizia 26', sourceUrl: TICINO_PHARMACY_PDF_URL,
+    };
+    const previous = { pharmacies: [cantonEden, corruptStation] };
+    const fetchedAt = new Date().toISOString();
+    const stagedDuties = {
+      duties: [
+        { id: 'duty-eden', pharmacyId: legacyEden.id, _sourceIdentity: eden, fetchedAt, status: 'verified' },
+        { id: 'duty-stazione', pharmacyId: legacyStation.id, _sourceIdentity: station, fetchedAt, status: 'verified' },
+      ],
+    };
+
+    for (const rows of [[eden], [station], [eden, station, { ...station, address: 'Via Ada Fittizia 4' }]]) {
+      const incomplete = repairTicinoCatalogueIdentityCollisions(previous, legacy, rows, fetchedAt);
+      expect(incomplete.pharmacies).toEqual(previous.pharmacies);
+      expect(() => reconcileTicinoDutyReferences(incomplete, stagedDuties)).toThrow('ambiguous catalogue identity');
+    }
+
+    const thirdAddress = { pharmacies: [{ ...cantonEden, address: 'Via Terza 26' }, corruptStation] };
+    const unchanged = repairTicinoCatalogueIdentityCollisions(thirdAddress, legacy, [eden, station], fetchedAt);
+    expect(unchanged.pharmacies).toEqual(thirdAddress.pharmacies);
+    expect(() => reconcileTicinoDutyReferences(unchanged, stagedDuties)).toThrow('ambiguous catalogue identity');
+
+    const repaired = repairTicinoCatalogueIdentityCollisions(previous, legacy, [eden, station], fetchedAt);
+    const { catalogue, duties } = reconcileTicinoDutyReferences(repaired, stagedDuties);
+    expect(duties.duties.map((duty) => duty.pharmacyId)).toEqual([legacyEden.id, legacyStation.id]);
+    expect(catalogue.pharmacies.find(({ id }) => id === legacyStation.id)).toMatchObject(legacyStation);
+    expect(catalogue.pharmacies.find(({ id }) => id === legacyStation.id)).not.toHaveProperty('latitude');
   });
 
   it('allocates a supplemental collision slug before adding the new pharmacy record', () => {

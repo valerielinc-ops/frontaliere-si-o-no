@@ -4864,6 +4864,29 @@
       "queueId": "job-2026-12-19",
       "via": "playwright-robot",
       "robotEvidence": "redirected to /tiktokstudio/content; video-creative=explainer-v1; native-sound=control; ai-label=on"
+    },
+    {
+      "id": "2026-12-14",
+      "kind": "border",
+      "url": "https://frontaliereticino.ch/traffico-dogane/gaggiolo/oggi/?utm_source=tiktok&utm_medium=social&utm_campaign=tiktok_weekly_border&utm_content=explainer-v1--2026-12-14",
+      "day": "2026-12-14",
+      "creativeId": "explainer-v1",
+      "creativeBaseId": "explainer",
+      "creativeVariant": "explainer-v1",
+      "creativeLabel": "Video explainer con voce",
+      "kitVersion": "2.0.0+d7354c92",
+      "voiceId": "supertonic-3/M4/molto-espressiva",
+      "voiceDirection": "supertonic-direction-2/molto-espressiva",
+      "hookMotif": "queue",
+      "hookType": "titolo",
+      "qaOutcome": "ok · 16/16 superati",
+      "aiDisclosureInVideo": true,
+      "creativeObjective": "attention-retention",
+      "creativeFormat": "video",
+      "ts": "2026-12-21T17:48:02.304Z",
+      "queueId": "border-2026-12-14",
+      "via": "playwright-robot",
+      "robotEvidence": "redirected to /tiktokstudio/content; video-creative=explainer-v1; native-sound=control; ai-label=on"
     }
   ]
 }
