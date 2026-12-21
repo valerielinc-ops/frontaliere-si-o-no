@@ -366,7 +366,7 @@ jobs:
             # file esiste e non contiene quel titolo. Se il monitor e' crashato
             # senza scrivere il file non si deduce niente.
             case "$open_title" in
-              "[crawler-health] wave:"*" abortKind:summary-missing")
+              "[crawler-health] wave:"*" abortKind:summary-missing"|"[crawler-health] wave:"*" abortKind:failed")
                 # On a failed check, reconcile only after the check emitted
                 # its findings. A crash may leave the seeded state in place.
                 if [ -f data/crawler-health-issues.json ]; then

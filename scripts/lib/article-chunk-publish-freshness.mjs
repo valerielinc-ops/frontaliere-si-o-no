@@ -11,13 +11,7 @@ import fs from 'node:fs';
 
 export const GIT_SHA_RE = /^[0-9a-f]{40}$/iu;
 
-export const ARTICLE_PUBLISHER_WORKFLOW_PATH = '.github/workflows/sync-articles-sitemaps.yml';
-
-// Keep this list in lockstep with the push trigger in the sync workflow. The
-// workflow test compares the two lists so this safety decision cannot drift
-// away from the event that schedules the replay.
-// Discovery snapshots publish through their own stable PR, so their merge must
-// not restart the full article sync and chunk replay.
+// Files in the site checkout that can change article publication inputs.
 export const ARTICLE_SURFACE_PATHS = Object.freeze([
   'packages/articles/content/**',
   'public/sitemap-blog.xml',
@@ -27,29 +21,10 @@ export const ARTICLE_SURFACE_PATHS = Object.freeze([
   'public/sitemap.xml',
   'public/rss*.xml',
   'public/news-ticker-live.json',
-  ARTICLE_PUBLISHER_WORKFLOW_PATH,
 ]);
 
-// The code that decides what the replay writes: the scripts its publishing
-// steps run to build and upload, and the modules those load to choose keys
-// and headers (the edge file table). A change to one of them alters the
-// published objects even when no article surface moved, so a source checked
-// out before that change is stale too. This is a separate list on purpose:
-// the one above answers "which merged change needs a replay" and stays equal
-// to the push trigger, this one answers "which change makes a replay already
-// in flight stale". The freshness test keeps it complete from both ends: it
-// walks from the scripts the publishing steps invoke through everything they
-// import or spawn and requires exactly this list, and every file esbuild
-// reads for a published chunk must be covered by one of the two lists.
-//
-// What that walk reaches without it deciding a written byte is named in the
-// test, each entry with its reason: the cache purge (it evicts edge keys and
-// stores nothing, so an older copy of it cannot leave older bytes at the
-// edge; no script may name the purge script without its targeted flag
-// anyway, see tests/cf-zone-purge-blast-radius.test.ts), the ticker
-// computation the replay skips and the llms.txt generator it never requests.
-// How the purge is requested stays out; which URLs it evicts does not, and
-// that is the one entry below that writes nothing.
+// Code that builds or uploads site publication outputs. A change here can
+// supersede an in-flight publication even when its data files did not change.
 export const ARTICLE_PUBLISHER_CODE_PATHS = Object.freeze([
   'scripts/publish-article-chunks.mjs',
   'scripts/publish-edge-files.mjs',
@@ -128,11 +103,6 @@ export function isArticleSurfacePath(changedPath) {
 export function isArticlePublisherCodePath(changedPath) {
   return typeof changedPath === 'string'
     && ARTICLE_PUBLISHER_CODE_REGEXES.some((pattern) => pattern.test(changedPath));
-}
-
-/** True for the workflow whose path filter is part of the publisher contract. */
-export function isArticlePublisherWorkflowPath(changedPath) {
-  return changedPath === ARTICLE_PUBLISHER_WORKFLOW_PATH;
 }
 
 /**
