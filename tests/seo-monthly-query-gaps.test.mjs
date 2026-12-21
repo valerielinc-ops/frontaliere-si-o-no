@@ -309,13 +309,29 @@ test('a total transient crawl failure is retryable while mixed results and no el
   assert.equal(partial.failedReads, 1);
   assert.equal(partial.reasons.fetch_error, 1);
 
-  for (const httpStatus of [408, 429]) {
-    const rateLimited = await collectMonthlyQueryGaps({ token: 'fixture', createdAt,
+  for (const httpStatus of [401, 403, 408, 429]) {
+    const unavailable = await collectMonthlyQueryGaps({ token: 'fixture', createdAt,
       gscFetch: gscFixture(createdAt, () => rows), siteOptions: { ...siteOptions,
         fetchImpl: async () => new Response('', { status: httpStatus }) } });
-    assert.equal(rateLimited.reason, 'site_reads_unavailable');
-    assert.equal(rateLimited.failedReads, 2);
-    assert.equal(rateLimited.reasons.http_error, 2);
+    assert.equal(unavailable.reason, 'site_reads_unavailable');
+    assert.equal(unavailable.failedReads, 2);
+    assert.equal(unavailable.reasons.http_error, 2);
+  }
+
+  for (const { statuses, failedReads } of [
+    { statuses: [401, 200], failedReads: 1 },
+    { statuses: [403, 404], failedReads: 1 },
+    { statuses: [404, 404], failedReads: 0 },
+  ]) {
+    const mixed = await collectMonthlyQueryGaps({ token: 'fixture', createdAt,
+      gscFetch: gscFixture(createdAt, () => rows), siteOptions: { ...siteOptions,
+        fetchImpl: async url => {
+          const status = url === page ? statuses[0] : statuses[1];
+          return status === 200 ? htmlResponse(url) : new Response('', { status });
+        } } });
+    assert.equal(mixed.status, 'ok');
+    assert.equal(mixed.failedReads, failedReads);
+    assert.equal(mixed.reasons.http_error, statuses.filter(status => status !== 200).length);
   }
 
   const timeout = await collectMonthlyQueryGaps({ token: 'fixture', createdAt,
