@@ -284,7 +284,7 @@ describe('SEO builder noindex guards', () => {
       expect(writer.indexOf('if (checkOnly) return true;')).toBeGreaterThan(-1);
       expect(writer.indexOf('if (checkOnly) return true;')).toBeLessThan(writer.indexOf('_qw(safeTargets.indexPath'));
       // Worker-recovered legacy paths are skipped before any write.
-      expect(block).toContain('if (expiredPathRecoveredByWorker(locale, slug, relPath, __slArchiveRoute(locale))) continue;');
+      expect(block).toContain('if (expiredPathRecoveredByWorker(locale, slug, relPath, __slArchiveRoute(locale, relPath))) continue;');
     });
 
     it('non-IT cross-canton legacy-TI paths stay absent and claimed against stale mirrors', () => {
