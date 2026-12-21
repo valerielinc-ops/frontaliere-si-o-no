@@ -1,7 +1,7 @@
 {
   "crawlerKey": "abraxas",
-  "assembledAt": "2026-12-20T21:37:42.864Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T10:08:55.072Z",
+  "runId": "179784362129964060",
   "jobs": [
     {
       "id": "abraxas-e9700fa497b2",
@@ -34,7 +34,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/teamleiterin-quality-assurance-steuerloesungen-80-100-5961",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:31.424Z",
+      "crawledAt": "2026-12-21T10:08:49.753Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -88,7 +88,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:37:31.424Z",
+      "validThrough": "2027-03-19T10:08:49.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/solution-architektin-80-100-7665",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:31.063Z",
+      "crawledAt": "2026-12-21T10:08:49.416Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -174,7 +174,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T21:37:31.063Z",
+      "validThrough": "2027-01-28T10:08:49.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,7 +208,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/software-solution-architektin-80-100-mit-schwerpunkt-pre-sales-5436",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:30.720Z",
+      "crawledAt": "2026-12-21T10:08:49.074Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -280,7 +280,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:37:30.720Z",
+      "validThrough": "2027-01-20T10:08:49.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -314,7 +314,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/software-architektin-im-steuerbereich-80-100-7657",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:30.367Z",
+      "crawledAt": "2026-12-21T10:08:48.736Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -381,7 +381,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:37:30.367Z",
+      "validThrough": "2027-01-20T10:08:48.736Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -415,7 +415,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/servicenow-ki-solutions-engineer-80-100-4299",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:30.027Z",
+      "crawledAt": "2026-12-21T10:08:48.398Z",
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -491,7 +491,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:37:30.027Z",
+      "validThrough": "2027-02-03T10:08:48.398Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -525,7 +525,8 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-software-engineer-80-100-7807",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:29.681Z",
+      "crawledAt": "2026-12-21T10:08:48.061Z",
+      "needsRetranslation": true,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -606,6 +607,9 @@
           "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen"
         ]
       },
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 2352,
+      "retranslationAttempts": 4,
       "firstSeenAt": "2026-10-26T21:47:50.455Z",
       "salaryMin": 121500,
       "salaryMax": 206500,
@@ -621,12 +625,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:37:29.681Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 4,
-      "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 2352,
-      "needsRetranslation": true
+      "validThrough": "2027-01-25T10:08:48.061Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "abraxas-68941758e71a",
@@ -659,7 +659,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-servicenow-ki-engineer-80-100-3295",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:29.335Z",
+      "crawledAt": "2026-12-21T10:08:47.723Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -728,7 +728,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:37:29.335Z",
+      "validThrough": "2027-02-03T10:08:47.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -762,7 +762,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-projektleitung-im-bereich-steuerloesungen-80-100-5979",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:28.975Z",
+      "crawledAt": "2026-12-21T10:08:47.387Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -829,7 +829,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:37:28.975Z",
+      "validThrough": "2027-01-20T10:08:47.387Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -863,7 +863,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/release-train-engineer-rte-nach-safe-80-100-4351",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:28.624Z",
+      "crawledAt": "2026-12-21T10:08:47.044Z",
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -910,7 +910,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:37:28.624Z",
+      "validThrough": "2027-03-19T10:08:47.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -944,7 +944,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/praktikum-im-bereich-ki-fuer-erstellung-von-ki-lerninhalten-und-projektarbeit-80-100-6-monate-befristet-2686",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:28.268Z",
+      "crawledAt": "2026-12-21T10:08:46.707Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -998,7 +998,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:37:28.268Z",
+      "validThrough": "2027-03-09T10:08:46.707Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1032,7 +1032,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/leiterin-solution-architektur-fokus-pre-sales-80-100-8982",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:27.908Z",
+      "crawledAt": "2026-12-21T10:08:46.367Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1085,7 +1085,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:37:27.908Z",
+      "validThrough": "2027-03-03T10:08:46.367Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1119,7 +1119,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/it-operation-engineer-kmu-kunden-80-100-5463",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:27.559Z",
+      "crawledAt": "2026-12-21T10:08:46.028Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1167,7 +1167,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:37:27.559Z",
+      "validThrough": "2027-01-20T10:08:46.028Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1201,7 +1201,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/ict-system-engineer-mit-wafidp-erfahrung-80-100-7111",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:27.200Z",
+      "crawledAt": "2026-12-21T10:08:45.689Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -1249,7 +1249,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:37:27.200Z",
+      "validThrough": "2027-03-03T10:08:45.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1283,7 +1283,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/business-analystin-80-100-6702",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:26.848Z",
+      "crawledAt": "2026-12-21T10:08:45.349Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -1334,7 +1334,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:37:26.848Z",
+      "validThrough": "2027-01-20T10:08:45.349Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1368,7 +1368,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/berater-abacus-hrlohnzeiterfassung-80-100-5137",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:26.139Z",
+      "crawledAt": "2026-12-21T10:08:44.675Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1422,7 +1422,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:37:26.139Z",
+      "validThrough": "2027-02-22T10:08:44.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1456,7 +1456,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/applikationsmanagerin-80-100-mit-steuererfahrung-7341",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:25.788Z",
+      "crawledAt": "2026-12-21T10:08:44.329Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1514,7 +1514,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:37:25.788Z",
+      "validThrough": "2027-02-26T10:08:44.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1548,7 +1548,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/applikations-managerin-mit-finanzerfahrung-80-100-9559",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:25.436Z",
+      "crawledAt": "2026-12-21T10:08:43.992Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1602,8 +1602,84 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:37:25.436Z",
+      "validThrough": "2027-03-04T10:08:43.992Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "abraxas-87a11b2e3dbf",
+      "slug": "account-manager-in-gemeinden-80-100-abraxas-st-gallen",
+      "slugByLocale": {
+        "de": "account-manager-in-gemeinden-80-100-abraxas-st-gallen",
+        "it": "account-manager-in-gemeinden-80-100-abraxas-st-gallen",
+        "en": "account-manager-in-gemeinden-80-100-abraxas-st-gallen",
+        "fr": "account-manager-in-gemeinden-80-100-abraxas-st-gallen"
+      },
+      "company": "Abraxas Informatik AG",
+      "companyKey": "abraxas",
+      "companyDomain": "abraxas.ch",
+      "title": "Account Manager:in Gemeinden 80–100 %",
+      "titleByLocale": {
+        "de": "Account Manager:in Gemeinden 80–100 %",
+        "it": "Account Manager:in Gemeinden 80–100 %",
+        "en": "Account Manager:in Gemeinden 80–100 %",
+        "fr": "Account Manager:in Gemeinden 80–100 %"
+      },
+      "description": "Du kennst die Welt der öffentlichen Verwaltung – und willst sie mitgestalten?\nDann bist du bei uns richtig. Als Account Manager:in Gemeinden bist du zentrale Ansprechperson für unsere Kund:innen und begleitest sie langfristig bei ihrer digitalen Entwicklung. Du verstehst ihre Herausforderungen, erkennst Chancen und bringst die richtigen Lösungen, Spezialist:innen und Menschen zusammen.\nDabei geht es uns nicht um kurzfristigen Verkauf. Wir wollen unsere Kund:innen verstehen, Vertrauen schaffen und gemeinsam Lösungen entwickeln, die einen echten Mehrwert für die öffentliche Verwaltung schaffen.\nDeine Rolle\n• Du betreust und entwickelst ein eigenes Portfolio von Gemeinden und Städten und baust langfristige, vertrauensvolle Kundenbeziehungen auf\n• Du analysierst Kundenbedürfnisse, erkennst Potenziale und entwickelst passende Vermarktungskonzepte\n• Du verstehst die strategischen und operativen Herausforderungen deiner Kund:innen und begleitest sie als Sparringspartner:in bei ihrer digitalen Entwicklung\n• Du erkennst Kundenbedürfnisse und Potenziale und entwickelst daraus konkrete Verkaufschancen für unser Lösungs- und Serviceportfolio\n• Du steuerst den gesamten Verkaufsprozess von der Bedarfsklärung und Lösungsfindung über Offerten und Verhandlungen bis zum erfolgreichen Abschluss\n• Du bringst die richtigen internen Spezialist:innen zusammen und koordinierst die Zusammenarbeit zwischen Kund:innen, Fachbereichen und Projektteams\n• Du behältst Verträge, Umsatzentwicklung, Opportunities und Kundenzufriedenheit im Blick und sorgst für eine verlässliche Betreuung\nDein Profil\n• Du hast Erfahrung im Verkauf, Account Management, in der öffentlichen Verwaltung, im IT-Umfeld oder in einer vergleichbaren kundenorientierten Funktion\n• Du verstehst die Bedürfnisse und Entscheidungswege von Gemeinden und Städten oder bringst die Motivation mit, dich rasch in dieses Umfeld einzuarbeiten\n• Du kommunizierst klar, wertschätzend und überzeugend und bewegst dich sicher auf unterschiedlichen Ansprechpartner- und Entscheidungsebenen\n• Du hast Freude daran, Beziehungen aufzubauen, Kunden zu entwickeln und Menschen für Lösungen zu gewinnen\n• Du verfügst idealerweise über ein bestehendes Netzwerk oder kennst dich gut in der Verwaltungslandschaft aus\n• Du bringst eine kaufmännische, betriebswirtschaftliche oder vergleichbare Ausbildung mit. Eine Weiterbildung in Verkauf, Betriebswirtschaft oder einem verwandten Gebiet ist von Vorteil\n• Du denkst unternehmerisch, erkennst Chancen und verfolgst diese mit Ausdauer und Verbindlichkeit\n• Du arbeitest selbstständig und strukturiert, schätzt aber genauso den Austausch und die Zusammenarbeit im Team\nDeine Benefits\n• Home-Office Möglichkeiten vorhanden\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
+      "descriptionByLocale": {
+        "de": "Du kennst die Welt der öffentlichen Verwaltung – und willst sie mitgestalten?\nDann bist du bei uns richtig. Als Account Manager:in Gemeinden bist du zentrale Ansprechperson für unsere Kund:innen und begleitest sie langfristig bei ihrer digitalen Entwicklung. Du verstehst ihre Herausforderungen, erkennst Chancen und bringst die richtigen Lösungen, Spezialist:innen und Menschen zusammen.\nDabei geht es uns nicht um kurzfristigen Verkauf. Wir wollen unsere Kund:innen verstehen, Vertrauen schaffen und gemeinsam Lösungen entwickeln, die einen echten Mehrwert für die öffentliche Verwaltung schaffen.\nDeine Rolle\n• Du betreust und entwickelst ein eigenes Portfolio von Gemeinden und Städten und baust langfristige, vertrauensvolle Kundenbeziehungen auf\n• Du analysierst Kundenbedürfnisse, erkennst Potenziale und entwickelst passende Vermarktungskonzepte\n• Du verstehst die strategischen und operativen Herausforderungen deiner Kund:innen und begleitest sie als Sparringspartner:in bei ihrer digitalen Entwicklung\n• Du erkennst Kundenbedürfnisse und Potenziale und entwickelst daraus konkrete Verkaufschancen für unser Lösungs- und Serviceportfolio\n• Du steuerst den gesamten Verkaufsprozess von der Bedarfsklärung und Lösungsfindung über Offerten und Verhandlungen bis zum erfolgreichen Abschluss\n• Du bringst die richtigen internen Spezialist:innen zusammen und koordinierst die Zusammenarbeit zwischen Kund:innen, Fachbereichen und Projektteams\n• Du behältst Verträge, Umsatzentwicklung, Opportunities und Kundenzufriedenheit im Blick und sorgst für eine verlässliche Betreuung\nDein Profil\n• Du hast Erfahrung im Verkauf, Account Management, in der öffentlichen Verwaltung, im IT-Umfeld oder in einer vergleichbaren kundenorientierten Funktion\n• Du verstehst die Bedürfnisse und Entscheidungswege von Gemeinden und Städten oder bringst die Motivation mit, dich rasch in dieses Umfeld einzuarbeiten\n• Du kommunizierst klar, wertschätzend und überzeugend und bewegst dich sicher auf unterschiedlichen Ansprechpartner- und Entscheidungsebenen\n• Du hast Freude daran, Beziehungen aufzubauen, Kunden zu entwickeln und Menschen für Lösungen zu gewinnen\n• Du verfügst idealerweise über ein bestehendes Netzwerk oder kennst dich gut in der Verwaltungslandschaft aus\n• Du bringst eine kaufmännische, betriebswirtschaftliche oder vergleichbare Ausbildung mit. Eine Weiterbildung in Verkauf, Betriebswirtschaft oder einem verwandten Gebiet ist von Vorteil\n• Du denkst unternehmerisch, erkennst Chancen und verfolgst diese mit Ausdauer und Verbindlichkeit\n• Du arbeitest selbstständig und strukturiert, schätzt aber genauso den Austausch und die Zusammenarbeit im Team\nDeine Benefits\n• Home-Office Möglichkeiten vorhanden\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
+        "it": "Du kennst die Welt der öffentlichen Verwaltung – und willst sie mitgestalten?\nDann bist du bei uns richtig. Als Account Manager:in Gemeinden bist du zentrale Ansprechperson für unsere Kund:innen und begleitest sie langfristig bei ihrer digitalen Entwicklung. Du verstehst ihre Herausforderungen, erkennst Chancen und bringst die richtigen Lösungen, Spezialist:innen und Menschen zusammen.\nDabei geht es uns nicht um kurzfristigen Verkauf. Wir wollen unsere Kund:innen verstehen, Vertrauen schaffen und gemeinsam Lösungen entwickeln, die einen echten Mehrwert für die öffentliche Verwaltung schaffen.\nDeine Rolle\n• Du betreust und entwickelst ein eigenes Portfolio von Gemeinden und Städten und baust langfristige, vertrauensvolle Kundenbeziehungen auf\n• Du analysierst Kundenbedürfnisse, erkennst Potenziale und entwickelst passende Vermarktungskonzepte\n• Du verstehst die strategischen und operativen Herausforderungen deiner Kund:innen und begleitest sie als Sparringspartner:in bei ihrer digitalen Entwicklung\n• Du erkennst Kundenbedürfnisse und Potenziale und entwickelst daraus konkrete Verkaufschancen für unser Lösungs- und Serviceportfolio\n• Du steuerst den gesamten Verkaufsprozess von der Bedarfsklärung und Lösungsfindung über Offerten und Verhandlungen bis zum erfolgreichen Abschluss\n• Du bringst die richtigen internen Spezialist:innen zusammen und koordinierst die Zusammenarbeit zwischen Kund:innen, Fachbereichen und Projektteams\n• Du behältst Verträge, Umsatzentwicklung, Opportunities und Kundenzufriedenheit im Blick und sorgst für eine verlässliche Betreuung\nDein Profil\n• Du hast Erfahrung im Verkauf, Account Management, in der öffentlichen Verwaltung, im IT-Umfeld oder in einer vergleichbaren kundenorientierten Funktion\n• Du verstehst die Bedürfnisse und Entscheidungswege von Gemeinden und Städten oder bringst die Motivation mit, dich rasch in dieses Umfeld einzuarbeiten\n• Du kommunizierst klar, wertschätzend und überzeugend und bewegst dich sicher auf unterschiedlichen Ansprechpartner- und Entscheidungsebenen\n• Du hast Freude daran, Beziehungen aufzubauen, Kunden zu entwickeln und Menschen für Lösungen zu gewinnen\n• Du verfügst idealerweise über ein bestehendes Netzwerk oder kennst dich gut in der Verwaltungslandschaft aus\n• Du bringst eine kaufmännische, betriebswirtschaftliche oder vergleichbare Ausbildung mit. Eine Weiterbildung in Verkauf, Betriebswirtschaft oder einem verwandten Gebiet ist von Vorteil\n• Du denkst unternehmerisch, erkennst Chancen und verfolgst diese mit Ausdauer und Verbindlichkeit\n• Du arbeitest selbstständig und strukturiert, schätzt aber genauso den Austausch und die Zusammenarbeit im Team\nDeine Benefits\n• Home-Office Möglichkeiten vorhanden\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
+        "en": "Du kennst die Welt der öffentlichen Verwaltung – und willst sie mitgestalten?\nDann bist du bei uns richtig. Als Account Manager:in Gemeinden bist du zentrale Ansprechperson für unsere Kund:innen und begleitest sie langfristig bei ihrer digitalen Entwicklung. Du verstehst ihre Herausforderungen, erkennst Chancen und bringst die richtigen Lösungen, Spezialist:innen und Menschen zusammen.\nDabei geht es uns nicht um kurzfristigen Verkauf. Wir wollen unsere Kund:innen verstehen, Vertrauen schaffen und gemeinsam Lösungen entwickeln, die einen echten Mehrwert für die öffentliche Verwaltung schaffen.\nDeine Rolle\n• Du betreust und entwickelst ein eigenes Portfolio von Gemeinden und Städten und baust langfristige, vertrauensvolle Kundenbeziehungen auf\n• Du analysierst Kundenbedürfnisse, erkennst Potenziale und entwickelst passende Vermarktungskonzepte\n• Du verstehst die strategischen und operativen Herausforderungen deiner Kund:innen und begleitest sie als Sparringspartner:in bei ihrer digitalen Entwicklung\n• Du erkennst Kundenbedürfnisse und Potenziale und entwickelst daraus konkrete Verkaufschancen für unser Lösungs- und Serviceportfolio\n• Du steuerst den gesamten Verkaufsprozess von der Bedarfsklärung und Lösungsfindung über Offerten und Verhandlungen bis zum erfolgreichen Abschluss\n• Du bringst die richtigen internen Spezialist:innen zusammen und koordinierst die Zusammenarbeit zwischen Kund:innen, Fachbereichen und Projektteams\n• Du behältst Verträge, Umsatzentwicklung, Opportunities und Kundenzufriedenheit im Blick und sorgst für eine verlässliche Betreuung\nDein Profil\n• Du hast Erfahrung im Verkauf, Account Management, in der öffentlichen Verwaltung, im IT-Umfeld oder in einer vergleichbaren kundenorientierten Funktion\n• Du verstehst die Bedürfnisse und Entscheidungswege von Gemeinden und Städten oder bringst die Motivation mit, dich rasch in dieses Umfeld einzuarbeiten\n• Du kommunizierst klar, wertschätzend und überzeugend und bewegst dich sicher auf unterschiedlichen Ansprechpartner- und Entscheidungsebenen\n• Du hast Freude daran, Beziehungen aufzubauen, Kunden zu entwickeln und Menschen für Lösungen zu gewinnen\n• Du verfügst idealerweise über ein bestehendes Netzwerk oder kennst dich gut in der Verwaltungslandschaft aus\n• Du bringst eine kaufmännische, betriebswirtschaftliche oder vergleichbare Ausbildung mit. Eine Weiterbildung in Verkauf, Betriebswirtschaft oder einem verwandten Gebiet ist von Vorteil\n• Du denkst unternehmerisch, erkennst Chancen und verfolgst diese mit Ausdauer und Verbindlichkeit\n• Du arbeitest selbstständig und strukturiert, schätzt aber genauso den Austausch und die Zusammenarbeit im Team\nDeine Benefits\n• Home-Office Möglichkeiten vorhanden\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
+        "fr": "Du kennst die Welt der öffentlichen Verwaltung – und willst sie mitgestalten?\nDann bist du bei uns richtig. Als Account Manager:in Gemeinden bist du zentrale Ansprechperson für unsere Kund:innen und begleitest sie langfristig bei ihrer digitalen Entwicklung. Du verstehst ihre Herausforderungen, erkennst Chancen und bringst die richtigen Lösungen, Spezialist:innen und Menschen zusammen.\nDabei geht es uns nicht um kurzfristigen Verkauf. Wir wollen unsere Kund:innen verstehen, Vertrauen schaffen und gemeinsam Lösungen entwickeln, die einen echten Mehrwert für die öffentliche Verwaltung schaffen.\nDeine Rolle\n• Du betreust und entwickelst ein eigenes Portfolio von Gemeinden und Städten und baust langfristige, vertrauensvolle Kundenbeziehungen auf\n• Du analysierst Kundenbedürfnisse, erkennst Potenziale und entwickelst passende Vermarktungskonzepte\n• Du verstehst die strategischen und operativen Herausforderungen deiner Kund:innen und begleitest sie als Sparringspartner:in bei ihrer digitalen Entwicklung\n• Du erkennst Kundenbedürfnisse und Potenziale und entwickelst daraus konkrete Verkaufschancen für unser Lösungs- und Serviceportfolio\n• Du steuerst den gesamten Verkaufsprozess von der Bedarfsklärung und Lösungsfindung über Offerten und Verhandlungen bis zum erfolgreichen Abschluss\n• Du bringst die richtigen internen Spezialist:innen zusammen und koordinierst die Zusammenarbeit zwischen Kund:innen, Fachbereichen und Projektteams\n• Du behältst Verträge, Umsatzentwicklung, Opportunities und Kundenzufriedenheit im Blick und sorgst für eine verlässliche Betreuung\nDein Profil\n• Du hast Erfahrung im Verkauf, Account Management, in der öffentlichen Verwaltung, im IT-Umfeld oder in einer vergleichbaren kundenorientierten Funktion\n• Du verstehst die Bedürfnisse und Entscheidungswege von Gemeinden und Städten oder bringst die Motivation mit, dich rasch in dieses Umfeld einzuarbeiten\n• Du kommunizierst klar, wertschätzend und überzeugend und bewegst dich sicher auf unterschiedlichen Ansprechpartner- und Entscheidungsebenen\n• Du hast Freude daran, Beziehungen aufzubauen, Kunden zu entwickeln und Menschen für Lösungen zu gewinnen\n• Du verfügst idealerweise über ein bestehendes Netzwerk oder kennst dich gut in der Verwaltungslandschaft aus\n• Du bringst eine kaufmännische, betriebswirtschaftliche oder vergleichbare Ausbildung mit. Eine Weiterbildung in Verkauf, Betriebswirtschaft oder einem verwandten Gebiet ist von Vorteil\n• Du denkst unternehmerisch, erkennst Chancen und verfolgst diese mit Ausdauer und Verbindlichkeit\n• Du arbeitest selbstständig und strukturiert, schätzt aber genauso den Austausch und die Zusammenarbeit im Team\nDeine Benefits\n• Home-Office Möglichkeiten vorhanden\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken."
+      },
+      "location": "St. Gallen",
+      "canton": "SG",
+      "url": "https://www.abraxas.ch/de/karriere/offene-stellen/account-managerin-gemeinden-80-100-4025",
+      "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-21T10:08:43.648Z",
+      "needsRetranslation": true,
+      "addressLocality": "St. Gallen",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9000",
+      "streetAddress": "St. Leonhard-Strasse 80",
+      "category": "IT / Sviluppo software",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "IT / Informatica per la pubblica amministrazione",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://apply.refline.ch/215876/2563/index.html?lang=de&cid=1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "externalId": "215876-2563",
+      "pensumMin": 80,
+      "pensumMax": 100,
+      "pensum": "80 - 100%",
+      "salaryMin": 92000,
+      "salaryMax": 156500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 92000,
+          "maxValue": 156500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-27T10:08:43.648Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-28T20:17:55.911Z"
     },
     {
       "id": "abraxas-6b297bc1dde5",
@@ -1636,7 +1712,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-bereichscontrollerin-80-100-9325",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:37:25.051Z",
+      "crawledAt": "2026-12-21T10:08:43.306Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1690,7 +1766,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T21:37:25.051Z",
+      "validThrough": "2027-03-19T10:08:43.306Z",
       "validThroughSource": "last-observed-window"
     }
   ]
