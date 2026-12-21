@@ -255,7 +255,8 @@ test('GA4 November wire responses preserve seven metrics including empty forum a
   assert.deepEqual(actual, { status: 'ok', timezone: 'Europe/Zurich', value: expected });
   const explicit = await measureNovemberGa4(() => {
     const reports = valid();
-    reports[6] = { metadata: gaMetadata, rows: [], rowCount: 0, metricHeaders: gaHeaders };
+    reports[6] = { metadata: gaMetadata, rows: [], rowCount: 0, metricHeaders: gaHeaders,
+      totals: [], minimums: [], maximums: [], dimensionHeaders: [] };
     return reports;
   });
   assert.deepEqual(explicit.value, expected);
@@ -276,6 +277,13 @@ test('GA4 empty reports fail closed on bad shapes, foreign headers, quality flag
     [3, { metadata: { ...gaMetadata, samplingMetadatas: [{ samplesReadCount: '100', samplingSpaceSize: '1000' }] } }],
     [0, { metadata: gaMetadata, metricHeaders: gaHeaders }],
     [4, { ...gaRows(3), rows: [{ metricValues: [{ value: '3' }, { value: '4' }] }] }],
+    ...Object.entries({
+      totals: [{ metricValues: [{ value: '9' }] }],
+      minimums: [{ metricValues: [{ value: '2' }] }],
+      maximums: [{ metricValues: [{ value: '11' }] }],
+      dimensionHeaders: [{ name: 'country' }],
+    }).flatMap(([key, populated]) => [null, {}, populated].map(value =>
+      [3, { metadata: gaMetadata, rowCount: 0, [key]: value }])),
   ];
   for (const [index, invalid] of cases) {
     const outcome = await measureNovemberGa4(() => {

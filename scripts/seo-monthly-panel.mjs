@@ -123,7 +123,9 @@ async function readGa4(window, now, { auth, gaFetch }) {
       (metricHeaders[0].type === undefined || metricHeaders[0].type === 'TYPE_INTEGER');
     // GA4 may omit rowCount, rows and metricHeaders for a valid empty filtered report.
     const empty = (rows === undefined || (Array.isArray(rows) && rows.length === 0)) &&
-      (rowCount === undefined || rowCount === 0);
+      (rowCount === undefined || rowCount === 0) &&
+      ['totals', 'minimums', 'maximums', 'dimensionHeaders'].every(key =>
+        !Object.hasOwn(report, key) || (Array.isArray(report[key]) && report[key].length === 0));
     if (index > 0 && empty && metadata?.timeZone === GA4_REPORT_TIMEZONE &&
         (metricHeaders === undefined || hasSessionHeader)) return 0;
     const values = rows?.[0]?.metricValues;
