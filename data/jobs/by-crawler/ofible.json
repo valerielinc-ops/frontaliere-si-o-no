@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ofible",
-  "assembledAt": "2026-12-20T11:09:23.268Z",
-  "runId": "179775762529962627",
+  "assembledAt": "2026-12-21T21:20:19.322Z",
+  "runId": "179788682629964780",
   "jobs": [
     {
       "id": "ofible-d51a2ac1b66f8451",
@@ -38,11 +38,17 @@
       "applyUrl": "https://www.ofible.ch/wp-content/uploads/2026/08/Informatico-sistemista-microsoft.pdf",
       "source": "ofible-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:09:24.051Z",
+      "crawledAt": "2026-12-21T21:19:17.899Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:09:24.051Z",
+      "validThrough": "2027-03-20T21:19:17.899Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "sistemista-microsoft-ofible-locarno"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T09:09:24.051Z",
       "category": "tech",
       "experienceLevel": "mid",
       "salaryMin": 51500,
@@ -64,13 +70,7 @@
       "addressLocality": "Locarno",
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:09:24.051Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "sistemista-microsoft-ofible-locarno"
-        ]
-      }
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ofible-e02015c02bf17e02",
@@ -107,11 +107,23 @@
       "applyUrl": "https://www.ofible.ch/wp-content/uploads/2026/12/meccatronico-IF-ccif2026-siti-e-linkedin-2.pdf",
       "source": "ofible-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:09:14.031Z",
+      "crawledAt": "2026-12-21T21:19:07.825Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:09:14.031Z",
+      "validThrough": "2027-03-20T21:19:07.825Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno"
+        ],
+        "de": [
+          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno"
+        ],
+        "fr": [
+          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T09:09:14.031Z",
       "category": "engineering",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -132,19 +144,7 @@
       "addressLocality": "Locarno",
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:09:14.031Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno"
-        ],
-        "de": [
-          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno"
-        ],
-        "fr": [
-          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno"
-        ]
-      }
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ofible-2b0c7e6ebcb4ff8f",
@@ -181,11 +181,26 @@
       "applyUrl": "https://www.ofible.ch/wp-content/uploads/2026/12/ing.-meccanico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofible-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:09:04.073Z",
+      "crawledAt": "2026-12-21T21:18:57.930Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:09:04.073Z",
+      "validThrough": "2027-03-20T21:18:57.930Z",
+      "previousSlugs": [
+        "ingegnere-meccanico-ofible-locarno"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "ingegnere-meccanico-ofible-locarno"
+        ],
+        "de": [
+          "ingegnere-meccanico-ofible-locarno"
+        ],
+        "fr": [
+          "ingegnere-meccanico-ofible-locarno"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T09:09:04.073Z",
       "category": "engineering",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -206,22 +221,7 @@
       "addressLocality": "Locarno",
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:09:04.073Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "ingegnere-meccanico-ofible-locarno"
-        ],
-        "de": [
-          "ingegnere-meccanico-ofible-locarno"
-        ],
-        "fr": [
-          "ingegnere-meccanico-ofible-locarno"
-        ]
-      },
-      "previousSlugs": [
-        "ingegnere-meccanico-ofible-locarno"
-      ]
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ofible-7bffd0553d6ab8a5",
@@ -258,11 +258,26 @@
       "applyUrl": "https://www.ofible.ch/wp-content/uploads/2026/12/ing.-elettrotecnico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofible-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T09:08:54.247Z",
+      "crawledAt": "2026-12-21T21:18:48.917Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:08:54.247Z",
+      "validThrough": "2027-03-20T21:18:48.917Z",
+      "previousSlugs": [
+        "ingegnere-elettrotecnico-ofible-locarno"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "ingegnere-elettrotecnico-ofible-locarno"
+        ],
+        "de": [
+          "ingegnere-elettrotecnico-ofible-locarno"
+        ],
+        "fr": [
+          "ingegnere-elettrotecnico-ofible-locarno"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T09:08:54.247Z",
       "category": "engineering",
       "experienceLevel": "mid",
       "salaryMin": 58000,
@@ -284,22 +299,7 @@
       "addressLocality": "Locarno",
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:08:54.247Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "ingegnere-elettrotecnico-ofible-locarno"
-        ],
-        "de": [
-          "ingegnere-elettrotecnico-ofible-locarno"
-        ],
-        "fr": [
-          "ingegnere-elettrotecnico-ofible-locarno"
-        ]
-      },
-      "previousSlugs": [
-        "ingegnere-elettrotecnico-ofible-locarno"
-      ]
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

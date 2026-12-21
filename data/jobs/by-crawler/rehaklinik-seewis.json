@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rehaklinik-seewis",
-  "assembledAt": "2026-12-20T22:05:51.780Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T21:16:02.612Z",
+  "runId": "179788682629964780",
   "jobs": [
     {
       "id": "rehaklinik-seewis-3893d44b24a8",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "psichiatria-psicosomatica-del-medico-senior-a-60-100-kurhaus-seewis-im-prattigau",
         "en": "senior-physician-psychiatry-psychosomatics-a-60-100-kurhaus-seewis-im-prattigau",
-        "de": "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau",
+        "de": "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik",
         "fr": "medecin-principal-psychiatrie-psychosomatique-a-60-100-kurhaus-seewis-im-prattigau"
       },
       "company": "Kurhaus",
@@ -34,7 +34,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2087506-oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:05:44.835Z",
+      "crawledAt": "2026-12-21T21:15:56.809Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -56,7 +56,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
+          "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau"
         ],
         "it": [
           "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
@@ -69,7 +69,8 @@
         ]
       },
       "previousSlugs": [
-        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
+        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik",
+        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau"
       ],
       "firstSeenAt": "2026-10-11T09:42:52.847Z",
       "salaryMin": 110500,
@@ -86,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:05:44.835Z",
+      "validThrough": "2027-01-20T21:15:56.809Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -95,7 +96,7 @@
       "slugByLocale": {
         "it": "psicologo-psicologo-a-80-100-kurhaus-seewis-im-prattigau-e4d225b469",
         "en": "psychologist-psychologist-a-80-100-kurhaus-seewis-im-prattigau",
-        "de": "psychologe-psychologin-a-60-100-kurhaus-seewis-im-prattigau",
+        "de": "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch",
         "fr": "psychologue-psychologue-a-80-100-kurhaus-seewis-im-prattigau"
       },
       "company": "Kurhaus",
@@ -120,7 +121,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:05:44.828Z",
+      "crawledAt": "2026-12-21T21:15:56.806Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -143,7 +144,7 @@
       "previousSlugsByLocale": {
         "de": [
           "psychologe-psychologin-a-80-100-seewis-im-prattigau-rehaklinik-seewis-ch",
-          "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch"
+          "psychologe-psychologin-a-60-100-kurhaus-seewis-im-prattigau"
         ],
         "it": [
           "psychologe-psychologin-a-80-100-seewis-im-prattigau-rehaklinik-seewis-ch",
@@ -154,7 +155,8 @@
       "previousSlugs": [
         "psychologe-psychologin-a-80-100-seewis-im-prattigau-rehaklinik-seewis-ch",
         "psicologo-psicologo-a-80-100-kurhaus-seewis-im-prattigau",
-        "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch"
+        "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch",
+        "psychologe-psychologin-a-60-100-kurhaus-seewis-im-prattigau"
       ],
       "firstSeenAt": "2026-10-11T09:42:52.841Z",
       "salaryMin": 81500,
@@ -171,7 +173,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:05:44.828Z",
+      "validThrough": "2027-02-10T21:15:56.806Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -180,7 +182,7 @@
       "slugByLocale": {
         "it": "psicoterapeuta-a-50-kurhaus-dussnang",
         "en": "psychotherapist-a-50-kurhaus-dussnang",
-        "de": "psychotherapeutin-a-50-kurhaus-dussnang",
+        "de": "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
         "fr": "psychotherapeute-a-50-kurhaus-dussnang"
       },
       "company": "Kurhaus",
@@ -205,7 +207,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592033-psychotherapeutin-a-50?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:05:44.787Z",
+      "crawledAt": "2026-12-21T21:15:56.782Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -227,7 +229,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch"
+          "psychotherapeutin-a-50-kurhaus-dussnang"
         ],
         "it": [
           "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
@@ -259,7 +261,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:05:44.787Z",
+      "validThrough": "2027-03-18T21:15:56.782Z",
       "validThroughSource": "last-observed-window"
     }
   ]
