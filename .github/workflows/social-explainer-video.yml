@@ -36,6 +36,12 @@ on:
     - cron: '5 10 * * *'  # recovery pass, same command, idempotent
   workflow_dispatch:
     inputs:
+      dry_search_mode:
+        description: 'Search discovery override for a manual dry run'
+        required: false
+        default: 'remote-config'
+        type: choice
+        options: ['remote-config', 'on']
       only:
         description: 'Comma list of contents to build: article, job, border. Empty = the day''s plan.'
         required: false
@@ -174,6 +180,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y ffmpeg
           ffmpeg -version | head -n 1
+
+      - name: Select search discovery for this dry run
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && github.event_name == 'workflow_dispatch' && inputs.dry_search_mode != 'remote-config'
+        env:
+          DRY_SEARCH_MODE: ${{ inputs.dry_search_mode }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != 'workflow_dispatch' || -n "$LOOP_CLOCK" || "$DISPATCH_DRY_RUN" != 'true' || "$SOCIAL_EXPLAINER_LIVE" != 'false' || "$DRY_SEARCH_MODE" != 'on' ]]; then
+            echo '::error::Search override requires a manual dispatch with dry_run=true.'
+            exit 1
+          fi
+          printf '%s\n' 'SOCIAL_EXPLAINER_SEARCH_MODE=on' >> "$GITHUB_ENV"
 
       # ── Article scripts: the project's text router, Codex Luna first ──────
       - uses: ./.github/actions/setup-omniroute

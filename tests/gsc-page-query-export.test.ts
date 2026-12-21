@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { aggregatePerformance, exportPage, comparePageWindows, monitoringWindows, TOP50_BASELINE } from '../scripts/gsc-page-query-export.mjs';
+import { aggregatePerformance, topSearchQuery, exportPage, comparePageWindows, monitoringWindows, TOP50_BASELINE } from '../scripts/gsc-page-query-export.mjs';
 
 const day = (date: Date) => date.toISOString().slice(0, 10);
 const daysAgo = (days: number) => new Date(Date.now() - days * 86400000);
@@ -71,4 +71,18 @@ describe('GSC snippet monitoring', () => {
     expect(monitoringWindows(deployed.toISOString(), new Date(deployed.getTime() + 33 * 86400000)).status).toBe('ready');
     expect(monitoringWindows(null).status).toBe('awaiting-deployment');
   });
+});
+
+it('selects the top aggregated query for the exact canonical page in a 28-day window', async () => {
+  const fetchImpl = vi.fn(async (_endpoint: string, _request: RequestInit) =>
+    Response.json({ rows: [{ keys: [' bonus bici '], clicks: 24 }] }));
+  expect(await topSearchQuery('/articoli-frontaliere/bonus', { token: 'stub', fetchImpl })).toBe('bonus bici');
+  const request = JSON.parse(String(fetchImpl.mock.calls[0][1].body));
+  expect(request).toMatchObject({
+    dataState: 'final', dimensions: ['query'], aggregationType: 'byPage', rowLimit: 1,
+    dimensionFilterGroups: [{ filters: [{ dimension: 'page', operator: 'equals',
+      expression: 'https://frontaliereticino.ch/articoli-frontaliere/bonus/' }] }],
+  });
+  expect((Date.parse(request.endDate) - Date.parse(request.startDate)) / 86400000).toBe(27);
+  expect(await topSearchQuery('/articoli-frontaliere/bonus/', { token: 'stub', fetchImpl: async () => Response.json({}) })).toBeNull();
 });

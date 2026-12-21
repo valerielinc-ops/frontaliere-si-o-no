@@ -215,6 +215,29 @@ describe('composizione: copione → HTML + piano', () => {
     expect(c.html).toContain('class="card on" id="c0" data-type="hook"');
   });
 
+  it('mostra al fotogramma zero il titolo con keyword e preserva gli ingressi legacy', () => {
+    const script = normalizeScript(example('article-vecchio-o-nuovo'));
+    const legacy = composeExplainer(script, fakeAligned(script));
+    const enriched = { ...script, searchKeyword: script.scenes[0].show.title };
+    const rendered = composeExplainer(enriched, fakeAligned(enriched));
+    const beats = rendered.plan.scenes[0].beats;
+    expect(rendered.html).toContain('class="card on" id="c0" data-type="hook"');
+    expect(beats.titleIn).toBe(0);
+    expect(beats.words.length).toBeGreaterThan(0);
+    expect(beats.words.every((t: number) => t === 0)).toBe(true);
+    expect(legacy.plan.scenes[0].beats.words.every((t: number) => t > 0)).toBe(true);
+
+    const runtime = readFileSync(new URL('assets/runtime.js', KIT), 'utf8');
+    const hook = runtime.slice(runtime.indexOf('B.hook = function'), runtime.indexOf('// onda sul titolo completo'));
+    const hidden: number[] = [];
+    const env = { B: {}, qa: () => [1], st: (word: number, vars: any) => { if (vars.opacity === 0) hidden.push(word); }, ft: () => {} };
+    vm.runInNewContext(`${hook}};`, env);
+    (env.B as any).hook(rendered.plan.scenes[0]);
+    expect(hidden).toEqual([]);
+    (env.B as any).hook(legacy.plan.scenes[0]);
+    expect(hidden).toEqual([1]);
+  });
+
   it('è deterministica: stesso input, stessi byte', () => {
     const s = normalizeScript(example('job-classifica-15-dicembre'));
     const al = fakeAligned(s);

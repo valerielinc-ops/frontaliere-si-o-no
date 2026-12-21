@@ -208,7 +208,7 @@ function winnerSentence(item, day) {
  *   `items` are describeJob() results, best first (rank 1). 3 to 5 items.
  * @returns {{ script: object, factsSheet: string, allowedNumbers: number[] }}
  */
-export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YESTERDAY }) {
+export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YESTERDAY, discovery = false }) {
   if (!Array.isArray(items) || items.length < 3) throw new Error('un video di classifica ha bisogno di almeno 3 offerte');
   const n = Math.min(5, items.length);
   const ranked = items.slice(0, n);
@@ -220,6 +220,13 @@ export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YES
   const hook = salary
     ? pick(SALARY_HOOKS, day, 'job-hook-salary')({ n, k: salary.thousands })
     : pick(PLAIN_HOOKS, day, 'job-hook')({ n, when });
+  const searchKeyword = salary
+    ? `Quale lavoro paga fino a ${salary.thousands} mila franchi?`
+    : `Quali offerte di lavoro sono più viste ${when.long}?`;
+  if (discovery) {
+    hook.title = searchKeyword;
+    hook.say = `${searchKeyword} Ecco la classifica delle offerte.`;
+  }
   const scenes = [{
     type: 'hook',
     say: hook.say,
@@ -283,7 +290,13 @@ export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YES
       rows: podium.map((item, i) => ({ badge: String(i + 1), text: capitalizeFirst(firstWords(item.role, 4)) })),
     },
   });
-  const outro = pick(OUTROS, day, 'job-outro');
+  if (discovery) {
+    const follow = scenes.find((scene) => scene.type === 'follow');
+    follow.say = 'Salvalo e segui il profilo per le nuove offerte di lavoro.';
+  }
+  const outro = discovery
+    ? { question: 'Mandalo a chi cerca lavoro', say: 'Mandalo a chi cerca lavoro. Trovi le offerte sul sito.' }
+    : pick(OUTROS, day, 'job-outro');
   scenes.push({ type: 'outro', say: outro.say, show: { question: outro.question, cta: 'Tutte le offerte: link in bio' } });
 
   // The base script is short on purpose (every video must fit in a story). When the picks have very short roles it can
@@ -318,6 +331,7 @@ export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YES
       sourceLabel: 'frontaliereticino.ch · offerte di lavoro',
     }),
     scenes: scenes.map((scene) => ({ ...scene, say: speakable(scene.say) })),
+    ...(discovery ? { searchKeyword, searchKeywordSource: 'domanda', hookFamily: 'classifica', hashtags: ['#frontalieri', '#ticino', '#offertedilavoro'] } : {}),
     summary: `Le ${n} offerte di lavoro più viste ${when.long}${salary ? `, una con stipendio fino a ${salary.thousands} mila franchi l'anno` : ''}.`,
   };
   return {
