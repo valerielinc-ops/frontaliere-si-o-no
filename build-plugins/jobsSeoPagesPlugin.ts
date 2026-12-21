@@ -14581,7 +14581,9 @@ ${staticAnalyticsHtml}
    ? [...scopedOwners].map(([archive, routes]) => ({ archive, routes }))
    : [{ archive: redirectClaim, routes: [] as Array<{ locale: string; path: string }> }];
   for (const { archive, routes } of candidates) {
-   if (!archive?.id || (routes.length === 0 && !expiredArchiveOwners.matches(archive, oldSlug))) continue;
+   // A unique redirect claim supplies history, even if the offensive source
+   // leaf lost its locality. The clean destination still needs full proof.
+   if (!archive || !hasRecordedJobIdentity(archive)) continue;
   for (const locale of localeList) {
    const sourceRoutes = routes.filter((route) => route.locale === locale);
    if (routes.length > 0 && sourceRoutes.length !== 1) continue;
@@ -14611,7 +14613,11 @@ ${staticAnalyticsHtml}
  const recordOffensiveAliasTarget = (path: string, slug: string, archive: ExpiredArchiveRecordWithIdentity | undefined): void => {
   const fullPath = withSlash(path);
   const awaiting = offensiveAliasesAwaitingTarget.get(fullPath);
-  if (!awaiting || !archive || !expiredArchiveOwners.matches(archive, slug) || demandRouteSlug(fullPath) !== slug) return;
+  if (!awaiting || !archive || demandRouteSlug(fullPath) !== slug) return;
+  const ownsTarget = expiredArchiveOwners.hasRouteClaim(fullPath)
+   ? expiredArchiveOwners.matchesRoute(archive, fullPath)
+   : expiredArchiveOwners.matches(archive, slug);
+  if (!ownsTarget) return;
   for (const alias of awaiting) expiredOffensiveAliases.set(alias, fullPath);
  };
  setExpiredOffensiveAliases(expiredOffensiveAliases, verifiedExpiredTermPaths);
@@ -16087,11 +16093,18 @@ ${staticAnalyticsHtml}
    continue;
   }
   if (sweepTask.pathScoped) continue;
-  if (!trackedPath && !verifiedExpiredArchiveRoute(expiredRouteOwner, slug, locale)) continue;
+  if (trackedPath && demandRouteSlug(trackedPath) !== slug) continue;
+  if (!verifiedExpiredArchiveRoute(expiredRouteOwner, slug, locale)) continue;
   const routeCanton = resolveArchiveRouteCanton(expiredRouteOwner, locale, slug, trackedPath);
-  if (routeCanton && (!trackedPath || demandRouteSlug(trackedPath) === slug)) {
+  if (routeCanton) {
    routeAwarePaths[locale] = buildCanonicalJobDetailPath(locale, routeCanton, slug);
+   continue;
   }
+  // A stale registry section is not evidence against a verified archive's
+  // canonical route. Resolve that route separately rather than emitting the
+  // archive payload under the stale section.
+  const canonical = resolveExpiredRouteForEmission(expiredRouteOwner, locale, slug);
+  if (canonical.kind === 'resolved') routeAwarePaths[locale] = canonical.path;
  }
  if (restoredArchiveSlugs.has(slug)) {
   for (const locale of localeList) {

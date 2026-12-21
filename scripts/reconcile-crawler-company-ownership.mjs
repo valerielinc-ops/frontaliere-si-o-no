@@ -389,7 +389,7 @@ export function mergeRetiredCrawlerJobs(canonicalJobs, retiredJobs, canonicalKey
     const survivor = identity ? byIdentity.get(identity) : null;
     if (survivor) {
       try {
-        slugsTransferred += transferSlugHistory(survivor, retired);
+        slugsTransferred += transferSlugHistory(survivor, retired, undefined, { preserveActivePaths: true });
         collapsed += 1;
       } catch (error) {
         if (!isDistinctRouteOwnershipRefusal(error) && !isUnresolvedRouteOwnershipRefusal(error)) throw error;
@@ -436,7 +436,7 @@ export function transferOverlappingJobs(sourceJobs, targetJobs, predicate = () =
       continue;
     }
     try {
-      slugsTransferred += transferSlugHistory(target, source);
+      slugsTransferred += transferSlugHistory(target, source, undefined, { preserveActivePaths: true });
       moved += 1;
     } catch (error) {
       if (!isDistinctRouteOwnershipRefusal(error) && !isUnresolvedRouteOwnershipRefusal(error)) throw error;
@@ -465,7 +465,7 @@ export function transferOwnedJobs(sourceJobs, targetJobs, targetKey, predicate) 
     const target = identity ? byIdentity.get(identity) : null;
     if (target) {
       try {
-        slugsTransferred += transferSlugHistory(target, source);
+        slugsTransferred += transferSlugHistory(target, source, undefined, { preserveActivePaths: true });
       } catch (error) {
         if (!isDistinctRouteOwnershipRefusal(error) && !isUnresolvedRouteOwnershipRefusal(error)) throw error;
         kept.push(source);

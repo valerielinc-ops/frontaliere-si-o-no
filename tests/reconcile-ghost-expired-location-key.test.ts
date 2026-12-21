@@ -24,6 +24,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
         title: 'Verkäufer:in Food',
         company: 'Coop Genossenschaft',
         location: 'Bätterkinden, Bern',
+        canton: 'BE',
         slug: 'verkaeufer-in-food-baetterkinden',
         slugByLocale: { de: 'verkaeufer-in-food-baetterkinden' },
       },
@@ -33,6 +34,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
         title: 'Verkäufer:in Food',
         company: 'Coop Genossenschaft',
         location: 'Thun, Bern',
+        canton: 'BE',
         slug: 'verkaeufer-in-food-thun-old',
         slugByLocale: { de: 'verkaeufer-in-food-thun-old' },
       },
@@ -52,6 +54,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
         title: 'Verkäufer:in Food',
         company: 'Coop Genossenschaft',
         location: 'Bätterkinden, Bern',
+        canton: 'BE',
         slug: 'verkaeufer-in-food-baetterkinden-new',
         slugByLocale: {
           de: 'verkaeufer-in-food-baetterkinden-new',
@@ -64,6 +67,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
         title: 'Verkäufer:in Food',
         company: 'Coop Genossenschaft',
         location: 'Bätterkinden, Bern',
+        canton: 'BE',
         slug: 'verkaeufer-in-food-baetterkinden-old',
         slugByLocale: {
           de: 'verkaeufer-in-food-baetterkinden-old',
@@ -85,6 +89,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics Switzerland',
       location: 'Zürich',
+      canton: 'ZH',
     };
     const activeJobs = [
       {
@@ -119,6 +124,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics Switzerland',
       location: 'Zürich',
+      canton: 'ZH',
     };
     const activeJobs = [
       {
@@ -150,6 +156,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics Switzerland',
       location: 'Zürich',
+      canton: 'ZH',
     };
     const postingUrl = 'https://careers.example.test/jobs/store-manager/one';
     const activeJobs = [
@@ -181,6 +188,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics Switzerland',
       location: 'Zürich',
+      canton: 'ZH',
     };
     const postingUrl = 'https://careers.example.test/jobs/store-manager/one';
     const sharedRoute = 'store-manager-zurich-transferred';
@@ -210,12 +218,14 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
         title: 'Store Manager',
         company: 'Rituals Cosmetics',
         location: 'Zürich',
+        canton: 'ZH',
         slugByLocale: { de: 'store-manager-zurich' },
       },
       {
         title: 'Different title',
         company: 'Different company',
         location: 'Lugano',
+        canton: 'TI',
         slugByLocale: { de: 'foreign-owner-slug' },
       },
     ];
@@ -223,6 +233,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics',
       location: 'Zürich',
+      canton: 'ZH',
       slugByLocale: { de: 'foreign-owner-slug' },
     }];
 
@@ -239,6 +250,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics',
       location: 'Zürich',
+      canton: 'ZH',
       slugByLocale: { de: {}, fr: 'active-slug' },
     }];
     const expiredJobs = [{
@@ -246,6 +258,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics',
       location: 'Zürich',
+      canton: 'ZH',
       slugByLocale: { de: {}, fr: 'expired-slug' },
     }];
 
@@ -260,6 +273,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics Switzerland',
       location: 'Zürich',
+      canton: 'ZH',
       slug: 'collision',
       slugByLocale: { it: 'collision' },
     }];
@@ -269,6 +283,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
         title: 'Store Manager',
         company: 'Rituals Cosmetics Switzerland',
         location: 'Zürich',
+        canton: 'ZH',
         slug: 'collision',
         slugByLocale: { it: 'collision' },
       },
@@ -277,6 +292,7 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
         title: 'Store Manager',
         company: 'Rituals Cosmetics Switzerland',
         location: 'Zürich',
+        canton: 'ZH',
         slug: 'collision',
         slugByLocale: { it: 'different-slug' },
       },
@@ -293,12 +309,14 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics Switzerland',
       location: 'Zürich',
+      canton: 'ZH',
       slug: 'store-manager-zurich',
     }];
     const expiredJobs = [{
       title: 'Store Manager',
       company: 'Rituals Cosmetics Switzerland',
       location: 'Zürich',
+      canton: 'ZH',
       slug: 'store-manager-zurich',
     }];
 
@@ -313,11 +331,13 @@ describe('reconcileGhostExpired — title+company+location match key', () => {
       title: 'Store Manager',
       company: 'Rituals Cosmetics Switzerland',
       location: 'Zürich',
+      canton: 'ZH',
     }];
     const expiredJobs = [{
       title: 'Store Manager',
       company: 'Rituals Cosmetics Switzerland',
       location: 'Zürich',
+      canton: 'ZH',
       description: 'legacy record',
     }];
 

@@ -1716,6 +1716,7 @@ export function transferSlugHistory(
     skipSelfCanonical = false,
     preserveAllExpiredRoutes = false,
     allowDistinctRouteOwnership = false,
+    preserveActivePaths = false,
   } = {},
 ) {
   validateSlugHistoryShape(survivor, 'survivor');
@@ -1727,6 +1728,18 @@ export function transferSlugHistory(
       const error = new Error(`${source}: ${label} has unresolved route canton ownership: ${unresolved
         .map((claim) => `${claim.locale}:${claim.slug}`).join(', ')}`);
       error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+      throw error;
+    }
+  }
+  if (preserveActivePaths) {
+    // A former Italian master may have a legacy-TI mirror that a simple
+    // alias on the current active posting cannot emit. Refuse before any
+    // history or journal mutation when the survivor cannot represent a URL.
+    for (const claim of jobDetailOwnershipRouteClaimsFor(removed, { expired: false })) {
+      const target = jobDetailOwnershipPathsFor(claim.locale, claim.slug, survivor, { expired: false });
+      if (claim.resolved && target?.paths.includes(claim.path)) continue;
+      const error = new Error(`${source}: active route ${claim.routeKey} cannot move to the survivor`);
+      error.code = DISTINCT_ROUTE_OWNERSHIP_CODE;
       throw error;
     }
   }
