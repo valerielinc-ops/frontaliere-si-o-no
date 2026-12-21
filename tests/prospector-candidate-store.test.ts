@@ -11,6 +11,7 @@ import {
   MAX_REJECTED_TOMBSTONES,
   isSynthesisRetryDue,
   isTraceRetryDue,
+  traceQueueReason,
   pruneTerminal,
   reopenRejectedCandidate,
   requeuePromotedCandidate,
@@ -1813,4 +1814,17 @@ describe('prospector candidate store — retryable synthesis failures', () => {
     });
     expect(isSynthesisRetryDue(store.candidates[key])).toBe(true);
   });
+});
+
+
+it('classifies the TRACE queue consistently with retry eligibility', () => {
+  const now = Date.parse('2026-12-21T12:00:00Z');
+  const rows = [
+    {},
+    { traceAttempts: 1 },
+    { traceAttempts: 1, traceRetryAt: '2026-12-22T12:00:00Z' },
+    { traceAttempts: 4, reason: 'dominio non risolto' },
+    { traceAttempts: 4, reason: 'dominio non risolto', emailDomainHints: ['acme.test'] },
+  ];
+  expect(rows.map((row) => traceQueueReason(row, now))).toEqual(['maiTentato', 'inCoda', 'cooldown', 'esaurito', 'inCoda']);
 });
