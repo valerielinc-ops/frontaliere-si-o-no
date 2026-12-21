@@ -125,8 +125,10 @@ export function mergePublicTikTokCounters(existing, additions, nowMs) {
 
 export function publicTikTokWeeklyPanel({ counters = [], studio = [], ledger = [], asOf = new Date() }) {
   const nowMs = asOf.getTime();
+  const visibleCounters = counters.filter((row) => Date.parse(row.snapshotAt) <= nowMs);
+  const visibleStudio = studio.filter((row) => Date.parse(row.snapshotAt) <= nowMs);
   const known = new Map();
-  for (const row of [...studio, ...counters]) {
+  for (const row of [...visibleStudio, ...visibleCounters]) {
     const age = nowMs - Date.parse(row.publishedAt);
     if (age >= 48 * HOUR && age < 14 * 24 * HOUR) known.set(row.videoId, row.publishedAt);
   }
@@ -140,13 +142,13 @@ export function publicTikTokWeeklyPanel({ counters = [], studio = [], ledger = [
     ledgerById.set(id, row);
   }
   const search = new Map();
-  for (const row of studio) {
+  for (const row of visibleStudio) {
     if (publicCounterWindow(row.publishedAt, row.snapshotAt) !== 48
       || !Object.hasOwn(row.trafficBasisPoints ?? {}, 'search')) continue;
     if (!search.has(row.videoId) || row.snapshotAt < search.get(row.videoId).snapshotAt) search.set(row.videoId, row);
   }
   const groups = new Map();
-  const samples = counters.filter((row) => row.windowHours === 48 && known.has(row.videoId));
+  const samples = visibleCounters.filter((row) => row.windowHours === 48 && known.has(row.videoId));
   const ages = samples.map((row) => (Date.parse(row.snapshotAt) - Date.parse(row.publishedAt)) / HOUR);
   for (const row of samples) {
     const publication = conflictingIds.has(row.videoId) ? null : ledgerById.get(row.videoId);

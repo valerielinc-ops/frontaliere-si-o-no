@@ -77,6 +77,13 @@ describe('TikTok public counters', () => {
     }] });
   });
 
+  it('does not count rows observed after the requested historical report date', () => {
+    const counters = [{ videoId: id, publishedAt, snapshotAt, windowHours: 48, metrics: { views: 100 }, censored: [] }];
+    const studio = [{ videoId: id, publishedAt, snapshotAt }];
+    const panel = publicTikTokWeeklyPanel({ counters, studio, asOf: new Date('2026-12-17T01:00:00.000Z') });
+    expect(panel).toMatchObject({ eligible: 0, measuredViews: 0, observedAgeHours: null });
+  });
+
   it('does not read even the public source if a scheduled run is disabled', async () => {
     const fetchImpl = vi.fn();
     expect(await runPublicTikTokCounters({ dryRun: false, env: {}, fetchImpl, now })).toEqual({ status: 'off' });
