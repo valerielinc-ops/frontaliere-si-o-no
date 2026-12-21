@@ -200,11 +200,14 @@ export function resolveOrganizationUrn(job) {
 
 export function resolveMemberJobGeography(job) {
   const address = job?.jobLocation?.address;
-  const country = String(address?.addressCountry || '').trim();
+  const country = firstAddressValue(address?.addressCountry, job?.addressCountry, job?.country);
+  const declaredRegion = firstAddressValue(address?.addressRegion, job?.addressRegion, job?.canton);
+  const reportedCanton = normalizeMemberRegion(declaredRegion.replace(/^canton\s+/i, ''));
   const foreign = country && !isSwissCountry(country);
-  const canton = foreign ? '' : normalizeMemberRegion(job?.canton || address?.addressRegion);
-  const rawLocality = String(address?.addressLocality || job?.location || '').trim();
-  const locality = foreign ? withoutSwissRegions(rawLocality) : rawLocality;
+  const canton = foreign ? '' : reportedCanton;
+  const explicitLocality = firstAddressValue(address?.addressLocality, job?.addressLocality);
+  const displayLocation = firstAddressValue(job?.location);
+  const locality = explicitLocality || (foreign ? withoutSwissDisplaySuffix(displayLocation, reportedCanton) : displayLocation);
   const cantonName = CANTON_NAME_BY_CODE[canton];
   if (!cantonName || [...mentionedCantons(locality)].some(region => regionSupports(region, canton))) {
     return { location: locality, canton, country };
@@ -293,8 +296,9 @@ export function buildMemberCommentary(opts = {}) {
   const country = String(opts.country || '').trim();
   const foreign = kind === 'job' && country && !isSwissCountry(country);
   const rawLocation = String(opts.location || '').trim();
-  const location = foreign ? withoutSwissRegions(rawLocation) : rawLocation;
-  const canton = foreign ? '' : normalizeMemberRegion(opts.canton);
+  const reportedCanton = normalizeMemberRegion(opts.canton);
+  const location = foreign ? withoutSwissDisplaySuffix(rawLocation, reportedCanton) : rawLocation;
+  const canton = foreign ? '' : reportedCanton;
   const company = String(opts.company || '').trim();
   const companyMention = formatCompanyMention(company, opts.organizationUrn);
   const cantonName = Object.hasOwn(CANTON_NAME_BY_CODE, canton) ? CANTON_NAME_BY_CODE[canton] : '';
@@ -472,11 +476,24 @@ function regionSupports(proven, claimed) {
   return proven === claimed || resolveCantonGroup(proven) === claimed;
 }
 
-function withoutSwissRegions(location) {
-  return location.split(',')
-    .map(part => part.trim())
-    .filter(part => part && !normalizeMemberRegion(part.replace(/^canton\s+/i, '')) && !isSwissCountry(part))
-    .join(', ');
+function firstAddressValue(...values) {
+  return values.map(value => typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '')
+    .find(Boolean) || '';
+}
+
+// Preserve the locality. A Swiss name as a standalone token can also be the
+// name of a foreign municipality (e.g. Uri, Italy).
+function withoutSwissDisplaySuffix(location, reportedCanton) {
+  let display = location;
+  for (;;) {
+    const [, head, trailing = '', parenthetical = ''] = /^(.*?)(?:,\s*([^,()]+)|\s*\(([^()]+)\))$/.exec(display) || [];
+    if (!head?.trim()) return display;
+    const marker = (trailing || parenthetical).trim();
+    const explicitCanton = /^canton\s+/i.test(marker);
+    const region = normalizeMemberRegion(marker.replace(/^canton\s+/i, ''));
+    if (!isSwissCountry(marker) && !(region && (explicitCanton || region === reportedCanton))) return display;
+    display = head.trim();
+  }
 }
 
 function mentionedCantons(text) {

@@ -720,6 +720,42 @@ describe('member commentary — daily rotation, no views, search keywords', () =
     }
   });
 
+  it('uses the flat address from the assembled job dataset before the display label', () => {
+    const cases = [
+      [{ addressCountry: 'IT', addressLocality: 'Varese', location: 'Varese (TI)', canton: 'TI' },
+        { country: 'IT', location: 'Varese', canton: '' }],
+      [{ addressCountry: 'CH', addressLocality: 'Lugano' },
+        { country: 'CH', location: 'Lugano', canton: '' }],
+      [{ addressCountry: 'IT', addressLocality: 'Uri' },
+        { country: 'IT', location: 'Uri', canton: '' }],
+      [{ country: 'CH', addressRegion: 'ZH', addressLocality: 'Winterthur', location: 'Display precedente' },
+        { country: 'CH', location: 'Winterthur, Canton Zurigo', canton: 'ZH' }],
+      [{ addressCountry: 'CH', addressLocality: 'Lugano', canton: 'TI',
+        jobLocation: { address: { addressCountry: 'IT', addressLocality: 'Varese' } } },
+        { country: 'IT', location: 'Varese', canton: '' }],
+    ];
+    for (const [record, expected] of cases) {
+      const geo = resolveMemberJobGeography(record);
+      expect(geo).toEqual(expected);
+      const text = buildMemberCommentary({ ...geo, kind: 'job', title: 'Tecnico', url: JOB_FIXTURE.url });
+      expect(text.split('\n')[0]).toContain(expected.location);
+      expect(text.replaceAll(JOB_FIXTURE.url, '')).not.toMatch(/Ticino/i);
+      expect(text).toContain(JOB_FIXTURE.url);
+      if (expected.country === 'CH') expect(text).toMatch(/lavoro in Svizzera/i);
+      else expect(text).not.toMatch(/lavoro in Svizzera/i);
+    }
+  });
+
+  it('only drops explicit or confirmed Swiss suffixes from a foreign display location', () => {
+    const geography = (location: string, canton?: string) =>
+      resolveMemberJobGeography({ addressCountry: 'IT', location, canton });
+    expect(geography('Varese (TI)', 'TI').location).toBe('Varese');
+    expect(geography('Varese, CantON Ticino').location).toBe('Varese');
+    expect(geography('Varese, Ticino').location).toBe('Varese, Ticino');
+    expect(geography('Uri').location).toBe('Uri');
+    expect(geography('Uri, Sardegna').location).toBe('Uri, Sardegna');
+  });
+
   it('missing company or location never blocks the post', () => {
     const text = buildMemberCommentary({
       kind: 'job',
