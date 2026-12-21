@@ -67,7 +67,7 @@ test('pilot has two dated slots in each ISO week and respects the ISO year bound
 test('replays all twelve with private atomic records and preserves both input drafts', async t => {
   const input = await sandbox(t);
   const originals = await Promise.all(fixtures.slice(0, 2).map(slot => readFile(join(input.imports, slot.existing))));
-  assert.deepEqual(await runSlots(input), { ready: 10, imported: 2, recovered: 0, pending: 0 });
+  assert.deepEqual(await runSlots(input), { ready: 10, imported: 2, recovered: 0, pending: 0, integrityFailures: [] });
   assert.equal((await lstat(input.directory)).mode & 0o777, 0o700);
   assert.equal((await readdir(input.directory)).length, 12);
   for (const [i, slot] of fixtures.entries()) {
@@ -88,7 +88,7 @@ test('replays all twelve with private atomic records and preserves both input dr
     }
   }
   assert.deepEqual(await runSlots({ ...input, fetchImpl: assert.fail, generate: assert.fail }),
-    { ready: 0, imported: 0, recovered: 12, pending: 0 });
+    { ready: 0, imported: 0, recovered: 12, pending: 0, integrityFailures: [] });
 });
 
 test('keeps missing evidence, invalid CTA and failed commits recoverable without duplicating earlier slots', async t => {
@@ -102,20 +102,20 @@ test('keeps missing evidence, invalid CTA and failed commits recoverable without
   await writeFile(dossierFile, JSON.stringify(dossier(firstNew, { sources: [] })));
   await writeFile(repos, JSON.stringify(dossier(secondNew, { cta: 'https://invalid.example/fixture/' })));
   assert.deepEqual(await runSlots({ ...opts, fetchImpl: assert.fail, generate: assert.fail }),
-    { ready: 0, imported: 2, recovered: 0, pending: 2 });
+    { ready: 0, imported: 2, recovered: 0, pending: 2, integrityFailures: [] });
   const fresh = { verifiedOn: timestamp.toISOString().slice(0, 10), url: source, title: 'Fonte fixture', version: 'v1' };
   await writeFile(dossierFile, JSON.stringify(dossier(firstNew, { sources: [fresh] })));
   await writeFile(repos, JSON.stringify(dossier(secondNew, { sources: [fresh] })));
   const brokenCanonical = () => new Response('<html><head></head></html>', { headers: { 'content-type': 'text/html' } });
   assert.deepEqual(await runSlots({ ...opts, fetchImpl: async url => url === cta ? brokenCanonical() : new Response('fixture'), generate: assert.fail }),
-    { ready: 0, imported: 0, recovered: 2, pending: 2 });
+    { ready: 0, imported: 0, recovered: 2, pending: 2, integrityFailures: [] });
   const busy = Object.assign(new Error('Fixture guard busy'), { code: 75 });
   await assert.rejects(runSlots({ ...opts, generate: async () => { throw busy; } }), { code: 75 });
   assert.equal((await readdir(input.directory)).length, 2);
   await writeFile(join(input.directory, firstNew.id + '.json.fixture.tmp'), 'interrupted before link', { mode: 0o600 });
-  assert.deepEqual(await runSlots(opts), { ready: 2, imported: 0, recovered: 2, pending: 0 });
+  assert.deepEqual(await runSlots(opts), { ready: 2, imported: 0, recovered: 2, pending: 0, integrityFailures: [] });
   assert.deepEqual(await runSlots({ ...opts, fetchImpl: assert.fail, generate: assert.fail }),
-    { ready: 0, imported: 0, recovered: 4, pending: 0 });
+    { ready: 0, imported: 0, recovered: 4, pending: 0, integrityFailures: [] });
 });
 
 test('review and replay attest the original bytes and recover after restoring them', async t => {
@@ -124,7 +124,7 @@ test('review and replay attest the original bytes and recover after restoring th
   const opts = { ...input, now: new Date(generated.plannedAt) };
   const fresh = { verifiedOn: '2027-01-11', url: source, title: 'Fonte fixture', version: 'v1' };
   await writeFile(join(input.dossiers, generated.promptId + '.json'), JSON.stringify(dossier(generated, { sources: [fresh] })));
-  assert.deepEqual(await runSlots(opts), { ready: 1, imported: 2, recovered: 0, pending: 0 });
+  assert.deepEqual(await runSlots(opts), { ready: 1, imported: 2, recovered: 0, pending: 0, integrityFailures: [] });
 
   const original = join(input.imports, first.existing);
   const originalBytes = await readFile(original);
@@ -134,7 +134,7 @@ test('review and replay attest the original bytes and recover after restoring th
   const importedReview = { ...opts, id: first.id, verdict: 'approved' };
   const mismatch = { code: 'draft_attestation_mismatch' };
   await writeFile(original, 'Sostituzione della bozza A con B');
-  await assert.rejects(runSlots(opts), mismatch);
+  assert.deepEqual((await runSlots(opts)).integrityFailures, [first.id]);
   await assert.rejects(recordReview(importedReview), mismatch);
   await writeFile(original, originalBytes);
   await chmod(original, 0o644);
@@ -143,7 +143,7 @@ test('review and replay attest the original bytes and recover after restoring th
   assert.deepEqual(await readdir(input.directory), before);
   await chmod(original, 0o600);
   assert.deepEqual(await runSlots({ ...opts, fetchImpl: assert.fail, generate: assert.fail }),
-    { ready: 0, imported: 0, recovered: 3, pending: 0 });
+    { ready: 0, imported: 0, recovered: 3, pending: 0, integrityFailures: [] });
   await recordReview(importedReview);
 
   const generatedPath = join(input.directory, generated.id + '.json');
@@ -153,7 +153,7 @@ test('review and replay attest the original bytes and recover after restoring th
   const generatedReview = { ...opts, id: generated.id, verdict: 'approved' };
   await writeFile(generatedPath, JSON.stringify(changedDraft));
   await assert.rejects(recordReview(generatedReview), mismatch);
-  await assert.rejects(runSlots(opts), mismatch);
+  assert.deepEqual((await runSlots(opts)).integrityFailures, [generated.id]);
   await writeFile(generatedPath, generatedBytes);
   await recordReview(generatedReview);
 
@@ -165,6 +165,58 @@ test('review and replay attest the original bytes and recover after restoring th
   const reviewed = JSON.parse(await readFile(join(input.directory, names.find(name => name.startsWith(generated.id)))));
   assert.equal(reviewed.sha256, createHash('sha256').update(JSON.stringify(generatedRecord.draft)).digest('hex'));
   assert.equal(reviewed.recordSha256, createHash('sha256').update(generatedBytes).digest('hex'));
+});
+
+test('an altered or missing P06 leaves its ledger intact while later slots complete', async t => {
+  const input = await sandbox(t);
+  const first = fixtures[0];
+  const last = fixtures.at(-1);
+  const original = join(input.imports, first.existing);
+  const bytes = await readFile(original);
+  await runSlots({ ...input, now: new Date(first.plannedAt) });
+  const path = join(input.directory, first.id + '.json');
+  const ledger = await readFile(path);
+  await writeFile(original, 'Originale alterato');
+  const busy = Object.assign(new Error('Fixture guard busy'), { code: 75 });
+  await assert.rejects(runSlots({ ...input, generate: async () => { throw busy; } }), { code: 75 });
+  assert.deepEqual(await runSlots(input),
+    { ready: 10, imported: 0, recovered: 1, pending: 0, integrityFailures: [first.id] });
+  const final = JSON.parse(await readFile(join(input.directory, last.id + '.json')));
+  assert.equal(final.slot.promptId, 'P15');
+  await rm(original);
+  assert.deepEqual(await runSlots({ ...input, generate: assert.fail }),
+    { ready: 0, imported: 0, recovered: 11, pending: 0, integrityFailures: [first.id] });
+  assert.deepEqual(await readFile(path), ledger);
+  await writeFile(original, bytes, { mode: 0o600 });
+  assert.deepEqual(await runSlots({ ...input, generate: assert.fail }),
+    { ready: 0, imported: 0, recovered: 12, pending: 0, integrityFailures: [] });
+});
+
+test('P13 accepts both exact primary-source hosts and rejects lookalikes without fetching them', async t => {
+  const input = await sandbox(t);
+  const slot = fixtures.find(item => item.promptId === 'P13');
+  const path = join(input.dossiers, 'P13.json');
+  const tariff = 'https://arcobaleno.ch/fixture';
+  const rate = 'https://www.ecb.europa.eu/fixture';
+  const requested = [];
+  const reference = url => ({ url, title: 'Fonte fixture', verifiedOn: '2027-02-01', version: 'v1' });
+  const opts = { ...input, fetchImpl: async (url, options) => {
+    requested.push(url);
+    if ([tariff, rate].includes(url)) {
+      assert.equal(options.redirect, 'manual');
+      return new Response('fonte fixture');
+    }
+    return webFixture(url, options);
+  }, generate: slot => slot.promptId === 'P13'
+    ? { ...draftFixture(slot), sourceUrls: [tariff, rate] }
+    : draftFixture(slot) };
+  for (const url of ['https://www.arcobaleno.ch/', 'https://arcobaleno.ch.example.com/', 'https://ecb.europa.eu/', 'https://www.ecb.europa.eu.example.com/']) {
+    await writeFile(path, JSON.stringify(dossier(slot, { sources: [reference(url)] })));
+    assert.equal((await runSlots(opts)).pending, 1);
+    assert.ok(!requested.includes(url));
+  }
+  await writeFile(path, JSON.stringify(dossier(slot, { sources: [reference(tariff), reference(rate)] })));
+  assert.deepEqual(await runSlots(opts), { ready: 1, imported: 0, recovered: 11, pending: 0, integrityFailures: [] });
 });
 
 test('launcher contends under a host lock and exits 75 without a network call', async t => {

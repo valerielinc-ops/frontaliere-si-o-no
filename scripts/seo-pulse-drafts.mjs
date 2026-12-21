@@ -82,10 +82,11 @@ async function writeRecord(path, record) {
   }
 }
 
-function publicUrl(value, suffixes) {
+function publicUrl(value, suffixes, exactHosts = []) {
   const url = new URL(value);
   if (url.protocol !== 'https:' || url.port || url.username || url.password || url.hash ||
-      !suffixes.some(host => url.hostname === host || url.hostname.endsWith('.' + host))) throw new Error('Invalid URL');
+      !(exactHosts.includes(url.hostname) ||
+        suffixes.some(host => url.hostname === host || url.hostname.endsWith('.' + host)))) throw new Error('Invalid URL');
   return url;
 }
 
@@ -102,13 +103,14 @@ function checkedDossier(data, slot, today) {
   }
   const cta = publicUrl(data.cta, [site]);
   if (cta.hostname !== site || cta.search || !cta.pathname.endsWith('/') || cta.pathname === '/') throw new Error('Invalid CTA');
+  const exactHosts = slot.promptId === 'P13' ? ['arcobaleno.ch', 'www.ecb.europa.eu'] : [];
   const sources = data.sources.map(({ url, title, verifiedOn, version }) => {
     if (typeof title !== 'string' || !title.trim() || title.length > 180 ||
         typeof version !== 'string' || !version.trim() || version.length > 180 ||
         !dateOnly(verifiedOn) || verifiedOn > today || Date.parse(today) - Date.parse(verifiedOn) > 31 * dayMs) {
       throw new Error('Incomplete source');
     }
-    return { url: publicUrl(url, institutional).href, title, verifiedOn, version };
+    return { url: publicUrl(url, institutional, exactHosts).href, title, verifiedOn, version };
   });
   if (new Set(sources.map(source => source.url)).size !== sources.length) throw new Error('Duplicate source');
   return { evidence: data.evidence, sources, cta: cta.href };
@@ -204,7 +206,7 @@ export async function recordReview({ directory, imports, id, verdict, now }) {
 
 export async function runSlots({ directory, imports, dossiers, now, fetchImpl, generate }) {
   await privateDirectory(directory);
-  const counts = { ready: 0, imported: 0, recovered: 0, pending: 0 };
+  const counts = { ready: 0, imported: 0, recovered: 0, pending: 0, integrityFailures: [] };
   for (const slot of pilotSlots().filter(entry => Date.parse(entry.plannedAt) <= now.getTime())) {
     const path = join(directory, slot.id + '.json');
     try {
@@ -213,7 +215,10 @@ export async function runSlots({ directory, imports, dossiers, now, fetchImpl, g
       counts.recovered += 1;
       continue;
     } catch (error) {
-      if (error.code !== 'ENOENT') throw error;
+      if (error.code !== 'ENOENT') {
+        counts.integrityFailures.push(slot.id);
+        continue;
+      }
     }
     try {
       const record = { slot, status: 'ready_for_review', readyAt: now.toISOString() };
@@ -293,7 +298,8 @@ async function main() {
     generate: (slot, dossier) => generateDraft(values.workspace, values.directory, slot, dossier),
   });
   process.stdout.write(JSON.stringify(counts) + '\n');
-  if (counts.pending) process.exitCode = 2;
+  if (counts.integrityFailures.length) process.exitCode = 3;
+  else if (counts.pending) process.exitCode = 2;
 }
 
 if (isInvokedDirectly(import.meta.url)) {
