@@ -134,7 +134,7 @@ import { differentiateH1FromTitle, osmEmbedSrc, CTA_PRIMARY_CLASS } from './shar
 import { normalizeEventPeople, withoutAddressPeople } from '../scripts/lib/event-metadata.mjs';
 import { isDescriptionSupportedByEventFacts } from '../scripts/lib/event-description-policy.mjs';
 import { normalizeSchemaOrgDateTime, normalizeSchemaOrgItemAvailability } from '../scripts/lib/schema-org-values.mjs';
-import { assignEventImageAsset } from '../packages/articles/engine/shared/eventImageLibrary.mjs';
+import { assignEventImageAsset, prepareEventImageLibrary } from '../packages/articles/engine/shared/eventImageLibrary.mjs';
 import { facebookEventOgJpegKey } from '../scripts/lib/facebook-event-og-image.mjs';
 import { hasCompleteGoogleEventData } from '../packages/articles/engine/shared/googleEventDataQuality.mjs';
 import { generatedImageAssetIdFromPath, LICENSED_PHOTO_PROVIDERS } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
@@ -415,8 +415,9 @@ function renderLicensedEventImageCredit(event: SiteEvent, locale: Locale): strin
 /** Materialize the shared assignment for both fresh and pre-library snapshots. */
 export function materializeEventImageLibrary(events: SiteEvent[], registry = loadEventImageLibraryForBuild()): SiteEvent[] {
   const assetsById = new Map(registry.assets.map((asset) => [asset.assetId, asset]));
+  const library = prepareEventImageLibrary(registry);
   return events.map((event) => {
-    const assigned = assignEventImageAsset(event, registry, {
+    const assigned = assignEventImageAsset(event, library, {
       sourceImageAllowed: hasLicensedSourceEventImage,
     }) as SiteEvent;
     const asset = assigned.imageAssetId ? assetsById.get(assigned.imageAssetId) : undefined;
@@ -1620,15 +1621,23 @@ export function pathFor(locale: Locale, canton: string, comune?: string): string
   return `${base}/${segment}/`;
 }
 
+/** Building an `Intl.DateTimeFormat` costs far more than formatting with it. */
+const HUMAN_DATE_FORMATTERS = new Map<Locale, Intl.DateTimeFormat>();
+
 function humanDate(iso: string, locale: Locale): string {
   const d = new Date(`${iso}T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return iso;
-  return new Intl.DateTimeFormat(INTL_LANG[locale], {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    timeZone: 'UTC',
-  }).format(d);
+  let formatter = HUMAN_DATE_FORMATTERS.get(locale);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(INTL_LANG[locale], {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      timeZone: 'UTC',
+    });
+    HUMAN_DATE_FORMATTERS.set(locale, formatter);
+  }
+  return formatter.format(d);
 }
 
 function dateAtUtcNoon(iso: string): Date | null {
