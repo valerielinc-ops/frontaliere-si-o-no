@@ -143,6 +143,26 @@ function removeSupersededGenerations(locale, current) {
   }
 }
 
+/**
+ * Does the Worker serve pages from the published manifest? Only a clear answer
+ * (404, or a manifest without active sections) allows replacing it with an
+ * inactive one; a failed read counts as active.
+ */
+export async function liveManifestIsActive(entry, fetchImpl = fetch) {
+  try {
+    const response = await fetchImpl(new URL(entry.cdnKey, CDN_BASE), {
+      headers: { 'User-Agent': 'frontaliere-expired-job-edge-publish/1.0' },
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (response.status === 404) return false;
+    if (!response.ok) return true;
+    const live = await response.json();
+    return !Array.isArray(live?.activeSections) || live.activeSections.length > 0;
+  } catch {
+    return true;
+  }
+}
+
 function purgeManifestCache(entry) {
   const url = new URL(entry.cdnKey, CDN_BASE).toString();
   const result = spawnSync(process.execPath, [
@@ -167,23 +187,31 @@ export async function publishExpiredJobEdgeDataset({ distDir = path.resolve('dis
   }
   const plan = createExpiredJobEdgeUploadPlan({ distDir, manifest });
   const manifestEntry = plan[plan.length - 1];
-  if (manifest.shardIds.length > 0) {
-    try {
+  if (manifest.activeSections.length === 0 && await liveManifestIsActive(manifestEntry)) {
+    // Every page is static again in this build, but the shards still miss the
+    // ones the edge serves. Keep the live dataset: the Worker stops asking it as
+    // soon as the static pages arrive.
+    console.warn(`::warning::[expired-job-edge-publish] ${buildLocale}: this build serves no section from the edge; the live dataset stays until the static pages are published`);
+    fs.rmSync(localeDir, { recursive: true, force: true });
+    return { locale: buildLocale, pageCount: 0, shardCount: 0 };
+  }
+  try {
+    if (manifest.shardIds.length > 0) {
       uploadGeneration(
         path.join(localeDir, manifest.generation),
         `${EXPIRED_JOB_EDGE_DATASET_PREFIX}/${manifest.locale}/${manifest.generation}`,
       );
-    } catch (error) {
-      // With no active section every page is still static: the dataset is only a
-      // rehearsal and must not stop a deploy. The live manifest stays as it is.
-      if (manifest.activeSections.length > 0) throw error;
-      console.warn(`::warning::[expired-job-edge-publish] ${buildLocale}: ${error.message}; no section is active, deploy continues`);
-      fs.rmSync(localeDir, { recursive: true, force: true });
-      return { locale: buildLocale, pageCount: 0, shardCount: 0 };
     }
+    uploadFile(manifestEntry);
+    purgeManifestCache(manifestEntry);
+  } catch (error) {
+    // With no active section every page is still static: the dataset is only a
+    // rehearsal and must not stop a deploy.
+    if (manifest.activeSections.length > 0) throw error;
+    console.warn(`::warning::[expired-job-edge-publish] ${buildLocale}: ${error.message}; no section is active, deploy continues`);
+    fs.rmSync(localeDir, { recursive: true, force: true });
+    return { locale: buildLocale, pageCount: 0, shardCount: 0 };
   }
-  uploadFile(manifestEntry);
-  purgeManifestCache(manifestEntry);
   removeSupersededGenerations(buildLocale, manifest.generation);
   console.log(`[expired-job-edge-publish] ${buildLocale}: ${manifest.pageCount} page records in ${manifest.shardIds.length} shards; manifest published last`);
   fs.rmSync(localeDir, { recursive: true, force: true });

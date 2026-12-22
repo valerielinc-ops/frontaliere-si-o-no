@@ -51,12 +51,13 @@ export function expiredJobEdgeShardId(value) {
 }
 
 /**
- * RC sections are a comma-separated, exact-match allowlist. An absent or
+ * RC sections are an exact-match allowlist separated by commas (or semicolons,
+ * because the build experiment uses the comma between variables). An absent or
  * malformed value is off, which is the safe build and Worker default.
  */
 export function parseExpiredJobEdgeSections(value) {
   if (typeof value !== 'string' || !value.trim()) return [];
-  return [...new Set(value.split(',').map((part) => part.trim().toLowerCase()).filter((part) => /^[a-z][a-z0-9-]*$/.test(part)))];
+  return [...new Set(value.split(/[,;]/).map((part) => part.trim().toLowerCase()).filter((part) => /^[a-z][a-z0-9-]*$/.test(part)))];
 }
 
 export function isExpiredJobEdgeManifestUsable(manifest, locale) {

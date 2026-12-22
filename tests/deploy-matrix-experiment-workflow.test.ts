@@ -29,6 +29,7 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
       'BUILD_PROFILE',
       'BUILD_STOP_AFTER',
       'CPU_PROFILE',
+      'EXPIRED_JOB_EDGE_SECTIONS',
       'FAST_BUILD',
       'INCREMENTAL_MANIFEST',
       'INCREMENTAL_MANIFEST_VERIFY',

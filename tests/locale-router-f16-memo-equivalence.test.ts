@@ -326,3 +326,23 @@ describe('F16 phase 2 recovery', () => {
     }
   });
 });
+
+describe('registry alias to an expired job served by the edge dataset', () => {
+  const ALIAS_PATH = '/en/find-jobs-zurich/edge-alias-engineer/';
+  const location = (observed: { headers: string[][] }) => observed.headers.find(([name]) => name === 'location')?.[1];
+
+  it('redirects to the page although the shard has no file for it', async () => {
+    const session = openSession(live, { manifest: 'active' });
+    sessions.push(session);
+    const { observed } = await session.send(ALIAS_PATH);
+    expect(observed.status).toBe(301);
+    expect(location(observed)).toBe('/en/find-jobs-zurich/soft-landing-engineer/');
+  });
+
+  it('does not redirect there while the section is not served from the edge', async () => {
+    const session = openSession(live, { manifest: 'inactive' });
+    sessions.push(session);
+    const { observed } = await session.send(ALIAS_PATH);
+    expect(location(observed)).not.toBe('/en/find-jobs-zurich/soft-landing-engineer/');
+  });
+});

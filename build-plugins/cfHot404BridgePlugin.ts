@@ -50,6 +50,8 @@ import {
 } from './shared/incrementalManifest.mjs';
 import searchClusterMapFile from '../data/search-cluster-301-map.json';
 import { hasClaimedOrReservedPath } from './sharedWriteRegistry';
+import { isEdgeServedPath } from './shared/edgeServedPaths';
+import { jobsSeoPagesFlushed, shouldAwaitJobsSeoPagesFlushed } from './shared/buildSignals';
 import { expiredRouteLedgerKey } from './shared/expiredArchiveRoute';
 import { resolveCantonFromSection, type CantonLocale } from './shared/cantonSection';
 import { getExpiredOffensiveAliases } from './shared/buildSignals';
@@ -133,6 +135,9 @@ function buildCfHot404BridgePlugin(rootDir: string, options: CfHot404BridgeOptio
       order: 'post',
       sequential: true,
       handler: async () => {
+      // The paths served from the edge dataset are known only when the jobs plugin
+      // is done; a bridge written before that would hide the archived job.
+      if (shouldAwaitJobsSeoPagesFlushed()) await jobsSeoPagesFlushed;
       const distDir = path.resolve(rootDir, 'dist');
       if (!fs.existsSync(distDir)) return;
       // This emitter runs after jobsSeoPagesPlugin and relatedSearchClustersPlugin
@@ -384,7 +389,8 @@ function buildCfHot404BridgePlugin(rootDir: string, options: CfHot404BridgeOptio
         const outDir = safeTargets.directoryPath;
         // Gap-fill only: a richer page already here (active job / enriched
         // soft-landing / jobOrphan or hub bridge) must win.
-        if (hasClaimedOrReservedPath(safeTargets.indexPath)
+        if (isEdgeServedPath(from)
+          || hasClaimedOrReservedPath(safeTargets.indexPath)
           || Boolean(safeTargets.flatPath && hasClaimedOrReservedPath(safeTargets.flatPath))
           || fs.existsSync(path.join(outDir, 'index.html'))) { skippedExisting++; continue; }
 

@@ -42,6 +42,7 @@ describe('expired job edge dataset contracts', () => {
 
   it('parses section rollout values as a safe exact-match allowlist', () => {
     expect(parseExpiredJobEdgeSections('zurigo, BERNA, zurigo, bad/value, ,')).toEqual(['zurigo', 'berna']);
+    expect(parseExpiredJobEdgeSections('zurigo;berna')).toEqual(['zurigo', 'berna']);
     expect(parseExpiredJobEdgeSections(undefined as unknown as string)).toEqual([]);
   });
 

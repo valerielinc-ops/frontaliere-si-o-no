@@ -1895,6 +1895,13 @@ async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId
       if (state === 'live') { availability = 'live'; break; }
       if (state === 'unavailable') availability = 'unavailable';
     }
+    // An expired job served from the edge dataset has no file on the shard.
+    if (availability === 'missing') {
+      const target = new URL(canonical, url.origin);
+      const edge = await lookupExpiredJobEdgePage(new Request(target, { method: 'HEAD' }), target, route);
+      if (edge.kind === 'hit') availability = 'live';
+      if (edge.kind === 'unavailable') availability = 'unavailable';
+    }
     if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'job-canon-target', probe);
     if (availability !== 'live') return null;
     destinationVerified = true;

@@ -37,6 +37,8 @@ const JOB_CANON_MAP = {
   'numeric-engineer': { en: '/en/find-jobs-zurich' },
   // Registry alias: the slug segment differs in this locale.
   'alias-engineer': { alias: { en: '/en/find-jobs-zurich/alias-target-engineer/' } },
+  // Registry alias to an expired job that only the edge dataset still serves.
+  'edge-alias-engineer': { alias: { en: '/en/find-jobs-zurich/soft-landing-engineer/' } },
 };
 
 const EXPIRED_PAGE_PATH = '/en/find-jobs-zurich/soft-landing-engineer/';

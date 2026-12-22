@@ -1,5 +1,11 @@
 const DAY_MS = 86_400_000;
-export const EXPIRED_JOB_EDGE_GA4_MAX_AGE_MS = 2 * DAY_MS;
+/**
+ * A selected page keeps answering 200 from the edge, so older evidence cannot
+ * lose a visit. Evidence that expires instead puts over a million pages back
+ * into one build, past the 360-minute job limit. The refresh is a daily PR;
+ * two weeks leave time to notice that it stopped.
+ */
+export const EXPIRED_JOB_EDGE_GA4_MAX_AGE_MS = 14 * DAY_MS;
 
 /** Normalize a GA4 pagePath or job URL to the site's slash-terminated path. */
 export function normalizeExpiredJobPagePath(value) {

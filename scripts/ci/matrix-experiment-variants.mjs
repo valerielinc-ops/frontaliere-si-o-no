@@ -66,6 +66,9 @@ export const ALLOWED_ENV_KEYS = Object.freeze([
   // Output-neutral expired-sweep memory comparison: 0 keeps the prior
   // retained set; 1 releases archive rows and already-covered tracking rows.
   'JOBS_SEO_PROGRESSIVE_RELEASE',
+  // Sections whose expired zero-traffic pages leave dist for the edge dataset,
+  // separated by semicolons. Measures the rollout before Remote Config turns it on.
+  'EXPIRED_JOB_EDGE_SECTIONS',
 ]);
 
 const ALLOWED_ENV_KEY_SET = new Set(ALLOWED_ENV_KEYS);

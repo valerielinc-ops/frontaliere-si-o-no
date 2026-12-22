@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createExpiredJobEdgeDatasetWriter } from '../scripts/lib/expired-job-edge-dataset-writer.mjs';
-import { createExpiredJobEdgeUploadPlan, supersededExpiredJobEdgeGenerations } from '../scripts/publish-expired-job-edge-dataset.mjs';
+import { createExpiredJobEdgeUploadPlan, liveManifestIsActive, supersededExpiredJobEdgeGenerations } from '../scripts/publish-expired-job-edge-dataset.mjs';
 
 const TEMPLATE = [
   '__FT_EDGE_TITLE__',
@@ -56,10 +56,13 @@ describe('expired job edge R2 publisher plan', () => {
     expect(plugin).toContain('requestedSections: expiredJobEdgeRequestedSections');
     expect(plugin).toContain('expiredJobEdgeStaticSkipPaths.add(canonicalPath)');
 
-    const staticSkipCheck = plugin.indexOf('Expired-job edge rollout cannot remove a path already claimed by another page:', staticSkip);
+    // A page that already holds the path wins over the edge copy: it must not stop the build.
+    expect(plugin).not.toContain('Expired-job edge rollout cannot remove a path already claimed by another page:');
     const finalManifestCheck = plugin.indexOf('Expired-job edge path was emitted statically after suppression:');
-    expect(plugin.slice(staticSkip, staticSkipCheck)).toContain('pathWasEmitted(targets.indexPath)');
-    expect(plugin.slice(finalManifestCheck - 300, finalManifestCheck)).toContain('pathWasEmitted(targets.indexPath)');
+    expect(plugin.slice(finalManifestCheck - 500, finalManifestCheck)).toContain('pathWasEmitted(targets.indexPath)');
+    // A path owned by another page is never recorded, so the dataset holds no page the Worker can never serve.
+    const freePathCheck = plugin.lastIndexOf("!writeSoftLandingPage(relPath.slice(1), '', false, locale, true)", edgeRecord);
+    expect(freePathCheck).toBeGreaterThan(plugin.lastIndexOf('if (expiredJobEdgeSelected || expiredJobEdgeRequestedSections.length > 0) {', edgeRecord));
     expect(plugin).toContain('const pathWasEmitted = (filePath: string): boolean => pathWasClaimed(filePath) || fs.existsSync(filePath);');
   });
 
@@ -98,19 +101,21 @@ describe('expired job edge R2 publisher plan', () => {
     expect(supersededExpiredJobEdgeGenerations(listed, 'local-9-1')).toEqual([]);
   });
 
-  it('stops the deploy on a failed shard upload only when a section is active', () => {
+  it('stops the deploy on a failed upload only when a section is active', () => {
     const script = fileURLToPath(new URL('../scripts/publish-expired-job-edge-dataset.mjs', import.meta.url));
-    const publish = (requestedSections: string[]) => {
+    // The script asks the CDN for the live manifest: answer 404 without the network.
+    const offlineCdn = 'data:text/javascript,globalThis.fetch=async()=>new Response(null,{status:404})';
+    const publish = (requestedSections: string[], withPage = true) => {
       const distDir = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-job-edge-upload-fails-'));
       tempDirs.push(distDir);
       const writer = createExpiredJobEdgeDatasetWriter({
         distDir: path.join(distDir, 'dist'), locale: 'it', generation: 'run-1-1', template: TEMPLATE,
         coverage: { complete: true }, requestedSections,
       });
-      writer.addPage('/cerca-lavoro-zurigo/expired-engineer/', 'zurigo', { title: 'Ingegnere' });
+      if (withPage) writer.addPage('/cerca-lavoro-zurigo/expired-engineer/', 'zurigo', { title: 'Ingegnere' });
       writer.finish();
       // No R2 credentials: the directory upload exits 1 before any network call.
-      const result = spawnSync(process.execPath, [script], {
+      const result = spawnSync(process.execPath, ['--import', offlineCdn, script], {
         cwd: distDir, encoding: 'utf8', env: { PATH: process.env.PATH, BUILD_LOCALE: 'it' },
       });
       return { ...result, localDatasetLeft: fs.existsSync(path.join(distDir, 'dist/edge/expired-jobs/v1/it')) };
@@ -119,9 +124,23 @@ describe('expired job edge R2 publisher plan', () => {
     expect(inactive.status).toBe(0);
     expect(inactive.stderr).toContain('no section is active, deploy continues');
     expect(inactive.localDatasetLeft).toBe(false);
+    const manifestOnly = publish([], false);
+    expect(manifestOnly.status).toBe(0);
+    expect(manifestOnly.stderr).toContain('no section is active, deploy continues');
     const active = publish(['zurigo']);
     expect(active.status).toBe(1);
     expect(active.stderr).toContain('R2 upload failed');
+  });
+
+  it('treats the live manifest as inactive only on a clear answer', async () => {
+    const entry = { cdnKey: '/edge/expired-jobs/v1/it/manifest.json' };
+    const answer = (status: number, body: unknown) => async () => new Response(JSON.stringify(body), { status });
+    expect(await liveManifestIsActive(entry, answer(404, {}))).toBe(false);
+    expect(await liveManifestIsActive(entry, answer(200, { activeSections: [] }))).toBe(false);
+    expect(await liveManifestIsActive(entry, answer(200, { activeSections: ['zurigo'] }))).toBe(true);
+    expect(await liveManifestIsActive(entry, answer(200, {}))).toBe(true);
+    expect(await liveManifestIsActive(entry, answer(503, {}))).toBe(true);
+    expect(await liveManifestIsActive(entry, async () => { throw new Error('offline'); })).toBe(true);
   });
 
   it('refuses to purge anything that is not a dataset generation', () => {
