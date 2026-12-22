@@ -48,6 +48,7 @@ import {
   GATE_DEFAULTS,
 } from './lib/prospector/promotion-gate.mjs';
 import { loadCoverage } from './lib/prospector/coverage.mjs';
+import { promotionSourceContext } from './lib/prospector/spec-source.mjs';
 import { ROOT, PROSPECTOR_DIR } from './lib/prospector/config.mjs';
 import { qualityContractVersionOf } from './lib/prospector/quality-contract.mjs';
 import { recordedSourceAdapterVersion } from './lib/prospector/source-adapter-version.mjs';
@@ -411,7 +412,7 @@ if (!persistReconciledPromotionState(store, reconciled, { dryRun })) process.exi
 
 const { promotable, blocked, capped } = selectForPromotion(
   byStatus(store, 'promoted'),
-  { existingKeys: coverage.keys, hostOwners: coverage.hostOwners },
+  { existingKeys: coverage.keys, hostOwners: coverage.hostOwners, ...promotionSourceContext(SPEC_DIR, coverage.keys) },
   { maxPerRun, minDistinctDays: minDays, minRuns },
 );
 
