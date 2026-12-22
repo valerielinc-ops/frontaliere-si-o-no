@@ -244,7 +244,13 @@ async function buildKindVideo({ ctx, outRoot }) {
     const kit = await deps.loadKit();
     const kitCheck = kit.validateExplainerScript?.(built.script);
     if (kitCheck && kitCheck.ok === false) {
-      return stop({ ...base, status: 'failed', reason: 'il kit video rifiuta il copione', errors: kitCheck.errors });
+      const details = (Array.isArray(kitCheck.errors) ? kitCheck.errors : []).slice(0, 5).map((error) => {
+        const match = typeof error === 'string' && /^(scenes\[\d{1,2}\]\.(?:say|show\.items\[\d{1,2}\]\.subtitle|show\.lines\[\d{1,2}\])): (caratteri di controllo non ammessi|niente markup nel testo)$/.exec(error);
+        return match ? `${match[1]}: ${match[2]}` : 'violazione del kit non classificata';
+      });
+      const reason = `il kit video rifiuta il copione: ${details.join('; ') || 'violazione del kit non classificata'}`;
+      log(`✖ ${kind}-${slotDay}: ${reason}`);
+      return stop({ ...base, status: 'failed', reason, errors: kitCheck.errors });
     }
     // the kit reads the voice provider (SOCIAL_EXPLAINER_VOICE_PROVIDER) from the SAME environment the guard checked
     video = await kit.buildExplainer(built.script, { outDir, synthesize: kit.synthesizeExplainerVoice, log, ...(deps.env ? { env: deps.env } : {}) });
