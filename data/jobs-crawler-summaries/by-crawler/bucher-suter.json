@@ -1,7 +1,7 @@
 {
   "key": "bucher-suter",
   "label": "Bucher + Suter AG",
-  "generatedAt": "2026-12-22T09:10:35.152Z",
+  "generatedAt": "2026-12-22T22:52:24.667Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -13,16 +13,17 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 8584,
-  "avgDurationMs": 8584,
+  "durationMs": 81278,
+  "avgDurationMs": 81278,
   "durationHistory": [
-    8584
+    81278
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "bucher-suter-2111639ee794",
       "slug": "senior-ai-solutions-consultant-bucher-suter-bern",
@@ -30,13 +31,13 @@
       "companyKey": "bucher-suter",
       "companyDomain": "bucher-suter.com",
       "title": "(Senior) AI Solutions Consultant",
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "location": "Bern",
       "canton": "BE",
       "url": "https://www.bucher-suter.com/jobs/ai-solutions-consultant/",
       "source": "Bucher + Suter AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:10:29.010Z",
+      "crawledAt": "2026-12-22T22:51:04.691Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -54,24 +55,23 @@
       "postedDate": "2026-12-22T07:56:47Z",
       "postingDateSource": "reported",
       "applyUrl": "https://www.bucher-suter.com/jobs/ai-solutions-consultant/",
+      "firstSeenAt": "2026-12-22T09:10:29.010Z",
       "salaryMin": 94500,
       "salaryMax": 143000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T09:10:29.010Z",
+      "validThrough": "2027-03-22T22:51:04.691Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T09:10:29.010Z",
-      "_qualityScore": 89,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 21,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
+  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
 }
