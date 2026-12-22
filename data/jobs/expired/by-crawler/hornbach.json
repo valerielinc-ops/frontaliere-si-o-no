@@ -9218,34 +9218,38 @@
     "slugByLocale": {
       "it": "legno-del-venditore-hornbach-galgenen",
       "en": "seller-in-wood-hornbach-galgenen",
-      "de": "verkaufer-in-holz-hornbach-galgenen",
+      "de": "verkaufer-in-holz-hornbach-galgenen-090996e6",
       "fr": "vendeur-en-bois-hornbach-galgenen"
     },
     "sector": "Retail / Bricolage e Giardinaggio",
     "expiredAt": "2026-09-25T14:50:19.390Z",
     "previousSlugs": [
-      "verkaufer-in-holz-hornbach-galgenen",
       "zoo-venditore-hornbach-galgenen",
       "seller-in-zoo-hornbach-galgenen",
       "verkaufer-in-zoo-hornbach-galgenen",
-      "vendeur-au-zoo-hornbach-galgenen"
+      "vendeur-au-zoo-hornbach-galgenen",
+      "verkaufer-in-holz-hornbach-galgenen"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "verkaufer-in-holz-hornbach-galgenen",
+        "verkaufer-in-holz-hornbach-galgenen-090996e6",
         "zoo-venditore-hornbach-galgenen",
         "seller-in-zoo-hornbach-galgenen",
         "verkaufer-in-zoo-hornbach-galgenen",
-        "vendeur-au-zoo-hornbach-galgenen"
+        "vendeur-au-zoo-hornbach-galgenen",
+        "verkaufer-in-holz-hornbach-galgenen"
       ],
       "en": [
-        "seller-in-zoo-hornbach-galgenen"
+        "seller-in-zoo-hornbach-galgenen",
+        "verkaufer-in-holz-hornbach-galgenen-090996e6"
       ],
       "de": [
-        "verkaufer-in-zoo-hornbach-galgenen"
+        "verkaufer-in-zoo-hornbach-galgenen",
+        "verkaufer-in-holz-hornbach-galgenen-090996e6"
       ],
       "fr": [
-        "vendeur-au-zoo-hornbach-galgenen"
+        "vendeur-au-zoo-hornbach-galgenen",
+        "verkaufer-in-holz-hornbach-galgenen-090996e6"
       ]
     },
     "postalCode": "8854",
@@ -9259,20 +9263,23 @@
     "canton": "SZ",
     "previousSlugCantonByLocale": {
       "it": {
-        "verkaufer-in-holz-hornbach-galgenen": "SZ",
         "zoo-venditore-hornbach-galgenen": "SZ",
         "seller-in-zoo-hornbach-galgenen": "SZ",
         "verkaufer-in-zoo-hornbach-galgenen": "SZ",
-        "vendeur-au-zoo-hornbach-galgenen": "SZ"
+        "vendeur-au-zoo-hornbach-galgenen": "SZ",
+        "verkaufer-in-holz-hornbach-galgenen-090996e6": "SZ"
       },
       "en": {
-        "seller-in-zoo-hornbach-galgenen": "SZ"
+        "seller-in-zoo-hornbach-galgenen": "SZ",
+        "verkaufer-in-holz-hornbach-galgenen-090996e6": "SZ"
       },
       "de": {
-        "verkaufer-in-zoo-hornbach-galgenen": "SZ"
+        "verkaufer-in-zoo-hornbach-galgenen": "SZ",
+        "verkaufer-in-holz-hornbach-galgenen-090996e6": "SZ"
       },
       "fr": {
-        "vendeur-au-zoo-hornbach-galgenen": "SZ"
+        "vendeur-au-zoo-hornbach-galgenen": "SZ",
+        "verkaufer-in-holz-hornbach-galgenen-090996e6": "SZ"
       }
     }
   },
@@ -9377,6 +9384,9 @@
       "fr": [
         "verkaufer-in-garten-hartwaren-hornbach-galgenen-38762091",
         "verkaufer-in-garten-hartwaren-hornbach-galgenen"
+      ],
+      "de": [
+        "verkaufer-in-garten-hartwaren-hornbach-galgenen-38762091"
       ]
     },
     "postalCode": "8854",
