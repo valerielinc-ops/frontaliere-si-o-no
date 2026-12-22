@@ -1,3 +1,4 @@
+import { EXCHANGE_METADATA } from '../seo/exchangeMetadata';
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
 
 const deCore: Record<string, string> = {
@@ -3441,8 +3442,8 @@ Regeln:
 
  // SEO section descriptions
  'seo.health.description': 'KVG-Krankenkassenvergleich für Grenzgänger im Kanton Tessin: Prämien, Modelle, Franchisen und Einsparungen 2026.',
- 'seo.exchange.title': "Franken in Euro wechseln: Referenzkurs und Gebühren",
- 'seo.exchange.description': "Rechnen Sie Franken mit dem datierten Referenzkurs in Euro um. Sehen Sie den Kursverlauf und schätzen Sie den Betrag mit einer Gebühr in CHF oder EUR.",
+ 'seo.exchange.title': EXCHANGE_METADATA.de.title,
+ 'seo.exchange.description': EXCHANGE_METADATA.de.description,
  'seo.traffic.description': 'Grenzverkehr Tessin-Italien live: Chiasso, Brogeda, Stabio, Ponte Tresa — Wartezeiten und Stau-Informationen.',
  'seo.pension.description': 'AHV/BVG-Rentenrechner für Grenzgänger: Berechnen Sie Ihre Schweizer Rente, INPS-Koordination und Vorsorgestrategien.',
  'seo.pillar3.description': 'Säule 3a für Grenzgänger: Steuerabzüge, Grenzen 2026, beste Anbieter und Vorsorge-Sparstrategien.',

@@ -9,6 +9,7 @@
 
 import { FISCAL_PARAMS_UPDATED_AT } from '../contentDates';
 import type { SEOMetadata } from '../seoService';
+import { EXCHANGE_METADATA } from './exchangeMetadata';
 import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from './exchangeRateMeta';
 import { authorSeoPageEntries } from './authorProfileMetadata';
 
@@ -1186,12 +1187,12 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  ]
  },
  exchange: {
- title: "Cambio franco-euro: tasso di riferimento e commissioni",
- h1: "Cambio franco-euro: tasso di riferimento e commissioni",
- description: "Converti franchi svizzeri in euro al tasso di riferimento con fonte e data. Consulta lo storico e stima il risultato con una commissione in CHF o EUR.",
+ title: EXCHANGE_METADATA.it.title,
+ h1: EXCHANGE_METADATA.it.title,
+ description: EXCHANGE_METADATA.it.description,
  keywords: "cambio franco euro, conversione chf eur, tasso di riferimento franco euro, storico chf eur, commissioni cambio valuta",
- ogTitle: "Cambio franco-euro: tasso di riferimento e commissioni",
- ogDescription: "Converti franchi svizzeri in euro al tasso di riferimento con fonte e data. Consulta lo storico e stima il risultato con una commissione in CHF o EUR.",
+ ogTitle: EXCHANGE_METADATA.it.title,
+ ogDescription: EXCHANGE_METADATA.it.description,
  canonicalPath: '/compara-servizi/cambio-franco-euro/',
  structuredData: [
  {

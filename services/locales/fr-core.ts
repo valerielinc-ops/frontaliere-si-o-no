@@ -1,3 +1,4 @@
+import { EXCHANGE_METADATA } from '../seo/exchangeMetadata';
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
 
 const frCore: Record<string, string> = {
@@ -3415,8 +3416,8 @@ Règles :
 
  // SEO section descriptions
  'seo.health.description': 'Comparez les caisses maladie LAMal pour frontaliers au Tessin : primes, modèles, franchises et économies réelles 2026.',
- 'seo.exchange.title': "Change CHF en EUR : cours de référence et frais",
- 'seo.exchange.description': "Convertissez des francs suisses en euros au cours de référence daté. Consultez l’historique et estimez le résultat avec des frais en CHF ou en EUR.",
+ 'seo.exchange.title': EXCHANGE_METADATA.fr.title,
+ 'seo.exchange.description': EXCHANGE_METADATA.fr.description,
  'seo.traffic.description': 'Trafic aux postes-frontière Tessin-Italie en direct : Chiasso, Brogeda, Stabio, Ponte Tresa et temps d\'attente.',
  'seo.pension.description': 'Simulateur retraite AVS/LPP pour frontaliers : calculez votre rente suisse, coordination INPS et stratégies de prévoyance.',
  'seo.pillar3.description': '3e pilier pour frontaliers : déductions fiscales, limites 2026, meilleurs prestataires et stratégies d\'épargne retraite.',

@@ -1,3 +1,4 @@
+import { EXCHANGE_METADATA } from '../seo/exchangeMetadata';
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
 
 const enCore: Record<string, string> = {
@@ -3438,8 +3439,8 @@ Rules:
 
  // SEO section descriptions (used for localized meta tags)
  'seo.health.description': 'Compare LAMal health insurance plans for cross-border workers in Canton Ticino: premiums, models, deductibles and real savings for 2026.',
- 'seo.exchange.title': "CHF to EUR exchange: reference rate and fees",
- 'seo.exchange.description': "Convert Swiss francs to euros at the dated reference rate. View exchange history and estimate the result with a fee in CHF or EUR.",
+ 'seo.exchange.title': EXCHANGE_METADATA.en.title,
+ 'seo.exchange.description': EXCHANGE_METADATA.en.description,
  'seo.traffic.description': 'Live border crossing traffic at Ticino-Italy checkpoints: Chiasso, Brogeda, Stabio, Ponte Tresa — wait times and congestion.',
  'seo.pension.description': 'AVS/LPP pension simulator for cross-border workers: calculate your Swiss pension, INPS coordination and retirement strategies.',
  'seo.pillar3.description': 'Pillar 3a for cross-border workers: tax deductions, 2026 limits, best providers and retirement savings strategies.',

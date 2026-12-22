@@ -1,3 +1,4 @@
+import { EXCHANGE_METADATA } from '../seo/exchangeMetadata';
 // Italian translations — core page chunk
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
 const translations: Record<string, string> = {
@@ -3527,8 +3528,8 @@ Regole:
 
  // SEO section descriptions (used for localized meta tags)
  'seo.health.description': 'Confronta le casse malati LAMal per frontalieri in Canton Ticino: premi, modelli, franchige e risparmi reali per il 2026.',
- 'seo.exchange.title': "Cambio franco-euro: tasso di riferimento e commissioni",
- 'seo.exchange.description': "Converti franchi svizzeri in euro al tasso di riferimento con fonte e data. Consulta lo storico e stima il risultato con una commissione in CHF o EUR.",
+ 'seo.exchange.title': EXCHANGE_METADATA.it.title,
+ 'seo.exchange.description': EXCHANGE_METADATA.it.description,
  'seo.traffic.description': 'Traffico in tempo reale ai valichi di confine Ticino-Italia: Chiasso, Brogeda, Stabio, Ponte Tresa e tempi di attesa.',
  'seo.pension.description': 'Simulatore pensione AVS/LPP per frontalieri: calcola la tua rendita svizzera, coordinamento con INPS e strategie previdenziali.',
  'seo.pillar3.description': 'Terzo pilastro 3a per frontalieri: deducibilità fiscale, limiti 2026, migliori fornitori e strategie di risparmio previdenziale.',
