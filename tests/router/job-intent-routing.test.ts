@@ -31,4 +31,25 @@ describe('job intent landing routing', () => {
     expect(parsed.route.jobBoardCanton).toBe('TI');
     expect(parsed.route.staticOverlay).toBe(true);
   });
+
+  it.each([
+    ['it', '/cerca-lavoro-ticino/lavoro-weekend-ticino/'],
+    ['en', '/en/find-jobs-ticino/weekend-jobs-ticino/'],
+    ['de', '/de/jobs-im-tessin/wochenendjobs-tessin/'],
+    ['fr', '/fr/trouver-emploi-tessin/emplois-week-end-tessin/'],
+  ])('serves the canonical %s weekend page as a static overlay', (locale, path) => {
+    const parsed = parsePath(path);
+    expect(parsed).toMatchObject({
+      locale,
+      route: { activeTab: 'job-board', jobBoardCanton: 'TI', staticOverlay: true },
+    });
+    expect(parsed.redirectTo).toBeUndefined();
+  });
+
+  it('redirects the wrong locale or canton to the Ticino weekend route', () => {
+    expect(parsePath('/en/find-jobs-ticino/lavoro-weekend-ticino/').redirectTo)
+      .toBe('/en/find-jobs-ticino/weekend-jobs-ticino/');
+    expect(parsePath('/cerca-lavoro-san-gallo/lavoro-weekend-ticino/').redirectTo)
+      .toBe('/cerca-lavoro-ticino/lavoro-weekend-ticino/');
+  });
 });
