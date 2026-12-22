@@ -101,8 +101,17 @@ function plainPeriodYear(job) {
 }
 
 /**
+ * Lowest yearly figure a script may say: the Ticino minimum wage, the same floor
+ * as `TICINO_MIN_ANNUAL_CHF` in build-plugins/shared/salaryDefaults.ts. A source
+ * that marks a monthly pay as yearly would otherwise become «fino a 5 mila
+ * franchi l'anno» (measured 2026-12-22 on a concierge job in Lugano).
+ */
+export const MIN_SPOKEN_YEARLY_CHF = 41080;
+
+/**
  * The salary of a job as it may be spoken, or null. A figure is spoken only
- * when the employer reported it and the unit is the year.
+ * when the employer reported it, the unit is the year and it is at least
+ * MIN_SPOKEN_YEARLY_CHF.
  */
 export function reportedYearlySalary(job) {
   if (String(job?.salarySource ?? '').toLowerCase() !== 'reported') return null;
@@ -110,7 +119,8 @@ export function reportedYearlySalary(job) {
   const min = Number(value?.minValue ?? job?.salaryMin);
   const max = Number(value?.maxValue ?? job?.salaryMax);
   const currency = String(job?.baseSalary?.currency ?? job?.currency ?? 'CHF').toUpperCase();
-  if (currency !== 'CHF' || !Number.isFinite(min) || min <= 0) return null;
+  if (currency !== 'CHF' || !Number.isFinite(min)) return null;
+  if (Math.min(min, max > 0 ? max : min) < MIN_SPOKEN_YEARLY_CHF) return null;
   return { min: Math.round(min), max: Number.isFinite(max) && max > 0 ? Math.round(max) : Math.round(min) };
 }
 

@@ -110,7 +110,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#4aa8f0}
 .rk-crown{position:absolute;left:2px;top:-31px;opacity:0;z-index:2}
 .rk-crown .crown{width:54px;height:43px}
 .rk-slot{position:absolute;left:40px;width:660px;border-radius:26px;border:4px dashed #d4cdff;background:rgba(245,243,255,.55);display:flex;align-items:center;padding:0 12px}
-.rk-slot .rk-n{background:#c9c0ff;opacity:.8}
+.rk-slot .rk-n{background:#c9c0ff;color:var(--ink)}
 .rk-slot i{display:block;margin-left:22px;width:300px;height:16px;border-radius:8px;background:#e4defe}
 .rk{z-index:1}
 .rk-conf{position:absolute;left:0;top:0;width:732px;height:676px;pointer-events:none}

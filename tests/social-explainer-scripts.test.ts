@@ -30,6 +30,9 @@ import {
   buildArticleSource,
   checkArticleScript,
   checkHooks,
+  repairDiscovery,
+  DISCOVERY_OUTRO,
+  SOURCE_MAX_CHARS,
   loadArticlePrompt,
   parseModelScript,
 } from '../scripts/lib/social-explainer-script-article.mjs';
@@ -38,6 +41,7 @@ import {
   buildJobScript,
   describeJob,
   reportedYearlySalary,
+  MIN_SPOKEN_YEARLY_CHF,
   rotationIndex,
 } from '../scripts/lib/social-explainer-script-job.mjs';
 import { VIDEO_LIMITS, scriptEnvelope, scriptWordCount, validateScriptStructure } from '../scripts/lib/social-explainer-script.mjs';
@@ -56,6 +60,8 @@ function promptExample() {
 
 const envelope = (day = '2026-12-16') => scriptEnvelope({ kind: 'article', day, sourceUrl: 'https://frontaliereticino.ch/articoli-frontaliere/x/', sourceLabel: 'x' });
 const scriptOf = (model: { scenes: object[] }) => ({ ...envelope(), scenes: model.scenes });
+
+import { TICINO_MIN_ANNUAL_CHF } from '../build-plugins/shared/salaryDefaults';
 
 describe('article prompt', () => {
   const { prompt } = promptExample();
@@ -695,6 +701,14 @@ describe('job script', () => {
     expect(ALL_TEXT(script)).not.toMatch(/stipendio|franchi|CHF/i);
   });
 
+  it('never speaks a figure below the yearly floor: a monthly pay marked as yearly', () => {
+    const yearly = (minValue: number, maxValue: number) => jobRecord(1, { salarySource: 'reported', baseSalary: { currency: 'CHF', value: { unitText: 'YEAR', minValue, maxValue } } });
+    expect(MIN_SPOKEN_YEARLY_CHF).toBe(TICINO_MIN_ANNUAL_CHF);
+    expect(reportedYearlySalary(yearly(5000, 5000))).toBeNull();
+    expect(reportedYearlySalary(yearly(4200, 64000))).toBeNull();
+    expect(reportedYearlySalary(yearly(TICINO_MIN_ANNUAL_CHF, 64000))).toEqual({ min: TICINO_MIN_ANNUAL_CHF, max: 64000 });
+  });
+
   it('a reported salary is the hook: rounded DOWN to the thousand and always «fino a»', () => {
     const salaried = describeAll((n) => (n === 2 ? { salarySource: 'reported', baseSalary: { currency: 'CHF', value: { unitText: 'YEAR', minValue: 41834, maxValue: 64005 } } } : {}));
     const built = buildJobScript({ items: salaried, day: '2026-12-16', viewsSource: 'ga4-yesterday' });
@@ -1045,4 +1059,58 @@ it('carries the border question through both captions without GSC attribution', 
   expectDiscovery(built.script, built.script.searchKeyword, 'domanda');
   expect(validateScriptStructure(built.script).errors).toEqual([]);
   expect(validateScriptFacts(built.script, built.factsSheet, { allowedNumbers: built.allowedNumbers }).errors).toEqual([]);
+});
+
+describe('discovery rules repaired in code', () => {
+  const scenes = [
+    { type: 'hook', say: 'Quanto costa?', show: { title: 'Quanto costa?', options: ['a', 'b'], wrong: [1] } },
+    { type: 'outro', say: 'Scrivilo nei commenti.', show: { question: 'Che ne pensi?', cta: 'Link in bio' } },
+  ];
+
+  it('drops the quiz fields of a hook that is not a quiz and fixes the closing card', () => {
+    const [hook, outro] = repairDiscovery(scenes, 'domanda');
+    expect(hook.show).toEqual({ title: 'Quanto costa?' });
+    expect(outro.say).toBe(DISCOVERY_OUTRO.lead);
+    expect(outro.show).toEqual({ question: DISCOVERY_OUTRO.question, cta: 'Link in bio' });
+  });
+
+  it('keeps the model\u2019s statements when that keeps the word count, and drops its questions', () => {
+    const long = [scenes[0], { type: 'outro', say: 'Controlla con calma la tua busta paga prima della fine di gennaio. Dimmi che cosa ne pensi tu?', show: {} }];
+    expect(repairDiscovery(long, 'domanda')[1].say).toBe(`${DISCOVERY_OUTRO.lead} Controlla con calma la tua busta paga prima della fine di gennaio.`);
+  });
+
+  it('drops a question left beside «Mandalo a» and never exceeds the words of a scene', () => {
+    const asking = [scenes[0], { type: 'outro', say: 'Mandalo a chi cerca il bonus. Lo sai?', show: { question: 'Mandalo a un collega' } }];
+    expect(repairDiscovery(asking, 'domanda')[1]).toMatchObject({ say: 'Mandalo a chi cerca il bonus.', show: { question: 'Mandalo a un collega' } });
+    const long = [scenes[0], { type: 'outro', say: `${'parola '.repeat(46)}fine.`, show: {} }];
+    expect(repairDiscovery(long, 'domanda')[1].say.split(' ').length).toBeLessThanOrEqual(48);
+  });
+
+  it('keeps a quiz, a closing card that already sends the video on and a last scene that is not an outro', () => {
+    const own = [scenes[0], { type: 'outro', say: 'Mandalo a un collega.', show: { question: 'Mandalo a un collega' } }];
+    expect(repairDiscovery(own, 'quiz')).toEqual(own);
+    const recap = [scenes[0], { type: 'recap', say: 'Tre regole in breve.', show: {} }];
+    expect(repairDiscovery(recap, 'quiz')).toEqual(recap);
+  });
+
+  it('cuts a long article under the source ceiling', () => {
+    const paragraph = 'La LAMal è l’assicurazione malattia obbligatoria svizzera per chi lavora oltreconfine.\n\n';
+    const source = buildArticleSource({ meta: { title: 'LAMal' }, translations: { body1: paragraph.repeat(200) } })!;
+    expect(source.truncated).toBe(true);
+    expect(source.text.length).toBeLessThanOrEqual(SOURCE_MAX_CHARS);
+    expect(source.text.length).toBeGreaterThan(9000);
+  });
+});
+
+describe('spoken job role', () => {
+  it('never keeps an open bracket, and never loses the trade with it', () => {
+    expect(shortJobRole('Impiegata amministrativa (grado d’impiego 50%)')?.role).toBe('impiegata amministrativa');
+    expect(shortJobRole('Impiegato contabile (con esperienza nel settore fiduciario svizzero)')?.role).toBe('impiegato contabile');
+    expect(shortJobRole('Impiegata (di 40 ore settimanali di sera e weekend)')?.role).toBe('impiegata');
+    const trade = shortJobRole('Addetto (alla produzione di componenti elettronici per l’automotive)')?.role;
+    expect(trade).toContain('produzione');
+    expect(shortJobRole('Ingegnere (per la progettazione meccanica e elettrica')?.role).toContain('progettazione');
+    expect(shortJobRole('Tecnico (elettricista di manutenzione industriale e automazione')?.role).toContain('elettricista');
+    expect(trade).not.toContain('(');
+  });
 });
