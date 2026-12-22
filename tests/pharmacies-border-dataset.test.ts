@@ -73,7 +73,9 @@ describe('cross-border pharmacy datasets', () => {
     for (const pharmacy of [...swiss, ...italian]) {
       for (const field of ['phone', 'website', 'coordinates', 'openingHours', 'services'] as const) {
         const source = pharmacy.fieldSources?.[field];
-        if (source) expect(source.license).toMatch(/ODbL/i);
+        // Il telefono puo' venire anche dalla pagina ufficiale OFCT.
+        if (source?.sourceType === 'official') expect(source.url).toMatch(/^https:\/\/www\.ofct\.ch\//);
+        else if (source) expect(source.license).toMatch(/ODbL/i);
       }
       expect(JSON.stringify(pharmacy)).not.toMatch(/farmacia-aperta|federfarma/i);
     }

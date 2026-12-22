@@ -24,6 +24,7 @@ const ENRICHMENT_SOURCES_PATH = path.join(ROOT, 'data', 'pharmacy-enrichment-sou
 const DUTIES_PATH = path.join(ROOT, 'data', 'pharmacy-duties-ticino.json');
 const DUTIES_STATUS_PATH = path.join(ROOT, 'data', 'pharmacy-duties-ticino-status.json');
 const SOURCES_PATH = path.join(ROOT, 'data', 'pharmacy-border-sources.json');
+const TICINO_RETIRED_PATH = path.join(ROOT, 'data', 'pharmacy-ticino-retired.json');
 const PROVINCES = new Set(['CO', 'VA', 'VB']);
 const COUNTRIES = new Set(['CH', 'IT']);
 const OPTIONAL_FIELDS = new Set(['phone', 'website', 'coordinates', 'openingHours', 'services']);
@@ -158,6 +159,23 @@ export function validateBorderSnapshot({ ticino, italy, duties, status, verifyRe
   return errors;
 }
 
+/** Ogni slug ticinese ritirato resta raggiungibile, oppure dice perche' no. */
+export function validateRetiredTicinoSlugs(registry, ticino) {
+  if (!Array.isArray(registry?.retired)) return ['Retired Ticino slug registry is missing its entries'];
+  const canonical = new Map((ticino?.pharmacies || []).map((pharmacy) => [pharmacy.slug, pharmacy.id]));
+  const aliases = (ticino?.pharmacies || []).flatMap((pharmacy) => (pharmacy.urlAliases || [])
+    .filter((alias) => alias.country === 'CH').map((alias) => ({ slug: alias.slug, id: pharmacy.id })));
+  const reachable = new Set([...canonical.keys(), ...aliases.map(({ slug }) => slug)]);
+  return [
+    ...registry.retired
+      .filter(({ slug, unresolved }) => !reachable.has(slug) && !String(unresolved || '').trim())
+      .map(({ slug }) => `retired slug ${slug}: neither canonical, nor alias, nor explained`),
+    ...aliases
+      .filter(({ slug, id }) => canonical.has(slug) && canonical.get(slug) !== id)
+      .map(({ slug, id }) => `${id}: alias ${slug} is the canonical slug of ${canonical.get(slug)}`),
+  ];
+}
+
 export function main() {
   try {
     const errors = [
@@ -175,6 +193,7 @@ export function main() {
         status: readJson(DUTIES_STATUS_PATH),
         verifyRelease: true,
       }),
+      ...validateRetiredTicinoSlugs(readJson(TICINO_RETIRED_PATH), readJson(TICINO_PATH)),
     ];
     assert(errors.length === 0, errors.join('\n'));
     const ticino = readJson(TICINO_PATH);

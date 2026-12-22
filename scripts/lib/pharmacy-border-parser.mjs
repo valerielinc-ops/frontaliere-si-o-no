@@ -943,6 +943,11 @@ export function buildTicinoCompleteRecords(pdfRows, {
     if (addressOverride && !row.address) {
       record.fieldSources = { address: { url: addressOverride.url, sourceType: 'official', checkedAt: fetchedAt } };
     }
+    // Il telefono ereditato porta con se' la propria fonte: senza, al secondo
+    // giro un numero OFCT o ODbL sembrerebbe pubblicato dal PDF.
+    if (!row.phone && record.phone && previousRecord?.fieldSources?.phone) {
+      record.fieldSources = { ...record.fieldSources, phone: { ...previousRecord.fieldSources.phone } };
+    }
     applyOsmEnrichment(record, osmElements, fetchedAt, usedOsmElementKeys);
     preservePreviousOsmEnrichment(record, previousRecord, usedOsmElementKeys);
     record.dataAvailability = availability(record, true);

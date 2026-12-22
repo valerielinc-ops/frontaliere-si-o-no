@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "_description": "Slug di schede farmacia ticinesi pubblicate e poi ritirate. L'importer (scripts/import-pharmacies-border.mjs) lo legge a ogni giro per generare gli alias e vi aggiunge gli slug che spariscono. «unresolved» spiega perché uno slug non ha ancora un record canonico.",
+  "retired": [
+    {
+      "slug": "amavita-serfontana-serfontana",
+      "city": "Serfontana",
+      "name": "Amavita Serfontana",
+      "address": "Viale Serfontana 20",
+      "postalCode": "6836",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "benu-giubiasco-giubiasco-2",
+      "city": "Giubiasco",
+      "name": "BENU Giubiasco",
+      "address": "Viale C. Olgiati 20.3",
+      "postalCode": "6512",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "boscolo-airolo",
+      "city": "Airolo",
+      "name": "Boscolo",
+      "address": "Piazza Motta",
+      "postalCode": "6780",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "della-montagna-arzo",
+      "city": "Arzo",
+      "name": "Della Montagna",
+      "address": "Via A.S. Aglio 20",
+      "postalCode": "6864",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "farmacia-della-stazione-lugano-2",
+      "city": "Lugano",
+      "name": "Farmacia della Stazione",
+      "address": "Via Sorengo 1",
+      "postalCode": "6900",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "farmacia-di-breganzona-breganzona",
+      "city": "Breganzona",
+      "name": "Farmacia di Breganzona",
+      "address": "Via Gemmo 3",
+      "postalCode": "6932",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "farmacia-semper-fidelis-lugano",
+      "city": "Lugano",
+      "name": "Farmacia Semper Fidelis",
+      "address": "Via alla Chiesa 1",
+      "postalCode": "6900",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "farmacia-viganello-lugano",
+      "city": "Lugano",
+      "name": "Farmacia Viganello",
+      "address": "Via Taddei 1",
+      "postalCode": "6900",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "generoso-melano",
+      "city": "Melano",
+      "name": "Generoso",
+      "address": "Via Cantonale 114B",
+      "postalCode": "6818",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "giardino-coldrerio",
+      "city": "Coldrerio",
+      "name": "Giardino",
+      "address": "Via Mercole 6",
+      "postalCode": "6877",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "liver-chiasso",
+      "city": "Chiasso",
+      "name": "Liver",
+      "address": "Via Emilio Bossi 30",
+      "postalCode": "6830",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "montalbano-san-pietro-di-stabio",
+      "city": "San Pietro di Stabio",
+      "name": "Montalbano",
+      "address": "Via Ligornetto 27",
+      "postalCode": "6854",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "riviera-lodrino",
+      "city": "Lodrino",
+      "name": "Riviera",
+      "address": "Via Cantonale 148",
+      "postalCode": "6527",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "ronchi-castel-san-pietro",
+      "city": "Castel San Pietro",
+      "name": "Ronchi",
+      "address": "Via Obino 1",
+      "postalCode": "6874",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "san-nicolao-novazzano",
+      "city": "Novazzano",
+      "name": "San Nicolao",
+      "address": "Via Campora 2",
+      "postalCode": "6883",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "sun-store-bellinzona",
+      "city": "Bellinzona",
+      "name": "Sun Store",
+      "address": "Via Claudio Pellandini 7",
+      "postalCode": "6500",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    },
+    {
+      "slug": "teatro-bellinzona",
+      "city": "Bellinzona",
+      "name": "Teatro",
+      "address": "Piazza Teatro 2",
+      "postalCode": "6500",
+      "retiredAt": "2026-12-22T21:54:00.471Z",
+      "unresolved": "seme iniziale: lo risolve il primo giro dell'importer"
+    }
+  ]
+}

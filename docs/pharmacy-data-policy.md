@@ -44,7 +44,18 @@ tecnico `m4.ti.ch`; se il documento è temporaneamente irraggiungibile, le
 quattro tabelle anagrafiche OFCT sono una fonte secondaria di recupero per le
 sole regioni che pubblicano una tabella. Le righe OFCT aggiornano un record
 precedente solo dentro un catalogo già completo: non sostituiscono il PDF e non
-possono cancellare o inventare la copertura del Locarnese. Per i turni usa le
+possono cancellare o inventare la copertura del Locarnese.
+
+Quando il PDF è valido, le righe OFCT già scaricate per i turni completano solo
+il telefono mancante, con la pagina regionale in `fieldSources.phone`. Servono
+stesso CAP, stessa via, nome compatibile e civico non in conflitto, in modo
+univoco da entrambe le parti. Con le stesse prove uno slug ticinese ritirato
+diventa un alias della scheda attuale; con un CAP diverso nome, via e civico
+devono coincidere tutti. Gli slug ritirati stanno in
+`data/pharmacy-ticino-retired.json`, dove quelli senza una scheda certa portano
+il motivo in `unresolved`.
+
+Per i turni usa le
 quattro pagine regionali OFCT più la fonte associativa regionale
 `https://www.farmacielocarnese.ch/`, registrata in
 `sources.ticino.regionalSources.locarnese` come `active`, `html-scrape` e `P1D`.

@@ -6,11 +6,13 @@ import { join } from 'node:path';
 import {
   alignTicinoCivicSuffix,
   buildTicinoCatalogueWithIdentityRecovery,
+  finalizeTicinoCatalogue,
   readPreviousTicinoSnapshots,
   reconcileTicinoDutyReferences,
   repairTicinoCatalogueIdentityCollisions,
   TICINO_SECONDARY_SOURCE_URLS,
 } from '../scripts/import-pharmacies-border.mjs';
+import { validateRetiredTicinoSlugs } from '../scripts/check-pharmacy-border-data.mjs';
 import { slugifyPharmacy, TICINO_PHARMACY_PDF_URL } from '../scripts/lib/pharmacy-border-parser.mjs';
 
 describe('Ticino previous snapshot merge', () => {
@@ -203,6 +205,156 @@ describe('Ticino previous snapshot merge', () => {
       const aligned = alignTicinoCivicSuffix({ pharmacies: [record] },
         altered.pdfRows ?? [pdf], altered.ofctRows ?? [{ ...ofct, address: record.address }]);
       expect(aligned.pharmacies[0].address).toBe(record.address);
+    });
+  });
+
+  describe('retired slugs and OFCT phones', () => {
+    const sourceUrl = TICINO_SECONDARY_SOURCE_URLS[0];
+    const fetchedAt = '2026-12-22T00:00:00.000Z';
+    const place = { city: 'Città Esempio', postalCode: '6999' };
+    const pdf = {
+      ...place, id: 'ti-ofct-esempio', slug: 'farmacia-esempio-sa', name: 'Farmacia Esempio SA',
+      address: 'Via Fittizia', sourceUrl: TICINO_PHARMACY_PDF_URL, sourceType: 'official',
+    };
+    const old = { ...place, slug: 'esempio', name: 'Esempio', address: 'Via Fittizia 148', retiredAt: fetchedAt };
+    const ofct = { ...place, name: 'Esempio', address: 'Via Fittizia 148', phone: '+41 91 000 00 01', sourceUrl };
+    const alias = { country: 'CH', city: place.city, slug: old.slug };
+
+    type Overrides = {
+      pharmacies?: object[]; retired?: object[]; rows?: object[]; published?: object[]; duties?: object[];
+    };
+    const run = ({ pharmacies = [pdf], retired = [old], rows = [ofct], published = [], duties = [] }: Overrides = {}) => {
+      const result = finalizeTicinoCatalogue({
+        catalogue: { pharmacies }, duties: { _fetchedAt: fetchedAt, duties }, regionalRows: rows,
+        registry: { schemaVersion: 1, retired }, published: { pharmacies: published }, fetchedAt,
+      });
+      expect(validateRetiredTicinoSlugs(result.registry, result.catalogue)).toEqual([]);
+      return result;
+    };
+
+    it('uses the alias and the OFCT phone when one source omits the civic', () => {
+      const { catalogue, registry } = run({ rows: [ofct, { ...ofct }] });
+      expect(catalogue.pharmacies).toEqual([{
+        ...pdf,
+        phone: ofct.phone,
+        urlAliases: [alias],
+        fieldSources: { phone: { url: sourceUrl, sourceType: 'official', checkedAt: fetchedAt } },
+        dataAvailability: { phone: 'verified' },
+      }]);
+      expect(registry.retired).toEqual([old]);
+    });
+
+    it.each([
+      ['a conflicting civic', [{ ...pdf, address: 'Via Fittizia 12' }], 'civico in conflitto'],
+        ['another street', [{ ...pdf, address: 'Via Diversa 148' }], 'indirizzo diverso'],
+      ['a square with the same name', [{ ...pdf, address: 'Piazza Fittizia 148' }], 'indirizzo diverso'],
+      ['another name', [{ ...pdf, name: 'Farmacia Estranea' }], 'nessun record attuale'],
+      ['two candidates', [pdf, { ...pdf, id: 'ti-altra', slug: 'farmacia-esempio-due', name: 'Farmacia Esempio Due' }], 'più record'],
+    ])('leaves slug and phone unresolved for %s', (_label, pharmacies, reason) => {
+      const { catalogue, registry } = run({ pharmacies });
+      expect(catalogue.pharmacies).toEqual(pharmacies);
+      expect(registry.retired).toEqual([{ ...old, unresolved: expect.stringContaining(reason) }]);
+    });
+
+    it('does not choose between two retired or regional sites of one record', () => {
+      const twin = { ...old, slug: 'esempio-2', address: 'Via Fittizia 9' };
+      const { catalogue, registry } = run({
+        retired: [old, twin], rows: [ofct, { ...ofct, address: twin.address, phone: '+41 91 000 00 02' }],
+      });
+      expect(catalogue.pharmacies).toEqual([pdf]);
+      expect(registry.retired.every(({ unresolved }: { unresolved?: string }) => unresolved)).toBe(true);
+    });
+
+    it('accepts another postcode only with identical name, street and civic', () => {
+      const moved = { ...pdf, postalCode: '6998', address: 'via Fittizia 148' };
+      const { catalogue } = run({ pharmacies: [moved] });
+      expect(catalogue.pharmacies[0]).toMatchObject({ urlAliases: [alias] });
+      // Il telefono OFCT richiede invece lo stesso CAP.
+      expect(catalogue.pharmacies[0]).not.toHaveProperty('phone');
+      for (const altered of [{ address: 'Via Fittizia' }, { name: 'Farmacia Esempio Nord' }]) {
+        expect(run({ pharmacies: [{ ...moved, ...altered }] }).registry.retired[0]).toHaveProperty('unresolved');
+      }
+    });
+
+    it('matches an abbreviated given name, and an omitted one only with the civic', () => {
+      const street = (oldAddress: string, address: string) => run({
+        retired: [{ ...old, address: oldAddress }], pharmacies: [{ ...pdf, address }], rows: [],
+      }).registry.retired[0].unresolved;
+      expect(street('Via Ada Fittizia 3', 'Via A. Fittizia')).toBeUndefined();
+      expect(street('Via Elio Fittizio 3', 'Via E. Fittizio')).toBeUndefined();
+      expect(street('Via ai Fittizi', 'Via Fittizi 3')).toBeUndefined();
+      expect(street('Via Fittizia 3', 'Via Ada Fittizia 3')).toBeUndefined();
+      expect(street('Via Fittizia 3', 'Via Ada Fittizia')).toContain('indirizzo diverso');
+    });
+
+    it('reads the street and civic inside a building label, and one missing civic letter', () => {
+      const street = (oldAddress: string, address: string) => run({
+        retired: [{ ...old, address: oldAddress }], pharmacies: [{ ...pdf, address }], rows: [],
+      }).registry.retired[0].unresolved;
+      expect(street('Via Fittizia 56 A', 'Via Fittizia 56a Centro Inventato')).toBeUndefined();
+      expect(street('Via Fittizia 33', 'Centro Inventato, via Fittizia 33')).toBeUndefined();
+      expect(street('Viale A. Fittizio 20.3', 'via A. Fittizio 20/3')).toBeUndefined();
+      expect(street('Via Fittizia 24a', 'Via Fittizia 24')).toBeUndefined();
+      expect(street('Via Fittizia 24a', 'Via Fittizia 24 B')).toContain('civico in conflitto');
+      expect(street('Via Fittizia 20.3', 'Via Fittizia 20/4')).toContain('civico in conflitto');
+      expect(street('Piazza Inventata', 'via Fittizia 2, Centro Inventata')).toContain('indirizzo diverso');
+    });
+
+    it('never replaces a phone that is already published', () => {
+      const phone = '+41 91 000 00 09';
+      expect(run({ pharmacies: [{ ...pdf, phone }] }).catalogue.pharmacies[0]).toMatchObject({ phone });
+    });
+
+    it('repeats the same aliases, phone source and registry at the next run', () => {
+      const others = Array.from({ length: 199 }, (_, i) => ({
+        id: 'unrelated-' + i, slug: 'unrelated-' + i, name: 'Sede fittizia ' + i,
+        address: 'Via Altra ' + i, city: 'Altra città', postalCode: '6997',
+      }));
+      const pdfRow = { ...place, name: pdf.name, address: pdf.address };
+      const next = (rows: object[], previous: object[], retired: object[], published = previous) => {
+        const catalogue = buildTicinoCatalogueWithIdentityRecovery(
+          { parsed: { rows }, previous: { pharmacies: previous }, fetchedAt }, null, []);
+        return run({ pharmacies: catalogue.pharmacies, retired, published });
+      };
+      const published = { ...ofct, id: 'ti-esempio', slug: 'esempio', address: 'Via Fittizia 148', sourceType: 'official' };
+      // Primo giro: la scheda OFCT sparisce dal catalogo ed entra da sola nel registro.
+      const first = next([pdfRow, ...others], [published, ...others], []);
+      expect(first.registry.retired).toEqual([old]);
+      const record = first.catalogue.pharmacies.find(({ name }: { name: string }) => name === pdf.name);
+      expect(record).toMatchObject({ phone: ofct.phone, urlAliases: [alias], fieldSources: { phone: { url: sourceUrl } } });
+
+      const second = next([pdfRow, ...others], first.catalogue.pharmacies, first.registry.retired);
+      expect(second.catalogue).toEqual(first.catalogue);
+      expect(second.registry).toEqual(first.registry);
+
+      // Senza PDF la scheda storica rientra dallo snapshot legacy: resta un ponte.
+      const withoutPdf = next([], [...second.catalogue.pharmacies, published], second.registry.retired, second.catalogue.pharmacies);
+      expect(withoutPdf.catalogue.pharmacies.map(({ slug }: { slug: string }) => slug))
+        .toEqual(second.catalogue.pharmacies.map(({ slug }: { slug: string }) => slug));
+      expect(withoutPdf.catalogue.pharmacies.find(({ name }: { name: string }) => name === pdf.name))
+        .toMatchObject({ phone: ofct.phone, urlAliases: [alias] });
+      expect(withoutPdf.registry).toEqual(first.registry);
+    });
+
+    it('moves a duty from the retired record to the canonical one', () => {
+      const legacy = { ...old, id: 'ti-esempio', sourceUrl, sourceType: 'official' };
+      const { catalogue, duties } = run({
+        pharmacies: [pdf, legacy], duties: [{ id: 'duty', pharmacyId: legacy.id }],
+      });
+      expect(catalogue.pharmacies.map(({ id }: { id: string }) => id)).toEqual([pdf.id]);
+      expect(duties.duties).toEqual([{ id: 'duty', pharmacyId: pdf.id }]);
+    });
+
+    it('never keeps an alias equal to the canonical slug of another record', () => {
+      const newcomer = { ...pdf, id: 'ti-nuova', slug: old.slug, name: 'Farmacia Nuova', address: 'Via Terza 1' };
+      const { catalogue } = run({ pharmacies: [{ ...pdf, urlAliases: [alias] }, newcomer], rows: [] });
+      expect(catalogue.pharmacies).toEqual([pdf, newcomer]);
+    });
+
+    it('reports a retired slug without a page, an alias or a reason', () => {
+      expect(validateRetiredTicinoSlugs({ retired: [old] }, { pharmacies: [pdf] }))
+        .toEqual([expect.stringContaining('esempio')]);
+      expect(() => run({ retired: [old, old] })).toThrow('malformed');
     });
   });
 

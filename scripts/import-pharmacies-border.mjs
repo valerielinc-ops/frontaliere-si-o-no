@@ -62,6 +62,7 @@ import {
   uniqueSlug,
 } from './lib/pharmacy-border-parser.mjs';
 import { OFCT_REGIONS, parsePharmacyListTable } from './lib/pharmacy-ticino-parser.mjs';
+import { reconcileRetiredTicinoSlugs, restoreTicinoPhones } from './lib/pharmacy-ticino-identity.mjs';
 import {
   buildPharmacyEnrichmentSnapshot,
   enrichPharmacyRecords,
@@ -75,6 +76,7 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = resolve(REPO_ROOT, 'data');
 const TICINO_CURRENT_PATH = resolve(DATA_DIR, 'pharmacies-ticino.json');
 const TICINO_OUTPUT_PATH = resolve(DATA_DIR, 'pharmacies-ticino-complete.json');
+const TICINO_RETIRED_PATH = resolve(DATA_DIR, 'pharmacy-ticino-retired.json');
 const ITALY_OUTPUT_PATH = resolve(DATA_DIR, 'pharmacies-italy-border.json');
 const ENRICHMENT_OUTPUT_PATH = resolve(DATA_DIR, 'pharmacy-enrichment.json');
 const ENRICHMENT_SOURCES_PATH = resolve(DATA_DIR, 'pharmacy-enrichment-sources.json');
@@ -1255,8 +1257,32 @@ export function reconcileTicinoDutyReferences(catalogue, stagedDuties) {
   };
 }
 
+/**
+ * Ultimo passo sul catalogo ticinese: slug ritirati, poi telefoni OFCT. I
+ * telefoni vengono dopo perche' una scheda ritirata ancora presente farebbe
+ * sembrare ambigua la riga OFCT della stessa sede.
+ */
+export function finalizeTicinoCatalogue({ catalogue, duties, regionalRows, registry, published, fetchedAt: retiredAt }) {
+  const reconciled = reconcileRetiredTicinoSlugs({
+    pharmacies: catalogue.pharmacies,
+    duties: duties.duties,
+    published: published?.pharmacies || [],
+    registry,
+    retiredAt,
+  });
+  const pharmacies = restoreTicinoPhones(reconciled.pharmacies, regionalRows, {
+    checkedAt: duties._fetchedAt || retiredAt,
+    sourceUrls: TICINO_SECONDARY_SOURCE_URLS,
+  });
+  return {
+    catalogue: { ...catalogue, _pharmacyCount: pharmacies.length, pharmacies },
+    duties: { ...duties, duties: reconciled.duties },
+    registry: reconciled.registry,
+  };
+}
+
 async function main() {
-  const [italy, osm, ticinoInput, previous, previousAtomicCatalogue, previousItaly, stagedStatus, enrichmentSources, previousEnrichment, facebookDiscovery] = await Promise.all([
+  const [italy, osm, ticinoInput, previous, previousAtomicCatalogue, previousItaly, stagedStatus, enrichmentSources, previousEnrichment, facebookDiscovery, retiredRegistry] = await Promise.all([
     readItalyInput(),
     readOsmInput(),
     readTicinoPdfText(),
@@ -1267,6 +1293,8 @@ async function main() {
     readJsonFile(ENRICHMENT_SOURCES_PATH),
     readPreviousPharmacyEnrichment(),
     FACEBOOK_DISCOVERY_PATH ? readOptionalJsonFile(FACEBOOK_DISCOVERY_PATH, null) : Promise.resolve(null),
+    // Senza registro gli alias sparirebbero in silenzio: l'assenza ferma il giro.
+    readJsonFile(TICINO_RETIRED_PATH),
   ]);
   const enrichmentConfigErrors = validatePharmacyEnrichmentConfig(enrichmentSources);
   if (enrichmentConfigErrors.length > 0) throw new Error(`Invalid pharmacy enrichment source registry:\n${enrichmentConfigErrors.join('\n')}`);
@@ -1279,6 +1307,7 @@ async function main() {
   let dutiesSnapshot;
   let statusSnapshot;
   let ticinoOutput;
+  let retiredOutput = retiredRegistry;
 
   if (allDutiesFailed) {
     const previousDuties = await readDutySnapshot(DUTIES_PATH);
@@ -1351,6 +1380,14 @@ async function main() {
       secondaryWarnings,
     }, legacy, regionalRows);
     ({ catalogue: ticinoOutput, duties: dutiesSnapshot } = reconcileTicinoDutyReferences(ticinoOutput, dutiesSnapshot));
+    ({ catalogue: ticinoOutput, duties: dutiesSnapshot, registry: retiredOutput } = finalizeTicinoCatalogue({
+      catalogue: ticinoOutput,
+      duties: dutiesSnapshot,
+      regionalRows,
+      registry: retiredRegistry,
+      published: previousAtomicCatalogue,
+      fetchedAt,
+    }));
   }
   const ticinoPharmacies = ticinoOutput.pharmacies;
 
@@ -1448,6 +1485,7 @@ async function main() {
     await writeJson(TICINO_OUTPUT_PATH, atomic.catalogue);
     await writeJson(DUTIES_PATH, atomic.duties);
     await writeJson(DUTIES_STATUS_PATH, atomic.status);
+    await writeJson(TICINO_RETIRED_PATH, retiredOutput);
   } else {
     console.warn('[import-pharmacies-border] all duty regions failed; retaining the previous atomic catalogue+duties+status release');
   }
