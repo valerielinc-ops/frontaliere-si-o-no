@@ -308,6 +308,13 @@ describe('job intent landings', () => {
 
   it.each([
     'Interview on Monday, Saturday shifts required',
+    'Weekend shifts are required, no driving licence required.',
+    'Turni sabato, nessun obbligo di patente.',
+    'Schichten am Samstag, keine Pflicht zum Führerschein.',
+    'Travail le samedi, aucune obligation de porter un uniforme.',
+    'Weekend shifts are not required, Sunday shift belongs to our team.',
+    'Weekend shifts are not required, Sunday shift is assigned to this role.',
+    'Weekend shifts, not optional.',
     'Saturday shifts at the festival',
     'Weekend shifts are not optional',
     'Colloquio lunedì, turni il sabato.',
@@ -319,6 +326,14 @@ describe('job intent landings', () => {
 
   it.each([
     'Weekend shifts are not required',
+    'Weekend shifts, no requirement.',
+    'Weekend shifts, no weekend availability is required for this role.',
+    'Turni sabato, nessun obbligo.',
+    'Schichten am Samstag, keine Pflicht.',
+    'Travail le samedi, aucune obligation.',
+    'Travail le samedi, aucune disponibilité le week-end n’est requise.',
+    'Weekend shifts are not required, Sunday shift belongs to the other team.',
+    'Weekend shifts are not required, Sunday shift is assigned to another team.',
     'Saturday shifts, not required.',
     'Saturday shifts at the festival are optional.',
     'Wochenendarbeit, freiwillig.',

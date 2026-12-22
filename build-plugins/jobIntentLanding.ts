@@ -207,11 +207,20 @@ const SCHEDULE_OCCURRENCE = /\b(?:si svolg(?:e|ono)|si (?:tiene|tengono)|includ(
 const SCHEDULE_FREQUENCY = /\b(?:ogni|alcun[ei]|alternat[ei]|every|some|alternating|jede[nsrm]?|manch(?:e|en|em|er|es)|chaque|certains?|certaines)\b/g;
 const SHIFT_SERVICE_LOCATION = /^\s+(?:office|help desk|desk)\b/;
 const OPENING_HOURS_PROPOSITION = /^\s*(?:(?:our\s+)?opening hours|offnungszeiten)\b/;
+// A comma can introduce a qualifier for the same shift. Bare determiners
+// such as "no" still need a schedule object to avoid attaching another condition.
+const FOLLOWING_REQUIREMENT_NEGATION = new RegExp([
+  String.raw`^\s*no\s+(?:(?:requirements?|obligation)(?:\s+for this (?:role|position))?\s*$|(?:requirements?|obligation)\s+to\s+work\b|(?:weekend|saturday|sunday)\s+(?:availability|shifts?)\b)`,
+  String.raw`^\s*nessun\s+obbligo(?:\s+(?:per (?:questo ruolo|il fine settimana)|di lavorare)\b|\s*$)`,
+  String.raw`^\s*keine\s+pflicht(?:\s+zur\s+(?:wochenend|samstags|sonntags)arbeit\b|\s*$)`,
+  String.raw`^\s*aucune\s+(?:obligation(?:\s+de\s+travailler\b|\s*$)|disponibilite\s+le\s+week[ -]?end\b)`,
+].join('|'));
 const FOLLOWING_SCHEDULE_QUALIFIER = /^\s*(?:not|never|optional|excluded|non|facoltativ\w*|esclus\w*|nicht|freiwillig(?:e[nsrm]?)?|ausgeschlossen|pas|facultati\w*|exclu\w*)\b/;
 const VENUE_AFTER_WORK = /^\s+(?:at\s+(?:the\s+)?|al\s+|beim\s+|au\s+)festival\b/;
 const REQUIRED_BY_NEGATION = /^\s*,?\s*(?:(?:are|is)\s+)?not\s+optional\b/;
 const OTHER_ROLE = '(?:supervisors?|managers?|team leaders?|other (?:roles|teams|employees))';
 const OTHER_ROLE_ONLY = new RegExp(`\\b(?:only for ${OTHER_ROLE}|for ${OTHER_ROLE} only)\\b`);
+const OTHER_TEAM_ASSIGNMENT = /\b(?:belongs?\s+to|(?:is|are)\s+assigned\s+to)\s+(?:another\s+team|(?:the\s+)?other\s+teams?)\b/;
 const WEEKEND_SIGNAL_DISTANCE = 55;
 const WEEKEND_CONTEXT_DISTANCE = 80;
 const DAY_LIST_WORDS = /\b(?:lunedi|martedi|mercoledi|giovedi|venerdi|giorn[oi]|festivi|e|ed|o|compres[oi]|inclus[oi]|monday|tuesday|wednesday|thursday|friday|public holidays?|and|or|including|included|montag|dienstag|mittwoch|donnerstag|freitag|feiertage?|und|oder|einschlie(?:ss|ß)lich|lundi|mardi|mercredi|jeudi|vendredi|jours feries|et|ou|compris|inclus)\b/g;
@@ -254,11 +263,14 @@ function matchesWeekendClause(clause: string): boolean {
     if (right < 0) return { before: text.slice(left, end), after: text.slice(end) };
     const next = text.indexOf(',', right + 1);
     const qualifier = text.slice(right + 1, next < 0 ? text.length : next);
-    const stop = FOLLOWING_SCHEDULE_QUALIFIER.test(qualifier) ? (next < 0 ? text.length : next) : right;
+    const qualifiesSchedule = FOLLOWING_SCHEDULE_QUALIFIER.test(qualifier) || FOLLOWING_REQUIREMENT_NEGATION.test(qualifier);
+    const stop = qualifiesSchedule ? (next < 0 ? text.length : next) : right;
     return { before: text.slice(left, end), after: text.slice(end, stop) };
   };
   const excludes = (context: string) => WEEKEND_EXCLUDED_CONTEXT.test(context)
-    || RECRUITMENT_CONTEXT.test(context) || OTHER_ROLE_ONLY.test(context);
+    || context.split(',').some((part) => FOLLOWING_REQUIREMENT_NEGATION.test(part))
+    || RECRUITMENT_CONTEXT.test(context) || OTHER_ROLE_ONLY.test(context)
+    || OTHER_TEAM_ASSIGNMENT.test(context);
 
   for (const compound of text.matchAll(WEEKEND_COMPOUND_WORK)) {
     const { before, after } = proposition(compound.index, compound.index + compound[0].length);
