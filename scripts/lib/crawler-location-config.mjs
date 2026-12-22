@@ -394,6 +394,7 @@ export const COMPANY_HQ = {
   'migros-hq':                    { city: 'Zürich',             canton: 'ZH', postalCode: '8005', addressRegion: 'ZH' },
   'microsoft':                    { city: 'Zürich',             canton: 'ZH', postalCode: '8058', addressRegion: 'ZH' },
   'schindler':                    { city: 'Ebikon',             canton: 'LU', postalCode: '6030', addressRegion: 'LU' },
+  'p4b-ch':                       { city: 'Liebefeld',          canton: 'BE', postalCode: '3097', addressRegion: 'BE' },
   // ── Cathedral Phase 2 Wave C Batch 3 ──
   'swiss-re':                     { city: 'Zürich',             canton: 'ZH', postalCode: '8022', addressRegion: 'ZH' },
   'eth-zurich':                   { city: 'Zürich',             canton: 'ZH', postalCode: '8092', addressRegion: 'ZH' },

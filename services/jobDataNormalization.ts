@@ -465,6 +465,7 @@ export const CRAWLED_COMPANY_LOGOS: Record<string, string> = {
  'oscam-castelrotto': cLogo('oscam.ch'),
  'otis': cLogo('otis.com'),
  'p3b-ch': 'https://www.p3b.ch/favicons/apple-touch-icon.png',
+ 'p4b-ch': 'https://www.p4b.ch/favicons/apple-touch-icon.png',
  'pallas-kliniken': cLogo('pallas-kliniken.ch'),
  'palliativklinik': cLogo('palliativklinik.ch'),
  'paraplegie': cLogo('paraplegie.ch'),
